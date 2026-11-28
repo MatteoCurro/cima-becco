@@ -84,7 +84,7 @@ Non mostrare pubblicamente un conteggio indistinto di «persone che hanno percor
 
 ### 3.3 Scheda ufficiale: modulo «La community su questo percorso»
 
-**Collocazione:** dopo descrizione, dati tecnici e avvisi ufficiali, dentro la colonna editoriale del DetailLayout esistente, non dentro il blocco di sicurezza e non come un altro tipo di scheda. Componenti proposti: CommunityRouteSummary e CommunityRoutePanel, montati tramite adapter sui sentieri/itinerari/ferrate pertinenti.
+**Collocazione:** dopo descrizione, dati tecnici e avvisi ufficiali, dentro la colonna editoriale del DetailLayout esistente, non dentro il blocco di sicurezza e non come un altro tipo di scheda. Componente proposto: **CommunityActivityPanel** (con sottocomponenti CommunityRouteSummary e CommunityRouteList), montato tramite adapter sui sentieri/itinerari/ferrate pertinenti.
 
 **Contenuto condizionato ai dati e consensi:**
 - «N attività condivise collegate» (N solo per attività pubbliche e link con qualità sufficiente); periodo e criteri dichiarati.
