@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "1.0",
+  "publisher": "Dolomiti.it — Destination S.r.l.",
+  "sourceEdition": "dolomiti.it narrative numbered-stage edition; preserve separately from DMO Dolomiti Belluno official classifications",
+  "checkedOn": "2026-11-28",
+  "projects": [
+    {
+      "trekSlug": "alta-via-dolomiti-1",
+      "trekNumber": 1,
+      "expectedSourceStages": 12,
+      "sourceIndex": "https://www.dolomiti.it/it/itinerari/alte-vie/alta-via-n1"
+    },
+    {
+      "trekSlug": "alta-via-dolomiti-2",
+      "trekNumber": 2,
+      "expectedSourceStages": 13,
+      "sourceIndex": "https://www.dolomiti.it/it/itinerari/alte-vie/alta-via-n2"
+    },
+    {
+      "trekSlug": "alta-via-dolomiti-3",
+      "trekNumber": 3,
+      "expectedSourceStages": 8,
+      "sourceIndex": "https://www.dolomiti.it/it/itinerari/alte-vie/alta-via-n3"
+    },
+    {
+      "trekSlug": "alta-via-dolomiti-4",
+      "trekNumber": 4,
+      "expectedSourceStages": 6,
+      "sourceIndex": "https://www.dolomiti.it/it/itinerari/alte-vie/alta-via-n4"
+    },
+    {
+      "trekSlug": "alta-via-dolomiti-5",
+      "trekNumber": 5,
+      "expectedSourceStages": 7,
+      "sourceIndex": "https://www.dolomiti.it/it/itinerari/alte-vie/alta-via-n5"
+    },
+    {
+      "trekSlug": "alta-via-dolomiti-6",
+      "trekNumber": 6,
+      "expectedSourceStages": 11,
+      "sourceIndex": "https://www.dolomiti.it/it/itinerari/alte-vie/alta-via-n6"
+    },
+    {
+      "trekSlug": "alta-via-dolomiti-7",
+      "trekNumber": 7,
+      "expectedSourceStages": 5,
+      "sourceIndex": "https://www.dolomiti.it/it/itinerari/alte-vie/alta-via-n7",
+      "exactSourceTitleResolution": {
+        "1": {
+          "title": "Rifugio Dolomieu al Dolada al Passo di Valbona",
+          "from": "Rifugio Dolomieu al Dolada",
+          "to": "Passo di Valbona",
+          "intermediates": []
+        },
+        "2": {
+          "title": "Passo di Valbona al Crep Nudo e a Casera Venal",
+          "from": "Passo di Valbona",
+          "to": "Casera Venal",
+          "intermediates": [
+            "Crep Nudo"
+          ]
+        },
+        "3": {
+          "title": "Casera Venal al Bivacco Toffolon",
+          "from": "Casera Venal",
+          "to": "Bivacco Toffolon",
+          "intermediates": []
+        },
+        "5": {
+          "title": "Rifugio Semenza a Tambre",
+          "from": "Rifugio Semenza",
+          "to": "Tambre",
+          "intermediates": []
+        }
+      }
+    },
+    {
+      "trekSlug": "alta-via-dolomiti-8",
+      "trekNumber": 8,
+      "expectedSourceStages": 4,
+      "sourceIndex": "https://www.dolomiti.it/it/itinerari/alte-vie/alta-via-n8"
+    }
+  ]
+}
