@@ -159,6 +159,94 @@ class CellImportTests(unittest.TestCase):
                              for r in graph["routeRelations"]))
         self.assertFalse(manifest["quality"]["routingAllowed"])
 
+    def test_four_cell_growth_reuses_original_two_snapshots_and_preserves_history(self):
+        """Extending the atlas must fetch only new cells, never the same two."""
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            old = cells()
+            original = fixture()
+            expanded = deepcopy(old)
+            expanded["cells"].extend([
+                {"id":"dolomites-northwest",
+                 "bbox":[46.64,12.19,46.68,12.215]},
+                {"id":"dolomites-northeast",
+                 "bbox":[46.64,12.215,46.68,12.24]},
+            ])
+            src = dict(original)
+            connecting = way(41,[4,6,7],
+                             [[12.23,46.611],[12.215,46.64],[12.209,46.651]])
+            src["dolomites-northwest"] = {
+                "elements":[deepcopy(connecting),
+                            way(43,[7,9],[[12.209,46.651],[12.206,46.655]])]}
+            src["dolomites-northeast"] = {
+                "elements":[deepcopy(connecting),
+                            way(44,[6,10],[[12.215,46.64],[12.219,46.652]])]}
+            requested=[]
+            def fetch(bbox):
+                item=next(c for c in load_config(expanded)
+                          if c["bbox"] == list(bbox))
+                requested.append(item["id"])
+                return deepcopy(src[item["id"]])
+            _, old_manifest, _ = run(old, base/"snapshots", base/"out",
+                                     fetch_missing=True, fetcher=fetch)
+            old_hashes = {x["id"]:x["sha256"] for x in old_manifest["cacheCells"]}
+            requested.clear()
+            graph, manifest, reused = run(
+                expanded, base/"snapshots", base/"out",
+                fetch_missing=True, fetcher=fetch)
+            self.assertFalse(reused)
+            self.assertEqual(set(requested),
+                             {"dolomites-northwest","dolomites-northeast"})
+            self.assertEqual(len(requested),2)
+            self.assertEqual(manifest["counts"]["cellsAudited"],4)
+            self.assertEqual(graph["bbox"],[46.6,12.19,46.68,12.24])
+            self.assertEqual(manifest["geographicSampleBbox"],graph["bbox"])
+            self.assertEqual(manifest["counts"]["adjacentCellBorderPairsAudited"],4)
+            self.assertEqual(len(manifest["adjacentCellBorderAudits"]),4)
+            self.assertTrue(manifest["deltaSincePriorDistinctSourceSet"]
+                            ["sourceGeographyChanged"])
+            self.assertTrue(manifest["deltaSincePriorDistinctSourceSet"]
+                            ["newlyObservedWaysNotProofOfOSMCreation"])
+            self.assertGreater(manifest["counts"]
+                               ["sourceNodeJunctionsNearCellBordersObserved"],0)
+            self.assertTrue(all(a["nodeProximityCreatesGraphJoin"] is False
+                                for a in manifest["adjacentCellBorderAudits"]))
+            new_hashes = {x["id"]:x["sha256"] for x in manifest["cacheCells"]}
+            self.assertTrue(all(new_hashes[k]==v for k,v in old_hashes.items()))
+            cache_index=json.loads(
+                (base/"snapshots/current-snapshots-g0.json").read_text())
+            self.assertEqual(len(cache_index["cells"]),4)
+            self.assertTrue(list((base/"out/history").glob("*.json")))
+            requested.clear()
+            _, _, identical=run(expanded,base/"snapshots",base/"out",
+                                fetcher=lambda _:self.fail("Unexpected Overpass"))
+            self.assertTrue(identical)
+            # Narrowing should not silently delete immutable archival snapshots.
+            _, narrow, replay=run(old,base/"snapshots",base/"out",
+                                  fetcher=lambda _:self.fail("Unexpected Overpass"))
+            self.assertFalse(replay)
+            self.assertEqual(narrow["counts"]["cellsAudited"],2)
+            self.assertEqual(len(json.loads(
+                (base/"snapshots/current-snapshots-g0.json").read_text())["cells"]),4)
+
+    def test_same_coordinates_near_border_distinct_node_ids_never_join(self):
+        original=fixture()
+        original["dolomites-west"]["elements"].append(
+            way(111,[500,501],
+                [[12.21495,46.62],[12.215,46.62]]))
+        original["dolomites-east"]["elements"].append(
+            way(112,[502,503],
+                [[12.215,46.62],[12.21505,46.62]]))
+        graph, audit=self.construct(original)
+        self.assertGreaterEqual(audit["counts"]
+                                ["degreeOneNodesNearCellBordersHeldForReview"],2)
+        border=audit["adjacentCellBorderAudits"][0]
+        self.assertEqual(border["exactCrossWayOSMNodeIdNearBorderCount"],0)
+        self.assertTrue(border["degreeOneSourceNodeNearBorderReviewCount"]>=2)
+        self.assertFalse(border["nearBorderMeansPathDiscontinuity"])
+        self.assertFalse(border["accessOrRoutingVerified"])
+        self.assertFalse(graph["routeCatalogueModified"])
+
     def test_config_rejects_overlap_invalid_path_id_and_many_cells(self):
         altered = cells()
         altered["cells"][1]["bbox"][1] = 12.21

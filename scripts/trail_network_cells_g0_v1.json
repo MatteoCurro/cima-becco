@@ -1,14 +1,42 @@
 {
   "schemaVersion": "1.0",
-  "purpose": "Small real G0 overlapping-ways pilot in the Dolomites; no national coverage implied",
+  "purpose": "Extended G0 four-cell contiguous pilot in the Dolomites: bounded northward coverage and exact OSM node audit; no national coverage implied",
   "cells": [
     {
-      "id": "dolomiti-cortina-west-g0",
-      "bbox": [46.6, 12.19, 46.64, 12.215]
+      "id": "dolomiti-cortina-east-g0",
+      "bbox": [
+        46.6,
+        12.215,
+        46.64,
+        12.24
+      ]
     },
     {
-      "id": "dolomiti-cortina-east-g0",
-      "bbox": [46.6, 12.215, 46.64, 12.24]
+      "id": "dolomiti-cortina-northeast-g0",
+      "bbox": [
+        46.64,
+        12.215,
+        46.68,
+        12.24
+      ]
+    },
+    {
+      "id": "dolomiti-cortina-northwest-g0",
+      "bbox": [
+        46.64,
+        12.19,
+        46.68,
+        12.215
+      ]
+    },
+    {
+      "id": "dolomiti-cortina-west-g0",
+      "bbox": [
+        46.6,
+        12.19,
+        46.64,
+        12.215
+      ]
     }
   ],
   "source": "OpenStreetMap Overpass full way/node geom and relation member IDs",
