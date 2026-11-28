@@ -249,6 +249,8 @@ def build_candidates(pat, pat_audit, sat, *,
                     counts["patSourceGeometryCompatible"] += 1
             if not ended:
                 active_source_lines.extend(pat_lines)
+                counts["patNoDataFineGeometryCompared"] += bool(result)
+                counts["patNoDataFineGeometryMissing"] += not bool(pat_lines)
             details.append({
                 "patObjectId": row["sourceIds"]["patObjectId"],
                 "sourceClassId": row["sourceIds"].get("patClassId"),
@@ -264,8 +266,8 @@ def build_candidates(pat, pat_audit, sat, *,
         reverse = _evidence(sat_projected, _segments(active_source_lines))
         if not active_source_lines:
             status = "only_source_rows_with_datafine_review"
-        elif (counts["patGeometryMissing"] == 0 and
-              counts["patGeometryCompared"] == counts["patWithoutDataFine"] and
+        elif (counts["patNoDataFineGeometryMissing"] == 0 and
+              counts["patNoDataFineGeometryCompared"] == counts["patWithoutDataFine"] and
               all(x["geometryCompatibleForReview"] for x in details
                   if x["sourceDataFine"] is None) and
               _positive(reverse)):
