@@ -1,0 +1,101 @@
+name: SAT nominal catalogue SA/SAA/VF historical source G0 audit
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - scripts/audit_sat_nominal_categories_v1.py
+      - tests/test_audit_sat_nominal_categories_v1.py
+      - .github/workflows/test-sat-nominal-categories-g0-v1.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/audit_sat_nominal_categories_v1.py
+      - tests/test_audit_sat_nominal_categories_v1.py
+      - .github/workflows/test-sat-nominal-categories-g0-v1.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: sat-nominal-historical-source-g0-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline nominal catalogue category and source-vintage tests
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_audit_sat_nominal_categories_v1.py' -v
+          python -m compileall -q scripts/audit_sat_nominal_categories_v1.py
+          test -z "$(git status --porcelain -- public/ src/)"
+
+  official-historical-pilot:
+    needs: contract
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare PDF text extraction and original Nov 2026 KML
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if ! command -v pdftotext >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq poppler-utils
+          fi
+          mkdir -p build/sat-2026-snapshot
+          gh run download 46154342017 --repo ${{ github.repository }} \
+            -n sat-trails-source-schema-g0 -D build/sat-2026-snapshot
+          test -s build/sat-2026-snapshot/sat-trails-normalized-g0.json
+      - name: Download as-of 30 Nov 2025 SAT nominal PDF; audit alongside KML 2026
+        run: |
+          set -euo pipefail
+          python scripts/audit_sat_nominal_categories_v1.py \
+            --current-kml build/sat-2026-snapshot/sat-trails-normalized-g0.json \
+            --out build/sat-nominal-catalogue-g0
+      - name: Gate on historical provenance; never promote to current ferrata categories
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from hashlib import sha256
+          from pathlib import Path
+          d=Path('build/sat-nominal-catalogue-g0')
+          report=json.loads((d/'sat-historical-category-audit-g0.json').read_text())
+          source=(d/'source-sat-nominal-catasto-2025.pdf').read_bytes()
+          c=report['counts']
+          assert sha256(source).hexdigest()==report['source']['originalPdfSha256']
+          assert report['source']['historicalAsOf']=='2025-11-30'
+          assert report['source']['currentKmlSourceSha256']
+          assert c['historicalCategoryRecordsParsed']>=500
+          assert report['isPublished'] is False
+          assert report['current2026CategoriesVerified'] is False
+          assert report['quality']['publicationAllowed'] is False
+          assert report['quality']['automaticFerrataClassificationAllowed'] is False
+          assert set(c['historicalCategoryDistribution'])=={'SA','SAA','VF'}
+          print('Historical SAT nominal classification (G0 only):', c)
+          PY
+          test -z "$(git status --porcelain -- public/ src/)"
+      - name: Keep PDF, extraction and review audit exclusively as private CI artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sat-nominal-catalogue-historical-g0
+          path: build/sat-nominal-catalogue-g0/
+          retention-days: 14
+          if-no-files-found: warn
