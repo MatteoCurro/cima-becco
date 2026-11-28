@@ -739,6 +739,174 @@
         "sourceUrl": "https://www.montourdumontblanc.com/it/refuges/rifugio-g-bertone",
         "sourceRelation": "explicitly_named_in_stage_or_official_trek"
       }
+    ],
+    "alta-via-dolomiti-3": [
+      {
+        "name": "Rifugio Vallandro",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.dolomitibelluno.it/en/things-to-do/alte-vie/alta-via-n-3/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "matchedPlaceSlug": "osm-w-103700847"
+      },
+      {
+        "name": "Rifugio Alfonso Vandelli",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.dolomitibelluno.it/en/things-to-do/alte-vie/alta-via-n-3/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "matchedPlaceSlug": "osm-w-200789472"
+      },
+      {
+        "name": "Rifugio Venezia «Alba Maria De Luca»",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.dolomitibelluno.it/en/things-to-do/alte-vie/alta-via-n-3/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "matchedPlaceSlug": "osm-w-383696227"
+      },
+      {
+        "name": "Rifugio Gianpietro Talamini",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.dolomitibelluno.it/en/things-to-do/alte-vie/alta-via-n-3/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "matchedPlaceSlug": "osm-w-383696228"
+      },
+      {
+        "name": "Rifugio Bosconero",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.dolomitibelluno.it/en/things-to-do/alte-vie/alta-via-n-3/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "matchedPlaceSlug": "osm-w-202045127"
+      }
+    ],
+    "itinerario-marchetti": [
+      {
+        "name": "Rifugio Adamello Collini al Bédole",
+        "kind": "rifugio",
+        "role": "stage_start",
+        "sourceUrl": "https://www.sat.tn.it/itinerario-marchetti/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      },
+      {
+        "name": "Rifugio Mandrón «Città di Trento»",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.sat.tn.it/itinerario-marchetti/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      },
+      {
+        "name": "Rifugio Lobbia Alta «Ai Caduti dell’Adamello»",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.sat.tn.it/itinerario-marchetti/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      },
+      {
+        "name": "Rifugio Val di Fumo",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.sat.tn.it/itinerario-marchetti/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      },
+      {
+        "name": "Rifugio Carè Alto «Dante Ongari»",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.sat.tn.it/itinerario-marchetti/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      }
+    ],
+    "sentiero-della-pace-trentino": [
+      {
+        "name": "Rifugio Damiano Chiesa",
+        "kind": "rifugio",
+        "role": "stage_start",
+        "sourceUrl": "https://www.visittrentino.info/it/articoli/trekking-ed-escursioni/sentiero-della-pace-quarto-tratto",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      },
+      {
+        "name": "Rifugio Monte Zugna",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.visittrentino.info/it/articoli/trekking-ed-escursioni/sentiero-della-pace-quarto-tratto",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      },
+      {
+        "name": "Rifugio Achille Papa",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.visittrentino.info/it/articoli/trekking-ed-escursioni/sentiero-della-pace-quarto-tratto",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      },
+      {
+        "name": "Rifugio Lancia",
+        "kind": "rifugio",
+        "role": "stage_start",
+        "sourceUrl": "https://www.visittrentino.info/it/articoli/trekking-ed-escursioni/sentiero-della-pace-quinto-tratto",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      },
+      {
+        "name": "Rifugio Conseria",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.visittrentino.info/it/articoli/trekking-ed-escursioni/sentiero-della-pace-sesto-tratto",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      },
+      {
+        "name": "Rifugio Refavaie",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.visittrentino.info/it/articoli/trekking-ed-escursioni/sentiero-della-pace-sesto-tratto",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "sourceContext": "Il testo turistico distingue l'itinerario originale dalla variante per Rifugio Brentari; non inferire coincidenza dei tracciati."
+      }
+    ],
+    "perimetro-del-trentino": [
+      {
+        "name": "Rifugio Barricata",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-8-da-grigno-a-passo-vezzena/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      },
+      {
+        "name": "Bivacco Busa delle Dodese",
+        "kind": "bivacco",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-8-da-grigno-a-passo-vezzena/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "overnightManaged": false
+      },
+      {
+        "name": "Rifugio Ai Todes-ci alla Predaia",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-17-da-tret-a-mezzocorona/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      }
+    ],
+    "gta-grande-traversata-alpi": [
+      {
+        "name": "Alpeggio Toglie – Posto tappa GTA",
+        "kind": "rifugio",
+        "role": "stage_end",
+        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-44a-susa-stazione-alpe-toglie-mattie",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "overnightManaged": false,
+        "sourceClassification": "Rifugio non gestito, secondo PiemonteOutdoor; disponibilità da verificare"
+      }
+    ],
+    "via-vigilius": [
+      {
+        "name": "Albergo Jocher",
+        "kind": "struttura_ricettiva",
+        "role": "stage_end",
+        "sourceUrl": "https://www.sat.tn.it/via-vigilius-vigilius-weg/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      }
     ]
   }
 }
