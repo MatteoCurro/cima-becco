@@ -9,6 +9,9 @@ from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date
 from html import unescape
+from html.parser import HTMLParser
+from hashlib import sha256
+from math import isfinite
 from pathlib import Path
 from urllib.parse import urlparse
 import json
@@ -153,6 +156,98 @@ def _gpx_link(source,body,tokens):
                 continue
     return urls[0] if len(set(urls))==1 else None
 
+class OfficialGeojsonDownload(HTMLParser):
+    """Read only the feature used by CAI's own 'Download GPX' control."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.features=[]
+
+    def handle_starttag(self,tag,attrs):
+        if tag!="a":
+            return
+        attr=dict(attrs)
+        if "wm_download_link--generate" not in set(attr.get("class","").split()):
+            return
+        feature=attr.get("data-track-feature")
+        if not feature:
+            return
+        self.features.append((gp.clean(attr.get("data-track-name","")),
+                              unescape(feature)))
+
+
+def official_embedded_geojson(stage,body):
+    """Return validated track geometry, not an invented file download link."""
+    parser=OfficialGeojsonDownload()
+    parser.feed(body.decode("utf-8","replace"))
+    own=[raw for name,raw in parser.features
+         if gp.clean(name).casefold()==gp.clean(stage["sourceStageId"]).casefold()]
+    if len(own)!=1:
+        raise ValueError("Official CAI stage lacks a unique matching GeoJSON download feature")
+    encoded=own[0]
+    feat=json.loads(encoded)
+    if not isinstance(feat,dict) or feat.get("type")!="Feature":
+        raise ValueError("Unexpected CAI source track feature")
+    geometry=feat.get("geometry")
+    if not isinstance(geometry,dict):
+        raise ValueError("Official CAI feature missing geometry")
+    kind=geometry.get("type")
+    coords=geometry.get("coordinates")
+    if kind=="LineString":
+        groups=[coords]
+    elif kind=="MultiLineString":
+        groups=coords
+    else:
+        raise ValueError("Unsupported CAI source geometry type: "+str(kind))
+    if not isinstance(groups,list) or not groups or len(groups)>100:
+        raise ValueError("Unexpected CAI geometry segments")
+    parts=[]
+    for group in groups:
+        if not isinstance(group,list) or len(group)<2:
+            continue
+        part=[]
+        for coordinate in group:
+            if not isinstance(coordinate,list) or len(coordinate)<2:
+                raise ValueError("Invalid CAI source coordinates")
+            lon,lat=coordinate[:2]
+            if not all(isinstance(v,(float,int)) and isfinite(v) for v in (lon,lat)):
+                raise ValueError("Invalid CAI source latitude or longitude")
+            if not (-1 <= lon <= 19 and 35 <= lat <= 49.5):
+                raise ValueError("CAI geometry point outside Italian Alps/islands coverage")
+            ele=coordinate[2] if len(coordinate)>2 else None
+            if not isinstance(ele,(int,float)) or not isfinite(ele) or not -200<=ele<=5000:
+                ele=None
+            point=[round(float(lon),6),round(float(lat),6),
+                   round(float(ele),1) if ele is not None else None]
+            if not part or part[-1][:2]!=point[:2]:
+                part.append(point)
+        if len(part)>=2:
+            parts.append(part)
+    parsed=gp.validate_track_parts(parts)
+    parsed["sha256OfficialGeojson"]=sha256(encoded.encode("utf-8")).hexdigest()
+    return parsed
+
+
+def store_embedded_source_track(stage,body,write,tracks_dir):
+    """Save one official CAI geometry in the same normalized track archive."""
+    parsed=official_embedded_geojson(stage,body)
+    slug=gp.slug_for_track(stage)
+    path=tracks_dir/"sentiero-italia"/(slug+".json")
+    rel="/data/trekking-tracks/sentiero-italia/"+slug+".json"
+    payload={"schemaVersion":"1.0","sourceStageId":stage["sourceStageId"],
+             "sourceUrl":stage["sourceUrl"],
+             "sourceGeometryFormat":"official_embedded_geojson",**parsed}
+    if write:
+        path.parent.mkdir(parents=True,exist_ok=True)
+        raw=json.dumps(payload,ensure_ascii=False,separators=(",",":"))+"\n"
+        if not path.exists() or path.read_text(encoding="utf-8")!=raw:
+            path.write_text(raw,encoding="utf-8")
+    return {"geometryPath":rel,"sourceUrl":stage["sourceUrl"],
+            "sourceGeometryFormat":"official_embedded_geojson",
+            **{k:parsed.get(k) for k in
+               ("distanceKmDerived","gainMDerived","lossMDerived",
+                "elevationAvailable","originalPointCount","sha256OfficialGeojson")}}
+
+
 def enrich_detail(row,body):
     tokens=gp.parse_html(body)
     output=dict(row)
@@ -222,6 +317,7 @@ def run(write=False, max_details=MAX_DETAILS_PER_RUN,
         all_rows[row["sourceStageId"]]={**row,**{
             k:v for k,v in saved.items() if k not in ("sourceOrder","sourceIndex")}}
     pending=[row for row in all_rows.values() if not row.get("detailVerified")]
+    tracks=dict(prior.get("tracks",{}))
     pending.sort(key=stage_priority)
     # The original 18 SAT stages already have independent, source-checked
     # descriptions; CAI matching rows are still indexed but not auto-promoted.
@@ -234,13 +330,23 @@ def run(write=False, max_details=MAX_DETAILS_PER_RUN,
         for future in as_completed(futures):
             s=futures[future]
             try:
-                enriched=enrich_detail(s,future.result())
+                body=future.result()
+                enriched=enrich_detail(s,body)
                 if not enriched["detailVerified"]:
                     errors.append(s["sourceStageId"]+": official detail missing metric/endpoints")
+                else:
+                    key="sentiero-italia|"+s["sourceStageId"]
+                    try:
+                        meta=store_embedded_source_track(enriched,body,write,tracks_dir)
+                        if meta:
+                            tracks[key]=meta
+                    except Exception as geo_error:
+                        # Preserve valid stage technical metadata while the
+                        # separately validated official geometry is unavailable.
+                        errors.append(key+" official embedded GeoJSON: "+str(geo_error))
                 all_rows[s["sourceStageId"]]=enriched
             except Exception as exc:
                 errors.append(s["sourceStageId"]+": "+str(exc))
-    tracks=dict(prior.get("tracks",{}))
     candidates=[row for row in all_rows.values()
                 if row.get("detailVerified") and row.get("gpxUrl") and
                 "sentiero-italia|"+row["sourceStageId"] not in tracks]
