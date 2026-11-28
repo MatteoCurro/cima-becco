@@ -105,6 +105,14 @@ class DolomitiStageEditionTests(unittest.TestCase):
             "da 7 ore a 7 ore e 30 minuti a seconda del percorso scelto"),
             (420,450))
 
+    def test_ambiguous_alternative_overnight_destination_stays_g0(self):
+        source="Bivacco Toffolon al Rifugio Semenza – Bivacco Lastè"
+        start,end,parts,note=imp.endpoint_title(source)
+        self.assertIsNone(start)
+        self.assertIsNone(end)
+        self.assertTrue(note)
+        self.assertIn("Rifugio Semenza",parts[0])
+
     def test_missing_or_duplicate_official_source_rows_fail_closed(self):
         p=DOC["projects"][0]
         good=fixture(p)
