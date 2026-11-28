@@ -73,7 +73,7 @@ class MeranoStages(unittest.TestCase):
             b"<p>Montaccio</p>",b"<p>Nuova Destinazione</p>"))
         self.assertTrue(alternative["sourceIndexEndpointDifference"])
         self.assertEqual(alternative["sourceIndexTo"],"Montaccio")
-        with self.assertRaisesRegex(ValueError,"own itinerary disagree"):
+        with self.assertRaisesRegex(ValueError,"destination/itinerary disagree"):
             imp.parse_detail(first,details(first).replace(
                 b"<p>Montaccio</p>",b"<p>Nuova Destinazione</p>"))
 
