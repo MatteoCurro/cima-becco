@@ -2,7 +2,7 @@
 
 **Versione:** 1.0 · **Data:** 27 novembre 2026 · **Stato:** specifica funzionale canonica per la progettazione futura, non inventario di dati già pubblicati.  
 **Ambito:** montagne, outdoor a piedi, arrampicata e territorio alpino; Italia e aree confinanti.  
-**Documenti collegati:** [Architettura UI](ARCHITECTURE.md), [fonti escursionistiche](FONTI_ESCURSIONISTICHE.md), tassonomia sperimentale della PR #7 e audit delle fonti della PR #8.
+**Documenti collegati:** [Architettura UI](ARCHITECTURE.md), [fonti escursionistiche](FONTI_ESCURSIONISTICHE.md), [Bibbia Community, Profili e Social](COMMUNITY_PROFILI_E_SOCIAL.md), tassonomia sperimentale della PR #7 e audit delle fonti della PR #8.
 
 > **Regola di progetto:** Cima Becco è un **atlante di conoscenza della montagna**, non un catalogo di tracce. Prima di disegnare una sezione UI bisogna definirne dati, relazioni, fonte, disponibilità e aggiornamento. Un solo motore di ricerca/mappa e un solo sistema visivo; le sezioni delle schede sono modulari.
 
@@ -239,6 +239,8 @@ Per le fotografie, la pagina attribuisce ogni media visibile alla sua **scheda c
 ## 8. Rete sentieristica: sentiero, tratto e infrastruttura
 
 Il **sentiero** è l'elemento del **grafo fisico**; l'**itinerario** è una sequenza di segmenti. Relazione OSM hiking ≠ escursione ufficiale percorribile. Non sono richiesti nuovi GPX per l'arricchimento di schede SEO, ma la geometria resta necessaria alla verifica delle connessioni e al routing.
+
+**Invariante futura community:** un GPX personale o una registrazione GPS dell'utente **non è** un tratto ufficiale, un nuovo itinerario Atlas o una prova automatica di percorrenza/sicurezza. I matching con i sentieri censiti saranno relazioni tipizzate in un **backend community separato**, senza mutare identificativi, facts, quality gate, dati degli importatori o permalink. Contratto completo: [Bibbia Community](COMMUNITY_PROFILI_E_SOCIAL.md), §§2–3.
 
 **Pilot G0 rete fisica e scelta di priorità (28/11/2026).** Prima del completamento di valli/cascate/punti panoramici, realizzare la **rete sentieristica** e successivamente itinerari, Alte Vie e ferrate (sequenza nel Piano importatori). Non confondere i **12.647 tracciati da relazioni OSM** del `routes-manifest.json` al 28/11 con altrettanti tratti connessi di rete: il sistema legacy `import_osm_routes.py` / `harvest_routes.py` deve rimanere operativo e non va sovrascritto dal primo pilota. `route=hiking`, `route=foot` e `route=via_ferrata` sono **relazioni descrittive**; `highway=path/footway/track/steps` e `highway=via_ferrata` sono **way fisiche** con geometria e ID di nodo propri. `ref` sulla relation non si attribuisce implicitamente ad ogni way, né rende certificato CAI il tracciato.
 
@@ -500,7 +502,7 @@ Include tutti i campi della via monotiro più:
 
 **Media e biografie:** verificare ogni immagine con Commons `imageinfo/extmetadata` (autore/licenza/URL HTTPS) e relazione con il soggetto tramite **P18 su QID umano**. Attenzione: **P18 non dimostra da solo che l'immagine sia un ritratto**; può essere il manifesto di una mostra, un monumento o un'opera. Mantenere anche tali media collegati all'entità, ma usare `portraitCandidate=false` e `needsPortraitReview=true` per impedirne l'uso come avatar. Estratti Wikipedia solo dopo `pageprops.wikibase_item == QID`, conservando licenza CC BY-SA, titolo e URL. Non dedurre immagini dalla somiglianza del nome né generare ritratti. I crediti, inclusi quelli dei personaggi, sono accentrati in `/fonti-e-crediti/`. L'assenza di una foto non è un gate per escludere una persona realmente documentata; non importare contatti privati, indirizzi, residenze attuali di viventi o contenuti sensibili non necessari.
 
-**Profili unificati e rivendicazione futura:** il modello Persona prepara l'interfaccia di profilo pubblico condivisibile con i profili della community, ma **non crea utenti, non collega automaticamente account, non abilita rivendicazioni e non rende le schede biografiche G1 indicizzabili**. `claim.status=not_enabled` e `verifiedUserId=null`; qualsiasi procedura futura esigerà verifica di identità, assenso esplicito e moderazione, distinguendo persona vivente, biografia storica ed eventuali curatori/eredi. Una rivendicazione non deve sovrascrivere facts o relazioni storiche di fonte documentata: contributi e attributi verificati restano separati. Le prime ascensioni e gli apritori delle vie potranno usare gli stessi `personId/QID`, ma solo dopo conferma su fonte pertinente.
+**Profili unificati e rivendicazione futura:** il modello Persona prepara l'interfaccia di profilo pubblico condivisibile con i profili della community, ma **non crea utenti, non collega automaticamente account, non abilita rivendicazioni e non rende le schede biografiche G1 indicizzabili**. `claim.status=not_enabled` e `verifiedUserId=null`; qualsiasi procedura futura esigerà verifica di identità, assenso esplicito e moderazione, distinguendo persona vivente, biografia storica ed eventuali curatori/eredi. Una rivendicazione non deve sovrascrivere facts o relazioni storiche di fonte documentata: contributi e attributi verificati restano separati. Le prime ascensioni e gli apritori delle vie potranno usare gli stessi `personId/QID`, ma solo dopo conferma su fonte pertinente. Ulteriori invarianti su claim, ruoli e consensi in [Bibbia Community](COMMUNITY_PROFILI_E_SOCIAL.md), §§2, 4, 9.
 
 
 ## 22. Parchi naturali, aree protette e regolamenti
@@ -558,6 +560,8 @@ Campi: alertId, subjectIds[], affectedGeometry/sections, kind (chiusura, nidific
 
 Utente/consenso, resourceId, tipo (correzione, foto, apertura aggiornata, segnalazione danno, commento, recensione), contenuto, createdAt, coordinate se necessarie, stato moderazione, evidenze, validUntil, privacy e licenceConsent. Non fondere automaticamente una segnalazione non verificata con i dati ufficiali. Backend separato da archivio statico; Supabase solo se servono account, file e moderazione.
 
+**Contratto community 28/11/2026 (futuro, non attivo):** distinguere **sentiero fisico, itinerario Atlas, percorso pianificato dall'utente e attività GPS registrata**. Ogni community route/activity possiede ID, privacy, provenienza e qualità indipendenti; link ad Atlas solo tramite relazione tipizzata con metodo, versione, stato e revisione, senza promozione automatica a facts ufficiali. La scheda sentiero/ferrata/itinerario potrà esporre un **modulo opzionale, lazy e opt-in** con attività pubbliche collegate, utenti consenzienti e varianti chiaramente etichettate come community; assenza o guasto del backend non altera scheda, mappa, sitemap né quality gate. Le attività e i percorsi community sono privati per default, noindex per default e non aggiungono URL Atlas; la revoca della visibilità ritira le proiezioni. Profili, rivendicazioni, gamification e condivisione immagini sono governati dalla [Bibbia Community](COMMUNITY_PROFILI_E_SOCIAL.md), che **non autorizza modifiche agli importatori correnti**.
+
 ---
 
 ## 28. Sezioni/layout riutilizzabili per tutte le tipologie
@@ -571,6 +575,7 @@ Utente/consenso, resourceId, tipo (correzione, foto, apertura aggiornata, segnal
 | HistoryBlock | testo originale e riferimenti | fatti storici con fonte | territorio, trekking, vie |
 | IdentityAndOperations | recapiti, orari, proprietà, posti letto | almeno un fatto operativo valido | rifugi, palestre |
 | RoutesList | relazioni typed e quality | relazioni effettivamente esistenti | luoghi, rifugi, cime |
+| CommunityActivityPanel (futuro) | ID Atlas stabile, API di collegamenti revisionati, visibilità e consensi | almeno un collegamento pubblicabile; fallback invisibile | sentieri, itinerari, ferrate, eventuali altre schede |
 | StageList | array di tappe ordinate e ufficialità | almeno una tappa | grandi trekking |
 | RouteTechnical | grado, bolts, rinvii, soste, corde | vie; campi mancanti visibili come "Non disponibile" | arrampicata |
 | PitchTable | array pitches reali | solo multipitch con tiri censiti | vie |
