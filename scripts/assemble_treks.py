@@ -367,8 +367,14 @@ def _harvested_stage_editorial(trek, row, track):
     if row.get("reportedDifficulty"):
         metrics.append(f"valutazione della fonte: {row['reportedDifficulty']}")
     data = "; ".join(metrics)
+    region=row.get("sourceRegion")
+    municipality=row.get("sourceMunicipality")
+    place_note=(
+        f"La fonte colloca questa tappa nella regione {region}"
+        + (f", con riferimento amministrativo a {municipality}" if municipality else "")
+        + ". " if region else "")
     description=(
-        f"{sid}: da {start} a {end}. Questa tappa appartiene a {trek['title']} e segue la successione "
+        f"{sid}: da {start} a {end}. {place_note}Questa tappa appartiene a {trek['title']} e segue la successione "
         f"riportata da {provider}. La partenza e l'arrivo identificano questa specifica giornata, "
         f"non l'intero attraversamento: consulta la tappa precedente e quella successiva per "
         f"organizzare le soste e il proseguimento. "
