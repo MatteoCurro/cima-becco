@@ -488,7 +488,19 @@ def _attach_official_harvest(projects, harvest, places=None):
                 # CAI indexes the same SAT codes. Keep the SAT dossier and
                 # source facts; only attach published CAI ordering evidence.
                 if slug=="sentiero-italia" and row.get("sourceOrder"):
-                    indexed[row["sourceStageId"]]["sourceOrder"]=row["sourceOrder"]
+                    hit=indexed[row["sourceStageId"]]
+                    # A matching code alone is not enough to reconcile two
+                    # independent publishers. Preserve SAT sequencing if the
+                    # same official ID names different stage endpoints.
+                    def same_name(left,right):
+                        def canonical(value):
+                            value=unicodedata.normalize("NFKD",str(value or ""))
+                            value="".join(ch for ch in value if not unicodedata.combining(ch))
+                            return re.sub(r"[^a-z0-9]+"," ",value.casefold()).strip()
+                        return bool(left and right and canonical(left)==canonical(right))
+                    if (same_name(hit.get("from"),row.get("from")) and
+                            same_name(hit.get("to"),row.get("to"))):
+                        hit["sourceOrder"]=row["sourceOrder"]
                 continue
             # The central CAI index is only G0. Publish an independent
             # stage page after its detail provides both endpoints and metrics.
