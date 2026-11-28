@@ -63,6 +63,8 @@ def pace_sat_request():
 
 ALLOWED_HOSTS = {"www.regione.vda.it", "regione.vda.it",
                  "balteus.lovevda.it",
+                 "www.dolomitibrentatrek.it", "dolomitibrentatrek.it",
+                 "www.visittrentino.info", "visittrentino.info",
                  "www.piemonteoutdoor.it", "piemonteoutdoor.it",
                  "sentieri.sat.tn.it",
                  "sentieroitalia.cai.it",
@@ -390,6 +392,12 @@ def get_sources(sat_file=SAT, fetcher=fetch, only=None, cached_projects=None):
         regional, issues = discover_vda(fetcher, cached_projects)
         stages.update(regional)
         errors.extend(issues)
+    if only in (None, "dbt"):
+        from import_dbt_official_stages_v1 import run as discover_dbt
+        brenta,issues = discover_dbt(fetcher, cached_projects)
+        if brenta:
+            stages["dolomiti-brenta-trek"]=brenta
+        errors.extend("Dolomiti Brenta Trek: "+x for x in issues)
     if only in (None, "cammino"):
         try:
             stages["cammino-balteo"] = discover_cammino(fetcher(CAMMINO_URL))
@@ -458,7 +466,8 @@ def run(write=False, only=None, output=OUTPUT, tracks_dir=TRACKS, sat_file=SAT, 
     projects = {k: list(v) for k, v in prior.get("projects", {}).items()}
     for project, rows in observed.items():
         if project not in ("cammino-balteo", "gta-grande-traversata-alpi",
-                            "alta-via-valle-aosta-1", "alta-via-valle-aosta-2"):
+                            "alta-via-valle-aosta-1", "alta-via-valle-aosta-2",
+                            "dolomiti-brenta-trek"):
             continue
         existing = {r["sourceStageId"]: r for r in projects.get(project, [])}
         for row in rows:
@@ -499,6 +508,6 @@ def run(write=False, only=None, output=OUTPUT, tracks_dir=TRACKS, sat_file=SAT, 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--write", action="store_true")
-    parser.add_argument("--only", choices=("sat", "cammino", "gta", "vda"))
+    parser.add_argument("--only", choices=("sat", "cammino", "gta", "vda", "dbt"))
     args = parser.parse_args()
     run(write=args.write, only=args.only)

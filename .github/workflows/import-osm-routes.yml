@@ -9,6 +9,9 @@ on:
       - scripts/assemble_treks.py
       - scripts/import_trekking_stage_gpx_v1.py
       - scripts/import_vda_alte_vie_v1.py
+      - scripts/import_dbt_official_stages_v1.py
+      - scripts/trekking_dbt_official_sources_v1.json
+      - tests/test_import_dbt_official_stages_v1.py
       - scripts/audit_trekking_coverage_v1.py
       - scripts/import_cai_sentiero_italia_v1.py
       - tests/test_import_cai_stage_v1.py
@@ -54,8 +57,9 @@ jobs:
           python -m unittest discover -s tests -p 'test_assemble_treks.py' -v
           python -m unittest discover -s tests -p 'test_import_trekking_stage_gpx_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_vda_alte_vie_v1.py' -v
+          python -m unittest discover -s tests -p 'test_import_dbt_official_stages_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_cai_stage_v1.py' -v
-      - name: Importa tappe ufficiali e GPX con cache (SAT, Balteo, GTA, Alte Vie VDA)
+      - name: Importa tappe ufficiali e GPX con cache (SAT, Balteo, GTA, Alte Vie VDA, Dolomiti Brenta Trek)
         run: python scripts/import_trekking_stage_gpx_v1.py --write
       - name: Arricchisci catalogo CAI SICAI (due batch con checkpoint indipendenti)
         id: cai_harvest
