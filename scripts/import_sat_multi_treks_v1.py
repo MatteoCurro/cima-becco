@@ -102,7 +102,8 @@ def numbers_in_row(row,project):
                 "reportedLossM":int(down.group(1)) if down else None,
                 "reportedDurationMinutes":hrs[0] if len(hrs)==1 else None,
                 "reportedDurationMinMinutes":min(hrs) if len(hrs)>1 else None,
-                "reportedDurationMaxMinutes":max(hrs) if len(hrs)>1 else None}
+                "reportedDurationMaxMinutes":max(hrs) if len(hrs)>1 else None,
+                "reportedDifficulty":clean(row[4]) if len(row)>4 else None}
     if len(row)<7: raise ValueError("SAT source table missing metrics")
     dist=numeric(row[-4])
     gain=numeric(row[-3])
@@ -136,7 +137,10 @@ def verify_row(source,actual,project):
         if not key.startswith("reported") or expected is None:
             continue
         current=observed.get(key)
-        if current is None or abs(float(expected)-float(current))>0.02:
+        if key=="reportedDifficulty":
+            if not current or norm(current)!=norm(expected):
+                return False,f"{key} discrepancy: source row {current} != snapshot {expected}"
+        elif current is None or abs(float(expected)-float(current))>0.02:
             return False,f"{key} discrepancy: source row {current} != snapshot {expected}"
     return True,None
 
