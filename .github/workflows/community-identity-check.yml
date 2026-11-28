@@ -1,0 +1,45 @@
+name: Verify community identity foundation
+
+on:
+  pull_request:
+    paths:
+      - 'src/lib/communityAccess.ts'
+      - 'src/components/AuthModal.tsx'
+      - 'src/components/AuthModal.test.tsx'
+      - 'src/components/PublicProfilePage.tsx'
+      - 'src/components/PublicProfilePage.test.tsx'
+      - 'docs/sql/community_identity_v1.sql'
+      - 'docs/COMMUNITY_ACCOUNT_SETUP.md'
+      - '.github/workflows/community-identity-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: community-identity-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install
+        run: npm ci
+      - name: TypeScript
+        run: npm run typecheck
+      - name: Auth and privacy regression tests
+        run: npm run test -- src/components/AuthModal.test.tsx src/components/PublicProfilePage.test.tsx
+      - name: Production build (no deploy, no importers)
+        env:
+          VITE_BASE: /
+          VITE_SITE_URL: https://www.cimabecco.it
+          SITE_URL: https://www.cimabecco.it
+          VITE_COMMUNITY_ACCOUNTS_ENABLED: 'false'
+        run: npm run build
