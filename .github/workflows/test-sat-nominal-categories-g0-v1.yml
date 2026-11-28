@@ -82,7 +82,12 @@ jobs:
           assert sha256(source).hexdigest()==report['source']['originalPdfSha256']
           assert report['source']['historicalAsOf']=='2025-11-30'
           assert report['source']['currentKmlSourceSha256']
-          assert c['historicalCategoryRecordsParsed']>=500
+          assert c['pdfRowsWithCode']==1081
+          assert c['historicalCategoryRecordsParsed']==1081
+          assert c['historicalCategoryDistribution']=={'SA':870,'SAA':142,'VF':69}
+          assert c['historicalCategoriesNumericallyEqualPublic2026Summary'] is True
+          assert c['historicalCategoryRowsForReview']<=20
+          assert report['source']['historicalCategoryExtractionMethod']=='fixed_source_pdf_column_bbox_v1'
           assert report['isPublished'] is False
           assert report['current2026CategoriesVerified'] is False
           assert report['quality']['publicationAllowed'] is False
