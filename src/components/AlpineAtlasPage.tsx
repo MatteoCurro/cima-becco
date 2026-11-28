@@ -404,7 +404,7 @@ function TrekDetail({ trek, onBack }: { trek: TrekProject; onBack: string }) {
                 {(stage.reportedDurationMinutes!==undefined||stage.reportedGainM!==undefined||
                   stage.reportedLossM!==undefined||stage.reportedDifficulty)&&
                   <p className="cb-location-muted-note">
-                    {stage.reportedDurationMinutes!==undefined?Math.floor(stage.reportedDurationMinutes/60)+' h '+String(stage.reportedDurationMinutes%60).padStart(2,'0')+' min · ':''}
+                    {typeof stage.reportedDurationMinutes==='number'?Math.floor(stage.reportedDurationMinutes/60)+' h '+String(stage.reportedDurationMinutes%60).padStart(2,'0')+' min · ':''}
                     {typeof stage.reportedGainM==='number'?'↑ '+stage.reportedGainM+' m · ':''}
                     {typeof stage.reportedLossM==='number'?'↓ '+stage.reportedLossM+' m · ':''}
                     {stage.reportedDifficulty?'Difficoltà fonte: '+stage.reportedDifficulty:''}
