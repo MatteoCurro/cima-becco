@@ -452,7 +452,7 @@ def _compile_harvested_stage(trek, row, tracks, places):
          "routeSlugs":[]}
     if track:
         obj.update({k:track.get(k) for k in
-                   ("geometryPath","distanceKmDerived","gainMDerived",
+                   ("geometryPath","sourceGeometryFormat","distanceKmDerived","gainMDerived",
                     "lossMDerived","elevationAvailable","originalPointCount")})
         obj["quality"]["sourceGpxGeometryValidated"]=True
     else:
@@ -475,7 +475,7 @@ def _attach_official_harvest(projects, harvest, places=None):
             track=tracks.get(slug+"|"+s["sourceStageId"])
             if track and (DATA/track["geometryPath"].lstrip("/").removeprefix("data/")).is_file():
                 s.update({k:track.get(k) for k in
-                          ("geometryPath","distanceKmDerived","gainMDerived","lossMDerived",
+                          ("geometryPath","sourceGeometryFormat","distanceKmDerived","gainMDerived","lossMDerived",
                            "elevationAvailable","originalPointCount")})
                 s["quality"]["sourceGpxGeometryValidated"]=True
         extra=harvest.get("projects",{}).get(slug,[])
