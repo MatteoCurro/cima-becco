@@ -87,6 +87,11 @@ def endpoint_title(title):
             return parts[0],parts[-1],parts[1:-1],None
         return None,None,parts, "Multi-place source title: stage end needs explicit review"
     first,last=parts
+    # The left side can itself contain a second named shelter ("Bivacco
+    # Toffolon al Rifugio Semenza – Bivacco Lastè"): that is a multi-stop,
+    # potentially alternative overnight plan, not one departure point.
+    if re.search(r"\b(?:al|a)\s+(?:rifugio|bivacco|casera|malga)\b",first,re.I):
+        return None,None,parts,"Left-hand source title names multiple shelters"
     # Descriptive postpositions qualify the route, not the endpoint's name.
     # Source titles explicitly separate destination from route note with
     # "attraverso/lungo/per" (e.g. Feltre–Malga Pàoda attraverso Monte Tomatico).
