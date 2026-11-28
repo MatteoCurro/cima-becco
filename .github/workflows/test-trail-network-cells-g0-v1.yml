@@ -62,7 +62,8 @@ jobs:
           key: cima-osm-cells-g0-${{ runner.os }}-${{ hashFiles('scripts/trail_network_cells_g0_v1.json') }}-${{ github.run_id }}
           restore-keys: |
             cima-osm-cells-g0-${{ runner.os }}-${{ hashFiles('scripts/trail_network_cells_g0_v1.json') }}-
-      - name: Fetch 2 bounded adjacent original OSM cells only (no schedule)
+            cima-osm-cells-g0-${{ runner.os }}-
+      - name: Extend to 4 bounded adjacent cells using prior cached snapshots (no cron)
         env:
           REFRESH_OSM: ${{ inputs.refresh_osm }}
         run: |
@@ -107,7 +108,7 @@ jobs:
           assert graph['isPublished'] is False
           assert graph['sourceSnapshotSha256']==m['derivedCombinedSourceSha256']
           assert graph['counts']['waysAccepted']>=5
-          assert m['counts']['cellsAudited']==2
+          assert m['counts']['cellsAudited']==4
           assert all(cell['originalElements']['acceptedPhysicalWays']>=1
                      for cell in m['cacheCells'])
           assert m['counts']['quarantinedConflictingWays']>=0
@@ -120,6 +121,18 @@ jobs:
           assert m['counts']['waysSeenInMultipleCells']>=1
           assert m['counts']['overlapRepeatedWayAppearances']>=1
           assert m['counts']['crossCellOSMNodeEvidenceCount']>=1
+          assert m['counts']['adjacentCellBorderPairsAudited']==4
+          assert m['geographicSampleBbox']==[46.6, 12.19, 46.68, 12.24]
+          assert graph['bbox']==m['geographicSampleBbox']
+          assert len(m['adjacentCellBorderAudits'])==4
+          assert m['quality']['sourceBoundaryDegreeOneProvesDiscontinuity'] is False
+          assert m['quality']['nearbyCoordinateCreatesNewOSMNode'] is False
+          assert all(p['allGeometryOnlyCandidates'] is True
+                     and p['accessOrRoutingVerified'] is False
+                     and p['nodeProximityCreatesGraphJoin'] is False
+                     and p['nearBorderMeansPathDiscontinuity'] is False
+                     for p in m['adjacentCellBorderAudits'])
+          assert m['deltaSincePriorDistinctSourceSet']['newlyObservedWaysNotProofOfOSMCreation'] is True
           assert len(set(e['id'] for e in graph['segments']))==len(graph['segments'])
           assert all(e['quality']['topologyMethod']=='exact_OSM_node_id'
                      and e['quality']['safetyVerified'] is False
@@ -133,6 +146,7 @@ jobs:
               assert sha256(canonical_source_json(source).encode()).hexdigest()==cell['sha256']
           print('OSM real adjacent-cell G0 report:',m['counts'])
           print('Source delta first run:',m['deltaSincePriorDistinctSourceSet'])
+          print('Four-cell border audit:', m['adjacentCellBorderAudits'])
           print('Quarantined conflicting source IDs:',[
               (c['osmType'], c['osmId'], c['reason'], c['variants'])
               for c in m['quarantinedSourceObjectEvidence'][:20]])
