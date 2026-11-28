@@ -90,9 +90,14 @@ def capability_layers(xml_bytes):
         matches = [name for name in layers if
                    re.search(rf"(^|[^A-Z0-9]){key}([^A-Z0-9]|$)",
                              name.upper())]
-        if len(matches) != 1:
+        # Actual official WFS advertises both FC1_latest and FC1_optimized.
+        # Prefer the explicitly named source's "latest" variant; never
+        # silently infer that "optimized" is equivalent or authoritative.
+        preferred = [name for name in matches if name.split(":")[-1].upper() == key + "_LATEST"]
+        selected = preferred if len(preferred) == 1 else matches
+        if len(selected) != 1:
             raise ValueError(f"WFS {key} advertised layer ambiguous/missing: {matches[:8]}")
-        mapping[key] = matches[0]
+        mapping[key] = selected[0]
     if mapping["FC1"] == mapping["FC2"]:
         raise ValueError("FC1 and FC2 cannot be one source feature layer")
     return mapping, layers
