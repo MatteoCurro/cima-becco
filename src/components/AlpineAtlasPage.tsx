@@ -551,9 +551,9 @@ function TrekDetail({ trek, onBack }: { trek: TrekProject; onBack: string }) {
             {trek.stageScope&&<p className="cb-location-muted-note">Ambito dell'elenco: {trek.stageScope}</p>}
             <div className="cb-atlas-routes">{(trek.documentedStages??[]).map(stage=>
               <div key={stage.sourceStageId} className="cb-trek-stage-entry">
-                <a href={`${import.meta.env.BASE_URL}trekking/${encodeURIComponent(trek.slug)}/${encodeURIComponent(stage.slug)}/`}>
+                {stage.slug?<a href={`${import.meta.env.BASE_URL}trekking/${encodeURIComponent(trek.slug)}/${encodeURIComponent(stage.slug)}/`}>
                   <strong>TAPPA {stage.number} · {stage.sourceStageId} ↗</strong>
-                </a>
+                </a>:<strong>TAPPA {stage.number} · {stage.sourceStageId}</strong>}
                 {stage.from&&stage.to&&<p>{stage.from} → {stage.to}</p>}
                 {(stage.reportedDurationMinutes!==undefined||stage.reportedGainM!==undefined||
                   stage.reportedLossM!==undefined||stage.reportedDifficulty)&&
@@ -568,9 +568,9 @@ function TrekDetail({ trek, onBack }: { trek: TrekProject; onBack: string }) {
               </div>)}
               {(trek.documentedVariants??[]).map(stage=>
                 <div key={stage.sourceStageId} className="cb-trek-stage-entry">
-                  <a href={`${import.meta.env.BASE_URL}trekking/${encodeURIComponent(trek.slug)}/${encodeURIComponent(stage.slug)}/`}>
+                  {stage.slug?<a href={`${import.meta.env.BASE_URL}trekking/${encodeURIComponent(trek.slug)}/${encodeURIComponent(stage.slug)}/`}>
                     <strong>VARIANTE TAPPA {stage.number} · {stage.variantLabel} ↗</strong>
-                  </a>
+                  </a>:<strong>VARIANTE TAPPA {stage.number} · {stage.variantLabel}</strong>}
                   <a href={stage.sourceUrl} target="_blank" rel="noopener noreferrer">Fonte e variante ↗</a>
                   {stage.gpxUrl&&<a href={stage.gpxUrl} target="_blank" rel="noopener noreferrer"> GPX della variante ↗</a>}
                 </div>)}
@@ -597,7 +597,7 @@ function TrekDetail({ trek, onBack }: { trek: TrekProject; onBack: string }) {
             :null}
           {(trek.documentedStages??[]).some(stage=>(stage.accommodations??[]).length>0)&&
             <div className="cb-atlas-routes">
-              {(trek.documentedStages??[]).filter(stage=>(stage.accommodations??[]).length>0).map(stage=>
+              {(trek.documentedStages??[]).filter(stage=>Boolean(stage.slug)&&(stage.accommodations??[]).length>0).map(stage=>
                 <div key={stage.slug} className="cb-trek-stage-entry">
                   <a href={String(import.meta.env.BASE_URL)+'trekking/'+encodeURIComponent(trek.slug)+'/'+encodeURIComponent(stage.slug)+'/'}><strong>Tappa {stage.number}: {stage.from} → {stage.to} ↗</strong></a>
                   <p>{(stage.accommodations??[]).map(x=>x.name).join(' · ')}</p>
