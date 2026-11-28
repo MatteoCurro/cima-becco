@@ -1,5 +1,6 @@
 """CAI Sentiero Italia source card, stage detail and publisher gate regression."""
 import json
+from html import escape
 import sys
 import unittest
 from pathlib import Path
@@ -80,6 +81,35 @@ class CaiStagesTests(unittest.TestCase):
         self.assertTrue(result["gpxUrl"].endswith("sicai-z001.gpx"))
         self.assertNotIn("Original narrative",str(result))
         self.assertFalse(cai.enrich_detail(row,b"<p>From: Paese 1</p><p>To: Rifugio 2</p>")["detailVerified"])
+
+    def test_official_download_button_provides_source_geojson(self):
+        # CAI's real button uses href="#" with a data-track-feature JSON;
+        # JavaScript converts this verified geometry into a GPX in browser.
+        row=cai.discover_index(list_markup().encode())[0]
+        feature={"type":"Feature","geometry":{"type":"MultiLineString","coordinates":[
+            [[7.0,45.0,1000],[7.01,45.01,1040]],
+            [[7.02,45.02,1040],[7.03,45.03,1050]]
+        ]},"properties":{"name":"SI Z001"}}
+        encoded=escape(json.dumps(feature),quote=True)
+        html=('<a href="#" class="wm_download_link--generate" '
+              'data-track-feature="'+encoded+'" data-track-name="SI Z001">'
+              'Download GPX</a>').encode()
+        result=cai.official_embedded_geojson(row,html)
+        self.assertEqual(len(result["parts"]),2)
+        self.assertTrue(result["elevationAvailable"])
+        self.assertEqual(result["originalPointCount"],4)
+        self.assertGreater(result["distanceKmDerived"],2.0)
+        self.assertEqual(len(result["sha256OfficialGeojson"]),64)
+        self.assertEqual(result["gainMDerived"],50)
+        with self.assertRaisesRegex(ValueError,"unique matching"):
+            cai.official_embedded_geojson(
+                {**row,"sourceStageId":"SI Z002"},html)
+        feature["geometry"]["coordinates"][0][1]=[112.0,45.01,1040]
+        invalid=('<a href="#" class="wm_download_link--generate" '
+                'data-track-feature="'+escape(json.dumps(feature),quote=True)+
+                '" data-track-name="SI Z001">Download GPX</a>').encode()
+        with self.assertRaises(ValueError):
+            cai.official_embedded_geojson(row,invalid)
 
     def test_only_detailed_stages_become_pages_without_breaking_sat_sequence(self):
         reg=json.loads(asm.REGISTRY.read_text(encoding="utf-8"))
