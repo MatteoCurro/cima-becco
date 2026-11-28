@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - scripts/assemble_treks.py
+      - scripts/import_trekking_stage_gpx_v1.py
+      - tests/test_import_trekking_stage_gpx_v1.py
       - scripts/trekking_source_registry_v1.json
       - scripts/trekking_stage_sources_v1.json
       - scripts/trekking_stage_editorial_it_v1.json
@@ -18,6 +20,8 @@ on:
     branches: [main]
     paths:
       - scripts/assemble_treks.py
+      - scripts/import_trekking_stage_gpx_v1.py
+      - tests/test_import_trekking_stage_gpx_v1.py
       - scripts/trekking_source_registry_v1.json
       - scripts/trekking_stage_sources_v1.json
       - scripts/trekking_stage_editorial_it_v1.json
@@ -44,6 +48,7 @@ jobs:
       - name: Stage facts and no-invented-geometry contract
         run: |
           python -m unittest discover -s tests -p 'test_assemble_treks.py' -v
+          python -m unittest discover -s tests -p 'test_import_trekking_stage_gpx_v1.py' -v
           python -m compileall -q scripts/assemble_treks.py
       - name: Real pilot against every existing route shard (no Overpass)
         run: |
@@ -55,20 +60,20 @@ jobs:
           from assemble_treks import run
           result=run(out=Path('build/trekking/trekking-projects.json'))
           assert len(result['projects'])==29
-          assert sum(len(p['documentedStages']) for p in result['projects'])==24
-          assert sum(len(p['documentedVariants']) for p in result['projects'])==4
+          assert sum(len(p['documentedStages']) for p in result['projects'])>=24
+          assert sum(len(p['documentedVariants']) for p in result['projects'])>=4
           assert all(p['quality']['sourceIdentityDocumented']
                      and not p['quality']['sourceStagesSameAsOSMRoutesVerified']
                      and not p['quality']['routingAllowed']
                      for p in result['projects'])
           assert all(p['source']['url'].startswith('https://') for p in result['projects'])
-          assert sum(len(p['documentedStages'])+len(p['documentedVariants']) for p in result['projects'])==28
+          assert sum(len(p['documentedStages'])+len(p['documentedVariants']) for p in result['projects'])>=28
           assert all(len(p['description'])>=240 for p in result['projects'])
           assert all(p['quality']['seoIndexable'] for p in result['projects'])
           assert all(p['accommodationInventoryComplete'] is False for p in result['projects'])
           stage_records=[s for p in result['projects']
                          for s in p['documentedStages']+p['documentedVariants']]
-          assert len({(s['trekSlug'],s['slug']) for s in stage_records})==28
+          assert len({(s['trekSlug'],s['slug']) for s in stage_records})==len(stage_records)
           assert all(s['quality']['stageIdentitySourceDocumented']
                      and not s['quality']['sourceStageGraphJoinVerified']
                      and not s['quality']['openingAndSafetyCurrent']
@@ -108,7 +113,7 @@ jobs:
           project=json.loads(Path('public/data/trekking-projects.json').read_text())
           stages=[(p,s) for p in project['projects']
                   for s in p['documentedStages']+p['documentedVariants']]
-          assert len(project['projects'])==29 and len(stages)==28
+          assert len(project['projects'])==29 and len(stages)>=28
           for p in project['projects']:
               assert Path(f"dist/trekking/{p['slug']}/index.html").is_file()
           links=set()
@@ -126,7 +131,7 @@ jobs:
           source=Path('dist/sitemap.xml').read_text(encoding='utf-8')
           for link in links:
               assert link in source, 'Stage URL absent from sitemap '+link
-          assert len(links)==28
+          assert len(links)==len(stages)
           assert 'undefined/' not in source
           parent=Path('dist/trekking/sentiero-italia/index.html').read_text()
           assert 'Rifugio Oltradige' in parent

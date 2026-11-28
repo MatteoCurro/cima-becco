@@ -25,6 +25,7 @@ EDITORIAL_PROJECTS=ROOT/"scripts/trekking_project_editorial_it_v1.json"
 EDITORIAL_STAGES=ROOT/"scripts/trekking_stage_editorial_it_v1.json"
 ACCOMMODATIONS=ROOT/"scripts/trekking_accommodations_v1.json"
 ALPINE_PLACES=DATA/"alpine-places.json"
+OFFICIAL_HARVEST=DATA/"atlas"/"official-trek-stage-harvest-v1.json"
 SLUG=re.compile(r"^[a-z][a-z0-9-]{2,80}$")
 ROUTE_SLUG=re.compile(r"^osm-(?:hiking|ferrata)-[1-9][0-9]*$")
 GATE="G1_source_registry__G0_OSM_candidates"
@@ -343,6 +344,136 @@ def build(routes, registry, stage_sources, editorial_projects=None,
     return projects
 
 
+
+def _harvested_stage_editorial(trek, row, track):
+    """Original, fact-bound Italian prose, never represented as site reconnaissance."""
+    start, end = row["from"], row["to"]
+    sid = row["sourceStageId"]
+    provider = row["sourceProvider"]
+    km = row.get("reportedDistanceKm")
+    if km is None and track:
+        km = track.get("distanceKmDerived")
+    metrics = []
+    if km is not None:
+        label = "distanza dichiarata dalla fonte" if row.get("reportedDistanceKm") is not None else "lunghezza calcolata dal GPX, non certificata dalla fonte"
+        metrics.append(f"{label}: {str(km).replace('.', ',')} km")
+    if row.get("reportedDurationMinutes"):
+        mins = row["reportedDurationMinutes"]
+        metrics.append(f"tempo di marcia indicato: {mins//60} ore e {mins%60} minuti")
+    if row.get("reportedGainM") is not None:
+        metrics.append(f"salita riportata: {row['reportedGainM']} metri")
+    if row.get("reportedLossM") is not None:
+        metrics.append(f"discesa riportata: {row['reportedLossM']} metri")
+    if row.get("reportedDifficulty"):
+        metrics.append(f"valutazione della fonte: {row['reportedDifficulty']}")
+    data = "; ".join(metrics)
+    description=(
+        f"{sid}: da {start} a {end}. Questa tappa appartiene a {trek['title']} e segue la successione "
+        f"riportata da {provider}. La partenza e l'arrivo identificano questa specifica giornata, "
+        f"non l'intero attraversamento: consulta la tappa precedente e quella successiva per "
+        f"organizzare le soste e il proseguimento. "
+        + (f"I metadati disponibili indicano {data}. " if data else
+           "La fonte consultata non fornisce, nel registro importato, distanze e tempi verificati per questa giornata. ")
+        + ("La cartografia visualizza la geometria scaricata dal GPX associato a questa stessa tappa; "
+           "il tracciato non certifica lo stato di transitabilità al momento della visita. " if track else
+           "La geometria della tappa non è ancora stata acquisita o validata: il collegamento esterno "
+           "rimanda alla documentazione della fonte, senza sostituirla con una traccia ipotetica. ")
+        + f"I luoghi citati qui sono gli estremi pubblicati da {provider}; altri passaggi, accessi e "
+        "punti acqua richiedono una verifica puntuale prima di partire."
+    )
+    planning=(
+        f"Per percorrere il collegamento {start} – {end}, controlla i dati aggiornati presso "
+        f"{provider}, soprattutto condizioni del fondo, eventuali chiusure, meteo e collegamenti "
+        "con l'itinerario principale. I tempi pubblicati non includono automaticamente soste, "
+        "attese o deviazioni. Rifugi e servizi non sono necessariamente aperti: verifica "
+        "direttamente con il gestore ogni pernottamento, senza affidarti alla semplice vicinanza in mappa."
+    )
+    return {"description": description, "planning": planning,
+            "passages": [start, end], "authoredLanguage": "it",
+            "authoringMethod": "editorial_template_from_verified_stage_facts",
+            "sourceDiscrepancy": row.get("sourceReview"),
+            "basedOnPublishedSourcePage": row["sourceUrl"],
+            "notLiveTrailCondition": True}
+
+
+def _compile_harvested_stage(trek, row, tracks):
+    """Maintain the exact source stage ID and never fabricate OSM matching."""
+    sid = row["sourceStageId"]
+    track=tracks.get(trek["slug"]+"|"+sid)
+    if track and not (DATA / track["geometryPath"].lstrip("/").removeprefix("data/")).is_file():
+        track=None
+    label = "Variante " + row["sourceStageId"] if row["type"]=="documented_variant" else "Tappa " + str(row["number"])
+    title = label + " — " + row["from"] + " – " + row["to"]
+    obj={**row, "title":title, "trekSlug":trek["slug"], "accommodations":[],
+         "editorial":_harvested_stage_editorial(trek,row,track),
+         "quality":{"stageIdentitySourceDocumented":True,
+                    "sourceStageGraphJoinVerified":False,
+                    "openingAndSafetyCurrent":False,
+                    "originalOSMRouteIdentified":False,
+                    "indexableIndependentEditorial":True},
+         "routeSlugs":[]}
+    if track:
+        obj.update({k:track.get(k) for k in
+                   ("geometryPath","distanceKmDerived","gainMDerived",
+                    "lossMDerived","elevationAvailable","originalPointCount")})
+        obj["quality"]["sourceGpxGeometryValidated"]=True
+    else:
+        obj["quality"]["sourceGpxGeometryValidated"]=False
+    return obj
+
+
+def _attach_official_harvest(projects, harvest):
+    if not harvest:
+        return projects
+    if harvest.get("schemaVersion")!="1.0":
+        raise ValueError("Official stage harvest schema mismatch")
+    tracks=harvest.get("tracks",{})
+    for trek in projects:
+        slug=trek["slug"]
+        existing={s["sourceStageId"] for s in
+                  trek["documentedStages"]+trek["documentedVariants"]}
+        for s in trek["documentedStages"]+trek["documentedVariants"]:
+            track=tracks.get(slug+"|"+s["sourceStageId"])
+            if track and (DATA/track["geometryPath"].lstrip("/").removeprefix("data/")).is_file():
+                s.update({k:track.get(k) for k in
+                          ("geometryPath","distanceKmDerived","gainMDerived","lossMDerived",
+                           "elevationAvailable","originalPointCount")})
+                s["quality"]["sourceGpxGeometryValidated"]=True
+        extra=harvest.get("projects",{}).get(slug,[])
+        if not extra:
+            continue
+        for row in extra:
+            if (row["sourceStageId"] in existing
+                    or row.get("type") not in ("source_published_stage","documented_variant")
+                    or not row.get("sourceUrl","").startswith("https://")
+                    or not re.fullmatch(r"(tappa|variante)-[a-z0-9-]+",row.get("slug",""))
+                    or not row.get("from") or not row.get("to")):
+                raise ValueError("Conflicting or invalid harvested stage: "+str(row))
+            existing.add(row["sourceStageId"])
+            item=_compile_harvested_stage(trek,row,tracks)
+            if item["type"]=="documented_variant":
+                trek["documentedVariants"].append(item)
+            else:
+                trek["documentedStages"].append(item)
+        docs=trek["documentedStages"]
+        docs.sort(key=lambda x:(x["number"],x["sourceStageId"]))
+        for index, s in enumerate(docs):
+            s["previousStageSlug"]=docs[index-1]["slug"] if index else None
+            s["nextStageSlug"]=docs[index+1]["slug"] if index<len(docs)-1 else None
+            s["stageOrdinalInSourceScope"]=index+1
+            s["hasSourceNameContinuityReview"]=bool(index and
+                            docs[index-1].get("to","").casefold()!=s["from"].casefold())
+        valid_slugs={r["slug"] for r in docs}
+        for item in trek["documentedVariants"]:
+            if item.get("mainStageSlug") not in valid_slugs:
+                item["mainStageSlug"]=None
+            item["previousStageSlug"]=None
+            item["nextStageSlug"]=None
+        trek["quality"]["sourceStageRowsDocumented"]=len(docs)
+        trek["quality"]["sourceStageVariantsDocumented"]=len(trek["documentedVariants"])
+        trek["stageScope"]="Tappe di fonte documentate per il tratto pubblicato; geometrie solo da GPX verificati"
+    return projects
+
 def read_all_routes(data=DATA,manifest=MANIFEST):
     original=json.loads(manifest.read_text(encoding="utf-8"))
     routes=[]
@@ -366,7 +497,8 @@ def read_all_routes(data=DATA,manifest=MANIFEST):
 def run(out=OUT, registry=REGISTRY, stages_file=STAGES, data=DATA,
         manifest=MANIFEST, editorial_projects_file=EDITORIAL_PROJECTS,
         editorial_stages_file=EDITORIAL_STAGES,
-        accommodations_file=ACCOMMODATIONS, places_file=ALPINE_PLACES):
+        accommodations_file=ACCOMMODATIONS, places_file=ALPINE_PLACES,
+        harvest_file=OFFICIAL_HARVEST):
     source=json.loads(registry.read_text(encoding="utf-8"))
     stage_source=json.loads(stages_file.read_text(encoding="utf-8"))
     authored_parents=json.loads(editorial_projects_file.read_text(encoding="utf-8"))
@@ -375,6 +507,8 @@ def run(out=OUT, registry=REGISTRY, stages_file=STAGES, data=DATA,
     atlas_places=json.loads(places_file.read_text(encoding="utf-8"))
     projects=build(read_all_routes(data,manifest),source,stage_source,
                    authored_parents,authored_stages,authored_stays,atlas_places)
+    if harvest_file.is_file():
+        projects=_attach_official_harvest(projects,json.loads(harvest_file.read_text(encoding="utf-8")))
     doc={
         "schemaVersion":"3.0", "releaseChannel":GATE,
         "generatedAt":datetime.now(timezone.utc).date().isoformat(),
