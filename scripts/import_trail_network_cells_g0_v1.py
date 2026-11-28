@@ -53,6 +53,14 @@ def digest(data):
     return sha256(data).hexdigest()
 
 
+def pipeline_digest():
+    """Changes to the normalizer or shared graph code require a re-build."""
+    modules = (Path(__file__).resolve(),
+               ROOT / "scripts/import_trail_network_v1.py",
+               ROOT / "scripts/import_osm_routes.py")
+    return digest(b"\0".join(path.read_bytes() for path in modules))
+
+
 def load_config(doc):
     """Explicit fixed cells; grid intersection must not imply trail continuity."""
     if (not isinstance(doc, dict) or doc.get("schemaVersion") != "1.0" or
@@ -376,7 +384,8 @@ def run(config, snapshot_dir, out, *, fetch_missing=False, refresh=False,
             raise ValueError("Existing output manifest is not G0")
         old_cells = {x["id"]: x["sha256"] for x in previous["cacheCells"]}
         new_cells = {c["id"]: info[c["id"]]["sha256"] for c in cells}
-        if old_cells == new_cells:
+        if (old_cells == new_cells and
+            previous.get("pipelineCodeSha256") == pipeline_digest()):
             # Exact replay: do not change audit deltas, timestamps or files.
             old_graph = json.loads((out/"combined-physical-graph-g0.json").read_text())
             if (old_graph.get("sourceSnapshotSha256") !=
@@ -384,6 +393,7 @@ def run(config, snapshot_dir, out, *, fetch_missing=False, refresh=False,
                 raise ValueError("Previous aggregate graph is corrupt")
             return old_graph, previous, True
     graph, manifest = construct(cells, original, info, previous=previous)
+    manifest["pipelineCodeSha256"] = pipeline_digest()
     # Stage and validate everything before modifying the current pointers.
     snapshot_blobs = {}
     for cell in cells:
