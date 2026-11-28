@@ -396,7 +396,38 @@ def _harvested_stage_editorial(trek, row, track):
             "notLiveTrailCondition": True}
 
 
-def _compile_harvested_stage(trek, row, tracks):
+def _stage_endpoint_lodging(row, places):
+    """Link only exact, unique refuge identities; source endpoint != open beds."""
+    def norm(value):
+        value = unicodedata.normalize("NFKD", value).casefold()
+        return re.sub(r"[^a-z0-9]+", " ", "".join(
+            ch for ch in value if not unicodedata.combining(ch))).strip()
+    by_name={}
+    for p in places.get("places",[]):
+        if p.get("kind") in ("rifugio","bivacco") and p.get("name"):
+            by_name.setdefault((norm(p["name"]),p["kind"]),[]).append(p)
+    output=[]
+    for role,key in (("stage_start","from"),("stage_end","to")):
+        name=row.get(key) or ""
+        first=norm(name).split(" ")
+        if not first or first[0] not in ("rifugio","bivacco"):
+            continue
+        kind="rifugio" if first[0]=="rifugio" else "bivacco"
+        matches=by_name.get((norm(name),kind),[])
+        hit=matches[0] if len(matches)==1 else None
+        output.append({
+            "name":name,"kind":kind,"role":role,
+            "sourceRelation":"explicitly_named_in_stage_or_official_trek",
+            "sourceUrl":row["sourceUrl"],
+            "verifiedAtlasPlaceLink":_linked_place_path(hit) if hit else None,
+            "isLiveAvailabilityConfirmed":False,
+            "overnightSuitabilityVerified":False,
+            "identityMatchingRule":"exact_unique_official_place_name" if hit else None,
+        })
+    return output
+
+
+def _compile_harvested_stage(trek, row, tracks, places):
     """Maintain the exact source stage ID and never fabricate OSM matching."""
     sid = row["sourceStageId"]
     track=tracks.get(trek["slug"]+"|"+sid)
@@ -404,7 +435,8 @@ def _compile_harvested_stage(trek, row, tracks):
         track=None
     label = "Variante " + row["sourceStageId"] if row["type"]=="documented_variant" else "Tappa " + str(row["number"])
     title = label + " — " + row["from"] + " – " + row["to"]
-    obj={**row, "title":title, "trekSlug":trek["slug"], "accommodations":[],
+    obj={**row, "title":title, "trekSlug":trek["slug"],
+         "accommodations":_stage_endpoint_lodging(row,places),
          "editorial":_harvested_stage_editorial(trek,row,track),
          "quality":{"stageIdentitySourceDocumented":True,
                     "sourceStageGraphJoinVerified":False,
@@ -422,12 +454,13 @@ def _compile_harvested_stage(trek, row, tracks):
     return obj
 
 
-def _attach_official_harvest(projects, harvest):
+def _attach_official_harvest(projects, harvest, places=None):
     if not harvest:
         return projects
     if harvest.get("schemaVersion")!="1.0":
         raise ValueError("Official stage harvest schema mismatch")
     tracks=harvest.get("tracks",{})
+    places=places or {"places":[]}
     for trek in projects:
         slug=trek["slug"]
         existing={s["sourceStageId"] for s in
@@ -450,7 +483,7 @@ def _attach_official_harvest(projects, harvest):
                     or not row.get("from") or not row.get("to")):
                 raise ValueError("Conflicting or invalid harvested stage: "+str(row))
             existing.add(row["sourceStageId"])
-            item=_compile_harvested_stage(trek,row,tracks)
+            item=_compile_harvested_stage(trek,row,tracks,places)
             if item["type"]=="documented_variant":
                 trek["documentedVariants"].append(item)
             else:
@@ -508,7 +541,7 @@ def run(out=OUT, registry=REGISTRY, stages_file=STAGES, data=DATA,
     projects=build(read_all_routes(data,manifest),source,stage_source,
                    authored_parents,authored_stages,authored_stays,atlas_places)
     if harvest_file.is_file():
-        projects=_attach_official_harvest(projects,json.loads(harvest_file.read_text(encoding="utf-8")))
+        projects=_attach_official_harvest(projects,json.loads(harvest_file.read_text(encoding="utf-8")),atlas_places)
     doc={
         "schemaVersion":"3.0", "releaseChannel":GATE,
         "generatedAt":datetime.now(timezone.utc).date().isoformat(),
