@@ -39,7 +39,8 @@
         "Malga Bordolona di sopra"
       ],
       "description": "Lasciati i Bagni di Rabbi, la terza tappa risale il fianco della valle attraverso Piazzola e i pascoli delle malghe Caldesa. Il bosco cede progressivamente spazio a una dorsale prativa più aperta; il Rifugio Stella Alpina al Lago Corvo è un riferimento del settore, in prossimità del confine fra il gruppo del Cevedale e le Maddalene. La linea principale raggiunge il Passo Palù e scende quindi lungo il sentiero Bonacossa verso Malga Bordolona di sopra, nel versante della Val di Bresimo.",
-      "planning": "Il rifugio al Lago Corvo è descritto dalla SAT con un breve spostamento dal bivio: non è automaticamente un passaggio obbligato della traccia principale. Nella tabella di sintesi compare anche Malga Bordolona di sotto, mentre la descrizione tappa termina alla malga di sopra: Cima Becco conserva questa differenza invece di inventare un raccordo."
+      "planning": "Il rifugio al Lago Corvo è descritto dalla SAT con un breve spostamento dal bivio: non è automaticamente un passaggio obbligato della traccia principale. Nella tabella di sintesi compare anche Malga Bordolona di sotto, mentre la descrizione tappa termina alla malga di sopra: Cima Becco conserva questa differenza invece di inventare un raccordo.",
+      "sourceDiscrepancy": "La tabella SAT di sintesi prosegue fino a Malga Bordolona di sotto; la scheda di dettaglio termina alla malga di sopra. La continuità locale non è dichiarata verificata."
     },
     "SI C04": {
       "passages": [
@@ -85,7 +86,8 @@
         "Favogna"
       ],
       "description": "Dal Rifugio Oltradige si attraversa il settore alto del Monte Roèn, in un ambiente di dorsali e belvedere. La descrizione SAT comprende il sentiero dei Camosci, indicato come attrezzato, e quindi la progressione verso Bocca di Val Calana e Corno di Tres. Dalla Sella di Favogna il percorso lascia progressivamente l'ambiente di cresta e scende ai piccoli abitati del pianoro di Favogna. È una tappa molto diversa dalle precedenti per carattere tecnico e per esposizione.",
-      "planning": "La difficoltà pubblicata è EE, quindi richiede esperienza escursionistica. La sintesi SAT indica 700 metri di salita mentre la scheda dettagliata ne riporta 550: non presentiamo uno dei due numeri come verità riconciliata. La presenza di un tratto attrezzato non autorizza a descrivere ogni metro come semplice sentiero."
+      "planning": "La difficoltà pubblicata è EE, quindi richiede esperienza escursionistica. La sintesi SAT indica 700 metri di salita mentre la scheda dettagliata ne riporta 550: non presentiamo uno dei due numeri come verità riconciliata. La presenza di un tratto attrezzato non autorizza a descrivere ogni metro come semplice sentiero.",
+      "sourceDiscrepancy": "La SAT indica salita +700 m nella tabella sintetica e +550 m nella scheda dettagliata. Il dato nel catalogo è il primo, non riconciliato."
     },
     "SI C08": {
       "passages": [
@@ -95,7 +97,8 @@
         "Roveré della Luna"
       ],
       "description": "L'ottava tappa unisce Favogna di sotto a Salorno con un itinerario di discesa attraverso piccoli insediamenti e il paesaggio del fondovalle atesino. Dall'altopiano di Favogna si segue il percorso che passa da Tratt e raggiunge Pianizzia; si continua in Val dei Molini, toccando Roveré della Luna prima dell'arrivo a Salorno. Il paesaggio cambia rispetto al tratto alto del Roèn, con sentieri storici e collegamenti fra paesi.",
-      "planning": "La SAT riporta tre ore di cammino effettivo e 800 metri di perdita di quota. Nella tabella ufficiale il dislivello positivo non è indicato: non significa necessariamente zero salita. La differenza fra il nome finale della settima tappa e l'avvio a Favogna di sotto va verificata sulla cartografia prima di considerare i due segmenti collegati."
+      "planning": "La SAT riporta tre ore di cammino effettivo e 800 metri di perdita di quota. Nella tabella ufficiale il dislivello positivo non è indicato: non significa necessariamente zero salita. La differenza fra il nome finale della settima tappa e l'avvio a Favogna di sotto va verificata sulla cartografia prima di considerare i due segmenti collegati.",
+      "sourceDiscrepancy": "La tappa precedente termina a Favogna (nome generico); questa comincia a Favogna di sotto. Nessun join geometrico viene dichiarato."
     },
     "SI C09": {
       "passages": [
