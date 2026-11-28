@@ -227,6 +227,30 @@ class CellImportTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 validated_original({"elements": [], "remark":"Overpass timeout"})
 
+    def test_changed_pipeline_code_fingerprint_rebuilds_cached_sources_offline(self):
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            sources = fixture()
+            def fetch(bbox):
+                key = next(c["id"] for c in load_config(cells())
+                           if c["bbox"] == list(bbox))
+                return deepcopy(sources[key])
+            run(cells(), base/"cache", base/"out",
+                fetch_missing=True, fetcher=fetch)
+            manifest_path = base/"out/cell-network-manifest-g0.json"
+            stale = json.loads(manifest_path.read_text())
+            stale["pipelineCodeSha256"] = "0" * 64
+            manifest_path.write_text(json.dumps(stale), encoding="utf-8")
+            rebuilt, fresh, reused = run(
+                cells(), base/"cache", base/"out",
+                fetcher=lambda _: self.fail("Unwanted Overpass on code-only rebuild"))
+            self.assertFalse(reused)
+            self.assertNotEqual(fresh["pipelineCodeSha256"], "0" * 64)
+            self.assertEqual(fresh["deltaSincePriorDistinctSourceSet"]
+                             ["unchangedSourceWays"], 5)
+            self.assertFalse(fresh["deltaSincePriorDistinctSourceSet"]["firstRun"])
+            self.assertEqual(rebuilt["counts"]["waysAccepted"], 5)
+
     def test_refresh_conflict_never_overwrites_existing_manifest(self):
         with tempfile.TemporaryDirectory() as td:
             base = Path(td)
