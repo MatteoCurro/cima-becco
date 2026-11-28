@@ -16,7 +16,7 @@
 
 ## Nickname e onboarding (28/11/2026)
 
-Il generatore client costruisce nomi ironici di forma soggetto montano + situazione invariabile, con suffissi brevi su parte delle proposte; nessuna query di disponibilità ai profili privati. I nomi scelti manualmente non vengono mai cambiati automaticamente. In signup la proposta può essere editata; gli inviti senza nickname sono inizializzati dal trigger server di `community_witty_handles_v1.sql`, con fallback su collisioni. Il profilo propone **Scegli il mio nome / Me lo tengo** soltanto agli account con handle suggerito, e il generatore in Impostazioni aggiorna solo la bozza finché l'utente non salva. Il flag pubblico signup resta OFF e la privacy è opt-in.
+Il generatore v2 usa sei famiglie coerenti di gergo boulder, falesia e alpinismo, oltre 4.300 combinazioni senza codici o suffissi alfanumerici; nessuna query di disponibilità ai profili privati. I nomi scelti manualmente non vengono mai cambiati automaticamente. In signup la proposta può essere editata; gli inviti senza nickname sono inizializzati dal trigger server di `community_witty_handles_v2.sql`, che riprova altre frasi complete nelle collisioni. Il profilo propone **Scegli il mio nome / Me lo tengo** soltanto agli account con handle suggerito, e il generatore in Impostazioni aggiorna solo la bozza finché l'utente non salva. Il flag pubblico signup resta OFF e la privacy è opt-in.
 
 ## SMTP transazionale — stato e registrazioni (aggiornamento 28/11/2026)
 

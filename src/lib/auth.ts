@@ -148,7 +148,9 @@ async function toAuthUser(account: User): Promise<AuthUser> {
   const username = profile?.username ?? meta?.username ?? account.email?.split('@')[0] ?? 'climber';
   const usernameSuggested = Boolean(profile?.username) &&
     (isLegacyProvisionalHandle(username) ||
-      (!meta?.username || (meta.username_suggested === true && meta.username === username)));
+      !meta?.username ||
+      meta.username !== username || // Richiesto già occupato, scelto fallback sul server.
+      (meta.username_suggested === true && meta.username === username));
   return {
     id: account.id,
     username,
