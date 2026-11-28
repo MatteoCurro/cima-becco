@@ -62,6 +62,21 @@ jobs:
           python -m unittest discover -s tests -p 'test_import_vda_alte_vie_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_cai_stage_v1.py' -v
           python -m compileall -q scripts/assemble_treks.py
+      - name: Temporary live pilot of two official Valle d'Aosta stage pages and GPX
+        run: |
+          python - <<'PY'
+          import sys
+          sys.path.insert(0,'scripts')
+          import import_trekking_stage_gpx_v1 as gp
+          import import_vda_alte_vie_v1 as vda
+          for t, (_, _, url) in vda.VDA_PROJECTS.items():
+              row, following=vda.stage_detail(gp.fetch(url),1,t,url)
+              assert following and row['reportedDurationMinutes']>0
+              track=gp.parse_gpx(gp.fetch(row['gpxUrl'],max_bytes=6_000_000))
+              assert track['originalPointCount']>2 and track['distanceKmDerived']>0
+              print('SOURCE GPX PILOT',t,row['sourceStageId'],track['originalPointCount'],
+                    track['distanceKmDerived'],row['gpxUrl'])
+          PY
       - name: Real pilot against every existing route shard (no Overpass)
         run: |
           mkdir -p build/trekking
