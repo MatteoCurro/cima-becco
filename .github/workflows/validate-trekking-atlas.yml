@@ -49,6 +49,35 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Diagnostica DOM effettivo indice CAI (nessuna scrittura)
+        continue-on-error: true
+        run: |
+          python - <<'PY'
+          import sys, json
+          sys.path.insert(0, 'scripts')
+          import import_cai_sentiero_italia_v1 as cai
+          try:
+              raw=cai.gp.fetch(cai.INDEX,max_bytes=6_000_000)
+              tokens=cai.gp.parse_html(raw)
+              anchors=[(i,s,h) for i,(t,s,h) in enumerate(tokens)
+                       if t=='link' and ('/track/' in h or 'visualizza' in s.casefold())]
+              print(json.dumps({
+                  "htmlBytes":len(raw),
+                  "rawTrackRefs":raw.lower().count(b'/track/'),
+                  "rawVisualizza":raw.lower().count(b'visualizza'),
+                  "tokens":len(tokens),
+                  "matchingAnchors":len(anchors),
+                  "samples":[{"label":s[:60],"href":h[:140],
+                              "preceding":tokens[max(0,i-8):i][-5:]}
+                             for i,s,h in anchors[:4]]
+              },ensure_ascii=False))
+              try:
+                  print("discovered:",len(cai.discover_index(raw)))
+              except Exception as e:
+                  print("parserError:",repr(e))
+          except Exception as e:
+              print("fetchError:",repr(e))
+          PY
       - name: Stage facts and no-invented-geometry contract
         run: |
           python -m unittest discover -s tests -p 'test_assemble_treks.py' -v
