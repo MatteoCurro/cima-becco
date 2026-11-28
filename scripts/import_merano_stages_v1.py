@@ -33,8 +33,8 @@ def same_published_destination(destination,itinerary_end):
     where present. Retain both raw source spellings elsewhere.
     """
     def canonical(value):
-        value=re.sub(r"\\([^)]{1,90}\\)"," ",value or "")
-        value=re.sub(r"\\bS\\.\\s*Caterina\\b","Santa Caterina",value,flags=re.I)
+        value=re.sub(r"\([^)]{1,90}\)"," ",value or "")
+        value=re.sub(r"\bS\.\s*Caterina\b","Santa Caterina",value,flags=re.I)
         return normalized(value)
     left=canonical(destination)
     right=canonical(itinerary_end)
