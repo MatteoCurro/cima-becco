@@ -114,6 +114,7 @@ function viewFromHash(): View {
   if(!hash && /^\/laghi\/identificati\/[a-z0-9-]+$/.test(pathWithoutBase)) return 'lakes';
   if(!hash && /^\/laghi(?:\/[a-z0-9-]+)?$/.test(pathWithoutBase)) return 'lakes';
   if(/^#laghi(?:\/[a-z0-9-]+)?$/.test(hash)) return 'lakes';
+  if(!hash && /^\/trekking\/[a-z0-9-]+\/(?:tappa|variante)-[a-z0-9-]+$/.test(pathWithoutBase)) return 'atlas';
   if(pathWithoutBase==='/cime' && !hash) return 'map';
   const path=cleanEntity();if(path && !hash)return path.kind==='route'||path.kind==='cime'?'map':path.kind==='trekking'||window.location.pathname.includes('/comuni/')?'atlas':'explore';
   if (hash === '#pianifica') return 'planner';
