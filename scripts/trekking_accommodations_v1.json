@@ -1,0 +1,526 @@
+{
+  "schemaVersion": "1.0",
+  "checkedOn": "2026-11-28",
+  "caveat": "Source lists are historical or periodically updated; NO live availability or opening verified. Rifugi, bivacchi and localita ricettive are separate kinds. Source-named supports are not assumed stage endpoints unless stage relationship says so.",
+  "stages": {
+    "SI C01": [
+      {
+        "name": "Rifugio Angelo Bozzi",
+        "kind": "rifugio",
+        "role": "stage_start",
+        "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      },
+      {
+        "name": "Pejo paese",
+        "kind": "localita_ricettiva",
+        "role": "stage_end_area",
+        "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "specificLodgingVerified": false
+      }
+    ],
+    "SI C02": [
+      {
+        "name": "Bagni di Rabbi",
+        "kind": "localita_ricettiva",
+        "role": "stage_end_area",
+        "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "specificLodgingVerified": false
+      }
+    ],
+    "SI C03": [
+      {
+        "name": "Rifugio Stella Alpina al Lago Corvo",
+        "kind": "rifugio",
+        "role": "route_side_alternative",
+        "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      }
+    ],
+    "SI C04": [
+      {
+        "name": "Mocenigo (Rumo)",
+        "kind": "localita_ricettiva",
+        "role": "stage_end_area",
+        "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "specificLodgingVerified": false
+      }
+    ],
+    "SI C05": [
+      {
+        "name": "Fondo",
+        "kind": "localita_ricettiva",
+        "role": "stage_end_area",
+        "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "specificLodgingVerified": false
+      }
+    ],
+    "SI C06": [
+      {
+        "name": "Rifugio Oltradige",
+        "kind": "rifugio",
+        "role": "stage_end",
+        "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "matchedPlaceSlug": "osm-w-60972192"
+      }
+    ],
+    "SI C07": [
+      {
+        "name": "Favogna",
+        "kind": "localita_ricettiva",
+        "role": "stage_end_area",
+        "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "specificLodgingVerified": false
+      }
+    ],
+    "SI C08": [
+      {
+        "name": "Salorno",
+        "kind": "localita_ricettiva",
+        "role": "stage_end_area",
+        "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "specificLodgingVerified": false
+      }
+    ],
+    "SI C09": [
+      {
+        "name": "Rifugio Potzmauer",
+        "kind": "rifugio",
+        "role": "stage_end",
+        "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      }
+    ],
+    "SI C10S": [
+      {
+        "name": "Molina di Fiemme",
+        "kind": "localita_ricettiva",
+        "role": "stage_end_area",
+        "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "specificLodgingVerified": false
+      }
+    ],
+    "SI C11S": [
+      {
+        "name": "Rifugio Malga Conseria",
+        "kind": "rifugio",
+        "role": "stage_end",
+        "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      }
+    ],
+    "SI C12S": [
+      {
+        "name": "Rifugio Cima d'Asta Ottone Brentari",
+        "kind": "rifugio",
+        "role": "stage_end",
+        "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      }
+    ],
+    "SI C13S": [
+      {
+        "name": "Caoria",
+        "kind": "localita_ricettiva",
+        "role": "stage_end_area",
+        "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "specificLodgingVerified": false
+      }
+    ],
+    "SI C14S": [
+      {
+        "name": "Passo Rolle",
+        "kind": "localita_ricettiva",
+        "role": "stage_end_area",
+        "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "specificLodgingVerified": false
+      }
+    ],
+    "SI C15S": [
+      {
+        "name": "Passo San Pellegrino",
+        "kind": "localita_ricettiva",
+        "role": "stage_end_area",
+        "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "specificLodgingVerified": false
+      }
+    ],
+    "SI C16S": [
+      {
+        "name": "Rifugio Contrin",
+        "kind": "rifugio",
+        "role": "stage_end",
+        "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "matchedPlaceSlug": "osm-w-172896399"
+      }
+    ],
+    "SI C17S": [
+      {
+        "name": "Rifugio Marmolada E. Castiglioni",
+        "kind": "rifugio",
+        "role": "stage_end",
+        "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "matchedPlaceSlug": "osm-w-107176085"
+      }
+    ],
+    "SI B01": [
+      {
+        "name": "Arabba",
+        "kind": "localita_ricettiva",
+        "role": "stage_end_area",
+        "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "specificLodgingVerified": false
+      }
+    ],
+    "TL 01": [
+      {
+        "name": "Rifugio Sette Selle",
+        "kind": "rifugio",
+        "role": "stage_end",
+        "sourceUrl": "https://www.sat.tn.it/sentieri/translagorai/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      }
+    ],
+    "TL 02": [
+      {
+        "name": "Bivacco al Mangheneto",
+        "kind": "bivacco",
+        "role": "stage_end",
+        "sourceUrl": "https://www.sat.tn.it/sentieri/translagorai/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "overnightManaged": false
+      }
+    ],
+    "TL 03": [
+      {
+        "name": "Rifugio Malga Conseria",
+        "kind": "rifugio",
+        "role": "stage_end",
+        "sourceUrl": "https://www.sat.tn.it/sentieri/translagorai/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      }
+    ],
+    "TL 04": [
+      {
+        "name": "Rifugio Cauriol",
+        "kind": "rifugio",
+        "role": "stage_end",
+        "sourceUrl": "https://www.sat.tn.it/sentieri/translagorai/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      }
+    ],
+    "TL 05": [
+      {
+        "name": "Bivacco Paolo e Nicola a Forcella Valmaggiore",
+        "kind": "bivacco",
+        "role": "stage_end",
+        "sourceUrl": "https://www.sat.tn.it/sentieri/translagorai/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "overnightManaged": false
+      }
+    ],
+    "TL 06": [
+      {
+        "name": "Passo Rolle",
+        "kind": "localita_ricettiva",
+        "role": "stage_end_area",
+        "sourceUrl": "https://www.sat.tn.it/sentieri/translagorai/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "specificLodgingVerified": false
+      }
+    ],
+    "TL 01 variante Erdemolo": [
+      {
+        "name": "Rifugio Sette Selle",
+        "kind": "rifugio",
+        "role": "stage_end",
+        "sourceUrl": "https://www.sat.tn.it/sentieri/translagorai/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      }
+    ],
+    "TL 03 variante Lago Buse": [
+      {
+        "name": "Rifugio Malga Conseria",
+        "kind": "rifugio",
+        "role": "stage_end",
+        "sourceUrl": "https://www.sat.tn.it/sentieri/translagorai/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      }
+    ],
+    "TL 04 variante Copolà": [
+      {
+        "name": "Rifugio Cauriol",
+        "kind": "rifugio",
+        "role": "stage_end",
+        "sourceUrl": "https://www.sat.tn.it/sentieri/translagorai/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      }
+    ],
+    "TL 06 variante Malacarne": [
+      {
+        "name": "Passo Rolle",
+        "kind": "localita_ricettiva",
+        "role": "stage_end_area",
+        "sourceUrl": "https://www.sat.tn.it/sentieri/translagorai/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "specificLodgingVerified": false
+      }
+    ]
+  },
+  "projects": {
+    "alta-via-dolomiti-1": [
+      {
+        "name": "Rifugio Biella",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.dolomitibelluno.it/it/cose-da-fare/alte-vie/alta-via-n-1/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      },
+      {
+        "name": "Rifugio Fanes",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.dolomitibelluno.it/it/cose-da-fare/alte-vie/alta-via-n-1/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      },
+      {
+        "name": "Rifugio Lagazuoi",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.dolomitibelluno.it/it/cose-da-fare/alte-vie/alta-via-n-1/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      },
+      {
+        "name": "Rifugio Nuvolau",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.dolomitibelluno.it/it/cose-da-fare/alte-vie/alta-via-n-1/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      },
+      {
+        "name": "Rifugio Città di Fiume",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.dolomitibelluno.it/it/cose-da-fare/alte-vie/alta-via-n-1/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      },
+      {
+        "name": "Rifugio Palafavera",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.dolomitibelluno.it/it/cose-da-fare/alte-vie/alta-via-n-1/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      },
+      {
+        "name": "Rifugio Vazzoler",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.dolomitibelluno.it/it/cose-da-fare/alte-vie/alta-via-n-1/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      },
+      {
+        "name": "Rifugio Carestiato",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.dolomitibelluno.it/it/cose-da-fare/alte-vie/alta-via-n-1/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      }
+    ],
+    "alta-via-merano": [
+      {
+        "name": "Rifugio Nasereit",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.suedtirol.info/it/it/esperienze-eventi/plp-esperienze/esperienze-alto-adige/pdp-esperienze.smgpoi3de3dc614be66da7d580916e1bb932b8.valle-zieltal---escursione-tra-rifugi-e-baite.tabla---parcines",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      }
+    ],
+    "alta-via-valle-aosta-1": [
+      {
+        "name": "Rifugio della Barma",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.lovevda.it/it/sport/escursionismo/alte-vie/alta-via-1",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      }
+    ],
+    "alta-via-valle-aosta-2": [
+      {
+        "name": "Rifugio Chalet de l'Epée",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.lovevda.it/it/sport/escursionismo/alte-vie/alta-via-2",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      }
+    ],
+    "dolomiti-brenta-trek": [
+      {
+        "name": "Rifugio Brentei",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.visittrentino.info/it/guida/tour/dolomiti-brenta-trek-expert_tour_9804024",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      }
+    ],
+    "alta-via-del-porfido": [
+      {
+        "name": "Rifugio Tonini",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.sat.tn.it/alta-via-del-porfido/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "sourceIndicatedClosed": true
+      },
+      {
+        "name": "Rifugio Sette Selle",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.sat.tn.it/alta-via-del-porfido/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      },
+      {
+        "name": "Rifugio Erterle",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.sat.tn.it/alta-via-del-porfido/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      }
+    ],
+    "alpiedi-ledro-alps-trek": [
+      {
+        "name": "Rifugio Pernici",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.sat.tn.it/alpiedi-ledro-alps-trek/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      },
+      {
+        "name": "Bivacco Campel",
+        "kind": "bivacco",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.sat.tn.it/alpiedi-ledro-alps-trek/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "overnightManaged": false
+      },
+      {
+        "name": "Bivacco malga Monsur",
+        "kind": "bivacco",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.sat.tn.it/alpiedi-ledro-alps-trek/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "overnightManaged": false,
+        "sourceIndicatedTemporaryClosureReview": true
+      }
+    ],
+    "translagorai": [
+      {
+        "name": "Rifugio Sette Selle",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.sat.tn.it/sentieri/translagorai/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      },
+      {
+        "name": "Rifugio Malga Conseria",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.sat.tn.it/sentieri/translagorai/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      },
+      {
+        "name": "Rifugio Cauriol",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.sat.tn.it/sentieri/translagorai/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      },
+      {
+        "name": "Malga Cadinello alta",
+        "kind": "struttura_ricettiva",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.sat.tn.it/sentieri/translagorai/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      },
+      {
+        "name": "Malga Valmaggiore",
+        "kind": "struttura_ricettiva",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.sat.tn.it/sentieri/translagorai/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      },
+      {
+        "name": "Bivacco Malga Miesnota di sopra",
+        "kind": "bivacco",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.sat.tn.it/sentieri/translagorai/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "overnightManaged": false
+      },
+      {
+        "name": "Bivacco al Mangheneto",
+        "kind": "bivacco",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.sat.tn.it/sentieri/translagorai/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "overnightManaged": false
+      },
+      {
+        "name": "Bivacco Paolo e Nicola a Forcella Valmaggiore",
+        "kind": "bivacco",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.sat.tn.it/sentieri/translagorai/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "overnightManaged": false
+      },
+      {
+        "name": "Bivacco Aldo Moro",
+        "kind": "bivacco",
+        "role": "emergency_shelter_only",
+        "sourceUrl": "https://www.sat.tn.it/sentieri/translagorai/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "overnightManaged": false,
+        "notPlannedOvernight": true
+      }
+    ],
+    "sentiero-italia": [
+      {
+        "name": "Rifugio Oltradige",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "matchedPlaceSlug": "osm-w-60972192"
+      },
+      {
+        "name": "Rifugio Contrin",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "matchedPlaceSlug": "osm-w-172896399"
+      },
+      {
+        "name": "Rifugio Marmolada E. Castiglioni",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "matchedPlaceSlug": "osm-w-107176085"
+      }
+    ]
+  }
+}
