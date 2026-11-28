@@ -384,11 +384,18 @@ export async function deleteAccount(password: string, options: { stay?: boolean 
     const { error } = await supabase.auth.signInWithPassword({ email: current.email, password });
     if (error) throw new ApiError('Enter your password to delete the account.', 401);
   }
-  const { error } = await supabase.rpc('delete_user');
-  if (error) throw dbError(error);
+  // An authenticated Edge Function verifies the session server-side and uses
+  // an admin client only for the verified account's own resources. Never call
+  // an arbitrary SECURITY DEFINER delete_user RPC from the browser.
+  const { data, error } = await supabase.functions.invoke<{ ok?: boolean }>('delete-account', {
+    body: { confirmation: 'ELIMINA IL MIO ACCOUNT' },
+  });
+  if (error || data?.ok !== true) {
+    throw new ApiError('Eliminazione non riuscita. Riprova o contatta l’assistenza.', 503);
+  }
   apply(null);
+  await supabase.auth.signOut({ scope: 'local' }).catch(() => {});
   if (!options.stay) goHome();
-  await supabase.auth.signOut().catch(() => {});
 }
 
 /* ─── My uploads ─────────────────────────────────────────────────────── */
