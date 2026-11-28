@@ -1,0 +1,119 @@
+name: Persist SAT nominal 2025 source snapshot G0 (never public)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - scripts/persist_sat_nominal_snapshot_v1.py
+      - tests/test_persist_sat_nominal_snapshot_v1.py
+      - .github/workflows/persist-sat-nominal-snapshot-g0-v1.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/persist_sat_nominal_snapshot_v1.py
+      - tests/test_persist_sat_nominal_snapshot_v1.py
+      - .github/workflows/persist-sat-nominal-snapshot-g0-v1.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: sat-nominal-persistent-g0-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test source SHA, row identity and fail-closed classification gates
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_persist_sat_nominal_snapshot_v1.py' -v
+          python -m compileall -q scripts/persist_sat_nominal_snapshot_v1.py
+          test -z "$(git status --porcelain -- public/ src/)"
+
+  persist-reviewed-source:
+    needs: contract
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Retrieve source-validated G0 audit, never re-download or reinterpret PDF
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p build/sat-nominal-verified
+          gh run download 46165691842 --repo ${{ github.repository }} \
+            -n sat-nominal-catalogue-historical-g0 -D build/sat-nominal-verified
+          test -s build/sat-nominal-verified/sat-historical-category-audit-g0.json
+          python - <<'PY'
+          from hashlib import sha256
+          from pathlib import Path
+          import json
+          folder=Path("build/sat-nominal-verified")
+          d=json.loads((folder/"sat-historical-category-audit-g0.json").read_text())
+          raw=(folder/"source-sat-nominal-catasto-2025.pdf").read_bytes()
+          assert sha256(raw).hexdigest()==d["source"]["originalPdfSha256"]
+          assert d["source"]["originalPdfSha256"]=="83f5cf599ef72816958c7cc3e388663b81dc0a03748347f26c4097fecaada902"
+          assert d["counts"]["historicalCategoryRecordsParsed"]==1081
+          assert d["counts"]["historicalCategoryDistribution"]=={"SA":870,"SAA":142,"VF":69}
+          assert d["current2026CategoriesVerified"] is False
+          PY
+      - name: Version only compact SAT historical source rows outside public
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4 5 6; do
+            git fetch origin main
+            git reset --hard origin/main
+            python scripts/persist_sat_nominal_snapshot_v1.py \
+              --audit build/sat-nominal-verified/sat-historical-category-audit-g0.json \
+              --out data/snapshots/sat-nominal-catasto-2025-g0.json --persist
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("data/snapshots/sat-nominal-catasto-2025-g0.json")
+          r=json.loads(p.read_text())
+          assert r["counts"]["historicalSourceRows"]==1081
+          assert r["counts"]["historicalCategoryDistribution"]=={"SA":870,"SAA":142,"VF":69}
+          assert r["source"]["sourceDate"]=="2025-11-30"
+          assert r["quality"]["automaticSubtypePromotionAllowed"] is False
+          assert r["quality"]["publicationAllowed"] is False
+          assert r["isPublished"] is False and r["seoIndexable"] is False
+          print("Durable G0 SAT source snapshot validated",r["counts"])
+          PY
+            test -z "$(git status --porcelain -- public/ src/)"
+            git add data/snapshots/sat-nominal-catasto-2025-g0.json
+            if git diff --cached --quiet; then
+              echo 'Historical source snapshot already up to date'
+              exit 0
+            fi
+            git commit -m 'data(sentieri): persist official SAT 2025 nominal category source G0'
+            if git push origin HEAD:main; then
+              echo 'SAT_HISTORY_G0_SNAPSHOT_COMMITTED=true' >> "$GITHUB_ENV"
+              exit 0
+            fi
+            echo "Main moved, redo snapshot guard ($attempt)"
+            sleep "$((2*attempt))"
+          done
+          echo 'Failed to persist SAT snapshot after concurrent updates' >&2
+          exit 1
