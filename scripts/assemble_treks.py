@@ -506,9 +506,9 @@ def _attach_official_harvest(projects, harvest, places=None):
             # stage page after its detail provides both endpoints and metrics.
             if slug=="sentiero-italia" and not row.get("detailVerified"):
                 continue
-            if row.get("sourceTable") in ("official_stage_summary","official_variant_4") and not row.get("detailVerified"):
-                # Contradictory or unverified SAT rows stay in source G0 only;
-                # never create thin indexed pages from mere catalogue rows.
+            if row.get("detailVerified") is False:
+                # G0 source index or conflicting official stage evidence
+                # must never generate an independent, thin SEO stage article.
                 continue
             if (row.get("type") not in ("source_published_stage","documented_variant")
                     or not row.get("sourceUrl","").startswith("https://")
