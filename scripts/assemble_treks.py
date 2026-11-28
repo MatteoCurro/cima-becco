@@ -475,9 +475,20 @@ def _attach_official_harvest(projects, harvest, places=None):
         extra=harvest.get("projects",{}).get(slug,[])
         if not extra:
             continue
+        indexed={s["sourceStageId"]:s for s in
+                 trek["documentedStages"]+trek["documentedVariants"]}
         for row in extra:
-            if (row["sourceStageId"] in existing
-                    or row.get("type") not in ("source_published_stage","documented_variant")
+            if row["sourceStageId"] in indexed:
+                # CAI indexes the same SAT codes. Keep the SAT dossier and
+                # source facts; only attach published CAI ordering evidence.
+                if slug=="sentiero-italia" and row.get("sourceOrder"):
+                    indexed[row["sourceStageId"]]["sourceOrder"]=row["sourceOrder"]
+                continue
+            # The central CAI index is only G0. Publish an independent
+            # stage page after its detail provides both endpoints and metrics.
+            if slug=="sentiero-italia" and not row.get("detailVerified"):
+                continue
+            if (row.get("type") not in ("source_published_stage","documented_variant")
                     or not row.get("sourceUrl","").startswith("https://")
                     or not re.fullmatch(r"(tappa|variante)-[a-z0-9-]+",row.get("slug",""))
                     or not row.get("from") or not row.get("to")):
@@ -489,13 +500,34 @@ def _attach_official_harvest(projects, harvest, places=None):
             else:
                 trek["documentedStages"].append(item)
         docs=trek["documentedStages"]
-        docs.sort(key=lambda x:(x["number"],x["sourceStageId"]))
+        if slug=="sentiero-italia":
+            docs.sort(key=lambda x:(x.get("sourceOrder",999999),x["sourceStageId"]))
+        else:
+            docs.sort(key=lambda x:(x["number"],x["sourceStageId"]))
         for index, s in enumerate(docs):
-            s["previousStageSlug"]=docs[index-1]["slug"] if index else None
-            s["nextStageSlug"]=docs[index+1]["slug"] if index<len(docs)-1 else None
+            if slug=="sentiero-italia":
+                # Respect the existing SAT regional navigation; for newer
+                # CAI stages, link only consecutive official index entries
+                # with confirmed matching endpoint names, not across regions.
+                if s.get("sourceProvider")!="SAT":
+                    prev=docs[index-1] if index else None
+                    next_=docs[index+1] if index+1<len(docs) else None
+                    def contiguous(a,b):
+                        return bool(a and b and
+                            a.get("sourceOrder",0)+1==b.get("sourceOrder") and
+                            a.get("sourceRegionGroup",
+                                  a.get("sourceStageId","").split(" ")[1][:1])==
+                            b.get("sourceRegionGroup",
+                                  b.get("sourceStageId","").split(" ")[1][:1]) and
+                            (a.get("to") or "").casefold()==(b.get("from") or "").casefold())
+                    s["previousStageSlug"]=prev["slug"] if contiguous(prev,s) else None
+                    s["nextStageSlug"]=next_["slug"] if contiguous(s,next_) else None
+            else:
+                s["previousStageSlug"]=docs[index-1]["slug"] if index else None
+                s["nextStageSlug"]=docs[index+1]["slug"] if index<len(docs)-1 else None
             s["stageOrdinalInSourceScope"]=index+1
             s["hasSourceNameContinuityReview"]=bool(index and
-                            docs[index-1].get("to","").casefold()!=s["from"].casefold())
+                            (docs[index-1].get("to") or "").casefold()!=(s.get("from") or "").casefold())
         valid_slugs={r["slug"] for r in docs}
         for item in trek["documentedVariants"]:
             if item.get("mainStageSlug") not in valid_slugs:
