@@ -28,6 +28,39 @@ class CaiStagesTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"too few"):
             cai.discover_index(list_markup(12).encode())
 
+    def test_source_index_english_view_on_italian_url(self):
+        # Live Actions runner reported 525 /track/ links, but the button is
+        # 'View', not 'Visualizza', despite the URL being the Italian index.
+        html=list_markup().replace("Visualizza","View")
+        html=html.replace("<h2>SI Z001</h2>","<h2>SI Z001</h2>")
+        self.assertEqual(len(cai.discover_index(html.encode())),210)
+        # Cycling entries must never become footpath trekking stages.
+        cycling=('<article><p>MTB</p><h2>SI Q77</h2>'
+                 '<p>Partenza → Arrivo</p>'
+                 '<a href="/track/si-q77/">View</a></article>')
+        html=html.replace("</main>",cycling+"</main>")
+        rows=cai.discover_index(html.encode())
+        self.assertEqual(len(rows),210)
+        self.assertNotIn("SI Q77",{r["sourceStageId"] for r in rows})
+
+    def test_cai_italian_metrics_and_thousands_separators(self):
+        row=cai.discover_index(list_markup().encode())[0]
+        html=('''<section><div>Regione: Toscana</div><p>Città: Sansepolcro</p>
+        <p>Da: Rifugio Alpino</p><p>A: Passo di Viamaggio</p>
+        <p>Distanza: 33,5 km</p><p>Durata andata: 9 h 15 min</p>
+        <p>Dislivello positivo: 1.222 m</p>
+        <p>Dislivello negativo: 1.169 m</p>
+        </section>''').encode()
+        found=cai.enrich_detail(row,html)
+        self.assertTrue(found["detailVerified"])
+        self.assertEqual(found["reportedDistanceKm"],33.5)
+        self.assertEqual(found["reportedGainM"],1222)
+        self.assertEqual(found["reportedLossM"],1169)
+        self.assertEqual(found["reportedDurationMinutes"],555)
+        self.assertEqual(found["from"],"Rifugio Alpino")
+        self.assertEqual(found["to"],"Passo di Viamaggio")
+        self.assertEqual(found["sourceMunicipality"],"Sansepolcro")
+
     def test_cai_detail_parses_facts_without_copying_protected_prose(self):
         row=cai.discover_index(list_markup().encode())[0]
         detail=b'''<article>
