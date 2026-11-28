@@ -61,6 +61,25 @@ class OfficialStageGpxTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             imp.verified_url(imp.GTA_INDEX[0],"http://untrusted.example/track.gpx")
 
+    def test_refuge_endpoints_are_not_assigned_by_proximity(self):
+        stage={"from":"Rifugio Contrin","to":"Bivacco Alto",
+               "sourceUrl":"https://example.org/official/stage"}
+        candidates={"places":[
+            {"name":"Rifugio Contrin","kind":"rifugio","slug":"osm-w-100"},
+            {"name":"Rifugio Contrin Altro","kind":"rifugio","slug":"osm-w-101"},
+            {"name":"Bivacco Alto","kind":"bivacco","slug":"osm-n-102"},
+        ]}
+        rows=asm._stage_endpoint_lodging(stage,candidates)
+        self.assertEqual(len(rows),2)
+        self.assertEqual(rows[0]["verifiedAtlasPlaceLink"],
+                         "/rifugi/rifugio-contrin-osm-w-100/")
+        self.assertEqual(rows[1]["verifiedAtlasPlaceLink"],
+                         "/bivacchi/bivacco-alto-osm-n-102/")
+        self.assertFalse(all(x["overnightSuitabilityVerified"] for x in rows))
+        duplicates={"places":candidates["places"]+[{
+            "name":"Rifugio Contrin","kind":"rifugio","slug":"osm-w-103"}]}
+        self.assertIsNone(asm._stage_endpoint_lodging(stage,duplicates)[0]["verifiedAtlasPlaceLink"])
+
     def test_attaching_new_stages_keeps_existing_sat_and_links(self):
         reg=json.loads(asm.REGISTRY.read_text(encoding="utf-8"))
         src=json.loads(asm.STAGES.read_text(encoding="utf-8"))
