@@ -45,7 +45,10 @@ class MetadataCoverageTests(unittest.TestCase):
 
     def test_source_registry_traceability_reuses_pilot_and_fails_closed(self):
         by_id = {s["id"]: s for s in self.sources["sources"]}
-        self.assertEqual(len(by_id), 26)
+        # The provider catalogue expands as adapters are added; require unique IDs,
+        # not a historical frozen row count (26 originally, 29 today).
+        self.assertEqual(len(by_id), len(self.sources["sources"]))
+        self.assertGreaterEqual(len(by_id), 26)
         self.assertEqual(by_id["cai_refuges"]["status"], "release_adapter_implemented")
         self.assertEqual(by_id["cai_refuges"]["licenseGate"], "user_confirmed_reuse")
         self.assertEqual(by_id["sat"]["status"], "tested_partial_live_failure")
