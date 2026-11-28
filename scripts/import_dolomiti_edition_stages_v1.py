@@ -146,7 +146,11 @@ def parse_publisher_page(raw,entry,checked_on=None):
                 note=None
                 source_resolution="exact_publisher_title_audited_endpoints"
             else:
+                # A stale manual reconciliation cannot survive a changed
+                # publisher title. Do not downgrade to an unreviewed inference.
+                start=end=None
                 note="Publisher stage title changed since source resolution audit"
+                source_resolution="manual_source_title_conflict_g0"
         duration_text=field(section,["Tempo di percorrenza"])
         length_text=field(section,["Lunghezza"])
         displacement=field(section,["Dislivello","Dislivello in salita"])
