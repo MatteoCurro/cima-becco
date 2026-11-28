@@ -159,7 +159,7 @@ def verify_frassati_index(rows,body,checked_on=None):
     for kind,value,_ in parse_html(body):
         if kind!="text":
             continue
-        match=re.fullmatch(r"tappa\\s*([1-7])\\s*:\\s*(.*?)\\s*[–—-]\\s*(.*)",clean(value),re.I)
+        match=re.fullmatch(r"tappa\s*([1-7])\s*:\s*(.*?)\s*[–—-]\s*(.*)",clean(value),re.I)
         if not match:
             continue
         number=int(match.group(1))
