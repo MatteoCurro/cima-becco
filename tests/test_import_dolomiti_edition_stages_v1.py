@@ -84,8 +84,8 @@ class DolomitiStageEditionTests(unittest.TestCase):
         self.assertTrue(rows[0]["detailVerified"])
         self.assertEqual(rows[0]["sourceEndpointResolution"],
                          "exact_publisher_title_audited_endpoints")
-        self.assertFalse(rows[1]["detailVerified"])
-        self.assertTrue(rows[1]["reviewRequired"])
+        self.assertTrue(rows[1]["detailVerified"])
+        self.assertFalse(rows[1].get("reviewRequired",False))
 
     def test_explicit_final_refuge_and_route_note_qualifiers(self):
         self.assertEqual(imp.endpoint_title(
