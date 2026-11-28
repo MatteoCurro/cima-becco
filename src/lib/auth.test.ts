@@ -54,7 +54,7 @@ describe('auth', () => {
     vi.stubGlobal('fetch', fetchMock);
     await signUp('RidgeRunner', 'r@x.com', 'password123');
     const signupCall = fetchMock.mock.calls.find(([url]) => String(url).includes('/auth/v1/signup')) as unknown as [string, RequestInit];
-    expect(JSON.parse(String(signupCall[1].body))).toMatchObject({ email: 'r@x.com', data: { username: 'RidgeRunner' } });
+    expect(JSON.parse(String(signupCall[1].body))).toMatchObject({ email: 'r@x.com', data: { username: 'RidgeRunner', username_suggested: false } });
     const { result } = renderHook(() => useAuthUser());
     await waitFor(() => expect(result.current?.username).toBe('RidgeRunner'));
   });

@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { COMMUNITY_ARCHIVE_ENABLED } from '../lib/api';
+import { COMMUNITY_ARCHIVE_ENABLED, errorText } from '../lib/api';
+import { accountHref } from '../lib/accountRoute';
 import { useAccountRoute } from '../lib/accountRoute';
-import { useAuthUser } from '../lib/auth';
+import { acceptSuggestedUsername, useAuthUser } from '../lib/auth';
 import { useMyRoutes } from '../lib/myRoutes';
 import { AccountIdentity } from './AccountIdentity';
 import { Breadcrumb } from './AccountParts';
@@ -23,6 +24,8 @@ export function AccountPage() {
   const route = useAccountRoute();
   const { routes, error, reload } = useMyRoutes();
   const [authOpen, setAuthOpen] = useState(false);
+  const [acceptingName, setAcceptingName] = useState(false);
+  const [nameError, setNameError] = useState<string | null>(null);
   const view = route.page === 'account' ? route.view : 'routes';
 
   return (
@@ -35,6 +38,25 @@ export function AccountPage() {
             <div className="ac-grid">
               <AccountIdentity user={user} routes={routes} view={view} />
               <div className="ac-content">
+                {view === 'routes' && user.usernameSuggested && (
+                  <section className="ac-card" aria-label="Scegli il tuo nome da battaglia">
+                    <h2 className="ac-h2">Il Becco ti ha battezzato. Purtroppo.</h2>
+                    <p>Ti abbiamo assegnato <strong>@{user.username}</strong> come nome provvisorio. Puoi inventarne uno tuo, sfidare il generatore oppure tenere questo. Non cambierà da solo.</p>
+                    <div className="ac-savebar">
+                      <a className="ac-btn ink" href={accountHref.settings('profile')}>Scegli il mio nome</a>
+                      <button className="ac-btn soft" type="button" disabled={acceptingName}
+                        onClick={() => {
+                          setAcceptingName(true);
+                          setNameError(null);
+                          void acceptSuggestedUsername()
+                            .catch((err: unknown) => setNameError(errorText(err)))
+                            .finally(() => setAcceptingName(false));
+                        }}
+                      >{acceptingName ? 'Salvataggio…' : 'Me lo tengo'}</button>
+                    </div>
+                    {nameError && <p className="review-error" role="alert">{nameError}</p>}
+                  </section>
+                )}
                 {view === 'routes' && (COMMUNITY_ARCHIVE_ENABLED
                   ? <AccountRoutes user={user} routes={routes} error={error} onRetry={reload} />
                   : <section className="ac-card">

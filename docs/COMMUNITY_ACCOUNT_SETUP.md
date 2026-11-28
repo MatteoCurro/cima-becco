@@ -14,6 +14,10 @@
 - Frontend: riuso `auth.ts`, `AuthModal.tsx`, `AccountPage.tsx`, `SettingsPage.tsx`; `PublicProfilePage` legge solo la proiezione opt-in, senza interrogare l'elenco account privati; flag `VITE_COMMUNITY_ACCOUNTS_ENABLED` separato da `SUPABASE_CONFIGURED`. Il login email/password funziona anche con Gmail; Google OAuth è **disattivato** fino a configurazione e collaudo del provider (flag distinto `VITE_COMMUNITY_GOOGLE_ENABLED`), indipendentemente dal Google Client ID di altre funzioni.
 - CI separata in PR #75 con TypeScript/test/build, senza chiamare importatori, deploy Pages né frontend Story.
 
+## Nickname e onboarding (28/11/2026)
+
+Il generatore client costruisce nomi ironici di forma soggetto montano + situazione invariabile, con suffissi brevi su parte delle proposte; nessuna query di disponibilità ai profili privati. I nomi scelti manualmente non vengono mai cambiati automaticamente. In signup la proposta può essere editata; gli inviti senza nickname sono inizializzati dal trigger server di `community_witty_handles_v1.sql`, con fallback su collisioni. Il profilo propone **Scegli il mio nome / Me lo tengo** soltanto agli account con handle suggerito, e il generatore in Impostazioni aggiorna solo la bozza finché l'utente non salva. Il flag pubblico signup resta OFF e la privacy è opt-in.
+
 ## SMTP transazionale — stato e registrazioni (aggiornamento 28/11/2026)
 
 **Conferma email:** l'amministratore ha confermato di aver abilitato la relativa opzione in Supabase Auth e di aver impostato il Site URL `https://www.cimabecco.it`. Non confondere questa impostazione con la **consegna delle email**. Il servizio SMTP predefinito di Supabase è limitato ai membri autorizzati del team e attualmente a circa due messaggi/ora: **non adatto ad account pubblici**.

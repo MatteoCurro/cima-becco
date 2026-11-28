@@ -44,9 +44,13 @@ describe('account email forms', () => {
 
   it('keeps public sign-up usernames separate from account emails', () => {
     render(<AuthModal onClose={() => undefined} />);
-    const username = screen.getByLabelText('Username') as HTMLInputElement;
+    const username = screen.getByLabelText('Nome da battaglia') as HTMLInputElement;
     expect(username.type).toBe('text');
     expect(username.autocomplete).toBe('username');
+    expect(username.value).toMatch(/^[a-z0-9-]{3,24}$/);
+    const before = username.value;
+    fireEvent.click(screen.getByRole('button', { name: /Fatti dare un altro nome dal Becco/ }));
+    expect((screen.getByLabelText('Nome da battaglia') as HTMLInputElement).value).not.toBe(before);
   });
 
   it('signs in with email and never submits a public username', async () => {

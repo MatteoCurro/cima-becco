@@ -131,6 +131,16 @@ describe('username validation', () => {
   const field = () => screen.getByLabelText('Username') as HTMLInputElement;
   const save = () => screen.getByRole('button', { name: 'Save changes' }) as HTMLButtonElement;
 
+  it('propone un nickname ironico senza salvare automaticamente', () => {
+    render(<ProfileHarness />);
+    fireEvent.click(screen.getByRole('button', { name: /Fatti ribattezzare dal Becco/ }));
+    const suggested = field().value;
+    expect(suggested).not.toBe(USER.username);
+    expect(suggested.length).toBeLessThanOrEqual(24);
+    expect(save().disabled).toBe(false);
+    expect(auth.changeUsername).not.toHaveBeenCalled();
+  });
+
   it('stays quiet while typing, shows the rule on blur, clears once valid', () => {
     render(<ProfileHarness />);
     expect(save().disabled).toBe(true);

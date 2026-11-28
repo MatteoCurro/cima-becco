@@ -22,7 +22,25 @@ BEGIN
  IF handle_a <> 'SameHandle' THEN
    RAISE EXCEPTION 'Original handle missing: %', handle_a;
  END IF;
- IF handle_b !~ '^becco_[a-f0-9]{18}$' OR handle_b = handle_a THEN
+ IF handle_b !~ '^[a-z0-9-]{3,24}
+   RAISE EXCEPTION 'Collision fallback invalid: %', handle_b;
+ END IF;
+END $$;
+SET LOCAL ROLE anon;
+SELECT set_config('request.jwt.claim.sub','',true);
+DO $$
+DECLARE blocked boolean := false;
+BEGIN
+ BEGIN
+  PERFORM username FROM public.profiles;
+ EXCEPTION WHEN insufficient_privilege THEN blocked:=true;
+ END;
+ IF NOT blocked THEN
+  RAISE EXCEPTION 'Anonymous caller enumerated private usernames';
+ END IF;
+END $$;
+ROLLBACK;
+ OR handle_b = handle_a THEN
    RAISE EXCEPTION 'Collision fallback invalid: %', handle_b;
  END IF;
 END $$;
