@@ -102,6 +102,11 @@ jobs:
           assert a["counts"]["existingG1SourceRefsSampled"]==len(overlay["records"])
           assert a["counts"]["verifiedPATOSMPhysicalConnections"]==0
           assert a["counts"]["existingG1SourceRefsSampled"]>=20
+          # Require meaningful overlap, not a vacuous "all held" pass.
+          assert a["counts"]["patOriginalEndpointsTested"]>0
+          assert any((r["osmPhysicalMappedWayCount"] or 0)>0 for r in a["review"])
+          assert any(r["reviewStatus"] == "triple_source_geometry_candidate_review"
+                     for r in a["review"])
           assert a["quality"]["PAT_OSMGraphConnectionVerified"] is False
           assert a["quality"]["publicationAllowed"] is False
           assert a["quality"]["routingAllowed"] is False
