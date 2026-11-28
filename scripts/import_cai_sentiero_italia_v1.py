@@ -37,7 +37,10 @@ def discover_index(html):
     stages=[]
     seen={}
     for i,(typ,label,href) in enumerate(tokens):
-        if typ!="link" or "visualizza" not in label.casefold():
+        # The official page returns 'View' even at the Italian URL on
+        # GitHub-hosted runners. Do not depend on translated button text:
+        # require an actual official stage link + exact source code match.
+        if typ!="link" or "/track/" not in (href or "").lower():
             continue
         try:
             url=gp.verified_url(INDEX,href)
@@ -54,6 +57,11 @@ def discover_index(html):
         if not ids:
             continue
         pos,sid=ids[-1]
+        # The same official index also contains cycling/MTB routes.
+        # Never import them as walking stages.
+        category=context[pos-1].casefold().strip() if pos else ""
+        if category not in ("escursionismo","hiking","trekking","hike"):
+            continue
         # Link target and source ID must agree. No guessed IDs.
         if match.group(1).casefold() != sid.casefold().replace(" ","-"):
             continue
@@ -104,8 +112,15 @@ def _read_value(tokens, name):
 def _metric_number(value):
     if not value:
         return None
-    m=re.search(r"(\d+(?:[.,]\d+)?)",value)
-    return float(m.group(1).replace(",",".")) if m else None
+    # Source formats: 13,5 km; 1.222 m (thousands); 1222 m.
+    raw=gp.clean(value)
+    m=re.search(r"\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:[.,]\d+)?",raw)
+    if not m:
+        return None
+    token=m.group(0)
+    if re.fullmatch(r"\d{1,3}(?:\.\d{3})+(?:,\d+)?",token):
+        token=token.replace(".","")
+    return float(token.replace(",","."))
 
 def _duration_minutes(value):
     if not value:
@@ -141,15 +156,18 @@ def _gpx_link(source,body,tokens):
 def enrich_detail(row,body):
     tokens=gp.parse_html(body)
     output=dict(row)
-    for label,key in (("From","from"),("To","to"),("Region","sourceRegion"),
-                      ("City","sourceMunicipality")):
-        field=_read_value(tokens,label)
+    def fact(*labels):
+        return next((v for label in labels if (v:=_read_value(tokens,label))),None)
+    for labels,key in ((("From","Da"),"from"),(("To","A"),"to"),
+                       (("Region","Regione"),"sourceRegion"),
+                       (("City","Città"),"sourceMunicipality")):
+        field=fact(*labels)
         if field:
             output[key]=field
-    km=_metric_number(_read_value(tokens,"Distance"))
-    up=_metric_number(_read_value(tokens,"Ascent"))
-    down=_metric_number(_read_value(tokens,"Descent"))
-    duration=_duration_minutes(_read_value(tokens,"Duration Forward"))
+    km=_metric_number(fact("Distance","Distanza"))
+    up=_metric_number(fact("Ascent","Dislivello positivo"))
+    down=_metric_number(fact("Descent","Dislivello negativo"))
+    duration=_duration_minutes(fact("Duration Forward","Durata andata"))
     if km is not None and .1<=km<=100:
         output["reportedDistanceKm"]=km
     if up is not None and up<=7000:
