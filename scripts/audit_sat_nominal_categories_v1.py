@@ -153,7 +153,8 @@ def parse_catalogue_bbox(markup):
                 return [val for xx, val in same_row if low <= xx <= high and valid(val)]
             types = col(287, 293, lambda w: w in CATEGORY)
             lengths = col(729, 740, lambda w: w.isdecimal())
-            equipment = col(802, 814, lambda w: w.isdecimal())
+            # Four-digit equipped lengths begin at x=801.0 (e.g. O305A: 1065m).
+            equipment = col(799, 814, lambda w: w.isdecimal())
             grades = col(237, 242, lambda w: bool(GRADE.fullmatch(w)))
             if len(types) != 1 or len(lengths) != 1 or len(equipment) != 1:
                 review.append({"code": code, "pdfPage": page_no,
