@@ -51,7 +51,9 @@ def pace_sat_request():
 
 ALLOWED_HOSTS = {"www.regione.vda.it", "regione.vda.it",
                  "www.piemonteoutdoor.it", "piemonteoutdoor.it",
-                 "sentieri.sat.tn.it"}
+                 "sentieri.sat.tn.it",
+                 "sentieroitalia.cai.it",
+                 "r3-it.storage.cloud.it"}
 # The regional site has one actual GPX for each of these published stages.
 CAMMINO_PAIRS = (
     ("Pont-Saint-Martin", "Lillianes"), ("Lillianes", "Fontainemore"),
@@ -257,7 +259,7 @@ def _read_points(parent, name):
             continue
         lat = float(p.attrib["lat"])
         lon = float(p.attrib["lon"])
-        if not (40 <= lat <= 49 and 4 <= lon <= 17):
+        if not (35 <= lat <= 49.5 and -1 <= lon <= 19):
             raise ValueError("Coordinate outside supported Alps/Italian coverage")
         elevation = next((q.text for q in p if q.tag.rsplit("}", 1)[-1] == "ele"), None)
         alt = float(elevation) if elevation not in ("", None) else None
