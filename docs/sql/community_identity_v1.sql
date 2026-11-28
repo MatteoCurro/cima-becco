@@ -67,7 +67,9 @@ ALTER TABLE public.cima_public_profiles ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.cima_public_profiles FROM PUBLIC, anon, authenticated;
 GRANT SELECT ON public.cima_public_profiles TO anon, authenticated;
 GRANT INSERT (user_id, display_name, bio, is_public, show_saved_routes) ON public.cima_public_profiles TO authenticated;
-GRANT UPDATE (bio, is_public, show_saved_routes) ON public.cima_public_profiles TO authenticated;
+-- PostgREST upsert invia tutte le colonne, compresi display_name/user_id: RLS
+-- vincola l'owner e il trigger reimposta il display_name verificato.
+GRANT UPDATE ON public.cima_public_profiles TO authenticated;
 GRANT DELETE ON public.cima_public_profiles TO authenticated;
 
 CREATE POLICY cima_public_profiles_visible ON public.cima_public_profiles FOR SELECT TO anon, authenticated
