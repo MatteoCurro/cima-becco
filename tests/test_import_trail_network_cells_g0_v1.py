@@ -289,6 +289,21 @@ class CellImportTests(unittest.TestCase):
                 run(cells(), root/"public/data/fake-g0", Path(tmp)/"out",
                     fetcher=lambda _: self.fail("No network permitted"))
 
+    def test_fingerprint_schema_upgrade_is_not_166_edited_trails(self):
+        graph, old = self.construct()
+        old["sourceWayFingerprintMethod"] = "raw_complete_object_legacy"
+        old["quarantinedSourceObjectEvidence"] = [
+            {"osmType": "way", "osmId": 11}]
+        new_graph, new = self.construct(previous=old)
+        self.assertEqual(new_graph["counts"]["waysAccepted"], 5)
+        delta = new["deltaSincePriorDistinctSourceSet"]
+        self.assertTrue(delta["fingerprintSchemaMigration"])
+        self.assertFalse(delta["comparisonAvailable"])
+        self.assertIsNone(delta["changedSourceWays"])
+        self.assertIsNone(delta["newlyObservedWays"])
+        self.assertIsNone(delta["noLongerObservedWays"])
+        self.assertEqual(delta["recoveredFromPriorQuarantine"], 1)
+
     def test_changed_pipeline_code_fingerprint_rebuilds_cached_sources_offline(self):
         with tempfile.TemporaryDirectory() as td:
             base = Path(td)
