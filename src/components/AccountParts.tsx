@@ -1,6 +1,4 @@
 import type { ReactNode } from 'react';
-import type { Units } from '../lib/units';
-import { useUnits } from './UnitsContext';
 
 export interface Crumb {
   label: string;
@@ -64,30 +62,9 @@ export function ContourArt({ className = '' }: { className?: string }) {
   );
 }
 
-const UNIT_CHOICES: { id: Units; label: string }[] = [
-  { id: 'metric', label: 'Metric' },
-  { id: 'imperial', label: 'Imperial' },
-];
-
-/** A compact Metric / Imperial switch bound to the same setting as the header's m / ft button. */
+/** Compatibilità per vecchie importazioni: nessun selettore piedi/metri. */
 export function UnitsSwitch() {
-  const { units, setUnits } = useUnits();
-  return (
-    <div className="ac-seg" role="radiogroup" aria-label="Units">
-      {UNIT_CHOICES.map((choice) => (
-        <button
-          key={choice.id}
-          type="button"
-          role="radio"
-          aria-checked={units === choice.id}
-          className={units === choice.id ? 'on' : ''}
-          onClick={() => setUnits(choice.id)}
-        >
-          {choice.label}
-        </button>
-      ))}
-    </div>
-  );
+  return null;
 }
 
 export function Panel({ children, labelledBy }: { children: ReactNode; labelledBy?: string }) {
