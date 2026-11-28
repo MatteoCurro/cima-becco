@@ -36,9 +36,9 @@ export function AccountIdentity({ user, routes, view }: { user: AuthUser; routes
   const stat = (value: string | null) => value ?? <span className="ac-skel ac-skel-stat" aria-hidden="true" />;
 
   const nav: { id: AccountView; label: string; href: string; count: number | null; icon: JSX.Element }[] = [
-    { id: 'routes', label: 'Your routes', href: accountHref.routes, count: routes ? routes.length : null, icon: <RouteLineIcon /> },
-    { id: 'stats', label: 'Stats', href: accountHref.stats(), count: null, icon: <ChartIcon size={20} /> },
-    { id: 'saved', label: 'Saved', href: accountHref.saved(), count: savedCount, icon: <HeartIcon size={20} /> },
+    { id: 'routes', label: 'Profilo', href: accountHref.routes, count: routes ? routes.length : null, icon: <RouteLineIcon /> },
+    { id: 'stats', label: 'Statistiche', href: accountHref.stats(), count: null, icon: <ChartIcon size={20} /> },
+    { id: 'saved', label: 'Salvati', href: accountHref.saved(), count: savedCount, icon: <HeartIcon size={20} /> },
   ];
 
   return (
@@ -83,7 +83,7 @@ export function AccountIdentity({ user, routes, view }: { user: AuthUser; routes
       </nav>
 
       <a className="ac-primary" href="#import" onClick={openImportHere}>
-        <UploadIcon size={18} /> Upload GPX
+        <UploadIcon size={18} /> Analizza GPX
       </a>
     </aside>
   );
