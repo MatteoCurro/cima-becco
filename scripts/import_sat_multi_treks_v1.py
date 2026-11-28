@@ -159,7 +159,7 @@ def gpx_links(page,project):
         numbered=[(name,url) for name,url in links
                   if re.fullmatch(r"SCARICA TRACCIATO [1-6]",name)]
         # The official page places all six Basso links, then all five Alto links.
-        if len(numbered)!=11:raise ValueError("San Vili must have 6 Basso and 5 Alto GPX links")
+        if len(numbered)!=11:raise ValueError("San Vili must have 6 Basso and 5 Alto GPX links: "+repr(links[:20]))
         for scope,chunk,count in (("basso",numbered[:6],6),("alto",numbered[6:],5)):
             if [n for n,_ in chunk]!=[f"SCARICA TRACCIATO {i}" for i in range(1,count+1)]:
                 raise ValueError("San Vili GPX link order differs from explicit source")
@@ -168,14 +168,14 @@ def gpx_links(page,project):
     elif project=="alta-via-del-porfido":
         for i in range(1,5):
             matching=[url for label,url in links if label==f"SCARICA TRACCIATO TAPPA {i}"]
-            if len(matching)!=1:raise ValueError(f"Porfido original GPX missing for stage {i}")
+            if len(matching)!=1:raise ValueError(f"Porfido original GPX missing for stage {i}: {links[:20]}")
             result[f"AVP {i:02d}"]=matching[0]
         variants=[url for label,url in links if label=="SCARICA TRACCIATO VARIANTE TAPPA 4"]
         if len(variants)==1: result["AVP 04V1"]=variants[0]
     else:
         for i in range(1,5):
             matching=[url for label,url in links if label==f"SCARICA TRACCIATO TAPPA {i}"]
-            if len(matching)!=1:raise ValueError(f"Marchetti GPX missing for stage {i}")
+            if len(matching)!=1:raise ValueError(f"Marchetti GPX missing for stage {i}: {links[:20]}")
             result[f"MAR {i:02d}"]=matching[0]
     if len(set(result.values()))!=len(result):
         raise ValueError("Official stage GPX URLs reused across distinct source rows")
