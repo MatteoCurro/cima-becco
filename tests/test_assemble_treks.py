@@ -49,6 +49,9 @@ class TrekSourcesTests(unittest.TestCase):
         self.assertEqual(rows[7]["reportedLossM"],800)
         self.assertEqual(rows[0]["reportedDurationMinutes"],330)
         self.assertTrue(all(not r["routeSlugs"] for r in rows))
+        self.assertEqual([r["gpxUrl"] for r in rows],
+                         ["https://sentieri.sat.tn.it/download/lp/si/si"+
+                          str(n).zfill(2)+".gpx" for n in range(1,19)])
         trans=next(p for p in projects if p["slug"]=="translagorai")
         self.assertEqual([r["number"] for r in trans["documentedStages"]],[1,2,3,4,5,6])
         self.assertEqual([r["number"] for r in trans["documentedVariants"]],[1,3,4,6])
