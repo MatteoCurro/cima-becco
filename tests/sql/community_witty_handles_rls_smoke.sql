@@ -17,7 +17,7 @@ BEGIN
      OR one_handle LIKE 'becco_%' OR two_handle LIKE 'becco_%' THEN
     RAISE EXCEPTION 'Unexpected default nickname: %, %', one_handle, two_handle;
   END IF;
-END
+END;
 $check$;
 SET LOCAL ROLE anon;
 SELECT set_config('request.jwt.claim.sub','',true);
@@ -30,6 +30,6 @@ BEGIN
     blocked := true;
   END;
   IF NOT blocked THEN RAISE EXCEPTION 'Anonymous username enumeration possible'; END IF;
-END
+END;
 $check$;
 ROLLBACK;
