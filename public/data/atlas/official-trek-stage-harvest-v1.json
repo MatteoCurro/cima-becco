@@ -3542,6 +3542,16 @@
       "originalPointCount": 1444,
       "sha256OriginalGpx": "4c8155991e7813943aae28cb611e328049d3cb20fd59273dceaa2d7efaca36b6"
     },
+    "sentiero-italia|SI B01": {
+      "distanceKmDerived": 10.19,
+      "elevationAvailable": false,
+      "gainMDerived": null,
+      "geometryPath": "/data/trekking-tracks/sentiero-italia/tappa-si-b01.json",
+      "gpxUrl": "https://sentieri.sat.tn.it/download/lp/si/si18.gpx",
+      "lossMDerived": null,
+      "originalPointCount": 529,
+      "sha256OriginalGpx": "ca375af18bf7e93c38ec852b5927389ae7ad061c576f88f39c42fd242df36503"
+    },
     "sentiero-italia|SI C01": {
       "distanceKmDerived": 17.43,
       "elevationAvailable": false,
@@ -3652,6 +3662,46 @@
       "originalPointCount": 1080,
       "sha256OriginalGpx": "3b2a9d024f02098ad83e2ecb19fa822ec807f721b91f03499f5bccefa989e6fa"
     },
+    "sentiero-italia|SI C12S": {
+      "distanceKmDerived": 8.19,
+      "elevationAvailable": false,
+      "gainMDerived": null,
+      "geometryPath": "/data/trekking-tracks/sentiero-italia/tappa-si-c12s.json",
+      "gpxUrl": "https://sentieri.sat.tn.it/download/lp/si/si12.gpx",
+      "lossMDerived": null,
+      "originalPointCount": 706,
+      "sha256OriginalGpx": "e15fe7ee1e3ca2dd3dc13fa5d1631023c2a0e21e8779bf2387f5f0090e655d2b"
+    },
+    "sentiero-italia|SI C13S": {
+      "distanceKmDerived": 12.58,
+      "elevationAvailable": false,
+      "gainMDerived": null,
+      "geometryPath": "/data/trekking-tracks/sentiero-italia/tappa-si-c13s.json",
+      "gpxUrl": "https://sentieri.sat.tn.it/download/lp/si/si13.gpx",
+      "lossMDerived": null,
+      "originalPointCount": 816,
+      "sha256OriginalGpx": "616dd2219755a648d1fc6a09394a04cb55d87c62a5354b07ca4e022836667481"
+    },
+    "sentiero-italia|SI C14S": {
+      "distanceKmDerived": 19.85,
+      "elevationAvailable": false,
+      "gainMDerived": null,
+      "geometryPath": "/data/trekking-tracks/sentiero-italia/tappa-si-c14s.json",
+      "gpxUrl": "https://sentieri.sat.tn.it/download/lp/si/si14.gpx",
+      "lossMDerived": null,
+      "originalPointCount": 932,
+      "sha256OriginalGpx": "daa672adc2ae71ca8d3d90f3b6322c24e7ac3fdaad035c08b2e36a763f0a0cb2"
+    },
+    "sentiero-italia|SI C15S": {
+      "distanceKmDerived": 16.95,
+      "elevationAvailable": false,
+      "gainMDerived": null,
+      "geometryPath": "/data/trekking-tracks/sentiero-italia/tappa-si-c15s.json",
+      "gpxUrl": "https://sentieri.sat.tn.it/download/lp/si/si15.gpx",
+      "lossMDerived": null,
+      "originalPointCount": 1238,
+      "sha256OriginalGpx": "5ad0bcc3af876b4c17046c33e606b8cddb08ac84852ee5bcfac9c5d2621325a9"
+    },
     "sentiero-italia|SI C16S": {
       "distanceKmDerived": 11.39,
       "elevationAvailable": false,
@@ -3661,6 +3711,116 @@
       "lossMDerived": null,
       "originalPointCount": 772,
       "sha256OriginalGpx": "d9c9fc64ac153117d2896891d3856852db69843274c358609e9c0609a8d3aefe"
+    },
+    "sentiero-italia|SI C17S": {
+      "distanceKmDerived": 11.44,
+      "elevationAvailable": false,
+      "gainMDerived": null,
+      "geometryPath": "/data/trekking-tracks/sentiero-italia/tappa-si-c17s.json",
+      "gpxUrl": "https://sentieri.sat.tn.it/download/lp/si/si17.gpx",
+      "lossMDerived": null,
+      "originalPointCount": 808,
+      "sha256OriginalGpx": "33c6109a6d0fa9744c5cb1cf00601f99f729c85ac2f385ee0ff42d2de5b0b1af"
+    },
+    "translagorai|TL 01": {
+      "distanceKmDerived": 18.21,
+      "elevationAvailable": false,
+      "gainMDerived": null,
+      "geometryPath": "/data/trekking-tracks/translagorai/tappa-tl-01.json",
+      "gpxUrl": "https://sentieri.sat.tn.it/download/lp/tl/tl01.gpx",
+      "lossMDerived": null,
+      "originalPointCount": 1404,
+      "sha256OriginalGpx": "e84d354cd75aa8c4239a1aa0dddceb3e43ac25101c62ac6d50f56a5d48ec013c"
+    },
+    "translagorai|TL 01 variante Erdemolo": {
+      "distanceKmDerived": 4.76,
+      "elevationAvailable": false,
+      "gainMDerived": null,
+      "geometryPath": "/data/trekking-tracks/translagorai/variante-tl-01-erdemolo.json",
+      "gpxUrl": "https://sentieri.sat.tn.it/download/lp/tl/tl01ve.gpx",
+      "lossMDerived": null,
+      "originalPointCount": 373,
+      "sha256OriginalGpx": "9ad13a40b654ada95d32b29ca9e09c9ab53d1d8c0f95a28d5ac8b14a0d67d5d3"
+    },
+    "translagorai|TL 02": {
+      "distanceKmDerived": 8.91,
+      "elevationAvailable": false,
+      "gainMDerived": null,
+      "geometryPath": "/data/trekking-tracks/translagorai/tappa-tl-02.json",
+      "gpxUrl": "https://sentieri.sat.tn.it/download/lp/tl/tl02.gpx",
+      "lossMDerived": null,
+      "originalPointCount": 605,
+      "sha256OriginalGpx": "f430c2061eb772263e043a7e216fff2f556dca63a4a0ae063b83f9b0e54b8bd1"
+    },
+    "translagorai|TL 03": {
+      "distanceKmDerived": 16.98,
+      "elevationAvailable": false,
+      "gainMDerived": null,
+      "geometryPath": "/data/trekking-tracks/translagorai/tappa-tl-03.json",
+      "gpxUrl": "https://sentieri.sat.tn.it/download/lp/tl/tl03.gpx",
+      "lossMDerived": null,
+      "originalPointCount": 1277,
+      "sha256OriginalGpx": "a3264acea2d54461fcae119f750f87a868ba9c950548e839d32316dc8ba1fa54"
+    },
+    "translagorai|TL 03 variante Lago Buse": {
+      "distanceKmDerived": 4.0,
+      "elevationAvailable": false,
+      "gainMDerived": null,
+      "geometryPath": "/data/trekking-tracks/translagorai/variante-tl-03-lago-buse.json",
+      "gpxUrl": "https://sentieri.sat.tn.it/download/lp/tl/tl03vb.gpx",
+      "lossMDerived": null,
+      "originalPointCount": 286,
+      "sha256OriginalGpx": "70ab87b47ca0c40ec3f20ab2361db61edf09b85da7ff97bac7da430acc74f795"
+    },
+    "translagorai|TL 04": {
+      "distanceKmDerived": 19.26,
+      "elevationAvailable": false,
+      "gainMDerived": null,
+      "geometryPath": "/data/trekking-tracks/translagorai/tappa-tl-04.json",
+      "gpxUrl": "https://sentieri.sat.tn.it/download/lp/tl/tl04.gpx",
+      "lossMDerived": null,
+      "originalPointCount": 1826,
+      "sha256OriginalGpx": "d3fcd6092a77e78a713e1b12282c26b936551b64e8dfc34596ce064809f96f34"
+    },
+    "translagorai|TL 04 variante Copolà": {
+      "distanceKmDerived": 8.14,
+      "elevationAvailable": false,
+      "gainMDerived": null,
+      "geometryPath": "/data/trekking-tracks/translagorai/variante-tl-04-copol.json",
+      "gpxUrl": "https://sentieri.sat.tn.it/download/lp/tl/tl04vc.gpx",
+      "lossMDerived": null,
+      "originalPointCount": 484,
+      "sha256OriginalGpx": "110f6d750988ad25bc8b464802899e2dea41c3dbf040731255d808dbbb34eb20"
+    },
+    "translagorai|TL 05": {
+      "distanceKmDerived": 9.06,
+      "elevationAvailable": false,
+      "gainMDerived": null,
+      "geometryPath": "/data/trekking-tracks/translagorai/tappa-tl-05.json",
+      "gpxUrl": "https://sentieri.sat.tn.it/download/lp/tl/tl05.gpx",
+      "lossMDerived": null,
+      "originalPointCount": 749,
+      "sha256OriginalGpx": "e8338c5ec6c6dc8e4ceeacb6a59f8da43f10afae7db120ec55bacb40df88e273"
+    },
+    "translagorai|TL 06": {
+      "distanceKmDerived": 14.74,
+      "elevationAvailable": false,
+      "gainMDerived": null,
+      "geometryPath": "/data/trekking-tracks/translagorai/tappa-tl-06.json",
+      "gpxUrl": "https://sentieri.sat.tn.it/download/lp/tl/tl06.gpx",
+      "lossMDerived": null,
+      "originalPointCount": 1135,
+      "sha256OriginalGpx": "4bbf28cff8f9d23ef08f0976f57da9436f63d65dc7b121e9b2c6e9dc6b0ea3cb"
+    },
+    "translagorai|TL 06 variante Malacarne": {
+      "distanceKmDerived": 9.48,
+      "elevationAvailable": false,
+      "gainMDerived": null,
+      "geometryPath": "/data/trekking-tracks/translagorai/variante-tl-06-malacarne.json",
+      "gpxUrl": "https://sentieri.sat.tn.it/download/lp/tl/tl06vm.gpx",
+      "lossMDerived": null,
+      "originalPointCount": 792,
+      "sha256OriginalGpx": "2184bffc46874108ed725219e8db9d770690bd43084f34407c96bb28469711d9"
     }
   }
 }
