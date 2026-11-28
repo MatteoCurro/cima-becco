@@ -38,6 +38,9 @@ Le app sono distribuite staticamente; il routing richiede un endpoint BRouter ra
 
 La connessione alla community originale HillGPX è **disattivata**. Non viene utilizzato il Supabase dell'autore. Per abilitare registrazioni, profili e pubblicazione condivisa è necessario creare un **nostro** progetto Supabase, configurare Auth e applicare le migrazioni RLS dopo verifica. Usare nel frontend solo la chiave publishable, mai `service_role`.
 
+**Preparazione della Community (non attiva):** [guida di attivazione account e test RLS](docs/COMMUNITY_ACCOUNT_SETUP.md), [blueprint SQL](docs/sql/community_identity_v1.sql) e [Bibbia Community](docs/COMMUNITY_PROFILI_E_SOCIAL.md). Le registrazioni rimangono disabilitate anche con URL e chiave configurati finché `VITE_COMMUNITY_ACCOUNTS_ENABLED=true` non viene impostato dopo il collaudo. Il modello dei profili pubblici è opt-in; le tracce degli utenti restano separate dall’Atlante.
+
+
 ## Provenienza e licenze
 
 L'elenco verificato delle sorgenti, i dettagli di import e le regole di qualità sono in [docs/FONTI_ESCURSIONISTICHE.md](docs/FONTI_ESCURSIONISTICHE.md). La mappa e le relazioni OSM/INFOMONT utilizzano ODbL, i contributi degli utenti hanno licenze distinte. Non considerare tutte le tracce CC BY 4.0.
