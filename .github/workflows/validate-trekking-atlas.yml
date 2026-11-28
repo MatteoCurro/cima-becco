@@ -76,6 +76,23 @@ jobs:
           python -m unittest discover -s tests -p 'test_import_dbt_official_stages_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_cai_stage_v1.py' -v
           python -m compileall -q scripts/assemble_treks.py
+      - name: Temporary real SAT stage table and exact GPX-link pilot
+        run: |
+          python - <<'PY'
+          import json,sys
+          sys.path.insert(0,'scripts')
+          from import_trekking_stage_gpx_v1 import fetch
+          from import_sat_multi_treks_v1 import run
+          projects,issues=run(fetch)
+          report={k:{"stages":len(v),
+                     "g1":sum(bool(x.get("detailVerified")) for x in v),
+                     "gpx":sum(bool(x.get("gpxUrl")) for x in v)}
+                  for k,v in projects.items()}
+          print("SAT LIVE SOURCE PILOT",json.dumps({"projects":report,"issues":issues},ensure_ascii=False))
+          assert report["alta-via-del-porfido"]["g1"]>=4
+          assert report["sentiero-san-vili"]["g1"]>=9
+          assert report["itinerario-marchetti"]["g1"]>=4
+          PY
       - name: Real pilot against every existing route shard (no Overpass)
         run: |
           mkdir -p build/trekking
