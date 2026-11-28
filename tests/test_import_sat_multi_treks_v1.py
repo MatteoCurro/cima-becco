@@ -134,6 +134,30 @@ class SatMultiTreksTest(unittest.TestCase):
         self.assertEqual(march["documentedStages"][1]["reportedDifficulty"],"EEA")
         self.assertIn("ghiacciaio",march["documentedStages"][1]["sourceReview"])
 
+    def test_audited_source_snapshot_survives_sat_js_challenge_without_fabricated_geometry(self):
+        # Actual GitHub-hosted runners receive HTML anti-bot scripts instead of
+        # SAT source tables. Exact links were audited separately on 28/11/2026.
+        challenge=(b'<!DOCTYPE html><html lang="en"><head>'
+                   b'<script nonce="example">challenge</script></head></html>')
+        projects,issues=sat.run(lambda _:challenge)
+        self.assertEqual(set(projects),set(DOC["projects"]))
+        self.assertEqual(len(projects["alta-via-del-porfido"]),5)
+        self.assertEqual(len(projects["sentiero-san-vili"]),11)
+        self.assertEqual(len(projects["itinerario-marchetti"]),4)
+        self.assertEqual(sum(bool(x.get("detailVerified")) for r in projects.values()
+                             for x in r),19)
+        self.assertTrue(all(x.get("sourceFactsMethod")==
+                  "manual_official_SAT_source_row_review"
+                  for r in projects.values() for x in r))
+        self.assertTrue(all("geometryPath" not in x
+                            for r in projects.values() for x in r))
+        self.assertEqual(len(issues),3)
+        self.assertTrue(all("JS challenge" in error for error in issues))
+        conflict=next(x for x in projects["sentiero-san-vili"]
+                      if x["sourceStageId"]=="SVA 04")
+        self.assertFalse(conflict["detailVerified"])
+        self.assertNotIn("gpxUrl", conflict)
+
     def test_uncached_failure_does_not_erase_verified_source_metadata(self):
         sample=DOC["projects"]["itinerario-marchetti"]["rows"][0]
         stored={**sample,"detailVerified":True,"detailCheckedOn":"2026-01-01",
