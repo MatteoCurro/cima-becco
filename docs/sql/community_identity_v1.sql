@@ -66,7 +66,9 @@ CREATE INDEX cima_public_profiles_display_name_idx ON public.cima_public_profile
 ALTER TABLE public.cima_public_profiles ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.cima_public_profiles FROM PUBLIC, anon, authenticated;
 GRANT SELECT ON public.cima_public_profiles TO anon, authenticated;
-GRANT INSERT (user_id, display_name, bio, is_public, show_saved_routes) ON public.cima_public_profiles TO authenticated;
+-- Include anche updated_at: il client legacy lo invia durante upsert.
+-- Il trigger sovrascrive comunque display_name e updated_at, e RLS verifica user_id.
+GRANT INSERT ON public.cima_public_profiles TO authenticated;
 -- PostgREST upsert invia tutte le colonne, compresi display_name/user_id: RLS
 -- vincola l'owner e il trigger reimposta il display_name verificato.
 GRANT UPDATE ON public.cima_public_profiles TO authenticated;
