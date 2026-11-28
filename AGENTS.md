@@ -6,6 +6,7 @@ Questo file conserva le **decisioni tecniche e di prodotto vincolanti per chi sv
 1. [Dizionario canonico dei metadati e dei layout](docs/MODELLO_METADATI_E_LAYOUT.md) — **per tutte le entità, le fonti, i componenti UI e i quality gate**.
 2. [Architettura e workspace](docs/ARCHITECTURE.md) — struttura dei componenti esistenti, responsive, percorso di navigazione e test.
 3. [Fonti escursionistiche](docs/FONTI_ESCURSIONISTICHE.md) — provenienza, licenze, limiti tecnici dei sentieri.
+4. [Bibbia Community, Profili e Social](docs/COMMUNITY_PROFILI_E_SOCIAL.md) — **solo per account, activity/route utenti, rivendicazioni, social sharing, privacy e gamification**; non modifica la fonte canonica dell'Atlante.
 
 ## Decisioni di prodotto da ricordare
 
@@ -21,6 +22,11 @@ Questo file conserva le **decisioni tecniche e di prodotto vincolanti per chi sv
 - Meteo: quota modello, timestamp, assi e unità dei grafici; nevicata ≠ manto nevoso; un anno storico ≠ media trentennale.
 - Catalogo e pagine statici dove possibile, API con cache per dati live, ingest incrementale con dedup e log. Solo schede informative sottoposte a quality gate sono candidabili SEO; noindex per contenuti scarsi.
 - Non integrare dati del branch sperimentale direttamente in produzione senza revisione di **licenza, identità, qualità, build, URL e regressioni UI**.
+- **Atlante ≠ community**: un GPX utente non crea un sentiero/ferrata ufficiale, non cambia permalink o quality gate, e non alimenta direttamente gli importatori. Le attività pubbliche e varianti possono essere mostrate sulle schede con un modulo lazy, separato e basato su consenso, come da Bibbia Community.
+- **Gratuità vincolante**: account, GPX/diario, Story, rivendicazione rifugi/sezioni CAI/palestre ed eventi restano gratuiti; eventuali donazioni sono sempre facoltative, senza privilegi, soglie o priorità. Prima di attivare incassi verificare corretta qualificazione fiscale e compatibilità personale.
+- **Sezioni CAI ≠ sottosezioni ≠ rifugi; società FASI ≠ palestra fisica**: Bibbia canonica §34. Le fonti reali sono documentate nel PIANO_IMPORTATORI.md; CAI ha JSON per codice noto ma enumerazione nazionale ancora da verificare, FASI ha elenco HTML paginato ma non un importer autonomo già testato.
+- **Accelerare per pacchetti, non per micro-step**: Bibbia Community §11 stabilisce tre pacchetti verticali; nuovi adapter indipendenti con dry-run/pilot, quality gate, poi GitHub Actions schedule per fonte validata e publish fail-closed. Mai introdurre cron sulle fonti non verificate.
+- **Importatori prima della social:** non spostare repository, cron GitHub Actions, manifest, staging o workflow degli estrattori ora operativi per realizzare account e social. Profilazione futura su dati separati, senza interruzione degli import in corso.
 
 ## Stato delle prove (fotografia 27/11/2026, non garanzia di disponibilità futura)
 - PR #7: arrampicata, OSM Arco e OpenBeta Italia, test import metadata-only.
