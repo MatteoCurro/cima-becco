@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { GOOGLE_CLIENT_ID, finishPasswordReset, isGoogleMail, logIn, logInWithGoogle, resendConfirmation, resetPasswordForEmail, signUp } from '../lib/auth';
-import { ApiError, errorText } from '../lib/api';
+import { ApiError, errorText, SUPABASE_CONFIGURED } from '../lib/api';
 import { loadGis } from '../lib/gis';
 import { Modal } from './Modal';
 
@@ -30,7 +30,7 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
   onCloseRef.current = onClose;
 
   useEffect(() => {
-    if (!GOOGLE_CLIENT_ID) return;
+    if (!GOOGLE_CLIENT_ID || !SUPABASE_CONFIGURED) return;
     let cancelled = false;
     loadGis()
       .then((google) => {
@@ -122,6 +122,15 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
         password.length >= 8 &&
         confirmPassword === password
       : /\S+@\S+\.\S+/.test(identifier.trim()) && password.length > 0);
+
+  if (!SUPABASE_CONFIGURED) {
+    return (
+      <Modal title="Account in preparazione" onClose={onClose}>
+        <p className="profile-note">Le registrazioni di Cima Becco non sono ancora attive. L’Atlante è consultabile gratuitamente, senza account.</p>
+        <p className="profile-note">Attiveremo login e profili soltanto dopo aver verificato la sicurezza del database dedicato.</p>
+      </Modal>
+    );
+  }
 
   if (confirmEmail) {
     return (
