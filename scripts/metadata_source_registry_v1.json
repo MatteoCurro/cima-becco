@@ -52,6 +52,18 @@
       "operations": "scripts/pilot_sat_trail_source_v1.py, normalize_sat_trails_v1.py, candidate_sat_osm_trail_links_v1.py, publish_sat_route_source_refs_v1.py; source facts only, no routing/SA-SAA-VF automatic or new canonical pages"
     },
     {
+      "id": "euregio_digiway_fc1_fc2",
+      "label": "Euregio DIGIWAY — rete fisica FC1 e itinerari FC2",
+      "url": "https://www.europaregion.info/it/euregio/progetti/sostenibilita/digiway-geodati-per-la-sicurezza-in-montagna/software-per-larmonizzazione-dei-dati-ufficiali-dei-sentieri/",
+      "format": "WFS (FC1/FC2), GeoJSON, GeoPackage, Vector Tiles; dataset armonizzato con aggiornamento giornaliero dichiarato",
+      "rights": "L'Euregio dichiara riuso di Open Government Data regionali; controllare licenze e provenienza per layer/attributo dopo audit reale. Non assumere che l'intero dataset sia SAT.",
+      "evidence": "Fonte Euregio ufficiale FC1 e FC2 2026; pilot WFS reale PR #65 run #46168199798: 80 FC1 / 80 FC2 in bbox Val di Fassa, source EPSG:3857, FC1_latest/FC2_latest full-resolution; FC1_optimized/FC2_optimized semplificati. Nessun GeoJSON id nel campione, FC2 PATH_CODE in 8/80 feature (E613B,E613,E644,E645); TYPE_CODE 013 generico hiking, non SA/SAA/VF.",
+      "status": "official_wfs_live_sample_g0_schema_validated_80_plus_80_no_promotion",
+      "licenseGate": "per_source_feature_and_output",
+      "refresh": "Aggiornamento giornaliero dichiarato dall'ente; acquisizione Cima Becco solo pilota manuale/G0 finché non sono verificati ID, formati, proprietà, duplicati e qualità",
+      "operations": "scripts/pilot_digiway_official_wfs_v1.py: GetCapabilities → FC1_latest/FC2_latest, bbox input WGS84 trasformato EPSG:3857 nativo, 80 feature per layer G0, hash originali, frequenze dei campi. FC1 include viabilità non escursionistica; FC2 esprime frammenti e codici SAT non sempre valorizzati; DATA_STATUS è testo di fonte, non stato apertura. Nessuna conferma SA/SAA/VF o crosswalk SAT/OSM, nessun routing o accessibilità."
+    },
+    {
       "id": "cai_infomont",
       "label": "CAI INFOMONT",
       "url": "https://www.cai.it/sentieri-e-rifugi/infomont/",
