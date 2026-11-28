@@ -1,0 +1,250 @@
+"""Incremental source snapshots, cross-cell dedup and exact-node topology (G0)."""
+from copy import deepcopy
+from hashlib import sha256
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from import_trail_network_cells_g0_v1 import (
+    CHANNEL, collect_sources, construct, load_config, run, validated_original,
+)
+from import_trail_network_v1 import canonical_source_json
+from test_import_trail_network_v1 import way, relation
+
+
+def cells():
+    return {
+        "schemaVersion": "1.0",
+        "cells": [
+            {"id": "dolomites-west", "bbox": [46.6, 12.19, 46.64, 12.215]},
+            {"id": "dolomites-east", "bbox": [46.6, 12.215, 46.64, 12.24]},
+        ],
+    }
+
+
+def fixture():
+    # Node 2 is an interior waypoint in way 11; connected to way 21 by true
+    # OSM node identity. Way 31 starts at exact same point as node 3 but has
+    # different node ID, and therefore MUST remain disconnected.
+    w11 = way(11, [1, 2, 3],
+              [[12.211, 46.61], [12.214, 46.61], [12.218, 46.61]],
+              {"ref": "432"})
+    w21 = way(21, [2, 8],
+              [[12.214, 46.61], [12.212, 46.612]])
+    w22 = way(22, [3, 4],
+              [[12.218, 46.61], [12.23, 46.611]])
+    w23 = way(23, [4, 5],
+              [[12.23, 46.611], [12.231, 46.612]],
+              {"highway": "via_ferrata", "via_ferrata_scale": "B"})
+    w31 = way(31, [300, 301],
+              [[12.218, 46.61], [12.219, 46.609]])
+    r90 = relation(90, "hiking", [11, 22, 23], ref="432")
+    r91 = relation(91, "foot", [11, 999], ref="E999")  # missing way
+    r92 = relation(92, "foot", [11, 31], ref="123")    # same coord, distinct ID
+    return {
+        "dolomites-west": {"elements": [w11, w21, w31, r90, r91, r92]},
+        "dolomites-east": {"elements": [deepcopy(w11), w22, w23, deepcopy(r90)]},
+    }
+
+
+def source_info(orig):
+    return {
+        k: {"bbox": next(c["bbox"] for c in load_config(cells()) if c["id"] == k),
+            "sha256": sha256(canonical_source_json(v).encode()).hexdigest(),
+            "acquiredAtUtc": "2026-11-28T12:00:00+00:00",
+            "source": "Overpass API", "license": "ODbL 1.0",
+            "sourceElementCount": len(v["elements"])}
+        for k, v in orig.items()
+    }
+
+
+class CellImportTests(unittest.TestCase):
+    def construct(self, orig=None, previous=None):
+        origin = orig or fixture()
+        return construct(load_config(cells()), origin, source_info(origin),
+                         previous=previous)
+
+    def test_combined_graph_dedups_original_way_and_recomputes_splits(self):
+        graph, manifest = self.construct()
+        self.assertEqual(manifest["releaseChannel"], CHANNEL)
+        self.assertFalse(manifest["isPublished"])
+        self.assertFalse(manifest["quality"]["publicationAllowed"])
+        self.assertFalse(manifest["quality"]["routingAllowed"])
+        self.assertFalse(manifest["quality"]["networkCoverageComplete"])
+        self.assertEqual(manifest["counts"]["cellsAudited"], 2)
+        self.assertEqual(manifest["counts"]["sourceWayIdsDeduplicated"], 5)
+        self.assertEqual(manifest["counts"]["overlapRepeatedWayAppearances"], 1)
+        self.assertEqual(manifest["counts"]["waysSeenInMultipleCells"], 1)
+        self.assertEqual(manifest["wayObservationCells"]["11"],
+                         ["dolomites-east", "dolomites-west"])
+        self.assertEqual(graph["counts"]["waysAccepted"], 5)
+        split = [e for e in graph["segments"]
+                 if e["sourceIds"]["osmWay"] == "way/11"]
+        self.assertEqual([(x["sourceIds"]["osmNodeStart"],
+                           x["sourceIds"]["osmNodeEnd"]) for x in split],
+                         [(1, 2), (2, 3)])
+        self.assertTrue(manifest["counts"]["crossCellOSMNodeEvidenceCount"] >= 1)
+        self.assertEqual(manifest["counts"]["explicitFerrataWaySegments"], 1)
+        self.assertTrue(all(not e["quality"]["safetyVerified"] for e in graph["segments"]))
+
+    def test_missing_members_and_same_coordinate_distinct_node_not_connected(self):
+        graph, manifest = self.construct()
+        r90 = next(x for x in graph["routeRelations"] if x["osmRelationId"] == 90)
+        r91 = next(x for x in graph["routeRelations"] if x["osmRelationId"] == 91)
+        r92 = next(x for x in graph["routeRelations"] if x["osmRelationId"] == 92)
+        self.assertTrue(r90["topologyContinuousInMappedWays"])
+        self.assertEqual(r91["missingMemberWayIds"], [999])
+        self.assertEqual(r92["topologyComponentCount"], 2)
+        self.assertFalse(r92["topologyContinuousInMappedWays"])
+        self.assertGreaterEqual(manifest["counts"]["observedComponentCount"], 2)
+        self.assertGreater(manifest["counts"]["observedDegreeOneTerminals"], 0)
+        self.assertEqual(manifest["counts"]["relationsMissingMappedMembers"], 1)
+        self.assertEqual(manifest["counts"]["relationsWithDisconnectedObservedWays"], 1)
+        self.assertEqual(len({x["id"] for x in graph["segments"]}),
+                         len(graph["segments"]))
+
+    def test_duplicate_way_with_conflicting_source_version_hard_stops(self):
+        altered = fixture()
+        altered["dolomites-east"]["elements"][0]["timestamp"] = "2026-11-28T14:10:00Z"
+        with self.assertRaisesRegex(ValueError, "Conflicting original OSM object"):
+            self.construct(altered)
+
+    def test_config_rejects_overlap_invalid_path_id_and_many_cells(self):
+        altered = cells()
+        altered["cells"][1]["bbox"][1] = 12.21
+        with self.assertRaisesRegex(ValueError, "interiors must not overlap"):
+            load_config(altered)
+        altered = cells()
+        altered["cells"][0]["id"] = "../../evil"
+        with self.assertRaisesRegex(ValueError, "Cell ID"):
+            load_config(altered)
+        altered = cells()
+        altered["cells"][1]["id"] = altered["cells"][0]["id"]
+        with self.assertRaisesRegex(ValueError, "Cell ID"):
+            load_config(altered)
+        altered = cells()
+        altered["cells"][0]["bbox"] = [46.6, 12.19, 46.9, 12.215]
+        with self.assertRaises(ValueError):
+            load_config(altered)
+
+    def test_replay_has_no_network_and_is_byte_identical(self):
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            originals = fixture()
+            calls = []
+            def fetcher(bbox):
+                calls.append(tuple(bbox))
+                key = next(c["id"] for c in load_config(cells())
+                           if c["bbox"] == list(bbox))
+                return deepcopy(originals[key])
+            graph, report, reused = run(cells(), base / "cache", base / "out",
+                                        fetch_missing=True, fetcher=fetcher,
+                                        clock=lambda: "2026-11-28T13:00:00+00:00")
+            self.assertFalse(reused)
+            self.assertEqual(len(calls), 2)
+            self.assertEqual(report["deltaSincePriorDistinctSourceSet"]
+                             ["newlyObservedWays"], 5)
+            graph_path = base / "out/combined-physical-graph-g0.json"
+            manifest_path = base / "out/cell-network-manifest-g0.json"
+            digest_before = (sha256(graph_path.read_bytes()).hexdigest(),
+                             sha256(manifest_path.read_bytes()).hexdigest())
+            def never_fetch(_):
+                self.fail("Replay made an unexpected Overpass network request")
+            g2, r2, reused = run(cells(), base / "cache", base / "out",
+                                 fetcher=never_fetch)
+            self.assertTrue(reused)
+            self.assertEqual(len(calls), 2)
+            self.assertEqual(graph, g2)
+            self.assertEqual(report, r2)
+            self.assertEqual(digest_before,
+                             (sha256(graph_path.read_bytes()).hexdigest(),
+                              sha256(manifest_path.read_bytes()).hexdigest()))
+            # Cached snapshot is present at immutable SHA-derived file name.
+            index = json.loads((base/"cache/current-snapshots-g0.json").read_text())
+            for key, item in index["cells"].items():
+                raw = (base/"cache"/key/(item["sha256"]+".json")).read_text()
+                self.assertEqual(
+                    sha256(raw.rstrip("\n").encode()).hexdigest(),
+                    item["sha256"])
+
+    def test_refresh_keeps_history_and_reports_real_differences_only(self):
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            sources = fixture()
+            def fetch(bbox):
+                key = next(c["id"] for c in load_config(cells())
+                           if c["bbox"] == list(bbox))
+                return deepcopy(sources[key])
+            _, old, _ = run(cells(), base/"cache", base/"out",
+                            fetch_missing=True, fetcher=fetch,
+                            clock=lambda: "2026-11-28T12:00:00+00:00")
+            # Refresh of EXACTLY same source should leave manifest untouched.
+            _, identical, reused = run(cells(), base/"cache", base/"out",
+                                       fetch_missing=True, refresh=True,
+                                       fetcher=fetch,
+                                       clock=lambda: "2026-11-28T13:00:00+00:00")
+            self.assertTrue(reused)
+            self.assertEqual(old, identical)
+            # Change only one source way; others remain stable across cells.
+            sources["dolomites-east"]["elements"][1]["tags"]["surface"] = "rock"
+            _, changed, reused = run(cells(), base/"cache", base/"out",
+                                     fetch_missing=True, refresh=True,
+                                     fetcher=fetch,
+                                     clock=lambda: "2026-11-28T14:00:00+00:00")
+            self.assertFalse(reused)
+            delta = changed["deltaSincePriorDistinctSourceSet"]
+            self.assertFalse(delta["firstRun"])
+            self.assertEqual(delta["newlyObservedWays"], 0)
+            self.assertEqual(delta["changedSourceWays"], 1)
+            self.assertEqual(delta["noLongerObservedWays"], 0)
+            self.assertEqual(delta["unchangedSourceWays"], 4)
+            self.assertTrue(list((base/"out/history").glob("*.json")))
+            # Last published G0 staging and immutable old snapshots remain.
+            self.assertEqual(len(list((base/"cache/dolomites-east").glob("*.json"))), 2)
+
+    def test_corrupt_cache_not_silently_refetched_and_bad_source_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            sources = fixture()
+            def fetch(bbox):
+                key = next(c["id"] for c in load_config(cells())
+                           if c["bbox"] == list(bbox))
+                return deepcopy(sources[key])
+            with self.assertRaisesRegex(ValueError, "Missing source cache"):
+                run(cells(), base/"cache", base/"out",
+                    fetcher=lambda _: self.fail("Unexpected network"))
+            run(cells(), base/"cache", base/"out",
+                fetch_missing=True, fetcher=fetch)
+            index=json.loads((base/"cache/current-snapshots-g0.json").read_text())
+            item=index["cells"]["dolomites-west"]
+            path=base/"cache/dolomites-west"/(item["sha256"] + ".json")
+            path.write_text('{"elements":[]}', encoding="utf-8")
+            with self.assertRaises(ValueError):
+                run(cells(), base/"cache", base/"out", fetcher=lambda _:None)
+            with self.assertRaises(ValueError):
+                validated_original({"elements": [], "remark":"Overpass timeout"})
+
+    def test_refresh_conflict_never_overwrites_existing_manifest(self):
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            src = fixture()
+            def fetch(bbox):
+                key = next(c["id"] for c in load_config(cells())
+                           if c["bbox"] == list(bbox))
+                return deepcopy(src[key])
+            run(cells(), base/"cache", base/"out",
+                fetch_missing=True, fetcher=fetch)
+            manifest=base/"out/cell-network-manifest-g0.json"
+            prior_hash=sha256(manifest.read_bytes()).hexdigest()
+            src["dolomites-east"]["elements"][0]["timestamp"]="2026-11-28T15:00:00Z"
+            with self.assertRaisesRegex(ValueError, "Conflicting original OSM object"):
+                run(cells(), base/"cache", base/"out", fetch_missing=True,
+                    refresh=True, fetcher=fetch)
+            self.assertEqual(prior_hash, sha256(manifest.read_bytes()).hexdigest())
+
+
+if __name__ == "__main__":
+    unittest.main()
