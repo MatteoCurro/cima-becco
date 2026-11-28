@@ -127,7 +127,7 @@ class PATPhysicalGeometryG0(unittest.TestCase):
         malformed = shape_line([[A, B]])
         offset = 4 + 32 + 4
         bad = bytearray(malformed)
-        struct.pack_into("<I", bad, offset, 2)
+        struct.pack_into("<I", bad, offset, 3)
         with self.assertRaisesRegex(ValueError, "offsets/point count"):
             list(original_shp_geometries(shapefile([bytes(bad)])))
 
