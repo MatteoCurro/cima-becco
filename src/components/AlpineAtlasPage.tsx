@@ -85,6 +85,7 @@ interface TrekSourceStage {
   lossMDerived?:number|null;
   originalPointCount?:number;
   geometryPath?:string;
+  sourceGeometryFormat?:string;
   elevationAvailable?:boolean;
   reportedGainM?: number|null;
   reportedLossM?: number|null;
@@ -424,18 +425,18 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
     sidebarLabel="Tappa e fonti"
     sidebar={<div className="cb-trek-stage-sidebar">
       {stageRoutes.length>0&&<section className="cb-location-side-map" aria-label="Traccia cartografica GPX della tappa">
-        <MapContextLabel kicker="GPX DI FONTE" title={stage.title}/>
+        <MapContextLabel kicker="TRACCIA DI FONTE" title={stage.title}/>
         <AlpineAtlasMap places={EMPTY_PLACES} kind="borgo" routes={stageRoutes} height={340} caption="TRACCIA VERIFICATA"/>
       </section>}
       {stageRoutes.some(route=>route.elevationAvailable&&route.coordinates.length>2)&&
         <section className="cb-location-section" aria-label="Profilo altimetrico della tappa">
-          <h3>Profilo altimetrico del GPX</h3>
+          <h3>Profilo altimetrico della traccia</h3>
           {stageRoutes.filter(route=>route.elevationAvailable&&route.coordinates.length>2).map((route,index)=>
             <div key={route.slug}>
               {stageRoutes.length>1&&<p className="cb-location-muted-note">Segmento {index+1} — profilo non unito artificialmente ad altri tratti</p>}
               <ElevationProfile points={route.coordinates} height={145}/>
             </div>)}
-          <p className="cb-location-muted-note">Quote riportate dai punti GPX originali; non costituiscono misure certificate sul campo.</p>
+          <p className="cb-location-muted-note">Quote effettivamente presenti nella geometria sorgente; non costituiscono misure certificate sul campo.</p>
         </section>}
       <section className="cb-location-section" aria-label="Documentazione tappa">
       <p className="cb-atlas-eyebrow">SCHEDA TAPPA · FONTE DOCUMENTATA</p>
@@ -444,7 +445,7 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
       <p><strong>Provenienza:</strong> {stage.sourceProvider||trek.source?.provider||"Fonte dell'itinerario"}</p>
       <p><a href={stage.sourceUrl} target="_blank" rel="noopener noreferrer">Descrizione originale della fonte ↗</a></p>
       {stage.gpxUrl&&<p><a href={stage.gpxUrl} target="_blank" rel="noopener noreferrer">GPX originale della tappa ↗</a></p>}
-      <p className="cb-location-muted-note">{stageRoutes.length? "La traccia proviene dal GPX specifico della tappa. Non certifica apertura o condizioni attuali.":"La geometria di questa tappa non è verificata: non mostriamo un percorso ipotetico."}</p>
+      <p className="cb-location-muted-note">{stageRoutes.length? "La geometria proviene dal tracciato originale associato alla tappa dalla fonte ufficiale. Non certifica apertura o condizioni attuali.":"La geometria di questa tappa non è verificata: non mostriamo un percorso ipotetico."}</p>
       <p className="cb-location-muted-note">La presenza di un rifugio nella guida non conferma apertura, disponibilità dei letti o possibilità di prenotazione.</p>
     </section></div>}
   >
@@ -457,8 +458,8 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
         <p className="cb-location-story">{stage.editorial?.description??'Dati in aggiornamento: consulta la fonte originale.'}</p>
         <DetailMetrics label="Dati della tappa" items={[
           ...(typeof stage.reportedDistanceKm==='number'?[{label:'Distanza riportata dalla fonte',value:stage.reportedDistanceKm+' km'}]:[]),
-          ...(typeof stage.distanceKmDerived==='number'?[{label:'Lunghezza calcolata dal GPX',value:stage.distanceKmDerived+' km'}]:[]),
-          ...(typeof stage.gainMDerived==='number'?[{label:'Salita ricavata dal GPX',value:'+'+stage.gainMDerived+' m'}]:[]),
+          ...(typeof stage.distanceKmDerived==='number'?[{label:'Lunghezza calcolata dalla traccia',value:stage.distanceKmDerived+' km'}]:[]),
+          ...(typeof stage.gainMDerived==='number'?[{label:'Salita ricavata dalla traccia',value:'+'+stage.gainMDerived+' m'}]:[]),
           ...(typeof stage.reportedDurationMinutes==='number'?[{label:'Tempo effettivo, fonte',value:Math.floor(stage.reportedDurationMinutes/60)+' h '+String(stage.reportedDurationMinutes%60).padStart(2,'0')+' min'}]:[]),
           ...(typeof stage.reportedGainM==='number'?[{label:'Salita riportata',value:'+'+stage.reportedGainM+' m'}]:[]),
           ...(typeof stage.reportedLossM==='number'?[{label:'Discesa riportata',value:'-'+stage.reportedLossM+' m'}]:[]),

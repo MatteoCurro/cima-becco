@@ -1496,8 +1496,8 @@ for (const trek of trekProjects) {
       (typeof stage.reportedGainM==='number'?'<div><dt>Dislivello positivo della fonte</dt><dd>+'+stage.reportedGainM+' m</dd></div>':'')+
       (typeof stage.reportedLossM==='number'?'<div><dt>Dislivello negativo della fonte</dt><dd>−'+stage.reportedLossM+' m</dd></div>':'')+
       (stage.reportedDifficulty?'<div><dt>Difficoltà della fonte</dt><dd>'+escape(stage.reportedDifficulty)+'</dd></div>':'')+
-      (typeof stage.distanceKmDerived==='number'?'<div><dt>Lunghezza da GPX</dt><dd>'+stage.distanceKmDerived+' km</dd></div>':'')+
-      (typeof stage.gainMDerived==='number'?'<div><dt>Salita da GPX</dt><dd>+'+stage.gainMDerived+' m</dd></div>':'')+
+      (typeof stage.distanceKmDerived==='number'?'<div><dt>Lunghezza dalla traccia</dt><dd>'+stage.distanceKmDerived+' km</dd></div>':'')+
+      (typeof stage.gainMDerived==='number'?'<div><dt>Salita dalla traccia</dt><dd>+'+stage.gainMDerived+' m</dd></div>':'')+
       kms;
     const sourceUrl=stage.sourceUrl||source.url||parentUrl;
     page({
