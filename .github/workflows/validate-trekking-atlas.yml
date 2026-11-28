@@ -6,6 +6,11 @@ on:
       - scripts/assemble_treks.py
       - scripts/trekking_source_registry_v1.json
       - scripts/trekking_stage_sources_v1.json
+      - scripts/trekking_stage_editorial_it_v1.json
+      - scripts/trekking_project_editorial_it_v1.json
+      - scripts/trekking_accommodations_v1.json
+      - scripts/build_seo.mjs
+      - src/App.tsx
       - src/components/AlpineAtlasPage.tsx
       - tests/test_assemble_treks.py
       - .github/workflows/validate-trekking-atlas.yml
@@ -15,6 +20,11 @@ on:
       - scripts/assemble_treks.py
       - scripts/trekking_source_registry_v1.json
       - scripts/trekking_stage_sources_v1.json
+      - scripts/trekking_stage_editorial_it_v1.json
+      - scripts/trekking_project_editorial_it_v1.json
+      - scripts/trekking_accommodations_v1.json
+      - scripts/build_seo.mjs
+      - src/App.tsx
       - tests/test_assemble_treks.py
   workflow_dispatch:
 permissions:
@@ -25,7 +35,7 @@ concurrency:
 jobs:
   test-source-data:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -52,6 +62,22 @@ jobs:
                      and not p['quality']['routingAllowed']
                      for p in result['projects'])
           assert all(p['source']['url'].startswith('https://') for p in result['projects'])
+          assert sum(len(p['documentedStages'])+len(p['documentedVariants']) for p in result['projects'])==28
+          assert all(len(p['description'])>=240 for p in result['projects'])
+          assert all(p['quality']['seoIndexable'] for p in result['projects'])
+          assert all(p['accommodationInventoryComplete'] is False for p in result['projects'])
+          stage_records=[s for p in result['projects']
+                         for s in p['documentedStages']+p['documentedVariants']]
+          assert len({(s['trekSlug'],s['slug']) for s in stage_records})==28
+          assert all(s['quality']['stageIdentitySourceDocumented']
+                     and not s['quality']['sourceStageGraphJoinVerified']
+                     and not s['quality']['openingAndSafetyCurrent']
+                     for s in stage_records)
+          assert sum(bool(a.get('verifiedAtlasPlaceLink'))
+                     for p in result['projects']
+                     for a in p['accommodations']+
+                       [x for stage in p['documentedStages']+p['documentedVariants']
+                        for x in stage['accommodations']])>=3
           PY
       - name: Source stage and OSM identity deterministic on replay
         run: |
@@ -65,6 +91,49 @@ jobs:
           PY
           sha256sum -c build/trekking/digest-before.txt
           test -z "$(git status --porcelain -- public/ src/)"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Build all canonical mother and stage SEO pages using regenerated test data
+        run: |
+          set -euo pipefail
+          cp build/trekking/trekking-projects.json public/data/trekking-projects.json
+          npm ci
+          npm run build
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+          project=json.loads(Path('public/data/trekking-projects.json').read_text())
+          stages=[(p,s) for p in project['projects']
+                  for s in p['documentedStages']+p['documentedVariants']]
+          assert len(project['projects'])==29 and len(stages)==28
+          for p in project['projects']:
+              assert Path(f"dist/trekking/{p['slug']}/index.html").is_file()
+          links=set()
+          for p,s in stages:
+              path=f"trekking/{p['slug']}/{s['slug']}/"
+              page=Path('dist')/path/'index.html'
+              assert page.is_file(),path
+              contents=page.read_text(encoding='utf-8')
+              assert s['sourceStageId'] in contents, path
+              assert 'Dove dormire' in contents, path
+              assert 'Luoghi attraversati' in contents, path
+              assert 'precedente' in contents or 'successiva' in contents, path
+              assert 'article' in contents.lower() or 'Article' in contents, path
+              links.add('/'+path)
+          source=Path('dist/sitemap.xml').read_text(encoding='utf-8')
+          for link in links:
+              assert link in source, 'Stage URL absent from sitemap '+link
+          assert len(links)==28
+          assert 'undefined/' not in source
+          parent=Path('dist/trekking/sentiero-italia/index.html').read_text()
+          assert 'Rifugio Oltradige' in parent
+          assert 'rifugio-oltradige-osm-w-60972192' in parent
+          assert 'Tappa 1' in parent
+          print('SEO validated:',len(project['projects']),'parents and',len(links),'autonomous stage pages with lodging links')
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
