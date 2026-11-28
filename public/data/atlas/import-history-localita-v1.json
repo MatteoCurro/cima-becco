@@ -917,6 +917,40 @@
       "delta": {
         "localita": 0
       }
+    },
+    {
+      "runId": "46165948949",
+      "pipeline": "localita",
+      "status": "success",
+      "recordedAt": "2026-11-28T16:36:48.562Z",
+      "sourceSha": "428fef1aeef0acc6c327236a9b4dee56ae89028a",
+      "sources": {
+        "localita": {
+          "count": 32,
+          "facts": 136,
+          "media": 32,
+          "relations": 127,
+          "coverage": {
+            "Punti verificati": 32,
+            "Residenti censimento 2021": 9,
+            "Testo con QID verificato": 32,
+            "Fotografia verificata": 32,
+            "Fotografia storica datata": 0,
+            "Comune attribuito": 13,
+            "Persone collegate": 0
+          },
+          "denominator": 32
+        }
+      },
+      "report": {
+        "newG2": 0,
+        "offset": 400,
+        "publishedG2": 32,
+        "selectedCandidates": 80
+      },
+      "delta": {
+        "localita": 0
+      }
     }
   ]
 }
