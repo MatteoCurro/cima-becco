@@ -189,6 +189,57 @@ def variant4(text):
     return bool(re.search(r"17[.,]230",chunk[1][:8000]) and
                 re.search(r"7:00",chunk[1][:8000]))
 
+def verified_official_snapshot(conf,checked_on,prior,today):
+    """Manual audit snapshot of facts and exact official GPX URLs.
+
+    SAT's WordPress frontend serves a JavaScript anti-bot challenge to Actions.
+    This fallback is allowed only for the *independently audited* official
+    source-row manifest and only while that audit is fresh. It does not claim
+    a successful live fetch, checkedAt=today, or a downloaded GPX.
+    """
+    checked=date.fromisoformat(checked_on)
+    if (today-checked).days>180:
+        raise ValueError("SAT audited facts snapshot expired; revalidate source before new G1 promotions")
+    rows={}
+    for stage in conf["rows"]:
+        sid=stage["sourceStageId"]
+        source=stage["sourceUrl"]
+        link=stage.get("sourceGpxUrl")
+        if not source.startswith("https://www.sat.tn.it/") or not link or not link.startswith(
+                "https://sentieri.sat.tn.it/download/lp/"):
+            raise ValueError("SAT snapshot has a non-official or unidentified GPX link: "+sid)
+        required=tuple(stage.get(k) is not None for k in
+                       ("sourceStageId","from","to","reportedGainM","reportedDurationMinutes"))
+        if not all(required) and not (stage.get("reviewRequired") or
+           stage.get("reportedDurationMinMinutes")):
+            raise ValueError("SAT snapshot missing source technical facts for "+sid)
+        old=prior.get(sid,{})
+        # No automatic promotion of one contradictory Alto stage.
+        if stage.get("reviewRequired"):
+            rows[sid]={**stage,"detailVerified":False,"sourceReviewRequired":True,
+                       "sourceFactsMethod":"manual_official_SAT_source_row_review",
+                       "sourceLastVerifiedOn":checked_on}
+            continue
+        facts={**stage,"detailVerified":True,
+               "gpxUrl":link,
+               "sourceFactsMethod":"manual_official_SAT_source_row_review",
+               "sourceLastVerifiedOn":checked_on,
+               "detailCheckedOn":checked_on,
+               "sourceFetchDegraded":True,
+               "sourceFetchDegradedOn":today.isoformat()}
+        if "alta-via-del-porfido" in source:
+            facts["sourceReview"]=(
+                "SAT indica il Rifugio Tonini come chiuso nella pagina ufficiale. "
+                "Avviso alla data dell'ultima verifica, non stato corrente certificato.")
+            facts["sourceReviewUrl"]=source
+            facts["sourceReviewCheckedOn"]=checked_on
+        if old.get("detailVerified") and old.get("sourceUrl")==source and (
+                old.get("detailCheckedOn","")>checked_on):
+            facts={**facts,**old}
+        rows[sid]=facts
+    return sorted(rows.values(),key=lambda v:(v["number"],v["sourceStageId"]))
+
+
 def run(fetcher,cached_projects=None,registry=REGISTRY,today=None):
     today=today or date.today()
     doc=json.loads(Path(registry).read_text(encoding="utf-8"))
@@ -204,6 +255,15 @@ def run(fetcher,cached_projects=None,registry=REGISTRY,today=None):
         try:
             page=fetcher(conf["sourceUrl"])
             p=Tables();p.feed(page.decode("utf-8","replace"))
+            if not p.tables and b"<html lang=\"en\"" in page[:1000] and b"nonce=" in page[:1000]:
+                # SAT serves a JS bot-challenge instead of the authoritative
+                # page to GitHub runners, even though the official URL is valid.
+                # Do not parse the challenge or claim a successful live check.
+                output[project]=verified_official_snapshot(
+                    conf,doc["verifiedSourceCheckedOn"],prior,today)
+                errors.append(project+": SAT source returned a JS challenge; "
+                              "published only independently audited, timestamped source facts")
+                continue
             links=gpx_links(page,project)
             plain=" ".join(v for kind,v,_ in parse_html(page) if kind=="text")
             stage_tables={}
@@ -251,4 +311,12 @@ def run(fetcher,cached_projects=None,registry=REGISTRY,today=None):
             errors.append(f"{project}: source page or GPX index error: {exc}")
             if prior:
                 output[project]=sorted(prior.values(),key=lambda s:(s["number"],s["sourceStageId"]))
+            # A known, recent independent source-page audit can bridge a
+            # temporary provider outage without fabricating new facts or GPX.
+            elif doc.get("verifiedSourceMethod")=="manually_reviewed_official_SAT_tables_and_individual_GPX_links":
+                try:
+                    output[project]=verified_official_snapshot(
+                        conf,doc["verifiedSourceCheckedOn"],prior,today)
+                except Exception as fallback_exc:
+                    errors.append(project+": audited snapshot rejected: "+str(fallback_exc))
     return output,errors
