@@ -117,12 +117,12 @@ export function DeleteAccountDialog({ user, onClose }: { user: AuthUser; onClose
             <div id={descId} className="ac-dialog-copy">
               <p>This cannot be undone.</p>
               <p>
-                <strong>Removed for good:</strong> your profile, photo and username, your saved routes and places
-                {hasGoogle ? ' and the link to your Google sign-in' : ''}.
+                <strong>Removed:</strong> your account, public profile, uploaded profile photos and public saved-route list
+                {hasGoogle ? ', including the Google login association' : ''}.
               </p>
               <p>
-                <strong>Stays:</strong> the routes, photos and reviews you published remain in the open archive, still credited to @{user.username},
-                but you can no longer edit or delete them. Delete a route from your profile first if you want it gone.
+                If you have already shared contributions elsewhere, copies downloaded by other people cannot be recalled.
+                Remove any public contributions you wish to withdraw before closing the account.
               </p>
             </div>
 
