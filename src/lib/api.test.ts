@@ -1,5 +1,12 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { ApiError, apiErrorMessage, combinedRating, deleteRouteReview, editRouteReview, fetchReviews, fetchRouteReviews, isSchemaError, myRouteReview, publishRoute, submitReview, submitRouteReview, type PublishRouteInput } from './api';
+import { afterAll, afterEach, describe, expect, it, vi } from 'vitest';
+import type { PublishRouteInput } from './api';
+// I test legacy verificano i contratti delle funzioni, non ne autorizzano
+// l'attivazione sul database Cima Becco: flag abilitato solo in questo modulo.
+vi.stubEnv('VITE_SUPABASE_URL', 'https://unconfigured.invalid');
+vi.stubEnv('VITE_SUPABASE_KEY', 'unconfigured-public-key');
+vi.stubEnv('VITE_COMMUNITY_ARCHIVE_ENABLED', 'true');
+const { ApiError, apiErrorMessage, combinedRating, deleteRouteReview, editRouteReview, fetchReviews, fetchRouteReviews, isSchemaError, myRouteReview, publishRoute, submitReview, submitRouteReview } = await import('./api');
+afterAll(() => vi.unstubAllEnvs());
 import type { QualityFlag } from './routeQuality';
 import { routeFromPoints } from './routes';
 
