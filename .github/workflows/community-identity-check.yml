@@ -4,6 +4,12 @@ on:
   pull_request:
     paths:
       - 'src/lib/communityAccess.ts'
+      - 'src/lib/auth.ts'
+      - 'src/lib/auth.test.ts'
+      - 'src/components/DeleteAccountDialog.tsx'
+      - 'supabase/functions/delete-account/**'
+      - 'supabase/config.toml'
+      - 'tests/sql/community_identity_rls_smoke.sql'
       - 'src/components/AuthModal.tsx'
       - 'src/components/AuthModal.test.tsx'
       - 'src/components/PublicProfilePage.tsx'
@@ -35,7 +41,7 @@ jobs:
       - name: TypeScript
         run: npm run typecheck
       - name: Auth and privacy regression tests
-        run: npm run test -- src/components/AuthModal.test.tsx src/components/PublicProfilePage.test.tsx
+        run: npm run test -- src/lib/auth.test.ts src/components/AuthModal.test.tsx src/components/PublicProfilePage.test.tsx
       - name: Production build (no deploy, no importers)
         env:
           VITE_BASE: /
