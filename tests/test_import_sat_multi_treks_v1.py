@@ -93,6 +93,19 @@ class SatMultiTreksTest(unittest.TestCase):
             for rows in projects.values() for x in rows if x.get("detailVerified")))
         self.assertEqual(projects["alta-via-del-porfido"][0]["reportedDurationMinutes"],210)
 
+    def test_source_alias_and_porfido_variant_typography_are_verified_not_guessed(self):
+        row=next(x for x in DOC["projects"]["sentiero-san-vili"]["rows"]
+                 if x["sourceStageId"]=="SVB 03")
+        table=[str(row["number"]),
+               "da Due Laghi a S. Lorenzo in Banale",
+               "250-730","15,2","764","282","5.10"]
+        ok,reason=sat.verify_row(row,table,"sentiero-san-vili")
+        self.assertTrue(ok,reason)
+        self.assertTrue(sat.variant4("TAPPA 4 – Variante Malga Prese-Val Portela "
+                                     "17.230 7:00"))
+        self.assertFalse(sat.variant4("TAPPA 4 – Variante Malga Prese-Val Portela "
+                                      "15.230 7:00"))
+
     def test_wrong_snapshot_metrics_block_a_source_stage_and_keep_prior(self):
         def fetch(url):
             for project,conf in DOC["projects"].items():
