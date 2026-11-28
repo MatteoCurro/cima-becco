@@ -68,6 +68,7 @@ ALLOWED_HOSTS = {"www.regione.vda.it", "regione.vda.it",
                  "www.piemonteoutdoor.it", "piemonteoutdoor.it",
                  "sentieri.sat.tn.it",
                  "www.sat.tn.it","sat.tn.it",
+                 "altaviadolomitibellunesi.it","www.altaviadolomitibellunesi.it",
                  "sentieroitalia.cai.it",
                  "r3-it.storage.cloud.it"}
 # The regional site has one actual GPX for each of these published stages.
@@ -404,6 +405,11 @@ def get_sources(sat_file=SAT, fetcher=fetch, only=None, cached_projects=None):
         sat_treks, issues = discover_sat_treks(fetcher,cached_projects)
         stages.update(sat_treks)
         errors.extend(issues)
+    if only in (None, "bellunesi-vigilius-frassati"):
+        from import_bellunesi_vigilius_frassati_v1 import run as discover_walking_stages
+        official,issues=discover_walking_stages(fetcher,cached_projects)
+        stages.update(official)
+        errors.extend(issues)
     if only in (None, "cammino"):
         try:
             stages["cammino-balteo"] = discover_cammino(fetcher(CAMMINO_URL))
@@ -475,7 +481,9 @@ def run(write=False, only=None, output=OUTPUT, tracks_dir=TRACKS, sat_file=SAT, 
                             "alta-via-valle-aosta-1", "alta-via-valle-aosta-2",
                             "dolomiti-brenta-trek",
                             "alta-via-del-porfido", "sentiero-san-vili",
-                            "itinerario-marchetti"):
+                            "itinerario-marchetti",
+                            "alta-via-dolomiti-bellunesi", "via-vigilius",
+                            "sentiero-frassati-trentino"):
             continue
         existing = {r["sourceStageId"]: r for r in projects.get(project, [])}
         for row in rows:
@@ -535,6 +543,6 @@ def run(write=False, only=None, output=OUTPUT, tracks_dir=TRACKS, sat_file=SAT, 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--write", action="store_true")
-    parser.add_argument("--only", choices=("sat", "cammino", "gta", "vda", "dbt", "sat-treks"))
+    parser.add_argument("--only", choices=("sat", "cammino", "gta", "vda", "dbt", "sat-treks", "bellunesi-vigilius-frassati"))
     args = parser.parse_args()
     run(write=args.write, only=args.only)
