@@ -8,7 +8,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from audit_sat_nominal_categories_v1 import (
-    parse_catalogue_text, build_audit, match_with_kml, CHANNEL, PDF_URL, AS_OF,
+    parse_catalogue_text, parse_catalogue_bbox, build_audit, match_with_kml, CHANNEL, PDF_URL, AS_OF,
 )
 
 SOURCE = b"%PDF-1.4\noriginal SAT fixture only\n"
@@ -44,6 +44,41 @@ def live(rows=None):
 
 
 class SATNominalHistoricalG0Tests(unittest.TestCase):
+    def test_pdf_bbox_recovers_categories_despite_name_overlap(self):
+        bbox = """<html xmlns="http://www.w3.org/1999/xhtml"><body><doc>
+        <page width="841.920040" height="1190.520020">
+          <word xMin="18.960001" yMin="89.432868">E211</word>
+          <word xMin="229.100001" yMin="89.432868">TRAEE</word>
+          <word xMin="239.519989" yMin="89.432868">EE</word>
+          <word xMin="289.080002" yMin="89.432868">SAA</word>
+          <word xMin="735.119980" yMin="89.432868">6030</word>
+          <word xMin="805.199982" yMin="89.432868">125</word>
+          <word xMin="18.960001" yMin="100.832868">O336</word>
+          <word xMin="214.400000" yMin="100.832868">OVERPRINTED</word>
+          <word xMin="289.080002" yMin="100.832868">VF</word>
+          <word xMin="735.119980" yMin="100.832868">1590</word>
+          <word xMin="805.199982" yMin="100.832868">245</word>
+        </page></doc></body></html>"""
+        rows, issues, total = parse_catalogue_bbox(bbox)
+        self.assertEqual(total, 2)
+        self.assertEqual([r["historicalOfficialCategory"] for r in rows], ["SAA", "VF"])
+        self.assertEqual(rows[0]["originalDifficulty2025"], "EE")
+        self.assertIsNone(rows[1]["originalDifficulty2025"])
+        self.assertTrue(rows[0]["quality"]["historicalDifficultyCellReadable"])
+        self.assertFalse(rows[1]["quality"]["historicalDifficultyCellReadable"])
+        self.assertEqual(len(issues), 1)
+        doc = build_audit(SOURCE, bbox, live(), "2026-11-28T16:00:00Z")
+        self.assertFalse(doc["current2026CategoriesVerified"])
+        self.assertEqual(doc["source"]["historicalCategoryExtractionMethod"],
+                         "fixed_source_pdf_column_bbox_v1")
+
+    def test_changed_source_pdf_column_geometry_fails_closed(self):
+        bbox = """<html xmlns="http://www.w3.org/1999/xhtml"><body><doc>
+        <page width="700" height="1000"><word xMin="18.96" yMin="89.43">E211</word>
+        </page></doc></body></html>"""
+        with self.assertRaisesRegex(ValueError, "layout"):
+            parse_catalogue_bbox(bbox)
+
     def test_parse_original_column_category_not_technical_difficulty(self):
         records, held, source_lines = parse_catalogue_text(FIXTURE)
         self.assertEqual(source_lines, 5)

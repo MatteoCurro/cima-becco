@@ -20,6 +20,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 
@@ -55,7 +56,7 @@ def fetch_pdf():
 def extract_text(pdf_path):
     try:
         result = subprocess.run(
-            ["pdftotext", "-layout", "-enc", "UTF-8", str(pdf_path), "-"],
+            ["pdftotext", "-bbox", "-enc", "UTF-8", str(pdf_path), "-"],
             capture_output=True, text=True, timeout=65, check=False,
         )
     except (OSError, subprocess.TimeoutExpired) as exc:
@@ -111,6 +112,73 @@ def parse_catalogue_text(text):
     return records, review, code_lines
 
 
+
+def parse_catalogue_bbox(markup):
+    """Read confirmed PDF column positions, not unreliable extracted spaces.
+
+    Official source 12-page PDF: code at x=19, difficulty x=239.52,
+    type x=289.08, length x=731–735, equipment x=805–809.
+    Ambiguity fails closed and does not classify current 2026 routes.
+    """
+    try:
+        root = ET.fromstring(markup)
+    except ET.ParseError as exc:
+        raise ValueError(f"Invalid PDF bbox XML: {exc}") from exc
+    pages = [e for e in root.iter() if e.tag.rsplit("}", 1)[-1] == "page"]
+    if not pages:
+        raise ValueError("No PDF bbox pages")
+    records, review, code_lines = [], [], 0
+    for page_no, page in enumerate(pages, 1):
+        try:
+            width, height = float(page.attrib["width"]), float(page.attrib["height"])
+        except (KeyError, ValueError) as exc:
+            raise ValueError("Missing PDF page dimensions") from exc
+        if not (830 <= width <= 850 and 1180 <= height <= 1210):
+            raise ValueError("Unrecognised official PDF layout: no safe category parsing")
+        words = []
+        for e in page.iter():
+            if e.tag.rsplit("}", 1)[-1] != "word":
+                continue
+            try:
+                words.append((float(e.attrib["xMin"]), float(e.attrib["yMin"]),
+                              (e.text or "").strip()))
+            except (KeyError, ValueError) as exc:
+                raise ValueError("PDF text without positional evidence") from exc
+        for x, y, code in words:
+            if not 17 <= x <= 21 or not CODE.fullmatch(code):
+                continue
+            code_lines += 1
+            same_row = [(xx, val) for xx, yy, val in words if abs(yy-y) < 1.8]
+            def col(low, high, valid):
+                return [val for xx, val in same_row if low <= xx <= high and valid(val)]
+            types = col(287, 293, lambda w: w in CATEGORY)
+            lengths = col(729, 740, lambda w: w.isdecimal())
+            equipment = col(802, 814, lambda w: w.isdecimal())
+            grades = col(237, 242, lambda w: bool(GRADE.fullmatch(w)))
+            if len(types) != 1 or len(lengths) != 1 or len(equipment) != 1:
+                review.append({"code": code, "pdfPage": page_no,
+                               "reason": "ambiguous_source_column_coordinates"})
+                continue
+            if len(grades) != 1:
+                review.append({"code": code, "pdfPage": page_no,
+                               "reason": "historical_difficulty_cell_unreadable"})
+            records.append({
+                "satTrailNumber": code, "historicalOfficialCategory": types[0],
+                "originalDifficulty2025": grades[0] if len(grades) == 1 else None,
+                "historicalLengthInclinedM": int(lengths[0]),
+                "historicalEquippedLengthM": int(equipment[0]),
+                "sourceDate": AS_OF, "sourceUrl": PDF_URL,
+                "sourcePdfPage": page_no, "kind": "SAT_historical_nominal_catalogue_row",
+                "quality": {"gate": "G0", "current2026CategoryVerified": False,
+                            "sourceYear": 2025,
+                            "categoryMethod": "fixed_source_pdf_column_bbox_v1",
+                            "historicalDifficultyCellReadable": len(grades) == 1},
+            })
+    if not records:
+        raise ValueError("No official category fields at verified PDF coordinates")
+    return records, review, code_lines
+
+
 def match_with_kml(records, current):
     if (current.get("releaseChannel") != "SAT_TRAILS_TYPED_SOURCE_G0_V1" or
         current.get("isPublished") is not False or
@@ -141,12 +209,13 @@ def match_with_kml(records, current):
         current_grade = (live.get("originalDifficulty") or {}).get("value")
         historic_length = row["historicalLengthInclinedM"]
         current_length = (live.get("facts", {}).get("lengthInclinedReportedM") or {}).get("value")
-        grade_matches = historic_grade == current_grade
+        grade_matches = historic_grade is not None and historic_grade == current_grade
         length_delta = abs(current_length - historic_length) if isinstance(current_length, int) else None
         length_within_5pct = (length_delta is not None and
                               length_delta <= max(20, historic_length * 0.05))
         qa_clean = not live.get("quality", {}).get("requiresReview")
-        status = ("historical_consistent_review_only" if grade_matches and
+        status = ("historical_grade_unreadable" if historic_grade is None else
+                  "historical_consistent_review_only" if grade_matches and
                   length_within_5pct and qa_clean else "historical_current_conflict")
         counts[status] += 1
         rows.append({
@@ -180,7 +249,7 @@ def build_audit(pdf, text, current, retrieved_at):
         raise ValueError("Original PDF bytes and signature required")
     if len(pdf) > MAX_PDF_BYTES:
         raise ValueError("Source PDF size exceeds safety limit")
-    records, review, source_lines = parse_catalogue_text(text)
+    records, review, source_lines = (parse_catalogue_bbox(text) if "<html" in text[:500] else parse_catalogue_text(text))
     matched, compare_counts = match_with_kml(records, current)
     hist_codes = Counter(r["satTrailNumber"] for r in records)
     by_category = dict(sorted(Counter(r["historicalOfficialCategory"] for r in records).items()))
@@ -195,12 +264,17 @@ def build_audit(pdf, text, current, retrieved_at):
                    "originalPdfSha256": sha256(pdf).hexdigest(),
                    "pdfTextSha256": sha256(text.encode("utf-8")).hexdigest(),
                    "currentKmlSourceSha256": current.get("sourceArchiveSha256"),
-                   "historicalCategoryFieldName": "ed PAT"},
+                   "historicalCategoryFieldName": "ed PAT",
+                   "historicalCategoryExtractionMethod": (
+                       "fixed_source_pdf_column_bbox_v1" if "<html" in text[:500]
+                       else "double_spaced_layout_fixture_v1")},
         "counts": {"pdfRowsWithCode": source_lines,
                    "historicalCategoryRecordsParsed": len(records),
                    "historicalCategoryRowsForReview": len(review),
                    "historicalDuplicateCodeGroups": sum(v > 1 for v in hist_codes.values()),
                    "historicalCategoryDistribution": by_category,
+                   "historicalCategoriesNumericallyEqualPublic2026Summary": (
+                       by_category == EXPECTED_PUBLIC_2026),
                    "public2026OverviewOnlyNotRowVerified": EXPECTED_PUBLIC_2026,
                    **compare_counts},
         "historicalSourceRecords": records,
