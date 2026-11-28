@@ -97,6 +97,22 @@ jobs:
           python -m unittest discover -s tests -p 'test_import_dbt_official_stages_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_cai_stage_v1.py' -v
           python -m compileall -q scripts/assemble_treks.py
+      - name: Temporary live pilot of twelve regional Mont Blanc stages
+        run: |
+          python - <<'PY'
+          import sys,json
+          sys.path.insert(0,"scripts")
+          from import_trekking_stage_gpx_v1 import fetch
+          from import_tmb_regional_v1 import run
+          projects,issues=run(fetch)
+          rows=projects.get("tour-du-mont-blanc",[])
+          print("TMB LIVE SOURCE",json.dumps({"indexed":len(rows),
+                "G1":sum(bool(x.get("detailVerified")) for x in rows),
+                "gpx":sum(bool(x.get("gpxUrl")) for x in rows),
+                "issues":issues[:12]},ensure_ascii=False))
+          assert len(rows)==12
+          assert sum(bool(x.get("detailVerified")) for x in rows)>=6
+          PY
       - name: Real pilot against every existing route shard (no Overpass)
         run: |
           mkdir -p build/trekking
