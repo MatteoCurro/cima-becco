@@ -193,7 +193,7 @@ Per le fotografie, la pagina attribuisce ogni media visibile alla sua **scheda c
 |---|---|---|---|
 | nome, varianti, tipo (rifugio gestito/non gestito), id CAI | P0 | CAI Unico Rifugi, SAT, OSM | H, C |
 | quota, coordinate, località, gruppo, disponibilità accesso | P0/P1 | CAI, SAT, OSM | K, M |
-| proprietario, sezione, gestore, contatto gestore, validità | P1 | CAI dettaglio, SAT, OFF | B, T |
+| proprietario, **sezione CAI proprietaria e/o competente**, gestore e delegati distinti, validità per ruolo | P1 | CAI dettaglio, SAT, OFF | B, T |
 | apertura: stagionale, invernale, giorni/orari, **data verifica** | P1 | OFF, SAT, CAI dettaglio | H, T |
 | letti totali, letti invernali, camerate, rifugio invernale | P1 | CAI dettaglio, OFF | K, T |
 | telefono, email, web, prenotazione/booking ufficiale | P1 | OFF, CAI, SAT | B |
@@ -207,7 +207,7 @@ Per le fotografie, la pagina attribuisce ogni media visibile alla sua **scheda c
 
 **Chiarimento CAI sui servizi (audit 27/11/2026):** il campo `acqua_in_rifugio_service` indica *disponibilità d'acqua dichiarata* (`waterAvailableReported`) e **non** ne certifica la potabilità (`drinkingWater`, solo con fonte esplicita). `camerate_superiore_4_posti_service` indica la presenza dichiarata di camerate con più di quattro posti (`largeDormitoriesAvailableReported`), **non** il loro numero né i letti totali. Entrambi sono fatti booleani con fonte, data e validità quando presenti; un valore assente resta sconosciuto. Gli ulteriori campi CAI su energia, certificazioni, servizi, accessi e requisiti gestionali restano candidati alla mappatura tipizzata: la mera presenza delle chiavi non implica contenuto pubblicabile o attendibile. I campi contrattuali, fiscali e i recapiti personali non si pubblicano tramite import automatico.
 
-**Layout**: hero con foto autentica e nome/quota → **stato apertura datato** → posti letto/contatti/prenotazione → servizi → storia → **Come arrivare / sentieri / trekking che passano qui** → meteo, foto e webcam → crediti.
+**Layout**: hero con foto autentica e nome/quota → **stato apertura datato** → posti letto/contatti/prenotazione → servizi → storia → **Come arrivare / sentieri / trekking che passano qui** → eventuale **sezione CAI proprietaria/competente** con collegamento a ID verificato → meteo, foto e webcam → crediti. La sezione non si deduce dal Comune, dalla quota o dal nome.
 
 **Evidenza di copertura al 27/11/2026**: API CAI indica 764 strutture, 80 record d'elenco testati con nome/quota/coordinate. Il dettaglio offre fields[] con chiavi quali posti_totali_service, posti_letto_invernali_service, openingTime_contact, name_management_property, wifi_service, defibrillatore_service, media[]; **presenza della chiave non prova valore valorizzato né permesso di ripubblicazione**.
 
@@ -474,12 +474,12 @@ Include tutti i campi della via monotiro più:
 | MoonBoard/KilterBoard/spray wall, palestra pesi, servizi | P1/P2 | OFF | B |
 | orari ordinari/festivi e ultimo controllo | P1 | OFF | H |
 | ingresso singolo, abbonamenti, noleggio, prezzi con validità | P1/P2 | OFF | T |
-| corsi e target, istruttori qualificati se dichiarati, eventi | P2 | OFF/FASI | B |
+| corsi e target, istruttori qualificati se dichiarati, **eventi identificati e datati** | P2 | OFF/FASI | B |
 | accessibilità, docce, parcheggi, bar/ristoro | P1 | OFF/OSM | B, M |
 | società/associazione FASI, **non equivalente alla sede fisica** | P2 | FASI | C, B |
 | foto/brand ufficiale, aggiornamenti del gestore autorizzati | P2 | OFF | H, V |
 
-**Layout**: contatti/orari, discipline, servizi, prezzi aggiornati, corsi/eventi, falesie vicine e mappa.
+**Layout**: contatti/orari, discipline, servizi, prezzi aggiornati, corsi/eventi, falesie vicine e mappa. **Palestra fisica ≠ associazione/società FASI**: possono essere collegate con relazione gestita da fonte, mai automaticamente fuse. Le vie indoor sono entità effimere versionate con data tracciatura, rimozione e stato; non generare nuove pagine SEO per singole prese, blocchi e vie. Le salite degli utenti restano log community separati.
 
 ---
 
@@ -581,6 +581,8 @@ Utente/consenso, resourceId, tipo (correzione, foto, apertura aggiornata, segnal
 | PitchTable | array pitches reali | solo multipitch con tiri censiti | vie |
 | GradeHistogram | distribuzione gradi con scala originale | catalogo vie sufficiente | falesie |
 | NearbyPlaces | punti geolocalizzati + tipo relazione | join geografico eseguito | tutti i POI |
+| OrganizationRelations (futuro) | ID sezione CAI/sottosezione/società, ruoli typed, validFrom/validUntil, evidenze | organizzazione accertata | rifugi, bivacchi, sezioni CAI, palestre |
+| OrganizationEvents (futuro) | organizationId, eventi futuri datati, fonte o gestione verificata | evento non scaduto e pubblicabile | sezioni CAI, palestre |
 | TimelyAlert | fonte e validità | avviso documentato rilevante | tutti |
 | PhotoArchive | media licensed e data scatto | immagini ammesse | tutti |
 | WebcamPanel | feed autorizzato + refresh | feed verificato | luoghi/cime/rifugi |
@@ -605,7 +607,8 @@ Utente/consenso, resourceId, tipo (correzione, foto, apertura aggiornata, segnal
 | Wikipedia e archivi | sezioni storiche, toponimia e biografie | **TESTATO** rilevamento strutture di 4 pagine; non copia automatica di testi |
 | OpenBeta | aree, vie, gradi e primi salitori | **TESTATO** campione 64 record, di cui 10 boulder; -1 = lunghezza assente; CC0 dati, non media |
 | OpenClimbing | export OSM delle falesie/vie | **CANDIDATO**, stessa filiera OSM, no conteggio doppio |
-| FASI / siti palestre | discipline, società, sedi fisiche, servizi | **CANDIDATO**; associazione FASI ≠ palestra fisica |
+| CAI sezioni/sottosezioni | elenco istituzionale, dettagli struttura con JSON per codice, sedi e contatti; pagine `organizzazione.cai.it` | **PILOTA DI LETTURA VERIFICATO 28/11/2026**: la directory `www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/` è visibile ma l'elenco è client-rendered nell'estrazione testuale; il servizio ufficiale `responseWebServiceCAI.php?tipo=sezione&codice=9220008` restituisce JSON della sezione di Padova. **Non verificato metodo di enumerazione nazionale dei codici e delle sottosezioni**. Nessun importatore schedulato attivo |
+| FASI / siti palestre | società ASD/SSD, recapiti pubblicati, associazioni; siti ufficiali discipline e servizi | **HTML PAGINATO VERIFICATO 28/11/2026**: prima pagina nazionale, offset 140 e lista Veneto riportano nomi/sedi dichiarate/email/siti; **nessuna palestra fisica deducibile dalla sola affiliazione**, né API ufficiale confermata; adapter e riuso su scala da pilotare |
 | theCrag / guide | chiodatura, vie, singoli tiri, attrezzatura | **CANDIDATO**, accordo/API e copyright prima del riuso |
 | ARPA/Meteotrentino/Meteo Alto Adige | neve, stazioni, webcam, avvisi | **TEST ACCESSO PORTALI**: 3 HTTP 200; **nessun feed webcam autorizzato importato** |
 | ICCD, Europeana, archivi CAI | storia locale e media storici | **CANDIDATO**, per elemento e licenza |
@@ -652,3 +655,47 @@ Un punteggio numerico è euristico: **non sostituisce la revisione della qualit�
 Questa è la **fonte canonica dei requisiti di metadati e dei moduli UI** del progetto Cima Becco. Il codice implementativo può usare nomi precedenti fino a migrazione tracciata. Aggiornare questo documento quando si introduce una nuova tipologia, campo, fonte, modulo UI o regola di qualità; annotare nuove verifiche senza confondere «schema supportato», «campo presente nell'API», «valore recuperato» e «dato pubblicato».
 
 La documentazione in AGENTS.md indica questo file come riferimento operativo per gli sviluppi successivi. Le PR sperimentali #7 (arrampicata) e #8 (fonti multi-categoria) sono materiali di supporto, non modifiche live.
+
+## 34. Organizzazioni alpine: sezioni/sottosezioni CAI, società FASI, gestori e attività (specifica 28/11/2026)
+
+**Nuova tipologia canonica:** \`organization\` con \`subtype=cai_section|cai_subsection|climbing_association|other_organization\`. **Non equiparare** sede legale, sede di attività, palestra fisica, sezione, sottosezione e rifugio. Ogni organizzazione ha ID interno stabile, sourceIds, factual provenance, quality gate e URL parlante dedicato solo dopo risoluzione d'identità. Una sottosezione deve avere \`parentOrganizationId\` provato; se non noto non si attribuisce per stessa provincia. Una società FASI può avere più impianti; un impianto può avere gestori diversi nel tempo.
+
+| Dato | Priorità | Provenienza e regola |
+| --- | --- | --- |
+| \`organizationId, subtype, displayName, aliases\` | P0 | Identità originale e tipo confermato; niente dedup solo per nome |
+| \`sourceIds{caiSectionCode?,fasiSourceRef?,osm?,wikidata?}\` | P0 | Codici originali con namespace e URL; \`tipo+codice\` per CAI se riscontrati sul record |
+| \`headOffice, physicalOffices[], contacts[], websites[]\` | P1 | Contatti **istituzionali**, indirizzi distinti, tempo e fonte |
+| \`parentOrganizationId, regionalGroupId, affiliatedOrganizations[]\` | P1 | Gerarchia / affiliazione esplicita, validità; non inferire dalle regioni |
+| \`ownedFacilities[], operatedFacilities[], managedTrails[]\` | P1 | **owned_by**, **managed_by** e ruolo separati con fonte/date; una vicinanza non prova gestione |
+| \`activities[], courses[], events[]\` | P2 | Oggetti evento datati, URL, organizzatore e annullamento/scadenza; senza testo copiato non autorizzato |
+| \`history, foundationYear, institutionalMedia[]\` | P2 | Testo/foto/logo soltanto se identità e licenza/permesso verificati |
+| \`claimStatus, verifiedDelegateId?\` | futuro | **Dati community backend**, mai dentro i dati sorgente dell'importatore |
+
+**Layout riusabile:** hero e contatti; storia; sede (mappa della sede, non dei rifugi posseduti); strutture collegate con **ruolo dichiarato**; eventuali sentieri effettivamente gestiti; corsi/eventi; fonti. Nessun modulo vuoto. Località della sede e area operativa non coincidono. Gli eventi non sono fatti di safety, e l'assenza di un avviso non prova apertura o sicurezza.
+
+### 34.1 CAI: fonti e accesso effettivamente osservati
+
+1. [Directory ufficiale CAI](https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/) come **candidate discovery nazionale**. La pagina esiste e il motore di ricerca indicizza esempi, ma il contenuto restituito dal parser non fornisce l'intero elenco; **non è ancora provato un endpoint di enumerazione**.
+2. [Servizio JSON sul dominio CAI](https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220008&tipo=sezione), **campione letto** il 28/11/2026: \`titlePage=SEZ. PADOVA\`, contenitori \`generiche\` e \`indirizzi\`, valori esemplificativi \`pec, telefono, email, cf, piva, numeroiscritti, regione, orari, sitoweb, fondazione\` e sede. **Il codice 9220008 non è una sequenza da generalizzare**. \`orari\` è HTML in una stringa da ripulire; \`numeroiscritti\` è dichiarato riferito all'ultimo tesseramento e non equivale a conteggio odierno. PIVA/CF come dati organizzativi solo dopo verifica di necessità e correttezza. Non recuperare dati personali di dirigenti come informazioni permanenti.
+3. [Pagine istituzionali sezionali](https://organizzazione.cai.it/sez-vicenza/) come arricchimento e prova di esistenza, su sottodomini/path eterogenei; programmi di attività/eventi separati dall'anagrafica. WordPress possibile **ma API REST pubblica non verificata**; fare capability detection e fallback HTML/RSS consentito.
+4. [Archivio storico CAI](https://archivio.cai.it/sezione/mestre/) è fonte di **candidati/storia**, non attestazione della gestione corrente.
+5. **Blocco da chiudere nel pilot:** enumerazione attendibile di sezioni **e sottosezioni**, ID gerarchici e diritti di riuso bulk; se assente l'enumerazione, chiedere feed/export CAI e mantenere l'import nazionale **non abilitato**, pur consentendo batch limitati con codici noti verificati.
+
+### 34.2 FASI e palestre: fonti e limiti reali
+
+1. [Elenco nazionale FASI](https://fasi.web.coninet.it/societ%C3%A0.html): **HTML paginato verificato** per prima pagina e [offset 140](https://fasi.web.coninet.it/societ%C3%A0/societa.html?layout=elenco&start=140), con denominazione societaria, indirizzo, recapiti e sito quando esistono; [elenco regionale Veneto](https://fasi.web.coninet.it/veneto/societa-veneto.html) verificato, con soggetti come King Rock. Nessuna API ufficiale pubblica accertata. Paginazione \`start\` osservata, **non dedurre numero totale, finestra, limiti massimi o completezza** senza crawler pilota con condizioni d'uso validate.
+2. [OSM sport=climbing](https://wiki.openstreetmap.org/wiki/Tag:sport%3Dclimbing) combinato con \`leisure=sports_centre|sports_hall\`, \`building\` / \`indoor\` quando disponibili: candidato impianto fisico. Non importare come palestra falesie con solo sport=climbing, né attribuire automaticamente società FASI a OSM per nome o distanza.
+3. Sito ufficiale palestra per discipline, orari, corsi, aggiornamenti, copertina/logo con diritti accertati. Prezzi e orari fatti operativi **temporanei**, mai prezzi storici spacciati per correnti.
+4. \`indoor_setting\` (futuro): catalogo vie/blocchi **effimeri** con identificativo interno stabile per versione, luogo, settore, colore, \`gradeOriginal\`+sistema, data di apertura e smontaggio, livello di prova e fonte; **noindex** per singola linea indoor. Tick/attempt utenti collegati a versioni esatte (non alla sola etichetta colore) e mantenuti storicamente quando la linea è smontata.
+
+### 34.3 Manifestazioni, corsi e contribuzione
+
+**Oggetto \`organization_event\` distinto dall'ente:** eventId stabile, organizerOrganizationId, type (course|excursion|meeting|manifestation|competition|other), title, sourceUrl, startsAt, endsAt, timezone, location, registrationUrl, externalParticipationFeeReported?, validUntil?, status (scheduled|cancelled|completed|unverified), checkedAt, publisherAccountId?, licenceConsent e moderazione. Eventi di terzi importati per metadata/link con fonte; testi e immagini solo riutilizzabili. Pubblicazione gratuita per CAI e palestre; corsi esterni eventualmente a pagamento non sono servizi a pagamento di Cima Becco. Calcolare \`upcoming\` dagli orari, non impostarlo permanentemente nel database. Cancellazioni con fonte e notifica; evento scaduto fuori dall'elenco attuale, archivio mantenuto con URL idonei e SEO prudente.
+
+**Claim** (sezione/rifugio/palestra): verifica organizzazione + ruolo (owner|operator|manager|delegated_editor) + \`validFrom/Until\` + revoca + audit. Nessuna donazione obbligatoria, nessun privilegio ai donatori, nessun diritto di cambiare facts Atlas automaticamente. Contratto nel [documento Community](COMMUNITY_PROFILI_E_SOCIAL.md).
+
+### 34.4 Contratto di produzione e schedule
+
+**Niente modifiche agli importatori esistenti durante il loro completamento.** Nuovi adapter indipendenti: \`scripts/import_cai_organizations_v1.py\` e \`scripts/import_fasi_facilities_v1.py\` (nomi proposti, **non file esistenti**), ognuno con \`--dry-run\`, \`--pilot\`, \`--publish\`, registri ID, hash input, \`raw/review/normalized/report\` in staging, test offline e blocco publish per ambiguità. I job GitHub Actions futuri restano **workflow_dispatch/dry-run** prima del pilot approvato, poi **schedule** con controlli automatici e commit idempotente di sole proiezioni validate. Nessuna data o numero di record da inventare: report sourceCount, parsedCount, uniqueSourceKeys, new/updated/unchanged, rejected, missing, conflict, orphan/retiredCandidate, runtime, errori e link alle fonti. In caso di difformità/indisponibilità mantenere ultimo dataset valido, non svuotarlo. Nuove schede G2 soltanto con gate specifici; G0/G1 noindex.
+
+**Workflow di riferimento:** [Piano importatori](PIANO_IMPORTATORI.md), appendice «Sezioni CAI, FASI e palestre»; [Bibbia Community](COMMUNITY_PROFILI_E_SOCIAL.md) per claim/eventi/tick. GitHub Actions su repo pubblica resta la scelta di lavoro attuale; qualunque passaggio a repo privata o nuovo storage richiede progetto/costi dedicati.
