@@ -1,0 +1,92 @@
+name: DIGIWAY official FC1/FC2 WFS source-only G0 pilot
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - scripts/pilot_digiway_official_wfs_v1.py
+      - tests/test_pilot_digiway_official_wfs_v1.py
+      - .github/workflows/test-digiway-fc1-fc2-g0-v1.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/pilot_digiway_official_wfs_v1.py
+      - tests/test_pilot_digiway_official_wfs_v1.py
+      - .github/workflows/test-digiway-fc1-fc2-g0-v1.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: cima-digiway-official-g0-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify source-only safe schema and bbox tests
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_pilot_digiway_official_wfs_v1.py' -v
+          python -m compileall -q scripts/pilot_digiway_official_wfs_v1.py
+          test -z "$(git status --porcelain -- public/ src/)"
+
+  pilot-real:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 11
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Discover official WFS feature types before bounded FC1/FC2 sampling
+        run: |
+          python scripts/pilot_digiway_official_wfs_v1.py \
+            --bbox 11.72 46.43 11.78 46.48 \
+            --out build/trail-digiway-source-g0
+      - name: Validate original WFS source hashes and no unsafe promotion
+        run: |
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          root=Path('build/trail-digiway-source-g0')
+          report=json.loads((root/'digiway-fc1-fc2-source-schema-audit-g0.json').read_text())
+          assert report['releaseChannel']=='DIGIWAY_OFFICIAL_WFS_FC1_FC2_G0_V1'
+          assert report['isPublished'] is False and report['seoIndexable'] is False
+          assert report['routeCatalogueModified'] is False
+          assert report['quality']['publicationAllowed'] is False
+          assert report['quality']['canonicalEntitiesCreated'] is False
+          assert report['quality']['routingAllowed'] is False
+          assert report['quality']['ferrataSubtypeValidated'] is False
+          raw=(root/'original-digiway-wfs-capabilities.xml').read_bytes()
+          assert hashlib.sha256(raw).hexdigest()==report['sourceCapabilitiesSha256']
+          assert set(report['sourceSample'])=={'FC1','FC2'}
+          for kind in ('FC1','FC2'):
+            entry=report['sourceSample'][kind]
+            original=(root/f'original-{kind.lower()}-sample.geojson').read_bytes()
+            assert hashlib.sha256(original).hexdigest()==entry['originalResponseSha256']
+            assert entry['sourceFeatureIdentifiersStableVerified'] is False
+            assert entry['officialFerrataSubtypeVerified'] is False
+            assert entry['officialSATCodeCrosswalkVerified'] is False
+          print('DIGIWAY official G0 source schema', {
+            kind: {'sourceFeatures':report['sourceSample'][kind]['sourceFeatures'],
+                   'fields':list(report['sourceSample'][kind]['attributePresence'])}
+            for kind in ('FC1','FC2')})
+          PY
+          test -z "$(git status --porcelain -- public/ src/)"
+      - name: Preserve raw official WFS samples and provenance outside public
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: official-digiway-wfs-fc1-fc2-source-g0
+          path: build/trail-digiway-source-g0/
+          retention-days: 14
+          if-no-files-found: warn
