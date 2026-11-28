@@ -14,6 +14,7 @@ import { ApiError, apiErrorMessage, isSchemaError, publicUrl, supabase } from '.
 import { track } from './analytics';
 import { MODERATION_MESSAGES, moderateText, refusalMessage } from './moderate';
 import { syncSavedForUser } from './saved';
+import { isLegacyProvisionalHandle } from './nicknameGenerator';
 import type { RoutePoint } from '../types';
 import type { QualityFlag } from './routeQuality';
 
@@ -26,6 +27,8 @@ export interface AuthUser {
   createdAt: string;
   /** Solo badge informativo: ogni futura operazione privilegiata richiede autorizzazione server-side. */
   isAdmin?: boolean;
+  /** Solo onboarding UX: non entra in policy RLS e non dà alcun privilegio. */
+  usernameSuggested?: boolean;
 }
 
 /** Google OAuth resta disabilitato fino a provider Supabase configurato e testato.
@@ -141,10 +144,15 @@ async function toAuthUser(account: User): Promise<AuthUser> {
     .select('username,avatar_path')
     .eq('id', account.id)
     .maybeSingle<ProfileRow>();
-  const meta = account.user_metadata as { username?: string } | undefined;
+  const meta = account.user_metadata as { username?: string; username_suggested?: boolean } | undefined;
+  const username = profile?.username ?? meta?.username ?? account.email?.split('@')[0] ?? 'climber';
+  const usernameSuggested = Boolean(profile?.username) &&
+    (isLegacyProvisionalHandle(username) ||
+      (!meta?.username || (meta.username_suggested === true && meta.username === username)));
   return {
     id: account.id,
-    username: profile?.username ?? meta?.username ?? account.email?.split('@')[0] ?? 'climber',
+    username,
+    usernameSuggested,
     email: account.email ?? '',
     providers:
       (account.app_metadata.providers as string[] | undefined) ??
@@ -223,7 +231,7 @@ function dbError(error: { message: string; code?: string }): ApiError {
  * yet — the modal shows a "check your inbox" screen); false when it signed
  * in straight away.
  */
-export async function signUp(username: string, email: string, password: string): Promise<boolean> {
+export async function signUp(username: string, email: string, password: string, usernameSuggested = false): Promise<boolean> {
   username = username.trim();
   if (!/^[A-Za-z0-9_.-]{3,24}$/.test(username)) {
     throw new ApiError('Usernames are 3–24 letters, numbers, dots, dashes or underscores.', 400);
@@ -236,7 +244,7 @@ export async function signUp(username: string, email: string, password: string):
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
-    options: { data: { username }, emailRedirectTo: siteUrl() },
+    options: { data: { username, username_suggested: usernameSuggested }, emailRedirectTo: siteUrl() },
   });
   if (error) throw authError(error);
   if (!data.session) return true;
@@ -373,9 +381,19 @@ export async function changeUsername(next: string): Promise<void> {
   const { error } = await supabase.from('profiles').update({ username }).eq('id', current.id);
   if (error) throw dbError(error);
   // Keep the auth-metadata fallback (a missing profile row) in step.
-  await supabase.auth.updateUser({ data: { username } }).catch(() => undefined);
+  await supabase.auth.updateUser({ data: { username, username_suggested: false } }).catch(() => undefined);
   await refreshUser();
   track('username_change');
+}
+
+/** L'utente accetta il nickname suggerito: non cambia il nome né il profilo pubblico. */
+export async function acceptSuggestedUsername(): Promise<void> {
+  const current = requireUser();
+  const { error } = await supabase.auth.updateUser({
+    data: { username: current.username, username_suggested: false },
+  });
+  if (error) throw authError(error);
+  await refreshUser();
 }
 
 /**

@@ -3,6 +3,7 @@ import { ApiError, errorText } from '../lib/api';
 import { changeUsername, removeAvatar, uploadAvatar, type AuthUser } from '../lib/auth';
 import { useMyRoutes } from '../lib/myRoutes';
 import { takenMessage, USERNAME_MAX, usernameProblem } from '../lib/username';
+import { generateBattleName } from '../lib/nicknameGenerator';
 import { Avatar, prepareAvatar } from './Avatar';
 import { CheckIcon } from './icons';
 
@@ -155,6 +156,15 @@ export function SettingsProfile({ user, draft, onDraft }: Props) {
         <p id="ac-username-help" className="ac-help">
           3–24 letters, numbers, dots, dashes or underscores. It's the credit on every route you publish, so changing it updates them all.
         </p>
+        <div className="ac-nickname-generator">
+          <p className="ac-help">Il Becco ti trova un nome da battaglia. Puoi rigenerarlo quanto vuoi o inventarne uno tuo: finché non premi «Save changes», il nome attuale non cambia.</p>
+          <button type="button" className="ac-btn soft" disabled={saving} onClick={() => {
+            onDraft(generateBattleName(value));
+            setTouched(false);
+            setServerError(null);
+            setSavedAs(null);
+          }}>🎲 Fatti ribattezzare dal Becco</button>
+        </div>
         <p className="ac-preview">
           Preview: <strong>{sample}</strong> · by @{trimmed || user.username}
         </p>

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { takenMessage, usernameProblem } from './username';
+import { generateBattleName } from './nicknameGenerator';
 
 describe('usernameProblem', () => {
   it('accepts 3–24 letters, numbers, dots, dashes and underscores', () => {
@@ -20,6 +21,10 @@ describe('usernameProblem', () => {
     expect(usernameProblem('has space')).toBe('Use only letters, numbers, dots, dashes or underscores.');
     expect(usernameProblem('émile')).toBe('Use only letters, numbers, dots, dashes or underscores.');
     expect(usernameProblem('a@b!')).toBe('Use only letters, numbers, dots, dashes or underscores.');
+  });
+
+  it('offre un nome di battaglia valido', () => {
+    for (let i = 0; i < 20; i++) expect(usernameProblem(generateBattleName())).toBeNull();
   });
 
   it('words the taken message with the trimmed name', () => {

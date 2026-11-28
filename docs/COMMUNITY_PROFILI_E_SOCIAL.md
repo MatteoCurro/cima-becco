@@ -62,6 +62,8 @@ Ordine: prima dati, descrizione e **allerte ufficiali**; poi «La community su q
 
 ## 4. Profili leggeri, ruoli e rivendicazioni
 
+**Nickname — il nome da battaglia del Becco:** onboarding con combinazioni ironiche grammaticalmente coerenti e rigenerabili in locale (nessuna enumerazione dei nomi privati); nome suggerito sempre modificabile a mano. Inviti senza handle ricevono un nickname scherzoso dal trigger Auth; richiesta non bloccante di personalizzarlo o accettarlo al primo accesso al profilo. I nomi già scelti non si riscrivono mai, la visibilità resta opt-in. L'unicità è confermata solo dall'indice DB e le collisioni si risolvono senza svelare altri utenti. Non usare nickname per ruoli o sicurezza.
+
 **Profili:** display name/handle, avatar, copertina, bio corta, discipline e area geografica generale, foto e diari facoltativi; statistiche private e raccolte, badge per contributi. Profilo pubblico **opt-in** e visibilità **per singola activity/foto/tick**, salvati e cronologia privati di default. Niente geolocalizzazione live, DM/feed infinito, liste pubbliche di presenza corrente; niente follower o commenti senza block/report/moderazione. Gli utenti possono eliminare l'account, esportare dati e revocare pubblicazioni; invalidare viste/cache e rimuovere card dalla scheda Atlas. Controlli di privacy su attività indipendenti da preferenza globale del profilo.
 
 **Ruoli:** \`account\` ≠ persona pubblica dell'Atlante; un account può avere \`contributor\`, \`cai_editor\`, \`hut_manager\`, \`gym_manager\`, \`verified_person\`, \`moderator\`. Ruolo autoritativo solo server-side, scope \`organizationId/facilityId/atlasEntityId\`, \`validFrom/Until\`, approvatore e audit. Non dare privilegi in base all'email nel frontend o a \`user_metadata\`.

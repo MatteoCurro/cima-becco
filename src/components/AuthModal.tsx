@@ -3,6 +3,7 @@ import { GOOGLE_CLIENT_ID, finishPasswordReset, logIn, logInWithGoogle, resendCo
 import { ApiError, errorText } from '../lib/api';
 import { COMMUNITY_ACCOUNTS_READY, COMMUNITY_PUBLIC_SIGNUP_ENABLED } from '../lib/communityAccess';
 import { loadGis } from '../lib/gis';
+import { generateBattleName } from '../lib/nicknameGenerator';
 import { Modal } from './Modal';
 
 /**
@@ -13,7 +14,8 @@ import { Modal } from './Modal';
  */
 export function AuthModal({ onClose }: { onClose: () => void }) {
   const [mode, setMode] = useState<'signup' | 'login'>(COMMUNITY_PUBLIC_SIGNUP_ENABLED ? 'signup' : 'login');
-  const [username, setUsername] = useState('');
+  const [username, setUsername] = useState(() => COMMUNITY_PUBLIC_SIGNUP_ENABLED ? generateBattleName() : '');
+  const [usernameSuggested, setUsernameSuggested] = useState(true);
   const [email, setEmail] = useState('');
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
@@ -73,7 +75,7 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
     try {
       if (mode === 'signup') {
         if (!COMMUNITY_PUBLIC_SIGNUP_ENABLED) throw new ApiError('Le registrazioni non sono ancora aperte.', 403);
-        if (await signUp(username, email, password)) {
+        if (await signUp(username, email, password, usernameSuggested)) {
           setConfirmEmail(email.trim());
           return;
         }
@@ -291,17 +293,24 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
         {mode === 'signup' ? (
           <>
             <label className="field">
-              Username
+              Nome da battaglia
               <input
                 type="text"
                 autoComplete="username"
                 maxLength={24}
-                placeholder="e.g. ridge-runner"
+                placeholder="es. camoscio-in-pigiama"
                 value={username}
-                onChange={(event) => setUsername(event.target.value)}
+                onChange={(event) => {
+                  setUsername(event.target.value);
+                  setUsernameSuggested(false);
+                }}
               />
             </label>
-            <p className="profile-note">Il nickname rimane privato finché non pubblichi il profilo. Se è già utilizzato, ne riceverai uno provvisorio modificabile dalle impostazioni. Leggi l’<a href="/#privacy">informativa privacy</a>.</p>
+            <button type="button" className="profile-link" onClick={() => {
+              setUsername(generateBattleName(username));
+              setUsernameSuggested(true);
+            }}>🎲 Fatti dare un altro nome dal Becco</button>
+            <p className="profile-note">Il nome è solo una proposta: puoi scriverne uno tuo ora o dal profilo. Il nickname rimane privato finché non pubblichi il profilo. Se è già utilizzato, ne riceverai uno provvisorio modificabile dalle impostazioni. Leggi l’<a href="/#privacy">informativa privacy</a>.</p>
             <label className="field">
               Email
               <input
