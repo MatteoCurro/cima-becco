@@ -83,7 +83,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_import_dbt_official_stages_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_cai_stage_v1.py' -v
           python -m compileall -q scripts/assemble_treks.py
-      - name: Temporary real pilot: seven AV Dolomiti Bellunesi pages, Vigilius and Frassati
+      - name: "Temporary live pilot for Bellunesi Vigilius and Frassati"
         run: |
           python - <<'PY'
           import json,sys
