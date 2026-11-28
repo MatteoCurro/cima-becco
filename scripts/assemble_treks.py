@@ -1,74 +1,218 @@
 #!/usr/bin/env python3
-"""Compone hub delle Alte Vie solo con segmenti realmente nominati nei dati OSM.
+"""Trekking atlas from editorially verified source registry + existing OSM tiles.
 
-Non presume la percorribilità o l'ordine delle tappe. Il numero di tappa si
-deduce soltanto se scritto nel nome originale. Nessun merge di segmenti separati.
+NO new scraping/Overpass. Source stage tables stay distinct from OSM relation
+candidates. A named route is never silently equated with a SAT stage, and
+any unavailable source geometry/physical junction remains UNKNOWN.
 """
+from __future__ import annotations
+
+from collections import Counter
+from datetime import datetime, timezone
 import json
+import math
 from pathlib import Path
 import re
-from datetime import datetime, timezone
 
-DATA=Path(__file__).resolve().parent.parent/'public'/'data'
-MANIFEST=DATA/'routes-manifest.json'
-OUT=DATA/'trekking-projects.json'
-
-PROJECTS=[
-    ('alta-via-dolomiti-1','Alta Via delle Dolomiti n. 1','UN GIORNO NON BASTAVA?',
-     'Tracce OSM collegate all\u2019Alta Via n. 1, senza inventare collegamenti o ordine di marcia.',
-     re.compile(r'alta\s+via\s+(?:delle\s+dolomiti\s*)?(?:n\.?\s*)?(?:1|i)(?:\b|$)',re.I)),
-    ('alta-via-dolomiti-2','Alta Via delle Dolomiti n. 2','PIÙ GIORNI, MENO SCUSE',
-     'Segmenti OSM associati all\u2019Alta Via n. 2. Le tappe vengono nominate solo quando la fonte lo permette.',
-     re.compile(r'alta\s+via\s+(?:delle\s+dolomiti\s*)?(?:n\.?\s*)?(?:2|ii)(?:\b|$)',re.I)),
-    ('sentiero-italia','Sentiero Italia CAI','UNA PASSEGGIATINA. IN ITALIA.',
-     'Catalogo delle sezioni del Sentiero Italia CAI identificate nel tracciato di origine.',
-     re.compile(r'\bsentiero\s+italia\b|\bsi\s*-\s*cai\b',re.I)),
-]
+DATA=Path(__file__).resolve().parents[1]/"public"/"data"
+ROOT=Path(__file__).resolve().parents[1]
+MANIFEST=DATA/"routes-manifest.json"
+OUT=DATA/"trekking-projects.json"
+REGISTRY=ROOT/"scripts/trekking_source_registry_v1.json"
+STAGES=ROOT/"scripts/trekking_stage_sources_v1.json"
+SLUG=re.compile(r"^[a-z][a-z0-9-]{2,80}$")
+ROUTE_SLUG=re.compile(r"^osm-(?:hiking|ferrata)-[1-9][0-9]*$")
+GATE="G1_source_registry__G0_OSM_candidates"
 
 
 def stage_number(route):
-    candidate=(route.get('name') or '')+' '+(route.get('trailRef') or '')
-    m=re.search(r'\b(?:tappa|stage|etapa|giorno|day)\s*(?:n\.?\s*)?(\d{1,3})\b',candidate,re.I)
-    return int(m.group(1)) if m and int(m.group(1))<=100 else None
+    """OSM labels only; not evidence of a stage in an official guide."""
+    name=(route.get("name") or "")+" "+(route.get("trailRef") or "")
+    m=re.search(r"\b(?:tappa|stage|etapa|giorno|day)\s*(?:n\.?\s*)?(\d{1,3})\b",name,re.I)
+    number=int(m.group(1)) if m else 0
+    return number if 1<=number<=100 else None
 
 
-def build(routes):
+def _center(route):
+    coordinates=route.get("coordinates") or []
+    if not coordinates:
+        return None
+    coords=[p[:2] for p in coordinates if isinstance(p,list) and len(p)>=2
+            and all(type(n) in (float,int) and math.isfinite(n) for n in p[:2])]
+    if len(coords)!=len(coordinates):
+        return None
+    return ((min(p[1] for p in coords)+max(p[1] for p in coords))/2,
+            (min(p[0] for p in coords)+max(p[0] for p in coords))/2)
+
+
+def _in_bounds(route, bounds):
+    if not bounds:
+        return True
+    center=_center(route)
+    return bool(center and bounds[0]<=center[0]<=bounds[2]
+                and bounds[1]<=center[1]<=bounds[3])
+
+
+def _validate_registry(doc):
+    if doc.get("schemaVersion")!="1.0" or not isinstance(doc.get("trails"),list):
+        raise ValueError("No source trekking registry")
+    seen=set()
+    for t in doc["trails"]:
+        slug=t.get("slug")
+        if not isinstance(slug,str) or not SLUG.fullmatch(slug) or slug in seen:
+            raise ValueError("Missing or duplicate trekking slug")
+        seen.add(slug)
+        source=t.get("source") or {}
+        if (not isinstance(t.get("title"),str) or
+            not source.get("url","").startswith("https://") or
+            not source.get("provider") or not source.get("checkedOn")):
+            raise ValueError("Trekking source identity/provenance missing: "+slug)
+        match=t.get("match")
+        if match:
+            compiled=re.compile(match["pattern"],re.I)
+            if not compiled.pattern or not isinstance(match.get("bounds",[]),list):
+                raise ValueError("Untrusted trek matching rule")
+        metrics=t.get("metrics") or {}
+        for key,value in metrics.items():
+            if key.startswith("published") and key not in ("publishedStart","publishedEnd"):
+                if type(value) not in (int,float) or value<=0:
+                    raise ValueError("Unverified numeric metric: "+slug+"."+key)
+    return doc["trails"]
+
+
+def _validate_stages(doc, valid_slugs):
+    if doc.get("schemaVersion")!="1.0" or not isinstance(doc.get("projects"),dict):
+        raise ValueError("Bad official stage source dataset")
+    if set(doc["projects"]) - set(valid_slugs):
+        raise ValueError("Stage sources refer to missing trekking project")
+    for slug,entry in doc["projects"].items():
+        ids=set()
+        for key,kind in (("mainStages","source_published_stage"),("variants","documented_variant")):
+            for row in entry.get(key,[]):
+                sid=row.get("sourceStageId")
+                if not sid or sid in ids or row.get("type")!=kind or not row.get("sourceUrl","").startswith("https://"):
+                    raise ValueError("Duplicate or unknown source stage "+slug)
+                ids.add(sid)
+                if type(row.get("number")) is not int or row["number"]<1:
+                    raise ValueError("Stage number missing: "+slug)
+                if row.get("routeSlugs"):
+                    raise ValueError("Source stage may not claim OSM geometric identity")
+                if row.get("reportedGainM") is not None and row["reportedGainM"]<0:
+                    raise ValueError("Invalid stage gain")
+        for key in ("mainStages","variants"):
+            # Preserve stage numbers even when multiple documented variants
+            # of the same numbered stage are published.
+            entry.setdefault(key,[])
+    return doc["projects"]
+
+
+def build(routes, registry, stage_sources):
+    trails=_validate_registry(registry)
+    stages=_validate_stages(stage_sources,[t["slug"] for t in trails])
+    compiled={}
+    for t in trails:
+        match=t.get("match")
+        if match:
+            compiled[t["slug"]]=(re.compile(match["pattern"],re.I),match.get("bounds"))
+    matches={t["slug"]:{} for t in trails}
+    for route in routes:
+        if route.get("activity")!="hike":
+            continue
+        slug=route.get("slug")
+        if not isinstance(slug,str) or not ROUTE_SLUG.fullmatch(slug):
+            continue
+        name=" ".join(str(route.get(key) or "") for key in ("name","trailRef"))
+        for project,(rx,bounds) in compiled.items():
+            if rx.search(name) and _in_bounds(route,bounds):
+                matches[project][slug]=route
     projects=[]
-    for slug,title,slogan,description,rx in PROJECTS:
-        matched=[]
-        for route in routes:
-            # Non basta che un sentiero cada nelle Dolomiti: è necessario il nome OSM.
-            evidence=' '.join(str(route.get(key) or '') for key in ('name','trailRef','network'))
-            if rx.search(evidence):
-                matched.append(route)
-        stages={}
-        for route in matched:
-            no=stage_number(route)
-            if no is not None:
-                stages.setdefault(no,[]).append(route['slug'])
-        projects.append({
-            'slug':slug,'title':title,'slogan':slogan,'description':description,
-            'routeSlugs':sorted({route['slug'] for route in matched}),
-            'stages':[{'number':number,'routeSlugs':sorted(slugs)} for number,slugs in sorted(stages.items())],
-        })
+    for t in trails:
+        slug=t["slug"]
+        rows=matches[slug]
+        named={}
+        for route in rows.values():
+            number=stage_number(route)
+            if number:
+                named.setdefault(number,[]).append(route["slug"])
+        ordered_stages=stages.get(slug,{}).get("mainStages",[])
+        ordered_variants=stages.get(slug,{}).get("variants",[])
+        project={
+            "slug":slug,"title":t["title"],
+            "slogan":t.get("slogan") or "UN CAMMINO, MOLTE STORIE.",
+            "description":"Itinerario di lunga percorrenza documentato da "+t["source"]["provider"]+
+                ". Consultare la fonte per tappe, varianti e condizioni aggiornate.",
+            "region":t["region"],"source":t["source"],"metrics":t.get("metrics",{}),
+            "documentedStages":ordered_stages,"documentedVariants":ordered_variants,
+            "stageScope":stages.get(slug,{}).get("stageScope"),
+            "sourceContext":t.get("sourceContext"),
+            "routeSlugs":sorted(rows),
+            # These are OSM names, NOT a source attestation of official stages.
+            "stages":[{"number":n,"routeSlugs":sorted(rs),
+                       "method":"explicit_stage_number_in_OSM_relation_name",
+                       "officialStageIdentityVerified":False}
+                      for n,rs in sorted(named.items())],
+            "quality":{
+                "sourceIdentityDocumented":True,
+                "sourceStageRowsDocumented":len(ordered_stages),
+                "sourceStageVariantsDocumented":len(ordered_variants),
+                "osmRouteMatchesAreCandidatesOnly":True,
+                "sourceStagesSameAsOSMRoutesVerified":False,
+                "completePolylineVerified":False,
+                "routingAllowed":False,"seoIndexable":False,
+                "currentOpenStatusVerified":False,
+            },
+        }
+        projects.append(project)
     return projects
 
 
-def run():
-    manifest=json.loads(MANIFEST.read_text(encoding='utf-8'))
+def read_all_routes(data=DATA,manifest=MANIFEST):
+    original=json.loads(manifest.read_text(encoding="utf-8"))
     routes=[]
-    for tile in manifest.get('tiles',[]):
-        for rel in tile.get('files',[]):
-            doc=json.loads((DATA/rel).read_text(encoding='utf-8'))
-            routes.extend(doc.get('routes',[]))
-    projects=build(routes)
-    out={'generatedAt':datetime.now(timezone.utc).date().isoformat(),'projects':projects}
-    text=json.dumps(out,ensure_ascii=False,separators=(',',':'))+'\n'
-    existing=OUT.read_text(encoding='utf-8') if OUT.exists() else ''
-    if existing!=text:
-        OUT.write_text(text,encoding='utf-8')
-    print(json.dumps({'groups':len(projects),'segments':{p['slug']:len(p['routeSlugs']) for p in projects}},ensure_ascii=False))
+    seen=set()
+    for tile in original.get("tiles",[]):
+        for rel in tile.get("files",[]):
+            if not re.fullmatch(r"routes-tiles/it_\d+_\d+_\d{3}\.json",rel):
+                raise ValueError("Unexpected OSM shard path")
+            payload=json.loads((data/rel).read_text(encoding="utf-8"))
+            for row in payload.get("routes",[]):
+                slug=row.get("slug")
+                if slug in seen:
+                    raise ValueError("Duplicate legacy route identity "+str(slug))
+                seen.add(slug)
+                routes.append(row)
+    if original.get("routeCount") != len(seen):
+        raise ValueError("Legacy OSM manifest count diverges")
+    return routes
 
 
-if __name__=='__main__':
+def run(out=OUT, registry=REGISTRY, stages_file=STAGES, data=DATA, manifest=MANIFEST):
+    source=json.loads(registry.read_text(encoding="utf-8"))
+    stage_source=json.loads(stages_file.read_text(encoding="utf-8"))
+    projects=build(read_all_routes(data,manifest),source,stage_source)
+    doc={
+        "schemaVersion":"2.0", "releaseChannel":GATE,
+        "generatedAt":datetime.now(timezone.utc).date().isoformat(),
+        "sourceRegistryCheckedOn":source.get("checkedOn"),
+        "isFullRoutingGraph":False,"isSEOComplete":False,
+        "projects":projects,
+    }
+    new=json.dumps(doc,ensure_ascii=False,sort_keys=True,separators=(",",":"))+"\n"
+    if not out.exists() or out.read_text(encoding="utf-8")!=new:
+        out.parent.mkdir(parents=True,exist_ok=True)
+        temp=out.with_name(out.name+".tmp")
+        temp.write_text(new,encoding="utf-8")
+        temp.replace(out)
+    print(json.dumps({
+        "projects":len(projects),
+        "sourceDocumentedStageRows":sum(len(p["documentedStages"]) for p in projects),
+        "sourceDocumentedVariants":sum(len(p["documentedVariants"]) for p in projects),
+        "projectsWithOSMSourceCandidates":sum(bool(p["routeSlugs"]) for p in projects),
+        "namedOSMRelationsLinked":sum(len(p["routeSlugs"]) for p in projects),
+        "output":str(out),
+    },ensure_ascii=False,sort_keys=True))
+    return doc
+
+
+if __name__=="__main__":
     run()
