@@ -288,35 +288,40 @@
         "kind": "rifugio",
         "role": "source_named_accommodation",
         "sourceUrl": "https://www.dolomitibelluno.it/it/cose-da-fare/alte-vie/alta-via-n-1/",
-        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "matchedPlaceSlug": "osm-w-121491779"
       },
       {
         "name": "Rifugio Fanes",
         "kind": "rifugio",
         "role": "source_named_accommodation",
         "sourceUrl": "https://www.dolomitibelluno.it/it/cose-da-fare/alte-vie/alta-via-n-1/",
-        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "matchedPlaceSlug": "osm-w-237733853"
       },
       {
         "name": "Rifugio Lagazuoi",
         "kind": "rifugio",
         "role": "source_named_accommodation",
         "sourceUrl": "https://www.dolomitibelluno.it/it/cose-da-fare/alte-vie/alta-via-n-1/",
-        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "matchedPlaceSlug": "osm-w-200336118"
       },
       {
         "name": "Rifugio Nuvolau",
         "kind": "rifugio",
         "role": "source_named_accommodation",
         "sourceUrl": "https://www.dolomitibelluno.it/it/cose-da-fare/alte-vie/alta-via-n-1/",
-        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "matchedPlaceSlug": "osm-w-200226208"
       },
       {
         "name": "Rifugio Città di Fiume",
         "kind": "rifugio",
         "role": "source_named_accommodation",
         "sourceUrl": "https://www.dolomitibelluno.it/it/cose-da-fare/alte-vie/alta-via-n-1/",
-        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "matchedPlaceSlug": "osm-w-200217396"
       },
       {
         "name": "Rifugio Palafavera",
@@ -330,14 +335,16 @@
         "kind": "rifugio",
         "role": "source_named_accommodation",
         "sourceUrl": "https://www.dolomitibelluno.it/it/cose-da-fare/alte-vie/alta-via-n-1/",
-        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "matchedPlaceSlug": "osm-w-183195927"
       },
       {
         "name": "Rifugio Carestiato",
         "kind": "rifugio",
         "role": "source_named_accommodation",
         "sourceUrl": "https://www.dolomitibelluno.it/it/cose-da-fare/alte-vie/alta-via-n-1/",
-        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "matchedPlaceSlug": "osm-w-183203075"
       }
     ],
     "alta-via-merano": [
@@ -520,6 +527,217 @@
         "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
         "sourceRelation": "explicitly_named_in_stage_or_official_trek",
         "matchedPlaceSlug": "osm-w-107176085"
+      }
+    ],
+    "alta-via-dolomiti-2": [
+      {
+        "name": "Rifugio Fuciade",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-2-delle-dolomiti",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "matchedPlaceSlug": "osm-w-199553709"
+      },
+      {
+        "name": "Rifugio Boz",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-2-delle-dolomiti",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      },
+      {
+        "name": "Bivacco Feltre",
+        "kind": "bivacco",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-2-delle-dolomiti",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "overnightManaged": false
+      }
+    ],
+    "alta-via-dolomiti-4": [
+      {
+        "name": "Rifugio Auronzo",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-4-delle-dolomiti",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "matchedPlaceSlug": "osm-w-186519265"
+      },
+      {
+        "name": "Rifugio Galassi",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-4-delle-dolomiti",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "matchedPlaceSlug": "osm-w-383877720"
+      }
+    ],
+    "alta-via-dolomiti-5": [
+      {
+        "name": "Rifugio Zsigmondy-Comici",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-5-delle-dolomiti",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "matchedPlaceSlug": "osm-w-196574882"
+      },
+      {
+        "name": "Rifugio Carducci",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-5-delle-dolomiti",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "matchedPlaceSlug": "osm-w-196574944"
+      },
+      {
+        "name": "Rifugio Ciareido",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-5-delle-dolomiti",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      }
+    ],
+    "alta-via-dolomiti-6": [
+      {
+        "name": "Rifugio Padova",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-6-delle-dolomiti",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "matchedPlaceSlug": "osm-w-201452709"
+      },
+      {
+        "name": "Bivacco Greselin",
+        "kind": "bivacco",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-6-delle-dolomiti",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "overnightManaged": false
+      }
+    ],
+    "alta-via-dolomiti-7": [
+      {
+        "name": "Rifugio Dolomieu al Dolada",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-7-delle-dolomiti",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      }
+    ],
+    "alta-via-dolomiti-8": [
+      {
+        "name": "Rifugio Bassano",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-8-degli-eroi",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      }
+    ],
+    "alta-via-dolomiti-9": [
+      {
+        "name": "Rifugio Sassopiatto",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-9-delle-dolomiti",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      },
+      {
+        "name": "Rifugio Pralongia",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-9-delle-dolomiti",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      },
+      {
+        "name": "Rifugio Son Forca",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-9-delle-dolomiti",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "matchedPlaceSlug": "osm-w-200795503"
+      },
+      {
+        "name": "Rifugio Col de Varda",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-9-delle-dolomiti",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "matchedPlaceSlug": "osm-w-200785546"
+      },
+      {
+        "name": "Rifugio Auronzo",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-9-delle-dolomiti",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "matchedPlaceSlug": "osm-w-186519265"
+      }
+    ],
+    "alta-via-dolomiti-bellunesi": [
+      {
+        "name": "Rifugio Boz",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.visitdolomitibellunesi.com/it/pois/alta-via-dolomiti-bellunesi",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      },
+      {
+        "name": "Rifugio Bianchet",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.visitdolomitibellunesi.com/it/pois/alta-via-dolomiti-bellunesi",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      },
+      {
+        "name": "Rifugio Pian de Fontana",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.visitdolomitibellunesi.com/it/pois/alta-via-dolomiti-bellunesi",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      },
+      {
+        "name": "Bivacco del Màrmol",
+        "kind": "bivacco",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.visitdolomitibellunesi.com/it/pois/alta-via-dolomiti-bellunesi",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "overnightManaged": false
+      },
+      {
+        "name": "Bivacco Sperti",
+        "kind": "bivacco",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.visitdolomitibellunesi.com/it/pois/alta-via-dolomiti-bellunesi",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "overnightManaged": false
+      }
+    ],
+    "alta-via-dei-pastori": [
+      {
+        "name": "Rifugio Sasso Bianco",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-dei-pastori",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek",
+        "matchedPlaceSlug": "osm-w-200220255"
+      }
+    ],
+    "sentiero-frassati-trentino": [
+      {
+        "name": "Rifugio San Pietro",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.sat.tn.it/sentiero-frassati/",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
+      }
+    ],
+    "tour-du-mont-blanc": [
+      {
+        "name": "Rifugio Giorgio Bertone",
+        "kind": "rifugio",
+        "role": "source_named_accommodation",
+        "sourceUrl": "https://www.montourdumontblanc.com/it/refuges/rifugio-g-bertone",
+        "sourceRelation": "explicitly_named_in_stage_or_official_trek"
       }
     ]
   }
