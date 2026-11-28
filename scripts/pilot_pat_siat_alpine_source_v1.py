@@ -10,7 +10,7 @@ join SAT records, build OSM network topology, certify safety or route access.
 from __future__ import annotations
 
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from hashlib import sha256
 from io import BytesIO
@@ -94,13 +94,44 @@ def inspect_archive(original, *, sample_rows=MAX_ROW_SAMPLES):
     tables=[]
     for member in dbfs:
         data=z.read(member)
-        tables.append(dbf_preview(data, member.filename, sample_rows))
+        table=dbf_preview(data, member.filename, sample_rows)
+        table["fullSourceTemporalProfile"]=full_source_temporal_profile(data,table)
+        tables.append(table)
+    shp=[entry for entry in members if entry.filename.lower().endswith(".shp") and not entry.is_dir()]
+    prj=[entry for entry in members if entry.filename.lower().endswith(".prj") and not entry.is_dir()]
+    if len(shp)!=1 or len(prj)!=1:
+        raise ValueError("Original PAT Shapefile and CRS descriptor required")
+    header=z.read(shp[0])[:100]
+    if not (len(header)==100 and struct.unpack_from(">I",header,0)[0]==9994 and
+            struct.unpack_from("<I",header,28)[0]==1000 and
+            struct.unpack_from("<I",header,32)[0]==3):
+        raise ValueError("Unexpected PAT polyline SHP header")
+    projection=z.read(prj[0]).decode("ascii","replace")
+    if not ("ETRS89 / UTM zone 32N" in projection and
+            'PARAMETER["central_meridian",9]' in projection):
+        raise ValueError("PAT source CRS differs from documented ETRS89 UTM32")
+    descriptors=[entry for entry in members if entry.filename.lower().endswith(".html") and not entry.is_dir()]
+    descriptor_flags={}
+    if descriptors:
+        desc=z.read(descriptors[0]).decode("utf-8","replace")
+        descriptor_flags={
+            "originalDatabaseDescriptorPresent":True,
+            "objectIdPrimaryKeyDocumented":bool(re.search(r"objectid\s+PRIMARY\s+KEY",desc,re.I)),
+            "shapeMultiLineEpsg25832Documented":bool(
+                re.search(r"geometry\s*\(\s*MultiLineString\s*,\s*25832\s*\)",desc,re.I)),
+            "dataAggTimestampDocumented":bool(re.search(r"dataagg\s+timestamp",desc,re.I)),
+            "dataFineTimestampDocumented":bool(re.search(r"datafine\s+timestamp",desc,re.I)),
+        }
     return {
         "sourceArchiveSha256":sha256(original).hexdigest(),
         "sourceArchiveBytes":len(original),
         "sourceEntryCount":len(members),
         "sourceEntries":entries,
         "sourceDbfTables":tables,
+        "sourceGeometryNativeCrs":"EPSG:25832",
+        "sourceOriginalShapefileType":"PolyLine (SHP type 3)",
+        "sourceGeometryCrsOriginalPrj":projection,
+        "originalDatabaseDescriptor":descriptor_flags,
         "sourceTableFieldsVerified":True,
         "sourceOriginalRecordTypeCategorized":False,
         "sourceCurrentSA_SAA_VFSubtypeVerified":False,
@@ -171,6 +202,96 @@ def dbf_preview(data, name, n):
             if len(v)<=20},
         "categorySA_SAA_VFVerified":False,
         "officialPerCodeCrosswalkVerified":False,
+    }
+
+
+
+def full_source_temporal_profile(data, table):
+    """Profile ORIGINAL source DBF rows; no version winner or category inference.
+
+    PAT's DBF has an OBJECTID primary key and temporal DATAAGG/DATAFINE
+    fields. Distinct OBJECTID records may share NUMERO/CLASSID/geometry;
+    no one-to-one mapping is assumed.
+    """
+    fields=table["originalFields"]
+    names=[f["originalName"] for f in fields]
+    required={"objectid","classid","numero","competenza","difficolta","dataagg","datafine"}
+    if not required.issubset(names):
+        return {"profilingAvailable":False,"missingOriginalFields":sorted(required-set(names))}
+    hdr=table["originalHeaderLengthBytes"]
+    width=table["originalRecordLengthBytes"]
+    count=table["recordCountReportedByOriginalHeader"]
+    if count>50000:
+        raise ValueError("Full original source profile exceeds bounded 50k rows")
+    offsets={}
+    offset=1
+    for field in fields:
+        offsets[field["originalName"]]=(offset,field["widthBytes"])
+        offset+=field["widthBytes"]
+    tally=Counter()
+    numbers_no_fine=Counter()
+    object_ids=set()
+    number_versions=defaultdict(set)
+    dataagg_values=Counter()
+    datafine_values=Counter()
+    responsible_no_fine=Counter()
+    for i in range(count):
+        row=data[hdr+i*width:hdr+(i+1)*width]
+        if len(row)!=width:
+            raise ValueError("Truncated source profile record")
+        if row[:1] == b"*":
+            tally["deletedDbfRow"]+=1
+            continue
+        if row[:1]!=b" ":
+            raise ValueError("Unknown original DBF row marker")
+        def get(name):
+            start, length=offsets[name]
+            return row[start:start+length].strip(b" \x00").decode("utf-8","replace")
+        objectid=get("objectid")
+        numero=get("numero")
+        classid=get("classid")
+        dataagg=get("dataagg")
+        datafine=get("datafine")
+        if not objectid or not objectid.isdecimal() or objectid in object_ids:
+            raise ValueError("PAT original OBJECTID is missing or duplicated")
+        object_ids.add(objectid)
+        tally["originalSourceRows"]+=1
+        tally["sourceRowsWithDataFine"]+=bool(datafine)
+        tally["sourceRowsWithoutDataFine"]+=not bool(datafine)
+        tally["sourceRowsWithNumero"]+=bool(numero)
+        tally["sourceRowsWithoutNumero"]+=not bool(numero)
+        if datafine:
+            tally["rowsWithNumberAndDataFine"]+=bool(numero)
+        else:
+            numbers_no_fine.update([numero] if numero else [])
+            responsible_no_fine[get("competenza")]+=1
+            tally["rowsWithNumberAndNoDataFine"]+=bool(numero)
+            tally["rowsWithoutNumberAndNoDataFine"]+=not bool(numero)
+        if numero:
+            number_versions[numero].add((dataagg,datafine))
+        dataagg_values[dataagg]+=1
+        datafine_values[datafine]+=1
+        # The classid value is source-specific, not a route classification:
+        # the identifier often embeds the numero, but not an SA/SAA/VF label.
+        tally["classidNonEmpty"]+=bool(classid)
+    return {
+        "profilingAvailable":True,
+        "originalDbfObjectIdUnique":len(object_ids)==tally["originalSourceRows"],
+        "sourceCounts":dict(sorted(tally.items())),
+        "originalDataAggDistribution":dict(sorted(dataagg_values.items())),
+        "originalDataFineDistribution":dict(sorted(datafine_values.items())),
+        "sourceUniqueNumbersWithNoDataFine":len(numbers_no_fine),
+        "sourceRepeatedNumbersWithNoDataFine":sum(x>1 for x in numbers_no_fine.values()),
+        "sourceRepeatedNumberExcessWithNoDataFine":sum(x-1 for x in numbers_no_fine.values() if x>1),
+        "sourceExamplesOfRepeatedNumbersWithNoDataFine":dict(sorted(
+            ((k,v) for k,v in numbers_no_fine.items() if v>1),
+            key=lambda x:(-x[1],x[0]))[:15]),
+        "sourceResponsibleWithoutDataFineTop":dict(
+            responsible_no_fine.most_common(12)),
+        "originalNumeroIsPrimaryKey":False,
+        "sourceVersionsResolved":False,
+        "dataFineInterpretedAsCurrentSafety":False,
+        "sourceTypeSA_SAA_VFFieldVerified":False,
     }
 
 
