@@ -126,6 +126,35 @@ class TrekSourcesTests(unittest.TestCase):
                              if r["name"]=="Bivacco Aldo Moro")["notPlannedOvernight"])
         self.assertEqual(by["via-alpina"]["accommodations"],[])
 
+    def test_additional_official_trekking_lodging_coverage(self):
+        """Do not silently lose independently sourced accommodation references."""
+        projects=at.build([],self.registry,self.stages)
+        by={p["slug"]:p for p in projects}
+        expected={
+            "alta-via-dolomiti-3":5,
+            "itinerario-marchetti":5,
+            "sentiero-della-pace-trentino":6,
+            "perimetro-del-trentino":3,
+            "gta-grande-traversata-alpi":1,
+            "via-vigilius":1,
+        }
+        for slug,n in expected.items():
+            rows=by[slug]["accommodations"]
+            self.assertEqual(len(rows),n,slug)
+            self.assertTrue(all(row["sourceUrl"].startswith("https://")
+                                and row["sourceRelation"]=="explicitly_named_in_stage_or_official_trek"
+                                and not row["isLiveAvailabilityConfirmed"]
+                                and not row["overnightSuitabilityVerified"]
+                                for row in rows),slug)
+        av3=by["alta-via-dolomiti-3"]
+        self.assertEqual(av3["metrics"]["publishedDistanceKmApprox"],120)
+        self.assertEqual(sum(bool(x["verifiedAtlasPlaceLink"])
+                             for x in av3["accommodations"]),5)
+        self.assertEqual(next(row for row in by["perimetro-del-trentino"]["accommodations"]
+                              if "Busa delle Dodese" in row["name"])["kind"],"bivacco")
+        self.assertFalse(by["gta-grande-traversata-alpi"]["accommodations"][0]["overnightManaged"])
+        self.assertEqual(sum(not p["accommodations"] for p in projects),3)
+
     def test_reject_missing_lodging_sources_or_broken_canonical_link(self):
         registry=json.loads(at.ACCOMMODATIONS.read_text(encoding="utf-8"))
         del registry["stages"]["SI C01"]

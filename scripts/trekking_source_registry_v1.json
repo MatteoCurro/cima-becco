@@ -62,16 +62,17 @@
       "title": "Alta Via delle Dolomiti n. 3 — Dei Camosci",
       "region": "Dolomiti",
       "source": {
-        "url": "https://www.dolomitibelluno.it/it/cose-da-fare/alte-vie/",
+        "url": "https://www.dolomitibelluno.it/en/things-to-do/alte-vie/alta-via-n-3/",
         "provider": "Dolomiti Belluno — guida alle 8 Alte Vie",
         "license": "metadata-only",
         "checkedOn": "2026-11-28"
       },
       "metrics": {
         "publishedStages": 8,
-        "publishedDistanceKmApprox": 100,
+        "publishedDistanceKmApprox": 120,
         "publishedStart": "Villabassa",
-        "publishedEnd": "Longarone"
+        "publishedEnd": "Longarone",
+        "publishedGainMApprox": 6000
       },
       "match": {
         "pattern": "\\balta\\s+via\\s+(?:delle\\s+dolomiti\\s*)?(?:n[.º°o]?\\s*)?3\\b",
@@ -606,7 +607,7 @@
       "title": "Via Vigilius / Vigilius Weg",
       "region": "Trentino - Alto Adige",
       "source": {
-        "url": "https://www.sat.tn.it/sentieri/lunga-percorrenza/",
+        "url": "https://www.sat.tn.it/via-vigilius-vigilius-weg/",
         "provider": "SAT",
         "license": "metadata-only",
         "checkedOn": "2026-11-28"
@@ -621,7 +622,7 @@
       "title": "Itinerario Marchetti",
       "region": "Trentino",
       "source": {
-        "url": "https://www.sat.tn.it/sentieri/lunga-percorrenza/",
+        "url": "https://www.sat.tn.it/itinerario-marchetti/",
         "provider": "SAT",
         "license": "metadata-only",
         "checkedOn": "2026-11-28"
