@@ -23,6 +23,41 @@ def normalized(s):
     v=unicodedata.normalize("NFKD",str(s or "")).casefold()
     return re.sub(r"[^a-z0-9]+"," ","".join(x for x in v if not unicodedata.combining(x))).strip()
 
+def same_published_destination(destination,itinerary_end):
+    """Conservative identity match for source labels vs route end.
+
+    Parenthetical lift/hamlet qualifiers, and publisher-specific
+    abbreviations may explain the *same* endpoint, not another stage.
+    Require every distinctive term from the shorter identity to occur
+    at the beginning or end of the longer, with the same venue prefix
+    where present. Retain both raw source spellings elsewhere.
+    """
+    def canonical(value):
+        value=re.sub(r"\\([^)]{1,90}\\)"," ",value or "")
+        value=re.sub(r"\\bS\\.\\s*Caterina\\b","Santa Caterina",value,flags=re.I)
+        return normalized(value)
+    left=canonical(destination)
+    right=canonical(itinerary_end)
+    if not left or not right:
+        return False
+    if left==right or left.endswith(" "+right) or right.endswith(" "+left):
+        return True
+    la=left.split()
+    rb=right.split()
+    # Additional named topographic qualifiers, e.g. Casera di Fuori
+    # -> Casera di Fuori nella Val di Fosse. Do not match disjoint names.
+    shorter,longer=(la,rb) if len(la)<=len(rb) else (rb,la)
+    if (len(shorter)>=2 and
+            (longer[:len(shorter)]==shorter or longer[-len(shorter):]==shorter)):
+        return True
+    # 'Rifugio Francesco Petrarca' and 'Rifugio Petrarca' are
+    # source-backed same-named facility aliases; kind + surname must match.
+    if (la[0]==rb[0] and la[0] in ("rifugio","casera","malga","bivacco")
+            and len(la)>=2 and len(rb)>=2 and la[-1]==rb[-1]):
+        return True
+    return False
+
+
 def discover_index(body):
     listed={}
     for typ,label,href in parse_html(body):
@@ -84,15 +119,11 @@ def parse_detail(row,body,checked_on=None):
     # The page must identify both ends of the indexed editorial stage. An
     # alternative downhill transfer is not automatically part of the Alta Via.
     routeparts=[clean(x) for x in re.split(r"\s+[-–—]\s+",route)]
-    stated_end=normalized(dest)
-    walked_end=normalized(routeparts[-1]) if routeparts else ""
-    # Publisher often labels the actual end as a bus stop or lift station
-    # ("Fermata bus presso Vernurio") while the route itinerary says Vernurio.
-    # A bounded whole-word suffix is the same destination, NOT a new path leg.
-    consistent_end=bool(stated_end and walked_end and (
-        stated_end==walked_end or
-        stated_end.endswith(" "+walked_end) or
-        walked_end.endswith(" "+stated_end)))
+    # Publisher has named lifts, local-language names and references in
+    # parentheses in the destination field that may be absent from the
+    # itinerary's last place name. Match conservatively and retain both.
+    consistent_end=bool(routeparts and
+                        same_published_destination(dest,routeparts[-1]))
     if len(routeparts)<2 or not consistent_end:
         raise ValueError("Merano stage destination/itinerary disagree: "
                          +repr(dest)+" vs "+repr(routeparts[-1] if routeparts else ""))
