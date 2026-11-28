@@ -66,15 +66,20 @@ jobs:
           key="$VITE_SUPABASE_KEY"
           # No account creation and no writes: this tests the live Data API
           # from the same GitHub environment that will build Pages.
-          health="$(curl -sS --max-time 20 -o /tmp/cb_auth_health -w '%{http_code}' "$base/auth/v1/health")"
+          health="$(curl -sS --max-time 20 -o /tmp/cb_auth_health -w '%{http_code}' -H "apikey: $key" "$base/auth/v1/health")"
+          echo "Auth health HTTP $health"
           test "$health" = "200"
           public="$(curl -sS --max-time 20 -o /tmp/cb_public_projection -w '%{http_code}' -H "apikey: $key" "$base/rest/v1/cima_public_profiles?select=user_id&limit=1")"
+          echo "Public projection HTTP $public"
           test "$public" = "200"
           profile="$(curl -sS --max-time 20 -o /tmp/cb_private_profile -w '%{http_code}' -H "apikey: $key" "$base/rest/v1/profiles?select=id&limit=1")"
+          echo "Private account table HTTP $profile"
           test "$profile" = "401" -o "$profile" = "403"
           saved="$(curl -sS --max-time 20 -o /tmp/cb_saved -w '%{http_code}' -H "apikey: $key" "$base/rest/v1/saved_items?select=slug&limit=1")"
+          echo "Private saved items HTTP $saved"
           test "$saved" = "401" -o "$saved" = "403"
           delete="$(curl -sS --max-time 20 -o /tmp/cb_delete -w '%{http_code}' -X POST -H "apikey: $key" -H 'Content-Type: application/json' -d '{"confirmation":"ELIMINA IL MIO ACCOUNT"}' "$base/functions/v1/delete-account")"
+          echo "Unauthenticated deletion HTTP $delete"
           test "$delete" = "401" -o "$delete" = "403"
           echo 'Auth reachable; public opt-in projection readable; private tables and delete-account protected.'
       - name: Production build (no deploy, no importers)
