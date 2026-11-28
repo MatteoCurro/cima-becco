@@ -70,8 +70,21 @@ jobs:
           assert d["quality"]["SA_SAA_VFCurrentClassificationVerified"] is False
           assert a["sourceCurrentSA_SAA_VFSubtypeVerified"] is False
           assert a["sourceTableFieldsVerified"] is True
+          assert a["sourceGeometryNativeCrs"] == "EPSG:25832"
+          assert a["sourceOriginalShapefileType"] == "PolyLine (SHP type 3)"
           assert len(a["sourceDbfTables"])>=1
           assert any(len(x["originalFields"])>=1 for x in a["sourceDbfTables"])
+          table=a["sourceDbfTables"][0]
+          profile=table["fullSourceTemporalProfile"]
+          assert profile["profilingAvailable"] is True
+          assert profile["originalDbfObjectIdUnique"] is True
+          assert profile["sourceCounts"]["originalSourceRows"]>2000
+          assert profile["sourceCounts"]["sourceRowsWithoutDataFine"]>0
+          assert profile["sourceCounts"]["sourceRowsWithDataFine"]>0
+          assert profile["sourceCounts"]["sourceRowsWithoutNumero"]>0
+          assert profile["sourceTypeSA_SAA_VFFieldVerified"] is False
+          assert profile["sourceVersionsResolved"] is False
+          print("PAT temporal G0 original rows:",profile)
           print("PAT official SIAT G0 original source schema:", [
               {"dbf":x["originalDbfFilename"],
                "recordCount":x["recordCountReportedByOriginalHeader"],
