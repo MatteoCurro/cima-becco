@@ -62,10 +62,25 @@ jobs:
           gh run download 46154342017 --repo ${{ github.repository }} \
             -n sat-trails-source-schema-g0 -D build/sat-2026-snapshot
           test -s build/sat-2026-snapshot/sat-trails-normalized-g0.json
-      - name: Download as-of 30 Nov 2025 SAT nominal PDF; audit alongside KML 2026
+          # The SAT PDF server intermittently returns HTTP 415. Reuse the
+          # ORIGINAL source PDF from our successful, SHA-audited run, not a
+          # similar document or scraped source with unknown provenance.
+          mkdir -p build/sat-historical-snapshot
+          gh run download 46164948567 --repo ${{ github.repository }} \
+            -n sat-nominal-catalogue-historical-g0 -D build/sat-historical-snapshot
+          python - <<'PY'
+          from hashlib import sha256
+          from pathlib import Path
+          p=Path('build/sat-historical-snapshot/source-sat-nominal-catasto-2025.pdf')
+          assert p.is_file()
+          assert sha256(p.read_bytes()).hexdigest()=='83f5cf599ef72816958c7cc3e388663b81dc0a03748347f26c4097fecaada902'
+          print('Original SAT PDF source SHA-256 verified')
+          PY
+      - name: Audit source-verified 30 Nov 2025 PDF, compare with original KML 2026
         run: |
           set -euo pipefail
           python scripts/audit_sat_nominal_categories_v1.py \
+            --pdf build/sat-historical-snapshot/source-sat-nominal-catasto-2025.pdf \
             --current-kml build/sat-2026-snapshot/sat-trails-normalized-g0.json \
             --out build/sat-nominal-catalogue-g0
       - name: Gate on historical provenance; never promote to current ferrata categories
