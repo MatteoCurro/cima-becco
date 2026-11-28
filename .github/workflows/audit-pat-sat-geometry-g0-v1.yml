@@ -1,0 +1,114 @@
+name: PAT ↔ SAT official source geometry crosswalk G0
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - scripts/audit_pat_sat_geometry_candidates_g0_v1.py
+      - tests/test_audit_pat_sat_geometry_candidates_g0_v1.py
+      - .github/workflows/audit-pat-sat-geometry-g0-v1.yml
+      - docs/MODELLO_METADATI_E_LAYOUT.md
+      - docs/PIANO_IMPORTATORI.md
+  push:
+    branches: [main]
+    paths:
+      - scripts/audit_pat_sat_geometry_candidates_g0_v1.py
+      - tests/test_audit_pat_sat_geometry_candidates_g0_v1.py
+      - .github/workflows/audit-pat-sat-geometry-g0-v1.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: cima-pat-sat-crosswalk-g0-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reuse PROJ via pyproj for official coordinate conversion
+        run: python -m pip install 'pyproj==3.7.2'
+      - name: Strict offline source/version/geometry tests
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_audit_pat_sat_geometry_candidates_g0_v1.py' -v
+          python -m unittest discover -s tests -p 'test_normalize_pat_siat_physical_geometry_g0_v1.py' -v
+          python -m unittest discover -s tests -p 'test_normalize_sat_trails_v1.py' -v
+          python -m compileall -q scripts/audit_pat_sat_geometry_candidates_g0_v1.py
+          test -z "$(git status --porcelain -- public/ src/)"
+
+  real-official-sources:
+    needs: contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reuse PROJ via pyproj for official coordinate conversion
+        run: python -m pip install 'pyproj==3.7.2'
+      - name: Acquire official source originals once and verify independently
+        run: |
+          set -euo pipefail
+          python scripts/pilot_pat_siat_alpine_source_v1.py \
+            --out build/trail-pat-siat-g0-source-audit
+          python scripts/normalize_pat_siat_physical_geometry_g0_v1.py \
+            --zip build/trail-pat-siat-g0-source-audit/source-pat-tracciati-alpini.zip \
+            --out build/trail-pat-siat-g0-geometry
+          python scripts/pilot_sat_trail_source_v1.py \
+            --out build/sat-trails-g0-source-audit
+          python scripts/normalize_sat_trails_v1.py \
+            --source-zip build/sat-trails-g0-source-audit/source-sat-official.kml.zip \
+            --out build/sat-trails-g0-source-audit
+      - name: Crosscheck original PAT/SAT code and geometry, preserve history
+        run: |
+          python scripts/audit_pat_sat_geometry_candidates_g0_v1.py \
+            --pat build/trail-pat-siat-g0-geometry/pat-source-geometries-g0.json.gz \
+            --pat-audit build/trail-pat-siat-g0-geometry/pat-physical-geometry-audit-g0.json \
+            --pat-zip build/trail-pat-siat-g0-source-audit/source-pat-tracciati-alpini.zip \
+            --sat build/sat-trails-g0-source-audit/sat-trails-normalized-g0.json \
+            --sat-zip build/sat-trails-g0-source-audit/source-sat-official.kml.zip \
+            --out build/pat-sat-geometry-crosswalk-g0
+      - name: Reject false release or false CAT/connection claims
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          a=json.loads(Path("build/pat-sat-geometry-crosswalk-g0/pat-sat-geometry-candidates-g0.json").read_text())
+          assert a["releaseChannel"]=="PAT_SAT_GEOMETRY_SOURCE_CANDIDATES_G0_V1"
+          assert a["counts"]["patSourceRecords"]==3879
+          assert a["counts"]["satSourceRecords"]>1000
+          assert a["counts"]["patUniqueValidCodeGroups"]>100
+          assert a["counts"]["verifiedCanonicalCrosswalks"]==0
+          assert a["quality"]["publicationAllowed"] is False
+          assert a["quality"]["routingAllowed"] is False
+          assert a["quality"]["currentSA_SAA_VFVerified"] is False
+          assert a["quality"]["PATOSMNodeIdentityVerified"] is False
+          assert a["isPublished"] is False and a["seoIndexable"] is False
+          assert a["routeCatalogueModified"] is False
+          assert all(g["quality"]["crosswalkVerified"] is False
+                     for g in a["candidateGroups"])
+          assert all(g["quality"].get("physicalConnectivityVerified",False) is False
+                     for g in a["candidateGroups"])
+          print("PAT-SAT real-source G0 audit:", a["counts"])
+          PY
+          test -z "$(git status --porcelain -- public/ src/)"
+      - name: Retain official snapshots + G0 comparison for 14 days
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pat-sat-geometry-correspondence-g0
+          path: |
+            build/trail-pat-siat-g0-source-audit/
+            build/trail-pat-siat-g0-geometry/
+            build/sat-trails-g0-source-audit/
+            build/pat-sat-geometry-crosswalk-g0/
+          retention-days: 14
+          if-no-files-found: warn
