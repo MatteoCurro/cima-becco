@@ -67,6 +67,7 @@ ALLOWED_HOSTS = {"www.regione.vda.it", "regione.vda.it",
                  "www.visittrentino.info", "visittrentino.info",
                  "www.piemonteoutdoor.it", "piemonteoutdoor.it",
                  "sentieri.sat.tn.it",
+                 "www.sat.tn.it","sat.tn.it",
                  "sentieroitalia.cai.it",
                  "r3-it.storage.cloud.it"}
 # The regional site has one actual GPX for each of these published stages.
