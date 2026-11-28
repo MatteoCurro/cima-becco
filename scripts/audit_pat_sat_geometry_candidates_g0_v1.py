@@ -169,6 +169,8 @@ def build_candidates(pat, pat_audit, sat, *,
             continue
         sat_by_code[code].append(record)
     pat_by_code = defaultdict(list)
+    held_source_codes = Counter()
+    held_responsible = Counter()
     ids = set()
     for row in pat_rows:
         sid = row.get("sourceRecordId")
@@ -187,6 +189,8 @@ def build_candidates(pat, pat_audit, sat, *,
             continue
         if not CODE.fullmatch(code):
             issues["patUnrecognizedFullCodeHeld"] += 1
+            held_source_codes[code] += 1
+            held_responsible[original.get("competenza") or "not_reported"] += 1
             continue
         pat_by_code[code].append(row)
     groups = []
@@ -319,6 +323,13 @@ def build_candidates(pat, pat_audit, sat, *,
                     "SATCrosswalkVerified": False,
                     "currentSA_SAA_VFVerified": False,
                     "dataFineInterpretedAsClosure": False},
+        "heldPATNumberingSystems": {
+            "meaning": "source values outside the SAT E/O number pattern; not invalid PAT rows",
+            "distinctOriginalNumbers": len(held_source_codes),
+            "originalNumberExamples": sorted(held_source_codes)[:24],
+            "competentEntityOriginalDistribution": dict(sorted(held_responsible.items())),
+            "mustNotInferSATIdentity": True,
+        },
         "candidateGroups": groups,
     }
 
