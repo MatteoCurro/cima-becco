@@ -398,6 +398,11 @@ def get_sources(sat_file=SAT, fetcher=fetch, only=None, cached_projects=None):
         if brenta:
             stages["dolomiti-brenta-trek"]=brenta
         errors.extend("Dolomiti Brenta Trek: "+x for x in issues)
+    if only in (None, "sat-treks"):
+        from import_sat_multi_treks_v1 import run as discover_sat_treks
+        sat_treks, issues = discover_sat_treks(fetcher,cached_projects)
+        stages.update(sat_treks)
+        errors.extend(issues)
     if only in (None, "cammino"):
         try:
             stages["cammino-balteo"] = discover_cammino(fetcher(CAMMINO_URL))
@@ -467,7 +472,9 @@ def run(write=False, only=None, output=OUTPUT, tracks_dir=TRACKS, sat_file=SAT, 
     for project, rows in observed.items():
         if project not in ("cammino-balteo", "gta-grande-traversata-alpi",
                             "alta-via-valle-aosta-1", "alta-via-valle-aosta-2",
-                            "dolomiti-brenta-trek"):
+                            "dolomiti-brenta-trek",
+                            "alta-via-del-porfido", "sentiero-san-vili",
+                            "itinerario-marchetti"):
             continue
         existing = {r["sourceStageId"]: r for r in projects.get(project, [])}
         for row in rows:
@@ -479,10 +486,28 @@ def run(write=False, only=None, output=OUTPUT, tracks_dir=TRACKS, sat_file=SAT, 
             existing.values(), key=lambda s: (s["number"], s["sourceStageId"]))
     tracks = dict(prior.get("tracks", {}))
     requests = [(project, s) for project, stages in observed.items() for s in stages
-                if s.get("gpxUrl")]
+                if s.get("gpxUrl") and s.get("detailVerified") is not False]
+    # The SAT GPX server enforces ~12 seconds between requests. Cap uncached
+    # work per run to avoid starving the CAI/OSM stages and Actions timeout;
+    # verified cached files are already present and require no download.
+    max_sat_uncached = 12
+    used_sat_uncached = 0
+    bounded_requests = []
+    queued_sat = 0
+    for project, stage in requests:
+        key=project+"|"+stage["sourceStageId"]
+        existing=tracks.get(key) or {}
+        path=tracks_dir/project/(slug_for_track(stage)+".json")
+        is_cached=(existing.get("gpxUrl")==stage["gpxUrl"] and path.is_file())
+        if stage["gpxUrl"].startswith("https://sentieri.sat.tn.it/") and not is_cached:
+            if used_sat_uncached >= max_sat_uncached:
+                queued_sat += 1
+                continue
+            used_sat_uncached += 1
+        bounded_requests.append((project,stage))
     with ThreadPoolExecutor(max_workers=5) as pool:
         futures = [pool.submit(download_track, project, stage, tracks, write, tracks_dir)
-                   for project, stage in requests]
+                   for project, stage in bounded_requests]
         for future in as_completed(futures):
             key, meta, error = future.result()
             if meta:
@@ -500,7 +525,8 @@ def run(write=False, only=None, output=OUTPUT, tracks_dir=TRACKS, sat_file=SAT, 
                                      sort_keys=True, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
         "projects": {k: len(v) for k, v in sorted(projects.items())},
-        "geoVerified": len(result["tracks"]), "sourceErrors": len(errors),
+        "geoVerified": len(result["tracks"]), "queuedSatGpxDownloads": queued_sat,
+        "newSatGpxAttempted": used_sat_uncached, "sourceErrors": len(errors),
         "errorExamples": errors[:12], "write": write, "output": str(output),
     }, ensure_ascii=False))
     return result, errors
@@ -508,6 +534,6 @@ def run(write=False, only=None, output=OUTPUT, tracks_dir=TRACKS, sat_file=SAT, 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--write", action="store_true")
-    parser.add_argument("--only", choices=("sat", "cammino", "gta", "vda", "dbt"))
+    parser.add_argument("--only", choices=("sat", "cammino", "gta", "vda", "dbt", "sat-treks"))
     args = parser.parse_args()
     run(write=args.write, only=args.only)
