@@ -18,7 +18,7 @@ import { hasRealElevation, terrainElevations } from '../lib/terrain';
 import { assessRoute } from '../lib/routeQuality';
 import { toGpx } from '../lib/gpx';
 import { findOverlaps, routeActivity, routeFingerprint, type RouteOverlap } from '../lib/routeAnalysis';
-import { errorText, publicUrl, uploadRouteThumb, SUPABASE_CONFIGURED } from '../lib/api';
+import { errorText, publicUrl, uploadRouteThumb, COMMUNITY_ARCHIVE_ENABLED } from '../lib/api';
 import { editMyRoute, useAuthUser } from '../lib/auth';
 import { updateMyRoute, useMyRoutes } from '../lib/myRoutes';
 import { useRouteReviews } from '../lib/useRouteReviews';
@@ -439,7 +439,7 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
   }, [expanded]);
   // Only approved routes take reviews: nobody else can see a held, rejected or on-device one.
   const reviewable = route.source !== 'local' && !route.held && !route.rejected;
-  const reviewsState = useRouteReviews(route.slug, reviewable, user?.id ?? null);
+  const reviewsState = useRouteReviews(route.slug, reviewable && COMMUNITY_ARCHIVE_ENABLED, user?.id ?? null);
   const units = useUnits();
   // Only a route anyone can open has a link worth sharing: not one held, rejected or kept on this device.
   const shareable = reviewable;
@@ -740,13 +740,13 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
                 {photo.kind === 'hazard' && <span aria-label="Hazard">!</span>}
               </button>
             ))}
-            {SUPABASE_CONFIGURED && <button type="button" className="route-photo-add" onClick={() => setAdding(true)}>
+            {COMMUNITY_ARCHIVE_ENABLED && <button type="button" className="route-photo-add" onClick={() => setAdding(true)}>
               <FaIcon name="camera" size={14}/>
               Aggiungi foto o segnalazione
             </button>}
           </div>
 
-          {reviewable && <RouteReviews key={route.slug} routeSlug={route.slug} state={reviewsState} />}
+          {reviewable && COMMUNITY_ARCHIVE_ENABLED && <RouteReviews key={route.slug} routeSlug={route.slug} state={reviewsState} />}
         </div>
       </div>
 
