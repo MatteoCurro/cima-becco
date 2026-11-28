@@ -74,8 +74,12 @@ jobs:
           # tabelle della vecchia community HillGPX.
           VITE_SUPABASE_URL: ${{ vars.CIMABECCO_SUPABASE_URL || 'https://xdzqxliaodmpwnbyjntd.supabase.co' }}
           VITE_SUPABASE_KEY: ${{ vars.CIMABECCO_SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_I-R_2Mgj_06SRNBKbTDrgg_nkP8HQfz' }}
-          # Resta false finché test autentici di email, login e deletion non passano.
-          VITE_COMMUNITY_ACCOUNTS_ENABLED: ${{ vars.CIMABECCO_ACCOUNTS_ENABLED == 'true' && 'true' || 'false' }}
+          # Beta login per account invitati: default ON, reversibile dal repository
+          # impostando CIMABECCO_ACCOUNTS_ENABLED=false e ridistribuendo.
+          VITE_COMMUNITY_ACCOUNTS_ENABLED: ${{ vars.CIMABECCO_ACCOUNTS_ENABLED == 'false' && 'false' || 'true' }}
+          # Iscrizioni ancora non pubbliche: QA signup/reset/delete e antispam da finire.
+          # Solo UI: Supabase Auth API va gestita separatamente con policy server.
+          VITE_COMMUNITY_PUBLIC_SIGNUP_ENABLED: 'false'
           # Hard off: routes/reviews/photos/report legacy NON hanno schema né QA.
           VITE_COMMUNITY_ARCHIVE_ENABLED: 'false'
           # Il client Google OAuth dell'account richiede configurazione separata.
