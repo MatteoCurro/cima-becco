@@ -65,10 +65,25 @@ const listeners = new Set<() => void>();
 let started = false;
 // Latest auth.users id being resolved; stale profile fetches drop out.
 let resolving = 0;
-// True while a password-recovery session is active. Read from the URL hash
-// before supabase-js consumes it; the auth event in start() catches any
-// session established after this module loaded.
-let recovering = typeof window !== 'undefined' && /type=recovery/.test(window.location.hash);
+// True after a recovery link or an invitation that still needs a password.
+// Read the hash before supabase-js consumes it. An invited account without a
+// completed setup marker also opens the dialog on a later visit.
+let recovering =
+  typeof window !== 'undefined' &&
+  /(?:^|[&#])type=(?:recovery|invite)(?:&|$)/.test(window.location.hash);
+const promptedInviteUsers = new Set<string>();
+
+function offerPasswordSetup(account: User): void {
+  const meta = account.user_metadata as { profile_setup_completed?: boolean } | undefined;
+  if (!account.invited_at || meta?.profile_setup_completed || promptedInviteUsers.has(account.id)) return;
+  // Only one prompt per page load; dismissing it shouldn't reopen it on every
+  // session refresh. The next visit reminds the invited user until completed.
+  promptedInviteUsers.add(account.id);
+  if (!recovering) {
+    recovering = true;
+    listeners.forEach((listener) => listener());
+  }
+}
 
 function apply(next: AuthUser | null): void {
   const changed = (user?.id ?? null) !== (next?.id ?? null);
@@ -101,7 +116,7 @@ export function useAuthUser(): AuthUser | null {
   return useSyncExternalStore(subscribe, () => user);
 }
 
-/** True while a reset-password session is live — the site shows the new-password dialog. */
+/** True when a recovery or invitation session should show the password setup dialog. */
 export function usePasswordRecovery(): boolean {
   return useSyncExternalStore(subscribe, () => recovering);
 }
@@ -139,6 +154,7 @@ async function syncUser(account: User | null): Promise<void> {
     apply(null);
     return;
   }
+  offerPasswordSetup(account);
   try {
     const next = await toAuthUser(account);
     if (ticket === resolving) apply(next);
@@ -246,9 +262,12 @@ export async function resetPasswordForEmail(email: string): Promise<void> {
   if (error) throw authError(error);
 }
 
-/** Set the new password inside the recovery session the reset link opened. */
+/** Set a new password in the authenticated invite or password-recovery session. */
 export async function finishPasswordReset(newPassword: string): Promise<void> {
-  const { error } = await supabase.auth.updateUser({ password: newPassword });
+  const { error } = await supabase.auth.updateUser({
+    password: newPassword,
+    data: { profile_setup_completed: true },
+  });
   if (error) throw authError(error);
   recovering = false;
   listeners.forEach((listener) => listener());
