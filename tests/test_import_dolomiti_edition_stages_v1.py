@@ -73,6 +73,37 @@ class DolomitiStageEditionTests(unittest.TestCase):
         self.assertIsNone(stages[5]["reportedDurationMinutes"])
         self.assertEqual(stages[5]["reportedDurationRaw"],"2 + 5 ore")
 
+    def test_exact_audited_alta_via7_stage_endpoints(self):
+        entry=DOC["projects"][6]
+        modified=fixture(entry).replace(
+            b"I tappa: Rifugio Dolada al Passo di Valbona",
+            b"I tappa: Rifugio Dolomieu al Dolada al Passo di Valbona")
+        rows=imp.parse_publisher_page(modified,entry)
+        self.assertEqual(rows[0]["from"],"Rifugio Dolomieu al Dolada")
+        self.assertEqual(rows[0]["to"],"Passo di Valbona")
+        self.assertTrue(rows[0]["detailVerified"])
+        self.assertEqual(rows[0]["sourceEndpointResolution"],
+                         "exact_publisher_title_audited_endpoints")
+        self.assertFalse(rows[1]["detailVerified"])
+        self.assertTrue(rows[1]["reviewRequired"])
+
+    def test_explicit_final_refuge_and_route_note_qualifiers(self):
+        self.assertEqual(imp.endpoint_title(
+            "Sesto - Rifugio Emilio-Comici - Rifugio Carducci")[:3],
+            ("Sesto","Rifugio Carducci",["Rifugio Emilio-Comici"]))
+        self.assertEqual(imp.endpoint_title(
+            "Feltre - Malga Pàoda attraverso il Monte Tomatico")[:2],
+            ("Feltre","Malga Pàoda"))
+        self.assertEqual(imp.endpoint_title(
+            "Rifugio Bassano - Bassano del Grappa per la Val dei Lebi")[:2],
+            ("Rifugio Bassano","Bassano del Grappa"))
+        self.assertEqual(imp.endpoint_title(
+            "Lago di Braies - Rifugio Biella - Croda del Becco")[:2],
+            (None,None))
+        self.assertEqual(imp.parse_duration_range(
+            "da 7 ore a 7 ore e 30 minuti a seconda del percorso scelto"),
+            (420,450))
+
     def test_missing_or_duplicate_official_source_rows_fail_closed(self):
         p=DOC["projects"][0]
         good=fixture(p)
