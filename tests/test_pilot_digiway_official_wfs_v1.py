@@ -142,6 +142,24 @@ class DigiwayOfficialSourceTests(unittest.TestCase):
                          {"route_ref":1, "source":1,"technical_grade":1})
         self.assertFalse(result["sourceSample"]["FC2"]["officialSATCodeCrosswalkVerified"])
 
+    def test_real_dataset_sparse_path_codes_are_not_inferred_or_merged(self):
+        payload=collection(("a","b","c"),tags={
+            "PATH_CODE":"E613","TYPE_CODE":"013","TYPE_I":"Percorso escursionistico",
+            "DATA_STATUS":"2026-06-04 00:00:00","TRAILCLOSURE_DESCRIPTION":None,
+        })
+        payload["features"][1]["properties"]["PATH_CODE"]=None
+        raw=json.dumps(payload).encode()
+        audit=audit_layer(payload,raw,"FC2_latest","https://example.invalid",BBOX,"EPSG:4326")
+        self.assertEqual(audit["sourceFeatures"],3)
+        self.assertEqual(audit["attributePresence"]["PATH_CODE"],3)
+        self.assertEqual(audit["nonEmptyAttributeCounts"]["PATH_CODE"],2)
+        self.assertEqual(audit["selectedOriginalValueDistribution"]["PATH_CODE"],{"E613":2})
+        self.assertEqual(audit["nonEmptyAttributeCounts"].get("TRAILCLOSURE_DESCRIPTION",0),0)
+        self.assertEqual(audit["sourceFeaturesWithoutExplicitId"],0)
+        self.assertFalse(audit["sampleAtQueryLimitPotentiallyTruncated"])
+        self.assertFalse(audit["officialFerrataSubtypeVerified"])
+        self.assertFalse(audit["officialSATCodeCrosswalkVerified"])
+
     def test_never_infers_ferrata_from_eea_or_sat_ref(self):
         payload=collection(tags={"technical_grade":"EEA-D","ref":"O305A",
                                  "safety_status":"open"})
