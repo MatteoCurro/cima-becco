@@ -1,15 +1,13 @@
--- Cima Becco — BOZZA ESEGUIBILE per un nuovo progetto Supabase dedicato.
--- NON applicata a un database. NON è una migration già eseguita: prima di
--- attivare Auth, eseguire localmente sul progetto corretto, testare RLS e
--- completare il flusso di eliminazione account/server (vedi guida).
+-- Cima Becco — migration 1: profili account, RLS e avatar (28/11/2026)
+-- APPLICATA al progetto Supabase dedicato `cimabecco`.
+-- Versione migration remota: 20261128191846 (cima_becco_community_identity_v1).
+-- Non replicare sul database già migrato. Per altri ambienti usare una migrazione.
 --
 -- Contratto: docs/COMMUNITY_PROFILI_E_SOCIAL.md
 -- Questo file crea SOLO le strutture identità / profilo, NON il database
 -- dell'Atlante, le tracce utente o i claim delle organizzazioni.
 --
 -- Nuovo progetto: PostgreSQL 15+; non eseguire su Supabase di altri prodotti.
-BEGIN;
-
 CREATE SCHEMA IF NOT EXISTS app_private;
 REVOKE ALL ON SCHEMA app_private FROM PUBLIC, anon, authenticated;
 
@@ -157,4 +155,3 @@ CREATE POLICY cima_avatar_delete_owner ON storage.objects FOR DELETE TO authenti
 -- Nessuna policy avatar UPDATE: i nuovi file sono immutabili, si rimpiazzano
 -- creando un nuovo percorso e cancellando quello vecchio.
 
-COMMIT;
