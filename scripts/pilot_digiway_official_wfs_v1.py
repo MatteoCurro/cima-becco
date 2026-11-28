@@ -277,9 +277,23 @@ def audit_layer(payload, raw, name, source_url, bbox, source_crs):
     value_examples = {}
     complete_ids = 0
     explicit_technical = Counter()
+    nonempty_fields = Counter()
+    geometry_types = Counter()
+    selected_distributions = {}
+    watch_fields = {
+        "PATH_CODE", "TYPE_CODE", "TYPE_I", "DIFFCLASS_I",
+        "RESPORGPATH_I", "RESPORGGIS_I", "DATA_STATUS", "DRAWCLASS_I",
+        "TRAILCLOSURE_STARTDATE", "TRAILCLOSURE_ENDDATE", "TRAILCLOSURE_DESCRIPTION",
+    }
     for feature in features:
         props = feature["properties"]
         keys.update(props.keys())  # counts key presence, not numeric/string field values
+        geometry_types[feature["geometry"]["type"]] += 1
+        nonempty_fields.update(k for k,v in props.items() if v is not None and v != "")
+        for k in watch_fields & props.keys():
+            value = props.get(k)
+            if value is not None and value != "":
+                selected_distributions.setdefault(k,Counter())[str(value)[:100]] += 1
         if feature.get("id") not in (None, ""):
             complete_ids += 1
         for k, v in props.items():
@@ -294,7 +308,15 @@ def audit_layer(payload, raw, name, source_url, bbox, source_crs):
         "originalGeometryPreservedInSourceCrs": True,
         "originalResponseSha256": sha256(raw).hexdigest(),
         "sourceFeatures": len(features), "geoJsonIdPresent": complete_ids,
+        "sourceFeaturesWithoutExplicitId": len(features)-complete_ids,
+        "sampleAtQueryLimitPotentiallyTruncated": len(features) >= MAX_FEATURES,
+        "sourceGeometryTypeCounts": dict(sorted(geometry_types.items())),
         "attributePresence": dict(sorted(keys.items())),
+        "nonEmptyAttributeCounts": dict(sorted(nonempty_fields.items())),
+        "selectedOriginalValueDistribution": {
+            k: dict(sorted(v.items())) for k, v in sorted(selected_distributions.items())
+            if len(v) <= 40
+        },
         "sourceAttributeSamplesUninterpreted": dict(sorted(value_examples.items())),
         "potentialRelevantFieldsToVerify": dict(sorted(explicit_technical.items())),
         "sourceFeatureIdentifiersStableVerified": False,
