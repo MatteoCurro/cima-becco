@@ -69,22 +69,6 @@ jobs:
           python -m unittest discover -s tests -p 'test_import_dbt_official_stages_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_cai_stage_v1.py' -v
           python -m compileall -q scripts/assemble_treks.py
-      - name: Temporary source coverage probe of all 18 official Brenta Trek stages
-        run: |
-          python - <<'PY'
-          import sys,json
-          sys.path.insert(0,'scripts')
-          import import_dbt_official_stages_v1 as dbt
-          from import_trekking_stage_gpx_v1 import fetch
-          found,errors=dbt.run(fetch)
-          print('DBT LIVE FULL',json.dumps({
-             'count':len(found),
-             'main':sum(s['type']=='source_published_stage' for s in found),
-             'variants':sum(s['type']=='documented_variant' for s in found),
-             'failed':errors
-          },ensure_ascii=False))
-          assert sum(s['type']=='source_published_stage' for s in found)>=10
-          PY
       - name: Real pilot against every existing route shard (no Overpass)
         run: |
           mkdir -p build/trekking
