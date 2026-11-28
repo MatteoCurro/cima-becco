@@ -159,6 +159,11 @@ class DigiwayOfficialSourceTests(unittest.TestCase):
         self.assertFalse(audit["sampleAtQueryLimitPotentiallyTruncated"])
         self.assertFalse(audit["officialFerrataSubtypeVerified"])
         self.assertFalse(audit["officialSATCodeCrosswalkVerified"])
+        self.assertEqual(audit["dataStatusFieldDocumentedAs"],
+                         "last_source_upload_or_update_datetime")
+        self.assertFalse(audit["dataStatusIndicatesCurrentTraversability"])
+        self.assertTrue(audit["fc2SegmentedOnFc1Structure"])
+        self.assertEqual(audit["sourceManualDate"], "2026-05-12")
 
     def test_never_infers_ferrata_from_eea_or_sat_ref(self):
         payload=collection(tags={"technical_grade":"EEA-D","ref":"O305A",

@@ -87,6 +87,17 @@ class DigiwaySATSourceEvidenceTests(unittest.TestCase):
             "2025-11-21 00:00:00","2026-06-04 00:00:00"])
         self.assertEqual(row["reviewStatus"],"all_geometries_consistent_review")
         self.assertFalse(row["quality"]["duplicatedSourceVersionsResolved"])
+        self.assertTrue(row["timestampsAreLastUploadOrUpdateNotUniqueVersionIDs"])
+        self.assertEqual(row["sourceUploadOrUpdateDatetimeValuesOriginal"],
+                         row["sourceDataStatusValuesNotInterpretedAsSafety"])
+        self.assertTrue(all(x["sourceTimestampIsAccessStatus"] is False
+                            and x["sourceTimestampIdentifiesUniqueGeometryVersion"] is False
+                            and x["sourceTimestampSemantics"] ==
+                            "last_source_upload_or_update_datetime"
+                            for x in row["digiwayEvidence"]))
+        self.assertEqual(result["source"]["officialManualDate"], "2026-05-12")
+        self.assertEqual(result["source"]["fc2SegmentationDocumentedAs"], "based_on_FC1_structure")
+        self.assertFalse(result["quality"]["dataStatusProvesUniqueSourceVersion"])
         self.assertFalse(row["quality"]["sourceFeatureStableIdentityVerified"])
         self.assertTrue(all(x["geometryEvidence"]["osmWithin40mFraction"]==1
                             for x in row["digiwayEvidence"]))
