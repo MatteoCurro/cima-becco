@@ -5,6 +5,7 @@ import { ExploreNavigation } from './ExploreNavigation';
 import { homeHref } from '../lib/navigation';
 import { loadAlpinePlaces, alpinePlaceLink, atlasCategory, placeBounds, type AlpinePlace, type AlpinePlacesDataset } from '../lib/alpinePlaces';
 import { loadRouteBySlug, loadRoutesInBounds } from '../lib/routeTiles';
+import { loadTrekkingStageTrack } from '../lib/trekkingStageGeometry';
 import { routesNear } from '../lib/routes';
 import { AtlasRouteGroup as RouteGroup } from './AtlasRouteGroup';
 import { MunicipalityProfile } from './MunicipalityProfile';
@@ -77,6 +78,13 @@ interface TrekSourceStage {
   from?: string;
   to?: string;
   variantLabel?: string;
+  reportedDistanceKm?:number|null;
+  distanceKmDerived?:number|null;
+  gainMDerived?:number|null;
+  lossMDerived?:number|null;
+  originalPointCount?:number;
+  geometryPath?:string;
+  elevationAvailable?:boolean;
   reportedGainM?: number|null;
   reportedLossM?: number|null;
   reportedDurationMinutes?: number|null;
@@ -399,22 +407,35 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
   const variants=!isVariant?(trek.documentedVariants??[]).filter(item=>item.number===stage.number):[];
   const ordinal=stage.number;
 
-  const lengthUnknown=true;
+  const [stageRoutes,setStageRoutes]=useState<Route[]>([]);
+  useEffect(()=>{
+    let alive=true;
+    setStageRoutes([]);
+    void loadTrekkingStageTrack(stage.geometryPath,stage.title,stage.gpxUrl||stage.sourceUrl)
+      .then(routes=>{if(alive)setStageRoutes(routes);});
+    return ()=>{alive=false;};
+  },[stage.geometryPath,stage.title,stage.gpxUrl,stage.sourceUrl]);
+  const lengthUnknown=typeof stage.reportedDistanceKm!=='number' && typeof stage.distanceKmDerived!=='number';
   return <DetailLayout
     backHref={parentHref}
     backLabel={"Torna a "+trek.title}
     className="cb-trek-profile"
     sidebarLabel="Tappa e fonti"
-    sidebar={<section className="cb-location-section" aria-label="Documentazione tappa">
-      <p className="cb-atlas-eyebrow">SCHEDA TAPPA · FONTE SAT</p>
+    sidebar={<div className="cb-trek-stage-sidebar">
+      {stageRoutes.length>0&&<section className="cb-location-side-map" aria-label="Traccia cartografica GPX della tappa">
+        <MapContextLabel kicker="GPX DI FONTE" title={stage.title}/>
+        <AlpineAtlasMap places={EMPTY_PLACES} kind="borgo" routes={stageRoutes} height={340} caption="TRACCIA VERIFICATA"/>
+      </section>}
+      <section className="cb-location-section" aria-label="Documentazione tappa">
+      <p className="cb-atlas-eyebrow">SCHEDA TAPPA · FONTE DOCUMENTATA</p>
       <h2>{stage.sourceStageId}</h2>
       <p><strong>Ambito:</strong> {trek.stageScope||trek.region||"Trekking documentato"}</p>
       <p><strong>Provenienza:</strong> {stage.sourceProvider||trek.source?.provider||"Fonte dell'itinerario"}</p>
       <p><a href={stage.sourceUrl} target="_blank" rel="noopener noreferrer">Descrizione originale della fonte ↗</a></p>
       {stage.gpxUrl&&<p><a href={stage.gpxUrl} target="_blank" rel="noopener noreferrer">GPX originale della tappa ↗</a></p>}
-      <p className="cb-location-muted-note">I passaggi sono trascritti come località della fonte, non come una traccia cartografica continua verificata da Cima Becco.</p>
+      <p className="cb-location-muted-note">{stageRoutes.length? "La traccia proviene dal GPX specifico della tappa. Non certifica apertura o condizioni attuali.":"La geometria di questa tappa non è verificata: non mostriamo un percorso ipotetico."}</p>
       <p className="cb-location-muted-note">La presenza di un rifugio nella guida non conferma apertura, disponibilità dei letti o possibilità di prenotazione.</p>
-    </section>}
+    </section></div>}
   >
     <header className="cb-location-hero">
       <figure className="cb-trek-hero-art" aria-label="Illustrazione topografica, non fotografia della tappa"><span>{isVariant?'VARIANTE':'TAPPA'} {ordinal}</span></figure>
@@ -423,7 +444,10 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
         <h1>{stage.title}</h1>
         <p className="cb-location-lead">{stage.from&&stage.to?stage.from+' → '+stage.to:trek.title}</p>
         <p className="cb-location-story">{stage.editorial?.description??'Dati in aggiornamento: consulta la fonte originale.'}</p>
-        <DetailMetrics label="Dati SAT della tappa" items={[
+        <DetailMetrics label="Dati della tappa" items={[
+          ...(typeof stage.reportedDistanceKm==='number'?[{label:'Distanza riportata dalla fonte',value:stage.reportedDistanceKm+' km'}]:[]),
+          ...(typeof stage.distanceKmDerived==='number'?[{label:'Lunghezza calcolata dal GPX',value:stage.distanceKmDerived+' km'}]:[]),
+          ...(typeof stage.gainMDerived==='number'?[{label:'Salita ricavata dal GPX',value:'+'+stage.gainMDerived+' m'}]:[]),
           ...(typeof stage.reportedDurationMinutes==='number'?[{label:'Tempo effettivo, fonte',value:Math.floor(stage.reportedDurationMinutes/60)+' h '+String(stage.reportedDurationMinutes%60).padStart(2,'0')+' min'}]:[]),
           ...(typeof stage.reportedGainM==='number'?[{label:'Salita riportata',value:'+'+stage.reportedGainM+' m'}]:[]),
           ...(typeof stage.reportedLossM==='number'?[{label:'Discesa riportata',value:'-'+stage.reportedLossM+' m'}]:[]),
@@ -431,8 +455,8 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
           {label:'Identificativo fonte',value:stage.sourceStageId},
         ]}/>
         {lengthUnknown&&<p className="cb-location-muted-note">La lunghezza della singola tappa non è stata calcolata: il link GPX rimanda alla traccia ufficiale, senza inventare chilometri.</p>}
-        {stage.editorial?.sourceDiscrepancy&&<p className="cb-location-alert">Dati di fonte da confrontare: {stage.editorial.sourceDiscrepancy}</p>}
-        <p className="cb-location-alert">Tempi e difficoltà sono dati pubblicati dalla SAT, non una garanzia attuale di condizioni, accessibilità o percorribilità. Verifica chiusure, meteo, acqua e appoggi prima di partire.</p>
+        {stage.editorial?.sourceDiscrepancy&&<p className="cb-location-alert">Indicazione della fonte: {stage.editorial.sourceDiscrepancy}</p>}
+        <p className="cb-location-alert">Tempi e difficoltà appartengono alla fonte indicata e non attestano condizioni attuali. Verifica chiusure, meteo, acqua e appoggi prima di partire.</p>
       </div>
     </header>
     <DetailJumpNav items={[
@@ -445,7 +469,7 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
       <DetailSectionHeading kicker="01 / SVILUPPO" title="DAL PUNTO DI PARTENZA ALL’ARRIVO."
         description="Sequenza di luoghi documentata dalla fonte. I nomi dei passaggi non sono punti GPS certificati né dichiarazioni di accesso."/>
       <p>{stage.editorial?.description}</p>
-      <h3>Luoghi e passaggi citati dalla SAT</h3>
+      <h3>Luoghi e passaggi documentati dalla fonte</h3>
       <ol>{(stage.editorial?.passages??[]).map((name,i)=><li key={name+'-'+i}>{name}</li>)}</ol>
     </section>
     <section id="cb-trek-stage-planning" className="cb-detail-group cb-location-section cb-location-dossier">
@@ -454,7 +478,7 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
       <p>{stage.editorial?.planning}</p>
       {stage.hasSourceNameContinuityReview&&<p className="cb-location-muted-note">La denominazione del luogo di inizio differisce da quella della tappa precedente: verificare il collegamento sulla fonte originale.</p>}
       {stage.quality?.sourceStageGraphJoinVerified===false&&<p className="cb-location-muted-note">L’identità tra questa tappa e singole relation OSM non è ancora verificata: nessun percorso combinato viene proposto automaticamente.</p>}
-      <p><a href={stage.sourceUrl} rel="noopener noreferrer" target="_blank">Leggi la documentazione ufficiale SAT ↗</a>
+      <p><a href={stage.sourceUrl} rel="noopener noreferrer" target="_blank">Leggi la documentazione ufficiale ↗</a>
         {stage.gpxUrl&&<> · <a href={stage.gpxUrl} rel="noopener noreferrer" target="_blank">Apri la traccia GPX originale ↗</a></>}</p>
     </section>
     <section id="cb-trek-stage-stays" className="cb-detail-group cb-location-section cb-location-dossier">
@@ -476,7 +500,7 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
         {variants.map(item=><a key={item.slug} href={stageHref(item.slug)}>Variante documentata: {item.variantLabel} ↗</a>)}
       </div>
     </section>
-    <footer className="cb-location-credits">Testi originali Cima Becco basati sulla documentazione della SAT. Dati di percorso e GPX: © Società degli Alpinisti Tridentini (SAT), ODbL. L’ordine delle tappe non attesta la continuità fisica fra i loro tracciati.</footer>
+    <footer className="cb-location-credits">Testi editoriali Cima Becco e metadati riportati dalla fonte indicata. La cartografia, se presente, proviene dal GPX associato alla singola tappa; la continuità e la percorribilità attuali non sono garantite. Provenienza e attribuzioni nel registro centralizzato delle fonti.</footer>
   </DetailLayout>;
 }
 
@@ -487,14 +511,20 @@ function TrekDetail({ trek, onBack }: { trek: TrekProject; onBack: string }) {
     let active = true;
     setPreviewRoutes([]);
     setLoading(true);
-    // Anteprima di pochi segmenti reali: non si inventano collegamenti tra tracce.
+    // GPX della fonte prima dei soli candidati nominali OSM.
+    const geo = (trek.documentedStages??[]).filter(stage=>stage.geometryPath).slice(0,3);
     const candidates = trek.stages.length ? trek.stages.flatMap(stage => stage.routeSlugs) : trek.routeSlugs;
-    const slugs = [...new Set(candidates)].slice(0, 3);
-    void Promise.allSettled(slugs.map(loadRouteBySlug)).then(results => {
-      if (!active) return;
-      setPreviewRoutes(results.flatMap(result => result.status === 'fulfilled' && result.value ? [result.value] : []));
-      setLoading(false);
-    });
+    const slugs = [...new Set(candidates)].slice(0,3);
+    void Promise.allSettled(geo.map(stage=>
+        loadTrekkingStageTrack(stage.geometryPath,stage.title,stage.gpxUrl||stage.sourceUrl)))
+      .then(async results=>{
+        const genuine=results.flatMap(item=>item.status==='fulfilled'?item.value:[]);
+        if(genuine.length)return genuine;
+        const fallback=await Promise.allSettled(slugs.map(loadRouteBySlug));
+        return fallback.flatMap(item=>item.status==='fulfilled'&&item.value?[item.value]:[]);
+      })
+      .then(routes=>{if(active)setPreviewRoutes(routes);})
+      .finally(()=>{if(active)setLoading(false);});
     return () => { active = false; };
   }, [trek]);
 
@@ -526,7 +556,7 @@ function TrekDetail({ trek, onBack }: { trek: TrekProject; onBack: string }) {
               {label:'Tappe con dati di fonte in archivio',value:trek.documentedStages?.length ?? 0},
               {label:'Varianti documentate',value:trek.documentedVariants?.length ?? 0},
               {label:'Relazioni OSM candidate',value:trek.routeSlugs.length},
-              {label:'Tracce OSM in anteprima',value:loading?'…':previewRoutes.length},
+              {label:'Tracce disponibili in anteprima',value:loading?'…':previewRoutes.length},
             ]}/>
             {trek.source&&<p className="cb-location-muted-note">
               Fonte di riferimento: <a href={trek.source.url} rel="noopener noreferrer" target="_blank">{trek.source.provider} ↗</a>
@@ -565,6 +595,7 @@ function TrekDetail({ trek, onBack }: { trek: TrekProject; onBack: string }) {
                   </p>}
                 <a href={stage.sourceUrl} target="_blank" rel="noopener noreferrer">Scheda dell'ente ↗</a>
                 {stage.gpxUrl&&<a href={stage.gpxUrl} target="_blank" rel="noopener noreferrer"> GPX dalla fonte ↗</a>}
+                 {stage.geometryPath&&<span className="cb-location-muted-note"> · Traccia GPX verificata e visualizzabile nella scheda</span>}
               </div>)}
               {(trek.documentedVariants??[]).map(stage=>
                 <div key={stage.sourceStageId} className="cb-trek-stage-entry">
