@@ -406,7 +406,7 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
     className="cb-trek-profile"
     sidebarLabel="Tappa e fonti"
     sidebar={<section className="cb-location-section" aria-label="Documentazione tappa">
-      <p className="cb-atlas-eyebrow">SCHEDA TAPA · FONTE SAT</p>
+      <p className="cb-atlas-eyebrow">SCHEDA TAPPA · FONTE SAT</p>
       <h2>{stage.sourceStageId}</h2>
       <p><strong>Ambito:</strong> {trek.stageScope||trek.region||"Trekking documentato"}</p>
       <p><strong>Provenienza:</strong> {stage.sourceProvider||trek.source?.provider||"Fonte dell'itinerario"}</p>
@@ -438,7 +438,7 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
     <DetailJumpNav items={[
       {id:'cb-trek-stage-passages',label:'Passaggi',icon:'route'},
       {id:'cb-trek-stage-planning',label:'Organizzazione',icon:'compass'},
-      {id:'cb-trek-stage-stays',label:'Dove fermarsi',icon:'home'},
+      {id:'cb-trek-stage-stays',label:'Dove fermarsi',icon:'house'},
       {id:'cb-trek-stage-navigation',label:'Le altre tappe',icon:'route'},
     ]}/>
     <section id="cb-trek-stage-passages" className="cb-detail-group cb-location-section cb-location-dossier">
