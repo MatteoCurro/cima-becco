@@ -31,6 +31,42 @@ import '../alpineAtlas.css';
 import '../locationProfile.css';
 import '../alpineExplore.css';
 
+interface TrekAccommodation {
+  name:string;
+  kind:'rifugio'|'bivacco'|'localita_ricettiva'|'struttura_ricettiva';
+  role:'stage_start'|'stage_end'|'stage_end_area'|'route_side_alternative'|'source_named_accommodation'|'emergency_shelter_only';
+  sourceUrl:string;
+  verifiedAtlasPlaceLink?:string|null;
+  isLiveAvailabilityConfirmed:boolean;
+  overnightSuitabilityVerified:boolean;
+  sourceIndicatedClosed?:boolean;
+  sourceIndicatedTemporaryClosureReview?:boolean;
+  notPlannedOvernight?:boolean;
+  specificLodgingVerified?:boolean;
+}
+
+function TrekAccommodationItem({item}:{item:TrekAccommodation}){
+  const label = item.role==='stage_end'?'Fine tappa':item.role==='stage_start'?'Partenza tappa'
+    :item.role==='stage_end_area'?'Località di fine tappa':item.role==='route_side_alternative'?'Deviazione laterale'
+    :item.role==='emergency_shelter_only'?'Solo emergenza':'Punto d’appoggio nominato dalla fonte';
+  return <div className="cb-trek-stage-entry">
+    <strong>{item.name}</strong>
+    <span className="cb-location-muted-note">{label} · {
+      item.kind==='bivacco'?'Bivacco non custodito':
+      item.kind==='rifugio'?'Rifugio':
+      item.kind==='localita_ricettiva'?'Località con alloggi da individuare':'Struttura citata dalla fonte'
+    }</span>
+    {item.sourceIndicatedClosed&&<p className="cb-location-alert">La fonte segnala la struttura come chiusa: non programmare il pernottamento senza un aggiornamento diretto.</p>}
+    {item.sourceIndicatedTemporaryClosureReview&&<p className="cb-location-alert">L’apertura è segnalata come incerta dalla fonte; verifica prima di partire.</p>}
+    {item.notPlannedOvernight&&<p className="cb-location-alert">Ricovero d’emergenza: non pianificare qui una notte ordinaria.</p>}
+    {item.kind==='localita_ricettiva'&&<p className="cb-location-muted-note">La fonte indica la località, non una struttura prenotabile specifica.</p>}
+    <p>{item.verifiedAtlasPlaceLink?
+      <a href={item.verifiedAtlasPlaceLink}>Scheda del rifugio su Cima Becco ↗</a>:
+      <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">Informazioni e riferimenti della fonte ↗</a>}
+    </p>
+  </div>;
+}
+
 interface TrekSourceStage {
   sourceStageId: string;
   number: number;
@@ -48,6 +84,7 @@ interface TrekSourceStage {
   gpxUrl?: string;
   sourceUrl: string;
   sourceProvider?: string;
+  accommodations?: TrekAccommodation[];
   previousStageSlug?: string|null;
   nextStageSlug?: string|null;
   mainStageSlug?: string|null;
@@ -82,6 +119,8 @@ interface TrekProject {
   documentedVariants?: TrekSourceStage[];
   stageScope?: string|null;
   sourceContext?: string;
+  accommodations?: TrekAccommodation[];
+  accommodationInventoryComplete?:boolean;
   quality?: {sourceStagesSameAsOSMRoutesVerified?:boolean};
   /** Schema editoriale opzionale; le tappe legacy rimangono distinte. */
   atlas?: AtlasEntityMetadata;
@@ -374,6 +413,7 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
       <p><a href={stage.sourceUrl} target="_blank" rel="noopener noreferrer">Descrizione originale della fonte ↗</a></p>
       {stage.gpxUrl&&<p><a href={stage.gpxUrl} target="_blank" rel="noopener noreferrer">GPX originale della tappa ↗</a></p>}
       <p className="cb-location-muted-note">I passaggi sono trascritti come località della fonte, non come una traccia cartografica continua verificata da Cima Becco.</p>
+      <p className="cb-location-muted-note">La presenza di un rifugio nella guida non conferma apertura, disponibilità dei letti o possibilità di prenotazione.</p>
     </section>}
   >
     <header className="cb-location-hero">
@@ -398,6 +438,7 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
     <DetailJumpNav items={[
       {id:'cb-trek-stage-passages',label:'Passaggi',icon:'route'},
       {id:'cb-trek-stage-planning',label:'Organizzazione',icon:'compass'},
+      {id:'cb-trek-stage-stays',label:'Dove fermarsi',icon:'home'},
       {id:'cb-trek-stage-navigation',label:'Le altre tappe',icon:'route'},
     ]}/>
     <section id="cb-trek-stage-passages" className="cb-detail-group cb-location-section cb-location-dossier">
@@ -415,6 +456,14 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
       {stage.quality?.sourceStageGraphJoinVerified===false&&<p className="cb-location-muted-note">L’identità tra questa tappa e singole relation OSM non è ancora verificata: nessun percorso combinato viene proposto automaticamente.</p>}
       <p><a href={stage.sourceUrl} rel="noopener noreferrer" target="_blank">Leggi la documentazione ufficiale SAT ↗</a>
         {stage.gpxUrl&&<> · <a href={stage.gpxUrl} rel="noopener noreferrer" target="_blank">Apri la traccia GPX originale ↗</a></>}</p>
+    </section>
+    <section id="cb-trek-stage-stays" className="cb-detail-group cb-location-section cb-location-dossier">
+      <DetailSectionHeading kicker="03 / LOGISTICA" title="DOVE FERMARSI E DORMIRE."
+        description="Punti di appoggio e località citati dalla fonte. Il loro stato corrente non è verificato; i bivacchi non equivalgono a pernottamenti prenotabili."/>
+      {(stage.accommodations??[]).length?
+        <div className="cb-atlas-routes">{(stage.accommodations??[]).map((item,i)=>
+          <TrekAccommodationItem item={item} key={item.name+'-'+i}/>)}</div>
+        :<p className="cb-location-muted-note">Per questa variante la fonte non indica una struttura specifica verificata. Consulta il piano della tappa madre e la documentazione dell’ente, senza presumere la disponibilità di alloggi.</p>}
     </section>
     <section id="cb-trek-stage-navigation" className="cb-detail-group cb-location-section cb-location-dossier">
       <DetailSectionHeading kicker="03 / CONTINUA" title="NAVIGA L’INTERO TREKKING."
@@ -539,6 +588,25 @@ function TrekDetail({ trek, onBack }: { trek: TrekProject; onBack: string }) {
           <div className="cb-atlas-routes">{trek.routeSlugs.slice(0, 80).map(slug =>
             <a key={slug} href={`${import.meta.env.BASE_URL}route/${encodeURIComponent(slug)}/`}>Apri il segmento cartografico ↗ <small>{slug}</small></a>)}</div>
         </section>}
+        <section id="cb-trek-accommodations" className="cb-detail-group cb-location-section cb-location-dossier">
+          <DetailSectionHeading kicker="03 / PERNOTTAMENTI" title="RIFUGI E POSTI TAPPA."
+            description="Rifugi, bivacchi e punti tappa esplicitamente nominati dalle fonti. La disponibilità non è confermata in tempo reale."/>
+          {(trek.accommodations??[]).length?
+            <div className="cb-atlas-routes">{(trek.accommodations??[]).map((item,i)=>
+              <TrekAccommodationItem item={item} key={item.name+'-'+i}/>)}</div>
+            :null}
+          {(trek.documentedStages??[]).some(stage=>(stage.accommodations??[]).length>0)&&
+            <div className="cb-atlas-routes">
+              {(trek.documentedStages??[]).filter(stage=>(stage.accommodations??[]).length>0).map(stage=>
+                <div key={stage.slug} className="cb-trek-stage-entry">
+                  <a href={String(import.meta.env.BASE_URL)+'trekking/'+encodeURIComponent(trek.slug)+'/'+encodeURIComponent(stage.slug)+'/'}><strong>Tappa {stage.number}: {stage.from} → {stage.to} ↗</strong></a>
+                  <p>{(stage.accommodations??[]).map(x=>x.name).join(' · ')}</p>
+                </div>)}
+            </div>}
+          {!(trek.accommodations??[]).length&&!(trek.documentedStages??[]).some(stage=>(stage.accommodations??[]).length>0)&&
+            <p className="cb-location-muted-note">Non abbiamo ancora una lista di posti tappa riconciliati con la fonte di questo trekking. Consulta la documentazione del gestore: non indichiamo rifugi solo perché vicini alla traccia.</p>}
+          <p className="cb-location-muted-note">Prenotazioni, aperture e stato dei bivacchi devono sempre essere verificati prima del trekking. I punti lungo il percorso non sono automaticamente pernottamenti disponibili.</p>
+        </section>
         <AtlasDossierBlocks record={trek.atlas ?? {}} placement="core"/>
         <AtlasDossierBlocks record={trek.atlas ?? {}} placement="connections"/>
         <AtlasDossierBlocks record={trek.atlas ?? {}} placement="media"/>
