@@ -1,0 +1,148 @@
+name: OSM physical trail network incremental cells G0
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - scripts/import_trail_network_cells_g0_v1.py
+      - scripts/trail_network_cells_g0_v1.json
+      - tests/test_import_trail_network_cells_g0_v1.py
+      - .github/workflows/test-trail-network-cells-g0-v1.yml
+      - docs/MODELLO_METADATI_E_LAYOUT.md
+      - docs/PIANO_IMPORTATORI.md
+  push:
+    branches: [main]
+    paths:
+      - scripts/import_trail_network_cells_g0_v1.py
+      - scripts/trail_network_cells_g0_v1.json
+      - tests/test_import_trail_network_cells_g0_v1.py
+      - .github/workflows/test-trail-network-cells-g0-v1.yml
+  workflow_dispatch:
+    inputs:
+      refresh_osm:
+        description: "Forza il controllo degli aggiornamenti OSM delle celle (no cron)"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+concurrency:
+  group: cima-osm-trail-cells-g0-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Tests for exact OSM nodes, dedup, refresh delta, no-network replay
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_import_trail_network_cells_g0_v1.py' -v
+          python -m unittest discover -s tests -p 'test_import_trail_network_v1.py' -v
+          python -m compileall -q scripts/import_trail_network_cells_g0_v1.py
+          test -z "$(git status --porcelain -- public/ src/)"
+  real-mosaic-pilot:
+    needs: contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore bounded OSM source cache from previous successful runs
+        uses: actions/cache@v4
+        with:
+          path: build/trail-network-cells-g0/
+          key: cima-osm-cells-g0-${{ runner.os }}-${{ hashFiles('scripts/trail_network_cells_g0_v1.json') }}-${{ github.run_id }}
+          restore-keys: |
+            cima-osm-cells-g0-${{ runner.os }}-${{ hashFiles('scripts/trail_network_cells_g0_v1.json') }}-
+      - name: Fetch 2 bounded adjacent original OSM cells only (no schedule)
+        env:
+          REFRESH_OSM: ${{ inputs.refresh_osm }}
+        run: |
+          set -euo pipefail
+          extra=()
+          if [[ "${REFRESH_OSM:-false}" == "true" ]]; then
+            extra+=(--refresh)
+          fi
+          python scripts/import_trail_network_cells_g0_v1.py \
+            --config scripts/trail_network_cells_g0_v1.json \
+            --out build/trail-network-cells-g0 \
+            --fetch-missing "${extra[@]}"
+      - name: Preserve byte-identical source audit on replay WITHOUT network
+        run: |
+          set -euo pipefail
+          sha256sum build/trail-network-cells-g0/cell-network-manifest-g0.json \
+            build/trail-network-cells-g0/combined-physical-graph-g0.json \
+            > build/trail-network-cells-g0/hash-before-replay.txt
+          python scripts/import_trail_network_cells_g0_v1.py \
+            --config scripts/trail_network_cells_g0_v1.json \
+            --out build/trail-network-cells-g0
+          sha256sum -c build/trail-network-cells-g0/hash-before-replay.txt
+      - name: Validate immutable originals, coverage limitations and topology
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from hashlib import sha256
+          from sys import path
+          path.insert(0,'scripts')
+          from import_trail_network_v1 import canonical_source_json
+          root=Path('build/trail-network-cells-g0')
+          graph=json.loads((root/'combined-physical-graph-g0.json').read_text())
+          m=json.loads((root/'cell-network-manifest-g0.json').read_text())
+          assert m['releaseChannel']=='OSM_TRAIL_PHYSICAL_NETWORK_CELLS_G0_V1'
+          assert m['isPublished'] is False and m['seoIndexable'] is False
+          assert m['routeCatalogueModified'] is False
+          assert m['quality']['publicationAllowed'] is False
+          assert m['quality']['routingAllowed'] is False
+          assert m['quality']['networkCoverageComplete'] is False
+          assert m['quality']['allCellsSameOSMRevisionVerified'] is False
+          assert graph['isPublished'] is False
+          assert graph['sourceSnapshotSha256']==m['derivedCombinedSourceSha256']
+          assert graph['counts']['waysAccepted']>=5
+          assert m['counts']['cellsAudited']==2
+          assert all(cell['originalElements']['acceptedPhysicalWays']>=1
+                     for cell in m['cacheCells'])
+          assert m['counts']['quarantinedConflictingWays']>=0
+          assert all(c['sourceConflictHeldNotReconciled'] is True
+                     and c['routingAllowed'] is False
+                     for c in m['quarantinedSourceObjectEvidence'])
+          assert m['counts']['sourceWayIdsDeduplicated']==graph['counts']['waysAccepted']
+          assert m['counts']['graphSegmentsFromUnion']==graph['counts']['graphSegments']
+          assert m['counts']['originalOSMNodeCount']==graph['counts']['graphNodes']
+          assert m['counts']['waysSeenInMultipleCells']>=1
+          assert m['counts']['overlapRepeatedWayAppearances']>=1
+          assert m['counts']['crossCellOSMNodeEvidenceCount']>=1
+          assert len(set(e['id'] for e in graph['segments']))==len(graph['segments'])
+          assert all(e['quality']['topologyMethod']=='exact_OSM_node_id'
+                     and e['quality']['safetyVerified'] is False
+                     and e['quality']['traversableVerified'] is False
+                     for e in graph['segments'])
+          assert all(r['canonicalItinerary'] is False for r in graph['routeRelations'])
+          cache=root/'original-snapshots'
+          for cell in m['cacheCells']:
+              p=cache/cell['id']/(cell['sha256']+'.json')
+              source=json.loads(p.read_text())
+              assert sha256(canonical_source_json(source).encode()).hexdigest()==cell['sha256']
+          print('OSM real adjacent-cell G0 report:',m['counts'])
+          print('Source delta first run:',m['deltaSincePriorDistinctSourceSet'])
+          print('Quarantined conflicting source IDs:',[
+              (c['osmType'], c['osmId'], c['reason'], c['variants'])
+              for c in m['quarantinedSourceObjectEvidence'][:20]])
+          PY
+          test -z "$(git status --porcelain -- public/ src/)"
+      - name: Keep source snapshots + provenance audit as temporary artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: osm-physical-network-adjacent-cells-g0
+          path: build/trail-network-cells-g0/
+          retention-days: 14
+          if-no-files-found: warn

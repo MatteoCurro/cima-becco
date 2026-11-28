@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0",
+  "purpose": "Small real G0 overlapping-ways pilot in the Dolomites; no national coverage implied",
+  "cells": [
+    {
+      "id": "dolomiti-cortina-west-g0",
+      "bbox": [46.6, 12.19, 46.64, 12.215]
+    },
+    {
+      "id": "dolomiti-cortina-east-g0",
+      "bbox": [46.6, 12.215, 46.64, 12.24]
+    }
+  ],
+  "source": "OpenStreetMap Overpass full way/node geom and relation member IDs",
+  "publish": false,
+  "automaticRefresh": false
+}
