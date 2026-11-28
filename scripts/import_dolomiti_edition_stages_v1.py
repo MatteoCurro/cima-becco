@@ -47,6 +47,18 @@ def parse_number(value):
         token = token.replace(".","")
     return float(token.replace(",","."))
 
+def parse_duration_range(value):
+    if not value:
+        return None,None
+    text=clean(value).casefold()
+    m=re.search(r"da\s+(\d{1,2})\s*ore\s+a\s+(\d{1,2})\s*ore\s+e\s+(\d{1,2})\s*minuti?",text)
+    if not m:
+        return None,None
+    lo=60*int(m.group(1))
+    hi=60*int(m.group(2))+int(m.group(3))
+    return (lo,hi) if 10<=lo<=hi<=1800 else (None,None)
+
+
 def parse_minutes(value):
     if not value: return None
     s = clean(value).casefold()
@@ -67,14 +79,28 @@ def endpoint_title(title):
     if len(parts)<2: return None,None,[], "Unseparated source title: endpoints not independently verified"
     # A third locality may be an intermediate way-point or the actual end.
     # Keep the full source title G0; do not guess which is the overnight end.
-    if len(parts)>2: return None,None,parts, "Multi-place source title: stage end needs explicit review"
+    if len(parts)>2:
+        # The source explicitly names the final overnight location after
+        # intermediate refuge/bivouac pass-throughs. A last mountain/peak
+        # ("Croda del Becco") is NOT a proven end-of-day destination.
+        if parts[-1].casefold().startswith(("rifugio ","bivacco ","pieve di cadore")):
+            return parts[0],parts[-1],parts[1:-1],None
+        return None,None,parts, "Multi-place source title: stage end needs explicit review"
     first,last=parts
     # Descriptive postpositions qualify the route, not the endpoint's name.
-    if re.search(r"\b(attraverso|lungo|per il|per la)\b",last,re.I):
+    # Source titles explicitly separate destination from route note with
+    # "attraverso/lungo/per" (e.g. Feltre–Malga Pàoda attraverso Monte Tomatico).
+    # Do not consume that descriptive qualifier as part of the place identity.
+    qualifier=re.search(r"\s+(attraverso|lungo|per il|per la|per i|per le)\s+(.+)$",last,re.I)
+    notes=[]
+    if qualifier:
+        notes=[qualifier.group(0).strip()]
+        last=last[:qualifier.start()].strip()
+    if not last:
         return None,None,parts,"Route description embedded in endpoint field"
     if not (2<=len(first)<=120 and 2<=len(last)<=120):
         return None,None,parts,"Missing or invalid endpoint names"
-    return first,last,[],None
+    return first,last,notes,None
 
 def extract_stage_sections(raw, expected):
     tokens=parse_html(raw)
@@ -111,11 +137,22 @@ def parse_publisher_page(raw,entry,checked_on=None):
     stages=[]
     for ordinal,title,section in sections:
         start,end,intermediate,note=endpoint_title(title)
+        manual=entry.get("exactSourceTitleResolution",{}).get(str(ordinal))
+        source_resolution=None
+        if manual:
+            if clean(manual["title"])==clean(title):
+                start,end=manual["from"],manual["to"]
+                intermediate=manual.get("intermediates",[])
+                note=None
+                source_resolution="exact_publisher_title_audited_endpoints"
+            else:
+                note="Publisher stage title changed since source resolution audit"
         duration_text=field(section,["Tempo di percorrenza"])
         length_text=field(section,["Lunghezza"])
         displacement=field(section,["Dislivello","Dislivello in salita"])
         difficulty=field(section,["Difficoltà"])
         time_min=parse_minutes(duration_text)
+        duration_min,duration_max=parse_duration_range(duration_text)
         dist=None
         if length_text and "+" not in length_text and not "/" in length_text:
             km=re.search(r"(\d+(?:[.,]\d+)?)\s*km\b",length_text,re.I)
@@ -141,17 +178,23 @@ def parse_publisher_page(raw,entry,checked_on=None):
              "sourceIntermediateTitleParts":intermediate,
              "reportedDistanceKm":dist,
              "reportedDurationMinutes":time_min,
+             "reportedDurationMinMinutes":duration_min,
+             "reportedDurationMaxMinutes":duration_max,
              "reportedGainM":round(gain) if gain is not None else None,
              "reportedLossM":round(loss) if loss is not None else None,
              "reportedDifficulty":raw_diff,
              "reportedDurationRaw":duration_text,
              "reportedDistanceRaw":length_text,
              "sourceFactsMethod":"exact_numbered_publisher_stage_paragraph",
+             "sourceEndpointResolution":source_resolution or
+                 "explicit_source_title_components",
              "sourceLicence":"metadata-only",
              "sourceLastVerifiedOn":checked_on,
-             "detailVerified":bool(start and end and (time_min is not None or dist is not None)),
+             "detailVerified":bool(start and end and (
+                 time_min is not None or duration_min is not None or dist is not None)),
              "detailCheckedOn":checked_on if start and end and
-                  (time_min is not None or dist is not None) else None}
+                  (time_min is not None or duration_min is not None or dist is not None)
+                  else None}
         if note:
             row["reviewRequired"]=True
             row["sourceReview"]=note
