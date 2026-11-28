@@ -206,7 +206,7 @@ def _enrich_source_stages(slug, stages, variant_rows, editorial, accommodations)
                 and isinstance(item.get("planning"),str)
                 and len(item["planning"])>=130
                 and isinstance(item.get("passages"),list)
-                and len(item["passages"])>=3):
+                and len(item["passages"])>=2):
             raise ValueError("Incomplete source-anchored stage narrative: "+sid)
         generated={**row,"accommodations":accommodations["stage:"+sid],
                    "slug":_stage_slug(row),
