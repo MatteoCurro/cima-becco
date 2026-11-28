@@ -506,6 +506,10 @@ def _attach_official_harvest(projects, harvest, places=None):
             # stage page after its detail provides both endpoints and metrics.
             if slug=="sentiero-italia" and not row.get("detailVerified"):
                 continue
+            if row.get("sourceTable") in ("official_stage_summary","official_variant_4") and not row.get("detailVerified"):
+                # Contradictory or unverified SAT rows stay in source G0 only;
+                # never create thin indexed pages from mere catalogue rows.
+                continue
             if (row.get("type") not in ("source_published_stage","documented_variant")
                     or not row.get("sourceUrl","").startswith("https://")
                     or not re.fullmatch(r"(tappa|variante)-[a-z0-9-]+",row.get("slug",""))
@@ -547,11 +551,21 @@ def _attach_official_harvest(projects, harvest, places=None):
             s["hasSourceNameContinuityReview"]=bool(index and
                             (docs[index-1].get("to") or "").casefold()!=(s.get("from") or "").casefold())
         valid_slugs={r["slug"] for r in docs}
+        alt_variants=sorted(
+            [r for r in trek["documentedVariants"] if r.get("sourceSubroute")=="alto"],
+            key=lambda r:r["number"])
         for item in trek["documentedVariants"]:
             if item.get("mainStageSlug") not in valid_slugs:
                 item["mainStageSlug"]=None
             item["previousStageSlug"]=None
             item["nextStageSlug"]=None
+        # San Vili Alto is an independently documented alternative sequence,
+        # not a chain of branches inferred from the Basso route.
+        for left,right in zip(alt_variants,alt_variants[1:]):
+            if (right["number"]==left["number"]+1 and
+                    (left.get("to") or "").casefold()==(right.get("from") or "").casefold()):
+                left["nextStageSlug"]=right["slug"]
+                right["previousStageSlug"]=left["slug"]
         trek["quality"]["sourceStageRowsDocumented"]=len(docs)
         trek["quality"]["sourceStageVariantsDocumented"]=len(trek["documentedVariants"])
         trek["stageScope"]="Tappe di fonte documentate per il tratto pubblicato; geometrie solo da GPX verificati"
