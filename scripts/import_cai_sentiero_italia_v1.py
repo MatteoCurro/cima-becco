@@ -321,7 +321,14 @@ def run(write=False, max_details=MAX_DETAILS_PER_RUN,
         all_rows[row["sourceStageId"]]={**row,**{
             k:v for k,v in saved.items() if k not in ("sourceOrder","sourceIndex")}}
     tracks=dict(prior.get("tracks",{}))
-    pending=[row for row in all_rows.values() if not row.get("detailVerified")]
+    # A source detail may exist without technical metrics (e.g. CAI variants).
+    # Do not spend the whole bounded batch retrying the same incomplete pages.
+    # Only verified content-missing pages back off; network errors can retry.
+    retry_missing_before=(date.today()-timedelta(days=7)).isoformat()
+    pending=[row for row in all_rows.values()
+             if not row.get("detailVerified") and
+             (not row.get("sourceDetailMissingOn") or
+              row["sourceDetailMissingOn"]<retry_missing_before)]
     pending.sort(key=stage_priority)
     # Recheck a previously detailed stage only if its geometry is still
     # missing; back off for two weeks when its source provides none.
@@ -351,8 +358,10 @@ def run(write=False, max_details=MAX_DETAILS_PER_RUN,
                 body=future.result()
                 enriched=enrich_detail(s,body)
                 if not enriched["detailVerified"]:
+                    enriched["sourceDetailMissingOn"]=date.today().isoformat()
                     errors.append(s["sourceStageId"]+": official detail missing metric/endpoints")
                 else:
+                    enriched.pop("sourceDetailMissingOn",None)
                     key="sentiero-italia|"+s["sourceStageId"]
                     try:
                         meta=store_embedded_source_track(enriched,body,write,tracks_dir)
@@ -395,6 +404,10 @@ def run(write=False, max_details=MAX_DETAILS_PER_RUN,
         "caiIndexEntries":len(all_rows),
         "caiDetailed":sum(bool(x.get("detailVerified")) for x in all_rows.values()),
         "caiNewlyAttempted":len(chosen),
+        "caiAwaitingDetail":sum(not x.get("detailVerified") for x in all_rows.values()),
+        "caiDeferredIncomplete":sum(bool(x.get("sourceDetailMissingOn")) and
+            x["sourceDetailMissingOn"]>=retry_missing_before
+            for x in all_rows.values() if not x.get("detailVerified")),
         "caiTrackCount":sum(k.startswith("sentiero-italia|") for k in tracks),
         "issues":len(errors),"examples":errors[:8],
         "write":write
