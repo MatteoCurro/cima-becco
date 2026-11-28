@@ -7,7 +7,7 @@ detail pages: incomplete records are NOT promoted into SEO stage pages.
 """
 from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import date
+from datetime import date, timedelta
 from html import unescape
 from html.parser import HTMLParser
 from hashlib import sha256
@@ -214,7 +214,11 @@ def official_embedded_geojson(stage,body):
             if not (-1 <= lon <= 19 and 35 <= lat <= 49.5):
                 raise ValueError("CAI geometry point outside Italian Alps/islands coverage")
             ele=coordinate[2] if len(coordinate)>2 else None
-            if not isinstance(ele,(int,float)) or not isfinite(ele) or not -200<=ele<=5000:
+            # The map often serializes a third-coordinate zero as a missing
+            # height. Do not publish a false flat elevation profile in place
+            # of the separately documented source ascent/descent.
+            if (not isinstance(ele,(int,float)) or not isfinite(ele)
+                    or ele==0 or not -200<=ele<=5000):
                 ele=None
             point=[round(float(lon),6),round(float(lat),6),
                    round(float(ele),1) if ele is not None else None]
@@ -316,15 +320,29 @@ def run(write=False, max_details=MAX_DETAILS_PER_RUN,
         # Keep verified detail facts during source outages.
         all_rows[row["sourceStageId"]]={**row,**{
             k:v for k,v in saved.items() if k not in ("sourceOrder","sourceIndex")}}
-    pending=[row for row in all_rows.values() if not row.get("detailVerified")]
     tracks=dict(prior.get("tracks",{}))
+    pending=[row for row in all_rows.values() if not row.get("detailVerified")]
     pending.sort(key=stage_priority)
+    # Recheck a previously detailed stage only if its geometry is still
+    # missing; back off for two weeks when its source provides none.
+    retry_geometries=[
+        row for row in all_rows.values()
+        if row.get("detailVerified")
+        and ("sentiero-italia|"+row["sourceStageId"]) not in tracks
+        and (not row.get("sourceGeometryLastErrorOn")
+             or row["sourceGeometryLastErrorOn"]<
+                 (date.today()-timedelta(days=14)).isoformat())
+    ]
+    retry_geometries.sort(key=stage_priority)
     # The original 18 SAT stages already have independent, source-checked
     # descriptions; CAI matching rows are still indexed but not auto-promoted.
     sat_source=json.loads(SAT.read_text(encoding="utf-8"))["projects"]
     known={r["sourceStageId"] for v in sat_source.values()
            for r in v["mainStages"]+v["variants"]}
     chosen=[r for r in pending if r["sourceStageId"] not in known][:max_details]
+    if len(chosen)<max_details:
+        chosen+=([r for r in retry_geometries if r["sourceStageId"] not in known]
+                 [:max_details-len(chosen)])
     with ThreadPoolExecutor(max_workers=4) as pool:
         futures={pool.submit(fetcher,s["sourceUrl"]):s for s in chosen}
         for future in as_completed(futures):
@@ -343,6 +361,7 @@ def run(write=False, max_details=MAX_DETAILS_PER_RUN,
                     except Exception as geo_error:
                         # Preserve valid stage technical metadata while the
                         # separately validated official geometry is unavailable.
+                        enriched["sourceGeometryLastErrorOn"]=date.today().isoformat()
                         errors.append(key+" official embedded GeoJSON: "+str(geo_error))
                 all_rows[s["sourceStageId"]]=enriched
             except Exception as exc:
