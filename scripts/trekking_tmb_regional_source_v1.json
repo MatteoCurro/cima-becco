@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "1.0",
+  "sourceUrl": "https://www.lovevda.it/en/sport/trekking/international-tours/tour-du-mont-blanc",
+  "sourceProvider": "Regione autonoma Valle d'Aosta — Tour du Mont-Blanc",
+  "sourceEdition": "lovevda_12day_italy_swiss_france",
+  "checkedOn": "2026-11-28",
+  "sourceBasis": "official_regional_stage_table_explicit_start_end_total_forward_minutes",
+  "publishedDistanceKmApprox": 170,
+  "publishedStages": 12,
+  "stages": [
+    {
+      "sourceStageId": "TMB 01",
+      "number": 1,
+      "slug": "tappa-tmb-01",
+      "type": "source_published_stage",
+      "from": "Courmayeur",
+      "to": "Rifugio Walter Bonatti",
+      "reportedDurationMinutes": 285,
+      "sourceLicence": "metadata-only"
+    },
+    {
+      "sourceStageId": "TMB 02",
+      "number": 2,
+      "slug": "tappa-tmb-02",
+      "type": "source_published_stage",
+      "from": "Rifugio Walter Bonatti",
+      "to": "Rifugio Elena",
+      "reportedDurationMinutes": 150,
+      "sourceLicence": "metadata-only"
+    },
+    {
+      "sourceStageId": "TMB 03",
+      "number": 3,
+      "slug": "tappa-tmb-03",
+      "type": "source_published_stage",
+      "from": "Rifugio Elena",
+      "to": "La Fouly",
+      "reportedDurationMinutes": 235,
+      "sourceLicence": "metadata-only"
+    },
+    {
+      "sourceStageId": "TMB 04",
+      "number": 4,
+      "slug": "tappa-tmb-04",
+      "type": "source_published_stage",
+      "from": "La Fouly",
+      "to": "Champex",
+      "reportedDurationMinutes": 250,
+      "sourceLicence": "metadata-only"
+    },
+    {
+      "sourceStageId": "TMB 05",
+      "number": 5,
+      "slug": "tappa-tmb-05",
+      "type": "source_published_stage",
+      "from": "Champex",
+      "to": "Le Peuty",
+      "reportedDurationMinutes": 355,
+      "sourceLicence": "metadata-only"
+    },
+    {
+      "sourceStageId": "TMB 06",
+      "number": 6,
+      "slug": "tappa-tmb-06",
+      "type": "source_published_stage",
+      "from": "Le Peuty",
+      "to": "Montroc",
+      "reportedDurationMinutes": 230,
+      "sourceLicence": "metadata-only"
+    },
+    {
+      "sourceStageId": "TMB 07",
+      "number": 7,
+      "slug": "tappa-tmb-07",
+      "type": "source_published_stage",
+      "from": "Montroc",
+      "to": "La Flégère",
+      "reportedDurationMinutes": 195,
+      "sourceLicence": "metadata-only"
+    },
+    {
+      "sourceStageId": "TMB 08",
+      "number": 8,
+      "slug": "tappa-tmb-08",
+      "type": "source_published_stage",
+      "from": "La Flégère",
+      "to": "Les Houches",
+      "reportedDurationMinutes": 380,
+      "sourceLicence": "metadata-only"
+    },
+    {
+      "sourceStageId": "TMB 09",
+      "number": 9,
+      "slug": "tappa-tmb-09",
+      "type": "source_published_stage",
+      "from": "Les Houches",
+      "to": "Les Contamines",
+      "reportedDurationMinutes": 325,
+      "sourceLicence": "metadata-only"
+    },
+    {
+      "sourceStageId": "TMB 10",
+      "number": 10,
+      "slug": "tappa-tmb-10",
+      "type": "source_published_stage",
+      "from": "Nivorin",
+      "to": "Les Chapieux",
+      "reportedDurationMinutes": 440,
+      "sourceLicence": "metadata-only",
+      "sourceReview": "L'indice regionale distingue Les Contamines come arrivo della tappa 9 e Nivorin come partenza della 10: continuità non dimostrata",
+      "sourceEndpointsContinuousWithPrevious": false
+    },
+    {
+      "sourceStageId": "TMB 11",
+      "number": 11,
+      "slug": "tappa-tmb-11",
+      "type": "source_published_stage",
+      "from": "Les Chapieux",
+      "to": "Rifugio Elisabetta Soldini",
+      "reportedDurationMinutes": 260,
+      "sourceLicence": "metadata-only"
+    },
+    {
+      "sourceStageId": "TMB 12",
+      "number": 12,
+      "slug": "tappa-tmb-12",
+      "type": "source_published_stage",
+      "from": "Rifugio Elisabetta Soldini",
+      "to": "Courmayeur",
+      "reportedDurationMinutes": 350,
+      "sourceLicence": "metadata-only"
+    }
+  ]
+}
