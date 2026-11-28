@@ -53,10 +53,14 @@ jobs:
           python -m unittest discover -s tests -p 'test_import_cai_stage_v1.py' -v
       - name: Importa tappe ufficiali e geometrie GPX con cache (SAT, Balteo, GTA)
         run: python scripts/import_trekking_stage_gpx_v1.py --write
-      - name: Arricchisci catalogo CAI SICAI (index unico, dettagli incrementali)
+      - name: Arricchisci catalogo CAI SICAI (due batch con checkpoint indipendenti)
         id: cai_harvest
         continue-on-error: true
-        run: python scripts/import_cai_sentiero_italia_v1.py --write --max-details 90
+        run: |
+          # Un unico workflow/cron esistente, nessuna richiesta Overpass aggiuntiva.
+          # Ogni batch scrive il proprio checkpoint prima di avviare il successivo.
+          python scripts/import_cai_sentiero_italia_v1.py --write --max-details 150
+          python scripts/import_cai_sentiero_italia_v1.py --write --max-details 150
       - name: Acquisisci un lotto geografico da OSM
         id: osm_harvest
         # Una temporanea indisponibilità Overpass non deve far perdere
@@ -91,11 +95,15 @@ jobs:
           # I commit creati con GITHUB_TOKEN non innescano workflow push.
           # Il deploy esplicito pubblica i JSON aggiornati senza nuovi import.
           gh workflow run deploy.yml --ref main
-      - name: Segnala esplicitamente il fallimento sorgente Overpass
+      - name: Segnala degradazione della sola sorgente Overpass
         if: steps.osm_harvest.outcome == 'failure'
         run: |
-          echo "::error::Overpass non disponibile: mantenuti gli shard precedenti e pubblicati solo gli indici coerenti"
-          exit 1
+          echo "::warning::Overpass irraggiungibile: le celle OSM non sono state aggiornate. Le tappe CAI/GPX sono state salvate senza perdita di dati."
+          {
+            echo "### Stato sorgenti: import parziale"
+            echo "- **Overpass/OSM:** non raggiungibile, celle già pubblicate conservate; aggiornamento rinviato al ciclo ordinario."
+            echo "- **CAI e GPX ufficiali:** acquisizione, validazione e pubblicazione gestite indipendentemente."
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Segnala indisponibilita sorgente CAI senza perdere i dati raccolti
         if: steps.cai_harvest.outcome == 'failure'
         run: |
