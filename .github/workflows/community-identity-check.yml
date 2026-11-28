@@ -5,6 +5,19 @@ on:
     paths:
       - 'src/lib/communityAccess.ts'
       - 'src/lib/auth.ts'
+      - 'src/lib/api.ts'
+      - 'src/lib/api.test.ts'
+      - 'src/lib/myRoutes.ts'
+      - 'src/components/AccountPage.tsx'
+      - 'src/components/AccountMenu.tsx'
+      - 'src/components/AccountIdentity.tsx'
+      - 'src/components/RoutePanel.tsx'
+      - 'src/components/SiteChrome.tsx'
+      - 'src/components/SettingsData.tsx'
+      - 'src/components/account.test.tsx'
+      - '.github/workflows/deploy.yml'
+      - 'docs/sql/community_saved_items_v1.sql'
+      - 'tests/sql/community_saved_items_rls_smoke.sql'
       - 'src/lib/auth.test.ts'
       - 'src/components/DeleteAccountDialog.tsx'
       - 'supabase/functions/delete-account/**'
@@ -41,7 +54,7 @@ jobs:
       - name: TypeScript
         run: npm run typecheck
       - name: Auth and privacy regression tests
-        run: npm run test -- src/lib/auth.test.ts src/components/AuthModal.test.tsx src/components/PublicProfilePage.test.tsx
+        run: npm run test
       - name: Production build (no deploy, no importers)
         env:
           VITE_BASE: /
