@@ -61,7 +61,7 @@ class VdaStageTests(unittest.TestCase):
                     n=1
                     break
             else:
-                match=re.search(r"/av([12])-stage-(\\d+)/(\\d+)$",url)
+                match=re.search(r"/av([12])-stage-(\d+)/(\d+)$",url)
                 if not match: raise ValueError("Unexpected stage URL "+url)
                 t,n=int(match.group(1)),int(match.group(2))
                 count=vda.VDA_PROJECTS[t][1]
