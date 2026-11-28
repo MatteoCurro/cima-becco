@@ -1420,7 +1420,13 @@ const trekLodgingHtml=(items, empty=false)=>{
 };
 
 for (const trek of trekProjects) {
-  const main=trek.documentedStages||[], variants=trek.documentedVariants||[];
+  // JSON static and source-code deploys can race. Never create /undefined/
+  // SEO pages until the versioned trekking dataset has stage prose and IDs.
+  const validStage=stage=>/^(?:tappa|variante)-[a-z0-9-]+$/.test(stage?.slug||'')
+    && typeof stage?.editorial?.description==='string'
+    && stage.editorial.description.length>=280;
+  const main=(trek.documentedStages||[]).filter(validStage);
+  const variants=(trek.documentedVariants||[]).filter(validStage);
   const matched=(trek.routeSlugs||[]).map(slug=>routeIndex.get(slug)).filter(Boolean);
   const parentUrl=SITE+'/trekking/'+trek.slug+'/';
   const parentEditor=trek.editorial||{};
