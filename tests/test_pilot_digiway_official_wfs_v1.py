@@ -42,6 +42,19 @@ class DigiwayOfficialSourceTests(unittest.TestCase):
         mapping, allnames=capability_layers(altered)
         self.assertEqual(mapping, {"FC1":"dig:FC1_segment","FC2":"dig:FC2_routes"})
 
+    def test_prefers_real_wfs_fc1_latest_fc2_latest_over_optimized_variants(self):
+        names = CAPS.replace(
+            b"<Name>FC1</Name>",
+            b"<Name>FC1_latest</Name></FeatureType><FeatureType><Name>FC1_optimized</Name>"
+        ).replace(
+            b"<Name>FC2</Name>",
+            b"<Name>FC2_latest</Name></FeatureType><FeatureType><Name>FC2_optimized</Name>"
+        )
+        mapping, source_layers = capability_layers(names)
+        self.assertEqual(mapping, {"FC1":"FC1_latest","FC2":"FC2_latest"})
+        self.assertIn("FC1_optimized", source_layers)
+        self.assertIn("FC2_optimized", source_layers)
+
     def test_requires_two_unique_types_and_rejects_fake_capabilities(self):
         with self.assertRaisesRegex(ValueError,"FC2"):
             capability_layers(CAPS.replace(b"<Name>FC2</Name>",b"<Name>FC3</Name>"))
