@@ -106,11 +106,23 @@ class CellImportTests(unittest.TestCase):
         self.assertEqual(len({x["id"] for x in graph["segments"]}),
                          len(graph["segments"]))
 
-    def test_duplicate_way_with_conflicting_source_version_hard_stops(self):
+    def test_duplicate_way_with_conflicting_source_version_quarantined(self):
         altered = fixture()
         altered["dolomites-east"]["elements"][0]["timestamp"] = "2026-11-28T14:10:00Z"
-        with self.assertRaisesRegex(ValueError, "Conflicting original OSM object"):
-            self.construct(altered)
+        graph, manifest = self.construct(altered)
+        self.assertEqual(manifest["counts"]["quarantinedConflictingWays"], 1)
+        held = manifest["quarantinedSourceObjectEvidence"][0]
+        self.assertEqual(held["osmId"], 11)
+        self.assertEqual(held["reason"], "source_metadata_drift")
+        self.assertEqual(len(held["variants"]), 2)
+        self.assertTrue(held["sourceConflictHeldNotReconciled"])
+        self.assertFalse(manifest["quality"]["publicationAllowed"])
+        self.assertEqual(graph["counts"]["waysAccepted"], 4)
+        self.assertFalse(any(e["sourceIds"]["osmWay"] == "way/11"
+                             for e in graph["segments"]))
+        relation = next(r for r in graph["routeRelations"]
+                        if r["osmRelationId"] == 90)
+        self.assertIn(11, relation["missingMemberWayIds"])
 
     def test_config_rejects_overlap_invalid_path_id_and_many_cells(self):
         altered = cells()
@@ -251,7 +263,7 @@ class CellImportTests(unittest.TestCase):
             self.assertFalse(fresh["deltaSincePriorDistinctSourceSet"]["firstRun"])
             self.assertEqual(rebuilt["counts"]["waysAccepted"], 5)
 
-    def test_refresh_conflict_never_overwrites_existing_manifest(self):
+    def test_refresh_conflict_keeps_history_and_excludes_unreconciled_way(self):
         with tempfile.TemporaryDirectory() as td:
             base = Path(td)
             src = fixture()
@@ -261,13 +273,20 @@ class CellImportTests(unittest.TestCase):
                 return deepcopy(src[key])
             run(cells(), base/"cache", base/"out",
                 fetch_missing=True, fetcher=fetch)
-            manifest=base/"out/cell-network-manifest-g0.json"
-            prior_hash=sha256(manifest.read_bytes()).hexdigest()
             src["dolomites-east"]["elements"][0]["timestamp"]="2026-11-28T15:00:00Z"
-            with self.assertRaisesRegex(ValueError, "Conflicting original OSM object"):
-                run(cells(), base/"cache", base/"out", fetch_missing=True,
-                    refresh=True, fetcher=fetch)
-            self.assertEqual(prior_hash, sha256(manifest.read_bytes()).hexdigest())
+            graph, manifest, reused = run(
+                cells(), base/"cache", base/"out", fetch_missing=True,
+                refresh=True, fetcher=fetch)
+            self.assertFalse(reused)
+            self.assertEqual(manifest["counts"]["quarantinedConflictingWays"], 1)
+            self.assertEqual(graph["counts"]["waysAccepted"], 4)
+            self.assertEqual(manifest["deltaSincePriorDistinctSourceSet"]
+                             ["noLongerObservedWays"], 0)
+            self.assertEqual(manifest["deltaSincePriorDistinctSourceSet"]
+                             ["previousWaysNowQuarantined"], 1)
+            self.assertTrue((base/"out/history").exists())
+            self.assertEqual(len(list((base/"cache/dolomites-east").glob("*.json"))), 2)
+            self.assertFalse(manifest["quality"]["publicationAllowed"])
 
 
 if __name__ == "__main__":
