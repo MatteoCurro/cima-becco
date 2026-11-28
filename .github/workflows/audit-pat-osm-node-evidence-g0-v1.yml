@@ -1,0 +1,131 @@
+name: PAT to OSM node evidence on verified SAT refs G0
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - scripts/audit_pat_osm_node_evidence_g0_v1.py
+      - tests/test_audit_pat_osm_node_evidence_g0_v1.py
+      - .github/workflows/audit-pat-osm-node-evidence-g0-v1.yml
+      - docs/MODELLO_METADATI_E_LAYOUT.md
+      - docs/PIANO_IMPORTATORI.md
+  push:
+    branches: [main]
+    paths:
+      - scripts/audit_pat_osm_node_evidence_g0_v1.py
+      - tests/test_audit_pat_osm_node_evidence_g0_v1.py
+      - .github/workflows/audit-pat-osm-node-evidence-g0-v1.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: cima-pat-osm-nodes-g0-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reuse PROJ geometry engine
+        run: python -m pip install 'pyproj==3.7.2'
+      - name: Offline node identity and safety contract
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_audit_pat_osm_node_evidence_g0_v1.py' -v
+          python -m unittest discover -s tests -p 'test_audit_pat_sat_geometry_candidates_g0_v1.py' -v
+          python -m unittest discover -s tests -p 'test_import_trail_network_v1.py' -v
+          python -m compileall -q scripts/audit_pat_osm_node_evidence_g0_v1.py
+          test -z "$(git status --porcelain -- public/ src/)"
+
+  official-sources-real:
+    needs: contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reuse PROJ geometry engine
+        run: python -m pip install 'pyproj==3.7.2'
+      - name: Acquire native PAT and SAT source snapshots separately
+        run: |
+          set -euo pipefail
+          python scripts/pilot_pat_siat_alpine_source_v1.py \
+            --out build/trail-pat-siat-g0-source-audit
+          python scripts/normalize_pat_siat_physical_geometry_g0_v1.py \
+            --zip build/trail-pat-siat-g0-source-audit/source-pat-tracciati-alpini.zip \
+            --out build/trail-pat-siat-g0-geometry
+          python scripts/pilot_sat_trail_source_v1.py \
+            --out build/sat-trails-g0-source-audit
+          python scripts/normalize_sat_trails_v1.py \
+            --source-zip build/sat-trails-g0-source-audit/source-sat-official.kml.zip \
+            --out build/sat-trails-g0-source-audit
+          python scripts/audit_pat_sat_geometry_candidates_g0_v1.py \
+            --pat build/trail-pat-siat-g0-geometry/pat-source-geometries-g0.json.gz \
+            --pat-audit build/trail-pat-siat-g0-geometry/pat-physical-geometry-audit-g0.json \
+            --pat-zip build/trail-pat-siat-g0-source-audit/source-pat-tracciati-alpini.zip \
+            --sat build/sat-trails-g0-source-audit/sat-trails-normalized-g0.json \
+            --sat-zip build/sat-trails-g0-source-audit/source-sat-official.kml.zip \
+            --out build/pat-sat-geometry-crosswalk-g0
+      - name: Acquire real OSM physical graph in same original SAT G1 territory
+        run: |
+          python scripts/import_trail_network_v1.py \
+            --bbox 46.38 11.68 46.45 11.79 \
+            --max-ways 2200 \
+            --out build/trail-network-g0-pilot
+      - name: Compare source-only PAT segments to OSM original nodes on existing SAT references
+        run: |
+          python scripts/audit_pat_osm_node_evidence_g0_v1.py \
+            --pat build/trail-pat-siat-g0-geometry/pat-source-geometries-g0.json.gz \
+            --pat-audit build/trail-pat-siat-g0-geometry/pat-physical-geometry-audit-g0.json \
+            --pat-zip build/trail-pat-siat-g0-source-audit/source-pat-tracciati-alpini.zip \
+            --pat-sat build/pat-sat-geometry-crosswalk-g0/pat-sat-geometry-candidates-g0.json \
+            --overlay public/data/atlas/trail-sat-verified-references-v1.json \
+            --osm build/trail-network-g0-pilot/physical-graph-g0.json \
+            --osm-original build/trail-network-g0-pilot/source-overpass-g0.json \
+            --out build/pat-osm-physical-evidence-g0
+      - name: Ensure no PAT/OSM candidate is misrepresented as a connection
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          a=json.loads(Path('build/pat-osm-physical-evidence-g0/pat-osm-node-evidence-g0.json').read_text())
+          overlay=json.loads(Path('public/data/atlas/trail-sat-verified-references-v1.json').read_text())
+          assert a["releaseChannel"]=="PAT_OSM_VERIFIED_REF_PHYSICAL_EVIDENCE_G0_V1"
+          assert a["counts"]["existingG1SourceRefsSampled"]==len(overlay["records"])
+          assert a["counts"]["verifiedPATOSMPhysicalConnections"]==0
+          assert a["counts"]["existingG1SourceRefsSampled"]>=20
+          assert a["quality"]["PAT_OSMGraphConnectionVerified"] is False
+          assert a["quality"]["publicationAllowed"] is False
+          assert a["quality"]["routingAllowed"] is False
+          assert a["isPublished"] is False
+          assert a["routeCatalogueModified"] is False
+          assert all(row["quality"]["PAT_OSMPhysicalConnectionVerified"] is False
+                     for row in a["review"])
+          print('PAT-OSM node evidence G0, original sources:',a["counts"])
+          print('Unresolved source/geometry review:',
+                [(r["SATOriginalNumber"],r["reviewStatus"])
+                 for r in a["review"] if r["reviewStatus"] != "triple_source_geometry_candidate_review"])
+          PY
+          test -z "$(git status --porcelain -- public/ src/)"
+      - name: Keep only private workflow artifacts, not new public route pages
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pat-osm-source-node-evidence-g0
+          path: |
+            build/trail-pat-siat-g0-source-audit/
+            build/trail-pat-siat-g0-geometry/
+            build/sat-trails-g0-source-audit/
+            build/pat-sat-geometry-crosswalk-g0/
+            build/trail-network-g0-pilot/
+            build/pat-osm-physical-evidence-g0/
+          retention-days: 14
+          if-no-files-found: warn
