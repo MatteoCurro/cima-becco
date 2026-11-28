@@ -1,0 +1,180 @@
+{
+  "schemaVersion": "1.0",
+  "purpose": "Dolomiti Brenta Trek: source-verified 11 main stages and 7 official variants, independent stage identity and source-specific technical facts",
+  "sourceOverview": "https://www.dolomitibrentatrek.it/it/dolomiti-brenta-trek",
+  "sourceSafetyAlerts": "https://www.dolomitibrentatrek.it/it/news",
+  "expectedMainStages": 11,
+  "expectedVariants": 7,
+  "checkedOn": "2026-11-28",
+  "stages": [
+    {
+      "sourceStageId": "DBT 01",
+      "number": 1,
+      "type": "source_published_stage",
+      "from": "Rifugio Peller",
+      "to": "Bivacco Costanzi",
+      "sourceUrl": "https://www.dolomitibrentatrek.it/it/tappa-1-rifugio-peller-bivacco-costanzi",
+      "sourceScope": "source_detail_dbt"
+    },
+    {
+      "sourceStageId": "DBT 02",
+      "number": 2,
+      "type": "source_published_stage",
+      "from": "Bivacco Costanzi",
+      "to": "Rifugio Graffer",
+      "sourceUrl": "https://www.dolomitibrentatrek.it/it/tappa-2-bivacco-costanzi-rifugio-graffer",
+      "sourceScope": "source_detail_dbt"
+    },
+    {
+      "sourceStageId": "DBT 03",
+      "number": 3,
+      "type": "source_published_stage",
+      "from": "Rifugio Graffer",
+      "to": "Rifugio Tuckett",
+      "sourceUrl": "https://www.dolomitibrentatrek.it/it/-tappa-3-rifugio-graffer-rifugio-tuckett",
+      "sourceScope": "source_detail_dbt"
+    },
+    {
+      "sourceStageId": "DBT 04",
+      "number": 4,
+      "type": "source_published_stage",
+      "from": "Rifugio Tuckett",
+      "to": "Rifugio ai Brentei",
+      "sourceUrl": "https://www.dolomitibrentatrek.it/it/tappa-4-rifugio-tuckett-rifugio-ai-brentei",
+      "sourceScope": "source_detail_dbt"
+    },
+    {
+      "sourceStageId": "DBT 05",
+      "number": 5,
+      "type": "source_published_stage",
+      "from": "Rifugio ai Brentei",
+      "to": "Rifugio XII Apostoli",
+      "sourceUrl": "https://www.dolomitibrentatrek.it/it/tappa-5-rifugio-ai-brentei-rifugio-xii-apostoli",
+      "sourceScope": "source_detail_dbt"
+    },
+    {
+      "sourceStageId": "DBT 06",
+      "number": 6,
+      "type": "source_published_stage",
+      "from": "Rifugio XII Apostoli",
+      "to": "Rifugio S. Agostini",
+      "sourceUrl": "https://www.dolomitibrentatrek.it/it/tappa-6-rifugio-xii-apostoli-rifugio-s-agostini",
+      "sourceScope": "source_detail_dbt"
+    },
+    {
+      "sourceStageId": "DBT 07",
+      "number": 7,
+      "type": "source_published_stage",
+      "from": "Rifugio S. Agostini",
+      "to": "Rifugio Tosa Pedrotti",
+      "sourceUrl": "https://www.dolomitibrentatrek.it/it/-tappa-7-rifugio-s-agostini-rifugio-tosa-pedrotti",
+      "sourceScope": "source_detail_dbt"
+    },
+    {
+      "sourceStageId": "DBT 08",
+      "number": 8,
+      "type": "source_published_stage",
+      "from": "Rifugio Tosa Pedrotti",
+      "to": "Malga Spora",
+      "sourceUrl": "https://www.dolomitibrentatrek.it/it/tappa-8-rifugio-tosa-pedrotti-malga-spora",
+      "sourceScope": "source_detail_dbt"
+    },
+    {
+      "sourceStageId": "DBT 09",
+      "number": 9,
+      "type": "source_published_stage",
+      "from": "Malga Spora",
+      "to": "Malga Flavona",
+      "sourceUrl": "https://www.dolomitibrentatrek.it/it/-tappa-9-malga-spora-malga-flavona",
+      "sourceScope": "source_detail_dbt"
+    },
+    {
+      "sourceStageId": "DBT 10",
+      "number": 10,
+      "type": "source_published_stage",
+      "from": "Malga Flavona",
+      "to": "Agritur Malga Tuena",
+      "sourceUrl": "https://www.dolomitibrentatrek.it/it/tappa-10-malga-flavona-agritur-malga-tuena",
+      "sourceScope": "source_detail_dbt"
+    },
+    {
+      "sourceStageId": "DBT 11",
+      "number": 11,
+      "type": "source_published_stage",
+      "from": "Agritur Malga Tuena",
+      "to": "Rifugio Peller",
+      "sourceUrl": "https://www.dolomitibrentatrek.it/it/tappa-11-agritur-malga-tuena-rifugio-peller",
+      "sourceScope": "source_detail_dbt"
+    },
+    {
+      "sourceStageId": "DBT 03A",
+      "number": 3,
+      "type": "documented_variant",
+      "from": "Rifugio Graffer",
+      "to": "Malga Spora",
+      "sourceUrl": "https://www.dolomitibrentatrek.it/it/dolomiti-brenta-trek",
+      "sourceScope": "official_overview_row",
+      "mainStageSlug": "tappa-dbt-03"
+    },
+    {
+      "sourceStageId": "DBT 03B",
+      "number": 3,
+      "type": "documented_variant",
+      "from": "Rifugio Graffer",
+      "to": "Malga Flavona",
+      "sourceUrl": "https://www.dolomitibrentatrek.it/it/variante-tappa-3-rif-graffer-malga-flavona",
+      "sourceScope": "source_detail_dbt",
+      "mainStageSlug": "tappa-dbt-03"
+    },
+    {
+      "sourceStageId": "DBT 03C",
+      "number": 3,
+      "type": "documented_variant",
+      "from": "Rifugio Graffer",
+      "to": "Agritur Malga Tuena",
+      "sourceUrl": "https://www.dolomitibrentatrek.it/it/-variante-tappa-3-rif-graffer-agritur-malga-tuena",
+      "sourceScope": "source_detail_dbt",
+      "mainStageSlug": "tappa-dbt-03"
+    },
+    {
+      "sourceStageId": "DBT 05A",
+      "number": 5,
+      "type": "documented_variant",
+      "from": "Rifugio Brentei",
+      "to": "Rifugio Tosa Pedrotti",
+      "sourceUrl": "https://www.dolomitibrentatrek.it/it/-variante-tappa-5-rif-brentei-rif-tosa-pedrotti",
+      "sourceScope": "source_detail_dbt",
+      "mainStageSlug": "tappa-dbt-05"
+    },
+    {
+      "sourceStageId": "DBT 08A",
+      "number": 8,
+      "type": "documented_variant",
+      "from": "Rifugio Tosa Pedrotti",
+      "to": "Rifugio ai Brentei",
+      "sourceUrl": "https://www.dolomitibrentatrek.it/it/-variante-tappa-8-rif-tosa-pedrotti-rif-brentei",
+      "sourceScope": "source_detail_dbt",
+      "mainStageSlug": "tappa-dbt-08"
+    },
+    {
+      "sourceStageId": "DBT 10A",
+      "number": 10,
+      "type": "documented_variant",
+      "from": "Malga Flavona",
+      "to": "Rifugio Graffer",
+      "sourceUrl": "https://www.visittrentino.info/it/guida/tour/dbt-variante-tappa-10-malga-flavona-rifugio-graffer_tour_46003582",
+      "sourceScope": "source_detail_visittrentino",
+      "mainStageSlug": "tappa-dbt-10"
+    },
+    {
+      "sourceStageId": "DBT 11A",
+      "number": 11,
+      "type": "documented_variant",
+      "from": "Agritur Malga Tuena",
+      "to": "Rifugio Graffer",
+      "sourceUrl": "https://www.visittrentino.info/it/guida/tour/dbt-variante-tappa-11-agritur-malga-tuena-rifugio-graffer_tour_46003797",
+      "sourceScope": "source_detail_visittrentino",
+      "mainStageSlug": "tappa-dbt-11"
+    }
+  ]
+}
