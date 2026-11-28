@@ -4,6 +4,56 @@
 **Specifica superiore e vincolante:** [MODELLO_METADATI_E_LAYOUT.md](MODELLO_METADATI_E_LAYOUT.md). Il presente piano organizza i lavori e NON cambia la tassonomia o le regole canoniche.  
 **UI:** [ARCHITECTURE.md](ARCHITECTURE.md); un solo sistema di ricerca, mappa, dettaglio e filtri.
 
+## Backlog operativo isolato — Sezioni CAI, società FASI, palestre (ricerca fonti 28/11/2026)
+
+> **Non è il prossimo importer da eseguire adesso:** rete sentieristica, itinerari, Alte Vie e ferrate restano in corso e NON si cambiano workflow, script, dipendenze o schedule attuali. Questo blocco è un **contratto pronto per lo sviluppo**, con fonti effettivamente osservate; l'attivazione avverrà per nuova pipeline indipendente, dopo collaudo.
+
+**Specifica dati superiore:** [Bibbia canonica §34](MODELLO_METADATI_E_LAYOUT.md) per \`organization\`, gerarchie, proprietà e palestre; [Bibbia Community](COMMUNITY_PROFILI_E_SOCIAL.md) per rivendicazioni gratuite, calendario, diario d'arrampicata, privacy e contribuzioni. **Una organizzazione CAI o FASI non è automaticamente una sede sportiva, un rifugio o una persona; un record di fonte non è una scheda G2.**
+
+### Fonti effettivamente esaminate — e livello di prova
+
+| Fonte, URL e prova | Campi constatati / modalità | Stato, limiti, uso |
+| --- | --- | --- |
+| CAI [sezioni e sottosezioni](https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/) | Directory pubblica; pagina visibile, ma la lettura HTML semplificata non enumera tutti i record (contenuti dinamici) | **DISCOVERY NON COMPLETA**: da verificare risposta HTML/API, JS paginazione, ID e sottosezioni con sonda di rete su runner; NON dichiarare import nazionale |
+| CAI [servizio JSON su codice noto](https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220008&tipo=sezione) | **Letto campione Padova**: array con \`generiche\`/\`indirizzi\`, \`titlePage\`, \`contents[].datas[]\`; email, PEC, telefono, regione, sito, fondazione, orari HTML, indirizzo; avviso numero iscritti riferito a ultimo tesseramento | **READ PER-RECORD VERIFICATA**. \`codice=9220008\` è solo ID osservato; non inferire codici consecutivi né API enumeration, non raccogliere direttivi personali o anagrafi soci |
+| CAI [sito sezione Vicenza](https://organizzazione.cai.it/sez-vicenza/), [corsi/eventi](https://organizzazione.cai.it/sez-vicenza/2026/11/corsi-scuola-conforto/) | Sito ufficiale e annunci datati, post/contatti | **ARRICCHIMENTO DOCUMENTALE**. Non assumere \`wp-json\` accessibile in tutte le istanze senza test; estrarre solo eventi con date/organizzatore e licenze compatibili |
+| CAI [archivio sezione Mestre](https://archivio.cai.it/sezione/mestre/) | Dati istituzionali in pagine archiviate | **STORICO / CANDIDATI**, non stato corrente né feed di sincronizzazione |
+| FASI [lista nazionale](https://fasi.web.coninet.it/societ%C3%A0.html), [pagina successiva](https://fasi.web.coninet.it/societ%C3%A0/societa.html?layout=elenco&start=140) | **Letti** record ASD/SSD con nome, indirizzo dichiarato, telefono, email e sito ove presenti; paginazione \`?layout=elenco&start=N\` osservata | **HTML PAGINATO VERIFICATO**, ma non run completa del catalogo o API stabile. Parsing di heading \`h3\` + campi adiacenti previa verifica DOM reale; codice/numero pagina non sono ID società |
+| FASI [Veneto](https://fasi.web.coninet.it/veneto/societa-veneto.html) | **Letti** riferimenti a King Rock, Cortina 360, altre ASD e recapiti | **CONTROLLO REGIONALE**, serve cross-check per coverage, non secondo master da sommare |
+| OSM [\`sport=climbing\`](https://wiki.openstreetmap.org/wiki/Tag:sport%3Dclimbing), \`leisure=sports_centre|sports_hall\` | Tag schede fisiche climbing e geometrie di sedi **se realmente presenti** | **FONTE CANDIDATA PER PALESTRE FISICHE**; non confondere una falesia \`sport=climbing\` con indoor, né società FASI con impianto; ODbL |
+| Siti ufficiali palestre/CAI | Orari, discipline, corsi, loghi, modifiche sedi e avvisi | **ENRICHMENT** con verifica per singolo sito, rispetto robots/licenze, time validity; niente scraping indiscriminato |
+
+**Prova reale ≠ test esecuzione autonoma:** i link sopra sono stati letti e i campi descritti; il **pilot automatico Python/Actions da GitHub runner deve ancora essere implementato ed eseguito**. Non affermare 829 record CAI attuali sulla base delle 521 sezioni e 308 sottosezioni del rapporto 2024. Non affermare numero nazionale palestre da un elenco di società.
+
+### Tre interventi tecnici condensati
+
+**1 — Sonda CAI/FASI e schema reale nello stesso pacchetto (solo staging).** Creare adapter indipendenti, con reuse di client HTTP, retries/caching, registry e audit esistenti:
+- \`scripts/import_cai_organizations_v1.py --pilot --dry-run\`: prima \`source discovery\`, poi richiesta per **codici CAI già enumerati e verificati**; testare Padova \`tipo=sezione, codice=9220008\`, validazione del JSON e schema reali; campionare organizzazioni/sottosezioni e le gerarchie soltanto con codici e fonti accertate. In assenza lista affidabile, fermare **solo il batch nazionale CAI**, non FASI.
+- \`scripts/import_fasi_facilities_v1.py --pilot --dry-run\`: seguire link della paginazione FASI e \`start\` osservati, senza inventare pageSize; limitare richieste con cap, deduplicare per chiavi fonte e **non** per nome normalizzato; classificare ASD/SSD come \`organization\`; candidate facility con OSM + sito ufficiale, match multisegnale e review.
+- Un unico \`raw manifest\` con URL finale, status, retrievedAt, ETag/Last-Modified, hash del payload, conteggio e versioni adapter; snapshot minimizzati, niente file privati/recapiti personali e rispetto condizioni di riuso; \`review.json\`, \`normalized.json\`, \`report.json\` riproducibili. **Adattatori indipendenti:** errore CAI non blocca FASI, e viceversa.
+
+**2 — Pubblicazione Atlas e relazioni (nessuna dipendenza da Supabase).** Usare \`organizationId\` stabile e \`facilityId\` separato; rispettare fonte/licenza per nome, indirizzo, sito, foto, asset; \`parent_of/affiliated_with/owned_by/managed_by\` solo con fonte specifica. Dedup \`sourceKey\` e matching umano su collisioni, no \`near⇒owned_by\`. Pubblicare una proiezione \`public/data/atlas/\` per soli G1/G2 approvati, con pagina noindex per incomplete e SEO G2 con media/relazioni valide. Integrare nel template comune: sezioni e rifugi collegati, palestra e società gestore. Non esporre dichiarazioni di proprietà non verificate. Nulla nel catalogo statico dei sentieri viene sovrascritto.
+
+**3 — Promozione automatica delle due pipeline validate.** Implementare **un workflow isolato** \`.github/workflows/import-organizations-v1.yml\` con \`workflow_dispatch\` finché mancano prove. Dopo un pilot con report, review e gate superati, abilitare \`schedule\` per la fonte specifica e \`--publish\` da flag esplicito; preferire un job per CAI e uno per FASI, con \`concurrency\` distinta e nessuna dipendenza reciproca. Cron suggeriti (da aggiustare su costi/permessi): CAI **settimanale soltanto dopo enumerazione**; FASI **settimanale** dopo traversal validato; enrichment siti ogni **30 giorni**; eventi **giornalieri solo** se feed strutturato affidabile/permesso. Evitare aggiornare tutte le sezioni ogni ora: lo storico cambia poco. Continuare automaticamente dopo il primo pilot, senza ulteriori approvazioni ripetitive quando test e vincoli rimangono verdi; richieste conflittuali restano nella coda \`review\`.
+
+### Gate unificato (condizione per il passaggio manuale → scheduled)
+
+- **Fonte:** HTTP 200 su campioni con parsing valido e paginazione verificata, campi reali presenti e metodi di enumerazione/codici CAI certificati oppure scope CAI limitato a ID accertati; licenza/permessi di riuso documentati.
+- **Identità:** almeno **10 verifiche eterogenee per fonte** (o tutta la popolazione se minore), **zero merge falsi**, società FASI non confusa con palestra, sottosezioni non «promosse» a sezioni, proprietà rifugi solo con documento univoco; resto dei conflitti in \`review\`.
+- **Idempotenza:** stesso snapshot eseguito due volte → stessi hash delle proiezioni; nessun nuovo commit se dati invariati, niente cambio slug/ID non esplicito, guardia contro cali anomali e cancellazioni di massa.
+- **Qualità:** \`sourceCount, parsedCount, uniqueSourceKeys, new, updated, unchanged, duplicate, missing, rejected, conflict, orphanCandidate, feedStatus, runtime, version, checkedAt, licence\` nel report; test Python fixture errori 403/429/5xx/HTML cambiato e regressioni GitHub Pages/SEO.
+- **Pubblicazione:** unica PR o commit controllato dei soli dati pubblicabili; trigger Pages esplicito dopo commit \`GITHUB_TOKEN\` (**push con quel token non innesca automaticamente deploy**), controllo di esito; retention artifact ridotta e raw snapshot persistente se permesso.
+- **Recupero:** 403/429, feed non raggiungibile, mutazioni massive, mismatch schema o QA fallita → **fail-closed** e riuso della versione pubblica precedente, notifica/report; ripresa alla schedulazione successiva senza bloccare gli altri importatori.
+- **Sicurezza CI:** permessi read-only per sonda, \`contents:write\` solo per publish, timeout/caps/retry controllati; nessun dato di account/claim, chiave API privata, CSV di utenti o foto non licenziata nel repository pubblico.
+
+### Cosa resta volutamente fuori dal job di import
+
+**Claim gratuito e calendario editoriale:** backend community separato, scope organizzazione, permessi, moderazione, revoca; non commit della richiesta del gestore. I dati organizzativi validati possono essere aggiornati in Atlas tramite proposte con audit. Il diario \`climb_tick\` e il catalogo \`indoor_setting\` vivono nella Community con versioni dei tracciati; i loro dati non transitano negli importatori CAI/FASI e non creano permalink SEO di singoli blocchi indoor. Tutte le feature gratuite, donazioni facoltative **fuori** dalla verifica/claim. Indicazioni operative complete in [COMMUNITY_PROFILI_E_SOCIAL.md](COMMUNITY_PROFILI_E_SOCIAL.md) §§4–12.
+
+**Registro stato iniziale:** CAI \`discovery-pending\` / \`read-single-record-verified\`; FASI \`html-pagination-read-verified\` / \`national-crawl-pending\`; OSM \`candidate-facilities\`; nessun workflow/cron nuovo attivo. Non inventare numeri di import.
+
+---
+
 ## Chiusura tecnica del capitolo laghi — G1 puntuali, Commons e handoff (28/11/2026)
 
 **Preesistenze senza regressioni:** 396 contorni regionali WFS pubblici in mappa, 331 schede di censimento G0 non indicizzate e 42 geometrie trattenute per QA. Due dossier G2 su 6 poligoni OSM identitariamente ricongiunti. **Nessuna somma** tra fonti per stimare laghi fisici unici. Non modificare ora l'importatore sentieri/ferrate.
