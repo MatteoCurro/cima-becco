@@ -1,0 +1,74 @@
+"""CAI Sentiero Italia source card, stage detail and publisher gate regression."""
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"scripts"))
+import import_cai_sentiero_italia_v1 as cai
+import assemble_treks as asm
+
+def list_markup(count=210):
+    return "<main>"+"".join(
+        "<article><span>Escursionismo</span><h2>SI Z%03d</h2>"
+        "<p>Paese %d → Rifugio %d</p>"
+        '<a href="/track/si-z%03d/">Visualizza</a></article>'%(n,n,n+1,n)
+        for n in range(1,count+1))+"</main>"
+
+class CaiStagesTests(unittest.TestCase):
+    def test_cai_public_index_accepts_only_verified_urls_and_source_ids(self):
+        rows=cai.discover_index(list_markup().encode())
+        self.assertEqual(len(rows),210)
+        self.assertEqual(rows[0]["sourceStageId"],"SI Z001")
+        self.assertEqual(rows[-1]["sourceOrder"],210)
+        self.assertEqual(rows[0]["from"],"Paese 1")
+        self.assertEqual(rows[0]["to"],"Rifugio 2")
+        self.assertEqual(rows[0]["slug"],"tappa-si-z001")
+        with self.assertRaisesRegex(ValueError,"too few"):
+            cai.discover_index(list_markup(12).encode())
+
+    def test_cai_detail_parses_facts_without_copying_protected_prose(self):
+        row=cai.discover_index(list_markup().encode())[0]
+        detail=b'''<article>
+          <a href="https://r3-it.storage.cloud.it/gpx/sicai-z001.gpx">Download GPX</a>
+          <p>Region: Sardegna</p><p>City: Gallura</p>
+          <p>From: Paese 1</p><p>To: Rifugio 2</p>
+          <p>Distance: 13,5 km</p><p>Ascent: 505 m</p><p>Descent: 335 m</p>
+          <p>Duration Forward: 5 h 15 min</p>
+          <p>Original narrative remains on the official source page.</p>
+          </article>'''
+        result=cai.enrich_detail(row,detail)
+        self.assertTrue(result["detailVerified"])
+        self.assertEqual(result["reportedDistanceKm"],13.5)
+        self.assertEqual(result["reportedDurationMinutes"],315)
+        self.assertEqual(result["reportedGainM"],505)
+        self.assertEqual(result["sourceRegion"],"Sardegna")
+        self.assertTrue(result["gpxUrl"].endswith("sicai-z001.gpx"))
+        self.assertNotIn("Original narrative",str(result))
+        self.assertFalse(cai.enrich_detail(row,b"<p>From: Paese 1</p><p>To: Rifugio 2</p>")["detailVerified"])
+
+    def test_only_detailed_stages_become_pages_without_breaking_sat_sequence(self):
+        reg=json.loads(asm.REGISTRY.read_text(encoding="utf-8"))
+        src=json.loads(asm.STAGES.read_text(encoding="utf-8"))
+        projects=asm.build([],reg,src)
+        rows=cai.discover_index(list_markup().encode())
+        ready=cai.enrich_detail(rows[0],b"<p>Distance: 14 km</p>")
+        not_ready=rows[1]
+        h={"schemaVersion":"1.0","tracks":{},"projects":{
+            "sentiero-italia":[ready,not_ready]
+        }}
+        result=asm._attach_official_harvest(projects,h)
+        sicai=next(p for p in result if p["slug"]=="sentiero-italia")
+        self.assertEqual(len(sicai["documentedStages"]),19)
+        self.assertEqual(len({r["slug"] for r in sicai["documentedStages"]}),19)
+        s=next(x for x in sicai["documentedStages"] if x["sourceStageId"]=="SI Z001")
+        self.assertTrue(s["quality"]["stageIdentitySourceDocumented"])
+        self.assertEqual(s["previousStageSlug"],None)
+        self.assertEqual(s["nextStageSlug"],None)
+        # Existing SAT articles survive intact.
+        sat=next(x for x in sicai["documentedStages"] if x["sourceStageId"]=="SI C01")
+        self.assertEqual(sat["nextStageSlug"],"tappa-si-c02")
+
+if __name__=="__main__":
+    unittest.main()

@@ -5,6 +5,8 @@ on:
     paths:
       - scripts/assemble_treks.py
       - scripts/import_trekking_stage_gpx_v1.py
+      - scripts/import_cai_sentiero_italia_v1.py
+      - tests/test_import_cai_stage_v1.py
       - tests/test_import_trekking_stage_gpx_v1.py
       - scripts/trekking_source_registry_v1.json
       - scripts/trekking_stage_sources_v1.json
@@ -21,6 +23,8 @@ on:
     paths:
       - scripts/assemble_treks.py
       - scripts/import_trekking_stage_gpx_v1.py
+      - scripts/import_cai_sentiero_italia_v1.py
+      - tests/test_import_cai_stage_v1.py
       - tests/test_import_trekking_stage_gpx_v1.py
       - scripts/trekking_source_registry_v1.json
       - scripts/trekking_stage_sources_v1.json
@@ -49,6 +53,7 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_assemble_treks.py' -v
           python -m unittest discover -s tests -p 'test_import_trekking_stage_gpx_v1.py' -v
+          python -m unittest discover -s tests -p 'test_import_cai_stage_v1.py' -v
           python -m compileall -q scripts/assemble_treks.py
       - name: Real pilot against every existing route shard (no Overpass)
         run: |

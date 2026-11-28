@@ -1,0 +1,267 @@
+#!/usr/bin/env python3
+"""Incremental official CAI Sentiero Italia stage index, detail facts and GPX.
+
+Retains a large G0 source catalog separately from the G1 detail-backed stages.
+Each run checks the official index once and enriches a bounded batch of stage
+detail pages: incomplete records are NOT promoted into SEO stage pages.
+"""
+from __future__ import annotations
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import date
+from html import unescape
+from pathlib import Path
+from urllib.parse import urlparse
+import json
+import re
+import sys
+import time
+
+import import_trekking_stage_gpx_v1 as gp
+
+ROOT=Path(__file__).resolve().parents[1]
+REGISTRY=ROOT/"public"/"data"/"atlas"/"official-trek-stage-harvest-v1.json"
+SAT=ROOT/"scripts"/"trekking_stage_sources_v1.json"
+INDEX="https://sentieroitalia.cai.it/il-sentiero/schede-tappa/"
+STAGE_RE=re.compile(r"^SI\s+([A-Z])(\d{2,3}[A-Z0-9]*)$",re.I)
+TRACK_PATH=re.compile(r"^/track/(si-[a-z0-9-]+)/?$",re.I)
+MAX_DETAILS_PER_RUN=90
+
+def _item_code(label):
+    m=STAGE_RE.fullmatch(gp.clean(label))
+    if not m:
+        return None
+    return "SI "+m.group(1).upper()+m.group(2).upper()
+
+def discover_index(html):
+    tokens=gp.parse_html(html)
+    stages=[]
+    seen={}
+    for i,(typ,label,href) in enumerate(tokens):
+        if typ!="link" or "visualizza" not in label.casefold():
+            continue
+        try:
+            url=gp.verified_url(INDEX,href)
+        except ValueError:
+            continue
+        if urlparse(url).hostname!="sentieroitalia.cai.it":
+            continue
+        match=TRACK_PATH.fullmatch(urlparse(url).path)
+        if not match:
+            continue
+        context=[value for kind,value,_ in tokens[max(0,i-14):i]
+                 if kind=="text" and value]
+        ids=[(k,_item_code(x)) for k,x in enumerate(context) if _item_code(x)]
+        if not ids:
+            continue
+        pos,sid=ids[-1]
+        # Link target and source ID must agree. No guessed IDs.
+        if match.group(1).casefold() != sid.casefold().replace(" ","-"):
+            continue
+        pair=next((s for s in context[pos+1:] if "→" in s),None)
+        start=end=None
+        if pair:
+            pieces=pair.split("→",1)
+            if len(pieces)==2 and all(gp.clean(x) for x in pieces):
+                start,end=[gp.clean(x) for x in pieces]
+        if sid in seen:
+            if seen[sid]["sourceUrl"]!=url:
+                raise ValueError("CAI stage ID points to two official URLs: "+sid)
+            continue
+        number_match=re.search(r"\d+",sid)
+        if not number_match:
+            continue
+        row={
+            "sourceStageId":sid,"number":int(number_match.group()),
+            "slug":"tappa-"+sid.casefold().replace(" ","-"),
+            "type":"source_published_stage",
+            "sourceProvider":"Club Alpino Italiano — Sentiero Italia CAI",
+            "sourceIndex":INDEX,"sourceUrl":url,
+            "sourceOrder":len(stages)+1,
+            "from":start,"to":end,
+            "sourceRegionGroup":sid.split(" ")[1][0],
+        }
+        seen[sid]=row
+        stages.append(row)
+    if len(stages)<200:
+        raise ValueError("CAI index returned too few independently linked stage cards: %d" % len(stages))
+    return stages
+
+def _read_value(tokens, name):
+    """Return a factual field from a CAI detail page, not the page narrative."""
+    sought=name.casefold().rstrip(":")
+    values=[v for typ,v,_ in tokens if typ=="text" and v.strip()]
+    for i,value in enumerate(values):
+        clean=gp.clean(value)
+        lower=clean.casefold()
+        if lower==sought+":" or lower==sought:
+            return gp.clean(values[i+1]) if i+1<len(values) else None
+        if lower.startswith(sought+":"):
+            rest=clean[len(name)+1:].strip()
+            if rest:
+                return rest
+    return None
+
+def _metric_number(value):
+    if not value:
+        return None
+    m=re.search(r"(\d+(?:[.,]\d+)?)",value)
+    return float(m.group(1).replace(",",".")) if m else None
+
+def _duration_minutes(value):
+    if not value:
+        return None
+    hour=re.search(r"(\d+)\s*h\b",value,re.I)
+    minute=re.search(r"(\d+)\s*min\b",value,re.I)
+    total=(int(hour.group(1))*60 if hour else 0)+(int(minute.group(1)) if minute else 0)
+    return total if 10<=total<=1800 else None
+
+def _gpx_link(source,body,tokens):
+    urls=[]
+    for typ,label,href in tokens:
+        if typ!="link" or not ("gpx" in label.casefold() or
+                                 re.search(r"\.gpx(?:[?#]|$)",href or "",re.I)):
+            continue
+        try:
+            url=gp.verified_url(source,href)
+        except ValueError:
+            continue
+        if urlparse(url).path.lower().endswith(".gpx"):
+            urls.append(url)
+    # Some official pages store the track URL as a JSON attribute rather
+    # than an anchor: only an exact absolute GPX URL is accepted.
+    if not urls:
+        raw=unescape(body.decode("utf-8","replace")).replace("\\/","/")
+        for candidate in re.findall(r"https?://[^'\"<>\s\\]+?\.gpx(?:\?[^'\"<>\s\\]*)?",raw,re.I):
+            try:
+                urls.append(gp.verified_url(source,candidate))
+            except ValueError:
+                continue
+    return urls[0] if len(set(urls))==1 else None
+
+def enrich_detail(row,body):
+    tokens=gp.parse_html(body)
+    output=dict(row)
+    for label,key in (("From","from"),("To","to"),("Region","sourceRegion"),
+                      ("City","sourceMunicipality")):
+        field=_read_value(tokens,label)
+        if field:
+            output[key]=field
+    km=_metric_number(_read_value(tokens,"Distance"))
+    up=_metric_number(_read_value(tokens,"Ascent"))
+    down=_metric_number(_read_value(tokens,"Descent"))
+    duration=_duration_minutes(_read_value(tokens,"Duration Forward"))
+    if km is not None and .1<=km<=100:
+        output["reportedDistanceKm"]=km
+    if up is not None and up<=7000:
+        output["reportedGainM"]=round(up)
+    if down is not None and down<=7000:
+        output["reportedLossM"]=round(down)
+    if duration is not None:
+        output["reportedDurationMinutes"]=duration
+    gp_url=_gpx_link(row["sourceUrl"],body,tokens)
+    if gp_url:
+        output["gpxUrl"]=gp_url
+    # To qualify as G1, both endpoints and a real factual metric must be
+    # observed in the stage's own official detail (index alone is G0).
+    output["detailVerified"]=bool(output.get("from") and output.get("to") and
+                                   ("reportedDistanceKm" in output or
+                                    "reportedDurationMinutes" in output))
+    if output["detailVerified"]:
+        output["detailCheckedOn"]=date.today().isoformat()
+    return output
+
+def stage_priority(row):
+    # Alpine regions first, while keeping the source's exact internal order.
+    prefix=row["sourceStageId"].split(" ")[1][0]
+    priority=0 if prefix in "ABC" else 1
+    return (priority,row["sourceOrder"])
+
+def run(write=False, max_details=MAX_DETAILS_PER_RUN,
+        output=REGISTRY, fetcher=gp.fetch, tracks_dir=gp.TRACKS):
+    if max_details<1 or max_details>200:
+        raise ValueError("Bounded rate limit: choose 1..200 detail pages")
+    prior={"schemaVersion":"1.0","projects":{},"tracks":{}}
+    if output.is_file():
+        prior=json.loads(output.read_text(encoding="utf-8"))
+    if prior.get("schemaVersion")!="1.0":
+        raise ValueError("Unexpected official harvest schema")
+    old={r["sourceStageId"]:r for r in
+         prior.get("projects",{}).get("sentiero-italia",[])}
+    errors=[]
+    try:
+        source=discover_index(fetcher(INDEX,max_bytes=6_000_000))
+    except Exception as exc:
+        if not old:
+            raise
+        errors.append("CAI index: "+str(exc))
+        source=sorted(old.values(),key=lambda x:x.get("sourceOrder",99999))
+    all_rows={}
+    for row in source:
+        saved=old.get(row["sourceStageId"],{})
+        if saved.get("sourceUrl")!=row["sourceUrl"]:
+            saved={}
+        # Keep verified detail facts during source outages.
+        all_rows[row["sourceStageId"]]={**row,**{
+            k:v for k,v in saved.items() if k not in ("sourceOrder","sourceIndex")}}
+    pending=[row for row in all_rows.values() if not row.get("detailVerified")]
+    pending.sort(key=stage_priority)
+    # The original 18 SAT stages already have independent, source-checked
+    # descriptions; CAI matching rows are still indexed but not auto-promoted.
+    sat_source=json.loads(SAT.read_text(encoding="utf-8"))["projects"]
+    known={r["sourceStageId"] for v in sat_source.values()
+           for r in v["mainStages"]+v["variants"]}
+    chosen=[r for r in pending if r["sourceStageId"] not in known][:max_details]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        futures={pool.submit(fetcher,s["sourceUrl"]):s for s in chosen}
+        for future in as_completed(futures):
+            s=futures[future]
+            try:
+                enriched=enrich_detail(s,future.result())
+                if not enriched["detailVerified"]:
+                    errors.append(s["sourceStageId"]+": official detail missing metric/endpoints")
+                all_rows[s["sourceStageId"]]=enriched
+            except Exception as exc:
+                errors.append(s["sourceStageId"]+": "+str(exc))
+    tracks=dict(prior.get("tracks",{}))
+    candidates=[row for row in all_rows.values()
+                if row.get("detailVerified") and row.get("gpxUrl") and
+                "sentiero-italia|"+row["sourceStageId"] not in tracks]
+    candidates.sort(key=stage_priority)
+    # Download only the bounded detail subset: no 500-file request burst.
+    selected=candidates[:max_details]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        futures=[pool.submit(gp.download_track,"sentiero-italia",s,tracks,
+                             write,tracks_dir) for s in selected]
+        for future in as_completed(futures):
+            key,meta,error=future.result()
+            if meta:
+                tracks[key]=meta
+            if error:
+                errors.append(key+": "+error)
+    projects=dict(prior.get("projects",{}))
+    projects["sentiero-italia"]=sorted(
+        all_rows.values(),key=lambda x:x["sourceOrder"])
+    result={"schemaVersion":"1.0","projects":projects,
+            "tracks":dict(sorted(tracks.items()))}
+    if write and (not output.exists() or
+                  json.loads(output.read_text(encoding="utf-8"))!=result):
+        output.parent.mkdir(parents=True,exist_ok=True)
+        output.write_text(json.dumps(result,ensure_ascii=False,
+            sort_keys=True,indent=2)+"\n",encoding="utf-8")
+    print(json.dumps({
+        "caiIndexEntries":len(all_rows),
+        "caiDetailed":sum(bool(x.get("detailVerified")) for x in all_rows.values()),
+        "caiNewlyAttempted":len(chosen),
+        "caiTrackCount":sum(k.startswith("sentiero-italia|") for k in tracks),
+        "issues":len(errors),"examples":errors[:8],
+        "write":write
+    },ensure_ascii=False))
+    return result,errors
+
+if __name__=="__main__":
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--write",action="store_true")
+    parser.add_argument("--max-details",type=int,default=MAX_DETAILS_PER_RUN)
+    args=parser.parse_args()
+    run(write=args.write,max_details=args.max_details)

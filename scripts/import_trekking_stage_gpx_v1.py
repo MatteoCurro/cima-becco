@@ -10,7 +10,7 @@ from __future__ import annotations
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from threading import Lock
-from datetime import date
+from datetime import date, timedelta
 from hashlib import sha256
 from html.parser import HTMLParser
 from math import asin, cos, radians, sin, sqrt
@@ -40,6 +40,18 @@ GTA_INDEX = (
 SAT_REQUEST_INTERVAL = 12.0
 SAT_LOCK = Lock()
 SAT_LAST_REQUEST = [0.0]
+CAI_REQUEST_INTERVAL = 1.5
+CAI_LOCK = Lock()
+CAI_LAST_REQUEST = [0.0]
+
+def pace_cai_request():
+    with CAI_LOCK:
+        now = time.monotonic()
+        delay = CAI_REQUEST_INTERVAL - (now - CAI_LAST_REQUEST[0])
+        if delay > 0:
+            time.sleep(delay)
+        CAI_LAST_REQUEST[0] = time.monotonic()
+
 
 def pace_sat_request():
     with SAT_LOCK:
@@ -51,7 +63,9 @@ def pace_sat_request():
 
 ALLOWED_HOSTS = {"www.regione.vda.it", "regione.vda.it",
                  "www.piemonteoutdoor.it", "piemonteoutdoor.it",
-                 "sentieri.sat.tn.it"}
+                 "sentieri.sat.tn.it",
+                 "sentieroitalia.cai.it",
+                 "r3-it.storage.cloud.it"}
 # The regional site has one actual GPX for each of these published stages.
 CAMMINO_PAIRS = (
     ("Pont-Saint-Martin", "Lillianes"), ("Lillianes", "Fontainemore"),
@@ -123,6 +137,8 @@ def fetch(url, max_bytes=3_000_000, timeout=20):
     verified_url(url, url)
     if urlparse(url).hostname == "sentieri.sat.tn.it":
         pace_sat_request()
+    if urlparse(url).hostname == "sentieroitalia.cai.it":
+        pace_cai_request()
     request = Request(url, headers={
         "User-Agent": "CimaBecco-StageAtlas/1.0 (+https://www.cimabecco.it/)",
         "Accept": "text/html,application/gpx+xml,application/xml,text/xml,*/*",
@@ -257,7 +273,7 @@ def _read_points(parent, name):
             continue
         lat = float(p.attrib["lat"])
         lon = float(p.attrib["lon"])
-        if not (40 <= lat <= 49 and 4 <= lon <= 17):
+        if not (35 <= lat <= 49.5 and -1 <= lon <= 19):
             raise ValueError("Coordinate outside supported Alps/Italian coverage")
         elevation = next((q.text for q in p if q.tag.rsplit("}", 1)[-1] == "ele"), None)
         alt = float(elevation) if elevation not in ("", None) else None
@@ -361,7 +377,7 @@ def download_track(project, stage, prior, write, tracks_dir=TRACKS):
     except Exception as exc:
         return key, prior.get(key), str(exc)
 
-def get_sources(sat_file=SAT, fetcher=fetch, only=None):
+def get_sources(sat_file=SAT, fetcher=fetch, only=None, cached_projects=None):
     stages = {}
     errors = []
     if only in (None, "cammino"):
@@ -371,6 +387,8 @@ def get_sources(sat_file=SAT, fetcher=fetch, only=None):
             errors.append("Cammino Balteo: " + str(exc))
     if only in (None, "gta"):
         gta = {}
+        old_gta={x["sourceStageId"]:x for x in
+                 (cached_projects or {}).get("gta-grande-traversata-alpi",[])}
         for index_url in GTA_INDEX:
             try:
                 listed = discover_gta(fetcher(index_url), index_url)
@@ -379,15 +397,28 @@ def get_sources(sat_file=SAT, fetcher=fetch, only=None):
                 errors.append("GTA index: " + str(exc))
         if gta:
             output = []
+            pending=[]
+            for stage in gta.values():
+                old=old_gta.get(stage["sourceStageId"],{})
+                checked=old.get("detailCheckedOn")
+                stale=bool(checked and checked < (date.today()-timedelta(days=30)).isoformat())
+                if (old.get("sourceUrl")==stage["sourceUrl"] and old.get("gpxUrl")
+                        and not stale):
+                    output.append({**stage,**old,
+                        "detailCheckedOn":old.get("detailCheckedOn") or date.today().isoformat()})
+                else:
+                    pending.append(stage)
             with ThreadPoolExecutor(max_workers=5) as pool:
-                futures = {pool.submit(fetcher, s["sourceUrl"]): s for s in gta.values()}
+                futures = {pool.submit(fetcher, s["sourceUrl"]): s for s in pending}
                 for future in as_completed(futures):
                     stage = futures[future]
                     try:
-                        output.append(enrich_gta(stage, future.result()))
+                        enriched=enrich_gta(stage, future.result())
+                        enriched["detailCheckedOn"]=date.today().isoformat()
+                        output.append(enriched)
                     except Exception as exc:
                         errors.append(stage["sourceStageId"] + ": " + str(exc))
-                        output.append(stage)
+                        output.append(old_gta.get(stage["sourceStageId"],stage))
             stages["gta-grande-traversata-alpi"] = sorted(
                 output, key=lambda s: (s["number"], s.get("type") == "documented_variant",
                                        s["sourceStageId"]))
@@ -413,7 +444,7 @@ def run(write=False, only=None, output=OUTPUT, tracks_dir=TRACKS, sat_file=SAT, 
         prior = json.loads(output.read_text(encoding="utf-8"))
         if prior.get("schemaVersion") != "1.0":
             raise ValueError("Unexpected prior trekking harvest schema")
-    observed, errors = get_sources(sat_file, fetcher, only)
+    observed, errors = get_sources(sat_file, fetcher, only, prior.get("projects"))
     projects = {k: list(v) for k, v in prior.get("projects", {}).items()}
     for project, rows in observed.items():
         if project not in ("cammino-balteo", "gta-grande-traversata-alpi"):
