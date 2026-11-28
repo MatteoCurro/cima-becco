@@ -1,5 +1,7 @@
 /**
- * Community storage: reviews, photos and GPX routes, shared through Supabase.
+ * Cima Becco: client Supabase per identità e preferiti privati.
+ * Le API della precedente community HillGPX rimangono presenti soltanto per
+ * riuso futuro, ma sono disabilitate da COMMUNITY_ARCHIVE_ENABLED.
  *
  * The browser talks to Supabase's REST and Storage APIs directly with the
  * project's *publishable* key. That key is meant to be public: row-level
