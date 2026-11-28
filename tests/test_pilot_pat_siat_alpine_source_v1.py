@@ -42,8 +42,14 @@ def synthetic_zip(member="folder/tracciati_alpini.dbf", data=None):
     buffer=BytesIO()
     with ZipFile(buffer,"w",compression=ZIP_DEFLATED) as z:
         z.writestr(member,data if data is not None else synthetic_dbf())
-        z.writestr("folder/tracciati_alpini.prj","PROJCS[\"RDN2008\"]")
-        z.writestr("folder/tracciati_alpini.shp",b"original-binary-source")
+        z.writestr("folder/tracciati_alpini.prj",
+                   'PROJCS["ETRS89 / UTM zone 32N",PARAMETER["central_meridian",9]]')
+        shp=bytearray(100)
+        struct.pack_into(">I",shp,0,9994)
+        struct.pack_into(">I",shp,24,50)
+        struct.pack_into("<I",shp,28,1000)
+        struct.pack_into("<I",shp,32,3)
+        z.writestr("folder/tracciati_alpini.shp",bytes(shp))
     return buffer.getvalue()
 
 
@@ -51,6 +57,8 @@ class PATSIATOfficialSourceG0(unittest.TestCase):
     def test_original_dbf_schema_and_raw_values_not_classified(self):
         result=inspect_archive(synthetic_zip())
         self.assertEqual(result["sourceEntryCount"],3)
+        self.assertEqual(result["sourceGeometryNativeCrs"],"EPSG:25832")
+        self.assertFalse(result["sourceCurrentSA_SAA_VFSubtypeVerified"])
         table=result["sourceDbfTables"][0]
         self.assertEqual(table["recordCountReportedByOriginalHeader"],1)
         self.assertEqual(table["sampleSize"],1)
