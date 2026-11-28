@@ -95,6 +95,23 @@ jobs:
           python -m unittest discover -s tests -p 'test_import_dbt_official_stages_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_cai_stage_v1.py' -v
           python -m compileall -q scripts/assemble_treks.py
+      - name: Temporary live pilot nine Merano stage source pages
+        run: |
+          python - <<'PY'
+          import json,sys
+          sys.path.insert(0,"scripts")
+          from import_trekking_stage_gpx_v1 import fetch
+          from import_merano_stages_v1 import run
+          projects,issues=run(fetch)
+          rows=projects.get("alta-via-merano",[])
+          print("MERANO LIVE PILOT",json.dumps({
+             "index":len(rows),
+             "g1":sum(bool(r.get("detailVerified")) for r in rows),
+             "gpxUrls":sum(bool(r.get("gpxUrl")) for r in rows),
+             "issues":issues},ensure_ascii=False))
+          assert len(rows)==9
+          assert sum(bool(r.get("detailVerified")) for r in rows)>=6
+          PY
       - name: Real pilot against every existing route shard (no Overpass)
         run: |
           mkdir -p build/trekking
