@@ -117,7 +117,9 @@ jobs:
           assert m['counts']['sourceWayIdsDeduplicated']==graph['counts']['waysAccepted']
           assert m['counts']['graphSegmentsFromUnion']==graph['counts']['graphSegments']
           assert m['counts']['originalOSMNodeCount']==graph['counts']['graphNodes']
-          assert m['counts']['overlapRepeatedWayAppearances']>=0
+          assert m['counts']['waysSeenInMultipleCells']>=1
+          assert m['counts']['overlapRepeatedWayAppearances']>=1
+          assert m['counts']['crossCellOSMNodeEvidenceCount']>=1
           assert len(set(e['id'] for e in graph['segments']))==len(graph['segments'])
           assert all(e['quality']['topologyMethod']=='exact_OSM_node_id'
                      and e['quality']['safetyVerified'] is False
