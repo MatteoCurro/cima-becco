@@ -1458,7 +1458,7 @@ for (const trek of trekProjects) {
         '<p><strong>Da:</strong> '+escape(trek.metrics.publishedStart)+
         ' · <strong>A:</strong> '+escape(trek.metrics.publishedEnd)+'</p>':'')+
       (trek.stageScope?'<p class="sub">Ambito delle tappe censite: '+escape(trek.stageScope)+'</p>':'')+
-      '<p><a class="cta" href="'+escape(parentUrl)+'#atlante/trekking/'+escape(trek.slug)+'">APRI L’ATLANTE INTERATTIVO ↗</a></p>'+
+      '<p><a class="cta" href="'+escape(appLink('#atlante/trekking/'+trek.slug))+'">APRI L’ATLANTE INTERATTIVO ↗</a></p>'+
       officialStageHtml+officialVariantsHtml+
       '<section class="cima-seo-body"><h2>Dove dormire: rifugi, bivacchi e località</h2>'+
       '<p>I punti elencati sono citati dalla fonte del trekking. La presenza in elenco non certifica apertura, disponibilità di posti letto o prenotazione: verifica sempre direttamente con il gestore.</p>'+
