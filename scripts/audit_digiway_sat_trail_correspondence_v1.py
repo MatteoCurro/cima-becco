@@ -27,6 +27,11 @@ CHANNEL = "DIGIWAY_SAT_SOURCE_GEOMETRY_CANDIDATES_G0_V1"
 CODE = re.compile(r"^[EO][0-9]{3}[A-Z]?$")
 SOURCE_CRS = "EPSG:3857"
 CRS = "EPSG:4326"
+MANUAL_URL = ("https://www.europaregion.info/fileadmin/downloads/2_Projekte_Files/"
+              "Nachhaltigkeit/digiway/downloads/Software_MovingLayers/"
+              "DIGIWAY_Software_Datasets_G1_UserManual_FINAL.pdf")
+MANUAL_AS_OF = "2026-05-12"
+DATA_STATUS_MEANING = "last_source_upload_or_update_datetime"
 
 
 def fingerprint(value):
@@ -136,6 +141,11 @@ def audit_sat_digiway(sat, sat_original_zip, digi_audit, digi_original_fc2):
             "sourceSampleRow": i,
             "rawWfsGeometrySha256": fingerprint(geo_source),
             "originalDataStatus": props.get("DATA_STATUS"),
+            "sourceLastUploadOrUpdateRaw": props.get("DATA_STATUS"),
+            "sourceTimestampSemantics": DATA_STATUS_MEANING,
+            "sourceTimestampVerifiedBy": MANUAL_URL,
+            "sourceTimestampIsAccessStatus": False,
+            "sourceTimestampIdentifiesUniqueGeometryVersion": False,
             "originalDifficultyText": props.get("DIFFCLASS_I"),
             "originalSourceResponsibility": {
                 "trail": props.get("RESPORGPATH_I"),
@@ -159,6 +169,8 @@ def audit_sat_digiway(sat, sat_original_zip, digi_audit, digi_original_fc2):
             "digiwayUniqueOriginalGeometryCount": len(shapes),
             "digiwayRepeatedIdenticalGeometrySourceRows": sum(n - 1 for n in shapes.values()),
             "sourceDataStatusValuesNotInterpretedAsSafety": versions,
+            "sourceUploadOrUpdateDatetimeValuesOriginal": versions,
+            "timestampsAreLastUploadOrUpdateNotUniqueVersionIDs": True,
             "digiwayEvidence": rows,
             "reviewStatus": ("all_geometries_consistent_review" if
                             outcomes["source_geometry_consistent_review"] == len(rows)
@@ -182,6 +194,12 @@ def audit_sat_digiway(sat, sat_original_zip, digi_audit, digi_original_fc2):
             "digiwayFc2OriginalGeoJsonSha256": sample_meta["originalResponseSha256"],
             "digiwayOfficialWfsUrl": sample_meta["sourceUrl"],
             "digiwayOriginalCrs": SOURCE_CRS,
+            "officialManualUrl": MANUAL_URL,
+            "officialManualDate": MANUAL_AS_OF,
+            "dataStatusDocumentedMeaning": DATA_STATUS_MEANING,
+            "fc2PathCodeDocumentedAs": "responsible_organisation_path_number_not_feature_id",
+            "fc2SegmentationDocumentedAs": "based_on_FC1_structure",
+            "fc2DifficultyDocumentedAs": "original_source_scale_not_harmonized",
             "comparisonCrs": CRS,
             "bbox": bbox,
             "sourceSamplePotentiallyTruncated": sample_meta["sampleAtQueryLimitPotentiallyTruncated"],
@@ -201,6 +219,8 @@ def audit_sat_digiway(sat, sat_original_zip, digi_audit, digi_original_fc2):
         "quality": {
             "gate": "G0", "pathCodeAndGeometryAreNotStableIdentity": True,
             "crosswalkVerified": False, "canonicalLinksCreated": False,
+            "dataStatusIsUploadOrUpdateNotSafety": True,
+            "dataStatusProvesUniqueSourceVersion": False,
             "ferrataSubtypeVerified": False, "routingAllowed": False,
             "safetyVerified": False, "publicationAllowed": False,
         },
