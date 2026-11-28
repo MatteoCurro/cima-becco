@@ -1,0 +1,103 @@
+name: DIGIWAY FC2 ↔ SAT source geometry candidates G0
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - scripts/audit_digiway_sat_trail_correspondence_v1.py
+      - tests/test_audit_digiway_sat_trail_correspondence_v1.py
+      - .github/workflows/audit-digiway-sat-correspondence-g0-v1.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/audit_digiway_sat_trail_correspondence_v1.py
+      - tests/test_audit_digiway_sat_trail_correspondence_v1.py
+      - .github/workflows/audit-digiway-sat-correspondence-g0-v1.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: cima-digiway-sat-candidates-g0-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Offline SAT+DIGIWAY source fingerprints, duplicate revisions and no false identity
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_audit_digiway_sat_trail_correspondence_v1.py' -v
+          python -m unittest discover -s tests -p 'test_pilot_digiway_official_wfs_v1.py' -v
+          python -m compileall -q scripts/audit_digiway_sat_trail_correspondence_v1.py
+          test -z "$(git status --porcelain -- public/ src/)"
+
+  overlap-real:
+    needs: contract
+    if: github.event_name == 'pull_request' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 13
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reuse immutable original SAT and DIGIWAY samples with their SHA
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p build/verified-sat build/verified-digiway
+          gh run download 46154774150 --repo ${{ github.repository }} \
+            -n sat-osm-overlap-crosswalk-g0 -D build/verified-sat
+          gh run download 46168470670 --repo ${{ github.repository }} \
+            -n official-digiway-wfs-fc1-fc2-source-g0 -D build/verified-digiway
+          test -s build/verified-sat/sat-trails-g0-source-audit/source-sat-official.kml.zip
+          test -s build/verified-sat/sat-trails-g0-source-audit/sat-trails-normalized-g0.json
+          test -s build/verified-digiway/original-fc2-sample.geojson
+          test -s build/verified-digiway/digiway-fc1-fc2-source-schema-audit-g0.json
+      - name: Audit exact SAT PATH_CODE and bidirectional source geometry in G0 only
+        run: |
+          set -euo pipefail
+          python scripts/audit_digiway_sat_trail_correspondence_v1.py \
+            --sat build/verified-sat/sat-trails-g0-source-audit/sat-trails-normalized-g0.json \
+            --sat-zip build/verified-sat/sat-trails-g0-source-audit/source-sat-official.kml.zip \
+            --digiway-audit build/verified-digiway/digiway-fc1-fc2-source-schema-audit-g0.json \
+            --digiway-fc2 build/verified-digiway/original-fc2-sample.geojson \
+            --out build/trail-digiway-sat-crosswalk-g0
+      - name: Fail if sources conflict or any relation was incorrectly published
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('build/trail-digiway-sat-crosswalk-g0/digiway-sat-candidate-source-links-g0.json')
+          d=json.loads(p.read_text())
+          assert d['releaseChannel']=='DIGIWAY_SAT_SOURCE_GEOMETRY_CANDIDATES_G0_V1'
+          assert d['isPublished'] is False and d['seoIndexable'] is False
+          assert d['quality']['publicationAllowed'] is False
+          assert d['quality']['crosswalkVerified'] is False
+          assert d['quality']['safetyVerified'] is False and d['quality']['routingAllowed'] is False
+          assert d['counts']['verifiedCanonicalCrosswalks']==0
+          assert d['counts']['satCodeCandidateGroups']>=1
+          assert d['counts']['codedSourceRowsAcceptedForGeometryReview']>=1
+          assert all(c['quality']['duplicatedSourceVersionsResolved'] is False and
+                     c['quality']['currentOfficialCategorySA_SAA_VFVerified'] is False and
+                     c['quality']['sourceFeatureStableIdentityVerified'] is False
+                     for c in d['candidateGroups'])
+          print('DIGIWAY↔SAT G0 review-only real pilot:',d['counts'])
+          PY
+          test -z "$(git status --porcelain -- public/ src/)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: digiway-sat-source-geometry-candidates-g0
+          path: build/trail-digiway-sat-crosswalk-g0/
+          retention-days: 14
+          if-no-files-found: warn
