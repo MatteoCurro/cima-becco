@@ -11,6 +11,7 @@ const USER: AuthUser = {
   providers: ['google'],
   avatarUrl: null,
   createdAt: '2026-03-02T00:00:00Z',
+  isAdmin: false,
 };
 
 const auth = vi.hoisted(() => ({
@@ -54,6 +55,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.clearAllMocks();
+  USER.isAdmin = false;
 });
 
 describe('avatar menu keyboard behaviour', () => {
@@ -81,14 +83,22 @@ describe('avatar menu keyboard behaviour', () => {
     expect(document.activeElement).toBe(trigger);
   });
 
+  it('labels the owner account admin only when the trusted Auth role is present', () => {
+    USER.isAdmin = true;
+    render(<AccountMenu />);
+    const trigger = screen.getByRole('button', { name: 'Account: ridge_runner' });
+    fireEvent.keyDown(trigger, { key: 'Enter' });
+    expect(screen.getByText(/Amministratore · Il mio profilo/)).toBeTruthy();
+  });
+
   it('lists the destinations and puts Log out last', () => {
     render(<AccountMenu />);
     const trigger = screen.getByRole('button', { name: 'Account: ridge_runner' });
     fireEvent.keyDown(trigger, { key: ' ' });
     const names = screen.getAllByRole('menuitem').map((item) => item.textContent ?? '');
     expect(names[0]).toContain('Il mio profilo');
-    expect(names.at(-1)).toContain('Log out');
-    expect(screen.getByRole('menuitem', { name: /Settings/ }).getAttribute('href')).toBe('#settings/profile');
+    expect(names.at(-1)).toContain('Esci');
+    expect(screen.getByRole('menuitem', { name: /Impostazioni/ }).getAttribute('href')).toBe('#settings/profile');
     expect(screen.getByRole('menuitem', { name: /Salvati/ }).getAttribute('href')).toBe('#account/saved');
   });
 });
