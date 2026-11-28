@@ -25,6 +25,10 @@ const SUPABASE_KEY = (import.meta.env.VITE_SUPABASE_KEY as string | undefined) |
 /** Shared client: auth.js signs in and out through it, and its session
  *  token authenticates the REST and Storage calls below. */
 export const SUPABASE_CONFIGURED = Boolean(import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_KEY);
+/** Le tabelle legacy (routes/reviews/photos/reports) non sono nel DB Cima Becco.
+ * Connettere Auth e i preferiti NON abilita in automatico la community HillGPX. */
+export const COMMUNITY_ARCHIVE_ENABLED =
+  SUPABASE_CONFIGURED && import.meta.env.VITE_COMMUNITY_ARCHIVE_ENABLED === 'true';
 export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 export interface Review {
@@ -128,6 +132,7 @@ async function accessToken(): Promise<string | null> {
 }
 
 async function rest<T>(path: string, init: RequestInit = {}): Promise<T> {
+  if (!COMMUNITY_ARCHIVE_ENABLED) throw new ApiError('La pubblicazione community non è ancora attiva.', 503);
   const token = await accessToken();
   const response = await fetch(`${SUPABASE_URL}${path}`, {
     ...init,
@@ -147,6 +152,7 @@ async function rest<T>(path: string, init: RequestInit = {}): Promise<T> {
 }
 
 async function upload(bucket: string, path: string, body: Blob, contentType: string): Promise<string> {
+  if (!COMMUNITY_ARCHIVE_ENABLED) throw new ApiError('La pubblicazione community non è ancora attiva.', 503);
   const token = await accessToken();
   const response = await fetch(`${SUPABASE_URL}/storage/v1/object/${bucket}/${path}`, {
     method: 'POST',
@@ -466,7 +472,7 @@ function toRoute(row: RouteRow): Route {
 }
 
 export async function fetchCommunityRoutes(): Promise<Route[]> {
-  if (!SUPABASE_CONFIGURED) return [];
+  if (!COMMUNITY_ARCHIVE_ENABLED) return [];
   try {
     const rows = await rest<RouteRow[]>(`/rest/v1/routes?select=${ROUTE_FIELDS}&order=created_at.desc&limit=1000`);
     return rows.map(toRoute);
@@ -580,12 +586,13 @@ export async function publishRoute(input: PublishRouteInput): Promise<Route> {
 
 /** {slug: downloads} for every route, community and curated alike. */
 export async function fetchRouteDownloads(): Promise<Record<string, number>> {
-  if (!SUPABASE_CONFIGURED) return {};
+  if (!COMMUNITY_ARCHIVE_ENABLED) return {};
   return rest<Record<string, number>>('/rest/v1/rpc/route_downloads', { method: 'POST', body: '{}' });
 }
 
 /** Count one download. Fire-and-forget — the file matters, not the number. */
 export function recordRouteDownload(slug: string): void {
+  if (!COMMUNITY_ARCHIVE_ENABLED) return;
   void rest(`/rest/v1/rpc/record_route_download`, { method: 'POST', body: JSON.stringify({ p_slug: slug }) }).catch(() => {});
 }
 
@@ -627,6 +634,7 @@ export async function removeSaved(userId: string, kind: SavedKind, slug: string)
 let statsPromise: Promise<CommunityStats | null> | null = null;
 
 export function communityStats(): Promise<CommunityStats | null> {
+  if (!COMMUNITY_ARCHIVE_ENABLED) return Promise.resolve(null);
   statsPromise ??= rest<CommunityStats>('/rest/v1/rpc/community_stats', { method: 'POST', body: '{}' }).catch(() => {
     statsPromise = null;
     return null;
