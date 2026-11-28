@@ -128,9 +128,15 @@ def verify_row(source,actual,project):
     def core(s):
         stop={"da","dal","dalla","a","al","alla","di","del","della","rif","rifugio","per","s","san","giovanni"}
         return [w for w in s.split() if w not in stop]
-    for place in (start,end):
-        wanted=core(place)
-        if not wanted or not all(w in title.split() for w in wanted[:3]):
+    for place in (source["from"],source["to"]):
+        # A slash can introduce an explanatory locality alias (e.g.
+        # Due Laghi/Toblino), which the SAT source table legitimately omits.
+        # Require full identity first; only then accept the exact first name.
+        labels=[norm(place)]
+        if "/" in place:
+            labels.append(norm(place.split("/",1)[0]))
+        if not any(core(label) and all(w in title.split() for w in core(label)[:3])
+                   for label in labels):
             return False,"Official source stage endpoints differ from record: "+actual[1]
     observed=numbers_in_row(actual,project)
     for key,expected in source.items():
@@ -182,12 +188,15 @@ def gpx_links(page,project):
     return result
 
 def variant4(text):
-    # The Porfido website states a separate final alternate with its own
-    # 17.230 m/7:00 technical row and official stage GPX.
-    chunk=text.split("TAPPA 4 - Variante Malga Prese-Val Portela")
-    if len(chunk)<2:return False
-    return bool(re.search(r"17[.,]230",chunk[1][:8000]) and
-                re.search(r"7:00",chunk[1][:8000]))
+    # Exact official variant identity and independently reported length/time.
+    # WordPress may render the heading with an en dash or nested spans.
+    body=norm(text)
+    match=re.search(r"tappa 4 variante malga prese val portela",body)
+    if not match:
+        return False
+    relevant=body[match.end():match.end()+10000]
+    return bool(re.search(r"\b17\s+230\b",relevant) and
+                re.search(r"\b7\s+00\b",relevant))
 
 def verified_official_snapshot(conf,checked_on,prior,today):
     """Manual audit snapshot of facts and exact official GPX URLs.
