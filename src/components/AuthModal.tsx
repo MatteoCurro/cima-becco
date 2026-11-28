@@ -297,6 +297,7 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
                 onChange={(event) => setUsername(event.target.value)}
               />
             </label>
+            <p className="profile-note">Il nickname rimane privato finché non pubblichi il profilo. Se è già utilizzato, ne riceverai uno provvisorio modificabile dalle impostazioni.</p>
             <label className="field">
               Email
               <input
