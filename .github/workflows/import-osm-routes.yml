@@ -8,6 +8,8 @@ on:
       - scripts/harvest_routes.py
       - scripts/assemble_treks.py
       - scripts/import_trekking_stage_gpx_v1.py
+      - scripts/import_cai_sentiero_italia_v1.py
+      - tests/test_import_cai_stage_v1.py
       - tests/test_import_trekking_stage_gpx_v1.py
       - scripts/trekking_source_registry_v1.json
       - scripts/trekking_stage_sources_v1.json
@@ -48,8 +50,13 @@ jobs:
           python -m unittest discover -s tests -p 'test_*routes.py' -v
           python -m unittest discover -s tests -p 'test_assemble_treks.py' -v
           python -m unittest discover -s tests -p 'test_import_trekking_stage_gpx_v1.py' -v
+          python -m unittest discover -s tests -p 'test_import_cai_stage_v1.py' -v
       - name: Importa tappe ufficiali e geometrie GPX con cache (SAT, Balteo, GTA)
         run: python scripts/import_trekking_stage_gpx_v1.py --write
+      - name: Arricchisci catalogo CAI SICAI (index unico, dettagli incrementali)
+        id: cai_harvest
+        continue-on-error: true
+        run: python scripts/import_cai_sentiero_italia_v1.py --write --max-details 90
       - name: Acquisisci un lotto geografico da OSM
         id: osm_harvest
         # Una temporanea indisponibilità Overpass non deve far perdere
@@ -88,4 +95,9 @@ jobs:
         if: steps.osm_harvest.outcome == 'failure'
         run: |
           echo "::error::Overpass non disponibile: mantenuti gli shard precedenti e pubblicati solo gli indici coerenti"
+          exit 1
+      - name: Segnala indisponibilita sorgente CAI senza perdere i dati raccolti
+        if: steps.cai_harvest.outcome == 'failure'
+        run: |
+          echo "::error::CAI SICAI non disponibile: conserva il catalogo verificato precedentemente"
           exit 1
