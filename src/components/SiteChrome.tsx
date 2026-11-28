@@ -5,7 +5,7 @@ import './fontAwesome.css';
 import { FaIcon } from './FaIcon';
 import { openImportHere, requestAddPlace } from '../lib/contribute';
 import { AccountMenu } from './AccountMenu';
-import { SUPABASE_CONFIGURED } from '../lib/api';
+import { COMMUNITY_ACCOUNTS_READY } from '../lib/communityAccess';
 import { HeaderControls } from './HeaderControls';
 import { CoverageModal, useCoverage } from './Coverage';
 import { Mark } from './icons';
@@ -61,7 +61,7 @@ export function SiteHeader({ center = <SiteSearch />, sticky = false }: { center
             <span className="site-header-cta-label" aria-hidden="true">Carica GPX</span>
           </a>
           <HeaderControls />
-          {SUPABASE_CONFIGURED && <AccountMenu />}
+          {COMMUNITY_ACCOUNTS_READY && <AccountMenu />}
         </div>
       </div>
       {exploreOpen && <nav id="cb-explore-menu" className="cb-explore-menu" aria-label="Esplora Cima Becco">{exploreGroups.map(group => <section key={group.title}><strong>{group.title}</strong>{group.items.map(item => item.href ? <a key={item.label} href={item.href} onClick={() => setExploreOpen(false)}>{item.label}</a> : <span key={item.label}>{item.label} · prossimamente</span>)}</section>)}<section><strong>Strumenti</strong><a href="/#pianifica" onClick={() => setExploreOpen(false)}>Pianifica un percorso</a></section></nav>}
