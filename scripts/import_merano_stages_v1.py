@@ -84,8 +84,18 @@ def parse_detail(row,body,checked_on=None):
     # The page must identify both ends of the indexed editorial stage. An
     # alternative downhill transfer is not automatically part of the Alta Via.
     routeparts=[clean(x) for x in re.split(r"\s+[-–—]\s+",route)]
-    if len(routeparts)<2 or normalized(dest)!=normalized(routeparts[-1]):
-        raise ValueError("Merano stage detail destination and its own itinerary disagree")
+    stated_end=normalized(dest)
+    walked_end=normalized(routeparts[-1]) if routeparts else ""
+    # Publisher often labels the actual end as a bus stop or lift station
+    # ("Fermata bus presso Vernurio") while the route itinerary says Vernurio.
+    # A bounded whole-word suffix is the same destination, NOT a new path leg.
+    consistent_end=bool(stated_end and walked_end and (
+        stated_end==walked_end or
+        stated_end.endswith(" "+walked_end) or
+        walked_end.endswith(" "+stated_end)))
+    if len(routeparts)<2 or not consistent_end:
+        raise ValueError("Merano stage destination/itinerary disagree: "
+                         +repr(dest)+" vs "+repr(routeparts[-1] if routeparts else ""))
     # The index headline and the individual page may abbreviate or refine
     # locality/hamlet names. Use the DETAIL's explicitly labelled itinerary
     # rather than silently copying an index shorthand; preserve alternatives.
