@@ -108,6 +108,12 @@ jobs:
           assert graph['sourceSnapshotSha256']==m['derivedCombinedSourceSha256']
           assert graph['counts']['waysAccepted']>=5
           assert m['counts']['cellsAudited']==2
+          assert all(cell['originalElements']['acceptedPhysicalWays']>=1
+                     for cell in m['cacheCells'])
+          assert m['counts']['quarantinedConflictingWays']>=0
+          assert all(c['sourceConflictHeldNotReconciled'] is True
+                     and c['routingAllowed'] is False
+                     for c in m['quarantinedSourceObjectEvidence'])
           assert m['counts']['sourceWayIdsDeduplicated']==graph['counts']['waysAccepted']
           assert m['counts']['graphSegmentsFromUnion']==graph['counts']['graphSegments']
           assert m['counts']['originalOSMNodeCount']==graph['counts']['graphNodes']
@@ -125,6 +131,9 @@ jobs:
               assert sha256(canonical_source_json(source).encode()).hexdigest()==cell['sha256']
           print('OSM real adjacent-cell G0 report:',m['counts'])
           print('Source delta first run:',m['deltaSincePriorDistinctSourceSet'])
+          print('Quarantined conflicting source IDs:',[
+              (c['osmType'], c['osmId'], c['reason'], c['variants'])
+              for c in m['quarantinedSourceObjectEvidence'][:20]])
           PY
           test -z "$(git status --porcelain -- public/ src/)"
       - name: Keep source snapshots + provenance audit as temporary artifacts
