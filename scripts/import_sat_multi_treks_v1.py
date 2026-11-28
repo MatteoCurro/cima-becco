@@ -208,11 +208,12 @@ def verified_official_snapshot(conf,checked_on,prior,today):
         if not source.startswith("https://www.sat.tn.it/") or not link or not link.startswith(
                 "https://sentieri.sat.tn.it/download/lp/"):
             raise ValueError("SAT snapshot has a non-official or unidentified GPX link: "+sid)
-        required=tuple(stage.get(k) is not None for k in
-                       ("sourceStageId","from","to","reportedGainM","reportedDurationMinutes"))
-        if not all(required) and not (stage.get("reviewRequired") or
-           stage.get("reportedDurationMinMinutes")):
-            raise ValueError("SAT snapshot missing source technical facts for "+sid)
+        identified=all(stage.get(k) for k in ("sourceStageId","from","to"))
+        technical=any(stage.get(k) is not None for k in
+                      ("reportedDistanceKm","reportedGainM",
+                       "reportedDurationMinutes","reportedDurationMinMinutes"))
+        if not identified or not technical:
+            raise ValueError("SAT snapshot missing source identity or technical facts for "+sid)
         old=prior.get(sid,{})
         # No automatic promotion of one contradictory Alto stage.
         if stage.get("reviewRequired"):
