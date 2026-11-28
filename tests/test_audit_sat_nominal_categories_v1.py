@@ -72,6 +72,24 @@ class SATNominalHistoricalG0Tests(unittest.TestCase):
         self.assertEqual(doc["source"]["historicalCategoryExtractionMethod"],
                          "fixed_source_pdf_column_bbox_v1")
 
+    def test_four_digit_equipment_length_is_not_rejected_or_dropped(self):
+        bbox = """<html xmlns="http://www.w3.org/1999/xhtml"><body><doc>
+        <page width="841.920040" height="1190.520020">
+          <word xMin="18.960001" yMin="66.632865">O305A</word>
+          <word xMin="239.519989" yMin="66.632865">EEA-D</word>
+          <word xMin="289.080002" yMin="66.632865">VF</word>
+          <word xMin="735.119980" yMin="66.632865">3560</word>
+          <word xMin="801.000000" yMin="66.632865">1065</word>
+        </page></doc></body></html>"""
+        parsed, held, code_count = parse_catalogue_bbox(bbox)
+        self.assertEqual(code_count, 1)
+        self.assertEqual(held, [])
+        self.assertEqual(len(parsed), 1)
+        self.assertEqual(parsed[0]["satTrailNumber"], "O305A")
+        self.assertEqual(parsed[0]["historicalOfficialCategory"], "VF")
+        self.assertEqual(parsed[0]["historicalEquippedLengthM"], 1065)
+        self.assertEqual(parsed[0]["historicalLengthInclinedM"], 3560)
+
     def test_changed_source_pdf_column_geometry_fails_closed(self):
         bbox = """<html xmlns="http://www.w3.org/1999/xhtml"><body><doc>
         <page width="700" height="1000"><word xMin="18.96" yMin="89.43">E211</word>
