@@ -53,6 +53,37 @@ def synthetic_zip(member="folder/tracciati_alpini.dbf", data=None):
     return buffer.getvalue()
 
 
+def temporal_dbf():
+    fields=[("objectid","N",6),("classid","C",18),
+            ("numero","C",10),("competenza","C",18),
+            ("difficolta","C",7),("dataagg","C",22),("datafine","C",22)]
+    rows=[
+        ("1","tur006_E613","E613","SAT","E","2025-11-21 00:00:00","2026-06-04 16:03:16"),
+        ("2","tur006_E613","E613","SAT","E","2026-06-04 00:00:00",""),
+        ("3","","","progetto DIGIWAY","","2026-06-04 00:00:00",""),
+        ("4","tur006_O500","O500","SAT","EE","2026-06-04 00:00:00",""),
+    ]
+    header_len=33+len(fields)*32
+    record_len=1+sum(width for _,_,width in fields)
+    header=bytearray(header_len)
+    header[0]=3
+    struct.pack_into("<I",header,4,len(rows))
+    struct.pack_into("<H",header,8,header_len)
+    struct.pack_into("<H",header,10,record_len)
+    for i,(label,kind,width) in enumerate(fields):
+        p=32+i*32
+        header[p:p+len(label)]=label.encode()
+        header[p+11]=ord(kind)
+        header[p+16]=width
+    header[-1]=0x0d
+    data=bytearray(header)
+    for row in rows:
+        data+=b" "+b"".join(v.encode().ljust(width,b" ") for (_,_,width),v in zip(fields,row))
+    data+=b"\x1a"
+    return bytes(data)
+
+
+
 class PATSIATOfficialSourceG0(unittest.TestCase):
     def test_original_dbf_schema_and_raw_values_not_classified(self):
         result=inspect_archive(synthetic_zip())
@@ -70,6 +101,31 @@ class PATSIATOfficialSourceG0(unittest.TestCase):
         self.assertFalse(result["sourceCurrentSA_SAA_VFSubtypeVerified"])
         self.assertFalse(table["officialPerCodeCrosswalkVerified"])
         self.assertFalse(result["sourceOriginalRowIdentityVerified"])
+
+    def test_temporal_rows_and_source_objectid_are_not_new_sentiers(self):
+        original=synthetic_zip(data=temporal_dbf())
+        doc=inspect_archive(original)
+        p=doc["sourceDbfTables"][0]["fullSourceTemporalProfile"]
+        self.assertTrue(p["profilingAvailable"])
+        self.assertTrue(p["originalDbfObjectIdUnique"])
+        self.assertEqual(p["sourceCounts"]["originalSourceRows"],4)
+        self.assertEqual(p["sourceCounts"]["sourceRowsWithDataFine"],1)
+        self.assertEqual(p["sourceCounts"]["sourceRowsWithoutDataFine"],3)
+        self.assertEqual(p["sourceCounts"]["rowsWithoutNumberAndNoDataFine"],1)
+        self.assertEqual(p["sourceUniqueNumbersWithNoDataFine"],2)
+        self.assertEqual(p["originalDataAggDistribution"]["2026-06-04 00:00:00"],3)
+        self.assertFalse(p["sourceVersionsResolved"])
+        self.assertFalse(p["originalNumeroIsPrimaryKey"])
+        self.assertFalse(p["sourceTypeSA_SAA_VFFieldVerified"])
+        self.assertFalse(p["dataFineInterpretedAsCurrentSafety"])
+
+    def test_duplicate_original_objectid_rejected(self):
+        data=bytearray(temporal_dbf())
+        header_len=struct.unpack_from("<H",data,8)[0]
+        record_len=struct.unpack_from("<H",data,10)[0]
+        data[header_len+record_len+1:header_len+record_len+7]=b"1     "
+        with self.assertRaisesRegex(ValueError,"OBJECTID"):
+            inspect_archive(synthetic_zip(data=bytes(data)))
 
     def test_unrecognized_zip_or_dbf_fails_closed(self):
         with self.assertRaisesRegex(ValueError,"ZIP"):
