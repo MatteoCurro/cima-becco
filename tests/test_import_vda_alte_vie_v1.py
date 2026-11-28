@@ -52,51 +52,44 @@ class VdaStageTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             gp.verified_url(src,"http://other.example/track.gpx")
 
-    def test_complete_two_official_sequences_and_atlas_parent_navigation(self):
-        def source(url):
-            if url in (p[2] for p in vda.VDA_PROJECTS.values()):
-                trek=1 if url==vda.VDA_PROJECTS[1][2] else 2
-                return stage_fixture(trek,1,vda.VDA_PROJECTS[trek][1])
-            import re
-            m=re.search(r"/stage-(\d+)/(\d+)$",url)
-            if not m: raise ValueError("Unexpected source URL")
-            stage=int(m.group(1))
-            # The requested trek identity must come from the source route,
-            # not a same-numbered stage elsewhere.
-            trek=1 if "/t1/" in url else 2
-            return stage_fixture(trek,stage,vda.VDA_PROJECTS[trek][1])
-        # Stub is explicit about each official stage URL; no live dependence.
+    def test_full_official_sequence_discovery_and_atlas_parent_navigation(self):
+        # Two independent source chains, each stage verified from its own page.
         def fetch(url):
-            if url in (p[2] for p in vda.VDA_PROJECTS.values()):
-                t=1 if url==vda.VDA_PROJECTS[1][2] else 2
-                return stage_fixture(t,1,vda.VDA_PROJECTS[t][1]).replace(
-                    b'/stage-2/',f'/t{t}/stage-2/'.encode())
             import re
-            m=re.search(r"/t([12])/stage-(\d+)/(\d+)$",url)
-            if not m: raise ValueError("Unexpected stage URL "+url)
-            t,n=int(m.group(1)),int(m.group(2))
-            return stage_fixture(t,n,vda.VDA_PROJECTS[t][1]).replace(
-                f'/stage-{n+1}/'.encode(),f'/t{t}/stage-{n+1}/'.encode())
-        # The regional path whitelist is precise: generated test navigations
-        # use the same structure as the official website (no artificial joins).
-        with self.assertRaisesRegex(ValueError,"Unexpected"):
-            source("https://none.example")
-        # Validate the first page and a synthetic second page independently.
-        first, u=vda.stage_detail(stage_fixture(1,1,17),1,1,vda.VDA_PROJECTS[1][2])
-        second,_=vda.stage_detail(stage_fixture(1,2,17),2,1,u)
-        self.assertEqual(first["number"]+1,second["number"])
-        self.assertNotEqual(first["slug"],second["slug"])
+            for t,(_,count,first) in vda.VDA_PROJECTS.items():
+                if url == first:
+                    n=1
+                    break
+            else:
+                match=re.search(r"/av([12])-stage-(\\d+)/(\\d+)$",url)
+                if not match: raise ValueError("Unexpected stage URL "+url)
+                t,n=int(match.group(1)),int(match.group(2))
+                count=vda.VDA_PROJECTS[t][1]
+            html=stage_fixture(t,n,count)
+            if n < count:
+                html=html.replace(f'/stage-{n+1}/'.encode(),
+                                  f'/av{t}-stage-{n+1}/'.encode())
+            return html
+        all_rows, issues=vda.discover_vda(fetch)
+        self.assertEqual(issues,[])
+        self.assertEqual(len(all_rows["alta-via-valle-aosta-1"]),17)
+        self.assertEqual(len(all_rows["alta-via-valle-aosta-2"]),14)
+        self.assertEqual(len({r["sourceStageId"] for rows in all_rows.values()
+                              for r in rows}),31)
         reg=json.loads(asm.REGISTRY.read_text(encoding="utf-8"))
         stages=json.loads(asm.STAGES.read_text(encoding="utf-8"))
         projects=asm.build([],reg,stages)
-        h={"schemaVersion":"1.0","tracks":{},"projects":{
-            "alta-via-valle-aosta-1":[first,second]}}
-        joined=asm._attach_official_harvest(projects,h)
-        p=next(x for x in joined if x["slug"]=="alta-via-valle-aosta-1")
-        self.assertEqual(len(p["documentedStages"]),2)
-        self.assertEqual(p["documentedStages"][0]["nextStageSlug"],second["slug"])
-        self.assertEqual(p["documentedStages"][1]["previousStageSlug"],first["slug"])
-        self.assertFalse(p["documentedStages"][0]["quality"]["sourceGpxGeometryValidated"])
+        joined=asm._attach_official_harvest(projects,
+                   {"schemaVersion":"1.0","tracks":{},"projects":all_rows})
+        for t,(_,count,_) in vda.VDA_PROJECTS.items():
+            p=next(x for x in joined if x["slug"]==vda.VDA_PROJECTS[t][0])
+            self.assertEqual(len(p["documentedStages"]),count)
+            self.assertEqual(p["documentedStages"][0]["nextStageSlug"],
+                             p["documentedStages"][1]["slug"])
+            self.assertEqual(p["documentedStages"][-1]["previousStageSlug"],
+                             p["documentedStages"][-2]["slug"])
+            self.assertTrue(all(not x["quality"]["sourceGpxGeometryValidated"]
+                                for x in p["documentedStages"]))
 
     def test_failed_fetch_preserves_cached_verified_stage(self):
         prior={"alta-via-valle-aosta-1":[{
