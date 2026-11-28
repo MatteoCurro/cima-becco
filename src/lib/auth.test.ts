@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { renderHook, waitFor } from '@testing-library/react';
-import { changeUsername, deleteMyRoute, editMyRoute, fetchMyRoutes, logIn, logOut, resendConfirmation, resetPasswordForEmail, signUp, useAuthUser } from './auth';
+import { changeUsername, deleteAccount, deleteMyRoute, editMyRoute, fetchMyRoutes, logIn, logOut, resendConfirmation, resetPasswordForEmail, signUp, useAuthUser } from './auth';
 
 const USER = {
   id: 'u1',
@@ -101,6 +101,27 @@ describe('auth', () => {
     expect(fetchMock.mock.calls.some(([url]) => String(url).includes('/auth/v1/logout'))).toBe(true);
     expect(localStorage.getItem(SESSION_KEY)).toBeNull();
     expect(window.location.hash).toBe('');
+  });
+
+  it('deletes only through the authenticated Edge Function, not an unchecked RPC', async () => {
+    const fetchMock = mockApi({
+      '/auth/v1/token': () => json(SESSION),
+      '/functions/v1/delete-account': (init) => {
+        expect(init?.method).toBe('POST');
+        expect(JSON.parse(String(init?.body))).toEqual({ confirmation: 'ELIMINA IL MIO ACCOUNT' });
+        return new Response(JSON.stringify({ ok: true }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      },
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    await logIn('r@x.com', 'password123');
+    await deleteAccount('password123', { stay: true });
+    expect(fetchMock.mock.calls.some(([url]) => String(url).includes('/functions/v1/delete-account'))).toBe(true);
+    expect(fetchMock.mock.calls.some(([url]) => String(url).includes('/rest/v1/rpc/delete_user'))).toBe(false);
+    const { result } = renderHook(() => useAuthUser());
+    await waitFor(() => expect(result.current).toBeNull());
   });
 
   it('sends Gmail addresses to the Google button when it is configured', async () => {
