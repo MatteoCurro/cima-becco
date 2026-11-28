@@ -1,0 +1,428 @@
+#!/usr/bin/env python3
+"""Incremental, checksum-verified OSM physical trail network by bounded cells (G0).
+
+Reuses import_trail_network_v1.build_graph, parse_way, parse_relation, fetch_osm.
+Each Overpass response is an immutable per-cell snapshot named by SHA-256.
+A combined graph is DERIVED from full source ways (not geometry-clipped ways);
+duplicated OSM objects are accepted only if the *complete original object*
+matches across cells. Connectivity uses shared OSM node IDs only.
+
+Running without --fetch-missing/--refresh makes ZERO network requests. Replaying
+the same cached sources makes byte-identical outputs. On a source change, retain
+prior snapshots and audit accepted/changed/disappeared way IDs. A disappearance
+from a bounded sample is NOT proof that a path was removed from OSM.
+
+G0 source audit ONLY: no public/, no new canonical trails, routing, safety,
+access to places, SA/SAA/VF, automated schedule or Pages changes.
+"""
+from __future__ import annotations
+
+import argparse
+from collections import Counter, defaultdict
+from datetime import datetime, timezone
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import re
+import sys
+
+from import_trail_network_v1 import (
+    build_graph, canonical_source_json, fetch_osm, parse_relation, parse_way,
+    validate_bbox,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+CONFIG = ROOT / "scripts/trail_network_cells_g0_v1.json"
+DEFAULT_OUT = ROOT / "build/trail-network-cells-g0"
+CHANNEL = "OSM_TRAIL_PHYSICAL_NETWORK_CELLS_G0_V1"
+SOURCE_CHANNEL = "OSM_TRAIL_PHYSICAL_GRAPH_G0_STAGING_V1"
+CELL_ID = re.compile(r"^[a-z][a-z0-9-]{1,42}$")
+SHA = re.compile(r"^[0-9a-f]{64}$")
+MAX_CELLS = 8
+MAX_SOURCE_ELEMENTS = 20000
+MAX_WAYS = 10000
+
+
+def encoded(data):
+    return (json.dumps(data, ensure_ascii=False, sort_keys=True,
+                       separators=(",", ":")) + "\n").encode("utf-8")
+
+
+def digest(data):
+    return sha256(data).hexdigest()
+
+
+def load_config(doc):
+    """Explicit fixed cells; grid intersection must not imply trail continuity."""
+    if (not isinstance(doc, dict) or doc.get("schemaVersion") != "1.0" or
+        not isinstance(doc.get("cells"), list) or
+        not 1 <= len(doc["cells"]) <= MAX_CELLS):
+        raise ValueError("Invalid bounded cell configuration")
+    ids = set()
+    cells = []
+    for item in doc["cells"]:
+        ident = item.get("id")
+        bbox = item.get("bbox")
+        if (not isinstance(ident, str) or not CELL_ID.fullmatch(ident) or
+            ident in ids or not isinstance(bbox, list) or len(bbox) != 4 or
+            any(type(x) not in (int, float) for x in bbox)):
+            raise ValueError("Cell ID or bounding box invalid/duplicated")
+        validate_bbox(bbox)
+        if any(round(x, 6) != x for x in bbox):
+            raise ValueError("Cell coordinates must have at most six decimal places")
+        ids.add(ident)
+        cells.append({"id": ident, "bbox": list(bbox)})
+    cells.sort(key=lambda c: c["id"])
+    # Adjacent borders may touch, but overlapping cell INTERIORS are a config
+    # error. Whole ways may appear in both source samples and are deduplicated.
+    for ix, a in enumerate(cells):
+        s1, w1, n1, e1 = a["bbox"]
+        for b in cells[ix + 1:]:
+            s2, w2, n2, e2 = b["bbox"]
+            if (min(n1, n2) > max(s1, s2) + 1e-9 and
+                min(e1, e2) > max(w1, w2) + 1e-9):
+                raise ValueError("Geographic cell interiors must not overlap")
+    return cells
+
+
+def validated_original(source):
+    if (not isinstance(source, dict) or not isinstance(source.get("elements"), list) or
+        source.get("remark") or not source["elements"] or
+        len(source["elements"]) > MAX_SOURCE_ELEMENTS):
+        raise ValueError("Missing, rejected or unbounded original Overpass response")
+    for item in source["elements"]:
+        if not isinstance(item, dict) or item.get("type") not in ("way", "relation"):
+            raise ValueError("Unexpected Overpass source object kind")
+        if type(item.get("id")) is not int or item["id"] < 1:
+            raise ValueError("Missing original OSM entity identifier")
+    return source
+
+
+def _utc_now():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def _read_state(snapshot_dir):
+    path = snapshot_dir / "current-snapshots-g0.json"
+    if not path.exists():
+        return {}
+    state = json.loads(path.read_text(encoding="utf-8"))
+    if (state.get("releaseChannel") != CHANNEL or
+        not isinstance(state.get("cells"), dict)):
+        raise ValueError("Invalid source cache index; refusing partial reuse")
+    return state["cells"]
+
+
+def _read_cached(snapshot_dir, cell, item):
+    ident = cell["id"]
+    if (not isinstance(item, dict) or not SHA.fullmatch(str(item.get("sha256", ""))) or
+        item.get("bbox") != cell["bbox"] or
+        not isinstance(item.get("acquiredAtUtc"), str)):
+        raise ValueError("Snapshot cache and cell identity disagree: " + ident)
+    snapshot = snapshot_dir / ident / (item["sha256"] + ".json")
+    if not snapshot.is_file():
+        raise ValueError("Snapshot index points to missing source: " + ident)
+    raw = snapshot.read_bytes()
+    source = validated_original(json.loads(raw))
+    if digest(canonical_source_json(source).encode("utf-8")) != item["sha256"]:
+        raise ValueError("Original Overpass cache checksum mismatch: " + ident)
+    return source
+
+
+def collect_sources(cells, snapshot_dir, *, fetch_missing=False, refresh=False,
+                    fetcher=fetch_osm, clock=_utc_now):
+    """No network unless explicitly opted in; retains immutable source data."""
+    state = _read_state(snapshot_dir)
+    if refresh and not fetch_missing:
+        raise ValueError("--refresh requires explicit --fetch-missing")
+    fresh = {}
+    info = {}
+    for cell in cells:
+        ident = cell["id"]
+        previous = state.get(ident)
+        if previous and not refresh:
+            original = _read_cached(snapshot_dir, cell, previous)
+            info[ident] = previous.copy()
+        else:
+            if not fetch_missing:
+                raise ValueError("Missing source cache for " + ident +
+                                 "; --fetch-missing is required")
+            original = validated_original(fetcher(cell["bbox"]))
+            source_hash = digest(canonical_source_json(original).encode("utf-8"))
+            if previous and previous.get("sha256") == source_hash:
+                # No fake update on a periodic fetch returning identical source.
+                info[ident] = previous.copy()
+            else:
+                info[ident] = {
+                    "bbox": cell["bbox"], "sha256": source_hash,
+                    "acquiredAtUtc": clock(), "source": "Overpass API",
+                    "license": "ODbL 1.0", "sourceElementCount": len(original["elements"]),
+                }
+        source_hash = digest(canonical_source_json(original).encode("utf-8"))
+        if info[ident]["sha256"] != source_hash:
+            raise ValueError("Incoming source hash diverges from selected snapshot")
+        fresh[ident] = original
+    return fresh, info
+
+
+def _union_originals(cells, originals):
+    objs = {}
+    membership = defaultdict(set)
+    per_cell = {}
+    for cell in cells:
+        ident = cell["id"]
+        original = validated_original(originals[ident])
+        counts = Counter()
+        locally_seen = set()
+        for row in original["elements"]:
+            key = (row["type"], row["id"])
+            canonical = canonical_source_json(row)
+            if key in locally_seen:
+                # Duplicate original Overpass items, even identical, violate
+                # cardinality and must not become two graph members.
+                raise ValueError("Duplicate original source object in one cell")
+            locally_seen.add(key)
+            counts[row["type"] + "Elements"] += 1
+            if key in objs and canonical_source_json(objs[key]) != canonical:
+                # Different versions, tags or geometry in adjacent captures.
+                # Never choose an arbitrary 'newer' version without re-sampling.
+                raise ValueError("Conflicting original OSM object across cells: " +
+                                 str(key))
+            objs[key] = row
+            if row["type"] == "way" and parse_way(row):
+                membership[row["id"]].add(ident)
+        per_cell[ident] = dict(sorted(counts.items()))
+    union = {"elements": [objs[key] for key in sorted(objs)]}
+    return union, membership, per_cell
+
+
+def _components_and_endpoints(segments):
+    parent = {}
+    degree = Counter()
+    xy = {}
+    node_to_way = defaultdict(set)
+
+    def root(x):
+        parent.setdefault(x, x)
+        if parent[x] != x:
+            parent[x] = root(parent[x])
+        return parent[x]
+
+    for seg in segments:
+        nodes = seg["osmNodeIds"]
+        coords = seg["geometry"]["coordinates"]
+        way_id = int(seg["sourceIds"]["osmWay"].split("/")[1])
+        if len(nodes) != len(coords):
+            raise ValueError("OSM source geometry and node IDs misaligned")
+        for node, point in zip(nodes, coords):
+            if node in xy and xy[node] != point:
+                raise ValueError("Conflicting coordinates for same source OSM node ID")
+            xy[node] = point
+            node_to_way[node].add(way_id)
+            root(node)
+        for a, b in zip(nodes, nodes[1:]):
+            if a == b:
+                continue
+            parent[root(a)] = root(b)
+            degree[a] += 1
+            degree[b] += 1
+    count = Counter(root(node) for node in xy)
+    return {
+        "observedComponentCount": len(count),
+        "componentNodeSizeLargest": max(count.values(), default=0),
+        "componentNodeSizesLargest10": sorted(count.values(), reverse=True)[:10],
+        "observedDegreeOneTerminals": sum(v == 1 for v in degree.values()),
+        "observedIsolatedNodes": sum(node not in degree for node in xy),
+        "originalOSMNodeCount": len(xy),
+        "crossWayOSMJunctionNodes": sum(len(w) > 1 for w in node_to_way.values()),
+    }, node_to_way
+
+
+def construct(cells, originals, info, *, previous=None):
+    """Source-only aggregate graph and delta; deterministic for same sources."""
+    if set(originals) != {c["id"] for c in cells} or set(info) != set(originals):
+        raise ValueError("Incomplete per-cell data")
+    combined, membership, per_cell = _union_originals(cells, originals)
+    if len(combined["elements"]) > MAX_SOURCE_ELEMENTS:
+        raise ValueError("Combined Overpass bounded pilot exceeded element limit")
+    # Never substitute cell-border coordinate interpolation for source node IDs.
+    at = max(x["acquiredAtUtc"] for x in info.values())
+    # build_graph is already fully tested for same-node topology and ferrata
+    # conservatism, so rerun it on the UNION of original complete ways.
+    first = cells[0]["bbox"]
+    graph = build_graph(combined, first, at=at, max_ways=MAX_WAYS)
+    if graph["releaseChannel"] != SOURCE_CHANNEL or graph["isPublished"] is not False:
+        raise ValueError("Source graph changed its G0 contract")
+    graph_source_sha = digest(canonical_source_json(combined).encode("utf-8"))
+    if graph["sourceSnapshotSha256"] != graph_source_sha:
+        raise ValueError("Derived combined graph source SHA mismatch")
+    topo, node_to_way = _components_and_endpoints(graph["segments"])
+    # A node recorded by a *single duplicate way* in two cells is NOT
+    # cross-way evidence. Require at least two distinct original way IDs.
+    cross_cell_nodes = []
+    for node, ways in sorted(node_to_way.items()):
+        if len(ways) < 2:
+            continue
+        memberships = {w: membership[w] for w in ways}
+        if len(set().union(*memberships.values())) < 2:
+            continue
+        cross_cell_nodes.append({
+            "osmNodeId": node,
+            "wayIds": sorted(ways),
+            "observedCellIds": sorted(set().union(*memberships.values())),
+            "sourceExactOSMNodeId": True, "operationalJunctionVerified": False,
+        })
+    way_by_id = {}
+    for row in combined["elements"]:
+        if row["type"] != "way" or not parse_way(row):
+            continue
+        ident = str(row["id"])
+        way_by_id[ident] = digest(canonical_source_json(row).encode("utf-8"))
+    old_ways = ((previous or {}).get("sourceWayFingerprintSha256") or {})
+    if not isinstance(old_ways, dict):
+        raise ValueError("Previous manifest way fingerprints invalid")
+    new_keys, old_keys = set(way_by_id), set(old_ways)
+    delta = {
+        "firstRun": previous is None,
+        "newlyObservedWays": len(new_keys-old_keys),
+        "noLongerObservedWays": len(old_keys-new_keys),
+        "changedSourceWays": sum(way_by_id[k] != old_ways[k]
+                                 for k in (new_keys & old_keys)),
+        "unchangedSourceWays": sum(way_by_id[k] == old_ways[k]
+                                   for k in (new_keys & old_keys)),
+        "disappearanceDoesNotMeanOSMDeletion": True,
+    }
+    original_holders = Counter(c for holders in membership.values() for c in holders)
+    counts = {
+        **topo, "cellsAudited": len(cells),
+        "sourceWayIdsDeduplicated": len(way_by_id),
+        "rawWayAppearancesAcrossCells": sum(original_holders.values()),
+        "overlapRepeatedWayAppearances": sum(len(s)-1 for s in membership.values()),
+        "waysSeenInMultipleCells": sum(len(s)>1 for s in membership.values()),
+        "crossCellOSMNodeEvidenceCount": len(cross_cell_nodes),
+        "graphSegmentsFromUnion": len(graph["segments"]),
+        "relationsObserved": len(graph["routeRelations"]),
+        "relationsMissingMappedMembers": sum(
+            bool(r["missingMemberWayIds"]) for r in graph["routeRelations"]),
+        "relationsWithDisconnectedObservedWays": sum(
+            r["topologyComponentCount"] > 1 for r in graph["routeRelations"]),
+        "explicitFerrataWaySegments": graph["counts"]["ferrataSegmentsExplicit"],
+    }
+    if counts["rawWayAppearancesAcrossCells"] != (
+        counts["sourceWayIdsDeduplicated"] + counts["overlapRepeatedWayAppearances"]):
+        raise ValueError("Cross-cell source identity conservation failed")
+    manifest = {
+        "schemaVersion": "1.0", "releaseChannel": CHANNEL,
+        "isPublished": False, "seoIndexable": False,
+        "routeCatalogueModified": False,
+        "sourceType": "OSM_original_Overpass_bounded_way_relation",
+        "sourceLicense": "ODbL 1.0",
+        "sourceAttribution": "© OpenStreetMap contributors",
+        "derivedCombinedSourceSha256": graph_source_sha,
+        "cacheCells": [
+            {"id": cell["id"], **info[cell["id"]],
+             "originalElements": per_cell[cell["id"]]}
+            for cell in cells
+        ],
+        "sourceWayFingerprintSha256": dict(sorted(way_by_id.items())),
+        "wayObservationCells": {str(k): sorted(v) for k, v in sorted(membership.items())},
+        "deltaSincePriorDistinctSourceSet": delta,
+        "counts": dict(sorted(counts.items())),
+        "crossCellNodeEvidenceExamples": cross_cell_nodes[:40],
+        "quality": {
+            "gate": "G0", "routingAllowed": False,
+            "safetyVerified": False, "traversabilityVerified": False,
+            "networkCoverageComplete": False,
+            "sourceNodeConnectionInternalToOSM": True,
+            "externalPAT_SAT_NodeIdentityVerified": False,
+            "sourceWayDisappearanceProvesDeletion": False,
+            "ferrataRouteSubtype2026Verified": False,
+            "allCellsSameOSMRevisionVerified": False,
+            "publicationAllowed": False,
+        },
+    }
+    return graph, manifest
+
+
+def _write_atomic(path, contents):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp = path.with_name(path.name + ".tmp")
+    temp.write_bytes(contents)
+    os.replace(temp, path)
+
+
+def run(config, snapshot_dir, out, *, fetch_missing=False, refresh=False,
+        fetcher=fetch_osm, clock=_utc_now):
+    cells = load_config(config)
+    original, info = collect_sources(
+        cells, snapshot_dir, fetch_missing=fetch_missing, refresh=refresh,
+        fetcher=fetcher, clock=clock)
+    manifest_path = out / "cell-network-manifest-g0.json"
+    previous = None
+    if manifest_path.is_file():
+        previous = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if previous.get("releaseChannel") != CHANNEL:
+            raise ValueError("Existing output manifest is not G0")
+        old_cells = {x["id"]: x["sha256"] for x in previous["cacheCells"]}
+        new_cells = {c["id"]: info[c["id"]]["sha256"] for c in cells}
+        if old_cells == new_cells:
+            # Exact replay: do not change audit deltas, timestamps or files.
+            old_graph = json.loads((out/"combined-physical-graph-g0.json").read_text())
+            if (old_graph.get("sourceSnapshotSha256") !=
+                previous["derivedCombinedSourceSha256"]):
+                raise ValueError("Previous aggregate graph is corrupt")
+            return old_graph, previous, True
+    graph, manifest = construct(cells, original, info, previous=previous)
+    # Stage and validate everything before modifying the current pointers.
+    snapshot_blobs = {}
+    for cell in cells:
+        ident = cell["id"]
+        path = snapshot_dir / ident / (info[ident]["sha256"] + ".json")
+        data = (canonical_source_json(original[ident]) + "\n").encode("utf-8")
+        if path.exists():
+            if digest(path.read_bytes().rstrip(b"\n")) != info[ident]["sha256"]:
+                raise ValueError("Refusing to overwrite mutated immutable snapshot")
+        else:
+            snapshot_blobs[path] = data
+    for path, data in snapshot_blobs.items():
+        _write_atomic(path, data)
+    if previous:
+        old_bytes = encoded(previous)
+        old_sha = digest(old_bytes)
+        _write_atomic(out / "history" / (old_sha + ".json"), old_bytes)
+        manifest["previousManifestSha256"] = old_sha
+    _write_atomic(out / "combined-physical-graph-g0.json", encoded(graph))
+    _write_atomic(manifest_path, encoded(manifest))
+    _write_atomic(snapshot_dir / "current-snapshots-g0.json",
+                  encoded({"releaseChannel": CHANNEL, "cells": info}))
+    return graph, manifest, False
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, default=CONFIG)
+    parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    parser.add_argument("--snapshot-dir", type=Path)
+    parser.add_argument("--fetch-missing", action="store_true",
+                        help="Opt in to real Overpass for uncached cells")
+    parser.add_argument("--refresh", action="store_true",
+                        help="Explicitly re-fetch existing cells; no automatic cron")
+    args = parser.parse_args()
+    config = json.loads(args.config.read_text(encoding="utf-8"))
+    snapshots = args.snapshot_dir or args.out / "original-snapshots"
+    graph, manifest, reused = run(
+        config, snapshots, args.out, fetch_missing=args.fetch_missing,
+        refresh=args.refresh)
+    print(json.dumps({"reusedUnchangedSnapshot": reused,
+                      "counts": manifest["counts"],
+                      "delta": manifest["deltaSincePriorDistinctSourceSet"],
+                      "combinedSourceSha256": graph["sourceSnapshotSha256"]},
+                     ensure_ascii=False, sort_keys=True))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (ValueError, KeyError, OSError, TypeError, OverflowError) as exc:
+        sys.exit(str(exc))
