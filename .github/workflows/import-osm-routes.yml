@@ -12,6 +12,8 @@ on:
       - scripts/import_sat_multi_treks_v1.py
       - scripts/import_bellunesi_vigilius_frassati_v1.py
       - scripts/import_dolomiti_edition_stages_v1.py
+      - scripts/import_merano_stages_v1.py
+      - tests/test_import_merano_stages_v1.py
       - scripts/trekking_dolomiti_source_editions_v1.json
       - tests/test_import_dolomiti_edition_stages_v1.py
       - scripts/trekking_bellunesi_vigilius_frassati_sources_v1.json
@@ -69,6 +71,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_import_sat_multi_treks_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_bellunesi_vigilius_frassati_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_dolomiti_edition_stages_v1.py' -v
+          python -m unittest discover -s tests -p 'test_import_merano_stages_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_dbt_official_stages_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_cai_stage_v1.py' -v
       - name: Importa tappe ufficiali e GPX con cache (SAT, Balteo, GTA, Alte Vie VDA, Brenta Trek, tre traversate SAT)
