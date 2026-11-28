@@ -59,6 +59,83 @@ class TrekSourcesTests(unittest.TestCase):
             "https://sentieri.sat.tn.it/download/lp/tl/")
             for r in trans["documentedStages"]+trans["documentedVariants"]))
 
+    def test_editorial_mother_and_stage_dossiers_are_distinct_and_sequenced(self):
+        projects=at.build([],self.registry,self.stages)
+        self.assertEqual(len(projects),29)
+        self.assertTrue(all(p["quality"]["seoIndexable"] and
+                            len(p["editorial"]["overview"])>=240 and
+                            len(p["editorial"]["planning"])>=180
+                            for p in projects))
+        dossiers=[(p,s) for p in projects
+                  for s in p["documentedStages"]+p["documentedVariants"]]
+        self.assertEqual(len(dossiers),28)
+        self.assertEqual(len({(p["slug"],s["slug"]) for p,s in dossiers}),28)
+        self.assertEqual(len({s["editorial"]["description"] for _,s in dossiers}),28)
+        self.assertTrue(all(s["editorial"]["authoredLanguage"]=="it"
+                            and s["quality"]["stageIdentitySourceDocumented"]
+                            and not s["quality"]["sourceStageGraphJoinVerified"]
+                            and not s["quality"]["openingAndSafetyCurrent"]
+                            and len(s["editorial"]["description"])>=280
+                            and len(s["editorial"]["passages"])>=2
+                            and s["sourceUrl"].startswith("https://")
+                            for _,s in dossiers))
+        si=next(p for p in projects if p["slug"]=="sentiero-italia")
+        rows=si["documentedStages"]
+        self.assertEqual(rows[0]["previousStageSlug"],None)
+        self.assertEqual(rows[0]["nextStageSlug"],rows[1]["slug"])
+        self.assertEqual(rows[7]["previousStageSlug"],rows[6]["slug"])
+        self.assertTrue(rows[7]["hasSourceNameContinuityReview"])
+        self.assertEqual(rows[-1]["nextStageSlug"],None)
+        self.assertEqual(rows[-1]["previousStageSlug"],rows[-2]["slug"])
+        self.assertIn("700",rows[6]["editorial"]["sourceDiscrepancy"])
+        self.assertEqual(rows[7]["reportedGainM"],None)
+        self.assertTrue(all(s["slug"].startswith("tappa-si-") for s in rows))
+        tl=next(p for p in projects if p["slug"]=="translagorai")
+        self.assertEqual([v["mainStageSlug"] for v in tl["documentedVariants"]],
+                         [tl["documentedStages"][k-1]["slug"] for k in (1,3,4,6)])
+        self.assertTrue(all(not v["quality"]["isAlgorithmicallyProposed"]
+                            for v in tl["documentedVariants"]))
+
+    def test_lodging_is_officially_named_not_nearby_and_canonical_linked_only_if_matched(self):
+        projects=at.build([],self.registry,self.stages)
+        self.assertTrue(all(isinstance(p["accommodations"],list)
+                            and p["accommodationInventoryComplete"] is False
+                            for p in projects))
+        si=next(p for p in projects if p["slug"]=="sentiero-italia")
+        tl=next(p for p in projects if p["slug"]=="translagorai")
+        places={a["name"]:a for stage in si["documentedStages"]
+                for a in stage["accommodations"]}
+        self.assertEqual(places["Rifugio Oltradige"]["verifiedAtlasPlaceLink"],
+                         "/rifugi/rifugio-oltradige-osm-w-60972192/")
+        self.assertEqual(places["Rifugio Contrin"]["verifiedAtlasPlaceLink"],
+                         "/rifugi/rifugio-contrin-osm-w-172896399/")
+        self.assertEqual(places["Rifugio Marmolada E. Castiglioni"]["verifiedAtlasPlaceLink"],
+                         "/rifugi/rifugio-marmolada-castiglioni-osm-w-107176085/")
+        self.assertIsNone(places["Rifugio Malga Conseria"]["verifiedAtlasPlaceLink"])
+        self.assertEqual(places["Pejo paese"]["kind"],"localita_ricettiva")
+        self.assertFalse(places["Pejo paese"]["specificLodgingVerified"])
+        self.assertTrue(all(not x["isLiveAvailabilityConfirmed"] for x in places.values()))
+        starts=tl["documentedStages"]
+        self.assertEqual(starts[1]["accommodations"][0]["kind"],"bivacco")
+        self.assertFalse(starts[1]["accommodations"][0]["overnightManaged"])
+        self.assertEqual(starts[4]["accommodations"][0]["role"],"stage_end")
+        by={p["slug"]:p for p in projects}
+        self.assertTrue(next(r for r in by["alta-via-del-porfido"]["accommodations"]
+                             if r["name"]=="Rifugio Tonini")["sourceIndicatedClosed"])
+        self.assertTrue(next(r for r in tl["accommodations"]
+                             if r["name"]=="Bivacco Aldo Moro")["notPlannedOvernight"])
+        self.assertEqual(by["via-alpina"]["accommodations"],[])
+
+    def test_reject_missing_lodging_sources_or_broken_canonical_link(self):
+        registry=json.loads(at.ACCOMMODATIONS.read_text(encoding="utf-8"))
+        del registry["stages"]["SI C01"]
+        with self.assertRaisesRegex(ValueError,"Every source-published stage"):
+            at.build([],self.registry,self.stages,accommodation_data=registry)
+        registry=json.loads(at.ACCOMMODATIONS.read_text(encoding="utf-8"))
+        registry["stages"]["SI C06"][0]["matchedPlaceSlug"]="osm-w-12345678"
+        with self.assertRaisesRegex(ValueError,"Unresolved or wrong-kind"):
+            at.build([],self.registry,self.stages,accommodation_data=registry)
+
     def test_geographic_boundaries_and_ambiguous_names_never_force_same_as(self):
         input_routes=[
             route(11,"Alta Via n. 1",46.5,12.0),
