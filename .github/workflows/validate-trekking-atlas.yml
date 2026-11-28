@@ -1,0 +1,74 @@
+name: Validate source-backed long trekking atlas
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - scripts/assemble_treks.py
+      - scripts/trekking_source_registry_v1.json
+      - scripts/trekking_stage_sources_v1.json
+      - src/components/AlpineAtlasPage.tsx
+      - tests/test_assemble_treks.py
+      - .github/workflows/validate-trekking-atlas.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/assemble_treks.py
+      - scripts/trekking_source_registry_v1.json
+      - scripts/trekking_stage_sources_v1.json
+      - tests/test_assemble_treks.py
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cima-trek-source-v1-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test-source-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Stage facts and no-invented-geometry contract
+        run: |
+          python -m unittest discover -s tests -p 'test_assemble_treks.py' -v
+          python -m compileall -q scripts/assemble_treks.py
+      - name: Real pilot against every existing route shard (no Overpass)
+        run: |
+          mkdir -p build/trekking
+          python - <<'PY'
+          import sys
+          from pathlib import Path
+          sys.path.insert(0,'scripts')
+          from assemble_treks import run
+          result=run(out=Path('build/trekking/trekking-projects.json'))
+          assert len(result['projects'])==29
+          assert sum(len(p['documentedStages']) for p in result['projects'])==24
+          assert sum(len(p['documentedVariants']) for p in result['projects'])==4
+          assert all(p['quality']['sourceIdentityDocumented']
+                     and not p['quality']['sourceStagesSameAsOSMRoutesVerified']
+                     and not p['quality']['routingAllowed']
+                     for p in result['projects'])
+          assert all(p['source']['url'].startswith('https://') for p in result['projects'])
+          PY
+      - name: Source stage and OSM identity deterministic on replay
+        run: |
+          sha256sum build/trekking/trekking-projects.json > build/trekking/digest-before.txt
+          python - <<'PY'
+          import sys
+          from pathlib import Path
+          sys.path.insert(0,'scripts')
+          from assemble_treks import run
+          run(out=Path('build/trekking/trekking-projects.json'))
+          PY
+          sha256sum -c build/trekking/digest-before.txt
+          test -z "$(git status --porcelain -- public/ src/)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trekking-source-atlas-v1-preview
+          path: build/trekking/trekking-projects.json
+          retention-days: 14
+          if-no-files-found: warn
