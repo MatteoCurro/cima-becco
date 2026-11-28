@@ -176,9 +176,7 @@ export default function App() {
     return () => window.removeEventListener('hashchange', sync);
   }, []);
 
-  // The provider wraps both views, not just the map: the landing page prints a
-  // height too, and someone who has chosen feet should not be shown metres on
-  // the way back in.
+  // Il provider espone sempre m/km in tutte le viste. Nessuna preferenza piedi.
   return (
     <UnitsProvider>
       {view === 'landing' ? (
