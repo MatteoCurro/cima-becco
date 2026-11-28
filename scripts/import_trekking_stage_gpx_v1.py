@@ -284,24 +284,8 @@ def _read_points(parent, name):
             rows.append(row)
     return rows
 
-def parse_gpx(raw):
-    if len(raw) > 6_000_000:
-        raise ValueError("GPX too large")
-    root = ET.fromstring(raw)
-    if root.tag.rsplit("}", 1)[-1].lower() != "gpx":
-        raise ValueError("Not GPX XML")
-    parts = []
-    for seg in root.iter():
-        if seg.tag.rsplit("}", 1)[-1] == "trkseg":
-            pts = _read_points(seg, "trkpt")
-            if len(pts) > 1:
-                parts.append(pts)
-    if not parts:
-        for route in root.iter():
-            if route.tag.rsplit("}", 1)[-1] == "rte":
-                pts = _read_points(route, "rtept")
-                if len(pts) > 1:
-                    parts.append(pts)
+def validate_track_parts(parts):
+    """Validate stage geometry consistently for sourced GPX and GeoJSON."""
     if not parts:
         raise ValueError("No full track or route; waypoints cannot become a stage")
     if sum(len(p) for p in parts) > 150000:
@@ -315,7 +299,7 @@ def parse_gpx(raw):
         for a, b in zip(pts, pts[1:]):
             d = haversine(a, b)
             if d > 7:
-                raise ValueError("GPX has implausible jump within a track segment")
+                raise ValueError("Source geometry has implausible jump within a track segment")
             distance += d
             if a[2] is not None and b[2] is not None:
                 change = b[2] - a[2]
@@ -339,6 +323,26 @@ def parse_gpx(raw):
         "lossMDerived": round(loss) if has_alt else None,
         "elevationAvailable": has_alt, "originalPointCount": total_points,
     }
+
+def parse_gpx(raw):
+    if len(raw) > 6_000_000:
+        raise ValueError("GPX too large")
+    root = ET.fromstring(raw)
+    if root.tag.rsplit("}", 1)[-1].lower() != "gpx":
+        raise ValueError("Not GPX XML")
+    parts = []
+    for seg in root.iter():
+        if seg.tag.rsplit("}", 1)[-1] == "trkseg":
+            pts = _read_points(seg, "trkpt")
+            if len(pts) > 1:
+                parts.append(pts)
+    if not parts:
+        for route in root.iter():
+            if route.tag.rsplit("}", 1)[-1] == "rte":
+                pts = _read_points(route, "rtept")
+                if len(pts) > 1:
+                    parts.append(pts)
+    return validate_track_parts(parts)
 
 def slug_for_track(stage):
     return re.sub(r"[^a-z0-9-]", "", stage["slug"])
