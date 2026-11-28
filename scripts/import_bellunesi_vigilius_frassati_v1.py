@@ -152,12 +152,21 @@ def parse_vigilius(rows,body,checked_on=None):
 
 def verify_frassati_index(rows,body,checked_on=None):
     checked_on=checked_on or date.today().isoformat()
-    text=" ".join(v for typ,v,_ in parse_html(body) if typ=="text")
     parsed={}
-    for number,start,end in re.findall(
-        r"(?:tappa)\s*([1-7])\s*:\s*([^–—:]+?)\s*[–—]\s*([^–—:]+?)(?=\s*tappa\s*[1-7]\s*:|\s*Scopri\s+i\s+sentieri|$)",
-        text,re.I):
-        parsed[int(number)]=(clean(start),clean(end))
+    # SAT emits one independent text token per stage, not a giant paragraph.
+    # Limit matching to complete stage lines; never consume the footer or
+    # adjacent route names to fill a missing entry.
+    for kind,value,_ in parse_html(body):
+        if kind!="text":
+            continue
+        match=re.fullmatch(r"tappa\\s*([1-7])\\s*:\\s*(.*?)\\s*[–—-]\\s*(.*)",clean(value),re.I)
+        if not match:
+            continue
+        number=int(match.group(1))
+        pair=(clean(match.group(2)),clean(match.group(3)))
+        if not all(pair) or number in parsed:
+            raise ValueError("Ambiguous or empty Frassati source stage row")
+        parsed[number]=pair
     if len(parsed)!=7:
         raise ValueError("Frassati source does not expose seven unambiguous stage pairs")
     for row in rows:
