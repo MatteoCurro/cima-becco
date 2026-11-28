@@ -22,7 +22,10 @@
           "reportedLossM": 250,
           "reportedDurationMinutes": 210,
           "sourceLicense": "ODbL-1.0",
-          "sourceTable": "official_stage_summary"
+          "sourceTable": "official_stage_summary",
+          "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/avp/avp01.gpx",
+          "sourceGpxEvidenceMethod": "exact_link_published_on_official_SAT_page",
+          "sourceGpxLinkCheckedOn": "2026-11-28"
         },
         {
           "sourceStageId": "AVP 02",
@@ -39,7 +42,10 @@
           "reportedLossM": 600,
           "reportedDurationMinutes": 210,
           "sourceLicense": "ODbL-1.0",
-          "sourceTable": "official_stage_summary"
+          "sourceTable": "official_stage_summary",
+          "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/avp/avp02.gpx",
+          "sourceGpxEvidenceMethod": "exact_link_published_on_official_SAT_page",
+          "sourceGpxLinkCheckedOn": "2026-11-28"
         },
         {
           "sourceStageId": "AVP 03",
@@ -56,7 +62,10 @@
           "reportedLossM": 1300,
           "reportedDurationMinutes": 380,
           "sourceLicense": "ODbL-1.0",
-          "sourceTable": "official_stage_summary"
+          "sourceTable": "official_stage_summary",
+          "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/avp/avp03.gpx",
+          "sourceGpxEvidenceMethod": "exact_link_published_on_official_SAT_page",
+          "sourceGpxLinkCheckedOn": "2026-11-28"
         },
         {
           "sourceStageId": "AVP 04",
@@ -73,7 +82,10 @@
           "reportedLossM": 1350,
           "reportedDurationMinutes": 430,
           "sourceLicense": "ODbL-1.0",
-          "sourceTable": "official_stage_summary"
+          "sourceTable": "official_stage_summary",
+          "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/avp/avp04.gpx",
+          "sourceGpxEvidenceMethod": "exact_link_published_on_official_SAT_page",
+          "sourceGpxLinkCheckedOn": "2026-11-28"
         },
         {
           "sourceStageId": "AVP 04V1",
@@ -91,7 +103,10 @@
           "reportedDurationMinutes": 420,
           "sourceLicense": "ODbL-1.0",
           "sourceTable": "official_variant_4",
-          "mainStageSlug": "tappa-avp-04"
+          "mainStageSlug": "tappa-avp-04",
+          "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/avp/avp04a.gpx",
+          "sourceGpxEvidenceMethod": "exact_link_published_on_official_SAT_page",
+          "sourceGpxLinkCheckedOn": "2026-11-28"
         }
       ]
     },
@@ -116,7 +131,10 @@
           "reportedDurationMinutes": 255,
           "sourceLicense": "ODbL-1.0",
           "sourceTable": "official_stage_summary",
-          "sourceSubroute": "basso"
+          "sourceSubroute": "basso",
+          "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/svb01.gpx",
+          "sourceGpxEvidenceMethod": "exact_link_published_on_official_SAT_page",
+          "sourceGpxLinkCheckedOn": "2026-11-28"
         },
         {
           "sourceStageId": "SVB 02",
@@ -134,7 +152,10 @@
           "reportedDurationMinutes": 285,
           "sourceLicense": "ODbL-1.0",
           "sourceTable": "official_stage_summary",
-          "sourceSubroute": "basso"
+          "sourceSubroute": "basso",
+          "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/svb02.gpx",
+          "sourceGpxEvidenceMethod": "exact_link_published_on_official_SAT_page",
+          "sourceGpxLinkCheckedOn": "2026-11-28"
         },
         {
           "sourceStageId": "SVB 03",
@@ -152,7 +173,10 @@
           "reportedDurationMinutes": 310,
           "sourceLicense": "ODbL-1.0",
           "sourceTable": "official_stage_summary",
-          "sourceSubroute": "basso"
+          "sourceSubroute": "basso",
+          "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/svb03.gpx",
+          "sourceGpxEvidenceMethod": "exact_link_published_on_official_SAT_page",
+          "sourceGpxLinkCheckedOn": "2026-11-28"
         },
         {
           "sourceStageId": "SVB 04",
@@ -170,7 +194,10 @@
           "reportedDurationMinutes": 450,
           "sourceLicense": "ODbL-1.0",
           "sourceTable": "official_stage_summary",
-          "sourceSubroute": "basso"
+          "sourceSubroute": "basso",
+          "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/svb04.gpx",
+          "sourceGpxEvidenceMethod": "exact_link_published_on_official_SAT_page",
+          "sourceGpxLinkCheckedOn": "2026-11-28"
         },
         {
           "sourceStageId": "SVB 05",
@@ -188,7 +215,10 @@
           "reportedDurationMinutes": 380,
           "sourceLicense": "ODbL-1.0",
           "sourceTable": "official_stage_summary",
-          "sourceSubroute": "basso"
+          "sourceSubroute": "basso",
+          "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/svb05.gpx",
+          "sourceGpxEvidenceMethod": "exact_link_published_on_official_SAT_page",
+          "sourceGpxLinkCheckedOn": "2026-11-28"
         },
         {
           "sourceStageId": "SVB 06",
@@ -206,7 +236,10 @@
           "reportedDurationMinutes": 420,
           "sourceLicense": "ODbL-1.0",
           "sourceTable": "official_stage_summary",
-          "sourceSubroute": "basso"
+          "sourceSubroute": "basso",
+          "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/svb06.gpx",
+          "sourceGpxEvidenceMethod": "exact_link_published_on_official_SAT_page",
+          "sourceGpxLinkCheckedOn": "2026-11-28"
         },
         {
           "sourceStageId": "SVA 01",
@@ -225,7 +258,10 @@
           "sourceLicense": "ODbL-1.0",
           "sourceTable": "official_stage_summary",
           "sourceSubroute": "alto",
-          "mainStageSlug": null
+          "mainStageSlug": null,
+          "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/sva01.gpx",
+          "sourceGpxEvidenceMethod": "exact_link_published_on_official_SAT_page",
+          "sourceGpxLinkCheckedOn": "2026-11-28"
         },
         {
           "sourceStageId": "SVA 02",
@@ -244,7 +280,10 @@
           "sourceLicense": "ODbL-1.0",
           "sourceTable": "official_stage_summary",
           "sourceSubroute": "alto",
-          "mainStageSlug": null
+          "mainStageSlug": null,
+          "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/sva02.gpx",
+          "sourceGpxEvidenceMethod": "exact_link_published_on_official_SAT_page",
+          "sourceGpxLinkCheckedOn": "2026-11-28"
         },
         {
           "sourceStageId": "SVA 03",
@@ -263,7 +302,10 @@
           "sourceLicense": "ODbL-1.0",
           "sourceTable": "official_stage_summary",
           "sourceSubroute": "alto",
-          "mainStageSlug": null
+          "mainStageSlug": null,
+          "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/sva03.gpx",
+          "sourceGpxEvidenceMethod": "exact_link_published_on_official_SAT_page",
+          "sourceGpxLinkCheckedOn": "2026-11-28"
         },
         {
           "sourceStageId": "SVA 04",
@@ -285,7 +327,10 @@
           "mainStageSlug": null,
           "sourceConflict": "Nella sintesi Alto la tappa 4 è San Lorenzo in Banale–Saone, mentre l'elenco Alto descrittivo indica Larzana di Montagne–Caderzone Terme. Identità non conciliata.",
           "detailVerified": false,
-          "reviewRequired": true
+          "reviewRequired": true,
+          "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/sva04.gpx",
+          "sourceGpxEvidenceMethod": "exact_link_published_on_official_SAT_page",
+          "sourceGpxLinkCheckedOn": "2026-11-28"
         },
         {
           "sourceStageId": "SVA 05",
@@ -304,7 +349,10 @@
           "sourceLicense": "ODbL-1.0",
           "sourceTable": "official_stage_summary",
           "sourceSubroute": "alto",
-          "mainStageSlug": null
+          "mainStageSlug": null,
+          "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/sva05.gpx",
+          "sourceGpxEvidenceMethod": "exact_link_published_on_official_SAT_page",
+          "sourceGpxLinkCheckedOn": "2026-11-28"
         }
       ]
     },
@@ -328,7 +376,10 @@
           "reportedDurationMinutes": 180,
           "sourceLicense": "ODbL-1.0",
           "sourceTable": "official_stage_summary",
-          "reportedDifficulty": "E"
+          "reportedDifficulty": "E",
+          "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/vm/vm01.gpx",
+          "sourceGpxEvidenceMethod": "exact_link_published_on_official_SAT_page",
+          "sourceGpxLinkCheckedOn": "2026-11-28"
         },
         {
           "sourceStageId": "MAR 02",
@@ -350,7 +401,10 @@
           "reportedDurationMaxMinutes": 540,
           "reportedDifficulty": "EEA",
           "sourceReview": "Tappa alpinistica su ghiacciaio con crepacci; SAT sconsiglia il passaggio ai non esperti senza guida alpina o alpinisti esperti",
-          "sourceReviewUrl": "https://www.sat.tn.it/itinerario-marchetti/"
+          "sourceReviewUrl": "https://www.sat.tn.it/itinerario-marchetti/",
+          "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/vm/vm02.gpx",
+          "sourceGpxEvidenceMethod": "exact_link_published_on_official_SAT_page",
+          "sourceGpxLinkCheckedOn": "2026-11-28"
         },
         {
           "sourceStageId": "MAR 03",
@@ -368,7 +422,10 @@
           "reportedDurationMinutes": 300,
           "sourceLicense": "ODbL-1.0",
           "sourceTable": "official_stage_summary",
-          "reportedDifficulty": "EE"
+          "reportedDifficulty": "EE",
+          "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/vm/vm03.gpx",
+          "sourceGpxEvidenceMethod": "exact_link_published_on_official_SAT_page",
+          "sourceGpxLinkCheckedOn": "2026-11-28"
         },
         {
           "sourceStageId": "MAR 04",
@@ -386,9 +443,13 @@
           "reportedDurationMinutes": 480,
           "sourceLicense": "ODbL-1.0",
           "sourceTable": "official_stage_summary",
-          "reportedDifficulty": "EE"
+          "reportedDifficulty": "EE",
+          "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/vm/vm04.gpx",
+          "sourceGpxEvidenceMethod": "exact_link_published_on_official_SAT_page",
+          "sourceGpxLinkCheckedOn": "2026-11-28"
         }
       ]
     }
-  }
+  },
+  "verifiedSourceMethod": "manually_reviewed_official_SAT_tables_and_individual_GPX_links"
 }
