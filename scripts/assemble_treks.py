@@ -402,7 +402,9 @@ def _compile_harvested_stage(trek, row, tracks):
     track=tracks.get(trek["slug"]+"|"+sid)
     if track and not (DATA / track["geometryPath"].lstrip("/").removeprefix("data/")).is_file():
         track=None
-    obj={**row, "trekSlug":trek["slug"], "accommodations":[],
+    label = "Variante " + row["sourceStageId"] if row["type"]=="documented_variant" else "Tappa " + str(row["number"])
+    title = label + " — " + row["from"] + " – " + row["to"]
+    obj={**row, "title":title, "trekSlug":trek["slug"], "accommodations":[],
          "editorial":_harvested_stage_editorial(trek,row,track),
          "quality":{"stageIdentitySourceDocumented":True,
                     "sourceStageGraphJoinVerified":False,
