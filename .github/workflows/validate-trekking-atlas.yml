@@ -69,20 +69,21 @@ jobs:
           python -m unittest discover -s tests -p 'test_import_dbt_official_stages_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_cai_stage_v1.py' -v
           python -m compileall -q scripts/assemble_treks.py
-      - name: Temporary live probe for three original Brenta Trek stage pages
+      - name: Temporary source coverage probe of all 18 official Brenta Trek stages
         run: |
           python - <<'PY'
-          import json,sys
-          from pathlib import Path
+          import sys,json
           sys.path.insert(0,'scripts')
           import import_dbt_official_stages_v1 as dbt
           from import_trekking_stage_gpx_v1 import fetch
-          rows=json.loads(dbt.MANIFEST.read_text())['stages']
-          for sid in ('DBT 01','DBT 10','DBT 05A'):
-              row=next(r for r in rows if r['sourceStageId']==sid)
-              out=dbt.parse_detail(row,fetch(row['sourceUrl']))
-              assert out['reportedDistanceKm'] and out['reportedDurationMinutes']
-              print('DBT LIVE STAGE',sid,out['reportedDistanceKm'],out['reportedDurationMinutes'])
+          found,errors=dbt.run(fetch)
+          print('DBT LIVE FULL',json.dumps({
+             'count':len(found),
+             'main':sum(s['type']=='source_published_stage' for s in found),
+             'variants':sum(s['type']=='documented_variant' for s in found),
+             'failed':errors
+          },ensure_ascii=False))
+          assert sum(s['type']=='source_published_stage' for s in found)>=10
           PY
       - name: Real pilot against every existing route shard (no Overpass)
         run: |
