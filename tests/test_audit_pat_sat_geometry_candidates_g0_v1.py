@@ -174,6 +174,8 @@ class PATSatGeometrySourceG0(unittest.TestCase):
         pat["records"][0]["originalFields"]["numero"] = "613"
         result = run(pat, audit, sat)
         self.assertEqual(result["counts"]["patUnrecognizedFullCodeHeld"], 1)
+        self.assertIn("613", result["heldPATNumberingSystems"]["originalNumberExamples"])
+        self.assertTrue(result["heldPATNumberingSystems"]["mustNotInferSATIdentity"])
 
     def test_native_crs_and_sampled_distance(self):
         x, y = _projection().transform(*LATLON.transform(*A))
