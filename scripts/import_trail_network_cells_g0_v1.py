@@ -184,6 +184,16 @@ def _union_originals(cells, originals):
                 raise ValueError("Duplicate original source object in one cell")
             locally_seen.add(key)
             counts[row["type"] + "Elements"] += 1
+            if row["type"] == "way":
+                if parse_way(row):
+                    counts["acceptedPhysicalWays"] += 1
+                else:
+                    counts["heldNonWalkingOrMalformedWays"] += 1
+            elif row["type"] == "relation":
+                if parse_relation(row):
+                    counts["acceptedRouteRelationMetadata"] += 1
+                else:
+                    counts["heldOtherRelationMetadata"] += 1
             if key in objs and canonical_source_json(objs[key]) != canonical:
                 # Different versions, tags or geometry in adjacent captures.
                 # Never choose an arbitrary 'newer' version without re-sampling.
