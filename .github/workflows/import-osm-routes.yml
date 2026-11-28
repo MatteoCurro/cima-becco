@@ -43,6 +43,11 @@ jobs:
           python -m unittest discover -s tests -p 'test_*routes.py' -v
           python -m unittest discover -s tests -p 'test_assemble_treks.py' -v
       - name: Acquisisci un lotto geografico da OSM
+        id: osm_harvest
+        # Una temporanea indisponibilità Overpass non deve far perdere
+        # l'aggiornamento dei dossier SAT e degli indici già alimentati.
+        # La run resta rossa nel controllo finale se il fetch è fallito.
+        continue-on-error: true
         run: python scripts/harvest_routes.py --write --batch-size 2 --pause-seconds 15
       - name: Ricalcola i grandi trekking su segmenti realmente disponibili
         run: python scripts/assemble_treks.py
@@ -70,3 +75,8 @@ jobs:
           # I commit creati con GITHUB_TOKEN non innescano workflow push.
           # Il deploy esplicito pubblica i JSON aggiornati senza nuovi import.
           gh workflow run deploy.yml --ref main
+      - name: Segnala esplicitamente il fallimento sorgente Overpass
+        if: steps.osm_harvest.outcome == 'failure'
+        run: |
+          echo "::error::Overpass non disponibile: mantenuti gli shard precedenti e pubblicati solo gli indici coerenti"
+          exit 1
