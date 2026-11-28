@@ -398,7 +398,7 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
   const main=trek.documentedStages?.find(item=>item.slug===stage.mainStageSlug);
   const variants=!isVariant?(trek.documentedVariants??[]).filter(item=>item.number===stage.number):[];
   const ordinal=stage.number;
-  useEffect(()=>{track('trek_stage_view',trek.slug+':'+stage.slug);},[trek.slug,stage.slug]);
+
   const lengthUnknown=true;
   return <DetailLayout
     backHref={parentHref}
