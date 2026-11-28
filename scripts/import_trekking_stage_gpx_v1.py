@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from threading import Lock
 from datetime import date
 from hashlib import sha256
 from html.parser import HTMLParser
@@ -33,6 +34,21 @@ GTA_INDEX = (
     "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
     "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-sud-piemonte",
 )
+# SAT's shared GPX endpoint rate-limits bursts (HTTP 429). One request
+# every 12 seconds only for SAT, while independent providers remain parallel.
+# The per-process cache avoids re-downloading validated GPX on future runs.
+SAT_REQUEST_INTERVAL = 12.0
+SAT_LOCK = Lock()
+SAT_LAST_REQUEST = [0.0]
+
+def pace_sat_request():
+    with SAT_LOCK:
+        now = time.monotonic()
+        delay = SAT_REQUEST_INTERVAL - (now - SAT_LAST_REQUEST[0])
+        if delay > 0:
+            time.sleep(delay)
+        SAT_LAST_REQUEST[0] = time.monotonic()
+
 ALLOWED_HOSTS = {"www.regione.vda.it", "regione.vda.it",
                  "www.piemonteoutdoor.it", "piemonteoutdoor.it",
                  "sentieri.sat.tn.it"}
@@ -105,6 +121,8 @@ def verified_url(base, value):
 
 def fetch(url, max_bytes=3_000_000, timeout=20):
     verified_url(url, url)
+    if urlparse(url).hostname == "sentieri.sat.tn.it":
+        pace_sat_request()
     request = Request(url, headers={
         "User-Agent": "CimaBecco-StageAtlas/1.0 (+https://www.cimabecco.it/)",
         "Accept": "text/html,application/gpx+xml,application/xml,text/xml,*/*",

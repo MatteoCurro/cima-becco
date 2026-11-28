@@ -13,6 +13,7 @@ import { usePageTitle } from '../lib/pageTitle';
 import { AlpinePlaceIcon } from './AlpinePlaceIcon';
 import { AlpinePlaceVisual } from './AlpinePlaceVisual';
 import { AlpineAtlasMap } from './AlpineAtlasMap';
+import { ElevationProfile } from './ElevationProfile';
 import { MapContextLabel } from './MapContextLabel';
 import { AlpineWeatherPanel } from './AlpineWeatherPanel';
 import { RefugeProfile } from './RefugeProfile';
@@ -426,6 +427,16 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
         <MapContextLabel kicker="GPX DI FONTE" title={stage.title}/>
         <AlpineAtlasMap places={EMPTY_PLACES} kind="borgo" routes={stageRoutes} height={340} caption="TRACCIA VERIFICATA"/>
       </section>}
+      {stageRoutes.some(route=>route.elevationAvailable&&route.coordinates.length>2)&&
+        <section className="cb-location-section" aria-label="Profilo altimetrico della tappa">
+          <h3>Profilo altimetrico del GPX</h3>
+          {stageRoutes.filter(route=>route.elevationAvailable&&route.coordinates.length>2).map((route,index)=>
+            <div key={route.slug}>
+              {stageRoutes.length>1&&<p className="cb-location-muted-note">Segmento {index+1} — profilo non unito artificialmente ad altri tratti</p>}
+              <ElevationProfile points={route.coordinates} height={145}/>
+            </div>)}
+          <p className="cb-location-muted-note">Quote riportate dai punti GPX originali; non costituiscono misure certificate sul campo.</p>
+        </section>}
       <section className="cb-location-section" aria-label="Documentazione tappa">
       <p className="cb-atlas-eyebrow">SCHEDA TAPPA · FONTE DOCUMENTATA</p>
       <h2>{stage.sourceStageId}</h2>

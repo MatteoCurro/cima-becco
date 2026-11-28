@@ -33,7 +33,7 @@ export function loadTrekkingStageTrack(
             name:title+(data.parts.length>1?' · segmento '+(i+1):''),
             coordinates:coords,venueSlugs:[],distanceM:Math.round((data.distanceKmDerived||0)*1000),
             gainM:data.gainMDerived||0,lossM:data.lossMDerived||0,
-            elevationAvailable:Boolean(data.elevationAvailable),loop:false,
+            elevationAvailable:Boolean(data.elevationAvailable)&&part.every(p=>typeof p[2]==='number'),loop:false,
             source:'curated',sourceUrl,activity:'hike',
           };
           return [result];
