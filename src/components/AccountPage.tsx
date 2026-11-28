@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { COMMUNITY_ARCHIVE_ENABLED } from '../lib/api';
 import { useAccountRoute } from '../lib/accountRoute';
 import { useAuthUser } from '../lib/auth';
 import { useMyRoutes } from '../lib/myRoutes';
@@ -34,7 +35,13 @@ export function AccountPage() {
             <div className="ac-grid">
               <AccountIdentity user={user} routes={routes} view={view} />
               <div className="ac-content">
-                {view === 'routes' && <AccountRoutes user={user} routes={routes} error={error} onRetry={reload} />}
+                {view === 'routes' && (COMMUNITY_ARCHIVE_ENABLED
+                  ? <AccountRoutes user={user} routes={routes} error={error} onRetry={reload} />
+                  : <section className="ac-card">
+                      <h2 className="ac-h2">Il tuo spazio su Cima Becco</h2>
+                      <p>Puoi già gestire la tua identità, i luoghi salvati e la visibilità del profilo. Il diario dei percorsi e la pubblicazione dei GPX arriveranno in seguito: nessuna traccia viene condivisa automaticamente.</p>
+                    </section>
+                )}
                 {view === 'routes' && <PublicProfileSettings />}
                 {view === 'stats' && route.page === 'account' && (
                   <AccountStats routes={routes} error={error} onRetry={reload} tab={route.statsTab} />
