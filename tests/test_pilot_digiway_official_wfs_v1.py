@@ -23,7 +23,7 @@ CAPS = b'''<?xml version="1.0"?>
 
 def collection(ids=("one",), tags=None):
     return {"type": "FeatureCollection", "features": [
-        {"type":"Feature", "id":id, "properties":tags or {
+        {"type":"Feature", "id":id, "properties":dict(tags) if tags is not None else {
             "route_ref": "E630", "technical_grade": "EEA-D", "source": "Trentino"},
          "geometry":{"type":"LineString","coordinates":[
              [11.722,46.432],[11.726,46.434],[11.733,46.439]
