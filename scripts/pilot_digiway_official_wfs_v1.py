@@ -208,7 +208,7 @@ def audit_layer(payload, raw, name, source_url, bbox):
     explicit_technical = Counter()
     for feature in features:
         props = feature["properties"]
-        keys.update(props)
+        keys.update(props.keys())  # counts key presence, not numeric/string field values
         if feature.get("id") not in (None, ""):
             complete_ids += 1
         for k, v in props.items():
