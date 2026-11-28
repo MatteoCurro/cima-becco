@@ -1,0 +1,96 @@
+name: Day-hike source-only discovery index G0
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - scripts/assemble_day_hike_candidates_v1.py
+      - tests/test_day_hike_routes.py
+      - .github/workflows/import-osm-routes.yml
+      - .github/workflows/test-day-hike-source-g0-v1.yml
+      - docs/MODELLO_METADATI_E_LAYOUT.md
+      - docs/PIANO_IMPORTATORI.md
+  push:
+    branches: [main]
+    paths:
+      - scripts/assemble_day_hike_candidates_v1.py
+      - tests/test_day_hike_routes.py
+      - .github/workflows/test-day-hike-source-g0-v1.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: cima-day-hike-source-g0-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pilot-existing-osm-shards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Minimal offline semantic tests and existing OSM route regressions
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_day_hike_routes.py' -v
+          python -m unittest discover -s tests -p 'test_harvest_routes.py' -v
+          python -m compileall -q scripts/assemble_day_hike_candidates_v1.py
+      - name: Build source-only candidate index from all existing tiles (no Overpass)
+        run: |
+          python scripts/assemble_day_hike_candidates_v1.py \
+            --data-dir public/data \
+            --out build/day-hike-source-g0/osm-day-hike-candidates-g0-v1.json
+      - name: Validate real-source coverage, flags and stable replay
+        run: |
+          set -euo pipefail
+          sha256sum build/day-hike-source-g0/osm-day-hike-candidates-g0-v1.json \
+            > build/day-hike-source-g0/sha256-before-replay.txt
+          python scripts/assemble_day_hike_candidates_v1.py \
+            --data-dir public/data \
+            --out build/day-hike-source-g0/osm-day-hike-candidates-g0-v1.json
+          sha256sum -c build/day-hike-source-g0/sha256-before-replay.txt
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          manifest=json.loads(Path('public/data/routes-manifest.json').read_text())
+          data=json.loads(Path('build/day-hike-source-g0/osm-day-hike-candidates-g0-v1.json').read_text())
+          assert data['releaseChannel']=='OSM_DAY_HIKE_DISCOVERY_G0_V1'
+          assert data['sources']['originalManifest']=='routes-manifest.json'
+          assert data['counts']['sourceDistinctRouteRelations']==manifest['routeCount']
+          assert data['counts']['sourceDistinctRouteRelations']>=1000
+          assert data['counts']['dayHikeCandidatesNotVerified']>=20
+          assert data['counts']['newCanonicalItineraries']==0
+          assert data['isCanonicalItineraryCatalogue'] is False
+          assert data['seoIndexable'] is False and data['routeCatalogueModified'] is False
+          assert data['quality']['routable'] is False
+          assert data['quality']['officialDurationOrAccessInferred'] is False
+          assert len({r['sourceRouteSlug'] for r in data['records']})==len(data['records'])
+          assert all(r['quality']['isVerifiedDayHike'] is False
+                     and r['quality']['isOfficialItinerary'] is False
+                     and r['quality']['accessToPlacesVerified'] is False
+                     and r['quality']['durationVerified'] is False
+                     and r['quality']['seoIndexable'] is False
+                     and r['existingRoute']['newCanonicalUrlCreated'] is False
+                     for r in data['records'])
+          assert all(r['sourceRouteSlug'].startswith('osm-hiking-')
+                     and r['shape']['walkableLoopVerified'] is False
+                     for r in data['records'])
+          assert all('terrainElevation' not in r or
+                     r['terrainElevation']['notOfficialReported'] is True
+                     for r in data['records'])
+          print('Day-hike OSM existing-shard G0 coverage:',data['counts'])
+          print('Examples:',[(r['nameOriginal'],r['candidateTier'])
+                            for r in data['records'][:10]])
+          PY
+          test -z "$(git status --porcelain -- public/data/ src/)"
+      - name: Retain disposable discovery index for review only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: osm-day-hike-candidates-g0
+          path: build/day-hike-source-g0/osm-day-hike-candidates-g0-v1.json
+          retention-days: 14
+          if-no-files-found: warn
