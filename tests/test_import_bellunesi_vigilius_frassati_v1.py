@@ -38,10 +38,10 @@ def vigilius_html():
     return (doc+"</html>").encode()
 
 def frassati_html():
-    return ("<div><h3>Le 7 tappe del sentiero</h3> "+
-            " ".join(f"Tappa {x['number']}: {x['from']} – {x['to']}"
-                     for x in REG["sentiero-frassati-trentino"]["stages"])+
-            " Scopri i sentieri a lunga percorrenza del Trentino sul nostro sito</div>").encode()
+    return ("<div><h3>Le 7 tappe del sentiero</h3>"+
+            "".join(f"<p>Tappa {x['number']}: {x['from']} – {x['to']}</p>"
+                    for x in REG["sentiero-frassati-trentino"]["stages"])+
+            "<p>Scopri i sentieri a lunga percorrenza del Trentino sul nostro sito</p></div>").encode()
 
 class OfficialTrekBranches(unittest.TestCase):
     def test_bellunesi_all_seven_pages_metrics_source_and_explicit_gpx(self):
