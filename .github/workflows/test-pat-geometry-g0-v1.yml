@@ -1,0 +1,95 @@
+name: PAT SIAT original geometry and endpoint candidates G0
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - scripts/normalize_pat_siat_physical_geometry_g0_v1.py
+      - tests/test_normalize_pat_siat_physical_geometry_g0_v1.py
+      - .github/workflows/test-pat-geometry-g0-v1.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/normalize_pat_siat_physical_geometry_g0_v1.py
+      - tests/test_normalize_pat_siat_physical_geometry_g0_v1.py
+      - .github/workflows/test-pat-geometry-g0-v1.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: cima-pat-geometry-g0-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: SHP DBF contract and conservative temporal/topology tests
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_normalize_pat_siat_physical_geometry_g0_v1.py' -v
+          python -m unittest discover -s tests -p 'test_pilot_pat_siat_alpine_source_v1.py' -v
+          python -m compileall -q scripts/normalize_pat_siat_physical_geometry_g0_v1.py
+          test -z "$(git status --porcelain -- public/ src/)"
+  source-real:
+    needs: contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download and audit PAT original snapshot once
+        run: |
+          python scripts/pilot_pat_siat_alpine_source_v1.py \
+            --out build/trail-pat-siat-g0-source-audit
+      - name: Normalize original SHP geometry, preserve version rows and audit endpoint candidates
+        run: |
+          python scripts/normalize_pat_siat_physical_geometry_g0_v1.py \
+            --zip build/trail-pat-siat-g0-source-audit/source-pat-tracciati-alpini.zip \
+            --out build/trail-pat-siat-g0-geometry
+      - name: Guard PAT original archive hash, record alignment and non-publication
+        run: |
+          python - <<'PY'
+          import gzip, json
+          from hashlib import sha256
+          from pathlib import Path
+          root=Path("build/trail-pat-siat-g0-geometry")
+          audit=json.loads((root/"pat-physical-geometry-audit-g0.json").read_text())
+          raw=(Path("build/trail-pat-siat-g0-source-audit")
+               /"source-pat-tracciati-alpini.zip").read_bytes()
+          records=json.loads(gzip.open(root/"pat-source-geometries-g0.json.gz","rt").read())
+          c=audit["counts"]
+          assert audit["releaseChannel"]=="PAT_SIAT_ALPINE_PHYSICAL_GEOMETRY_G0_V1"
+          assert audit["source"]["originalArchiveSha256"]==sha256(raw).hexdigest()
+          assert c["sourceRows"]==3879, c
+          assert c["withNumeroWithoutDataFine"]==1550, c
+          assert c["withoutNumeroWithoutDataFine"]==1045, c
+          assert c["withDataFine"]==1284, c
+          assert len(records["records"])==c["sourceRows"]
+          assert audit["isPublished"] is False
+          assert audit["quality"]["publicationAllowed"] is False
+          assert audit["quality"]["SATCrosswalkVerified"] is False
+          assert audit["quality"]["OSMNodeIdentityVerified"] is False
+          assert audit["quality"]["routingAllowed"] is False
+          assert all(x["quality"]["routingAllowed"] is False for x in records["records"])
+          print("PAT geometry G0 original source rows and candidate endpoints:",c)
+          PY
+          test -z "$(git status --porcelain -- public/ src/)"
+      - name: Retain source snapshot, full G0 geometry and topology audit for 14 days
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pat-siat-physical-geometry-g0
+          path: |
+            build/trail-pat-siat-g0-source-audit/
+            build/trail-pat-siat-g0-geometry/
+          retention-days: 14
+          if-no-files-found: warn
