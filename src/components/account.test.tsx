@@ -46,6 +46,7 @@ import { HeaderControls } from './HeaderControls';
 import { SettingsPreferences } from './SettingsPreferences';
 import { SettingsProfile } from './SettingsProfile';
 import { UnitsProvider } from './UnitsContext';
+import { formatDistanceIn, formatHeight, formatRadius, loadUnits } from '../lib/units';
 import { resetSavedForTests, toggleSavedPlace, toggleSavedRoute } from '../lib/saved';
 
 beforeEach(() => {
@@ -103,25 +104,21 @@ describe('avatar menu keyboard behaviour', () => {
   });
 });
 
-describe('units stay in sync', () => {
-  it('changing the header switch updates Preferences, and the other way round', () => {
+describe('unità metriche obbligatorie', () => {
+  it('ignora la vecchia preferenza imperial e non mostra alcun convertitore', () => {
+    localStorage.setItem('hillgpx.units', 'imperial');
     render(
       <UnitsProvider>
         <HeaderControls />
         <SettingsPreferences />
       </UnitsProvider>,
     );
-    const metric = screen.getByRole('radio', { name: /Metric/ }) as HTMLInputElement;
-    const imperial = screen.getByRole('radio', { name: /Imperial/ }) as HTMLInputElement;
-    expect(metric.checked).toBe(true);
-
-    fireEvent.click(screen.getByRole('button', { name: /Switch to feet/ }));
-    expect(imperial.checked).toBe(true);
-    expect(localStorage.getItem('hillgpx.units')).toBe('imperial');
-
-    fireEvent.click(metric);
-    expect(screen.getByRole('button', { name: /Switch to feet/ })).toBeTruthy();
-    expect(screen.getByText('Saved')).toBeTruthy();
+    expect(loadUnits()).toBe('metric');
+    expect(formatHeight(1250)).toBe('1250 m');
+    expect(formatDistanceIn(12400)).toBe('12.4 km');
+    expect(formatRadius(12000)).toBe('12 km');
+    expect(screen.queryByRole('radio')).toBeNull();
+    expect(screen.queryByRole('button', { name: /feet|ft|piedi/i })).toBeNull();
   });
 });
 
