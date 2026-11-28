@@ -6,6 +6,7 @@ on:
       - scripts/assemble_treks.py
       - scripts/import_trekking_stage_gpx_v1.py
       - scripts/import_vda_alte_vie_v1.py
+      - scripts/audit_trekking_coverage_v1.py
       - scripts/import_cai_sentiero_italia_v1.py
       - tests/test_import_cai_stage_v1.py
       - tests/test_import_trekking_stage_gpx_v1.py
@@ -26,6 +27,7 @@ on:
       - scripts/assemble_treks.py
       - scripts/import_trekking_stage_gpx_v1.py
       - scripts/import_vda_alte_vie_v1.py
+      - scripts/audit_trekking_coverage_v1.py
       - scripts/import_cai_sentiero_italia_v1.py
       - tests/test_import_cai_stage_v1.py
       - tests/test_import_trekking_stage_gpx_v1.py
@@ -94,6 +96,8 @@ jobs:
                        [x for stage in p['documentedStages']+p['documentedVariants']
                         for x in stage['accommodations']])>=3
           PY
+      - name: Audit actual trekking coverage with separate source and geometry counts
+        run: python scripts/audit_trekking_coverage_v1.py
       - name: Source stage and OSM identity deterministic on replay
         run: |
           sha256sum build/trekking/trekking-projects.json > build/trekking/digest-before.txt
