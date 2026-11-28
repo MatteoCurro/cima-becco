@@ -1,7 +1,7 @@
 # Cima Becco — Account e profili: stato e istruzioni operative
 
 **Aggiornamento:** 28/11/2026 · **Database:** `cimabecco` (Supabase, progetto `xdzqxliaodmpwnbyjntd`, regione `eu-west-3`).  
-**Stato:** schema reale installato e testato; Edge Function di eliminazione attiva; **registrazioni non abilitate sulla build GitHub Pages** finché non termina il collaudo end-to-end. Le PR #72 e #75 sono già state integrate su main; manca il servizio email SMTP verificato per aprire gli account.
+**Stato:** schema reale installato e testato; Edge Function eliminazione attiva; dominio Resend e Custom SMTP verificati tramite **invito email reale consegnato e accettato**, sessione Auth e profilo creati. **Registrazioni pubbliche non ancora abilitate nel frontend**: mancano signup autonomo, recupero password, preferiti multiutente e cancellazione su account reale. PR #72 e #75 integrate su main.
 
 ## Eseguito e verificato
 
@@ -9,7 +9,7 @@
 - Tabelle `public.profiles`, `public.cima_public_profiles`, `public.cima_public_saved_routes` e **`public.saved_items`**; RLS attiva, policy/grant controllati, bucket `avatars` limitato per proprietario. `saved_items` permette la sincronizzazione privata dei preferiti; test SQL [per proprietario/anonimo](../tests/sql/community_saved_items_rls_smoke.sql) superato e sempre terminato con ROLLBACK. Account privato ≠ profilo opt-in ≠ percorso personale.
 - Trigger `app_private.create_profile_for_new_user`, sincronizzazione handle pubblico e controllo nome: il valore inserito dal client viene sempre sostituito con l'handle dell'account verificato.
 - **Test SQL RLS effettivamente eseguito** sul database dedicato con [test ripetibile](../tests/sql/community_identity_rls_smoke.sql): due utenti fittizi, isolamento delle letture/scritture, nome non falsificabile, lettura anonima dei soli opt-in, revoca immediata; transazione **ROLLBACK** al termine. Confermato: 0 account di prova, 0 profili e 0 file residui.
-- **Supabase Security Advisors:** nessun rilievo emerso per entrambe le migrazioni; 4 tabelle con RLS e 0 account/profili/salvati di prova residui.
+- **Supabase Security Advisors:** nessun rilievo SQL/RLS relativo alle migrazioni e 4 tabelle con RLS. L'ultimo advisor segnala **Leaked Password Protection Disabled** (warning Auth; funzionalità Supabase disponibile sui piani Pro o superiori). Valutare il piano e applicare lunghezza/complessità adeguate; non presentare l'advisor come completamente verde.
 - Edge Function `delete-account` **distribuita versione 1**, `verify_jwt=false` con validazione utente indipendente tramite `@supabase/server` `auth: 'user'`. Il client non può fornire un altro ID; la funzione autentica il token, rimuove avatar posseduti e usa l'admin SDK solo per eliminare l'utente verificato. Sorgente: [index.ts](../supabase/functions/delete-account/index.ts); configurazione: [config.toml](../supabase/config.toml). **Non è ancora stato eseguito un test di cancellazione con account reale**.
 - Frontend: riuso `auth.ts`, `AuthModal.tsx`, `AccountPage.tsx`, `SettingsPage.tsx`; `PublicProfilePage` legge solo la proiezione opt-in, senza interrogare l'elenco account privati; flag `VITE_COMMUNITY_ACCOUNTS_ENABLED` separato da `SUPABASE_CONFIGURED`. Il login email/password funziona anche con Gmail; Google OAuth è **disattivato** fino a configurazione e collaudo del provider (flag distinto `VITE_COMMUNITY_GOOGLE_ENABLED`), indipendentemente dal Google Client ID di altre funzioni.
 - CI separata in PR #75 con TypeScript/test/build, senza chiamare importatori, deploy Pages né frontend Story.
@@ -18,7 +18,7 @@
 
 **Conferma email:** l'amministratore ha confermato di aver abilitato la relativa opzione in Supabase Auth e di aver impostato il Site URL `https://www.cimabecco.it`. Non confondere questa impostazione con la **consegna delle email**. Il servizio SMTP predefinito di Supabase è limitato ai membri autorizzati del team e attualmente a circa due messaggi/ora: **non adatto ad account pubblici**.
 
-**Resend collegato:** nel servizio Resend dell'utente è stato creato `mail.cimabecco.it` (EU `eu-west-1`), con **sending abilitato**, receiving disabilitato, tracciamento aperture/clic disabilitato e TLS enforced. **Il dominio è ancora `not_started` / DNS non verificato.** Nessuna chiave API è stata creata per Cima Becco né configurata in Supabase; non affermare che il recapito sia attivo.
+**Resend e SMTP confermati:** `mail.cimabecco.it` (EU `eu-west-1`), sending abilitato, receiving disabilitato, tracking aperture/clic disabilitato; tutti i record DKIM/SPF/MX/CNAME verificati. Il proprietario ha configurato Custom SMTP con credenziale dedicata **non salvata nel repo**. Verifica reale il 28/11/2026: email di invito consegnata (Resend `delivered`); Supabase registra `/invite` 200, `/verify` 303, login implicito, `/user` 200 e redirect a `https://www.cimabecco.it`. Un solo account invitato confermato e autenticato; trigger `profiles` creato correttamente. Non equiparare questa prova all'intero signup autonomo.
 
 **DNS nella zona `cimabecco.it` (nomi relativi al dominio root, valore esatto restituito da Resend):**
 
@@ -37,7 +37,7 @@ Non cambiare record esistenti del sito `www` o apex. Nomi alternativi FQDN: `res
 3. Completare due test su caselle email effettivamente controllate: iscrizione con nickname, email di conferma, click e redirect alla home canonica, accesso email/password, recupero password, reset, profilo privato default, opt-in, cancellazione tramite Edge Function e verifica tabella `auth.users` / storage. Evitare iscrizioni su caselle di persone non autorizzate. Identificare i motivi degli eventuali bounce/rate limit nei log Auth e Resend.
 4. Solo dopo questi test abilitare `CIMABECCO_ACCOUNTS_ENABLED=true` nelle variabili GitHub e avviare il deploy. `VITE_COMMUNITY_ARCHIVE_ENABLED` e `VITE_COMMUNITY_GOOGLE_ENABLED` **restano false**. L'attivazione del frontend non disabilita di per sé l'endpoint Auth: usare anche limitazioni server-side/antibot adeguate.
 
-**Stato repository:** PR #72 (Bibbia Community) e PR #75 (identità Supabase) **già integrate su main**. Il frontend ha flag account OFF, schema reale in 3 migrazioni, RLS con test superati, pubblicazione GPX community hard-OFF. Le azioni sui sentieri e sugli altri importatori sono separate.
+**Stato repository:** PR #72 (Bibbia Community) e PR #75 (identità Supabase) già integrate su main. Il frontend mantiene il flag account OFF, schema reale in 3 migrazioni, RLS con test superati, pubblicazione GPX community hard-OFF. Il flusso di invito deve offrire la scelta di password via `auth.updateUser` anche quando la sessione già esiste e l'hash del link è stato consumato, riconoscendo `invited_at` e memorizzando solo il completamento nell'account stesso (non è un campo di autorizzazione). Le azioni sui sentieri e gli importatori rimangono separate.
 
 ## Configurazioni necessarie prima dell'apertura (un'unica sessione)
 
