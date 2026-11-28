@@ -83,41 +83,6 @@ jobs:
           python -m unittest discover -s tests -p 'test_import_dbt_official_stages_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_cai_stage_v1.py' -v
           python -m compileall -q scripts/assemble_treks.py
-      - name: "Temporary live pilot for Bellunesi Vigilius and Frassati"
-        run: |
-          python - <<'PY'
-          import json,sys
-          sys.path.insert(0,'scripts')
-          from import_trekking_stage_gpx_v1 import fetch,parse_gpx
-          from import_bellunesi_vigilius_frassati_v1 import run
-          from import_bellunesi_vigilius_frassati_v1 import Tables
-          from import_trekking_stage_gpx_v1 import parse_html
-          vig=fetch('https://www.sat.tn.it/via-vigilius-vigilius-weg/')
-          tab=Tables();tab.feed(vig.decode('utf-8','replace'))
-          print('VIGILIUS RAW TABLES',len(tab.tables),repr(tab.tables[:2])[:5000])
-          fra=fetch('https://www.sat.tn.it/sentiero-frassati-lunga-percorrenza-sat/')
-          items=parse_html(fra)
-          idx=[i for i,(_,v,_) in enumerate(items) if 'tappa 1' in v.lower()]
-          print('FRASSATI TOKENS',len(items),repr([items[i:i+30] for i in idx[:2]])[:5000])
-          rows,issues=run(fetch)
-          report={k:{"total":len(v),
-                     "g1":sum(r.get('detailVerified') is True for r in v),
-                     "gpxLinks":sum(bool(r.get('gpxUrl')) for r in v)}
-                  for k,v in rows.items()}
-          print("BELLUNESI VIGILIUS FRASSATI SOURCE PILOT",
-                json.dumps({"report":report,"issues":issues},ensure_ascii=False))
-          assert report["alta-via-dolomiti-bellunesi"]["g1"]>=6
-          assert report["via-vigilius"]["g1"]>=7
-          assert len(rows.get("sentiero-frassati-trentino",[]))==7
-          # The 7 source link hrefs alone do not certify geometry. Download one
-          # actual independent original GPX and validate before claiming it.
-          first=rows["alta-via-dolomiti-bellunesi"][0]
-          gpx=parse_gpx(fetch(first["gpxUrl"],max_bytes=6_000_000))
-          assert gpx['originalPointCount']>2
-          print("BELLUNESI ORIGINAL GPX PILOT",
-                first['sourceStageId'],gpx['originalPointCount'],
-                gpx['distanceKmDerived'])
-          PY
       - name: Real pilot against every existing route shard (no Overpass)
         run: |
           mkdir -p build/trekking
