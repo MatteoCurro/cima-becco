@@ -92,11 +92,10 @@ describe('distance field', () => {
     expect(km.fromField('')).toBeNull();
   });
 
-  it('reads miles and feet when the reader uses them', () => {
-    const mi = distanceKind('imperial');
-    expect(mi.fromField('10')).toBeCloseTo(16_093.44, 1);
-    expect(mi.fromField('500 ft')).toBeCloseTo(152.4, 1);
-    expect(mi.fromField('10 km')).toBeNull();
+  it('accetta soltanto km/m anche con suffissi espliciti', () => {
+    expect(km.fromField('10 mi')).toBeNull();
+    expect(km.fromField('500 ft')).toBeNull();
+    expect(km.fromField('10 km')).toBe(10_000);
   });
 
   it('prints a bound as the filters always have', () => {
@@ -106,15 +105,12 @@ describe('distance field', () => {
 });
 
 describe('elevation gain field', () => {
-  it('works in whole metres or feet', () => {
+  it('lavora solo in metri e rifiuta i piedi', () => {
     const m = heightKind('metric');
     expect(m.fromField('254.6')).toBe(255);
     expect(m.fromField('300 m')).toBe(300);
     expect(m.fromField('300 ft')).toBeNull();
     expect(m.label(399)).toBe('399 m');
-    const ft = heightKind('imperial');
-    expect(ft.fromField('1000')).toBeCloseTo(304.8, 1);
-    expect(ft.label(304.8)).toBe('1000 ft');
   });
 });
 

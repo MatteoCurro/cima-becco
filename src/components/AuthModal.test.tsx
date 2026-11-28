@@ -7,9 +7,10 @@ const auth = vi.hoisted(() => ({
   resetPasswordForEmail: vi.fn(async () => undefined),
   finishPasswordReset: vi.fn(async () => undefined),
 }));
-const access = vi.hoisted(() => ({ enabled: true }));
+const access = vi.hoisted(() => ({ enabled: true, signup: true }));
 vi.mock('../lib/communityAccess', () => ({
   get COMMUNITY_ACCOUNTS_READY() { return access.enabled; },
+  get COMMUNITY_PUBLIC_SIGNUP_ENABLED() { return access.enabled && access.signup; },
 }));
 
 vi.mock('../lib/auth', () => ({
@@ -20,7 +21,7 @@ vi.mock('../lib/auth', () => ({
   resendConfirmation: vi.fn(),
   signUp: vi.fn(),
 }));
-afterEach(() => { cleanup(); vi.clearAllMocks(); access.enabled = true; });
+afterEach(() => { cleanup(); vi.clearAllMocks(); access.enabled = true; access.signup = true; });
 
 describe('account email forms', () => {
   it('does not offer registration before dedicated backend and RLS are ready', () => {
@@ -28,6 +29,17 @@ describe('account email forms', () => {
     render(<AuthModal onClose={() => undefined} />);
     expect(screen.getByRole('dialog', { name: 'Account in preparazione' })).toBeTruthy();
     expect(screen.queryByLabelText('Email')).toBeNull();
+  });
+
+  it('offers login and recovery, not signup, during the invited-users beta', () => {
+    access.signup = false;
+    render(<AuthModal onClose={() => undefined} />);
+    expect(screen.getByRole('dialog', { name: 'Accedi a Cima Becco' })).toBeTruthy();
+    expect(screen.queryByRole('tab', { name: 'Registrati' })).toBeNull();
+    expect(screen.queryByLabelText('Username')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Accedi' })).toBeTruthy();
+    expect(screen.getByText(/Area personale in beta/)).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Password dimenticata?' })).toBeTruthy();
   });
 
   it('keeps public sign-up usernames separate from account emails', () => {
@@ -40,9 +52,9 @@ describe('account email forms', () => {
   it('signs in with email and never submits a public username', async () => {
     const onClose = vi.fn();
     render(<AuthModal onClose={onClose} />);
-    fireEvent.click(screen.getByRole('tab', { name: 'Log in' }));
+    fireEvent.click(screen.getByRole('tab', { name: 'Accedi' }));
     const email = screen.getByLabelText('Email address') as HTMLInputElement;
-    const submit = screen.getByRole('button', { name: 'Log in' }) as HTMLButtonElement;
+    const submit = screen.getByRole('button', { name: 'Accedi' }) as HTMLButtonElement;
     fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'password123' } });
     fireEvent.change(email, { target: { value: 'RidgeRunner' } });
     expect(submit.disabled).toBe(true);
@@ -55,8 +67,8 @@ describe('account email forms', () => {
 
   it('sends password reset to the supplied email without accepting a username', async () => {
     render(<AuthModal onClose={() => undefined} />);
-    fireEvent.click(screen.getByRole('tab', { name: 'Log in' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Forgot password?' }));
+    fireEvent.click(screen.getByRole('tab', { name: 'Accedi' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Password dimenticata?' }));
     const email = screen.getByLabelText('Email address');
     const submit = screen.getByRole('button', { name: 'Email me a reset link' }) as HTMLButtonElement;
     fireEvent.change(email, { target: { value: 'RidgeRunner' } });

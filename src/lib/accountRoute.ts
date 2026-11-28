@@ -7,16 +7,16 @@ import { useSyncExternalStore } from 'react';
  *   #account                     Your routes (the profile's home)
  *   #account/stats[/routes]      Stats, Overview or By route
  *   #account/saved[/places]      Saved, Routes or Places
- *   #settings/<section>          Settings (profile | preferences | account | data)
+ *   #settings/<section>          Settings (profile | account | data)
  *
  * `#uploads` is the old address for Your routes and keeps working.
  */
 export type AccountView = 'routes' | 'stats' | 'saved';
 export type StatsTab = 'overview' | 'by-route';
 export type SavedTab = 'routes' | 'places';
-export type SettingsSection = 'profile' | 'preferences' | 'account' | 'data';
+export type SettingsSection = 'profile' | 'account' | 'data';
 
-export const SETTINGS_SECTIONS: readonly SettingsSection[] = ['profile', 'preferences', 'account', 'data'];
+export const SETTINGS_SECTIONS: readonly SettingsSection[] = ['profile', 'account', 'data'];
 
 export type AccountRoute =
   | { page: 'account'; view: AccountView; statsTab: StatsTab; savedTab: SavedTab }

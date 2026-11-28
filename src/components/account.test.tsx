@@ -11,6 +11,7 @@ const USER: AuthUser = {
   providers: ['google'],
   avatarUrl: null,
   createdAt: '2026-03-02T00:00:00Z',
+  isAdmin: false,
 };
 
 const auth = vi.hoisted(() => ({
@@ -45,6 +46,7 @@ import { HeaderControls } from './HeaderControls';
 import { SettingsPreferences } from './SettingsPreferences';
 import { SettingsProfile } from './SettingsProfile';
 import { UnitsProvider } from './UnitsContext';
+import { formatDistanceIn, formatHeight, formatRadius, loadUnits } from '../lib/units';
 import { resetSavedForTests, toggleSavedPlace, toggleSavedRoute } from '../lib/saved';
 
 beforeEach(() => {
@@ -54,6 +56,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.clearAllMocks();
+  USER.isAdmin = false;
 });
 
 describe('avatar menu keyboard behaviour', () => {
@@ -81,37 +84,41 @@ describe('avatar menu keyboard behaviour', () => {
     expect(document.activeElement).toBe(trigger);
   });
 
+  it('labels the owner account admin only when the trusted Auth role is present', () => {
+    USER.isAdmin = true;
+    render(<AccountMenu />);
+    const trigger = screen.getByRole('button', { name: 'Account: ridge_runner' });
+    fireEvent.keyDown(trigger, { key: 'Enter' });
+    expect(screen.getByText(/Amministratore · Il mio profilo/)).toBeTruthy();
+  });
+
   it('lists the destinations and puts Log out last', () => {
     render(<AccountMenu />);
     const trigger = screen.getByRole('button', { name: 'Account: ridge_runner' });
     fireEvent.keyDown(trigger, { key: ' ' });
     const names = screen.getAllByRole('menuitem').map((item) => item.textContent ?? '');
     expect(names[0]).toContain('Il mio profilo');
-    expect(names.at(-1)).toContain('Log out');
-    expect(screen.getByRole('menuitem', { name: /Settings/ }).getAttribute('href')).toBe('#settings/profile');
+    expect(names.at(-1)).toContain('Esci');
+    expect(screen.getByRole('menuitem', { name: /Impostazioni/ }).getAttribute('href')).toBe('#settings/profile');
     expect(screen.getByRole('menuitem', { name: /Salvati/ }).getAttribute('href')).toBe('#account/saved');
   });
 });
 
-describe('units stay in sync', () => {
-  it('changing the header switch updates Preferences, and the other way round', () => {
+describe('unità metriche obbligatorie', () => {
+  it('ignora la vecchia preferenza imperial e non mostra alcun convertitore', () => {
+    localStorage.setItem('hillgpx.units', 'imperial');
     render(
       <UnitsProvider>
         <HeaderControls />
         <SettingsPreferences />
       </UnitsProvider>,
     );
-    const metric = screen.getByRole('radio', { name: /Metric/ }) as HTMLInputElement;
-    const imperial = screen.getByRole('radio', { name: /Imperial/ }) as HTMLInputElement;
-    expect(metric.checked).toBe(true);
-
-    fireEvent.click(screen.getByRole('button', { name: /Switch to feet/ }));
-    expect(imperial.checked).toBe(true);
-    expect(localStorage.getItem('hillgpx.units')).toBe('imperial');
-
-    fireEvent.click(metric);
-    expect(screen.getByRole('button', { name: /Switch to feet/ })).toBeTruthy();
-    expect(screen.getByText('Saved')).toBeTruthy();
+    expect(loadUnits()).toBe('metric');
+    expect(formatHeight(1250)).toBe('1250 m');
+    expect(formatDistanceIn(12400)).toBe('12.4 km');
+    expect(formatRadius(12000)).toBe('12 km');
+    expect(screen.queryByRole('radio')).toBeNull();
+    expect(screen.queryByRole('button', { name: /feet|ft|piedi/i })).toBeNull();
   });
 });
 

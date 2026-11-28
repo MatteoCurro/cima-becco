@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { GOOGLE_CLIENT_ID, finishPasswordReset, logIn, logInWithGoogle, resendConfirmation, resetPasswordForEmail, signUp } from '../lib/auth';
 import { ApiError, errorText } from '../lib/api';
-import { COMMUNITY_ACCOUNTS_READY } from '../lib/communityAccess';
+import { COMMUNITY_ACCOUNTS_READY, COMMUNITY_PUBLIC_SIGNUP_ENABLED } from '../lib/communityAccess';
 import { loadGis } from '../lib/gis';
 import { Modal } from './Modal';
 
@@ -12,7 +12,7 @@ import { Modal } from './Modal';
  * set — without it the divider and button stay hidden.
  */
 export function AuthModal({ onClose }: { onClose: () => void }) {
-  const [mode, setMode] = useState<'signup' | 'login'>('signup');
+  const [mode, setMode] = useState<'signup' | 'login'>(COMMUNITY_PUBLIC_SIGNUP_ENABLED ? 'signup' : 'login');
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [identifier, setIdentifier] = useState('');
@@ -72,6 +72,7 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
     setUnconfirmed(false);
     try {
       if (mode === 'signup') {
+        if (!COMMUNITY_PUBLIC_SIGNUP_ENABLED) throw new ApiError('Le registrazioni non sono ancora aperte.', 403);
         if (await signUp(username, email, password)) {
           setConfirmEmail(email.trim());
           return;
@@ -116,7 +117,7 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
   // Il provider Google, se abilitato in futuro, è sempre un'alternativa.
   const ready =
     mode === 'signup'
-      ? username.trim().length >= 3 &&
+      ? COMMUNITY_PUBLIC_SIGNUP_ENABLED && username.trim().length >= 3 &&
         /\S+@\S+\.\S+/.test(email.trim()) &&
         password.length >= 8 &&
         confirmPassword === password
@@ -235,11 +236,11 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
 
   return (
     <Modal
-      title="Log in or sign up"
+      title={COMMUNITY_PUBLIC_SIGNUP_ENABLED ? 'Accedi o registrati' : 'Accedi a Cima Becco'}
       onClose={onClose}
       footer={
         <button type="button" className="btn btn-dark" disabled={busy || !ready} onClick={() => void submit()}>
-          {busy ? 'One moment…' : mode === 'signup' ? 'Create account' : 'Log in'}
+          {busy ? 'Un momento…' : mode === 'signup' ? 'Crea account' : 'Accedi'}
         </button>
       }
     >
@@ -250,8 +251,8 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
           if (ready && !busy) void submit();
         }}
       >
-        <div className="seg-tabs auth-tabs" role="tablist" aria-label="Log in or sign up">
-          <button
+        <div className="seg-tabs auth-tabs" role="tablist" aria-label="Accesso account">
+          {COMMUNITY_PUBLIC_SIGNUP_ENABLED && <button
             type="button"
             role="tab"
             aria-selected={mode === 'signup'}
@@ -261,8 +262,8 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
               setError(null);
             }}
           >
-            Sign up
-          </button>
+            Registrati
+          </button>}
           <button
             type="button"
             role="tab"
@@ -273,9 +274,12 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
               setError(null);
             }}
           >
-            Log in
+            Accedi
           </button>
         </div>
+        {!COMMUNITY_PUBLIC_SIGNUP_ENABLED && (
+          <p className="profile-note">Area personale in beta: possono accedere gli account già invitati e verificati. Le nuove registrazioni saranno disponibili dopo il collaudo completo.</p>
+        )}
         {GOOGLE_CLIENT_ID && (
           <>
             <div className="auth-google" ref={googleRef} />
@@ -363,7 +367,7 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
                 setUnconfirmed(false);
               }}
             >
-              Forgot password?
+              Password dimenticata?
             </button>
           </>
         )}

@@ -1,4 +1,4 @@
-import { M_TO_FT, METRES_PER_MILE, formatDistanceIn, formatHeight, type Units } from './units';
+import { formatDistanceIn, formatHeight, type Units } from './units';
 import { formatEstimate } from './routeTime';
 
 /**
@@ -98,7 +98,7 @@ export function histogram(values: readonly number[], scale: RangeScale): number[
 export interface RangeKind {
   /** The keypad a phone shows for a field: numbers only, or text where a time is typed as "1h30". */
   inputMode: 'decimal' | 'text';
-  /** A bound as the filters print it: "12.4 km", "535 ft", "~1 h 30 min". */
+  /** A bound as the filters print it: "12.4 km", "535 m", "~1 h 30 min". */
   label: (value: number) => string;
   /** What was typed, as a bound. Null when it is not a number this field understands. */
   fromField: (text: string) => number | null;
@@ -117,8 +117,8 @@ function parseQuantity(text: string): { n: number; unit: string } | null {
 }
 
 /**
- * A distance in metres. A bare number is kilometres (or miles); a unit may
- * follow, in the system the reader is using: "12.5", "12 km", "800 m", "3 mi", "500 ft".
+ * A distance in metres. A bare number means kilometres; explicit units
+ * accepted: "12.5", "12 km", "800 m". Feet and miles are never accepted.
  */
 export function distanceKind(units: Units): RangeKind {
   return {
@@ -127,11 +127,6 @@ export function distanceKind(units: Units): RangeKind {
     fromField: (text) => {
       const q = parseQuantity(text);
       if (!q) return null;
-      if (units === 'imperial') {
-        if (q.unit === 'ft' || q.unit === 'feet') return Math.round(q.n) / M_TO_FT;
-        if (q.unit === '' || q.unit === 'mi' || q.unit === 'miles') return (Math.round(q.n * 10) / 10) * METRES_PER_MILE;
-        return null;
-      }
       if (q.unit === 'm') return Math.round(q.n);
       if (q.unit === '' || q.unit === 'km' || q.unit === 'k') return (Math.round(q.n * 10) / 10) * 1000;
       return null;
@@ -139,17 +134,15 @@ export function distanceKind(units: Units): RangeKind {
   };
 }
 
-/** A height in metres, typed in whole metres or feet. */
+/** A height in metres, typed in whole metres, without conversion. */
 export function heightKind(units: Units): RangeKind {
-  const perUnit = units === 'imperial' ? 1 / M_TO_FT : 1;
-  const own = units === 'imperial' ? ['ft', 'feet'] : ['m'];
   return {
     inputMode: 'decimal',
     label: (m) => formatHeight(m, units),
-    // Whole metres or feet: the data has metres of error in it already.
+    // Il dato ha precisione metrica; rifiuta un input in piedi.
     fromField: (text) => {
       const q = parseQuantity(text);
-      return q && (q.unit === '' || own.includes(q.unit)) ? Math.round(q.n) * perUnit : null;
+      return q && (q.unit === '' || q.unit === 'm') ? Math.round(q.n) : null;
     },
   };
 }

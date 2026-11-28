@@ -6,21 +6,18 @@ import { AuthModal } from './AuthModal';
 import { DeleteAccountDialog } from './DeleteAccountDialog';
 import { SettingsAccount } from './SettingsAccount';
 import { SettingsData } from './SettingsData';
-import { SettingsPreferences } from './SettingsPreferences';
 import { SettingsProfile } from './SettingsProfile';
 import { SiteFooter, SiteHeader } from './SiteChrome';
-import { ArchiveIcon, ShieldIcon, SlidersIcon, UserIcon } from './icons';
+import { ArchiveIcon, ShieldIcon, UserIcon } from './icons';
 
 const SECTION_LABEL: Record<SettingsSection, string> = {
   profile: 'Profile',
-  preferences: 'Preferences',
   account: 'Account',
   data: 'Your data',
 };
 
 const SECTION_ICON: Record<SettingsSection, JSX.Element> = {
   profile: <UserIcon size={20} />,
-  preferences: <SlidersIcon />,
   account: <ShieldIcon />,
   data: <ArchiveIcon />,
 };
@@ -106,7 +103,6 @@ export function SettingsPage() {
               <div className="ac-settings-body">
                 <h2 className="ac-h2">{SECTION_LABEL[section]}</h2>
                 {section === 'profile' && <SettingsProfile user={user} draft={draft} onDraft={setDraft} />}
-                {section === 'preferences' && <SettingsPreferences />}
                 {section === 'account' && <SettingsAccount user={user} onDelete={() => setDeleting(user)} />}
                 {section === 'data' && <SettingsData />}
               </div>

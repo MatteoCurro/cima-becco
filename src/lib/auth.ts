@@ -24,6 +24,8 @@ export interface AuthUser {
   providers: string[];
   avatarUrl: string | null;
   createdAt: string;
+  /** Solo badge informativo: ogni futura operazione privilegiata richiede autorizzazione server-side. */
+  isAdmin?: boolean;
 }
 
 /** Google OAuth resta disabilitato fino a provider Supabase configurato e testato.
@@ -127,6 +129,11 @@ export function clearPasswordRecovery(): void {
   listeners.forEach((listener) => listener());
 }
 
+/** Il ruolo arriva esclusivamente dagli app_metadata controllati dal server, mai da user_metadata. */
+export function hasAdminBadge(account: Pick<User, 'app_metadata'>): boolean {
+  return account.app_metadata?.cimabecco_role === 'admin' && account.app_metadata?.cimabecco_owner === true;
+}
+
 /** Fold an auth user plus their public profile into the app's user shape. */
 async function toAuthUser(account: User): Promise<AuthUser> {
   const { data: profile } = await supabase
@@ -145,6 +152,7 @@ async function toAuthUser(account: User): Promise<AuthUser> {
       [],
     avatarUrl: profile?.avatar_path ? publicUrl('avatars', profile.avatar_path) : null,
     createdAt: account.created_at,
+    isAdmin: hasAdminBadge(account),
   };
 }
 
@@ -168,6 +176,7 @@ async function syncUser(account: User | null): Promise<void> {
         providers: [],
         avatarUrl: null,
         createdAt: account.created_at,
+        isAdmin: hasAdminBadge(account),
       });
     }
   }
