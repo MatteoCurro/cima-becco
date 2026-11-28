@@ -62,6 +62,7 @@ def pace_sat_request():
         SAT_LAST_REQUEST[0] = time.monotonic()
 
 ALLOWED_HOSTS = {"www.regione.vda.it", "regione.vda.it",
+                 "balteus.lovevda.it",
                  "www.piemonteoutdoor.it", "piemonteoutdoor.it",
                  "sentieri.sat.tn.it",
                  "sentieroitalia.cai.it",
@@ -384,6 +385,11 @@ def download_track(project, stage, prior, write, tracks_dir=TRACKS):
 def get_sources(sat_file=SAT, fetcher=fetch, only=None, cached_projects=None):
     stages = {}
     errors = []
+    if only in (None, "vda"):
+        from import_vda_alte_vie_v1 import discover_vda
+        regional, issues = discover_vda(fetcher, cached_projects)
+        stages.update(regional)
+        errors.extend(issues)
     if only in (None, "cammino"):
         try:
             stages["cammino-balteo"] = discover_cammino(fetcher(CAMMINO_URL))
@@ -451,7 +457,8 @@ def run(write=False, only=None, output=OUTPUT, tracks_dir=TRACKS, sat_file=SAT, 
     observed, errors = get_sources(sat_file, fetcher, only, prior.get("projects"))
     projects = {k: list(v) for k, v in prior.get("projects", {}).items()}
     for project, rows in observed.items():
-        if project not in ("cammino-balteo", "gta-grande-traversata-alpi"):
+        if project not in ("cammino-balteo", "gta-grande-traversata-alpi",
+                            "alta-via-valle-aosta-1", "alta-via-valle-aosta-2"):
             continue
         existing = {r["sourceStageId"]: r for r in projects.get(project, [])}
         for row in rows:
@@ -492,6 +499,6 @@ def run(write=False, only=None, output=OUTPUT, tracks_dir=TRACKS, sat_file=SAT, 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--write", action="store_true")
-    parser.add_argument("--only", choices=("sat", "cammino", "gta"))
+    parser.add_argument("--only", choices=("sat", "cammino", "gta", "vda"))
     args = parser.parse_args()
     run(write=args.write, only=args.only)

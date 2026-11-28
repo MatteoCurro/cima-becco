@@ -8,9 +8,12 @@ on:
       - scripts/harvest_routes.py
       - scripts/assemble_treks.py
       - scripts/import_trekking_stage_gpx_v1.py
+      - scripts/import_vda_alte_vie_v1.py
+      - scripts/audit_trekking_coverage_v1.py
       - scripts/import_cai_sentiero_italia_v1.py
       - tests/test_import_cai_stage_v1.py
       - tests/test_import_trekking_stage_gpx_v1.py
+      - tests/test_import_vda_alte_vie_v1.py
       - scripts/trekking_source_registry_v1.json
       - scripts/trekking_stage_sources_v1.json
       - scripts/trekking_stage_editorial_it_v1.json
@@ -50,8 +53,9 @@ jobs:
           python -m unittest discover -s tests -p 'test_*routes.py' -v
           python -m unittest discover -s tests -p 'test_assemble_treks.py' -v
           python -m unittest discover -s tests -p 'test_import_trekking_stage_gpx_v1.py' -v
+          python -m unittest discover -s tests -p 'test_import_vda_alte_vie_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_cai_stage_v1.py' -v
-      - name: Importa tappe ufficiali e geometrie GPX con cache (SAT, Balteo, GTA)
+      - name: Importa tappe ufficiali e GPX con cache (SAT, Balteo, GTA, Alte Vie VDA)
         run: python scripts/import_trekking_stage_gpx_v1.py --write
       - name: Arricchisci catalogo CAI SICAI (due batch con checkpoint indipendenti)
         id: cai_harvest
@@ -70,6 +74,8 @@ jobs:
         run: python scripts/harvest_routes.py --write --batch-size 2 --pause-seconds 15
       - name: Ricalcola i grandi trekking su segmenti realmente disponibili
         run: python scripts/assemble_treks.py
+      - name: Audit di copertura delle 29 guide, tappe e tracce verificate
+        run: python scripts/audit_trekking_coverage_v1.py
       - name: Ricalcola i candidati di escursione dai tiles già presenti senza nuove chiamate OSM
         run: python scripts/assemble_day_hike_candidates_v1.py --data-dir public/data --out public/data/atlas/osm-day-hike-candidates-g0-v1.json
       - name: Registra nuovi dati itinerari e avvia il deploy aggiornato
