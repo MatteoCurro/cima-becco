@@ -144,5 +144,40 @@ class CaiStagesTests(unittest.TestCase):
         sat=next(x for x in sicai["documentedStages"] if x["sourceStageId"]=="SI C01")
         self.assertEqual(sat["nextStageSlug"],"tappa-si-c02")
 
+    def test_incomplete_source_backoff_allows_following_stage_next_batch(self):
+        # Two independent batches must not waste requests on an undetailed
+        # official variant, and should persist progress across invocations.
+        from datetime import date
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as temporary:
+            dest=Path(temporary)/"stages.json"
+            calls=[]
+            def fake_fetch(url, max_bytes=6_000_000):
+                if url==cai.INDEX:
+                    return list_markup().encode()
+                calls.append(url)
+                if url.endswith("/track/si-z001/"):
+                    return b"<article>Source without distance or duration</article>"
+                if url.endswith("/track/si-z002/"):
+                    return b"<p>Distance: 14 km</p>"
+                raise AssertionError("Unexpected stage fetch: "+url)
+
+            first,_=cai.run(write=True,max_details=1,output=dest,
+                            tracks_dir=Path(temporary)/"tracks",fetcher=fake_fetch)
+            first_rows={s["sourceStageId"]:s
+                        for s in first["projects"]["sentiero-italia"]}
+            self.assertFalse(first_rows["SI Z001"]["detailVerified"])
+            self.assertEqual(first_rows["SI Z001"]["sourceDetailMissingOn"],
+                             date.today().isoformat())
+            second,_=cai.run(write=True,max_details=1,output=dest,
+                             tracks_dir=Path(temporary)/"tracks",fetcher=fake_fetch)
+            second_rows={s["sourceStageId"]:s
+                         for s in second["projects"]["sentiero-italia"]}
+            self.assertTrue(second_rows["SI Z002"]["detailVerified"])
+            self.assertEqual(calls,[
+                "https://sentieroitalia.cai.it/track/si-z001/",
+                "https://sentieroitalia.cai.it/track/si-z002/",
+            ])
+
 if __name__=="__main__":
     unittest.main()
