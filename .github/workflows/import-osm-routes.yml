@@ -7,6 +7,9 @@ on:
       - scripts/import_osm_routes.py
       - scripts/harvest_routes.py
       - scripts/assemble_treks.py
+      - scripts/trekking_source_registry_v1.json
+      - scripts/trekking_stage_sources_v1.json
+      - tests/test_assemble_treks.py
       - scripts/assemble_day_hike_candidates_v1.py
       - tests/test_day_hike_routes.py
       - .github/workflows/import-osm-routes.yml
@@ -20,6 +23,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: import-osm-routes
@@ -35,23 +39,27 @@ jobs:
         with:
           python-version: '3.12'
       - name: Test offline di integrità geometrie e orchestrazione
-        run: python -m unittest discover -s tests -p 'test_*routes.py' -v
+        run: |
+          python -m unittest discover -s tests -p 'test_*routes.py' -v
+          python -m unittest discover -s tests -p 'test_assemble_treks.py' -v
       - name: Acquisisci un lotto geografico da OSM
         run: python scripts/harvest_routes.py --write --batch-size 2 --pause-seconds 15
       - name: Ricalcola i grandi trekking su segmenti realmente disponibili
         run: python scripts/assemble_treks.py
       - name: Ricalcola i candidati di escursione dai tiles già presenti senza nuove chiamate OSM
         run: python scripts/assemble_day_hike_candidates_v1.py --data-dir public/data --out public/data/atlas/osm-day-hike-candidates-g0-v1.json
-      - name: Registra nuove geometrie verificate
+      - name: Registra nuovi dati itinerari e avvia il deploy aggiornato
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -z "$(git status --porcelain -- public/data/routes-tiles/ public/data/routes-manifest.json public/data/import-status.json)" ]; then
+          if [ -z "$(git status --porcelain -- public/data/routes-tiles/ public/data/routes-manifest.json public/data/import-status.json public/data/trekking-projects.json public/data/atlas/osm-day-hike-candidates-g0-v1.json)" ]; then
             echo "Nessuna modifica ai sentieri"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # Include anche il caso della prima cella vuota: la cartella shard può non esistere.
-          git add -A public/data/
+          git add -A public/data/routes-tiles/ public/data/routes-manifest.json public/data/import-status.json public/data/trekking-projects.json public/data/atlas/osm-day-hike-candidates-g0-v1.json
           if git diff --cached --quiet; then
             exit 0
           fi
@@ -59,3 +67,6 @@ jobs:
           git fetch origin main
           git rebase origin/main
           git push origin HEAD:main
+          # I commit creati con GITHUB_TOKEN non innescano workflow push.
+          # Il deploy esplicito pubblica i JSON aggiornati senza nuovi import.
+          gh workflow run deploy.yml --ref main

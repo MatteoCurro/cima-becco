@@ -31,13 +31,38 @@ import '../alpineAtlas.css';
 import '../locationProfile.css';
 import '../alpineExplore.css';
 
+interface TrekSourceStage {
+  sourceStageId: string;
+  number: number;
+  type: 'source_published_stage'|'documented_variant';
+  from?: string;
+  to?: string;
+  variantLabel?: string;
+  reportedGainM?: number|null;
+  reportedLossM?: number|null;
+  reportedDurationMinutes?: number|null;
+  reportedDifficulty?: string;
+  gpxUrl?: string;
+  sourceUrl: string;
+  sourceProvider?: string;
+}
 interface TrekProject {
   slug: string;
   title: string;
   slogan: string;
   description: string;
+  region?: string;
+  source?: {url:string;provider:string;license:string;checkedOn?:string};
+  metrics?: {publishedStages?:number;publishedVariants?:number;
+    publishedDistanceKmApprox?:number;publishedDistanceKmLowerBound?:number;
+    publishedStart?:string;publishedEnd?:string;publishedSections?:number};
   routeSlugs: string[];
-  stages: { number: number; routeSlugs: string[] }[];
+  stages: { number: number; routeSlugs: string[]; method?:string;officialStageIdentityVerified?:boolean }[];
+  documentedStages?: TrekSourceStage[];
+  documentedVariants?: TrekSourceStage[];
+  stageScope?: string|null;
+  sourceContext?: string;
+  quality?: {sourceStagesSameAsOSMRoutesVerified?:boolean};
   /** Schema editoriale opzionale; le tappe legacy rimangono distinte. */
   atlas?: AtlasEntityMetadata;
 }
@@ -343,20 +368,60 @@ function TrekDetail({ trek, onBack }: { trek: TrekProject; onBack: string }) {
             <p className="cb-location-story">{trek.description}</p>
             <AtlasDossierBlocks record={trek.atlas ?? {}} placement="alerts"/>
             <DetailMetrics label="Dati del trekking" items={[
-              { label: 'Segmenti identificati', value: trek.routeSlugs.length },
-              { label: 'Tappe esplicite', value: trek.stages.length },
-              { label: 'Segmenti in anteprima', value: loading ? '…' : previewRoutes.length },
+              {label:'Tappe secondo la fonte',value:trek.metrics?.publishedStages ?? trek.documentedStages?.length ?? 'Non indicate'},
+              ...(trek.metrics?.publishedDistanceKmApprox!==undefined
+                ?[{label:'Distanza indicativa, fonte',value:'≈ '+trek.metrics.publishedDistanceKmApprox+' km'}]:[]),
+              {label:'Tappe con dati di fonte in archivio',value:trek.documentedStages?.length ?? 0},
+              {label:'Varianti documentate',value:trek.documentedVariants?.length ?? 0},
+              {label:'Relazioni OSM candidate',value:trek.routeSlugs.length},
+              {label:'Tracce OSM in anteprima',value:loading?'…':previewRoutes.length},
             ]}/>
-            <p className="cb-location-alert">Il tracciato completo non è verificato: i segmenti cartografici non dimostrano da soli continuità, accessibilità o percorribilità.</p>
+            {trek.source&&<p className="cb-location-muted-note">
+              Fonte di riferimento: <a href={trek.source.url} rel="noopener noreferrer" target="_blank">{trek.source.provider} ↗</a>
+              {trek.region?' · '+trek.region:''}
+              {trek.metrics?.publishedStart&&trek.metrics.publishedEnd?' · '+trek.metrics.publishedStart+' → '+trek.metrics.publishedEnd:''}
+            </p>}
+            {trek.sourceContext==='iniziativa_storica_2022_2023'&&
+              <p className="cb-location-muted-note">Itinerario documentato come iniziativa storica SAT: non è indicazione di un trekking attualmente attivo.</p>}
+            <p className="cb-location-alert">Le metriche e le tappe sono riportate dalla fonte indicata. Le relazioni OSM candidate non sono abbinate automaticamente alle tappe: continuità, accessibilità e percorribilità vanno verificate.</p>
           </div>
         </header>
         <DetailJumpNav items={[
-          ...(trek.stages.length?[{id:"cb-trek-stages",label:"Tappe",icon:"route" as const}]:[]),
+          ...((trek.documentedStages?.length||trek.documentedVariants?.length)?[{id:"cb-trek-sourced-stages",label:"Tappe di fonte",icon:"route" as const}]:[]),
+          ...(trek.stages.length?[{id:"cb-trek-stages",label:"Tappe nominate OSM",icon:"route" as const}]:[]),
           ...(trek.routeSlugs.length?[{id:"cb-trek-routes",label:"Segmenti",icon:"compass" as const}]:[]),
           {id:"cb-place-map",label:"Mappa",icon:"map"},
         ]}/>
+        {(Boolean(trek.documentedStages?.length)||Boolean(trek.documentedVariants?.length))&&
+          <section id="cb-trek-sourced-stages" className="cb-detail-group cb-detail-group--first cb-location-section cb-location-dossier">
+            <DetailSectionHeading kicker="01 / FONTI" title="TAPPE DOCUMENTATE."
+              description="Sequenza e dati pubblicati dall'ente di riferimento. I GPX collegati appartengono alla fonte: non implicano una continuità verificata da Cima Becco."/>
+            {trek.stageScope&&<p className="cb-location-muted-note">Ambito dell'elenco: {trek.stageScope}</p>}
+            <div className="cb-atlas-routes">{(trek.documentedStages??[]).map(stage=>
+              <div key={stage.sourceStageId} className="cb-trek-stage-entry">
+                <strong>TAPPA {stage.number} · {stage.sourceStageId}</strong>
+                {stage.from&&stage.to&&<p>{stage.from} → {stage.to}</p>}
+                {(stage.reportedDurationMinutes!==undefined||stage.reportedGainM!==undefined||
+                  stage.reportedLossM!==undefined||stage.reportedDifficulty)&&
+                  <p className="cb-location-muted-note">
+                    {typeof stage.reportedDurationMinutes==='number'?Math.floor(stage.reportedDurationMinutes/60)+' h '+String(stage.reportedDurationMinutes%60).padStart(2,'0')+' min · ':''}
+                    {typeof stage.reportedGainM==='number'?'↑ '+stage.reportedGainM+' m · ':''}
+                    {typeof stage.reportedLossM==='number'?'↓ '+stage.reportedLossM+' m · ':''}
+                    {stage.reportedDifficulty?'Difficoltà fonte: '+stage.reportedDifficulty:''}
+                  </p>}
+                <a href={stage.sourceUrl} target="_blank" rel="noopener noreferrer">Scheda dell'ente ↗</a>
+                {stage.gpxUrl&&<a href={stage.gpxUrl} target="_blank" rel="noopener noreferrer"> GPX dalla fonte ↗</a>}
+              </div>)}
+              {(trek.documentedVariants??[]).map(stage=>
+                <div key={stage.sourceStageId} className="cb-trek-stage-entry">
+                  <strong>VARIANTE TAPPA {stage.number} · {stage.variantLabel}</strong>
+                  <a href={stage.sourceUrl} target="_blank" rel="noopener noreferrer">Fonte e variante ↗</a>
+                  {stage.gpxUrl&&<a href={stage.gpxUrl} target="_blank" rel="noopener noreferrer"> GPX della variante ↗</a>}
+                </div>)}
+            </div>
+          </section>}
         {trek.stages.length > 0 && <section id="cb-trek-stages" className="cb-detail-group cb-detail-group--first cb-location-section cb-location-dossier">
-          <DetailSectionHeading kicker="01 / PERCORSO" title="TAPPE IDENTIFICATE." description="Tappe esplicitamente associate nei dati, senza inferire collegamenti mancanti."/>
+          <DetailSectionHeading kicker="01 / PERCORSO" title="TAPPE NOMINATE IN OSM." description="Numeri presenti nei nomi delle relazioni OpenStreetMap, non riconciliati con le tappe pubblicate dalla fonte."/>
           <div className="cb-atlas-routes">{trek.stages.map(stage =>
             <div key={stage.number}><strong>TAPPA {stage.number}</strong>
               {stage.routeSlugs.map(slug => <a href={`${import.meta.env.BASE_URL}route/${encodeURIComponent(slug)}/`} key={slug}>Apri il segmento {slug} ↗</a>)}
@@ -448,12 +513,29 @@ export function AlpineAtlasPage() {
             : <div className="cb-atlas-empty"><h2>{query?'Non c’è questo nome in archivio.':'Il catalogo di questa categoria non è ancora disponibile.'}</h2>
                 <p>Il catalogo usa località reali di OpenStreetMap; non mostriamo località inventate.</p><a href="#map">Intanto, esplora la mappa ↗</a></div>}
             {places.length>visible && <button type="button" className="cb-atlas-more" onClick={()=>setVisible(n=>n+36)}>ALTRI {Math.min(36,places.length-visible)} LUOGHI ↓</button>}
-          </> : <div className="cb-atlas-grid">{treks.projects.map(t=><a key={t.slug} className="cb-atlas-card cb-atlas-trek" href={`${import.meta.env.BASE_URL}trekking/${encodeURIComponent(t.slug)}/`}>
-            <span className="cb-atlas-kind cb-atlas-kind--trek">TREKKING A TAPPE</span>
-            <h2>{t.title}</h2>
-            <strong>{t.slogan}</strong>
-            <p>{t.description}</p><span className="cb-atlas-card-go">{t.routeSlugs.length} SEGMENTI MAPPATI ↗</span>
-          </a>)}</div>}
+          </> : <>
+            <div className="cb-atlas-toolbar">
+              <label htmlFor="cb-trek-search">CERCA UN TREKKING O UNA REGIONE</label>
+              <input id="cb-trek-search" type="search" value={query}
+                onChange={e=>{setQuery(e.target.value);setVisible(36);}}
+                placeholder="Alta Via, Translagorai, Piemonte…" />
+              <span>{treks.projects.filter(t=>(t.title+' '+(t.region??'')).toLocaleLowerCase('it').includes(query.trim().toLocaleLowerCase('it'))).length} trekking censiti</span>
+            </div>
+            <div className="cb-atlas-grid">{treks.projects.filter(t=>(t.title+' '+(t.region??'')).toLocaleLowerCase('it').includes(query.trim().toLocaleLowerCase('it'))).slice(0,visible).map(t=>
+              <a key={t.slug} className="cb-atlas-card cb-atlas-trek" href={`${import.meta.env.BASE_URL}trekking/${encodeURIComponent(t.slug)}/`}>
+                <span className="cb-atlas-kind cb-atlas-kind--trek">{t.region||'TREKKING A TAPPE'}</span>
+                <h2>{t.title}</h2>
+                <strong>{t.slogan}</strong>
+                <p>{t.description}</p>
+                <span className="cb-atlas-card-go">
+                  {t.metrics?.publishedStages? t.metrics.publishedStages+' TAPPE DALLA FONTE · ':''}
+                  {(t.documentedStages?.length||0)>0?(t.documentedStages?.length||0)+' SCHEDE TAPPA · ':''}
+                  {t.routeSlugs.length} TRACCE OSM CANDIDATE ↗
+                </span>
+              </a>)}</div>
+            {treks.projects.filter(t=>(t.title+' '+(t.region??'')).toLocaleLowerCase('it').includes(query.trim().toLocaleLowerCase('it'))).length>visible&&
+              <button type="button" className="cb-atlas-more" onClick={()=>setVisible(n=>n+36)}>ALTRI TREKKING ↓</button>}
+          </>}
         </>}
     </main>
     <SiteFooter/>

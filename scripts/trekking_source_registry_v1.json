@@ -1,0 +1,679 @@
+{
+  "schemaVersion": "1.0",
+  "purpose": "Sourced editorial multi-day trek catalogue; source stage plans and separately evidenced OSM relation candidates, never reconstructed itineraries",
+  "checkedOn": "2026-11-28",
+  "trails": [
+    {
+      "slug": "alta-via-dolomiti-1",
+      "title": "Alta Via delle Dolomiti n. 1 — La Classica",
+      "region": "Dolomiti",
+      "source": {
+        "url": "https://www.dolomitibelluno.it/it/cose-da-fare/alte-vie/",
+        "provider": "Dolomiti Belluno — guida alle 8 Alte Vie",
+        "license": "metadata-only",
+        "checkedOn": "2026-11-28"
+      },
+      "metrics": {
+        "publishedStages": 12,
+        "publishedDistanceKmApprox": 125,
+        "publishedStart": "Lago di Braies",
+        "publishedEnd": "Belluno"
+      },
+      "match": {
+        "pattern": "\\balta\\s+via\\s+(?:delle\\s+dolomiti\\s*)?(?:n[.º°o]?\\s*)?1\\b",
+        "bounds": [
+          46,
+          10.5,
+          47.3,
+          13.6
+        ]
+      },
+      "slogan": "UN GIORNO NON BASTAVA?"
+    },
+    {
+      "slug": "alta-via-dolomiti-2",
+      "title": "Alta Via delle Dolomiti n. 2 — Delle Leggende",
+      "region": "Dolomiti",
+      "source": {
+        "url": "https://www.dolomitibelluno.it/it/cose-da-fare/alte-vie/",
+        "provider": "Dolomiti Belluno — guida alle 8 Alte Vie",
+        "license": "metadata-only",
+        "checkedOn": "2026-11-28"
+      },
+      "metrics": {
+        "publishedStages": 12,
+        "publishedDistanceKmApprox": 180,
+        "publishedStart": "Bressanone",
+        "publishedEnd": "Feltre"
+      },
+      "match": {
+        "pattern": "\\balta\\s+via\\s+(?:delle\\s+dolomiti\\s*)?(?:n[.º°o]?\\s*)?2\\b",
+        "bounds": [
+          46,
+          10.5,
+          47.3,
+          13.6
+        ]
+      },
+      "slogan": null
+    },
+    {
+      "slug": "alta-via-dolomiti-3",
+      "title": "Alta Via delle Dolomiti n. 3 — Dei Camosci",
+      "region": "Dolomiti",
+      "source": {
+        "url": "https://www.dolomitibelluno.it/it/cose-da-fare/alte-vie/",
+        "provider": "Dolomiti Belluno — guida alle 8 Alte Vie",
+        "license": "metadata-only",
+        "checkedOn": "2026-11-28"
+      },
+      "metrics": {
+        "publishedStages": 8,
+        "publishedDistanceKmApprox": 120,
+        "publishedStart": "Villabassa",
+        "publishedEnd": "Longarone"
+      },
+      "match": {
+        "pattern": "\\balta\\s+via\\s+(?:delle\\s+dolomiti\\s*)?(?:n[.º°o]?\\s*)?3\\b",
+        "bounds": [
+          46,
+          10.5,
+          47.3,
+          13.6
+        ]
+      },
+      "slogan": null
+    },
+    {
+      "slug": "alta-via-dolomiti-4",
+      "title": "Alta Via delle Dolomiti n. 4 — Di Grohmann",
+      "region": "Dolomiti",
+      "source": {
+        "url": "https://www.dolomitibelluno.it/it/cose-da-fare/alte-vie/",
+        "provider": "Dolomiti Belluno — guida alle 8 Alte Vie",
+        "license": "metadata-only",
+        "checkedOn": "2026-11-28"
+      },
+      "metrics": {
+        "publishedStages": 6,
+        "publishedDistanceKmApprox": 85,
+        "publishedStart": "San Candido",
+        "publishedEnd": "Pieve di Cadore"
+      },
+      "match": {
+        "pattern": "\\balta\\s+via\\s+(?:delle\\s+dolomiti\\s*)?(?:n[.º°o]?\\s*)?4\\b",
+        "bounds": [
+          46,
+          10.5,
+          47.3,
+          13.6
+        ]
+      },
+      "slogan": null
+    },
+    {
+      "slug": "alta-via-dolomiti-5",
+      "title": "Alta Via delle Dolomiti n. 5 — Di Tiziano",
+      "region": "Dolomiti",
+      "source": {
+        "url": "https://www.dolomitibelluno.it/it/cose-da-fare/alte-vie/",
+        "provider": "Dolomiti Belluno — guida alle 8 Alte Vie",
+        "license": "metadata-only",
+        "checkedOn": "2026-11-28"
+      },
+      "metrics": {
+        "publishedStages": 7,
+        "publishedDistanceKmApprox": 100,
+        "publishedStart": "Sesto",
+        "publishedEnd": "Pieve di Cadore"
+      },
+      "match": {
+        "pattern": "\\balta\\s+via\\s+(?:delle\\s+dolomiti\\s*)?(?:n[.º°o]?\\s*)?5\\b",
+        "bounds": [
+          46,
+          10.5,
+          47.3,
+          13.6
+        ]
+      },
+      "slogan": null
+    },
+    {
+      "slug": "alta-via-dolomiti-6",
+      "title": "Alta Via delle Dolomiti n. 6 — Dei Silenzi",
+      "region": "Dolomiti",
+      "source": {
+        "url": "https://www.dolomitibelluno.it/it/cose-da-fare/alte-vie/",
+        "provider": "Dolomiti Belluno — guida alle 8 Alte Vie",
+        "license": "metadata-only",
+        "checkedOn": "2026-11-28"
+      },
+      "metrics": {
+        "publishedStages": 13,
+        "publishedDistanceKmApprox": 180,
+        "publishedStart": "Sappada",
+        "publishedEnd": "Vittorio Veneto"
+      },
+      "match": {
+        "pattern": "\\balta\\s+via\\s+(?:delle\\s+dolomiti\\s*)?(?:n[.º°o]?\\s*)?6\\b",
+        "bounds": [
+          46,
+          10.5,
+          47.3,
+          13.6
+        ]
+      },
+      "slogan": null
+    },
+    {
+      "slug": "alta-via-dolomiti-7",
+      "title": "Alta Via delle Dolomiti n. 7 — Di Patera",
+      "region": "Dolomiti",
+      "source": {
+        "url": "https://www.dolomitibelluno.it/it/cose-da-fare/alte-vie/",
+        "provider": "Dolomiti Belluno — guida alle 8 Alte Vie",
+        "license": "metadata-only",
+        "checkedOn": "2026-11-28"
+      },
+      "metrics": {
+        "publishedStages": 5,
+        "publishedDistanceKmApprox": 36,
+        "publishedStart": "Rifugio Dolada",
+        "publishedEnd": "Tambre"
+      },
+      "match": {
+        "pattern": "\\balta\\s+via\\s+(?:delle\\s+dolomiti\\s*)?(?:n[.º°o]?\\s*)?7\\b",
+        "bounds": [
+          46,
+          10.5,
+          47.3,
+          13.6
+        ]
+      },
+      "slogan": null
+    },
+    {
+      "slug": "alta-via-dolomiti-8",
+      "title": "Alta Via delle Dolomiti n. 8 — Degli Eroi",
+      "region": "Dolomiti",
+      "source": {
+        "url": "https://www.dolomitibelluno.it/it/cose-da-fare/alte-vie/",
+        "provider": "Dolomiti Belluno — guida alle 8 Alte Vie",
+        "license": "metadata-only",
+        "checkedOn": "2026-11-28"
+      },
+      "metrics": {
+        "publishedStages": 4,
+        "publishedDistanceKmApprox": 60,
+        "publishedStart": "Feltre",
+        "publishedEnd": "Bassano del Grappa"
+      },
+      "match": {
+        "pattern": "\\balta\\s+via\\s+(?:delle\\s+dolomiti\\s*)?(?:n[.º°o]?\\s*)?8\\b",
+        "bounds": [
+          46,
+          10.5,
+          47.3,
+          13.6
+        ]
+      },
+      "slogan": null
+    },
+    {
+      "slug": "alta-via-dolomiti-9",
+      "title": "Alta Via delle Dolomiti n. 9 — La Trasversale",
+      "region": "Dolomiti",
+      "source": {
+        "url": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-9-delle-dolomiti",
+        "provider": "DMO Dolomiti Bellunesi",
+        "license": "metadata-only",
+        "checkedOn": "2026-11-28"
+      },
+      "metrics": {
+        "publishedStages": 14,
+        "publishedDistanceKmApprox": 180,
+        "publishedStart": "Sciliar",
+        "publishedEnd": "Val Visdende"
+      },
+      "match": {
+        "pattern": "\\balta\\s+via\\s+(?:delle\\s+dolomiti\\s*)?(?:n[.º°o]?\\s*)?9\\b",
+        "bounds": [
+          46,
+          10.5,
+          47.3,
+          13.7
+        ]
+      }
+    },
+    {
+      "slug": "alta-via-dolomiti-bellunesi",
+      "title": "Alta Via Dolomiti Bellunesi",
+      "region": "Dolomiti",
+      "source": {
+        "url": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-dolomiti-bellunesi",
+        "provider": "DMO Dolomiti Bellunesi",
+        "license": "metadata-only",
+        "checkedOn": "2026-11-28"
+      },
+      "metrics": {
+        "publishedStages": 7,
+        "publishedDistanceKmApprox": 110,
+        "publishedVariants": 6,
+        "publishedStart": "Forno di Zoldo",
+        "publishedEnd": "Feltre"
+      },
+      "match": {
+        "pattern": "\\balta\\s+via\\s+dolomiti\\s+bellunesi\\b",
+        "bounds": [
+          45.75,
+          11.55,
+          46.6,
+          12.8
+        ]
+      }
+    },
+    {
+      "slug": "alta-via-dei-pastori",
+      "title": "Alta Via dei Pastori",
+      "region": "Dolomiti",
+      "source": {
+        "url": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-dei-pastori",
+        "provider": "DMO Dolomiti Bellunesi",
+        "license": "metadata-only",
+        "checkedOn": "2026-11-28"
+      },
+      "metrics": {},
+      "match": {
+        "pattern": "\\balta\\s+via\\s+dei\\s+pastori\\b",
+        "bounds": [
+          46.1,
+          11.4,
+          46.6,
+          12.5
+        ]
+      }
+    },
+    {
+      "slug": "sentiero-italia",
+      "title": "Sentiero Italia CAI",
+      "region": "Arco alpino e Italia",
+      "source": {
+        "url": "https://sentieroitalia.cai.it/",
+        "provider": "Club Alpino Italiano",
+        "license": "metadata-only",
+        "checkedOn": "2026-11-28"
+      },
+      "metrics": {},
+      "slogan": "UNA PASSEGGIATINA. IN ITALIA.",
+      "match": {
+        "pattern": "\\b(?:sentiero\\s+italia(?:\\s+cai)?|si[\\s-]*cai)\\b"
+      }
+    },
+    {
+      "slug": "translagorai",
+      "title": "Translagorai",
+      "region": "Trentino",
+      "source": {
+        "url": "https://www.sat.tn.it/sentieri/translagorai/",
+        "provider": "Società degli Alpinisti Tridentini",
+        "license": "metadata-only",
+        "checkedOn": "2026-11-28"
+      },
+      "metrics": {
+        "publishedStages": 6,
+        "publishedVariants": 4,
+        "publishedStart": "Vetriolo",
+        "publishedEnd": "Passo Rolle"
+      },
+      "match": {
+        "pattern": "\\btrans[\\s-]?lagorai\\b",
+        "bounds": [
+          45.9,
+          11.05,
+          46.55,
+          12.1
+        ]
+      }
+    },
+    {
+      "slug": "alta-via-merano",
+      "title": "Alta Via di Merano / Meraner Höhenweg",
+      "region": "Alto Adige",
+      "source": {
+        "url": "https://www.suedtirol.info/it/it/esperienze-eventi/natura/escursioni-speciali/alta-via-merano",
+        "provider": "IDM Südtirol – Alto Adige",
+        "license": "metadata-only",
+        "checkedOn": "2026-11-28"
+      },
+      "metrics": {
+        "publishedDistanceKmApprox": 100
+      },
+      "match": {
+        "pattern": "\\b(?:meraner\\s+h[oö]henweg|alta\\s+via\\s+(?:di\\s+)?merano)\\b",
+        "bounds": [
+          46.45,
+          10.65,
+          47.1,
+          11.6
+        ]
+      }
+    },
+    {
+      "slug": "sentiero-della-pace-trentino",
+      "title": "Sentiero della Pace (Trentino)",
+      "region": "Trentino",
+      "source": {
+        "url": "https://www.visittrentino.info/it/articoli/trekking-ed-escursioni/sentiero-della-pace-trentino",
+        "provider": "Trentino Marketing",
+        "license": "metadata-only",
+        "checkedOn": "2026-11-28"
+      },
+      "metrics": {
+        "publishedStages": 35,
+        "publishedSections": 7
+      },
+      "match": {
+        "pattern": "\\bsentiero\\s+della\\s+pace\\b",
+        "bounds": [
+          45.65,
+          10.15,
+          46.7,
+          12.4
+        ]
+      }
+    },
+    {
+      "slug": "gta-grande-traversata-alpi",
+      "title": "Grande Traversata delle Alpi (GTA)",
+      "region": "Piemonte",
+      "source": {
+        "url": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-nord-piemonte",
+        "provider": "Piemonte Outdoor",
+        "license": "metadata-only",
+        "checkedOn": "2026-11-28"
+      },
+      "metrics": {
+        "publishedDistanceKmLowerBound": 1000
+      },
+      "match": {
+        "pattern": "\\b(?:grande\\s+traversata\\s+delle\\s+alpi|gta)\\b",
+        "bounds": [
+          44,
+          6.5,
+          46.7,
+          9.3
+        ]
+      }
+    },
+    {
+      "slug": "alta-via-valle-aosta-1",
+      "title": "Alta Via n. 1 della Valle d'Aosta",
+      "region": "Valle d'Aosta",
+      "source": {
+        "url": "https://www.lovevda.it/it/sport/escursionismo/alte-vie",
+        "provider": "Turismo Valle d'Aosta",
+        "license": "metadata-only",
+        "checkedOn": "2026-11-28"
+      },
+      "metrics": {},
+      "match": {
+        "pattern": "\\balta\\s+via\\s+(?:n[.º°o]?\\s*)?1\\b",
+        "bounds": [
+          45.3,
+          6.6,
+          46.15,
+          8.6
+        ]
+      }
+    },
+    {
+      "slug": "alta-via-valle-aosta-2",
+      "title": "Alta Via n. 2 della Valle d'Aosta",
+      "region": "Valle d'Aosta",
+      "source": {
+        "url": "https://www.lovevda.it/it/sport/escursionismo/alte-vie",
+        "provider": "Turismo Valle d'Aosta",
+        "license": "metadata-only",
+        "checkedOn": "2026-11-28"
+      },
+      "metrics": {},
+      "match": {
+        "pattern": "\\balta\\s+via\\s+(?:n[.º°o]?\\s*)?2\\b",
+        "bounds": [
+          45.3,
+          6.6,
+          46.15,
+          8.6
+        ]
+      }
+    },
+    {
+      "slug": "cammino-balteo",
+      "title": "Cammino Balteo",
+      "region": "Valle d'Aosta",
+      "source": {
+        "url": "https://www.regione.vda.it/risorsenaturali/Sentieristica/Cammino_Balteo/Tappe/default_i.aspx",
+        "provider": "Regione Autonoma Valle d'Aosta",
+        "license": "metadata-only",
+        "checkedOn": "2026-11-28"
+      },
+      "metrics": {
+        "publishedStages": 24
+      },
+      "match": {
+        "pattern": "\\bcammino\\s+balteo\\b",
+        "bounds": [
+          45.3,
+          6.6,
+          46.15,
+          8.6
+        ]
+      }
+    },
+    {
+      "slug": "tour-du-mont-blanc",
+      "title": "Tour du Mont-Blanc",
+      "region": "Alpi transfrontaliere",
+      "source": {
+        "url": "https://www.montourdumontblanc.com/it/home",
+        "provider": "Associazione gestori rifugi Tour du Mont-Blanc",
+        "license": "metadata-only",
+        "checkedOn": "2026-11-28"
+      },
+      "metrics": {},
+      "match": {
+        "pattern": "\\b(?:tour\\s+du\\s+mont[\\s-]?blanc|tmb)\\b",
+        "bounds": [
+          45.4,
+          6.3,
+          46.3,
+          7.8
+        ]
+      }
+    },
+    {
+      "slug": "via-alpina",
+      "title": "Via Alpina (percorso attuale)",
+      "region": "Arco alpino transfrontaliero",
+      "source": {
+        "url": "https://www.via-alpina.org/it/la-via-alpina/",
+        "provider": "Via Alpina / CIPRA",
+        "license": "metadata-only",
+        "checkedOn": "2026-11-28"
+      },
+      "metrics": {
+        "publishedStages": 116,
+        "publishedDistanceKmApprox": 2000
+      },
+      "match": {
+        "pattern": "\\bvia\\s+alpina\\b"
+      }
+    },
+    {
+      "slug": "dolomiti-brenta-trek",
+      "title": "Dolomiti di Brenta Trek",
+      "region": "Trentino",
+      "source": {
+        "url": "https://www.visittrentino.info/it/guida/tour/dolomiti-di-brenta-trek-trekking-ad-anello-in-alta-quota-di-11-tappe_tour_46006224",
+        "provider": "Trentino Marketing",
+        "license": "metadata-only",
+        "checkedOn": "2026-11-28"
+      },
+      "metrics": {
+        "publishedStages": 11
+      },
+      "match": {
+        "pattern": "\\b(?:dolomiti\\s+di\\s+brenta\\s+trek|dolomiti\\s+brenta\\s+trek)\\b",
+        "bounds": [
+          46,
+          10.6,
+          46.45,
+          11.45
+        ]
+      }
+    },
+    {
+      "slug": "alta-via-del-porfido",
+      "title": "Alta Via del Porfido",
+      "region": "Trentino",
+      "source": {
+        "url": "https://www.sat.tn.it/alta-via-del-porfido/",
+        "provider": "SAT",
+        "license": "metadata-only",
+        "checkedOn": "2026-11-28"
+      },
+      "metrics": {},
+      "match": {
+        "pattern": "\\balta\\s+via\\s+del\\s+porfido\\b",
+        "bounds": [
+          45.8,
+          11.1,
+          46.45,
+          12.3
+        ]
+      }
+    },
+    {
+      "slug": "sentiero-san-vili",
+      "title": "Sentiero San Vili",
+      "region": "Trentino",
+      "source": {
+        "url": "https://www.sat.tn.it/sentieri/lunga-percorrenza/",
+        "provider": "SAT",
+        "license": "metadata-only",
+        "checkedOn": "2026-11-28"
+      },
+      "metrics": {
+        "publishedStart": "Trento",
+        "publishedEnd": "Madonna di Campiglio"
+      },
+      "match": {
+        "pattern": "\\bsentiero\\s+san\\s+vili\\b",
+        "bounds": [
+          45.7,
+          10.4,
+          46.45,
+          11.4
+        ]
+      }
+    },
+    {
+      "slug": "sentiero-frassati-trentino",
+      "title": "Sentiero Frassati del Trentino",
+      "region": "Trentino",
+      "source": {
+        "url": "https://www.sat.tn.it/sentiero-frassati-lunga-percorrenza-sat/",
+        "provider": "SAT",
+        "license": "metadata-only",
+        "checkedOn": "2026-11-28"
+      },
+      "metrics": {},
+      "match": {
+        "pattern": "\\bsentiero\\s+frassati\\b",
+        "bounds": [
+          45.65,
+          10.2,
+          46.65,
+          12.4
+        ]
+      }
+    },
+    {
+      "slug": "via-vigilius",
+      "title": "Via Vigilius / Vigilius Weg",
+      "region": "Trentino - Alto Adige",
+      "source": {
+        "url": "https://www.sat.tn.it/sentieri/lunga-percorrenza/",
+        "provider": "SAT",
+        "license": "metadata-only",
+        "checkedOn": "2026-11-28"
+      },
+      "metrics": {},
+      "match": {
+        "pattern": "\\b(?:via\\s+vigilius|vigilius\\s+weg)\\b"
+      }
+    },
+    {
+      "slug": "itinerario-marchetti",
+      "title": "Itinerario Marchetti",
+      "region": "Trentino",
+      "source": {
+        "url": "https://www.sat.tn.it/sentieri/lunga-percorrenza/",
+        "provider": "SAT",
+        "license": "metadata-only",
+        "checkedOn": "2026-11-28"
+      },
+      "metrics": {},
+      "match": {
+        "pattern": "\\bitinerario\\s+marchetti\\b",
+        "bounds": [
+          45.8,
+          10,
+          46.4,
+          11.2
+        ]
+      }
+    },
+    {
+      "slug": "alpiedi-ledro-alps-trek",
+      "title": "ALPIEDI Ledro Alps Trek",
+      "region": "Trentino",
+      "source": {
+        "url": "https://www.sat.tn.it/sentieri/lunga-percorrenza/",
+        "provider": "SAT",
+        "license": "metadata-only",
+        "checkedOn": "2026-11-28"
+      },
+      "metrics": {},
+      "match": {
+        "pattern": "\\b(?:alpiedi|ledro\\s+alps\\s+trek)\\b",
+        "bounds": [
+          45.6,
+          10.3,
+          46.3,
+          11.2
+        ]
+      }
+    },
+    {
+      "slug": "perimetro-del-trentino",
+      "title": "Perimetro del Trentino (iniziativa SAT 150)",
+      "region": "Trentino",
+      "source": {
+        "url": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/",
+        "provider": "SAT",
+        "license": "metadata-only",
+        "checkedOn": "2026-11-28"
+      },
+      "metrics": {
+        "publishedStages": 50,
+        "publishedSections": 18,
+        "publishedDistanceKmLowerBound": 800
+      },
+      "sourceContext": "iniziativa_storica_2022_2023",
+      "match": {
+        "pattern": "\\bperimetro\\s+del\\s+trentino\\b"
+      }
+    }
+  ]
+}
