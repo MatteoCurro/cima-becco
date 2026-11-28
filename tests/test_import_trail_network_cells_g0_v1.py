@@ -113,7 +113,7 @@ class CellImportTests(unittest.TestCase):
         self.assertEqual(manifest["counts"]["quarantinedConflictingWays"], 1)
         held = manifest["quarantinedSourceObjectEvidence"][0]
         self.assertEqual(held["osmId"], 11)
-        self.assertEqual(held["reason"], "source_metadata_drift")
+        self.assertEqual(held["reason"], "source_timestamp_drift")
         self.assertEqual(len(held["variants"]), 2)
         self.assertTrue(held["sourceConflictHeldNotReconciled"])
         self.assertFalse(manifest["quality"]["publicationAllowed"])
@@ -123,6 +123,41 @@ class CellImportTests(unittest.TestCase):
         relation = next(r for r in graph["routeRelations"]
                         if r["osmRelationId"] == 90)
         self.assertIn(11, relation["missingMemberWayIds"])
+
+    def test_realistic_auxiliary_metadata_difference_keeps_exact_osm_core(self):
+        source = fixture()
+        # Overpass returns the same way ID/version/node geometry/tags but
+        # different ancillary user/changset metadata from two captures.
+        source["dolomites-east"]["elements"][0]["uid"] = 4242
+        source["dolomites-east"]["elements"][0]["user"] = "redacted"
+        source["dolomites-east"]["elements"][3]["changeset"] = 9
+        graph, manifest = self.construct(source)
+        self.assertEqual(graph["counts"]["waysAccepted"], 5)
+        self.assertEqual(manifest["counts"]["waysSeenInMultipleCells"], 1)
+        self.assertEqual(manifest["counts"]["overlapRepeatedWayAppearances"], 1)
+        self.assertEqual(manifest["counts"]["quarantinedConflictingWays"], 0)
+        self.assertEqual(
+            manifest["counts"]["duplicateWaysWithOnlyAuxMetadataDifferences"], 1)
+        self.assertEqual(
+            manifest["counts"]["duplicateRelationsWithOnlyAuxMetadataDifferences"], 1)
+        self.assertEqual(manifest["auxiliaryOriginalMetadataDifferenceCount"], 2)
+        for item in manifest["auxiliaryOriginalMetadataDifferences"]:
+            self.assertEqual(item["reconciliationMethod"],
+                             "exact_OSM_source_topology_core")
+            self.assertEqual(len(item["rawVariants"]), 2)
+            self.assertFalse(item["routingAllowed"])
+        self.assertFalse(manifest["quality"]["publicationAllowed"])
+
+    def test_different_relation_members_cannot_merge_despite_same_version(self):
+        src = fixture()
+        src["dolomites-east"]["elements"][-1]["members"][0]["ref"] = 777
+        graph, manifest = self.construct(src)
+        self.assertEqual(manifest["counts"]["quarantinedConflictingRelations"], 1)
+        self.assertEqual(manifest["quarantinedSourceObjectEvidence"][0]["reason"],
+                         "source_geometry_or_members_drift")
+        self.assertFalse(any(r["osmRelationId"] == 90
+                             for r in graph["routeRelations"]))
+        self.assertFalse(manifest["quality"]["routingAllowed"])
 
     def test_config_rejects_overlap_invalid_path_id_and_many_cells(self):
         altered = cells()
