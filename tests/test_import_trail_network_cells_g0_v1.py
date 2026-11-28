@@ -237,7 +237,22 @@ class CellImportTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 run(cells(), base/"cache", base/"out", fetcher=lambda _:None)
             with self.assertRaises(ValueError):
+                run(cells(), base/"cache", base/"out",
+                    fetch_missing=True, refresh=True, fetcher=fetch)
+            with self.assertRaises(ValueError):
                 validated_original({"elements": [], "remark":"Overpass timeout"})
+
+    def test_refuses_writing_g0_output_under_public_or_source_tree(self):
+        root = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as tmp:
+            for illegal in (root/"public/data/fake-g0",
+                            root/"src/data/fake-g0"):
+                with self.assertRaisesRegex(ValueError, "must live in build"):
+                    run(cells(), Path(tmp)/"snapshots", illegal,
+                        fetcher=lambda _: self.fail("No network permitted"))
+            with self.assertRaisesRegex(ValueError, "must live in build"):
+                run(cells(), root/"public/data/fake-g0", Path(tmp)/"out",
+                    fetcher=lambda _: self.fail("No network permitted"))
 
     def test_changed_pipeline_code_fingerprint_rebuilds_cached_sources_offline(self):
         with tempfile.TemporaryDirectory() as td:
