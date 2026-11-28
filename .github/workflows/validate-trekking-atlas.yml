@@ -87,6 +87,14 @@ jobs:
                          "reportedGainM","reportedDurationMinutes",
                          "gpxUrl","detailVerified")},
                       "gpxLinks":links[:5]},ensure_ascii=False))
+                  source_geo=cai.official_embedded_geojson(sample,detail)
+                  print(json.dumps({"officialGeojsonPreview":{
+                      "parts":len(source_geo["parts"]),
+                      "points":source_geo["originalPointCount"],
+                      "distanceKmDerived":source_geo["distanceKmDerived"],
+                      "gainMDerived":source_geo["gainMDerived"],
+                      "sha256":source_geo["sha256OfficialGeojson"][:14]}},
+                      ensure_ascii=False))
                   htmltext=detail.decode("utf-8","replace")
                   snippets=[]
                   for term in ("Download GPX",".gpx","gpxUrl",
