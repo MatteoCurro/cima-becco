@@ -6,7 +6,7 @@ only discover the *next* original page, never geometrically join tracks.
 """
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from urllib.parse import parse_qs, urlparse
 import re
 
@@ -119,6 +119,15 @@ def discover_vda(fetcher, prior=None):
     projects, errors = {}, []
     for trek_number, (slug, expected, first_url) in VDA_PROJECTS.items():
         previous = {r["sourceStageId"]: r for r in (prior or {}).get(slug, [])}
+        # A verified full sequence rarely changes; avoid 31 page fetches on
+        # every twice-daily run. Partial or expired sequences still retry.
+        cutoff = (date.today()-timedelta(days=30)).isoformat()
+        if (len(previous) == expected and
+                all(p.get("sourceCheckedOn","") >= cutoff
+                    and p.get("sourceStageNumberVerified") is True
+                    for p in previous.values())):
+            projects[slug] = sorted(previous.values(), key=lambda x: x["number"])
+            continue
         current_url = first_url
         seen = set()
         rows = []
