@@ -6,6 +6,11 @@ const auth = vi.hoisted(() => ({
   logIn: vi.fn(async () => undefined),
   resetPasswordForEmail: vi.fn(async () => undefined),
 }));
+const access = vi.hoisted(() => ({ enabled: true }));
+vi.mock('../lib/communityAccess', () => ({
+  get COMMUNITY_ACCOUNTS_READY() { return access.enabled; },
+}));
+
 vi.mock('../lib/auth', () => ({
   GOOGLE_CLIENT_ID: '',
   isGoogleMail: () => false,
@@ -15,9 +20,16 @@ vi.mock('../lib/auth', () => ({
   resendConfirmation: vi.fn(),
   signUp: vi.fn(),
 }));
-afterEach(() => { cleanup(); vi.clearAllMocks(); });
+afterEach(() => { cleanup(); vi.clearAllMocks(); access.enabled = true; });
 
 describe('account email forms', () => {
+  it('does not offer registration before dedicated backend and RLS are ready', () => {
+    access.enabled = false;
+    render(<AuthModal onClose={() => undefined} />);
+    expect(screen.getByRole('dialog', { name: 'Account in preparazione' })).toBeTruthy();
+    expect(screen.queryByLabelText('Email')).toBeNull();
+  });
+
   it('keeps public sign-up usernames separate from account emails', () => {
     render(<AuthModal onClose={() => undefined} />);
     const username = screen.getByLabelText('Username') as HTMLInputElement;

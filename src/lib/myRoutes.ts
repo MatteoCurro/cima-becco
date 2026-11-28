@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useSyncExternalStore } from 'react';
-import { errorText } from './api';
+import { COMMUNITY_ARCHIVE_ENABLED, errorText } from './api';
 import { fetchMyRoutes, useAuthUser, type MyUpload } from './auth';
 
 /**
@@ -27,6 +27,10 @@ function subscribe(listener: () => void): () => void {
 }
 
 function load(userId: string): void {
+  if (!COMMUNITY_ARCHIVE_ENABLED) {
+    set({ userId, routes: [], error: null });
+    return;
+  }
   fetchMyRoutes()
     .then((rows) => state.userId === userId && set({ userId, routes: rows, error: null }))
     .catch((err: unknown) => state.userId === userId && set({ userId, routes: null, error: errorText(err) }));

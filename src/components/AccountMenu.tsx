@@ -122,19 +122,19 @@ export function AccountMenu() {
             <Avatar url={user.avatarUrl} username={user.username} size={44} />
             <span className="am-head-text">
               <strong>{user.username}</strong>
-              <small>Show my profile</small>
+              <small>Il mio profilo</small>
             </span>
             <ChevronRightIcon size={16} />
           </a>
           <div className="am-group">
             <a className="am-item" role="menuitem" tabIndex={-1} href={accountHref.routes} onClick={() => close(false)}>
               <RouteLineIcon />
-              <span>Your routes</span>
+              <span>Profilo</span>
               {routes && <em>{routes.length}</em>}
             </a>
             <a className="am-item" role="menuitem" tabIndex={-1} href={accountHref.saved()} onClick={() => close(false)}>
               <HeartIcon size={20} />
-              <span>Saved</span>
+              <span>Salvati</span>
               <em>{savedCount}</em>
             </a>
             <a className="am-item" role="menuitem" tabIndex={-1} href={accountHref.settings()} onClick={() => close(false)}>

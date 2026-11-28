@@ -6,7 +6,7 @@ import { assessLoaded } from '../lib/loadRoute';
 import { keyFlags } from '../lib/routeQuality';
 import { HEIGHT_LABEL, venueHeight } from '../lib/venues';
 import { ACTIVITY_LABEL, findOverlaps, routeFingerprint } from '../lib/routeAnalysis';
-import { ApiError, DuplicateRouteError, publishRoute, uploadRouteThumb } from '../lib/api';
+import { ApiError, COMMUNITY_ARCHIVE_ENABLED, DuplicateRouteError, publishRoute, uploadRouteThumb } from '../lib/api';
 import { useAuthUser } from '../lib/auth';
 import { addMyRoute } from '../lib/myRoutes';
 import { CreditChips } from './CreditChips';
@@ -94,7 +94,7 @@ export function GpxPanel({
     .filter((venue): venue is Venue => Boolean(venue));
 
   const publish = async () => {
-    if (blocked) return;
+    if (!COMMUNITY_ARCHIVE_ENABLED || blocked) return;
     setBusy(true);
     setError(null);
     try {
@@ -218,7 +218,12 @@ export function GpxPanel({
       />
       {!published && <RouteTrim points={loaded.points} trim={trim} onChange={onTrimChange} />}
 
-      {published ? (
+      {!COMMUNITY_ARCHIVE_ENABLED ? (
+        <div className="gpx-published" role="note">
+          <strong>Analisi GPX locale</strong>
+          <p>La traccia è visualizzata e analizzata nel browser. Non viene inviata a Cima Becco né pubblicata: puoi modificarla o scaricarla con il pulsante in alto. Il diario privato sarà disponibile in seguito.</p>
+        </div>
+      ) : published ? (
         published.held ? (
           <>
             <p className="gpx-published" role="status">

@@ -136,7 +136,7 @@ export function GpxDropzone({ elevationModel, venues, existingRoutes, onLoaded, 
 
       <ul className="gpx-import-notes">
         <li>Works with exports from Strava, Garmin, Coros, Suunto, Komoot and most watches.</li>
-        <li>You review the route on the map before anything is published.</li>
+        <li>Puoi analizzare e scaricare il GPX senza account: niente viene pubblicato automaticamente.</li>
         <li>Published routes are free for everyone under CC BY 4.0, credited to you.</li>
       </ul>
     </div>

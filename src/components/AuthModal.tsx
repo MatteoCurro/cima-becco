@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { GOOGLE_CLIENT_ID, finishPasswordReset, isGoogleMail, logIn, logInWithGoogle, resendConfirmation, resetPasswordForEmail, signUp } from '../lib/auth';
+import { GOOGLE_CLIENT_ID, finishPasswordReset, logIn, logInWithGoogle, resendConfirmation, resetPasswordForEmail, signUp } from '../lib/auth';
 import { ApiError, errorText } from '../lib/api';
+import { COMMUNITY_ACCOUNTS_READY } from '../lib/communityAccess';
 import { loadGis } from '../lib/gis';
 import { Modal } from './Modal';
 
@@ -30,7 +31,7 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
   onCloseRef.current = onClose;
 
   useEffect(() => {
-    if (!GOOGLE_CLIENT_ID) return;
+    if (!GOOGLE_CLIENT_ID || !COMMUNITY_ACCOUNTS_READY) return;
     let cancelled = false;
     loadGis()
       .then((google) => {
@@ -111,17 +112,24 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
     }
   };
 
-  // Gmail addresses belong to the Google button, not the password form;
-  // requireGoogleSignIn in lib/auth says the same thing on submit.
-  const gmailTyped = Boolean(GOOGLE_CLIENT_ID) && isGoogleMail(mode === 'signup' ? email : identifier);
+  // Gmail e qualunque indirizzo valido possono usare email e password.
+  // Il provider Google, se abilitato in futuro, è sempre un'alternativa.
   const ready =
-    !gmailTyped &&
-    (mode === 'signup'
+    mode === 'signup'
       ? username.trim().length >= 3 &&
         /\S+@\S+\.\S+/.test(email.trim()) &&
         password.length >= 8 &&
         confirmPassword === password
-      : /\S+@\S+\.\S+/.test(identifier.trim()) && password.length > 0);
+      : /\S+@\S+\.\S+/.test(identifier.trim()) && password.length > 0;
+
+  if (!COMMUNITY_ACCOUNTS_READY) {
+    return (
+      <Modal title="Account in preparazione" onClose={onClose}>
+        <p className="profile-note">Le registrazioni di Cima Becco non sono ancora attive. L’Atlante è consultabile gratuitamente, senza account.</p>
+        <p className="profile-note">Attiveremo login e profili soltanto dopo aver verificato la sicurezza del database dedicato.</p>
+      </Modal>
+    );
+  }
 
   if (confirmEmail) {
     return (
@@ -183,7 +191,7 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
             <button
               type="button"
               className="btn btn-dark"
-              disabled={busy || !/\S+@\S+\.\S+/.test(forgotId.trim()) || (Boolean(GOOGLE_CLIENT_ID) && isGoogleMail(forgotId))}
+              disabled={busy || !/\S+@\S+\.\S+/.test(forgotId.trim())}
               onClick={() => void sendReset()}
             >
               {busy ? 'Sending…' : 'Email me a reset link'}
@@ -218,9 +226,6 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
               />
             </label>
             <p className="profile-note">The reset link goes to the email on the account.</p>
-            {Boolean(GOOGLE_CLIENT_ID) && isGoogleMail(forgotId) && (
-              <p className="profile-note">Gmail accounts sign in with Google — there is no password to reset.</p>
-            )}
             {error && <p className="review-error">{error}</p>}
           </form>
         )}
@@ -292,6 +297,7 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
                 onChange={(event) => setUsername(event.target.value)}
               />
             </label>
+            <p className="profile-note">Il nickname rimane privato finché non pubblichi il profilo. Se è già utilizzato, ne riceverai uno provvisorio modificabile dalle impostazioni. Leggi l’<a href="/#privacy">informativa privacy</a>.</p>
             <label className="field">
               Email
               <input
@@ -361,7 +367,6 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
             </button>
           </>
         )}
-        {gmailTyped && <p className="profile-note">Gmail addresses sign in with Google — use the button above.</p>}
         {error && <p className="review-error">{error}</p>}
         {unconfirmed && (
           <p className="profile-note">

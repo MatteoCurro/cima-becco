@@ -1,0 +1,4 @@
+[functions.delete-account]
+# La funzione effettua validazione JWT autonomamente tramite @supabase/server auth:'user'
+# Usare verify_jwt=false solo con il wrapper autenticante attivo.
+verify_jwt = false

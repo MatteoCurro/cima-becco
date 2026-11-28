@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { renderHook, waitFor } from '@testing-library/react';
-import { changeUsername, deleteMyRoute, editMyRoute, fetchMyRoutes, logIn, logOut, resendConfirmation, resetPasswordForEmail, signUp, useAuthUser } from './auth';
+import { changeUsername, deleteAccount, deleteMyRoute, editMyRoute, fetchMyRoutes, logIn, logOut, resendConfirmation, resetPasswordForEmail, signUp, useAuthUser } from './auth';
 
 const USER = {
   id: 'u1',
@@ -103,25 +103,55 @@ describe('auth', () => {
     expect(window.location.hash).toBe('');
   });
 
-  it('sends Gmail addresses to the Google button when it is configured', async () => {
-    vi.stubEnv('VITE_GOOGLE_CLIENT_ID', 'test-client-id');
-    vi.resetModules();
-    const googleAuth = await import('./auth');
-    const fetchMock = vi.fn(async () => json({}));
+  it('deletes only through the authenticated Edge Function, not an unchecked RPC', async () => {
+    const fetchMock = mockApi({
+      '/auth/v1/token': () => json(SESSION),
+      '/functions/v1/delete-account': (init) => {
+        expect(init?.method).toBe('POST');
+        expect(JSON.parse(String(init?.body))).toEqual({ confirmation: 'ELIMINA IL MIO ACCOUNT' });
+        return new Response(JSON.stringify({ ok: true }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      },
+    });
     vi.stubGlobal('fetch', fetchMock);
-    for (const email of ['r@gmail.com', 'r@googlemail.com']) {
-      await expect(googleAuth.signUp('RidgeRunner', email, 'password123')).rejects.toThrow('Google');
-      await expect(googleAuth.logIn(email, 'password123')).rejects.toThrow('Google');
-      await expect(googleAuth.resetPasswordForEmail(email)).rejects.toThrow('Google');
-      await expect(googleAuth.resendConfirmation(email)).rejects.toThrow('Google');
-    }
-    expect(fetchMock).not.toHaveBeenCalled();
+    await logIn('r@x.com', 'password123');
+    await deleteAccount('password123', { stay: true });
+    expect(fetchMock.mock.calls.some(([url]) => String(url).includes('/functions/v1/delete-account'))).toBe(true);
+    expect(fetchMock.mock.calls.some(([url]) => String(url).includes('/rest/v1/rpc/delete_user'))).toBe(false);
+    const { result } = renderHook(() => useAuthUser());
+    await waitFor(() => expect(result.current).toBeNull());
   });
 
-  it('still takes Gmail on email sign-up when Google sign-in is not configured', async () => {
-    vi.stubEnv('VITE_GOOGLE_CLIENT_ID', '');
+  it('allows Gmail email/password even if Google provider is configured', async () => {
+    vi.stubEnv('VITE_GOOGLE_CLIENT_ID', 'test-client-id');
+    vi.stubEnv('VITE_COMMUNITY_GOOGLE_ENABLED', 'true');
+    vi.resetModules();
+    const googleAuth = await import('./auth');
+    const fetchMock = mockApi({
+      '/auth/v1/signup': () => json(SESSION, 200),
+      '/auth/v1/token': () => json(SESSION, 200),
+      '/auth/v1/recover': () => json({}, 200),
+      '/auth/v1/resend': () => json({}, 200),
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    expect(googleAuth.GOOGLE_CLIENT_ID).toBe('test-client-id');
+    for (const email of ['r@gmail.com', 'r@googlemail.com']) {
+      await expect(googleAuth.signUp('RidgeRunner', email, 'password123')).resolves.toBe(false);
+      await expect(googleAuth.logIn(email, 'password123')).resolves.toBeUndefined();
+      await expect(googleAuth.resetPasswordForEmail(email)).resolves.toBeUndefined();
+      await expect(googleAuth.resendConfirmation(email)).resolves.toBeUndefined();
+    }
+    expect(fetchMock.mock.calls.some(([url]) => String(url).includes('/auth/v1/signup'))).toBe(true);
+  });
+
+  it('keeps Google OAuth off by default regardless of the shared Google client ID', async () => {
+    vi.stubEnv('VITE_GOOGLE_CLIENT_ID', 'used-by-other-features');
+    vi.stubEnv('VITE_COMMUNITY_GOOGLE_ENABLED', 'false');
     vi.resetModules();
     const emailOnlyAuth = await import('./auth');
+    expect(emailOnlyAuth.GOOGLE_CLIENT_ID).toBe('');
     const fetchMock = mockApi({ '/auth/v1/signup': () => json(SESSION, 200) });
     vi.stubGlobal('fetch', fetchMock);
     await expect(emailOnlyAuth.signUp('RidgeRunner', 'r@gmail.com', 'password123')).resolves.toBe(false);
@@ -149,16 +179,19 @@ describe('auth', () => {
     await waitFor(() => expect(result.current?.username).toBe('NewRidge'));
   });
 
-  it('refuses a rename to a handle someone else already has', async () => {
+  it('refuses duplicate renames through the DB unique index without enumerating users', async () => {
     const fetchMock = mockApi({
       '/auth/v1/token': () => json(SESSION),
       '/rest/v1/profiles': (init) =>
-        init?.method === 'PATCH' ? json(null) : json([{ id: 'u2', username: 'TakenName' }]),
+        init?.method === 'PATCH'
+          ? json({ code: '23505', message: 'duplicate key value violates unique constraint' }, 409)
+          : json([{ username: 'RidgeRunner', avatar_path: null }]),
     });
     vi.stubGlobal('fetch', fetchMock);
     await logIn('r@x.com', 'password123');
     await expect(changeUsername('takenname')).rejects.toThrow('That username is taken.');
-    expect(fetchMock.mock.calls.some(([, init]) => init?.method === 'PATCH')).toBe(false);
+    expect(fetchMock.mock.calls.some(([url]) => String(url).includes('username=ilike.'))).toBe(false);
+    expect(fetchMock.mock.calls.some(([, init]) => init?.method === 'PATCH')).toBe(true);
   });
 
   it('explains missing account schema instead of returning a generic HTTP 400', async () => {

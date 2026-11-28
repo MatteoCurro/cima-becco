@@ -4,9 +4,9 @@
  * refreshed automatically); this module mirrors the signed-in user — plus
  * their public profile row — into a store components can read.
  *
- * Signing in is optional: contributions still work, credited anonymously.
- * A signed-in contributor's only credit choices are their username or
- * anonymous — the profile handle is the name every form offers.
+ * L'accesso resta opzionale per consultare l'Atlante. Il database Cima Becco
+ * abilita solo account, profilo e preferiti privati: pubblicazioni community
+ * legacy restano spente finché non esistono schema, consenso e moderazione.
  */
 import { useSyncExternalStore } from 'react';
 import type { AuthError, User } from '@supabase/supabase-js';
@@ -26,25 +26,17 @@ export interface AuthUser {
   createdAt: string;
 }
 
-/** Google OAuth client ID for the rendered button; empty = Google sign-in off. */
-export const GOOGLE_CLIENT_ID = (import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined) || '';
+/** Google OAuth resta disabilitato fino a provider Supabase configurato e testato.
+ * VITE_GOOGLE_CLIENT_ID può già servire ad altre funzioni del portale: NON
+ * significa che Sign in with Google sia stato configurato sul nuovo Auth. */
+export const GOOGLE_CLIENT_ID =
+  import.meta.env.VITE_COMMUNITY_GOOGLE_ENABLED === 'true'
+    ? ((import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined) || '')
+    : '';
 
-/** Gmail addresses belong to Google sign-in. */
+/** Solo classificazione visuale dell'indirizzo, mai vincolo sull'accesso. */
 export function isGoogleMail(email: string): boolean {
   return /@(gmail\.com|googlemail\.com)$/i.test(email.trim());
-}
-
-/**
- * When the Google button is configured, Gmail addresses cannot use the
- * email/password paths at all — sign-up, log in, resend or reset. A reset
- * link would bolt a password onto a Google-only account, so it is refused
- * here too. Forks without VITE_GOOGLE_CLIENT_ID keep email-only sign-in for
- * every address.
- */
-function requireGoogleSignIn(email: string): void {
-  if (GOOGLE_CLIENT_ID && isGoogleMail(email)) {
-    throw new ApiError('Gmail addresses sign in with Google — use the Google button.', 400);
-  }
 }
 
 /** Signing out lands back on the home page — the wordmark's bare "#". */
@@ -55,7 +47,7 @@ function goHome(): void {
 
 /**
  * Where email links bring the visitor back: always the canonical site
- * (VITE_SITE_URL, set from public/CNAME at build — hillgpx.com), even when
+ * (VITE_SITE_URL, set from public/CNAME at build — cimabecco.it), even when
  * the sign-up happened on a preview or the dev server. Must be allow-listed
  * under Supabase → Authentication → URL Configuration → Redirect URLs.
  */
@@ -178,7 +170,7 @@ function authError(error: AuthError): ApiError {
     return new ApiError('Confirm your email address first, then sign in.', 403);
   }
   if (/database error saving new user/i.test(error.message)) {
-    return new ApiError('Could not create the account — that username may be taken. Try another.', 409);
+    return new ApiError('Account temporarily unavailable. Please try again later.', 503);
   }
   if (/password/i.test(error.message) && /(weak|short|least)/i.test(error.message)) {
     return new ApiError('Passwords need at least 8 characters.', 400);
@@ -207,19 +199,15 @@ function dbError(error: { message: string; code?: string }): ApiError {
  * in straight away.
  */
 export async function signUp(username: string, email: string, password: string): Promise<boolean> {
-  requireGoogleSignIn(email);
   username = username.trim();
   if (!/^[A-Za-z0-9_.-]{3,24}$/.test(username)) {
     throw new ApiError('Usernames are 3–24 letters, numbers, dots, dashes or underscores.', 400);
   }
   const refused = refusalMessage(await moderateText(username), [MODERATION_MESSAGES.username]);
   if (refused) throw new ApiError(refused, 400);
-  // A friendly check before the database's unique index says the same thing.
-  // (ilike wildcards make _ and % match anything — compare the hit properly.)
-  const { data: hits } = await supabase.from('profiles').select('username').ilike('username', username).limit(1);
-  if (hits?.some((hit) => hit.username.toLowerCase() === username.toLowerCase())) {
-    throw new ApiError('That username is taken.', 409);
-  }
+  // Non interrogare altri profili per verificare il nickname: profiles è
+  // deliberatamente owner-only. Il trigger Auth prenota il nome richiesto
+  // oppure ne assegna uno neutro se già utilizzato, senza fallire il signup.
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
@@ -244,7 +232,6 @@ function accountEmail(value: string): string {
 
 /** Resend confirmation to the supplied email through Supabase Auth. */
 export async function resendConfirmation(email: string): Promise<void> {
-  requireGoogleSignIn(email);
   const { error } = await supabase.auth.resend({
     type: 'signup',
     email: accountEmail(email),
@@ -255,7 +242,6 @@ export async function resendConfirmation(email: string): Promise<void> {
 
 /** Send a password-reset link without exposing whether the email exists. */
 export async function resetPasswordForEmail(email: string): Promise<void> {
-  requireGoogleSignIn(email);
   const { error } = await supabase.auth.resetPasswordForEmail(accountEmail(email), { redirectTo: siteUrl() });
   if (error) throw authError(error);
 }
@@ -270,7 +256,6 @@ export async function finishPasswordReset(newPassword: string): Promise<void> {
 }
 
 export async function logIn(email: string, password: string): Promise<void> {
-  requireGoogleSignIn(email);
   const { data, error } = await supabase.auth.signInWithPassword({ email: accountEmail(email), password });
   if (error) throw authError(error);
   await syncUser(data.session.user);
@@ -342,11 +327,9 @@ export async function removeAvatar(): Promise<void> {
 
 /**
  * Rename the public handle. The unique index on lower(username) and the
- * column's format check are the real guards — the lookup just says it
- * first. The sync_credit_name trigger rewrites the credit on every
- * contribution the owner published under the old name — routes, reviews,
- * photos, route photos and reports alike. Needs the editable-username
- * migration's column grant.
+ * column's format check sono i controlli reali. Il trigger del profilo
+ * pubblico sincronizza il nome pubblicato; non esiste ancora il catalogo
+ * delle contribuzioni né un aggiornamento dei credits legacy.
  */
 export async function changeUsername(next: string): Promise<void> {
   const current = requireUser();
@@ -357,12 +340,8 @@ export async function changeUsername(next: string): Promise<void> {
   if (username === current.username) return;
   const refused = refusalMessage(await moderateText(username), [MODERATION_MESSAGES.username]);
   if (refused) throw new ApiError(refused, 400);
-  // As at sign-up, ilike's wildcards only narrow the list; the lower() match
-  // below is the real comparison, and the owner's own row is not a clash.
-  const { data: hits } = await supabase.from('profiles').select('id,username').ilike('username', username).limit(10);
-  if (hits?.some((hit) => hit.id !== current.id && hit.username.toLowerCase() === username.toLowerCase())) {
-    throw new ApiError('That username is taken.', 409);
-  }
+  // Il proprietario non deve poter enumerare gli username privati.
+  // La verifica atomica è l'indice univoco su lower(username): 23505 -> 409.
   const { error } = await supabase.from('profiles').update({ username }).eq('id', current.id);
   if (error) throw dbError(error);
   // Keep the auth-metadata fallback (a missing profile row) in step.
@@ -384,11 +363,18 @@ export async function deleteAccount(password: string, options: { stay?: boolean 
     const { error } = await supabase.auth.signInWithPassword({ email: current.email, password });
     if (error) throw new ApiError('Enter your password to delete the account.', 401);
   }
-  const { error } = await supabase.rpc('delete_user');
-  if (error) throw dbError(error);
+  // An authenticated Edge Function verifies the session server-side and uses
+  // an admin client only for the verified account's own resources. Never call
+  // an arbitrary SECURITY DEFINER delete_user RPC from the browser.
+  const { data, error } = await supabase.functions.invoke<{ ok?: boolean }>('delete-account', {
+    body: { confirmation: 'ELIMINA IL MIO ACCOUNT' },
+  });
+  if (error || data?.ok !== true) {
+    throw new ApiError('Eliminazione non riuscita. Riprova o contatta l’assistenza.', 503);
+  }
   apply(null);
+  await supabase.auth.signOut({ scope: 'local' }).catch(() => {});
   if (!options.stay) goHome();
-  await supabase.auth.signOut().catch(() => {});
 }
 
 /* ─── My uploads ─────────────────────────────────────────────────────── */

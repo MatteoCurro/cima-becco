@@ -86,10 +86,10 @@ describe('avatar menu keyboard behaviour', () => {
     const trigger = screen.getByRole('button', { name: 'Account: ridge_runner' });
     fireEvent.keyDown(trigger, { key: ' ' });
     const names = screen.getAllByRole('menuitem').map((item) => item.textContent ?? '');
-    expect(names[0]).toContain('Show my profile');
+    expect(names[0]).toContain('Il mio profilo');
     expect(names.at(-1)).toContain('Log out');
     expect(screen.getByRole('menuitem', { name: /Settings/ }).getAttribute('href')).toBe('#settings/profile');
-    expect(screen.getByRole('menuitem', { name: /Saved/ }).getAttribute('href')).toBe('#account/saved');
+    expect(screen.getByRole('menuitem', { name: /Salvati/ }).getAttribute('href')).toBe('#account/saved');
   });
 });
 

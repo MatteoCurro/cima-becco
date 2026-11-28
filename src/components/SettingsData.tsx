@@ -16,7 +16,7 @@ export function SettingsData() {
       routes: [...routes].map((slug) => ({ slug, name: details.routes.get(slug)?.name ?? nameFromSlug(slug) })),
       places: [...places].map((slug) => ({ slug, name: details.places.get(slug)?.name ?? nameFromSlug(slug) })),
     };
-    saveFile(new Blob([JSON.stringify(list, null, 2)], { type: 'application/json' }), 'hillgpx-saved.json');
+    saveFile(new Blob([JSON.stringify(list, null, 2)], { type: 'application/json' }), 'cimabecco-salvati.json');
   };
 
   return (
@@ -32,7 +32,7 @@ export function SettingsData() {
       </section>
       <section className="ac-note-card">
         <ArchiveIcon />
-        <p>Published routes are public and stay available to everyone, even after you delete your account.</p>
+        <p>Le liste salvate restano private, salvo pubblicazione esplicita. Prima di chiudere l’account, esporta i dati che vuoi conservare.</p>
       </section>
     </>
   );

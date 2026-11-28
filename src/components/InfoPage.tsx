@@ -113,7 +113,11 @@ function Privacy() {
     <p className="info-lead">Il catalogo di Cima Becco è consultabile anche senza account.</p>
     <p>Il sito statico è distribuito attraverso GitHub Pages. Il browser contatta anche fornitori esterni per mappe, quote, immagini, previsioni Open-Meteo e caratteri, che ricevono i dati tecnici necessari alla connessione. I preferiti possono essere salvati nel browser.</p>
     <p>La pagina Statistiche del laboratorio mostra eventi di uso conservati soltanto nel browser tramite localStorage. Non è un conteggio dei visitatori complessivi e non comunica al sito uno storico dei tuoi spostamenti.</p>
-    <p>L'accesso tramite account e le funzioni collaborative sono in fase di configurazione. Non viene richiesto un account per consultare gli itinerari pubblici.</p>
+    <h2>Account Cima Becco</h2>
+    <p>Gli account facoltativi sono gestiti dal progetto Supabase dedicato a Cima Becco (infrastruttura in regione UE, Parigi). Quando abiliteremo le iscrizioni, Supabase tratterà l'indirizzo email e le credenziali di autenticazione; Cima Becco conserverà un identificativo tecnico, un nickname e le preferenze del profilo. Le password non vengono conservate in chiaro dal sito.</p>
+    <p>Il nickname, la biografia, l'immagine profilo e i preferiti non diventano pubblici automaticamente: il profilo e l'elenco dei percorsi condivisi richiedono scelte esplicite e indipendenti. Le preferenze personali e i percorsi salvati nell'account restano protetti da regole di accesso per proprietario. Il file GPX importato localmente non viene pubblicato dal semplice fatto di possedere un account.</p>
+    <p>L'accesso tramite account è ancora in preparazione; il sito resta consultabile senza iscrizione. Quando sarà attivo, sarà possibile disattivare la visibilità del profilo, esportare l'elenco dei salvati e richiedere la cancellazione tramite le impostazioni dell'account. Un'eventuale immagine avatar caricata sarà un file accessibile tramite URL pubblico: non inserire fotografie sensibili o con informazioni personali nell'immagine.</p>
+    <p>La sessione di accesso viene conservata dal browser per permettere di restare autenticati; dati privati degli account e prove di rivendicazione delle schede non sono distribuiti nel repository GitHub pubblico. Le foto e tracce esportate volontariamente verso piattaforme esterne restano soggette anche alle informative di quei servizi.</p>
     <p>Per dettagli o richieste puoi usare la pagina <a href="#contact">Contatti</a>.</p>
   </>;
 }
