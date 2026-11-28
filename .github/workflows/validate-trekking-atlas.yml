@@ -104,6 +104,13 @@ jobs:
           sys.path.insert(0,"scripts")
           from import_trekking_stage_gpx_v1 import fetch
           from import_tmb_regional_v1 import run
+          from import_trekking_stage_gpx_v1 import parse_html
+          url='https://www.lovevda.it/en/sport/trekking/international-tours/tour-du-mont-blanc'
+          raw=fetch(url,max_bytes=6_000_000)
+          tokens=parse_html(raw)
+          print("TMB INDEX RAW",len(raw),repr(raw[:450]))
+          print("TMB STAGE ANCHORS",repr([(label,href) for typ,label,href in tokens
+               if typ=="link" and (label.isdigit() or '/tour-du-mont-blanc/' in href)][:35]))
           projects,issues=run(fetch)
           rows=projects.get("tour-du-mont-blanc",[])
           print("TMB LIVE SOURCE",json.dumps({"indexed":len(rows),
