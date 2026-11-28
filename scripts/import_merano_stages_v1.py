@@ -84,10 +84,13 @@ def parse_detail(row,body,checked_on=None):
     # The page must identify both ends of the indexed editorial stage. An
     # alternative downhill transfer is not automatically part of the Alta Via.
     routeparts=[clean(x) for x in re.split(r"\s+[-–—]\s+",route)]
-    if len(routeparts)<2 or normalized(dest)!=normalized(row["to"]) or (
-            normalized(routeparts[-1])!=normalized(row["to"])) or (
-            normalized(routeparts[0])!=normalized(row["from"])):
-        raise ValueError("Merano source detail disagrees with indexed start/end")
+    if len(routeparts)<2 or normalized(dest)!=normalized(routeparts[-1]):
+        raise ValueError("Merano stage detail destination and its own itinerary disagree")
+    # The index headline and the individual page may abbreviate or refine
+    # locality/hamlet names. Use the DETAIL's explicitly labelled itinerary
+    # rather than silently copying an index shorthand; preserve alternatives.
+    source_index_differs=(normalized(routeparts[0])!=normalized(row["from"]) or
+                          normalized(routeparts[-1])!=normalized(row["to"]))
     mt=re.search(r"(\d{1,2})\s*:\s*(\d{2})\s*h\b",t,re.I)
     dist=re.search(r"(\d+(?:[.,]\d+)?)\s*km",km,re.I)
     dis=re.search(r"\+\s*(\d{1,4})\s*m\s*\|\s*-\s*(\d{1,4})\s*m",dl,re.I)
@@ -110,6 +113,10 @@ def parse_detail(row,body,checked_on=None):
                 p.path.lower().endswith(".gpx")):
             links.add(u)
     result={**row,
+            "from":routeparts[0],"to":routeparts[-1],
+            "sourceIndexEndpointDifference":source_index_differs,
+            "sourceIndexFrom":row["from"] if source_index_differs else None,
+            "sourceIndexTo":row["to"] if source_index_differs else None,
             "sourceStageDetailStartReported":start,
             "sourceStageDetailedPassages":routeparts[1:-1],
             "reportedDistanceKm":round(length,2),
