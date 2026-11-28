@@ -6,6 +6,8 @@ const auth = vi.hoisted(() => ({
   logIn: vi.fn(async () => undefined),
   resetPasswordForEmail: vi.fn(async () => undefined),
 }));
+vi.mock('../lib/communityAccess', () => ({ COMMUNITY_ACCOUNTS_READY: true }));
+
 vi.mock('../lib/auth', () => ({
   GOOGLE_CLIENT_ID: '',
   isGoogleMail: () => false,
