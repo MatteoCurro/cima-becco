@@ -1492,10 +1492,12 @@ for (const trek of trekProjects) {
     const kms=typeof stage.reportedDistanceKm==='number'
       ?'<div><dt>Distanza (fonte)</dt><dd>'+stage.reportedDistanceKm+' km</dd></div>':'';
     const metrics=
-      (trekStageMinutes(stage.reportedDurationMinutes)?'<div><dt>Tempo effettivo SAT</dt><dd>'+escape(trekStageMinutes(stage.reportedDurationMinutes))+'</dd></div>':'')+
-      (typeof stage.reportedGainM==='number'?'<div><dt>Dislivello positivo SAT</dt><dd>+'+stage.reportedGainM+' m</dd></div>':'')+
-      (typeof stage.reportedLossM==='number'?'<div><dt>Dislivello negativo SAT</dt><dd>−'+stage.reportedLossM+' m</dd></div>':'')+
-      (stage.reportedDifficulty?'<div><dt>Difficoltà originale SAT</dt><dd>'+escape(stage.reportedDifficulty)+'</dd></div>':'')+
+      (trekStageMinutes(stage.reportedDurationMinutes)?'<div><dt>Tempo della fonte</dt><dd>'+escape(trekStageMinutes(stage.reportedDurationMinutes))+'</dd></div>':'')+
+      (typeof stage.reportedGainM==='number'?'<div><dt>Dislivello positivo della fonte</dt><dd>+'+stage.reportedGainM+' m</dd></div>':'')+
+      (typeof stage.reportedLossM==='number'?'<div><dt>Dislivello negativo della fonte</dt><dd>−'+stage.reportedLossM+' m</dd></div>':'')+
+      (stage.reportedDifficulty?'<div><dt>Difficoltà della fonte</dt><dd>'+escape(stage.reportedDifficulty)+'</dd></div>':'')+
+      (typeof stage.distanceKmDerived==='number'?'<div><dt>Lunghezza da GPX</dt><dd>'+stage.distanceKmDerived+' km</dd></div>':'')+
+      (typeof stage.gainMDerived==='number'?'<div><dt>Salita da GPX</dt><dd>+'+stage.gainMDerived+' m</dd></div>':'')+
       kms;
     const sourceUrl=stage.sourceUrl||source.url||parentUrl;
     page({
@@ -1520,10 +1522,10 @@ for (const trek of trekProjects) {
         '<p class="cima-seo-lead">'+escape(editorial.description||'')+'</p>'+
         (metrics?'<dl class="cima-seo-details">'+metrics+'</dl>':'')+
         '<section class="cima-seo-body"><h2>Luoghi attraversati</h2>'+
-        '<p>Passaggi riportati dalla descrizione di fonte; non sono una traccia GPS validata da Cima Becco.</p>'+
+        '<p>Passaggi riportati dalla fonte. Una geometria disponibile proviene dal GPX specifico della tappa, senza attestare la percorribilità attuale.</p>'+
         '<ol class="list">'+(editorial.passages||[]).map(name=>'<li>'+escape(name)+'</li>').join('')+'</ol>'+
         '<h2>Come preparare questa tappa</h2><p>'+escape(editorial.planning||'')+'</p>'+
-        (editorial.sourceDiscrepancy?'<p class="cima-seo-warning">Dati SAT da riconciliare: '+
+        (editorial.sourceDiscrepancy?'<p class="cima-seo-warning">Nota della fonte: '+
           escape(editorial.sourceDiscrepancy)+'</p>':'')+
         '</section>'+
         '<section class="cima-seo-body"><h2>Dove dormire e punti di appoggio</h2>'+
@@ -1533,9 +1535,10 @@ for (const trek of trekProjects) {
         '<p><a href="'+escape(parentUrl)+'">Panoramica di '+escape(trek.title)+'</a></p>'+
         '<ul class="list">'+nav.map(([label,url])=>
           '<li><a href="'+escape(url)+'">'+escape(label)+'</a></li>').join('')+'</ul></section>'+
-        '<p><a href="'+escape(sourceUrl)+'">Fonte originale SAT: '+escape(stage.sourceStageId)+'</a>'+
-        (stage.gpxUrl?' · <a href="'+escape(stage.gpxUrl)+'">Traccia GPX della fonte</a>':'')+'</p>'+
-        '<p class="cima-seo-warning">La successione editoriale delle tappe non certifica una giunzione geometrica tra le tracce o condizioni attuali di percorribilità. Verificare il percorso presso la fonte prima di partire.</p>',
+        '<p><a href="'+escape(sourceUrl)+'">Fonte originale: '+escape(stage.sourceStageId)+'</a>'+
+        (stage.gpxUrl?' · <a href="'+escape(stage.gpxUrl)+'">GPX originale della fonte</a>':'')+
+        (stage.geometryPath?' · <a href="'+escape(SITE+stage.geometryPath)+'">Dati geometrici della tappa</a>':'')+'</p>'+
+        '<p class="cima-seo-warning">La sequenza editoriale non certifica la giunzione geometrica tra le tappe né lo stato di percorribilità attuale. Verificare presso la fonte prima di partire.</p>',
     });
   }
 }
