@@ -7,6 +7,9 @@ on:
       - scripts/import_trekking_stage_gpx_v1.py
       - scripts/import_vda_alte_vie_v1.py
       - scripts/import_sat_multi_treks_v1.py
+      - scripts/import_bellunesi_vigilius_frassati_v1.py
+      - scripts/trekking_bellunesi_vigilius_frassati_sources_v1.json
+      - tests/test_import_bellunesi_vigilius_frassati_v1.py
       - scripts/trekking_sat_official_stages_v1.json
       - tests/test_import_sat_multi_treks_v1.py
       - scripts/import_dbt_official_stages_v1.py
@@ -34,6 +37,9 @@ on:
       - scripts/import_trekking_stage_gpx_v1.py
       - scripts/import_vda_alte_vie_v1.py
       - scripts/import_sat_multi_treks_v1.py
+      - scripts/import_bellunesi_vigilius_frassati_v1.py
+      - scripts/trekking_bellunesi_vigilius_frassati_sources_v1.json
+      - tests/test_import_bellunesi_vigilius_frassati_v1.py
       - scripts/trekking_sat_official_stages_v1.json
       - tests/test_import_sat_multi_treks_v1.py
       - scripts/import_dbt_official_stages_v1.py
@@ -73,6 +79,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_import_trekking_stage_gpx_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_vda_alte_vie_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_sat_multi_treks_v1.py' -v
+          python -m unittest discover -s tests -p 'test_import_bellunesi_vigilius_frassati_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_dbt_official_stages_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_cai_stage_v1.py' -v
           python -m compileall -q scripts/assemble_treks.py
