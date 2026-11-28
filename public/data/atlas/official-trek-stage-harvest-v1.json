@@ -316,6 +316,7 @@
     ],
     "gta-grande-traversata-alpi": [
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Cannobio",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa1.gpx",
         "number": 1,
@@ -333,6 +334,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Falmenta",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa2.gpx",
         "number": 2,
@@ -350,6 +352,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Malesco",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa3.gpx",
         "number": 3,
@@ -367,6 +370,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Malesco",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_3A.gpx",
         "mainStageSlug": "tappa-gta-3",
@@ -386,6 +390,7 @@
         "variantLabel": "GTA 3A"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Alpe Cortevecchio",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_3B.gpx",
         "mainStageSlug": "tappa-gta-3",
@@ -405,6 +410,7 @@
         "variantLabel": "GTA 3B"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Alpe Lago",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_3C.gpx",
         "mainStageSlug": "tappa-gta-3",
@@ -423,6 +429,7 @@
         "variantLabel": "GTA 3C"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Fondomonfracchio",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa4.gpx",
         "number": 4,
@@ -440,6 +447,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Capanna Alpe Arena",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa5.gpx",
         "number": 5,
@@ -457,6 +465,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Campo Valle Maggia",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa6.gpx",
         "number": 6,
@@ -474,6 +483,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Bosco Gurin",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa7.gpx",
         "number": 7,
@@ -491,6 +501,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Ponte",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa8.gpx",
         "number": 8,
@@ -508,6 +519,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Canza",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa8A.gpx",
         "mainStageSlug": "tappa-gta-8",
@@ -527,6 +539,7 @@
         "variantLabel": "GTA 8A"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Riale",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa8B.gpx",
         "mainStageSlug": "tappa-gta-8",
@@ -546,6 +559,7 @@
         "variantLabel": "GTA 8B"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Riale",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa8C.gpx",
         "mainStageSlug": "tappa-gta-8",
@@ -565,6 +579,7 @@
         "variantLabel": "GTA 8C"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Riale",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa9.gpx",
         "number": 9,
@@ -582,6 +597,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Alpe Vannino",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa10.gpx",
         "number": 10,
@@ -599,6 +615,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Alpe Devero",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_11.gpx",
         "number": 11,
@@ -616,6 +633,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Alpe Veglia",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa12.gpx",
         "number": 12,
@@ -633,6 +651,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Alpe Veglia",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa12A.gpx",
         "mainStageSlug": "tappa-gta-12",
@@ -652,6 +671,7 @@
         "variantLabel": "GTA 12A"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Alpe Solcio",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa13.gpx",
         "number": 13,
@@ -669,6 +689,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Varzo",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa14.gpx",
         "number": 14,
@@ -686,6 +707,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Alpe Arza",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa15.gpx",
         "number": 15,
@@ -703,6 +725,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Rifugio Alpe Laghetto",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_15A.gpx",
         "mainStageSlug": "tappa-gta-15",
@@ -722,6 +745,7 @@
         "variantLabel": "GTA 15A"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Alpe Laghetto",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa16_0.gpx",
         "number": 16,
@@ -739,6 +763,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Rifugio Alpe Laghetto",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_16A.gpx",
         "mainStageSlug": "tappa-gta-16",
@@ -758,6 +783,7 @@
         "variantLabel": "GTA 16A"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Rifugio Andolla",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_16B.gpx",
         "mainStageSlug": "tappa-gta-16",
@@ -777,6 +803,7 @@
         "variantLabel": "GTA 16B"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Bivacco Cingino",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_16C.gpx",
         "mainStageSlug": "tappa-gta-16",
@@ -796,6 +823,7 @@
         "variantLabel": "GTA 16C"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Rifugio Oberto",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_16D_0.gpx",
         "mainStageSlug": "tappa-gta-16",
@@ -815,6 +843,7 @@
         "variantLabel": "GTA 16D"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Macugnaga",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_16E.gpx",
         "mainStageSlug": "tappa-gta-16",
@@ -834,6 +863,7 @@
         "variantLabel": "GTA 16E"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Rifugio Buon Pastore",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_16F.gpx",
         "mainStageSlug": "tappa-gta-16",
@@ -850,6 +880,7 @@
         "variantLabel": "GTA 16F"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Antrona Loc. Cheggio",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/Tappa_17.gpx",
         "number": 17,
@@ -867,6 +898,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Rifugio della Colma",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa18.gpx",
         "number": 18,
@@ -883,6 +915,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Molini di Calasca",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa19.gpx",
         "number": 19,
@@ -900,6 +933,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Alpe Pian Lago",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa20_0.gpx",
         "number": 20,
@@ -917,6 +951,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Campello Monti",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/Tappa_21.gpx",
         "number": 21,
@@ -934,6 +969,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Rimella",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/Tappa_22.gpx",
         "number": 22,
@@ -951,6 +987,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Alpe Baranca",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/Tappa_23.gpx",
         "number": 23,
@@ -968,6 +1005,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Carcoforo",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_24.gpx",
         "number": 24,
@@ -984,6 +1022,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Rima",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_25.gpx",
         "number": 25,
@@ -1001,6 +1040,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Sant'Antonio di Val Vogna",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_26.gpx",
         "number": 26,
@@ -1018,6 +1058,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Rifugio Rivetti",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_27_2.gpx",
         "number": 27,
@@ -1035,6 +1076,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Santuario di San Giovanni d'Andorno",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_28_0.gpx",
         "number": 28,
@@ -1052,6 +1094,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Santuario di Oropa",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa29_0.gpx",
         "number": 29,
@@ -1069,6 +1112,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Rifugio Coda",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_30.gpx",
         "number": 30,
@@ -1086,6 +1130,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Quincinetto centro",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_31.gpx",
         "number": 31,
@@ -1103,6 +1148,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Le Capanne di Quincinetto",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_32.gpx",
         "number": 32,
@@ -1120,6 +1166,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Frazione Fondo di Traversella",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_33_1.gpx",
         "number": 33,
@@ -1137,6 +1184,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Piamprato",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_34.gpx",
         "number": 34,
@@ -1154,6 +1202,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Ronco Canavese",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_35_0.gpx",
         "number": 35,
@@ -1171,6 +1220,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Frazione Talosio di Ribordone",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_36_0.gpx",
         "number": 36,
@@ -1188,6 +1238,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Frazione San Lorenzo di Locana",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_37_0.gpx",
         "number": 37,
@@ -1205,6 +1256,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Noasca",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_38_0.gpx",
         "number": 38,
@@ -1222,6 +1274,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Borgata Brengi di Ceresole Reale",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_39_0.gpx",
         "number": 39,
@@ -1239,6 +1292,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Frazione Pialpetta di Groscavallo",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_40_0.gpx",
         "number": 40,
@@ -1256,6 +1310,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Balme",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_41_0.gpx",
         "number": 41,
@@ -1273,6 +1328,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Frazione Villaretto di Usseglio",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_42_0.gpx",
         "number": 42,
@@ -1290,6 +1346,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Località Malciaussia di Usseglio",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_43_0.gpx",
         "number": 43,
@@ -1307,6 +1364,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Borgata Trucco di Mompantero",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_44_0.gpx",
         "number": 44,
@@ -1324,6 +1382,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Susa stazione",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_44A_0.gpx",
         "mainStageSlug": "tappa-gta-44",
@@ -1343,6 +1402,7 @@
         "variantLabel": "GTA 44A"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Alpe Toglie (Mattie)",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_44B_0.gpx",
         "mainStageSlug": "tappa-gta-44",
@@ -1362,6 +1422,7 @@
         "variantLabel": "GTA 44B"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Susa stazione",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_45_1.gpx",
         "number": 45,
@@ -1379,6 +1440,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Rifugio Arlaud",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_46.gpx",
         "number": 46,
@@ -1396,6 +1458,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Usseaux",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_47_0.gpx",
         "number": 47,
@@ -1413,6 +1476,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Massello",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_48_0.gpx",
         "number": 48,
@@ -1430,6 +1494,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Ghigo di Prali",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_49_0.gpx",
         "number": 49,
@@ -1447,6 +1512,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Villanova Pellice",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_50_0.gpx",
         "number": 50,
@@ -1464,6 +1530,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Villanova Pellice",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_50a_0.gpx",
         "mainStageSlug": "tappa-gta-50",
@@ -1483,6 +1550,7 @@
         "variantLabel": "GTA 50A"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Rifugio Granero",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_50b_0.gpx",
         "mainStageSlug": "tappa-gta-50",
@@ -1502,6 +1570,7 @@
         "variantLabel": "GTA 50B"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Rifugio Vallanta",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_50c_0.gpx",
         "mainStageSlug": "tappa-gta-50",
@@ -1521,6 +1590,7 @@
         "variantLabel": "GTA 50C"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Rifugio Barbara Lowrie",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_51_1.gpx",
         "number": 51,
@@ -1538,6 +1608,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Rif. Barbara Lowrie",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_51a_0.gpx",
         "mainStageSlug": "tappa-gta-51",
@@ -1557,6 +1628,7 @@
         "variantLabel": "GTA 51A"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Ostana, fraz. Villa",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_51c_0.gpx",
         "mainStageSlug": "tappa-gta-51",
@@ -1576,6 +1648,7 @@
         "variantLabel": "GTA 51C"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Rifugio Quintino Sella",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_52_1.gpx",
         "number": 52,
@@ -1593,6 +1666,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Borgata Maddalena di Pontechianale",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_53_2.gpx",
         "number": 53,
@@ -1610,6 +1684,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Pontechianale",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_53a_0.gpx",
         "mainStageSlug": "tappa-gta-53",
@@ -1629,6 +1704,7 @@
         "variantLabel": "GTA 53A"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "S. Anna di Bellino",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_53b_0.gpx",
         "mainStageSlug": "tappa-gta-53",
@@ -1648,6 +1724,7 @@
         "variantLabel": "GTA 53B"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Borgata Chiappera",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_53c_0.gpx",
         "mainStageSlug": "tappa-gta-53",
@@ -1667,6 +1744,7 @@
         "variantLabel": "GTA 53C"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Chialvetta",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_53d_0.gpx",
         "mainStageSlug": "tappa-gta-53",
@@ -1686,6 +1764,7 @@
         "variantLabel": "GTA 53D"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Pontebernardo",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_53e_0.gpx",
         "mainStageSlug": "tappa-gta-53",
@@ -1705,6 +1784,7 @@
         "variantLabel": "GTA 53E"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Rifugio Zanotti",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_53f_0.gpx",
         "mainStageSlug": "tappa-gta-53",
@@ -1724,6 +1804,7 @@
         "variantLabel": "GTA 53F"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Borgata Chiesa di Bellino",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_54_1.gpx",
         "number": 54,
@@ -1741,6 +1822,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Chiesa di Bellino",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_54a.gpx",
         "mainStageSlug": "tappa-gta-54",
@@ -1759,6 +1841,7 @@
         "variantLabel": "GTA 54A"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Borgata Serre di Elva",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_55_1.gpx",
         "number": 55,
@@ -1776,6 +1859,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Bassura di Stroppo",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_56_1.gpx",
         "number": 56,
@@ -1793,6 +1877,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Borgata Chiesa di Celle di Macra",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_57_1.gpx",
         "number": 57,
@@ -1810,6 +1895,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Santuario di San Magno",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_58_1.gpx",
         "number": 58,
@@ -1827,6 +1913,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Colle di Roburent",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_58a_0.gpx",
         "mainStageSlug": "tappa-gta-58",
@@ -1846,6 +1933,7 @@
         "variantLabel": "GTA 58A"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Rifugio Gardetta",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_58b_0.gpx",
         "mainStageSlug": "tappa-gta-58",
@@ -1865,6 +1953,7 @@
         "variantLabel": "GTA 58B"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Sambuco",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_59_1.gpx",
         "number": 59,
@@ -1882,6 +1971,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Frazione Strepeis di Vinadio",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_60_1.gpx",
         "number": 60,
@@ -1899,6 +1989,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "S. Anna di Vinadio",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_61_1.gpx",
         "number": 61,
@@ -1916,6 +2007,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Rifugio Citta' di Ceva al Malinvern",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_62_1.gpx",
         "number": 62,
@@ -1933,6 +2025,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Lago Inferiore di Valscura",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_62a_0.gpx",
         "mainStageSlug": "tappa-gta-62",
@@ -1952,6 +2045,7 @@
         "variantLabel": "GTA 62A"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Terme di Valdieri",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_63_1.gpx",
         "number": 63,
@@ -1969,6 +2063,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Rifugio Rifugio Genova-Figari",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_64_2.gpx",
         "number": 64,
@@ -1986,6 +2081,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Rifugio Ellena-Soria",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_65_1.gpx",
         "number": 65,
@@ -2003,6 +2099,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Trinità di Entracque",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_66_0.gpx",
         "number": 66,
@@ -2020,6 +2117,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Trinità di Entracque",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_66a_0.gpx",
         "mainStageSlug": "tappa-gta-66",
@@ -2039,6 +2137,7 @@
         "variantLabel": "GTA 66A"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Palanfrè",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_67_1.gpx",
         "number": 67,
@@ -2056,6 +2155,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Palanfre'",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_67a_1.gpx",
         "mainStageSlug": "tappa-gta-67",
@@ -2075,6 +2175,7 @@
         "variantLabel": "GTA 67A"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Vernante",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_67b_0.gpx",
         "mainStageSlug": "tappa-gta-67",
@@ -2094,6 +2195,7 @@
         "variantLabel": "GTA 67B"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Limonetto",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_68_2.gpx",
         "number": 68,
@@ -2111,6 +2213,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Limonetto",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_68a_0.gpx",
         "mainStageSlug": "tappa-gta-68",
@@ -2130,6 +2233,7 @@
         "variantLabel": "GTA 68A"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Rifugio Don Barbera",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_68b_0.gpx",
         "mainStageSlug": "tappa-gta-68",
@@ -2149,6 +2253,7 @@
         "variantLabel": "GTA 68B"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Gias dell'Ortica",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_68c_0.gpx",
         "mainStageSlug": "tappa-gta-68",
@@ -2168,6 +2273,7 @@
         "variantLabel": "GTA 68C"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Rifugio Garelli",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_69_1.gpx",
         "number": 69,
@@ -2185,6 +2291,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Rifugio Havis De Giorgio",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_70_1.gpx",
         "number": 70,
@@ -2202,6 +2309,7 @@
         "type": "source_published_stage"
       },
       {
+        "detailCheckedOn": "2026-11-28",
         "from": "Rifugio Mongioie",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_71_0.gpx",
         "number": 71,
