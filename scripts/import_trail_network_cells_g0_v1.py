@@ -175,8 +175,10 @@ def collect_sources(cells, snapshot_dir, *, fetch_missing=False, refresh=False,
 
 
 def _union_originals(cells, originals):
-    objs = {}
-    membership = defaultdict(set)
+    # Original OSM objects may be captured at different OSM revisions in
+    # neighboring cells. Keep ALL raw occurrences; never choose arbitrarily
+    # which version of a shared way should form a physical graph edge.
+    occurrences = defaultdict(list)
     per_cell = {}
     for cell in cells:
         ident = cell["id"]
@@ -185,10 +187,7 @@ def _union_originals(cells, originals):
         locally_seen = set()
         for row in original["elements"]:
             key = (row["type"], row["id"])
-            canonical = canonical_source_json(row)
             if key in locally_seen:
-                # Duplicate original Overpass items, even identical, violate
-                # cardinality and must not become two graph members.
                 raise ValueError("Duplicate original source object in one cell")
             locally_seen.add(key)
             counts[row["type"] + "Elements"] += 1
@@ -202,18 +201,55 @@ def _union_originals(cells, originals):
                     counts["acceptedRouteRelationMetadata"] += 1
                 else:
                     counts["heldOtherRelationMetadata"] += 1
-            if key in objs and canonical_source_json(objs[key]) != canonical:
-                # Different versions, tags or geometry in adjacent captures.
-                # Never choose an arbitrary 'newer' version without re-sampling.
-                raise ValueError("Conflicting original OSM object across cells: " +
-                                 str(key))
-            objs[key] = row
-            if row["type"] == "way" and parse_way(row):
-                membership[row["id"]].add(ident)
+            occurrences[key].append((ident, row))
         per_cell[ident] = dict(sorted(counts.items()))
-    union = {"elements": [objs[key] for key in sorted(objs)]}
-    return union, membership, per_cell
-
+    held = []
+    safe = {}
+    membership = defaultdict(set)
+    for key, items in sorted(occurrences.items()):
+        variants = defaultdict(list)
+        for cell_id, row in items:
+            variants[digest(canonical_source_json(row).encode("utf-8"))].append(
+                (cell_id, row))
+        if len(variants) > 1:
+            # Quarantine the entire conflicting way or relation: other ways
+            # can still be audited in G0, but none of this ID's geometries or
+            # members may enter the combined graph.
+            all_rows = [row for items_ in variants.values() for _, row in items_]
+            versions = {str(r.get("version")) for r in all_rows}
+            node_geom = {
+                digest(canonical_source_json({
+                    "nodes": r.get("nodes"), "geometry": r.get("geometry"),
+                }).encode("utf-8")) for r in all_rows
+            }
+            tag_values = {canonical_source_json(r.get("tags"))
+                          for r in all_rows}
+            reason = ("source_version_drift" if len(versions) > 1 else
+                      "source_geometry_drift" if len(node_geom) > 1 else
+                      "source_tag_drift" if len(tag_values) > 1 else
+                      "source_metadata_drift")
+            variants_report = [{
+                "fingerprintSha256": fingerprint,
+                "cellIds": sorted(cid for cid, _ in variants[fingerprint]),
+                "osmVersionOriginal": variants[fingerprint][0][1].get("version"),
+                "sourceUpdatedAt": variants[fingerprint][0][1].get("timestamp"),
+                "sourceNodeCount": len(variants[fingerprint][0][1].get("nodes") or []),
+                "sourceGeometryPointCount": len(
+                    variants[fingerprint][0][1].get("geometry") or []),
+            } for fingerprint in sorted(variants)]
+            held.append({
+                "osmType": key[0], "osmId": key[1],
+                "reason": reason, "variants": variants_report,
+                "sourceConflictHeldNotReconciled": True,
+                "routingAllowed": False,
+            })
+            continue
+        row = items[0][1]
+        safe[key] = row
+        if key[0] == "way" and parse_way(row):
+            membership[key[1]].update(cid for cid, _ in items)
+    union = {"elements": [safe[key] for key in sorted(safe)]}
+    return union, membership, per_cell, held
 
 def _components_and_endpoints(segments):
     parent = {}
@@ -261,7 +297,7 @@ def construct(cells, originals, info, *, previous=None):
     """Source-only aggregate graph and delta; deterministic for same sources."""
     if set(originals) != {c["id"] for c in cells} or set(info) != set(originals):
         raise ValueError("Incomplete per-cell data")
-    combined, membership, per_cell = _union_originals(cells, originals)
+    combined, membership, per_cell, conflicts = _union_originals(cells, originals)
     if len(combined["elements"]) > MAX_SOURCE_ELEMENTS:
         raise ValueError("Combined Overpass bounded pilot exceeded element limit")
     # Never substitute cell-border coordinate interpolation for source node IDs.
@@ -297,6 +333,8 @@ def construct(cells, originals, info, *, previous=None):
             continue
         ident = str(row["id"])
         way_by_id[ident] = digest(canonical_source_json(row).encode("utf-8"))
+    held_way_ids = {str(c["osmId"]) for c in conflicts
+                    if c["osmType"] == "way"}
     old_ways = ((previous or {}).get("sourceWayFingerprintSha256") or {})
     if not isinstance(old_ways, dict):
         raise ValueError("Previous manifest way fingerprints invalid")
@@ -304,7 +342,9 @@ def construct(cells, originals, info, *, previous=None):
     delta = {
         "firstRun": previous is None,
         "newlyObservedWays": len(new_keys-old_keys),
-        "noLongerObservedWays": len(old_keys-new_keys),
+        "noLongerObservedWays": len(old_keys-(new_keys | held_way_ids)),
+        "previousWaysNowQuarantined": len(old_keys & held_way_ids),
+        "quarantinedSourceWays": len(held_way_ids),
         "changedSourceWays": sum(way_by_id[k] != old_ways[k]
                                  for k in (new_keys & old_keys)),
         "unchangedSourceWays": sum(way_by_id[k] == old_ways[k]
@@ -326,6 +366,8 @@ def construct(cells, originals, info, *, previous=None):
         "relationsWithDisconnectedObservedWays": sum(
             r["topologyComponentCount"] > 1 for r in graph["routeRelations"]),
         "explicitFerrataWaySegments": graph["counts"]["ferrataSegmentsExplicit"],
+        "quarantinedConflictingWays": sum(c["osmType"] == "way" for c in conflicts),
+        "quarantinedConflictingRelations": sum(c["osmType"] == "relation" for c in conflicts),
     }
     if counts["rawWayAppearancesAcrossCells"] != (
         counts["sourceWayIdsDeduplicated"] + counts["overlapRepeatedWayAppearances"]):
@@ -348,6 +390,8 @@ def construct(cells, originals, info, *, previous=None):
         "deltaSincePriorDistinctSourceSet": delta,
         "counts": dict(sorted(counts.items())),
         "crossCellNodeEvidenceExamples": cross_cell_nodes[:40],
+        "quarantinedSourceObjectEvidence": conflicts[:100],
+        "quarantinedSourceObjectCount": len(conflicts),
         "quality": {
             "gate": "G0", "routingAllowed": False,
             "safetyVerified": False, "traversabilityVerified": False,
@@ -357,6 +401,8 @@ def construct(cells, originals, info, *, previous=None):
             "sourceWayDisappearanceProvesDeletion": False,
             "ferrataRouteSubtype2026Verified": False,
             "allCellsSameOSMRevisionVerified": False,
+            "originalObjectsInConflictHeld": bool(conflicts),
+            "conflictingObjectsNotUsedForTopology": True,
             "publicationAllowed": False,
         },
     }
