@@ -4,9 +4,9 @@
  * refreshed automatically); this module mirrors the signed-in user — plus
  * their public profile row — into a store components can read.
  *
- * Signing in is optional: contributions still work, credited anonymously.
- * A signed-in contributor's only credit choices are their username or
- * anonymous — the profile handle is the name every form offers.
+ * L'accesso resta opzionale per consultare l'Atlante. Il database Cima Becco
+ * abilita solo account, profilo e preferiti privati: pubblicazioni community
+ * legacy restano spente finché non esistono schema, consenso e moderazione.
  */
 import { useSyncExternalStore } from 'react';
 import type { AuthError, User } from '@supabase/supabase-js';
