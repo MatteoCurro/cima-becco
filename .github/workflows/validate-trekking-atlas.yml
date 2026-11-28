@@ -90,6 +90,24 @@ jobs:
           python -m unittest discover -s tests -p 'test_import_dbt_official_stages_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_cai_stage_v1.py' -v
           python -m compileall -q scripts/assemble_treks.py
+      - name: Temporary live pilot on all eight Dolomiti source editions
+        run: |
+          python - <<'PY'
+          import json,sys
+          sys.path.insert(0,"scripts")
+          from import_trekking_stage_gpx_v1 import fetch
+          from import_dolomiti_edition_stages_v1 import run
+          rows,errors=run(fetch)
+          summary={k:{"indexed":len(v),
+                      "detailed":sum(bool(s.get("detailVerified")) for s in v),
+                      "ambiguous":sum(bool(s.get("reviewRequired")) for s in v)}
+                   for k,v in rows.items()}
+          print("DOLOMITI EDITIONS REAL PILOT",json.dumps({
+              "byProject":summary,"issues":errors},ensure_ascii=False))
+          assert len(summary)==8,errors
+          assert sum(s["indexed"] for s in summary.values())==66
+          assert sum(s["detailed"] for s in summary.values())>=35
+          PY
       - name: Real pilot against every existing route shard (no Overpass)
         run: |
           mkdir -p build/trekking
