@@ -13,7 +13,7 @@
       "status": "pilot_and_existing_incremental",
       "licenseGate": "known_with_obligations",
       "refresh": "celle a rotazione; PBF regionali per bulk",
-      "operations": "reuse_existing_pipeline; do not run competing OSM writers; scripts/import_trail_network_cells_g0_v1.py audits 2 fixed OSM cells with immutable source snapshots, exact node-ID source topology and conflict quarantine in build/ only; manual --refresh, no new cron, no publication"
+      "operations": "reuse_existing_pipeline; do not run competing OSM writers; scripts/import_trail_network_cells_g0_v1.py audits 4 fixed OSM cells with immutable source snapshots, exact node-ID source topology and conflict quarantine in build/ only; manual --refresh, no new cron, no publication"
     },
     {
       "id": "cai_refuges",
