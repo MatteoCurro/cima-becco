@@ -1380,30 +1380,164 @@ if(municipalities.length){
       escape(e.administrativeHierarchy?.province||'')+'</li>').join('')+'</ul>'});
 }
 
-// Le Alte Vie sono progetti contenitore; la lista delle tappe deriva soltanto
-// da riferimenti espliciti OSM, non da distanze arbitrarie.
+// Itinerari documentati: pagine madri e tappe SAT autonome. Le sole
+// corrispondenze di nome delle relation OSM non costituiscono tappe certificate.
+function trekStageMinutes(minutes) {
+  return typeof minutes==='number'
+    ? Math.floor(minutes/60)+' h '+String(minutes%60).padStart(2,'0')+' min' : null;
+}
+const trekStagePath=(trek,stage)=>
+  'trekking/'+trek.slug+'/'+stage.slug+'/';
+const trekStageUrl=(trek,stage)=>
+  SITE+'/'+trekStagePath(trek,stage);
+const trekStageList=(trek,rows,title)=>
+  !rows.length?'':'<h2>'+escape(title)+'</h2><ol class="list">'+
+  rows.map(stage=>'<li><a href="'+escape(trekStageUrl(trek,stage))+'">'+
+    escape(stage.title)+'</a> · '+escape(stage.sourceStageId)+
+    (stage.from&&stage.to?' · '+escape(stage.from)+' → '+escape(stage.to):'')+
+    (typeof stage.reportedDurationMinutes==='number'?' · '+escape(trekStageMinutes(stage.reportedDurationMinutes)):'')+
+    '</li>').join('')+'</ol>';
+const trekLodgingHtml=(items, empty=false)=>{
+  const unique=[...new Map((items||[]).map(a=>[a.name+'|'+a.role,a])).values()];
+  if(!unique.length) return empty
+    ?'<p class="sub">Il piano ufficiale dei pernottamenti non è ancora strutturato per questo trekking. Non consigliamo strutture soltanto perché vicine ai sentieri.</p>':'';
+  return '<ul class="list">'+unique.map(a=>
+    '<li><strong>'+escape(a.name)+'</strong> · '+
+    escape(a.kind==='rifugio'?'Rifugio':
+      a.kind==='bivacco'?'Bivacco non gestito':
+      a.kind==='localita_ricettiva'?'Località in cui cercare un alloggio':
+      'Struttura citata dalla fonte')+
+    (a.role==='stage_end'?' · Fine tappa':a.role==='stage_start'?' · Partenza':
+     a.role==='route_side_alternative'?' · Deviazione dal percorso principale':
+     a.role==='emergency_shelter_only'?' · Solo emergenza':'')+
+    (a.sourceIndicatedClosed?' · Attenzione: fonte segnala la chiusura':'')+
+    (a.sourceIndicatedTemporaryClosureReview?' · Apertura da verificare':'')+
+    (a.notPlannedOvernight?' · Non programmare il pernottamento':'')+
+    ' · <a href="'+escape(a.verifiedAtlasPlaceLink?
+        SITE+a.verifiedAtlasPlaceLink:a.sourceUrl)+'">'+
+    (a.verifiedAtlasPlaceLink?'Apri la scheda del rifugio':'Consulta la fonte')+'</a></li>'
+  ).join('')+'</ul>';
+};
+
 for (const trek of trekProjects) {
-  const members=trek.routeSlugs.map(slug=>routeIndex.get(slug)).filter(Boolean);
+  // JSON static and source-code deploys can race. Never create /undefined/
+  // SEO pages until the versioned trekking dataset has stage prose and IDs.
+  const validStage=stage=>/^(?:tappa|variante)-[a-z0-9-]+$/.test(stage?.slug||'')
+    && typeof stage?.editorial?.description==='string'
+    && stage.editorial.description.length>=280;
+  const main=(trek.documentedStages||[]).filter(validStage);
+  const variants=(trek.documentedVariants||[]).filter(validStage);
+  const matched=(trek.routeSlugs||[]).map(slug=>routeIndex.get(slug)).filter(Boolean);
+  const parentUrl=SITE+'/trekking/'+trek.slug+'/';
+  const parentEditor=trek.editorial||{};
+  const source=trek.source||{};
+  const list=main.length?main.map((stage,i)=>({
+    '@type':'ListItem',position:i+1,url:trekStageUrl(trek,stage),name:stage.title
+  })):matched.map((r,i)=>({
+    '@type':'ListItem',position:i+1,url:SITE+'/route/'+r.slug+'/',name:trailName(r)
+  }));
+  const uniqueStays=[
+    ...(trek.accommodations||[]),
+    ...main.flatMap(stage=>stage.accommodations||[])
+  ];
+  const officialStageHtml=trekStageList(trek,main,'Le tappe del trekking');
+  const officialVariantsHtml=trekStageList(trek,variants,'Varianti documentate');
   page({
-    path:`trekking/${trek.slug}/`,
-    title:`${trek.title} · Tappe e percorsi GPX | Cima Becco`,
-    description:`${trek.description} Esplora segmenti, tappe confermate e collegamenti alle tracce cartografiche.`,
+    path:'trekking/'+trek.slug+'/',
+    title:trek.title+' · Tappe, rifugi e guida al trekking | Cima Becco',
+    description:(trek.description+' '+(parentEditor.planning||'')).slice(0,275),
     jsonLd:{'@context':'https://schema.org','@graph':[
-      {'@type':'CollectionPage',name:trek.title,description:trek.description,
-       url:`${SITE}/trekking/${trek.slug}/`,
-       mainEntity:{'@type':'ItemList',itemListElement:members.map((r,i)=>({
-         '@type':'ListItem',position:i+1,url:`${SITE}/route/${r.slug}/`,name:trailName(r)}))}},
+      {'@type':'CollectionPage',name:trek.title,url:parentUrl,
+       description:trek.description,inLanguage:'it',
+       mainEntity:{'@type':'ItemList',name:'Tappe documentate',
+         numberOfItems:list.length,itemListElement:list}},
       breadcrumbLd([['Trekking',appLink('#atlante/trekking')],[trek.title,null]])]},
-    body:`${crumbs([['Trekking',appLink('#atlante/trekking')],[trek.title]])}
-      <div class="cima-seo-eyebrow">CAMMINI XXL · PROGETTO A TAPPE</div>
-      <h1>${escape(trek.title)}</h1>
-      <p class="cima-seo-lead">${escape(trek.description)}</p>
-      <div class="cima-seo-tags"><span class="fun">${escape(trek.slogan)}</span><span>${members.length} segmenti mappati · ${trek.stages.length} tappe esplicite</span></div>
-      <p><a class="cta" href="${appLink(`#atlante/trekking/${trek.slug}`)}">ESPLORA IL PROGETTO ↗</a></p>
-      ${trek.stages.length?`<h2>TAPPE CON NUMERO ESPLICITO</h2><ul class="list">${trek.stages.map(stage=>`<li>Tappa ${stage.number}: ${stage.routeSlugs.map(slug=>`<a href="${SITE}/route/${slug}/">${escape(routeIndex.get(slug)?.name||slug)}</a>`).join(' · ')}</li>`).join('')}</ul>`:''}
-      ${members.length?`<h2>TRACCE IDENTIFICATE</h2><ul class="list">${members.slice(0,80).map(route=>`<li><a href="${SITE}/route/${route.slug}/">${escape(trailName(route))}</a> · ${km(route.distanceM)}</li>`).join('')}</ul>`:''}
-      <p class="cima-seo-warning">Il progetto non implica una traccia continua: le tappe devono essere connesse e verificate prima di pianificare un trekking end-to-end.</p>`,
+    body:crumbs([['Trekking',appLink('#atlante/trekking')],[trek.title]])+
+      '<div class="cima-seo-eyebrow">CIMA BECCO · ALTE VIE E TREKKING · '+escape(trek.region||'ALPI')+'</div>'+
+      '<h1>'+escape(trek.title)+'</h1>'+
+      '<p class="cima-seo-lead">'+escape(trek.description)+'</p>'+
+      '<section class="cima-seo-body"><h2>Come organizzare il trekking</h2>'+
+      '<p>'+escape(parentEditor.planning||'Consulta le fonti del trekking per il piano delle tappe.')+'</p></section>'+
+      (trek.metrics?.publishedStages?'<p><strong>Tappe nella fonte:</strong> '+trek.metrics.publishedStages+'</p>':'')+
+      (trek.metrics?.publishedDistanceKmApprox?'<p><strong>Distanza indicativa:</strong> circa '+trek.metrics.publishedDistanceKmApprox+' km, secondo la fonte.</p>':'')+
+      (trek.metrics?.publishedStart&&trek.metrics.publishedEnd?
+        '<p><strong>Da:</strong> '+escape(trek.metrics.publishedStart)+
+        ' · <strong>A:</strong> '+escape(trek.metrics.publishedEnd)+'</p>':'')+
+      (trek.stageScope?'<p class="sub">Ambito delle tappe censite: '+escape(trek.stageScope)+'</p>':'')+
+      '<p><a class="cta" href="'+escape(appLink('#atlante/trekking/'+trek.slug))+'">APRI L’ATLANTE INTERATTIVO ↗</a></p>'+
+      officialStageHtml+officialVariantsHtml+
+      '<section class="cima-seo-body"><h2>Dove dormire: rifugi, bivacchi e località</h2>'+
+      '<p>I punti elencati sono citati dalla fonte del trekking. La presenza in elenco non certifica apertura, disponibilità di posti letto o prenotazione: verifica sempre direttamente con il gestore.</p>'+
+      trekLodgingHtml(uniqueStays,true)+'</section>'+
+      (matched.length?'<h2>Tracce OpenStreetMap candidate</h2><p class="sub">Queste relazioni OSM coincidono per nome e area ma non sono attribuite automaticamente a una tappa ufficiale.</p>'+
+        '<ul class="list">'+matched.slice(0,50).map(r=>'<li><a href="'+SITE+'/route/'+escape(r.slug)+'/">'+
+        escape(trailName(r))+'</a></li>').join('')+'</ul>':'')+
+      (source.url?'<p>Fonte del progetto: <a href="'+escape(source.url)+'">'+escape(source.provider||'Sito ufficiale')+'</a></p>':'')+
+      '<p class="cima-seo-warning">Il trekking non implica una traccia continua verificata. Tempi, segnaletica, strutture e condizioni meteorologiche possono cambiare; consultare le fonti prima della partenza.</p>',
   });
+  for(const stage of [...main,...variants]){
+    const editorial=stage.editorial||{};
+    const currentPath=trekStagePath(trek,stage), stageUrl=SITE+'/'+currentPath;
+    const prev=main.find(v=>v.slug===stage.previousStageSlug);
+    const next=main.find(v=>v.slug===stage.nextStageSlug);
+    const parent=main.find(v=>v.slug===stage.mainStageSlug);
+    const relatedVariants=stage.type!=='documented_variant'
+      ?variants.filter(v=>v.number===stage.number):[];
+    const nav=[
+      ...(prev?[['← Tappa precedente: '+prev.title,trekStageUrl(trek,prev)]]:[]),
+      ...(parent?[['Tappa principale: '+parent.title,trekStageUrl(trek,parent)]]:[]),
+      ...relatedVariants.map(v=>['Variante: '+v.variantLabel,trekStageUrl(trek,v)]),
+      ...(next?[['Tappa successiva: '+next.title+' →',trekStageUrl(trek,next)]]:[]),
+    ];
+    const kms=typeof stage.reportedDistanceKm==='number'
+      ?'<div><dt>Distanza (fonte)</dt><dd>'+stage.reportedDistanceKm+' km</dd></div>':'';
+    const metrics=
+      (trekStageMinutes(stage.reportedDurationMinutes)?'<div><dt>Tempo effettivo SAT</dt><dd>'+escape(trekStageMinutes(stage.reportedDurationMinutes))+'</dd></div>':'')+
+      (typeof stage.reportedGainM==='number'?'<div><dt>Dislivello positivo SAT</dt><dd>+'+stage.reportedGainM+' m</dd></div>':'')+
+      (typeof stage.reportedLossM==='number'?'<div><dt>Dislivello negativo SAT</dt><dd>−'+stage.reportedLossM+' m</dd></div>':'')+
+      (stage.reportedDifficulty?'<div><dt>Difficoltà originale SAT</dt><dd>'+escape(stage.reportedDifficulty)+'</dd></div>':'')+
+      kms;
+    const sourceUrl=stage.sourceUrl||source.url||parentUrl;
+    page({
+      path:currentPath,
+      title:stage.title+' · '+trek.title+' | Cima Becco',
+      description:(editorial.description||'').slice(0,275),
+      jsonLd:{'@context':'https://schema.org','@graph':[
+        {'@type':'WebPage',url:stageUrl,name:stage.title,
+         inLanguage:'it',isPartOf:{'@type':'CollectionPage',url:parentUrl,name:trek.title},
+         mainEntity:{'@type':'Article',headline:stage.title,
+           description:editorial.description,
+           about:{'@type':'TouristTrip',name:trek.title},
+           inLanguage:'it',isBasedOn:sourceUrl,mainEntityOfPage:stageUrl}},
+        breadcrumbLd([['Trekking',appLink('#atlante/trekking')],
+          [trek.title,parentUrl],[stage.title,null]])]},
+      body:crumbs([['Trekking',appLink('#atlante/trekking')],
+        [trek.title,parentUrl],[stage.title]])+
+        '<div class="cima-seo-eyebrow">CIMA BECCO · '+(stage.type==='documented_variant'?'VARIANTE':'TAPPA')+
+        ' '+stage.number+' · '+escape(stage.sourceStageId)+'</div>'+
+        '<h1>'+escape(stage.title)+'</h1>'+
+        (stage.from&&stage.to?'<p class="cima-seo-lead">'+escape(stage.from)+' → '+escape(stage.to)+'</p>':'')+
+        '<p class="cima-seo-lead">'+escape(editorial.description||'')+'</p>'+
+        (metrics?'<dl class="cima-seo-details">'+metrics+'</dl>':'')+
+        '<section class="cima-seo-body"><h2>Luoghi attraversati</h2>'+
+        '<p>Passaggi riportati dalla descrizione di fonte; non sono una traccia GPS validata da Cima Becco.</p>'+
+        '<ol class="list">'+(editorial.passages||[]).map(name=>'<li>'+escape(name)+'</li>').join('')+'</ol>'+
+        '<h2>Come preparare questa tappa</h2><p>'+escape(editorial.planning||'')+'</p>'+
+        (editorial.sourceDiscrepancy?'<p class="cima-seo-warning">Dati SAT da riconciliare: '+
+          escape(editorial.sourceDiscrepancy)+'</p>':'')+
+        '</section>'+
+        '<section class="cima-seo-body"><h2>Dove dormire e punti di appoggio</h2>'+
+        '<p>Rifugi e bivacchi indicati dalla fonte non sono automaticamente aperti o prenotabili. I bivacchi sono ripari non gestiti e non equivalgono a posti letto garantiti.</p>'+
+        trekLodgingHtml(stage.accommodations||[],true)+'</section>'+
+        '<section class="cima-seo-body"><h2>Tappe precedente, successiva e varianti</h2>'+
+        '<p><a href="'+escape(parentUrl)+'">Panoramica di '+escape(trek.title)+'</a></p>'+
+        '<ul class="list">'+nav.map(([label,url])=>
+          '<li><a href="'+escape(url)+'">'+escape(label)+'</a></li>').join('')+'</ul></section>'+
+        '<p><a href="'+escape(sourceUrl)+'">Fonte originale SAT: '+escape(stage.sourceStageId)+'</a>'+
+        (stage.gpxUrl?' · <a href="'+escape(stage.gpxUrl)+'">Traccia GPX della fonte</a>':'')+'</p>'+
+        '<p class="cima-seo-warning">La successione editoriale delle tappe non certifica una giunzione geometrica tra le tracce o condizioni attuali di percorribilità. Verificare il percorso presso la fonte prima di partire.</p>',
+    });
+  }
 }
 
 // Dedicated, canonical credits page: reusable site shell + searchable

@@ -1,0 +1,315 @@
+{
+  "schemaVersion": "1.0",
+  "language": "it",
+  "authorship": "Cima Becco — original editorial synthesis of source-published route stage texts and point lists, not a reproduction of the official prose",
+  "checkedOn": "2026-11-28",
+  "sources": {
+    "sentiero-italia": "https://www.sat.tn.it/sentiero-italia/",
+    "translagorai": "https://www.sat.tn.it/sentieri/translagorai/"
+  },
+  "stageEditorialBySourceId": {
+    "SI C01": {
+      "passages": [
+        "Forcellina del Montozzo",
+        "Lago di Pian Palù",
+        "Malga Giumela",
+        "Val Taviela",
+        "Covel"
+      ],
+      "description": "Il Sentiero Italia comincia il suo attraversamento trentino fra le quote alte del Montozzo e il fondovalle di Pejo. Dal rifugio Bozzi si supera la Forcellina del Montozzo e si entra nel paesaggio di pascoli che scende al Lago di Pian Palù. Dopo il passaggio nella zona della malga e del torrente Noce, il tracciato risale verso Malga Giumela, quindi prosegue su percorsi di origine militare verso la Val Taviela e Covel. L'ultima parte perde quota fino al paese di Pejo: non è una passeggiata di fondovalle, ma una tappa con discesa nettamente prevalente.",
+      "planning": "La SAT indica 450 metri di salita e 1.350 di discesa, oltre cinque ore di cammino effettivo. Il punto di partenza è un rifugio in quota: chi non arriva dalla tappa precedente deve organizzare separatamente l'avvicinamento. Verificare la situazione della segnaletica e le condizioni sui passaggi alti."
+    },
+    "SI C02": {
+      "passages": [
+        "Malga Ponte Vecchio",
+        "Malga Verdignana",
+        "Passo Cercen",
+        "Malga Cercen Alta",
+        "Malga Cercen Bassa"
+      ],
+      "description": "Da Pejo paese si attraversa il versante della Val de la Mare prima di iniziare la salita decisiva verso il Passo Cercen. L'itinerario tocca Malga Ponte Vecchio, risale per la zona di Malga Verdignana e raggiunge il valico, spartiacque fra la Val di Pejo e quella di Rabbi. Il cambio di ambiente è netto: dai boschi e dalle malghe si passa all'alta montagna, poi a un lungo rientro nella valle di Cercen, passando dalle malghe alta e bassa, fino ai Bagni di Rabbi.",
+      "planning": "È una delle giornate più lunghe del tratto SAT, con forti dislivelli in entrambi i sensi. Il tempo di otto ore riportato dalla fonte è di cammino effettivo; pause e imprevisti richiedono margine ulteriore. La stessa SAT invita a partire presto."
+    },
+    "SI C03": {
+      "passages": [
+        "Piazzola",
+        "Malga Caldesa",
+        "Rifugio Stella Alpina al Lago Corvo",
+        "Passo Palù",
+        "Malga Bordolona di sopra"
+      ],
+      "description": "Lasciati i Bagni di Rabbi, la terza tappa risale il fianco della valle attraverso Piazzola e i pascoli delle malghe Caldesa. Il bosco cede progressivamente spazio a una dorsale prativa più aperta; il Rifugio Stella Alpina al Lago Corvo è un riferimento del settore, in prossimità del confine fra il gruppo del Cevedale e le Maddalene. La linea principale raggiunge il Passo Palù e scende quindi lungo il sentiero Bonacossa verso Malga Bordolona di sopra, nel versante della Val di Bresimo.",
+      "planning": "Il rifugio al Lago Corvo è descritto dalla SAT con un breve spostamento dal bivio: non è automaticamente un passaggio obbligato della traccia principale. Nella tabella di sintesi compare anche Malga Bordolona di sotto, mentre la descrizione tappa termina alla malga di sopra: Cima Becco conserva questa differenza invece di inventare un raccordo.",
+      "sourceDiscrepancy": "La tabella SAT di sintesi prosegue fino a Malga Bordolona di sotto; la scheda di dettaglio termina alla malga di sopra. La continuità locale non è dichiarata verificata."
+    },
+    "SI C04": {
+      "passages": [
+        "Malga Preghena",
+        "Val Malgazza",
+        "Bevia di Bresimo",
+        "Castello di Altaguarda",
+        "Malga Stablei"
+      ],
+      "description": "La tappa lascia i pascoli di Bordolona per seguire un itinerario articolato fra malghe, insediamenti della Val di Bresimo e sentieri delle Maddalene. Passando da Malga Preghena e dalle località del fondovalle, l'escursionista attraversa ambienti molto diversi rispetto al giorno precedente. La risalita verso i ruderi del Castello di Altaguarda e la Bassetta Giovel porta di nuovo in quota; dalla Malga Stablei segue una lunga discesa verso gli abitati del territorio di Rumo, fra cui Mocenigo.",
+      "planning": "Il dato più caratteristico è il dislivello negativo riportato: quasi duemila metri. Anche con difficoltà escursionistica E, la durata e la discesa rendono importante valutare affaticamento e orario. La sosta finale si organizza fra le strutture della zona, non presso un rifugio identificato automaticamente dalla traccia."
+    },
+    "SI C05": {
+      "passages": [
+        "Passo Fresna",
+        "Proves",
+        "Malga Lauregno",
+        "Prieda dal Ghial",
+        "Castelfondo",
+        "Ponte Alto"
+      ],
+      "description": "Da Mocenigo il percorso risale tra masi e boschi fino al Passo Fresna, oltre il quale si attraversa il territorio di Proves. La tappa prosegue verso Malga Lauregno e la dorsale del Monte Sous, poi scende attraverso Prieda dal Ghial e Prà della Regola. Una parte consistente della giornata si sviluppa su strade e collegamenti fra località prima di raggiungere Castelfondo e Ponte Alto e risalire a Fondo, in alta Val di Non.",
+      "planning": "L'itinerario alterna tratti turistici ed escursionistici, ma la SAT segnala che in alcuni punti al confine fra Trentino e Alto Adige la marcatura non è sempre evidente. La deviazione verso il sentiero attrezzato del Mondino è un'alternativa separata: non va confusa con il percorso base."
+    },
+    "SI C06": {
+      "passages": [
+        "Malosco",
+        "Regole di Malosco",
+        "Fornas",
+        "Passo della Mendola",
+        "Rifugio Mezzavia",
+        "Malga di Romeno"
+      ],
+      "description": "La sesta giornata parte da Fondo e si porta a Malosco, poi guadagna il piccolo altopiano delle Regole di Malosco. Su piste e sentieri che attraversano prati e boschi si raggiunge la zona della Mendola. La tappa continua verso i rifugi e le malghe sul versante del Monte Roen, passando per Negritella, Mezzavia e Malga di Romeno prima di arrivare al Rifugio Oltradige, il punto di appoggio che conclude la giornata.",
+      "planning": "Il dislivello positivo pubblicato è molto superiore a quello negativo: è quindi una tappa di progressiva salita. Gli appoggi citati sono luoghi lungo la descrizione di fonte, ma orari e servizi vanno verificati separatamente prima di considerarli disponibili."
+    },
+    "SI C07": {
+      "passages": [
+        "Monte Roèn",
+        "Bocca di Val Calana",
+        "Corno di Tres",
+        "Sella di Favogna",
+        "Favogna"
+      ],
+      "description": "Dal Rifugio Oltradige si attraversa il settore alto del Monte Roèn, in un ambiente di dorsali e belvedere. La descrizione SAT comprende il sentiero dei Camosci, indicato come attrezzato, e quindi la progressione verso Bocca di Val Calana e Corno di Tres. Dalla Sella di Favogna il percorso lascia progressivamente l'ambiente di cresta e scende ai piccoli abitati del pianoro di Favogna. È una tappa molto diversa dalle precedenti per carattere tecnico e per esposizione.",
+      "planning": "La difficoltà pubblicata è EE, quindi richiede esperienza escursionistica. La sintesi SAT indica 700 metri di salita mentre la scheda dettagliata ne riporta 550: non presentiamo uno dei due numeri come verità riconciliata. La presenza di un tratto attrezzato non autorizza a descrivere ogni metro come semplice sentiero.",
+      "sourceDiscrepancy": "La SAT indica salita +700 m nella tabella sintetica e +550 m nella scheda dettagliata. Il dato nel catalogo è il primo, non riconciliato."
+    },
+    "SI C08": {
+      "passages": [
+        "Tratt",
+        "Pianizzia",
+        "Val dei Molini",
+        "Roveré della Luna"
+      ],
+      "description": "L'ottava tappa unisce Favogna di sotto a Salorno con un itinerario di discesa attraverso piccoli insediamenti e il paesaggio del fondovalle atesino. Dall'altopiano di Favogna si segue il percorso che passa da Tratt e raggiunge Pianizzia; si continua in Val dei Molini, toccando Roveré della Luna prima dell'arrivo a Salorno. Il paesaggio cambia rispetto al tratto alto del Roèn, con sentieri storici e collegamenti fra paesi.",
+      "planning": "La SAT riporta tre ore di cammino effettivo e 800 metri di perdita di quota. Nella tabella ufficiale il dislivello positivo non è indicato: non significa necessariamente zero salita. La differenza fra il nome finale della settima tappa e l'avvio a Favogna di sotto va verificata sulla cartografia prima di considerare i due segmenti collegati.",
+      "sourceDiscrepancy": "La tappa precedente termina a Favogna (nome generico); questa comincia a Favogna di sotto. Nessun join geometrico viene dichiarato."
+    },
+    "SI C09": {
+      "passages": [
+        "Laghetti",
+        "Ponte Romano",
+        "Pochi",
+        "Rifugio Sauch",
+        "Lago Santo",
+        "Zise"
+      ],
+      "description": "Da Salorno il Sentiero Italia ricomincia a guadagnare quota attraverso il versante dei Monti di Cembra. Si passa per la zona di Laghetti, Ponte Romano e Pochi, quindi il percorso si sviluppa verso il Rifugio Sauch e il Lago Santo. L'ultima parte continua per Zise fino al Rifugio Potzmauer, che rappresenta il punto di arrivo indicato nella fonte SAT. La traversata introduce gradualmente un ambiente di boschi, malghe e alture che precede i lunghi percorsi del Lagorai.",
+      "planning": "La tappa richiede una giornata piena: la fonte parla di otto ore e 1.300 metri di salita. L'escursionista non dovrebbe sottovalutarla perché il territorio non presenta le stesse grandi pareti dei gruppi dolomitici più noti. La disponibilità del pernottamento è una verifica separata."
+    },
+    "SI C10S": {
+      "passages": [
+        "Masi alti di Grumes",
+        "Molino Cristofori",
+        "Grauno",
+        "Capriana",
+        "Carbonare",
+        "Maso Trento"
+      ],
+      "description": "La decima tappa attraversa il paesaggio abitato dell'alta Val di Cembra prima di entrare verso la Val di Fiemme. Dal Rifugio Potzmauer si scende verso i masi di Grumes e il Molino Cristofori, poi il percorso passa da Grauno, Fontana d'Ao e Capriana. Oltre Carbonare e Maso Trento, la traversata si chiude a Molina di Fiemme. Il valore della giornata non è soltanto altimetrico: collega una serie di piccole località, sentieri e testimonianze del territorio montano trentino.",
+      "planning": "La SAT riporta un dislivello negativo superiore a quello positivo e sette ore e mezza di cammino effettivo. È utile distinguere i collegamenti su sentiero dai tratti che attraversano centri abitati o strade; il loro ordine va confermato con la traccia originale quando si pianifica."
+    },
+    "SI C11S": {
+      "passages": [
+        "Ponte delle Stue",
+        "Malga Cazzorga",
+        "Forcella Valsorda",
+        "Buse Basse",
+        "Passo Val Cion",
+        "Val d'Ornelle"
+      ],
+      "description": "Da Molina di Fiemme si torna in un ambiente montano decisamente più appartato. Il percorso segue la direttrice di Ponte delle Stue, risale verso Malga Cazzorga e raggiunge Forcella Valsorda. La traversata continua attraverso le Buse Basse e il Passo Val Cion, poi scende nella Val d'Ornelle fino al Rifugio Malga Conseria. È l'ingresso in una parte del Trentino caratterizzata da lunghi spazi poco abitati e da valichi fra i settori del Lagorai.",
+      "planning": "La quota torna a essere un elemento centrale: la SAT indica 1.100 metri di salita e cinque ore e mezza di cammino. Malga Conseria è un punto tappa documentato, ma non si devono dedurre apertura o disponibilità di posti dalla semplice presenza nell'itinerario."
+    },
+    "SI C12S": {
+      "passages": [
+        "Passo Cinque Croci",
+        "Forcella Magna",
+        "Boalon di Cima d'Asta",
+        "Lago di Cima d'Asta"
+      ],
+      "description": "Dal Rifugio Malga Conseria il percorso sale verso Passo Cinque Croci e raggiunge Forcella Magna, entrando nel paesaggio granitico del massiccio di Cima d'Asta. La SAT indica il passaggio per il Boalon di Cima d'Asta e il lago omonimo prima dell'arrivo al Rifugio Ottone Brentari. Si tratta di una tappa che cambia gradualmente panorama, dai pascoli d'altitudine verso il grande ambiente roccioso che circonda il lago e il rifugio.",
+      "planning": "La salita prevale nettamente sulla discesa, con 910 metri positivi secondo la fonte. La prossimità del lago e delle rocce non autorizza a dedurre tratti balneabili o rifornimenti d'acqua. Il rifugio è il riferimento logistico della tappa, da verificare per prenotazione e apertura."
+    },
+    "SI C13S": {
+      "passages": [
+        "Forcella del Passetto",
+        "Forcella di Val Regana",
+        "Ponte della Regana",
+        "Svaizera"
+      ],
+      "description": "La tredicesima tappa lascia il Rifugio Brentari e l'alta quota di Cima d'Asta per una lunga discesa fino a Caoria. Il tracciato ufficiale passa dalla Forcella del Passetto e dalla Forcella di Val Regana, per poi perdere progressivamente quota verso Ponte della Regana e Svaizera. La giornata segna il passaggio dal paesaggio minerale attorno al rifugio all'ambiente di valle del Vanoi.",
+      "planning": "La SAT classifica il percorso EE e riporta 1.650 metri di discesa a fronte di appena 50 metri di salita. Il dato rende evidente l'impegno fisico, anche senza un dislivello positivo importante. Richiedono attenzione il terreno, la direzione di marcia e l'eventuale cambiamento delle condizioni in montagna."
+    },
+    "SI C14S": {
+      "passages": [
+        "Ponte Stel",
+        "Valsorda",
+        "Malga Tognola di Siror",
+        "Malga Valcigolera",
+        "Passo Colbricon",
+        "Laghi di Colbricon",
+        "Malga Rolle"
+      ],
+      "description": "Da Caoria il Sentiero Italia risale il versante verso Ponte Stel e Valsorda e si sviluppa lungo gli appoggi di Malga Tognola di Siror e Malga Valcigolera. La traversata raggiunge il Passo Colbricon e i Laghi di Colbricon prima di scendere verso Malga Rolle e Passo Rolle. La sequenza di malghe, passi e specchi d'acqua segna l'avvicinamento alle Pale di San Martino, pur restando nella geografia propria del Lagorai orientale.",
+      "planning": "La fonte indica 1.400 metri di salita e sette ore e mezza di cammino: una giornata di grande sviluppo. La presenza di laghi e malghe non documenta l'idoneità dell'acqua al consumo, né servizi sicuramente disponibili. Rimane indispensabile controllare le segnalazioni SAT prima della partenza."
+    },
+    "SI C15S": {
+      "passages": [
+        "Passo Costazza",
+        "Campigol della Vezzana",
+        "Forcelle Venegia",
+        "Passo Valles",
+        "Forcella Pradazzo"
+      ],
+      "description": "La quindicesima tappa collega due valichi noti delle Dolomiti, Passo Rolle e Passo San Pellegrino. Il tracciato SAT tocca Passo Costazza, Campigol della Vezzana e le Forcelle Venegia, quindi attraversa il settore di Passo Valles e Forcella Pradazzo. È una traversata di passi e dorsali, in un ambiente molto diverso dai paesi della Val di Non e della Val di Cembra percorsi nelle giornate precedenti.",
+      "planning": "Il bilancio altimetrico riportato è equilibrato: 800 metri di salita e 800 di discesa. La SAT indica sei ore effettive e una difficoltà T/E, che non va confusa con una valutazione unica per tutte le possibili condizioni meteorologiche o per eventuali varianti. I trasporti ai due passi richiedono verifica aggiornata."
+    },
+    "SI C16S": {
+      "passages": [
+        "Fuciade",
+        "Pas de le Cirele"
+      ],
+      "description": "Dal Passo San Pellegrino il percorso attraversa l'area di Fuciade e punta verso il Pas de le Cirele, valico che segna il passaggio verso il settore del Rifugio Contrin. La tappa è compatta nella sequenza dei luoghi, ma attraversa un ambiente alpino che richiede di leggere con attenzione altimetria e condizioni. Il rifugio di arrivo è un punto di appoggio documentato nella progressione generale del Sentiero Italia sulle Dolomiti.",
+      "planning": "La SAT riporta 800 metri positivi, 700 negativi e cinque ore di cammino. Questi numeri non comprendono automaticamente eventuali avvicinamenti ai punti di partenza, deviazioni o tempi di sosta. Anche la possibile presenza di neve al valico non si deduce dai dati storici della traccia."
+    },
+    "SI C17S": {
+      "passages": [
+        "Val de Contrin",
+        "Penìa",
+        "Pian Trevisan"
+      ],
+      "description": "La penultima tappa dell'elenco SAT trentino parte dal Rifugio Contrin e scende lungo la Val de Contrin, incontrando Penìa prima di proseguire verso Pian Trevisan. La meta indicata è la zona della diga di Fedaia e del Rifugio Castiglioni, ai piedi del massiccio della Marmolada. Si passa così dall'alta valle del Contrin verso un punto di transito importante nella successione di tappe del Sentiero Italia in direzione del Bellunese.",
+      "planning": "La giornata presenta dislivelli positivi e negativi uguali nella sintesi SAT, 550 metri ciascuno, per quattro ore effettive. Non è opportuno inferire dal solo passaggio presso Fedaia la praticabilità di altri sentieri, ferrate o collegamenti alla Marmolada."
+    },
+    "SI B01": {
+      "passages": [
+        "Porta Vescovo",
+        "Passo Padon",
+        "Pescoi"
+      ],
+      "description": "La tappa che chiude l'elenco SAT parte dalla diga di Fedaia, nella zona del Rifugio Castiglioni, e attraversa Porta Vescovo e Passo Padon prima di raggiungere Pescoi e l'abitato di Arabba. È una giornata di raccordo verso l'ambito dolomitico bellunese, che mostra come il Sentiero Italia prosegua oltre la sequenza delle tappe trentine. Il codice ufficiale SI B01 resta distinto dai precedenti codici C: l'ordine nell'elenco locale non deve essere scambiato per il numero di tappa nazionale.",
+      "planning": "La SAT indica quattro ore effettive, 400 metri di salita e 900 di discesa, con difficoltà E. I nomi dei passi e dei rifugi sono riportati dalla fonte; condizioni delle attrezzature, accessi e collegamenti alternativi richiedono fonti dedicate."
+    },
+    "TL 01": {
+      "passages": [
+        "Fravort",
+        "Gronlait",
+        "Passo della Portela",
+        "Cime di Palù"
+      ],
+      "description": "La traversata parte da Vetriolo e prende quota nella porzione occidentale della catena, fra la Valsugana e la Valle dei Mòcheni. L'itinerario SAT aggira i monti Fravort e Gronlait e si sviluppa poi verso Passo della Portela e le cime del settore di Palù. L'avvicinamento al Rifugio Sette Selle è un percorso di crinali e versanti aperti, dopo una prima fascia forestale che porta ancora i segni della tempesta Vaia.",
+      "planning": "La fonte SAT segnala due brevi tratti moderatamente esposti sul sentiero 325 e invita a non sottovalutare lunghezza e dislivello. La variante Erdemolo, con proprio GPX, non è una semplice scorciatoia automaticamente applicabile a tutta la tappa: si deve scegliere il tracciato corrispondente alla propria pianificazione."
+    },
+    "TL 02": {
+      "passages": [
+        "Crinale Mòcheni–Val Calamento",
+        "Conca di Cagnon di sopra",
+        "Cime di Bolenga e Fornace",
+        "Val Cadino"
+      ],
+      "description": "Dal Rifugio Sette Selle si continua verso est lungo la dorsale di confine fra Valle dei Mòcheni e Val Calamento. La SAT indica l'uso dei sentieri 340 e 310, la zona di Cagnon di sopra e un susseguirsi di saliscendi intorno alle cime Bolenga e Fornace, prima dell'arrivo al piccolo bivacco al Mangheneto. Il paesaggio alterna i due versanti, con scorci sull'alta Val Cadino.",
+      "planning": "Sotto Cima Fornace è documentato un traverso esposto e parzialmente attrezzato. Il bivacco può essere affollato e l'acqua non è garantita in condizioni di siccità: queste sono indicazioni della SAT, non uno stato in tempo reale. Ogni eventuale soluzione di pernottamento va concordata sulla base di condizioni e disponibilità aggiornate."
+    },
+    "TL 03": {
+      "passages": [
+        "Passo del Manghen",
+        "Val Calamento",
+        "Val Stue",
+        "Val Campelle",
+        "Rifugio Malga Conseria"
+      ],
+      "description": "Dopo il bivacco al Mangheneto si arriva al Passo del Manghen, attraversamento stradale della catena. Il percorso prosegue in ambiente alto, spostandosi fra forcelle e le testate delle valli di Calamento, Stue e Campelle. La SAT presenta l'arrivo al Rifugio Malga Conseria come scelta logistica rispetto alla linea di traversata di base: una deviazione che consente di fare tappa in una struttura presidiata, quando operativa.",
+      "planning": "Dal Passo del Manghen esiste anche la variante del Lago delle Buse sul versante della Val Cadino, segnalata con il sentiero 322A. La variante è un itinerario differente e dispone di GPX proprio; tempi e differenze vanno letti nella fonte, non ricavati sottraendo distanze arbitrarie."
+    },
+    "TL 04": {
+      "passages": [
+        "Passo Cinque Croci",
+        "Malga Val Cion",
+        "Forcella Lagorai",
+        "Sentiero 321 Don Martino Delugan",
+        "Passo Sadole"
+      ],
+      "description": "Dal Rifugio Malga Conseria il percorso torna verso il Passo Cinque Croci e Malga Val Cion per riguadagnare la linea alta in prossimità di Forcella Lagorai. Il tratto principale prosegue lungo il sentiero 321 Don Martino Delugan verso Passo Sadole, seguendo in parte antichi camminamenti della Prima guerra mondiale. La tappa attraversa uno dei settori più impegnativi della Translagorai, con il massiccio di Cima d'Asta sullo sfondo, prima di raggiungere il Rifugio Cauriol.",
+      "planning": "La SAT segnala tratti esposti, alcuni attrezzati, e raccomanda un'adeguata scorta d'acqua. La variante Copolà lungo il sentiero 301 è descritta separatamente e non va fusa nel percorso principale. Le condizioni dei tratti attrezzati non possono essere considerate immutate nel tempo."
+    },
+    "TL 05": {
+      "passages": [
+        "Fondovalle di Sadole",
+        "Monte Canzenagol",
+        "Laghi delle Trute",
+        "Laghetti di Moregna",
+        "Forcella Valmaggiore"
+      ],
+      "description": "Lasciato il Rifugio Cauriol, l'itinerario risale dal fondovalle di Sadole e aggira il Monte Canzenagol lungo il sentiero 349. Si procede sul versante di Fiemme, attraversando il paesaggio di conche e laghetti glaciali che caratterizza la zona delle Trute e di Moregna. L'arrivo è a Forcella Valmaggiore, dove il bivacco Paolo e Nicola rappresenta uno dei principali punti di sosta descritti dalla fonte.",
+      "planning": "Il pernottamento al bivacco è un aspetto delicato: la SAT richiama espressamente la possibilità di forte affollamento. La disponibilità fisica di un ricovero non equivale a un posto garantito, e la presenza di laghi non dimostra che l'acqua sia potabile o disponibile a ogni stagione."
+    },
+    "TL 06": {
+      "passages": [
+        "Sentiero alpinistico 349 Achille Gadler",
+        "Versante di Fiemme",
+        "Forcella Ceremana",
+        "Laghi di Colbricon",
+        "Passo Rolle"
+      ],
+      "description": "L'ultima tappa della sequenza SAT attraversa il Lagorai orientale da Forcella Valmaggiore a Passo Rolle. La linea principale resta sul versante settentrionale, utilizzando il sentiero alpinistico 349 Achille Gadler in un ambiente alto di pietraie, antichi camminamenti e bancate porfiriche. Verso la conclusione la progressione si raccorda al percorso dei Laghi di Colbricon; il panorama si apre verso le Dolomiti di Fassa e le Pale di San Martino.",
+      "planning": "La SAT la considera la giornata più lunga e impegnativa della traversata. Segnala difficoltà di orientamento in caso di nebbia, necessità di scorte d'acqua e impiego del bivacco Aldo Moro soltanto in emergenza. La variante Malacarne percorre un settore diverso: va scelta tramite la propria scheda e il relativo GPX."
+    },
+    "TL 01 variante Erdemolo": {
+      "passages": [
+        "Passo del Lago",
+        "Lago di Erdemolo",
+        "Valle dei Mòcheni"
+      ],
+      "description": "La variante Erdemolo si stacca dal percorso principale presso il Passo del Lago, nella parte centrale della prima tappa. Invece di seguire tutta la traversata alta, scende al Lago di Erdemolo e attraversa ancora sul versante della Valle dei Mòcheni verso il Rifugio Sette Selle. La SAT la propone come alternativa più breve all'itinerario di crinale.",
+      "planning": "La riduzione di tempo indicata dalla SAT è orientativamente di un'ora, riferita al confronto fra i due tracciati. È una variante ufficialmente descritta, non una scorciatoia da ricostruire collegando punti vicini sulla mappa."
+    },
+    "TL 03 variante Lago Buse": {
+      "passages": [
+        "Passo del Manghen",
+        "Val Cadino",
+        "Lago delle Buse",
+        "Sentiero 322A"
+      ],
+      "description": "La variante del Lago delle Buse riguarda la terza tappa e si separa dalla linea principale presso Passo del Manghen. Sceglie il versante dell'alta Val Cadino, in direzione di Fiemme, utilizzando il sentiero 322A e passando presso il Lago delle Buse. La SAT la presenta come scelta che riduce il tempo complessivo rispetto alla traversata principale in quota.",
+      "planning": "La fonte indica una riduzione indicativa di circa un'ora. La variante possiede una traccia GPX propria: non va considerata un proseguimento simultaneo del percorso principale, né trasformata automaticamente in una proposta del motore di routing."
+    },
+    "TL 04 variante Copolà": {
+      "passages": [
+        "Malga Val Cion",
+        "Sentiero 301 del Caserin",
+        "Malga Valziotto",
+        "Copolà di sopra",
+        "Passo Sadole"
+      ],
+      "description": "La variante Copolà consente di modificare la quarta tappa fra Malga Val Cion e Passo Sadole. Seguendo il sentiero 301 del Caserin, la linea attraversa settori boscati e vecchi pascoli delle malghe di Valziotto e Copolà di sopra, evitando una parte del percorso di cresta più elevato. Nella descrizione SAT figura come alternativa particolarmente utile quando non sono favorevoli le condizioni in quota.",
+      "planning": "Anche se più diretta, la variante richiede di controllare lo stato effettivo del sentiero. La descrizione non equivale a un'autorizzazione a usarla come percorso di emergenza in qualsiasi condizione: rimane un itinerario documentato con GPX separato."
+    },
+    "TL 06 variante Malacarne": {
+      "passages": [
+        "Sentiero 394",
+        "Forcella del Tabio",
+        "Alta Val Miesnota",
+        "Forcella Valcigolera",
+        "Forcella Ceremana"
+      ],
+      "description": "La variante Malacarne modifica il tratto orientale della Translagorai scegliendo il versante meridionale delle cime di Cece e Colbricon. La SAT indica il sentiero 394, con passaggi sopra le alte valli di Fossernica, Miesnota e Valzanchetta. Il paesaggio offre pascoli e zone umide, con minore permanenza sui grandi tratti di pietraia rispetto alla linea alta. Da Forcella Valcigolera è possibile ritornare verso Forcella Ceremana per riprendere la traversata principale.",
+      "planning": "La fonte segnala un passaggio moderatamente esposto nella discesa da Forcella del Tabio verso l'alta Val Miesnota e descrive la possibilità di una deviazione verso Malga Miesnota di sopra. Non si deducono aperture, acqua o posti di ricovero senza dati aggiornati."
+    }
+  }
+}

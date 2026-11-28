@@ -13,6 +13,7 @@ import json
 import math
 from pathlib import Path
 import re
+import unicodedata
 
 DATA=Path(__file__).resolve().parents[1]/"public"/"data"
 ROOT=Path(__file__).resolve().parents[1]
@@ -20,6 +21,10 @@ MANIFEST=DATA/"routes-manifest.json"
 OUT=DATA/"trekking-projects.json"
 REGISTRY=ROOT/"scripts/trekking_source_registry_v1.json"
 STAGES=ROOT/"scripts/trekking_stage_sources_v1.json"
+EDITORIAL_PROJECTS=ROOT/"scripts/trekking_project_editorial_it_v1.json"
+EDITORIAL_STAGES=ROOT/"scripts/trekking_stage_editorial_it_v1.json"
+ACCOMMODATIONS=ROOT/"scripts/trekking_accommodations_v1.json"
+ALPINE_PLACES=DATA/"alpine-places.json"
 SLUG=re.compile(r"^[a-z][a-z0-9-]{2,80}$")
 ROUTE_SLUG=re.compile(r"^osm-(?:hiking|ferrata)-[1-9][0-9]*$")
 GATE="G1_source_registry__G0_OSM_candidates"
@@ -106,9 +111,172 @@ def _validate_stages(doc, valid_slugs):
     return doc["projects"]
 
 
-def build(routes, registry, stage_sources):
+def _editorial_project_index(doc, expected):
+    if doc.get("schemaVersion") != "1.0":
+        raise ValueError("Trekking project editorial schema mismatch")
+    records=doc.get("projects",{})
+    if set(records) != set(expected):
+        raise ValueError("Missing or extra trekking mother-page narratives")
+    for slug, row in records.items():
+        if not (isinstance(row.get("overview"),str)
+                and len(row["overview"])>=240
+                and isinstance(row.get("planning"),str)
+                and len(row["planning"])>=180):
+            raise ValueError("Trekking needs authored, distinct planning text: "+slug)
+    return records
+
+
+def _stage_slug(item):
+    """Stable independent permalink, based on source ID rather than route ID."""
+    source=item["sourceStageId"]
+    if item["type"] == "documented_variant":
+        suffix=source.partition("variante ")[2]
+        base=source.partition(" variante")[0].lower().replace(" ","-")
+        return ("variante-"+base+"-"+
+                re.sub(r"[^a-z0-9]+","-",suffix.lower().replace("à","a")).strip("-"))
+    return "tappa-"+re.sub(r"[^a-z0-9]+","-",source.lower()).strip("-")
+
+
+def _linked_place_path(place):
+    # Mirrors src/lib/placePermalinks.js: no approximate or coordinate links.
+    name=unicodedata.normalize("NFKD",place["name"])
+    name="".join(ch for ch in name if not unicodedata.combining(ch))
+    name=re.sub(r"[^a-z0-9]+","-",name.lower()).strip("-")[:73].rstrip("-")
+    old_slug=place["slug"]
+    cai=str((place.get("sourceIds") or {}).get("cai") or "")
+    token="cai-"+cai if cai.isdecimal() else old_slug
+    if not re.fullmatch(r"(?:osm-[nwr]-\d+|cai-\d+)",token):
+        raise ValueError("Not a stable refuge permalink")
+    path="rifugi" if place["kind"]=="rifugio" else "bivacchi"
+    return "/"+path+"/"+name+"-"+token+"/"
+
+
+def _normalize_accommodations(dataset, valid_projects, stage_ids, places):
+    if dataset.get("schemaVersion")!="1.0":
+        raise ValueError("Invalid trek lodging source registry")
+    declared=dataset.get("stages",{})
+    projects=dataset.get("projects",{})
+    if set(declared)!=set(stage_ids):
+        raise ValueError("Every source-published stage must carry an accommodation decision")
+    if set(projects)-set(valid_projects):
+        raise ValueError("Accommodation for a trek not in the registry")
+    by_slug={item["slug"]:item for item in places.get("places",[])}
+    validated={}
+    for slug,rows in [*(("stage:"+sid,v) for sid,v in declared.items()),
+                      *(("project:"+slug,v) for slug,v in projects.items())]:
+        if not isinstance(rows,list):
+            raise ValueError("Accommodation needs a source list: "+slug)
+        normalized=[]
+        for row in rows:
+            if (not isinstance(row.get("name"),str) or not row["name"].strip()
+                or not row.get("sourceUrl","").startswith("https://")
+                or row.get("sourceRelation")!="explicitly_named_in_stage_or_official_trek"
+                or row.get("role") not in ("stage_start","stage_end","stage_end_area",
+                                           "route_side_alternative","source_named_accommodation",
+                                           "emergency_shelter_only")
+                or row.get("kind") not in ("rifugio","bivacco","localita_ricettiva",
+                                           "struttura_ricettiva")):
+                raise ValueError("Lodging lacks source provenance or semantic role: "+slug)
+            entity=row.get("matchedPlaceSlug")
+            hit=None
+            if entity:
+                hit=by_slug.get(entity)
+                if not hit or hit["kind"]!=row["kind"]:
+                    raise ValueError("Unresolved or wrong-kind canonical refuge link: "+entity)
+            normalized.append({
+                **row,
+                "verifiedAtlasPlaceLink":_linked_place_path(hit) if hit else None,
+                "atlasEntityMatchMethod":"manual_source_name_reconciled" if hit else None,
+                "isLiveAvailabilityConfirmed":False,
+                "overnightSuitabilityVerified":False,
+            })
+        validated[slug]=normalized
+    return validated
+
+
+def _enrich_source_stages(slug, stages, variant_rows, editorial, accommodations):
+    docs=[]
+    variants=[]
+    seen=set()
+    for row in [*stages,*variant_rows]:
+        sid=row["sourceStageId"]
+        item=editorial.get(sid)
+        if not (item and isinstance(item.get("description"),str)
+                and len(item["description"])>=280
+                and isinstance(item.get("planning"),str)
+                and len(item["planning"])>=130
+                and isinstance(item.get("passages"),list)
+                and len(item["passages"])>=2):
+            raise ValueError("Incomplete source-anchored stage narrative: "+sid)
+        generated={**row,"accommodations":accommodations["stage:"+sid],
+                   "slug":_stage_slug(row),
+                   "trekSlug":slug,
+                   "title":("Variante "+row["variantLabel"]+" — tappa "+str(row["number"])
+                            if row["type"]=="documented_variant"
+                            else "Tappa "+str(row["number"])+" — "+row["from"]+" – "+row["to"]),
+                   "editorial":{
+                       "description":item["description"],
+                       "planning":item["planning"],
+                       "passages":item["passages"],
+                       "sourceDiscrepancy":item.get("sourceDiscrepancy"),
+                       "authoredLanguage":"it",
+                       "basedOnPublishedSourcePage":row["sourceUrl"],
+                       "notLiveTrailCondition":True,
+                   },
+                   "quality":{
+                       "stageIdentitySourceDocumented":True,
+                       "isAlgorithmicallyProposed":False,
+                       "originalOSMRouteIdentified":False,
+                       "sourceStageGraphJoinVerified":False,
+                       "openingAndSafetyCurrent":False,
+                       "indexableIndependentEditorial":True,
+                   }}
+        if generated["slug"] in seen:
+            raise ValueError("Duplicate trekking stage permalink")
+        seen.add(generated["slug"])
+        if row["type"]=="documented_variant":
+            generated["mainStageSlug"] = _stage_slug(
+                next(x for x in stages if x["number"]==row["number"]))
+            variants.append(generated)
+        else:
+            docs.append(generated)
+    for idx, row in enumerate(docs):
+        row["previousStageSlug"]=docs[idx-1]["slug"] if idx else None
+        row["nextStageSlug"]=docs[idx+1]["slug"] if idx+1<len(docs) else None
+        row["stageOrdinalInSourceScope"]=idx+1
+        row["hasSourceNameContinuityReview"]=bool(
+            idx and docs[idx-1].get("to") != row.get("from"))
+    for row in variants:
+        row["previousStageSlug"]=None
+        row["nextStageSlug"]=None
+    return docs,variants
+
+
+def build(routes, registry, stage_sources, editorial_projects=None,
+          editorial_stages=None, accommodation_data=None, alpine_places=None):
     trails=_validate_registry(registry)
     stages=_validate_stages(stage_sources,[t["slug"] for t in trails])
+    if editorial_projects is None:
+        editorial_projects=json.loads(EDITORIAL_PROJECTS.read_text(encoding="utf-8"))
+    if editorial_stages is None:
+        editorial_stages=json.loads(EDITORIAL_STAGES.read_text(encoding="utf-8"))
+    parent_editorial=_editorial_project_index(editorial_projects,[t["slug"] for t in trails])
+    if accommodation_data is None:
+        accommodation_data=json.loads(ACCOMMODATIONS.read_text(encoding="utf-8"))
+    if alpine_places is None:
+        alpine_places=json.loads(ALPINE_PLACES.read_text(encoding="utf-8"))
+    if editorial_stages.get("schemaVersion") != "1.0":
+        raise ValueError("Trekking stage editorial schema mismatch")
+    stage_editorial=editorial_stages["stageEditorialBySourceId"]
+    expected_stage_ids={
+        row["sourceStageId"] for obj in stages.values()
+        for row in obj["mainStages"]+obj["variants"]
+    }
+    if set(stage_editorial) != expected_stage_ids:
+        raise ValueError("Trekking stage editorial records missing or unexpected")
+    accommodations=_normalize_accommodations(
+        accommodation_data,[t["slug"] for t in trails],expected_stage_ids,
+        alpine_places)
     compiled={}
     for t in trails:
         match=t.get("match")
@@ -136,12 +304,21 @@ def build(routes, registry, stage_sources):
                 named.setdefault(number,[]).append(route["slug"])
         ordered_stages=stages.get(slug,{}).get("mainStages",[])
         ordered_variants=stages.get(slug,{}).get("variants",[])
+        ordered_stages,ordered_variants=_enrich_source_stages(
+            slug,ordered_stages,ordered_variants,stage_editorial,accommodations)
+        parent=parent_editorial[slug]
         project={
             "slug":slug,"title":t["title"],
             "slogan":t.get("slogan") or "UN CAMMINO, MOLTE STORIE.",
-            "description":"Itinerario di lunga percorrenza documentato da "+t["source"]["provider"]+
-                ". Consultare la fonte per tappe, varianti e condizioni aggiornate.",
+            "description":parent["overview"],
+            "editorial":{"overview":parent["overview"],
+                         "planning":parent["planning"],
+                         "authoredLanguage":"it",
+                         "sourceBasis":t["source"]["url"],
+                         "notLiveConditions":True},
             "region":t["region"],"source":t["source"],"metrics":t.get("metrics",{}),
+            "accommodations":accommodations.get("project:"+slug,[]),
+            "accommodationInventoryComplete":False,
             "documentedStages":ordered_stages,"documentedVariants":ordered_variants,
             "stageScope":stages.get(slug,{}).get("stageScope"),
             "sourceContext":t.get("sourceContext"),
@@ -158,7 +335,7 @@ def build(routes, registry, stage_sources):
                 "osmRouteMatchesAreCandidatesOnly":True,
                 "sourceStagesSameAsOSMRoutesVerified":False,
                 "completePolylineVerified":False,
-                "routingAllowed":False,"seoIndexable":False,
+                "routingAllowed":False,"seoIndexable":True,
                 "currentOpenStatusVerified":False,
             },
         }
@@ -186,12 +363,20 @@ def read_all_routes(data=DATA,manifest=MANIFEST):
     return routes
 
 
-def run(out=OUT, registry=REGISTRY, stages_file=STAGES, data=DATA, manifest=MANIFEST):
+def run(out=OUT, registry=REGISTRY, stages_file=STAGES, data=DATA,
+        manifest=MANIFEST, editorial_projects_file=EDITORIAL_PROJECTS,
+        editorial_stages_file=EDITORIAL_STAGES,
+        accommodations_file=ACCOMMODATIONS, places_file=ALPINE_PLACES):
     source=json.loads(registry.read_text(encoding="utf-8"))
     stage_source=json.loads(stages_file.read_text(encoding="utf-8"))
-    projects=build(read_all_routes(data,manifest),source,stage_source)
+    authored_parents=json.loads(editorial_projects_file.read_text(encoding="utf-8"))
+    authored_stages=json.loads(editorial_stages_file.read_text(encoding="utf-8"))
+    authored_stays=json.loads(accommodations_file.read_text(encoding="utf-8"))
+    atlas_places=json.loads(places_file.read_text(encoding="utf-8"))
+    projects=build(read_all_routes(data,manifest),source,stage_source,
+                   authored_parents,authored_stages,authored_stays,atlas_places)
     doc={
-        "schemaVersion":"2.0", "releaseChannel":GATE,
+        "schemaVersion":"3.0", "releaseChannel":GATE,
         "generatedAt":datetime.now(timezone.utc).date().isoformat(),
         "sourceRegistryCheckedOn":source.get("checkedOn"),
         "isFullRoutingGraph":False,"isSEOComplete":False,
@@ -208,6 +393,15 @@ def run(out=OUT, registry=REGISTRY, stages_file=STAGES, data=DATA, manifest=MANI
         "sourceDocumentedStageRows":sum(len(p["documentedStages"]) for p in projects),
         "sourceDocumentedVariants":sum(len(p["documentedVariants"]) for p in projects),
         "projectsWithOSMSourceCandidates":sum(bool(p["routeSlugs"]) for p in projects),
+        "sourceAuthoredStageDossiers":sum(len(p["documentedStages"])+len(p["documentedVariants"]) for p in projects),
+        "officiallyNamedLodgingMentions":sum(len(p["accommodations"])+sum(
+            len(x["accommodations"]) for x in p["documentedStages"]+p["documentedVariants"])
+            for p in projects),
+        "linkedAtlasRefugeOrBivouacMentions":sum(
+            sum(bool(x.get("verifiedAtlasPlaceLink")) for x in
+                p["accommodations"]+[y for st in p["documentedStages"]+p["documentedVariants"]
+                                     for y in st["accommodations"]])
+            for p in projects),
         "namedOSMRelationsLinked":sum(len(p["routeSlugs"]) for p in projects),
         "output":str(out),
     },ensure_ascii=False,sort_keys=True))

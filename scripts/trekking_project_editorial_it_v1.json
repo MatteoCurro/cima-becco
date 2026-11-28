@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "1.0",
+  "language": "it",
+  "authorship": "Cima Becco — independent editorial descriptions based on project facts and linked institutional source; factual claims are limited to named region, route identity and documented measurements",
+  "checkedOn": "2026-11-28",
+  "projects": {
+    "alta-via-dolomiti-1": {
+      "overview": "L'Alta Via n. 1 delle Dolomiti, detta La Classica, è uno dei grandi attraversamenti a piedi del settore bellunese. Il percorso tradizionalmente parte dal Lago di Braies e procede verso sud fino all'area di Belluno, con una successione di rifugi e gruppi montuosi. Non coincide con un singolo sentiero numerato: il suo senso è il concatenamento di giornate diverse, ciascuna da valutare autonomamente.",
+      "planning": "Per organizzare il cammino occorre partire dal piano ufficiale delle tappe, non dalla somma delle relazioni OSM che riportano un nome simile. Distanze e numero di giorni dipendono dall'edizione della guida, dalle varianti e dai pernottamenti scelti. Cima Becco conserva le informazioni già documentate ma non inventa ancora i segmenti intermedi."
+    },
+    "alta-via-dolomiti-2": {
+      "overview": "L'Alta Via delle Dolomiti n. 2 è conosciuta come Via delle Leggende. La traversata si sviluppa da Bressanone verso Feltre, attraversando diversi ambienti dolomitici e richiedendo un'organizzazione in più giornate. Nella famiglia delle Alte Vie numerate è un progetto autonomo rispetto alla n. 1: itinerario e successione delle tappe non vanno confusi con la semplice numerazione dei sentieri incontrati.",
+      "planning": "La scheda riunisce i dati di fonte disponibili e gli eventuali riferimenti cartografici identificati, mantenendo distinta ogni relazione OSM dal programma di tappa. Per percorrere il trekking serve confrontare l'itinerario ufficiale con rifugi, difficoltà, possibilità di varianti e condizioni stagionali: nessun segmento viene generato per colmare una lacuna nei dati."
+    },
+    "alta-via-dolomiti-3": {
+      "overview": "L'Alta Via delle Dolomiti n. 3 porta il nome Dei Camosci e fa parte dei grandi collegamenti escursionistici delle Dolomiti orientali. L'itinerario storicamente collega l'area di Villabassa a quella di Longarone, attraverso tappe che richiedono una lettura d'insieme di valli, valichi e punti di sosta. La distanza complessiva riportata dalle guide non descrive da sola l'impegno tecnico dei singoli giorni.",
+      "planning": "Qui l'obiettivo è distinguere le fonti sul trekking nel suo insieme dalle tracce dei singoli tratti. La sequenza deve provenire da un piano documentato; una relazione OSM con il nome del progetto può diventare un riferimento da esaminare, non automaticamente una tappa verificata. Gli appoggi e i collegamenti con i paesi saranno inseriti quando l'identità del luogo sarà accertata."
+    },
+    "alta-via-dolomiti-4": {
+      "overview": "L'Alta Via delle Dolomiti n. 4, dedicata a Grohmann, collega il settore di San Candido a quello del Cadore. È una delle proposte di attraversamento a tappe della montagna dolomitica, con una propria identità storica e un percorso che non va sovrapposto alle Alte Vie vicine solo per affinità geografica. La denominazione del progetto è una chiave di lettura più utile di una raccolta generica di tracce.",
+      "planning": "La pianificazione richiede di considerare durata effettiva delle tappe, condizioni dei passi, rifugi e caratteristiche tecniche che le fonti descrivono per ciascun tratto. Nel dossier Cima Becco i fatti ufficiali resteranno separati da valori calcolati e candidati OSM. Nessuna continuità di navigazione viene dedotta da punti geograficamente vicini."
+    },
+    "alta-via-dolomiti-5": {
+      "overview": "L'Alta Via n. 5 delle Dolomiti è tradizionalmente associata alla figura di Tiziano e ai paesaggi dell'area del Cadore. Il progetto collega il settore di Sesto con Pieve di Cadore attraverso una serie di giornate montane, diverse per lunghezza e caratteristiche. Si tratta di un trekking organizzato e non dell'unione casuale di sentieri che riportano un riferimento alla stessa zona.",
+      "planning": "Le informazioni sul numero delle tappe sono riportate dalla documentazione di destinazione, mentre i singoli collegamenti saranno associati solo quando accompagnati da una fonte identificabile. La lettura di un programma a tappe non sostituisce la verifica delle condizioni: eventuali modifiche locali e varianti non cambiano necessariamente l'identità del trekking nel suo complesso."
+    },
+    "alta-via-dolomiti-6": {
+      "overview": "L'Alta Via delle Dolomiti n. 6 è nota come Via dei Silenzi e richiama l'attraversamento di settori relativamente appartati delle montagne fra Sappada e Vittorio Veneto. È pensata come esperienza di più giorni in ambienti alpini che cambiano passando dai gruppi più settentrionali alle Prealpi. Non tutte le giornate presentano le stesse difficoltà o la medesima disponibilità di punti di appoggio.",
+      "planning": "Nel catalogo si raccolgono la denominazione, la struttura del progetto e le fonti pertinenti prima di associare percorsi e rifugi. Una traccia identificata come parte dell'Alta Via non rappresenta automaticamente l'intero cammino; per le tappe si dovrà usare una numerazione di fonte, riconoscendo separatamente varianti e cambi di tracciato."
+    },
+    "alta-via-dolomiti-7": {
+      "overview": "L'Alta Via delle Dolomiti n. 7, dedicata a Patera, interessa l'ambito delle Prealpi Bellunesi e del Col Nudo-Cavallo. Rispetto ai trekking più lunghi, si presenta come una traversata di sviluppo contenuto ma resta un itinerario montano autonomo con una precisa successione di luoghi. La durata complessiva non può essere trasformata in un giudizio automatico sulla facilità delle singole tappe.",
+      "planning": "Questa scheda distingue il programma storico dalle possibili ripartizioni pratiche delle giornate. Gli allineamenti con sentieri OSM sono candidati di identità e non dimostrano da soli l'attraversamento di una forcella o l'accessibilità di una struttura. I dettagli di passaggio saranno consolidati a partire dalle descrizioni ufficiali disponibili."
+    },
+    "alta-via-dolomiti-8": {
+      "overview": "L'Alta Via delle Dolomiti n. 8 è detta Degli Eroi e si sviluppa nell'area del Monte Grappa, un territorio in cui il paesaggio montano è strettamente collegato alla memoria della Prima guerra mondiale. La proposta è distinta dalle Alte Vie centrali delle Dolomiti: il suo interesse comprende itinerario, luoghi attraversati e significato storico dell'area.",
+      "planning": "Per descriverla in modo corretto servono indicazioni sullo sviluppo delle tappe e sui luoghi documentati, non solo una linea cartografica. Cima Becco raccoglie il riferimento istituzionale al progetto e distingue la narrazione storica dalla percorribilità attuale. Le eventuali tracce associate rimangono identificazioni da verificare."
+    },
+    "alta-via-dolomiti-9": {
+      "overview": "L'Alta Via delle Dolomiti n. 9 viene presentata come una traversata trasversale della catena, fra il settore dello Sciliar e la Val Visdende. Il percorso si differenzia dalle grandi direttrici nord-sud più note ed è articolato in numerose tappe che richiedono una pianificazione complessiva degli spostamenti e dei pernottamenti.",
+      "planning": "Il catalogo conserva l'attribuzione della fonte per il numero di giorni e lo sviluppo indicativo, ma non ricava automaticamente tappe e varianti dalle relazioni OSM. Il valore della pagina madre consiste nel ricostruire la sequenza quando documentata, lasciando a ciascuna futura scheda di tappa le quote, i passaggi e le informazioni logistiche verificabili."
+    },
+    "alta-via-dolomiti-bellunesi": {
+      "overview": "L'Alta Via Dolomiti Bellunesi è un itinerario a tappe distinto dalle Alte Vie numerate, dedicato all'attraversamento del territorio delle Dolomiti Bellunesi. La documentazione turistica lo presenta come un progetto con una propria sequenza e varianti, da non confondere con la n. 1 o con gli altri percorsi che condividono alcuni ambienti montani.",
+      "planning": "Il dossier raccoglie i dati pubblicati sul percorso nel suo complesso e indica la necessità di scegliere le varianti in modo consapevole. Non vengono assemblate geometrie diverse soltanto per raggiungere la distanza complessiva dichiarata; i collegamenti ai singoli itinerari resteranno subordinati all'identificazione della tappa o del tratto specifico."
+    },
+    "alta-via-dei-pastori": {
+      "overview": "L'Alta Via dei Pastori è documentata fra le proposte di escursionismo di lunga percorrenza dell'area dolomitica bellunese. Il nome mette al centro i paesaggi montani legati alla frequentazione pastorale e alle vie di collegamento fra territori e alpeggi. Per riconoscerla come trekking è importante mantenerne distinta l'identità dalla rete generale di sentieri circostanti.",
+      "planning": "Le informazioni ufficiali sono il punto di partenza per l'eventuale successione di tappe e per i luoghi attraversati. Finché non sono documentati gli estremi e la geometria di ogni giornata, Cima Becco presenta il trekking come progetto noto e consultabile, senza inventare una tabella di marcia o tempi di percorrenza."
+    },
+    "sentiero-italia": {
+      "overview": "Il Sentiero Italia CAI è il grande itinerario nazionale che attraversa l'arco alpino, gli Appennini e le isole, collegando regioni e culture diverse in un unico progetto di cammino. La sezione trentina descritta dalla SAT è uno dei suoi segmenti territoriali: comprende un elenco di diciotto tappe che si spostano dal Cevedale alle Maddalene, dal Lagorai alla Marmolada e verso Arabba.",
+      "planning": "Per queste diciotto tappe la SAT pubblica codici, passaggi, durata, dislivelli, difficoltà e GPX. La guida Cima Becco li organizza in schede individuali con navigazione cronologica e rinvii alla fonte. I codici SI C e B rimangono quelli ufficiali; la numerazione progressiva locale non deve essere spacciata per numerazione nazionale."
+    },
+    "translagorai": {
+      "overview": "La Translagorai attraversa la lunga dorsale del Lagorai, dalla zona della Panarotta verso Passo Rolle, in un ambiente che alterna porfidi, pascoli d'alta quota, piccoli laghi e testimonianze della Grande Guerra. La SAT descrive un itinerario di circa 85 chilometri e una proposta di sei giornate da Vetriolo a Passo Rolle, con diverse possibilità di variante.",
+      "planning": "La disponibilità limitata di rifugi e la presenza di bivacchi rendono la logistica importante quanto la direzione di marcia. Qui sono documentate sei tappe e quattro varianti con GPX separati e descrizione dei passaggi. Dove la fonte segnala esposizione, sezioni attrezzate o necessità d'acqua, Cima Becco le riporta come informazioni da verificare prima della partenza."
+    },
+    "alta-via-merano": {
+      "overview": "L'Alta Via di Merano, Meraner Höhenweg, è un percorso circolare di circa cento chilometri intorno al gruppo di Tessa, in Alto Adige. La documentazione territoriale presenta un cammino che attraversa ambienti molto differenti fra Val Passiria e Val Senales, con possibilità di distribuire l'intero giro su più giornate in funzione del passo e dei pernottamenti.",
+      "planning": "Una particolarità del trekking è la forma ad anello: non si deve però confondere la sua identità documentata con il semplice flag di chiusura di una polilinea OSM. La guida raccoglie le fonti sul giro completo e conserva la distinzione fra il percorso principale, le escursioni di accesso e le possibili ripartizioni delle tappe."
+    },
+    "sentiero-della-pace-trentino": {
+      "overview": "Il Sentiero della Pace attraversa luoghi della montagna trentina segnati dalla storia della Prima guerra mondiale. La sua identità non si esaurisce nella distanza: è un itinerario storico e territoriale in cui sentieri, resti di fortificazioni e paesaggio alpino raccontano una vicenda collettiva. La documentazione regionale presenta il progetto suddiviso in sezioni e tappe.",
+      "planning": "Per strutturare questa pagina non basta raccogliere luoghi memoriali nella stessa valle: occorrono ordine ufficiale e riferimenti delle singole tappe. Le descrizioni di Cima Becco distingueranno il contesto storico dalle indicazioni operative di marcia, che sono soggette a condizioni e accessibilità variabili."
+    },
+    "gta-grande-traversata-alpi": {
+      "overview": "La Grande Traversata delle Alpi, nota come GTA, è un itinerario di lunga percorrenza che interessa il Piemonte alpino. Collega una successione di valli e comunità montane, privilegiando il cammino a tappe e la conoscenza del territorio oltre alla sola progressione altimetrica. È un grande sistema di sezioni, non una traccia omogenea da percorrere in un'unica soluzione.",
+      "planning": "Nella scheda madre sono distinti gli elementi di fonte istituzionale dagli eventuali tratti cartografici individuati. La disponibilità di punti tappa, gli accessi fra vallate e le differenti stagioni richiedono approfondimenti specifici. Il tracciato complessivo non viene simulato a partire da riferimenti geografici simili."
+    },
+    "alta-via-valle-aosta-1": {
+      "overview": "L'Alta Via n. 1 della Valle d'Aosta è un grande trekking di più giorni lungo i rilievi della regione. La numerazione valdostana appartiene a un sistema regionale distinto dalle Alte Vie delle Dolomiti: il numero uno non crea alcuna relazione di identità con il percorso dolomitico omonimo.",
+      "planning": "La documentazione turistica regionale è il riferimento per luoghi, tappe, punti di appoggio e varianti. Cima Becco mantiene separati l'itinerario come progetto, le future schede delle sue giornate e i candidati di collegamento provenienti da OSM. Nessun attraversamento di ghiacciaio o valico viene inferito dal solo titolo."
+    },
+    "alta-via-valle-aosta-2": {
+      "overview": "L'Alta Via n. 2 della Valle d'Aosta forma, insieme alla n. 1, una delle grandi direttrici escursionistiche regionali di montagna. È un percorso autonomo, con propria successione di tappe e proprie condizioni di frequentazione; per questo nel catalogo non viene mescolato né con l'Alta Via valdostana n. 1 né con i trekking numerati di altre regioni.",
+      "planning": "La pagina madre serve a riunire i fatti ufficiali disponibili e ad aprire l'accesso alle schede specifiche quando identificate. Prima di assegnare rifugi o varianti a una tappa è necessario documentare il passaggio reale, non basta che una struttura si trovi nella medesima valle."
+    },
+    "cammino-balteo": {
+      "overview": "Il Cammino Balteo attraversa il fondovalle e i versanti abitati della Valle d'Aosta, proponendo un'esperienza a piedi fra paesi, paesaggio rurale e patrimonio culturale. La documentazione della Regione descrive un percorso di circa 360 chilometri, con una sequenza di tappe e una quota generalmente inferiore alle grandi Alte Vie d'alta montagna.",
+      "planning": "Le fonti disponibili presentano numerazioni non coincidenti, 24 tappe nel portale regionale e 23 nell'attuale portale Balteus: sono due riferimenti editoriali che vanno confrontati prima di promuovere una sequenza unica. Anche per questo non generiamo 24 nuove schede senza una tabella completa verificata. Le segnalazioni sulla percorribilità sono da considerare aggiornabili."
+    },
+    "tour-du-mont-blanc": {
+      "overview": "Il Tour du Mont-Blanc è uno dei trekking transfrontalieri più conosciuti delle Alpi e ruota attorno al massiccio del Monte Bianco, attraversando territori italiani, francesi e svizzeri. L'itinerario viene organizzato su più giornate con rifugi e punti tappa distribuiti fra i diversi versanti; la sua natura internazionale richiede fonti e denominazioni coerenti nelle varie lingue.",
+      "planning": "Nel catalogo è trattato come un solo progetto, anche quando nomi e sigle cambiano da una fonte all'altra. Eventuali tappe documentate saranno abbinate alle entità territoriali solo con riscontri specifici, evitando di attribuire automaticamente la stessa identità a itinerari affini che attraversano gli stessi valichi."
+    },
+    "via-alpina": {
+      "overview": "La Via Alpina collega territori e comunità dell'arco alpino su scala internazionale. A differenza di un'Alta Via circoscritta a un gruppo montuoso, è una proposta di attraversamento su molte regioni e più Paesi, per cui la versione del piano delle tappe e il gestore della documentazione sono informazioni essenziali.",
+      "planning": "Cima Becco conserva l'itinerario come progetto distinto, con provenienza delle metriche pubblicate dalla fonte di riferimento. Non sommiamo automaticamente le relazioni OSM chiamate Via Alpina per ottenere il tracciato: possono rappresentare differenti tratte, revisioni o edizioni. Le future schede tappa richiederanno identificativo, ordine e documento di origine."
+    },
+    "dolomiti-brenta-trek": {
+      "overview": "Il Dolomiti di Brenta Trek è un progetto escursionistico attorno alle Dolomiti di Brenta, concepito come traversata di più giorni in quota. L'esperienza combina passi, rifugi e ambienti dolomitici in una successione di giornate che vanno lette con la cartografia e la documentazione turistica del territorio.",
+      "planning": "La pubblicazione del numero di tappe non consente di ricostruire automaticamente i passaggi intermedi, soprattutto dove esistono versioni e varianti. La pagina madre conserva le informazioni sul trekking e rimanda alla fonte per il piano aggiornato. Gli eventuali collegamenti a rifugi presenti nell'Atlante richiederanno evidenza della loro funzione nel percorso."
+    },
+    "alta-via-del-porfido": {
+      "overview": "L'Alta Via del Porfido è un itinerario di lunga percorrenza documentato dalla SAT fra i percorsi montani del Trentino. Il nome richiama l'ambiente geologico dei rilievi porfirici e identifica un progetto con una propria successione di cammini, non una classe generica di sentieri.",
+      "planning": "La documentazione SAT comprende anche tracce GPX delle singole tappe: è una fonte adatta a un successivo import strutturato, senza produrre collegamenti sintetici. Nel frattempo la pagina madre conserva l'identità del progetto e la fonte originale, distinguendo informazioni storiche e di itinerario dalle condizioni di accesso che possono cambiare."
+    },
+    "sentiero-san-vili": {
+      "overview": "Il Sentiero San Vili collega Trento all'area di Madonna di Campiglio lungo un percorso di più giorni. Fa parte dei cammini di lunga percorrenza documentati dalla SAT e ha una propria dimensione geografica e culturale, legata ai luoghi che vengono attraversati nel cuore del Trentino.",
+      "planning": "Nell'Atlante compare come progetto autonomo con il suo gestore documentale. La descrizione delle singole giornate non deve essere dedotta dalla distanza fra le estremità: sono necessari il piano delle tappe, le varianti e gli eventuali riferimenti territoriali specifici. I percorsi OSM con nomi simili sono trattati come possibili riferimenti e non come un tracciato continuo già validato."
+    },
+    "sentiero-frassati-trentino": {
+      "overview": "Il Sentiero Frassati del Trentino è un cammino documentato dalla SAT e associato alla rete di itinerari di lunga percorrenza della provincia. La guida editoriale deve distinguere il percorso trentino da altri sentieri intitolati a Frassati in regioni differenti: il nome comune non implica che siano parti dello stesso trekking.",
+      "planning": "La fonte ufficiale prevede materiali escursionistici e tracciati delle tappe, utili per un'importazione successiva più dettagliata. Per Cima Becco è importante conservare l'identità territoriale corretta, l'ordine della sequenza e il collegamento ai documenti, senza ricostruire un itinerario soltanto dalla prossimità di luoghi o strutture."
+    },
+    "via-vigilius": {
+      "overview": "La Via Vigilius, o Vigilius Weg, fa parte degli itinerari di lunga percorrenza documentati nell'ambito trentino e altoatesino. La doppia denominazione italiana e tedesca è una caratteristica editoriale del cammino: alias linguistici e identità unica devono restare collegati senza generare due trekking separati.",
+      "planning": "La scheda madre raccoglie il riferimento alla fonte SAT e conserva la distinzione fra il progetto, le tappe e i sentieri con cui eventualmente coincide. Le informazioni ancora non strutturate sulle singole giornate saranno acquisite da materiali identificati, non ottenute calcolando possibili passaggi fra località."
+    },
+    "itinerario-marchetti": {
+      "overview": "L'Itinerario Marchetti compare tra i percorsi di lunga percorrenza censiti dalla SAT. È un trekking con denominazione propria, da conservare come entità autonoma nella sezione dei grandi cammini, anche quando non abbiamo ancora ogni dettaglio della sua sequenza cartografica.",
+      "planning": "La prima funzione della pagina è rendere rintracciabile il progetto con un riferimento ufficiale. L'arricchimento successivo dovrà definire precisamente estremi di tappa, eventuali alternative e punti di appoggio documentati. Non vengono presentate durate, distanze o difficoltà non riportate dalle fonti già consultate."
+    },
+    "alpiedi-ledro-alps-trek": {
+      "overview": "ALPIEDI Ledro Alps Trek è un percorso di lunga percorrenza legato all'area delle montagne di Ledro e del Trentino sud-occidentale. Il progetto è citato fra i cammini del repertorio SAT, in un contesto di monti, vallate e itinerari escursionistici che può comprendere varianti e scelte di tappa.",
+      "planning": "Nel catalogo Cima Becco è distinto da altri percorsi della zona del Garda e da singoli sentieri locali. Il collegamento fra il trekking e una struttura sarà stabilito quando esiste una tappa di fonte che la attraversa o la usa come appoggio; una collocazione geografica vicina non è una relazione di accesso verificata."
+    },
+    "perimetro-del-trentino": {
+      "overview": "Il Perimetro del Trentino è un progetto escursionistico collegato alle iniziative per il centocinquantesimo anniversario della SAT. La documentazione lo presenta come una lunga successione di tappe e sezioni che ricostruiscono un attraversamento del territorio lungo i suoi margini, con un valore storico e associativo specifico.",
+      "planning": "La pagina distingue esplicitamente il progetto celebrativo dalla descrizione di un trekking attualmente mantenuto con le stesse modalità. Numero di tappe e lunghezza si riferiscono all'iniziativa pubblicata e non autorizzano a dedurre stato attuale dei sentieri, disponibilità degli appoggi o presenza di un unico GPX navigabile."
+    }
+  }
+}

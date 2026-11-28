@@ -69,7 +69,7 @@
       },
       "metrics": {
         "publishedStages": 8,
-        "publishedDistanceKmApprox": 120,
+        "publishedDistanceKmApprox": 100,
         "publishedStart": "Villabassa",
         "publishedEnd": "Longarone"
       },
@@ -82,7 +82,8 @@
           13.6
         ]
       },
-      "slogan": null
+      "slogan": null,
+      "metricsReference": "https://www.visitdolomitibellunesi.com/it/brochures/alta-via-n-3"
     },
     {
       "slug": "alta-via-dolomiti-4",
@@ -123,7 +124,7 @@
       },
       "metrics": {
         "publishedStages": 7,
-        "publishedDistanceKmApprox": 100,
+        "publishedDistanceKmApprox": 90,
         "publishedStart": "Sesto",
         "publishedEnd": "Pieve di Cadore"
       },
@@ -136,7 +137,8 @@
           13.6
         ]
       },
-      "slogan": null
+      "slogan": null,
+      "metricsReference": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-5-delle-dolomiti"
     },
     {
       "slug": "alta-via-dolomiti-6",
@@ -149,7 +151,7 @@
         "checkedOn": "2026-11-28"
       },
       "metrics": {
-        "publishedStages": 13,
+        "publishedStages": 11,
         "publishedDistanceKmApprox": 180,
         "publishedStart": "Sappada",
         "publishedEnd": "Vittorio Veneto"
@@ -163,7 +165,8 @@
           13.6
         ]
       },
-      "slogan": null
+      "slogan": null,
+      "metricsReference": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-6-delle-dolomiti"
     },
     {
       "slug": "alta-via-dolomiti-7",
