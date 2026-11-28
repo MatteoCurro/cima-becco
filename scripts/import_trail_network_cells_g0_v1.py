@@ -159,6 +159,9 @@ def collect_sources(cells, snapshot_dir, *, fetch_missing=False, refresh=False,
             original = validated_original(fetcher(cell["bbox"]))
             source_hash = digest(canonical_source_json(original).encode("utf-8"))
             if previous and previous.get("sha256") == source_hash:
+                # A matching fresh response must NOT conceal a corrupt cached
+                # immutable snapshot; validate the existing bytes too.
+                _read_cached(snapshot_dir, cell, previous)
                 # No fake update on a periodic fetch returning identical source.
                 info[ident] = previous.copy()
             else:
@@ -416,8 +419,20 @@ def _write_atomic(path, contents):
     os.replace(temp, path)
 
 
+def _guard_source_staging(path):
+    """Never allow CLI overrides to write G0 snapshots into a public tree."""
+    target = path.resolve()
+    build = (ROOT / "build").resolve()
+    if (target == ROOT or ROOT in target.parents) and not (
+        target == build or build in target.parents
+    ):
+        raise ValueError("G0 cell snapshots must live in build/ or outside the repository")
+
+
 def run(config, snapshot_dir, out, *, fetch_missing=False, refresh=False,
         fetcher=fetch_osm, clock=_utc_now):
+    _guard_source_staging(out)
+    _guard_source_staging(snapshot_dir)
     cells = load_config(config)
     original, info = collect_sources(
         cells, snapshot_dir, fetch_missing=fetch_missing, refresh=refresh,
