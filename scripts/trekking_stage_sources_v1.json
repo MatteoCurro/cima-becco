@@ -10,7 +10,7 @@
       "url": "https://www.sat.tn.it/sentiero-italia/",
       "license": "ODbL-1.0",
       "provider": "© Società degli Alpinisti Tridentini (SAT)",
-      "notes": "18 entries from SAT published overview; first 17 SI C and the connecting SI B01"
+      "notes": "18 entries from SAT published overview with direct source GPX anchors; GPX binary requests may be restricted by source server; URLs documented by official page, not downloaded"
     },
     {
       "id": "sat-translagorai",
@@ -38,7 +38,8 @@
           "routeSlugs": [],
           "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
           "sourceProvider": "SAT",
-          "sourceLicence": "ODbL-1.0"
+          "sourceLicence": "ODbL-1.0",
+          "gpxUrl": "https://sentieri.sat.tn.it/download/lp/si/si01.gpx"
         },
         {
           "sourceStageId": "SI C02",
@@ -53,7 +54,8 @@
           "routeSlugs": [],
           "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
           "sourceProvider": "SAT",
-          "sourceLicence": "ODbL-1.0"
+          "sourceLicence": "ODbL-1.0",
+          "gpxUrl": "https://sentieri.sat.tn.it/download/lp/si/si02.gpx"
         },
         {
           "sourceStageId": "SI C03",
@@ -68,7 +70,8 @@
           "routeSlugs": [],
           "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
           "sourceProvider": "SAT",
-          "sourceLicence": "ODbL-1.0"
+          "sourceLicence": "ODbL-1.0",
+          "gpxUrl": "https://sentieri.sat.tn.it/download/lp/si/si03.gpx"
         },
         {
           "sourceStageId": "SI C04",
@@ -83,7 +86,8 @@
           "routeSlugs": [],
           "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
           "sourceProvider": "SAT",
-          "sourceLicence": "ODbL-1.0"
+          "sourceLicence": "ODbL-1.0",
+          "gpxUrl": "https://sentieri.sat.tn.it/download/lp/si/si04.gpx"
         },
         {
           "sourceStageId": "SI C05",
@@ -98,7 +102,8 @@
           "routeSlugs": [],
           "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
           "sourceProvider": "SAT",
-          "sourceLicence": "ODbL-1.0"
+          "sourceLicence": "ODbL-1.0",
+          "gpxUrl": "https://sentieri.sat.tn.it/download/lp/si/si05.gpx"
         },
         {
           "sourceStageId": "SI C06",
@@ -113,7 +118,8 @@
           "routeSlugs": [],
           "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
           "sourceProvider": "SAT",
-          "sourceLicence": "ODbL-1.0"
+          "sourceLicence": "ODbL-1.0",
+          "gpxUrl": "https://sentieri.sat.tn.it/download/lp/si/si06.gpx"
         },
         {
           "sourceStageId": "SI C07",
@@ -128,7 +134,8 @@
           "routeSlugs": [],
           "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
           "sourceProvider": "SAT",
-          "sourceLicence": "ODbL-1.0"
+          "sourceLicence": "ODbL-1.0",
+          "gpxUrl": "https://sentieri.sat.tn.it/download/lp/si/si07.gpx"
         },
         {
           "sourceStageId": "SI C08",
@@ -143,7 +150,8 @@
           "routeSlugs": [],
           "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
           "sourceProvider": "SAT",
-          "sourceLicence": "ODbL-1.0"
+          "sourceLicence": "ODbL-1.0",
+          "gpxUrl": "https://sentieri.sat.tn.it/download/lp/si/si08.gpx"
         },
         {
           "sourceStageId": "SI C09",
@@ -158,7 +166,8 @@
           "routeSlugs": [],
           "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
           "sourceProvider": "SAT",
-          "sourceLicence": "ODbL-1.0"
+          "sourceLicence": "ODbL-1.0",
+          "gpxUrl": "https://sentieri.sat.tn.it/download/lp/si/si09.gpx"
         },
         {
           "sourceStageId": "SI C10S",
@@ -173,7 +182,8 @@
           "routeSlugs": [],
           "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
           "sourceProvider": "SAT",
-          "sourceLicence": "ODbL-1.0"
+          "sourceLicence": "ODbL-1.0",
+          "gpxUrl": "https://sentieri.sat.tn.it/download/lp/si/si10.gpx"
         },
         {
           "sourceStageId": "SI C11S",
@@ -188,7 +198,8 @@
           "routeSlugs": [],
           "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
           "sourceProvider": "SAT",
-          "sourceLicence": "ODbL-1.0"
+          "sourceLicence": "ODbL-1.0",
+          "gpxUrl": "https://sentieri.sat.tn.it/download/lp/si/si11.gpx"
         },
         {
           "sourceStageId": "SI C12S",
@@ -203,7 +214,8 @@
           "routeSlugs": [],
           "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
           "sourceProvider": "SAT",
-          "sourceLicence": "ODbL-1.0"
+          "sourceLicence": "ODbL-1.0",
+          "gpxUrl": "https://sentieri.sat.tn.it/download/lp/si/si12.gpx"
         },
         {
           "sourceStageId": "SI C13S",
@@ -218,7 +230,8 @@
           "routeSlugs": [],
           "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
           "sourceProvider": "SAT",
-          "sourceLicence": "ODbL-1.0"
+          "sourceLicence": "ODbL-1.0",
+          "gpxUrl": "https://sentieri.sat.tn.it/download/lp/si/si13.gpx"
         },
         {
           "sourceStageId": "SI C14S",
@@ -233,7 +246,8 @@
           "routeSlugs": [],
           "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
           "sourceProvider": "SAT",
-          "sourceLicence": "ODbL-1.0"
+          "sourceLicence": "ODbL-1.0",
+          "gpxUrl": "https://sentieri.sat.tn.it/download/lp/si/si14.gpx"
         },
         {
           "sourceStageId": "SI C15S",
@@ -248,7 +262,8 @@
           "routeSlugs": [],
           "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
           "sourceProvider": "SAT",
-          "sourceLicence": "ODbL-1.0"
+          "sourceLicence": "ODbL-1.0",
+          "gpxUrl": "https://sentieri.sat.tn.it/download/lp/si/si15.gpx"
         },
         {
           "sourceStageId": "SI C16S",
@@ -263,7 +278,8 @@
           "routeSlugs": [],
           "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
           "sourceProvider": "SAT",
-          "sourceLicence": "ODbL-1.0"
+          "sourceLicence": "ODbL-1.0",
+          "gpxUrl": "https://sentieri.sat.tn.it/download/lp/si/si16.gpx"
         },
         {
           "sourceStageId": "SI C17S",
@@ -278,7 +294,8 @@
           "routeSlugs": [],
           "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
           "sourceProvider": "SAT",
-          "sourceLicence": "ODbL-1.0"
+          "sourceLicence": "ODbL-1.0",
+          "gpxUrl": "https://sentieri.sat.tn.it/download/lp/si/si17.gpx"
         },
         {
           "sourceStageId": "SI B01",
@@ -293,7 +310,8 @@
           "routeSlugs": [],
           "sourceUrl": "https://www.sat.tn.it/sentiero-italia/",
           "sourceProvider": "SAT",
-          "sourceLicence": "ODbL-1.0"
+          "sourceLicence": "ODbL-1.0",
+          "gpxUrl": "https://sentieri.sat.tn.it/download/lp/si/si18.gpx"
         }
       ],
       "variants": []
