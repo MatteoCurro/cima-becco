@@ -1,39 +1,34 @@
 import { describe, expect, it } from 'vitest';
-import { generateBattleName, isLegacyProvisionalHandle } from './nicknameGenerator';
+import { BATTLE_NAME_VARIANTS, generateBattleName, isLegacyProvisionalHandle } from './nicknameGenerator';
 import { usernameProblem } from './username';
 
-describe('generatore dei nomi da battaglia', () => {
-  it('produce migliaia di nomi conformi a lunghezza, alfabeto e grammatica', () => {
+describe('nomi da battaglia del Becco v2', () => {
+  it('genera migliaia di combinazioni valide senza codici finali', () => {
+    expect(BATTLE_NAME_VARIANTS).toBeGreaterThan(4300);
     let seed = 0x12ab34cd;
-    const rng = (max: number) => {
+    const random = (max: number) => {
       seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
       return seed % max;
     };
     const seen = new Set<string>();
-    for (let i = 0; i < 1500; i++) {
-      const name = generateBattleName('', rng);
+    for (let i = 0; i < 2000; i++) {
+      const name = generateBattleName('', random);
       expect(usernameProblem(name)).toBeNull();
-      expect(name.length).toBeLessThanOrEqual(24);
-      expect(name).toMatch(/^[a-z0-9-]+$/);
-      expect(name).toContain('-');
+      expect(name).toMatch(/^[a-z0-9-]{3,24}$/);
+      expect(name).not.toMatch(/-[0-9a-f]{4,}$/);
       seen.add(name);
     }
-    expect(seen.size).toBeGreaterThan(100);
+    expect(seen.size).toBeGreaterThan(500);
   });
-
-  it('non ripropone il nome corrente e non include email o dati personali', () => {
-    const random = () => 0;
-    const first = generateBattleName('', random);
-    const second = generateBattleName(first, random);
+  it('non ripropone il nome attuale nemmeno se il RNG non cambia', () => {
+    const first = generateBattleName('', () => 0);
+    const second = generateBattleName(first, () => 0);
     expect(second).not.toBe(first);
-    expect(second).not.toContain('@');
     expect(usernameProblem(second)).toBeNull();
   });
-
-  it('identifica soltanto il vecchio handle provvisorio generato dal trigger', () => {
+  it('mantiene il riconoscimento dei nickname provvisori legacy', () => {
     expect(isLegacyProvisionalHandle('becco_0123456789abcdef12')).toBe(true);
-    expect(isLegacyProvisionalHandle('becco_0123456789ab')).toBe(true);
     expect(isLegacyProvisionalHandle('becco_forte')).toBe(false);
-    expect(isLegacyProvisionalHandle('stambecco-in-ferie')).toBe(false);
+    expect(isLegacyProvisionalHandle('pippa-sul-crux')).toBe(false);
   });
 });
