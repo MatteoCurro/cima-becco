@@ -1,0 +1,89 @@
+name: PAT SIAT official Tracciati alpini source ZIP schema G0
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - scripts/pilot_pat_siat_alpine_source_v1.py
+      - tests/test_pilot_pat_siat_alpine_source_v1.py
+      - .github/workflows/test-pat-siat-alpine-trails-source-g0-v1.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/pilot_pat_siat_alpine_source_v1.py
+      - tests/test_pilot_pat_siat_alpine_source_v1.py
+      - .github/workflows/test-pat-siat-alpine-trails-source-g0-v1.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: cima-pat-siat-alpine-g0-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline original ZIP / DBF source-schema and safety tests
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_pilot_pat_siat_alpine_source_v1.py' -v
+          python -m compileall -q scripts/pilot_pat_siat_alpine_source_v1.py
+          test -z "$(git status --porcelain -- public/ src/)"
+
+  source-real:
+    if: github.event_name == 'pull_request' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Inspect bounded official PAT SIAT Shapefile source as original
+        run: |
+          python scripts/pilot_pat_siat_alpine_source_v1.py \
+            --out build/trail-pat-siat-g0-source-audit
+      - name: Preserve original-source SHA and no-publication G0 gates
+        run: |
+          python - <<'PY'
+          import json
+          from hashlib import sha256
+          from pathlib import Path
+          root=Path("build/trail-pat-siat-g0-source-audit")
+          d=json.loads((root/"pat-siat-original-schema-audit-g0.json").read_text())
+          b=(root/"source-pat-tracciati-alpini.zip").read_bytes()
+          a=d["audit"]
+          assert d["releaseChannel"]=="PAT_SIAT_ALPINE_TRAILS_SHAPEFILE_SCHEMA_G0_V1"
+          assert sha256(b).hexdigest()==a["sourceArchiveSha256"]
+          assert d["source"]["datasetId"]=="p_TN:f3547bc8-bf1e-4731-85d2-2084d1f4ba07"
+          assert d["source"]["metadataRevisionDate"]=="2026-06-04"
+          assert d["quality"]["routingAllowed"] is False
+          assert d["quality"]["publicationAllowed"] is False
+          assert d["quality"]["SA_SAA_VFCurrentClassificationVerified"] is False
+          assert a["sourceCurrentSA_SAA_VFSubtypeVerified"] is False
+          assert a["sourceTableFieldsVerified"] is True
+          assert len(a["sourceDbfTables"])>=1
+          assert any(len(x["originalFields"])>=1 for x in a["sourceDbfTables"])
+          print("PAT official SIAT G0 original source schema:", [
+              {"dbf":x["originalDbfFilename"],
+               "recordCount":x["recordCountReportedByOriginalHeader"],
+               "fields":[y["originalName"] for y in x["originalFields"]]}
+              for x in a["sourceDbfTables"]])
+          PY
+          test -z "$(git status --porcelain -- public/ src/)"
+      - name: Preserve original binary source and schema audit for 14 days, never publish
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pat-siat-original-alpine-source-g0
+          path: build/trail-pat-siat-g0-source-audit/
+          retention-days: 14
+          if-no-files-found: warn
