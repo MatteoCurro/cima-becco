@@ -73,7 +73,7 @@ def find_main_table(tables,project,subroute=None):
     candidates=[]
     for table in tables:
         head=" ".join(" ".join(row) for row in table[:2]).casefold()
-        if not ("tappa" in head and ("distan" in head or "dislivello" in head)):
+        if not (re.search(r"tapp[ae]",head) and ("distan" in head or "dislivello" in head)):
             continue
         numbered=[r for r in table if r and re.fullmatch(r"\d{1,2}",r[0])]
         if project=="alta-via-del-porfido" and len(numbered)==4:
