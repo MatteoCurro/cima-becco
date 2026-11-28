@@ -54,6 +54,43 @@ describe('auth', () => {
     expect(signupCall[0]).toContain(`redirect_to=${encodeURIComponent(window.location.origin)}`);
   });
 
+  it('asks an invited account to choose a password even after the invite hash was consumed', async () => {
+    vi.resetModules();
+    const invitedAuth = await import('./auth');
+    const invitedUser = { ...USER, invited_at: '2026-11-28T20:00:00Z', user_metadata: { email_verified: true } };
+    const fetchMock = mockApi({
+      '/auth/v1/token': () => json({ ...SESSION, user: invitedUser }),
+      '/auth/v1/user': (init) => init?.method === 'PUT'
+        ? json({ ...invitedUser, user_metadata: { profile_setup_completed: true } })
+        : json(invitedUser),
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    await invitedAuth.logIn('r@x.com', 'password123');
+    const { result } = renderHook(() => invitedAuth.usePasswordRecovery());
+    await waitFor(() => expect(result.current).toBe(true));
+
+    await invitedAuth.finishPasswordReset('new-strong-password123');
+    const call = fetchMock.mock.calls.find(([url, init]) =>
+      String(url).includes('/auth/v1/user') && init?.method === 'PUT',
+    ) as unknown as [string, RequestInit];
+    expect(JSON.parse(String(call[1].body))).toMatchObject({
+      password: 'new-strong-password123',
+      data: { profile_setup_completed: true },
+    });
+    await waitFor(() => expect(result.current).toBe(false));
+  });
+
+  it('recognizes invitation token links as password setup, not ordinary navigation', async () => {
+    window.location.hash = '#access_token=sample&type=invite';
+    vi.resetModules();
+    const invitedAuth = await import('./auth');
+    const { result } = renderHook(() => invitedAuth.usePasswordRecovery());
+    expect(result.current).toBe(true);
+    invitedAuth.clearPasswordRecovery();
+    await waitFor(() => expect(result.current).toBe(false));
+    window.location.hash = '#';
+  });
+
   it('emails a password-reset link to the canonical site', async () => {
     const fetchMock = mockApi({ '/auth/v1/recover': () => json({}, 200) });
     vi.stubGlobal('fetch', fetchMock);

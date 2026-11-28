@@ -381,9 +381,9 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
 }
 
 /**
- * Where a reset-password email lands: the link opens a recovery session
- * (usePasswordRecovery), so this only collects the new password — the
- * visitor is already signed in when it closes.
+ * Completa inviti e recuperi password. Un account invitato può avere una
+ * sessione valida ma non aver ancora scelto una password: il form usa
+ * updateUser sul proprio JWT, senza richiedere la password precedente.
  */
 export function SetPasswordModal({ onClose }: { onClose: () => void }) {
   const [password, setPassword] = useState('');
@@ -407,11 +407,11 @@ export function SetPasswordModal({ onClose }: { onClose: () => void }) {
 
   return (
     <Modal
-      title="Choose a new password"
+      title="Imposta la password"
       onClose={onClose}
       footer={
         <button type="button" className="btn btn-dark" disabled={busy || !ready} onClick={() => void submit()}>
-          {busy ? 'Saving…' : 'Set new password'}
+          {busy ? 'Salvataggio…' : 'Salva la password'}
         </button>
       }
     >
@@ -422,28 +422,28 @@ export function SetPasswordModal({ onClose }: { onClose: () => void }) {
           if (ready && !busy) void submit();
         }}
       >
-        <p className="profile-note">Your reset link already signed you in — pick a new password and you're done.</p>
+        <p className="profile-note">Hai aperto un invito o un link di recupero: la sessione è già stata verificata. Scegli una password personale per accedere anche in futuro. Il profilo resta privato per impostazione predefinita.</p>
         <label className="field">
-          New password
+          Nuova password
           <input
             type="password"
             autoComplete="new-password"
-            placeholder="8 characters or more"
+            placeholder="Almeno 8 caratteri"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
           />
         </label>
         <label className="field">
-          Confirm password
+          Conferma password
           <input
             type="password"
             autoComplete="new-password"
-            placeholder="Same password again"
+            placeholder="Ripeti la password"
             value={confirm}
             onChange={(event) => setConfirm(event.target.value)}
           />
         </label>
-        {confirm && confirm !== password && <p className="review-error">Passwords do not match.</p>}
+        {confirm && confirm !== password && <p className="review-error">Le password non coincidono.</p>}
         {error && <p className="review-error">{error}</p>}
       </form>
     </Modal>

@@ -1,10 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { AuthModal } from './AuthModal';
+import { AuthModal, SetPasswordModal } from './AuthModal';
 
 const auth = vi.hoisted(() => ({
   logIn: vi.fn(async () => undefined),
   resetPasswordForEmail: vi.fn(async () => undefined),
+  finishPasswordReset: vi.fn(async () => undefined),
 }));
 const access = vi.hoisted(() => ({ enabled: true }));
 vi.mock('../lib/communityAccess', () => ({
@@ -15,7 +16,6 @@ vi.mock('../lib/auth', () => ({
   GOOGLE_CLIENT_ID: '',
   isGoogleMail: () => false,
   ...auth,
-  finishPasswordReset: vi.fn(),
   logInWithGoogle: vi.fn(),
   resendConfirmation: vi.fn(),
   signUp: vi.fn(),
@@ -65,4 +65,15 @@ describe('account email forms', () => {
     fireEvent.click(submit);
     await waitFor(() => expect(auth.resetPasswordForEmail).toHaveBeenCalledWith('ridge@example.com'));
   });
+  it('shows the invitation password form and saves it through the signed-in session', async () => {
+    const onClose = vi.fn();
+    render(<SetPasswordModal onClose={onClose} />);
+    expect(screen.getByRole('dialog', { name: 'Imposta la password' })).toBeTruthy();
+    fireEvent.change(screen.getByLabelText('Nuova password'), { target: { value: 'a-safe-password-123' } });
+    fireEvent.change(screen.getByLabelText('Conferma password'), { target: { value: 'a-safe-password-123' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Salva la password' }));
+    await waitFor(() => expect(auth.finishPasswordReset).toHaveBeenCalledWith('a-safe-password-123'));
+    await waitFor(() => expect(onClose).toHaveBeenCalledOnce());
+  });
+
 });
