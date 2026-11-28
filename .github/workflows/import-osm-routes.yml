@@ -7,6 +7,8 @@ on:
       - scripts/import_osm_routes.py
       - scripts/harvest_routes.py
       - scripts/assemble_treks.py
+      - scripts/import_trekking_stage_gpx_v1.py
+      - tests/test_import_trekking_stage_gpx_v1.py
       - scripts/trekking_source_registry_v1.json
       - scripts/trekking_stage_sources_v1.json
       - scripts/trekking_stage_editorial_it_v1.json
@@ -45,6 +47,9 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_*routes.py' -v
           python -m unittest discover -s tests -p 'test_assemble_treks.py' -v
+          python -m unittest discover -s tests -p 'test_import_trekking_stage_gpx_v1.py' -v
+      - name: Importa tappe ufficiali e geometrie GPX con cache (SAT, Balteo, GTA)
+        run: python scripts/import_trekking_stage_gpx_v1.py --write
       - name: Acquisisci un lotto geografico da OSM
         id: osm_harvest
         # Una temporanea indisponibilità Overpass non deve far perdere
@@ -60,7 +65,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -z "$(git status --porcelain -- public/data/routes-tiles/ public/data/routes-manifest.json public/data/import-status.json public/data/trekking-projects.json public/data/atlas/osm-day-hike-candidates-g0-v1.json)" ]; then
+          if [ -z "$(git status --porcelain -- public/data/routes-tiles/ public/data/routes-manifest.json public/data/import-status.json public/data/trekking-projects.json public/data/atlas/osm-day-hike-candidates-g0-v1.json public/data/atlas/official-trek-stage-harvest-v1.json public/data/trekking-tracks/)" ]; then
             echo "Nessuna modifica ai sentieri"
             exit 0
           fi
@@ -68,6 +73,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # Include anche il caso della prima cella vuota: la cartella shard può non esistere.
           git add -A public/data/routes-tiles/ public/data/routes-manifest.json public/data/import-status.json public/data/trekking-projects.json public/data/atlas/osm-day-hike-candidates-g0-v1.json
+          git add -A public/data/atlas/official-trek-stage-harvest-v1.json public/data/trekking-tracks/ 2>/dev/null || true
           if git diff --cached --quiet; then
             exit 0
           fi
