@@ -78,6 +78,8 @@ jobs:
           VITE_COMMUNITY_ACCOUNTS_ENABLED: ${{ vars.CIMABECCO_ACCOUNTS_ENABLED == 'true' && 'true' || 'false' }}
           # Hard off: routes/reviews/photos/report legacy NON hanno schema né QA.
           VITE_COMMUNITY_ARCHIVE_ENABLED: 'false'
+          # Il client Google OAuth dell'account richiede configurazione separata.
+          VITE_COMMUNITY_GOOGLE_ENABLED: 'false'
 
       - uses: actions/upload-pages-artifact@v3
         with:
