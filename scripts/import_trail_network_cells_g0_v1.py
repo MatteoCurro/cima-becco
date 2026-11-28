@@ -42,6 +42,7 @@ SHA = re.compile(r"^[0-9a-f]{64}$")
 MAX_CELLS = 8
 MAX_SOURCE_ELEMENTS = 20000
 MAX_WAYS = 10000
+CORE_FINGERPRINT_METHOD = "osm_way_core_version_timestamp_tags_nodes_geometry_v1"
 
 
 def encoded(data):
@@ -382,16 +383,33 @@ def construct(cells, originals, info, *, previous=None):
     if not isinstance(old_ways, dict):
         raise ValueError("Previous manifest way fingerprints invalid")
     new_keys, old_keys = set(way_by_id), set(old_ways)
+    method_changed = (previous is not None and
+                      previous.get("sourceWayFingerprintMethod") !=
+                      CORE_FINGERPRINT_METHOD)
+    old_quarantine = {
+        str(c["osmId"]) for c in
+        ((previous or {}).get("quarantinedSourceObjectEvidence") or [])
+        if c.get("osmType") == "way"
+    }
+    # Fingerprints of raw complete rows and of versioned topology cores are
+    # different *algorithms*. A migration between them is not 166 OSM edits!
+    # Invalidate historical delta comparisons until a consistent baseline
+    # exists; still record genuine recovery from previously held source IDs.
     delta = {
         "firstRun": previous is None,
-        "newlyObservedWays": len(new_keys-old_keys),
-        "noLongerObservedWays": len(old_keys-(new_keys | held_way_ids)),
-        "previousWaysNowQuarantined": len(old_keys & held_way_ids),
+        "fingerprintSchemaMigration": method_changed,
+        "comparisonAvailable": not method_changed,
+        "newlyObservedWays": None if method_changed else len(new_keys-old_keys),
+        "noLongerObservedWays": None if method_changed else
+            len(old_keys-(new_keys | held_way_ids)),
+        "previousWaysNowQuarantined": None if method_changed else
+            len(old_keys & held_way_ids),
         "quarantinedSourceWays": len(held_way_ids),
-        "changedSourceWays": sum(way_by_id[k] != old_ways[k]
-                                 for k in (new_keys & old_keys)),
-        "unchangedSourceWays": sum(way_by_id[k] == old_ways[k]
-                                   for k in (new_keys & old_keys)),
+        "changedSourceWays": None if method_changed else
+            sum(way_by_id[k] != old_ways[k] for k in (new_keys & old_keys)),
+        "unchangedSourceWays": None if method_changed else
+            sum(way_by_id[k] == old_ways[k] for k in (new_keys & old_keys)),
+        "recoveredFromPriorQuarantine": len(new_keys & old_quarantine),
         "disappearanceDoesNotMeanOSMDeletion": True,
     }
     original_holders = Counter(c for holders in membership.values() for c in holders)
@@ -441,7 +459,7 @@ def construct(cells, originals, info, *, previous=None):
         "quarantinedSourceObjectCount": len(conflicts),
         "auxiliaryOriginalMetadataDifferences": aux[:100],
         "auxiliaryOriginalMetadataDifferenceCount": len(aux),
-        "sourceWayFingerprintMethod": "OSM_version_timestamp_tags_nodes_full_geometry",
+        "sourceWayFingerprintMethod": CORE_FINGERPRINT_METHOD,
         "quality": {
             "gate": "G0", "routingAllowed": False,
             "safetyVerified": False, "traversabilityVerified": False,
