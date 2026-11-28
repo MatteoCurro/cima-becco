@@ -67,8 +67,15 @@ class MeranoStages(unittest.TestCase):
         self.assertEqual(out["sourceFactsMethod"],
                          "publisher_individual_stage_metric_labels")
         self.assertNotIn("geometryPath",out)
-        with self.assertRaisesRegex(ValueError,"disagrees"):
-            imp.parse_detail(first,details(first).replace(b"Montaccio</p>",b"Merano</p>"))
+        alternative=imp.parse_detail(first,details(first).replace(
+            b"Capanne di Fuori - Ulvas - Cresta - Montaccio",
+            b"Capanne di Fuori - Ulvas - Cresta - Nuova Destinazione").replace(
+            b"<p>Montaccio</p>",b"<p>Nuova Destinazione</p>"))
+        self.assertTrue(alternative["sourceIndexEndpointDifference"])
+        self.assertEqual(alternative["sourceIndexTo"],"Montaccio")
+        with self.assertRaisesRegex(ValueError,"own itinerary disagree"):
+            imp.parse_detail(first,details(first).replace(
+                b"<p>Montaccio</p>",b"<p>Nuova Destinazione</p>"))
 
     def test_live_source_outage_cannot_demote_previously_verified_dossier(self):
         first=imp.discover_index(index())[0]
