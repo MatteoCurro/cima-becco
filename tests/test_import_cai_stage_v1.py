@@ -101,6 +101,17 @@ class CaiStagesTests(unittest.TestCase):
         self.assertGreater(result["distanceKmDerived"],2.0)
         self.assertEqual(len(result["sha256OfficialGeojson"]),64)
         self.assertEqual(result["gainMDerived"],50)
+        # Map height zero can be a placeholder: never display a fake flat hike.
+        flat=json.loads(json.dumps(feature))
+        for part in flat["geometry"]["coordinates"]:
+            for coord in part:
+                coord[2]=0
+        nodata=('<a class="wm_download_link--generate" '
+                'data-track-feature="'+escape(json.dumps(flat),quote=True)+
+                '" data-track-name="SI Z001">Download GPX</a>').encode()
+        low=cai.official_embedded_geojson(row,nodata)
+        self.assertFalse(low["elevationAvailable"])
+        self.assertIsNone(low["gainMDerived"])
         with self.assertRaisesRegex(ValueError,"unique matching"):
             cai.official_embedded_geojson(
                 {**row,"sourceStageId":"SI Z002"},html)
