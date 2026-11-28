@@ -38,7 +38,8 @@ jobs:
           test -z "$(git status --porcelain -- public/ src/)"
 
   pilot-real:
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    # Source-only G0 read pilot is safe to run on PR; validate real service before merging.
+    if: github.event_name == 'pull_request' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     needs: contract
     runs-on: ubuntu-latest
     timeout-minutes: 11
