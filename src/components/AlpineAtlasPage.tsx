@@ -35,6 +35,9 @@ interface TrekSourceStage {
   sourceStageId: string;
   number: number;
   type: 'source_published_stage'|'documented_variant';
+  slug: string;
+  trekSlug: string;
+  title: string;
   from?: string;
   to?: string;
   variantLabel?: string;
@@ -45,6 +48,22 @@ interface TrekSourceStage {
   gpxUrl?: string;
   sourceUrl: string;
   sourceProvider?: string;
+  previousStageSlug?: string|null;
+  nextStageSlug?: string|null;
+  mainStageSlug?: string|null;
+  hasSourceNameContinuityReview?: boolean;
+  editorial?: {
+    description:string;
+    planning:string;
+    passages:string[];
+    sourceDiscrepancy?:string|null;
+    authoredLanguage:string;
+  };
+  quality?: {
+    stageIdentitySourceDocumented:boolean;
+    sourceStageGraphJoinVerified:boolean;
+    openingAndSafetyCurrent:boolean;
+  };
 }
 interface TrekProject {
   slug: string;
@@ -53,6 +72,7 @@ interface TrekProject {
   description: string;
   region?: string;
   source?: {url:string;provider:string;license:string;checkedOn?:string};
+  editorial?: {overview:string;planning:string;authoredLanguage:string;sourceBasis:string;notLiveConditions:boolean};
   metrics?: {publishedStages?:number;publishedVariants?:number;
     publishedDistanceKmApprox?:number;publishedDistanceKmLowerBound?:number;
     publishedStart?:string;publishedEnd?:string;publishedSections?:number};
@@ -72,19 +92,20 @@ const EMPTY_TREKS: TreksDataset = { generatedAt: null, projects: [] };
 const EMPTY_PLACES: AlpinePlace[] = [];
 type Section = 'rifugi' | 'bivacchi' | 'borghi' | 'trekking';
 
-function parseAtlas(hash: string): { section: Section; slug: string | null } {
-  // Permalink progetto trekking oppure vecchio link dell'Atlante.
+function parseAtlas(hash: string): { section: Section; slug: string | null; stageSlug: string|null } {
+  // I permalink /trekking/:trek/:tappa hanno HTML autonomo in build SEO.
   if(!hash){
     const base=import.meta.env.BASE_URL;
     if(window.location.pathname.startsWith(base)){
       const parts=window.location.pathname.slice(base.length).split('/').filter(Boolean);
-      if(parts[0]==='trekking'&&parts[1])return {section:'trekking',slug:parts[1]};
-      if(parts[0]==='comuni')return {section:'borghi',slug:parts[1]??null};
+      if(parts[0]==='trekking'&&parts[1])return {
+        section:'trekking',slug:parts[1],stageSlug:parts[2]??null};
+      if(parts[0]==='comuni')return {section:'borghi',slug:parts[1]??null,stageSlug:null};
     }
   }
   const path = hash.replace(/^#atlante\/?/, '').split('/').filter(Boolean);
   const section = path[0] === 'borghi' || path[0] === 'bivacchi' || path[0] === 'trekking' ? path[0] : 'rifugi';
-  return { section, slug: path[1] ?? null };
+  return {section,slug:path[1]??null,stageSlug:path[2]??null};
 }
 
 const sectionLabels: Record<Section,string> = { rifugi:'RIFUGI',bivacchi:'BIVACCHI',borghi:'PAESI',trekking:'TREKKING A TAPPE' };
@@ -329,6 +350,87 @@ export function PlaceDetail({ place, onBack }: { place: AlpinePlace; onBack: str
   </DetailLayout>;
 }
 
+function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) {
+  const parentHref=`${import.meta.env.BASE_URL}trekking/${encodeURIComponent(trek.slug)}/`;
+  const stageHref=(slug:string)=>`${parentHref}${encodeURIComponent(slug)}/`;
+  const isVariant=stage.type==='documented_variant';
+  const previous=trek.documentedStages?.find(item=>item.slug===stage.previousStageSlug);
+  const next=trek.documentedStages?.find(item=>item.slug===stage.nextStageSlug);
+  const main=trek.documentedStages?.find(item=>item.slug===stage.mainStageSlug);
+  const variants=!isVariant?(trek.documentedVariants??[]).filter(item=>item.number===stage.number):[];
+  const ordinal=stage.number;
+  useEffect(()=>{track('trek_stage_view',trek.slug+':'+stage.slug);},[trek.slug,stage.slug]);
+  const lengthUnknown=true;
+  return <DetailLayout
+    backHref={parentHref}
+    backLabel={"Torna a "+trek.title}
+    className="cb-trek-profile"
+    sidebarLabel="Tappa e fonti"
+    sidebar={<section className="cb-location-section" aria-label="Documentazione tappa">
+      <p className="cb-atlas-eyebrow">SCHEDA TAPA · FONTE SAT</p>
+      <h2>{stage.sourceStageId}</h2>
+      <p><strong>Ambito:</strong> {trek.stageScope||trek.region||"Trekking documentato"}</p>
+      <p><strong>Provenienza:</strong> {stage.sourceProvider||trek.source?.provider||"Fonte dell'itinerario"}</p>
+      <p><a href={stage.sourceUrl} target="_blank" rel="noopener noreferrer">Descrizione originale della fonte ↗</a></p>
+      {stage.gpxUrl&&<p><a href={stage.gpxUrl} target="_blank" rel="noopener noreferrer">GPX originale della tappa ↗</a></p>}
+      <p className="cb-location-muted-note">I passaggi sono trascritti come località della fonte, non come una traccia cartografica continua verificata da Cima Becco.</p>
+    </section>}
+  >
+    <header className="cb-location-hero">
+      <figure className="cb-trek-hero-art" aria-label="Illustrazione topografica, non fotografia della tappa"><span>{isVariant?'VARIANTE':'TAPPA'} {ordinal}</span></figure>
+      <div className="cb-location-hero-copy">
+        <span className="cb-atlas-kind cb-atlas-kind--trek">{isVariant?'VARIANTE DOCUMENTATA':'TAPPA DOCUMENTATA'} · {stage.sourceStageId}</span>
+        <h1>{stage.title}</h1>
+        <p className="cb-location-lead">{stage.from&&stage.to?stage.from+' → '+stage.to:trek.title}</p>
+        <p className="cb-location-story">{stage.editorial?.description??'Dati in aggiornamento: consulta la fonte originale.'}</p>
+        <DetailMetrics label="Dati SAT della tappa" items={[
+          ...(typeof stage.reportedDurationMinutes==='number'?[{label:'Tempo effettivo, fonte',value:Math.floor(stage.reportedDurationMinutes/60)+' h '+String(stage.reportedDurationMinutes%60).padStart(2,'0')+' min'}]:[]),
+          ...(typeof stage.reportedGainM==='number'?[{label:'Salita riportata',value:'+'+stage.reportedGainM+' m'}]:[]),
+          ...(typeof stage.reportedLossM==='number'?[{label:'Discesa riportata',value:'-'+stage.reportedLossM+' m'}]:[]),
+          ...(stage.reportedDifficulty?[{label:'Difficoltà originale',value:stage.reportedDifficulty}]:[]),
+          {label:'Identificativo fonte',value:stage.sourceStageId},
+        ]}/>
+        {lengthUnknown&&<p className="cb-location-muted-note">La lunghezza della singola tappa non è stata calcolata: il link GPX rimanda alla traccia ufficiale, senza inventare chilometri.</p>}
+        {stage.editorial?.sourceDiscrepancy&&<p className="cb-location-alert">Dati di fonte da confrontare: {stage.editorial.sourceDiscrepancy}</p>}
+        <p className="cb-location-alert">Tempi e difficoltà sono dati pubblicati dalla SAT, non una garanzia attuale di condizioni, accessibilità o percorribilità. Verifica chiusure, meteo, acqua e appoggi prima di partire.</p>
+      </div>
+    </header>
+    <DetailJumpNav items={[
+      {id:'cb-trek-stage-passages',label:'Passaggi',icon:'route'},
+      {id:'cb-trek-stage-planning',label:'Organizzazione',icon:'compass'},
+      {id:'cb-trek-stage-navigation',label:'Le altre tappe',icon:'route'},
+    ]}/>
+    <section id="cb-trek-stage-passages" className="cb-detail-group cb-location-section cb-location-dossier">
+      <DetailSectionHeading kicker="01 / SVILUPPO" title="DAL PUNTO DI PARTENZA ALL’ARRIVO."
+        description="Sequenza di luoghi documentata dalla fonte. I nomi dei passaggi non sono punti GPS certificati né dichiarazioni di accesso."/>
+      <p>{stage.editorial?.description}</p>
+      <h3>Luoghi e passaggi citati dalla SAT</h3>
+      <ol>{(stage.editorial?.passages??[]).map((name,i)=><li key={name+'-'+i}>{name}</li>)}</ol>
+    </section>
+    <section id="cb-trek-stage-planning" className="cb-detail-group cb-location-section cb-location-dossier">
+      <DetailSectionHeading kicker="02 / PIANIFICAZIONE" title="COME LEGGERE QUESTA TAPPA."
+        description="Indicazioni editoriali basate sulla descrizione di fonte, distinte dalle condizioni in tempo reale."/>
+      <p>{stage.editorial?.planning}</p>
+      {stage.hasSourceNameContinuityReview&&<p className="cb-location-muted-note">La denominazione del luogo di inizio differisce da quella della tappa precedente: verificare il collegamento sulla fonte originale.</p>}
+      {stage.quality?.sourceStageGraphJoinVerified===false&&<p className="cb-location-muted-note">L’identità tra questa tappa e singole relation OSM non è ancora verificata: nessun percorso combinato viene proposto automaticamente.</p>}
+      <p><a href={stage.sourceUrl} rel="noopener noreferrer" target="_blank">Leggi la documentazione ufficiale SAT ↗</a>
+        {stage.gpxUrl&&<> · <a href={stage.gpxUrl} rel="noopener noreferrer" target="_blank">Apri la traccia GPX originale ↗</a></>}</p>
+    </section>
+    <section id="cb-trek-stage-navigation" className="cb-detail-group cb-location-section cb-location-dossier">
+      <DetailSectionHeading kicker="03 / CONTINUA" title="NAVIGA L’INTERO TREKKING."
+        description="L'ordine indica la successione pubblicata dalla fonte; non certifica il raccordo geometrico fra i capi tappa."/>
+      <div className="cb-atlas-routes">
+        {previous&&<a href={stageHref(previous.slug)}>← Tappa precedente · {previous.number}: {previous.from} – {previous.to}</a>}
+        {main&&<a href={stageHref(main.slug)}>Tappa principale {main.number} · {main.from} – {main.to} ↗</a>}
+        <a href={parentHref}>Riepilogo di tutte le tappe · {trek.title} ↗</a>
+        {next&&<a href={stageHref(next.slug)}>Tappa successiva → {next.number}: {next.from} – {next.to}</a>}
+        {variants.map(item=><a key={item.slug} href={stageHref(item.slug)}>Variante documentata: {item.variantLabel} ↗</a>)}
+      </div>
+    </section>
+    <footer className="cb-location-credits">Testi originali Cima Becco basati sulla documentazione della SAT. Dati di percorso e GPX: © Società degli Alpinisti Tridentini (SAT), ODbL. L’ordine delle tappe non attesta la continuità fisica fra i loro tracciati.</footer>
+  </DetailLayout>;
+}
+
 function TrekDetail({ trek, onBack }: { trek: TrekProject; onBack: string }) {
   const [previewRoutes, setPreviewRoutes] = useState<Route[]>([]);
   const [loading, setLoading] = useState(true);
@@ -366,6 +468,7 @@ function TrekDetail({ trek, onBack }: { trek: TrekProject; onBack: string }) {
             <h1>{trek.title}</h1>
             <p className="cb-location-lead">{trek.slogan}</p>
             <p className="cb-location-story">{trek.description}</p>
+            {trek.editorial?.planning&&<p className="cb-location-story">{trek.editorial.planning}</p>}
             <AtlasDossierBlocks record={trek.atlas ?? {}} placement="alerts"/>
             <DetailMetrics label="Dati del trekking" items={[
               {label:'Tappe secondo la fonte',value:trek.metrics?.publishedStages ?? trek.documentedStages?.length ?? 'Non indicate'},
@@ -399,7 +502,9 @@ function TrekDetail({ trek, onBack }: { trek: TrekProject; onBack: string }) {
             {trek.stageScope&&<p className="cb-location-muted-note">Ambito dell'elenco: {trek.stageScope}</p>}
             <div className="cb-atlas-routes">{(trek.documentedStages??[]).map(stage=>
               <div key={stage.sourceStageId} className="cb-trek-stage-entry">
-                <strong>TAPPA {stage.number} · {stage.sourceStageId}</strong>
+                <a href={`${import.meta.env.BASE_URL}trekking/${encodeURIComponent(trek.slug)}/${encodeURIComponent(stage.slug)}/`}>
+                  <strong>TAPPA {stage.number} · {stage.sourceStageId} ↗</strong>
+                </a>
                 {stage.from&&stage.to&&<p>{stage.from} → {stage.to}</p>}
                 {(stage.reportedDurationMinutes!==undefined||stage.reportedGainM!==undefined||
                   stage.reportedLossM!==undefined||stage.reportedDifficulty)&&
@@ -414,7 +519,9 @@ function TrekDetail({ trek, onBack }: { trek: TrekProject; onBack: string }) {
               </div>)}
               {(trek.documentedVariants??[]).map(stage=>
                 <div key={stage.sourceStageId} className="cb-trek-stage-entry">
-                  <strong>VARIANTE TAPPA {stage.number} · {stage.variantLabel}</strong>
+                  <a href={`${import.meta.env.BASE_URL}trekking/${encodeURIComponent(trek.slug)}/${encodeURIComponent(stage.slug)}/`}>
+                    <strong>VARIANTE TAPPA {stage.number} · {stage.variantLabel} ↗</strong>
+                  </a>
                   <a href={stage.sourceUrl} target="_blank" rel="noopener noreferrer">Fonte e variante ↗</a>
                   {stage.gpxUrl&&<a href={stage.gpxUrl} target="_blank" rel="noopener noreferrer"> GPX della variante ↗</a>}
                 </div>)}
@@ -445,7 +552,7 @@ export function AlpineAtlasPage() {
   const [treks,setTreks] = useState<TreksDataset>(EMPTY_TREKS);
   const [query,setQuery] = useState('');
   const [visible,setVisible] = useState(36);
-  const {section,slug}=parseAtlas(hash);
+  const {section,slug,stageSlug}=parseAtlas(hash);
   usePageTitle(sectionLabels[section] + ' · Cima Becco');
   useEffect(()=>{
     if(section==='trekking'||window.location.pathname.includes('/comuni/'))return;
@@ -472,13 +579,16 @@ export function AlpineAtlasPage() {
   const place=slug?data.places.find(p=>(p.slug===slug||canonicalAtlasSlug(p)===slug) && atlasCategory(p.kind)===section &&
     (!window.location.pathname.includes('/comuni/') || p.subtype==='italian_municipality')):null;
   const trek=slug?treks.projects.find(p=>p.slug===slug):null;
+  const trekStage=trek&&stageSlug ? [...(trek.documentedStages??[]),...(trek.documentedVariants??[])]
+    .find(s=>s.slug===stageSlug):null;
   return <div className="cb-atlas-page">
     <SiteHeader sticky/>
     {!slug && <ExploreNavigation active={section==='trekking'?'trekking':section==='borghi'?'paesi':section}/>}
     <main className={slug ? 'cb-atlas-shell cb-atlas-shell--detail' : 'cb-atlas-shell'}>
       {!slug && <div className="cb-atlas-overline">CIMA BECCO / ESPLORA</div>} 
       {place ? <PlaceDetail place={place} onBack={`#atlante/${section}`}/>
-        : trek ? <TrekDetail trek={trek} onBack="#atlante/trekking"/>
+        : trek&&trekStage ? <TrekStageDetail trek={trek} stage={trekStage}/>
+        : trek&&!stageSlug ? <TrekDetail trek={trek} onBack="#atlante/trekking"/>
         : slug ? <div className="cb-atlas-empty"><h1>Questa tappa ci sfugge.</h1><p>Il dato non è ancora disponibile in questo atlante.</p><a href={`#atlante/${section}`}>Vai all'elenco</a></div>
         : <>
           <div className="cb-atlas-intro">
