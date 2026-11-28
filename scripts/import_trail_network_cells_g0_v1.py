@@ -4,8 +4,8 @@
 Reuses import_trail_network_v1.build_graph, parse_way, parse_relation, fetch_osm.
 Each Overpass response is an immutable per-cell snapshot named by SHA-256.
 A combined graph is DERIVED from full source ways (not geometry-clipped ways);
-duplicated OSM objects are accepted only if the *complete original object*
-matches across cells. Connectivity uses shared OSM node IDs only.
+duplicated OSM objects require exact versioned topology cores across cells;
+auxiliary response-field differences remain audited with raw source variants. Connectivity uses shared OSM node IDs only.
 
 Running without --fetch-missing/--refresh makes ZERO network requests. Replaying
 the same cached sources makes byte-identical outputs. On a source change, retain
@@ -337,6 +337,106 @@ def _components_and_endpoints(segments):
     }, node_to_way
 
 
+def _adjacent_border(a, b):
+    """Return a common cell border, not a claimed on-the-ground connection."""
+    s1, w1, n1, e1 = a["bbox"]
+    s2, w2, n2, e2 = b["bbox"]
+    if (abs(e1-w2) < 1e-9 or abs(e2-w1) < 1e-9) and min(n1,n2)>max(s1,s2):
+        return {"axis":"longitude", "value":e1 if abs(e1-w2)<1e-9 else e2,
+                "from":max(s1,s2), "to":min(n1,n2)}
+    if (abs(n1-s2) < 1e-9 or abs(n2-s1) < 1e-9) and min(e1,e2)>max(w1,w2):
+        return {"axis":"latitude", "value":n1 if abs(n1-s2)<1e-9 else n2,
+                "from":max(w1,w2), "to":min(e1,e2)}
+    return None
+
+
+def _boundary_network_audit(cells, segments, way_membership, conflicts):
+    """Only original node-ID observations; close geometry NEVER joins nodes.
+
+    The Overpass way geometry contains the full way, even outside the queried
+    bbox. Border-near observations are therefore filtered by original vertex
+    position and the exact shared border, not by arbitrary cell membership.
+    """
+    from import_osm_routes import haversine
+
+    pos = {}
+    by_cell = defaultdict(set)
+    node_ways_by_cell = defaultdict(lambda: defaultdict(set))
+    degree = Counter()
+    for edge in segments:
+        way = int(edge["sourceIds"]["osmWay"].split("/")[1])
+        ids, points = edge["osmNodeIds"], edge["geometry"]["coordinates"]
+        if len(ids) != len(points):
+            raise ValueError("Node/geometry drift in cross-border audit")
+        for node, point in zip(ids,points):
+            if node in pos and pos[node] != point:
+                raise ValueError("Same node ID has conflicting source geometry")
+            pos[node] = point
+            for cell in way_membership[way]:
+                by_cell[cell].add(node)
+                node_ways_by_cell[node][cell].add(way)
+        for left, right in zip(ids, ids[1:]):
+            if left != right:
+                degree[left] += 1
+                degree[right] += 1
+
+    pairs = []
+    for i, a in enumerate(cells):
+        for b in cells[i+1:]:
+            border = _adjacent_border(a,b)
+            if border is None:
+                continue
+            ida, idb = a["id"], b["id"]
+            shared_ways = sorted(
+                way for way, cell_ids in way_membership.items()
+                if ida in cell_ids and idb in cell_ids)
+            candidate_nodes = sorted(by_cell[ida] | by_cell[idb])
+
+            def on_border(node):
+                lon, lat = pos[node]
+                if border["axis"] == "longitude":
+                    if not border["from"] <= lat <= border["to"]:
+                        return False
+                    target = [border["value"],lat]
+                else:
+                    if not border["from"] <= lon <= border["to"]:
+                        return False
+                    target = [lon,border["value"]]
+                return haversine([lon,lat],target) <= 40.0
+
+            near = [n for n in candidate_nodes if on_border(n)]
+            exact_shared = [n for n in near if (
+                n in by_cell[ida] and n in by_cell[idb])]
+            cross_way_junctions = []
+            for n in exact_shared:
+                wa=node_ways_by_cell[n][ida]
+                wb=node_ways_by_cell[n][idb]
+                # One repeated way is not evidence of a junction between ways.
+                if any(x != y for x in wa for y in wb):
+                    cross_way_junctions.append(n)
+            terminals = [n for n in near if degree[n] == 1]
+            conflicting = sorted(x["osmId"] for x in conflicts if any(
+                ida in v["cellIds"] and idb in v["cellIds"]
+                for v in x["variants"]))
+            pairs.append({
+                "cells":[ida,idb], "commonBorder":border,
+                "sharedOriginalWayIdCount":len(shared_ways),
+                "sharedOriginalWayIdSamples":shared_ways[:12],
+                "sharedOSMNodeIdNearBorderCount":len(exact_shared),
+                "exactCrossWayOSMNodeIdNearBorderCount":len(cross_way_junctions),
+                "exactCrossWayOSMNodeIdsSample":cross_way_junctions[:12],
+                "degreeOneSourceNodeNearBorderReviewCount":len(terminals),
+                "degreeOneSourceNodeIdsSample":terminals[:12],
+                "quarantinedObjectIdCount":len(conflicting),
+                "sourceBorderDistanceThresholdM":40,
+                "allGeometryOnlyCandidates":True,
+                "nearBorderMeansPathDiscontinuity":False,
+                "nodeProximityCreatesGraphJoin":False,
+                "accessOrRoutingVerified":False,
+            })
+    return pairs
+
+
 def construct(cells, originals, info, *, previous=None):
     """Source-only aggregate graph and delta; deterministic for same sources."""
     if set(originals) != {c["id"] for c in cells} or set(info) != set(originals):
@@ -348,14 +448,23 @@ def construct(cells, originals, info, *, previous=None):
     at = max(x["acquiredAtUtc"] for x in info.values())
     # build_graph is already fully tested for same-node topology and ferrata
     # conservatism, so rerun it on the UNION of original complete ways.
-    first = cells[0]["bbox"]
-    graph = build_graph(combined, first, at=at, max_ways=MAX_WAYS)
+    # The graph covers the UNION of cells; never label it with the first
+    # alphabetically sorted cell's bbox (a misleading historical QA field).
+    extent = [
+        min(c["bbox"][0] for c in cells),
+        min(c["bbox"][1] for c in cells),
+        max(c["bbox"][2] for c in cells),
+        max(c["bbox"][3] for c in cells),
+    ]
+    graph = build_graph(combined, extent, at=at, max_ways=MAX_WAYS)
     if graph["releaseChannel"] != SOURCE_CHANNEL or graph["isPublished"] is not False:
         raise ValueError("Source graph changed its G0 contract")
     graph_source_sha = digest(canonical_source_json(combined).encode("utf-8"))
     if graph["sourceSnapshotSha256"] != graph_source_sha:
         raise ValueError("Derived combined graph source SHA mismatch")
     topo, node_to_way = _components_and_endpoints(graph["segments"])
+    border_pairs = _boundary_network_audit(
+        cells, graph["segments"], membership, conflicts)
     # A node recorded by a *single duplicate way* in two cells is NOT
     # cross-way evidence. Require at least two distinct original way IDs.
     cross_cell_nodes = []
@@ -383,6 +492,12 @@ def construct(cells, originals, info, *, previous=None):
     if not isinstance(old_ways, dict):
         raise ValueError("Previous manifest way fingerprints invalid")
     new_keys, old_keys = set(way_by_id), set(old_ways)
+    old_geography = {
+        (x["id"], tuple(x["bbox"]))
+        for x in ((previous or {}).get("cacheCells") or [])
+    }
+    new_geography = {(c["id"],tuple(c["bbox"])) for c in cells}
+    source_extent_changed = previous is not None and old_geography != new_geography
     method_changed = (previous is not None and
                       previous.get("sourceWayFingerprintMethod") !=
                       CORE_FINGERPRINT_METHOD)
@@ -398,6 +513,8 @@ def construct(cells, originals, info, *, previous=None):
     delta = {
         "firstRun": previous is None,
         "fingerprintSchemaMigration": method_changed,
+        "sourceGeographyChanged": source_extent_changed,
+        "newlyObservedWaysNotProofOfOSMCreation": True,
         "comparisonAvailable": not method_changed,
         "newlyObservedWays": None if method_changed else len(new_keys-old_keys),
         "noLongerObservedWays": None if method_changed else
@@ -427,6 +544,11 @@ def construct(cells, originals, info, *, previous=None):
         "relationsWithDisconnectedObservedWays": sum(
             r["topologyComponentCount"] > 1 for r in graph["routeRelations"]),
         "explicitFerrataWaySegments": graph["counts"]["ferrataSegmentsExplicit"],
+        "adjacentCellBorderPairsAudited":len(border_pairs),
+        "sourceNodeJunctionsNearCellBordersObserved":sum(
+            p["exactCrossWayOSMNodeIdNearBorderCount"] for p in border_pairs),
+        "degreeOneNodesNearCellBordersHeldForReview":sum(
+            p["degreeOneSourceNodeNearBorderReviewCount"] for p in border_pairs),
         "quarantinedConflictingWays": sum(c["osmType"] == "way" for c in conflicts),
         "quarantinedConflictingRelations": sum(c["osmType"] == "relation" for c in conflicts),
         "duplicateWaysWithOnlyAuxMetadataDifferences": sum(
@@ -454,6 +576,8 @@ def construct(cells, originals, info, *, previous=None):
         "wayObservationCells": {str(k): sorted(v) for k, v in sorted(membership.items())},
         "deltaSincePriorDistinctSourceSet": delta,
         "counts": dict(sorted(counts.items())),
+        "geographicSampleBbox": extent,
+        "adjacentCellBorderAudits": border_pairs,
         "crossCellNodeEvidenceExamples": cross_cell_nodes[:40],
         "quarantinedSourceObjectEvidence": conflicts[:100],
         "quarantinedSourceObjectCount": len(conflicts),
@@ -472,6 +596,8 @@ def construct(cells, originals, info, *, previous=None):
             "originalObjectsInConflictHeld": bool(conflicts),
             "conflictingObjectsNotUsedForTopology": True,
             "auxiliarySourceDifferencesAudited": True,
+            "sourceBoundaryDegreeOneProvesDiscontinuity": False,
+            "nearbyCoordinateCreatesNewOSMNode": False,
             "publicationAllowed": False,
         },
     }
@@ -541,8 +667,11 @@ def run(config, snapshot_dir, out, *, fetch_missing=False, refresh=False,
         manifest["previousManifestSha256"] = old_sha
     _write_atomic(out / "combined-physical-graph-g0.json", encoded(graph))
     _write_atomic(manifest_path, encoded(manifest))
+    # Keep previously cached source cells for reproducibility when the pilot
+    # grows or is later narrowed; only active cells enter the derived graph.
+    all_cached_cells = {**_read_state(snapshot_dir), **info}
     _write_atomic(snapshot_dir / "current-snapshots-g0.json",
-                  encoded({"releaseChannel": CHANNEL, "cells": info}))
+                  encoded({"releaseChannel": CHANNEL, "cells": all_cached_cells}))
     return graph, manifest, False
 
 
