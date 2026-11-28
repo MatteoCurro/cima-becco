@@ -82,7 +82,17 @@ jobs:
           import json,sys
           sys.path.insert(0,'scripts')
           from import_trekking_stage_gpx_v1 import fetch
-          from import_sat_multi_treks_v1 import run
+          from import_sat_multi_treks_v1 import run,REGISTRY,Tables
+          from import_trekking_stage_gpx_v1 import parse_html
+          config=json.loads(REGISTRY.read_text())
+          for project,conf in config["projects"].items():
+              raw=fetch(conf["sourceUrl"])
+              p=Tables();p.feed(raw.decode("utf-8","replace"))
+              anchors=[(label,href) for typ,label,href in parse_html(raw)
+                  if typ=="link" and ("tracciato" in label.casefold()
+                     or "sentieri.sat.tn.it" in href)]
+              print("SAT DIAGNOSTICS",project,len(raw),"tables",len(p.tables),
+                    "anchors",repr(anchors[-18:]),"head",repr(raw[:180]))
           projects,issues=run(fetch)
           report={k:{"stages":len(v),
                      "g1":sum(bool(x.get("detailVerified")) for x in v),
