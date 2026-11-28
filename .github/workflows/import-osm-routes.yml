@@ -9,6 +9,9 @@ on:
       - scripts/assemble_treks.py
       - scripts/trekking_source_registry_v1.json
       - scripts/trekking_stage_sources_v1.json
+      - scripts/trekking_stage_editorial_it_v1.json
+      - scripts/trekking_project_editorial_it_v1.json
+      - scripts/trekking_accommodations_v1.json
       - tests/test_assemble_treks.py
       - scripts/assemble_day_hike_candidates_v1.py
       - tests/test_day_hike_routes.py
