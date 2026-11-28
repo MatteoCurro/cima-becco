@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { renderHook, waitFor } from '@testing-library/react';
-import { changeUsername, deleteAccount, deleteMyRoute, editMyRoute, fetchMyRoutes, logIn, logOut, resendConfirmation, resetPasswordForEmail, signUp, useAuthUser } from './auth';
+import { changeUsername, deleteAccount, deleteMyRoute, editMyRoute, fetchMyRoutes, hasAdminBadge, logIn, logOut, resendConfirmation, resetPasswordForEmail, signUp, useAuthUser } from './auth';
 
 const USER = {
   id: 'u1',
@@ -36,6 +36,19 @@ afterEach(() => {
 });
 
 describe('auth', () => {
+  it('reads admin role only from protected app_metadata, never user_metadata', () => {
+    expect(hasAdminBadge({
+      app_metadata: { cimabecco_role: 'admin', cimabecco_owner: true },
+    })).toBe(true);
+    expect(hasAdminBadge({
+      app_metadata: { providers: ['email'] },
+      user_metadata: { cimabecco_role: 'admin', cimabecco_owner: true },
+    } as Parameters<typeof hasAdminBadge>[0])).toBe(false);
+    expect(hasAdminBadge({
+      app_metadata: { cimabecco_role: 'admin', cimabecco_owner: false },
+    })).toBe(false);
+  });
+
   it('signs up, stores the session and mirrors the profile username', async () => {
     const fetchMock = mockApi({ '/auth/v1/signup': () => json(SESSION, 200) });
     vi.stubGlobal('fetch', fetchMock);
