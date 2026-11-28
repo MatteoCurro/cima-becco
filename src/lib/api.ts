@@ -201,6 +201,7 @@ const toReview = (row: ReviewRow): Review => ({
 });
 
 export async function fetchReviews(venueSlug: string): Promise<Review[]> {
+  if (!COMMUNITY_ARCHIVE_ENABLED) return [];
   const rows = await rest<ReviewRow[]>(
     `/rest/v1/reviews?venue_slug=eq.${enc(venueSlug)}&select=id,venue_slug,rating,comment,author,created_at&order=created_at.desc&limit=200`,
   );
@@ -373,6 +374,7 @@ interface PhotoRow {
 }
 
 export async function fetchPhotos(venueSlug: string): Promise<CommunityPhoto[]> {
+  if (!COMMUNITY_ARCHIVE_ENABLED) return [];
   const rows = await rest<PhotoRow[]>(
     `/rest/v1/photos?venue_slug=eq.${enc(venueSlug)}&select=id,venue_slug,storage_path,credit,licence,author,created_at&order=created_at.desc&limit=60`,
   );
@@ -752,7 +754,7 @@ interface RoutePhotoRow {
 }
 
 export async function fetchRoutePhotos(routeSlug: string): Promise<RoutePhoto[]> {
-  if (!SUPABASE_CONFIGURED) return [];
+  if (!COMMUNITY_ARCHIVE_ENABLED) return [];
   const rows = await rest<RoutePhotoRow[]>(
     `/rest/v1/route_photos?route_slug=eq.${enc(routeSlug)}&select=id,route_slug,lng,lat,kind,caption,storage_path,author,created_at&order=created_at.desc&limit=200`,
   );
