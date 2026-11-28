@@ -98,6 +98,11 @@ jobs:
           assert all(g["quality"].get("physicalConnectivityVerified",False) is False
                      for g in a["candidateGroups"])
           print("PAT-SAT real-source G0 audit:", a["counts"])
+          print("Held PAT numbering systems:", a["heldPATNumberingSystems"])
+          for status in ("geometry_conflict_review", "partial_or_mixed_geometry_review",
+                         "no_sat_code_hold", "duplicate_sat_code_hold"):
+              codes=[g["satCode"] for g in a["candidateGroups"] if g["status"]==status]
+              print("PAT-SAT source review", status, codes[:30], "total", len(codes))
           PY
           test -z "$(git status --porcelain -- public/ src/)"
       - name: Retain official snapshots + G0 comparison for 14 days
