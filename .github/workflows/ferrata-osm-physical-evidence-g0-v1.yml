@@ -3,14 +3,18 @@ name: Ferrate - prove fisiche OSM per source crosswalk G0
 on:
   push:
     branches:
+      - main
       - 'feat/ferrata-osm-physical-way-evidence-*'
     paths:
+      - 'public/data/atlas/ferrata-dossiers-v1.json'
+      - 'data/snapshots/ferrata-osm-way-evidence-2026-11-29-g0.json'
       - 'scripts/audit_ferrata_osm_physical_ways_g0_v1.py'
       - 'tests/test_audit_ferrata_osm_physical_ways_g0_v1.py'
       - '.github/workflows/ferrata-osm-physical-evidence-g0-v1.yml'
   pull_request:
     branches: [main]
     paths:
+      - 'data/snapshots/ferrata-osm-way-evidence-2026-11-29-g0.json'
       - 'scripts/audit_ferrata_osm_physical_ways_g0_v1.py'
       - 'tests/test_audit_ferrata_osm_physical_ways_g0_v1.py'
       - '.github/workflows/ferrata-osm-physical-evidence-g0-v1.yml'
