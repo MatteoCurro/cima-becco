@@ -202,6 +202,9 @@ def build(index_html,details,*,captured_at,blocked=None):
                 raise ValueError("Source collision")
     if not 40 <= len(all_rows) <= MAX_LINKS:
         raise ValueError("Unexpected number of full-index source documents")
+    if (not set(details).issubset(all_rows) or not set(blocked).issubset(all_rows)
+        or len(details)+len(blocked)!=len(all_rows)):
+        raise ValueError("Incomplete or foreign details census")
     records=[]
     for url,row in sorted(all_rows.items()):
         if url not in details and url not in blocked:
