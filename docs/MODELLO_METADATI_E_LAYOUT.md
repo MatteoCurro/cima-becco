@@ -431,6 +431,9 @@ Il **sentiero** è l'elemento del **grafo fisico**; l'**itinerario** è una sequ
 
 ## 13. Aree di arrampicata e distretti
 
+**Decisione fonte/gerarchia nazionale (29/11/2026):** il titolare del progetto conferma di aver verificato personalmente la licenza e di poter riutilizzare il catalogo dati di **crag.guide** per Cima Becco; considerare questa autorizzazione acquisita, senza richiederne ripetutamente la verifica. Preservare per campo attribuzione, URL e identificativo fonte, distinguendo dal titolo sui singoli media/topo. La gerarchia documentata distretto/area → sito cercabile → parete (eventuale) → settore/sottosettore ricorsivo → via è prioritaria rispetto al clustering geografico di OSM; le 2.460 voci e le 93.854 vie dichiarate nel catalogo italiano sono denominatori sorgente, non conteggi già riconciliati o necessariamente univoci. Conservare tutti i G0 OSM e gli URL legacy; prima import ricorsivo nazionale di tutte le vie e dei parent, poi identità canonical tramite crosswalk e QA. Dettagli: [piano di chiusura falesie/vie](CLIMBING_SITE_ROUTE_COMPLETION_PLAN_20261129.md).
+
+
 | Metadati | Priorità | UI |
 |---|---|---|
 | nome e perimetro geografico, comuni/valle | P0 | H, M |
