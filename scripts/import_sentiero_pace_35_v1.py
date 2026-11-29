@@ -16,6 +16,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 import json,re,unicodedata
 from import_trekking_stage_gpx_v1 import parse_html,clean,verified_url
+from import_pace_apt_gpx_v1 import augment as augment_official_apt
 
 REGISTRY=Path(__file__).resolve().parent/"trekking_pace_35_sources_v1.json"
 TOUR=re.compile(r"^/it/guida/tour/[a-z0-9-]+_tour_\d+/?$",re.I)
@@ -206,9 +207,26 @@ def run(fetcher,cached=None,registry=REGISTRY,today=None,max_new_details=35):
         attempted+=1
         try:
             enriched=stage_facts(fetcher(item["sourceUrl"]),item,today.isoformat())
+            enriched,apt_issue=augment_official_apt(enriched,fetcher,checked_on=today.isoformat())
+            if apt_issue:issues.append(apt_issue)
             stored[sid]={**prior,**enriched}
         except Exception as exc:
             issues.append(sid+": "+str(exc))
+            # The APT page is an independently labelled original local tourism
+            # authority dossier for precisely four matching source tour IDs.
+            # When VisitTrentino suppresses its own technical widget, that
+            # independently checked APT record can still qualify as G1.
+            fallback={**item,"sourceStageId":sid,
+                      "slug":f"tappa-sentiero-pace-{item['number']:02d}",
+                      "sourceProvider":"VisitTrentino / Va' Sentiero"}
+            try:
+                alternative,apt_issue=augment_official_apt(
+                    fallback,fetcher,checked_on=today.isoformat())
+                if alternative.get("detailVerified"):
+                    stored[sid]={**prior,**alternative}
+                if apt_issue:issues.append(apt_issue)
+            except Exception as companion:
+                issues.append(sid+": APT fallback rejected: "+str(companion))
     return ({data["trekSlug"]:sorted(stored.values(),key=lambda r:r["number"])}
             if stored else {}),issues
 
