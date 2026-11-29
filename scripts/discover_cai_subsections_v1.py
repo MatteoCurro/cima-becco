@@ -14,6 +14,7 @@ import argparse
 from datetime import datetime, timezone
 from hashlib import sha256
 from html.parser import HTMLParser
+from html import unescape
 import json
 from pathlib import Path
 import re
@@ -178,6 +179,24 @@ def entries_from_html(html: str, source: dict) -> list[dict]:
             if key.strip("/") and key not in output:
                 output[key] = {"name": name, "parentName": parent,
                                "detailUrl": None, "hierarchyEvidence": proof}
+    if source["mode"] == "regional_list":
+        # A CAI page can wrap subsection titles in nested spans/strong elements.
+        # The minimal HTMLParser records each text node; recover a *complete*
+        # label only when the source explicitly prints the section parent in
+        # the same text span. This is not a proximity/name-based parent guess.
+        visible_text = compact(unescape(re.sub(r"<[^>]+>", " ", html)))
+        inline = re.compile(
+            r"sottosezione\s+(?:di\s+)?(.{2,115}?)\s*"
+            r"\(\s*sez\.?\s+di\s+(.{2,90}?)\s*\)", re.I)
+        for match in inline.finditer(visible_text):
+            name, parent = (compact(v) for v in match.groups())
+            if (not name or not parent or "sottosezione" in name.casefold()
+                or len(name) > 115 or len(parent) > 90):
+                continue
+            key = normalized_name(parent) + "/" + normalized_name(name)
+            output.setdefault(key, {"name": name, "parentName": parent,
+                                    "detailUrl": None,
+                                    "hierarchyEvidence": "CAI_regional_explicit_parent_html_text"})
     return list(output.values())
 
 
