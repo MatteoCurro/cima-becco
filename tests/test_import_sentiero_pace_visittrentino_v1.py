@@ -96,6 +96,36 @@ class SentieroPaceTests(unittest.TestCase):
         self.assertIsNone(imp.audited_external_gpx(
            {**row,"sourceStageId":"SDP-VT 18"},11.9))
 
+    def test_independent_apt_stage_h1_metrics_and_original_download_act_as_g1_fallback(self):
+        doc=json.loads(imp.APT_GPXS.read_text(encoding="utf-8"))
+        source=doc["records"][0]
+        row={"sourceStageId":"SDP-VT 01","number":1,
+             "sourceUrl":"https://www.visittrentino.info/it/guida/tour/sentiero-della-pace-da-passo-tonale-a-rifugio-mandron_tour_804074470",
+             "from":"Passo del Tonale","to":"Rifugio Mandron"}
+        def partner(distance="11,9"):
+            return (f"<html><h1>Sentiero della Pace - da Passo Tonale a Rifugio Mandron</h1>"
+                    f"<section><p>Lunghezza</p><p>{distance} km</p>"
+                    "<p>Durata</p><p>5:20 h.</p><p>Salita</p><p>1131 m</p>"
+                    "<p>Discesa</p><p>570 m</p></section>"
+                    f'<a href="{source["gpxUrl"]}">Download GPX</a></html>').encode()
+        detailed=imp.parse_official_apt_partner(row,partner(),source)
+        self.assertTrue(detailed["detailVerified"])
+        self.assertEqual(detailed["reportedDurationMinutes"],320)
+        self.assertEqual(detailed["reportedGainM"],1131)
+        self.assertEqual(detailed["reportedLossM"],570)
+        self.assertEqual(detailed["reportedDistanceKm"],11.9)
+        self.assertEqual(detailed["gpxUrl"],source["gpxUrl"])
+        self.assertIn("cabinovia",detailed["sourceSafetyReview"])
+        self.assertTrue(detailed["sourceIntermodalVariant"])
+        with self.assertRaisesRegex(ValueError,"contradict"):
+            imp.parse_official_apt_partner(row,partner("25,3"),source)
+        with self.assertRaisesRegex(ValueError,"H1"):
+            imp.parse_official_apt_partner(row,partner().replace(
+                b"Rifugio Mandron",b"Rifugio Improbabile"),source)
+        with self.assertRaisesRegex(ValueError,"Download GPX"):
+            imp.parse_official_apt_partner(row,partner().replace(
+                b"Download GPX",b"Download PDF"),source)
+
     def test_failed_source_group_keeps_prior_stage_id_unchanged(self):
         previous={"sourceStageId":"SDP-VT 01","number":1,"slug":"tappa-sdp-vt-01",
                   "sourceUrl":"https://www.visittrentino.info/it/guida/tour/a_tour_1",
