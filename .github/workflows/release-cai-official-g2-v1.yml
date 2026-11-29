@@ -29,6 +29,39 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  resolve_g0:
+    if: ${{ github.event_name != 'pull_request' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      run_id: ${{ steps.find.outputs.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find newest unexpired independently audited official G0 source artifact
+        id: find
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import os
+          from scripts.monitor_cai_progress_v1 import api, G0_RENEW_WORKFLOW
+          token=os.environ['GITHUB_TOKEN']
+          runs=api('GET', '/actions/workflows/'+G0_RENEW_WORKFLOW+'/runs?per_page=20', token)
+          candidates=[r['id'] for r in runs.get('workflow_runs',[])
+                      if r.get('head_branch')=='main' and r.get('status')=='completed'
+                      and r.get('conclusion')=='success']
+          candidates.append(46240238608)
+          for run_id in candidates:
+              evidence=api('GET','/actions/runs/'+str(run_id)+'/artifacts',token)
+              if any(a.get('name')=='cai-current-533-g0-national-qa-and-g2-gaps'
+                     and a.get('expired') is False for a in evidence.get('artifacts',[])):
+                  with open(os.environ['GITHUB_OUTPUT'],'a') as output:
+                      print('run_id='+str(run_id),file=output)
+                  print('Verified source artifact run:',run_id)
+                  break
+          else:
+              raise SystemExit('No unexpired complete CAI G0 artifact: hold G2 release')
+          PY
   offline:
     if: ${{ github.event_name == 'pull_request' }}
     runs-on: ubuntu-24.04
@@ -45,6 +78,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_publish_cai_national_g1_v1.py' -v
 
   stage:
+    needs: resolve_g0
     if: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 28
@@ -74,7 +108,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: cai-current-533-g0-national-qa-and-g2-gaps
-          run-id: 46240238608
+          run-id: ${{ needs.resolve_g0.outputs.run_id }}
           repository: MatteoCurro/cima-becco
           github-token: ${{ github.token }}
           path: build/cai-g0-source
@@ -145,7 +179,7 @@ jobs:
           if-no-files-found: warn
 
   publish:
-    needs: stage
+    needs: [stage, resolve_g0]
     if: ${{ needs.stage.outputs.new_g2_count != '0' && needs.stage.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 22
@@ -174,7 +208,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: cai-current-533-g0-national-qa-and-g2-gaps
-          run-id: 46240238608
+          run-id: ${{ needs.resolve_g0.outputs.run_id }}
           repository: MatteoCurro/cima-becco
           github-token: ${{ github.token }}
           path: build/cai-g0-source
