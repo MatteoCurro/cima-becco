@@ -79,6 +79,66 @@ def _line_distance_to_point_m(point, geometry):
     return round(min(distances),1)
 
 
+def collapse_source_way_spans(segments):
+    """Reconstruct ONE original OSM WAY from exact source graph span indexes.
+
+    Physical-network junction splitting varies by bbox, even when the original
+    way is identical. Reassemble only contiguous original indices and shared
+    OSM node identities/coordinates, never by spatial proximity.
+    """
+    originals = {}
+    for item in segments:
+        if item.get("evidence") != "explicit_osm_way":
+            continue
+        sid = item.get("sourceIds", {}).get("osmWay")
+        match = re.fullmatch(r"osm:way/([1-9][0-9]*):span/([0-9]+)-([0-9]+)",
+                             str(item.get("id", "")))
+        if not isinstance(sid, str) or not re.fullmatch(r"way/[1-9][0-9]*",sid):
+            raise ValueError("Source way identity missing from physical graph")
+        if not match or "way/" + match.group(1) != sid:
+            raise ValueError("Cannot reconstruct G0 original source way without split positions")
+        start, end = int(match.group(2)), int(match.group(3))
+        refs = item.get("osmNodeIds")
+        pts = item.get("geometry",{}).get("coordinates")
+        if (end <= start or not isinstance(refs,list) or not isinstance(pts,list)
+            or len(refs) != end-start+1 or len(pts) != len(refs)):
+            raise ValueError("Broken physical graph source-way span")
+        originals.setdefault(sid, []).append((start,end,item))
+    way_spans = []
+    for sid, ordered in sorted(originals.items()):
+        ordered.sort(key=lambda x:(x[0],x[1]))
+        if ordered[0][0] != 0:
+            raise ValueError("Source way geometry lacks original first node")
+        previous_end = 0
+        all_refs,all_coords = [],[]
+        master = ordered[0][2]
+        for i, (start,end,item) in enumerate(ordered):
+            if start != previous_end:
+                raise ValueError("Source way spans not continuous by original OSM node index")
+            if (item.get("originalSourceTags") != master.get("originalSourceTags")
+                or item.get("sourceUpdatedAt") != master.get("sourceUpdatedAt")
+                or item.get("sourceUrl") != master.get("sourceUrl")):
+                raise ValueError("Conflicting source way tags/version within one region")
+            refs = item["osmNodeIds"]
+            pts = item["geometry"]["coordinates"]
+            if i:
+                if refs[0] != all_refs[-1] or pts[0] != all_coords[-1]:
+                    raise ValueError("Graph source split does not share exact OSM node")
+                all_refs.extend(refs[1:])
+                all_coords.extend(pts[1:])
+            else:
+                all_refs.extend(refs)
+                all_coords.extend(pts)
+            previous_end = end
+        result = dict(master)
+        result["osmNodeIds"] = all_refs
+        result["geometry"] = {"type":"LineString","coordinates":all_coords}
+        result["lengthDerivedM"] = None  # never inherit a single subspan length
+        result["originalSourceSpanCount"] = len(ordered)
+        way_spans.append(result)
+    return way_spans
+
+
 def regional_discovery(official, normalized_regions, *, errors=None):
     entities = validate_official(official)
     errors = errors or []
@@ -99,13 +159,11 @@ def regional_discovery(official, normalized_regions, *, errors=None):
             "sourceSnapshotSha256": source["sourceSnapshotSha256"],
             "sourceObjects": source["counts"]["sourceObjects"],
             "allPhysicalCandidates": source["counts"]["physicalFerrataCandidateSegments"],
-            "explicitPhysicalWayCandidates": sum(
-                e["evidence"] == "explicit_osm_way" for e in source["segments"]
-            ),
+            "explicitPhysicalWayCandidates": len(collapse_source_way_spans(source["segments"])),
             "routeRelationsCandidateCount": source["counts"]["ferrataItineraryCandidateRelations"],
             "capturedAtUtc": source.get("capturedAtUtc"),
         }
-        for item in source["segments"]:
+        for item in collapse_source_way_spans(source["segments"]):
             if item.get("evidence") != "explicit_osm_way":
                 continue
             way = item.get("sourceIds",{}).get("osmWay","")
@@ -129,7 +187,8 @@ def regional_discovery(official, normalized_regions, *, errors=None):
                                       if k in ("highway","via_ferrata","via_ferrata_scale","name","ref",
                                                "access","foot","source:geometry")},
                 "geometry": item["geometry"], "osmNodeIds": item["osmNodeIds"],
-                "lengthDerivedM": item.get("lengthDerivedM"),
+                "lengthDerivedM": None,
+                "sourceGraphSpanCount": item["originalSourceSpanCount"],
                 "observedRegions": [region],
                 "sourceAreaSnapshotSha256": [source["sourceSnapshotSha256"]],
                 "evidence": "explicit_ferrata_way_tag_osm_g0",
@@ -142,11 +201,12 @@ def regional_discovery(official, normalized_regions, *, errors=None):
             }
             original=found.get(wid)
             if original:
-                for key in ("geometry","osmNodeIds","originalSourceTags","lengthDerivedM","sourceUpdatedAt"):
+                for key in ("geometry","osmNodeIds","originalSourceTags","sourceUpdatedAt"):
                     if original[key] != evidence[key]:
                         raise ValueError("OSM way changed between regional source snapshots")
                 original["observedRegions"].append(region)
                 original["sourceAreaSnapshotSha256"].append(source["sourceSnapshotSha256"])
+                original["sourceGraphSpanCount"] += evidence["sourceGraphSpanCount"]
             else:
                 found[wid]=evidence
     candidates=[]
