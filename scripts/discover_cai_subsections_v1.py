@@ -142,7 +142,7 @@ def entries_from_html(html: str, source: dict) -> list[dict]:
         # section domain, never generic site navigation 'Gruppi' or schools.
         by_path = {}
         for label, href in parser.anchors:
-            m = re.match(r"^sottosezione\\s+(?:(?:di)\\s+)?(.{2,85}?)\\s*(?:>.*)?$", compact(label), re.I)
+            m = re.match(r"^sottosezione\s+(?:(?:di)\s+)?(.{2,85}?)\s*(?:>.*)?$", compact(label), re.I)
             if not m:
                 continue
             url = urljoin(source["url"], href)
