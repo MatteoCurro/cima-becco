@@ -86,6 +86,7 @@ jobs:
             and .counts.sourceWaysAssignedISTATRegion >= 850
             and .counts.newG1 == 0 and .counts.newG2 == 0
             and .counts.verifiedSameAs == 0
+            and .counts.documentsWithRegionConsistentCandidates >= 1
           ' "$OUT/summary-g0.json"
           python - <<'PY'
           import json
@@ -112,16 +113,17 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           set -euo pipefail
-          TAG=ferrata-istat-regional-review-g0-20261129
+          TAG=ferrata-istat-regional-review-g0-20261129-v2
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "Official-boundary spatial audit already released, no overwrite."
             exit 0
           fi
           gh release create "$TAG" \
             "$OUT/summary-g0.json" "$OUT/region-crosswalk-g0.json" \
+            "$OUT/region-document-review-queue-g0.csv" \
             --repo "$GITHUB_REPOSITORY" --target main \
             --title "Ferrate OSM × confini ISTAT 2026 — verifica regionale G0" \
             --notes "ISTAT confini regioni 1/1/2026 (CC BY 4.0); OSM Geofabrik ODbL. Name-based links only candidates, including cross-border and conflicting regional cases. No ferrata identity, G1/G2, routing or SEO changed." \
             --prerelease --latest=false
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets \
-            --jq '.assets | length' | grep -Fx 2
+            --jq '.assets | length' | grep -Fx 3
