@@ -1,0 +1,105 @@
+name: VieFerrate 249 source-linked map coordinates G0
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feat/ferrata-vieferrate-249-source-map-links-g0-v1
+    paths:
+      - scripts/import_vieferrate_source_map_links_g0_v1.py
+      - tests/test_import_vieferrate_source_map_links_g0_v1.py
+      - .github/workflows/ferrata-vieferrate-source-maps-g0-v1.yml
+  pull_request:
+    paths:
+      - scripts/import_vieferrate_source_map_links_g0_v1.py
+      - tests/test_import_vieferrate_source_map_links_g0_v1.py
+      - .github/workflows/ferrata-vieferrate-source-maps-g0-v1.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vieferrate-249-source-map-links-g0-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  offline-map-links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test precise source-linked places, disallow camera center or review-map false positive
+        run: |
+          set -euo pipefail
+          python -m compileall -q scripts/import_vieferrate_source_map_links_g0_v1.py
+          python -m unittest discover -s tests -p 'test_import_vieferrate_source_map_links_g0_v1.py' -v
+
+  national-249-map-references:
+    if: github.event_name != 'pull_request'
+    needs: offline-map-links
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OUT: build/via-ferrata-g0/vieferrate-source-linked-map-refs-g0-v1.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read exactly 249 already-indexed article links with respectful pacing
+        run: |
+          set -euo pipefail
+          python scripts/import_vieferrate_source_map_links_g0_v1.py --delay 0.45 --out "$OUT"
+      - name: Check link provenance, coordinates and publication safety
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('build/via-ferrata-g0/vieferrate-source-linked-map-refs-g0-v1.json').read_text())
+          c=d['counts']
+          assert d['releaseChannel']=='FERRATA_VIEFERRATE_SOURCE_LINKED_GOOGLE_MAP_REFERENCE_G0_V1'
+          assert d['qualityGate']=='G0' and not d['isPublished']
+          assert not d['routingAllowed'] and not d['seoIndexable']
+          assert c['sourceDocuments']==249 and c['sourceDetailsParsed']>=220
+          assert c['withGoogleMapLinks']>=1
+          assert len({r['sourceId'] for r in d['records']})==249
+          assert all(not r['sameAsOSMVerified'] and not r['physicalFerrataGeolocationVerified']
+                     for r in d['records'])
+          assert all(not a['sourceMapRoleVerified'] and not a['samePhysicalFerrataVerified']
+                     and (a['sourceMapCoordinate'] is None or
+                          (a['sourceMapCoordinate']['technicalEntryExitVerified'] is False
+                           and a['sourceMapCoordinate']['routingAllowed'] is False))
+                     for row in d['records'] if row['mapEvidence']
+                     for a in row['mapEvidence']['sourceMapLinks'])
+          print('VIEFERRATE_ALL_249_SOURCE_MAP_COORDINATES',json.dumps(c,sort_keys=True))
+          print('EXAMPLES',json.dumps([{'name':r['sourceNameOriginal'],
+            'map':r['mapEvidence']['soleSourceMapPointForReview']}
+            for r in d['records']
+            if r['mapEvidence'] and r['mapEvidence']['soleSourceMapPointForReview']][:20],
+            ensure_ascii=False))
+          PY
+          test -z "$(git status --porcelain -- public/ src/)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ferrata-vieferrate-source-maps-all-249-g0
+          path: build/via-ferrata-g0/vieferrate-source-linked-map-refs-g0-v1.json
+          retention-days: 30
+          if-no-files-found: error
+      - name: Store immutable map-link references G0 (not map images or tiles)
+        run: |
+          set -euo pipefail
+          TAG=ferrata-vieferrate-source-linked-maps-g0-20261129
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Map link source record release already exists; no overwrite."
+            exit 0
+          fi
+          gh release create "$TAG" "$OUT" \
+            --repo "$GITHUB_REPOSITORY" --target main \
+            --title "VieFerrate 249: collegamenti mappe e coordinate originali di fonte G0" \
+            --notes "Original article-linked Google Maps URLs and explicit Place pins only, no following/copying Google Maps and no rehosting tiles or GPX. A linked pin is not a technical entrance, confirmed ferrata, parking, route, safety claim or sameAs. All 249 original source identities preserved, CC variant still unverified." \
+            --prerelease --latest=false
