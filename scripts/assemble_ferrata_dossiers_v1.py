@@ -27,6 +27,29 @@ SOURCE = re.compile(
     r"^https://www\.valgardena\.it/it/outdoor/base/outdoor/"
     r"[a-z0-9-]+/([1-9][0-9]*)/$"
 )
+SOURCE_TRENTINO = re.compile(
+    r"^https://www\\.visittrentino\\.info/it/guida/tour/"
+    r"[a-z0-9-]+_tour_([1-9][0-9]*)$"
+)
+
+
+def _source_identity(url):
+    """Exact first-party canonical URL, one provider and original numeric tour id."""
+    match = SOURCE.fullmatch(url)
+    if match:
+        return "valgardena", match.group(1), "valgardena:outdoor:"
+    match = SOURCE_TRENTINO.fullmatch(url)
+    if match:
+        return "visittrentino", match.group(1), "visittrentino:tour:"
+    return None
+
+
+def _source_prefix(item):
+    source = _source_identity(str(item["officialUrl"]))
+    if source is None:
+        raise ValueError("Unknown first-party source")
+    return source[2] + item["officialId"]
+
 FACT_UNITS = {
     "distanceKm": "km", "durationMin": "min",
     "gainM": "m", "lossM": "m", "highestM": "m", "lowestM": "m",
@@ -44,7 +67,7 @@ def _source_fact(value, key, item, method="reported"):
     return {
         "value": value, "unit": FACT_UNITS.get(key) if key != "technicalDifficulty" else "original_letter_grade",
         "method": method,
-        "sourceId": "valgardena:outdoor:" + item["officialId"] + ":" + key,
+        "sourceId": _source_prefix(item) + ":" + key,
         "sourceUrl": item["officialUrl"],
         "licence": item["sourceLicence"], "retrievedAt": item["checkedAt"],
         "sourceUpdatedAt": None, "validFrom": None, "validUntil": None,
@@ -61,9 +84,16 @@ def _assert_profile(item):
         raise ValueError("Invalid canonical slug")
     if not isinstance(item.get("name"), str) or len(item["name"].strip()) < 12:
         raise ValueError("G1 requires a documented specific ferrata name")
-    match = SOURCE.fullmatch(str(item.get("officialUrl", "")))
-    if not match or item.get("officialId") != match.group(1):
+    identity = _source_identity(str(item.get("officialUrl", "")))
+    if identity is None or item.get("officialId") != identity[1]:
         raise ValueError("Official identity must match own unique first-party URL")
+    if item.get("sourceKind", "valgardena") != identity[0]:
+        raise ValueError("Official source provider and URL type disagree")
+    if identity[0] == "visittrentino":
+        if item.get("sourceProvider") != "Garda Trentino · percorso ufficiale sul portale VisitTrentino":
+            raise ValueError("G2 Trentino must retain the exact verified local source provider")
+        if item.get("sourceType") != "official_local_tourism_route_sheet":
+            raise ValueError("G2 Trentino document must be a specific official source page")
     if not isinstance(item.get("sourceProvider"), str) or not item["sourceProvider"].strip():
         raise ValueError("Source provider missing")
     if not isinstance(item.get("sourceLicence"), str) or "riprodott" not in item["sourceLicence"]:
@@ -89,13 +119,18 @@ def _assert_profile(item):
         raise ValueError("Original letter grade must be explicit")
     if not isinstance(technical.get("scale"), str) or not technical.get("scale"):
         raise ValueError("Technical difficulty scale must identify original provider")
+    verbatim = technical.get("sourceGradeVerbatim", technical["value"])
+    if not isinstance(verbatim, str) or not re.fullmatch(
+            re.escape(technical["value"]) + r"(?: T[1-6])?", verbatim):
+        raise ValueError("Original source grade must retain any additional T scale unchanged")
+
     tour = item.get("reportedTour")
     if not isinstance(tour, dict) or set(tour) != set(TOUR_FIELDS):
         raise ValueError("Tour facts must retain units and distinguish whole tour")
     if any(type(tour.get(key)) not in (int, float) or tour[key] < 0 for key in TOUR_FIELDS):
         raise ValueError("Malformed tour values")
     if not (0 < tour["distanceKm"] < 100 and tour["durationMin"] > 0 and
-            tour["highestM"] >= tour["lowestM"] > 1000 and tour["gainM"] > 0):
+            tour["highestM"] >= tour["lowestM"] > 0 and tour["gainM"] > 0):
         raise ValueError("Tour statistics fail basic sanity")
     technical_section = item.get("technicalSection")
     if not isinstance(technical_section, dict) or set(technical_section) != {"lengthM", "durationMin", "gainM", "entry", "exit"}:
@@ -155,9 +190,12 @@ def assemble(registry):
         slug = alt.get("ferrataSlug")
         source_id = alt.get("sourceTourId")
         url = alt.get("sourceUrl")
-        match = SOURCE.fullmatch(str(url))
-        if slug not in {item["slug"] for item in records} or not match or match.group(1) != source_id:
+        identity = _source_identity(str(url))
+        main = next((item for item in records if item["slug"] == slug), None)
+        if main is None or identity is None or identity[1] != source_id:
             raise ValueError("Alternative tour must identify a published ferrata and exact first-party ID")
+        if identity[0] != main.get("sourceKind", "valgardena"):
+            raise ValueError("Alternative tour must match its parent ferrata's original source provider")
         if source_id in primary_ids or source_id in used_alternate_ids:
             raise ValueError("Alternative tour must not duplicate any primary or variant tour")
         if alt.get("relation") != "same_named_ferrata_different_tour" or alt.get("publishedAsSeparateFerrata") is not False:
@@ -206,6 +244,8 @@ def assemble(registry):
             "technicalDifficulty": {
                 "originalValue": item["technicalDifficulty"]["value"],
                 "originalScale": item["technicalDifficulty"]["scale"],
+                "sourceGradeVerbatim": item["technicalDifficulty"].get(
+                    "sourceGradeVerbatim", item["technicalDifficulty"]["value"]),
                 "sourceLabel": item["technicalDifficulty"]["label"],
                 "fact": _source_fact(item["technicalDifficulty"]["value"], "technicalDifficulty", item),
             },
@@ -214,15 +254,18 @@ def assemble(registry):
             "sourceNamedPlaces": item["sourceNamedPlaces"],
             "documentedAlternativeTours": alternate_by_slug.get(item["slug"], []),
             "relations": [],  # no unverified atlas edges
-            "sourceIds": {"valGardenaOutdoor": item["officialId"]},
+            "sourceIds": {
+                "visitTrentinoTour" if item.get("sourceKind") == "visittrentino" else "valGardenaOutdoor":
+                    item["officialId"],
+            },
             "sources": [{
-                "id": "valgardena:outdoor:" + item["officialId"],
+                "id": _source_prefix(item),
                 "provider": item["sourceProvider"], "url": item["officialUrl"],
                 "licence": item["sourceLicence"], "retrievedAt": item["checkedAt"],
                 "sourceType": item["sourceType"],
             }],
             "textSources": [{
-                "sourceId": "valgardena:outdoor:" + item["officialId"],
+                "sourceId": _source_prefix(item),
                 "sourceUrl": item["officialUrl"], "licence": item["sourceLicence"],
                 "method": "original_editorial_summary_from_official_facts",
                 "language": "it", "reviewedAt": item["checkedAt"],
