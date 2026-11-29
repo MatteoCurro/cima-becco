@@ -76,6 +76,28 @@ class SATPerimetroTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"total"):
             imp.stage_from_pdf(pdf_text(1).replace("16.400 5.20",""),source,1)
 
+    def test_sat_source_total_after_route_narrative_and_conflict_gates(self):
+        from datetime import date
+        original=pdf_text(1)
+        key="LOCALITA   QUOTA  SENT. NUMERO  LUNGHEZZA METRI  ORE"
+        heading,tail=original.split(key,1)
+        technical=tail.split("Descrizione percorso:",1)[0]
+        narrative=tail.split("Descrizione percorso:",1)[1]
+        # Some genuine SAT stage sheets (e.g. 13, 24) print the table
+        # after the historical narrative, not near the document title.
+        reordered=(heading+"Descrizione percorso:"+narrative+"\nParticolarità:\n"
+                   "Verifica della fonte originale.\n"+key+technical)
+        stage=imp.stage_from_pdf(reordered,
+            "https://www.sat.tn.it/wp-content/uploads/2022/05/Tappa-1-perimetro-del-trentino.pdf",
+            1,checked_on="2026-11-29")
+        self.assertTrue(stage["detailVerified"])
+        self.assertEqual(stage["reportedDistanceKm"],16.4)
+        self.assertEqual(stage["reportedDurationMinutes"],320)
+        self.assertIn("Santuario delle Laste",stage["sourceIntermediatePlaces"])
+        contradicted=reordered+"\n"+key+"\n17.400 5.25\n"
+        with self.assertRaisesRegex(ValueError,"Conflicting technical totals"):
+            imp.stage_from_pdf(contradicted,stage["sourceUrl"],1)
+
     def test_invalid_non_pdf_and_missing_dependency_fail_closed(self):
         with self.assertRaisesRegex(ValueError,"genuine PDF"):
             imp.extract_pdf(b"<!doctype html>challenge</html>")
