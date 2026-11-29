@@ -1,0 +1,65 @@
+# Cima Becco — Piano di chiusura falesie, settori e vie
+
+**Decisione del 29 novembre 2026:** il titolare di Cima Becco ha personalmente verificato la licenza di crag.guide e autorizza il riutilizzo del catalogo. **Considerare acquisita tale autorizzazione: non richiedere di nuovo il permesso.** Conservare fonte, URL, attribuzione applicabile e provenienza per campo. Media e topo conservano comunque i relativi diritti specifici.
+
+## Base effettivamente disponibile
+
+- crag.guide Italia: 2.460 voci e 93.854 vie dichiarate. È un numero aggregato, non un catalogo di vie individuali già importate in Cima Becco, né necessariamente 2.460 falesie autonome.
+- Acquisizione nazionale G0 eseguita: 2.460 nomi e URL; 787 coordinate della scheda madre; 1.673 senza GPS madre. I 2.460 URL sono già in uno snapshot unico riutilizzabile.
+- Main Cima Becco: 3.139 crag OSM, 67 aree OSM, 3.197 route OSM, 64 route OpenBeta, schede G0 consultabili e componenti di dettaglio esistenti.
+- Il precedente clustering geografico (1.238 microgruppi con un certo set di parametri) NON può essere un registro di siti: 177 gruppi superano 2 km di estensione, 32 superano 10 km. Il punto OSM originale di una parete e il punto del sito esterno rimangono distinti.
+- PR #186 e #187 già fuse; PR #188 attualmente aperta (ricognizione/crosswalk), così come #180 e #185.
+
+## Decisione architetturale
+
+Distretto/area → **sito/falesia cercabile** → parete facoltativa → **settore** → **sottosettore ricorsivo** → **via individuale**. Vietato inventare un settore dove la fonte ha soltanto una via direttamente nel sito. La gerarchia documentata della fonte prevale sulla distanza; le relazioni OSM esatte restano prova di fonte indipendentemente dai nomi.
+
+Esempi-gate già verificati online:
+- **Rocca Pendice**: 266 vie e 17 settori in crag.guide. I sette settori OSM precedentemente identificati sono un sottoinsieme e il nome del sito madre viene dalla fonte esterna.
+- **Finale Ligure**: 4.360 vie e 11 aggregati di primo livello, con sottosettori ricorsivi, ad esempio Rocca di Perti con 23 sottosettori. È un distretto, non una singola parete; non duplicare conteggi delle vie sommandole a ogni livello.
+- **Dinamiche**: esempio di foglia con 24 vie individuali, gradi e metri quando presenti. Una via senza grado conserva la propria identità.
+
+## Pipeline unica di completamento — quattro pacchetti, un orchestratore
+
+### P0. Autorità della fonte, snapshot e contratti
+
+1. Aggiornare Bibbia §§13–18 e matrice fonti con la decisione del titolare e i nuovi tipi canonici, **prima di modificare la tassonomia nel codice**, come impone AGENTS.md. I vecchi flag G0 di snapshot storici rimangono immutati; una nuova versione importer produce metadati autorizzati e attribuzione.
+2. Riutilizzare integralmente snapshot dei 2.460 URL e i manifest OSM/OpenBeta esistenti, verificare SHA e data. Versionare i dati in artifact/release persistente prima della scadenza degli artifact temporanei.
+3. Test-contratto per struttura root, sector, subsector ricorsivo, route foglia, con Rocca Pendice, Finale/Rocca di Perti e sito senza sottosettori. Non fare altri micro-import manuali.
+
+### P1. Importazione ricorsiva completa di crag.guide
+
+4. Scandire TUTTI i 2.460 root italiani e visitare ricorsivamente ogni pagina figlia/sottosettore, preservando URL path e relazione documentata parent-child. Validare l'assenza di cicli, lacune, pagine orfane e pagination drift.
+5. Estrarre le singole vie dalle foglie: nome, grado letterale e scala, ordine, metri e tipo quando realmente disponibili, eventuali altri fatti tecnici espliciti, URL/ID di fonte e settore padre. Non copiare dati non presenti, non generare vie dalle statistiche aggregate.
+6. Differenziare il numero di vie dichiarato (93.854 sulla root Italia) dal numero di route individuali effettivamente estratte e deduplicate. Parent e sottosettore non devono ripetere la stessa via nel conteggio nazionale.
+7. Recuperare coordinate proprie da ogni settore foglia, non solo dai root: un root senza GPS può avere child perfettamente localizzati. Non confondere sito, settore, parcheggio o attacco individuale.
+8. Eseguire come **un solo workflow nazionale** con shard paralleli, checkpoint, rate limit, retry per sole pagine fallite, snapshot immutabili e consolidamento globale. Un solo comando orchestratore, non 2.460 azioni manuali, e niente nuovo scraping integrale a ogni iterazione.
+
+### P2. Identità canonica, matching e deduplicazione cross-provider
+
+9. Introdurre registry persistente canonicalSiteId/canonicalSectorId/canonicalRouteId, indipendente da slug, OSM ID e provider ID. Identità source e alias sono mantenuti nella tabella crosswalk.
+10. Risolvere prima i parent-child della fonte esterna; poi matching OSM con identità, nomi e geometrie originali. OpenClimbing è OSM derivato e non prova indipendente. OpenBeta resta fonte indipendente con UUID e fatti tecnici. HDBSCAN è solo strumento diagnostico/fallback per oggetti senza padre.
+11. Non fondere due vie omonime nello stesso sito se sono settori differenti; usare parent, nome, grado e posizione come evidenza composita. Identificatori originali delle vie (quando esistono) hanno priorità; per nomi generici o assenza di ID usare un registry stabile e controllo delle collisioni, mai solo hash di un nome. Gradi discordanti conservati per fonte e scala.
+12. Vie senza nome/grado, marker route_bottom e route_top restano nell'inventario, ma marker non equivalgono a vie aggiuntive. Creare una coda di conflitti esplicita, non fare merge silenziosi.
+
+### P3. Schede, mappa, ricerca, qualità e rilascio
+
+13. Riutilizzare il frontend esistente: ClimbingCensusPage, ClimbingSourceDossier, ClimbingDossierVisual, browsing delle vie, DetailLayout e motore mappe. La ricerca privilegia **sito cercabile** e mostra sotto settori e tutte le vie.
+14. Sito: nome e coordinate con metodo, lista settori/sottosettori, vie uniche censite, numero dichiarato separato, filtri grado/stile, accessi/parcheggi documentati, relazioni territoriali e restrizioni con data. Settore: coordinate proprie e vie. Via: grado/scala originali, lunghezza, materiali/bolts/pitches/anchor se attestati, geometry OSM quando effettiva; nessun rinvio consigliato derivato dal conteggio spit.
+15. Preservare deep link attuali a sorgenti G0 (/falesie/?via=... / ?luogo=...), registry ID stabili e redirect/alias verso nuovi permalink solo con QA. Pubblicazione atomica con manifest, rollback, controlli TypeScript/Vite/Playwright mobile e desktop.
+16. G0 completo consultabile, G1 per identità e gerarchia confermate, G2 SEO solo per schede sufficientemente informative. Dati mancanti null; niente schede boilerplate indicizzate.
+
+## Criteri di CHIUSURA misurabili
+
+- 2.460/2.460 root elaborati; tutti figli, sottosettori e foglie raggiungibili censiti, errori zero oppure contabilizzati e oggetto di retry.
+- Tutte le vie individuali raggiungibili registrate con fonte e parent; i 93.854 dichiarati confrontati con le vie uniche realmente estratte, differenze spiegate e non gonfiate.
+- Zero vie eliminate, zero route_top trasformate in via, zero parent inventati o duplicati; OSM 6.421 osservazioni e OpenBeta 64 preservati.
+- Siti ricercabili identificati e distinti dai distretti; Rocca Pendice con 17 settori di fonte e 266 vie dichiarate, Finale Ligure correttamente gerarchico, test di regressione e almeno 30 campioni diversi.
+- Copertura: percentuale route con nome/grado/parent, siti con nome e localizzazione, route cross-source deduplicate, conflitti e schede a G0/G1/G2, report nazionale pubblicabile.
+- Un'unica release coordinata, niente azioni bloccanti alla coda CI esistente, URL legacy funzionanti e pagina mobile verificata.
+
+## Ordine raccomandato, da non invertire
+
+**P0 sorgente autorizzata e snapshot → P1 tutti i settori e le vie → P2 unificazione identità con OSM/OpenBeta → P3 UX, SEO e rilascio.** Le vecchie schede rimangono visibili durante la transizione. Non riaprire l'importatore per 5 falesie alla volta e non tentare di completare i settori tramite raggio geografico fisso.
+
+**Stato:** questo documento è un piano, non una dichiarazione che P1/P2/P3 siano già stati implementati.
