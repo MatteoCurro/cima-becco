@@ -1,0 +1,97 @@
+name: CAI G2 official history and board national audit
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/enrich_cai_history_board_g2_v1.py'
+      - 'scripts/aggregate_cai_history_board_g2_v1.py'
+      - 'tests/test_enrich_cai_history_board_g2_v1.py'
+      - 'tests/test_aggregate_cai_history_board_g2_v1.py'
+      - '.github/workflows/pilot-cai-g2-history-board-national-v1.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/enrich_cai_history_board_g2_v1.py'
+      - 'scripts/aggregate_cai_history_board_g2_v1.py'
+      - '.github/workflows/pilot-cai-g2-history-board-national-v1.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cai-g2-official-history-board-national
+  cancel-in-progress: false
+
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify bounded CAI official source G2 evidence extraction
+        run: |
+          python -m py_compile scripts/enrich_cai_history_board_g2_v1.py scripts/aggregate_cai_history_board_g2_v1.py
+          python -m unittest discover -s tests -p 'test_enrich_cai_history_board_g2_v1.py' -v
+          python -m unittest discover -s tests -p 'test_aggregate_cai_history_board_g2_v1.py' -v
+
+  g2-shards:
+    if: ${{ github.event_name != 'pull_request' }}
+    needs: offline
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        offset: [0,40,80,120,160,200,240,280,320,360,400,440,480,520]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify only known published G1 legal identities against their own official histories
+        run: |
+          python scripts/enrich_cai_history_board_g2_v1.py \
+            --release public/data/atlas/cai-organizations-v1.json \
+            --offset ${{ matrix.offset }} \
+            --limit 40 \
+            --output build/cai-g2-shards/shard-${{ matrix.offset }}/result.json
+      - name: Preserve source URL and outcome only; no website HTML or reused photos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cai-g2-official-shard-${{ matrix.offset }}
+          path: build/cai-g2-shards/
+          if-no-files-found: warn
+          retention-days: 14
+
+  reconcile:
+    needs: g2-shards
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cai-g2-official-shard-*
+          merge-multiple: true
+          path: build/cai-g2-shards
+      - name: Assert exactly all currently published G1 were audited
+        run: |
+          python scripts/aggregate_cai_history_board_g2_v1.py \
+            --release public/data/atlas/cai-organizations-v1.json \
+            --shards build/cai-g2-shards \
+            --output build/cai-g2-official-history
+      - name: Retain next G2 editorial and board review queue (not published)
+        uses: actions/upload-artifact@v4
+        with:
+          name: cai-g2-official-history-board-national-evidence-review
+          path: build/cai-g2-official-history/
+          retention-days: 14
