@@ -6,12 +6,11 @@ on:
       - scripts/publish_cai_national_g1_v1.py
       - tests/test_publish_cai_national_g1_v1.py
       - .github/workflows/release-cai-national-g1-v1.yml
-  push:
-    branches: [main]
-    paths:
-      - scripts/publish_cai_national_g1_v1.py
-      - .github/workflows/release-cai-national-g1-v1.yml
   workflow_dispatch:
+    inputs:
+      staging_run_id:
+        description: "Successful current CAI 533 G0-to-G1/G2 staging run ID"
+        required: true
   workflow_run:
     workflows: ["CAI full G1-to-G2 national dossier staging"]
     types: [completed]
@@ -49,7 +48,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: cai-national-g1-g2-staged-533-dossiers-and-queue
-          run-id: ${{ github.event.workflow_run.id || '46247656950' }}
+          run-id: ${{ github.event.workflow_run.id || inputs.staging_run_id }}
           repository: MatteoCurro/cima-becco
           github-token: ${{ github.token }}
           path: build/cai-g1-g2-reuse
@@ -120,7 +119,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: cai-national-g1-g2-staged-533-dossiers-and-queue
-          run-id: ${{ github.event.workflow_run.id || '46247656950' }}
+          run-id: ${{ github.event.workflow_run.id || inputs.staging_run_id }}
           repository: MatteoCurro/cima-becco
           github-token: ${{ github.token }}
           path: build/cai-g1-g2-reuse
