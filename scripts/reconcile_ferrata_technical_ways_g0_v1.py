@@ -60,7 +60,7 @@ def build(db, inventory, *, checked_at="2026-11-29T00:00:00Z"):
         raise ValueError("Source SQLite schema lacks geometric columns")
     db.row_factory = sqlite3.Row
     objects = db.execute(
-        "SELECT osmId,line,tags FROM climbing_features "
+        "SELECT osmId,osmType,line,tags FROM climbing_features "
         "WHERE lower(countryCode)='it' AND type='ferrata' AND osmType='way' "
         "ORDER BY osmId"
     ).fetchall()
