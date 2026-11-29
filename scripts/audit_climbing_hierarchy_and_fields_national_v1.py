@@ -204,6 +204,13 @@ def audit(inv,ob):
            "OpenBetaRoutes":len(ob_routes)},
        "routeFields":route_cov,"cragAndAreaFields":place_cov,
        "openBetaFields":ob_cov,"structureCandidates":structure_candidates,
+       "routeGeometryExamples":[{
+           **details(r,byid),
+           "sourceLineVertices":len(r["sourceGeometryLineCoordinates"])
+         } for r in sorted(
+           (r for r in route if r.get("sourceGeometryLineCoordinates")),
+           key=lambda r:(not bool(r.get("uniqueCragParentSourceIds")),r.get("name") or "",r["id"])
+         )[:10]],
        "hierarchy":{"areas":kinds["area"],"crags":kinds["crag"],
            "candidateNestedCragsTotal":place_cov["nestedCragSectorCandidates"],
            "verifiedSectorIdentities":place_cov["verifiedSectorIdentities"],
