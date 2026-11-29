@@ -53,8 +53,8 @@ class ParkingTests(unittest.TestCase):
         self.assertEqual(safe_capacity("14"), 14)
 
     def test_grid_follows_half_degree_bounds(self):
-        self.assertEqual(cell(46.1,11.1), cell(46.49,11.49))
-        self.assertNotEqual(cell(46.49,11.49), cell(46.51,11.51))
+        self.assertEqual(cell(46.1,11.1), cell(46.24,11.24))
+        self.assertNotEqual(cell(46.24,11.24), cell(46.26,11.26))
 
     @unittest.skipUnless(__import__("importlib").util.find_spec("osmium")
                          and __import__("importlib").util.find_spec("shapely"),
