@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Discover published CAI section IDs from CAI Prato's 2023 social report.
+"""Discover published CAI section IDs from CAI national 2023 institutional social report.
 
 Historical discovery only. Every candidate must be validated against the
 current keyed CAI API before it may become an organization record.
@@ -17,11 +17,11 @@ from tempfile import TemporaryDirectory
 from urllib.parse import urlparse
 from urllib.request import Request,urlopen
 
-SOURCE="https://www.caiprato.it/wp-content/uploads/2025/01/Bilancio-Sociale-2023.pdf"
+SOURCE="https://www.cai.it/wp-content/uploads/2024/11/Impaginato-Bilancio-WEB-pagine-singole.pdf"
 REGIONS=("ABRUZZO","BASILICATA","CALABRIA","CAMPANIA","EMILIA ROMAGNA","EMILIA-ROMAGNA",
 "FRIULI VENEZIA GIULIA","FRIULI-VENEZIA GIULIA","LAZIO","LIGURIA","LOMBARDIA","MARCHE",
 "MOLISE","PIEMONTE","PUGLIA","SARDEGNA","SICILIA","TOSCANA","TRENTINO ALTO ADIGE",
-"TRENTINO-ALTO ADIGE","UMBRIA","VALLE D'AOSTA","VALLE D’ AOSTA","VENETO")
+"TRENTINO-ALTO ADIGE","UMBRIA","VALLE D'AOSTA","VALLE D’ AOSTA","VENETO","TRENTINO","ALTO ADIGE","EXTRA REGIONE")
 REGIONS_RE="|".join(re.escape(r) for r in sorted(REGIONS,key=len,reverse=True))
 MAX_BYTES=30_000_000
 
@@ -49,7 +49,7 @@ def parse_text(value):
 def fetch_text():
     request=Request(SOURCE,headers={"User-Agent":"CimaBecco-CAI-Historical/1.0 (+https://www.cimabecco.it)","Accept":"application/pdf"})
     with urlopen(request,timeout=30) as response:
-        if response.status!=200 or urlparse(response.geturl()).hostname!="www.caiprato.it":
+        if response.status!=200 or urlparse(response.geturl()).hostname!="www.cai.it":
             raise RuntimeError("Unexpected CAI report location/status")
         data=response.read(MAX_BYTES+1)
     if len(data)>MAX_BYTES or b"%PDF-" not in data[:1024]:
