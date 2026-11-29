@@ -66,6 +66,14 @@ def names(target):
     for field in ("aliases", "localNames"):
         for row in target.get(field, []):
             candidates.append(row if isinstance(row, str) else row.get("value"))
+    # CAI releases store the documented refuge alias as a provenance-backed
+    # scalar/list fact, not a top-level field; retain this candidate only.
+    alias_fact = target.get("facts", {}).get("aliases")
+    alias_value = alias_fact.get("value") if isinstance(alias_fact, dict) else None
+    if isinstance(alias_value, str):
+        candidates.append(alias_value)
+    elif isinstance(alias_value, list):
+        candidates.extend(v for v in alias_value if isinstance(v, str))
     return {norm(x) for x in candidates if norm(x)}
 
 
