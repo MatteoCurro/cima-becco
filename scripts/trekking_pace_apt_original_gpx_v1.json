@@ -8,11 +8,13 @@
       "sourceStageId": "SDP 01",
       "routeId": "804074470",
       "officialPortal": "APT Val di Sole",
-      "portalUrl": "https://www.visitvaldisole.it/it/activity/_1_passodeltonaletorifugiomandron-34582",
+      "portalUrl": "https://www.visitvaldisole.it/it/activity/sentierodellapace_dapassotonalearifugiomandron-34582",
       "gpxUrl": "https://www.outdooractive.com/download.tour.gpx?i=804074470&key=IW9HPSGZ-EMWGKNJI-4OSSYGHH&project=api-valdisole",
       "reportedDistanceKm": 11.9,
       "from": "Passo del Tonale",
-      "to": "Rifugio Mandron"
+      "to": "Rifugio Mandron",
+      "sourcePageCheckedOn": "2026-11-29",
+      "sourcePageEvidence": "Source APT independently lists the exact Passo Tonale–Rifugio Mandron stage, 11.9 km, 5:20 h, 1131m ascent, 570m descent, and its original Outdooractive Download GPX href with route id 804074470; the old URL was a broken publisher alias"
     },
     {
       "sourceStageId": "SDP 09",
