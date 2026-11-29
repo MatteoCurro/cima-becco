@@ -100,7 +100,7 @@ class CaiSubsectionDiscoveryTests(unittest.TestCase):
     def test_calabria_format_character_and_full_section_label_are_visible_evidence(self):
         src = dict(CALABRIA, explicitLabelWitnesses=[
             "SOTTOSEZIONE SERRE CALABRE (Sez. di Catanzaro)"])
-        html = ('<p>SOTTOSEZIONE\\u200b di <strong>SERRE CALABRE</strong>'
+        html = ('<p>SOTTOSEZIONE\u200b di <strong>SERRE CALABRE</strong>'
                 ' <small>(sezione di Catanzaro)</small></p>')
         rows = entries_from_html(html, src)
         self.assertEqual([(x["name"], x["parentName"]) for x in rows],
