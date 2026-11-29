@@ -1,0 +1,95 @@
+name: Ferrate - censimento OSM regionale esplicito G0 (17 dossier)
+
+on:
+  push:
+    branches:
+      - main
+      - 'feat/ferrata-regional-osm-explicit-ways-*'
+    paths:
+      - 'public/data/atlas/ferrata-dossiers-v1.json'
+      - 'data/snapshots/ferrata-osm-regional-way-evidence-2026-11-29-g0.json'
+      - 'scripts/audit_ferrata_osm_regions_g0_v1.py'
+      - 'tests/test_audit_ferrata_osm_regions_g0_v1.py'
+      - '.github/workflows/ferrata-regional-osm-discovery-g0-v1.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'data/snapshots/ferrata-osm-regional-way-evidence-2026-11-29-g0.json'
+      - 'scripts/audit_ferrata_osm_regions_g0_v1.py'
+      - 'tests/test_audit_ferrata_osm_regions_g0_v1.py'
+      - '.github/workflows/ferrata-regional-osm-discovery-g0-v1.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ferrata-regional-discovery-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prove bboxes, identita G2, fake proximity, dedup, source drift
+        run: |
+          python -m unittest discover -s tests -p 'test_audit_ferrata_osm_regions_g0_v1.py' -v
+          python -m compileall -q scripts/audit_ferrata_osm_regions_g0_v1.py
+
+  live-bounded-source:
+    needs: offline-contract
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 13
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Solo 3 richieste Overpass geografiche controllate
+        run: |
+          python scripts/audit_ferrata_osm_regions_g0_v1.py --min-sources 2
+      - name: Vietata conversione in G1 e routing da vicinanza
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('build/via-ferrata-g0/official-regional-physical-discovery/regional-ferrata-explicit-ways-g0-v1.json')
+          d=json.loads(p.read_text())
+          assert d['releaseChannel']=='FERRATA_REGIONAL_EXPLICIT_PHYSICAL_WAYS_G0_V1'
+          assert d['qualityGate']=='G0' and not d['isPublished'] and not d['seoIndexable']
+          assert d['counts']['officialG2Dossiers']==17
+          assert d['counts']['regionsWithValidSource']>=2
+          assert d['counts']['explicitPhysicalWayIds']>=1
+          assert d['newG1IdentityCrosswalks']==d['newG2Dossiers']==d['newG3Routes']==0
+          assert not d['routingAllowed'] and not d['isRouteGraph']
+          assert d['counts']['physicallyVerifiedSourceSameAs']==0
+          assert len(d['explicitWaysG0'])==d['counts']['explicitPhysicalWayIds']
+          for row in d['explicitWaysG0']:
+              assert not row['isWholeFerrata']
+              assert not row['technicalEntranceVerified']
+              assert not row['technicalExitVerified']
+              assert not row['officialIdentityCrosswalkVerified']
+              assert not row['sourceProviderGPXCompared']
+              assert not row['routingAllowed']
+              assert row['geometry']['type']=='LineString'
+          for pair in d['reviewOnlyOfficialWayProximity']:
+              assert pair['samePhysicalFerrataVerified'] is False
+              assert pair['routeContinuityVerified'] is False
+              assert pair['sourcePointIsNotTechnicalEntrance'] is True
+          print('Real regional OSM discovery G0:',d['counts'])
+          PY
+          test -z "$(git status --porcelain -- public/ src/)"
+      - name: Archivia sorgenti Overpass e report G0 fuori dal sito
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ferrata-regional-explicit-osm-ways-g0
+          path: build/via-ferrata-g0/official-regional-physical-discovery
+          retention-days: 14
+          if-no-files-found: warn
