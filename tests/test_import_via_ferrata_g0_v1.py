@@ -197,5 +197,20 @@ class FerrataG0Tests(unittest.TestCase):
             self.assertIsNone(info["itineraryRelations"][0]["itineraryGeometry"])
 
 
+    def test_zero_is_real_osm_grade_and_unknown_is_not_a_grade(self):
+        zero = way(50, [901, 902],
+                   [[11.7, 46.40], [11.701, 46.401]],
+                   {"highway": "path", "via_ferrata_scale": "0"})
+        out = normalize({"elements": [zero]}, captured_at=AT)
+        self.assertEqual(out["segments"][0]["evidence"], "explicit_osm_way")
+        self.assertEqual(out["segments"][0]["technicalScaleOriginal"]["value"], "0")
+        unknown = way(51, [903, 904],
+                      [[11.7, 46.40], [11.701, 46.401]],
+                      {"highway": "via_ferrata", "via_ferrata_scale": "unknown"})
+        out = normalize({"elements": [unknown]}, captured_at=AT)
+        self.assertEqual(out["segments"][0]["evidence"], "explicit_osm_way")
+        self.assertIsNone(out["segments"][0]["technicalScaleOriginal"])
+
+
 if __name__ == "__main__":
     unittest.main()
