@@ -1,0 +1,153 @@
+name: CAI national G1 noindex dossier release
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - scripts/publish_cai_national_g1_v1.py
+      - tests/test_publish_cai_national_g1_v1.py
+      - .github/workflows/release-cai-national-g1-v1.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/publish_cai_national_g1_v1.py
+      - .github/workflows/release-cai-national-g1-v1.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: cai-national-g1-release
+  cancel-in-progress: false
+
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Strict offline G1 publishing and G2 retention gates
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m py_compile scripts/publish_cai_national_g1_v1.py
+          python -m unittest discover -s tests -p 'test_publish_cai_national_g1_v1.py' -v
+          python -m unittest discover -s tests -p 'test_prepare_cai_three_g2_release_v1.py' -v
+      - name: Reuse previously audited 533 national G0 to G1/G2 staging
+        uses: actions/download-artifact@v4
+        with:
+          name: cai-national-g1-g2-staged-533-dossiers-and-queue
+          run-id: 46247656950
+          repository: MatteoCurro/cima-becco
+          github-token: ${{ github.token }}
+          path: build/cai-g1-g2-reuse
+      - name: Generate 101 G1 noindex profiles keeping all three published G2
+        run: |
+          set -euo pipefail
+          python scripts/publish_cai_national_g1_v1.py \
+            --staging build/cai-g1-g2-reuse/staging.json
+      - name: Build all pages; exclude every G1 from SEO sitemap
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm ci
+          npm run typecheck
+          npm run build
+          node scripts/check_permalinks.mjs
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const release=JSON.parse(fs.readFileSync('dist/data/atlas/cai-organizations-v1.json','utf8'));
+          const sitemap=fs.readFileSync('dist/sitemap.xml','utf8');
+          if(release.releaseAudit.sourceG0Count!==533 || release.entities.length!==104)
+            throw Error('National CAI G1 publication has unexpected coverage');
+          const g1=release.entities.filter(e=>e.quality.gate==='G1');
+          const g2=release.entities.filter(e=>e.quality.gate==='G2');
+          if(g1.length!==101||g2.length!==3)throw Error('CAI G1/G2 stage mismatch');
+          for(const entry of release.entities){
+            const target='dist/sezioni-cai/'+entry.slug+'/index.html';
+            if(!fs.existsSync(target))throw Error('Missing CAI dossier '+entry.slug);
+            const html=fs.readFileSync(target,'utf8');
+            const noindex=html.includes('name="robots" content="noindex,follow"');
+            const suffix='/sezioni-cai/'+entry.slug+'/';
+            const present=sitemap.includes(suffix);
+            if(entry.quality.gate==='G1' && (!noindex||present))
+              throw Error('G1 section leaked to Google SEO: '+entry.slug);
+            if(entry.quality.gate==='G2' && (noindex||!present))
+              throw Error('G2 SEO regression: '+entry.slug);
+          }
+          if(g1.some(e=>e.relations?.length||e.media?.length||e.description))
+            throw Error('Unverified G1 article, media or management leaked');
+          console.log('CAI national release audited: '+g1.length+' G1 noindex + '+g2.length+' G2 indexable; 429 held outside public');
+          JS
+      - name: Keep QA page evidence for audit (not production commit)
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cai-national-g1-noindex-publication-qa
+          path: public/data/atlas/cai-organizations-v1.json
+          retention-days: 14
+
+  publish:
+    needs: contract
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reuse exact reviewed national G1/G2 stage
+        uses: actions/download-artifact@v4
+        with:
+          name: cai-national-g1-g2-staged-533-dossiers-and-queue
+          run-id: 46247656950
+          repository: MatteoCurro/cima-becco
+          github-token: ${{ github.token }}
+          path: build/cai-g1-g2-reuse
+      - name: Commit only reviewed CAI data, retry against concurrent repo releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4 5 6 7 8; do
+            git fetch origin main
+            git reset --hard origin/main
+            python scripts/publish_cai_national_g1_v1.py \
+              --staging build/cai-g1-g2-reuse/staging.json
+            git add public/data/atlas/cai-organizations-v1.json
+            if git diff --cached --quiet; then
+              echo 'CAI G1 release already current and source-validated'
+              exit 0
+            fi
+            git commit -m 'data(cai): publish 101 verified G1 sections noindex, preserve 3 G2'
+            if git push origin HEAD:main; then
+              echo 'CAI_G1_RELEASE_COMMITTED=true' >> "$GITHUB_ENV"
+              exit 0
+            fi
+            echo "Main changed concurrently; retry based on new reviewed CAI release ($attempt)"
+            sleep "$((attempt*2))"
+          done
+          echo 'CAI G1 publication held on concurrent source conflict' >&2
+          exit 1
+      - name: Trigger GitHub Pages deploy of CAI G1 dossier catalogue
+        if: env.CAI_G1_RELEASE_COMMITTED == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
