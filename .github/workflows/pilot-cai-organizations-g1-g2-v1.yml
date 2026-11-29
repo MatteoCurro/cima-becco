@@ -37,7 +37,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_build_cai_organizations_g1_g2_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_cai_board_v1.py' -v
 
-  padova-real:
+  veneto-three-real:
     needs: offline
     runs-on: ubuntu-latest
     timeout-minutes: 8
@@ -46,9 +46,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Read CAI keyed official section source, one ID only
+      - name: Read CAI keyed official section sources, three source-published codes
         run: |
-          python scripts/import_cai_organizations_v1.py --pilot --dry-run \
+          python scripts/import_cai_organizations_v1.py --dry-run --limit 3 \
             --output build/cai-organizations-g0-v1
       - name: Resolve vetted historical/official sources into G1/G2 staging
         run: |
@@ -62,23 +62,35 @@ jobs:
           from pathlib import Path
           release=json.loads(Path('build/cai-organizations-g1-g2/cai-organizations-v1.json').read_text())
           assert release['isPublished'] is False
-          assert len(release['entities'])==1, release['stats']
-          org=release['entities'][0]
-          assert org['organizationId']=='org:cai:sezione:9220008', org
-          assert org['slug']=='cai-padova'
-          assert org['quality']['gate']=='G2', org['quality']
-          assert org['quality']['seoIndexable'] is True
-          assert org['sourceIds']['cai']=={'tipo':'sezione','codice':'9220008'}
-          assert org['relations']==org['media']==org['boardItems']==[]
-          assert len(org['boardLinks'])>=2
-          assert org['facts']['foundationYearReported']['value']==1908
+          assert len(release['entities'])==3, release['stats']
+          indexed={o['organizationId']:o for o in release['entities']}
+          assert set(indexed)=={'org:cai:sezione:9220008',
+                                'org:cai:sezione:9220021',
+                                'org:cai:sezione:9220004'},indexed.keys()
+          for org in indexed.values():
+            assert org['quality']['gate']=='G2',org['quality']
+            assert org['quality']['seoIndexable'] is True
+            assert org['relations']==org['media']==org['boardItems']==[]
+            assert len(org['boardLinks'])>=2
+            assert org['facts'].get('foundationYearReported'),org['name']
+          assert indexed['org:cai:sezione:9220008']['facts']['foundationYearReported']['value']==1908
+          assert indexed['org:cai:sezione:9220021']['facts']['foundationYearReported']['value']==1927
+          assert indexed['org:cai:sezione:9220004']['facts']['foundationYearReported']['value']==1875
           print('G2 proof-of-concept accepted, public catalog NOT modified.')
           PY
+      - name: Upload underlying G0 audit for schema/identity mismatches
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cai-organizations-veneto-three-g0-review
+          path: build/cai-organizations-g0-v1/
+          retention-days: 7
+          if-no-files-found: warn
       - name: Upload isolated G1/G2 quality artifacts only
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cai-organization-padova-g1-g2-review
+          name: cai-organizations-veneto-three-g1-g2-review
           path: build/cai-organizations-g1-g2/
           retention-days: 14
           if-no-files-found: warn
