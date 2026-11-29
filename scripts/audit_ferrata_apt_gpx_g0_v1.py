@@ -117,7 +117,13 @@ def parse_apt_source_page(record, dossier, raw, checked_on=None):
             link = verified_url(record["aptPageUrl"], href)
             hrefs.add(gpx_identity(link, str(record["sourceTourId"])))
     if hrefs != {record["gpxUrl"]}:
-        raise ValueError("Exact Download GPX anchor missing, duplicated, or provider changed")
+        candidates = [{"label": label[:70], "host": urlparse(href).hostname,
+                       "path": urlparse(href).path,
+                       "routeIds": parse_qs(urlparse(href).query).get("i", [])}
+                      for kind, label, href in tokens if kind == "link"
+                      and ("gpx" in norm(label) or "download.tour.gpx" in href.lower())]
+        raise ValueError("Exact Download GPX anchor missing, duplicated, or provider changed: "
+                         + json.dumps(candidates[:3], ensure_ascii=False))
     text = clean(" ".join(v for kind,v,_ in tokens if kind == "text"))
     if "Dati percorso" not in text:
         raise ValueError("Official APT technical facts panel missing")
