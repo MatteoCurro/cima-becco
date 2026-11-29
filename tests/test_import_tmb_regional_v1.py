@@ -18,10 +18,17 @@ def source_index():
     return ("".join(parts)+"</table></html>").encode()
 
 def source_detail(s):
-    return (f"<html><h1>{s['from']} - {s['to']}</h1>"
-            f"<h2>Stage {s['number']}</h2>"
-            f'<a href="/staticmap/percorsotracciato1/{1000+s["number"]}?estensione=gpx">File GPX</a>'
+    fr=s.get("sourcePageFrom") or s["from"]
+    to=s.get("sourcePageTo") or s["to"]
+    mins=s["reportedDurationMinutes"]
+    return (f"<html><h1>{fr} - {to}</h1>"
+            "<h3>Technical information</h3>"
+            "<p>Departure</p><p>"+fr+" (2.025 m)</p>"
+            "<p>Arrival</p><p>"+to+" (2.054 m)</p>"
+            f"<p>Duration going there</p><p>{mins//60:02d}:{mins%60:02d}</p>"
+            f'<a href="/staticmap/percorsotracciato1/{1000+s["number"]}?estensione=gpx">gpx</a>'
             "</html>").encode()
+
 
 class TMBStages(unittest.TestCase):
     def test_twelve_independent_official_index_and_source_facts(self):
@@ -43,12 +50,20 @@ class TMBStages(unittest.TestCase):
             self.assertTrue(result["gpxUrl"].startswith("https://www.lovevda.it/"))
             self.assertNotIn("geometryPath",result)
         example=tmb.parse_index(source_index(),DOC)[0]
-        with self.assertRaisesRegex(ValueError,"stage number"):
+        with self.assertRaisesRegex(ValueError,"duration"):
             tmb.parse_detail(example,source_detail(example).replace(
-                b"Stage 1",b"Stage 5"))
+                b"04:45",b"03:45"))
         with self.assertRaisesRegex(ValueError,"H1"):
             tmb.parse_detail(example,source_detail(example).replace(
-                b"Rifugio Walter Bonatti",b"Rifugio Errore"))
+                b"Courmayeur - Walter Bonatti Refuge",b"Courmayeur - Errore"))
+        with self.assertRaisesRegex(ValueError,"technical endpoints"):
+            tmb.parse_detail(example,source_detail(example).replace(
+                b"<p>Courmayeur (2.025 m)</p>",b"<p>Valle Sconosciuta (2.025 m)</p>"))
+        ten=tmb.parse_detail(tmb.parse_index(source_index(),DOC)[9],
+                              source_detail(tmb.parse_index(source_index(),DOC)[9]))
+        self.assertTrue(ten["sourceIndexEndpointDiscrepancy"])
+        self.assertEqual(ten["sourceIndexFrom"],"Nivorin")
+        self.assertEqual(ten["from"],"Les Contamines")
 
     def test_g0_unavailable_detail_and_g1_existing_cache(self):
         rows=tmb.parse_index(source_index(),DOC)
