@@ -110,6 +110,18 @@ class CaiSubsectionDiscoveryTests(unittest.TestCase):
         self.assertFalse(doc["publishable"])
         self.assertIsNone(doc["subsections"][0]["sourceIds"]["cai"])
 
+    def test_actual_calabria_split_sottose_zione_is_exact_source_witness(self):
+        src = dict(CALABRIA, explicitLabelWitnesses=[
+            "SOTTOSEZIONE SERRE CALABRE (Sez. di Catanzaro)"])
+        html = ('<a href="https://www.facebook.com/">SOTTOSE '
+                '<strong>ZIONE SERRE CALABRE</strong> (Sez. di Catanzaro)</a>')
+        rows = entries_from_html(html, src)
+        self.assertEqual([(x["name"], x["parentName"]) for x in rows],
+                         [("SERRE CALABRE", "Catanzaro")])
+        misleading = ('<p>SOTTOSE ZIONE SERRE CALABRE '
+                      '(Sez. di Reggio Calabria)</p>')
+        self.assertEqual(entries_from_html(misleading, src), [])
+
     def test_calabria_witness_cannot_join_unrelated_source_blocks(self):
         src = dict(CALABRIA, explicitLabelWitnesses=[
             "SOTTOSEZIONE SERRE CALABRE (Sez. di Catanzaro)"])
