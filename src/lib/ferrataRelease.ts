@@ -134,7 +134,8 @@ export function publishableFerrata(value:unknown):value is FerrataDossier{
   if(!match||typeof url!=='string'||!e.sourceIds||
     (match.key==='valGardenaOutdoor'?e.sourceIds.valGardenaOutdoor:e.sourceIds.visitTrentinoTour)!==match.id||
     (match.key==='valGardenaOutdoor'&&e.sourceIds.visitTrentinoTour!==undefined)||
-    (match.key==='visitTrentinoTour'&&e.sourceIds.valGardenaOutdoor!==undefined))return false;
+    (match.key==='visitTrentinoTour'&&e.sourceIds.valGardenaOutdoor!==undefined)||
+    e.sources?.[0]?.id!==match.prefix+match.id)return false;
   const point=e.geo?.point;
   if(e.kind!=='ferrata'||e.subtype!=='via_ferrata'||!SLUG.test(e.slug||'')||
     !e.id?.startsWith('cb-ferrata-')||!e.name||
@@ -157,6 +158,7 @@ export function publishableFerrata(value:unknown):value is FerrataDossier{
   if(!e.description||e.description.length<180||!e.planning||!e.approachDescription||
      !e.returnDescription||!validOriginalGrade(original)||
      !validFact(e.technicalDifficulty?.fact,url)||
+     e.technicalDifficulty?.fact.value!==original||
      !(gradeSource===original||originalPlusT))return false;
   const facts=e.reportedWholeTour;
   if(!facts||FIELDS.some(key=>!validFact(facts[key],url)||
