@@ -1,0 +1,93 @@
+name: Ferrate - prove fisiche OSM per source crosswalk G0
+
+on:
+  push:
+    branches:
+      - main
+      - 'feat/ferrata-osm-physical-way-evidence-*'
+    paths:
+      - 'public/data/atlas/ferrata-dossiers-v1.json'
+      - 'data/snapshots/ferrata-osm-way-evidence-2026-11-29-g0.json'
+      - 'scripts/audit_ferrata_osm_physical_ways_g0_v1.py'
+      - 'tests/test_audit_ferrata_osm_physical_ways_g0_v1.py'
+      - '.github/workflows/ferrata-osm-physical-evidence-g0-v1.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'data/snapshots/ferrata-osm-way-evidence-2026-11-29-g0.json'
+      - 'scripts/audit_ferrata_osm_physical_ways_g0_v1.py'
+      - 'tests/test_audit_ferrata_osm_physical_ways_g0_v1.py'
+      - '.github/workflows/ferrata-osm-physical-evidence-g0-v1.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ferrata-physical-evidence-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  evidence-unit-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test way-tag, relazioni, nodi, errori e isolamento G0
+        run: |
+          python -m unittest discover -s tests -p 'test_audit_ferrata_osm_physical_ways_g0_v1.py' -v
+          python -m compileall -q scripts/audit_ferrata_osm_physical_ways_g0_v1.py
+
+  live-osm-physical-evidence:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    needs: evidence-unit-tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Leggi solo bounded relation/full per 3-12 matching da 17 G2
+        run: |
+          python scripts/audit_ferrata_osm_physical_ways_g0_v1.py \
+            --delay 1.2 --min-fetched 1
+      - name: Qualità integrità e zero promozioni automatiche
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          out=Path('build/via-ferrata-g0/official-osm-physical-evidence/physical-way-review-g0-v1.json')
+          d=json.loads(out.read_text())
+          assert d['releaseChannel']=='OSM_FERRATA_PHYSICAL_WAY_EVIDENCE_G0_V1'
+          assert d['qualityGate']=='G0'
+          assert d['isPublished'] is False and d['seoIndexable'] is False
+          assert d['newG1IdentityLinks']==d['newG2Dossiers']==d['newG3TechnicalRoutes']==0
+          assert d['isRouteGraph'] is False and d['routingAllowed'] is False
+          assert d['counts']['officialG2Reviewed']>=17
+          assert d['counts']['reviewOnlyNamePairs']<=12
+          assert d['counts']['fetchedFullRelations']>=1
+          assert d['counts']['fetchedFullRelations']+d['counts']['sourceFetchOrIntegrityErrors']==d['counts']['reviewOnlyNamePairs']
+          for relation in d['physicalWayReviewEvidence']:
+            assert relation['osmToOfficialIdentityVerified'] is False
+            assert relation['technicalStartEndVerified'] is False
+            assert relation['wholeRouteGeometryAssembled'] is False
+            assert relation['routingAllowed'] is False
+            assert len(relation['sourceSha256'])==64
+            assert all(not way['navigable'] and way['physicalWayEvidence'] for way in relation['physicalWayEvidence'])
+            assert all(not hint['technicalEntranceOrExitVerified']
+                       for hint in relation['nodeLevelEntryExitTagHintsG0'])
+          print('Verified source download & segregated physical evidence:',d['counts'])
+          PY
+          test -z "$(git status --porcelain -- public/ src/)"
+      - name: Conserva snapshot G0 non pubblicabile
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ferrata-osm-physical-way-review-g0
+          path: build/via-ferrata-g0/official-osm-physical-evidence
+          retention-days: 14
+          if-no-files-found: warn

@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0",
+  "releaseChannel": "FERRATA_OSM_REAL_PHYSICAL_WAY_REVIEW_G0_SNAPSHOT_20261129",
+  "description": "Versioned source-only evidence; not a route, not validated same-as, no complete technical ferrata GPX; derived from real OSM API relation/full and matching official G2 dossiers.",
+  "capturedAtUtc": "2026-11-29T06:15:38Z",
+  "auditGitHubRun": "https://github.com/MatteoCurro/cima-becco/actions/runs/46232638284",
+  "qualityGate": "G0",
+  "isPublished": false,
+  "seoIndexable": false,
+  "officialG2DossiersScanned": 17,
+  "legacyRelationCandidatesScanned": 210,
+  "reviewOnlySourceNamePairs": 3,
+  "fullRelationSourceFetches": 3,
+  "fullRelationSourceErrors": 0,
+  "explicitWayTagsObserved": 4,
+  "confirmedFerrataPhysicalCrosswalks": 0,
+  "confirmedRouteGeometries": 0,
+  "confirmedEntrances": 0,
+  "confirmedExits": 0,
+  "verifiedCurrentOperationalStatuses": 0,
+  "sourceDisclaimer": "OSM relation ways include approaches and return paths; only direct member ways with explicit way-level ferrata tags are physical evidence. Official route reference points are tour starts, not technical entrances. Way evidence does not prove complete ferrata, access, safety, passability or provider identity.",
+  "entries": [
+    {
+      "officialFerrataId": "cb-ferrata-0015",
+      "officialFerrataSlug": "amicizia-cima-sat",
+      "officialSourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-dell-amicizia-cima-sat_tour_7395911",
+      "originalGrade": "C",
+      "osmRelationId": "3178524",
+      "osmRelationUrl": "https://www.openstreetmap.org/relation/3178524",
+      "osmWaySourceUrls": [
+        "https://www.openstreetmap.org/way/37725543"
+      ],
+      "osmWayIdsWithExplicitPhysicalFerrataTag": [
+        "37725543"
+      ],
+      "relationDirectWayMembers": 3,
+      "withoutExplicitPhysicalFerrataTagCount": 2,
+      "connectedWayComponentsByExactNodeId": 1,
+      "claimedSameFerrataIdentity": false,
+      "technicalLineComplete": false,
+      "entranceVerified": false,
+      "exitVerified": false,
+      "approachOrReturnVerified": false,
+      "routingAllowed": false,
+      "closureVerified": false,
+      "provenance": {
+        "source": "OpenStreetMap API 0.6 relation/full; G2 official route dossier",
+        "method": "way_member_explicit_ferrata_tags_plus_exact_node_topology",
+        "licence": "ODbL 1.0 · OpenStreetMap contributors",
+        "checkedAt": "2026-11-29",
+        "fullSourceXmlAuditArtifact": "https://github.com/MatteoCurro/cima-becco/actions/runs/46232638284/artifacts/15298861111"
+      }
+    },
+    {
+      "officialFerrataId": "cb-ferrata-0017",
+      "officialFerrataSlug": "fausto-susatti-cima-capi",
+      "officialSourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-fausto-susatti-cima-capi-da-ledro_tour_24295273",
+      "originalGrade": "B",
+      "osmRelationId": "2227233",
+      "osmRelationUrl": "https://www.openstreetmap.org/relation/2227233",
+      "osmWaySourceUrls": [
+        "https://www.openstreetmap.org/way/76618437"
+      ],
+      "osmWayIdsWithExplicitPhysicalFerrataTag": [
+        "76618437"
+      ],
+      "relationDirectWayMembers": 17,
+      "withoutExplicitPhysicalFerrataTagCount": 16,
+      "connectedWayComponentsByExactNodeId": 1,
+      "claimedSameFerrataIdentity": false,
+      "technicalLineComplete": false,
+      "entranceVerified": false,
+      "exitVerified": false,
+      "approachOrReturnVerified": false,
+      "routingAllowed": false,
+      "closureVerified": false,
+      "provenance": {
+        "source": "OpenStreetMap API 0.6 relation/full; G2 official route dossier",
+        "method": "way_member_explicit_ferrata_tags_plus_exact_node_topology",
+        "licence": "ODbL 1.0 · OpenStreetMap contributors",
+        "checkedAt": "2026-11-29",
+        "fullSourceXmlAuditArtifact": "https://github.com/MatteoCurro/cima-becco/actions/runs/46232638284/artifacts/15298861111"
+      }
+    },
+    {
+      "officialFerrataId": "cb-ferrata-0001",
+      "officialFerrataSlug": "magico-alverman-col-rodella",
+      "officialSourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/rodella-magico-alverman/800053937/",
+      "originalGrade": "C",
+      "osmRelationId": "13281842",
+      "osmRelationUrl": "https://www.openstreetmap.org/relation/13281842",
+      "osmWaySourceUrls": [
+        "https://www.openstreetmap.org/way/40883911",
+        "https://www.openstreetmap.org/way/1408128234"
+      ],
+      "osmWayIdsWithExplicitPhysicalFerrataTag": [
+        "40883911",
+        "1408128234"
+      ],
+      "relationDirectWayMembers": 3,
+      "withoutExplicitPhysicalFerrataTagCount": 1,
+      "connectedWayComponentsByExactNodeId": 2,
+      "claimedSameFerrataIdentity": false,
+      "technicalLineComplete": false,
+      "entranceVerified": false,
+      "exitVerified": false,
+      "approachOrReturnVerified": false,
+      "routingAllowed": false,
+      "closureVerified": false,
+      "provenance": {
+        "source": "OpenStreetMap API 0.6 relation/full; G2 official route dossier",
+        "method": "way_member_explicit_ferrata_tags_plus_exact_node_topology",
+        "licence": "ODbL 1.0 · OpenStreetMap contributors",
+        "checkedAt": "2026-11-29",
+        "fullSourceXmlAuditArtifact": "https://github.com/MatteoCurro/cima-becco/actions/runs/46232638284/artifacts/15298861111"
+      }
+    }
+  ]
+}
