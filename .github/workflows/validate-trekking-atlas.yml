@@ -130,6 +130,32 @@ jobs:
           python -m unittest discover -s tests -p 'test_import_dbt_official_stages_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_cai_stage_v1.py' -v
           python -m compileall -q scripts/assemble_treks.py
+      - name: Temporary real Alta Via 9 publisher heading-and-metrics pilot
+        run: |
+          python - <<'PY'
+          import sys,json
+          sys.path.insert(0,'scripts')
+          from import_trekking_stage_gpx_v1 import fetch
+          from import_alta_via_9_independent_v1 import run,extract_source_sections
+          src='https://altaviatreks.com/av9/'
+          body=fetch(src)
+          sections=extract_source_sections(body)
+          print('AV9 SOURCE RAW SECTIONS',len(sections),
+                [(r['number'],r['title'],r['body'][:5]) for r in sections[:3]])
+          rows,issues=run(fetch)
+          stages=rows.get('alta-via-dolomiti-9',[])
+          print('AV9 REAL',json.dumps({
+             'indexed':len(stages),'G1':sum(bool(r.get('detailVerified')) for r in stages),
+             'G0':sum(not r.get('detailVerified') for r in stages),
+             'GPX':sum(bool(r.get('gpxUrl')) for r in stages),
+             'issues':issues,
+             'sample':[(r['number'],r.get('reportedDurationMinutes'),
+                        r.get('reportedGainM'),r.get('sourceTechnicalRaw'))
+                       for r in stages[:5]]
+          },ensure_ascii=False))
+          assert len(stages)==21
+          assert sum(bool(r.get('detailVerified')) for r in stages)>=16
+          PY
       - name: Real pilot against every existing route shard (no Overpass)
         run: |
           mkdir -p build/trekking
