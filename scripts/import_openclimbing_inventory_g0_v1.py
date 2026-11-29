@@ -246,10 +246,11 @@ def merge_additive_source_tags(old, fresh):
     if not all(isinstance(v,dict) for v in
                (old_tags,new_tags,old_grades,new_grades)):
         return None
-    # The same tag changing value is a real data update, not a free addition.
-    if (any(key in new_tags and new_tags[key]!=value
+    # A removed or modified source tag is a change of facts (especially
+    # restrictions/access), never a safe additive metadata migration.
+    if (any(key not in new_tags or new_tags[key]!=value
             for key,value in old_tags.items())
-            or any(key in new_grades and new_grades[key]!=value
+            or any(key not in new_grades or new_grades[key]!=value
                    for key,value in old_grades.items())):
         return None
     extra={k:v for k,v in new_tags.items() if k not in old_tags}
