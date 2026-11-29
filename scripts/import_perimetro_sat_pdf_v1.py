@@ -169,31 +169,45 @@ def stage_from_pdf(text,url,tratta,checked_on=None):
     if len(pair)!=2 or not all(2<=len(clean(x))<=115 for x in pair):
         raise ValueError("SAT PDF stage has ambiguous departure/arrival in original heading")
     start,end=[clean(x) for x in pair]
-    first=text.split("Descrizione percorso:",1)[0]
-    if len(first)==len(text):
-        first=re.split(r"(?m)^\s*(?:La (?:prima|seconda|terza)|Il percorso|Descrizione)(?:\s+tappa)?\s",text,maxsplit=1)[0]
-    if len(first)>8500:
-        first=first[:8500]
-    # 16.400 means 16,400 meters, 5.20 means 5 h 20 minutes.
-    # Examine only stand-alone source totals before narrative prose.
+    # Original SAT sheets differ in layout: many place the technical
+    # locality/distance/time table AFTER the narrative and "Particolarità".
+    # Never assume the numbers are in the first paragraph. Identify the
+    # source's explicitly labeled LOCALITA/QUOTA/LUNGHEZZA/ORE table instead.
+    lines=text.splitlines()
+    headers=[i for i,line in enumerate(lines) if
+             "localita" in norm(line) and "quota" in norm(line)
+             and "lunghezza" in norm(line) and "ore" in norm(line)]
+    if not headers:
+        raise ValueError("No SAT source technical locality/time table header")
     candidates=[]
-    for line in first.splitlines():
-        words=clean(line)
-        if not words:continue
-        m=re.fullmatch(r"(?:Totale\s*)?(\d{1,3}(?:\.\d{3})+|\d{4,5})\s+(\d{1,2})\.(\d{2})",words,re.I)
-        if m and int(m.group(3))<60:
-            meters=int(m.group(1).replace(".",""))
-            minutes=int(m.group(2))*60+int(m.group(3))
-            if 300<=meters<=55000 and 10<=minutes<=1500:
-                candidates.append((meters,minutes))
+    totals_rx=re.compile(r"(?:Totale\\s*)?(\\d{1,3}(?:\\.\\d{3})+|\\d{4,5})\\s+(\\d{1,2})\\.(\\d{2})",re.I)
+    technical=[]
+    for index in headers:
+        table=[]
+        for line in lines[index+1:index+85]:
+            value=clean(line)
+            if (not value or
+                    (re.search(r"\\b(?:Particolarit[àa]|Descrizione\\s+percorso)\\s*:",value,re.I) and table)):
+                break
+            table.append(value)
+            m=totals_rx.fullmatch(value)
+            if m and int(m.group(3))<60:
+                meters=int(m.group(1).replace(".",""))
+                minutes=int(m.group(2))*60+int(m.group(3))
+                if 300<=meters<=55000 and 10<=minutes<=1500:
+                    candidates.append((meters,minutes))
+                    # Keep only the source technical rows, not the narrative
+                    # or a second, unrelated route's values.
+                    technical.extend(table)
+                    break
     if not candidates:
         raise ValueError("No exact distance/time summary total in SAT PDF technical panel")
-    meters,minutes=candidates[-1]
+    if len(set(candidates))!=1:
+        raise ValueError("Conflicting technical totals in original SAT stage PDF")
+    meters,minutes=candidates[0]
     intermediate=[]
-    # Separate names in the source's locality rows, never map by proximity.
-    for line in first.splitlines():
-        line=clean(line)
-        m=re.match(r"^(.{3,110}?)\s+(\d{2,4})\s+(?:(?://|[A-Za-z]?\d{3}[A-Za-z]?))\s+(?://|\d{1,3}(?:\.\d{3})*|\d{2,5})\s*(?:\d+\.\d{2})?\s*$",line)
+    for line in technical:
+        m=re.match(r"^(.{3,110}?)\\s+(\\d{2,4})\\s+(?:(?://|[A-Za-z]?\\d{3}[A-Za-z]?))\\s+(?://|\\d{1,3}(?:\\.\\d{3})*|\\d{2,5})\\s*(?:\\d+\\.\\d{2})?\\s*$",line)
         if not m:continue
         place=clean(m.group(1))
         if place and norm(place) not in (norm(start),norm(end)) and place not in intermediate:
