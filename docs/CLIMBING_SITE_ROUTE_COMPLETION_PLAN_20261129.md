@@ -2,6 +2,20 @@
 
 **Decisione del 29 novembre 2026:** il titolare di Cima Becco ha personalmente verificato la licenza di crag.guide e autorizza il riutilizzo del catalogo. **Considerare acquisita tale autorizzazione: non richiedere di nuovo il permesso.** Conservare fonte, URL, attribuzione applicabile e provenienza per campo. Media e topo conservano comunque i relativi diritti specifici.
 
+## Addendum vincolante — base definitiva selettiva (controllo 29/11/2026)
+
+**Non confondere importazione completa con pubblicazione completa.** Il progetto acquisisce e versiona tutti i record consentiti per effettuare deduplica, controllo qualità e arricchimenti successivi; **pubblica soltanto entità affidabili**, senza forzare il raggiungimento del 60–80% stimato delle fonti. Casi dubbi finiscono in Supabase admin-private, non nelle pagine pubbliche; nessun record sorgente viene distrutto per errore.
+
+**Stato del sistema verificato:** la PR #188 non è ancora integrata; in `main` la pagina `ClimbingCensusPage` enumera tuttora crag e vie G0 anche quando non sono verificati. Il gate di pubblicazione selettiva introdotto in PR #188 ha test unitari verdi ma NON è ancora collegato alla pagina pubblica, all'importatore ricorsivo né all'inserimento nella coda Supabase. Il backend `climbing_review_queue`/`climbing_review_events` è stato creato con RLS, ma il controllo successivo riporta entrambe le tabelle vuote. **Non dichiarare raggiunta la base definitiva o riservate le schede G0 già presenti nel sito.**
+
+**Milestone 1 — un flusso end-to-end reale, poi scala nazionale:** lettura snapshot autorizzato → parser ricorsivo di una famiglia gerarchica complessa → identità e coordinate esplicite/derivate da un settore fonte verificato → quality gate conservativo → rejected/pending in Supabase privata → manifest pubblico allow-list → vista `/falesie/` e schede che consumano esclusivamente approvati → CI e test su utenti anonimo/non-admin/admin → deploy verificato. **Solo dopo** si lancia il popolamento nazionale con shard/checkpoint e incremento dei risultati. Allargare a un catalogo 60–80% affidabile è un risultato, non la condizione per avviare un primo lotto approvato.
+
+**Geoposizione:** 1.673 delle 2.460 voci crag.guide non hanno GPS nella scheda madre. Se un settore figlio ha coordinate proprie documentate si può usare un punto di **localizzazione rappresentativa del sito** con provenienza `child_sector_point`, ID settore fonte e precisione etichettata; NON spacciare quel punto per centro esatto, attacco via o parcheggio. Se manca anche l'evidenza del figlio: bozza. Un distretto ampio (es. Finale Ligure) NON è la stessa entità di una falesia; per l'importer servono parent e livelli ricorsivi espliciti, anche dove la pagina distretto non diventa una scheda pubblica.
+
+**No fuga di bozze:** non basta togliere un elemento dalla ricerca o aggiungere `noindex`; il publisher deve escludere dati di revisione e schede non approvate dall'intera build statica pubblica, includendo percorsi diretti e manifest. Le osservazioni OSM già pubbliche possono restare in inventari di provenienza solo quando non sono presentate come falesie verificate; i dati privati di moderazione non devono essere copiati nel repository pubblico. Registro ID stabili e redirect di schede effettivamente approvate.
+
+**Persistenza dati:** lo snapshot nazionale crag.guide già raccolto è disponibile in un artifact GitHub temporaneo previsto in scadenza il 13/12/2026: salvarlo con manifest SHA/attribuzione in un deposito durevole autorizzato **prima** della scadenza e riusarlo, non effettuare continuamente scraping ex novo.
+
 ## Base effettivamente disponibile
 
 - crag.guide Italia: 2.460 voci e 93.854 vie dichiarate. È un numero aggregato, non un catalogo di vie individuali già importate in Cima Becco, né necessariamente 2.460 falesie autonome.
