@@ -35,15 +35,17 @@ jobs:
       - name: G0 publisher and source importer regression
         run: |
           python -m py_compile scripts/publish_climbing_source_census_g0_v1.py \
-            scripts/import_climbing_areas_g0_v1.py
+            scripts/import_climbing_areas_g0_v1.py \
+            scripts/import_climbing_coverage_g0_v1.py
           python -m unittest discover -s tests -p test_publish_climbing_source_census_g0_v1.py -v
           python -m unittest discover -s tests -p test_import_climbing_areas_g0_v1.py -v
+          python -m unittest discover -s tests -p test_import_climbing_coverage_g0_v1.py -v
 
   publish:
     if: github.event_name != 'pull_request'
     needs: offline
     runs-on: ubuntu-latest
-    timeout-minutes: 21
+    timeout-minutes: 30
     permissions:
       contents: write
       actions: write
@@ -59,10 +61,13 @@ jobs:
         run: git pull --ff-only origin main
       - name: Fetch bounded source batches
         run: |
-          python scripts/import_climbing_areas_g0_v1.py \
+          python scripts/import_climbing_coverage_g0_v1.py \
             --source both \
-            --bbox 45.87,10.82,45.99,11.03 \
-            --openbeta-limit 25 \
+            --cells arco_sarca,val_di_mello \
+            --max-cells 2 \
+            --openbeta-pages 2 \
+            --page-size 25 \
+            --require-complete \
             --output build/climbing-publish-source-g0
       - name: Check live source identity and count gates
         run: |
@@ -71,16 +76,21 @@ jobs:
           from pathlib import Path
           path = Path("build/climbing-publish-source-g0/report.json")
           r = json.loads(path.read_text())
-          assert r["normalizedG0"] >= 15,r
-          assert sum(v for k,v in r["kinds"].items()
-                     if k in ("climbing_crag","climbing_area","climbing_sector")) >= 5,r
-          assert r["kinds"].get("climbing_area_unclassified",0) >= 10,r
-          assert r["publishedG2"] == r["seoPagesCreated"] == 0,r
-          assert r["crossSourceMerges"] == 0,r
+          assert r["coverageCompleteForRequestedBatches"] is True,r
+          assert r["sourceBatchFailures"] == [],r
+          assert r["sourceBatchesSucceeded"] >= 4,r
+          assert r["normalizedG0"] >= 25,r
+          assert r["sourceRecordsSeen"].get("osm",0) >= 5,r
+          assert r["sourceRecordsSeen"].get("openbeta",0) >= 20,r
+          assert r["publishedG1"] == r["publishedG2"] == r["seoPagesCreated"] == 0,r
+          assert r["crossProviderMerges"] == 0,r
+          assert r["factsNotSilentlyOverwritten"] is True,r
           print("G0 source gate passed:",r["normalizedG0"])
           PY
       - name: Generate noindex G0 map-only projection, preserving prior records
         run: |
+          # Earlier accepted records survive even if outside the new coverage window.
+          # Any incomplete source batch has already failed --require-complete.
           python scripts/publish_climbing_source_census_g0_v1.py \
             --input build/climbing-publish-source-g0/normalized.json \
             --previous public/data/atlas/climbing-source-census-g0-v1.json \
