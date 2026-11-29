@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Create countrywide 0.5-degree static parking shards from the verified G0 index.
+
+This exports candidate POI coordinates, not permitted access, live availability,
+parking-to-trailhead relationships or verified navigation destinations.
+"""
+from __future__ import annotations
+
+import argparse
+from collections import defaultdict
+from datetime import datetime, timezone
+import json
+from math import floor
+from pathlib import Path
+import sqlite3
+
+SCHEMA = "cimabecco.osm-parking-public-projection.g0.v1"
+CELL_DEGREES = 0.5
+
+
+def cell(lat: float, lng: float) -> str:
+    return f"lat{floor(lat / CELL_DEGREES):+04d}_lon{floor(lng / CELL_DEGREES):+04d}"
+
+
+def export(index: Path, directory: Path) -> dict:
+    if not index.is_file():
+        raise FileNotFoundError("Missing parking source index")
+    if directory.exists() and any(directory.iterdir()):
+        raise FileExistsError("Never overwrite a prior projection")
+    directory.mkdir(parents=True, exist_ok=True)
+    connection = sqlite3.connect(f"file:{index.resolve()}?mode=ro", uri=True)
+    try:
+        meta = dict(connection.execute("SELECT key,value FROM metadata"))
+        if json.loads(meta.get("schema", "null")) != "cimabecco.osm-parking-source.g0.v1":
+            raise ValueError("Wrong parking index schema")
+        snapshot = json.loads(meta["sourceSnapshot"])
+        sha256 = json.loads(meta["sourcePbfSha256"])
+        cells = defaultdict(list)
+        cur = connection.execute("""
+          SELECT p.kind,p.osm_id,p.name,p.lat,p.lon,p.point_method,p.access_class,
+                 p.parking_type,p.fee,p.capacity,p.opening_hours
+          FROM parking_rtree r JOIN parking p ON p.rowid=r.id
+          ORDER BY p.kind,p.osm_id
+        """)
+        for kind, osm_id, name, lat, lng, method, access, typ, fee, cap, hours in cur:
+            if access not in {"reported_public", "permissive", "unknown"}:
+                raise ValueError("Restricted candidate in public projection")
+            if method not in {"mapped_node_not_entrance", "polygon_interior_not_entrance"}:
+                raise ValueError("Unvalidated map point in public projection")
+            cells[cell(lat, lng)].append({
+                "id": f"osm:{kind}:{osm_id}",
+                "lat": lat, "lng": lng, "name": name,
+                "pointMethod": method, "accessClass": access,
+                "parkingType": typ, "feeReported": fee,
+                "capacityReported": cap, "openingHoursReported": hours,
+            })
+        total = 0
+        pages = []
+        for cell_id, rows in sorted(cells.items()):
+            filename = cell_id + ".json"
+            content = json.dumps({"schema": SCHEMA, "items": rows},
+                                 separators=(",", ":"), ensure_ascii=False) + "\n"
+            size = len(content.encode("utf-8"))
+            if size > 1_500_000:
+                raise ValueError(f"Oversized projection shard {cell_id}: {size}")
+            (directory / filename).write_text(content, encoding="utf-8")
+            total += len(rows)
+            pages.append({"cell": cell_id, "file": filename, "count": len(rows),
+                          "sizeBytes": size})
+        if not total:
+            raise ValueError("Empty public projection")
+        report = {
+            "schema": SCHEMA,
+            "sourceSnapshot": snapshot,
+            "sourcePbfSha256": sha256,
+            "qualityGate": "G0",
+            "seoIndexable": False, "sourceOnly": True,
+            "verifiedParkingToTrailheadLinks": 0,
+            "spatialMethod": "same-cell/neighboring-cells then haversine; distance straight line",
+            "cellDegrees": CELL_DEGREES,
+            "totalCandidatePoints": total,
+            "cellCount": len(pages),
+            "generatedAtUtc": datetime.now(timezone.utc).isoformat(),
+            "attribution": "© OpenStreetMap contributors — ODbL; extract Geofabrik",
+            "cells": pages,
+        }
+        (directory / "manifest.json").write_text(
+            json.dumps(report, separators=(",", ":"), ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+        return report
+    finally:
+        connection.close()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--index", type=Path, required=True)
+    parser.add_argument("--out-dir", type=Path, required=True)
+    args = parser.parse_args()
+    report = export(args.index, args.out_dir)
+    print(json.dumps({
+        "totalCandidatePoints": report["totalCandidatePoints"],
+        "cellCount": report["cellCount"],
+    }, indent=2))
+
+
+if __name__ == "__main__":
+    main()
