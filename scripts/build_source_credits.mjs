@@ -7,6 +7,10 @@ export const SOURCE_PROVIDERS = Object.freeze([
   {id:'istat',name:'ISTAT',category:'Comuni, codici territoriali e statistiche amministrative',url:'https://www.istat.it/',licence:'Licenza della risorsa originale'},
   {id:'dait',name:'Ministero dell’Interno · DAIT',category:'Amministrazione comunale e titolari delle cariche',url:'https://dait.interno.gov.it/',licence:'Fonte istituzionale con data di estrazione'},
   {id:'wikipedia',name:'Wikipedia in italiano',category:'Testi territoriali e approfondimenti documentati',url:'https://it.wikipedia.org/',licence:'CC BY-SA 4.0 per gli estratti usati'},
+  {id:'cai-organizations',name:'Club Alpino Italiano · Organizzazioni sezionali',
+   category:'Sezioni CAI, sedi e bacheche istituzionali',
+   url:'https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/',
+   licence:'Riuso dei dati istituzionali documentato per fonte'},
   {id:'cai',name:'Club Alpino Italiano · Unico Rifugi',category:'Rifugi, bivacchi, capanne e punti d’appoggio',
    url:'https://rifugi.cai.it/',licence:'Riuso confermato dal titolare Cima Becco'},
   {id:'visittrentino-ferrate',name:'VisitTrentino · Garda Trentino, schede outdoor',
@@ -42,7 +46,7 @@ export const SOURCE_PROVIDERS = Object.freeze([
    url:'https://github.com/StarlightsJourney/HillGPX',licence:'MIT e altre licenze nelle dipendenze'},
 ]);
 
-export function makeCentralCredits(places=[],routes=[],peakPhotos={}, generatedAt='',municipalities=[],people=[],summits=[],naturalPasses=[],naturalLakes=[],lakePointsG1=[]) {
+export function makeCentralCredits(places=[],routes=[],peakPhotos={}, generatedAt='',municipalities=[],people=[],summits=[],naturalPasses=[],naturalLakes=[],lakePointsG1=[],caiOrganizations=[]) {
   const records=[];
   const dedup=new Set();
   const add=(kind,slug,name,src,author,licence,mediaUrl)=>{
@@ -53,7 +57,7 @@ export function makeCentralCredits(places=[],routes=[],peakPhotos={}, generatedA
     // SAME detail page: uniqueness must include each individual media URL.
     const key=[kind,slug,src,mediaUrl||''].join('\x1f');
     if(dedup.has(key))return; dedup.add(key);
-    const path=kind==='person'?'fonti-e-crediti':kind==='route'?'route':kind==='peak'?'place':kind==='summit'?'cime':kind==='natural_pass'?'passi':kind==='natural_lake'?'laghi':kind==='natural_lake_g1'?'laghi/identificati':kind==='municipality'?'comuni':
+    const path=kind==='person'?'fonti-e-crediti':kind==='route'?'route':kind==='peak'?'place':kind==='summit'?'cime':kind==='natural_pass'?'passi':kind==='natural_lake'?'laghi':kind==='natural_lake_g1'?'laghi/identificati':kind==='municipality'?'comuni':kind==='cai_organization'?'sezioni-cai':
       kind==='rifugio'?'rifugi':kind==='bivacco'?'bivacchi':'borghi';
     records.push({
       kind,slug,name:String(name||slug).slice(0,180),
@@ -98,6 +102,24 @@ export function makeCentralCredits(places=[],routes=[],peakPhotos={}, generatedA
           sourceUrl:source.sourceUrl,author:'Contributori di Wikipedia',licence:source.licence,
           sourceId:source.sourceId,sourceUpdatedAt:source.sourceUpdatedAt||null});
       }
+    }
+  }
+  // CAI section dossier images and emblems are credited centrally, not in
+  // the public biography. A verified source/site link is stored on each entity.
+  for(const e of caiOrganizations){
+    if(e?.kind!=='organization'||!['cai_section','cai_subsection'].includes(e.subtype)||
+       !['G1','G2'].includes(e.quality?.gate)||!e.quality?.publishable||!e.slug)continue;
+    for(const m of e.media||[]){
+      if(['photo','institutional_logo','coat_of_arms'].includes(m.kind)&&
+         m.subjectVerified&&m.reuseAllowed&&m.author&&m.licence&&m.sourceUrl&&m.url)
+        add('cai_organization',e.slug,e.displayName||e.name,m.sourceUrl,m.author,m.licence,m.url);
+    }
+    for(const source of e.textSources||[]){
+      if(source.sourceUrl?.startsWith('https://')&&source.licence&&source.textReuse==='original_editorial_synthesis')
+        textCredits.push({kind:'cai_organization',slug:e.slug,name:e.displayName||e.name,
+          entityUrl:'/sezioni-cai/'+encodeURIComponent(e.slug)+'/',
+          sourceUrl:source.sourceUrl,author:source.author||'Redazione Cima Becco',
+          licence:source.licence,sourceId:e.organizationId,sourceUpdatedAt:null});
     }
   }
   // People are G1 linked entities, not yet indexable Person dossier pages.

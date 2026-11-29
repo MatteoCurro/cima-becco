@@ -1,0 +1,77 @@
+name: Validate first CAI G2 public pages on current main
+
+on:
+  pull_request:
+    paths:
+      - 'public/data/atlas/cai-organizations-v1.json'
+      - 'src/components/CaiOrganizationsPage.tsx'
+      - 'src/App.tsx'
+      - 'src/lib/exploreNavigation.ts'
+      - 'scripts/build_seo.mjs'
+      - 'scripts/build_source_credits.mjs'
+      - 'scripts/build_cai_organizations_g1_g2_v1.py'
+      - '.github/workflows/validate-cai-three-g2-pages-v1.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-cai-pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate G2 identity, official sources and unchanged publication scope
+        run: |
+          python -m py_compile scripts/prepare_cai_three_g2_release_v1.py scripts/build_cai_organizations_g1_g2_v1.py scripts/import_cai_board_v1.py
+          python -m unittest discover -s tests -p 'test_prepare_cai_three_g2_release_v1.py' -v
+          python -m unittest discover -s tests -p 'test_build_cai_organizations_g1_g2_v1.py' -v
+          python -m unittest discover -s tests -p 'test_import_cai_board_v1.py' -v
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("public/data/atlas/cai-organizations-v1.json").read_text())
+          assert d["isPublished"] is True
+          assert d["releaseChannel"] == "CAI_ORGANIZATIONS_G1_G2"
+          assert d["releaseAudit"]["nationalDirectoryIsNotPublished"] is True
+          assert set(o["organizationId"] for o in d["entities"]) == {
+              "org:cai:sezione:9220008","org:cai:sezione:9220021","org:cai:sezione:9220004"}
+          assert len(d["entities"]) == 3
+          assert all(o["quality"]["gate"]=="G2" and o["quality"]["seoIndexable"]
+                     and not o["media"] and not o["relations"]
+                     and o["headOffice"].get("geo") is None for o in d["entities"])
+          PY
+      - name: Build complete current-main site with three CAI dossiers
+        run: |
+          npm ci
+          npm run build
+      - name: Assert real CAI dossier URLs, title, index and safe source links
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          from html.parser import HTMLParser
+          d=json.loads(Path('dist/data/atlas/cai-organizations-v1.json').read_text())
+          assert d['isPublished'] and len(d['entities'])==3
+          for item in d['entities']:
+              page=Path('dist/sezioni-cai')/item['slug']/'index.html'
+              assert page.is_file(),f'SEO HTML missing: {page}'
+              html=page.read_text(encoding='utf-8')
+              assert item['displayName'] in html
+              assert 'noindex,follow' not in html, f'G2 noindex unexpectedly: {item["slug"]}'
+              assert 'rel="canonical"' in html
+              assert 'Organization' in html
+              assert 'Sito ufficiale della sezione' in html
+          index=Path('dist/sezioni-cai/index.html')
+          assert index.is_file(),'CAI listing page missing'
+          assert all(slug in index.read_text(encoding='utf-8') for slug in ('cai-padova','cai-mestre','cai-vicenza'))
+          print('Three official CAI G2 pages + index generated without unverified photos or map pins.')
+          PY

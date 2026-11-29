@@ -80,13 +80,14 @@ const PlannerPage = lazy(() => import('./components/PlannerPage').then((m) => ({
 const AlpineAtlasPage = lazy(() => import('./components/AlpineAtlasPage').then((m) => ({ default: m.AlpineAtlasPage })));
 const NaturalFeaturePage = lazy(() => import('./components/NaturalFeaturePage').then(m => ({ default: m.NaturalFeaturePage })));
 const NaturalLakePage = lazy(() => import('./components/NaturalLakePage').then(m => ({ default: m.NaturalLakePage })));
+const CaiOrganizationsPage = lazy(() => import('./components/CaiOrganizationsPage').then(m => ({ default: m.CaiOrganizationsPage })));
 const ClimbingCensusPage = lazy(() => import('./components/ClimbingCensusPage').then(m=>({default:m.ClimbingCensusPage})));
 const FerrataPage = lazy(() => import('./components/FerrataPage').then(m => ({default:m.FerrataPage})));
 const AlpineExplorePage = lazy(() => import('./components/AlpineExplorePage').then((m) => ({ default: m.AlpineExplorePage })));
 const SiteInsightsPage = lazy(() => import('./components/SiteInsightsPage').then((m) => ({ default: m.SiteInsightsPage })));
 const PublicProfilePage = lazy(() => import('./components/PublicProfilePage').then((m) => ({ default: m.PublicProfilePage })));
 
-type View = 'landing' | 'planner' | 'atlas' | 'explore' | 'passes' | 'lakes' | 'falesie' | 'ferrate' | 'insights' | 'public_profile' | 'map' | 'training' | 'account' | 'settings' | InfoPageId;
+type View = 'landing' | 'planner' | 'atlas' | 'explore' | 'passes' | 'lakes' | 'cai' | 'falesie' | 'ferrate' | 'insights' | 'public_profile' | 'map' | 'training' | 'account' | 'settings' | InfoPageId;
 
 const INFO_PAGES: ReadonlySet<string> = new Set<InfoPageId>(['privacy', 'terms', 'community', 'data', 'contact']);
 
@@ -116,6 +117,8 @@ function viewFromHash(): View {
   if(!hash && /^\/laghi\/identificati\/[a-z0-9-]+$/.test(pathWithoutBase)) return 'lakes';
   if(!hash && /^\/laghi(?:\/[a-z0-9-]+)?$/.test(pathWithoutBase)) return 'lakes';
   if(/^#laghi(?:\/[a-z0-9-]+)?$/.test(hash)) return 'lakes';
+  if(!hash && /^\/sezioni-cai(?:\/[a-z0-9-]+)?$/.test(pathWithoutBase)) return 'cai';
+  if(/^#sezioni-cai(?:\/[a-z0-9-]+)?$/.test(hash)) return 'cai';
   if(!hash && pathWithoutBase==='/falesie') return 'falesie';
   if(hash==='#falesie') return 'falesie';
   if(!hash && /^\/ferrate(?:\/[a-z0-9-]+)?$/.test(pathWithoutBase)) return 'ferrate';
@@ -197,6 +200,8 @@ export default function App() {
         <Suspense fallback={<div className="map-skeleton" aria-busy="true" />}><NaturalFeaturePage /></Suspense>
       ) : view === 'lakes' ? (
         <Suspense fallback={<div className="map-skeleton" aria-busy="true" />}><NaturalLakePage /></Suspense>
+      ) : view === 'cai' ? (
+        <Suspense fallback={<div className="map-skeleton" aria-busy="true" />}><CaiOrganizationsPage /></Suspense>
       ) : view === 'falesie' ? (
         <Suspense fallback={<div className="map-skeleton" aria-busy="true" />}><ClimbingCensusPage /></Suspense>
       ) : view === 'ferrate' ? (
