@@ -125,10 +125,18 @@ def _historical_index(path):
     if not isinstance(rows, list) or len(rows) > 2000:
         raise ValueError("Invalid SAT historical snapshot")
     by_code = defaultdict(list)
+    provenance = source.get("source") or {}
+    if not isinstance(provenance, dict):
+        raise ValueError("Invalid SAT source provenance")
     for row in rows:
         code = row.get("satTrailNumber")
         if isinstance(code, str) and SAT_CODE.fullmatch(code):
-            by_code[code].append(row)
+            by_code[code].append({
+                **row,
+                "_officialSourceUrl": provenance.get("document"),
+                "_sourcePdfSha256": provenance.get("originalPdfSha256"),
+                "_sourceLicence": provenance.get("license"),
+            })
     return by_code
 
 
@@ -149,6 +157,11 @@ def _historic_review(tags, index):
                 "historicalOfficialCategory": row.get("historicalOfficialCategory"),
                 "historicalDifficultyOriginal": row.get("historicalDifficultyAsPrinted"),
                 "sourceRow": row.get("sourceRow"),
+                "sourceUrl": row.get("_officialSourceUrl"),
+                "sourcePdfSha256": row.get("_sourcePdfSha256"),
+                "licence": row.get("_sourceLicence"),
+                "sourceDate": row.get("categoryAsOf"),
+                "method": "historical_official_pdf_transcription",
                 "identityVerified": False, "currentCategoryVerified": False,
                 "matchMethod": "unverified_exact_textual_code",
                 "reviewReason": ("duplicate_historical_code" if len(rows) != 1
