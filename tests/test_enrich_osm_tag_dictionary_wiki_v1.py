@@ -52,6 +52,97 @@ class WikiTagEnrichment(unittest.TestCase):
                              ["wikiDocumentation"]["en"]["url"],
                              "https://wiki.openstreetmap.org/wiki/Tag:parking%3Dsurface")
 
+    def test_union_of_parking_only_keys_and_provenance(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            src=root/"tags.json"
+            src.write_text(json.dumps({
+                "schema":"cimabecco.osm-observed-tag-dictionary.g0.v1",
+                "sourceSnapshot":"20261129","sourcePbfSha256":"a"*64,
+                "distinctObservedKeys":1,
+                "keys":[
+                    {"key":"name","frequency":2,"objectsByKind":{"node":2},
+                     "semanticStatus":"wiki_curated","observedValues":[],
+                     "references":{}}
+                ]
+            }))
+            parking=root/"parking.sqlite"
+            p=sqlite3.connect(parking)
+            p.execute("CREATE TABLE metadata (key TEXT,value TEXT)")
+            p.executemany("INSERT INTO metadata VALUES (?,?)", [
+                ("schema",json.dumps("cimabecco.osm-parking-source.g0.v1")),
+                ("sourcePbfSha256",json.dumps("a"*64)),
+            ])
+            p.execute("CREATE TABLE parking(kind TEXT,tags_json TEXT)")
+            p.execute("CREATE TABLE entrances(kind TEXT,tags_json TEXT)")
+            p.executemany("INSERT INTO parking VALUES (?,?)", [
+                ("way",json.dumps({"name":"Passo","amenity":"parking","fee":"no"})),
+                ("node",json.dumps({"amenity":"parking","fee":"yes"})),
+            ])
+            p.execute("INSERT INTO entrances VALUES (?,?)",
+                      ("node",json.dumps({"amenity":"parking_entrance"})))
+            p.commit();p.close()
+            wiki=root/"wiki.db"
+            c=sqlite3.connect(wiki)
+            c.execute("CREATE TABLE wikipages("
+                      "key TEXT,value TEXT,lang TEXT,title TEXT,description TEXT,"
+                      "status TEXT,approval_status TEXT,type TEXT)")
+            c.executemany("INSERT INTO wikipages VALUES (?,?,?,?,?,?,?,?)",[
+                ("amenity",None,"it","IT:Key:amenity","Servizi.",None,None,"page"),
+                ("amenity","parking_entrance","en","Tag:amenity=parking_entrance",
+                 "An entrance to a car park.",None,None,"page"),
+                ("fee",None,"en","Key:fee","Whether access is subject to a fee.",
+                 None,None,"page"),
+            ])
+            c.commit();c.close()
+            report=enrich(src,wiki,root/"result.json",root/"report.json",parking)
+            doc=json.loads((root/"result.json").read_text())
+            self.assertEqual(doc["distinctObservedKeys"],3)
+            self.assertEqual(doc["parkingOnlyKeyCount"],2)
+            self.assertEqual(doc["parkingSourceObjectsIndexed"],3)
+            by_key={row["key"]:row for row in doc["keys"]}
+            self.assertEqual(by_key["name"]["frequencyOutdoorIndex"],2)
+            self.assertEqual(by_key["name"]["frequencyParkingIndex"],1)
+            self.assertEqual(by_key["name"]["frequency"],3)
+            self.assertEqual(by_key["amenity"]["objectsByKind"],{"way":1,"node":2})
+            self.assertEqual(by_key["amenity"]["frequency"],3)
+            self.assertIn("it",by_key["amenity"]["wikiDocumentation"])
+            entrance=next(v for v in by_key["amenity"]["parkingObservedValues"]
+                          if v["value"]=="parking_entrance")
+            self.assertIn("en",entrance["wikiDocumentation"])
+            self.assertEqual(report["parkingOnlyKeyCount"],2)
+            self.assertTrue(doc["frequencyCountsAcrossViewsMayOverlap"])
+
+    def test_source_checksum_conflict_fails_closed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            src=root/"tags.json"
+            src.write_text(json.dumps({
+                "schema":"cimabecco.osm-observed-tag-dictionary.g0.v1",
+                "sourceSnapshot":"20261129","sourcePbfSha256":"a"*64,
+                "distinctObservedKeys":1,
+                "keys":[{"key":"name","frequency":1,"objectsByKind":{"node":1},
+                         "semanticStatus":"unreviewed","observedValues":[]}]
+            }))
+            parking=root/"parking.sqlite"
+            p=sqlite3.connect(parking)
+            p.execute("CREATE TABLE metadata (key TEXT,value TEXT)")
+            p.executemany("INSERT INTO metadata VALUES (?,?)", [
+                ("schema",json.dumps("cimabecco.osm-parking-source.g0.v1")),
+                ("sourcePbfSha256",json.dumps("b"*64)),
+            ])
+            p.commit();p.close()
+            wiki=root/"wiki.db"
+            w=sqlite3.connect(wiki)
+            w.execute("CREATE TABLE wikipages("
+                      "key TEXT,value TEXT,lang TEXT,title TEXT,description TEXT,"
+                      "status TEXT,approval_status TEXT,type TEXT)")
+            w.commit();w.close()
+            with self.assertRaisesRegex(ValueError,"SHA mismatch"):
+                enrich(src,wiki,root/"out.json",root/"report.json",parking)
+            self.assertFalse((root/"out.json").exists())
+
+
 
 if __name__=="__main__":
     unittest.main()
