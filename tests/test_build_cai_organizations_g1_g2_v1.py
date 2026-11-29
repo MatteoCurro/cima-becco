@@ -171,6 +171,30 @@ class G1G2Tests(unittest.TestCase):
         self.assertFalse(release["isPublished"])
         self.assertEqual(release["entities"], [])
 
+    def test_verified_feed_snapshot_merges_into_section_board(self):
+        entry = {"organizerOrganizationId": ORG, "category": "course_announcement",
+                 "title": "Corso base di escursionismo",
+                 "sourceUrl": "https://www.caipadova.it/corsi/escursionismo-base/",
+                 "feedSourceUrl": "https://www.caipadova.it/feed/",
+                 "sourceMethod": "official_feed_metadata",
+                 "checkedAt": NOW, "publishedAt": NOW}
+        snapshot = {"records": [{"organizationId": ORG,
+                   "feedUrl": "https://www.caipadova.it/feed/",
+                   "posts": [entry]}]}
+        doc = build({"organizations": [g0_record()]},
+                    {"organizations": [evidence()]}, NOW, snapshot)["entities"][0]
+        self.assertEqual(len(doc["boardItems"]), 1)
+        self.assertEqual(doc["boardItems"][0]["category"], "course_announcement")
+        self.assertIsNone(doc["boardItems"][0]["startsAt"])
+        self.assertEqual(doc["quality"]["gate"], "G2")
+
+    def test_feed_from_another_organization_fails_closed(self):
+        wrong = {"records": [{"organizationId": ORG,
+                "feedUrl": "https://organizzazione.cai.it/sez-vicenza/feed/", "posts": []}]}
+        with self.assertRaisesRegex(ValueError, "does not belong"):
+            build({"organizations": [g0_record()]},
+                  {"organizations": [evidence()]}, NOW, wrong)
+
     def test_invalid_evidence_date_holds_record(self):
         e = dict(evidence(), checkedAt="2026-11-29")
         release = build({"organizations": [g0_record()]},
