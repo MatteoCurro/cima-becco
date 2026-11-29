@@ -1,0 +1,140 @@
+{
+  "schemaVersion": "CAI_CENSUS_2025_REGIONAL_BASELINE_V1",
+  "referenceYear": 2025,
+  "asOf": "2025-12-31",
+  "sourceUrl": "https://www.cai.it/wp-content/uploads/2026/06/Bilancio-Sociale_CAI-2025_Web.pdf",
+  "description": "Benchmark storico nazionale ufficiale CAI. Non equivale all'elenco verificato e attuale delle singole organizzazioni.",
+  "territorialRegions": [
+    {
+      "region": "Abruzzo",
+      "sections": 24,
+      "subsections": 7
+    },
+    {
+      "region": "Alto Adige",
+      "sections": 14,
+      "subsections": 1
+    },
+    {
+      "region": "Basilicata",
+      "sections": 4,
+      "subsections": 0
+    },
+    {
+      "region": "Calabria",
+      "sections": 5,
+      "subsections": 4
+    },
+    {
+      "region": "Campania",
+      "sections": 8,
+      "subsections": 8
+    },
+    {
+      "region": "Emilia-Romagna",
+      "sections": 20,
+      "subsections": 9
+    },
+    {
+      "region": "Friuli Venezia Giulia",
+      "sections": 27,
+      "subsections": 12
+    },
+    {
+      "region": "Lazio",
+      "sections": 19,
+      "subsections": 12
+    },
+    {
+      "region": "Liguria",
+      "sections": 18,
+      "subsections": 7
+    },
+    {
+      "region": "Lombardia",
+      "sections": 151,
+      "subsections": 77
+    },
+    {
+      "region": "Marche",
+      "sections": 15,
+      "subsections": 1
+    },
+    {
+      "region": "Molise",
+      "sections": 2,
+      "subsections": 2
+    },
+    {
+      "region": "Piemonte",
+      "sections": 83,
+      "subsections": 30
+    },
+    {
+      "region": "Puglia",
+      "sections": 5,
+      "subsections": 0
+    },
+    {
+      "region": "Sardegna",
+      "sections": 4,
+      "subsections": 2
+    },
+    {
+      "region": "Sicilia",
+      "sections": 17,
+      "subsections": 11
+    },
+    {
+      "region": "Toscana",
+      "sections": 27,
+      "subsections": 10
+    },
+    {
+      "region": "Trentino",
+      "sections": 1,
+      "subsections": 86
+    },
+    {
+      "region": "Umbria",
+      "sections": 8,
+      "subsections": 0
+    },
+    {
+      "region": "Valle d'Aosta",
+      "sections": 4,
+      "subsections": 1
+    },
+    {
+      "region": "Veneto",
+      "sections": 65,
+      "subsections": 11
+    }
+  ],
+  "nationalSections": [
+    {
+      "name": "AGAI",
+      "sections": 1,
+      "subsections": 14
+    },
+    {
+      "name": "CAAI",
+      "sections": 1,
+      "subsections": 3
+    },
+    {
+      "name": "CNSAS",
+      "sections": 1,
+      "subsections": 0
+    }
+  ],
+  "totals": {
+    "territorialSections": 521,
+    "territorialSubsections": 291,
+    "nationalSections": 3,
+    "nationalSubsections": 17,
+    "sections": 524,
+    "subsections": 308
+  },
+  "eligibleForPublication": false
+}
