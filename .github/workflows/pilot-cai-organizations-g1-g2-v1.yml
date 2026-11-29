@@ -80,9 +80,15 @@ jobs:
           for org in indexed.values():
             assert org['quality']['gate']=='G2',org['quality']
             assert org['quality']['seoIndexable'] is True
-            assert org['relations']==org['media']==org['boardItems']==[]
+            assert org['relations']==org['media']==[]
+            # Real CAI RSS feeds intentionally enrich the board: a non-empty
+            # vetted bacheca is a success, not a speculative relation/media.
+            assert all(v['sourceUrl'].startswith('https://') and
+                       (v.get('publishedAt') or v.get('publishedOn')) for v in org['boardItems'])
             assert len(org['boardLinks'])>=2
             assert org['facts'].get('foundationYearReported'),org['name']
+          assert release['stats']['boardItems'] >= 2,release['stats']
+          assert len(indexed['org:cai:sezione:9220008']['courseListings']) >= 4
           assert indexed['org:cai:sezione:9220008']['facts']['foundationYearReported']['value']==1908
           assert indexed['org:cai:sezione:9220021']['facts']['foundationYearReported']['value']==1927
           assert indexed['org:cai:sezione:9220004']['facts']['foundationYearReported']['value']==1875
