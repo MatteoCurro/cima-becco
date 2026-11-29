@@ -29,7 +29,7 @@ DETAIL = re.compile(r"^https://cortina\.dolomiti\.org/it/vie-ferrate/([a-z0-9-]+
 COARSE = ("Ferrata facile", "Ferrata intermedia", "Ferrata per esperti", "Sentiero attrezzato")
 DIFFICULTY = re.compile(
     r"\bDifficolt[àa]\s*:\s*(Ferrata facile|Ferrata intermedia|Ferrata per esperti|Sentiero attrezzato)\b", re.I)
-DURATION = re.compile(r"\bTempo\s*:\s*(\d{1,2})\s*h\s*(\d{1,2})?\s*(?:min|[′'])?\b?", re.I)
+DURATION = re.compile(r"\bTempo\s*:\s*(\d{1,2})\s*h\s*(\d{1,2})?\s*(?:min|[′'])?", re.I)
 GAIN = re.compile(r"\bDislivello\s*:\s*([\d.]+)\s*m\b", re.I)
 ALTITUDE = re.compile(r"\bAltitudine\s*:\s*([\d.]+)\s*m\b", re.I)
 
