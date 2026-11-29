@@ -31,12 +31,25 @@ const tours=(f:FerrataDossier)=>[
 function ironico(f:FerrataDossier){
   const gain=tourValue(f,'gainM');
   const distance=tourValue(f,'distanceKm');
-  const grade=f.technicalDifficulty.originalValue;
+  const original=f.technicalDifficulty.originalValue;
+  const maxGrade=original.split('/').at(-1)||original;
   const highEffort=gain>=1000||distance>=14;
-  if(highEffort)return {label:grade==='C'?'IL VUOTO TI FA CIAO':'GAMBE IN SCIOPERO',reason:'Impegno fisico elevato nel giro completo e grado tecnico di fonte distinto.'};
-  if(grade==='C')return {label:'AVAMBRACCI IN LEASING',reason:'Grado tecnico C di fonte; la misura del giro comprende anche avvicinamento e discesa.'};
-  if(grade==='B')return {label:'NON FARE IL FENOMENO',reason:'Grado tecnico B con dislivello del giro completo documentato; non equivale a ferrata senza rischi.'};
-  return {label:'MUOVI QUELLE GAMBE',reason:'Grado tecnico A di fonte, con cammino e dislivello di accesso che richiedono preparazione.'};
+  if(highEffort)return {
+    label:maxGrade>='C'?'IL VUOTO TI FA CIAO':'GAMBE IN SCIOPERO',
+    reason:'Impegno fisico elevato del giro completo: grado originale '+original+' e lunghezza restano dimensioni distinte.',
+  };
+  if(maxGrade>='C')return {
+    label:maxGrade>='D'?'IL VUOTO TI FA CIAO':'AVAMBRACCI IN LEASING',
+    reason:'Grado tecnico originale '+original+' nella scala di fonte, senza conversione né stima da GPS.',
+  };
+  if(maxGrade==='B')return {
+    label:'NON FARE IL FENOMENO',
+    reason:'Grado tecnico originale '+original+': non significa ferrata priva di esposizione o rischi.',
+  };
+  return {
+    label:'MUOVI QUELLE GAMBE',
+    reason:'Grado tecnico originale '+original+': valutare anche cammino, dislivello e rientro.',
+  };
 }
 function ferrataSource(f:FerrataDossier){return f.sources[0];}
 function nameOfRole(role:string){
@@ -115,6 +128,14 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
           <ul className="cb-ferrata-places">{entry.sourceNamedPlaces.map(place=>
             <li key={place.name}><strong>{place.name}</strong><span>{nameOfRole(place.role)}</span></li>)}</ul>
           <p className="cb-location-muted-note">Luoghi nominati dalla fonte del percorso: non sono collegamenti verificati alle schede dell'Atlante, né garanzie di accessibilità, apertura o pernottamento.</p>
+          {entry.documentedAlternativeTours.length>0&&
+            <div className="cb-ferrata-alternative-tours">
+              <h3>Altri giri documentati della stessa ferrata</h3>
+              <p>Le schede qui riportate descrivono <strong>percorsi di accesso differenti alla stessa via</strong>, non altre ferrate o tracce automaticamente equivalenti.</p>
+              {entry.documentedAlternativeTours.map(t=>
+                <p key={t.sourceTourId}><a href={t.sourceUrl} target="_blank" rel="noopener noreferrer">
+                  Consulta il giro alternativo ufficiale {t.sourceTourId} ↗</a></p>)}
+            </div>}
         </section>
         <section className="cb-location-section">
           <DetailSectionHeading kicker="05 / SICUREZZA" title="Prima di metterti in marcia"/>
@@ -143,6 +164,7 @@ export function FerrataPage(){
       .finally(()=>{if(active)setPending(false);});
     return ()=>{active=false;};
   },[]);
+  const availableGrades=useMemo(()=>[...new Set(entries.map(e=>e.technicalDifficulty.originalValue))].sort((a,b)=>a.localeCompare(b)),[entries]);
   const matches=useMemo(()=>entries.filter(e=>
     (!grade||e.technicalDifficulty.originalValue===grade) &&
     (!query.trim()||[e.name,e.locationLabel,e.shortSummary,...e.aliases.map(a=>a.value)]
@@ -169,7 +191,7 @@ export function FerrataPage(){
         <label>Grado nella scala della fonte
           <select value={grade} onChange={event=>setGrade(event.target.value)}>
             <option value="">Tutti i gradi</option>
-            <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+            {availableGrades.map(value=><option key={value} value={value}>{value}</option>)}
           </select>
         </label>
       </div>
