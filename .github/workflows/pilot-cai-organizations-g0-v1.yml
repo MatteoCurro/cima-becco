@@ -1,0 +1,92 @@
+name: Pilot - CAI organizations G0 v1
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/import_cai_organizations_v1.py'
+      - 'scripts/probe_cai_sections_v2.py'
+      - 'scripts/probe_cai_rest_v1.py'
+      - 'scripts/cai_organization_known_codes_v1.json'
+      - 'tests/test_import_cai_organizations_v1.py'
+      - '.github/workflows/pilot-cai-organizations-g0-v1.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cai-organizations-g0-v1-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Syntax and offline regression gates
+        run: |
+          python -m py_compile scripts/import_cai_organizations_v1.py scripts/probe_cai_rest_v1.py
+          python -m unittest discover -s tests -p 'test_import_cai_organizations_v1.py' -v
+
+  bounded-cai-pilot:
+    needs: offline-qa
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: CAI Padova official keyed API and directory probe (G0 only)
+        run: |
+          python scripts/import_cai_organizations_v1.py --pilot --dry-run \
+            --probe-directory --limit 1 \
+            --output build/cai-organizations-g0-v1
+      - name: Assert staging-only, stable source ID and no public pages
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          root = Path('build/cai-organizations-g0-v1')
+          report = json.loads((root / 'report.json').read_text())
+          records = json.loads((root / 'normalized.json').read_text())['organizations']
+          assert report['sourceCount'] == report['parsedCount'] == 1, report
+          assert report['nationalEnumerationVerified'] is False, report
+          assert report['subsectionsCoverageVerified'] is False, report
+          assert report['publishedG2'] == report['seoPagesCreated'] == 0, report
+          assert len(records) == 1
+          record = records[0]
+          assert record['sourceIds']['cai'] == {'tipo': 'sezione', 'codice': '9220008'}
+          assert record['quality']['gate'] == 'G0'
+          assert record['quality']['seoIndexable'] is False
+          assert record['parentOrganizationId'] is None
+          assert record['ownedFacilities'] == record['managedTrails'] == []
+          print('CAI G0 pilot passed; no atlas publication.')
+          PY
+      - name: Discover official CAI REST v2 list and subsection response shapes (audit only)
+        run: |
+          python scripts/probe_cai_rest_v1.py             --output build/cai-organizations-g0-v1/rest-probe.json
+      - name: Upload minimized audit only (14 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cai-organizations-g0-padova-audit
+          path: build/cai-organizations-g0-v1/
+          if-no-files-found: warn
+          retention-days: 14
+
+  bounded-v2-schema-probe:
+    needs: offline-qa
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Inspect list, detail and subsection shapes, no bulk downloads
+        run: python scripts/probe_cai_sections_v2.py
