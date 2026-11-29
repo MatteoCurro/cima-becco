@@ -27,19 +27,30 @@
 .cb-climb-not-found{padding:36px clamp(16px,4vw,56px);min-height:65vh}
 .cb-climb-not-found h1{font:800 2rem 'Bricolage Grotesque',sans-serif}
 .cb-climb-dossier-main code{overflow-wrap:anywhere}
+/* The explore catalogue intentionally uses an app-height viewport with internal
+ * scrolling; dossiers are DOCUMENTS. On phones the fixed/overflow-hidden
+ * catalogue shell trapped the article below the first map screen. */
 @media (max-width:900px){
-  .cb-climb-dossier-workspace{display:flex;flex-direction:column-reverse;min-height:unset;
-    height:auto;overflow:visible}
-  .cb-climb-dossier-main{position:relative;inset:auto;display:block;flex:none;
-    height:auto;width:100%;overflow:visible;padding:18px clamp(14px,4vw,25px) 45px}
-  .cb-climb-dossier-map{position:relative;inset:auto;display:block;flex:none;
-    width:100%;height:290px;min-height:290px}
+  .cb-climb-dossier .cb-explore-screen{
+    height:auto;min-height:100dvh;max-width:none;overflow:visible;
+  }
+  .cb-climb-dossier-workspace{
+    display:flex;flex-direction:column;flex:none;
+    min-height:0;height:auto;overflow:visible;
+  }
+  .cb-climb-dossier-main{order:0;position:relative;inset:auto;display:block;flex:none;
+    height:auto;min-height:0;width:100%;overflow:visible;
+    padding:18px clamp(14px,4vw,25px) 45px}
+  .cb-climb-dossier-map{order:1;position:relative;inset:auto;display:flex;flex:none;
+    width:100%;height:auto;min-height:0;overflow:visible}
   .cb-climb-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:480px){
   .cb-climb-facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .cb-climb-facts dd{font-size:.9rem}
-  .cb-climb-dossier-map{height:245px;min-height:245px}
+  /* Height belongs to the map canvas, not the document section containing
+   * its route preview, legend and source-method disclaimer. */
+  .cb-climb-dossier-map{height:auto;min-height:0}
 }
 
 /* Source-only grade distribution: no mixed-scale grade range or invented grades. */

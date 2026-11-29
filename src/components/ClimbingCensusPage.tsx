@@ -12,6 +12,7 @@ import {SiteHeader,SiteFooter} from './SiteChrome';
 import {ExploreNavigation} from './ExploreNavigation';
 import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
 import {MapContextLabel} from './MapContextLabel';
+import {FaIcon} from './FaIcon';
 import {usePageTitle} from '../lib/pageTitle';
 import '../alpineExplore.css';
 import './climbingCensus.css';
@@ -229,12 +230,15 @@ export function ClimbingCensusPage(){
               const childAreas=grouped?.childAreas??[];
               const richCrag=richById.get(r.id);
               const source=osmSourceById.get(r.id);
+              const hasDossier=source?.sourceKind==='crag'||source?.sourceKind==='area';
               const wallHeight=source?sourceWallHeightM(source):null;
               const gradedRoutes=linked.filter(v=>v.gradeReported!=null).length;
               return <li key={r.id}
               className={'cb-explore-card cb-climbing-census-card'+(r.id===selectedId?' is-selected':'')}>
               <button type="button" className="cb-explore-card-select"
-                onClick={()=>choose(r)} aria-label={'Localizza '+r.name+' sulla mappa'}>
+                onClick={()=>hasDossier
+                  ?window.location.assign(climbingDossierHref('luogo',r.id)):choose(r)}
+                aria-label={(hasDossier?'Apri scheda di ':'Localizza sulla mappa ')+r.name}>
                 <span className="cb-explore-card-body">
                   <span className="cb-explore-card-kicker">{climbingSourceKindLabel(r.kind).toUpperCase()} · G0</span>
                   <strong className="cb-explore-card-name">{r.name}</strong>
@@ -307,12 +311,19 @@ export function ClimbingCensusPage(){
                   </li>)}</ul>
                 </div>}
               </details>}
-              {rich.inventory.records.some(p=>p.id===r.id&&(p.sourceKind==='crag'||p.sourceKind==='area'))&&
-                <a className="cb-explore-card-detail" href={climbingDossierHref('luogo',r.id)}>
-                  Apri la scheda di fonte <span aria-hidden="true">↗</span>
+              <div className="cb-climbing-card-actions">
+                {hasDossier&&<a className="cb-climbing-card-primary"
+                  href={climbingDossierHref('luogo',r.id)}>
+                  <FaIcon name="mountain" size={15}/> Apri scheda falesia
                 </a>}
-              <a className="cb-explore-card-detail" href={r.sourceUrl} target="_blank" rel="noreferrer">
-                Consulta il record originale <span aria-hidden="true">↗</span>
+                <button type="button" className="cb-climbing-card-map"
+                  onClick={()=>choose(r)}>
+                  <FaIcon name="map" size={15}/> Mappa
+                </button>
+              </div>
+              <a className="cb-explore-card-detail cb-climbing-source-link"
+                href={r.sourceUrl} target="_blank" rel="noreferrer">
+                Consulta la fonte OSM <span aria-hidden="true">↗</span>
               </a>
             </li>;
             })}
@@ -320,8 +331,8 @@ export function ClimbingCensusPage(){
               className={'cb-explore-card cb-climbing-census-card cb-climbing-route-card'+
                 (route.id===selectedId?' is-selected':'')}>
               <button type="button" className="cb-explore-card-select"
-                onClick={()=>{setSelectedId(route.id);setMobileTab('map');}}
-                aria-label={'Localizza la via '+route.name+' sulla mappa'}>
+                onClick={()=>window.location.assign(climbingDossierHref('via',route.id))}
+                aria-label={'Apri scheda della via '+route.name}>
                 <span className="cb-explore-card-body">
                   <span className="cb-explore-card-kicker">VIA · {route.provider.toUpperCase()} · G0</span>
                   <strong className="cb-explore-card-name">{route.name}</strong>
@@ -342,8 +353,17 @@ export function ClimbingCensusPage(){
                     Falesia da riconciliare · via conservata nel catalogo</span>}
                 </span>
               </button>
-              <a className="cb-explore-card-detail" href={climbingDossierHref('via',route.id)}>
-                Apri scheda della via <span aria-hidden="true">↗</span></a>
+              <div className="cb-climbing-card-actions">
+                <a className="cb-climbing-card-primary"
+                  href={climbingDossierHref('via',route.id)}>
+                  <FaIcon name="route" size={15}/> Apri scheda della via
+                </a>
+                {route.lat!=null&&route.lng!=null&&
+                  <button type="button" className="cb-climbing-card-map"
+                    onClick={()=>{setSelectedId(route.id);setMobileTab('map');}}>
+                    <FaIcon name="map" size={15}/> Mappa
+                  </button>}
+              </div>
               {route.parent&&<a className="cb-explore-card-detail"
                 href={climbingDossierHref('luogo',route.parent.id)}>
                 Apri {route.parent.kind==='crag'?'falesia':'area'} collegata dalla fonte
@@ -408,6 +428,10 @@ export function ClimbingCensusPage(){
             <button className="cb-explore-preview-close" type="button" onClick={()=>setSelectedId(null)} aria-label="Chiudi anteprima">×</button>
             <strong>{selected.name}</strong>
             <span>{climbingSourceKindLabel(selected.kind)} · G0 · {climbingSourceProviderLabel(selected.sourceProvider)}</span>
+            {osmSourceById.has(selected.id)&&
+              <a href={climbingDossierHref('luogo',selected.id)}>
+                Apri la scheda completa della falesia ↗
+              </a>}
             <a href={selected.sourceUrl} target="_blank" rel="noreferrer">Apri la fonte originale ↗</a>
           </aside>}
         </section>
