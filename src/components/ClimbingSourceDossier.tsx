@@ -260,11 +260,22 @@ function OpenBetaBody({r,places}:{r:ClimbingOpenBetaRoute;places:readonly Alpine
         {label:'Gradi',value:Object.entries(r.gradesReported).map(([k,v])=>v+' ('+k+')').join(' / ')||'Non disponibile'},
         {label:'Lunghezza',value:numeric(r.lengthM,'m')},
         {label:'Punti fissi',value:numeric(r.boltsCountReported,'spit dichiarati')},
+        {label:'Stile di arrampicata',value:r.typesReported?.join(' · ')||'Non censito',
+          note:'Classificazione originale OpenBeta'},
+        {label:'Prima ascensione (fonte)',value:r.firstAscentReported??'Non censito',
+          note:'Attribuzione storica OpenBeta non verificata indipendentemente'},
+        {label:'Classificazione protezioni (fonte)',
+          value:r.safetyClassificationReported??'Non censito',
+          note:'Non equivale a una verifica delle protezioni o della loro manutenzione attuale'},
         {label:'Rinvii consigliati',value:'Non disponibile',note:'Non derivabile dal numero di spit'},
         {label:'Sosta',value:'Non disponibile'},
         {label:'Corda consigliata',value:'Non disponibile'},
       ]}/>
       <p>Località indicate dalla fonte: {Object.values(r.sourceLocationLabels).filter(Boolean).join(' · ')||'Non disponibili'}</p>
+      {r.safetyClassificationReported&&<p className="cb-climb-warning">
+        La classificazione delle protezioni è una segnalazione storica della fonte;
+        non conferma l'attuale presenza o sicurezza di spit, soste, ancoraggi o accessi.
+      </p>}
     </ClimbingSection>
     {r.point&&<NearPlaces lat={r.point.lat} lng={r.point.lng} places={places}/>}
     <ClimbingSection id="cb-climb-source" kicker="PROVENIENZA"
