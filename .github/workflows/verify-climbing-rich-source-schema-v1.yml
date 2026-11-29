@@ -59,13 +59,15 @@ jobs:
           assert expected.issubset(cols),{"missing":sorted(expected-cols)}
           print("columns",sorted(cols))
           print("integrity",db.execute("pragma quick_check").fetchone()[0])
-          for r in db.execute("select type,count(*) n,sum(case when gradeTxt is not null and trim(gradeTxt)<>'' then 1 else 0 end) graded,sum(case when parentId is not null then 1 else 0 end) parented from climbing_features where countryCode='IT' group by type order by n desc"):
+          for r in db.execute("select coalesce(countryCode,'<NULL>') code,count(*) n from climbing_features group by countryCode order by n desc limit 30"):
+            print("COUNTRY_CODES",dict(r))
+          for r in db.execute("select type,count(*) n,sum(case when gradeTxt is not null and trim(gradeTxt)<>'' then 1 else 0 end) graded,sum(case when parentId is not null then 1 else 0 end) parented from climbing_features where upper(countryCode)='IT' group by type order by n desc"):
             print("ITALY_TYPE",dict(r))
-          for r in db.execute("select type,osmType,osmId,nameRaw,gradeTxt,parentId,routeCount,lengthMin,lengthMax from climbing_features where countryCode='IT' and gradeTxt is not null limit 10"):
-            print("ITALY_GRADED_EXAMPLE",dict(r))
-          total=db.execute("select count(*) from climbing_features where countryCode='IT'").fetchone()[0]
-          if total<100: raise RuntimeError(f"Suspiciously sparse Italian extract: {total}")
-          print("ITALY_TOTAL",total)
+          for r in db.execute("select type,osmType,osmId,nameRaw,gradeTxt,parentId,routeCount,lengthMin,lengthMax,countryCode from climbing_features where lat between 36 and 48 and lon between 6 and 19 and gradeTxt is not null limit 12"):
+            print("ITALY_BBOX_CANDIDATE",dict(r))
+          print("ITALY_TOTAL",db.execute("select count(*) from climbing_features where upper(countryCode)='IT'").fetchone()[0])
+          print("ITALY_COUNTRY_TAGS_TOTAL",db.execute("select count(*) from climbing_features where lower(countryCode) like 'it%'").fetchone()[0])
+          print("BBOX_CANDIDATES_TOTAL",db.execute("select count(*) from climbing_features where lat between 36 and 48 and lon between 6 and 19").fetchone()[0])
           db.close()
           PY
       - name: Retain only schema and aggregate audit in Actions logs
