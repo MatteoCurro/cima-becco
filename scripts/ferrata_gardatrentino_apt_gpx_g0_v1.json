@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.0",
+  "qualityGate": "G0",
+  "sourceCheckedOn": "2026-11-29",
+  "description": "9 original APT Garda Trentino route downloads for 8 G2 ferrata identities. Fausto Susatti has two distinct whole-tour variants. Public download links do not prove redistribution rights or technical-cable geometry.",
+  "sourceRightsReview": "Original APT Download GPX is public; third-party track redistribution and technical route endorsement are not established. Store geometry in build/ QA only.",
+  "records": [
+    {
+      "ferrataSlug": "rio-sallagoni",
+      "sourceTourId": "10449288",
+      "isPrimaryDossierTour": true,
+      "aptPageUrl": "https://www.gardatrentino.it/it/activity/via-ferrata-rio-sallagoni_8206",
+      "aptPageTitle": "Via Ferrata Rio Sallagoni",
+      "gpxUrl": "https://www.outdooractive.com/download.tour.gpx?i=10449288&key=ATLFE9GX-EMWGKQIH-4OSSEBMT&project=api-gardatrentino",
+      "sourceEvidence": "APT page H1, Dati percorso and independently linked Download GPX were checked against the VisitTrentino tour ID on 2026-11-29."
+    },
+    {
+      "ferrataSlug": "che-guevara-monte-casale",
+      "sourceTourId": "10877562",
+      "isPrimaryDossierTour": true,
+      "aptPageUrl": "https://www.gardatrentino.it/it/activity/via-ferrata-che-guevara-monte-casale_8408",
+      "aptPageTitle": "Via Ferrata Che Guevara - Monte Casale",
+      "gpxUrl": "https://www.outdooractive.com/download.tour.gpx?i=10877562&key=ATLFE9GX-EMWGKQIH-4OSSEBMT&project=api-gardatrentino",
+      "sourceEvidence": "APT page H1, Dati percorso and independently linked Download GPX were checked against the VisitTrentino tour ID on 2026-11-29."
+    },
+    {
+      "ferrataSlug": "ottorino-marangoni-monte-albano",
+      "sourceTourId": "28480400",
+      "isPrimaryDossierTour": true,
+      "aptPageUrl": "https://www.gardatrentino.it/it/activity/via-ferrata-ottorino-marangoni-monte-albano_8303",
+      "aptPageTitle": "Via Ferrata Ottorino Marangoni - Monte Albano",
+      "gpxUrl": "https://www.outdooractive.com/download.tour.gpx?i=28480400&key=ATLFE9GX-EMWGKQIH-4OSSEBMT&project=api-gardatrentino",
+      "sourceEvidence": "APT page H1, Dati percorso and independently linked Download GPX were checked against the VisitTrentino tour ID on 2026-11-29."
+    },
+    {
+      "ferrataSlug": "rino-pisetta-dain-piccolo",
+      "sourceTourId": "23666080",
+      "isPrimaryDossierTour": true,
+      "aptPageUrl": "https://www.gardatrentino.it/it/activity/via-ferrata-rino-pisetta-dain-piccolo_8193",
+      "aptPageTitle": "Via Ferrata Rino Pisetta - Dain Piccolo",
+      "gpxUrl": "https://www.outdooractive.com/download.tour.gpx?i=23666080&key=ATLFE9GX-EMWGKQIH-4OSSEBMT&project=api-gardatrentino",
+      "sourceEvidence": "APT page H1, Dati percorso and independently linked Download GPX were checked against the VisitTrentino tour ID on 2026-11-29."
+    },
+    {
+      "ferrataSlug": "colodri-colt",
+      "sourceTourId": "8279464",
+      "isPrimaryDossierTour": true,
+      "aptPageUrl": "https://www.gardatrentino.it/it/activity/via-ferrata-colodri-colt_8275",
+      "aptPageTitle": "Via Ferrata Colodri - Colt",
+      "gpxUrl": "https://www.outdooractive.com/download.tour.gpx?i=8279464&key=ATLFE9GX-EMWGKQIH-4OSSEBMT&project=api-gardatrentino",
+      "sourceEvidence": "APT page H1, Dati percorso and independently linked Download GPX were checked against the VisitTrentino tour ID on 2026-11-29."
+    },
+    {
+      "ferrataSlug": "amicizia-cima-sat",
+      "sourceTourId": "7395911",
+      "isPrimaryDossierTour": true,
+      "aptPageUrl": "https://www.gardatrentino.it/it/activity/via-ferrata-dell-amicizia-cima-sat_8316",
+      "aptPageTitle": "Via Ferrata dell’Amicizia - Cima SAT",
+      "gpxUrl": "https://www.outdooractive.com/download.tour.gpx?i=7395911&key=ATLFE9GX-EMWGKQIH-4OSSEBMT&project=api-gardatrentino",
+      "sourceEvidence": "APT page H1, Dati percorso and independently linked Download GPX were checked against the VisitTrentino tour ID on 2026-11-29."
+    },
+    {
+      "ferrataSlug": "signora-delle-acque-rio-ruzza",
+      "sourceTourId": "28512661",
+      "isPrimaryDossierTour": true,
+      "aptPageUrl": "https://www.gardatrentino.it/it/activity/via-ferrata-signora-delle-acque-rio-ruzza_8138",
+      "aptPageTitle": "Via Ferrata Signora delle Acque - Rio Ruzza",
+      "gpxUrl": "https://www.outdooractive.com/download.tour.gpx?i=28512661&key=ATLFE9GX-EMWGKQIH-4OSSEBMT&project=api-gardatrentino",
+      "sourceEvidence": "APT page H1, Dati percorso and independently linked Download GPX were checked against the VisitTrentino tour ID on 2026-11-29."
+    },
+    {
+      "ferrataSlug": "fausto-susatti-cima-capi",
+      "sourceTourId": "24295273",
+      "isPrimaryDossierTour": true,
+      "aptPageUrl": "https://www.gardatrentino.it/it/activity/via-ferrata-fausto-susatti-cima-capi-da-ledro-_8300",
+      "aptPageTitle": "Via Ferrata Fausto Susatti - Cima Capi (da Ledro)",
+      "gpxUrl": "https://www.outdooractive.com/download.tour.gpx?i=24295273&key=ATLFE9GX-EMWGKQIH-4OSSEBMT&project=api-gardatrentino",
+      "sourceEvidence": "APT page H1, Dati percorso and independently linked Download GPX were checked against the VisitTrentino tour ID on 2026-11-29."
+    },
+    {
+      "ferrataSlug": "fausto-susatti-cima-capi",
+      "sourceTourId": "8270049",
+      "isPrimaryDossierTour": false,
+      "aptPageUrl": "https://www.gardatrentino.it/it/activity/via-ferrata-fausto-susatti-cima-capi-da-riva-del-garda-_8176",
+      "aptPageTitle": "Via Ferrata Fausto Susatti - Cima Capi (da Riva del Garda)",
+      "gpxUrl": "https://www.outdooractive.com/download.tour.gpx?i=8270049&key=ATLFE9GX-EMWGKQIH-4OSSEBMT&project=api-gardatrentino",
+      "sourceEvidence": "APT page H1, Dati percorso and independently linked Download GPX were checked against the VisitTrentino tour ID on 2026-11-29."
+    }
+  ]
+}
