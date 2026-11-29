@@ -23,9 +23,9 @@ Ogni record deve avere ID OSM `osm:type:id` oppure UUID OpenBeta, URL del provid
 Workflow `.github/workflows/release-climbing-source-census-g0-v1.yml`:
 
 - PR: unit test offline e verifica della pipeline, nessuna scrittura su main.
-- All'integrazione del file workflow su `main`: avvio iniziale tramite trigger push mirato.
+- All'integrazione del file workflow su `main`: avvio del lotto corrente tramite trigger push mirato. Per lotti nuovi si cambia il perimetro soltanto dopo il pilot live verificato.
 - Successivamente: martedì 05:17 UTC, oltre a `workflow_dispatch`; nessuna interrogazione giornaliera e nessuna fonte ricontrollata ogni ora.
-- Dopo test, acquisizione live delimitata sulla bbox Arco/Sarca (OSM) e 25 aree terminali OpenBeta Italia; gate minimo 5 record OSM e 10 OpenBeta per bloccare fonti degradate. Le celle successive di Val di Mello, Cadore e altre aree sono previste dalla PR #108 soltanto dopo il collaudo autonomo. Errori 429/502/timeouts → esito rosso e mantenimento dell'ultima release nel repository pubblico.
+- **Secondo lotto dopo il primo rilascio:** lo stesso job riusa `import_climbing_coverage_g0_v1.py` (ora in `main`) per due celle OSM verificate in live, **Arco/Sarca e Val di Mello**, e due pagine OpenBeta da 25 record con offset dichiarati (massimo 50 record richiesti, non necessariamente 50 accettati). Ogni provider è considerato completo soltanto se tutti i batch richiesti per QUEL provider sono riusciti e almeno 5 record OSM o 10 OpenBeta sono stati identificati. Una fonte indisponibile non impedisce di pubblicare l'altra fonte valida; un batch parziale non entra mai nel catalogo. Se entrambe falliscono, la pubblicazione è bloccata e il dataset precedente rimane intatto. L'espansione successiva a Cadore, Brenta e Gran Paradiso richiederà i propri controlli per cella, senza attribuire completezza geografica. Errori 429/502/timeouts → esito rosso e mantenimento dell'ultima release nel repository pubblico.
 - Job di publish con `contents:write`, `actions:write` solo dopo gate, commit del **solo JSON di catalogo** se differisce, dispatch esplicito del deploy Pages tramite `gh workflow run deploy.yml --ref main` perché i push del `GITHUB_TOKEN` non avviano automaticamente altri workflow. Gli artefatti G0 audit sono conservati 14 giorni, nessun dato utente.
 - In caso di variazione concorrente `main`, push non-fast-forward deve fallire senza sovrascritture. Non forzare mai.
 
@@ -33,11 +33,19 @@ Workflow `.github/workflows/release-climbing-source-census-g0-v1.yml`:
 
 La pipeline precedente può produrre **evidenze di identità** OSM QID + Wikidata P31/P625 e nome verificato; restano G0 fino a slug univoco e collegamenti revisati, allora G1. Il vero G2 richiede testi specifici originali, caratteristiche specialistiche documentate, media esatto con licenza e attribuzioni, limitazioni operative aggiornate e SEO canonica rivista. Le pagine singole e la visibilità nei risultati indicizzati non vengono attivate solo perché esiste un punto sorgente.
 
+
+### Resilienza effettiva dei provider (correzione dopo prima run main)
+
+La prima release reale `#46228976339` è stata bloccata dall'indisponibilità momentanea di **entrambi** i server Overpass (502/timeout): il comportamento fail-closed ha evitato di pubblicare un catalogo incompleto, ma non deve bloccare la fonte indipendente OpenBeta. La correzione `scripts/release_climbing_sources_g0_v1.py` esegue **OpenBeta e OSM separatamente**, ciascuno con gate completo e la propria directory di staging e di audit. Se un provider è indisponibile, **tutti** i record di quel provider per il lotto fallito vengono scartati, anche se il normalizzatore ha scritto risultati parziali; i record dell'altro provider vengono pubblicati se superano la soglia. Se nessuno dei due supera il gate, la release fallisce senza modificare il JSON già pubblicato. Tutti i record G0 precedenti restano nella proiezione tramite `--previous` equivalente, senza cancellazioni o overwrite di modifiche da fonte non riviste. I report non affermano copertura nazionale né apertura o sicurezza dei luoghi.
+
+Il workflow esegue due celle OSM (`arco_sarca,val_di_mello`) e **due pagine da 25 OpenBeta**, e accetta esclusivamente lotti completi. Il QA offline include errori di entrambe le fonti, una fonte fallita, parziali OSM non promossi, dati precedenti mantenuti, cambiamenti in review e replay idempotenti. Ogni provider conserva origine e stato nel `build/climbing-publish-source-g0/release-audit.json`, allegato CI e non indicizzabile. Questo protocollo non equivale a collegare per omonimia le due fonti.
+
 ## Test
 
 ```bash
 python -m unittest discover -s tests -p 'test_publish_climbing_source_census_g0_v1.py' -v
 python -m unittest discover -s tests -p 'test_import_climbing_areas_g0_v1.py' -v
+python -m unittest discover -s tests -p 'test_release_climbing_sources_g0_v1.py' -v
 npm run typecheck
 npm run test
 npm run build

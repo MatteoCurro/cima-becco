@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - scripts/publish_climbing_source_census_g0_v1.py
+      - scripts/release_climbing_sources_g0_v1.py
+      - tests/test_release_climbing_sources_g0_v1.py
       - tests/test_publish_climbing_source_census_g0_v1.py
       - src/components/ClimbingCensusPage.tsx
       - src/lib/climbingSourceCensus.ts
@@ -35,15 +37,19 @@ jobs:
       - name: G0 publisher and source importer regression
         run: |
           python -m py_compile scripts/publish_climbing_source_census_g0_v1.py \
-            scripts/import_climbing_areas_g0_v1.py
+            scripts/import_climbing_areas_g0_v1.py \
+            scripts/import_climbing_coverage_g0_v1.py \
+            scripts/release_climbing_sources_g0_v1.py
           python -m unittest discover -s tests -p test_publish_climbing_source_census_g0_v1.py -v
           python -m unittest discover -s tests -p test_import_climbing_areas_g0_v1.py -v
+          python -m unittest discover -s tests -p test_import_climbing_coverage_g0_v1.py -v
+          python -m unittest discover -s tests -p test_release_climbing_sources_g0_v1.py -v
 
   publish:
     if: github.event_name != 'pull_request'
     needs: offline
     runs-on: ubuntu-latest
-    timeout-minutes: 21
+    timeout-minutes: 30
     permissions:
       contents: write
       actions: write
@@ -57,35 +63,31 @@ jobs:
           python-version: '3.12'
       - name: Keep latest main for previous-release fail-closed check
         run: git pull --ff-only origin main
-      - name: Fetch bounded source batches
+      - name: Acquire OSM and OpenBeta separately, then publish complete source batches only
         run: |
-          python scripts/import_climbing_areas_g0_v1.py \
-            --source both \
-            --bbox 45.87,10.82,45.99,11.03 \
-            --openbeta-limit 25 \
-            --output build/climbing-publish-source-g0
-      - name: Check live source identity and count gates
+          python scripts/release_climbing_sources_g0_v1.py \
+            --osm-cells arco_sarca,val_di_mello \
+            --openbeta-pages 2 \
+            --page-size 25 \
+            --output public/data/atlas/climbing-source-census-g0-v1.json \
+            --workdir build/climbing-publish-source-g0
+      - name: Validate independent source audit
         run: |
           python - <<'PY'
           import json
           from pathlib import Path
-          path = Path("build/climbing-publish-source-g0/report.json")
-          r = json.loads(path.read_text())
-          assert r["normalizedG0"] >= 15,r
-          assert sum(v for k,v in r["kinds"].items()
-                     if k in ("climbing_crag","climbing_area","climbing_sector")) >= 5,r
-          assert r["kinds"].get("climbing_area_unclassified",0) >= 10,r
-          assert r["publishedG2"] == r["seoPagesCreated"] == 0,r
-          assert r["crossSourceMerges"] == 0,r
-          print("G0 source gate passed:",r["normalizedG0"])
+          root=Path("build/climbing-publish-source-g0")
+          a=json.loads((root/"release-audit.json").read_text())
+          assert a["successfulProviders"] >= 1,a
+          assert a["sourceOnly"] is True and a["notEntireItaly"] is True,a
+          assert a["publishedG1"]==a["publishedG2"]==a["seoPagesCreated"]==0,a
+          assert all(p["complete"] is True and p["acceptedG0"] >= 5
+                     for p in a["providers"]),a
+          assert a["status"]=="ready_source_only_g0",a
+          print("Published sources:",[p["provider"] for p in a["providers"]])
+          if a["partialProviderAvailability"]:
+              print("At least one provider failed; no partial batch was published.")
           PY
-      - name: Generate noindex G0 map-only projection, preserving prior records
-        run: |
-          python scripts/publish_climbing_source_census_g0_v1.py \
-            --input build/climbing-publish-source-g0/normalized.json \
-            --previous public/data/atlas/climbing-source-census-g0-v1.json \
-            --output public/data/atlas/climbing-source-census-g0-v1.json \
-            --audit-output build/climbing-census-release-audit.json
       - name: Verify no canonical G1/G2 data or false routing
         run: |
           python - <<'PY'
@@ -142,9 +144,12 @@ jobs:
         with:
           name: climbing-source-release-g0-audit
           path: |
-            build/climbing-publish-source-g0/report.json
-            build/climbing-publish-source-g0/review.json
-            build/climbing-publish-source-g0/source-manifest.json
-            build/climbing-census-release-audit.json
+            build/climbing-publish-source-g0/release-audit.json
+            build/climbing-publish-source-g0/osm/report.json
+            build/climbing-publish-source-g0/osm/review.json
+            build/climbing-publish-source-g0/osm/source-manifest.json
+            build/climbing-publish-source-g0/openbeta/report.json
+            build/climbing-publish-source-g0/openbeta/review.json
+            build/climbing-publish-source-g0/openbeta/source-manifest.json
           if-no-files-found: warn
           retention-days: 14
