@@ -179,6 +179,44 @@ class OfficialGardaGPXAuditTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unexpected technical promotion"):
             a.source_overlap_hints([gp], source)
 
+    def test_dense_osm_way_samples_entire_length_independent_of_node_order(self):
+        """3,001 vertices must not turn a partly coincident way into 99.9%."""
+        r, d = primary_pair()
+        page = a.parse_apt_source_page(r, d, source_html(r, d))
+        gp = a.full_tour_geometry(r, d, sample_gpx(d["geo"]["point"], 2.7), page)
+        lat, lon = d["geo"]["point"]["lat"], d["geo"]["point"]["lng"]
+        # 6.7 km north; GPX follows the first ~2.7 km only.
+        long_way = [[lon, lat + .060 * i / 3000] for i in range(3001)]
+        first = a.sample_way_entire_geometry(long_way)
+        backwards = a.sample_way_entire_geometry(list(reversed(long_way)))
+        self.assertLessEqual(len(first), 1000)
+        self.assertEqual(len(first), len(backwards))
+        self.assertAlmostEqual(first[0][1], backwards[-1][1], places=7)
+        self.assertAlmostEqual(first[-1][1], backwards[0][1], places=7)
+        def source(coords):
+            return {
+                "releaseChannel": "FERRATA_REGIONAL_EXPLICIT_PHYSICAL_WAYS_G0_V1",
+                "qualityGate": "G0", "isPublished": False,
+                "explicitWaysG0": [{
+                    "osmWayId": "123456",
+                    "osmWayUrl": "https://www.openstreetmap.org/way/123456",
+                    "originalSourceTags": {"highway": "via_ferrata"},
+                    "geometry": {"type": "LineString", "coordinates": coords},
+                    "evidence": "explicit_ferrata_way_tag_osm_g0",
+                    "officialIdentityCrosswalkVerified": False,
+                    "routingAllowed": False,
+                }],
+            }
+        forward_hint = a.source_overlap_hints([gp], source(long_way))[0]
+        reverse_hint = a.source_overlap_hints([gp], source(list(reversed(long_way))))[0]
+        self.assertAlmostEqual(forward_hint["approximateOverlapRatioWithEntireTour"],
+                               reverse_hint["approximateOverlapRatioWithEntireTour"],
+                               delta=.002)
+        self.assertGreater(forward_hint["approximateOverlapRatioWithEntireTour"], .2)
+        self.assertLess(forward_hint["approximateOverlapRatioWithEntireTour"], .6)
+        self.assertFalse(forward_hint["sameAsVerified"])
+        self.assertFalse(reverse_hint["routingAllowed"])
+
     def test_failed_source_preserves_published_dossiers_and_never_writes_public(self):
         r, d = primary_pair()
         by_url = {r["aptPageUrl"]: source_html(r, d),
