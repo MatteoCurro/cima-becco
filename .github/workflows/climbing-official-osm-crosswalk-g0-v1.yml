@@ -1,0 +1,86 @@
+name: Climbing official crag to OSM identity review G0
+
+on:
+  pull_request:
+    paths:
+      - scripts/reconcile_climbing_official_osm_g0_v1.py
+      - tests/test_reconcile_climbing_official_osm_g0_v1.py
+      - docs/CLIMBING_OFFICIAL_CROSSWALK_G0_V1.md
+      - .github/workflows/climbing-official-osm-crosswalk-g0-v1.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: climbing-official-osm-review-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline identity and provenance regression
+        run: |
+          python -m py_compile scripts/reconcile_climbing_official_osm_g0_v1.py
+          python -m unittest discover -s tests -p test_reconcile_climbing_official_osm_g0_v1.py -v
+          python -m unittest discover -s tests -p test_import_gardatrentino_climbing_g0_v1.py -v
+      - name: Verify published source inventory technical facts
+        run: python scripts/audit_climbing_fields_v1.py
+
+  source-pilot:
+    needs: offline
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Retrieve two known Garda Trentino pages (no new IDs)
+        run: |
+          python scripts/import_gardatrentino_climbing_g0_v1.py \
+            --ids 8631,8885 \
+            --output build/climbing-official-source-g0
+      - name: Reconcile page references versus full published OSM G0 inventory
+        run: |
+          python scripts/reconcile_climbing_official_osm_g0_v1.py \
+            --official build/climbing-official-source-g0/normalized.json \
+            --output build/climbing-official-osm-crosswalk-g0
+      - name: Fail closed on identity/publication regressions
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path("build/climbing-official-osm-crosswalk-g0")
+          report=json.loads((root/"report.json").read_text())
+          records=json.loads((root/"review-candidates.json").read_text())
+          assert report["officialRecords"] == 2
+          assert report["osmCragRecordsExamined"] > 100
+          assert report["publishedG1"] == report["publishedG2"] == report["seoPagesCreated"] == 0
+          assert report["crossSourceMerges"] == report["approvedIdentityLinks"] == 0
+          assert report["openingStatusesPropagated"] == 0
+          assert records["seoIndexable"] is False and records["sourceOnly"] is True
+          assert len(records["records"]) == 2
+          assert all(not entry["openingStatusAppliedToOsm"] and
+                     not entry["g1IdentityVerified"] and not entry["publishable"] and
+                     all(not c["sameAsApproved"] for c in entry["candidates"])
+                     for entry in records["records"])
+          print("Crosswalk review gate", report)
+          PY
+      - name: Staging artifact only (never public JSON or SEO)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: climbing-official-osm-review-g0
+          path: |
+            build/climbing-official-source-g0/report.json
+            build/climbing-official-source-g0/normalized.json
+            build/climbing-official-osm-crosswalk-g0/
+          if-no-files-found: warn
+          retention-days: 14
