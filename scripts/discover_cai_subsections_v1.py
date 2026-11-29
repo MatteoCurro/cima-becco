@@ -52,6 +52,13 @@ def source_has_explicit_subsection_witness(
     This is used only for manually configured official-page witnesses, never
     for automatic CAI codes, membership, addresses or inferred hierarchy.
     """
+    # Real CAI Calabria HTML (live pilot 29/11/2026) contains the
+    # malformed visual label "SOTTOSE ZIONE SERRE CALABRE". Repair
+    # *only* this lexical split for preconfigured official witnesses;
+    # section/parent identity still has to match the same visible label.
+    normalized_visible_text = re.sub(
+        r"\b(?:sottose\s+zione|sotto\s+sezione)\b",
+        "sottosezione", normalized_visible_text)
     if normalized_name(label) in normalized_visible_text:
         return True
     child = re.escape(normalized_name(name))
