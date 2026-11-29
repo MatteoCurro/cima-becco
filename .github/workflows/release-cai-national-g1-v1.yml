@@ -45,6 +45,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_publish_cai_national_g1_v1.py' -v
           python -m unittest discover -s tests -p 'test_prepare_cai_three_g2_release_v1.py' -v
       - name: Reuse previously audited 533 national G0 to G1/G2 staging
+        if: ${{ github.event_name != 'pull_request' }}
         uses: actions/download-artifact@v4
         with:
           name: cai-national-g1-g2-staged-533-dossiers-and-queue
@@ -53,11 +54,13 @@ jobs:
           github-token: ${{ github.token }}
           path: build/cai-g1-g2-reuse
       - name: Generate 101 G1 noindex profiles keeping all three published G2
+        if: ${{ github.event_name != 'pull_request' }}
         run: |
           set -euo pipefail
           python scripts/publish_cai_national_g1_v1.py \
             --staging build/cai-g1-g2-reuse/staging.json
       - name: Build all pages; exclude every G1 from SEO sitemap
+        if: ${{ github.event_name != 'pull_request' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -93,7 +96,7 @@ jobs:
           console.log('CAI national release audited: '+g1.length+' G1 noindex + '+g2.length+' G2 indexable; '+audit.g0HeldOutsidePublic+' held outside public');
           JS
       - name: Keep QA page evidence for audit (not production commit)
-        if: success()
+        if: ${{ success() && github.event_name != 'pull_request' }}
         uses: actions/upload-artifact@v4
         with:
           name: cai-national-g1-noindex-publication-qa
