@@ -109,7 +109,7 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           set -euo pipefail
-          TAG=ferrata-national-component-doc-review-g0-20261129
+          TAG=ferrata-national-component-doc-review-g0-20261129-v2
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "Immutable source-only G0 review already published; no overwrite."
             exit 0
