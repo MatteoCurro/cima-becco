@@ -39,6 +39,13 @@ jobs:
           print('Providers checked:', list(p['sources']))
           print('Names/points requiring review:', p['reviewCandidateCount'])
           print('Source failures:', p['sourceErrors'])
+          for provider, stats in sorted(p['sources'].items()):
+              print('Source', provider, 'valid:', stats['totalValidClimbingPlaces'],
+                    'exact-name candidates:', stats['exactNameCandidateRecords'],
+                    'nearby candidates:', stats['nearbyCandidateRecords'])
+          for name, stats in sorted(p['guideRouteLists'].items()):
+              print('Guide', name, 'route records:', stats['routeRows'],
+                    'with grades:', stats['withReportedGrade'])
           PY
       - uses: actions/upload-artifact@v4
         if: always()
