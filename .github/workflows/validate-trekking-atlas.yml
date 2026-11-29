@@ -130,6 +130,11 @@ jobs:
           sys.path.insert(0,'scripts')
           from import_trekking_stage_gpx_v1 import fetch
           from import_via_alpina_116_v1 import run
+          from import_trekking_stage_gpx_v1 import parse_html
+          source='https://traillegs.app/trails/via-alpina.html'
+          raw=fetch(source)
+          print('VIA ALPINA RAW DIAG',len(raw),repr(raw[:400]),
+                'tokens',repr(parse_html(raw)[:16]))
           projects,issues=run(fetch)
           stages=projects.get('via-alpina',[])
           print('VIA ALPINA 116 LIVE',json.dumps({
