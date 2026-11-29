@@ -36,7 +36,7 @@ def bounded_candidates(historical, *, code=None, offset=0, limit=10):
         all_ids.add(key)
         if not isinstance(item.get("expectedName"),str) or not item["expectedName"]:
             raise ValueError("Missing historical name")
-        if item.get("historicalSource")!="https://www.caiprato.it/wp-content/uploads/2025/01/Bilancio-Sociale-2023.pdf" or item.get("currentIdentityVerified") is not False:
+        if item.get("historicalSource")!="https://www.cai.it/wp-content/uploads/2024/11/Impaginato-Bilancio-WEB-pagine-singole.pdf" or item.get("currentIdentityVerified") is not False:
             raise ValueError("Historical source provenance invalid")
     if code:
         subset=[x for x in items if x["codice"]==code]
