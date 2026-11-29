@@ -74,6 +74,36 @@ class TestSource(unittest.TestCase):
         self.assertTrue(all(x["routingAllowed"] is False for x in result["records"]))
         self.assertNotIn("sourceDescriptions",str(result))
 
+    def test_unavailable_original_detail_keeps_immutable_document_identity(self):
+        idx={m.ROOT+p:page(range(i*20,(i+1)*20))
+             for i,p in enumerate(m.INDEXES)}
+        urls=sorted({r["sourceUrl"] for u,h in idx.items()
+                     for r in m.parse_index(h,u)})
+        details={url:detail() for url in urls[1:]}
+        blocked={urls[0]:"ValueError"}
+        report=m.build(idx,details,blocked=blocked,
+                       captured_at="2026-11-29T14:00:00+00:00")
+        self.assertEqual(report["counts"]["sourceArticlesParsed"],60)
+        self.assertEqual(report["counts"]["detailsValidated"],59)
+        self.assertEqual(report["counts"]["detailsUnavailable"],1)
+        missing=next(r for r in report["records"] if r["sourceUrl"]==urls[0])
+        self.assertEqual(missing["sourceArticleDetailStatus"],"unavailable_source_detail")
+        self.assertEqual(missing["sourceArticleDetailErrorType"],"ValueError")
+        self.assertFalse(missing["hasFerrataNarrative"])
+        self.assertIsNone(missing["geo"])
+        self.assertFalse(missing["isPublished"])
+        self.assertEqual(report["counts"]["G2Promoted"],0)
+
+    def test_unavailable_with_unknown_url_rejected(self):
+        idx={m.ROOT+p:page(range(i*20,(i+1)*20))
+             for i,p in enumerate(m.INDEXES)}
+        urls=sorted({r["sourceUrl"] for u,h in idx.items()
+                     for r in m.parse_index(h,u)})
+        with self.assertRaisesRegex(ValueError,"Incomplete details"):
+            m.build(idx,{u:detail() for u in urls[1:]},
+                    blocked={"https://www.vieferrate.it/pag-relazioni/fake/123-fake.html":"ValueError"},
+                    captured_at="2026-11-29T14:00:00+00:00")
+
     def test_missing_detail_and_page_are_hard_failures(self):
         index={m.ROOT+p:page(range(i*20,(i+1)*20)) for i,p in enumerate(m.INDEXES)}
         with self.assertRaisesRegex(ValueError,"Incomplete details"):
