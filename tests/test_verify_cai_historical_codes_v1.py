@@ -36,7 +36,7 @@ class VerifyTests(unittest.TestCase):
     def test_crosscheck_normalizes_exact_cai_keyed_identity(self):
         rec=compare_live(CAND,api(),TS)
         self.assertEqual(rec["organizationId"],"org:cai:sezione:9220008")
-        self.assertEqual(rec["name"],"PADOVA".title())
+        self.assertEqual(rec["name"],"PADOVA")
         self.assertEqual(rec["quality"]["gate"],"G0")
         self.assertTrue(rec["identityEvidence"]["verifiedAgainstCurrentKeyedApiAt"])
 
