@@ -13,7 +13,7 @@ from import_trekking_stage_gpx_v1 import clean,parse_html
 
 REGISTRY=Path(__file__).resolve().parent/"trekking_alta_via_9_source_editions_v1.json"
 HEAD=re.compile(r"^Tappa\s+(\d{1,2})\s*:\s*(.+)$",re.I)
-GRADE=re.compile(r"\bGrado\s+([A-Z]{1,4}(?:\s*\(UIAA\s+[IVX]+\))?)(?=\s|$|[.,])",re.I)
+GRADE=re.compile(r"\bGrado\s+((?:EEA|EE|E|T|F|PD|AD)(?:\s*/\s*(?:EEA|EE|E|T|F|PD|AD))?(?:\s*\(UIAA\s*[IVX]+\))?)\b",re.I)
 
 def norm(v):
     text=unicodedata.normalize("NFKD",str(v or "")).casefold()
