@@ -187,7 +187,8 @@ def normalize_one(record, evidence, now):
     # national CAI API. No Wikidata/OSM automatic matching from names.
     if host(homepage) not in ALLOWED_CAISITES and not evidence.get("officialSiteVerified"):
         raise ValueError("Section website independent verification missing")
-    if evidence.get("identityName") != record.get("name"):
+    if not isinstance(evidence.get("identityName"), str) or not isinstance(record.get("name"), str) or \
+            evidence["identityName"].casefold() != record["name"].casefold():
         raise ValueError("Institutional name conflict")
     if not evidence.get("identityVerified") or evidence.get("headOfficeConfirmed") is not True:
         raise ValueError("Site identity or legal office still unverified")
