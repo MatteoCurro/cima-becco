@@ -80,7 +80,9 @@ test('mobile catalog: crag and route cards open full dossiers rather than trappi
   await expect(crag).toContainText('Apri scheda falesia');
   await crag.click();
   await expect(page.locator('.cb-climb-hero h1')).toBeVisible({timeout:30000});
-  await expect(page.locator('#cb-climb-children')).toBeAttached();
+  // Even real crags with zero documented routes must open a valid dossier.
+  await expect(page.locator('#cb-climb-tech')).toBeAttached();
+  await expect(page.locator('#cb-climb-nearby')).toBeAttached();
   await page.goto('/falesie/?view=vie');
   const first=page.locator('.cb-climbing-route-card')
     .filter({has:page.locator('.cb-explore-card-kicker',{hasText:'OSM'})})
