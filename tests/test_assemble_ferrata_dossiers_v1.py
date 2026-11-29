@@ -18,16 +18,16 @@ def registry():
 
 
 class FerrataDossiersTests(unittest.TestCase):
-    def test_four_official_identities_promote_to_informational_g2(self):
+    def test_nine_official_identities_promote_to_informational_g2(self):
         release=assemble(registry())
         self.assertEqual(release["releaseChannel"], CHANNEL)
         self.assertTrue(release["isPublished"])
-        self.assertEqual(release["counts"]["identityG1Verified"],4)
-        self.assertEqual(release["counts"]["informativeG2Published"],4)
+        self.assertEqual(release["counts"]["identityG1Verified"],9)
+        self.assertEqual(release["counts"]["informativeG2Published"],9)
         self.assertEqual(release["counts"]["technicalRouteGeometriesVerified"],0)
         self.assertEqual(release["counts"]["currentOpenStatusVerified"],0)
-        self.assertEqual(len({p["slug"] for p in release["entities"]}),4)
-        self.assertEqual(len({p["sourceIds"]["valGardenaOutdoor"] for p in release["entities"]}),4)
+        self.assertEqual(len({p["slug"] for p in release["entities"]}),9)
+        self.assertEqual(len({p["sourceIds"]["valGardenaOutdoor"] for p in release["entities"]}),9)
         for p in release["entities"]:
             self.assertEqual(p["quality"]["gate"],"G2")
             self.assertEqual(p["quality"]["identityGatePassed"],"G1")
@@ -128,6 +128,36 @@ class FerrataDossiersTests(unittest.TestCase):
             assemble(doc)
         doc=registry()
         doc["entities"][0]["reportedTour"]["gainM"]=-1
+        with self.assertRaises(ValueError):
+            assemble(doc)
+
+    def test_slash_grade_original_and_unconverted(self):
+        release = assemble(registry())
+        grades = {e["slug"]:e["technicalDifficulty"]["originalValue"] for e in release["entities"]}
+        self.assertEqual(grades["oskar-schuster-sassopiatto"], "B/C")
+        self.assertEqual(grades["meisules-mesules"], "C/D")
+        for invalid in ("A/C", "C/B", "EEA", "3+", "B/C/D", "", None):
+            doc = registry()
+            doc["entities"][4]["technicalDifficulty"]["value"] = invalid
+            with self.assertRaises((ValueError, TypeError), msg=str(invalid)):
+                assemble(doc)
+
+    def test_avoids_duplicate_oskar_schuster_alternative_tour(self):
+        release = assemble(registry())
+        primary = next(e for e in release["entities"] if e["slug"] == "oskar-schuster-sassopiatto")
+        self.assertEqual(primary["sourceIds"]["valGardenaOutdoor"], "67273629")
+        variants = primary["documentedAlternativeTours"]
+        self.assertEqual(len(variants), 1)
+        self.assertEqual(variants[0]["sourceTourId"], "810055351")
+        self.assertFalse(variants[0]["geometricRouteEquivalenceVerified"])
+        self.assertEqual(release["counts"]["nonduplicatedAlternativeTourDocuments"], 1)
+        self.assertFalse(any(e["sourceIds"]["valGardenaOutdoor"]=="810055351" for e in release["entities"]))
+        doc=registry()
+        doc["knownAlternativeTourSources"][0]["sourceTourId"] = "67273629"
+        with self.assertRaises(ValueError):
+            assemble(doc)
+        doc=registry()
+        doc["knownAlternativeTourSources"][0]["publishedAsSeparateFerrata"] = True
         with self.assertRaises(ValueError):
             assemble(doc)
 
