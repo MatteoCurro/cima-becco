@@ -144,6 +144,23 @@ jobs:
               print("PACE SOURCE AREA",group["groupId"],len(rows),rows[:2])
           print("PACE SOURCE ALL",len(tours),"unique",len({u for _,u in tours}))
           assert len(tours)==34
+          # Both links are from Download GPX on local official APT portals,
+          # and their query ID must match a genuine numbered source route.
+          from import_trekking_stage_gpx_v1 import parse_gpx
+          examples=[
+              ("tour-1","https://www.outdooractive.com/download.tour.gpx?i=804074470&key=IW9HPSGZ-EMWGKNJI-4OSSYGHH&project=api-valdisole"),
+              ("tour-9","https://www.outdooractive.com/download.tour.gpx?i=804079386&key=ATLFE9GX-EMWGKQIH-4OSSEBMT&project=api-gardatrentino"),
+          ]
+          for ident,url in examples:
+              try:
+                  raw=fetch(url,max_bytes=6000000)
+                  geo=parse_gpx(raw)
+                  print("PACE THIRD-PROVIDER GPX PILOT",ident,
+                        "bytes",len(raw),"points",geo["originalPointCount"],
+                        "km",geo["distanceKmDerived"])
+              except Exception as exc:
+                  print("PACE THIRD-PROVIDER GPX UNVERIFIED",ident,type(exc).__name__,str(exc))
+
           for i in (0,8,13,25,34):
               title,url=tours[i]
               start,end=split_endpoints(title)
