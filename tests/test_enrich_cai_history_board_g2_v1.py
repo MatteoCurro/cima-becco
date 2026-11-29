@@ -107,7 +107,7 @@ class CaiG2OfficialSourceTests(unittest.TestCase):
         row["quality"]["headOfficeVerified"]=False
         self.assertIsNone(g2_evidence_from_verified_g1(row,fetcher=fetcher)["evidence"])
         row=sample()
-        row["verifiedHomepage"]["url"]="https://organizzazione.cai.it/sez-udine/"
+        row["verifiedHomepage"]["url"]="http://organizzazione.cai.it/sez-udine/"
         self.assertIsNone(g2_evidence_from_verified_g1(row,fetcher=fetcher)["evidence"])
 
     def test_cross_section_links_are_not_followed(self):
