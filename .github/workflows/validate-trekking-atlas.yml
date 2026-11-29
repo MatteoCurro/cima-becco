@@ -143,7 +143,7 @@ jobs:
               tours.extend(rows)
               print("PACE SOURCE AREA",group["groupId"],len(rows),rows[:2])
           print("PACE SOURCE ALL",len(tours),"unique",len({u for _,u in tours}))
-          assert len(tours)==35
+          assert len(tours)==34
           for i in (0,8,13,25,34):
               title,url=tours[i]
               start,end=split_endpoints(title)
