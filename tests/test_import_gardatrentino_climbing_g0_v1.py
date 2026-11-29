@@ -52,6 +52,13 @@ class GardaTrentinoTests(unittest.TestCase):
         self.assertEqual(rec["facts"]["openingStatusReported"]["value"],"always_open_reported")
         self.assertFalse(rec["quality"]["noAccessOrSafetyInference"] is False)
 
+    def test_earlier_seo_title_is_not_used_as_fact_source(self):
+        doc=html("Placche di Baone").replace(
+            "<script>", "<title>Falesia Placche di Baone 999 vie dal 8a al 9c</title><script>")
+        rec, reason=parse_one(doc,"8631",TS)
+        self.assertIsNone(reason)
+        self.assertEqual(rec["facts"]["routesCountReported"]["value"],11)
+
     def test_name_mismatch_fails_closed(self):
         rec, reason = parse_one(html("Un'altra falesia"),"8631",TS)
         self.assertIsNone(rec)
