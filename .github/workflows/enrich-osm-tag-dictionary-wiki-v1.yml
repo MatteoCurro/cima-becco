@@ -66,7 +66,7 @@ jobs:
             --dir build/wiki/input
           for name in observed-tags-dictionary.json.zst parking-g0.sqlite.zst; do
             expected=$(gh release view "$SOURCE_TAG" --repo "$GITHUB_REPOSITORY" \
-              --json assets --jq ".assets[] | select(.name==\\\"$name\\\") | .digest")
+              --json assets --jq '.assets[] | [.name,.digest] | @tsv' | awk -F '\t' -v needle="$name" '$1==needle{print $2}')
             actual="sha256:$(sha256sum "build/wiki/input/$name" | awk '{print $1}')"
             if [[ "$expected" != "$actual" ]]; then
               echo "::error::Source digest mismatch for $name"
