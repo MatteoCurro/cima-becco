@@ -198,7 +198,7 @@
           "validUntil": null,
           "value": "A"
         },
-        "originalScale": "grado letterale A–F riportato dalla scheda Val Gardena",
+        "originalScale": "grado letterale riportato nella scheda Val Gardena",
         "originalValue": "A",
         "sourceLabel": "Facile nella scala della fonte"
       },
@@ -409,7 +409,7 @@
           "validUntil": null,
           "value": "C"
         },
-        "originalScale": "grado letterale A–F riportato dalla scheda Val Gardena",
+        "originalScale": "grado letterale riportato nella scheda Val Gardena",
         "originalValue": "C",
         "sourceLabel": "Media"
       },
@@ -618,7 +618,7 @@
           "validUntil": null,
           "value": "B"
         },
-        "originalScale": "grado letterale A–F riportato dalla scheda Val Gardena",
+        "originalScale": "grado letterale riportato nella scheda Val Gardena",
         "originalValue": "B",
         "sourceLabel": "Facile nella scala della fonte"
       },
@@ -835,7 +835,7 @@
           "validUntil": null,
           "value": "C"
         },
-        "originalScale": "grado letterale A–F riportato dalla scheda Val Gardena",
+        "originalScale": "grado letterale riportato nella scheda Val Gardena",
         "originalValue": "C",
         "sourceLabel": "Media"
       },
