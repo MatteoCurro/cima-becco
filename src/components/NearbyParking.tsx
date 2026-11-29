@@ -28,12 +28,13 @@ export function NearbyParking({
   anchor: ParkingAnchor;
   id?: string;
 }) {
+  const { lat, lng, kind } = anchor;
   const [items, setItems] = useState<NearbyParkingCandidate[]>([]);
   const [loaded, setLoaded] = useState(false);
   useEffect(() => {
     let live = true;
     setLoaded(false);
-    void nearestMappedParking(anchor, { limit: 3, maxKm: 10 })
+    void nearestMappedParking({ lat, lng, kind }, { limit: 3, maxKm: 10 })
       .then(parking => {
         if (live) {
           setItems(parking);
@@ -47,7 +48,7 @@ export function NearbyParking({
         }
       });
     return () => { live = false; };
-  }, [anchor.lat, anchor.lng, anchor.kind]);
+  }, [lat, lng, kind]);
   if (!loaded || items.length === 0) return null;
 
   return <section id={id} className="cb-detail-group cb-location-section cb-nearby-parking"
