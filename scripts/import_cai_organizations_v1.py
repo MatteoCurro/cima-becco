@@ -226,12 +226,18 @@ def normalize(seed, payload, retrieved_at):
             contacts.append({"type": cls, "value": value, "sourceId": key,
                              "sourceUrl": url, "checkedAt": retrieved_at})
     sites = []
-    for value in field_values(generic, "sitoweb"):
-        candidate = value if re.match(r"^https?://", value, re.I) else "https://" + value
-        u = urlparse(candidate)
-        if u.hostname and u.scheme in {"http", "https"} and not u.username:
-            sites.append({"url": candidate, "sourceId": key,
-                          "sourceUrl": url, "checkedAt": retrieved_at})
+    for block in generic["contents"]:
+        for item in block["datas"]:
+            if item["class"] != "sitoweb":
+                continue
+            value = item.get("value") or ""
+            # Preserve the HTTP scheme declared by CAI; never invent HTTPS
+            # from a bare display string such as "www.example.it".
+            candidate = item.get("href") or (value if re.match(r"^https?://", value, re.I) else "")
+            u = urlparse(candidate)
+            if u.hostname and u.scheme in {"http", "https"} and not u.username:
+                sites.append({"url": candidate, "sourceId": key,
+                              "sourceUrl": url, "checkedAt": retrieved_at})
     address = []
     for section in minimized:
         if section["class"] == "indirizzi":
