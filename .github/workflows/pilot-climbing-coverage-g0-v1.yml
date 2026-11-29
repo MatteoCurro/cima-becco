@@ -5,6 +5,8 @@ on:
     paths:
       - scripts/import_climbing_coverage_g0_v1.py
       - tests/test_import_climbing_coverage_g0_v1.py
+      - scripts/verify_climbing_area_wikidata_g1_v1.py
+      - tests/test_verify_climbing_area_wikidata_g1_v1.py
       - .github/workflows/pilot-climbing-coverage-g0-v1.yml
       - docs/CLIMBING_AREAS_COVERAGE_V1.md
   workflow_dispatch:
@@ -27,9 +29,10 @@ jobs:
           python-version: '3.12'
       - name: Syntax and incremental G0 regression
         run: |
-          python -m py_compile scripts/import_climbing_coverage_g0_v1.py
+          python -m py_compile scripts/import_climbing_coverage_g0_v1.py scripts/verify_climbing_area_wikidata_g1_v1.py
           python -m unittest discover -s tests -p test_import_climbing_coverage_g0_v1.py -v
           python -m unittest discover -s tests -p test_import_climbing_areas_g0_v1.py -v
+          python -m unittest discover -s tests -p test_verify_climbing_area_wikidata_g1_v1.py -v
 
   live-pilot:
     needs: offline
@@ -56,6 +59,13 @@ jobs:
               --source openbeta --openbeta-pages 2 --page-size 25 \
               --require-complete --output build/climbing-coverage-g0-v1/openbeta
           fi
+      - name: Independent Wikidata QID identity gate (staging-only, OSM branch)
+        if: matrix.provider == 'osm'
+        run: |
+          python scripts/verify_climbing_area_wikidata_g1_v1.py \
+            --normalized build/climbing-coverage-g0-v1/osm/normalized.json \
+            --raw-dir build/climbing-coverage-g0-v1/osm \
+            --output build/climbing-coverage-g0-v1/osm/g1-check
       - name: Hard gate against accidental SEO publication
         run: |
           python - <<'PY'
@@ -73,6 +83,14 @@ jobs:
           assert all(rec["quality"]["gate"] == "G0" and
                      not rec["quality"]["publishable"] and
                      rec["slug"] is None for rec in records)
+          if "${{ matrix.provider }}" == "osm":
+              g1 = json.loads((root / "g1-check" / "report.json").read_text())
+              assert g1["seoPagesCreated"] == 0
+              assert g1["publishedG2"] == 0
+              identified = json.loads((root / "g1-check" / "identified-g1-staging.json").read_text())["records"]
+              assert all(r["quality"]["gate"] == "G1" and r["quality"]["identityVerified"] and
+                         not r["quality"]["publishable"] and r["slug"] is None for r in identified)
+              print("G1 staging:", g1)
           print(json.dumps(report, ensure_ascii=False))
           PY
       - name: Archive independently auditable source snapshots
