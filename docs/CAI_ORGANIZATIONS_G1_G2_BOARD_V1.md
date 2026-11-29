@@ -17,6 +17,16 @@
 - src/components/CaiOrganizationsPage.tsx: scheda con DetailLayout, metriche, contatti, storia, collegamenti ai corsi, notizie, attività; immagini visualizzate solo con identità e licenza dichiarate.
 - scripts/build_seo.mjs e scripts/build_source_credits.mjs: permalink /sezioni-cai/nome/, noindex per G1, G2 solo dopo validazione; crediti fotografici e dei testi nella pagina centrale.
 
+## Bacheca corsi Padova (primo campione G2)
+
+Sono stati verificati sull'elenco ufficiale www.caipadova.it/corsi/ e sulle singole schede quattro corsi futuri con la sola **data di inizio dichiarata**:
+- 1° Corso Alpinismo di Perfezionamento A3: 15/12/2026;
+- 13° Corso EAI1: 21/01/2027;
+- 55° Corso di Alpinismo A1: 02/02/2027;
+- 3° Corso Attività Escursionistica Sociale E3: 04/03/2027.
+
+Il registro conserva i singoli URL di fonte; i post non diventano eventi completi e la disponibilità di iscrizioni rimane non verificata. Il parser RSS/Atom incrementale è pronto per i siti sezionali con feed ufficiale: Padova espone invece un CMS diverso, pertanto una successiva discovery HTML deve essere verificata prima di abilitarne l'aggiornamento automatico, mantenendo nel frattempo i link ufficiali e il batch di prova.
+
 ## Disciplina degli aggiornamenti
 
 Un corso segnalato in un post è un annuncio, non un evento futuro confermato. Per un evento vero servono data di inizio/fine, fuso orario, organizzatore, validità e stato. La bacheca pubblica titolo, link e data della **notizia**; se il calendario non è attestato la data del corso non viene inventata. Registrare cancellazioni datate, conservare lo storico e non scambiare vecchi programmi per iscrizioni aperte.
