@@ -8,6 +8,15 @@ on:
       - '.github/workflows/cai-first-three-g2-release-candidate-v1.yml'
       - 'scripts/prepare_cai_three_g2_release_v1.py'
       - 'tests/test_prepare_cai_three_g2_release_v1.py'
+  pull_request:
+    branches:
+      - feat/cai-organizations-g1-g2-board-20261129
+    paths:
+      - '.github/workflows/cai-first-three-g2-release-candidate-v1.yml'
+      - 'scripts/prepare_cai_three_g2_release_v1.py'
+      - 'tests/test_prepare_cai_three_g2_release_v1.py'
+      - 'scripts/build_cai_organizations_g1_g2_v1.py'
+      - 'scripts/import_cai_organizations_v1.py'
   workflow_dispatch:
 
 permissions:
@@ -24,6 +33,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # Checkout the actual first-three source branch, not the synthetic
+          # refs/pull/N/merge, so a validated data artifact can be committed.
+          ref: ${{ github.head_ref || github.ref_name }}
           persist-credentials: true
       - uses: actions/setup-python@v5
         with:
@@ -86,7 +98,7 @@ jobs:
           print('Three CAI G2 SEO dossiers generated in build.')
           PY
       - name: Commit ONLY verified three-section release JSON on this feature branch
-        if: github.ref == 'refs/heads/feat/cai-first-three-g2-release-minimal-20261129'
+        if: (github.event_name == 'pull_request' && github.head_ref == 'feat/cai-first-three-g2-release-minimal-20261129' && github.event.pull_request.head.repo.full_name == github.repository) || github.ref == 'refs/heads/feat/cai-first-three-g2-release-minimal-20261129'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
