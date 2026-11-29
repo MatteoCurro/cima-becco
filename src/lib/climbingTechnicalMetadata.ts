@@ -190,17 +190,17 @@ export function climbingCragTechnicalFacts(r:Source,summary:ClimbingCragSummary,
       r.sourceInclinationsReported?.join(' · ')??null),
     fact('Tipologie di arrampicata catalogate',
       r.sourceClimbingTypesReported?.join(' · ')??null),
+    // The upstream SQLite flags default to 0 for many crags: false is
+    // absence of a positive source indication, NOT a certified exclusion.
     fact('Indicazione per famiglie (fonte)',
-      r.sourceFamilyFriendlyReported===undefined?null:
-        (r.sourceFamilyFriendlyReported?'Sì (fonte)':'No (fonte)'),
-      'Non è una verifica delle condizioni o dell’adeguatezza per bambini'),
+      r.sourceFamilyFriendlyReported===true?'Sì (fonte)':null,
+      'Segnalazione di fonte, non verifica di idoneità per bambini'),
     fact('Vie con foto disegnata dichiarate',
-      r.sourceRoutesWithPhotoReported===undefined?null:
-        String(r.sourceRoutesWithPhotoReported),
+      r.sourceRoutesWithPhotoReported!=null&&r.sourceRoutesWithPhotoReported>0
+        ?String(r.sourceRoutesWithPhotoReported):null,
       'Conteggio OpenClimbing ricorsivo, non foto disponibili o licenza verificata'),
     fact('Presenza immagini nella fonte',
-      r.sourceHasImagesReported===undefined?null:
-        (r.sourceHasImagesReported?'Sì (fonte)':'No (fonte)'),
+      r.sourceHasImagesReported===true?'Sì (fonte)':null,
       'La foto non viene ripubblicata senza verifica del soggetto e della licenza'),
     fact('Lunghezze delle vie censite',
       summary.shortestCensusedRouteM!=null&&summary.longestCensusedRouteM!=null
