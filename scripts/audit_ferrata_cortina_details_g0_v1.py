@@ -142,7 +142,9 @@ def parse_page(url, html):
         "reportedWholeTourDescentM": metric("dislivello negativo"),
         "sourceStartAsText": sections.get("partenza") or None,
         "sourceEndAsText": sections.get("arrivo") or None,
-        "sourceSupportPlacesAsText": sections.get("punti d appoggio") or None,
+        "sourceSupportPlacesAsText": re.split(
+            r"\b(?:PRECEDENTE|SUCCESSIVO|TORNA INDIETRO)\b",
+            sections.get("punti d appoggio", ""), maxsplit=1, flags=re.I)[0].strip() or None,
         "descriptionSourceWordCount": len(description.split()),
         "descriptionSourceSha256": sha256(description.encode()).hexdigest(),
         "sourceMentionsApproachOrReturn": bool(re.search(r"\b(?:per il rientro|rientro|avvicinamento|ritorno|dalla cima)\b", description, re.I)),
