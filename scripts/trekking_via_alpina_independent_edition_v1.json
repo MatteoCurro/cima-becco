@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0",
+  "trekSlug": "via-alpina",
+  "sourceUrl": "https://traillegs.app/trails/via-alpina.html",
+  "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
+  "officialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
+  "sourceEdition": "traillegs_2026_VA1_VA2_VA3_116",
+  "publishedStageCount": 116,
+  "sourceCheckedOn": "2026-11-29",
+  "officialStatus": "independent_stage_edition_not_CIPRA_primary_records",
+  "reportedTotalKmApprox": 1912,
+  "sourceMethod": "single_public_page_116_independently_numbered_stage_headings_with_metrics",
+  "sourceLicence": "metadata-only",
+  "sourceLimitations": "Fatti numerici e toponimi dell'edizione TrailLegs, che non si sostituisce alla fonte ufficiale CIPRA/Outdooractive. Nessun GPX delle singole tappe pubblicato in questa pagina; nessuna geometria o continuità fisica certificata. Non riprodurre i testi narrativi originali."
+}
