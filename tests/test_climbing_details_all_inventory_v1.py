@@ -72,6 +72,10 @@ class AllClimbingDetailsTests(unittest.TestCase):
         self.assertIsNone(merge_additive_source_tags(old,changed))
         changed={**old,"originalSourceTags":{"height":"42"}}
         self.assertIsNone(merge_additive_source_tags(old,changed))
+        # A disappearing access/closure tag must NEVER be silently retained
+        # as current or treated as a harmless source enrichment.
+        changed={**old,"originalSourceTags":{}}
+        self.assertIsNone(merge_additive_source_tags(old,changed))
 
     def test_exact_denominators_fail_closed(self):
         bad={**self.inv,"records":self.inv["records"][:-1],
