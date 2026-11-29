@@ -205,7 +205,9 @@ def normalize(seed, payload, retrieved_at):
         raise ValueError("Title/registered identity mismatch for " + key)
     # CAI can legitimately supply more than one phone/email/website per section.
     # Singleton institutional facts (region/foundation, etc.) still fail closed.
-    repeatable = {"telefono", "email", "pec", "sitoweb"}
+    # Multiple official orari/member counts are source-reported but lack a
+    # reference date/location: keep them out of facts instead of rejecting ID.
+    repeatable = {"telefono", "email", "pec", "sitoweb", "orari", "numeroiscritti"}
     multiple = [k for k in SAFE_CLASSES - repeatable if len(field_values(generic, k)) > 1]
     if multiple:
         raise ValueError("Conflicting duplicate source fields: " + ",".join(multiple))
@@ -260,8 +262,12 @@ def normalize(seed, payload, retrieved_at):
     review = []
     if field_values(generic, "orari"):
         review.append("opening_hours_dated_validity_not_confirmed")
+        if len(field_values(generic, "orari")) > 1:
+            review.append("multiple_official_opening_hours_unresolved")
     if field_values(generic, "numeroiscritti"):
         review.append("members_count_reference_year_not_confirmed")
+        if len(field_values(generic, "numeroiscritti")) > 1:
+            review.append("multiple_membership_counts_year_unresolved")
     if not offices:
         review.append("head_office_missing")
     review.append("directory_identity_crosscheck_pending")
