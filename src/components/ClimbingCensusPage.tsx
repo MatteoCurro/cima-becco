@@ -6,8 +6,7 @@ import {loadClimbingSourceCensus,climbingSourceKindLabel,climbingSourceProviderL
 import {loadClimbingRichSources,type ClimbingRichCatalogue,type ClimbingOsmInventoryRecord} from '../lib/climbingRichSources';
 import {buildClimbingRouteGraph} from '../lib/climbingInventoryRelations';
 import {buildClimbingBrowseRoutes} from '../lib/climbingBrowseRoutes';
-import {sourceRock,sourceOrientation,sourceWallHeightM,
-  summarizeClimbingCragRoutes} from '../lib/climbingTechnicalMetadata';
+import {sourceRock,sourceOrientation,sourceWallHeightM} from '../lib/climbingTechnicalMetadata';
 import {ClimbingSourceDossier,climbingDossierHref,climbingDossierQuery} from './ClimbingSourceDossier';
 import {SiteHeader,SiteFooter} from './SiteChrome';
 import {ExploreNavigation} from './ExploreNavigation';
