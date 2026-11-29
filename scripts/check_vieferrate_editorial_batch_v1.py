@@ -51,8 +51,16 @@ def verify_ledger(ledger, sources):
             assert len({x.get("url") for x in evidence}) >= 2
         if entry["status"] == "published":
             verify_published(sid, entry)
-    slugs = [e["slug"] for e in processed.values() if e["status"] == "published"]
+    published = [e for e in processed.values() if e["status"] == "published"]
+    slugs = [e["slug"] for e in published]
+    canonical_ids = [e["canonicalId"] for e in published]
     assert len(slugs) == len(set(slugs)), "duplicate published slugs"
+    assert len(canonical_ids) == len(set(canonical_ids)), "duplicate canonical ferrata IDs"
+    official = read(ROOT / "public/data/atlas/ferrata-dossiers-v1.json")
+    existing_slugs = {e["slug"] for e in official["entities"]}
+    existing_ids = {e["id"] for e in official["entities"]}
+    assert not set(slugs) & existing_slugs, "published slug collides with existing G2"
+    assert not set(canonical_ids) & existing_ids, "published ID collides with existing G2"
     return processed
 
 
