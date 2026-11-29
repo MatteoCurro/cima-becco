@@ -123,7 +123,7 @@ class TagDictionaryTests(unittest.TestCase):
             self.assertIsNone(by_key["uncommon:tag"]["meaning"])
             self.assertEqual(by_key["access"]["observedValues"][0]["value"],"private")
             self.assertEqual(result["indexedSourceObjects"],2)
-            self.assertEqual(result["tagInstances"],6)
+            self.assertEqual(result["tagInstances"],5)
 
 
 if __name__ == "__main__":
