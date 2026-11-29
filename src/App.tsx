@@ -121,7 +121,8 @@ function viewFromHash(): View {
   if(/^#laghi(?:\/[a-z0-9-]+)?$/.test(hash)) return 'lakes';
   if(!hash && pathWithoutBase==='/falesie') return 'falesie';
   if(hash==='#falesie') return 'falesie';
-  if(!hash && /^\/ferrate(?:\/[a-z0-9-]+)?$/.test(pathWithoutBase)) return 'ferrate';
+  if(!hash && (/^\/ferrate(?:\/[a-z0-9-]+)?$/.test(pathWithoutBase)||
+    /^\/ferrate\/fonti\/cortina\/[a-z0-9-]+$/.test(pathWithoutBase))) return 'ferrate';
   if(/^#ferrate$/.test(hash)) return 'ferrate';
   if(!hash && /^\/trekking\/[a-z0-9-]+\/(?:tappa|variante)-[a-z0-9-]+$/.test(pathWithoutBase)) return 'atlas';
   if(pathWithoutBase==='/cime' && !hash) return 'map';

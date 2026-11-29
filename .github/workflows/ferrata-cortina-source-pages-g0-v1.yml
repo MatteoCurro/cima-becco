@@ -1,0 +1,87 @@
+name: Ferrate - 26 Cortina first-party source-document pages G0 noindex
+
+on:
+  push:
+    branches:
+      - 'feat/ferrata-cortina-26-source-pages-*'
+      - main
+    paths:
+      - 'data/snapshots/ferrata-cortina-official-article-identities-2026-11-29-g0.json'
+      - 'data/snapshots/ferrata-cortina-official-tour-facts-2026-11-29-g0.json'
+      - 'src/lib/ferrataCortinaSources.ts'
+      - 'src/lib/ferrataCortinaSources.test.ts'
+      - 'src/components/FerrataPage.tsx'
+      - 'src/App.tsx'
+      - 'scripts/ferrata_cortina_source_seo_g0.mjs'
+      - 'scripts/test_ferrata_cortina_source_seo_g0.mjs'
+      - 'scripts/build_seo.mjs'
+      - '.github/workflows/ferrata-cortina-source-pages-g0-v1.yml'
+  pull_request:
+    branches: [main, 'feat/ferrata-cortina-official-listing-batch-g0-20261129']
+    paths:
+      - 'data/snapshots/ferrata-cortina-official-tour-facts-2026-11-29-g0.json'
+      - 'src/lib/ferrataCortinaSources.ts'
+      - 'src/lib/ferrataCortinaSources.test.ts'
+      - 'src/components/FerrataPage.tsx'
+      - 'src/App.tsx'
+      - 'scripts/ferrata_cortina_source_seo_g0.mjs'
+      - 'scripts/test_ferrata_cortina_source_seo_g0.mjs'
+      - 'scripts/build_seo.mjs'
+      - '.github/workflows/ferrata-cortina-source-pages-g0-v1.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ferrata-cortina-source-pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-and-publish-simulation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 13
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Strict 26 real source IDs, null fact preservation, no inferred ferrata G2 or routing
+        run: |
+          npx vitest run src/lib/ferrataCortinaSources.test.ts src/lib/ferrataRelease.test.ts
+          node scripts/test_ferrata_cortina_source_seo_g0.mjs
+      - name: Full Cima Becco application and SEO build
+        run: npm run build
+      - name: Verify physically generated noindex source pages absent from sitemap
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,existsSync} from 'node:fs';
+          import {join} from 'node:path';
+          const id=JSON.parse(readFileSync('data/snapshots/ferrata-cortina-official-article-identities-2026-11-29-g0.json'));
+          const paths=id.sourceArticles.map(row=>{
+            const slug=row.sourceId.replace('cortina:article:','');
+            return join('dist/ferrate/fonti/cortina',slug,'index.html');
+          });
+          assert.equal(paths.length,26);
+          const xml=readFileSync('dist/sitemap.xml','utf8');
+          for(const path of paths){
+            assert.ok(existsSync(path),path);
+            const html=readFileSync(path,'utf8');
+            assert.match(html,/<meta name="robots" content="noindex,follow">/);
+            assert.ok(html.includes('G0'));
+            assert.ok(!html.includes('"@type":"TouristAttraction"'));
+            assert.ok(!xml.includes('/ferrate/fonti/cortina/'));
+          }
+          for(const entry of id.sourceArticles){
+            const slug=entry.sourceId.replace('cortina:article:','');
+            assert.ok(!xml.includes('/ferrate/'+slug+'/'));
+          }
+          assert.ok(existsSync('dist/ferrate/index.html'));
+          console.log('Cortina G0 26/26 physical pages, all noindex, sitemap unchanged, G2 intact');
+          NODE
+      - name: Site source pages are generated files only; importer data remain unmodified
+        run: |
+          test -z "$(git status --porcelain -- public/data/atlas/ferrata-dossiers-v1.json)"

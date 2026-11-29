@@ -30,6 +30,7 @@ import { refugeFact, refugeOverview, refugeSeoDescription, refugeServiceFacts } 
 import { hutAliases,hutServiceFacts,sortHutServices,shelterSeoDescription } from '../src/lib/hutEditorial.js';
 import { shelterSchemaProperties } from '../src/lib/shelterStructuredData.js';
 import { renderFerrataSeo } from './ferrata_seo_v1.mjs';
+import { renderCortinaSourceSeo } from './ferrata_cortina_source_seo_g0.mjs';
 import { refugeSchemaProperties } from '../src/lib/refugeStructuredData.js';
 
 import { summarizeImportCatalog, importHistory } from './import_metrics_v1.mjs';
@@ -1655,7 +1656,19 @@ for (const trek of trekProjects) {
   }
 }
 
-// Solo dossier ufficiali G2 con ID fonte verificati entrano nella sitemap.
+// G0 Cortina are source-document URLs only. Always noindex, NEVER sitemap,
+ // and never mixed into the canonical ferrata G2 release.
+ const cortinaIdentityPath=join(ROOT,'data','snapshots','ferrata-cortina-official-article-identities-2026-11-29-g0.json');
+ const cortinaFactsPath=join(ROOT,'data','snapshots','ferrata-cortina-official-tour-facts-2026-11-29-g0.json');
+ if(existsSync(cortinaIdentityPath)&&existsSync(cortinaFactsPath)){
+   const documents=renderCortinaSourceSeo({
+     identities:readJson(cortinaIdentityPath),facts:readJson(cortinaFactsPath),
+     page,escape,crumbs,breadcrumbLd,site:SITE,
+   });
+   console.log('Ferrata Cortina: source-only G0 noindex pages:', documents.count);
+ }
+ 
+ // Solo dossier ufficiali G2 con ID fonte verificati entrano nella sitemap.
 const ferrataDossiersFile = join(DATA, 'atlas', 'ferrata-dossiers-v1.json');
 if (existsSync(ferrataDossiersFile)) {
   const ferrataSeo = renderFerrataSeo({
