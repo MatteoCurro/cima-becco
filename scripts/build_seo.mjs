@@ -48,7 +48,7 @@ if (!existsSync(DIST)) {
   process.exit(1);
 }
 // Start from the app alone, so a second run does not count its own pages.
-for (const dir of ['place', 'country', 'route', 'cime', 'passi', 'laghi', 'ferrate', 'falesie']) rmSync(join(DIST, dir), { recursive: true, force: true });
+for (const dir of ['place', 'country', 'route', 'cime', 'passi', 'laghi', 'ferrate', 'falesie', 'sezioni-cai']) rmSync(join(DIST, dir), { recursive: true, force: true });
 
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const venues = readJson(join(DATA, 'venues.json')).venues;
@@ -241,7 +241,24 @@ const peopleReleasePath=join(DATA,'atlas','people-v1.json');
 const peopleRelease=existsSync(peopleReleasePath)?readJson(peopleReleasePath):null;
 const people=peopleRelease?.releaseChannel==='ALPINE_PEOPLE_LINKS' &&
     Array.isArray(peopleRelease?.entities)?peopleRelease.entities:[];
-const centralCredits = makeCentralCredits(alpinePlaces, routes, legacyPeakCredits, TODAY,municipalities,people,summits,naturalPasses,naturalLakes,lakePointsG1);
+// CAI organizations: verified G1 stays noindex; G2 receives an HTML dossier.
+// Read only an explicitly published release. Incomplete, disputed and G0
+// records can never leak into SEO or the generated sitemap.
+const caiOrganizationPath=join(DATA,'atlas','cai-organizations-v1.json');
+const caiOrganizationRelease=existsSync(caiOrganizationPath)?readJson(caiOrganizationPath):null;
+const caiOrganizations=caiOrganizationRelease?.releaseChannel==='CAI_ORGANIZATIONS_G1_G2'&&
+  caiOrganizationRelease.isPublished===true&&Array.isArray(caiOrganizationRelease.entities)
+  ?caiOrganizationRelease.entities.filter(e=>
+    e.kind==='organization' && ['cai_section','cai_subsection'].includes(e.subtype)&&
+    e.quality?.publishable===true&&['G1','G2'].includes(e.quality.gate)&&
+    /^org:cai:(?:sezione|sottosezione):[0-9]{4,15}$/.test(e.organizationId)&&
+    /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(e.slug||''))
+  :[];
+if(new Set(caiOrganizations.map(e=>e.slug)).size!==caiOrganizations.length||
+   new Set(caiOrganizations.map(e=>e.organizationId)).size!==caiOrganizations.length)
+  throw Error('CAI organization slug/source identity collision');
+
+const centralCredits = makeCentralCredits(alpinePlaces, routes, legacyPeakCredits, TODAY,municipalities,people,summits,naturalPasses,naturalLakes,lakePointsG1,caiOrganizations);
 mkdirSync(join(DIST,'data','atlas'),{recursive:true});
 writeFileSync(join(DIST,'data','atlas','credits-v1.json'),JSON.stringify(centralCredits));
 // Lightweight, public catalogue observability; regenerate on every deploy from
@@ -474,6 +491,83 @@ ${image ? `<figure><img src="${escape(image)}" alt="${escape(name)}" loading="la
 ${routesHere.length ? `<h2>GPX routes here</h2><ul class="list">${routesHere.map((route) => `<li><a href="${SITE}/route/${route.slug}/">${escape(route.name)}</a> · ${km(route.distanceM)}</li>`).join('')}</ul>` : ''}
 <p><a class="cta" href="${appLink(`#venue/${slug}`)}">Open ${escape(name)} on the map</a></p>`,
   });
+}
+
+// Render CAI organizations after page() is defined.
+const caiG2=e=>e.quality?.gate==='G2'&&e.quality.seoIndexable===true&&
+  e.quality.sourceEditorialVerified===true&&
+  typeof e.description==='string'&&e.description.length>=150&&
+  e.textSources?.some(t=>t.textReuse==='original_editorial_synthesis'&&
+    t.sourceUrl?.startsWith('https://')&&t.licence)&&
+  Array.isArray(e.boardLinks)&&e.boardLinks.length>0;
+if(caiOrganizations.length>0){
+  const items=caiOrganizations.slice().sort((a,b)=>a.name.localeCompare(b.name,'it'));
+  page({
+    path:'sezioni-cai/',
+    title:'Sezioni e sottosezioni CAI verificate · Cima Becco',
+    description:'Sezioni e sottosezioni del Club Alpino Italiano con sedi, contatti e collegamenti a corsi e notizie ufficiali verificati.',
+    jsonLd:{'@context':'https://schema.org','@graph':[
+      {'@type':'CollectionPage',name:'Sezioni CAI',url:SITE+'/sezioni-cai/'},
+      breadcrumbLd([['Sezioni CAI',null]])]},
+    body:crumbs([['Sezioni CAI']])+
+      '<h1>Sezioni e sottosezioni CAI</h1>'+
+      '<p>Organizzazioni territoriali identificate con fonte ufficiale. Le date dei corsi vanno sempre ricontrollate sul sito della sezione.</p>'+
+      '<ul class="list">'+items.map(e=>'<li><a href="'+SITE+'/sezioni-cai/'+escape(e.slug)+'/">'+
+        escape(e.displayName||e.name)+'</a> · '+(e.subtype==='cai_subsection'?'Sottosezione':'Sezione')+'</li>').join('')+'</ul>',
+    noindex:!caiOrganizations.some(caiG2)
+  });
+  for(const e of caiOrganizations){
+    const indexable=caiG2(e);
+    const imgs=(e.media||[]).filter(m=>m.subjectVerified&&m.reuseAllowed&&m.author&&m.licence&&
+      m.sourceUrl?.startsWith('https://')&&m.url?.startsWith('https://'));
+    const mark=imgs.find(m=>m.kind==='institutional_logo'||m.kind==='coat_of_arms');
+    const name=e.displayName||'CAI '+e.name;
+    const address=(e.headOffice?.addressLines||[]).join(', ');
+    const year=e.facts?.foundationYearReported?.value;
+    const official=e.verifiedHomepage?.url?.startsWith('https://')?e.verifiedHomepage.url:null;
+    const verifiedLinks=(e.boardLinks||[]).filter(v=>v.url?.startsWith('https://'));
+    const boardHtml=verifiedLinks.length?'<h2>Notizie, corsi e attività</h2><ul class="list">'+
+      verifiedLinks.map(x=>'<li><a href="'+escape(x.url)+'" rel="noopener noreferrer">'+
+        escape(x.name)+'</a></li>').join('')+'</ul>':'';
+    const courses=(e.courseListings||[]).filter(x=>x.sourceUrl?.startsWith('https://')&&
+      x.dateType==='course_start_date_reported'&&/^\d{4}-\d{2}-\d{2}$/.test(x.startsOn||''))
+      .sort((a,b)=>a.startsOn.localeCompare(b.startsOn)).slice(0,12);
+    const coursesHtml=courses.length?'<h2>Corsi con inizio dichiarato</h2><ul class="list">'+
+      courses.map(x=>'<li><a href="'+escape(x.sourceUrl)+'" rel="noopener noreferrer">'+
+        escape(x.title)+'</a> · inizio indicato '+escape(x.startsOn)+
+        ' · iscrizioni da riconfermare</li>').join('')+'</ul>':'';
+    const news=(e.boardItems||[]).filter(x=>x.sourceUrl?.startsWith('https://')&&x.title&&(x.publishedAt||x.publishedOn))
+      .slice(0,12);
+    const newsHtml=news.length?'<h2>Ultimi aggiornamenti documentati</h2><ul class="list">'+
+      news.map(x=>'<li><a href="'+escape(x.sourceUrl)+'" rel="noopener noreferrer">'+
+        escape(x.title)+'</a> · pubblicazione '+escape((x.publishedAt||x.publishedOn).slice(0,10))+
+        (x.startsAt?' · inizio attività '+escape(x.startsAt.slice(0,10)):'')+'</li>').join('')+'</ul>':'';
+    page({
+      path:'sezioni-cai/'+e.slug+'/',
+      title:name+' · Sede, corsi e notizie · Cima Becco',
+      description:(indexable?e.description:
+        name+' · anagrafica e contatti istituzionali in verifica').slice(0,300),
+      image:mark?.url||imgs.find(m=>m.kind==='photo')?.url||null,
+      noindex:!indexable,
+      jsonLd:{'@context':'https://schema.org','@graph':[
+        {'@type':'Organization',name,url:SITE+'/sezioni-cai/'+e.slug+'/',
+         ...(official?{sameAs:official}:{}),
+         ...(address?{address:{'@type':'PostalAddress',streetAddress:address}}:{}),
+         ...(year?{foundingDate:String(year)}:{}),
+         ...(mark?{logo:mark.url}:{})},
+        breadcrumbLd([['Sezioni CAI',SITE+'/sezioni-cai/'],[name,null]])]},
+      body:crumbs([['Sezioni CAI',SITE+'/sezioni-cai/'],[name]])+
+       '<h1>'+escape(name)+'</h1>'+
+       '<p class="sub">'+(e.subtype==='cai_subsection'?'Sottosezione':'Sezione')+' · Atlante organizzazioni CAI</p>'+
+       (mark?'<figure><img src="'+escape(mark.url)+'" alt="'+escape(name)+'"></figure>':'')+
+       (address?'<p><strong>Sede legale dichiarata:</strong> '+escape(address)+'</p>':'')+
+       (year?'<p><strong>Fondata nel:</strong> '+escape(year)+'</p>':'')+
+       (indexable?'<p>'+escape(e.description)+'</p>':'<p>Dati istituzionali in aggiornamento. Le informazioni non corroborate non sono pubblicate.</p>')+
+       (official?'<p><a href="'+escape(official)+'" rel="noopener noreferrer">Sito ufficiale della sezione</a></p>':'')+
+       boardHtml+coursesHtml+newsHtml+
+       '<p class="cima-seo-warning">La pubblicazione di un corso non dimostra disponibilità di posti né data attuale. Verifica eventuali modifiche presso l’organizzazione.</p>'
+    });
+  }
 }
 
 const placeUrlBySlug = new Map();
