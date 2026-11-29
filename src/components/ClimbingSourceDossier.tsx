@@ -11,6 +11,8 @@ import {NearbyAtlasPlaces} from './NearbyAtlasPlaces';
 import {loadAlpinePlaces,type AlpinePlace} from '../lib/alpinePlaces';
 import {straightLineKm,type NearbyAtlasPlace} from '../lib/nearbyAtlas';
 import {buildClimbingRouteGraph} from '../lib/climbingInventoryRelations';
+import {climbingCragTechnicalFacts,climbingRouteTechnicalFacts,
+  summarizeClimbingCragRoutes,sourceTag} from '../lib/climbingTechnicalMetadata';
 import type {ClimbingRichCatalogue,ClimbingOsmInventoryRecord,ClimbingOpenBetaRoute}
   from '../lib/climbingRichSources';
 import '../alpineExplore.css';
@@ -40,10 +42,6 @@ const numeric=(n:number|null|undefined,unit:string)=>
   n!=null?fmt(n)+' '+unit:'Non disponibile';
 const typeLabel=(kind:ClimbingOsmInventoryRecord['sourceKind'])=>
   kind==='route'?'Via':kind==='area'?'Area':kind==='crag'?'Falesia o parete':'Riferimento tecnico';
-const osmBolts=(record:ClimbingOsmInventoryRecord)=>{
-  const raw=record.originalSourceTags?.['climbing:bolts'];
-  return raw&&/^[1-9]\d{0,2}$/.test(raw)&&Number(raw)<=300?Number(raw):null;
-};
 function Facts({items}:{items:{label:string;value:string;note?:string}[]}){
   return <dl className="cb-climb-facts">
     {items.map(f=><div key={f.label}>
@@ -96,24 +94,15 @@ function OsmBody({r,data}:{r:ClimbingOsmInventoryRecord;data:ClimbingRichCatalog
     .filter(p=>Number.isFinite(p.distanceKm)&&p.distanceKm<=8)
     .sort((a,b)=>a.distanceKm-b.distanceKm||a.record.id.localeCompare(b.record.id))
     .slice(0,8),[data.inventory.records,r.id,r.lat,r.lng,r.uniqueParentSourceIds]);
-  const existing=data.osm.crags.find(c=>c.id===r.id);
-  const range=existing?.gradeRangeOfCensusedRoutes;
-  const fields=r.sourceKind==='route'?[
-    {label:'Grado originale',value:grade(r)},
-    {label:'Lunghezza minima',value:numeric(r.lengthMinReportedM,'m')},
-    {label:'Lunghezza massima',value:numeric(r.lengthMaxReportedM,'m')},
-    {label:'Punti fissi',value:numeric(osmBolts(r),'spit'),note:'Solo tag climbing:bolts numerico, non verificato in parete'},
-    {label:'Rinvii consigliati',value:'Non disponibile',note:'Numero spit ≠ rinvii necessari'},
-    {label:'Tipo di sosta',value:'Non disponibile'},
-    {label:'Corda consigliata',value:'Non disponibile'},
-  ]:[
-    {label:'Vie direttamente collegate',value:fmt(linked.length),note:'Incluse le vie senza grado o nome'},
-    {label:'Vie dichiarate dalla fonte',value:r.routeCountReported==null?'Non disponibile':fmt(r.routeCountReported)},
-    {label:'Sottoelementi collegati',value:fmt(children.length+areas.length)},
-    {label:'Gradi del sottoinsieme censito',value:range?
-      range.min+'–'+range.max+' ('+range.system+')':'Non disponibile',
-      note:'Non indica necessariamente l’intera gamma di gradi della falesia'},
+  const summary=useMemo(()=>summarizeClimbingCragRoutes(linked),[linked]);
+  const fields=r.sourceKind==='route'?climbingRouteTechnicalFacts(r):[
+    ...climbingCragTechnicalFacts(r,summary,r.routeCountReported),
+    {label:'Pareti/sottoaree collegate',value:fmt(children.length+areas.length),
+      note:'Gerarchia OSM, settori ancora da verificare'},
   ];
+  const sourceAccess=sourceTag(r,'access','climbing:access');
+  const sourceRestriction=sourceTag(r,'climbing:restriction','access:conditional');
+
   return <>
     <nav className="cb-climb-crumbs" aria-label="Percorso">
       <a href={import.meta.env.BASE_URL+'falesie/'}>Falesie</a>
@@ -140,13 +129,37 @@ function OsmBody({r,data}:{r:ClimbingOsmInventoryRecord;data:ClimbingRichCatalog
       ...(parents.length?[{id:'cb-climb-parents',label:'Gerarchia'}]:[]),
       ...(linked.length+uncertain.length+children.length+areas.length?[{id:'cb-climb-children',label:'Vie e settori'}]:[]),
       ...(siblingRoutes.length||nearbyCrags.length?[{id:'cb-climb-climbing-links',label:'Altra arrampicata'}]:[]),
+      ...(sourceTag(r,'access','climbing:access','climbing:restriction','access:conditional')
+        ?[{id:'cb-climb-access',label:'Accesso'}]:[]),
       {id:'cb-climb-nearby',label:'Dintorni'},
       {id:'cb-climb-source',label:'Fonte'},
     ]}/>
     <section id="cb-climb-tech" className="cb-detail-group cb-climb-section">
-      <h2>{r.sourceKind==='route'?'Dati tecnici della via':'Dati del luogo'}</h2>
+      <h2>{r.sourceKind==='route'?'Dati tecnici della via':'Dati della falesia / area'}</h2>
+      <p className="cb-climb-source-note">Valori della fonte originale OSM, senza conversioni
+        arbitrarie. “Non censito” significa che il campo non è disponibile,
+        non che la misura o l'attrezzatura siano assenti.</p>
       <Facts items={fields}/>
+      {r.sourceKind!=='route'&&summary.gradeGroups.length>0&&<>
+        <h3>Distribuzione reale dei gradi delle vie attribuite</h3>
+        <p>Solo le vie collegate dalla struttura OSM; altre vie della falesia
+          potrebbero non essere censite. Le scale diverse restano separate.</p>
+        <div className="cb-climb-grade-breakdown">
+          <table><thead><tr><th>Scala</th><th>Grado originale</th><th>Vie</th></tr></thead>
+            <tbody>{summary.gradeGroups.map(g=><tr key={g.scale+':'+g.grade}>
+              <td>{g.scale}</td><td>{g.grade}</td><td>{fmt(g.count)}</td>
+            </tr>)}</tbody>
+          </table>
+        </div>
+      </>}
     </section>
+    {(sourceAccess||sourceRestriction)&&<section id="cb-climb-access" className="cb-detail-group cb-climb-section">
+      <h2>Accesso e limitazioni riportate</h2>
+      {sourceAccess&&<p><strong>Tag di accesso:</strong> {sourceAccess}</p>}
+      {sourceRestriction&&<p><strong>Restrizione dichiarata:</strong> {sourceRestriction}</p>}
+      <p className="cb-climb-warning">Questi tag non attestano apertura, praticabilità,
+        autorizzazioni o sicurezza attuali. Consultare i gestori e gli avvisi ufficiali.</p>
+    </section>}
     {parents.length>0&&<section id="cb-climb-parents" className="cb-detail-group cb-climb-section">
       <h2>Appartenenza geografica di fonte</h2>
       <ul className="cb-climb-links">{parents.map(p=><li key={p.id}>
@@ -198,6 +211,11 @@ function OsmBody({r,data}:{r:ClimbingOsmInventoryRecord;data:ClimbingRichCatalog
       <p>Identificativo stabile: <code>{r.id}</code>. OpenStreetMap (ODbL),
         estratto da OpenClimbing. Le coordinate di una relazione possono essere il centro della geometria,
         non l'attacco della via o il parcheggio.</p>
+      <p>Coordinate di fonte: {r.lat.toFixed(5)}°, {r.lng.toFixed(5)}°.
+        {r.pointMethod==='osm_geometry_center_not_access'
+          ? ' Punto centrale indicativo della geometria OSM, non accesso tecnico.'
+          : ' Punto sorgente OSM, non ingresso o attacco verificato.'}
+        {r.sourceCheckedAt&&' · Rilevazione sorgente: '+r.sourceCheckedAt.slice(0,10)+'.'}</p>
       <a href={r.sourceUrl} target="_blank" rel="noreferrer">Apri record OSM originale ↗</a>
       {Object.keys(r.sourceGradeVariants??{}).length>0&&<p>
         Gradi di fonte: {Object.entries(r.sourceGradeVariants||{})
