@@ -180,14 +180,14 @@ def stage_from_pdf(text,url,tratta,checked_on=None):
     if not headers:
         raise ValueError("No SAT source technical locality/time table header")
     candidates=[]
-    totals_rx=re.compile(r"(?:Totale\\s*)?(\\d{1,3}(?:\\.\\d{3})+|\\d{4,5})\\s+(\\d{1,2})\\.(\\d{2})",re.I)
+    totals_rx=re.compile(r"(?:Totale\s*)?(\d{1,3}(?:\.\d{3})+|\d{4,5})\s+(\d{1,2})\.(\d{2})",re.I)
     technical=[]
     for index in headers:
         table=[]
         for line in lines[index+1:index+85]:
             value=clean(line)
             if (not value or
-                    (re.search(r"\\b(?:Particolarit[àa]|Descrizione\\s+percorso)\\s*:",value,re.I) and table)):
+                    (re.search(r"\b(?:Particolarit[àa]|Descrizione\s+percorso)\s*:",value,re.I) and table)):
                 break
             table.append(value)
             m=totals_rx.fullmatch(value)
@@ -207,7 +207,7 @@ def stage_from_pdf(text,url,tratta,checked_on=None):
     meters,minutes=candidates[0]
     intermediate=[]
     for line in technical:
-        m=re.match(r"^(.{3,110}?)\\s+(\\d{2,4})\\s+(?:(?://|[A-Za-z]?\\d{3}[A-Za-z]?))\\s+(?://|\\d{1,3}(?:\\.\\d{3})*|\\d{2,5})\\s*(?:\\d+\\.\\d{2})?\\s*$",line)
+        m=re.match(r"^(.{3,110}?)\s+(\d{2,4})\s+(?:(?://|[A-Za-z]?\d{3}[A-Za-z]?))\s+(?://|\d{1,3}(?:\.\d{3})*|\d{2,5})\s*(?:\d+\.\d{2})?\s*$",line)
         if not m:continue
         place=clean(m.group(1))
         if place and norm(place) not in (norm(start),norm(end)) and place not in intermediate:
