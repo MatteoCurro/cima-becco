@@ -30,7 +30,7 @@ def sample():
                 {"class": "numeroiscritti", "value": "4322*"},
                 {"class": "regione", "value": "Veneto"},
                 {"class": "orari", "value": "<ul><li>lunedì: 17.30-19.30</li></ul>"},
-                {"class": "sitoweb", "value": "www.caipadova.it"},
+                {"class": "sitoweb", "value": "www.caipadova.it", "href": "http://www.caipadova.it"},
                 {"class": "fondazione", "value": "1908"}
             ]}
         ]},
@@ -90,7 +90,7 @@ class CaiNormalizationTests(unittest.TestCase):
         record, _ = normalize(SEED, sample(), AT)
         self.assertEqual({x["type"] for x in record["contacts"]},
                          {"pec", "email", "telefono"})
-        self.assertEqual(record["websites"][0]["url"], "https://www.caipadova.it")
+        self.assertEqual(record["websites"][0]["url"], "http://www.caipadova.it")
         self.assertEqual(record["contacts"][0]["sourceId"], KEY)
 
     def test_mismatched_name_is_rejected_not_merged(self):
