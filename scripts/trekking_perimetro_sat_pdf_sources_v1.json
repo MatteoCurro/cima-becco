@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0",
+  "trekSlug": "perimetro-del-trentino",
+  "sourceProvider": "Società degli Alpinisti Tridentini (SAT) — 150 anni",
+  "sourceOverviewUrl": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/",
+  "sourceFirstTrattaUrl": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-1-da-trento-a-lavis/",
+  "sourceEdition": "SAT_150anni_2022_perimetro_18_tratte_50_tappe",
+  "sourceCheckedOn": "2026-11-29",
+  "publishedMainStages": 50,
+  "publishedSections": 18,
+  "publishedTotalKmLowerBound": 800,
+  "sourceFactsMethod": "18_labeled_original_SAT_tratta_pages_and_50_individual_stage_PDF_sheets",
+  "sourceLicence": "metadata-only",
+  "sourceGpxStatus": "No original per-stage GPX provided by the SAT PDF stage sheets; never derive a GPS geometry from textual passages",
+  "sourceLimitations": "18 Tratte and 50 Tappe are distinct levels of decomposition. Some sections' handoffs include different places, do not assume consecutive physical continuity. PDF route tables have per-leg length/time, final totals, localities/ref; elevation gain is not directly reported, do not calculate it from intermediate altitude samples."
+}
