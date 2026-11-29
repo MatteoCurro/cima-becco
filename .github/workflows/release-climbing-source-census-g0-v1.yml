@@ -111,7 +111,7 @@ jobs:
       - name: Publish only changed source-map JSON to main
         id: commit
         env:
-          GH_TOKEN: {{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -128,7 +128,7 @@ jobs:
       - name: Explicit Pages deploy for GITHUB_TOKEN commit
         if: steps.commit.outputs.changed == 'true'
         env:
-          GH_TOKEN: {{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh workflow run deploy.yml --ref main
       - name: Archive diagnostic reports, not public raw source data
         if: always()
