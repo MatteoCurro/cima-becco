@@ -98,7 +98,7 @@ class SourcePinPhysicalOsmTests(unittest.TestCase):
             m.build(maps,docs,lines,strict=False)
         maps,docs,lines=fixture()
         docs["records"][0]["sourceUrl"]="https://different.example/source"
-        with self.assertRaisesRegex(ValueError,"original.*identity changed"):
+        with self.assertRaisesRegex(ValueError,"Original source map link.*identity changed"):
             m.build(maps,docs,lines,strict=False)
 
     def test_reject_count_drift_and_source_identity_conflict(self):
