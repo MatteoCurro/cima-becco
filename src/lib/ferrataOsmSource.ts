@@ -33,7 +33,7 @@ export function parseFerrataOsmSource(payload:unknown):FerrataOsmSourceLine[]{
          point[0]>=5&&point[0]<=20&&point[1]>=35&&point[1]<=49))
       throw new Error('Unsafe or malformed ferrata OSM source geometry');
     seen.add(id);
-    return {slug:id,name:feature.properties.nameOriginal?.trim()||'Tratto OSM '+id.split(':').at(-1),
+    return {slug:id,name:feature.properties?.nameOriginal?.trim()||'Tratto OSM '+id.split(':').at(-1),
             coordinates};
   });
 }
