@@ -147,9 +147,8 @@ jobs:
         with:
           name: cai-national-g1-independent-site-evidence-review
           path: build/cai-g1-site-aggregate/
-          retention-days: 14
-          if-no-files-found: warn
           retention-days: 60
+          if-no-files-found: warn
       - name: Dispatch exact reviewed G1 evidence to national staging
         if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
         env:
