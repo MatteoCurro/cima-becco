@@ -203,7 +203,7 @@ function OsmBody({r,data,scene,places,onMapFocus}:{
           <ClimbingRouteExplorer routes={linked} onFocus={onMapFocus}/></>}
         {uncertain.length>0&&<><h3>Altre vie candidate ({fmt(uncertain.length)})</h3>
           <p>Relazioni multiple: non sono conteggiate come vie certe di questa falesia.</p>
-          <ClimbingRouteExplorer routes={uncertain} onFocus={onMapFocus}/></>}
+          <ClimbingRouteExplorer routes={uncertain}/></>}
       </ClimbingSection>}
     {(siblingRoutes.length>0||nearbyCrags.length>0)&&
       <ClimbingSection id="cb-climb-climbing-links" kicker="ALTRE VIE E PARETI"
@@ -248,6 +248,12 @@ function OpenBetaBody({r,places}:{r:ClimbingOpenBetaRoute;places:readonly Alpine
     <p className="cb-climb-return-to-index"><a href={import.meta.env.BASE_URL+'falesie/?view=vie'}>
       Consulta tutte le vie del catalogo</a></p>
     <OpenBetaClimbingHero r={r}/>
+    <DetailJumpNav items={[
+      {id:'cb-climb-tech',label:'Dati della via'},
+      ...(r.point?[{id:'cb-climb-nearby',label:'Rifugi e dintorni'}]:[]),
+      {id:'cb-climb-map-panel',label:'Posizione'},
+      {id:'cb-climb-source',label:'Fonte'},
+    ]}/>
     <ClimbingSection id="cb-climb-tech" kicker="METADATI OPENBETA"
       title="Dati tecnici dichiarati" icon="route">
       <ClimbingFacts items={[
