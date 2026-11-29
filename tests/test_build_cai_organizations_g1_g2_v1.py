@@ -144,6 +144,22 @@ class G1G2Tests(unittest.TestCase):
         self.assertIsNone(item["endsAt"])
         self.assertNotEqual(item["status"], "scheduled")
 
+    def test_day_only_publication_preserved_without_hour_invention(self):
+        post={"organizerOrganizationId":ORG,"category":"news",
+              "title":"Programma della sezione 2027",
+              "sourceUrl":"https://www.caipadova.it/news/",
+              "publishedOn":"2026-11-28","checkedAt":NOW}
+        item,issue=news_item(post,ORG)
+        self.assertIsNone(issue)
+        self.assertIsNone(item["publishedAt"])
+        self.assertEqual(item["publishedOn"],"2026-11-28")
+        self.assertEqual(item["datePrecision"],"day")
+        self.assertIsNone(item["startsAt"])
+        bad=dict(post,publishedOn="2026-02-30")
+        item,issue=news_item(bad,ORG)
+        self.assertIsNone(item)
+        self.assertEqual(issue,"news_missing_required_metadata")
+
     def test_undated_board_post_is_rejected(self):
         post = {"organizerOrganizationId": ORG, "category": "course_announcement",
                 "title": "Corso di arrampicata", "sourceUrl": URL,
