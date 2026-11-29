@@ -4,6 +4,7 @@ import type { FerrataDossier, FerrataTourMetric } from '../lib/ferrataRelease';
 import { ferrataHref, loadFerrataDossiers } from '../lib/ferrataRelease';
 import { loadFerrataOsmSourceLines, type FerrataOsmSourceLine } from '../lib/ferrataOsmSource';
 import { cortinaSourceDocuments, cortinaSourceHref } from '../lib/ferrataCortinaSources';
+import { loadVieferrateSourceCensus, type VieferrateSourceG0 } from '../lib/ferrataVieferrateSources';
 import type { CortinaSourceDocument } from '../lib/ferrataCortinaSources';
 import { SiteHeader, SiteFooter } from './SiteChrome';
 import { DetailFacts, DetailLayout, DetailMetrics, DetailSectionHeading } from './DetailPrimitives';
@@ -250,6 +251,12 @@ export function FerrataPage(){
   const [osmSourceLines,setOsmSourceLines]=useState<FerrataOsmSourceLine[]>([]);
   const [osmLoading,setOsmLoading]=useState(false);
   const [osmError,setOsmError]=useState(false);
+  const [showVieFerrate,setShowVieFerrate]=useState(false);
+  const [vieFerrateDocs,setVieFerrateDocs]=useState<VieferrateSourceG0[]>([]);
+  const [vieFerrateLoading,setVieFerrateLoading]=useState(false);
+  const [vieFerrateError,setVieFerrateError]=useState(false);
+  const [vieFerrateRegion,setVieFerrateRegion]=useState('');
+  const [vieFerrateVisible,setVieFerrateVisible]=useState(50);
   const slug=viewSlug();
   const sourceSlug=viewCortinaSourceSlug();
   const selected=entries.find(x=>x.slug===slug);
@@ -273,6 +280,20 @@ export function FerrataPage(){
       .finally(()=>{if(active)setOsmLoading(false);});
     return ()=>{active=false;};
   },[showOsmSource,osmSourceLines.length,osmError]);
+  useEffect(()=>{
+    if(!showVieFerrate||vieFerrateDocs.length||vieFerrateError)return;
+    let active=true;
+    setVieFerrateLoading(true);
+    void loadVieferrateSourceCensus()
+      .then(rows=>{if(active)setVieFerrateDocs(rows);})
+      .catch(()=>{if(active)setVieFerrateError(true);})
+      .finally(()=>{if(active)setVieFerrateLoading(false);});
+    return ()=>{active=false;};
+  },[showVieFerrate,vieFerrateDocs.length,vieFerrateError]);
+  const vieFerrateRegions=useMemo(()=>[...new Set(vieFerrateDocs.map(d=>d.region).filter((r):r is string=>!!r))].sort(),[vieFerrateDocs]);
+  const vieFerrateMatches=useMemo(()=>vieFerrateDocs.filter(d=>(!vieFerrateRegion||d.region===vieFerrateRegion)&&
+    (!query.trim()||[d.name,d.group||'',d.region||''].some(value=>
+      value.toLocaleLowerCase('it-IT').includes(query.trim().toLocaleLowerCase('it-IT'))))),[vieFerrateDocs,vieFerrateRegion,query]);
   const availableGrades=useMemo(()=>[...new Set(entries.map(e=>e.technicalDifficulty.originalValue))].sort((a,b)=>a.localeCompare(b)),[entries]);
   const matches=useMemo(()=>entries.filter(e=>
     (!grade||e.technicalDifficulty.originalValue===grade) &&
@@ -302,7 +323,7 @@ export function FerrataPage(){
       <div className="cb-ferrata-catalogue-head">
         <span className="cb-atlas-kind">ATLANTE · VIE FERRATE</span>
         <h1>FERRATE.</h1>
-        <p>Dossier G2 verificati e archivio documentale Cortina G0: le informazioni mancanti restano mancanti, i gradi originali non vengono convertiti e le schede di fonte non producono tracce fittizie.</p>
+        <p>Dossier G2 verificati e archivi documentali Cortina e VieFerrate G0: le informazioni mancanti restano mancanti, i gradi originali non vengono convertiti e le fonti non producono tracce fittizie.</p>
       </div>
       <div className="cb-ferrata-filters">
         <label>Cerca ferrata <input value={query} onChange={event=>setQuery(event.target.value)} placeholder="Nome, zona, rifugio…"/></label>
@@ -337,6 +358,52 @@ export function FerrataPage(){
               </span>
             </a></li>)}</ul>
           <p className="cb-location-muted-note">Le 26 pagine sono documenti della fonte, non 26 nuove identità geografiche di ferrate certificate G2. Nessuna scheda qui è aggiunta automaticamente alla sitemap.</p>
+        </section>
+        <section className="cb-location-section cb-ferrata-source-census" aria-label="Censimento documentale VieFerrate">
+          <DetailSectionHeading kicker="ARCHIVIO STORICO · VIEFERRATE.IT" title="249 relazioni nazionali di fonte"/>
+          <p>Il censimento conserva <strong>tutti i 249 articoli originali VieFerrate.it</strong>:
+            nome, gruppo montuoso, regione documentale e gli eventuali termini descrittivi di
+            difficoltà. Non sono automaticamente 249 ferrate distinte: le geometrie OSM sono
+            verifiche separate e i testi e le fotografie restano sul sito originale.</p>
+          <button className="cb-ferrata-osm-source-toggle" type="button"
+            aria-expanded={showVieFerrate} onClick={()=>setShowVieFerrate(open=>!open)}>
+            {showVieFerrate?'Nascondi':'Consulta'} archivio di 249 fonti VieFerrate · G0
+          </button>
+          {showVieFerrate&&<div>
+            {vieFerrateLoading&&<p className="cb-location-muted-note">Caricamento del censimento nazionale…</p>}
+            {vieFerrateError&&<p className="cb-location-muted-note" role="alert">Archivio sorgente non disponibile: usa le schede ufficiali e la mappa OSM.</p>}
+            {vieFerrateDocs.length>0&&<>
+              <label className="cb-ferrata-vieferrate-filter">Regione documentale
+                <select value={vieFerrateRegion} onChange={event=>{
+                  setVieFerrateRegion(event.target.value);setVieFerrateVisible(50);
+                }}>
+                  <option value="">Tutte le regioni</option>
+                  {vieFerrateRegions.map(region=><option value={region} key={region}>{region}</option>)}
+                </select>
+              </label>
+              <p className="cb-location-muted-note">{vieFerrateMatches.length} fonti corrispondenti.
+                Il filtro nome/zona in alto si applica anche a questo archivio.</p>
+              <ul className="cb-ferrata-results">{vieFerrateMatches.slice(0,vieFerrateVisible).map(item=>
+                <li key={item.sourceId}><a href={item.url} target="_blank" rel="noopener noreferrer">
+                  <span className="cb-ferrata-grade">G0</span>
+                  <span><strong>{item.name}</strong>
+                    <small>{[item.region,item.group].filter(Boolean).join(' · ')||'Zona non specificata'} · VieFerrate.it</small>
+                    <span>{item.descriptiveWords.length
+                      ?'Termini descrittivi storici: '+item.descriptiveWords.join(', ')
+                      :'Difficoltà tecnica da verificare'} · leggi la fonte originale ↗</span>
+                  </span>
+                </a></li>)}</ul>
+              {vieFerrateMatches.length>vieFerrateVisible&&
+                <button className="cb-ferrata-osm-source-toggle" type="button"
+                  onClick={()=>setVieFerrateVisible(n=>n+50)}>
+                  Mostra altre fonti ({vieFerrateMatches.length-vieFerrateVisible} rimanenti)
+                </button>}
+              <p className="cb-location-muted-note">La fonte dichiara genericamente una licenza Creative Commons,
+                ma la variante non è stata determinata. Riproduciamo soltanto nomi e metadati
+                documentali, con collegamento al sito originale; nessun contenuto protetto
+                viene duplicato. Nessun marker viene inventato per le relazioni prive di coordinate.</p>
+            </>}
+          </div>}
         </section>
         <section className="cb-ferrata-map" aria-label="Mappa dei riferimenti della fonte">
           <MapContextLabel kicker="CARTOGRAFIA · PUNTI DI FONTE" title="Ferrate documentate"/>
