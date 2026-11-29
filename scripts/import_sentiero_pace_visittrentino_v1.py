@@ -176,8 +176,10 @@ def run(fetcher,cached=None,registry=REGISTRY,today=None):
     today=today or date.today()
     doc=json.loads(Path(registry).read_text(encoding="utf-8"))
     groups=doc["stageGroups"]
-    if len(groups)!=6 or sum(g["expectedCardLinks"] for g in groups)!=35:
-        raise ValueError("VisitTrentino stage source inventory expected 35 cards in six index pages")
+    if (len(groups)!=6 or sum(g["expectedCardLinks"] for g in groups)!=34 or
+         doc.get("expectedPublishedTourCards")!=34 or
+         doc.get("publisherClaimedStages")!=35):
+        raise ValueError("VisitTrentino stage source expects 34 linked tour cards; publisher claims 35 walking days")
     cached=cached or {}
     prior={x["sourceStageId"]:x for x in cached.get(SOURCE_ID,[])}
     errors=[]
@@ -210,7 +212,7 @@ def run(fetcher,cached=None,registry=REGISTRY,today=None):
             # missing group: preserve the already published 35-entry edition.
             if prior:return {SOURCE_ID:sorted(prior.values(),key=lambda r:r["number"])},errors
             return {},errors
-    if len(indexed)!=35 or len({r["sourceUrl"] for r in indexed})!=35:
+    if len(indexed)!=34 or len({r["sourceUrl"] for r in indexed})!=34:
         raise ValueError("VisitTrentino stage URLs duplicate or source census changed")
     cutoff=(today-timedelta(days=45)).isoformat()
     result={}
