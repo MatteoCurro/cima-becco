@@ -16,13 +16,16 @@ import sqlite3
 
 SCHEMA = "cimabecco.osm-parking-public-projection.g0.v1"
 CELL_DEGREES = 0.25
+MAX_SHARD_BYTES = 1_200_000
 
 
 def cell(lat: float, lng: float) -> str:
     return f"lat{floor(lat / CELL_DEGREES):+04d}_lon{floor(lng / CELL_DEGREES):+04d}"
 
 
-def export(index: Path, directory: Path) -> dict:
+def export(index: Path, directory: Path, max_shard_bytes: int = MAX_SHARD_BYTES) -> dict:
+    if not 250 <= max_shard_bytes <= 1_500_000:
+        raise ValueError('Shard limit outside safe bounds')
     if not index.is_file():
         raise FileNotFoundError("Missing parking source index")
     if directory.exists() and any(directory.iterdir()):
@@ -56,17 +59,43 @@ def export(index: Path, directory: Path) -> dict:
             })
         total = 0
         pages = []
+        header = json.dumps({"schema": SCHEMA, "items": []},
+                            separators=(",", ":"), ensure_ascii=False)
+        overhead = len(header.encode("utf-8")) + 2
         for cell_id, rows in sorted(cells.items()):
-            filename = cell_id + ".json"
-            content = json.dumps({"schema": SCHEMA, "items": rows},
-                                 separators=(",", ":"), ensure_ascii=False) + "\n"
-            size = len(content.encode("utf-8"))
-            if size > 1_500_000:
-                raise ValueError(f"Oversized projection shard {cell_id}: {size}")
-            (directory / filename).write_text(content, encoding="utf-8")
-            total += len(rows)
-            pages.append({"cell": cell_id, "file": filename, "count": len(rows),
-                          "sizeBytes": size})
+            chunk = []
+            byte_size = overhead
+            part_number = 0
+
+            def flush_chunk():
+                nonlocal total, pages, part_number, chunk, byte_size
+                if not chunk:
+                    return
+                filename = f"{cell_id}.part-{part_number:03d}.json"
+                content = json.dumps({"schema": SCHEMA, "items": chunk},
+                                     separators=(",", ":"), ensure_ascii=False) + "\n"
+                actual = len(content.encode("utf-8"))
+                if actual > 1_500_000:
+                    raise ValueError(f"Oversized parking shard {filename}: {actual}")
+                (directory / filename).write_text(content, encoding="utf-8")
+                total += len(chunk)
+                pages.append({"cell": cell_id, "file": filename,
+                              "count": len(chunk), "sizeBytes": actual})
+                part_number += 1
+                chunk = []
+                byte_size = overhead
+
+            for row in rows:
+                item_size = len(json.dumps(
+                    row, separators=(",", ":"), ensure_ascii=False
+                ).encode("utf-8")) + 1
+                if item_size + overhead > max_shard_bytes:
+                    raise ValueError(f"One parking row too large for shard {cell_id}")
+                if chunk and byte_size + item_size > max_shard_bytes:
+                    flush_chunk()
+                chunk.append(row)
+                byte_size += item_size
+            flush_chunk()
         if not total:
             raise ValueError("Empty public projection")
         report = {
@@ -79,7 +108,9 @@ def export(index: Path, directory: Path) -> dict:
             "spatialMethod": "same-cell/neighboring-cells then haversine; distance straight line",
             "cellDegrees": CELL_DEGREES,
             "totalCandidatePoints": total,
-            "cellCount": len(pages),
+            "cellCount": len(cells),
+            "shardCount": len(pages),
+            "largestShardBytes": max((p["sizeBytes"] for p in pages),default=0),
             "generatedAtUtc": datetime.now(timezone.utc).isoformat(),
             "attribution": "© OpenStreetMap contributors — ODbL; extract Geofabrik",
             "cells": pages,
@@ -102,6 +133,7 @@ def main():
     print(json.dumps({
         "totalCandidatePoints": report["totalCandidatePoints"],
         "cellCount": report["cellCount"],
+        "shardCount": report["shardCount"],
     }, indent=2))
 
 
