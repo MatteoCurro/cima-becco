@@ -1,7 +1,7 @@
 {
   "canonicalAtlasEntitiesAdded": 0,
   "country": "Italy",
-  "generatedAt": "2026-11-29T08:01:45.100653+00:00",
+  "generatedAt": "2026-11-29T13:12:33.919567+00:00",
   "gradedRouteCount": 45,
   "individualPagesAllowed": false,
   "isPublishedG1": false,
@@ -2193,6 +2193,7 @@
       "accessVerified": false,
       "anchorType": null,
       "boltsCountReported": null,
+      "firstAscentReported": "Rick Nitsche, 4/2026",
       "gradesReported": {},
       "id": "openbeta:climb:f89d22a7-7cff-4384-b711-89ae1b0d0480",
       "individualPageAllowed": false,
@@ -2209,6 +2210,7 @@
       "safetyVerified": false,
       "seoIndexable": false,
       "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceFactsCheckedAt": "2026-11-29T13:12:33.919567+00:00",
       "sourceLicence": "CC0-1.0",
       "sourceLocationLabels": {
         "area": "Tempio Pausiana",
