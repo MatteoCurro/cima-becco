@@ -518,11 +518,11 @@ if(caiOrganizations.length>0){
       courses.map(x=>'<li><a href="'+escape(x.sourceUrl)+'" rel="noopener noreferrer">'+
         escape(x.title)+'</a> · inizio indicato '+escape(x.startsOn)+
         ' · iscrizioni da riconfermare</li>').join('')+'</ul>':'';
-    const news=(e.boardItems||[]).filter(x=>x.sourceUrl?.startsWith('https://')&&x.title&&x.publishedAt)
+    const news=(e.boardItems||[]).filter(x=>x.sourceUrl?.startsWith('https://')&&x.title&&(x.publishedAt||x.publishedOn))
       .slice(0,12);
     const newsHtml=news.length?'<h2>Ultimi aggiornamenti documentati</h2><ul class="list">'+
       news.map(x=>'<li><a href="'+escape(x.sourceUrl)+'" rel="noopener noreferrer">'+
-        escape(x.title)+'</a> · pubblicazione '+escape(x.publishedAt.slice(0,10))+
+        escape(x.title)+'</a> · pubblicazione '+escape((x.publishedAt||x.publishedOn).slice(0,10))+
         (x.startsAt?' · inizio attività '+escape(x.startsAt.slice(0,10)):'')+'</li>').join('')+'</ul>':'';
     page({
       path:'sezioni-cai/'+e.slug+'/',
