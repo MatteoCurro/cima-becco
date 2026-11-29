@@ -714,6 +714,566 @@
       "osmIdentityVerified": false,
       "equipmentLastInspectedAt": null,
       "operationalStatusVerified": false
+    },
+    {
+      "id": "cb-ferrata-0010",
+      "kind": "via_ferrata",
+      "slug": "rio-sallagoni",
+      "name": "Via ferrata Rio Sallagoni",
+      "aliases": [],
+      "officialId": "10449288",
+      "officialUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-rio-sallagoni_tour_10449288",
+      "sourceKind": "visittrentino",
+      "sourceType": "official_local_tourism_route_sheet",
+      "sourceProvider": "Garda Trentino · percorso ufficiale sul portale VisitTrentino",
+      "sourceLicence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+      "checkedAt": "2026-11-29",
+      "geo": {
+        "lat": 45.973154,
+        "lng": 10.935349
+      },
+      "geoRole": "coordinate_reference_of_official_tour_not_technical_entrance",
+      "technicalDifficulty": {
+        "value": "C",
+        "scale": "grado letterale tecnico originale VisitTrentino / Garda Trentino",
+        "label": "Media",
+        "sourceGradeVerbatim": "C T6"
+      },
+      "reportedTour": {
+        "distanceKm": 2.7,
+        "durationMin": 150,
+        "gainM": 205,
+        "lossM": 196,
+        "highestM": 378,
+        "lowestM": 187
+      },
+      "technicalSection": {
+        "lengthM": null,
+        "durationMin": null,
+        "gainM": null,
+        "entry": null,
+        "exit": null
+      },
+      "approach": "Per raggiungere la zona di partenza la fonte indica la provinciale SP84 da Dro in direzione Drena e le aree di sosta nei pressi di Marocche o del campo sportivo di tamburello. La scheda riporta un punto geografico del tour, non le coordinate dell’attacco della sezione attrezzata nella forra.",
+      "return": "Il rientro della relazione segue il sentiero lungo l’argine del Rio Sallagoni, aggira il depuratore e riprende la strada verso Castel Drena prima di scendere alla zona del parcheggio; è segnalata un’area privata da non attraversare.",
+      "shortSummary": "La ferrata segue la forra del Rio Sallagoni sotto Castel Drena, con passerelle e ponti sospesi: un giro breve, ma l’ambiente stretto e umido richiede attenzione.",
+      "description": "La ferrata del Rio Sallagoni percorre il canyon sotto la rupe di Castel Drena, dove il torrente incide pareti e passaggi ravvicinati. La fonte Garda Trentino descrive attraversate a staffe, ponti tibetani e il tratto superiore della forra riattrezzato alla fine del 2024. Il grado pubblicato per l’itinerario è C, con l’ulteriore indicazione T6 che riportiamo senza confonderla con la scala delle ferrate. I 2,7 chilometri del portale comprendono il giro turistico e non misurano lo sviluppo del solo cavo; la presenza di acqua rende essenziale valutare le condizioni del torrente.",
+      "planning": "Il percorso si svolge in un ambiente torrentizio soggetto a cambiamenti rapidi. Il portale segnala tratti faticosi e un’altezza minima indicata per alcuni passaggi: occorre consultare la fonte aggiornata e prestare attenzione alle condizioni della forra e alle piogge. Il riattrezzaggio storico riportato non è un’ispezione certificata odierna.",
+      "location": "Drena, forra del Rio Sallagoni, Garda Trentino",
+      "sourceNamedPlaces": [
+        {
+          "name": "Rio Sallagoni",
+          "role": "route_area"
+        },
+        {
+          "name": "Drena",
+          "role": "approach_area"
+        },
+        {
+          "name": "Castel Drena",
+          "role": "source_named_waypoint"
+        },
+        {
+          "name": "Dro",
+          "role": "approach_area"
+        }
+      ],
+      "sourceOsmCandidate": null,
+      "media": [],
+      "osmIdentityVerified": false,
+      "equipmentLastInspectedAt": null,
+      "operationalStatusVerified": false
+    },
+    {
+      "id": "cb-ferrata-0011",
+      "kind": "via_ferrata",
+      "slug": "che-guevara-monte-casale",
+      "name": "Via ferrata Che Guevara al Monte Casale",
+      "aliases": [],
+      "officialId": "10877562",
+      "officialUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-che-guevara-monte-casale_tour_10877562",
+      "sourceKind": "visittrentino",
+      "sourceType": "official_local_tourism_route_sheet",
+      "sourceProvider": "Garda Trentino · percorso ufficiale sul portale VisitTrentino",
+      "sourceLicence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+      "checkedAt": "2026-11-29",
+      "geo": {
+        "lat": 46.026603,
+        "lng": 10.94384
+      },
+      "geoRole": "coordinate_reference_of_official_tour_not_technical_entrance",
+      "technicalDifficulty": {
+        "value": "D",
+        "scale": "grado letterale tecnico originale VisitTrentino / Garda Trentino",
+        "label": "Difficile",
+        "sourceGradeVerbatim": "D"
+      },
+      "reportedTour": {
+        "distanceKm": 13.9,
+        "durationMin": 480,
+        "gainM": 1590,
+        "lossM": 1590,
+        "highestM": 1623,
+        "lowestM": 245
+      },
+      "technicalSection": {
+        "lengthM": null,
+        "durationMin": null,
+        "gainM": null,
+        "entry": null,
+        "exit": null
+      },
+      "approach": "L’accesso documentato raggiunge la periferia di Pietramurata e la strada che passa accanto alla cava ai piedi della parete del Monte Casale; di qui un sentiero ripido nel bosco porta verso la prima sezione attrezzata, senza che il nostro dossier disponga del punto tecnico georeferenziato.",
+      "return": "Una volta terminati i settori attrezzati si prosegue verso la sommità del Monte Casale e l’area del Rifugio Don Zio. La fonte indica il rientro sul sentiero SAT 427 in direzione Sarche e quindi il ritorno verso Pietramurata.",
+      "shortSummary": "La Che Guevara sale l’imponente parete del Monte Casale da Pietramurata: un itinerario molto lungo e fisicamente impegnativo, con grado tecnico D e rientro verso Sarche.",
+      "description": "Il Monte Casale domina la Valle del Sarca con un enorme versante roccioso. La via Che Guevara attraversa fessure, diedri, cenge e settori verticali prima di salire nell’ambiente aperto sommitale. La guida ufficiale distingue chiaramente la difficoltà tecnica D dalla fatica complessiva: il giro supera i tredici chilometri e comprende circa 1.590 metri di salita e altrettanti di discesa. L’estensione dei tratti equipaggiati non coincide con la distanza totale; le cifre pubblicate descrivono il giro con accesso, via e rientro.",
+      "planning": "Si tratta di un impegno molto prolungato, con esposizione al sole e possibilità limitate di abbandonare la via. La fonte sconsiglia il caldo estivo e richiama una preparazione fisica superiore alla media. Occorre valutare meteo, durata residua, acqua e condizioni prima di partire: nessuno stato di apertura è qui attestato in tempo reale.",
+      "location": "Pietramurata, Monte Casale e Valle del Sarca",
+      "sourceNamedPlaces": [
+        {
+          "name": "Pietramurata",
+          "role": "approach_area"
+        },
+        {
+          "name": "Monte Casale",
+          "role": "summit_area"
+        },
+        {
+          "name": "Rifugio Don Zio",
+          "role": "source_named_support_place"
+        },
+        {
+          "name": "Sarche",
+          "role": "return_area"
+        }
+      ],
+      "sourceOsmCandidate": null,
+      "media": [],
+      "osmIdentityVerified": false,
+      "equipmentLastInspectedAt": null,
+      "operationalStatusVerified": false
+    },
+    {
+      "id": "cb-ferrata-0012",
+      "kind": "via_ferrata",
+      "slug": "ottorino-marangoni-monte-albano",
+      "name": "Via ferrata Ottorino Marangoni al Monte Albano",
+      "aliases": [],
+      "officialId": "28480400",
+      "officialUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-ottorino-marangoni-monte-albano_tour_28480400",
+      "sourceKind": "visittrentino",
+      "sourceType": "official_local_tourism_route_sheet",
+      "sourceProvider": "Garda Trentino · percorso ufficiale sul portale VisitTrentino",
+      "sourceLicence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+      "checkedAt": "2026-11-29",
+      "geo": {
+        "lat": 45.853783,
+        "lng": 10.979439
+      },
+      "geoRole": "coordinate_reference_of_official_tour_not_technical_entrance",
+      "technicalDifficulty": {
+        "value": "D/E",
+        "scale": "grado letterale tecnico originale VisitTrentino / Garda Trentino",
+        "label": "Difficile",
+        "sourceGradeVerbatim": "D/E"
+      },
+      "reportedTour": {
+        "distanceKm": 3.6,
+        "durationMin": 160,
+        "gainM": 413,
+        "lossM": 413,
+        "highestM": 612,
+        "lowestM": 198
+      },
+      "technicalSection": {
+        "lengthM": null,
+        "durationMin": null,
+        "gainM": null,
+        "entry": null,
+        "exit": null
+      },
+      "approach": "Dall’abitato di Mori si seguono i riferimenti per il santuario del Monte Albano; la relazione della destinazione indica un breve sentiero fino alla base della parete. Il sito avverte di indossare il casco prima dell’avvicinamento sotto la roccia, per il rischio di caduta di sassi.",
+      "return": "Il rientro è descritto dalla fonte su un sentiero segnalato che costeggia il margine sinistro della parete e ritorna nella zona del santuario. Nel catalogo non è stata verificata una geometria specifica del percorso di discesa.",
+      "shortSummary": "La Marangoni al Monte Albano è una ferrata atletica sopra Mori: passaggi ripidi, traversi esposti e grado D/E, con avvicinamento breve e rientro segnalato.",
+      "description": "La via ferrata Ottorino Marangoni attraversa le pareti del Monte Albano alle spalle dell’abitato di Mori. La scheda territoriale ne attribuisce la realizzazione alla sezione CAI-SAT locale nel 1976 e documenta un importante rifacimento nel 2014: sono riferimenti storici, non un controllo delle condizioni attuali. Il tracciato affronta una sequenza di camini, staffe e traversi esposti, con alcune sezioni volutamente impegnative già all’inizio. Il grado originale pubblicato è D/E; i 3,6 km e i 413 metri di salita si riferiscono al giro completo.",
+      "planning": "Il grado D/E corrisponde a progressione tecnica elevata e a passaggi atletici: la brevità del giro non lo rende adatto a principianti. La fonte segnala l’esposizione al caldo nei mesi estivi e il pericolo di sassi nel tratto di attacco. La ristrutturazione storica degli ancoraggi non costituisce una certificazione della sicurezza corrente.",
+      "location": "Mori, Monte Albano, Vallagarina",
+      "sourceNamedPlaces": [
+        {
+          "name": "Mori",
+          "role": "approach_area"
+        },
+        {
+          "name": "Santuario di Monte Albano",
+          "role": "approach_area"
+        },
+        {
+          "name": "Monte Albano",
+          "role": "route_area"
+        }
+      ],
+      "sourceOsmCandidate": null,
+      "media": [],
+      "osmIdentityVerified": false,
+      "equipmentLastInspectedAt": null,
+      "operationalStatusVerified": false
+    },
+    {
+      "id": "cb-ferrata-0013",
+      "kind": "via_ferrata",
+      "slug": "rino-pisetta-dain-piccolo",
+      "name": "Via ferrata Rino Pisetta al Dain Piccolo",
+      "aliases": [],
+      "officialId": "23666080",
+      "officialUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-rino-pisetta-dain-piccolo_tour_23666080",
+      "sourceKind": "visittrentino",
+      "sourceType": "official_local_tourism_route_sheet",
+      "sourceProvider": "Garda Trentino · percorso ufficiale sul portale VisitTrentino",
+      "sourceLicence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+      "checkedAt": "2026-11-29",
+      "geo": {
+        "lat": 46.047417,
+        "lng": 10.951193
+      },
+      "geoRole": "coordinate_reference_of_official_tour_not_technical_entrance",
+      "technicalDifficulty": {
+        "value": "E",
+        "scale": "grado letterale tecnico originale VisitTrentino / Garda Trentino",
+        "label": "Difficile",
+        "sourceGradeVerbatim": "E"
+      },
+      "reportedTour": {
+        "distanceKm": 5.4,
+        "durationMin": 300,
+        "gainM": 800,
+        "lossM": 800,
+        "highestM": 967,
+        "lowestM": 255
+      },
+      "technicalSection": {
+        "lengthM": null,
+        "durationMin": null,
+        "gainM": null,
+        "entry": null,
+        "exit": null
+      },
+      "approach": "Da Sarche la relazione indica la strada verso Madonna di Campiglio e la deviazione per il parcheggio segnalato della ferrata. Si segue poi un sentiero nel bosco lungo la base della parete fino alla targa di inizio; non sono disponibili coordinate tecniche autonome per quel punto.",
+      "return": "Il giro ufficiale scende dal settore sommitale verso Ranzo, proseguendo alla zona del capitello di San Vigilio e rientrando lungo il versante sud del Piccolo Dain. Alcuni tratti di discesa sono dotati di cavo e richiedono attenzione, prima del sentiero ripido che torna a Sarche.",
+      "shortSummary": "La Rino Pisetta risale la parete del Dain Piccolo sopra Sarche: grado E, placche molto esposte e lunga discesa per Ranzo, con tratti attrezzati anche sul rientro.",
+      "description": "La parete meridionale del Piccolo Dain, sopra Sarche e vicino al Lago di Toblino, ospita la via intitolata a Rino Pisetta. Secondo il portale turistico è una delle ferrate più severe della Valle del Sarca, caratterizzata da esposizione continua, placche di calcare e aiuti metallici relativamente radi. La prima parete è deliberatamente selettiva e vicino all’inizio la fonte segnala una possibilità di abbandono. Il grado della scheda è E; l’itinerario completo, comprensivo del rientro, misura 5,4 km e supera circa 800 metri in salita.",
+      "planning": "L’esposizione e le difficoltà tecniche richiedono esperienza reale di arrampicata su roccia e uso delle attrezzature, non solo buon allenamento. Una volta superato il tratto iniziale le vie di abbandono diventano molto problematiche secondo la fonte. Le condizioni dell’itinerario e dell’attrezzatura devono essere verificate prima dell’accesso.",
+      "location": "Sarche, Piccolo Dain, Valle del Sarca",
+      "sourceNamedPlaces": [
+        {
+          "name": "Sarche",
+          "role": "approach_area"
+        },
+        {
+          "name": "Dain Piccolo",
+          "role": "summit_area"
+        },
+        {
+          "name": "Ranzo",
+          "role": "return_area"
+        },
+        {
+          "name": "San Vigilio",
+          "role": "return_area"
+        },
+        {
+          "name": "Lago di Toblino",
+          "role": "source_named_waypoint"
+        }
+      ],
+      "sourceOsmCandidate": null,
+      "media": [],
+      "osmIdentityVerified": false,
+      "equipmentLastInspectedAt": null,
+      "operationalStatusVerified": false
+    },
+    {
+      "id": "cb-ferrata-0014",
+      "kind": "via_ferrata",
+      "slug": "colodri-colt",
+      "name": "Via ferrata Colodri – Colt",
+      "aliases": [],
+      "officialId": "8279464",
+      "officialUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-colodri-colt_tour_8279464",
+      "sourceKind": "visittrentino",
+      "sourceType": "official_local_tourism_route_sheet",
+      "sourceProvider": "Garda Trentino · percorso ufficiale sul portale VisitTrentino",
+      "sourceLicence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+      "checkedAt": "2026-11-29",
+      "geo": {
+        "lat": 45.927265,
+        "lng": 10.891344
+      },
+      "geoRole": "coordinate_reference_of_official_tour_not_technical_entrance",
+      "technicalDifficulty": {
+        "value": "A/B",
+        "scale": "grado letterale tecnico originale VisitTrentino / Garda Trentino",
+        "label": "Media",
+        "sourceGradeVerbatim": "A/B T5"
+      },
+      "reportedTour": {
+        "distanceKm": 4,
+        "durationMin": 120,
+        "gainM": 280,
+        "lossM": 282,
+        "highestM": 400,
+        "lowestM": 89
+      },
+      "technicalSection": {
+        "lengthM": null,
+        "durationMin": null,
+        "gainM": null,
+        "entry": null,
+        "exit": null
+      },
+      "approach": "Il portale indica di imboccare da Prabi il sentiero che sale dalla zona del parcheggio della piscina comunale verso la base della parete orientale del Monte Colodri. La relazione colloca l’avvio del tratto attrezzato sopra il conoide di massi, senza fornire nel nostro archivio un nodo tecnico di ingresso.",
+      "return": "Il rientro principale descritto scende per il Sentiero dei Lecci fino a Laghel e quindi torna ad Arco. La fonte descrive anche un’opzione attraverso il sentiero attrezzato del Monte Colt, il sentiero SAT 431 e la valletta di Malapreda: non è una deviazione tecnica automaticamente inclusa nella nostra mappa.",
+      "shortSummary": "La Colodri–Colt sale la parete orientale del Monte Colodri da Prabi, con grado A/B e possibili rientri distinti attraverso Laghel o il sentiero attrezzato del Monte Colt.",
+      "description": "La ferrata del Monte Colodri appartiene alla storia dell’arrampicata di Arco ed è descritta dal portale Garda Trentino come un itinerario relativamente accessibile, senza che questo elimini l’esposizione del terreno. L’avvicinamento breve da Prabi conduce a una successione di cenge, pioli, placche e staffe che culmina presso la croce di vetta. La fonte riporta A/B come grado della via e T5 come indicazione complementare: le due sigle non vengono fuse né convertite. I quattro chilometri registrati sono la distanza del giro e non la lunghezza della ferrata.",
+      "planning": "La definizione di percorso per avvicinarsi alle ferrate non equivale a sicurezza garantita. La variante di discesa per il Monte Colt è esposta e richiede attrezzatura completa, secondo la guida. Vanno verificati eventuali avvisi, la presenza di altre cordate e il meteo, senza assumere che tutti i tratti siano sempre percorribili.",
+      "location": "Arco, Prabi, Monte Colodri",
+      "sourceNamedPlaces": [
+        {
+          "name": "Prabi",
+          "role": "approach_area"
+        },
+        {
+          "name": "Arco",
+          "role": "approach_area"
+        },
+        {
+          "name": "Monte Colodri",
+          "role": "summit_area"
+        },
+        {
+          "name": "Laghel",
+          "role": "return_area"
+        },
+        {
+          "name": "Monte Colt",
+          "role": "return_area"
+        }
+      ],
+      "sourceOsmCandidate": null,
+      "media": [],
+      "osmIdentityVerified": false,
+      "equipmentLastInspectedAt": null,
+      "operationalStatusVerified": false
+    },
+    {
+      "id": "cb-ferrata-0015",
+      "kind": "via_ferrata",
+      "slug": "amicizia-cima-sat",
+      "name": "Via ferrata dell’Amicizia – Cima SAT",
+      "aliases": [],
+      "officialId": "7395911",
+      "officialUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-dell-amicizia-cima-sat_tour_7395911",
+      "sourceKind": "visittrentino",
+      "sourceType": "official_local_tourism_route_sheet",
+      "sourceProvider": "Garda Trentino · percorso ufficiale sul portale VisitTrentino",
+      "sourceLicence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+      "checkedAt": "2026-11-29",
+      "geo": {
+        "lat": 45.886118,
+        "lng": 10.83785
+      },
+      "geoRole": "coordinate_reference_of_official_tour_not_technical_entrance",
+      "technicalDifficulty": {
+        "value": "C",
+        "scale": "grado letterale tecnico originale VisitTrentino / Garda Trentino",
+        "label": "Media",
+        "sourceGradeVerbatim": "C"
+      },
+      "reportedTour": {
+        "distanceKm": 4,
+        "durationMin": 240,
+        "gainM": 1192,
+        "lossM": 46,
+        "highestM": 1231,
+        "lowestM": 85
+      },
+      "technicalSection": {
+        "lengthM": null,
+        "durationMin": null,
+        "gainM": null,
+        "entry": null,
+        "exit": null
+      },
+      "approach": "L’avvicinamento ufficiale parte da Riva del Garda lungo il sentiero SAT 404, passando per la zona del Bastione e Capanna Santa Barbara. Si prosegue sulla direttrice SAT 404B fino all’inizio dei tratti di scale attrezzate, senza che il nostro punto geografico di fonte rappresenti l’attacco.",
+      "return": "La fonte descrive due alternative dalla zona sommitale: scendere per un tratto attrezzato fino alla forcella e prendere SAT 418 e poi SAT 402 per Riva del Garda, oppure passare per cenge attrezzate sul SAT 413, riconnettersi al SAT 404 e scendere per Santa Barbara. Non si deduce una giunzione GPX dal testo.",
+      "shortSummary": "La ferrata dell’Amicizia raggiunge Cima SAT sopra Riva del Garda attraverso ripidi tratti rocciosi e lunghissime scale metalliche, con rientri alternativi documentati.",
+      "description": "Realizzata in occasione del centenario della SAT nel 1972, la ferrata dell’Amicizia attraversa le pareti sopra Riva del Garda e porta sulla cresta culminante a Cima SAT. Il percorso è noto per la sequenza di scale metalliche molto lunghe e fortemente esposte, intervallate da gradoni e settori rocciosi attrezzati. Il grado di fonte è C, ma il dislivello complessivo di oltre 1.100 metri impone un impegno fisico distinto dalla valutazione tecnica. La scheda ufficiale riporta un giro di quattro chilometri in salita, con discesa quasi assente nei dati del tour: non significa che il rientro reale sia privo di dislivello.",
+      "planning": "Le lunghe scale possono creare disagio anche a chi è allenato e non gradisce l’esposizione. Il sito richiede valutazione della stabilità meteorologica e attrezzatura adeguata. Prima di partire controllare le condizioni del versante e del percorso di rientro: le cifre di salita e discesa pubblicate non devono essere reinterpretate come un itinerario chiuso.",
+      "location": "Riva del Garda, Rocchetta e Cima SAT",
+      "sourceNamedPlaces": [
+        {
+          "name": "Riva del Garda",
+          "role": "approach_area"
+        },
+        {
+          "name": "Bastione",
+          "role": "approach_area"
+        },
+        {
+          "name": "Capanna Santa Barbara",
+          "role": "source_named_support_place"
+        },
+        {
+          "name": "Cima SAT",
+          "role": "summit_area"
+        }
+      ],
+      "sourceOsmCandidate": null,
+      "media": [],
+      "osmIdentityVerified": false,
+      "equipmentLastInspectedAt": null,
+      "operationalStatusVerified": false
+    },
+    {
+      "id": "cb-ferrata-0016",
+      "kind": "via_ferrata",
+      "slug": "signora-delle-acque-rio-ruzza",
+      "name": "Via ferrata Signora delle Acque – Rio Ruzza",
+      "aliases": [],
+      "officialId": "28512661",
+      "officialUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-signora-delle-acque-rio-ruzza_tour_28512661",
+      "sourceKind": "visittrentino",
+      "sourceType": "official_local_tourism_route_sheet",
+      "sourceProvider": "Garda Trentino · percorso ufficiale sul portale VisitTrentino",
+      "sourceLicence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+      "checkedAt": "2026-11-29",
+      "geo": {
+        "lat": 45.965201,
+        "lng": 10.811365
+      },
+      "geoRole": "coordinate_reference_of_official_tour_not_technical_entrance",
+      "technicalDifficulty": {
+        "value": "D",
+        "scale": "grado letterale tecnico originale VisitTrentino / Garda Trentino",
+        "label": "Difficile",
+        "sourceGradeVerbatim": "D"
+      },
+      "reportedTour": {
+        "distanceKm": 5.2,
+        "durationMin": 180,
+        "gainM": 295,
+        "lossM": 295,
+        "highestM": 1048,
+        "lowestM": 753
+      },
+      "technicalSection": {
+        "lengthM": null,
+        "durationMin": null,
+        "gainM": null,
+        "entry": null,
+        "exit": null
+      },
+      "approach": "L’accesso descritto parte dall’abitato di Ballino seguendo la segnaletica per la cascata del Sajant. La guida indica indicativamente venti minuti di sentiero nel bosco fino alla base della cascata e al settore attrezzato; il riferimento cartografico riportato rimane la coordinata della pagina dell’intero tour.",
+      "return": "Dalla sommità del settore roccioso si incontra una strada forestale che riporta verso Ballino, secondo l’itinerario descritto dalla fonte. Il nostro dossier non contiene una traccia di discesa verificata o un punto tecnico d’uscita.",
+      "shortSummary": "La Signora delle Acque risale le rocce a fianco della cascata del Sajant, presso Ballino: un tratto verticale e atletico di grado D con ponti sospesi e rientro forestale.",
+      "description": "La ferrata Signora delle Acque è costruita lungo la forra del Rio Ruzza, a fianco della cascata del Sajant. Il portale turistico la presenta come breve ma tecnicamente impegnativa, con sezioni su staffe, piattaforme e ponti sospesi che attraversano il salto d’acqua. La fonte pubblica un grado D e un percorso turistico di 5,2 chilometri con circa 295 metri di salita: sono valori del giro completo, non del solo tratto di roccia attrezzata. Il contesto torrentizio contribuisce al carattere del luogo, ma richiede particolare attenzione alle condizioni.",
+      "planning": "Il portale indica espressamente che la via non è adatta a principianti e bambini, e richiama il pericolo di ghiaccio e neve che possono precipitare dall’alto lungo la cascata. La stagionalità suggerita non è uno stato di apertura corrente: verificare sempre le condizioni e gli avvisi del gestore prima di accedere alla forra.",
+      "location": "Ballino, Val di Ballino e cascata del Sajant",
+      "sourceNamedPlaces": [
+        {
+          "name": "Ballino",
+          "role": "approach_area"
+        },
+        {
+          "name": "Cascata del Sajant",
+          "role": "route_area"
+        },
+        {
+          "name": "Rio Ruzza",
+          "role": "route_area"
+        }
+      ],
+      "sourceOsmCandidate": null,
+      "media": [],
+      "osmIdentityVerified": false,
+      "equipmentLastInspectedAt": null,
+      "operationalStatusVerified": false
+    },
+    {
+      "id": "cb-ferrata-0017",
+      "kind": "via_ferrata",
+      "slug": "fausto-susatti-cima-capi",
+      "name": "Via ferrata Fausto Susatti – Cima Capi",
+      "aliases": [],
+      "officialId": "24295273",
+      "officialUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-fausto-susatti-cima-capi-da-ledro_tour_24295273",
+      "sourceKind": "visittrentino",
+      "sourceType": "official_local_tourism_route_sheet",
+      "sourceProvider": "Garda Trentino · percorso ufficiale sul portale VisitTrentino",
+      "sourceLicence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+      "checkedAt": "2026-11-29",
+      "geo": {
+        "lat": 45.865084,
+        "lng": 10.807808
+      },
+      "geoRole": "coordinate_reference_of_official_tour_not_technical_entrance",
+      "technicalDifficulty": {
+        "value": "B",
+        "scale": "grado letterale tecnico originale VisitTrentino / Garda Trentino",
+        "label": "Media",
+        "sourceGradeVerbatim": "B"
+      },
+      "reportedTour": {
+        "distanceKm": 7,
+        "durationMin": 300,
+        "gainM": 520,
+        "lossM": 520,
+        "highestM": 914,
+        "lowestM": 399
+      },
+      "technicalSection": {
+        "lengthM": null,
+        "durationMin": null,
+        "gainM": null,
+        "entry": null,
+        "exit": null
+      },
+      "approach": "L’accesso del tour principale parte da Biacesa: la relazione ufficiale attraversa il paese, prosegue verso Via del Dazì e Via Cantodori e imbocca il sentiero SAT 470. All’incrocio con SAT 405 comincia la salita attrezzata sulla cresta; le coordinate pubblicate per la partenza a Biacesa non sono quelle del nodo tecnico di attacco.",
+      "return": "La discesa della scheda da Ledro prosegue dalla cima verso la forcella tra Cima Capi e Cima Rocca, attraversando anche il settore della ferrata Mario Foletti sul SAT 460 e la zona del Bivacco Arcioni prima di rientrare a Biacesa. Il giro alternativo da Riva usa invece la direttrice del Ponale e rientra su un diverso itinerario, senza una geometria composita qui verificata.",
+      "shortSummary": "La Fausto Susatti percorre la cresta di Cima Capi sopra il Lago di Garda, con accesso da Biacesa in Valle di Ledro e un giro alternativo da Riva del Garda.",
+      "description": "La ferrata Fausto Susatti sale la cresta rocciosa di Cima Capi tra il lago di Garda e la Valle di Ledro. Il portale turistico descrive un settore attrezzato con staffe, pioli e alcuni passaggi esposti; il grado tecnico originale pubblicato è B. Due schede ufficiali fanno riferimento alla stessa via con giri differenti, uno da Biacesa e uno da Riva del Garda: il nostro catalogo assegna una sola identità alla ferrata, conservando un secondo documento ufficiale come alternativa e senza assumere equivalenza dei rispettivi tracciati. I sette chilometri della scheda scelta misurano il giro con partenza da Biacesa.",
+      "planning": "Il livello tecnico B non elimina l’esposizione in cresta né il rischio sulla discesa, che può comprendere un’ulteriore sezione attrezzata. Le due partenze ufficiali hanno tempi, dislivelli e collegamenti differenti: non fonderli in un unico GPX. Verificare meteo, impianti, accessi e avvisi territoriali con le fonti aggiornate.",
+      "location": "Biacesa, Cima Capi, Valle di Ledro e Alto Garda",
+      "sourceNamedPlaces": [
+        {
+          "name": "Biacesa",
+          "role": "approach_area"
+        },
+        {
+          "name": "Cima Capi",
+          "role": "summit_area"
+        },
+        {
+          "name": "Cima Rocca",
+          "role": "return_area"
+        },
+        {
+          "name": "Bivacco Arcioni",
+          "role": "source_named_support_place"
+        },
+        {
+          "name": "Riva del Garda",
+          "role": "approach_area"
+        },
+        {
+          "name": "Sentiero del Ponale",
+          "role": "source_named_waypoint"
+        }
+      ],
+      "sourceOsmCandidate": null,
+      "media": [],
+      "osmIdentityVerified": false,
+      "equipmentLastInspectedAt": null,
+      "operationalStatusVerified": false
     }
   ],
   "reviewedScope": "Nove ferrate documentate con scheda ufficiale Val Gardena; Oskar Schuster ha un secondo tour Sasplat ma una sola identità di ferrata",
@@ -725,6 +1285,15 @@
       "relation": "same_named_ferrata_different_tour",
       "verifiedBy": "La fonte nomina esplicitamente Oskar Schuster Steig/Sasso Piatto e ripercorre la stessa via ferrata con punto di partenza Monte Pana, diversa dai parametri del giro base Passo Sella",
       "publishedAsSeparateFerrata": false
+    },
+    {
+      "ferrataSlug": "fausto-susatti-cima-capi",
+      "sourceTourId": "8270049",
+      "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-fausto-susatti-cima-capi-da-riva-del-garda_tour_8270049",
+      "relation": "same_named_ferrata_different_tour",
+      "verifiedBy": "Le due pagine ufficiali Garda Trentino chiamano esplicitamente la via Fausto Susatti su Cima Capi, ma indicano partenze separate Biacesa e Riva del Garda e rientri differenti; la via è la stessa, i giri non lo sono.",
+      "publishedAsSeparateFerrata": false
     }
-  ]
+  ],
+  "additionalSourceFamily": "Garda Trentino on official VisitTrentino portal; 8 ferratas, separate 9th distinct tour document as Susatti alternative"
 }
