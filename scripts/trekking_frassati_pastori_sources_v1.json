@@ -30,7 +30,8 @@
           "sourceProvider": "Società degli Alpinisti Tridentini (SAT)",
           "sourceLicence": "ODbL-1.0",
           "sourceFactCheckedOn": "2026-11-29",
-          "sourceRouteSummaryIt": "Da Arco Madonna delle Grazie a Rifugio San Pietro, passando per Varone, Tenno, Calvola. La successione dei luoghi è indicata nella tabella della tappa pubblicata da SAT."
+          "sourceRouteSummaryIt": "Da Arco Madonna delle Grazie a Rifugio San Pietro, passando per Varone, Tenno, Calvola. La successione dei luoghi è indicata nella tabella della tappa pubblicata da SAT.",
+          "sourceSummaryDescription": "da Arco-Madonna d. Grazie a Rif. S.Pietro"
         },
         {
           "sourceStageId": "FRA 02",
@@ -55,7 +56,8 @@
           "sourceProvider": "Società degli Alpinisti Tridentini (SAT)",
           "sourceLicence": "ODbL-1.0",
           "sourceFactCheckedOn": "2026-11-29",
-          "sourceRouteSummaryIt": "Da Rifugio San Pietro a Villa Banale, passando per Monte Calino, Pra da Gom, Malga di Vigo, Ponte Balandin. La successione dei luoghi è indicata nella tabella della tappa pubblicata da SAT."
+          "sourceRouteSummaryIt": "Da Rifugio San Pietro a Villa Banale, passando per Monte Calino, Pra da Gom, Malga di Vigo, Ponte Balandin. La successione dei luoghi è indicata nella tabella della tappa pubblicata da SAT.",
+          "sourceSummaryDescription": "da Rif. S.Pietro a Villa Banale"
         },
         {
           "sourceStageId": "FRA 03",
@@ -80,7 +82,8 @@
           "sourceProvider": "Società degli Alpinisti Tridentini (SAT)",
           "sourceLicence": "ODbL-1.0",
           "sourceFactCheckedOn": "2026-11-29",
-          "sourceRouteSummaryIt": "Da Villa Banale a Molveno, passando per Tavodo, Andogno, Lago di Nembia, Molveno Lago. La successione dei luoghi è indicata nella tabella della tappa pubblicata da SAT."
+          "sourceRouteSummaryIt": "Da Villa Banale a Molveno, passando per Tavodo, Andogno, Lago di Nembia, Molveno Lago. La successione dei luoghi è indicata nella tabella della tappa pubblicata da SAT.",
+          "sourceSummaryDescription": "da Villa Banale a Molveno"
         },
         {
           "sourceStageId": "FRA 04",
@@ -107,7 +110,8 @@
           "sourceLicence": "ODbL-1.0",
           "sourceFactCheckedOn": "2026-11-29",
           "sourceRouteSummaryIt": "Da Molveno a Mezzolombardo, passando per Valbiole, Andalo, Cavedago, Santel, Fai della Paganella. La successione dei luoghi è indicata nella tabella della tappa pubblicata da SAT.",
-          "sourceReview": "SAT riporta una chiusura parziale per lavori tra Santel e Fai per il periodo 27 maggio–25 luglio 2024: avviso storico, non situazione corrente"
+          "sourceReview": "SAT riporta una chiusura parziale per lavori tra Santel e Fai per il periodo 27 maggio–25 luglio 2024: avviso storico, non situazione corrente",
+          "sourceSummaryDescription": "da Molveno a Mezzolombardo"
         },
         {
           "sourceStageId": "FRA 05",
@@ -131,7 +135,8 @@
           "sourceProvider": "Società degli Alpinisti Tridentini (SAT)",
           "sourceLicence": "ODbL-1.0",
           "sourceFactCheckedOn": "2026-11-29",
-          "sourceRouteSummaryIt": "Da Mezzolombardo a Vigo di Ton, passando per Tor di Visione, Maso della Pozza, Castel Thun. La successione dei luoghi è indicata nella tabella della tappa pubblicata da SAT."
+          "sourceRouteSummaryIt": "Da Mezzolombardo a Vigo di Ton, passando per Tor di Visione, Maso della Pozza, Castel Thun. La successione dei luoghi è indicata nella tabella della tappa pubblicata da SAT.",
+          "sourceSummaryDescription": "da Mezzolombardo a Vigo di Ton"
         },
         {
           "sourceStageId": "FRA 06",
@@ -155,7 +160,8 @@
           "sourceProvider": "Società degli Alpinisti Tridentini (SAT)",
           "sourceLicence": "ODbL-1.0",
           "sourceFactCheckedOn": "2026-11-29",
-          "sourceRouteSummaryIt": "Da Vigo di Ton a Tres, passando per Castel Thun, Val Marzana, Vervò. La successione dei luoghi è indicata nella tabella della tappa pubblicata da SAT."
+          "sourceRouteSummaryIt": "Da Vigo di Ton a Tres, passando per Castel Thun, Val Marzana, Vervò. La successione dei luoghi è indicata nella tabella della tappa pubblicata da SAT.",
+          "sourceSummaryDescription": "da Vigo di Ton a Tres"
         },
         {
           "sourceStageId": "FRA 07",
@@ -179,7 +185,8 @@
           "sourceProvider": "Società degli Alpinisti Tridentini (SAT)",
           "sourceLicence": "ODbL-1.0",
           "sourceFactCheckedOn": "2026-11-29",
-          "sourceRouteSummaryIt": "Da Tres a Santuario di San Romedio, passando per Castel Bragher, Coredo, Sanzeno. La successione dei luoghi è indicata nella tabella della tappa pubblicata da SAT."
+          "sourceRouteSummaryIt": "Da Tres a Santuario di San Romedio, passando per Castel Bragher, Coredo, Sanzeno. La successione dei luoghi è indicata nella tabella della tappa pubblicata da SAT.",
+          "sourceSummaryDescription": "da Tres a S.Romedio"
         },
         {
           "sourceStageId": "FRA 07A",
@@ -209,7 +216,8 @@
             250,
             280
           ],
-          "sourceRouteSummaryIt": "Da Tres verso il Santuario di San Romedio passando per Sfruz, Smarano, Belvedere e Lago di Tavon. È una variante alternativa della settima giornata, non una tappa successiva."
+          "sourceRouteSummaryIt": "Da Tres verso il Santuario di San Romedio passando per Sfruz, Smarano, Belvedere e Lago di Tavon. È una variante alternativa della settima giornata, non una tappa successiva.",
+          "sourceSummaryDescription": "da Tres a S.Romedio via Smarano"
         }
       ]
     },
@@ -267,7 +275,8 @@
           "reportedDurationMinutes": null,
           "reportedGainM": null,
           "reportedLossM": null,
-          "sourceGpxReview": "Nessun link GPX originale della singola tappa documentato nella scheda locale; nessuna geometria ricostruita"
+          "sourceGpxReview": "Nessun link GPX originale della singola tappa documentato nella scheda locale; nessuna geometria ricostruita",
+          "sourcePublishedHeading": "Tappa 1 Bogo >> Capanna Cima Comelle GARES"
         },
         {
           "from": "Capanna Cima Comelle",
@@ -320,7 +329,8 @@
           "reportedDurationMinutes": null,
           "reportedGainM": null,
           "reportedLossM": null,
-          "sourceGpxReview": "Nessun link GPX originale della singola tappa documentato nella scheda locale; nessuna geometria ricostruita"
+          "sourceGpxReview": "Nessun link GPX originale della singola tappa documentato nella scheda locale; nessuna geometria ricostruita",
+          "sourcePublishedHeading": "Tappa 2 Gares >> Rif. MULAZ"
         },
         {
           "from": "Rifugio Mulaz",
@@ -377,7 +387,8 @@
           "reportedDurationMinutes": null,
           "reportedGainM": null,
           "reportedLossM": null,
-          "sourceGpxReview": "Nessun link GPX originale della singola tappa documentato nella scheda locale; nessuna geometria ricostruita"
+          "sourceGpxReview": "Nessun link GPX originale della singola tappa documentato nella scheda locale; nessuna geometria ricostruita",
+          "sourcePublishedHeading": "Tappa 3 – Rif. Mulaz >> Baita Flora Alpina"
         },
         {
           "from": "Rifugio Flora Alpina",
@@ -435,7 +446,8 @@
           "reportedDurationMinutes": null,
           "reportedGainM": null,
           "reportedLossM": null,
-          "sourceGpxReview": "Nessun link GPX originale della singola tappa documentato nella scheda locale; nessuna geometria ricostruita"
+          "sourceGpxReview": "Nessun link GPX originale della singola tappa documentato nella scheda locale; nessuna geometria ricostruita",
+          "sourcePublishedHeading": "Tappa 4 Baita Flora Alpina >> Baita Cacciatori o Baita Col Mont"
         },
         {
           "from": "Baita Col Mont",
@@ -494,7 +506,8 @@
           "reportedDurationMinutes": null,
           "reportedGainM": null,
           "reportedLossM": null,
-          "sourceGpxReview": "Nessun link GPX originale della singola tappa documentato nella scheda locale; nessuna geometria ricostruita"
+          "sourceGpxReview": "Nessun link GPX originale della singola tappa documentato nella scheda locale; nessuna geometria ricostruita",
+          "sourcePublishedHeading": "Tappa 5 Baita Col Mont >> Rif. Sasso Bianco"
         },
         {
           "from": "Rifugio Sasso Bianco",
@@ -541,7 +554,8 @@
           "reportedDurationMinutes": null,
           "reportedGainM": null,
           "reportedLossM": null,
-          "sourceGpxReview": "Nessun link GPX originale della singola tappa documentato nella scheda locale; nessuna geometria ricostruita"
+          "sourceGpxReview": "Nessun link GPX originale della singola tappa documentato nella scheda locale; nessuna geometria ricostruita",
+          "sourcePublishedHeading": "Tappa 6 – dal Rif. Sasso Bianco >> a San Simon"
         }
       ]
     }
