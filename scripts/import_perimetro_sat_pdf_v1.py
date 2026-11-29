@@ -105,7 +105,7 @@ def stage_from_pdf(text,url,tratta,checked_on=None):
     for line in first.splitlines():
         words=clean(line)
         if not words:continue
-        m=re.search(r"(?:^|\s)(\d{1,3}(?:\.\d{3})+|\d{4,5})\s+(\d{1,2})\.(\d{2})\s*$",words)
+        m=re.fullmatch(r"(?:Totale\s*)?(\d{1,3}(?:\.\d{3})+|\d{4,5})\s+(\d{1,2})\.(\d{2})",words,re.I)
         if m and int(m.group(3))<60:
             meters=int(m.group(1).replace(".",""))
             minutes=int(m.group(2))*60+int(m.group(3))
