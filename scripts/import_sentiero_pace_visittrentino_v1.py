@@ -39,6 +39,9 @@ def core(text):
 def split_endpoints(title):
     """Treat editorial title as source, never assume it is a full route."""
     raw=clean(title).replace("\u00a0"," ")
+    # Apostrophized Italian articles are attached to the toponym in official
+    # headings ("Dall'albergo", "all'Albergo"), unlike "Dal Rifugio".
+    raw=re.sub(r"\b(Dall|all)['’](?=\S)",r"\1' ",raw,flags=re.I)
     m=re.fullmatch(r"Da(?:l|lla|llo|ll'|i|gli)?\s+(.+?)\s+a(?:l|lla|llo|lle|ll'|i)?\s+(.+)",raw,re.I)
     if not m: return None,None
     start,end=clean(m.group(1)),clean(m.group(2))
