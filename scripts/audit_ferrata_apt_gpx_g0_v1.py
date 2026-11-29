@@ -348,6 +348,7 @@ def run(manifest, official, *, fetcher=fetch, osm_report=None, out=OUT,
         (out / "ferrata-apt-full-tour-gpx-audit-g0.json").write_text(
             json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True)+"\n", encoding="utf-8")
     if primary_ok < min_primary:
+        print(json.dumps({"G0SourceFailures": errors, "validatedPrimary": primary_ok}, ensure_ascii=False, sort_keys=True))
         raise ValueError("Fewer original APT/VisitTrentino ferrata tours than the required G0 QA minimum")
     return result
 
