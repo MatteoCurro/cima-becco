@@ -172,6 +172,8 @@ class CliTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             td = Path(td)
             osm_file, ob_file = td / "osm.json", td / "openbeta.json"
+            osm["elements"][0]["user"] = "must-not-be-exported"
+            osm["elements"][0]["uid"] = 12345
             osm_file.write_text(json.dumps(osm), encoding="utf8")
             ob_file.write_text(json.dumps(ob), encoding="utf8")
             dest = td / "staging"
@@ -184,7 +186,11 @@ class CliTests(unittest.TestCase):
             second = {f.name: f.read_bytes() for f in dest.glob("*.json")}
             self.assertEqual(first, second)
             self.assertEqual(set(first), {"normalized.json", "review.json",
-                                          "report.json", "source-manifest.json"})
+                                          "report.json", "source-manifest.json",
+                                          "raw-osm-minimal.json", "raw-openbeta-areas.json"})
+            raw = json.loads(first["raw-osm-minimal.json"])
+            self.assertNotIn("user", raw["elements"][0])
+            self.assertNotIn("uid", raw["elements"][0])
             report = json.loads(first["report.json"])
             self.assertEqual(report["seoPagesCreated"], 0)
             self.assertEqual(report["crossSourceMerges"], 0)
