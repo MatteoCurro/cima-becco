@@ -42,9 +42,9 @@ def validate(directory: Path, parking_report: Path) -> dict:
         if (not isinstance(fname,str) or not CELL_NAME.fullmatch(fname)
             or not fname.startswith(str(entry.get("cell"))+".part-")):
             raise ValueError("Invalid shard filename")
-        expected_files.add(fname)
         if fname in expected_files:
             raise ValueError("Duplicate shard filename")
+        expected_files.add(fname)
         path = directory/fname
         if (not path.is_file() or path.stat().st_size>1_500_000 or
             path.stat().st_size<5 or path.stat().st_size!=entry.get("sizeBytes")):
