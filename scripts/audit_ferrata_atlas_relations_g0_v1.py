@@ -92,7 +92,18 @@ def catalogue_index(catalogues):
     for kind, doc in catalogues.items():
         if kind not in CATALOGUES:
             raise ValueError("Unknown target kind: " + kind)
-        if doc.get("isPublished") is not True:
+        # Refuges/shelters use the earlier Atlas G0/G1 catalogue contract,
+        # which has no isPublished flag. Use them for REVIEW ONLY: no links.
+        trusted_canonical_catalogue = doc.get("isPublished") is True
+        legacy_g0_catalogue = (
+            kind == "refuge" and doc.get("releaseChannel") == "OSM_ONLY_G0"
+            and doc.get("schemaVersion") == "1.0"
+        )
+        legacy_shelters = (
+            kind == "shelter" and doc.get("releaseChannel") == "CAI_OSM_BIVOUACS_SHELTERS"
+            and doc.get("schemaVersion") == "2.0"
+        )
+        if not (trusted_canonical_catalogue or legacy_g0_catalogue or legacy_shelters):
             counts[kind] = 0
             continue
         rows = entities(doc)
@@ -107,8 +118,11 @@ def catalogue_index(catalogues):
             seen.add(identity)
             target_kind = target.get("kind")
             if target_kind and target_kind != kind:
-                # Some catalogues contain multiple subtypes but not canonical kinds.
-                if not (kind == "natural_feature" and target_kind in {"natural_feature", "mountain_pass", "lake"}):
+                # Bivouacs and social cabins share the shelters release catalogue.
+                supported_subtypes = (kind == "natural_feature" and
+                    target_kind in {"natural_feature", "mountain_pass", "lake"}) or (
+                    kind == "shelter" and target_kind in {"bivouac", "shelter"})
+                if not supported_subtypes:
                     continue
             for name in names(target):
                 index[(name, kind)].append({
@@ -116,6 +130,7 @@ def catalogue_index(catalogues):
                     "name": target.get("displayName") or target.get("name"),
                     "qualityGate": target.get("quality", {}).get("gate", "unknown"),
                     "seoIndexable": target.get("quality", {}).get("seoIndexable") is True,
+                    "catalogueIsPublished": trusted_canonical_catalogue,
                     "geo": coordinates(target),
                 })
         counts[kind] = len(seen)
@@ -173,6 +188,7 @@ def build(ferrata_doc, catalogues, sat_doc=None, checked_at=None):
                 "targetSlug": t["slug"], "targetDisplayName": t["name"],
                 "targetQualityGate": t["qualityGate"],
                 "targetSeoIndexable": t["seoIndexable"],
+                "targetCataloguePublished": t["catalogueIsPublished"],
                 "tourReferenceStraightLineKmNotRoute": (
                     straight_km(origin, t["geo"]) if t["geo"] else None),
                 "identityVerified": False, "routingAllowed": False,
