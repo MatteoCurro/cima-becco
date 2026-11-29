@@ -80,6 +80,9 @@ interface Props {
   naturalPoints?:NaturalMapPoint[];
   /** G0 original OSM route lines. Do not treat a geometry as separate pitches. */
   naturalSourceLines?:NaturalSourceLine[];
+  /** Optional source-line action; a line is NOT a validated trail or ferrata. */
+  onNaturalSourceLineSelect?:(line:NaturalSourceLine)=>void;
+  fitNaturalSourceLines?:boolean;
   /** Frame all given source POIs only for appropriate parent views; clicking a single
    * route must still center that selected route. False for other Atlas uses. */
   fitNaturalPoints?:boolean;
@@ -112,7 +115,7 @@ function routeGeometry(routes: Route[]) {
 
 /** Mappa riusabile per listati rifugi, paesi e singole pagine locali. */
 const NO_ROUTES: Route[] = [];
-export function AlpineAtlasMap({places,kind,naturalPoints=[],naturalSourceLines=NO_NATURAL_LINES,fitNaturalPoints=false,onNaturalSelect,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=[],selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover}:Props) {
+export function AlpineAtlasMap({places,kind,naturalPoints=[],naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,onNaturalSelect,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=[],selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover}:Props) {
   const container=useRef<HTMLDivElement>(null);
   const mapRef=useRef<MapLibreMap | null>(null);
   const onSelectRef=useRef(onSelect);
@@ -122,6 +125,8 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],naturalSourceLines=
   const naturalRef=useRef(naturalPoints);naturalRef.current=naturalPoints;
   const naturalSourceLinesRef=useRef(naturalSourceLines);
   naturalSourceLinesRef.current=naturalSourceLines;
+  const naturalSourceSelectRef=useRef(onNaturalSourceLineSelect);
+  naturalSourceSelectRef.current=onNaturalSourceLineSelect;
   const naturalSelectRef=useRef(onNaturalSelect);naturalSelectRef.current=onNaturalSelect;
   const waterPolygonsRef=useRef(naturalPolygons);waterPolygonsRef.current=naturalPolygons;
   const polygonSelectRef=useRef(onNaturalPolygonSelect);polygonSelectRef.current=onNaturalPolygonSelect;
@@ -206,6 +211,10 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],naturalSourceLines=
         if(typeof slug!=='string')return;
         const item=naturalRef.current.find(p=>p.slug===slug);
         if(item)naturalSelectRef.current?.(item);
+        else {
+          const line=naturalSourceLinesRef.current.find(source=>source.slug===slug);
+          if(line)naturalSourceSelectRef.current?.(line);
+        }
       });
       map.on('mouseenter','cb-atlas-original-climbing-lines',()=>{
         map.getCanvas().style.cursor='pointer';
@@ -368,6 +377,18 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],naturalSourceLines=
     (map.getSource('cb-atlas-original-climbing-lines') as GeoJSONSource | undefined)
       ?.setData(naturalSourceLinesGeoJSON(naturalSourceLines));
   },[naturalSourceLines,ready]);
+
+  useEffect(()=>{
+    const map=mapRef.current;
+    if(!map||!ready||!fitNaturalSourceLines||!naturalSourceLines.length||selected||selectedPoint)return;
+    let west=Infinity,east=-Infinity,south=Infinity,north=-Infinity;
+    for(const line of naturalSourceLines)for(const point of line.coordinates){
+      west=Math.min(west,point[0]);east=Math.max(east,point[0]);
+      south=Math.min(south,point[1]);north=Math.max(north,point[1]);
+    }
+    if(Number.isFinite(west)&&west<east&&south<north)
+      map.fitBounds([[west,south],[east,north]],{padding:44,maxZoom:9,duration:380});
+  },[naturalSourceLines,fitNaturalSourceLines,ready,selected,selectedPoint]);
   useEffect(()=>{
     const map=mapRef.current;if(!map||!initialized.current)return;
     (map.getSource('cb-atlas-natural-lakes') as GeoJSONSource | undefined)
