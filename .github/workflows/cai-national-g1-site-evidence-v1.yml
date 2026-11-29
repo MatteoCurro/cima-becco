@@ -1,0 +1,121 @@
+name: CAI G1 national verified-site evidence pilot
+on:
+  workflow_dispatch:
+    inputs:
+      g0_run_id:
+        description: "Succeeded 533/533 CAI official keyed G0 run ID"
+        required: true
+        default: "46240238608"
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: cai-national-official-site-evidence
+  cancel-in-progress: false
+
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify independent-site gates
+        run: |
+          python -m py_compile scripts/probe_cai_independent_sites_v1.py scripts/aggregate_cai_site_evidence_v1.py
+          python -m unittest discover -s tests -p 'test_probe_cai_independent_sites_v1.py' -v
+
+  site-shards:
+    needs: offline
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        offset: [0,50,100,150,200,250,300,350,400,450,500]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reuse complete official G0 snapshot, no re-import
+        uses: actions/download-artifact@v4
+        with:
+          name: cai-current-533-g0-national-qa-and-g2-gaps
+          run-id: ${{ inputs.g0_run_id }}
+          repository: MatteoCurro/cima-becco
+          github-token: ${{ github.token }}
+          path: build/cai-national-g0
+      - name: Verify at most 50 official section website candidates
+        run: |
+          python scripts/probe_cai_independent_sites_v1.py \
+            --g0 build/cai-national-g0/normalized.json \
+            --offset ${{ matrix.offset }} \
+            --limit 50 \
+            --output build/cai-g1-site-shards/shard-${{ matrix.offset }}/result.json
+      - name: Save factual witness or review reason, not source HTML
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cai-independent-site-${{ matrix.offset }}
+          path: build/cai-g1-site-shards/
+          retention-days: 14
+          if-no-files-found: warn
+
+  aggregate:
+    needs: site-shards
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Load original national G0
+        uses: actions/download-artifact@v4
+        with:
+          name: cai-current-533-g0-national-qa-and-g2-gaps
+          run-id: ${{ inputs.g0_run_id }}
+          repository: MatteoCurro/cima-becco
+          github-token: ${{ github.token }}
+          path: build/cai-national-g0
+      - name: Retrieve all independent-site shards
+        uses: actions/download-artifact@v4
+        with:
+          pattern: cai-independent-site-*
+          merge-multiple: true
+          path: build/cai-g1-site-shards
+      - name: Verify complete 533-row coverage and preserve audited editorial seeds
+        shell: bash
+        run: |
+          args=(--g0 build/cai-national-g0/normalized.json
+            --shards build/cai-g1-site-shards
+            --output build/cai-g1-site-aggregate)
+          if test -f scripts/cai_organization_editorial_evidence_v1.json; then
+            args+=(--existing scripts/cai_organization_editorial_evidence_v1.json)
+          fi
+          python scripts/aggregate_cai_site_evidence_v1.py "${args[@]}"
+      - name: Use canonical G1/G2 builder if already integrated into main
+        shell: bash
+        run: |
+          if test -f scripts/build_cai_organizations_g1_g2_v1.py; then
+            python scripts/build_cai_organizations_g1_g2_v1.py \
+              --g0 build/cai-national-g0/normalized.json \
+              --evidence build/cai-g1-site-aggregate/evidence.json \
+              --output build/cai-g1-site-aggregate/cai-g1-g2-staging.json
+          else
+            echo "G1 reviewed evidence staged; canonical builder merge pending."
+          fi
+      - name: Publish only QA evidence artifact (never website or SEO)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cai-national-g1-independent-site-evidence-review
+          path: build/cai-g1-site-aggregate/
+          retention-days: 14
+          if-no-files-found: warn

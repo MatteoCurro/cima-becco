@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""Read-only CAI job monitor; dispatch only the next bounded evidence stage.
+
+Runs on GitHub Actions schedule from main. No merges, deployment, API bypass,
+writes to public/, or speculative G1/G2 promotion.
+"""
+from __future__ import annotations
+import argparse
+from datetime import datetime, timedelta, timezone
+import json
+import os
+from urllib.error import HTTPError, URLError
+from urllib.parse import quote
+from urllib.request import Request, urlopen
+
+REPO = "MatteoCurro/cima-becco"
+CAI_BRANCH = "feat/cai-public-directory-map-pilot-20261129"
+G0 = "Pilot - CAI all current section IDs keyed G0, 533-source census"
+G2 = "Pilot - CAI 533 verified G0 to national G2 handoff"
+SITE = "CAI G1 national verified-site evidence pilot"
+SITE_WORKFLOW = "cai-national-g1-site-evidence-v1.yml"
+
+def timestamp(run):
+    return datetime.fromisoformat(run["created_at"].replace("Z", "+00:00"))
+
+def latest(runs, name):
+    return next((r for r in sorted(runs, key=timestamp, reverse=True)
+                 if r.get("name") == name), None)
+
+def decision(runs, now):
+    """Return an explicit safe next action; never infer success from a green shell."""
+    scope = [r for r in runs if r.get("head_branch") in {CAI_BRANCH, "main"}]
+    g0_candidates = [r for r in scope if r.get("head_branch") == CAI_BRANCH
+                     and r.get("name") == G0]
+    g2_candidates = [r for r in scope if r.get("head_branch") == CAI_BRANCH
+                     and r.get("name") == G2]
+    g0 = latest(g0_candidates, G0)
+    g2 = latest(g2_candidates, G2)
+    if not g0 or not g2:
+        return {"action": "wait", "reason": "CAI G0/G2 runs not both found"}
+    if g0.get("status") != "completed" or g2.get("status") != "completed":
+        return {"action": "wait", "reason": "CAI prerequisite running", "g0": g0["id"], "g2": g2["id"]}
+    if g0.get("conclusion") != "success" or g2.get("conclusion") != "success":
+        return {"action": "blocked", "reason": "CAI G0 or G2 quality gate failed",
+                "g0": g0["id"], "g2": g2["id"]}
+    site = latest([r for r in scope if r.get("name") == SITE], SITE)
+    if site:
+        if site.get("status") in {"queued", "in_progress", "waiting", "pending", "requested"}:
+            return {"action": "wait", "reason": "CAI G1 source verification already running",
+                    "site": site["id"]}
+        if site.get("conclusion") == "success" and timestamp(site) >= timestamp(g0):
+            return {"action": "complete", "reason": "G1 candidate evidence staged; pass to G2 editorial source review",
+                    "site": site["id"]}
+        if site.get("conclusion") in {"failure", "cancelled", "timed_out"} \
+                and now - timestamp(site) < timedelta(minutes=60):
+            return {"action": "blocked", "reason": "Failed G1 evidence probe; hold 60 minutes before retry",
+                    "site": site["id"]}
+    return {"action": "dispatch_g1", "g0RunId": str(g0["id"]),
+            "reason": "533 G0 and G2 handoff successful; independent-site crosscheck due"}
+
+def api(method, path, token, payload=None):
+    req = Request("https://api.github.com/repos/" + REPO + path,
+                  data=json.dumps(payload).encode() if payload is not None else None,
+                  method=method, headers={
+                      "Authorization": "Bearer " + token,
+                      "Accept": "application/vnd.github+json",
+                      "X-GitHub-Api-Version": "2022-11-28",
+                      "Content-Type": "application/json",
+                      "User-Agent": "CimaBecco-CAI-Source-Progress/1.0"})
+    with urlopen(req, timeout=18) as response:
+        body = response.read(1_500_001)
+        if len(body) > 1_500_000:
+            raise ValueError("Excessive GitHub API response")
+        return json.loads(body) if body.strip() else {}
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dry-run", action="store_true")
+    opts = parser.parse_args()
+    token = os.environ.get("GITHUB_TOKEN", "")
+    if not token:
+        raise SystemExit("GITHUB_TOKEN required for GitHub Actions read")
+    data = api("GET", "/actions/runs?per_page=100", token)
+    runs = data.get("workflow_runs", [])
+    if not isinstance(runs, list):
+        raise RuntimeError("Malformed workflow runs response")
+    next_action = decision(runs, datetime.now(timezone.utc))
+    print(json.dumps(next_action, ensure_ascii=False))
+    if next_action["action"] == "dispatch_g1" and not opts.dry_run:
+        api("POST", "/actions/workflows/" + SITE_WORKFLOW + "/dispatches",
+            token, {"ref": "main", "inputs": {"g0_run_id": next_action["g0RunId"]}})
+        print("Dispatched G1 independent-site evidence pilot; no release or SEO.")
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as output:
+            output.write("### CAI nazionale — progress watch\n\n" +
+                         "\`\`\`json\n" + json.dumps(next_action, ensure_ascii=False, indent=2) +
+                         "\n\`\`\`\n")
+    # Important: blocked prerequisites do not fail all nightly imports.
+
+if __name__ == "__main__":
+    main()

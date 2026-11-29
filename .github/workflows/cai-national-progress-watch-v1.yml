@@ -1,0 +1,48 @@
+name: CAI 10-minute quality-gated progress watch
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/cai-national-progress-watch-v1.yml'
+      - '.github/workflows/cai-national-g1-site-evidence-v1.yml'
+      - 'scripts/monitor_cai_progress_v1.py'
+  pull_request:
+    paths:
+      - '.github/workflows/cai-national-progress-watch-v1.yml'
+      - 'scripts/monitor_cai_progress_v1.py'
+      - 'tests/test_monitor_cai_progress_v1.py'
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: cai-national-progress-watcher
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Audit progress decision and idempotent scheduling
+        run: |
+          python -m py_compile scripts/monitor_cai_progress_v1.py
+          python -m unittest discover -s tests -p 'test_monitor_cai_progress_v1.py' -v
+          python -m py_compile scripts/probe_cai_independent_sites_v1.py scripts/aggregate_cai_site_evidence_v1.py
+          python -m unittest discover -s tests -p 'test_probe_cai_independent_sites_v1.py' -v
+      - name: Check CAI G0/G2 and dispatch only next bounded official-site stage
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python scripts/monitor_cai_progress_v1.py --dry-run
+          else
+            python scripts/monitor_cai_progress_v1.py
+          fi
