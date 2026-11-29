@@ -138,7 +138,7 @@ def route_from_row(row, checked):
     }
 
 
-def italy_rows(db):
+def italy_rows(db, *, min_records=100):
     db.row_factory=sqlite3.Row
     columns={r[1] for r in db.execute("PRAGMA table_info(climbing_features)")}
     if not REQUIRED.issubset(columns):
@@ -149,7 +149,7 @@ def italy_rows(db):
         "SELECT * FROM climbing_features WHERE lower(countryCode)='it' "
         "AND type IN ('area','crag','route') ORDER BY osmType,osmId"
     ).fetchall()
-    if len(rows)<100:
+    if len(rows)<min_records:
         raise ValueError(f"Suspicious or incomplete Italian extract: {len(rows)}")
     return rows
 
@@ -313,13 +313,13 @@ def merge_previous(new, previous):
                 "previousRetained":len(previous["crags"])+len(previous["routes"])}
 
 
-def run(db_path, *, output, audit_output, review_output=None, checked_at=None, previous_path=None):
+def run(db_path, *, output, audit_output, review_output=None, checked_at=None, previous_path=None, min_records=100):
     ts=checked_at or datetime.now(timezone.utc).isoformat()
     if not STAMP.fullmatch(ts): raise ValueError("Checked-at must be an ISO UTC timestamp")
     if db_path.open("rb").read(16)!=SQLITE_HEADER:
         raise ValueError("Not SQLite")
     connection=sqlite3.connect(f"file:{db_path.resolve()}?mode=ro&immutable=1",uri=True)
-    try:rows=italy_rows(connection)
+    try:rows=italy_rows(connection,min_records=min_records)
     finally:connection.close()
     release,audit,review=extract(rows,ts)
     old=json.loads(previous_path.read_text(encoding="utf8")) if previous_path and previous_path.exists() else None
