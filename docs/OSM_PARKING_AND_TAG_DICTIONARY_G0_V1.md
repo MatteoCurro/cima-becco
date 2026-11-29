@@ -40,7 +40,7 @@ Il link a mappe esterne verso un punto poligonale è una **posizione**
 indicativa, non un ingresso carrabile verificato.
 
 `scripts/export_osm_parking_shards_g0_v1.py` crea una proiezione nazionale
-staging G0 divisa in celle da 0,25 gradi, affinché il sito statico possa
+staging G0 divisa in celle da 0,25 gradi con paginazione adattiva se una cella supera circa 1,2 MB, affinché il sito statico possa
 caricare solo le celle vicine (nessun backend geografico live). I dati
 staging non vengono automaticamente pubblicati nel frontend o nel branch
 `main` prima del gate UX/revisione geografica.
