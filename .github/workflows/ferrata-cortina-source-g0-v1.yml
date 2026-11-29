@@ -1,0 +1,79 @@
+name: Ferrate - Cortina official provider 3-page source census G0
+
+on:
+  push:
+    branches:
+      - main
+      - 'feat/ferrata-cortina-official-listing-batch-*'
+    paths:
+      - 'scripts/audit_ferrata_cortina_listing_g0_v1.py'
+      - 'tests/test_audit_ferrata_cortina_listing_g0_v1.py'
+      - '.github/workflows/ferrata-cortina-source-g0-v1.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/audit_ferrata_cortina_listing_g0_v1.py'
+      - 'tests/test_audit_ferrata_cortina_listing_g0_v1.py'
+      - '.github/workflows/ferrata-cortina-source-g0-v1.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ferrata-cortina-official-source-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test original Cortina grade, full-card three-page parser and fake routes
+        run: |
+          python -m unittest discover -s tests -p 'test_audit_ferrata_cortina_listing_g0_v1.py' -v
+          python -m compileall -q scripts/audit_ferrata_cortina_listing_g0_v1.py
+
+  real-official-three-page-list:
+    needs: contract
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Discover ALL Cortina ferrata cards across three verified official listing pages
+        run: python scripts/audit_ferrata_cortina_listing_g0_v1.py --min-cards 20
+      - name: No guessed ferrata cable, route, unsafe grade conversion or website mutation
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          d=json.loads(Path("build/via-ferrata-g0/cortina-official-family-listing/review.json").read_text())
+          c=d["counts"]
+          assert d["qualityGate"]=="G0" and not d["isPublished"] and not d["routingAllowed"]
+          assert c["sourcePagesRead"]==c["sourcePagesExpected"]==3
+          assert c["distinctNamedSourceCardCandidates"]>=20
+          assert c["newTechnicalFerrataIdentitiesVerified"]==c["newG2FerrataProfilesPublished"]==0
+          assert c["originalTechnicalLetterGradesVerified"]==0
+          assert all(not x["publishAsFerrata"] and not x["routingAllowed"]
+                     for x in d["sourceOnlyCandidates"])
+          print("Official Cortina source-only full listing:",c)
+          print("Named ferrata review candidates:",
+                [x["sourceCardName"] for x in d["sourceOnlyCandidates"]
+                 if x["triage"]=="official_ferrata_source_listed_g0"])
+          PY
+          test -z "$(git status --porcelain -- public/ src/)"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ferrata-cortina-official-three-page-g0
+          path: build/via-ferrata-g0/cortina-official-family-listing
+          retention-days: 14
+          if-no-files-found: warn
