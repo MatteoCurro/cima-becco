@@ -213,6 +213,8 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument("--out",type=Path,default=OUT)
     p.add_argument("--offline",action="store_true")
+    p.add_argument("--record-network-blockers",action="store_true",
+                   help="Keep G0 QA report of unavailable official HTML; never assert success")
     args=p.parse_args()
     if not str(args.out.resolve()).startswith(str((ROOT/"build").resolve())+"/"):
         raise SystemExit("G0 audit only under build/")
@@ -221,13 +223,30 @@ def main():
     output=build(doc,cortina)
     if not args.offline:
         hashes={}
+        blockers=[]
         for period in ("2022","2026"):
-            hashes[period]=validate_live_source(fetch(output["sources"][period]),period)
+            try:
+                hashes[period]=validate_live_source(fetch(output["sources"][period]),period)
+            except (URLError,HTTPError,TimeoutError,OSError) as exc:
+                if not args.record_network_blockers:
+                    raise
+                blockers.append({
+                    "period":period,"sourceUrl":output["sources"][period],
+                    "errorType":type(exc).__name__,
+                    "sourceValidatedLive":False,"promotable":False,
+                })
+            # Source content/schema mismatch is NOT a tolerated network blocker.
         output["liveOfficialHtmlSha256"]=hashes
+        output["liveOfficialSourcesChecked"]=sorted(hashes)
+        output["networkBlockers"]=blockers
+        output["liveBothActsValidated"]=len(hashes)==2 and not blockers
     args.out.mkdir(parents=True,exist_ok=True)
     (args.out/"review.json").write_text(
         json.dumps(output,ensure_ascii=False,indent=2,sort_keys=True)+"\n",encoding="utf-8")
     print(json.dumps(output["counts"],ensure_ascii=False,sort_keys=True))
+    if not args.offline and not output["liveBothActsValidated"]:
+        print("OFFICIAL SOURCE LIVE INCOMPLETE: source-only G0; unverified pages:",
+              [x["period"] for x in output["networkBlockers"]])
 
 
 if __name__=="__main__":
