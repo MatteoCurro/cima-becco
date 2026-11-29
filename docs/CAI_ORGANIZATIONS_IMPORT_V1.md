@@ -37,6 +37,14 @@ Il digest comparativo esclude i timestamp di recupero e prova l'idempotenza dei 
 
 Il workflow [.github/workflows/pilot-cai-organizations-g0-v1.yml](../.github/workflows/pilot-cai-organizations-g0-v1.yml) esegue test offline e un pilot live a **un solo codice**, su pull request o avvio manuale, con permessi read-only. Conserva artifacts 14 giorni, **senza cron, senza push e senza pagine SEO**.
 
+## Evidenza CI e API REST nazionale (29 novembre 2026)
+
+[GitHub Actions #46225256329](https://github.com/MatteoCurro/cima-becco/actions/runs/46225256329) ha superato i **20 test offline** e il pilot API CAI reale Padova (1/1 parsedCount, 0 errori, 0 schede SEO).
+
+Il probe REST v2 `scripts/probe_cai_rest_v1.py` ha richiesto quattro rotte ufficialmente registrate nell'indice `https://www.cai.it/wp-json/`: `sections-list-simple`, `sections-list`, `sections-detail-simple/9220008` e `sections/9220008/sub-sections-list`. **Tutte rispondono HTTP 403 dal runner pubblico.** La presenza delle rotte non dimostra accessibilità o copertura. Non usare questi endpoint per il batch nazionale e non aggirare il rifiuto. La directory web è client-rendered e non prova un feed nazionale per codici. Occorre un export/servizio ufficiale consultabile con condizioni d'uso chiare.
+
+Il file di audit contiene solo struttura/count/hash e ID campione, non liste nominative, recapiti personali o raw nazionali.
+
 ## Gate necessari prima del rilascio
 
 1. Verificare un metodo di enumerazione ufficiale di sezioni e sottosezioni, codici e parentela, oppure ottenere un feed/export dal CAI. La sonda HTML individua solo riferimenti espliciti candidati e non li importa automaticamente.
