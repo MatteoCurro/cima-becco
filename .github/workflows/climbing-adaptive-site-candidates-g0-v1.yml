@@ -148,6 +148,7 @@ jobs:
             --external build/climbing-site-dryrun/external-crag-locations.json \
             --microgroups build/climbing-site-dryrun/report.json \
             --refinement build/climbing-site-dryrun/site-refinement.json \
+            --osm-inventory public/data/atlas/climbing-openclimbing-all-inventory-source-g0-v1.json \
             --output build/climbing-site-dryrun/national-source-crosswalk.json
           python - <<'PY'
           import json
