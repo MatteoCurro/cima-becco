@@ -3,7 +3,7 @@
   "sourceUrl": "https://www.lovevda.it/en/sport/trekking/international-tours/tour-du-mont-blanc",
   "sourceProvider": "Regione autonoma Valle d'Aosta — Tour du Mont-Blanc",
   "sourceEdition": "lovevda_12day_italy_swiss_france",
-  "checkedOn": "2026-11-28",
+  "checkedOn": "2026-11-29",
   "sourceBasis": "official_regional_stage_table_explicit_start_end_total_forward_minutes",
   "publishedDistanceKmApprox": 170,
   "publishedStages": 12,
@@ -16,7 +16,12 @@
       "from": "Courmayeur",
       "to": "Rifugio Walter Bonatti",
       "reportedDurationMinutes": 285,
-      "sourceLicence": "metadata-only"
+      "sourceLicence": "metadata-only",
+      "sourceUrl": "https://www.lovevda.it/en/database/7/tour-du-mont-blanc/valle-d-aosta/courmayeur-walter-bonatti-refuge/2268",
+      "sourcePageFrom": "Courmayeur",
+      "sourcePageTo": "Walter Bonatti Refuge",
+      "sourceUrlVerifiedOn": "2026-11-29",
+      "sourcePageTitle": "Courmayeur - Walter Bonatti Refuge"
     },
     {
       "sourceStageId": "TMB 02",
@@ -26,7 +31,12 @@
       "from": "Rifugio Walter Bonatti",
       "to": "Rifugio Elena",
       "reportedDurationMinutes": 150,
-      "sourceLicence": "metadata-only"
+      "sourceLicence": "metadata-only",
+      "sourceUrl": "https://www.lovevda.it/en/database/7/tour-du-mont-blanc/valle-d-aosta/walter-bonatti-refuge-elena-refuge/2269",
+      "sourcePageFrom": "Walter Bonatti Refuge",
+      "sourcePageTo": "Elena Refuge",
+      "sourceUrlVerifiedOn": "2026-11-29",
+      "sourcePageTitle": "Walter Bonatti Refuge - Elena Refuge"
     },
     {
       "sourceStageId": "TMB 03",
@@ -36,7 +46,12 @@
       "from": "Rifugio Elena",
       "to": "La Fouly",
       "reportedDurationMinutes": 235,
-      "sourceLicence": "metadata-only"
+      "sourceLicence": "metadata-only",
+      "sourceUrl": "https://www.lovevda.it/en/database/7/tour-du-mont-blanc/valle-d-aosta/elena-refuge-la-fouly/2270",
+      "sourcePageFrom": "Elena Refuge",
+      "sourcePageTo": "La Fouly",
+      "sourceUrlVerifiedOn": "2026-11-29",
+      "sourcePageTitle": "Elena Refuge - La Fouly"
     },
     {
       "sourceStageId": "TMB 04",
@@ -46,7 +61,12 @@
       "from": "La Fouly",
       "to": "Champex",
       "reportedDurationMinutes": 250,
-      "sourceLicence": "metadata-only"
+      "sourceLicence": "metadata-only",
+      "sourceUrl": "https://www.lovevda.it/en/database/7/tour-du-mont-blanc/valle-d-aosta/la-fouly-champex/2266",
+      "sourcePageFrom": "La Fouly",
+      "sourcePageTo": "Champex",
+      "sourceUrlVerifiedOn": "2026-11-29",
+      "sourcePageTitle": "La Fouly - Champex"
     },
     {
       "sourceStageId": "TMB 05",
@@ -56,7 +76,12 @@
       "from": "Champex",
       "to": "Le Peuty",
       "reportedDurationMinutes": 355,
-      "sourceLicence": "metadata-only"
+      "sourceLicence": "metadata-only",
+      "sourceUrl": "https://www.lovevda.it/en/database/7/tour-du-mont-blanc/valle-d-aosta/champex-le-peuty/2271",
+      "sourcePageFrom": "Champex",
+      "sourcePageTo": "Le Peuty",
+      "sourceUrlVerifiedOn": "2026-11-29",
+      "sourcePageTitle": "Champex - Le Peuty"
     },
     {
       "sourceStageId": "TMB 06",
@@ -66,7 +91,12 @@
       "from": "Le Peuty",
       "to": "Montroc",
       "reportedDurationMinutes": 230,
-      "sourceLicence": "metadata-only"
+      "sourceLicence": "metadata-only",
+      "sourceUrl": "https://www.lovevda.it/en/database/7/tour-du-mont-blanc/valle-d-aosta/le-peuty-montroc/2272",
+      "sourcePageFrom": "Le Peuty",
+      "sourcePageTo": "Montroc",
+      "sourceUrlVerifiedOn": "2026-11-29",
+      "sourcePageTitle": "Le Peuty - Montroc"
     },
     {
       "sourceStageId": "TMB 07",
@@ -76,7 +106,12 @@
       "from": "Montroc",
       "to": "La Flégère",
       "reportedDurationMinutes": 195,
-      "sourceLicence": "metadata-only"
+      "sourceLicence": "metadata-only",
+      "sourceUrl": "https://www.lovevda.it/en/database/7/tour-du-mont-blanc/valle-d-aosta/montroc-la-flegere/2276",
+      "sourcePageFrom": "Montroc",
+      "sourcePageTo": "La Flégère",
+      "sourceUrlVerifiedOn": "2026-11-29",
+      "sourcePageTitle": "Montroc - La Flégère"
     },
     {
       "sourceStageId": "TMB 08",
@@ -86,7 +121,12 @@
       "from": "La Flégère",
       "to": "Les Houches",
       "reportedDurationMinutes": 380,
-      "sourceLicence": "metadata-only"
+      "sourceLicence": "metadata-only",
+      "sourceUrl": "https://www.lovevda.it/en/database/7/tour-du-mont-blanc/valle-d-aosta/la-flegere-les-houches/2267",
+      "sourcePageFrom": "La Flégère",
+      "sourcePageTo": "Les Houches",
+      "sourceUrlVerifiedOn": "2026-11-29",
+      "sourcePageTitle": "La Flégère - Les Houches"
     },
     {
       "sourceStageId": "TMB 09",
@@ -96,7 +136,12 @@
       "from": "Les Houches",
       "to": "Les Contamines",
       "reportedDurationMinutes": 325,
-      "sourceLicence": "metadata-only"
+      "sourceLicence": "metadata-only",
+      "sourceUrl": "https://www.lovevda.it/en/database/7/tour-du-mont-blanc/valle-d-aosta/les-houches-les-contamines/2273",
+      "sourcePageFrom": "Les Houches",
+      "sourcePageTo": "Les Contamines",
+      "sourceUrlVerifiedOn": "2026-11-29",
+      "sourcePageTitle": "Les Houches - Les Contamines"
     },
     {
       "sourceStageId": "TMB 10",
@@ -107,8 +152,14 @@
       "to": "Les Chapieux",
       "reportedDurationMinutes": 440,
       "sourceLicence": "metadata-only",
-      "sourceReview": "L'indice regionale distingue Les Contamines come arrivo della tappa 9 e Nivorin come partenza della 10: continuità non dimostrata",
-      "sourceEndpointsContinuousWithPrevious": false
+      "sourceReview": "L'indice tabellare denomina la partenza Nivorin, mentre il link della scheda è Les Contamines–Les Chapieux: conservare entrambi, non creare un tratto di raccordo non documentato",
+      "sourceEndpointsContinuousWithPrevious": false,
+      "sourceUrl": "https://www.lovevda.it/en/database/7/tour-du-mont-blanc/valle-d-aosta/les-contamines-les-chapieux/2274",
+      "sourcePageFrom": "Les Contamines",
+      "sourcePageTo": "Les Chapieux",
+      "sourceUrlVerifiedOn": "2026-11-29",
+      "sourcePageTitle": "Les Contamines - Les Chapieux",
+      "sourcePageTitleDifferentFromIndex": true
     },
     {
       "sourceStageId": "TMB 11",
@@ -118,7 +169,12 @@
       "from": "Les Chapieux",
       "to": "Rifugio Elisabetta Soldini",
       "reportedDurationMinutes": 260,
-      "sourceLicence": "metadata-only"
+      "sourceLicence": "metadata-only",
+      "sourceUrl": "https://www.lovevda.it/en/database/7/tour-du-mont-blanc/valle-d-aosta/les-chapieux-elisabetta-soldini-refuge/2275",
+      "sourcePageFrom": "Les Chapieux",
+      "sourcePageTo": "Elisabetta Soldini Refuge",
+      "sourceUrlVerifiedOn": "2026-11-29",
+      "sourcePageTitle": "Les Chapieux - Elisabetta Soldini Refuge"
     },
     {
       "sourceStageId": "TMB 12",
@@ -128,7 +184,14 @@
       "from": "Rifugio Elisabetta Soldini",
       "to": "Courmayeur",
       "reportedDurationMinutes": 350,
-      "sourceLicence": "metadata-only"
+      "sourceLicence": "metadata-only",
+      "sourceUrl": "https://www.lovevda.it/en/database/7/tour-du-mont-blanc/valle-d-aosta/elisabetta-soldini-refuge-courmayeur/2392",
+      "sourcePageFrom": "Elisabetta Soldini Refuge",
+      "sourcePageTo": "Courmayeur",
+      "sourceUrlVerifiedOn": "2026-11-29",
+      "sourcePageTitle": "Elisabetta Soldini Refuge - Courmayeur"
     }
-  ]
+  ],
+  "sourceUrlAudit": "official_stage_number_anchors_from_lovevda_public_index",
+  "sourceUrlAuditDate": "2026-11-29"
 }
