@@ -207,10 +207,16 @@ jobs:
             fi
             git commit -m 'data(cai): official dated G2 section board/news feed metadata'
             if git push origin HEAD:main; then
-              echo 'Verified board items committed: Pages workflow deploys updated dossiers'
+              echo 'CAI_G2_BOARD_COMMITTED=true' >> "$GITHUB_ENV"
+              echo 'Verified board items committed; explicit Pages dispatch follows.'
               exit 0
             fi
             echo "Other importer updated main; retrying board merge without overwriting the new data"
             sleep "$((attempt*2))"
           done
           exit 1
+      - name: Deploy new source-verified G2 news and course announcements
+        if: env.CAI_G2_BOARD_COMMITTED == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
