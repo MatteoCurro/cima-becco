@@ -39,7 +39,7 @@ class ViaAlpinaStages(unittest.TestCase):
             va.source_stages(index_html().replace(b"VA3 Stage 116:",b"VA3 Stage 115:"),CONF)
 
     def test_missing_one_metric_stays_g0_and_no_phantom_geometry(self):
-        html=index_html().replace(b"12.5 km",b"unknown km",1)
+        html=index_html().replace(b"13.5 km",b"unknown km",1)
         rows=va.source_stages(html,CONF)
         self.assertFalse(rows[0]["detailVerified"])
         self.assertIsNone(rows[0]["reportedDistanceKm"])
