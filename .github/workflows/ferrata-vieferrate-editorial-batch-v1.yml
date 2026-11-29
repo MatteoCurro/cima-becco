@@ -1,0 +1,34 @@
+name: VieFerrate editorial batches G0 to G2
+on:
+  pull_request:
+    paths:
+      - 'src/components/FerrataPage.tsx'
+      - 'src/components/SiteChrome.tsx'
+      - 'data/snapshots/ferrata-vieferrate-editorial-ledger-v1.json'
+      - 'public/data/atlas/ferrata-vieferrate-reviewed-v1.json'
+      - 'scripts/check_vieferrate_editorial_batch_v1.py'
+      - 'tests/test_vieferrate_editorial_batch_v1.py'
+      - '.github/workflows/ferrata-vieferrate-editorial-batch-v1.yml'
+  push:
+    paths:
+      - 'data/snapshots/ferrata-vieferrate-editorial-ledger-v1.json'
+      - 'public/data/atlas/ferrata-vieferrate-reviewed-v1.json'
+      - 'scripts/check_vieferrate_editorial_batch_v1.py'
+      - 'tests/test_vieferrate_editorial_batch_v1.py'
+      - '.github/workflows/ferrata-vieferrate-editorial-batch-v1.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  editorial-quality-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p 'test_vieferrate_editorial_batch_v1.py' -v
+      - run: python scripts/check_vieferrate_editorial_batch_v1.py --limit 15

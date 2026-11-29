@@ -30,6 +30,7 @@ import { refugeFact, refugeOverview, refugeSeoDescription, refugeServiceFacts } 
 import { hutAliases,hutServiceFacts,sortHutServices,shelterSeoDescription } from '../src/lib/hutEditorial.js';
 import { shelterSchemaProperties } from '../src/lib/shelterStructuredData.js';
 import { renderFerrataSeo } from './ferrata_seo_v1.mjs';
+import { renderReviewedVieFerrateSeo } from './ferrata_vieferrate_reviewed_seo_v1.mjs';
 import { renderCortinaSourceSeo } from './ferrata_cortina_source_seo_g0.mjs';
 import { refugeSchemaProperties } from '../src/lib/refugeStructuredData.js';
 
@@ -1675,6 +1676,18 @@ if (existsSync(ferrataDossiersFile)) {
     release:readJson(ferrataDossiersFile),page,escape,crumbs,breadcrumbLd,site:SITE,
   });
   console.log('Ferrata G2 SEO:', ferrataSeo.count, 'schede informative verificate');
+}
+
+// Publish only source-corroborated VieFerrate G2 dossiers, never G0 review records.
+const reviewedVieFerrateFile = join(DATA,'atlas','ferrata-vieferrate-reviewed-v1.json');
+if (existsSync(reviewedVieFerrateFile)) {
+  const official=existsSync(ferrataDossiersFile)?readJson(ferrataDossiersFile):{entities:[]};
+  const knownSlugs=new Set(official.entities.map(e=>e.slug));
+  const reviewedSeo=renderReviewedVieFerrateSeo({
+    release:readJson(reviewedVieFerrateFile),knownSlugs,
+    page,escape,crumbs,breadcrumbLd,site:SITE,
+  });
+  console.log('VieFerrate reviewed G2 SEO:',reviewedSeo.count,'additional dossiers');
 }
 
 // Dedicated, canonical credits page: reusable site shell + searchable

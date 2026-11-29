@@ -89,7 +89,8 @@ export function SiteFooter({ openSourcePill = false }: { openSourcePill?: boolea
           <div>
             <h3>Vai a vedere</h3>
             <a href="/#map">Cime e montagne</a>
-            <a href="/#routes">Escursioni e ferrate</a>
+            <a href="/#routes">Escursioni e sentieri</a>
+            <a href="/ferrate/">Vie ferrate verificate</a>
             <a href="/#rifugi">Rifugi</a>
             <a href="/#bivacchi">Bivacchi</a>
             <a href="/#paesi">Paesi di montagna</a>
