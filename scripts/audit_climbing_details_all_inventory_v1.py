@@ -37,7 +37,8 @@ def summarize(inv, openbeta):
     def count(items, fn):return sum(bool(fn(r)) for r in items)
     tags=Counter(k for r in inv["records"]
                  for k in (r.get("originalSourceTags") or {})
-                 if k in {"rock","ele","height","access","access:conditional"} or
+                 if k in {"rock","ele","height","access","access:conditional",
+                          "wikimedia_commons","wikimedia_commons:path","image","mapillary"} or
                     k.startswith("climbing:"))
     report={
         "allBrowsableDossiers":base["allBrowsableDossiers"],
@@ -62,6 +63,40 @@ def summarize(inv, openbeta):
         "cragsWithSourceAccessTag":count(crags,lambda r:exists(r,"access","climbing:access")),
         "routesWithAnyOSMCragMembershipEvidence":count(routes,lambda r:
             bool(r.get("uniqueCragParentSourceIds"))),
+        "osmRoutesWithSourceGeometryLine":count(routes,lambda r:
+            isinstance(r.get("sourceGeometryLineCoordinates"),list)
+            and len(r["sourceGeometryLineCoordinates"])>=2),
+        "cragsAreasWithSourceGeometryLine":count(crags,lambda r:
+            isinstance(r.get("sourceGeometryLineCoordinates"),list)
+            and len(r["sourceGeometryLineCoordinates"])>=2),
+        "osmRoutesWithSourceMaterials":count(routes,lambda r:
+            bool(r.get("sourceMaterialsReported"))),
+        "cragsAreasWithSourceMaterials":count(crags,lambda r:
+            bool(r.get("sourceMaterialsReported"))),
+        "osmRoutesWithSourceClimbingTypes":count(routes,lambda r:
+            bool(r.get("sourceClimbingTypesReported"))),
+        "cragsAreasWithSourceInclinations":count(crags,lambda r:
+            bool(r.get("sourceInclinationsReported"))),
+        "cragsAreasWithFamilyTag":count(crags,lambda r:
+            isinstance(r.get("sourceFamilyFriendlyReported"),bool)),
+        "cragsAreasWithSourceImageFlag":count(crags,lambda r:
+            isinstance(r.get("sourceHasImagesReported"),bool)),
+        "cragsAreasWithRoutesOnPhotoCount":count(crags,lambda r:
+            isinstance(r.get("sourceRoutesWithPhotoReported"),int)),
+        "osmRoutesWithCommonsReference":count(routes,lambda r:
+            exists(r,"wikimedia_commons","wikimedia_commons:path")),
+        "cragsAreasWithCommonsReference":count(crags,lambda r:
+            exists(r,"wikimedia_commons","wikimedia_commons:path")),
+        "cragsAreasWithImageReference":count(crags,lambda r:exists(r,"image")),
+        "osmRouteWithTopoSourceReference":count(routes,lambda r:
+            exists(r,"wikimedia_commons:path")),
+        "openBetaRoutes":len(openbeta["records"]),
+        "openBetaWithHistoricalFirstAscent":count(openbeta["records"],lambda r:
+            bool(r.get("firstAscentReported"))),
+        "openBetaWithSourceProtectionGrade":count(openbeta["records"],lambda r:
+            bool(r.get("safetyClassificationReported"))),
+        "openBetaWithCoordinates":count(openbeta["records"],lambda r:
+            isinstance(r.get("point"),dict)),
         "originalTagCounts":dict(sorted(tags.items())),
         "sourceOnly":True,"publishedG1":0,"publishedG2":0,
         "safetyOnsiteVerified":0,"inferredQuickdraws":0,"inventedWallHeight":0,
