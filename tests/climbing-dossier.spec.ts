@@ -75,7 +75,9 @@ test('falesia source G0: editorial hero, technical icons, ALL route links and in
 test('mobile catalog: route card opens full dossier rather than trapping user on map',async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto('/falesie/?view=vie');
-  const first=page.locator('.cb-climbing-route-card .cb-climbing-card-primary').first();
+  const first=page.locator('.cb-climbing-route-card')
+    .filter({has:page.locator('.cb-explore-card-kicker',{hasText:'OSM'})})
+    .locator('.cb-climbing-card-primary').first();
   await expect(first).toBeVisible({timeout:30000});
   await expect(first).toContainText('Apri scheda della via');
   const href=await first.getAttribute('href');
