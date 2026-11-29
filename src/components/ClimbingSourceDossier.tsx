@@ -12,7 +12,7 @@ import {loadAlpinePlaces,type AlpinePlace} from '../lib/alpinePlaces';
 import {straightLineKm,type NearbyAtlasPlace} from '../lib/nearbyAtlas';
 import {buildClimbingRouteGraph} from '../lib/climbingInventoryRelations';
 import {climbingCragTechnicalFacts,climbingRouteTechnicalFacts,
-  summarizeClimbingCragRoutes,sourceTag} from '../lib/climbingTechnicalMetadata';
+  summarizeClimbingCragRoutes,sourceClimbingHazards,sourceTag} from '../lib/climbingTechnicalMetadata';
 import type {ClimbingRichCatalogue,ClimbingOsmInventoryRecord,ClimbingOpenBetaRoute}
   from '../lib/climbingRichSources';
 import '../alpineExplore.css';
@@ -115,6 +115,7 @@ function OsmBody({r,data}:{r:ClimbingOsmInventoryRecord;data:ClimbingRichCatalog
     {label:'Pareti/sottoaree collegate',value:fmt(children.length+areas.length),
       note:'Gerarchia OSM, settori ancora da verificare'},
   ];
+  const hazards=useMemo(()=>sourceClimbingHazards(r),[r]);
   const sourceAccess=sourceTag(r,'access','climbing:access');
   const sourceRestriction=sourceTag(r,'climbing:restriction','access:conditional');
 
@@ -141,6 +142,7 @@ function OsmBody({r,data}:{r:ClimbingOsmInventoryRecord;data:ClimbingRichCatalog
       per futuri arricchimenti.</p>}
     <DetailJumpNav items={[
       {id:'cb-climb-tech',label:'Dati'},
+      ...(hazards.length?[{id:'cb-climb-hazards',label:'Segnalazioni'}]:[]),
       ...(parents.length?[{id:'cb-climb-parents',label:'Gerarchia'}]:[]),
       ...(linked.length+uncertain.length+children.length+areas.length?[{id:'cb-climb-children',label:'Vie e settori'}]:[]),
       ...(siblingRoutes.length||nearbyCrags.length?[{id:'cb-climb-climbing-links',label:'Altra arrampicata'}]:[]),
@@ -168,6 +170,16 @@ function OsmBody({r,data}:{r:ClimbingOsmInventoryRecord;data:ClimbingRichCatalog
         </div>
       </>}
     </section>
+    {hazards.length>0&&<section id="cb-climb-hazards" className="cb-detail-group cb-climb-section">
+      <h2>Segnalazioni tecniche presenti nella fonte</h2>
+      <p className="cb-climb-warning">Attenzione: sono tag OpenStreetMap di fonte,
+        non avvisi ufficiali aggiornati né una valutazione della sicurezza.
+        Verificare sempre condizioni e limitazioni presso enti e gestori.</p>
+      <ul className="cb-climb-links">{hazards.map(h=><li key={h.tag}>
+        <strong>{h.label}</strong>
+        <small>{h.reported} · {h.tag}</small>
+      </li>)}</ul>
+    </section>}
     {(sourceAccess||sourceRestriction)&&<section id="cb-climb-access" className="cb-detail-group cb-climb-section">
       <h2>Accesso e limitazioni riportate</h2>
       {sourceAccess&&<p><strong>Tag di accesso:</strong> {sourceAccess}</p>}
