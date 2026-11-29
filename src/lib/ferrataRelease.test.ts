@@ -64,8 +64,7 @@ describe('Ferrate G1→G2 official-source release',()=>{
     const oskar=entries.find(e=>e.slug==='oskar-schuster-sassopiatto');
     expect(oskar?.documentedAlternativeTours.map(t=>t.sourceTourId)).toEqual(['810055351']);
     expect(entries.every(e=>e.sourceIds.valGardenaOutdoor!=='810055351')).toBe(true);
-    expect(publishableFerrata({...first,technicalDifficulty:{
-      ...first.technicalDifficulty,originalValue:'B/C'}})).toBe(true);
+    expect(oskar&&publishableFerrata(oskar)).toBe(true);
     expect(publishableFerrata({...first,technicalDifficulty:{
       ...first.technicalDifficulty,originalValue:'A/F'}})).toBe(false);
   });
