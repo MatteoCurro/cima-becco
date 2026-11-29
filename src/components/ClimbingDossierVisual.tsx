@@ -150,9 +150,11 @@ export function ClimbingRouteExplorer({routes,selectedId,onFocus}:{
       <small>{visible.length} / {routes.length}</small>
     </label>}
     <div className="cb-climb-route-grid">
-      {visible.slice(0,limit).map((route,i)=><div key={route.id}
+      {visible.slice(0,limit).map(route=><div key={route.id}
         className={'cb-climb-route-tile'+(selectedId===route.id?' is-current':'')}>
-        <span className="cb-climb-route-num">{i+1}</span>
+        <span className="cb-climb-route-num" aria-hidden="true">
+          <FaIcon name="route" size={15}/>
+        </span>
         <div className="cb-climb-route-copy">
           <a href={import.meta.env.BASE_URL+'falesie/?via='+encodeURIComponent(route.id)}>
             <strong>{sourceName(route)}</strong></a>
