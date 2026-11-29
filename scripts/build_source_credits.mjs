@@ -2,6 +2,8 @@
 export const SOURCE_PROVIDERS = Object.freeze([
   {id:'osm',name:'OpenStreetMap contributors',category:'Geografia, sentieri e punti d’interesse',
    url:'https://www.openstreetmap.org/copyright',licence:'ODbL 1.0'},
+  {id:'openbeta',name:'OpenBeta',category:'Aree e siti di arrampicata · dati catalogo source-only G0',
+   url:'https://openbeta.io/',licence:'CC0 1.0 (dati, non fotografie)'},
   {id:'istat',name:'ISTAT',category:'Comuni, codici territoriali e statistiche amministrative',url:'https://www.istat.it/',licence:'Licenza della risorsa originale'},
   {id:'dait',name:'Ministero dell’Interno · DAIT',category:'Amministrazione comunale e titolari delle cariche',url:'https://dait.interno.gov.it/',licence:'Fonte istituzionale con data di estrazione'},
   {id:'wikipedia',name:'Wikipedia in italiano',category:'Testi territoriali e approfondimenti documentati',url:'https://it.wikipedia.org/',licence:'CC BY-SA 4.0 per gli estratti usati'},
