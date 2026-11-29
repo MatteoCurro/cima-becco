@@ -17,8 +17,8 @@ on:
     - cron: '17 5 * * 2'
 
 concurrency:
-  group: cima-becco-climbing-source-g0
-  cancel-in-progress: false
+  group: cima-becco-climbing-source-g0-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'release' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
