@@ -56,14 +56,29 @@ function NearPlaces({lat,lng}:{lat:number;lng:number}){
     void loadAlpinePlaces().then(v=>{if(on)setPlaces(v.places);});
     return()=>{on=false};
   },[]);
-  const near=useMemo<NearbyAtlasPlace[]>(()=>places
-    .filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lng))
-    .map(place=>({place,distanceKm:straightLineKm({lat,lng},place)}))
-    .filter(p=>Number.isFinite(p.distanceKm)&&p.distanceKm<=12)
-    .sort((a,b)=>a.distanceKm-b.distanceKm||a.place.name.localeCompare(b.place.name,'it'))
-    .slice(0,9),[places,lat,lng]);
+  const near=useMemo<NearbyAtlasPlace[]>(()=>{
+    const candidates=places
+      .filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lng))
+      .map(place=>({place,distanceKm:straightLineKm({lat,lng},place)}))
+      .filter(p=>Number.isFinite(p.distanceKm)&&p.distanceKm<=25)
+      .sort((a,b)=>a.distanceKm-b.distanceKm||a.place.name.localeCompare(b.place.name,'it'));
+    // A dense refuge cluster must not hide the closest named settlement.
+    // These are proximity edges, NOT administrative containment or access.
+    const selected=new Map<string,NearbyAtlasPlace>();
+    for(const kind of ['borgo','rifugio','bivacco'] as const){
+      const first=candidates.find(p=>p.place.kind===kind);
+      if(first)selected.set(first.place.slug,first);
+    }
+    for(const item of candidates.slice(0,12)){
+      if(selected.size>=9)break;
+      selected.set(item.place.slug,item);
+    }
+    return [...selected.values()].sort((a,b)=>a.distanceKm-b.distanceKm).slice(0,9);
+  },[places,lat,lng]);
   return <>{near.length>0&&<NearbyAtlasPlaces items={near}/>}
-    <p className="cb-climb-warning">Le distanze sono soltanto in linea d'aria.
+    <p className="cb-climb-warning">I luoghi elencati sono entro 25 km e ordinati per prossimità;
+      la località più vicina non è necessariamente il comune amministrativo.
+      Le distanze sono soltanto in linea d'aria.
       Non sono percorsi di accesso, partenze o collegamenti escursionistici verificati.</p></>;
 }
 function RouteRow({r}:{r:ClimbingOsmInventoryRecord}){
