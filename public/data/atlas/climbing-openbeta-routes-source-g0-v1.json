@@ -1,0 +1,2270 @@
+{
+  "canonicalAtlasEntitiesAdded": 0,
+  "country": "Italy",
+  "generatedAt": "2026-11-29T08:01:45.100653+00:00",
+  "gradedRouteCount": 45,
+  "individualPagesAllowed": false,
+  "isPublishedG1": false,
+  "isPublishedG2": false,
+  "parentIdentityVerified": false,
+  "recordCount": 64,
+  "records": [
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "6c"
+      },
+      "id": "openbeta:climb:005705f1-1b66-43d4-a5dc-cd3d22109417",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Variante Bilici",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 41.450311,
+        "lng": 13.134252
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": null,
+        "crag": null,
+        "region": null,
+        "state_province": "I Tre Laghi"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/005705f1-1b66-43d4-a5dc-cd3d22109417",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "5c"
+      },
+      "id": "openbeta:climb:02584494-0ea1-4ce6-b709-7589dd826c29",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Doraemon",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 46.093263,
+        "lng": 11.153985
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": "Cartoon Network",
+        "crag": null,
+        "region": "Monte Calisio",
+        "state_province": "Trento"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/02584494-0ea1-4ce6-b709-7589dd826c29",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "8b+"
+      },
+      "id": "openbeta:climb:0be24b58-7bbe-43b9-9038-4661c3062083",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Actung Baby No Fly Zone",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 41.450311,
+        "lng": 13.134252
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": null,
+        "crag": null,
+        "region": null,
+        "state_province": "I Tre Laghi"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/0be24b58-7bbe-43b9-9038-4661c3062083",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "5a"
+      },
+      "id": "openbeta:climb:0c3a1837-3d55-48a6-b20d-a0048bf938a7",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Baloo",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 46.093263,
+        "lng": 11.153985
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": "Cartoon Network",
+        "crag": null,
+        "region": "Monte Calisio",
+        "state_province": "Trento"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/0c3a1837-3d55-48a6-b20d-a0048bf938a7",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "5b"
+      },
+      "id": "openbeta:climb:0cf1b7d7-c5a5-4d2a-9597-eca889aefcdd",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Il mistero della pietra azzurra",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 46.093263,
+        "lng": 11.153985
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": "Cartoon Network",
+        "crag": null,
+        "region": "Monte Calisio",
+        "state_province": "Trento"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/0cf1b7d7-c5a5-4d2a-9597-eca889aefcdd",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "7c+/8a"
+      },
+      "id": "openbeta:climb:0e33f8ed-d06e-4d03-b20b-7ce777da20e6",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Quota 38",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 41.450311,
+        "lng": 13.134252
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": null,
+        "crag": null,
+        "region": null,
+        "state_province": "I Tre Laghi"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/0e33f8ed-d06e-4d03-b20b-7ce777da20e6",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {},
+      "id": "openbeta:climb:1171b845-ad94-4c3e-b596-6519c48189de",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Line B 6b",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 42.8333,
+        "lng": 12.8333
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": null,
+        "crag": null,
+        "region": "Block 33",
+        "state_province": "Marco"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/1171b845-ad94-4c3e-b596-6519c48189de",
+      "typesReported": []
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "8b"
+      },
+      "id": "openbeta:climb:1181fb0d-d05b-4344-911a-ec6bf9ae874e",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "The Mission",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 41.450311,
+        "lng": 13.134252
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": null,
+        "crag": null,
+        "region": null,
+        "state_province": "I Tre Laghi"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/1181fb0d-d05b-4344-911a-ec6bf9ae874e",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {},
+      "id": "openbeta:climb:14d7edb3-29dd-4418-88f6-e91127d062f2",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Line C",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 42.8333,
+        "lng": 12.8333
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": "Arzachena",
+        "crag": "Parco Giochi de li Conchi",
+        "region": "Gallura",
+        "state_province": "Sardegna"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/14d7edb3-29dd-4418-88f6-e91127d062f2",
+      "typesReported": [
+        "bouldering"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {},
+      "id": "openbeta:climb:170ba356-b610-4352-b3ae-e0e08a89e18d",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Line C",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 42.8333,
+        "lng": 12.8333
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": "Arzachena",
+        "crag": "Parco Giochi de li Conchi",
+        "region": "Gallura",
+        "state_province": "Sardegna"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/170ba356-b610-4352-b3ae-e0e08a89e18d",
+      "typesReported": [
+        "bouldering"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {},
+      "id": "openbeta:climb:1a8b35b3-a60c-4f93-97b9-ee398edc69ca",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Line A",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 42.8333,
+        "lng": 12.8333
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": "Arzachena",
+        "crag": "Parco Giochi de li Conchi",
+        "region": "Gallura",
+        "state_province": "Sardegna"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/1a8b35b3-a60c-4f93-97b9-ee398edc69ca",
+      "typesReported": [
+        "bouldering"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {},
+      "id": "openbeta:climb:1ecb762e-4bca-4cfd-b136-d7daa476b0c2",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Game Over",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 42.8333,
+        "lng": 12.8333
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": null,
+        "crag": null,
+        "region": "Pensile",
+        "state_province": "Scoglio dell'araguna"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/1ecb762e-4bca-4cfd-b136-d7daa476b0c2",
+      "typesReported": []
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {},
+      "id": "openbeta:climb:209aac7e-5109-477f-8966-fa5994b66044",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Line D",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 42.8333,
+        "lng": 12.8333
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": "Arzachena",
+        "crag": "Parco Giochi de li Conchi",
+        "region": "Gallura",
+        "state_province": "Sardegna"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/209aac7e-5109-477f-8966-fa5994b66044",
+      "typesReported": [
+        "bouldering"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {},
+      "id": "openbeta:climb:2544dae9-f8d2-4d57-934f-8bd4c5bffa8a",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "EL MUDANDERO 6c+",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 42.8333,
+        "lng": 12.8333
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": null,
+        "crag": null,
+        "region": "Block 40",
+        "state_province": "Marco"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/2544dae9-f8d2-4d57-934f-8bd4c5bffa8a",
+      "typesReported": []
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "5b"
+      },
+      "id": "openbeta:climb:25a53938-49b1-41a0-9151-6e60dbf897e6",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Mini4WD",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 46.093263,
+        "lng": 11.153985
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": "Cartoon Network",
+        "crag": null,
+        "region": "Monte Calisio",
+        "state_province": "Trento"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/25a53938-49b1-41a0-9151-6e60dbf897e6",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "5b"
+      },
+      "id": "openbeta:climb:2f5fd30d-20c2-4e07-8378-ce45dc4cc376",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Alice nel paese delle meraviglie",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 46.093263,
+        "lng": 11.153985
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": "Cartoon Network",
+        "crag": null,
+        "region": "Monte Calisio",
+        "state_province": "Trento"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/2f5fd30d-20c2-4e07-8378-ce45dc4cc376",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "7c"
+      },
+      "id": "openbeta:climb:3400087c-c5b2-4d95-931e-5eae6860375e",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Fearstruck",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 41.450311,
+        "lng": 13.134252
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": null,
+        "crag": null,
+        "region": null,
+        "state_province": "I Tre Laghi"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/3400087c-c5b2-4d95-931e-5eae6860375e",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "4b"
+      },
+      "id": "openbeta:climb:35c614a2-ee76-4071-859c-073a1b0f9366",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Zia Gabri",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 46.093263,
+        "lng": 11.153985
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": "Cartoon Network",
+        "crag": null,
+        "region": "Monte Calisio",
+        "state_province": "Trento"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/35c614a2-ee76-4071-859c-073a1b0f9366",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "5a"
+      },
+      "id": "openbeta:climb:38f43ebe-c60b-4397-ad4b-52ca639abb20",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Il cane pufoente",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 46.093263,
+        "lng": 11.153985
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": "Cartoon Network",
+        "crag": null,
+        "region": "Monte Calisio",
+        "state_province": "Trento"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/38f43ebe-c60b-4397-ad4b-52ca639abb20",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "5c"
+      },
+      "id": "openbeta:climb:3e35f8c8-0e2a-420b-9690-1f1ebf721eb7",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Yosemite Sam",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 46.093263,
+        "lng": 11.153985
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": "Cartoon Network",
+        "crag": null,
+        "region": "Monte Calisio",
+        "state_province": "Trento"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/3e35f8c8-0e2a-420b-9690-1f1ebf721eb7",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "8a+"
+      },
+      "id": "openbeta:climb:3fe9c88d-d16e-4cf7-8630-f54e0446aefb",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Oxigene",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 41.450311,
+        "lng": 13.134252
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": null,
+        "crag": null,
+        "region": null,
+        "state_province": "I Tre Laghi"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/3fe9c88d-d16e-4cf7-8630-f54e0446aefb",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "7b"
+      },
+      "id": "openbeta:climb:4f330947-e320-4765-9b70-c0856871ba3b",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Ghilgamesh su Eleonora",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 41.450311,
+        "lng": 13.134252
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": null,
+        "crag": null,
+        "region": null,
+        "state_province": "I Tre Laghi"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/4f330947-e320-4765-9b70-c0856871ba3b",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "7b"
+      },
+      "id": "openbeta:climb:525ccc01-2f4c-46c5-8884-f5de000f0098",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Orazio",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 41.450311,
+        "lng": 13.134252
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": null,
+        "crag": null,
+        "region": null,
+        "state_province": "I Tre Laghi"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/525ccc01-2f4c-46c5-8884-f5de000f0098",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {},
+      "id": "openbeta:climb:54c90147-1222-41e9-a821-8643c3f7ad46",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Dragon",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 42.8333,
+        "lng": 12.8333
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": null,
+        "crag": null,
+        "region": "Pensile",
+        "state_province": "Scoglio dell'araguna"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/54c90147-1222-41e9-a821-8643c3f7ad46",
+      "typesReported": []
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "5c+"
+      },
+      "id": "openbeta:climb:575b8dfb-54ac-4203-9d64-4b54e1c11821",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Catena di Andromedia",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 46.093263,
+        "lng": 11.153985
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": "Cartoon Network",
+        "crag": null,
+        "region": "Monte Calisio",
+        "state_province": "Trento"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/575b8dfb-54ac-4203-9d64-4b54e1c11821",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {},
+      "id": "openbeta:climb:5d764d3b-bdc3-42f5-ac0e-acd8fba20cc9",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Line A",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 42.8333,
+        "lng": 12.8333
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": "Arzachena",
+        "crag": "Parco Giochi de li Conchi",
+        "region": "Gallura",
+        "state_province": "Sardegna"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/5d764d3b-bdc3-42f5-ac0e-acd8fba20cc9",
+      "typesReported": [
+        "bouldering"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "7b"
+      },
+      "id": "openbeta:climb:6538760f-95f0-4c40-b8ce-e8b44f38a2c3",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Bilici in Bilico L1",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 41.450311,
+        "lng": 13.134252
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": null,
+        "crag": null,
+        "region": null,
+        "state_province": "I Tre Laghi"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/6538760f-95f0-4c40-b8ce-e8b44f38a2c3",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "6a"
+      },
+      "id": "openbeta:climb:6e5fe3a1-3038-4c36-9b82-5e8ced18dcb2",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Alvin superstar",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 46.093263,
+        "lng": 11.153985
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": "Cartoon Network",
+        "crag": null,
+        "region": "Monte Calisio",
+        "state_province": "Trento"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/6e5fe3a1-3038-4c36-9b82-5e8ced18dcb2",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "5c"
+      },
+      "id": "openbeta:climb:71af8373-0e27-45da-93db-bc847e198836",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Sailor Moon",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 46.093263,
+        "lng": 11.153985
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": "Cartoon Network",
+        "crag": null,
+        "region": "Monte Calisio",
+        "state_province": "Trento"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/71af8373-0e27-45da-93db-bc847e198836",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "4c"
+      },
+      "id": "openbeta:climb:7221720a-88dd-4273-8aa1-24661bbe558d",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Angi",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 46.093263,
+        "lng": 11.153985
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": "Cartoon Network",
+        "crag": null,
+        "region": "Monte Calisio",
+        "state_province": "Trento"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/7221720a-88dd-4273-8aa1-24661bbe558d",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "6a"
+      },
+      "id": "openbeta:climb:7305563f-263f-45af-9005-01d86acd7283",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Il mangiafuoco",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 46.093263,
+        "lng": 11.153985
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": "Cartoon Network",
+        "crag": null,
+        "region": "Monte Calisio",
+        "state_province": "Trento"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/7305563f-263f-45af-9005-01d86acd7283",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {},
+      "id": "openbeta:climb:7a0c127f-57e5-4702-80a5-dbfaea5d4f02",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "IL MONDO E' MIO 7a",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 42.8333,
+        "lng": 12.8333
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": null,
+        "crag": null,
+        "region": "Block 81",
+        "state_province": "Marco"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/7a0c127f-57e5-4702-80a5-dbfaea5d4f02",
+      "typesReported": []
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {},
+      "id": "openbeta:climb:7c7755b6-3b5b-4478-b4a9-c8540c2ba126",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Line B",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 42.8333,
+        "lng": 12.8333
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": "Arzachena",
+        "crag": "Parco Giochi de li Conchi",
+        "region": "Gallura",
+        "state_province": "Sardegna"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/7c7755b6-3b5b-4478-b4a9-c8540c2ba126",
+      "typesReported": [
+        "bouldering"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "5b"
+      },
+      "id": "openbeta:climb:83c4528d-d25f-4662-b50b-72861f572f10",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Scooby Doo",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 46.093263,
+        "lng": 11.153985
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": "Cartoon Network",
+        "crag": null,
+        "region": "Monte Calisio",
+        "state_province": "Trento"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/83c4528d-d25f-4662-b50b-72861f572f10",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "5c"
+      },
+      "id": "openbeta:climb:8b60c451-3d08-4a39-8412-787bc2dc7675",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "La vendetta di Pimpa",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 41.450311,
+        "lng": 13.134252
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": null,
+        "crag": null,
+        "region": null,
+        "state_province": "I Tre Laghi"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/8b60c451-3d08-4a39-8412-787bc2dc7675",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "5b"
+      },
+      "id": "openbeta:climb:8b7917ba-27b8-429b-81cc-5ef3d8928d0b",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Ghostbuster",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 46.093263,
+        "lng": 11.153985
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": "Cartoon Network",
+        "crag": null,
+        "region": "Monte Calisio",
+        "state_province": "Trento"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/8b7917ba-27b8-429b-81cc-5ef3d8928d0b",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "8b"
+      },
+      "id": "openbeta:climb:95b6c33c-996f-4335-96cf-db9214acd633",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Celebrazione Nera",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 41.450311,
+        "lng": 13.134252
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": null,
+        "crag": null,
+        "region": null,
+        "state_province": "I Tre Laghi"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/95b6c33c-996f-4335-96cf-db9214acd633",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {},
+      "id": "openbeta:climb:95c7d312-febb-482f-9326-41a1d091dd5f",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "IL MONDO E' TUO 6c",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 42.8333,
+        "lng": 12.8333
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": null,
+        "crag": null,
+        "region": "Block 81",
+        "state_province": "Marco"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/95c7d312-febb-482f-9326-41a1d091dd5f",
+      "typesReported": []
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "7c+"
+      },
+      "id": "openbeta:climb:96b95ce0-803d-415b-960d-5e2abdb2d77c",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Gabbia",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 41.450311,
+        "lng": 13.134252
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": null,
+        "crag": null,
+        "region": null,
+        "state_province": "I Tre Laghi"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/96b95ce0-803d-415b-960d-5e2abdb2d77c",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {},
+      "id": "openbeta:climb:9aebefa8-8c9d-4d22-bf30-f624fe4f73c4",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Line B",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 42.8333,
+        "lng": 12.8333
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": "Arzachena",
+        "crag": "Parco Giochi de li Conchi",
+        "region": "Gallura",
+        "state_province": "Sardegna"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/9aebefa8-8c9d-4d22-bf30-f624fe4f73c4",
+      "typesReported": [
+        "bouldering"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "5b"
+      },
+      "id": "openbeta:climb:9fdd0648-08c9-48ab-b02b-3cc4ea70ccd6",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Goku",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 46.093263,
+        "lng": 11.153985
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": "Cartoon Network",
+        "crag": null,
+        "region": "Monte Calisio",
+        "state_province": "Trento"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/9fdd0648-08c9-48ab-b02b-3cc4ea70ccd6",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "7a+"
+      },
+      "id": "openbeta:climb:a49c3b4b-bb87-4eec-a482-276960f6ade3",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Eleonora",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 41.450311,
+        "lng": 13.134252
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": null,
+        "crag": null,
+        "region": null,
+        "state_province": "I Tre Laghi"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/a49c3b4b-bb87-4eec-a482-276960f6ade3",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {},
+      "id": "openbeta:climb:ac0c53f4-8420-4b0e-acdf-ce546fe5cb43",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "A (Project)",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 42.8333,
+        "lng": 12.8333
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": "Tempio Pausiana",
+        "crag": "Monte Pulchiana",
+        "region": "Gallura",
+        "state_province": "Sardegna"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/ac0c53f4-8420-4b0e-acdf-ce546fe5cb43",
+      "typesReported": [
+        "trad"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "7c+/8a"
+      },
+      "id": "openbeta:climb:ae4e6ffc-ab86-48d3-af57-f719e28687a3",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Gorki Gorki",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 41.450311,
+        "lng": 13.134252
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": null,
+        "crag": null,
+        "region": null,
+        "state_province": "I Tre Laghi"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/ae4e6ffc-ab86-48d3-af57-f719e28687a3",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "8b"
+      },
+      "id": "openbeta:climb:b12ae496-9eaf-4aa8-ae90-16170bef0928",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Atto di Forza",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 41.450311,
+        "lng": 13.134252
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": null,
+        "crag": null,
+        "region": null,
+        "state_province": "I Tre Laghi"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/b12ae496-9eaf-4aa8-ae90-16170bef0928",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "5c"
+      },
+      "id": "openbeta:climb:b6922074-5655-4f19-9f22-29935e914163",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Alfred",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 46.093263,
+        "lng": 11.153985
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": "Cartoon Network",
+        "crag": null,
+        "region": "Monte Calisio",
+        "state_province": "Trento"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/b6922074-5655-4f19-9f22-29935e914163",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {},
+      "id": "openbeta:climb:bcb7f0ba-cd74-41cc-9c8a-34f6013d887b",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Line A",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 42.8333,
+        "lng": 12.8333
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": "Tempio Pausiana",
+        "crag": "Monte Pulchiana",
+        "region": "Gallura",
+        "state_province": "Sardegna"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/bcb7f0ba-cd74-41cc-9c8a-34f6013d887b",
+      "typesReported": [
+        "bouldering"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {},
+      "id": "openbeta:climb:bdfa709b-42f7-4945-a58e-b4d5e2168db1",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Line C 5b",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 42.8333,
+        "lng": 12.8333
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": null,
+        "crag": null,
+        "region": "Block 33",
+        "state_province": "Marco"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/bdfa709b-42f7-4945-a58e-b4d5e2168db1",
+      "typesReported": []
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "6c+"
+      },
+      "id": "openbeta:climb:bfba14a1-c502-44c0-bf33-004e587fdfd7",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Excalibur",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 41.450311,
+        "lng": 13.134252
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": null,
+        "crag": null,
+        "region": null,
+        "state_province": "I Tre Laghi"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/bfba14a1-c502-44c0-bf33-004e587fdfd7",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "5b"
+      },
+      "id": "openbeta:climb:c48fde10-d8f3-49d3-855f-3d3158c316f0",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Mangiafuoco easy",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 46.093263,
+        "lng": 11.153985
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": "Cartoon Network",
+        "crag": null,
+        "region": "Monte Calisio",
+        "state_province": "Trento"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/c48fde10-d8f3-49d3-855f-3d3158c316f0",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "5b"
+      },
+      "id": "openbeta:climb:c974515c-af98-4c7a-b328-a4a204f9a39a",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Pippi Calzelunghe",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 46.093263,
+        "lng": 11.153985
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": "Cartoon Network",
+        "crag": null,
+        "region": "Monte Calisio",
+        "state_province": "Trento"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/c974515c-af98-4c7a-b328-a4a204f9a39a",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "7c"
+      },
+      "id": "openbeta:climb:cb59316a-0814-4853-9363-0d627e387abf",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Bollicine",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 41.450311,
+        "lng": 13.134252
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": null,
+        "crag": null,
+        "region": null,
+        "state_province": "I Tre Laghi"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/cb59316a-0814-4853-9363-0d627e387abf",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "7c+"
+      },
+      "id": "openbeta:climb:cf658415-6e67-4aca-8812-6b4a4321386c",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Bilici in Bilico L2",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 41.450311,
+        "lng": 13.134252
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": null,
+        "crag": null,
+        "region": null,
+        "state_province": "I Tre Laghi"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/cf658415-6e67-4aca-8812-6b4a4321386c",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "7c"
+      },
+      "id": "openbeta:climb:d4e7990a-ab28-4103-af4f-04e17641dc42",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Bolle di sapone",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 41.450311,
+        "lng": 13.134252
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": null,
+        "crag": null,
+        "region": null,
+        "state_province": "I Tre Laghi"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/d4e7990a-ab28-4103-af4f-04e17641dc42",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "4c"
+      },
+      "id": "openbeta:climb:d856a7df-5c9a-47fb-b726-233c46b99779",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Barney Gamble",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 46.093263,
+        "lng": 11.153985
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": "Cartoon Network",
+        "crag": null,
+        "region": "Monte Calisio",
+        "state_province": "Trento"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/d856a7df-5c9a-47fb-b726-233c46b99779",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "5b"
+      },
+      "id": "openbeta:climb:e23a32e9-7eaa-45e2-8ef2-24fab5c6ceb6",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Biker mice",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 46.093263,
+        "lng": 11.153985
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": "Cartoon Network",
+        "crag": null,
+        "region": "Monte Calisio",
+        "state_province": "Trento"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/e23a32e9-7eaa-45e2-8ef2-24fab5c6ceb6",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "7b+"
+      },
+      "id": "openbeta:climb:e27d7cf8-c8d8-4ed4-883e-2b9cd599bcbd",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Ghilgamesh",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 41.450311,
+        "lng": 13.134252
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": null,
+        "crag": null,
+        "region": null,
+        "state_province": "I Tre Laghi"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/e27d7cf8-c8d8-4ed4-883e-2b9cd599bcbd",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "7a"
+      },
+      "id": "openbeta:climb:e79c5bbc-7819-4843-a374-3443cb504635",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Regno senza tempo",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 41.450311,
+        "lng": 13.134252
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": null,
+        "crag": null,
+        "region": null,
+        "state_province": "I Tre Laghi"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/e79c5bbc-7819-4843-a374-3443cb504635",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "8b"
+      },
+      "id": "openbeta:climb:e7e19d19-a993-4795-ab28-435a64776ed1",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Delirium",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 41.450311,
+        "lng": 13.134252
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": null,
+        "crag": null,
+        "region": null,
+        "state_province": "I Tre Laghi"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/e7e19d19-a993-4795-ab28-435a64776ed1",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {},
+      "id": "openbeta:climb:eee9c77a-adbe-46fe-b014-b096b11e5559",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Tow",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 42.8333,
+        "lng": 12.8333
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": null,
+        "crag": null,
+        "region": "Pensile",
+        "state_province": "Scoglio dell'araguna"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/eee9c77a-adbe-46fe-b014-b096b11e5559",
+      "typesReported": []
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "5b"
+      },
+      "id": "openbeta:climb:f48241d8-52fc-44b0-8344-c381d584dc09",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Gatto Silvestro",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 46.093263,
+        "lng": 11.153985
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": "Cartoon Network",
+        "crag": null,
+        "region": "Monte Calisio",
+        "state_province": "Trento"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/f48241d8-52fc-44b0-8344-c381d584dc09",
+      "typesReported": [
+        "sport"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {},
+      "id": "openbeta:climb:f66f3acb-980d-44d5-b07c-cd1bceaa0ab8",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Line E",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 42.8333,
+        "lng": 12.8333
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": "Arzachena",
+        "crag": "Parco Giochi de li Conchi",
+        "region": "Gallura",
+        "state_province": "Sardegna"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/f66f3acb-980d-44d5-b07c-cd1bceaa0ab8",
+      "typesReported": [
+        "bouldering"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {},
+      "id": "openbeta:climb:f89d22a7-7cff-4384-b711-89ae1b0d0480",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Padri Grassi",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 40.985874,
+        "lng": 9.112292
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": "Tempio Pausiana",
+        "crag": "Monte Pulchiana",
+        "region": "Gallura",
+        "state_province": "Sardegna"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/f89d22a7-7cff-4384-b711-89ae1b0d0480",
+      "typesReported": [
+        "bouldering"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "anchorType": null,
+      "boltsCountReported": null,
+      "gradesReported": {
+        "french": "7c+"
+      },
+      "id": "openbeta:climb:fe65f9a1-3b34-4cc4-96a3-c066be606b4c",
+      "individualPageAllowed": false,
+      "lengthM": null,
+      "name": "Cristalli",
+      "parentIdentityVerified": false,
+      "parentSourceId": null,
+      "point": {
+        "lat": 41.450311,
+        "lng": 13.134252
+      },
+      "qualityGate": "G0",
+      "quickdrawsRecommended": null,
+      "safetyVerified": false,
+      "seoIndexable": false,
+      "sourceCheckedAt": "2026-11-29T08:01:45.100653+00:00",
+      "sourceLicence": "CC0-1.0",
+      "sourceLocationLabels": {
+        "area": null,
+        "crag": null,
+        "region": null,
+        "state_province": "I Tre Laghi"
+      },
+      "sourceOnly": true,
+      "sourceProvider": "openbeta",
+      "sourceUrl": "https://openbeta.io/climbs/fe65f9a1-3b34-4cc4-96a3-c066be606b4c",
+      "typesReported": [
+        "sport"
+      ]
+    }
+  ],
+  "releaseChannel": "CLIMBING_OPENBETA_ROUTE_SOURCE_G0_V1",
+  "schemaVersion": 1,
+  "seoIndexable": false,
+  "sourceLicence": "CC0-1.0",
+  "sourceOnlyCatalogue": true,
+  "sourceProvider": "openbeta",
+  "sourceRouteCount": 64
+}
