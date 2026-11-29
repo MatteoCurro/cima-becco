@@ -50,11 +50,35 @@ Otto crag OSM si trovano nei 1.800 m del controllo:
 
 **Lezione:** HDBSCAN da solo *spezza un sito che l'utente cerca come unitario* e può aggregare nomi indipendenti. Il prossimo passaggio è un **secondo livello semantico**: partire dalle relazioni madre OSM e dagli ancoraggi territoriali esterni verificati (es. Rocca Pendice), raggruppare i micro-cluster di settori coerenti tramite vuoti geografici relativi, distinguere esplicitamente aree vaste, pareti indipendenti e palestre/luoghi vicini. Non usare un raggio 400m.
 
+## Secondo livello G0 implementato e validato — run #46278471916
+
+GitHub Action **verde**, 11 test offline complessivi (7 clustering + 4 raffinamento):
+https://github.com/MatteoCurro/cima-becco/actions/runs/46278471916
+
+Artifact aggiornato, 3 file (report.json, candidates.geojson, site-refinement.json):
+https://github.com/MatteoCurro/cima-becco/actions/runs/46278471916/artifacts/15317245553
+
+Il motore `scripts/refine_climbing_site_candidates_g0_v1.py` esamina i **micro-cluster** già prodotti e propone collegamenti fra gruppi di soli settori quando sono:
+- reciprocamente i più vicini nel contesto nazionale;
+- comparabili alle dimensioni interne dei gruppi (rapporto fra distanze, non soglia fissa in metri);
+- separati dagli altri candidati da un salto geografico significativo;
+- senza nome madre inventato o legami canonici creati automaticamente.
+
+**Esito nazionale:** una proposta di accorpamento tra due micro-cluster di settore (**7 crag**) e **5 candidati a nome madre** presenti letteralmente nei crag accanto a settori, anch'essi da revisionare.
+
+### Rocca Pendice: il secondo livello recupera l'aggregazione desiderata
+
+La proposta `review-pair:candidate:00340+candidate:00463` unisce **solo come proposta G0** i sette settori Classiche, Diavolo, Dinamiche, Lavagne Nere, Numerate Alte, Palestrina, Parete Est. I centri dei due micro-cluster sono distanti **169,7 m**; il rapporto con l'estensione interna è **1,284**, e il successivo gruppo alternativo è almeno **8,25 volte più distante**. La distinta `Palestra Sergio Billoro` non viene inclusa.
+
+Il nome **Rocca Pendice** non è presente nei campi originali di questi crag, quindi **non** è stato assegnato a un'entità canonica. Inoltre le sette schede crag non possiedono, in questa fonte G0, vie esplicitamente collegate a quelle pareti (`routeCountAlreadyLinkedBySourceCrag=0`); la prossimità di altre vie è materia di una successiva riconciliazione, non conteggio verificato.
+
+Questo primo raffinamento è molto conservativo: **una sola coppia nazionale proposta non significa che tutti gli altri siti siano corretti**. Restano necessari: risoluzione dei toponimi delle falesie madri da fonti esterne, verifica di crag/settore non genericamente denominati, index v2 di tutte le site relation OSM e QA nazionale contro errori di accorpamento.
+
 ## Azioni successive vincolate dal QA
 
 1. Normalizzare nel PBF v2 `climbing=route_bottom` e `route_top`; completare censimento delle relazioni `type=site/site=climbing` assenti dall'indice v1. Conservare v1 e gli ID G0 precedenti.
-2. Implementare il secondo livello di raggruppamento **site-first**, misurando la separazione naturale fra micro-cluster e usando nomi madre di fonti affidabili; mantenere gli accorpamenti di sola prossimità in review. Campione di regressione Rocca Pendice: sette settori proponibili allo stesso sito, senza includere automaticamente la palestra a 1.232 m.
+2. **Espandere il secondo livello, ora pilota G0 verde**: oltre al caso dei micro-cluster di soli settori, integrare i nomi madre di fonti affidabili, aree con crag diversamente nominati, geometrie della parete e regole contro i falsi accorpamenti; i sette settori di Rocca Pendice sono ora una proposta coerente ma non verificata come entità G1.
 3. Risolvere nomi e conflitti senza inventare nomi: shared-prefix `Bric Scimarco` è solo un indizio, non identificazione G1.
 4. Solo dopo confrontare i siti nominati col benchmark italiano, definire canonical ID stabili, migrare il frontend conservando alias e rollback; nessuna cancellazione preventiva.
 
-**Stato:** **dry-run nazionale riuscito e verificato**, **secondo livello semantico ancora da implementare**, **nessuna promozione e nessuna cancellazione**.
+**Stato:** **due passaggi di dry-run nazionale riusciti e verificati**, **secondo livello conservativo disponibile in G0**, **identità/nomi canonici e pubblicazione ancora da completare**, **nessuna promozione e nessuna cancellazione**.
