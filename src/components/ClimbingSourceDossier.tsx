@@ -4,13 +4,18 @@
  */
 import {useEffect,useMemo,useState} from 'react';
 import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
+import {FaIcon} from './FaIcon';
+import {ClimbingFacts,ClimbingHero,ClimbingSection,ClimbingRouteExplorer,
+  ClimbingRoutePager,OpenBetaClimbingHero,climbingSourceOverview,climbingSourceMetrics,
+  sourceName} from './ClimbingDossierVisual';
 import {SiteHeader,SiteFooter} from './SiteChrome';
 import {MapContextLabel} from './MapContextLabel';
 import {DetailJumpNav} from './DetailJumpNav';
 import {NearbyAtlasPlaces} from './NearbyAtlasPlaces';
-import {loadAlpinePlaces,type AlpinePlace} from '../lib/alpinePlaces';
+import {loadAlpinePlaces,alpinePlaceLink,type AlpinePlace} from '../lib/alpinePlaces';
 import {straightLineKm,type NearbyAtlasPlace} from '../lib/nearbyAtlas';
 import {buildClimbingRouteGraph} from '../lib/climbingInventoryRelations';
+import {buildClimbingDossierScene,type ClimbingDossierScene} from '../lib/climbingDossierScene';
 import {climbingCragTechnicalFacts,climbingRouteTechnicalFacts,
   summarizeClimbingCragRoutes,sourceClimbingHazards,sourceTag} from '../lib/climbingTechnicalMetadata';
 import type {ClimbingRichCatalogue,ClimbingOsmInventoryRecord,ClimbingOpenBetaRoute}
@@ -42,53 +47,40 @@ const numeric=(n:number|null|undefined,unit:string)=>
   n!=null?fmt(n)+' '+unit:'Non disponibile';
 const typeLabel=(kind:ClimbingOsmInventoryRecord['sourceKind'])=>
   kind==='route'?'Via':kind==='area'?'Area':kind==='crag'?'Falesia o parete':'Riferimento tecnico';
-function Facts({items}:{items:{label:string;value:string;note?:string}[]}){
-  return <dl className="cb-climb-facts">
-    {items.map(f=><div key={f.label}>
-      <dt>{f.label}</dt><dd>{f.value}</dd>{f.note&&<small>{f.note}</small>}
-    </div>)}
-  </dl>;
+/** Nearby alpine entities are real Atlas records and remain only proximity edges. */
+function NearPlaces({lat,lng,places}:{lat:number;lng:number;places:readonly AlpinePlace[]}){
+  const near=useMemo<NearbyAtlasPlace[]>(()=>places
+    .filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lng))
+    .map(place=>({place,distanceKm:straightLineKm({lat,lng},place)}))
+    .filter(p=>Number.isFinite(p.distanceKm)&&p.distanceKm<=25)
+    .sort((a,b)=>a.distanceKm-b.distanceKm||a.place.name.localeCompare(b.place.name,'it')),
+    [places,lat,lng]);
+  return <ClimbingSection id="cb-climb-nearby" kicker="INTORNO ALLA PARETE"
+    title="Rifugi, bivacchi e paesi vicini" icon="location-dot"
+    description="Collegamenti alle schede dell'Atlante, con distanze in linea d'aria.">
+    {([
+      {kind:'rifugio' as const,title:'Rifugi nelle vicinanze',icon:'bed' as const,limit:7},
+      {kind:'bivacco' as const,title:'Bivacchi nei dintorni',icon:'tent' as const,limit:5},
+      {kind:'borgo' as const,title:'Località e paesi vicini',icon:'house' as const,limit:6},
+    ]).map(group=>{
+      const items=near.filter(p=>p.place.kind===group.kind).slice(0,group.limit);
+      return items.length?<div key={group.kind} className="cb-climb-nearby-group">
+        <h3><FaIcon name={group.icon} size={15}/> {group.title}</h3>
+        <NearbyAtlasPlaces items={items} embedded/>
+      </div>:null;
+    })}
+    {!near.length&&<p className="cb-climb-muted">Nessun rifugio, bivacco o paese presente
+      nel catalogo entro 25 km dal punto sorgente. Questo non esclude luoghi o servizi reali.</p>}
+    <p className="cb-climb-muted">Vicinanza non significa collegamento escursionistico,
+      accesso consentito, partenza o raggiungibilità. Il paese più vicino
+      non coincide necessariamente con il comune amministrativo.</p>
+  </ClimbingSection>;
 }
-function NearPlaces({lat,lng}:{lat:number;lng:number}){
-  const [places,setPlaces]=useState<AlpinePlace[]>([]);
-  useEffect(()=>{
-    let on=true;
-    void loadAlpinePlaces().then(v=>{if(on)setPlaces(v.places);});
-    return()=>{on=false};
-  },[]);
-  const near=useMemo<NearbyAtlasPlace[]>(()=>{
-    const candidates=places
-      .filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lng))
-      .map(place=>({place,distanceKm:straightLineKm({lat,lng},place)}))
-      .filter(p=>Number.isFinite(p.distanceKm)&&p.distanceKm<=25)
-      .sort((a,b)=>a.distanceKm-b.distanceKm||a.place.name.localeCompare(b.place.name,'it'));
-    // A dense refuge cluster must not hide the closest named settlement.
-    // These are proximity edges, NOT administrative containment or access.
-    const selected=new Map<string,NearbyAtlasPlace>();
-    for(const kind of ['borgo','rifugio','bivacco'] as const){
-      const first=candidates.find(p=>p.place.kind===kind);
-      if(first)selected.set(first.place.slug,first);
-    }
-    for(const item of candidates.slice(0,12)){
-      if(selected.size>=9)break;
-      selected.set(item.place.slug,item);
-    }
-    return [...selected.values()].sort((a,b)=>a.distanceKm-b.distanceKm).slice(0,9);
-  },[places,lat,lng]);
-  return <>{near.length>0&&<NearbyAtlasPlaces items={near}/>}
-    <p className="cb-climb-warning">I luoghi elencati sono entro 25 km e ordinati per prossimità;
-      la località più vicina non è necessariamente il comune amministrativo.
-      Le distanze sono soltanto in linea d'aria.
-      Non sono percorsi di accesso, partenze o collegamenti escursionistici verificati.</p></>;
-}
-function RouteRow({r}:{r:ClimbingOsmInventoryRecord}){
-  return <li className="cb-climb-route-row">
-    <a href={climbingDossierHref('via',r.id)}>{osmName(r)}</a>
-    <span>{grade(r)}</span>
-    {r.lengthMinReportedM!=null&&<small>{numeric(r.lengthMinReportedM,'m')}</small>}
-  </li>;
-}
-function OsmBody({r,data}:{r:ClimbingOsmInventoryRecord;data:ClimbingRichCatalogue}){
+function OsmBody({r,data,scene,places,onMapFocus}:{
+  r:ClimbingOsmInventoryRecord;data:ClimbingRichCatalogue;
+  scene:ClimbingDossierScene;places:readonly AlpinePlace[];
+  onMapFocus:(route:ClimbingOsmInventoryRecord)=>void;
+}){
   const graph=useMemo(()=>buildClimbingRouteGraph(data.inventory.records),[data.inventory.records]);
   const byId=useMemo(()=>new Map(data.inventory.records.map(x=>[x.id,x])),[data.inventory.records]);
   const group=graph.byParent.get(r.id);
@@ -98,10 +90,8 @@ function OsmBody({r,data}:{r:ClimbingOsmInventoryRecord;data:ClimbingRichCatalog
     .map(id=>byId.get(id)).filter((p):p is ClimbingOsmInventoryRecord=>Boolean(p));
   // Only a single resolved source parent supplies "same crag" siblings.
   // Other declared parents remain candidate relationships, never silently merged.
-  const primaryParent=r.sourceKind==='route'?parents.find(p=>
-    graph.byParent.get(p.id)?.linked.some(v=>v.id===r.id)):undefined;
-  const siblingRoutes=primaryParent?(graph.byParent.get(primaryParent.id)?.linked??[])
-    .filter(v=>v.id!==r.id).slice(0,24):[];
+  const primaryParent=scene.parent;
+  const siblingRoutes=scene.siblings.filter(v=>v.id!==r.id);
   const nearbyCrags=useMemo(()=>data.inventory.records
     .filter(p=>p.sourceKind==='crag'&&p.id!==r.id&&
       !r.uniqueParentSourceIds.includes(p.id))
@@ -129,12 +119,13 @@ function OsmBody({r,data}:{r:ClimbingOsmInventoryRecord;data:ClimbingRichCatalog
       <a href={import.meta.env.BASE_URL+'falesie/?view=vie'}>Esplora tutte le vie censite</a>
       {' · '}<a href={import.meta.env.BASE_URL+'falesie/'}>Esplora falesie e aree</a>
     </p>
-    <header className="cb-climb-title">
-      <small>ATLANTE · ARRAMPICATA · SCHEDA DI FONTE G0</small>
-      <h1>{osmName(r)}</h1>
-      <p>{typeLabel(r.sourceKind)}. Dati dichiarati dal censimento OSM/OpenClimbing,
-        da non utilizzare come certificazione delle condizioni tecniche.</p>
-    </header>
+    <ClimbingHero name={sourceName(r)}
+      kind={r.sourceKind==='route'?'via':r.sourceKind==='area'?'area':'falesia'}
+      overview={climbingSourceOverview(r,r.sourceKind==='route'?null:summary,primaryParent)}
+      metrics={climbingSourceMetrics(r,r.sourceKind==='route'?null:summary)}/>
+    {r.sourceKind==='route'&&<ClimbingRoutePager routes={scene.siblings}
+      index={scene.currentIndex} parent={primaryParent}
+      href={target=>climbingDossierHref('via',target.id)}/>}
     {r.nestedCragSectorCandidate&&<p className="cb-climb-warning">
       Parete annidata secondo OSM: possibile settore, identità da verificare.</p>}
     {r.sourceKind==='route'&&!r.gradeReported&&<p className="cb-climb-warning">
