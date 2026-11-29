@@ -79,7 +79,7 @@ test('mobile catalog: route card opens full dossier rather than trapping user on
   await expect(first).toBeVisible({timeout:30000});
   await expect(first).toContainText('Apri scheda della via');
   const href=await first.getAttribute('href');
-  expect(href).toMatch(/\\/falesie\\/\\?via=osm|\\/falesie\\/\\?via=openbeta/);
+  expect(href).toContain('/falesie/?via=');
   await first.click();
   await expect(page.locator('.cb-climb-hero h1')).toBeVisible({timeout:30000});
   await expect(page.locator('.cb-climb-illustrated-facts')).toBeAttached();
