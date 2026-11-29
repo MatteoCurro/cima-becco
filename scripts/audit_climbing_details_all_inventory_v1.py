@@ -63,6 +63,26 @@ def summarize(inv, openbeta):
         "cragsWithSourceAccessTag":count(crags,lambda r:exists(r,"access","climbing:access")),
         "routesWithAnyOSMCragMembershipEvidence":count(routes,lambda r:
             bool(r.get("uniqueCragParentSourceIds"))),
+        "osmRoutesWithSourceGeometryLine":count(routes,lambda r:
+            isinstance(r.get("sourceGeometryLineCoordinates"),list)
+            and len(r["sourceGeometryLineCoordinates"])>=2),
+        "cragsAreasWithSourceGeometryLine":count(crags,lambda r:
+            isinstance(r.get("sourceGeometryLineCoordinates"),list)
+            and len(r["sourceGeometryLineCoordinates"])>=2),
+        "osmRoutesWithSourceMaterials":count(routes,lambda r:
+            bool(r.get("sourceMaterialsReported"))),
+        "cragsAreasWithSourceMaterials":count(crags,lambda r:
+            bool(r.get("sourceMaterialsReported"))),
+        "osmRoutesWithSourceClimbingTypes":count(routes,lambda r:
+            bool(r.get("sourceClimbingTypesReported"))),
+        "cragsAreasWithSourceInclinations":count(crags,lambda r:
+            bool(r.get("sourceInclinationsReported"))),
+        "cragsAreasWithFamilyTag":count(crags,lambda r:
+            isinstance(r.get("sourceFamilyFriendlyReported"),bool)),
+        "cragsAreasWithSourceImageFlag":count(crags,lambda r:
+            isinstance(r.get("sourceHasImagesReported"),bool)),
+        "cragsAreasWithRoutesOnPhotoCount":count(crags,lambda r:
+            isinstance(r.get("sourceRoutesWithPhotoReported"),int)),
         "osmRoutesWithCommonsReference":count(routes,lambda r:
             exists(r,"wikimedia_commons","wikimedia_commons:path")),
         "cragsAreasWithCommonsReference":count(crags,lambda r:
