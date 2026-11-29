@@ -19,7 +19,10 @@
       "slug": "magico-alverman-col-rodella",
       "name": "Via ferrata Magico Alverman al Col Rodella",
       "aliases": [
-        "Rodella – Magico Alverman"
+        {
+          "value": "Rodella – Magico Alverman",
+          "lang": "it"
+        }
       ],
       "officialId": "800053937",
       "officialUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/rodella-magico-alverman/800053937/",
@@ -91,8 +94,14 @@
       "slug": "gran-cir",
       "name": "Via ferrata Gran Cir",
       "aliases": [
-        "Grande Cir",
-        "Cima del Gran Cir"
+        {
+          "value": "Grande Cir",
+          "lang": "it"
+        },
+        {
+          "value": "Cima del Gran Cir",
+          "lang": "it"
+        }
       ],
       "officialId": "810054754",
       "officialUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/gran-cir-cima-del-gran-cir/810054754/",
@@ -161,8 +170,14 @@
       "slug": "piccolo-cir",
       "name": "Via ferrata Piccolo Cir",
       "aliases": [
-        "Pitla Cir",
-        "Kleine Cirspitze"
+        {
+          "value": "Pitla Cir",
+          "lang": "lld"
+        },
+        {
+          "value": "Kleine Cirspitze",
+          "lang": "de"
+        }
       ],
       "officialId": "16420373",
       "officialUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/pitla-cir-piccolo-cir/16420373/",
@@ -227,8 +242,14 @@
       "slug": "sas-rigais-odle",
       "name": "Via ferrata Sas Rigais (Odle)",
       "aliases": [
-        "Sas Rigais",
-        "Sass Rigais"
+        {
+          "value": "Sas Rigais",
+          "lang": "und"
+        },
+        {
+          "value": "Sass Rigais",
+          "lang": "und"
+        }
       ],
       "officialId": "16570835",
       "officialUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/sas-rigais-odle/16570835/",
