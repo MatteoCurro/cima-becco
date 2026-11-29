@@ -118,7 +118,7 @@ class OfficialGardaGPXAuditTests(unittest.TestCase):
             (source_html(r, d, link=r["gpxUrl"].replace("i=10449288", "i=999999")), "anchor|original"),
             (source_html(r, d).replace(b"Download GPX", b"Download PDF"), "anchor"),
             (source_html(r, d, override={"gainM": 789}), "disagree"),
-            (b"<html><h1>challenge</h1></html>", "H1"),
+            (b"<html><h1>challenge</h1></html>", "empty or oversized"),
         ]
         for raw, expected in bad_cases:
             with self.subTest(expected=expected):
