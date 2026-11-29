@@ -189,7 +189,7 @@ export function filteredFerrataRelease(value:unknown):FerrataDossier[]{
     doc.counts?.identityG1Verified!==doc.entities.length)return [];
   for(const e of doc.entities){
     const ref=officialFerrataSource(e.sources[0].url);
-    const sourceKey=ref?.prefix+ref?.id;
+    const sourceKey=ref ? ref.prefix+ref.id : '';
     if(!publishableFerrata(e)||!ref||!ROUTE_ID.test(ref.id)||
       seenSlugs.has(e.slug)||seenIds.has(sourceKey))return [];
     seenSlugs.add(e.slug);seenIds.add(sourceKey);
