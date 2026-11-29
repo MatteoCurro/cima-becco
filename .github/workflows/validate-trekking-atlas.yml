@@ -142,6 +142,8 @@ jobs:
           print('PACE STAGE PILOT',json.dumps({
              'G1':len(stages),'ids':[r['sourceStageId'] for r in stages],
              'issues':issues[:12]},ensure_ascii=False))
+          assert not any('article ' in issue for issue in issues),issues
+          assert len(stages)==2 and all(s.get('detailVerified') for s in stages),issues
           PY
       - name: Real pilot against every existing route shard (no Overpass)
         run: |
