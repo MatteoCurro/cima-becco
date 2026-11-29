@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'scripts/discover_cai_social_report_codes_v1.py'
+      - 'scripts/verify_cai_historical_codes_v1.py'
+      - 'tests/test_verify_cai_historical_codes_v1.py'
       - 'tests/test_discover_cai_social_report_codes_v1.py'
       - '.github/workflows/pilot-cai-historical-codes-v1.yml'
   workflow_dispatch:
@@ -22,8 +24,9 @@ jobs:
           python-version: '3.12'
       - name: Offline source parser guards
         run: |
-          python -m py_compile scripts/discover_cai_social_report_codes_v1.py
+          python -m py_compile scripts/discover_cai_social_report_codes_v1.py scripts/verify_cai_historical_codes_v1.py
           python -m unittest discover -s tests -p 'test_discover_cai_social_report_codes_v1.py' -v
+          python -m unittest discover -s tests -p 'test_verify_cai_historical_codes_v1.py' -v
       - name: Confirm PDF text extraction utility
         run: |
           if ! command -v pdftotext; then
@@ -48,6 +51,25 @@ jobs:
           assert d['quality']['includesPadovaCode']
           assert len(d['candidates'])>=300
           print('Verified historical-only code discovery count:',len(d['candidates']))
+          PY
+      - name: Cross-check source-published Padova code against live CAI keyed API
+        run: |
+          python -m scripts.verify_cai_historical_codes_v1 \
+            --registry build/cai-historical-code-v1/discovery.json \
+            --code 9220008 --limit 1 --output build/cai-historical-code-v1/padova-verified
+      - name: Confirm crosscheck remains source-only G0
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('build/cai-historical-code-v1/padova-verified')
+          r=json.loads((p/'report.json').read_text())
+          o=json.loads((p/'normalized.json').read_text())['organizations']
+          assert r['verifiedCurrentKeyedIdentityCount']==1,r
+          assert o[0]['sourceIds']['cai']['codice']=='9220008'
+          assert o[0]['quality']['gate']=='G0'
+          assert o[0]['identityEvidence']['crosscheck']=='same_CAI_code+same_subtype+exact_name'
+          print('Historical code officially crosschecked with current CAI identity.')
           PY
       - name: Upload historical candidate registry for audit only
         if: always()
