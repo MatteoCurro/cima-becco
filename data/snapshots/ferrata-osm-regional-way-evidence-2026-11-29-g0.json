@@ -1,0 +1,282 @@
+{
+  "schemaVersion": "1.0",
+  "releaseChannel": "FERRATA_REGIONAL_EXPLICIT_WAY_IDS_G0_SNAPSHOT_20261129",
+  "capturedAtUtc": "2026-11-29T06:36:11Z",
+  "qualityGate": "G0",
+  "isPublished": false,
+  "seoIndexable": false,
+  "sourceAttribution": "© OpenStreetMap contributors, ODbL 1.0",
+  "sourceMethod": "three bounded Overpass way-tag geospatial searches; original way reconstruction from exact node-index graph spans",
+  "auditRunUrl": "https://github.com/MatteoCurro/cima-becco/actions/runs/46233981238",
+  "auditArtifactUrl": "https://github.com/MatteoCurro/cima-becco/actions/runs/46233981238/artifacts/15298909484",
+  "originalSourceSnapshotDigests": {
+    "val_gardena": {
+      "bbox": [
+        46.47,
+        11.65,
+        46.65,
+        11.89
+      ],
+      "explicitWaysObserved": 45,
+      "sourceObjects": 65,
+      "sha256": "1d64c17c24800033b44edeb80d1d92f790cf565123089e48a2accc54aefc6f7a"
+    },
+    "alto_garda_nord": {
+      "bbox": [
+        45.95,
+        10.78,
+        46.13,
+        11.02
+      ],
+      "explicitWaysObserved": 16,
+      "sourceObjects": 31,
+      "sha256": "abf35d9517e787688ac60f1a7c7f0b1e5ac1f7f219f26447950723db6a002a02"
+    },
+    "alto_garda_sud": {
+      "bbox": [
+        45.8,
+        10.8,
+        45.96,
+        11.04
+      ],
+      "explicitWaysObserved": 17,
+      "sourceObjects": 30,
+      "sha256": "f795e1d67628e1e1670487e2ffcf49e826e3bad115615cb81b4f5bc945ab0d21"
+    }
+  },
+  "counts": {
+    "officialG2Reviewed": 17,
+    "regionsWithValidSource": 3,
+    "upstreamErrors": 0,
+    "explicitWaysFromThreeRegionsBeforeDedup": 78,
+    "uniquePhysicalWayIdsG0": 75,
+    "overlapWayIdsBySourceIdentity": 3,
+    "geographicReviewPairsCappedAtTwelvePerFerrata": 204,
+    "nameSimilarityPairsG0": 15,
+    "distinctOfficialDossiersWithNamedHints": 8,
+    "verifiedOfficialSameAs": 0,
+    "technicalRoutesPublished": 0
+  },
+  "osmWayIdsG0": [
+    36780225,
+    37725543,
+    38424728,
+    38424729,
+    38908932,
+    38908935,
+    40523736,
+    40882989,
+    40882990,
+    40883911,
+    40885478,
+    41830806,
+    42229957,
+    62116345,
+    76618437,
+    79309572,
+    79324556,
+    120588568,
+    121844385,
+    133412549,
+    142352201,
+    160574726,
+    171421505,
+    171421509,
+    173045188,
+    173349467,
+    211140212,
+    215267487,
+    219924656,
+    234880418,
+    240797377,
+    302749583,
+    367092275,
+    431612682,
+    515081551,
+    515081552,
+    515081553,
+    515081554,
+    550646155,
+    591558520,
+    638010696,
+    646094087,
+    679699492,
+    680696152,
+    680716110,
+    684127090,
+    697179341,
+    697179342,
+    711305795,
+    711305797,
+    717070353,
+    823145974,
+    825473916,
+    827478744,
+    827485514,
+    977565824,
+    985152042,
+    988400790,
+    988400791,
+    1046949136,
+    1084387226,
+    1086255832,
+    1124475993,
+    1185307752,
+    1236030752,
+    1306485885,
+    1311115923,
+    1324129427,
+    1324145796,
+    1356265075,
+    1408128234,
+    1415398059,
+    1415398060,
+    1561119211,
+    1561119212
+  ],
+  "priorityNameHintsG0": [
+    {
+      "officialSlug": "fausto-susatti-cima-capi",
+      "osmWayId": 76618437,
+      "nameEvidence": "subset_name_tokens_only",
+      "distanceFromOfficialTourReferencePointM": 1639.2,
+      "officialOsmSameAsVerified": false,
+      "technicalRouteVerified": false,
+      "navigable": false
+    },
+    {
+      "officialSlug": "furcela-de-saslonch",
+      "osmWayId": 1185307752,
+      "nameEvidence": "exact_name_tokens_only",
+      "distanceFromOfficialTourReferencePointM": 1401.2,
+      "officialOsmSameAsVerified": false,
+      "technicalRouteVerified": false,
+      "navigable": false
+    },
+    {
+      "officialSlug": "gran-cir",
+      "osmWayId": 40885478,
+      "nameEvidence": "exact_name_tokens_only",
+      "distanceFromOfficialTourReferencePointM": 803.5,
+      "officialOsmSameAsVerified": false,
+      "technicalRouteVerified": false,
+      "navigable": false
+    },
+    {
+      "officialSlug": "magico-alverman-col-rodella",
+      "osmWayId": 40883911,
+      "nameEvidence": "exact_name_tokens_only",
+      "distanceFromOfficialTourReferencePointM": 1729.8,
+      "officialOsmSameAsVerified": false,
+      "technicalRouteVerified": false,
+      "navigable": false
+    },
+    {
+      "officialSlug": "ottorino-marangoni-monte-albano",
+      "osmWayId": 160574726,
+      "nameEvidence": "subset_name_tokens_only",
+      "distanceFromOfficialTourReferencePointM": 467,
+      "officialOsmSameAsVerified": false,
+      "technicalRouteVerified": false,
+      "navigable": false
+    },
+    {
+      "officialSlug": "rino-pisetta-dain-piccolo",
+      "osmWayId": 173045188,
+      "nameEvidence": "subset_name_tokens_only",
+      "distanceFromOfficialTourReferencePointM": 510.9,
+      "officialOsmSameAsVerified": false,
+      "technicalRouteVerified": false,
+      "navigable": false
+    },
+    {
+      "officialSlug": "sas-rigais-odle",
+      "osmWayId": 515081551,
+      "nameEvidence": "subset_name_tokens_only",
+      "distanceFromOfficialTourReferencePointM": 2460.5,
+      "officialOsmSameAsVerified": false,
+      "technicalRouteVerified": false,
+      "navigable": false
+    },
+    {
+      "officialSlug": "sas-rigais-odle",
+      "osmWayId": 142352201,
+      "nameEvidence": "subset_name_tokens_only",
+      "distanceFromOfficialTourReferencePointM": 2478.2,
+      "officialOsmSameAsVerified": false,
+      "technicalRouteVerified": false,
+      "navigable": false
+    },
+    {
+      "officialSlug": "sas-rigais-odle",
+      "osmWayId": 515081552,
+      "nameEvidence": "subset_name_tokens_only",
+      "distanceFromOfficialTourReferencePointM": 2478.7,
+      "officialOsmSameAsVerified": false,
+      "technicalRouteVerified": false,
+      "navigable": false
+    },
+    {
+      "officialSlug": "sas-rigais-odle",
+      "osmWayId": 515081553,
+      "nameEvidence": "subset_name_tokens_only",
+      "distanceFromOfficialTourReferencePointM": 2623.8,
+      "officialOsmSameAsVerified": false,
+      "technicalRouteVerified": false,
+      "navigable": false
+    },
+    {
+      "officialSlug": "sas-rigais-odle",
+      "osmWayId": 40882990,
+      "nameEvidence": "subset_name_tokens_only",
+      "distanceFromOfficialTourReferencePointM": 2996.3,
+      "officialOsmSameAsVerified": false,
+      "technicalRouteVerified": false,
+      "navigable": false
+    },
+    {
+      "officialSlug": "sas-rigais-odle",
+      "osmWayId": 40882989,
+      "nameEvidence": "subset_name_tokens_only",
+      "distanceFromOfficialTourReferencePointM": 3175.9,
+      "officialOsmSameAsVerified": false,
+      "technicalRouteVerified": false,
+      "navigable": false
+    },
+    {
+      "officialSlug": "sas-rigais-odle",
+      "osmWayId": 515081554,
+      "nameEvidence": "subset_name_tokens_only",
+      "distanceFromOfficialTourReferencePointM": 3407.3,
+      "officialOsmSameAsVerified": false,
+      "technicalRouteVerified": false,
+      "navigable": false
+    },
+    {
+      "officialSlug": "signora-delle-acque-rio-ruzza",
+      "osmWayId": 717070353,
+      "nameEvidence": "subset_name_tokens_only",
+      "distanceFromOfficialTourReferencePointM": 707.7,
+      "officialOsmSameAsVerified": false,
+      "technicalRouteVerified": false,
+      "navigable": false
+    },
+    {
+      "officialSlug": "signora-delle-acque-rio-ruzza",
+      "osmWayId": 1084387226,
+      "nameEvidence": "subset_name_tokens_only",
+      "distanceFromOfficialTourReferencePointM": 719.8,
+      "officialOsmSameAsVerified": false,
+      "technicalRouteVerified": false,
+      "navigable": false
+    }
+  ],
+  "safety": {
+    "technicalEntryExitVerified": false,
+    "routeContinuityVerified": false,
+    "cablesOrAnchorsInspected": false,
+    "operationalStatusVerified": false,
+    "routingAllowed": false
+  },
+  "interpretation": "The 204 review candidates are capped nearest-neighbor geographic pairs from *tour starting references*. The 15 name-pairs are only stronger review hints; neither proves physical ferrata identity. No route geometry or GPX is published; raw Overpass response and full G0 polylines remain in CI artifact."
+}
