@@ -1,0 +1,116 @@
+name: Archive Geofabrik Italy OSM snapshot (raw, no publish)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/geofabrik-italy-snapshot-v1
+    paths:
+      - scripts/archive_geofabrik_italy_v1.py
+      - tests/test_archive_geofabrik_italy_v1.py
+      - docs/OSM_GEOFABRIK_ARCHIVE_V1.md
+      - .github/workflows/archive-geofabrik-italy-v1.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: geofabrik-italy-raw-release-archive
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 95
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test offline checksum, split, reconstruction and fail-closed
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_archive_geofabrik_italy_v1.py' -v
+          python -m compileall -q scripts/archive_geofabrik_italy_v1.py
+      - name: Plan one immutable daily national snapshot
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="geofabrik-italy-$(date -u +%Y%m%d)"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "snapshot=$(date -u +%Y%m%d)" >> "$GITHUB_OUTPUT"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            mkdir -p "$RUNNER_TEMP/existing"
+            gh release download "$TAG" --repo "$GITHUB_REPOSITORY" \
+              --pattern manifest.json --dir "$RUNNER_TEMP/existing"
+            expected=$(jq '.parts | length + 1' "$RUNNER_TEMP/existing/manifest.json")
+            actual=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" \
+              --json assets --jq '.assets | length')
+            if [[ "$expected" == "$actual" && "$expected" -gt 1 ]]; then
+              echo "Existing complete immutable snapshot; no redownload."
+              echo "run=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "::error::Release exists but is incomplete; investigate, never overwrite blindly."
+            exit 1
+          fi
+          echo "run=true" >> "$GITHUB_OUTPUT"
+      - name: Download national PBF and official MD5 from Geofabrik
+        if: steps.plan.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/geofabrik-input"
+          cd "$RUNNER_TEMP/geofabrik-input"
+          curl --fail --location --silent --show-error \
+            --retry 3 --retry-all-errors --retry-delay 15 --connect-timeout 30 \
+            --output italy-latest.osm.pbf.md5 \
+            https://download.geofabrik.de/europe/italy-latest.osm.pbf.md5
+          curl --fail --location --show-error \
+            --retry 3 --retry-all-errors --retry-delay 15 --connect-timeout 30 \
+            --continue-at - --output italy-latest.osm.pbf \
+            https://download.geofabrik.de/europe/italy-latest.osm.pbf
+          ls -lh italy-latest.osm.pbf
+      - name: Verify source and package release assets
+        if: steps.plan.outputs.run == 'true'
+        env:
+          SNAPSHOT: ${{ steps.plan.outputs.snapshot }}
+        run: |
+          set -euo pipefail
+          python scripts/archive_geofabrik_italy_v1.py \
+            --pbf "$RUNNER_TEMP/geofabrik-input/italy-latest.osm.pbf" \
+            --md5 "$RUNNER_TEMP/geofabrik-input/italy-latest.osm.pbf.md5" \
+            --out "$RUNNER_TEMP/geofabrik-release" \
+            --snapshot "$SNAPSHOT" --chunk-size-mib 700
+          jq -e '.dataset == "italy" and (.parts | length >= 2)' \
+            "$RUNNER_TEMP/geofabrik-release/manifest.json"
+          cat > "$RUNNER_TEMP/release-notes.md" <<'EOF'
+          Raw, MD5-verified Geofabrik OpenStreetMap Italy PBF snapshot.
+          Data: © OpenStreetMap contributors — ODbL 1.0.
+          Extract: Geofabrik GmbH, https://download.geofabrik.de/europe/italy/
+          This is a source-data archive, NOT a CimaBecco atlas release.
+          Download all the part-* assets and concatenate in filename order;
+          verify SHA256 values listed in manifest.json.
+          No atlas entities have been reconciled, indexed or published by this job.
+          EOF
+      - name: Publish split binary snapshot as GitHub prerelease assets
+        if: steps.plan.outputs.run == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.plan.outputs.tag }}
+        run: |
+          set -euo pipefail
+          gh release create "$TAG" \
+            "$RUNNER_TEMP"/geofabrik-release/*.part-* \
+            "$RUNNER_TEMP/geofabrik-release/manifest.json" \
+            --repo "$GITHUB_REPOSITORY" --target main \
+            --title "Geofabrik OSM Italia snapshot ${TAG#geofabrik-italy-}" \
+            --notes-file "$RUNNER_TEMP/release-notes.md" \
+            --prerelease --latest=false
+          expected=$(jq '.parts | length + 1' \
+            "$RUNNER_TEMP/geofabrik-release/manifest.json")
+          actual=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" \
+            --json assets --jq '.assets | length')
+          test "$expected" -eq "$actual"
+          echo "Archived $expected verified assets in $TAG."
