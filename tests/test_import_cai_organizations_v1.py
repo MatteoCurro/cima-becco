@@ -5,9 +5,11 @@ from pathlib import Path
 import tempfile
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
+from urllib.error import HTTPError
 
 from scripts.import_cai_organizations_v1 import (
-    DIRECTORY, discover_candidates, digest, endpoint_url, key_for,
+    DIRECTORY, discover_candidates, digest, endpoint_url, fetch, key_for,
     minimized_payload, normalize, run, stable_record, validate_registry,
 )
 
@@ -203,6 +205,66 @@ class CaiNormalizationTests(unittest.TestCase):
             self.assertEqual(report["rejected"], 1)
             self.assertEqual(report["feedStatus"], "degraded")
             self.assertEqual(report["parsedCount"], 0)
+
+
+class CaiHttpFailureTests(unittest.TestCase):
+    class FakeResponse:
+        status = 200
+        headers = {"ETag": '"a-test-etag"', "Last-Modified": "Sat, 28 Nov 2026 00:00:00 GMT"}
+
+        def __init__(self, data=b"[]", final_url=URL):
+            self.data = data
+            self.final_url = final_url
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def geturl(self):
+            return self.final_url
+
+        def read(self, _maximum):
+            return self.data
+
+    def test_429_retries_but_within_limit(self):
+        blocked = HTTPError(URL, 429, "rate limited", {}, None)
+        with patch("scripts.import_cai_organizations_v1.urlopen",
+                   side_effect=[blocked, self.FakeResponse()]) as mocked, \
+             patch("scripts.import_cai_organizations_v1.time.sleep") as sleep:
+            body, info = fetch(URL, retries=2)
+        self.assertEqual(body, b"[]")
+        self.assertEqual(info["status"], 200)
+        self.assertEqual(mocked.call_count, 2)
+        self.assertEqual(sleep.call_count, 1)
+
+    def test_403_is_fail_closed_without_retry(self):
+        with patch("scripts.import_cai_organizations_v1.urlopen",
+                   side_effect=HTTPError(URL, 403, "forbidden", {}, None)) as mocked:
+            with self.assertRaisesRegex(RuntimeError, "403"):
+                fetch(URL, retries=2)
+        self.assertEqual(mocked.call_count, 1)
+
+    def test_503_exhaustion_is_finite_and_fail_closed(self):
+        with patch("scripts.import_cai_organizations_v1.urlopen",
+                   side_effect=HTTPError(URL, 503, "unavailable", {}, None)) as mocked, \
+             patch("scripts.import_cai_organizations_v1.time.sleep"):
+            with self.assertRaisesRegex(RuntimeError, "503"):
+                fetch(URL, retries=2)
+        self.assertEqual(mocked.call_count, 3)
+
+    def test_external_redirect_never_accepted(self):
+        with patch("scripts.import_cai_organizations_v1.urlopen",
+                   return_value=self.FakeResponse(final_url="https://example.com/json")):
+            with self.assertRaisesRegex(ValueError, "redirect"):
+                fetch(URL, retries=0)
+
+    def test_non_cai_url_is_blocked_before_request(self):
+        with patch("scripts.import_cai_organizations_v1.urlopen") as mocked:
+            with self.assertRaises(ValueError):
+                fetch("https://example.com/cai")
+        mocked.assert_not_called()
 
 
 if __name__ == "__main__":
