@@ -128,6 +128,44 @@ class CaiNormalizationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate"):
             normalize(SEED, bad, AT)
 
+    def test_multiple_official_phones_and_contacts_are_valid(self):
+        payload = copy.deepcopy(sample())
+        datas = payload[0]["contents"][0]["datas"]
+        datas.extend([
+            {"class": "telefono", "value": "+39 049 8750842"},
+            {"class": "telefono", "value": "049 701122"},
+            {"class": "email", "value": "segreteria@caipadova.it"},
+            {"class": "email", "value": "SEGreteria@caipadova.it"},
+        ])
+        entity, _ = normalize(SEED, payload, AT)
+        contacts = entity["contacts"]
+        self.assertEqual(len([v for v in contacts if v["type"] == "telefono"]), 3)
+        self.assertEqual(len([v for v in contacts if v["type"] == "email"]), 2)
+        self.assertEqual({v["value"] for v in contacts if v["type"] == "telefono"},
+                         {"0498750842", "+39 049 8750842", "049 701122"})
+        self.assertTrue(all(v["sourceUrl"] == URL for v in contacts))
+        self.assertEqual(entity["quality"]["gate"], "G0")
+        self.assertFalse(entity["quality"]["seoIndexable"])
+
+    def test_multiple_hours_and_membership_values_do_not_poison_identity(self):
+        payload = copy.deepcopy(sample())
+        datas = payload[0]["contents"][0]["datas"]
+        datas.extend([
+            {"class": "orari", "value": "lunedi 18-20"},
+            {"class": "orari", "value": "mercoledi 18-20"},
+            {"class": "numeroiscritti", "value": "123"},
+            {"class": "numeroiscritti", "value": "124"},
+        ])
+        entity, _ = normalize(SEED, payload, AT)
+        self.assertEqual(entity["quality"]["gate"], "G0")
+        self.assertIn("multiple_official_opening_hours_unresolved",
+                      entity["quality"]["reviewReasons"])
+        self.assertIn("multiple_membership_counts_year_unresolved",
+                      entity["quality"]["reviewReasons"])
+        self.assertNotIn("openingHours", entity["facts"])
+        self.assertNotIn("membersCount", entity["facts"])
+        self.assertFalse(entity["quality"]["seoIndexable"])
+
     def test_registry_blocks_guesses_duplicates_and_external_urls(self):
         entry = {"tipo": "sezione", "codice": "9220008", "evidenceUrl": URL}
         with self.assertRaises(ValueError):

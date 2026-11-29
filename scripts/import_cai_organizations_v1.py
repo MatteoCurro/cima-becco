@@ -203,7 +203,12 @@ def normalize(seed, payload, retrieved_at):
     if not name or (seed.get("expectedName") and
                     name.casefold() != seed["expectedName"].casefold()):
         raise ValueError("Title/registered identity mismatch for " + key)
-    multiple = [k for k in SAFE_CLASSES if len(field_values(generic, k)) > 1]
+    # CAI can legitimately supply more than one phone/email/website per section.
+    # Singleton institutional facts (region/foundation, etc.) still fail closed.
+    # Multiple official orari/member counts are source-reported but lack a
+    # reference date/location: keep them out of facts instead of rejecting ID.
+    repeatable = {"telefono", "email", "pec", "sitoweb", "orari", "numeroiscritti"}
+    multiple = [k for k in SAFE_CLASSES - repeatable if len(field_values(generic, k)) > 1]
     if multiple:
         raise ValueError("Conflicting duplicate source fields: " + ",".join(multiple))
     facts = {}
@@ -217,12 +222,18 @@ def normalize(seed, payload, retrieved_at):
             facts["foundationYearReported"] = source_fact(int(year), key, url,
                                                            retrieved_at, "year")
     contacts = []
+    unique_contacts = set()
     for cls in ("email", "pec", "telefono"):
         for value in field_values(generic, cls):
             if cls in {"email", "pec"} and not validate_email(value):
                 continue
             if cls == "telefono" and not re.fullmatch(r"[\d()+\s./-]{5,35}", value):
                 continue
+            normalized_contact = value.casefold() if cls in {"email", "pec"} else re.sub(r"\\s+", "", value)
+            dedup_key = (cls, normalized_contact)
+            if dedup_key in unique_contacts:
+                continue
+            unique_contacts.add(dedup_key)
             contacts.append({"type": cls, "value": value, "sourceId": key,
                              "sourceUrl": url, "checkedAt": retrieved_at})
     sites = []
@@ -251,8 +262,12 @@ def normalize(seed, payload, retrieved_at):
     review = []
     if field_values(generic, "orari"):
         review.append("opening_hours_dated_validity_not_confirmed")
+        if len(field_values(generic, "orari")) > 1:
+            review.append("multiple_official_opening_hours_unresolved")
     if field_values(generic, "numeroiscritti"):
         review.append("members_count_reference_year_not_confirmed")
+        if len(field_values(generic, "numeroiscritti")) > 1:
+            review.append("multiple_membership_counts_year_unresolved")
     if not offices:
         review.append("head_office_missing")
     review.append("directory_identity_crosscheck_pending")

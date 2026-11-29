@@ -1,0 +1,122 @@
+name: CAI G2 first three release candidate — vetted pilot
+
+on:
+  push:
+    branches:
+      - feat/cai-first-three-g2-release-minimal-20261129
+    paths:
+      - '.github/workflows/cai-first-three-g2-release-candidate-v1.yml'
+      - 'scripts/prepare_cai_three_g2_release_v1.py'
+      - 'tests/test_prepare_cai_three_g2_release_v1.py'
+  pull_request:
+    branches:
+      - feat/cai-organizations-g1-g2-board-20261129
+    paths:
+      - '.github/workflows/cai-first-three-g2-release-candidate-v1.yml'
+      - 'scripts/prepare_cai_three_g2_release_v1.py'
+      - 'tests/test_prepare_cai_three_g2_release_v1.py'
+      - 'scripts/build_cai_organizations_g1_g2_v1.py'
+      - 'scripts/import_cai_organizations_v1.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cai-first-three-g2-release-candidate
+  cancel-in-progress: false
+
+jobs:
+  prepare-and-validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Checkout the actual first-three source branch, not the synthetic
+          # refs/pull/N/merge, so a validated data artifact can be committed.
+          ref: ${{ github.head_ref || github.ref_name }}
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Strict release unit tests
+        run: |
+          python -m py_compile scripts/prepare_cai_three_g2_release_v1.py
+          python -m unittest discover -s tests -p 'test_prepare_cai_three_g2_release_v1.py' -v
+          python -m unittest discover -s tests -p 'test_build_cai_organizations_g1_g2_v1.py' -v
+      - name: Read exactly 3 current CAI keyed API records
+        run: |
+          python scripts/import_cai_organizations_v1.py --dry-run --limit 3 \
+            --output build/cai-first-live-g0
+      - name: Read verified section-specific CAI news metadata
+        run: |
+          python scripts/import_cai_board_v1.py \
+            --registry scripts/cai_organization_verified_feeds_v1.json \
+            --limit 2 --output build/cai-first-live-board/feeds.json
+      - name: Generate independently sourced G2 staging release
+        run: |
+          python scripts/build_cai_organizations_g1_g2_v1.py \
+            --g0 build/cai-first-live-g0/normalized.json \
+            --board-snapshot build/cai-first-live-board/feeds.json \
+            --output build/cai-first-live-g2/staging.json
+      - name: Promote only Padova Mestre Vicenza if all G2 gates pass
+        run: |
+          python scripts/prepare_cai_three_g2_release_v1.py \
+            --input build/cai-first-live-g2/staging.json \
+            --output public/data/atlas/cai-organizations-v1.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('public/data/atlas/cai-organizations-v1.json').read_text())
+          assert d['isPublished'] is True
+          assert d['releaseChannel']=='CAI_ORGANIZATIONS_G1_G2'
+          assert len(d['entities'])==3
+          assert {x['slug'] for x in d['entities']} == {'cai-padova','cai-mestre','cai-vicenza'}
+          assert all(x['quality']['gate']=='G2' and x['quality']['seoIndexable'] for x in d['entities'])
+          assert all(x['headOffice']['geo'] is None and not x['media'] for x in d['entities'])
+          print('G2 vetted and ready for static site build (branch only).')
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Validate full site TypeScript and SEO build before branch release
+        run: |
+          npm ci
+          npm run build
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          p=Path('dist/data/atlas/cai-organizations-v1.json')
+          assert p.is_file(),'Vite did not publish CAI data file'
+          d=json.loads(p.read_text())
+          assert len(d['entities'])==3 and d['isPublished']
+          for slug in ('cai-padova','cai-mestre','cai-vicenza'):
+              path=Path('dist/sezioni-cai')/slug/'index.html'
+              assert path.is_file(),f'Missing SEO dossier {path}'
+          print('Three CAI G2 SEO dossiers generated in build.')
+          PY
+      - name: Commit ONLY verified three-section release JSON on this feature branch
+        if: (github.event_name == 'pull_request' && github.head_ref == 'feat/cai-first-three-g2-release-minimal-20261129' && github.event.pull_request.head.repo.full_name == github.repository) || github.ref == 'refs/heads/feat/cai-first-three-g2-release-minimal-20261129'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- public/data/atlas/cai-organizations-v1.json
+          if ! git diff --cached --quiet; then
+            git commit -m "data(cai): publish QA-gated G2 dossiers Padova Mestre Vicenza"
+            git push origin HEAD:feat/cai-first-three-g2-release-minimal-20261129
+          else
+            echo "No change in verified static CAI catalog."
+          fi
+      - name: Save QA only artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cai-first-three-release-candidate-qa
+          path: |
+            build/cai-first-live-g0/report.json
+            build/cai-first-live-g2/staging.json
+            public/data/atlas/cai-organizations-v1.json
+          retention-days: 14
+          if-no-files-found: warn
