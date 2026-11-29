@@ -1,0 +1,147 @@
+# Stable reviewed source adapter; only bounded official public CAI reads.
+name: CAI 533 official G0 renewable snapshot
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 2 1,15 * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/cai-national-g0-source-refresh-v1.yml'
+  pull_request:
+    paths:
+      - '.github/workflows/cai-national-g0-source-refresh-v1.yml'
+permissions:
+  contents: read
+concurrency:
+  group: cai-verified-g0-renewable-snapshot
+  cancel-in-progress: false
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 08b3ed326e6eca1bbe6ad27a20d25e45af70f1d1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate shard audit and no G2 promotion
+        run: |
+          python -m py_compile scripts/merge_cai_current_verified_batches_v1.py
+          python -m unittest discover -s tests -p 'test_merge_cai_current_verified_batches_v1.py' -v
+  source:
+    needs: offline
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 08b3ed326e6eca1bbe6ad27a20d25e45af70f1d1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Browser reads only source-public pagination controls
+        run: |
+          python -m pip install --disable-pip-version-check beautifulsoup4==4.12.3 playwright==1.56.0
+          python -m playwright install --with-deps chromium
+          python scripts/discover_cai_directory_all_pages_v1.py \
+            --max-pages 60 --delay-seconds 0.65 \
+            --output build/cai-source/current-full-directory.json
+      - name: Ensure source enumeration complete without publishing
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          doc=json.loads(Path('build/cai-source/current-full-directory.json').read_text())
+          assert doc['parsedCandidateCount'] == doc['reportedResultCount']
+          assert doc['quality']['explicitCaiCodes']==len(doc['entities'])
+          assert not doc['publishable'] and not doc['identityCoverageVerified']
+          assert len(doc['entities']) > 500
+          print('Current official CAI source IDs:',len(doc['entities']))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cai-current-national-public-directory
+          path: build/cai-source/current-full-directory.json
+          retention-days: 60
+  keyed-g0:
+    needs: source
+    runs-on: ubuntu-24.04
+    # At most one CAI keyed API caller at a time: no bulk concurrency or 403 bypass.
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        offset: [0,50,100,150,200,250,300,350,400,450,500]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 08b3ed326e6eca1bbe6ad27a20d25e45af70f1d1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install only parser dependency
+        run: python -m pip install --disable-pip-version-check beautifulsoup4==4.12.3
+      - uses: actions/download-artifact@v4
+        with:
+          name: cai-current-national-public-directory
+          path: build/cai-source
+      - name: Crosscheck two 25-code windows using only source-published CAI codes
+        run: |
+          for increment in 0 25; do
+            OFFSET=$(( ${{ matrix.offset }} + increment ))
+            python scripts/verify_cai_current_directory_v1.py \
+              --directory build/cai-source/current-full-directory.json \
+              --offset "$OFFSET" --limit 25 --delay 1.25 \
+              --output "build/cai-g0-shards/${{ matrix.offset }}/$OFFSET"
+          done
+      - name: Save QA evidence even with rejected current sources
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cai-current-keyed-batch-${{ matrix.offset }}
+          path: build/cai-g0-shards/
+          if-no-files-found: warn
+          retention-days: 60
+  aggregate:
+    needs: [source,keyed-g0]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 08b3ed326e6eca1bbe6ad27a20d25e45af70f1d1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: cai-current-national-public-directory
+          path: build/cai-source
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cai-current-keyed-batch-*
+          path: build/cai-batches
+          merge-multiple: true
+      - name: Merge exactly 533 attempted keys with explicit holds for discrepancies
+        run: |
+          python scripts/merge_cai_current_verified_batches_v1.py \
+            --directory build/cai-source/current-full-directory.json \
+            --shards-root build/cai-batches \
+            --output build/cai-current-keyed-national-g0
+          python scripts/audit_cai_g2_readiness_v1.py \
+            --directory build/cai-source/current-full-directory.json \
+            --g0 build/cai-current-keyed-national-g0/normalized.json \
+            --editorial scripts/cai_organization_editorial_evidence_v1.json \
+            --output build/cai-current-keyed-national-g0/g2-readiness.json
+      - name: Save staged complete identity and G2 coverage report, not production data
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cai-current-533-g0-national-qa-and-g2-gaps
+          path: build/cai-current-keyed-national-g0/
+          if-no-files-found: warn
+          retention-days: 60
