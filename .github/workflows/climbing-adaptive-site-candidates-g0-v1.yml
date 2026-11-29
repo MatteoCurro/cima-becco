@@ -7,7 +7,9 @@ on:
       - audit/climbing-osm-national-source-gap-20261129
     paths:
       - scripts/climbing_adaptive_site_candidates_g0_v1.py
+      - scripts/refine_climbing_site_candidates_g0_v1.py
       - tests/test_climbing_adaptive_site_candidates_g0_v1.py
+      - tests/test_refine_climbing_site_candidates_g0_v1.py
       - .github/workflows/climbing-adaptive-site-candidates-g0-v1.yml
 
 permissions:
@@ -41,7 +43,8 @@ jobs:
         run: |
           set -euo pipefail
           python -m unittest discover -s tests -p 'test_climbing_adaptive_site_candidates_g0_v1.py' -v
-          python -m py_compile scripts/climbing_adaptive_site_candidates_g0_v1.py
+          python -m unittest discover -s tests -p 'test_refine_climbing_site_candidates_g0_v1.py' -v
+          python -m py_compile scripts/climbing_adaptive_site_candidates_g0_v1.py scripts/refine_climbing_site_candidates_g0_v1.py
           test -z "$(git status --porcelain -- public/ src/)"
       - name: Reuse SHA-verified immutable national SQLite, no PBF re-extraction
         run: |
@@ -106,6 +109,28 @@ jobs:
           assert d["quality"]["oldRecordsDeleted"]==0
           print("National G0 dry-run validated, no source or website mutation")
           PY
+      - name: Propose source-aware site-level merges across natural spatial gaps (G0)
+        run: |
+          set -euo pipefail
+          python scripts/refine_climbing_site_candidates_g0_v1.py \
+            --first-pass build/climbing-site-dryrun/report.json \
+            --out build/climbing-site-dryrun/site-refinement.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("build/climbing-site-dryrun/site-refinement.json").read_text())
+          s=d["summary"]
+          assert d["schema"]=="cimabecco.climbing-adaptive-site-refinement.g0.v1"
+          assert d["quality"]["canonicalSitesCreated"]==0
+          assert d["quality"]["sourceRecordsDeleted"]==0
+          assert d["quality"]["sourceRouteParentsChanged"]==0
+          assert not d["quality"]["seoIndexable"]
+          assert s["sourceCragsInSiteMergeProposals"] >= 7
+          assert s["roccaPendiceQaSiteMergeProposals"]==1, (
+            "Rocca Pendice: seven source sectors must stay joinable without including the distant gym")
+          assert s["candidateNamesFromSourceFalesiaAndSectors"] >= 1
+          print("Second-stage QA passed; site proposals are review-only")
+          PY
       - name: Remove derived database after QA; never upload original index as artifact
         if: always()
         run: rm -f build/climbing-site-dryrun/national.sqlite
@@ -116,5 +141,6 @@ jobs:
           path: |
             build/climbing-site-dryrun/report.json
             build/climbing-site-dryrun/candidates.geojson
+            build/climbing-site-dryrun/site-refinement.json
           if-no-files-found: warn
           retention-days: 14
