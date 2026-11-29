@@ -1,7 +1,9 @@
 """Official CAI subsection discovery: identity and hierarchy are never guessed."""
 import unittest
+from unittest.mock import patch
 from scripts.discover_cai_subsections_v1 import (
-    ALLOWED_HOSTS, TARGET_2025, build, entries_from_html, normalized_name, source_ok
+    ALLOWED_HOSTS, TARGET_2025, build, entries_from_html,
+    fetch_with_coverage_retry, normalized_name, source_ok
 )
 
 SAT = {"url": "https://www.sat.tn.it/sezioni/", "mode": "sat_local_sections",
@@ -131,6 +133,32 @@ class CaiSubsectionDiscoveryTests(unittest.TestCase):
                      ' sulle escursioni e sul turismo locale</p>'
                      '<p>Sezione di Catanzaro</p>')
         self.assertEqual(entries_from_html(unrelated, src), [])
+
+    def test_soft_200_undercoverage_retried_once_and_not_promoted(self):
+        src = dict(SAT, minimumCount=2)
+        empty = "<html><h1>Sezioni SAT</h1></html>"
+        with patch("scripts.discover_cai_subsections_v1.fetch",
+                   side_effect=[empty, SAT_HTML]) as client:
+            with patch("scripts.discover_cai_subsections_v1.time.sleep") as delay:
+                recovered = fetch_with_coverage_retry(src)
+        self.assertEqual(recovered, SAT_HTML)
+        self.assertEqual(client.call_count, 2)
+        delay.assert_called_once_with(1)
+        with patch("scripts.discover_cai_subsections_v1.fetch",
+                   side_effect=[empty, empty]) as client:
+            with patch("scripts.discover_cai_subsections_v1.time.sleep"):
+                still_degraded = fetch_with_coverage_retry(src)
+        self.assertEqual(client.call_count, 2)
+        self.assertFalse(build([src], {src["url"]: still_degraded}, AT)
+                         ["quality"]["allSourceFloorsPassed"])
+
+    def test_healthy_source_does_not_retry(self):
+        with patch("scripts.discover_cai_subsections_v1.fetch",
+                   return_value=SAT_HTML) as client:
+            with patch("scripts.discover_cai_subsections_v1.time.sleep") as delay:
+                self.assertEqual(fetch_with_coverage_retry(SAT), SAT_HTML)
+        client.assert_called_once()
+        delay.assert_not_called()
 
     def test_all_candidates_remain_nonpublishable_and_uncoded(self):
         sources = [SAT, BRESCIA, CALABRIA]
