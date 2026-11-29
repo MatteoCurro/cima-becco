@@ -4,6 +4,8 @@ on:
     paths:
       - 'scripts/discover_cai_public_directory_v1.py'
       - 'tests/test_discover_cai_public_directory_v1.py'
+      - 'scripts/reconcile_cai_office_geopoints_v1.py'
+      - 'tests/test_reconcile_cai_office_geopoints_v1.py'
       - '.github/workflows/pilot-cai-public-directory-v1.yml'
       - 'docs/CAI_PUBLIC_DIRECTORY_PRIMARY_V1.md'
   workflow_dispatch:
@@ -25,8 +27,9 @@ jobs:
         run: python -m pip install --disable-pip-version-check beautifulsoup4==4.12.3
       - name: Pure offline parser + boundary tests
         run: |
-          python -m py_compile scripts/discover_cai_public_directory_v1.py
+          python -m py_compile scripts/discover_cai_public_directory_v1.py scripts/reconcile_cai_office_geopoints_v1.py
           python -m unittest discover -s tests -p 'test_discover_cai_public_directory_v1.py' -v
+          python -m unittest discover -s tests -p 'test_reconcile_cai_office_geopoints_v1.py' -v
   publicly-rendered-pilot:
     needs: offline
     runs-on: ubuntu-latest
