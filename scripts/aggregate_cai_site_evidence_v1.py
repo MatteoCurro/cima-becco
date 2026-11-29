@@ -48,11 +48,22 @@ def aggregate(g0, shards, existing=None):
         elif row.get("evidence") is not None:
             raise ValueError("Unverified row smuggled a G1 witness")
     all_proofs = {x["organizationId"]: x for x in verified}
+    preserved = 0
+    skipped_http = 0
     for vetted in (existing or {}).get("organizations", []):
         key = vetted.get("organizationId")
-        if key not in source_ids or not vetted.get("identityVerified"):
-            raise ValueError("Existing editorial seed not in verified national G0")
-        all_proofs[key] = vetted  # Editorial seed always overrides bare G1
+        if (key not in source_ids or vetted.get("identityVerified") is not True
+                or vetted.get("headOfficeConfirmed") is not True
+                or vetted.get("officialSiteVerified") is not True):
+            raise ValueError("Previous CAI evidence not independently identity/office verified")
+        # Initial CAI run also recorded some HTTP-only witnesses; the
+        # canonical G1/G2 builder correctly refused them. HTTPS is required.
+        if not str(vetted.get("sourceUrl", "")).startswith("https://"):
+            skipped_http += 1
+            continue
+        if key not in all_proofs or (vetted.get("editorial") and vetted.get("historyFactsVerified")):
+            all_proofs[key] = vetted
+            preserved += 1
     return {
         "evidence": {"schemaVersion": "cai-organization-editorial-evidence-v1",
                      "organizations": [all_proofs[k] for k in sorted(all_proofs)]},
@@ -61,8 +72,10 @@ def aggregate(g0, shards, existing=None):
             "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "g0Verified": 533, "independentSiteFullyVerified": len(verified),
             "vettedEditorialSeeds": len((existing or {}).get("organizations", [])),
+            "previousIndependentEvidenceRetained": preserved,
+            "previousHttpWitnessesNotPromoted": skipped_http,
             "totalEvidenceRecords": len(all_proofs),
-            "awaitingG1Review": 533 - len(verified),
+            "awaitingG1Review": 533 - len(all_proofs),
             "publishAllowed": False, "seoIndexable": False,
             "quality": {
                 "strictG1SourceOnly": True,
@@ -72,7 +85,7 @@ def aggregate(g0, shards, existing=None):
             "unverifiedQueue": [
                 {"organizationId":k, "status":observed[k].get("status"),
                  "sourceWebsiteChecked":observed[k].get("sourceWebsiteChecked")}
-                for k in sorted(source_ids) if k not in {x["organizationId"] for x in verified}
+                for k in sorted(source_ids) if k not in all_proofs
             ]
         }
     }
