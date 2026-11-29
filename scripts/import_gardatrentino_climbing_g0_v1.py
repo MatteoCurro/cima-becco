@@ -50,6 +50,7 @@ class VisibleText(HTMLParser):
         self.headings = []
         self.h1 = False
         self.h1parts = []
+        self.h1start = None
         self.words = []
 
     def handle_starttag(self, tag, attrs):
@@ -58,12 +59,13 @@ class VisibleText(HTMLParser):
         if tag == "h1" and not self.hidden:
             self.h1 = True
             self.h1parts = []
+            self.h1start = len(self.words)
 
     def handle_endtag(self, tag):
         if tag == "h1" and self.h1:
             val = " ".join(self.h1parts).strip()
             if val:
-                self.headings.append(val)
+                self.headings.append((val,self.h1start))
             self.h1 = False
         if tag in ("script", "style", "noscript", "svg") and self.hidden:
             self.hidden -= 1
@@ -95,17 +97,19 @@ def parse_one(html, source_id, checked):
     text = VisibleText()
     text.feed(html)
     # Extraction starts after the actual official h1, never a site's global menu.
-    heading = next((h for h in text.headings if h.lower().startswith("falesia ")), None)
-    if not heading:
+    target = next(((h,offset) for h,offset in text.headings
+                   if h.lower().startswith("falesia ")), None)
+    if not target:
         return None, "missing_falesia_heading"
+    heading, start_index = target
     normalized_heading = re.sub(r"^falesia\s+", "", heading, flags=re.I).strip()
     if normalized_heading.casefold() != expected_name.casefold():
         return None, "official_name_mismatch"
-    full = " ".join(text.words)
-    start = full.find(heading)
-    if start < 0:
+    # Index taken from the actual H1 node; not an earlier <title>, menu or
+    # a suggested neighbouring crag of the same name.
+    page = " ".join(text.words[start_index:])[:12000]
+    if not page.startswith(heading):
         return None, "missing_heading_text"
-    page = full[start:start + 12000]
     # The "Period of opening" field belongs to THIS crag, not a suggested place.
     status_start = re.search(r"Periodo\s+d.apertura\b", page, flags=re.I)
     if not status_start:
