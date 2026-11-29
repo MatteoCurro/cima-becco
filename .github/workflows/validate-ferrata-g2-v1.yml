@@ -79,7 +79,7 @@ jobs:
           base=Path('dist')
           d=json.loads(Path('public/data/atlas/ferrata-dossiers-v1.json').read_text())
           refs={row['slug'] for row in d['entities']}
-          assert refs=={'gran-cir','piccolo-cir','magico-alverman-col-rodella','sas-rigais-odle','oskar-schuster-sassopiatto','meisules-mesules','tridentina-pisciadu','nives-piz-duleda','furcela-de-saslonch'}
+          assert refs=={'gran-cir','piccolo-cir','magico-alverman-col-rodella','sas-rigais-odle','oskar-schuster-sassopiatto','meisules-mesules','tridentina-pisciadu','nives-piz-duleda','furcela-de-saslonch','rio-sallagoni','che-guevara-monte-casale','ottorino-marangoni-monte-albano','rino-pisetta-dain-piccolo','colodri-colt','amicizia-cima-sat','signora-delle-acque-rio-ruzza','fausto-susatti-cima-capi'}
           index=(base/'ferrate/index.html').read_text()
           assert 'Vie ferrate documentate' in index
           sitemap=ET.parse(base/'sitemap.xml')

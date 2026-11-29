@@ -8,8 +8,13 @@ export function renderFerrataSeo({release,page,escape,crumbs,breadcrumbLd,site})
   }
   const safeStr=(v)=>typeof v==='string'?v:'';
   const sourceUrl=(entry)=>safeStr(entry.sources?.[0]?.url);
-  const allowedSource=(url,id)=>url.startsWith('https://www.valgardena.it/it/outdoor/base/outdoor/') &&
-    new RegExp('/'+id+'/$').test(url);
+  const providerSource=(url)=> {
+    const vg=/^https:\/\/www\.valgardena\.it\/it\/outdoor\/base\/outdoor\/[a-z0-9-]+\/([1-9][0-9]*)\/$/.exec(url);
+    if(vg)return {id:vg[1],key:'valGardenaOutdoor',sourceKey:'valgardena:outdoor:'+vg[1]};
+    const tr=/^https:\/\/www\.visittrentino\.info\/it\/guida\/tour\/[a-z0-9-]+_tour_([1-9][0-9]*)$/.exec(url);
+    if(tr)return {id:tr[1],key:'visitTrentinoTour',sourceKey:'visittrentino:tour:'+tr[1]};
+    return null;
+  };
   const grade=(entry)=>entry.technicalDifficulty?.originalValue;
   const numeric=(entry,key)=>Number(entry.reportedWholeTour?.[key]?.value);
   const units=(entry,key)=>safeStr(entry.reportedWholeTour?.[key]?.unit);
@@ -28,9 +33,13 @@ export function renderFerrataSeo({release,page,escape,crumbs,breadcrumbLd,site})
       entry.quality.operationalStatusVerified!==false||
       entry.quality.safetyVerified!==false||
       entry.quality.routingAllowed!==false)continue;
-    const id=safeStr(entry.sourceIds?.valGardenaOutdoor);
     const url=sourceUrl(entry);
-    if(!/^[1-9][0-9]*$/.test(id)||!allowedSource(url,id)||
+    const provider=providerSource(url);
+    const id=provider?.id||'';
+    if(!provider||!/^[1-9][0-9]*$/.test(id)||
+      entry.sourceIds?.[provider.key]!==id||
+      (provider.key==='visitTrentinoTour' && entry.sourceIds?.valGardenaOutdoor!==undefined)||
+      (provider.key==='valGardenaOutdoor' && entry.sourceIds?.visitTrentinoTour!==undefined)||
       !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.slug||'')||
       !entry.id?.startsWith('cb-ferrata-')||!entry.name||!entry.description||
       !entry.approachDescription||!entry.returnDescription||
@@ -38,18 +47,22 @@ export function renderFerrataSeo({release,page,escape,crumbs,breadcrumbLd,site})
       !/^[A-F](?:\/[A-F])?$/.test(grade(entry)||'') ||
       (grade(entry)?.includes('/') &&
        grade(entry).charCodeAt(2)!==grade(entry).charCodeAt(0)+1) ||
+      !((entry.technicalDifficulty?.sourceGradeVerbatim||'')===grade(entry) ||
+        (entry.technicalDifficulty?.sourceGradeVerbatim?.startsWith(grade(entry)+' ') &&
+        /^[A-F](?:\/[A-F])? T[1-6]$/.test(entry.technicalDifficulty.sourceGradeVerbatim)))||
       entry.geo?.point?.role!=='official_route_reference_not_ferrata_entry'||
       entry.geo?.ferrataGeometry!==null||
       !entry.textSources?.some(s=>s.sourceUrl===url)||
+      !entry.sources?.some(s=>s.id===provider?.sourceKey)||
       !Number.isFinite(entry.geo?.point?.lat)||!Number.isFinite(entry.geo?.point?.lng)||
       ["distanceKm","durationMin","gainM","lossM","highestM","lowestM"].some(key=>
         !Number.isFinite(numeric(entry,key))||numeric(entry,key)<=0 ||
         !units(entry,key) || entry.reportedWholeTour?.[key]?.sourceUrl!==url)){
       throw new Error('Ferrata SEO has invalid G2 dossier '+String(entry?.slug));
     }
-    if(allSlugs.has(entry.slug)||allSourceIds.has(id))
+    if(allSlugs.has(entry.slug)||allSourceIds.has(provider.sourceKey))
       throw new Error('Ferrata SEO collision, slug or source id: '+entry.slug);
-    allSlugs.add(entry.slug);allSourceIds.add(id);
+    allSlugs.add(entry.slug);allSourceIds.add(provider.sourceKey);
     valid.push(entry);
   }
   if(valid.length !== list.length || !valid.length)
@@ -61,7 +74,7 @@ export function renderFerrataSeo({release,page,escape,crumbs,breadcrumbLd,site})
   page({
     path:'ferrate/',
     title:'Vie ferrate documentate: difficoltà, accessi e percorsi | Cima Becco',
-    description:'Ferrate delle Dolomiti con schede documentate, grado nella scala originale, accessi e rientri verificati nella fonte. Nessuna presunzione sulla sicurezza.',
+    description:'Vie ferrate nelle Dolomiti e nel Trentino con schede documentate, grado originale, avvicinamento e rientro da fonti locali. Condizioni da verificare.',
     jsonLd:{'@context':'https://schema.org','@graph':[
       {'@type':'CollectionPage',name:'Vie ferrate documentate · Cima Becco',url:listUrl},
       breadcrumbLd([['Ferrate',listUrl]]),
@@ -97,7 +110,9 @@ export function renderFerrataSeo({release,page,escape,crumbs,breadcrumbLd,site})
           '<p>'+escape(e.description)+'</p>'+
           '<div class="cima-seo-tags"><span>GRADO '+escape(grade(e))+'</span><span>'+escape(e.technicalDifficulty.originalScale)+'</span></div>'+
           '<dl class="cima-seo-details">'+[
-            ['Difficoltà dichiarata',grade(e)+' · '+e.technicalDifficulty.sourceLabel],
+            ['Difficoltà ferrata · grado originale',grade(e)+' · '+e.technicalDifficulty.sourceLabel],
+            ...(e.technicalDifficulty.sourceGradeVerbatim!==grade(e)
+              ?[['Altra classificazione della fonte',e.technicalDifficulty.sourceGradeVerbatim.split(' ').at(-1)+' · scala distinta']]:[]),
             ['Distanza giro',fmt(numeric(e,'distanceKm'),1)+' km'],
             ['Durata giro',minuteText(numeric(e,'durationMin'))],
             ['Salita giro',fmt(numeric(e,'gainM'))+' m'],
