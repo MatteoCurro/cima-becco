@@ -53,8 +53,10 @@ class SATPerimetroTests(unittest.TestCase):
         links=imp.source_sections(first_index(),CONF["sourceFirstTrattaUrl"])
         self.assertEqual(len(links),18)
         self.assertEqual(links[1],TRATTE[1])
-        self.assertEqual(sum(len(imp.pdf_links(section_html(i),u))
-                             for i,u in TRATTE.items()),50)
+        source_links=[link for i,u in TRATTE.items()
+                      for link in imp.pdf_links(section_html(i),u)]
+        self.assertEqual(len(source_links),51)
+        self.assertEqual(len(set(source_links)),50)
         with self.assertRaisesRegex(ValueError,"18"):
             imp.source_sections(first_index().replace(b">Tratta 18",b">Sezione 18"),
                                 CONF["sourceFirstTrattaUrl"])
