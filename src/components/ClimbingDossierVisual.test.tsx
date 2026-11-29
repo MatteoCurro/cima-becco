@@ -29,7 +29,7 @@ describe('climbing details: actual reusable refuge-style editorial content',()=>
     const text=climbingSourceOverview(one,null,crag);
     expect(text).toContain('6b');
     expect(text).toContain('24 m');
-    expect(text).toContain('1 tiri dichiarati');
+    expect(text).toContain('1 tiro dichiarato');
     expect(text).toContain('Parete Sud');
     expect(text).toContain('non un attacco verificato');
     const metrics=climbingSourceMetrics(one,null);
