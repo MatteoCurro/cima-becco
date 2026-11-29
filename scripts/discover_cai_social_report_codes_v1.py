@@ -39,9 +39,12 @@ def parse_text(value):
         info={"tipo":"sezione","codice":code,"expectedName":name,
               "regionHistorical":region,"historicalSource":SOURCE,"referenceYear":2023,
               "currentIdentityVerified":False}
-        if code in parsed and parsed[code]["expectedName"].casefold()!=name.casefold():
+        prior=parsed.get(code)
+        if prior is not None and (prior["expectedName"].casefold()!=name.casefold()
+                                   or prior["regionHistorical"].casefold()!=region.casefold()):
             conflicts.append(code)
-        parsed.setdefault(code,info)
+        else:
+            parsed.setdefault(code,info)
     return sorted(parsed.values(),key=lambda x:x["codice"]),{"matchingRows":matching,
         "uniquePublishedCodes":len(parsed),"conflicts":sorted(set(conflicts)),
         "includesPadovaCode":"9220008" in parsed}

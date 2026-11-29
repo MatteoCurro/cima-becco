@@ -22,7 +22,7 @@ NOT A CODE  SEZ. VICENZA VENETO
         self.assertTrue(all(v["currentIdentityVerified"] is False for v in vals))
 
     def test_conflicting_names_detected(self):
-        _, quality=parse_text("9220008 SEZ. PADOVA VENETO 10\\n9220008 SEZ. PAVIA LOMBARDIA 11")
+        _, quality=parse_text("9220008 SEZ. PADOVA VENETO 10\n9220008 SEZ. PAVIA LOMBARDIA 11")
         self.assertEqual(quality["conflicts"],["9220008"])
 
     def test_does_not_infer_codes_from_membership_figures(self):

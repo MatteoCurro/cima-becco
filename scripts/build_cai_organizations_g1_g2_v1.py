@@ -17,13 +17,9 @@ import re
 import unicodedata
 from urllib.parse import urlparse
 try:
-    try:
     from scripts.import_cai_board_v1 import within_org_site
 except ModuleNotFoundError:
-    from import_cai_board_v1 import within_org_site
-except ModuleNotFoundError:
-    # Python invoked as `python scripts/build_cai_organizations_g1_g2_v1.py`
-    # sets sys.path[0] to scripts/, whereas unittest uses the repository root.
+    # Direct script execution sets sys.path[0] to scripts/.
     from import_cai_board_v1 import within_org_site
 
 SCHEMA = "cai-organizations-g1-g2-v1"
@@ -79,7 +75,7 @@ def board_link(data):
 
 
 def verified_media(data, org_id):
-    if not isinstance(data, dict) or data.get("organizationId") != org_id:
+    if not isinstance(data, dict) or data.get("organizationId") != org_id \\\n            or data.get("subjectVerified") is not True:
         return None, "media_subject_unverified"
     url, _ = evidence_source(data)
     if not (valid_https(data.get("url")) and data.get("kind") in MEDIA_KINDS
