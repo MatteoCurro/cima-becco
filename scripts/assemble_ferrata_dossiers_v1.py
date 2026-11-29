@@ -82,7 +82,10 @@ def _assert_profile(item):
     if item.get("geoRole") != "coordinate_reference_of_official_tour_not_technical_entrance":
         raise ValueError("Official point must never be presented as ferrata entrance")
     technical = item.get("technicalDifficulty") or {}
-    if not isinstance(technical, dict) or not isinstance(technical.get("value"), str) or technical["value"] not in "ABCDEF":
+    if not isinstance(technical, dict) or not isinstance(technical.get("value"), str) or not re.fullmatch(r"[A-F](?:/[A-F])?", technical["value"]):
+        raise ValueError("Original letter grade must be explicit")
+    parts = technical["value"].split("/")
+    if len(parts) == 2 and ord(parts[1]) != ord(parts[0]) + 1:
         raise ValueError("Original letter grade must be explicit")
     if not isinstance(technical.get("scale"), str) or not technical.get("scale"):
         raise ValueError("Technical difficulty scale must identify original provider")
@@ -144,6 +147,30 @@ def assemble(registry):
             raise ValueError(f"Duplicate ferrata {key} in release")
     for item in records:
         _assert_profile(item)
+    # Source tour variants are NOT distinct ferrata identities or extra G2 records.
+    alternate_by_slug = {}
+    used_alternate_ids = set()
+    primary_ids = {item["officialId"] for item in records}
+    for alt in registry.get("knownAlternativeTourSources", []):
+        slug = alt.get("ferrataSlug")
+        source_id = alt.get("sourceTourId")
+        url = alt.get("sourceUrl")
+        match = SOURCE.fullmatch(str(url))
+        if slug not in {item["slug"] for item in records} or not match or match.group(1) != source_id:
+            raise ValueError("Alternative tour must identify a published ferrata and exact first-party ID")
+        if source_id in primary_ids or source_id in used_alternate_ids:
+            raise ValueError("Alternative tour must not duplicate any primary or variant tour")
+        if alt.get("relation") != "same_named_ferrata_different_tour" or alt.get("publishedAsSeparateFerrata") is not False:
+            raise ValueError("Alternative tour must remain a distinct source document, not ferrata")
+        if not isinstance(alt.get("verifiedBy"), str) or len(alt["verifiedBy"]) < 50:
+            raise ValueError("Alternative-tour identity evidence missing")
+        used_alternate_ids.add(source_id)
+        alternate_by_slug.setdefault(slug, []).append({
+            "sourceTourId": source_id, "sourceUrl": url,
+            "relation": "same_named_ferrata_different_tour",
+            "evidence": alt["verifiedBy"],
+            "geometricRouteEquivalenceVerified": False,
+        })
     slugs = set(item["slug"] for item in records)
     dossier = []
     for item in sorted(records, key=lambda row: row["slug"]):
@@ -185,6 +212,7 @@ def assemble(registry):
             "reportedWholeTour": tour,
             "technicalSection": item["technicalSection"],
             "sourceNamedPlaces": item["sourceNamedPlaces"],
+            "documentedAlternativeTours": alternate_by_slug.get(item["slug"], []),
             "relations": [],  # no unverified atlas edges
             "sourceIds": {"valGardenaOutdoor": item["officialId"]},
             "sources": [{
@@ -236,7 +264,8 @@ def assemble(registry):
                    "identityG1Verified": len(dossier), "informativeG2Published": len(dossier),
                    "technicalRouteGeometriesVerified": 0,
                    "currentOpenStatusVerified": 0,
-                   "unresolvedOSMCrosswalks": sum(bool(x.get("osmReviewCandidate")) for x in dossier)},
+                   "unresolvedOSMCrosswalks": sum(bool(x.get("osmReviewCandidate")) for x in dossier),
+                   "nonduplicatedAlternativeTourDocuments": len(used_alternate_ids)},
         "entities": dossier,
     }
 
