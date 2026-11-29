@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Fail-closed, provider-isolated climbing G0 public census release.
+"""Fail-closed, source-and-cell-isolated climbing G0 public census release.
 
-A degraded OSM Overpass endpoint must not block a complete OpenBeta batch,
-and vice versa. A failed provider contributes ZERO records, including any
-partial staging output; the prior valid public data is never erased.
+A degraded OSM cell must not discard another independently complete OSM cell
+or a valid OpenBeta batch. Failed cells contribute ZERO records, never partial
+staging output; previous published source facts are always preserved.
 """
 from __future__ import annotations
 
@@ -74,29 +74,76 @@ def run_release(*, root, public_file, fixture_dir=None, checked_at=None,
     previous = read_release(public_file)
     accepted, providers = [], []
     failures = []
-    for provider, minimum in (("openbeta", min_openbeta), ("osm", min_osm)):
-        args = source_args(provider, root, fixture_dir, ts, osm_cells,
+    # OpenBeta pagination is one atomic provider window: a failed offset means
+    # no OpenBeta rows from this run, never a misleading partial inventory.
+    try:
+        args = source_args("openbeta", root, fixture_dir, ts, osm_cells,
                            openbeta_pages, page_size)
+        coverage.run(args)
+        records, report = check_source_batch("openbeta", root, min_openbeta)
+        accepted.extend(records)
+        providers.append({
+            "provider": "openbeta", "complete": True, "acceptedG0": len(records),
+            "batchCount": report["sourceBatchesSucceeded"],
+            "requestedOsmCells": [], "sourceRecordsSeen": report["sourceRecordsSeen"],
+        })
+    except (OSError, ValueError, RuntimeError, KeyError, TypeError) as err:
+        failures.append({"provider": "openbeta", "complete": False,
+                         "reason": str(err)[:360]})
+
+    # Each small Overpass geographic cell has its own independent staging and
+    # completeness gate. This is essential for scaling national coverage:
+    # temporary failure at one Overpass cell cannot erase valid neighbouring
+    # cells. OpenBeta stays separately atomic at its declared page window.
+    osm_batches = []
+    osm_seen = 0
+    for name in names:
+        cell_root = root / "osm-cells" / name
         try:
+            args = source_args("osm", cell_root, fixture_dir, ts, name,
+                               0, page_size)
             coverage.run(args)
-            records, report = check_source_batch(provider, root, minimum)
-            accepted.extend(records)
-            providers.append({
-                "provider": provider, "complete": True, "acceptedG0": len(records),
-                "batchCount": report["sourceBatchesSucceeded"],
-                "requestedOsmCells": report["requestedOsmCells"],
-                "sourceRecordsSeen": report["sourceRecordsSeen"],
-            })
+            rows, report = check_source_batch("osm", cell_root, 1)
+            osm_batches.append((name, rows))
+            osm_seen += report["sourceRecordsSeen"].get("osm", 0)
         except (OSError, ValueError, RuntimeError, KeyError, TypeError) as err:
-            failures.append({
-                "provider": provider, "complete": False,
-                "reason": str(err)[:360],
+            failures.append({"provider": "osm", "scope": name, "complete": False,
+                             "reason": str(err)[:360]})
+
+    if osm_batches:
+        # Reconcile only identical OSM source IDs; overlapping capture windows
+        # cannot manufacture two physical sites or silently change a fact.
+        osm_records, cell_review, deltas = coverage.reconcile({}, osm_batches)
+        conflicts = [r for r in cell_review if r["reason"] == "cross_batch_conflict"]
+        if conflicts:
+            failures.append({"provider": "osm", "scope": "cross_cell_identity",
+                             "complete": False,
+                             "reason": f"{len(conflicts)} contradictory OSM source IDs; require review"})
+        elif len(osm_records) < min_osm:
+            failures.append({"provider": "osm", "scope": "minimum_coverage",
+                             "complete": False,
+                             "reason": f"Only {len(osm_records)} complete OSM records; minimum {min_osm}"})
+        else:
+            accepted.extend(osm_records)
+            successful_names = [name for name, _ in osm_batches]
+            providers.append({
+                "provider": "osm", "complete": True,
+                "acceptedG0": len(osm_records), "batchCount": len(osm_batches),
+                "requestedOsmCells": successful_names,
+                "totalRequestedOsmCells": names,
+                "coverageCompleteForRequestedCells": len(successful_names) == len(names),
+                "duplicateIdsBetweenBatches": deltas["duplicateIdsBetweenBatches"],
+                "sourceRecordsSeen": {"osm": osm_seen},
             })
     audit = {
         "schemaVersion":1, "releaseChannel":"CLIMBING_SOURCE_CENSUS_MAP_G0_V1",
         "retrievedAt":ts, "providers":providers, "providerFailures":failures,
         "requestedProviders":["openbeta","osm"], "successfulProviders":len(providers),
-        "partialProviderAvailability":len(providers) != 2,
+        "partialProviderAvailability":len(providers) != 2 or bool(failures),
+        "requestedOsmCells":names,
+        "successfulOsmCells":[name for name, _ in osm_batches],
+        "osmCoverageCompleteForRequestedCells":len(osm_batches) == len(names)
+            and not any(f["provider"] == "osm" for f in failures),
         "notEntireItaly":True,
         "publishedG1":0,"publishedG2":0,"seoPagesCreated":0,
         "previousCount":len(previous["records"]) if previous else 0,
