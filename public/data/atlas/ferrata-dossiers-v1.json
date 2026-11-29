@@ -436,12 +436,12 @@
       "alerts": [],
       "aliases": [
         {
-          "lang": "it",
+          "lang": "lld",
           "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/pitla-cir-piccolo-cir/16420373/",
           "value": "Pitla Cir"
         },
         {
-          "lang": "it",
+          "lang": "de",
           "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/pitla-cir-piccolo-cir/16420373/",
           "value": "Kleine Cirspitze"
         }
@@ -645,12 +645,12 @@
       "alerts": [],
       "aliases": [
         {
-          "lang": "it",
+          "lang": "und",
           "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/sas-rigais-odle/16570835/",
           "value": "Sas Rigais"
         },
         {
-          "lang": "it",
+          "lang": "und",
           "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/sas-rigais-odle/16570835/",
           "value": "Sass Rigais"
         }
