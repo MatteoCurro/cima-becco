@@ -32,10 +32,11 @@ SEEDS = {
 }
 RETRIEVAL_AGENT = "CimaBecco-Climbing-Official-Source/0.1 (https://www.cimabecco.it)"
 STAMP = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|\+00:00)\Z")
+# Preserve source spelling of compound grades (e.g. '8b+/c', '7b/c').
+GRADE = r"[3-9][abc](?:\+(?:/[abc]\+?)?|/[3-9]?[abc]\+?)?"
 COUNT_RE = re.compile(
     r"\b(\d{1,3})\s+vie(?:\s+d.arrampicata)?\s+dal\s+"
-    r"([3-9][abcABC](?:\+|/[3-9][abcABC]\+?)?)\s+al\s+"
-    r"([3-9][abcABC](?:\+|/[3-9][abcABC]\+?)?)\b", re.IGNORECASE)
+    r"(" + GRADE + r")\s+al\s+(" + GRADE + r")(?=\s|[,.;]|$)", re.IGNORECASE)
 COUNT_GENERIC_RE = re.compile(r"\b(\d{1,3})\s+vie\b", re.IGNORECASE)
 EXPOSURE_RE = re.compile(r"\bEsposizione\s*:\s*(nord(?:[- ]?est|[- ]?ovest)?|sud(?:[- ]?est|[- ]?ovest)?|est|ovest)\b", re.IGNORECASE)
 LENGTH_RE = re.compile(r"\bLunghezza\s+vie\s*:\s*(\d{1,3})\s*/\s*(\d{1,3})\s*(?:m|mt)\b", re.IGNORECASE)
@@ -80,7 +81,7 @@ class VisibleText(HTMLParser):
 def fact(value, source, checked, *, unit=None):
     return {
         "value": value, "method": "reported", "sourceId": source["sourceId"],
-        "sourceUrl": source["url"], "licence": "Official portal facts only; no verbatim guide text",
+        "sourceUrl": source["url"], "licence": None, "usage": "source-attributed factual citation, no source prose",
         "retrievedAt": checked, "confidence": 1.0,
         **({"unit": unit} if unit else {}),
     }
