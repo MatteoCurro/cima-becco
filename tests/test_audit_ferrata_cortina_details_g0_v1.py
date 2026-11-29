@@ -60,11 +60,27 @@ class Tests(unittest.TestCase):
         self.assertEqual(d["sourceStartAsText"], "Fiames")
         self.assertEqual(d["sourceEndAsText"], "Fiames")
         self.assertEqual(d["sourceSupportPlacesAsText"], "Hotel Fiames")
+        mentions = d["sourceReferencedPlacesG0"]
+        self.assertEqual(len(mentions), 3)
+        self.assertEqual({v["sourceRole"] for v in mentions},
+                         {"tour_start_as_text", "tour_end_as_text", "support_place_mentioned"})
+        self.assertTrue(all(v["canonicalEntityId"] is None and not v["routingAllowed"]
+                            and not v["isTechnicalEntranceOrExit"] for v in mentions))
+        self.assertEqual(mentions[-1]["sourceName"], "Hotel Fiames")
         self.assertEqual(d["sourceTextTrailNumbersUnverifiedAsCanonicalSAT"], ["408", "417"])
         self.assertEqual(len(d["documentNavigationAdjacentArticlesNotTrailConnections"]), 2)
         self.assertFalse(d["sourceStartIsTechnicalEntranceVerified"])
         self.assertFalse(d["sourceEndIsTechnicalExitVerified"])
         self.assertFalse(d["routingAllowed"])
+
+    def test_multiple_support_places_are_separate_source_mentions_not_routes(self):
+        rows = a.source_place_mentions("Rifugio Pomedes/Rifugio Dibona", "Passo Giau",
+                                       "Rifugio Dibona, Rifugio Nuvolau")
+        self.assertEqual(len(rows), 4)
+        self.assertTrue(rows[0]["sourceTextHasAlternatives"])
+        self.assertEqual([x["sourceName"] for x in rows[2:]],
+                         ["Rifugio Dibona", "Rifugio Nuvolau"])
+        self.assertTrue(all(x["canonicalEntityId"] is None for x in rows))
 
     def test_multi_source_page_chain_and_official_listing_corroboration(self):
         pages = {
