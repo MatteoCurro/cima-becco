@@ -251,7 +251,7 @@ export function FerrataPage(){
   const [osmSourceLines,setOsmSourceLines]=useState<FerrataOsmSourceLine[]>([]);
   const [osmLoading,setOsmLoading]=useState(false);
   const [osmError,setOsmError]=useState(false);
-  const [showVieFerrate,setShowVieFerrate]=useState(false);
+  const [showVieFerrate,setShowVieFerrate]=useState(true);
   const [vieFerrateDocs,setVieFerrateDocs]=useState<VieferrateSourceG0[]>([]);
   const [vieFerrateLoading,setVieFerrateLoading]=useState(false);
   const [vieFerrateError,setVieFerrateError]=useState(false);
