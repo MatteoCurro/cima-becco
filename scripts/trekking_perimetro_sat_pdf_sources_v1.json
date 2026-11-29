@@ -12,5 +12,133 @@
   "sourceFactsMethod": "18_labeled_original_SAT_tratta_pages_and_50_individual_stage_PDF_sheets",
   "sourceLicence": "metadata-only",
   "sourceGpxStatus": "No original per-stage GPX provided by the SAT PDF stage sheets; never derive a GPS geometry from textual passages",
-  "sourceLimitations": "18 Tratte and 50 Tappe are distinct levels of decomposition. Some sections' handoffs include different places, do not assume consecutive physical continuity. PDF route tables have per-leg length/time, final totals, localities/ref; elevation gain is not directly reported, do not calculate it from intermediate altitude samples."
+  "sourceLimitations": "18 Tratte and 50 Tappe are distinct levels of decomposition. Some sections' handoffs include different places, do not assume consecutive physical continuity. PDF route tables have per-leg length/time, final totals, localities/ref; elevation gain is not directly reported, do not calculate it from intermediate altitude samples.",
+  "originalTrattaUrls": {
+    "1": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-1-da-trento-a-lavis/",
+    "2": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-2-da-lavis-a-passo-oclini/",
+    "3": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-3-da-passo-oclini-a-passo-carezza/",
+    "4": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-4-da-passo-carezza-a-passo-sella/",
+    "5": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-5-da-passo-sella-a-passo-valles/",
+    "6": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-6-da-passo-valles-a-sagron-mis/",
+    "7": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-7-da-sagron-mis-a-ospedaletto/",
+    "8": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-8-da-grigno-a-passo-vezzena/",
+    "9": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-9-da-passo-vezzena-a-lavarone/",
+    "10": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-10-da-lavarone-a-ala/",
+    "11": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-11-da-avio-a-torbole/",
+    "12": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-12-da-riva-del-garda-a-bondone-di-storo/",
+    "13": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-13-da-storo-a-daone-pracul/",
+    "14": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-14-da-malga-bissina-a-pejo/",
+    "15": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-15-da-pejo-a-malga-bordolona/",
+    "16": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-16-da-malga-bordolona-a-tret/",
+    "17": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-17-da-tret-a-mezzocorona/",
+    "18": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-18-da-mezzolombardo-a-trento/"
+  },
+  "originalTrattaSourceIndexAudit": {
+    "sourceUrl": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-1-da-trento-a-lavis/",
+    "checkedOn": "2026-11-29",
+    "method": "independently_verified_exact_labeled_navigation_links",
+    "kind": "official_18_tratta_navigation_not_50_stage_gpx",
+    "licence": "metadata-only",
+    "notes": "Le 18 Tratte identificano pagine sorgente e non singole tappe G1: è ancora necessario acquisire e verificare ciascun PDF SAT originale. Fonte HTML SAT soggetta a challenge JavaScript sui runner."
+  },
+  "originalPdfUrlsByTratta": {
+    "1": [
+      "https://www.sat.tn.it/wp-content/uploads/2022/05/Tappa-1-perimetro-del-trentino.pdf"
+    ],
+    "2": [
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-2-perimetro-del-trentino-1.pdf",
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-3-perimetro-del-trentino-1.pdf",
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-4-perimetro-del-trentino-1.pdf"
+    ],
+    "3": [
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-5-perimetro-del-trentino.pdf",
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-6-perimetro-del-trentino.pdf"
+    ],
+    "4": [
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-6-perimetro-del-trentino.pdf",
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-7-perimetro-del-trentino.pdf",
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-8-perimetro-del-trentino.pdf"
+    ],
+    "5": [
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-9-perimetro-del-trentino.pdf",
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-10-perimetro-del-trentino.pdf",
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-11-perimetro-del-trentino-1.pdf",
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-12-perimetro-del-trentino.pdf"
+    ],
+    "6": [
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-13-perimetro-del-trentino.pdf",
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-14-perimetro-del-trentino.pdf",
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-15-perimetro-del-trentino.pdf"
+    ],
+    "7": [
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-16-perimetro-del-trentino.pdf",
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-17-perimetro-del-trentino.pdf",
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-18-perimetro-del-trentino.pdf",
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-19-perimetro-del-trentino.pdf"
+    ],
+    "8": [
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-20-perimetro-del-trentino.pdf",
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-21-perimetro-del-trentino.pdf",
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-22-perimetro-del-trentino.pdf"
+    ],
+    "9": [
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-23-perimetro-del-trentino.pdf"
+    ],
+    "10": [
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-24-perimetro-del-trentino.pdf",
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-25-perimetro-del-trentino.pdf",
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-26-perimetro-del-trentino.pdf",
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-27-perimetro-del-trentino.pdf",
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-28-perimetro-del-trentino.pdf"
+    ],
+    "11": [
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-29-perimetro-del-trentino.pdf",
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-30-perimetro-del-trentino.pdf",
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-31-perimetro-del-trentino.pdf"
+    ],
+    "12": [
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-32-perimetro-del-trentino.pdf",
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-33-perimetro-del-trentino.pdf"
+    ],
+    "13": [
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-34-perimetro-del-trentino.pdf",
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-35-perimetro-del-trentino.pdf"
+    ],
+    "14": [
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-36-perimetro-del-trentino.pdf",
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-37-perimetro-del-trentino.pdf",
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-38-perimetro-del-trentino.pdf"
+    ],
+    "15": [
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-39-perimetro-del-trentino.pdf",
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-40-perimetro-del-trentino.pdf",
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-41-perimetro-del-trentino.pdf"
+    ],
+    "16": [
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-42-perimetro-del-trentino.pdf",
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-43-perimetro-del-trentino.pdf",
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-44-perimetro-del-trentino.pdf"
+    ],
+    "17": [
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-45-perimetro-del-trentino.pdf",
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-46-perimetro-del-trentino.pdf",
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-47-perimetro-del-trentino.pdf",
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-48-perimetro-del-trentino.pdf"
+    ],
+    "18": [
+      "https://www.sat.tn.it/wp-content/uploads/2022/06/Tappa-49-perimetro-del-trentino.pdf",
+      "https://www.sat.tn.it/wp-content/uploads/2022/08/Tappa-50-perimetro-del-trentino.pdf"
+    ]
+  },
+  "originalPdfStageUrlAudit": {
+    "source": "18 independent linked original SAT Tratta pages",
+    "index": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-1-da-trento-a-lavis/",
+    "checkedOn": "2026-11-29",
+    "method": "exact_original_SAT_Scarica_la_scheda_href_audit",
+    "countUniqueOriginalStagePdfs": 50,
+    "countLinksAcrossSections": 51,
+    "repeatedOriginalStageId": 6,
+    "licence": "metadata-only",
+    "note": "La Tappa 6 compare in due Tratte; è una singola scheda SAT, non due tappe. Gli URL sono sorgenti documentate ma non certificano che i byte PDF siano disponibili in tutti i runner. G1 solo dopo parsing e controlli originali."
+  }
 }

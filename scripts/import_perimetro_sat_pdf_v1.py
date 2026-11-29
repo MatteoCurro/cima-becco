@@ -45,6 +45,39 @@ def source_sections(page,source):
         raise ValueError("Perimetro source does not document 18 uniquely named Tratta links")
     return listing
 
+def verified_sections_snapshot(doc,today):
+    """Recover exact official Tratta URLs, never PDF or guessed stage IDs.
+
+    SAT occasionally serves a JS challenge to Actions despite the original
+    18-page navigation being publicly available. A fresh independently
+    audited URL table preserves source discovery without pretending the
+    index was fetched or that any source PDF has been inspected.
+    """
+    audit=doc.get("originalTrattaSourceIndexAudit") or {}
+    if (audit.get("method")!="independently_verified_exact_labeled_navigation_links"
+            or audit.get("sourceUrl")!=doc.get("sourceFirstTrattaUrl")):
+        raise ValueError("No independently audited SAT Tratta source index")
+    last=date.fromisoformat(audit["checkedOn"])
+    if last>today or (today-last).days>180:
+        raise ValueError("SAT audited Tratta source index has expired")
+    urls=doc.get("originalTrattaUrls") or {}
+    if len(urls)!=18 or set(urls)!=set(map(str,range(1,19))):
+        raise ValueError("SAT index snapshot missing one of 18 labeled Tratte")
+    prefix="/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/"
+    found={}
+    for n in range(1,19):
+        url=urls[str(n)]
+        part=urlparse(url)
+        if (part.scheme!="https" or part.hostname not in ("www.sat.tn.it","sat.tn.it")
+                or part.query or part.fragment or not part.path.startswith(prefix)
+                or not re.fullmatch(r"tratta-"+str(n)+r"-[a-z0-9-]+/",part.path[len(prefix):])):
+            raise ValueError("SAT Tratta "+str(n)+" URL fails exact identity/host checks")
+        found[n]=url
+    if len(set(found.values()))!=18:
+        raise ValueError("SAT source index contains repeated Tratta URL")
+    return found
+
+
 def pdf_links(raw,section_url):
     """Each Tratta source page displays 1+ 'Scarica la scheda' PDF links."""
     links=[]
@@ -59,6 +92,48 @@ def pdf_links(raw,section_url):
     if not links:
         raise ValueError("No original SAT PDF stage sheet in this Tratta page")
     return links
+
+def verified_pdf_href_snapshot(doc,tratta,today):
+    """Use exact original 'Scarica la scheda' SAT hrefs only when independently
+    audited and fresh. This source link record is never a PDF parsing result.
+    Every individual PDF still must be retrieved and validated to become G1.
+    """
+    audit=doc.get("originalPdfStageUrlAudit") or {}
+    if audit.get("method")!="exact_original_SAT_Scarica_la_scheda_href_audit":
+        raise ValueError("No independently audited SAT original PDF href index")
+    checked=date.fromisoformat(audit["checkedOn"])
+    if checked>today or (today-checked).days>180:
+        raise ValueError("Original SAT PDF href index expired")
+    groups=doc.get("originalPdfUrlsByTratta") or {}
+    if len(groups)!=18 or set(groups)!=set(map(str,range(1,19))):
+        raise ValueError("Original SAT PDF index is missing 18 Tratte")
+    allurls=[];identities={}
+    for n in range(1,19):
+        urls=groups[str(n)]
+        if not isinstance(urls,list) or not urls:
+            raise ValueError("Original SAT PDF index lacks Tratta "+str(n))
+        if len(urls)!=len(set(urls)):
+            raise ValueError("Original SAT PDF href repeated within one Tratta")
+        for url in urls:
+            parsed=urlparse(url)
+            match=re.fullmatch(r"Tappa-(\d{1,2})-perimetro-del-trentino(?:-1)?\.pdf",parsed.path.rsplit("/",1)[-1],re.I)
+            if (parsed.scheme!="https" or parsed.hostname not in ("www.sat.tn.it","sat.tn.it")
+                    or parsed.query or parsed.fragment or not PDF_ALLOWED.fullmatch(parsed.path)
+                    or not match or not (1<=int(match.group(1))<=50)):
+                raise ValueError("Original SAT PDF source href fails independent host/stage identity")
+            stage=int(match.group(1))
+            if stage in identities and identities[stage]!=url:
+                raise ValueError("Original SAT Tappa "+str(stage)+" has divergent PDF source URLs")
+            identities[stage]=url
+            allurls.append(url)
+    if set(identities)!=set(range(1,51)) or len(allurls)!=51:
+        raise ValueError("Original SAT PDF source index is not 50 unique stages/51 original links")
+    duplicates={n:sum(1 for url in allurls if url==href)
+                for n,href in identities.items() if allurls.count(href)>1}
+    if duplicates!={6:2}:
+        raise ValueError("Only original SAT Tappa 6 may occur in two Tratte")
+    return groups[str(tratta)]
+
 
 def extract_pdf(raw):
     if not raw.startswith(b"%PDF"):
@@ -94,30 +169,44 @@ def stage_from_pdf(text,url,tratta,checked_on=None):
     if len(pair)!=2 or not all(2<=len(clean(x))<=115 for x in pair):
         raise ValueError("SAT PDF stage has ambiguous departure/arrival in original heading")
     start,end=[clean(x) for x in pair]
-    first=text.split("Descrizione percorso:",1)[0]
-    if len(first)==len(text):
-        first=re.split(r"(?m)^\s*(?:La (?:prima|seconda|terza)|Il percorso|Descrizione)(?:\s+tappa)?\s",text,maxsplit=1)[0]
-    if len(first)>8500:
-        first=first[:8500]
-    # 16.400 means 16,400 meters, 5.20 means 5 h 20 minutes.
-    # Examine only stand-alone source totals before narrative prose.
+    # Original SAT sheets differ in layout: many place the technical
+    # locality/distance/time table AFTER the narrative and "Particolarità".
+    # Never assume the numbers are in the first paragraph. Identify the
+    # source's explicitly labeled LOCALITA/QUOTA/LUNGHEZZA/ORE table instead.
+    lines=text.splitlines()
+    headers=[i for i,line in enumerate(lines) if
+             "localita" in norm(line) and "quota" in norm(line)
+             and "lunghezza" in norm(line) and "ore" in norm(line)]
+    if not headers:
+        raise ValueError("No SAT source technical locality/time table header")
     candidates=[]
-    for line in first.splitlines():
-        words=clean(line)
-        if not words:continue
-        m=re.fullmatch(r"(?:Totale\s*)?(\d{1,3}(?:\.\d{3})+|\d{4,5})\s+(\d{1,2})\.(\d{2})",words,re.I)
-        if m and int(m.group(3))<60:
-            meters=int(m.group(1).replace(".",""))
-            minutes=int(m.group(2))*60+int(m.group(3))
-            if 300<=meters<=55000 and 10<=minutes<=1500:
-                candidates.append((meters,minutes))
+    totals_rx=re.compile(r"(?:Totale\s*)?(\d{1,3}(?:\.\d{3})+|\d{4,5})\s+(\d{1,2})\.(\d{2})",re.I)
+    technical=[]
+    for index in headers:
+        table=[]
+        for line in lines[index+1:index+85]:
+            value=clean(line)
+            if (not value or
+                    (re.search(r"\b(?:Particolarit[àa]|Descrizione\s+percorso)\s*:",value,re.I) and table)):
+                break
+            table.append(value)
+            m=totals_rx.fullmatch(value)
+            if m and int(m.group(3))<60:
+                meters=int(m.group(1).replace(".",""))
+                minutes=int(m.group(2))*60+int(m.group(3))
+                if 300<=meters<=55000 and 10<=minutes<=1500:
+                    candidates.append((meters,minutes))
+                    # Keep only the source technical rows, not the narrative
+                    # or a second, unrelated route's values.
+                    technical.extend(table)
+                    break
     if not candidates:
         raise ValueError("No exact distance/time summary total in SAT PDF technical panel")
-    meters,minutes=candidates[-1]
+    if len(set(candidates))!=1:
+        raise ValueError("Conflicting technical totals in original SAT stage PDF")
+    meters,minutes=candidates[0]
     intermediate=[]
-    # Separate names in the source's locality rows, never map by proximity.
-    for line in first.splitlines():
-        line=clean(line)
+    for line in technical:
         m=re.match(r"^(.{3,110}?)\s+(\d{2,4})\s+(?:(?://|[A-Za-z]?\d{3}[A-Za-z]?))\s+(?://|\d{1,3}(?:\.\d{3})*|\d{2,5})\s*(?:\d+\.\d{2})?\s*$",line)
         if not m:continue
         place=clean(m.group(1))
@@ -161,15 +250,37 @@ def run(fetcher,cached=None,registry=REGISTRY,today=None,max_new_pdfs=50):
         sections=source_sections(fetcher(doc["sourceFirstTrattaUrl"]),
                                  doc["sourceFirstTrattaUrl"])
     except Exception as exc:
-        issues.append("Perimetro Tratta index: "+str(exc))
-        return ({slug:sorted(old.values(),key=lambda r:r["number"])} if old else {}),issues
+        issues.append("Perimetro live Tratta index unavailable: "+str(exc))
+        try:
+            sections=verified_sections_snapshot(doc,today)
+            issues.append("Perimetro Tratta index recovered from dated exact SAT source hrefs; "
+                          "individual PDF details remain mandatory")
+        except Exception as snapshot_exc:
+            issues.append("Perimetro source URL snapshot rejected: "+str(snapshot_exc))
+            return ({slug:sorted(old.values(),key=lambda r:r["number"])}
+                    if old else {}),issues
     pending=[]
     for number,url in sections.items():
         try:
             links=pdf_links(fetcher(url),url)
+            # Reconcile all genuinely parsed source hrefs with the
+            # independently audited original link set, never silently
+            # accept a changed filename as the same stage.
+            if doc.get("originalPdfUrlsByTratta"):
+                expected=verified_pdf_href_snapshot(doc,number,today)
+                if set(links)!=set(expected):
+                    raise ValueError("Original SAT Tratta PDF links changed from checked source index")
             pending.extend((number,link) for link in links)
         except Exception as exc:
             issues.append(f"Perimetro Tratta {number}: "+str(exc))
+            try:
+                exact=verified_pdf_href_snapshot(doc,number,today)
+                pending.extend((number,link) for link in exact)
+                issues.append(f"Perimetro Tratta {number}: exact original PDF hrefs "
+                              "recovered from dated source-link audit; PDF G1 not assumed")
+            except Exception as audit_exc:
+                issues.append(f"Perimetro Tratta {number}: source PDF href audit rejected: "
+                              +str(audit_exc))
     pending=list(dict.fromkeys(pending))
     # Dedupe source hrefs across Tratta pages. A source PDF must never
     # silently acquire a made-up stage ID based on its filename.
