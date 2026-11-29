@@ -3,14 +3,18 @@ name: Ferrate - censimento OSM regionale esplicito G0 (17 dossier)
 on:
   push:
     branches:
+      - main
       - 'feat/ferrata-regional-osm-explicit-ways-*'
     paths:
+      - 'public/data/atlas/ferrata-dossiers-v1.json'
+      - 'data/snapshots/ferrata-osm-regional-way-evidence-2026-11-29-g0.json'
       - 'scripts/audit_ferrata_osm_regions_g0_v1.py'
       - 'tests/test_audit_ferrata_osm_regions_g0_v1.py'
       - '.github/workflows/ferrata-regional-osm-discovery-g0-v1.yml'
   pull_request:
     branches: [main]
     paths:
+      - 'data/snapshots/ferrata-osm-regional-way-evidence-2026-11-29-g0.json'
       - 'scripts/audit_ferrata_osm_regions_g0_v1.py'
       - 'tests/test_audit_ferrata_osm_regions_g0_v1.py'
       - '.github/workflows/ferrata-regional-osm-discovery-g0-v1.yml'
