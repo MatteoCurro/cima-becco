@@ -144,7 +144,8 @@ def homepage_section_history(text, year, section_name):
         + r"\b|\b" + re.escape(section)
         + r"(?:\s+[a-z0-9]+){0,3}\s+sezione\b)"
     )
-    founded = (r"(?:fondata|costituita|nata|nasce|fondazione\s+della\s+sezione|"\n               r"costituzione\s+della\s+sezione|nascita\s+della\s+sezione)")
+    founded = (r"(?:fondata|costituita|nata|nasce|fondazione\s+della\s+sezione|"
+               r"costituzione\s+della\s+sezione|nascita\s+della\s+sezione)")
     documented = (
         re.search(marker + r".{0,95}\b" + founded
                   + r"\b.{0,55}\b" + str(year) + r"\b", body)
