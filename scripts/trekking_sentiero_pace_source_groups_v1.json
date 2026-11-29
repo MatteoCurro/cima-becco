@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0",
+  "sourceEdition": "visittrentino-editorial-35-source-tour-links",
+  "sourcePublisher": "Trentino Marketing / VisitTrentino",
+  "sourceCheckedOn": "2026-11-29",
+  "expectedPublishedTourCards": 35,
+  "sourceMain": "https://www.visittrentino.info/it/esperienze/trekking-ed-escursioni/sentiero-della-pace",
+  "sourceProgramme": "https://museomitag.it/2024/sentiero-della-pace-una-nuova-guida-sul-sito-di-visit-trentino-26706/",
+  "stageGroups": [
+    {
+      "groupId": "1+2",
+      "officialDescription": "Tonale-Adamello e Val Rendena/Giudicarie/Concei",
+      "sourceUrl": "https://www.visittrentino.info/it/articoli/trekking-ed-escursioni/sentiero-della-pace-primo-secondo-tratto",
+      "expectedCardLinks": 8,
+      "requiresExpertAlpineSkills": true
+    },
+    {
+      "groupId": "3",
+      "sourceUrl": "https://www.visittrentino.info/it/articoli/trekking-ed-escursioni/sentiero-della-pace-terzo-tratto",
+      "expectedCardLinks": 3
+    },
+    {
+      "groupId": "4",
+      "sourceUrl": "https://www.visittrentino.info/it/articoli/trekking-ed-escursioni/sentiero-della-pace-quarto-tratto",
+      "expectedCardLinks": 9,
+      "containsSplitLegs": true
+    },
+    {
+      "groupId": "5",
+      "sourceUrl": "https://www.visittrentino.info/it/articoli/trekking-ed-escursioni/sentiero-della-pace-quinto-tratto",
+      "expectedCardLinks": 4
+    },
+    {
+      "groupId": "6",
+      "sourceUrl": "https://www.visittrentino.info/it/articoli/trekking-ed-escursioni/sentiero-della-pace-sesto-tratto",
+      "expectedCardLinks": 8,
+      "containsSourceVariations": true
+    },
+    {
+      "groupId": "7",
+      "sourceUrl": "https://www.visittrentino.info/it/articoli/trekking-ed-escursioni/sentiero-della-pace-settimo-tratto",
+      "expectedCardLinks": 3,
+      "containsSourceVariations": true
+    }
+  ],
+  "qualityNotes": [
+    "Edizione VisitTrentino: alcune tappe sono varianti del Sentiero della Pace storico; non equiparare a geometria ufficiale dell'intero itinerario.",
+    "Prime 2 tratte richiedono esperienza e attrezzature alpinistiche secondo fonte.",
+    "35 link di schede itinerario non implicano 35 geometrie GPX scaricabili né 35 pernottamenti confermati."
+  ]
+}
