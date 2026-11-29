@@ -1,0 +1,281 @@
+{
+  "schemaVersion": "1.0",
+  "releaseChannel": "FERRATA_CORTINA_OFFICIAL_TOUR_FACTS_G0_V1",
+  "qualityGate": "G0",
+  "retrievedAt": "2026-11-29",
+  "sourceRun": "https://github.com/MatteoCurro/cima-becco/actions/runs/46245541071",
+  "description": "Source-fact replay only, not a technical ferrata or source text republication. Duration, ascent, descent and altitude are properties of official TOUR; no route/cable length or safety proof.",
+  "fields": [
+    "sourceArticleSlug",
+    "durationMin",
+    "gainM",
+    "lossM",
+    "altitudeM",
+    "startAsText",
+    "endAsText",
+    "supportPlacesAsText"
+  ],
+  "facts": [
+    [
+      "sentiero-attrezzato-astaldi",
+      105,
+      280,
+      280,
+      2303,
+      "Rifugio Dibona",
+      "Rifugio Dibona",
+      "Rifugio Dibona, Rifugio Pomedes"
+    ],
+    [
+      "sentiero-attrezzato-dei-kaiserjager",
+      210,
+      647,
+      647,
+      2778,
+      "Passo Falzarego",
+      "Passo Falzarego",
+      null
+    ],
+    [
+      "sentiero-attrezzato-galleria-del-lagazuoi",
+      210,
+      639,
+      647,
+      2752,
+      "Rifugio Lagazuoi",
+      "Passo Falzarego",
+      "Rifugio Lagazuoi"
+    ],
+    [
+      "sentiero-della-pace-vallon-bianco",
+      450,
+      1120,
+      1120,
+      2688,
+      "Capanna Alpina",
+      "Capanna Alpina",
+      null
+    ],
+    [
+      "via-ferrata-averau",
+      150,
+      394,
+      394,
+      2649,
+      "Rifugio Averau",
+      "Rifugio Averau",
+      "Rifugio Nuvolau, Rifugio Averau, Rifugio Scoiattoli"
+    ],
+    [
+      "via-ferrata-cascate-di-fanes-giovanni-barbara",
+      240,
+      500,
+      500,
+      1480,
+      "Pian De Loa",
+      "Pian De Loa",
+      "Hotel Fiames"
+    ],
+    [
+      "via-ferrata-degli-alpini-col-dei-bos",
+      210,
+      525,
+      525,
+      2559,
+      "Passo Falzarego",
+      "Passo Falzarego",
+      "Bar Ristorante “Da Strobel”"
+    ],
+    [
+      "via-ferrata-ettore-bovero",
+      300,
+      900,
+      900,
+      2166,
+      "Fiames",
+      "Fiames",
+      "Hotel Fiames"
+    ],
+    [
+      "via-ferrata-formenton-tofana-di-dentro",
+      300,
+      320,
+      1040,
+      3238,
+      "Funivia Freccia nel Cielo - Stazione di Cima Tofana di Mezzo",
+      "Funivia Freccia nel Cielo - Stazione di Ra Valles",
+      "Rifugio Pomedes, Rifugio Duca d’Aosta, Bar Cima Tofana, Capanna Ra Valles"
+    ],
+    [
+      "via-ferrata-furcia-rossa",
+      510,
+      1200,
+      1200,
+      2791,
+      "Capanna Alpina",
+      "Capanna Alpina",
+      "Capanna Alpina, Malga Gran Fanes, Bivacco della Pace"
+    ],
+    [
+      "via-ferrata-gianni-aglio",
+      240,
+      780,
+      50,
+      3244,
+      "Capanna Ra Valles",
+      "Cima Tofana di Mezzo",
+      "Capanna Ra Valles, Bar Cima Tofana"
+    ],
+    [
+      "via-ferrata-ivano-dibona",
+      540,
+      1300,
+      1720,
+      3008,
+      "Rifugio Son Forca",
+      "Ospitale",
+      "Rifugio Son Forca, Bivacco Buffa di Perrero, Rifugio Ospitale"
+    ],
+    [
+      "via-ferrata-lipella-tofana-di-rozes",
+      480,
+      1400,
+      1400,
+      3225,
+      "Rifugio Dibona",
+      "Rifugio Dibona",
+      "Rifugio Dibona, Rifugio Giussani"
+    ],
+    [
+      "via-ferrata-marino-bianchi",
+      300,
+      1000,
+      1000,
+      3154,
+      "Rifugio Son Forca",
+      "Rifugio Son Forca",
+      "Rifugio Son Forca"
+    ],
+    [
+      "via-ferrata-olivieri-alla-punta-anna",
+      240,
+      430,
+      430,
+      2731,
+      "Rifugio Pomedes/Rifugio Dibona",
+      "Rifugio Pomedes/Rifugio Dibona",
+      "Rifugio Dibona, Rifugio Pomedes, Rifugio Giussani, Rifugio Duca d'Aosta, Capanna Ra Valles"
+    ],
+    [
+      "via-ferrata-ra-bujela",
+      105,
+      262,
+      null,
+      2260,
+      "Rifugio Duca d'Aosta",
+      "Rifugio Duca d'Aosta",
+      "Rifugio Duca d'Aosta, Rifugio Pomedes"
+    ],
+    [
+      "via-ferrata-ra-gusela",
+      180,
+      420,
+      420,
+      2575,
+      "Passo Giau",
+      "Passo Giau",
+      "Malga Giau, Ristorante Passo Giau, Rifugio Fedare, Rifugio Nuvolau, Rifugio Averau"
+    ],
+    [
+      "via-ferrata-ra-pegna",
+      105,
+      247,
+      null,
+      2000,
+      "Rifugio Duca d’Aosta",
+      "Rifugio Duca d’Aosta",
+      "Rifugio Duca d’Aosta, Rifugio Pomedes"
+    ],
+    [
+      "via-ferrata-rene-de-pol",
+      360,
+      1150,
+      1150,
+      2385,
+      "Ospitale",
+      "Ospitale",
+      "Rifugio Ospitale"
+    ],
+    [
+      "via-ferrata-scala-del-minighel",
+      300,
+      850,
+      850,
+      2080,
+      "Rifugio Dibona",
+      "Rifugio Dibona",
+      "Rifugio Giussani, Rifugio Dibona"
+    ],
+    [
+      "via-ferrata-sci-club-18",
+      240,
+      720,
+      null,
+      2123,
+      "Mandres (Funivia Faloria)",
+      "Rifugio Faloria",
+      "Rifugio Faloria"
+    ],
+    [
+      "via-ferrata-sottotenente-fusetti",
+      120,
+      204,
+      204,
+      2319,
+      "Museo Forte Tre Sassi - Passo Valparola",
+      "Museo Forte Tre Sassi - Passo Valparola",
+      "Rifugio Valparola, Passo Falzarego bar"
+    ],
+    [
+      "via-ferrata-strobel-punta-fiames",
+      300,
+      950,
+      950,
+      2240,
+      "Fiames",
+      "Fiames",
+      "Hotel Fiames"
+    ],
+    [
+      "via-ferrata-terza-cengia-del-pomagagnon",
+      300,
+      1000,
+      1000,
+      2301,
+      "Ospedale Codivilla-Putti",
+      "Ospedale Codivilla-Putti",
+      null
+    ],
+    [
+      "via-ferrata-tomaselli",
+      360,
+      770,
+      870,
+      2980,
+      "Rifugio Lagazuoi",
+      "Passo Falzarego",
+      "Passo Falzarego, Rifugio Lagazuoi"
+    ],
+    [
+      "via-ferrata-vandelli",
+      480,
+      null,
+      580,
+      2360,
+      "Passo Tre Croci",
+      "Passo Tre Croci",
+      null
+    ]
+  ],
+  "rights": "Simple factual observations with original source URLs resolved from source identity snapshot; no original descriptions/media"
+}
