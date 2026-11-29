@@ -122,10 +122,14 @@ jobs:
             fi
             git commit -m 'data(cai): publish current 533 official G0 section browse list, no dossiers'
             if git push origin HEAD:main; then
-              echo 'Current G0 source list committed. Normal Pages deploy will follow.'
+              echo 'Current G0 source list committed; explicit Pages dispatch follows.'
               exit 0
             fi
             echo "Concurrent mountain importer update; retry against new main ($attempt)"
             sleep "$((attempt*2))"
           done
           exit 1
+      - name: Deploy current verified source directory and all existing G1/G2 dossiers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
