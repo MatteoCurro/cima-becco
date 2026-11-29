@@ -70,7 +70,44 @@ jobs:
           print("BBOX_CANDIDATES_TOTAL",db.execute("select count(*) from climbing_features where lat between 36 and 48 and lon between 6 and 19").fetchone()[0])
           db.close()
           PY
-      - name: Retain only schema and aggregate audit in Actions logs
+      - name: Import all Italian named graded routes with explicit OSM crag link, G0 only
+        run: |
+          python -m unittest discover -s tests -p test_import_openclimbing_sqlite_routes_v1.py -v
+          python scripts/import_openclimbing_sqlite_routes_v1.py \
+            --sqlite build/climbing-rich-pilot/openclimbing.sqlite \
+            --output build/climbing-rich-pilot/openclimbing-route-rich-g0.json \
+            --audit-output build/climbing-rich-pilot/openclimbing-audit.json \
+            --review-output build/climbing-rich-pilot/openclimbing-review.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("build/climbing-rich-pilot/openclimbing-route-rich-g0.json")
+          d=json.loads(p.read_text())
+          assert d["sourceRoutesSeen"] >= 2000,d["sourceRoutesSeen"]
+          assert d["sourceRoutesWithGrade"] >= 1800,d["sourceRoutesWithGrade"]
+          assert d["routesLinkedToExplicitCrag"] >= 50,d["routesLinkedToExplicitCrag"]
+          assert d["richCragCount"] >= 10,d["richCragCount"]
+          assert d["isPublishedG2"] is False and d["seoIndexable"] is False
+          assert all(r["parentSourceId"] and r["name"] and r["gradeReported"] for r in d["routes"])
+          print("VERIFIED_REAL_ITALY",json.dumps({
+            "routesSeen":d["sourceRoutesSeen"],
+            "routesWithGrade":d["sourceRoutesWithGrade"],
+            "richCrags":d["richCragCount"],
+            "routesAttachedToExactOSMParent":d["routesLinkedToExplicitCrag"]
+          }))
+          PY
+      - name: Retain import projection and QA reports (never the source SQLite)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: climbing-rich-italy-source-g0-audit
+          path: |
+            build/climbing-rich-pilot/openclimbing-route-rich-g0.json
+            build/climbing-rich-pilot/openclimbing-audit.json
+            build/climbing-rich-pilot/openclimbing-review.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Remove upstream SQLite with unrelated user tables before end
         if: always()
         run: rm -f build/climbing-rich-pilot/openclimbing.sqlite
 
