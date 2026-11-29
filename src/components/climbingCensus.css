@@ -1,0 +1,13 @@
+/* §13 G0 census: local presentation only. Shared 42/58 workspace is unchanged. */
+.cb-climbing-census-disclaimer{margin:0 0 15px;padding:11px 12px;border-left:3px solid #b0004d;background:#f4f2e9;color:#385c4a;font:500 12px/1.5 'Space Grotesk',sans-serif}
+.cb-climbing-census-disclaimer strong{color:#9f0048}
+.cb-climbing-census-card .cb-explore-card-select{display:block;width:100%;min-height:150px}
+.cb-climbing-census-card .cb-explore-card-body{min-height:150px}
+.cb-climbing-census-card .cb-explore-card-facts{margin-top:6px}
+.cb-climbing-census-card .cb-explore-card-facts strong{font-size:13px}
+.cb-climbing-census-locator{font:600 10px/1.4 'Space Grotesk',sans-serif;color:#63766a}
+.cb-climbing-map-preview{position:absolute;left:16px;bottom:50px;z-index:12;display:flex;flex-direction:column;gap:8px;max-width:calc(100% - 32px);width:min(360px,95%);background:#fff;border:1px solid #cbdccb;border-radius:12px;padding:15px 46px 14px 16px;box-shadow:0 10px 32px #142f254a;color:#1b4432}
+.cb-climbing-map-preview strong{font:850 20px/1.2 'Bricolage Grotesque',sans-serif;overflow-wrap:anywhere}
+.cb-climbing-map-preview span{font:600 11px/1.4 'Space Grotesk',sans-serif}
+.cb-climbing-map-preview a{font:750 12px/1.4 'Space Grotesk',sans-serif;color:#b0004d;text-decoration:none}
+@media(max-width:880px){.cb-climbing-map-preview{bottom:80px}}
