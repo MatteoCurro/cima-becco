@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'scripts/import_cai_organizations_v1.py'
+      - 'scripts/probe_cai_rest_v1.py'
       - 'scripts/cai_organization_known_codes_v1.json'
       - 'tests/test_import_cai_organizations_v1.py'
       - '.github/workflows/pilot-cai-organizations-g0-v1.yml'
@@ -27,7 +28,7 @@ jobs:
           python-version: '3.12'
       - name: Syntax and offline regression gates
         run: |
-          python -m py_compile scripts/import_cai_organizations_v1.py
+          python -m py_compile scripts/import_cai_organizations_v1.py scripts/probe_cai_rest_v1.py
           python -m unittest discover -s tests -p 'test_import_cai_organizations_v1.py' -v
 
   bounded-cai-pilot:
@@ -65,6 +66,9 @@ jobs:
           assert record['ownedFacilities'] == record['managedTrails'] == []
           print('CAI G0 pilot passed; no atlas publication.')
           PY
+      - name: Discover official CAI REST v2 list and subsection response shapes (audit only)
+        run: |
+          python scripts/probe_cai_rest_v1.py             --output build/cai-organizations-g0-v1/rest-probe.json
       - name: Upload minimized audit only (14 days)
         if: always()
         uses: actions/upload-artifact@v4
