@@ -67,8 +67,9 @@ class AltaVia9Test(unittest.TestCase):
 
     def test_source_outage_cannot_erase_previous_verified_rows(self):
         rows=av9.parse_edition(fixture(),DOC)
+        stale=[{**r,"sourceLastVerifiedOn":"2025-01-01"} for r in rows]
         def blocked(url):raise OSError("rate limited")
-        saved,errors=av9.run(blocked,{"alta-via-dolomiti-9":rows})
+        saved,errors=av9.run(blocked,{"alta-via-dolomiti-9":stale})
         self.assertEqual(len(saved["alta-via-dolomiti-9"]),21)
         self.assertTrue(errors)
 
