@@ -8,6 +8,7 @@ import argparse
 import json
 import math
 import re
+import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 from urllib.parse import quote
@@ -29,6 +30,11 @@ def dist_km(a, b):
 
 def fact(row,key):
     return row.get(key) is not None and row.get(key) != "" and row.get(key) != []
+
+def normalized_name(name):
+    unaccented="".join(ch for ch in unicodedata.normalize("NFKD",name or "")
+                       if not unicodedata.combining(ch))
+    return re.sub(r"[^a-z0-9]+"," ",unaccented.lower()).strip()
 
 def source_tag(row,*keys):
     tags = row.get("originalSourceTags") or {}
@@ -142,6 +148,39 @@ def audit(inv,ob):
         "parentIdentityVerified":count(ob_routes,lambda r:r.get("parentIdentityVerified") is True)
     }
 
+    # Two nationwide, reusable and reviewable structural anomaly detectors:
+    # 1) A SOURCE route whose name explicitly starts with "Settore".
+    # 2) Same named OSM route and OSM crag within 300m.
+    # These are candidates, never automatic type conversions or parent edges.
+    sectors_as_routes=[r for r in route if re.match(
+        r"^\\s*(?:settore|sector)\\b",r.get("name") or "",re.I)]
+    sectors_as_crags=[r for r in crags if re.match(
+        r"^\\s*(?:settore|sector)\\b",r.get("name") or "",re.I)]
+    crags_by_name=defaultdict(list)
+    for r in crags:
+        key=normalized_name(r.get("name"))
+        if key:crags_by_name[key].append(r)
+    same_name_pairs=[]
+    for route_rec in route:
+        key=normalized_name(route_rec.get("name"))
+        if not key:continue
+        for other in crags_by_name.get(key,()):
+            distance=dist_km(route_rec,other)
+            if distance<=0.3:
+                same_name_pairs.append({
+                    "route":details(route_rec),"crag":details(other),
+                    "distanceKm":round(distance,3)})
+    same_name_pairs.sort(key=lambda p:(p["distanceKm"],p["route"]["id"]))
+    structure_candidates={
+        "routeNamedExplicitSector":len(sectors_as_routes),
+        "cragNamedExplicitSector":len(sectors_as_crags),
+        "cragNamedSectorWithoutAnyParent":count(sectors_as_crags,
+            lambda r:not r.get("uniqueCragParentSourceIds")
+            and not r.get("uniqueAreaParentSourceIds")),
+        "sameNamedRouteAndCragWithin300m":len(same_name_pairs),
+        "routeNamedSectorExamples":[details(r) for r in sectors_as_routes[:18]],
+        "crossTypeDuplicateExamples":same_name_pairs[:20],
+        "reviewOnlyNoAutomaticMerging":True}
     matches=[]
     for r in records:
         if r["sourceKind"] not in ("area","crag","route"):continue
@@ -164,7 +203,7 @@ def audit(inv,ob):
            "OSMRoutes":len(route),"routeTopTechnical":kinds["route_top"],
            "OpenBetaRoutes":len(ob_routes)},
        "routeFields":route_cov,"cragAndAreaFields":place_cov,
-       "openBetaFields":ob_cov,
+       "openBetaFields":ob_cov,"structureCandidates":structure_candidates,
        "hierarchy":{"areas":kinds["area"],"crags":kinds["crag"],
            "candidateNestedCragsTotal":place_cov["nestedCragSectorCandidates"],
            "verifiedSectorIdentities":place_cov["verifiedSectorIdentities"],
