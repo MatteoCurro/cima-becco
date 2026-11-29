@@ -170,6 +170,7 @@ export function ClimbingCensusPage(){
               const linked=grouped?.linked??[];
               const possible=grouped?.possible??[];
               const children=grouped?.childCrags??[];
+              const childAreas=grouped?.childAreas??[];
               const richCrag=richById.get(r.id);
               return <li key={r.id}
               className={'cb-explore-card cb-climbing-census-card'+(r.id===selectedId?' is-selected':'')}>
@@ -184,10 +185,11 @@ export function ClimbingCensusPage(){
                     {r.routesCountReported!=null&&<span><strong>{fmt(r.routesCountReported)}</strong><small>Vie dichiarate</small></span>}
                     {r.exposureReported&&<span><strong>{r.exposureReported}</strong><small>Esposizione (fonte)</small></span>}
                   </span>
-                  {(linked.length>0||possible.length>0||children.length>0)&&<span className="cb-climbing-rich-badge">
+                  {(linked.length>0||possible.length>0||children.length>0||childAreas.length>0)&&<span className="cb-climbing-rich-badge">
                     {fmt(linked.length)} vie collegate dalla fonte (anche senza grado)
                     {possible.length>0&&<> · {fmt(possible.length)} collegamenti incerti</>}
-                    {children.length>0&&<> · {fmt(children.length)} pareti/settori candidati</>}
+                    {children.length>0&&<> · {fmt(children.length)} {r.kind==='area'?'falesie collegate':'pareti/settori candidati'}</>}
+                    {childAreas.length>0&&<> · {fmt(childAreas.length)} sottoaree</>}
                     {richCrag?.gradeRangeOfCensusedRoutes&&<>
                       {' · '}gradi disponibili: {richCrag.gradeRangeOfCensusedRoutes.min}
                       {'–'}{richCrag.gradeRangeOfCensusedRoutes.max}
@@ -197,7 +199,7 @@ export function ClimbingCensusPage(){
                   <span className="cb-climbing-census-locator">Posizione indicativa · non punto d’accesso</span>
                 </span>
               </button>
-              {(linked.length>0||possible.length>0||children.length>0)&&<details className="cb-climbing-routes-details">
+              {(linked.length>0||possible.length>0||children.length>0||childAreas.length>0)&&<details className="cb-climbing-routes-details">
                 <summary>Vie e organizzazione OSM: {fmt(linked.length)} collegate
                   {possible.length>0&&<> · {fmt(possible.length)} da verificare</>}
                 </summary>
@@ -205,12 +207,23 @@ export function ClimbingCensusPage(){
                   nome o grado. Gli ID rimangono stabili per successivi arricchimenti.
                   Grado assente non significa via facile; il censimento non certifica accesso o sicurezza.</p>
                 {children.length>0&&<div className="cb-climbing-child-crags">
-                  <strong>Pareti/settori subordinati nella fonte (identità da verificare)</strong>
+                  <strong>{r.kind==='area'
+                    ? 'Falesie collegate alla zona nelle relazioni OSM'
+                    : 'Pareti o possibili settori subordinati (identità da verificare)'}</strong>
                   <ul>{children.map(child=><li key={child.id}>
                     <a href={child.sourceUrl} target="_blank" rel="noreferrer">
                       {child.name||'Parete senza nome · '+child.id.replace('osm:','')}
                     </a>
                     <small>Relazione OSM dichiarata</small>
+                  </li>)}</ul>
+                </div>}
+                {childAreas.length>0&&<div className="cb-climbing-child-crags">
+                  <strong>Sottoaree presenti nella gerarchia OSM</strong>
+                  <ul>{childAreas.map(area=><li key={area.id}>
+                    <a href={area.sourceUrl} target="_blank" rel="noreferrer">
+                      {area.name||'Area senza nome · '+area.id.replace('osm:','')}
+                    </a>
+                    <small>Appartenenza dichiarata dalla fonte</small>
                   </li>)}</ul>
                 </div>}
                 {linked.length>0&&<ul>
