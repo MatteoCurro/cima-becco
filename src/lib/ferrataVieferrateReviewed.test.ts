@@ -3,7 +3,7 @@ import initial from '../../public/data/atlas/ferrata-vieferrate-reviewed-v1.json
 import {verifyReviewedVieferrateRelease} from './ferrataVieferrateReviewed';
 
 const example={
-  status:'published',
+  status:'published',kind:'equipped_trail',
   sourceId:'vieferrate:article:07f891dac32d76e19e99',
   sourceUrl:'https://www.vieferrate.it/pag-relazioni/abruzzo/106-gran-sasso/229-ventricini.html',
   canonicalId:'cb-ferrata-9001',
@@ -42,6 +42,7 @@ describe('Reviewed VieFerrate publication gate',()=>{
   });
   it('rejects source-only G0, missing geography and unsafe routing',()=>{
     expect(()=>verifyReviewedVieferrateRelease(wrap([{...example,qualityGate:'G0'}]))).toThrow();
+    expect(()=>verifyReviewedVieferrateRelease(wrap([{...example,kind:'unknown'}]))).toThrow();
     expect(()=>verifyReviewedVieferrateRelease(wrap([{...example,geo:null}]))).toThrow();
     expect(()=>verifyReviewedVieferrateRelease(wrap([{...example,routingAllowed:true}]))).toThrow();
   });

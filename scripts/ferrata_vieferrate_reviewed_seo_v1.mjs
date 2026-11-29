@@ -16,7 +16,7 @@ export function renderReviewedVieFerrateSeo({release,knownSlugs,page,escape,crum
       urls=evidence.map(z=>z?.url).filter(z=>typeof z==='string');
       independent=urls.some(z=>{try{return !['www.vieferrate.it','vieferrate.it'].includes(new URL(z).hostname)}catch{return false}});
     }
-    if(x?.status!=='published'||x?.qualityGate!=='G2'||x?.seoIndexable!==true||
+    if(x?.status!=='published'||!['ferrata','equipped_trail'].includes(x.kind)||x?.qualityGate!=='G2'||x?.seoIndexable!==true||
       x?.routingAllowed!==false||!x?.checkedAt||
       !/^vieferrate:article:[0-9a-f]{20}$/.test(x.sourceId||'')||
       !/^https:\/\/www\.vieferrate\.it\/pag-relazioni\/[a-z0-9/-]+\.html$/i.test(src)||
@@ -43,7 +43,7 @@ export function renderReviewedVieFerrateSeo({release,knownSlugs,page,escape,crum
       geo.role==='technical_waypoint'?'punto tecnico documentato':'riferimento geografico (non attacco)';
     page({
       path:'ferrate/'+x.slug+'/',
-      title:x.name+' · Caratteristiche, accesso e rientro | Cima Becco',
+      title:x.name+' · '+(x.kind==='equipped_trail'?'Sentiero attrezzato':'Via ferrata')+' | Cima Becco',
       description:x.editorial.summary.slice(0,230),
       noindex:false,
       jsonLd:{'@context':'https://schema.org','@graph':[
@@ -52,7 +52,7 @@ export function renderReviewedVieFerrateSeo({release,knownSlugs,page,escape,crum
         breadcrumbLd([['Ferrate',site+'/ferrate/'],[x.name,url]]),
       ]},
       body:crumbs([['Ferrate',site+'/ferrate/'],[x.name]])+
-        '<article class="cima-seo-trail"><div class="cima-seo-eyebrow">VIA FERRATA · DOSSIER INFORMATIVO G2</div>'+
+        '<article class="cima-seo-trail"><div class="cima-seo-eyebrow">'+(x.kind==='equipped_trail'?'SENTIERO ATTREZZATO':'VIA FERRATA')+' · DOSSIER INFORMATIVO G2</div>'+
         '<h1>'+escape(x.name)+'</h1><p class="cima-seo-lead">'+escape(x.editorial.summary)+'</p>'+
         '<p>'+escape(graded)+' · '+escape(role)+'</p>'+
         '<h2>La ferrata</h2><p>'+escape(x.editorial.ferrata)+'</p>'+

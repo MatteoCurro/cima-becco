@@ -2,6 +2,7 @@
 export interface ReviewedVieferrate {
   sourceId: string;
   status: 'published';
+  kind: 'ferrata'|'equipped_trail';
   sourceUrl: string;
   checkedAt: string;
   canonicalId: string;
@@ -33,7 +34,7 @@ const external=(url:string)=>{try{return new URL(url).hostname!=='www.vieferrate
 function validReviewed(v:unknown):v is ReviewedVieferrate{
   if(!v||typeof v!=='object')return false;
   const x=v as Partial<ReviewedVieferrate>;
-  if(x.status!=='published'||x.qualityGate!=='G2'||x.seoIndexable!==true||x.routingAllowed!==false||
+  if(x.status!=='published'||(x.kind!=='ferrata'&&x.kind!=='equipped_trail')||x.qualityGate!=='G2'||x.seoIndexable!==true||x.routingAllowed!==false||
     !x.sourceId||!ID.test(x.sourceId)||!x.sourceUrl||!SOURCE.test(x.sourceUrl)||
     !x.canonicalId?.startsWith('cb-ferrata-')||!x.slug||!SLUG.test(x.slug)||
     !x.name||x.name.length<4||!x.checkedAt)return false;

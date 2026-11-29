@@ -198,7 +198,7 @@ function ReviewedFerrataDetail({entry}:{entry:ReviewedVieferrate}){
             Un riferimento cartografico non è una traccia percorribile e non certifica l'integrità delle attrezzature.</p>
         </section>}>
         <header className="cb-location-hero"><div className="cb-location-hero-copy">
-          <span className="cb-atlas-kind">VIA FERRATA · DOSSIER INFORMATIVO G2</span>
+          <span className="cb-atlas-kind">{entry.kind==='equipped_trail'?'SENTIERO ATTREZZATO':'VIA FERRATA'} · DOSSIER INFORMATIVO G2</span>
           <h1>{entry.name}</h1>
           <p className="cb-location-lead">{entry.editorial.summary}</p>
           <div className="cb-location-actions">
@@ -420,7 +420,7 @@ export function FerrataPage(){
         </li>)}{reviewedMatches.filter(e=>!matches.some(m=>m.slug===e.slug)).map(item=><li key={item.sourceId}>
           <a href={ferrataHref(item.slug)}>
             <span className="cb-ferrata-grade">{item.facts.originalGrade||'G2'}</span>
-            <span><strong>{item.name}</strong><small>VieFerrate.it · posizione verificata</small>
+            <span><strong>{item.name}</strong><small>{item.kind==='equipped_trail'?'Sentiero attrezzato':'Via ferrata'} · VieFerrate.it · posizione verificata</small>
               <span>{item.editorial.summary}</span></span>
           </a>
         </li>)}</ul>

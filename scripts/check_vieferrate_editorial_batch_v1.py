@@ -66,6 +66,7 @@ def verify_ledger(ledger, sources):
 
 def verify_published(sid, item):
     assert item.get("canonicalId", "").startswith("cb-ferrata-"), sid
+    assert item.get("kind") in {"ferrata", "equipped_trail"}, "ferrata vs sentiero attrezzato must be explicit"
     assert SLUG.fullmatch(item.get("slug", "")), sid
     assert len(item.get("name", "")) >= 4, sid
     identity = item.get("identityEvidence") or []
