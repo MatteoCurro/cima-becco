@@ -129,7 +129,7 @@ def parse_detail(row,body,checked_on=None):
     if not (stage_matches(departure,expected_start) and
             stage_matches(arrival,expected_end)):
         raise ValueError("TMB technical endpoints contradict independent stage title")
-    m=re.search(r"\\b(\\d{1,2}):([0-5]\\d)\\b",duration)
+    m=re.search(r"\b(\d{1,2}):([0-5]\d)\b",duration)
     if not m or 60*int(m.group(1))+int(m.group(2))!=row["reportedDurationMinutes"]:
         raise ValueError("TMB detail forward duration differs from official stage index")
     # Different wording of stage 10: the numbered source-index table starts
