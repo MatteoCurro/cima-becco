@@ -73,8 +73,18 @@ class OfficialDirectoryTests(unittest.TestCase):
         self.assertFalse(known_cai_url("https://evil.invalid/section"))
         self.assertIsNone(exact_cai_code("https://www.cai.it/?codice=9220008"))
         self.assertIsNone(exact_cai_code("https://www.cai.it/?codice=notreal&tipo=sezione"))
-        self.assertEqual(exact_cai_code("https://www.cai.it/?codice=9220008&tipo=sezione"),
-                         {"tipo": "sezione", "codice": "9220008"})
+        self.assertIsNone(exact_cai_code("https://www.cai.it/?codice=9220008&tipo=sezione"))
+        self.assertEqual(exact_cai_code(
+            "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9220008"),
+            {"tipo": "sezione", "codice": "9220008"})
+        self.assertEqual(exact_cai_code(
+            "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sottosezione?codice=1234567"),
+            {"tipo": "sottosezione", "codice": "1234567"})
+        self.assertIsNone(exact_cai_code(
+            "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9220008&tipo=sottosezione"))
+        self.assertEqual(exact_cai_code(
+            "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220008&tipo=sezione"),
+            {"tipo": "sezione", "codice": "9220008"})
 
     def test_detect_same_identity_conflicting_contact_as_collision(self):
         duplicate = HTML.replace("</section>", "</section>", 1) + '''
