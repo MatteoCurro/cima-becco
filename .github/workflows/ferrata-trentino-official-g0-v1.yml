@@ -1,0 +1,83 @@
+name: Ferrate - audit fonti ufficiali VisitTrentino G0 (senza pubblicazione)
+
+on:
+  push:
+    branches:
+      - 'feat/ferrata-trentino-official-g0-*'
+    paths:
+      - 'scripts/ferrata_trentino_source_seeds_v1.json'
+      - 'scripts/import_ferrata_trentino_official_g0_v1.py'
+      - 'tests/test_import_ferrata_trentino_official_g0_v1.py'
+      - '.github/workflows/ferrata-trentino-official-g0-v1.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/ferrata_trentino_source_seeds_v1.json'
+      - 'scripts/import_ferrata_trentino_official_g0_v1.py'
+      - 'tests/test_import_ferrata_trentino_official_g0_v1.py'
+      - '.github/workflows/ferrata-trentino-official-g0-v1.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ferrata-trentino-source-g0-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  source-unit-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prove source-only, classificazione tecnica e deduplica
+        run: python -m unittest discover -s tests -p 'test_import_ferrata_trentino_official_g0_v1.py' -v
+      - name: Non toccare gli importatori altrui
+        run: |
+          python -m compileall -q scripts/import_ferrata_trentino_official_g0_v1.py
+          git diff --exit-code -- public/ src/ || exit 1
+  official-source-pilot:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: source-unit-tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Acquisisci solo metadati dai tour originali
+        run: |
+          python scripts/import_ferrata_trentino_official_g0_v1.py \
+            --delay 0.8 --min-retrieved 5
+      - name: Audit QA G0 e categorie non promosse
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          f=Path('build/via-ferrata-g0/trentino-official/trentino-source-candidates-g0-v1.json')
+          d=json.loads(f.read_text())
+          assert d['releaseChannel']=='TRENTINO_OFFICIAL_FERRATA_ROUTE_CANDIDATES_G0_V1'
+          assert d['published'] is False and d['seoIndexable'] is False
+          assert d['g1Promotions']==d['g2Promotions']==d['physicalFerrataIdentitiesAdded']==0
+          assert d['counts']['retrievedSourceDocuments']>=5
+          for c in d['sourceDocumentCandidates']:
+              assert len(c['sourceHtmlSha256'])==64
+              assert not c['technicalGeometryVerified']
+              assert c['qualityGate']=='G0' and not c['liveOpenStatusVerified']
+              assert not c['publishedAsFerrata']
+          print('Official source-only review queue:',d['counts'])
+          PY
+          test -z "$(git status --porcelain -- public/ src/)"
+      - name: Archivia solo source audit, fuori dalla pubblicazione
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: via-ferrata-trentino-official-g0-review
+          path: build/via-ferrata-g0/trentino-official
+          retention-days: 14
+          if-no-files-found: warn
