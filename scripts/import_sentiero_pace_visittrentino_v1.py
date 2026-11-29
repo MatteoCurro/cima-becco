@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Import the independently published 35 VisitTrentino Sentiero della Pace tour cards.
 
-The VisitTrentino edition contains splits and sometimes deviates from the
+The 35-day VisitTrentino edition currently links 34 individual tour cards.\nIt contains splits and sometimes deviates from the
 historical trail. Source identity is confirmed per group and individual URL.
 We do not infer the walk between neighboring stages, or assign third-party
 tracks by geographic proximity. Only an original explicitly linked public
@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urlparse,parse_qs
 import json
 import re
 import unicodedata
@@ -21,6 +21,7 @@ import unicodedata
 from import_trekking_stage_gpx_v1 import parse_html, clean, verified_url
 
 REGISTRY=Path(__file__).resolve().parent/"trekking_sentiero_pace_source_groups_v1.json"
+APT_GPXS=Path(__file__).resolve().parent/"trekking_sentiero_pace_external_gpx_v1.json"
 TOUR_PATH=re.compile(r"^/it/guida/(?:tour|attivita-outdoor/escursioni-a-tappe)/[^/]*_tour_\d+/?$",re.I)
 DETAIL_METRICS=("reportedDistanceKm","reportedDurationMinutes",
                 "reportedGainM","reportedLossM")
@@ -131,6 +132,39 @@ def _metric_label(text,label,parser):
                 r"Dettagli|Sintesi|Stato|Top|Responsabile)\b|$)",text,re.I)
     return parser(m.group(1)) if m else None
 
+def validate_public_outdooractive_gpx(row,url):
+    """Original GPX href must appear in provider HTML or independently
+    audited APT 'Download GPX' slot; its ID must equal this source tour.
+    Never synthesize a download URL or accept a file for a neighboring day.
+    """
+    route=re.search(r"_tour_(\d+)",row.get("sourceUrl",""),re.I)
+    p=urlparse(url)
+    q=parse_qs(p.query)
+    if (not route or p.scheme!="https" or
+        p.hostname not in ("outdooractive.com","www.outdooractive.com") or
+        p.path!="/download.tour.gpx" or
+        q.get("i")!=[route.group(1)] or len(q.get("key",[""])[0])<20 or
+        q.get("project",[""])[0] not in
+            ("api-gardatrentino","api-valdisole","api-visittrentino")):
+        raise ValueError("Public supplier GPX link is not bound to this official route ID")
+    return url
+
+def audited_external_gpx(row,distance,manifest=APT_GPXS):
+    if not manifest.is_file():return None
+    doc=json.loads(manifest.read_text(encoding="utf-8"))
+    if doc.get("schemaVersion")!="1.0":raise ValueError("Unreviewed APT GPX manifest")
+    matches=[x for x in doc["records"] if x["sourceStageId"]==row["sourceStageId"]]
+    if not matches:return None
+    if len(matches)!=1:raise ValueError("Duplicated APT stage-identity source")
+    item=matches[0]
+    original_id=re.search(r"_tour_(\d+)",row["sourceUrl"])
+    if (not original_id or item["routeId"]!=original_id.group(1) or
+         not core(item["from"])==core(row["from"]) or
+         not core(item["to"])==core(row["to"]) or
+         abs(float(item["reportedDistanceKm"])-distance)>0.5):
+        raise ValueError("APT source route ID, endpoints or distance conflicts with VisitTrentino")
+    return validate_public_outdooractive_gpx(row,item["gpxUrl"])
+
 def parse_detail(row,raw,checked_on=None):
     checked_on=checked_on or date.today().isoformat()
     header=Headings();header.feed(raw.decode("utf-8","replace"))
@@ -167,12 +201,25 @@ def parse_detail(row,raw,checked_on=None):
         # a candidate; actual geometry needs separate byte-level review.
         if p.hostname in ("visittrentino.info","www.visittrentino.info") and p.path.lower().endswith(".gpx"):
             gpx.add(u)
+        elif p.hostname in ("www.outdooractive.com","outdooractive.com") and p.path=="/download.tour.gpx":
+            try:gpx.add(validate_public_outdooractive_gpx(row,u))
+            except ValueError:pass
     out={**row,"reportedDistanceKm":distance,"reportedDurationMinutes":duration,
          "reportedGainM":gain,"reportedLossM":loss,
          "detailVerified":True,"detailCheckedOn":checked_on,
          "sourceFactsMethod":"visittrentino_individual_tour_heading_and_technical_summary"}
+    audited=audited_external_gpx(row,distance)
+    if audited:gpx.add(audited)
     if len(gpx)==1:
         out["gpxUrl"]=next(iter(gpx))
+        out["sourceGeometryCandidateMethod"]=(
+            "apt_original_download_gpx_outdooractive_id_matched"
+            if urlparse(out["gpxUrl"]).hostname in
+               ("www.outdooractive.com","outdooractive.com")
+            else "original_tour_page_explicit_gpx")
+        out["sourceGpxLicenceReview"]="Original APT public-download URL; separate reuse rights from actual GPX validity"
+    elif len(gpx)>1:
+        out["sourceGpxReviewRequired"]=True
     return out
 
 def run(fetcher,cached=None,registry=REGISTRY,today=None):
