@@ -119,10 +119,7 @@ jobs:
         continue-on-error: true
         run: |
           set -euo pipefail
-          python scripts/import_ferrata_openclimbing_italy_g0_v1.py \\
-            --sqlite build/rich-climbing/openclimbing.sqlite \\
-            --previous public/data/atlas/ferrata-openclimbing-italy-source-g0-v1.json \\
-            --out public/data/atlas/ferrata-openclimbing-italy-source-g0-v1.json
+          python scripts/import_ferrata_openclimbing_italy_g0_v1.py --sqlite build/rich-climbing/openclimbing.sqlite --previous public/data/atlas/ferrata-openclimbing-italy-source-g0-v1.json --out public/data/atlas/ferrata-openclimbing-italy-source-g0-v1.json
           python - <<'PY'
           import json
           from pathlib import Path
