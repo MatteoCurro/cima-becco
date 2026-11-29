@@ -1,15 +1,15 @@
 {
   "schemaVersion": "cai-organizations-g1-g2-v1",
-  "generatedAt": "2026-11-29T12:59:48+00:00",
+  "generatedAt": "2026-11-29T14:07:50+00:00",
   "releaseChannel": "CAI_ORGANIZATIONS_G1_G2",
   "isPublished": true,
   "releaseAudit": {
     "scope": "verified_G1_noindex_plus_prior_G2",
     "publicationApproval": "national_533_G0_G1_independent_sources_v1",
     "sourceG0Count": 533,
-    "g1Noindex": 121,
+    "g1Noindex": 122,
     "g2Indexable": 34,
-    "g0HeldOutsidePublic": 378,
+    "g0HeldOutsidePublic": 377,
     "publishedOnlyVerifiedIdentity": true,
     "officeMapPointsApproved": 0,
     "existingG2ContentPreserved": true,
@@ -8976,6 +8976,149 @@
       "verifiedHomepage": {
         "url": "https://www.cai-breno.it/",
         "checkedAt": "2026-11-29T11:10:56+00:00"
+      },
+      "boardLinks": [],
+      "boardItems": [],
+      "courseListings": [],
+      "mediaReview": [],
+      "relationsReview": [],
+      "boardReview": [],
+      "description": null
+    },
+    {
+      "id": "org:cai:sezione:9216131",
+      "organizationId": "org:cai:sezione:9216131",
+      "kind": "organization",
+      "subtype": "cai_section",
+      "name": "DONGO",
+      "displayName": "CAI DONGO",
+      "aliases": [],
+      "slug": "cai-dongo",
+      "slugAliases": [],
+      "sourceIds": {
+        "cai": {
+          "tipo": "sezione",
+          "codice": "9216131"
+        }
+      },
+      "headOffice": {
+        "officeType": "legal_office_reported",
+        "addressLines": [
+          "Via G.E. Falck 11",
+          "DONGO - 22014 (CO)"
+        ],
+        "geo": null,
+        "sourceId": "cai:sezione:9216131",
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216131&tipo=sezione",
+        "checkedAt": "2026-11-29T08:09:58+00:00"
+      },
+      "physicalOffices": [],
+      "contacts": [
+        {
+          "type": "email",
+          "value": "dongo@cai.it",
+          "sourceId": "cai:sezione:9216131",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216131&tipo=sezione",
+          "checkedAt": "2026-11-29T08:09:58+00:00"
+        },
+        {
+          "type": "pec",
+          "value": "dongo@pec.cai.it",
+          "sourceId": "cai:sezione:9216131",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216131&tipo=sezione",
+          "checkedAt": "2026-11-29T08:09:58+00:00"
+        },
+        {
+          "type": "telefono",
+          "value": "034481074",
+          "sourceId": "cai:sezione:9216131",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216131&tipo=sezione",
+          "checkedAt": "2026-11-29T08:09:58+00:00"
+        }
+      ],
+      "websites": [
+        {
+          "url": "http://www.caidongo.it",
+          "sourceId": "cai:sezione:9216131",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216131&tipo=sezione",
+          "checkedAt": "2026-11-29T08:09:58+00:00"
+        }
+      ],
+      "parentOrganizationId": null,
+      "regionalGroupId": null,
+      "affiliatedOrganizations": [],
+      "ownedFacilities": [],
+      "operatedFacilities": [],
+      "managedTrails": [],
+      "relations": [],
+      "activities": [],
+      "courses": [],
+      "events": [],
+      "institutionalMedia": [],
+      "media": [],
+      "textSources": [],
+      "facts": {
+        "regionalNameReported": {
+          "value": "Lombardia",
+          "unit": null,
+          "sourceId": "cai:sezione:9216131",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216131&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:09:58+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        },
+        "foundationYearReported": {
+          "value": 1990,
+          "unit": "year",
+          "sourceId": "cai:sezione:9216131",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216131&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:09:58+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        }
+      },
+      "factsAlternatives": [],
+      "history": null,
+      "source": {
+        "provider": "cai",
+        "sourceId": "cai:sezione:9216131",
+        "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216131&tipo=sezione",
+        "evidenceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9216131",
+        "licence": null,
+        "retrievedAt": "2026-11-29T08:09:58+00:00",
+        "officialSiteUrl": "https://www.caidongo.it"
+      },
+      "editorialStatus": "linked",
+      "quality": {
+        "gate": "G1",
+        "identityVerified": true,
+        "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
+        "headOfficeVerified": true,
+        "seoIndexable": false,
+        "publishable": true,
+        "reviewRequired": false
+      },
+      "identityEvidence": {
+        "sourceCodeFrom": "current_CAI_public_directory",
+        "directorySourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9216131",
+        "directoryCheckedAt": "2026-11-29T07:57:10+00:00",
+        "verifiedAgainstCurrentKeyedApiAt": "2026-11-29T08:09:58+00:00",
+        "crosscheck": "same_CAI_code+same_subtype+exact_name"
+      },
+      "directoryOfficeObservation": {
+        "addressReported": "Via G.e. Falck, 11 Dongo (CO) 22014",
+        "geo": null,
+        "sourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/",
+        "checkedAt": "2026-11-29T07:57:10+00:00",
+        "status": "requires_exact_office_crosscheck"
+      },
+      "verifiedHomepage": {
+        "url": "https://www.caidongo.it",
+        "checkedAt": "2026-11-29T14:02:33+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
