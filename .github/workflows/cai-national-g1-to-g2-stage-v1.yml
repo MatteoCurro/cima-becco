@@ -1,0 +1,87 @@
+name: CAI full G1-to-G2 national dossier staging
+on:
+  workflow_run:
+    workflows: ["CAI G1 national verified-site evidence pilot"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      site_run_id:
+        description: "Successful CAI G1 national verified-site evidence run ID"
+        required: true
+      g0_run_id:
+        description: "Verified 533 G0 source artifact run ID"
+        required: true
+        default: "46240238608"
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: cai-national-g1-g2-staging
+  cancel-in-progress: false
+
+jobs:
+  full-national-stage:
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - name: Use reviewed canonical CAI G1/G2 importer and strict full-set validator
+        uses: actions/checkout@v4
+        with:
+          ref: feat/cai-public-directory-map-pilot-20261129
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate existing builder and national promotion gates
+        run: |
+          python -m py_compile scripts/build_cai_organizations_g1_g2_v1.py scripts/validate_cai_national_g2_handoff_v1.py
+          python -m unittest discover -s tests -p 'test_validate_cai_national_g2_handoff_v1.py' -v
+          python -m unittest discover -s tests -p 'test_build_cai_organizations_g1_g2_v1.py' -v
+      - name: Download successfully reconciled national G0 snapshot
+        uses: actions/download-artifact@v4
+        with:
+          name: cai-current-533-g0-national-qa-and-g2-gaps
+          repository: MatteoCurro/cima-becco
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.g0_run_id || '46240238608' }}
+          path: build/cai-national-g0
+      - name: Download official independent-site G1 evidence, not unchecked HTML
+        uses: actions/download-artifact@v4
+        with:
+          name: cai-national-g1-independent-site-evidence-review
+          repository: MatteoCurro/cima-becco
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id || inputs.site_run_id }}
+          path: build/cai-independent-g1
+      - name: Validate source identities, preserve three vetted G2 and promote site-verified G1
+        run: |
+          python scripts/build_cai_organizations_g1_g2_v1.py \
+            --g0 build/cai-national-g0/normalized.json \
+            --evidence build/cai-independent-g1/evidence.json \
+            --output build/cai-national-g1-g2-stage/staging.json
+          python scripts/validate_cai_national_g2_handoff_v1.py \
+            --g0 build/cai-national-g0/normalized.json \
+            --report build/cai-national-g0/report.json \
+            --staging build/cai-national-g1-g2-stage/staging.json \
+            --output build/cai-national-g1-g2-stage/review-queue.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          stage=json.loads(Path('build/cai-national-g1-g2-stage/staging.json').read_text())
+          audit=json.loads(Path('build/cai-national-g1-g2-stage/review-queue.json').read_text())
+          assert audit['verifiedG0'] == 533 and audit['stagedG2'] >= 3
+          assert audit['stagedG1'] + audit['stagedG2'] + audit['heldForEvidence'] == 533
+          assert stage['isPublished'] is False and audit['seoPublicationAuthorized'] is False
+          print('CAI G0=>G1/G2 staging complete:',audit['stagedG1'],'G1,',audit['stagedG2'],'G2,',audit['heldForEvidence'],'held')
+          PY
+      - name: Publish a review artifact only (NO merge/deploy/SEO)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cai-national-g1-g2-staged-533-dossiers-and-queue
+          path: build/cai-national-g1-g2-stage/
+          retention-days: 14
+          if-no-files-found: warn
