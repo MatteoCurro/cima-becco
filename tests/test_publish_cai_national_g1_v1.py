@@ -67,6 +67,31 @@ class NationalG1ReleaseTests(unittest.TestCase):
         self.assertTrue(all(e["quality"]["seoIndexable"] is False for e in doc["entities"]
                             if e["quality"]["gate"] == "G1"))
 
+    def test_many_new_g2_can_replace_g1_without_false_minimum(self):
+        staged, current = fixture()
+        for e in staged["entities"][3:63]:
+            e["quality"]["gate"] = "G2"
+            e["quality"]["seoIndexable"] = True
+            e["quality"]["sourceEditorialVerified"] = True
+            e["description"] = "Fonte storica e programma sezionale specifici, con sintesi originale verificata. " * 6
+            e["textSources"] = [{
+                "sourceUrl": "https://organizzazione.cai.it/sez-test/storia/",
+                "textReuse": "original_editorial_synthesis",
+                "licence": "original_editorial",
+                "retrievedAt": AT,
+            }]
+            e["boardLinks"] = [{
+                "kind": "news",
+                "url": "https://organizzazione.cai.it/sez-test/news/",
+                "checkedAt": AT,
+            }]
+        staged["stats"]["g1"] = 41
+        staged["stats"]["g2"] = 63
+        result = release_from_staging(staged, current)
+        self.assertEqual(result["releaseAudit"]["g1Noindex"],41)
+        self.assertEqual(result["releaseAudit"]["g2Indexable"],63)
+        self.assertEqual(len(result["entities"]),104)
+
     def test_missing_one_of_533_blocks_publish(self):
         staged, current = fixture()
         staged["heldEntities"].pop()
