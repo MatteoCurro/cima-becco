@@ -29,7 +29,7 @@ export function climbingSourceOverview(
     const length=sourceRouteLength(r);
     if(length!=='Non censito')phrases.push('lunghezza riportata '+length);
     const pitches=sourcePitchesCount(r);
-    if(pitches!==null)phrases.push(pitches+' tiri dichiarati');
+    if(pitches!==null)phrases.push(pitches===1?'1 tiro dichiarato':pitches+' tiri dichiarati');
     if(parent)phrases.push('collegata secondo OpenStreetMap a '+sourceName(parent));
     return phrases.join(', ')+'. La posizione è quella dell’oggetto cartografato, non un attacco verificato.';
   }
