@@ -5,6 +5,8 @@ on:
     paths:
       - .github/workflows/release-climbing-route-rich-g0-v1.yml
       - scripts/import_openclimbing_sqlite_routes_v1.py
+      - scripts/import_openclimbing_inventory_g0_v1.py
+      - tests/test_import_openclimbing_inventory_g0_v1.py
       - scripts/import_openbeta_route_catalog_v1.py
       - tests/test_import_openclimbing_sqlite_routes_v1.py
       - tests/test_import_openbeta_route_catalog_v1.py
@@ -33,8 +35,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: |
-          python -m py_compile scripts/import_openclimbing_sqlite_routes_v1.py scripts/import_openbeta_route_catalog_v1.py
+          python -m py_compile scripts/import_openclimbing_sqlite_routes_v1.py scripts/import_openbeta_route_catalog_v1.py scripts/import_openclimbing_inventory_g0_v1.py
           python -m unittest discover -s tests -p test_import_openclimbing_sqlite_routes_v1.py -v
+          python -m unittest discover -s tests -p test_import_openclimbing_inventory_g0_v1.py -v
           python -m unittest discover -s tests -p test_import_openbeta_route_catalog_v1.py -v
 
   publish:
@@ -79,6 +82,30 @@ jobs:
           assert d["seoIndexable"] is False and d["isPublishedG2"] is False
           assert all(x["parentSourceId"] and x["name"] and x["gradeReported"] for x in d["routes"])
           print("VERIFIED_SOURCE_RICH",d["richCragCount"],len(d["routes"]))
+          PY
+      - name: Full-source OSM inventory - atomic with rich route dataset
+        id: inventory
+        if: steps.osm.outcome == 'success'
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          python scripts/import_openclimbing_inventory_g0_v1.py \
+            --sqlite build/rich-climbing/openclimbing.sqlite \
+            --previous public/data/atlas/climbing-openclimbing-all-inventory-source-g0-v1.json \
+            --output public/data/atlas/climbing-openclimbing-all-inventory-source-g0-v1.json \
+            --audit-output build/rich-climbing/full-inventory-audit.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("public/data/atlas/climbing-openclimbing-all-inventory-source-g0-v1.json").read_text())
+          assert d["sourceSnapshotCount"]>=6000,d
+          assert d["recordCount"]>=d["sourceSnapshotCount"] and d["recordCount"]==len(d["records"]),d
+          assert d["sourceTypeCounts"]["route"]>=3000,d["sourceTypeCounts"]
+          assert d["sourceTypeCounts"]["crag"]>=3000,d["sourceTypeCounts"]
+          assert d["sourceTypeCounts"]["route_top"]>=1,d["sourceTypeCounts"]
+          assert d["isPublishedG1"] is False and d["isPublishedG2"] is False
+          assert d["seoIndexable"] is False and d["individualPagesAllowed"] is False
+          print("VERIFIED_COMPLETE_SOURCE_GRAPH",d["recordCount"],d["sourceTypeCounts"])
           PY
       - name: Complete independent OpenBeta official Parquet source import
         id: ob
@@ -126,10 +153,14 @@ jobs:
         id: gate
         env:
           OSM: ${{ steps.osm.outcome }}
+          INVENTORY: ${{ steps.inventory.outcome }}
           OPENBETA: ${{ steps.ob.outcome }}
         run: |
-          echo "OSM=$OSM OpenBeta=$OPENBETA"
-          if [[ "$OSM" != success && "$OPENBETA" != success ]]; then
+          echo "OSM=$OSM completeInventory=$INVENTORY OpenBeta=$OPENBETA"
+          if [[ "$OSM" == success && "$INVENTORY" != success ]]; then
+            echo "OSM rich release has no complete inventory; reject both OSM JSONs"
+          fi
+          if [[ ! ( "$OSM" == success && "$INVENTORY" == success ) && "$OPENBETA" != success ]]; then
             echo "No complete provider; leave previous public dataset unchanged"
             exit 1
           fi
@@ -144,7 +175,10 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [[ "$OSM" == success ]]; then git add public/data/atlas/climbing-openclimbing-routes-source-g0-v1.json; fi
+          if [[ "$OSM" == success && "$INVENTORY" == success ]]; then
+            git add public/data/atlas/climbing-openclimbing-routes-source-g0-v1.json
+            git add public/data/atlas/climbing-openclimbing-all-inventory-source-g0-v1.json
+          fi
           if [[ "$OPENBETA" == success ]]; then git add public/data/atlas/climbing-openbeta-routes-source-g0-v1.json; fi
           if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           git commit -m "data(climbing): import verified Italian named graded source routes G0"
@@ -170,6 +204,7 @@ jobs:
           path: |
             build/rich-climbing/osm-audit.json
             build/rich-climbing/osm-review.json
+            build/rich-climbing/full-inventory-audit.json
             build/rich-climbing/openbeta-audit.json
           if-no-files-found: warn
           retention-days: 14
