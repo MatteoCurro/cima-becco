@@ -82,7 +82,7 @@ def _assert_profile(item):
     if item.get("geoRole") != "coordinate_reference_of_official_tour_not_technical_entrance":
         raise ValueError("Official point must never be presented as ferrata entrance")
     technical = item.get("technicalDifficulty") or {}
-    if not isinstance(technical, dict) or technical.get("value") not in "ABCDEF" or len(technical.get("value", "")) != 1:
+    if not isinstance(technical, dict) or not isinstance(technical.get("value"), str) or technical["value"] not in "ABCDEF":
         raise ValueError("Original letter grade must be explicit")
     if not isinstance(technical.get("scale"), str) or not technical.get("scale"):
         raise ValueError("Technical difficulty scale must identify original provider")
@@ -99,6 +99,15 @@ def _assert_profile(item):
         raise ValueError("Technical section contract missing")
     if any(value is not None for value in technical_section.values()):
         raise ValueError("Do not guess a ferrata technical section from the whole tour")
+    aliases = item.get("aliases")
+    if not isinstance(aliases, list) or any(
+        not isinstance(alias, dict) or
+        not isinstance(alias.get("value"), str) or
+        not alias["value"].strip() or
+        alias.get("lang") not in {"it", "de", "lld", "und"}
+        for alias in aliases
+    ):
+        raise ValueError("Language and source of each alias must be documented")
     for key, minimum in REQUIRED_TEXT.items():
         text = item.get(key)
         if not isinstance(text, str) or len(text.strip()) < minimum:
@@ -152,8 +161,9 @@ def assemble(registry):
             "slug": item["slug"],
             "slugAliases": [],
             "aliases": [
-                {"value": text, "lang": "it", "sourceUrl": item["officialUrl"]}
-                for text in item["aliases"]
+                {"value": alias["value"], "lang": alias["lang"],
+                 "sourceUrl": item["officialUrl"]}
+                for alias in item["aliases"]
             ],
             "shortSummary": item["shortSummary"],
             "description": item["description"],
