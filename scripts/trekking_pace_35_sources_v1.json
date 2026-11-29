@@ -71,13 +71,23 @@
       "trattaNumber": 6,
       "startNumber": 25,
       "stageLinksExpected": 7,
-      "sourceUrl": "https://www.visittrentino.info/it/articoli/trekking-ed-escursioni/sentiero-della-pace-sesto-tratto"
+      "sourceUrl": "https://www.visittrentino.info/it/articoli/trekking-ed-escursioni/sentiero-della-pace-sesto-tratto",
+      "sourceExceptionalTour": {
+        "number": 31,
+        "sourceUrl": "https://www.visittrentino.info/it/guida/tour/sentiero-della-pace-31-da-caoria-a-capanna-cervino_tour_804517269",
+        "sourceReason": "Il tour della tappa 31 è pubblicato anche in /it/guida/attivita-outdoor/escursioni-a-tappe/ anziché nel canonico /it/guida/tour; stesso identificativo originale 804517269."
+      }
     },
     {
       "trattaNumber": 7,
       "startNumber": 32,
       "stageLinksExpected": 3,
-      "sourceUrl": "https://www.visittrentino.info/it/articoli/trekking-ed-escursioni/sentiero-della-pace-settimo-tratto"
+      "sourceUrl": "https://www.visittrentino.info/it/articoli/trekking-ed-escursioni/sentiero-della-pace-settimo-tratto",
+      "sourceExceptionalTour": {
+        "number": 34,
+        "sourceUrl": "https://www.visittrentino.info/it/guida/tour/sentiero-della-pace-dal-passo-delle-selle-alla-val-contrin_tour_804030661",
+        "sourceReason": "Il link della tappa conclusiva della settima tratta non presenta numero nel permalink; il titolo della scheda regionale è Dal Passo delle Selle alla Val Contrin."
+      }
     }
   ],
   "finalStage": {
