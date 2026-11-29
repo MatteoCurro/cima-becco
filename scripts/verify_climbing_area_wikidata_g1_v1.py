@@ -20,7 +20,10 @@ import unicodedata
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-from import_climbing_areas_g0_v1 import coordinates
+if __package__:
+    from .import_climbing_areas_g0_v1 import coordinates
+else:
+    from import_climbing_areas_g0_v1 import coordinates
 
 QID = re.compile(r"Q[1-9]\d{0,11}\Z")
 TARGET_CLASS = "Q1640361"  # Wikidata: climbing area
