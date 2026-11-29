@@ -65,7 +65,7 @@ def collect_exact_osm_references(data: object) -> set[tuple[str, int]]:
                 if isinstance(osm, dict):
                     kind = osm.get("type")
                     oid = osm.get("id")
-                    if kind in OSM_KIN and (
+                    if kind in OSM_KINDS and (
                         isinstance(oid, int) or (
                             isinstance(oid, str) and oid.isdigit()
                         )
