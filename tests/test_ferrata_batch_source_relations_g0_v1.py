@@ -53,6 +53,27 @@ class FerrataRelationsTests(unittest.TestCase):
             self.assertFalse(row["accessibleFromVerified"])
         self.assertEqual(result["counts"]["verifiedSemanticAtlasRelations"], 0)
 
+    def test_legacy_refuge_and_bivouac_catalogues_are_review_only(self):
+        cats = self.empty_catalogues()
+        cats["refuge"] = {"schemaVersion": "1.0", "releaseChannel": "OSM_ONLY_G0",
+                          "entities": [self.target(
+                              "Rifugio Toni Demetz", "refuge", "osm:refuge:123")]}
+        cats["shelter"] = {"schemaVersion": "2.0",
+                           "releaseChannel": "CAI_OSM_BIVOUACS_SHELTERS",
+                           "entities": [self.target(
+                               "Bivacco Arcioni", "bivouac", "cai:456")]}
+        result = rel.build(self.source(), cats, checked_at="static")
+        ref = next(x for x in result["sourceMentionRows"] if x["sourceName"] == "Rifugio Toni Demetz")
+        biv = next(x for x in result["sourceMentionRows"] if x["sourceName"] == "Bivacco Arcioni")
+        self.assertEqual(ref["matchStatus"], "one_exact_name_candidate")
+        self.assertEqual(biv["matchStatus"], "one_exact_name_candidate")
+        self.assertEqual(ref["candidates"][0]["targetId"], "osm:refuge:123")
+        self.assertEqual(biv["candidates"][0]["targetId"], "cai:456")
+        self.assertFalse(ref["candidates"][0]["targetCataloguePublished"])
+        self.assertFalse(biv["candidates"][0]["targetCataloguePublished"])
+        self.assertFalse(ref["publishAsAtlasRelation"])
+        self.assertFalse(biv["publishAsAtlasRelation"])
+
     def test_ambiguous_names_keep_every_id_unpublished(self):
         cats = self.empty_catalogues()
         cats["summit"]["entities"].extend([
