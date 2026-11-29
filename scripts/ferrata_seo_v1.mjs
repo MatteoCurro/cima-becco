@@ -57,7 +57,7 @@ export function renderFerrataSeo({release,page,escape,crumbs,breadcrumbLd,site})
   valid.sort((a,b)=>a.name.localeCompare(b.name,'it'));
   const listUrl=site+'/ferrate/';
   page({
-    path:'ferrate',
+    path:'ferrate/',
     title:'Vie ferrate documentate: difficoltà, accessi e percorsi | Cima Becco',
     description:'Ferrate delle Dolomiti con schede documentate, grado nella scala originale, accessi e rientri verificati nella fonte. Nessuna presunzione sulla sicurezza.',
     jsonLd:{'@context':'https://schema.org','@graph':[
@@ -77,7 +77,7 @@ export function renderFerrataSeo({release,page,escape,crumbs,breadcrumbLd,site})
     const official=sourceUrl(e);
     const explanation='Dati del giro completo, non della sola via ferrata.';
     page({
-      path:'ferrate/'+e.slug,
+      path:'ferrate/'+e.slug+'/',
       title:e.name+' · Grado, accesso e rientro | Cima Becco',
       description:safeStr(e.shortSummary).slice(0,230),
       noindex:false,
