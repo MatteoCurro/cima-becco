@@ -345,6 +345,7 @@ export function ClimbingSourceDossier({data,kind,id,loading}:{
         {point?<AlpineAtlasMap places={refuges} kind="rifugio"
           onSelect={place=>window.location.assign(alpinePlaceLink(place))}
           naturalPoints={mapPoints}
+          naturalSourceLines={source?scene.mapLines:[]}
           fitNaturalPoints={Boolean(source&&source.sourceKind!=='route'&&
             focusedSourceId===id&&mapPoints.length>1)}
           onNaturalSelect={item=>setFocusedSourceId(item.slug)}
@@ -355,6 +356,8 @@ export function ClimbingSourceDossier({data,kind,id,loading}:{
         {point&&<div className="cb-climb-map-key" aria-label="Legenda dei punti sulla mappa">
           <span><FaIcon name="mountain" size={13}/> Falesia / area</span>
           <span><FaIcon name="route" size={13}/> Vie di fonte OSM</span>
+          {scene.mapLines.length>0&&<span><FaIcon name="route" size={13}/>
+            {scene.mapLines.length} tracciati OSM originali</span>}
           {refuges.length>0&&<span><FaIcon name="bed" size={13}/> Rifugi entro 25 km</span>}
         </div>}
         {focusIsDifferent&&<div className="cb-climb-map-selected" role="status">
@@ -368,6 +371,8 @@ export function ClimbingSourceDossier({data,kind,id,loading}:{
         </div>}
         <p className="cb-climb-map-disclaimer">I punti cartografati possono rappresentare
           il centro di geometrie OSM, non la posizione precisa degli attacchi.
+          Le linee, quando presenti, sono geometrie originali di fonte OSM,
+          non necessariamente il percorso verticale di ogni singolo tiro.
           I tiri L1, L2 e le soste sono visualizzabili soltanto se georeferenziati
           esplicitamente nella fonte: qui non vengono ricostruiti artificialmente.</p>
       </section>
