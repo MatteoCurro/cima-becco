@@ -1,5 +1,8 @@
 name: CAI full G1-to-G2 national dossier staging
 on:
+  pull_request:
+    paths:
+      - '.github/workflows/cai-national-g1-to-g2-stage-v1.yml'
   workflow_run:
     workflows: ["CAI G1 national verified-site evidence pilot"]
     types: [completed]
@@ -22,6 +25,23 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  offline:
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/cai-public-directory-map-pilot-20261129
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate canonical G1/G2 builder and 533-set audit
+        run: |
+          python -m py_compile scripts/build_cai_organizations_g1_g2_v1.py scripts/validate_cai_national_g2_handoff_v1.py
+          python -m unittest discover -s tests -p 'test_validate_cai_national_g2_handoff_v1.py' -v
+          python -m unittest discover -s tests -p 'test_build_cai_organizations_g1_g2_v1.py' -v
   full-national-stage:
     if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') }}
     runs-on: ubuntu-24.04
