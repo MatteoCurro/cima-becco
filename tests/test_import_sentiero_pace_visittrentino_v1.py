@@ -47,6 +47,10 @@ class SentieroPaceTests(unittest.TestCase):
           "https://www.visittrentino.info/it/guida/attivita-outdoor/escursioni-a-tappe/sentiero-della-pace-31-da-caoria-a-capanna-cervino_tour_804517269")
         self.assertEqual(imp.split_endpoints("Dal Rifugio Pernici a Riva del Garda"),
                          ("Rifugio Pernici","Riva del Garda"))
+        self.assertEqual(imp.split_endpoints("Dall'albergo Monterovere a Caldonazzo"),
+                         ("albergo Monterovere","Caldonazzo"))
+        self.assertEqual(imp.split_endpoints("Da Caoria all'Albergo Rifugio"),
+                         ("Caoria","Albergo Rifugio"))
         self.assertEqual(imp.split_endpoints("Da Lavarone e Luserna"),(None,None))
         altered=DOC["stageGroups"][2]
         html=index_page(altered).replace(b"scopri il percorso",b"altro testo",1)
