@@ -51,6 +51,30 @@ class IndependentSiteTests(unittest.TestCase):
         self.assertEqual(report["sourceCount"],2)
         self.assertFalse(report["publishAllowed"])
         self.assertEqual(report["records"][0]["status"],"strict_G1_candidate")
+    def test_skip_published_identities_preserves_full_shard_accounting_without_requests(self):
+        records=[record(0),record(1),record(2)]
+        calls=[]
+        def fetch(url):
+            calls.append(url)
+            return 'CAI Padova Via Gradenigo 10 Padova',url,[]
+        result=process(records,0,3,fetcher=fetch,delay=0,
+                       skip_ids={'org:cai:sezione:0','org:cai:sezione:1'})
+        self.assertEqual(result['sourceCount'],3)
+        self.assertEqual(len(result['records']),3)
+        self.assertGreaterEqual(len(calls),1)
+        self.assertTrue(all(x['status']=='published_G1_G2_proof_retained'
+                            for x in result['records'][:2]))
+        self.assertFalse(any(x.get('evidence') for x in result['records'][:2]))
+
+    def test_bounded_partial_shards_can_skip_already_verified_without_losing_rows(self):
+        records=[record(i) for i in range(4)]
+        result=process(records,2,2,fetcher=lambda u:(_ for _ in ()).throw(
+            AssertionError('Published sites must not be probed')),delay=0,
+            skip_ids={'org:cai:sezione:2','org:cai:sezione:3'})
+        self.assertEqual(result['offset'],2)
+        self.assertEqual(result['sourceCount'],2)
+        self.assertEqual({row['organizationId'] for row in result['records']},
+                         {'org:cai:sezione:2','org:cai:sezione:3'})
     def test_contact_page_can_confirm_exact_office_same_official_site(self):
         rec = record(0)
         rec["websites"]=[{"url":"https://www.caipadova.it/"}]

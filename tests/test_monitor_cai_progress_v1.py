@@ -2,7 +2,7 @@
 from datetime import datetime, timedelta, timezone
 import unittest
 
-from scripts.monitor_cai_progress_v1 import decision, G0, G2, SITE, CAI_BRANCH
+from scripts.monitor_cai_progress_v1 import decision, G0, G2, SITE, CAI_BRANCH, G0_RENEW, G2_AUDIT
 
 NOW=datetime(2026,11,29,10,0,tzinfo=timezone.utc)
 
@@ -66,5 +66,45 @@ class CaischedulerTests(unittest.TestCase):
         runs=[run(G0,111,minutes=20),run(G2,222,minutes=19),run(SITE,333,minutes=45)]
         self.assertEqual(decision(runs,NOW)["action"],"dispatch_g1")
 
+    def test_six_hour_g1_refetch_of_remaining_cai_identities(self):
+        runs=[run(G0,111,minutes=2000),run(G2,222,minutes=1900),
+              run(SITE,333,minutes=361)]
+        self.assertEqual(decision(runs,NOW,g0_held=378,g1_noindex=121)['action'],'dispatch_g1')
+    def test_new_successful_official_g0_replaces_expiring_original(self):
+        runs=[run(G0,111,minutes=2000),run(G2,222,minutes=1900),
+              run(SITE,333,minutes=120),
+              run(G0_RENEW,444,minutes=30,branch='main')]
+        response=decision(runs,NOW,g0_held=378,g1_noindex=121)
+        self.assertEqual(response['action'],'dispatch_g1')
+        self.assertEqual(response['g0RunId'],'444')
+    def test_pending_renewal_does_not_displace_valid_official_g0(self):
+        runs=[run(G0,111,minutes=2000),run(G2,222,minutes=1900),
+              run(G0_RENEW,444,status='in_progress',conclusion=None,minutes=5,branch='main')]
+        self.assertEqual(decision(runs,NOW,g0_held=378)['g0RunId'],'111')
+    def test_scheduled_g2_can_run_without_any_new_g1_promotion(self):
+        runs=[run(G0,111,minutes=2000),run(G2,222,minutes=1900),
+              run(SITE,333,minutes=60),
+              run(G2_AUDIT,555,minutes=250,branch='main')]
+        result=decision(runs,NOW,g0_held=378,g1_noindex=121)
+        self.assertEqual(result['action'],'dispatch_g2')
+    def test_recent_g2_does_not_repeat_on_ten_minute_monitor_tick(self):
+        runs=[run(G0,111,minutes=2000),run(G2,222,minutes=1900),
+              run(SITE,333,minutes=60),
+              run(G2_AUDIT,555,minutes=30,branch='main')]
+        self.assertEqual(decision(runs,NOW,g0_held=378,g1_noindex=121)['action'],'complete')
+    def test_pending_g2_prevents_duplicate_audit(self):
+        runs=[run(G0,111,minutes=2000),run(G2,222,minutes=1900),
+              run(SITE,333,minutes=60),
+              run(G2_AUDIT,555,status='in_progress',conclusion=None,minutes=5,branch='main')]
+        self.assertEqual(decision(runs,NOW,g0_held=378,g1_noindex=121)['action'],'wait')
+    def test_failed_g2_backoff_protects_official_site(self):
+        runs=[run(G0,111,minutes=2000),run(G2,222,minutes=1900),
+              run(SITE,333,minutes=60),
+              run(G2_AUDIT,555,conclusion='failure',minutes=30,branch='main')]
+        self.assertEqual(decision(runs,NOW,g0_held=378,g1_noindex=121)['action'],'blocked')
+    def test_completed_all_verified_g2_stops_enrichment(self):
+        runs=[run(G0,111,minutes=2000),run(G2,222,minutes=1900),
+              run(SITE,333,minutes=60)]
+        self.assertEqual(decision(runs,NOW,g0_held=0,g1_noindex=0)['action'],'complete')
 if __name__=="__main__":
     unittest.main()
