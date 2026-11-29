@@ -327,7 +327,7 @@ export function ClimbingCensusPage(){
           {browseCount>limit&&<button className="cb-explore-more" type="button"
             onClick={()=>setLimit(n=>n+(browseMode==='routes'?96:32))}>
             Mostra altri {Math.min(browseMode==='routes'?96:32,browseCount-limit)} record
-          </button>
+          </button>}
           {browseMode==='places'&&inventoryGraph.unresolved.length>0&&<details className="cb-climbing-openbeta-route-list">
             <summary>{fmt(inventoryGraph.unresolved.length)} vie OSM ancora da collegare con certezza</summary>
             <p>Queste vie sono state importate e conservano ID, nome (se presente),
