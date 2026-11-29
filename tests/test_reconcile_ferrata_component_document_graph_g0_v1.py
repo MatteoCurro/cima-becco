@@ -30,6 +30,12 @@ def fixture():
         "physicalFerrataWayOsmIds": [101, 102],
         "ordinaryOrUnclassifiedWayOsmIds": [200],
         "nestedRelationOsmIds": [],
+        "originalMembership": [
+            {"ordinal":0,"sourceId":"osm:way:101","originalRole":"forward","indexed":True,"sourceCategory":"ferrata_physical_candidate"},
+            {"ordinal":1,"sourceId":"osm:way:102","originalRole":"","indexed":True,"sourceCategory":"ferrata_physical_candidate"},
+            {"ordinal":2,"sourceId":"osm:way:200","originalRole":"","indexed":True,"sourceCategory":"trail_physical_candidate"},
+            {"ordinal":3,"sourceId":"osm:node:90000","originalRole":"","indexed":False,"sourceCategory":None},
+        ],
     }
     r2 = {
         "sourceId": "osm:relation:501", "osmId": 501,
@@ -39,6 +45,11 @@ def fixture():
         "physicalFerrataWayOsmIds": [103],
         "ordinaryOrUnclassifiedWayOsmIds": [300],
         "nestedRelationOsmIds": [900],
+        "originalMembership": [
+            {"ordinal":0,"sourceId":"osm:way:103","originalRole":"","indexed":True,"sourceCategory":"ferrata_physical_candidate"},
+            {"ordinal":1,"sourceId":"osm:way:300","originalRole":"","indexed":True,"sourceCategory":"trail_physical_candidate"},
+            {"ordinal":2,"sourceId":"osm:relation:900","originalRole":"","indexed":False,"sourceCategory":None},
+        ],
     }
     topo = {
         "schema": f.TOPOLOGY_SCHEMA, "qualityGate": "G0", "isPublished": False,
@@ -125,7 +136,14 @@ class ComponentDocumentCrosswalkTests(unittest.TestCase):
 
     def test_exact_source_relations_are_typed_and_not_sameas(self):
         edges=self.output["exactOsmSourceEdges"]
-        self.assertEqual(len(edges),2+2+1+1+3)
+        self.assertEqual(len(edges),10)
+        self.assertEqual(self.output["counts"]["originalRelationMemberEdgesRetained"],7)
+        self.assertTrue(any(e["from"]=="osm:relation:500" and e["to"]=="osm:way:101"
+                            and e["originalMemberRole"]=="forward"
+                            and e["originalMemberOrdinal"]==0 for e in edges))
+        self.assertTrue(any(e["to"]=="osm:node:90000"
+                            and e["kind"]=="osm_node_member_of_relation_source_only"
+                            and e["originalMemberIndexed"] is False for e in edges))
         self.assertTrue(any(e["from"]=="osm:relation:500"
                             and e["to"]=="osm:way:200"
                             and e["kind"]=="osm_relation_non_technical_or_unclassified_member"
