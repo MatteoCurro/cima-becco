@@ -30,7 +30,7 @@
       "location": "Col Rodella, tra Passo Sella e Val di Fassa",
       "technicalDifficulty": {
         "value": "C",
-        "scale": "grado letterale A–F riportato dalla scheda Val Gardena",
+        "scale": "grado letterale riportato nella scheda Val Gardena",
         "label": "Media"
       },
       "reportedTour": {
@@ -103,7 +103,7 @@
       "location": "Passo Gardena, Gruppo del Cir",
       "technicalDifficulty": {
         "value": "A",
-        "scale": "grado letterale A–F riportato dalla scheda Val Gardena",
+        "scale": "grado letterale riportato nella scheda Val Gardena",
         "label": "Facile nella scala della fonte"
       },
       "reportedTour": {
@@ -173,7 +173,7 @@
       "location": "Passo Gardena, Gruppo del Cir",
       "technicalDifficulty": {
         "value": "B",
-        "scale": "grado letterale A–F riportato dalla scheda Val Gardena",
+        "scale": "grado letterale riportato nella scheda Val Gardena",
         "label": "Facile nella scala della fonte"
       },
       "reportedTour": {
@@ -239,7 +239,7 @@
       "location": "Gruppo delle Odle, versanti Val Gardena e Val di Funes",
       "technicalDifficulty": {
         "value": "C",
-        "scale": "grado letterale A–F riportato dalla scheda Val Gardena",
+        "scale": "grado letterale riportato nella scheda Val Gardena",
         "label": "Media"
       },
       "reportedTour": {
