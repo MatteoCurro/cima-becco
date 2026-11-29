@@ -3,7 +3,7 @@
   "sourceEdition": "visittrentino-editorial-35-source-tour-links",
   "sourcePublisher": "Trentino Marketing / VisitTrentino",
   "sourceCheckedOn": "2026-11-29",
-  "expectedPublishedTourCards": 35,
+  "expectedPublishedTourCards": 34,
   "sourceMain": "https://www.visittrentino.info/it/esperienze/trekking-ed-escursioni/sentiero-della-pace",
   "sourceProgramme": "https://museomitag.it/2024/sentiero-della-pace-una-nuova-guida-sul-sito-di-visit-trentino-26706/",
   "stageGroups": [
@@ -33,7 +33,7 @@
     {
       "groupId": "6",
       "sourceUrl": "https://www.visittrentino.info/it/articoli/trekking-ed-escursioni/sentiero-della-pace-sesto-tratto",
-      "expectedCardLinks": 8,
+      "expectedCardLinks": 7,
       "containsSourceVariations": true
     },
     {
@@ -47,5 +47,7 @@
     "Edizione VisitTrentino: alcune tappe sono varianti del Sentiero della Pace storico; non equiparare a geometria ufficiale dell'intero itinerario.",
     "Prime 2 tratte richiedono esperienza e attrezzature alpinistiche secondo fonte.",
     "35 link di schede itinerario non implicano 35 geometrie GPX scaricabili né 35 pernottamenti confermati."
-  ]
+  ],
+  "publisherClaimedStages": 35,
+  "sourceStageCensusNote": "L'editore dichiara 35 tappe nell'intero cammino; le sei pagine di gruppo attualmente elencano 34 link univoci a schede Tour (8+3+9+4+7+3). Le giornate, gli spezzoni e le varianti non coincidono sempre; conservare entrambi i contatori e non inventare la 35a scheda."
 }
