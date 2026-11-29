@@ -1,7 +1,8 @@
 import {describe,expect,it} from 'vitest';
 import {climbingRouteTechnicalFacts,climbingCragTechnicalFacts,
   sourceWallHeightM,sourceBaseElevationM,sourceBoltsCount,
-  sourcePitchesCount,summarizeClimbingCragRoutes} from './climbingTechnicalMetadata';
+  sourcePitchesCount,summarizeClimbingCragRoutes,
+  sourceClimbingHazards} from './climbingTechnicalMetadata';
 import type {ClimbingOsmInventoryRecord} from './climbingRichSources';
 
 const src=(sourceKind:ClimbingOsmInventoryRecord['sourceKind'],
@@ -66,6 +67,27 @@ describe('source-only climbing details for every crag and route',()=>{
     expect(summary.longestCensusedRouteM).toBe(25);
     expect(summary.gradeGroups).toHaveLength(2);
     expect(summary.gradeGroups.find(g=>g.grade==='5.10b')?.scale).toBe('yds');
+  });
+  it('shows source-identified rockfall and bad protection without declaring current conditions',()=>{
+    const route=src('route',{'climbing:hazard:rockfall_zone':'yes',
+      'climbing:hazard:bad_protection':'yes','climbing:hazard:loose_rock':'no'});
+    const hazards=sourceClimbingHazards(route);
+    expect(hazards.map(x=>x.tag)).toEqual([
+      'climbing:hazard:bad_protection','climbing:hazard:rockfall_zone']);
+    expect(hazards.every(x=>x.reported==='yes')).toBe(true);
+    expect(sourceClimbingHazards(src('route'))).toEqual([]);
+  });
+  it('keeps original OSM crag grade ranges and inclination separate from imported route grades',()=>{
+    const crag=src('crag',{'climbing:grade:french:min':'5a',
+      'climbing:grade:french:max':'7b',
+      'climbing:inclination:slab':'yes',
+      'climbing:multipitch':'9'});
+    const facts=climbingCragTechnicalFacts(crag,summarizeClimbingCragRoutes([]),null);
+    expect(facts.find(f=>f.label==='Intervalli di gradi dichiarati dalla fonte')?.value)
+      .toContain('french: 5a – 7b');
+    expect(facts.find(f=>f.label==='Inclinazioni riportate')?.value).toContain('Placca');
+    expect(facts.find(f=>f.label==='Vie multipitch dichiarate')?.value).toBe('9');
+    expect(facts.find(f=>f.label==='Gradi documentati')?.value).toBe('0 combinazioni');
   });
   it('does not interpret malformed values as climbing facts',()=>{
     const crag=src('crag',{'ele':'1,400m approx','height':'30-100',
