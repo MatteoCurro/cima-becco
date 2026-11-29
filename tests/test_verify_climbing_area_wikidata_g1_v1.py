@@ -54,7 +54,8 @@ class IndependentWikidataTests(unittest.TestCase):
         rec = data()
         out, reason = check_entity(rec, QID, wd(), TS)
         self.assertIsNone(reason)
-        self.assertEqual(out["quality"]["gate"], "G1")
+        self.assertEqual(out["quality"]["gate"], "G0")
+        self.assertTrue(out["quality"]["g1IdentityEvidenceReady"])
         self.assertTrue(out["quality"]["crossSourceIdentityVerified"])
         self.assertFalse(out["quality"]["publishable"])
         self.assertFalse(out["quality"]["seoIndexable"])
@@ -129,7 +130,7 @@ class IndependentWikidataTests(unittest.TestCase):
         records = normalize_batch({"elements": a["elements"] + b["elements"]}, None, TS)[0]
         out, rev, rep = verify(records, [a, b], lambda _: wd(), TS)
         self.assertEqual(out, [])
-        self.assertEqual(rep["verifiedG1Staging"], 0)
+        self.assertEqual(rep["g1IdentityEvidenceReady"], 0)
         self.assertEqual(rep["wikidataEntitiesChecked"], 0)
         self.assertIn("qid_claimed_by_multiple_osm_areas", [x["reason"] for x in rev])
 
@@ -180,9 +181,10 @@ class IndependentWikidataTests(unittest.TestCase):
             self.assertEqual(b.returncode, 0, b.stderr)
             self.assertEqual(previous, {f.name: f.read_bytes() for f in out.iterdir()})
             self.assertEqual(set(previous),
-                             {"identified-g1-staging.json", "review.json", "report.json"})
+                             {"g1-identity-evidence.json", "review.json", "report.json"})
             report = json.loads(previous["report.json"])
-            self.assertEqual(report["verifiedG1Staging"], 1)
+            self.assertEqual(report["g1IdentityEvidenceReady"], 1)
+            self.assertEqual(report["publishedG1"], 0)
             self.assertEqual(report["seoPagesCreated"], 0)
 
 
