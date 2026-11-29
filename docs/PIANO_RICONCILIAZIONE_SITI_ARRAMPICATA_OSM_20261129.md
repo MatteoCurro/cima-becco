@@ -134,4 +134,4 @@ Per implementazione, NON creare un nuovo servizio live: usare un derivato SQLite
 
 **Deliverable per l'utente:** un catalogo cercabile di **siti** con nome verificato, lista settori, vie uniche (nomi/gradi originali), e mappa della zona; sotto la superficie tutti gli ID e i fatti fonte rimangono auditabili e gli elementi non riconciliati non spariscono.
 
-**Decisione:** prima dry-run, poi revisione automatici/manuali di conflitti reali, poi G1/G2. Zero cancellazioni in anticipo. La distanza di 400m è una regola di aggregazione candidata, non una prova assoluta di identità.
+**Decisione:** prima dry-run del raggruppamento adattivo, poi verifica dei conflitti reali, infine eventuale promozione G1/G2. Zero cancellazioni in anticipo. I confini dei siti derivano da parent OSM, ancore nominali e discontinuità geografiche, non da un raggio costante.
