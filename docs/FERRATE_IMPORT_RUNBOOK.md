@@ -1,0 +1,74 @@
+# Cima Becco — runbook vie ferrate (pilota G0)
+
+**Norme vincolanti:** Bibbia [§§1, 8, 12, 30–32](MODELLO_METADATI_E_LAYOUT.md), [specifica classificazione](CLASSIFICAZIONE_SENTIERI_FERRATE.md), [fonti escursionistiche](FONTI_ESCURSIONISTICHE.md), [Piano importatori](PIANO_IMPORTATORI.md). La via ferrata è già una tipologia canonica. Questo runbook non cambia i quality gate e non attribuisce certificazioni di sicurezza.
+
+## Separazione e riuso
+
+La pipeline riusa il parser e la topologia esatta dei nodi OSM del grafo fisico già sviluppato. Una way fisica, una relation OSM e un dossier di ferrata **non sono lo stesso oggetto**. La relation non prova da sola la classificazione delle sue way, né l'accessibilità di un rifugio o di una vetta. Nessuna chiamata o modifica a importatore trekking, GPX, cron esistente, catalogo pubblico o SEO.
+
+## Fonte e ambito del pilota
+
+**OSM/Overpass ODbL 1.0**; bbox limitata Val di Fassa: [46.38, 11.68, 46.45, 11.79], già usata nel progetto per l'audit SAT↔OSM. La query acquisisce way con tag esplicito di ferrata, scala specifica o denominazione ferrata/Klettersteig, con geometria, nodi, versione e timestamp; per le relation ferrata esplicite o nominate scarica **soltanto tag e membri**, mai le geometrie dei membri lontani. Non amplia automaticamente il raggio e non scarica tutte le way del Trentino.
+
+**SAT 2025**: lo snapshot locale di 1.081 record nominali storici può generare un *candidato di codice* in revisione. Una categoria storica VF o una difficoltà EEA non prova né categoria VF attuale, né identità OSM, né condizioni della ferrata. Nessuna attribuzione dei 69 record VF storici a segmenti geografici per sola vicinanza. Le ulteriori fonti da incrociare sono SAT/PAT, DIGIWAY FC1/FC2, CAI/INFOMONT e il gestore della specifica ferrata, dopo verifica di ID, geometrie, data e diritti.
+
+## Matrice di classificazione
+
+| Evidenza | Ammesso in G0 | Vietato dedurre |
+| --- | --- | --- |
+| Via ferrata dichiarata da tag originale sulla way | segmento candidato con tag, nodi e URL | certificazione CAI o sicurezza |
+| Way appartenente a relation ferrata, senza tag proprio | segmento solo candidato di relation | che tutto il segmento sia una ferrata |
+| Nome ferrata / Klettersteig | coda review nominale | categoria accertata |
+| Semplice EE/EEA o «sentiero attrezzato» | mantenere itinerario escursionistico, fuori VF | classificazione ferrata |
+| Scala tecnica OSM originale | valore, scala originale, fonte ODbL, timestamp | conversione automatica CAI/SAC |
+| Codice SAT storico corrispondente | suggerimento con anno 2025, identità non verificata | VF corrente o crosswalk |
+| Estremità con coordinate uguali ma ID nodi diversi | due nodi distinti | connessione percorribile |
+| Relation con way fuori campione | ID mancanti e geometria itinerary=null | colmare il vuoto con una linea |
+| Tag access=no/foot=private | trascrizione datata della fonte | status attuale verificato |
+ 
+Tutti gli oggetti sono G0, seoIndexable=false, safetyVerified=false, routingAllowed=false, canonicalIdentityVerified=false. Dati operativi, attrezzature, ingressi/uscite, avvicinamenti, discese, cime raggiunte, rifugi d'appoggio e panorami rimangono null/non collegati senza prova diretta.
+
+## Esecuzione
+
+Da radice progetto:
+
+~~~bash
+python -m unittest discover -s tests -p 'test_import_via_ferrata_g0_v1.py' -v
+
+# Pilota live esclusivamente manuale o su ramo isolato:
+python scripts/import_via_ferrata_g0_v1.py --fetch
+
+# Replay offline dell'originale, con timestamp di acquisizione conosciuto:
+python scripts/import_via_ferrata_g0_v1.py \
+  --source build/via-ferrata-g0/raw/ORIGINAL_SHA256.json \
+  --captured-at 2026-11-29T05:00:00+00:00
+~~~
+
+Output esclusivamente nella cartella build/via-ferrata-g0:
+
+- raw/ORIGINAL_SHA256.json: fonte originale canonica immutabile, mai rimpiazzata con uno snapshot discordante;
+- via-ferrata-candidates-g0-v1.json: segmenti e relation separati, tipologia di evidenza, geometria soltanto per le way, scala e provenienza, code SAT storiche review-only;
+- via-ferrata-audit-g0-v1.json: conteggi, checksum, bbox e stato G0.
+
+Il workflow test-via-ferrata-g0-v1.yml esegue test offline su PR e un pilota Overpass su push al ramo ferrata; archivia il campione reale per 14 giorni. Non introduce schedule. Errori HTTP/Overpass, input incompleto o troppo grande, duplicati e mancanza di candidati fermano il pilota. Qualunque output sotto public/ o data/ è rifiutato.
+
+## Gate per la successiva pubblicazione
+
+1. Verificare il primo risultato live e i falsi positivi (scala, nome, way relation, EEA, tratti misti). Conservare originale e report con SHA.
+2. Riconciliare le identità OSM/SAT/PAT/DIGIWAY/CAI con prove esplicite di **stessa ferrata** e versioni temporali, isolando i casi ambigui. Non interpretare un codice storico come corrente.
+3. Creare la nuova entità canonica G1 con ID stabile indipendente da OSM, slug parlante e alias, solo dopo conferma di nome, identità e posizione; nessun URL G2 derivato automaticamente da questo G0.
+4. Scrivere il dossier G2 con descrizione originale e documentata, avvicinamento e rientro verificati, scala tecnica originale, eventuali avvisi datati, riferimenti a cime e strutture documentati; elementi mancanti restano assenti.
+5. Riutilizzare **l'unico DetailLayout** e la mappa, applicare QA media/licenze, test build/SEO/URL/mobile e indice noindex per schede incomplete. Solo dopo questi controlli, valutare una release incrementale separata e una cadenza di aggiornamento per fonte.
+
+**Coordinamento:** questa pipeline non scrive nel manifesto delle route, negli shard, nei GPX, nelle schede dei trekking, nel frontend né nei workflow dei due import giornalieri esistenti; nessun conflitto di scrittura con la chat parallela.
+
+
+## Risultati verificati del pilota — 29/11/2026
+
+**Campione Overpass reale:** GitHub Actions [run #46224404497](https://github.com/MatteoCurro/cima-becco/actions/runs/46224404497), 36 oggetti OSM restituiti nella bbox Val di Fassa, **30 segmenti fisici candidati con tag ferrata esplicito**, 8 relation candidate **soltanto dal nome**, di cui **6 con membri non acquisiti nella bbox**. Test offline, chiamata reale, gate non-pubblicazione e upload dell'originale superati. Artifact originale via-ferrata-real-source-g0 (ID 15295382246), hash di origine a932e063b8c7f117abaae7c21c70b796b25e1b9b6e73152f23de1d5283b3018e. **Non** sono 38 ferrate distinte e nessuna relazione è stata certificata percorribile. Nel campione le 8 relation sono solo candidate nominali, perciò la loro tipologia dichiarata resta escursionistica/review e non prova un itinerario di ferrata.
+
+**Inventario riutilizzando gli shard già presenti:** adapter scripts/audit_ferrata_legacy_routes_g0_v1.py, eseguito su CI offline [run #46224601339](https://github.com/MatteoCurro/cima-becco/actions/runs/46224601339). Ha elaborato **31.238 record** di route dal manifesto disponibile al momento del checkout: **203 candidature di relation**, di cui **85 con activity=ferrata del classificatore legacy** e **118 nominate ferrata/Klettersteig ma classificate hiking**. Non sono 203 ferrate geograficamente distinte, ufficiali, né complete; si tratta di **riferimenti sorgenti già esistenti**, alcuni potenzialmente sovrapposti ai segmenti del pilota. La sorgente dei tile è documentata con hash SHA-256 individuale; la geometria legacy non è riutilizzata per connettività. L'indice G0 non viene messo in public/.
+
+**Controlli:** 8 test importer + 6 test inventario legacy + 11 test grafo fisico preesistente nella CI offline della run citata. Nel normalizzatore la scala OSM via_ferrata_scale=0 è un **valore tecnico originale valido**, non il sentinella di dato mancante; la wiki [via_ferrata_scale](https://wiki.openstreetmap.org/wiki/Key:via_ferrata_scale) lo conferma. I valori none, no, unknown, false non sono gradi. Il campo rimane originale, senza convertire scale nazionali.
+
+**Prossimo gate non automatico:** confronto per-identità con una fonte tecnica esterna ufficiale/gestore, verifica puntuale di avvicinamento, via, uscita e rientro con geometrie e nodi della rete fisica; nessuna promozione G1/G2, pagina SEO o schedulazione senza questo passaggio.
