@@ -130,6 +130,27 @@ jobs:
           python -m unittest discover -s tests -p 'test_import_dbt_official_stages_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_cai_stage_v1.py' -v
           python -m compileall -q scripts/assemble_treks.py
+      - name: Temporary live Alta Via 9 source edition census (21 vs 14 vs 23)
+        run: |
+          python - <<'PY'
+          import json,sys
+          sys.path.insert(0,'scripts')
+          from import_trekking_stage_gpx_v1 import fetch,parse_html
+          from import_av9_independent_v1 import run
+          page=fetch('https://altaviatreks.com/it/av9/')
+          from import_av9_independent_v1 import HEAD
+          stage_titles=[v for k,v,_ in parse_html(page) if k=='text' and HEAD.fullmatch(v.strip())]
+          print('AV9 LIVE STAGE TITLE MARKUP',len(page),len(stage_titles),
+                repr(stage_titles[:2]),repr(page[:180]))
+          proj,issues=run(fetch)
+          rows=proj.get('alta-via-dolomiti-9',[])
+          print('AV9 LIVE STAGE FACTS',json.dumps({
+              'index':len(rows),'G1':sum(bool(x.get('detailVerified')) for x in rows),
+              'sourceHazards':sum(bool(x.get('sourceTechnicalHazard')) for x in rows),
+              'issues':issues},ensure_ascii=False))
+          assert len(rows)==21 and sum(bool(x.get('detailVerified')) for x in rows)>=12
+          assert not any(x.get('gpxUrl') for x in rows)
+          PY
       - name: Real pilot against every existing route shard (no Overpass)
         run: |
           mkdir -p build/trekking
