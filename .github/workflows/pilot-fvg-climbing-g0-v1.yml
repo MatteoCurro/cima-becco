@@ -1,0 +1,82 @@
+name: Climbing FVG official source G0 read-only pilot
+
+on:
+  pull_request:
+    paths:
+      - scripts/import_fvg_climbing_g0_v1.py
+      - tests/test_import_fvg_climbing_g0_v1.py
+      - .github/workflows/pilot-fvg-climbing-g0-v1.yml
+      - docs/CLIMBING_FVG_OFFICIAL_SOURCE_G0.md
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fvg-climbing-source-pilot-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Typed official facts, source identity and no-SEO guarantees
+        run: |
+          python -m py_compile scripts/import_fvg_climbing_g0_v1.py
+          python -m unittest discover -s tests -p test_import_fvg_climbing_g0_v1.py -v
+          python -m unittest discover -s tests -p test_import_gardatrentino_climbing_g0_v1.py -v
+
+  live:
+    needs: offline
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [erto-no-big, avostanis-placche]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check precisely one official page with no reproduction of guide content
+        run: |
+          python scripts/import_fvg_climbing_g0_v1.py \
+            --ids "${{ matrix.source }}" \
+            --output "build/fvg-climbing-${{ matrix.source }}"
+      - name: Require exact source name, real labelled facts and staging-only status
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("build/fvg-climbing-${{ matrix.source }}")
+          r = json.loads((p/"report.json").read_text())
+          d = json.loads((p/"normalized.json").read_text())
+          assert r["normalizedG0"] == 1 and r["requested"] == 1,r
+          assert r["sourceFailures"] == [] and r["reviewCount"] == 0,r
+          assert r["sourceOnly"] and not r["isPublished"],r
+          assert r["publishedG1"] == r["publishedG2"] == r["seoPagesCreated"] == 0,r
+          x = d["records"][0]
+          assert x["id"] == "turismofvg:crag:${{ matrix.source }}"
+          assert x["quality"]["gate"] == "G0" and not x["quality"]["seoIndexable"]
+          assert x["geo"]["point"] is None and x["slug"] is None
+          assert len(x["facts"]) >= 3 and x["routes"] == [] and x["media"] == []
+          print("Verified official facts:", x["name"], list(x["facts"]))
+          PY
+      - name: Retain compact technical audit, no scraped HTML or photos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: climbing-fvg-${{ matrix.source }}-audit
+          path: |
+            build/fvg-climbing-${{ matrix.source }}/report.json
+            build/fvg-climbing-${{ matrix.source }}/review.json
+            build/fvg-climbing-${{ matrix.source }}/source-manifest.json
+            build/fvg-climbing-${{ matrix.source }}/normalized.json
+          if-no-files-found: warn
+          retention-days: 14
