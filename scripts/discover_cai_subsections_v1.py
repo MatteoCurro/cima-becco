@@ -18,6 +18,7 @@ from html import unescape
 import json
 from pathlib import Path
 import re
+import time
 import unicodedata
 from urllib.parse import urljoin, urlparse
 from urllib.request import Request, urlopen
@@ -365,7 +366,20 @@ def main() -> None:
     for item in src:
         try:
             source_ok(item)
-            html[item["url"]] = (offline[item["url"]] if offline is not None else fetch(item))
+            source_html = (offline[item["url"]] if offline is not None
+                           else fetch(item))
+            if offline is None:
+                found = len(entries_from_html(source_html, item))
+                required = item.get("minimumCount", 1)
+                if found < required:
+                    # Source occasionally returns a HTTP-200 page with no
+                    # SAT cards. One bounded second GET, never downgrade QA.
+                    print("CAI_SOURCE_BELOW_FLOOR_RETRY", json.dumps({
+                        "url": item["url"], "observed": found,
+                        "minimum": required}, ensure_ascii=False))
+                    time.sleep(1)
+                    source_html = fetch(item)
+            html[item["url"]] = source_html
         except (RuntimeError, ValueError, KeyError, OSError) as exc:
             errors.append({"url": item.get("url"), "reason": type(exc).__name__,
                            "message": str(exc)[:150]})
