@@ -4,6 +4,12 @@ on:
   pull_request:
     paths:
       - 'scripts/build_cai_organizations_g1_g2_v1.py'
+      - 'scripts/import_cai_board_v1.py'
+      - 'tests/test_import_cai_board_v1.py'
+      - 'src/components/CaiOrganizationsPage.tsx'
+      - 'src/App.tsx'
+      - 'scripts/build_seo.mjs'
+      - 'scripts/build_source_credits.mjs'
       - 'scripts/cai_organization_editorial_evidence_v1.json'
       - 'tests/test_build_cai_organizations_g1_g2_v1.py'
       - '.github/workflows/pilot-cai-organizations-g1-g2-v1.yml'
@@ -27,8 +33,9 @@ jobs:
           python-version: '3.12'
       - name: CAI G1/G2 strict QA
         run: |
-          python -m py_compile scripts/build_cai_organizations_g1_g2_v1.py
+          python -m py_compile scripts/build_cai_organizations_g1_g2_v1.py scripts/import_cai_board_v1.py
           python -m unittest discover -s tests -p 'test_build_cai_organizations_g1_g2_v1.py' -v
+          python -m unittest discover -s tests -p 'test_import_cai_board_v1.py' -v
 
   padova-real:
     needs: offline
