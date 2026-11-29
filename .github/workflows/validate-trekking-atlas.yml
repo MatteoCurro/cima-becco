@@ -123,6 +123,23 @@ jobs:
           python -m unittest discover -s tests -p 'test_import_dbt_official_stages_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_cai_stage_v1.py' -v
           python -m compileall -q scripts/assemble_treks.py
+      - name: Temporary real pilot 116 independent Via Alpina stage facts
+        run: |
+          python - <<'PY'
+          import json,sys
+          sys.path.insert(0,'scripts')
+          from import_trekking_stage_gpx_v1 import fetch
+          from import_via_alpina_116_v1 import run
+          projects,issues=run(fetch)
+          stages=projects.get('via-alpina',[])
+          print('VIA ALPINA 116 LIVE',json.dumps({
+              'total':len(stages),
+              'factsVerified':sum(s.get('detailVerified') is True for s in stages),
+              'totalSourceKm':round(sum(s.get('reportedDistanceKm') or 0 for s in stages),1),
+              'issues':issues},ensure_ascii=False))
+          assert len(stages)==116 and sum(s['detailVerified'] for s in stages)>=100
+          assert not any(s.get('gpxUrl') for s in stages)
+          PY
       - name: Real pilot against every existing route shard (no Overpass)
         run: |
           mkdir -p build/trekking
