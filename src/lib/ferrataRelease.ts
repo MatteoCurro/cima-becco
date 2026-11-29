@@ -58,6 +58,11 @@ export interface FerrataDossier {
   sources: { id: string; provider: string; url: string; licence: string; retrievedAt: string }[];
   textSources: { sourceId: string; sourceUrl: string; method: string; reviewedAt: string }[];
   sourceNamedPlaces: { name: string; role: string }[];
+  documentedAlternativeTours: {
+    sourceTourId:string;sourceUrl:string;
+    relation:'same_named_ferrata_different_tour';
+    evidence:string;geometricRouteEquivalenceVerified:false;
+  }[];
   relations: [];
   media: [];
   osmReviewCandidate: null | {
@@ -106,6 +111,12 @@ const validFact=(obj:unknown, sourceUrl:string):obj is FerrataFact=>{
     Boolean(f.unit&&f.sourceId&&f.licence&&f.retrievedAt) &&
     f.method==='reported'&&f.sourceUrl===sourceUrl;
 };
+/** Source A/B and C/D labels are preserved, never silently truncated. */
+export function validOriginalGrade(value:unknown):value is string {
+  if(typeof value!=='string'||!/^[A-F](?:\/[A-F])?$/.test(value))return false;
+  const parts=value.split('/');
+  return parts.length===1 || parts[1].charCodeAt(0)===parts[0].charCodeAt(0)+1;
+}
 export function publishableFerrata(value:unknown):value is FerrataDossier{
   if(!value||typeof value!=='object')return false;
   const e=value as Partial<FerrataDossier>;
@@ -128,11 +139,16 @@ export function publishableFerrata(value:unknown):value is FerrataDossier{
      q.equipmentInspected!==false||q.operationalStatusVerified!==false||
      q.safetyVerified!==false||q.routingAllowed!==false)return false;
   if(!e.description||e.description.length<180||!e.planning||!e.approachDescription||
-     !e.returnDescription||e.technicalDifficulty?.originalValue?.length!==1||
+     !e.returnDescription||!validOriginalGrade(e.technicalDifficulty?.originalValue)||
      !validFact(e.technicalDifficulty?.fact,url))return false;
   const facts=e.reportedWholeTour;
   if(!facts||FIELDS.some(key=>!validFact(facts[key],url)||
     typeof facts[key].value!=='number'||facts[key].value<=0))return false;
+  const extras=e.documentedAlternativeTours;
+  if(!Array.isArray(extras)||extras.some(t=>
+    !/^[1-9][0-9]*$/.test(t.sourceTourId)||t.relation!=='same_named_ferrata_different_tour'||
+    t.geometricRouteEquivalenceVerified!==false||
+    !LEGAL_SOURCE.test(t.sourceUrl)||!t.sourceUrl.endsWith('/'+t.sourceTourId+'/')))return false;
   return Array.isArray(e.textSources)&&e.textSources.some(t=>t.sourceUrl===url) &&
     Array.isArray(e.media)&&e.media.length===0 &&
     Array.isArray(e.relations)&&e.relations.length===0;
