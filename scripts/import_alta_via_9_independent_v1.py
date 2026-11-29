@@ -52,8 +52,11 @@ def parse_edition(body,manifest,checked_on=None):
         # The only technical evidence is the first explicit short row with
         # ascent/descent arrows and independent duration/grade. Never inspect
         # captions, related routes or arbitrary numbers in narrative paragraphs.
-        tech=next((row for row in stage_text[:32]
-                   if "↑" in row or "↓" in row),None)
+        tech_pos=next((index for index,row in enumerate(stage_text[:32])
+                       if "↑" in row or "↓" in row),None)
+        # Keep adjacent source spans if arrows/metric labels were emitted in
+        # distinct HTML nodes; cap the bounded technical panel to 260 chars.
+        tech=" ".join(stage_text[tech_pos:tech_pos+6])[:260] if tech_pos is not None else None
         if not tech:
             raise ValueError(f"Alta Via 9 stage {num} has no labelled technical row")
         up=re.search(r"↑\s*([\d.,]+)\s*m",tech)
