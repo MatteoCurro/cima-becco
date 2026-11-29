@@ -1,9 +1,5 @@
 name: CAI full G1-to-G2 national dossier staging
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/cai-national-g1-to-g2-stage-v1.yml'
   pull_request:
     paths:
       - '.github/workflows/cai-national-g1-to-g2-stage-v1.yml'
@@ -47,7 +43,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_validate_cai_national_g2_handoff_v1.py' -v
           python -m unittest discover -s tests -p 'test_build_cai_organizations_g1_g2_v1.py' -v
   full-national-stage:
-    if: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') }}
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 16
     steps:
@@ -59,6 +55,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Read currently published CAI G2 dossier evidence, never downgrade a prior G2
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: build/cai-live
+          persist-credentials: false
       - name: Validate existing builder and national promotion gates
         run: |
           python -m py_compile scripts/build_cai_organizations_g1_g2_v1.py scripts/validate_cai_national_g2_handoff_v1.py
@@ -101,12 +103,24 @@ jobs:
               assert rec.get('identityVerified') is True and rec.get('historyFactsVerified') is True
               assert rec.get('editorial',{}).get('authoredOriginal') is True
               proof[rec['organizationId']]=rec
+          # The original pilot is not the upper bound on G2. Another job can
+          # publish fully documented G2 while this national G1 stage runs.
+          import sys
+          sys.path.insert(0,'build/cai-live')
+          from scripts.merge_cai_published_g2_proofs_v1 import published_to_evidence
+          current=json.loads(Path('build/cai-live/public/data/atlas/cai-organizations-v1.json').read_text())
+          assert current['releaseChannel']=='CAI_ORGANIZATIONS_G1_G2' and current['isPublished']
+          prior_g2=[e for e in current['entities'] if e['quality']['gate']=='G2']
+          for published in prior_g2:
+              assert published['organizationId'] in ids
+              proof[published['organizationId']]=published_to_evidence(published)
           path=Path('build/cai-national-g1-g2-stage/evidence-merged.json')
           path.parent.mkdir(parents=True,exist_ok=True)
           path.write_text(json.dumps({'schemaVersion':'cai-organization-editorial-evidence-v1',
              'organizations':[proof[k] for k in sorted(proof)]},ensure_ascii=False,indent=2)+'\n')
           print(json.dumps({'g1SourceProofs':len(source['organizations']),
                             'g2EditorialPilotsPreserved':len(pilots),
+                            'allPreviouslyPublishedG2Preserved':len(prior_g2),
                             'totalEvidenceMerged':len(proof)}))
           PY
       - name: Validate source identities, preserve three vetted G2 and promote site-verified G1
@@ -128,6 +142,10 @@ jobs:
           assert audit['verifiedG0'] == 533 and audit['stagedG2'] >= 3
           assert audit['stagedG1'] + audit['stagedG2'] + audit['heldForEvidence'] == 533
           assert stage['isPublished'] is False and audit['seoPublicationAuthorized'] is False
+          previous=json.loads(Path('build/cai-live/public/data/atlas/cai-organizations-v1.json').read_text())
+          old={x['organizationId'] for x in previous['entities'] if x['quality']['gate']=='G2'}
+          retained={x['organizationId'] for x in stage['entities'] if x['quality']['gate']=='G2'}
+          assert old <= retained, 'Current published G2 cannot disappear while source G1 is refreshed'
           print('CAI G0=>G1/G2 staging complete:',audit['stagedG1'],'G1,',audit['stagedG2'],'G2,',audit['heldForEvidence'],'held')
           PY
       - name: Publish a review artifact only (NO merge/deploy/SEO)
