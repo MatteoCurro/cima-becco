@@ -73,6 +73,57 @@ def parse_visible(body):
     parser.feed(body.decode("utf-8", "replace"))
     return " ".join(parser.parts)[:100_000]
 
+def legal_street_civic_match(source_line, site_text):
+    """Match the road and its exact civic together, never a number elsewhere.
+
+    CAI sometimes appends "(presso ...)" after the street and the section
+    website writes "n. 76" or "76/A". These are *formatting* variations, not
+    evidence for another address. Missing house number remains unverified.
+    """
+    if not isinstance(source_line, str):
+        return False
+    address = normalized(re.split(r"\s*\(", source_line, maxsplit=1)[0])
+    m = re.fullmatch(r"(.+?)\s+([0-9]{1,5})(?:\s+([a-z0-9]{1,3}))?", address)
+    if not m:
+        return False
+    road, civic, suffix = m.groups()
+    if len(road) < 7 or len(road.split()) < 2:
+        return False
+    road_variants = [road]
+    if road.startswith("p zza "):
+        road_variants.append("piazza " + road[6:])
+    if road.startswith("pzza "):
+        road_variants.append("piazza " + road[5:])
+    if road.startswith("v le "):
+        road_variants.append("viale " + road[5:])
+    if road.startswith("vle "):
+        road_variants.append("viale " + road[4:])
+    if " s " in road:
+        road_variants.extend(road.replace(" s ", " " + x + " ")
+                             for x in ("san", "santa", "santo"))
+    site = normalized(site_text)
+    ending = (r"\s+" + re.escape(suffix)) if suffix else ""
+    return any(bool(re.search(
+        r"\b" + re.escape(prefix)
+        + r"\s+(?:(?:n|nr|numero|civico)\s+)?" + civic + ending + r"\b",
+        site
+    )) for prefix in road_variants)
+
+
+def exact_cai_name_match(name, site_text):
+    section = normalized(name)
+    if not section:
+        return False
+    variants = [section]
+    if section.startswith("s "):
+        variants.extend(x + section[1:] for x in ("san", "santa", "santo"))
+    text = normalized(site_text)
+    return any(bool(re.search(
+        r"\b(?:cai|club alpino italiano)\s+"
+        r"(?:sezione\s+(?:di\s+)?)?" + re.escape(s) + r"\b", text))
+        for s in variants)
+
+
 def assess(row, visible, checked_at, actual_url):
     """Independent textual proof, not geographic proximity or guessed matches."""
     uid = row.get("organizationId")
@@ -83,12 +134,11 @@ def assess(row, visible, checked_at, actual_url):
     street = normalized(office[0] if len(office) > 0 else "")
     city = normalized(re.split(r"\s*[-–]\s*|\s+\d{5}\b",
                                office[1])[0] if len(office) > 1 else "")
-    # Require CAI adjacent to the *specific* section name, not only a page
-    # footer with CAI and an unrelated city.
-    exact_name = bool(name and re.search(r"\b(?:cai|club alpino italiano)\s+(?:sezione\s+(?:di\s+)?)?"
-                                         + re.escape(name) + r"\b", text))
-    office_match = bool(street and city and len(street) >= 8
-                        and re.search(r"\b" + re.escape(street) + r"\b", text)
+    # Preserve exact CAI institutional identity while tolerating only
+    # documented abbreviations S. / San / Santa / Santo.
+    exact_name = exact_cai_name_match(row.get("name"), visible)
+    office_match = bool(city and legal_street_civic_match(
+                            office[0] if len(office)>0 else "", visible)
                         and re.search(r"\b" + re.escape(city) + r"\b", text))
     admitted = exact_name and office_match
     evidence = None
