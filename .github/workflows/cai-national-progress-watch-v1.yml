@@ -3,6 +3,12 @@ on:
   schedule:
     - cron: '*/10 * * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/cai-national-progress-watch-v1.yml'
+      - '.github/workflows/cai-national-g1-site-evidence-v1.yml'
+      - 'scripts/monitor_cai_progress_v1.py'
   pull_request:
     paths:
       - '.github/workflows/cai-national-progress-watch-v1.yml'
