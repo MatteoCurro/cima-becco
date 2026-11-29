@@ -265,7 +265,9 @@ export function ClimbingCensusPage(){
             <p>Fonte OpenBeta CC0. Queste vie non sono assegnate automaticamente a falesie omonime
               e non vengono posizionate su un accesso ricostruito.</p>
             <ul>{rich.openbeta.records.map(route=><li key={route.id}>
-              <a href={route.sourceUrl} target="_blank" rel="noreferrer">{route.name}</a>
+              <a href={route.sourceUrl} target="_blank" rel="noreferrer">
+                {route.name||'Via senza nome · ID '+route.id.replace('openbeta:climb:','')}
+              </a>
               <span>{Object.entries(route.gradesReported).map(([scale,grade])=>scale+' '+grade).join(' · ')||'Grado non disponibile'}</span>
               {route.sourceLocationLabels.state_province&&<small>{route.sourceLocationLabels.state_province}</small>}
             </li>)}</ul>
