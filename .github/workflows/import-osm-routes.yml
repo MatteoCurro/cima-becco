@@ -17,6 +17,9 @@ on:
       - scripts/trekking_tmb_regional_source_v1.json
       - scripts/import_alpiedi_sat_v1.py
       - scripts/import_frassati_pastori_v1.py
+      - scripts/import_perimetro_sat_pdf_v1.py
+      - scripts/trekking_perimetro_sat_pdf_sources_v1.json
+      - tests/test_import_perimetro_sat_pdf_v1.py
       - scripts/trekking_frassati_pastori_sources_v1.json
       - tests/test_import_frassati_pastori_v1.py
       - scripts/trekking_alpiedi_sat_sources_v1.json
@@ -71,6 +74,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install PDF text reader for original SAT stage facts
+        run: python -m pip install 'pypdf>=5.9,<7.0'
       - name: Test offline di integrità geometrie e orchestrazione
         run: |
           python -m unittest discover -s tests -p 'test_*routes.py' -v
@@ -84,6 +89,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_import_tmb_regional_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_alpiedi_sat_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_frassati_pastori_v1.py' -v
+          python -m unittest discover -s tests -p 'test_import_perimetro_sat_pdf_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_dbt_official_stages_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_cai_stage_v1.py' -v
       - name: Importa tappe ufficiali e GPX con cache (SAT, Balteo, GTA, Alte Vie VDA, Brenta Trek, tre traversate SAT)

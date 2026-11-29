@@ -438,6 +438,11 @@ def get_sources(sat_file=SAT, fetcher=fetch, only=None, cached_projects=None):
         sourced, issues = discover_frassati_pastori(fetcher,cached_projects)
         stages.update(sourced)
         errors.extend(issues)
+    if only in (None, "perimetro"):
+        from import_perimetro_sat_pdf_v1 import run as discover_perimetro
+        historical, issues = discover_perimetro(fetcher,cached_projects)
+        stages.update(historical)
+        errors.extend(issues)
     if only in (None, "cammino"):
         try:
             stages["cammino-balteo"] = discover_cammino(fetcher(CAMMINO_URL))
@@ -518,7 +523,7 @@ def run(write=False, only=None, output=OUTPUT, tracks_dir=TRACKS, sat_file=SAT, 
                             "alta-via-dolomiti-7", "alta-via-dolomiti-8",
                             "alta-via-merano", "tour-du-mont-blanc",
                             "alpiedi-ledro-alps-trek", "sentiero-frassati-trentino",
-                            "alta-via-dei-pastori"):
+                            "alta-via-dei-pastori","perimetro-del-trentino"):
             continue
         existing = {r["sourceStageId"]: r for r in projects.get(project, [])}
         for row in rows:
@@ -578,6 +583,6 @@ def run(write=False, only=None, output=OUTPUT, tracks_dir=TRACKS, sat_file=SAT, 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--write", action="store_true")
-    parser.add_argument("--only", choices=("sat", "cammino", "gta", "vda", "dbt", "sat-treks", "bellunesi-vigilius-frassati", "dolomiti-editions", "merano", "tmb", "alpiedi", "frassati-pastori"))
+    parser.add_argument("--only", choices=("sat", "cammino", "gta", "vda", "dbt", "sat-treks", "bellunesi-vigilius-frassati", "dolomiti-editions", "merano", "tmb", "alpiedi", "frassati-pastori", "perimetro"))
     args = parser.parse_args()
     run(write=args.write, only=args.only)
