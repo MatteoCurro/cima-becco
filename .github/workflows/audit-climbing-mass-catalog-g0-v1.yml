@@ -1,0 +1,53 @@
+name: Climbing massive source inventory and all dossier links G0
+
+on:
+  pull_request:
+    paths:
+      - src/components/ClimbingCensusPage.tsx
+      - src/components/ClimbingSourceDossier.tsx
+      - src/lib/climbingBrowseRoutes.ts
+      - src/lib/climbingBrowseRoutes.test.ts
+      - scripts/audit_climbing_mass_catalog_g0_v1.py
+      - tests/test_audit_climbing_mass_catalog_g0_v1.py
+      - .github/workflows/audit-climbing-mass-catalog-g0-v1.yml
+      - docs/CLIMBING_MASS_CATALOG_LAUNCH_V1.md
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: climbing-mass-catalog-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  complete-source-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate every current climbing G0 record and unique dossier link
+        run: |
+          python scripts/audit_climbing_mass_catalog_g0_v1.py
+          python -m unittest discover -s tests -p test_audit_climbing_mass_catalog_g0_v1.py -v
+          python scripts/audit_climbing_fields_v1.py
+      - name: Verify all 6421 OSM + OpenBeta route inventory remains source-only
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from scripts.audit_climbing_mass_catalog_g0_v1 import audit
+          root=Path("public/data/atlas")
+          a=json.loads((root/"climbing-openclimbing-all-inventory-source-g0-v1.json").read_text())
+          b=json.loads((root/"climbing-openbeta-routes-source-g0-v1.json").read_text())
+          report=audit(a,b)
+          assert report["allRouteDossiers"]>=3261
+          assert report["allPlaceDossiers"]>=3206
+          assert report["allBrowsableDossiers"]>=6467
+          assert report["allIndividualLinksUnique"]
+          assert report["sourceOnly"] and report["publishedG1"]==0 and report["publishedG2"]==0
+          print(json.dumps(report,ensure_ascii=False,sort_keys=True))
+          PY
