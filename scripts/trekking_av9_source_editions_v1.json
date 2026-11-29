@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0",
+  "sourceUrl": "https://altaviatreks.com/av9/",
+  "sourceProvider": "Alta Via Treks — guida editoriale indipendente",
+  "sourceLicence": "metadata-only",
+  "sourceCheckedOn": "2026-11-29",
+  "sourceEdition": "altaviatreks-21-named-stage-planning",
+  "expectedSourceStages": 21,
+  "officialIndependentEdition": {
+    "sourceUrl": "https://www.suedtirol.info/it/it/esperienze-eventi/plp-esperienze/esperienze-alto-adige/pdp-esperienze.smgpoi0858d8cd7086f8e248fa74bcbaec9a6e.l-alta-via-delle-dolomiti-n--9.corvara",
+    "publishedSegments": 23,
+    "publishedDaysRange": "12–14",
+    "sourceProvider": "IDM Südtirol — Alto Adige"
+  },
+  "regionalEdition": {
+    "sourceUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-9-delle-dolomiti",
+    "publishedStages": 14,
+    "sourceProvider": "DMO Dolomiti Bellunesi"
+  },
+  "notes": [
+    "Le 21 sezioni editoriali non coincidono con le 23 suddivisioni brevi IDM né con le 14 giornate DMO; nessuna equivalenza topologica implicita.",
+    "Tappa 1 editoriale: trasferimento in bus/taxi/auto e tratto breve, non una giornata escursionistica interamente a piedi.",
+    "I dati altimetrici e di difficoltà di Alta Via Treks sono citati come informazione editoriale, non sono una classificazione ufficiale CAI.",
+    "GPX non presenti come collegamenti verificati per singola tappa: geometria resta null fino a fonte originale validata."
+  ]
+}
