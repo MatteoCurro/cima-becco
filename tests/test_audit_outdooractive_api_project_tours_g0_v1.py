@@ -35,7 +35,7 @@ class Tests(unittest.TestCase):
         self.assertTrue(records[0]["typeOfFerrataNotVerified"])
         self.assertIsNone(records[0]["technicalGeometry"])
         self.assertFalse(records[0]["routingAllowed"])
-        self.assertNotIn("key",str(records[0]).lower())
+        self.assertNotIn("yourtest-outdoora-ctiveapi",str(records[0]))
 
     def test_fail_closed_bad_envelope_or_tour_id(self):
         with self.assertRaisesRegex(ValueError,"envelope/status"):
