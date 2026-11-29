@@ -7,6 +7,9 @@ on:
       - 'scripts/discover_cai_social_report_codes_v1.py'
       - 'scripts/build_cai_organizations_g1_g2_v1.py'
       - 'tests/test_discover_cai_subsections_v1.py'
+      - 'scripts/cai_census_2025_regional_baseline_v1.json'
+      - 'scripts/report_cai_census_coverage_v1.py'
+      - 'tests/test_report_cai_census_coverage_v1.py'
       - 'tests/test_discover_cai_social_report_codes_v1.py'
       - '.github/workflows/pilot-cai-national-catalog-v1.yml'
   workflow_dispatch:
@@ -26,9 +29,10 @@ jobs:
           python-version: '3.12'
       - name: Validate Python and isolation
         run: |
-          python -m py_compile scripts/discover_cai_subsections_v1.py scripts/discover_cai_social_report_codes_v1.py scripts/build_cai_organizations_g1_g2_v1.py scripts/verify_cai_historical_codes_v1.py
+          python -m py_compile scripts/discover_cai_subsections_v1.py scripts/discover_cai_social_report_codes_v1.py scripts/build_cai_organizations_g1_g2_v1.py scripts/verify_cai_historical_codes_v1.py scripts/report_cai_census_coverage_v1.py
           python -m unittest discover -s tests -p 'test_discover_cai_subsections_v1.py' -v
           python -m unittest discover -s tests -p 'test_discover_cai_social_report_codes_v1.py' -v
+          python -m unittest discover -s tests -p 'test_report_cai_census_coverage_v1.py' -v
           python -m unittest discover -s tests -p 'test_verify_cai_historical_codes_v1.py' -v
           python -m unittest discover -s tests -p 'test_build_cai_organizations_g1_g2_v1.py' -v
   source-pilot:
@@ -67,7 +71,7 @@ jobs:
           assert not sec['publishable'] and not sec['nationalCurrentCoverageVerified']
           assert sub['target'] == {'sections':524,'subsections':308}
           assert not sub['publishable'] and not sub['nationalCurrentCoverageVerified']
-          assert sub['quality']['candidateCount'] >= 90, sub['quality']
+          assert sub['quality']['candidateCount'] >= 110, sub['quality']
           assert sub['quality']['allSourceFloorsPassed'], sub['sourceStats']
           assert sub['quality']['verifiedSubsectionCodes'] == 0
           print(json.dumps({'historicalPublishedSectionCodes':len(sec['candidates']),
@@ -75,6 +79,12 @@ jobs:
                             'stillUnverifiedParentLinks':sub['quality']['candidateCount']-sub['quality']['verifiedParentLinks'],
                             '2025OfficialNationalTarget':sub['target']},ensure_ascii=False))
           PY
+      - name: Summarize 2025 regional gaps without manufacturing 2026 records
+        run: |
+          python scripts/report_cai_census_coverage_v1.py \
+            --historical build/cai-national-2025-pilot/sections-historical.json \
+            --subsections build/cai-national-2025-pilot/subsections-candidates.json \
+            --output build/cai-national-2025-pilot/coverage-audit.json
       - name: Save source QA evidence (never public/ or deploy)
         if: always()
         uses: actions/upload-artifact@v4
