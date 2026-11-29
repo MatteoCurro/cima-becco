@@ -222,6 +222,68 @@ def parse_detail(row,raw,checked_on=None):
         out["sourceGpxReviewRequired"]=True
     return out
 
+def parse_official_apt_partner(row,raw,manifest_row,checked_on=None):
+    """A separate official local tourism authority verifies facts when the
+    original VisitTrentino article omits its embedded Outdooractive panel.
+    Its own H1, metric panel and exact Download GPX anchor must all agree.
+    """
+    checked_on=checked_on or date.today().isoformat()
+    header=Headings();header.feed(raw.decode("utf-8","replace"))
+    if not header.out or not any(
+            all(k in core(h) for k in core(row.get("from"))+core(row.get("to")))
+            for h in header.out):
+        raise ValueError("APT regional page H1 does not identify the original stage")
+    tokens=parse_html(raw)
+    # Labels may be split by blocks or contain an initial short teaser, so
+    # match a fully qualified technical panel and reject missing values.
+    text=" ".join(clean(t) for typ,t,_ in tokens if typ=="text")
+    panel=text[:18000].split("Indicazioni sulla sicurezza")[0]
+    md=re.search(r"\bLunghezza\s+(\d+(?:[.,]\d+)?)\s*km\b",panel,re.I)
+    mt=re.search(r"\bDurata\s+(\d{1,2}):([0-5]\d)\s*h\b",panel,re.I)
+    mg=re.search(r"\b(?:Salita|Dislivello\s*\(\+\))\s+(\d{1,3}(?:\.\d{3})+|\d{1,4})\s*m\b",panel,re.I)
+    ml=re.search(r"\b(?:Discesa|Dislivello\s*\(-\))\s+(\d{1,3}(?:\.\d{3})+|\d{1,4})\s*m\b",panel,re.I)
+    if not (md and mt and mg and ml):
+        raise ValueError("APT official page lacks a complete independent technical panel")
+    km=float(md.group(1).replace(",","."))
+    minutes=int(mt.group(1))*60+int(mt.group(2))
+    gain=int(mg.group(1).replace(".",""))
+    loss=int(ml.group(1).replace(".",""))
+    if (not .2<=km<=120 or not 10<=minutes<=1800 or
+            not 0<=gain<=7000 or not 0<=loss<=7000 or
+            abs(km-float(manifest_row["reportedDistanceKm"]))>.5):
+        raise ValueError("APT source technical facts contradict independently audited stage")
+    # The original APT Download GPX must match the exact previously audited
+    # href. A plausible ID/URL without a provider anchor is insufficient.
+    candidates=set()
+    for typ,label,href in tokens:
+        if typ=="link" and clean(label).casefold()=="download gpx":
+            try:
+                candidates.add(validate_public_outdooractive_gpx(
+                    row,verified_url(manifest_row["portalUrl"],href)))
+            except ValueError:
+                continue
+    if candidates!={manifest_row["gpxUrl"]}:
+        raise ValueError("APT original Download GPX link absent or changed")
+    result={**row,
+            "reportedDistanceKm":km,
+            "reportedDurationMinutes":minutes,
+            "reportedGainM":gain,"reportedLossM":loss,
+            "detailVerified":True,"detailCheckedOn":checked_on,
+            "sourceFactsMethod":"original_apt_tour_h1_labelled_metrics_and_gpx_id",
+            "sourceG1AlternateUrl":manifest_row["portalUrl"],
+            "sourceG1AlternateProvider":manifest_row["officialPortal"],
+            "sourceGeometryCandidateMethod":"apt_original_download_gpx_outdooractive_id_matched",
+            "sourceGpxLicenceReview":"APT public Download GPX; independently verify redistribution rights",
+            "gpxUrl":manifest_row["gpxUrl"]}
+    if row.get("sourceStageId")=="SDP-VT 01":
+        result["sourceSafetyReview"]=(
+            "La fonte APT descrive un'alternativa con cabinovia al "
+            "percorso attrezzato Sentiero dei Fiori; verificare equipaggiamento, "
+            "difficoltà e coincidenza GPX con il tracciato scelto.")
+        result["sourceIntermodalVariant"]=True
+    return result
+
+
 def run(fetcher,cached=None,registry=REGISTRY,today=None):
     today=today or date.today()
     doc=json.loads(Path(registry).read_text(encoding="utf-8"))
@@ -277,8 +339,24 @@ def run(fetcher,cached=None,registry=REGISTRY,today=None):
         else:
             todo.append(row)
     def check(row):
-        try:return row,parse_detail(row,fetcher(row["sourceUrl"]),today.isoformat()),None
-        except Exception as exc:return row,None,str(exc)
+        try:
+            return row,parse_detail(row,fetcher(row["sourceUrl"]),today.isoformat()),None
+        except Exception as exc:
+            original_error=str(exc)
+            if APT_GPXS.is_file():
+                doc=json.loads(APT_GPXS.read_text(encoding="utf-8"))
+                evidence=[v for v in doc.get("records",[])
+                          if v["sourceStageId"]==row["sourceStageId"]]
+                if len(evidence)==1:
+                    try:
+                        source=evidence[0]
+                        page=fetcher(source["portalUrl"])
+                        verified=parse_official_apt_partner(
+                            row,page,source,today.isoformat())
+                        return row,verified,None
+                    except Exception as alt_exc:
+                        original_error+="; APT official alternative: "+str(alt_exc)
+            return row,None,original_error
     with ThreadPoolExecutor(max_workers=4) as pool:
         for row,facts,error in pool.map(check,todo):
             sid=row["sourceStageId"]
