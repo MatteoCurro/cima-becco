@@ -1,0 +1,87 @@
+name: Stage ferrata OSM source-only GeoJSON for atlas map G0
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/ferrata-osm-source-map-g0-20261129]
+    paths:
+      - '.github/workflows/ferrata-osm-source-overlay-g0-v1.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ferrata-osm-source-overlay-g0-20261129
+  cancel-in-progress: false
+
+jobs:
+  stage-verified-source-only-map:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_TAG: geofabrik-ferrata-relations-g0-20261129
+      OUT: public/data/atlas/ferrata-osm-geofabrik-italy-source-g0-v1.geojson
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore independent national G0 topology audit asset (not PBF)
+        run: |
+          set -euo pipefail
+          mkdir -p build/ferrata-map-source
+          gh release download "$SOURCE_TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern summary.json --dir build/ferrata-map-source
+          gh release download "$SOURCE_TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern physical-source-lines.geojson --dir build/ferrata-map-source
+      - name: Validate exactly the physical ways; never import routing or a fake ferrata ID
+        run: |
+          python - <<'PY'
+          import json,re
+          from pathlib import Path
+          root=Path("build/ferrata-map-source")
+          summary=json.loads((root/"summary.json").read_text())
+          doc=json.loads((root/"physical-source-lines.geojson").read_text())
+          count=summary["counts"]["physicalWayCandidates"]
+          if (summary["schema"]!="cimabecco.ferrata-geofabrik-national-relations.g0.v1"
+              or summary["qualityGate"]!="G0" or summary["isPublished"] is not False
+              or summary["routingAllowed"] is not False or summary["seoIndexable"] is not False
+              or not re.fullmatch("[0-9a-f]{64}",summary["sourcePbfSha256"])
+              or count!=1243 or doc.get("type")!="FeatureCollection"
+              or len(doc.get("features",[]))!=count):
+              raise SystemExit("Source snapshot metadata/count mismatch")
+          ids=set()
+          for f in doc["features"]:
+              p=f.get("properties",{})
+              m=re.fullmatch(r"osm:way:([1-9][0-9]*)",p.get("sourceId",""))
+              line=f.get("geometry",{})
+              coords=line.get("coordinates",[])
+              if (not m or p["sourceId"] in ids
+                  or p.get("qualityGate")!="G0" or p.get("sourceOnly") is not True
+                  or p.get("routingAllowed") is not False
+                  or line.get("type")!="LineString"
+                  or not (2<=len(coords)<=20000)
+                  or not all(len(q)==2 and all(isinstance(v,(float,int)) for v in q)
+                      and 5<=q[0]<=20 and 35<=q[1]<=49 for q in coords)):
+                  raise SystemExit("Unsafe or missing OSM way source geometry")
+              ids.add(p["sourceId"])
+          doc["attribution"]="© OpenStreetMap contributors · ODbL 1.0"
+          doc["sourceSnapshot"]="geofabrik-italy-index-g0-20261129"
+          out=Path("public/data/atlas/ferrata-osm-geofabrik-italy-source-g0-v1.geojson")
+          out.parent.mkdir(parents=True,exist_ok=True)
+          out.write_text(json.dumps(doc,ensure_ascii=False,separators=(",",":"))+"\n")
+          print("SOURCE_ONLY_FERRATA_WAYS_STAGED",len(ids),out.stat().st_size)
+          PY
+      - name: Commit only source-only map evidence into feature branch after QA
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$OUT"
+          if git diff --cached --quiet; then
+            echo "Identical immutable source GeoJSON already staged."
+            exit 0
+          fi
+          git commit -m "data(ferrata): verified 1243 OSM source-only way lines G0"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
