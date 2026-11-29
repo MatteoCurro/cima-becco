@@ -334,6 +334,8 @@ export function ClimbingSourceDossier({data,kind,id,loading}:{
         {point?<AlpineAtlasMap places={refuges} kind="rifugio"
           onSelect={place=>window.location.assign(alpinePlaceLink(place))}
           naturalPoints={mapPoints}
+          fitNaturalPoints={Boolean(source&&source.sourceKind!=='route'&&
+            focusedSourceId===id&&mapPoints.length>1)}
           onNaturalSelect={item=>setFocusedSourceId(item.slug)}
           selectedPoint={selectedPoint?{lat:selectedPoint.lat,lng:selectedPoint.lng,
             name:selectedPoint.name,icon:'△'}:null}
