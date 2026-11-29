@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { AlpinePlace } from '../lib/alpinePlaces';
 import type { FerrataDossier, FerrataTourMetric } from '../lib/ferrataRelease';
 import { ferrataHref, loadFerrataDossiers } from '../lib/ferrataRelease';
+import { loadFerrataOsmSourceLines, type FerrataOsmSourceLine } from '../lib/ferrataOsmSource';
 import { cortinaSourceDocuments, cortinaSourceHref } from '../lib/ferrataCortinaSources';
 import type { CortinaSourceDocument } from '../lib/ferrataCortinaSources';
 import { SiteHeader, SiteFooter } from './SiteChrome';
@@ -245,6 +246,10 @@ export function FerrataPage(){
   const [error,setError]=useState(false);
   const [query,setQuery]=useState('');
   const [grade,setGrade]=useState('');
+  const [showOsmSource,setShowOsmSource]=useState(false);
+  const [osmSourceLines,setOsmSourceLines]=useState<FerrataOsmSourceLine[]>([]);
+  const [osmLoading,setOsmLoading]=useState(false);
+  const [osmError,setOsmError]=useState(false);
   const slug=viewSlug();
   const sourceSlug=viewCortinaSourceSlug();
   const selected=entries.find(x=>x.slug===slug);
@@ -258,6 +263,16 @@ export function FerrataPage(){
       .finally(()=>{if(active)setPending(false);});
     return ()=>{active=false;};
   },[]);
+  useEffect(()=>{
+    if(!showOsmSource||osmSourceLines.length||osmError)return;
+    let active=true;
+    setOsmLoading(true);
+    void loadFerrataOsmSourceLines()
+      .then(rows=>{if(active)setOsmSourceLines(rows);})
+      .catch(()=>{if(active)setOsmError(true);})
+      .finally(()=>{if(active)setOsmLoading(false);});
+    return ()=>{active=false;};
+  },[showOsmSource,osmSourceLines.length,osmError]);
   const availableGrades=useMemo(()=>[...new Set(entries.map(e=>e.technicalDifficulty.originalValue))].sort((a,b)=>a.localeCompare(b)),[entries]);
   const matches=useMemo(()=>entries.filter(e=>
     (!grade||e.technicalDifficulty.originalValue===grade) &&
@@ -325,10 +340,24 @@ export function FerrataPage(){
         </section>
         <section className="cb-ferrata-map" aria-label="Mappa dei riferimenti della fonte">
           <MapContextLabel kicker="CARTOGRAFIA · PUNTI DI FONTE" title="Ferrate documentate"/>
+          <button className="cb-ferrata-osm-source-toggle" type="button"
+            aria-pressed={showOsmSource} onClick={()=>setShowOsmSource(value=>!value)}>
+            {showOsmSource?'Nascondi':'Mostra'} tratti attrezzati mappati in OSM · G0 ({formatted(1243)})
+          </button>
+          {osmLoading&&<p className="cb-location-muted-note">Caricamento delle linee originali OSM…</p>}
+          {osmError&&<p className="cb-location-muted-note" role="alert">L'overlay OSM non è disponibile; le schede ufficiali restano consultabili.</p>}
           <AlpineAtlasMap places={EMPTY_PLACES} kind="borgo" naturalPoints={points}
+            naturalSourceLines={showOsmSource?osmSourceLines:[]}
+            fitNaturalSourceLines={showOsmSource}
+            onNaturalSourceLineSelect={line=>{
+              const match=/^osm:way:([1-9][0-9]*)$/.exec(line.slug);
+              if(match)window.open('https://www.openstreetmap.org/way/'+match[1],
+                '_blank','noopener,noreferrer');
+            }}
             onNaturalSelect={p=>window.location.assign(ferrataHref(p.slug))}
-            height={430} caption="Punti cartografici delle schede ufficiali"/>
-          <p className="cb-location-muted-note">I marker sono riferimenti geografici delle schede ufficiali, non ingressi né tracce da seguire.</p>
+            height={430} caption="Punti delle schede ufficiali e tratti OSM G0 opzionali"/>
+          <p className="cb-location-muted-note">I marker sono riferimenti dei tour ufficiali, non attacchi. {showOsmSource
+            ?'Le linee tratteggiate sono singole way OSM originali, talvolta disconnesse o non identificate: non sono ferrate complete, ingressi o percorsi da seguire. Clicca una linea per consultare il contributo OSM.':'Attiva l’overlay per consultare separatamente i tratti OSM sorgente.'} © OpenStreetMap contributors · ODbL.</p>
         </section>
       </div>
     </main>
