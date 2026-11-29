@@ -44,8 +44,8 @@ class AV9SourceEdition(unittest.TestCase):
             av.parse_source(fixture().replace(b"Tappa 21:",b"Tappa 20:"),DOC)
 
     def test_wrong_technical_metric_stays_g0_without_guessed_gpx(self):
-        raw=fixture().replace(b"↑302 m ↓202 m · 3 ore 45 min",
-                              b"dislivello non disponibile · durata non disponibile")
+        raw=fixture().replace("↑302 m ↓202 m · 3 ore 45 min".encode("utf-8"),
+                              "dislivello non disponibile · durata non disponibile".encode("utf-8"))
         items=av.parse_source(raw,DOC)
         self.assertFalse(items[1]["detailVerified"])
         self.assertTrue(items[1]["sourceReviewRequired"])
