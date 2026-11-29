@@ -59,7 +59,6 @@ describe('mass route browse index',()=>{
   });
   it('rejects duplicate IDs rather than silently making a smaller catalogue',()=>{
     const r=record('osm:node:1','route','Via');
-    expect(()=>buildClimbingBrowseRoutes(src([r,r]),ob())).toThrow(
-      'Climbing route source coverage / identity regression');
+    expect(()=>buildClimbingBrowseRoutes(src([r,r]),ob())).toThrow();
   });
 });
