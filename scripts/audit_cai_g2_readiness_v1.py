@@ -35,7 +35,7 @@ def audit(directory, g0_batches=(), editorial=None, release=None):
     for record in records:
         src = record.get("sourceIds", {}).get("cai") or {}
         if (src.get("tipo") != "sezione" or
-                not re.fullmatch(r"\\d{4,15}", str(src.get("codice", "")))):
+                not re.fullmatch(r"\d{4,15}", str(src.get("codice", "")))):
             raise ValueError("Current source ID missing or unexpected subtype")
         code = str(src["codice"])
         if code in by_code:
