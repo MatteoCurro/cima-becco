@@ -65,6 +65,29 @@ class AltaVia9Test(unittest.TestCase):
         self.assertTrue(all(not r["quality"]["sourceGpxGeometryValidated"] for r in parent["documentedStages"]))
         self.assertTrue(all(r["sourceEditionPublishedStages"]==21 for r in parent["documentedStages"]))
 
+    def test_realistic_nested_headings_and_adjacent_variants_do_not_contaminate_metrics(self):
+        html=fixture().replace(
+          b"<h4>Stage 2: Rifugio 2 - Rifugio 3</h4>",
+          b"<h4><span>Stage 2:</span> <strong>Rifugio 2 - Rifugio 3</strong></h4>"
+        )
+        # Keep original unrelated photo captions; do not let Variant 2 become
+        # the section's ascent/duration instead of the actual main stage.
+        html=html.replace(
+            b"<p>Report an Issue</p><p>",
+            b"<h5>Report an Issue</h5><p>",1
+        )
+        html=html.replace(
+            b"<h4>Stage 3:",
+            b"<h4>Variant 2: Rifugio 2 - Rifugio alternativo</h4>"
+            b"<p>\xe2\x86\x911300 m \xc2\xb7 6 hrs \xc2\xb7 Grade EEA</p>"
+            b"<h4>Stage 3:",1
+        )
+        rows=av9.parse_edition(html,DOC)
+        self.assertEqual(len(rows),21)
+        self.assertEqual(rows[1]["reportedGainM"],1250)
+        self.assertEqual(rows[1]["reportedDurationMinutes"],330)
+        self.assertTrue(rows[1]["detailVerified"])
+
     def test_source_outage_cannot_erase_previous_verified_rows(self):
         rows=av9.parse_edition(fixture(),DOC)
         stale=[{**r,"sourceLastVerifiedOn":"2025-01-01"} for r in rows]
