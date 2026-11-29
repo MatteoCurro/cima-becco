@@ -1,0 +1,290 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "ferrata_editorial_source_registry",
+  "readme": "Official-source manually inspected facts, editorial original summaries; never a GPX/tech safety source. A route sheet is not a physical ferrata-way.",
+  "sourceReviewDate": "2026-11-29",
+  "entities": [
+    {
+      "checkedAt": "2026-11-29",
+      "sourceProvider": "Dolomites Val Gardena · schede outdoor curate dalle associazioni turistiche locali",
+      "sourceLicence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+      "sourceType": "official_local_tourism_route_sheet",
+      "geoRole": "coordinate_reference_of_official_tour_not_technical_entrance",
+      "media": [],
+      "osmIdentityVerified": false,
+      "equipmentLastInspectedAt": null,
+      "operationalStatusVerified": false,
+      "id": "cb-ferrata-0001",
+      "kind": "via_ferrata",
+      "slug": "magico-alverman-col-rodella",
+      "name": "Via ferrata Magico Alverman al Col Rodella",
+      "aliases": [
+        "Rodella – Magico Alverman"
+      ],
+      "officialId": "800053937",
+      "officialUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/rodella-magico-alverman/800053937/",
+      "geo": {
+        "lat": 46.509708,
+        "lng": 11.756643
+      },
+      "location": "Col Rodella, tra Passo Sella e Val di Fassa",
+      "technicalDifficulty": {
+        "value": "C",
+        "scale": "grado letterale A–F riportato dalla scheda Val Gardena",
+        "label": "Media"
+      },
+      "reportedTour": {
+        "distanceKm": 4.8,
+        "durationMin": 97,
+        "gainM": 351,
+        "lossM": 351,
+        "highestM": 2483,
+        "lowestM": 2176
+      },
+      "technicalSection": {
+        "lengthM": null,
+        "durationMin": null,
+        "gainM": null,
+        "entry": null,
+        "exit": null
+      },
+      "approach": "Dal Passo Sella si prosegue verso la Forcella di Rodella e il Rifugio Des Alpes; sotto la stazione superiore della funivia si segue il sentiero indicato dalla scheda ufficiale verso l'attacco.",
+      "return": "La scheda della destinazione descrive il rientro dal Col Rodella lungo l'itinerario di avvicinamento.",
+      "shortSummary": "Ferrata breve ma non banale sul Col Rodella: l'itinerario completo parte dalla zona del Passo Sella, passa per il Rifugio Des Alpes e richiede familiarità con i tratti esposti.",
+      "description": "Il Magico Alverman si svolge nell'area del Col Rodella e affronta un settore attrezzato distinto dalla camminata di accesso. La scheda dell'ente turistico descrive un itinerario di mezza giornata con passaggi vari e panorama verso la Val di Fassa; la difficoltà C appartiene alla scala utilizzata dall'ente. I 4,8 chilometri pubblicati si riferiscono al giro completo, non allo sviluppo del cavo. L'accesso indicato passa in zona Rifugio Des Alpes e l'uscita non dispone, nel nostro archivio, di un punto tecnico georeferenziato autonomo.",
+      "planning": "Prima di partire controllare sul sito ufficiale la segnalazione di chiusura o limitazione: il portale mostra uno stato dinamico che non viene reinterpretato come attestazione permanente di apertura. La brevità del tratto attrezzato non elimina l'esigenza di esperienza, equipaggiamento adeguato e verifica delle condizioni.",
+      "sourceNamedPlaces": [
+        {
+          "name": "Passo Sella",
+          "role": "approach_area"
+        },
+        {
+          "name": "Rifugio Des Alpes",
+          "role": "source_named_support_place"
+        },
+        {
+          "name": "Col Rodella",
+          "role": "route_area"
+        }
+      ],
+      "sourceOsmCandidate": {
+        "relationId": 13281842,
+        "sourceUrl": "https://www.openstreetmap.org/relation/13281842",
+        "legacySlug": "osm-ferrata-13281842",
+        "identityVerified": false,
+        "geometryVerified": false,
+        "reason": "Nomi coerenti e territorio plausibile: riscontro geometrico con fonte ufficiale ancora non completato."
+      }
+    },
+    {
+      "checkedAt": "2026-11-29",
+      "sourceProvider": "Dolomites Val Gardena · schede outdoor curate dalle associazioni turistiche locali",
+      "sourceLicence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+      "sourceType": "official_local_tourism_route_sheet",
+      "geoRole": "coordinate_reference_of_official_tour_not_technical_entrance",
+      "media": [],
+      "osmIdentityVerified": false,
+      "equipmentLastInspectedAt": null,
+      "operationalStatusVerified": false,
+      "id": "cb-ferrata-0002",
+      "kind": "via_ferrata",
+      "slug": "gran-cir",
+      "name": "Via ferrata Gran Cir",
+      "aliases": [
+        "Grande Cir",
+        "Cima del Gran Cir"
+      ],
+      "officialId": "810054754",
+      "officialUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/gran-cir-cima-del-gran-cir/810054754/",
+      "geo": {
+        "lat": 46.54996,
+        "lng": 11.80671
+      },
+      "location": "Passo Gardena, Gruppo del Cir",
+      "technicalDifficulty": {
+        "value": "A",
+        "scale": "grado letterale A–F riportato dalla scheda Val Gardena",
+        "label": "Facile nella scala della fonte"
+      },
+      "reportedTour": {
+        "distanceKm": 2.8,
+        "durationMin": 145,
+        "gainM": 463,
+        "lossM": 463,
+        "highestM": 2579,
+        "lowestM": 2116
+      },
+      "technicalSection": {
+        "lengthM": null,
+        "durationMin": null,
+        "gainM": null,
+        "entry": null,
+        "exit": null
+      },
+      "approach": "La fonte indica la stazione a monte Dantercepies e la direzione della Baita Jimmy, lungo il sentiero 12A (circa 45 minuti), oppure l'avvicinamento dal Passo Gardena sul sentiero 2B; l'ultimo tratto risale un canalone ghiaioso.",
+      "return": "Il rientro riportato dalla fonte è lungo la via di salita: non è stata importata né verificata una geometria di discesa autonoma.",
+      "shortSummary": "Salita attrezzata relativamente breve sul Gran Cir, raggiungibile dal Passo Gardena o da Dantercepies, con tratti superiori non sempre protetti.",
+      "description": "La Gran Cir si trova sopra il Passo Gardena e consente di raggiungere un punto elevato e panoramico nel gruppo del Cir. Il grado A appartiene alla scala originale della fonte turistica, ma la scheda segnala passaggi in quota senza protezioni continue: il giudizio tecnico non sostituisce l'esperienza su terreno esposto. L'itinerario completo dichiarato misura 2,8 chilometri tra salita e ritorno; lo sviluppo del solo tratto attrezzato non è documentato separatamente nei dati acquisiti.",
+      "planning": "La fonte richiama attenzione alla scivolosità della sezione bassa dopo la pioggia. I tempi dalla funivia e dal Passo Gardena sono indicazioni di accesso dell'ente, non garanzia di percorribilità; l'apertura dell'impianto e le condizioni in quota vanno verificate il giorno dell'escursione.",
+      "sourceNamedPlaces": [
+        {
+          "name": "Passo Gardena",
+          "role": "approach_area"
+        },
+        {
+          "name": "Dantercepies",
+          "role": "approach_area"
+        },
+        {
+          "name": "Baita Jimmy",
+          "role": "source_named_waypoint"
+        },
+        {
+          "name": "Gran Cir",
+          "role": "summit_area"
+        }
+      ],
+      "sourceOsmCandidate": null
+    },
+    {
+      "checkedAt": "2026-11-29",
+      "sourceProvider": "Dolomites Val Gardena · schede outdoor curate dalle associazioni turistiche locali",
+      "sourceLicence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+      "sourceType": "official_local_tourism_route_sheet",
+      "geoRole": "coordinate_reference_of_official_tour_not_technical_entrance",
+      "media": [],
+      "osmIdentityVerified": false,
+      "equipmentLastInspectedAt": null,
+      "operationalStatusVerified": false,
+      "id": "cb-ferrata-0003",
+      "kind": "via_ferrata",
+      "slug": "piccolo-cir",
+      "name": "Via ferrata Piccolo Cir",
+      "aliases": [
+        "Pitla Cir",
+        "Kleine Cirspitze"
+      ],
+      "officialId": "16420373",
+      "officialUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/pitla-cir-piccolo-cir/16420373/",
+      "geo": {
+        "lat": 46.549677,
+        "lng": 11.806271
+      },
+      "location": "Passo Gardena, Gruppo del Cir",
+      "technicalDifficulty": {
+        "value": "B",
+        "scale": "grado letterale A–F riportato dalla scheda Val Gardena",
+        "label": "Facile nella scala della fonte"
+      },
+      "reportedTour": {
+        "distanceKm": 3.5,
+        "durationMin": 88,
+        "gainM": 415,
+        "lossM": 415,
+        "highestM": 2514,
+        "lowestM": 2113
+      },
+      "technicalSection": {
+        "lengthM": null,
+        "durationMin": null,
+        "gainM": null,
+        "entry": null,
+        "exit": null
+      },
+      "approach": "La fonte colloca l'accesso a circa 15 minuti sopra la stazione a monte Dantercepies, oppure attraverso il sentiero 2B dal Passo Gardena con ulteriore camminata. L'attacco è sul lato del canalone di rientro.",
+      "return": "La scheda della destinazione descrive una discesa dalla zona sotto la vetta verso nord, attraverso una forcella e un canalone, per ricongiungersi al percorso di avvicinamento.",
+      "shortSummary": "Ferrata corta ma più impegnativa della vicina Gran Cir, con rientro separato per forcella e canalone.",
+      "description": "Il Piccolo Cir offre un itinerario attrezzato sopra il Passo Gardena, raggiungibile dal settore Dantercepies. La fonte lo colloca nel grado B della propria scala: il tratto è breve, ma la discesa non coincide con la salita e richiede attenzione all'orientamento tra forcella e canalone. La percorrenza complessiva riportata è di 3,5 chilometri; non va confusa con la lunghezza della ferrata in roccia. La scheda ufficiale menziona anche una possibilità di uscita intermedia, che non è rappresentata come deviazione navigabile senza geometria verificata.",
+      "planning": "Per rientrare non utilizzare automaticamente la traccia di salita: la relazione di fonte distingue il canalone di discesa. Prima della partenza consultare le condizioni e verificare eventuali cambiamenti di percorso o segnaletica.",
+      "sourceNamedPlaces": [
+        {
+          "name": "Passo Gardena",
+          "role": "approach_area"
+        },
+        {
+          "name": "Dantercepies",
+          "role": "approach_area"
+        },
+        {
+          "name": "Piccolo Cir",
+          "role": "summit_area"
+        }
+      ],
+      "sourceOsmCandidate": null
+    },
+    {
+      "checkedAt": "2026-11-29",
+      "sourceProvider": "Dolomites Val Gardena · schede outdoor curate dalle associazioni turistiche locali",
+      "sourceLicence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+      "sourceType": "official_local_tourism_route_sheet",
+      "geoRole": "coordinate_reference_of_official_tour_not_technical_entrance",
+      "media": [],
+      "osmIdentityVerified": false,
+      "equipmentLastInspectedAt": null,
+      "operationalStatusVerified": false,
+      "id": "cb-ferrata-0004",
+      "kind": "via_ferrata",
+      "slug": "sas-rigais-odle",
+      "name": "Via ferrata Sas Rigais (Odle)",
+      "aliases": [
+        "Sas Rigais",
+        "Sass Rigais"
+      ],
+      "officialId": "16570835",
+      "officialUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/sas-rigais-odle/16570835/",
+      "geo": {
+        "lat": 46.584807,
+        "lng": 11.745408
+      },
+      "location": "Gruppo delle Odle, versanti Val Gardena e Val di Funes",
+      "technicalDifficulty": {
+        "value": "C",
+        "scale": "grado letterale A–F riportato dalla scheda Val Gardena",
+        "label": "Media"
+      },
+      "reportedTour": {
+        "distanceKm": 10.9,
+        "durationMin": 390,
+        "gainM": 1105,
+        "lossM": 1105,
+        "highestM": 3025,
+        "lowestM": 2037
+      },
+      "technicalSection": {
+        "lengthM": null,
+        "durationMin": null,
+        "gainM": null,
+        "entry": null,
+        "exit": null
+      },
+      "approach": "La fonte descrive la partenza dal Col Raiser verso il Rifugio Firenze e l'Alpe Plan Ciautier lungo il sentiero 13, quindi la risalita faticosa della Val dla Salieries verso la ferrata tra Furchetta e Sas Rigais; sono citate varianti da Seceda o da Selva.",
+      "return": "La descrizione ufficiale prevede la discesa sul versante sud con alternative a una biforcazione, verso la Forcella del Mesdì o lungo un sentiero più basso, ricongiungendosi poi alla via di partenza; è menzionata anche la discesa orientale lungo la salita.",
+      "shortSummary": "Traversata impegnativa sul Sas Rigais fino a quota 3.025 metri, con lungo avvicinamento nelle Odle, tratti non protetti e rientri alternativi.",
+      "description": "La traversata del Sas Rigais attraversa un ambiente nettamente più alpino dei brevi itinerari del Passo Gardena. Nella proposta est–sud del portale Val Gardena, l'accesso raggiunge l'area della Val dla Salieries e la salita porta verso la vetta delle Odle. La scheda distingue passaggi attrezzati da tratti non protetti, una durata complessiva di 6 ore e 30 minuti e 1.105 metri di ascesa per l'intero giro. Non sono misure del solo sviluppo della ferrata. Discesa e varianti richiedono decisioni sul terreno, non derivabili automaticamente dalla distanza lineare tra punti.",
+      "planning": "La quota oltre i tremila metri, la possibile presenza di neve sul versante orientale e il tratto non protetto impongono un controllo particolarmente accurato di meteo, condizioni e itinerario. Le alternative di discesa citate nella scheda non sono GPX ufficialmente concatenati nel nostro sistema.",
+      "sourceNamedPlaces": [
+        {
+          "name": "Col Raiser",
+          "role": "approach_area"
+        },
+        {
+          "name": "Rifugio Firenze",
+          "role": "source_named_support_place"
+        },
+        {
+          "name": "Val dla Salieries",
+          "role": "approach_area"
+        },
+        {
+          "name": "Forcella del Mesdì",
+          "role": "return_area"
+        },
+        {
+          "name": "Sas Rigais",
+          "role": "summit_area"
+        }
+      ],
+      "sourceOsmCandidate": null
+    }
+  ]
+}
