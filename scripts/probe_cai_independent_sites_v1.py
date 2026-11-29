@@ -117,7 +117,45 @@ def assess(row, visible, checked_at, actual_url):
         "evidence": evidence
     }
 
-def fetch_page(url, timeout=7):
+class ContactLinks(HTMLParser):
+    """Read only links printed on the official home page, never crawl a site."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.hrefs = []
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            attrs = dict(attrs)
+            href = attrs.get("href")
+            if isinstance(href, str) and len(href) <= 500:
+                self.hrefs.append(href)
+
+
+def same_site(a, b):
+    """www -> apex is accepted; arbitrary cross-domain ownership is not."""
+    pa, pb = urlparse(a), urlparse(b)
+    return (pa.hostname or "").removeprefix("www.") == (pb.hostname or "").removeprefix("www.")
+
+
+def institutional_contact_links(body, homepage):
+    links = ContactLinks()
+    links.feed(body.decode("utf-8", "replace"))
+    candidates = []
+    for href in links.hrefs:
+        url = urljoin(homepage, href)
+        parsed = urlparse(url)
+        if (not public_url(url) or parsed.scheme != "https"
+                or parsed.query or parsed.fragment
+                or not same_site(homepage, url)
+                or not re.search(r"(?:contatt|dove.siamo|sede|chi.siamo|sezione|about)",
+                                 parsed.path, re.I)):
+            continue
+        if url.rstrip("/") == homepage.rstrip("/") or url in candidates:
+            continue
+        candidates.append(url)
+    return candidates[:2]
+
+
+def fetch_page_with_links(url, timeout=7):
     if not public_url(url):
         raise ValueError("Rejected nonpublic, credentialed, or unsupported site URL")
     opener = build_opener(SafeRedirect())
@@ -125,17 +163,25 @@ def fetch_page(url, timeout=7):
                                           "Accept": "text/html,application/xhtml+xml"}),
                      timeout=timeout) as res:
         target = res.geturl()
-        if not public_url(target):
-            raise ValueError("Unsafe final website target")
+        if not public_url(target) or not same_site(url, target):
+            raise ValueError("Website redirected off its official institution domain")
         ctype = res.headers.get("Content-Type", "").lower()
         if "text/html" not in ctype and "application/xhtml+xml" not in ctype:
             raise ValueError("Website not HTML")
         body = res.read(MAX_BYTES + 1)
         if len(body) > MAX_BYTES:
             raise ValueError("Website exceeds bounded read")
-    return parse_visible(body), target
+    links = institutional_contact_links(body, target) if urlparse(target).scheme == "https" else []
+    return parse_visible(body), target, links
 
-def process(records, offset, limit, fetcher=fetch_page, delay=0.2):
+
+def fetch_page(url, timeout=7):
+    """Backward-compatible first-page probe: no extra requests."""
+    visible, target, _ = fetch_page_with_links(url, timeout)
+    return visible, target
+
+
+def process(records, offset, limit, fetcher=fetch_page_with_links, delay=0.2):
     if offset < 0 or limit <= 0 or limit > 50:
         raise ValueError("Bounded 1-50 source records per shard")
     chosen = records[offset:offset + limit]
@@ -152,9 +198,46 @@ def process(records, offset, limit, fetcher=fetch_page, delay=0.2):
         # One user-visible site per section per cycle; no site-wide crawling.
         url = sites[0]
         try:
-            visible, final_url = fetcher(url)
+            fetched = fetcher(url)
+            visible, final_url = fetched[:2]
+            links = fetched[2] if len(fetched) >= 3 else []
+            # CAI lists some HTTP domains. A source's existing HTTP redirect
+            # or a separately fetched HTTPS homepage must confirm identity.
+            # Do not publish mere HTTP content as independently corroborated G1.
+            if urlparse(final_url).scheme != "https":
+                secure = urlparse(final_url)._replace(scheme="https").geturl()
+                secure_result = fetcher(secure)
+                visible, final_url = secure_result[:2]
+                links = secure_result[2] if len(secure_result) >= 3 else []
+                if urlparse(final_url).scheme != "https" or not same_site(url, final_url):
+                    raise ValueError("CAI official site did not verify over HTTPS")
             proof = assess(rec, visible, now, final_url)
-            out.append({**base, **proof,
+            contact_proof_url = None
+            checked_contacts = 0
+            if not proof["evidence"]:
+                for link in links[:2]:
+                    if (not public_url(link) or urlparse(link).scheme != "https"
+                            or not same_site(final_url, link)):
+                        continue
+                    try:
+                        contact = fetcher(link)
+                        contact_text, contact_url = contact[:2]
+                        if (not same_site(final_url, contact_url)
+                                or urlparse(contact_url).scheme != "https"):
+                            continue
+                        checked_contacts += 1
+                        candidate = assess(rec, visible + " " + contact_text, now, final_url)
+                        if candidate["evidence"]:
+                            candidate["evidence"]["officeEvidenceUrl"] = contact_url
+                            proof = candidate
+                            contact_proof_url = contact_url
+                            break
+                    except (HTTPError, URLError, TimeoutError, ValueError, UnicodeError, OSError):
+                        # One unavailable contact page is not reason to lose
+                        # an already verified section identity.
+                        continue
+            out.append({**base, **proof, "contactPagesChecked": checked_contacts,
+                        "contactPageIdentityAndOfficeWitness": contact_proof_url,
                         "status": "strict_G1_candidate" if proof["evidence"] else "site_checked_unconfirmed"})
         except (HTTPError, URLError, TimeoutError, ValueError, UnicodeError, OSError) as exc:
             out.append({**base, "status": "site_unavailable_review",
