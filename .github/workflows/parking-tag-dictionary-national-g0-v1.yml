@@ -1,0 +1,181 @@
+name: OSM Italy — parking G0 and observed tag dictionary
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/osm-parking-tag-catalog-g0-v1]
+    paths:
+      - scripts/index_osm_parking_italy_g0_v1.py
+      - scripts/export_osm_parking_shards_g0_v1.py
+      - scripts/build_osm_tag_dictionary_g0_v1.py
+      - scripts/osm_parking_filters_g0_v1.txt
+      - tests/test_osm_parking_and_tags_g0_v1.py
+      - docs/OSM_PARKING_AND_TAG_DICTIONARY_G0_V1.md
+      - .github/workflows/parking-tag-dictionary-national-g0-v1.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: parking-tag-dictionary-national-g0
+  cancel-in-progress: false
+
+jobs:
+  parking-and-tags:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_TAG: geofabrik-italy-20261129
+      INDEX_TAG: geofabrik-italy-index-g0-20261129
+      OUTPUT_TAG: geofabrik-italy-parking-tags-g0-20261129
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install source-only OSM tooling and run real XML fixture tests
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq osmium-tool zstd sqlite3
+          python -m pip install --disable-pip-version-check 'osmium>=4,<5' 'shapely>=2,<3'
+          python -m unittest discover -s tests -p 'test_osm_parking_and_tags_g0_v1.py' -v
+          python -m compileall -q scripts/index_osm_parking_italy_g0_v1.py \
+            scripts/build_osm_tag_dictionary_g0_v1.py \
+            scripts/export_osm_parking_shards_g0_v1.py
+          test -z "$(git status --porcelain -- public/ src/)"
+      - name: Preserve existing complete release on replay
+        id: plan
+        run: |
+          set -euo pipefail
+          if gh release view "$OUTPUT_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            names=$(gh release view "$OUTPUT_TAG" --repo "$GITHUB_REPOSITORY" \
+              --json assets --jq '[.assets[].name] | sort | join(",")')
+            expected='observed-tags-dictionary.json.zst,observed-tags-report.json,parking-g0.sqlite.zst,parking-report.json,parking-shards-g0.tar.zst'
+            if [[ "$names" == "$expected" ]]; then
+              echo "Archive complete; no network or rebuild required."
+              echo "run=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "::error::Release exists but is incomplete or unexpected."
+            exit 1
+          fi
+          echo "run=true" >> "$GITHUB_OUTPUT"
+      - name: Retrieve and validate original Geofabrik Italy snapshot
+        if: steps.plan.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p build/parking/source
+          gh release download "$SOURCE_TAG" --repo "$GITHUB_REPOSITORY" \
+            --dir build/parking/source
+          python scripts/verify_geofabrik_archive_v1.py \
+            --manifest build/parking/source/manifest.json \
+            --parts-dir build/parking/source \
+            --out build/parking/italy-source.osm.pbf
+          cp build/parking/source/manifest.json build/parking/source-manifest.json
+          rm -rf build/parking/source
+      - name: Extract facilities and separate entrances nationally
+        if: steps.plan.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          osmium tags-filter build/parking/italy-source.osm.pbf \
+            --expressions scripts/osm_parking_filters_g0_v1.txt \
+            --output build/parking/italy-parking-ref-complete.osm.pbf
+          osmium check-refs build/parking/italy-parking-ref-complete.osm.pbf
+          rm build/parking/italy-source.osm.pbf
+      - name: Build and verify parking SQLite, RTree and static-cell projection
+        if: steps.plan.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          python scripts/index_osm_parking_italy_g0_v1.py \
+            --input build/parking/italy-parking-ref-complete.osm.pbf \
+            --out build/parking/parking-g0.sqlite \
+            --report build/parking/parking-report.json \
+            --snapshot 20261129 \
+            --sha256 "$(jq -r .sha256 build/parking/source-manifest.json)"
+          sqlite3 build/parking/parking-g0.sqlite 'PRAGMA integrity_check;' | grep -Fx ok
+          jq -e '.schema == "cimabecco.osm-parking-source.g0.v1"
+            and .seoIndexable == false
+            and .parkingSourceObjects > 0
+            and .candidatePoints > 0
+            and .entranceSourceObjects > 0' build/parking/parking-report.json
+          python scripts/export_osm_parking_shards_g0_v1.py \
+            --index build/parking/parking-g0.sqlite \
+            --out-dir build/parking/shards
+          jq -e '.sourceOnly == true and .qualityGate == "G0"
+            and .totalCandidatePoints > 0 and .cellCount > 0
+            and .verifiedParkingToTrailheadLinks == 0' \
+            build/parking/shards/manifest.json
+          rm build/parking/italy-parking-ref-complete.osm.pbf
+      - name: Download and checksum existing national outdoor G0 index
+        if: steps.plan.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p build/parking/existing-index
+          gh release download "$INDEX_TAG" --repo "$GITHUB_REPOSITORY" \
+            --dir build/parking/existing-index
+          python - <<'PY'
+          from hashlib import sha256
+          import json
+          from pathlib import Path
+          root=Path("build/parking/existing-index")
+          meta=json.loads((root/"index-manifest.json").read_text())
+          assert meta["schema"]=="cimabecco.osm-national-source-index-release.g0.v1"
+          assert meta["sourcePbfSha256"]==json.loads(Path("build/parking/source-manifest.json").read_text())["sha256"]
+          total=0
+          all_sha=sha256()
+          with (root/"complete-index.zst").open("xb") as target:
+              for i,item in enumerate(meta["parts"]):
+                  name=f"italy-outdoor-index-g0.sqlite.zst.part-{i:03d}"
+                  if item["name"]!=name: raise ValueError("Unordered index chunks")
+                  digest=sha256()
+                  size=0
+                  with (root/name).open("rb") as source:
+                      while data:=source.read(8*1024*1024):
+                          digest.update(data); all_sha.update(data)
+                          size+=len(data); total+=len(data); target.write(data)
+                  if digest.hexdigest()!=item["sha256"] or size!=item["sizeBytes"]:
+                      raise ValueError("Index part checksum mismatch")
+          if total!=meta["derivedSizeBytes"] or all_sha.hexdigest()!=meta["derivedSha256"]:
+              raise ValueError("Complete index SHA256 mismatch")
+          print("Verified",total,"bytes of outdoor source index")
+          PY
+          zstd -d -q build/parking/existing-index/complete-index.zst \
+            -o build/parking/observed-tags-source.sqlite
+          sqlite3 build/parking/observed-tags-source.sqlite 'PRAGMA integrity_check;' | grep -Fx ok
+          rm -rf build/parking/existing-index
+      - name: Enumerate all observed tag keys, reviewed semantics and Wiki links
+        if: steps.plan.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          python scripts/build_osm_tag_dictionary_g0_v1.py \
+            --index build/parking/observed-tags-source.sqlite \
+            --out build/parking/observed-tags-dictionary.json \
+            --report build/parking/observed-tags-report.json
+          jq -e '.distinctObservedKeys > 100
+            and .semanticReviewedKeyCount > 20
+            and .unreviewedKeyCount > 0
+            and .tagInstances > .indexedSourceObjects' \
+            build/parking/observed-tags-report.json
+          rm build/parking/observed-tags-source.sqlite
+      - name: Publish source-only archive (no public dataset/website changes)
+        if: steps.plan.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p build/parking/release
+          zstd -q -T2 -3 build/parking/parking-g0.sqlite \
+            -o build/parking/release/parking-g0.sqlite.zst
+          zstd -q -T2 -5 build/parking/observed-tags-dictionary.json \
+            -o build/parking/release/observed-tags-dictionary.json.zst
+          tar -C build/parking -I 'zstd -T2 -3' \
+            -cf build/parking/release/parking-shards-g0.tar.zst shards
+          cp build/parking/parking-report.json build/parking/release/
+          cp build/parking/observed-tags-report.json build/parking/release/
+          gh release create "$OUTPUT_TAG" build/parking/release/* \
+            --repo "$GITHUB_REPOSITORY" --target main \
+            --title "OSM Italia — parcheggi e dizionario tag G0 (20261129)" \
+            --notes "Parcheggi source-only G0, ingressi separati, RTree e proiezione a celle. Dizionario completo delle chiavi osservate nell'indice nazionale outdoor, significati curati da OSM Wiki e collegamenti Taginfo. Nessun accesso, apertura o routing verificati; nessun publish sul sito." \
+            --prerelease --latest=false
+          test "$(gh release view "$OUTPUT_TAG" --repo "$GITHUB_REPOSITORY" \
+            --json assets --jq '.assets | length')" -eq 5
