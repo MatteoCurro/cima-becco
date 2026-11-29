@@ -66,6 +66,9 @@ ALLOWED_HOSTS = {"www.regione.vda.it", "regione.vda.it",
                  "www.lovevda.it","lovevda.it",
                  "www.dolomitibrentatrek.it", "dolomitibrentatrek.it",
                  "www.visittrentino.info", "visittrentino.info",
+                 "www.outdooractive.com","outdooractive.com",
+                 "www.gardatrentino.it","gardatrentino.it",
+                 "www.visitvaldisole.it","visitvaldisole.it",
                  "www.piemonteoutdoor.it", "piemonteoutdoor.it",
                  "sentieri.sat.tn.it",
                  "www.sat.tn.it","sat.tn.it",
@@ -368,9 +371,15 @@ def download_track(project, stage, prior, write, tracks_dir=TRACKS):
     try:
         raw = fetch(source, max_bytes=6_000_000)
         parsed = parse_gpx(raw)
+        if project=="sentiero-della-pace-trentino" and stage.get("reportedDistanceKm") is not None:
+            reported=float(stage["reportedDistanceKm"])
+            if abs(parsed["distanceKmDerived"]-reported)>max(2.0,.35*reported):
+                raise ValueError("Original Pace GPX differs from independent source stage length")
         payload = {
             "schemaVersion": "1.0", "sourceStageId": stage["sourceStageId"],
             "gpxUrl": source, "sha256OriginalGpx": sha256(raw).hexdigest(),
+            "sourceGeometryCandidateMethod":stage.get("sourceGeometryCandidateMethod"),
+            "sourceGpxLicenceReview":stage.get("sourceGpxLicenceReview"),
             **parsed,
         }
         if write:
@@ -448,6 +457,11 @@ def get_sources(sat_file=SAT, fetcher=fetch, only=None, cached_projects=None):
         from import_via_alpina_116_v1 import run as discover_via_alpina
         modern, issues = discover_via_alpina(fetcher,cached_projects)
         stages.update(modern)
+        errors.extend(issues)
+    if only in (None, "pace-35"):
+        from import_sentiero_pace_35_v1 import run as discover_pace
+        pace, issues = discover_pace(fetcher,cached_projects)
+        stages.update(pace)
         errors.extend(issues)
     if only in (None, "cammino"):
         try:
@@ -529,7 +543,7 @@ def run(write=False, only=None, output=OUTPUT, tracks_dir=TRACKS, sat_file=SAT, 
                             "alta-via-dolomiti-7", "alta-via-dolomiti-8",
                             "alta-via-merano", "tour-du-mont-blanc",
                             "alpiedi-ledro-alps-trek", "sentiero-frassati-trentino",
-                            "alta-via-dei-pastori","perimetro-del-trentino", "via-alpina"):
+                            "alta-via-dei-pastori","perimetro-del-trentino", "via-alpina", "sentiero-della-pace-trentino"):
             continue
         existing = {r["sourceStageId"]: r for r in projects.get(project, [])}
         for row in rows:
@@ -589,6 +603,6 @@ def run(write=False, only=None, output=OUTPUT, tracks_dir=TRACKS, sat_file=SAT, 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--write", action="store_true")
-    parser.add_argument("--only", choices=("sat", "cammino", "gta", "vda", "dbt", "sat-treks", "bellunesi-vigilius-frassati", "dolomiti-editions", "merano", "tmb", "alpiedi", "frassati-pastori", "perimetro","via-alpina"))
+    parser.add_argument("--only", choices=("sat", "cammino", "gta", "vda", "dbt", "sat-treks", "bellunesi-vigilius-frassati", "dolomiti-editions", "merano", "tmb", "alpiedi", "frassati-pastori", "perimetro","via-alpina","pace-35"))
     args = parser.parse_args()
     run(write=args.write, only=args.only)
