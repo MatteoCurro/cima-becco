@@ -39,3 +39,8 @@
   background: rgba(83, 123, 92, .12); border-color: #50785d;
 }
 .cb-ferrata-osm-source-toggle:focus-visible { outline: 3px solid #50785d; outline-offset: 3px; }
+
+/* VieFerrate source-documents: browse by historical region without adding fake map pins. */
+.cb-ferrata-vieferrate-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin: 1rem 0; font-weight: 650; }
+.cb-ferrata-vieferrate-filter select { max-width: 100%; padding: .55rem .7rem; border: 1px solid var(--cb-border, #87978b); border-radius: 8px; background: var(--cb-surface, #fff); color: var(--cb-text, #202b25); font: inherit; }
+.cb-ferrata-vieferrate-filter select:focus-visible { outline: 3px solid #648f70; outline-offset: 2px; }
