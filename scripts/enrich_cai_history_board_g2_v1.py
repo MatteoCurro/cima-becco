@@ -139,17 +139,17 @@ def homepage_section_history(text, year, section_name):
     if len(body) < 220 or len(section) < 3:
         return False
     marker = (
-        r"(?:sezione(?:\\s+[a-z0-9]+){0,6}\\s+"
+        r"(?:sezione(?:\s+[a-z0-9]+){0,6}\s+"
         + re.escape(section)
-        + r"\\b|\\b" + re.escape(section)
-        + r"(?:\\s+[a-z0-9]+){0,3}\\s+sezione\\b)"
+        + r"\b|\b" + re.escape(section)
+        + r"(?:\s+[a-z0-9]+){0,3}\s+sezione\b)"
     )
     founded = r"(?:fondat[aoei]|costituit[aoei]|nascita|nata|nasce|fondazione|costituzione)"
     documented = (
-        re.search(marker + r".{0,95}\\b" + founded
-                  + r"\\b.{0,55}\\b" + str(year) + r"\\b", body)
-        or re.search(r"\\b" + founded + r"\\b.{0,55}\\b"
-                     + str(year) + r"\\b.{0,100}" + marker, body)
+        re.search(marker + r".{0,95}\b" + founded
+                  + r"\b.{0,55}\b" + str(year) + r"\b", body)
+        or re.search(r"\b" + founded + r"\b.{0,55}\b"
+                     + str(year) + r"\b.{0,100}" + marker, body)
     )
     return bool(documented)
 
