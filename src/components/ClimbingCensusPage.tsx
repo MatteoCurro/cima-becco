@@ -3,6 +3,7 @@ import type {AlpinePlace} from '../lib/alpinePlaces';
 import {loadClimbingSourceCensus,climbingSourceKindLabel,climbingSourceProviderLabel,
   type ClimbingSourceCensus,type ClimbingSourceKind,type ClimbingSourcePoint}
   from '../lib/climbingSourceCensus';
+import {loadClimbingRichSources,type ClimbingRichCatalogue} from '../lib/climbingRichSources';
 import {SiteHeader,SiteFooter} from './SiteChrome';
 import {ExploreNavigation} from './ExploreNavigation';
 import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
@@ -13,6 +14,10 @@ import './climbingCensus.css';
 
 const EMPTY:ClimbingSourceCensus={generatedAt:null,recordCount:0,records:[]};
 const NO_PLACES:AlpinePlace[]=[];
+const EMPTY_RICH:ClimbingRichCatalogue={
+  osm:{generatedAt:null,richCragCount:0,crags:[],routes:[]},
+  openbeta:{generatedAt:null,records:[]}
+};
 const LABELS:{id:'all'|ClimbingSourceKind;label:string}[]=[
   {id:'all',label:'Tutte'},
   {id:'crag',label:'Falesie'},
@@ -24,6 +29,7 @@ const fmt=(count:number)=>count.toLocaleString('it-IT');
 
 export function ClimbingCensusPage(){
   const [dataset,setDataset]=useState<ClimbingSourceCensus>(EMPTY);
+  const [rich,setRich]=useState<ClimbingRichCatalogue>(EMPTY_RICH);
   const [loaded,setLoaded]=useState(false);
   const [error,setError]=useState<string|null>(null);
   const [query,setQuery]=useState('');
@@ -41,14 +47,39 @@ export function ClimbingCensusPage(){
       .finally(()=>{if(active)setLoaded(true);});
     return()=>{active=false;};
   },[]);
+  useEffect(()=>{
+    let active=true;
+    void loadClimbingRichSources().then(data=>{if(active)setRich(data);});
+    return()=>{active=false;};
+  },[]);
+  const richById=useMemo(()=>new Map(rich.osm.crags.map(c=>[c.id,c])),[rich.osm.crags]);
+  const routeById=useMemo(()=>new Map(rich.osm.routes.map(r=>[r.id,r])),[rich.osm.routes]);
+  // Exact shared OSM source ID only. Never match OpenBeta via name/proximity.
+  const combined=useMemo(()=>{
+    const index=new Map(dataset.records.map(r=>[r.id,r]));
+    for(const c of rich.osm.crags){
+      if(!index.has(c.id))index.set(c.id,{
+        id:c.id,kind:'crag',name:c.name,lat:c.lat,lng:c.lng,
+        sourceProvider:'osm',sourceUrl:c.sourceUrl,sourceLicence:'ODbL-1.0',
+        sourceCheckedAt:rich.osm.generatedAt,
+        pointMethod:c.geoMethod,
+        rockReported:null,exposureReported:null,
+        routesCountReported:c.routeCountReported,
+        qualityGate:'G0',sourceOnly:true,previewOnly:true,
+        individualPageAllowed:false,seoIndexable:false,
+        accessVerified:false,hierarchyVerified:false,geometryVerified:false
+      } as ClimbingSourcePoint);
+    }
+    return Array.from(index.values());
+  },[dataset.records,rich.osm.crags,rich.osm.generatedAt]);
   const visible=useMemo(()=>{
     const needle=query.trim().toLocaleLowerCase('it-IT');
-    return dataset.records.filter(r=>
+    return combined.filter(r=>
       (kind==='all'||r.kind===kind)&&
       (provider==='all'||r.sourceProvider===provider)&&
       (!needle||r.name.toLocaleLowerCase('it-IT').includes(needle))
     ).sort((a,b)=>a.name.localeCompare(b.name,'it-IT')||a.id.localeCompare(b.id));
-  },[dataset.records,query,kind,provider]);
+  },[combined,query,kind,provider]);
   const mapPoints=useMemo<NaturalMapPoint[]>(()=>visible.map(r=>({
     slug:r.id,name:r.name,lat:r.lat,lng:r.lng,subtype:r.kind,
   })),[visible]);
@@ -81,7 +112,10 @@ export function ClimbingCensusPage(){
           </div>
           <div className="cb-explore-result-header">
             <h1>FALESIE <span>· {loaded?fmt(visible.length):'…'} record di fonte</span></h1>
-            <p>Mappa di censimento: coordinate e caratteristiche riportate dai provider, non schede tecniche verificate.</p>
+            <p>Località di fonte con elenchi di vie e gradi dove il rapporto OSM è esplicito.
+              {rich.osm.richCragCount>0&&<> · <strong>{fmt(rich.osm.richCragCount)} falesie con vie collegate</strong>
+              {' · '}{fmt(rich.osm.routes.length)} vie con nome e grado</>}.
+            </p>
           </div>
           <p className="cb-climbing-census-disclaimer">
             <strong>Censimento G0.</strong> Una localizzazione sulla mappa non dimostra accessibilità,
@@ -110,9 +144,34 @@ export function ClimbingCensusPage(){
                     {r.routesCountReported!=null&&<span><strong>{fmt(r.routesCountReported)}</strong><small>Vie dichiarate</small></span>}
                     {r.exposureReported&&<span><strong>{r.exposureReported}</strong><small>Esposizione (fonte)</small></span>}
                   </span>
+                  {richById.has(r.id)&&<span className="cb-climbing-rich-badge">
+                    {fmt(richById.get(r.id)!.routesCensusedCount)} vie censite con nome e grado
+                    {richById.get(r.id)!.gradeRangeOfCensusedRoutes&&<>
+                      {' · '}da {richById.get(r.id)!.gradeRangeOfCensusedRoutes!.min}
+                      {' a '}{richById.get(r.id)!.gradeRangeOfCensusedRoutes!.max}
+                      {' ('}{richById.get(r.id)!.gradeRangeOfCensusedRoutes!.system}{')'}
+                    </>}
+                  </span>}
                   <span className="cb-climbing-census-locator">Posizione indicativa · non punto d’accesso</span>
                 </span>
               </button>
+              {richById.has(r.id)&&<details className="cb-climbing-routes-details">
+                <summary>Consulta {fmt(richById.get(r.id)!.routesCensusedCount)} vie censite</summary>
+                <p>Gradi riportati da OSM nella scala originale. Il censimento può essere incompleto;
+                  non certifica condizioni, protezioni o accesso.</p>
+                <ul>
+                  {richById.get(r.id)!.routeIds.map(id=>{
+                    const route=routeById.get(id);
+                    return route&&<li key={id}>
+                      <a href={route.sourceUrl} target="_blank" rel="noreferrer">{route.name}</a>
+                      <strong>{route.gradeReported}
+                        {route.gradeSystemReported?(' · '+route.gradeSystemReported):' · scala non specificata'}
+                      </strong>
+                      {route.routeLengthMinM&&<small>{route.routeLengthMinM} m (fonte)</small>}
+                    </li>;
+                  })}
+                </ul>
+              </details>}
               <a className="cb-explore-card-detail" href={r.sourceUrl} target="_blank" rel="noreferrer">
                 Consulta il record originale <span aria-hidden="true">↗</span>
               </a>
@@ -121,6 +180,16 @@ export function ClimbingCensusPage(){
           {visible.length>limit&&<button className="cb-explore-more" type="button" onClick={()=>setLimit(n=>n+32)}>
             Mostra altri {Math.min(32,visible.length-limit)} record
           </button>}
+          {rich.openbeta.records.length>0&&<details className="cb-climbing-openbeta-route-list">
+            <summary>Altre {fmt(rich.openbeta.records.length)} vie OpenBeta con identità di settore da verificare</summary>
+            <p>Fonte OpenBeta CC0. Queste vie non sono assegnate automaticamente a falesie omonime
+              e non vengono posizionate su un accesso ricostruito.</p>
+            <ul>{rich.openbeta.records.map(route=><li key={route.id}>
+              <a href={route.sourceUrl} target="_blank" rel="noreferrer">{route.name}</a>
+              <span>{Object.entries(route.gradesReported).map(([scale,grade])=>scale+' '+grade).join(' · ')||'Grado non disponibile'}</span>
+              {route.sourceLocationLabels.state_province&&<small>{route.sourceLocationLabels.state_province}</small>}
+            </li>)}</ul>
+          </details>}
           <p className="cb-explore-source">
             Informazioni di provenienza conservate per ciascun record. Crediti e licenze nella
             pagina centralizzata <a href={import.meta.env.BASE_URL+'fonti-e-crediti/'}>Fonti e crediti</a>.
