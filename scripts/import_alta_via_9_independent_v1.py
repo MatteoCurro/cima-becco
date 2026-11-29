@@ -55,9 +55,10 @@ class PublisherStageSections(HTMLParser):
             row={"number":number,"title":clean(match.group(2)),"body":[]}
             self.sections.append(row)
             self.current=row
-        else:
-            # A variant, interstitial signup block or unrelated heading ends
-            # the previous stage's independently evidenced technical panel.
+        elif re.match(r"^(?:Variant\s+\d+|Read the whole guide)\b",title,re.I):
+            # A genuine alternative or navigation block terminates source
+            # evidence for the preceding main day. A photo-caption heading
+            # inside one stage must not discard its following technical row.
             self.current=None
 
 def extract_source_sections(body):
