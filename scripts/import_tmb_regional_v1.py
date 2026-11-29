@@ -96,24 +96,55 @@ class Header(HTMLParser):
             self.heads.append((tag,clean(" ".join(self.buf))))
             self.active=False
 
+def _label_value(tokens, accepted):
+    labels={norm(x) for x in accepted}
+    for index, value in enumerate(tokens):
+        if norm(value) in labels and index+1<len(tokens):
+            return clean(tokens[index+1])
+    return None
+
 def parse_detail(row,body,checked_on=None):
     checked_on=checked_on or date.today().isoformat()
     hp=Header()
     hp.feed(body.decode("utf-8","replace"))
     names=[label for kind,label in hp.heads if label and kind=="h1"]
-    # The original regional detail must assert the same day number and both
-    # named endpoints. An index card alone is not a detailed SEO dossier.
-    texts=[clean(v) for typ,v,_ in parse_html(body) if typ=="text"]
-    if not any(re.fullmatch(r"(?:Stage|Tappa)\s*"+str(row["number"]),t,re.I)
-               for t in texts[:80]):
-        raise ValueError("TMB source page stage number missing or mismatched")
-    if not any(all(w in core(name) for w in core(row["from"])+core(row["to"]))
-               for name in names):
-        raise ValueError("TMB source detailed H1 contradicts indexed endpoints")
-    links=[]
-    for typ,label,href in parse_html(body):
+    tokens=parse_html(body)
+    texts=[clean(v) for typ,v,_ in tokens if typ=="text"]
+    # Individual cards legitimately put the day number in the navigation,
+    # not in H1. Identity is the audited original numbered index href plus
+    # the exact card H1, BOTH technical endpoints, and forward duration.
+    if not names:
+        raise ValueError("TMB detailed page has no stage title")
+    expected_start=row.get("sourcePageFrom") or row["from"]
+    expected_end=row.get("sourcePageTo") or row["to"]
+    if not any(all(w in core(name) for w in
+                   core(expected_start)+core(expected_end)) for name in names):
+        raise ValueError("TMB detailed H1 contradicts independently audited index title")
+    departure=_label_value(texts,("Departure","Partenza"))
+    arrival=_label_value(texts,("Arrival","Arrivo"))
+    duration=_label_value(texts,("Duration going there","Durata andata",
+                                 "Tempo di percorrenza all'andata"))
+    if not all((departure,arrival,duration)):
+        raise ValueError("TMB detailed card lacks named departure/arrival/duration")
+    if not (stage_matches(departure,expected_start) and
+            stage_matches(arrival,expected_end)):
+        raise ValueError("TMB technical endpoints contradict independent stage title")
+    m=re.search(r"\\b(\\d{1,2}):([0-5]\\d)\\b",duration)
+    if not m or 60*int(m.group(1))+int(m.group(2))!=row["reportedDurationMinutes"]:
+        raise ValueError("TMB detail forward duration differs from official stage index")
+    # Different wording of stage 10: the numbered source-index table starts
+    # at Nivorin but the individual page's title says Les Contamines.
+    # Keep both and do not assert that the preceding gap is walkable.
+    if row.get("sourcePageTitleDifferentFromIndex"):
+        verified_start=expected_start
+        review=True
+    else:
+        verified_start=row["from"]
+        review=False
+    links=set()
+    for typ,label,href in tokens:
         if typ!="link" or not ("gpx" in label.casefold() or
-                ".gpx" in (href or "").casefold()):
+                              ".gpx" in (href or "").casefold()):
             continue
         try:url=verified_url(row["sourceUrl"],href)
         except ValueError:continue
@@ -121,12 +152,45 @@ def parse_detail(row,body,checked_on=None):
         if (parsed.path.lower().endswith(".gpx") or
             ("/staticmap/percorsotracciato1/" in parsed.path.lower() and
              parse_qs(parsed.query).get("estensione")==["gpx"])):
-            links.append(url)
-    result={**row,"detailVerified":True,"detailCheckedOn":checked_on,
-            "sourceFactsMethod":"region_stage_index_with_independent_detail_identity"}
-    if len(set(links))==1:
-        result["gpxUrl"]=links[0]
+            links.add(url)
+    result={**row,"from":verified_start,
+            "sourceIndexFrom":row["from"] if review else None,
+            "sourceIndexEndpointDiscrepancy":review,
+            "detailVerified":True,"detailCheckedOn":checked_on,
+            "sourceFactsMethod":"regional_card_h1_technical_endpoints_and_duration",
+            "reportedDepartureTechnical":departure,
+            "reportedArrivalTechnical":arrival,
+            "reportedDurationRaw":duration}
+    if len(links)==1:
+        result["gpxUrl"]=next(iter(links))
     return result
+
+def indexed_snapshot(registry,checked_on):
+    """Strict G0 fallback: each original numbered URL was separately
+    inspected in the official website index; never claim a live refresh."""
+    rows=registry["stages"]
+    if len(rows)!=12 or [x["number"] for x in rows]!=list(range(1,13)):
+        raise ValueError("Missing regional stage slots")
+    if registry.get("sourceUrlAudit")!="official_stage_number_anchors_from_lovevda_public_index":
+        raise ValueError("Regional stage index URL snapshot has no audit method")
+    if registry.get("sourceUrlAuditDate","")<"2026-11-01":
+        raise ValueError("Regional stage index URL snapshot is too old")
+    if len({x.get("sourceUrl") for x in rows})!=12:
+        raise ValueError("Regional source detail URLs are missing/duplicated")
+    result=[]
+    for item in rows:
+        url=item["sourceUrl"]
+        parsed=urlparse(url)
+        if parsed.scheme!="https" or parsed.hostname not in (
+                "www.lovevda.it","lovevda.it") or not STAGE_PATH.fullmatch(parsed.path):
+            raise ValueError("Regional index stage URL not canonical")
+        result.append({**item,"sourceIndex":registry["sourceUrl"],
+                       "sourceProvider":registry["sourceProvider"],
+                       "sourceFactsMethod":"independently_audited_regional_stage_index_snapshot",
+                       "sourceIndexVerifiedOn":checked_on,
+                       "sourceFetchDegraded":True})
+    return result
+
 
 def run(fetcher,prior=None,registry=REGISTRY,today=None):
     today=today or date.today()
@@ -138,10 +202,14 @@ def run(fetcher,prior=None,registry=REGISTRY,today=None):
     try:
         index=parse_index(fetcher(doc["sourceUrl"]),doc)
     except Exception as exc:
-        if not old:
-            return {},["TMB source index: "+str(exc)]
-        index=sorted(old.values(),key=lambda x:x["number"])
-        errors.append("TMB source index: "+str(exc))
+        errors.append("TMB live source index not parsed: "+str(exc))
+        try:
+            index=indexed_snapshot(doc,doc["sourceUrlAuditDate"])
+        except Exception as audit_exc:
+            if not old:
+                return {},errors+["TMB audited index unavailable: "+str(audit_exc)]
+            index=sorted(old.values(),key=lambda x:x["number"])
+            errors.append("TMB preserved prior cache: "+str(audit_exc))
     rows={}
     cutoff=(today-timedelta(days=30)).isoformat()
     for row in index:
