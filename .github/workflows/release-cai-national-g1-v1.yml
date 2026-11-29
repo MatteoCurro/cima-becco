@@ -12,6 +12,9 @@ on:
       - scripts/publish_cai_national_g1_v1.py
       - .github/workflows/release-cai-national-g1-v1.yml
   workflow_dispatch:
+  workflow_run:
+    workflows: ["CAI full G1-to-G2 national dossier staging"]
+    types: [completed]
 
 permissions:
   contents: read
@@ -23,6 +26,7 @@ concurrency:
 
 jobs:
   contract:
+    if: ${{ github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
@@ -45,7 +49,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: cai-national-g1-g2-staged-533-dossiers-and-queue
-          run-id: 46247656950
+          run-id: ${{ github.event.workflow_run.id || '46247656950' }}
           repository: MatteoCurro/cima-becco
           github-token: ${{ github.token }}
           path: build/cai-g1-g2-reuse
@@ -66,11 +70,13 @@ jobs:
           import fs from 'node:fs';
           const release=JSON.parse(fs.readFileSync('dist/data/atlas/cai-organizations-v1.json','utf8'));
           const sitemap=fs.readFileSync('dist/sitemap.xml','utf8');
-          if(release.releaseAudit.sourceG0Count!==533 || release.entities.length!==104)
+          const audit=release.releaseAudit;
+          if(audit.sourceG0Count!==533||release.entities.length!==533-audit.g0HeldOutsidePublic)
             throw Error('National CAI G1 publication has unexpected coverage');
           const g1=release.entities.filter(e=>e.quality.gate==='G1');
           const g2=release.entities.filter(e=>e.quality.gate==='G2');
-          if(g1.length!==101||g2.length!==3)throw Error('CAI G1/G2 stage mismatch');
+          if(g1.length<101||g2.length<3||g1.length!==audit.g1Noindex||g2.length!==audit.g2Indexable)
+            throw Error('CAI G1/G2 stage counts or audit inconsistent');
           for(const entry of release.entities){
             const target='dist/sezioni-cai/'+entry.slug+'/index.html';
             if(!fs.existsSync(target))throw Error('Missing CAI dossier '+entry.slug);
@@ -85,7 +91,7 @@ jobs:
           }
           if(g1.some(e=>e.relations?.length||e.media?.length||e.description))
             throw Error('Unverified G1 article, media or management leaked');
-          console.log('CAI national release audited: '+g1.length+' G1 noindex + '+g2.length+' G2 indexable; 429 held outside public');
+          console.log('CAI national release audited: '+g1.length+' G1 noindex + '+g2.length+' G2 indexable; '+audit.g0HeldOutsidePublic+' held outside public');
           JS
       - name: Keep QA page evidence for audit (not production commit)
         if: success()
@@ -114,7 +120,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: cai-national-g1-g2-staged-533-dossiers-and-queue
-          run-id: 46247656950
+          run-id: ${{ github.event.workflow_run.id || '46247656950' }}
           repository: MatteoCurro/cima-becco
           github-token: ${{ github.token }}
           path: build/cai-g1-g2-reuse
@@ -136,7 +142,7 @@ jobs:
               echo 'CAI G1 release already current and source-validated'
               exit 0
             fi
-            git commit -m 'data(cai): publish 101 verified G1 sections noindex, preserve 3 G2'
+            git commit -m 'data(cai): publish verified national G1 noindex and preserve all G2'
             if git push origin HEAD:main; then
               echo 'CAI_G1_RELEASE_COMMITTED=true' >> "$GITHUB_ENV"
               exit 0
