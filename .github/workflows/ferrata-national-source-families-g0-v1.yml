@@ -1,0 +1,152 @@
+name: Ferrate Italy source families - Veneto 28, VieFerrate historic, Outdooractive API probe G0
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/ferrata-national-source-families-g0-v1.yml'
+      - 'scripts/import_vieferrate_historical_source_g0_v1.py'
+      - 'scripts/audit_ferrata_veneto_equipped_trails_2016_g0_v1.py'
+      - 'scripts/audit_outdooractive_api_project_tours_g0_v1.py'
+      - 'data/snapshots/ferrata-veneto-equipped-trails-2016-g0-v1.json'
+      - 'tests/test_import_vieferrate_historical_source_g0_v1.py'
+      - 'tests/test_audit_ferrata_veneto_equipped_trails_2016_g0_v1.py'
+      - 'tests/test_audit_outdooractive_api_project_tours_g0_v1.py'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ferrata-national-source-families-g0-v1.yml'
+      - 'scripts/import_vieferrate_historical_source_g0_v1.py'
+      - 'scripts/audit_ferrata_veneto_equipped_trails_2016_g0_v1.py'
+      - 'data/snapshots/ferrata-veneto-equipped-trails-2016-g0-v1.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ferrata-national-source-families-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'release' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  offline-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: All provider family source normalization and safety contracts
+        run: |
+          set -euo pipefail
+          python -m compileall -q scripts/import_vieferrate_historical_source_g0_v1.py scripts/audit_ferrata_veneto_equipped_trails_2016_g0_v1.py scripts/audit_outdooractive_api_project_tours_g0_v1.py
+          python -m unittest discover -s tests -p 'test_import_vieferrate_historical_source_g0_v1.py' -v
+          python -m unittest discover -s tests -p 'test_audit_ferrata_veneto_equipped_trails_2016_g0_v1.py' -v
+          python -m unittest discover -s tests -p 'test_audit_outdooractive_api_project_tours_g0_v1.py' -v
+          python scripts/audit_ferrata_veneto_equipped_trails_2016_g0_v1.py
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          r=json.loads(Path('build/via-ferrata-g0/veneto-equipped-trails-2016-review.json').read_text())
+          assert len(r['rows'])==28
+          assert r['counts']['G2Promoted']==r['counts']['currentFerrataEntitiesCreated']==0
+          assert all(not v['routingAllowed'] for v in r['rows'])
+          print('VENETO_EQUIPPED_TRAILS_28_VERIFIED',r['counts'])
+          PY
+          test -z "$(git status --porcelain -- public/ src/)"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ferrata-veneto-28-equipped-historical-audit-g0
+          path: build/via-ferrata-g0/veneto-equipped-trails-2016-review.json
+          retention-days: 14
+
+  vieferrate-whole-index:
+    if: github.event_name != 'pull_request'
+    needs: offline-qa
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Full three-page historical source indexes and their original article facts
+        run: |
+          python scripts/import_vieferrate_historical_source_g0_v1.py --delay 0.35
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          doc=json.loads(Path('build/via-ferrata-g0/vieferrate-all-historical-source.json').read_text())
+          assert doc['releaseChannel']=='FERRATA_VIEFERRATE_HISTORICAL_SOURCE_INDEX_G0_V1'
+          assert doc['counts']['indexPagesFetched']==3
+          assert doc['counts']['sourceArticlesParsed']>=40
+          assert doc['counts']['G1Promoted']==doc['counts']['G2Promoted']==0
+          assert len(doc['records'])==len({row['sourceId'] for row in doc['records']})
+          assert all(row['geo'] is None and not row['routingAllowed'] and not row['seoIndexable'] for row in doc['records'])
+          assert all(not any(k in row for k in ('description','photos','comments','reviewText','GPX')) for row in doc['records'])
+          print('VIEFERRATE_FULL_CENSUS',doc['counts'])
+          PY
+      - name: Commit source-only G0 documentary facts without source media or descriptions
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp build/via-ferrata-g0/vieferrate-all-historical-source.json public/data/atlas/ferrata-vieferrate-historical-source-g0-v1.json
+          git add public/data/atlas/ferrata-vieferrate-historical-source-g0-v1.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "data(ferrata): full VieFerrate historic source index source-only G0"
+          pushed=0
+          for attempt in 1 2 3 4; do
+            if git push origin HEAD:main; then pushed=1; break; fi
+            git fetch origin main
+            if ! git rebase origin/main; then git rebase --abort || true; exit 1; fi
+            sleep "$((attempt*2))"
+          done
+          test "$pushed" -eq 1
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ferrata-vieferrate-whole-source-only-g0
+          path: build/via-ferrata-g0/vieferrate-all-historical-source.json
+          if-no-files-found: warn
+          retention-days: 14
+
+  outdooractive-public-demo-scope:
+    if: github.event_name == 'workflow_dispatch'
+    needs: offline-qa
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Documented demo-only API scope, NOT nationwide dataset
+        run: |
+          python scripts/audit_outdooractive_api_project_tours_g0_v1.py --probe-demo --count 100
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('build/via-ferrata-g0/outdooractive-api-project-scope-g0.json').read_text())
+          assert d['credentialMode']=='public_documented_demo_only'
+          assert d['allOutdooractiveToursCovered'] is False
+          assert d['italianGeographicScopeVerified'] is False
+          assert d['ferrataCategoryIDsVerified'] is False
+          assert d['counts']['G1']==d['counts']['G2']==0
+          print('OUTDOORACTIVE_PUBLIC_DEMO_SCOPE_ONLY',d['counts'])
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ferrata-outdooractive-demo-scope-g0
+          path: build/via-ferrata-g0/outdooractive-api-project-scope-g0.json
+          if-no-files-found: warn
+          retention-days: 14
