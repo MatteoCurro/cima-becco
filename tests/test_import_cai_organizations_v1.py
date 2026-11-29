@@ -46,6 +46,45 @@ def sample():
 
 
 class CaiNormalizationTests(unittest.TestCase):
+    def test_agai_national_section_exact_current_official_crosswalk(self):
+        # CAI explicitly lists AGAI as a national section; its current keyed
+        # endpoint abbreviates the name and omits the "SEZ." label.
+        seed = {"tipo": "sezione", "codice": "9200002",
+                "sourceKey": "cai:sezione:9200002",
+                "expectedName": "Associazione Guide Alpine Italiane",
+                "evidenceUrl": DIRECTORY + "sezione?codice=9200002"}
+        payload = sample()
+        payload[0]["titlePage"] = "ASSOC.GUIDE ALPINE ITAL."
+        org, minimized = normalize(seed, payload, AT)
+        self.assertEqual(org["organizationId"], "org:cai:sezione:9200002")
+        self.assertEqual(org["subtype"], "cai_section")
+        self.assertEqual(org["name"], "Associazione Guide Alpine Italiane")
+        self.assertEqual(org["aliases"], ["ASSOC.GUIDE ALPINE ITAL."])
+        self.assertEqual(org["facts"]["sectionScope"]["value"], "national")
+        self.assertTrue(org["facts"]["sectionScope"]["sourceUrl"].startswith(
+            "https://www.cai.it/sezioni-territoriali/sezioni-nazionali/"))
+        self.assertFalse(org["quality"]["publishable"])
+        self.assertFalse(org["quality"]["seoIndexable"])
+
+    def test_agai_alias_does_not_allow_name_or_code_guessing(self):
+        payload = sample()
+        payload[0]["titlePage"] = "ASSOC.GUIDE ALPINE ITAL."
+        seed = {"tipo": "sezione", "codice": "9200002",
+                "sourceKey": "cai:sezione:9200002",
+                "expectedName": "Associazione Guide Alpine Italiane",
+                "evidenceUrl": DIRECTORY + "sezione?codice=9200002"}
+        for tamper in ({"expectedName": "Falsa Associazione"},
+                       {"codice": "9200003", "sourceKey": "cai:sezione:9200003"},
+                       {"evidenceUrl": "https://evil.example/sezione?codice=9200002"},
+                       {"tipo": "sottosezione", "sourceKey": "cai:sottosezione:9200002"}):
+            with self.subTest(tamper=tamper):
+                with self.assertRaises(ValueError):
+                    normalize({**seed, **tamper}, payload, AT)
+        other = sample()
+        other[0]["titlePage"] = "ASSOC.GUIDE ALPINE ALTRE."
+        with self.assertRaises(ValueError):
+            normalize(seed, other, AT)
+
     def test_id_is_source_key_and_g0_does_not_publish(self):
         record, _ = normalize(SEED, sample(), AT)
         self.assertEqual(record["id"], "org:" + KEY)
