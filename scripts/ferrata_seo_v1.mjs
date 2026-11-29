@@ -74,7 +74,7 @@ export function renderFerrataSeo({release,page,escape,crumbs,breadcrumbLd,site})
   page({
     path:'ferrate/',
     title:'Vie ferrate documentate: difficoltà, accessi e percorsi | Cima Becco',
-    description:'Vie ferrate nelle Dolomiti e nel Trentino con schede documentate, grado originale, avvicinamento e rientro da fonti locali. Condizioni da verificare.'
+    description:'Vie ferrate nelle Dolomiti e nel Trentino con schede documentate, grado originale, avvicinamento e rientro da fonti locali. Condizioni da verificare.',
     jsonLd:{'@context':'https://schema.org','@graph':[
       {'@type':'CollectionPage',name:'Vie ferrate documentate · Cima Becco',url:listUrl},
       breadcrumbLd([['Ferrate',listUrl]]),
