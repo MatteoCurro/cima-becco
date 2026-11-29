@@ -23,6 +23,28 @@
       "reportedDistanceKm": 18.3,
       "from": "Rifugio Pernici",
       "to": "Riva del Garda"
+    },
+    {
+      "sourceStageId": "SDP-VT 10",
+      "routeId": "804017846",
+      "officialPortal": "APT Garda Trentino",
+      "portalUrl": "https://www.gardatrentino.it/it/activity/sentiero-della-pace-10-da-riva-del-garda-a-torbole-nago_65089",
+      "gpxUrl": "https://www.outdooractive.com/download.tour.gpx?i=804017846&key=ATLFE9GX-EMWGKQIH-4OSSEBMT&project=api-gardatrentino",
+      "reportedDistanceKm": 6.4,
+      "from": "Riva del Garda",
+      "to": "Nago",
+      "sourceNameReview": "APT chiama la destinazione Torbole-Nago, indice VisitTrentino Nago; prima di scaricare verificare gli estremi della singola tappa"
+    },
+    {
+      "sourceStageId": "SDP-VT 11",
+      "routeId": "804017862",
+      "officialPortal": "APT Garda Trentino",
+      "portalUrl": "https://www.gardatrentino.it/it/activity/sentiero-della-pace-11-da-torbole-nago-al-rifugio-damiano-chiesa_65088",
+      "gpxUrl": "https://www.outdooractive.com/download.tour.gpx?i=804017862&key=ATLFE9GX-EMWGKQIH-4OSSEBMT&project=api-gardatrentino",
+      "reportedDistanceKm": 11.1,
+      "from": "Torbole-Nago",
+      "to": "Rifugio Damiano Chiesa",
+      "sourceNameReview": "La scheda APT registra partenza Nago e titolo Torbole-Nago; non inferire il raccordo o lo stato di apertura"
     }
   ]
 }
