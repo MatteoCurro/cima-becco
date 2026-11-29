@@ -97,10 +97,18 @@ def linked_docs(page_url, rows):
         if not re.match(r"^(precedente|successivo)(?:\s|$)", label):
             continue
         href = urljoin(page_url, row["href"])
+        # Cortina's document navigation uses the exact same-host
+        # language-neutral article URL; normalize that observed link
+        # to the canonical Italian article URL, never guess slugs.
+        neutral = re.fullmatch(
+            r"https://cortina\.dolomiti\.org/vie-ferrate/([a-z0-9-]+)/?", href)
+        if neutral:
+            href = "https://cortina.dolomiti.org/it/vie-ferrate/" + neutral.group(1) + "/"
+        elif href.startswith("https://cortina.dolomiti.org/it/vie-ferrate/") and not href.endswith("/"):
+            href += "/"
         if DETAIL.fullmatch(href):
             candidates.append(href)
     return sorted(set(candidates))
-
 
 def parse_page(url, html):
     identity = DETAIL.fullmatch(url)
