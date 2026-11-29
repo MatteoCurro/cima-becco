@@ -66,6 +66,7 @@ ALLOWED_HOSTS = {"www.regione.vda.it", "regione.vda.it",
                  "www.lovevda.it","lovevda.it",
                  "www.dolomitibrentatrek.it", "dolomitibrentatrek.it",
                  "www.visittrentino.info", "visittrentino.info",
+                 "outdooractive.com","www.outdooractive.com",
                  "www.piemonteoutdoor.it", "piemonteoutdoor.it",
                  "sentieri.sat.tn.it",
                  "www.sat.tn.it","sat.tn.it",
@@ -367,9 +368,18 @@ def download_track(project, stage, prior, write, tracks_dir=TRACKS):
     try:
         raw = fetch(source, max_bytes=6_000_000)
         parsed = parse_gpx(raw)
+        # The provider may publish a GPX for another nearby route or a
+        # generalized transfer line. Reject geometries too far from the
+        # separately reported day-stage distance, never overwrite cache.
+        if project=="sentiero-della-pace-trentino" and stage.get("reportedDistanceKm"):
+            distance=float(stage["reportedDistanceKm"])
+            if abs(parsed["distanceKmDerived"]-distance)>max(2.0,distance*.35):
+                raise ValueError("Original GPX disagrees with independent Pace stage distance")
         payload = {
             "schemaVersion": "1.0", "sourceStageId": stage["sourceStageId"],
             "gpxUrl": source, "sha256OriginalGpx": sha256(raw).hexdigest(),
+            "sourceGeometryCandidateMethod": stage.get("sourceGeometryCandidateMethod"),
+            "sourceGpxLicenceReview": stage.get("sourceGpxLicenceReview"),
             **parsed,
         }
         if write:
