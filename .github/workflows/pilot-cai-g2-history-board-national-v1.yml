@@ -73,6 +73,8 @@ jobs:
     needs: g2-shards
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    outputs:
+      verified_g2: ${{ steps.count.outputs.verified_g2 }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -89,9 +91,43 @@ jobs:
             --release public/data/atlas/cai-organizations-v1.json \
             --shards build/cai-g2-shards \
             --output build/cai-g2-official-history
+      - name: Count separately corroborated G2 candidates
+        id: count
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          from pathlib import Path
+          audit=json.loads(Path("build/cai-g2-official-history/report.json").read_text())
+          if audit["published"] or audit["seoPublicationAuthorized"]:
+              raise SystemExit("G2 evidence must remain review-only at this gate")
+          print(f'verified_g2={audit["sourceVerifiedG2Candidates"]}')
+          PY
       - name: Retain next G2 editorial and board review queue (not published)
         uses: actions/upload-artifact@v4
         with:
           name: cai-g2-official-history-board-national-evidence-review
           path: build/cai-g2-official-history/
           retention-days: 14
+
+  dispatch-verified-g2-release:
+    needs: reconcile
+    if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.reconcile.outputs.verified_g2 != '0' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Explicitly release this run's certified G2 evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SOURCE_RUN: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          # A workflow_run chain may not fire after a GITHUB_TOKEN dispatch.
+          # Explicit workflow_dispatch is supported and carries the exact artifact owner.
+          gh workflow run release-cai-official-g2-v1.yml \
+            --ref main \
+            --field "g2_source_run_id=$SOURCE_RUN"
+          echo "Dispatched verified G2 release from evidence run $SOURCE_RUN"
