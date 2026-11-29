@@ -87,8 +87,9 @@ jobs:
               g1 = json.loads((root / "g1-check" / "report.json").read_text())
               assert g1["seoPagesCreated"] == 0
               assert g1["publishedG2"] == 0
-              identified = json.loads((root / "g1-check" / "identified-g1-staging.json").read_text())["records"]
-              assert all(r["quality"]["gate"] == "G1" and r["quality"]["identityVerified"] and
+              identified = json.loads((root / "g1-check" / "g1-identity-evidence.json").read_text())["records"]
+              assert g1["publishedG1"] == 0
+              assert all(r["quality"]["gate"] == "G0" and r["quality"]["g1IdentityEvidenceReady"] and
                          not r["quality"]["publishable"] and r["slug"] is None for r in identified)
               print("G1 staging:", g1)
           print(json.dumps(report, ensure_ascii=False))
