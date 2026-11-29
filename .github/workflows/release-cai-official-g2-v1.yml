@@ -208,7 +208,8 @@ jobs:
             fi
             git commit -m 'data(cai): source-verified historical G2 dossiers and institutional boards'
             if git push origin HEAD:main; then
-              echo "Verified G2 source dossiers committed; normal Pages deployment will follow"
+              echo 'CAI_G2_DOSSIERS_COMMITTED=true' >> "$GITHUB_ENV"
+              echo "Verified G2 source dossiers committed; explicit Pages dispatch follows"
               exit 0
             fi
             echo "Concurrent import release detected, retrying against current main ($attempt)"
@@ -216,3 +217,8 @@ jobs:
           done
           echo 'G2 release held after 8 concurrent updates, no unsafe force push' >&2
           exit 1
+      - name: Deploy newly verified historical CAI G2 dossiers
+        if: env.CAI_G2_DOSSIERS_COMMITTED == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
