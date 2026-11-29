@@ -20,7 +20,10 @@
     "mode": "regional_list",
     "region": "Calabria",
     "minimumCount": 4,
-    "authority": "https://organizzazione.cai.it/gr-calabria/"
+    "authority": "https://organizzazione.cai.it/gr-calabria/",
+    "explicitLabelWitnesses": [
+      "SOTTOSEZIONE SERRE CALABRE (Sez. di Catanzaro)"
+    ]
   },
   {
     "url": "https://www.caibergamo.it/sottosezioni",
@@ -44,5 +47,13 @@
     "region": "Campania",
     "minimumCount": 7,
     "authority": "https://www.caicampania.it/"
+  },
+  {
+    "url": "https://www.caitorino.it/gruppi-sottosezioni/",
+    "mode": "parent_section_links",
+    "region": "Piemonte",
+    "parentName": "Torino",
+    "minimumCount": 5,
+    "authority": "https://www.caitorino.it/"
   }
 ]
