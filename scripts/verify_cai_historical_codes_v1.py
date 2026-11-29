@@ -91,8 +91,8 @@ def run(registry, *, code=None, offset=0, limit=10, delay=1):
         "unverified":len(entries)-len(normalized),
         "nationalCoverageVerified":False,"publishAllowed":False,
         "review":review,"hash":digest(sorted(
-            {"id":r["id"],"name":r["name"],"sourceIds":r["sourceIds"]}
-            for r in normalized,key=lambda x:x["id"]))
+            ({"id":r["id"],"name":r["name"],"sourceIds":r["sourceIds"]}
+             for r in normalized),key=lambda x:x["id"]))
     }
 
 def main():
