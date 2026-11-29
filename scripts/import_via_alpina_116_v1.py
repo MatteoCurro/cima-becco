@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from datetime import date,timedelta
 from pathlib import Path
+from html import unescape
 import json,re,unicodedata
 
 from import_trekking_stage_gpx_v1 import parse_html,clean
@@ -23,8 +24,81 @@ def canonical(value):
     s=unicodedata.normalize("NFKD",str(value or "")).casefold()
     return re.sub(r"[^a-z0-9]+"," ","".join(c for c in s if not unicodedata.combining(c))).strip()
 
+def source_stages_markup(body,registry,checked_on=None):
+    """TrailLegs current HTML: individual <div class=stage id=stage-N> cards.
+
+    Each exact card owns its own H3 and metric panel. The 116-card census
+    must be complete; navigation anchors alone are never used as G1.
+    """
+    checked_on=checked_on or date.today().isoformat()
+    html=body.decode("utf-8","replace")
+    boundaries=list(re.finditer(
+        r'<div\s+class="stage"\s+id="stage-(\d{1,3})"\s*>',html,re.I))
+    expected=registry["publishedStageCount"]
+    if len(boundaries)!=expected or [int(x.group(1)) for x in boundaries]!=list(range(1,expected+1)):
+        raise ValueError("Via Alpina live page does not expose 116 independent stage cards")
+    out=[]
+    for i,match in enumerate(boundaries):
+        n=int(match.group(1))
+        section=html[match.end():(boundaries[i+1].start()
+                      if i+1<len(boundaries) else len(html))]
+        heading=re.search(r'<h3\s+class="stage-head"[^>]*>(.*?)</h3>',section,re.I|re.S)
+        stats=re.search(r'<div\s+class="stage-stats"[^>]*>(.*?)</div>',section,re.I|re.S)
+        def label(raw):
+            return clean(unescape(re.sub(r'<[^>]+>',' ',raw)))
+        title=label(heading.group(1)) if heading else ""
+        exact=re.fullmatch(r"Stage\s*"+str(n)+r"\s*:\s*(.+)",title,re.I)
+        metric_text=label(stats.group(1)) if stats else ""
+        mt=FACTS.search(metric_text)
+        places=START_END.fullmatch(exact.group(1)) if exact else None
+        departure=places.group(1).strip() if places else None
+        destination=places.group(2).strip() if places else None
+        km=gain=loss=None
+        if mt:
+            km=float(mt.group(1).replace(",","."))
+            gain=int(mt.group(2).replace(",",""))
+            loss=int(mt.group(3).replace(",",""))
+            if not (.2<=km<=65 and 0<=gain<=5500 and 0<=loss<=5500):
+                km=gain=loss=None
+        enough=bool(departure and destination and departure!=destination and
+                    1<len(departure)<=130 and 1<len(destination)<=130 and km is not None)
+        # Section boundaries are retained as a documented older editorial
+        # convention. They do not represent independently verified GPS joins.
+        grp="VA1" if n<=55 else "VA2" if n<=80 else "VA3"
+        rec={
+            "sourceStageId":f"VA26 {n:03d}","number":n,
+            "slug":f"tappa-via-alpina-{n:03d}",
+            "type":"source_published_stage",
+            "sourceEditionSection":grp,
+            "sourceEditionSectionMethod":"publisher_prior_2026_edition_ranges",
+            "sourceStageTitle":exact.group(1) if exact else None,
+            "from":departure,"to":destination,
+            "sourceUrl":registry["sourceUrl"],
+            "sourceIndex":registry["sourceUrl"],
+            "sourceProvider":registry["sourceProvider"],
+            "sourcePublisherEdition":registry["sourceEdition"],
+            "sourceOfficialOverviewUrl":registry["officialOverviewUrl"],
+            "sourcePublisherIsOfficial":False,
+            "reportedDistanceKm":round(km,2) if km is not None else None,
+            "reportedGainM":gain,"reportedLossM":loss,
+            "reportedDurationMinutes":None,
+            "sourceFactsMethod":"third_party_116_independent_html_stage_card_facts",
+            "sourceLicence":"metadata-only",
+            "detailVerified":enough,
+            "sourceLastVerifiedOn":checked_on,
+            "detailCheckedOn":checked_on if enough else None,
+            "sourceReview":"Tappa in edizione editoriale indipendente TrailLegs, non certificazione individuale CIPRA; posizione, percorribilità e traccia GPX non verificate."
+        }
+        if not enough:rec["sourceReviewRequired"]=True
+        out.append(rec)
+    return out
+
+
 def source_stages(body,registry,checked_on=None):
     checked_on=checked_on or date.today().isoformat()
+    if re.search(r'<div\s+class="stage"\s+id="stage-1"\s*>',
+                 body.decode("utf-8","replace"),re.I):
+        return source_stages_markup(body,registry,checked_on)
     tokens=parse_html(body)
     headers=[]
     for i,(kind,value,_) in enumerate(tokens):
