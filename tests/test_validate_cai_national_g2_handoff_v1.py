@@ -23,6 +23,8 @@ def fixture():
             "websites":[{"url":"https://www.caipadova.it"}]
         }
     g0={"organizations":[original(A,"PADOVA"),original(B,"MESTRE")]}
+    # The official CAI keyed API may legitimately report HTTP site URLs.
+    g0["organizations"][1]["websites"]=[{"url":"http://www.caimestre.it"}]
     report={
         "schemaVersion":"CAI_ALL_533_KEYED_G0_MERGE_V1",
         "completeCurrentG0":True,"officialCurrentResultCount":2,
@@ -56,7 +58,9 @@ class HandoffTests(unittest.TestCase):
         self.assertEqual(result["heldForEvidence"],1)
         self.assertEqual(result["queue"][0]["organizationId"],B)
         self.assertFalse(result["seoPublicationAuthorized"])
-        self.assertTrue(result["queue"][0]["websiteCandidatesUnverified"])
+        self.assertEqual(result["queue"][0]["websiteCandidatesUnverified"],
+                         ["http://www.caimestre.it"])
+        self.assertEqual(result["withDeclaredSiteCandidates"],1)
 
     def test_incomplete_or_false_success_g0_rejected(self):
         g0,report,staged=fixture()
