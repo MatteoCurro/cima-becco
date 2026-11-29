@@ -1,0 +1,1 @@
+{"schema":"cimabecco.osm-parking-public-projection.g0.v1","items":[{"id":"osm:way:434809760","lat":47.0062923,"lng":11.4013984,"name":null,"pointMethod":"polygon_interior_not_entrance","accessClass":"unknown","parkingType":"surface","feeReported":"yes","capacityReported":null,"openingHoursReported":null}]}

@@ -1,0 +1,1 @@
+{"schema":"cimabecco.osm-parking-public-projection.g0.v1","items":[{"id":"osm:node:4220012312","lat":38.5590962,"lng":14.5579486,"name":null,"pointMethod":"mapped_node_not_entrance","accessClass":"unknown","parkingType":null,"feeReported":null,"capacityReported":null,"openingHoursReported":null}]}
