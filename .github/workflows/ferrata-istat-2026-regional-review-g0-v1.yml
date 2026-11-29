@@ -1,0 +1,129 @@
+name: Ferrata 2026 ISTAT territorial review of national OSM source candidates G0
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feat/ferrata-istat-2026-regional-review-g0-v1
+    paths:
+      - 'scripts/reconcile_ferrata_istat_2026_regions_g0_v1.py'
+      - 'tests/test_reconcile_ferrata_istat_2026_regions_g0_v1.py'
+      - '.github/workflows/ferrata-istat-2026-regional-review-g0-v1.yml'
+  pull_request:
+    paths:
+      - 'scripts/reconcile_ferrata_istat_2026_regions_g0_v1.py'
+      - 'tests/test_reconcile_ferrata_istat_2026_regions_g0_v1.py'
+      - '.github/workflows/ferrata-istat-2026-regional-review-g0-v1.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ferrata-istat-regions-2026-g0-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  nationwide-geographic-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISTAT_URL: https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip
+      GRAPH_TAG: ferrata-national-component-doc-review-g0-20261129-v2
+      SOURCE_TAG: geofabrik-ferrata-relations-g0-20261129
+      OUT: build/via-ferrata-g0/istat-region-source-review
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install offline GIS topology libraries
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check 'shapely==2.1.2' 'pyproj==3.7.2' 'pyshp==2.3.1'
+      - name: Run geometry, source, anti-duplicate and historical-region regressions
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_reconcile_ferrata_istat_2026_regions_g0_v1.py' -v
+          python -m compileall -q scripts/reconcile_ferrata_istat_2026_regions_g0_v1.py
+      - name: Fetch official ISTAT 2026 region boundaries (not OSM)
+        run: |
+          set -euo pipefail
+          mkdir -p build/istat-2026
+          curl -fL --retry 3 --retry-delay 3 --connect-timeout 20 --max-time 250 \
+            --user-agent 'CimaBecco-data-audit/1.0 (source: Istat confini 2026)' \
+            "$ISTAT_URL" -o build/istat-2026/limits-2026.zip
+          unzip -tq build/istat-2026/limits-2026.zip
+          sha256sum build/istat-2026/limits-2026.zip
+      - name: Retrieve verified existing source-component graph and OSM lines
+        run: |
+          set -euo pipefail
+          mkdir -p build/ferrata-istat-inputs
+          gh release download "$GRAPH_TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern component-document-graph-g0.json --dir build/ferrata-istat-inputs
+          gh release download "$SOURCE_TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern physical-source-lines.geojson --dir build/ferrata-istat-inputs
+          test -s build/ferrata-istat-inputs/component-document-graph-g0.json
+          test -s build/ferrata-istat-inputs/physical-source-lines.geojson
+      - name: Compare original OSM physical lines with ISTAT region polygons for all documents
+        run: |
+          set -euo pipefail
+          python scripts/reconcile_ferrata_istat_2026_regions_g0_v1.py \
+            --istat-zip build/istat-2026/limits-2026.zip \
+            --osm-geojson build/ferrata-istat-inputs/physical-source-lines.geojson \
+            --component-graph build/ferrata-istat-inputs/component-document-graph-g0.json \
+            --out "$OUT"
+          jq -e '
+            .schema == "cimabecco.ferrata-region-document-spatial-review.g0.v1"
+            and .qualityGate == "G0" and .isPublished == false
+            and .seoIndexable == false and .routingAllowed == false
+            and .istat2026.referenceDate == "2026-01-01"
+            and .istat2026.polygonCount == 20
+            and .counts.sourceWays == 1243
+            and .counts.sourceComponents == 664
+            and .counts.sourceDocuments == 382
+            and .counts.vieferrateDocuments == 249
+            and .counts.sourceWaysAssignedISTATRegion >= 850
+            and .counts.newG1 == 0 and .counts.newG2 == 0
+            and .counts.verifiedSameAs == 0
+            and .counts.documentsWithRegionConsistentCandidates >= 1
+          ' "$OUT/summary-g0.json"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path("build/via-ferrata-g0/istat-region-source-review")
+          report=json.loads((root/"region-crosswalk-g0.json").read_text())
+          c=report["counts"]
+          assert len(report["sourcePhysicalComponentRegions"])==c["sourceComponents"]
+          assert len(report["documentCandidateRegionalReview"])==c["sourceDocuments"]
+          assert all(not d["identitySameAsVerified"] for d in report["documentCandidateRegionalReview"])
+          assert all(not row["physicalIdentityVerified"] and not row["sameAsAtlasVerified"]
+                     for d in report["documentCandidateRegionalReview"]
+                     for row in d["assessedCandidates"])
+          print("ISTAT_REGIONAL_FERRATA_G0_QA",json.dumps(c,ensure_ascii=False,sort_keys=True))
+          PY
+          test -z "$(git status --porcelain -- public/ src/)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ferrata-geo-region-candidate-audit-istat-2026-g0
+          path: build/via-ferrata-g0/istat-region-source-review/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Release geography evidence separately from official ferrata catalog
+        if: github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          TAG=ferrata-istat-regional-review-g0-20261129-v2
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Official-boundary spatial audit already released, no overwrite."
+            exit 0
+          fi
+          gh release create "$TAG" \
+            "$OUT/summary-g0.json" "$OUT/region-crosswalk-g0.json" \
+            "$OUT/region-document-review-queue-g0.csv" \
+            --repo "$GITHUB_REPOSITORY" --target main \
+            --title "Ferrate OSM × confini ISTAT 2026 — verifica regionale G0" \
+            --notes "ISTAT confini regioni 1/1/2026 (CC BY 4.0); OSM Geofabrik ODbL. Name-based links only candidates, including cross-border and conflicting regional cases. No ferrata identity, G1/G2, routing or SEO changed." \
+            --prerelease --latest=false
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets \
+            --jq '.assets | length' | grep -Fx 3
