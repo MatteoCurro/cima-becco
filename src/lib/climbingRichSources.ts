@@ -19,7 +19,7 @@ export interface ClimbingOsmRichCatalogue {
   crags:ClimbingOsmRichCrag[];routes:ClimbingOsmRichRoute[];
 }
 export interface ClimbingOpenBetaRoute {
-  id:string;name:string;gradesReported:Record<string,string>;
+  id:string;name:string|null;gradesReported:Record<string,string>;
   parentSourceId:null;parentIdentityVerified:false;sourceUrl:string;
   lengthM:number|null;boltsCountReported:number|null;
   qualityGate:'G0';seoIndexable:false;
@@ -142,7 +142,9 @@ export function parseOpenBetaClimbingRich(input:unknown):ClimbingOpenBetaRouteCa
   const seen=new Set<string>();
   for(const raw of d.records){
     const r=raw as ClimbingOpenBetaRoute;
-    if(!r||!obId.test(r.id)||!r.name||seen.has(r.id)||
+    if(!r||!obId.test(r.id)||
+       !(r.name===null||(typeof r.name==='string'&&r.name.trim().length>0))||
+       seen.has(r.id)||
        r.parentSourceId!==null||r.parentIdentityVerified!==false||
        r.qualityGate!=='G0'||r.seoIndexable!==false||
        !r.sourceUrl.startsWith('https://openbeta.io/climbs/'))return empty;
