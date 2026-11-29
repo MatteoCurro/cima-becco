@@ -19,7 +19,7 @@ from import_trekking_stage_gpx_v1 import parse_html,clean,verified_url
 from import_pace_apt_gpx_v1 import augment as augment_official_apt
 
 REGISTRY=Path(__file__).resolve().parent/"trekking_pace_35_sources_v1.json"
-TOUR=re.compile(r"^/it/guida/tour/[a-z0-9-]+_tour_\d+/?$",re.I)
+TOUR=re.compile(r"^/it/guida/(?:tour|attivita-outdoor/escursioni-a-tappe)/[a-z0-9-]+_tour_\d+/?$",re.I)
 
 def norm(v):
     raw=unicodedata.normalize("NFKD",str(v or "")).casefold()
