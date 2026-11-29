@@ -5,6 +5,7 @@ import {loadClimbingSourceCensus,climbingSourceKindLabel,climbingSourceProviderL
   from '../lib/climbingSourceCensus';
 import {loadClimbingRichSources,type ClimbingRichCatalogue,type ClimbingOsmInventoryRecord} from '../lib/climbingRichSources';
 import {buildClimbingRouteGraph} from '../lib/climbingInventoryRelations';
+import {ClimbingSourceDossier,climbingDossierHref,climbingDossierQuery} from './ClimbingSourceDossier';
 import {SiteHeader,SiteFooter} from './SiteChrome';
 import {ExploreNavigation} from './ExploreNavigation';
 import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
@@ -33,6 +34,7 @@ export function ClimbingCensusPage(){
   const [dataset,setDataset]=useState<ClimbingSourceCensus>(EMPTY);
   const [rich,setRich]=useState<ClimbingRichCatalogue>(EMPTY_RICH);
   const [loaded,setLoaded]=useState(false);
+  const [richLoaded,setRichLoaded]=useState(false);
   const [error,setError]=useState<string|null>(null);
   const [query,setQuery]=useState('');
   const [kind,setKind]=useState<'all'|ClimbingSourceKind>('all');
@@ -41,7 +43,11 @@ export function ClimbingCensusPage(){
   const [mobileTab,setMobileTab]=useState<'list'|'map'>('list');
   const [limit,setLimit]=useState(32);
   const [unresolvedLimit,setUnresolvedLimit]=useState(40);
-  usePageTitle('Falesie e aree di arrampicata · Atlante · Cima Becco');
+  const detailQuery=climbingDossierQuery(window.location.search);
+  const detailTitle=detailQuery?rich.inventory.records.find(r=>r.id===detailQuery.id)?.name||
+    rich.openbeta.records.find(r=>r.id===detailQuery.id)?.name:null;
+  usePageTitle(detailQuery?(detailTitle||'Scheda di arrampicata')+' · Cima Becco':
+    'Falesie e aree di arrampicata · Atlante · Cima Becco');
   useEffect(()=>{
     let active=true;
     void loadClimbingSourceCensus()
@@ -52,7 +58,9 @@ export function ClimbingCensusPage(){
   },[]);
   useEffect(()=>{
     let active=true;
-    void loadClimbingRichSources().then(data=>{if(active)setRich(data);});
+    void loadClimbingRichSources().then(data=>{
+      if(active){setRich(data);setRichLoaded(true);}
+    }).catch(()=>{if(active)setRichLoaded(true);});
     return()=>{active=false;};
   },[]);
   const richById=useMemo(()=>new Map(rich.osm.crags.map(c=>[c.id,c])),[rich.osm.crags]);
@@ -112,6 +120,8 @@ export function ClimbingCensusPage(){
   const selectedPoint=selected?{lat:selected.lat,lng:selected.lng,name:selected.name,icon:'△'}:null;
   useEffect(()=>{setLimit(32);setUnresolvedLimit(40);setSelectedId(null);},[query,kind,provider]);
   const choose=(r:ClimbingSourcePoint)=>{setSelectedId(r.id);setMobileTab('map');};
+  if(detailQuery)return <ClimbingSourceDossier data={rich} kind={detailQuery.kind}
+    id={detailQuery.id} loading={!richLoaded}/>;
   return <div className="cb-explore-page">
     <div className="cb-explore-screen">
       <SiteHeader sticky/>
@@ -211,7 +221,7 @@ export function ClimbingCensusPage(){
                     ? 'Falesie collegate alla zona nelle relazioni OSM'
                     : 'Pareti o possibili settori subordinati (identità da verificare)'}</strong>
                   <ul>{children.map(child=><li key={child.id}>
-                    <a href={child.sourceUrl} target="_blank" rel="noreferrer">
+                    <a href={climbingDossierHref('luogo',child.id)}>
                       {child.name||'Parete senza nome · '+child.id.replace('osm:','')}
                     </a>
                     <small>Relazione OSM dichiarata</small>
@@ -220,7 +230,7 @@ export function ClimbingCensusPage(){
                 {childAreas.length>0&&<div className="cb-climbing-child-crags">
                   <strong>Sottoaree presenti nella gerarchia OSM</strong>
                   <ul>{childAreas.map(area=><li key={area.id}>
-                    <a href={area.sourceUrl} target="_blank" rel="noreferrer">
+                    <a href={climbingDossierHref('luogo',area.id)}>
                       {area.name||'Area senza nome · '+area.id.replace('osm:','')}
                     </a>
                     <small>Appartenenza dichiarata dalla fonte</small>
@@ -228,7 +238,7 @@ export function ClimbingCensusPage(){
                 </div>}
                 {linked.length>0&&<ul>
                   {linked.map(route=><li key={route.id}>
-                    <a href={route.sourceUrl} target="_blank" rel="noreferrer">
+                    <a href={climbingDossierHref('via',route.id)}>
                       {sourceRouteLabel(route)}
                     </a>
                     <strong>{sourceGradeLabel(route)}</strong>
@@ -239,13 +249,17 @@ export function ClimbingCensusPage(){
                 {possible.length>0&&<div className="cb-climbing-possible-routes">
                   <strong>Attribuzione a questa falesia da verificare</strong>
                   <ul>{possible.map(route=><li key={route.id}>
-                    <a href={route.sourceUrl} target="_blank" rel="noreferrer">
+                    <a href={climbingDossierHref('via',route.id)}>
                       {sourceRouteLabel(route)}</a>
                     <span>{sourceGradeLabel(route)}</span>
                     <small>Più relazioni OSM candidate</small>
                   </li>)}</ul>
                 </div>}
               </details>}
+              {rich.inventory.records.some(p=>p.id===r.id&&(p.sourceKind==='crag'||p.sourceKind==='area'))&&
+                <a className="cb-explore-card-detail" href={climbingDossierHref('luogo',r.id)}>
+                  Apri la scheda di fonte <span aria-hidden="true">↗</span>
+                </a>}
               <a className="cb-explore-card-detail" href={r.sourceUrl} target="_blank" rel="noreferrer">
                 Consulta il record originale <span aria-hidden="true">↗</span>
               </a>
@@ -261,7 +275,7 @@ export function ClimbingCensusPage(){
               grado originale (se censito) e ogni relazione dichiarata. Non sono state
               attribuite per semplice vicinanza o nome simile.</p>
             <ul>{inventoryGraph.unresolved.slice(0,unresolvedLimit).map(route=><li key={route.id}>
-              <a href={route.sourceUrl} target="_blank" rel="noreferrer">{sourceRouteLabel(route)}</a>
+              <a href={climbingDossierHref('via',route.id)}>{sourceRouteLabel(route)}</a>
               <strong>{sourceGradeLabel(route)}</strong>
               <small>{route.uniqueCragParentSourceIds.length>1
                 ? 'Più falesie candidate'
@@ -278,7 +292,7 @@ export function ClimbingCensusPage(){
             <p>Fonte OpenBeta CC0. Queste vie non sono assegnate automaticamente a falesie omonime
               e non vengono posizionate su un accesso ricostruito.</p>
             <ul>{rich.openbeta.records.map(route=><li key={route.id}>
-              <a href={route.sourceUrl} target="_blank" rel="noreferrer">
+              <a href={climbingDossierHref('via',route.id)}>
                 {route.name||'Via senza nome · ID '+route.id.replace('openbeta:climb:','')}
               </a>
               <span>{Object.entries(route.gradesReported).map(([scale,grade])=>scale+' '+grade).join(' · ')||'Grado non disponibile'}</span>
