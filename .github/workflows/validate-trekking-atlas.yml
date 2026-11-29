@@ -13,6 +13,9 @@ on:
       - scripts/import_tmb_regional_v1.py
       - scripts/trekking_tmb_regional_source_v1.json
       - scripts/import_alpiedi_sat_v1.py
+      - scripts/import_frassati_pastori_v1.py
+      - scripts/trekking_frassati_pastori_sources_v1.json
+      - tests/test_import_frassati_pastori_v1.py
       - scripts/trekking_alpiedi_sat_sources_v1.json
       - tests/test_import_tmb_regional_v1.py
       - tests/test_import_alpiedi_sat_v1.py
@@ -54,6 +57,9 @@ on:
       - scripts/import_tmb_regional_v1.py
       - scripts/trekking_tmb_regional_source_v1.json
       - scripts/import_alpiedi_sat_v1.py
+      - scripts/import_frassati_pastori_v1.py
+      - scripts/trekking_frassati_pastori_sources_v1.json
+      - tests/test_import_frassati_pastori_v1.py
       - scripts/trekking_alpiedi_sat_sources_v1.json
       - tests/test_import_tmb_regional_v1.py
       - tests/test_import_alpiedi_sat_v1.py
@@ -106,6 +112,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_import_merano_stages_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_tmb_regional_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_alpiedi_sat_v1.py' -v
+          python -m unittest discover -s tests -p 'test_import_frassati_pastori_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_dbt_official_stages_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_cai_stage_v1.py' -v
           python -m compileall -q scripts/assemble_treks.py

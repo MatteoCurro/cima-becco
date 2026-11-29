@@ -378,6 +378,7 @@ def _harvested_stage_editorial(trek, row, track):
         f"riportata da {provider}. La partenza e l'arrivo identificano questa specifica giornata, "
         f"non l'intero attraversamento: consulta la tappa precedente e quella successiva per "
         f"organizzare le soste e il proseguimento. "
+        + (f"Nel dettaglio: {row['sourceRouteSummaryIt'].strip()} " if row.get("sourceRouteSummaryIt") else "")
         + (f"I metadati disponibili indicano {data}. " if data else
            "La fonte consultata non fornisce, nel registro importato, distanze e tempi verificati per questa giornata. ")
         + ("La cartografia visualizza la geometria scaricata dal GPX associato a questa stessa tappa; "
@@ -395,7 +396,8 @@ def _harvested_stage_editorial(trek, row, track):
         "direttamente con il gestore ogni pernottamento, senza affidarti alla semplice vicinanza in mappa."
     )
     return {"description": description, "planning": planning,
-            "passages": [start, end], "authoredLanguage": "it",
+            "passages": [start, *[p for p in row.get("sourceIntermediatePlaces",[]) if p and p not in (start,end)], end],
+            "authoredLanguage": "it",
             "authoringMethod": "editorial_template_from_verified_stage_facts",
             "sourceDiscrepancy": row.get("sourceReview"),
             "basedOnPublishedSourcePage": row["sourceUrl"],
@@ -424,6 +426,32 @@ def _stage_endpoint_lodging(row, places):
         output.append({
             "name":name,"kind":kind,"role":role,
             "sourceRelation":"explicitly_named_in_stage_or_official_trek",
+            "sourceUrl":row["sourceUrl"],
+            "verifiedAtlasPlaceLink":_linked_place_path(hit) if hit else None,
+            "isLiveAvailabilityConfirmed":False,
+            "overnightSuitabilityVerified":False,
+            "identityMatchingRule":"exact_unique_official_place_name" if hit else None,
+        })
+    # Additional accommodation names are transcribed from the *same* source
+    # stage, never selected by nearest geographic distance. An unrecognized
+    # name stays source-only; a known atlas object must match uniquely.
+    marked={norm(x) for x in row.get("sourceEmergencyOnlyShelters",[])}
+    alternative=norm(row.get("sourceAlternativeEnd") or "")
+    already={norm(x["name"]) for x in output}
+    for name in row.get("sourceNamedAccommodations",[]):
+        if not name or norm(name) in already:
+            continue
+        already.add(norm(name))
+        first=norm(name).split(" ")[0]
+        kind=first if first in ("rifugio","bivacco") else "struttura"
+        matches=by_name.get((norm(name),kind),[]) if kind in ("rifugio","bivacco") else []
+        hit=matches[0] if len(matches)==1 else None
+        role=("emergency_shelter_only" if norm(name) in marked else
+              "route_side_alternative" if alternative==norm(name) else
+              "explicit_source_stage_accommodation")
+        output.append({
+            "name":name,"kind":kind,"role":role,
+            "sourceRelation":"explicitly_named_in_this_source_stage_not_proximity",
             "sourceUrl":row["sourceUrl"],
             "verifiedAtlasPlaceLink":_linked_place_path(hit) if hit else None,
             "isLiveAvailabilityConfirmed":False,

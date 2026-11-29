@@ -1,0 +1,570 @@
+{
+  "schemaVersion": "1.0",
+  "checkedOn": "2026-11-29",
+  "projects": {
+    "sentiero-frassati-trentino": {
+      "sourceUrl": "https://www.sat.tn.it/sentiero-frassati/",
+      "publishedMainStages": 7,
+      "publishedVariants": 1,
+      "verifiedMethod": "SAT official table and stage GPX hrefs",
+      "rows": [
+        {
+          "sourceStageId": "FRA 01",
+          "number": 1,
+          "slug": "tappa-frassati-01",
+          "type": "source_published_stage",
+          "from": "Arco Madonna delle Grazie",
+          "to": "Rifugio San Pietro",
+          "sourceIntermediatePlaces": [
+            "Varone",
+            "Tenno",
+            "Calvola"
+          ],
+          "reportedDistanceKm": 5.9,
+          "reportedGainM": 874,
+          "reportedLossM": 0,
+          "reportedDurationMinutes": 200,
+          "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/sf/sf01.gpx",
+          "sourceUrl": "https://www.sat.tn.it/sentiero-frassati/",
+          "sourceTable": "official_summary_via_sanzeno",
+          "sourceProvider": "Società degli Alpinisti Tridentini (SAT)",
+          "sourceLicence": "ODbL-1.0",
+          "sourceFactCheckedOn": "2026-11-29",
+          "sourceRouteSummaryIt": "Da Arco Madonna delle Grazie a Rifugio San Pietro, passando per Varone, Tenno, Calvola. La successione dei luoghi è indicata nella tabella della tappa pubblicata da SAT.",
+          "sourceSummaryDescription": "da Arco-Madonna d. Grazie a Rif. S.Pietro"
+        },
+        {
+          "sourceStageId": "FRA 02",
+          "number": 2,
+          "slug": "tappa-frassati-02",
+          "type": "source_published_stage",
+          "from": "Rifugio San Pietro",
+          "to": "Villa Banale",
+          "sourceIntermediatePlaces": [
+            "Monte Calino",
+            "Pra da Gom",
+            "Malga di Vigo",
+            "Ponte Balandin"
+          ],
+          "reportedDistanceKm": 21.1,
+          "reportedGainM": 763,
+          "reportedLossM": 1188,
+          "reportedDurationMinutes": 520,
+          "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/sf/sf02.gpx",
+          "sourceUrl": "https://www.sat.tn.it/sentiero-frassati/",
+          "sourceTable": "official_summary_via_sanzeno",
+          "sourceProvider": "Società degli Alpinisti Tridentini (SAT)",
+          "sourceLicence": "ODbL-1.0",
+          "sourceFactCheckedOn": "2026-11-29",
+          "sourceRouteSummaryIt": "Da Rifugio San Pietro a Villa Banale, passando per Monte Calino, Pra da Gom, Malga di Vigo, Ponte Balandin. La successione dei luoghi è indicata nella tabella della tappa pubblicata da SAT.",
+          "sourceSummaryDescription": "da Rif. S.Pietro a Villa Banale"
+        },
+        {
+          "sourceStageId": "FRA 03",
+          "number": 3,
+          "slug": "tappa-frassati-03",
+          "type": "source_published_stage",
+          "from": "Villa Banale",
+          "to": "Molveno",
+          "sourceIntermediatePlaces": [
+            "Tavodo",
+            "Andogno",
+            "Lago di Nembia",
+            "Molveno Lago"
+          ],
+          "reportedDistanceKm": 19.2,
+          "reportedGainM": 743,
+          "reportedLossM": 402,
+          "reportedDurationMinutes": 390,
+          "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/sf/sf03.gpx",
+          "sourceUrl": "https://www.sat.tn.it/sentiero-frassati/",
+          "sourceTable": "official_summary_via_sanzeno",
+          "sourceProvider": "Società degli Alpinisti Tridentini (SAT)",
+          "sourceLicence": "ODbL-1.0",
+          "sourceFactCheckedOn": "2026-11-29",
+          "sourceRouteSummaryIt": "Da Villa Banale a Molveno, passando per Tavodo, Andogno, Lago di Nembia, Molveno Lago. La successione dei luoghi è indicata nella tabella della tappa pubblicata da SAT.",
+          "sourceSummaryDescription": "da Villa Banale a Molveno"
+        },
+        {
+          "sourceStageId": "FRA 04",
+          "number": 4,
+          "slug": "tappa-frassati-04",
+          "type": "source_published_stage",
+          "from": "Molveno",
+          "to": "Mezzolombardo",
+          "sourceIntermediatePlaces": [
+            "Valbiole",
+            "Andalo",
+            "Cavedago",
+            "Santel",
+            "Fai della Paganella"
+          ],
+          "reportedDistanceKm": 17.2,
+          "reportedGainM": 569,
+          "reportedLossM": 1233,
+          "reportedDurationMinutes": 400,
+          "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/sf/sf04.gpx",
+          "sourceUrl": "https://www.sat.tn.it/sentiero-frassati/",
+          "sourceTable": "official_summary_via_sanzeno",
+          "sourceProvider": "Società degli Alpinisti Tridentini (SAT)",
+          "sourceLicence": "ODbL-1.0",
+          "sourceFactCheckedOn": "2026-11-29",
+          "sourceRouteSummaryIt": "Da Molveno a Mezzolombardo, passando per Valbiole, Andalo, Cavedago, Santel, Fai della Paganella. La successione dei luoghi è indicata nella tabella della tappa pubblicata da SAT.",
+          "sourceReview": "SAT riporta una chiusura parziale per lavori tra Santel e Fai per il periodo 27 maggio–25 luglio 2024: avviso storico, non situazione corrente",
+          "sourceSummaryDescription": "da Molveno a Mezzolombardo"
+        },
+        {
+          "sourceStageId": "FRA 05",
+          "number": 5,
+          "slug": "tappa-frassati-05",
+          "type": "source_published_stage",
+          "from": "Mezzolombardo",
+          "to": "Vigo di Ton",
+          "sourceIntermediatePlaces": [
+            "Tor di Visione",
+            "Maso della Pozza",
+            "Castel Thun"
+          ],
+          "reportedDistanceKm": 11.4,
+          "reportedGainM": 681,
+          "reportedLossM": 307,
+          "reportedDurationMinutes": 280,
+          "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/sf/sf05.gpx",
+          "sourceUrl": "https://www.sat.tn.it/sentiero-frassati/",
+          "sourceTable": "official_summary_via_sanzeno",
+          "sourceProvider": "Società degli Alpinisti Tridentini (SAT)",
+          "sourceLicence": "ODbL-1.0",
+          "sourceFactCheckedOn": "2026-11-29",
+          "sourceRouteSummaryIt": "Da Mezzolombardo a Vigo di Ton, passando per Tor di Visione, Maso della Pozza, Castel Thun. La successione dei luoghi è indicata nella tabella della tappa pubblicata da SAT.",
+          "sourceSummaryDescription": "da Mezzolombardo a Vigo di Ton"
+        },
+        {
+          "sourceStageId": "FRA 06",
+          "number": 6,
+          "slug": "tappa-frassati-06",
+          "type": "source_published_stage",
+          "from": "Vigo di Ton",
+          "to": "Tres",
+          "sourceIntermediatePlaces": [
+            "Castel Thun",
+            "Val Marzana",
+            "Vervò"
+          ],
+          "reportedDistanceKm": 14.3,
+          "reportedGainM": 597,
+          "reportedLossM": 456,
+          "reportedDurationMinutes": 290,
+          "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/sf/sf06.gpx",
+          "sourceUrl": "https://www.sat.tn.it/sentiero-frassati/",
+          "sourceTable": "official_summary_via_sanzeno",
+          "sourceProvider": "Società degli Alpinisti Tridentini (SAT)",
+          "sourceLicence": "ODbL-1.0",
+          "sourceFactCheckedOn": "2026-11-29",
+          "sourceRouteSummaryIt": "Da Vigo di Ton a Tres, passando per Castel Thun, Val Marzana, Vervò. La successione dei luoghi è indicata nella tabella della tappa pubblicata da SAT.",
+          "sourceSummaryDescription": "da Vigo di Ton a Tres"
+        },
+        {
+          "sourceStageId": "FRA 07",
+          "number": 7,
+          "slug": "tappa-frassati-07",
+          "type": "source_published_stage",
+          "from": "Tres",
+          "to": "Santuario di San Romedio",
+          "sourceIntermediatePlaces": [
+            "Castel Bragher",
+            "Coredo",
+            "Sanzeno"
+          ],
+          "reportedDistanceKm": 10.6,
+          "reportedGainM": 360,
+          "reportedLossM": 421,
+          "reportedDurationMinutes": 210,
+          "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/sf/sf07.gpx",
+          "sourceUrl": "https://www.sat.tn.it/sentiero-frassati/",
+          "sourceTable": "official_summary_via_sanzeno",
+          "sourceProvider": "Società degli Alpinisti Tridentini (SAT)",
+          "sourceLicence": "ODbL-1.0",
+          "sourceFactCheckedOn": "2026-11-29",
+          "sourceRouteSummaryIt": "Da Tres a Santuario di San Romedio, passando per Castel Bragher, Coredo, Sanzeno. La successione dei luoghi è indicata nella tabella della tappa pubblicata da SAT.",
+          "sourceSummaryDescription": "da Tres a S.Romedio"
+        },
+        {
+          "sourceStageId": "FRA 07A",
+          "number": 7,
+          "slug": "variante-frassati-07-smarano",
+          "type": "documented_variant",
+          "from": "Tres",
+          "to": "Santuario di San Romedio",
+          "mainStageSlug": "tappa-frassati-07",
+          "sourceIntermediatePlaces": [
+            "Sfruz",
+            "Smarano",
+            "Belvedere",
+            "Lago di Tavon"
+          ],
+          "reportedDistanceKm": 8.6,
+          "reportedDurationMinutes": 180,
+          "reportedGainM": null,
+          "reportedLossM": 341,
+          "sourceUrl": "https://www.sat.tn.it/sentiero-frassati/",
+          "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/sf/sf07a.gpx",
+          "sourceTable": "official_summary_via_smarano",
+          "sourceProvider": "Società degli Alpinisti Tridentini (SAT)",
+          "sourceLicence": "ODbL-1.0",
+          "sourceReview": "La stessa pagina SAT riporta +250 m nella sintesi e +280 m nella tabella analitica della variante 7; il dislivello in salita non viene attribuito finché la fonte non chiarisce.",
+          "sourceGainConflicting": [
+            250,
+            280
+          ],
+          "sourceRouteSummaryIt": "Da Tres verso il Santuario di San Romedio passando per Sfruz, Smarano, Belvedere e Lago di Tavon. È una variante alternativa della settima giornata, non una tappa successiva.",
+          "sourceSummaryDescription": "da Tres a S.Romedio via Smarano"
+        }
+      ]
+    },
+    "alta-via-dei-pastori": {
+      "sourceUrl": "https://www.visitsantomaso.it/altavia-dei-pastori-2/",
+      "publishedMainStages": 6,
+      "publishedVariants": 0,
+      "secondSourceUrl": "https://www.agordinodoverinasconoledolomiti.it/alta-via-dei-pastori/",
+      "sourceEditionDifference": "La seconda guida locale utilizza Baita Pianezza quale tappa 5 anziché Rifugio Sasso Bianco; edizioni non intercambiabili",
+      "rows": [
+        {
+          "from": "Bogo",
+          "to": "Capanna Cima Comelle",
+          "points": [
+            "Casera Rudefin Alta",
+            "Malga dei Caoz",
+            "Malga Campigat",
+            "Pian delle Giare"
+          ],
+          "cai": [
+            "759",
+            "756"
+          ],
+          "accom": [
+            "Casera Campigat",
+            "Capanna Cima Comelle"
+          ],
+          "summary": "La prima giornata parte dalla frazione di Bogo, sale per la casera Rudefin Alta e attraversa i pascoli di Malga dei Caoz e Campigat. La discesa lungo il sentiero 756 conduce al Pian delle Giare e a Capanna Cima Comelle, in Val Gares.",
+          "sourceStageId": "PAS 01",
+          "number": 1,
+          "slug": "tappa-pastori-01",
+          "type": "source_published_stage",
+          "sourceUrl": "https://www.visitsantomaso.it/altavia-dei-pastori-2/",
+          "sourceProvider": "Visit San Tomaso — comunità turistica locale",
+          "sourceLicence": "metadata-only",
+          "sourceTable": "independent_six_narrative_sections",
+          "sourceIntermediatePlaces": [
+            "Casera Rudefin Alta",
+            "Malga dei Caoz",
+            "Malga Campigat",
+            "Pian delle Giare"
+          ],
+          "sourceCaiSentieri": [
+            "759",
+            "756"
+          ],
+          "sourceNamedAccommodations": [
+            "Casera Campigat",
+            "Capanna Cima Comelle"
+          ],
+          "sourceAlternativeEnd": null,
+          "sourceRouteSummaryIt": "La prima giornata parte dalla frazione di Bogo, sale per la Casera Rudefin Alta e attraversa i pascoli di Malga dei Caoz e Malga Campigat. La discesa lungo il sentiero 756 conduce al Pian delle Giare e a Capanna Cima Comelle, in Val Gares.",
+          "sourceCheckedOn": "2026-11-29",
+          "reportedDistanceKm": null,
+          "reportedDurationMinutes": null,
+          "reportedGainM": null,
+          "reportedLossM": null,
+          "sourceGpxReview": "Nessun link GPX originale della singola tappa documentato nella scheda locale; nessuna geometria ricostruita",
+          "sourcePublishedHeading": "Tappa 1 Bogo >> Capanna Cima Comelle GARES",
+          "sourceEmergencyOnlyShelters": [
+            "Casera Campigat"
+          ]
+        },
+        {
+          "from": "Capanna Cima Comelle",
+          "to": "Rifugio G. Volpi di Misurata al Mulaz",
+          "points": [
+            "Gares",
+            "Malga Stia",
+            "Forcella Stia",
+            "Valle del Focobon"
+          ],
+          "cai": [
+            "704",
+            "754",
+            "752",
+            "722"
+          ],
+          "accom": [
+            "Malga Stia",
+            "Rifugio Mulaz"
+          ],
+          "summary": "Dalla Val Gares si sale a Malga Stia e all'omonima forcella, per poi proseguire nella Valle del Focobon fino al Rifugio Mulaz. Il percorso tocca sentieri alpini e ghiaioni; la salita alla cima del Mulaz viene indicata come deviazione facoltativa.",
+          "sourceStageId": "PAS 02",
+          "number": 2,
+          "slug": "tappa-pastori-02",
+          "type": "source_published_stage",
+          "sourceUrl": "https://www.visitsantomaso.it/altavia-dei-pastori-2/",
+          "sourceProvider": "Visit San Tomaso — comunità turistica locale",
+          "sourceLicence": "metadata-only",
+          "sourceTable": "independent_six_narrative_sections",
+          "sourceIntermediatePlaces": [
+            "Gares",
+            "Malga Stia",
+            "Forcella Stia",
+            "Valle del Focobon"
+          ],
+          "sourceCaiSentieri": [
+            "704",
+            "754",
+            "752",
+            "722"
+          ],
+          "sourceNamedAccommodations": [
+            "Malga Stia",
+            "Rifugio Mulaz"
+          ],
+          "sourceAlternativeEnd": null,
+          "sourceRouteSummaryIt": "Dalla Val Gares si sale a Malga Stia e all'omonima forcella, per poi proseguire nella Valle del Focobon fino al Rifugio Mulaz. Il percorso tocca sentieri alpini e ghiaioni; la salita alla cima del Mulaz viene indicata come deviazione facoltativa.",
+          "sourceCheckedOn": "2026-11-29",
+          "reportedDistanceKm": null,
+          "reportedDurationMinutes": null,
+          "reportedGainM": null,
+          "reportedLossM": null,
+          "sourceGpxReview": "Nessun link GPX originale della singola tappa documentato nella scheda locale; nessuna geometria ricostruita",
+          "sourcePublishedHeading": "Tappa 2 Gares >> Rif. MULAZ"
+        },
+        {
+          "from": "Rifugio Mulaz",
+          "to": "Rifugio Flora Alpina",
+          "points": [
+            "Costazza",
+            "Rifugio Bottari",
+            "Malga Valés Bas",
+            "Lago di Cavia",
+            "Malga Zinghen",
+            "Malga Boer"
+          ],
+          "cai": [
+            "751",
+            "774",
+            "695"
+          ],
+          "accom": [
+            "Rifugio Bottari",
+            "Malga Valés Bas",
+            "Rifugio Flora Alpina"
+          ],
+          "summary": "Dal Mulaz il cammino scende al pascolo della Costazza e al Rifugio Bottari. Prosegue nella Valle di Valés tra antiche malghe e Lago di Cavia, e raggiunge i pascoli di Fociade e Valfredda prima del Rifugio Flora Alpina.",
+          "sourceStageId": "PAS 03",
+          "number": 3,
+          "slug": "tappa-pastori-03",
+          "type": "source_published_stage",
+          "sourceUrl": "https://www.visitsantomaso.it/altavia-dei-pastori-2/",
+          "sourceProvider": "Visit San Tomaso — comunità turistica locale",
+          "sourceLicence": "metadata-only",
+          "sourceTable": "independent_six_narrative_sections",
+          "sourceIntermediatePlaces": [
+            "Costazza",
+            "Rifugio Bottari",
+            "Malga Valés Bas",
+            "Lago di Cavia",
+            "Malga Zinghen",
+            "Malga Boer"
+          ],
+          "sourceCaiSentieri": [
+            "751",
+            "774",
+            "695"
+          ],
+          "sourceNamedAccommodations": [
+            "Rifugio Bottari",
+            "Rifugio Flora Alpina"
+          ],
+          "sourceAlternativeEnd": null,
+          "sourceRouteSummaryIt": "Dal Mulaz il cammino scende al pascolo della Costazza e al Rifugio Bottari. Prosegue nella Valle di Valés tra antiche malghe e Lago di Cavia, e raggiunge i pascoli di Fociade e Valfredda prima del Rifugio Flora Alpina.",
+          "sourceCheckedOn": "2026-11-29",
+          "reportedDistanceKm": null,
+          "reportedDurationMinutes": null,
+          "reportedGainM": null,
+          "reportedLossM": null,
+          "sourceGpxReview": "Nessun link GPX originale della singola tappa documentato nella scheda locale; nessuna geometria ricostruita",
+          "sourcePublishedHeading": "Tappa 3 – Rif. Mulaz >> Baita Flora Alpina"
+        },
+        {
+          "from": "Rifugio Flora Alpina",
+          "to": "Baita Col Mont",
+          "points": [
+            "Valfredda",
+            "Pian de la Schita",
+            "Forca Rossa",
+            "Passo Col Becher",
+            "Baita Giovanni Paolo I",
+            "Baita dei Cacciatori"
+          ],
+          "cai": [
+            "694",
+            "689",
+            "697"
+          ],
+          "accom": [
+            "Baita Giovanni Paolo I",
+            "Baita dei Cacciatori",
+            "Baita Col Mont"
+          ],
+          "alternative": "Baita dei Cacciatori",
+          "summary": "Dal Rifugio Flora Alpina la traccia attraversa Valfredda, sale a Forca Rossa e scende per Val Franzedas e Col Becher. Il testo propone il pernottamento ai Cacciatori o la prosecuzione per Baita Col Mont, scelta come riferimento della tappa seguente; le due soluzioni non sono equivalenti in termini di percorrenza.",
+          "sourceStageId": "PAS 04",
+          "number": 4,
+          "slug": "tappa-pastori-04",
+          "type": "source_published_stage",
+          "sourceUrl": "https://www.visitsantomaso.it/altavia-dei-pastori-2/",
+          "sourceProvider": "Visit San Tomaso — comunità turistica locale",
+          "sourceLicence": "metadata-only",
+          "sourceTable": "independent_six_narrative_sections",
+          "sourceIntermediatePlaces": [
+            "Valfredda",
+            "Pian de la Schita",
+            "Forca Rossa",
+            "Passo Col Becher",
+            "Baita Giovanni Paolo I",
+            "Baita dei Cacciatori"
+          ],
+          "sourceCaiSentieri": [
+            "694",
+            "689",
+            "697"
+          ],
+          "sourceNamedAccommodations": [
+            "Baita dei Cacciatori",
+            "Baita Col Mont"
+          ],
+          "sourceAlternativeEnd": "Baita dei Cacciatori",
+          "sourceRouteSummaryIt": "Dal Rifugio Flora Alpina la traccia attraversa Valfredda, sale a Forca Rossa e scende per Val Franzedas e Col Becher. Il testo propone il pernottamento ai Cacciatori o la prosecuzione per Baita Col Mont, scelta come riferimento della tappa seguente; le due soluzioni non sono equivalenti in termini di percorrenza.",
+          "sourceCheckedOn": "2026-11-29",
+          "reportedDistanceKm": null,
+          "reportedDurationMinutes": null,
+          "reportedGainM": null,
+          "reportedLossM": null,
+          "sourceGpxReview": "Nessun link GPX originale della singola tappa documentato nella scheda locale; nessuna geometria ricostruita",
+          "sourcePublishedHeading": "Tappa 4 Baita Flora Alpina >> Baita Cacciatori o Baita Col Mont",
+          "sourceEmergencyOnlyShelters": [
+            "Baita Col Mont"
+          ]
+        },
+        {
+          "from": "Baita Col Mont",
+          "to": "Rifugio Sasso Bianco",
+          "points": [
+            "Forcella Negher",
+            "Lach dei Negher",
+            "Forcella Franzei",
+            "Forcella Pianezza",
+            "Casera Val Bona",
+            "Forcella S-ciuota"
+          ],
+          "cai": [
+            "687",
+            "684",
+            "685",
+            "623",
+            "682"
+          ],
+          "accom": [
+            "Casera Val Bona",
+            "Rifugio Sasso Bianco"
+          ],
+          "summary": "La quinta tappa traversa le pendici settentrionali di Pezza, passando per Forcella Negher, l'omonimo laghetto e Forcella Franzei. Dai pascoli della Casera Val Bona prosegue verso Forcella S-ciuota e termina al Rifugio Sasso Bianco.",
+          "sourceStageId": "PAS 05",
+          "number": 5,
+          "slug": "tappa-pastori-05",
+          "type": "source_published_stage",
+          "sourceUrl": "https://www.visitsantomaso.it/altavia-dei-pastori-2/",
+          "sourceProvider": "Visit San Tomaso — comunità turistica locale",
+          "sourceLicence": "metadata-only",
+          "sourceTable": "independent_six_narrative_sections",
+          "sourceIntermediatePlaces": [
+            "Forcella Negher",
+            "Lach dei Negher",
+            "Forcella Franzei",
+            "Forcella Pianezza",
+            "Casera Val Bona",
+            "Forcella S-ciuota"
+          ],
+          "sourceCaiSentieri": [
+            "687",
+            "684",
+            "685",
+            "623",
+            "682"
+          ],
+          "sourceNamedAccommodations": [
+            "Casera Val Bona",
+            "Rifugio Sasso Bianco"
+          ],
+          "sourceAlternativeEnd": null,
+          "sourceRouteSummaryIt": "La quinta tappa traversa le pendici settentrionali di Pezza, passando per Forcella Negher, l'omonimo laghetto e Forcella Franzei. Dai pascoli della Casera Val Bona prosegue verso Forcella S-ciuota e termina al Rifugio Sasso Bianco.",
+          "sourceCheckedOn": "2026-11-29",
+          "reportedDistanceKm": null,
+          "reportedDurationMinutes": null,
+          "reportedGainM": null,
+          "reportedLossM": null,
+          "sourceGpxReview": "Nessun link GPX originale della singola tappa documentato nella scheda locale; nessuna geometria ricostruita",
+          "sourcePublishedHeading": "Tappa 5 Baita Col Mont >> Rif. Sasso Bianco",
+          "sourceEmergencyOnlyShelters": [
+            "Casera Val Bona"
+          ]
+        },
+        {
+          "from": "Rifugio Sasso Bianco",
+          "to": "Chiesa di San Simon",
+          "points": [
+            "Le Mandre",
+            "Costoia",
+            "Canacede",
+            "Forcella San Tomaso",
+            "Boschi delle Piane"
+          ],
+          "cai": [
+            "623"
+          ],
+          "accom": [
+            "Rifugio Sasso Bianco"
+          ],
+          "summary": "La giornata conclusiva scende dal Rifugio Sasso Bianco attraverso Le Mandre, Costoia e Canacede. Dopo la Forcella di San Tomaso attraversa i Boschi delle Piane e raggiunge la storica chiesa di San Simon.",
+          "sourceStageId": "PAS 06",
+          "number": 6,
+          "slug": "tappa-pastori-06",
+          "type": "source_published_stage",
+          "sourceUrl": "https://www.visitsantomaso.it/altavia-dei-pastori-2/",
+          "sourceProvider": "Visit San Tomaso — comunità turistica locale",
+          "sourceLicence": "metadata-only",
+          "sourceTable": "independent_six_narrative_sections",
+          "sourceIntermediatePlaces": [
+            "Le Mandre",
+            "Costoia",
+            "Canacede",
+            "Forcella San Tomaso",
+            "Boschi delle Piane"
+          ],
+          "sourceCaiSentieri": [
+            "623"
+          ],
+          "sourceNamedAccommodations": [
+            "Rifugio Sasso Bianco"
+          ],
+          "sourceAlternativeEnd": null,
+          "sourceRouteSummaryIt": "La giornata conclusiva scende dal Rifugio Sasso Bianco attraverso Le Mandre, Costoia e Canacede. Dopo la Forcella di San Tomaso attraversa i Boschi delle Piane e raggiunge la storica chiesa di San Simon.",
+          "sourceCheckedOn": "2026-11-29",
+          "reportedDistanceKm": null,
+          "reportedDurationMinutes": null,
+          "reportedGainM": null,
+          "reportedLossM": null,
+          "sourceGpxReview": "Nessun link GPX originale della singola tappa documentato nella scheda locale; nessuna geometria ricostruita",
+          "sourcePublishedHeading": "Tappa 6 – dal Rif. Sasso Bianco >> a San Simon"
+        }
+      ]
+    }
+  }
+}
