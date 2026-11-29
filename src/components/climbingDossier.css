@@ -169,3 +169,9 @@
   .cb-climb-route-pager{gap:5px}
   .cb-climb-route-pager>a,.cb-climb-route-pager-empty{padding:9px}
 }
+
+/* Legend shares the exact subtype colours of AlpineAtlasMap's natural overlay. */
+.cb-climb-map-key>span::before{content:'';width:9px;height:9px;flex:none;border-radius:50%;
+  border:2px solid #173f30;background:#d8f28b}
+.cb-climb-map-key>span:nth-child(2)::before{border-color:#69422d;background:#f4b885}
+.cb-climb-map-key>span:nth-child(3)::before{border-color:#275d4b;background:#d3e9cf}
