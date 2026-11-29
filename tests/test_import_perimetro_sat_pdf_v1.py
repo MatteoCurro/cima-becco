@@ -114,6 +114,56 @@ class SATPerimetroTests(unittest.TestCase):
         self.assertTrue(all(not s["quality"]["sourceGpxGeometryValidated"]
                             for s in trek["documentedStages"]))
 
+    def test_independent_exact_sat_tratta_snapshot_recovers_all_50_original_pdfs(self):
+        # The original Tratta 1 HTML sometimes returns a JS challenge.
+        # The 18 actual SAT section URLs were independently verified;
+        # G1 still requires downloading and parsing each separate PDF.
+        sections=imp.verified_sections_snapshot(CONF,__import__("datetime").date(2026,11,29))
+        self.assertEqual(len(sections),18)
+        self.assertEqual(len(set(sections.values())),18)
+        self.assertTrue(all("/tratta-"+str(n)+"-" in href for n,href in sections.items()))
+        def anti_bot_index(url):
+            if url==CONF["sourceFirstTrattaUrl"]:
+                raise OSError("SAT homepage returned JavaScript challenge")
+            for number,href in sections.items():
+                if href==url:return section_html(number)
+            if url.lower().endswith(".pdf"):
+                import re
+                n=int(re.search(r"Tappa-(\\d+)",url).group(1))
+                return f"%PDF mock stage {n}".encode()
+            raise AssertionError("Not one of the audited SAT source URLs: "+url)
+        def extracted(raw):
+            return pdf_text(int(raw.decode().rsplit(" ",1)[1]))
+        with patch.object(imp,"extract_pdf",side_effect=extracted):
+            published,issues=imp.run(anti_bot_index,max_new_pdfs=50)
+        rows=published["perimetro-del-trentino"]
+        self.assertEqual(len(rows),50)
+        self.assertTrue(all(r["detailVerified"] for r in rows))
+        self.assertTrue(all(r["sourceUrl"].endswith(".pdf") for r in rows))
+        self.assertTrue(all(not r.get("gpxUrl") for r in rows))
+        self.assertTrue(any("dated exact SAT source hrefs" in e for e in issues))
+
+    def test_anti_bot_fallback_fails_closed_on_expired_or_tampered_index(self):
+        from datetime import date
+        good=imp.verified_sections_snapshot(CONF,date(2026,11,29))
+        self.assertEqual(set(good),set(range(1,19)))
+        stale=json.loads(json.dumps(CONF))
+        stale["originalTrattaSourceIndexAudit"]["checkedOn"]="2024-01-01"
+        with self.assertRaisesRegex(ValueError,"expired"):
+            imp.verified_sections_snapshot(stale,date(2026,11,29))
+        false_url=json.loads(json.dumps(CONF))
+        false_url["originalTrattaUrls"]["5"]="https://wrong.example/tratta-5-forged/"
+        with self.assertRaisesRegex(ValueError,"host checks"):
+            imp.verified_sections_snapshot(false_url,date(2026,11,29))
+        repeated=json.loads(json.dumps(CONF))
+        repeated["originalTrattaUrls"]["5"]=repeated["originalTrattaUrls"]["4"]
+        with self.assertRaisesRegex(ValueError,"identity/host"):
+            imp.verified_sections_snapshot(repeated,date(2026,11,29))
+        no_docs,issues=imp.run(lambda _: b"<html><script nonce='bot'>challenge</script></html>")
+        self.assertFalse(no_docs)
+        self.assertTrue(issues)
+        self.assertFalse(any("geometryPath" in p for p in no_docs.values()))
+
     def test_partial_source_outage_keeps_saved_dossiers_and_no_deletion(self):
         saved=imp.stage_from_pdf(pdf_text(1),
             "https://www.sat.tn.it/wp-content/uploads/2022/05/Tappa-1-perimetro-del-trentino.pdf",1)
