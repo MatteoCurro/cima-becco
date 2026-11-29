@@ -48,6 +48,16 @@ class OpenBetaParquetNormalizationTests(unittest.TestCase):
         self.assertEqual(row["boltsCountReported"],12)
         self.assertIsNone(row["quickdrawsRecommended"])
 
+    def test_missing_name_and_grade_remains_a_source_route(self):
+        row,err=normalize(record(climb_name=None,grade_french=None,
+                                 grade_yds=None,grade_vscale=None),TS)
+        self.assertIsNone(err)
+        self.assertIsNone(row["name"])
+        self.assertEqual(row["gradesReported"],{})
+        self.assertEqual(row["id"],"openbeta:climb:"+UUID_EX)
+        self.assertFalse(row["parentIdentityVerified"])
+        self.assertFalse(row["seoIndexable"])
+
     def test_other_country_cannot_be_italy(self):
         row,err=normalize(record(country="Austria"),TS)
         self.assertIsNone(row)
