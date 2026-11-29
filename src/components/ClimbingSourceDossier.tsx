@@ -83,6 +83,19 @@ function OsmBody({r,data}:{r:ClimbingOsmInventoryRecord;data:ClimbingRichCatalog
   const children=group?.childCrags??[],areas=group?.childAreas??[];
   const parents=[...new Set(r.uniqueParentSourceIds)]
     .map(id=>byId.get(id)).filter((p):p is ClimbingOsmInventoryRecord=>Boolean(p));
+  // Only a single resolved source parent supplies "same crag" siblings.
+  // Other declared parents remain candidate relationships, never silently merged.
+  const primaryParent=r.sourceKind==='route'?parents.find(p=>
+    graph.byParent.get(p.id)?.linked.some(v=>v.id===r.id)):undefined;
+  const siblingRoutes=primaryParent?(graph.byParent.get(primaryParent.id)?.linked??[])
+    .filter(v=>v.id!==r.id).slice(0,24):[];
+  const nearbyCrags=useMemo(()=>data.inventory.records
+    .filter(p=>p.sourceKind==='crag'&&p.id!==r.id&&
+      !r.uniqueParentSourceIds.includes(p.id))
+    .map(p=>({record:p,distanceKm:straightLineKm({lat:r.lat,lng:r.lng},p)}))
+    .filter(p=>Number.isFinite(p.distanceKm)&&p.distanceKm<=8)
+    .sort((a,b)=>a.distanceKm-b.distanceKm||a.record.id.localeCompare(b.record.id))
+    .slice(0,8),[data.inventory.records,r.id,r.lat,r.lng,r.uniqueParentSourceIds]);
   const existing=data.osm.crags.find(c=>c.id===r.id);
   const range=existing?.gradeRangeOfCensusedRoutes;
   const fields=r.sourceKind==='route'?[
@@ -107,6 +120,10 @@ function OsmBody({r,data}:{r:ClimbingOsmInventoryRecord;data:ClimbingRichCatalog
       {parents.slice(0,3).map(p=><span key={p.id}> / <a href={climbingDossierHref('luogo',p.id)}>{osmName(p)}</a></span>)}
       <span> / {typeLabel(r.sourceKind)}</span>
     </nav>
+    <p className="cb-climb-return-to-index">
+      <a href={import.meta.env.BASE_URL+'falesie/?view=vie'}>Esplora tutte le vie censite</a>
+      {' · '}<a href={import.meta.env.BASE_URL+'falesie/'}>Esplora falesie e aree</a>
+    </p>
     <header className="cb-climb-title">
       <small>ATLANTE · ARRAMPICATA · SCHEDA DI FONTE G0</small>
       <h1>{osmName(r)}</h1>
@@ -122,6 +139,7 @@ function OsmBody({r,data}:{r:ClimbingOsmInventoryRecord;data:ClimbingRichCatalog
       {id:'cb-climb-tech',label:'Dati'},
       ...(parents.length?[{id:'cb-climb-parents',label:'Gerarchia'}]:[]),
       ...(linked.length+uncertain.length+children.length+areas.length?[{id:'cb-climb-children',label:'Vie e settori'}]:[]),
+      ...(siblingRoutes.length||nearbyCrags.length?[{id:'cb-climb-climbing-links',label:'Altra arrampicata'}]:[]),
       {id:'cb-climb-nearby',label:'Dintorni'},
       {id:'cb-climb-source',label:'Fonte'},
     ]}/>
@@ -155,6 +173,23 @@ function OsmBody({r,data}:{r:ClimbingOsmInventoryRecord;data:ClimbingRichCatalog
           <p>Relazioni multiple: non sono conteggiate come vie certe di questa falesia.</p>
           <ul className="cb-climb-routes">{uncertain.map(v=><RouteRow key={v.id} r={v}/>)}</ul></>}
       </section>}
+    {(siblingRoutes.length>0||nearbyCrags.length>0)&&
+      <section id="cb-climb-climbing-links" className="cb-detail-group cb-climb-section">
+        <h2>Collegamenti nell'atlante arrampicata</h2>
+        {siblingRoutes.length>0&&<><h3>Altre vie della stessa falesia secondo OSM</h3>
+          <ul className="cb-climb-routes">{siblingRoutes.map(v=><RouteRow key={v.id} r={v}/>)}</ul>
+          {primaryParent&&<p><a href={climbingDossierHref('luogo',primaryParent.id)}>
+            Apri la falesia e il suo elenco completo di vie censite</a></p>}
+        </>}
+        {nearbyCrags.length>0&&<><h3>Altre falesie vicine geograficamente</h3>
+          <p>Solo prossimità in linea d'aria, non appartenenza della via,
+            accessibilità, relazione di settore o collegamento escursionistico.</p>
+          <ul className="cb-climb-links">{nearbyCrags.map(p=><li key={p.record.id}>
+            <a href={climbingDossierHref('luogo',p.record.id)}>{osmName(p.record)}</a>
+            <small>{fmt(p.distanceKm)} km in linea d'aria</small>
+          </li>)}</ul>
+        </>}
+      </section>}
     <section id="cb-climb-nearby" className="cb-climb-section">
       <NearPlaces lat={r.lat} lng={r.lng}/>
     </section>
@@ -175,6 +210,8 @@ function OpenBetaBody({r}:{r:ClimbingOpenBetaRoute}){
   const name=r.name||'Via senza nome · '+r.id.replace('openbeta:climb:','');
   return <>
     <nav className="cb-climb-crumbs"><a href={import.meta.env.BASE_URL+'falesie/'}>Falesie</a> / OpenBeta</nav>
+    <p className="cb-climb-return-to-index"><a href={import.meta.env.BASE_URL+'falesie/?view=vie'}>
+      Consulta tutte le vie del catalogo</a></p>
     <header className="cb-climb-title"><small>ATLANTE · ARRAMPICATA · G0</small>
       <h1>{name}</h1><p>Via OpenBeta: identità della falesia non riconciliata automaticamente.</p>
     </header>
