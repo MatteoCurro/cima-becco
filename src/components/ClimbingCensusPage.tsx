@@ -5,6 +5,7 @@ import {loadClimbingSourceCensus,climbingSourceKindLabel,climbingSourceProviderL
   from '../lib/climbingSourceCensus';
 import {loadClimbingRichSources,type ClimbingRichCatalogue,type ClimbingOsmInventoryRecord} from '../lib/climbingRichSources';
 import {buildClimbingRouteGraph} from '../lib/climbingInventoryRelations';
+import {buildClimbingBrowseRoutes} from '../lib/climbingBrowseRoutes';
 import {ClimbingSourceDossier,climbingDossierHref,climbingDossierQuery} from './ClimbingSourceDossier';
 import {SiteHeader,SiteFooter} from './SiteChrome';
 import {ExploreNavigation} from './ExploreNavigation';
@@ -36,8 +37,11 @@ export function ClimbingCensusPage(){
   const [loaded,setLoaded]=useState(false);
   const [richLoaded,setRichLoaded]=useState(false);
   const [error,setError]=useState<string|null>(null);
+  const [richError,setRichError]=useState<string|null>(null);
   const [query,setQuery]=useState('');
   const [kind,setKind]=useState<'all'|ClimbingSourceKind>('all');
+  const [browseMode,setBrowseMode]=useState<'places'|'routes'>(()=>
+    new URLSearchParams(window.location.search).get('view')==='vie'?'routes':'places');
   const [provider,setProvider]=useState<'all'|'osm'|'openbeta'>('all');
   const [selectedId,setSelectedId]=useState<string|null>(null);
   const [mobileTab,setMobileTab]=useState<'list'|'map'>('list');
@@ -60,7 +64,7 @@ export function ClimbingCensusPage(){
     let active=true;
     void loadClimbingRichSources().then(data=>{
       if(active){setRich(data);setRichLoaded(true);}
-    }).catch(()=>{if(active)setRichLoaded(true);});
+    }).catch(()=>{if(active){setRichLoaded(true);setRichError('Inventario nazionale delle vie non disponibile. Nessun dato simulato viene mostrato.');}});
     return()=>{active=false;};
   },[]);
   const richById=useMemo(()=>new Map(rich.osm.crags.map(c=>[c.id,c])),[rich.osm.crags]);
@@ -104,6 +108,13 @@ export function ClimbingCensusPage(){
     }
     return Array.from(index.values());
   },[dataset.records,rich.osm.crags,rich.osm.generatedAt,rich.inventory.records,rich.inventory.generatedAt]);
+  const routeCatalogue=useMemo(()=>buildClimbingBrowseRoutes(rich.inventory,rich.openbeta),
+    [rich.inventory,rich.openbeta]);
+  const visibleRoutes=useMemo(()=>{
+    const needle=query.trim().toLocaleLowerCase('it-IT');
+    return routeCatalogue.filter(r=>(provider==='all'||provider===r.provider)&&
+      (!needle||r.searchText.includes(needle)));
+  },[routeCatalogue,query,provider]);
   const visible=useMemo(()=>{
     const needle=query.trim().toLocaleLowerCase('it-IT');
     return combined.filter(r=>
@@ -113,12 +124,21 @@ export function ClimbingCensusPage(){
         (inventoryGraph.byParent.get(r.id)?.linked.some(v=>v.name?.toLocaleLowerCase('it-IT').includes(needle))??false))
     ).sort((a,b)=>a.name.localeCompare(b.name,'it-IT')||a.id.localeCompare(b.id));
   },[combined,query,kind,provider,inventoryGraph]);
-  const mapPoints=useMemo<NaturalMapPoint[]>(()=>visible.map(r=>({
-    slug:r.id,name:r.name,lat:r.lat,lng:r.lng,subtype:r.kind,
-  })),[visible]);
+  const browseCount=browseMode==='routes'?visibleRoutes.length:visible.length;
+  const browseReady=browseMode==='routes'?richLoaded:loaded;
+  const mapPoints=useMemo<NaturalMapPoint[]>(()=>browseMode==='routes'
+    ? visibleRoutes.flatMap(r=>(r.lat!=null&&r.lng!=null&&
+        Number.isFinite(r.lat)&&Number.isFinite(r.lng))
+        ? [{slug:r.id,name:r.name,lat:r.lat,lng:r.lng,subtype:'route'}] : [])
+    : visible.map(r=>({slug:r.id,name:r.name,lat:r.lat,lng:r.lng,subtype:r.kind})),
+    [browseMode,visible,visibleRoutes]);
   const selected=visible.find(r=>r.id===selectedId)||null;
-  const selectedPoint=selected?{lat:selected.lat,lng:selected.lng,name:selected.name,icon:'△'}:null;
-  useEffect(()=>{setLimit(32);setUnresolvedLimit(40);setSelectedId(null);},[query,kind,provider]);
+  const selectedRoute=browseMode==='routes'?visibleRoutes.find(r=>r.id===selectedId):undefined;
+  const selectedPoint=selected?{lat:selected.lat,lng:selected.lng,name:selected.name,icon:'△'}
+    :selectedRoute?.lat!=null&&selectedRoute.lng!=null
+      ? {lat:selectedRoute.lat,lng:selectedRoute.lng,name:selectedRoute.name,icon:'△'}:null;
+  useEffect(()=>{setLimit(browseMode==='routes'?96:32);setUnresolvedLimit(40);setSelectedId(null);},
+    [query,kind,provider,browseMode]);
   const choose=(r:ClimbingSourcePoint)=>{setSelectedId(r.id);setMobileTab('map');};
   if(detailQuery)return <ClimbingSourceDossier data={rich} kind={detailQuery.kind}
     id={detailQuery.id} loading={!richLoaded}/>;
@@ -126,8 +146,14 @@ export function ClimbingCensusPage(){
     <div className="cb-explore-screen">
       <SiteHeader sticky/>
       <ExploreNavigation active="falesie">
-        {LABELS.map(f=><button type="button" key={f.id} className={kind===f.id?'cb-facet-active':''}
-          aria-pressed={kind===f.id} onClick={()=>setKind(f.id)}>{f.label}</button>)}
+        <button type="button" className={browseMode==='routes'?'cb-facet-active':''}
+          aria-pressed={browseMode==='routes'} onClick={()=>setBrowseMode('routes')}>
+          Vie ({fmt(routeCatalogue.length)})
+        </button>
+        {LABELS.map(f=><button type="button" key={f.id}
+          className={browseMode==='places'&&kind===f.id?'cb-facet-active':''}
+          aria-pressed={browseMode==='places'&&kind===f.id}
+          onClick={()=>{setBrowseMode('places');setKind(f.id);}}>{f.label}</button>)}
         <label className="cb-browse-sort">Fonte
           <select aria-label="Fonte dati" value={provider} onChange={e=>setProvider(e.target.value as typeof provider)}>
             <option value="all">Tutte le fonti</option>
@@ -135,19 +161,22 @@ export function ClimbingCensusPage(){
             <option value="openbeta">OpenBeta</option>
           </select>
         </label>
-        <span className="cb-browse-count">{loaded?fmt(visible.length):'…'} in catalogo</span>
+        <span className="cb-browse-count">{browseReady?fmt(browseCount):'…'} in catalogo</span>
       </ExploreNavigation>
       <main className={'cb-explore-workspace cb-explore-mobile-'+mobileTab}>
         <section className="cb-explore-list" aria-label="Censimento aree di arrampicata">
           <div className="cb-explore-list-head">
             <label className="cb-explore-search"><span>Cerca per nome</span>
-              <input type="search" placeholder="Cerca falesia o zona…" value={query}
+              <input type="search" placeholder={browseMode==='routes'?'Cerca via, grado o falesia…':'Cerca falesia o zona…'} value={query}
                 onChange={e=>setQuery(e.target.value)}/>
             </label>
           </div>
           <div className="cb-explore-result-header">
-            <h1>FALESIE <span>· {loaded?fmt(visible.length):'…'} record di fonte</span></h1>
-            <p>Località di fonte con elenchi di vie e gradi dove il rapporto OSM è esplicito.
+            <h1>{browseMode==='routes'?'VIE DI ARRAMPICATA':'FALESIE'} <span>· {browseReady?fmt(browseCount):'…'} record di fonte</span></h1>
+            <p>{browseMode==='routes'
+              ? 'Tutte le vie acquisite da OSM e OpenBeta, incluse quelle senza nome, grado o falesia identificata. Ogni via apre una scheda.'
+              : 'Località di fonte con elenchi di vie e gradi dove il rapporto OSM è esplicito.'}
+              {browseMode==='places'&&<>
               {rich.inventory.recordCount>0
                 ? <> · <strong>{fmt(rich.inventory.sourceTypeCounts.route??0)} vie totali acquisite</strong>
                   {' · '}{fmt(inventoryGraph.exactLinkedCount)} collegate a una falesia tramite OSM
@@ -155,7 +184,7 @@ export function ClimbingCensusPage(){
                 : rich.osm.richCragCount>0
                   ? <> · <strong>{fmt(rich.osm.richCragCount)} falesie con vie collegate</strong>
                     {' · '}{fmt(rich.osm.routes.length)} vie con nome e grado</>
-                  : null}.
+                  : null}</>}.
             </p>
           </div>
           <p className="cb-climbing-census-disclaimer">
@@ -166,16 +195,19 @@ export function ClimbingCensusPage(){
             Il numero di vie riportato è sempre quello della fonte o delle vie effettivamente censite,
             non un totale dedotto dai soli gradi disponibili.
           </p>
-          {loaded&&error&&<div className="cb-explore-empty" role="status">
+          {browseMode==='routes'&&richError&&<div className="cb-explore-empty" role="status">
+            <strong>Vie non disponibili</strong><p>{richError}</p>
+          </div>}
+          {browseMode==='places'&&loaded&&error&&<div className="cb-explore-empty" role="status">
             <strong>Catalogo non disponibile</strong><p>{error}</p>
           </div>}
-          {loaded&&!error&&!visible.length&&<div className="cb-explore-empty">
+          {browseReady&&!richError&&(!error||browseMode==='routes')&&browseCount===0&&<div className="cb-explore-empty">
             <strong>Nessun record trovato</strong>
             <p>Modifica i filtri oppure torna all’elenco completo.</p>
             <button type="button" onClick={()=>{setQuery('');setKind('all');setProvider('all');}}>Mostra tutti</button>
           </div>}
           <ul className="cb-explore-grid">
-            {visible.slice(0,limit).map(r=>{
+            {browseMode==='places'&&visible.slice(0,limit).map(r=>{
               const grouped=inventoryGraph.byParent.get(r.id);
               const linked=grouped?.linked??[];
               const possible=grouped?.possible??[];
@@ -265,11 +297,38 @@ export function ClimbingCensusPage(){
               </a>
             </li>;
             })}
+            {browseMode==='routes'&&visibleRoutes.slice(0,limit).map(route=><li key={route.id}
+              className={'cb-explore-card cb-climbing-census-card cb-climbing-route-card'+
+                (route.id===selectedId?' is-selected':'')}>
+              <button type="button" className="cb-explore-card-select"
+                onClick={()=>{setSelectedId(route.id);setMobileTab('map');}}
+                aria-label={'Localizza la via '+route.name+' sulla mappa'}>
+                <span className="cb-explore-card-body">
+                  <span className="cb-explore-card-kicker">VIA · {route.provider.toUpperCase()} · G0</span>
+                  <strong className="cb-explore-card-name">{route.name}</strong>
+                  <span className="cb-explore-card-meta">{route.grade}</span>
+                  {route.lengthM!=null&&<span className="cb-climbing-rich-badge">
+                    Lunghezza dichiarata: {fmt(route.lengthM)} m</span>}
+                  {route.parent&&<span className="cb-climbing-rich-badge">
+                    {route.parent.kind==='crag'?'Falesia':'Area'} fonte OSM: {route.parent.name}
+                  </span>}
+                  {!route.parent&&<span className="cb-climbing-census-locator">
+                    Falesia da riconciliare · via conservata nel catalogo</span>}
+                </span>
+              </button>
+              <a className="cb-explore-card-detail" href={climbingDossierHref('via',route.id)}>
+                Apri scheda della via <span aria-hidden="true">↗</span></a>
+              {route.parent&&<a className="cb-explore-card-detail"
+                href={climbingDossierHref('luogo',route.parent.id)}>
+                Apri {route.parent.kind==='crag'?'falesia':'area'} collegata dalla fonte
+                <span aria-hidden="true">↗</span></a>}
+            </li>)}
           </ul>
-          {visible.length>limit&&<button className="cb-explore-more" type="button" onClick={()=>setLimit(n=>n+32)}>
-            Mostra altri {Math.min(32,visible.length-limit)} record
-          </button>}
-          {inventoryGraph.unresolved.length>0&&<details className="cb-climbing-openbeta-route-list">
+          {browseCount>limit&&<button className="cb-explore-more" type="button"
+            onClick={()=>setLimit(n=>n+(browseMode==='routes'?96:32))}>
+            Mostra altri {Math.min(browseMode==='routes'?96:32,browseCount-limit)} record
+          </button>
+          {browseMode==='places'&&inventoryGraph.unresolved.length>0&&<details className="cb-climbing-openbeta-route-list">
             <summary>{fmt(inventoryGraph.unresolved.length)} vie OSM ancora da collegare con certezza</summary>
             <p>Queste vie sono state importate e conservano ID, nome (se presente),
               grado originale (se censito) e ogni relazione dichiarata. Non sono state
@@ -287,7 +346,7 @@ export function ClimbingCensusPage(){
               Mostra altre {Math.min(40,inventoryGraph.unresolved.length-unresolvedLimit)} vie
             </button>}
           </details>}
-          {rich.openbeta.records.length>0&&<details className="cb-climbing-openbeta-route-list">
+          {browseMode==='places'&&rich.openbeta.records.length>0&&<details className="cb-climbing-openbeta-route-list">
             <summary>Altre {fmt(rich.openbeta.records.length)} vie OpenBeta con identità di settore da verificare</summary>
             <p>Fonte OpenBeta CC0. Queste vie non sono assegnate automaticamente a falesie omonime
               e non vengono posizionate su un accesso ricostruito.</p>
@@ -306,11 +365,20 @@ export function ClimbingCensusPage(){
           </p>
         </section>
         <section className="cb-explore-map-panel" aria-label="Mappa falesie e aree">
-          <MapContextLabel kicker="ATLANTE · ARRAMPICATA" title="FALESIE." detail={fmt(visible.length)+' posizioni di fonte'}/>
+          <MapContextLabel kicker="ATLANTE · ARRAMPICATA" title={browseMode==='routes'?'VIE.':'FALESIE.'}
+            detail={fmt(mapPoints.length)+' posizioni di fonte'}/>
           <AlpineAtlasMap places={NO_PLACES} kind="borgo" naturalPoints={mapPoints}
             onNaturalSelect={point=>{setSelectedId(point.slug);}}
-            selectedPoint={selectedPoint} height="100%" caption="falesie e aree di arrampicata censite"/>
-          {selected&&<aside className="cb-climbing-map-preview" aria-label={'Selezionato: '+selected.name}>
+            selectedPoint={selectedPoint} height="100%" caption={browseMode==='routes'?'Posizioni delle vie censite · non attacchi verificati':'falesie e aree di arrampicata censite'}/>
+          {selectedRoute&&<aside className="cb-climbing-map-preview" aria-label={'Selezionato: '+selectedRoute.name}>
+            <button className="cb-explore-preview-close" type="button" onClick={()=>setSelectedId(null)} aria-label="Chiudi anteprima">×</button>
+            <strong>{selectedRoute.name}</strong>
+            <span>Via {selectedRoute.provider} · {selectedRoute.grade}</span>
+            <a href={climbingDossierHref('via',selectedRoute.id)}>Apri scheda della via ↗</a>
+            {selectedRoute.parent&&<a href={climbingDossierHref('luogo',selectedRoute.parent.id)}>
+              Apri {selectedRoute.parent.kind==='crag'?'falesia':'area'} OSM ↗</a>}
+          </aside>}
+          {selected&&browseMode==='places'&&<aside className="cb-climbing-map-preview" aria-label={'Selezionato: '+selected.name}>
             <button className="cb-explore-preview-close" type="button" onClick={()=>setSelectedId(null)} aria-label="Chiudi anteprima">×</button>
             <strong>{selected.name}</strong>
             <span>{climbingSourceKindLabel(selected.kind)} · G0 · {climbingSourceProviderLabel(selected.sourceProvider)}</span>
