@@ -11,3 +11,15 @@
 .cb-climbing-map-preview span{font:600 11px/1.4 'Space Grotesk',sans-serif}
 .cb-climbing-map-preview a{font:750 12px/1.4 'Space Grotesk',sans-serif;color:#b0004d;text-decoration:none}
 @media(max-width:880px){.cb-climbing-map-preview{bottom:80px}}
+
+/* Route lists are G0 previews from documented OSM relationships, not G2 cards. */
+.cb-climbing-rich-badge{display:block;margin-top:9px;color:var(--cb-ink,#202a25);font-size:.83rem;font-weight:700}
+.cb-climbing-routes-details{padding:10px 14px;margin:0 10px 12px;border:1px solid var(--cb-border,#dce3de);border-radius:9px}
+.cb-climbing-routes-details summary,.cb-climbing-openbeta-route-list summary{cursor:pointer;font-weight:700;font-size:.87rem}
+.cb-climbing-routes-details p,.cb-climbing-openbeta-route-list p{font-size:.79rem;line-height:1.5;opacity:.78}
+.cb-climbing-routes-details ul,.cb-climbing-openbeta-route-list ul{list-style:none;padding:0;margin:10px 0;max-height:340px;overflow-y:auto}
+.cb-climbing-routes-details li,.cb-climbing-openbeta-route-list li{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;padding:7px 0;border-bottom:1px solid var(--cb-border,#e1e6e0);font-size:.83rem}
+.cb-climbing-routes-details li a,.cb-climbing-openbeta-route-list li a{flex:1 1 130px;min-width:0;overflow-wrap:anywhere}
+.cb-climbing-routes-details li strong{font-variant-numeric:tabular-nums}
+.cb-climbing-routes-details li small,.cb-climbing-openbeta-route-list li small{color:var(--cb-muted,#6e756c)}
+.cb-climbing-openbeta-route-list{margin:16px 10px;padding:14px;border:1px solid var(--cb-border,#dce3de);border-radius:10px}
