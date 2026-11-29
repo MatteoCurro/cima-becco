@@ -26,3 +26,16 @@
 .cb-ferrata-critical{padding:16px;background:#fff1e0;color:#5d4027;border-left:5px solid #b56b35;border-radius:8px}
 .cb-ferrata-map-warning{padding:12px;margin:8px 0}
 @media(max-width:880px){.cb-ferrata-catalogue-body{grid-template-columns:1fr}.cb-ferrata-map{position:static}.cb-ferrata-places{grid-template-columns:1fr}}
+
+/* Separate G0 OSM source evidence from confirmed informational ferrata dossiers. */
+.cb-ferrata-osm-source-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  max-width: 100%; margin: .7rem 0 .9rem; padding: .65rem .95rem;
+  border: 1px solid var(--cb-border, #7b9484); border-radius: 9px;
+  background: transparent; color: inherit; font: inherit;
+  font-weight: 650; cursor: pointer; text-align: center;
+}
+.cb-ferrata-osm-source-toggle[aria-pressed="true"] {
+  background: rgba(83, 123, 92, .12); border-color: #50785d;
+}
+.cb-ferrata-osm-source-toggle:focus-visible { outline: 3px solid #50785d; outline-offset: 3px; }
