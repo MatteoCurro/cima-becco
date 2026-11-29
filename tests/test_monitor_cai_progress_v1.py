@@ -41,6 +41,24 @@ class CaischedulerTests(unittest.TestCase):
     def test_completed_site_hands_off_to_editorial(self):
         runs=[run(G0,111),run(G2,222),run(SITE,333,minutes=5)]
         self.assertEqual(decision(runs,NOW)["action"],"complete")
+    def test_daily_retry_still_has_held_national_g0(self):
+        runs=[run(G0,111,minutes=2000),run(G2,222,minutes=1900),
+              run(SITE,333,minutes=1500)]
+        action=decision(runs,NOW,g0_held=378)
+        self.assertEqual(action["action"],"dispatch_g1")
+        self.assertEqual(action["g0RunId"],"111")
+        self.assertEqual(action["g0Held"],378)
+    def test_no_daily_retry_when_full_national_g1_identity_complete(self):
+        runs=[run(G0,111,minutes=2000),run(G2,222,minutes=1900),
+              run(SITE,333,minutes=1500)]
+        self.assertEqual(decision(runs,NOW,g0_held=0)["action"],"complete")
+    def test_no_daily_retry_on_unverified_or_recent_public_coverage(self):
+        runs=[run(G0,111,minutes=2000),run(G2,222,minutes=1900),
+              run(SITE,333,minutes=1500)]
+        self.assertEqual(decision(runs,NOW)["action"],"complete")
+        recent=[run(G0,111,minutes=2000),run(G2,222,minutes=1900),
+                run(SITE,333,minutes=30)]
+        self.assertEqual(decision(recent,NOW,g0_held=378)["action"],"complete")
     def test_failing_site_does_not_run_loop(self):
         runs=[run(G0,111),run(G2,222),run(SITE,333,conclusion="failure",minutes=5)]
         self.assertEqual(decision(runs,NOW)["action"],"blocked")

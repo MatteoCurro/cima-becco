@@ -9,6 +9,7 @@ import argparse
 from datetime import datetime, timedelta, timezone
 import json
 import os
+from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
@@ -26,7 +27,7 @@ def latest(runs, name):
     return next((r for r in sorted(runs, key=timestamp, reverse=True)
                  if r.get("name") == name), None)
 
-def decision(runs, now):
+def decision(runs, now, g0_held=None):
     """Return an explicit safe next action; never infer success from a green shell."""
     scope = [r for r in runs if r.get("head_branch") in {CAI_BRANCH, "main"}]
     g0_candidates = [r for r in scope if r.get("head_branch") == CAI_BRANCH
@@ -52,8 +53,16 @@ def decision(runs, now):
             return {"action": "wait", "reason": "CAI G1 source verification already running",
                     "site": site["id"]}
         if site.get("conclusion") == "success" and timestamp(site) >= timestamp(g0):
-            return {"action": "complete", "reason": "G1 candidate evidence staged; pass to G2 editorial source review",
-                    "site": site["id"]}
+            # A complete source audit is not a complete national catalogue.
+            # Recheck held G0 daily; never probe all 533 on every 10-min tick.
+            if (isinstance(g0_held, int) and g0_held > 0
+                    and now - timestamp(site) >= timedelta(hours=24)):
+                return {"action": "dispatch_g1", "g0RunId": str(g0["id"]),
+                        "reason": "Daily evidence refresh for remaining G0 identities",
+                        "previousSiteRun": site["id"], "g0Held": g0_held}
+            return {"action": "complete",
+                    "reason": "G1 evidence staged; daily retry if G0 still held",
+                    "site": site["id"], "g0Held": g0_held}
         if site.get("conclusion") in {"failure", "cancelled", "timed_out"} \
                 and now - timestamp(site) < timedelta(minutes=60):
             return {"action": "blocked", "reason": "Failed G1 evidence probe; hold 60 minutes before retry",
@@ -97,7 +106,19 @@ def main():
             if (pinned.get("name") == expected and pinned.get("status") == "completed"
                     and pinned.get("conclusion") == "success"):
                 runs.append(pinned)
-    next_action = decision(runs, datetime.now(timezone.utc))
+    release = json.loads(Path("public/data/atlas/cai-organizations-v1.json").read_text(encoding="utf-8"))
+    audit = release.get("releaseAudit") or {}
+    held = audit.get("g0HeldOutsidePublic")
+    if (release.get("releaseChannel") != "CAI_ORGANIZATIONS_G1_G2"
+            or audit.get("sourceG0Count") != 533
+            or not isinstance(held, int) or held < 0 or held > 533
+            or held + audit.get("g1Noindex", -1) + audit.get("g2Indexable", -1) != 533):
+        raise ValueError("Incomplete current CAI G0/G1/G2 accounting")
+    # With concurrent importers, 100 general runs can be newer than the
+    # last official-site audit. Query that workflow specifically.
+    site_runs = api("GET", "/actions/workflows/" + SITE_WORKFLOW + "/runs?per_page=5", token)
+    runs.extend(site_runs.get("workflow_runs", []))
+    next_action = decision(runs, datetime.now(timezone.utc), g0_held=held)
     if next_action["action"] == "dispatch_g1":
         # A green run is insufficient: the actual 533-identity artifact must
         # still be downloadable. Validate before queuing 11 source checks.
