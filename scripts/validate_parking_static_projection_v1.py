@@ -12,7 +12,7 @@ from pathlib import Path
 import re
 
 MANIFEST_SCHEMA = "cimabecco.osm-parking-public-projection.g0.v1"
-CELL_NAME = re.compile(r"^lat[+-][0-9]{3,}_lon[+-][0-9]{3,}\.json$")
+CELL_NAME = re.compile(r"^lat[+-][0-9]{3,}_lon[+-][0-9]{3,}\.part-[0-9]{3}\.json$")
 SOURCE_ID = re.compile(r"^osm:(node|way):[1-9][0-9]*$")
 ACCEPTED_METHOD = {
     "mapped_node_not_entrance", "polygon_interior_not_entrance"
@@ -40,11 +40,14 @@ def validate(directory: Path, parking_report: Path) -> dict:
     for entry in pages:
         fname = entry.get("file")
         if (not isinstance(fname,str) or not CELL_NAME.fullmatch(fname)
-            or entry.get("cell")+".json" != fname):
+            or not fname.startswith(str(entry.get("cell"))+".part-")):
             raise ValueError("Invalid shard filename")
         expected_files.add(fname)
+        if fname in expected_files:
+            raise ValueError("Duplicate shard filename")
         path = directory/fname
-        if not path.is_file() or path.stat().st_size>1_500_000 or path.stat().st_size<5:
+        if (not path.is_file() or path.stat().st_size>1_500_000 or
+            path.stat().st_size<5 or path.stat().st_size!=entry.get("sizeBytes")):
             raise ValueError("Missing/oversized parking shard: "+fname)
         doc = json.loads(path.read_text(encoding="utf-8"))
         if doc.get("schema") != MANIFEST_SCHEMA or not isinstance(doc.get("items"),list):
@@ -68,7 +71,9 @@ def validate(directory: Path, parking_report: Path) -> dict:
                 raise ValueError("Out-of-Italy parking candidate")
             counts[item["accessClass"]] += 1
     files={p.name for p in directory.iterdir() if p.is_file()}
-    if files != expected_files or len(pages) != len(expected_files)-1:
+    if (files != expected_files or len(pages) != len(expected_files)-1 or
+        len({x["cell"] for x in pages}) != manifest.get("cellCount") or
+        len(pages) != manifest.get("shardCount")):
         raise ValueError("Missing/extra parking shard files")
     if (len(all_ids) != manifest.get("totalCandidatePoints") or
         len(all_ids) != source.get("candidatePoints") or
@@ -78,7 +83,8 @@ def validate(directory: Path, parking_report: Path) -> dict:
         "sourceSnapshot": source["sourceSnapshot"],
         "sourcePbfSha256": source["sourcePbfSha256"],
         "totalSourceG0ParkingCandidates": len(all_ids),
-        "cellCount": len(pages),
+        "cellCount": manifest["cellCount"],
+        "shardCount": len(pages),
         "accessTypes": dict(sorted(counts.items())),
         "publishedAsVerifiedAccess": False,
         "seoIndexable": False,
