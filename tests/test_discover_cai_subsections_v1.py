@@ -128,5 +128,37 @@ class CaiSubsectionDiscoveryTests(unittest.TestCase):
                          normalized_name("Provaglio d’Iseo"))
 
 
+    def test_campania_explicit_heading_parents_and_no_personal_data(self):
+        src = {"url": "https://www.caicampania.it/chi-siamo/sottosezioni/",
+               "mode": "regional_heading_blocks", "region": "Campania",
+               "minimumCount": 2}
+        html = """<nav><a>Sottosezioni</a></nav><main>
+          <h1>Sottosezione di NUSCO</h1>
+          <h2>sottosezione della sezione di AVELLINO</h2>
+          <p>Reggente: Mario Rossi, telefono 333-111111</p>
+          <h1>Sottosezione di ISCHIA e PROCIDA</h1>
+          <h2>sottosezione della sezione di NAPOLI</h2>
+          <h1>Sottosezione di PROVA</h1><p>Sezione di Milano</p>
+          </main>"""
+        rows = entries_from_html(html, src)
+        self.assertEqual({(r["name"], r["parentName"]) for r in rows},
+                         {("NUSCO", "AVELLINO"), ("ISCHIA e PROCIDA", "NAPOLI")})
+        doc = build([src], {src["url"]: html}, AT)
+        self.assertEqual(doc["quality"]["candidateCount"], 2)
+        self.assertNotIn("Mario Rossi", str(doc))
+        self.assertNotIn("333-111111", str(doc))
+        self.assertTrue(all(r["parentOrganizationId"] is None
+                            and r["sourceIds"]["cai"] is None
+                            for r in doc["subsections"]))
+
+    def test_invalid_campania_hostname_and_path_fail_closed(self):
+        src = {"url": "https://www.caicampania.it/chi-siamo/sottosezioni/",
+               "mode": "regional_heading_blocks", "region": "Campania"}
+        source_ok(src)
+        with self.assertRaises(ValueError):
+            source_ok(dict(src, url="https://organizzazione.cai.it/gr-campania/"))
+        with self.assertRaises(ValueError):
+            source_ok(dict(src, url="https://www.caicampania.it/chi-siamo/sezioni/"))
+
 if __name__ == "__main__":
     unittest.main()
