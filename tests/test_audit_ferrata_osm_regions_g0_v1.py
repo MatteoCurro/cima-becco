@@ -224,6 +224,38 @@ class RegionalFerrataPhysicalDiscoveryTests(unittest.TestCase):
         doc["entities"][0]["quality"]["routingAllowed"]=True
         with self.assertRaises(ValueError):validate_official(doc)
 
+    def test_regional_source_snapshot_ids_sha_and_nonpromotions(self):
+        p=ROOT/"data/snapshots/ferrata-osm-regional-way-evidence-2026-11-29-g0.json"
+        d=json.loads(p.read_text(encoding="utf-8"))
+        self.assertEqual(d["qualityGate"],"G0")
+        self.assertFalse(d["isPublished"])
+        self.assertFalse(d["seoIndexable"])
+        self.assertEqual(d["counts"]["officialG2Reviewed"],17)
+        self.assertEqual(d["counts"]["regionsWithValidSource"],3)
+        self.assertEqual(d["counts"]["upstreamErrors"],0)
+        self.assertEqual(d["counts"]["uniquePhysicalWayIdsG0"],75)
+        self.assertEqual(d["counts"]["explicitWaysFromThreeRegionsBeforeDedup"],78)
+        self.assertEqual(len(d["osmWayIdsG0"]),75)
+        self.assertEqual(len(set(d["osmWayIdsG0"])),75)
+        self.assertEqual(len(d["priorityNameHintsG0"]),15)
+        self.assertEqual(len({h["officialSlug"] for h in d["priorityNameHintsG0"]}),8)
+        self.assertEqual(d["counts"]["verifiedOfficialSameAs"],0)
+        self.assertEqual(d["counts"]["technicalRoutesPublished"],0)
+        self.assertFalse(d["safety"]["routingAllowed"])
+        self.assertEqual(set(d["originalSourceSnapshotDigests"]),set(REGIONS))
+        for region,record in d["originalSourceSnapshotDigests"].items():
+            self.assertEqual(len(record["sha256"]),64)
+            self.assertEqual(tuple(record["bbox"]),REGIONS[region])
+        official_slugs={row["slug"] for row in official()["entities"]}
+        way_ids=set(d["osmWayIdsG0"])
+        for row in d["priorityNameHintsG0"]:
+            self.assertIn(row["officialSlug"],official_slugs)
+            self.assertIn(row["osmWayId"],way_ids)
+            self.assertFalse(row["officialOsmSameAsVerified"])
+            self.assertFalse(row["technicalRouteVerified"])
+            self.assertFalse(row["navigable"])
+            self.assertGreater(row["distanceFromOfficialTourReferencePointM"],0)
+
     def test_source_errors_preserved_not_inferred_as_absent_ferrata(self):
         report=regional_discovery(official(),{"val_gardena":source()},
             errors=[{"region":"alto_garda_nord","errorType":"TimeoutError","sourceValidated":False}])
