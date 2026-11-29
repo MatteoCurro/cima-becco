@@ -5,7 +5,8 @@ import sqlite3
 import tempfile
 import unittest
 
-from scripts.import_openclimbing_inventory_g0_v1 import run,source_rows,build_inventory
+from scripts.import_openclimbing_inventory_g0_v1 import (
+    run,source_rows,build_inventory,source_geometry_line,source_label_tokens)
 
 TS="2026-11-29T07:00:00+00:00"
 
@@ -116,6 +117,62 @@ class CompleteInventoryTests(unittest.TestCase):
             self.assertTrue(any(e["id"]=="osm:node:1001"
                                 for e in audit["changedHeldForReview"]))
             self.assertEqual(audit["previousRetained"],9)
+
+    def test_full_sqlite_public_columns_are_normalized_without_wiping_g0(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            seed(root/"full.sqlite")
+            old,_=run(root/"full.sqlite",output=root/"old.json",
+                      audit_output=root/"old-audit.json",checked_at=TS,minimum=1)
+            with sqlite3.connect(root/"full.sqlite") as db:
+                db.executescript("""
+                ALTER TABLE climbing_features ADD COLUMN line TEXT;
+                ALTER TABLE climbing_features ADD COLUMN materials TEXT;
+                ALTER TABLE climbing_features ADD COLUMN climbingTypes TEXT;
+                ALTER TABLE climbing_features ADD COLUMN inclinations TEXT;
+                ALTER TABLE climbing_features ADD COLUMN familyFriendly INTEGER;
+                ALTER TABLE climbing_features ADD COLUMN routesWithPhoto INTEGER;
+                ALTER TABLE climbing_features ADD COLUMN hasImages INTEGER;
+                """)
+                db.execute("""UPDATE climbing_features
+                  SET line=?,materials='limestone, granite',
+                      climbingTypes='sport, trad',
+                      inclinations='vertical, slab',
+                      familyFriendly=1,routesWithPhoto=3,hasImages=1
+                  WHERE "osmId"=1001""",
+                  (json.dumps([[11.10,46.10],[11.11,46.12]]),))
+            new,audit=run(root/"full.sqlite",output=root/"new.json",
+                          audit_output=root/"new-audit.json",checked_at=TS,
+                          previous_path=root/"old.json",minimum=1)
+            self.assertEqual(new["recordCount"],old["recordCount"])
+            old_by={r["id"]:r for r in old["records"]}
+            new_by={r["id"]:r for r in new["records"]}
+            changed=new_by["osm:node:1001"]
+            self.assertEqual(changed["sourceGeometryLineCoordinates"],
+                             [[11.10,46.10],[11.11,46.12]])
+            self.assertEqual(changed["sourceMaterialsReported"],["limestone","granite"])
+            self.assertEqual(changed["sourceClimbingTypesReported"],["sport","trad"])
+            self.assertEqual(changed["sourceInclinationsReported"],["vertical","slab"])
+            self.assertTrue(changed["sourceFamilyFriendlyReported"])
+            self.assertTrue(changed["sourceHasImagesReported"])
+            self.assertEqual(changed["sourceRoutesWithPhotoReported"],3)
+            self.assertEqual(old_by["osm:node:1001"]["uniqueCragParentSourceIds"],
+                             changed["uniqueCragParentSourceIds"])
+            self.assertEqual(audit["sourceTagsSafelyExtended"],1)
+            self.assertEqual(audit["changedHeldForReview"],[])
+
+    def test_source_line_validation_never_makes_up_pitch_geometry(self):
+        self.assertIsNone(source_geometry_line(None))
+        self.assertIsNone(source_geometry_line("[[0,0],[1,1]]"))
+        self.assertIsNone(source_geometry_line("[[11,46]]"))
+        self.assertIsNone(source_geometry_line("[[11,46],[11,46]]"))
+        self.assertIsNone(source_geometry_line("[[11,46],[11.1,46.1,99]]"))
+        self.assertIsNone(source_geometry_line('{"type":"LineString"}'))
+        self.assertIsNone(source_geometry_line('[["11",46],[11,46]]'))
+        self.assertEqual(source_geometry_line("[[11,46],[12,47]]"),[[11,46],[12,47]])
+        self.assertIsNone(source_label_tokens("illegal<script>"))
+        self.assertEqual(source_label_tokens("limestone, granite"),
+                         ["limestone","granite"])
 
     def test_source_query_uses_only_relevant_climbing_kinds(self):
         with tempfile.TemporaryDirectory() as d:
