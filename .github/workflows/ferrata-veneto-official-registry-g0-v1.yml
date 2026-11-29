@@ -1,0 +1,86 @@
+name: Ferrate - Veneto register 54 historic and 2022/2026 legal changes G0
+
+on:
+  push:
+    branches:
+      - main
+      - 'feat/ferrata-veneto-official-register-*'
+    paths:
+      - 'data/snapshots/ferrata-veneto-registry-2016-2022-history-g0-v1.json'
+      - 'scripts/audit_ferrata_veneto_register_g0_v1.py'
+      - 'tests/test_audit_ferrata_veneto_register_g0_v1.py'
+      - '.github/workflows/ferrata-veneto-official-registry-g0-v1.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'data/snapshots/ferrata-veneto-registry-2016-2022-history-g0-v1.json'
+      - 'scripts/audit_ferrata_veneto_register_g0_v1.py'
+      - 'tests/test_audit_ferrata_veneto_register_g0_v1.py'
+      - '.github/workflows/ferrata-veneto-official-registry-g0-v1.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ferrata-veneto-register-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline-source-gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate 54 historic official records, eight legal amendments and 4 Cortina document review pairs
+        run: |
+          python -m unittest discover -s tests -p 'test_audit_ferrata_veneto_register_g0_v1.py' -v
+          python -m compileall -q scripts/audit_ferrata_veneto_register_g0_v1.py
+          python scripts/audit_ferrata_veneto_register_g0_v1.py --offline
+
+  live-official-2022-2026-evidence:
+    if: github.event_name != 'pull_request'
+    needs: offline-source-gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Attempt first-party BUR Veneto acts; record network blockers explicitly
+        run: python scripts/audit_ferrata_veneto_register_g0_v1.py --record-network-blockers
+      - name: No 2026 current named census fabrication, no fabricated connections, no site edits
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("build/via-ferrata-g0/veneto-official-register/review.json").read_text())
+          c=d["counts"]
+          assert d["qualityGate"]=="G0" and d["isPublished"] is False
+          assert c["historical2016OriginalFerrataRows"]==54
+          assert c["explicit2022ReclassifiedAsEquippedTrail"]==3
+          assert c["explicit2022NewRegionalFerrataEntries"]==5
+          assert c["declaredCurrent2026OfficialFerratas"]==55
+          assert c["presentDayNamedFerrataRegistryComplete"] is False
+          assert c["promotedG1Ferratas"]==c["publishedG2Ferratas"]==c["verifiedRoutingOrAccessEdges"]==0
+          assert d["noAutopromotionOfRaGuselaToFerrata"]
+          assert d["noAutomaticTwoFerratasFromBujelaRaPegna"]
+          assert len(d["liveOfficialHtmlSha256"])+len(d["networkBlockers"])==2
+          assert d["liveBothActsValidated"] == (len(d["liveOfficialHtmlSha256"])==2)
+          assert all(x["sourceValidatedLive"] is False and x["promotable"] is False for x in d["networkBlockers"])
+          print("Veneto original registry and amendments:",c)
+          print("Live acts verified:", sorted(d["liveOfficialHtmlSha256"]))
+          print("Source server blockers NOT validated:", d["networkBlockers"])
+          PY
+          test -z "$(git status --porcelain -- public/ src/)"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ferrata-veneto-official-legal-register-g0
+          path: build/via-ferrata-g0/veneto-official-register
+          retention-days: 14
+          if-no-files-found: warn
