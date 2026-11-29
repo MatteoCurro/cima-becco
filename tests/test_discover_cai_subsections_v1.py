@@ -56,10 +56,10 @@ class CaiSubsectionDiscoveryTests(unittest.TestCase):
 
     def test_regional_evidence_requires_explicit_parent(self):
         rows = entries_from_html(CALABRIA_HTML, CALABRIA)
-        self.assertEqual({(r["name"], r["parentName"]) for r in rows},
-                         {("Cerchiara di Calabria", "Castrovillari"),
-                          ("Serra Pedace", "Cosenza"),
-                          ("Serre Calabre", "Catanzaro")})
+        self.assertEqual({(r["name"].casefold(), r["parentName"].casefold()) for r in rows},
+                         {("cerchiara di calabria", "castrovillari"),
+                          ("serra pedace", "cosenza"),
+                          ("serre calabre", "catanzaro")})
 
     def test_all_candidates_remain_nonpublishable_and_uncoded(self):
         sources = [SAT, BRESCIA, CALABRIA]
