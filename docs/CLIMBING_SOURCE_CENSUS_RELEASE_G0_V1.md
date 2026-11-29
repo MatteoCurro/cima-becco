@@ -1,0 +1,46 @@
+# Cima Becco — Falesie: catalogo di fonte G0 operativo
+
+**Implementazione 29/11/2026 · Bibbia canonica §§1, 13–16, 30–31.** Questa integrazione usa il censimento G0 già integrato con [PR #100](https://github.com/MatteoCurro/cima-becco/pull/100); l'ampliamento geografico della [PR #108](https://github.com/MatteoCurro/cima-becco/pull/108) è indipendente e non blocca la prima release. Nessun importer per trekking, Alte Vie, ferrate o organizzazioni CAI è stato modificato.
+
+## Cosa si vede sul sito
+
+- `/#falesie` e `/falesie/`: **un solo layout elenco + mappa**, i componenti già esistenti `ExploreNavigation`, `AlpineAtlasMap`, `SiteChrome` e le regole CSS 42/58; mobile elenco/mappa alternativi.
+- Dati: nome, punto di fonte (node o centro geometria, non ingresso), tipo OSM area/crag/sector o OpenBeta leaf non classificata, roccia/esposizione e numero vie *esclusivamente quando dichiarati*.
+- Filtri tipologia, provider, ricerca nome; cluster mappa, selezione, apertura del record del provider. **Non** contiamo OSM+OpenBeta come numero di siti fisici unici.
+- I record G0 sono localizzabili, ma **non esistono URL di dossier individuali, schema.org ClimbingArea, sitemap o pagine SEO sintetiche**. `/falesie/` ha una pagina shell `noindex,follow`; i JS associano il percorso al medesimo modulo UI.
+- Crediti attribuiti nel modello del record (provider, URL, licenza, timestamp); cartografia con attribuzioni già esistenti e accesso alla pagina centrale `/fonti-e-crediti/`. Nessun media senza licenza.
+
+## Contratto pubblicazione fail-closed
+
+`scripts/publish_climbing_source_census_g0_v1.py` produce `public/data/atlas/climbing-source-census-g0-v1.json` dalla proiezione `normalized.json` del censimento. Il dataset pubblico è **source-only**, `releaseChannel=CLIMBING_SOURCE_CENSUS_MAP_G0_V1`, `seoIndexable=false`, `individualPagesAllowed=false`, `isPublishedG1=false`, `isPublishedG2=false`; nessun entità canonica viene promossa.
+
+Ogni record deve avere ID OSM `osm:type:id` oppure UUID OpenBeta, URL del provider coerente e HTTPS, licenza prevista, nome non vuoto, coordinate nel perimetro pilota italiano/alpino, metodo punto e `quality.gate=G0`. In caso di source mismatch, dati mancanti, anomalie numeriche, source inusuale o false flag editoriali viene scartato; troppi scarti interrompono la release. Le informazioni tecniche non vengono dedotte: spit ≠ rinvii, numero vie dichiarato ≠ vie verificate, centro del poligono ≠ accesso, posizione ≠ sicurezza.
+
+`--previous` conserva **tutti i record già accettati**, anche quelli non presenti nel nuovo lotto; cambiamenti di fatti esistenti non sono sostituiti automaticamente ma trattenuti in `changed_source_record_requires_review`. A parità di contenuti, la rigenerazione produce lo stesso JSON byte-per-byte, senza nuovo commit. Nessuna cancellazione massiva.
+
+## CI e pianificazione
+
+Workflow `.github/workflows/release-climbing-source-census-g0-v1.yml`:
+
+- PR: unit test offline e verifica della pipeline, nessuna scrittura su main.
+- All'integrazione del file workflow su `main`: avvio iniziale tramite trigger push mirato.
+- Successivamente: martedì 05:17 UTC, oltre a `workflow_dispatch`; nessuna interrogazione giornaliera e nessuna fonte ricontrollata ogni ora.
+- Dopo test, acquisizione live delimitata sulla bbox Arco/Sarca (OSM) e 25 aree terminali OpenBeta Italia; gate minimo 5 record OSM e 10 OpenBeta per bloccare fonti degradate. Le celle successive di Val di Mello, Cadore e altre aree sono previste dalla PR #108 soltanto dopo il collaudo autonomo. Errori 429/502/timeouts → esito rosso e mantenimento dell'ultima release nel repository pubblico.
+- Job di publish con `contents:write`, `actions:write` solo dopo gate, commit del **solo JSON di catalogo** se differisce, dispatch esplicito del deploy Pages tramite `gh workflow run deploy.yml --ref main` perché i push del `GITHUB_TOKEN` non avviano automaticamente altri workflow. Gli artefatti G0 audit sono conservati 14 giorni, nessun dato utente.
+- In caso di variazione concorrente `main`, push non-fast-forward deve fallire senza sovrascritture. Non forzare mai.
+
+## Prima di dichiarare G1 o G2
+
+La pipeline precedente può produrre **evidenze di identità** OSM QID + Wikidata P31/P625 e nome verificato; restano G0 fino a slug univoco e collegamenti revisati, allora G1. Il vero G2 richiede testi specifici originali, caratteristiche specialistiche documentate, media esatto con licenza e attribuzioni, limitazioni operative aggiornate e SEO canonica rivista. Le pagine singole e la visibilità nei risultati indicizzati non vengono attivate solo perché esiste un punto sorgente.
+
+## Test
+
+```bash
+python -m unittest discover -s tests -p 'test_publish_climbing_source_census_g0_v1.py' -v
+python -m unittest discover -s tests -p 'test_import_climbing_areas_g0_v1.py' -v
+npm run typecheck
+npm run test
+npm run build
+```
+
+**Rilascio completato soltanto quando:** PR verde e integrata, prima esecuzione reale del publisher con report e JSON commit, Pages deploy riuscito, `/#falesie` popolata e controllo desktop/mobile. La sola presenza del workflow e del componente non equivale a dati pubblicati.

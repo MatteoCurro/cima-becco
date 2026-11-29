@@ -1,0 +1,150 @@
+name: Release climbing source census G0 v1
+
+on:
+  pull_request:
+    paths:
+      - scripts/publish_climbing_source_census_g0_v1.py
+      - tests/test_publish_climbing_source_census_g0_v1.py
+      - src/components/ClimbingCensusPage.tsx
+      - src/lib/climbingSourceCensus.ts
+      - .github/workflows/release-climbing-source-census-g0-v1.yml
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/release-climbing-source-census-g0-v1.yml
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * 2'
+
+concurrency:
+  group: cima-becco-climbing-source-g0-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'release' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: G0 publisher and source importer regression
+        run: |
+          python -m py_compile scripts/publish_climbing_source_census_g0_v1.py \
+            scripts/import_climbing_areas_g0_v1.py
+          python -m unittest discover -s tests -p test_publish_climbing_source_census_g0_v1.py -v
+          python -m unittest discover -s tests -p test_import_climbing_areas_g0_v1.py -v
+
+  publish:
+    if: github.event_name != 'pull_request'
+    needs: offline
+    runs-on: ubuntu-latest
+    timeout-minutes: 21
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Keep latest main for previous-release fail-closed check
+        run: git pull --ff-only origin main
+      - name: Fetch bounded source batches
+        run: |
+          python scripts/import_climbing_areas_g0_v1.py \
+            --source both \
+            --bbox 45.87,10.82,45.99,11.03 \
+            --openbeta-limit 25 \
+            --output build/climbing-publish-source-g0
+      - name: Check live source identity and count gates
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path("build/climbing-publish-source-g0/report.json")
+          r = json.loads(path.read_text())
+          assert r["normalizedG0"] >= 15,r
+          assert sum(v for k,v in r["kinds"].items()
+                     if k in ("climbing_crag","climbing_area","climbing_sector")) >= 5,r
+          assert r["kinds"].get("climbing_area_unclassified",0) >= 10,r
+          assert r["publishedG2"] == r["seoPagesCreated"] == 0,r
+          assert r["crossSourceMerges"] == 0,r
+          print("G0 source gate passed:",r["normalizedG0"])
+          PY
+      - name: Generate noindex G0 map-only projection, preserving prior records
+        run: |
+          python scripts/publish_climbing_source_census_g0_v1.py \
+            --input build/climbing-publish-source-g0/normalized.json \
+            --previous public/data/atlas/climbing-source-census-g0-v1.json \
+            --output public/data/atlas/climbing-source-census-g0-v1.json \
+            --audit-output build/climbing-census-release-audit.json
+      - name: Verify no canonical G1/G2 data or false routing
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("public/data/atlas/climbing-source-census-g0-v1.json")
+          d=json.loads(p.read_text())
+          assert d["releaseChannel"]=="CLIMBING_SOURCE_CENSUS_MAP_G0_V1"
+          assert d["recordCount"] >= 10 and len(d["records"]) == d["recordCount"]
+          assert d["individualPagesAllowed"] is False
+          assert d["seoIndexable"] is False
+          assert d["isPublishedG1"] is False and d["isPublishedG2"] is False
+          assert all(r["qualityGate"]=="G0" and r["accessVerified"] is False
+            and r["individualPageAllowed"] is False and r["seoIndexable"] is False
+            for r in d["records"])
+          print("G0 atlas catalogue ready, records:",d["recordCount"])
+          PY
+      - name: Publish only changed source-map JSON to main
+        id: commit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/atlas/climbing-source-census-g0-v1.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No source facts changed; no release commit"
+            exit 0
+          fi
+          git commit -m "data(climbing): refresh read-only source census G0"
+          pushed=0
+          for attempt in 1 2 3 4; do
+            if git push origin HEAD:main; then pushed=1; break; fi
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              echo "Concurrent change conflicts with vetted release; fail closed"
+              exit 1
+            fi
+            sleep "$((attempt*2))"
+          done
+          test "$pushed" -eq 1
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Explicit Pages deploy for GITHUB_TOKEN commit
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml --ref main
+      - name: Archive diagnostic reports, not public raw source data
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: climbing-source-release-g0-audit
+          path: |
+            build/climbing-publish-source-g0/report.json
+            build/climbing-publish-source-g0/review.json
+            build/climbing-publish-source-g0/source-manifest.json
+            build/climbing-census-release-audit.json
+          if-no-files-found: warn
+          retention-days: 14

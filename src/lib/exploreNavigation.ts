@@ -14,7 +14,7 @@ export const EXPLORE_CATEGORIES: ReadonlyArray<{
   {id:'rifugi',label:'Rifugi',menuLabel:'Rifugi',hash:'rifugi',enabled:true,group:'Luoghi'},
   {id:'bivacchi',label:'Bivacchi',menuLabel:'Bivacchi',hash:'bivacchi',enabled:true,group:'Luoghi'},
   {id:'paesi',label:'Paesi',menuLabel:'Paesi di montagna',hash:'paesi',enabled:true,group:'Luoghi'},
-  {id:'falesie',label:'Falesie',menuLabel:'Falesie',hash:'falesie',enabled:false,group:'Arrampicata'},
+  {id:'falesie',label:'Falesie',menuLabel:'Falesie · mappa delle fonti',hash:'falesie',enabled:true,group:'Arrampicata'},
   {id:'palestre',label:'Palestre',menuLabel:'Palestre di arrampicata',hash:'palestre',enabled:false,group:'Arrampicata'},
 ];
 export const exploreGroups = (['Percorsi','Luoghi','Arrampicata'] as const).map(title=>({
