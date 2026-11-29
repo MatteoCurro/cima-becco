@@ -8,7 +8,7 @@ on:
       - src/lib/nearbyParking.ts
       - src/components/NearbyParking.tsx
       - src/components/nearbyParking.css
-      - tests/nearbyParking.test.ts
+      - src/lib/nearbyParking.test.ts
       - scripts/index_osm_parking_italy_g0_v1.py
       - scripts/export_osm_parking_shards_g0_v1.py
       - scripts/build_osm_tag_dictionary_g0_v1.py
@@ -69,6 +69,6 @@ jobs:
       - name: Validate shared parking component, TypeScript and complete Atlas build
         run: |
           set -euo pipefail
-          npx vitest run tests/nearbyParking.test.ts
+          npx vitest run src/lib/nearbyParking.test.ts
           npm run typecheck
           npm run build
