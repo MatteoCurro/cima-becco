@@ -133,8 +133,16 @@ jobs:
           from import_trekking_stage_gpx_v1 import parse_html
           source='https://traillegs.app/trails/via-alpina.html'
           raw=fetch(source)
-          print('VIA ALPINA RAW DIAG',len(raw),repr(raw[:400]),
-                'tokens',repr(parse_html(raw)[:16]))
+          import re
+          tokens=parse_html(raw)
+          print('VIA ALPINA RAW DIAG',len(raw),repr(raw[:300]),
+                'tokens',repr(tokens[:16]))
+          raw_text=raw.decode('utf-8','replace')
+          for needle in ('Stage 1:', 'Stage 116:', 'All 116 stages', 'VA1 Stage'):
+              pos=raw_text.find(needle)
+              print('VIA ALPINA HTML TOKEN DIAG',needle,pos,repr(raw_text[pos-350:pos+480] if pos>=0 else ''))
+          matching=[(k,v,h) for k,v,h in tokens if re.search(r'(?:VA[123]\s*)?Stage\s*(?:1|116)\b',v,re.I)]
+          print('VIA ALPINA TEXT TOKEN DIAG',repr(matching[:8]),'tot',len(matching))
           from urllib.request import Request,urlopen
           for u in ('https://r.jina.ai/https://traillegs.app/trails/via-alpina.html',
                     'https://r.jina.ai/http://traillegs.app/trails/via-alpina.html'):
