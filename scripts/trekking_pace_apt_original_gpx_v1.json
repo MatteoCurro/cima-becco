@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0",
+  "sourceCheckedOn": "2026-11-29",
+  "description": "Only exact public Download GPX links advertised by independent official local APT portals for these same VisitTrentino stage IDs; not inferred URL templates. Verify raw GPX bytes, original checksum, geography separately.",
+  "sourceRightsReview": "Public download link published by APT. GIS redistribution rights are not explicitly asserted; preserve exact source/attribution in every derived record.",
+  "records": [
+    {
+      "sourceStageId": "SDP 01",
+      "routeId": "804074470",
+      "officialPortal": "APT Val di Sole",
+      "portalUrl": "https://www.visitvaldisole.it/it/activity/_1_passodeltonaletorifugiomandron-34582",
+      "gpxUrl": "https://www.outdooractive.com/download.tour.gpx?i=804074470&key=IW9HPSGZ-EMWGKNJI-4OSSYGHH&project=api-valdisole",
+      "reportedDistanceKm": 11.9,
+      "from": "Passo del Tonale",
+      "to": "Rifugio Mandron"
+    },
+    {
+      "sourceStageId": "SDP 09",
+      "routeId": "804079386",
+      "officialPortal": "APT Garda Trentino",
+      "portalUrl": "https://www.gardatrentino.it/it/activity/sentiero-della-pace-9-dal-rifugio-pernici-a-riva-del-garda_65087",
+      "gpxUrl": "https://www.outdooractive.com/download.tour.gpx?i=804079386&key=ATLFE9GX-EMWGKQIH-4OSSEBMT&project=api-gardatrentino",
+      "reportedDistanceKm": 18.3,
+      "from": "Rifugio Pernici",
+      "to": "Riva del Garda"
+    },
+    {
+      "sourceStageId": "SDP 10",
+      "routeId": "804017846",
+      "officialPortal": "APT Garda Trentino",
+      "portalUrl": "https://www.gardatrentino.it/it/activity/sentiero-della-pace-10-da-riva-del-garda-a-torbole-nago_65089",
+      "gpxUrl": "https://www.outdooractive.com/download.tour.gpx?i=804017846&key=ATLFE9GX-EMWGKQIH-4OSSEBMT&project=api-gardatrentino",
+      "reportedDistanceKm": 6.4,
+      "from": "Riva del Garda",
+      "to": "Nago",
+      "sourceNameReview": "APT chiama la destinazione Torbole-Nago, indice VisitTrentino Nago; prima di scaricare verificare gli estremi della singola tappa"
+    },
+    {
+      "sourceStageId": "SDP 11",
+      "routeId": "804017862",
+      "officialPortal": "APT Garda Trentino",
+      "portalUrl": "https://www.gardatrentino.it/it/activity/sentiero-della-pace-11-da-torbole-nago-al-rifugio-damiano-chiesa_65088",
+      "gpxUrl": "https://www.outdooractive.com/download.tour.gpx?i=804017862&key=ATLFE9GX-EMWGKQIH-4OSSEBMT&project=api-gardatrentino",
+      "reportedDistanceKm": 11.1,
+      "from": "Torbole-Nago",
+      "to": "Rifugio Damiano Chiesa",
+      "sourceNameReview": "La scheda APT registra partenza Nago e titolo Torbole-Nago; non inferire il raccordo o lo stato di apertura"
+    }
+  ],
+  "extendsImporter": "import_sentiero_pace_35_v1.py",
+  "compatibility": "Additional exact official APT stage 01,09,10,11 source GPX. Official VisitTrentino 35-stage edition is source of IDs; no second index."
+}

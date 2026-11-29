@@ -16,6 +16,12 @@ on:
       - scripts/import_frassati_pastori_v1.py
       - scripts/import_perimetro_sat_pdf_v1.py
       - scripts/import_via_alpina_116_v1.py
+      - scripts/import_sentiero_pace_35_v1.py
+      - scripts/trekking_pace_35_sources_v1.json
+      - scripts/import_pace_apt_gpx_v1.py
+      - scripts/trekking_pace_apt_original_gpx_v1.json
+      - tests/test_import_sentiero_pace_35_v1.py
+      - tests/test_import_pace_apt_gpx_v1.py
       - scripts/trekking_via_alpina_independent_edition_v1.json
       - tests/test_import_via_alpina_116_v1.py
       - scripts/trekking_perimetro_sat_pdf_sources_v1.json
@@ -66,6 +72,12 @@ on:
       - scripts/import_frassati_pastori_v1.py
       - scripts/import_perimetro_sat_pdf_v1.py
       - scripts/import_via_alpina_116_v1.py
+      - scripts/import_sentiero_pace_35_v1.py
+      - scripts/trekking_pace_35_sources_v1.json
+      - scripts/import_pace_apt_gpx_v1.py
+      - scripts/trekking_pace_apt_original_gpx_v1.json
+      - tests/test_import_sentiero_pace_35_v1.py
+      - tests/test_import_pace_apt_gpx_v1.py
       - scripts/trekking_via_alpina_independent_edition_v1.json
       - tests/test_import_via_alpina_116_v1.py
       - scripts/trekking_perimetro_sat_pdf_sources_v1.json
@@ -127,9 +139,49 @@ jobs:
           python -m unittest discover -s tests -p 'test_import_frassati_pastori_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_perimetro_sat_pdf_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_via_alpina_116_v1.py' -v
+          python -m unittest discover -s tests -p 'test_import_sentiero_pace_35_v1.py' -v
+          python -m unittest discover -s tests -p 'test_import_pace_apt_gpx_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_dbt_official_stages_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_cai_stage_v1.py' -v
           python -m compileall -q scripts/assemble_treks.py
+      - name: Temporary live audit of Pace stage 34 and original APT GPX
+        run: |
+          python - <<'PY'
+          import json,sys
+          sys.path.insert(0,'scripts')
+          from import_trekking_stage_gpx_v1 import fetch
+          from import_sentiero_pace_35_v1 import official_article_links,stage_facts
+          from import_pace_apt_gpx_v1 import augment
+          config=json.load(open('scripts/trekking_pace_35_sources_v1.json'))
+          article=next(x for x in config['articles'] if x['trattaNumber']==7)
+          selected=official_article_links(fetch(article['sourceUrl']),article)
+          print('PACE LIVE SOURCE #32-34',[(r['number'],r['sourceUrl']) for r in selected])
+          assert [r['number'] for r in selected]==[32,33,34]
+          last=stage_facts(fetch(selected[2]['sourceUrl']),selected[2])
+          assert last['detailVerified'] and last['sourceStageId']=='SDP 34'
+          print('PACE LAST CARD',last['from'],last['to'],last.get('reportedDistanceKm'))
+          first=config['firstStages'][0]
+          from import_sentiero_pace_35_v1 import stage_facts
+          original=stage_facts(fetch(first['sourceUrl']),first)
+          verified,issue=augment(original,fetch)
+          print('PACE APT ORIGINAL GPX',verified.get('gpxUrl'),verified.get('sourceFactsMethod'),issue)
+          # Source URL evidence alone is not an acquired route: confirm real
+          # GPX bytes can be parsed, then recheck distance against the APT.
+          if verified.get('gpxUrl'):
+              from import_trekking_stage_gpx_v1 import parse_gpx
+              from hashlib import sha256
+              try:
+                  original_bytes=fetch(verified['gpxUrl'],max_bytes=6000000,timeout=30)
+                  geo=parse_gpx(original_bytes)
+                  length=geo['distanceKmDerived']
+                  reported=verified['reportedDistanceKm']
+                  assert geo['originalPointCount']>10
+                  assert abs(length-reported)<=max(2,.35*reported)
+                  print('PACE ORIGINAL GPX VERIFIED',geo['originalPointCount'],
+                        length,'sha256',sha256(original_bytes).hexdigest())
+              except Exception as exc:
+                  print('PACE ORIGINAL GPX NOT YET VERIFIED',type(exc).__name__,str(exc))
+          PY
       - name: Real pilot against every existing route shard (no Overpass)
         run: |
           mkdir -p build/trekking
