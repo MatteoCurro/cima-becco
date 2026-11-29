@@ -8,6 +8,8 @@ on:
       - 'scripts/audit_ferrata_apt_gpx_g0_v1.py'
       - 'scripts/ferrata_gardatrentino_apt_gpx_g0_v1.json'
       - 'tests/test_audit_ferrata_apt_gpx_g0_v1.py'
+      - 'scripts/review_ferrata_apt_osm_overlap_g0_v1.py'
+      - 'tests/test_review_ferrata_apt_osm_overlap_g0_v1.py'
       - '.github/workflows/ferrata-apt-gpx-source-g0-v1.yml'
   pull_request:
     branches: [main]
@@ -15,6 +17,8 @@ on:
       - 'scripts/audit_ferrata_apt_gpx_g0_v1.py'
       - 'scripts/ferrata_gardatrentino_apt_gpx_g0_v1.json'
       - 'tests/test_audit_ferrata_apt_gpx_g0_v1.py'
+      - 'scripts/review_ferrata_apt_osm_overlap_g0_v1.py'
+      - 'tests/test_review_ferrata_apt_osm_overlap_g0_v1.py'
       - '.github/workflows/ferrata-apt-gpx-source-g0-v1.yml'
   workflow_dispatch:
 
@@ -36,8 +40,9 @@ jobs:
           python-version: '3.12'
       - name: Synthetic real-source identity and geometry invariants
         run: |
-          python -m compileall -q scripts/audit_ferrata_apt_gpx_g0_v1.py
+          python -m compileall -q scripts/audit_ferrata_apt_gpx_g0_v1.py scripts/review_ferrata_apt_osm_overlap_g0_v1.py
           python -m unittest discover -s tests -p 'test_audit_ferrata_apt_gpx_g0_v1.py' -v
+          python -m unittest discover -s tests -p 'test_review_ferrata_apt_osm_overlap_g0_v1.py' -v
       - name: Never modify published ferrata or trekking assets
         run: test -z "$(git status --porcelain -- public/ src/ data/)"
 
@@ -84,5 +89,62 @@ jobs:
         with:
           name: ferrata-garda-apt-gpx-g0
           path: build/via-ferrata-g0/gardatrentino-apt-full-tour-gpx/
+          retention-days: 14
+          if-no-files-found: warn
+
+  live-osm-cross-source-review:
+    needs: live-apt-original-gpx
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 19
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reuse source-validated APT complete-tour GPX from previous job
+        uses: actions/download-artifact@v4
+        with:
+          name: ferrata-garda-apt-gpx-g0
+          path: build/via-ferrata-g0/gardatrentino-apt-full-tour-gpx
+      - name: Bounded independent three-cell OSM physical-way source G0
+        run: |
+          python scripts/audit_ferrata_osm_regions_g0_v1.py --min-sources 3
+      - name: Compare original APT tour geometry to explicitly tagged OSM way candidates
+        run: |
+          python scripts/review_ferrata_apt_osm_overlap_g0_v1.py \
+            --apt-dir build/via-ferrata-g0/gardatrentino-apt-full-tour-gpx \
+            --osm-report build/via-ferrata-g0/official-regional-physical-discovery/regional-ferrata-explicit-ways-g0-v1.json
+      - name: Hard gate - no verified source identity or navigable technical ferrata
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('build/via-ferrata-g0/apt-osm-geometric-review/ferrata-apt-osm-geometric-review-g0.json')
+          d=json.loads(p.read_text())
+          assert d['releaseChannel']=='FERRATA_APT_OSM_WHOLE_TOUR_OVERLAP_REVIEW_G0_V1'
+          assert d['counts']['aptToursValidated']==9
+          assert d['counts']['officialFerrataDossiersInSource']==8
+          assert d['counts']['reviewOnlyOverlapPairs']>=1
+          assert d['officialTechnicalFerrataSameAsVerified']==0
+          assert d['officialTechnicalEntriesVerified']==0
+          assert d['isPublished'] is False and d['routingAllowed'] is False
+          assert d['sourceTourEqualsTechnicalCable'] is False
+          assert d['licenceForPublishedGeometryVerified'] is False
+          for pair in d['sourceOnlyReviewPairsG0']:
+              assert pair['sameAsVerified'] is False
+              assert pair['technicalCableGeometryVerified'] is False
+              assert pair['technicalEntrancesAndExitsVerified'] is False
+              assert pair['routingAllowed'] is False
+              assert 'geometry' not in pair
+          print('G0 comparison only:',d['counts'])
+          PY
+          test -z "$(git status --porcelain -- public/ src/ data/)"
+      - name: Archive review-only OSM overlaps without any downloaded GPX/ways in public
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ferrata-apt-osm-overlap-review-g0
+          path: build/via-ferrata-g0/apt-osm-geometric-review/
           retention-days: 14
           if-no-files-found: warn
