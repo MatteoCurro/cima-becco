@@ -79,6 +79,44 @@ L'ultimo esempio è sul database **outdoor G0** e può non contenere
 `amenity=parking`: l'estrattore dedicato parcheggi usa invece il PBF intero.
 Non confondere i due dataset.
 
+## 3.1 Indice semantico verificato e interfaccia per gli importer
+
+Run nazionale G0 del 29/11/2026: **2.266 chiavi** e **6.151.291 coppie
+chiave/valore** osservate nell'indice outdoor; l'unione con il database
+parcheggi aggiunge **340 chiavi** non presenti nel primo dataset, per
+**2.606 chiavi uniche osservate**. Di queste, **946** possiedono una
+descrizione sorgente IT/EN da una pagina OSM Wiki; **921** coppie
+chiave/valore campionate possiedono documentazione specifica.
+
+Il download SQLite ufficiale
+[Taginfo Wiki](https://taginfo.openstreetmap.org/download/taginfo-wiki.db.bz2)
+è acquisito e conservato con SHA256; ogni breve descrizione cita la propria
+pagina originale, lingua e stato. I campioni e le frequenze dei valori non
+sostituiscono le stringhe integrali presenti in SQLite. Le frequenze
+`frequencyOutdoorIndex` e `frequencyParkingIndex` sono separate perché
+possono osservare lo stesso oggetto OSM, quindi **non** si sommano come
+numero di entità fisiche uniche.
+
+Il nuovo `scripts/query_osm_tag_dictionary_v1.py` consente:
+- `--search parcheggio`: ricerca nelle chiavi e nelle descrizioni Wiki
+  realmente presenti, senza interpretare per somiglianza.
+- `--key access`: restituisce schema, valore campione, frequenza, fonti.
+- `--tag amenity=parking --index <sqlite>`: ricerca ESATTA e
+  parametrizzata nel database fonte; `--bbox W S E N` limita la zona.
+
+Il file definitivo è nella release
+[geofabrik-italy-semantic-tags-g0-20261129](https://github.com/MatteoCurro/cima-becco/releases/tag/geofabrik-italy-semantic-tags-g0-20261129).
+Nessuna etichetta o descrizione è inventata per chiavi non documentate.
+
+La rete parcheggi ha generato **701 celle** di lato 0,25° per **704
+shard JSON** adattivi, tutte con controlli automatici su restrizioni,
+source ID e posizione. I 704 file sono in
+`public/data/atlas/parking-g0-v1/` **solo sul branch di revisione**.
+`NearbyParking` è integrato nelle schede `PlaceDetail` e nel
+`RoutePanel`, senza modificare i verticali climbing/ferrata in sviluppo.
+Il componente si nasconde quando la sorgente non è accessibile e non genera
+una nuova pagina SEO.
+
 ## 4. Workflow, gate e fonti
 
 `parking-tag-dictionary-national-g0-v1.yml` esegue i test, recupera
