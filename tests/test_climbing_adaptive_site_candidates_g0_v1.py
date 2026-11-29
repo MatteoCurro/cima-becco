@@ -70,10 +70,40 @@ class TestAdaptiveClimbingSites(unittest.TestCase):
         self.assertEqual(sum(c["cragCount"] for c in candidates),3)
         combined=[c for c in candidates if c["cragCount"]>1]
         if combined:  # density algorithm may instead select two singleton items
-            self.assertTrue(all(c["status"]=="review_name_conflict"
+            self.assertTrue(all(c["status"]=="review_evidence"
                                 for c in combined))
             self.assertTrue(all(c["nameCandidate"] is None for c in combined))
         self.assertGreaterEqual(s["singletonCandidates"],1)
+
+    def test_common_original_prefix_is_a_review_hint_not_canonical_name(self):
+        records=[
+            item(10,"crag",45.0,11.0,"Bric Scimarco - Inferiore"),
+            item(11,"crag",45.00005,11.00002,"Bric Scimarco - Superiore"),
+        ]
+        name,evidence,sources=candidate_name(records,{},{
+            r["id"]:r for r in records})
+        self.assertEqual(name,"Bric Scimarco")
+        self.assertEqual(evidence,"shared_original_name_prefix_unverified")
+        self.assertEqual(sources,[])
+        candidates,_=grouping(records,{})
+        if len(candidates)==1:
+            self.assertEqual(candidates[0]["status"],"review_evidence")
+            self.assertIn("shared_name_prefix_only",
+                          candidates[0]["reviewReasons"])
+            self.assertIsNone(candidates[0]["canonicalId"])
+
+    def test_geographic_rocca_qa_does_not_change_grouping_rule(self):
+        rows=[
+            item(1,"crag",45.3375,11.685225,"Parete QA"),
+            item(2,"crag",45.3376,11.685325,"Settore QA"),
+            item(3,"crag",48.0,16.0,"Sito remoto"),
+        ]
+        _,summary=grouping(rows,{})
+        qa=summary["caseStudies"]["rocca_pendice_geographical_qa"]
+        self.assertTrue(qa["inspectionOnlyNotClusteringThreshold"])
+        self.assertEqual(qa["cragsInInspectionArea"],2)
+        self.assertEqual(qa["referencePoint"]["kind"],
+                         "approximate_peak_not_crag_or_access")
 
     def test_national_index_site_membership_readonly(self):
         with sqlite3.connect(":memory:") as con:
