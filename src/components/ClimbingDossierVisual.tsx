@@ -3,6 +3,7 @@
  */
 import {useState,type ReactNode} from 'react';
 import {FaIcon,type FaIconName} from './FaIcon';
+import './refugeProfile.css';
 import {DetailMetrics,DetailSectionHeading} from './DetailPrimitives';
 import {sourceBoltsCount,sourcePitchesCount,sourceRouteLength,
   sourceOrientation,sourceRock,sourceWallHeightM,sourceBaseElevationM,
