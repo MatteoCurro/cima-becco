@@ -276,7 +276,10 @@
           "reportedGainM": null,
           "reportedLossM": null,
           "sourceGpxReview": "Nessun link GPX originale della singola tappa documentato nella scheda locale; nessuna geometria ricostruita",
-          "sourcePublishedHeading": "Tappa 1 Bogo >> Capanna Cima Comelle GARES"
+          "sourcePublishedHeading": "Tappa 1 Bogo >> Capanna Cima Comelle GARES",
+          "sourceEmergencyOnlyShelters": [
+            "Casera Campigat"
+          ]
         },
         {
           "from": "Capanna Cima Comelle",
@@ -377,7 +380,6 @@
           ],
           "sourceNamedAccommodations": [
             "Rifugio Bottari",
-            "Malga Valés Bas",
             "Rifugio Flora Alpina"
           ],
           "sourceAlternativeEnd": null,
@@ -435,7 +437,6 @@
             "697"
           ],
           "sourceNamedAccommodations": [
-            "Baita Giovanni Paolo I",
             "Baita dei Cacciatori",
             "Baita Col Mont"
           ],
@@ -447,7 +448,10 @@
           "reportedGainM": null,
           "reportedLossM": null,
           "sourceGpxReview": "Nessun link GPX originale della singola tappa documentato nella scheda locale; nessuna geometria ricostruita",
-          "sourcePublishedHeading": "Tappa 4 Baita Flora Alpina >> Baita Cacciatori o Baita Col Mont"
+          "sourcePublishedHeading": "Tappa 4 Baita Flora Alpina >> Baita Cacciatori o Baita Col Mont",
+          "sourceEmergencyOnlyShelters": [
+            "Baita Col Mont"
+          ]
         },
         {
           "from": "Baita Col Mont",
@@ -507,7 +511,10 @@
           "reportedGainM": null,
           "reportedLossM": null,
           "sourceGpxReview": "Nessun link GPX originale della singola tappa documentato nella scheda locale; nessuna geometria ricostruita",
-          "sourcePublishedHeading": "Tappa 5 Baita Col Mont >> Rif. Sasso Bianco"
+          "sourcePublishedHeading": "Tappa 5 Baita Col Mont >> Rif. Sasso Bianco",
+          "sourceEmergencyOnlyShelters": [
+            "Casera Val Bona"
+          ]
         },
         {
           "from": "Rifugio Sasso Bianco",
