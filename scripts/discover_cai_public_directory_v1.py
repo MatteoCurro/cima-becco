@@ -25,14 +25,14 @@ DIRECTORY = "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/"
 MAP = DIRECTORY + "mappa-sezioni-nazionali/"
 DIRECTORY_HOST = "www.cai.it"
 MAX_HTML_BYTES = 4_000_000
-NAME_PATTERN = re.compile(r"^(SEZ(?:IONE)?\\.?|SOTTOSEZ(?:IONE)?\\.?|SOTT\\.?)\\s+(.{2,120})$", re.I)
-EMAIL = re.compile(r"[A-Za-z0-9._%+\\-]{2,80}@[A-Za-z0-9.\\-]{3,130}\\.[A-Za-z]{2,}", re.I)
-RESULTS = re.compile(r"\\b(\\d{1,5})\\s+risultati\\b", re.I)
-EXPECTED_ID = re.compile(r"^\\d{6,10}$")
+NAME_PATTERN = re.compile(r"^(SEZ(?:IONE)?\.?|SOTTOSEZ(?:IONE)?\.?|SOTT\.?)\s+(.{2,120})$", re.I)
+EMAIL = re.compile(r"[A-Za-z0-9._%+\-]{2,80}@[A-Za-z0-9.\-]{3,130}\.[A-Za-z]{2,}", re.I)
+RESULTS = re.compile(r"\b(\d{1,5})\s+risultati\b", re.I)
+EXPECTED_ID = re.compile(r"^\d{6,10}$")
 
 
 def cleaned(s):
-    return re.sub(r"\\s+", " ", (s or "").replace("\\xa0", " ")).strip()
+    return re.sub(r"\s+", " ", (s or "").replace("\xa0", " ")).strip()
 
 
 def normalized(s):
@@ -94,7 +94,7 @@ def choose_card(heading):
 
 def office_address(text):
     # The card exposes a location_on icon/text followed by the address.
-    m = re.search(r"\\blocation_on\\s+(.*?)(?=\\b(?:mail|alternate_email|check_circle|Dettagli)\\b|$)",
+    m = re.search(r"\blocation_on\s+(.*?)(?=\b(?:mail|alternate_email|check_circle|Dettagli)\b|$)",
                   text, re.I)
     if not m:
         return None
@@ -192,7 +192,7 @@ def get_html(*, browser=False):
                     raise RuntimeError("CAI public directory not accessible in browser")
                 try:
                     page.locator("h2, h3, h4").filter(
-                        has_text=re.compile(r"Sez\\.", re.I)).first.wait_for(timeout=12000)
+                        has_text=re.compile(r"Sez\.", re.I)).first.wait_for(timeout=12000)
                 except Exception:
                     # A blank page is a *failed pilot*, not 0 CAI sections.
                     pass
