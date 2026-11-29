@@ -27,6 +27,10 @@ python -m unittest discover -s tests -p test_import_climbing_coverage_g0_v1.py -
 python scripts/import_climbing_coverage_g0_v1.py \
   --source osm --cells arco_sarca,val_di_mello --max-cells 2 \
   --require-complete --output build/climbing-coverage-g0-v1/osm
+python scripts/verify_climbing_area_wikidata_g1_v1.py \
+  --normalized build/climbing-coverage-g0-v1/osm/normalized.json \
+  --raw-dir build/climbing-coverage-g0-v1/osm \
+  --output build/climbing-coverage-g0-v1/osm/g1-check
 python scripts/import_climbing_coverage_g0_v1.py \
   --source openbeta --openbeta-pages 2 --page-size 25 \
   --require-complete --output build/climbing-coverage-g0-v1/openbeta
@@ -37,7 +41,7 @@ python scripts/import_climbing_coverage_g0_v1.py \
 ## Passaggio successivo: riconciliazione G1, poi G2
 
 1. Ampliare in lotti e conservare i checkpoint dei provider, accertando stabilità degli ID, paginazione e superficie campionata; il nome della zona non conferma l'identità della falesia.
-2. Un candidato G1 deve avere identità confrontata con **fonte indipendente e identificativo esplicito**, posizione congruente, classificazione tipo e nome disambiguato; in mancanza restare G0. Ogni conferma deve registrare riferimenti originali, metodo e revisioni; nessun `same_as` per corrispondenza di nome/coordinate.
+2. Per produrre **evidenza d'identità G1** l'adapter `scripts/verify_climbing_area_wikidata_g1_v1.py` richiede esclusivamente `climbing=area` OSM con un unico tag `wikidata=Q…`, Wikidata `P31=Q1640361` (climbing area) esplicito, stesso nome in label/alias e un solo punto Earth `P625` entro 300 metri dal locator OSM. Solo la presenza del tag QID non basta; segnalare più OSM con stesso QID, claim conflittuali, classi e quote mancanti in `review.json`. Le evidenze positive restano **G0**, nel file `g1-identity-evidence.json`, perché la Bibbia §31 richiede per il vero **G1 anche slug parlante, disambiguazione, URL stabile e gerarchie riviste**. Nessun `same_as` dedotto da nome/coordinate o OpenBeta. Il processo può non identificare alcuna area nel lotto: questo non giustifica una promozione artificiale.
 3. Per il G2 richiedere contenuti specialistici reali, foto geograficamente riconciliata con licenza, informazioni specifiche, restrizioni datate e testo originale non generico. Usare componenti `DetailLayout` / `AlpineAtlasMap`, colonne desktop 42/58, dati di origine in `/fonti-e-crediti/` come previsto dalla Bibbia.
 4. Soltanto dopo verifica del ciclo incrementale idempotente e degli esiti CI si valuta un calendario source-specific e un publisher separato. Fino a quel momento non creare nuove pagine o sitemap.
 
