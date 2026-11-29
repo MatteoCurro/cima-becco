@@ -1,0 +1,869 @@
+{
+  "counts": {
+    "currentOpenStatusVerified": 0,
+    "identityG1Verified": 4,
+    "informativeG2Published": 4,
+    "sourceProfilesReviewed": 4,
+    "technicalRouteGeometriesVerified": 0,
+    "unresolvedOSMCrosswalks": 1
+  },
+  "entities": [
+    {
+      "alerts": [],
+      "aliases": [
+        {
+          "lang": "it",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/gran-cir-cima-del-gran-cir/810054754/",
+          "value": "Grande Cir"
+        },
+        {
+          "lang": "it",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/gran-cir-cima-del-gran-cir/810054754/",
+          "value": "Cima del Gran Cir"
+        }
+      ],
+      "approachDescription": "La fonte indica la stazione a monte Dantercepies e la direzione della Baita Jimmy, lungo il sentiero 12A (circa 45 minuti), oppure l'avvicinamento dal Passo Gardena sul sentiero 2B; l'ultimo tratto risale un canalone ghiaioso.",
+      "checkedAt": "2026-11-29",
+      "description": "La Gran Cir si trova sopra il Passo Gardena e consente di raggiungere un punto elevato e panoramico nel gruppo del Cir. Il grado A appartiene alla scala originale della fonte turistica, ma la scheda segnala passaggi in quota senza protezioni continue: il giudizio tecnico non sostituisce l'esperienza su terreno esposto. L'itinerario completo dichiarato misura 2,8 chilometri tra salita e ritorno; lo sviluppo del solo tratto attrezzato non è documentato separatamente nei dati acquisiti.",
+      "displayName": "Via ferrata Gran Cir",
+      "geo": {
+        "ferrataGeometry": null,
+        "point": {
+          "lat": 46.54996,
+          "lng": 11.80671,
+          "method": "reported",
+          "role": "official_route_reference_not_ferrata_entry",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/gran-cir-cima-del-gran-cir/810054754/"
+        },
+        "technicalEntryPoint": null,
+        "technicalExitPoint": null
+      },
+      "id": "cb-ferrata-0002",
+      "kind": "ferrata",
+      "locationLabel": "Passo Gardena, Gruppo del Cir",
+      "media": [],
+      "name": "Via ferrata Gran Cir",
+      "operationalStatus": null,
+      "osmReviewCandidate": null,
+      "planning": "La fonte richiama attenzione alla scivolosità della sezione bassa dopo la pioggia. I tempi dalla funivia e dal Passo Gardena sono indicazioni di accesso dell'ente, non garanzia di percorribilità; l'apertura dell'impianto e le condizioni in quota vanno verificate il giorno dell'escursione.",
+      "quality": {
+        "approachGeometryVerified": false,
+        "approachTextDocumented": true,
+        "equipmentInspected": false,
+        "gate": "G2",
+        "identityGatePassed": "G1",
+        "officialDocumentIdentityVerified": true,
+        "operationalStatusVerified": false,
+        "originalEditorialTextReviewed": true,
+        "osmCrosswalkVerified": false,
+        "returnGeometryVerified": false,
+        "reviewRequired": false,
+        "routingAllowed": false,
+        "safetyVerified": false,
+        "seoIndexable": true,
+        "sourceProvenanceRetained": true,
+        "technicalEntryExitVerified": false,
+        "technicalGradeSourceVerified": true,
+        "technicalRouteGeometryVerified": false
+      },
+      "relations": [],
+      "reportedWholeTour": {
+        "distanceKm": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:810054754:distanceKm",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/gran-cir-cima-del-gran-cir/810054754/",
+          "unit": "km",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 2.8
+        },
+        "durationMin": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:810054754:durationMin",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/gran-cir-cima-del-gran-cir/810054754/",
+          "unit": "min",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 145
+        },
+        "gainM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:810054754:gainM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/gran-cir-cima-del-gran-cir/810054754/",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 463
+        },
+        "highestM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:810054754:highestM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/gran-cir-cima-del-gran-cir/810054754/",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 2579
+        },
+        "lossM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:810054754:lossM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/gran-cir-cima-del-gran-cir/810054754/",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 463
+        },
+        "lowestM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:810054754:lowestM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/gran-cir-cima-del-gran-cir/810054754/",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 2116
+        }
+      },
+      "restrictions": [],
+      "returnDescription": "Il rientro riportato dalla fonte è lungo la via di salita: non è stata importata né verificata una geometria di discesa autonoma.",
+      "shortSummary": "Salita attrezzata relativamente breve sul Gran Cir, raggiungibile dal Passo Gardena o da Dantercepies, con tratti superiori non sempre protetti.",
+      "slug": "gran-cir",
+      "slugAliases": [],
+      "sourceIds": {
+        "valGardenaOutdoor": "810054754"
+      },
+      "sourceNamedPlaces": [
+        {
+          "name": "Passo Gardena",
+          "role": "approach_area"
+        },
+        {
+          "name": "Dantercepies",
+          "role": "approach_area"
+        },
+        {
+          "name": "Baita Jimmy",
+          "role": "source_named_waypoint"
+        },
+        {
+          "name": "Gran Cir",
+          "role": "summit_area"
+        }
+      ],
+      "sources": [
+        {
+          "id": "valgardena:outdoor:810054754",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "provider": "Dolomites Val Gardena · schede outdoor curate dalle associazioni turistiche locali",
+          "retrievedAt": "2026-11-29",
+          "sourceType": "official_local_tourism_route_sheet",
+          "url": "https://www.valgardena.it/it/outdoor/base/outdoor/gran-cir-cima-del-gran-cir/810054754/"
+        }
+      ],
+      "subtype": "via_ferrata",
+      "technicalDifficulty": {
+        "fact": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:810054754:technicalDifficulty",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/gran-cir-cima-del-gran-cir/810054754/",
+          "unit": "original_letter_grade",
+          "validFrom": null,
+          "validUntil": null,
+          "value": "A"
+        },
+        "originalScale": "grado letterale riportato nella scheda Val Gardena",
+        "originalValue": "A",
+        "sourceLabel": "Facile nella scala della fonte"
+      },
+      "technicalSection": {
+        "durationMin": null,
+        "entry": null,
+        "exit": null,
+        "gainM": null,
+        "lengthM": null
+      },
+      "textSources": [
+        {
+          "language": "it",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "original_editorial_summary_from_official_facts",
+          "reviewedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:810054754",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/gran-cir-cima-del-gran-cir/810054754/"
+        }
+      ],
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "alerts": [],
+      "aliases": [
+        {
+          "lang": "it",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/rodella-magico-alverman/800053937/",
+          "value": "Rodella – Magico Alverman"
+        }
+      ],
+      "approachDescription": "Dal Passo Sella si prosegue verso la Forcella di Rodella e il Rifugio Des Alpes; sotto la stazione superiore della funivia si segue il sentiero indicato dalla scheda ufficiale verso l'attacco.",
+      "checkedAt": "2026-11-29",
+      "description": "Il Magico Alverman si svolge nell'area del Col Rodella e affronta un settore attrezzato distinto dalla camminata di accesso. La scheda dell'ente turistico descrive un itinerario di mezza giornata con passaggi vari e panorama verso la Val di Fassa; la difficoltà C appartiene alla scala utilizzata dall'ente. I 4,8 chilometri pubblicati si riferiscono al giro completo, non allo sviluppo del cavo. L'accesso indicato passa in zona Rifugio Des Alpes e l'uscita non dispone, nel nostro archivio, di un punto tecnico georeferenziato autonomo.",
+      "displayName": "Via ferrata Magico Alverman al Col Rodella",
+      "geo": {
+        "ferrataGeometry": null,
+        "point": {
+          "lat": 46.509708,
+          "lng": 11.756643,
+          "method": "reported",
+          "role": "official_route_reference_not_ferrata_entry",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/rodella-magico-alverman/800053937/"
+        },
+        "technicalEntryPoint": null,
+        "technicalExitPoint": null
+      },
+      "id": "cb-ferrata-0001",
+      "kind": "ferrata",
+      "locationLabel": "Col Rodella, tra Passo Sella e Val di Fassa",
+      "media": [],
+      "name": "Via ferrata Magico Alverman al Col Rodella",
+      "operationalStatus": null,
+      "osmReviewCandidate": {
+        "geometryVerified": false,
+        "identityVerified": false,
+        "legacySlug": "osm-ferrata-13281842",
+        "reason": "Nomi coerenti e territorio plausibile: riscontro geometrico con fonte ufficiale ancora non completato.",
+        "relationId": 13281842,
+        "sourceUrl": "https://www.openstreetmap.org/relation/13281842"
+      },
+      "planning": "Prima di partire controllare sul sito ufficiale la segnalazione di chiusura o limitazione: il portale mostra uno stato dinamico che non viene reinterpretato come attestazione permanente di apertura. La brevità del tratto attrezzato non elimina l'esigenza di esperienza, equipaggiamento adeguato e verifica delle condizioni.",
+      "quality": {
+        "approachGeometryVerified": false,
+        "approachTextDocumented": true,
+        "equipmentInspected": false,
+        "gate": "G2",
+        "identityGatePassed": "G1",
+        "officialDocumentIdentityVerified": true,
+        "operationalStatusVerified": false,
+        "originalEditorialTextReviewed": true,
+        "osmCrosswalkVerified": false,
+        "returnGeometryVerified": false,
+        "reviewRequired": false,
+        "routingAllowed": false,
+        "safetyVerified": false,
+        "seoIndexable": true,
+        "sourceProvenanceRetained": true,
+        "technicalEntryExitVerified": false,
+        "technicalGradeSourceVerified": true,
+        "technicalRouteGeometryVerified": false
+      },
+      "relations": [],
+      "reportedWholeTour": {
+        "distanceKm": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:800053937:distanceKm",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/rodella-magico-alverman/800053937/",
+          "unit": "km",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 4.8
+        },
+        "durationMin": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:800053937:durationMin",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/rodella-magico-alverman/800053937/",
+          "unit": "min",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 97
+        },
+        "gainM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:800053937:gainM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/rodella-magico-alverman/800053937/",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 351
+        },
+        "highestM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:800053937:highestM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/rodella-magico-alverman/800053937/",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 2483
+        },
+        "lossM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:800053937:lossM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/rodella-magico-alverman/800053937/",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 351
+        },
+        "lowestM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:800053937:lowestM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/rodella-magico-alverman/800053937/",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 2176
+        }
+      },
+      "restrictions": [],
+      "returnDescription": "La scheda della destinazione descrive il rientro dal Col Rodella lungo l'itinerario di avvicinamento.",
+      "shortSummary": "Ferrata breve ma non banale sul Col Rodella: l'itinerario completo parte dalla zona del Passo Sella, passa per il Rifugio Des Alpes e richiede familiarità con i tratti esposti.",
+      "slug": "magico-alverman-col-rodella",
+      "slugAliases": [],
+      "sourceIds": {
+        "valGardenaOutdoor": "800053937"
+      },
+      "sourceNamedPlaces": [
+        {
+          "name": "Passo Sella",
+          "role": "approach_area"
+        },
+        {
+          "name": "Rifugio Des Alpes",
+          "role": "source_named_support_place"
+        },
+        {
+          "name": "Col Rodella",
+          "role": "route_area"
+        }
+      ],
+      "sources": [
+        {
+          "id": "valgardena:outdoor:800053937",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "provider": "Dolomites Val Gardena · schede outdoor curate dalle associazioni turistiche locali",
+          "retrievedAt": "2026-11-29",
+          "sourceType": "official_local_tourism_route_sheet",
+          "url": "https://www.valgardena.it/it/outdoor/base/outdoor/rodella-magico-alverman/800053937/"
+        }
+      ],
+      "subtype": "via_ferrata",
+      "technicalDifficulty": {
+        "fact": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:800053937:technicalDifficulty",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/rodella-magico-alverman/800053937/",
+          "unit": "original_letter_grade",
+          "validFrom": null,
+          "validUntil": null,
+          "value": "C"
+        },
+        "originalScale": "grado letterale riportato nella scheda Val Gardena",
+        "originalValue": "C",
+        "sourceLabel": "Media"
+      },
+      "technicalSection": {
+        "durationMin": null,
+        "entry": null,
+        "exit": null,
+        "gainM": null,
+        "lengthM": null
+      },
+      "textSources": [
+        {
+          "language": "it",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "original_editorial_summary_from_official_facts",
+          "reviewedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:800053937",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/rodella-magico-alverman/800053937/"
+        }
+      ],
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "alerts": [],
+      "aliases": [
+        {
+          "lang": "lld",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/pitla-cir-piccolo-cir/16420373/",
+          "value": "Pitla Cir"
+        },
+        {
+          "lang": "de",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/pitla-cir-piccolo-cir/16420373/",
+          "value": "Kleine Cirspitze"
+        }
+      ],
+      "approachDescription": "La fonte colloca l'accesso a circa 15 minuti sopra la stazione a monte Dantercepies, oppure attraverso il sentiero 2B dal Passo Gardena con ulteriore camminata. L'attacco è sul lato del canalone di rientro.",
+      "checkedAt": "2026-11-29",
+      "description": "Il Piccolo Cir offre un itinerario attrezzato sopra il Passo Gardena, raggiungibile dal settore Dantercepies. La fonte lo colloca nel grado B della propria scala: il tratto è breve, ma la discesa non coincide con la salita e richiede attenzione all'orientamento tra forcella e canalone. La percorrenza complessiva riportata è di 3,5 chilometri; non va confusa con la lunghezza della ferrata in roccia. La scheda ufficiale menziona anche una possibilità di uscita intermedia, che non è rappresentata come deviazione navigabile senza geometria verificata.",
+      "displayName": "Via ferrata Piccolo Cir",
+      "geo": {
+        "ferrataGeometry": null,
+        "point": {
+          "lat": 46.549677,
+          "lng": 11.806271,
+          "method": "reported",
+          "role": "official_route_reference_not_ferrata_entry",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/pitla-cir-piccolo-cir/16420373/"
+        },
+        "technicalEntryPoint": null,
+        "technicalExitPoint": null
+      },
+      "id": "cb-ferrata-0003",
+      "kind": "ferrata",
+      "locationLabel": "Passo Gardena, Gruppo del Cir",
+      "media": [],
+      "name": "Via ferrata Piccolo Cir",
+      "operationalStatus": null,
+      "osmReviewCandidate": null,
+      "planning": "Per rientrare non utilizzare automaticamente la traccia di salita: la relazione di fonte distingue il canalone di discesa. Prima della partenza consultare le condizioni e verificare eventuali cambiamenti di percorso o segnaletica.",
+      "quality": {
+        "approachGeometryVerified": false,
+        "approachTextDocumented": true,
+        "equipmentInspected": false,
+        "gate": "G2",
+        "identityGatePassed": "G1",
+        "officialDocumentIdentityVerified": true,
+        "operationalStatusVerified": false,
+        "originalEditorialTextReviewed": true,
+        "osmCrosswalkVerified": false,
+        "returnGeometryVerified": false,
+        "reviewRequired": false,
+        "routingAllowed": false,
+        "safetyVerified": false,
+        "seoIndexable": true,
+        "sourceProvenanceRetained": true,
+        "technicalEntryExitVerified": false,
+        "technicalGradeSourceVerified": true,
+        "technicalRouteGeometryVerified": false
+      },
+      "relations": [],
+      "reportedWholeTour": {
+        "distanceKm": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:16420373:distanceKm",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/pitla-cir-piccolo-cir/16420373/",
+          "unit": "km",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 3.5
+        },
+        "durationMin": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:16420373:durationMin",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/pitla-cir-piccolo-cir/16420373/",
+          "unit": "min",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 88
+        },
+        "gainM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:16420373:gainM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/pitla-cir-piccolo-cir/16420373/",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 415
+        },
+        "highestM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:16420373:highestM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/pitla-cir-piccolo-cir/16420373/",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 2514
+        },
+        "lossM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:16420373:lossM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/pitla-cir-piccolo-cir/16420373/",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 415
+        },
+        "lowestM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:16420373:lowestM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/pitla-cir-piccolo-cir/16420373/",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 2113
+        }
+      },
+      "restrictions": [],
+      "returnDescription": "La scheda della destinazione descrive una discesa dalla zona sotto la vetta verso nord, attraverso una forcella e un canalone, per ricongiungersi al percorso di avvicinamento.",
+      "shortSummary": "Ferrata corta ma più impegnativa della vicina Gran Cir, con rientro separato per forcella e canalone.",
+      "slug": "piccolo-cir",
+      "slugAliases": [],
+      "sourceIds": {
+        "valGardenaOutdoor": "16420373"
+      },
+      "sourceNamedPlaces": [
+        {
+          "name": "Passo Gardena",
+          "role": "approach_area"
+        },
+        {
+          "name": "Dantercepies",
+          "role": "approach_area"
+        },
+        {
+          "name": "Piccolo Cir",
+          "role": "summit_area"
+        }
+      ],
+      "sources": [
+        {
+          "id": "valgardena:outdoor:16420373",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "provider": "Dolomites Val Gardena · schede outdoor curate dalle associazioni turistiche locali",
+          "retrievedAt": "2026-11-29",
+          "sourceType": "official_local_tourism_route_sheet",
+          "url": "https://www.valgardena.it/it/outdoor/base/outdoor/pitla-cir-piccolo-cir/16420373/"
+        }
+      ],
+      "subtype": "via_ferrata",
+      "technicalDifficulty": {
+        "fact": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:16420373:technicalDifficulty",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/pitla-cir-piccolo-cir/16420373/",
+          "unit": "original_letter_grade",
+          "validFrom": null,
+          "validUntil": null,
+          "value": "B"
+        },
+        "originalScale": "grado letterale riportato nella scheda Val Gardena",
+        "originalValue": "B",
+        "sourceLabel": "Facile nella scala della fonte"
+      },
+      "technicalSection": {
+        "durationMin": null,
+        "entry": null,
+        "exit": null,
+        "gainM": null,
+        "lengthM": null
+      },
+      "textSources": [
+        {
+          "language": "it",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "original_editorial_summary_from_official_facts",
+          "reviewedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:16420373",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/pitla-cir-piccolo-cir/16420373/"
+        }
+      ],
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "alerts": [],
+      "aliases": [
+        {
+          "lang": "und",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/sas-rigais-odle/16570835/",
+          "value": "Sas Rigais"
+        },
+        {
+          "lang": "und",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/sas-rigais-odle/16570835/",
+          "value": "Sass Rigais"
+        }
+      ],
+      "approachDescription": "La fonte descrive la partenza dal Col Raiser verso il Rifugio Firenze e l'Alpe Plan Ciautier lungo il sentiero 13, quindi la risalita faticosa della Val dla Salieries verso la ferrata tra Furchetta e Sas Rigais; sono citate varianti da Seceda o da Selva.",
+      "checkedAt": "2026-11-29",
+      "description": "La traversata del Sas Rigais attraversa un ambiente nettamente più alpino dei brevi itinerari del Passo Gardena. Nella proposta est–sud del portale Val Gardena, l'accesso raggiunge l'area della Val dla Salieries e la salita porta verso la vetta delle Odle. La scheda distingue passaggi attrezzati da tratti non protetti, una durata complessiva di 6 ore e 30 minuti e 1.105 metri di ascesa per l'intero giro. Non sono misure del solo sviluppo della ferrata. Discesa e varianti richiedono decisioni sul terreno, non derivabili automaticamente dalla distanza lineare tra punti.",
+      "displayName": "Via ferrata Sas Rigais (Odle)",
+      "geo": {
+        "ferrataGeometry": null,
+        "point": {
+          "lat": 46.584807,
+          "lng": 11.745408,
+          "method": "reported",
+          "role": "official_route_reference_not_ferrata_entry",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/sas-rigais-odle/16570835/"
+        },
+        "technicalEntryPoint": null,
+        "technicalExitPoint": null
+      },
+      "id": "cb-ferrata-0004",
+      "kind": "ferrata",
+      "locationLabel": "Gruppo delle Odle, versanti Val Gardena e Val di Funes",
+      "media": [],
+      "name": "Via ferrata Sas Rigais (Odle)",
+      "operationalStatus": null,
+      "osmReviewCandidate": null,
+      "planning": "La quota oltre i tremila metri, la possibile presenza di neve sul versante orientale e il tratto non protetto impongono un controllo particolarmente accurato di meteo, condizioni e itinerario. Le alternative di discesa citate nella scheda non sono GPX ufficialmente concatenati nel nostro sistema.",
+      "quality": {
+        "approachGeometryVerified": false,
+        "approachTextDocumented": true,
+        "equipmentInspected": false,
+        "gate": "G2",
+        "identityGatePassed": "G1",
+        "officialDocumentIdentityVerified": true,
+        "operationalStatusVerified": false,
+        "originalEditorialTextReviewed": true,
+        "osmCrosswalkVerified": false,
+        "returnGeometryVerified": false,
+        "reviewRequired": false,
+        "routingAllowed": false,
+        "safetyVerified": false,
+        "seoIndexable": true,
+        "sourceProvenanceRetained": true,
+        "technicalEntryExitVerified": false,
+        "technicalGradeSourceVerified": true,
+        "technicalRouteGeometryVerified": false
+      },
+      "relations": [],
+      "reportedWholeTour": {
+        "distanceKm": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:16570835:distanceKm",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/sas-rigais-odle/16570835/",
+          "unit": "km",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 10.9
+        },
+        "durationMin": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:16570835:durationMin",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/sas-rigais-odle/16570835/",
+          "unit": "min",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 390
+        },
+        "gainM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:16570835:gainM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/sas-rigais-odle/16570835/",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 1105
+        },
+        "highestM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:16570835:highestM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/sas-rigais-odle/16570835/",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 3025
+        },
+        "lossM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:16570835:lossM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/sas-rigais-odle/16570835/",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 1105
+        },
+        "lowestM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:16570835:lowestM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/sas-rigais-odle/16570835/",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 2037
+        }
+      },
+      "restrictions": [],
+      "returnDescription": "La descrizione ufficiale prevede la discesa sul versante sud con alternative a una biforcazione, verso la Forcella del Mesdì o lungo un sentiero più basso, ricongiungendosi poi alla via di partenza; è menzionata anche la discesa orientale lungo la salita.",
+      "shortSummary": "Traversata impegnativa sul Sas Rigais fino a quota 3.025 metri, con lungo avvicinamento nelle Odle, tratti non protetti e rientri alternativi.",
+      "slug": "sas-rigais-odle",
+      "slugAliases": [],
+      "sourceIds": {
+        "valGardenaOutdoor": "16570835"
+      },
+      "sourceNamedPlaces": [
+        {
+          "name": "Col Raiser",
+          "role": "approach_area"
+        },
+        {
+          "name": "Rifugio Firenze",
+          "role": "source_named_support_place"
+        },
+        {
+          "name": "Val dla Salieries",
+          "role": "approach_area"
+        },
+        {
+          "name": "Forcella del Mesdì",
+          "role": "return_area"
+        },
+        {
+          "name": "Sas Rigais",
+          "role": "summit_area"
+        }
+      ],
+      "sources": [
+        {
+          "id": "valgardena:outdoor:16570835",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "provider": "Dolomites Val Gardena · schede outdoor curate dalle associazioni turistiche locali",
+          "retrievedAt": "2026-11-29",
+          "sourceType": "official_local_tourism_route_sheet",
+          "url": "https://www.valgardena.it/it/outdoor/base/outdoor/sas-rigais-odle/16570835/"
+        }
+      ],
+      "subtype": "via_ferrata",
+      "technicalDifficulty": {
+        "fact": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:16570835:technicalDifficulty",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/sas-rigais-odle/16570835/",
+          "unit": "original_letter_grade",
+          "validFrom": null,
+          "validUntil": null,
+          "value": "C"
+        },
+        "originalScale": "grado letterale riportato nella scheda Val Gardena",
+        "originalValue": "C",
+        "sourceLabel": "Media"
+      },
+      "technicalSection": {
+        "durationMin": null,
+        "entry": null,
+        "exit": null,
+        "gainM": null,
+        "lengthM": null
+      },
+      "textSources": [
+        {
+          "language": "it",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "original_editorial_summary_from_official_facts",
+          "reviewedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:16570835",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/sas-rigais-odle/16570835/"
+        }
+      ],
+      "updatedAt": "2026-11-29"
+    }
+  ],
+  "generatedAt": "2026-11-29",
+  "isOfficialSafetyCertification": false,
+  "isPublished": true,
+  "isTechnicalFerrataGeometryCatalogue": false,
+  "licence": "Source-referenced facts and original editorial text; no source photos or copied descriptions",
+  "releaseChannel": "FERRATA_OFFICIAL_SOURCE_G2_DOSSIERS_V1",
+  "schemaVersion": "1.0"
+}

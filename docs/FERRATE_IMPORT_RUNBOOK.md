@@ -72,3 +72,22 @@ Il workflow test-via-ferrata-g0-v1.yml esegue test offline su PR e un pilota Ove
 **Controlli:** 8 test importer + 6 test inventario legacy + 11 test grafo fisico preesistente nella CI offline della run citata. Nel normalizzatore la scala OSM via_ferrata_scale=0 è un **valore tecnico originale valido**, non il sentinella di dato mancante; la wiki [via_ferrata_scale](https://wiki.openstreetmap.org/wiki/Key:via_ferrata_scale) lo conferma. I valori none, no, unknown, false non sono gradi. Il campo rimane originale, senza convertire scale nazionali.
 
 **Prossimo gate non automatico:** confronto per-identità con una fonte tecnica esterna ufficiale/gestore, verifica puntuale di avvicinamento, via, uscita e rientro con geometrie e nodi della rete fisica; nessuna promozione G1/G2, pagina SEO o schedulazione senza questo passaggio.
+
+
+## Lotto reale G1 → G2 · 29 novembre 2026
+
+Fonti originali consultate:
+- [Magico Alverman · Col Rodella](https://www.valgardena.it/it/outdoor/base/outdoor/rodella-magico-alverman/800053937/)
+- [Gran Cir](https://www.valgardena.it/it/outdoor/base/outdoor/gran-cir-cima-del-gran-cir/810054754/)
+- [Piccolo Cir](https://www.valgardena.it/it/outdoor/base/outdoor/pitla-cir-piccolo-cir/16420373/)
+- [Sas Rigais](https://www.valgardena.it/it/outdoor/base/outdoor/sas-rigais-odle/16570835/)
+
+**Registry e identità:** scripts/ferrata_official_profiles_v1.json conserva quattro ID interni cb-ferrata-0001…0004, differenti da slug e da ID numerici del portale Val Gardena. Sono quattro **identità di tour ufficialmente documentati con ferrata** (G1), non identità riconciliate alla rete fisica OSM. Il riferimento geografico delle schede del portale è **un punto del tour**, mai l'attacco tecnico della via, un nodo OSM o un percorso da seguire.
+
+**Dossier G2:** scripts/assemble_ferrata_dossiers_v1.py genera la release public/data/atlas/ferrata-dossiers-v1.json. Ogni scheda verifica ID e URL di fonte, punto documentato, grado tecnico originale **della scala esposta dalla fonte**, numeri del **giro completo** (mai come lunghezza del cavo), descrizioni originali di avvicinamento/rientro, fatti con unità/metodo/provenienza, unicità e null per tecnica sconosciuta. Il testo narrativo è originale e dedicato alla ferrata. Nessuna fotografia o descrizione esterna viene copiata.
+
+**Limitazioni G2 e non G3:** la fonte può esporre status Aperto/Chiuso che però, senza timestamp e validità sufficienti per il nostro sistema, non viene copiato come stato attuale. Nessuna certificazione di ancoraggi, sicurezza, neve o impianti. Nessun GPX tecnico ricostruito, nessun accesso di rifugio/cima per prossimità. I luoghi citati dalle schede restano nomi di fonte, senza ID di destinazione. La possibile relation OSM Magico Alverman 13281842 resta solo un candidato con due flag di verifica false; un nome simile non costituisce crosswalk.
+
+**QA e SEO:** i controlli separati eseguono la rigenerazione deterministica (opzione --check), test Python, test Vitest, build TypeScript/Vite, verifiche delle quattro URL /ferrate/<slug>/, index /ferrate/, canonical, sitemap, source links e nessun cambiamento ai cataloghi trekking. Il frontend usa lo stesso DetailLayout e la stessa AlpineAtlasMap; non introduce un motore cartografico parallelo. Nessun nuovo cron del G0 o del G2: dati editoriali rivalidati prima di ogni aggiornamento e stato operativo sempre da consultare alla fonte.
+
+**Per scalare:** nuovi profili e fonti indipendenti (CAI, SAT, gestori, regioni, fonti locali) sono importati separatamente; l'eventuale G1 OSM↔gestore richiede prova di identità e geometria per la *stessa* ferrata. Solo dopo si possono aggiungere tratti tecnici, nodi di ingresso e uscita, accessi e rientri sul grafo, media per-file, avvisi datati e rilascio G3. I 203 candidati OSM del G0 non sono promossi automaticamente.

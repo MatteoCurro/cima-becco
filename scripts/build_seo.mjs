@@ -29,6 +29,7 @@ import { resolveRefugeTerritory, relatedAtlasPlaces } from '../src/lib/atlasConn
 import { refugeFact, refugeOverview, refugeSeoDescription, refugeServiceFacts } from '../src/lib/refugeEditorial.js';
 import { hutAliases,hutServiceFacts,sortHutServices,shelterSeoDescription } from '../src/lib/hutEditorial.js';
 import { shelterSchemaProperties } from '../src/lib/shelterStructuredData.js';
+import { renderFerrataSeo } from './ferrata_seo_v1.mjs';
 import { refugeSchemaProperties } from '../src/lib/refugeStructuredData.js';
 
 import { summarizeImportCatalog, importHistory } from './import_metrics_v1.mjs';
@@ -47,7 +48,7 @@ if (!existsSync(DIST)) {
   process.exit(1);
 }
 // Start from the app alone, so a second run does not count its own pages.
-for (const dir of ['place', 'country', 'route', 'cime', 'passi', 'laghi']) rmSync(join(DIST, dir), { recursive: true, force: true });
+for (const dir of ['place', 'country', 'route', 'cime', 'passi', 'laghi', 'ferrate']) rmSync(join(DIST, dir), { recursive: true, force: true });
 
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const venues = readJson(join(DATA, 'venues.json')).venues;
@@ -1541,6 +1542,15 @@ for (const trek of trekProjects) {
         '<p class="cima-seo-warning">La sequenza editoriale non certifica la giunzione geometrica tra le tappe né lo stato di percorribilità attuale. Verificare presso la fonte prima di partire.</p>',
     });
   }
+}
+
+// Solo dossier ufficiali G2 con ID fonte verificati entrano nella sitemap.
+const ferrataDossiersFile = join(DATA, 'atlas', 'ferrata-dossiers-v1.json');
+if (existsSync(ferrataDossiersFile)) {
+  const ferrataSeo = renderFerrataSeo({
+    release:readJson(ferrataDossiersFile),page,escape,crumbs,breadcrumbLd,site:SITE,
+  });
+  console.log('Ferrata G2 SEO:', ferrataSeo.count, 'schede informative verificate');
 }
 
 // Dedicated, canonical credits page: reusable site shell + searchable

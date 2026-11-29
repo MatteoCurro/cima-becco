@@ -1,0 +1,28 @@
+.cb-ferrata-catalogue{width:min(1640px,100%);margin:0 auto;padding:clamp(20px,3vw,52px);box-sizing:border-box}
+.cb-ferrata-catalogue-head{max-width:880px}
+.cb-ferrata-catalogue-head h1{font-family:'Barlow Condensed',Impact,sans-serif;font-size:clamp(56px,9vw,120px);font-weight:900;line-height:.85;margin:12px 0 24px;letter-spacing:-.03em}
+.cb-ferrata-catalogue-head p{font-size:clamp(16px,2vw,20px);line-height:1.5}
+.cb-ferrata-filters{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 18px}
+.cb-ferrata-filters label{display:grid;gap:6px;flex:1 1 240px;font-weight:700;font-size:13px}
+.cb-ferrata-filters input,.cb-ferrata-filters select{width:100%;box-sizing:border-box;padding:12px;border:1px solid #b5c7b5;border-radius:8px;font:inherit;background:var(--paper,#fff);color:inherit}
+.cb-ferrata-catalogue-body{display:grid;grid-template-columns:minmax(320px,42%) minmax(0,58%);gap:20px;align-items:start}
+.cb-ferrata-results{list-style:none;display:grid;gap:12px;margin:0;padding:0}
+.cb-ferrata-results a{display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:center;text-decoration:none;color:inherit;padding:18px;border:1px solid #d0ddd1;border-radius:14px;background:var(--paper,#fff)}
+.cb-ferrata-results a:focus-visible,.cb-ferrata-results a:hover{outline:2px solid #ef2473}
+.cb-ferrata-results a>span:last-child{display:grid;gap:7px}
+.cb-ferrata-results strong{font-size:19px;line-height:1.2}
+.cb-ferrata-results small{font-size:12px;line-height:1.4;color:#596e62}
+.cb-ferrata-results a>span:last-child>span{font-size:13px}
+.cb-ferrata-grade{display:grid;place-items:center;width:50px;height:50px;border-radius:10px;font:900 29px 'Barlow Condensed',Impact,sans-serif;background:#143d2f;color:#e4ffbe}
+.cb-ferrata-map{min-width:0;position:sticky;top:90px}
+.cb-ferrata-map .cb-location-muted-note{margin:10px 0}
+.cb-ferrata-profile .cb-location-content p{line-height:1.7}
+.cb-ferrata-ironic{margin-top:16px;padding:12px 14px;border-left:4px solid #ef2473}
+.cb-ferrata-ironic strong{font:900 clamp(22px,3vw,32px) 'Barlow Condensed',Impact,sans-serif}
+.cb-ferrata-ironic p{margin:4px 0;font-size:13px}
+.cb-ferrata-places{list-style:none;padding:0;margin:0;display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cb-ferrata-places li{padding:12px;border:1px solid #d0ddd1;border-radius:9px;display:grid;gap:5px}
+.cb-ferrata-places span{font-size:12px;color:#627367}
+.cb-ferrata-critical{padding:16px;background:#fff1e0;color:#5d4027;border-left:5px solid #b56b35;border-radius:8px}
+.cb-ferrata-map-warning{padding:12px;margin:8px 0}
+@media(max-width:880px){.cb-ferrata-catalogue-body{grid-template-columns:1fr}.cb-ferrata-map{position:static}.cb-ferrata-places{grid-template-columns:1fr}}
