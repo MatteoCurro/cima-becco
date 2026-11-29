@@ -78,6 +78,18 @@ class TMBStages(unittest.TestCase):
         self.assertTrue(all(x["detailVerified"] is False for x in items[1:]))
         self.assertTrue(errors)
 
+    def test_official_audited_index_urls_remain_g0_when_web_server_returns_challenge(self):
+        challenge=(b'<!DOCTYPE html><html lang="en">'
+                   b'<script nonce="yes">challenge</script></html>')
+        out,issues=tmb.run(lambda _:challenge)
+        rows=out["tour-du-mont-blanc"]
+        self.assertEqual(len(rows),12)
+        self.assertEqual(len({x["sourceUrl"] for x in rows}),12)
+        self.assertTrue(all(not x["detailVerified"] for x in rows))
+        self.assertTrue(all(x["sourceFetchDegraded"] for x in rows))
+        self.assertTrue(all(not x.get("gpxUrl") for x in rows))
+        self.assertIn("live source index not parsed",issues[0])
+
     def test_g1_can_be_joined_to_existing_atlas_without_stitching_segments(self):
         parents=asm.build([],json.loads(asm.REGISTRY.read_text()),
                           json.loads(asm.STAGES.read_text()))
