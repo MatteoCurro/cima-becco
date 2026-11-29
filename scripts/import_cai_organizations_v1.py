@@ -154,8 +154,11 @@ def minimized_payload(payload):
                     continue
                 field = item.get("class")
                 if field in (SAFE_CLASSES if cls == "generiche" else SAFE_ADDRESS):
-                    values.append({"class": field, "value": clean(item.get("value"), 1000),
-                                   "href": clean(item.get("href"), 600)})
+                    values.append({"class": field,
+                                   "value": ("withheld_undated" if field in {"orari", "numeroiscritti"}
+                                             else clean(item.get("value"), 1000)),
+                                   "href": (None if field in {"orari", "numeroiscritti"}
+                                            else clean(item.get("href"), 600))})
             blocks.append({"title": clean(content.get("title")), "datas": values})
         reduced["contents"] = blocks
         result.append(reduced)
