@@ -240,7 +240,24 @@ const peopleReleasePath=join(DATA,'atlas','people-v1.json');
 const peopleRelease=existsSync(peopleReleasePath)?readJson(peopleReleasePath):null;
 const people=peopleRelease?.releaseChannel==='ALPINE_PEOPLE_LINKS' &&
     Array.isArray(peopleRelease?.entities)?peopleRelease.entities:[];
-const centralCredits = makeCentralCredits(alpinePlaces, routes, legacyPeakCredits, TODAY,municipalities,people,summits,naturalPasses,naturalLakes,lakePointsG1);
+// CAI organizations: verified G1 stays noindex; G2 receives an HTML dossier.
+// Read only an explicitly published release. Incomplete, disputed and G0
+// records can never leak into SEO or the generated sitemap.
+const caiOrganizationPath=join(DATA,'atlas','cai-organizations-v1.json');
+const caiOrganizationRelease=existsSync(caiOrganizationPath)?readJson(caiOrganizationPath):null;
+const caiOrganizations=caiOrganizationRelease?.releaseChannel==='CAI_ORGANIZATIONS_G1_G2'&&
+  caiOrganizationRelease.isPublished===true&&Array.isArray(caiOrganizationRelease.entities)
+  ?caiOrganizationRelease.entities.filter(e=>
+    e.kind==='organization' && ['cai_section','cai_subsection'].includes(e.subtype)&&
+    e.quality?.publishable===true&&['G1','G2'].includes(e.quality.gate)&&
+    /^org:cai:(?:sezione|sottosezione):[0-9]{4,15}$/.test(e.organizationId)&&
+    /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(e.slug||''))
+  :[];
+if(new Set(caiOrganizations.map(e=>e.slug)).size!==caiOrganizations.length||
+   new Set(caiOrganizations.map(e=>e.organizationId)).size!==caiOrganizations.length)
+  throw Error('CAI organization slug/source identity collision');
+
+const centralCredits = makeCentralCredits(alpinePlaces, routes, legacyPeakCredits, TODAY,municipalities,people,summits,naturalPasses,naturalLakes,lakePointsG1,caiOrganizations);
 mkdirSync(join(DIST,'data','atlas'),{recursive:true});
 writeFileSync(join(DIST,'data','atlas','credits-v1.json'),JSON.stringify(centralCredits));
 // Lightweight, public catalogue observability; regenerate on every deploy from
@@ -458,22 +475,7 @@ ${routesHere.length ? `<h2>GPX routes here</h2><ul class="list">${routesHere.map
   });
 }
 
-// CAI organizations: verified G1 stays noindex; G2 receives an HTML dossier.
-// Read only an explicitly published release. Incomplete, disputed and G0
-// records can never leak into SEO or the generated sitemap.
-const caiOrganizationPath=join(DATA,'atlas','cai-organizations-v1.json');
-const caiOrganizationRelease=existsSync(caiOrganizationPath)?readJson(caiOrganizationPath):null;
-const caiOrganizations=caiOrganizationRelease?.releaseChannel==='CAI_ORGANIZATIONS_G1_G2'&&
-  caiOrganizationRelease.isPublished===true&&Array.isArray(caiOrganizationRelease.entities)
-  ?caiOrganizationRelease.entities.filter(e=>
-    e.kind==='organization' && ['cai_section','cai_subsection'].includes(e.subtype)&&
-    e.quality?.publishable===true&&['G1','G2'].includes(e.quality.gate)&&
-    /^org:cai:(?:sezione|sottosezione):[0-9]{4,15}$/.test(e.organizationId)&&
-    /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(e.slug||''))
-  :[];
-if(new Set(caiOrganizations.map(e=>e.slug)).size!==caiOrganizations.length||
-   new Set(caiOrganizations.map(e=>e.organizationId)).size!==caiOrganizations.length)
-  throw Error('CAI organization slug/source identity collision');
+// Render CAI organizations after page() is defined.
 const caiG2=e=>e.quality?.gate==='G2'&&e.quality.seoIndexable===true&&
   e.quality.sourceEditorialVerified===true&&
   typeof e.description==='string'&&e.description.length>=150&&
