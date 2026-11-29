@@ -18,7 +18,8 @@ from pathlib import Path
 import re
 import time
 from urllib.parse import urljoin, urlsplit
-from urllib.request import Request, urlopen
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, build_opener, HTTPRedirectHandler
 
 HOST="www.vieferrate.it"
 ROOT="https://"+HOST
@@ -184,8 +185,11 @@ def parse_detail(html):
     }
 
 
-def build(index_html,details,*,captured_at):
-    """Fail closed: caller has already validated *every* fetched source page."""
+def build(index_html,details,*,captured_at,blocked=None):
+    """All index IDs must be accounted for, including unavailable details."""
+    blocked=blocked or {}
+    if set(details) & set(blocked):
+        raise ValueError("Same source cannot be both fetched and unavailable")
     all_rows={}
     for relative in INDEXES:
         page=ROOT+relative
@@ -198,12 +202,23 @@ def build(index_html,details,*,captured_at):
                 raise ValueError("Source collision")
     if not 40 <= len(all_rows) <= MAX_LINKS:
         raise ValueError("Unexpected number of full-index source documents")
+    if (not set(details).issubset(all_rows) or not set(blocked).issubset(all_rows)
+        or len(details)+len(blocked)!=len(all_rows)):
+        raise ValueError("Incomplete or foreign details census")
     records=[]
     for url,row in sorted(all_rows.items()):
-        if url not in details:raise ValueError("Incomplete details census: "+url)
-        d=parse_detail(details[url])
+        if url not in details and url not in blocked:
+            raise ValueError("Incomplete details census: "+url)
+        d=parse_detail(details[url]) if url in details else {
+            "sourceSectionsPresent":[],"historicalDifficultyWordsInCharacteristics":[],
+            "contentHeadingCount":0,"sourceTextCharactersExamined":0,
+            "hasApproachNarrative":False,"hasFerrataNarrative":False,
+            "hasDescentNarrative":False,
+        }
         records.append({
             **row,**d,"sourceCheckedAt":captured_at,
+            "sourceArticleDetailStatus":("validated_same_page" if url in details else "unavailable_source_detail"),
+            "sourceArticleDetailErrorType":blocked.get(url),
             "qualityGate":"G0","kind":"historical_ferrata_or_equipped_trail_article",
             "currentOperationalStatus":None,"technicalEntryExitVerified":False,
             "sourcePositionVerified":False,"sameAsOSMVerified":False,
@@ -220,6 +235,8 @@ def build(index_html,details,*,captured_at):
         "sourceIndexPages":list(map(lambda p:ROOT+p,INDEXES)),
         "sourceCheckedAt":captured_at,
         "counts":{"indexPagesFetched":3,"sourceArticlesParsed":len(records),
+                  "detailsValidated":len(details),
+                  "detailsUnavailable":len(blocked),
                   "withApproachNarrative":stats["AVVICINAMENTO"],
                   "withFerrataNarrative":stats["LA FERRATA"],
                   "withDescentNarrative":stats["DISCESA"],
@@ -228,13 +245,22 @@ def build(index_html,details,*,captured_at):
     }
 
 
+class BoundedRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        try:
+            approved_url(newurl)
+        except ValueError:
+            raise ValueError("External or non-source redirect denied") from None
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 def retrieve(url):
     url=approved_url(url)
     req=Request(url,headers={
         "User-Agent":"CimaBecco-HistoricFerrataSource/1.0 (https://www.cimabecco.it)",
         "Accept":"text/html",
     })
-    with urlopen(req,timeout=35) as resp:
+    with build_opener(BoundedRedirect()).open(req,timeout=35) as resp:
         if resp.status!=200 or approved_url(resp.geturl())!=url:
             raise ValueError("Unexpected source HTTP response or redirect")
         data=resp.read(MAX_HTML+1)
@@ -256,11 +282,17 @@ def fetch_all(delay=0.35):
             all_urls.add(row["sourceUrl"])
     if not 40 <= len(all_urls) <= MAX_LINKS:
         raise ValueError("Unexpected index breadth, do not attempt empty scrape")
-    details={}
+    details,blocked={},{}
     for ix,url in enumerate(sorted(all_urls),1):
-        details[url]=retrieve(url)
+        try:
+            details[url]=retrieve(url)
+        except (HTTPError,URLError,ValueError,TimeoutError,OSError) as exc:
+            # Preserve all source ID/URL pairs from the verified index; a legacy
+            # redirect or 404 must not erase the rest of the nationwide census.
+            # No external redirect is followed and no URL/error text is logged.
+            blocked[url]=type(exc).__name__
         if ix!=len(all_urls):time.sleep(delay)
-    return index,details
+    return index,details,blocked
 
 
 def main():
@@ -274,8 +306,9 @@ def main():
     repo=Path(__file__).resolve().parents[1]
     if not out.is_relative_to((repo/"build").resolve()):
         raise SystemExit("Raw historic-source review may write only under build/")
-    index,details=fetch_all(args.delay)
-    doc=build(index,details,captured_at=datetime.now(timezone.utc).isoformat())
+    index,details,blocked=fetch_all(args.delay)
+    doc=build(index,details,blocked=blocked,
+              captured_at=datetime.now(timezone.utc).isoformat())
     out.parent.mkdir(parents=True,exist_ok=True)
     out.write_text(json.dumps(doc,ensure_ascii=False,sort_keys=True,indent=2)+"\n",
                    encoding="utf-8")
