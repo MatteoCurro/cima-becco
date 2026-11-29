@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from audit_ferrata_legacy_routes_g0_v1 import CHANNEL as LEGACY_CHANNEL
 from audit_ferrata_osm_physical_ways_g0_v1 import (
     CHANNEL, api_url, physical_ferrata, parse_relation_full, run_audit,
-    _component_groups, matching,
+    _component_groups,
 )
 
 FIXTURE = b'''<?xml version="1.0" encoding="UTF-8"?>
