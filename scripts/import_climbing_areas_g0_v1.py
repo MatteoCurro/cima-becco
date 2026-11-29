@@ -254,10 +254,14 @@ def normalize_batch(osm_payload, openbeta_payload, retrieved_at):
                 continue
             parent["relations"].append({"type": "contains", "targetId": child["id"],
                 "sourceId": parent["id"], "method": "osm_relation_member_role",
-                "verifiedForPublication": False})
+                "verifiedForPublication": False,
+                "sourceUrl": parent["source"]["url"], "licence": LICENCES["osm"],
+                "retrievedAt": retrieved_at})
             child["relations"].append({"type": "part_of", "targetId": parent["id"],
                 "sourceId": parent["id"], "method": "osm_relation_member_role",
-                "verifiedForPublication": False})
+                "verifiedForPublication": False,
+                "sourceUrl": parent["source"]["url"], "licence": LICENCES["osm"],
+                "retrievedAt": retrieved_at})
             linked += 1
     areas = ((openbeta_payload or {}).get("data") or {}).get("areas") or []
     for area in areas:
@@ -301,6 +305,23 @@ def write_json(path, value):
                     encoding="utf-8")
 
 
+def minimal_osm_snapshot(payload):
+    """Retain source facts without OSM mapper usernames, user IDs or changesets."""
+    allowed = ("type", "id", "lat", "lon", "center", "timestamp",
+               "version", "tags", "members")
+    return {"elements": [{k: item[k] for k in allowed if k in item}
+                         for item in payload.get("elements", [])]}
+
+
+def minimal_openbeta_snapshot(payload):
+    """Only the area fields queried from OpenBeta; no images or user data."""
+    allowed = ("uuid", "area_name", "pathTokens", "metadata")
+    return {"data": {"areas": [
+        {k: item[k] for k in allowed if k in item}
+        for item in (payload.get("data") or {}).get("areas", [])
+    ]}}
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--bbox", default=",".join(str(x) for x in BBOX))
@@ -310,7 +331,7 @@ def main():
     cli.add_argument("--fixture-osm", type=Path)
     cli.add_argument("--fixture-openbeta", type=Path)
     cli.add_argument("--retrieved-at", help="fixed ISO timestamp for reproducible offline tests")
-    cli.add_argument("--output", type=Path, default=Path("staging/climbing-areas-g0-v1"))
+    cli.add_argument("--output", type=Path, default=Path("build/climbing-areas-g0-v1"))
     args = cli.parse_args()
     try:
         bbox = parse_bbox(args.bbox)
@@ -349,6 +370,10 @@ def main():
     if not records:
         raise RuntimeError("No normalized climbing areas. Check source, scope or schema.")
     args.output.mkdir(parents=True, exist_ok=True)
+    if osm_payload is not None:
+        write_json(args.output / "raw-osm-minimal.json", minimal_osm_snapshot(osm_payload))
+    if openbeta_payload is not None:
+        write_json(args.output / "raw-openbeta-areas.json", minimal_openbeta_snapshot(openbeta_payload))
     write_json(args.output / "normalized.json", {"schemaVersion": 1, "records": records})
     write_json(args.output / "review.json", {"schemaVersion": 1, "entries": review})
     write_json(args.output / "report.json", report)
