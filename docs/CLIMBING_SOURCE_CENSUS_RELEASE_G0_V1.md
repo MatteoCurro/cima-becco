@@ -23,9 +23,9 @@ Ogni record deve avere ID OSM `osm:type:id` oppure UUID OpenBeta, URL del provid
 Workflow `.github/workflows/release-climbing-source-census-g0-v1.yml`:
 
 - PR: unit test offline e verifica della pipeline, nessuna scrittura su main.
-- All'integrazione del file workflow su `main`: avvio iniziale tramite trigger push mirato.
+- All'integrazione del file workflow su `main`: avvio del lotto corrente tramite trigger push mirato. Per lotti nuovi si cambia il perimetro soltanto dopo il pilot live verificato.
 - Successivamente: martedì 05:17 UTC, oltre a `workflow_dispatch`; nessuna interrogazione giornaliera e nessuna fonte ricontrollata ogni ora.
-- Dopo test, acquisizione live delimitata sulla bbox Arco/Sarca (OSM) e 25 aree terminali OpenBeta Italia; gate minimo 5 record OSM e 10 OpenBeta per bloccare fonti degradate. Le celle successive di Val di Mello, Cadore e altre aree sono previste dalla PR #108 soltanto dopo il collaudo autonomo. Errori 429/502/timeouts → esito rosso e mantenimento dell'ultima release nel repository pubblico.
+- **Secondo lotto dopo il primo rilascio:** lo stesso job riusa `import_climbing_coverage_g0_v1.py` (ora in `main`) per due celle OSM verificate in live, **Arco/Sarca e Val di Mello**, e due pagine OpenBeta da 25 record con offset dichiarati (massimo 50 record richiesti, non necessariamente 50 accettati). Il gate richiede 4 batch completi, almeno 5 record OSM osservati, almeno 20 OpenBeta e almeno 25 G0 normalizzati. La fonte non disponibile, un batch parziale o una regressione bloccano tutto il rilascio: i record pubblici precedenti rimangono intatti. L'espansione successiva a Cadore, Brenta e Gran Paradiso richiederà i propri controlli per cella, senza attribuire completezza geografica. Errori 429/502/timeouts → esito rosso e mantenimento dell'ultima release nel repository pubblico.
 - Job di publish con `contents:write`, `actions:write` solo dopo gate, commit del **solo JSON di catalogo** se differisce, dispatch esplicito del deploy Pages tramite `gh workflow run deploy.yml --ref main` perché i push del `GITHUB_TOKEN` non avviano automaticamente altri workflow. Gli artefatti G0 audit sono conservati 14 giorni, nessun dato utente.
 - In caso di variazione concorrente `main`, push non-fast-forward deve fallire senza sovrascritture. Non forzare mai.
 
