@@ -1,6 +1,6 @@
 {
   "schemaVersion": "cai-organizations-g1-g2-v1",
-  "generatedAt": "2026-11-29T07:13:38+00:00",
+  "generatedAt": "2026-11-29T07:14:30+00:00",
   "releaseChannel": "CAI_ORGANIZATIONS_G1_G2",
   "isPublished": true,
   "releaseAudit": {
@@ -19,21 +19,21 @@
       "aliases": [],
       "contacts": [
         {
-          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "checkedAt": "2026-11-29T07:14:26+00:00",
           "sourceId": "cai:sezione:9220004",
           "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220004&tipo=sezione",
           "type": "email",
           "value": "vicenza@cai.it"
         },
         {
-          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "checkedAt": "2026-11-29T07:14:26+00:00",
           "sourceId": "cai:sezione:9220004",
           "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220004&tipo=sezione",
           "type": "pec",
           "value": "vicenza@pec.cai.it"
         },
         {
-          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "checkedAt": "2026-11-29T07:14:26+00:00",
           "sourceId": "cai:sezione:9220004",
           "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220004&tipo=sezione",
           "type": "telefono",
@@ -49,7 +49,7 @@
           "confidence": "official_record_unreconciled",
           "licence": null,
           "method": "reported",
-          "retrievedAt": "2026-11-29T07:13:34+00:00",
+          "retrievedAt": "2026-11-29T07:14:26+00:00",
           "sourceId": "cai:sezione:9220004",
           "sourceUpdatedAt": null,
           "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220004&tipo=sezione",
@@ -60,7 +60,7 @@
           "confidence": "official_record_unreconciled",
           "licence": null,
           "method": "reported",
-          "retrievedAt": "2026-11-29T07:13:34+00:00",
+          "retrievedAt": "2026-11-29T07:14:26+00:00",
           "sourceId": "cai:sezione:9220004",
           "sourceUpdatedAt": null,
           "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220004&tipo=sezione",
@@ -74,7 +74,7 @@
           "CONTRA' PORTA SANTA LUCIA 95",
           "VICENZA - 36100 (VI)"
         ],
-        "checkedAt": "2026-11-29T07:13:34+00:00",
+        "checkedAt": "2026-11-29T07:14:26+00:00",
         "geo": null,
         "officeType": "legal_office_reported",
         "sourceId": "cai:sezione:9220004",
@@ -110,7 +110,7 @@
         "evidenceUrl": "https://www.cai.it/wp-content/uploads/2024/11/Impaginato-Bilancio-WEB-pagine-singole.pdf",
         "licence": null,
         "provider": "cai",
-        "retrievedAt": "2026-11-29T07:13:34+00:00",
+        "retrievedAt": "2026-11-29T07:14:26+00:00",
         "sourceId": "cai:sezione:9220004",
         "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220004&tipo=sezione",
         "officialSiteUrl": "https://organizzazione.cai.it/sez-vicenza/"
@@ -133,7 +133,7 @@
       ],
       "websites": [
         {
-          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "checkedAt": "2026-11-29T07:14:26+00:00",
           "sourceId": "cai:sezione:9220004",
           "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220004&tipo=sezione",
           "url": "http://www.caivicenza.it"
@@ -213,7 +213,7 @@
           "datePrecision": "datetime",
           "startsAt": null,
           "endsAt": null,
-          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "checkedAt": "2026-11-29T07:14:26+00:00",
           "status": "source_reported_unverified_current",
           "shortSummary": null,
           "heroMedia": null
@@ -229,7 +229,7 @@
           "datePrecision": "datetime",
           "startsAt": null,
           "endsAt": null,
-          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "checkedAt": "2026-11-29T07:14:26+00:00",
           "status": "source_reported_unverified_current",
           "shortSummary": null,
           "heroMedia": null
@@ -245,7 +245,7 @@
           "datePrecision": "datetime",
           "startsAt": null,
           "endsAt": null,
-          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "checkedAt": "2026-11-29T07:14:26+00:00",
           "status": "source_reported_unverified_current",
           "shortSummary": null,
           "heroMedia": null
@@ -261,7 +261,7 @@
           "datePrecision": "datetime",
           "startsAt": null,
           "endsAt": null,
-          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "checkedAt": "2026-11-29T07:14:26+00:00",
           "status": "source_reported_unverified_current",
           "shortSummary": null,
           "heroMedia": null
@@ -277,7 +277,7 @@
           "datePrecision": "datetime",
           "startsAt": null,
           "endsAt": null,
-          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "checkedAt": "2026-11-29T07:14:26+00:00",
           "status": "source_reported_unverified_current",
           "shortSummary": null,
           "heroMedia": null
@@ -293,7 +293,7 @@
           "datePrecision": "datetime",
           "startsAt": null,
           "endsAt": null,
-          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "checkedAt": "2026-11-29T07:14:26+00:00",
           "status": "source_reported_unverified_current",
           "shortSummary": null,
           "heroMedia": null
@@ -309,7 +309,7 @@
           "datePrecision": "datetime",
           "startsAt": null,
           "endsAt": null,
-          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "checkedAt": "2026-11-29T07:14:26+00:00",
           "status": "source_reported_unverified_current",
           "shortSummary": null,
           "heroMedia": null
@@ -325,7 +325,7 @@
           "datePrecision": "datetime",
           "startsAt": null,
           "endsAt": null,
-          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "checkedAt": "2026-11-29T07:14:26+00:00",
           "status": "source_reported_unverified_current",
           "shortSummary": null,
           "heroMedia": null
@@ -341,7 +341,7 @@
           "datePrecision": "datetime",
           "startsAt": null,
           "endsAt": null,
-          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "checkedAt": "2026-11-29T07:14:26+00:00",
           "status": "source_reported_unverified_current",
           "shortSummary": null,
           "heroMedia": null
@@ -359,21 +359,21 @@
       "aliases": [],
       "contacts": [
         {
-          "checkedAt": "2026-11-29T07:13:31+00:00",
+          "checkedAt": "2026-11-29T07:14:23+00:00",
           "sourceId": "cai:sezione:9220008",
           "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220008&tipo=sezione",
           "type": "email",
           "value": "padova@cai.it"
         },
         {
-          "checkedAt": "2026-11-29T07:13:31+00:00",
+          "checkedAt": "2026-11-29T07:14:23+00:00",
           "sourceId": "cai:sezione:9220008",
           "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220008&tipo=sezione",
           "type": "pec",
           "value": "padova@pec.cai.it"
         },
         {
-          "checkedAt": "2026-11-29T07:13:31+00:00",
+          "checkedAt": "2026-11-29T07:14:23+00:00",
           "sourceId": "cai:sezione:9220008",
           "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220008&tipo=sezione",
           "type": "telefono",
@@ -389,7 +389,7 @@
           "confidence": "official_record_unreconciled",
           "licence": null,
           "method": "reported",
-          "retrievedAt": "2026-11-29T07:13:31+00:00",
+          "retrievedAt": "2026-11-29T07:14:23+00:00",
           "sourceId": "cai:sezione:9220008",
           "sourceUpdatedAt": null,
           "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220008&tipo=sezione",
@@ -400,7 +400,7 @@
           "confidence": "official_record_unreconciled",
           "licence": null,
           "method": "reported",
-          "retrievedAt": "2026-11-29T07:13:31+00:00",
+          "retrievedAt": "2026-11-29T07:14:23+00:00",
           "sourceId": "cai:sezione:9220008",
           "sourceUpdatedAt": null,
           "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220008&tipo=sezione",
@@ -414,7 +414,7 @@
           "Via Giovanni Gradenigo 10",
           "PADOVA - 35131 (PD)"
         ],
-        "checkedAt": "2026-11-29T07:13:31+00:00",
+        "checkedAt": "2026-11-29T07:14:23+00:00",
         "geo": null,
         "officeType": "legal_office_reported",
         "sourceId": "cai:sezione:9220008",
@@ -450,7 +450,7 @@
         "evidenceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220008&tipo=sezione",
         "licence": null,
         "provider": "cai",
-        "retrievedAt": "2026-11-29T07:13:31+00:00",
+        "retrievedAt": "2026-11-29T07:14:23+00:00",
         "sourceId": "cai:sezione:9220008",
         "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220008&tipo=sezione",
         "officialSiteUrl": "https://www.caipadova.it/sezione/"
@@ -473,7 +473,7 @@
       ],
       "websites": [
         {
-          "checkedAt": "2026-11-29T07:13:31+00:00",
+          "checkedAt": "2026-11-29T07:14:23+00:00",
           "sourceId": "cai:sezione:9220008",
           "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220008&tipo=sezione",
           "url": "http://www.caipadova.it"
@@ -587,28 +587,28 @@
       "aliases": [],
       "contacts": [
         {
-          "checkedAt": "2026-11-29T07:13:33+00:00",
+          "checkedAt": "2026-11-29T07:14:24+00:00",
           "sourceId": "cai:sezione:9220021",
           "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220021&tipo=sezione",
           "type": "email",
           "value": "mestre@cai.it"
         },
         {
-          "checkedAt": "2026-11-29T07:13:33+00:00",
+          "checkedAt": "2026-11-29T07:14:24+00:00",
           "sourceId": "cai:sezione:9220021",
           "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220021&tipo=sezione",
           "type": "pec",
           "value": "mestre@pec.cai.it"
         },
         {
-          "checkedAt": "2026-11-29T07:13:33+00:00",
+          "checkedAt": "2026-11-29T07:14:24+00:00",
           "sourceId": "cai:sezione:9220021",
           "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220021&tipo=sezione",
           "type": "telefono",
           "value": "041938198"
         },
         {
-          "checkedAt": "2026-11-29T07:13:33+00:00",
+          "checkedAt": "2026-11-29T07:14:24+00:00",
           "sourceId": "cai:sezione:9220021",
           "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220021&tipo=sezione",
           "type": "telefono",
@@ -624,7 +624,7 @@
           "confidence": "official_record_unreconciled",
           "licence": null,
           "method": "reported",
-          "retrievedAt": "2026-11-29T07:13:33+00:00",
+          "retrievedAt": "2026-11-29T07:14:24+00:00",
           "sourceId": "cai:sezione:9220021",
           "sourceUpdatedAt": null,
           "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220021&tipo=sezione",
@@ -635,7 +635,7 @@
           "confidence": "official_record_unreconciled",
           "licence": null,
           "method": "reported",
-          "retrievedAt": "2026-11-29T07:13:33+00:00",
+          "retrievedAt": "2026-11-29T07:14:24+00:00",
           "sourceId": "cai:sezione:9220021",
           "sourceUpdatedAt": null,
           "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220021&tipo=sezione",
@@ -649,7 +649,7 @@
           "VIA FIUME 47/a C.P. 211",
           "VENEZIA - 30171 (VE)"
         ],
-        "checkedAt": "2026-11-29T07:13:33+00:00",
+        "checkedAt": "2026-11-29T07:14:24+00:00",
         "geo": null,
         "officeType": "legal_office_reported",
         "sourceId": "cai:sezione:9220021",
@@ -685,7 +685,7 @@
         "evidenceUrl": "https://www.cai.it/wp-content/uploads/2024/11/Impaginato-Bilancio-WEB-pagine-singole.pdf",
         "licence": null,
         "provider": "cai",
-        "retrievedAt": "2026-11-29T07:13:33+00:00",
+        "retrievedAt": "2026-11-29T07:14:24+00:00",
         "sourceId": "cai:sezione:9220021",
         "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220021&tipo=sezione",
         "officialSiteUrl": "https://www.caimestre.it/"
@@ -708,7 +708,7 @@
       ],
       "websites": [
         {
-          "checkedAt": "2026-11-29T07:13:33+00:00",
+          "checkedAt": "2026-11-29T07:14:24+00:00",
           "sourceId": "cai:sezione:9220021",
           "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220021&tipo=sezione",
           "url": "http://www.caimestre.it"
@@ -788,7 +788,7 @@
           "datePrecision": "datetime",
           "startsAt": null,
           "endsAt": null,
-          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "checkedAt": "2026-11-29T07:14:26+00:00",
           "status": "source_reported_unverified_current",
           "shortSummary": null,
           "heroMedia": null
@@ -804,7 +804,7 @@
           "datePrecision": "datetime",
           "startsAt": null,
           "endsAt": null,
-          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "checkedAt": "2026-11-29T07:14:26+00:00",
           "status": "source_reported_unverified_current",
           "shortSummary": null,
           "heroMedia": null
@@ -820,7 +820,7 @@
           "datePrecision": "datetime",
           "startsAt": null,
           "endsAt": null,
-          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "checkedAt": "2026-11-29T07:14:26+00:00",
           "status": "source_reported_unverified_current",
           "shortSummary": null,
           "heroMedia": null
@@ -836,7 +836,7 @@
           "datePrecision": "datetime",
           "startsAt": null,
           "endsAt": null,
-          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "checkedAt": "2026-11-29T07:14:26+00:00",
           "status": "source_reported_unverified_current",
           "shortSummary": null,
           "heroMedia": null
@@ -852,7 +852,7 @@
           "datePrecision": "datetime",
           "startsAt": null,
           "endsAt": null,
-          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "checkedAt": "2026-11-29T07:14:26+00:00",
           "status": "source_reported_unverified_current",
           "shortSummary": null,
           "heroMedia": null
@@ -868,7 +868,7 @@
           "datePrecision": "datetime",
           "startsAt": null,
           "endsAt": null,
-          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "checkedAt": "2026-11-29T07:14:26+00:00",
           "status": "source_reported_unverified_current",
           "shortSummary": null,
           "heroMedia": null
@@ -884,7 +884,7 @@
           "datePrecision": "datetime",
           "startsAt": null,
           "endsAt": null,
-          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "checkedAt": "2026-11-29T07:14:26+00:00",
           "status": "source_reported_unverified_current",
           "shortSummary": null,
           "heroMedia": null
@@ -900,7 +900,7 @@
           "datePrecision": "datetime",
           "startsAt": null,
           "endsAt": null,
-          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "checkedAt": "2026-11-29T07:14:26+00:00",
           "status": "source_reported_unverified_current",
           "shortSummary": null,
           "heroMedia": null
