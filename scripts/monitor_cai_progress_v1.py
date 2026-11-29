@@ -10,7 +10,6 @@ from datetime import datetime, timedelta, timezone
 import json
 import os
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 REPO = "MatteoCurro/cima-becco"
@@ -34,8 +33,12 @@ def decision(runs, now):
                      and r.get("name") == G0]
     g2_candidates = [r for r in scope if r.get("head_branch") == CAI_BRANCH
                      and r.get("name") == G2]
-    g0 = latest(g0_candidates, G0)
-    g2 = latest(g2_candidates, G2)
+    # A newer redundant G0 re-import may be queued for a long time.
+    # Do not discard an independently completed, still auditable 533 G0 run.
+    g0 = latest([r for r in g0_candidates if r.get("conclusion") == "success"
+                 and r.get("status") == "completed"], G0) or latest(g0_candidates, G0)
+    g2 = latest([r for r in g2_candidates if r.get("conclusion") == "success"
+                 and r.get("status") == "completed"], G2) or latest(g2_candidates, G2)
     if not g0 or not g2:
         return {"action": "wait", "reason": "CAI G0/G2 runs not both found"}
     if g0.get("status") != "completed" or g2.get("status") != "completed":
@@ -84,7 +87,30 @@ def main():
     runs = data.get("workflow_runs", [])
     if not isinstance(runs, list):
         raise RuntimeError("Malformed workflow runs response")
+    # Preserve a pinned, fully audited national snapshot even after GitHub's
+    # first 100 recent workflow runs no longer include it (14-day artifacts).
+    for run_id, expected in ((46240238608, G0), (46243667311, G2)):
+        if not any(r.get("name") == expected and r.get("status") == "completed"
+                   and r.get("conclusion") == "success"
+                   and r.get("head_branch") == CAI_BRANCH for r in runs):
+            pinned = api("GET", "/actions/runs/" + str(run_id), token)
+            if (pinned.get("name") == expected and pinned.get("status") == "completed"
+                    and pinned.get("conclusion") == "success"):
+                runs.append(pinned)
     next_action = decision(runs, datetime.now(timezone.utc))
+    if next_action["action"] == "dispatch_g1":
+        # A green run is insufficient: the actual 533-identity artifact must
+        # still be downloadable. Validate before queuing 11 source checks.
+        artifact_data = api("GET", "/actions/runs/" + next_action["g0RunId"] + "/artifacts", token)
+        has_full_source = any(
+            a.get("name") == "cai-current-533-g0-national-qa-and-g2-gaps"
+            and a.get("expired") is False
+            for a in artifact_data.get("artifacts", [])
+        )
+        if not has_full_source:
+            next_action = {"action": "blocked",
+                           "reason": "Verified G0 artifact missing/expired; do not dispatch",
+                           "g0RunId": next_action["g0RunId"]}
     print(json.dumps(next_action, ensure_ascii=False))
     if next_action["action"] == "dispatch_g1" and not opts.dry_run:
         api("POST", "/actions/workflows/" + SITE_WORKFLOW + "/dispatches",
@@ -94,8 +120,8 @@ def main():
     if summary:
         with open(summary, "a", encoding="utf-8") as output:
             output.write("### CAI nazionale — progress watch\n\n" +
-                         "\`\`\`json\n" + json.dumps(next_action, ensure_ascii=False, indent=2) +
-                         "\n\`\`\`\n")
+                         "```json\n" + json.dumps(next_action, ensure_ascii=False, indent=2) +
+                         "\n```\n")
     # Important: blocked prerequisites do not fail all nightly imports.
 
 if __name__ == "__main__":
