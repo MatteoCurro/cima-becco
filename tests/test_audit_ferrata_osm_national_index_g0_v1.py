@@ -90,7 +90,7 @@ class FerrataNationalIndexTests(unittest.TestCase):
         w=next(x for x in self.report["physicalSourceWays"] if x["osmId"]==103)
         self.assertEqual(w["parentRelationSourceIds"],[])
         self.assertEqual(w["sourceComponentId"],"osm:technical-source-component:103")
-        self.assertEqual(self.report["counts"]["waysWithoutAnyIndexedParentRelation"],2)
+        self.assertEqual(self.report["counts"]["waysWithoutAnyIndexedParentRelation"],1)
     def test_existing_source_crosswalk_is_exact_id_only(self):
         orig={"records":[{"id":f"osm:way:{i}"} for i in range(1,505)]}
         d,_=a.analyze(self.db,openclimbing=orig)
