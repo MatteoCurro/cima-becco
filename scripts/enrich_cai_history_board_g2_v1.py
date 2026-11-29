@@ -165,6 +165,8 @@ def g2_evidence_from_verified_g1(org, fetcher=fetch_official, pause=0):
     history_url = None
     historic_body = None
     for url in history_urls[:4]:
+        if not site_scope(homepage, url):
+            continue
         if pause:
             time.sleep(pause)
         try:
@@ -185,6 +187,8 @@ def g2_evidence_from_verified_g1(org, fetcher=fetch_official, pause=0):
     for kind, (url, title) in candidates.items():
         if len(boards) >= 3:
             break
+        if not site_scope(homepage, url):
+            continue
         if pause:
             time.sleep(pause)
         try:
