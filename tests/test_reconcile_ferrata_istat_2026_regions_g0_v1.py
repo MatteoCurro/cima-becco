@@ -89,6 +89,9 @@ class IstatFerrataReviewTests(unittest.TestCase):
                          "administrative_region_consistent")
         self.assertTrue(doc["allCandidatesPreserved"])
         self.assertEqual(doc["originalCandidateCount"],3)
+        self.assertEqual(doc["consistentRegionCandidateCount"],2)
+        self.assertEqual(doc["regionalReviewPriority"],
+                         "multiple_geographically_compatible_candidates_review")
     def test_friuli_url_and_veneto_legal_are_distinct_origins(self):
         friuli=self.result["documentCandidateRegionalReview"][1]
         veneto=self.result["documentCandidateRegionalReview"][3]
@@ -124,6 +127,18 @@ class IstatFerrataReviewTests(unittest.TestCase):
         bad=deepcopy(self.graph);bad["newVerifiedCanonicalSameAs"]=1
         with self.assertRaisesRegex(ValueError,"Unverified or publishable"):
             f.analyze(bad,self.geo,self.polys,{},strict=False)
+    def test_unique_region_compatible_candidate_is_still_only_review(self):
+        d=deepcopy(self.graph)
+        d["crossSourceDocumentaryCandidates"][0]["candidatePhysicalComponents"].pop()
+        d["crossSourceDocumentaryCandidates"][0]["candidateComponentCount"]=2
+        out=f.analyze(d,self.geo,self.polys,{},strict=False)
+        veneto=out["documentCandidateRegionalReview"][0]
+        self.assertEqual(veneto["consistentRegionCandidateCount"],1)
+        self.assertEqual(veneto["regionalReviewPriority"],
+                         "single_geographically_compatible_source_candidate_not_verified")
+        self.assertFalse(veneto["identitySameAsVerified"])
+        self.assertEqual(out["counts"]["ambiguousDocumentsWithSingleRegionConsistentCandidate"],1)
+
     def test_istat_2026_regional_shapefile_zip_with_wgs84_crs(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp)
