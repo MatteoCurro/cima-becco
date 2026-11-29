@@ -74,6 +74,22 @@ class FerrataRelationsTests(unittest.TestCase):
         self.assertFalse(ref["publishAsAtlasRelation"])
         self.assertFalse(biv["publishAsAtlasRelation"])
 
+    def test_cai_fact_alias_links_named_support_place_only_as_review(self):
+        cats = self.empty_catalogues()
+        cai = self.target("Rifugio Alpino Don Zio", "refuge", "cai:921800152")
+        cai["facts"] = {"aliases": {"value": "Rifugio Don Zio",
+                                    "sourceUrl": "https://www.cai.it/"}}
+        cats["refuge"] = {
+            "schemaVersion": "1.1", "releaseChannel": "OSM_CAI_REFUGES",
+            "entities": [cai],
+        }
+        result = rel.build(self.source(), cats, checked_at="static")
+        row = next(x for x in result["sourceMentionRows"] if x["sourceName"] == "Rifugio Don Zio")
+        self.assertEqual(row["matchStatus"], "one_exact_name_candidate")
+        self.assertEqual(row["candidates"][0]["targetId"], "cai:921800152")
+        self.assertFalse(row["candidates"][0]["identityVerified"])
+        self.assertFalse(row["publishAsAtlasRelation"])
+
     def test_current_osm_cai_refuge_release_schema_is_also_candidate_only(self):
         cats = self.empty_catalogues()
         cats["refuge"] = {
