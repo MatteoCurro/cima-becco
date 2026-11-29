@@ -18,16 +18,16 @@ def registry():
 
 
 class FerrataDossiersTests(unittest.TestCase):
-    def test_nine_official_identities_promote_to_informational_g2(self):
+    def test_seventeen_official_identities_promote_to_informational_g2(self):
         release=assemble(registry())
         self.assertEqual(release["releaseChannel"], CHANNEL)
         self.assertTrue(release["isPublished"])
-        self.assertEqual(release["counts"]["identityG1Verified"],9)
-        self.assertEqual(release["counts"]["informativeG2Published"],9)
+        self.assertEqual(release["counts"]["identityG1Verified"],17)
+        self.assertEqual(release["counts"]["informativeG2Published"],17)
         self.assertEqual(release["counts"]["technicalRouteGeometriesVerified"],0)
         self.assertEqual(release["counts"]["currentOpenStatusVerified"],0)
-        self.assertEqual(len({p["slug"] for p in release["entities"]}),9)
-        self.assertEqual(len({p["sourceIds"]["valGardenaOutdoor"] for p in release["entities"]}),9)
+        self.assertEqual(len({p["slug"] for p in release["entities"]}),17)
+        self.assertEqual(len({(p["sources"][0]["id"]) for p in release["entities"]}),17)
         for p in release["entities"]:
             self.assertEqual(p["quality"]["gate"],"G2")
             self.assertEqual(p["quality"]["identityGatePassed"],"G1")
@@ -160,6 +160,40 @@ class FerrataDossiersTests(unittest.TestCase):
         doc["knownAlternativeTourSources"][0]["publishedAsSeparateFerrata"] = True
         with self.assertRaises(ValueError):
             assemble(doc)
+
+    def test_trentino_source_identity_low_altitude_and_dual_grade_preserved(self):
+        release=assemble(registry())
+        tr=[e for e in release["entities"] if "visitTrentinoTour" in e["sourceIds"]]
+        self.assertEqual(len(tr),8)
+        self.assertEqual(len({e["sourceIds"]["visitTrentinoTour"] for e in tr}),8)
+        self.assertTrue(all(e["sources"][0]["url"].startswith(
+            "https://www.visittrentino.info/it/guida/tour/") for e in tr))
+        self.assertTrue(all(e["geo"]["point"]["role"]=="official_route_reference_not_ferrata_entry" for e in tr))
+        self.assertEqual(next(e for e in tr if e["slug"]=="rio-sallagoni")[
+            "technicalDifficulty"]["sourceGradeVerbatim"],"C T6")
+        self.assertEqual(next(e for e in tr if e["slug"]=="colodri-colt")[
+            "technicalDifficulty"]["sourceGradeVerbatim"],"A/B T5")
+        self.assertEqual(next(e for e in tr if e["slug"]=="rino-pisetta-dain-piccolo")[
+            "technicalDifficulty"]["originalValue"],"E")
+        self.assertEqual(next(e for e in tr if e["slug"]=="amicizia-cima-sat")[
+            "reportedWholeTour"]["lossM"]["value"],46)
+        self.assertEqual(release["counts"]["nonduplicatedAlternativeTourDocuments"],2)
+        self.assertNotIn("8270049",{e["sourceIds"].get("visitTrentinoTour") for e in tr})
+        self.assertFalse(any(e["quality"]["technicalRouteGeometryVerified"] for e in tr))
+
+    def test_visittrentino_url_kind_and_grade_fail_closed(self):
+        doc=registry()
+        item=next(e for e in doc["entities"] if e["slug"]=="rio-sallagoni")
+        item["officialUrl"]="https://evil.example/it/guida/tour/via-ferrata-rio-sallagoni_tour_10449288"
+        with self.assertRaises(ValueError):assemble(doc)
+        doc=registry()
+        item=next(e for e in doc["entities"] if e["slug"]=="rio-sallagoni")
+        item["technicalDifficulty"]["sourceGradeVerbatim"]="C T9"
+        with self.assertRaises(ValueError):assemble(doc)
+        doc=registry()
+        item=next(e for e in doc["entities"] if e["slug"]=="rino-pisetta-dain-piccolo")
+        item["geo"]["lat"]=0
+        with self.assertRaises(ValueError):assemble(doc)
 
     def test_osm_relation_candidate_not_a_verified_crosswalk(self):
         release=assemble(registry())
