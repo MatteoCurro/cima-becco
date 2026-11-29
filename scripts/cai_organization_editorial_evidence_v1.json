@@ -117,7 +117,26 @@
           "checkedAt": "2026-11-29T09:00:00+01:00"
         }
       ],
-      "boardItems": [],
+      "boardItems": [
+        {
+          "organizerOrganizationId": "org:cai:sezione:9220021",
+          "category": "news",
+          "title": "Programma sezionale 2027",
+          "sourceUrl": "https://www.caimestre.it/programma-sezionale-2027/",
+          "publishedOn": "2026-11-28",
+          "checkedAt": "2026-11-29T09:00:00+01:00",
+          "sourceMethod": "official_section_page"
+        },
+        {
+          "organizerOrganizationId": "org:cai:sezione:9220021",
+          "category": "course_announcement",
+          "title": "Aperte le iscrizioni al corso SA1 di sci alpinismo 2027",
+          "sourceUrl": "https://www.caimestre.it/aperte-le-iscrizioni-al-corso-sa1-sci-alpinismo-2027/",
+          "publishedOn": "2026-11-26",
+          "checkedAt": "2026-11-29T09:00:00+01:00",
+          "sourceMethod": "official_section_page"
+        }
+      ],
       "courseListings": [],
       "media": [],
       "relations": [],
@@ -159,7 +178,26 @@
           "checkedAt": "2026-11-29T09:00:00+01:00"
         }
       ],
-      "boardItems": [],
+      "boardItems": [
+        {
+          "organizerOrganizationId": "org:cai:sezione:9220004",
+          "category": "course_announcement",
+          "title": "Corsi Scuola Conforto: stagione 2026-2027",
+          "sourceUrl": "https://organizzazione.cai.it/sez-vicenza/2026/11/corsi-scuola-conforto/",
+          "publishedOn": "2026-11-13",
+          "checkedAt": "2026-11-29T09:00:00+01:00",
+          "sourceMethod": "official_section_page"
+        },
+        {
+          "organizerOrganizationId": "org:cai:sezione:9220004",
+          "category": "news",
+          "title": "Giovedì 3 dicembre: Nivologia e incidenti da valanga",
+          "sourceUrl": "https://organizzazione.cai.it/sez-vicenza/",
+          "publishedOn": "2026-11-17",
+          "checkedAt": "2026-11-29T09:00:00+01:00",
+          "sourceMethod": "official_section_page"
+        }
+      ],
       "courseListings": [],
       "media": [],
       "relations": [],
