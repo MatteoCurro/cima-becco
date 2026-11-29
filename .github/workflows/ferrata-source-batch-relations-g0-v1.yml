@@ -1,0 +1,116 @@
+name: Ferrate - batch source families and typed Atlas relations G0
+
+on:
+  push:
+    branches:
+      - main
+      - 'feat/ferrata-batch-source-discovery-relations-*'
+    paths:
+      - 'scripts/audit_ferrata_atlas_relations_g0_v1.py'
+      - 'scripts/discover_ferrata_source_families_g0_v1.py'
+      - 'scripts/ferrata_source_families_g0_v1.json'
+      - 'tests/test_ferrata_batch_source_relations_g0_v1.py'
+      - '.github/workflows/ferrata-source-batch-relations-g0-v1.yml'
+      - 'public/data/atlas/ferrata-dossiers-v1.json'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/audit_ferrata_atlas_relations_g0_v1.py'
+      - 'scripts/discover_ferrata_source_families_g0_v1.py'
+      - 'scripts/ferrata_source_families_g0_v1.json'
+      - 'tests/test_ferrata_batch_source_relations_g0_v1.py'
+      - '.github/workflows/ferrata-source-batch-relations-g0-v1.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ferrata-source-batch-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Source family, named-place census, ID, ambiguity and no-routing gates
+        run: |
+          python -m unittest discover -s tests -p 'test_ferrata_batch_source_relations_g0_v1.py' -v
+          python -m compileall -q scripts/audit_ferrata_atlas_relations_g0_v1.py scripts/discover_ferrata_source_families_g0_v1.py
+
+  source-family-indexes:
+    if: github.event_name != 'pull_request'
+    needs: contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Source-only catalogue index read from 3 official family pages
+        run: python scripts/discover_ferrata_source_families_g0_v1.py --min-families 2
+      - name: No physical identity promotion or existing importer mutation
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("build/via-ferrata-g0/official-family-discovery/review.json").read_text())
+          assert d["qualityGate"]=="G0" and d["isPublished"] is False
+          assert d["counts"]["familiesAttempted"]==3
+          assert d["counts"]["familiesRead"]>=2
+          assert d["counts"]["newG2Ferratas"]==0
+          assert d["counts"]["verifiedTechnicalRoutes"]==0
+          assert not d["routingAllowed"] and d["noAutoPromotion"]
+          assert all(not row["singlePhysicalFerrataVerified"] for row in d["candidates"])
+          print("Live source families:",d["counts"])
+          PY
+          test -z "$(git status --porcelain -- public/ src/)"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ferrata-source-family-indexes-g0
+          path: build/via-ferrata-g0/official-family-discovery
+          retention-days: 14
+          if-no-files-found: warn
+
+  cross-atlas-graph-review:
+    needs: contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Join documented places to existing canonical entity IDs and SAT references
+        run: python scripts/audit_ferrata_atlas_relations_g0_v1.py --min-official 17
+      - name: No false semantic routing, no missing named places, no graph mutation
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("build/via-ferrata-g0/atlas-relation-evidence/review.json").read_text())
+          c=d["counts"]
+          assert d["qualityGate"]=="G0" and not d["isPublished"]
+          assert c["ferrataG2SourceDossiers"]==17
+          assert c["sourceNamedPlaceMentions"]==74
+          assert c["verifiedSemanticAtlasRelations"]==c["publishedNewAtlasRelations"]==0
+          assert c["oneExactNameCandidate"]+c["ambiguousNamesToReview"]+c["unresolvedMissingTargets"]==74
+          assert all(not row["publishAsAtlasRelation"] and not row["routingAllowed"] and not row["sameAtlasEntityVerified"]
+                     for row in d["sourceMentionRows"])
+          print("Live Atlas ferrata place crosswalk:",c)
+          PY
+          test -z "$(git status --porcelain -- public/ src/)"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ferrata-atlas-typed-graph-review-g0
+          path: build/via-ferrata-g0/atlas-relation-evidence
+          retention-days: 14
+          if-no-files-found: warn
