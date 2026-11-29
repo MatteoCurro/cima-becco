@@ -97,6 +97,29 @@ class CaiSubsectionDiscoveryTests(unittest.TestCase):
                          [("SERRE CALABRE", "Catanzaro")])
         self.assertEqual(entries_from_html("<p>Le Sezioni e Sottosezioni</p>", src), [])
 
+    def test_calabria_format_character_and_full_section_label_are_visible_evidence(self):
+        src = dict(CALABRIA, explicitLabelWitnesses=[
+            "SOTTOSEZIONE SERRE CALABRE (Sez. di Catanzaro)"])
+        html = ('<p>SOTTOSEZIONE\\u200b di <strong>SERRE CALABRE</strong>'
+                ' <small>(sezione di Catanzaro)</small></p>')
+        rows = entries_from_html(html, src)
+        self.assertEqual([(x["name"], x["parentName"]) for x in rows],
+                         [("SERRE CALABRE", "Catanzaro")])
+        doc = build([src], {src["url"]: html}, AT)
+        self.assertEqual(doc["quality"]["candidateCount"], 1)
+        self.assertFalse(doc["publishable"])
+        self.assertIsNone(doc["subsections"][0]["sourceIds"]["cai"])
+
+    def test_calabria_witness_cannot_join_unrelated_source_blocks(self):
+        src = dict(CALABRIA, explicitLabelWitnesses=[
+            "SOTTOSEZIONE SERRE CALABRE (Sez. di Catanzaro)"])
+        wrong_parent = ('<p>Sottosezione Serre Calabre (Sezione di Cosenza)</p>')
+        self.assertEqual(entries_from_html(wrong_parent, src), [])
+        unrelated = ('<p>Sottosezione Serre Calabre, notizia e informazioni'
+                     ' sulle escursioni e sul turismo locale</p>'
+                     '<p>Sezione di Catanzaro</p>')
+        self.assertEqual(entries_from_html(unrelated, src), [])
+
     def test_all_candidates_remain_nonpublishable_and_uncoded(self):
         sources = [SAT, BRESCIA, CALABRIA]
         htmls = {SAT["url"]: SAT_HTML, BRESCIA["url"]: BRESCIA_HTML,
