@@ -45,6 +45,14 @@ export interface ClimbingOsmInventoryRecord {
   routeCountReported:number|null;
   originalSourceTags?:Record<string,string>;
   sourceGradeVariants?:Record<string,string>;
+  /** OSM source geometry, [longitude,latitude] vertices; NOT pitches/approach. */
+  sourceGeometryLineCoordinates?:number[][];
+  sourceMaterialsReported?:string[];
+  sourceClimbingTypesReported?:string[];
+  sourceInclinationsReported?:string[];
+  sourceFamilyFriendlyReported?:boolean;
+  sourceRoutesWithPhotoReported?:number;
+  sourceHasImagesReported?:boolean;
   sourceDeclaredParentRelationOsmId?:number|null;
   originalMemberReferences?:{sourceId:string;roleReported:string|null}[];
   relationStatus:string;uniqueParentSourceIds:string[];
