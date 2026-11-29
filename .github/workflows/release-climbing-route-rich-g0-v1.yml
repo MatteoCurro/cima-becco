@@ -170,11 +170,14 @@ jobs:
         if: steps.gate.outputs.accepted == 'true'
         env:
           OSM: ${{ steps.osm.outcome }}
+          INVENTORY: ${{ steps.inventory.outcome }}
           OPENBETA: ${{ steps.ob.outcome }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # This is an atomic pair: the rich route projection is only published
+          # alongside the complete source inventory from the same SQLite input.
           if [[ "$OSM" == success && "$INVENTORY" == success ]]; then
             git add public/data/atlas/climbing-openclimbing-routes-source-g0-v1.json
             git add public/data/atlas/climbing-openclimbing-all-inventory-source-g0-v1.json
