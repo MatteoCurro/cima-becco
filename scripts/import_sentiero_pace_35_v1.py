@@ -50,6 +50,26 @@ def official_article_links(body,article):
             continue
         if url not in links:links.append(url)
     expected=article["stageLinksExpected"]
+    special=article.get("sourceExceptionalTour")
+    # One publisher card is linked through a second official route alias
+    # (stage 31); another has no stage number in its slug (stage 34).
+    # Accept only the *exact* independently audited original tour ID if the
+    # same link is demonstrably included in this article's own HTML.
+    if special and len(links)==expected-1:
+        id_suffix=special["sourceUrl"].rsplit("_tour_",1)[-1]
+        candidates=[]
+        for typ,label,href in parse_html(body):
+            if typ!="link" or norm(label)!="scopri il percorso":
+                continue
+            if "_tour_"+id_suffix in href:
+                original=verified_url(article["sourceUrl"],href)
+                host=urlparse(original).hostname
+                if host in ("www.visittrentino.info","visittrentino.info"):
+                    candidates.append(original)
+        if len(candidates)==1:
+            canonical=special["sourceUrl"]
+            if canonical not in links:
+                links.append(canonical)
     if len(links)!=expected:
         raise ValueError(f"Sentiero della Pace Tratta {article['trattaNumber']} expected {expected} individual tour links, found {len(links)}")
     return [{
