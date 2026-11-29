@@ -21,6 +21,20 @@ class CaischedulerTests(unittest.TestCase):
     def test_failed_or_pending_gate_does_not_dispatch(self):
         self.assertEqual(decision([run(G0,111,conclusion="failure"),run(G2,222)],NOW)["action"],"blocked")
         self.assertEqual(decision([run(G0,111,status="in_progress",conclusion=None),run(G2,222)],NOW)["action"],"wait")
+    def test_completed_national_g0_survives_newer_redundant_queue(self):
+        runs=[run(G0,111,minutes=30),run(G0,999,status="queued",
+                  conclusion=None,minutes=1),run(G2,222,minutes=20)]
+        result=decision(runs,NOW)
+        self.assertEqual(result["action"],"dispatch_g1")
+        self.assertEqual(result["g0RunId"],"111")
+
+    def test_completed_g2_survives_newer_redundant_queue(self):
+        runs=[run(G0,111,minutes=30),run(G2,222,minutes=20),
+              run(G2,888,status="queued",conclusion=None,minutes=1)]
+        result=decision(runs,NOW)
+        self.assertEqual(result["action"],"dispatch_g1")
+        self.assertEqual(result["g0RunId"],"111")
+
     def test_in_progress_site_does_not_duplicate(self):
         runs=[run(G0,111),run(G2,222),run(SITE,333,status="in_progress",conclusion=None,minutes=5)]
         self.assertEqual(decision(runs,NOW)["action"],"wait")
