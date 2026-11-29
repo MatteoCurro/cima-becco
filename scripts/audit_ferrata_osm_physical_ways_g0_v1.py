@@ -116,6 +116,7 @@ def parse_relation_full(xml, *, relation_id, source_point, captured_at=None):
     if root.tag != "osm":
         raise ValueError("Not an OSM API document")
     nodes = {}
+    node_ferrata_annotations = {}
     for el in root.findall("node"):
         sid = el.get("id")
         if sid in nodes:
@@ -127,6 +128,9 @@ def parse_relation_full(xml, *, relation_id, source_point, captured_at=None):
         if not (44 <= lat <= 48 and 8 <= lon <= 15 and math.isfinite(lat) and math.isfinite(lon)):
             raise ValueError("OSM nodes outside bounded Alpine pilot")
         nodes[sid] = (lat, lon)
+        node_tag = _attrs_tags(el).get("via_ferrata")
+        if node_tag in ("start", "end", "entrance", "exit"):
+            node_ferrata_annotations[sid] = node_tag
     if len(nodes) > MAX_NODES:
         raise ValueError("Source node count exceeds limit")
     ways = {}
@@ -203,6 +207,13 @@ def parse_relation_full(xml, *, relation_id, source_point, captured_at=None):
             "navigable": False,
         })
     recorded.sort(key=lambda item: int(item["osmWayId"]))
+    on_explicit_ways = {n for way in recorded for n in way["osmNodeIds"]}
+    node_hints = [{
+        "osmNodeId": ref, "sourceTag": node_ferrata_annotations[ref],
+        "coordinate": [round(nodes[ref][1], 7), round(nodes[ref][0], 7)],
+        "tagIsNotIndependentFieldVerification": True,
+        "technicalEntranceOrExitVerified": False,
+    } for ref in sorted(on_explicit_ways, key=int) if ref in node_ferrata_annotations]
     return {
         "osmRelationId": relation_id,
         "osmRelationSourceUrl": f"https://www.openstreetmap.org/relation/{relation_id}",
@@ -219,6 +230,7 @@ def parse_relation_full(xml, *, relation_id, source_point, captured_at=None):
         "nonExplicitDirectWayCount": len(generic),
         "nonExplicitDirectWayIdsNotRoute": generic,
         "physicalWayComponentsBySharedNodeId": _component_groups(recorded),
+        "nodeLevelEntryExitTagHintsG0": node_hints,
         "physicalWayEvidence": recorded,
         "wholeRouteGeometryAssembled": False,
         "technicalStartEndVerified": False,
@@ -331,6 +343,7 @@ def main(argv=None):
         print(json.dumps({
             "officialSlug": row["officialSlug"], "osmRelation": row["osmRelationId"],
             "physicalWayCount": row["physicalExplicitFerrataWayCount"],
+            "physicalWayIds": [x["osmWayId"] for x in row["physicalWayEvidence"]],
             "memberWayCount": row["relationDirectWayMembers"],
             "technicalComponents": len(row["physicalWayComponentsBySharedNodeId"]),
         }, sort_keys=True))
