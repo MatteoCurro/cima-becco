@@ -126,6 +126,21 @@ jobs:
             "nestedCragCandidates":audit["nestedCragsPossibleSectorsNotVerified"],
             "notVerifiedAsSectors":True
           }))
+          routes=[r for r in x["records"] if r["sourceKind"]=="route"]
+          crags=[r for r in x["records"] if r["sourceKind"] in ("crag","area")]
+          def amount(rows,key):return sum(key in row for row in rows)
+          print("ITALY_UPSTREAM_UNUSED_SOURCE_FIELDS",json.dumps({
+            "OSMrouteGeometryLines":amount(routes,"sourceGeometryLineCoordinates"),
+            "OSMrouteMaterials":amount(routes,"sourceMaterialsReported"),
+            "OSMrouteStyles":amount(routes,"sourceClimbingTypesReported"),
+            "OSMcragGeometryLines":amount(crags,"sourceGeometryLineCoordinates"),
+            "OSMcragMaterials":amount(crags,"sourceMaterialsReported"),
+            "OSMcragInclinations":amount(crags,"sourceInclinationsReported"),
+            "OSMcragFamilyIndication":amount(crags,"sourceFamilyFriendlyReported"),
+            "OSMcragHasImageFlag":amount(crags,"sourceHasImagesReported"),
+            "OSMcragRoutePhotos":amount(crags,"sourceRoutesWithPhotoReported"),
+            "g1":0,"g2":0
+          },ensure_ascii=False))
           PY
       - name: Retain import projection and QA reports (never the source SQLite)
         if: always()
@@ -208,6 +223,9 @@ jobs:
                      for x in r["records"])
           print("VERIFIED_OPENBETA_ITALY",json.dumps({
             "routes":r["recordCount"],"routesWithGrade":r["gradedRouteCount"],
+            "withFirstAscent":sum("firstAscentReported" in x for x in r["records"]),
+            "withSourceProtectionClassification":sum("safetyClassificationReported" in x
+                  for x in r["records"]),
             "inventedParentLinks":0
           }))
           PY
