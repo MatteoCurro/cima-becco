@@ -1,0 +1,207 @@
+{
+  "schemaVersion": "cai-organization-editorial-evidence-v1",
+  "notes": "Explicit official source cross-check, not a national registry; no media without documented reuse rights. Four Padova course start dates independently checked on https://www.caipadova.it/corsi/ and their individual CAI pages 2026-11-29; only date precision, no claimed course time or enrolment status. Additional Mestre and Vicenza sections were traced from exact codes in the official 2023 CAI report and from independent current official section websites. G1/G2 still require current keyed API match; absence or mismatch keeps them in review.",
+  "organizations": [
+    {
+      "organizationId": "org:cai:sezione:9220008",
+      "identityName": "Padova",
+      "identityVerified": true,
+      "headOfficeConfirmed": true,
+      "officialSiteVerified": true,
+      "sourceUrl": "https://www.caipadova.it/sezione/",
+      "checkedAt": "2026-11-29T04:36:08.749Z",
+      "historyFactsVerified": true,
+      "editorial": {
+        "description": "Fondata nel 1908, la sezione di Padova del Club Alpino Italiano ha la propria sede in via Giovanni Gradenigo 10, nella zona di Porta Portello. La sua storia è intrecciata con l'esplorazione delle Dolomiti e con la realizzazione di rifugi e ricoveri d'alta quota. Già nel 1909 venne individuata la località di Prà di Toro, presso Domegge di Cadore, per costruire un punto d'appoggio inaugurato nel 1910. Nei decenni successivi la sezione promosse iniziative legate al rifugio Olivo Sala e al rifugio Antonio Locatelli alle Tre Cime; l'archivio sezionale racconta anche la costruzione di bivacchi tra le Dolomiti e le Pale di San Martino. Oggi l'organizzazione rende disponibili sul proprio sito programmi di corsi, escursioni e notizie; date, iscrizioni e variazioni vanno sempre confermate sui canali ufficiali. I collegamenti a singoli rifugi sono riportati come rapporti gestionali o di proprietà soltanto dopo riscontro specifico e aggiornato.",
+        "history": "La fonte storica della commissione Rifugi e Bivacchi documenta la fondazione sezionale del 1908, la scelta di Prà di Toro nel 1909, l'inaugurazione del primo rifugio nel 1910 e l'attività del CAI Padova nelle Dolomiti. Le indicazioni sulla costruzione e sulla storia di rifugi e bivacchi non costituiscono automaticamente prova della gestione o proprietà attuale.",
+        "authoredOriginal": true,
+        "sourceUrl": "https://www.caipadova.it/gruppi/commissione-rifugi-e-bivacchi/storia/",
+        "checkedAt": "2026-11-29T04:36:08.749Z"
+      },
+      "boardLinks": [
+        {
+          "kind": "news",
+          "name": "Notizie della sezione",
+          "sourceUrl": "https://www.caipadova.it/news/",
+          "checkedAt": "2026-11-29T04:36:08.749Z"
+        },
+        {
+          "kind": "courses",
+          "name": "Corsi e formazione",
+          "sourceUrl": "https://www.caipadova.it/corsi/",
+          "checkedAt": "2026-11-29T04:36:08.749Z"
+        },
+        {
+          "kind": "activities",
+          "name": "Escursioni e attività",
+          "sourceUrl": "https://www.caipadova.it/escursioni/",
+          "checkedAt": "2026-11-29T04:36:08.749Z"
+        }
+      ],
+      "boardItems": [],
+      "media": [],
+      "relations": [],
+      "organizationEvents": [],
+      "courseListings": [
+        {
+          "organizationId": "org:cai:sezione:9220008",
+          "title": "1° Corso Alpinismo di Perfezionamento (A3)",
+          "startsOn": "2026-12-15",
+          "startDateSource": "official_course_directory",
+          "sourceUrl": "https://www.caipadova.it/attivita/dettaglio/corsi/1-corso-alpinismo-di-perfezionamento-a3/",
+          "checkedAt": "2026-11-29T04:36:08.749Z",
+          "registrationStatus": "unverified"
+        },
+        {
+          "organizationId": "org:cai:sezione:9220008",
+          "title": "13° Corso EAI1 - 2027",
+          "startsOn": "2027-01-21",
+          "startDateSource": "official_course_directory",
+          "sourceUrl": "https://www.caipadova.it/attivita/dettaglio/corsi/13-corso-eai1-2027/",
+          "checkedAt": "2026-11-29T04:36:08.749Z",
+          "registrationStatus": "unverified"
+        },
+        {
+          "organizationId": "org:cai:sezione:9220008",
+          "title": "55° Corso di Alpinismo (A1)",
+          "startsOn": "2027-02-02",
+          "startDateSource": "official_course_directory",
+          "sourceUrl": "https://www.caipadova.it/attivita/dettaglio/corsi/55-corso-di-alpinismo-a1/",
+          "checkedAt": "2026-11-29T04:36:08.749Z",
+          "registrationStatus": "unverified"
+        },
+        {
+          "organizationId": "org:cai:sezione:9220008",
+          "title": "3° Corso Attività Escursionistica Sociale E3 - 2027",
+          "startsOn": "2027-03-04",
+          "startDateSource": "official_course_directory",
+          "sourceUrl": "https://www.caipadova.it/attivita/dettaglio/corsi/3-corso-attivita-escursionistica-sociale-e3-2027/",
+          "checkedAt": "2026-11-29T04:36:08.749Z",
+          "registrationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "organizationId": "org:cai:sezione:9220021",
+      "identityName": "MESTRE",
+      "identityVerified": true,
+      "headOfficeConfirmed": true,
+      "officialSiteVerified": true,
+      "sourceUrl": "https://www.caimestre.it/",
+      "checkedAt": "2026-11-29T09:00:00+01:00",
+      "historyFactsVerified": true,
+      "editorial": {
+        "description": "Il Club Alpino Italiano di Mestre è una sezione territoriale costituita nel 1927 e tornata autonoma nel 1947. La sede cittadina è in via Fiume 47 a Mestre, dove si svolgono attività associative e di segreteria. La programmazione comprende escursionismo, alpinismo, sci alpinismo, corsi di montagna, alpinismo giovanile, progetti culturali e ambientali. Le date dei programmi e la disponibilità delle iscrizioni possono cambiare: Cima Becco rimanda agli annunci e ai contatti ufficiali della sezione senza considerarli conferme di apertura o sicurezza.",
+        "history": "La sezione nacque nel 1927 e recuperò l'autonomia sezionale nel 1947, dopo un periodo come sottosezione di Venezia.",
+        "authoredOriginal": true,
+        "sourceUrl": "https://www.caimestre.it/chi-siamo/",
+        "checkedAt": "2026-11-29T09:00:00+01:00"
+      },
+      "boardLinks": [
+        {
+          "kind": "news",
+          "name": "Notizie e avvisi ufficiali",
+          "sourceUrl": "https://www.caimestre.it/news/",
+          "checkedAt": "2026-11-29T09:00:00+01:00"
+        },
+        {
+          "kind": "courses",
+          "name": "Scuola di montagna Cesare Capuis e corsi",
+          "sourceUrl": "https://www.caimestre.it/scuola-di-montagna-cesare-capuis/",
+          "checkedAt": "2026-11-29T09:00:00+01:00"
+        },
+        {
+          "kind": "activities",
+          "name": "Programma sezionale 2027",
+          "sourceUrl": "https://www.caimestre.it/programma-sezionale-2027/",
+          "checkedAt": "2026-11-29T09:00:00+01:00"
+        }
+      ],
+      "boardItems": [
+        {
+          "organizerOrganizationId": "org:cai:sezione:9220021",
+          "category": "news",
+          "title": "Programma sezionale 2027",
+          "sourceUrl": "https://www.caimestre.it/programma-sezionale-2027/",
+          "publishedOn": "2026-11-28",
+          "checkedAt": "2026-11-29T09:00:00+01:00",
+          "sourceMethod": "official_section_page"
+        },
+        {
+          "organizerOrganizationId": "org:cai:sezione:9220021",
+          "category": "course_announcement",
+          "title": "Aperte le iscrizioni al corso SA1 di sci alpinismo 2027",
+          "sourceUrl": "https://www.caimestre.it/aperte-le-iscrizioni-al-corso-sa1-sci-alpinismo-2027/",
+          "publishedOn": "2026-11-26",
+          "checkedAt": "2026-11-29T09:00:00+01:00",
+          "sourceMethod": "official_section_page"
+        }
+      ],
+      "courseListings": [],
+      "media": [],
+      "relations": [],
+      "organizationEvents": []
+    },
+    {
+      "organizationId": "org:cai:sezione:9220004",
+      "identityName": "VICENZA",
+      "identityVerified": true,
+      "headOfficeConfirmed": true,
+      "officialSiteVerified": true,
+      "sourceUrl": "https://organizzazione.cai.it/sez-vicenza/",
+      "checkedAt": "2026-11-29T09:00:00+01:00",
+      "historyFactsVerified": true,
+      "editorial": {
+        "description": "La sezione CAI di Vicenza è attiva dal 1875 e affonda le proprie radici nel Circolo Alpino Vicentino, costituito l'anno precedente. Oltre alle escursioni e alle attività didattiche, mantiene un patrimonio documentale e culturale che comprende il periodico Le Piccole Dolomiti, materiali storici, progetti di sentieristica e iniziative di tutela ambientale. Sulla pagina della sezione sono pubblicati programmi e avvisi, compresi aggiornamenti relativi a sentieri e falesie: tali comunicazioni vanno consultate presso la fonte originale, perché le condizioni possono cambiare.",
+        "history": "La sezione è stata costituita nel 1875 a partire dal Circolo Alpino Vicentino nato nel 1874.",
+        "authoredOriginal": true,
+        "sourceUrl": "https://organizzazione.cai.it/sez-vicenza/le-piccole-dolomiti/",
+        "checkedAt": "2026-11-29T09:00:00+01:00"
+      },
+      "boardLinks": [
+        {
+          "kind": "news",
+          "name": "Notizie della sezione",
+          "sourceUrl": "https://organizzazione.cai.it/sez-vicenza/news/",
+          "checkedAt": "2026-11-29T09:00:00+01:00"
+        },
+        {
+          "kind": "courses",
+          "name": "Corsi Scuola Conforto 2026-2027",
+          "sourceUrl": "https://organizzazione.cai.it/sez-vicenza/2026/11/corsi-scuola-conforto/",
+          "checkedAt": "2026-11-29T09:00:00+01:00"
+        },
+        {
+          "kind": "activities",
+          "name": "Bollettino attività 2026-2027",
+          "sourceUrl": "https://organizzazione.cai.it/sez-vicenza/bollettino-attivita-2026-2027/",
+          "checkedAt": "2026-11-29T09:00:00+01:00"
+        }
+      ],
+      "boardItems": [
+        {
+          "organizerOrganizationId": "org:cai:sezione:9220004",
+          "category": "course_announcement",
+          "title": "Corsi Scuola Conforto: stagione 2026-2027",
+          "sourceUrl": "https://organizzazione.cai.it/sez-vicenza/2026/11/corsi-scuola-conforto/",
+          "publishedOn": "2026-11-13",
+          "checkedAt": "2026-11-29T09:00:00+01:00",
+          "sourceMethod": "official_section_page"
+        },
+        {
+          "organizerOrganizationId": "org:cai:sezione:9220004",
+          "category": "news",
+          "title": "Giovedì 3 dicembre: Nivologia e incidenti da valanga",
+          "sourceUrl": "https://organizzazione.cai.it/sez-vicenza/",
+          "publishedOn": "2026-11-17",
+          "checkedAt": "2026-11-29T09:00:00+01:00",
+          "sourceMethod": "official_section_page"
+        }
+      ],
+      "courseListings": [],
+      "media": [],
+      "relations": [],
+      "organizationEvents": []
+    }
+  ]
+}
