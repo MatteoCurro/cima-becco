@@ -1,0 +1,226 @@
+name: Verify rich climbing sources - Italy SQLite and Parquet
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/verify-climbing-rich-source-schema-v1.yml
+      - scripts/import_openclimbing_sqlite_routes_v1.py
+      - scripts/import_openclimbing_inventory_g0_v1.py
+      - tests/test_import_openclimbing_sqlite_routes_v1.py
+      - tests/test_import_openclimbing_inventory_g0_v1.py
+      - scripts/import_openbeta_route_catalog_v1.py
+      - tests/test_import_climbing_rich_routes_v1.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  openclimbing-sqlite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download exact upstream SQLite export, never upload its user tables
+        run: |
+          python - <<'PY'
+          import hashlib
+          from pathlib import Path
+          import urllib.request
+          target=Path("build/climbing-rich-pilot/openclimbing.sqlite")
+          target.parent.mkdir(parents=True,exist_ok=True)
+          req=urllib.request.Request("https://openclimbing.org/api/climbing-tiles/export",
+            data=b"",method="POST",headers={"User-Agent":"CimaBecco-OSM-Climbing-Census/1.0 (www.cimabecco.it)"})
+          with urllib.request.urlopen(req,timeout=150) as resp, target.open("wb") as out:
+            url=resp.geturl()
+            if not url.startswith("https://openclimbing.org/download/openclimbing_"):
+              raise RuntimeError("Unexpected SQLite download URL: "+url[:160])
+            n=0
+            digest=hashlib.sha256()
+            while chunk:=resp.read(1024*1024):
+              n+=len(chunk)
+              if n>150_000_000: raise RuntimeError("Unbounded upstream database size")
+              digest.update(chunk);out.write(chunk)
+          print("sqlite_bytes",n,"sha256",digest.hexdigest(),"source",url)
+          if n<50000: raise RuntimeError("SQLite export too small")
+          PY
+      - name: Inspect upstream table and Italian climbing hierarchy (read-only)
+        run: |
+          python - <<'PY'
+          import sqlite3
+          from pathlib import Path
+          path=Path("build/climbing-rich-pilot/openclimbing.sqlite").absolute()
+          if path.open("rb").read(16)!=b"SQLite format 3\x00":
+            raise RuntimeError("Invalid SQLite export header")
+          db=sqlite3.connect(f"file:{path}?mode=ro&immutable=1",uri=True)
+          db.row_factory=sqlite3.Row
+          cols={r["name"] for r in db.execute("pragma table_info(climbing_features)")}
+          expected={"type","osmType","osmId","nameRaw","gradeTxt","parentId","countryCode","tags","lat","lon"}
+          assert expected.issubset(cols),{"missing":sorted(expected-cols)}
+          print("columns",sorted(cols))
+          print("integrity",db.execute("pragma quick_check").fetchone()[0])
+          for r in db.execute("select coalesce(countryCode,'<NULL>') code,count(*) n from climbing_features group by countryCode order by n desc limit 30"):
+            print("COUNTRY_CODES",dict(r))
+          for r in db.execute("select type,count(*) n,sum(case when gradeTxt is not null and trim(gradeTxt)<>'' then 1 else 0 end) graded,sum(case when parentId is not null then 1 else 0 end) parented from climbing_features where upper(countryCode)='IT' group by type order by n desc"):
+            print("ITALY_TYPE",dict(r))
+          for r in db.execute("select type,osmType,osmId,nameRaw,gradeTxt,parentId,routeCount,lengthMin,lengthMax,countryCode from climbing_features where lat between 36 and 48 and lon between 6 and 19 and gradeTxt is not null limit 12"):
+            print("ITALY_BBOX_CANDIDATE",dict(r))
+          print("ITALY_TOTAL",db.execute("select count(*) from climbing_features where upper(countryCode)='IT'").fetchone()[0])
+          print("ITALY_COUNTRY_TAGS_TOTAL",db.execute("select count(*) from climbing_features where lower(countryCode) like 'it%'").fetchone()[0])
+          print("BBOX_CANDIDATES_TOTAL",db.execute("select count(*) from climbing_features where lat between 36 and 48 and lon between 6 and 19").fetchone()[0])
+          db.close()
+          PY
+      - name: Import all Italian named graded routes with explicit OSM crag link, G0 only
+        run: |
+          python -m unittest discover -s tests -p test_import_openclimbing_sqlite_routes_v1.py -v
+          python scripts/import_openclimbing_sqlite_routes_v1.py \
+            --sqlite build/climbing-rich-pilot/openclimbing.sqlite \
+            --output build/climbing-rich-pilot/openclimbing-route-rich-g0.json \
+            --audit-output build/climbing-rich-pilot/openclimbing-audit.json \
+            --review-output build/climbing-rich-pilot/openclimbing-review.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("build/climbing-rich-pilot/openclimbing-route-rich-g0.json")
+          d=json.loads(p.read_text())
+          assert d["sourceRoutesSeen"] >= 2000,d["sourceRoutesSeen"]
+          assert d["sourceRoutesWithGrade"] >= 1800,d["sourceRoutesWithGrade"]
+          assert d["routesLinkedToExplicitCrag"] >= 50,d["routesLinkedToExplicitCrag"]
+          assert d["richCragCount"] >= 10,d["richCragCount"]
+          assert d["isPublishedG2"] is False and d["seoIndexable"] is False
+          assert all(r["parentSourceId"] and r["name"] and r["gradeReported"] for r in d["routes"])
+          print("VERIFIED_REAL_ITALY",json.dumps({
+            "routesSeen":d["sourceRoutesSeen"],
+            "routesWithGrade":d["sourceRoutesWithGrade"],
+            "richCrags":d["richCragCount"],
+            "routesAttachedToExactOSMParent":d["routesLinkedToExplicitCrag"]
+          }))
+          PY
+      - name: Preserve every Italian area, crag, route and route_top as source-only graph
+        run: |
+          python -m unittest discover -s tests -p test_import_openclimbing_inventory_g0_v1.py -v
+          python scripts/import_openclimbing_inventory_g0_v1.py \
+            --sqlite build/climbing-rich-pilot/openclimbing.sqlite \
+            --output build/climbing-rich-pilot/openclimbing-full-inventory-g0.json \
+            --audit-output build/climbing-rich-pilot/openclimbing-full-audit.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          x=json.loads(Path("build/climbing-rich-pilot/openclimbing-full-inventory-g0.json").read_text())
+          audit=json.loads(Path("build/climbing-rich-pilot/openclimbing-full-audit.json").read_text())
+          assert x["recordCount"]==x["sourceSnapshotCount"]==len(x["records"]),x["recordCount"]
+          assert x["recordCount"] >= 6000,x["recordCount"]
+          assert x["sourceTypeCounts"]["route"] >= 3000,x["sourceTypeCounts"]
+          assert x["sourceTypeCounts"]["crag"] >= 3000,x["sourceTypeCounts"]
+          assert x["sourceTypeCounts"]["route_top"] >= 1,x["sourceTypeCounts"]
+          assert audit["routesWithGrade"] >= 1800,audit
+          assert audit["allExpectedSourceRowsPreserved"] and audit["noSpatialOrNameBasedParentLinks"]
+          assert x["isPublishedG1"] is False and x["isPublishedG2"] is False and x["seoIndexable"] is False
+          assert len({r["id"] for r in x["records"]})==x["recordCount"]
+          print("COMPLETE_ITALY_CLIMBING_INVENTORY",json.dumps({
+            "records":x["recordCount"],"types":x["sourceTypeCounts"],
+            "routesWithGrade":audit["routesWithGrade"],
+            "nestedCragCandidates":audit["nestedCragsPossibleSectorsNotVerified"],
+            "notVerifiedAsSectors":True
+          }))
+          PY
+      - name: Retain import projection and QA reports (never the source SQLite)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: climbing-rich-italy-source-g0-audit
+          path: |
+            build/climbing-rich-pilot/openclimbing-route-rich-g0.json
+            build/climbing-rich-pilot/openclimbing-audit.json
+            build/climbing-rich-pilot/openclimbing-review.json
+            build/climbing-rich-pilot/openclimbing-full-inventory-g0.json
+            build/climbing-rich-pilot/openclimbing-full-audit.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Remove upstream SQLite with unrelated user tables before end
+        if: always()
+        run: rm -f build/climbing-rich-pilot/openclimbing.sqlite
+
+  openbeta-parquet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'duckdb>=1.1,<2'
+      - name: Download newest official OpenBeta release and verify Italy route fields
+        run: |
+          python - <<'PY'
+          import json,urllib.request,hashlib
+          from pathlib import Path
+          target=Path("build/climbing-rich-pilot/openbeta-climbs.parquet")
+          target.parent.mkdir(parents=True,exist_ok=True)
+          req=urllib.request.Request("https://api.github.com/repos/OpenBeta/parquet-exporter/releases/latest",
+            headers={"User-Agent":"CimaBecco-Climbing-Catalogue/1.0","Accept":"application/vnd.github+json"})
+          with urllib.request.urlopen(req,timeout=40) as f:
+            doc=json.load(f)
+          assets=[a for a in doc["assets"] if a["name"]=="openbeta-climbs.parquet"]
+          if len(assets)!=1: raise RuntimeError("Missing unique official Parquet release asset")
+          a=assets[0]
+          if not a["browser_download_url"].startswith("https://github.com/OpenBeta/parquet-exporter/releases/download/"):
+            raise RuntimeError("Unexpected parquet source domain")
+          with urllib.request.urlopen(a["browser_download_url"],timeout=150) as f,target.open("wb") as out:
+            n=0;sha=hashlib.sha256()
+            while block:=f.read(1024*1024):
+              n+=len(block)
+              if n>60_000_000: raise RuntimeError("Unbounded Parquet file")
+              sha.update(block);out.write(block)
+          if n<100000: raise RuntimeError("Parquet file too small")
+          print("official_release",doc["tag_name"],"asset_bytes",n,"sha256",sha.hexdigest())
+          import duckdb
+          q=duckdb.connect()
+          table=str(target).replace("'","''")
+          columns=q.execute(f"describe select * from read_parquet('{table}')").fetchall()
+          print("columns",[x[0] for x in columns])
+          for row in q.execute(f"select country,count(*) as routes,count(grade_french) as graded,count(length_meters) as with_length,count(bolts_count) as bolts from read_parquet('{table}') group by 1 order by routes desc limit 12").fetchall():
+            print("TOP_COUNTRIES",row)
+          for row in q.execute(f"select climb_id,climb_name,grade_french,state_province,region,area,crag,length_meters,bolts_count from read_parquet('{table}') where country in ('Italy','Italia','IT') and grade_french is not null limit 8").fetchall():
+            print("ITALY_ROUTE_EXAMPLE",row)
+          total=q.execute(f"select count(*) from read_parquet('{table}') where country in ('Italy','Italia','IT')").fetchone()[0]
+          print("ITALY_OPENBETA_ROUTES",total)
+          if total==0: raise RuntimeError("Italy absent: path country extraction must be checked")
+          PY
+      - name: Import all real Italy OpenBeta routes, sentinel-aware and not falsely attached
+        run: |
+          python -m unittest discover -s tests -p test_import_openbeta_route_catalog_v1.py -v
+          python scripts/import_openbeta_route_catalog_v1.py \
+            --parquet build/climbing-rich-pilot/openbeta-climbs.parquet \
+            --output build/climbing-rich-pilot/openbeta-route-g0.json \
+            --audit-output build/climbing-rich-pilot/openbeta-audit.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("build/climbing-rich-pilot/openbeta-route-g0.json").read_text())
+          assert r["recordCount"]>=30,r["recordCount"]
+          assert r["gradedRouteCount"]>=20,r["gradedRouteCount"]
+          assert r["parentIdentityVerified"] is False and r["isPublishedG2"] is False
+          assert all(x["parentSourceId"] is None and x["quickdrawsRecommended"] is None
+                     for x in r["records"])
+          print("VERIFIED_OPENBETA_ITALY",json.dumps({
+            "routes":r["recordCount"],"routesWithGrade":r["gradedRouteCount"],
+            "inventedParentLinks":0
+          }))
+          PY
+      - name: Archive limited Italian route facts, no source Parquet or descriptions
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: climbing-openbeta-italy-route-g0-audit
+          path: |
+            build/climbing-rich-pilot/openbeta-route-g0.json
+            build/climbing-rich-pilot/openbeta-audit.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Remove upstream source file before completing job
+        if: always()
+        run: rm -f build/climbing-rich-pilot/openbeta-climbs.parquet

@@ -1,0 +1,213 @@
+name: Release graded climbing routes from Italy (source-only G0)
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/release-climbing-route-rich-g0-v1.yml
+      - scripts/import_openclimbing_sqlite_routes_v1.py
+      - scripts/import_openclimbing_inventory_g0_v1.py
+      - tests/test_import_openclimbing_inventory_g0_v1.py
+      - scripts/import_openbeta_route_catalog_v1.py
+      - tests/test_import_openclimbing_sqlite_routes_v1.py
+      - tests/test_import_openbeta_route_catalog_v1.py
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/release-climbing-route-rich-g0-v1.yml
+  workflow_dispatch:
+  schedule:
+    - cron: '29 4 * * 3'
+
+concurrency:
+  group: climbing-route-rich-g0-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'release' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m py_compile scripts/import_openclimbing_sqlite_routes_v1.py scripts/import_openbeta_route_catalog_v1.py scripts/import_openclimbing_inventory_g0_v1.py
+          python -m unittest discover -s tests -p test_import_openclimbing_sqlite_routes_v1.py -v
+          python -m unittest discover -s tests -p test_import_openclimbing_inventory_g0_v1.py -v
+          python -m unittest discover -s tests -p test_import_openbeta_route_catalog_v1.py -v
+
+  publish:
+    if: github.event_name != 'pull_request'
+    needs: offline
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: git pull --ff-only origin main
+      - name: Complete official OpenClimbing SQLite source import, Italy only
+        id: osm
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          from scripts.import_openclimbing_sqlite_routes_v1 import fetch_sqlite
+          print("SOURCE_EXPORT",fetch_sqlite(Path("build/rich-climbing/openclimbing.sqlite")))
+          PY
+          python scripts/import_openclimbing_sqlite_routes_v1.py \
+            --sqlite build/rich-climbing/openclimbing.sqlite \
+            --previous public/data/atlas/climbing-openclimbing-routes-source-g0-v1.json \
+            --output public/data/atlas/climbing-openclimbing-routes-source-g0-v1.json \
+            --audit-output build/rich-climbing/osm-audit.json \
+            --review-output build/rich-climbing/osm-review.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("public/data/atlas/climbing-openclimbing-routes-source-g0-v1.json").read_text())
+          assert d["richCragCount"]>=50 and len(d["routes"])>=1000
+          assert d["routesLinkedToExplicitCrag"]==len(d["routes"])
+          assert d["seoIndexable"] is False and d["isPublishedG2"] is False
+          assert all(x["parentSourceId"] and x["name"] and x["gradeReported"] for x in d["routes"])
+          print("VERIFIED_SOURCE_RICH",d["richCragCount"],len(d["routes"]))
+          PY
+      - name: Full-source OSM inventory - atomic with rich route dataset
+        id: inventory
+        if: steps.osm.outcome == 'success'
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          python scripts/import_openclimbing_inventory_g0_v1.py \
+            --sqlite build/rich-climbing/openclimbing.sqlite \
+            --previous public/data/atlas/climbing-openclimbing-all-inventory-source-g0-v1.json \
+            --output public/data/atlas/climbing-openclimbing-all-inventory-source-g0-v1.json \
+            --audit-output build/rich-climbing/full-inventory-audit.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("public/data/atlas/climbing-openclimbing-all-inventory-source-g0-v1.json").read_text())
+          assert d["sourceSnapshotCount"]>=6000,d
+          assert d["recordCount"]>=d["sourceSnapshotCount"] and d["recordCount"]==len(d["records"]),d
+          assert d["sourceTypeCounts"]["route"]>=3000,d["sourceTypeCounts"]
+          assert d["sourceTypeCounts"]["crag"]>=3000,d["sourceTypeCounts"]
+          assert d["sourceTypeCounts"]["route_top"]>=1,d["sourceTypeCounts"]
+          assert d["isPublishedG1"] is False and d["isPublishedG2"] is False
+          assert d["seoIndexable"] is False and d["individualPagesAllowed"] is False
+          print("VERIFIED_COMPLETE_SOURCE_GRAPH",d["recordCount"],d["sourceTypeCounts"])
+          PY
+      - name: Complete independent OpenBeta official Parquet source import
+        id: ob
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          python -m pip install 'duckdb>=1.1,<2'
+          python - <<'PY'
+          import json,urllib.request
+          from pathlib import Path
+          req=urllib.request.Request("https://api.github.com/repos/OpenBeta/parquet-exporter/releases/latest",
+            headers={"User-Agent":"CimaBecco-Climbing/1.0","Accept":"application/vnd.github+json"})
+          with urllib.request.urlopen(req,timeout=45) as f:release=json.load(f)
+          assets=[x for x in release["assets"] if x["name"]=="openbeta-climbs.parquet"]
+          if len(assets)!=1:raise RuntimeError("Missing official OpenBeta Parquet")
+          url=assets[0]["browser_download_url"]
+          if not url.startswith("https://github.com/OpenBeta/parquet-exporter/releases/download/"):
+            raise RuntimeError("Unknown asset URL")
+          dest=Path("build/rich-climbing/openbeta.parquet")
+          dest.parent.mkdir(parents=True,exist_ok=True)
+          n=0
+          with urllib.request.urlopen(url,timeout=150) as source,dest.open("wb") as out:
+            while chunk:=source.read(1024*1024):
+              n+=len(chunk)
+              if n>60_000_000:raise RuntimeError("Excessive file size")
+              out.write(chunk)
+          if n<100_000:raise RuntimeError("Truncated source Parquet")
+          print("SOURCE_RELEASE",release["tag_name"],n)
+          PY
+          python scripts/import_openbeta_route_catalog_v1.py \
+            --parquet build/rich-climbing/openbeta.parquet \
+            --previous public/data/atlas/climbing-openbeta-routes-source-g0-v1.json \
+            --output public/data/atlas/climbing-openbeta-routes-source-g0-v1.json \
+            --audit-output build/rich-climbing/openbeta-audit.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("public/data/atlas/climbing-openbeta-routes-source-g0-v1.json").read_text())
+          assert d["recordCount"]>=30 and d["gradedRouteCount"]>=20
+          assert d["parentIdentityVerified"] is False and d["isPublishedG2"] is False
+          assert all(x["parentSourceId"] is None for x in d["records"])
+          print("VERIFIED_OPENBETA",d["recordCount"],d["gradedRouteCount"])
+          PY
+      - name: Fail closed if no source passed a complete batch
+        id: gate
+        env:
+          OSM: ${{ steps.osm.outcome }}
+          INVENTORY: ${{ steps.inventory.outcome }}
+          OPENBETA: ${{ steps.ob.outcome }}
+        run: |
+          echo "OSM=$OSM completeInventory=$INVENTORY OpenBeta=$OPENBETA"
+          if [[ "$OSM" == success && "$INVENTORY" != success ]]; then
+            echo "OSM rich release has no complete inventory; reject both OSM JSONs"
+          fi
+          if [[ ! ( "$OSM" == success && "$INVENTORY" == success ) && "$OPENBETA" != success ]]; then
+            echo "No complete provider; leave previous public dataset unchanged"
+            exit 1
+          fi
+          echo "accepted=true" >> "$GITHUB_OUTPUT"
+      - name: Commit only verified route source JSON to main
+        id: commit
+        if: steps.gate.outputs.accepted == 'true'
+        env:
+          OSM: ${{ steps.osm.outcome }}
+          OPENBETA: ${{ steps.ob.outcome }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [[ "$OSM" == success && "$INVENTORY" == success ]]; then
+            git add public/data/atlas/climbing-openclimbing-routes-source-g0-v1.json
+            git add public/data/atlas/climbing-openclimbing-all-inventory-source-g0-v1.json
+          fi
+          if [[ "$OPENBETA" == success ]]; then git add public/data/atlas/climbing-openbeta-routes-source-g0-v1.json; fi
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "data(climbing): import verified Italian named graded source routes G0"
+          pushed=0
+          for attempt in 1 2 3 4; do
+            if git push origin HEAD:main; then pushed=1; break; fi
+            git fetch origin main
+            if ! git rebase origin/main; then git rebase --abort || true; exit 1; fi
+            sleep "$((attempt*2))"
+          done
+          test "$pushed" -eq 1
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Trigger GitHub Pages after bot commit
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml --ref main
+      - name: Archive audit reports, never raw source DB or route descriptions
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: climbing-route-rich-g0-release-audit
+          path: |
+            build/rich-climbing/osm-audit.json
+            build/rich-climbing/osm-review.json
+            build/rich-climbing/full-inventory-audit.json
+            build/rich-climbing/openbeta-audit.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Clean source SQLite and Parquet (may include unrelated user data)
+        if: always()
+        run: rm -f build/rich-climbing/openclimbing.sqlite build/rich-climbing/openbeta.parquet
