@@ -57,7 +57,7 @@ class ClimbingSqliteImportTests(unittest.TestCase):
             p=Path(directory)
             fixture(p/"db.sqlite")
             release,audit=run(p/"db.sqlite",output=p/"out.json",audit_output=p/"audit.json",
-                              review_output=p/"review.json",checked_at=TS)
+                              review_output=p/"review.json",checked_at=TS,min_records=1)
             self.assertEqual(release["sourceTypeCounts"]["route"],13)
             self.assertEqual(release["sourceRoutesWithGrade"],13)
             self.assertEqual(len(release["routes"]),12)
@@ -93,7 +93,7 @@ class ClimbingSqliteImportTests(unittest.TestCase):
             fixture(p/"db.sqlite")
             db=sqlite3.connect(p/"db.sqlite")
             db.row_factory=sqlite3.Row
-            rows=italy_rows(db)
+            rows=italy_rows(db,min_records=1)
             with self.assertRaises(ValueError):
                 extract(rows+rows[0:1],TS)
             db.close()
@@ -103,9 +103,9 @@ class ClimbingSqliteImportTests(unittest.TestCase):
             p=Path(directory)
             fixture(p/"db1.sqlite")
             fixture(p/"db2.sqlite",changed=True)
-            r1,_=run(p/"db1.sqlite",output=p/"out1.json",audit_output=p/"a1.json",checked_at=TS)
+            r1,_=run(p/"db1.sqlite",output=p/"out1.json",audit_output=p/"a1.json",checked_at=TS,min_records=1)
             after,audit=run(p/"db2.sqlite",output=p/"out2.json",audit_output=p/"a2.json",
-                checked_at=TS,previous_path=p/"out1.json")
+                checked_at=TS,previous_path=p/"out1.json",min_records=1)
             self.assertEqual(len(after["routes"]),12)
             self.assertEqual(after["routes"],r1["routes"])
             self.assertGreaterEqual(len(audit["changedHeldForReview"]),1)
