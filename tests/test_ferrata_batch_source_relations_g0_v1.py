@@ -74,6 +74,19 @@ class FerrataRelationsTests(unittest.TestCase):
         self.assertFalse(ref["publishAsAtlasRelation"])
         self.assertFalse(biv["publishAsAtlasRelation"])
 
+    def test_current_osm_cai_refuge_release_schema_is_also_candidate_only(self):
+        cats = self.empty_catalogues()
+        cats["refuge"] = {
+            "schemaVersion": "1.1", "releaseChannel": "OSM_CAI_REFUGES",
+            "entities": [self.target("Rifugio Firenze", "refuge", "osm:refuge:456")],
+        }
+        result = rel.build(self.source(), cats, checked_at="static")
+        row = next(x for x in result["sourceMentionRows"] if x["sourceName"] == "Rifugio Firenze")
+        self.assertEqual(row["matchStatus"], "one_exact_name_candidate")
+        self.assertEqual(row["candidates"][0]["targetId"], "osm:refuge:456")
+        self.assertFalse(row["candidates"][0]["targetCataloguePublished"])
+        self.assertFalse(row["spatialRelationVerified"])
+
     def test_ambiguous_names_keep_every_id_unpublished(self):
         cats = self.empty_catalogues()
         cats["summit"]["entities"].extend([
