@@ -87,12 +87,12 @@ class TestNationalExternalClimbing(unittest.TestCase):
         self.assertEqual((src,first),original)
 
     def test_missing_provider_geo_can_link_unique_exact_osm_name_without_claiming_gps(self):
-        c1=candidate("candidate:1",None,45.2,11.2,["Settore Nord"])
+        c1=candidate("candidate:1",None,45.2,11.2,["Settore Classiche"])
         c2=candidate("candidate:2",None,46.2,11.9,["Settore Sud"])
         external=[
             ext("a","Falesia di Lumignano",None,None),
             ext("b","Lumignano",None,None),
-            ext("c","Settore Nord",None,None)]
+            ext("c","Settore Classiche",None,None)]
         original=[{
             "sourceKind":"crag","id":"osm:node:1",
             "name":"Lumignano"}]
