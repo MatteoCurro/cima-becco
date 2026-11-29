@@ -1,0 +1,88 @@
+name: Ferrate - GPX originali APT Garda Trentino G0 (source-only)
+
+on:
+  push:
+    branches:
+      - 'feat/ferrata-gardatrentino-official-gpx-*'
+    paths:
+      - 'scripts/audit_ferrata_apt_gpx_g0_v1.py'
+      - 'scripts/ferrata_gardatrentino_apt_gpx_g0_v1.json'
+      - 'tests/test_audit_ferrata_apt_gpx_g0_v1.py'
+      - '.github/workflows/ferrata-apt-gpx-source-g0-v1.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/audit_ferrata_apt_gpx_g0_v1.py'
+      - 'scripts/ferrata_gardatrentino_apt_gpx_g0_v1.json'
+      - 'tests/test_audit_ferrata_apt_gpx_g0_v1.py'
+      - '.github/workflows/ferrata-apt-gpx-source-g0-v1.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ferrata-apt-gpx-\${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline-source-gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Synthetic real-source identity and geometry invariants
+        run: |
+          python -m compileall -q scripts/audit_ferrata_apt_gpx_g0_v1.py
+          python -m unittest discover -s tests -p 'test_audit_ferrata_apt_gpx_g0_v1.py' -v
+      - name: Never modify published ferrata or trekking assets
+        run: test -z "$(git status --porcelain -- public/ src/ data/)"
+
+  live-apt-original-gpx:
+    needs: offline-source-gates
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify 8 APT primary tours and 1 documented source variant
+        run: |
+          python scripts/audit_ferrata_apt_gpx_g0_v1.py --min-primary 8
+      - name: Fail if GPX geometries leak into public atlas or imply technical routing
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path('build/via-ferrata-g0/gardatrentino-apt-full-tour-gpx')
+          report = json.loads((path / 'ferrata-apt-full-tour-gpx-audit-g0.json').read_text())
+          assert report['releaseChannel'] == 'FERRATA_APT_WHOLE_TOUR_GPX_GEOMETRY_G0_V1'
+          assert report['counts']['validPrimaryFerratas'] == 8
+          assert report['counts']['sourceTourCards'] == 9
+          assert report['counts']['validatedFullTourGpx'] >= 8
+          assert report['newG1OrG2Entities'] == 0
+          assert report['sameAsOsmVerified'] == 0
+          assert report['technicalFerrataGeometriesVerified'] == 0
+          assert report['technicalEntryExitVerified'] == 0
+          assert report['isPublished'] is False
+          assert report['routingAllowed'] is False
+          assert report['sourceLicenceForRedistributionVerified'] is False
+          for record in report['wholeTourSourceEvidenceG0']:
+              assert record['geometryRole'] == 'official_entire_tour_only_not_technical_cable'
+              assert record['isPublished'] is False and record['routingAllowed'] is False
+          print('Ferrata APT full-tour source G0:', report['counts'])
+          PY
+          test -z "$(git status --porcelain -- public/ src/ data/)"
+      - name: Archive original source QA outside public site
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ferrata-garda-apt-gpx-g0
+          path: build/via-ferrata-g0/gardatrentino-apt-full-tour-gpx/
+          retention-days: 14
+          if-no-files-found: warn
