@@ -101,14 +101,15 @@ def crag_crosswalk(external, inventory, first):
                     "nameSimilarity":compare(source.get("name"),r.get("name")),
                     "microgroupId":group_by_source[r["id"]],
                 })
-            near.sort(key=lambda c:(-c["nameSimilarity"],c["distanceM"]))
+            # Geographic anchor candidates must be the truly nearest original
+            # source objects. Name similarity is a separate matching signal;
+            # otherwise distant, similarly named crags can displace nearby sectors.
+            near.sort(key=lambda c:(c["distanceM"],-c["nameSimilarity"]))
             record["nearestCragsByGeometry"]=near[:8]
             # Recheck exact lexical candidates (possibly farther than 12
             # nearest) against true crag positions, not dense-cluster centers.
             all_exact=[]
             for r in exact:
-                coord=np.radians([[r["lat"],r["lng"]]])
-                dd=float(tree.query(coord,k=1)[0][0][0])*EARTH_M
                 # The direct provider-to-source distance is independent
                 # of any other OSM crag distribution.
                 a,b=math.radians(point["lat"]),math.radians(point["lon"])
