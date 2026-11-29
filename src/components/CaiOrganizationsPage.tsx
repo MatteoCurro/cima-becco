@@ -13,6 +13,11 @@ type CaiMedia = {
   subjectVerified: boolean; reuseAllowed: boolean
 };
 type CaiBoardLink = { kind: 'news' | 'courses' | 'activities' | 'events'; name: string; url: string; checkedAt: string };
+type CaiCourseListing = {
+  id: string; title: string; sourceUrl: string; startsOn: string;
+  datePrecision: 'day'; dateType: 'course_start_date_reported';
+  registrationStatus: 'unverified'; checkedAt: string;
+};
 type CaiBoardItem = {
   id: string; title: string; sourceUrl: string; category: 'news' | 'course_announcement' | 'activity_announcement';
   publishedAt: string; startsAt?: string | null; endsAt?: string | null;
@@ -29,7 +34,7 @@ type CaiOrganization = {
   contacts?: Array<{ type: string; value: string }>;
   websites?: Array<{ url: string }>;
   verifiedHomepage?: { url: string; checkedAt: string };
-  boardLinks?: CaiBoardLink[]; boardItems?: CaiBoardItem[];
+  boardLinks?: CaiBoardLink[]; boardItems?: CaiBoardItem[]; courseListings?: CaiCourseListing[];
   media?: CaiMedia[];
   relations?: Array<{ type: string; targetId?: string; fromId?: string; toId?: string }>;
 };
@@ -69,11 +74,27 @@ function Board({ organization }: { organization: CaiOrganization }) {
   const articles = (organization.boardItems ?? [])
     .filter(item => item.title && item.sourceUrl && item.publishedAt)
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  const courses = (organization.courseListings ?? [])
+    .filter(item => item.title && item.sourceUrl && /^\d{4}-\d{2}-\d{2}$/.test(item.startsOn))
+    .sort((a, b) => a.startsOn.localeCompare(b.startsOn));
   const sources = organization.boardLinks ?? [];
-  if (!articles.length && !sources.length) return null;
+  if (!articles.length && !sources.length && !courses.length) return null;
   return <section className="cb-detail-group cb-location-section" id="cai-bacheca">
     <DetailSectionHeading kicker="AGGIORNAMENTI" title="BACHECA DELLA SEZIONE."
       description="Notizie, corsi e iniziative dai canali ufficiali. La data della pubblicazione non coincide necessariamente con il giorno dell'attività."/>
+    {courses.length > 0 && <>
+      <h3>Corsi con data di inizio dichiarata</h3>
+      <div className="cb-atlas-grid">{courses.slice(0, 12).map(item => <a key={item.id}
+        className="cb-atlas-card" href={item.sourceUrl} target="_blank" rel="noopener noreferrer">
+        <span className="cb-atlas-kind">CORSO CAI</span>
+        <h3>{item.title}</h3>
+        <p className="cb-location-muted-note">Inizio indicato dalla sezione: {
+          stamp(item.startsOn + 'T12:00:00Z') ?? item.startsOn
+        }</p>
+        <p className="cb-location-muted-note">Iscrizioni e programma da riconfermare</p>
+        <span className="cb-atlas-card-go">LEGGI LA SCHEDA UFFICIALE ↗</span>
+      </a>)}</div>
+    </>}
     {articles.length > 0 && <div className="cb-atlas-grid">
       {articles.slice(0, 12).map(item => <a key={item.id} className="cb-atlas-card"
         href={item.sourceUrl} target="_blank" rel="noopener noreferrer">
