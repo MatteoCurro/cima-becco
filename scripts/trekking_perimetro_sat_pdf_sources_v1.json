@@ -12,5 +12,33 @@
   "sourceFactsMethod": "18_labeled_original_SAT_tratta_pages_and_50_individual_stage_PDF_sheets",
   "sourceLicence": "metadata-only",
   "sourceGpxStatus": "No original per-stage GPX provided by the SAT PDF stage sheets; never derive a GPS geometry from textual passages",
-  "sourceLimitations": "18 Tratte and 50 Tappe are distinct levels of decomposition. Some sections' handoffs include different places, do not assume consecutive physical continuity. PDF route tables have per-leg length/time, final totals, localities/ref; elevation gain is not directly reported, do not calculate it from intermediate altitude samples."
+  "sourceLimitations": "18 Tratte and 50 Tappe are distinct levels of decomposition. Some sections' handoffs include different places, do not assume consecutive physical continuity. PDF route tables have per-leg length/time, final totals, localities/ref; elevation gain is not directly reported, do not calculate it from intermediate altitude samples.",
+  "originalTrattaUrls": {
+    "1": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-1-da-trento-a-lavis/",
+    "2": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-2-da-lavis-a-passo-oclini/",
+    "3": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-3-da-passo-oclini-a-passo-carezza/",
+    "4": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-4-da-passo-carezza-a-passo-sella/",
+    "5": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-5-da-passo-sella-a-passo-valles/",
+    "6": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-6-da-passo-valles-a-sagron-mis/",
+    "7": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-7-da-sagron-mis-a-ospedaletto/",
+    "8": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-8-da-grigno-a-passo-vezzena/",
+    "9": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-9-da-passo-vezzena-a-lavarone/",
+    "10": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-10-da-lavarone-a-ala/",
+    "11": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-11-da-avio-a-torbole/",
+    "12": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-12-da-riva-del-garda-a-bondone-di-storo/",
+    "13": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-13-da-storo-a-daone-pracul/",
+    "14": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-14-da-malga-bissina-a-pejo/",
+    "15": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-15-da-pejo-a-malga-bordolona/",
+    "16": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-16-da-malga-bordolona-a-tret/",
+    "17": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-17-da-tret-a-mezzocorona/",
+    "18": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-18-da-mezzolombardo-a-trento/"
+  },
+  "originalTrattaSourceIndexAudit": {
+    "sourceUrl": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/tratta-1-da-trento-a-lavis/",
+    "checkedOn": "2026-11-29",
+    "method": "independently_verified_exact_labeled_navigation_links",
+    "kind": "official_18_tratta_navigation_not_50_stage_gpx",
+    "licence": "metadata-only",
+    "notes": "Le 18 Tratte identificano pagine sorgente e non singole tappe G1: è ancora necessario acquisire e verificare ciascun PDF SAT originale. Fonte HTML SAT soggetta a challenge JavaScript sui runner."
+  }
 }
