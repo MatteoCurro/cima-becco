@@ -1,0 +1,252 @@
+{
+  "schemaVersion": "1.0",
+  "releaseChannel": "FERRATA_CORTINA_OFFICIAL_ARTICLE_IDENTITY_SNAPSHOT_G0_V1",
+  "sourceProvider": "Cortina Marketing",
+  "sourceLicence": "Source identities and reported grades cited; original article text not reproduced",
+  "sourceRetrievalDate": "2026-11-29",
+  "sourceVerificationAction": "https://github.com/MatteoCurro/cima-becco/actions/runs/46245541071",
+  "qualityGate": "G0",
+  "isPublished": false,
+  "seoIndexable": false,
+  "sourceArticleCount": 26,
+  "sourceNamedFerrataCount": 22,
+  "technicalFerrataGradeVerified": false,
+  "technicalGeometryVerified": false,
+  "sourceArticleIdentityFrozen": true,
+  "sourceArticles": [
+    {
+      "sourceId": "cortina:article:sentiero-attrezzato-astaldi",
+      "sourceUrl": "https://cortina.dolomiti.org/it/vie-ferrate/sentiero-attrezzato-astaldi/",
+      "sourceName": "Sentiero attrezzato Astaldi",
+      "sourceCoarseDifficultyOriginal": "Sentiero attrezzato",
+      "triage": "equipped_trail_g0",
+      "sameAsOsmVerified": false,
+      "routingAllowed": false
+    },
+    {
+      "sourceId": "cortina:article:sentiero-attrezzato-dei-kaiserjager",
+      "sourceUrl": "https://cortina.dolomiti.org/it/vie-ferrate/sentiero-attrezzato-dei-kaiserjager/",
+      "sourceName": "Sentiero attrezzato dei Kaiserjäger",
+      "sourceCoarseDifficultyOriginal": "Sentiero attrezzato",
+      "triage": "equipped_trail_g0",
+      "sameAsOsmVerified": false,
+      "routingAllowed": false
+    },
+    {
+      "sourceId": "cortina:article:sentiero-attrezzato-galleria-del-lagazuoi",
+      "sourceUrl": "https://cortina.dolomiti.org/it/vie-ferrate/sentiero-attrezzato-galleria-del-lagazuoi/",
+      "sourceName": "Gallerie del Lagazuoi",
+      "sourceCoarseDifficultyOriginal": "Sentiero attrezzato",
+      "triage": "equipped_trail_g0",
+      "sameAsOsmVerified": false,
+      "routingAllowed": false
+    },
+    {
+      "sourceId": "cortina:article:sentiero-della-pace-vallon-bianco",
+      "sourceUrl": "https://cortina.dolomiti.org/it/vie-ferrate/sentiero-della-pace-vallon-bianco/",
+      "sourceName": "Sentiero della Pace – Vallon Bianco",
+      "sourceCoarseDifficultyOriginal": "Ferrata intermedia",
+      "triage": "composite_tour_g0",
+      "sameAsOsmVerified": false,
+      "routingAllowed": false
+    },
+    {
+      "sourceId": "cortina:article:via-ferrata-averau",
+      "sourceUrl": "https://cortina.dolomiti.org/it/vie-ferrate/via-ferrata-averau/",
+      "sourceName": "Via ferrata Averau",
+      "sourceCoarseDifficultyOriginal": "Ferrata facile",
+      "triage": "named_ferrata_tour_g0",
+      "sameAsOsmVerified": false,
+      "routingAllowed": false
+    },
+    {
+      "sourceId": "cortina:article:via-ferrata-cascate-di-fanes-giovanni-barbara",
+      "sourceUrl": "https://cortina.dolomiti.org/it/vie-ferrate/via-ferrata-cascate-di-fanes-giovanni-barbara/",
+      "sourceName": "Via ferrata Cascate di Fanes (Giovanni Barbara)",
+      "sourceCoarseDifficultyOriginal": "Ferrata facile",
+      "triage": "named_ferrata_tour_g0",
+      "sameAsOsmVerified": false,
+      "routingAllowed": false
+    },
+    {
+      "sourceId": "cortina:article:via-ferrata-degli-alpini-col-dei-bos",
+      "sourceUrl": "https://cortina.dolomiti.org/it/vie-ferrate/via-ferrata-degli-alpini-col-dei-bos/",
+      "sourceName": "Via ferrata degli Alpini – Col dei Bos",
+      "sourceCoarseDifficultyOriginal": "Ferrata intermedia",
+      "triage": "named_ferrata_tour_g0",
+      "sameAsOsmVerified": false,
+      "routingAllowed": false
+    },
+    {
+      "sourceId": "cortina:article:via-ferrata-ettore-bovero",
+      "sourceUrl": "https://cortina.dolomiti.org/it/vie-ferrate/via-ferrata-ettore-bovero/",
+      "sourceName": "Via ferrata Ettore Bovero",
+      "sourceCoarseDifficultyOriginal": "Ferrata per esperti",
+      "triage": "named_ferrata_tour_g0",
+      "sameAsOsmVerified": false,
+      "routingAllowed": false
+    },
+    {
+      "sourceId": "cortina:article:via-ferrata-formenton-tofana-di-dentro",
+      "sourceUrl": "https://cortina.dolomiti.org/it/vie-ferrate/via-ferrata-formenton-tofana-di-dentro/",
+      "sourceName": "Via ferrata Formenton – Tofana di Dentro",
+      "sourceCoarseDifficultyOriginal": "Ferrata intermedia",
+      "triage": "named_ferrata_tour_g0",
+      "sameAsOsmVerified": false,
+      "routingAllowed": false
+    },
+    {
+      "sourceId": "cortina:article:via-ferrata-furcia-rossa",
+      "sourceUrl": "https://cortina.dolomiti.org/it/vie-ferrate/via-ferrata-furcia-rossa/",
+      "sourceName": "Via ferrata Furcia Rossa",
+      "sourceCoarseDifficultyOriginal": "Ferrata intermedia",
+      "triage": "named_ferrata_tour_g0",
+      "sameAsOsmVerified": false,
+      "routingAllowed": false
+    },
+    {
+      "sourceId": "cortina:article:via-ferrata-gianni-aglio",
+      "sourceUrl": "https://cortina.dolomiti.org/it/vie-ferrate/via-ferrata-gianni-aglio/",
+      "sourceName": "Via ferrata Gianni Aglio",
+      "sourceCoarseDifficultyOriginal": "Ferrata per esperti",
+      "triage": "named_ferrata_tour_g0",
+      "sameAsOsmVerified": false,
+      "routingAllowed": false
+    },
+    {
+      "sourceId": "cortina:article:via-ferrata-ivano-dibona",
+      "sourceUrl": "https://cortina.dolomiti.org/it/vie-ferrate/via-ferrata-ivano-dibona/",
+      "sourceName": "Via ferrata Ivano Dibona",
+      "sourceCoarseDifficultyOriginal": "Ferrata per esperti",
+      "triage": "named_ferrata_tour_g0",
+      "sameAsOsmVerified": false,
+      "routingAllowed": false
+    },
+    {
+      "sourceId": "cortina:article:via-ferrata-lipella-tofana-di-rozes",
+      "sourceUrl": "https://cortina.dolomiti.org/it/vie-ferrate/via-ferrata-lipella-tofana-di-rozes/",
+      "sourceName": "Via ferrata Lipella – Tofana di Rozes",
+      "sourceCoarseDifficultyOriginal": "Ferrata per esperti",
+      "triage": "named_ferrata_tour_g0",
+      "sameAsOsmVerified": false,
+      "routingAllowed": false
+    },
+    {
+      "sourceId": "cortina:article:via-ferrata-marino-bianchi",
+      "sourceUrl": "https://cortina.dolomiti.org/it/vie-ferrate/via-ferrata-marino-bianchi/",
+      "sourceName": "Via ferrata Marino Bianchi",
+      "sourceCoarseDifficultyOriginal": "Ferrata per esperti",
+      "triage": "named_ferrata_tour_g0",
+      "sameAsOsmVerified": false,
+      "routingAllowed": false
+    },
+    {
+      "sourceId": "cortina:article:via-ferrata-olivieri-alla-punta-anna",
+      "sourceUrl": "https://cortina.dolomiti.org/it/vie-ferrate/via-ferrata-olivieri-alla-punta-anna/",
+      "sourceName": "Via ferrata Olivieri alla Punta Anna",
+      "sourceCoarseDifficultyOriginal": "Ferrata per esperti",
+      "triage": "named_ferrata_tour_g0",
+      "sameAsOsmVerified": false,
+      "routingAllowed": false
+    },
+    {
+      "sourceId": "cortina:article:via-ferrata-ra-bujela",
+      "sourceUrl": "https://cortina.dolomiti.org/it/vie-ferrate/via-ferrata-ra-bujela/",
+      "sourceName": "Via ferrata Ra Bujela",
+      "sourceCoarseDifficultyOriginal": "Ferrata facile",
+      "triage": "named_ferrata_tour_g0",
+      "sameAsOsmVerified": false,
+      "routingAllowed": false
+    },
+    {
+      "sourceId": "cortina:article:via-ferrata-ra-gusela",
+      "sourceUrl": "https://cortina.dolomiti.org/it/vie-ferrate/via-ferrata-ra-gusela/",
+      "sourceName": "Via ferrata Ra Gusela",
+      "sourceCoarseDifficultyOriginal": "Ferrata facile",
+      "triage": "named_ferrata_tour_g0",
+      "sameAsOsmVerified": false,
+      "routingAllowed": false
+    },
+    {
+      "sourceId": "cortina:article:via-ferrata-ra-pegna",
+      "sourceUrl": "https://cortina.dolomiti.org/it/vie-ferrate/via-ferrata-ra-pegna/",
+      "sourceName": "Via ferrata Ra Pegna",
+      "sourceCoarseDifficultyOriginal": "Ferrata facile",
+      "triage": "named_ferrata_tour_g0",
+      "sameAsOsmVerified": false,
+      "routingAllowed": false
+    },
+    {
+      "sourceId": "cortina:article:via-ferrata-rene-de-pol",
+      "sourceUrl": "https://cortina.dolomiti.org/it/vie-ferrate/via-ferrata-rene-de-pol/",
+      "sourceName": "Via ferrata René de Pol",
+      "sourceCoarseDifficultyOriginal": "Ferrata intermedia",
+      "triage": "named_ferrata_tour_g0",
+      "sameAsOsmVerified": false,
+      "routingAllowed": false
+    },
+    {
+      "sourceId": "cortina:article:via-ferrata-scala-del-minighel",
+      "sourceUrl": "https://cortina.dolomiti.org/it/vie-ferrate/via-ferrata-scala-del-minighel/",
+      "sourceName": "Via ferrata Scala del Minighel",
+      "sourceCoarseDifficultyOriginal": "Ferrata facile",
+      "triage": "named_ferrata_tour_g0",
+      "sameAsOsmVerified": false,
+      "routingAllowed": false
+    },
+    {
+      "sourceId": "cortina:article:via-ferrata-sci-club-18",
+      "sourceUrl": "https://cortina.dolomiti.org/it/vie-ferrate/via-ferrata-sci-club-18/",
+      "sourceName": "Via ferrata Sci Club 18",
+      "sourceCoarseDifficultyOriginal": "Ferrata per esperti",
+      "triage": "named_ferrata_tour_g0",
+      "sameAsOsmVerified": false,
+      "routingAllowed": false
+    },
+    {
+      "sourceId": "cortina:article:via-ferrata-sottotenente-fusetti",
+      "sourceUrl": "https://cortina.dolomiti.org/it/vie-ferrate/via-ferrata-sottotenente-fusetti/",
+      "sourceName": "Via ferrata Sottotenente Fusetti",
+      "sourceCoarseDifficultyOriginal": "Ferrata intermedia",
+      "triage": "named_ferrata_tour_g0",
+      "sameAsOsmVerified": false,
+      "routingAllowed": false
+    },
+    {
+      "sourceId": "cortina:article:via-ferrata-strobel-punta-fiames",
+      "sourceUrl": "https://cortina.dolomiti.org/it/vie-ferrate/via-ferrata-strobel-punta-fiames/",
+      "sourceName": "Via ferrata Strobel – Punta Fiames",
+      "sourceCoarseDifficultyOriginal": "Ferrata intermedia",
+      "triage": "named_ferrata_tour_g0",
+      "sameAsOsmVerified": false,
+      "routingAllowed": false
+    },
+    {
+      "sourceId": "cortina:article:via-ferrata-terza-cengia-del-pomagagnon",
+      "sourceUrl": "https://cortina.dolomiti.org/it/vie-ferrate/via-ferrata-terza-cengia-del-pomagagnon/",
+      "sourceName": "Via ferrata Terza Cengia del Pomagagnon",
+      "sourceCoarseDifficultyOriginal": "Ferrata intermedia",
+      "triage": "named_ferrata_tour_g0",
+      "sameAsOsmVerified": false,
+      "routingAllowed": false
+    },
+    {
+      "sourceId": "cortina:article:via-ferrata-tomaselli",
+      "sourceUrl": "https://cortina.dolomiti.org/it/vie-ferrate/via-ferrata-tomaselli/",
+      "sourceName": "Via ferrata Tomaselli",
+      "sourceCoarseDifficultyOriginal": "Ferrata per esperti",
+      "triage": "named_ferrata_tour_g0",
+      "sameAsOsmVerified": false,
+      "routingAllowed": false
+    },
+    {
+      "sourceId": "cortina:article:via-ferrata-vandelli",
+      "sourceUrl": "https://cortina.dolomiti.org/it/vie-ferrate/via-ferrata-vandelli/",
+      "sourceName": "Via Ferrata Vandelli",
+      "sourceCoarseDifficultyOriginal": "Ferrata intermedia",
+      "triage": "named_ferrata_tour_g0",
+      "sameAsOsmVerified": false,
+      "routingAllowed": false
+    }
+  ]
+}
