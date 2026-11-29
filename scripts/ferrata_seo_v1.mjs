@@ -35,7 +35,9 @@ export function renderFerrataSeo({release,page,escape,crumbs,breadcrumbLd,site})
       !entry.id?.startsWith('cb-ferrata-')||!entry.name||!entry.description||
       !entry.approachDescription||!entry.returnDescription||
       !entry.planning||!entry.shortSummary||
-      !'ABCDEF'.includes(grade(entry)) || typeof grade(entry)!=='string' ||
+      !/^[A-F](?:\/[A-F])?$/.test(grade(entry)||'') ||
+      (grade(entry)?.includes('/') &&
+       grade(entry).charCodeAt(2)!==grade(entry).charCodeAt(0)+1) ||
       entry.geo?.point?.role!=='official_route_reference_not_ferrata_entry'||
       entry.geo?.ferrataGeometry!==null||
       !entry.textSources?.some(s=>s.sourceUrl===url)||
@@ -112,6 +114,13 @@ export function renderFerrataSeo({release,page,escape,crumbs,breadcrumbLd,site})
             '<h2>Luoghi citati nella guida</h2><ul class="list">'+e.sourceNamedPlaces.map(p=>
               '<li>'+escape(p.name)+' · '+escape(p.role.replaceAll('_',' '))+'</li>').join('')+'</ul>'+
           '</section>'+
+          ((e.documentedAlternativeTours||[]).length?
+           '<section class="cima-seo-body"><h2>Altri giri ufficiali per la stessa ferrata</h2>'+
+             '<p>Queste schede descrivono un giro alternativo, non una seconda ferrata e non un GPX connesso o verificato.</p>'+
+             '<ul class="list">'+e.documentedAlternativeTours.map(t=>
+                '<li><a href="'+escape(t.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+
+                'Fonte del giro alternativo '+escape(t.sourceTourId)+'</a></li>').join('')+'</ul>'+
+            '</section>':'')+
           '<div class="cima-seo-actions"><a class="cta" href="'+escape(official)+'" rel="noopener noreferrer" target="_blank">Vedi la scheda ufficiale</a>'+
             '<a class="cima-seo-secondary" href="'+listUrl+'">Altre ferrate</a></div>'+
           '<p class="cima-seo-warning"><strong>Prima di partire:</strong> la fonte non è una verifica live di apertura, attrezzature o condizioni. Nessun GPX o punto di attacco è stato ricostruito per prossimità; verificare comunicazioni e meteo locali.</p>'+
