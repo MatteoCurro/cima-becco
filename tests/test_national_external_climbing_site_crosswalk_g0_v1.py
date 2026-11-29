@@ -12,7 +12,7 @@ def candidate(key, name, lat, lon, source_names=None):
     return {
         "id":key,"coordinates":{"lat":lat,"lng":lon},
         "nameCandidate":name,"sourceCragNames":source_names or [name or "Settore"],
-        "sourceCragIds":["osm:node:1"],"cragCount":1,
+        "sourceCragIds":["osm:node:"+key.rsplit(":",1)[-1]],"cragCount":1,
         "reviewReasons":[],"qualityGate":"G0","canonicalId":None
     }
 
@@ -81,10 +81,27 @@ class TestNationalExternalClimbing(unittest.TestCase):
         result=crosswalk(src,first,second)
         self.assertEqual(result["summary"]["externalCrags"],3)
         self.assertEqual(result["summary"]["decisions"]["strong_name_geo_review"],2)
-        self.assertEqual(result["summary"]["decisions"]["missing_external_geo_or_name"],1)
+        self.assertEqual(result["summary"]["decisions"]["unlocated_source_name_no_osm_match"],1)
         self.assertEqual(result["quality"]["publishedSites"],0)
         self.assertTrue(result["quality"]["sourceLicenseNotYetVerified"])
         self.assertEqual((src,first),original)
+
+    def test_missing_provider_geo_can_link_unique_exact_osm_name_without_claiming_gps(self):
+        c1=candidate("candidate:1",None,45.2,11.2,["Settore Nord"])
+        c2=candidate("candidate:2",None,46.2,11.9,["Settore Sud"])
+        external=[
+            ext("a","Falesia di Lumignano",None,None),
+            ext("b","Lumignano",None,None),
+            ext("c","Settore Nord",None,None)]
+        original=[{
+            "sourceKind":"crag","id":"osm:node:1",
+            "name":"Lumignano"}]
+        matched,counts=candidate_spatial(external,[c1,c2],osm_crags=original)
+        self.assertEqual(counts["unique_osm_name_without_external_coordinates_review"],3)
+        self.assertEqual(matched[0]["suggestedCandidateId"],"candidate:1")
+        self.assertTrue(matched[0]["osmDerivedLocationProposal"]["notExternalGps"])
+        self.assertTrue(matched[0]["osmDerivedLocationProposal"]["notVerifiedSameAs"])
+        self.assertIsNone(matched[0]["externalPoint"])
 
     def test_fail_on_duplicate_external_id(self):
         e=ext("c1","Name",45.3,11.5)
