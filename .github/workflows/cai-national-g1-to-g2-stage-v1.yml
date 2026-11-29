@@ -1,5 +1,9 @@
 name: CAI full G1-to-G2 national dossier staging
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/cai-national-g1-to-g2-stage-v1.yml'
   pull_request:
     paths:
       - '.github/workflows/cai-national-g1-to-g2-stage-v1.yml'
@@ -43,7 +47,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_validate_cai_national_g2_handoff_v1.py' -v
           python -m unittest discover -s tests -p 'test_build_cai_organizations_g1_g2_v1.py' -v
   full-national-stage:
-    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') }}
+    if: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 16
     steps:
@@ -74,13 +78,42 @@ jobs:
           name: cai-national-g1-independent-site-evidence-review
           repository: MatteoCurro/cima-becco
           github-token: ${{ github.token }}
-          run-id: ${{ github.event.workflow_run.id || inputs.site_run_id }}
+          run-id: ${{ github.event.workflow_run.id || inputs.site_run_id || '46244787743' }}
           path: build/cai-independent-g1
+      - name: Combine independent G1 proofs with three already sourced G2 editorial dossiers
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          g0=json.loads(Path('build/cai-national-g0/normalized.json').read_text())
+          ids={x['organizationId'] for x in g0['organizations']}
+          assert len(ids)==533
+          source=json.loads(Path('build/cai-independent-g1/evidence.json').read_text())
+          inherited=json.loads(Path('scripts/cai_organization_editorial_evidence_v1.json').read_text())
+          proof={}
+          for rec in source['organizations']:
+              k=rec['organizationId']
+              assert k in ids and k not in proof and rec.get('identityVerified') is True
+              proof[k]=rec
+          pilots={'org:cai:sezione:9220008','org:cai:sezione:9220021','org:cai:sezione:9220004'}
+          assert {x['organizationId'] for x in inherited['organizations']} == pilots
+          for rec in inherited['organizations']:
+              assert rec.get('identityVerified') is True and rec.get('historyFactsVerified') is True
+              assert rec.get('editorial',{}).get('authoredOriginal') is True
+              proof[rec['organizationId']]=rec
+          path=Path('build/cai-national-g1-g2-stage/evidence-merged.json')
+          path.parent.mkdir(parents=True,exist_ok=True)
+          path.write_text(json.dumps({'schemaVersion':'cai-organization-editorial-evidence-v1',
+             'organizations':[proof[k] for k in sorted(proof)]},ensure_ascii=False,indent=2)+'\n')
+          print(json.dumps({'g1SourceProofs':len(source['organizations']),
+                            'g2EditorialPilotsPreserved':len(pilots),
+                            'totalEvidenceMerged':len(proof)}))
+          PY
       - name: Validate source identities, preserve three vetted G2 and promote site-verified G1
         run: |
           python scripts/build_cai_organizations_g1_g2_v1.py \
             --g0 build/cai-national-g0/normalized.json \
-            --evidence build/cai-independent-g1/evidence.json \
+            --evidence build/cai-national-g1-g2-stage/evidence-merged.json \
             --output build/cai-national-g1-g2-stage/staging.json
           python scripts/validate_cai_national_g2_handoff_v1.py \
             --g0 build/cai-national-g0/normalized.json \
