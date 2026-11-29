@@ -72,8 +72,15 @@ test('falesia source G0: editorial hero, technical icons, ALL route links and in
   }
 });
 
-test('mobile catalog: route card opens full dossier rather than trapping user on map',async({page})=>{
+test('mobile catalog: crag and route cards open full dossiers rather than trapping user on map',async({page})=>{
   await page.setViewportSize({width:390,height:844});
+  await page.goto('/falesie/');
+  const crag=page.locator('.cb-climbing-census-card .cb-climbing-card-primary').first();
+  await expect(crag).toBeVisible({timeout:30000});
+  await expect(crag).toContainText('Apri scheda falesia');
+  await crag.click();
+  await expect(page.locator('.cb-climb-hero h1')).toBeVisible({timeout:30000});
+  await expect(page.locator('#cb-climb-children')).toBeAttached();
   await page.goto('/falesie/?view=vie');
   const first=page.locator('.cb-climbing-route-card')
     .filter({has:page.locator('.cb-explore-card-kicker',{hasText:'OSM'})})
