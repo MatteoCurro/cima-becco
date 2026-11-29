@@ -1,5 +1,9 @@
 name: CAI G2 verified editorial promotion and noindex preservation
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-cai-official-g2-v1.yml'
   pull_request:
     branches: [main]
     paths:
@@ -41,7 +45,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_publish_cai_national_g1_v1.py' -v
 
   stage:
-    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') }}
+    if: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 28
     outputs:
@@ -63,7 +67,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: cai-g2-official-history-board-national-evidence-review
-          run-id: ${{ github.event.workflow_run.id || inputs.g2_source_run_id }}
+          run-id: ${{ github.event.workflow_run.id || inputs.g2_source_run_id || '46254509852' }}
           repository: MatteoCurro/cima-becco
           github-token: ${{ github.token }}
           path: build/cai-g2-source
@@ -163,7 +167,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: cai-g2-official-history-board-national-evidence-review
-          run-id: ${{ github.event.workflow_run.id || inputs.g2_source_run_id }}
+          run-id: ${{ github.event.workflow_run.id || inputs.g2_source_run_id || '46254509852' }}
           repository: MatteoCurro/cima-becco
           github-token: ${{ github.token }}
           path: build/cai-g2-source
