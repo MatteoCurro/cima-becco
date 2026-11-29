@@ -118,7 +118,18 @@ jobs:
             exit 0
           fi
           git commit -m "data(climbing): refresh read-only source census G0"
-          git push origin HEAD:main
+          pushed=0
+          for attempt in 1 2 3 4; do
+            if git push origin HEAD:main; then pushed=1; break; fi
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              echo "Concurrent change conflicts with vetted release; fail closed"
+              exit 1
+            fi
+            sleep "$((attempt*2))"
+          done
+          test "$pushed" -eq 1
           echo "changed=true" >> "$GITHUB_OUTPUT"
       - name: Explicit Pages deploy for GITHUB_TOKEN commit
         if: steps.commit.outputs.changed == 'true'
