@@ -6,6 +6,7 @@ import {loadClimbingSourceCensus,climbingSourceKindLabel,climbingSourceProviderL
 import {loadClimbingRichSources,type ClimbingRichCatalogue,type ClimbingOsmInventoryRecord} from '../lib/climbingRichSources';
 import {buildClimbingRouteGraph} from '../lib/climbingInventoryRelations';
 import {buildClimbingBrowseRoutes} from '../lib/climbingBrowseRoutes';
+import {sourceRock,sourceOrientation,sourceWallHeightM} from '../lib/climbingTechnicalMetadata';
 import {ClimbingSourceDossier,climbingDossierHref,climbingDossierQuery} from './ClimbingSourceDossier';
 import {SiteHeader,SiteFooter} from './SiteChrome';
 import {ExploreNavigation} from './ExploreNavigation';
@@ -68,6 +69,8 @@ export function ClimbingCensusPage(){
     return()=>{active=false;};
   },[]);
   const richById=useMemo(()=>new Map(rich.osm.crags.map(c=>[c.id,c])),[rich.osm.crags]);
+  const osmSourceById=useMemo(()=>new Map(rich.inventory.records.map(c=>[c.id,c])),
+    [rich.inventory.records]);
   const inventoryGraph=useMemo(()=>buildClimbingRouteGraph(rich.inventory.records),[rich.inventory.records]);
   const sourceRouteLabel=(route:ClimbingOsmInventoryRecord)=>
     route.name||'Via senza nome · ID '+route.id.replace('osm:','');
@@ -80,13 +83,24 @@ export function ClimbingCensusPage(){
     const index=new Map(dataset.records.map(r=>[r.id,r]));
     for(const p of rich.inventory.records){
       if(p.sourceKind!=='crag'&&p.sourceKind!=='area')continue;
-      if(index.has(p.id))continue;
+      const known=index.get(p.id);
+      if(known){
+        // Enrich only identical OSM IDs; OSM coverage is not an independent
+        // second source and must not produce duplicate crag cards.
+        if(known.sourceProvider==='osm')index.set(p.id,{
+          ...known,
+          rockReported:known.rockReported??sourceRock(p),
+          exposureReported:known.exposureReported??sourceOrientation(p),
+          routesCountReported:known.routesCountReported??p.routeCountReported,
+        });
+        continue;
+      }
       index.set(p.id,{
         id:p.id,kind:p.sourceKind,name:p.name||((p.sourceKind==='crag'?'Falesia':'Area')+' senza nome · '+p.id.replace('osm:','')),
         lat:p.lat,lng:p.lng,
         sourceProvider:'osm',sourceUrl:p.sourceUrl,sourceLicence:'ODbL-1.0',
         sourceCheckedAt:rich.inventory.generatedAt,pointMethod:p.pointMethod,
-        rockReported:null,exposureReported:null,
+        rockReported:sourceRock(p),exposureReported:sourceOrientation(p),
         routesCountReported:p.routeCountReported,
         qualityGate:'G0',sourceOnly:true,previewOnly:true,
         individualPageAllowed:false,seoIndexable:false,
@@ -214,6 +228,9 @@ export function ClimbingCensusPage(){
               const children=grouped?.childCrags??[];
               const childAreas=grouped?.childAreas??[];
               const richCrag=richById.get(r.id);
+              const source=osmSourceById.get(r.id);
+              const wallHeight=source?sourceWallHeightM(source):null;
+              const gradedRoutes=linked.filter(v=>v.gradeReported!=null).length;
               return <li key={r.id}
               className={'cb-explore-card cb-climbing-census-card'+(r.id===selectedId?' is-selected':'')}>
               <button type="button" className="cb-explore-card-select"
@@ -226,6 +243,8 @@ export function ClimbingCensusPage(){
                     {r.rockReported&&<span><strong>{r.rockReported}</strong><small>Roccia (fonte)</small></span>}
                     {r.routesCountReported!=null&&<span><strong>{fmt(r.routesCountReported)}</strong><small>Vie dichiarate</small></span>}
                     {r.exposureReported&&<span><strong>{r.exposureReported}</strong><small>Esposizione (fonte)</small></span>}
+                    {wallHeight!=null&&<span><strong>{fmt(wallHeight)} m</strong><small>Altezza parete (fonte)</small></span>}
+                    {linked.length>0&&<span><strong>{fmt(gradedRoutes)}/{fmt(linked.length)}</strong><small>Vie con grado</small></span>}
                   </span>
                   {(linked.length>0||possible.length>0||children.length>0||childAreas.length>0)&&<span className="cb-climbing-rich-badge">
                     {fmt(linked.length)} vie collegate dalla fonte (anche senza grado)
@@ -307,8 +326,15 @@ export function ClimbingCensusPage(){
                   <span className="cb-explore-card-kicker">VIA · {route.provider.toUpperCase()} · G0</span>
                   <strong className="cb-explore-card-name">{route.name}</strong>
                   <span className="cb-explore-card-meta">{route.grade}</span>
-                  {route.lengthM!=null&&<span className="cb-climbing-rich-badge">
-                    Lunghezza dichiarata: {fmt(route.lengthM)} m</span>}
+                  {(route.lengthM!=null||route.pitchesCount!=null||route.boltsCount!=null)&&
+                    <span className="cb-explore-card-facts">
+                      {route.lengthM!=null&&<span><strong>{fmt(route.lengthM)} m</strong>
+                        <small>Lunghezza fonte</small></span>}
+                      {route.pitchesCount!=null&&<span><strong>{fmt(route.pitchesCount)}</strong>
+                        <small>Tiri fonte</small></span>}
+                      {route.boltsCount!=null&&<span><strong>{fmt(route.boltsCount)}</strong>
+                        <small>Spit fonte</small></span>}
+                    </span>}
                   {route.parent&&<span className="cb-climbing-rich-badge">
                     {route.parent.kind==='crag'?'Falesia':'Area'} fonte OSM: {route.parent.name}
                   </span>}
