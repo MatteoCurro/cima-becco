@@ -1,0 +1,216 @@
+name: CAI G2 verified official RSS and board metadata
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/import_cai_board_v1.py'
+      - 'scripts/stage_cai_g2_board_feeds_v1.py'
+      - 'scripts/merge_cai_g2_board_feeds_v1.py'
+      - 'tests/test_import_cai_board_v1.py'
+      - 'tests/test_cai_g2_official_board_feed_pipeline_v1.py'
+      - '.github/workflows/release-cai-g2-official-board-v1.yml'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-cai-g2-official-board-v1.yml'
+  schedule:
+    - cron: '20 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: cai-g2-official-board-reusable-source-release
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    outputs:
+      offsets: ${{ steps.plan.outputs.offsets }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Enforce published G2 identity and original source feed parsing gates
+        run: |
+          set -euo pipefail
+          python -m py_compile scripts/import_cai_board_v1.py scripts/stage_cai_g2_board_feeds_v1.py scripts/merge_cai_g2_board_feeds_v1.py
+          python -m unittest discover -s tests -p 'test_import_cai_board_v1.py' -v
+          python -m unittest discover -s tests -p 'test_cai_g2_official_board_feed_pipeline_v1.py' -v
+      - name: Distribute ALL currently published G2 identities in bounded 20-site shards
+        id: plan
+        if: ${{ github.event_name != 'pull_request' }}
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          data=json.loads(Path("public/data/atlas/cai-organizations-v1.json").read_text())
+          assert data["isPublished"] and data["releaseChannel"]=="CAI_ORGANIZATIONS_G1_G2"
+          g2=[e for e in data["entities"] if e["quality"]["gate"]=="G2"]
+          assert len(g2)>=3
+          offsets=list(range(0,len(g2),20))
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              f.write("offsets="+json.dumps(offsets)+"\n")
+          print(json.dumps({"publishedG2":len(g2),"sourceShards":len(offsets)}))
+          PY
+
+  feed-shards:
+    if: ${{ github.event_name != 'pull_request' }}
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    strategy:
+      max-parallel: 3
+      fail-fast: false
+      matrix:
+        offset: ${{ fromJson(needs.plan.outputs.offsets) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Only inspect feed URLs advertised by each verified G2 section homepage
+        run: |
+          python scripts/stage_cai_g2_board_feeds_v1.py \
+            --release public/data/atlas/cai-organizations-v1.json \
+            --offset ${{ matrix.offset }} --limit 20 \
+            --output build/cai-g2-feeds/shard-${{ matrix.offset }}/result.json
+      - name: Upload source provenance metadata only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cai-g2-board-feed-shard-${{ matrix.offset }}
+          path: build/cai-g2-feeds/
+          retention-days: 14
+          if-no-files-found: warn
+
+  reconcile:
+    if: ${{ github.event_name != 'pull_request' }}
+    needs: feed-shards
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cai-g2-board-feed-shard-*
+          merge-multiple: true
+          path: build/cai-g2-feeds
+      - name: Assert all G2 sections were checked and no calendar, photo or source content was copied
+        run: |
+          python scripts/merge_cai_g2_board_feeds_v1.py \
+            --source-release public/data/atlas/cai-organizations-v1.json \
+            --shards build/cai-g2-feeds \
+            --review-out build/cai-g2-board-review
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cai-g2-official-board-metadata-review-only
+          path: build/cai-g2-board-review/
+          retention-days: 14
+
+  contract:
+    if: ${{ github.event_name != 'pull_request' }}
+    needs: reconcile
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/download-artifact@v4
+        with:
+          name: cai-g2-official-board-metadata-review-only
+          path: build/cai-g2-board-review
+      - name: Prepare only new official CAI G2 board metadata, never any G0/G1 change
+        run: |
+          python scripts/merge_cai_g2_board_feeds_v1.py \
+            --snapshot build/cai-g2-board-review/snapshot.json \
+            --current public/data/atlas/cai-organizations-v1.json \
+            --output public/data/atlas/cai-organizations-v1.json
+      - name: Validate site compilation and unchanged CAI SEO indexing gates
+        run: |
+          set -euo pipefail
+          npm ci
+          npm run typecheck
+          npm run build
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const data=JSON.parse(fs.readFileSync('dist/data/atlas/cai-organizations-v1.json','utf8'));
+          const map=fs.readFileSync('dist/sitemap.xml','utf8');
+          const meta=JSON.parse(fs.readFileSync('build/cai-g2-board-review/report.json','utf8'));
+          if(data.releaseAudit.sourceG0Count!==533)throw Error('G0 identity accounting lost');
+          if(data.entities.length!==533-data.releaseAudit.g0HeldOutsidePublic)
+            throw Error('CAI G1/G2 unexpectedly dropped during board refresh');
+          for(const e of data.entities){
+            const path='dist/sezioni-cai/'+e.slug+'/index.html';
+            if(!fs.existsSync(path))throw Error('Missing CAI page '+path);
+            const noindex=fs.readFileSync(path,'utf8').includes('name="robots" content="noindex,follow"');
+            const listed=map.includes('/sezioni-cai/'+e.slug+'/');
+            if(e.quality.gate==='G1'&&(!noindex||listed))throw Error('G1 leaked into SEO');
+            if(e.quality.gate==='G2'&&(noindex||!listed))throw Error('G2 SEO regressed');
+            if(e.boardItems?.some(p=>p.sourceMethod==='official_feed_metadata'&&
+                (!p.publishedAt||p.startsAt||p.endsAt||p.heroMedia)))
+              throw Error('Feed announcement was falsely treated as calendar event or image');
+          }
+          console.log('Verified G2 feeds:',meta.feedsVerified,'dated posts:',meta.postsAccepted);
+          JS
+
+  publish:
+    needs: contract
+    if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: cai-g2-official-board-metadata-review-only
+          path: build/cai-g2-board-review
+      - name: Commit only additional verified CAI news metadata with independent retries
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4 5 6 7 8; do
+            git fetch origin main
+            git reset --hard origin/main
+            python scripts/merge_cai_g2_board_feeds_v1.py \
+              --snapshot build/cai-g2-board-review/snapshot.json \
+              --current public/data/atlas/cai-organizations-v1.json \
+              --output public/data/atlas/cai-organizations-v1.json
+            git add public/data/atlas/cai-organizations-v1.json
+            if git diff --cached --quiet; then
+              echo 'No new verified feed metadata: leave release unchanged'
+              exit 0
+            fi
+            git commit -m 'data(cai): official dated G2 section board/news feed metadata'
+            if git push origin HEAD:main; then
+              echo 'Verified board items committed: Pages workflow deploys updated dossiers'
+              exit 0
+            fi
+            echo "Other importer updated main; retrying board merge without overwriting the new data"
+            sleep "$((attempt*2))"
+          done
+          exit 1
