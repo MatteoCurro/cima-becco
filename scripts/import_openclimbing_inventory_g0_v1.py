@@ -29,6 +29,24 @@ else:
 
 CHANNEL="CLIMBING_OSM_COMPLETE_SOURCE_INVENTORY_G0_V1"
 SOURCE_KINDS=("area","crag","route","route_top")
+TAG_HINT=re.compile(r"^(?:wikidata|wikipedia|website|url|ref(?::[a-zA-Z0-9_:-]+)?|climbing:[a-zA-Z0-9_:-]+)$")
+GRADE_TAG=re.compile(r"^climbing:grade:[a-zA-Z0-9_-]+$")
+
+
+def tagged_facts(tags):
+    """Exact OSM metadata evidence for future source crosswalk, not verified facts.
+
+    Never infer missing grade, sectors, gear, access or relations from text.
+    """
+    facts={}
+    for key,value in sorted(tags.items()):
+        if (not isinstance(key,str) or not TAG_HINT.fullmatch(key)
+                or not isinstance(value,str) or not value.strip()):
+            continue
+        if len(facts)>=64:break
+        facts[key]=value.strip()[:220]
+    return facts
+
 
 
 def source_rows(db, *, minimum=100):
@@ -130,6 +148,21 @@ def build_inventory(rows, checked_at):
             length_min=length_max=None
         count=row["routeCount"]
         count=count if type(count) is int and 0<=count<=50_000 else None
+        declared_parent=row["parentId"]
+        declared_parent=declared_parent if type(declared_parent) is int and declared_parent>0 else None
+        # Preserve unavailable OSM parent ID for later reconciliation, not as
+        # a verified current relationship.
+        original_members=[]
+        if kind in ("area","crag"):
+            for member in safe_json(row["members"],list):
+                if not isinstance(member,dict):continue
+                typ,ref=member.get("type"),member.get("ref")
+                if typ not in OSM_TYPES or type(ref) is not int or ref<=0:continue
+                role=member.get("role")
+                original_members.append({
+                    "sourceId":f"osm:{typ}:{ref}",
+                    "roleReported":role.strip()[:60] if isinstance(role,str) and role.strip() else None
+                })
         r={
             "id":sid,"sourceKind":kind,"name":name,
             "lat":row["lat"],"lng":row["lon"],
@@ -138,6 +171,11 @@ def build_inventory(rows, checked_at):
             "gradeSourceTag":grade_tag,
             "lengthMinReportedM":length_min,"lengthMaxReportedM":length_max,
             "routeCountReported":count,
+            "originalSourceTags":tagged_facts(tags),
+            "sourceGradeVariants":{k:v for k,v in tagged_facts(tags).items()
+                                   if GRADE_TAG.fullmatch(k)},
+            "sourceDeclaredParentRelationOsmId":declared_parent,
+            "originalMemberReferences":original_members,
             "parentEvidence":candidates,"uniqueParentSourceIds":unique_parents,
             "uniqueCragParentSourceIds":crag_parents,
             "uniqueAreaParentSourceIds":area_parents,
