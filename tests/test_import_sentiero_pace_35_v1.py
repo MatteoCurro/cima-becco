@@ -100,6 +100,21 @@ class PeaceTrailTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"no original route headline"):
             pace.stage_facts(b"<html><p>Indice della tappa senza H1</p></html>",g0[-1])
 
+    def test_tour_url_classification_accepts_only_documented_regional_alias(self):
+        self.assertTrue(pace.TOUR.fullmatch(
+            "/it/guida/attivita-outdoor/escursioni-a-tappe/"
+            "sentiero-della-pace-32-da-capanna-cervino-a-paneveggio_tour_804517568"))
+        self.assertTrue(pace.TOUR.fullmatch(
+            "/it/guida/tour/sentiero-della-pace-33-da-paneveggio-al-rifugio-passo-alle-selle_tour_804030605"))
+        self.assertFalse(pace.TOUR.fullmatch(
+            "/it/guida/tour/archivio-generico"))
+        article=next(a for a in DATA["articles"] if a["trattaNumber"]==7)
+        raw=article_html(article).replace(
+            b"/it/guida/tour/sentiero-della-pace-32-",
+            b"/it/guida/attivita-outdoor/escursioni-a-tappe/sentiero-della-pace-32-")
+        rows=pace.official_article_links(raw,article)
+        self.assertEqual([r["number"] for r in rows],[32,33,34])
+
     def test_single_original_tour_detail_has_source_title_and_technical_facts(self):
         row=DATA["firstStages"][0]
         stage=pace.stage_facts(stage_html(row),row)
