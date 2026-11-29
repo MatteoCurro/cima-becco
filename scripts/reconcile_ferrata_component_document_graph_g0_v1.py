@@ -140,26 +140,49 @@ def build(topology, review, *, strict=True):
         if rid in relations or rid != f"osm:relation:{row['osmId']}":
             raise ValueError("Invalid/duplicate OSM relation")
         relations[rid] = row
-        # Direct *physical* membership only; never route continuity.
-        for wid in row["physicalFerrataWayOsmIds"]:
-            if wid not in membership:
-                raise ValueError("Missing indexed technical way in relation")
-            cid = membership[wid]
-            comp_rel[cid].add(rid)
-            edges.append({"from": rid, "to": f"osm:way:{wid}",
-                          "kind": "osm_relation_direct_technical_way_member",
+        # Preserve *every* direct OSM member, including node, ordinary
+        # path, nested relation, original order, forward/backward role and
+        # missing-index state. A hiking-tour way is never promoted to ferrata.
+        technical = set(row["physicalFerrataWayOsmIds"])
+        actual_physical = []
+        previous_ordinal = -1
+        original_members = row.get("originalMembership")
+        if not isinstance(original_members, list):
+            raise ValueError("Source relation lost original OSM member ordering")
+        for member in original_members:
+            ordinal = member.get("ordinal")
+            sid = member.get("sourceId")
+            if type(ordinal) is not int or ordinal <= previous_ordinal:
+                raise ValueError("Invalid original OSM relation member ordering")
+            previous_ordinal = ordinal
+            if not isinstance(sid, str) or not re.fullmatch(
+                    r"osm:(way|node|relation):[1-9][0-9]*", sid):
+                raise ValueError("Invalid original OSM member source ID")
+            kind = sid.split(":")[1]
+            if kind == "way":
+                oid = int(sid.rsplit(":", 1)[1])
+                if oid in technical:
+                    if oid not in membership:
+                        raise ValueError("Missing indexed technical way in relation")
+                    cid = membership[oid]
+                    comp_rel[cid].add(rid)
+                    actual_physical.append(oid)
+                    relation_kind = "osm_relation_direct_technical_way_member"
+                else:
+                    relation_kind = "osm_relation_non_technical_or_unclassified_member"
+            elif kind == "relation":
+                relation_kind = "osm_nested_relation_member"
+            else:
+                relation_kind = "osm_node_member_of_relation_source_only"
+            edges.append({"from": rid, "to": sid, "kind": relation_kind,
+                          "originalMemberOrdinal": ordinal,
+                          "originalMemberRole": member.get("originalRole") or "",
+                          "originalMemberIndexed": member.get("indexed") is True,
+                          "originalSourceCategory": member.get("sourceCategory"),
                           "evidence": "exact_original_osm_relation_member_id",
                           "sourceOnly": True, "samePhysicalFerrataVerified": False})
-        for mid in row["ordinaryOrUnclassifiedWayOsmIds"]:
-            edges.append({"from": rid, "to": f"osm:way:{mid}",
-                          "kind": "osm_relation_non_technical_or_unclassified_member",
-                          "evidence": "exact_original_osm_relation_member_id",
-                          "sourceOnly": True, "samePhysicalFerrataVerified": False})
-        for member in row["nestedRelationOsmIds"]:
-            edges.append({"from": rid, "to": f"osm:relation:{member}",
-                          "kind": "osm_nested_relation_member",
-                          "evidence": "exact_original_osm_relation_member_id",
-                          "sourceOnly": True, "samePhysicalFerrataVerified": False})
+        if sorted(actual_physical) != sorted(row["physicalFerrataWayOsmIds"]):
+            raise ValueError("OSM relation member export differs from original technical way list")
     for wid, cid in sorted(membership.items()):
         edges.append({"from": f"osm:way:{wid}", "to": cid,
                       "kind": "osm_way_part_of_exact_node_connected_source_component",
@@ -364,6 +387,11 @@ def build(topology, review, *, strict=True):
             "physicalSourceWayCount": len(ways), "exactSourceComponentCount": len(source_components),
             "relatedSourceRelationCount": len(relations),
             "typedExactOsmTopologyEdges": len(edges),
+            "originalRelationMemberEdgesRetained": sum(len(r["originalMembership"])
+                                                       for r in relations.values()),
+            "originalIndexedRelationMemberEdgesRetained": sum(
+                bool(m.get("indexed")) for r in relations.values()
+                for m in r["originalMembership"]),
             "sourceDocumentCount": len(documents),
             "sourceDocumentsByFamily": dict(sorted(source_counts.items())),
             "vieferrateDocumentsPreserved": source_counts["vieferrate_article"],
