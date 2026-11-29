@@ -16,11 +16,19 @@ export interface ClimbingDossierScene {
   next:ClimbingOsmInventoryRecord|null;
   mappedRoutes:ClimbingOsmInventoryRecord[];
   mapPoints:ClimbingMapSourcePoint[];
+  mapLines:{slug:string;name:string;coordinates:number[][]}[];
 }
 
 const valid=(r:Pick<ClimbingOsmInventoryRecord,'lat'|'lng'>)=>
   Number.isFinite(r.lat)&&Number.isFinite(r.lng)&&
   r.lat>=35&&r.lat<=49&&r.lng>=5&&r.lng<=20;
+const geometryValid=(r:ClimbingOsmInventoryRecord):boolean=>{
+  const pts=r.sourceGeometryLineCoordinates;
+  return r.sourceKind==='route'&&Array.isArray(pts)&&pts.length>=2&&pts.length<=1500
+    &&pts.every(p=>Array.isArray(p)&&p.length===2&&
+      Number.isFinite(p[0])&&Number.isFinite(p[1])&&
+      p[0]>=5&&p[0]<=20&&p[1]>=35&&p[1]<=49);
+};
 const display=(r:ClimbingOsmInventoryRecord)=>
   r.name||({route:'Via',crag:'Falesia',area:'Area',route_top:'Riferimento'}[r.sourceKind]+
     ' senza nome · '+r.id.replace('osm:',''));
@@ -36,7 +44,7 @@ export function buildClimbingDossierScene(
   const byId=new Map(records.map(r=>[r.id,r]));
   const source=byId.get(sourceId);
   if(!source) return {parent:null,siblings:[],currentIndex:-1,
-    previous:null,next:null,mappedRoutes:[],mapPoints:[]};
+    previous:null,next:null,mappedRoutes:[],mapPoints:[],mapLines:[]};
   const graph=buildClimbingRouteGraph(records);
   let parent:ClimbingOsmInventoryRecord|null=null;
   let siblings:ClimbingOsmInventoryRecord[]=[];
@@ -63,8 +71,12 @@ export function buildClimbingDossierScene(
     .filter(valid)
     .map(r=>({slug:r.id,name:display(r),lat:r.lat,lng:r.lng,
       subtype:r.sourceKind==='route'?'route':r.sourceKind==='area'?'area':'crag'} as ClimbingMapSourcePoint));
+  const mapLines=[...placed.values()]
+    .filter(geometryValid)
+    .map(r=>({slug:r.id,name:display(r),
+      coordinates:r.sourceGeometryLineCoordinates!}));
   return {parent,siblings,currentIndex:index,
     previous:index>0?siblings[index-1]:null,
     next:index>=0&&index<siblings.length-1?siblings[index+1]:null,
-    mappedRoutes:siblings.filter(valid),mapPoints};
+    mappedRoutes:siblings.filter(valid),mapPoints,mapLines};
 }
