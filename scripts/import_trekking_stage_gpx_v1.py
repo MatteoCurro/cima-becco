@@ -71,6 +71,7 @@ ALLOWED_HOSTS = {"www.regione.vda.it", "regione.vda.it",
                  "www.sat.tn.it","sat.tn.it",
                  "altaviadolomitibellunesi.it","www.altaviadolomitibellunesi.it",
                  "www.dolomiti.it","dolomiti.it",
+                 "altaviatreks.com","www.altaviatreks.com",
                  "www.meranerland.org","meranerland.org",
                  "sentieroitalia.cai.it",
                  "r3-it.storage.cloud.it"}
@@ -443,6 +444,11 @@ def get_sources(sat_file=SAT, fetcher=fetch, only=None, cached_projects=None):
         historical, issues = discover_perimetro(fetcher,cached_projects)
         stages.update(historical)
         errors.extend(issues)
+    if only in (None, "av9"):
+        from import_av9_independent_v1 import run as discover_av9
+        av9, issues = discover_av9(fetcher,cached_projects)
+        stages.update(av9)
+        errors.extend(issues)
     if only in (None, "cammino"):
         try:
             stages["cammino-balteo"] = discover_cammino(fetcher(CAMMINO_URL))
@@ -523,7 +529,7 @@ def run(write=False, only=None, output=OUTPUT, tracks_dir=TRACKS, sat_file=SAT, 
                             "alta-via-dolomiti-7", "alta-via-dolomiti-8",
                             "alta-via-merano", "tour-du-mont-blanc",
                             "alpiedi-ledro-alps-trek", "sentiero-frassati-trentino",
-                            "alta-via-dei-pastori","perimetro-del-trentino"):
+                            "alta-via-dei-pastori","perimetro-del-trentino","alta-via-dolomiti-9"):
             continue
         existing = {r["sourceStageId"]: r for r in projects.get(project, [])}
         for row in rows:
@@ -583,6 +589,6 @@ def run(write=False, only=None, output=OUTPUT, tracks_dir=TRACKS, sat_file=SAT, 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--write", action="store_true")
-    parser.add_argument("--only", choices=("sat", "cammino", "gta", "vda", "dbt", "sat-treks", "bellunesi-vigilius-frassati", "dolomiti-editions", "merano", "tmb", "alpiedi", "frassati-pastori", "perimetro"))
+    parser.add_argument("--only", choices=("sat", "cammino", "gta", "vda", "dbt", "sat-treks", "bellunesi-vigilius-frassati", "dolomiti-editions", "merano", "tmb", "alpiedi", "frassati-pastori", "perimetro", "av9"))
     args = parser.parse_args()
     run(write=args.write, only=args.only)
