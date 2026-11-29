@@ -72,8 +72,8 @@ def parse_api_response(payload):
                       "outdooractiveTourId":ident,
                       "lastModifiedAtOriginal":modified,
                       "importKeyOriginal":str(import_key) if import_key is not None else None,
-                      "sourceUrl":f"https://www.outdooractive.com/it/route/{ident}/",
-                      "sourceUrlIsInferredBrowserPermalink":True,
+                      "sourceWebsiteUrl":None,
+                      "websitePermalinkNotResolved":True,
                       "qualityGate":"G0","sameAsOfficialFerrataVerified":False,
                       "typeOfFerrataNotVerified":True,
                       "technicalGeometry":None,"routingAllowed":False})
