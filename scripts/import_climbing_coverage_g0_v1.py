@@ -14,10 +14,16 @@ import json
 from pathlib import Path
 import re
 
-from import_climbing_areas_g0_v1 import (
-    LICENCES, fetch_osm, fetch_openbeta, minimal_openbeta_snapshot,
-    minimal_osm_snapshot, normalize_batch, parse_bbox
-)
+if __package__:
+    from .import_climbing_areas_g0_v1 import (
+        LICENCES, fetch_osm, fetch_openbeta, minimal_openbeta_snapshot,
+        minimal_osm_snapshot, normalize_batch, parse_bbox
+    )
+else:
+    from import_climbing_areas_g0_v1 import (
+        LICENCES, fetch_osm, fetch_openbeta, minimal_openbeta_snapshot,
+        minimal_osm_snapshot, normalize_batch, parse_bbox
+    )
 
 # Independent small cells; these are acquisition windows, not administrative
 # boundaries, verified itineraries or claims about all rock faces in the region.
