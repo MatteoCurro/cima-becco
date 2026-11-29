@@ -20,8 +20,8 @@ SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 ROLES = {"ferrata_reference", "ferrata_entry", "ferrata_exit", "technical_waypoint"}
 # Frontend/editorial copy is a mountain guide, never internal platform narration.
 META_EDITORIAL = re.compile(
-    r"\\b(?:nostr[oaie]|catalogo|archivio|database|dataset|importazione|"
-    r"reconciliato|reconciliate|G0|G1|G2)\\b|questa scheda|"
+    r"\b(?:nostr[oaie]|catalogo|archivio|database|dataset|importazione|"
+    r"reconciliato|reconciliate|G0|G1|G2)\b|questa scheda|"
     r"il nostro sito|cima becco (?:propone|presenta|offre)",
     flags=re.IGNORECASE,
 )
