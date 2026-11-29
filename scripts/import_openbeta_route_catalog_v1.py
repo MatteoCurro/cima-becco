@@ -19,11 +19,13 @@ CHANNEL="CLIMBING_OPENBETA_ROUTE_SOURCE_G0_V1"
 FIELDS=("climb_id","climb_name","grade_french","grade_yds","grade_vscale",
         "country","state_province","region","area","crag",
         "latitude","longitude","length_meters","bolts_count",
-        "is_sport","is_trad","is_boulder","is_alpine","is_top_rope")
+        "is_sport","is_trad","is_boulder","is_alpine","is_top_rope",
+        "first_ascent","safety")
 SQL_QUERY="""
 SELECT climb_id,climb_name,grade_french,grade_yds,grade_vscale,
        country,state_province,region,area,crag,latitude,longitude,
-       length_meters,bolts_count,is_sport,is_trad,is_boulder,is_alpine,is_top_rope
+       length_meters,bolts_count,is_sport,is_trad,is_boulder,is_alpine,is_top_rope,
+       first_ascent,safety
 FROM read_parquet(?) WHERE country='Italy' ORDER BY climb_id
 """
 STAMP=re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|\+00:00)\Z")
@@ -62,9 +64,16 @@ def normalize(row, checked_at):
     lat,lng=v["latitude"],v["longitude"]
     point=(None if type(lat) not in (int,float) or type(lng) not in (int,float)
            or not(35<=lat<=49 and 5<=lng<=20) else {"lat":lat,"lng":lng})
+    # Both fields are historical SOURCE reports, never current safety checks.
+    fa=txt(v["first_ascent"],120)
+    safety=txt(v["safety"],35)
+    if safety and not re.fullmatch(r"[A-Za-z0-9 +./_-]{1,35}",safety):
+        safety=None
     route={
        "id":"openbeta:climb:"+uuid,"name":name,
        "gradesReported":grade,
+       **({"firstAscentReported":fa} if fa else {}),
+       **({"safetyClassificationReported":safety} if safety else {}),
        "lengthM":positive(v["length_meters"],2500),
        "boltsCountReported":nonnegative(v["bolts_count"],300),
        "typesReported":[label for col,label in (
@@ -83,6 +92,26 @@ def normalize(row, checked_at):
        "quickdrawsRecommended":None,"anchorType":None,
     }
     return route,None
+
+
+SOURCE_FACT_EXTENSION_KEYS=frozenset(("firstAscentReported","safetyClassificationReported"))
+VOLATILE_SOURCE_KEYS=frozenset(("sourceCheckedAt","sourceFactsCheckedAt"))
+
+def merge_additive_openbeta_facts(old, fresh):
+    """Only extend SAME-UUID facts; changed/missing source facts stay held."""
+    if (not isinstance(old,dict) or not isinstance(fresh,dict)
+            or old.get("id")!=fresh.get("id")):
+        return None
+    volatile=SOURCE_FACT_EXTENSION_KEYS|VOLATILE_SOURCE_KEYS
+    if ({k:v for k,v in old.items() if k not in volatile}
+            != {k:v for k,v in fresh.items() if k not in volatile}):
+        return None
+    for key in SOURCE_FACT_EXTENSION_KEYS:
+        if key in old and (key not in fresh or old[key]!=fresh[key]):
+            return None
+    extras={k:fresh[k] for k in SOURCE_FACT_EXTENSION_KEYS
+            if k not in old and fresh.get(k) is not None}
+    return {**old,**extras,"sourceFactsCheckedAt":fresh["sourceCheckedAt"]} if extras else old
 
 
 def run(parquet,*,output,audit_output,checked_at=None,previous=None):
@@ -120,6 +149,7 @@ def run(parquet,*,output,audit_output,checked_at=None,previous=None):
       "records":sorted(records,key=lambda x:x["id"]),
     }
     changes=[]
+    safely_extended=0
     if previous and previous.exists():
         old=json.loads(previous.read_text(encoding="utf8"))
         if (old.get("releaseChannel")!=CHANNEL or old.get("seoIndexable") is not False
@@ -132,8 +162,13 @@ def run(parquet,*,output,audit_output,checked_at=None,previous=None):
                 a={p:v for p,v in record.items() if p!="sourceCheckedAt"}
                 b={p:v for p,v in before[k].items() if p!="sourceCheckedAt"}
                 if a!=b:
-                    changes.append({"id":k,"reason":"changed_existing_source_facts"})
-                    now[k]=before[k]
+                    extension=merge_additive_openbeta_facts(before[k],record)
+                    if extension is None:
+                        changes.append({"id":k,"reason":"changed_existing_source_facts"})
+                        now[k]=before[k]
+                    else:
+                        now[k]=extension
+                        if extension is not before[k]:safely_extended+=1
                 else:
                     now[k]=before[k]
         for k,record in before.items():
@@ -146,7 +181,10 @@ def run(parquet,*,output,audit_output,checked_at=None,previous=None):
     audit={
       "sourceRouteCount":len(tables),"accepted":len(records),
       "graded":grades,"reviewReasons":dict(Counter(x["reason"] for x in review)),
-      "heldSourceChanges":changes,"routeParentsReconciled":0,
+      "heldSourceChanges":changes,"sourceFactsSafelyExtended":safely_extended,
+      "firstAscentsWithSource":sum(bool(r.get("firstAscentReported")) for r in release["records"]),
+      "safetyClassificationsWithSource":sum(bool(r.get("safetyClassificationReported")) for r in release["records"]),
+      "routeParentsReconciled":0,
       "sentinelMinusOneNeverBecomesBoltsOrLength":True,
       "publishedG1":0,"publishedG2":0,"seoPagesCreated":0,
     }

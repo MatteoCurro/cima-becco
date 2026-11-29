@@ -29,13 +29,21 @@ class AllClimbingDetailsTests(unittest.TestCase):
             "rock":"limestone","ele":"1250","height":"35",
             "climbing:orientation":"S","climbing:pitches":"2",
             "climbing:bolts":"7","access":"permissive",
-            "wikidata":"Q123","note":"Copyrighted description or personal data",
+            "wikidata":"Q123","wikimedia_commons":"File:Crag_Valley.jpg",
+            "wikimedia_commons:path":"File:Route_line.png",
+            "image":"https://commons.wikimedia.org/wiki/File:Crag_Valley.jpg",
+            "mapillary":"123456789",
+            "note":"Copyrighted description or personal data",
             "email":"private@example.org","contact:phone":"123",
         })
         self.assertEqual(x["rock"],"limestone")
         self.assertEqual(x["ele"],"1250")
         self.assertEqual(x["height"],"35")
         self.assertEqual(x["climbing:pitches"],"2")
+        self.assertEqual(x["wikimedia_commons"],"File:Crag_Valley.jpg")
+        self.assertEqual(x["wikimedia_commons:path"],"File:Route_line.png")
+        self.assertEqual(x["image"],"https://commons.wikimedia.org/wiki/File:Crag_Valley.jpg")
+        self.assertEqual(x["mapillary"],"123456789")
         self.assertNotIn("note",x)
         self.assertNotIn("email",x)
         self.assertNotIn("contact:phone",x)
@@ -76,6 +84,16 @@ class AllClimbingDetailsTests(unittest.TestCase):
         # as current or treated as a harmless source enrichment.
         changed={**old,"originalSourceTags":{}}
         self.assertIsNone(merge_additive_source_tags(old,changed))
+
+    def test_media_refs_are_source_only_and_not_licensed_photo_claims(self):
+        result=summarize(self.inv,self.ob)
+        self.assertIn("cragsAreasWithCommonsReference",result)
+        self.assertIn("osmRouteWithTopoSourceReference",result)
+        self.assertIn("openBetaWithHistoricalFirstAscent",result)
+        self.assertIn("openBetaWithSourceProtectionGrade",result)
+        self.assertEqual(result["publishedG1"],0)
+        self.assertEqual(result["publishedG2"],0)
+        self.assertEqual(result["safetyOnsiteVerified"],0)
 
     def test_exact_denominators_fail_closed(self):
         bad={**self.inv,"records":self.inv["records"][:-1],

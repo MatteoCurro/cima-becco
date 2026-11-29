@@ -260,11 +260,22 @@ function OpenBetaBody({r,places}:{r:ClimbingOpenBetaRoute;places:readonly Alpine
         {label:'Gradi',value:Object.entries(r.gradesReported).map(([k,v])=>v+' ('+k+')').join(' / ')||'Non disponibile'},
         {label:'Lunghezza',value:numeric(r.lengthM,'m')},
         {label:'Punti fissi',value:numeric(r.boltsCountReported,'spit dichiarati')},
+        {label:'Stile di arrampicata',value:r.typesReported?.join(' · ')||'Non censito',
+          note:'Classificazione originale OpenBeta'},
+        {label:'Prima ascensione (fonte)',value:r.firstAscentReported??'Non censito',
+          note:'Attribuzione storica OpenBeta non verificata indipendentemente'},
+        {label:'Classificazione protezioni (fonte)',
+          value:r.safetyClassificationReported??'Non censito',
+          note:'Non equivale a una verifica delle protezioni o della loro manutenzione attuale'},
         {label:'Rinvii consigliati',value:'Non disponibile',note:'Non derivabile dal numero di spit'},
         {label:'Sosta',value:'Non disponibile'},
         {label:'Corda consigliata',value:'Non disponibile'},
       ]}/>
       <p>Località indicate dalla fonte: {Object.values(r.sourceLocationLabels).filter(Boolean).join(' · ')||'Non disponibili'}</p>
+      {r.safetyClassificationReported&&<p className="cb-climb-warning">
+        La classificazione delle protezioni è una segnalazione storica della fonte;
+        non conferma l'attuale presenza o sicurezza di spit, soste, ancoraggi o accessi.
+      </p>}
     </ClimbingSection>
     {r.point&&<NearPlaces lat={r.point.lat} lng={r.point.lng} places={places}/>}
     <ClimbingSection id="cb-climb-source" kicker="PROVENIENZA"
@@ -334,6 +345,7 @@ export function ClimbingSourceDossier({data,kind,id,loading}:{
         {point?<AlpineAtlasMap places={refuges} kind="rifugio"
           onSelect={place=>window.location.assign(alpinePlaceLink(place))}
           naturalPoints={mapPoints}
+          naturalSourceLines={source?scene.mapLines:[]}
           fitNaturalPoints={Boolean(source&&source.sourceKind!=='route'&&
             focusedSourceId===id&&mapPoints.length>1)}
           onNaturalSelect={item=>setFocusedSourceId(item.slug)}
@@ -344,6 +356,8 @@ export function ClimbingSourceDossier({data,kind,id,loading}:{
         {point&&<div className="cb-climb-map-key" aria-label="Legenda dei punti sulla mappa">
           <span><FaIcon name="mountain" size={13}/> Falesia / area</span>
           <span><FaIcon name="route" size={13}/> Vie di fonte OSM</span>
+          {scene.mapLines.length>0&&<span><FaIcon name="route" size={13}/>
+            {scene.mapLines.length} tracciati OSM originali</span>}
           {refuges.length>0&&<span><FaIcon name="bed" size={13}/> Rifugi entro 25 km</span>}
         </div>}
         {focusIsDifferent&&<div className="cb-climb-map-selected" role="status">
@@ -357,6 +371,8 @@ export function ClimbingSourceDossier({data,kind,id,loading}:{
         </div>}
         <p className="cb-climb-map-disclaimer">I punti cartografati possono rappresentare
           il centro di geometrie OSM, non la posizione precisa degli attacchi.
+          Le linee, quando presenti, sono geometrie originali di fonte OSM,
+          non necessariamente il percorso verticale di ogni singolo tiro.
           I tiri L1, L2 e le soste sono visualizzabili soltanto se georeferenziati
           esplicitamente nella fonte: qui non vengono ricostruiti artificialmente.</p>
       </section>

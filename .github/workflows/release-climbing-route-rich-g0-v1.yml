@@ -19,6 +19,8 @@ on:
       # Refresh the FULL Italian source after an additive metadata importer change.
       - scripts/import_openclimbing_inventory_g0_v1.py
       - scripts/import_ferrata_openclimbing_italy_g0_v1.py
+      # Refresh the whole OpenBeta Italy CC0 dataset when new source facts are supported.
+      - scripts/import_openbeta_route_catalog_v1.py
   workflow_dispatch:
   schedule:
     - cron: '29 4 * * 3'

@@ -6,7 +6,10 @@ import type {ClimbingOsmInventoryRecord} from './climbingRichSources';
 
 type Source = Pick<ClimbingOsmInventoryRecord,
   'sourceKind'|'originalSourceTags'|'lengthMinReportedM'|'lengthMaxReportedM'|
-  'gradeReported'|'gradeSystemReported'>;
+  'gradeReported'|'gradeSystemReported'|'sourceMaterialsReported'|
+  'sourceClimbingTypesReported'|'sourceInclinationsReported'|
+  'sourceFamilyFriendlyReported'|'sourceRoutesWithPhotoReported'|
+  'sourceHasImagesReported'|'sourceGeometryLineCoordinates'>;
 export interface ClimbingTechnicalFact {label:string;value:string;note?:string}
 export interface ClimbingGradeGroup {scale:string;grade:string;count:number}
 export interface ClimbingCragSummary {
@@ -49,7 +52,8 @@ export const sourcePitchesCount=(r:Source):number|null=>{
   const raw=sourceTag(r,'climbing:pitches');
   return raw!==null&&/^[1-9]\d{0,1}$/.test(raw)&&Number(raw)<=60?Number(raw):null;
 };
-export const sourceRock=(r:Source)=>sourceTag(r,'climbing:rock','rock');
+export const sourceRock=(r:Source)=>sourceTag(r,'climbing:rock','rock')||
+  r.sourceMaterialsReported?.join(' · ')||null;
 export const sourceOrientation=(r:Source)=>sourceTag(r,'climbing:orientation');
 const fact=(label:string,value:string|null,note?:string):ClimbingTechnicalFact=>
   ({label,value:value??missing,...(note?{note}:{})});
@@ -133,6 +137,14 @@ export function climbingRouteTechnicalFacts(r:Source):ClimbingTechnicalFact[]{
     fact('Stile di arrampicata',declaredStyles(r)),
     fact('Multipitch dichiarata',sourceTag(r,'climbing:multipitch')),
     fact('Inclinazione segnalata',sourceInclination(r)),
+    fact('Inclinazioni nell’export originale',
+      r.sourceInclinationsReported?.join(' · ')??null),
+    fact('Tipologie nell’export originale',
+      r.sourceClimbingTypesReported?.join(' · ')??null),
+    fact('Geometria mappata OSM',
+      r.sourceGeometryLineCoordinates?.length
+        ? r.sourceGeometryLineCoordinates.length+' vertici di fonte':null,
+      'Linea cartografica originale, non coordinate certificate dei tiri o delle soste'),
     fact('Punti fissi dichiarati',sourceBoltsCount(r)!=null?fmt(sourceBoltsCount(r)!)+' spit':null,
       'OSM climbing:bolts; non verificato in parete'),
     fact('Chiodatura dichiarata',flag(r,'climbing:bolted')??sourceTag(r,'climbing:bolted'),
@@ -174,6 +186,22 @@ export function climbingCragTechnicalFacts(r:Source,summary:ClimbingCragSummary,
     fact('Chiodatura segnalata',sourceTag(r,'climbing:bolted'),
       'Solo tag di fonte, non verifica della protezione in loco'),
     fact('Inclinazioni riportate',sourceInclination(r)),
+    fact('Inclinazioni catalogate nella fonte',
+      r.sourceInclinationsReported?.join(' · ')??null),
+    fact('Tipologie di arrampicata catalogate',
+      r.sourceClimbingTypesReported?.join(' · ')??null),
+    // The upstream SQLite flags default to 0 for many crags: false is
+    // absence of a positive source indication, NOT a certified exclusion.
+    fact('Indicazione per famiglie (fonte)',
+      r.sourceFamilyFriendlyReported===true?'Sì (fonte)':null,
+      'Segnalazione di fonte, non verifica di idoneità per bambini'),
+    fact('Vie con foto disegnata dichiarate',
+      r.sourceRoutesWithPhotoReported!=null&&r.sourceRoutesWithPhotoReported>0
+        ?String(r.sourceRoutesWithPhotoReported):null,
+      'Conteggio OpenClimbing ricorsivo, non foto disponibili o licenza verificata'),
+    fact('Presenza immagini nella fonte',
+      r.sourceHasImagesReported===true?'Sì (fonte)':null,
+      'La foto non viene ripubblicata senza verifica del soggetto e della licenza'),
     fact('Lunghezze delle vie censite',
       summary.shortestCensusedRouteM!=null&&summary.longestCensusedRouteM!=null
         ? summary.shortestCensusedRouteM===summary.longestCensusedRouteM

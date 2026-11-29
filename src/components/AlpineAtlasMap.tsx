@@ -23,6 +23,20 @@ export interface NaturalMapPoint {
   lng:number;
   subtype:string;
 }
+export interface NaturalSourceLine {
+  slug:string;name:string;
+  /** Original OpenStreetMap geometry, ordered [longitude,latitude] vertices. */
+  coordinates:number[][];
+}
+const NO_NATURAL_LINES:NaturalSourceLine[]=[];
+function naturalSourceLinesGeoJSON(lines:readonly NaturalSourceLine[]){
+  return {type:'FeatureCollection' as const,
+    features:lines.filter(l=>l.coordinates.length>=2).map(l=>({
+      type:'Feature' as const,
+      properties:{slug:l.slug,name:l.name,sourceOnly:true},
+      geometry:{type:'LineString' as const,coordinates:l.coordinates},
+    }))};
+}
 function naturalPointsGeoJSON(points:readonly NaturalMapPoint[]) {
   return {
     type:'FeatureCollection' as const,
@@ -64,6 +78,8 @@ interface Props {
   onNaturalPolygonSelect?:(place:NaturalWaterPolygon)=>void;
   selectedPolygonSlug?:string|null;
   naturalPoints?:NaturalMapPoint[];
+  /** G0 original OSM route lines. Do not treat a geometry as separate pitches. */
+  naturalSourceLines?:NaturalSourceLine[];
   /** Frame all given source POIs only for appropriate parent views; clicking a single
    * route must still center that selected route. False for other Atlas uses. */
   fitNaturalPoints?:boolean;
@@ -96,7 +112,7 @@ function routeGeometry(routes: Route[]) {
 
 /** Mappa riusabile per listati rifugi, paesi e singole pagine locali. */
 const NO_ROUTES: Route[] = [];
-export function AlpineAtlasMap({places,kind,naturalPoints=[],fitNaturalPoints=false,onNaturalSelect,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=[],selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover}:Props) {
+export function AlpineAtlasMap({places,kind,naturalPoints=[],naturalSourceLines=NO_NATURAL_LINES,fitNaturalPoints=false,onNaturalSelect,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=[],selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover}:Props) {
   const container=useRef<HTMLDivElement>(null);
   const mapRef=useRef<MapLibreMap | null>(null);
   const onSelectRef=useRef(onSelect);
@@ -104,6 +120,8 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],fitNaturalPoints=fa
   const placesRef=useRef(places);
   placesRef.current=places;
   const naturalRef=useRef(naturalPoints);naturalRef.current=naturalPoints;
+  const naturalSourceLinesRef=useRef(naturalSourceLines);
+  naturalSourceLinesRef.current=naturalSourceLines;
   const naturalSelectRef=useRef(onNaturalSelect);naturalSelectRef.current=onNaturalSelect;
   const waterPolygonsRef=useRef(naturalPolygons);waterPolygonsRef.current=naturalPolygons;
   const polygonSelectRef=useRef(onNaturalPolygonSelect);polygonSelectRef.current=onNaturalPolygonSelect;
@@ -172,6 +190,29 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],fitNaturalPoints=fa
       });
       map.on('mouseenter','cb-atlas-natural-lakes-fill',()=>{map.getCanvas().style.cursor='pointer';});
       map.on('mouseleave','cb-atlas-natural-lakes-fill',()=>{map.getCanvas().style.cursor='';});
+      // Real OSM climbing geometry, never a synthesized route from place pins.
+      // Independent source/layers: no effect on verified trails, lakes or maps.
+      map.addSource('cb-atlas-original-climbing-lines',{type:'geojson',
+        data:naturalSourceLinesGeoJSON(naturalSourceLinesRef.current)});
+      map.addLayer({id:'cb-atlas-original-climbing-line-casing',type:'line',
+        source:'cb-atlas-original-climbing-lines',
+        paint:{'line-color':'#fff9e9','line-width':6,'line-opacity':0.85}});
+      map.addLayer({id:'cb-atlas-original-climbing-lines',type:'line',
+        source:'cb-atlas-original-climbing-lines',
+        paint:{'line-color':'#c6602b','line-width':3.2,'line-opacity':0.92,
+          'line-dasharray':[3,1.5]}});
+      map.on('click','cb-atlas-original-climbing-lines',event=>{
+        const slug=event.features?.[0]?.properties?.slug;
+        if(typeof slug!=='string')return;
+        const item=naturalRef.current.find(p=>p.slug===slug);
+        if(item)naturalSelectRef.current?.(item);
+      });
+      map.on('mouseenter','cb-atlas-original-climbing-lines',()=>{
+        map.getCanvas().style.cursor='pointer';
+      });
+      map.on('mouseleave','cb-atlas-original-climbing-lines',()=>{
+        map.getCanvas().style.cursor='';
+      });
       // A generic POI overlay in the SAME map engine, not a parallel map.
       // Nature points remain distinct from source-only water and refuges.
       map.addSource('cb-atlas-natural',{type:'geojson',
@@ -294,6 +335,8 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],fitNaturalPoints=fa
       if(!initialized.current||mapRef.current!==map)return;
       (map.getSource('cb-atlas-natural-lakes') as GeoJSONSource).setData(naturalWaterGeoJSON(waterPolygonsRef.current));
       (map.getSource('cb-atlas-natural') as GeoJSONSource).setData(naturalPointsGeoJSON(naturalRef.current));
+      (map.getSource('cb-atlas-original-climbing-lines') as GeoJSONSource)
+        .setData(naturalSourceLinesGeoJSON(naturalSourceLinesRef.current));
       (map.getSource('cb-atlas-nearby-routes') as GeoJSONSource).setData(routeGeometry(routes));
       (map.getSource('cb-atlas-water') as GeoJSONSource).setData({
         type:'FeatureCollection',features:water.map((p,index)=>({
@@ -320,6 +363,11 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],fitNaturalPoints=fa
       ?.setData(naturalPointsGeoJSON(naturalPoints));
   },[naturalPoints,ready]);
 
+  useEffect(()=>{
+    const map=mapRef.current;if(!map||!initialized.current)return;
+    (map.getSource('cb-atlas-original-climbing-lines') as GeoJSONSource | undefined)
+      ?.setData(naturalSourceLinesGeoJSON(naturalSourceLines));
+  },[naturalSourceLines,ready]);
   useEffect(()=>{
     const map=mapRef.current;if(!map||!initialized.current)return;
     (map.getSource('cb-atlas-natural-lakes') as GeoJSONSource | undefined)

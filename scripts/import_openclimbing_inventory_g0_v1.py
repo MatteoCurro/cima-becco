@@ -35,9 +35,64 @@ SOURCE_KINDS=("area","crag","route","route_top")
 TAG_HINT=re.compile(
     r"^(?:wikidata|wikipedia|website|url|ref(?::[a-zA-Z0-9_:-]+)?"
     r"|climbing:[a-zA-Z0-9_:-]+"
-    r"|rock|ele|height|natural|geological|access|access:conditional)$"
+    r"|rock|ele|height|natural|geological|access|access:conditional"
+    r"|wikimedia_commons(?::path)?|image|mapillary)$"
 )
 GRADE_TAG=re.compile(r"^climbing:grade:[a-zA-Z0-9_-]+$")
+SOURCE_OPTIONAL_COLUMNS=frozenset((
+    "line","materials","climbingTypes","inclinations",
+    "familyFriendly","routesWithPhoto","hasImages"))
+SOURCE_ENRICHMENT_FIELDS=frozenset((
+    "sourceGeometryLineCoordinates","sourceMaterialsReported",
+    "sourceClimbingTypesReported","sourceInclinationsReported",
+    "sourceFamilyFriendlyReported","sourceRoutesWithPhotoReported",
+    "sourceHasImagesReported"))
+
+def source_geometry_line(raw):
+    """Exact OSM [lon,lat] line; never manufacture pitches or approaches."""
+    if not isinstance(raw,str) or len(raw)>100_000:return None
+    try:points=json.loads(raw)
+    except (ValueError,TypeError):return None
+    if not isinstance(points,list) or not 2<=len(points)<=1500:return None
+    if not all(isinstance(p,list) and len(p)==2
+            and all(type(n) in (int,float) and n==n for n in p)
+            and 5<=p[0]<=20 and 35<=p[1]<=49 for p in points):
+        return None
+    if len({(p[0],p[1]) for p in points})<2:return None
+    return points
+
+def source_label_tokens(raw):
+    if not isinstance(raw,str) or len(raw)>350:return None
+    labels=[x.strip() for x in raw.split(",") if x.strip()]
+    if (not labels or len(labels)>12
+            or any(len(x)>45 or not re.fullmatch(r"[A-Za-zÀ-ÿ0-9 _:+./()-]+",x)
+                   for x in labels)):
+        return None
+    return list(dict.fromkeys(labels))
+
+def source_columns_facts(row):
+    """Read only schema-v12 public metadata columns when actually available."""
+    cols=set(row.keys())
+    result={}
+    if "line" in cols:
+        geo=source_geometry_line(row["line"])
+        if geo is not None:result["sourceGeometryLineCoordinates"]=geo
+    for column,field in (
+        ("materials","sourceMaterialsReported"),
+        ("climbingTypes","sourceClimbingTypesReported"),
+        ("inclinations","sourceInclinationsReported")):
+        if column in cols:
+            vals=source_label_tokens(row[column])
+            if vals:result[field]=vals
+    for column,field in (
+        ("familyFriendly","sourceFamilyFriendlyReported"),
+        ("hasImages","sourceHasImagesReported")):
+        if column in cols and row[column] in (0,1):
+            result[field]=bool(row[column])
+    if ("routesWithPhoto" in cols and type(row["routesWithPhoto"]) is int
+            and 0<=row["routesWithPhoto"]<=50000):
+        result["sourceRoutesWithPhotoReported"]=row["routesWithPhoto"]
+    return result
 
 
 def tagged_facts(tags):
@@ -181,6 +236,7 @@ def build_inventory(rows, checked_at):
             "originalSourceTags":tagged_facts(tags),
             "sourceGradeVariants":{k:v for k,v in tagged_facts(tags).items()
                                    if GRADE_TAG.fullmatch(k)},
+            **source_columns_facts(row),
             "sourceDeclaredParentRelationOsmId":declared_parent,
             "originalMemberReferences":original_members,
             "parentEvidence":candidates,"uniqueParentSourceIds":unique_parents,
@@ -235,7 +291,7 @@ def merge_additive_source_tags(old, fresh):
     whitelisted tag does not require manually editing thousands of records.
     """
     volatile={"sourceCheckedAt","sourceTagsCheckedAt","originalSourceTags",
-              "sourceGradeVariants"}
+              "sourceGradeVariants"}|SOURCE_ENRICHMENT_FIELDS
     if ({k:v for k,v in old.items() if k not in volatile}
             != {k:v for k,v in fresh.items() if k not in volatile}):
         return None
@@ -254,8 +310,15 @@ def merge_additive_source_tags(old, fresh):
                    for key,value in old_grades.items())):
         return None
     extra={k:v for k,v in new_tags.items() if k not in old_tags}
-    if not extra:return old
-    merged={**old,
+    # Existing lines and source-derived flags must never disappear or silently
+    # change in the live catalogue; these are source facts too.
+    if any(key not in fresh or fresh[key]!=old[key]
+           for key in SOURCE_ENRICHMENT_FIELDS if key in old):
+        return None
+    source_extra={k:fresh[k] for k in SOURCE_ENRICHMENT_FIELDS
+                  if k not in old and k in fresh}
+    if not extra and not source_extra and old_grades==new_grades:return old
+    merged={**old,**source_extra,
             "originalSourceTags":dict(sorted({**old_tags,**extra}.items())),
             "sourceGradeVariants":dict(sorted({**old_grades,**new_grades}.items())),
             "sourceTagsCheckedAt":fresh.get("sourceCheckedAt")}

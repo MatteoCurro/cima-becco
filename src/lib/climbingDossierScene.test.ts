@@ -47,6 +47,21 @@ describe('climbing dossier exact-source route map and bidirectional navigation',
     expect(ambiguous.parent).toBeNull();
     expect(ambiguous.mapPoints.map(p=>p.slug)).toEqual([bad.id]);
   });
+  it('maps real OSM route-line coordinates without drawing artificial pitch edges',()=>{
+    const withLine={...first,sourceGeometryLineCoordinates:[
+      [11.01,46.01],[11.02,46.02],[11.025,46.03]]};
+    const scene=buildClimbingDossierScene([parent,withLine,second],parent.id);
+    expect(scene.mapLines).toEqual([{
+      slug:first.id,name:'Alfa',
+      coordinates:[[11.01,46.01],[11.02,46.02],[11.025,46.03]],
+    }]);
+    const routeScene=buildClimbingDossierScene([parent,withLine,second],withLine.id);
+    expect(routeScene.mapLines).toHaveLength(1);
+    expect(routeScene.mapPoints).toHaveLength(3);
+    const invalid={...second,sourceGeometryLineCoordinates:[[11,46],[111,46]]};
+    expect(buildClimbingDossierScene([parent,invalid],parent.id).mapLines).toEqual([]);
+    expect(buildClimbingDossierScene([parent,first,second],parent.id).mapLines).toEqual([]);
+  });
   it('does not create a pitch geometry from route lengths or parent centroid',()=>{
     const off=record('osm:node:8','route','Line',[parent.id],Number.NaN);
     const scene=buildClimbingDossierScene([parent,off],parent.id);
