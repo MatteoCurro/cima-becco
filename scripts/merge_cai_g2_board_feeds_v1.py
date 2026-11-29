@@ -162,9 +162,15 @@ def apply_board_items(current, snapshot):
             total_added+=1
         org["boardItems"]=sorted(saved.values(),key=lambda x:x.get("publishedAt") or x.get("publishedOn") or "",reverse=True)
         feeds_used+=1
+    # Repeated official-source checks must not generate a new release merely
+    # because the wall-clock timestamp changed: one commit per content delta.
+    if total_added == 0:
+        return deepcopy(current)
     result["generatedAt"]=datetime.now(timezone.utc).isoformat(timespec="seconds")
-    result["releaseAudit"]={**old,"sourceVerifiedFeedsIncluded":feeds_used,
+    result["releaseAudit"]={**old,
+                            "sourceVerifiedFeedsIncluded":feeds_used,
                             "newOfficialFeedArticlesAdded":total_added,
+                            "officialFeedArticlesEverAdded":old.get("officialFeedArticlesEverAdded",0)+total_added,
                             "feedItemsRemainAnnouncementsNotCalendarEvents":True}
     if (result["releaseAudit"]["g1Noindex"] != sum(e["quality"]["gate"]=="G1" for e in result["entities"])
             or result["releaseAudit"]["g2Indexable"] != sum(e["quality"]["gate"]=="G2" for e in result["entities"])):
