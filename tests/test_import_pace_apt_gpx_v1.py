@@ -48,6 +48,18 @@ class OfficialAPTTests(unittest.TestCase):
         self.assertTrue(first["sourceIntermodalVariant"])
         self.assertIn("cabinovia",first["sourceSafetyReview"])
 
+    def test_canonical_apt_valdisole_original_stage_url_is_not_stale(self):
+        first=DOC["records"][0]
+        self.assertEqual(first["portalUrl"],
+             "https://www.visitvaldisole.it/it/activity/"
+             "sentierodellapace_dapassotonalearifugiomandron-34582")
+        self.assertIn("sourcePageEvidence",first)
+        self.assertEqual(first["routeId"],"804074470")
+        self.assertEqual(first["reportedDistanceKm"],11.9)
+        self.assertEqual(first["gpxUrl"],
+             "https://www.outdooractive.com/download.tour.gpx?"
+             "i=804074470&key=IW9HPSGZ-EMWGKNJI-4OSSYGHH&project=api-valdisole")
+
     def test_original_download_absent_or_mismatched_provider_route_is_rejected(self):
         first=DOC["records"][0]
         stage=original_stage(1)
