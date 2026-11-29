@@ -5,10 +5,10 @@ import {
 } from '../src/lib/nearbyParking';
 
 describe('national parking source-only frontend contract', () => {
-  it('uses same 0.5 degree cell as export and distinguishes boundaries', () => {
-    expect(parkingCellKey(46.1,11.1)).toBe('lat+092_lon+022');
-    expect(parkingCellKey(46.49,11.49)).toBe('lat+092_lon+022');
-    expect(parkingCellKey(46.51,11.51)).toBe('lat+093_lon+023');
+  it('uses same 0.25 degree cell as export and distinguishes boundaries', () => {
+    expect(parkingCellKey(46.1,11.1)).toBe('lat+184_lon+044');
+    expect(parkingCellKey(46.24,11.24)).toBe('lat+184_lon+044');
+    expect(parkingCellKey(46.26,11.26)).toBe('lat+185_lon+045');
   });
 
   it('measures geodesic separation without claiming road distance', () => {
