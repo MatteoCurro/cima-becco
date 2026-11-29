@@ -110,7 +110,7 @@ export function publishableFerrata(value:unknown):value is FerrataDossier{
   const e=value as Partial<FerrataDossier>;
   const url=e.sources?.[0]?.url;
   const match=typeof url==='string'?LEGAL_SOURCE.exec(url):null;
-  if(!match||!e.sourceIds||e.sourceIds.valGardenaOutdoor!==match[1])return false;
+  if(!match||typeof url!=='string'||!e.sourceIds||e.sourceIds.valGardenaOutdoor!==match[1])return false;
   const point=e.geo?.point;
   if(e.kind!=='ferrata'||e.subtype!=='via_ferrata'||!SLUG.test(e.slug||'')||
     !e.id?.startsWith('cb-ferrata-')||!e.name||
@@ -127,7 +127,7 @@ export function publishableFerrata(value:unknown):value is FerrataDossier{
      q.equipmentInspected!==false||q.operationalStatusVerified!==false||
      q.safetyVerified!==false||q.routingAllowed!==false)return false;
   if(!e.description||e.description.length<180||!e.planning||!e.approachDescription||
-     !e.returnDescription||e.technicalDifficulty?.originalValue.length!==1||
+     !e.returnDescription||e.technicalDifficulty?.originalValue?.length!==1||
      !validFact(e.technicalDifficulty?.fact,url))return false;
   const facts=e.reportedWholeTour;
   if(!facts||FIELDS.some(key=>!validFact(facts[key],url)||
