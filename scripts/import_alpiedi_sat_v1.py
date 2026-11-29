@@ -83,7 +83,7 @@ def fallback_rows(registry,today):
     if (today-date.fromisoformat(checked_on)).days>180:
         raise ValueError("ALPIEDI verified facts snapshot expired; review SAT page again")
     rows=registry["stages"]
-    if len(rows)!=5 or sum(x["reportedDistanceKm"] for x in rows)!=101.8:
+    if len(rows)!=5 or abs(sum(x["reportedDistanceKm"] for x in rows)-101.8)>.02:
         raise ValueError("ALPIEDI source stage registry total inconsistent")
     out=[]
     for i,row in enumerate(rows,1):
