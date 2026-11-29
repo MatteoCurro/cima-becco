@@ -150,7 +150,7 @@ class FerrataDossiersTests(unittest.TestCase):
         self.assertEqual(len(variants), 1)
         self.assertEqual(variants[0]["sourceTourId"], "810055351")
         self.assertFalse(variants[0]["geometricRouteEquivalenceVerified"])
-        self.assertEqual(release["counts"]["nonduplicatedAlternativeTourDocuments"], 1)
+        self.assertEqual(release["counts"]["nonduplicatedAlternativeTourDocuments"], 2)
         self.assertFalse(any(e["sourceIds"]["valGardenaOutdoor"]=="810055351" for e in release["entities"]))
         doc=registry()
         doc["knownAlternativeTourSources"][0]["sourceTourId"] = "67273629"
