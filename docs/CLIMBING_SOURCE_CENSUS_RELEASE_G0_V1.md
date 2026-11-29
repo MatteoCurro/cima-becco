@@ -52,3 +52,11 @@ npm run build
 ```
 
 **Rilascio completato soltanto quando:** PR verde e integrata, prima esecuzione reale del publisher con report e JSON commit, Pages deploy riuscito, `/#falesie` popolata e controllo desktop/mobile. La sola presenza del workflow e del componente non equivale a dati pubblicati.
+
+### Terzo lotto: resilienza per cella e pilota geografico separato (29/11/2026)
+
+Il publisher source-only tratta **ogni cella Overpass come batch completo indipendente**, senza trattare un successo parziale della stessa cella come valido. Per Arco/Sarca e Val di Mello, una cella fallita (HTTP 502, timeout, schema difforme) viene esclusa dal nuovo batch mentre l'altra, se completa, può contribuire alla proiezione. La soglia minima di record OSM vale sul totale degli ID univoci delle sole celle complete. Se la stessa identità appare in due celle, viene contata una sola volta; un conflitto dei fatti blocca l'intero contributo OSM e viene registrato in audit. I record pubblicati precedentemente non sono cancellati o sovrascritti automaticamente.
+
+Nel `release-audit.json` si registrano `requestedOsmCells`, `successfulOsmCells`, `osmCoverageCompleteForRequestedCells`, singoli errori per `scope` e `partialProviderAvailability`, che è true anche quando entrambi i provider rispondono ma una cella OSM fallisce. `complete` sul provider significa che tutti i batch accettati erano completi, non copertura geografica esaustiva.
+
+Il workflow read-only `.github/workflows/pilot-climbing-g0-regional-cells-v1.yml` testa separatamente `cadore`, `brenta` e `gran_paradiso` su OSM reale, con matrice `fail-fast: false`, audit e nessuna pubblicazione. Non aggiungere queste celle al cron di produzione senza verifica dei relativi pilot. L'espansione FVG via fonti ufficiali resta sorgente documentale distinta, soggetta a licenza, identità e verifiche di riuso.
