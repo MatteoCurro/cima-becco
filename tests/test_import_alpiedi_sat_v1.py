@@ -35,7 +35,7 @@ class ALPIEDITests(unittest.TestCase):
     def test_five_sat_stage_panels_metrics_lodging_and_four_original_gpx(self):
         rows=alp.stages_from_source(fixture(),DATA)
         self.assertEqual(len(rows),5)
-        self.assertEqual(sum(r["reportedDistanceKm"] for r in rows),101.8)
+        self.assertAlmostEqual(sum(r["reportedDistanceKm"] for r in rows),101.8,places=2)
         self.assertEqual(sum(r["reportedGainM"] for r in rows),5600)
         self.assertEqual(sum(r["reportedLossM"] for r in rows),5600)
         self.assertEqual(rows[0]["from"],"Storo")
