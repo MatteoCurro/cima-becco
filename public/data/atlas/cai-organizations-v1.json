@@ -1,0 +1,916 @@
+{
+  "schemaVersion": "cai-organizations-g1-g2-v1",
+  "generatedAt": "2026-11-29T07:13:38+00:00",
+  "releaseChannel": "CAI_ORGANIZATIONS_G1_G2",
+  "isPublished": true,
+  "releaseAudit": {
+    "scope": "three_verified_G2_pilot",
+    "publicationApproval": "strict_machine_gate_v1",
+    "identitySources": "CAI_current_keyed_API_and_independent_official_section_site",
+    "sourceStageWasUnpublished": true,
+    "mapOfficePointsApproved": 0,
+    "license": "original_editorial_text_only_no_external_media",
+    "nationalDirectoryIsNotPublished": true
+  },
+  "entities": [
+    {
+      "activities": [],
+      "affiliatedOrganizations": [],
+      "aliases": [],
+      "contacts": [
+        {
+          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "sourceId": "cai:sezione:9220004",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220004&tipo=sezione",
+          "type": "email",
+          "value": "vicenza@cai.it"
+        },
+        {
+          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "sourceId": "cai:sezione:9220004",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220004&tipo=sezione",
+          "type": "pec",
+          "value": "vicenza@pec.cai.it"
+        },
+        {
+          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "sourceId": "cai:sezione:9220004",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220004&tipo=sezione",
+          "type": "telefono",
+          "value": "0444513012"
+        }
+      ],
+      "courses": [],
+      "displayName": "CAI VICENZA",
+      "editorialStatus": "enriched",
+      "events": [],
+      "facts": {
+        "foundationYearReported": {
+          "confidence": "official_record_unreconciled",
+          "licence": null,
+          "method": "reported",
+          "retrievedAt": "2026-11-29T07:13:34+00:00",
+          "sourceId": "cai:sezione:9220004",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220004&tipo=sezione",
+          "unit": "year",
+          "value": 1875
+        },
+        "regionalNameReported": {
+          "confidence": "official_record_unreconciled",
+          "licence": null,
+          "method": "reported",
+          "retrievedAt": "2026-11-29T07:13:34+00:00",
+          "sourceId": "cai:sezione:9220004",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220004&tipo=sezione",
+          "unit": null,
+          "value": "Veneto"
+        }
+      },
+      "factsAlternatives": [],
+      "headOffice": {
+        "addressLines": [
+          "CONTRA' PORTA SANTA LUCIA 95",
+          "VICENZA - 36100 (VI)"
+        ],
+        "checkedAt": "2026-11-29T07:13:34+00:00",
+        "geo": null,
+        "officeType": "legal_office_reported",
+        "sourceId": "cai:sezione:9220004",
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220004&tipo=sezione"
+      },
+      "history": "La sezione è stata costituita nel 1875 a partire dal Circolo Alpino Vicentino nato nel 1874.",
+      "id": "org:cai:sezione:9220004",
+      "institutionalMedia": [],
+      "kind": "organization",
+      "managedTrails": [],
+      "media": [],
+      "name": "VICENZA",
+      "operatedFacilities": [],
+      "organizationId": "org:cai:sezione:9220004",
+      "ownedFacilities": [],
+      "parentOrganizationId": null,
+      "physicalOffices": [],
+      "quality": {
+        "gate": "G2",
+        "identityVerified": true,
+        "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
+        "headOfficeVerified": true,
+        "seoIndexable": true,
+        "publishable": true,
+        "reviewRequired": false,
+        "sourceEditorialVerified": true
+      },
+      "regionalGroupId": null,
+      "relations": [],
+      "slug": "cai-vicenza",
+      "slugAliases": [],
+      "source": {
+        "evidenceUrl": "https://www.cai.it/wp-content/uploads/2024/11/Impaginato-Bilancio-WEB-pagine-singole.pdf",
+        "licence": null,
+        "provider": "cai",
+        "retrievedAt": "2026-11-29T07:13:34+00:00",
+        "sourceId": "cai:sezione:9220004",
+        "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220004&tipo=sezione",
+        "officialSiteUrl": "https://organizzazione.cai.it/sez-vicenza/"
+      },
+      "sourceIds": {
+        "cai": {
+          "codice": "9220004",
+          "tipo": "sezione"
+        }
+      },
+      "subtype": "cai_section",
+      "textSources": [
+        {
+          "sourceUrl": "https://organizzazione.cai.it/sez-vicenza/le-piccole-dolomiti/",
+          "retrievedAt": "2026-11-29T09:00:00+01:00",
+          "textReuse": "original_editorial_synthesis",
+          "licence": "original_editorial",
+          "author": "Redazione Cima Becco"
+        }
+      ],
+      "websites": [
+        {
+          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "sourceId": "cai:sezione:9220004",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220004&tipo=sezione",
+          "url": "http://www.caivicenza.it"
+        }
+      ],
+      "verifiedHomepage": {
+        "url": "https://organizzazione.cai.it/sez-vicenza/",
+        "checkedAt": "2026-11-29T09:00:00+01:00"
+      },
+      "boardLinks": [
+        {
+          "kind": "news",
+          "name": "Notizie della sezione",
+          "url": "https://organizzazione.cai.it/sez-vicenza/news/",
+          "checkedAt": "2026-11-29T09:00:00+01:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "courses",
+          "name": "Corsi Scuola Conforto 2026-2027",
+          "url": "https://organizzazione.cai.it/sez-vicenza/2026/11/corsi-scuola-conforto/",
+          "checkedAt": "2026-11-29T09:00:00+01:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "activities",
+          "name": "Bollettino attività 2026-2027",
+          "url": "https://organizzazione.cai.it/sez-vicenza/bollettino-attivita-2026-2027/",
+          "checkedAt": "2026-11-29T09:00:00+01:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
+      "boardItems": [
+        {
+          "id": "board:org:cai:sezione:9220004:https-organizzazione-cai-it-sez-vicenza-2026-11-corsi-scuola-conforto",
+          "organizerOrganizationId": "org:cai:sezione:9220004",
+          "category": "course_announcement",
+          "title": "Corsi Scuola Conforto: stagione 2026-2027",
+          "sourceUrl": "https://organizzazione.cai.it/sez-vicenza/2026/11/corsi-scuola-conforto/",
+          "publishedAt": null,
+          "publishedOn": "2026-11-13",
+          "datePrecision": "day",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-11-29T09:00:00+01:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null
+        },
+        {
+          "id": "board:org:cai:sezione:9220004:https-organizzazione-cai-it-sez-vicenza",
+          "organizerOrganizationId": "org:cai:sezione:9220004",
+          "category": "news",
+          "title": "Giovedì 3 dicembre: Nivologia e incidenti da valanga",
+          "sourceUrl": "https://organizzazione.cai.it/sez-vicenza/",
+          "publishedAt": null,
+          "publishedOn": "2026-11-17",
+          "datePrecision": "day",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-11-29T09:00:00+01:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null
+        },
+        {
+          "id": "board:org:cai:sezione:9220004:-sez-vicenza-2026-11-giovedi-3-dicembre-nivologia-e-incidenti-da-valanga",
+          "organizerOrganizationId": "org:cai:sezione:9220004",
+          "category": "news",
+          "title": "Giovedì 3 dicembre [nuova data]: Nivologia e incidenti da valanga",
+          "sourceUrl": "https://organizzazione.cai.it/sez-vicenza/2026/11/giovedi-3-dicembre-nivologia-e-incidenti-da-valanga/",
+          "publishedAt": "2026-11-17T12:09:05+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null
+        },
+        {
+          "id": "board:org:cai:sezione:9220004:ez-vicenza-2026-11-programma-2026-2027-dei-sentieri-urbani-della-liberta",
+          "organizerOrganizationId": "org:cai:sezione:9220004",
+          "category": "news",
+          "title": "Sentieri Urbani della Libertà: programma e iscrizioni ai trekking guidati 2026-2027",
+          "sourceUrl": "https://organizzazione.cai.it/sez-vicenza/2026/11/programma-2026-2027-dei-sentieri-urbani-della-liberta/",
+          "publishedAt": "2026-11-15T10:59:05+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null
+        },
+        {
+          "id": "board:org:cai:sezione:9220004:mbre-ore-20-30-serata-di-presentazione-dei-sentieri-urbani-della-liberta",
+          "organizerOrganizationId": "org:cai:sezione:9220004",
+          "category": "news",
+          "title": "Martedì 17 novembre ore 20.30: Presentazione dei Sentieri Urbani della Libertà",
+          "sourceUrl": "https://organizzazione.cai.it/sez-vicenza/2026/11/martedi-17-novembre-ore-20-30-serata-di-presentazione-dei-sentieri-urbani-della-liberta/",
+          "publishedAt": "2026-11-12T10:22:15+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null
+        },
+        {
+          "id": "board:org:cai:sezione:9220004:-organizzazione-cai-it-sez-vicenza-2026-11-tabella-riassuntiva-gite-2027",
+          "organizerOrganizationId": "org:cai:sezione:9220004",
+          "category": "news",
+          "title": "Programma Gite 2027",
+          "sourceUrl": "https://organizzazione.cai.it/sez-vicenza/2026/11/tabella-riassuntiva-gite-2027/",
+          "publishedAt": "2026-11-05T12:02:00+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null
+        },
+        {
+          "id": "board:org:cai:sezione:9220004:-organizzazione-cai-it-sez-vicenza-2026-11-programma-commissione-cultura",
+          "organizerOrganizationId": "org:cai:sezione:9220004",
+          "category": "news",
+          "title": "Programma Commissione Cultura 2027",
+          "sourceUrl": "https://organizzazione.cai.it/sez-vicenza/2026/11/programma-commissione-cultura/",
+          "publishedAt": "2026-11-03T16:51:00+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null
+        },
+        {
+          "id": "board:org:cai:sezione:9220004:https-organizzazione-cai-it-sez-vicenza-2026-11-programma-cercaserntieri",
+          "organizerOrganizationId": "org:cai:sezione:9220004",
+          "category": "news",
+          "title": "Programma Gruppo “I Cercasentieri” dal 11 novembre al 30 dicembre 2026",
+          "sourceUrl": "https://organizzazione.cai.it/sez-vicenza/2026/11/programma-cercaserntieri/",
+          "publishedAt": "2026-11-02T18:30:00+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null
+        },
+        {
+          "id": "board:org:cai:sezione:9220004:https-organizzazione-cai-it-sez-vicenza-2026-11-programma-lento-pede",
+          "organizerOrganizationId": "org:cai:sezione:9220004",
+          "category": "news",
+          "title": "Programma Gruppo “Lento Pede” dal 4 novembre al 30 dicembre 2026",
+          "sourceUrl": "https://organizzazione.cai.it/sez-vicenza/2026/11/programma-lento-pede/",
+          "publishedAt": "2026-11-02T15:36:39+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null
+        },
+        {
+          "id": "board:org:cai:sezione:9220004:izzazione-cai-it-sez-vicenza-2026-11-corsi-scuola-escursionismo-pieropan",
+          "organizerOrganizationId": "org:cai:sezione:9220004",
+          "category": "course_announcement",
+          "title": "Corsi Scuola Escursionismo Pieropan 2027",
+          "sourceUrl": "https://organizzazione.cai.it/sez-vicenza/2026/11/corsi-scuola-escursionismo-pieropan/",
+          "publishedAt": "2026-11-02T13:57:43+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null
+        },
+        {
+          "id": "board:org:cai:sezione:9220004:-organizzazione-cai-it-sez-vicenza-2026-11-programma-alpinismo-giovanile",
+          "organizerOrganizationId": "org:cai:sezione:9220004",
+          "category": "news",
+          "title": "Programma Alpinismo Giovanile 2027",
+          "sourceUrl": "https://organizzazione.cai.it/sez-vicenza/2026/11/programma-alpinismo-giovanile/",
+          "publishedAt": "2026-11-02T13:47:00+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null
+        }
+      ],
+      "courseListings": [],
+      "mediaReview": [],
+      "relationsReview": [],
+      "boardReview": [],
+      "description": "La sezione CAI di Vicenza è attiva dal 1875 e affonda le proprie radici nel Circolo Alpino Vicentino, costituito l'anno precedente. Oltre alle escursioni e alle attività didattiche, mantiene un patrimonio documentale e culturale che comprende il periodico Le Piccole Dolomiti, materiali storici, progetti di sentieristica e iniziative di tutela ambientale. Sulla pagina della sezione sono pubblicati programmi e avvisi, compresi aggiornamenti relativi a sentieri e falesie: tali comunicazioni vanno consultate presso la fonte originale, perché le condizioni possono cambiare."
+    },
+    {
+      "activities": [],
+      "affiliatedOrganizations": [],
+      "aliases": [],
+      "contacts": [
+        {
+          "checkedAt": "2026-11-29T07:13:31+00:00",
+          "sourceId": "cai:sezione:9220008",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220008&tipo=sezione",
+          "type": "email",
+          "value": "padova@cai.it"
+        },
+        {
+          "checkedAt": "2026-11-29T07:13:31+00:00",
+          "sourceId": "cai:sezione:9220008",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220008&tipo=sezione",
+          "type": "pec",
+          "value": "padova@pec.cai.it"
+        },
+        {
+          "checkedAt": "2026-11-29T07:13:31+00:00",
+          "sourceId": "cai:sezione:9220008",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220008&tipo=sezione",
+          "type": "telefono",
+          "value": "0498750842"
+        }
+      ],
+      "courses": [],
+      "displayName": "CAI PADOVA",
+      "editorialStatus": "enriched",
+      "events": [],
+      "facts": {
+        "foundationYearReported": {
+          "confidence": "official_record_unreconciled",
+          "licence": null,
+          "method": "reported",
+          "retrievedAt": "2026-11-29T07:13:31+00:00",
+          "sourceId": "cai:sezione:9220008",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220008&tipo=sezione",
+          "unit": "year",
+          "value": 1908
+        },
+        "regionalNameReported": {
+          "confidence": "official_record_unreconciled",
+          "licence": null,
+          "method": "reported",
+          "retrievedAt": "2026-11-29T07:13:31+00:00",
+          "sourceId": "cai:sezione:9220008",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220008&tipo=sezione",
+          "unit": null,
+          "value": "Veneto"
+        }
+      },
+      "factsAlternatives": [],
+      "headOffice": {
+        "addressLines": [
+          "Via Giovanni Gradenigo 10",
+          "PADOVA - 35131 (PD)"
+        ],
+        "checkedAt": "2026-11-29T07:13:31+00:00",
+        "geo": null,
+        "officeType": "legal_office_reported",
+        "sourceId": "cai:sezione:9220008",
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220008&tipo=sezione"
+      },
+      "history": "La fonte storica della commissione Rifugi e Bivacchi documenta la fondazione sezionale del 1908, la scelta di Prà di Toro nel 1909, l'inaugurazione del primo rifugio nel 1910 e l'attività del CAI Padova nelle Dolomiti. Le indicazioni sulla costruzione e sulla storia di rifugi e bivacchi non costituiscono automaticamente prova della gestione o proprietà attuale.",
+      "id": "org:cai:sezione:9220008",
+      "institutionalMedia": [],
+      "kind": "organization",
+      "managedTrails": [],
+      "media": [],
+      "name": "PADOVA",
+      "operatedFacilities": [],
+      "organizationId": "org:cai:sezione:9220008",
+      "ownedFacilities": [],
+      "parentOrganizationId": null,
+      "physicalOffices": [],
+      "quality": {
+        "gate": "G2",
+        "identityVerified": true,
+        "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
+        "headOfficeVerified": true,
+        "seoIndexable": true,
+        "publishable": true,
+        "reviewRequired": false,
+        "sourceEditorialVerified": true
+      },
+      "regionalGroupId": null,
+      "relations": [],
+      "slug": "cai-padova",
+      "slugAliases": [],
+      "source": {
+        "evidenceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220008&tipo=sezione",
+        "licence": null,
+        "provider": "cai",
+        "retrievedAt": "2026-11-29T07:13:31+00:00",
+        "sourceId": "cai:sezione:9220008",
+        "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220008&tipo=sezione",
+        "officialSiteUrl": "https://www.caipadova.it/sezione/"
+      },
+      "sourceIds": {
+        "cai": {
+          "codice": "9220008",
+          "tipo": "sezione"
+        }
+      },
+      "subtype": "cai_section",
+      "textSources": [
+        {
+          "sourceUrl": "https://www.caipadova.it/gruppi/commissione-rifugi-e-bivacchi/storia/",
+          "retrievedAt": "2026-11-29T04:36:08.749Z",
+          "textReuse": "original_editorial_synthesis",
+          "licence": "original_editorial",
+          "author": "Redazione Cima Becco"
+        }
+      ],
+      "websites": [
+        {
+          "checkedAt": "2026-11-29T07:13:31+00:00",
+          "sourceId": "cai:sezione:9220008",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220008&tipo=sezione",
+          "url": "http://www.caipadova.it"
+        }
+      ],
+      "verifiedHomepage": {
+        "url": "https://www.caipadova.it/sezione/",
+        "checkedAt": "2026-11-29T04:36:08.749Z"
+      },
+      "boardLinks": [
+        {
+          "kind": "news",
+          "name": "Notizie della sezione",
+          "url": "https://www.caipadova.it/news/",
+          "checkedAt": "2026-11-29T04:36:08.749Z",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "courses",
+          "name": "Corsi e formazione",
+          "url": "https://www.caipadova.it/corsi/",
+          "checkedAt": "2026-11-29T04:36:08.749Z",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "activities",
+          "name": "Escursioni e attività",
+          "url": "https://www.caipadova.it/escursioni/",
+          "checkedAt": "2026-11-29T04:36:08.749Z",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
+      "boardItems": [],
+      "courseListings": [
+        {
+          "id": "cai-course:org:cai:sezione:9220008:https-www-caipadova-it-attivita-dettaglio-corsi-1-corso-alpinismo-di-perfezionamento-a3",
+          "organizerOrganizationId": "org:cai:sezione:9220008",
+          "category": "course_announcement",
+          "title": "1° Corso Alpinismo di Perfezionamento (A3)",
+          "sourceUrl": "https://www.caipadova.it/attivita/dettaglio/corsi/1-corso-alpinismo-di-perfezionamento-a3/",
+          "checkedAt": "2026-11-29T04:36:08.749Z",
+          "startsOn": "2026-12-15",
+          "datePrecision": "day",
+          "dateType": "course_start_date_reported",
+          "registrationStatus": "unverified",
+          "sourceMethod": "official_course_directory",
+          "timeZone": null,
+          "startsAt": null,
+          "endsAt": null
+        },
+        {
+          "id": "cai-course:org:cai:sezione:9220008:https-www-caipadova-it-attivita-dettaglio-corsi-13-corso-eai1-2027",
+          "organizerOrganizationId": "org:cai:sezione:9220008",
+          "category": "course_announcement",
+          "title": "13° Corso EAI1 - 2027",
+          "sourceUrl": "https://www.caipadova.it/attivita/dettaglio/corsi/13-corso-eai1-2027/",
+          "checkedAt": "2026-11-29T04:36:08.749Z",
+          "startsOn": "2027-01-21",
+          "datePrecision": "day",
+          "dateType": "course_start_date_reported",
+          "registrationStatus": "unverified",
+          "sourceMethod": "official_course_directory",
+          "timeZone": null,
+          "startsAt": null,
+          "endsAt": null
+        },
+        {
+          "id": "cai-course:org:cai:sezione:9220008:https-www-caipadova-it-attivita-dettaglio-corsi-55-corso-di-alpinismo-a1",
+          "organizerOrganizationId": "org:cai:sezione:9220008",
+          "category": "course_announcement",
+          "title": "55° Corso di Alpinismo (A1)",
+          "sourceUrl": "https://www.caipadova.it/attivita/dettaglio/corsi/55-corso-di-alpinismo-a1/",
+          "checkedAt": "2026-11-29T04:36:08.749Z",
+          "startsOn": "2027-02-02",
+          "datePrecision": "day",
+          "dateType": "course_start_date_reported",
+          "registrationStatus": "unverified",
+          "sourceMethod": "official_course_directory",
+          "timeZone": null,
+          "startsAt": null,
+          "endsAt": null
+        },
+        {
+          "id": "cai-course:org:cai:sezione:9220008:www-caipadova-it-attivita-dettaglio-corsi-3-corso-attivita-escursionistica-sociale-e3-2027",
+          "organizerOrganizationId": "org:cai:sezione:9220008",
+          "category": "course_announcement",
+          "title": "3° Corso Attività Escursionistica Sociale E3 - 2027",
+          "sourceUrl": "https://www.caipadova.it/attivita/dettaglio/corsi/3-corso-attivita-escursionistica-sociale-e3-2027/",
+          "checkedAt": "2026-11-29T04:36:08.749Z",
+          "startsOn": "2027-03-04",
+          "datePrecision": "day",
+          "dateType": "course_start_date_reported",
+          "registrationStatus": "unverified",
+          "sourceMethod": "official_course_directory",
+          "timeZone": null,
+          "startsAt": null,
+          "endsAt": null
+        }
+      ],
+      "mediaReview": [],
+      "relationsReview": [],
+      "boardReview": [],
+      "description": "Fondata nel 1908, la sezione di Padova del Club Alpino Italiano ha la propria sede in via Giovanni Gradenigo 10, nella zona di Porta Portello. La sua storia è intrecciata con l'esplorazione delle Dolomiti e con la realizzazione di rifugi e ricoveri d'alta quota. Già nel 1909 venne individuata la località di Prà di Toro, presso Domegge di Cadore, per costruire un punto d'appoggio inaugurato nel 1910. Nei decenni successivi la sezione promosse iniziative legate al rifugio Olivo Sala e al rifugio Antonio Locatelli alle Tre Cime; l'archivio sezionale racconta anche la costruzione di bivacchi tra le Dolomiti e le Pale di San Martino. Oggi l'organizzazione rende disponibili sul proprio sito programmi di corsi, escursioni e notizie; date, iscrizioni e variazioni vanno sempre confermate sui canali ufficiali. I collegamenti a singoli rifugi sono riportati come rapporti gestionali o di proprietà soltanto dopo riscontro specifico e aggiornato."
+    },
+    {
+      "activities": [],
+      "affiliatedOrganizations": [],
+      "aliases": [],
+      "contacts": [
+        {
+          "checkedAt": "2026-11-29T07:13:33+00:00",
+          "sourceId": "cai:sezione:9220021",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220021&tipo=sezione",
+          "type": "email",
+          "value": "mestre@cai.it"
+        },
+        {
+          "checkedAt": "2026-11-29T07:13:33+00:00",
+          "sourceId": "cai:sezione:9220021",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220021&tipo=sezione",
+          "type": "pec",
+          "value": "mestre@pec.cai.it"
+        },
+        {
+          "checkedAt": "2026-11-29T07:13:33+00:00",
+          "sourceId": "cai:sezione:9220021",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220021&tipo=sezione",
+          "type": "telefono",
+          "value": "041938198"
+        },
+        {
+          "checkedAt": "2026-11-29T07:13:33+00:00",
+          "sourceId": "cai:sezione:9220021",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220021&tipo=sezione",
+          "type": "telefono",
+          "value": "3311334339"
+        }
+      ],
+      "courses": [],
+      "displayName": "CAI MESTRE",
+      "editorialStatus": "enriched",
+      "events": [],
+      "facts": {
+        "foundationYearReported": {
+          "confidence": "official_record_unreconciled",
+          "licence": null,
+          "method": "reported",
+          "retrievedAt": "2026-11-29T07:13:33+00:00",
+          "sourceId": "cai:sezione:9220021",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220021&tipo=sezione",
+          "unit": "year",
+          "value": 1927
+        },
+        "regionalNameReported": {
+          "confidence": "official_record_unreconciled",
+          "licence": null,
+          "method": "reported",
+          "retrievedAt": "2026-11-29T07:13:33+00:00",
+          "sourceId": "cai:sezione:9220021",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220021&tipo=sezione",
+          "unit": null,
+          "value": "Veneto"
+        }
+      },
+      "factsAlternatives": [],
+      "headOffice": {
+        "addressLines": [
+          "VIA FIUME 47/a C.P. 211",
+          "VENEZIA - 30171 (VE)"
+        ],
+        "checkedAt": "2026-11-29T07:13:33+00:00",
+        "geo": null,
+        "officeType": "legal_office_reported",
+        "sourceId": "cai:sezione:9220021",
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220021&tipo=sezione"
+      },
+      "history": "La sezione nacque nel 1927 e recuperò l'autonomia sezionale nel 1947, dopo un periodo come sottosezione di Venezia.",
+      "id": "org:cai:sezione:9220021",
+      "institutionalMedia": [],
+      "kind": "organization",
+      "managedTrails": [],
+      "media": [],
+      "name": "MESTRE",
+      "operatedFacilities": [],
+      "organizationId": "org:cai:sezione:9220021",
+      "ownedFacilities": [],
+      "parentOrganizationId": null,
+      "physicalOffices": [],
+      "quality": {
+        "gate": "G2",
+        "identityVerified": true,
+        "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
+        "headOfficeVerified": true,
+        "seoIndexable": true,
+        "publishable": true,
+        "reviewRequired": false,
+        "sourceEditorialVerified": true
+      },
+      "regionalGroupId": null,
+      "relations": [],
+      "slug": "cai-mestre",
+      "slugAliases": [],
+      "source": {
+        "evidenceUrl": "https://www.cai.it/wp-content/uploads/2024/11/Impaginato-Bilancio-WEB-pagine-singole.pdf",
+        "licence": null,
+        "provider": "cai",
+        "retrievedAt": "2026-11-29T07:13:33+00:00",
+        "sourceId": "cai:sezione:9220021",
+        "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220021&tipo=sezione",
+        "officialSiteUrl": "https://www.caimestre.it/"
+      },
+      "sourceIds": {
+        "cai": {
+          "codice": "9220021",
+          "tipo": "sezione"
+        }
+      },
+      "subtype": "cai_section",
+      "textSources": [
+        {
+          "sourceUrl": "https://www.caimestre.it/chi-siamo/",
+          "retrievedAt": "2026-11-29T09:00:00+01:00",
+          "textReuse": "original_editorial_synthesis",
+          "licence": "original_editorial",
+          "author": "Redazione Cima Becco"
+        }
+      ],
+      "websites": [
+        {
+          "checkedAt": "2026-11-29T07:13:33+00:00",
+          "sourceId": "cai:sezione:9220021",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220021&tipo=sezione",
+          "url": "http://www.caimestre.it"
+        }
+      ],
+      "verifiedHomepage": {
+        "url": "https://www.caimestre.it/",
+        "checkedAt": "2026-11-29T09:00:00+01:00"
+      },
+      "boardLinks": [
+        {
+          "kind": "news",
+          "name": "Notizie e avvisi ufficiali",
+          "url": "https://www.caimestre.it/news/",
+          "checkedAt": "2026-11-29T09:00:00+01:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "courses",
+          "name": "Scuola di montagna Cesare Capuis e corsi",
+          "url": "https://www.caimestre.it/scuola-di-montagna-cesare-capuis/",
+          "checkedAt": "2026-11-29T09:00:00+01:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "activities",
+          "name": "Programma sezionale 2027",
+          "url": "https://www.caimestre.it/programma-sezionale-2027/",
+          "checkedAt": "2026-11-29T09:00:00+01:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
+      "boardItems": [
+        {
+          "id": "board:org:cai:sezione:9220021:https-www-caimestre-it-programma-sezionale-2027",
+          "organizerOrganizationId": "org:cai:sezione:9220021",
+          "category": "news",
+          "title": "Programma sezionale 2027",
+          "sourceUrl": "https://www.caimestre.it/programma-sezionale-2027/",
+          "publishedAt": null,
+          "publishedOn": "2026-11-28",
+          "datePrecision": "day",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-11-29T09:00:00+01:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null
+        },
+        {
+          "id": "board:org:cai:sezione:9220021:ps-www-caimestre-it-aperte-le-iscrizioni-al-corso-sa1-sci-alpinismo-2027",
+          "organizerOrganizationId": "org:cai:sezione:9220021",
+          "category": "course_announcement",
+          "title": "Aperte le iscrizioni al corso SA1 di sci alpinismo 2027",
+          "sourceUrl": "https://www.caimestre.it/aperte-le-iscrizioni-al-corso-sa1-sci-alpinismo-2027/",
+          "publishedAt": null,
+          "publishedOn": "2026-11-26",
+          "datePrecision": "day",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-11-29T09:00:00+01:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null
+        },
+        {
+          "id": "board:org:cai:sezione:9220021:-caimestre-it-visita-alla-mostra-del-fotografo-sebasti-e1-bc-86o-salgado",
+          "organizerOrganizationId": "org:cai:sezione:9220021",
+          "category": "news",
+          "title": "Visita alla mostra del fotografo Sebastiἆo Salgado",
+          "sourceUrl": "https://www.caimestre.it/visita-alla-mostra-del-fotografo-sebasti%e1%bc%86o-salgado/",
+          "publishedAt": "2026-11-15T21:00:06+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null
+        },
+        {
+          "id": "board:org:cai:sezione:9220021:https-www-caimestre-it-concerto-il-canto-e-vita",
+          "organizerOrganizationId": "org:cai:sezione:9220021",
+          "category": "news",
+          "title": "Concerto – Il Canto è vita",
+          "sourceUrl": "https://www.caimestre.it/concerto-il-canto-e-vita/",
+          "publishedAt": "2026-11-11T22:58:45+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null
+        },
+        {
+          "id": "board:org:cai:sezione:9220021:https-www-caimestre-it-ghiacciai-del-trentino",
+          "organizerOrganizationId": "org:cai:sezione:9220021",
+          "category": "news",
+          "title": "Ghiacciai del Trentino",
+          "sourceUrl": "https://www.caimestre.it/ghiacciai-del-trentino/",
+          "publishedAt": "2026-11-08T12:59:55+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null
+        },
+        {
+          "id": "board:org:cai:sezione:9220021:https-www-caimestre-it-castagnata-di-fine-anno",
+          "organizerOrganizationId": "org:cai:sezione:9220021",
+          "category": "news",
+          "title": "Castagnata di fine anno",
+          "sourceUrl": "https://www.caimestre.it/castagnata-di-fine-anno/",
+          "publishedAt": "2026-11-01T08:46:56+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null
+        },
+        {
+          "id": "board:org:cai:sezione:9220021:https-www-caimestre-it-40-camminata-per-la-foresta-del-cansiglio",
+          "organizerOrganizationId": "org:cai:sezione:9220021",
+          "category": "news",
+          "title": "40° Camminata per la Foresta del Cansiglio",
+          "sourceUrl": "https://www.caimestre.it/40-camminata-per-la-foresta-del-cansiglio/",
+          "publishedAt": "2026-10-29T20:56:27+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null
+        },
+        {
+          "id": "board:org:cai:sezione:9220021:ontagna-vivente-e-montagna-vissuta-nuove-sfide-tra-rispetto-e-fruibilita",
+          "organizerOrganizationId": "org:cai:sezione:9220021",
+          "category": "news",
+          "title": "Montagna vivente e montagna vissuta: nuove sfide tra rispetto e fruibilità",
+          "sourceUrl": "https://www.caimestre.it/montagna-vivente-e-montagna-vissuta-nuove-sfide-tra-rispetto-e-fruibilita/",
+          "publishedAt": "2026-10-29T20:41:18+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null
+        },
+        {
+          "id": "board:org:cai:sezione:9220021:https-www-caimestre-it-escursione-monte-cinto-e-cava-bomba",
+          "organizerOrganizationId": "org:cai:sezione:9220021",
+          "category": "news",
+          "title": "Escursione – Monte Cinto e Cava Bomba",
+          "sourceUrl": "https://www.caimestre.it/escursione-monte-cinto-e-cava-bomba/",
+          "publishedAt": "2026-10-19T18:50:58+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null
+        },
+        {
+          "id": "board:org:cai:sezione:9220021:https-www-caimestre-it-alpinismo-fanatico",
+          "organizerOrganizationId": "org:cai:sezione:9220021",
+          "category": "news",
+          "title": "Alpinismo Fanatico",
+          "sourceUrl": "https://www.caimestre.it/alpinismo-fanatico/",
+          "publishedAt": "2026-10-15T22:06:27+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-11-29T07:13:34+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null
+        }
+      ],
+      "courseListings": [],
+      "mediaReview": [],
+      "relationsReview": [],
+      "boardReview": [],
+      "description": "Il Club Alpino Italiano di Mestre è una sezione territoriale costituita nel 1927 e tornata autonoma nel 1947. La sede cittadina è in via Fiume 47 a Mestre, dove si svolgono attività associative e di segreteria. La programmazione comprende escursionismo, alpinismo, sci alpinismo, corsi di montagna, alpinismo giovanile, progetti culturali e ambientali. Le date dei programmi e la disponibilità delle iscrizioni possono cambiare: Cima Becco rimanda agli annunci e ai contatti ufficiali della sezione senza considerarli conferme di apertura o sicurezza."
+    }
+  ]
+}
