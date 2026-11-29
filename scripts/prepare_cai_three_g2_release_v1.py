@@ -81,7 +81,7 @@ def validate_and_prepare(release: dict) -> dict:
                     or not (item.get("publishedOn") or item.get("publishedAt"))):
                 raise ValueError("Undated/unproven official board article")
         for course in source.get("courseListings") or []:
-            if (not re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", course.get("startsOn", ""))
+            if (not re.fullmatch(r"\d{4}-\d{2}-\d{2}", course.get("startsOn", ""))
                     or not course.get("sourceUrl", "").startswith("https://")
                     or course.get("registrationStatus") != "unverified"):
                 raise ValueError("Course calendar unproven or status invented")
