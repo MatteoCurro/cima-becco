@@ -351,6 +351,25 @@ def build(sources: list[dict], html_by_url: dict[str, str],
                         "conflicts": conflicts}}
 
 
+
+def fetch_with_coverage_retry(source: dict, *, sleep_seconds: float = 1) -> str:
+    """Retry once when an official HTTP-200 body silently loses its cards.
+
+    The *second* source still has to pass the unchanged floor in build().
+    Never manufacture a candidate from a previous response.
+    """
+    source_html = fetch(source)
+    found = len(entries_from_html(source_html, source))
+    required = source.get("minimumCount", 1)
+    if found >= required:
+        return source_html
+    print("CAI_SOURCE_BELOW_FLOOR_RETRY", json.dumps({
+        "url": source["url"], "observed": found,
+        "minimum": required}, ensure_ascii=False))
+    time.sleep(sleep_seconds)
+    return fetch(source)
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--sources", default="scripts/cai_subsection_official_sources_v1.json")
@@ -366,20 +385,8 @@ def main() -> None:
     for item in src:
         try:
             source_ok(item)
-            source_html = (offline[item["url"]] if offline is not None
-                           else fetch(item))
-            if offline is None:
-                found = len(entries_from_html(source_html, item))
-                required = item.get("minimumCount", 1)
-                if found < required:
-                    # Source occasionally returns a HTTP-200 page with no
-                    # SAT cards. One bounded second GET, never downgrade QA.
-                    print("CAI_SOURCE_BELOW_FLOOR_RETRY", json.dumps({
-                        "url": item["url"], "observed": found,
-                        "minimum": required}, ensure_ascii=False))
-                    time.sleep(1)
-                    source_html = fetch(item)
-            html[item["url"]] = source_html
+            html[item["url"]] = (offline[item["url"]] if offline is not None
+                                 else fetch_with_coverage_retry(item))
         except (RuntimeError, ValueError, KeyError, OSError) as exc:
             errors.append({"url": item.get("url"), "reason": type(exc).__name__,
                            "message": str(exc)[:150]})
