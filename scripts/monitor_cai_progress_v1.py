@@ -89,7 +89,7 @@ def main():
         raise RuntimeError("Malformed workflow runs response")
     # Preserve a pinned, fully audited national snapshot even after GitHub's
     # first 100 recent workflow runs no longer include it (14-day artifacts).
-    for run_id, expected in ((46240238608, G0), (46243667311, G2)):
+    for run_id, expected in ((46240238608, G0), (46243725850, G2)):
         if not any(r.get("name") == expected and r.get("status") == "completed"
                    and r.get("conclusion") == "success"
                    and r.get("head_branch") == CAI_BRANCH for r in runs):
