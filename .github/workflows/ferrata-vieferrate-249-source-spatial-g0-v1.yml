@@ -1,0 +1,124 @@
+name: VieFerrate 249 factual source documents × OSM geo candidate crosswalk G0
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - scripts/reconcile_vieferrate_249_source_facts_spatial_g0_v1.py
+      - tests/test_reconcile_vieferrate_249_source_facts_spatial_g0_v1.py
+      - .github/workflows/ferrata-vieferrate-249-source-spatial-g0-v1.yml
+  push:
+    branches:
+      - feat/ferrata-vieferrate-249-spatial-facts-review-g0-v1
+    paths:
+      - scripts/reconcile_vieferrate_249_source_facts_spatial_g0_v1.py
+      - tests/test_reconcile_vieferrate_249_source_facts_spatial_g0_v1.py
+      - .github/workflows/ferrata-vieferrate-249-source-spatial-g0-v1.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ferrata-vieferrate-249-spatial-g0-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify source identities, historical facts, and candidate geometry separation
+        run: |
+          set -euo pipefail
+          python -m compileall -q scripts/reconcile_vieferrate_249_source_facts_spatial_g0_v1.py
+          python -m unittest discover -s tests -p 'test_reconcile_vieferrate_249_source_facts_spatial_g0_v1.py' -v
+
+  national-249-review:
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    env:
+      GH_TOKEN: ${{ github.token }}
+      FACT_TAG: ferrata-vieferrate-structured-source-facts-g0-20261129-v2
+      REGION_TAG: ferrata-istat-regional-review-g0-20261129-v2
+      GRAPH_TAG: ferrata-national-component-doc-review-g0-20261129-v2
+      OUT: build/via-ferrata-g0/vieferrate-249-spatial-source-review
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Retrieve reviewed facts and existing OSM/ISTAT evidence, no new source crawl
+        run: |
+          set -euo pipefail
+          mkdir -p build/source-vieferrate-join
+          for attempt in $(seq 1 18); do
+            if gh release view "$FACT_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then break; fi
+            echo "Structured facts source release not ready in attempt $attempt/18"
+            sleep 30
+          done
+          gh release download "$FACT_TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern 'vieferrate-technical-facts-v2.json' --dir build/source-vieferrate-join
+          gh release download "$REGION_TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern 'region-crosswalk-g0.json' --dir build/source-vieferrate-join
+          gh release download "$GRAPH_TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern 'component-document-graph-g0.json' --dir build/source-vieferrate-join
+      - name: Merge exactly 249 historical article facts with independently named OSM candidates
+        run: |
+          set -euo pipefail
+          python scripts/reconcile_vieferrate_249_source_facts_spatial_g0_v1.py \
+            --facts build/source-vieferrate-join/vieferrate-technical-facts-v2.json \
+            --region build/source-vieferrate-join/region-crosswalk-g0.json \
+            --source-graph build/source-vieferrate-join/component-document-graph-g0.json \
+            --out "$OUT"
+          jq -e '
+            .releaseChannel == "FERRATA_VIEFERRATE_249_FACTS_SPATIAL_SOURCE_DOCUMENTS_G0_V1"
+            and .qualityGate == "G0" and .isPublished == false
+            and .seoIndexable == false and .routingAllowed == false
+            and .counts.sourceDocumentsPreserved == 249
+            and .counts.withOriginalDetailParsed >= 220
+            and .counts.newG1 == 0 and .counts.newG2 == 0
+            and .counts.sameAsOSMVerified == 0
+          ' "$OUT/summary.json"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('build/via-ferrata-g0/vieferrate-249-spatial-source-review/vieferrate-249-source-reconciled-g0.json').read_text())
+          assert len(d['records'])==249
+          assert len({r['documentSourceId'] for r in d['records']})==249
+          assert all(r['qualityGate']=='G0' and not r['sameAsOSMVerified']
+                     and not r['sameAsCanonicalAtlasFerrataVerified']
+                     and r['sourcePositionVerified'] is False
+                     for r in d['records'])
+          assert all(not candidate['physicalFerrataIdentityVerified']
+                     for r in d['records'] for candidate in r['candidateComponents'])
+          print('ALL_249_VIEFERRATE_SPATIAL_SOURCE_REVIEW_G0',json.dumps(d['counts'],sort_keys=True))
+          PY
+          test -z "$(git status --porcelain -- public/ src/)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ferrata-vieferrate-249-facts-technical-geographic-candidates-g0
+          path: build/via-ferrata-g0/vieferrate-249-spatial-source-review/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Publish source-only audit, names and facts without fabricated route identity
+        run: |
+          set -euo pipefail
+          TAG=ferrata-vieferrate-249-spatial-technical-review-g0-20261129
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Existing immutable VieFerrate 249 crosswalk review; no overwrite."
+            exit 0
+          fi
+          gh release create "$TAG" \
+            "$OUT/summary.json" \
+            "$OUT/vieferrate-249-source-reconciled-g0.json" \
+            "$OUT/vieferrate-all-249-review.csv" \
+            --repo "$GITHUB_REPOSITORY" --target main \
+            --title "VieFerrate 249 nomi / fatti tecnici / coordinate di fonte e OSM candidati G0" \
+            --notes "Entire VieFerrate factual source index reconciled to OSM *candidates* only; exact source coordinates stay separate from OSM bbox review coordinates. Historical non-authoritative equipment and grades, source URLs retained, no descriptions/photos. Source licence version unresolved. No G1/G2, routing, automatic sameAs or SEO." \
+            --prerelease --latest=false
