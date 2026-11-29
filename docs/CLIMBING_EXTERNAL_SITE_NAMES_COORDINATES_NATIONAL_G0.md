@@ -29,4 +29,33 @@ Un esito nazionale è valido solo se registra **tutte le pagine dell'indice**, a
 
 Il documento distingue **identità madre documentale**, **crag OSM**, **settore**, **punto d'attacco via**. Non considerare mai il numero di crag.guide (comprende aree vaste come Finale Ligure e più settori) come numero esatto di falesie fisiche. Il benchmark serve a trovare i siti cercabili, non a scegliere arbitrariamente una soglia di clustering.
 
-**Stato al commit:** pipeline implementata, risultati del fetch esterno nazionale da registrare dopo la Action; nessuna affermazione di avvenuta importazione finché il job non è riuscito.
+**Stato al 29/11/2026:** acquisizione nazionale completa e doppio incrocio G0 collaudati; nessuna promozione, cancellazione o modifica al sito live. I dati esterni sono conservati esclusivamente in artifact GitHub Actions e nell'archivio consegnato all'utente, non nel repository pubblico: le condizioni di riutilizzo della banca dati esterna devono essere chiarite prima della pubblicazione.
+
+## Risultato osservato: acquisizione nazionale completa
+
+- [Action #46283700547, SUCCESS](https://github.com/MatteoCurro/cima-becco/actions/runs/46283700547) — 25 pagine di indice, **2.460 URL unici**, **2.460 schede effettivamente lette**, **2.460 nomi**, **787 GPS dei crag**, **1.673 GPS assenti**, **0 errori HTTP rilevati**. [Artifact sorgente nazionale (5 JSON/GeoJSON)](https://github.com/MatteoCurro/cima-becco/actions/runs/46283700547/artifacts/15320046174) (scade il 13/12/2026).
+- Primo confronto su **centri dei micro-cluster HDBSCAN**: 156 abbinamenti nome+coordinate e 228 solo nome, **384 candidati preliminari**; risultati NON assimilabili ad identità canoniche e non validi per geolocalizzare un crag in un micro-cluster esteso.
+- QA sui dati: **177 micro-cluster con estensione >2 km**, **32 >10 km**, complessivamente **724 crag** dentro gruppi >2 km. Alcuni gruppi includono più siti distanti. Una regola di equivalenza basata sul medoid produrrebbe falsi positivi. I micro-cluster sono ipotesi geografiche, non la tassonomia definitiva.
+
+## Correzione: confronto su geometria dei crag originali (versione preferita)
+
+- [Action #46285433827, SUCCESS](https://github.com/MatteoCurro/cima-becco/actions/runs/46285433827) — **riusa la stessa acquisizione nazionale già salvata**, senza nuove richieste ai siti e senza riscaricare il PBF. [Artifact esatto](https://github.com/MatteoCurro/cima-becco/actions/runs/46285433827/artifacts/15319568781) (scade il 13/12/2026).
+- Script riproducibile scripts/reconcile_original_osm_crag_coordinates_g0_v1.py, test tests/test_reconcile_original_osm_crag_coordinates_g0_v1.py, workflow .github/workflows/climbing-external-source-geometry-reconcile-g0-v1.yml.
+- **124** nomi che corrispondono esattamente a uno specifico crag OSM con GPS esterno compatibile.
+- **210** nomi senza GPS esterno che hanno una corrispondenza univoca con un **crag OSM originale**, posizione dedotta esclusivamente da OSM e dichiarata con tale provenienza.
+- **334** segnalazioni dirette di crag candidati (124 + 210), che interessano **325 crag OSM distinti**: non sono 334 *siti canonici*, né identità verificata same_as.
+- **629** schede con coordinate esterne senza nome di crag OSM esattamente corrispondente: sono candidati semantici di sito madre da confrontare con settori circostanti, non record da eliminare.
+- **17** nomi corrispondenti ma GPS geograficamente troppo distante, **17** nomi con più crag OSM compatibili, **35** nomi senza GPS con più crag OSM omonimi, **1.428** nomi senza GPS e senza corrispondenza OSM in chiaro. Totale: **2.460**.
+- **110** crag OSM direttamente associati si trovano dentro micro-cluster >2 km, a dimostrazione che i loro centri non sono coordinate attendibili per l'entità fisica.
+
+### Verifica Rocca Pendice
+
+La fonte esterna fornisce **Rocca Pendice**, GPS (45.3383, 11.6902). Il crosswalk a geometria originale ritrova **i 7 settori OSM** già noti a circa 507–725 m dal punto esterno, distribuiti fra due micro-cluster; non appare un crag OSM individuale di nome «Rocca Pendice». La proposta corretta è un **sito madre G0, da verificare**, con i due microgruppi sottostanti. Una Palestra Sergio Billoro separata si trova oltre tali settori e non viene aggiunta all'aggregazione solo perché vicina. Il GPS esterno non è un parcheggio o accesso verificato.
+
+### Garanzie, limiti e lavoro successivo
+
+**QA delle Action:** entrambe verdi; 6 test per il primo crosswalk, 3 test per il matching su crag originali, oltre ai 7+4 test del clustering e raffinamento. 6.421 osservazioni OSM, 3.139 crag e 3.197 vie tutti conservati; 0 pagine G1/G2 pubblicate, 0 same_as verificati in modo automatico, 0 parent di via modificati.
+
+La posizione della fonte esterna è presente soltanto nel 32,0% delle sue schede. Le altre non si possono geolocalizzare con certezza basandosi esclusivamente sul nome, specie nel caso di omonimi. Prima di promuovere G1: acquisire un ancoraggio esterno attendibile per i nomi senza GPS, verificare diritti di riuso e classificare sito/settore/distretto con QA semantico e registro di ID canonici stabili.
+
+Il **singolo harvesting nazionale richiesto è concluso**. Non ripetere 2.460 richieste per le iterazioni successive: fino a quando l'artifact è disponibile riutilizzare esattamente lo snapshot; oltre la scadenza custodire in un archivio non pubblico autorizzato o rinnovare i dati nel rispetto della fonte. Il sito rimane intatto.
