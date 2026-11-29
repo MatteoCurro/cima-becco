@@ -42,15 +42,20 @@ def decision(runs, now, g0_held=None, g1_noindex=None):
                      and r.get("status") == "completed"
                      and r.get("conclusion") == "success"
                      and (r.get("head_branch") == "main" or r.get("name") == G0)]
-    g0 = max(successful_g0, key=timestamp, default=None)
+    g0_candidates = [r for r in scope if r.get("name") in {G0, G0_RENEW}]
+    g0 = max(successful_g0, key=timestamp, default=None) or max(
+        g0_candidates, key=timestamp, default=None)
     g2_candidates = [r for r in scope if r.get("head_branch") == CAI_BRANCH
                      and r.get("name") == G2]
     g2 = latest([r for r in g2_candidates if r.get("conclusion") == "success"
                  and r.get("status") == "completed"], G2) or latest(g2_candidates, G2)
     if not g0 or not g2:
         return {"action": "wait", "reason": "CAI G0/G2 source gates not both found"}
-    if g2.get("status") != "completed":
+    if g0.get("status") != "completed" or g2.get("status") != "completed":
         return {"action": "wait", "reason": "CAI prerequisite running", "g0": g0["id"], "g2": g2["id"]}
+    if g0.get("conclusion") != "success":
+        return {"action": "blocked", "reason": "CAI G0 source quality gate failed",
+                "g0": g0["id"], "g2": g2["id"]}
     if g2.get("conclusion") != "success":
         return {"action": "blocked", "reason": "CAI source G2 handoff quality gate failed",
                 "g0": g0["id"], "g2": g2["id"]}
