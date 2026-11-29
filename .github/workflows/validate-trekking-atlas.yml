@@ -163,7 +163,7 @@ jobs:
               except Exception as exc:
                   print("PACE THIRD-PROVIDER GPX UNVERIFIED",ident,type(exc).__name__,str(exc))
 
-          for i in (0,8,13,25,34):
+          for i in (0,8,13,25,33):
               title,url=tours[i]
               start,end=split_endpoints(title)
               row={"sourceStageId":f"SDP-VT {i+1:02d}","number":i+1,
