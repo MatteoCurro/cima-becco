@@ -188,6 +188,40 @@ class G1G2Tests(unittest.TestCase):
         self.assertIsNone(doc["boardItems"][0]["startsAt"])
         self.assertEqual(doc["quality"]["gate"], "G2")
 
+    def test_date_only_official_course_is_not_a_full_calendar_event(self):
+        e = evidence()
+        e["courseListings"] = [{
+            "organizationId": ORG,
+            "title": "13° Corso EAI1 2027",
+            "startsOn": "2027-01-21",
+            "startDateSource": "official_course_directory",
+            "sourceUrl": "https://www.caipadova.it/attivita/dettaglio/corsi/13-corso-eai1-2027/",
+            "checkedAt": NOW
+        }]
+        doc = normalize_one(g0_record(), e, NOW)
+        self.assertEqual(doc["quality"]["gate"], "G2")
+        item = doc["courseListings"][0]
+        self.assertEqual(item["startsOn"], "2027-01-21")
+        self.assertEqual(item["datePrecision"], "day")
+        self.assertIsNone(item["startsAt"])
+        self.assertIsNone(item["endsAt"])
+        self.assertEqual(item["registrationStatus"], "unverified")
+
+    def test_invalid_course_or_cross_section_url_demotes_g2(self):
+        base = {"organizationId": ORG, "title": "Corso CAI di prova",
+                "startDateSource": "official_course_directory",
+                "startsOn": "2027-01-21", "checkedAt": NOW}
+        for bad in ({"startsOn": "2027-02-30",
+                     "sourceUrl": "https://www.caipadova.it/corsi/prova/"},
+                    {"startsOn": "2027-01-21",
+                     "sourceUrl": "https://organizzazione.cai.it/sez-vicenza/corsi/"}):
+            e = evidence()
+            e["courseListings"] = [dict(base, **bad)]
+            doc = normalize_one(g0_record(), e, NOW)
+            self.assertEqual(doc["quality"]["gate"], "G1")
+            self.assertFalse(doc["quality"]["seoIndexable"])
+            self.assertTrue(doc["boardReview"])
+
     def test_feed_from_another_organization_fails_closed(self):
         wrong = {"records": [{"organizationId": ORG,
                 "feedUrl": "https://organizzazione.cai.it/sez-vicenza/feed/", "posts": []}]}
