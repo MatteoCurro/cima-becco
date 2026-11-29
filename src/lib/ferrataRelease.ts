@@ -91,6 +91,7 @@ export interface FerrataRelease {
   isPublished: boolean;
   generatedAt: string;
   entities: FerrataDossier[];
+  counts: {identityG1Verified:number;informativeG2Published:number};
 }
 const SLUG=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const ROUTE_ID=/^[1-9][0-9]*$/;
@@ -144,11 +145,17 @@ export function filteredFerrataRelease(value:unknown):FerrataDossier[]{
   const doc=value as Partial<FerrataRelease>;
   if(doc.releaseChannel!=='FERRATA_OFFICIAL_SOURCE_G2_DOSSIERS_V1' ||
     doc.schemaVersion!=='1.0'||doc.isPublished!==true||!Array.isArray(doc.entities))return [];
-  const seen=new Set<string>();
-  return doc.entities.filter(e=>{
-    if(!publishableFerrata(e)||seen.has(e.slug)||!ROUTE_ID.test(e.sourceIds.valGardenaOutdoor))return false;
-    seen.add(e.slug);return true;
-  });
+  const seenSlugs=new Set<string>();
+  const seenIds=new Set<string>();
+  const expected=doc.counts?.informativeG2Published;
+  if(doc.entities.length===0||expected!==doc.entities.length||
+    doc.counts?.identityG1Verified!==doc.entities.length)return [];
+  for(const e of doc.entities){
+    if(!publishableFerrata(e)||!ROUTE_ID.test(e.sourceIds.valGardenaOutdoor)||
+      seenSlugs.has(e.slug)||seenIds.has(e.sourceIds.valGardenaOutdoor))return [];
+    seenSlugs.add(e.slug);seenIds.add(e.sourceIds.valGardenaOutdoor);
+  }
+  return doc.entities;
 }
 let cached:Promise<FerrataDossier[]>|null=null;
 export async function loadFerrataDossiers():Promise<FerrataDossier[]> {
