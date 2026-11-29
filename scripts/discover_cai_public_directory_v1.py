@@ -48,15 +48,38 @@ def known_cai_url(url):
 
 
 def exact_cai_code(url):
+    """Recognize IDs only when the *official CAI detail URL* declares its type.
+
+    The live directory uses /sezione?codice=9220001 with no tipo parameter,
+    while legacy keyed records use ?codice=...&tipo=sezione. No sequential
+    guesses, and never equate a generic query-string codice with a CAI ID.
+    """
     if not known_cai_url(url):
         return None
-    q = parse_qs(urlparse(url).query)
-    if q.get("tipo") not in (["sezione"], ["sottosezione"]) or len(q.get("codice", [])) != 1:
+    parsed = urlparse(url)
+    q = parse_qs(parsed.query)
+    codes = q.get("codice", [])
+    if len(codes) != 1 or not EXPECTED_ID.fullmatch(codes[0]):
         return None
-    code = q["codice"][0]
-    if not EXPECTED_ID.fullmatch(code):
+    directory_root = "/sezioni-territoriali/sezioni-e-sottosezioni/"
+    declared_type = {
+        directory_root + "sezione": "sezione",
+        directory_root + "sottosezione": "sottosezione",
+    }.get(parsed.path.rstrip("/"))
+    from_param = q.get("tipo", [])
+    if len(from_param) == 1 and from_param[0] in {"sezione", "sottosezione"}:
+        if declared_type is not None and declared_type != from_param[0]:
+            return None
+        # Legacy key must be on CAI's previously observed PHP endpoint,
+        # rather than on arbitrary pages with a matching query string.
+        if declared_type is None and parsed.path != (
+                "/wp-content/themes/yecthemes/customFunctions/"
+                "responseWebServiceCAI.php"):
+            return None
+        declared_type = from_param[0]
+    elif from_param or declared_type is None:
         return None
-    return {"tipo": q["tipo"][0], "codice": code}
+    return {"tipo": declared_type, "codice": codes[0]}
 
 
 def office_geo(card):
