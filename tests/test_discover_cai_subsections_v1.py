@@ -68,6 +68,35 @@ class CaiSubsectionDiscoveryTests(unittest.TestCase):
         self.assertEqual([(row["name"], row["parentName"]) for row in rows],
                          [("SERRE CALABRE", "Catanzaro")])
 
+    def test_torino_parent_anchor_labels_only_not_groups(self):
+        src = {"url": "https://www.caitorino.it/gruppi-sottosezioni/",
+               "mode": "parent_section_links", "region": "Piemonte",
+               "parentName": "Torino", "minimumCount": 2}
+        html = '''<nav><a href="/sottosezione-geat/">Sottosezione GEAT</a>
+        <a href="/sottosezione-geb/">Sottosezione GEB</a>
+        <a href="/gruppo-santena/">Gruppo Santena</a>
+        <a href="https://untrusted.invalid/x">Sottosezione FALSA</a></nav>
+        <main><a href="/sottosezione-geat/">Sottosezione GEAT - Gruppo Excelsior Alpinisti Torino &gt;</a>
+        <a href="/sottosezione-geb/">Sottosezione GEB - Gruppo Escursionisti Bancari &gt;</a>
+        </main>'''
+        rows = entries_from_html(html, src)
+        self.assertEqual({x["name"] for x in rows}, {"GEAT", "GEB"})
+        self.assertTrue(all(x["parentName"] == "Torino" for x in rows))
+        doc = build([src], {src["url"]: html}, AT)
+        self.assertEqual(doc["quality"]["candidateCount"], 2)
+        self.assertEqual(doc["quality"]["verifiedSubsectionCodes"], 0)
+        self.assertFalse(doc["publishable"])
+
+    def test_calabria_exact_visible_witness_recovers_split_markup_only(self):
+        src = dict(CALABRIA, explicitLabelWitnesses=[
+            "SOTTOSEZIONE SERRE CALABRE (Sez. di Catanzaro)"])
+        html = ('<p>SOTTOSEZIONE <span>SERRE CALABRE</span>'
+                ' (Sez. di Catanzaro)</p>')
+        rows = entries_from_html(html, src)
+        self.assertEqual([(x["name"], x["parentName"]) for x in rows],
+                         [("SERRE CALABRE", "Catanzaro")])
+        self.assertEqual(entries_from_html("<p>Le Sezioni e Sottosezioni</p>", src), [])
+
     def test_all_candidates_remain_nonpublishable_and_uncoded(self):
         sources = [SAT, BRESCIA, CALABRIA]
         htmls = {SAT["url"]: SAT_HTML, BRESCIA["url"]: BRESCIA_HTML,
