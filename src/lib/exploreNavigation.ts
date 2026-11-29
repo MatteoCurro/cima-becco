@@ -15,7 +15,7 @@ export const EXPLORE_CATEGORIES: ReadonlyArray<{
   {id:'paesi',label:'Paesi',menuLabel:'Paesi di montagna',hash:'paesi',enabled:true,group:'Luoghi'},
   {id:'falesie',label:'Falesie',menuLabel:'Falesie',hash:'falesie',enabled:false,group:'Arrampicata'},
   {id:'palestre',label:'Palestre',menuLabel:'Palestre di arrampicata',hash:'palestre',enabled:false,group:'Arrampicata'},
-  {id:'sezioni-cai',label:'Sezioni CAI',menuLabel:'Sezioni CAI · corsi e notizie',hash:'sezioni-cai',enabled:true,group:'Organizzazioni'},
+  {id:'sezioni-cai',label:'Sezioni CAI',menuLabel:'Sezioni CAI · corsi e notizie',hash:'sezioni-cai',enabled:false,group:'Organizzazioni'},
 ];
 export const exploreGroups = (['Percorsi','Luoghi','Arrampicata','Organizzazioni'] as const).map(title=>({
   title,items:EXPLORE_CATEGORIES.filter(category=>category.group===title).map(category=>({
