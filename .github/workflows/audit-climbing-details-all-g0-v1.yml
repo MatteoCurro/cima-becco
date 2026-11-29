@@ -1,0 +1,42 @@
+name: Climbing complete technical dossiers - all Italy G0
+
+on:
+  pull_request:
+    paths:
+      - scripts/import_openclimbing_inventory_g0_v1.py
+      - scripts/audit_climbing_details_all_inventory_v1.py
+      - src/components/ClimbingSourceDossier.tsx
+      - src/components/ClimbingCensusPage.tsx
+      - src/lib/climbingTechnicalMetadata.ts
+      - src/lib/climbingTechnicalMetadata.test.ts
+      - tests/test_climbing_details_all_inventory_v1.py
+      - .github/workflows/audit-climbing-details-all-g0-v1.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: climbing-all-details-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-all-dossiers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify every Italian route and crag; validate safe importer metadata additions
+        run: |
+          python -m py_compile scripts/import_openclimbing_inventory_g0_v1.py scripts/audit_climbing_details_all_inventory_v1.py
+          python -m unittest discover -s tests -p 'test_climbing_details_all_inventory_v1.py' -v
+          python -m unittest discover -s tests -p 'test_import_openclimbing_inventory_g0_v1.py' -v
+          python scripts/audit_climbing_mass_catalog_g0_v1.py
+          python scripts/audit_climbing_details_all_inventory_v1.py --output build/climbing-details-all-source-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: climbing-all-italy-technical-coverage-audit
+          path: build/climbing-details-all-source-audit.json
+          retention-days: 14
