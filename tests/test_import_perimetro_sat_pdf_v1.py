@@ -13,7 +13,7 @@ TRATTE={i:BASE+f"tratta-{i}-test-section/" for i in range(1,19)}
 # Reuse all 51 genuine SAT hrefs with 50 unique PDF IDs; source Tappa 6
 # is linked by both Tratta 3 and 4, never treated as a separate itinerary.
 GROUPS={int(i):[
-    int(__import__("re").search(r"Tappa-(\\d+)-perimetro",url).group(1))
+    int(__import__("re").search(r"Tappa-(\d+)-perimetro",url).group(1))
     for url in pdfs] for i,pdfs in CONF["originalPdfUrlsByTratta"].items()}
 
 def first_index():
@@ -158,7 +158,7 @@ class SATPerimetroTests(unittest.TestCase):
         def fetch_challenge_except_genuine_pdf(url):
             if url.lower().endswith(".pdf"):
                 import re
-                number=int(re.search(r"Tappa-(\\d+)-perimetro",url).group(1))
+                number=int(re.search(r"Tappa-(\d+)-perimetro",url).group(1))
                 return f"%PDF mock stage {number}".encode()
             return b"<html><script nonce='blocked'>challenge</script></html>"
         def extract(original):
