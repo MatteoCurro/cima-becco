@@ -4,7 +4,7 @@ import unittest
 
 from scripts.enrich_cai_history_board_g2_v1 import (
     build_shard, founding_year_documented, g2_evidence_from_verified_g1,
-    site_scope, links_from, board_pages
+    site_scope, links_from, board_pages, homepage_section_history
 )
 
 
@@ -76,6 +76,30 @@ class CaiG2OfficialSourceTests(unittest.TestCase):
             "La Sezione di Vicenza: corsi alpinismo ottobre 1875 programma annuale",1875))
         self.assertFalse(founding_year_documented("Club Alpino Italiano fondato nel 1863",1875))
         self.assertTrue(founding_year_documented("la sezione fondata nel 1875",1875))
+
+    def test_official_homepage_can_be_real_history_source(self):
+        root = "https://organizzazione.cai.it/sez-vicenza/"
+        history = ("La sezione di Vicenza è stata fondata nel 1875. "
+                   + "Il sito della sezione pubblica la propria storia e le attività. " * 7)
+        def home_source(url, scope):
+            if url == root:
+                return history, url, [(root+"news/", "News"), (root+"corsi/", "Corsi")]
+            return fetcher(url, scope)
+        result = g2_evidence_from_verified_g1(sample(), fetcher=home_source)
+        self.assertEqual(result["status"], "source_verified_g2_editorial_candidate")
+        self.assertEqual(result["historyUrl"], root)
+        self.assertEqual(result["evidence"]["editorial"]["sourceUrl"], root)
+
+    def test_homepage_cai_1863_boilerplate_is_not_section_history(self):
+        generic = ("Sezione di Vicenza. Il Club Alpino Italiano è stato fondato nel 1863. "
+                   + "Scopri le notizie, i corsi e le attività sul territorio. " * 6)
+        self.assertFalse(homepage_section_history(generic, 1863, "VICENZA"))
+        self.assertFalse(homepage_section_history(
+            "La sezione di Vicenza fondata nel 1875. " + "Altro testo istituzionale. " * 10,
+            1908, "VICENZA"))
+        self.assertFalse(homepage_section_history(
+            "La sezione di Padova è stata fondata nel 1875. " + "Attività della sede. " * 12,
+            1875, "VICENZA"))
 
     def test_wrong_year_cannot_forge_g2(self):
         row=sample()
