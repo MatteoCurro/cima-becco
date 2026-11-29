@@ -306,6 +306,425 @@
         }
       ],
       "sourceOsmCandidate": null
+    },
+    {
+      "id": "cb-ferrata-0005",
+      "kind": "via_ferrata",
+      "slug": "oskar-schuster-sassopiatto",
+      "name": "Via ferrata Oskar Schuster al Sassopiatto",
+      "aliases": [
+        {
+          "value": "Oskar Schuster Steig",
+          "lang": "de"
+        },
+        {
+          "value": "Sassopiatto",
+          "lang": "it"
+        },
+        {
+          "value": "Sasplat",
+          "lang": "lld"
+        }
+      ],
+      "officialId": "67273629",
+      "officialUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/via-ferrata-oskar-schuster/67273629/",
+      "geo": {
+        "lat": 46.509259,
+        "lng": 11.757403
+      },
+      "technicalDifficulty": {
+        "value": "B/C",
+        "scale": "grado letterale riportato nella scheda Val Gardena",
+        "label": "Difficile"
+      },
+      "reportedTour": {
+        "distanceKm": 14.1,
+        "durationMin": 332,
+        "gainM": 1511,
+        "lossM": 1511,
+        "highestM": 2955,
+        "lowestM": 2176
+      },
+      "technicalSection": {
+        "lengthM": null,
+        "durationMin": null,
+        "gainM": null,
+        "entry": null,
+        "exit": null
+      },
+      "approach": "La scheda Val Gardena indica l'avvicinamento mediante la bidonvia dal Passo Sella verso il Rifugio Toni Demetz, in Forcella del Sassolungo. Da lì si segue il sentiero 525 in discesa fino al Rifugio Vicenza e si risale il vallone del Sasso Piatto tra detriti e rocce fino alla sezione attrezzata.",
+      "return": "Il rientro descritto dalla fonte scende per il versante sud-occidentale del Sassopiatto sul sentiero 527, passando presso il Rifugio Sassopiatto e continuando per il sentiero Federico Augusto verso il Passo Sella. La direzione è un'informazione della guida e non una traccia GPX acquisita.",
+      "shortSummary": "Ferrata al Sassopiatto con lungo giro dal Passo Sella: attraversa un ambiente detritico severo, con tratti di arrampicata non protetti e rientro sul versante sud-occidentale.",
+      "description": "La via Oskar Schuster risale le rocce settentrionali del Sasso Piatto, nel gruppo del Sassolungo, attraverso una successione di passaggi attrezzati, canaloni e cenge. La relazione turistica evidenzia l'ambiente alpino impegnativo e la presenza di sezioni in cui il cavo non è continuo; non si tratta quindi di una semplice progressione lungo una struttura metallica. Il grado B/C è quello pubblicato per la ferrata, mentre i 14,1 km e il dislivello di 1.511 m appartengono al giro completo dalla zona del Passo Sella e non vanno scambiati per lo sviluppo della via.",
+      "planning": "La pagina segnala espressamente possibile caduta sassi, tratti di neve residua e passaggi non assicurati. La difficoltà fisica del lungo percorso di accesso e discesa rimane distinta dalla scala B/C del tratto tecnico. Prima della partenza verificare le condizioni e lo stato dell'impianto, oltre alla disponibilità delle strutture citate; non esiste nel nostro dossier una verifica live.",
+      "location": "Gruppo del Sassolungo, Sasso Piatto",
+      "sourceNamedPlaces": [
+        {
+          "name": "Passo Sella",
+          "role": "approach_area"
+        },
+        {
+          "name": "Rifugio Toni Demetz",
+          "role": "source_named_support_place"
+        },
+        {
+          "name": "Rifugio Vicenza",
+          "role": "source_named_support_place"
+        },
+        {
+          "name": "Sasso Piatto",
+          "role": "summit_area"
+        },
+        {
+          "name": "Rifugio Sassopiatto",
+          "role": "source_named_support_place"
+        }
+      ],
+      "sourceOsmCandidate": null,
+      "checkedAt": "2026-11-29",
+      "sourceProvider": "Dolomites Val Gardena · schede outdoor curate dalle associazioni turistiche locali",
+      "sourceLicence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+      "sourceType": "official_local_tourism_route_sheet",
+      "geoRole": "coordinate_reference_of_official_tour_not_technical_entrance",
+      "media": [],
+      "osmIdentityVerified": false,
+      "equipmentLastInspectedAt": null,
+      "operationalStatusVerified": false
+    },
+    {
+      "id": "cb-ferrata-0006",
+      "kind": "via_ferrata",
+      "slug": "meisules-mesules",
+      "name": "Via ferrata Mëisules – Mesules",
+      "aliases": [
+        {
+          "value": "Via ferrata Pössnecker",
+          "lang": "de"
+        },
+        {
+          "value": "Meisules",
+          "lang": "it"
+        }
+      ],
+      "officialId": "16420375",
+      "officialUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/meeisules-mesules/16420375/",
+      "geo": {
+        "lat": 46.50941,
+        "lng": 11.756798
+      },
+      "technicalDifficulty": {
+        "value": "C/D",
+        "scale": "grado letterale riportato nella scheda Val Gardena",
+        "label": "Difficile"
+      },
+      "reportedTour": {
+        "distanceKm": 14.1,
+        "durationMin": 306,
+        "gainM": 1271,
+        "lossM": 1271,
+        "highestM": 2965,
+        "lowestM": 1979
+      },
+      "technicalSection": {
+        "lengthM": null,
+        "durationMin": null,
+        "gainM": null,
+        "entry": null,
+        "exit": null
+      },
+      "approach": "L'avvicinamento ufficiale parte dal Passo Sella, a circa 2.240 m, e percorre il sentiero 649 in direzione nord-est sotto le Torri del Sella. Secondo la scheda, la base della via si trova sotto una parete scura, raggiungibile con una camminata indicativa di circa mezz'ora dalla zona del passo.",
+      "return": "La discesa documentata passa dall'area del Piz Sëlva verso il Piz Miara e prosegue in direzione della Val Lasties, sfruttando i sentieri segnalati 649 e 647; dalla strada la fonte indica il collegamento in autobus per tornare al Passo Sella. Questa sequenza non autorizza a costruire automaticamente un percorso navigabile.",
+      "shortSummary": "Storica ferrata dei Mesules sul margine occidentale del Sella: salita ripida ed esposta, grado C/D di fonte e lunga discesa dall'altopiano verso la Val Lasties.",
+      "description": "La ferrata dei Mesules, spesso chiamata anche Pössnecker, affronta uno dei versanti più severi del massiccio del Sella. La guida della Val Gardena ricorda l'impianto storico del 1912 e l'esposizione della salita, che raggiunge l'ambiente alto e roccioso del gruppo. I numeri riportati per il tour — 14,1 km, 1.271 m di salita e oltre cinque ore — comprendono la traversata e il lungo rientro dall'altopiano; non descrivono il solo sviluppo tecnico del cavo. Il grado C/D va mantenuto esattamente nella scala dichiarata dalla fonte, senza ridurlo a C.",
+      "planning": "La fonte richiede condizioni meteorologiche stabili e mette in guardia sulla possibile persistenza della neve fino a stagione estiva inoltrata nella cengia mediana. Il giro lungo e l'esposizione richiedono valutazione di allenamento e capacità anche se la sigla tecnica è nota. Nessun bollettino di apertura corrente è registrato come dato statico verificato.",
+      "location": "Passo Sella, Gruppo del Sella e Val Lasties",
+      "sourceNamedPlaces": [
+        {
+          "name": "Passo Sella",
+          "role": "approach_area"
+        },
+        {
+          "name": "Torri del Sella",
+          "role": "source_named_waypoint"
+        },
+        {
+          "name": "Piz Sëlva",
+          "role": "route_area"
+        },
+        {
+          "name": "Piz Miara",
+          "role": "route_area"
+        },
+        {
+          "name": "Val Lasties",
+          "role": "return_area"
+        }
+      ],
+      "sourceOsmCandidate": null,
+      "checkedAt": "2026-11-29",
+      "sourceProvider": "Dolomites Val Gardena · schede outdoor curate dalle associazioni turistiche locali",
+      "sourceLicence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+      "sourceType": "official_local_tourism_route_sheet",
+      "geoRole": "coordinate_reference_of_official_tour_not_technical_entrance",
+      "media": [],
+      "osmIdentityVerified": false,
+      "equipmentLastInspectedAt": null,
+      "operationalStatusVerified": false
+    },
+    {
+      "id": "cb-ferrata-0007",
+      "kind": "via_ferrata",
+      "slug": "tridentina-pisciadu",
+      "name": "Via ferrata Tridentina al Pisciadù",
+      "aliases": [
+        {
+          "value": "Pisciadù",
+          "lang": "it"
+        },
+        {
+          "value": "Tridentina",
+          "lang": "it"
+        },
+        {
+          "value": "Pisciadu",
+          "lang": "und"
+        }
+      ],
+      "officialId": "803161871",
+      "officialUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/pisciadu-tridentina-al-pisciadu/803161871/",
+      "geo": {
+        "lat": 46.549526,
+        "lng": 11.808433
+      },
+      "technicalDifficulty": {
+        "value": "C",
+        "scale": "grado letterale riportato nella scheda Val Gardena",
+        "label": "Difficile"
+      },
+      "reportedTour": {
+        "distanceKm": 6.9,
+        "durationMin": 176,
+        "gainM": 830,
+        "lossM": 830,
+        "highestM": 2613,
+        "lowestM": 1957
+      },
+      "technicalSection": {
+        "lengthM": null,
+        "durationMin": null,
+        "gainM": null,
+        "entry": null,
+        "exit": null
+      },
+      "approach": "Il punto di partenza indicato è sotto il Passo Gardena, sul lato verso Colfosco, nell'area del parcheggio e della fermata degli autobus. La fonte descrive un breve avvicinamento a piedi verso l'attacco sotto la Val Setus, senza fornire nel nostro catalogo coordinate distinte e verificate del punto di ingresso tecnico.",
+      "return": "Per tornare al Passo Gardena la guida indica il sentiero 666 attraverso la Val Setus. Il terreno in discesa comprende ghiaione e alcuni passaggi con funi di sicurezza: il rientro non va trattato come passeggiata semplice e non è rappresentato da una traccia di fonte importata.",
+      "shortSummary": "Ferrata Tridentina al Pisciadù nel Sella, con passaggi verticali presso Torre Exner e rientro attraverso Val Setus: percorso noto ma tecnicamente impegnativo.",
+      "description": "La via Tridentina sale sul versante del Gruppo del Sella sopra la zona di Passo Gardena, attraversando un paesaggio di pareti, torrenti e roccia verticale. La scheda ufficiale segnala il settore della Torre Exner, il ponte sospeso e la vicinanza del lago e del rifugio del Pisciadù. L'itinerario pubblicato è un giro di 6,9 km con 830 metri di salita: queste misure includono avvicinamento, attraversamento e discesa e non misurano i soli tratti attrezzati. Il grado C proviene dal riferimento tecnico originale della scheda.",
+      "planning": "La scheda richiama esplicitamente la necessità di verificare la percorribilità della Val Setus a inizio stagione. Per la presenza di passaggi verticali e di un rientro attrezzato è necessario controllare il meteo, l'eventuale innevamento e le disposizioni locali. Il numero dei chilometri del tour non esprime, da solo, difficoltà tecnica o stato degli ancoraggi.",
+      "location": "Passo Gardena, Gruppo del Sella e Val Setus",
+      "sourceNamedPlaces": [
+        {
+          "name": "Passo Gardena",
+          "role": "approach_area"
+        },
+        {
+          "name": "Torre Exner",
+          "role": "source_named_waypoint"
+        },
+        {
+          "name": "Lech de Pisciadù",
+          "role": "source_named_waypoint"
+        },
+        {
+          "name": "Rifugio Pisciadù",
+          "role": "source_named_support_place"
+        },
+        {
+          "name": "Val Setus",
+          "role": "return_area"
+        }
+      ],
+      "sourceOsmCandidate": null,
+      "checkedAt": "2026-11-29",
+      "sourceProvider": "Dolomites Val Gardena · schede outdoor curate dalle associazioni turistiche locali",
+      "sourceLicence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+      "sourceType": "official_local_tourism_route_sheet",
+      "geoRole": "coordinate_reference_of_official_tour_not_technical_entrance",
+      "media": [],
+      "osmIdentityVerified": false,
+      "equipmentLastInspectedAt": null,
+      "operationalStatusVerified": false
+    },
+    {
+      "id": "cb-ferrata-0008",
+      "kind": "via_ferrata",
+      "slug": "nives-piz-duleda",
+      "name": "Via ferrata Nives al Piz Duleda",
+      "aliases": [
+        {
+          "value": "Forcella Nives",
+          "lang": "it"
+        },
+        {
+          "value": "Piz Duleda",
+          "lang": "und"
+        }
+      ],
+      "officialId": "16570831",
+      "officialUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/nives-forcella-nives-piz-duleda/16570831/",
+      "geo": {
+        "lat": 46.584784,
+        "lng": 11.745318
+      },
+      "technicalDifficulty": {
+        "value": "A",
+        "scale": "grado letterale riportato nella scheda Val Gardena",
+        "label": "Media"
+      },
+      "reportedTour": {
+        "distanceKm": 15.9,
+        "durationMin": 420,
+        "gainM": 900,
+        "lossM": 1733,
+        "highestM": 2896,
+        "lowestM": 1552
+      },
+      "technicalSection": {
+        "lengthM": null,
+        "durationMin": null,
+        "gainM": null,
+        "entry": null,
+        "exit": null
+      },
+      "approach": "L'accesso descritto dalla guida raggiunge con l'impianto la zona alta del Col Raiser, poi segue la direzione Forces de Sieles sui sentieri 2 e 3 fino alla Forcella Roa. Da questo passaggio si prosegue sulla destra verso l'inizio della sezione attrezzata, che nel nostro dossier non ha un punto di attacco tecnico autonomamente georeferenziato.",
+      "return": "La fonte ammette il ritorno sulla via di accesso oppure una prosecuzione dalla Forcella Nives verso il Rifugio Puez, seguita dalla discesa nella Vallunga fino a Selva di Val Gardena, con tempo supplementare dichiarato. Sono opzioni editoriali, non itinerari GPX con giunzioni verificate.",
+      "shortSummary": "Ferrata breve di grado tecnico A tra Forcella Roa e Forcella Nives, inserita però in una traversata lunga con discesa importante e accessi da Col Raiser.",
+      "description": "La Nives si trova tra il gruppo Puez-Odle e la zona del Piz Duleda. Il sentiero attrezzato collega l'area della Forcella Roa verso la Forcella Nives, da cui si può proseguire per il Piz Duleda. Il contrasto fra grado A del tratto tecnico e impegno complessivo è rilevante: il percorso ufficiale riportato misura 15,9 km, con 900 m di ascesa ma 1.733 m di discesa. La cifra superiore per il dislivello negativo si riferisce alla traversata completa e non costituisce un errore da compensare o pareggiare artificialmente.",
+      "planning": "Le sezioni di cavo sono solo una parte del giro: l'elevata discesa totale e la percorrenza di molte ore richiedono pianificazione anche con grado A. La scheda insiste sulla stabilità meteorologica; in quota possono permanere neve e terreno scivoloso. Gli orari degli impianti, l'accessibilità e la disponibilità dei rifugi sono informazioni da ricontrollare prima dell'uscita.",
+      "location": "Odle-Puez, Forcella Roa e Piz Duleda",
+      "sourceNamedPlaces": [
+        {
+          "name": "Col Raiser",
+          "role": "approach_area"
+        },
+        {
+          "name": "Forcella Roa",
+          "role": "source_named_waypoint"
+        },
+        {
+          "name": "Forcella Nives",
+          "role": "route_area"
+        },
+        {
+          "name": "Piz Duleda",
+          "role": "summit_area"
+        },
+        {
+          "name": "Rifugio Puez",
+          "role": "source_named_support_place"
+        },
+        {
+          "name": "Vallunga",
+          "role": "return_area"
+        }
+      ],
+      "sourceOsmCandidate": null,
+      "checkedAt": "2026-11-29",
+      "sourceProvider": "Dolomites Val Gardena · schede outdoor curate dalle associazioni turistiche locali",
+      "sourceLicence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+      "sourceType": "official_local_tourism_route_sheet",
+      "geoRole": "coordinate_reference_of_official_tour_not_technical_entrance",
+      "media": [],
+      "osmIdentityVerified": false,
+      "equipmentLastInspectedAt": null,
+      "operationalStatusVerified": false
+    },
+    {
+      "id": "cb-ferrata-0009",
+      "kind": "via_ferrata",
+      "slug": "furcela-de-saslonch",
+      "name": "Via ferrata Furcela de Saslonch",
+      "aliases": [
+        {
+          "value": "Forcella del Sassolungo",
+          "lang": "it"
+        },
+        {
+          "value": "Langkofelscharte",
+          "lang": "de"
+        }
+      ],
+      "officialId": "66433714",
+      "officialUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/furcela-de-saslonch-forcella-del-sassolungo/66433714/",
+      "geo": {
+        "lat": 46.508469,
+        "lng": 11.757568
+      },
+      "technicalDifficulty": {
+        "value": "C",
+        "scale": "grado letterale riportato nella scheda Val Gardena",
+        "label": "Difficile"
+      },
+      "reportedTour": {
+        "distanceKm": 4.1,
+        "durationMin": 106,
+        "gainM": 509,
+        "lossM": 509,
+        "highestM": 2685,
+        "lowestM": 2176
+      },
+      "technicalSection": {
+        "lengthM": null,
+        "durationMin": null,
+        "gainM": null,
+        "entry": null,
+        "exit": null
+      },
+      "approach": "L'accesso documentato parte dalla zona del Rifugio Toni Demetz, presso la Forcella del Sassolungo, e raggiunge il settore attrezzato percorrendo il sentiero in discesa verso sud per circa 25 minuti secondo la guida. In alternativa la fonte indica dal Passo Sella il sentiero 525 a piedi con salita indicativa di 45 minuti; i tempi sono forniti dalla fonte e non calcolati tramite router.",
+      "return": "Al termine della ferrata si ritorna sulla zona detritica superiore nei pressi del Rifugio Toni Demetz. La fonte indica la possibilità di scendere al Passo Sella a piedi oppure usando l'impianto, se operativo: non vi è nel nostro catalogo una traccia di rientro autonoma e verificata.",
+      "shortSummary": "Via attrezzata recente sulle rocce a sud della Forcella del Sassolungo, raggiungibile dal Rifugio Toni Demetz, con uscita vicino alla forcella e possibilità di rientro al Passo Sella.",
+      "description": "La Furcela de Saslonch si sviluppa in un paesaggio di pareti dolomitiche tra le Cinque Dita e il Sassolungo. La scheda turistica la descrive come salita moderna e variata con cenge, rampe e brevi tratti ripidi, con difficoltà tecnica C nella scala riportata dall'ente. L'itinerario completo indicato misura 4,1 km e 509 m di dislivello positivo; questi dati comprendono accesso e rientro. La fonte segnala la possibilità di un'uscita intermedia ma senza una geometria di tale diramazione integrata e verificata nella rete di Cima Becco.",
+      "planning": "La presenza di una via recentemente attrezzata non significa che lo stato dei cavi sia controllato in tempo reale. La relazione segnala un'uscita anticipata, che non deve essere rappresentata come percorso di fuga garantito senza verifica sul terreno. Condizioni del ghiaione, temporali, possibili restrizioni e apertura dell'impianto vanno sempre controllati prima della partenza.",
+      "location": "Passo Sella e Forcella del Sassolungo",
+      "sourceNamedPlaces": [
+        {
+          "name": "Passo Sella",
+          "role": "approach_area"
+        },
+        {
+          "name": "Rifugio Toni Demetz",
+          "role": "source_named_support_place"
+        },
+        {
+          "name": "Forcella del Sassolungo",
+          "role": "route_area"
+        },
+        {
+          "name": "Cinque Dita",
+          "role": "source_named_waypoint"
+        }
+      ],
+      "sourceOsmCandidate": null,
+      "checkedAt": "2026-11-29",
+      "sourceProvider": "Dolomites Val Gardena · schede outdoor curate dalle associazioni turistiche locali",
+      "sourceLicence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+      "sourceType": "official_local_tourism_route_sheet",
+      "geoRole": "coordinate_reference_of_official_tour_not_technical_entrance",
+      "media": [],
+      "osmIdentityVerified": false,
+      "equipmentLastInspectedAt": null,
+      "operationalStatusVerified": false
+    }
+  ],
+  "reviewedScope": "Nove ferrate documentate con scheda ufficiale Val Gardena; Oskar Schuster ha un secondo tour Sasplat ma una sola identità di ferrata",
+  "knownAlternativeTourSources": [
+    {
+      "ferrataSlug": "oskar-schuster-sassopiatto",
+      "sourceTourId": "810055351",
+      "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/sasplat-oskar-schuster-steig-sasso-piatto/810055351/",
+      "relation": "same_named_ferrata_different_tour",
+      "verifiedBy": "La fonte nomina esplicitamente Oskar Schuster Steig/Sasso Piatto e ripercorre la stessa via ferrata con punto di partenza Monte Pana, diversa dai parametri del giro base Passo Sella",
+      "publishedAsSeparateFerrata": false
     }
   ]
 }
