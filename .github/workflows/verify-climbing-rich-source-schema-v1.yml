@@ -5,6 +5,9 @@ on:
     paths:
       - .github/workflows/verify-climbing-rich-source-schema-v1.yml
       - scripts/import_openclimbing_sqlite_routes_v1.py
+      - scripts/import_openclimbing_inventory_g0_v1.py
+      - tests/test_import_openclimbing_sqlite_routes_v1.py
+      - tests/test_import_openclimbing_inventory_g0_v1.py
       - scripts/import_openbeta_route_catalog_v1.py
       - tests/test_import_climbing_rich_routes_v1.py
   workflow_dispatch:
@@ -96,6 +99,34 @@ jobs:
             "routesAttachedToExactOSMParent":d["routesLinkedToExplicitCrag"]
           }))
           PY
+      - name: Preserve every Italian area, crag, route and route_top as source-only graph
+        run: |
+          python -m unittest discover -s tests -p test_import_openclimbing_inventory_g0_v1.py -v
+          python scripts/import_openclimbing_inventory_g0_v1.py \
+            --sqlite build/climbing-rich-pilot/openclimbing.sqlite \
+            --output build/climbing-rich-pilot/openclimbing-full-inventory-g0.json \
+            --audit-output build/climbing-rich-pilot/openclimbing-full-audit.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          x=json.loads(Path("build/climbing-rich-pilot/openclimbing-full-inventory-g0.json").read_text())
+          audit=json.loads(Path("build/climbing-rich-pilot/openclimbing-full-audit.json").read_text())
+          assert x["recordCount"]==x["sourceSnapshotCount"]==len(x["records"]),x["recordCount"]
+          assert x["recordCount"] >= 6000,x["recordCount"]
+          assert x["sourceTypeCounts"]["route"] >= 3000,x["sourceTypeCounts"]
+          assert x["sourceTypeCounts"]["crag"] >= 3000,x["sourceTypeCounts"]
+          assert x["sourceTypeCounts"]["route_top"] >= 1,x["sourceTypeCounts"]
+          assert audit["routesWithGrade"] >= 1800,audit
+          assert audit["allExpectedSourceRowsPreserved"] and audit["noSpatialOrNameBasedParentLinks"]
+          assert x["isPublishedG1"] is False and x["isPublishedG2"] is False and x["seoIndexable"] is False
+          assert len({r["id"] for r in x["records"]})==x["recordCount"]
+          print("COMPLETE_ITALY_CLIMBING_INVENTORY",json.dumps({
+            "records":x["recordCount"],"types":x["sourceTypeCounts"],
+            "routesWithGrade":audit["routesWithGrade"],
+            "nestedCragCandidates":audit["nestedCragsPossibleSectorsNotVerified"],
+            "notVerifiedAsSectors":True
+          }))
+          PY
       - name: Retain import projection and QA reports (never the source SQLite)
         if: always()
         uses: actions/upload-artifact@v4
@@ -105,6 +136,8 @@ jobs:
             build/climbing-rich-pilot/openclimbing-route-rich-g0.json
             build/climbing-rich-pilot/openclimbing-audit.json
             build/climbing-rich-pilot/openclimbing-review.json
+            build/climbing-rich-pilot/openclimbing-full-inventory-g0.json
+            build/climbing-rich-pilot/openclimbing-full-audit.json
           if-no-files-found: warn
           retention-days: 14
       - name: Remove upstream SQLite with unrelated user tables before end
