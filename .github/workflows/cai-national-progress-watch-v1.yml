@@ -29,6 +29,8 @@ jobs:
         run: |
           python -m py_compile scripts/monitor_cai_progress_v1.py
           python -m unittest discover -s tests -p 'test_monitor_cai_progress_v1.py' -v
+          python -m py_compile scripts/probe_cai_independent_sites_v1.py scripts/aggregate_cai_site_evidence_v1.py
+          python -m unittest discover -s tests -p 'test_probe_cai_independent_sites_v1.py' -v
       - name: Check CAI G0/G2 and dispatch only next bounded official-site stage
         env:
           GITHUB_TOKEN: ${{ github.token }}
