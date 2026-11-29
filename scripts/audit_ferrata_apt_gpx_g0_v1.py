@@ -116,10 +116,18 @@ def parse_apt_source_page(record, dossier, raw, checked_on=None):
         if kind == "link" and norm(label) == "download gpx":
             link = verified_url(record["aptPageUrl"], href)
             hrefs.add(gpx_identity(link, str(record["sourceTourId"])))
-    if hrefs != {record["gpxUrl"]}:
+    def semantic_equal(actual, expected):
+        a, b = urlparse(actual), urlparse(expected)
+        return (a.scheme, a.hostname, a.path, a.params, a.fragment, parse_qs(a.query)) == (
+            b.scheme, b.hostname, b.path, b.params, b.fragment, parse_qs(b.query))
+    if len(hrefs) != 1 or not any(semantic_equal(link, record["gpxUrl"]) for link in hrefs):
+        expected_query = parse_qs(urlparse(record["gpxUrl"]).query)
         candidates = [{"label": label[:70], "host": urlparse(href).hostname,
                        "path": urlparse(href).path,
-                       "routeIds": parse_qs(urlparse(href).query).get("i", [])}
+                       "routeIds": parse_qs(urlparse(href).query).get("i", []),
+                       "projectMatches": parse_qs(urlparse(href).query).get("project") == expected_query.get("project"),
+                       "downloadKeyMatches": parse_qs(urlparse(href).query).get("key") == expected_query.get("key"),
+                       "completeLinkMatches": href == record["gpxUrl"]}
                       for kind, label, href in tokens if kind == "link"
                       and ("gpx" in norm(label) or "download.tour.gpx" in href.lower())]
         raise ValueError("Exact Download GPX anchor missing, duplicated, or provider changed: "
