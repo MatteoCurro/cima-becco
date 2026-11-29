@@ -1,14 +1,14 @@
 {
   "schemaVersion": "cai-organizations-g1-g2-v1",
-  "generatedAt": "2026-11-29T09:58:02+00:00",
+  "generatedAt": "2026-11-29T11:02:53+00:00",
   "releaseChannel": "CAI_ORGANIZATIONS_G1_G2",
   "isPublished": true,
   "releaseAudit": {
     "scope": "verified_G1_noindex_plus_prior_G2",
     "publicationApproval": "national_533_G0_G1_independent_sources_v1",
     "sourceG0Count": 533,
-    "g1Noindex": 128,
-    "g2Indexable": 3,
+    "g1Noindex": 103,
+    "g2Indexable": 28,
     "g0HeldOutsidePublic": 402,
     "publishedOnlyVerifiedIdentity": true,
     "officeMapPointsApproved": 0,
@@ -803,7 +803,15 @@
       "events": [],
       "institutionalMedia": [],
       "media": [],
-      "textSources": [],
+      "textSources": [
+        {
+          "sourceUrl": "https://www.caicuneo.it/chi-siamo/",
+          "retrievedAt": "2026-11-29T10:55:36+00:00",
+          "textReuse": "original_editorial_synthesis",
+          "licence": "original_editorial",
+          "author": "Redazione Cima Becco"
+        }
+      ],
       "facts": {
         "regionalNameReported": {
           "value": "Piemonte",
@@ -829,7 +837,7 @@
         }
       },
       "factsAlternatives": [],
-      "history": null,
+      "history": "Il sito ufficiale della sezione documenta la fondazione nel 1874; la fonte storica è https://www.caicuneo.it/chi-siamo/.",
       "source": {
         "provider": "cai",
         "sourceId": "cai:sezione:9212006",
@@ -839,15 +847,16 @@
         "retrievedAt": "2026-11-29T07:59:14+00:00",
         "officialSiteUrl": "https://www.caicuneo.it/"
       },
-      "editorialStatus": "linked",
+      "editorialStatus": "enriched",
       "quality": {
-        "gate": "G1",
+        "gate": "G2",
         "identityVerified": true,
         "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
         "headOfficeVerified": true,
-        "seoIndexable": false,
+        "seoIndexable": true,
         "publishable": true,
-        "reviewRequired": false
+        "reviewRequired": false,
+        "sourceEditorialVerified": true
       },
       "identityEvidence": {
         "sourceCodeFrom": "current_CAI_public_directory",
@@ -865,15 +874,32 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caicuneo.it/",
-        "checkedAt": "2026-11-29T09:50:25+00:00"
+        "checkedAt": "2026-11-29T10:55:36+00:00"
       },
-      "boardLinks": [],
+      "boardLinks": [
+        {
+          "kind": "courses",
+          "name": "Corsi e formazione",
+          "url": "https://www.caicuneo.it/la-scuola/",
+          "checkedAt": "2026-11-29T10:55:36+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "news",
+          "name": "Notizie della sezione",
+          "url": "https://www.caicuneo.it/news-e-calendario/",
+          "checkedAt": "2026-11-29T10:55:36+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
       "boardItems": [],
       "courseListings": [],
       "mediaReview": [],
       "relationsReview": [],
       "boardReview": [],
-      "description": null
+      "description": "La sezione di Cuneo del Club Alpino Italiano risulta fondata nel 1874: l'anno indicato dall'anagrafe CAI trova riscontro nella documentazione storica pubblicata dal sito istituzionale della sezione. La sede legale dichiarata è in Via Porta Mondovì 5, CUNEO - 12100 (CN), nel territorio amministrativo del Piemonte; l'indirizzo identifica la sede associativa, non un punto di accesso alla montagna. La consultazione del portale ufficiale consente di approfondire la storia dell'associazione e raggiungere le pagine dedicate a corsi e formazione, notizie della sezione. Gli annunci e i programmi rimangono soggetti a modifiche: Cima Becco rinvia alle fonti aggiornate e non attribuisce alla sezione proprietà, gestione di rifugi o manutenzione di sentieri senza una prova specifica."
     },
     {
       "id": "org:cai:sezione:9212013",
@@ -1089,7 +1115,15 @@
       "events": [],
       "institutionalMedia": [],
       "media": [],
-      "textSources": [],
+      "textSources": [
+        {
+          "sourceUrl": "https://www.caicasalemonferrato.it/la-sezione.html",
+          "retrievedAt": "2026-11-29T10:55:49+00:00",
+          "textReuse": "original_editorial_synthesis",
+          "licence": "original_editorial",
+          "author": "Redazione Cima Becco"
+        }
+      ],
       "facts": {
         "regionalNameReported": {
           "value": "Piemonte",
@@ -1115,7 +1149,7 @@
         }
       },
       "factsAlternatives": [],
-      "history": null,
+      "history": "Il sito ufficiale della sezione documenta la fondazione nel 1924; la fonte storica è https://www.caicasalemonferrato.it/la-sezione.html.",
       "source": {
         "provider": "cai",
         "sourceId": "cai:sezione:9212015",
@@ -1125,15 +1159,16 @@
         "retrievedAt": "2026-11-29T07:59:39+00:00",
         "officialSiteUrl": "https://www.caicasalemonferrato.it"
       },
-      "editorialStatus": "linked",
+      "editorialStatus": "enriched",
       "quality": {
-        "gate": "G1",
+        "gate": "G2",
         "identityVerified": true,
         "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
         "headOfficeVerified": true,
-        "seoIndexable": false,
+        "seoIndexable": true,
         "publishable": true,
-        "reviewRequired": false
+        "reviewRequired": false,
+        "sourceEditorialVerified": true
       },
       "identityEvidence": {
         "sourceCodeFrom": "current_CAI_public_directory",
@@ -1151,15 +1186,32 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caicasalemonferrato.it",
-        "checkedAt": "2026-11-29T09:50:36+00:00"
+        "checkedAt": "2026-11-29T10:55:49+00:00"
       },
-      "boardLinks": [],
+      "boardLinks": [
+        {
+          "kind": "activities",
+          "name": "Attività e programmi sezionali",
+          "url": "https://www.caicasalemonferrato.it/le-attivita.html",
+          "checkedAt": "2026-11-29T10:55:49+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "courses",
+          "name": "Corsi e formazione",
+          "url": "https://www.caicasalemonferrato.it/i-corsi.html",
+          "checkedAt": "2026-11-29T10:55:49+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
       "boardItems": [],
       "courseListings": [],
       "mediaReview": [],
       "relationsReview": [],
       "boardReview": [],
-      "description": null
+      "description": "La sezione di Casale Monferrato del Club Alpino Italiano risulta fondata nel 1924: l'anno indicato dall'anagrafe CAI trova riscontro nella documentazione storica pubblicata dal sito istituzionale della sezione. La sede legale dichiarata è in VIA RIVETTA 17, CASALE MONFERRATO - 15033 (AL), nel territorio amministrativo del Piemonte; l'indirizzo identifica la sede associativa, non un punto di accesso alla montagna. La consultazione del portale ufficiale consente di approfondire la storia dell'associazione e raggiungere le pagine dedicate a attività e programmi sezionali, corsi e formazione. Gli annunci e i programmi rimangono soggetti a modifiche: Cima Becco rinvia alle fonti aggiornate e non attribuisce alla sezione proprietà, gestione di rifugi o manutenzione di sentieri senza una prova specifica."
     },
     {
       "id": "org:cai:sezione:9212016",
@@ -1532,7 +1584,15 @@
       "events": [],
       "institutionalMedia": [],
       "media": [],
-      "textSources": [],
+      "textSources": [
+        {
+          "sourceUrl": "https://www.caifossano.it/index.php/cai-fossano/la-nostra-sezione",
+          "retrievedAt": "2026-11-29T10:56:03+00:00",
+          "textReuse": "original_editorial_synthesis",
+          "licence": "original_editorial",
+          "author": "Redazione Cima Becco"
+        }
+      ],
       "facts": {
         "regionalNameReported": {
           "value": "Piemonte",
@@ -1558,7 +1618,7 @@
         }
       },
       "factsAlternatives": [],
-      "history": null,
+      "history": "Il sito ufficiale della sezione documenta la fondazione nel 1947; la fonte storica è https://www.caifossano.it/index.php/cai-fossano/la-nostra-sezione.",
       "source": {
         "provider": "cai",
         "sourceId": "cai:sezione:9212034",
@@ -1568,15 +1628,16 @@
         "retrievedAt": "2026-11-29T08:00:47+00:00",
         "officialSiteUrl": "https://www.caifossano.it/"
       },
-      "editorialStatus": "linked",
+      "editorialStatus": "enriched",
       "quality": {
-        "gate": "G1",
+        "gate": "G2",
         "identityVerified": true,
         "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
         "headOfficeVerified": true,
-        "seoIndexable": false,
+        "seoIndexable": true,
         "publishable": true,
-        "reviewRequired": false
+        "reviewRequired": false,
+        "sourceEditorialVerified": true
       },
       "identityEvidence": {
         "sourceCodeFrom": "current_CAI_public_directory",
@@ -1594,15 +1655,40 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caifossano.it/",
-        "checkedAt": "2026-11-29T09:49:54+00:00"
+        "checkedAt": "2026-11-29T10:56:03+00:00"
       },
-      "boardLinks": [],
+      "boardLinks": [
+        {
+          "kind": "activities",
+          "name": "Attività e programmi sezionali",
+          "url": "https://www.caifossano.it/index.php/gruppi-cai/ciclo-escursionismo-mtb",
+          "checkedAt": "2026-11-29T10:56:03+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "courses",
+          "name": "Corsi e formazione",
+          "url": "https://www.caifossano.it/index.php/gruppi-cai/scuola-pg-trigari",
+          "checkedAt": "2026-11-29T10:56:03+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "news",
+          "name": "Notizie della sezione",
+          "url": "https://www.caifossano.it/index.php/news",
+          "checkedAt": "2026-11-29T10:56:03+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
       "boardItems": [],
       "courseListings": [],
       "mediaReview": [],
       "relationsReview": [],
       "boardReview": [],
-      "description": null
+      "description": "La sezione di Fossano del Club Alpino Italiano risulta fondata nel 1947: l'anno indicato dall'anagrafe CAI trova riscontro nella documentazione storica pubblicata dal sito istituzionale della sezione. La sede legale dichiarata è in Via Giuseppina Falletti 28, FOSSANO - 12045 (CN), nel territorio amministrativo del Piemonte; l'indirizzo identifica la sede associativa, non un punto di accesso alla montagna. La consultazione del portale ufficiale consente di approfondire la storia dell'associazione e raggiungere le pagine dedicate a attività e programmi sezionali, corsi e formazione, notizie della sezione. Gli annunci e i programmi rimangono soggetti a modifiche: Cima Becco rinvia alle fonti aggiornate e non attribuisce alla sezione proprietà, gestione di rifugi o manutenzione di sentieri senza una prova specifica."
     },
     {
       "id": "org:cai:sezione:9212036",
@@ -1675,7 +1761,15 @@
       "events": [],
       "institutionalMedia": [],
       "media": [],
-      "textSources": [],
+      "textSources": [
+        {
+          "sourceUrl": "https://www.caiacquiterme.it/storia/",
+          "retrievedAt": "2026-11-29T10:56:09+00:00",
+          "textReuse": "original_editorial_synthesis",
+          "licence": "original_editorial",
+          "author": "Redazione Cima Becco"
+        }
+      ],
       "facts": {
         "regionalNameReported": {
           "value": "Piemonte",
@@ -1701,7 +1795,7 @@
         }
       },
       "factsAlternatives": [],
-      "history": null,
+      "history": "Il sito ufficiale della sezione documenta la fondazione nel 1958; la fonte storica è https://www.caiacquiterme.it/storia/.",
       "source": {
         "provider": "cai",
         "sourceId": "cai:sezione:9212036",
@@ -1711,15 +1805,16 @@
         "retrievedAt": "2026-11-29T08:00:53+00:00",
         "officialSiteUrl": "https://www.caiacquiterme.it/"
       },
-      "editorialStatus": "linked",
+      "editorialStatus": "enriched",
       "quality": {
-        "gate": "G1",
+        "gate": "G2",
         "identityVerified": true,
         "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
         "headOfficeVerified": true,
-        "seoIndexable": false,
+        "seoIndexable": true,
         "publishable": true,
-        "reviewRequired": false
+        "reviewRequired": false,
+        "sourceEditorialVerified": true
       },
       "identityEvidence": {
         "sourceCodeFrom": "current_CAI_public_directory",
@@ -1737,15 +1832,32 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caiacquiterme.it/",
-        "checkedAt": "2026-11-29T09:49:56+00:00"
+        "checkedAt": "2026-11-29T10:56:09+00:00"
       },
-      "boardLinks": [],
+      "boardLinks": [
+        {
+          "kind": "activities",
+          "name": "Attività e programmi sezionali",
+          "url": "https://www.caiacquiterme.it/escursionismo/",
+          "checkedAt": "2026-11-29T10:56:09+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "courses",
+          "name": "Corsi e formazione",
+          "url": "https://www.caiacquiterme.it/scuola-escursionismo/",
+          "checkedAt": "2026-11-29T10:56:09+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
       "boardItems": [],
       "courseListings": [],
       "mediaReview": [],
       "relationsReview": [],
       "boardReview": [],
-      "description": null
+      "description": "La sezione di Acqui Terme del Club Alpino Italiano risulta fondata nel 1958: l'anno indicato dall'anagrafe CAI trova riscontro nella documentazione storica pubblicata dal sito istituzionale della sezione. La sede legale dichiarata è in Via Monteverde 44, ACQUI TERME - 15011 (AL), nel territorio amministrativo del Piemonte; l'indirizzo identifica la sede associativa, non un punto di accesso alla montagna. La consultazione del portale ufficiale consente di approfondire la storia dell'associazione e raggiungere le pagine dedicate a attività e programmi sezionali, corsi e formazione. Gli annunci e i programmi rimangono soggetti a modifiche: Cima Becco rinvia alle fonti aggiornate e non attribuisce alla sezione proprietà, gestione di rifugi o manutenzione di sentieri senza una prova specifica."
     },
     {
       "id": "org:cai:sezione:9212037",
@@ -1954,7 +2066,15 @@
       "events": [],
       "institutionalMedia": [],
       "media": [],
-      "textSources": [],
+      "textSources": [
+        {
+          "sourceUrl": "https://www.caibardonecchia.it/la-sezione/la-storia/",
+          "retrievedAt": "2026-11-29T10:56:23+00:00",
+          "textReuse": "original_editorial_synthesis",
+          "licence": "original_editorial",
+          "author": "Redazione Cima Becco"
+        }
+      ],
       "facts": {
         "regionalNameReported": {
           "value": "Piemonte",
@@ -1980,7 +2100,7 @@
         }
       },
       "factsAlternatives": [],
-      "history": null,
+      "history": "Il sito ufficiale della sezione documenta la fondazione nel 1972; la fonte storica è https://www.caibardonecchia.it/la-sezione/la-storia/.",
       "source": {
         "provider": "cai",
         "sourceId": "cai:sezione:9212052",
@@ -1990,15 +2110,16 @@
         "retrievedAt": "2026-11-29T08:01:36+00:00",
         "officialSiteUrl": "https://www.caibardonecchia.it/"
       },
-      "editorialStatus": "linked",
+      "editorialStatus": "enriched",
       "quality": {
-        "gate": "G1",
+        "gate": "G2",
         "identityVerified": true,
         "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
         "headOfficeVerified": true,
-        "seoIndexable": false,
+        "seoIndexable": true,
         "publishable": true,
-        "reviewRequired": false
+        "reviewRequired": false,
+        "sourceEditorialVerified": true
       },
       "identityEvidence": {
         "sourceCodeFrom": "current_CAI_public_directory",
@@ -2016,15 +2137,32 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caibardonecchia.it/",
-        "checkedAt": "2026-11-29T09:50:14+00:00"
+        "checkedAt": "2026-11-29T10:56:23+00:00"
       },
-      "boardLinks": [],
+      "boardLinks": [
+        {
+          "kind": "activities",
+          "name": "Attività e programmi sezionali",
+          "url": "https://www.caibardonecchia.it/attivita/",
+          "checkedAt": "2026-11-29T10:56:23+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "news",
+          "name": "Notizie della sezione",
+          "url": "https://www.caibardonecchia.it/newsletter/",
+          "checkedAt": "2026-11-29T10:56:23+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
       "boardItems": [],
       "courseListings": [],
       "mediaReview": [],
       "relationsReview": [],
       "boardReview": [],
-      "description": null
+      "description": "La sezione di Bardonecchia del Club Alpino Italiano risulta fondata nel 1972: l'anno indicato dall'anagrafe CAI trova riscontro nella documentazione storica pubblicata dal sito istituzionale della sezione. La sede legale dichiarata è in PIAZZA EUROPA 8, BARDONECCHIA - 10052 (TO), nel territorio amministrativo del Piemonte; l'indirizzo identifica la sede associativa, non un punto di accesso alla montagna. La consultazione del portale ufficiale consente di approfondire la storia dell'associazione e raggiungere le pagine dedicate a attività e programmi sezionali, notizie della sezione. Gli annunci e i programmi rimangono soggetti a modifiche: Cima Becco rinvia alle fonti aggiornate e non attribuisce alla sezione proprietà, gestione di rifugi o manutenzione di sentieri senza una prova specifica."
     },
     {
       "id": "org:cai:sezione:9212053",
@@ -2240,7 +2378,15 @@
       "events": [],
       "institutionalMedia": [],
       "media": [],
-      "textSources": [],
+      "textSources": [
+        {
+          "sourceUrl": "https://organizzazione.cai.it/sez-alba/sezione/chi-siamo/",
+          "retrievedAt": "2026-11-29T10:56:38+00:00",
+          "textReuse": "original_editorial_synthesis",
+          "licence": "original_editorial",
+          "author": "Redazione Cima Becco"
+        }
+      ],
       "facts": {
         "regionalNameReported": {
           "value": "Piemonte",
@@ -2266,7 +2412,7 @@
         }
       },
       "factsAlternatives": [],
-      "history": null,
+      "history": "Il sito ufficiale della sezione documenta la fondazione nel 1978; la fonte storica è https://organizzazione.cai.it/sez-alba/sezione/chi-siamo/.",
       "source": {
         "provider": "cai",
         "sourceId": "cai:sezione:9212064",
@@ -2276,15 +2422,16 @@
         "retrievedAt": "2026-11-29T08:02:11+00:00",
         "officialSiteUrl": "https://organizzazione.cai.it/sez-alba/"
       },
-      "editorialStatus": "linked",
+      "editorialStatus": "enriched",
       "quality": {
-        "gate": "G1",
+        "gate": "G2",
         "identityVerified": true,
         "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
         "headOfficeVerified": true,
-        "seoIndexable": false,
+        "seoIndexable": true,
         "publishable": true,
-        "reviewRequired": false
+        "reviewRequired": false,
+        "sourceEditorialVerified": true
       },
       "identityEvidence": {
         "sourceCodeFrom": "current_CAI_public_directory",
@@ -2302,15 +2449,40 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-alba/",
-        "checkedAt": "2026-11-29T09:50:41+00:00"
+        "checkedAt": "2026-11-29T10:56:38+00:00"
       },
-      "boardLinks": [],
+      "boardLinks": [
+        {
+          "kind": "news",
+          "name": "Notizie della sezione",
+          "url": "https://organizzazione.cai.it/sez-alba/news/",
+          "checkedAt": "2026-11-29T10:56:38+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "activities",
+          "name": "Attività e programmi sezionali",
+          "url": "https://organizzazione.cai.it/sez-alba/programma/",
+          "checkedAt": "2026-11-29T10:56:38+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "courses",
+          "name": "Corsi e formazione",
+          "url": "https://organizzazione.cai.it/sez-alba/attivita/scuola-alpi-ovest/",
+          "checkedAt": "2026-11-29T10:56:38+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
       "boardItems": [],
       "courseListings": [],
       "mediaReview": [],
       "relationsReview": [],
       "boardReview": [],
-      "description": null
+      "description": "La sezione di Alba del Club Alpino Italiano risulta fondata nel 1978: l'anno indicato dall'anagrafe CAI trova riscontro nella documentazione storica pubblicata dal sito istituzionale della sezione. La sede legale dichiarata è in Piazza Cristo Re 5, Alba - 12051 (CN), nel territorio amministrativo del Piemonte; l'indirizzo identifica la sede associativa, non un punto di accesso alla montagna. La consultazione del portale ufficiale consente di approfondire la storia dell'associazione e raggiungere le pagine dedicate a notizie della sezione, attività e programmi sezionali, corsi e formazione. Gli annunci e i programmi rimangono soggetti a modifiche: Cima Becco rinvia alle fonti aggiornate e non attribuisce alla sezione proprietà, gestione di rifugi o manutenzione di sentieri senza una prova specifica."
     },
     {
       "id": "org:cai:sezione:9212065",
@@ -3499,7 +3671,15 @@
       "events": [],
       "institutionalMedia": [],
       "media": [],
-      "textSources": [],
+      "textSources": [
+        {
+          "sourceUrl": "https://www.caicremona.it/la-sezione-cai-di-cremona/",
+          "retrievedAt": "2026-11-29T10:57:25+00:00",
+          "textReuse": "original_editorial_synthesis",
+          "licence": "original_editorial",
+          "author": "Redazione Cima Becco"
+        }
+      ],
       "facts": {
         "regionalNameReported": {
           "value": "Lombardia",
@@ -3525,7 +3705,7 @@
         }
       },
       "factsAlternatives": [],
-      "history": null,
+      "history": "Il sito ufficiale della sezione documenta la fondazione nel 1888; la fonte storica è https://www.caicremona.it/la-sezione-cai-di-cremona/.",
       "source": {
         "provider": "cai",
         "sourceId": "cai:sezione:9216007",
@@ -3535,15 +3715,16 @@
         "retrievedAt": "2026-11-29T08:03:59+00:00",
         "officialSiteUrl": "https://www.caicremona.it/"
       },
-      "editorialStatus": "linked",
+      "editorialStatus": "enriched",
       "quality": {
-        "gate": "G1",
+        "gate": "G2",
         "identityVerified": true,
         "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
         "headOfficeVerified": true,
-        "seoIndexable": false,
+        "seoIndexable": true,
         "publishable": true,
-        "reviewRequired": false
+        "reviewRequired": false,
+        "sourceEditorialVerified": true
       },
       "identityEvidence": {
         "sourceCodeFrom": "current_CAI_public_directory",
@@ -3561,15 +3742,40 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caicremona.it/",
-        "checkedAt": "2026-11-29T09:50:13+00:00"
+        "checkedAt": "2026-11-29T10:57:25+00:00"
       },
-      "boardLinks": [],
+      "boardLinks": [
+        {
+          "kind": "activities",
+          "name": "Attività e programmi sezionali",
+          "url": "https://www.caicremona.it/commissione-sezionale-escursionismo/",
+          "checkedAt": "2026-11-29T10:57:25+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "courses",
+          "name": "Corsi e formazione",
+          "url": "https://www.caicremona.it/scuola-di-alpinismo-padana/",
+          "checkedAt": "2026-11-29T10:57:25+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "news",
+          "name": "Notizie della sezione",
+          "url": "https://www.caicremona.it/notizie/",
+          "checkedAt": "2026-11-29T10:57:25+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
       "boardItems": [],
       "courseListings": [],
       "mediaReview": [],
       "relationsReview": [],
       "boardReview": [],
-      "description": null
+      "description": "La sezione di Cremona del Club Alpino Italiano risulta fondata nel 1888: l'anno indicato dall'anagrafe CAI trova riscontro nella documentazione storica pubblicata dal sito istituzionale della sezione. La sede legale dichiarata è in VIA PALESTRO 32, CREMONA - 26100 (CR) - ITALIA, nel territorio amministrativo del Lombardia; l'indirizzo identifica la sede associativa, non un punto di accesso alla montagna. La consultazione del portale ufficiale consente di approfondire la storia dell'associazione e raggiungere le pagine dedicate a attività e programmi sezionali, corsi e formazione, notizie della sezione. Gli annunci e i programmi rimangono soggetti a modifiche: Cima Becco rinvia alle fonti aggiornate e non attribuisce alla sezione proprietà, gestione di rifugi o manutenzione di sentieri senza una prova specifica."
     },
     {
       "id": "org:cai:sezione:9216015",
@@ -4493,7 +4699,15 @@
       "events": [],
       "institutionalMedia": [],
       "media": [],
-      "textSources": [],
+      "textSources": [
+        {
+          "sourceUrl": "https://www.caiabbiategrasso.it/sezione/storia",
+          "retrievedAt": "2026-11-29T10:57:58+00:00",
+          "textReuse": "original_editorial_synthesis",
+          "licence": "original_editorial",
+          "author": "Redazione Cima Becco"
+        }
+      ],
       "facts": {
         "regionalNameReported": {
           "value": "Lombardia",
@@ -4519,7 +4733,7 @@
         }
       },
       "factsAlternatives": [],
-      "history": null,
+      "history": "Il sito ufficiale della sezione documenta la fondazione nel 1946; la fonte storica è https://www.caiabbiategrasso.it/sezione/storia.",
       "source": {
         "provider": "cai",
         "sourceId": "cai:sezione:9216049",
@@ -4529,15 +4743,16 @@
         "retrievedAt": "2026-11-29T08:06:09+00:00",
         "officialSiteUrl": "https://www.caiabbiategrasso.it/"
       },
-      "editorialStatus": "linked",
+      "editorialStatus": "enriched",
       "quality": {
-        "gate": "G1",
+        "gate": "G2",
         "identityVerified": true,
         "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
         "headOfficeVerified": true,
-        "seoIndexable": false,
+        "seoIndexable": true,
         "publishable": true,
-        "reviewRequired": false
+        "reviewRequired": false,
+        "sourceEditorialVerified": true
       },
       "identityEvidence": {
         "sourceCodeFrom": "current_CAI_public_directory",
@@ -4555,15 +4770,40 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caiabbiategrasso.it/",
-        "checkedAt": "2026-11-29T09:51:09+00:00"
+        "checkedAt": "2026-11-29T10:57:58+00:00"
       },
-      "boardLinks": [],
+      "boardLinks": [
+        {
+          "kind": "activities",
+          "name": "Attività e programmi sezionali",
+          "url": "https://www.caiabbiategrasso.it/attivita-sezionali",
+          "checkedAt": "2026-11-29T10:57:58+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "courses",
+          "name": "Corsi e formazione",
+          "url": "https://www.caiabbiategrasso.it/scuole/ticinum",
+          "checkedAt": "2026-11-29T10:57:58+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "news",
+          "name": "Notizie della sezione",
+          "url": "https://www.caiabbiategrasso.it/news",
+          "checkedAt": "2026-11-29T10:57:58+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
       "boardItems": [],
       "courseListings": [],
       "mediaReview": [],
       "relationsReview": [],
       "boardReview": [],
-      "description": null
+      "description": "La sezione di Abbiategrasso del Club Alpino Italiano risulta fondata nel 1946: l'anno indicato dall'anagrafe CAI trova riscontro nella documentazione storica pubblicata dal sito istituzionale della sezione. La sede legale dichiarata è in Via Legnano 9, ABBIATEGRASSO - 20081 (MI), nel territorio amministrativo del Lombardia; l'indirizzo identifica la sede associativa, non un punto di accesso alla montagna. La consultazione del portale ufficiale consente di approfondire la storia dell'associazione e raggiungere le pagine dedicate a attività e programmi sezionali, corsi e formazione, notizie della sezione. Gli annunci e i programmi rimangono soggetti a modifiche: Cima Becco rinvia alle fonti aggiornate e non attribuisce alla sezione proprietà, gestione di rifugi o manutenzione di sentieri senza una prova specifica."
     },
     {
       "id": "org:cai:sezione:9216051",
@@ -5344,7 +5584,15 @@
       "events": [],
       "institutionalMedia": [],
       "media": [],
-      "textSources": [],
+      "textSources": [
+        {
+          "sourceUrl": "https://www.caicodogno.it/storia/50-anni-di-cime",
+          "retrievedAt": "2026-11-29T10:58:36+00:00",
+          "textReuse": "original_editorial_synthesis",
+          "licence": "original_editorial",
+          "author": "Redazione Cima Becco"
+        }
+      ],
       "facts": {
         "regionalNameReported": {
           "value": "Lombardia",
@@ -5370,7 +5618,7 @@
         }
       },
       "factsAlternatives": [],
-      "history": null,
+      "history": "Il sito ufficiale della sezione documenta la fondazione nel 1960; la fonte storica è https://www.caicodogno.it/storia/50-anni-di-cime.",
       "source": {
         "provider": "cai",
         "sourceId": "cai:sezione:9216071",
@@ -5380,15 +5628,16 @@
         "retrievedAt": "2026-11-29T08:07:03+00:00",
         "officialSiteUrl": "https://www.caicodogno.it/"
       },
-      "editorialStatus": "linked",
+      "editorialStatus": "enriched",
       "quality": {
-        "gate": "G1",
+        "gate": "G2",
         "identityVerified": true,
         "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
         "headOfficeVerified": true,
-        "seoIndexable": false,
+        "seoIndexable": true,
         "publishable": true,
-        "reviewRequired": false
+        "reviewRequired": false,
+        "sourceEditorialVerified": true
       },
       "identityEvidence": {
         "sourceCodeFrom": "current_CAI_public_directory",
@@ -5406,15 +5655,40 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caicodogno.it/",
-        "checkedAt": "2026-11-29T09:51:45+00:00"
+        "checkedAt": "2026-11-29T10:58:36+00:00"
       },
-      "boardLinks": [],
+      "boardLinks": [
+        {
+          "kind": "activities",
+          "name": "Attività e programmi sezionali",
+          "url": "https://www.caicodogno.it/le-attivita",
+          "checkedAt": "2026-11-29T10:58:36+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "courses",
+          "name": "Corsi e formazione",
+          "url": "https://www.caicodogno.it/corsi",
+          "checkedAt": "2026-11-29T10:58:36+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "news",
+          "name": "Notizie della sezione",
+          "url": "https://www.caicodogno.it/notizie",
+          "checkedAt": "2026-11-29T10:58:36+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
       "boardItems": [],
       "courseListings": [],
       "mediaReview": [],
       "relationsReview": [],
       "boardReview": [],
-      "description": null
+      "description": "La sezione di Codogno del Club Alpino Italiano risulta fondata nel 1960: l'anno indicato dall'anagrafe CAI trova riscontro nella documentazione storica pubblicata dal sito istituzionale della sezione. La sede legale dichiarata è in VIA CESARE BATTISTI 1, CODOGNO - 26845 (LO), nel territorio amministrativo del Lombardia; l'indirizzo identifica la sede associativa, non un punto di accesso alla montagna. La consultazione del portale ufficiale consente di approfondire la storia dell'associazione e raggiungere le pagine dedicate a attività e programmi sezionali, corsi e formazione, notizie della sezione. Gli annunci e i programmi rimangono soggetti a modifiche: Cima Becco rinvia alle fonti aggiornate e non attribuisce alla sezione proprietà, gestione di rifugi o manutenzione di sentieri senza una prova specifica."
     },
     {
       "id": "org:cai:sezione:9216072",
@@ -9037,7 +9311,15 @@
       "events": [],
       "institutionalMedia": [],
       "media": [],
-      "textSources": [],
+      "textSources": [
+        {
+          "sourceUrl": "https://organizzazione.cai.it/sez-bassano-del-grappa/chi-siamo/",
+          "retrievedAt": "2026-11-29T10:56:42+00:00",
+          "textReuse": "original_editorial_synthesis",
+          "licence": "original_editorial",
+          "author": "Redazione Cima Becco"
+        }
+      ],
       "facts": {
         "regionalNameReported": {
           "value": "Veneto",
@@ -9063,7 +9345,7 @@
         }
       },
       "factsAlternatives": [],
-      "history": null,
+      "history": "Il sito ufficiale della sezione documenta la fondazione nel 1892; la fonte storica è https://organizzazione.cai.it/sez-bassano-del-grappa/chi-siamo/.",
       "source": {
         "provider": "cai",
         "sourceId": "cai:sezione:9220010",
@@ -9073,15 +9355,16 @@
         "retrievedAt": "2026-11-29T08:12:36+00:00",
         "officialSiteUrl": "https://organizzazione.cai.it/sez-bassano-del-grappa/"
       },
-      "editorialStatus": "linked",
+      "editorialStatus": "enriched",
       "quality": {
-        "gate": "G1",
+        "gate": "G2",
         "identityVerified": true,
         "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
         "headOfficeVerified": true,
-        "seoIndexable": false,
+        "seoIndexable": true,
         "publishable": true,
-        "reviewRequired": false
+        "reviewRequired": false,
+        "sourceEditorialVerified": true
       },
       "identityEvidence": {
         "sourceCodeFrom": "current_CAI_public_directory",
@@ -9099,15 +9382,40 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-bassano-del-grappa/",
-        "checkedAt": "2026-11-29T09:53:33+00:00"
+        "checkedAt": "2026-11-29T10:56:42+00:00"
       },
-      "boardLinks": [],
+      "boardLinks": [
+        {
+          "kind": "activities",
+          "name": "Attività e programmi sezionali",
+          "url": "https://organizzazione.cai.it/sez-bassano-del-grappa/escursionismo-sociale/",
+          "checkedAt": "2026-11-29T10:56:42+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "courses",
+          "name": "Corsi e formazione",
+          "url": "https://organizzazione.cai.it/sez-bassano-del-grappa/corsi/",
+          "checkedAt": "2026-11-29T10:56:42+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "news",
+          "name": "Notizie della sezione",
+          "url": "https://organizzazione.cai.it/sez-bassano-del-grappa/news/",
+          "checkedAt": "2026-11-29T10:56:42+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
       "boardItems": [],
       "courseListings": [],
       "mediaReview": [],
       "relationsReview": [],
       "boardReview": [],
-      "description": null
+      "description": "La sezione di Bassano Del Grappa del Club Alpino Italiano risulta fondata nel 1892: l'anno indicato dall'anagrafe CAI trova riscontro nella documentazione storica pubblicata dal sito istituzionale della sezione. La sede legale dichiarata è in Via Schiavonetti 26/o, BASSANO DEL GRAPPA - 36061 (VI), nel territorio amministrativo del Veneto; l'indirizzo identifica la sede associativa, non un punto di accesso alla montagna. La consultazione del portale ufficiale consente di approfondire la storia dell'associazione e raggiungere le pagine dedicate a attività e programmi sezionali, corsi e formazione, notizie della sezione. Gli annunci e i programmi rimangono soggetti a modifiche: Cima Becco rinvia alle fonti aggiornate e non attribuisce alla sezione proprietà, gestione di rifugi o manutenzione di sentieri senza una prova specifica."
     },
     {
       "id": "org:cai:sezione:9220013",
@@ -9947,7 +10255,15 @@
       "events": [],
       "institutionalMedia": [],
       "media": [],
-      "textSources": [],
+      "textSources": [
+        {
+          "sourceUrl": "https://caimarostica.it/la-sezione/",
+          "retrievedAt": "2026-11-29T10:57:09+00:00",
+          "textReuse": "original_editorial_synthesis",
+          "licence": "original_editorial",
+          "author": "Redazione Cima Becco"
+        }
+      ],
       "facts": {
         "regionalNameReported": {
           "value": "Veneto",
@@ -9973,7 +10289,7 @@
         }
       },
       "factsAlternatives": [],
-      "history": null,
+      "history": "Il sito ufficiale della sezione documenta la fondazione nel 1946; la fonte storica è https://caimarostica.it/la-sezione/.",
       "source": {
         "provider": "cai",
         "sourceId": "cai:sezione:9220026",
@@ -9983,15 +10299,16 @@
         "retrievedAt": "2026-11-29T08:13:43+00:00",
         "officialSiteUrl": "https://caimarostica.it/"
       },
-      "editorialStatus": "linked",
+      "editorialStatus": "enriched",
       "quality": {
-        "gate": "G1",
+        "gate": "G2",
         "identityVerified": true,
         "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
         "headOfficeVerified": true,
-        "seoIndexable": false,
+        "seoIndexable": true,
         "publishable": true,
-        "reviewRequired": false
+        "reviewRequired": false,
+        "sourceEditorialVerified": true
       },
       "identityEvidence": {
         "sourceCodeFrom": "current_CAI_public_directory",
@@ -10009,15 +10326,40 @@
       },
       "verifiedHomepage": {
         "url": "https://caimarostica.it/",
-        "checkedAt": "2026-11-29T09:52:33+00:00"
+        "checkedAt": "2026-11-29T10:57:09+00:00"
       },
-      "boardLinks": [],
+      "boardLinks": [
+        {
+          "kind": "activities",
+          "name": "Attività e programmi sezionali",
+          "url": "https://caimarostica.it/2022/03/17/escursionismo/",
+          "checkedAt": "2026-11-29T10:57:09+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "news",
+          "name": "Notizie della sezione",
+          "url": "https://caimarostica.it/news/",
+          "checkedAt": "2026-11-29T10:57:09+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "courses",
+          "name": "Corsi e formazione",
+          "url": "https://caimarostica.it/2026/11/25/corsi-sci-alpinosmo-e-snowboard-alpinismo-2027/",
+          "checkedAt": "2026-11-29T10:57:09+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
       "boardItems": [],
       "courseListings": [],
       "mediaReview": [],
       "relationsReview": [],
       "boardReview": [],
-      "description": null
+      "description": "La sezione di Marostica del Club Alpino Italiano risulta fondata nel 1946: l'anno indicato dall'anagrafe CAI trova riscontro nella documentazione storica pubblicata dal sito istituzionale della sezione. La sede legale dichiarata è in VIA MONTELLO 22/a, MAROSTICA - 36063 (VI), nel territorio amministrativo del Veneto; l'indirizzo identifica la sede associativa, non un punto di accesso alla montagna. La consultazione del portale ufficiale consente di approfondire la storia dell'associazione e raggiungere le pagine dedicate a attività e programmi sezionali, notizie della sezione, corsi e formazione. Gli annunci e i programmi rimangono soggetti a modifiche: Cima Becco rinvia alle fonti aggiornate e non attribuisce alla sezione proprietà, gestione di rifugi o manutenzione di sentieri senza una prova specifica."
     },
     {
       "id": "org:cai:sezione:9220028",
@@ -10083,7 +10425,15 @@
       "events": [],
       "institutionalMedia": [],
       "media": [],
-      "textSources": [],
+      "textSources": [
+        {
+          "sourceUrl": "https://organizzazione.cai.it/sez-montecchio-maggiore/la-nostra-storia/",
+          "retrievedAt": "2026-11-29T10:57:13+00:00",
+          "textReuse": "original_editorial_synthesis",
+          "licence": "original_editorial",
+          "author": "Redazione Cima Becco"
+        }
+      ],
       "facts": {
         "regionalNameReported": {
           "value": "Veneto",
@@ -10109,7 +10459,7 @@
         }
       },
       "factsAlternatives": [],
-      "history": null,
+      "history": "Il sito ufficiale della sezione documenta la fondazione nel 1947; la fonte storica è https://organizzazione.cai.it/sez-montecchio-maggiore/la-nostra-storia/.",
       "source": {
         "provider": "cai",
         "sourceId": "cai:sezione:9220028",
@@ -10119,15 +10469,16 @@
         "retrievedAt": "2026-11-29T08:13:48+00:00",
         "officialSiteUrl": "https://organizzazione.cai.it/sez-montecchio-maggiore/"
       },
-      "editorialStatus": "linked",
+      "editorialStatus": "enriched",
       "quality": {
-        "gate": "G1",
+        "gate": "G2",
         "identityVerified": true,
         "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
         "headOfficeVerified": true,
-        "seoIndexable": false,
+        "seoIndexable": true,
         "publishable": true,
-        "reviewRequired": false
+        "reviewRequired": false,
+        "sourceEditorialVerified": true
       },
       "identityEvidence": {
         "sourceCodeFrom": "current_CAI_public_directory",
@@ -10145,15 +10496,40 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-montecchio-maggiore/",
-        "checkedAt": "2026-11-29T09:52:39+00:00"
+        "checkedAt": "2026-11-29T10:57:13+00:00"
       },
-      "boardLinks": [],
+      "boardLinks": [
+        {
+          "kind": "activities",
+          "name": "Attività e programmi sezionali",
+          "url": "https://organizzazione.cai.it/sez-montecchio-maggiore/commissione-escursionismo/",
+          "checkedAt": "2026-11-29T10:57:13+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "courses",
+          "name": "Corsi e formazione",
+          "url": "https://organizzazione.cai.it/sez-montecchio-maggiore/scuola-alpinismo/",
+          "checkedAt": "2026-11-29T10:57:13+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "news",
+          "name": "Notizie della sezione",
+          "url": "https://organizzazione.cai.it/sez-montecchio-maggiore/news/",
+          "checkedAt": "2026-11-29T10:57:13+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
       "boardItems": [],
       "courseListings": [],
       "mediaReview": [],
       "relationsReview": [],
       "boardReview": [],
-      "description": null
+      "description": "La sezione di Montecchio Maggiore del Club Alpino Italiano risulta fondata nel 1947: l'anno indicato dall'anagrafe CAI trova riscontro nella documentazione storica pubblicata dal sito istituzionale della sezione. La sede legale dichiarata è in VIA DUOMO 1, MONTECCHIO MAGGIORE - 36075 (VI), nel territorio amministrativo del Veneto; l'indirizzo identifica la sede associativa, non un punto di accesso alla montagna. La consultazione del portale ufficiale consente di approfondire la storia dell'associazione e raggiungere le pagine dedicate a attività e programmi sezionali, corsi e formazione, notizie della sezione. Gli annunci e i programmi rimangono soggetti a modifiche: Cima Becco rinvia alle fonti aggiornate e non attribuisce alla sezione proprietà, gestione di rifugi o manutenzione di sentieri senza una prova specifica."
     },
     {
       "id": "org:cai:sezione:9220030",
@@ -10369,7 +10745,15 @@
       "events": [],
       "institutionalMedia": [],
       "media": [],
-      "textSources": [],
+      "textSources": [
+        {
+          "sourceUrl": "https://www.caidolo.it/sezione/",
+          "retrievedAt": "2026-11-29T10:57:33+00:00",
+          "textReuse": "original_editorial_synthesis",
+          "licence": "original_editorial",
+          "author": "Redazione Cima Becco"
+        }
+      ],
       "facts": {
         "regionalNameReported": {
           "value": "Veneto",
@@ -10395,7 +10779,7 @@
         }
       },
       "factsAlternatives": [],
-      "history": null,
+      "history": "Il sito ufficiale della sezione documenta la fondazione nel 1952; la fonte storica è https://www.caidolo.it/sezione/.",
       "source": {
         "provider": "cai",
         "sourceId": "cai:sezione:9220031",
@@ -10405,15 +10789,16 @@
         "retrievedAt": "2026-11-29T08:13:53+00:00",
         "officialSiteUrl": "https://www.caidolo.it/"
       },
-      "editorialStatus": "linked",
+      "editorialStatus": "enriched",
       "quality": {
-        "gate": "G1",
+        "gate": "G2",
         "identityVerified": true,
         "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
         "headOfficeVerified": true,
-        "seoIndexable": false,
+        "seoIndexable": true,
         "publishable": true,
-        "reviewRequired": false
+        "reviewRequired": false,
+        "sourceEditorialVerified": true
       },
       "identityEvidence": {
         "sourceCodeFrom": "current_CAI_public_directory",
@@ -10431,15 +10816,40 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caidolo.it/",
-        "checkedAt": "2026-11-29T09:52:46+00:00"
+        "checkedAt": "2026-11-29T10:57:33+00:00"
       },
-      "boardLinks": [],
+      "boardLinks": [
+        {
+          "kind": "activities",
+          "name": "Attività e programmi sezionali",
+          "url": "https://www.caidolo.it/my-calendar/",
+          "checkedAt": "2026-11-29T10:57:33+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "courses",
+          "name": "Corsi e formazione",
+          "url": "https://www.caidolo.it/alpinismo/",
+          "checkedAt": "2026-11-29T10:57:33+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "news",
+          "name": "Notizie della sezione",
+          "url": "https://www.caidolo.it/alpinismo/comunicazioni-c/",
+          "checkedAt": "2026-11-29T10:57:33+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
       "boardItems": [],
       "courseListings": [],
       "mediaReview": [],
       "relationsReview": [],
       "boardReview": [],
-      "description": null
+      "description": "La sezione di Dolo del Club Alpino Italiano risulta fondata nel 1952: l'anno indicato dall'anagrafe CAI trova riscontro nella documentazione storica pubblicata dal sito istituzionale della sezione. La sede legale dichiarata è in Via Arino 67, Arino Di Dolo - 30031 (VE), nel territorio amministrativo del Veneto; l'indirizzo identifica la sede associativa, non un punto di accesso alla montagna. La consultazione del portale ufficiale consente di approfondire la storia dell'associazione e raggiungere le pagine dedicate a attività e programmi sezionali, corsi e formazione, notizie della sezione. Gli annunci e i programmi rimangono soggetti a modifiche: Cima Becco rinvia alle fonti aggiornate e non attribuisce alla sezione proprietà, gestione di rifugi o manutenzione di sentieri senza una prova specifica."
     },
     {
       "id": "org:cai:sezione:9220033",
@@ -10512,7 +10922,15 @@
       "events": [],
       "institutionalMedia": [],
       "media": [],
-      "textSources": [],
+      "textSources": [
+        {
+          "sourceUrl": "https://organizzazione.cai.it/sez-sappada/storia/",
+          "retrievedAt": "2026-11-29T10:57:40+00:00",
+          "textReuse": "original_editorial_synthesis",
+          "licence": "original_editorial",
+          "author": "Redazione Cima Becco"
+        }
+      ],
       "facts": {
         "regionalNameReported": {
           "value": "Friuli-venezia giulia",
@@ -10538,7 +10956,7 @@
         }
       },
       "factsAlternatives": [],
-      "history": null,
+      "history": "Il sito ufficiale della sezione documenta la fondazione nel 1954; la fonte storica è https://organizzazione.cai.it/sez-sappada/storia/.",
       "source": {
         "provider": "cai",
         "sourceId": "cai:sezione:9220033",
@@ -10548,15 +10966,16 @@
         "retrievedAt": "2026-11-29T08:13:58+00:00",
         "officialSiteUrl": "https://organizzazione.cai.it/sez-sappada/"
       },
-      "editorialStatus": "linked",
+      "editorialStatus": "enriched",
       "quality": {
-        "gate": "G1",
+        "gate": "G2",
         "identityVerified": true,
         "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
         "headOfficeVerified": true,
-        "seoIndexable": false,
+        "seoIndexable": true,
         "publishable": true,
-        "reviewRequired": false
+        "reviewRequired": false,
+        "sourceEditorialVerified": true
       },
       "identityEvidence": {
         "sourceCodeFrom": "current_CAI_public_directory",
@@ -10574,15 +10993,32 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-sappada/",
-        "checkedAt": "2026-11-29T09:52:49+00:00"
+        "checkedAt": "2026-11-29T10:57:40+00:00"
       },
-      "boardLinks": [],
+      "boardLinks": [
+        {
+          "kind": "activities",
+          "name": "Attività e programmi sezionali",
+          "url": "https://organizzazione.cai.it/sez-sappada/attivita/",
+          "checkedAt": "2026-11-29T10:57:40+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "news",
+          "name": "Notizie della sezione",
+          "url": "https://organizzazione.cai.it/sez-sappada/news/",
+          "checkedAt": "2026-11-29T10:57:40+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
       "boardItems": [],
       "courseListings": [],
       "mediaReview": [],
       "relationsReview": [],
       "boardReview": [],
-      "description": null
+      "description": "La sezione di Sappada del Club Alpino Italiano risulta fondata nel 1954: l'anno indicato dall'anagrafe CAI trova riscontro nella documentazione storica pubblicata dal sito istituzionale della sezione. La sede legale dichiarata è in Stadio Del Fondo - Borgata Kratten snc, SAPPADA - 33012 (UD), nel territorio amministrativo del Friuli-venezia giulia; l'indirizzo identifica la sede associativa, non un punto di accesso alla montagna. La consultazione del portale ufficiale consente di approfondire la storia dell'associazione e raggiungere le pagine dedicate a attività e programmi sezionali, notizie della sezione. Gli annunci e i programmi rimangono soggetti a modifiche: Cima Becco rinvia alle fonti aggiornate e non attribuisce alla sezione proprietà, gestione di rifugi o manutenzione di sentieri senza una prova specifica."
     },
     {
       "id": "org:cai:sezione:9220038",
@@ -10655,7 +11091,15 @@
       "events": [],
       "institutionalMedia": [],
       "media": [],
-      "textSources": [],
+      "textSources": [
+        {
+          "sourceUrl": "https://organizzazione.cai.it/sez-lendinara/chi-siamo/biblioteca/i-nostri-libri/",
+          "retrievedAt": "2026-11-29T10:57:49+00:00",
+          "textReuse": "original_editorial_synthesis",
+          "licence": "original_editorial",
+          "author": "Redazione Cima Becco"
+        }
+      ],
       "facts": {
         "regionalNameReported": {
           "value": "Veneto",
@@ -10681,7 +11125,7 @@
         }
       },
       "factsAlternatives": [],
-      "history": null,
+      "history": "Il sito ufficiale della sezione documenta la fondazione nel 1967; la fonte storica è https://organizzazione.cai.it/sez-lendinara/chi-siamo/biblioteca/i-nostri-libri/.",
       "source": {
         "provider": "cai",
         "sourceId": "cai:sezione:9220038",
@@ -10691,15 +11135,16 @@
         "retrievedAt": "2026-11-29T08:14:11+00:00",
         "officialSiteUrl": "https://organizzazione.cai.it/sez-lendinara/"
       },
-      "editorialStatus": "linked",
+      "editorialStatus": "enriched",
       "quality": {
-        "gate": "G1",
+        "gate": "G2",
         "identityVerified": true,
         "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
         "headOfficeVerified": true,
-        "seoIndexable": false,
+        "seoIndexable": true,
         "publishable": true,
-        "reviewRequired": false
+        "reviewRequired": false,
+        "sourceEditorialVerified": true
       },
       "identityEvidence": {
         "sourceCodeFrom": "current_CAI_public_directory",
@@ -10717,15 +11162,32 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-lendinara/",
-        "checkedAt": "2026-11-29T09:53:03+00:00"
+        "checkedAt": "2026-11-29T10:57:49+00:00"
       },
-      "boardLinks": [],
+      "boardLinks": [
+        {
+          "kind": "activities",
+          "name": "Attività e programmi sezionali",
+          "url": "https://organizzazione.cai.it/sez-lendinara/attivita/",
+          "checkedAt": "2026-11-29T10:57:49+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "news",
+          "name": "Notizie della sezione",
+          "url": "https://organizzazione.cai.it/sez-lendinara/news/",
+          "checkedAt": "2026-11-29T10:57:49+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
       "boardItems": [],
       "courseListings": [],
       "mediaReview": [],
       "relationsReview": [],
       "boardReview": [],
-      "description": null
+      "description": "La sezione di Lendinara del Club Alpino Italiano risulta fondata nel 1967: l'anno indicato dall'anagrafe CAI trova riscontro nella documentazione storica pubblicata dal sito istituzionale della sezione. La sede legale dichiarata è in VIA MONTE GRAPPA 31, LENDINARA - 45026 (RO), nel territorio amministrativo del Veneto; l'indirizzo identifica la sede associativa, non un punto di accesso alla montagna. La consultazione del portale ufficiale consente di approfondire la storia dell'associazione e raggiungere le pagine dedicate a attività e programmi sezionali, notizie della sezione. Gli annunci e i programmi rimangono soggetti a modifiche: Cima Becco rinvia alle fonti aggiornate e non attribuisce alla sezione proprietà, gestione di rifugi o manutenzione di sentieri senza una prova specifica."
     },
     {
       "id": "org:cai:sezione:9220047",
@@ -11663,7 +12125,15 @@
       "events": [],
       "institutionalMedia": [],
       "media": [],
-      "textSources": [],
+      "textSources": [
+        {
+          "sourceUrl": "https://caipordenone.it/chi-siamo/storia/",
+          "retrievedAt": "2026-11-29T10:58:34+00:00",
+          "textReuse": "original_editorial_synthesis",
+          "licence": "original_editorial",
+          "author": "Redazione Cima Becco"
+        }
+      ],
       "facts": {
         "regionalNameReported": {
           "value": "Friuli-venezia giulia",
@@ -11689,7 +12159,7 @@
         }
       },
       "factsAlternatives": [],
-      "history": null,
+      "history": "Il sito ufficiale della sezione documenta la fondazione nel 1925; la fonte storica è https://caipordenone.it/chi-siamo/storia/.",
       "source": {
         "provider": "cai",
         "sourceId": "cai:sezione:9222006",
@@ -11699,15 +12169,16 @@
         "retrievedAt": "2026-11-29T08:15:39+00:00",
         "officialSiteUrl": "https://caipordenone.it/"
       },
-      "editorialStatus": "linked",
+      "editorialStatus": "enriched",
       "quality": {
-        "gate": "G1",
+        "gate": "G2",
         "identityVerified": true,
         "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
         "headOfficeVerified": true,
-        "seoIndexable": false,
+        "seoIndexable": true,
         "publishable": true,
-        "reviewRequired": false
+        "reviewRequired": false,
+        "sourceEditorialVerified": true
       },
       "identityEvidence": {
         "sourceCodeFrom": "current_CAI_public_directory",
@@ -11725,15 +12196,40 @@
       },
       "verifiedHomepage": {
         "url": "https://caipordenone.it/",
-        "checkedAt": "2026-11-29T08:58:17+00:00"
+        "checkedAt": "2026-11-29T10:58:34+00:00"
       },
-      "boardLinks": [],
+      "boardLinks": [
+        {
+          "kind": "activities",
+          "name": "Attività e programmi sezionali",
+          "url": "https://caipordenone.it/centenario-cai-pordenone/attivita-escursionistica-ed-alpinistica/",
+          "checkedAt": "2026-11-29T10:58:34+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "news",
+          "name": "Notizie della sezione",
+          "url": "https://caipordenone.it/news-cai-pordenone/",
+          "checkedAt": "2026-11-29T10:58:34+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "courses",
+          "name": "Corsi e formazione",
+          "url": "https://caipordenone.it/attivita/speleologia/corsidispeleologia/",
+          "checkedAt": "2026-11-29T10:58:34+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
       "boardItems": [],
       "courseListings": [],
       "mediaReview": [],
       "relationsReview": [],
       "boardReview": [],
-      "description": null
+      "description": "La sezione di Pordenone del Club Alpino Italiano risulta fondata nel 1925: l'anno indicato dall'anagrafe CAI trova riscontro nella documentazione storica pubblicata dal sito istituzionale della sezione. La sede legale dichiarata è in PIAZZA DEL CRISTO 5/a, PORDENONE - 33170 (PN), nel territorio amministrativo del Friuli-venezia giulia; l'indirizzo identifica la sede associativa, non un punto di accesso alla montagna. La consultazione del portale ufficiale consente di approfondire la storia dell'associazione e raggiungere le pagine dedicate a attività e programmi sezionali, notizie della sezione, corsi e formazione. Gli annunci e i programmi rimangono soggetti a modifiche: Cima Becco rinvia alle fonti aggiornate e non attribuisce alla sezione proprietà, gestione di rifugi o manutenzione di sentieri senza una prova specifica."
     },
     {
       "id": "org:cai:sezione:9222008",
@@ -12371,7 +12867,15 @@
       "events": [],
       "institutionalMedia": [],
       "media": [],
-      "textSources": [],
+      "textSources": [
+        {
+          "sourceUrl": "https://organizzazione.cai.it/sez-sacile/chi-siamo/dati-della-sezione/",
+          "retrievedAt": "2026-11-29T10:54:57+00:00",
+          "textReuse": "original_editorial_synthesis",
+          "licence": "original_editorial",
+          "author": "Redazione Cima Becco"
+        }
+      ],
       "facts": {
         "regionalNameReported": {
           "value": "Friuli-venezia giulia",
@@ -12397,7 +12901,7 @@
         }
       },
       "factsAlternatives": [],
-      "history": null,
+      "history": "Il sito ufficiale della sezione documenta la fondazione nel 1983; la fonte storica è https://organizzazione.cai.it/sez-sacile/chi-siamo/dati-della-sezione/.",
       "source": {
         "provider": "cai",
         "sourceId": "cai:sezione:9222024",
@@ -12407,15 +12911,16 @@
         "retrievedAt": "2026-11-29T08:16:37+00:00",
         "officialSiteUrl": "https://organizzazione.cai.it/sez-sacile/"
       },
-      "editorialStatus": "linked",
+      "editorialStatus": "enriched",
       "quality": {
-        "gate": "G1",
+        "gate": "G2",
         "identityVerified": true,
         "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
         "headOfficeVerified": true,
-        "seoIndexable": false,
+        "seoIndexable": true,
         "publishable": true,
-        "reviewRequired": false
+        "reviewRequired": false,
+        "sourceEditorialVerified": true
       },
       "identityEvidence": {
         "sourceCodeFrom": "current_CAI_public_directory",
@@ -12433,15 +12938,40 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-sacile/",
-        "checkedAt": "2026-11-29T09:52:54+00:00"
+        "checkedAt": "2026-11-29T10:54:57+00:00"
       },
-      "boardLinks": [],
+      "boardLinks": [
+        {
+          "kind": "news",
+          "name": "Notizie della sezione",
+          "url": "https://organizzazione.cai.it/sez-sacile/news/",
+          "checkedAt": "2026-11-29T10:54:57+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "activities",
+          "name": "Attività e programmi sezionali",
+          "url": "https://organizzazione.cai.it/sez-sacile/attivita/",
+          "checkedAt": "2026-11-29T10:54:57+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "courses",
+          "name": "Corsi e formazione",
+          "url": "https://organizzazione.cai.it/sez-sacile/corsi-di-escursionismo-scuola-intersezionale-di-escursionismo-lorenzo-frisone/",
+          "checkedAt": "2026-11-29T10:54:57+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
       "boardItems": [],
       "courseListings": [],
       "mediaReview": [],
       "relationsReview": [],
       "boardReview": [],
-      "description": null
+      "description": "La sezione di Sacile del Club Alpino Italiano risulta fondata nel 1983: l'anno indicato dall'anagrafe CAI trova riscontro nella documentazione storica pubblicata dal sito istituzionale della sezione. La sede legale dichiarata è in Via S. Giovanni Del Tempio 45/i, SACILE - 33077 (PN), nel territorio amministrativo del Friuli-venezia giulia; l'indirizzo identifica la sede associativa, non un punto di accesso alla montagna. La consultazione del portale ufficiale consente di approfondire la storia dell'associazione e raggiungere le pagine dedicate a notizie della sezione, attività e programmi sezionali, corsi e formazione. Gli annunci e i programmi rimangono soggetti a modifiche: Cima Becco rinvia alle fonti aggiornate e non attribuisce alla sezione proprietà, gestione di rifugi o manutenzione di sentieri senza una prova specifica."
     },
     {
       "id": "org:cai:sezione:9222027",
@@ -12793,7 +13323,15 @@
       "events": [],
       "institutionalMedia": [],
       "media": [],
-      "textSources": [],
+      "textSources": [
+        {
+          "sourceUrl": "https://organizzazione.cai.it/sez-tricesimo/storia/",
+          "retrievedAt": "2026-11-29T10:55:26+00:00",
+          "textReuse": "original_editorial_synthesis",
+          "licence": "original_editorial",
+          "author": "Redazione Cima Becco"
+        }
+      ],
       "facts": {
         "regionalNameReported": {
           "value": "Friuli-venezia giulia",
@@ -12819,7 +13357,7 @@
         }
       },
       "factsAlternatives": [],
-      "history": null,
+      "history": "Il sito ufficiale della sezione documenta la fondazione nel 2019; la fonte storica è https://organizzazione.cai.it/sez-tricesimo/storia/.",
       "source": {
         "provider": "cai",
         "sourceId": "cai:sezione:9222029",
@@ -12829,15 +13367,16 @@
         "retrievedAt": "2026-11-29T08:16:51+00:00",
         "officialSiteUrl": "https://organizzazione.cai.it/sez-tricesimo/"
       },
-      "editorialStatus": "linked",
+      "editorialStatus": "enriched",
       "quality": {
-        "gate": "G1",
+        "gate": "G2",
         "identityVerified": true,
         "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
         "headOfficeVerified": true,
-        "seoIndexable": false,
+        "seoIndexable": true,
         "publishable": true,
-        "reviewRequired": false
+        "reviewRequired": false,
+        "sourceEditorialVerified": true
       },
       "identityEvidence": {
         "sourceCodeFrom": "current_CAI_public_directory",
@@ -12855,15 +13394,32 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-tricesimo/",
-        "checkedAt": "2026-11-29T09:53:07+00:00"
+        "checkedAt": "2026-11-29T10:55:26+00:00"
       },
-      "boardLinks": [],
+      "boardLinks": [
+        {
+          "kind": "news",
+          "name": "Notizie della sezione",
+          "url": "https://organizzazione.cai.it/sez-tricesimo/news/",
+          "checkedAt": "2026-11-29T10:55:26+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "activities",
+          "name": "Attività e programmi sezionali",
+          "url": "https://organizzazione.cai.it/sez-tricesimo/programma-2026/",
+          "checkedAt": "2026-11-29T10:55:26+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
       "boardItems": [],
       "courseListings": [],
       "mediaReview": [],
       "relationsReview": [],
       "boardReview": [],
-      "description": null
+      "description": "La sezione di Tricesimo del Club Alpino Italiano risulta fondata nel 2019: l'anno indicato dall'anagrafe CAI trova riscontro nella documentazione storica pubblicata dal sito istituzionale della sezione. La sede legale dichiarata è in Piazza San Giovanni Bosco snc, Tricesimo - 33019 (UD), nel territorio amministrativo del Friuli-venezia giulia; l'indirizzo identifica la sede associativa, non un punto di accesso alla montagna. La consultazione del portale ufficiale consente di approfondire la storia dell'associazione e raggiungere le pagine dedicate a notizie della sezione, attività e programmi sezionali. Gli annunci e i programmi rimangono soggetti a modifiche: Cima Becco rinvia alle fonti aggiornate e non attribuisce alla sezione proprietà, gestione di rifugi o manutenzione di sentieri senza una prova specifica."
     },
     {
       "id": "org:cai:sezione:9224001",
@@ -12936,7 +13492,15 @@
       "events": [],
       "institutionalMedia": [],
       "media": [],
-      "textSources": [],
+      "textSources": [
+        {
+          "sourceUrl": "https://caiparma.it/la-sezione/chi-siamo",
+          "retrievedAt": "2026-11-29T10:55:36+00:00",
+          "textReuse": "original_editorial_synthesis",
+          "licence": "original_editorial",
+          "author": "Redazione Cima Becco"
+        }
+      ],
       "facts": {
         "regionalNameReported": {
           "value": "Emilia-romagna",
@@ -12962,7 +13526,7 @@
         }
       },
       "factsAlternatives": [],
-      "history": null,
+      "history": "Il sito ufficiale della sezione documenta la fondazione nel 1875; la fonte storica è https://caiparma.it/la-sezione/chi-siamo.",
       "source": {
         "provider": "cai",
         "sourceId": "cai:sezione:9224001",
@@ -12972,15 +13536,16 @@
         "retrievedAt": "2026-11-29T08:16:54+00:00",
         "officialSiteUrl": "https://caiparma.it/"
       },
-      "editorialStatus": "linked",
+      "editorialStatus": "enriched",
       "quality": {
-        "gate": "G1",
+        "gate": "G2",
         "identityVerified": true,
         "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
         "headOfficeVerified": true,
-        "seoIndexable": false,
+        "seoIndexable": true,
         "publishable": true,
-        "reviewRequired": false
+        "reviewRequired": false,
+        "sourceEditorialVerified": true
       },
       "identityEvidence": {
         "sourceCodeFrom": "current_CAI_public_directory",
@@ -12998,15 +13563,40 @@
       },
       "verifiedHomepage": {
         "url": "https://caiparma.it/",
-        "checkedAt": "2026-11-29T09:53:11+00:00"
+        "checkedAt": "2026-11-29T10:55:36+00:00"
       },
-      "boardLinks": [],
+      "boardLinks": [
+        {
+          "kind": "news",
+          "name": "Notizie della sezione",
+          "url": "https://caiparma.it/news",
+          "checkedAt": "2026-11-29T10:55:36+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "activities",
+          "name": "Attività e programmi sezionali",
+          "url": "https://caiparma.it/news/prossime-escursioni",
+          "checkedAt": "2026-11-29T10:55:36+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "courses",
+          "name": "Corsi e formazione",
+          "url": "https://caiparma.it/news/news-corsi",
+          "checkedAt": "2026-11-29T10:55:36+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
       "boardItems": [],
       "courseListings": [],
       "mediaReview": [],
       "relationsReview": [],
       "boardReview": [],
-      "description": null
+      "description": "La sezione di Parma del Club Alpino Italiano risulta fondata nel 1875: l'anno indicato dall'anagrafe CAI trova riscontro nella documentazione storica pubblicata dal sito istituzionale della sezione. La sede legale dichiarata è in Viale Piacenza 40, PARMA - 43126 (PR), nel territorio amministrativo del Emilia-romagna; l'indirizzo identifica la sede associativa, non un punto di accesso alla montagna. La consultazione del portale ufficiale consente di approfondire la storia dell'associazione e raggiungere le pagine dedicate a notizie della sezione, attività e programmi sezionali, corsi e formazione. Gli annunci e i programmi rimangono soggetti a modifiche: Cima Becco rinvia alle fonti aggiornate e non attribuisce alla sezione proprietà, gestione di rifugi o manutenzione di sentieri senza una prova specifica."
     },
     {
       "id": "org:cai:sezione:9224006",
@@ -13651,7 +14241,15 @@
       "events": [],
       "institutionalMedia": [],
       "media": [],
-      "textSources": [],
+      "textSources": [
+        {
+          "sourceUrl": "https://caifirenze.it/la-nostra-storia",
+          "retrievedAt": "2026-11-29T10:55:59+00:00",
+          "textReuse": "original_editorial_synthesis",
+          "licence": "original_editorial",
+          "author": "Redazione Cima Becco"
+        }
+      ],
       "facts": {
         "regionalNameReported": {
           "value": "Toscana",
@@ -13677,7 +14275,7 @@
         }
       },
       "factsAlternatives": [],
-      "history": null,
+      "history": "Il sito ufficiale della sezione documenta la fondazione nel 1868; la fonte storica è https://caifirenze.it/la-nostra-storia.",
       "source": {
         "provider": "cai",
         "sourceId": "cai:sezione:9226001",
@@ -13687,15 +14285,16 @@
         "retrievedAt": "2026-11-29T08:17:47+00:00",
         "officialSiteUrl": "https://caifirenze.it/"
       },
-      "editorialStatus": "linked",
+      "editorialStatus": "enriched",
       "quality": {
-        "gate": "G1",
+        "gate": "G2",
         "identityVerified": true,
         "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
         "headOfficeVerified": true,
-        "seoIndexable": false,
+        "seoIndexable": true,
         "publishable": true,
-        "reviewRequired": false
+        "reviewRequired": false,
+        "sourceEditorialVerified": true
       },
       "identityEvidence": {
         "sourceCodeFrom": "current_CAI_public_directory",
@@ -13713,15 +14312,40 @@
       },
       "verifiedHomepage": {
         "url": "https://caifirenze.it/",
-        "checkedAt": "2026-11-29T09:54:00+00:00"
+        "checkedAt": "2026-11-29T10:55:59+00:00"
       },
-      "boardLinks": [],
+      "boardLinks": [
+        {
+          "kind": "courses",
+          "name": "Corsi e formazione",
+          "url": "https://caifirenze.it/le-scuole",
+          "checkedAt": "2026-11-29T10:55:59+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "activities",
+          "name": "Attività e programmi sezionali",
+          "url": "https://caifirenze.it/escursionismo",
+          "checkedAt": "2026-11-29T10:55:59+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "news",
+          "name": "Notizie della sezione",
+          "url": "https://caifirenze.it/categoria/notizie",
+          "checkedAt": "2026-11-29T10:55:59+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
       "boardItems": [],
       "courseListings": [],
       "mediaReview": [],
       "relationsReview": [],
       "boardReview": [],
-      "description": null
+      "description": "La sezione di Firenze del Club Alpino Italiano risulta fondata nel 1868: l'anno indicato dall'anagrafe CAI trova riscontro nella documentazione storica pubblicata dal sito istituzionale della sezione. La sede legale dichiarata è in Via Del Mezzetta 2/m, FIRENZE - 50135 (FI), nel territorio amministrativo del Toscana; l'indirizzo identifica la sede associativa, non un punto di accesso alla montagna. La consultazione del portale ufficiale consente di approfondire la storia dell'associazione e raggiungere le pagine dedicate a corsi e formazione, attività e programmi sezionali, notizie della sezione. Gli annunci e i programmi rimangono soggetti a modifiche: Cima Becco rinvia alle fonti aggiornate e non attribuisce alla sezione proprietà, gestione di rifugi o manutenzione di sentieri senza una prova specifica."
     },
     {
       "id": "org:cai:sezione:9226002",
@@ -13937,7 +14561,15 @@
       "events": [],
       "institutionalMedia": [],
       "media": [],
-      "textSources": [],
+      "textSources": [
+        {
+          "sourceUrl": "https://www.caifivizzano.it/chi-siamo/",
+          "retrievedAt": "2026-11-29T10:56:18+00:00",
+          "textReuse": "original_editorial_synthesis",
+          "licence": "original_editorial",
+          "author": "Redazione Cima Becco"
+        }
+      ],
       "facts": {
         "regionalNameReported": {
           "value": "Toscana",
@@ -13963,7 +14595,7 @@
         }
       },
       "factsAlternatives": [],
-      "history": null,
+      "history": "Il sito ufficiale della sezione documenta la fondazione nel 1978; la fonte storica è https://www.caifivizzano.it/chi-siamo/.",
       "source": {
         "provider": "cai",
         "sourceId": "cai:sezione:9226019",
@@ -13973,15 +14605,16 @@
         "retrievedAt": "2026-11-29T08:18:47+00:00",
         "officialSiteUrl": "https://www.caifivizzano.it/"
       },
-      "editorialStatus": "linked",
+      "editorialStatus": "enriched",
       "quality": {
-        "gate": "G1",
+        "gate": "G2",
         "identityVerified": true,
         "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
         "headOfficeVerified": true,
-        "seoIndexable": false,
+        "seoIndexable": true,
         "publishable": true,
-        "reviewRequired": false
+        "reviewRequired": false,
+        "sourceEditorialVerified": true
       },
       "identityEvidence": {
         "sourceCodeFrom": "current_CAI_public_directory",
@@ -13999,15 +14632,40 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caifivizzano.it/",
-        "checkedAt": "2026-11-29T09:54:48+00:00"
+        "checkedAt": "2026-11-29T10:56:18+00:00"
       },
-      "boardLinks": [],
+      "boardLinks": [
+        {
+          "kind": "activities",
+          "name": "Attività e programmi sezionali",
+          "url": "https://www.caifivizzano.it/attivita/",
+          "checkedAt": "2026-11-29T10:56:18+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "courses",
+          "name": "Corsi e formazione",
+          "url": "https://www.caifivizzano.it/scuola-escursionismo-seila/",
+          "checkedAt": "2026-11-29T10:56:18+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "news",
+          "name": "Notizie della sezione",
+          "url": "https://www.caifivizzano.it/sports-news/",
+          "checkedAt": "2026-11-29T10:56:18+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
       "boardItems": [],
       "courseListings": [],
       "mediaReview": [],
       "relationsReview": [],
       "boardReview": [],
-      "description": null
+      "description": "La sezione di Fivizzano del Club Alpino Italiano risulta fondata nel 1978: l'anno indicato dall'anagrafe CAI trova riscontro nella documentazione storica pubblicata dal sito istituzionale della sezione. La sede legale dichiarata è in P.zza Vittorio Emanuele II 19, FIVIZZANO - 54013 (MS), nel territorio amministrativo del Toscana; l'indirizzo identifica la sede associativa, non un punto di accesso alla montagna. La consultazione del portale ufficiale consente di approfondire la storia dell'associazione e raggiungere le pagine dedicate a attività e programmi sezionali, corsi e formazione, notizie della sezione. Gli annunci e i programmi rimangono soggetti a modifiche: Cima Becco rinvia alle fonti aggiornate e non attribuisce alla sezione proprietà, gestione di rifugi o manutenzione di sentieri senza una prova specifica."
     },
     {
       "id": "org:cai:sezione:9226021",
@@ -15067,7 +15725,15 @@
       "events": [],
       "institutionalMedia": [],
       "media": [],
-      "textSources": [],
+      "textSources": [
+        {
+          "sourceUrl": "https://organizzazione.cai.it/sez-camerino/chi-siamo/la-nostra-storia/",
+          "retrievedAt": "2026-11-29T10:56:46+00:00",
+          "textReuse": "original_editorial_synthesis",
+          "licence": "original_editorial",
+          "author": "Redazione Cima Becco"
+        }
+      ],
       "facts": {
         "regionalNameReported": {
           "value": "Marche",
@@ -15093,7 +15759,7 @@
         }
       },
       "factsAlternatives": [],
-      "history": null,
+      "history": "Il sito ufficiale della sezione documenta la fondazione nel 1933; la fonte storica è https://organizzazione.cai.it/sez-camerino/chi-siamo/la-nostra-storia/.",
       "source": {
         "provider": "cai",
         "sourceId": "cai:sezione:9228005",
@@ -15103,15 +15769,16 @@
         "retrievedAt": "2026-11-29T08:19:25+00:00",
         "officialSiteUrl": "https://organizzazione.cai.it/sez-camerino/"
       },
-      "editorialStatus": "linked",
+      "editorialStatus": "enriched",
       "quality": {
-        "gate": "G1",
+        "gate": "G2",
         "identityVerified": true,
         "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
         "headOfficeVerified": true,
-        "seoIndexable": false,
+        "seoIndexable": true,
         "publishable": true,
-        "reviewRequired": false
+        "reviewRequired": false,
+        "sourceEditorialVerified": true
       },
       "identityEvidence": {
         "sourceCodeFrom": "current_CAI_public_directory",
@@ -15129,15 +15796,32 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-camerino/",
-        "checkedAt": "2026-11-29T09:55:43+00:00"
+        "checkedAt": "2026-11-29T10:56:46+00:00"
       },
-      "boardLinks": [],
+      "boardLinks": [
+        {
+          "kind": "activities",
+          "name": "Attività e programmi sezionali",
+          "url": "https://organizzazione.cai.it/sez-camerino/attivita/",
+          "checkedAt": "2026-11-29T10:56:46+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "news",
+          "name": "Notizie della sezione",
+          "url": "https://organizzazione.cai.it/sez-camerino/news/",
+          "checkedAt": "2026-11-29T10:56:46+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
       "boardItems": [],
       "courseListings": [],
       "mediaReview": [],
       "relationsReview": [],
       "boardReview": [],
-      "description": null
+      "description": "La sezione di Camerino del Club Alpino Italiano risulta fondata nel 1933: l'anno indicato dall'anagrafe CAI trova riscontro nella documentazione storica pubblicata dal sito istituzionale della sezione. La sede legale dichiarata è in Via Della Giudecca 10, CAMERINO - 62032 (MC), nel territorio amministrativo del Marche; l'indirizzo identifica la sede associativa, non un punto di accesso alla montagna. La consultazione del portale ufficiale consente di approfondire la storia dell'associazione e raggiungere le pagine dedicate a attività e programmi sezionali, notizie della sezione. Gli annunci e i programmi rimangono soggetti a modifiche: Cima Becco rinvia alle fonti aggiornate e non attribuisce alla sezione proprietà, gestione di rifugi o manutenzione di sentieri senza una prova specifica."
     },
     {
       "id": "org:cai:sezione:9230001",
@@ -15353,7 +16037,15 @@
       "events": [],
       "institutionalMedia": [],
       "media": [],
-      "textSources": [],
+      "textSources": [
+        {
+          "sourceUrl": "https://organizzazione.cai.it/sez-terni/chi-siamo/storia/",
+          "retrievedAt": "2026-11-29T10:57:02+00:00",
+          "textReuse": "original_editorial_synthesis",
+          "licence": "original_editorial",
+          "author": "Redazione Cima Becco"
+        }
+      ],
       "facts": {
         "regionalNameReported": {
           "value": "Umbria",
@@ -15379,7 +16071,7 @@
         }
       },
       "factsAlternatives": [],
-      "history": null,
+      "history": "Il sito ufficiale della sezione documenta la fondazione nel 1946; la fonte storica è https://organizzazione.cai.it/sez-terni/chi-siamo/storia/.",
       "source": {
         "provider": "cai",
         "sourceId": "cai:sezione:9230003",
@@ -15389,15 +16081,16 @@
         "retrievedAt": "2026-11-29T08:19:59+00:00",
         "officialSiteUrl": "https://organizzazione.cai.it/sez-terni/"
       },
-      "editorialStatus": "linked",
+      "editorialStatus": "enriched",
       "quality": {
-        "gate": "G1",
+        "gate": "G2",
         "identityVerified": true,
         "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
         "headOfficeVerified": true,
-        "seoIndexable": false,
+        "seoIndexable": true,
         "publishable": true,
-        "reviewRequired": false
+        "reviewRequired": false,
+        "sourceEditorialVerified": true
       },
       "identityEvidence": {
         "sourceCodeFrom": "current_CAI_public_directory",
@@ -15415,15 +16108,32 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-terni/",
-        "checkedAt": "2026-11-29T09:56:23+00:00"
+        "checkedAt": "2026-11-29T10:57:02+00:00"
       },
-      "boardLinks": [],
+      "boardLinks": [
+        {
+          "kind": "activities",
+          "name": "Attività e programmi sezionali",
+          "url": "https://organizzazione.cai.it/sez-terni/sottosezioni/escursionismo/",
+          "checkedAt": "2026-11-29T10:57:02+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "news",
+          "name": "Notizie della sezione",
+          "url": "https://organizzazione.cai.it/sez-terni/news/",
+          "checkedAt": "2026-11-29T10:57:02+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
       "boardItems": [],
       "courseListings": [],
       "mediaReview": [],
       "relationsReview": [],
       "boardReview": [],
-      "description": null
+      "description": "La sezione di Terni del Club Alpino Italiano risulta fondata nel 1946: l'anno indicato dall'anagrafe CAI trova riscontro nella documentazione storica pubblicata dal sito istituzionale della sezione. La sede legale dichiarata è in Via Fratelli Cervi 31, TERNI - 05100 (TR) - ITALIA, nel territorio amministrativo del Umbria; l'indirizzo identifica la sede associativa, non un punto di accesso alla montagna. La consultazione del portale ufficiale consente di approfondire la storia dell'associazione e raggiungere le pagine dedicate a attività e programmi sezionali, notizie della sezione. Gli annunci e i programmi rimangono soggetti a modifiche: Cima Becco rinvia alle fonti aggiornate e non attribuisce alla sezione proprietà, gestione di rifugi o manutenzione di sentieri senza una prova specifica."
     },
     {
       "id": "org:cai:sezione:9230006",
@@ -16797,7 +17507,15 @@
       "events": [],
       "institutionalMedia": [],
       "media": [],
-      "textSources": [],
+      "textSources": [
+        {
+          "sourceUrl": "https://www.caiteramo.it/chi-siamo/",
+          "retrievedAt": "2026-11-29T10:57:45+00:00",
+          "textReuse": "original_editorial_synthesis",
+          "licence": "original_editorial",
+          "author": "Redazione Cima Becco"
+        }
+      ],
       "facts": {
         "regionalNameReported": {
           "value": "Abruzzo",
@@ -16823,7 +17541,7 @@
         }
       },
       "factsAlternatives": [],
-      "history": null,
+      "history": "Il sito ufficiale della sezione documenta la fondazione nel 1914; la fonte storica è https://www.caiteramo.it/chi-siamo/.",
       "source": {
         "provider": "cai",
         "sourceId": "cai:sezione:9234003",
@@ -16833,15 +17551,16 @@
         "retrievedAt": "2026-11-29T08:21:35+00:00",
         "officialSiteUrl": "https://www.caiteramo.it/"
       },
-      "editorialStatus": "linked",
+      "editorialStatus": "enriched",
       "quality": {
-        "gate": "G1",
+        "gate": "G2",
         "identityVerified": true,
         "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
         "headOfficeVerified": true,
-        "seoIndexable": false,
+        "seoIndexable": true,
         "publishable": true,
-        "reviewRequired": false
+        "reviewRequired": false,
+        "sourceEditorialVerified": true
       },
       "identityEvidence": {
         "sourceCodeFrom": "current_CAI_public_directory",
@@ -16859,15 +17578,40 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caiteramo.it/",
-        "checkedAt": "2026-11-29T09:55:40+00:00"
+        "checkedAt": "2026-11-29T10:57:45+00:00"
       },
-      "boardLinks": [],
+      "boardLinks": [
+        {
+          "kind": "activities",
+          "name": "Attività e programmi sezionali",
+          "url": "https://www.caiteramo.it/le-nostre-attivita/escursionismo/",
+          "checkedAt": "2026-11-29T10:57:45+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "courses",
+          "name": "Corsi e formazione",
+          "url": "https://www.caiteramo.it/caiscuola/",
+          "checkedAt": "2026-11-29T10:57:45+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "news",
+          "name": "Notizie della sezione",
+          "url": "https://www.caiteramo.it/tutte-le-attivita/",
+          "checkedAt": "2026-11-29T10:57:45+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
       "boardItems": [],
       "courseListings": [],
       "mediaReview": [],
       "relationsReview": [],
       "boardReview": [],
-      "description": null
+      "description": "La sezione di Teramo del Club Alpino Italiano risulta fondata nel 1914: l'anno indicato dall'anagrafe CAI trova riscontro nella documentazione storica pubblicata dal sito istituzionale della sezione. La sede legale dichiarata è in Via Cona 180, TERAMO - 64100 (TE), nel territorio amministrativo del Abruzzo; l'indirizzo identifica la sede associativa, non un punto di accesso alla montagna. La consultazione del portale ufficiale consente di approfondire la storia dell'associazione e raggiungere le pagine dedicate a attività e programmi sezionali, corsi e formazione, notizie della sezione. Gli annunci e i programmi rimangono soggetti a modifiche: Cima Becco rinvia alle fonti aggiornate e non attribuisce alla sezione proprietà, gestione di rifugi o manutenzione di sentieri senza una prova specifica."
     },
     {
       "id": "org:cai:sezione:9234006",
@@ -18091,7 +18835,15 @@
       "events": [],
       "institutionalMedia": [],
       "media": [],
-      "textSources": [],
+      "textSources": [
+        {
+          "sourceUrl": "https://www.caigioiadelcolle.it/blog/chi-siamo/",
+          "retrievedAt": "2026-11-29T10:55:14+00:00",
+          "textReuse": "original_editorial_synthesis",
+          "licence": "original_editorial",
+          "author": "Redazione Cima Becco"
+        }
+      ],
       "facts": {
         "regionalNameReported": {
           "value": "Puglia",
@@ -18117,7 +18869,7 @@
         }
       },
       "factsAlternatives": [],
-      "history": null,
+      "history": "Il sito ufficiale della sezione documenta la fondazione nel 1975; la fonte storica è https://www.caigioiadelcolle.it/blog/chi-siamo/.",
       "source": {
         "provider": "cai",
         "sourceId": "cai:sezione:9240001",
@@ -18127,15 +18879,16 @@
         "retrievedAt": "2026-11-29T08:23:05+00:00",
         "officialSiteUrl": "https://www.caigioiadelcolle.it"
       },
-      "editorialStatus": "linked",
+      "editorialStatus": "enriched",
       "quality": {
-        "gate": "G1",
+        "gate": "G2",
         "identityVerified": true,
         "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
         "headOfficeVerified": true,
-        "seoIndexable": false,
+        "seoIndexable": true,
         "publishable": true,
-        "reviewRequired": false
+        "reviewRequired": false,
+        "sourceEditorialVerified": true
       },
       "identityEvidence": {
         "sourceCodeFrom": "current_CAI_public_directory",
@@ -18153,15 +18906,32 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caigioiadelcolle.it",
-        "checkedAt": "2026-11-29T09:56:57+00:00"
+        "checkedAt": "2026-11-29T10:55:14+00:00"
       },
-      "boardLinks": [],
+      "boardLinks": [
+        {
+          "kind": "activities",
+          "name": "Attività e programmi sezionali",
+          "url": "https://www.caigioiadelcolle.it/blog/calendario-attivita-2026/",
+          "checkedAt": "2026-11-29T10:55:14+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "news",
+          "name": "Notizie della sezione",
+          "url": "https://www.caigioiadelcolle.it/blog/category/news-escursionismo/",
+          "checkedAt": "2026-11-29T10:55:14+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
       "boardItems": [],
       "courseListings": [],
       "mediaReview": [],
       "relationsReview": [],
       "boardReview": [],
-      "description": null
+      "description": "La sezione di Gioia Del Colle del Club Alpino Italiano risulta fondata nel 1975: l'anno indicato dall'anagrafe CAI trova riscontro nella documentazione storica pubblicata dal sito istituzionale della sezione. La sede legale dichiarata è in Via Donato Boscia 17, GIOIA DEL COLLE - 70023 (BA), nel territorio amministrativo del Puglia; l'indirizzo identifica la sede associativa, non un punto di accesso alla montagna. La consultazione del portale ufficiale consente di approfondire la storia dell'associazione e raggiungere le pagine dedicate a attività e programmi sezionali, notizie della sezione. Gli annunci e i programmi rimangono soggetti a modifiche: Cima Becco rinvia alle fonti aggiornate e non attribuisce alla sezione proprietà, gestione di rifugi o manutenzione di sentieri senza una prova specifica."
     },
     {
       "id": "org:cai:sezione:9240004",
