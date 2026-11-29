@@ -18,6 +18,7 @@ def fixture():
              "qualityGate":"G0","sameAsOSMVerified":False,"routingAllowed":False,
              "facts":{"sourceNarrativesCopied":False,"sourceDifficultyOriginal":"media",
                       "sourceDifficultySystem":"vieferrate_historical_descriptive_italian",
+                      "sourceDifficultyCandidateLabels":["media"],
                       "fixedFeaturesMentionedHistorically":["chains"],
                       "personalGearMentionedWithAdviceHistorically":["helmet"],
                       "timeMinutesByContext":{"technical_section":60,"whole_tour":180},
