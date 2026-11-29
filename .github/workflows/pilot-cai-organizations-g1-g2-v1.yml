@@ -11,6 +11,7 @@ on:
       - 'scripts/build_seo.mjs'
       - 'scripts/build_source_credits.mjs'
       - 'scripts/cai_organization_editorial_evidence_v1.json'
+      - 'scripts/cai_organization_verified_feeds_v1.json'
       - 'tests/test_build_cai_organizations_g1_g2_v1.py'
       - '.github/workflows/pilot-cai-organizations-g1-g2-v1.yml'
   workflow_dispatch:
@@ -50,10 +51,16 @@ jobs:
         run: |
           python scripts/import_cai_organizations_v1.py --dry-run --limit 3 \
             --output build/cai-organizations-g0-v1
+      - name: Acquire bounded official RSS news feed metadata for Mestre and Vicenza
+        run: |
+          python scripts/import_cai_board_v1.py \
+            --registry scripts/cai_organization_verified_feeds_v1.json \
+            --limit 2 --output build/cai-board-v1/feeds.json
       - name: Resolve vetted historical/official sources into G1/G2 staging
         run: |
           python scripts/build_cai_organizations_g1_g2_v1.py \
             --g0 build/cai-organizations-g0-v1/normalized.json \
+            --board-snapshot build/cai-board-v1/feeds.json \
             --output build/cai-organizations-g1-g2/cai-organizations-v1.json
       - name: Assert CAI ID, G2 verified editorial and no speculative media/relations
         run: |
@@ -62,6 +69,9 @@ jobs:
           from pathlib import Path
           release=json.loads(Path('build/cai-organizations-g1-g2/cai-organizations-v1.json').read_text())
           assert release['isPublished'] is False
+          feed=json.loads(Path('build/cai-board-v1/feeds.json').read_text())
+          assert feed['acceptedFeeds']==2,feed
+          assert feed['rejectedFeeds']==0,feed
           assert len(release['entities'])==3, release['stats']
           indexed={o['organizationId']:o for o in release['entities']}
           assert set(indexed)=={'org:cai:sezione:9220008',
@@ -84,6 +94,14 @@ jobs:
         with:
           name: cai-organizations-veneto-three-g0-review
           path: build/cai-organizations-g0-v1/
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Upload bounded official RSS board artifacts for audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cai-organizations-veneto-official-rss-review
+          path: build/cai-board-v1/
           retention-days: 7
           if-no-files-found: warn
       - name: Upload isolated G1/G2 quality artifacts only
