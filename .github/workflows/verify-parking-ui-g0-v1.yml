@@ -1,0 +1,74 @@
+name: Verify national parking G0 UI and source contracts
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/osm-parking-tag-catalog-g0-v1]
+    paths:
+      - .github/workflows/verify-parking-ui-g0-v1.yml
+      - src/lib/nearbyParking.ts
+      - src/components/NearbyParking.tsx
+      - src/components/nearbyParking.css
+      - tests/nearbyParking.test.ts
+      - scripts/index_osm_parking_italy_g0_v1.py
+      - scripts/export_osm_parking_shards_g0_v1.py
+      - scripts/build_osm_tag_dictionary_g0_v1.py
+      - scripts/enrich_osm_tag_dictionary_wiki_v1.py
+      - scripts/query_osm_tag_dictionary_v1.py
+      - scripts/validate_parking_static_projection_v1.py
+      - tests/test_osm_parking_and_tags_g0_v1.py
+      - tests/test_enrich_osm_tag_dictionary_wiki_v1.py
+      - tests/test_query_osm_tag_dictionary_v1.py
+      - tests/test_validate_parking_static_projection_v1.py
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-parking-ui-and-source-g0
+  cancel-in-progress: false
+
+jobs:
+  python-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install geometry/source parser for full fixture tests
+        run: python -m pip install --disable-pip-version-check 'osmium>=4,<5' 'shapely>=2,<3'
+      - name: Check source-only metadata, geometry and trusted Wiki semantics
+        run: |
+          set -euo pipefail
+          for pattern in \
+            test_osm_parking_and_tags_g0_v1.py \
+            test_enrich_osm_tag_dictionary_wiki_v1.py \
+            test_query_osm_tag_dictionary_v1.py \
+            test_validate_parking_static_projection_v1.py; do
+            python -m unittest discover -s tests -p "$pattern" -v
+          done
+          python -m compileall -q \
+            scripts/index_osm_parking_italy_g0_v1.py \
+            scripts/export_osm_parking_shards_g0_v1.py \
+            scripts/build_osm_tag_dictionary_g0_v1.py \
+            scripts/enrich_osm_tag_dictionary_wiki_v1.py \
+            scripts/query_osm_tag_dictionary_v1.py \
+            scripts/validate_parking_static_projection_v1.py
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install pinned npm dependencies
+        run: npm ci
+      - name: Validate shared parking component, TypeScript and complete Atlas build
+        run: |
+          set -euo pipefail
+          npx vitest run tests/nearbyParking.test.ts
+          npm run typecheck
+          npm run build
