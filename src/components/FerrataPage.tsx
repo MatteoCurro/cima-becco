@@ -324,6 +324,10 @@ export function FerrataPage(){
         <span className="cb-atlas-kind">ATLANTE · VIE FERRATE</span>
         <h1>FERRATE.</h1>
         <p>Dossier G2 verificati e archivi documentali Cortina e VieFerrate G0: le informazioni mancanti restano mancanti, i gradi originali non vengono convertiti e le fonti non producono tracce fittizie.</p>
+        <button className="cb-ferrata-osm-source-toggle" type="button"
+          onClick={()=>document.getElementById('cb-vieferrate-archive')?.scrollIntoView({behavior:'smooth',block:'start'})}>
+          Sfoglia le 249 relazioni VieFerrate censite · G0
+        </button>
       </div>
       <div className="cb-ferrata-filters">
         <label>Cerca ferrata <input value={query} onChange={event=>setQuery(event.target.value)} placeholder="Nome, zona, rifugio…"/></label>
@@ -359,7 +363,7 @@ export function FerrataPage(){
             </a></li>)}</ul>
           <p className="cb-location-muted-note">Le 26 pagine sono documenti della fonte, non 26 nuove identità geografiche di ferrate certificate G2. Nessuna scheda qui è aggiunta automaticamente alla sitemap.</p>
         </section>
-        <section className="cb-location-section cb-ferrata-source-census" aria-label="Censimento documentale VieFerrate">
+        <section id="cb-vieferrate-archive" className="cb-location-section cb-ferrata-source-census" aria-label="Censimento documentale VieFerrate">
           <DetailSectionHeading kicker="ARCHIVIO STORICO · VIEFERRATE.IT" title="249 relazioni nazionali di fonte"/>
           <p>Il censimento conserva <strong>tutti i 249 articoli originali VieFerrate.it</strong>:
             nome, gruppo montuoso, regione documentale e gli eventuali termini descrittivi di
