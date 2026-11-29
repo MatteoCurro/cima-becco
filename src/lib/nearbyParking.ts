@@ -110,20 +110,25 @@ function validParking(item: ParkingCandidate): boolean {
 }
 
 async function cellItems(cellId: string, manifestData: ParkingManifest): Promise<readonly ParkingCandidate[]> {
-  const entry = manifestData.cells.find(c => c.cell === cellId);
-  if (!entry || entry.file !== cellId + '.json') return [];
-  if (!cellPromises.has(cellId)) {
-    cellPromises.set(cellId,
-      getJson(baseUrl() + PREFIX + entry.file)
-        .then((data: unknown) => {
-          const cellData = data as ParkingCell;
-          return cellData?.schema === SCHEMA && Array.isArray(cellData.items)
-            ? cellData.items.filter(validParking) : [];
-        })
-        .catch(() => []),
-    );
-  }
-  return cellPromises.get(cellId) || [];
+  const entries = manifestData.cells.filter(entry =>
+    entry.cell === cellId && /^\.part-\d{3}\.json$/.test(entry.file.slice(cellId.length))
+  );
+  if (!entries.length) return [];
+  const pages = await Promise.all(entries.map(entry => {
+    if (!cellPromises.has(entry.file)) {
+      cellPromises.set(entry.file,
+        getJson(baseUrl() + PREFIX + entry.file)
+          .then((data: unknown) => {
+            const cellData = data as ParkingCell;
+            return cellData?.schema === SCHEMA && Array.isArray(cellData.items)
+              ? cellData.items.filter(validParking) : [];
+          })
+          .catch(() => []),
+      );
+    }
+    return cellPromises.get(entry.file) as Promise<readonly ParkingCandidate[]>;
+  }));
+  return pages.flat();
 }
 
 /** Bounded lazy query across the anchor's cell and its eight neighbors.
