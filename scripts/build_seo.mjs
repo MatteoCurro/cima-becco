@@ -511,6 +511,13 @@ if(caiOrganizations.length>0){
     const boardHtml=verifiedLinks.length?'<h2>Notizie, corsi e attività</h2><ul class="list">'+
       verifiedLinks.map(x=>'<li><a href="'+escape(x.url)+'" rel="noopener noreferrer">'+
         escape(x.name)+'</a></li>').join('')+'</ul>':'';
+    const courses=(e.courseListings||[]).filter(x=>x.sourceUrl?.startsWith('https://')&&
+      x.dateType==='course_start_date_reported'&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x.startsOn||''))
+      .sort((a,b)=>a.startsOn.localeCompare(b.startsOn)).slice(0,12);
+    const coursesHtml=courses.length?'<h2>Corsi con inizio dichiarato</h2><ul class="list">'+
+      courses.map(x=>'<li><a href="'+escape(x.sourceUrl)+'" rel="noopener noreferrer">'+
+        escape(x.title)+'</a> · inizio indicato '+escape(x.startsOn)+
+        ' · iscrizioni da riconfermare</li>').join('')+'</ul>':'';
     const news=(e.boardItems||[]).filter(x=>x.sourceUrl?.startsWith('https://')&&x.title&&x.publishedAt)
       .slice(0,12);
     const newsHtml=news.length?'<h2>Ultimi aggiornamenti documentati</h2><ul class="list">'+
@@ -539,7 +546,7 @@ if(caiOrganizations.length>0){
        (year?'<p><strong>Fondata nel:</strong> '+escape(year)+'</p>':'')+
        (indexable?'<p>'+escape(e.description)+'</p>':'<p>Dati istituzionali in aggiornamento. Le informazioni non corroborate non sono pubblicate.</p>')+
        (official?'<p><a href="'+escape(official)+'" rel="noopener noreferrer">Sito ufficiale della sezione</a></p>':'')+
-       boardHtml+newsHtml+
+       boardHtml+coursesHtml+newsHtml+
        '<p class="cima-seo-warning">La pubblicazione di un corso non dimostra disponibilità di posti né data attuale. Verifica eventuali modifiche presso l’organizzazione.</p>'
     });
   }
