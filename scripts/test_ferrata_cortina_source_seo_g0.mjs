@@ -27,7 +27,7 @@ assert.equal(run.composite,1);
 assert.ok(output.every(p=>p.noindex===true));
 assert.ok(output.every(p=>p.path.startsWith('ferrate/fonti/cortina/')));
 assert.equal(new Set(output.map(p=>p.path)).size,26);
-assert.ok(output.every(p=>p.body.includes('non una ferrata tecnica G2')));
+assert.ok(output.every(p=>p.body.includes('Non identifica una ferrata tecnica G2')));
 assert.ok(output.every(p=>p.body.includes('Non georeferenziata')));
 assert.ok(output.every(p=>!p.body.includes('LineString')&&!p.body.includes('latitude')));
 assert.equal(output.find(p=>p.path.endsWith('via-ferrata-vandelli/'))?.body.includes('Non disponibile'),true);
