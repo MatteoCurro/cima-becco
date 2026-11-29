@@ -62,7 +62,7 @@ def name_evidence(left: str, right: str) -> dict | None:
     elif len(both) >= 2:
         kind = "multiple_distinctive_tokens_review_only"
     elif len(both) == 1 and (len(both[0]) >= 4
-                             or (len(left_terms) == len(right_terms) == 1)):
+                             or (len(left_terms) == 1 and len(both[0]) >= 3)):
         kind = "single_distinctive_token_review_only"
     elif not both and orthographic_hint(left_terms, right_terms):
         kind = "possible_spelling_variant_review_only"
