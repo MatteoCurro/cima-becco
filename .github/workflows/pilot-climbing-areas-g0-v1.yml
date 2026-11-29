@@ -1,12 +1,6 @@
 name: Pilot - climbing areas and districts G0 v1
 
 on:
-  push:
-    branches: [feat/climbing-areas-districts-g0-v1-20261129]
-    paths:
-      - scripts/import_climbing_areas_g0_v1.py
-      - tests/test_import_climbing_areas_g0_v1.py
-      - .github/workflows/pilot-climbing-areas-g0-v1.yml
   pull_request:
     paths:
       - scripts/import_climbing_areas_g0_v1.py
@@ -54,13 +48,13 @@ jobs:
             --source "${{ matrix.source }}" \
             --openbeta-limit 25 \
             --bbox 45.87,10.82,45.99,11.03 \
-            --output "staging/climbing-areas-g0-v1/${{ matrix.source }}"
+            --output "build/climbing-areas-g0-v1/${{ matrix.source }}"
       - name: Assert no G2 or SEO promotion
         run: |
           python - <<'PY'
           import json
           from pathlib import Path
-          p = Path("staging/climbing-areas-g0-v1/${{ matrix.source }}/report.json")
+          p = Path("build/climbing-areas-g0-v1/${{ matrix.source }}/report.json")
           report = json.loads(p.read_text())
           assert report["normalizedG0"] > 0, report
           assert report["publishedG2"] == 0, report
@@ -73,6 +67,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: climbing-areas-g0-${{ matrix.source }}
-          path: staging/climbing-areas-g0-v1/${{ matrix.source }}/
+          path: build/climbing-areas-g0-v1/${{ matrix.source }}/
           if-no-files-found: warn
           retention-days: 14
