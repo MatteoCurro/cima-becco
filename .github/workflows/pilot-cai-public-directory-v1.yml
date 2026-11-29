@@ -111,6 +111,24 @@ jobs:
           print('Full official UI catalog (STAGING ONLY):',dataset['parsedCandidateCount'])
           print('Pages visited:',dataset['paginationEvidence']['pagesVisited'])
           PY
+      - name: Crosscheck 25 other official directory codes (territorial batch) against CAI keyed records
+        run: |
+          python scripts/verify_cai_current_directory_v1.py \
+            --directory build/cai-public-directory-v1/current-full-directory.json \
+            --offset 3 --limit 25 --delay 0.45 \
+            --output build/cai-public-directory-v1/territorial-batch-001-g0
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('build/cai-public-directory-v1/territorial-batch-001-g0/report.json')
+          d=json.loads(p.read_text())
+          assert d['sourceCount']==25,d
+          assert d['parsedCount']>=1,d
+          assert d['verifiedCurrentKeyedIdentityCount']==d['parsedCount']
+          assert not d['publishAllowed'] and not d['nationalCurrentCoverageVerified']
+          print('Current CAI API identity checks:',d['parsedCount'],
+                'held for identity review:',d['unverified'])
+          PY
       - name: Upload bounded institutional candidate evidence, never public deployment
         if: always()
         uses: actions/upload-artifact@v4
