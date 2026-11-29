@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0",
+  "readme": "A URL page is a source-family listing seed, never a list of vetted individual ferratas. Live listing pages can be dynamic. URL classification and source metadata remain G0 until individual factual G1/G2 gates.",
+  "families": [
+    {
+      "family": "valgardena",
+      "indexUrl": "https://www.valgardena.it/it/vacanze-estive-dolomiti/arrampicata/via-ferrate/"
+    },
+    {
+      "family": "visittrentino",
+      "indexUrl": "https://www.visittrentino.info/it/guida/attivita-outdoor/ferrate"
+    },
+    {
+      "family": "gardatrentino",
+      "indexUrl": "https://www.gardatrentino.it/it/outdoor/vie-ferrate"
+    }
+  ]
+}
