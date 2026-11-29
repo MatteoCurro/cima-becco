@@ -75,6 +75,27 @@ class SentieroPaceTests(unittest.TestCase):
             imp.parse_detail(row,detail(row,km="non noto"))
         self.assertIsNone(imp.tour_url(url,"http://other.example/route.gpx"))
 
+    def test_official_apt_external_gpx_matches_independent_visittrentino_route_id(self):
+        row={"sourceStageId":"SDP-VT 01","number":1,
+             "slug":"tappa-sdp-vt-01","type":"source_published_stage",
+             "sourceUrl":"https://www.visittrentino.info/it/guida/tour/sentiero-della-pace-da-passo-tonale-a-rifugio-mandron_tour_804074470",
+             "from":"Passo del Tonale","to":"Rifugio Mandron"}
+        expected="https://www.outdooractive.com/download.tour.gpx?i=804074470&key=IW9HPSGZ-EMWGKNJI-4OSSYGHH&project=api-valdisole"
+        self.assertEqual(imp.audited_external_gpx(row,11.9),expected)
+        out=imp.parse_detail(row,detail(row,km="11,9",duration="5:20"))
+        self.assertEqual(out["gpxUrl"],expected)
+        self.assertEqual(out["sourceGeometryCandidateMethod"],
+                         "apt_original_download_gpx_outdooractive_id_matched")
+        self.assertFalse(bool(out.get("geometryPath")))
+        row2={**row,"sourceUrl":row["sourceUrl"].replace("804074470","804074471")}
+        with self.assertRaisesRegex(ValueError,"route ID"):
+            imp.audited_external_gpx(row2,11.9)
+        with self.assertRaisesRegex(ValueError,"source route ID"):
+            imp.validate_public_outdooractive_gpx(row,
+                    expected.replace("i=804074470","i=804079386"))
+        self.assertIsNone(imp.audited_external_gpx(
+           {**row,"sourceStageId":"SDP-VT 18"},11.9))
+
     def test_failed_source_group_keeps_prior_stage_id_unchanged(self):
         previous={"sourceStageId":"SDP-VT 01","number":1,"slug":"tappa-sdp-vt-01",
                   "sourceUrl":"https://www.visittrentino.info/it/guida/tour/a_tour_1",
