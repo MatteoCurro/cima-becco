@@ -267,7 +267,7 @@ def process(records, offset, limit, fetcher=fetch_page_with_links, delay=0.2):
                 break
             last_issue = {**base, **proof, "contactPagesChecked": checked_contacts,
                           "status": "site_checked_unconfirmed"}
-        except (HTTPError, URLError, TimeoutError, ValueError, UnicodeError, OSError) as exc:
+          except (HTTPError, URLError, TimeoutError, ValueError, UnicodeError, OSError) as exc:
             last_issue = {**base, "status": "site_unavailable_review",
                           "sourceWebsiteChecked": url, "errorType": type(exc).__name__,
                           "evidence": None}
