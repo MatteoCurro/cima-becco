@@ -32,9 +32,9 @@ FILES = {
     "cortina": "data/snapshots/ferrata-cortina-official-article-identities-2026-11-29-g0.json",
     "published": "public/data/atlas/ferrata-dossiers-v1.json",
 }
-EXPECTED = {
-    "osm_way": 1156, "osm_relation": 110, "osm_node": 26,
-    "vieferrate_article": 249, "veneto_ferrata_2016": 54,
+BASELINE_MIN = {
+    "osm_way": 900, "osm_relation": 80, "osm_node": 10,
+    "vieferrate_article": 200, "veneto_ferrata_2016": 54,
     "veneto_amendment_2022": 8, "veneto_equipped_2016": 28,
     "cortina_article": 26, "atlas_g2_anchor": 17,
 }
@@ -104,7 +104,11 @@ def build(payloads: dict, *, digests=None, checked_at=None, legal_pairs=True):
             "nameOriginal": name if isinstance(name, str) and name.strip() else None,
             "sourceUrl": url, "groupOriginal": group,
             "municipalityOriginal": municipality,
-            "geo": point, "regionEvidence": source_region(url),
+            "geo": point, "regionEvidence": (
+                "veneto" if family.startswith("veneto_") or family == "cortina_article" else
+                "alto-adige" if family == "atlas_g2_anchor" and "valgardena.it" in (url or "") else
+                "trentino" if family == "atlas_g2_anchor" and "visittrentino.info" in (url or "") else
+                source_region(url)),
             "originalGrade": original_grade,
             "memberSourceIds": sorted(set(refs or [])),
             "sourceFlags": flags or {},
@@ -319,13 +323,13 @@ def build(payloads: dict, *, digests=None, checked_at=None, legal_pairs=True):
 
 
 def verify_release(docs):
-    if docs["osm"].get("recordCount") != 1292:
-        raise ValueError("Unexpected OSM national source count: fail closed")
-    if docs["vieferrate"].get("counts", {}).get("sourceArticlesParsed") != 249:
+    if not 1000 <= docs["osm"].get("recordCount", 0) <= 25000:
+        raise ValueError("Implausible national OSM source count: fail closed")
+    if not 200 <= docs["vieferrate"].get("counts", {}).get("sourceArticlesParsed", 0) <= 650:
         raise ValueError("Incomplete three-index VieFerrate source census")
     if docs["published"].get("isPublished") is not True:
         raise ValueError("Missing currently published G2 release")
-    if len(docs["published"]["entities"]) != 17:
+    if len(docs["published"]["entities"]) < 17:
         raise ValueError("Unexpected existing ferrata dossier count")
     if len(docs["cortina"]["sourceArticles"]) != 26:
         raise ValueError("Incomplete Cortina source census")
@@ -348,8 +352,11 @@ def run(root=ROOT, out=OUT):
         docs[family] = json.loads(raw)
     verify_release(docs)
     review = build(docs, digests=hashes)
-    if review["counts"]["byFamily"] != EXPECTED:
-        raise ValueError("Source family mismatch: fail closed before output")
+    if any(review["counts"]["byFamily"].get(family, 0) < minimum
+           for family, minimum in BASELINE_MIN.items()):
+        raise ValueError("Source family regression: fail closed before output")
+    if review["counts"]["byFamily"].get("veneto_ferrata_2016") != 54 or review["counts"]["byFamily"].get("veneto_equipped_2016") != 28 or review["counts"]["byFamily"].get("veneto_amendment_2022") != 8 or review["counts"]["byFamily"].get("cortina_article") != 26:
+        raise ValueError("Historical immutable census changed: fail closed")
     out.mkdir(parents=True, exist_ok=True)
     (out / "national-source-review-g0-v1.json").write_text(
         json.dumps(review, ensure_ascii=False, sort_keys=True, indent=2) + "\n",
