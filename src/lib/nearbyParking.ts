@@ -42,7 +42,7 @@ type ParkingManifest = {
 
 const PREFIX = 'data/atlas/parking-g0-v1/';
 const SCHEMA = 'cimabecco.osm-parking-public-projection.g0.v1';
-const CELL_DEGREES = 0.5;
+const CELL_DEGREES = 0.25;
 
 let manifestPromise: Promise<ParkingManifest | null> | null = null;
 const cellPromises = new Map<string, Promise<readonly ParkingCandidate[]>>();
