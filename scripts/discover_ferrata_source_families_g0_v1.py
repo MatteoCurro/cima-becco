@@ -179,6 +179,14 @@ def discover(config, official, fetcher=fetch_page, checked_at=None):
         "counts": {"familiesAttempted": len(families),
                    "familiesRead": sum(r["fetchStatus"] == "ok" for r in reports),
                    "sourceTourLinksObserved": len(rows),
+                   "tourLinksByProviderFamily": {
+                       fam: sum(x["providerFamily"] == fam for x in rows)
+                       for fam in sorted(REGEX)},
+                   "sourceLinksWithFerrataTextHint": sum(
+                       x["ferrataHintInUrlOrLink"] for x in rows),
+                   "unreviewedSourceLinksWithFerrataTextHint": sum(
+                       x["ferrataHintInUrlOrLink"] and
+                       not x["alreadyVerifiedSourceIdInG2Registry"] for x in rows),
                    "alreadyPresentOfficialG2SourceDocs": sum(
                        x["alreadyVerifiedSourceIdInG2Registry"] for x in rows),
                    "potentialUnreviewedSourceDocs": sum(
