@@ -42,6 +42,7 @@ class AllClimbingDetailsTests(unittest.TestCase):
 
     def test_additive_same_osm_source_tags_can_be_published_en_masse(self):
         old={"id":"osm:relation:40","name":"Falesia","qualityGate":"G0",
+             "sourceKind":"crag",
              "sourceCheckedAt":"2026-11-20T12:00:00+00:00",
              "originalSourceTags":{"climbing:rock":"limestone"},
              "sourceGradeVariants":{}}
