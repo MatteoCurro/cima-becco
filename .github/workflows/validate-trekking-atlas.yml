@@ -123,28 +123,6 @@ jobs:
           python -m unittest discover -s tests -p 'test_import_dbt_official_stages_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_cai_stage_v1.py' -v
           python -m compileall -q scripts/assemble_treks.py
-      - name: Temporary live SAT Perimetro stage 1 PDF source pilot
-        run: |
-          python -m pip install 'pypdf>=5.9,<7.0'
-          python - <<'PY'
-          import sys,json
-          sys.path.insert(0,"scripts")
-          from import_trekking_stage_gpx_v1 import fetch
-          from import_perimetro_sat_pdf_v1 import extract_pdf,stage_from_pdf,run
-          pdf="https://www.sat.tn.it/wp-content/uploads/2022/05/Tappa-1-perimetro-del-trentino.pdf"
-          text=extract_pdf(fetch(pdf,max_bytes=5_500_000))
-          print("PERIMETRO PDF PILOT TEXT",repr(text[:1500]))
-          st=stage_from_pdf(text,pdf,1)
-          print("PERIMETRO PDF PILOT",json.dumps({k:st.get(k) for k in
-                ("sourceStageId","from","to","reportedDistanceKm","reportedDurationMinutes")},ensure_ascii=False))
-          assert st["number"]==1 and st["reportedDistanceKm"]>12
-          # This pilot also tests the 18 Tratte index and discovery controls;
-          # a partial provider block is reported, never treated as G1 coverage.
-          items,issues=run(fetch,max_new_pdfs=1)
-          print("PERIMETRO LIVE SOURCE DISCOVERY",json.dumps({
-             "fetchedStages":len(items.get("perimetro-del-trentino",[])),
-             "issues":issues[:8]},ensure_ascii=False))
-          PY
       - name: Real pilot against every existing route shard (no Overpass)
         run: |
           mkdir -p build/trekking
