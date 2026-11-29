@@ -216,6 +216,9 @@ def process(records, offset, limit, fetcher=fetch_page_with_links, delay=0.2):
             checked_contacts = 0
             if not proof["evidence"]:
                 for link in links[:2]:
+                    if (not public_url(link) or urlparse(link).scheme != "https"
+                            or not same_site(final_url, link)):
+                        continue
                     try:
                         contact = fetcher(link)
                         contact_text, contact_url = contact[:2]
