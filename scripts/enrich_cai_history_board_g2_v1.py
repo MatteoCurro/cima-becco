@@ -20,9 +20,14 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urljoin, urlparse
 from urllib.request import Request, build_opener
 
-from scripts.probe_cai_independent_sites_v1 import (
-    SafeRedirect, MAX_BYTES, normalized, parse_visible, public_url
-)
+try:
+    from scripts.probe_cai_independent_sites_v1 import (
+        SafeRedirect, MAX_BYTES, normalized, parse_visible, public_url
+    )
+except ModuleNotFoundError:
+    from probe_cai_independent_sites_v1 import (
+        SafeRedirect, MAX_BYTES, normalized, parse_visible, public_url
+    )
 
 UA = "CimaBecco-CAI-G2-Editorial/1.0 (+https://www.cimabecco.it)"
 HISTORY_RE = re.compile(r"(?:storia|storiche?|origini|fondazione|chi.siamo|la.sezione|cenni.storici)",
