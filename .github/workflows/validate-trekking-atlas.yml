@@ -160,6 +160,25 @@ jobs:
                     sum(bool(x['detailVerified']) for x in parsed))
           except Exception as exc:
               print('VIA ALPINA UPSTREAM DIAGNOSED',type(exc).__name__,str(exc))
+          from urllib.request import Request,urlopen
+          from urllib.error import HTTPError,URLError
+          options=[
+              "https://r.jina.ai/https://traillegs.app/trails/via-alpina.html",
+              "https://r.jina.ai/http://traillegs.app/trails/via-alpina.html"]
+          for url in options:
+              try:
+                  req=Request(url,headers={"User-Agent":"Mozilla/5.0",
+                                          "Accept":"text/plain"})
+                  with urlopen(req,timeout=15) as res:
+                      raw=res.read(2_000_001)
+                      snippet=raw.decode('utf-8','replace')
+                      print('VIA ALPINA RENDERED TRANSPORT',url,'status',res.status,
+                            'len',len(raw),'headingMatches',
+                            len(re.findall(r"(?m)^#{0,5}\\s*(?:VA[1-3]\\s+)?Stage\\s+\\d+",snippet,re.I)),
+                            'sourceURL',('traillegs.app/trails/via-alpina.html' in snippet),
+                            'preview',repr(snippet[:340]))
+              except Exception as exc:
+                  print('VIA ALPINA RENDERED TRANSPORT ERROR',url,type(exc).__name__,str(exc))
           PY
       - name: Real pilot against every existing route shard (no Overpass)
         run: |
