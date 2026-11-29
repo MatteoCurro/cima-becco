@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/probe_cai_independent_sites_v1.py'
+      - 'scripts/merge_cai_published_g2_proofs_v1.py'
       - 'scripts/aggregate_cai_site_evidence_v1.py'
       - 'tests/test_probe_cai_independent_sites_v1.py'
       - '.github/workflows/cai-national-g1-site-evidence-v1.yml'
@@ -69,6 +70,7 @@ jobs:
         run: |
           python scripts/probe_cai_independent_sites_v1.py \
             --g0 build/cai-national-g0/normalized.json \
+            --skip-published public/data/atlas/cai-organizations-v1.json \
             --offset ${{ matrix.offset }} \
             --limit 50 \
             --output build/cai-g1-site-shards/shard-${{ matrix.offset }}/result.json
