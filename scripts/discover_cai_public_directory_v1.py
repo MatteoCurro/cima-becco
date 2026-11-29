@@ -209,6 +209,34 @@ def parse_html(html, *, checked_at, source_mode="official_html"):
     }
 
 
+def pager_ui_diagnostics(html):
+    """Restricted public-DOM control metadata; no search values or raw HTML."""
+    soup = BeautifulSoup(html, "html.parser")
+    buttons = []
+    for tag in soup.find_all(["button", "a"]):
+        label = cleaned(tag.get_text(" ", strip=True))
+        aria = cleaned(tag.get("aria-label") or "")
+        role = cleaned(tag.get("role") or "")
+        classes = [str(x)[:60] for x in tag.get("class", [])][:8]
+        title = cleaned(tag.get("title") or "")
+        meta = " ".join([label, aria, title, " ".join(classes)]).casefold()
+        pager_hint = any(x in meta for x in (
+            "pagin", "next", "previous", "avanti", "indietro",
+            "successiv", "precedent", "load more", "mostra altr", "carica altr"
+        ))
+        if tag.name == "button" or pager_hint:
+            buttons.append({
+                "tag": tag.name, "text": label[:65], "ariaLabel": aria[:100],
+                "title": title[:80], "role": role[:35], "classes": classes,
+                "disabled": tag.has_attr("disabled"),
+                "hrefPath": (urlparse(urljoin(DIRECTORY, tag.get("href"))).path
+                             if tag.name == "a" and tag.get("href") else None),
+                "pagerCandidate": pager_hint
+            })
+    return {"buttonCount": len([x for x in buttons if x["tag"] == "button"]),
+            "controls": buttons[:110], "truncated": len(buttons) > 110}
+
+
 def get_html(*, browser=False):
     if browser:
         # Browser executes publicly delivered page JS; never adds credentials,
@@ -248,6 +276,8 @@ def main():
     ap.add_argument("--browser", action="store_true",
                     help="Render the normal public website UI (one page; no login)")
     ap.add_argument("--output", default="build/cai-public-directory-v1/candidates.json")
+    ap.add_argument("--diagnose-pager", action="store_true",
+                    help="Stage public page button/navigation metadata without raw HTML")
     args = ap.parse_args()
     if args.html and args.browser:
         ap.error("Choose offline HTML or browser")
@@ -263,6 +293,9 @@ def main():
                      source_mode=mode)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if args.diagnose_pager:
+        controls = output.with_name("pager-controls.json")
+        controls.write_text(json.dumps(pager_ui_diagnostics(html), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps({"reportedResultCount": doc["reportedResultCount"],
                       "quality": doc["quality"]}, ensure_ascii=False))
     if not doc["quality"]["sourceAccessibleWithCards"] or doc["quality"]["collisions"]:
