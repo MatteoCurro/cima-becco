@@ -103,7 +103,9 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
           <DetailSectionHeading kicker="01 / LA FERRATA" title="Caratteristiche e contesto"/>
           <p>{entry.description}</p>
           <DetailFacts rows={[
-            {label:'Grado tecnico riportato dalla fonte',value:entry.technicalDifficulty.sourceGradeVerbatim+' · '+entry.technicalDifficulty.sourceLabel},
+            {label:'Grado tecnico ferrata · originale',value:entry.technicalDifficulty.originalValue+' · '+entry.technicalDifficulty.sourceLabel},
+            ...(entry.technicalDifficulty.sourceGradeVerbatim!==entry.technicalDifficulty.originalValue
+              ?[{label:'Altra classificazione della fonte',value:entry.technicalDifficulty.sourceGradeVerbatim.split(' ').at(-1)+' · scala distinta'}]:[]),
             {label:'Scala dichiarata',value:entry.technicalDifficulty.originalScale},
             {label:'Distanza dell’intero giro',value:formatted(tourValue(entry,'distanceKm'),1)+' km (non sviluppo tecnico)'},
             {label:'Salita e discesa dell’intero giro',value:formatted(tourValue(entry,'gainM'))+' m / '+formatted(tourValue(entry,'lossM'))+' m'},
