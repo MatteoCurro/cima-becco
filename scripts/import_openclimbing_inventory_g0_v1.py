@@ -13,6 +13,7 @@ from collections import Counter,defaultdict
 from datetime import datetime,timezone
 from pathlib import Path
 import json
+import re
 import sqlite3
 if __package__:
     from .import_openclimbing_sqlite_routes_v1 import (
