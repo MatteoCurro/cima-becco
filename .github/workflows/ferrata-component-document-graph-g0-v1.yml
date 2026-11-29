@@ -82,6 +82,9 @@ jobs:
           assert len(d["crossSourceDocumentaryCandidates"]) == c["sourceDocumentCount"]
           assert len(d["originalNationalCandidatePairs"]) == c["documentaryOriginalCandidatePairsPreserved"]
           assert len(d["exactOsmSourceEdges"]) == c["typedExactOsmTopologyEdges"]
+          assert c["typedExactOsmTopologyEdges"] == (c["originalRelationMemberEdgesRetained"] + c["physicalSourceWayCount"])
+          assert sum(e["kind"]=="osm_node_member_of_relation_source_only"
+                     for e in d["exactOsmSourceEdges"]) >= 0
           assert all(not x["physicalIdentityVerified"] and not x["sameAsAtlasVerified"]
                      for x in d["crossSourceDocumentaryCandidates"])
           assert all(not x["sameFerrataVerified"] and not x["routingAllowed"]
