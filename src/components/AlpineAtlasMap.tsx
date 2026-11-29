@@ -185,7 +185,13 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],onNaturalSelect,nat
       map.addLayer({id:'cb-atlas-natural-pins',type:'circle',source:'cb-atlas-natural',
         filter:['!',['has','point_count']],
         paint:{'circle-radius':['interpolate',['linear'],['zoom'],7,7,13,11],
-          'circle-color':'#e4ffbe','circle-stroke-color':'#173f30','circle-stroke-width':2.5}});
+          // Exact source roles: route points have a different pictogram colour
+          // from their crag/area parent; all other Atlas types keep prior styling.
+          'circle-color':['match',['get','subtype'],
+            'route','#f4b885','crag','#d8f28b','area','#a8e1d0','#e4ffbe'],
+          'circle-stroke-color':['match',['get','subtype'],
+            'route','#69422d','crag','#173f30','area','#2a6661','#173f30'],
+          'circle-stroke-width':2.5}});
       map.addLayer({id:'cb-atlas-natural-label',type:'symbol',source:'cb-atlas-natural',
         filter:['!',['has','point_count']],minzoom:11,
         layout:{'text-field':['get','name'],'text-font':['Noto Sans Bold'],
