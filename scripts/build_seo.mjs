@@ -48,7 +48,7 @@ if (!existsSync(DIST)) {
   process.exit(1);
 }
 // Start from the app alone, so a second run does not count its own pages.
-for (const dir of ['place', 'country', 'route', 'cime', 'passi', 'laghi', 'ferrate']) rmSync(join(DIST, dir), { recursive: true, force: true });
+for (const dir of ['place', 'country', 'route', 'cime', 'passi', 'laghi', 'ferrate', 'falesie']) rmSync(join(DIST, dir), { recursive: true, force: true });
 
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const venues = readJson(join(DATA, 'venues.json')).venues;
@@ -418,6 +418,23 @@ const crumbs = (items) =>
 const breadcrumbLd = (items) => ({
   '@type': 'BreadcrumbList',
   itemListElement: [['Cima Becco', `${SITE}/`], ...items].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, ...(item ? { item } : {}) })),
+});
+
+// A navigable catalogue landing, but NO canonical climbing-area dossier or SEO
+// until individual G2 identity, facts and media pass the canonical quality gate.
+page({
+  path:'falesie/',
+  title:'Falesie e aree di arrampicata · Censimento G0 · Cima Becco',
+  description:'Mappa consultabile dei record di fonte sulle aree di arrampicata: posizioni indicative, caratteristiche dichiarate e provenienza. Nessuna certificazione degli accessi.',
+  noindex:true,
+  jsonLd:{'@context':'https://schema.org','@type':'CollectionPage',
+    name:'Falesie e aree di arrampicata · censimento fonte G0',
+    url:SITE+'/falesie/'},
+  body:crumbs([['Falesie e aree di arrampicata',null]])+
+    '<div class="cima-seo-eyebrow">CIMA BECCO · CENSIMENTO DI FONTE · NOINDEX</div>'+
+    '<h1>Falesie e aree di arrampicata</h1>'+
+    '<p>La mappa interattiva censisce esclusivamente record OpenStreetMap/OpenBeta con coordinate documentate e attributi della fonte. Non sono indicati accessi sicuri, vie verificate o perimetri ufficiali.</p>'+
+    '<p><a href="'+SITE+'/#falesie">Apri la mappa e filtra il catalogo</a></p>'
 });
 
 function placePage({ slug, name, lat, lng, heightM, kind, country, countryCode, text, photo, routesHere }) {
