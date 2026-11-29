@@ -52,6 +52,24 @@ class PeaceTrailTests(unittest.TestCase):
         self.assertEqual(count,26)
         self.assertEqual(len(seen),26)
 
+    def test_seventh_article_keeps_unique_original_stage34_with_alternative_link_text(self):
+        article=next(a for a in DATA["articles"] if a["trattaNumber"]==7)
+        special=article["sourceExceptionalTour"]["sourceUrl"]
+        html=article_html(article).decode("utf-8")
+        invalid=f"https://www.visittrentino.info/it/guida/tour/sentiero-della-pace-34-dal-rifugio-uno-al-rifugio-due_tour_40034"
+        self.assertIn(invalid,html)
+        html=html.replace(
+            f'<a href="{invalid}">Scopri il percorso</a>',
+            f'<a href="{special}">Scheda dell’itinerario</a>')
+        sourced=pace.official_article_links(html.encode("utf-8"),article)
+        self.assertEqual([r["number"] for r in sourced],[32,33,34])
+        self.assertEqual(sourced[-1]["sourceUrl"],special)
+        # A plain mention of the original ID without a real link is NOT
+        # sufficient to fabricate the third source record.
+        missing=html.replace(f'href="{special}"',f'data-source="{special}"')
+        with self.assertRaisesRegex(ValueError,"found 2"):
+            pace.official_article_links(missing.encode("utf-8"),article)
+
     def test_single_original_tour_detail_has_source_title_and_technical_facts(self):
         row=DATA["firstStages"][0]
         stage=pace.stage_facts(stage_html(row),row)
