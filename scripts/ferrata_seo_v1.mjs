@@ -110,7 +110,9 @@ export function renderFerrataSeo({release,page,escape,crumbs,breadcrumbLd,site})
           '<p>'+escape(e.description)+'</p>'+
           '<div class="cima-seo-tags"><span>GRADO '+escape(grade(e))+'</span><span>'+escape(e.technicalDifficulty.originalScale)+'</span></div>'+
           '<dl class="cima-seo-details">'+[
-            ['Difficoltà dichiarata',e.technicalDifficulty.sourceGradeVerbatim+' · '+e.technicalDifficulty.sourceLabel],
+            ['Difficoltà ferrata · grado originale',grade(e)+' · '+e.technicalDifficulty.sourceLabel],
+            ...(e.technicalDifficulty.sourceGradeVerbatim!==grade(e)
+              ?[['Altra classificazione della fonte',e.technicalDifficulty.sourceGradeVerbatim.split(' ').at(-1)+' · scala distinta']]:[]),
             ['Distanza giro',fmt(numeric(e,'distanceKm'),1)+' km'],
             ['Durata giro',minuteText(numeric(e,'durationMin'))],
             ['Salita giro',fmt(numeric(e,'gainM'))+' m'],
