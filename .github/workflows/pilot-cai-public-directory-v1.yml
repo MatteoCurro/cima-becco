@@ -46,7 +46,7 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Render only the official public CAI directory homepage
         run: |
-          python scripts/discover_cai_public_directory_v1.py --browser \
+          python scripts/discover_cai_public_directory_v1.py --browser --diagnose-pager \
             --output build/cai-public-directory-v1/official-browser-candidates.json
       - name: Verify no hidden full-catalog claims or unsourced map pins
         run: |
