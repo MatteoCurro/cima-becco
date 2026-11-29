@@ -432,6 +432,32 @@ def _stage_endpoint_lodging(row, places):
             "overnightSuitabilityVerified":False,
             "identityMatchingRule":"exact_unique_official_place_name" if hit else None,
         })
+    # Additional accommodation names are transcribed from the *same* source
+    # stage, never selected by nearest geographic distance. An unrecognized
+    # name stays source-only; a known atlas object must match uniquely.
+    marked={norm(x) for x in row.get("sourceEmergencyOnlyShelters",[])}
+    alternative=norm(row.get("sourceAlternativeEnd") or "")
+    already={norm(x["name"]) for x in output}
+    for name in row.get("sourceNamedAccommodations",[]):
+        if not name or norm(name) in already:
+            continue
+        already.add(norm(name))
+        first=norm(name).split(" ")[0]
+        kind=first if first in ("rifugio","bivacco") else "struttura"
+        matches=by_name.get((norm(name),kind),[]) if kind in ("rifugio","bivacco") else []
+        hit=matches[0] if len(matches)==1 else None
+        role=("emergency_shelter_only" if norm(name) in marked else
+              "route_side_alternative" if alternative==norm(name) else
+              "explicit_source_stage_accommodation")
+        output.append({
+            "name":name,"kind":kind,"role":role,
+            "sourceRelation":"explicitly_named_in_this_source_stage_not_proximity",
+            "sourceUrl":row["sourceUrl"],
+            "verifiedAtlasPlaceLink":_linked_place_path(hit) if hit else None,
+            "isLiveAvailabilityConfirmed":False,
+            "overnightSuitabilityVerified":False,
+            "identityMatchingRule":"exact_unique_official_place_name" if hit else None,
+        })
     return output
 
 
