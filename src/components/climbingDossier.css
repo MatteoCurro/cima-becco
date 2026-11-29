@@ -41,3 +41,14 @@
   .cb-climb-facts dd{font-size:.9rem}
   .cb-climb-dossier-map{height:245px;min-height:245px}
 }
+
+/* Source-only grade distribution: no mixed-scale grade range or invented grades. */
+.cb-climb-source-note{font-size:.83rem;color:#566b5e;line-height:1.55;margin:0 0 14px}
+.cb-climb-grade-breakdown{max-width:100%;overflow-x:auto;border:1px solid #dce8dd;border-radius:9px}
+.cb-climb-grade-breakdown table{border-collapse:collapse;width:100%;font:500 .85rem/1.45 'Space Grotesk',sans-serif}
+.cb-climb-grade-breakdown th,.cb-climb-grade-breakdown td{
+  padding:9px 12px;text-align:left;border-bottom:1px solid #e2e9e2
+}
+.cb-climb-grade-breakdown th{background:#f3f7f3;color:#45604b;font-weight:700}
+.cb-climb-grade-breakdown th:last-child,.cb-climb-grade-breakdown td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.cb-climb-grade-breakdown tr:last-child td{border-bottom:0}
