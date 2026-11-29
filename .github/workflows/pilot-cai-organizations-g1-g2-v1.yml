@@ -1,0 +1,114 @@
+name: Pilot - CAI organization G1/G2 + board v1
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/build_cai_organizations_g1_g2_v1.py'
+      - 'scripts/import_cai_board_v1.py'
+      - 'tests/test_import_cai_board_v1.py'
+      - 'src/components/CaiOrganizationsPage.tsx'
+      - 'src/App.tsx'
+      - 'scripts/build_seo.mjs'
+      - 'scripts/build_source_credits.mjs'
+      - 'scripts/cai_organization_editorial_evidence_v1.json'
+      - 'scripts/cai_organization_verified_feeds_v1.json'
+      - 'tests/test_build_cai_organizations_g1_g2_v1.py'
+      - '.github/workflows/pilot-cai-organizations-g1-g2-v1.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cai-organizations-g1-g2-v1-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: CAI G1/G2 strict QA
+        run: |
+          python -m py_compile scripts/build_cai_organizations_g1_g2_v1.py scripts/import_cai_board_v1.py
+          python -m unittest discover -s tests -p 'test_build_cai_organizations_g1_g2_v1.py' -v
+          python -m unittest discover -s tests -p 'test_import_cai_board_v1.py' -v
+
+  veneto-three-real:
+    needs: offline
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read CAI keyed official section sources, three source-published codes
+        run: |
+          python scripts/import_cai_organizations_v1.py --dry-run --limit 3 \
+            --output build/cai-organizations-g0-v1
+      - name: Acquire bounded official RSS news feed metadata for Mestre and Vicenza
+        run: |
+          python scripts/import_cai_board_v1.py \
+            --registry scripts/cai_organization_verified_feeds_v1.json \
+            --limit 2 --output build/cai-board-v1/feeds.json
+      - name: Resolve vetted historical/official sources into G1/G2 staging
+        run: |
+          python scripts/build_cai_organizations_g1_g2_v1.py \
+            --g0 build/cai-organizations-g0-v1/normalized.json \
+            --board-snapshot build/cai-board-v1/feeds.json \
+            --output build/cai-organizations-g1-g2/cai-organizations-v1.json
+      - name: Assert CAI ID, G2 verified editorial and no speculative media/relations
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          release=json.loads(Path('build/cai-organizations-g1-g2/cai-organizations-v1.json').read_text())
+          assert release['isPublished'] is False
+          feed=json.loads(Path('build/cai-board-v1/feeds.json').read_text())
+          assert feed['acceptedFeeds']==2,feed
+          assert feed['rejectedFeeds']==0,feed
+          assert len(release['entities'])==3, release['stats']
+          indexed={o['organizationId']:o for o in release['entities']}
+          assert set(indexed)=={'org:cai:sezione:9220008',
+                                'org:cai:sezione:9220021',
+                                'org:cai:sezione:9220004'},indexed.keys()
+          for org in indexed.values():
+            assert org['quality']['gate']=='G2',org['quality']
+            assert org['quality']['seoIndexable'] is True
+            assert org['relations']==org['media']==org['boardItems']==[]
+            assert len(org['boardLinks'])>=2
+            assert org['facts'].get('foundationYearReported'),org['name']
+          assert indexed['org:cai:sezione:9220008']['facts']['foundationYearReported']['value']==1908
+          assert indexed['org:cai:sezione:9220021']['facts']['foundationYearReported']['value']==1927
+          assert indexed['org:cai:sezione:9220004']['facts']['foundationYearReported']['value']==1875
+          print('G2 proof-of-concept accepted, public catalog NOT modified.')
+          PY
+      - name: Upload underlying G0 audit for schema/identity mismatches
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cai-organizations-veneto-three-g0-review
+          path: build/cai-organizations-g0-v1/
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Upload bounded official RSS board artifacts for audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cai-organizations-veneto-official-rss-review
+          path: build/cai-board-v1/
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Upload isolated G1/G2 quality artifacts only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cai-organizations-veneto-three-g1-g2-review
+          path: build/cai-organizations-g1-g2/
+          retention-days: 14
+          if-no-files-found: warn

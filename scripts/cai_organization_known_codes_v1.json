@@ -4,5 +4,69 @@
     "codice": "9220008",
     "expectedName": "Padova",
     "evidenceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220008&tipo=sezione"
+  },
+  {
+    "tipo": "sezione",
+    "codice": "9220021",
+    "expectedName": "MESTRE",
+    "evidenceUrl": "https://www.cai.it/wp-content/uploads/2024/11/Impaginato-Bilancio-WEB-pagine-singole.pdf",
+    "historicalReferenceYear": 2023,
+    "note": "Published CAI code; current identity must match the official keyed CAI response"
+  },
+  {
+    "tipo": "sezione",
+    "codice": "9220004",
+    "expectedName": "VICENZA",
+    "evidenceUrl": "https://www.cai.it/wp-content/uploads/2024/11/Impaginato-Bilancio-WEB-pagine-singole.pdf",
+    "historicalReferenceYear": 2023,
+    "note": "Published CAI code; current identity must match the official keyed CAI response"
+  },
+  {
+    "tipo": "sezione",
+    "codice": "9220003",
+    "expectedName": "VERONA",
+    "evidenceUrl": "https://www.cai.it/wp-content/uploads/2024/11/Impaginato-Bilancio-WEB-pagine-singole.pdf",
+    "historicalReferenceYear": 2023,
+    "note": "Published CAI code; current identity must match the official keyed CAI response"
+  },
+  {
+    "tipo": "sezione",
+    "codice": "9220005",
+    "expectedName": "VENEZIA",
+    "evidenceUrl": "https://www.cai.it/wp-content/uploads/2024/11/Impaginato-Bilancio-WEB-pagine-singole.pdf",
+    "historicalReferenceYear": 2023,
+    "note": "Published CAI code; current identity must match the official keyed CAI response"
+  },
+  {
+    "tipo": "sezione",
+    "codice": "9220009",
+    "expectedName": "TREVISO",
+    "evidenceUrl": "https://www.cai.it/wp-content/uploads/2024/11/Impaginato-Bilancio-WEB-pagine-singole.pdf",
+    "historicalReferenceYear": 2023,
+    "note": "Published CAI code; current identity must match the official keyed CAI response"
+  },
+  {
+    "tipo": "sezione",
+    "codice": "9220019",
+    "expectedName": "MONTEBELLUNA",
+    "evidenceUrl": "https://www.cai.it/wp-content/uploads/2024/11/Impaginato-Bilancio-WEB-pagine-singole.pdf",
+    "historicalReferenceYear": 2023,
+    "note": "Published CAI code; current identity must match the official keyed CAI response"
+  },
+  {
+    "tipo": "sezione",
+    "codice": "9220052",
+    "expectedName": "ODERZO",
+    "evidenceUrl": "https://www.cai.it/wp-content/uploads/2024/11/Impaginato-Bilancio-WEB-pagine-singole.pdf",
+    "historicalReferenceYear": 2023,
+    "note": "Published CAI code; current identity must match the official keyed CAI response"
+  },
+  {
+    "tipo": "sezione",
+    "codice": "9220055",
+    "expectedName": "MIRANO",
+    "evidenceUrl": "https://www.cai.it/wp-content/uploads/2024/11/Impaginato-Bilancio-WEB-pagine-singole.pdf",
+    "historicalReferenceYear": 2023,
+    "note": "Published CAI code; current identity must match the official keyed CAI response"
   }
 ]

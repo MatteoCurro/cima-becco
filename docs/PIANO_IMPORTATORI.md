@@ -10,6 +10,7 @@
 
 **Specifica dati superiore:** [Bibbia canonica §34](MODELLO_METADATI_E_LAYOUT.md) per \`organization\`, gerarchie, proprietà e palestre; [Bibbia Community](COMMUNITY_PROFILI_E_SOCIAL.md) per rivendicazioni gratuite, calendario, diario d'arrampicata, privacy e contribuzioni. **Una organizzazione CAI o FASI non è automaticamente una sede sportiva, un rifugio o una persona; un record di fonte non è una scheda G2.**
 
+**Sviluppo CAI G0→G1/G2 isolato (29/11/2026, PR #102 → PR #109):** il pilot Padova con codice 9220008 ha superato l'acquisizione e i test reali (#46225108404). La sonda degli endpoint `cai-section/v2` sul runner restituisce 403 su elenco, dettagli e sottosezioni (#46225401233); REST v2 non è la base dell'import nazionale. È stata identificata una [tabella CAI ufficiale 2023 con codice/nome/regione](https://www.cai.it/wp-content/uploads/2024/11/Impaginato-Bilancio-WEB-pagine-singole.pdf). Parser storico e riconciliazione via legacy API per codici **pubblicati nel PDF** sono in pilot read-only. Nel primo lotto G1/G2 sono inclusi Padova, Mestre e Vicenza, con fonti sui siti sezionali e bacheche ufficiali; immagini non licenziate e associazioni arbitrarie di rifugi restano escluse. Il numero nazionale di G1/G2 va letto solo dal report reale, mai assunto dalla conta 2023. Pubblicazione e schedule rimangono separate e bloccate dai quality gate.
 ### Fonti effettivamente esaminate — e livello di prova
 
 | Fonte, URL e prova | Campi constatati / modalità | Stato, limiti, uso |

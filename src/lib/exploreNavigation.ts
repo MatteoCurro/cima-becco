@@ -1,9 +1,9 @@
 import { homeHref } from './navigation';
 
 /** Sorgente unica delle categorie: menu, tab, URL e future estensioni. */
-export type ExploreKind = 'routes'|'peaks'|'passi'|'laghi'|'rifugi'|'bivacchi'|'paesi'|'trekking'|'falesie'|'palestre';
+export type ExploreKind = 'routes'|'peaks'|'passi'|'laghi'|'rifugi'|'bivacchi'|'paesi'|'trekking'|'falesie'|'palestre'|'sezioni-cai';
 export const EXPLORE_CATEGORIES: ReadonlyArray<{
-  id:ExploreKind;label:string;menuLabel:string;hash:string;enabled:boolean;group:'Percorsi'|'Luoghi'|'Arrampicata';
+  id:ExploreKind;label:string;menuLabel:string;hash:string;enabled:boolean;group:'Percorsi'|'Luoghi'|'Arrampicata'|'Organizzazioni';
 }> = [
   {id:'routes',label:'Sentieri',menuLabel:'Sentieri e ferrate',hash:'routes',enabled:true,group:'Percorsi'},
   {id:'trekking',label:'Trekking',menuLabel:'Trekking e Alte Vie',hash:'atlante/trekking',enabled:true,group:'Percorsi'},
@@ -15,8 +15,9 @@ export const EXPLORE_CATEGORIES: ReadonlyArray<{
   {id:'paesi',label:'Paesi',menuLabel:'Paesi di montagna',hash:'paesi',enabled:true,group:'Luoghi'},
   {id:'falesie',label:'Falesie',menuLabel:'Falesie',hash:'falesie',enabled:false,group:'Arrampicata'},
   {id:'palestre',label:'Palestre',menuLabel:'Palestre di arrampicata',hash:'palestre',enabled:false,group:'Arrampicata'},
+  {id:'sezioni-cai',label:'Sezioni CAI',menuLabel:'Sezioni CAI · corsi e notizie',hash:'sezioni-cai',enabled:false,group:'Organizzazioni'},
 ];
-export const exploreGroups = (['Percorsi','Luoghi','Arrampicata'] as const).map(title=>({
+export const exploreGroups = (['Percorsi','Luoghi','Arrampicata','Organizzazioni'] as const).map(title=>({
   title,items:EXPLORE_CATEGORIES.filter(category=>category.group===title).map(category=>({
     label:category.menuLabel,href:category.enabled?homeHref(category.hash):null,
   })),
