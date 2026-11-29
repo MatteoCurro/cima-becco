@@ -52,7 +52,7 @@ describe('Cortina: 26 G0 source-document views and zero inferred ferrata identit
     for(const d of cortinaSourceDocuments){
       expect(d.sourceRegionalContext).toBe('Cortina Dolomiti · raccolta ufficiale');
       expect(d.sourceUrl.startsWith('https://cortina.dolomiti.org/it/vie-ferrate/')).toBe(true);
-      expect(d.namedPlaceMentions.every(p=>p.sourceRole===undefined)).toBe(true);
+      expect(d.namedPlaceMentions.every(p=>['tour_start','tour_end','source_named_support_place'].includes(p.role))).toBe(true);
     }
   });
 });
