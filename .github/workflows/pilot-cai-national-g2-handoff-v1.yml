@@ -1,0 +1,86 @@
+name: Pilot - CAI 533 verified G0 to national G2 handoff
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/pilot-cai-national-g2-handoff-v1.yml'
+      - 'scripts/validate_cai_national_g2_handoff_v1.py'
+      - 'tests/test_validate_cai_national_g2_handoff_v1.py'
+  workflow_dispatch:
+    inputs:
+      g0_run_id:
+        description: "Succeeded full CAI 533 G0 run with normalized.json and report.json"
+        required: true
+        default: "46240238608"
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: cai-national-g2-handoff-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test immutable G0, G1 noindex and evidence-only G2
+        run: |
+          python -m py_compile scripts/validate_cai_national_g2_handoff_v1.py
+          python -m unittest discover -s tests -p 'test_validate_cai_national_g2_handoff_v1.py' -v
+          python -m unittest discover -s tests -p 'test_build_cai_organizations_g1_g2_v1.py' -v
+
+  national-g2-stage:
+    needs: offline
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Load only the completed official 533 G0 QA artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: cai-current-533-g0-national-qa-and-g2-gaps
+          run-id: ${{ inputs.g0_run_id || '46240238608' }}
+          repository: MatteoCurro/cima-becco
+          github-token: ${{ github.token }}
+          path: build/cai-national-g0-source
+      - name: Promote individually vetted records to unpublished G1/G2 staging
+        run: |
+          python scripts/build_cai_organizations_g1_g2_v1.py \
+            --g0 build/cai-national-g0-source/normalized.json \
+            --evidence scripts/cai_organization_editorial_evidence_v1.json \
+            --output build/cai-national-g2-handoff/staging.json
+      - name: Check complete identities and generate national review packs
+        run: |
+          python scripts/validate_cai_national_g2_handoff_v1.py \
+            --g0 build/cai-national-g0-source/normalized.json \
+            --report build/cai-national-g0-source/report.json \
+            --staging build/cai-national-g2-handoff/staging.json \
+            --output build/cai-national-g2-handoff/review-queue.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('build/cai-national-g2-handoff/review-queue.json').read_text())
+          assert d['verifiedG0'] == 533
+          assert d['stagedG2'] >= 3
+          assert d['stagedG1'] + d['stagedG2'] + d['heldForEvidence'] == 533
+          assert d['seoPublicationAuthorized'] is False
+          print('CAI national G2 staging integrity confirmed; no publishing.')
+          PY
+      - name: Retain G2 staging and review queue exclusively as a QA artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cai-national-533-g2-handoff-review-only
+          path: build/cai-national-g2-handoff/
+          retention-days: 14
+          if-no-files-found: warn
