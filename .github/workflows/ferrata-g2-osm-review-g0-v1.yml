@@ -3,8 +3,10 @@ name: Ferrate - official G2 to OSM name-only crosswalk review G0
 on:
   push:
     branches:
+      - main
       - 'feat/ferrata-osm-g2-identity-review-*'
     paths:
+      - 'public/data/atlas/ferrata-dossiers-v1.json'
       - 'scripts/audit_ferrata_official_osm_name_review_g0_v1.py'
       - 'tests/test_audit_ferrata_official_osm_name_review_g0_v1.py'
       - '.github/workflows/ferrata-g2-osm-review-g0-v1.yml'
