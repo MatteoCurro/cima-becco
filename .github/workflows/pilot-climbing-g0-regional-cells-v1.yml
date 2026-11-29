@@ -1,0 +1,69 @@
+name: Climbing G0 - independent regional OSM cell pilot
+
+on:
+  pull_request:
+    paths:
+      - scripts/release_climbing_sources_g0_v1.py
+      - tests/test_release_climbing_sources_g0_v1.py
+      - scripts/import_climbing_coverage_g0_v1.py
+      - .github/workflows/pilot-climbing-g0-regional-cells-v1.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: climbing-regional-cell-pilot-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  source-cells:
+    strategy:
+      fail-fast: false
+      matrix:
+        cell: [cadore, brenta, gran_paradiso]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run one bounded OSM cell without publication
+        run: |
+          python scripts/import_climbing_coverage_g0_v1.py \
+            --source osm \
+            --cells "${{ matrix.cell }}" \
+            --max-cells 1 \
+            --openbeta-pages 0 \
+            --require-complete \
+            --output "build/climbing-pilot-${{ matrix.cell }}"
+      - name: Audit only source-backed alpine G0 identifiers and coordinates
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("build/climbing-pilot-${{ matrix.cell }}")
+          r=json.loads((p/"report.json").read_text())
+          d=json.loads((p/"normalized.json").read_text())
+          assert r["requestedOsmCells"] == ["${{ matrix.cell }}"],r
+          assert r["coverageCompleteForRequestedBatches"] and not r["sourceBatchFailures"],r
+          assert r["normalizedG0"] == len(d["records"]) and r["normalizedG0"] >= 1,r
+          assert r["crossProviderMerges"] == r["publishedG1"] == r["publishedG2"] == r["seoPagesCreated"] == 0,r
+          assert all(x["id"].startswith("osm:") and x["quality"]["gate"]=="G0"
+                     and x["quality"]["publishable"] is False
+                     and x["slug"] is None for x in d["records"])
+          print("Source cell accepted:", "${{ matrix.cell }}", r["normalizedG0"])
+          PY
+      - name: Retain minimal source audit without any publication
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: climbing-g0-regional-${{ matrix.cell }}
+          path: |
+            build/climbing-pilot-${{ matrix.cell }}/report.json
+            build/climbing-pilot-${{ matrix.cell }}/review.json
+            build/climbing-pilot-${{ matrix.cell }}/source-manifest.json
+            build/climbing-pilot-${{ matrix.cell }}/normalized.json
+          if-no-files-found: warn
+          retention-days: 14
