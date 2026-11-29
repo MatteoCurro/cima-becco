@@ -52,7 +52,25 @@ def jsonfile(path, schema):
     return d
 
 
-def candidate_spatial(externals, candidates, nearest_count=8):
+def candidate_spatial(externals, candidates, nearest_count=8, osm_crags=()):
+    # Source-id crosswalk retains every original crag name, including names
+    # beyond the first 36 display-only names in large candidate clusters.
+    crag_to_site = {sid:c["id"] for c in candidates
+                    for sid in c["sourceCragIds"]}
+    names = defaultdict(set)
+    for c in candidates:
+        for value in ([c.get("nameCandidate")] + c.get("sourceCragNames",[])):
+            key=norm(value)
+            if len(key)>=6:
+                names[key].add(c["id"])
+    for raw in osm_crags:
+        if raw.get("sourceKind")!="crag":
+            continue
+        key=norm(raw.get("name"))
+        sid=raw.get("id")
+        if len(key)>=6 and sid in crag_to_site:
+            names[key].add(crag_to_site[sid])
+    by_candidate = {c["id"]:c for c in candidates}
     import numpy as np
     from sklearn.neighbors import BallTree
     coords=np.radians([[c["coordinates"]["lat"],c["coordinates"]["lng"]]
@@ -67,8 +85,32 @@ def candidate_spatial(externals, candidates, nearest_count=8):
               "externalPoint":p,"sourceUrl":ext["sourceUrl"],"candidates":[],
               "suggestedCandidateId":None,"decision":"unresolved",
               "sourceEvidenceOnly":True}
-        if not p or not ext.get("name"):
-            item["decision"]="missing_external_geo_or_name"
+        if not ext.get("name"):
+            item["decision"]="missing_external_name"
+            counter[item["decision"]]+=1
+            matched.append(item)
+            continue
+        if not p:
+            group_ids=sorted(names.get(norm(ext["name"]),[]))
+            if len(group_ids)==1:
+                candidate=by_candidate[group_ids[0]]
+                item["decision"]="unique_osm_name_without_external_coordinates_review"
+                item["suggestedCandidateId"]=candidate["id"]
+                item["osmDerivedLocationProposal"]={
+                    "point":candidate["coordinates"],
+                    "source":"osm_crag_cluster_representative",
+                    "notExternalGps":True,
+                    "notVerifiedSameAs":True}
+                item["candidates"]=[{
+                    "candidateId":candidate["id"],
+                    "bestNameScore":1.0,
+                    "distanceToSiteRepresentativeM":None,
+                    "nameMatchType":"exact_normalized_osm_crag_name",
+                    "cragCount":candidate["cragCount"]}]
+            else:
+                item["decision"]=("ambiguous_osm_name_without_external_coordinates"
+                    if group_ids else "unlocated_source_name_no_osm_match")
+                item["candidateNameMatches"]=group_ids[:12]
             counter[item["decision"]]+=1
             matched.append(item)
             continue
@@ -154,7 +196,7 @@ def reference_pairs(externals, second, *, nearest_count=5):
     return proposals
 
 
-def crosswalk(source, first, second):
+def crosswalk(source, first, second, osm_crags=()):
     if (source.get("licenseStatus")!="not_verified_no_publication"
             or source.get("canonicalSitesCreated")!=0
             or source.get("seoIndexable") is not False):
@@ -166,7 +208,7 @@ def crosswalk(source, first, second):
         raise ValueError("Incomplete national source or first/second pass")
     if len({e["sourceId"] for e in ext})!=len(ext):
         raise ValueError("Duplicate external source identity")
-    matched,metrics=candidate_spatial(ext,groups)
+    matched,metrics=candidate_spatial(ext,groups,osm_crags=osm_crags)
     extra=reference_pairs(ext,second)
     by_id={e["sourceId"]:e for e in ext}
     rocca=[p for p in extra if "candidate:00340" in p["microclusterIds"]
@@ -187,6 +229,8 @@ def crosswalk(source, first, second):
         "internalSourceCrags":first["summary"]["cragInputsToClustering"],
         "internalCandidateMicrogroups":len(groups),
         "decisions":metrics,
+        "namesWithoutExternalCoordinatesMatchedToUniqueOsm":metrics.get(
+            "unique_osm_name_without_external_coordinates_review",0),
         "siteMergeProposalsWithExternalNeighbourhood":len(extra),
         "roccaPendiceExternalNameFound":bool(geographic_rocca),
         "roccaPendiceKnownMicrogroupPairFound":bool(rocca),
@@ -213,6 +257,7 @@ def crosswalk(source, first, second):
         },
         "warnings":[
             "Exact/fuzzy name and spatial agreement provides a candidate, not canonical same_as",
+            "OSM-derived coordinates for name-only external records are proposals, NEVER provider GPS",
             "External provider locations may be approximate or point to a district",
             "No routes, descriptions, topos or images from external provider were copied",
             "External database reuse rights not confirmed; no public publication",
@@ -226,6 +271,7 @@ def main():
     p.add_argument("--external",required=True,type=Path)
     p.add_argument("--microgroups",required=True,type=Path)
     p.add_argument("--refinement",required=True,type=Path)
+    p.add_argument("--osm-inventory",required=True,type=Path)
     p.add_argument("--output",required=True,type=Path)
     a=p.parse_args()
     if a.output.exists():
@@ -233,7 +279,12 @@ def main():
     source=jsonfile(a.external,SOURCE_SCHEMA)
     first=jsonfile(a.microgroups,SITES_SCHEMA)
     second=jsonfile(a.refinement,SECOND_SCHEMA)
-    report=crosswalk(source,first,second)
+    original=json.loads(a.osm_inventory.read_text(encoding="utf8"))
+    if (original.get("releaseChannel") !=
+        "CLIMBING_OSM_COMPLETE_SOURCE_INVENTORY_G0_V1" or
+        original.get("recordCount") != len(original.get("records",[]))):
+        raise ValueError("Invalid OSM source inventory")
+    report=crosswalk(source,first,second,osm_crags=original["records"])
     a.output.parent.mkdir(parents=True,exist_ok=True)
     a.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",
                         encoding="utf8")
