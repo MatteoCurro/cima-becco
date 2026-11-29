@@ -10,6 +10,7 @@ import argparse
 from datetime import datetime, timezone
 import json
 from pathlib import Path
+from urllib.parse import urlparse
 
 LIVE_G2_IDS = frozenset({
     "org:cai:sezione:9220008",  # Padova
@@ -92,9 +93,15 @@ def validate_handoff(g0, g0_report, staged, expected_count=533, required_g2=LIVE
     queue = []
     for item in sorted(held, key=lambda x: x["organizationId"]):
         rec = by_id[item["organizationId"]]
-        sites = sorted({w["url"] for w in rec.get("websites", [])
-                        if isinstance(w, dict) and isinstance(w.get("url"), str)
-                        and w["url"].startswith("https://")})
+        # Preserve CAI-declared HTTP and HTTPS site candidates verbatim.
+        # A CAI-listed URL is NOT independently verified or safe to promote.
+        def candidate_site(entry):
+            if not isinstance(entry, dict) or not isinstance(entry.get("url"), str):
+                return False
+            parsed = urlparse(entry["url"])
+            return (parsed.scheme in {"http", "https"} and bool(parsed.hostname)
+                    and parsed.username is None and parsed.password is None)
+        sites = sorted({w["url"] for w in rec.get("websites", []) if candidate_site(w)})
         queue.append({
             "organizationId": rec["organizationId"],
             "name": rec.get("name"),
