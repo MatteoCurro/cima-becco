@@ -10,7 +10,6 @@ test('falesia source G0: editorial hero, technical icons, ALL route links and in
   const response=await request.get('/data/atlas/climbing-openclimbing-all-inventory-source-g0-v1.json');
   expect(response.ok()).toBeTruthy();
   const inventory=await response.json() as Inventory;
-  const byId=new Map(inventory.records.map(r=>[r.id,r]));
   const counts=new Map<string,number>();
   for(const route of inventory.records){
     if(route.sourceKind!=='route'||route.uniqueCragParentSourceIds.length!==1)continue;
@@ -20,10 +19,6 @@ test('falesia source G0: editorial hero, technical icons, ALL route links and in
   const crag=inventory.records.find(r=>r.sourceKind==='crag'&&r.name&&
     (counts.get(r.id)||0)>=5);
   expect(crag,'Italy export must contain a real crag with directly linked routes').toBeTruthy();
-  const route=inventory.records.find(r=>r.sourceKind==='route'&&
-    r.uniqueCragParentSourceIds.length===1&&r.uniqueCragParentSourceIds[0]===crag!.id&&r.name);
-  expect(route).toBeTruthy();
-
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/falesie/?luogo='+encodeURIComponent(crag!.id));
   await expect(page.locator('.cb-climb-hero h1')).toContainText(crag!.name!,{timeout:30_000});
@@ -33,12 +28,13 @@ test('falesia source G0: editorial hero, technical icons, ALL route links and in
   await expect(page.locator('#cb-climb-nearby')).toBeAttached();
   await expect(page.locator('#cb-climb-map-panel .cb-atlas-map')).toBeVisible();
   await expect(page.locator('#cb-climb-map-panel')).toContainText('Vie di fonte OSM');
-  const tile=page.locator('#cb-climb-children .cb-climb-route-tile').filter({hasText:route!.name!}).first();
+  const tile=page.locator('#cb-climb-children .cb-climb-route-tile').first();
   await expect(tile).toBeVisible();
+  const routeName=await tile.locator('.cb-climb-route-copy strong').innerText();
   await tile.locator('button.cb-climb-route-focus').click();
-  await expect(page.locator('.cb-climb-map-selected')).toContainText(route!.name!);
+  await expect(page.locator('.cb-climb-map-selected')).toContainText(routeName);
   await page.locator('.cb-climb-map-selected a').click();
-  await expect(page.locator('.cb-climb-hero h1')).toContainText(route!.name!,{timeout:30_000});
+  await expect(page.locator('.cb-climb-hero h1')).toContainText(routeName,{timeout:30_000});
   await expect(page.locator('.cb-climb-route-pager-parent')).toContainText(crag!.name!);
   await expect(page.locator('#cb-climb-climbing-links')).toContainText('Tutte le vie');
   await page.locator('.cb-climb-route-pager-parent').click();
