@@ -23,7 +23,8 @@ SITES_SCHEMA = "cimabecco.climbing-site-adaptive-candidates.g0.v1"
 SECOND_SCHEMA = "cimabecco.climbing-adaptive-site-refinement.g0.v1"
 EARTH_M = 6371008.8
 STOP = frozenset({"falesia","falesie","parete","pareti","settore","settori",
-                  "arrampicata","climbing","site","crag","rock"})
+                  "arrampicata","climbing","site","crag","rock",
+                  "di","del","dello","della","dei","degli","delle","de","da","la","il","lo"})
 
 
 def norm(value):
