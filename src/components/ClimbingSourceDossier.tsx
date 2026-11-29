@@ -163,8 +163,8 @@ function OsmBody({r,data,scene,places,onMapFocus}:{
         </div>
       </>}
     </ClimbingSection>
-    {hazards.length>0&&<section id="cb-climb-hazards" className="cb-detail-group cb-climb-section">
-      <h2>Segnalazioni tecniche presenti nella fonte</h2>
+    {hazards.length>0&&<ClimbingSection id="cb-climb-hazards" kicker="ATTENZIONE / OSM"
+      title="Segnalazioni tecniche nella fonte" icon="triangle-exclamation">
       <p className="cb-climb-warning">Attenzione: sono tag OpenStreetMap di fonte,
         non avvisi ufficiali aggiornati né una valutazione della sicurezza.
         Verificare sempre condizioni e limitazioni presso enti e gestori.</p>
@@ -172,26 +172,27 @@ function OsmBody({r,data,scene,places,onMapFocus}:{
         <strong>{h.label}</strong>
         <small>{h.reported} · {h.tag}</small>
       </li>)}</ul>
-    </section>}
-    {(sourceAccess||sourceRestriction)&&<section id="cb-climb-access" className="cb-detail-group cb-climb-section">
-      <h2>Accesso e limitazioni riportate</h2>
+    </ClimbingSection>}
+    {(sourceAccess||sourceRestriction)&&<ClimbingSection id="cb-climb-access"
+      kicker="CONDIZIONI DI ACCESSO" title="Accesso e limitazioni riportate" icon="location-dot">
       {sourceAccess&&<p><strong>Tag di accesso:</strong> {sourceAccess}</p>}
       {sourceRestriction&&<p><strong>Restrizione dichiarata:</strong> {sourceRestriction}</p>}
       <p className="cb-climb-warning">Questi tag non attestano apertura, praticabilità,
         autorizzazioni o sicurezza attuali. Consultare i gestori e gli avvisi ufficiali.</p>
-    </section>}
-    {parents.length>0&&<section id="cb-climb-parents" className="cb-detail-group cb-climb-section">
-      <h2>Appartenenza geografica di fonte</h2>
+    </ClimbingSection>}
+    {parents.length>0&&<ClimbingSection id="cb-climb-parents" kicker="GERARCHIA OSM"
+      title="Falesia, parete e area di appartenenza" icon="mountain">
       <ul className="cb-climb-links">{parents.map(p=><li key={p.id}>
         <a href={climbingDossierHref('luogo',p.id)}>{osmName(p)}</a>
         <small>{typeLabel(p.sourceKind)}</small>
       </li>)}</ul>
       {r.uniqueCragParentSourceIds.length>1&&<p className="cb-climb-warning">
         Più falesie candidate: i collegamenti non sono ancora verificati come identità editoriali.</p>}
-    </section>}
+    </ClimbingSection>}
     {(linked.length+uncertain.length+children.length+areas.length)>0&&
-      <section id="cb-climb-children" className="cb-detail-group cb-climb-section">
-        <h2>Struttura e vie documentate</h2>
+      <ClimbingSection id="cb-climb-children" kicker="CATALOGO DELLA PARETE"
+        title="Settori e vie documentate" icon="route"
+        description="Consulta le vie censite e localizzale sulla mappa: ogni via ha una propria scheda.">
         {areas.length>0&&<><h3>Sottoaree di origine</h3><ul className="cb-climb-links">
           {areas.map(p=><li key={p.id}><a href={climbingDossierHref('luogo',p.id)}>{osmName(p)}</a></li>)}
         </ul></>}
@@ -205,10 +206,10 @@ function OsmBody({r,data,scene,places,onMapFocus}:{
         {uncertain.length>0&&<><h3>Altre vie candidate ({fmt(uncertain.length)})</h3>
           <p>Relazioni multiple: non sono conteggiate come vie certe di questa falesia.</p>
           <ClimbingRouteExplorer routes={uncertain} onFocus={onMapFocus}/></>}
-      </section>}
+      </ClimbingSection>}
     {(siblingRoutes.length>0||nearbyCrags.length>0)&&
-      <section id="cb-climb-climbing-links" className="cb-detail-group cb-climb-section">
-        <h2>Collegamenti nell'atlante arrampicata</h2>
+      <ClimbingSection id="cb-climb-climbing-links" kicker="ALTRE VIE E PARETI"
+        title="Continua a esplorare" icon="mountain">
         {siblingRoutes.length>0&&<><h3>Tutte le vie della stessa falesia secondo OSM</h3>
           <ClimbingRouteExplorer routes={scene.siblings} selectedId={r.id} onFocus={onMapFocus}/>
           {primaryParent&&<p><a href={climbingDossierHref('luogo',primaryParent.id)}>
@@ -223,10 +224,10 @@ function OsmBody({r,data,scene,places,onMapFocus}:{
             <small>{fmt(p.distanceKm)} km in linea d'aria</small>
           </li>)}</ul>
         </>}
-      </section>}
+      </ClimbingSection>}
     <NearPlaces lat={r.lat} lng={r.lng} places={places}/>
-    <section id="cb-climb-source" className="cb-detail-group cb-climb-section">
-      <h2>Fonte e aggiornamenti</h2>
+    <ClimbingSection id="cb-climb-source" kicker="PROVENIENZA"
+      title="Fonte, posizione e aggiornamenti" icon="globe">
       <p>Identificativo stabile: <code>{r.id}</code>. OpenStreetMap (ODbL),
         estratto da OpenClimbing. Le coordinate di una relazione possono essere il centro della geometria,
         non l'attacco della via o il parcheggio.</p>
@@ -240,7 +241,7 @@ function OsmBody({r,data,scene,places,onMapFocus}:{
         Gradi di fonte: {Object.entries(r.sourceGradeVariants||{})
           .map(([k,v])=>k.replace('climbing:grade:','')+' '+v).join(' · ')}
       </p>}
-    </section>
+    </ClimbingSection>
   </>;
 }
 function OpenBetaBody({r,places}:{r:ClimbingOpenBetaRoute;places:readonly AlpinePlace[]}){
@@ -262,10 +263,10 @@ function OpenBetaBody({r,places}:{r:ClimbingOpenBetaRoute;places:readonly Alpine
       <p>Località indicate dalla fonte: {Object.values(r.sourceLocationLabels).filter(Boolean).join(' · ')||'Non disponibili'}</p>
     </ClimbingSection>
     {r.point&&<NearPlaces lat={r.point.lat} lng={r.point.lng} places={places}/>}
-    <section className="cb-detail-group cb-climb-section">
-      <h2>Provenienza</h2><p>UUID: <code>{r.id}</code>. Dati OpenBeta CC0.</p>
+    <ClimbingSection id="cb-climb-source" kicker="PROVENIENZA"
+      title="Fonte e identificativo" icon="globe"><p>UUID: <code>{r.id}</code>. Dati OpenBeta CC0.</p>
       <a href={r.sourceUrl} target="_blank" rel="noreferrer">Apri fonte originale ↗</a>
-    </section>
+    </ClimbingSection>
   </>;
 }
 export function ClimbingSourceDossier({data,kind,id,loading}:{
