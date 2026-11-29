@@ -1,0 +1,119 @@
+name: Wiki-enrich observed national OSM tag dictionary (G0)
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/osm-parking-tag-catalog-g0-v1]
+    paths:
+      - scripts/enrich_osm_tag_dictionary_wiki_v1.py
+      - tests/test_enrich_osm_tag_dictionary_wiki_v1.py
+      - .github/workflows/enrich-osm-tag-dictionary-wiki-v1.yml
+permissions:
+  contents: write
+
+concurrency:
+  group: geofabrik-italy-taginfo-wiki-enrichment-g0
+  cancel-in-progress: false
+
+jobs:
+  wiki:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_TAG: geofabrik-italy-parking-tags-g0-20261129
+      OUTPUT_TAG: geofabrik-italy-semantic-tags-g0-20261129
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test trusted Wiki schema, original key/value preservation and source SHA
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_enrich_osm_tag_dictionary_wiki_v1.py' -v
+          python -m compileall -q scripts/enrich_osm_tag_dictionary_wiki_v1.py
+      - name: Guard dependency release and idempotent output
+        id: plan
+        run: |
+          set -euo pipefail
+          if gh release view "$OUTPUT_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            names=$(gh release view "$OUTPUT_TAG" --repo "$GITHUB_REPOSITORY" \
+              --json assets --jq '[.assets[].name] | sort | join(",")')
+            if [[ "$names" != 'semantic-tags-dictionary.json.zst,semantic-tags-report.json' ]]; then
+              echo "::error::Incomplete existing output; preserve and review."
+              exit 1
+            fi
+            echo "Existing complete output. No need to rebuild."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if ! gh release view "$SOURCE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Parking catalog source release not yet published. Safe no-op; rerun after source."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "run=true" >> "$GITHUB_OUTPUT"
+      - name: Download and verify source index assets and Wiki reference database
+        if: steps.plan.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq zstd bzip2
+          mkdir -p build/wiki/input build/wiki/output
+          gh release download "$SOURCE_TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern 'observed-tags-dictionary.json.zst' \
+            --pattern 'parking-g0.sqlite.zst' \
+            --dir build/wiki/input
+          for name in observed-tags-dictionary.json.zst parking-g0.sqlite.zst; do
+            expected=$(gh release view "$SOURCE_TAG" --repo "$GITHUB_REPOSITORY" \
+              --json assets --jq ".assets[] | select(.name==\\\"$name\\\") | .digest")
+            actual="sha256:$(sha256sum "build/wiki/input/$name" | awk '{print $1}')"
+            if [[ "$expected" != "$actual" ]]; then
+              echo "::error::Source digest mismatch for $name"
+              exit 1
+            fi
+          done
+          zstd -d -q build/wiki/input/observed-tags-dictionary.json.zst \
+            -o build/wiki/input/observed-tags-dictionary.json
+          zstd -d -q build/wiki/input/parking-g0.sqlite.zst \
+            -o build/wiki/input/parking.sqlite
+          curl --fail --location --show-error --retry 3 \
+            --output build/wiki/input/taginfo-wiki.db.bz2 \
+            https://taginfo.openstreetmap.org/download/taginfo-wiki.db.bz2
+          bzip2 -d build/wiki/input/taginfo-wiki.db.bz2
+          sqlite3 build/wiki/input/taginfo-wiki.db 'PRAGMA quick_check;' | grep -Fx ok
+          sqlite3 build/wiki/input/parking.sqlite 'PRAGMA quick_check;' | grep -Fx ok
+      - name: Reconcile both observed indexes with actual OSM Wiki Italian/English definitions
+        if: steps.plan.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          python scripts/enrich_osm_tag_dictionary_wiki_v1.py \
+            --dictionary build/wiki/input/observed-tags-dictionary.json \
+            --parking-db build/wiki/input/parking.sqlite \
+            --wiki-db build/wiki/input/taginfo-wiki.db \
+            --out build/wiki/output/semantic-tags-dictionary.json \
+            --report build/wiki/output/semantic-tags-report.json
+          jq -e '
+            .schema == "cimabecco.osm-observed-tag-dictionary.wiki-enriched.g0.v1"
+            and .distinctObservedKeys > 100
+            and .wikiDocumentedKeys > 0
+            and .parkingSourceObjectsIndexed > 100000
+            and .parkingOnlyKeyCount >= 0
+            and .frequencyCountsAcrossViewsMayOverlap == true
+          ' build/wiki/output/semantic-tags-dictionary.json
+          zstd -q -T2 -5 build/wiki/output/semantic-tags-dictionary.json \
+            -o build/wiki/output/semantic-tags-dictionary.json.zst
+          rm build/wiki/output/semantic-tags-dictionary.json
+      - name: Publish read-only authoritative OSM tag semantics independently from Atlas
+        if: steps.plan.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          gh release create "$OUTPUT_TAG" \
+            build/wiki/output/semantic-tags-dictionary.json.zst \
+            build/wiki/output/semantic-tags-report.json \
+            --repo "$GITHUB_REPOSITORY" --target main \
+            --title "OSM Italia — dizionario tag documentato Wiki e Taginfo (G0)" \
+            --notes "ALL observed source keys in the outdoor and parking G0 national indices (not an exhaustive list of hypothetical OSM keys). Italian/English descriptions sourced from OSM Wiki via Taginfo official dump. Per-key source URLs and status, no AI-invented semantics. Original source values remain available in source SQLite. © OpenStreetMap contributors (ODbL) and OSM Wiki contributors (see linked source terms)." \
+            --prerelease --latest=false
+          test "$(gh release view "$OUTPUT_TAG" --repo "$GITHUB_REPOSITORY" \
+            --json assets --jq '.assets | length')" -eq 2
