@@ -159,8 +159,8 @@ def main():
             if renewal and renewal.get("status") in {"queued", "in_progress", "waiting", "pending", "requested"}:
                 next_action = {"action": "wait", "reason": "Renewable G0 snapshot is running",
                                "renewal": renewal["id"]}
-            elif renewal and renewal.get("conclusion") in {"failure", "cancelled", "timed_out"} \\
-                    and now - timestamp(renewal) < timedelta(minutes=90):
+            elif (renewal and renewal.get("conclusion") in {"failure", "cancelled", "timed_out"}
+                  and now - timestamp(renewal) < timedelta(minutes=90)):
                 next_action = {"action": "blocked", "reason": "G0 refresh failed; back off 90 minutes",
                                "renewal": renewal["id"]}
             else:
