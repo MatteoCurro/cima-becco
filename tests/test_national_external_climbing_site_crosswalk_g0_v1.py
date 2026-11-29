@@ -54,8 +54,8 @@ class TestNationalExternalClimbing(unittest.TestCase):
         self.assertEqual(method2,"not_found_no_parking_fallback")
 
     def test_source_host_locked_and_name_normalization(self):
-        self.assertEqual(norm("Falesia di Rocca Pendice"),"di rocca pendice")
-        self.assertEqual(compare("Falesia di Lumignano","Lumignano"),0.75)
+        self.assertEqual(norm("Falesia di Rocca Pendice"),"rocca pendice")
+        self.assertEqual(compare("Falesia di Lumignano","Lumignano"),1.0)
         for url in ["http://crag.guide/crags/rocca",
                     "https://evil.org/crags/rocca",
                     "https://crag.guide.evil.org/crags/rocca"]:
