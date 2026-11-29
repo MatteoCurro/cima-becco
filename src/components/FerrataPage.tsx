@@ -5,6 +5,7 @@ import { ferrataHref, loadFerrataDossiers } from '../lib/ferrataRelease';
 import { loadFerrataOsmSourceLines, type FerrataOsmSourceLine } from '../lib/ferrataOsmSource';
 import { cortinaSourceDocuments, cortinaSourceHref } from '../lib/ferrataCortinaSources';
 import { loadVieferrateSourceCensus, type VieferrateSourceG0 } from '../lib/ferrataVieferrateSources';
+import { loadVieferrateFactualFeed, type VieferrateFactMap, type VieferrateHistoricalFact } from '../lib/ferrataVieferrateFacts';
 import type { CortinaSourceDocument } from '../lib/ferrataCortinaSources';
 import { SiteHeader, SiteFooter } from './SiteChrome';
 import { DetailFacts, DetailLayout, DetailMetrics, DetailSectionHeading } from './DetailPrimitives';
@@ -17,6 +18,28 @@ import '../locationProfile.css';
 import './ferrataPage.css';
 
 const EMPTY_PLACES: AlpinePlace[]=[];
+const HISTORIC_HARDWARE:Record<string,string>={
+  safety_cable:'cavi',chains:'catene',ladder:'scale',rungs:'pioli',
+  steps:'staffe/gradini',suspension_bridge:'ponti sospesi',tunnel:'gallerie',
+};
+const HISTORIC_GEAR:Record<string,string>={
+  helmet:'casco',harness:'imbrago',via_ferrata_set:'set da ferrata',
+  headlamp:'frontale',gloves:'guanti',
+};
+function vieFerrateFactSummary(f:VieferrateHistoricalFact|undefined):string|null{
+  if(!f)return null;
+  const text:string[]=[];
+  if(f.originalDifficultyLabel)text.push('Difficoltà descrittiva della fonte: '+f.originalDifficultyLabel);
+  if(f.fixedEquipment.length)text.push('Attrezzatura citata storicamente: '+
+    f.fixedEquipment.map(k=>HISTORIC_HARDWARE[k]||k).join(', '));
+  if(f.personalEquipment.length)text.push('Equipaggiamento personale consigliato nella relazione: '+
+    f.personalEquipment.map(k=>HISTORIC_GEAR[k]||k).join(', '));
+  const tech=f.timeMinutesByContext.technical_section;
+  if(tech!==null&&tech!==undefined)text.push('Tempo dichiarato del tratto attrezzato: '+tech+' min');
+  const gain=f.heightGainMByContext.technicalEquippedPartGainM;
+  if(gain!==null&&gain!==undefined)text.push('Dislivello dichiarato del tratto attrezzato: '+gain+' m');
+  return text.length?text.join(' · '):null;
+}
 const viewSlug=()=>{
   const base=import.meta.env.BASE_URL;
   const path=window.location.pathname.startsWith(base)
@@ -257,6 +280,9 @@ export function FerrataPage(){
   const [vieFerrateError,setVieFerrateError]=useState(false);
   const [vieFerrateRegion,setVieFerrateRegion]=useState('');
   const [vieFerrateVisible,setVieFerrateVisible]=useState(50);
+  const [vieFerrateFacts,setVieFerrateFacts]=useState<VieferrateFactMap>(new Map());
+  const [vieFerrateFactsLoading,setVieFerrateFactsLoading]=useState(false);
+  const [vieFerrateFactsError,setVieFerrateFactsError]=useState(false);
   const slug=viewSlug();
   const sourceSlug=viewCortinaSourceSlug();
   const selected=entries.find(x=>x.slug===slug);
@@ -290,6 +316,19 @@ export function FerrataPage(){
       .finally(()=>{if(active)setVieFerrateLoading(false);});
     return ()=>{active=false;};
   },[showVieFerrate,vieFerrateDocs.length,vieFerrateError]);
+  useEffect(()=>{
+    if(!showVieFerrate||!vieFerrateDocs.length||vieFerrateFacts.size||vieFerrateFactsError)return;
+    let active=true;
+    setVieFerrateFactsLoading(true);
+    void loadVieferrateFactualFeed()
+      .then(rows=>{if(active){
+        if(vieFerrateDocs.some(d=>!rows.has(d.sourceId)))throw Error('Incomplete article-to-fact crosswalk');
+        setVieFerrateFacts(rows);
+      }})
+      .catch(()=>{if(active)setVieFerrateFactsError(true);})
+      .finally(()=>{if(active)setVieFerrateFactsLoading(false);});
+    return ()=>{active=false;};
+  },[showVieFerrate,vieFerrateDocs,vieFerrateFacts.size,vieFerrateFactsError]);
   const vieFerrateRegions=useMemo(()=>[...new Set(vieFerrateDocs.map(d=>d.region).filter((r):r is string=>!!r))].sort(),[vieFerrateDocs]);
   const vieFerrateMatches=useMemo(()=>vieFerrateDocs.filter(d=>(!vieFerrateRegion||d.region===vieFerrateRegion)&&
     (!query.trim()||[d.name,d.group||'',d.region||''].some(value=>
@@ -372,6 +411,8 @@ export function FerrataPage(){
           {showVieFerrate&&<div>
             {vieFerrateLoading&&<p className="cb-location-muted-note">Caricamento del censimento nazionale…</p>}
             {vieFerrateError&&<p className="cb-location-muted-note" role="alert">Archivio sorgente non disponibile: usa le schede ufficiali e la mappa OSM.</p>}
+            {vieFerrateFactsLoading&&<p className="cb-location-muted-note">Caricamento dei metadati tecnici storici della fonte…</p>}
+            {vieFerrateFactsError&&<p className="cb-location-muted-note">Le fonti originali sono disponibili; i dati tecnici storici non risultano al momento caricabili.</p>}
             {vieFerrateDocs.length>0&&<>
               <label className="cb-ferrata-vieferrate-filter">Regione documentale
                 <select value={vieFerrateRegion} onChange={event=>{
@@ -391,6 +432,10 @@ export function FerrataPage(){
                     <span>{item.descriptiveWords.length
                       ?'Termini descrittivi storici: '+item.descriptiveWords.join(', ')
                       :'Difficoltà tecnica da verificare'} · leggi la fonte originale ↗</span>
+                    {vieFerrateFactSummary(vieFerrateFacts.get(item.sourceId))&&
+                      <span className="cb-ferrata-vieferrate-factual-details">
+                        {vieFerrateFactSummary(vieFerrateFacts.get(item.sourceId))}
+                      </span>}
                   </span>
                 </a></li>)}</ul>
               {vieFerrateMatches.length>vieFerrateVisible&&
@@ -398,6 +443,9 @@ export function FerrataPage(){
                   onClick={()=>setVieFerrateVisible(n=>n+50)}>
                   Mostra altre fonti ({vieFerrateMatches.length-vieFerrateVisible} rimanenti)
                 </button>}
+              <p className="cb-location-muted-note">I dati su grado, attrezzatura e tempi derivano
+                da relazioni storiche, non certificano condizioni dei cavi, materiale presente,
+                percorribilità o obblighi attuali. Le unità e i ruoli dei dati restano distinti.</p>
               <p className="cb-location-muted-note">La fonte dichiara genericamente una licenza Creative Commons,
                 ma la variante non è stata determinata. Riproduciamo soltanto nomi e metadati
                 documentali, con collegamento al sito originale; nessun contenuto protetto
