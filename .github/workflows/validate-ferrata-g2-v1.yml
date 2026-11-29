@@ -75,6 +75,7 @@ jobs:
           from pathlib import Path
           import json
           from xml.etree import ElementTree as ET
+          from html import unescape
           base=Path('dist')
           d=json.loads(Path('public/data/atlas/ferrata-dossiers-v1.json').read_text())
           refs={row['slug'] for row in d['entities']}
@@ -87,7 +88,7 @@ jobs:
               slug=row['slug']
               html=(base/'ferrate'/slug/'index.html').read_text()
               assert row['name'] in html
-              assert row['description'] in html
+              assert row['description'] in unescape(html)
               assert 'noindex' not in html
               assert 'Grado' in html or 'GRADO' in html
               assert 'Rientro' in html or 'rientro' in html
