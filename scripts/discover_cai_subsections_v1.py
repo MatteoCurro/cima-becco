@@ -139,7 +139,7 @@ def entries_from_html(html: str, source: dict) -> list[dict]:
         # and addresses, never infer parents from nearby page sections.
         entries = parser.text_blocks
         explicit_parent = re.compile(
-            r"^sottosezione\\s+della\\s+sezione\\s+di\\s+(.{2,90})$", re.I)
+            r"^sottosezione\s+della\s+sezione\s+di\s+(.{2,90})$", re.I)
         for i, label in enumerate(entries):
             m = SECTION_CHILD_PATTERN.fullmatch(compact(label))
             if m is None:
