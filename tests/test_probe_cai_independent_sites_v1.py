@@ -2,7 +2,7 @@
 from datetime import datetime, timezone
 import unittest
 
-from scripts.probe_cai_independent_sites_v1 import assess, public_url, parse_visible, process, institutional_contact_links, official_network_candidate, same_section_scope
+from scripts.probe_cai_independent_sites_v1 import assess, public_url, parse_visible, process, institutional_contact_links, official_network_candidate, same_section_scope, legal_street_civic_match, exact_cai_name_match
 from scripts.aggregate_cai_site_evidence_v1 import aggregate
 
 AT="2026-11-29T09:30:00+00:00"
@@ -153,6 +153,34 @@ class IndependentSiteTests(unittest.TestCase):
         # Mock fetcher is trusted in tests but enforce real fetcher redirect gate.
         self.assertFalse(same_section_scope(official_network_candidate(rec),
                                             "https://organizzazione.cai.it/sez-udine/"))
+
+    def test_official_address_presso_annotation_does_not_block_exact_civic(self):
+        site="Club Alpino Italiano Sezione di Oggiono, Via Parini n. 76, Oggiono"
+        row=record(0)
+        row["name"]="OGGIONO"
+        row["headOffice"]["addressLines"]=[
+            "VIA PARINI 76 (presso Villa Sironi)", "OGGIONO - 23848 (LC)"]
+        candidate=assess(row,site,AT,"https://organizzazione.cai.it/sez-oggiono/")
+        self.assertTrue(candidate["candidateG1Evidence"])
+        self.assertTrue(candidate["officeStreetCivicMatch"])
+
+    def test_wrong_civic_and_road_never_passes_n_variation(self):
+        self.assertFalse(legal_street_civic_match(
+            "VIA PARINI 76 (presso Villa Sironi)","Via Parini n. 77, Oggiono"))
+        self.assertFalse(legal_street_civic_match(
+            "VIA PARINI 76","Via Garibaldi 76, Oggiono"))
+        self.assertTrue(legal_street_civic_match(
+            "PIAZZA VITTORIO EMANUELE 2/A","Piazza Vittorio Emanuele n. 2/A"))
+        self.assertFalse(legal_street_civic_match(
+            "VIA PARINI","Via Parini, Oggiono"))
+
+    def test_only_specific_san_santa_name_abbreviation_accepted(self):
+        self.assertTrue(exact_cai_name_match(
+            "S. DONA DI PIAVE","Club Alpino Italiano Sezione di San Dona di Piave"))
+        self.assertFalse(exact_cai_name_match(
+            "S. DONA DI PIAVE","Club Alpino Italiano Sezione di Sanremo"))
+        self.assertTrue(exact_cai_name_match(
+            "VALDAGNO","CAI Sezione di Valdagno"))
 
     def test_national_aggregation_gate(self):
         g0={"organizations":[record(i) for i in range(533)]}
