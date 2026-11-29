@@ -9,13 +9,13 @@ on:
       - 'tests/test_import_via_ferrata_g0_v1.py'
       - 'scripts/audit_ferrata_legacy_routes_g0_v1.py'
       - 'tests/test_audit_ferrata_legacy_routes_g0_v1.py'
-      - 'scripts/audit_ferrata_legacy_routes_g0_v1.py'
-      - 'tests/test_audit_ferrata_legacy_routes_g0_v1.py'
       - '.github/workflows/test-via-ferrata-g0-v1.yml'
   pull_request:
     paths:
       - 'scripts/import_via_ferrata_g0_v1.py'
       - 'tests/test_import_via_ferrata_g0_v1.py'
+      - 'scripts/audit_ferrata_legacy_routes_g0_v1.py'
+      - 'tests/test_audit_ferrata_legacy_routes_g0_v1.py'
       - '.github/workflows/test-via-ferrata-g0-v1.yml'
   workflow_dispatch:
     inputs:
