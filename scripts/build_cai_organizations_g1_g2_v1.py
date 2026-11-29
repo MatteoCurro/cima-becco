@@ -133,6 +133,37 @@ def news_item(data, org_id):
             "shortSummary": None, "heroMedia": None}, None
 
 
+
+def documented_course_listing(data, org_id, section_site):
+    """One verified date-only course listing is not a timed organization_event."""
+    if not isinstance(data, dict) or data.get("organizationId") != org_id:
+        return None, "course_organization_unverified"
+    try:
+        url, checked_at = evidence_source(data)
+    except ValueError:
+        return None, "course_source_missing"
+    label = data.get("title")
+    starts_on = data.get("startsOn")
+    if not (within_org_site(url, section_site) and isinstance(label, str) and
+            6 <= len(label.strip()) <= 180 and isinstance(starts_on, str) and
+            re.fullmatch(r"\d{4}-\d{2}-\d{2}", starts_on)):
+        return None, "course_identity_or_date_unverified"
+    try:
+        datetime.strptime(starts_on, "%Y-%m-%d")
+    except ValueError:
+        return None, "course_date_invalid"
+    if data.get("startDateSource") != "official_course_directory":
+        return None, "course_start_date_source_missing"
+    return {
+        "id": "cai-course:" + org_id + ":" + slugify(url)[-90:],
+        "organizerOrganizationId": org_id, "category": "course_announcement",
+        "title": label.strip(), "sourceUrl": url, "checkedAt": checked_at,
+        "startsOn": starts_on, "datePrecision": "day",
+        "dateType": "course_start_date_reported", "registrationStatus": "unverified",
+        "sourceMethod": "official_course_directory", "timeZone": None,
+        "startsAt": None, "endsAt": None
+    }, None
+
 def normalize_one(record, evidence, now):
     if not isinstance(record, dict) or record.get("kind") != "organization" \
             or record.get("subtype") not in KINDS:
@@ -174,12 +205,16 @@ def normalize_one(record, evidence, now):
     doc["media"] = []
     doc["boardLinks"] = []
     doc["boardItems"] = []
+    doc["courseListings"] = []
     doc["mediaReview"] = []
     doc["relationsReview"] = []
     doc["boardReview"] = []
     doc["source"]["officialSiteUrl"] = homepage
     for row in evidence.get("boardLinks", []):
         doc["boardLinks"].append(board_link(row))
+    for row in evidence.get("courseListings", []):
+        item, issue = documented_course_listing(row, org_id, homepage)
+        (doc["courseListings"] if item else doc["boardReview"]).append(item if item else issue)
     for row in evidence.get("boardItems", []):
         item, issue = news_item(row, org_id)
         (doc["boardItems"] if item else doc["boardReview"]).append(item if item else issue)
@@ -277,7 +312,8 @@ def build(g0, evidence, now, board_snapshot=None):
                   "g2": sum(e["quality"]["gate"] == "G2" for e in entities),
                   "held": len(reviews),
                   "mediaVerified": sum(len(e["media"]) for e in entities),
-                  "boardItems": sum(len(e["boardItems"]) for e in entities)}
+                  "boardItems": sum(len(e["boardItems"]) for e in entities),
+                  "courseListings": sum(len(e["courseListings"]) for e in entities)}
     }
 
 
