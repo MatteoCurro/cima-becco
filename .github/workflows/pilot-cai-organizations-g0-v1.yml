@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'scripts/import_cai_organizations_v1.py'
+      - 'scripts/probe_cai_sections_v2.py'
       - 'scripts/probe_cai_rest_v1.py'
       - 'scripts/cai_organization_known_codes_v1.json'
       - 'tests/test_import_cai_organizations_v1.py'
@@ -77,3 +78,15 @@ jobs:
           path: build/cai-organizations-g0-v1/
           if-no-files-found: warn
           retention-days: 14
+
+  bounded-v2-schema-probe:
+    needs: offline-qa
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Inspect list, detail and subsection shapes, no bulk downloads
+        run: python scripts/probe_cai_sections_v2.py
