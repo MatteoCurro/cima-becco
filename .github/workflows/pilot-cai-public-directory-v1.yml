@@ -5,6 +5,10 @@ on:
       - 'scripts/discover_cai_public_directory_v1.py'
       - 'scripts/discover_cai_directory_all_pages_v1.py'
       - 'tests/test_discover_cai_directory_all_pages_v1.py'
+      - 'scripts/audit_cai_g2_readiness_v1.py'
+      - 'tests/test_audit_cai_g2_readiness_v1.py'
+      - 'scripts/import_cai_organizations_v1.py'
+      - 'tests/test_import_cai_organizations_v1.py'
       - 'tests/test_discover_cai_public_directory_v1.py'
       - 'scripts/reconcile_cai_office_geopoints_v1.py'
       - 'tests/test_reconcile_cai_office_geopoints_v1.py'
@@ -35,6 +39,9 @@ jobs:
           python -m unittest discover -s tests -p 'test_discover_cai_directory_all_pages_v1.py' -v
           python -m py_compile scripts/verify_cai_current_directory_v1.py
           python -m unittest discover -s tests -p 'test_verify_cai_current_directory_v1.py' -v
+          python -m py_compile scripts/audit_cai_g2_readiness_v1.py scripts/import_cai_organizations_v1.py
+          python -m unittest discover -s tests -p 'test_audit_cai_g2_readiness_v1.py' -v
+          python -m unittest discover -s tests -p 'test_import_cai_organizations_v1.py' -v
           python -m unittest discover -s tests -p 'test_reconcile_cai_office_geopoints_v1.py' -v
   publicly-rendered-pilot:
     needs: offline
@@ -128,6 +135,27 @@ jobs:
           assert not d['publishAllowed'] and not d['nationalCurrentCoverageVerified']
           print('Current CAI API identity checks:',d['parsedCount'],
                 'held for identity review:',d['unverified'])
+          PY
+      - name: Report precisely what the real CAI batch has toward G2
+        run: |
+          python scripts/audit_cai_g2_readiness_v1.py \
+            --directory build/cai-public-directory-v1/current-full-directory.json \
+            --g0 build/cai-public-directory-v1/agordo-verified-g0/normalized.json \
+            --g0 build/cai-public-directory-v1/territorial-batch-001-g0/normalized.json \
+            --editorial scripts/cai_organization_editorial_evidence_v1.json \
+            --output build/cai-public-directory-v1/g2-readiness.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('build/cai-public-directory-v1/g2-readiness.json')
+          report=json.loads(p.read_text())
+          c=report['counts']
+          assert c['directoryCards']==c['sourceCodes'] and c['directoryCards']>500
+          assert c['sourceAddressCount']==c['directoryCards']
+          assert c['sourceEmailContacts']>=c['directoryCards']
+          assert c['currentKeyedIdentities']>=2
+          assert not report['publicationAuthorized'] and report['sourceOnlyG2PromotionForbidden']
+          print('CAI metadata G2 audit:',c)
           PY
       - name: Upload bounded institutional candidate evidence, never public deployment
         if: always()
