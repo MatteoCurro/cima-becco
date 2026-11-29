@@ -29,6 +29,9 @@ def partner_page(record,km=None):
 class OfficialAPTTests(unittest.TestCase):
     def test_four_original_sources_match_exact_tour_ids(self):
         self.assertEqual(len(DOC["records"]),4)
+        self.assertTrue(apt.same_place("Torbole-Nago","Nago"))
+        self.assertTrue(apt.same_place("Nago","Torbole-Nago"))
+        self.assertFalse(apt.same_place("Arco","Nago"))
         for rec in DOC["records"]:
             n=int(rec["sourceStageId"].split()[1])
             stage=original_stage(n)
