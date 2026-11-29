@@ -10,9 +10,11 @@ import assemble_treks as asm
 CONF=json.loads(imp.REGISTRY.read_text(encoding="utf-8"))
 BASE=CONF["sourceFirstTrattaUrl"].rsplit("/tratta-1-",1)[0]+"/"
 TRATTE={i:BASE+f"tratta-{i}-test-section/" for i in range(1,19)}
-# 16 groups of 3 and 2 groups of 1 => 50 source stage sheets.
-GROUPS={i:list(range((i-1)*3+1,i*3+1)) if i<=16 else [49] if i==17 else [50]
-        for i in range(1,19)}
+# Reuse all 51 genuine SAT hrefs with 50 unique PDF IDs; source Tappa 6
+# is linked by both Tratta 3 and 4, never treated as a separate itinerary.
+GROUPS={int(i):[
+    int(__import__("re").search(r"Tappa-(\\d+)-perimetro",url).group(1))
+    for url in pdfs] for i,pdfs in CONF["originalPdfUrlsByTratta"].items()}
 
 def first_index():
     return ("<div>"+''.join(f'<a href="{u}">Tratta {i} – da X a Y</a>'
@@ -20,8 +22,8 @@ def first_index():
 
 def section_html(i):
     return ("<article>"+''.join(
-        f'<a href="https://www.sat.tn.it/wp-content/uploads/2022/08/Tappa-{n}-perimetro-del-trentino.pdf">Scarica la scheda</a>'
-        for n in GROUPS[i])+"</article>").encode()
+        f'<a href="{url}">Scarica la scheda</a>'
+        for url in CONF["originalPdfUrlsByTratta"][str(i)])+"</article>").encode()
 
 def pdf_text(n):
     return (f"150° SAT - Trekking IL PERIMETRO DEL TRENTINO\n"
@@ -147,6 +149,31 @@ class SATPerimetroTests(unittest.TestCase):
         self.assertTrue(all(not r.get("gpxUrl") for r in rows))
         self.assertTrue(any("dated exact SAT source hrefs" in e for e in issues))
 
+    def test_all_fifty_genuine_pdf_source_urls_survive_total_sat_html_challenge(self):
+        from datetime import date
+        expected=CONF["originalPdfUrlsByTratta"]
+        self.assertEqual(sum(map(len,expected.values())),51)
+        self.assertEqual(len(set(url for links in expected.values() for url in links)),50)
+        self.assertEqual(sum(6 in slots for slots in GROUPS.values()),2)
+        def fetch_challenge_except_genuine_pdf(url):
+            if url.lower().endswith(".pdf"):
+                import re
+                number=int(re.search(r"Tappa-(\\d+)-perimetro",url).group(1))
+                return f"%PDF mock stage {number}".encode()
+            return b"<html><script nonce='blocked'>challenge</script></html>"
+        def extract(original):
+            return pdf_text(int(original.decode().rsplit(" ",1)[1]))
+        with patch.object(imp,"extract_pdf",side_effect=extract):
+            projects,issues=imp.run(fetch_challenge_except_genuine_pdf,
+                                    today=date(2026,11,29),max_new_pdfs=50)
+        stages=projects["perimetro-del-trentino"]
+        self.assertEqual(len(stages),50)
+        self.assertEqual([s["number"] for s in stages],list(range(1,51)))
+        self.assertTrue(all(s["detailVerified"] for s in stages))
+        self.assertEqual(sum(s["sourceStageId"]=="PDT 06" for s in stages),1)
+        self.assertTrue(any("original PDF hrefs recovered" in v for v in issues))
+        self.assertTrue(all("sourceGpx" not in s for s in stages))
+
     def test_anti_bot_fallback_fails_closed_on_expired_or_tampered_index(self):
         from datetime import date
         good=imp.verified_sections_snapshot(CONF,date(2026,11,29))
@@ -163,7 +190,8 @@ class SATPerimetroTests(unittest.TestCase):
         repeated["originalTrattaUrls"]["5"]=repeated["originalTrattaUrls"]["4"]
         with self.assertRaisesRegex(ValueError,"identity/host"):
             imp.verified_sections_snapshot(repeated,date(2026,11,29))
-        no_docs,issues=imp.run(lambda _: b"<html><script nonce='bot'>challenge</script></html>")
+        no_docs,issues=imp.run(lambda _: b"<html><script nonce='bot'>challenge</script></html>",
+                                max_new_pdfs=1)
         self.assertFalse(no_docs)
         self.assertTrue(issues)
         self.assertFalse(any("geometryPath" in p for p in no_docs.values()))
