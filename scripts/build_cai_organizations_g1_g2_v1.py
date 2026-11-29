@@ -16,7 +16,12 @@ from pathlib import Path
 import re
 import unicodedata
 from urllib.parse import urlparse
-from scripts.import_cai_board_v1 import within_org_site
+try:
+    from scripts.import_cai_board_v1 import within_org_site
+except ModuleNotFoundError:
+    # Python invoked as `python scripts/build_cai_organizations_g1_g2_v1.py`
+    # sets sys.path[0] to scripts/, whereas unittest uses the repository root.
+    from import_cai_board_v1 import within_org_site
 
 SCHEMA = "cai-organizations-g1-g2-v1"
 KINDS = {"cai_section", "cai_subsection"}
