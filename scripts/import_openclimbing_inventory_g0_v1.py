@@ -35,7 +35,8 @@ SOURCE_KINDS=("area","crag","route","route_top")
 TAG_HINT=re.compile(
     r"^(?:wikidata|wikipedia|website|url|ref(?::[a-zA-Z0-9_:-]+)?"
     r"|climbing:[a-zA-Z0-9_:-]+"
-    r"|rock|ele|height|natural|geological|access|access:conditional)$"
+    r"|rock|ele|height|natural|geological|access|access:conditional"
+    r"|wikimedia_commons(?::path)?|image|mapillary)$"
 )
 GRADE_TAG=re.compile(r"^climbing:grade:[a-zA-Z0-9_-]+$")
 
