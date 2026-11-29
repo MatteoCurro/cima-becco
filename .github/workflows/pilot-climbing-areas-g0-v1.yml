@@ -1,6 +1,12 @@
 name: Pilot - climbing areas and districts G0 v1
 
 on:
+  push:
+    branches: [feat/climbing-areas-districts-g0-v1-20261129]
+    paths:
+      - scripts/import_climbing_areas_g0_v1.py
+      - tests/test_import_climbing_areas_g0_v1.py
+      - .github/workflows/pilot-climbing-areas-g0-v1.yml
   pull_request:
     paths:
       - scripts/import_climbing_areas_g0_v1.py
