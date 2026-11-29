@@ -28,7 +28,7 @@ SOURCE = re.compile(
     r"[a-z0-9-]+/([1-9][0-9]*)/$"
 )
 SOURCE_TRENTINO = re.compile(
-    r"^https://www\\.visittrentino\\.info/it/guida/tour/"
+    r"^https://www\.visittrentino\.info/it/guida/tour/"
     r"[a-z0-9-]+_tour_([1-9][0-9]*)$"
 )
 
