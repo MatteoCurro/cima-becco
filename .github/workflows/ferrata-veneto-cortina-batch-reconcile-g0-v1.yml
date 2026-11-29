@@ -1,0 +1,70 @@
+name: Ferrate Veneto-Cortina full legal/document crosswalk G0
+
+on:
+  push:
+    branches:
+      - main
+      - 'feat/ferrata-veneto-cortina-batch-reconcile-*'
+    paths:
+      - 'scripts/reconcile_ferrata_veneto_cortina_batch_g0_v1.py'
+      - 'tests/test_reconcile_ferrata_veneto_cortina_batch_g0_v1.py'
+      - 'data/snapshots/ferrata-veneto-registry-2016-2022-history-g0-v1.json'
+      - 'data/snapshots/ferrata-cortina-official-article-identities-2026-11-29-g0.json'
+      - '.github/workflows/ferrata-veneto-cortina-batch-reconcile-g0-v1.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/reconcile_ferrata_veneto_cortina_batch_g0_v1.py'
+      - 'tests/test_reconcile_ferrata_veneto_cortina_batch_g0_v1.py'
+      - 'data/snapshots/ferrata-veneto-registry-2016-2022-history-g0-v1.json'
+      - 'data/snapshots/ferrata-cortina-official-article-identities-2026-11-29-g0.json'
+      - '.github/workflows/ferrata-veneto-cortina-batch-reconcile-g0-v1.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ferrata-veneto-cortina-batch-g0-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  full-offline-reconciliation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Complete historical and source document crosswalk tests
+        run: |
+          python -m unittest discover -s tests -p 'test_reconcile_ferrata_veneto_cortina_batch_g0_v1.py' -v
+          python -m compileall -q scripts/reconcile_ferrata_veneto_cortina_batch_g0_v1.py
+      - name: Generate all 54 + 8 x 26 review evidence; fail closed
+        run: |
+          python scripts/reconcile_ferrata_veneto_cortina_batch_g0_v1.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          output = Path("build/via-ferrata-g0/veneto-cortina-batch-review/review.json")
+          doc = json.loads(output.read_text(encoding="utf-8"))
+          c = doc["counts"]
+          assert len(doc["legalRows"]) == 62
+          assert c["sourceNameComparisons"] == 62 * 26
+          assert c["curated2022SourcePairsRetained"] == 4
+          assert c["legalRowsWithReviewCandidates"] + c["legalRowsWithoutReviewCandidates"] == 62
+          assert not doc["isPublished"] and not doc["seoIndexable"] and not doc["routingAllowed"]
+          assert c["newG1"] == c["newG2"] == c["verifiedRoutingEdges"] == 0
+          assert all(not edge["sameAsAtlasVerified"] and not edge["routingAllowed"]
+                     for row in doc["legalRows"] for edge in row["cortinaDocumentCandidates"])
+          print("Fully reviewed source/legal records:", c)
+          PY
+          test -z "$(git status --porcelain -- src/ public/)"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ferrata-veneto-cortina-full-legal-document-batch-g0
+          path: build/via-ferrata-g0/veneto-cortina-batch-review
+          retention-days: 14
+          if-no-files-found: warn
