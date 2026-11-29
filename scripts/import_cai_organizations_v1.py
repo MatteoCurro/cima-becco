@@ -32,6 +32,20 @@ SAFE_CLASSES = {"email", "pec", "telefono", "regione", "sitoweb", "fondazione",
 SAFE_ADDRESS = {"indirizzo1", "indirizzo2", "indirizzo3"}
 MAX_BYTES = 1_000_000
 
+# CAI recognizes AGAI as a section with *national* scope.
+# Its current keyed JSON uses a shortened name without a SEZ. prefix;
+# the current directory uses the complete organization title. Only this
+# exact ID+full name+API title+detail URL pair is permitted.
+VERIFIED_NATIONAL_SECTION_ALIASES = {
+    "9200002": {
+        "apiTitle": "ASSOC.GUIDE ALPINE ITAL.",
+        "directoryName": "Associazione Guide Alpine Italiane",
+        "officialUrl": "https://www.cai.it/sezioni-territoriali/sezioni-nazionali/associazione-guide-alpine-italiane-agai/",
+        "directoryDetailUrl": DIRECTORY + "sezione?codice=9200002",
+    }
+}
+
+
 
 def utc_now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -193,20 +207,39 @@ def normalize(seed, payload, retrieved_at):
         raise ValueError("CAI entity has no title")
     is_sub = bool(re.match(r"^\s*(SOTTOSEZ\.?|SOTT\.?)\s+", title, re.I))
     is_section = bool(re.match(r"^\s*SEZ\.?\s+", title, re.I))
-    # Names like "Assoc.guide Alpine Ital." are not auto-labelled as a
-    # territorial section without a separate organizational identity source.
-    if seed["tipo"] == "sezione" and not is_section:
+    national_source = VERIFIED_NATIONAL_SECTION_ALIASES.get(seed["codice"])
+    verified_national_alias = bool(
+        national_source and seed["tipo"] == "sezione"
+        and key == "cai:sezione:" + seed["codice"]
+        and seed.get("evidenceUrl") == national_source["directoryDetailUrl"]
+        and title.casefold() == national_source["apiTitle"].casefold()
+        and (seed.get("expectedName") or "").casefold()
+            == national_source["directoryName"].casefold()
+    )
+    if seed["tipo"] == "sezione" and not is_section and not verified_national_alias:
         raise ValueError("Unconfirmed section subtype: " + title)
     if seed["tipo"] == "sottosezione" and not is_sub:
         raise ValueError("Unconfirmed subsection subtype: " + title)
     name = re.sub(r"^\s*(SEZ\.?|SOTTOSEZ\.?|SOTT\.?)\s+", "", title, flags=re.I).strip()
+    if verified_national_alias:
+        name = national_source["directoryName"]
     if not name or (seed.get("expectedName") and
                     name.casefold() != seed["expectedName"].casefold()):
         raise ValueError("Title/registered identity mismatch for " + key)
-    multiple = [k for k in SAFE_CLASSES if len(field_values(generic, k)) > 1]
+    # CAI can legitimately supply more than one phone/email/website per section.
+    # Singleton institutional facts (region/foundation, etc.) still fail closed.
+    # Multiple official orari/member counts are source-reported but lack a
+    # reference date/location: keep them out of facts instead of rejecting ID.
+    repeatable = {"telefono", "email", "pec", "sitoweb", "orari", "numeroiscritti"}
+    multiple = [k for k in SAFE_CLASSES - repeatable if len(field_values(generic, k)) > 1]
     if multiple:
         raise ValueError("Conflicting duplicate source fields: " + ",".join(multiple))
     facts = {}
+    if verified_national_alias:
+        scope = source_fact("national", key, national_source["officialUrl"], retrieved_at)
+        scope["method"] = "explicit_CAI_national_section_page_plus_current_directory"
+        scope["confidence"] = "two_current_official_CAI_sources"
+        facts["sectionScope"] = scope
     region = field_values(generic, "regione")
     if region:
         facts["regionalNameReported"] = source_fact(region[0], key, url, retrieved_at)
@@ -217,12 +250,18 @@ def normalize(seed, payload, retrieved_at):
             facts["foundationYearReported"] = source_fact(int(year), key, url,
                                                            retrieved_at, "year")
     contacts = []
+    unique_contacts = set()
     for cls in ("email", "pec", "telefono"):
         for value in field_values(generic, cls):
             if cls in {"email", "pec"} and not validate_email(value):
                 continue
             if cls == "telefono" and not re.fullmatch(r"[\d()+\s./-]{5,35}", value):
                 continue
+            normalized_contact = value.casefold() if cls in {"email", "pec"} else re.sub(r"\\s+", "", value)
+            dedup_key = (cls, normalized_contact)
+            if dedup_key in unique_contacts:
+                continue
+            unique_contacts.add(dedup_key)
             contacts.append({"type": cls, "value": value, "sourceId": key,
                              "sourceUrl": url, "checkedAt": retrieved_at})
     sites = []
@@ -251,8 +290,12 @@ def normalize(seed, payload, retrieved_at):
     review = []
     if field_values(generic, "orari"):
         review.append("opening_hours_dated_validity_not_confirmed")
+        if len(field_values(generic, "orari")) > 1:
+            review.append("multiple_official_opening_hours_unresolved")
     if field_values(generic, "numeroiscritti"):
         review.append("members_count_reference_year_not_confirmed")
+        if len(field_values(generic, "numeroiscritti")) > 1:
+            review.append("multiple_membership_counts_year_unresolved")
     if not offices:
         review.append("head_office_missing")
     review.append("directory_identity_crosscheck_pending")
@@ -262,7 +305,7 @@ def normalize(seed, payload, retrieved_at):
         "id": "org:" + key, "organizationId": "org:" + key,
         "kind": "organization", "subtype": TYPES[seed["tipo"]],
         "name": name, "displayName": "CAI " + name,
-        "aliases": [], "slug": None, "slugAliases": [],
+        "aliases": ([title] if verified_national_alias else []), "slug": None, "slugAliases": [],
         "sourceIds": {"cai": {"tipo": seed["tipo"], "codice": seed["codice"]}},
         "headOffice": offices[0] if offices else None, "physicalOffices": [],
         "contacts": contacts, "websites": sites,

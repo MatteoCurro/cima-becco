@@ -14,16 +14,18 @@ import argparse
 from datetime import datetime, timezone
 from hashlib import sha256
 from html.parser import HTMLParser
+from html import unescape
 import json
 from pathlib import Path
 import re
+import time
 import unicodedata
 from urllib.parse import urljoin, urlparse
 from urllib.request import Request, urlopen
 
 TARGET_2025 = {"sections": 524, "subsections": 308}
 REPORT_2025 = "https://www.cai.it/wp-content/uploads/2026/06/Bilancio-Sociale_CAI-2025_Web.pdf"
-ALLOWED_HOSTS = {"organizzazione.cai.it", "www.sat.tn.it", "www.caibergamo.it", "www.caicampania.it"}
+ALLOWED_HOSTS = {"organizzazione.cai.it", "www.sat.tn.it", "www.caibergamo.it", "www.caicampania.it", "www.caitorino.it"}
 MAX_HTML_BYTES = 1_500_000
 CHILD_PATTERN = re.compile(
     r"^sottosezione\s+(?:di\s+)?(.{2,115}?)\s*\(\s*sez\.?\s+di\s+(.{2,90}?)\s*\)$", re.I)
@@ -37,8 +39,38 @@ def compact(value: str) -> str:
 
 def normalized_name(value: str) -> str:
     value = unicodedata.normalize("NFKD", compact(value).casefold())
+    # Zero-width format characters occasionally split words in CAI HTML.
+    # They are not word boundaries; do not let them break exact witnesses.
     return re.sub(r"[^a-z0-9]+", " ", "".join(
-        x for x in value if not unicodedata.combining(x))).strip()
+        x for x in value if not unicodedata.combining(x)
+        and unicodedata.category(x) != "Cf")).strip()
+
+
+def source_has_explicit_subsection_witness(
+        normalized_visible_text: str, name: str, parent: str, label: str) -> bool:
+    """Require source-visible child AND explicit parent in one bounded label.
+
+    This is used only for manually configured official-page witnesses, never
+    for automatic CAI codes, membership, addresses or inferred hierarchy.
+    """
+    # Real CAI Calabria HTML (live pilot 29/11/2026) contains the
+    # malformed visual label "SOTTOSE ZIONE SERRE CALABRE". Repair
+    # *only* this lexical split for preconfigured official witnesses;
+    # section/parent identity still has to match the same visible label.
+    normalized_visible_text = re.sub(
+        r"\b(?:sottose\s+zione|sotto\s+sezione)\b",
+        "sottosezione", normalized_visible_text)
+    if normalized_name(label) in normalized_visible_text:
+        return True
+    child = re.escape(normalized_name(name))
+    mother = re.escape(normalized_name(parent))
+    # A CAI page may say "Sottosezione di ..." or "sezione di ..." rather
+    # than the abbreviated fixture "Sez. di ...". Permit up to three
+    # intervening visible words, not an arbitrary cross-page association.
+    expression = (r"\bsottosezione(?:\s+di)?\s+" + child
+                  + r"(?:\s+[a-z0-9]+){0,3}\s+sez(?:ione)?\s+di\s+"
+                  + mother + r"\b")
+    return re.search(expression, normalized_visible_text) is not None
 
 
 class DirectoryText(HTMLParser):
@@ -82,7 +114,7 @@ def source_ok(source: dict) -> None:
     u = urlparse(url)
     if not u.scheme == "https" or u.hostname not in ALLOWED_HOSTS or u.username:
         raise ValueError("Source must be an allowlisted official HTTPS site")
-    if source.get("mode") not in {"sat_local_sections", "parent_section_list", "regional_list", "regional_heading_blocks"}:
+    if source.get("mode") not in {"sat_local_sections", "parent_section_list", "regional_list", "regional_heading_blocks", "parent_section_links"}:
         raise ValueError("Unknown official directory mode")
     if not source.get("region"):
         raise ValueError("Region required")
@@ -92,6 +124,8 @@ def source_ok(source: dict) -> None:
         raise ValueError("SAT directory URL mismatch")
     if source["mode"] == "parent_section_list" and u.hostname not in {"organizzazione.cai.it", "www.caibergamo.it"}:
         raise ValueError("CAI parent directory URL mismatch")
+    if source["mode"] == "parent_section_links" and (u.hostname != "www.caitorino.it" or u.path != "/gruppi-sottosezioni/"):
+        raise ValueError("CAI parent anchor directory URL mismatch")
     if source["mode"] == "regional_list" and u.hostname != "organizzazione.cai.it":
         raise ValueError("CAI regional directory URL mismatch")
     if source["mode"] == "regional_heading_blocks" and (u.hostname != "www.caicampania.it" or u.path != "/chi-siamo/sottosezioni/"):
@@ -133,6 +167,32 @@ def entries_from_html(html: str, source: dict) -> list[dict]:
                 output.setdefault(key, {"name": name, "detailUrl": url,
                     "parentName": source["parentName"],
                     "hierarchyEvidence": "SAT_official_parent_directory_and_CAI_2025_regional_total"})
+    elif source["mode"] == "parent_section_links":
+        # CAI Torino distinguishes its actual SOTTOSEZIONI from Gruppi.
+        # Follow only explicit subsection anchor labels on the official
+        # section domain, never generic site navigation 'Gruppi' or schools.
+        by_path = {}
+        for label, href in parser.anchors:
+            m = re.match(r"^sottosezione\s+(?:(?:di)\s+)?(.{2,85}?)\s*(?:>.*)?$", compact(label), re.I)
+            if not m:
+                continue
+            url = urljoin(source["url"], href)
+            parsed = urlparse(url)
+            if parsed.scheme != "https" or parsed.hostname != "www.caitorino.it":
+                continue
+            name = compact(m.group(1)).split(" - ")[0].strip(" >")
+            if not name or len(name) > 85:
+                continue
+            # Same source page often links both brief menu label and expanded
+            # descriptive label; keep the most specific visible name.
+            path_key = parsed.path.rstrip("/")
+            older = by_path.get(path_key)
+            if older is None or len(name) > len(older["name"]):
+                by_path[path_key] = {"name": name, "detailUrl": url,
+                                    "parentName": source["parentName"],
+                                    "hierarchyEvidence": "CAI_parent_official_subsection_links"}
+        for row in by_path.values():
+            output.setdefault(normalized_name(row["name"]), row)
     elif source["mode"] == "regional_heading_blocks":
         # Campania publishes paired headings: "Sottosezione di X" followed
         # immediately by "sottosezione della sezione di Y". Ignore people
@@ -178,6 +238,42 @@ def entries_from_html(html: str, source: dict) -> list[dict]:
             if key.strip("/") and key not in output:
                 output[key] = {"name": name, "parentName": parent,
                                "detailUrl": None, "hierarchyEvidence": proof}
+    if source["mode"] == "regional_list":
+        # A CAI page can wrap subsection titles in nested spans/strong elements.
+        # The minimal HTMLParser records each text node; recover a *complete*
+        # label only when the source explicitly prints the section parent in
+        # the same text span. This is not a proximity/name-based parent guess.
+        visible_text = compact(unescape(re.sub(r"<[^>]+>", " ", html)))
+        inline = re.compile(
+            r"sottosezione\s+(?:di\s+)?(.{2,115}?)\s*"
+            r"\(\s*sez\.?\s+di\s+(.{2,90}?)\s*\)", re.I)
+        for match in inline.finditer(visible_text):
+            name, parent = (compact(v) for v in match.groups())
+            if (not name or not parent or "sottosezione" in name.casefold()
+                or len(name) > 115 or len(parent) > 90):
+                continue
+            key = normalized_name(parent) + "/" + normalized_name(name)
+            output.setdefault(key, {"name": name, "parentName": parent,
+                                    "detailUrl": None,
+                                    "hierarchyEvidence": "CAI_regional_explicit_parent_html_text"})
+    if source["mode"] == "regional_list" and source.get("explicitLabelWitnesses"):
+        # Some official labels are split across markup with unusual Unicode.
+        # A witness is only admitted if the complete SECTION+PARENT text is
+        # actually present in the visible CAI page; no phantom subsections.
+        visible = normalized_name(" ".join(parser.text_blocks))
+        for label in source["explicitLabelWitnesses"]:
+            label = compact(label)
+            match = CHILD_PATTERN.fullmatch(label)
+            if not match:
+                continue
+            name, parent = [compact(x) for x in match.groups()]
+            if not source_has_explicit_subsection_witness(
+                    visible, name, parent, label):
+                continue
+            key = normalized_name(parent) + "/" + normalized_name(name)
+            output.setdefault(key, {"name": name, "parentName": parent,
+                                    "detailUrl": None,
+                                    "hierarchyEvidence": "CAI_regional_exact_visible_parent_witness"})
     return list(output.values())
 
 
@@ -255,6 +351,25 @@ def build(sources: list[dict], html_by_url: dict[str, str],
                         "conflicts": conflicts}}
 
 
+
+def fetch_with_coverage_retry(source: dict, *, sleep_seconds: float = 1) -> str:
+    """Retry once when an official HTTP-200 body silently loses its cards.
+
+    The *second* source still has to pass the unchanged floor in build().
+    Never manufacture a candidate from a previous response.
+    """
+    source_html = fetch(source)
+    found = len(entries_from_html(source_html, source))
+    required = source.get("minimumCount", 1)
+    if found >= required:
+        return source_html
+    print("CAI_SOURCE_BELOW_FLOOR_RETRY", json.dumps({
+        "url": source["url"], "observed": found,
+        "minimum": required}, ensure_ascii=False))
+    time.sleep(sleep_seconds)
+    return fetch(source)
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--sources", default="scripts/cai_subsection_official_sources_v1.json")
@@ -270,7 +385,8 @@ def main() -> None:
     for item in src:
         try:
             source_ok(item)
-            html[item["url"]] = (offline[item["url"]] if offline is not None else fetch(item))
+            html[item["url"]] = (offline[item["url"]] if offline is not None
+                                 else fetch_with_coverage_retry(item))
         except (RuntimeError, ValueError, KeyError, OSError) as exc:
             errors.append({"url": item.get("url"), "reason": type(exc).__name__,
                            "message": str(exc)[:150]})
@@ -281,6 +397,34 @@ def main() -> None:
     result = build(subset, html, datetime.now(timezone.utc).isoformat(timespec="seconds"),
                    parents) if subset else {"subsections": [], "quality": {}}
     result["sourceFailures"] = errors
+    # When an official source misses its coverage floor, expose only a tiny
+    # normalized text window around a *preconfigured* witness for diagnosis.
+    # This does not invent a record or lower the fail-closed quality gate.
+    for src, stat in zip(subset, result.get("sourceStats", [])):
+        if stat["meetsConfiguredFloor"] or not src.get("explicitLabelWitnesses"):
+            continue
+        diagnostic_parser = DirectoryText()
+        diagnostic_parser.feed(html[src["url"]])
+        visible = normalized_name(" ".join(diagnostic_parser.text_blocks))
+        for witness in src["explicitLabelWitnesses"]:
+            match = CHILD_PATTERN.fullmatch(compact(witness))
+            if not match:
+                continue
+            name, parent = match.groups()
+            index = visible.find(normalized_name(name))
+            print("CAI_MISSING_SOURCE_WITNESS", json.dumps({
+                "source": src["url"],
+                "expectedName": name,
+                "expectedParent": parent,
+                "nameVisible": index >= 0,
+                "parentVisible": normalized_name(parent) in visible,
+                "nearName": visible[max(index - 32, 0):index + 110]
+                    if index >= 0 else None,
+                "matchingAnchorLabels": [
+                    compact(t)[:120] for t, _ in diagnostic_parser.anchors
+                    if normalized_name(name) in normalized_name(t)
+                ][:3],
+            }, ensure_ascii=False))
     out = Path(args.output)
     if "public" in out.parts or "dist" in out.parts:
         p.error("Discovery candidates are never publishable")

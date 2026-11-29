@@ -1,0 +1,191 @@
+name: CAI official public-directory HTML and office-map discovery pilot
+on:
+  pull_request:
+    paths:
+      - 'scripts/discover_cai_public_directory_v1.py'
+      - 'scripts/discover_cai_directory_all_pages_v1.py'
+      - 'tests/test_discover_cai_directory_all_pages_v1.py'
+      - 'scripts/audit_cai_g2_readiness_v1.py'
+      - 'tests/test_audit_cai_g2_readiness_v1.py'
+      - 'scripts/import_cai_organizations_v1.py'
+      - 'tests/test_import_cai_organizations_v1.py'
+      - 'tests/test_discover_cai_public_directory_v1.py'
+      - 'scripts/reconcile_cai_office_geopoints_v1.py'
+      - 'tests/test_reconcile_cai_office_geopoints_v1.py'
+      - '.github/workflows/pilot-cai-public-directory-v1.yml'
+      - 'docs/CAI_PUBLIC_DIRECTORY_PRIMARY_V1.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cai-public-directory-pilot-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install HTML parser
+        run: python -m pip install --disable-pip-version-check beautifulsoup4==4.12.3
+      - name: Pure offline parser + boundary tests
+        run: |
+          python -m py_compile scripts/discover_cai_public_directory_v1.py scripts/reconcile_cai_office_geopoints_v1.py
+          python -m unittest discover -s tests -p 'test_discover_cai_public_directory_v1.py' -v
+          python -m py_compile scripts/discover_cai_directory_all_pages_v1.py
+          python -m unittest discover -s tests -p 'test_discover_cai_directory_all_pages_v1.py' -v
+          python -m py_compile scripts/verify_cai_current_directory_v1.py
+          python -m unittest discover -s tests -p 'test_verify_cai_current_directory_v1.py' -v
+          python -m py_compile scripts/audit_cai_g2_readiness_v1.py scripts/import_cai_organizations_v1.py
+          python -m unittest discover -s tests -p 'test_audit_cai_g2_readiness_v1.py' -v
+          python -m unittest discover -s tests -p 'test_import_cai_organizations_v1.py' -v
+          python -m unittest discover -s tests -p 'test_reconcile_cai_office_geopoints_v1.py' -v
+  publicly-rendered-pilot:
+    needs: offline
+    # Playwright Chromium 1.56 requires Ubuntu 24.04; ubuntu-latest moved to 26.04.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install normal browser for public UI
+        run: |
+          python -m pip install --disable-pip-version-check beautifulsoup4==4.12.3 playwright==1.56.0
+          python -m playwright install --with-deps chromium
+      - name: Render only the official public CAI directory homepage
+        run: |
+          python scripts/discover_cai_public_directory_v1.py --browser --diagnose-pager \
+            --output build/cai-public-directory-v1/official-browser-candidates.json
+      - name: Verify no hidden full-catalog claims or unsourced map pins
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("build/cai-public-directory-v1/official-browser-candidates.json")
+          d = json.loads(p.read_text())
+          assert d["source"]["url"] == "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/"
+          assert not d["publishable"] and not d["identityCoverageVerified"]
+          assert d["parsedCandidateCount"] > 0
+          assert len({x["candidateId"] for x in d["entities"]}) == len(d["entities"])
+          assert all(not x["quality"]["publishable"] and not x["quality"]["seoIndexable"] for x in d["entities"])
+          assert all(x["headOffice"]["geo"] is None or
+                     x["headOffice"]["geo"]["method"] == "official_card_explicit_coordinate" for x in d["entities"])
+          print("CAI directory source cards:",d["parsedCandidateCount"])
+          print("Source-reported total (not validated against all pages):",d["reportedResultCount"])
+          print("Office-specific coordinates:",d["quality"]["headOfficeCoordinates"])
+          print("Official embedded CAI codes:",d["quality"]["explicitCaiCodes"])
+          PY
+      - name: Reconcile one code printed on real CAI public page with keyed JSON
+        run: |
+          python scripts/verify_cai_current_directory_v1.py \
+            --directory build/cai-public-directory-v1/official-browser-candidates.json \
+            --code 9220001 --limit 1 --delay 0 \
+            --output build/cai-public-directory-v1/agordo-verified-g0
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path('build/cai-public-directory-v1/agordo-verified-g0')
+          report=json.loads((root/'report.json').read_text())
+          org=json.loads((root/'normalized.json').read_text())['organizations']
+          assert report['verifiedCurrentKeyedIdentityCount']==1,report
+          assert not report['publishAllowed'] and not report['nationalCurrentCoverageVerified']
+          assert len(org)==1 and org[0]['quality']['gate']=='G0'
+          assert org[0]['sourceIds']['cai']=={'tipo':'sezione','codice':'9220001'}
+          assert org[0]['identityEvidence']['sourceCodeFrom']=='current_CAI_public_directory'
+          print('Official current CAI card → current CAI keyed G0 identity verified.')
+          PY
+      - name: Acquire the FULL public CAI paginated listing by normal site controls
+        run: |
+          python scripts/discover_cai_directory_all_pages_v1.py \
+            --max-pages 50 --delay-seconds 0.45 \
+            --output build/cai-public-directory-v1/current-full-directory.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          path=Path('build/cai-public-directory-v1/current-full-directory.json')
+          dataset=json.loads(path.read_text())
+          assert dataset['parsedCandidateCount']==dataset['reportedResultCount']
+          assert not dataset['hasUnloadedPages'],dataset['paginationEvidence']
+          assert dataset['quality']['explicitCaiCodes']==dataset['parsedCandidateCount']
+          assert dataset['paginationEvidence']['pagesVisited'] >= 2
+          assert dataset['paginationEvidence']['completeOfficialResultSetObserved'] is True
+          assert not dataset['publishable'] and not dataset['identityCoverageVerified']
+          print('Full official UI catalog (STAGING ONLY):',dataset['parsedCandidateCount'])
+          print('Pages visited:',dataset['paginationEvidence']['pagesVisited'])
+          PY
+      - name: Crosscheck exact CAI national section AGAI code against current keyed API
+        run: |
+          python scripts/verify_cai_current_directory_v1.py \
+            --directory build/cai-public-directory-v1/current-full-directory.json \
+            --code 9200002 --delay 0 \
+            --output build/cai-public-directory-v1/agai-national-verified-g0
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          folder=Path('build/cai-public-directory-v1/agai-national-verified-g0')
+          report=json.loads((folder/'report.json').read_text())
+          organizations=json.loads((folder/'normalized.json').read_text())['organizations']
+          assert report['sourceCount']==1 and report['verifiedCurrentKeyedIdentityCount']==1,report
+          assert len(organizations)==1
+          org=organizations[0]
+          assert org['organizationId']=='org:cai:sezione:9200002'
+          assert org['subtype']=='cai_section'
+          assert org['name']=='Associazione Guide Alpine Italiane'
+          assert org['aliases']==['ASSOC.GUIDE ALPINE ITAL.']
+          assert org['facts']['sectionScope']['value']=='national'
+          assert org['quality']['gate']=='G0' and not org['quality']['publishable']
+          assert org['sourceIds']['cai']=={'tipo':'sezione','codice':'9200002'}
+          print('CAI national AGAI section identity matches BOTH current official sources: G0 verified.')
+          PY
+      - name: Crosscheck 25 other official directory codes (territorial batch) against CAI keyed records
+        run: |
+          python scripts/verify_cai_current_directory_v1.py \
+            --directory build/cai-public-directory-v1/current-full-directory.json \
+            --offset 3 --limit 25 --delay 0.45 \
+            --output build/cai-public-directory-v1/territorial-batch-001-g0
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('build/cai-public-directory-v1/territorial-batch-001-g0/report.json')
+          d=json.loads(p.read_text())
+          assert d['sourceCount']==25,d
+          assert d['parsedCount']>=1,d
+          assert d['verifiedCurrentKeyedIdentityCount']==d['parsedCount']
+          assert not d['publishAllowed'] and not d['nationalCurrentCoverageVerified']
+          print('Current CAI API identity checks:',d['parsedCount'],
+                'held for identity review:',d['unverified'])
+          PY
+      - name: Report precisely what the real CAI batch has toward G2
+        run: |
+          python scripts/audit_cai_g2_readiness_v1.py \
+            --directory build/cai-public-directory-v1/current-full-directory.json \
+            --g0 build/cai-public-directory-v1/agordo-verified-g0/normalized.json \
+            --g0 build/cai-public-directory-v1/territorial-batch-001-g0/normalized.json \
+            --editorial scripts/cai_organization_editorial_evidence_v1.json \
+            --output build/cai-public-directory-v1/g2-readiness.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('build/cai-public-directory-v1/g2-readiness.json')
+          report=json.loads(p.read_text())
+          c=report['counts']
+          assert c['directoryCards']==c['sourceCodes'] and c['directoryCards']>500
+          assert c['sourceAddressCount']==c['directoryCards']
+          assert c['sourceEmailContacts']>=c['directoryCards']
+          assert c['currentKeyedIdentities']>=2
+          assert not report['publicationAuthorized'] and report['sourceOnlyG2PromotionForbidden']
+          print('CAI metadata G2 audit:',c)
+          PY
+      - name: Upload bounded institutional candidate evidence, never public deployment
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cai-official-directory-staged-preview
+          path: build/cai-public-directory-v1/
+          retention-days: 7
+          if-no-files-found: warn

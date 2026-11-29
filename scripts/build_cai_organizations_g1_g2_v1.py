@@ -75,7 +75,8 @@ def board_link(data):
 
 
 def verified_media(data, org_id):
-    if not isinstance(data, dict) or data.get("organizationId") != org_id \\\n            or data.get("subjectVerified") is not True:
+    if (not isinstance(data, dict) or data.get("organizationId") != org_id
+            or data.get("subjectVerified") is not True):
         return None, "media_subject_unverified"
     url, _ = evidence_source(data)
     if not (valid_https(data.get("url")) and data.get("kind") in MEDIA_KINDS
