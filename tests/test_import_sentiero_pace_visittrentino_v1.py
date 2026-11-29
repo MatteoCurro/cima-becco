@@ -36,10 +36,15 @@ def indexed():
     return result
 
 class SentieroPaceTests(unittest.TestCase):
-    def test_all_six_group_pages_exactly_35_independent_tours(self):
+    def test_all_six_group_pages_exactly_34_verified_independent_tours(self):
         rows=indexed()
-        self.assertEqual(len(rows),35)
-        self.assertEqual(len({url for _,url in rows}),35)
+        self.assertEqual(len(rows),34)
+        self.assertEqual(len({url for _,url in rows}),34)
+        self.assertEqual(DOC["publisherClaimedStages"],35)
+        self.assertEqual(DOC["expectedPublishedTourCards"],34)
+        self.assertEqual(imp.tour_url("https://www.visittrentino.info/it/articoli/pagina",
+          "/it/guida/attivita-outdoor/escursioni-a-tappe/sentiero-della-pace-31-da-caoria-a-capanna-cervino_tour_804517269"),
+          "https://www.visittrentino.info/it/guida/attivita-outdoor/escursioni-a-tappe/sentiero-della-pace-31-da-caoria-a-capanna-cervino_tour_804517269")
         self.assertEqual(imp.split_endpoints("Dal Rifugio Pernici a Riva del Garda"),
                          ("Rifugio Pernici","Riva del Garda"))
         self.assertEqual(imp.split_endpoints("Da Lavarone e Luserna"),(None,None))
@@ -91,15 +96,15 @@ class SentieroPaceTests(unittest.TestCase):
         found,errors=imp.run(fetch)
         self.assertFalse(errors,errors)
         rows=found[imp.SOURCE_ID]
-        self.assertEqual(len(rows),35)
-        self.assertEqual(sum(x["detailVerified"] is True for x in rows),35)
+        self.assertEqual(len(rows),34)
+        self.assertEqual(sum(x["detailVerified"] is True for x in rows),34)
         parent=asm.build([],
              json.loads(asm.REGISTRY.read_text(encoding="utf-8")),
              json.loads(asm.STAGES.read_text(encoding="utf-8")))
         result=asm._attach_official_harvest(parent,{"schemaVersion":"1.0",
                    "projects":found,"tracks":{}})
         pace=next(p for p in result if p["slug"]==imp.SOURCE_ID)
-        self.assertEqual(len(pace["documentedStages"]),35)
+        self.assertEqual(len(pace["documentedStages"]),34)
         self.assertTrue(all(not x["quality"]["sourceGpxGeometryValidated"]
                             for x in pace["documentedStages"]))
 
