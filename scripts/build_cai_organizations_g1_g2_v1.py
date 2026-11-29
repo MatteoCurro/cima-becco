@@ -230,13 +230,25 @@ def normalize_one(record, evidence, now):
     doc["boardReview"] = []
     doc["source"]["officialSiteUrl"] = homepage
     for row in evidence.get("boardLinks", []):
+        if not isinstance(row, dict) or not within_org_site(row.get("sourceUrl"), homepage):
+            doc["boardReview"].append("board_directory_link_wrong_section")
+            continue
         doc["boardLinks"].append(board_link(row))
     for row in evidence.get("courseListings", []):
         item, issue = documented_course_listing(row, org_id, homepage)
         (doc["courseListings"] if item else doc["boardReview"]).append(item if item else issue)
+    seen_news_urls = set()
     for row in evidence.get("boardItems", []):
+        if not isinstance(row, dict) or not within_org_site(row.get("sourceUrl"), homepage):
+            doc["boardReview"].append("board_news_link_wrong_section")
+            continue
         item, issue = news_item(row, org_id)
-        (doc["boardItems"] if item else doc["boardReview"]).append(item if item else issue)
+        if item is not None:
+            if item["sourceUrl"] not in seen_news_urls:
+                doc["boardItems"].append(item)
+                seen_news_urls.add(item["sourceUrl"])
+        else:
+            doc["boardReview"].append(issue)
     for row in evidence.get("media", []):
         item, issue = verified_media(row, org_id)
         (doc["media"] if item else doc["mediaReview"]).append(item if item else issue)
