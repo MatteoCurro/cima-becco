@@ -32,6 +32,7 @@ jobs:
           python -m py_compile scripts/merge_cai_current_verified_batches_v1.py
           python -m unittest discover -s tests -p 'test_merge_cai_current_verified_batches_v1.py' -v
   source:
+    if: ${{ github.event_name != 'pull_request' }}
     needs: offline
     runs-on: ubuntu-24.04
     timeout-minutes: 12
