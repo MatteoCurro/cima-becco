@@ -28,15 +28,66 @@ export interface ClimbingOpenBetaRoute {
 export interface ClimbingOpenBetaRouteCatalogue {
   generatedAt:string|null;records:ClimbingOpenBetaRoute[];
 }
+export interface ClimbingOsmInventoryRecord {
+  id:string;sourceKind:'area'|'crag'|'route'|'route_top';
+  name:string|null;gradeReported:string|null;gradeSystemReported:string|null;
+  lat:number;lng:number;sourceUrl:string;
+  relationStatus:string;uniqueParentSourceIds:string[];
+  uniqueCragParentSourceIds:string[];uniqueAreaParentSourceIds:string[];
+  nestedCragSectorCandidate:boolean;sectorIdentityVerified:false;
+  parentEvidence:{parentSourceId:string;parentSourceKind:string;evidenceMethod:string;memberRoleReported:string|null}[];
+  qualityGate:'G0';sourceOnly:true;individualPageAllowed:false;seoIndexable:false;
+}
+export interface ClimbingOsmInventory {
+  generatedAt:string|null;recordCount:number;sourceTypeCounts:Record<string,number>;
+  records:ClimbingOsmInventoryRecord[];
+}
 export interface ClimbingRichCatalogue {
+  inventory:ClimbingOsmInventory;
   osm:ClimbingOsmRichCatalogue;openbeta:ClimbingOpenBetaRouteCatalogue;
 }
 const EMPTY:ClimbingRichCatalogue={
+  inventory:{generatedAt:null,recordCount:0,sourceTypeCounts:{},records:[]},
   osm:{generatedAt:null,richCragCount:0,crags:[],routes:[]},
   openbeta:{generatedAt:null,records:[]}
 };
 const osmId=/^osm:(?:node|way|relation):[1-9]\d{0,14}$/;
 const obId=/^openbeta:climb:[0-9a-f-]{36}$/;
+
+export function parseOsmClimbingSourceInventory(input:unknown):ClimbingOsmInventory {
+  const empty=EMPTY.inventory;
+  if(!input||typeof input!=='object')return empty;
+  const d=input as Record<string,unknown>;
+  if(d.releaseChannel!=='CLIMBING_OSM_COMPLETE_SOURCE_INVENTORY_G0_V1'||
+     d.sourceOnlyCatalogue!==true||d.seoIndexable!==false||
+     d.individualPagesAllowed!==false||d.isPublishedG1!==false||
+     d.isPublishedG2!==false||!Array.isArray(d.records)||
+     d.recordCount!==d.records.length||!d.sourceTypeCounts||
+     typeof d.sourceTypeCounts!=='object')return empty;
+  if(typeof d.sourceSnapshotCount!=='number'||d.sourceSnapshotCount>d.recordCount)return empty;
+  const ids=new Set<string>();
+  const counts:Record<string,number>={};
+  for(const item of d.records){
+    const r=item as ClimbingOsmInventoryRecord;
+    if(!r||!osmId.test(r.id)||ids.has(r.id)||
+       !['area','crag','route','route_top'].includes(r.sourceKind)||
+       !(r.name===null||(typeof r.name==='string'&&r.name.length>0))||
+       typeof r.lat!=='number'||r.lat<35||r.lat>49||
+       typeof r.lng!=='number'||r.lng<5||r.lng>20||
+       r.qualityGate!=='G0'||r.sourceOnly!==true||
+       r.individualPageAllowed!==false||r.seoIndexable!==false||
+       r.sectorIdentityVerified!==false||!Array.isArray(r.parentEvidence)||
+       !Array.isArray(r.uniqueParentSourceIds)||!Array.isArray(r.uniqueCragParentSourceIds)||
+       !Array.isArray(r.uniqueAreaParentSourceIds)||
+       !r.uniqueParentSourceIds.every(x=>osmId.test(x)))return empty;
+    ids.add(r.id);
+    counts[r.sourceKind]=(counts[r.sourceKind]??0)+1;
+  }
+  const reported=d.sourceTypeCounts as Record<string,number>;
+  if(Object.keys(counts).some(k=>reported[k]!==counts[k]))return empty;
+  return {generatedAt:typeof d.generatedAt==='string'?d.generatedAt:null,
+    recordCount:d.records.length,sourceTypeCounts:counts,records:d.records};
+}
 
 export function parseOsmClimbingRich(input:unknown):ClimbingOsmRichCatalogue {
   const empty=EMPTY.osm;
@@ -100,12 +151,14 @@ const get=async(path:string):Promise<unknown>=>{
 };
 /** Independent fetches: one temporarily unavailable source cannot hide the other. */
 export async function loadClimbingRichSources():Promise<ClimbingRichCatalogue>{
-  const [osm,ob]=await Promise.allSettled([
+  const [osm,ob,inventory]=await Promise.allSettled([
     get('climbing-openclimbing-routes-source-g0-v1.json'),
-    get('climbing-openbeta-routes-source-g0-v1.json')
+    get('climbing-openbeta-routes-source-g0-v1.json'),
+    get('climbing-openclimbing-all-inventory-source-g0-v1.json')
   ]);
   return {
     osm:osm.status==='fulfilled'?parseOsmClimbingRich(osm.value):EMPTY.osm,
-    openbeta:ob.status==='fulfilled'?parseOpenBetaClimbingRich(ob.value):EMPTY.openbeta
+    openbeta:ob.status==='fulfilled'?parseOpenBetaClimbingRich(ob.value):EMPTY.openbeta,
+    inventory:inventory.status==='fulfilled'?parseOsmClimbingSourceInventory(inventory.value):EMPTY.inventory
   };
 }
