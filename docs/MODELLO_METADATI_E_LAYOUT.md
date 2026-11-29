@@ -740,6 +740,24 @@ Per la mappa di Cima Becco usare **esclusivamente il punto della sede** se è ve
 
 Nuovo modulo indipendente `scripts/discover_cai_public_directory_v1.py`, con `--browser` standard per il normale rendering delle pagine *pubbliche*, guardrail read-only, staging e test; non aggirare i 403 delle REST, non pubblicare candidati o inventare codici. Documentazione `docs/CAI_PUBLIC_DIRECTORY_PRIMARY_V1.md`, pilot `.github/workflows/pilot-cai-public-directory-v1.yml`.
 
+### 34.1.3 Verifica dell'intero catalogo CAI 2026 e qualità G2 (29/11/2026)
+
+**Prova reale GitHub Actions:** l'importatore `scripts/discover_cai_directory_all_pages_v1.py` ha letto **45 pagine pubbliche e 533/533 schede della directory corrente CAI**, seguendo soltanto il pulsante visibile «Vai alla Pagina successiva». Ogni card ha `tipo=sezione` e il codice CAI stampato nel proprio URL dettaglio; **533 nomi, 533 sedi in forma di indirizzo e 1.065 recapiti e-mail riportati**, 0 lat/lon forniti dal card. Questi sono **dati G0 di scoperta**, non 533 record identitari verificati, e le 533 schede non coprono automaticamente le sottosezioni. Non confondere il censimento corrente con i 524+308 del bilancio **2025**; la classificazione delle tre sezioni nazionali deve essere riscontrata separatamente.
+
+**Prime 25 API correnti:** il lotto istituzionale ha verificato **21 identità**, con 21 anni di fondazione, 21 regioni, 19 recapiti telefonici, 6 siti sezionali nel JSON CAI. Le restanti quattro erano bloccate da **più valori di orario**: dal fix l'importatore non rigetta l'identità per multipli `orari` o `numeroiscritti`, ma lascia questi dati non disambiguati in `reviewReasons`. Da riprovare in CI, non contare ancora 25/25 prima della prova.
+
+**Avanzamento G0 → G2:** `scripts/verify_cai_current_directory_v1.py` incrocia il codice riportato nel link CAI con il JSON keyed corrente `tipo+codice+nome`; `scripts/merge_cai_current_verified_batches_v1.py` unisce i lotti e tiene separati verificati, scarti e codici non ancora tentati; `scripts/audit_cai_g2_readiness_v1.py` valuta sistematicamente le lacune dell'intero elenco. Workflow isolato `.github/workflows/pilot-cai-current-533-g0-v1.yml`: 11 lotti da massimo 50 ID, con **una sola esecuzione verso la API per volta e ritardo tra le richieste**; nessuna scrittura a `public/` o `dist/`. Il completamento del job non significa automaticamente 533 G2.
+
+**Gate per G2 nazionali:**
+
+- P0: `organizationId` stabile, `sourceIds.cai{tipo,codice}` corrente confermato, denominazione/categoria coerenti; duplicati e conflitti in revisione.
+- P1: sede corroborata con due attestazioni comparabili, indirizzo e contatto realmente istituzionali; eventuale sito sezionale confermato, eventuale punto mappa con prova precisa, non centroide. P0+P1 validi abilitano la valutazione G1.
+- P2: testo originale *non generico* basato su dettagli effettivi della sezione, fonti/datetime, eventuale storia, attività/corsi e relazioni specifiche con prova. **La fondazione da sola non dimostra storia, rifugi o vie gestiti**. Fotografie/loghi solo con diritti verificati.
+- **G2 / SEO solo se la qualità editoriale passa il gate esistente**; non forzare tutte le sezioni a G2 con testi stampino da nome/regione/anno, non pubblicare pagine vuote, non attribuire automaticamente comunicazioni, orari, soci o gestione sentieri/rifugi.
+- **Recapiti:** la presenza in una card CAI non rende automaticamente di natura istituzionale ogni e-mail/telefono (alcuni potrebbero individuare persone). Classificarli prima della pubblicazione; non reimpiegare indirizzi personali nei testi SEO.
+
+Per lo stato delle sottosezioni la discovery istituzionale SAT/Brescia/Bergamo/Calabria/Campania/Rieti/Torino arriva a **130 candidate** nell'ultimo pilot, ancora da risolvere per codice e sezione madre; la Calabria ha un'etichetta da recuperare. Le candidate non vanno confuse con le 308 sottosezioni del riferimento statistico 2025.
+
 ### 34.2 FASI e palestre: fonti e limiti reali
 
 1. [Elenco nazionale FASI](https://fasi.web.coninet.it/societ%C3%A0.html): **HTML paginato verificato** per prima pagina e [offset 140](https://fasi.web.coninet.it/societ%C3%A0/societa.html?layout=elenco&start=140), con denominazione societaria, indirizzo, recapiti e sito quando esistono; [elenco regionale Veneto](https://fasi.web.coninet.it/veneto/societa-veneto.html) verificato, con soggetti come King Rock. Nessuna API ufficiale pubblica accertata. Paginazione \`start\` osservata, **non dedurre numero totale, finestra, limiti massimi o completezza** senza crawler pilota con condizioni d'uso validate.
