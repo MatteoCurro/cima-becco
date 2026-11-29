@@ -63,11 +63,24 @@ jobs:
           echo "out_tag=$OUT_TAG" >> "$GITHUB_OUTPUT"
           gh release view "$SOURCE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null
           if gh release view "$OUT_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "::error::Output release exists; do not overwrite source index silently."
-            exit 1
+            mkdir -p build/geofabrik-existing
+            gh release download "$OUT_TAG" --repo "$GITHUB_REPOSITORY" \\
+              --pattern index-manifest.json --dir build/geofabrik-existing
+            expected=$(jq '.parts | length + 3' build/geofabrik-existing/index-manifest.json)
+            actual=$(gh release view "$OUT_TAG" --repo "$GITHUB_REPOSITORY" \\
+              --json assets --jq '.assets | length')
+            if [[ "$expected" != "$actual" || "$expected" -lt 4 ]]; then
+              echo "::error::Existing output release is incomplete; investigate."
+              exit 1
+            fi
+            echo "Verified existing complete index release; no duplicate national rebuild."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
+          echo "run=true" >> "$GITHUB_OUTPUT"
           df -h .
       - name: Download all PBF parts from existing GitHub Release
+        if: steps.plan.outputs.run == 'true'
         run: |
           set -euo pipefail
           mkdir -p build/geofabrik-national-source
@@ -75,6 +88,7 @@ jobs:
             --dir build/geofabrik-national-source
           test -s build/geofabrik-national-source/manifest.json
       - name: Verify every part and reconstruct national PBF on the runner
+        if: steps.plan.outputs.run == 'true'
         run: |
           set -euo pipefail
           python scripts/verify_geofabrik_archive_v1.py \
@@ -85,6 +99,7 @@ jobs:
           rm -rf build/geofabrik-national-source
           df -h .
       - name: Extract full Italy OSM categories and exact referenced node/way members
+        if: steps.plan.outputs.run == 'true'
         run: |
           set -euo pipefail
           # Do NOT use --omit-referenced: geometry and relation lineage rely on
@@ -96,6 +111,7 @@ jobs:
           rm build/italy-latest.osm.pbf
           df -h .
       - name: Construct national typed SQLite index and spatial RTree (source G0)
+        if: steps.plan.outputs.run == 'true'
         run: |
           set -euo pipefail
           python scripts/index_geofabrik_italy_g0_v1.py \
@@ -119,6 +135,7 @@ jobs:
           rm build/italy-outdoor-reference-complete.osm.pbf
           df -h .
       - name: Compress and hash offline index into durable chunked release assets
+        if: steps.plan.outputs.run == 'true'
         run: |
           set -euo pipefail
           mkdir -p build/geofabrik-index-release
@@ -165,6 +182,7 @@ jobs:
           No route safety, verified access or entity G1/G2 is inferred.
           EOF
       - name: Publish immutable source-only SQLite index release
+        if: steps.plan.outputs.run == 'true'
         env:
           OUT_TAG: ${{ steps.plan.outputs.out_tag }}
         run: |
