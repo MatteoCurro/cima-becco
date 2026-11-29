@@ -10,6 +10,7 @@ sys.path.insert(0,str(ROOT/"scripts"))
 from audit_ferrata_osm_regions_g0_v1 import (
     REGIONS, CHANNEL, WAY_CHANNEL,
     validate_official, regional_discovery, _line_distance_to_point_m,
+    collapse_source_way_spans,
 )
 
 
@@ -20,7 +21,7 @@ def official():
 def way(way_id="100", lat=46.51, lng=11.76, tags=None):
     tags=tags or {"highway":"via_ferrata","via_ferrata_scale":"2+"}
     return {
-        "id":"osm:way/"+way_id,
+        "id":"osm:way/"+way_id+":span/0-1",
         "evidence":"explicit_osm_way",
         "qualityGate":"G0",
         "sourceIds":{"osmWay":"way/"+way_id},
@@ -129,6 +130,48 @@ class RegionalFerrataPhysicalDiscoveryTests(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 _line_distance_to_point_m(point,geom)
+
+    def test_original_osm_way_remains_identical_despite_different_graph_splits(self):
+        parent=way("900",lat=45.955,lng=10.91)
+        parent["id"]="osm:way/900:span/0-2"
+        parent["osmNodeIds"]=["10001","10002","10003"]
+        parent["geometry"]["coordinates"]=[[10.91,45.955],[10.911,45.956],[10.912,45.957]]
+        first=deepcopy(parent)
+        first["id"]="osm:way/900:span/0-1"
+        first["osmNodeIds"]=["10001","10002"]
+        first["geometry"]["coordinates"]=[[10.91,45.955],[10.911,45.956]]
+        second=deepcopy(parent)
+        second["id"]="osm:way/900:span/1-2"
+        second["osmNodeIds"]=["10002","10003"]
+        second["geometry"]["coordinates"]=[[10.911,45.956],[10.912,45.957]]
+        reconstructed=collapse_source_way_spans([first,second])
+        self.assertEqual(len(reconstructed),1)
+        self.assertEqual(reconstructed[0]["osmNodeIds"],parent["osmNodeIds"])
+        self.assertEqual(reconstructed[0]["geometry"],parent["geometry"])
+        a=regional_discovery(official(),{
+            "alto_garda_nord":source("alto_garda_nord",[parent]),
+            "alto_garda_sud":source("alto_garda_sud",[first,second]),
+        })
+        self.assertEqual(a["counts"]["explicitPhysicalWayIds"],1)
+        self.assertEqual(a["explicitWaysG0"][0]["sourceGraphSpanCount"],3)
+        self.assertEqual(len(a["explicitWaysG0"][0]["sourceAreaSnapshotSha256"]),2)
+
+    def test_reconstruction_rejects_missing_original_indices_and_wrong_osm_node(self):
+        span=way("600",lat=46.51,lng=11.76)
+        span["id"]="osm:way/600:span/1-2"
+        with self.assertRaises(ValueError):
+            collapse_source_way_spans([span])
+        span["id"]="osm:way/600:span/0-1"
+        span2=deepcopy(span)
+        span2["id"]="osm:way/600:span/1-2"
+        span2["osmNodeIds"]=["99999","10003"]
+        span2["geometry"]["coordinates"]=[[11.761,46.511],[11.762,46.512]]
+        with self.assertRaises(ValueError):
+            collapse_source_way_spans([span,span2])
+        span2["osmNodeIds"]=["10002","10003"]
+        span2["id"]="osm:way/600:span/3-4"
+        with self.assertRaises(ValueError):
+            collapse_source_way_spans([span,span2])
 
     def test_source_region_mismatch_or_publishing_rejected(self):
         original=source()
