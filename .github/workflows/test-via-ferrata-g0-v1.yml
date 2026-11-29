@@ -71,7 +71,7 @@ jobs:
           test ! -e public/data/atlas/via-ferrata-candidates-g0-v1.json
 
   live_pilot:
-    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.fetch_live)
+    if: github.event_name == 'workflow_dispatch' && inputs.fetch_live
     needs: offline
     runs-on: ubuntu-latest
     timeout-minutes: 10
