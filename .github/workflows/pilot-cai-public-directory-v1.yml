@@ -118,6 +118,30 @@ jobs:
           print('Full official UI catalog (STAGING ONLY):',dataset['parsedCandidateCount'])
           print('Pages visited:',dataset['paginationEvidence']['pagesVisited'])
           PY
+      - name: Crosscheck exact CAI national section AGAI code against current keyed API
+        run: |
+          python scripts/verify_cai_current_directory_v1.py \
+            --directory build/cai-public-directory-v1/current-full-directory.json \
+            --code 9200002 --delay 0 \
+            --output build/cai-public-directory-v1/agai-national-verified-g0
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          folder=Path('build/cai-public-directory-v1/agai-national-verified-g0')
+          report=json.loads((folder/'report.json').read_text())
+          organizations=json.loads((folder/'normalized.json').read_text())['organizations']
+          assert report['sourceCount']==1 and report['verifiedCurrentKeyedIdentityCount']==1,report
+          assert len(organizations)==1
+          org=organizations[0]
+          assert org['organizationId']=='org:cai:sezione:9200002'
+          assert org['subtype']=='cai_section'
+          assert org['name']=='Associazione Guide Alpine Italiane'
+          assert org['aliases']==['ASSOC.GUIDE ALPINE ITAL.']
+          assert org['facts']['sectionScope']['value']=='national'
+          assert org['quality']['gate']=='G0' and not org['quality']['publishable']
+          assert org['sourceIds']['cai']=={'tipo':'sezione','codice':'9200002'}
+          print('CAI national AGAI section identity matches BOTH current official sources: G0 verified.')
+          PY
       - name: Crosscheck 25 other official directory codes (territorial batch) against CAI keyed records
         run: |
           python scripts/verify_cai_current_directory_v1.py \
