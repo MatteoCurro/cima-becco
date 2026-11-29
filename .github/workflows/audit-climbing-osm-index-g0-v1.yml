@@ -1,0 +1,104 @@
+name: Audit climbing source coverage against national OSM index (G0)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - audit/climbing-osm-national-source-gap-20261129
+    paths:
+      - scripts/audit_climbing_osm_index_g0_v1.py
+      - tests/test_audit_climbing_osm_index_g0_v1.py
+      - docs/CLIMBING_NATIONAL_PBF_RECONNAISSANCE_20261129.md
+      - .github/workflows/audit-climbing-osm-index-g0-v1.yml
+  pull_request:
+    paths:
+      - scripts/audit_climbing_osm_index_g0_v1.py
+      - tests/test_audit_climbing_osm_index_g0_v1.py
+      - .github/workflows/audit-climbing-osm-index-g0-v1.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: climbing-national-source-reconnaissance-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      GH_TOKEN: ${{ github.token }}
+      INDEX_TAG: geofabrik-italy-index-g0-20261129
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline tests for source IDs, missing tags and parent relations
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_audit_climbing_osm_index_g0_v1.py' -v
+          python -m py_compile scripts/audit_climbing_osm_index_g0_v1.py
+      - name: Restore immutable national G0 index without re-downloading Geofabrik
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq zstd sqlite3
+          mkdir -p build/climbing-national-audit/parts
+          gh release download "$INDEX_TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern index-manifest.json --dir build/climbing-national-audit/parts
+          gh release download "$INDEX_TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern '*.part-*' --dir build/climbing-national-audit/parts
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          root=Path("build/climbing-national-audit/parts")
+          meta=json.loads((root/"index-manifest.json").read_text())
+          assert meta["schema"]=="cimabecco.osm-national-source-index-release.g0.v1"
+          digest=hashlib.sha256()
+          total=0
+          with (root.parent/"national.sqlite.zst").open("xb") as out:
+              for i,part in enumerate(meta["parts"]):
+                  assert part["name"]==f"italy-outdoor-index-g0.sqlite.zst.part-{i:03d}"
+                  data=(root/part["name"]).read_bytes()
+                  assert len(data)==part["sizeBytes"]
+                  assert hashlib.sha256(data).hexdigest()==part["sha256"]
+                  out.write(data)
+                  digest.update(data)
+                  total+=len(data)
+          assert total==meta["derivedSizeBytes"]
+          assert digest.hexdigest()==meta["derivedSha256"]
+          print("Verified existing national G0 index",total,"compressed bytes")
+          PY
+          zstd -d -q build/climbing-national-audit/national.sqlite.zst \
+            -o build/climbing-national-audit/national.sqlite
+          sqlite3 build/climbing-national-audit/national.sqlite 'PRAGMA integrity_check;' | grep -Fx ok
+          rm -rf build/climbing-national-audit/parts build/climbing-national-audit/national.sqlite.zst
+      - name: Measure climbing source gaps and recoverable exact parent memberships
+        run: |
+          set -euo pipefail
+          python scripts/audit_climbing_osm_index_g0_v1.py \
+            --index build/climbing-national-audit/national.sqlite \
+            --out build/climbing-national-audit/report.json
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          report=json.loads(Path("build/climbing-national-audit/report.json").read_text())
+          assert report["quality"]["gate"]=="G0"
+          assert report["quality"]["canonicalParentsAdded"]==0
+          assert report["quality"]["crossSourceMerges"]==0
+          assert not report["quality"]["seoIndexable"]
+          assert report["sourceInventoryTotal"]>=6000
+          assert report["indexExactSourceMatches"]+report["notPresentInIndexedObjects"]==report["sourceInventoryTotal"]
+          print("Audit validated; no dataset, URL or parent mutation")
+          PY
+      - name: Remove decompressed index, preserve G0 diagnostics only
+        if: always()
+        run: rm -f build/climbing-national-audit/national.sqlite
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: climbing-national-osm-index-gap-g0
+          path: build/climbing-national-audit/report.json
+          if-no-files-found: warn
+          retention-days: 14
