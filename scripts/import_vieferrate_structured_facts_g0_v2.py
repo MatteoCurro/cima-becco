@@ -199,8 +199,14 @@ def time_minutes(match):
 def durations(characteristics):
     role_values = defaultdict(set)
     for line in characteristics.splitlines():
-        for m in TIME.finditer(line):
-            role = role_for_time(line, m.start(), m.end())
+        matches = list(TIME.finditer(line))
+        for i, m in enumerate(matches):
+            # Each number belongs to its local clause, never inherit the label
+            # attached to the next duration in the same bullet/list item.
+            start = matches[i - 1].end() if i else 0
+            stop = matches[i + 1].start() if i + 1 < len(matches) else len(line)
+            clause = line[start:stop]
+            role = role_for_time(clause, m.start() - start, m.end() - start)
             if role:
                 val = time_minutes(m)
                 if 5 <= val <= 1440:
