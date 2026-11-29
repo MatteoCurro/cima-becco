@@ -14,11 +14,18 @@ from datetime import datetime,timezone
 from pathlib import Path
 import json
 import sqlite3
-from scripts.import_openclimbing_sqlite_routes_v1 import (
-    CHANNEL as RICH_CHANNEL, REQUIRED, SQLITE_HEADER, STAMP,
-    LICENCE, OSM_TYPES, name_of, oid, safe_json, grade_field,
-    reported_length, valid_coords, dump, signature,
-)
+if __package__:
+    from .import_openclimbing_sqlite_routes_v1 import (
+        REQUIRED, SQLITE_HEADER, STAMP, LICENCE, OSM_TYPES,
+        name_of, oid, safe_json, grade_field, reported_length,
+        valid_coords, dump, signature,
+    )
+else:
+    from import_openclimbing_sqlite_routes_v1 import (
+        REQUIRED, SQLITE_HEADER, STAMP, LICENCE, OSM_TYPES,
+        name_of, oid, safe_json, grade_field, reported_length,
+        valid_coords, dump, signature,
+    )
 
 CHANNEL="CLIMBING_OSM_COMPLETE_SOURCE_INVENTORY_G0_V1"
 SOURCE_KINDS=("area","crag","route","route_top")
@@ -237,7 +244,7 @@ def main():
     cli.add_argument("--retrieved-at")
     args=cli.parse_args()
     release,audit=run(args.sqlite,output=args.output,audit_output=args.audit_output,
-                      previous_path=args.previous_path if hasattr(args,"previous_path") else args.previous,
+                      previous_path=args.previous,
                       checked_at=args.retrieved_at)
     print(json.dumps({"sourceRecords":release["recordCount"],
                       "routes":audit["sourceRoutes"],"graded":audit["routesWithGrade"],
