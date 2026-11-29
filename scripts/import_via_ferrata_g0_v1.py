@@ -30,7 +30,7 @@ DEFAULT_OUT = ROOT / "build/via-ferrata-g0"
 SAT_SNAPSHOT = ROOT / "data/snapshots/sat-nominal-catasto-2025-g0.json"
 NAME_HINT = re.compile(r"\b(?:ferrata|klettersteig|via[\s-]+ferrata)\b", re.I)
 SAT_CODE = re.compile(r"^[EO][0-9]{2,4}[A-Z]?$")
-BAD_TAG = {"", "no", "none", "false", "0", "unknown", "n/a"}
+BAD_TAG = {"", "no", "none", "false", "unknown", "n/a"}  # numeric 0 is a valid OSM ferrata grade
 SOURCE_LIMIT = 5000
 
 
@@ -104,7 +104,7 @@ def _explicit_way(tags):
 
 
 def _source_fact(value, source_type, osm_id, tag_name, updated_at, captured_at):
-    if value is None:
+    if value is None or (isinstance(value, str) and value.lower() in BAD_TAG):
         return None
     return {
         "value": value, "unit": "original_scale",
