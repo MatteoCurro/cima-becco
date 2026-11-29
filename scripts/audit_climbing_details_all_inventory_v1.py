@@ -10,7 +10,10 @@ import json
 from pathlib import Path
 import re
 
-from scripts.audit_climbing_mass_catalog_g0_v1 import ROOT, audit as base_audit
+if __package__:
+    from .audit_climbing_mass_catalog_g0_v1 import ROOT, audit as base_audit
+else:
+    from audit_climbing_mass_catalog_g0_v1 import ROOT, audit as base_audit
 
 INT=re.compile(r"^[1-9]\d{0,2}$")
 DISTANCE=re.compile(r"^\s*\d{1,4}(?:[.,]\d{1,2})?\s*(?:m|metres?|meters?)?\s*$", re.I)
