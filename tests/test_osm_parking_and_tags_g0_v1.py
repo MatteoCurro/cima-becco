@@ -78,8 +78,9 @@ class ParkingTests(unittest.TestCase):
                 self.assertEqual(conn.execute(
                     "SELECT COUNT(*) FROM parking WHERE kind='relation' AND lat IS NULL"
                 ).fetchone()[0],1)
-            projection = export(db, root/"shards")
+            projection = export(db, root/"shards", max_shard_bytes=400)
             self.assertEqual(projection["totalCandidatePoints"], 2)
+            self.assertGreater(projection["shardCount"], projection["cellCount"])
             self.assertFalse(projection["seoIndexable"])
             listed = []
             for entry in projection["cells"]:
