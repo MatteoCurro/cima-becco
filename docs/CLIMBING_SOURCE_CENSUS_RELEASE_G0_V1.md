@@ -1,6 +1,6 @@
 # Cima Becco — Falesie: catalogo di fonte G0 operativo
 
-**Implementazione 29/11/2026 · Bibbia canonica §§1, 13–16, 30–31.** Questa integrazione dipende dal censimento G0 [PR #100](https://github.com/MatteoCurro/cima-becco/pull/100) e dalla copertura multi-zona [PR #108](https://github.com/MatteoCurro/cima-becco/pull/108). Nessun importer per trekking, Alte Vie, ferrate o organizzazioni CAI è stato modificato.
+**Implementazione 29/11/2026 · Bibbia canonica §§1, 13–16, 30–31.** Questa integrazione usa il censimento G0 già integrato con [PR #100](https://github.com/MatteoCurro/cima-becco/pull/100); l'ampliamento geografico della [PR #108](https://github.com/MatteoCurro/cima-becco/pull/108) è indipendente e non blocca la prima release. Nessun importer per trekking, Alte Vie, ferrate o organizzazioni CAI è stato modificato.
 
 ## Cosa si vede sul sito
 
@@ -25,7 +25,7 @@ Workflow `.github/workflows/release-climbing-source-census-g0-v1.yml`:
 - PR: unit test offline e verifica della pipeline, nessuna scrittura su main.
 - All'integrazione del file workflow su `main`: avvio iniziale tramite trigger push mirato.
 - Successivamente: martedì 05:17 UTC, oltre a `workflow_dispatch`; nessuna interrogazione giornaliera e nessuna fonte ricontrollata ogni ora.
-- Dopo test, acquisizione live delimitata di Arco/Sarca e Val di Mello (OSM) e 2 pagine OpenBeta Italia; gate `--require-complete`, minimo 5 record OSM e 10 OpenBeta per bloccare fonti degradate. Errori 429/502/timeouts → esito rosso e mantenimento dell'ultima release nel repository pubblico.
+- Dopo test, acquisizione live delimitata sulla bbox Arco/Sarca (OSM) e 25 aree terminali OpenBeta Italia; gate minimo 5 record OSM e 10 OpenBeta per bloccare fonti degradate. Le celle successive di Val di Mello, Cadore e altre aree sono previste dalla PR #108 soltanto dopo il collaudo autonomo. Errori 429/502/timeouts → esito rosso e mantenimento dell'ultima release nel repository pubblico.
 - Job di publish con `contents:write`, `actions:write` solo dopo gate, commit del **solo JSON di catalogo** se differisce, dispatch esplicito del deploy Pages tramite `gh workflow run deploy.yml --ref main` perché i push del `GITHUB_TOKEN` non avviano automaticamente altri workflow. Gli artefatti G0 audit sono conservati 14 giorni, nessun dato utente.
 - In caso di variazione concorrente `main`, push non-fast-forward deve fallire senza sovrascritture. Non forzare mai.
 
@@ -37,7 +37,7 @@ La pipeline precedente può produrre **evidenze di identità** OSM QID + Wikidat
 
 ```bash
 python -m unittest discover -s tests -p 'test_publish_climbing_source_census_g0_v1.py' -v
-python -m unittest discover -s tests -p 'test_import_climbing_coverage_g0_v1.py' -v
+python -m unittest discover -s tests -p 'test_import_climbing_areas_g0_v1.py' -v
 npm run typecheck
 npm run test
 npm run build
