@@ -148,9 +148,30 @@ jobs:
             exit 0
           fi
           git commit -m "data: aggiorna progressivamente il catalogo OSM"
-          git fetch origin main
-          git rebase origin/main
-          git push origin HEAD:main
+          # Repo con importer paralleli, release manager e frontend: la
+          # ref principale può avanzare tra rebase e push. Riprovare senza
+          # forza, preservando SEMPRE i dati verificati e l'intero commit.
+          # Un conflitto REALE non si risolve scartando gli altri commit.
+          published=0
+          for attempt in 1 2 3 4 5 6; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              echo "::error::Conflitto durante il rebase dati su main: stop sicuro, nessun force-push."
+              git rebase --abort || true
+              exit 1
+            fi
+            if git push origin HEAD:main; then
+              published=1
+              echo "Pubblicazione dati riuscita (tentativo $attempt/6)"
+              break
+            fi
+            echo "::warning::main avanzato fra fetch e push, nuovo rebase CAS (tentativo $attempt/6)"
+            sleep $((attempt * 2))
+          done
+          if [ "$published" != "1" ]; then
+            echo "::error::Push dati non riuscito dopo sei tentativi: nessuna forzatura."
+            exit 1
+          fi
           # I commit creati con GITHUB_TOKEN non innescano workflow push.
           # Il deploy esplicito pubblica i JSON aggiornati senza nuovi import.
           gh workflow run deploy.yml --ref main
