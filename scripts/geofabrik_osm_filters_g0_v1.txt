@@ -1,0 +1,15 @@
+# CimaBecco national source-only discovery filters for osmium tags-filter.
+# Default ref-complete behaviour is MANDATORY: DO NOT pass -R.
+# Exports all physical mapped path/footway source ways and hiking/ferrata
+# route relations, including referenced node/way members.
+w/highway=path,footway,via_ferrata
+w/sac_scale
+w/trail_visibility
+w/via_ferrata
+w/via_ferrata_scale
+nwr/climbing
+nwr/climbing:*
+nwr/sport=climbing
+nwr/natural=cliff
+nwr/tourism=alpine_hut,wilderness_hut
+r/route=hiking,foot,via_ferrata,ferrata
