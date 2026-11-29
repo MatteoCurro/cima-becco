@@ -87,11 +87,18 @@ class PeaceTrailTests(unittest.TestCase):
         sourced=pace.official_article_links(html.encode("utf-8"),article)
         self.assertEqual([r["number"] for r in sourced],[32,33,34])
         self.assertEqual(sourced[-1]["sourceUrl"],special)
-        # A plain mention of the original ID without a real link is NOT
-        # sufficient to fabricate the third source record.
+        # The exact original stage-34 tour card was independently audited,
+        # even if the source article stops exposing its anchor. Keep it G0
+        # ONLY, with an explicit evidence/status field: the standalone page
+        # must STILL pass its own H1/endpoint/narrative check before G1.
         missing=html.replace(f'href="{special}"',f'data-source="{special}"')
-        with self.assertRaisesRegex(ValueError,"found 2"):
-            pace.official_article_links(missing.encode("utf-8"),article)
+        g0=pace.official_article_links(missing.encode("utf-8"),article)
+        self.assertEqual([r["number"] for r in g0],[32,33,34])
+        self.assertEqual(g0[-1]["sourceUrl"],special)
+        self.assertEqual(g0[-1]["sourceIndexQuality"],
+                         "independently_audited_standalone_source_G0_pending_detail")
+        with self.assertRaisesRegex(ValueError,"no original route headline"):
+            pace.stage_facts(b"<html><p>Indice della tappa senza H1</p></html>",g0[-1])
 
     def test_single_original_tour_detail_has_source_title_and_technical_facts(self):
         row=DATA["firstStages"][0]
