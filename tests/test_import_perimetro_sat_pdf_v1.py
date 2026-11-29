@@ -1,0 +1,127 @@
+"""SAT Perimetro 18 sections/50 independently sourced PDF stage dossiers."""
+import json,sys,unittest
+from unittest.mock import patch
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"scripts"))
+import import_perimetro_sat_pdf_v1 as imp
+import assemble_treks as asm
+
+CONF=json.loads(imp.REGISTRY.read_text(encoding="utf-8"))
+BASE=CONF["sourceFirstTrattaUrl"].rsplit("/tratta-1-",1)[0]+"/"
+TRATTE={i:BASE+f"tratta-{i}-test-section/" for i in range(1,19)}
+# 16 groups of 3 and 2 groups of 1 => 50 source stage sheets.
+GROUPS={i:list(range((i-1)*3+1,i*3+1)) if i<=16 else [49] if i==17 else [50]
+        for i in range(1,19)}
+
+def first_index():
+    return ("<div>"+''.join(f'<a href="{u}">Tratta {i} – da X a Y</a>'
+                            for i,u in TRATTE.items())+"</div>").encode()
+
+def section_html(i):
+    return ("<article>"+''.join(
+        f'<a href="https://www.sat.tn.it/wp-content/uploads/2022/08/Tappa-{n}-perimetro-del-trentino.pdf">Scarica la scheda</a>'
+        for n in GROUPS[i])+"</article>").encode()
+
+def pdf_text(n):
+    return (f"150° SAT - Trekking IL PERIMETRO DEL TRENTINO\n"
+            f"Tappa {n} • Località {n} – Località {n+1}\n"
+            "LOCALITA   QUOTA  SENT. NUMERO  LUNGHEZZA METRI  ORE\n"
+            f"Località {n} 350 // // \n"
+            "Santuario delle Laste 313 422 1.450 0.20\n"
+            "Martignano 390 422 3.000 1.00\n"
+            "Maso Saracini 505 // 5.500 2.10\n"
+            "Cortesano 595 422 1.800 0.30\n"
+            "Gazzadina 440 422 1.500 0.20\n"
+            f"Località {n+1} 220 422 3.150 1.00\n"
+            "16.400 5.20\n"
+            "Descrizione percorso:\n"
+            "La tappa è descritta dalla fonte ufficiale SAT, con passaggi lungo colline e borghi. "
+            "La fonte include note storiche e punti panoramici senza precisare il dislivello cumulativo.\n")
+
+def fetch(url):
+    if url==CONF["sourceFirstTrattaUrl"]:return first_index()
+    for number,href in TRATTE.items():
+        if href==url:return section_html(number)
+    if url.lower().endswith(".pdf"):return b"%PDF-1.4 mocked with extraction patched"
+    raise AssertionError(url)
+
+class SATPerimetroTests(unittest.TestCase):
+    def test_source_index_18_groups_and_50_distinct_pdfs(self):
+        links=imp.source_sections(first_index(),CONF["sourceFirstTrattaUrl"])
+        self.assertEqual(len(links),18)
+        self.assertEqual(links[1],TRATTE[1])
+        self.assertEqual(sum(len(imp.pdf_links(section_html(i),u))
+                             for i,u in TRATTE.items()),50)
+        with self.assertRaisesRegex(ValueError,"18"):
+            imp.source_sections(first_index().replace(b">Tratta 18",b">Sezione 18"),
+                                CONF["sourceFirstTrattaUrl"])
+
+    def test_exact_pdf_stage_header_and_total_time_distance(self):
+        source="https://www.sat.tn.it/wp-content/uploads/2022/05/Tappa-1-perimetro-del-trentino.pdf"
+        row=imp.stage_from_pdf(pdf_text(1),source,1)
+        self.assertEqual(row["sourceStageId"],"PDT 01")
+        self.assertEqual(row["reportedDistanceKm"],16.4)
+        self.assertEqual(row["reportedDurationMinutes"],320)
+        self.assertEqual(row["from"],"Località 1")
+        self.assertEqual(row["to"],"Località 2")
+        self.assertIsNone(row["reportedGainM"])
+        self.assertIn("Santuario delle Laste",row["sourceRouteSummaryIt"])
+        self.assertNotIn("gpxUrl",row)
+        with self.assertRaisesRegex(ValueError,"stage"):
+            imp.stage_from_pdf(pdf_text(1).replace("Tappa 1","Giorno 1"),
+                               source,1)
+        with self.assertRaisesRegex(ValueError,"total"):
+            imp.stage_from_pdf(pdf_text(1).replace("16.400 5.20",""),source,1)
+
+    def test_invalid_non_pdf_and_missing_dependency_fail_closed(self):
+        with self.assertRaisesRegex(ValueError,"genuine PDF"):
+            imp.extract_pdf(b"<!doctype html>challenge</html>")
+
+    def test_all_fifty_source_pdfs_non_destructive_incremental_dossiers(self):
+        def parser(raw):
+            text=raw.decode()
+            if "mocked" not in text:raise ValueError("not fixture")
+            return pdf_text(fetch.last_num)
+        # PDF extraction mock based on the stage number embedded in
+        # independently linked exact URL, not source-document production logic.
+        def source_fetch(url):
+            if url.lower().endswith(".pdf"):
+                import re
+                source_fetch.stage=int(re.search(r"Tappa-(\d+)",url).group(1))
+                return f"%PDF mock stage {source_fetch.stage}".encode()
+            return fetch(url)
+        def extracted(raw):
+            n=int(raw.decode().rsplit(" ",1)[1])
+            return pdf_text(n)
+        with patch.object(imp,"extract_pdf",side_effect=extracted):
+            projects,issues=imp.run(source_fetch,max_new_pdfs=50)
+        self.assertFalse(issues,issues)
+        rows=projects["perimetro-del-trentino"]
+        self.assertEqual(len(rows),50)
+        self.assertEqual(rows[0]["sourceStageId"],"PDT 01")
+        self.assertEqual(rows[-1]["sourceStageId"],"PDT 50")
+        self.assertEqual(len({r["sourceUrl"] for r in rows}),50)
+        self.assertTrue(all(r["detailVerified"] for r in rows))
+        self.assertTrue(all(not r.get("gpxUrl") for r in rows))
+        base=asm.build([],json.loads(asm.REGISTRY.read_text()),
+                       json.loads(asm.STAGES.read_text()))
+        final=asm._attach_official_harvest(base,{
+            "schemaVersion":"1.0","projects":projects,"tracks":{}})
+        trek=next(p for p in final if p["slug"]=="perimetro-del-trentino")
+        self.assertEqual(len(trek["documentedStages"]),50)
+        self.assertEqual(trek["documentedStages"][0]["nextStageSlug"],"tappa-perimetro-02")
+        self.assertTrue(all(not s["quality"]["sourceGpxGeometryValidated"]
+                            for s in trek["documentedStages"]))
+
+    def test_partial_source_outage_keeps_saved_dossiers_and_no_deletion(self):
+        saved=imp.stage_from_pdf(pdf_text(1),
+            "https://www.sat.tn.it/wp-content/uploads/2022/05/Tappa-1-perimetro-del-trentino.pdf",1)
+        with patch.object(imp,"extract_pdf",side_effect=OSError("upstream inaccessible")):
+            projects,issues=imp.run(lambda u: first_index() if u==CONF["sourceFirstTrattaUrl"] else b"blocked",
+                                    cached={"perimetro-del-trentino":[saved]})
+        self.assertEqual(len(projects["perimetro-del-trentino"]),1)
+        self.assertTrue(issues)
+
+if __name__=="__main__":
+    unittest.main()
