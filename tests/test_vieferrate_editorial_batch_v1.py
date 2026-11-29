@@ -43,6 +43,14 @@ class VieferrateEditorialGateTests(unittest.TestCase):
         with self.assertRaises(AssertionError):
             mod.verify_ledger(altered, self.source)
 
+    def test_published_prose_avoids_project_meta_language(self):
+        for sid, record in self.ledger["records"].items():
+            if record["status"] != "published":
+                continue
+            for field, text in record["editorial"].items():
+                self.assertIsNone(mod.META_EDITORIAL.search(text), (sid, field))
+        self.assertIsNotNone(mod.META_EDITORIAL.search("Nel nostro catalogo è disponibile la scheda"))
+
     def test_review_requires_reason_and_does_not_publish(self):
         sid, row = next(iter(self.source.items()))
         altered = dict(self.ledger)

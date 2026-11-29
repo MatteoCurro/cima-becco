@@ -1,5 +1,11 @@
 # VieFerrate.it — lotti editoriali G0 → G2 (29/11/2026)
 
+## Stile editoriale obbligatorio
+
+Le schede devono avere il tono di una guida di montagna: testo autonomo, descrittivo e pratico, non una relazione sul progetto di importazione. Nel titolo, sommario, descrizione del percorso, avvicinamento, rientro, preparazione e SEO non usare formule autoreferenziali come «nel nostro catalogo», «il nostro archivio», «questa scheda», «abbiamo censito», «Cima Becco propone», né sigle operative G0/G1/G2 o gergo tecnico dell'importatore. Descrivi invece il territorio, la via, le difficoltà, la progressione, gli accessi, i tempi e gli aspetti da valutare.
+
+L'attribuzione a VieFerrate.it e gli eventuali confronti con altre fonti stanno nei campi dedicati, non ripetuti in ogni frase editoriale. Evita automatismi come «la fonte riporta», «secondo l'archivio»: racconta direttamente l'itinerario, mantenendo cautela su dati storici e condizioni non verificate. Non creare finte certezze su apertura, sicurezza, stato delle attrezzature, coordinate di attacco o sentieri di raccordo. L'avvertenza di sicurezza generale deve stare nell'apposito blocco, non ripetersi in ogni paragrafo. Lo stile si applica sia al primo lotto sia a tutti i successivi e viene verificato dal quality gate.
+
 ## Obiettivo operativo
 249 documenti censiti, massimo **15 nuove fonti per esecuzione** del task GPT orario, fino a completamento. La coda parte dall'ordine originale dei 249 record e non rielabora sourceId già nel ledger. Un lotto è un massimo, non un obbligo di pubblicazione: se 15 fonti non sono verificabili, possono finire in revisione. Il job di riconciliazione nazionale OSM continua autonomamente; non duplicarne il lavoro e non toccare import CAI, arrampicata o trekking.
 
