@@ -217,6 +217,9 @@ def main():
     print(json.dumps({k: report[k] for k in (
         "sourceInventoryTotal", "indexExactSourceMatches",
         "notPresentInIndexedObjects", "byClimbingSourceKind",
+        "indexCategoriesOnExactMatches",
+        "routeClimbingTagOnIndexedObjects",
+        "unresolvedRouteDiagnostics",
         "routeClimbingTagFromSourceOnNotIndexedObjects",
         "routesNewExplicitParentCandidates",
         "routesAmbiguousAdditionalParentCandidates"
