@@ -75,6 +75,24 @@ def official_article_links(body,article):
             canonical=special["sourceUrl"]
             if canonical not in links:
                 links.append(canonical)
+    independently_linked = False
+    if (special and article["trattaNumber"]==7 and
+            special.get("number")==article["startNumber"]+expected-1 and
+            len(links)==expected-1):
+        # The last day of the 7th published area has an independently
+        # audited primary VisitTrentino tour page, but that page's anchor
+        # is absent from the HTML returned to automated clients. Preserve
+        # its exact known source URL as an INDEX-ONLY candidate: a later
+        # fetch of that standalone page still has to pass stage_facts()
+        # (H1, both endpoints and substantive route text) for G1.
+        candidate=verified_url(article["sourceUrl"],special["sourceUrl"])
+        parsed=urlparse(candidate)
+        if (parsed.hostname in ("www.visittrentino.info","visittrentino.info")
+                and TOUR.fullmatch(parsed.path) and
+                parsed.path.endswith("_tour_804030661") and
+                candidate not in links):
+            links.append(candidate)
+            independently_linked=True
     if len(links)!=expected:
         raise ValueError(f"Sentiero della Pace Tratta {article['trattaNumber']} expected {expected} individual tour links, found {len(links)}")
     return [{
@@ -83,6 +101,9 @@ def official_article_links(body,article):
         "sourceIndex":article["sourceUrl"],
         "sourceTrattaNumber":article["trattaNumber"],
         "sourceEdition":"visittrentino_va_sentiero_2024",
+        "sourceIndexQuality":("independently_audited_standalone_source_G0_pending_detail"
+                              if independently_linked and i==expected-1
+                              else "source_article_original_tour_link"),
     } for i,url in enumerate(links)]
 
 def stage_endpoints(title):
