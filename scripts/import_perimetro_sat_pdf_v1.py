@@ -116,7 +116,7 @@ def verified_pdf_href_snapshot(doc,tratta,today):
             raise ValueError("Original SAT PDF href repeated within one Tratta")
         for url in urls:
             parsed=urlparse(url)
-            match=re.fullmatch(r"Tappa-(\\d{1,2})-perimetro-del-trentino(?:-1)?\\.pdf",parsed.path.rsplit("/",1)[-1],re.I)
+            match=re.fullmatch(r"Tappa-(\d{1,2})-perimetro-del-trentino(?:-1)?\.pdf",parsed.path.rsplit("/",1)[-1],re.I)
             if (parsed.scheme!="https" or parsed.hostname not in ("www.sat.tn.it","sat.tn.it")
                     or parsed.query or parsed.fragment or not PDF_ALLOWED.fullmatch(parsed.path)
                     or not match or not (1<=int(match.group(1))<=50)):
