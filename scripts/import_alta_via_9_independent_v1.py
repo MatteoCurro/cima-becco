@@ -9,6 +9,7 @@ as a walkable stage. Read only source heading and its own technical facts.
 from __future__ import annotations
 from datetime import date,timedelta
 from pathlib import Path
+from html.parser import HTMLParser
 import json,re,unicodedata
 from import_trekking_stage_gpx_v1 import clean,parse_html
 
@@ -16,6 +17,64 @@ MANIFEST=Path(__file__).resolve().parent/"trekking_av9_source_editions_v1.json"
 HEADING=re.compile(r"^Stage\s+(\d{1,2})\s*:\s*(.{4,230})$",re.I)
 NUMBER=re.compile(r"\d{1,3}(?:[.,]\d{3})+|\d{1,4}")
 GPX_NOTE="No independently verified stage GPX on published source"
+class PublisherStageSections(HTMLParser):
+    """Read real h2–h6 heading boundaries including nested spans; avoid
+    conflating an adjacent Variant's technical metrics with a main stage.
+    """
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.heading_tag=None
+        self.heading_buffer=[]
+        self.current=None
+        self.sections=[]
+        self.skip=0
+    def handle_starttag(self,tag,attrs):
+        if tag in ("script","style","noscript"):
+            self.skip+=1
+            return
+        if not self.skip and re.fullmatch(r"h[2-6]",tag) and self.heading_tag is None:
+            self.heading_tag=tag
+            self.heading_buffer=[]
+    def handle_data(self,value):
+        if self.skip:return
+        if self.heading_tag is not None:
+            self.heading_buffer.append(value)
+        elif self.current is not None and clean(value):
+            self.current["body"].append(clean(value))
+    def handle_endtag(self,tag):
+        if tag in ("script","style","noscript"):
+            self.skip=max(0,self.skip-1)
+            return
+        if tag!=self.heading_tag:return
+        title=clean(" ".join(self.heading_buffer))
+        self.heading_tag=None
+        self.heading_buffer=[]
+        match=HEADING.fullmatch(title)
+        if match:
+            number=int(match.group(1))
+            row={"number":number,"title":clean(match.group(2)),"body":[]}
+            self.sections.append(row)
+            self.current=row
+        else:
+            # A variant, interstitial signup block or unrelated heading ends
+            # the previous stage's independently evidenced technical panel.
+            self.current=None
+
+def extract_source_sections(body):
+    parser=PublisherStageSections()
+    parser.feed(body.decode("utf-8","replace"))
+    # The publisher may serve duplicate responsive heading content. Keep one
+    # identical exact heading per number; different titles are a source conflict.
+    result={}
+    for row in parser.sections:
+        n=row["number"]
+        if n in result:
+            if result[n]["title"]!=row["title"]:
+                raise ValueError("Conflicting Alta Via 9 stage titles")
+            continue
+        result[n]=row
+    return [result[n] for n in sorted(result)]
+
 def number(text):
     m=NUMBER.search(text or "")
     if not m:return None
@@ -33,22 +92,17 @@ def time_minutes(text):
 
 def parse_edition(body,manifest,checked_on=None):
     checked_on=checked_on or date.today().isoformat()
-    tokens=parse_html(body)
-    indexes=[]
-    for pos,(kind,value,_) in enumerate(tokens):
-        if kind!="text":continue
-        m=HEADING.fullmatch(clean(value))
-        if m:indexes.append((pos,int(m.group(1)),clean(m.group(2))))
+    sections=extract_source_sections(body)
     expected=manifest["expectedSourceStages"]
-    if len(indexes)!=expected or [x[1] for x in indexes]!=list(range(1,expected+1)):
+    if len(sections)!=expected or [x["number"] for x in sections]!=list(range(1,expected+1)):
         raise ValueError("Alta Via 9 source edition lacks 21 uniquely ordered source stage headings")
     output=[]
-    for i,(start,num,title) in enumerate(indexes):
-        end=indexes[i+1][0] if i+1<len(indexes) else len(tokens)
+    for source in sections:
+        num,title=source["number"],source["title"]
         pieces=[clean(v) for v in re.split(r"\s*→\s*",title)]
         if len(pieces)<2 or not all(2<=len(p)<=130 for p in pieces):
             raise ValueError(f"Alta Via 9 stage {num} has ambiguous endpoints")
-        stage_text=[clean(t[1]) for t in tokens[start+1:end] if t[0]=="text" and clean(t[1])]
+        stage_text=source["body"]
         # The only technical evidence is the first explicit short row with
         # ascent/descent arrows and independent duration/grade. Never inspect
         # captions, related routes or arbitrary numbers in narrative paragraphs.
