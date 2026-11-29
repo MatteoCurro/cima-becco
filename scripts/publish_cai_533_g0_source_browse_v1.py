@@ -70,7 +70,7 @@ def prepare_national_census(g0:dict, audit:dict)->dict:
     return {
         "schemaVersion":"CAI_533_CURRENT_G0_SOURCE_DIRECTORY_V1",
         "sourceNationalVerifiedAt":audit.get("directorySnapshotAt"),
-        "generatedAt":datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "generatedAt":audit.get("directorySnapshotAt"),  # stable source snapshot; no no-op commits
         "releaseChannel":"CAI_NATIONAL_533_SOURCE_BROWSE_G0",
         "sourceOnlyCatalogue":True,
         "individualG0PagesAllowed":False,
