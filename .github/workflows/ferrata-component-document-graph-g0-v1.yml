@@ -1,0 +1,126 @@
+name: Ferrata national component-to-source document reconciliation G0
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feat/ferrata-national-component-document-graph-g0-20261129
+    paths:
+      - 'scripts/reconcile_ferrata_component_document_graph_g0_v1.py'
+      - 'tests/test_reconcile_ferrata_component_document_graph_g0_v1.py'
+      - '.github/workflows/ferrata-component-document-graph-g0-v1.yml'
+  pull_request:
+    paths:
+      - 'scripts/reconcile_ferrata_component_document_graph_g0_v1.py'
+      - 'tests/test_reconcile_ferrata_component_document_graph_g0_v1.py'
+      - '.github/workflows/ferrata-component-document-graph-g0-v1.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ferrata-component-document-graph-g0-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  national-crosswalk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TOPO_TAG: geofabrik-ferrata-relations-g0-20261129
+      OUT: build/via-ferrata-g0/component-document-graph
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify graph algorithm, category distinctions, and negative cases
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_reconcile_ferrata_component_document_graph_g0_v1.py' -v
+          python -m unittest discover -s tests -p 'test_reconcile_ferrata_national_sources_g0_v1.py' -v
+          python -m compileall -q scripts/reconcile_ferrata_component_document_graph_g0_v1.py
+      - name: Rebuild full source-document review from local committed snapshots
+        run: |
+          set -euo pipefail
+          python scripts/reconcile_ferrata_national_sources_g0_v1.py
+          test -s build/via-ferrata-g0/national-reconciliation/national-source-review-g0-v1.json
+      - name: Restore existing independent OSM component and relation audit (not national PBF)
+        run: |
+          set -euo pipefail
+          mkdir -p build/ferrata-source-graph
+          gh release download "$TOPO_TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern source-relations.json --dir build/ferrata-source-graph
+          test -s build/ferrata-source-graph/source-relations.json
+      - name: Reconcile all OSM components with documentary source identities
+        run: |
+          set -euo pipefail
+          python scripts/reconcile_ferrata_component_document_graph_g0_v1.py \
+            --topology build/ferrata-source-graph/source-relations.json \
+            --national-review build/via-ferrata-g0/national-reconciliation/national-source-review-g0-v1.json \
+            --out "$OUT"
+          jq -e '
+            .schema == "cimabecco.ferrata-national-component-source-crosswalk.g0.v1"
+            and .qualityGate == "G0" and .isPublished == false and .seoIndexable == false
+            and .routingAllowed == false and .newG1 == 0 and .newG2 == 0
+            and .newVerifiedCanonicalSameAs == 0
+            and .counts.physicalSourceWayCount == 1243
+            and .counts.exactSourceComponentCount == 664
+            and .counts.relatedSourceRelationCount == 409
+            and .counts.vieferrateDocumentsPreserved == 249
+            and .counts.sourceDocumentCount == 382
+            and .counts.documentaryOriginalCandidatePairsPreserved >= 1000
+          ' "$OUT/coverage-g0.json"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path("build/via-ferrata-g0/component-document-graph")
+          d=json.loads((root/"component-document-graph-g0.json").read_text())
+          c=d["counts"]
+          assert len(d["originalOsmSourceComponents"]) == c["exactSourceComponentCount"]
+          assert len(d["crossSourceDocumentaryCandidates"]) == c["sourceDocumentCount"]
+          assert len(d["originalNationalCandidatePairs"]) == c["documentaryOriginalCandidatePairsPreserved"]
+          assert len(d["exactOsmSourceEdges"]) == c["typedExactOsmTopologyEdges"]
+          assert c["typedExactOsmTopologyEdges"] == (c["originalRelationMemberEdgesRetained"] + c["physicalSourceWayCount"])
+          assert sum(e["kind"]=="osm_node_member_of_relation_source_only"
+                     for e in d["exactOsmSourceEdges"]) >= 0
+          assert all(not x["physicalIdentityVerified"] and not x["sameAsAtlasVerified"]
+                     for x in d["crossSourceDocumentaryCandidates"])
+          assert all(not x["sameFerrataVerified"] and not x["routingAllowed"]
+                     for doc in d["crossSourceDocumentaryCandidates"]
+                     for x in doc["candidatePhysicalComponents"])
+          print("NATIONAL_COMPONENT_DOCUMENT_QA",json.dumps(c,sort_keys=True))
+          print("SAMPLE_VIEFERRATE_REVIEW",json.dumps([
+            {"source":r["nameOriginal"],
+             "candidates":r["candidateComponentCount"],"status":r["sourceDocumentStatus"]}
+            for r in d["crossSourceDocumentaryCandidates"]
+            if r["family"]=="vieferrate_article" and r["candidateComponentCount"]>0
+          ][:12],ensure_ascii=False))
+          PY
+          test -z "$(git status --porcelain -- public/ src/)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ferrata-national-component-document-review-g0-v1
+          path: build/via-ferrata-g0/component-document-graph/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Publish immutable source-only review artifacts, never canonical ferrata pages
+        if: github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          TAG=ferrata-national-component-doc-review-g0-20261129-v2
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Immutable source-only G0 review already published; no overwrite."
+            exit 0
+          fi
+          gh release create "$TAG" \
+            "$OUT/coverage-g0.json" \
+            "$OUT/component-document-graph-g0.json" \
+            "$OUT/document-review-queue-g0.csv" \
+            --repo "$GITHUB_REPOSITORY" --target main \
+            --title "Cima Becco ferrate — componenti OSM e documenti G0" \
+            --notes "G0 review only. Geofabrik OSM original IDs/node-component evidence, VieFerrate historical article titles, Veneto source history, Cortina and existing 17 G2 anchors. All cross-source links are candidates; 0 canonical sameAs/G1/G2/routing/SEO. Geodata © OpenStreetMap contributors, ODbL." \
+            --prerelease --latest=false
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets \
+            --jq '.assets | length' | grep -Fx 3
