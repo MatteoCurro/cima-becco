@@ -110,6 +110,31 @@ def linked_docs(page_url, rows):
             candidates.append(href)
     return sorted(set(candidates))
 
+def source_place_mentions(start, end, support):
+    """Original source-text place roles; no Atlas identity or routing claim."""
+    mentions = []
+    for role, value in (("tour_start_as_text", start),
+                        ("tour_end_as_text", end)):
+        if value and value.strip():
+            mentions.append({
+                "sourceName": value.strip(), "sourceRole": role,
+                "sourceTextHasAlternatives": "/" in value,
+                "canonicalEntityId": None, "identityVerified": False,
+                "isTechnicalEntranceOrExit": False, "routingAllowed": False,
+            })
+    if support:
+        for name in support.split(","):
+            name = name.strip()
+            if name:
+                mentions.append({
+                    "sourceName": name, "sourceRole": "support_place_mentioned",
+                    "sourceTextHasAlternatives": "/" in name,
+                    "canonicalEntityId": None, "identityVerified": False,
+                    "isTechnicalEntranceOrExit": False, "routingAllowed": False,
+                })
+    return mentions
+
+
 def parse_page(url, html):
     identity = DETAIL.fullmatch(url)
     if not identity:
@@ -136,6 +161,11 @@ def parse_page(url, html):
         return int(m.group(1).replace(".", "")) if m else None
     description = sections.get("descrizione", "")
     refs = sorted(set(PART_RE.findall(description)))
+    start_name = sections.get("partenza") or None
+    end_name = sections.get("arrivo") or None
+    support = re.split(
+        r"\b(?:PRECEDENTE|SUCCESSIVO|TORNA INDIETRO)\b",
+        sections.get("punti d appoggio", ""), maxsplit=1, flags=re.I)[0].strip() or None
     record = {
         "sourceUrl": url,
         "sourceId": "cortina:article:" + identity.group(1),
@@ -148,11 +178,10 @@ def parse_page(url, html):
         "reportedSourceAltitudeM": metric("altitudine"),
         "reportedWholeTourAscentM": metric("dislivello positivo"),
         "reportedWholeTourDescentM": metric("dislivello negativo"),
-        "sourceStartAsText": sections.get("partenza") or None,
-        "sourceEndAsText": sections.get("arrivo") or None,
-        "sourceSupportPlacesAsText": re.split(
-            r"\b(?:PRECEDENTE|SUCCESSIVO|TORNA INDIETRO)\b",
-            sections.get("punti d appoggio", ""), maxsplit=1, flags=re.I)[0].strip() or None,
+        "sourceStartAsText": start_name,
+        "sourceEndAsText": end_name,
+        "sourceSupportPlacesAsText": support,
+        "sourceReferencedPlacesG0": source_place_mentions(start_name, end_name, support),
         "descriptionSourceWordCount": len(description.split()),
         "descriptionSourceSha256": sha256(description.encode()).hexdigest(),
         "sourceMentionsApproachOrReturn": bool(re.search(r"\b(?:per il rientro|rientro|avvicinamento|ritorno|dalla cima)\b", description, re.I)),
@@ -232,6 +261,10 @@ def crawl(listing, fetcher=fetch, seed=SEED, max_pages=MAX_PAGES,
             "independentlyCorroboratedOriginalListings": len(matched),
             "individualDetailedArticlesWithSupportPlaceText": sum(
                 bool(x["sourceSupportPlacesAsText"]) for x in rows),
+            "firstPartyNamedPlaceRoleMentionsG0": sum(
+                len(x["sourceReferencedPlacesG0"]) for x in rows),
+            "sourceTrailNumberMentionsG0": sum(
+                len(x["sourceTextTrailNumbersUnverifiedAsCanonicalSAT"]) for x in rows),
             "individualDetailedArticlesWithAccessOrReturnText": sum(
                 x["sourceMentionsApproachOrReturn"] for x in rows),
             "sourceFailures": len(errors),
