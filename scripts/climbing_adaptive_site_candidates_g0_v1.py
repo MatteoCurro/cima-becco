@@ -153,6 +153,19 @@ def candidate_name(members, relations, by_id):
         r["name"].strip() for r in members
         if isinstance(r.get("name"), str) and r["name"].strip()
     ))
+    # Text-only candidate: keep the exact shared prefix already present in
+    # original names, but never treat it as a verified site name.
+    if len(original_names) > 1:
+        prefixes = [
+            re.split(r"\s+[-–—]\s+|:\s+|,\s*(?=settore\b|sector\b|parete\b)",
+                     name, maxsplit=1, flags=re.IGNORECASE)[0].strip()
+            for name in original_names
+        ]
+        if (len(set(p.casefold() for p in prefixes)) == 1
+                and len(prefixes[0]) >= 5
+                and not SECTOR_NAME.search(prefixes[0])
+                and any(name != prefixes[0] for name in original_names)):
+            return prefixes[0], "shared_original_name_prefix_unverified", []
     if len(original_names) == 1 and not SECTOR_NAME.search(original_names[0]):
         return original_names[0], "source_crag_name_only", []
     if len(members) == 1 and len(original_names) == 1:
@@ -212,16 +225,25 @@ def grouping(rows, source_sites, *, min_cluster_size=2, min_samples=2):
         original_names = sorted(set(r["name"] for r in members if r.get("name")))
         conflicting = (evidence in {"multiple_osm_site_names",
                                      "multiple_distinct_crag_names"})
-        status = ("review_name_conflict" if conflicting else
-                  "named_source_candidate" if name else
-                  "unnamed_spatial_candidate")
+        unverified_prefix = evidence == "shared_original_name_prefix_unverified"
+        over_extended = len(members) >= 3 and longest > 2000
+        reasons = (
+            (["different_source_names"] if conflicting else []) +
+            (["shared_name_prefix_only"] if unverified_prefix else []) +
+            (["wide_geographic_span_qa"] if over_extended else []) +
+            (["site_name_missing"] if not name else [])
+        )
+        status = ("review_evidence" if reasons and not (len(members)==1 and name)
+                  else "named_source_candidate" if name
+                  else "unnamed_spatial_candidate")
         source_crag_ids = [m["id"] for m in members]
         for sid in source_crag_ids:
             source_to_group[sid] = c_id
         candidates.append({
             "id": c_id, "nameCandidate": name, "nameEvidence": evidence,
             "evidenceSourceIds": anchors,
-            "status": status, "cragCount": len(members),
+            "status": status, "reviewReasons": reasons,
+            "cragCount": len(members),
             "sourceCragIds": source_crag_ids,
             "sourceCragNames": original_names[:36],
             "coordinates": {"lat": members[medoid]["lat"],
@@ -233,7 +255,7 @@ def grouping(rows, source_sites, *, min_cluster_size=2, min_samples=2):
             "routeCountByExplicitCrag": 0,
             "gradedRouteCount": 0,
             "routeExamples": [],
-            "possibleOverExtendedCluster": len(members)>=3 and longest>2000,
+            "possibleOverExtendedCluster": over_extended,
             "qualityGate": "G0", "canonicalId": None,
             "seoIndexable": False,
         })
@@ -280,6 +302,26 @@ def grouping(rows, source_sites, *, min_cluster_size=2, min_samples=2):
             "examples": [{"id":u["id"],"name":u.get("name")}
                          for u in matching[:10]],
         }
+    # QA-only benchmark around the documented Rocca Pendice peak; not a
+    # site seed, cluster radius, canonical identity, or climbing access point.
+    peak = (45.3375, 11.685225)
+    near_rocca = sorted(
+        [(u, round(distance_m(peak,(u["lat"],u["lng"])),1))
+         for u in units if distance_m(peak,(u["lat"],u["lng"])) <= 1800],
+        key=lambda item:(item[1],item[0]["id"]))
+    study["rocca_pendice_geographical_qa"] = {
+        "referencePoint": {"lat":peak[0], "lng":peak[1],
+                           "kind":"approximate_peak_not_crag_or_access",
+                           "reference":"https://it.wikipedia.org/wiki/Rocca_Pendice"},
+        "inspectionRadiusMeters":1800,
+        "inspectionOnlyNotClusteringThreshold": True,
+        "cragsInInspectionArea":len(near_rocca),
+        "candidateIds":sorted(set(source_to_group[u["id"]] for u,_ in near_rocca)),
+        "nearbySourceCrags":[{"id":u["id"],"name":u.get("name"),
+                             "distanceFromApproxPeakM":dist,
+                             "candidateId":source_to_group[u["id"]]}
+                            for u,dist in near_rocca[:25]],
+    }
     return candidates, {
         "sourceCountByKind": dict(sorted(Counter(r["sourceKind"] for r in rows).items())),
         "cragInputsToClustering": len(units),
@@ -287,9 +329,17 @@ def grouping(rows, source_sites, *, min_cluster_size=2, min_samples=2):
         "multiCragCandidates": sum(c["cragCount"]>1 for c in candidates),
         "singletonCandidates": sum(c["cragCount"]==1 for c in candidates),
         "namedCandidates": sum(bool(c["nameCandidate"]) for c in candidates),
+        "namedFromVerifiedSourceReferenceOnly": sum(
+            bool(c["nameCandidate"]) and
+            c["nameEvidence"] not in {"shared_original_name_prefix_unverified"}
+            for c in candidates),
+        "namedFromPrefixUnverified": sum(
+            c["nameEvidence"]=="shared_original_name_prefix_unverified"
+            for c in candidates),
         "candidateStatusCounts": dict(sorted(status.items())),
         "possibleOverExtendedClusters": sum(c["possibleOverExtendedCluster"]
                                             for c in candidates),
+        "candidatesWithReviewReasons": sum(bool(c["reviewReasons"]) for c in candidates),
         "routesByExplicitCragGrouping": dict(sorted(route_assignment.items())),
         "sourceCragCragParentLinksUsed": explicit_crag_pairs,
         "sourceSiteRelationsGroupingMultipleCrags": site_relations_with_members,
@@ -309,18 +359,29 @@ def run(inventory, index, out, geojson, *, params=(2,3,4)):
             relation_lookup, provenance = explicit_site_relations(db)
     candidates, summary = grouping(rows, relation_lookup)
     sweeps = {}
+    support = {}
     for min_size in params:
         if min_size == 2:
             sweeps["minClusterSize2"] = {
                 "siteCandidates":summary["siteCandidates"],
                 "multiCragCandidates":summary["multiCragCandidates"]}
+            support[2] = {frozenset(c["sourceCragIds"]) for c in candidates}
         else:
-            _, result = grouping(rows, relation_lookup,
-                                  min_cluster_size=min_size,
-                                  min_samples=2)
+            other, result = grouping(rows, relation_lookup,
+                                     min_cluster_size=min_size,
+                                     min_samples=2)
+            support[min_size] = {frozenset(c["sourceCragIds"]) for c in other}
             sweeps[f"minClusterSize{min_size}"] = {
                 "siteCandidates": result["siteCandidates"],
                 "multiCragCandidates": result["multiCragCandidates"]}
+    if support:
+        summary["exactCandidateSetsStableAcrossAllParameters"] = len(
+            set.intersection(*support.values()))
+        if 2 in support and 3 in support:
+            summary["exactCandidateSetsStableAtMinSize2And3"] = len(
+                support[2] & support[3])
+        summary["parameterSensitivityRequiresReview"] = (
+            len({v["siteCandidates"] for v in sweeps.values()}) > 1)
     report = {
         "schema": SITE_SCHEMA,
         "inputSha256": hashlib.sha256(inventory.read_bytes()).hexdigest(),
@@ -328,6 +389,7 @@ def run(inventory, index, out, geojson, *, params=(2,3,4)):
         "clustering": {
             "method": "scikit-learn HDBSCAN haversine leaf",
             "maxDistanceThresholdMeters": None,
+            "twoKilometerFlagIsQADiagnosticNotClusterCutoff": True,
             "parameters": {"minClusterSize": 2, "minSamples": 2},
             "sensitivity": sweeps,
         },
