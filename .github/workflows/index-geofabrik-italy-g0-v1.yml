@@ -1,0 +1,208 @@
+name: Index Geofabrik Italy (national OSM source G0)
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_tag:
+        description: "Immutable verified Geofabrik PBF snapshot GitHub release tag"
+        required: true
+        type: string
+        default: geofabrik-italy-20261129
+  push:
+    branches:
+      - feature/geofabrik-national-index-g0-v1
+    paths:
+      - scripts/index_geofabrik_italy_g0_v1.py
+      - scripts/verify_geofabrik_archive_v1.py
+      - scripts/geofabrik_osm_filters_g0_v1.txt
+      - tests/test_geofabrik_national_index_g0_v1.py
+      - docs/OSM_NATIONAL_INDEX_G0_V1.md
+      - .github/workflows/index-geofabrik-italy-g0-v1.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: geofabrik-national-osm-source-index
+  cancel-in-progress: false
+
+jobs:
+  national-index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_TAG: ${{ inputs.source_tag || 'geofabrik-italy-20261129' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install reference-complete OSM extraction engine
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq osmium-tool zstd
+          python -m pip install --disable-pip-version-check 'osmium>=4.0,<5'
+          osmium --version
+      - name: Offline end-to-end contract, geometry and manifest tests
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_geofabrik_national_index_g0_v1.py' -v
+          python -m compileall -q scripts/index_geofabrik_italy_g0_v1.py scripts/verify_geofabrik_archive_v1.py
+          test -z "$(git status --porcelain -- public/ src/)"
+      - name: Verify immutable source release and derived output destination
+        id: plan
+        run: |
+          set -euo pipefail
+          test "$SOURCE_TAG" = geofabrik-italy-20261129 || {
+            echo "::error::This first pilot is locked to the verified 20261129 snapshot."
+            exit 1
+          }
+          OUT_TAG="geofabrik-italy-index-g0-20261129"
+          echo "out_tag=$OUT_TAG" >> "$GITHUB_OUTPUT"
+          gh release view "$SOURCE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null
+          if gh release view "$OUT_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            mkdir -p build/geofabrik-existing
+            gh release download "$OUT_TAG" --repo "$GITHUB_REPOSITORY" \
+              --pattern index-manifest.json --dir build/geofabrik-existing
+            expected=$(jq '.parts | length + 3' build/geofabrik-existing/index-manifest.json)
+            actual=$(gh release view "$OUT_TAG" --repo "$GITHUB_REPOSITORY" \
+              --json assets --jq '.assets | length')
+            if [[ "$expected" != "$actual" || "$expected" -lt 4 ]]; then
+              echo "::error::Existing output release is incomplete; investigate."
+              exit 1
+            fi
+            echo "Verified existing complete index release; no duplicate national rebuild."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "run=true" >> "$GITHUB_OUTPUT"
+          df -h .
+      - name: Download all PBF parts from existing GitHub Release
+        if: steps.plan.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p build/geofabrik-national-source
+          gh release download "$SOURCE_TAG" --repo "$GITHUB_REPOSITORY" \
+            --dir build/geofabrik-national-source
+          test -s build/geofabrik-national-source/manifest.json
+      - name: Verify every part and reconstruct national PBF on the runner
+        if: steps.plan.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          python scripts/verify_geofabrik_archive_v1.py \
+            --manifest build/geofabrik-national-source/manifest.json \
+            --parts-dir build/geofabrik-national-source \
+            --out build/italy-latest.osm.pbf
+          cp build/geofabrik-national-source/manifest.json build/source-snapshot-manifest.json
+          rm -rf build/geofabrik-national-source
+          df -h .
+      - name: Extract full Italy OSM categories and exact referenced node/way members
+        if: steps.plan.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          # Do NOT use --omit-referenced: geometry and relation lineage rely on
+          # retaining original source node IDs and member way objects.
+          osmium tags-filter build/italy-latest.osm.pbf \
+            --expressions=scripts/geofabrik_osm_filters_g0_v1.txt \
+            --output=build/italy-outdoor-reference-complete.osm.pbf
+          osmium check-refs build/italy-outdoor-reference-complete.osm.pbf
+          rm build/italy-latest.osm.pbf
+          df -h .
+      - name: Construct national typed SQLite index and spatial RTree (source G0)
+        if: steps.plan.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          python scripts/index_geofabrik_italy_g0_v1.py \
+            --input build/italy-outdoor-reference-complete.osm.pbf \
+            --out build/italy-outdoor-index-g0.sqlite \
+            --report build/italy-outdoor-index-g0-report.json \
+            --snapshot 20261129 \
+            --source-sha256 "$(jq -r .sha256 build/source-snapshot-manifest.json)"
+          sqlite3 build/italy-outdoor-index-g0.sqlite 'PRAGMA integrity_check;' | grep -Fx ok
+          jq -e '
+            .schema == "cimabecco.osm-national-source-index.g0.v1"
+            and .stage == "G0"
+            and .publishable == false
+            and .indexableForSeo == false
+            and .objectCount > 0
+            and .spatialObjectCount > 0
+            and (.counts["category.trail_physical_candidate"] // 0) > 0
+            and (.counts["category.climbing_site_candidate"] // 0) > 0
+            and (.counts["category.ferrata_route_relation"] // 0) > 0
+          ' build/italy-outdoor-index-g0-report.json
+          rm build/italy-outdoor-reference-complete.osm.pbf
+          df -h .
+      - name: Compress and hash offline index into durable chunked release assets
+        if: steps.plan.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p build/geofabrik-index-release
+          zstd -q -T2 -3 build/italy-outdoor-index-g0.sqlite \
+            -o build/italy-outdoor-index-g0.sqlite.zst
+          rm build/italy-outdoor-index-g0.sqlite
+          split -b 650m -d -a 3 \
+            build/italy-outdoor-index-g0.sqlite.zst \
+            build/geofabrik-index-release/italy-outdoor-index-g0.sqlite.zst.part-
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          src = Path("build/italy-outdoor-index-g0.sqlite.zst")
+          root = Path("build/geofabrik-index-release")
+          chunks = sorted(root.glob("*.part-*"))
+          if not chunks:
+              raise SystemExit("No derived index parts")
+          meta = {
+              "schema": "cimabecco.osm-national-source-index-release.g0.v1",
+              "sourceSnapshot": "20261129",
+              "sourcePbfSha256": json.loads(Path("build/source-snapshot-manifest.json").read_text())["sha256"],
+              "stage": "G0",
+              "publishedToAtlas": False,
+              "derivedFile": src.name,
+              "derivedSizeBytes": src.stat().st_size,
+              "derivedSha256": hashlib.sha256(src.read_bytes()).hexdigest(),
+              "parts": [],
+          }
+          for part in chunks:
+              meta["parts"].append({
+                  "name": part.name, "sizeBytes": part.stat().st_size,
+                  "sha256": hashlib.sha256(part.read_bytes()).hexdigest(),
+              })
+          (root/"index-manifest.json").write_text(json.dumps(meta, indent=2)+"\n")
+          PY
+          cp build/italy-outdoor-index-g0-report.json build/geofabrik-index-release/report.json
+          rm build/italy-outdoor-index-g0.sqlite.zst
+          cat > build/geofabrik-index-release/README.txt <<'EOF'
+          National raw OSM-derived CimaBecco source G0 index (NOT public Atlas data).
+          © OpenStreetMap contributors; extract by Geofabrik; ODbL 1.0.
+          Download ALL index part-* files, concatenate in lexicographic order,
+          SHA256 verify index-manifest.json, then decompress using zstd -d.
+          Consult report.json for categories, geometry completeness and source lineage.
+          No route safety, verified access or entity G1/G2 is inferred.
+          EOF
+      - name: Publish immutable source-only SQLite index release
+        if: steps.plan.outputs.run == 'true'
+        env:
+          OUT_TAG: ${{ steps.plan.outputs.out_tag }}
+        run: |
+          set -euo pipefail
+          cat > build/index-release-notes.md <<'EOF'
+          National source-only OSM G0 catalog from checksum-verified Geofabrik Italy
+          snapshot (2026-11-29). SQLite with spatial RTree and typed original
+          OSM IDs, tags, exact geometries and relation-member roles.
+          © OpenStreetMap contributors — ODbL 1.0. Extract by Geofabrik.
+          This is **not** an Atlas publication or a verified route network.
+          Download ALL parts, reassemble the zstd file and check index-manifest.json.
+          EOF
+          gh release create "$OUT_TAG" \
+            build/geofabrik-index-release/* \
+            --repo "$GITHUB_REPOSITORY" --target main \
+            --title "OSM Italia — catalogo nazionale G0 (20261129)" \
+            --notes-file build/index-release-notes.md \
+            --prerelease --latest=false
+          expected=$(find build/geofabrik-index-release -maxdepth 1 -type f | wc -l)
+          actual=$(gh release view "$OUT_TAG" --repo "$GITHUB_REPOSITORY" \
+            --json assets --jq '.assets | length')
+          test "$expected" -eq "$actual"
+          echo "Published national source index: $OUT_TAG ($actual assets)"
