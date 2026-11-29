@@ -16,7 +16,10 @@ import json
 import math
 from pathlib import Path
 
-from scripts.reconcile_external_italy_crags_g0_v1 import norm, compare
+if __package__:
+    from .reconcile_external_italy_crags_g0_v1 import norm, compare
+else:
+    from reconcile_external_italy_crags_g0_v1 import norm, compare
 
 SCHEMA="cimabecco.external-crag-to-original-osm-crag-crosswalk.g0.v1"
 SOURCE_SCHEMA="cimabecco.external-crag-location-inventory.g0.v1"
