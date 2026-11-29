@@ -16,6 +16,7 @@ from pathlib import Path
 import re
 import unicodedata
 from urllib.parse import urlparse
+from scripts.import_cai_board_v1 import within_org_site
 
 SCHEMA = "cai-organizations-g1-g2-v1"
 KINDS = {"cai_section", "cai_subsection"}
@@ -219,7 +220,7 @@ def normalize_one(record, evidence, now):
     return doc
 
 
-def build(g0, evidence, now):
+def build(g0, evidence, now, board_snapshot=None):
     if not isinstance(g0, dict) or not isinstance(g0.get("organizations"), list):
         raise ValueError("G0 normalized.json must contain organizations[]")
     if not isinstance(evidence, dict) or not isinstance(evidence.get("organizations"), list):
@@ -230,6 +231,22 @@ def build(g0, evidence, now):
         if not isinstance(key, str) or key in refs:
             raise ValueError("Duplicate or invalid evidence ID")
         refs[key] = v
+    if board_snapshot is not None:
+        if not isinstance(board_snapshot, dict) or not isinstance(board_snapshot.get("records"), list):
+            raise ValueError("Board snapshot has invalid schema")
+        for feed in board_snapshot["records"]:
+            org = feed.get("organizationId")
+            if org not in refs:
+                continue
+            section_site = refs[org].get("sourceUrl", "")
+            if not within_org_site(feed.get("feedUrl"), section_site):
+                raise ValueError("Board feed does not belong to verified organization")
+            for item in feed.get("posts", [])[:30]:
+                if (item.get("organizerOrganizationId") != org or
+                        not within_org_site(item.get("sourceUrl"), section_site) or
+                        item.get("sourceMethod") != "official_feed_metadata"):
+                    raise ValueError("Board source provenance mismatch")
+                refs[org].setdefault("boardItems", []).append(item)
     entities, reviews = [], []
     seen_ids, seen_slugs = set(), set()
     for rec in g0["organizations"]:
@@ -269,14 +286,17 @@ def main():
     p.add_argument("--g0", required=True)
     p.add_argument("--evidence", default="scripts/cai_organization_editorial_evidence_v1.json")
     p.add_argument("--output", default="build/cai-organizations-g1-g2/cai-organizations-v1.json")
+    p.add_argument("--board-snapshot", help="Optional verified, scoped RSS/Atom metadata staging")
     p.add_argument("--publish", action="store_true",
                    help="Forbidden until standalone UI/SEO release review is completed")
     args = p.parse_args()
     if args.publish:
         p.error("Only staging; production release requires separate QA publisher")
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    board = (json.loads(Path(args.board_snapshot).read_text(encoding="utf-8"))
+             if args.board_snapshot else None)
     result = build(json.loads(Path(args.g0).read_text(encoding="utf-8")),
-                   json.loads(Path(args.evidence).read_text(encoding="utf-8")), now)
+                   json.loads(Path(args.evidence).read_text(encoding="utf-8")), now, board)
     out = Path(args.output)
     if "public" in out.parts or "dist" in out.parts:
         p.error("G1/G2 staging cannot write to public or dist")
