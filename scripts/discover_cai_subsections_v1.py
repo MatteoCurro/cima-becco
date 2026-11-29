@@ -38,8 +38,31 @@ def compact(value: str) -> str:
 
 def normalized_name(value: str) -> str:
     value = unicodedata.normalize("NFKD", compact(value).casefold())
+    # Zero-width format characters occasionally split words in CAI HTML.
+    # They are not word boundaries; do not let them break exact witnesses.
     return re.sub(r"[^a-z0-9]+", " ", "".join(
-        x for x in value if not unicodedata.combining(x))).strip()
+        x for x in value if not unicodedata.combining(x)
+        and unicodedata.category(x) != "Cf")).strip()
+
+
+def source_has_explicit_subsection_witness(
+        normalized_visible_text: str, name: str, parent: str, label: str) -> bool:
+    """Require source-visible child AND explicit parent in one bounded label.
+
+    This is used only for manually configured official-page witnesses, never
+    for automatic CAI codes, membership, addresses or inferred hierarchy.
+    """
+    if normalized_name(label) in normalized_visible_text:
+        return True
+    child = re.escape(normalized_name(name))
+    mother = re.escape(normalized_name(parent))
+    # A CAI page may say "Sottosezione di ..." or "sezione di ..." rather
+    # than the abbreviated fixture "Sez. di ...". Permit up to three
+    # intervening visible words, not an arbitrary cross-page association.
+    expression = (r"\bsottosezione(?:\s+di)?\s+" + child
+                  + r"(?:\s+[a-z0-9]+){0,3}\s+sez(?:ione)?\s+di\s+"
+                  + mother + r"\b")
+    return re.search(expression, normalized_visible_text) is not None
 
 
 class DirectoryText(HTMLParser):
@@ -233,9 +256,12 @@ def entries_from_html(html: str, source: dict) -> list[dict]:
         for label in source["explicitLabelWitnesses"]:
             label = compact(label)
             match = CHILD_PATTERN.fullmatch(label)
-            if not match or normalized_name(label) not in visible:
+            if not match:
                 continue
             name, parent = [compact(x) for x in match.groups()]
+            if not source_has_explicit_subsection_witness(
+                    visible, name, parent, label):
+                continue
             key = normalized_name(parent) + "/" + normalized_name(name)
             output.setdefault(key, {"name": name, "parentName": parent,
                                     "detailUrl": None,
