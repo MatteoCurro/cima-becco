@@ -1,15 +1,15 @@
 {
   "schemaVersion": "cai-organizations-g1-g2-v1",
-  "generatedAt": "2026-11-29T09:29:46+00:00",
+  "generatedAt": "2026-11-29T09:58:02+00:00",
   "releaseChannel": "CAI_ORGANIZATIONS_G1_G2",
   "isPublished": true,
   "releaseAudit": {
     "scope": "verified_G1_noindex_plus_prior_G2",
     "publicationApproval": "national_533_G0_G1_independent_sources_v1",
     "sourceG0Count": 533,
-    "g1Noindex": 101,
+    "g1Noindex": 128,
     "g2Indexable": 3,
-    "g0HeldOutsidePublic": 429,
+    "g0HeldOutsidePublic": 402,
     "publishedOnlyVerifiedIdentity": true,
     "officeMapPointsApproved": 0,
     "existingG2ContentPreserved": true,
@@ -150,7 +150,7 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caisavona.it/",
-        "checkedAt": "2026-11-29T08:54:39+00:00"
+        "checkedAt": "2026-11-29T09:49:56+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -293,7 +293,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-albenga/",
-        "checkedAt": "2026-11-29T08:54:48+00:00"
+        "checkedAt": "2026-11-29T09:50:14+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -436,7 +436,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-loano/",
-        "checkedAt": "2026-11-29T08:54:52+00:00"
+        "checkedAt": "2026-11-29T09:50:18+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -579,7 +579,7 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caisusa.it/",
-        "checkedAt": "2026-11-29T08:54:56+00:00"
+        "checkedAt": "2026-11-29T09:50:22+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -722,7 +722,7 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caibiella.it/",
-        "checkedAt": "2026-11-29T08:54:58+00:00"
+        "checkedAt": "2026-11-29T09:50:24+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -865,7 +865,7 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caicuneo.it/",
-        "checkedAt": "2026-11-29T08:55:00+00:00"
+        "checkedAt": "2026-11-29T09:50:25+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -1008,7 +1008,300 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caichivasso.it/",
-        "checkedAt": "2026-11-29T08:55:09+00:00"
+        "checkedAt": "2026-11-29T09:50:34+00:00"
+      },
+      "boardLinks": [],
+      "boardItems": [],
+      "courseListings": [],
+      "mediaReview": [],
+      "relationsReview": [],
+      "boardReview": [],
+      "description": null
+    },
+    {
+      "id": "org:cai:sezione:9212015",
+      "organizationId": "org:cai:sezione:9212015",
+      "kind": "organization",
+      "subtype": "cai_section",
+      "name": "CASALE MONFERRATO",
+      "displayName": "CAI CASALE MONFERRATO",
+      "aliases": [],
+      "slug": "cai-casale-monferrato",
+      "slugAliases": [],
+      "sourceIds": {
+        "cai": {
+          "tipo": "sezione",
+          "codice": "9212015"
+        }
+      },
+      "headOffice": {
+        "officeType": "legal_office_reported",
+        "addressLines": [
+          "VIA RIVETTA 17",
+          "CASALE MONFERRATO - 15033 (AL)"
+        ],
+        "geo": null,
+        "sourceId": "cai:sezione:9212015",
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9212015&tipo=sezione",
+        "checkedAt": "2026-11-29T07:59:39+00:00"
+      },
+      "physicalOffices": [],
+      "contacts": [
+        {
+          "type": "email",
+          "value": "casalemonferrato@cai.it",
+          "sourceId": "cai:sezione:9212015",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9212015&tipo=sezione",
+          "checkedAt": "2026-11-29T07:59:39+00:00"
+        },
+        {
+          "type": "pec",
+          "value": "casalemonferrato@pec.cai.it",
+          "sourceId": "cai:sezione:9212015",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9212015&tipo=sezione",
+          "checkedAt": "2026-11-29T07:59:39+00:00"
+        },
+        {
+          "type": "telefono",
+          "value": "0142454911",
+          "sourceId": "cai:sezione:9212015",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9212015&tipo=sezione",
+          "checkedAt": "2026-11-29T07:59:39+00:00"
+        }
+      ],
+      "websites": [
+        {
+          "url": "http://www.caicasalemonferrato.it",
+          "sourceId": "cai:sezione:9212015",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9212015&tipo=sezione",
+          "checkedAt": "2026-11-29T07:59:39+00:00"
+        }
+      ],
+      "parentOrganizationId": null,
+      "regionalGroupId": null,
+      "affiliatedOrganizations": [],
+      "ownedFacilities": [],
+      "operatedFacilities": [],
+      "managedTrails": [],
+      "relations": [],
+      "activities": [],
+      "courses": [],
+      "events": [],
+      "institutionalMedia": [],
+      "media": [],
+      "textSources": [],
+      "facts": {
+        "regionalNameReported": {
+          "value": "Piemonte",
+          "unit": null,
+          "sourceId": "cai:sezione:9212015",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9212015&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T07:59:39+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        },
+        "foundationYearReported": {
+          "value": 1924,
+          "unit": "year",
+          "sourceId": "cai:sezione:9212015",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9212015&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T07:59:39+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        }
+      },
+      "factsAlternatives": [],
+      "history": null,
+      "source": {
+        "provider": "cai",
+        "sourceId": "cai:sezione:9212015",
+        "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9212015&tipo=sezione",
+        "evidenceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9212015",
+        "licence": null,
+        "retrievedAt": "2026-11-29T07:59:39+00:00",
+        "officialSiteUrl": "https://www.caicasalemonferrato.it"
+      },
+      "editorialStatus": "linked",
+      "quality": {
+        "gate": "G1",
+        "identityVerified": true,
+        "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
+        "headOfficeVerified": true,
+        "seoIndexable": false,
+        "publishable": true,
+        "reviewRequired": false
+      },
+      "identityEvidence": {
+        "sourceCodeFrom": "current_CAI_public_directory",
+        "directorySourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9212015",
+        "directoryCheckedAt": "2026-11-29T07:57:10+00:00",
+        "verifiedAgainstCurrentKeyedApiAt": "2026-11-29T07:59:39+00:00",
+        "crosscheck": "same_CAI_code+same_subtype+exact_name"
+      },
+      "directoryOfficeObservation": {
+        "addressReported": "Via Rivetta, 17 Casale Monferrato (AL) 15033",
+        "geo": null,
+        "sourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/",
+        "checkedAt": "2026-11-29T07:57:10+00:00",
+        "status": "requires_exact_office_crosscheck"
+      },
+      "verifiedHomepage": {
+        "url": "https://www.caicasalemonferrato.it",
+        "checkedAt": "2026-11-29T09:50:36+00:00"
+      },
+      "boardLinks": [],
+      "boardItems": [],
+      "courseListings": [],
+      "mediaReview": [],
+      "relationsReview": [],
+      "boardReview": [],
+      "description": null
+    },
+    {
+      "id": "org:cai:sezione:9212016",
+      "organizationId": "org:cai:sezione:9212016",
+      "kind": "organization",
+      "subtype": "cai_section",
+      "name": "VERCELLI",
+      "displayName": "CAI VERCELLI",
+      "aliases": [],
+      "slug": "cai-vercelli",
+      "slugAliases": [],
+      "sourceIds": {
+        "cai": {
+          "tipo": "sezione",
+          "codice": "9212016"
+        }
+      },
+      "headOffice": {
+        "officeType": "legal_office_reported",
+        "addressLines": [
+          "VIA STARA 1",
+          "VERCELLI - 13100 (VC)"
+        ],
+        "geo": null,
+        "sourceId": "cai:sezione:9212016",
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9212016&tipo=sezione",
+        "checkedAt": "2026-11-29T07:59:42+00:00"
+      },
+      "physicalOffices": [],
+      "contacts": [
+        {
+          "type": "email",
+          "value": "vercelli@cai.it",
+          "sourceId": "cai:sezione:9212016",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9212016&tipo=sezione",
+          "checkedAt": "2026-11-29T07:59:42+00:00"
+        },
+        {
+          "type": "pec",
+          "value": "vercelli@pec.cai.it",
+          "sourceId": "cai:sezione:9212016",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9212016&tipo=sezione",
+          "checkedAt": "2026-11-29T07:59:42+00:00"
+        },
+        {
+          "type": "telefono",
+          "value": "0161250207",
+          "sourceId": "cai:sezione:9212016",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9212016&tipo=sezione",
+          "checkedAt": "2026-11-29T07:59:42+00:00"
+        },
+        {
+          "type": "telefono",
+          "value": "3933638479",
+          "sourceId": "cai:sezione:9212016",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9212016&tipo=sezione",
+          "checkedAt": "2026-11-29T07:59:42+00:00"
+        }
+      ],
+      "websites": [
+        {
+          "url": "http://www.caivercelli.it",
+          "sourceId": "cai:sezione:9212016",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9212016&tipo=sezione",
+          "checkedAt": "2026-11-29T07:59:42+00:00"
+        }
+      ],
+      "parentOrganizationId": null,
+      "regionalGroupId": null,
+      "affiliatedOrganizations": [],
+      "ownedFacilities": [],
+      "operatedFacilities": [],
+      "managedTrails": [],
+      "relations": [],
+      "activities": [],
+      "courses": [],
+      "events": [],
+      "institutionalMedia": [],
+      "media": [],
+      "textSources": [],
+      "facts": {
+        "regionalNameReported": {
+          "value": "Piemonte",
+          "unit": null,
+          "sourceId": "cai:sezione:9212016",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9212016&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T07:59:42+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        },
+        "foundationYearReported": {
+          "value": 1927,
+          "unit": "year",
+          "sourceId": "cai:sezione:9212016",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9212016&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T07:59:42+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        }
+      },
+      "factsAlternatives": [],
+      "history": null,
+      "source": {
+        "provider": "cai",
+        "sourceId": "cai:sezione:9212016",
+        "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9212016&tipo=sezione",
+        "evidenceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9212016",
+        "licence": null,
+        "retrievedAt": "2026-11-29T07:59:42+00:00",
+        "officialSiteUrl": "https://www.caivercelli.it/"
+      },
+      "editorialStatus": "linked",
+      "quality": {
+        "gate": "G1",
+        "identityVerified": true,
+        "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
+        "headOfficeVerified": true,
+        "seoIndexable": false,
+        "publishable": true,
+        "reviewRequired": false
+      },
+      "identityEvidence": {
+        "sourceCodeFrom": "current_CAI_public_directory",
+        "directorySourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9212016",
+        "directoryCheckedAt": "2026-11-29T07:57:10+00:00",
+        "verifiedAgainstCurrentKeyedApiAt": "2026-11-29T07:59:42+00:00",
+        "crosscheck": "same_CAI_code+same_subtype+exact_name"
+      },
+      "directoryOfficeObservation": {
+        "addressReported": "Via Stara, 1 Vercelli (VC) 13100",
+        "geo": null,
+        "sourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/",
+        "checkedAt": "2026-11-29T07:57:10+00:00",
+        "status": "requires_exact_office_crosscheck"
+      },
+      "verifiedHomepage": {
+        "url": "https://www.caivercelli.it/",
+        "checkedAt": "2026-11-29T09:50:38+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -1151,7 +1444,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-villadossola/",
-        "checkedAt": "2026-11-29T08:55:16+00:00"
+        "checkedAt": "2026-11-29T09:50:43+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -1301,7 +1594,7 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caifossano.it/",
-        "checkedAt": "2026-11-29T08:54:43+00:00"
+        "checkedAt": "2026-11-29T09:49:54+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -1444,7 +1737,7 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caiacquiterme.it/",
-        "checkedAt": "2026-11-29T08:54:46+00:00"
+        "checkedAt": "2026-11-29T09:49:56+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -1587,7 +1880,143 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caigozzano.it/",
-        "checkedAt": "2026-11-29T08:54:49+00:00"
+        "checkedAt": "2026-11-29T09:49:58+00:00"
+      },
+      "boardLinks": [],
+      "boardItems": [],
+      "courseListings": [],
+      "mediaReview": [],
+      "relationsReview": [],
+      "boardReview": [],
+      "description": null
+    },
+    {
+      "id": "org:cai:sezione:9212052",
+      "organizationId": "org:cai:sezione:9212052",
+      "kind": "organization",
+      "subtype": "cai_section",
+      "name": "BARDONECCHIA",
+      "displayName": "CAI BARDONECCHIA",
+      "aliases": [],
+      "slug": "cai-bardonecchia",
+      "slugAliases": [],
+      "sourceIds": {
+        "cai": {
+          "tipo": "sezione",
+          "codice": "9212052"
+        }
+      },
+      "headOffice": {
+        "officeType": "legal_office_reported",
+        "addressLines": [
+          "PIAZZA EUROPA 8",
+          "BARDONECCHIA - 10052 (TO)"
+        ],
+        "geo": null,
+        "sourceId": "cai:sezione:9212052",
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9212052&tipo=sezione",
+        "checkedAt": "2026-11-29T08:01:36+00:00"
+      },
+      "physicalOffices": [],
+      "contacts": [
+        {
+          "type": "email",
+          "value": "bardonecchia@cai.it",
+          "sourceId": "cai:sezione:9212052",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9212052&tipo=sezione",
+          "checkedAt": "2026-11-29T08:01:36+00:00"
+        },
+        {
+          "type": "pec",
+          "value": "bardonecchia@pec.cai.it",
+          "sourceId": "cai:sezione:9212052",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9212052&tipo=sezione",
+          "checkedAt": "2026-11-29T08:01:36+00:00"
+        }
+      ],
+      "websites": [
+        {
+          "url": "http://www.caibardonecchia.it",
+          "sourceId": "cai:sezione:9212052",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9212052&tipo=sezione",
+          "checkedAt": "2026-11-29T08:01:36+00:00"
+        }
+      ],
+      "parentOrganizationId": null,
+      "regionalGroupId": null,
+      "affiliatedOrganizations": [],
+      "ownedFacilities": [],
+      "operatedFacilities": [],
+      "managedTrails": [],
+      "relations": [],
+      "activities": [],
+      "courses": [],
+      "events": [],
+      "institutionalMedia": [],
+      "media": [],
+      "textSources": [],
+      "facts": {
+        "regionalNameReported": {
+          "value": "Piemonte",
+          "unit": null,
+          "sourceId": "cai:sezione:9212052",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9212052&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:01:36+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        },
+        "foundationYearReported": {
+          "value": 1972,
+          "unit": "year",
+          "sourceId": "cai:sezione:9212052",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9212052&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:01:36+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        }
+      },
+      "factsAlternatives": [],
+      "history": null,
+      "source": {
+        "provider": "cai",
+        "sourceId": "cai:sezione:9212052",
+        "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9212052&tipo=sezione",
+        "evidenceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9212052",
+        "licence": null,
+        "retrievedAt": "2026-11-29T08:01:36+00:00",
+        "officialSiteUrl": "https://www.caibardonecchia.it/"
+      },
+      "editorialStatus": "linked",
+      "quality": {
+        "gate": "G1",
+        "identityVerified": true,
+        "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
+        "headOfficeVerified": true,
+        "seoIndexable": false,
+        "publishable": true,
+        "reviewRequired": false
+      },
+      "identityEvidence": {
+        "sourceCodeFrom": "current_CAI_public_directory",
+        "directorySourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9212052",
+        "directoryCheckedAt": "2026-11-29T07:57:10+00:00",
+        "verifiedAgainstCurrentKeyedApiAt": "2026-11-29T08:01:36+00:00",
+        "crosscheck": "same_CAI_code+same_subtype+exact_name"
+      },
+      "directoryOfficeObservation": {
+        "addressReported": "Piazza Europa , 8 Bardonecchia (TO) 10052",
+        "geo": null,
+        "sourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/",
+        "checkedAt": "2026-11-29T07:57:10+00:00",
+        "status": "requires_exact_office_crosscheck"
+      },
+      "verifiedHomepage": {
+        "url": "https://www.caibardonecchia.it/",
+        "checkedAt": "2026-11-29T09:50:14+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -1723,7 +2152,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-volpiano/",
-        "checkedAt": "2026-11-29T08:55:07+00:00"
+        "checkedAt": "2026-11-29T09:50:20+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -1873,7 +2302,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-alba/",
-        "checkedAt": "2026-11-29T08:55:20+00:00"
+        "checkedAt": "2026-11-29T09:50:41+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -2009,7 +2438,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-val-della-torre/",
-        "checkedAt": "2026-11-29T08:55:24+00:00"
+        "checkedAt": "2026-11-29T09:50:44+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -2145,7 +2574,7 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caiovada.it/",
-        "checkedAt": "2026-11-29T08:55:27+00:00"
+        "checkedAt": "2026-11-29T09:50:47+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -2281,7 +2710,7 @@
       },
       "verifiedHomepage": {
         "url": "https://caiormea.it/",
-        "checkedAt": "2026-11-29T08:55:29+00:00"
+        "checkedAt": "2026-11-29T09:50:49+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -2417,7 +2846,293 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caicameri.it/",
-        "checkedAt": "2026-11-29T08:54:42+00:00"
+        "checkedAt": "2026-11-29T09:49:49+00:00"
+      },
+      "boardLinks": [],
+      "boardItems": [],
+      "courseListings": [],
+      "mediaReview": [],
+      "relationsReview": [],
+      "boardReview": [],
+      "description": null
+    },
+    {
+      "id": "org:cai:sezione:9214004",
+      "organizationId": "org:cai:sezione:9214004",
+      "kind": "organization",
+      "subtype": "cai_section",
+      "name": "CHATILLON",
+      "displayName": "CAI CHATILLON",
+      "aliases": [],
+      "slug": "cai-chatillon",
+      "slugAliases": [],
+      "sourceIds": {
+        "cai": {
+          "tipo": "sezione",
+          "codice": "9214004"
+        }
+      },
+      "headOffice": {
+        "officeType": "legal_office_reported",
+        "addressLines": [
+          "RUE DE LA GARE 1",
+          "CHATILLON - 11024 (AO) - ITALIA"
+        ],
+        "geo": null,
+        "sourceId": "cai:sezione:9214004",
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9214004&tipo=sezione",
+        "checkedAt": "2026-11-29T08:03:41+00:00"
+      },
+      "physicalOffices": [],
+      "contacts": [
+        {
+          "type": "email",
+          "value": "chatillon@cai.it",
+          "sourceId": "cai:sezione:9214004",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9214004&tipo=sezione",
+          "checkedAt": "2026-11-29T08:03:41+00:00"
+        },
+        {
+          "type": "pec",
+          "value": "chatillon@pec.cai.it",
+          "sourceId": "cai:sezione:9214004",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9214004&tipo=sezione",
+          "checkedAt": "2026-11-29T08:03:41+00:00"
+        },
+        {
+          "type": "telefono",
+          "value": "3517861100",
+          "sourceId": "cai:sezione:9214004",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9214004&tipo=sezione",
+          "checkedAt": "2026-11-29T08:03:41+00:00"
+        }
+      ],
+      "websites": [
+        {
+          "url": "http://www.caichatillon.it",
+          "sourceId": "cai:sezione:9214004",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9214004&tipo=sezione",
+          "checkedAt": "2026-11-29T08:03:41+00:00"
+        }
+      ],
+      "parentOrganizationId": null,
+      "regionalGroupId": null,
+      "affiliatedOrganizations": [],
+      "ownedFacilities": [],
+      "operatedFacilities": [],
+      "managedTrails": [],
+      "relations": [],
+      "activities": [],
+      "courses": [],
+      "events": [],
+      "institutionalMedia": [],
+      "media": [],
+      "textSources": [],
+      "facts": {
+        "regionalNameReported": {
+          "value": "Valle d'aosta",
+          "unit": null,
+          "sourceId": "cai:sezione:9214004",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9214004&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:03:41+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        },
+        "foundationYearReported": {
+          "value": 1994,
+          "unit": "year",
+          "sourceId": "cai:sezione:9214004",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9214004&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:03:41+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        }
+      },
+      "factsAlternatives": [],
+      "history": null,
+      "source": {
+        "provider": "cai",
+        "sourceId": "cai:sezione:9214004",
+        "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9214004&tipo=sezione",
+        "evidenceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9214004",
+        "licence": null,
+        "retrievedAt": "2026-11-29T08:03:41+00:00",
+        "officialSiteUrl": "https://www.caichatillon.it/sito/homepage.asp"
+      },
+      "editorialStatus": "linked",
+      "quality": {
+        "gate": "G1",
+        "identityVerified": true,
+        "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
+        "headOfficeVerified": true,
+        "seoIndexable": false,
+        "publishable": true,
+        "reviewRequired": false
+      },
+      "identityEvidence": {
+        "sourceCodeFrom": "current_CAI_public_directory",
+        "directorySourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9214004",
+        "directoryCheckedAt": "2026-11-29T07:57:10+00:00",
+        "verifiedAgainstCurrentKeyedApiAt": "2026-11-29T08:03:41+00:00",
+        "crosscheck": "same_CAI_code+same_subtype+exact_name"
+      },
+      "directoryOfficeObservation": {
+        "addressReported": "Rue De La Gare, 1 Chatillon (AO) 11024",
+        "geo": null,
+        "sourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/",
+        "checkedAt": "2026-11-29T07:57:10+00:00",
+        "status": "requires_exact_office_crosscheck"
+      },
+      "verifiedHomepage": {
+        "url": "https://www.caichatillon.it/sito/homepage.asp",
+        "checkedAt": "2026-11-29T09:49:55+00:00"
+      },
+      "boardLinks": [],
+      "boardItems": [],
+      "courseListings": [],
+      "mediaReview": [],
+      "relationsReview": [],
+      "boardReview": [],
+      "description": null
+    },
+    {
+      "id": "org:cai:sezione:9216002",
+      "organizationId": "org:cai:sezione:9216002",
+      "kind": "organization",
+      "subtype": "cai_section",
+      "name": "BERGAMO",
+      "displayName": "CAI BERGAMO",
+      "aliases": [],
+      "slug": "cai-bergamo",
+      "slugAliases": [],
+      "sourceIds": {
+        "cai": {
+          "tipo": "sezione",
+          "codice": "9216002"
+        }
+      },
+      "headOffice": {
+        "officeType": "legal_office_reported",
+        "addressLines": [
+          "Via Pizzo Della Presolana 15",
+          "BERGAMO - 24125 (BG) - ITALIA"
+        ],
+        "geo": null,
+        "sourceId": "cai:sezione:9216002",
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216002&tipo=sezione",
+        "checkedAt": "2026-11-29T08:03:46+00:00"
+      },
+      "physicalOffices": [],
+      "contacts": [
+        {
+          "type": "email",
+          "value": "bergamo@cai.it",
+          "sourceId": "cai:sezione:9216002",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216002&tipo=sezione",
+          "checkedAt": "2026-11-29T08:03:46+00:00"
+        },
+        {
+          "type": "pec",
+          "value": "bergamo@pec.cai.it",
+          "sourceId": "cai:sezione:9216002",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216002&tipo=sezione",
+          "checkedAt": "2026-11-29T08:03:46+00:00"
+        },
+        {
+          "type": "telefono",
+          "value": "0354175475",
+          "sourceId": "cai:sezione:9216002",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216002&tipo=sezione",
+          "checkedAt": "2026-11-29T08:03:46+00:00"
+        }
+      ],
+      "websites": [
+        {
+          "url": "http://caibergamo.it",
+          "sourceId": "cai:sezione:9216002",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216002&tipo=sezione",
+          "checkedAt": "2026-11-29T08:03:46+00:00"
+        }
+      ],
+      "parentOrganizationId": null,
+      "regionalGroupId": null,
+      "affiliatedOrganizations": [],
+      "ownedFacilities": [],
+      "operatedFacilities": [],
+      "managedTrails": [],
+      "relations": [],
+      "activities": [],
+      "courses": [],
+      "events": [],
+      "institutionalMedia": [],
+      "media": [],
+      "textSources": [],
+      "facts": {
+        "regionalNameReported": {
+          "value": "Lombardia",
+          "unit": null,
+          "sourceId": "cai:sezione:9216002",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216002&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:03:46+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        },
+        "foundationYearReported": {
+          "value": 1873,
+          "unit": "year",
+          "sourceId": "cai:sezione:9216002",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216002&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:03:46+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        }
+      },
+      "factsAlternatives": [],
+      "history": null,
+      "source": {
+        "provider": "cai",
+        "sourceId": "cai:sezione:9216002",
+        "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216002&tipo=sezione",
+        "evidenceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9216002",
+        "licence": null,
+        "retrievedAt": "2026-11-29T08:03:46+00:00",
+        "officialSiteUrl": "https://caibergamo.it"
+      },
+      "editorialStatus": "linked",
+      "quality": {
+        "gate": "G1",
+        "identityVerified": true,
+        "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
+        "headOfficeVerified": true,
+        "seoIndexable": false,
+        "publishable": true,
+        "reviewRequired": false
+      },
+      "identityEvidence": {
+        "sourceCodeFrom": "current_CAI_public_directory",
+        "directorySourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9216002",
+        "directoryCheckedAt": "2026-11-29T07:57:10+00:00",
+        "verifiedAgainstCurrentKeyedApiAt": "2026-11-29T08:03:46+00:00",
+        "crosscheck": "same_CAI_code+same_subtype+exact_name"
+      },
+      "directoryOfficeObservation": {
+        "addressReported": "Via Pizzo Della Presolana, 15 Bergamo (BG) 24125",
+        "geo": null,
+        "sourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/",
+        "checkedAt": "2026-11-29T07:57:10+00:00",
+        "status": "requires_exact_office_crosscheck"
+      },
+      "verifiedHomepage": {
+        "url": "https://caibergamo.it",
+        "checkedAt": "2026-11-29T09:49:57+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -2560,7 +3275,150 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-brescia/",
-        "checkedAt": "2026-11-29T08:54:53+00:00"
+        "checkedAt": "2026-11-29T09:50:04+00:00"
+      },
+      "boardLinks": [],
+      "boardItems": [],
+      "courseListings": [],
+      "mediaReview": [],
+      "relationsReview": [],
+      "boardReview": [],
+      "description": null
+    },
+    {
+      "id": "org:cai:sezione:9216006",
+      "organizationId": "org:cai:sezione:9216006",
+      "kind": "organization",
+      "subtype": "cai_section",
+      "name": "COMO",
+      "displayName": "CAI COMO",
+      "aliases": [],
+      "slug": "cai-como",
+      "slugAliases": [],
+      "sourceIds": {
+        "cai": {
+          "tipo": "sezione",
+          "codice": "9216006"
+        }
+      },
+      "headOffice": {
+        "officeType": "legal_office_reported",
+        "addressLines": [
+          "VIA VOLTA 56/58",
+          "COMO - 22100 (CO)"
+        ],
+        "geo": null,
+        "sourceId": "cai:sezione:9216006",
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216006&tipo=sezione",
+        "checkedAt": "2026-11-29T08:03:56+00:00"
+      },
+      "physicalOffices": [],
+      "contacts": [
+        {
+          "type": "email",
+          "value": "como@cai.it",
+          "sourceId": "cai:sezione:9216006",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216006&tipo=sezione",
+          "checkedAt": "2026-11-29T08:03:56+00:00"
+        },
+        {
+          "type": "pec",
+          "value": "como@pec.cai.it",
+          "sourceId": "cai:sezione:9216006",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216006&tipo=sezione",
+          "checkedAt": "2026-11-29T08:03:56+00:00"
+        },
+        {
+          "type": "telefono",
+          "value": "031264177",
+          "sourceId": "cai:sezione:9216006",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216006&tipo=sezione",
+          "checkedAt": "2026-11-29T08:03:56+00:00"
+        }
+      ],
+      "websites": [
+        {
+          "url": "http://www.caicomo.it",
+          "sourceId": "cai:sezione:9216006",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216006&tipo=sezione",
+          "checkedAt": "2026-11-29T08:03:56+00:00"
+        }
+      ],
+      "parentOrganizationId": null,
+      "regionalGroupId": null,
+      "affiliatedOrganizations": [],
+      "ownedFacilities": [],
+      "operatedFacilities": [],
+      "managedTrails": [],
+      "relations": [],
+      "activities": [],
+      "courses": [],
+      "events": [],
+      "institutionalMedia": [],
+      "media": [],
+      "textSources": [],
+      "facts": {
+        "regionalNameReported": {
+          "value": "Lombardia",
+          "unit": null,
+          "sourceId": "cai:sezione:9216006",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216006&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:03:56+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        },
+        "foundationYearReported": {
+          "value": 1875,
+          "unit": "year",
+          "sourceId": "cai:sezione:9216006",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216006&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:03:56+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        }
+      },
+      "factsAlternatives": [],
+      "history": null,
+      "source": {
+        "provider": "cai",
+        "sourceId": "cai:sezione:9216006",
+        "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216006&tipo=sezione",
+        "evidenceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9216006",
+        "licence": null,
+        "retrievedAt": "2026-11-29T08:03:56+00:00",
+        "officialSiteUrl": "https://www.caicomo.it"
+      },
+      "editorialStatus": "linked",
+      "quality": {
+        "gate": "G1",
+        "identityVerified": true,
+        "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
+        "headOfficeVerified": true,
+        "seoIndexable": false,
+        "publishable": true,
+        "reviewRequired": false
+      },
+      "identityEvidence": {
+        "sourceCodeFrom": "current_CAI_public_directory",
+        "directorySourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9216006",
+        "directoryCheckedAt": "2026-11-29T07:57:10+00:00",
+        "verifiedAgainstCurrentKeyedApiAt": "2026-11-29T08:03:56+00:00",
+        "crosscheck": "same_CAI_code+same_subtype+exact_name"
+      },
+      "directoryOfficeObservation": {
+        "addressReported": "Via Volta, 56/58 Como (CO) 22100",
+        "geo": null,
+        "sourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/",
+        "checkedAt": "2026-11-29T07:57:10+00:00",
+        "status": "requires_exact_office_crosscheck"
+      },
+      "verifiedHomepage": {
+        "url": "https://www.caicomo.it",
+        "checkedAt": "2026-11-29T09:50:09+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -2703,7 +3561,7 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caicremona.it/",
-        "checkedAt": "2026-11-29T08:54:58+00:00"
+        "checkedAt": "2026-11-29T09:50:13+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -2846,7 +3704,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-gallarate/",
-        "checkedAt": "2026-11-29T08:55:11+00:00"
+        "checkedAt": "2026-11-29T09:50:35+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -2996,7 +3854,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-rho/",
-        "checkedAt": "2026-11-29T08:55:19+00:00"
+        "checkedAt": "2026-11-29T09:50:45+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -3132,7 +3990,7 @@
       },
       "verifiedHomepage": {
         "url": "https://www.cailegnano.it/",
-        "checkedAt": "2026-11-29T08:55:22+00:00"
+        "checkedAt": "2026-11-29T09:50:49+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -3275,7 +4133,150 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-besozzo-superiore/",
-        "checkedAt": "2026-11-29T08:55:29+00:00"
+        "checkedAt": "2026-11-29T09:50:59+00:00"
+      },
+      "boardLinks": [],
+      "boardItems": [],
+      "courseListings": [],
+      "mediaReview": [],
+      "relationsReview": [],
+      "boardReview": [],
+      "description": null
+    },
+    {
+      "id": "org:cai:sezione:9216032",
+      "organizationId": "org:cai:sezione:9216032",
+      "kind": "organization",
+      "subtype": "cai_section",
+      "name": "LAVENO MOMBELLO",
+      "displayName": "CAI LAVENO MOMBELLO",
+      "aliases": [],
+      "slug": "cai-laveno-mombello",
+      "slugAliases": [],
+      "sourceIds": {
+        "cai": {
+          "tipo": "sezione",
+          "codice": "9216032"
+        }
+      },
+      "headOffice": {
+        "officeType": "legal_office_reported",
+        "addressLines": [
+          "VIA ALLA TORRE 1",
+          "LAVENO-MOMBELLO - 21014 (VA)"
+        ],
+        "geo": null,
+        "sourceId": "cai:sezione:9216032",
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216032&tipo=sezione",
+        "checkedAt": "2026-11-29T08:05:03+00:00"
+      },
+      "physicalOffices": [],
+      "contacts": [
+        {
+          "type": "email",
+          "value": "lavenomombello@cai.it",
+          "sourceId": "cai:sezione:9216032",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216032&tipo=sezione",
+          "checkedAt": "2026-11-29T08:05:03+00:00"
+        },
+        {
+          "type": "pec",
+          "value": "lavenomombello@pec.cai.it",
+          "sourceId": "cai:sezione:9216032",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216032&tipo=sezione",
+          "checkedAt": "2026-11-29T08:05:03+00:00"
+        },
+        {
+          "type": "telefono",
+          "value": "0332626487",
+          "sourceId": "cai:sezione:9216032",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216032&tipo=sezione",
+          "checkedAt": "2026-11-29T08:05:03+00:00"
+        }
+      ],
+      "websites": [
+        {
+          "url": "http://cailavenomombello.it",
+          "sourceId": "cai:sezione:9216032",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216032&tipo=sezione",
+          "checkedAt": "2026-11-29T08:05:03+00:00"
+        }
+      ],
+      "parentOrganizationId": null,
+      "regionalGroupId": null,
+      "affiliatedOrganizations": [],
+      "ownedFacilities": [],
+      "operatedFacilities": [],
+      "managedTrails": [],
+      "relations": [],
+      "activities": [],
+      "courses": [],
+      "events": [],
+      "institutionalMedia": [],
+      "media": [],
+      "textSources": [],
+      "facts": {
+        "regionalNameReported": {
+          "value": "Lombardia",
+          "unit": null,
+          "sourceId": "cai:sezione:9216032",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216032&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:05:03+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        },
+        "foundationYearReported": {
+          "value": 1936,
+          "unit": "year",
+          "sourceId": "cai:sezione:9216032",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216032&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:05:03+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        }
+      },
+      "factsAlternatives": [],
+      "history": null,
+      "source": {
+        "provider": "cai",
+        "sourceId": "cai:sezione:9216032",
+        "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216032&tipo=sezione",
+        "evidenceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9216032",
+        "licence": null,
+        "retrievedAt": "2026-11-29T08:05:03+00:00",
+        "officialSiteUrl": "https://cailavenomombello.it"
+      },
+      "editorialStatus": "linked",
+      "quality": {
+        "gate": "G1",
+        "identityVerified": true,
+        "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
+        "headOfficeVerified": true,
+        "seoIndexable": false,
+        "publishable": true,
+        "reviewRequired": false
+      },
+      "identityEvidence": {
+        "sourceCodeFrom": "current_CAI_public_directory",
+        "directorySourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9216032",
+        "directoryCheckedAt": "2026-11-29T07:57:10+00:00",
+        "verifiedAgainstCurrentKeyedApiAt": "2026-11-29T08:05:03+00:00",
+        "crosscheck": "same_CAI_code+same_subtype+exact_name"
+      },
+      "directoryOfficeObservation": {
+        "addressReported": "Via Alla Torre, 1 Laveno-mombello (VA) 21014",
+        "geo": null,
+        "sourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/",
+        "checkedAt": "2026-11-29T07:57:10+00:00",
+        "status": "requires_exact_office_crosscheck"
+      },
+      "verifiedHomepage": {
+        "url": "https://cailavenomombello.it",
+        "checkedAt": "2026-11-29T09:51:26+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -3418,7 +4419,7 @@
       },
       "verifiedHomepage": {
         "url": "https://www.cai-lissone.it/",
-        "checkedAt": "2026-11-29T08:55:42+00:00"
+        "checkedAt": "2026-11-29T09:51:37+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -3554,7 +4555,7 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caiabbiategrasso.it/",
-        "checkedAt": "2026-11-29T08:55:46+00:00"
+        "checkedAt": "2026-11-29T09:51:09+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -3697,7 +4698,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-cernusco-sul-naviglio/",
-        "checkedAt": "2026-11-29T08:55:51+00:00"
+        "checkedAt": "2026-11-29T09:51:17+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -3840,7 +4841,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-lovere/",
-        "checkedAt": "2026-11-29T08:55:55+00:00"
+        "checkedAt": "2026-11-29T09:51:20+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -3983,7 +4984,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-cedegolo/",
-        "checkedAt": "2026-11-29T08:56:05+00:00"
+        "checkedAt": "2026-11-29T09:51:33+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -4119,7 +5120,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-caslino-derba/",
-        "checkedAt": "2026-11-29T08:56:09+00:00"
+        "checkedAt": "2026-11-29T09:51:36+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -4262,7 +5263,7 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caisomma.it/",
-        "checkedAt": "2026-11-29T08:56:12+00:00"
+        "checkedAt": "2026-11-29T09:51:40+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -4405,7 +5406,7 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caicodogno.it/",
-        "checkedAt": "2026-11-29T08:56:22+00:00"
+        "checkedAt": "2026-11-29T09:51:45+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -4548,7 +5549,7 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caibrugherio.com/default.aspx",
-        "checkedAt": "2026-11-29T08:56:24+00:00"
+        "checkedAt": "2026-11-29T09:51:47+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -4698,7 +5699,7 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caisalo.it/",
-        "checkedAt": "2026-11-29T08:56:26+00:00"
+        "checkedAt": "2026-11-29T09:51:48+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -4841,7 +5842,7 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caicalco.it/",
-        "checkedAt": "2026-11-29T08:56:36+00:00"
+        "checkedAt": "2026-11-29T09:51:59+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -4984,7 +5985,143 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-valmadrera/",
-        "checkedAt": "2026-11-29T08:56:39+00:00"
+        "checkedAt": "2026-11-29T09:52:00+00:00"
+      },
+      "boardLinks": [],
+      "boardItems": [],
+      "courseListings": [],
+      "mediaReview": [],
+      "relationsReview": [],
+      "boardReview": [],
+      "description": null
+    },
+    {
+      "id": "org:cai:sezione:9216087",
+      "organizationId": "org:cai:sezione:9216087",
+      "kind": "organization",
+      "subtype": "cai_section",
+      "name": "ROMANO DI LOMBARDIA",
+      "displayName": "CAI ROMANO DI LOMBARDIA",
+      "aliases": [],
+      "slug": "cai-romano-di-lombardia",
+      "slugAliases": [],
+      "sourceIds": {
+        "cai": {
+          "tipo": "sezione",
+          "codice": "9216087"
+        }
+      },
+      "headOffice": {
+        "officeType": "legal_office_reported",
+        "addressLines": [
+          "VIA GIOVANNI PAOLO II 37",
+          "ROMANO DI LOMBARDIA - 24058 (BG)"
+        ],
+        "geo": null,
+        "sourceId": "cai:sezione:9216087",
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216087&tipo=sezione",
+        "checkedAt": "2026-11-29T08:07:42+00:00"
+      },
+      "physicalOffices": [],
+      "contacts": [
+        {
+          "type": "email",
+          "value": "romanodilombardia@cai.it",
+          "sourceId": "cai:sezione:9216087",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216087&tipo=sezione",
+          "checkedAt": "2026-11-29T08:07:42+00:00"
+        },
+        {
+          "type": "pec",
+          "value": "romanodilombardia@pec.cai.it",
+          "sourceId": "cai:sezione:9216087",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216087&tipo=sezione",
+          "checkedAt": "2026-11-29T08:07:42+00:00"
+        }
+      ],
+      "websites": [
+        {
+          "url": "http://organizzazione.cai.it/sez-romano-di-lombardia",
+          "sourceId": "cai:sezione:9216087",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216087&tipo=sezione",
+          "checkedAt": "2026-11-29T08:07:42+00:00"
+        }
+      ],
+      "parentOrganizationId": null,
+      "regionalGroupId": null,
+      "affiliatedOrganizations": [],
+      "ownedFacilities": [],
+      "operatedFacilities": [],
+      "managedTrails": [],
+      "relations": [],
+      "activities": [],
+      "courses": [],
+      "events": [],
+      "institutionalMedia": [],
+      "media": [],
+      "textSources": [],
+      "facts": {
+        "regionalNameReported": {
+          "value": "Lombardia",
+          "unit": null,
+          "sourceId": "cai:sezione:9216087",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216087&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:07:42+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        },
+        "foundationYearReported": {
+          "value": 1970,
+          "unit": "year",
+          "sourceId": "cai:sezione:9216087",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216087&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:07:42+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        }
+      },
+      "factsAlternatives": [],
+      "history": null,
+      "source": {
+        "provider": "cai",
+        "sourceId": "cai:sezione:9216087",
+        "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216087&tipo=sezione",
+        "evidenceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9216087",
+        "licence": null,
+        "retrievedAt": "2026-11-29T08:07:42+00:00",
+        "officialSiteUrl": "https://organizzazione.cai.it/sez-romano-di-lombardia/"
+      },
+      "editorialStatus": "linked",
+      "quality": {
+        "gate": "G1",
+        "identityVerified": true,
+        "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
+        "headOfficeVerified": true,
+        "seoIndexable": false,
+        "publishable": true,
+        "reviewRequired": false
+      },
+      "identityEvidence": {
+        "sourceCodeFrom": "current_CAI_public_directory",
+        "directorySourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9216087",
+        "directoryCheckedAt": "2026-11-29T07:57:10+00:00",
+        "verifiedAgainstCurrentKeyedApiAt": "2026-11-29T08:07:42+00:00",
+        "crosscheck": "same_CAI_code+same_subtype+exact_name"
+      },
+      "directoryOfficeObservation": {
+        "addressReported": "Via Giovanni Paolo Ii, 37 Romano Di Lombardia (BG) 24058",
+        "geo": null,
+        "sourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/",
+        "checkedAt": "2026-11-29T07:57:10+00:00",
+        "status": "requires_exact_office_crosscheck"
+      },
+      "verifiedHomepage": {
+        "url": "https://organizzazione.cai.it/sez-romano-di-lombardia/",
+        "checkedAt": "2026-11-29T09:52:08+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -5134,7 +6271,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-premana/",
-        "checkedAt": "2026-11-29T08:56:52+00:00"
+        "checkedAt": "2026-11-29T09:52:15+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -5277,7 +6414,7 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caibarlassina.org/",
-        "checkedAt": "2026-11-29T08:56:55+00:00"
+        "checkedAt": "2026-11-29T09:52:18+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -5420,7 +6557,7 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caierba.it/",
-        "checkedAt": "2026-11-29T08:56:03+00:00"
+        "checkedAt": "2026-11-29T09:51:22+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -5556,7 +6693,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-albiate/",
-        "checkedAt": "2026-11-29T08:56:10+00:00"
+        "checkedAt": "2026-11-29T09:51:30+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -5699,7 +6836,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-boffalora-sopra-ticino/",
-        "checkedAt": "2026-11-29T08:56:15+00:00"
+        "checkedAt": "2026-11-29T09:51:33+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -5842,7 +6979,7 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caivillasanta.org/",
-        "checkedAt": "2026-11-29T08:56:31+00:00"
+        "checkedAt": "2026-11-29T09:51:54+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -5985,7 +7122,7 @@
       },
       "verifiedHomepage": {
         "url": "https://www.cai-breno.it/",
-        "checkedAt": "2026-11-29T08:56:33+00:00"
+        "checkedAt": "2026-11-29T09:51:55+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -6128,7 +7265,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-desenzano/",
-        "checkedAt": "2026-11-29T08:56:42+00:00"
+        "checkedAt": "2026-11-29T09:52:02+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -6414,7 +7551,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-cornaredo/",
-        "checkedAt": "2026-11-29T08:56:13+00:00"
+        "checkedAt": "2026-11-29T09:52:04+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -6550,7 +7687,7 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caiarsago.it/",
-        "checkedAt": "2026-11-29T08:56:21+00:00"
+        "checkedAt": "2026-11-29T09:52:14+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -6686,7 +7823,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-gavardo/",
-        "checkedAt": "2026-11-29T08:56:22+00:00"
+        "checkedAt": "2026-11-29T09:52:16+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -6829,7 +7966,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-iseo/",
-        "checkedAt": "2026-11-29T08:56:31+00:00"
+        "checkedAt": "2026-11-29T09:52:24+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -6965,7 +8102,7 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caiteglio.it/",
-        "checkedAt": "2026-11-29T08:56:35+00:00"
+        "checkedAt": "2026-11-29T09:52:28+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -7108,7 +8245,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-bolzano-caiaa/",
-        "checkedAt": "2026-11-29T08:56:45+00:00"
+        "checkedAt": "2026-11-29T09:52:38+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -7251,7 +8388,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-laives/",
-        "checkedAt": "2026-11-29T08:57:09+00:00"
+        "checkedAt": "2026-11-29T09:53:09+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -7962,7 +9099,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-bassano-del-grappa/",
-        "checkedAt": "2026-11-29T08:57:32+00:00"
+        "checkedAt": "2026-11-29T09:53:33+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -8105,7 +9242,150 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caifeltre.it/",
-        "checkedAt": "2026-11-29T08:57:38+00:00"
+        "checkedAt": "2026-11-29T09:53:42+00:00"
+      },
+      "boardLinks": [],
+      "boardItems": [],
+      "courseListings": [],
+      "mediaReview": [],
+      "relationsReview": [],
+      "boardReview": [],
+      "description": null
+    },
+    {
+      "id": "org:cai:sezione:9220014",
+      "organizationId": "org:cai:sezione:9220014",
+      "kind": "organization",
+      "subtype": "cai_section",
+      "name": "THIENE",
+      "displayName": "CAI THIENE",
+      "aliases": [],
+      "slug": "cai-thiene",
+      "slugAliases": [],
+      "sourceIds": {
+        "cai": {
+          "tipo": "sezione",
+          "codice": "9220014"
+        }
+      },
+      "headOffice": {
+        "officeType": "legal_office_reported",
+        "addressLines": [
+          "Via 1° Maggio 15",
+          "THIENE - 36016 (VI)"
+        ],
+        "geo": null,
+        "sourceId": "cai:sezione:9220014",
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220014&tipo=sezione",
+        "checkedAt": "2026-11-29T08:12:47+00:00"
+      },
+      "physicalOffices": [],
+      "contacts": [
+        {
+          "type": "email",
+          "value": "info@caithiene.it",
+          "sourceId": "cai:sezione:9220014",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220014&tipo=sezione",
+          "checkedAt": "2026-11-29T08:12:47+00:00"
+        },
+        {
+          "type": "pec",
+          "value": "thiene@pec.cai.it",
+          "sourceId": "cai:sezione:9220014",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220014&tipo=sezione",
+          "checkedAt": "2026-11-29T08:12:47+00:00"
+        },
+        {
+          "type": "telefono",
+          "value": "0445365160",
+          "sourceId": "cai:sezione:9220014",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220014&tipo=sezione",
+          "checkedAt": "2026-11-29T08:12:47+00:00"
+        }
+      ],
+      "websites": [
+        {
+          "url": "http://www.caithiene.it",
+          "sourceId": "cai:sezione:9220014",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220014&tipo=sezione",
+          "checkedAt": "2026-11-29T08:12:47+00:00"
+        }
+      ],
+      "parentOrganizationId": null,
+      "regionalGroupId": null,
+      "affiliatedOrganizations": [],
+      "ownedFacilities": [],
+      "operatedFacilities": [],
+      "managedTrails": [],
+      "relations": [],
+      "activities": [],
+      "courses": [],
+      "events": [],
+      "institutionalMedia": [],
+      "media": [],
+      "textSources": [],
+      "facts": {
+        "regionalNameReported": {
+          "value": "Veneto",
+          "unit": null,
+          "sourceId": "cai:sezione:9220014",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220014&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:12:47+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        },
+        "foundationYearReported": {
+          "value": 1923,
+          "unit": "year",
+          "sourceId": "cai:sezione:9220014",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220014&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:12:47+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        }
+      },
+      "factsAlternatives": [],
+      "history": null,
+      "source": {
+        "provider": "cai",
+        "sourceId": "cai:sezione:9220014",
+        "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220014&tipo=sezione",
+        "evidenceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9220014",
+        "licence": null,
+        "retrievedAt": "2026-11-29T08:12:47+00:00",
+        "officialSiteUrl": "https://www.caithiene.it/"
+      },
+      "editorialStatus": "linked",
+      "quality": {
+        "gate": "G1",
+        "identityVerified": true,
+        "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
+        "headOfficeVerified": true,
+        "seoIndexable": false,
+        "publishable": true,
+        "reviewRequired": false
+      },
+      "identityEvidence": {
+        "sourceCodeFrom": "current_CAI_public_directory",
+        "directorySourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9220014",
+        "directoryCheckedAt": "2026-11-29T07:57:10+00:00",
+        "verifiedAgainstCurrentKeyedApiAt": "2026-11-29T08:12:47+00:00",
+        "crosscheck": "same_CAI_code+same_subtype+exact_name"
+      },
+      "directoryOfficeObservation": {
+        "addressReported": "Via 1° Maggio, 15 Thiene (VI) 36016",
+        "geo": null,
+        "sourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/",
+        "checkedAt": "2026-11-29T07:57:10+00:00",
+        "status": "requires_exact_office_crosscheck"
+      },
+      "verifiedHomepage": {
+        "url": "https://www.caithiene.it/",
+        "checkedAt": "2026-11-29T09:53:48+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -8586,7 +9866,7 @@
       },
       "verifiedHomepage": {
         "url": "https://www.cairovigo.it/",
-        "checkedAt": "2026-11-29T08:57:58+00:00"
+        "checkedAt": "2026-11-29T09:54:30+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -8729,7 +10009,7 @@
       },
       "verifiedHomepage": {
         "url": "https://caimarostica.it/",
-        "checkedAt": "2026-11-29T08:57:07+00:00"
+        "checkedAt": "2026-11-29T09:52:33+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -8865,7 +10145,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-montecchio-maggiore/",
-        "checkedAt": "2026-11-29T08:57:11+00:00"
+        "checkedAt": "2026-11-29T09:52:39+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -9015,7 +10295,143 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-portogruaro/",
-        "checkedAt": "2026-11-29T08:57:15+00:00"
+        "checkedAt": "2026-11-29T09:52:42+00:00"
+      },
+      "boardLinks": [],
+      "boardItems": [],
+      "courseListings": [],
+      "mediaReview": [],
+      "relationsReview": [],
+      "boardReview": [],
+      "description": null
+    },
+    {
+      "id": "org:cai:sezione:9220031",
+      "organizationId": "org:cai:sezione:9220031",
+      "kind": "organization",
+      "subtype": "cai_section",
+      "name": "DOLO",
+      "displayName": "CAI DOLO",
+      "aliases": [],
+      "slug": "cai-dolo",
+      "slugAliases": [],
+      "sourceIds": {
+        "cai": {
+          "tipo": "sezione",
+          "codice": "9220031"
+        }
+      },
+      "headOffice": {
+        "officeType": "legal_office_reported",
+        "addressLines": [
+          "Via Arino 67",
+          "Arino Di Dolo - 30031 (VE)"
+        ],
+        "geo": null,
+        "sourceId": "cai:sezione:9220031",
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220031&tipo=sezione",
+        "checkedAt": "2026-11-29T08:13:53+00:00"
+      },
+      "physicalOffices": [],
+      "contacts": [
+        {
+          "type": "email",
+          "value": "dolo@cai.it",
+          "sourceId": "cai:sezione:9220031",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220031&tipo=sezione",
+          "checkedAt": "2026-11-29T08:13:53+00:00"
+        },
+        {
+          "type": "pec",
+          "value": "dolo@pec.cai.it",
+          "sourceId": "cai:sezione:9220031",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220031&tipo=sezione",
+          "checkedAt": "2026-11-29T08:13:53+00:00"
+        }
+      ],
+      "websites": [
+        {
+          "url": "http://www.caidolo.it",
+          "sourceId": "cai:sezione:9220031",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220031&tipo=sezione",
+          "checkedAt": "2026-11-29T08:13:53+00:00"
+        }
+      ],
+      "parentOrganizationId": null,
+      "regionalGroupId": null,
+      "affiliatedOrganizations": [],
+      "ownedFacilities": [],
+      "operatedFacilities": [],
+      "managedTrails": [],
+      "relations": [],
+      "activities": [],
+      "courses": [],
+      "events": [],
+      "institutionalMedia": [],
+      "media": [],
+      "textSources": [],
+      "facts": {
+        "regionalNameReported": {
+          "value": "Veneto",
+          "unit": null,
+          "sourceId": "cai:sezione:9220031",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220031&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:13:53+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        },
+        "foundationYearReported": {
+          "value": 1952,
+          "unit": "year",
+          "sourceId": "cai:sezione:9220031",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220031&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:13:53+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        }
+      },
+      "factsAlternatives": [],
+      "history": null,
+      "source": {
+        "provider": "cai",
+        "sourceId": "cai:sezione:9220031",
+        "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220031&tipo=sezione",
+        "evidenceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9220031",
+        "licence": null,
+        "retrievedAt": "2026-11-29T08:13:53+00:00",
+        "officialSiteUrl": "https://www.caidolo.it/"
+      },
+      "editorialStatus": "linked",
+      "quality": {
+        "gate": "G1",
+        "identityVerified": true,
+        "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
+        "headOfficeVerified": true,
+        "seoIndexable": false,
+        "publishable": true,
+        "reviewRequired": false
+      },
+      "identityEvidence": {
+        "sourceCodeFrom": "current_CAI_public_directory",
+        "directorySourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9220031",
+        "directoryCheckedAt": "2026-11-29T07:57:10+00:00",
+        "verifiedAgainstCurrentKeyedApiAt": "2026-11-29T08:13:53+00:00",
+        "crosscheck": "same_CAI_code+same_subtype+exact_name"
+      },
+      "directoryOfficeObservation": {
+        "addressReported": "Via Arino, 67 Arino Di Dolo (VE) 30031",
+        "geo": null,
+        "sourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/",
+        "checkedAt": "2026-11-29T07:57:10+00:00",
+        "status": "requires_exact_office_crosscheck"
+      },
+      "verifiedHomepage": {
+        "url": "https://www.caidolo.it/",
+        "checkedAt": "2026-11-29T09:52:46+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -9158,7 +10574,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-sappada/",
-        "checkedAt": "2026-11-29T08:57:20+00:00"
+        "checkedAt": "2026-11-29T09:52:49+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -9301,7 +10717,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-lendinara/",
-        "checkedAt": "2026-11-29T08:57:28+00:00"
+        "checkedAt": "2026-11-29T09:53:03+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -9444,7 +10860,7 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caivigodicadore.it/",
-        "checkedAt": "2026-11-29T08:57:43+00:00"
+        "checkedAt": "2026-11-29T09:53:26+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -9587,7 +11003,7 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caicamposampiero.it/",
-        "checkedAt": "2026-11-29T08:57:48+00:00"
+        "checkedAt": "2026-11-29T09:53:31+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -9737,7 +11153,7 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caiboscochiesanuova.it/",
-        "checkedAt": "2026-11-29T08:57:52+00:00"
+        "checkedAt": "2026-11-29T09:53:36+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -9880,7 +11296,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-fiamme-gialle/",
-        "checkedAt": "2026-11-29T08:57:54+00:00"
+        "checkedAt": "2026-11-29T09:53:38+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -10024,6 +11440,149 @@
       "verifiedHomepage": {
         "url": "https://www.cesarebattisti.org/",
         "checkedAt": "2026-11-29T08:58:03+00:00"
+      },
+      "boardLinks": [],
+      "boardItems": [],
+      "courseListings": [],
+      "mediaReview": [],
+      "relationsReview": [],
+      "boardReview": [],
+      "description": null
+    },
+    {
+      "id": "org:cai:sezione:9220067",
+      "organizationId": "org:cai:sezione:9220067",
+      "kind": "organization",
+      "subtype": "cai_section",
+      "name": "CAPRINO VERONESE",
+      "displayName": "CAI CAPRINO VERONESE",
+      "aliases": [],
+      "slug": "cai-caprino-veronese",
+      "slugAliases": [],
+      "sourceIds": {
+        "cai": {
+          "tipo": "sezione",
+          "codice": "9220067"
+        }
+      },
+      "headOffice": {
+        "officeType": "legal_office_reported",
+        "addressLines": [
+          "Viale Del Lavoro 17",
+          "Caprino Veronese - 37013 (VR)"
+        ],
+        "geo": null,
+        "sourceId": "cai:sezione:9220067",
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220067&tipo=sezione",
+        "checkedAt": "2026-11-29T08:15:26+00:00"
+      },
+      "physicalOffices": [],
+      "contacts": [
+        {
+          "type": "email",
+          "value": "caprinoveronese@cai.it",
+          "sourceId": "cai:sezione:9220067",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220067&tipo=sezione",
+          "checkedAt": "2026-11-29T08:15:26+00:00"
+        },
+        {
+          "type": "pec",
+          "value": "caprinoveronese@pec.cai.it",
+          "sourceId": "cai:sezione:9220067",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220067&tipo=sezione",
+          "checkedAt": "2026-11-29T08:15:26+00:00"
+        },
+        {
+          "type": "telefono",
+          "value": "3899027536",
+          "sourceId": "cai:sezione:9220067",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220067&tipo=sezione",
+          "checkedAt": "2026-11-29T08:15:26+00:00"
+        }
+      ],
+      "websites": [
+        {
+          "url": "http://www.caicaprino.it",
+          "sourceId": "cai:sezione:9220067",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220067&tipo=sezione",
+          "checkedAt": "2026-11-29T08:15:26+00:00"
+        }
+      ],
+      "parentOrganizationId": null,
+      "regionalGroupId": null,
+      "affiliatedOrganizations": [],
+      "ownedFacilities": [],
+      "operatedFacilities": [],
+      "managedTrails": [],
+      "relations": [],
+      "activities": [],
+      "courses": [],
+      "events": [],
+      "institutionalMedia": [],
+      "media": [],
+      "textSources": [],
+      "facts": {
+        "regionalNameReported": {
+          "value": "Veneto",
+          "unit": null,
+          "sourceId": "cai:sezione:9220067",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220067&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:15:26+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        },
+        "foundationYearReported": {
+          "value": 2016,
+          "unit": "year",
+          "sourceId": "cai:sezione:9220067",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220067&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:15:26+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        }
+      },
+      "factsAlternatives": [],
+      "history": null,
+      "source": {
+        "provider": "cai",
+        "sourceId": "cai:sezione:9220067",
+        "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220067&tipo=sezione",
+        "evidenceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9220067",
+        "licence": null,
+        "retrievedAt": "2026-11-29T08:15:26+00:00",
+        "officialSiteUrl": "https://www.caicaprino.it"
+      },
+      "editorialStatus": "linked",
+      "quality": {
+        "gate": "G1",
+        "identityVerified": true,
+        "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
+        "headOfficeVerified": true,
+        "seoIndexable": false,
+        "publishable": true,
+        "reviewRequired": false
+      },
+      "identityEvidence": {
+        "sourceCodeFrom": "current_CAI_public_directory",
+        "directorySourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9220067",
+        "directoryCheckedAt": "2026-11-29T07:57:10+00:00",
+        "verifiedAgainstCurrentKeyedApiAt": "2026-11-29T08:15:26+00:00",
+        "crosscheck": "same_CAI_code+same_subtype+exact_name"
+      },
+      "directoryOfficeObservation": {
+        "addressReported": "Viale Del Lavoro, 17 Caprino Veronese (VR) 37013",
+        "geo": null,
+        "sourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/",
+        "checkedAt": "2026-11-29T07:57:10+00:00",
+        "status": "requires_exact_office_crosscheck"
+      },
+      "verifiedHomepage": {
+        "url": "https://www.caicaprino.it",
+        "checkedAt": "2026-11-29T09:54:14+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -10302,7 +11861,150 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-maniago/",
-        "checkedAt": "2026-11-29T08:58:20+00:00"
+        "checkedAt": "2026-11-29T09:54:21+00:00"
+      },
+      "boardLinks": [],
+      "boardItems": [],
+      "courseListings": [],
+      "mediaReview": [],
+      "relationsReview": [],
+      "boardReview": [],
+      "description": null
+    },
+    {
+      "id": "org:cai:sezione:9222012",
+      "organizationId": "org:cai:sezione:9222012",
+      "kind": "organization",
+      "subtype": "cai_section",
+      "name": "MONFALCONE",
+      "displayName": "CAI MONFALCONE",
+      "aliases": [],
+      "slug": "cai-monfalcone",
+      "slugAliases": [],
+      "sourceIds": {
+        "cai": {
+          "tipo": "sezione",
+          "codice": "9222012"
+        }
+      },
+      "headOffice": {
+        "officeType": "legal_office_reported",
+        "addressLines": [
+          "MARCO POLO 7",
+          "MONFALCONE - 34074 (GO)"
+        ],
+        "geo": null,
+        "sourceId": "cai:sezione:9222012",
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9222012&tipo=sezione",
+        "checkedAt": "2026-11-29T08:16:05+00:00"
+      },
+      "physicalOffices": [],
+      "contacts": [
+        {
+          "type": "email",
+          "value": "monfalcone@cai.it",
+          "sourceId": "cai:sezione:9222012",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9222012&tipo=sezione",
+          "checkedAt": "2026-11-29T08:16:05+00:00"
+        },
+        {
+          "type": "pec",
+          "value": "monfalcone@pec.cai.it",
+          "sourceId": "cai:sezione:9222012",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9222012&tipo=sezione",
+          "checkedAt": "2026-11-29T08:16:05+00:00"
+        },
+        {
+          "type": "telefono",
+          "value": "0481480292",
+          "sourceId": "cai:sezione:9222012",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9222012&tipo=sezione",
+          "checkedAt": "2026-11-29T08:16:05+00:00"
+        }
+      ],
+      "websites": [
+        {
+          "url": "http://www.caimonfalcone.org",
+          "sourceId": "cai:sezione:9222012",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9222012&tipo=sezione",
+          "checkedAt": "2026-11-29T08:16:05+00:00"
+        }
+      ],
+      "parentOrganizationId": null,
+      "regionalGroupId": null,
+      "affiliatedOrganizations": [],
+      "ownedFacilities": [],
+      "operatedFacilities": [],
+      "managedTrails": [],
+      "relations": [],
+      "activities": [],
+      "courses": [],
+      "events": [],
+      "institutionalMedia": [],
+      "media": [],
+      "textSources": [],
+      "facts": {
+        "regionalNameReported": {
+          "value": "Friuli-venezia giulia",
+          "unit": null,
+          "sourceId": "cai:sezione:9222012",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9222012&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:16:05+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        },
+        "foundationYearReported": {
+          "value": 1947,
+          "unit": "year",
+          "sourceId": "cai:sezione:9222012",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9222012&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:16:05+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        }
+      },
+      "factsAlternatives": [],
+      "history": null,
+      "source": {
+        "provider": "cai",
+        "sourceId": "cai:sezione:9222012",
+        "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9222012&tipo=sezione",
+        "evidenceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9222012",
+        "licence": null,
+        "retrievedAt": "2026-11-29T08:16:05+00:00",
+        "officialSiteUrl": "https://www.caimonfalcone.org"
+      },
+      "editorialStatus": "linked",
+      "quality": {
+        "gate": "G1",
+        "identityVerified": true,
+        "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
+        "headOfficeVerified": true,
+        "seoIndexable": false,
+        "publishable": true,
+        "reviewRequired": false
+      },
+      "identityEvidence": {
+        "sourceCodeFrom": "current_CAI_public_directory",
+        "directorySourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9222012",
+        "directoryCheckedAt": "2026-11-29T07:57:10+00:00",
+        "verifiedAgainstCurrentKeyedApiAt": "2026-11-29T08:16:05+00:00",
+        "crosscheck": "same_CAI_code+same_subtype+exact_name"
+      },
+      "directoryOfficeObservation": {
+        "addressReported": "Marco Polo, 7 Monfalcone (GO) 34074",
+        "geo": null,
+        "sourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/",
+        "checkedAt": "2026-11-29T07:57:10+00:00",
+        "status": "requires_exact_office_crosscheck"
+      },
+      "verifiedHomepage": {
+        "url": "https://www.caimonfalcone.org",
+        "checkedAt": "2026-11-29T09:52:41+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -10445,7 +12147,143 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caisanvito.it/",
-        "checkedAt": "2026-11-29T08:57:14+00:00"
+        "checkedAt": "2026-11-29T09:52:43+00:00"
+      },
+      "boardLinks": [],
+      "boardItems": [],
+      "courseListings": [],
+      "mediaReview": [],
+      "relationsReview": [],
+      "boardReview": [],
+      "description": null
+    },
+    {
+      "id": "org:cai:sezione:9222021",
+      "organizationId": "org:cai:sezione:9222021",
+      "kind": "organization",
+      "subtype": "cai_section",
+      "name": "FORNI DI SOPRA",
+      "displayName": "CAI FORNI DI SOPRA",
+      "aliases": [],
+      "slug": "cai-forni-di-sopra",
+      "slugAliases": [],
+      "sourceIds": {
+        "cai": {
+          "tipo": "sezione",
+          "codice": "9222021"
+        }
+      },
+      "headOffice": {
+        "officeType": "legal_office_reported",
+        "addressLines": [
+          "VIA NAZIONALE 206",
+          "FORNI DI SOPRA - 33024 (UD)"
+        ],
+        "geo": null,
+        "sourceId": "cai:sezione:9222021",
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9222021&tipo=sezione",
+        "checkedAt": "2026-11-29T08:16:29+00:00"
+      },
+      "physicalOffices": [],
+      "contacts": [
+        {
+          "type": "email",
+          "value": "fornidisopra@cai.it",
+          "sourceId": "cai:sezione:9222021",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9222021&tipo=sezione",
+          "checkedAt": "2026-11-29T08:16:29+00:00"
+        },
+        {
+          "type": "pec",
+          "value": "fornidisopra@pec.cai.it",
+          "sourceId": "cai:sezione:9222021",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9222021&tipo=sezione",
+          "checkedAt": "2026-11-29T08:16:29+00:00"
+        }
+      ],
+      "websites": [
+        {
+          "url": "http://www.caiforni.it",
+          "sourceId": "cai:sezione:9222021",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9222021&tipo=sezione",
+          "checkedAt": "2026-11-29T08:16:29+00:00"
+        }
+      ],
+      "parentOrganizationId": null,
+      "regionalGroupId": null,
+      "affiliatedOrganizations": [],
+      "ownedFacilities": [],
+      "operatedFacilities": [],
+      "managedTrails": [],
+      "relations": [],
+      "activities": [],
+      "courses": [],
+      "events": [],
+      "institutionalMedia": [],
+      "media": [],
+      "textSources": [],
+      "facts": {
+        "regionalNameReported": {
+          "value": "Friuli-venezia giulia",
+          "unit": null,
+          "sourceId": "cai:sezione:9222021",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9222021&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:16:29+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        },
+        "foundationYearReported": {
+          "value": 1982,
+          "unit": "year",
+          "sourceId": "cai:sezione:9222021",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9222021&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:16:29+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        }
+      },
+      "factsAlternatives": [],
+      "history": null,
+      "source": {
+        "provider": "cai",
+        "sourceId": "cai:sezione:9222021",
+        "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9222021&tipo=sezione",
+        "evidenceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9222021",
+        "licence": null,
+        "retrievedAt": "2026-11-29T08:16:29+00:00",
+        "officialSiteUrl": "https://www.caiforni.it"
+      },
+      "editorialStatus": "linked",
+      "quality": {
+        "gate": "G1",
+        "identityVerified": true,
+        "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
+        "headOfficeVerified": true,
+        "seoIndexable": false,
+        "publishable": true,
+        "reviewRequired": false
+      },
+      "identityEvidence": {
+        "sourceCodeFrom": "current_CAI_public_directory",
+        "directorySourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9222021",
+        "directoryCheckedAt": "2026-11-29T07:57:10+00:00",
+        "verifiedAgainstCurrentKeyedApiAt": "2026-11-29T08:16:29+00:00",
+        "crosscheck": "same_CAI_code+same_subtype+exact_name"
+      },
+      "directoryOfficeObservation": {
+        "addressReported": "Via Nazionale, 206 Forni Di Sopra (UD) 33024",
+        "geo": null,
+        "sourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/",
+        "checkedAt": "2026-11-29T07:57:10+00:00",
+        "status": "requires_exact_office_crosscheck"
+      },
+      "verifiedHomepage": {
+        "url": "https://www.caiforni.it",
+        "checkedAt": "2026-11-29T09:52:52+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -10595,7 +12433,150 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-sacile/",
-        "checkedAt": "2026-11-29T08:57:23+00:00"
+        "checkedAt": "2026-11-29T09:52:54+00:00"
+      },
+      "boardLinks": [],
+      "boardItems": [],
+      "courseListings": [],
+      "mediaReview": [],
+      "relationsReview": [],
+      "boardReview": [],
+      "description": null
+    },
+    {
+      "id": "org:cai:sezione:9222027",
+      "organizationId": "org:cai:sezione:9222027",
+      "kind": "organization",
+      "subtype": "cai_section",
+      "name": "CODROIPO",
+      "displayName": "CAI CODROIPO",
+      "aliases": [],
+      "slug": "cai-codroipo",
+      "slugAliases": [],
+      "sourceIds": {
+        "cai": {
+          "tipo": "sezione",
+          "codice": "9222027"
+        }
+      },
+      "headOffice": {
+        "officeType": "legal_office_reported",
+        "addressLines": [
+          "Via Circonvallazione Sud 25",
+          "CODROIPO - 33033 (UD)"
+        ],
+        "geo": null,
+        "sourceId": "cai:sezione:9222027",
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9222027&tipo=sezione",
+        "checkedAt": "2026-11-29T08:16:46+00:00"
+      },
+      "physicalOffices": [],
+      "contacts": [
+        {
+          "type": "email",
+          "value": "codroipo@cai.it",
+          "sourceId": "cai:sezione:9222027",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9222027&tipo=sezione",
+          "checkedAt": "2026-11-29T08:16:46+00:00"
+        },
+        {
+          "type": "pec",
+          "value": "codroipo@pec.cai.it",
+          "sourceId": "cai:sezione:9222027",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9222027&tipo=sezione",
+          "checkedAt": "2026-11-29T08:16:46+00:00"
+        },
+        {
+          "type": "telefono",
+          "value": "0432900355",
+          "sourceId": "cai:sezione:9222027",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9222027&tipo=sezione",
+          "checkedAt": "2026-11-29T08:16:46+00:00"
+        }
+      ],
+      "websites": [
+        {
+          "url": "http://www.caicodroipo.it",
+          "sourceId": "cai:sezione:9222027",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9222027&tipo=sezione",
+          "checkedAt": "2026-11-29T08:16:46+00:00"
+        }
+      ],
+      "parentOrganizationId": null,
+      "regionalGroupId": null,
+      "affiliatedOrganizations": [],
+      "ownedFacilities": [],
+      "operatedFacilities": [],
+      "managedTrails": [],
+      "relations": [],
+      "activities": [],
+      "courses": [],
+      "events": [],
+      "institutionalMedia": [],
+      "media": [],
+      "textSources": [],
+      "facts": {
+        "regionalNameReported": {
+          "value": "Friuli-venezia giulia",
+          "unit": null,
+          "sourceId": "cai:sezione:9222027",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9222027&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:16:46+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        },
+        "foundationYearReported": {
+          "value": 2001,
+          "unit": "year",
+          "sourceId": "cai:sezione:9222027",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9222027&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:16:46+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        }
+      },
+      "factsAlternatives": [],
+      "history": null,
+      "source": {
+        "provider": "cai",
+        "sourceId": "cai:sezione:9222027",
+        "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9222027&tipo=sezione",
+        "evidenceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9222027",
+        "licence": null,
+        "retrievedAt": "2026-11-29T08:16:46+00:00",
+        "officialSiteUrl": "https://www.caicodroipo.it/it/home"
+      },
+      "editorialStatus": "linked",
+      "quality": {
+        "gate": "G1",
+        "identityVerified": true,
+        "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
+        "headOfficeVerified": true,
+        "seoIndexable": false,
+        "publishable": true,
+        "reviewRequired": false
+      },
+      "identityEvidence": {
+        "sourceCodeFrom": "current_CAI_public_directory",
+        "directorySourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9222027",
+        "directoryCheckedAt": "2026-11-29T07:57:10+00:00",
+        "verifiedAgainstCurrentKeyedApiAt": "2026-11-29T08:16:46+00:00",
+        "crosscheck": "same_CAI_code+same_subtype+exact_name"
+      },
+      "directoryOfficeObservation": {
+        "addressReported": "Via Circonvallazione Sud, 25 Codroipo (UD) 33033",
+        "geo": null,
+        "sourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/",
+        "checkedAt": "2026-11-29T07:57:10+00:00",
+        "status": "requires_exact_office_crosscheck"
+      },
+      "verifiedHomepage": {
+        "url": "https://www.caicodroipo.it/it/home",
+        "checkedAt": "2026-11-29T09:53:00+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -10738,7 +12719,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-val-natisone/",
-        "checkedAt": "2026-11-29T08:57:34+00:00"
+        "checkedAt": "2026-11-29T09:53:04+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -10874,7 +12855,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-tricesimo/",
-        "checkedAt": "2026-11-29T08:57:38+00:00"
+        "checkedAt": "2026-11-29T09:53:07+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -11017,7 +12998,293 @@
       },
       "verifiedHomepage": {
         "url": "https://caiparma.it/",
-        "checkedAt": "2026-11-29T08:57:43+00:00"
+        "checkedAt": "2026-11-29T09:53:11+00:00"
+      },
+      "boardLinks": [],
+      "boardItems": [],
+      "courseListings": [],
+      "mediaReview": [],
+      "relationsReview": [],
+      "boardReview": [],
+      "description": null
+    },
+    {
+      "id": "org:cai:sezione:9224006",
+      "organizationId": "org:cai:sezione:9224006",
+      "kind": "organization",
+      "subtype": "cai_section",
+      "name": "FERRARA",
+      "displayName": "CAI FERRARA",
+      "aliases": [],
+      "slug": "cai-ferrara",
+      "slugAliases": [],
+      "sourceIds": {
+        "cai": {
+          "tipo": "sezione",
+          "codice": "9224006"
+        }
+      },
+      "headOffice": {
+        "officeType": "legal_office_reported",
+        "addressLines": [
+          "Viale Cavour 116",
+          "FERRARA - 44121 (FE)"
+        ],
+        "geo": null,
+        "sourceId": "cai:sezione:9224006",
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9224006&tipo=sezione",
+        "checkedAt": "2026-11-29T08:17:07+00:00"
+      },
+      "physicalOffices": [],
+      "contacts": [
+        {
+          "type": "email",
+          "value": "ferrara@cai.it",
+          "sourceId": "cai:sezione:9224006",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9224006&tipo=sezione",
+          "checkedAt": "2026-11-29T08:17:07+00:00"
+        },
+        {
+          "type": "pec",
+          "value": "ferrara@pec.cai.it",
+          "sourceId": "cai:sezione:9224006",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9224006&tipo=sezione",
+          "checkedAt": "2026-11-29T08:17:07+00:00"
+        },
+        {
+          "type": "telefono",
+          "value": "0532247236",
+          "sourceId": "cai:sezione:9224006",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9224006&tipo=sezione",
+          "checkedAt": "2026-11-29T08:17:07+00:00"
+        }
+      ],
+      "websites": [
+        {
+          "url": "http://www.caiferrara.it",
+          "sourceId": "cai:sezione:9224006",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9224006&tipo=sezione",
+          "checkedAt": "2026-11-29T08:17:07+00:00"
+        }
+      ],
+      "parentOrganizationId": null,
+      "regionalGroupId": null,
+      "affiliatedOrganizations": [],
+      "ownedFacilities": [],
+      "operatedFacilities": [],
+      "managedTrails": [],
+      "relations": [],
+      "activities": [],
+      "courses": [],
+      "events": [],
+      "institutionalMedia": [],
+      "media": [],
+      "textSources": [],
+      "facts": {
+        "regionalNameReported": {
+          "value": "Emilia-romagna",
+          "unit": null,
+          "sourceId": "cai:sezione:9224006",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9224006&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:17:07+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        },
+        "foundationYearReported": {
+          "value": 1927,
+          "unit": "year",
+          "sourceId": "cai:sezione:9224006",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9224006&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:17:07+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        }
+      },
+      "factsAlternatives": [],
+      "history": null,
+      "source": {
+        "provider": "cai",
+        "sourceId": "cai:sezione:9224006",
+        "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9224006&tipo=sezione",
+        "evidenceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9224006",
+        "licence": null,
+        "retrievedAt": "2026-11-29T08:17:07+00:00",
+        "officialSiteUrl": "https://www.caiferrara.it/wp/"
+      },
+      "editorialStatus": "linked",
+      "quality": {
+        "gate": "G1",
+        "identityVerified": true,
+        "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
+        "headOfficeVerified": true,
+        "seoIndexable": false,
+        "publishable": true,
+        "reviewRequired": false
+      },
+      "identityEvidence": {
+        "sourceCodeFrom": "current_CAI_public_directory",
+        "directorySourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9224006",
+        "directoryCheckedAt": "2026-11-29T07:57:10+00:00",
+        "verifiedAgainstCurrentKeyedApiAt": "2026-11-29T08:17:07+00:00",
+        "crosscheck": "same_CAI_code+same_subtype+exact_name"
+      },
+      "directoryOfficeObservation": {
+        "addressReported": "Viale Cavour, 116 Ferrara (FE) 44121",
+        "geo": null,
+        "sourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/",
+        "checkedAt": "2026-11-29T07:57:10+00:00",
+        "status": "requires_exact_office_crosscheck"
+      },
+      "verifiedHomepage": {
+        "url": "https://www.caiferrara.it/wp/",
+        "checkedAt": "2026-11-29T09:53:27+00:00"
+      },
+      "boardLinks": [],
+      "boardItems": [],
+      "courseListings": [],
+      "mediaReview": [],
+      "relationsReview": [],
+      "boardReview": [],
+      "description": null
+    },
+    {
+      "id": "org:cai:sezione:9224008",
+      "organizationId": "org:cai:sezione:9224008",
+      "kind": "organization",
+      "subtype": "cai_section",
+      "name": "REGGIO EMILIA",
+      "displayName": "CAI REGGIO EMILIA",
+      "aliases": [],
+      "slug": "cai-reggio-emilia",
+      "slugAliases": [],
+      "sourceIds": {
+        "cai": {
+          "tipo": "sezione",
+          "codice": "9224008"
+        }
+      },
+      "headOffice": {
+        "officeType": "legal_office_reported",
+        "addressLines": [
+          "Via Caduti Delle Reggiane 1h",
+          "REGGIO EMILIA - 42122 (RE)"
+        ],
+        "geo": null,
+        "sourceId": "cai:sezione:9224008",
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9224008&tipo=sezione",
+        "checkedAt": "2026-11-29T08:17:12+00:00"
+      },
+      "physicalOffices": [],
+      "contacts": [
+        {
+          "type": "email",
+          "value": "reggioemilia@cai.it",
+          "sourceId": "cai:sezione:9224008",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9224008&tipo=sezione",
+          "checkedAt": "2026-11-29T08:17:12+00:00"
+        },
+        {
+          "type": "pec",
+          "value": "reggioemilia@pec.cai.it",
+          "sourceId": "cai:sezione:9224008",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9224008&tipo=sezione",
+          "checkedAt": "2026-11-29T08:17:12+00:00"
+        },
+        {
+          "type": "telefono",
+          "value": "0522436685",
+          "sourceId": "cai:sezione:9224008",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9224008&tipo=sezione",
+          "checkedAt": "2026-11-29T08:17:12+00:00"
+        }
+      ],
+      "websites": [
+        {
+          "url": "http://www.caireggioemilia.it",
+          "sourceId": "cai:sezione:9224008",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9224008&tipo=sezione",
+          "checkedAt": "2026-11-29T08:17:12+00:00"
+        }
+      ],
+      "parentOrganizationId": null,
+      "regionalGroupId": null,
+      "affiliatedOrganizations": [],
+      "ownedFacilities": [],
+      "operatedFacilities": [],
+      "managedTrails": [],
+      "relations": [],
+      "activities": [],
+      "courses": [],
+      "events": [],
+      "institutionalMedia": [],
+      "media": [],
+      "textSources": [],
+      "facts": {
+        "regionalNameReported": {
+          "value": "Emilia-romagna",
+          "unit": null,
+          "sourceId": "cai:sezione:9224008",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9224008&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:17:12+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        },
+        "foundationYearReported": {
+          "value": 1875,
+          "unit": "year",
+          "sourceId": "cai:sezione:9224008",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9224008&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:17:12+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        }
+      },
+      "factsAlternatives": [],
+      "history": null,
+      "source": {
+        "provider": "cai",
+        "sourceId": "cai:sezione:9224008",
+        "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9224008&tipo=sezione",
+        "evidenceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9224008",
+        "licence": null,
+        "retrievedAt": "2026-11-29T08:17:12+00:00",
+        "officialSiteUrl": "https://www.caireggioemilia.it"
+      },
+      "editorialStatus": "linked",
+      "quality": {
+        "gate": "G1",
+        "identityVerified": true,
+        "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
+        "headOfficeVerified": true,
+        "seoIndexable": false,
+        "publishable": true,
+        "reviewRequired": false
+      },
+      "identityEvidence": {
+        "sourceCodeFrom": "current_CAI_public_directory",
+        "directorySourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9224008",
+        "directoryCheckedAt": "2026-11-29T07:57:10+00:00",
+        "verifiedAgainstCurrentKeyedApiAt": "2026-11-29T08:17:12+00:00",
+        "crosscheck": "same_CAI_code+same_subtype+exact_name"
+      },
+      "directoryOfficeObservation": {
+        "addressReported": "Via Caduti Delle Reggiane, 1h Reggio Emilia (RE) 42122",
+        "geo": null,
+        "sourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/",
+        "checkedAt": "2026-11-29T07:57:10+00:00",
+        "status": "requires_exact_office_crosscheck"
+      },
+      "verifiedHomepage": {
+        "url": "https://www.caireggioemilia.it",
+        "checkedAt": "2026-11-29T09:53:32+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -11160,7 +13427,7 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caiargenta.it/",
-        "checkedAt": "2026-11-29T08:58:08+00:00"
+        "checkedAt": "2026-11-29T09:53:53+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -11303,7 +13570,7 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caicastelfrancoemilia.com/",
-        "checkedAt": "2026-11-29T08:58:10+00:00"
+        "checkedAt": "2026-11-29T09:53:55+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -11446,7 +13713,7 @@
       },
       "verifiedHomepage": {
         "url": "https://caifirenze.it/",
-        "checkedAt": "2026-11-29T08:58:16+00:00"
+        "checkedAt": "2026-11-29T09:54:00+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -11589,7 +13856,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-siena/",
-        "checkedAt": "2026-11-29T08:58:22+00:00"
+        "checkedAt": "2026-11-29T09:54:03+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -11732,7 +13999,7 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caifivizzano.it/",
-        "checkedAt": "2026-11-29T08:58:18+00:00"
+        "checkedAt": "2026-11-29T09:54:48+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -11875,7 +14142,286 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-castelnuovo-garfagnana/",
-        "checkedAt": "2026-11-29T08:58:22+00:00"
+        "checkedAt": "2026-11-29T09:54:53+00:00"
+      },
+      "boardLinks": [],
+      "boardItems": [],
+      "courseListings": [],
+      "mediaReview": [],
+      "relationsReview": [],
+      "boardReview": [],
+      "description": null
+    },
+    {
+      "id": "org:cai:sezione:9226024",
+      "organizationId": "org:cai:sezione:9226024",
+      "kind": "organization",
+      "subtype": "cai_section",
+      "name": "BARGA",
+      "displayName": "CAI BARGA",
+      "aliases": [],
+      "slug": "cai-barga",
+      "slugAliases": [],
+      "sourceIds": {
+        "cai": {
+          "tipo": "sezione",
+          "codice": "9226024"
+        }
+      },
+      "headOffice": {
+        "officeType": "legal_office_reported",
+        "addressLines": [
+          "Via Di Mezzo 49",
+          "BARGA - 55051 (LU)"
+        ],
+        "geo": null,
+        "sourceId": "cai:sezione:9226024",
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9226024&tipo=sezione",
+        "checkedAt": "2026-11-29T08:19:00+00:00"
+      },
+      "physicalOffices": [],
+      "contacts": [
+        {
+          "type": "email",
+          "value": "barga@cai.it",
+          "sourceId": "cai:sezione:9226024",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9226024&tipo=sezione",
+          "checkedAt": "2026-11-29T08:19:00+00:00"
+        },
+        {
+          "type": "pec",
+          "value": "barga@pec.cai.it",
+          "sourceId": "cai:sezione:9226024",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9226024&tipo=sezione",
+          "checkedAt": "2026-11-29T08:19:00+00:00"
+        }
+      ],
+      "websites": [
+        {
+          "url": "http://www.caibarga.it",
+          "sourceId": "cai:sezione:9226024",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9226024&tipo=sezione",
+          "checkedAt": "2026-11-29T08:19:00+00:00"
+        }
+      ],
+      "parentOrganizationId": null,
+      "regionalGroupId": null,
+      "affiliatedOrganizations": [],
+      "ownedFacilities": [],
+      "operatedFacilities": [],
+      "managedTrails": [],
+      "relations": [],
+      "activities": [],
+      "courses": [],
+      "events": [],
+      "institutionalMedia": [],
+      "media": [],
+      "textSources": [],
+      "facts": {
+        "regionalNameReported": {
+          "value": "Toscana",
+          "unit": null,
+          "sourceId": "cai:sezione:9226024",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9226024&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:19:00+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        },
+        "foundationYearReported": {
+          "value": 1994,
+          "unit": "year",
+          "sourceId": "cai:sezione:9226024",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9226024&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:19:00+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        }
+      },
+      "factsAlternatives": [],
+      "history": null,
+      "source": {
+        "provider": "cai",
+        "sourceId": "cai:sezione:9226024",
+        "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9226024&tipo=sezione",
+        "evidenceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9226024",
+        "licence": null,
+        "retrievedAt": "2026-11-29T08:19:00+00:00",
+        "officialSiteUrl": "https://www.caibarga.it/"
+      },
+      "editorialStatus": "linked",
+      "quality": {
+        "gate": "G1",
+        "identityVerified": true,
+        "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
+        "headOfficeVerified": true,
+        "seoIndexable": false,
+        "publishable": true,
+        "reviewRequired": false
+      },
+      "identityEvidence": {
+        "sourceCodeFrom": "current_CAI_public_directory",
+        "directorySourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9226024",
+        "directoryCheckedAt": "2026-11-29T07:57:10+00:00",
+        "verifiedAgainstCurrentKeyedApiAt": "2026-11-29T08:19:00+00:00",
+        "crosscheck": "same_CAI_code+same_subtype+exact_name"
+      },
+      "directoryOfficeObservation": {
+        "addressReported": "Via Di Mezzo, 49 Barga (LU) 55051",
+        "geo": null,
+        "sourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/",
+        "checkedAt": "2026-11-29T07:57:10+00:00",
+        "status": "requires_exact_office_crosscheck"
+      },
+      "verifiedHomepage": {
+        "url": "https://www.caibarga.it/",
+        "checkedAt": "2026-11-29T09:55:01+00:00"
+      },
+      "boardLinks": [],
+      "boardItems": [],
+      "courseListings": [],
+      "mediaReview": [],
+      "relationsReview": [],
+      "boardReview": [],
+      "description": null
+    },
+    {
+      "id": "org:cai:sezione:9226025",
+      "organizationId": "org:cai:sezione:9226025",
+      "kind": "organization",
+      "subtype": "cai_section",
+      "name": "PONTEDERA",
+      "displayName": "CAI PONTEDERA",
+      "aliases": [],
+      "slug": "cai-pontedera",
+      "slugAliases": [],
+      "sourceIds": {
+        "cai": {
+          "tipo": "sezione",
+          "codice": "9226025"
+        }
+      },
+      "headOffice": {
+        "officeType": "legal_office_reported",
+        "addressLines": [
+          "Via Della Stazione Vecchia 6",
+          "PONTEDERA - 56025 (PI)"
+        ],
+        "geo": null,
+        "sourceId": "cai:sezione:9226025",
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9226025&tipo=sezione",
+        "checkedAt": "2026-11-29T08:19:03+00:00"
+      },
+      "physicalOffices": [],
+      "contacts": [
+        {
+          "type": "email",
+          "value": "pontedera@cai.it",
+          "sourceId": "cai:sezione:9226025",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9226025&tipo=sezione",
+          "checkedAt": "2026-11-29T08:19:03+00:00"
+        },
+        {
+          "type": "pec",
+          "value": "pontedera@pec.cai.it",
+          "sourceId": "cai:sezione:9226025",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9226025&tipo=sezione",
+          "checkedAt": "2026-11-29T08:19:03+00:00"
+        },
+        {
+          "type": "telefono",
+          "value": "3471840341",
+          "sourceId": "cai:sezione:9226025",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9226025&tipo=sezione",
+          "checkedAt": "2026-11-29T08:19:03+00:00"
+        }
+      ],
+      "websites": [
+        {
+          "url": "http://caipontedera.it",
+          "sourceId": "cai:sezione:9226025",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9226025&tipo=sezione",
+          "checkedAt": "2026-11-29T08:19:03+00:00"
+        }
+      ],
+      "parentOrganizationId": null,
+      "regionalGroupId": null,
+      "affiliatedOrganizations": [],
+      "ownedFacilities": [],
+      "operatedFacilities": [],
+      "managedTrails": [],
+      "relations": [],
+      "activities": [],
+      "courses": [],
+      "events": [],
+      "institutionalMedia": [],
+      "media": [],
+      "textSources": [],
+      "facts": {
+        "regionalNameReported": {
+          "value": "Toscana",
+          "unit": null,
+          "sourceId": "cai:sezione:9226025",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9226025&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:19:03+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        },
+        "foundationYearReported": {
+          "value": 2006,
+          "unit": "year",
+          "sourceId": "cai:sezione:9226025",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9226025&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:19:03+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        }
+      },
+      "factsAlternatives": [],
+      "history": null,
+      "source": {
+        "provider": "cai",
+        "sourceId": "cai:sezione:9226025",
+        "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9226025&tipo=sezione",
+        "evidenceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9226025",
+        "licence": null,
+        "retrievedAt": "2026-11-29T08:19:03+00:00",
+        "officialSiteUrl": "https://caipontedera.it/"
+      },
+      "editorialStatus": "linked",
+      "quality": {
+        "gate": "G1",
+        "identityVerified": true,
+        "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
+        "headOfficeVerified": true,
+        "seoIndexable": false,
+        "publishable": true,
+        "reviewRequired": false
+      },
+      "identityEvidence": {
+        "sourceCodeFrom": "current_CAI_public_directory",
+        "directorySourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9226025",
+        "directoryCheckedAt": "2026-11-29T07:57:10+00:00",
+        "verifiedAgainstCurrentKeyedApiAt": "2026-11-29T08:19:03+00:00",
+        "crosscheck": "same_CAI_code+same_subtype+exact_name"
+      },
+      "directoryOfficeObservation": {
+        "addressReported": "Via Della Stazione Vecchia, 6 Pontedera (PI) 56025",
+        "geo": null,
+        "sourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/",
+        "checkedAt": "2026-11-29T07:57:10+00:00",
+        "status": "requires_exact_office_crosscheck"
+      },
+      "verifiedHomepage": {
+        "url": "https://caipontedera.it/",
+        "checkedAt": "2026-11-29T09:55:04+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -12018,7 +14564,7 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caipescia.it/",
-        "checkedAt": "2026-11-29T08:58:33+00:00"
+        "checkedAt": "2026-11-29T09:55:12+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -12161,7 +14707,7 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caiscandicci.it/",
-        "checkedAt": "2026-11-29T08:58:38+00:00"
+        "checkedAt": "2026-11-29T09:55:17+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -12304,7 +14850,150 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caiancona.org/",
-        "checkedAt": "2026-11-29T08:58:40+00:00"
+        "checkedAt": "2026-11-29T09:55:21+00:00"
+      },
+      "boardLinks": [],
+      "boardItems": [],
+      "courseListings": [],
+      "mediaReview": [],
+      "relationsReview": [],
+      "boardReview": [],
+      "description": null
+    },
+    {
+      "id": "org:cai:sezione:9228002",
+      "organizationId": "org:cai:sezione:9228002",
+      "kind": "organization",
+      "subtype": "cai_section",
+      "name": "ASCOLI PICENO",
+      "displayName": "CAI ASCOLI PICENO",
+      "aliases": [],
+      "slug": "cai-ascoli-piceno",
+      "slugAliases": [],
+      "sourceIds": {
+        "cai": {
+          "tipo": "sezione",
+          "codice": "9228002"
+        }
+      },
+      "headOffice": {
+        "officeType": "legal_office_reported",
+        "addressLines": [
+          "Via Serafino Cellini 10",
+          "ASCOLI PICENO - 63100 (AP)"
+        ],
+        "geo": null,
+        "sourceId": "cai:sezione:9228002",
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9228002&tipo=sezione",
+        "checkedAt": "2026-11-29T08:19:17+00:00"
+      },
+      "physicalOffices": [],
+      "contacts": [
+        {
+          "type": "email",
+          "value": "ascolipiceno@cai.it",
+          "sourceId": "cai:sezione:9228002",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9228002&tipo=sezione",
+          "checkedAt": "2026-11-29T08:19:17+00:00"
+        },
+        {
+          "type": "pec",
+          "value": "ascolipiceno@pec.cai.it",
+          "sourceId": "cai:sezione:9228002",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9228002&tipo=sezione",
+          "checkedAt": "2026-11-29T08:19:17+00:00"
+        },
+        {
+          "type": "telefono",
+          "value": "073645158",
+          "sourceId": "cai:sezione:9228002",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9228002&tipo=sezione",
+          "checkedAt": "2026-11-29T08:19:17+00:00"
+        }
+      ],
+      "websites": [
+        {
+          "url": "http://www.caiascoli.it",
+          "sourceId": "cai:sezione:9228002",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9228002&tipo=sezione",
+          "checkedAt": "2026-11-29T08:19:17+00:00"
+        }
+      ],
+      "parentOrganizationId": null,
+      "regionalGroupId": null,
+      "affiliatedOrganizations": [],
+      "ownedFacilities": [],
+      "operatedFacilities": [],
+      "managedTrails": [],
+      "relations": [],
+      "activities": [],
+      "courses": [],
+      "events": [],
+      "institutionalMedia": [],
+      "media": [],
+      "textSources": [],
+      "facts": {
+        "regionalNameReported": {
+          "value": "Marche",
+          "unit": null,
+          "sourceId": "cai:sezione:9228002",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9228002&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:19:17+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        },
+        "foundationYearReported": {
+          "value": 1883,
+          "unit": "year",
+          "sourceId": "cai:sezione:9228002",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9228002&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:19:17+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        }
+      },
+      "factsAlternatives": [],
+      "history": null,
+      "source": {
+        "provider": "cai",
+        "sourceId": "cai:sezione:9228002",
+        "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9228002&tipo=sezione",
+        "evidenceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9228002",
+        "licence": null,
+        "retrievedAt": "2026-11-29T08:19:17+00:00",
+        "officialSiteUrl": "https://www.caiascoli.it"
+      },
+      "editorialStatus": "linked",
+      "quality": {
+        "gate": "G1",
+        "identityVerified": true,
+        "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
+        "headOfficeVerified": true,
+        "seoIndexable": false,
+        "publishable": true,
+        "reviewRequired": false
+      },
+      "identityEvidence": {
+        "sourceCodeFrom": "current_CAI_public_directory",
+        "directorySourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9228002",
+        "directoryCheckedAt": "2026-11-29T07:57:10+00:00",
+        "verifiedAgainstCurrentKeyedApiAt": "2026-11-29T08:19:17+00:00",
+        "crosscheck": "same_CAI_code+same_subtype+exact_name"
+      },
+      "directoryOfficeObservation": {
+        "addressReported": "Via Serafino Cellini, 10 Ascoli Piceno (AP) 63100",
+        "geo": null,
+        "sourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/",
+        "checkedAt": "2026-11-29T07:57:10+00:00",
+        "status": "requires_exact_office_crosscheck"
+      },
+      "verifiedHomepage": {
+        "url": "https://www.caiascoli.it",
+        "checkedAt": "2026-11-29T09:55:24+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -12440,7 +15129,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-camerino/",
-        "checkedAt": "2026-11-29T08:58:50+00:00"
+        "checkedAt": "2026-11-29T09:55:43+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -12583,7 +15272,7 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caiperugia.it/",
-        "checkedAt": "2026-11-29T08:59:16+00:00"
+        "checkedAt": "2026-11-29T09:56:16+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -12726,7 +15415,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-terni/",
-        "checkedAt": "2026-11-29T08:59:21+00:00"
+        "checkedAt": "2026-11-29T09:56:23+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -12869,7 +15558,7 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caigubbio.it/",
-        "checkedAt": "2026-11-29T08:59:26+00:00"
+        "checkedAt": "2026-11-29T09:56:30+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -13012,7 +15701,293 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-roma/",
-        "checkedAt": "2026-11-29T08:59:30+00:00"
+        "checkedAt": "2026-11-29T09:56:36+00:00"
+      },
+      "boardLinks": [],
+      "boardItems": [],
+      "courseListings": [],
+      "mediaReview": [],
+      "relationsReview": [],
+      "boardReview": [],
+      "description": null
+    },
+    {
+      "id": "org:cai:sezione:9232005",
+      "organizationId": "org:cai:sezione:9232005",
+      "kind": "organization",
+      "subtype": "cai_section",
+      "name": "VITERBO",
+      "displayName": "CAI VITERBO",
+      "aliases": [],
+      "slug": "cai-viterbo",
+      "slugAliases": [],
+      "sourceIds": {
+        "cai": {
+          "tipo": "sezione",
+          "codice": "9232005"
+        }
+      },
+      "headOffice": {
+        "officeType": "legal_office_reported",
+        "addressLines": [
+          "Via Cavour 24",
+          "VITERBO - 01100 (VT)"
+        ],
+        "geo": null,
+        "sourceId": "cai:sezione:9232005",
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9232005&tipo=sezione",
+        "checkedAt": "2026-11-29T08:20:26+00:00"
+      },
+      "physicalOffices": [],
+      "contacts": [
+        {
+          "type": "email",
+          "value": "viterbo@cai.it",
+          "sourceId": "cai:sezione:9232005",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9232005&tipo=sezione",
+          "checkedAt": "2026-11-29T08:20:26+00:00"
+        },
+        {
+          "type": "pec",
+          "value": "viterbo@pec.cai.it",
+          "sourceId": "cai:sezione:9232005",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9232005&tipo=sezione",
+          "checkedAt": "2026-11-29T08:20:26+00:00"
+        },
+        {
+          "type": "telefono",
+          "value": "3277566476",
+          "sourceId": "cai:sezione:9232005",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9232005&tipo=sezione",
+          "checkedAt": "2026-11-29T08:20:26+00:00"
+        }
+      ],
+      "websites": [
+        {
+          "url": "http://www.caiviterbo.it",
+          "sourceId": "cai:sezione:9232005",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9232005&tipo=sezione",
+          "checkedAt": "2026-11-29T08:20:26+00:00"
+        }
+      ],
+      "parentOrganizationId": null,
+      "regionalGroupId": null,
+      "affiliatedOrganizations": [],
+      "ownedFacilities": [],
+      "operatedFacilities": [],
+      "managedTrails": [],
+      "relations": [],
+      "activities": [],
+      "courses": [],
+      "events": [],
+      "institutionalMedia": [],
+      "media": [],
+      "textSources": [],
+      "facts": {
+        "regionalNameReported": {
+          "value": "Lazio",
+          "unit": null,
+          "sourceId": "cai:sezione:9232005",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9232005&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:20:26+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        },
+        "foundationYearReported": {
+          "value": 1966,
+          "unit": "year",
+          "sourceId": "cai:sezione:9232005",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9232005&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:20:26+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        }
+      },
+      "factsAlternatives": [],
+      "history": null,
+      "source": {
+        "provider": "cai",
+        "sourceId": "cai:sezione:9232005",
+        "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9232005&tipo=sezione",
+        "evidenceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9232005",
+        "licence": null,
+        "retrievedAt": "2026-11-29T08:20:26+00:00",
+        "officialSiteUrl": "https://www.caiviterbo.it"
+      },
+      "editorialStatus": "linked",
+      "quality": {
+        "gate": "G1",
+        "identityVerified": true,
+        "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
+        "headOfficeVerified": true,
+        "seoIndexable": false,
+        "publishable": true,
+        "reviewRequired": false
+      },
+      "identityEvidence": {
+        "sourceCodeFrom": "current_CAI_public_directory",
+        "directorySourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9232005",
+        "directoryCheckedAt": "2026-11-29T07:57:10+00:00",
+        "verifiedAgainstCurrentKeyedApiAt": "2026-11-29T08:20:26+00:00",
+        "crosscheck": "same_CAI_code+same_subtype+exact_name"
+      },
+      "directoryOfficeObservation": {
+        "addressReported": "Via Cavour, 24 Viterbo (VT) 01100",
+        "geo": null,
+        "sourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/",
+        "checkedAt": "2026-11-29T07:57:10+00:00",
+        "status": "requires_exact_office_crosscheck"
+      },
+      "verifiedHomepage": {
+        "url": "https://www.caiviterbo.it",
+        "checkedAt": "2026-11-29T09:56:54+00:00"
+      },
+      "boardLinks": [],
+      "boardItems": [],
+      "courseListings": [],
+      "mediaReview": [],
+      "relationsReview": [],
+      "boardReview": [],
+      "description": null
+    },
+    {
+      "id": "org:cai:sezione:9232011",
+      "organizationId": "org:cai:sezione:9232011",
+      "kind": "organization",
+      "subtype": "cai_section",
+      "name": "PALESTRINA",
+      "displayName": "CAI PALESTRINA",
+      "aliases": [],
+      "slug": "cai-palestrina",
+      "slugAliases": [],
+      "sourceIds": {
+        "cai": {
+          "tipo": "sezione",
+          "codice": "9232011"
+        }
+      },
+      "headOffice": {
+        "officeType": "legal_office_reported",
+        "addressLines": [
+          "PIAZZA DI PORTA SAN MARTINO 11",
+          "PALESTRINA - 00036 (RM)"
+        ],
+        "geo": null,
+        "sourceId": "cai:sezione:9232011",
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9232011&tipo=sezione",
+        "checkedAt": "2026-11-29T08:20:38+00:00"
+      },
+      "physicalOffices": [],
+      "contacts": [
+        {
+          "type": "email",
+          "value": "palestrina@cai.it",
+          "sourceId": "cai:sezione:9232011",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9232011&tipo=sezione",
+          "checkedAt": "2026-11-29T08:20:38+00:00"
+        },
+        {
+          "type": "pec",
+          "value": "palestrina@pec.cai.it",
+          "sourceId": "cai:sezione:9232011",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9232011&tipo=sezione",
+          "checkedAt": "2026-11-29T08:20:38+00:00"
+        },
+        {
+          "type": "telefono",
+          "value": "3500951228",
+          "sourceId": "cai:sezione:9232011",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9232011&tipo=sezione",
+          "checkedAt": "2026-11-29T08:20:38+00:00"
+        }
+      ],
+      "websites": [
+        {
+          "url": "http://www.caipalestrina.it",
+          "sourceId": "cai:sezione:9232011",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9232011&tipo=sezione",
+          "checkedAt": "2026-11-29T08:20:38+00:00"
+        }
+      ],
+      "parentOrganizationId": null,
+      "regionalGroupId": null,
+      "affiliatedOrganizations": [],
+      "ownedFacilities": [],
+      "operatedFacilities": [],
+      "managedTrails": [],
+      "relations": [],
+      "activities": [],
+      "courses": [],
+      "events": [],
+      "institutionalMedia": [],
+      "media": [],
+      "textSources": [],
+      "facts": {
+        "regionalNameReported": {
+          "value": "Lazio",
+          "unit": null,
+          "sourceId": "cai:sezione:9232011",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9232011&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:20:38+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        },
+        "foundationYearReported": {
+          "value": 1986,
+          "unit": "year",
+          "sourceId": "cai:sezione:9232011",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9232011&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:20:38+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        }
+      },
+      "factsAlternatives": [],
+      "history": null,
+      "source": {
+        "provider": "cai",
+        "sourceId": "cai:sezione:9232011",
+        "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9232011&tipo=sezione",
+        "evidenceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9232011",
+        "licence": null,
+        "retrievedAt": "2026-11-29T08:20:38+00:00",
+        "officialSiteUrl": "https://www.caipalestrina.it/"
+      },
+      "editorialStatus": "linked",
+      "quality": {
+        "gate": "G1",
+        "identityVerified": true,
+        "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
+        "headOfficeVerified": true,
+        "seoIndexable": false,
+        "publishable": true,
+        "reviewRequired": false
+      },
+      "identityEvidence": {
+        "sourceCodeFrom": "current_CAI_public_directory",
+        "directorySourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9232011",
+        "directoryCheckedAt": "2026-11-29T07:57:10+00:00",
+        "verifiedAgainstCurrentKeyedApiAt": "2026-11-29T08:20:38+00:00",
+        "crosscheck": "same_CAI_code+same_subtype+exact_name"
+      },
+      "directoryOfficeObservation": {
+        "addressReported": "Piazza Di Porta San Martino, 11 Palestrina (RM) 00036",
+        "geo": null,
+        "sourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/",
+        "checkedAt": "2026-11-29T07:57:10+00:00",
+        "status": "requires_exact_office_crosscheck"
+      },
+      "verifiedHomepage": {
+        "url": "https://www.caipalestrina.it/",
+        "checkedAt": "2026-11-29T09:57:01+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -13155,7 +16130,7 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caiantrodoco.it/",
-        "checkedAt": "2026-11-29T08:58:55+00:00"
+        "checkedAt": "2026-11-29T09:55:13+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -13305,7 +16280,7 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caiaprilia.com/",
-        "checkedAt": "2026-11-29T08:58:58+00:00"
+        "checkedAt": "2026-11-29T09:55:16+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -13455,7 +16430,157 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-monterotondo/",
-        "checkedAt": "2026-11-29T08:59:06+00:00"
+        "checkedAt": "2026-11-29T09:55:29+00:00"
+      },
+      "boardLinks": [],
+      "boardItems": [],
+      "courseListings": [],
+      "mediaReview": [],
+      "relationsReview": [],
+      "boardReview": [],
+      "description": null
+    },
+    {
+      "id": "org:cai:sezione:9234001",
+      "organizationId": "org:cai:sezione:9234001",
+      "kind": "organization",
+      "subtype": "cai_section",
+      "name": "CHIETI",
+      "displayName": "CAI CHIETI",
+      "aliases": [],
+      "slug": "cai-chieti",
+      "slugAliases": [],
+      "sourceIds": {
+        "cai": {
+          "tipo": "sezione",
+          "codice": "9234001"
+        }
+      },
+      "headOffice": {
+        "officeType": "legal_office_reported",
+        "addressLines": [
+          "Piazza Dei Templi Romani 3",
+          "CHIETI - 66100 (CH)"
+        ],
+        "geo": null,
+        "sourceId": "cai:sezione:9234001",
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234001&tipo=sezione",
+        "checkedAt": "2026-11-29T08:21:29+00:00"
+      },
+      "physicalOffices": [],
+      "contacts": [
+        {
+          "type": "email",
+          "value": "segreteria@caichieti.it",
+          "sourceId": "cai:sezione:9234001",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234001&tipo=sezione",
+          "checkedAt": "2026-11-29T08:21:29+00:00"
+        },
+        {
+          "type": "pec",
+          "value": "chieti@pec.cai.it",
+          "sourceId": "cai:sezione:9234001",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234001&tipo=sezione",
+          "checkedAt": "2026-11-29T08:21:29+00:00"
+        },
+        {
+          "type": "telefono",
+          "value": "3494401456",
+          "sourceId": "cai:sezione:9234001",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234001&tipo=sezione",
+          "checkedAt": "2026-11-29T08:21:29+00:00"
+        },
+        {
+          "type": "telefono",
+          "value": "0871331198",
+          "sourceId": "cai:sezione:9234001",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234001&tipo=sezione",
+          "checkedAt": "2026-11-29T08:21:29+00:00"
+        }
+      ],
+      "websites": [
+        {
+          "url": "http://www.caichieti.it",
+          "sourceId": "cai:sezione:9234001",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234001&tipo=sezione",
+          "checkedAt": "2026-11-29T08:21:29+00:00"
+        }
+      ],
+      "parentOrganizationId": null,
+      "regionalGroupId": null,
+      "affiliatedOrganizations": [],
+      "ownedFacilities": [],
+      "operatedFacilities": [],
+      "managedTrails": [],
+      "relations": [],
+      "activities": [],
+      "courses": [],
+      "events": [],
+      "institutionalMedia": [],
+      "media": [],
+      "textSources": [],
+      "facts": {
+        "regionalNameReported": {
+          "value": "Abruzzo",
+          "unit": null,
+          "sourceId": "cai:sezione:9234001",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234001&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:21:29+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        },
+        "foundationYearReported": {
+          "value": 1872,
+          "unit": "year",
+          "sourceId": "cai:sezione:9234001",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234001&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:21:29+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        }
+      },
+      "factsAlternatives": [],
+      "history": null,
+      "source": {
+        "provider": "cai",
+        "sourceId": "cai:sezione:9234001",
+        "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234001&tipo=sezione",
+        "evidenceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9234001",
+        "licence": null,
+        "retrievedAt": "2026-11-29T08:21:29+00:00",
+        "officialSiteUrl": "https://www.caichieti.it/"
+      },
+      "editorialStatus": "linked",
+      "quality": {
+        "gate": "G1",
+        "identityVerified": true,
+        "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
+        "headOfficeVerified": true,
+        "seoIndexable": false,
+        "publishable": true,
+        "reviewRequired": false
+      },
+      "identityEvidence": {
+        "sourceCodeFrom": "current_CAI_public_directory",
+        "directorySourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9234001",
+        "directoryCheckedAt": "2026-11-29T07:57:10+00:00",
+        "verifiedAgainstCurrentKeyedApiAt": "2026-11-29T08:21:29+00:00",
+        "crosscheck": "same_CAI_code+same_subtype+exact_name"
+      },
+      "directoryOfficeObservation": {
+        "addressReported": "Piazza Dei Templi Romani, 3 Chieti (CH) 66100",
+        "geo": null,
+        "sourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/",
+        "checkedAt": "2026-11-29T07:57:10+00:00",
+        "status": "requires_exact_office_crosscheck"
+      },
+      "verifiedHomepage": {
+        "url": "https://www.caichieti.it/",
+        "checkedAt": "2026-11-29T09:55:33+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -13598,7 +16723,286 @@
       },
       "verifiedHomepage": {
         "url": "https://cailaquila.it/",
-        "checkedAt": "2026-11-29T08:59:12+00:00"
+        "checkedAt": "2026-11-29T09:55:37+00:00"
+      },
+      "boardLinks": [],
+      "boardItems": [],
+      "courseListings": [],
+      "mediaReview": [],
+      "relationsReview": [],
+      "boardReview": [],
+      "description": null
+    },
+    {
+      "id": "org:cai:sezione:9234003",
+      "organizationId": "org:cai:sezione:9234003",
+      "kind": "organization",
+      "subtype": "cai_section",
+      "name": "TERAMO",
+      "displayName": "CAI TERAMO",
+      "aliases": [],
+      "slug": "cai-teramo",
+      "slugAliases": [],
+      "sourceIds": {
+        "cai": {
+          "tipo": "sezione",
+          "codice": "9234003"
+        }
+      },
+      "headOffice": {
+        "officeType": "legal_office_reported",
+        "addressLines": [
+          "Via Cona 180",
+          "TERAMO - 64100 (TE)"
+        ],
+        "geo": null,
+        "sourceId": "cai:sezione:9234003",
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234003&tipo=sezione",
+        "checkedAt": "2026-11-29T08:21:35+00:00"
+      },
+      "physicalOffices": [],
+      "contacts": [
+        {
+          "type": "email",
+          "value": "teramo@cai.it",
+          "sourceId": "cai:sezione:9234003",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234003&tipo=sezione",
+          "checkedAt": "2026-11-29T08:21:35+00:00"
+        },
+        {
+          "type": "pec",
+          "value": "teramo@pec.cai.it",
+          "sourceId": "cai:sezione:9234003",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234003&tipo=sezione",
+          "checkedAt": "2026-11-29T08:21:35+00:00"
+        }
+      ],
+      "websites": [
+        {
+          "url": "http://www.caiteramo.it",
+          "sourceId": "cai:sezione:9234003",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234003&tipo=sezione",
+          "checkedAt": "2026-11-29T08:21:35+00:00"
+        }
+      ],
+      "parentOrganizationId": null,
+      "regionalGroupId": null,
+      "affiliatedOrganizations": [],
+      "ownedFacilities": [],
+      "operatedFacilities": [],
+      "managedTrails": [],
+      "relations": [],
+      "activities": [],
+      "courses": [],
+      "events": [],
+      "institutionalMedia": [],
+      "media": [],
+      "textSources": [],
+      "facts": {
+        "regionalNameReported": {
+          "value": "Abruzzo",
+          "unit": null,
+          "sourceId": "cai:sezione:9234003",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234003&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:21:35+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        },
+        "foundationYearReported": {
+          "value": 1914,
+          "unit": "year",
+          "sourceId": "cai:sezione:9234003",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234003&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:21:35+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        }
+      },
+      "factsAlternatives": [],
+      "history": null,
+      "source": {
+        "provider": "cai",
+        "sourceId": "cai:sezione:9234003",
+        "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234003&tipo=sezione",
+        "evidenceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9234003",
+        "licence": null,
+        "retrievedAt": "2026-11-29T08:21:35+00:00",
+        "officialSiteUrl": "https://www.caiteramo.it/"
+      },
+      "editorialStatus": "linked",
+      "quality": {
+        "gate": "G1",
+        "identityVerified": true,
+        "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
+        "headOfficeVerified": true,
+        "seoIndexable": false,
+        "publishable": true,
+        "reviewRequired": false
+      },
+      "identityEvidence": {
+        "sourceCodeFrom": "current_CAI_public_directory",
+        "directorySourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9234003",
+        "directoryCheckedAt": "2026-11-29T07:57:10+00:00",
+        "verifiedAgainstCurrentKeyedApiAt": "2026-11-29T08:21:35+00:00",
+        "crosscheck": "same_CAI_code+same_subtype+exact_name"
+      },
+      "directoryOfficeObservation": {
+        "addressReported": "Via Cona, 180 Teramo (TE) 64100",
+        "geo": null,
+        "sourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/",
+        "checkedAt": "2026-11-29T07:57:10+00:00",
+        "status": "requires_exact_office_crosscheck"
+      },
+      "verifiedHomepage": {
+        "url": "https://www.caiteramo.it/",
+        "checkedAt": "2026-11-29T09:55:40+00:00"
+      },
+      "boardLinks": [],
+      "boardItems": [],
+      "courseListings": [],
+      "mediaReview": [],
+      "relationsReview": [],
+      "boardReview": [],
+      "description": null
+    },
+    {
+      "id": "org:cai:sezione:9234006",
+      "organizationId": "org:cai:sezione:9234006",
+      "kind": "organization",
+      "subtype": "cai_section",
+      "name": "PENNE",
+      "displayName": "CAI PENNE",
+      "aliases": [],
+      "slug": "cai-penne",
+      "slugAliases": [],
+      "sourceIds": {
+        "cai": {
+          "tipo": "sezione",
+          "codice": "9234006"
+        }
+      },
+      "headOffice": {
+        "officeType": "legal_office_reported",
+        "addressLines": [
+          "Piazza XX Settembre 10",
+          "PENNE - 65017 (PE)"
+        ],
+        "geo": null,
+        "sourceId": "cai:sezione:9234006",
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234006&tipo=sezione",
+        "checkedAt": "2026-11-29T08:21:43+00:00"
+      },
+      "physicalOffices": [],
+      "contacts": [
+        {
+          "type": "email",
+          "value": "penne@cai.it",
+          "sourceId": "cai:sezione:9234006",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234006&tipo=sezione",
+          "checkedAt": "2026-11-29T08:21:43+00:00"
+        },
+        {
+          "type": "pec",
+          "value": "penne@pec.cai.it",
+          "sourceId": "cai:sezione:9234006",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234006&tipo=sezione",
+          "checkedAt": "2026-11-29T08:21:43+00:00"
+        },
+        {
+          "type": "telefono",
+          "value": "+393396207568",
+          "sourceId": "cai:sezione:9234006",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234006&tipo=sezione",
+          "checkedAt": "2026-11-29T08:21:43+00:00"
+        }
+      ],
+      "websites": [
+        {
+          "url": "http://caipenne.it",
+          "sourceId": "cai:sezione:9234006",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234006&tipo=sezione",
+          "checkedAt": "2026-11-29T08:21:43+00:00"
+        }
+      ],
+      "parentOrganizationId": null,
+      "regionalGroupId": null,
+      "affiliatedOrganizations": [],
+      "ownedFacilities": [],
+      "operatedFacilities": [],
+      "managedTrails": [],
+      "relations": [],
+      "activities": [],
+      "courses": [],
+      "events": [],
+      "institutionalMedia": [],
+      "media": [],
+      "textSources": [],
+      "facts": {
+        "regionalNameReported": {
+          "value": "Abruzzo",
+          "unit": null,
+          "sourceId": "cai:sezione:9234006",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234006&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:21:43+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        },
+        "foundationYearReported": {
+          "value": 1950,
+          "unit": "year",
+          "sourceId": "cai:sezione:9234006",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234006&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:21:43+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        }
+      },
+      "factsAlternatives": [],
+      "history": null,
+      "source": {
+        "provider": "cai",
+        "sourceId": "cai:sezione:9234006",
+        "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234006&tipo=sezione",
+        "evidenceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9234006",
+        "licence": null,
+        "retrievedAt": "2026-11-29T08:21:43+00:00",
+        "officialSiteUrl": "https://caipenne.it/"
+      },
+      "editorialStatus": "linked",
+      "quality": {
+        "gate": "G1",
+        "identityVerified": true,
+        "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
+        "headOfficeVerified": true,
+        "seoIndexable": false,
+        "publishable": true,
+        "reviewRequired": false
+      },
+      "identityEvidence": {
+        "sourceCodeFrom": "current_CAI_public_directory",
+        "directorySourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9234006",
+        "directoryCheckedAt": "2026-11-29T07:57:10+00:00",
+        "verifiedAgainstCurrentKeyedApiAt": "2026-11-29T08:21:43+00:00",
+        "crosscheck": "same_CAI_code+same_subtype+exact_name"
+      },
+      "directoryOfficeObservation": {
+        "addressReported": "Piazza Xx Settembre, 10 Penne (PE) 65017",
+        "geo": null,
+        "sourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/",
+        "checkedAt": "2026-11-29T07:57:10+00:00",
+        "status": "requires_exact_office_crosscheck"
+      },
+      "verifiedHomepage": {
+        "url": "https://caipenne.it/",
+        "checkedAt": "2026-11-29T09:55:42+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -13741,7 +17145,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-castelli/",
-        "checkedAt": "2026-11-29T08:59:18+00:00"
+        "checkedAt": "2026-11-29T09:55:48+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -13884,7 +17288,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-atessa/",
-        "checkedAt": "2026-11-29T08:59:23+00:00"
+        "checkedAt": "2026-11-29T09:55:52+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -14027,7 +17431,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-castel-di-sangro/",
-        "checkedAt": "2026-11-29T08:59:28+00:00"
+        "checkedAt": "2026-11-29T09:56:05+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -14170,7 +17574,286 @@
       },
       "verifiedHomepage": {
         "url": "https://www.cailanciano.it/",
-        "checkedAt": "2026-11-29T08:59:31+00:00"
+        "checkedAt": "2026-11-29T09:56:08+00:00"
+      },
+      "boardLinks": [],
+      "boardItems": [],
+      "courseListings": [],
+      "mediaReview": [],
+      "relationsReview": [],
+      "boardReview": [],
+      "description": null
+    },
+    {
+      "id": "org:cai:sezione:9234020",
+      "organizationId": "org:cai:sezione:9234020",
+      "kind": "organization",
+      "subtype": "cai_section",
+      "name": "ORTONA",
+      "displayName": "CAI ORTONA",
+      "aliases": [],
+      "slug": "cai-ortona",
+      "slugAliases": [],
+      "sourceIds": {
+        "cai": {
+          "tipo": "sezione",
+          "codice": "9234020"
+        }
+      },
+      "headOffice": {
+        "officeType": "legal_office_reported",
+        "addressLines": [
+          "Via Civiltà Del Lavoro angolo Viale Margherita d’Austria",
+          "ORTONA - 66026 (CH)"
+        ],
+        "geo": null,
+        "sourceId": "cai:sezione:9234020",
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234020&tipo=sezione",
+        "checkedAt": "2026-11-29T08:22:17+00:00"
+      },
+      "physicalOffices": [],
+      "contacts": [
+        {
+          "type": "email",
+          "value": "ortona@cai.it",
+          "sourceId": "cai:sezione:9234020",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234020&tipo=sezione",
+          "checkedAt": "2026-11-29T08:22:17+00:00"
+        },
+        {
+          "type": "pec",
+          "value": "ortona@pec.cai.it",
+          "sourceId": "cai:sezione:9234020",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234020&tipo=sezione",
+          "checkedAt": "2026-11-29T08:22:17+00:00"
+        }
+      ],
+      "websites": [
+        {
+          "url": "http://organizzazione.cai.it/sez-ortona",
+          "sourceId": "cai:sezione:9234020",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234020&tipo=sezione",
+          "checkedAt": "2026-11-29T08:22:17+00:00"
+        }
+      ],
+      "parentOrganizationId": null,
+      "regionalGroupId": null,
+      "affiliatedOrganizations": [],
+      "ownedFacilities": [],
+      "operatedFacilities": [],
+      "managedTrails": [],
+      "relations": [],
+      "activities": [],
+      "courses": [],
+      "events": [],
+      "institutionalMedia": [],
+      "media": [],
+      "textSources": [],
+      "facts": {
+        "regionalNameReported": {
+          "value": "Abruzzo",
+          "unit": null,
+          "sourceId": "cai:sezione:9234020",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234020&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:22:17+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        },
+        "foundationYearReported": {
+          "value": 1991,
+          "unit": "year",
+          "sourceId": "cai:sezione:9234020",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234020&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:22:17+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        }
+      },
+      "factsAlternatives": [],
+      "history": null,
+      "source": {
+        "provider": "cai",
+        "sourceId": "cai:sezione:9234020",
+        "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234020&tipo=sezione",
+        "evidenceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9234020",
+        "licence": null,
+        "retrievedAt": "2026-11-29T08:22:17+00:00",
+        "officialSiteUrl": "https://organizzazione.cai.it/sez-ortona/"
+      },
+      "editorialStatus": "linked",
+      "quality": {
+        "gate": "G1",
+        "identityVerified": true,
+        "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
+        "headOfficeVerified": true,
+        "seoIndexable": false,
+        "publishable": true,
+        "reviewRequired": false
+      },
+      "identityEvidence": {
+        "sourceCodeFrom": "current_CAI_public_directory",
+        "directorySourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9234020",
+        "directoryCheckedAt": "2026-11-29T07:57:10+00:00",
+        "verifiedAgainstCurrentKeyedApiAt": "2026-11-29T08:22:17+00:00",
+        "crosscheck": "same_CAI_code+same_subtype+exact_name"
+      },
+      "directoryOfficeObservation": {
+        "addressReported": "Via Civiltà Del Lavoro Ortona (CH) 66026",
+        "geo": null,
+        "sourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/",
+        "checkedAt": "2026-11-29T07:57:10+00:00",
+        "status": "requires_exact_office_crosscheck"
+      },
+      "verifiedHomepage": {
+        "url": "https://organizzazione.cai.it/sez-ortona/",
+        "checkedAt": "2026-11-29T09:56:15+00:00"
+      },
+      "boardLinks": [],
+      "boardItems": [],
+      "courseListings": [],
+      "mediaReview": [],
+      "relationsReview": [],
+      "boardReview": [],
+      "description": null
+    },
+    {
+      "id": "org:cai:sezione:9234023",
+      "organizationId": "org:cai:sezione:9234023",
+      "kind": "organization",
+      "subtype": "cai_section",
+      "name": "LORETO APRUTINO",
+      "displayName": "CAI LORETO APRUTINO",
+      "aliases": [],
+      "slug": "cai-loreto-aprutino",
+      "slugAliases": [],
+      "sourceIds": {
+        "cai": {
+          "tipo": "sezione",
+          "codice": "9234023"
+        }
+      },
+      "headOffice": {
+        "officeType": "legal_office_reported",
+        "addressLines": [
+          "Via Delle Monache 1",
+          "LORETO APRUTINO - 65014 (PE)"
+        ],
+        "geo": null,
+        "sourceId": "cai:sezione:9234023",
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234023&tipo=sezione",
+        "checkedAt": "2026-11-29T08:22:22+00:00"
+      },
+      "physicalOffices": [],
+      "contacts": [
+        {
+          "type": "email",
+          "value": "loretoaprutino@cai.it",
+          "sourceId": "cai:sezione:9234023",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234023&tipo=sezione",
+          "checkedAt": "2026-11-29T08:22:22+00:00"
+        },
+        {
+          "type": "pec",
+          "value": "loretoaprutino@pec.cai.it",
+          "sourceId": "cai:sezione:9234023",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234023&tipo=sezione",
+          "checkedAt": "2026-11-29T08:22:22+00:00"
+        },
+        {
+          "type": "telefono",
+          "value": "3459359339",
+          "sourceId": "cai:sezione:9234023",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234023&tipo=sezione",
+          "checkedAt": "2026-11-29T08:22:22+00:00"
+        }
+      ],
+      "websites": [
+        {
+          "url": "http://www.cailoretoaprutino.it",
+          "sourceId": "cai:sezione:9234023",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234023&tipo=sezione",
+          "checkedAt": "2026-11-29T08:22:22+00:00"
+        }
+      ],
+      "parentOrganizationId": null,
+      "regionalGroupId": null,
+      "affiliatedOrganizations": [],
+      "ownedFacilities": [],
+      "operatedFacilities": [],
+      "managedTrails": [],
+      "relations": [],
+      "activities": [],
+      "courses": [],
+      "events": [],
+      "institutionalMedia": [],
+      "media": [],
+      "textSources": [],
+      "facts": {
+        "regionalNameReported": {
+          "value": "Abruzzo",
+          "unit": null,
+          "sourceId": "cai:sezione:9234023",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234023&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:22:22+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        },
+        "foundationYearReported": {
+          "value": 2006,
+          "unit": "year",
+          "sourceId": "cai:sezione:9234023",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234023&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:22:22+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        }
+      },
+      "factsAlternatives": [],
+      "history": null,
+      "source": {
+        "provider": "cai",
+        "sourceId": "cai:sezione:9234023",
+        "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9234023&tipo=sezione",
+        "evidenceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9234023",
+        "licence": null,
+        "retrievedAt": "2026-11-29T08:22:22+00:00",
+        "officialSiteUrl": "https://www.cailoretoaprutino.it/"
+      },
+      "editorialStatus": "linked",
+      "quality": {
+        "gate": "G1",
+        "identityVerified": true,
+        "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
+        "headOfficeVerified": true,
+        "seoIndexable": false,
+        "publishable": true,
+        "reviewRequired": false
+      },
+      "identityEvidence": {
+        "sourceCodeFrom": "current_CAI_public_directory",
+        "directorySourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9234023",
+        "directoryCheckedAt": "2026-11-29T07:57:10+00:00",
+        "verifiedAgainstCurrentKeyedApiAt": "2026-11-29T08:22:22+00:00",
+        "crosscheck": "same_CAI_code+same_subtype+exact_name"
+      },
+      "directoryOfficeObservation": {
+        "addressReported": "Via Delle Monache, 1 Loreto Aprutino (PE) 65014",
+        "geo": null,
+        "sourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/",
+        "checkedAt": "2026-11-29T07:57:10+00:00",
+        "status": "requires_exact_office_crosscheck"
+      },
+      "verifiedHomepage": {
+        "url": "https://www.cailoretoaprutino.it/",
+        "checkedAt": "2026-11-29T09:56:23+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -14320,7 +18003,157 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-avellino/",
-        "checkedAt": "2026-11-29T08:59:50+00:00"
+        "checkedAt": "2026-11-29T09:56:40+00:00"
+      },
+      "boardLinks": [],
+      "boardItems": [],
+      "courseListings": [],
+      "mediaReview": [],
+      "relationsReview": [],
+      "boardReview": [],
+      "description": null
+    },
+    {
+      "id": "org:cai:sezione:9240001",
+      "organizationId": "org:cai:sezione:9240001",
+      "kind": "organization",
+      "subtype": "cai_section",
+      "name": "GIOIA DEL COLLE",
+      "displayName": "CAI GIOIA DEL COLLE",
+      "aliases": [],
+      "slug": "cai-gioia-del-colle",
+      "slugAliases": [],
+      "sourceIds": {
+        "cai": {
+          "tipo": "sezione",
+          "codice": "9240001"
+        }
+      },
+      "headOffice": {
+        "officeType": "legal_office_reported",
+        "addressLines": [
+          "Via Donato Boscia 17",
+          "GIOIA DEL COLLE - 70023 (BA)"
+        ],
+        "geo": null,
+        "sourceId": "cai:sezione:9240001",
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9240001&tipo=sezione",
+        "checkedAt": "2026-11-29T08:23:05+00:00"
+      },
+      "physicalOffices": [],
+      "contacts": [
+        {
+          "type": "email",
+          "value": "gioiadelcolle@cai.it",
+          "sourceId": "cai:sezione:9240001",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9240001&tipo=sezione",
+          "checkedAt": "2026-11-29T08:23:05+00:00"
+        },
+        {
+          "type": "pec",
+          "value": "gioiadelcolle@pec.cai.it",
+          "sourceId": "cai:sezione:9240001",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9240001&tipo=sezione",
+          "checkedAt": "2026-11-29T08:23:05+00:00"
+        },
+        {
+          "type": "telefono",
+          "value": "3398883908",
+          "sourceId": "cai:sezione:9240001",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9240001&tipo=sezione",
+          "checkedAt": "2026-11-29T08:23:05+00:00"
+        },
+        {
+          "type": "telefono",
+          "value": "3280235382",
+          "sourceId": "cai:sezione:9240001",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9240001&tipo=sezione",
+          "checkedAt": "2026-11-29T08:23:05+00:00"
+        }
+      ],
+      "websites": [
+        {
+          "url": "http://www.caigioiadelcolle.it",
+          "sourceId": "cai:sezione:9240001",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9240001&tipo=sezione",
+          "checkedAt": "2026-11-29T08:23:05+00:00"
+        }
+      ],
+      "parentOrganizationId": null,
+      "regionalGroupId": null,
+      "affiliatedOrganizations": [],
+      "ownedFacilities": [],
+      "operatedFacilities": [],
+      "managedTrails": [],
+      "relations": [],
+      "activities": [],
+      "courses": [],
+      "events": [],
+      "institutionalMedia": [],
+      "media": [],
+      "textSources": [],
+      "facts": {
+        "regionalNameReported": {
+          "value": "Puglia",
+          "unit": null,
+          "sourceId": "cai:sezione:9240001",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9240001&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:23:05+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        },
+        "foundationYearReported": {
+          "value": 1975,
+          "unit": "year",
+          "sourceId": "cai:sezione:9240001",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9240001&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:23:05+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        }
+      },
+      "factsAlternatives": [],
+      "history": null,
+      "source": {
+        "provider": "cai",
+        "sourceId": "cai:sezione:9240001",
+        "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9240001&tipo=sezione",
+        "evidenceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9240001",
+        "licence": null,
+        "retrievedAt": "2026-11-29T08:23:05+00:00",
+        "officialSiteUrl": "https://www.caigioiadelcolle.it"
+      },
+      "editorialStatus": "linked",
+      "quality": {
+        "gate": "G1",
+        "identityVerified": true,
+        "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
+        "headOfficeVerified": true,
+        "seoIndexable": false,
+        "publishable": true,
+        "reviewRequired": false
+      },
+      "identityEvidence": {
+        "sourceCodeFrom": "current_CAI_public_directory",
+        "directorySourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9240001",
+        "directoryCheckedAt": "2026-11-29T07:57:10+00:00",
+        "verifiedAgainstCurrentKeyedApiAt": "2026-11-29T08:23:05+00:00",
+        "crosscheck": "same_CAI_code+same_subtype+exact_name"
+      },
+      "directoryOfficeObservation": {
+        "addressReported": "Via Donato Boscia, 17 Gioia Del Colle (BA) 70023",
+        "geo": null,
+        "sourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/",
+        "checkedAt": "2026-11-29T07:57:10+00:00",
+        "status": "requires_exact_office_crosscheck"
+      },
+      "verifiedHomepage": {
+        "url": "https://www.caigioiadelcolle.it",
+        "checkedAt": "2026-11-29T09:56:57+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -14470,7 +18303,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-grottaglie/",
-        "checkedAt": "2026-11-29T09:00:07+00:00"
+        "checkedAt": "2026-11-29T09:57:09+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -14606,7 +18439,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-potenza/",
-        "checkedAt": "2026-11-29T08:59:03+00:00"
+        "checkedAt": "2026-11-29T09:54:54+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -14749,7 +18582,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-melfi/",
-        "checkedAt": "2026-11-29T08:59:06+00:00"
+        "checkedAt": "2026-11-29T09:54:59+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -14892,7 +18725,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-catanzaro/",
-        "checkedAt": "2026-11-29T08:59:15+00:00"
+        "checkedAt": "2026-11-29T09:55:21+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -15035,7 +18868,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-giarre/",
-        "checkedAt": "2026-11-29T08:59:20+00:00"
+        "checkedAt": "2026-11-29T09:55:29+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -15178,7 +19011,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-belpasso/",
-        "checkedAt": "2026-11-29T08:59:23+00:00"
+        "checkedAt": "2026-11-29T09:55:33+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -15314,7 +19147,7 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-oristano/",
-        "checkedAt": "2026-11-29T08:59:35+00:00"
+        "checkedAt": "2026-11-29T09:55:57+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
