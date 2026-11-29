@@ -25,7 +25,9 @@ describe('source-only climbing details for every crag and route',()=>{
     expect(fields.find(f=>f.label==='Lunghezze delle vie censite')?.value).toContain('22–24 m');
     expect(fields.find(f=>f.label==='Roccia / litologia')?.value).toBe('limestone');
     expect(fields.find(f=>f.label==='Esposizione / orientamento')?.value).toBe('SW');
-    expect(fields.find(f=>f.label==='Quota indicata da OSM')?.value).toContain('1.145');
+    // Node's ICU data can render Italian grouping with or without separators.
+    expect(fields.find(f=>f.label==='Quota indicata da OSM')?.value?.replace(/\D/g,''))
+      .toContain('1145');
   });
   it('keeps missing heights and grades missing, not zero or guessed',()=>{
     const crag=src('crag',{});
