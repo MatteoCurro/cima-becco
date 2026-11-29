@@ -1,0 +1,131 @@
+name: CAI 533 current verified G0 sections source-only directory
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/publish_cai_533_g0_source_browse_v1.py'
+      - 'tests/test_publish_cai_533_g0_source_browse_v1.py'
+      - 'src/components/CaiOrganizationsPage.tsx'
+      - '.github/workflows/release-cai-533-g0-source-browse-v1.yml'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-cai-533-g0-source-browse-v1.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: cai-533-source-only-directory-release
+  cancel-in-progress: false
+
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Validate source-only 533 identities, never G1/G2 or sensitive data
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_publish_cai_533_g0_source_browse_v1.py' -v
+          python -m py_compile scripts/publish_cai_533_g0_source_browse_v1.py
+      - name: Read already audited current national 533 official source identities
+        uses: actions/download-artifact@v4
+        with:
+          name: cai-current-533-g0-national-qa-and-g2-gaps
+          run-id: 46240238608
+          repository: MatteoCurro/cima-becco
+          github-token: ${{ github.token }}
+          path: build/cai-g0-national
+      - name: Prepare only safe public G0 section list; no individual source-only profiles
+        run: |
+          python scripts/publish_cai_533_g0_source_browse_v1.py \
+            --g0 build/cai-g0-national/normalized.json \
+            --audit build/cai-g0-national/report.json \
+            --output public/data/atlas/cai-organizations-g0-census-v1.json
+      - name: Build frontend, keep G0 out of individual HTML and SEO sitemap
+        run: |
+          set -euo pipefail
+          npm ci
+          npm run typecheck
+          npm run build
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const path='dist/data/atlas/cai-organizations-g0-census-v1.json';
+          const census=JSON.parse(fs.readFileSync(path,'utf8'));
+          const current=JSON.parse(fs.readFileSync('dist/data/atlas/cai-organizations-v1.json','utf8'));
+          const sitemap=fs.readFileSync('dist/sitemap.xml','utf8');
+          if(census.currentG0Verified!==533||census.rows.length!==533||
+              census.individualG0PagesAllowed!==false||census.seoIndexable!==false)
+            throw Error('G0 source-only directory gate failed');
+          const published=new Set(current.entities.map(e=>e.organizationId));
+          for(const record of census.rows){
+            if(published.has(record.organizationId))continue;
+            if(record.qualityGate!=='G0'||record.individualDossierAllowed!==false)
+              throw Error('G0 verified dossier invented');
+            if(sitemap.includes('/sezioni-cai/cai-'+record.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/'))
+              throw Error('G0 entity accidentally indexed');
+          }
+          if(current.entities.length+ (533-published.size)!==533)
+            throw Error('G0 current directory identity accounting inconsistent');
+          console.log('Census source 533 G0, published verified dossiers',published.size);
+          JS
+
+  publish:
+    needs: contract
+    if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: cai-current-533-g0-national-qa-and-g2-gaps
+          run-id: 46240238608
+          repository: MatteoCurro/cima-becco
+          github-token: ${{ github.token }}
+          path: build/cai-g0-national
+      - name: Publish source directory with CAI G1/G2 independent fields untouched
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4 5 6 7 8; do
+            git fetch origin main
+            git reset --hard origin/main
+            python scripts/publish_cai_533_g0_source_browse_v1.py \
+              --g0 build/cai-g0-national/normalized.json \
+              --audit build/cai-g0-national/report.json \
+              --output public/data/atlas/cai-organizations-g0-census-v1.json
+            git add public/data/atlas/cai-organizations-g0-census-v1.json
+            if git diff --cached --quiet; then
+              echo 'National 533 G0 source directory already current'
+              exit 0
+            fi
+            git commit -m 'data(cai): publish current 533 official G0 section browse list, no dossiers'
+            if git push origin HEAD:main; then
+              echo 'Current G0 source list committed. Normal Pages deploy will follow.'
+              exit 0
+            fi
+            echo "Concurrent mountain importer update; retry against new main ($attempt)"
+            sleep "$((attempt*2))"
+          done
+          exit 1
