@@ -1,0 +1,82 @@
+name: Ferrate G0 - sorgenti, topologia e quarantena
+
+on:
+  push:
+    branches:
+      - 'feat/ferrata-*'
+    paths:
+      - 'scripts/import_via_ferrata_g0_v1.py'
+      - 'tests/test_import_via_ferrata_g0_v1.py'
+      - '.github/workflows/test-via-ferrata-g0-v1.yml'
+  pull_request:
+    paths:
+      - 'scripts/import_via_ferrata_g0_v1.py'
+      - 'tests/test_import_via_ferrata_g0_v1.py'
+      - '.github/workflows/test-via-ferrata-g0-v1.yml'
+  workflow_dispatch:
+    inputs:
+      fetch_live:
+        description: 'Interroga una sola bbox Overpass reale e conserva artefatto G0 (non pubblica)'
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ferrata-g0-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test del normalizzatore ferrate e regressioni di rete fisica
+        run: |
+          python -m unittest discover -s tests -p 'test_import_via_ferrata_g0_v1.py' -v
+          python -m unittest discover -s tests -p 'test_import_trail_network_v1.py' -v
+      - name: Verifica che l'importatore non pubblichi dati
+        run: |
+          git diff --exit-code -- public/data/
+          test ! -e public/data/atlas/via-ferrata-candidates-g0-v1.json
+
+  live_pilot:
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.fetch_live)
+    needs: offline
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Acquisisci solo un campione reale, niente commit, pubblicazione o cron
+        run: python scripts/import_via_ferrata_g0_v1.py --fetch --out-dir build/via-ferrata-g0
+      - name: Gate di non-pubblicazione
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d = json.loads(Path("build/via-ferrata-g0/via-ferrata-candidates-g0-v1.json").read_text())
+          assert d["qualityGate"] == "G0"
+          assert d["isPublished"] is False and d["seoIndexable"] is False
+          assert d["routeCatalogueModified"] is False
+          assert d["counts"]["physicalFerrataCandidateSegments"] + d["counts"]["ferrataItineraryCandidateRelations"] > 0
+          assert all(x["quality"]["routingAllowed"] is False for x in d["segments"] + d["itineraryRelations"])
+          print(json.dumps(d["counts"], indent=2))
+          PY
+          git diff --exit-code -- public/data/ public/data/routes-manifest.json
+      - name: Archivia originali e audit per ispezione con provenienza
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: via-ferrata-real-source-g0
+          path: build/via-ferrata-g0/
+          if-no-files-found: warn
+          retention-days: 14
