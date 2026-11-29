@@ -159,3 +159,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run deploy.yml --ref main
+      - name: Trigger a fresh official G2 historical and board audit for the newly verified G1
+        if: env.CAI_G1_RELEASE_COMMITTED == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # workflow_dispatch starts a new independent event chain.
+          # This avoids GitHub's three-level workflow_run chaining limit.
+          gh workflow run pilot-cai-g2-history-board-national-v1.yml --ref main
