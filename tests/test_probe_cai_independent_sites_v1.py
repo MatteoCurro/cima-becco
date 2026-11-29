@@ -2,7 +2,7 @@
 from datetime import datetime, timezone
 import unittest
 
-from scripts.probe_cai_independent_sites_v1 import assess, public_url, parse_visible, process
+from scripts.probe_cai_independent_sites_v1 import assess, public_url, parse_visible, process, institutional_contact_links
 from scripts.aggregate_cai_site_evidence_v1 import aggregate
 
 AT="2026-11-29T09:30:00+00:00"
@@ -51,6 +51,48 @@ class IndependentSiteTests(unittest.TestCase):
         self.assertEqual(report["sourceCount"],2)
         self.assertFalse(report["publishAllowed"])
         self.assertEqual(report["records"][0]["status"],"strict_G1_candidate")
+    def test_contact_page_can_confirm_exact_office_same_official_site(self):
+        rec = record(0)
+        rec["websites"]=[{"url":"https://www.caipadova.it/"}]
+        def fetch(url):
+            if url == "https://www.caipadova.it/":
+                return "CAI Padova, benvenuti", url, ["https://www.caipadova.it/contatti/"]
+            if url == "https://www.caipadova.it/contatti/":
+                return "La nostra sede è Via Gradenigo, 10, Padova", url, []
+            raise AssertionError("Unexpected site crawler path: "+url)
+        report=process([rec],0,1,fetcher=fetch,delay=0)
+        row=report["records"][0]
+        self.assertTrue(row["candidateG1Evidence"])
+        self.assertEqual(row["contactPagesChecked"],1)
+        self.assertEqual(row["evidence"]["sourceUrl"],"https://www.caipadova.it/")
+        self.assertEqual(row["evidence"]["officeEvidenceUrl"],"https://www.caipadova.it/contatti/")
+
+    def test_unrelated_site_link_cannot_confirm_office(self):
+        rec = record(0)
+        rec["websites"]=[{"url":"https://www.caipadova.it/"}]
+        def fetch(url):
+            return "CAI Padova", url, ["https://impostore.example/contatti/"]
+        report=process([rec],0,1,fetcher=fetch,delay=0)
+        self.assertIsNone(report["records"][0]["evidence"])
+        self.assertEqual(report["records"][0]["contactPagesChecked"],0)
+
+    def test_http_requires_fresh_https_crosscheck(self):
+        rec = record(0)
+        def fetch(url):
+            if url.startswith("http://"):
+                return "CAI Padova Via Gradenigo 10 Padova", url, []
+            if url.startswith("https://"):
+                return "CAI Padova Via Gradenigo 10 Padova", url, []
+            raise AssertionError("Unexpected URL")
+        report=process([rec],0,1,fetcher=fetch,delay=0)
+        self.assertTrue(report["records"][0]["candidateG1Evidence"])
+        self.assertTrue(report["records"][0]["evidence"]["sourceUrl"].startswith("https://"))
+
+    def test_only_source_linked_same_host_contacts_are_followed(self):
+        html=b'<a href="/contatti/">Contatti</a><a href="https://evil.test/contatti/">x</a><a href="/chi-siamo">Chi siamo</a><a href="/notizie/">Notizie</a><a href="/contatti/">Dup</a>'
+        links=institutional_contact_links(html,"https://www.caipadova.it/")
+        self.assertEqual(links,["https://www.caipadova.it/contatti/","https://www.caipadova.it/chi-siamo"])
+
     def test_national_aggregation_gate(self):
         g0={"organizations":[record(i) for i in range(533)]}
         parts=[{"schemaVersion":"CAI_G1_INDEPENDENT_SITE_SHARD_V1",
