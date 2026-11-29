@@ -18,6 +18,9 @@ on:
       - scripts/import_alpiedi_sat_v1.py
       - scripts/import_frassati_pastori_v1.py
       - scripts/import_sentiero_pace_35_v1.py
+      - scripts/import_pace_apt_gpx_v1.py
+      - scripts/trekking_pace_apt_original_gpx_v1.json
+      - tests/test_import_pace_apt_gpx_v1.py
       - scripts/trekking_pace_35_sources_v1.json
       - tests/test_import_sentiero_pace_35_v1.py
       - scripts/trekking_frassati_pastori_sources_v1.json
@@ -88,6 +91,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_import_alpiedi_sat_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_frassati_pastori_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_sentiero_pace_35_v1.py' -v
+          python -m unittest discover -s tests -p 'test_import_pace_apt_gpx_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_dbt_official_stages_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_cai_stage_v1.py' -v
       - name: Importa tappe ufficiali e GPX con cache (SAT, Balteo, GTA, Alte Vie VDA, Brenta Trek, tre traversate SAT)
