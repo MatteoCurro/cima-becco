@@ -145,7 +145,7 @@ def institutional_contact_links(body, homepage):
         parsed = urlparse(url)
         if (not public_url(url) or parsed.scheme != "https"
                 or parsed.query or parsed.fragment
-                or not same_site(homepage, url)
+                or not same_section_scope(homepage, url)
                 or not re.search(r"(?:contatt|dove.siamo|sede|chi.siamo|sezione|about)",
                                  parsed.path, re.I)):
             continue
@@ -153,6 +153,26 @@ def institutional_contact_links(body, homepage):
             continue
         candidates.append(url)
     return candidates[:2]
+
+
+def official_network_candidate(rec):
+    """Site URL is a DISCOVERY GUESS, never evidence until independent proof."""
+    name = normalized(rec.get("name"))
+    slug = "-".join(name.split())
+    if (not slug or len(slug) > 90 or len(slug) < 3
+            or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug)):
+        return None
+    return "https://organizzazione.cai.it/sez-" + slug + "/"
+
+
+def same_section_scope(homepage, candidate):
+    if not same_site(homepage, candidate):
+        return False
+    if urlparse(homepage).hostname == "organizzazione.cai.it":
+        base = urlparse(homepage).path.strip("/").split("/")[0]
+        path = urlparse(candidate).path.strip("/").split("/")[0]
+        return bool(base.startswith("sez-") and path == base)
+    return True
 
 
 def fetch_page_with_links(url, timeout=7):
@@ -163,7 +183,7 @@ def fetch_page_with_links(url, timeout=7):
                                           "Accept": "text/html,application/xhtml+xml"}),
                      timeout=timeout) as res:
         target = res.geturl()
-        if not public_url(target) or not same_site(url, target):
+        if not public_url(target) or not same_section_scope(url, target):
             raise ValueError("Website redirected off its official institution domain")
         ctype = res.headers.get("Content-Type", "").lower()
         if "text/html" not in ctype and "application/xhtml+xml" not in ctype:
@@ -190,14 +210,17 @@ def process(records, offset, limit, fetcher=fetch_page_with_links, delay=0.2):
         now = datetime.now(timezone.utc).isoformat(timespec="seconds")
         sites = [item.get("url") for item in rec.get("websites", [])
                  if isinstance(item, dict) and public_url(item.get("url"))]
+        official = official_network_candidate(rec)
+        candidates = sites[:1] + ([official] if official and official not in sites[:1] else [])
         base = {"organizationId": rec.get("organizationId"),
-                "checkedAt": now, "sourceWebsitesDeclaredByCAI": len(sites)}
-        if not sites:
-            out.append({**base, "status": "no_accessible_declared_site", "evidence": None})
-            continue
-        # One user-visible site per section per cycle; no site-wide crawling.
-        url = sites[0]
-        try:
+                "checkedAt": now, "sourceWebsitesDeclaredByCAI": len(sites),
+                "additionalOfficialNetworkCandidate": official}
+        # A plausible organizational slug is not independent proof: the
+        # exact section name and complete legal seat must still be visible.
+        last_issue = None
+        for candidate_url in candidates:
+          url = candidate_url
+          try:
             fetched = fetcher(url)
             visible, final_url = fetched[:2]
             links = fetched[2] if len(fetched) >= 3 else []
@@ -217,12 +240,12 @@ def process(records, offset, limit, fetcher=fetch_page_with_links, delay=0.2):
             if not proof["evidence"]:
                 for link in links[:2]:
                     if (not public_url(link) or urlparse(link).scheme != "https"
-                            or not same_site(final_url, link)):
+                            or not same_section_scope(final_url, link)):
                         continue
                     try:
                         contact = fetcher(link)
                         contact_text, contact_url = contact[:2]
-                        if (not same_site(final_url, contact_url)
+                        if (not same_section_scope(final_url, contact_url)
                                 or urlparse(contact_url).scheme != "https"):
                             continue
                         checked_contacts += 1
@@ -236,13 +259,21 @@ def process(records, offset, limit, fetcher=fetch_page_with_links, delay=0.2):
                         # One unavailable contact page is not reason to lose
                         # an already verified section identity.
                         continue
-            out.append({**base, **proof, "contactPagesChecked": checked_contacts,
-                        "contactPageIdentityAndOfficeWitness": contact_proof_url,
-                        "status": "strict_G1_candidate" if proof["evidence"] else "site_checked_unconfirmed"})
-        except (HTTPError, URLError, TimeoutError, ValueError, UnicodeError, OSError) as exc:
-            out.append({**base, "status": "site_unavailable_review",
-                        "sourceWebsiteChecked": url, "errorType": type(exc).__name__,
-                        "evidence": None})
+            if proof["evidence"]:
+                out.append({**base, **proof, "contactPagesChecked": checked_contacts,
+                            "contactPageIdentityAndOfficeWitness": contact_proof_url,
+                            "sourceWebsiteKind": "cai_declared" if url in sites else "institutional_network_candidate_verified",
+                            "status": "strict_G1_candidate"})
+                break
+            last_issue = {**base, **proof, "contactPagesChecked": checked_contacts,
+                          "status": "site_checked_unconfirmed"}
+          except (HTTPError, URLError, TimeoutError, ValueError, UnicodeError, OSError) as exc:
+            last_issue = {**base, "status": "site_unavailable_review",
+                          "sourceWebsiteChecked": url, "errorType": type(exc).__name__,
+                          "evidence": None}
+        else:
+            out.append(last_issue or {**base, "status":"no_verifiable_official_site",
+                                      "evidence":None})
         if delay:
             time.sleep(delay)
     return {"schemaVersion": "CAI_G1_INDEPENDENT_SITE_SHARD_V1",

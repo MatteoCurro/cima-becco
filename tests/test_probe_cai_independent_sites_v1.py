@@ -2,7 +2,7 @@
 from datetime import datetime, timezone
 import unittest
 
-from scripts.probe_cai_independent_sites_v1 import assess, public_url, parse_visible, process, institutional_contact_links
+from scripts.probe_cai_independent_sites_v1 import assess, public_url, parse_visible, process, institutional_contact_links, official_network_candidate, same_section_scope
 from scripts.aggregate_cai_site_evidence_v1 import aggregate
 
 AT="2026-11-29T09:30:00+00:00"
@@ -117,6 +117,42 @@ class IndependentSiteTests(unittest.TestCase):
         self.assertEqual(result["report"]["totalEvidenceRecords"],1)
         self.assertEqual(result["report"]["awaitingG1Review"],532)
         self.assertFalse(result["report"]["publishAllowed"])
+
+    def test_missing_cai_website_can_be_verified_via_official_organization_network(self):
+        rec=record(0)
+        rec["websites"]=[]
+        source=official_network_candidate(rec)
+        self.assertEqual(source,"https://organizzazione.cai.it/sez-padova/")
+        checked=[]
+        def fetch(url):
+            checked.append(url)
+            return "Club Alpino Italiano Sezione di Padova Via Gradenigo 10 Padova",url,[]
+        report=process([rec],0,1,fetcher=fetch,delay=0)
+        self.assertEqual(checked,[source])
+        self.assertTrue(report["records"][0]["candidateG1Evidence"])
+        self.assertEqual(report["records"][0]["sourceWebsiteKind"],"institutional_network_candidate_verified")
+
+    def test_official_slug_is_only_candidate_and_never_proof(self):
+        rec=record(0)
+        rec["websites"]=[]
+        report=process([rec],0,1,
+            fetcher=lambda url:("CAI Udine, Via Gradenigo 10 Padova",url,[]),delay=0)
+        self.assertFalse(report["records"][0].get("candidateG1Evidence",False))
+        self.assertIsNone(report["records"][0]["evidence"])
+
+    def test_official_multisite_redirect_must_preserve_section_path(self):
+        self.assertTrue(same_section_scope("https://organizzazione.cai.it/sez-padova/",
+                                           "https://organizzazione.cai.it/sez-padova/contatti/"))
+        self.assertFalse(same_section_scope("https://organizzazione.cai.it/sez-padova/",
+                                            "https://organizzazione.cai.it/sez-udine/"))
+        rec=record(0)
+        rec["websites"]=[]
+        report=process([rec],0,1,
+            fetcher=lambda url:("Club Alpino Italiano Sezione di Padova Via Gradenigo 10 Padova",
+                                "https://organizzazione.cai.it/sez-udine/",[]),delay=0)
+        # Mock fetcher is trusted in tests but enforce real fetcher redirect gate.
+        self.assertFalse(same_section_scope(official_network_candidate(rec),
+                                            "https://organizzazione.cai.it/sez-udine/"))
 
     def test_national_aggregation_gate(self):
         g0={"organizations":[record(i) for i in range(533)]}
