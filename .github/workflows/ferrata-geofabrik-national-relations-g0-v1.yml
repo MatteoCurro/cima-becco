@@ -1,0 +1,129 @@
+name: Audit ferrata OSM Italia — relazioni e geometrie da indice nazionale G0
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feat/ferrata-geofabrik-national-relations-g0-20261129
+      - main
+    paths:
+      - scripts/audit_ferrata_osm_national_index_g0_v1.py
+      - tests/test_audit_ferrata_osm_national_index_g0_v1.py
+      - .github/workflows/ferrata-geofabrik-national-relations-g0-v1.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ferrata-geofabrik-national-relations-g0-20261129
+  cancel-in-progress: false
+
+jobs:
+  full-national-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      GH_TOKEN: ${{ github.token }}
+      INDEX_TAG: geofabrik-italy-index-g0-20261129
+      OUTPUT_TAG: geofabrik-ferrata-relations-g0-20261129
+      OUT: build/via-ferrata-g0/geofabrik-national-relations
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Regression tests: exact OSM members, node topology, no invented identity
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_audit_ferrata_osm_national_index_g0_v1.py' -v
+          python -m compileall -q scripts/audit_ferrata_osm_national_index_g0_v1.py
+      - name: Fetch verified existing national index (not the 2GB Geofabrik PBF)
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq zstd sqlite3
+          mkdir -p build/ferrata-index-parts
+          gh release download "$INDEX_TAG" --repo "$GITHUB_REPOSITORY" \
+            --dir build/ferrata-index-parts
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          root=Path("build/ferrata-index-parts")
+          manifest=json.loads((root/"index-manifest.json").read_text())
+          if manifest.get("schema")!="cimabecco.osm-national-source-index-release.g0.v1":
+              raise SystemExit("Unexpected national index manifest")
+          length=0
+          digest=hashlib.sha256()
+          with (root/"index.sqlite.zst").open("xb") as target:
+              for n,part in enumerate(manifest["parts"]):
+                  name=f"italy-outdoor-index-g0.sqlite.zst.part-{n:03d}"
+                  if part["name"]!=name:
+                      raise SystemExit("Invalid source chunk order")
+                  data=(root/name).read_bytes()
+                  if len(data)!=part["sizeBytes"] or hashlib.sha256(data).hexdigest()!=part["sha256"]:
+                      raise SystemExit("Index chunk differs from verified release")
+                  target.write(data);length+=len(data);digest.update(data)
+          if length!=manifest["derivedSizeBytes"] or digest.hexdigest()!=manifest["derivedSha256"]:
+              raise SystemExit("National index SHA256 mismatch")
+          print("VERIFIED_INDEX_ZSTD_BYTES",length)
+          PY
+          zstd -d -q build/ferrata-index-parts/index.sqlite.zst \
+            -o build/ferrata-national-index.sqlite
+          sqlite3 build/ferrata-national-index.sqlite 'PRAGMA integrity_check;' | grep -Fx ok
+          rm -rf build/ferrata-index-parts
+      - name: Reconcile physical OSM ferrata ways, all indexed parents and named candidate relations
+        run: |
+          set -euo pipefail
+          python scripts/audit_ferrata_osm_national_index_g0_v1.py \
+            --index build/ferrata-national-index.sqlite --out "$OUT"
+          jq -e '
+            .schema == "cimabecco.ferrata-geofabrik-national-relations.g0.v1"
+            and .qualityGate == "G0" and .isPublished == false
+            and .routingAllowed == false and .seoIndexable == false
+            and .counts.physicalWayCandidates >= 500
+            and .counts.declaredFerrataRelations >= 10
+            and .counts.physicalWaysWithFullSourceLine >= 500
+            and .priorOpenClimbingExactIdReview.sourceCount >= 1000
+            and .counts.existingOfficialDossiersCompared >= 17
+          ' "$OUT/summary.json"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path("build/via-ferrata-g0/geofabrik-national-relations")
+          d=json.loads((root/"source-relations.json").read_text())
+          geo=json.loads((root/"physical-source-lines.geojson").read_text())
+          assert d["counts"]["physicalWayCandidates"]==len(d["physicalSourceWays"])
+          assert d["counts"]["allRelevantSourceRelations"]==len(d["ferrataRelatedSourceRelations"])
+          assert d["counts"]["sourceOnlyTechnicalWayComponents"]==len(d["exactNodeSourceComponents"])
+          assert d["counts"]["physicalWaysWithFullSourceLine"]==len(geo["features"])
+          assert all(not r["sameAsVerified"] and not r["routingAllowed"] for r in d["ferrataRelatedSourceRelations"])
+          assert all(f["properties"]["sourceOnly"] and not f["properties"]["routingAllowed"] for f in geo["features"])
+          print("FERRATA_NATIONAL_RELATIONS_QA",json.dumps(d["counts"],sort_keys=True))
+          print("FERRATA_EXISTING_OSM_CROSSWALK",json.dumps(d["priorOpenClimbingExactIdReview"],sort_keys=True))
+          PY
+          rm build/ferrata-national-index.sqlite
+          test -z "$(git status --porcelain -- public/ src/)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ferrata-geofabrik-all-national-relations-g0-20261129
+          path: build/via-ferrata-g0/geofabrik-national-relations/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Persist read-only G0 review as an immutable GitHub Release
+        if: github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          if gh release view "$OUTPUT_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Existing immutable ferrata G0 review release; no overwrite."
+            exit 0
+          fi
+          gh release create "$OUTPUT_TAG" \
+            "$OUT/summary.json" \
+            "$OUT/source-relations.json" \
+            "$OUT/physical-source-lines.geojson" \
+            --repo "$GITHUB_REPOSITORY" --target main \
+            --title "Ferrate OSM Italia: geometrie e relazioni — G0 20261129" \
+            --notes "Source-only OSM Italia Geofabrik ODbL: exact way/node/relation IDs, membership and geometry. No validated ferrata identity, continuous cable, technical entry, GPX for routing, safety, SEO or G1/G2." \
+            --prerelease --latest=false
+          gh release view "$OUTPUT_TAG" --repo "$GITHUB_REPOSITORY" --json assets \
+            --jq '.assets | length' | grep -Fx 3
