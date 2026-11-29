@@ -110,6 +110,21 @@ class ClimbingSqliteImportTests(unittest.TestCase):
             self.assertEqual(after["routes"],r1["routes"])
             self.assertGreaterEqual(len(audit["changedHeldForReview"]),1)
 
+    def test_new_route_waits_when_existing_crag_children_are_held(self):
+        with tempfile.TemporaryDirectory() as directory:
+            p=Path(directory)
+            fixture(p/"v1.sqlite",number=12)
+            fixture(p/"v2.sqlite",number=13)
+            old,_=run(p/"v1.sqlite",output=p/"old.json",audit_output=p/"a1.json",
+                      checked_at=TS,min_records=1)
+            new,audit=run(p/"v2.sqlite",output=p/"new.json",audit_output=p/"a2.json",
+                          checked_at=TS,min_records=1,previous_path=p/"old.json")
+            self.assertEqual(new["routes"],old["routes"])
+            self.assertEqual(new["crags"],old["crags"])
+            self.assertEqual(new["crags"][0]["routesCensusedCount"],12)
+            self.assertTrue(any(x["reason"]=="route_not_in_reviewed_crag_children"
+                                for x in audit["changedHeldForReview"]))
+
     def test_no_publication_if_input_is_incomplete(self):
         with tempfile.TemporaryDirectory() as directory:
             p=Path(directory)
