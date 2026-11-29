@@ -153,9 +153,9 @@ def audit(inv,ob):
     # 2) Same named OSM route and OSM crag within 300m.
     # These are candidates, never automatic type conversions or parent edges.
     sectors_as_routes=[r for r in route if re.match(
-        r"^\\s*(?:settore|sector)\\b",r.get("name") or "",re.I)]
+        r"^\s*(?:settore|sector)\b",r.get("name") or "",re.I)]
     sectors_as_crags=[r for r in crags if re.match(
-        r"^\\s*(?:settore|sector)\\b",r.get("name") or "",re.I)]
+        r"^\s*(?:settore|sector)\b",r.get("name") or "",re.I)]
     crags_by_name=defaultdict(list)
     for r in crags:
         key=normalized_name(r.get("name"))
