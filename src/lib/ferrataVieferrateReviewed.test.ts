@@ -34,8 +34,11 @@ const wrap=(entities:unknown[])=>({
 });
 
 describe('Reviewed VieFerrate publication gate',()=>{
-  it('begins empty; no unreviewed G0 enters the public release',()=>{
-    expect(verifyReviewedVieferrateRelease(initial)).toEqual([]);
+  it('publishes only quality-gated G2 records and excludes raw G0 sources',()=>{
+    const reviewed=verifyReviewedVieferrateRelease(initial);
+    expect(reviewed).toHaveLength(initial.entities.length);
+    expect(reviewed.every(e=>e.status==='published'&&e.qualityGate==='G2')).toBe(true);
+    expect(reviewed.every(e=>e.geo?.sourceUrl&&e.identityEvidence.length>=2)).toBe(true);
   });
   it('accepts a structurally verified dossier with two sources and geoRole',()=>{
     expect(verifyReviewedVieferrateRelease(wrap([example]))).toHaveLength(1);
