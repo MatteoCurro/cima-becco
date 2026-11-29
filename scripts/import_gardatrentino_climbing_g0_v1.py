@@ -115,10 +115,13 @@ def parse_one(html, source_id, checked):
     if not status_start:
         return None, "missing_official_status"
     body = page[:status_start.start()]
-    status_window = page[status_start.end():status_start.end() + 115].lower()
-    state = ("temporarily_closed" if re.search(r"chiuso\s+temporaneamente", status_window)
-             else "always_open_reported" if re.search(r"sempre\s+aperto", status_window)
-             else None)
+    # Only the FIRST value immediately following this crag's labelled field.
+    # A suggested nearby crag appearing later as "sempre aperto" must NEVER
+    # silently change an unknown/closed source status into an open claim.
+    status_window = page[status_start.end():status_start.end() + 115].strip().lower()
+    declared = re.match(r"^(chiuso\s+temporaneamente|sempre\s+aperto)\b",status_window)
+    state = ("temporarily_closed" if declared and declared.group(1).startswith("chiuso")
+             else "always_open_reported" if declared else None)
     if not state:
         return None, "unrecognized_official_status"
     source = {"provider": "gardatrentino", "sourceId": f"gardatrentino:crag:{source_id}",
