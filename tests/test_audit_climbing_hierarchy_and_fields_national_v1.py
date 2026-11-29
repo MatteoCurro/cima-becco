@@ -49,6 +49,21 @@ class NationalHierarchyAuditTests(unittest.TestCase):
         self.assertNotIn("osm:node:5",{i["id"] for i in near})
         self.assertEqual(x["openBetaFields"]["parentIdentityVerified"],0)
         self.assertFalse(x["ui"]["standaloneSectorPages"])
+    def test_sector_labelled_route_and_crag_same_name_are_review_candidates(self):
+        crag=rec("osm:node:99","crag","Settore Numerate Alte")
+        route=rec("osm:node:100","route","Settore Numerate Alte",
+                  lat=45.3386,lng=11.6831)
+        inv={**self.inventory,"records":self.inventory["records"]+[crag,route],
+             "recordCount":self.inventory["recordCount"]+2}
+        result=audit(inv,self.openbeta)
+        c=result["structureCandidates"]
+        self.assertEqual(c["routeNamedExplicitSector"],1)
+        self.assertEqual(c["cragNamedExplicitSector"],1)
+        self.assertEqual(c["sameNamedRouteAndCragWithin300m"],1)
+        self.assertEqual(c["cragNamedSectorWithoutAnyParent"],1)
+        self.assertTrue(c["reviewOnlyNoAutomaticMerging"])
+        self.assertEqual(result["hierarchy"]["verifiedSectorIdentities"],0)
+
     def test_reference_point_distance_is_only_candidate_not_verified_identity(self):
         self.assertLess(dist_km(ROCCA,{"lat":45.3383,"lng":11.6830}),0.1)
         self.assertGreater(dist_km(ROCCA,{"lat":45.9,"lng":11.3}),20)
