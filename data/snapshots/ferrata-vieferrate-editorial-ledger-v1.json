@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "sourceDataset": "public/data/atlas/ferrata-vieferrate-historical-source-g0-v1.json",
+  "sourceCount": 249,
+  "batchSize": 15,
+  "statusDefinitions": {
+    "published": "Ferrata G2 con identità e coordinate corroborate: dossier separato verificato dal quality gate",
+    "linked": "Fonte riconciliata a dossier G2 già esistente: evitare duplicato",
+    "review": "Identità, coordinata, tipo ferrata/sentiero o diritti non sufficientemente verificati: invisibile al pubblico",
+    "error": "Errore tecnico di acquisizione: non pubblicato; riprovare"
+  },
+  "records": {},
+  "notes": "Ogni sourceId non presente in records è pending. Questo ledger vive nel repository pubblico, fuori da public/data; non è una risorsa riservata né un pannello admin. In futuro la coda amministrativa privata dovrà essere protetta lato server con autenticazione e autorizzazione."
+}
