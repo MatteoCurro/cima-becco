@@ -1,0 +1,151 @@
+/** All-Italy OSM climbing technical metadata, with source-specific and null-safe semantics.
+ * Never infer a wall height from route length, quickdraws from bolts, or
+ * physical safety from an OSM tag. Bibbia §§14-18, 30-32.
+ */
+import type {ClimbingOsmInventoryRecord} from './climbingRichSources';
+
+type Source = Pick<ClimbingOsmInventoryRecord,
+  'sourceKind'|'originalSourceTags'|'lengthMinReportedM'|'lengthMaxReportedM'|
+  'gradeReported'|'gradeSystemReported'>;
+export interface ClimbingTechnicalFact {label:string;value:string;note?:string}
+export interface ClimbingGradeGroup {scale:string;grade:string;count:number}
+export interface ClimbingCragSummary {
+  routesCensused:number;
+  routesGraded:number;
+  routesWithoutGrade:number;
+  shortestCensusedRouteM:number|null;
+  longestCensusedRouteM:number|null;
+  gradeGroups:ClimbingGradeGroup[];
+}
+const missing='Non censito';
+const fmt=(n:number)=>n.toLocaleString('it-IT',{maximumFractionDigits:1});
+const safe=(value:unknown):string|null=>
+  typeof value==='string'&&value.trim()&&value.length<=220?value.trim():null;
+export const sourceTag=(r:Source,...keys:string[]):string|null=>{
+  for(const key of keys){const value=safe(r.originalSourceTags?.[key]);if(value)return value}
+  return null;
+};
+const metres=(raw:string|null):number|null=>{
+  if(raw===null)return null;
+  const m=raw.match(/^\s*(\d{1,4}(?:[.,]\d{1,2})?)\s*(?:m|metres?|meters?)?\s*$/i);
+  if(!m)return null;
+  const n=Number(m[1].replace(',','.'));
+  return Number.isFinite(n)&&n>0&&n<=3000?n:null;
+};
+const level=(raw:string|null):number|null=>{
+  if(raw===null)return null;
+  const m=raw.match(/^\s*(-?\d{1,4}(?:[.,]\d{1,2})?)\s*(?:m|metres?|meters?)?\s*$/i);
+  if(!m)return null;
+  const n=Number(m[1].replace(',','.'));
+  return Number.isFinite(n)&&n>=-100&&n<=5000?n:null;
+};
+export const sourceWallHeightM=(r:Source)=>metres(sourceTag(r,'climbing:height','height'));
+export const sourceBaseElevationM=(r:Source)=>level(sourceTag(r,'ele'));
+export const sourceBoltsCount=(r:Source):number|null=>{
+  const raw=sourceTag(r,'climbing:bolts');
+  return raw!==null&&/^[1-9]\d{0,2}$/.test(raw)&&Number(raw)<=300?Number(raw):null;
+};
+export const sourcePitchesCount=(r:Source):number|null=>{
+  const raw=sourceTag(r,'climbing:pitches');
+  return raw!==null&&/^[1-9]\d{0,1}$/.test(raw)&&Number(raw)<=60?Number(raw):null;
+};
+export const sourceRock=(r:Source)=>sourceTag(r,'climbing:rock','rock');
+export const sourceOrientation=(r:Source)=>sourceTag(r,'climbing:orientation');
+const fact=(label:string,value:string|null,note?:string):ClimbingTechnicalFact=>
+  ({label,value:value??missing,...(note?{note}:{})});
+export const sourceRouteLength=(r:Source):string=>{
+  const min=r.lengthMinReportedM,max=r.lengthMaxReportedM;
+  if(min!=null&&max!=null&&min!==max)return fmt(min)+'–'+fmt(max)+' m';
+  if(min!=null||max!=null)return fmt(min??max!)+' m';
+  return missing;
+};
+const flag=(r:Source,key:string):string|null=>{
+  const v=sourceTag(r,key);
+  return v==='yes'?'Sì (fonte)':v==='no'?'No (fonte)':null;
+};
+const declaredStyles=(r:Source):string|null=>{
+  const values=[
+    ['climbing:sport','Sportiva'],['climbing:trad','Trad'],['climbing:toprope','Top rope'],
+    ['climbing:boulder','Boulder'],['climbing:ice','Ghiaccio'],['climbing:mixed','Mista'],
+  ].filter(([key])=>flag(r,key)==='Sì (fonte)').map(([,label])=>label);
+  return values.length?values.join(' · '):null;
+};
+/** Source facts for a route. No inferred default of one pitch. */
+export function climbingRouteTechnicalFacts(r:Source):ClimbingTechnicalFact[]{
+  return [
+    fact('Grado originale',r.gradeReported?
+      r.gradeReported+(r.gradeSystemReported?' ('+r.gradeSystemReported+')':' · scala non dichiarata'):null),
+    fact('Lunghezza della via',sourceRouteLength(r)),
+    fact('Tiri dichiarati',sourcePitchesCount(r)?.toString()??null,
+      'Tiri assenti dalla fonte ≠ monotiro accertato'),
+    fact('Stile di arrampicata',declaredStyles(r)),
+    fact('Punti fissi dichiarati',sourceBoltsCount(r)!=null?fmt(sourceBoltsCount(r)!)+' spit':null,
+      'OSM climbing:bolts; non verificato in parete'),
+    fact('Chiodatura dichiarata',flag(r,'climbing:bolted')??sourceTag(r,'climbing:bolted'),
+      'Indicazione della fonte, non verifica della manutenzione'),
+    fact('Rinvii consigliati',sourceTag(r,'climbing:quickdraws'),
+      'Mai dedotti dal numero di spit'),
+    fact('Sosta / ancoraggio',sourceTag(r,'climbing:anchor','climbing:belay'),
+      'Informazione riferita dalla fonte, non verifica di sicurezza'),
+    fact('Lunghezza corda consigliata',sourceTag(r,'climbing:rope_length','climbing:rope'),
+      'Visualizzata solo se esplicitamente riportata'),
+    fact('Esposizione',sourceOrientation(r)),
+    fact('Roccia dichiarata',sourceRock(r)),
+    fact('Quota indicata da OSM',sourceBaseElevationM(r)!=null?fmt(sourceBaseElevationM(r)!)+' m s.l.m.':null,
+      'Tag ele: quota di fonte, non quota della parete'),
+  ];
+}
+/** Source facts for a crag/area; route-length aggregate is NOT wall height. */
+export function climbingCragTechnicalFacts(r:Source,summary:ClimbingCragSummary,
+  reportedRoutes:number|null):ClimbingTechnicalFact[]{
+  return [
+    fact('Vie censite con relazione OSM',fmt(summary.routesCensused),
+      'Sono solo le vie direttamente attribuite dalla fonte'),
+    fact('Vie totali dichiarate',reportedRoutes!=null?fmt(reportedRoutes):null,
+      'Può differire dal numero di vie importate'),
+    fact('Vie censite con grado',fmt(summary.routesGraded)),
+    fact('Vie censite senza grado',fmt(summary.routesWithoutGrade)),
+    fact('Gradi documentati',fmt(summary.gradeGroups.length)+' combinazioni',
+      'Sono conteggi per scala originale, non un intervallo di gradi inventato'),
+    fact('Lunghezze delle vie censite',
+      summary.shortestCensusedRouteM!=null&&summary.longestCensusedRouteM!=null
+        ? summary.shortestCensusedRouteM===summary.longestCensusedRouteM
+          ? fmt(summary.shortestCensusedRouteM)+' m'
+          : fmt(summary.shortestCensusedRouteM)+'–'+fmt(summary.longestCensusedRouteM)+' m'
+        : null,'Non è l’altezza della parete; solo vie con misure disponibili'),
+    fact('Altezza della parete',sourceWallHeightM(r)!=null?fmt(sourceWallHeightM(r)!)+' m':null,
+      'Misura OSM dichiarata, non derivata dalle vie'),
+    fact('Quota indicata da OSM',sourceBaseElevationM(r)!=null?fmt(sourceBaseElevationM(r)!)+' m s.l.m.':null,
+      'Il tag ele non verifica necessariamente la quota della base'),
+    fact('Roccia / litologia',sourceRock(r)),
+    fact('Esposizione / orientamento',sourceOrientation(r)),
+    fact('Accesso secondo fonte',sourceTag(r,'access','climbing:access'),
+      'Non conferma condizioni o apertura attuali'),
+  ];
+}
+export function summarizeClimbingCragRoutes(
+  routes:readonly Source[],
+):ClimbingCragSummary{
+  const groups=new Map<string,ClimbingGradeGroup>();
+  const lengths:number[]=[];
+  let routesGraded=0;
+  for(const r of routes){
+    if(r.gradeReported){
+      routesGraded++;
+      const scale=r.gradeSystemReported||'scala non specificata';
+      const key=JSON.stringify([scale,r.gradeReported]);
+      const existing=groups.get(key);
+      if(existing)existing.count++;
+      else groups.set(key,{scale,grade:r.gradeReported,count:1});
+    }
+    if(r.lengthMinReportedM!=null)lengths.push(r.lengthMinReportedM);
+    if(r.lengthMaxReportedM!=null)lengths.push(r.lengthMaxReportedM);
+  }
+  return {
+    routesCensused:routes.length,routesGraded,routesWithoutGrade:routes.length-routesGraded,
+    shortestCensusedRouteM:lengths.length?Math.min(...lengths):null,
+    longestCensusedRouteM:lengths.length?Math.max(...lengths):null,
+    gradeGroups:[...groups.values()].sort((a,b)=>a.scale.localeCompare(b.scale,'it')||
+      a.grade.localeCompare(b.grade,'it',{numeric:true})),
+  };
+}
