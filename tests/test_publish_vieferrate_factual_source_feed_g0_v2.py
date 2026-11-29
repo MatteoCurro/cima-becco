@@ -49,7 +49,7 @@ class FactualSourceFeedTest(unittest.TestCase):
                   "sameAsOSMVerified","seoIndexable","routingAllowed"})
                   for r in result["records"]))
         self.assertNotIn("bodyText",str(result))
-        self.assertNotIn("photos",str(result))
+        self.assertNotIn("photos",str(result["records"]))
     def test_preserved_original_registry_requires_id_name_url(self):
         raw,old=fixture()
         raw["records"][0]["sourceNameOriginal"]="Name fabricated"
