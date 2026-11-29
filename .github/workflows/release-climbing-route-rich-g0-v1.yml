@@ -6,6 +6,8 @@ on:
       - .github/workflows/release-climbing-route-rich-g0-v1.yml
       - scripts/import_openclimbing_sqlite_routes_v1.py
       - scripts/import_openclimbing_inventory_g0_v1.py
+      - scripts/import_ferrata_openclimbing_italy_g0_v1.py
+      - tests/test_import_ferrata_openclimbing_italy_g0_v1.py
       - tests/test_import_openclimbing_inventory_g0_v1.py
       - scripts/import_openbeta_route_catalog_v1.py
       - tests/test_import_openclimbing_sqlite_routes_v1.py
@@ -16,7 +18,8 @@ on:
       - .github/workflows/release-climbing-route-rich-g0-v1.yml
       # Refresh the FULL Italian source after an additive metadata importer change.
       - scripts/import_openclimbing_inventory_g0_v1.py
-      # Existing CC0 Italy Parquet gets a full refresh on safe new fact columns.
+      - scripts/import_ferrata_openclimbing_italy_g0_v1.py
+      # Refresh the full official Italy OpenBeta CC0 facts after parser changes.
       - scripts/import_openbeta_route_catalog_v1.py
   workflow_dispatch:
   schedule:
@@ -39,9 +42,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: |
-          python -m py_compile scripts/import_openclimbing_sqlite_routes_v1.py scripts/import_openbeta_route_catalog_v1.py scripts/import_openclimbing_inventory_g0_v1.py
+          python -m py_compile scripts/import_openclimbing_sqlite_routes_v1.py scripts/import_openbeta_route_catalog_v1.py scripts/import_openclimbing_inventory_g0_v1.py scripts/import_ferrata_openclimbing_italy_g0_v1.py
           python -m unittest discover -s tests -p test_import_openclimbing_sqlite_routes_v1.py -v
           python -m unittest discover -s tests -p test_import_openclimbing_inventory_g0_v1.py -v
+          python -m unittest discover -s tests -p test_import_ferrata_openclimbing_italy_g0_v1.py -v
           python -m unittest discover -s tests -p test_import_openbeta_route_catalog_v1.py -v
 
   publish:
@@ -111,6 +115,28 @@ jobs:
           assert d["seoIndexable"] is False and d["individualPagesAllowed"] is False
           print("VERIFIED_COMPLETE_SOURCE_GRAPH",d["recordCount"],d["sourceTypeCounts"])
           PY
+      - name: Import Italian ferratas from the SAME source SQLite (no second download)
+        id: ferrata
+        if: steps.osm.outcome == 'success' && steps.inventory.outcome == 'success'
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          python scripts/import_ferrata_openclimbing_italy_g0_v1.py \\
+            --sqlite build/rich-climbing/openclimbing.sqlite \\
+            --previous public/data/atlas/ferrata-openclimbing-italy-source-g0-v1.json \\
+            --out public/data/atlas/ferrata-openclimbing-italy-source-g0-v1.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("public/data/atlas/ferrata-openclimbing-italy-source-g0-v1.json")
+          d=json.loads(p.read_text(encoding="utf-8"))
+          assert d["releaseChannel"]=="FERRATA_OPENCLIMBING_ITALY_OSM_SOURCE_CENSUS_G0_V1"
+          assert d["recordCount"]>=20 and len(d["records"])==d["recordCount"]
+          assert d["qualityGate"]=="G0" and d["seoIndexable"] is False
+          assert d["counts"]["newG1"]==d["counts"]["newG2"]==0
+          assert all(x["routingAllowed"] is False and x["sameAsOfficialVerified"] is False for x in d["records"])
+          print("ITALY_OSM_FERRATA_SOURCE",d["counts"])
+          PY
       - name: Complete independent OpenBeta official Parquet source import
         id: ob
         continue-on-error: true
@@ -158,9 +184,14 @@ jobs:
         env:
           OSM: ${{ steps.osm.outcome }}
           INVENTORY: ${{ steps.inventory.outcome }}
+          FERRATA: ${{ steps.ferrata.outcome }}
           OPENBETA: ${{ steps.ob.outcome }}
         run: |
-          echo "OSM=$OSM completeInventory=$INVENTORY OpenBeta=$OPENBETA"
+          echo "OSM=$OSM completeInventory=$INVENTORY ferrata=$FERRATA OpenBeta=$OPENBETA"
+          if [[ "$OSM" == success && "$INVENTORY" == success && "$FERRATA" != success ]]; then
+            echo "Italy ferrata G0 import failed, reject OSM pair and do not overwrite"
+            exit 1
+          fi
           if [[ "$OSM" == success && "$INVENTORY" != success ]]; then
             echo "OSM rich release has no complete inventory; reject both OSM JSONs"
           fi
@@ -176,6 +207,7 @@ jobs:
           OSM: ${{ steps.osm.outcome }}
           INVENTORY: ${{ steps.inventory.outcome }}
           OPENBETA: ${{ steps.ob.outcome }}
+          FERRATA: ${{ steps.ferrata.outcome }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -185,6 +217,9 @@ jobs:
           if [[ "$OSM" == success && "$INVENTORY" == success ]]; then
             git add public/data/atlas/climbing-openclimbing-routes-source-g0-v1.json
             git add public/data/atlas/climbing-openclimbing-all-inventory-source-g0-v1.json
+            if [[ "$FERRATA" == success ]]; then
+              git add public/data/atlas/ferrata-openclimbing-italy-source-g0-v1.json
+            fi
           fi
           if [[ "$OPENBETA" == success ]]; then git add public/data/atlas/climbing-openbeta-routes-source-g0-v1.json; fi
           if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
