@@ -512,7 +512,7 @@ if(caiOrganizations.length>0){
       verifiedLinks.map(x=>'<li><a href="'+escape(x.url)+'" rel="noopener noreferrer">'+
         escape(x.name)+'</a></li>').join('')+'</ul>':'';
     const courses=(e.courseListings||[]).filter(x=>x.sourceUrl?.startsWith('https://')&&
-      x.dateType==='course_start_date_reported'&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x.startsOn||''))
+      x.dateType==='course_start_date_reported'&&/^\d{4}-\d{2}-\d{2}$/.test(x.startsOn||''))
       .sort((a,b)=>a.startsOn.localeCompare(b.startsOn)).slice(0,12);
     const coursesHtml=courses.length?'<h2>Corsi con inizio dichiarato</h2><ul class="list">'+
       courses.map(x=>'<li><a href="'+escape(x.sourceUrl)+'" rel="noopener noreferrer">'+
