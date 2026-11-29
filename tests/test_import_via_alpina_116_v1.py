@@ -17,6 +17,19 @@ def index_html():
         html.append(f"<p>Independent route description of this day.</p>")
     return ("".join(html)+"</article>").encode()
 
+def current_source_html():
+    stages=["<div data-embed-tab=\"stages\"><div class=\"stage-list\">"]
+    for n in range(1,117):
+        stages.append(
+            f'<div class="stage" id="stage-{n}">'
+            f'<h3 class="stage-head"><img src="/flags/it.png">Stage {n}: Rifugio {n} to Rifugio {n+1}</h3>'
+            f'<div class="stage-stats"><strong><span class="u">13.5 km</span></strong>'
+            f' · <strong><span>451 m</span></strong> ascent · '
+            f'<strong><span>351 m</span></strong> descent</div></div>'
+        )
+    return ("".join(stages)+"</div></div>").encode()
+
+
 class ViaAlpinaStages(unittest.TestCase):
     def test_116_source_facts_sections_unique_ids_and_metadata(self):
         stages=va.source_stages(index_html(),CONF)
@@ -31,6 +44,23 @@ class ViaAlpinaStages(unittest.TestCase):
         self.assertTrue(all("geometryPath" not in x for x in stages))
         self.assertEqual(stages[-1]["number"],116)
         self.assertEqual(stages[0]["reportedGainM"],401)
+
+    def test_current_publisher_markup_116_stage_cards_not_navigational_anchors(self):
+        rows=va.source_stages(current_source_html(),CONF)
+        self.assertEqual(len(rows),116)
+        self.assertTrue(all(x["detailVerified"] for x in rows))
+        self.assertEqual(rows[0]["reportedDistanceKm"],13.5)
+        self.assertEqual(rows[-1]["reportedLossM"],351)
+        self.assertFalse(any(x.get("gpxUrl") for x in rows))
+        corrupt=current_source_html().replace(
+            b'<div class="stage" id="stage-56">',b'<div class="stage" id="stage-55">')
+        with self.assertRaisesRegex(ValueError,"116 independent"):
+            va.source_stages(corrupt,CONF)
+        wrong=current_source_html().replace(
+            b'451 m</span></strong> ascent',b'unknown m</span></strong> ascent',1)
+        rec=va.source_stages(wrong,CONF)
+        self.assertFalse(rec[0]["detailVerified"])
+        self.assertTrue(rec[1]["detailVerified"])
 
     def test_duplicate_missing_wrong_stages_fail_closed(self):
         with self.assertRaisesRegex(ValueError,"116"):
