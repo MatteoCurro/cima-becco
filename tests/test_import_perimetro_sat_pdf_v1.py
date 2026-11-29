@@ -122,14 +122,18 @@ class SATPerimetroTests(unittest.TestCase):
         self.assertEqual(len(sections),18)
         self.assertEqual(len(set(sections.values())),18)
         self.assertTrue(all("/tratta-"+str(n)+"-" in href for n,href in sections.items()))
+        first_index_calls=[0]
         def anti_bot_index(url):
             if url==CONF["sourceFirstTrattaUrl"]:
-                raise OSError("SAT homepage returned JavaScript challenge")
+                first_index_calls[0]+=1
+                if first_index_calls[0]==1:
+                    raise OSError("SAT homepage returned JavaScript challenge")
+                return section_html(1)
             for number,href in sections.items():
                 if href==url:return section_html(number)
             if url.lower().endswith(".pdf"):
                 import re
-                n=int(re.search(r"Tappa-(\\d+)",url).group(1))
+                n=int(re.search(r"Tappa-(\d+)",url).group(1))
                 return f"%PDF mock stage {n}".encode()
             raise AssertionError("Not one of the audited SAT source URLs: "+url)
         def extracted(raw):
