@@ -125,7 +125,7 @@ class CAIG2BoardsTests(unittest.TestCase):
         self.assertTrue(all(i["startsAt"] is None and i["endsAt"] is None
                             for i in result["entities"][0]["boardItems"]))
         updated=apply_board_items(result,meta["snapshot"])
-        self.assertEqual(updated["releaseAudit"]["newOfficialFeedArticlesAdded"],0)
+        self.assertEqual(updated,result)  # repeated feed report produces byte-stable live JSON
 
     def test_unverified_source_and_calendar_invention_rejected(self):
         data=release()
