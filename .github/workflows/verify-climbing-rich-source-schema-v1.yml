@@ -157,6 +157,37 @@ jobs:
           print("ITALY_OPENBETA_ROUTES",total)
           if total==0: raise RuntimeError("Italy absent: path country extraction must be checked")
           PY
-      - name: Remove upstream source file before uploading anything
+      - name: Import all real Italy OpenBeta routes, sentinel-aware and not falsely attached
+        run: |
+          python -m unittest discover -s tests -p test_import_openbeta_route_catalog_v1.py -v
+          python scripts/import_openbeta_route_catalog_v1.py \
+            --parquet build/climbing-rich-pilot/openbeta-climbs.parquet \
+            --output build/climbing-rich-pilot/openbeta-route-g0.json \
+            --audit-output build/climbing-rich-pilot/openbeta-audit.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("build/climbing-rich-pilot/openbeta-route-g0.json").read_text())
+          assert r["recordCount"]>=30,r["recordCount"]
+          assert r["gradedRouteCount"]>=20,r["gradedRouteCount"]
+          assert r["parentIdentityVerified"] is False and r["isPublishedG2"] is False
+          assert all(x["parentSourceId"] is None and x["quickdrawsRecommended"] is None
+                     for x in r["records"])
+          print("VERIFIED_OPENBETA_ITALY",json.dumps({
+            "routes":r["recordCount"],"routesWithGrade":r["gradedRouteCount"],
+            "inventedParentLinks":0
+          }))
+          PY
+      - name: Archive limited Italian route facts, no source Parquet or descriptions
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: climbing-openbeta-italy-route-g0-audit
+          path: |
+            build/climbing-rich-pilot/openbeta-route-g0.json
+            build/climbing-rich-pilot/openbeta-audit.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Remove upstream source file before completing job
         if: always()
         run: rm -f build/climbing-rich-pilot/openbeta-climbs.parquet
