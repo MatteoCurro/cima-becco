@@ -56,6 +56,17 @@ describe('complete climbing OSM inventory (not just routes with grades)',()=>{
     expect(graph.unresolved.map(x=>x.id)).toEqual([r]);
   });
 
+  it('keeps source areas, their crags and nested areas as explicit hierarchy',()=>{
+    const main=osm('relation',90),sub=osm('relation',91),crag=osm('relation',92);
+    const graph=buildClimbingRouteGraph([
+      mk(main,'area'),
+      mk(sub,'area',[],[main],'Sottoarea'),
+      mk(crag,'crag',[],[sub],'Parete')
+    ]);
+    expect(graph.byParent.get(main)?.childAreas.map(r=>r.id)).toEqual([sub]);
+    expect(graph.byParent.get(sub)?.childCrags.map(r=>r.id)).toEqual([crag]);
+  });
+
   it('retains area-only routes and totally orphaned routes separately',()=>{
     const area=osm('relation',99),r1=osm('node',11),r2=osm('node',12);
     const graph=buildClimbingRouteGraph([
