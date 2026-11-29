@@ -1,14 +1,14 @@
 {
   "schemaVersion": "cai-organizations-g1-g2-v1",
-  "generatedAt": "2026-11-29T11:19:19+00:00",
+  "generatedAt": "2026-11-29T12:58:18+00:00",
   "releaseChannel": "CAI_ORGANIZATIONS_G1_G2",
   "isPublished": true,
   "releaseAudit": {
     "scope": "verified_G1_noindex_plus_prior_G2",
     "publicationApproval": "national_533_G0_G1_independent_sources_v1",
     "sourceG0Count": 533,
-    "g1Noindex": 127,
-    "g2Indexable": 28,
+    "g1Noindex": 121,
+    "g2Indexable": 34,
     "g0HeldOutsidePublic": 378,
     "publishedOnlyVerifiedIdentity": true,
     "officeMapPointsApproved": 0,
@@ -5687,7 +5687,15 @@
       "events": [],
       "institutionalMedia": [],
       "media": [],
-      "textSources": [],
+      "textSources": [
+        {
+          "sourceUrl": "https://organizzazione.cai.it/sez-novate-milanese/storia-della-sezione-c-a-i-di-novate-milanese/",
+          "retrievedAt": "2026-11-29T12:51:46+00:00",
+          "textReuse": "original_editorial_synthesis",
+          "licence": "original_editorial",
+          "author": "Redazione Cima Becco"
+        }
+      ],
       "facts": {
         "regionalNameReported": {
           "value": "Lombardia",
@@ -5713,7 +5721,7 @@
         }
       },
       "factsAlternatives": [],
-      "history": null,
+      "history": "Il sito ufficiale della sezione documenta la fondazione nel 1945; la fonte storica è https://organizzazione.cai.it/sez-novate-milanese/storia-della-sezione-c-a-i-di-novate-milanese/.",
       "source": {
         "provider": "cai",
         "sourceId": "cai:sezione:9216043",
@@ -5723,15 +5731,16 @@
         "retrievedAt": "2026-11-29T08:05:53+00:00",
         "officialSiteUrl": "https://organizzazione.cai.it/sez-novate-milanese/"
       },
-      "editorialStatus": "linked",
+      "editorialStatus": "enriched",
       "quality": {
-        "gate": "G1",
+        "gate": "G2",
         "identityVerified": true,
         "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
         "headOfficeVerified": true,
-        "seoIndexable": false,
+        "seoIndexable": true,
         "publishable": true,
-        "reviewRequired": false
+        "reviewRequired": false,
+        "sourceEditorialVerified": true
       },
       "identityEvidence": {
         "sourceCodeFrom": "current_CAI_public_directory",
@@ -5749,15 +5758,32 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-novate-milanese/",
-        "checkedAt": "2026-11-29T11:09:15+00:00"
+        "checkedAt": "2026-11-29T12:51:46+00:00"
       },
-      "boardLinks": [],
+      "boardLinks": [
+        {
+          "kind": "activities",
+          "name": "Attività e programmi sezionali",
+          "url": "https://organizzazione.cai.it/sez-novate-milanese/gruppo-escursionistico/",
+          "checkedAt": "2026-11-29T12:51:46+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "news",
+          "name": "Notizie della sezione",
+          "url": "https://organizzazione.cai.it/sez-novate-milanese/news/",
+          "checkedAt": "2026-11-29T12:51:46+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
       "boardItems": [],
       "courseListings": [],
       "mediaReview": [],
       "relationsReview": [],
       "boardReview": [],
-      "description": null
+      "description": "La sezione di Novate Milanese del Club Alpino Italiano risulta fondata nel 1945: l'anno indicato dall'anagrafe CAI trova riscontro nella documentazione storica pubblicata dal sito istituzionale della sezione. La sede legale dichiarata è in Via XXV Aprile 46, NOVATE MILANESE - 20026 (MI), nel territorio amministrativo del Lombardia; l'indirizzo identifica la sede associativa, non un punto di accesso alla montagna. La consultazione del portale ufficiale consente di approfondire la storia dell'associazione e raggiungere le pagine dedicate a attività e programmi sezionali, notizie della sezione. Gli annunci e i programmi rimangono soggetti a modifiche: Cima Becco rinvia alle fonti aggiornate e non attribuisce alla sezione proprietà, gestione di rifugi o manutenzione di sentieri senza una prova specifica."
     },
     {
       "id": "org:cai:sezione:9216048",
@@ -9159,7 +9185,15 @@
       "events": [],
       "institutionalMedia": [],
       "media": [],
-      "textSources": [],
+      "textSources": [
+        {
+          "sourceUrl": "https://organizzazione.cai.it/sez-bozzolo/associazione/sezione/",
+          "retrievedAt": "2026-11-29T12:50:39+00:00",
+          "textReuse": "original_editorial_synthesis",
+          "licence": "original_editorial",
+          "author": "Redazione Cima Becco"
+        }
+      ],
       "facts": {
         "regionalNameReported": {
           "value": "Lombardia",
@@ -9185,7 +9219,7 @@
         }
       },
       "factsAlternatives": [],
-      "history": null,
+      "history": "Il sito ufficiale della sezione documenta la fondazione nel 1998; la fonte storica è https://organizzazione.cai.it/sez-bozzolo/associazione/sezione/.",
       "source": {
         "provider": "cai",
         "sourceId": "cai:sezione:9216140",
@@ -9195,15 +9229,16 @@
         "retrievedAt": "2026-11-29T08:10:20+00:00",
         "officialSiteUrl": "https://organizzazione.cai.it/sez-bozzolo/"
       },
-      "editorialStatus": "linked",
+      "editorialStatus": "enriched",
       "quality": {
-        "gate": "G1",
+        "gate": "G2",
         "identityVerified": true,
         "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
         "headOfficeVerified": true,
-        "seoIndexable": false,
+        "seoIndexable": true,
         "publishable": true,
-        "reviewRequired": false
+        "reviewRequired": false,
+        "sourceEditorialVerified": true
       },
       "identityEvidence": {
         "sourceCodeFrom": "current_CAI_public_directory",
@@ -9221,15 +9256,40 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-bozzolo/",
-        "checkedAt": "2026-11-29T11:11:24+00:00"
+        "checkedAt": "2026-11-29T12:50:39+00:00"
       },
-      "boardLinks": [],
+      "boardLinks": [
+        {
+          "kind": "activities",
+          "name": "Attività e programmi sezionali",
+          "url": "https://organizzazione.cai.it/sez-bozzolo/attivita/",
+          "checkedAt": "2026-11-29T12:50:39+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "courses",
+          "name": "Corsi e formazione",
+          "url": "https://organizzazione.cai.it/sez-bozzolo/attivita/scuola/",
+          "checkedAt": "2026-11-29T12:50:39+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "news",
+          "name": "Notizie della sezione",
+          "url": "https://organizzazione.cai.it/sez-bozzolo/news/",
+          "checkedAt": "2026-11-29T12:50:39+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
       "boardItems": [],
       "courseListings": [],
       "mediaReview": [],
       "relationsReview": [],
       "boardReview": [],
-      "description": null
+      "description": "La sezione di Bozzolo del Club Alpino Italiano risulta fondata nel 1998: l'anno indicato dall'anagrafe CAI trova riscontro nella documentazione storica pubblicata dal sito istituzionale della sezione. La sede legale dichiarata è in Via Matteotti 1, BOZZOLO - 46012 (MN), nel territorio amministrativo del Lombardia; l'indirizzo identifica la sede associativa, non un punto di accesso alla montagna. La consultazione del portale ufficiale consente di approfondire la storia dell'associazione e raggiungere le pagine dedicate a attività e programmi sezionali, corsi e formazione, notizie della sezione. Gli annunci e i programmi rimangono soggetti a modifiche: Cima Becco rinvia alle fonti aggiornate e non attribuisce alla sezione proprietà, gestione di rifugi o manutenzione di sentieri senza una prova specifica."
     },
     {
       "id": "org:cai:sezione:9216146",
@@ -12049,7 +12109,15 @@
       "events": [],
       "institutionalMedia": [],
       "media": [],
-      "textSources": [],
+      "textSources": [
+        {
+          "sourceUrl": "https://organizzazione.cai.it/sez-montebelluna/chi-siamo/",
+          "retrievedAt": "2026-11-29T12:51:49+00:00",
+          "textReuse": "original_editorial_synthesis",
+          "licence": "original_editorial",
+          "author": "Redazione Cima Becco"
+        }
+      ],
       "facts": {
         "regionalNameReported": {
           "value": "Veneto",
@@ -12075,7 +12143,7 @@
         }
       },
       "factsAlternatives": [],
-      "history": null,
+      "history": "Il sito ufficiale della sezione documenta la fondazione nel 1926; la fonte storica è https://organizzazione.cai.it/sez-montebelluna/chi-siamo/.",
       "source": {
         "provider": "cai",
         "sourceId": "cai:sezione:9220019",
@@ -12085,15 +12153,16 @@
         "retrievedAt": "2026-11-29T08:13:01+00:00",
         "officialSiteUrl": "https://organizzazione.cai.it/sez-montebelluna/"
       },
-      "editorialStatus": "linked",
+      "editorialStatus": "enriched",
       "quality": {
-        "gate": "G1",
+        "gate": "G2",
         "identityVerified": true,
         "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
         "headOfficeVerified": true,
-        "seoIndexable": false,
+        "seoIndexable": true,
         "publishable": true,
-        "reviewRequired": false
+        "reviewRequired": false,
+        "sourceEditorialVerified": true
       },
       "identityEvidence": {
         "sourceCodeFrom": "current_CAI_public_directory",
@@ -12111,15 +12180,40 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-montebelluna/",
-        "checkedAt": "2026-11-29T11:12:45+00:00"
+        "checkedAt": "2026-11-29T12:51:49+00:00"
       },
-      "boardLinks": [],
+      "boardLinks": [
+        {
+          "kind": "courses",
+          "name": "Corsi e formazione",
+          "url": "https://organizzazione.cai.it/sez-montebelluna/scuola-i-salvan/",
+          "checkedAt": "2026-11-29T12:51:49+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "activities",
+          "name": "Attività e programmi sezionali",
+          "url": "https://organizzazione.cai.it/sez-montebelluna/attivita-2027/",
+          "checkedAt": "2026-11-29T12:51:49+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "news",
+          "name": "Notizie della sezione",
+          "url": "https://organizzazione.cai.it/sez-montebelluna/news/",
+          "checkedAt": "2026-11-29T12:51:49+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
       "boardItems": [],
       "courseListings": [],
       "mediaReview": [],
       "relationsReview": [],
       "boardReview": [],
-      "description": null
+      "description": "La sezione di Montebelluna del Club Alpino Italiano risulta fondata nel 1926: l'anno indicato dall'anagrafe CAI trova riscontro nella documentazione storica pubblicata dal sito istituzionale della sezione. La sede legale dichiarata è in Via Augusto Serena 45/a interno 8, MONTEBELLUNA - 31044 (TV), nel territorio amministrativo del Veneto; l'indirizzo identifica la sede associativa, non un punto di accesso alla montagna. La consultazione del portale ufficiale consente di approfondire la storia dell'associazione e raggiungere le pagine dedicate a corsi e formazione, attività e programmi sezionali, notizie della sezione. Gli annunci e i programmi rimangono soggetti a modifiche: Cima Becco rinvia alle fonti aggiornate e non attribuisce alla sezione proprietà, gestione di rifugi o manutenzione di sentieri senza una prova specifica."
     },
     {
       "activities": [],
@@ -16446,7 +16540,15 @@
       "events": [],
       "institutionalMedia": [],
       "media": [],
-      "textSources": [],
+      "textSources": [
+        {
+          "sourceUrl": "https://www.caiforni.it",
+          "retrievedAt": "2026-11-29T12:50:06+00:00",
+          "textReuse": "original_editorial_synthesis",
+          "licence": "original_editorial",
+          "author": "Redazione Cima Becco"
+        }
+      ],
       "facts": {
         "regionalNameReported": {
           "value": "Friuli-venezia giulia",
@@ -16472,7 +16574,7 @@
         }
       },
       "factsAlternatives": [],
-      "history": null,
+      "history": "Il sito ufficiale della sezione documenta la fondazione nel 1982; la fonte storica è https://www.caiforni.it.",
       "source": {
         "provider": "cai",
         "sourceId": "cai:sezione:9222021",
@@ -16482,15 +16584,16 @@
         "retrievedAt": "2026-11-29T08:16:29+00:00",
         "officialSiteUrl": "https://www.caiforni.it"
       },
-      "editorialStatus": "linked",
+      "editorialStatus": "enriched",
       "quality": {
-        "gate": "G1",
+        "gate": "G2",
         "identityVerified": true,
         "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
         "headOfficeVerified": true,
-        "seoIndexable": false,
+        "seoIndexable": true,
         "publishable": true,
-        "reviewRequired": false
+        "reviewRequired": false,
+        "sourceEditorialVerified": true
       },
       "identityEvidence": {
         "sourceCodeFrom": "current_CAI_public_directory",
@@ -16508,15 +16611,32 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caiforni.it",
-        "checkedAt": "2026-11-29T11:12:29+00:00"
+        "checkedAt": "2026-11-29T12:50:06+00:00"
       },
-      "boardLinks": [],
+      "boardLinks": [
+        {
+          "kind": "activities",
+          "name": "Attività e programmi sezionali",
+          "url": "https://www.caiforni.it/escursionismo.html",
+          "checkedAt": "2026-11-29T12:50:06+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "news",
+          "name": "Notizie della sezione",
+          "url": "https://www.caiforni.it/eventi_news.html",
+          "checkedAt": "2026-11-29T12:50:06+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
       "boardItems": [],
       "courseListings": [],
       "mediaReview": [],
       "relationsReview": [],
       "boardReview": [],
-      "description": null
+      "description": "La sezione di Forni Di Sopra del Club Alpino Italiano risulta fondata nel 1982: l'anno indicato dall'anagrafe CAI trova riscontro nella documentazione storica pubblicata dal sito istituzionale della sezione. La sede legale dichiarata è in VIA NAZIONALE 206, FORNI DI SOPRA - 33024 (UD), nel territorio amministrativo del Friuli-venezia giulia; l'indirizzo identifica la sede associativa, non un punto di accesso alla montagna. La consultazione del portale ufficiale consente di approfondire la storia dell'associazione e raggiungere le pagine dedicate a attività e programmi sezionali, notizie della sezione. Gli annunci e i programmi rimangono soggetti a modifiche: Cima Becco rinvia alle fonti aggiornate e non attribuisce alla sezione proprietà, gestione di rifugi o manutenzione di sentieri senza una prova specifica."
     },
     {
       "id": "org:cai:sezione:9222024",
@@ -24886,7 +25006,15 @@
       "events": [],
       "institutionalMedia": [],
       "media": [],
-      "textSources": [],
+      "textSources": [
+        {
+          "sourceUrl": "https://organizzazione.cai.it/sez-catania/chi-siamo/la-sezione/",
+          "retrievedAt": "2026-11-29T12:50:02+00:00",
+          "textReuse": "original_editorial_synthesis",
+          "licence": "original_editorial",
+          "author": "Redazione Cima Becco"
+        }
+      ],
       "facts": {
         "regionalNameReported": {
           "value": "Sicilia",
@@ -24912,7 +25040,7 @@
         }
       },
       "factsAlternatives": [],
-      "history": null,
+      "history": "Il sito ufficiale della sezione documenta la fondazione nel 1875; la fonte storica è https://organizzazione.cai.it/sez-catania/chi-siamo/la-sezione/.",
       "source": {
         "provider": "cai",
         "sourceId": "cai:sezione:9246001",
@@ -24922,15 +25050,16 @@
         "retrievedAt": "2026-11-29T08:24:07+00:00",
         "officialSiteUrl": "https://organizzazione.cai.it/sez-catania/"
       },
-      "editorialStatus": "linked",
+      "editorialStatus": "enriched",
       "quality": {
-        "gate": "G1",
+        "gate": "G2",
         "identityVerified": true,
         "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
         "headOfficeVerified": true,
-        "seoIndexable": false,
+        "seoIndexable": true,
         "publishable": true,
-        "reviewRequired": false
+        "reviewRequired": false,
+        "sourceEditorialVerified": true
       },
       "identityEvidence": {
         "sourceCodeFrom": "current_CAI_public_directory",
@@ -24948,15 +25077,40 @@
       },
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-catania/",
-        "checkedAt": "2026-11-29T11:16:06+00:00"
+        "checkedAt": "2026-11-29T12:50:02+00:00"
       },
-      "boardLinks": [],
+      "boardLinks": [
+        {
+          "kind": "activities",
+          "name": "Attività e programmi sezionali",
+          "url": "https://organizzazione.cai.it/sez-catania/chi-siamo/la-storia/lattivita-sociale-degli-anni-30/",
+          "checkedAt": "2026-11-29T12:50:02+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "courses",
+          "name": "Corsi e formazione",
+          "url": "https://organizzazione.cai.it/sez-catania/attivita/scuola-di-alpinismo-e-scialpinismo-estremo-sud/",
+          "checkedAt": "2026-11-29T12:50:02+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "news",
+          "name": "Notizie della sezione",
+          "url": "https://organizzazione.cai.it/sez-catania/tesseramento-2/newsletter/",
+          "checkedAt": "2026-11-29T12:50:02+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
       "boardItems": [],
       "courseListings": [],
       "mediaReview": [],
       "relationsReview": [],
       "boardReview": [],
-      "description": null
+      "description": "La sezione di Catania del Club Alpino Italiano risulta fondata nel 1875: l'anno indicato dall'anagrafe CAI trova riscontro nella documentazione storica pubblicata dal sito istituzionale della sezione. La sede legale dichiarata è in Corso Sicilia 56, CATANIA - 95131 (CT) - ITALIA, nel territorio amministrativo del Sicilia; l'indirizzo identifica la sede associativa, non un punto di accesso alla montagna. La consultazione del portale ufficiale consente di approfondire la storia dell'associazione e raggiungere le pagine dedicate a attività e programmi sezionali, corsi e formazione, notizie della sezione. Gli annunci e i programmi rimangono soggetti a modifiche: Cima Becco rinvia alle fonti aggiornate e non attribuisce alla sezione proprietà, gestione di rifugi o manutenzione di sentieri senza una prova specifica."
     },
     {
       "id": "org:cai:sezione:9246005",
@@ -25322,7 +25476,15 @@
       "events": [],
       "institutionalMedia": [],
       "media": [],
-      "textSources": [],
+      "textSources": [
+        {
+          "sourceUrl": "https://www.caicagliari.it/il-cai-cagliari/chi-siamo/",
+          "retrievedAt": "2026-11-29T12:50:25+00:00",
+          "textReuse": "original_editorial_synthesis",
+          "licence": "original_editorial",
+          "author": "Redazione Cima Becco"
+        }
+      ],
       "facts": {
         "regionalNameReported": {
           "value": "Sardegna",
@@ -25348,7 +25510,7 @@
         }
       },
       "factsAlternatives": [],
-      "history": null,
+      "history": "Il sito ufficiale della sezione documenta la fondazione nel 1932; la fonte storica è https://www.caicagliari.it/il-cai-cagliari/chi-siamo/.",
       "source": {
         "provider": "cai",
         "sourceId": "cai:sezione:9248001",
@@ -25358,15 +25520,16 @@
         "retrievedAt": "2026-11-29T08:24:59+00:00",
         "officialSiteUrl": "https://www.caicagliari.it/"
       },
-      "editorialStatus": "linked",
+      "editorialStatus": "enriched",
       "quality": {
-        "gate": "G1",
+        "gate": "G2",
         "identityVerified": true,
         "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
         "headOfficeVerified": true,
-        "seoIndexable": false,
+        "seoIndexable": true,
         "publishable": true,
-        "reviewRequired": false
+        "reviewRequired": false,
+        "sourceEditorialVerified": true
       },
       "identityEvidence": {
         "sourceCodeFrom": "current_CAI_public_directory",
@@ -25384,15 +25547,40 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caicagliari.it/",
-        "checkedAt": "2026-11-29T11:16:47+00:00"
+        "checkedAt": "2026-11-29T12:50:25+00:00"
       },
-      "boardLinks": [],
+      "boardLinks": [
+        {
+          "kind": "activities",
+          "name": "Attività e programmi sezionali",
+          "url": "https://www.caicagliari.it/attivita/",
+          "checkedAt": "2026-11-29T12:50:25+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "courses",
+          "name": "Corsi e formazione",
+          "url": "https://www.caicagliari.it/cultura-territorio/cai-scuola/",
+          "checkedAt": "2026-11-29T12:50:25+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "news",
+          "name": "Notizie della sezione",
+          "url": "https://www.caicagliari.it/notizie/",
+          "checkedAt": "2026-11-29T12:50:25+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
       "boardItems": [],
       "courseListings": [],
       "mediaReview": [],
       "relationsReview": [],
       "boardReview": [],
-      "description": null
+      "description": "La sezione di Cagliari del Club Alpino Italiano risulta fondata nel 1932: l'anno indicato dall'anagrafe CAI trova riscontro nella documentazione storica pubblicata dal sito istituzionale della sezione. La sede legale dichiarata è in Via Delle Rane 27, CAGLIARI - 09134 (CA), nel territorio amministrativo del Sardegna; l'indirizzo identifica la sede associativa, non un punto di accesso alla montagna. La consultazione del portale ufficiale consente di approfondire la storia dell'associazione e raggiungere le pagine dedicate a attività e programmi sezionali, corsi e formazione, notizie della sezione. Gli annunci e i programmi rimangono soggetti a modifiche: Cima Becco rinvia alle fonti aggiornate e non attribuisce alla sezione proprietà, gestione di rifugi o manutenzione di sentieri senza una prova specifica."
     },
     {
       "id": "org:cai:sezione:9248002",
