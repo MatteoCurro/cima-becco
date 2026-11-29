@@ -125,6 +125,36 @@ def founding_year_documented(text, year):
     )
 
 
+def homepage_section_history(text, year, section_name):
+    """Accept independent history published *on the verified homepage itself*.
+
+    The homepage is already verified as belonging to this CAI section. A generic
+    reference to the national CAI founding (1863), a footer or a random date
+    cannot establish the foundation of an individual section. Require an
+    explicit local section name, founding verb and matching year in one passage.
+    """
+    if not isinstance(year, int) or not isinstance(section_name, str):
+        return False
+    body, section = normalized(text), normalized(section_name)
+    if len(body) < 220 or len(section) < 3:
+        return False
+    marker = (
+        r"(?:sezione(?:\s+[a-z0-9]+){0,6}\s+"
+        + re.escape(section)
+        + r"\b|\b" + re.escape(section)
+        + r"(?:\s+[a-z0-9]+){0,3}\s+sezione\b)"
+    )
+    founded = (r"(?:fondata|costituita|nata|nasce|fondazione\s+della\s+sezione|"
+               r"costituzione\s+della\s+sezione|nascita\s+della\s+sezione)")
+    documented = (
+        re.search(marker + r".{0,95}\b" + founded
+                  + r"\b.{0,55}\b" + str(year) + r"\b", body)
+        or re.search(r"\b" + founded + r"\b.{0,55}\b"
+                     + str(year) + r"\b.{0,100}" + marker, body)
+    )
+    return bool(documented)
+
+
 def board_pages(links):
     """A menu name alone is not an official board unless the page responds."""
     picked = {}
@@ -179,6 +209,11 @@ def g2_evidence_from_verified_g1(org, fetcher=fetch_official, pause=0):
                 break
         except (HTTPError, URLError, TimeoutError, OSError, ValueError, UnicodeError):
             pass
+    if not history_url and homepage_section_history(homepage_text, year, org["name"]):
+        # Some sections place their original foundation history in the homepage
+        # rather than a distinct /storia/ URL. This is one real verified page,
+        # never an inferred historical source or a second network request.
+        history_url, historic_body = final_url, homepage_text
     if not history_url:
         return {"organizationId": oid, "status": "no_independent_dated_section_history",
                 "linkedHistoricalCandidates": len(history_urls), "evidence": None}
