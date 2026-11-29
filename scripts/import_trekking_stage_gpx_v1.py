@@ -63,6 +63,7 @@ def pace_sat_request():
 
 ALLOWED_HOSTS = {"www.regione.vda.it", "regione.vda.it",
                  "balteus.lovevda.it",
+                 "www.lovevda.it","lovevda.it",
                  "www.dolomitibrentatrek.it", "dolomitibrentatrek.it",
                  "www.visittrentino.info", "visittrentino.info",
                  "www.piemonteoutdoor.it", "piemonteoutdoor.it",
@@ -422,6 +423,16 @@ def get_sources(sat_file=SAT, fetcher=fetch, only=None, cached_projects=None):
         merano,issues=discover_merano(fetcher,cached_projects)
         stages.update(merano)
         errors.extend(issues)
+    if only in (None, "tmb"):
+        from import_tmb_regional_v1 import run as discover_tmb
+        tour, issues = discover_tmb(fetcher,cached_projects)
+        stages.update(tour)
+        errors.extend(issues)
+    if only in (None, "alpiedi"):
+        from import_alpiedi_sat_v1 import run as discover_alpiedi
+        ledro, issues = discover_alpiedi(fetcher,cached_projects)
+        stages.update(ledro)
+        errors.extend(issues)
     if only in (None, "cammino"):
         try:
             stages["cammino-balteo"] = discover_cammino(fetcher(CAMMINO_URL))
@@ -500,7 +511,8 @@ def run(write=False, only=None, output=OUTPUT, tracks_dir=TRACKS, sat_file=SAT, 
                             "alta-via-dolomiti-3", "alta-via-dolomiti-4",
                             "alta-via-dolomiti-5", "alta-via-dolomiti-6",
                             "alta-via-dolomiti-7", "alta-via-dolomiti-8",
-                            "alta-via-merano"):
+                            "alta-via-merano", "tour-du-mont-blanc",
+                            "alpiedi-ledro-alps-trek"):
             continue
         existing = {r["sourceStageId"]: r for r in projects.get(project, [])}
         for row in rows:
@@ -560,6 +572,6 @@ def run(write=False, only=None, output=OUTPUT, tracks_dir=TRACKS, sat_file=SAT, 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--write", action="store_true")
-    parser.add_argument("--only", choices=("sat", "cammino", "gta", "vda", "dbt", "sat-treks", "bellunesi-vigilius-frassati", "dolomiti-editions", "merano"))
+    parser.add_argument("--only", choices=("sat", "cammino", "gta", "vda", "dbt", "sat-treks", "bellunesi-vigilius-frassati", "dolomiti-editions", "merano", "tmb", "alpiedi"))
     args = parser.parse_args()
     run(write=args.write, only=args.only)
