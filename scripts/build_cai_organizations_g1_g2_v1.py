@@ -122,9 +122,17 @@ def news_item(data, org_id):
         url, checked_at = evidence_source(data)
     except ValueError:
         return None, "news_unverified_source"
+    published_at = data.get("publishedAt")
+    published_on = data.get("publishedOn")
+    is_day = isinstance(published_on, str) and bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", published_on))
+    if is_day:
+        try:
+            datetime.strptime(published_on, "%Y-%m-%d")
+        except ValueError:
+            is_day = False
     if not (isinstance(data.get("title"), str) and
             5 <= len(data["title"].strip()) <= 180 and
-            verified_date(data.get("publishedAt")) and
+            (verified_date(published_at) or is_day) and
             data.get("category") in {"news", "course_announcement", "activity_announcement"}):
         return None, "news_missing_required_metadata"
     if data.get("startsAt") is not None and not verified_date(data.get("startsAt")):
@@ -135,7 +143,9 @@ def news_item(data, org_id):
     eid = "board:" + org_id + ":" + slugify(url)[-72:]
     return {"id": eid, "organizerOrganizationId": org_id,
             "category": data["category"], "title": data["title"].strip(),
-            "sourceUrl": url, "publishedAt": data["publishedAt"],
+            "sourceUrl": url, "publishedAt": published_at if verified_date(published_at) else None,
+            "publishedOn": published_on if is_day else None,
+            "datePrecision": "datetime" if verified_date(published_at) else "day",
             "startsAt": data.get("startsAt"), "endsAt": data.get("endsAt"),
             "checkedAt": checked_at, "status": "source_reported_unverified_current",
             "shortSummary": None, "heroMedia": None}, None
