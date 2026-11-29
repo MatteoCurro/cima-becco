@@ -24,3 +24,4 @@ jobs:
           sqlite3 taginfo-wiki.db '.tables'
           sqlite3 taginfo-wiki.db "SELECT name,sql FROM sqlite_master WHERE type='table' AND (name LIKE '%wiki%' OR name LIKE '%page%') LIMIT 15;" | head -c 19000
           echo
+          sqlite3 taginfo-wiki.db "SELECT lang,title,type,key,substr(description,1,120) FROM wikipages WHERE key IN ('amenity','parking','access') AND value IS NULL ORDER BY key,lang LIMIT 18;"
