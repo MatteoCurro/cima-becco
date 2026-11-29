@@ -378,6 +378,7 @@ def _harvested_stage_editorial(trek, row, track):
         f"riportata da {provider}. La partenza e l'arrivo identificano questa specifica giornata, "
         f"non l'intero attraversamento: consulta la tappa precedente e quella successiva per "
         f"organizzare le soste e il proseguimento. "
+        + (f"Nel dettaglio: {row['sourceRouteSummaryIt'].strip()} " if row.get("sourceRouteSummaryIt") else "")
         + (f"I metadati disponibili indicano {data}. " if data else
            "La fonte consultata non fornisce, nel registro importato, distanze e tempi verificati per questa giornata. ")
         + ("La cartografia visualizza la geometria scaricata dal GPX associato a questa stessa tappa; "
@@ -395,7 +396,8 @@ def _harvested_stage_editorial(trek, row, track):
         "direttamente con il gestore ogni pernottamento, senza affidarti alla semplice vicinanza in mappa."
     )
     return {"description": description, "planning": planning,
-            "passages": [start, end], "authoredLanguage": "it",
+            "passages": [start, *[p for p in row.get("sourceIntermediatePlaces",[]) if p and p not in (start,end)], end],
+            "authoredLanguage": "it",
             "authoringMethod": "editorial_template_from_verified_stage_facts",
             "sourceDiscrepancy": row.get("sourceReview"),
             "basedOnPublishedSourcePage": row["sourceUrl"],
