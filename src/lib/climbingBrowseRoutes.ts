@@ -3,6 +3,7 @@
  * assigns membership. The index never joins OpenBeta to OSM by name.
  */
 import {buildClimbingRouteGraph} from './climbingInventoryRelations';
+import {sourceBoltsCount,sourcePitchesCount} from './climbingTechnicalMetadata';
 import type {ClimbingOsmInventory,ClimbingOpenBetaRouteCatalogue} from './climbingRichSources';
 
 export interface ClimbingBrowseRoute {
@@ -13,6 +14,8 @@ export interface ClimbingBrowseRoute {
   lat:number|null;
   lng:number|null;
   lengthM:number|null;
+  boltsCount:number|null;
+  pitchesCount:number|null;
   parent:{id:string;name:string;kind:'crag'|'area'}|null;
   relationship:'osm_source_membership'|'unresolved';
   searchText:string;
@@ -47,6 +50,7 @@ export function buildClimbingBrowseRoutes(
     return {
       id:r.id,name,provider:'osm',grade,lat:r.lat,lng:r.lng,
       lengthM:r.lengthMinReportedM??r.lengthMaxReportedM,
+      boltsCount:sourceBoltsCount(r),pitchesCount:sourcePitchesCount(r),
       parent,relationship:parent?'osm_source_membership':'unresolved',
       searchText:[name,grade,r.id,parent?.name??'',...r.uniqueParentSourceIds]
         .join(' ').toLocaleLowerCase('it-IT'),
@@ -59,7 +63,8 @@ export function buildClimbingBrowseRoutes(
     routes.push({
       id:r.id,name,provider:'openbeta',grade,
       lat:r.point?.lat??null,lng:r.point?.lng??null,
-      lengthM:r.lengthM,parent:null,relationship:'unresolved',
+      lengthM:r.lengthM,boltsCount:r.boltsCountReported,pitchesCount:null,
+      parent:null,relationship:'unresolved',
       searchText:[name,grade,r.id,...Object.values(r.sourceLocationLabels).filter(Boolean)]
         .join(' ').toLocaleLowerCase('it-IT'),
     });
