@@ -1,0 +1,55 @@
+name: Ferrata national source identity reconciliation G0 V1
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/reconcile_ferrata_national_sources_g0_v1.py'
+      - 'tests/test_reconcile_ferrata_national_sources_g0_v1.py'
+      - '.github/workflows/ferrata-national-reconciliation-g0-v1.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/reconcile_ferrata_national_sources_g0_v1.py'
+      - 'tests/test_reconcile_ferrata_national_sources_g0_v1.py'
+      - '.github/workflows/ferrata-national-reconciliation-g0-v1.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ferrata-national-crosswalk-g0-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  reconcile-offline-sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test national matching, provenance and non-promotion rules
+        run: python -m unittest discover -s tests -p 'test_reconcile_ferrata_national_sources_g0_v1.py' -v
+      - name: Reconcile all existing national sources (no network)
+        run: python scripts/reconcile_ferrata_national_sources_g0_v1.py
+      - name: Independently validate G0 report is non-public
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d = json.loads(Path('build/via-ferrata-g0/national-reconciliation/national-source-review-g0-v1.json').read_text())
+          assert d['qualityGate'] == 'G0' and d['isPublished'] is False
+          assert d['seoIndexable'] is False and d['routingAllowed'] is False
+          assert d['newG1'] == d['newG2'] == d['sameAsCrossSourceVerified'] == 0
+          assert len(d['sourceRecords']) == d['counts']['sourceRowsTotal']
+          assert all(not c['sameAsAtlasVerified'] for c in d['candidatePairs'])
+          print('NATIONAL_SOURCE_CROSSWALK_G0_QA', json.dumps(d['counts'], sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ferrata-national-source-crosswalk-g0-v1
+          path: build/via-ferrata-g0/national-reconciliation/
+          if-no-files-found: error
+          retention-days: 14
