@@ -45,6 +45,39 @@ def source_sections(page,source):
         raise ValueError("Perimetro source does not document 18 uniquely named Tratta links")
     return listing
 
+def verified_sections_snapshot(doc,today):
+    """Recover exact official Tratta URLs, never PDF or guessed stage IDs.
+
+    SAT occasionally serves a JS challenge to Actions despite the original
+    18-page navigation being publicly available. A fresh independently
+    audited URL table preserves source discovery without pretending the
+    index was fetched or that any source PDF has been inspected.
+    """
+    audit=doc.get("originalTrattaSourceIndexAudit") or {}
+    if (audit.get("method")!="independently_verified_exact_labeled_navigation_links"
+            or audit.get("sourceUrl")!=doc.get("sourceFirstTrattaUrl")):
+        raise ValueError("No independently audited SAT Tratta source index")
+    last=date.fromisoformat(audit["checkedOn"])
+    if last>today or (today-last).days>180:
+        raise ValueError("SAT audited Tratta source index has expired")
+    urls=doc.get("originalTrattaUrls") or {}
+    if len(urls)!=18 or set(urls)!=set(map(str,range(1,19))):
+        raise ValueError("SAT index snapshot missing one of 18 labeled Tratte")
+    prefix="/sat/evoluzione-e-storia/150sat/trekking-perimetro-del-trentino/"
+    found={}
+    for n in range(1,19):
+        url=urls[str(n)]
+        part=urlparse(url)
+        if (part.scheme!="https" or part.hostname not in ("www.sat.tn.it","sat.tn.it")
+                or part.query or part.fragment or not part.path.startswith(prefix)
+                or not re.fullmatch(r"tratta-"+str(n)+r"-[a-z0-9-]+/",part.path[len(prefix):])):
+            raise ValueError("SAT Tratta "+str(n)+" URL fails exact identity/host checks")
+        found[n]=url
+    if len(set(found.values()))!=18:
+        raise ValueError("SAT source index contains repeated Tratta URL")
+    return found
+
+
 def pdf_links(raw,section_url):
     """Each Tratta source page displays 1+ 'Scarica la scheda' PDF links."""
     links=[]
@@ -161,8 +194,15 @@ def run(fetcher,cached=None,registry=REGISTRY,today=None,max_new_pdfs=50):
         sections=source_sections(fetcher(doc["sourceFirstTrattaUrl"]),
                                  doc["sourceFirstTrattaUrl"])
     except Exception as exc:
-        issues.append("Perimetro Tratta index: "+str(exc))
-        return ({slug:sorted(old.values(),key=lambda r:r["number"])} if old else {}),issues
+        issues.append("Perimetro live Tratta index unavailable: "+str(exc))
+        try:
+            sections=verified_sections_snapshot(doc,today)
+            issues.append("Perimetro Tratta index recovered from dated exact SAT source hrefs; "
+                          "individual PDF details remain mandatory")
+        except Exception as snapshot_exc:
+            issues.append("Perimetro source URL snapshot rejected: "+str(snapshot_exc))
+            return ({slug:sorted(old.values(),key=lambda r:r["number"])}
+                    if old else {}),issues
     pending=[]
     for number,url in sections.items():
         try:
