@@ -93,6 +93,48 @@ def pdf_links(raw,section_url):
         raise ValueError("No original SAT PDF stage sheet in this Tratta page")
     return links
 
+def verified_pdf_href_snapshot(doc,tratta,today):
+    """Use exact original 'Scarica la scheda' SAT hrefs only when independently
+    audited and fresh. This source link record is never a PDF parsing result.
+    Every individual PDF still must be retrieved and validated to become G1.
+    """
+    audit=doc.get("originalPdfStageUrlAudit") or {}
+    if audit.get("method")!="exact_original_SAT_Scarica_la_scheda_href_audit":
+        raise ValueError("No independently audited SAT original PDF href index")
+    checked=date.fromisoformat(audit["checkedOn"])
+    if checked>today or (today-checked).days>180:
+        raise ValueError("Original SAT PDF href index expired")
+    groups=doc.get("originalPdfUrlsByTratta") or {}
+    if len(groups)!=18 or set(groups)!=set(map(str,range(1,19))):
+        raise ValueError("Original SAT PDF index is missing 18 Tratte")
+    allurls=[];identities={}
+    for n in range(1,19):
+        urls=groups[str(n)]
+        if not isinstance(urls,list) or not urls:
+            raise ValueError("Original SAT PDF index lacks Tratta "+str(n))
+        if len(urls)!=len(set(urls)):
+            raise ValueError("Original SAT PDF href repeated within one Tratta")
+        for url in urls:
+            parsed=urlparse(url)
+            match=re.fullmatch(r"Tappa-(\\d{1,2})-perimetro-del-trentino(?:-1)?\\.pdf",parsed.path.rsplit("/",1)[-1],re.I)
+            if (parsed.scheme!="https" or parsed.hostname not in ("www.sat.tn.it","sat.tn.it")
+                    or parsed.query or parsed.fragment or not PDF_ALLOWED.fullmatch(parsed.path)
+                    or not match or not (1<=int(match.group(1))<=50)):
+                raise ValueError("Original SAT PDF source href fails independent host/stage identity")
+            stage=int(match.group(1))
+            if stage in identities and identities[stage]!=url:
+                raise ValueError("Original SAT Tappa "+str(stage)+" has divergent PDF source URLs")
+            identities[stage]=url
+            allurls.append(url)
+    if set(identities)!=set(range(1,51)) or len(allurls)!=51:
+        raise ValueError("Original SAT PDF source index is not 50 unique stages/51 original links")
+    duplicates={n:sum(1 for url in allurls if url==href)
+                for n,href in identities.items() if allurls.count(href)>1}
+    if duplicates!={6:2}:
+        raise ValueError("Only original SAT Tappa 6 may occur in two Tratte")
+    return groups[str(tratta)]
+
+
 def extract_pdf(raw):
     if not raw.startswith(b"%PDF"):
         raise ValueError("SAT stage link is not a genuine PDF")
@@ -207,9 +249,24 @@ def run(fetcher,cached=None,registry=REGISTRY,today=None,max_new_pdfs=50):
     for number,url in sections.items():
         try:
             links=pdf_links(fetcher(url),url)
+            # Reconcile all genuinely parsed source hrefs with the
+            # independently audited original link set, never silently
+            # accept a changed filename as the same stage.
+            if doc.get("originalPdfUrlsByTratta"):
+                expected=verified_pdf_href_snapshot(doc,number,today)
+                if set(links)!=set(expected):
+                    raise ValueError("Original SAT Tratta PDF links changed from checked source index")
             pending.extend((number,link) for link in links)
         except Exception as exc:
             issues.append(f"Perimetro Tratta {number}: "+str(exc))
+            try:
+                exact=verified_pdf_href_snapshot(doc,number,today)
+                pending.extend((number,link) for link in exact)
+                issues.append(f"Perimetro Tratta {number}: exact original PDF hrefs "
+                              "recovered from dated source-link audit; PDF G1 not assumed")
+            except Exception as audit_exc:
+                issues.append(f"Perimetro Tratta {number}: source PDF href audit rejected: "
+                              +str(audit_exc))
     pending=list(dict.fromkeys(pending))
     # Dedupe source hrefs across Tratta pages. A source PDF must never
     # silently acquire a made-up stage ID based on its filename.
