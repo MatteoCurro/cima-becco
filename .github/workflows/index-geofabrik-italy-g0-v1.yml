@@ -64,10 +64,10 @@ jobs:
           gh release view "$SOURCE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null
           if gh release view "$OUT_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             mkdir -p build/geofabrik-existing
-            gh release download "$OUT_TAG" --repo "$GITHUB_REPOSITORY" \\
+            gh release download "$OUT_TAG" --repo "$GITHUB_REPOSITORY" \
               --pattern index-manifest.json --dir build/geofabrik-existing
             expected=$(jq '.parts | length + 3' build/geofabrik-existing/index-manifest.json)
-            actual=$(gh release view "$OUT_TAG" --repo "$GITHUB_REPOSITORY" \\
+            actual=$(gh release view "$OUT_TAG" --repo "$GITHUB_REPOSITORY" \
               --json assets --jq '.assets | length')
             if [[ "$expected" != "$actual" || "$expected" -lt 4 ]]; then
               echo "::error::Existing output release is incomplete; investigate."
