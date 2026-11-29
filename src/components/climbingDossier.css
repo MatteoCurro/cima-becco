@@ -1,0 +1,40 @@
+/* The dossier inherits the shared full-width Atlas layout, 42/58 desktop.
+   No duplicate site shell or speculative route photo. */
+.cb-climb-dossier-workspace{min-height:calc(100dvh - 100px)}
+.cb-climb-dossier-main{padding:clamp(18px,3.1vw,44px);overflow-y:auto;min-width:0}
+.cb-climb-title{margin-bottom:23px;padding:10px 0 22px;border-bottom:1px solid #dbe6dd}
+.cb-climb-title small{display:block;color:#567963;font-size:.71rem;font-weight:800;letter-spacing:.12em}
+.cb-climb-title h1{color:#193e2e;font:800 clamp(28px,3.5vw,52px)/1.06 'Bricolage Grotesque',sans-serif;letter-spacing:-.05em;overflow-wrap:anywhere;margin:8px 0 12px}
+.cb-climb-title p{max-width:60ch;line-height:1.6;color:#4e6556;margin:0}
+.cb-climb-crumbs{font-size:.82rem;line-height:1.8;overflow-wrap:anywhere;color:#4c6c5b;padding-bottom:10px}
+.cb-climb-crumbs a,.cb-climb-section a{color:#136342;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.cb-climb-section{margin:18px 0 24px;scroll-margin-top:75px}
+.cb-climb-section h2{font:800 clamp(19px,2vw,27px)/1.15 'Bricolage Grotesque',sans-serif;color:#173d2a;margin:0 0 15px}
+.cb-climb-section h3{font-size:1rem;color:#254d38;margin:16px 0 9px}
+.cb-climb-section p{font-size:.9rem;line-height:1.6;color:#526a59}
+.cb-climb-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0}
+.cb-climb-facts>div{padding:12px 14px;min-width:0;border-radius:9px;border:1px solid #dfebe2;background:#f7faf7}
+.cb-climb-facts dt{font-size:.74rem;color:#667a6d}
+.cb-climb-facts dd{margin:5px 0 0;font-weight:780;font-size:1rem;color:#1d4933;overflow-wrap:anywhere}
+.cb-climb-facts small{display:block;color:#718176;font-size:.69rem;line-height:1.45;margin-top:5px}
+.cb-climb-routes,.cb-climb-links{padding:0;margin:8px 0 22px;list-style:none}
+.cb-climb-routes li,.cb-climb-links li{padding:8px 4px;border-bottom:1px solid #e2e9e2;display:flex;gap:8px 12px;flex-wrap:wrap;align-items:baseline;font-size:.85rem}
+.cb-climb-routes a,.cb-climb-links a{flex:1 1 140px;min-width:0}
+.cb-climb-routes span{font-weight:750;color:#224d37}
+.cb-climb-routes small,.cb-climb-links small{color:#6d786d}
+.cb-climb-warning{padding:10px 12px;border-left:2px solid #8fae8d;background:#f5f8f3;color:#526651;font-size:.8rem;line-height:1.6}
+.cb-climb-dossier-map{min-width:0}
+.cb-climb-not-found{padding:36px clamp(16px,4vw,56px);min-height:65vh}
+.cb-climb-not-found h1{font:800 2rem 'Bricolage Grotesque',sans-serif}
+.cb-climb-dossier-main code{overflow-wrap:anywhere}
+@media (max-width:900px){
+  .cb-climb-dossier-workspace{display:flex;flex-direction:column-reverse;min-height:unset}
+  .cb-climb-dossier-main{width:100%;overflow:visible;padding:18px clamp(14px,4vw,25px) 45px}
+  .cb-climb-dossier-map{width:100%;height:290px;min-height:290px}
+  .cb-climb-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:480px){
+  .cb-climb-facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .cb-climb-facts dd{font-size:.9rem}
+  .cb-climb-dossier-map{height:245px;min-height:245px}
+}
