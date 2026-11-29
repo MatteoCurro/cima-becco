@@ -123,6 +123,26 @@ jobs:
           python -m unittest discover -s tests -p 'test_import_dbt_official_stages_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_cai_stage_v1.py' -v
           python -m compileall -q scripts/assemble_treks.py
+      - name: Temporary live Alta Via 9 editorial evidence pilot
+        run: |
+          python - <<'PY'
+          import json,sys
+          sys.path.insert(0,"scripts")
+          from import_trekking_stage_gpx_v1 import fetch
+          from import_alta_via_9_independent_v1 import run
+          records,issues=run(fetch)
+          rows=records.get("alta-via-dolomiti-9",[])
+          print("AV9 LIVE SOURCED",json.dumps({
+            "indexed":len(rows),
+            "G1":sum(bool(r.get("detailVerified")) for r in rows),
+            "transfers":sum(bool(r.get("sourceTransferRequired")) for r in rows),
+            "gpx":sum(bool(r.get("gpxUrl")) for r in rows),
+            "issues":issues,
+            "sourceRows":[{"n":r["number"],"from":r["from"],"to":r["to"],
+                          "minutes":r.get("reportedDurationMinutes"),"grade":r.get("reportedDifficulty")}
+                         for r in rows[:3]]},ensure_ascii=False))
+          assert len(rows)==21 and sum(bool(r.get("detailVerified")) for r in rows)>=16
+          PY
       - name: Real pilot against every existing route shard (no Overpass)
         run: |
           mkdir -p build/trekking
