@@ -22,6 +22,7 @@ export interface ClimbingOpenBetaRoute {
   id:string;name:string|null;gradesReported:Record<string,string>;
   parentSourceId:null;parentIdentityVerified:false;sourceUrl:string;
   lengthM:number|null;boltsCountReported:number|null;
+  point:{lat:number;lng:number}|null;
   qualityGate:'G0';seoIndexable:false;
   sourceLocationLabels:Record<string,string|null>;
 }
