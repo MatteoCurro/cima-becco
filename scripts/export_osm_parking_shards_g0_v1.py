@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create countrywide 0.5-degree static parking shards from the verified G0 index.
+"""Create countrywide 0.25-degree static parking shards from the verified G0 index.
 
 This exports candidate POI coordinates, not permitted access, live availability,
 parking-to-trailhead relationships or verified navigation destinations.
@@ -15,7 +15,7 @@ from pathlib import Path
 import sqlite3
 
 SCHEMA = "cimabecco.osm-parking-public-projection.g0.v1"
-CELL_DEGREES = 0.5
+CELL_DEGREES = 0.25
 
 
 def cell(lat: float, lng: float) -> str:
