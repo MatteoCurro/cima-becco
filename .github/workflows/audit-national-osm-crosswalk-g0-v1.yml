@@ -1,0 +1,105 @@
+name: Crosswalk national OSM index against existing Atlas source catalogs (G0)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/osm-national-crosswalk-audit-g0-v1
+    paths:
+      - scripts/audit_national_osm_crosswalk_g0_v1.py
+      - tests/test_audit_national_osm_crosswalk_g0_v1.py
+      - docs/OSM_NATIONAL_CROSSWALK_G0_V1.md
+      - .github/workflows/audit-national-osm-crosswalk-g0-v1.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: osm-national-crosswalk-g0-pilot
+  cancel-in-progress: false
+
+jobs:
+  crosswalk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      GH_TOKEN: ${{ github.token }}
+      INDEX_TAG: geofabrik-italy-index-g0-20261129
+      OUTPUT_TAG: geofabrik-italy-crosswalk-g0-20261129
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate exact source ID extraction offline
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_audit_national_osm_crosswalk_g0_v1.py' -v
+          python -m compileall -q scripts/audit_national_osm_crosswalk_g0_v1.py
+      - name: Restore and verify national index release (without reprocessing Geofabrik)
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq zstd sqlite3
+          mkdir -p build/osm-national-crosswalk/source
+          gh release download "$INDEX_TAG" --repo "$GITHUB_REPOSITORY" \
+            --dir build/osm-national-crosswalk/source
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          root=Path("build/osm-national-crosswalk/source")
+          manifest=json.loads((root/"index-manifest.json").read_text())
+          if manifest.get("schema")!="cimabecco.osm-national-source-index-release.g0.v1":
+              raise SystemExit("Unknown index manifest schema")
+          allhash=hashlib.sha256()
+          size=0
+          with (root/"index.sqlite.zst").open("xb") as destination:
+              for i,item in enumerate(manifest["parts"]):
+                  name=item["name"]
+                  if name!=f"italy-outdoor-index-g0.sqlite.zst.part-{i:03d}":
+                      raise SystemExit("Unexpected index chunk order")
+                  b=(root/name).read_bytes()
+                  if len(b)!=item["sizeBytes"] or hashlib.sha256(b).hexdigest()!=item["sha256"]:
+                      raise SystemExit("Index chunk checksum mismatch")
+                  destination.write(b)
+                  size+=len(b)
+                  allhash.update(b)
+          if size!=manifest["derivedSizeBytes"] or allhash.hexdigest()!=manifest["derivedSha256"]:
+              raise SystemExit("Reassembled index checksum mismatch")
+          print("Verified existing national G0 index:",size,"bytes")
+          PY
+          zstd -d -q build/osm-national-crosswalk/source/index.sqlite.zst \
+            -o build/osm-national-crosswalk/national.sqlite
+          sqlite3 build/osm-national-crosswalk/national.sqlite 'PRAGMA integrity_check;' | grep -Fx ok
+          rm -rf build/osm-national-crosswalk/source
+      - name: Crosswalk previously imported catalog source IDs without name matching
+        run: |
+          set -euo pipefail
+          python scripts/audit_national_osm_crosswalk_g0_v1.py \
+            --index build/osm-national-crosswalk/national.sqlite \
+            --out build/osm-national-crosswalk/report.json
+          jq -e '
+            .schema == "cimabecco.osm-national-crosswalk-audit.g0.v1"
+            and .quality.gate == "G0"
+            and .quality.canonicalEntityMergePerformed == false
+            and .quality.seoIndexable == false
+            and .totals.catalogs == 7
+            and .totals.uniqueOsmReferences > 0
+            and .totals.matchedExactSourceKeys > 0
+          ' build/osm-national-crosswalk/report.json
+          rm build/osm-national-crosswalk/national.sqlite
+      - name: Release immutable read-only comparison report
+        run: |
+          set -euo pipefail
+          if gh release view "$OUTPUT_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Existing report release; do not mutate."
+            exit 0
+          fi
+          gh release create "$OUTPUT_TAG" \
+            build/osm-national-crosswalk/report.json \
+            --repo "$GITHUB_REPOSITORY" --target main \
+            --title "CimaBecco × OSM Italia — crosswalk G0 (20261129)" \
+            --notes "Exact OSM kind+ID only. No G1/G2 entity merge, routing or SEO. Unindexed source keys require review; see report.json." \
+            --prerelease --latest=false
+          gh release view "$OUTPUT_TAG" --repo "$GITHUB_REPOSITORY" --json assets \
+            --jq '.assets[] | select(.name=="report.json") | .size' | grep -E '^[1-9][0-9]*$'
