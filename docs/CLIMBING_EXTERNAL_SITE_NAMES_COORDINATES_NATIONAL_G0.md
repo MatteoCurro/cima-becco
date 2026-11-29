@@ -2,6 +2,8 @@
 
 **Decisione:** 29/11/2026 — una singola esecuzione nazionale, read-only, senza micro-batch manuali.
 
+**Aggiornamento successivo della politica di riutilizzo (29/11/2026):** il titolare di Cima Becco dichiara di avere verificato personalmente la licenza di crag.guide e **conferma che possiamo riutilizzarne il catalogo**. Questa decisione è ora recepita nella Bibbia §13 e nel [piano di chiusura](CLIMBING_SITE_ROUTE_COMPLETION_PLAN_20261129.md); **supera l'originario blocco prudenziale sul riuso dei dati** descritto qui sotto, che resta documentato soltanto come stato storico del precedente snapshot G0. I vecchi artefatti e il loro flag di origine non vengono riscritti retroattivamente; il nuovo importer versionato dovrà dichiarare la provenienza e il titolo d'uso recepito. I diritti delle singole fotografie e topo si gestiscono per media.
+
 ## Fonti verificate prima dell'implementazione
 
 - **Geofabrik OSM Italia**, snapshot `geofabrik-italy-20261129` già archiviato e indice `geofabrik-italy-index-g0-20261129`. Fonte primaria geografica ODbL, 6.421 record OpenClimbing/OSM tra aree, crag, route e route_top, da non eliminare.
