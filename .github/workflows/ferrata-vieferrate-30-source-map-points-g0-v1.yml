@@ -1,0 +1,78 @@
+name: Stage authored 30 VieFerrate G0 map-reference points
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feat/ferrata-vieferrate-30-source-reference-map-g0-v1
+    paths:
+      - scripts/stage_vieferrate_30_source_map_references_g0_v1.py
+      - tests/test_stage_vieferrate_30_source_map_references_g0_v1.py
+      - .github/workflows/ferrata-vieferrate-30-source-map-points-g0-v1.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ferrata-vieferrate-30-source-map-points-g0-v1
+  cancel-in-progress: false
+
+jobs:
+  stage-g0-source-map-points:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      INPUT_TAG: ferrata-vieferrate-source-linked-maps-g0-20261129
+      OUTPUT: public/data/atlas/ferrata-vieferrate-30-source-reference-points-g0-v1.geojson
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preserve 249 source IDs and reject invented pins, G1/G2 or technical entrances
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_stage_vieferrate_30_source_map_references_g0_v1.py' -v
+          python -m compileall -q scripts/stage_vieferrate_30_source_map_references_g0_v1.py
+      - name: Retrieve only factual original Google Maps link coordinates
+        run: |
+          set -euo pipefail
+          mkdir -p build/ferrata-linked-source-maps
+          gh release download "$INPUT_TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern vieferrate-source-linked-map-refs-g0-v1.json \
+            --dir build/ferrata-linked-source-maps
+      - name: Stage minimal source-only G0 GeoJSON, never original Google map tiles
+        run: |
+          set -euo pipefail
+          python scripts/stage_vieferrate_30_source_map_references_g0_v1.py \
+            --source-links build/ferrata-linked-source-maps/vieferrate-source-linked-map-refs-g0-v1.json \
+            --out "$OUTPUT"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('public/data/atlas/ferrata-vieferrate-30-source-reference-points-g0-v1.geojson')
+          j=json.loads(p.read_text())
+          assert j['type']=='FeatureCollection'
+          assert j['qualityGate']=='G0' and j['routingAllowed'] is False
+          assert j['sourceDocumentCount']==249 and len(j['features'])==30
+          assert len({f['properties']['sourceId'] for f in j['features']})==30
+          assert all(f['properties']['qualityGate']=='G0'
+                     and not f['properties']['samePhysicalFerrataVerified']
+                     and not f['properties']['routingAllowed']
+                     and 'NOT_technical_entry' in f['properties']['geoRole']
+                     for f in j['features'])
+          print('VIEFERRATE_30_SOURCE_MAP_POINTS_G0',p.stat().st_size,'bytes')
+          PY
+      - name: Commit only minimal 30-point factual source GeoJSON on feature branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$OUTPUT"
+          if git diff --cached --quiet; then
+            echo "No delta to existing source-only map reference points"
+            exit 0
+          fi
+          git commit -m "data(ferrata): stage 30 original VieFerrate source-linked map pins G0"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
