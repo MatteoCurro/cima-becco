@@ -16,6 +16,9 @@ on:
       - scripts/import_frassati_pastori_v1.py
       - scripts/import_perimetro_sat_pdf_v1.py
       - scripts/import_via_alpina_116_v1.py
+      - scripts/import_av9_independent_v1.py
+      - scripts/trekking_alta_via_9_source_editions_v1.json
+      - tests/test_import_av9_independent_v1.py
       - scripts/trekking_via_alpina_independent_edition_v1.json
       - tests/test_import_via_alpina_116_v1.py
       - scripts/trekking_perimetro_sat_pdf_sources_v1.json
@@ -66,6 +69,9 @@ on:
       - scripts/import_frassati_pastori_v1.py
       - scripts/import_perimetro_sat_pdf_v1.py
       - scripts/import_via_alpina_116_v1.py
+      - scripts/import_av9_independent_v1.py
+      - scripts/trekking_alta_via_9_source_editions_v1.json
+      - tests/test_import_av9_independent_v1.py
       - scripts/trekking_via_alpina_independent_edition_v1.json
       - tests/test_import_via_alpina_116_v1.py
       - scripts/trekking_perimetro_sat_pdf_sources_v1.json
@@ -127,6 +133,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_import_frassati_pastori_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_perimetro_sat_pdf_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_via_alpina_116_v1.py' -v
+          python -m unittest discover -s tests -p 'test_import_av9_independent_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_dbt_official_stages_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_cai_stage_v1.py' -v
           python -m compileall -q scripts/assemble_treks.py
