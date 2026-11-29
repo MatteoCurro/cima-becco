@@ -32,7 +32,8 @@ jobs:
           python -m unittest discover -s tests -p 'test_reconcile_cai_office_geopoints_v1.py' -v
   publicly-rendered-pilot:
     needs: offline
-    runs-on: ubuntu-latest
+    # Playwright Chromium 1.56 requires Ubuntu 24.04; ubuntu-latest moved to 26.04.
+    runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
