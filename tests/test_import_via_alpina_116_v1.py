@@ -92,7 +92,8 @@ class ViaAlpinaStages(unittest.TestCase):
                    b'<script nonce="example">window.location.reload()</script>'
                    b'<title>One moment, please...</title></head></html>')
         self.assertTrue(va.looks_like_upstream_js_challenge(challenge))
-        prior=va.source_stages(current_source_html(),CONF)
+        prior=[{**stage,"sourceLastVerifiedOn":"2025-01-01"}
+               for stage in va.source_stages(current_source_html(),CONF)]
         result,issues=va.run(lambda _:challenge,cached={"via-alpina":prior})
         self.assertEqual(len(result["via-alpina"]),116)
         self.assertTrue(issues)
