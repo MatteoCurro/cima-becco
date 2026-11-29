@@ -29,8 +29,12 @@ def distinctive(raw):
 def same_place(source,actual):
     expected=distinctive(source);other=distinctive(actual)
     # "Nago" is shorthand for "Torbole-Nago" in the official regional card.
-    if len(expected)==1 and expected[0]=="nago":
-        return "nago" in other
+    # The APT heading says Torbole-Nago, while some original tour cards
+    # shorten this exact locality to Nago; accept the alias symmetrically,
+    # but do not match another unrelated village in the same province.
+    if ((expected==["nago"] and set(other)=={"torbole","nago"}) or
+            (other==["nago"] and set(expected)=={"torbole","nago"})):
+        return True
     return bool(expected and all(x in other for x in expected))
 
 class Headers(HTMLParser):
