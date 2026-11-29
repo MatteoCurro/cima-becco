@@ -160,6 +160,7 @@ def enrich(source: Path, wiki_db: Path, out: Path, report_path: Path, parking_db
         raise ValueError("Source dictionary is incomplete or duplicated")
     if parking_db is not None:
         merge_parking_key_observations(doc, parking_db)
+    full_observed_keys = {item["key"] for item in doc["keys"]}
     documented = wiki_description_index(wiki_db)
     added_keys = 0
     added_tags = 0
@@ -180,8 +181,14 @@ def enrich(source: Path, wiki_db: Path, out: Path, report_path: Path, parking_db
             if value_wiki:
                 item["wikiDocumentation"] = value_wiki
                 added_tags += 1
-    if {row["key"] for row in doc["keys"]} != original_keys:
+    if {row["key"] for row in doc["keys"]} != full_observed_keys or not original_keys.issubset(full_observed_keys):
         raise ValueError("Wiki enrichment altered observed source keys")
+    doc["semanticReviewedKeyCount"] = sum(
+        row["semanticStatus"] == "wiki_curated" for row in doc["keys"]
+    )
+    doc["unreviewedKeyCount"] = sum(
+        row["semanticStatus"] != "wiki_curated" for row in doc["keys"]
+    )
     doc["schema"] = SCHEMA
     doc["wikiSource"] = {
         "source": "Taginfo Wiki data (OSM Wiki Key:/Tag: pages)",
