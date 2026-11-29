@@ -93,6 +93,31 @@ class IndependentSiteTests(unittest.TestCase):
         links=institutional_contact_links(html,"https://www.caipadova.it/")
         self.assertEqual(links,["https://www.caipadova.it/contatti/","https://www.caipadova.it/chi-siamo"])
 
+    def test_national_previous_https_proofs_survive_transient_source_outage(self):
+        g0={"organizations":[record(i) for i in range(533)]}
+        shards=[{"schemaVersion":"CAI_G1_INDEPENDENT_SITE_SHARD_V1",
+                 "publishAllowed":False, "sourceCount":min(50,533-offset),
+                 "records":[{"organizationId":f"org:cai:sezione:{i}",
+                             "evidence":None,"status":"site_unavailable_review"}
+                            for i in range(offset,min(offset+50,533))]}
+                for offset in range(0,533,50)]
+        baseline={
+            "organizations":[
+                {"organizationId":"org:cai:sezione:0","identityVerified":True,
+                 "headOfficeConfirmed":True,"officialSiteVerified":True,
+                 "sourceUrl":"https://www.caipadova.it/"},
+                {"organizationId":"org:cai:sezione:1","identityVerified":True,
+                 "headOfficeConfirmed":True,"officialSiteVerified":True,
+                 "sourceUrl":"http://www.caipadova.it/"}
+            ]
+        }
+        result=aggregate(g0,shards,baseline)
+        self.assertEqual(result["report"]["previousIndependentEvidenceRetained"],1)
+        self.assertEqual(result["report"]["previousHttpWitnessesNotPromoted"],1)
+        self.assertEqual(result["report"]["totalEvidenceRecords"],1)
+        self.assertEqual(result["report"]["awaitingG1Review"],532)
+        self.assertFalse(result["report"]["publishAllowed"])
+
     def test_national_aggregation_gate(self):
         g0={"organizations":[record(i) for i in range(533)]}
         parts=[{"schemaVersion":"CAI_G1_INDEPENDENT_SITE_SHARD_V1",
