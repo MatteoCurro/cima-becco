@@ -12,7 +12,7 @@
     "providedDocumentUrl": "https://drive.google.com/file/d/15JcCb4ExUJfr3feuZt-JGpAtORE9dTI8/view",
     "classificationDateNotCurrent": "2016-06-22"
   },
-  "description": "Exactly 28 historical regional equipped trail rows, separate from 54 historical ferrata rows in Annex C. Start/end and trail numbers are source text, NOT technical entry/exit, current legal status or routing edges. All G0 source facts, not copyright-protected narrative/media.",
+  "description": "Exactly 28 historical regional equipped trail rows, separate from 54 historical ferrata rows in Annex C. Start/end and trail numbers are source text, NOT technical entry/exit, current legal status or routing edges. All G0 source facts, not copyright-protected narrative/media. Row 25 (Simone Clap) massif not resolvable with certainty from extracted columns; left null rather than inferred.",
   "records": [
     {
       "sourceRegistryId": "veneto:2016:equipped_trail:01",
@@ -404,7 +404,7 @@
       "provinceOriginal": "BL",
       "trailNumberOriginal": "sn",
       "nameOriginal": "Simone Clap",
-      "mountainGroupOriginal": "Sappada",
+      "mountainGroupOriginal": null,
       "municipalityOriginal": "Sappada",
       "startAsText": "Passo dell’Arco – da sent. 317",
       "endAsText": "Creton dell’Arco",
@@ -412,7 +412,8 @@
       "current2026ClassificationVerified": false,
       "actualTechnicalEntryExitVerified": false,
       "exactAtlasEntityMatched": false,
-      "routingAllowed": false
+      "routingAllowed": false,
+      "mountainGroupFromTextUncertain": true
     },
     {
       "sourceRegistryId": "veneto:2016:equipped_trail:26",
