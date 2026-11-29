@@ -16,6 +16,8 @@ on:
       - .github/workflows/release-climbing-route-rich-g0-v1.yml
       # Refresh the FULL Italian source after an additive metadata importer change.
       - scripts/import_openclimbing_inventory_g0_v1.py
+      # Existing CC0 Italy Parquet gets a full refresh on safe new fact columns.
+      - scripts/import_openbeta_route_catalog_v1.py
   workflow_dispatch:
   schedule:
     - cron: '29 4 * * 3'
