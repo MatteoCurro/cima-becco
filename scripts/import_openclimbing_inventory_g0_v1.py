@@ -30,7 +30,13 @@ else:
 
 CHANNEL="CLIMBING_OSM_COMPLETE_SOURCE_INVENTORY_G0_V1"
 SOURCE_KINDS=("area","crag","route","route_top")
-TAG_HINT=re.compile(r"^(?:wikidata|wikipedia|website|url|ref(?::[a-zA-Z0-9_:-]+)?|climbing:[a-zA-Z0-9_:-]+)$")
+# Only public, factual OSM tags useful for rock climbing; never notes,
+# user IDs, freeform route descriptions, route maps, or copyrighted topos.
+TAG_HINT=re.compile(
+    r"^(?:wikidata|wikipedia|website|url|ref(?::[a-zA-Z0-9_:-]+)?"
+    r"|climbing:[a-zA-Z0-9_:-]+"
+    r"|rock|ele|height|natural|geological|access|access:conditional)$"
+)
 GRADE_TAG=re.compile(r"^climbing:grade:[a-zA-Z0-9_-]+$")
 
 
@@ -222,6 +228,39 @@ def build_inventory(rows, checked_at):
     return release,report
 
 
+def merge_additive_source_tags(old, fresh):
+    """Import additional factual tags for identical OSM identity/facts.
+
+    Changed values and parent evidence remain in the review queue. A newly
+    whitelisted tag does not require manually editing thousands of records.
+    """
+    volatile={"sourceCheckedAt","sourceTagsCheckedAt","originalSourceTags",
+              "sourceGradeVariants"}
+    if ({k:v for k,v in old.items() if k not in volatile}
+            != {k:v for k,v in fresh.items() if k not in volatile}):
+        return None
+    old_tags=old.get("originalSourceTags",{})
+    new_tags=fresh.get("originalSourceTags",{})
+    old_grades=old.get("sourceGradeVariants",{})
+    new_grades=fresh.get("sourceGradeVariants",{})
+    if not all(isinstance(v,dict) for v in
+               (old_tags,new_tags,old_grades,new_grades)):
+        return None
+    # The same tag changing value is a real data update, not a free addition.
+    if (any(key in new_tags and new_tags[key]!=value
+            for key,value in old_tags.items())
+            or any(key in new_grades and new_grades[key]!=value
+                   for key,value in old_grades.items())):
+        return None
+    extra={k:v for k,v in new_tags.items() if k not in old_tags}
+    if not extra:return old
+    merged={**old,
+            "originalSourceTags":dict(sorted({**old_tags,**extra}.items())),
+            "sourceGradeVariants":dict(sorted({**old_grades,**new_grades}.items())),
+            "sourceTagsCheckedAt":fresh.get("sourceCheckedAt")}
+    return merged
+
+
 def preserve_previous(current, previous):
     if previous is None:return current,{"previousRetained":0,"changedHeldForReview":[]}
     if (previous.get("releaseChannel")!=CHANNEL
@@ -239,18 +278,26 @@ def preserve_previous(current, previous):
         before[r["id"]]=r
     merged=dict(before)
     held=[]
+    enriched=[]
     for r in current["records"]:
         old=before.get(r["id"])
         if old is None:
             merged[r["id"]]=r
         elif signature(old)!=signature(r):
-            held.append({"id":r["id"],"reason":"changed_source_fields_or_parent_links"})
+            extension=merge_additive_source_tags(old,r)
+            if extension is not None:
+                merged[r["id"]]=extension
+                if extension is not old:enriched.append(r["id"])
+            else:
+                held.append({"id":r["id"],"reason":"changed_source_fields_or_parent_links"})
     records=[merged[k] for k in sorted(merged)]
     current["records"]=records
     current["recordCount"]=len(records)
     current["sourceTypeCounts"]=dict(sorted(Counter(r["sourceKind"] for r in records).items()))
     if records==prior:current["generatedAt"]=previous["generatedAt"]
-    return current,{"previousRetained":len(prior),"changedHeldForReview":held}
+    return current,{"previousRetained":len(prior),
+                    "sourceTagsSafelyExtended":len(enriched),
+                    "changedHeldForReview":held}
 
 
 def run(source, *, output, audit_output, checked_at=None, previous_path=None,minimum=100):
