@@ -15,14 +15,6 @@
   },
   {
     "tipo": "sezione",
-    "codice": "9220005",
-    "expectedName": "VENEZIA",
-    "evidenceUrl": "https://www.cai.it/wp-content/uploads/2024/11/Impaginato-Bilancio-WEB-pagine-singole.pdf",
-    "historicalReferenceYear": 2023,
-    "note": "Published CAI code; current identity must match the official keyed CAI response"
-  },
-  {
-    "tipo": "sezione",
     "codice": "9220004",
     "expectedName": "VICENZA",
     "evidenceUrl": "https://www.cai.it/wp-content/uploads/2024/11/Impaginato-Bilancio-WEB-pagine-singole.pdf",
@@ -33,6 +25,14 @@
     "tipo": "sezione",
     "codice": "9220003",
     "expectedName": "VERONA",
+    "evidenceUrl": "https://www.cai.it/wp-content/uploads/2024/11/Impaginato-Bilancio-WEB-pagine-singole.pdf",
+    "historicalReferenceYear": 2023,
+    "note": "Published CAI code; current identity must match the official keyed CAI response"
+  },
+  {
+    "tipo": "sezione",
+    "codice": "9220005",
+    "expectedName": "VENEZIA",
     "evidenceUrl": "https://www.cai.it/wp-content/uploads/2024/11/Impaginato-Bilancio-WEB-pagine-singole.pdf",
     "historicalReferenceYear": 2023,
     "note": "Published CAI code; current identity must match the official keyed CAI response"
@@ -55,16 +55,16 @@
   },
   {
     "tipo": "sezione",
-    "codice": "9220055",
-    "expectedName": "MIRANO",
+    "codice": "9220052",
+    "expectedName": "ODERZO",
     "evidenceUrl": "https://www.cai.it/wp-content/uploads/2024/11/Impaginato-Bilancio-WEB-pagine-singole.pdf",
     "historicalReferenceYear": 2023,
     "note": "Published CAI code; current identity must match the official keyed CAI response"
   },
   {
     "tipo": "sezione",
-    "codice": "9220052",
-    "expectedName": "ODERZO",
+    "codice": "9220055",
+    "expectedName": "MIRANO",
     "evidenceUrl": "https://www.cai.it/wp-content/uploads/2024/11/Impaginato-Bilancio-WEB-pagine-singole.pdf",
     "historicalReferenceYear": 2023,
     "note": "Published CAI code; current identity must match the official keyed CAI response"
