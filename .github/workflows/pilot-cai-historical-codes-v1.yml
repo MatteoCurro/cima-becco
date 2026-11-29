@@ -1,0 +1,59 @@
+name: Pilot - CAI published historical section codes v1
+on:
+  pull_request:
+    paths:
+      - 'scripts/discover_cai_social_report_codes_v1.py'
+      - 'tests/test_discover_cai_social_report_codes_v1.py'
+      - '.github/workflows/pilot-cai-historical-codes-v1.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cai-historical-code-pilot-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  discovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline source parser guards
+        run: |
+          python -m py_compile scripts/discover_cai_social_report_codes_v1.py
+          python -m unittest discover -s tests -p 'test_discover_cai_social_report_codes_v1.py' -v
+      - name: Confirm PDF text extraction utility
+        run: |
+          if ! command -v pdftotext; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq poppler-utils
+          fi
+      - name: Read source-published 2023 CAI codes (no current identity inference)
+        run: |
+          python scripts/discover_cai_social_report_codes_v1.py \
+            --limit 600 --output build/cai-historical-code-v1/discovery.json
+      - name: Validate historical-only staging
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('build/cai-historical-code-v1/discovery.json').read_text())
+          assert d['publishable'] is False
+          assert d['sourceYear']==2023
+          assert d['nationalCurrentCoverageVerified'] is False
+          assert d['subsectionsCoverageVerified'] is False
+          assert d['quality']['looksNational'],d['quality']
+          assert d['quality']['includesPadovaCode']
+          assert len(d['candidates'])>=300
+          print('Verified historical-only code discovery count:',len(d['candidates']))
+          PY
+      - name: Upload historical candidate registry for audit only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cai-historical-codes-2023-review
+          path: build/cai-historical-code-v1/
+          if-no-files-found: warn
+          retention-days: 7
