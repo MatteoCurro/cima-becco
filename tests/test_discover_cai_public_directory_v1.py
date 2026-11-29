@@ -86,6 +86,23 @@ class OfficialDirectoryTests(unittest.TestCase):
         self.assertEqual(doc["parsedCandidateCount"], 2)
         self.assertEqual(len(doc["quality"]["collisions"]), 1)
 
+    def test_special_national_section_aga_is_candidate_not_ignored(self):
+        html = """<h1>Sezioni e sottosezioni</h1>
+        <section><h2>Assoc.guide Alpine Ital.</h2>
+        <p>location_on Via Errico Petrella, 19 Milano (MI) 20124</p>
+        <p>mail a.g.a.i@cai.it</p>
+        <a href="https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/scheda/agai/">Dettagli</a>
+        </section>"""
+        doc = parse_html(html, checked_at=NOW)
+        self.assertEqual(len(doc["entities"]), 1)
+        x = doc["entities"][0]
+        self.assertEqual(x["name"], "Associazione Guide Alpine Italiane")
+        self.assertEqual(x["officialLabel"], "Assoc.guide Alpine Ital.")
+        self.assertEqual(x["organizationScopeCandidate"], "national")
+        self.assertEqual(x["subtypeCandidate"], "cai_section")
+        self.assertIsNone(x["sourceIds"]["cai"])
+        self.assertFalse(x["quality"]["publishable"])
+
     def test_no_visible_cards_fails_discovery_gate(self):
         doc = parse_html("<h1>Sezioni e sottosezioni</h1><p>528 risultati</p>",
                          checked_at=NOW)
