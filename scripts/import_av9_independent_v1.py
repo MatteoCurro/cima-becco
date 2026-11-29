@@ -61,7 +61,7 @@ def parse_source(raw,conf,checked_on=None):
         grade=GRADE.search(panel)
         difficulty=clean(grade.group(1)) if grade else None
         # Source stage 1 is access/transfer by bus, not a walking GPX.
-        technical=bool(duration is not None or ascent is not None or descent is not None)
+        technical=bool(duration is not None and (ascent is not None or descent is not None))
         source_id=f"AV9ED {n:02d}"
         detailed=bool(start and end and norm(start)!=norm(end) and technical and n>1)
         result={
