@@ -1,0 +1,74 @@
+name: Climbing - Garda Trentino official crags G0 pilot
+
+on:
+  pull_request:
+    paths:
+      - scripts/import_gardatrentino_climbing_g0_v1.py
+      - tests/test_import_gardatrentino_climbing_g0_v1.py
+      - docs/CLIMBING_GARDA_OFFICIAL_SOURCE_G0.md
+      - .github/workflows/pilot-gardatrentino-climbing-g0-v1.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: climbing-garda-official-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Source facts and editorial gate tests
+        run: |
+          python -m py_compile scripts/import_gardatrentino_climbing_g0_v1.py
+          python -m unittest discover -s tests -p test_import_gardatrentino_climbing_g0_v1.py -v
+
+  live-source-pilot:
+    needs: offline
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Retrieve exactly three previously observed official pages
+        run: |
+          python scripts/import_gardatrentino_climbing_g0_v1.py \
+            --ids 8631,8885,8676 \
+            --output build/garda-climbing-official-g0
+      - name: Assert no false source identity or canonical publication
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path("build/garda-climbing-official-g0")
+          records=json.loads((root/"normalized.json").read_text())["records"]
+          report=json.loads((root/"report.json").read_text())
+          assert len(records)==3 and report["normalizedG0"]==3,report
+          assert report["failureCount"]==0 and report["reviewCount"]==0,report
+          assert report["publishedG1"]==report["publishedG2"]==report["seoPagesCreated"]==0,report
+          assert all(r["quality"]["gate"]=="G0" and r["slug"] is None
+                     and r["geo"]["point"] is None
+                     and not r["quality"]["publishable"] and not r["quality"]["seoIndexable"]
+                     and not r["accessPointVerified"] and not r["routes"] and not r["media"]
+                     for r in records),records
+          assert {r["source"]["sourceId"] for r in records}=={
+            "gardatrentino:crag:8631","gardatrentino:crag:8885","gardatrentino:crag:8676"}
+          print(json.dumps(report,ensure_ascii=False))
+          PY
+      - name: Archive minimal facts, not copied page text
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: climbing-garda-official-source-g0
+          path: build/garda-climbing-official-g0/
+          if-no-files-found: warn
+          retention-days: 14
