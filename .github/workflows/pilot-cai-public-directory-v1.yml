@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'scripts/discover_cai_public_directory_v1.py'
+      - 'scripts/discover_cai_directory_all_pages_v1.py'
+      - 'tests/test_discover_cai_directory_all_pages_v1.py'
       - 'tests/test_discover_cai_public_directory_v1.py'
       - 'scripts/reconcile_cai_office_geopoints_v1.py'
       - 'tests/test_reconcile_cai_office_geopoints_v1.py'
@@ -29,6 +31,8 @@ jobs:
         run: |
           python -m py_compile scripts/discover_cai_public_directory_v1.py scripts/reconcile_cai_office_geopoints_v1.py
           python -m unittest discover -s tests -p 'test_discover_cai_public_directory_v1.py' -v
+          python -m py_compile scripts/discover_cai_directory_all_pages_v1.py
+          python -m unittest discover -s tests -p 'test_discover_cai_directory_all_pages_v1.py' -v
           python -m py_compile scripts/verify_cai_current_directory_v1.py
           python -m unittest discover -s tests -p 'test_verify_cai_current_directory_v1.py' -v
           python -m unittest discover -s tests -p 'test_reconcile_cai_office_geopoints_v1.py' -v
@@ -87,6 +91,25 @@ jobs:
           assert org[0]['sourceIds']['cai']=={'tipo':'sezione','codice':'9220001'}
           assert org[0]['identityEvidence']['sourceCodeFrom']=='current_CAI_public_directory'
           print('Official current CAI card → current CAI keyed G0 identity verified.')
+          PY
+      - name: Acquire the FULL public CAI paginated listing by normal site controls
+        run: |
+          python scripts/discover_cai_directory_all_pages_v1.py \
+            --max-pages 50 --delay-seconds 0.45 \
+            --output build/cai-public-directory-v1/current-full-directory.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          path=Path('build/cai-public-directory-v1/current-full-directory.json')
+          dataset=json.loads(path.read_text())
+          assert dataset['parsedCandidateCount']==dataset['reportedResultCount']
+          assert not dataset['hasUnloadedPages'],dataset['paginationEvidence']
+          assert dataset['quality']['explicitCaiCodes']==dataset['parsedCandidateCount']
+          assert dataset['paginationEvidence']['pagesVisited'] >= 2
+          assert dataset['paginationEvidence']['completeOfficialResultSetObserved'] is True
+          assert not dataset['publishable'] and not dataset['identityCoverageVerified']
+          print('Full official UI catalog (STAGING ONLY):',dataset['parsedCandidateCount'])
+          print('Pages visited:',dataset['paginationEvidence']['pagesVisited'])
           PY
       - name: Upload bounded institutional candidate evidence, never public deployment
         if: always()
