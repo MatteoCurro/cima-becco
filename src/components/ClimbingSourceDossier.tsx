@@ -244,7 +244,6 @@ function OsmBody({r,data,scene,places,onMapFocus}:{
   </>;
 }
 function OpenBetaBody({r,places}:{r:ClimbingOpenBetaRoute;places:readonly AlpinePlace[]}){
-  const name=r.name||'Via senza nome · '+r.id.replace('openbeta:climb:','');
   return <>
     <nav className="cb-climb-crumbs"><a href={import.meta.env.BASE_URL+'falesie/'}>Falesie</a> / OpenBeta</nav>
     <p className="cb-climb-return-to-index"><a href={import.meta.env.BASE_URL+'falesie/?view=vie'}>
@@ -272,15 +271,35 @@ function OpenBetaBody({r,places}:{r:ClimbingOpenBetaRoute;places:readonly Alpine
 export function ClimbingSourceDossier({data,kind,id,loading}:{
   data:ClimbingRichCatalogue;kind:EntityKind;id:string;loading:boolean;
 }){
+  const [places,setPlaces]=useState<AlpinePlace[]>(EMPTY_PLACES);
+  const [focusedSourceId,setFocusedSourceId]=useState(id);
+  useEffect(()=>{
+    let active=true;
+    void loadAlpinePlaces().then(result=>{if(active)setPlaces(result.places);});
+    return()=>{active=false;};
+  },[]);
+  useEffect(()=>setFocusedSourceId(id),[id]);
   const osm=data.inventory.records.find(r=>r.id===id);
   const ob=kind==='via'?data.openbeta.records.find(r=>r.id===id):null;
   const source=kind==='via'?(osm?.sourceKind==='route'?osm:null):
     osm&&(osm.sourceKind==='area'||osm.sourceKind==='crag')?osm:null;
+  const scene=useMemo(()=>buildClimbingDossierScene(data.inventory.records,id),
+    [data.inventory.records,id]);
   const point=source?{lat:source.lat,lng:source.lng}:ob?.point??null;
-  const name=source?osmName(source):ob?.name||'Via OpenBeta';
-  const mapPoints=useMemo<NaturalMapPoint[]>(()=>point?[{
-    slug:id,name,lat:point.lat,lng:point.lng,subtype:'crag',
-  }]:[],[point?.lat,point?.lng,id,name]);
+  const name=source?sourceName(source):ob?.name||'Via OpenBeta';
+  const mapPoints=useMemo<NaturalMapPoint[]>(()=>source?scene.mapPoints:
+    point?[{slug:id,name,lat:point.lat,lng:point.lng,subtype:'route'}]:[],
+    [source,scene.mapPoints,point?.lat,point?.lng,id,name]);
+  const focused=mapPoints.find(p=>p.slug===focusedSourceId);
+  const selectedPoint=focused??(point?{lat:point.lat,lng:point.lng,name,icon:'△'}:null);
+  const refuges=useMemo(()=>point?places
+    .filter(p=>p.kind==='rifugio'&&
+      Number.isFinite(p.lat)&&Number.isFinite(p.lng)&&
+      straightLineKm(point,p)<=25)
+    .sort((a,b)=>straightLineKm(point,a)-straightLineKm(point,b))
+    .slice(0,10):[],[places,point?.lat,point?.lng]);
+  const focusedRecord=focused?data.inventory.records.find(r=>r.id===focused.slug):null;
+  const focusIsDifferent=focusedRecord&&focusedRecord.id!==id;
   if(loading)return <div className="cb-climb-dossier"><SiteHeader sticky/>
     <main className="cb-climb-not-found"><h1>Caricamento della scheda…</h1></main></div>;
   if(!source&&!ob)return <div className="cb-climb-dossier"><SiteHeader sticky/>
@@ -292,14 +311,42 @@ export function ClimbingSourceDossier({data,kind,id,loading}:{
     <SiteHeader sticky/>
     <main className="cb-explore-workspace cb-climb-dossier-workspace">
       <article className="cb-explore-list cb-climb-dossier-main">
-        {source?<OsmBody r={source} data={data}/>:ob?<OpenBetaBody r={ob}/>:null}
+        {source?<OsmBody r={source} data={data} scene={scene} places={places}
+          onMapFocus={target=>setFocusedSourceId(target.id)}/>:
+          ob?<OpenBetaBody r={ob} places={places}/>:null}
       </article>
-      <section className="cb-explore-map-panel cb-climb-dossier-map" aria-label="Mappa del luogo">
-        <MapContextLabel kicker="ATLANTE · ARRAMPICATA" title="POSIZIONE." detail="Fonte G0 · non accesso tecnico"/>
-        {point?<AlpineAtlasMap places={EMPTY_PLACES} kind="borgo" naturalPoints={mapPoints}
-          selectedPoint={{lat:point.lat,lng:point.lng,name,icon:'△'}}
-          height="100%" caption="Posizione di fonte, non attacco della via"/>:
+      <section id="cb-climb-map-panel" className="cb-explore-map-panel cb-climb-dossier-map"
+        aria-label="Mappa della falesia e delle vie documentate">
+        <MapContextLabel kicker="ATLANTE · ARRAMPICATA" title="POSIZIONI."
+          detail={source&&scene.mappedRoutes.length>0
+            ?scene.mappedRoutes.length+' punti delle vie OSM · '+refuges.length+' rifugi vicini'
+            :'Punto di fonte G0, non attacco verificato'}/>
+        {point?<AlpineAtlasMap places={refuges} kind="rifugio"
+          onSelect={place=>window.location.assign(alpinePlaceLink(place))}
+          naturalPoints={mapPoints}
+          onNaturalSelect={item=>setFocusedSourceId(item.slug)}
+          selectedPoint={selectedPoint?{lat:selectedPoint.lat,lng:selectedPoint.lng,
+            name:selectedPoint.name,icon:'△'}:null}
+          height="100%" caption="Punti OSM delle vie, parete e rifugi vicini; non attacchi né soste verificate"/>:
           <p className="cb-climb-warning">La fonte non contiene coordinate valide.</p>}
+        {point&&<div className="cb-climb-map-key" aria-label="Legenda dei punti sulla mappa">
+          <span><FaIcon name="mountain" size={13}/> Falesia / area</span>
+          <span><FaIcon name="route" size={13}/> Vie di fonte OSM</span>
+          {refuges.length>0&&<span><FaIcon name="bed" size={13}/> Rifugi entro 25 km</span>}
+        </div>}
+        {focusIsDifferent&&<div className="cb-climb-map-selected" role="status">
+          <strong>{sourceName(focusedRecord)}</strong>
+          {focusedRecord.gradeReported&&<span>{focusedRecord.gradeReported}</span>}
+          <a href={climbingDossierHref(focusedRecord.sourceKind==='route'?'via':'luogo',
+            focusedRecord.id)}>
+            Apri {focusedRecord.sourceKind==='route'?'la via':'la falesia'}
+            <FaIcon name="arrow-right" size={13}/>
+          </a>
+        </div>}
+        <p className="cb-climb-map-disclaimer">I punti cartografati possono rappresentare
+          il centro di geometrie OSM, non la posizione precisa degli attacchi.
+          I tiri L1, L2 e le soste sono visualizzabili soltanto se georeferenziati
+          esplicitamente nella fonte: qui non vengono ricostruiti artificialmente.</p>
       </section>
     </main>
   </div><SiteFooter/></div>;
