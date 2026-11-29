@@ -170,7 +170,7 @@ class ComponentDocumentCrosswalkTests(unittest.TestCase):
         c=d["candidatePhysicalComponents"]
         self.assertTrue(any(x["officialTourReferenceDistanceKm"] is not None for x in c))
         self.assertTrue(all(not x["sameAsAtlasVerified"] for x in c))
-        self.assertTrue(all(x["sourceDocumentHasGeographicPoint"] for x in [d]))
+        self.assertTrue(all(x["sourceRecordHasGeographicPoint"] for x in [d]))
 
     def test_original_grade_conflicts_remain_original(self):
         c=next(c for c in self.output["originalOsmSourceComponents"]
