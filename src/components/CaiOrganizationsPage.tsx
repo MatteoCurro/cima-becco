@@ -20,7 +20,7 @@ type CaiCourseListing = {
 };
 type CaiBoardItem = {
   id: string; title: string; sourceUrl: string; category: 'news' | 'course_announcement' | 'activity_announcement';
-  publishedAt: string; startsAt?: string | null; endsAt?: string | null;
+  publishedAt?: string | null; publishedOn?: string | null; startsAt?: string | null; endsAt?: string | null;
 };
 type CaiOrganization = {
   id: string; kind: 'organization'; subtype: 'cai_section' | 'cai_subsection';
@@ -72,8 +72,8 @@ function verifiedVisuals(media: CaiMedia[] | undefined) {
 }
 function Board({ organization }: { organization: CaiOrganization }) {
   const articles = (organization.boardItems ?? [])
-    .filter(item => item.title && item.sourceUrl && item.publishedAt)
-    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+    .filter(item => item.title && item.sourceUrl && (item.publishedAt || item.publishedOn))
+    .sort((a, b) => (b.publishedAt || b.publishedOn || '').localeCompare(a.publishedAt || a.publishedOn || ''));
   const courses = (organization.courseListings ?? [])
     .filter(item => item.title && item.sourceUrl && /^\d{4}-\d{2}-\d{2}$/.test(item.startsOn))
     .sort((a, b) => a.startsOn.localeCompare(b.startsOn));
@@ -100,7 +100,7 @@ function Board({ organization }: { organization: CaiOrganization }) {
         href={item.sourceUrl} target="_blank" rel="noopener noreferrer">
         <span className="cb-atlas-kind">{boardType(item)}</span>
         <h3>{item.title}</h3>
-        <p className="cb-location-muted-note">Pubblicato il {stamp(item.publishedAt) ?? 'data da verificare'}</p>
+        <p className="cb-location-muted-note">Pubblicato il {item.publishedAt ? stamp(item.publishedAt) : (item.publishedOn ? stamp(item.publishedOn + 'T12:00:00Z') : null)}</p>
         {item.startsAt && <p className="cb-location-muted-note">
           Inizio previsto: {stamp(item.startsAt) ?? 'da verificare'}</p>}
         <span className="cb-atlas-card-go">APRI LA FONTE ↗</span>
