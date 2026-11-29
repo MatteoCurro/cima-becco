@@ -1,14 +1,14 @@
 {
   "schemaVersion": "cai-organizations-g1-g2-v1",
-  "generatedAt": "2026-11-29T14:08:17+00:00",
+  "generatedAt": "2026-11-29T14:14:45+00:00",
   "releaseChannel": "CAI_ORGANIZATIONS_G1_G2",
   "isPublished": true,
   "releaseAudit": {
     "scope": "verified_G1_noindex_plus_prior_G2",
     "publicationApproval": "national_533_G0_G1_independent_sources_v1",
     "sourceG0Count": 533,
-    "g1Noindex": 122,
-    "g2Indexable": 34,
+    "g1Noindex": 121,
+    "g2Indexable": 35,
     "g0HeldOutsidePublic": 377,
     "publishedOnlyVerifiedIdentity": true,
     "officeMapPointsApproved": 0,
@@ -5856,7 +5856,15 @@
       "events": [],
       "institutionalMedia": [],
       "media": [],
-      "textSources": [],
+      "textSources": [
+        {
+          "sourceUrl": "https://www.caivimercate.it/la-storia-del-cai-vimercate/",
+          "retrievedAt": "2026-11-29T14:11:19+00:00",
+          "textReuse": "original_editorial_synthesis",
+          "licence": "original_editorial",
+          "author": "Redazione Cima Becco"
+        }
+      ],
       "facts": {
         "regionalNameReported": {
           "value": "Lombardia",
@@ -5882,7 +5890,7 @@
         }
       },
       "factsAlternatives": [],
-      "history": null,
+      "history": "Il sito ufficiale della sezione documenta la fondazione nel 1946; la fonte storica è https://www.caivimercate.it/la-storia-del-cai-vimercate/.",
       "source": {
         "provider": "cai",
         "sourceId": "cai:sezione:9216048",
@@ -5892,15 +5900,16 @@
         "retrievedAt": "2026-11-29T08:06:06+00:00",
         "officialSiteUrl": "https://www.caivimercate.it/"
       },
-      "editorialStatus": "linked",
+      "editorialStatus": "enriched",
       "quality": {
-        "gate": "G1",
+        "gate": "G2",
         "identityVerified": true,
         "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
         "headOfficeVerified": true,
-        "seoIndexable": false,
+        "seoIndexable": true,
         "publishable": true,
-        "reviewRequired": false
+        "reviewRequired": false,
+        "sourceEditorialVerified": true
       },
       "identityEvidence": {
         "sourceCodeFrom": "current_CAI_public_directory",
@@ -5918,15 +5927,40 @@
       },
       "verifiedHomepage": {
         "url": "https://www.caivimercate.it/",
-        "checkedAt": "2026-11-29T11:09:32+00:00"
+        "checkedAt": "2026-11-29T14:11:19+00:00"
       },
-      "boardLinks": [],
+      "boardLinks": [
+        {
+          "kind": "activities",
+          "name": "Attività e programmi sezionali",
+          "url": "https://www.caivimercate.it/escursionismo-completo2027/",
+          "checkedAt": "2026-11-29T14:11:19+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "news",
+          "name": "Notizie della sezione",
+          "url": "https://www.caivimercate.it/articoli/",
+          "checkedAt": "2026-11-29T14:11:19+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "courses",
+          "name": "Corsi e formazione",
+          "url": "https://www.caivimercate.it/2026scuola-ronco-2/",
+          "checkedAt": "2026-11-29T14:11:19+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
       "boardItems": [],
       "courseListings": [],
       "mediaReview": [],
       "relationsReview": [],
       "boardReview": [],
-      "description": null
+      "description": "La sezione di Vimercate del Club Alpino Italiano risulta fondata nel 1946: l'anno indicato dall'anagrafe CAI trova riscontro nella documentazione storica pubblicata dal sito istituzionale della sezione. La sede legale dichiarata è in VIA TERRAGGIO PACE 7, VIMERCATE - 20871 (MB) - Italia, nel territorio amministrativo del Lombardia; l'indirizzo identifica la sede associativa, non un punto di accesso alla montagna. La consultazione del portale ufficiale consente di approfondire la storia dell'associazione e raggiungere le pagine dedicate a attività e programmi sezionali, notizie della sezione, corsi e formazione. Gli annunci e i programmi rimangono soggetti a modifiche: Cima Becco rinvia alle fonti aggiornate e non attribuisce alla sezione proprietà, gestione di rifugi o manutenzione di sentieri senza una prova specifica."
     },
     {
       "id": "org:cai:sezione:9216049",
