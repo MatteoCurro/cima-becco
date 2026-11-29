@@ -1,17 +1,17 @@
 import { describe,expect,it } from 'vitest';
 import actual from '../../public/data/atlas/ferrata-dossiers-v1.json';
-import { filteredFerrataRelease, publishableFerrata } from './ferrataRelease';
+import { filteredFerrataRelease, publishableFerrata, officialFerrataSource } from './ferrataRelease';
 
 function clone<T>(obj:T):T{return JSON.parse(JSON.stringify(obj)) as T;}
 const release=clone(actual);
 const first=clone(release.entities[0]);
 
 describe('Ferrate G1→G2 official-source release',()=>{
-  it('loads nine distinct documented official identities',()=>{
+  it('loads 17 documented official G2 identities across two providers',()=>{
     const rows=filteredFerrataRelease(release);
-    expect(rows).toHaveLength(9);
-    expect(new Set(rows.map(p=>p.slug)).size).toBe(9);
-    expect(new Set(rows.map(p=>p.sourceIds.valGardenaOutdoor)).size).toBe(9);
+    expect(rows).toHaveLength(17);
+    expect(new Set(rows.map(p=>p.slug)).size).toBe(17);
+    expect(new Set(rows.map(p=>p.sources[0].id)).size).toBe(17);
     expect(rows.every(p=>p.quality.gate==='G2'&&p.quality.identityGatePassed==='G1')).toBe(true);
   });
   it('rejects an arbitrary source as a false G2',()=>{
@@ -45,6 +45,17 @@ describe('Ferrate G1→G2 official-source release',()=>{
     expect(publishableFerrata({...first,reportedWholeTour:{
       ...first.reportedWholeTour,distanceKm:{...first.reportedWholeTour.distanceKm,
         sourceUrl:'https://example.com/fake',value:50}}})).toBe(false);
+  });
+  it('accepts only full first-party Garda Trentino dossiers and preserves two grade scales',()=>{
+    const entries=filteredFerrataRelease(release);
+    const tr=entries.filter(e=>e.sourceIds.visitTrentinoTour);
+    expect(tr).toHaveLength(8);
+    expect(tr.find(e=>e.slug==='rio-sallagoni')?.technicalDifficulty.sourceGradeVerbatim).toBe('C T6');
+    expect(tr.find(e=>e.slug==='colodri-colt')?.technicalDifficulty.sourceGradeVerbatim).toBe('A/B T5');
+    expect(tr.find(e=>e.slug==='fausto-susatti-cima-capi')?.documentedAlternativeTours[0].sourceTourId).toBe('8270049');
+    expect(officialFerrataSource('https://www.visittrentino.info/it/guida/tour/via-ferrata-rio-sallagoni_tour_10449288')?.id).toBe('10449288');
+    expect(officialFerrataSource('https://evil.example/fake_tour_10449288')).toBeNull();
+    expect(publishableFerrata({...tr[0],sourceIds:{visitTrentinoTour:'0000'}})).toBe(false);
   });
   it('preserves original Val Gardena slash grades and one Oskar alternative',()=>{
     const entries=filteredFerrataRelease(release);
