@@ -54,8 +54,9 @@ def normalize(row, checked_at):
     try:uuid=str(UUID(str(v["climb_id"]))).lower()
     except (ValueError,TypeError,AttributeError):return None,"invalid_uuid"
     if v["country"]!="Italy":return None,"not_italy"
+    # An OpenBeta UUID is a stable source identity even when the route has
+    # no human-readable name yet. Null is not a reason to discard it.
     name=txt(v["climb_name"])
-    if not name:return None,"missing_climb_name"
     grade={k:txt(v["grade_"+k],35) for k in ("french","yds","vscale")}
     grade={k:v for k,v in grade.items() if v}
     lat,lng=v["latitude"],v["longitude"]
