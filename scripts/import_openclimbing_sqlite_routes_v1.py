@@ -304,7 +304,17 @@ def merge_previous(new, previous):
             elif signature(old)!=signature(r):
                 changed.append({"id":r["id"],"kind":key,"reason":"changed_existing_source_facts"})
         kept[key]=[out[k] for k in sorted(out)]
-    new["crags"],new["routes"]=kept["crags"],kept["routes"]
+    # A reviewed-old crag cannot silently gain new route children while its
+    # aggregate count/grade distribution remains held for review.
+    allowed_route_ids={rid for crag in kept["crags"] for rid in crag["routeIds"]}
+    filtered=[]
+    for record in kept["routes"]:
+        if record["id"] not in allowed_route_ids:
+            changed.append({"id":record["id"],"kind":"routes",
+                            "reason":"route_not_in_reviewed_crag_children"})
+        else:
+            filtered.append(record)
+    new["crags"],new["routes"]=kept["crags"],filtered
     new["richCragCount"]=len(new["crags"])
     new["routesLinkedToExplicitCrag"]=len(new["routes"])
     if (new["crags"]==previous["crags"] and new["routes"]==previous["routes"]):
