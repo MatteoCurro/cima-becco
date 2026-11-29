@@ -96,8 +96,12 @@ def catalogue_index(catalogues):
         # which has no isPublished flag. Use them for REVIEW ONLY: no links.
         trusted_canonical_catalogue = doc.get("isPublished") is True
         legacy_g0_catalogue = (
-            kind == "refuge" and doc.get("releaseChannel") == "OSM_ONLY_G0"
-            and doc.get("schemaVersion") == "1.0"
+            kind == "refuge" and (
+                (doc.get("releaseChannel") == "OSM_ONLY_G0"
+                 and doc.get("schemaVersion") == "1.0") or
+                (doc.get("releaseChannel") == "OSM_CAI_REFUGES"
+                 and doc.get("schemaVersion") == "1.1")
+            )
         )
         legacy_shelters = (
             kind == "shelter" and doc.get("releaseChannel") == "CAI_OSM_BIVOUACS_SHELTERS"
