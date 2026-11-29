@@ -84,6 +84,10 @@ jobs:
           assert all(p["complete"] is True and p["acceptedG0"] >= 5
                      for p in a["providers"]),a
           assert a["status"]=="ready_source_only_g0",a
+          assert set(a["successfulOsmCells"]).issubset(set(a["requestedOsmCells"])),a
+          assert a["osmCoverageCompleteForRequestedCells"] is True or a["partialProviderAvailability"],a
+          assert all(p.get("coverageCompleteForRequestedCells") is not False or
+                     a["partialProviderAvailability"] for p in a["providers"]),a
           print("Published sources:",[p["provider"] for p in a["providers"]])
           if a["partialProviderAvailability"]:
               print("At least one provider failed; no partial batch was published.")
@@ -145,9 +149,9 @@ jobs:
           name: climbing-source-release-g0-audit
           path: |
             build/climbing-publish-source-g0/release-audit.json
-            build/climbing-publish-source-g0/osm/report.json
-            build/climbing-publish-source-g0/osm/review.json
-            build/climbing-publish-source-g0/osm/source-manifest.json
+            build/climbing-publish-source-g0/osm-cells/*/osm/report.json
+            build/climbing-publish-source-g0/osm-cells/*/osm/review.json
+            build/climbing-publish-source-g0/osm-cells/*/osm/source-manifest.json
             build/climbing-publish-source-g0/openbeta/report.json
             build/climbing-publish-source-g0/openbeta/review.json
             build/climbing-publish-source-g0/openbeta/source-manifest.json
