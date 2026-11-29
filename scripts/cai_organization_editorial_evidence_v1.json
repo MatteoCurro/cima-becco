@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "cai-organization-editorial-evidence-v1",
+  "notes": "Explicit official source cross-check, not a national registry; no media without documented reuse rights.",
+  "organizations": [
+    {
+      "organizationId": "org:cai:sezione:9220008",
+      "identityName": "Padova",
+      "identityVerified": true,
+      "headOfficeConfirmed": true,
+      "officialSiteVerified": true,
+      "sourceUrl": "https://www.caipadova.it/sezione/",
+      "checkedAt": "2026-11-29T04:36:08.749Z",
+      "historyFactsVerified": true,
+      "editorial": {
+        "description": "La sezione di Padova del Club Alpino Italiano è un'organizzazione territoriale del CAI fondata nel 1908. La sede legale e operativa indicata dal sito sezionale si trova in via Giovanni Gradenigo 10, nel quartiere Porta Portello a Padova. La sezione propone attività escursionistiche, formazione e iniziative culturali attraverso le proprie commissioni e i propri gruppi; i programmi, le iscrizioni e le date devono essere verificati direttamente sui canali ufficiali, perché possono variare. La scheda riunisce i riferimenti istituzionali e rinvia alle bacheche sezionali aggiornate, senza confondere la sezione con le strutture di montagna che eventualmente possiede o gestisce.",
+        "history": "La fondazione nel 1908 è confermata dall'anagrafica CAI e dalla ricostruzione storica pubblicata dalla sezione.",
+        "authoredOriginal": true,
+        "sourceUrl": "https://www.caipadova.it/gruppi/commissione-rifugi-e-bivacchi/storia/",
+        "checkedAt": "2026-11-29T04:36:08.749Z"
+      },
+      "boardLinks": [
+        {
+          "kind": "news",
+          "name": "Notizie della sezione",
+          "sourceUrl": "https://www.caipadova.it/news/",
+          "checkedAt": "2026-11-29T04:36:08.749Z"
+        },
+        {
+          "kind": "courses",
+          "name": "Corsi e formazione",
+          "sourceUrl": "https://www.caipadova.it/corsi/",
+          "checkedAt": "2026-11-29T04:36:08.749Z"
+        },
+        {
+          "kind": "activities",
+          "name": "Escursioni e attività",
+          "sourceUrl": "https://www.caipadova.it/escursioni/",
+          "checkedAt": "2026-11-29T04:36:08.749Z"
+        }
+      ],
+      "boardItems": [],
+      "media": [],
+      "relations": [],
+      "organizationEvents": []
+    }
+  ]
+}
