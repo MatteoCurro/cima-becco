@@ -21,7 +21,7 @@ describe('VieFerrate complete source-only catalogue',()=>{
   });
   it('rejects invented geolocations and source-ID collisions',()=>{
     const bad=structuredClone(historic);
-    bad.records[0].geo={lat:46.5,lng:11.7};
+    (bad.records[0] as {geo: unknown}).geo={lat:46.5,lng:11.7};
     expect(()=>verifyVieferrateSourceCensus(bad)).toThrow();
     const duplicate=structuredClone(historic);
     duplicate.records[1].sourceId=duplicate.records[0].sourceId;
