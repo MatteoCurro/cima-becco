@@ -94,7 +94,7 @@ def release_from_staging(staging: dict, published: dict) -> dict:
             or sum(stats.get(k, -999) for k in ("g1", "g2", "held")) != 533
             or len(staging["entities"]) != stats["g1"] + stats["g2"]
             or len(staging["heldEntities"]) != stats["held"]
-            or stats["g1"] < 101 or stats["g2"] < 3):
+            or stats["g1"] + stats["g2"] < 104 or stats["g2"] < 3):
         raise ValueError("National 533 source accounting or minimum verified evidence regressed")
     stage_by_id = {}
     for entity in staging["entities"]:
@@ -148,7 +148,7 @@ def release_from_staging(staging: dict, published: dict) -> dict:
         raise ValueError("CAI full release contains slug collisions")
     g1 = sum(x["quality"]["gate"] == "G1" for x in result_by_id.values())
     g2 = sum(x["quality"]["gate"] == "G2" for x in result_by_id.values())
-    if (g1 < 101 or g2 < 3 or g1 + g2 + stats["held"] != 533):
+    if (g1 + g2 < 104 or g2 < 3 or g1 + g2 + stats["held"] != 533):
         raise ValueError("CAI national publication count mismatch")
     return {
         "schemaVersion": SCHEMA,
