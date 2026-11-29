@@ -78,12 +78,12 @@ class NationalG1ReleaseTests(unittest.TestCase):
                 "sourceUrl": "https://organizzazione.cai.it/sez-test/storia/",
                 "textReuse": "original_editorial_synthesis",
                 "licence": "original_editorial",
-                "retrievedAt": AT,
+                "retrievedAt": "2026-11-29T10:00:00+00:00",
             }]
             e["boardLinks"] = [{
                 "kind": "news",
                 "url": "https://organizzazione.cai.it/sez-test/news/",
-                "checkedAt": AT,
+                "checkedAt": "2026-11-29T10:00:00+00:00",
             }]
         staged["stats"]["g1"] = 41
         staged["stats"]["g2"] = 63
