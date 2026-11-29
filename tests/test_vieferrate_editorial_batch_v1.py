@@ -54,7 +54,11 @@ class VieferrateEditorialGateTests(unittest.TestCase):
         self.assertEqual(len(mod.verify_ledger(altered, self.source)),
                          len(self.ledger["records"]) + (0 if sid in self.ledger["records"] else 1))
         output = mod.checked_release(altered, self.source)
-        self.assertEqual(output["counts"]["informativeG2Published"], 0)
+        baseline_published = sum(r["status"] == "published" for r in self.ledger["records"].values())
+        removed_published = int(self.ledger["records"].get(sid, {}).get("status") == "published")
+        self.assertEqual(output["counts"]["informativeG2Published"],
+                         baseline_published - removed_published)
+        self.assertFalse(any(e["sourceId"] == sid for e in output["entities"]))
 
 
 if __name__ == "__main__":
