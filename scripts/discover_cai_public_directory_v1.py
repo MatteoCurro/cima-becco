@@ -28,6 +28,7 @@ MAX_HTML_BYTES = 4_000_000
 NAME_PATTERN = re.compile(r"^(SEZ(?:IONE)?\.?|SOTTOSEZ(?:IONE)?\.?|SOTT\.?)\s+(.{2,120})$", re.I)
 EMAIL = re.compile(r"[A-Za-z0-9._%+\-]{2,80}@[A-Za-z0-9.\-]{3,130}\.[A-Za-z]{2,}", re.I)
 RESULTS = re.compile(r"\b(\d{1,5})\s+risultati\b", re.I)
+NATIONAL_LABELS = {"assoc.guide alpine ital.": "Associazione Guide Alpine Italiane"}
 EXPECTED_ID = re.compile(r"^\d{6,10}$")
 
 
@@ -121,11 +122,17 @@ def parse_html(html, *, checked_at, source_mode="official_html"):
     reported = int(result_count.group(1)) if result_count else None
     records, collisions = {}, []
     for heading in soup.find_all(["h2", "h3", "h4"]):
-        m = NAME_PATTERN.fullmatch(cleaned(heading.get_text(" ", strip=True)))
-        if not m:
+        heading_label = cleaned(heading.get_text(" ", strip=True))
+        m = NAME_PATTERN.fullmatch(heading_label)
+        if not m and heading_label.casefold() not in NATIONAL_LABELS:
             continue
-        head, name = m.groups()
-        kind = "cai_subsection" if head.upper().startswith(("SOTTO", "SOTT.")) else "cai_section"
+        if m:
+            head, name = m.groups()
+            kind = "cai_subsection" if head.upper().startswith(("SOTTO", "SOTT.")) else "cai_section"
+            scope = "territorial_or_unverified"
+        else:
+            name = NATIONAL_LABELS[heading_label.casefold()]
+            kind, scope = "cai_section", "national"
         card = choose_card(heading)
         if card is None:
             continue
@@ -138,7 +145,8 @@ def parse_html(html, *, checked_at, source_mode="official_html"):
         key = normalized(name) + "|" + normalized(address or "") + "|" + kind
         cid = "cai-directory-candidate:" + sha256(key.encode("utf-8")).hexdigest()[:24]
         row = {
-            "candidateId": cid, "name": cleaned(name), "subtypeCandidate": kind,
+            "candidateId": cid, "name": cleaned(name), "officialLabel": heading_label,
+            "organizationScopeCandidate": scope, "subtypeCandidate": kind,
             "sourceIds": {"cai": source_id},
             "officialDirectoryUrl": DIRECTORY, "detailUrl": detail,
             "headOffice": {"addressReported": address, "geo": office_geo(card)},
