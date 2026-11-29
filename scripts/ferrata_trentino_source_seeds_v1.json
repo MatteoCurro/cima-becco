@@ -1,0 +1,164 @@
+{
+  "schemaVersion": "1.0",
+  "name": "Official VisitTrentino route discovery pilot",
+  "scope": "bounded_source_only_G0",
+  "description": "Known direct URLs observed in search results; list NOT comprehensive 82 source catalogue, many routes represent stages or equipped paths not standalone ferratas",
+  "seedRetrievalDate": "2026-11-29",
+  "base": "https://www.visittrentino.info/it/guida/tour/",
+  "sources": [
+    {
+      "sourceTourId": "10449288",
+      "officialUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-rio-sallagoni_tour_10449288",
+      "sourceAgency": "VisitTrentino / local destination management organization",
+      "publicationEvidence": "tour URL and ID independently surfaced on official VisitTrentino portal",
+      "verifiedType": null
+    },
+    {
+      "sourceTourId": "10877562",
+      "officialUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-che-guevara-monte-casale_tour_10877562",
+      "sourceAgency": "VisitTrentino / local destination management organization",
+      "publicationEvidence": "tour URL and ID independently surfaced on official VisitTrentino portal",
+      "verifiedType": null
+    },
+    {
+      "sourceTourId": "28480400",
+      "officialUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-ottorino-marangoni-monte-albano_tour_28480400",
+      "sourceAgency": "VisitTrentino / local destination management organization",
+      "publicationEvidence": "tour URL and ID independently surfaced on official VisitTrentino portal",
+      "verifiedType": null
+    },
+    {
+      "sourceTourId": "23666080",
+      "officialUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-rino-pisetta-dain-piccolo_tour_23666080",
+      "sourceAgency": "VisitTrentino / local destination management organization",
+      "publicationEvidence": "tour URL and ID independently surfaced on official VisitTrentino portal",
+      "verifiedType": null
+    },
+    {
+      "sourceTourId": "23668009",
+      "officialUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-delle-laste-e-gallerie-di-cima-rocca_tour_23668009",
+      "sourceAgency": "VisitTrentino / local destination management organization",
+      "publicationEvidence": "tour URL and ID independently surfaced on official VisitTrentino portal",
+      "verifiedType": null
+    },
+    {
+      "sourceTourId": "8279464",
+      "officialUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-colodri-colt_tour_8279464",
+      "sourceAgency": "VisitTrentino / local destination management organization",
+      "publicationEvidence": "tour URL and ID independently surfaced on official VisitTrentino portal",
+      "verifiedType": null
+    },
+    {
+      "sourceTourId": "7395911",
+      "officialUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-dell-amicizia-cima-sat_tour_7395911",
+      "sourceAgency": "VisitTrentino / local destination management organization",
+      "publicationEvidence": "tour URL and ID independently surfaced on official VisitTrentino portal",
+      "verifiedType": null
+    },
+    {
+      "sourceTourId": "28512661",
+      "officialUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-signora-delle-acque-rio-ruzza_tour_28512661",
+      "sourceAgency": "VisitTrentino / local destination management organization",
+      "publicationEvidence": "tour URL and ID independently surfaced on official VisitTrentino portal",
+      "verifiedType": null
+    },
+    {
+      "sourceTourId": "24295273",
+      "officialUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-fausto-susatti-cima-capi-da-ledro_tour_24295273",
+      "sourceAgency": "VisitTrentino / local destination management organization",
+      "publicationEvidence": "tour URL and ID independently surfaced on official VisitTrentino portal",
+      "verifiedType": null
+    },
+    {
+      "sourceTourId": "8270049",
+      "officialUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-fausto-susatti-cima-capi-da-riva-del-garda_tour_8270049",
+      "sourceAgency": "VisitTrentino / local destination management organization",
+      "publicationEvidence": "tour URL and ID independently surfaced on official VisitTrentino portal",
+      "verifiedType": null
+    },
+    {
+      "sourceTourId": "20538942",
+      "officialUrl": "https://www.visittrentino.info/it/guida/tour/ferrata-delle-aquile_tour_20538942",
+      "sourceAgency": "VisitTrentino / local destination management organization",
+      "publicationEvidence": "tour URL and ID independently surfaced on official VisitTrentino portal",
+      "verifiedType": null
+    },
+    {
+      "sourceTourId": "57020991",
+      "officialUrl": "https://www.visittrentino.info/it/guida/tour/ferrata-burrone-giovanelli_tour_57020991",
+      "sourceAgency": "VisitTrentino / local destination management organization",
+      "publicationEvidence": "tour URL and ID independently surfaced on official VisitTrentino portal",
+      "verifiedType": null
+    },
+    {
+      "sourceTourId": "805092033",
+      "officialUrl": "https://www.visittrentino.info/it/guida/tour/ferrata-val-del-ri_tour_805092033",
+      "sourceAgency": "VisitTrentino / local destination management organization",
+      "publicationEvidence": "tour URL and ID independently surfaced on official VisitTrentino portal",
+      "verifiedType": null
+    },
+    {
+      "sourceTourId": "41169299",
+      "officialUrl": "https://www.visittrentino.info/it/guida/tour/dolomiti-palaronda-ferrata-nord-tappa-1_tour_41169299",
+      "sourceAgency": "VisitTrentino / local destination management organization",
+      "publicationEvidence": "tour URL and ID independently surfaced on official VisitTrentino portal",
+      "verifiedType": null
+    },
+    {
+      "sourceTourId": "41346814",
+      "officialUrl": "https://www.visittrentino.info/it/guida/tour/dolomiti-palaronda-ferrata-nord-tappa-1_tour_41346814",
+      "sourceAgency": "VisitTrentino / local destination management organization",
+      "publicationEvidence": "tour URL and ID independently surfaced on official VisitTrentino portal",
+      "verifiedType": null
+    },
+    {
+      "sourceTourId": "41347164",
+      "officialUrl": "https://www.visittrentino.info/it/guida/tour/dolomiti-palaronda-ferrata-sud-tappa-1_tour_41347164",
+      "sourceAgency": "VisitTrentino / local destination management organization",
+      "publicationEvidence": "tour URL and ID independently surfaced on official VisitTrentino portal",
+      "verifiedType": null
+    },
+    {
+      "sourceTourId": "41346907",
+      "officialUrl": "https://www.visittrentino.info/it/guida/tour/dolomiti-palaronda-ferrata-nord-tappa-2_tour_41346907",
+      "sourceAgency": "VisitTrentino / local destination management organization",
+      "publicationEvidence": "tour URL and ID independently surfaced on official VisitTrentino portal",
+      "verifiedType": null
+    },
+    {
+      "sourceTourId": "41346401",
+      "officialUrl": "https://www.visittrentino.info/it/guida/tour/dolomiti-palaronda-ferrata-sud-tappa-3_tour_41346401",
+      "sourceAgency": "VisitTrentino / local destination management organization",
+      "publicationEvidence": "tour URL and ID independently surfaced on official VisitTrentino portal",
+      "verifiedType": null
+    },
+    {
+      "sourceTourId": "44030691",
+      "officialUrl": "https://www.visittrentino.info/it/guida/tour/dolomiti-palaronda-ferrata-360-tour-tappa-2_tour_44030691",
+      "sourceAgency": "VisitTrentino / local destination management organization",
+      "publicationEvidence": "tour URL and ID independently surfaced on official VisitTrentino portal",
+      "verifiedType": null
+    },
+    {
+      "sourceTourId": "44153784",
+      "officialUrl": "https://www.visittrentino.info/it/guida/tour/dolomiti-palaronda-ferrata-360-tour-tappa-5_tour_44153784",
+      "sourceAgency": "VisitTrentino / local destination management organization",
+      "publicationEvidence": "tour URL and ID independently surfaced on official VisitTrentino portal",
+      "verifiedType": null
+    },
+    {
+      "sourceTourId": "44153847",
+      "officialUrl": "https://www.visittrentino.info/it/guida/tour/dolomiti-palaronda-ferrata-360-tour-tappa-7_tour_44153847",
+      "sourceAgency": "VisitTrentino / local destination management organization",
+      "publicationEvidence": "tour URL and ID independently surfaced on official VisitTrentino portal",
+      "verifiedType": null
+    },
+    {
+      "sourceTourId": "8279676",
+      "officialUrl": "https://www.visittrentino.info/it/guida/tour/sentiero-attrezzato-degli-scaloni-delle-cavre-dell-anglone_tour_8279676",
+      "sourceAgency": "VisitTrentino / local destination management organization",
+      "publicationEvidence": "tour URL and ID independently surfaced on official VisitTrentino portal",
+      "verifiedType": null
+    }
+  ]
+}

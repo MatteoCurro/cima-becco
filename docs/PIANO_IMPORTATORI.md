@@ -364,7 +364,7 @@ La trasformazione UI/SEO usa **lo stesso adapter** `src/lib/ruralStructureEviden
 | **1 · IN CORSO** | **Rete sentieristica fisica** | OSM way e node ID autentici, relation `route=hiking/foot` separate, segmenti continui, semantica CAI/SAT, ferrate candidate isolate |
 | **2** | Itinerari giornalieri | Sequenze di segmenti realmente connessi, partenze, arrivi, tracce/quote e durate con fonte e metodo |
 | **3** | Grandi trekking, Alte Vie e tappe | Ordini, varianti, reti ufficiali vs proposte algoritmiche, collegamento rifugi e località |
-| **4 · PILOTA G2 PUBBLICATO** | Vie ferrate (dossier propri) | Quattro identità ufficiali G1/G2 e schede SEO autonome Val Gardena pubblicate; 203 relazioni OSM G0 non promosse. Restano necessari matching fonte↔rete fisica e ampliamento geografico. |
+| **4 · CATALOGO G2 IN AMPLIAMENTO** | Vie ferrate (dossier propri) | Nove identità documentali G1/G2 Val Gardena con permalink/SEO/test e scala tecnica originale (anche B/C, C/D); tour alternativo Oskar Schuster deduplicato. Adapter VisitTrentino G0 con 22 URL/ID primo-party, classificatore ferrate vs tappe Palaronda vs sentiero attrezzato, senza promozioni automatiche. Le 203 relation legacy OSM restano G0; prossimi gate: nuove fonti ufficiali con attributi specifici, identità tecnico-geometrica, attacchi/uscite, avvisi datati. |
 | **5** | Distretti, falesie, settori | Aree, pareti e insiemi di settori, accessi e restrizioni con fonte |
 | **6** | Vie monotiro | Identità settore/via, grado, sviluppo, attrezzatura e ancoraggi documentati |
 | **7** | Multipitch, tiri e soste | Tiri e soste documentati, dislivelli e grado obbligatorio, mai sezioni inventate |
