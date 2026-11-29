@@ -34,7 +34,11 @@ def exact_page_url(value):
         return None
     if parsed.scheme not in ("http", "https") or parsed.username or parsed.password:
         return None
-    if parsed.port not in (None, 80, 443) or parsed.query or parsed.fragment:
+    try:
+        port = parsed.port
+    except ValueError:
+        return None
+    if port not in (None, 80, 443) or parsed.query or parsed.fragment:
         return None
     host = (parsed.hostname or "").lower().removeprefix("www.")
     if host != "gardatrentino.it":
