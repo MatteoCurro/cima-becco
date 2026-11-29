@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.0",
+  "trekSlug": "sentiero-della-pace-trentino",
+  "sourceProvider": "VisitTrentino / Va' Sentiero — guida aggiornata 2023–2024",
+  "officialMainStages": 35,
+  "sourceOverview": "https://www.visittrentino.info/it/esperienze/trekking-ed-escursioni/sentiero-della-pace",
+  "checkedOn": "2026-11-29",
+  "sourceGuideCaveat": "Prime due tratte non trattate negli articoli VisitTrentino per elevata difficoltà; le prime otto tappe hanno invece proprie schede originali nella guida outdoor. Quarta tratta: giorni 1 e 6 suddivisi ciascuno in due tour, quindi 7 giornate ma 9 link tappa. Ultima tappa Contrin→Malga Ciapela ha scheda individuale separata oltre le tre giornate dell'articolo settimo tratto.",
+  "firstStages": [
+    {
+      "number": 1,
+      "sourceUrl": "https://www.visittrentino.info/it/guida/tour/sentiero-della-pace-da-passo-tonale-a-rifugio-mandron_tour_804074470",
+      "sourceEdition": "visittrentino_original_first_two_tratte"
+    },
+    {
+      "number": 2,
+      "sourceUrl": "https://www.visittrentino.info/it/guida/tour/sentiero-della-pace-2-dal-rifugio-mandron-al-rifugio-fontanabona_tour_804074532",
+      "sourceEdition": "visittrentino_original_first_two_tratte"
+    },
+    {
+      "number": 3,
+      "sourceUrl": "https://www.visittrentino.info/it/guida/tour/sentiero-della-pace-3-dal-rifugio-fontanabona-al-rifugio-care-alto_tour_804074548",
+      "sourceEdition": "visittrentino_original_first_two_tratte"
+    },
+    {
+      "number": 4,
+      "sourceUrl": "https://www.visittrentino.info/it/guida/tour/sentiero-della-pace-4-dal-rifugio-care-alto-al-rifugio-trivena_tour_804078782",
+      "sourceEdition": "visittrentino_original_first_two_tratte"
+    },
+    {
+      "number": 5,
+      "sourceUrl": "https://www.visittrentino.info/it/guida/tour/sentiero-della-pace-5-dal-rifugio-trivena-a-lardaro_tour_804078798",
+      "sourceEdition": "visittrentino_original_first_two_tratte"
+    },
+    {
+      "number": 6,
+      "sourceUrl": "https://www.visittrentino.info/it/guida/tour/sentiero-della-pace-6-da-lardaro-a-malga-ringia_tour_804078809",
+      "sourceEdition": "visittrentino_original_first_two_tratte"
+    },
+    {
+      "number": 7,
+      "sourceUrl": "https://www.visittrentino.info/it/guida/tour/sentiero-della-pace-7-da-malga-ringia-al-bivacco-malga-casinot_tour_804078826",
+      "sourceEdition": "visittrentino_original_first_two_tratte"
+    },
+    {
+      "number": 8,
+      "sourceUrl": "https://www.visittrentino.info/it/guida/tour/sentiero-della-pace-8-dal-bivacco-malga-casinot-al-rifugio-pernici_tour_804017483",
+      "sourceEdition": "visittrentino_original_first_two_tratte"
+    }
+  ],
+  "articles": [
+    {
+      "trattaNumber": 3,
+      "startNumber": 9,
+      "stageLinksExpected": 3,
+      "sourceUrl": "https://www.visittrentino.info/it/articoli/trekking-ed-escursioni/sentiero-della-pace-terzo-tratto"
+    },
+    {
+      "trattaNumber": 4,
+      "startNumber": 12,
+      "stageLinksExpected": 9,
+      "sourceUrl": "https://www.visittrentino.info/it/articoli/trekking-ed-escursioni/sentiero-della-pace-quarto-tratto"
+    },
+    {
+      "trattaNumber": 5,
+      "startNumber": 21,
+      "stageLinksExpected": 4,
+      "sourceUrl": "https://www.visittrentino.info/it/articoli/trekking-ed-escursioni/sentiero-della-pace-quinto-tratto"
+    },
+    {
+      "trattaNumber": 6,
+      "startNumber": 25,
+      "stageLinksExpected": 7,
+      "sourceUrl": "https://www.visittrentino.info/it/articoli/trekking-ed-escursioni/sentiero-della-pace-sesto-tratto",
+      "sourceExceptionalTour": {
+        "number": 31,
+        "sourceUrl": "https://www.visittrentino.info/it/guida/tour/sentiero-della-pace-31-da-caoria-a-capanna-cervino_tour_804517269",
+        "sourceReason": "Il tour della tappa 31 è pubblicato anche in /it/guida/attivita-outdoor/escursioni-a-tappe/ anziché nel canonico /it/guida/tour; stesso identificativo originale 804517269."
+      }
+    },
+    {
+      "trattaNumber": 7,
+      "startNumber": 32,
+      "stageLinksExpected": 3,
+      "sourceUrl": "https://www.visittrentino.info/it/articoli/trekking-ed-escursioni/sentiero-della-pace-settimo-tratto",
+      "sourceExceptionalTour": {
+        "number": 34,
+        "sourceUrl": "https://www.visittrentino.info/it/guida/tour/sentiero-della-pace-dal-passo-delle-selle-alla-val-contrin_tour_804030661",
+        "sourceReason": "Il link della tappa conclusiva della settima tratta non presenta numero nel permalink; il titolo della scheda regionale è Dal Passo delle Selle alla Val Contrin."
+      }
+    }
+  ],
+  "finalStage": {
+    "number": 35,
+    "sourceUrl": "https://www.visittrentino.info/it/guida/tour/sentiero-della-pace-dal-rifugio-contrin-alla-malga-ciapela_tour_804030767",
+    "sourceEdition": "visittrentino_individual_final_stage"
+  },
+  "sourceLicence": "metadata-only",
+  "sourceWarning": "La proposta ricognita da Va' Sentiero comprende varianti rispetto allo storico sentiero della Pace; in particolare il tratto Malga Conseria→Rifugio Brentari segue l'Alta Via del Granito anziché l'itinerario originale a quote minori. Non sommare varianti come tappe successive e non attribuire GPX non forniti dalla scheda originaria."
+}
