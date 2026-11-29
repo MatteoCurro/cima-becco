@@ -9,6 +9,7 @@ export interface ClimbingRouteSourceGroup {
   linked:ClimbingOsmInventoryRecord[];
   possible:ClimbingOsmInventoryRecord[];
   childCrags:ClimbingOsmInventoryRecord[];
+  childAreas:ClimbingOsmInventoryRecord[];
 }
 export interface ClimbingRouteGraph {
   byParent:Map<string,ClimbingRouteSourceGroup>;
@@ -25,7 +26,7 @@ export function buildClimbingRouteGraph(records:ClimbingOsmInventoryRecord[]):Cl
   const group=(id:string)=>{
     let existing=byParent.get(id);
     if(!existing){
-      existing={linked:[],possible:[],childCrags:[]};
+      existing={linked:[],possible:[],childCrags:[],childAreas:[]};
       byParent.set(id,existing);
     }
     return existing;
@@ -48,6 +49,13 @@ export function buildClimbingRouteGraph(records:ClimbingOsmInventoryRecord[]):Cl
     if(r.sourceKind==='crag'){
       for(const parent of r.uniqueCragParentSourceIds){
         if(parent!==r.id&&byId.get(parent)?.sourceKind==='crag')group(parent).childCrags.push(r);
+      }
+      for(const parent of r.uniqueAreaParentSourceIds){
+        if(parent!==r.id&&byId.get(parent)?.sourceKind==='area')group(parent).childCrags.push(r);
+      }
+    }else if(r.sourceKind==='area'){
+      for(const parent of r.uniqueAreaParentSourceIds){
+        if(parent!==r.id&&byId.get(parent)?.sourceKind==='area')group(parent).childAreas.push(r);
       }
     }
   }
@@ -87,6 +95,7 @@ export function buildClimbingRouteGraph(records:ClimbingOsmInventoryRecord[]):Cl
     g.linked.sort((a,b)=>(a.name??'').localeCompare(b.name??'','it')||a.id.localeCompare(b.id));
     g.possible.sort((a,b)=>(a.name??'').localeCompare(b.name??'','it')||a.id.localeCompare(b.id));
     g.childCrags.sort((a,b)=>(a.name??'').localeCompare(b.name??'','it')||a.id.localeCompare(b.id));
+    g.childAreas.sort((a,b)=>(a.name??'').localeCompare(b.name??'','it')||a.id.localeCompare(b.id));
   }
   unresolved.sort((a,b)=>(a.name??'').localeCompare(b.name??'','it')||a.id.localeCompare(b.id));
   if(exactLinkedCount+areaOnlyCount+unresolved.length!==allRoutes.length){
