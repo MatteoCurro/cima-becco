@@ -8,6 +8,7 @@ on:
     paths:
       - 'scripts/audit_ferrata_cortina_listing_g0_v1.py'
       - 'scripts/audit_ferrata_cortina_details_g0_v1.py'
+      - 'data/snapshots/ferrata-cortina-official-article-identities-2026-11-29-g0.json'
       - 'tests/test_audit_ferrata_cortina_listing_g0_v1.py'
       - 'tests/test_audit_ferrata_cortina_details_g0_v1.py'
       - '.github/workflows/ferrata-cortina-source-g0-v1.yml'
@@ -16,6 +17,7 @@ on:
     paths:
       - 'scripts/audit_ferrata_cortina_listing_g0_v1.py'
       - 'scripts/audit_ferrata_cortina_details_g0_v1.py'
+      - 'data/snapshots/ferrata-cortina-official-article-identities-2026-11-29-g0.json'
       - 'tests/test_audit_ferrata_cortina_listing_g0_v1.py'
       - 'tests/test_audit_ferrata_cortina_details_g0_v1.py'
       - '.github/workflows/ferrata-cortina-source-g0-v1.yml'
@@ -111,7 +113,21 @@ jobs:
           assert not d["isPublished"] and not d["routingAllowed"]
           assert c["individualOfficialDetailPagesVerified"]>=20
           assert c["newG2PagesPublished"]==c["technicalFerrataCableGeometriesVerified"]==0
+          assert c["firstPartyNamedPlaceRoleMentionsG0"]>=52
           assert d["documentNextPreviousIsNotRouteNextPrevious"]
+          snapshot=json.loads(Path("data/snapshots/ferrata-cortina-official-article-identities-2026-11-29-g0.json").read_text())
+          assert snapshot["isPublished"] is False and snapshot["sourceArticleCount"]==26
+          assert snapshot["sourceNamedFerrataCount"]==22
+          observed={x["sourceUrl"]:x for x in d["sourcePages"]}
+          frozen={x["sourceUrl"]:x for x in snapshot["sourceArticles"]}
+          assert observed.keys()==frozen.keys()
+          for url,row in observed.items():
+              saved=frozen[url]
+              assert saved["sourceName"]==row["sourcePageHeading"]
+              assert saved["sourceCoarseDifficultyOriginal"]==row["originalCoarseSourceDifficulty"]
+              assert not saved["routingAllowed"]
+              assert all(p["canonicalEntityId"] is None and not p["isTechnicalEntranceOrExit"]
+                         for p in row["sourceReferencedPlacesG0"])
           assert all(not row["publishAsAtlasFerrata"] and not row["sourceStartIsTechnicalEntranceVerified"]
                      and not row["routingAllowed"] for row in d["sourcePages"])
           print("Official Cortina verified source article chain:",c)
