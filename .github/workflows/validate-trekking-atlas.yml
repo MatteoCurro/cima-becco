@@ -14,6 +14,9 @@ on:
       - scripts/trekking_tmb_regional_source_v1.json
       - scripts/import_alpiedi_sat_v1.py
       - scripts/import_frassati_pastori_v1.py
+      - scripts/import_sentiero_pace_35_v1.py
+      - scripts/trekking_pace_35_sources_v1.json
+      - tests/test_import_sentiero_pace_35_v1.py
       - scripts/trekking_frassati_pastori_sources_v1.json
       - tests/test_import_frassati_pastori_v1.py
       - scripts/trekking_alpiedi_sat_sources_v1.json
@@ -58,6 +61,9 @@ on:
       - scripts/trekking_tmb_regional_source_v1.json
       - scripts/import_alpiedi_sat_v1.py
       - scripts/import_frassati_pastori_v1.py
+      - scripts/import_sentiero_pace_35_v1.py
+      - scripts/trekking_pace_35_sources_v1.json
+      - tests/test_import_sentiero_pace_35_v1.py
       - scripts/trekking_frassati_pastori_sources_v1.json
       - tests/test_import_frassati_pastori_v1.py
       - scripts/trekking_alpiedi_sat_sources_v1.json
@@ -113,9 +119,32 @@ jobs:
           python -m unittest discover -s tests -p 'test_import_tmb_regional_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_alpiedi_sat_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_frassati_pastori_v1.py' -v
+          python -m unittest discover -s tests -p 'test_import_sentiero_pace_35_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_dbt_official_stages_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_cai_stage_v1.py' -v
           python -m compileall -q scripts/assemble_treks.py
+      - name: Temporary live source discovery pilot for 35 Sentiero Pace stages
+        run: |
+          python - <<'PY'
+          import sys,json
+          sys.path.insert(0,'scripts')
+          from import_trekking_stage_gpx_v1 import fetch
+          from import_sentiero_pace_35_v1 import run,official_article_links
+          source='https://www.visittrentino.info/it/articoli/trekking-ed-escursioni/sentiero-della-pace-terzo-tratto'
+          html=fetch(source)
+          print('PACE SOURCE HTML',len(html),repr(html[:150]))
+          import json
+          reg=json.load(open('scripts/trekking_pace_35_sources_v1.json'))
+          article=reg['articles'][0]
+          print('PACE THIRD ARTICLE',repr(official_article_links(html,article)))
+          records,issues=run(fetch,max_new_details=2)
+          stages=records.get('sentiero-della-pace-trentino',[])
+          print('PACE STAGE PILOT',json.dumps({
+             'G1':len(stages),'ids':[r['sourceStageId'] for r in stages],
+             'issues':issues[:12]},ensure_ascii=False))
+          assert not any('article ' in issue for issue in issues),issues
+          assert len(stages)==2 and all(s.get('detailVerified') for s in stages),issues
+          PY
       - name: Real pilot against every existing route shard (no Overpass)
         run: |
           mkdir -p build/trekking
