@@ -64,6 +64,9 @@ interface Props {
   onNaturalPolygonSelect?:(place:NaturalWaterPolygon)=>void;
   selectedPolygonSlug?:string|null;
   naturalPoints?:NaturalMapPoint[];
+  /** Frame all given source POIs only for appropriate parent views; clicking a single
+   * route must still center that selected route. False for other Atlas uses. */
+  fitNaturalPoints?:boolean;
   onNaturalSelect?:(place:NaturalMapPoint)=>void;
   kind: AlpinePlace['kind'];
   selected?: AlpinePlace | null;
@@ -93,7 +96,7 @@ function routeGeometry(routes: Route[]) {
 
 /** Mappa riusabile per listati rifugi, paesi e singole pagine locali. */
 const NO_ROUTES: Route[] = [];
-export function AlpineAtlasMap({places,kind,naturalPoints=[],onNaturalSelect,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=[],selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover}:Props) {
+export function AlpineAtlasMap({places,kind,naturalPoints=[],fitNaturalPoints=false,onNaturalSelect,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=[],selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover}:Props) {
   const container=useRef<HTMLDivElement>(null);
   const mapRef=useRef<MapLibreMap | null>(null);
   const onSelectRef=useRef(onSelect);
@@ -372,7 +375,16 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],onNaturalSelect,nat
       pin.textContent=selectedPoint?(selectedPoint.icon||'◇'):kind==='rifugio'?'⌂':kind==='bivacco'?'△':'◆';
       markerRef.current=new Marker({element:pin,anchor:'bottom'})
         .setLngLat([target.lng,target.lat]).addTo(map);
-      map.easeTo({center:[target.lng,target.lat],zoom:13,duration:400});
+      const framePoints=fitNaturalPoints?naturalPoints.filter(p=>
+        Number.isFinite(p.lat)&&Number.isFinite(p.lng)):[];
+      if(framePoints.length>1){
+        map.fitBounds([
+          [Math.min(...framePoints.map(p=>p.lng)),Math.min(...framePoints.map(p=>p.lat))],
+          [Math.max(...framePoints.map(p=>p.lng)),Math.max(...framePoints.map(p=>p.lat))],
+        ],{padding:60,maxZoom:14,duration:400});
+      }else{
+        map.easeTo({center:[target.lng,target.lat],zoom:13,duration:400});
+      }
     }else{
       const list=places.filter(p=>p.kind===kind);
       if(!list.length && naturalPoints.length){
@@ -398,7 +410,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],onNaturalSelect,nat
       const south=Math.min(...list.map(p=>p.lat)),north=Math.max(...list.map(p=>p.lat));
       map.fitBounds([[west,south],[east,north]],{padding:45,maxZoom:11,duration:300});
     }
-  },[selected,selectedPoint,kind,places,naturalPoints,naturalPolygons,routeExtent,ready]);
+  },[selected,selectedPoint,kind,places,naturalPoints,fitNaturalPoints,naturalPolygons,routeExtent,ready]);
 
   useEffect(()=>{
     const map=mapRef.current;if(!map||!ready)return;
