@@ -55,7 +55,7 @@ describe('source-only VieFerrate historical technical metadata',()=>{
     e.records[0].facts!.sourceDurationsMinutesByRole={technical_section:99999};
     expect(()=>verifyVieferrateFactualFeed(e)).toThrow();
     const g=fixture();
-    g.records[0].facts!.explicitUnclassifiedSourceCoordinate={
+    (g.records[0].facts as {explicitUnclassifiedSourceCoordinate:unknown}).explicitUnclassifiedSourceCoordinate={
       lat:46.5,lng:11.4,role:'verified_technical_entry',sourcePositionVerified:true,
       routingAllowed:true,
     };
