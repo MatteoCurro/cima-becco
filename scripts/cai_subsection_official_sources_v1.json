@@ -21,5 +21,28 @@
     "region": "Calabria",
     "minimumCount": 4,
     "authority": "https://organizzazione.cai.it/gr-calabria/"
+  },
+  {
+    "url": "https://www.caibergamo.it/sottosezioni",
+    "mode": "parent_section_list",
+    "region": "Lombardia",
+    "parentName": "Bergamo",
+    "minimumCount": 17,
+    "authority": "https://www.caibergamo.it/"
+  },
+  {
+    "url": "https://organizzazione.cai.it/sez-rieti/sottosezioni/",
+    "mode": "parent_section_list",
+    "region": "Lazio",
+    "parentName": "Rieti",
+    "minimumCount": 2,
+    "authority": "https://organizzazione.cai.it/sez-rieti/"
+  },
+  {
+    "url": "https://www.caicampania.it/chi-siamo/sottosezioni/",
+    "mode": "regional_heading_blocks",
+    "region": "Campania",
+    "minimumCount": 7,
+    "authority": "https://www.caicampania.it/"
   }
 ]
