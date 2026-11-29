@@ -218,8 +218,8 @@ def analyze(con,openclimbing=None,dossiers=None):
     features=[]
     for oid,w in ways.items():
         w["sourceComponentId"]=which[oid]
-        w["parentRelationSourceIds"]=sorted(parents[oid])
-        w["declaredFerrataParentSourceIds"]=sorted(ferrata_parents[oid])
+        w["parentRelationSourceIds"]=sorted(parents.get(oid,[]))
+        w["declaredFerrataParentSourceIds"]=sorted(ferrata_parents.get(oid,[]))
         if w["geometryComplete"]:
             features.append({"type":"Feature",
                "geometry":{"type":"LineString","coordinates":w["line"]},
