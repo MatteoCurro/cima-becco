@@ -61,6 +61,13 @@ class CaiSubsectionDiscoveryTests(unittest.TestCase):
                           ("serra pedace", "cosenza"),
                           ("serre calabre", "catanzaro")})
 
+    def test_calabria_nested_markup_preserves_explicit_parent(self):
+        html = ('<section>SOTTOSEZIONE <strong>SERRE CALABRE</strong>'
+                ' (Sez. di Catanzaro)</section>')
+        rows = entries_from_html(html, CALABRIA)
+        self.assertEqual([(row["name"], row["parentName"]) for row in rows],
+                         [("SERRE CALABRE", "Catanzaro")])
+
     def test_all_candidates_remain_nonpublishable_and_uncoded(self):
         sources = [SAT, BRESCIA, CALABRIA]
         htmls = {SAT["url"]: SAT_HTML, BRESCIA["url"]: BRESCIA_HTML,
