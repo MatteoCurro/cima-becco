@@ -139,15 +139,17 @@ function OsmBody({r,data,scene,places,onMapFocus}:{
       ...(siblingRoutes.length||nearbyCrags.length?[{id:'cb-climb-climbing-links',label:'Altra arrampicata'}]:[]),
       ...(sourceTag(r,'access','climbing:access','climbing:restriction','access:conditional')
         ?[{id:'cb-climb-access',label:'Accesso'}]:[]),
-      {id:'cb-climb-nearby',label:'Dintorni'},
+      {id:'cb-climb-nearby',label:'Rifugi e dintorni'},
+      {id:'cb-climb-map-panel',label:'Mappa delle vie'},
       {id:'cb-climb-source',label:'Fonte'},
     ]}/>
-    <section id="cb-climb-tech" className="cb-detail-group cb-climb-section">
-      <h2>{r.sourceKind==='route'?'Dati tecnici della via':'Dati della falesia / area'}</h2>
+    <ClimbingSection id="cb-climb-tech" kicker="NUMERI E CARATTERISTICHE"
+      title={r.sourceKind==='route'?'Il profilo tecnico della via':'La parete, i gradi e la roccia'}
+      icon={r.sourceKind==='route'?'route':'mountain'}>
       <p className="cb-climb-source-note">Valori della fonte originale OSM, senza conversioni
         arbitrarie. “Non censito” significa che il campo non è disponibile,
         non che la misura o l'attrezzatura siano assenti.</p>
-      <Facts items={fields}/>
+      <ClimbingFacts items={fields}/>
       {r.sourceKind!=='route'&&summary.gradeGroups.length>0&&<>
         <h3>Distribuzione reale dei gradi delle vie attribuite</h3>
         <p>Solo le vie collegate dalla struttura OSM; altre vie della falesia
@@ -160,7 +162,7 @@ function OsmBody({r,data,scene,places,onMapFocus}:{
           </table>
         </div>
       </>}
-    </section>
+    </ClimbingSection>
     {hazards.length>0&&<section id="cb-climb-hazards" className="cb-detail-group cb-climb-section">
       <h2>Segnalazioni tecniche presenti nella fonte</h2>
       <p className="cb-climb-warning">Attenzione: sono tag OpenStreetMap di fonte,
@@ -199,18 +201,19 @@ function OsmBody({r,data,scene,places,onMapFocus}:{
             {p.nestedCragSectorCandidate&&<small>Settore da confermare</small>}
           </li>)}</ul></>}
         {linked.length>0&&<><h3>Vie direttamente attribuite dalla fonte ({fmt(linked.length)})</h3>
-          <ul className="cb-climb-routes">{linked.map(v=><RouteRow key={v.id} r={v}/>)}</ul></>}
+          <ClimbingRouteExplorer routes={linked} onFocus={onMapFocus}/></>}
         {uncertain.length>0&&<><h3>Altre vie candidate ({fmt(uncertain.length)})</h3>
           <p>Relazioni multiple: non sono conteggiate come vie certe di questa falesia.</p>
-          <ul className="cb-climb-routes">{uncertain.map(v=><RouteRow key={v.id} r={v}/>)}</ul></>}
+          <ClimbingRouteExplorer routes={uncertain} onFocus={onMapFocus}/></>}
       </section>}
     {(siblingRoutes.length>0||nearbyCrags.length>0)&&
       <section id="cb-climb-climbing-links" className="cb-detail-group cb-climb-section">
         <h2>Collegamenti nell'atlante arrampicata</h2>
-        {siblingRoutes.length>0&&<><h3>Altre vie della stessa falesia secondo OSM</h3>
-          <ul className="cb-climb-routes">{siblingRoutes.map(v=><RouteRow key={v.id} r={v}/>)}</ul>
+        {siblingRoutes.length>0&&<><h3>Tutte le vie della stessa falesia secondo OSM</h3>
+          <ClimbingRouteExplorer routes={scene.siblings} selectedId={r.id} onFocus={onMapFocus}/>
           {primaryParent&&<p><a href={climbingDossierHref('luogo',primaryParent.id)}>
-            Apri la falesia e il suo elenco completo di vie censite</a></p>}
+            <FaIcon name="mountain" size={15}/> Apri {sourceName(primaryParent)}
+            e la sua mappa completa delle vie</a></p>}
         </>}
         {nearbyCrags.length>0&&<><h3>Altre falesie vicine geograficamente</h3>
           <p>Solo prossimità in linea d'aria, non appartenenza della via,
@@ -221,9 +224,7 @@ function OsmBody({r,data,scene,places,onMapFocus}:{
           </li>)}</ul>
         </>}
       </section>}
-    <section id="cb-climb-nearby" className="cb-climb-section">
-      <NearPlaces lat={r.lat} lng={r.lng}/>
-    </section>
+    <NearPlaces lat={r.lat} lng={r.lng} places={places}/>
     <section id="cb-climb-source" className="cb-detail-group cb-climb-section">
       <h2>Fonte e aggiornamenti</h2>
       <p>Identificativo stabile: <code>{r.id}</code>. OpenStreetMap (ODbL),
@@ -242,18 +243,16 @@ function OsmBody({r,data,scene,places,onMapFocus}:{
     </section>
   </>;
 }
-function OpenBetaBody({r}:{r:ClimbingOpenBetaRoute}){
+function OpenBetaBody({r,places}:{r:ClimbingOpenBetaRoute;places:readonly AlpinePlace[]}){
   const name=r.name||'Via senza nome · '+r.id.replace('openbeta:climb:','');
   return <>
     <nav className="cb-climb-crumbs"><a href={import.meta.env.BASE_URL+'falesie/'}>Falesie</a> / OpenBeta</nav>
     <p className="cb-climb-return-to-index"><a href={import.meta.env.BASE_URL+'falesie/?view=vie'}>
       Consulta tutte le vie del catalogo</a></p>
-    <header className="cb-climb-title"><small>ATLANTE · ARRAMPICATA · G0</small>
-      <h1>{name}</h1><p>Via OpenBeta: identità della falesia non riconciliata automaticamente.</p>
-    </header>
-    <section className="cb-detail-group cb-climb-section">
-      <h2>Dati della via</h2>
-      <Facts items={[
+    <OpenBetaClimbingHero r={r}/>
+    <ClimbingSection id="cb-climb-tech" kicker="METADATI OPENBETA"
+      title="Dati tecnici dichiarati" icon="route">
+      <ClimbingFacts items={[
         {label:'Gradi',value:Object.entries(r.gradesReported).map(([k,v])=>v+' ('+k+')').join(' / ')||'Non disponibile'},
         {label:'Lunghezza',value:numeric(r.lengthM,'m')},
         {label:'Punti fissi',value:numeric(r.boltsCountReported,'spit dichiarati')},
@@ -262,10 +261,8 @@ function OpenBetaBody({r}:{r:ClimbingOpenBetaRoute}){
         {label:'Corda consigliata',value:'Non disponibile'},
       ]}/>
       <p>Località indicate dalla fonte: {Object.values(r.sourceLocationLabels).filter(Boolean).join(' · ')||'Non disponibili'}</p>
-    </section>
-    {r.point&&<section id="cb-climb-nearby" className="cb-climb-section">
-      <NearPlaces lat={r.point.lat} lng={r.point.lng}/>
-    </section>}
+    </ClimbingSection>
+    {r.point&&<NearPlaces lat={r.point.lat} lng={r.point.lng} places={places}/>}
     <section className="cb-detail-group cb-climb-section">
       <h2>Provenienza</h2><p>UUID: <code>{r.id}</code>. Dati OpenBeta CC0.</p>
       <a href={r.sourceUrl} target="_blank" rel="noreferrer">Apri fonte originale ↗</a>
