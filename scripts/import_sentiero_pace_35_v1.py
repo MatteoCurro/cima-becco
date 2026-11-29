@@ -57,15 +57,19 @@ def official_article_links(body,article):
     # same link is demonstrably included in this article's own HTML.
     if special and len(links)==expected-1:
         id_suffix=special["sourceUrl"].rsplit("_tour_",1)[-1]
-        candidates=[]
+        candidates=set()
         for typ,label,href in parse_html(body):
-            if typ!="link" or norm(label)!="scopri il percorso":
+            if typ!="link" or "_tour_"+id_suffix not in (href or ""):
                 continue
-            if "_tour_"+id_suffix in href:
-                original=verified_url(article["sourceUrl"],href)
-                host=urlparse(original).hostname
-                if host in ("www.visittrentino.info","visittrentino.info"):
-                    candidates.append(original)
+            # The final original source card is linked under a descriptive
+            # label in some publisher layouts, not literally "scopri il
+            # percorso". The exact audited _tour_ ID is sufficient to
+            # identify a source href here; the independent stage H1 and
+            # narrative still must pass G1 before publication.
+            original=verified_url(article["sourceUrl"],href)
+            host=urlparse(original).hostname
+            if host in ("www.visittrentino.info","visittrentino.info"):
+                candidates.add(original)
         if len(candidates)==1:
             canonical=special["sourceUrl"]
             if canonical not in links:
