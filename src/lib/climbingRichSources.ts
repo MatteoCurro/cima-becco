@@ -32,6 +32,13 @@ export interface ClimbingOsmInventoryRecord {
   id:string;sourceKind:'area'|'crag'|'route'|'route_top';
   name:string|null;gradeReported:string|null;gradeSystemReported:string|null;
   lat:number;lng:number;sourceUrl:string;
+  pointMethod:'osm_node'|'osm_geometry_center_not_access';
+  lengthMinReportedM:number|null;lengthMaxReportedM:number|null;
+  routeCountReported:number|null;
+  originalSourceTags?:Record<string,string>;
+  sourceGradeVariants?:Record<string,string>;
+  sourceDeclaredParentRelationOsmId?:number|null;
+  originalMemberReferences?:{sourceId:string;roleReported:string|null}[];
   relationStatus:string;uniqueParentSourceIds:string[];
   uniqueCragParentSourceIds:string[];uniqueAreaParentSourceIds:string[];
   nestedCragSectorCandidate:boolean;sectorIdentityVerified:false;
