@@ -20,14 +20,14 @@ Gli ID di fonte rimangono distinti, i link esistenti alle vie sono intatti, e un
 ```bash
 python -m unittest discover -s tests -p test_reconcile_climbing_official_osm_g0_v1.py -v
 python scripts/import_gardatrentino_climbing_g0_v1.py \
-  --ids 8631,8885 --output build/climbing-official-source-g0
+  --ids 8631,8676,8885,8878,8880,8892,8894,57261 --output build/climbing-official-source-g0
 python scripts/reconcile_climbing_official_osm_g0_v1.py \
   --official build/climbing-official-source-g0/normalized.json \
   --inventory public/data/atlas/climbing-openclimbing-all-inventory-source-g0-v1.json \
   --output build/climbing-official-osm-crosswalk-g0
 ```
 
-Il workflow `.github/workflows/climbing-official-osm-crosswalk-g0-v1.yml` esegue test offline e pilot reale su **due soli URL noti**, senza cron, senza commit e senza publish. Gli artefatti `review-candidates.json` e `report.json` restano in `build/` e in Actions per 14 giorni. Un 403, un nome ufficiale variato, un HTML incompleto o un G0 invalido causano errore di pilot, non fallback inventati. Un batch con **zero match** è un esito possibile e non giustifica allentare i gate.
+Il workflow `.github/workflows/climbing-official-osm-crosswalk-g0-v1.yml` esegue test offline e pilot reale su **otto URL ufficiali già verificati**, senza cron, senza commit e senza publish. Gli artefatti `review-candidates.json` e `report.json` restano in `build/` e in Actions per 14 giorni. Un 403, un nome ufficiale variato, un HTML incompleto o un G0 invalido causano errore di pilot, non fallback inventati. Un batch con **zero match** è un esito possibile e non giustifica allentare i gate.
 
 ## Contratto report e gate
 
