@@ -84,7 +84,13 @@ def aggregate(g0, shards, existing=None):
             },
             "unverifiedQueue": [
                 {"organizationId":k, "status":observed[k].get("status"),
-                 "sourceWebsiteChecked":observed[k].get("sourceWebsiteChecked")}
+                 "sourceWebsiteChecked":observed[k].get("sourceWebsiteChecked"),
+                 "sourceWebsitesDeclaredByCAI": observed[k].get("sourceWebsitesDeclaredByCAI",0),
+                 "additionalOfficialNetworkCandidate":
+                    observed[k].get("additionalOfficialNetworkCandidate"),
+                 "institutionalNameFound":observed[k].get("nameMatch",False),
+                 "exactOfficeAndCityFound":observed[k].get("officeStreetCivicMatch",False),
+                 "errorType":observed[k].get("errorType")}
                 for k in sorted(source_ids) if k not in all_proofs
             ]
         }
