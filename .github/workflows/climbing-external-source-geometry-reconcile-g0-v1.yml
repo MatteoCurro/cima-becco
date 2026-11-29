@@ -1,0 +1,95 @@
+name: G0 exact OSM crag geometry reconciliation from complete national web snapshot
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - audit/climbing-osm-national-source-gap-20261129
+    paths:
+      - scripts/reconcile_original_osm_crag_coordinates_g0_v1.py
+      - tests/test_reconcile_original_osm_crag_coordinates_g0_v1.py
+      - .github/workflows/climbing-external-source-geometry-reconcile-g0-v1.yml
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: climbing-original-crag-geometry-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  exact-source-crosswalk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_RUN: "46283700547"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install maintained spatial index dependency
+        run: python -m pip install --disable-pip-version-check 'scikit-learn>=1.3,<1.9'
+      - name: Test original crag geometry + safe G0 crosswalk (no network scraper)
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_reconcile_original_osm_crag_coordinates_g0_v1.py' -v
+          python -m py_compile scripts/reconcile_original_osm_crag_coordinates_g0_v1.py
+      - name: Download already completed ONE nationwide web snapshot, never scrape again
+        run: |
+          set -euo pipefail
+          mkdir -p build/climbing-original-source-crosswalk/input
+          gh run download "$SOURCE_RUN" \
+             --repo "$GITHUB_REPOSITORY" \
+             --name climbing-adaptive-site-dryrun-g0 \
+             --dir build/climbing-original-source-crosswalk/input
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          d=Path("build/climbing-original-source-crosswalk/input")
+          src=json.loads((d/"external-crag-locations.json").read_text())
+          report=json.loads((d/"report.json").read_text())
+          inventory=Path("public/data/atlas/climbing-openclimbing-all-inventory-source-g0-v1.json")
+          assert report["inputSha256"]==hashlib.sha256(inventory.read_bytes()).hexdigest()
+          assert src["sourceAudit"]["indexCensusLinks"]==2460
+          assert src["sourceAudit"]["detailsFetched"]==2460
+          assert src["sourceAudit"]["uniqueSourceIds"]==2460
+          assert src["licenseStatus"]=="not_verified_no_publication"
+          print("Source snapshot version and 2460 pages validated")
+          PY
+      - name: Match all original OSM crag names and exact coordinates to national catalogue
+        run: |
+          set -euo pipefail
+          python scripts/reconcile_original_osm_crag_coordinates_g0_v1.py \
+             --external build/climbing-original-source-crosswalk/input/external-crag-locations.json \
+             --inventory public/data/atlas/climbing-openclimbing-all-inventory-source-g0-v1.json \
+             --microgroups build/climbing-original-source-crosswalk/input/report.json \
+             --output build/climbing-original-source-crosswalk/original-crag-source-crosswalk.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("build/climbing-original-source-crosswalk/original-crag-source-crosswalk.json").read_text())
+          s=r["summary"]; qa=s["originalOsmGeometryAudit"]
+          assert r["schema"]=="cimabecco.external-crag-to-original-osm-crag-crosswalk.g0.v1"
+          assert r["externalSiteNamesCount"]==2460
+          assert s["externalSitesWithProviderGps"]==787
+          assert qa["osmSourceCrags"]==3139
+          assert qa["osmSourceCragsPreserved"]==3139
+          assert qa["matchesUseOriginalCragPoint"]
+          assert qa["noMicrogroupMedoidUsedAsSourceCragLocation"]
+          assert sum(s["decisions"].values())==2460
+          assert r["quality"]["canonicalSitesCreated"]==0
+          assert r["quality"]["originalCragParentsChanged"]==0
+          assert r["quality"]["sourceIdsDeleted"]==0
+          assert not r["quality"]["seoIndexable"]
+          print("All 2460 external names reconciled to original OSM crag source, no automatic promotion")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: climbing-source-crag-exact-geometry-crosswalk-g0
+          path: build/climbing-original-source-crosswalk/original-crag-source-crosswalk.json
+          if-no-files-found: warn
+          retention-days: 14
