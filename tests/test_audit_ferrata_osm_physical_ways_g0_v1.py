@@ -184,6 +184,36 @@ class FerrataPhysicalEvidenceTests(unittest.TestCase):
         self.assertEqual(json.dumps(a,sort_keys=True),json.dumps(b,sort_keys=True))
         self.assertEqual(len(a["sourceSha256"]),64)
 
+    def test_real_osm_evidence_snapshot_is_anchored_but_not_promoted(self):
+        snapshot=json.loads((ROOT/"data/snapshots/ferrata-osm-way-evidence-2026-11-29-g0.json").read_text(encoding="utf-8"))
+        release=json.loads((ROOT/"public/data/atlas/ferrata-dossiers-v1.json").read_text(encoding="utf-8"))
+        self.assertEqual(snapshot["qualityGate"],"G0")
+        self.assertFalse(snapshot["isPublished"])
+        self.assertFalse(snapshot["seoIndexable"])
+        self.assertEqual(snapshot["officialG2DossiersScanned"],17)
+        self.assertEqual(snapshot["reviewOnlySourceNamePairs"],3)
+        self.assertEqual(snapshot["explicitWayTagsObserved"],4)
+        self.assertEqual(snapshot["confirmedFerrataPhysicalCrosswalks"],0)
+        indexed={d["slug"]:d for d in release["entities"]}
+        expected={
+            "amicizia-cima-sat":("3178524",{"37725543"}),
+            "fausto-susatti-cima-capi":("2227233",{"76618437"}),
+            "magico-alverman-col-rodella":("13281842",{"40883911","1408128234"}),
+        }
+        self.assertEqual(set(expected),{e["officialFerrataSlug"] for e in snapshot["entries"]})
+        for e in snapshot["entries"]:
+            slug=e["officialFerrataSlug"]
+            rid,ids=expected[slug]
+            self.assertEqual(e["officialFerrataId"],indexed[slug]["id"])
+            self.assertEqual(e["officialSourceUrl"],indexed[slug]["sources"][0]["url"])
+            self.assertEqual(e["osmRelationId"],rid)
+            self.assertEqual(set(e["osmWayIdsWithExplicitPhysicalFerrataTag"]),ids)
+            for key in ("claimedSameFerrataIdentity","technicalLineComplete",
+                        "entranceVerified","exitVerified","approachOrReturnVerified",
+                        "routingAllowed","closureVerified"):
+                self.assertFalse(e[key],key)
+            self.assertIn("ODbL",e["provenance"]["licence"])
+
     def test_no_more_than_bounded_review_pair_count(self):
         official,legacy=docs()
         for idx in range(124,137):
