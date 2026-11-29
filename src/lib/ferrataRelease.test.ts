@@ -7,11 +7,11 @@ const release=clone(actual);
 const first=clone(release.entities[0]);
 
 describe('Ferrate G1→G2 official-source release',()=>{
-  it('loads only four distinct documented official identities',()=>{
+  it('loads nine distinct documented official identities',()=>{
     const rows=filteredFerrataRelease(release);
-    expect(rows).toHaveLength(4);
-    expect(new Set(rows.map(p=>p.slug)).size).toBe(4);
-    expect(new Set(rows.map(p=>p.sourceIds.valGardenaOutdoor)).size).toBe(4);
+    expect(rows).toHaveLength(9);
+    expect(new Set(rows.map(p=>p.slug)).size).toBe(9);
+    expect(new Set(rows.map(p=>p.sourceIds.valGardenaOutdoor)).size).toBe(9);
     expect(rows.every(p=>p.quality.gate==='G2'&&p.quality.identityGatePassed==='G1')).toBe(true);
   });
   it('rejects an arbitrary source as a false G2',()=>{
@@ -45,6 +45,18 @@ describe('Ferrate G1→G2 official-source release',()=>{
     expect(publishableFerrata({...first,reportedWholeTour:{
       ...first.reportedWholeTour,distanceKm:{...first.reportedWholeTour.distanceKm,
         sourceUrl:'https://example.com/fake',value:50}}})).toBe(false);
+  });
+  it('preserves original Val Gardena slash grades and one Oskar alternative',()=>{
+    const entries=filteredFerrataRelease(release);
+    expect(entries.find(e=>e.slug==='oskar-schuster-sassopiatto')?.technicalDifficulty.originalValue).toBe('B/C');
+    expect(entries.find(e=>e.slug==='meisules-mesules')?.technicalDifficulty.originalValue).toBe('C/D');
+    const oskar=entries.find(e=>e.slug==='oskar-schuster-sassopiatto');
+    expect(oskar?.documentedAlternativeTours.map(t=>t.sourceTourId)).toEqual(['810055351']);
+    expect(entries.every(e=>e.sourceIds.valGardenaOutdoor!=='810055351')).toBe(true);
+    expect(publishableFerrata({...first,technicalDifficulty:{
+      ...first.technicalDifficulty,originalValue:'B/C'}})).toBe(true);
+    expect(publishableFerrata({...first,technicalDifficulty:{
+      ...first.technicalDifficulty,originalValue:'A/F'}})).toBe(false);
   });
   it('holds duplicate source IDs or slugs and inconsistent manifests',()=>{
     const other=clone(first);

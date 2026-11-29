@@ -1,13 +1,228 @@
 {
   "counts": {
     "currentOpenStatusVerified": 0,
-    "identityG1Verified": 4,
-    "informativeG2Published": 4,
-    "sourceProfilesReviewed": 4,
+    "identityG1Verified": 9,
+    "informativeG2Published": 9,
+    "nonduplicatedAlternativeTourDocuments": 1,
+    "sourceProfilesReviewed": 9,
     "technicalRouteGeometriesVerified": 0,
     "unresolvedOSMCrosswalks": 1
   },
   "entities": [
+    {
+      "alerts": [],
+      "aliases": [
+        {
+          "lang": "it",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/furcela-de-saslonch-forcella-del-sassolungo/66433714/",
+          "value": "Forcella del Sassolungo"
+        },
+        {
+          "lang": "de",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/furcela-de-saslonch-forcella-del-sassolungo/66433714/",
+          "value": "Langkofelscharte"
+        }
+      ],
+      "approachDescription": "L'accesso documentato parte dalla zona del Rifugio Toni Demetz, presso la Forcella del Sassolungo, e raggiunge il settore attrezzato percorrendo il sentiero in discesa verso sud per circa 25 minuti secondo la guida. In alternativa la fonte indica dal Passo Sella il sentiero 525 a piedi con salita indicativa di 45 minuti; i tempi sono forniti dalla fonte e non calcolati tramite router.",
+      "checkedAt": "2026-11-29",
+      "description": "La Furcela de Saslonch si sviluppa in un paesaggio di pareti dolomitiche tra le Cinque Dita e il Sassolungo. La scheda turistica la descrive come salita moderna e variata con cenge, rampe e brevi tratti ripidi, con difficoltà tecnica C nella scala riportata dall'ente. L'itinerario completo indicato misura 4,1 km e 509 m di dislivello positivo; questi dati comprendono accesso e rientro. La fonte segnala la possibilità di un'uscita intermedia ma senza una geometria di tale diramazione integrata e verificata nella rete di Cima Becco.",
+      "displayName": "Via ferrata Furcela de Saslonch",
+      "documentedAlternativeTours": [],
+      "geo": {
+        "ferrataGeometry": null,
+        "point": {
+          "lat": 46.508469,
+          "lng": 11.757568,
+          "method": "reported",
+          "role": "official_route_reference_not_ferrata_entry",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/furcela-de-saslonch-forcella-del-sassolungo/66433714/"
+        },
+        "technicalEntryPoint": null,
+        "technicalExitPoint": null
+      },
+      "id": "cb-ferrata-0009",
+      "kind": "ferrata",
+      "locationLabel": "Passo Sella e Forcella del Sassolungo",
+      "media": [],
+      "name": "Via ferrata Furcela de Saslonch",
+      "operationalStatus": null,
+      "osmReviewCandidate": null,
+      "planning": "La presenza di una via recentemente attrezzata non significa che lo stato dei cavi sia controllato in tempo reale. La relazione segnala un'uscita anticipata, che non deve essere rappresentata come percorso di fuga garantito senza verifica sul terreno. Condizioni del ghiaione, temporali, possibili restrizioni e apertura dell'impianto vanno sempre controllati prima della partenza.",
+      "quality": {
+        "approachGeometryVerified": false,
+        "approachTextDocumented": true,
+        "equipmentInspected": false,
+        "gate": "G2",
+        "identityGatePassed": "G1",
+        "officialDocumentIdentityVerified": true,
+        "operationalStatusVerified": false,
+        "originalEditorialTextReviewed": true,
+        "osmCrosswalkVerified": false,
+        "returnGeometryVerified": false,
+        "reviewRequired": false,
+        "routingAllowed": false,
+        "safetyVerified": false,
+        "seoIndexable": true,
+        "sourceProvenanceRetained": true,
+        "technicalEntryExitVerified": false,
+        "technicalGradeSourceVerified": true,
+        "technicalRouteGeometryVerified": false
+      },
+      "relations": [],
+      "reportedWholeTour": {
+        "distanceKm": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:66433714:distanceKm",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/furcela-de-saslonch-forcella-del-sassolungo/66433714/",
+          "unit": "km",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 4.1
+        },
+        "durationMin": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:66433714:durationMin",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/furcela-de-saslonch-forcella-del-sassolungo/66433714/",
+          "unit": "min",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 106
+        },
+        "gainM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:66433714:gainM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/furcela-de-saslonch-forcella-del-sassolungo/66433714/",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 509
+        },
+        "highestM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:66433714:highestM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/furcela-de-saslonch-forcella-del-sassolungo/66433714/",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 2685
+        },
+        "lossM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:66433714:lossM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/furcela-de-saslonch-forcella-del-sassolungo/66433714/",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 509
+        },
+        "lowestM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:66433714:lowestM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/furcela-de-saslonch-forcella-del-sassolungo/66433714/",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 2176
+        }
+      },
+      "restrictions": [],
+      "returnDescription": "Al termine della ferrata si ritorna sulla zona detritica superiore nei pressi del Rifugio Toni Demetz. La fonte indica la possibilità di scendere al Passo Sella a piedi oppure usando l'impianto, se operativo: non vi è nel nostro catalogo una traccia di rientro autonoma e verificata.",
+      "shortSummary": "Via attrezzata recente sulle rocce a sud della Forcella del Sassolungo, raggiungibile dal Rifugio Toni Demetz, con uscita vicino alla forcella e possibilità di rientro al Passo Sella.",
+      "slug": "furcela-de-saslonch",
+      "slugAliases": [],
+      "sourceIds": {
+        "valGardenaOutdoor": "66433714"
+      },
+      "sourceNamedPlaces": [
+        {
+          "name": "Passo Sella",
+          "role": "approach_area"
+        },
+        {
+          "name": "Rifugio Toni Demetz",
+          "role": "source_named_support_place"
+        },
+        {
+          "name": "Forcella del Sassolungo",
+          "role": "route_area"
+        },
+        {
+          "name": "Cinque Dita",
+          "role": "source_named_waypoint"
+        }
+      ],
+      "sources": [
+        {
+          "id": "valgardena:outdoor:66433714",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "provider": "Dolomites Val Gardena · schede outdoor curate dalle associazioni turistiche locali",
+          "retrievedAt": "2026-11-29",
+          "sourceType": "official_local_tourism_route_sheet",
+          "url": "https://www.valgardena.it/it/outdoor/base/outdoor/furcela-de-saslonch-forcella-del-sassolungo/66433714/"
+        }
+      ],
+      "subtype": "via_ferrata",
+      "technicalDifficulty": {
+        "fact": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:66433714:technicalDifficulty",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/furcela-de-saslonch-forcella-del-sassolungo/66433714/",
+          "unit": "original_letter_grade",
+          "validFrom": null,
+          "validUntil": null,
+          "value": "C"
+        },
+        "originalScale": "grado letterale riportato nella scheda Val Gardena",
+        "originalValue": "C",
+        "sourceLabel": "Difficile"
+      },
+      "technicalSection": {
+        "durationMin": null,
+        "entry": null,
+        "exit": null,
+        "gainM": null,
+        "lengthM": null
+      },
+      "textSources": [
+        {
+          "language": "it",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "original_editorial_summary_from_official_facts",
+          "reviewedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:66433714",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/furcela-de-saslonch-forcella-del-sassolungo/66433714/"
+        }
+      ],
+      "updatedAt": "2026-11-29"
+    },
     {
       "alerts": [],
       "aliases": [
@@ -26,6 +241,7 @@
       "checkedAt": "2026-11-29",
       "description": "La Gran Cir si trova sopra il Passo Gardena e consente di raggiungere un punto elevato e panoramico nel gruppo del Cir. Il grado A appartiene alla scala originale della fonte turistica, ma la scheda segnala passaggi in quota senza protezioni continue: il giudizio tecnico non sostituisce l'esperienza su terreno esposto. L'itinerario completo dichiarato misura 2,8 chilometri tra salita e ritorno; lo sviluppo del solo tratto attrezzato non è documentato separatamente nei dati acquisiti.",
       "displayName": "Via ferrata Gran Cir",
+      "documentedAlternativeTours": [],
       "geo": {
         "ferrataGeometry": null,
         "point": {
@@ -234,6 +450,7 @@
       "checkedAt": "2026-11-29",
       "description": "Il Magico Alverman si svolge nell'area del Col Rodella e affronta un settore attrezzato distinto dalla camminata di accesso. La scheda dell'ente turistico descrive un itinerario di mezza giornata con passaggi vari e panorama verso la Val di Fassa; la difficoltà C appartiene alla scala utilizzata dall'ente. I 4,8 chilometri pubblicati si riferiscono al giro completo, non allo sviluppo del cavo. L'accesso indicato passa in zona Rifugio Des Alpes e l'uscita non dispone, nel nostro archivio, di un punto tecnico georeferenziato autonomo.",
       "displayName": "Via ferrata Magico Alverman al Col Rodella",
+      "documentedAlternativeTours": [],
       "geo": {
         "ferrataGeometry": null,
         "point": {
@@ -436,6 +653,677 @@
       "alerts": [],
       "aliases": [
         {
+          "lang": "de",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/meeisules-mesules/16420375/",
+          "value": "Via ferrata Pössnecker"
+        },
+        {
+          "lang": "it",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/meeisules-mesules/16420375/",
+          "value": "Meisules"
+        }
+      ],
+      "approachDescription": "L'avvicinamento ufficiale parte dal Passo Sella, a circa 2.240 m, e percorre il sentiero 649 in direzione nord-est sotto le Torri del Sella. Secondo la scheda, la base della via si trova sotto una parete scura, raggiungibile con una camminata indicativa di circa mezz'ora dalla zona del passo.",
+      "checkedAt": "2026-11-29",
+      "description": "La ferrata dei Mesules, spesso chiamata anche Pössnecker, affronta uno dei versanti più severi del massiccio del Sella. La guida della Val Gardena ricorda l'impianto storico del 1912 e l'esposizione della salita, che raggiunge l'ambiente alto e roccioso del gruppo. I numeri riportati per il tour — 14,1 km, 1.271 m di salita e oltre cinque ore — comprendono la traversata e il lungo rientro dall'altopiano; non descrivono il solo sviluppo tecnico del cavo. Il grado C/D va mantenuto esattamente nella scala dichiarata dalla fonte, senza ridurlo a C.",
+      "displayName": "Via ferrata Mëisules – Mesules",
+      "documentedAlternativeTours": [],
+      "geo": {
+        "ferrataGeometry": null,
+        "point": {
+          "lat": 46.50941,
+          "lng": 11.756798,
+          "method": "reported",
+          "role": "official_route_reference_not_ferrata_entry",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/meeisules-mesules/16420375/"
+        },
+        "technicalEntryPoint": null,
+        "technicalExitPoint": null
+      },
+      "id": "cb-ferrata-0006",
+      "kind": "ferrata",
+      "locationLabel": "Passo Sella, Gruppo del Sella e Val Lasties",
+      "media": [],
+      "name": "Via ferrata Mëisules – Mesules",
+      "operationalStatus": null,
+      "osmReviewCandidate": null,
+      "planning": "La fonte richiede condizioni meteorologiche stabili e mette in guardia sulla possibile persistenza della neve fino a stagione estiva inoltrata nella cengia mediana. Il giro lungo e l'esposizione richiedono valutazione di allenamento e capacità anche se la sigla tecnica è nota. Nessun bollettino di apertura corrente è registrato come dato statico verificato.",
+      "quality": {
+        "approachGeometryVerified": false,
+        "approachTextDocumented": true,
+        "equipmentInspected": false,
+        "gate": "G2",
+        "identityGatePassed": "G1",
+        "officialDocumentIdentityVerified": true,
+        "operationalStatusVerified": false,
+        "originalEditorialTextReviewed": true,
+        "osmCrosswalkVerified": false,
+        "returnGeometryVerified": false,
+        "reviewRequired": false,
+        "routingAllowed": false,
+        "safetyVerified": false,
+        "seoIndexable": true,
+        "sourceProvenanceRetained": true,
+        "technicalEntryExitVerified": false,
+        "technicalGradeSourceVerified": true,
+        "technicalRouteGeometryVerified": false
+      },
+      "relations": [],
+      "reportedWholeTour": {
+        "distanceKm": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:16420375:distanceKm",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/meeisules-mesules/16420375/",
+          "unit": "km",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 14.1
+        },
+        "durationMin": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:16420375:durationMin",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/meeisules-mesules/16420375/",
+          "unit": "min",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 306
+        },
+        "gainM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:16420375:gainM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/meeisules-mesules/16420375/",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 1271
+        },
+        "highestM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:16420375:highestM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/meeisules-mesules/16420375/",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 2965
+        },
+        "lossM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:16420375:lossM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/meeisules-mesules/16420375/",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 1271
+        },
+        "lowestM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:16420375:lowestM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/meeisules-mesules/16420375/",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 1979
+        }
+      },
+      "restrictions": [],
+      "returnDescription": "La discesa documentata passa dall'area del Piz Sëlva verso il Piz Miara e prosegue in direzione della Val Lasties, sfruttando i sentieri segnalati 649 e 647; dalla strada la fonte indica il collegamento in autobus per tornare al Passo Sella. Questa sequenza non autorizza a costruire automaticamente un percorso navigabile.",
+      "shortSummary": "Storica ferrata dei Mesules sul margine occidentale del Sella: salita ripida ed esposta, grado C/D di fonte e lunga discesa dall'altopiano verso la Val Lasties.",
+      "slug": "meisules-mesules",
+      "slugAliases": [],
+      "sourceIds": {
+        "valGardenaOutdoor": "16420375"
+      },
+      "sourceNamedPlaces": [
+        {
+          "name": "Passo Sella",
+          "role": "approach_area"
+        },
+        {
+          "name": "Torri del Sella",
+          "role": "source_named_waypoint"
+        },
+        {
+          "name": "Piz Sëlva",
+          "role": "route_area"
+        },
+        {
+          "name": "Piz Miara",
+          "role": "route_area"
+        },
+        {
+          "name": "Val Lasties",
+          "role": "return_area"
+        }
+      ],
+      "sources": [
+        {
+          "id": "valgardena:outdoor:16420375",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "provider": "Dolomites Val Gardena · schede outdoor curate dalle associazioni turistiche locali",
+          "retrievedAt": "2026-11-29",
+          "sourceType": "official_local_tourism_route_sheet",
+          "url": "https://www.valgardena.it/it/outdoor/base/outdoor/meeisules-mesules/16420375/"
+        }
+      ],
+      "subtype": "via_ferrata",
+      "technicalDifficulty": {
+        "fact": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:16420375:technicalDifficulty",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/meeisules-mesules/16420375/",
+          "unit": "original_letter_grade",
+          "validFrom": null,
+          "validUntil": null,
+          "value": "C/D"
+        },
+        "originalScale": "grado letterale riportato nella scheda Val Gardena",
+        "originalValue": "C/D",
+        "sourceLabel": "Difficile"
+      },
+      "technicalSection": {
+        "durationMin": null,
+        "entry": null,
+        "exit": null,
+        "gainM": null,
+        "lengthM": null
+      },
+      "textSources": [
+        {
+          "language": "it",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "original_editorial_summary_from_official_facts",
+          "reviewedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:16420375",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/meeisules-mesules/16420375/"
+        }
+      ],
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "alerts": [],
+      "aliases": [
+        {
+          "lang": "it",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/nives-forcella-nives-piz-duleda/16570831/",
+          "value": "Forcella Nives"
+        },
+        {
+          "lang": "und",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/nives-forcella-nives-piz-duleda/16570831/",
+          "value": "Piz Duleda"
+        }
+      ],
+      "approachDescription": "L'accesso descritto dalla guida raggiunge con l'impianto la zona alta del Col Raiser, poi segue la direzione Forces de Sieles sui sentieri 2 e 3 fino alla Forcella Roa. Da questo passaggio si prosegue sulla destra verso l'inizio della sezione attrezzata, che nel nostro dossier non ha un punto di attacco tecnico autonomamente georeferenziato.",
+      "checkedAt": "2026-11-29",
+      "description": "La Nives si trova tra il gruppo Puez-Odle e la zona del Piz Duleda. Il sentiero attrezzato collega l'area della Forcella Roa verso la Forcella Nives, da cui si può proseguire per il Piz Duleda. Il contrasto fra grado A del tratto tecnico e impegno complessivo è rilevante: il percorso ufficiale riportato misura 15,9 km, con 900 m di ascesa ma 1.733 m di discesa. La cifra superiore per il dislivello negativo si riferisce alla traversata completa e non costituisce un errore da compensare o pareggiare artificialmente.",
+      "displayName": "Via ferrata Nives al Piz Duleda",
+      "documentedAlternativeTours": [],
+      "geo": {
+        "ferrataGeometry": null,
+        "point": {
+          "lat": 46.584784,
+          "lng": 11.745318,
+          "method": "reported",
+          "role": "official_route_reference_not_ferrata_entry",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/nives-forcella-nives-piz-duleda/16570831/"
+        },
+        "technicalEntryPoint": null,
+        "technicalExitPoint": null
+      },
+      "id": "cb-ferrata-0008",
+      "kind": "ferrata",
+      "locationLabel": "Odle-Puez, Forcella Roa e Piz Duleda",
+      "media": [],
+      "name": "Via ferrata Nives al Piz Duleda",
+      "operationalStatus": null,
+      "osmReviewCandidate": null,
+      "planning": "Le sezioni di cavo sono solo una parte del giro: l'elevata discesa totale e la percorrenza di molte ore richiedono pianificazione anche con grado A. La scheda insiste sulla stabilità meteorologica; in quota possono permanere neve e terreno scivoloso. Gli orari degli impianti, l'accessibilità e la disponibilità dei rifugi sono informazioni da ricontrollare prima dell'uscita.",
+      "quality": {
+        "approachGeometryVerified": false,
+        "approachTextDocumented": true,
+        "equipmentInspected": false,
+        "gate": "G2",
+        "identityGatePassed": "G1",
+        "officialDocumentIdentityVerified": true,
+        "operationalStatusVerified": false,
+        "originalEditorialTextReviewed": true,
+        "osmCrosswalkVerified": false,
+        "returnGeometryVerified": false,
+        "reviewRequired": false,
+        "routingAllowed": false,
+        "safetyVerified": false,
+        "seoIndexable": true,
+        "sourceProvenanceRetained": true,
+        "technicalEntryExitVerified": false,
+        "technicalGradeSourceVerified": true,
+        "technicalRouteGeometryVerified": false
+      },
+      "relations": [],
+      "reportedWholeTour": {
+        "distanceKm": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:16570831:distanceKm",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/nives-forcella-nives-piz-duleda/16570831/",
+          "unit": "km",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 15.9
+        },
+        "durationMin": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:16570831:durationMin",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/nives-forcella-nives-piz-duleda/16570831/",
+          "unit": "min",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 420
+        },
+        "gainM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:16570831:gainM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/nives-forcella-nives-piz-duleda/16570831/",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 900
+        },
+        "highestM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:16570831:highestM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/nives-forcella-nives-piz-duleda/16570831/",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 2896
+        },
+        "lossM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:16570831:lossM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/nives-forcella-nives-piz-duleda/16570831/",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 1733
+        },
+        "lowestM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:16570831:lowestM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/nives-forcella-nives-piz-duleda/16570831/",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 1552
+        }
+      },
+      "restrictions": [],
+      "returnDescription": "La fonte ammette il ritorno sulla via di accesso oppure una prosecuzione dalla Forcella Nives verso il Rifugio Puez, seguita dalla discesa nella Vallunga fino a Selva di Val Gardena, con tempo supplementare dichiarato. Sono opzioni editoriali, non itinerari GPX con giunzioni verificate.",
+      "shortSummary": "Ferrata breve di grado tecnico A tra Forcella Roa e Forcella Nives, inserita però in una traversata lunga con discesa importante e accessi da Col Raiser.",
+      "slug": "nives-piz-duleda",
+      "slugAliases": [],
+      "sourceIds": {
+        "valGardenaOutdoor": "16570831"
+      },
+      "sourceNamedPlaces": [
+        {
+          "name": "Col Raiser",
+          "role": "approach_area"
+        },
+        {
+          "name": "Forcella Roa",
+          "role": "source_named_waypoint"
+        },
+        {
+          "name": "Forcella Nives",
+          "role": "route_area"
+        },
+        {
+          "name": "Piz Duleda",
+          "role": "summit_area"
+        },
+        {
+          "name": "Rifugio Puez",
+          "role": "source_named_support_place"
+        },
+        {
+          "name": "Vallunga",
+          "role": "return_area"
+        }
+      ],
+      "sources": [
+        {
+          "id": "valgardena:outdoor:16570831",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "provider": "Dolomites Val Gardena · schede outdoor curate dalle associazioni turistiche locali",
+          "retrievedAt": "2026-11-29",
+          "sourceType": "official_local_tourism_route_sheet",
+          "url": "https://www.valgardena.it/it/outdoor/base/outdoor/nives-forcella-nives-piz-duleda/16570831/"
+        }
+      ],
+      "subtype": "via_ferrata",
+      "technicalDifficulty": {
+        "fact": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:16570831:technicalDifficulty",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/nives-forcella-nives-piz-duleda/16570831/",
+          "unit": "original_letter_grade",
+          "validFrom": null,
+          "validUntil": null,
+          "value": "A"
+        },
+        "originalScale": "grado letterale riportato nella scheda Val Gardena",
+        "originalValue": "A",
+        "sourceLabel": "Media"
+      },
+      "technicalSection": {
+        "durationMin": null,
+        "entry": null,
+        "exit": null,
+        "gainM": null,
+        "lengthM": null
+      },
+      "textSources": [
+        {
+          "language": "it",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "original_editorial_summary_from_official_facts",
+          "reviewedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:16570831",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/nives-forcella-nives-piz-duleda/16570831/"
+        }
+      ],
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "alerts": [],
+      "aliases": [
+        {
+          "lang": "de",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/via-ferrata-oskar-schuster/67273629/",
+          "value": "Oskar Schuster Steig"
+        },
+        {
+          "lang": "it",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/via-ferrata-oskar-schuster/67273629/",
+          "value": "Sassopiatto"
+        },
+        {
+          "lang": "lld",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/via-ferrata-oskar-schuster/67273629/",
+          "value": "Sasplat"
+        }
+      ],
+      "approachDescription": "La scheda Val Gardena indica l'avvicinamento mediante la bidonvia dal Passo Sella verso il Rifugio Toni Demetz, in Forcella del Sassolungo. Da lì si segue il sentiero 525 in discesa fino al Rifugio Vicenza e si risale il vallone del Sasso Piatto tra detriti e rocce fino alla sezione attrezzata.",
+      "checkedAt": "2026-11-29",
+      "description": "La via Oskar Schuster risale le rocce settentrionali del Sasso Piatto, nel gruppo del Sassolungo, attraverso una successione di passaggi attrezzati, canaloni e cenge. La relazione turistica evidenzia l'ambiente alpino impegnativo e la presenza di sezioni in cui il cavo non è continuo; non si tratta quindi di una semplice progressione lungo una struttura metallica. Il grado B/C è quello pubblicato per la ferrata, mentre i 14,1 km e il dislivello di 1.511 m appartengono al giro completo dalla zona del Passo Sella e non vanno scambiati per lo sviluppo della via.",
+      "displayName": "Via ferrata Oskar Schuster al Sassopiatto",
+      "documentedAlternativeTours": [
+        {
+          "evidence": "La fonte nomina esplicitamente Oskar Schuster Steig/Sasso Piatto e ripercorre la stessa via ferrata con punto di partenza Monte Pana, diversa dai parametri del giro base Passo Sella",
+          "geometricRouteEquivalenceVerified": false,
+          "relation": "same_named_ferrata_different_tour",
+          "sourceTourId": "810055351",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/sasplat-oskar-schuster-steig-sasso-piatto/810055351/"
+        }
+      ],
+      "geo": {
+        "ferrataGeometry": null,
+        "point": {
+          "lat": 46.509259,
+          "lng": 11.757403,
+          "method": "reported",
+          "role": "official_route_reference_not_ferrata_entry",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/via-ferrata-oskar-schuster/67273629/"
+        },
+        "technicalEntryPoint": null,
+        "technicalExitPoint": null
+      },
+      "id": "cb-ferrata-0005",
+      "kind": "ferrata",
+      "locationLabel": "Gruppo del Sassolungo, Sasso Piatto",
+      "media": [],
+      "name": "Via ferrata Oskar Schuster al Sassopiatto",
+      "operationalStatus": null,
+      "osmReviewCandidate": null,
+      "planning": "La pagina segnala espressamente possibile caduta sassi, tratti di neve residua e passaggi non assicurati. La difficoltà fisica del lungo percorso di accesso e discesa rimane distinta dalla scala B/C del tratto tecnico. Prima della partenza verificare le condizioni e lo stato dell'impianto, oltre alla disponibilità delle strutture citate; non esiste nel nostro dossier una verifica live.",
+      "quality": {
+        "approachGeometryVerified": false,
+        "approachTextDocumented": true,
+        "equipmentInspected": false,
+        "gate": "G2",
+        "identityGatePassed": "G1",
+        "officialDocumentIdentityVerified": true,
+        "operationalStatusVerified": false,
+        "originalEditorialTextReviewed": true,
+        "osmCrosswalkVerified": false,
+        "returnGeometryVerified": false,
+        "reviewRequired": false,
+        "routingAllowed": false,
+        "safetyVerified": false,
+        "seoIndexable": true,
+        "sourceProvenanceRetained": true,
+        "technicalEntryExitVerified": false,
+        "technicalGradeSourceVerified": true,
+        "technicalRouteGeometryVerified": false
+      },
+      "relations": [],
+      "reportedWholeTour": {
+        "distanceKm": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:67273629:distanceKm",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/via-ferrata-oskar-schuster/67273629/",
+          "unit": "km",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 14.1
+        },
+        "durationMin": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:67273629:durationMin",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/via-ferrata-oskar-schuster/67273629/",
+          "unit": "min",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 332
+        },
+        "gainM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:67273629:gainM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/via-ferrata-oskar-schuster/67273629/",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 1511
+        },
+        "highestM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:67273629:highestM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/via-ferrata-oskar-schuster/67273629/",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 2955
+        },
+        "lossM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:67273629:lossM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/via-ferrata-oskar-schuster/67273629/",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 1511
+        },
+        "lowestM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:67273629:lowestM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/via-ferrata-oskar-schuster/67273629/",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 2176
+        }
+      },
+      "restrictions": [],
+      "returnDescription": "Il rientro descritto dalla fonte scende per il versante sud-occidentale del Sassopiatto sul sentiero 527, passando presso il Rifugio Sassopiatto e continuando per il sentiero Federico Augusto verso il Passo Sella. La direzione è un'informazione della guida e non una traccia GPX acquisita.",
+      "shortSummary": "Ferrata al Sassopiatto con lungo giro dal Passo Sella: attraversa un ambiente detritico severo, con tratti di arrampicata non protetti e rientro sul versante sud-occidentale.",
+      "slug": "oskar-schuster-sassopiatto",
+      "slugAliases": [],
+      "sourceIds": {
+        "valGardenaOutdoor": "67273629"
+      },
+      "sourceNamedPlaces": [
+        {
+          "name": "Passo Sella",
+          "role": "approach_area"
+        },
+        {
+          "name": "Rifugio Toni Demetz",
+          "role": "source_named_support_place"
+        },
+        {
+          "name": "Rifugio Vicenza",
+          "role": "source_named_support_place"
+        },
+        {
+          "name": "Sasso Piatto",
+          "role": "summit_area"
+        },
+        {
+          "name": "Rifugio Sassopiatto",
+          "role": "source_named_support_place"
+        }
+      ],
+      "sources": [
+        {
+          "id": "valgardena:outdoor:67273629",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "provider": "Dolomites Val Gardena · schede outdoor curate dalle associazioni turistiche locali",
+          "retrievedAt": "2026-11-29",
+          "sourceType": "official_local_tourism_route_sheet",
+          "url": "https://www.valgardena.it/it/outdoor/base/outdoor/via-ferrata-oskar-schuster/67273629/"
+        }
+      ],
+      "subtype": "via_ferrata",
+      "technicalDifficulty": {
+        "fact": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:67273629:technicalDifficulty",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/via-ferrata-oskar-schuster/67273629/",
+          "unit": "original_letter_grade",
+          "validFrom": null,
+          "validUntil": null,
+          "value": "B/C"
+        },
+        "originalScale": "grado letterale riportato nella scheda Val Gardena",
+        "originalValue": "B/C",
+        "sourceLabel": "Difficile"
+      },
+      "technicalSection": {
+        "durationMin": null,
+        "entry": null,
+        "exit": null,
+        "gainM": null,
+        "lengthM": null
+      },
+      "textSources": [
+        {
+          "language": "it",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "original_editorial_summary_from_official_facts",
+          "reviewedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:67273629",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/via-ferrata-oskar-schuster/67273629/"
+        }
+      ],
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "alerts": [],
+      "aliases": [
+        {
           "lang": "lld",
           "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/pitla-cir-piccolo-cir/16420373/",
           "value": "Pitla Cir"
@@ -450,6 +1338,7 @@
       "checkedAt": "2026-11-29",
       "description": "Il Piccolo Cir offre un itinerario attrezzato sopra il Passo Gardena, raggiungibile dal settore Dantercepies. La fonte lo colloca nel grado B della propria scala: il tratto è breve, ma la discesa non coincide con la salita e richiede attenzione all'orientamento tra forcella e canalone. La percorrenza complessiva riportata è di 3,5 chilometri; non va confusa con la lunghezza della ferrata in roccia. La scheda ufficiale menziona anche una possibilità di uscita intermedia, che non è rappresentata come deviazione navigabile senza geometria verificata.",
       "displayName": "Via ferrata Piccolo Cir",
+      "documentedAlternativeTours": [],
       "geo": {
         "ferrataGeometry": null,
         "point": {
@@ -659,6 +1548,7 @@
       "checkedAt": "2026-11-29",
       "description": "La traversata del Sas Rigais attraversa un ambiente nettamente più alpino dei brevi itinerari del Passo Gardena. Nella proposta est–sud del portale Val Gardena, l'accesso raggiunge l'area della Val dla Salieries e la salita porta verso la vetta delle Odle. La scheda distingue passaggi attrezzati da tratti non protetti, una durata complessiva di 6 ore e 30 minuti e 1.105 metri di ascesa per l'intero giro. Non sono misure del solo sviluppo della ferrata. Discesa e varianti richiedono decisioni sul terreno, non derivabili automaticamente dalla distanza lineare tra punti.",
       "displayName": "Via ferrata Sas Rigais (Odle)",
+      "documentedAlternativeTours": [],
       "geo": {
         "ferrataGeometry": null,
         "point": {
@@ -854,6 +1744,229 @@
           "reviewedAt": "2026-11-29",
           "sourceId": "valgardena:outdoor:16570835",
           "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/sas-rigais-odle/16570835/"
+        }
+      ],
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "alerts": [],
+      "aliases": [
+        {
+          "lang": "it",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/pisciadu-tridentina-al-pisciadu/803161871/",
+          "value": "Pisciadù"
+        },
+        {
+          "lang": "it",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/pisciadu-tridentina-al-pisciadu/803161871/",
+          "value": "Tridentina"
+        },
+        {
+          "lang": "und",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/pisciadu-tridentina-al-pisciadu/803161871/",
+          "value": "Pisciadu"
+        }
+      ],
+      "approachDescription": "Il punto di partenza indicato è sotto il Passo Gardena, sul lato verso Colfosco, nell'area del parcheggio e della fermata degli autobus. La fonte descrive un breve avvicinamento a piedi verso l'attacco sotto la Val Setus, senza fornire nel nostro catalogo coordinate distinte e verificate del punto di ingresso tecnico.",
+      "checkedAt": "2026-11-29",
+      "description": "La via Tridentina sale sul versante del Gruppo del Sella sopra la zona di Passo Gardena, attraversando un paesaggio di pareti, torrenti e roccia verticale. La scheda ufficiale segnala il settore della Torre Exner, il ponte sospeso e la vicinanza del lago e del rifugio del Pisciadù. L'itinerario pubblicato è un giro di 6,9 km con 830 metri di salita: queste misure includono avvicinamento, attraversamento e discesa e non misurano i soli tratti attrezzati. Il grado C proviene dal riferimento tecnico originale della scheda.",
+      "displayName": "Via ferrata Tridentina al Pisciadù",
+      "documentedAlternativeTours": [],
+      "geo": {
+        "ferrataGeometry": null,
+        "point": {
+          "lat": 46.549526,
+          "lng": 11.808433,
+          "method": "reported",
+          "role": "official_route_reference_not_ferrata_entry",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/pisciadu-tridentina-al-pisciadu/803161871/"
+        },
+        "technicalEntryPoint": null,
+        "technicalExitPoint": null
+      },
+      "id": "cb-ferrata-0007",
+      "kind": "ferrata",
+      "locationLabel": "Passo Gardena, Gruppo del Sella e Val Setus",
+      "media": [],
+      "name": "Via ferrata Tridentina al Pisciadù",
+      "operationalStatus": null,
+      "osmReviewCandidate": null,
+      "planning": "La scheda richiama esplicitamente la necessità di verificare la percorribilità della Val Setus a inizio stagione. Per la presenza di passaggi verticali e di un rientro attrezzato è necessario controllare il meteo, l'eventuale innevamento e le disposizioni locali. Il numero dei chilometri del tour non esprime, da solo, difficoltà tecnica o stato degli ancoraggi.",
+      "quality": {
+        "approachGeometryVerified": false,
+        "approachTextDocumented": true,
+        "equipmentInspected": false,
+        "gate": "G2",
+        "identityGatePassed": "G1",
+        "officialDocumentIdentityVerified": true,
+        "operationalStatusVerified": false,
+        "originalEditorialTextReviewed": true,
+        "osmCrosswalkVerified": false,
+        "returnGeometryVerified": false,
+        "reviewRequired": false,
+        "routingAllowed": false,
+        "safetyVerified": false,
+        "seoIndexable": true,
+        "sourceProvenanceRetained": true,
+        "technicalEntryExitVerified": false,
+        "technicalGradeSourceVerified": true,
+        "technicalRouteGeometryVerified": false
+      },
+      "relations": [],
+      "reportedWholeTour": {
+        "distanceKm": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:803161871:distanceKm",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/pisciadu-tridentina-al-pisciadu/803161871/",
+          "unit": "km",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 6.9
+        },
+        "durationMin": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:803161871:durationMin",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/pisciadu-tridentina-al-pisciadu/803161871/",
+          "unit": "min",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 176
+        },
+        "gainM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:803161871:gainM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/pisciadu-tridentina-al-pisciadu/803161871/",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 830
+        },
+        "highestM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:803161871:highestM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/pisciadu-tridentina-al-pisciadu/803161871/",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 2613
+        },
+        "lossM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:803161871:lossM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/pisciadu-tridentina-al-pisciadu/803161871/",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 830
+        },
+        "lowestM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:803161871:lowestM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/pisciadu-tridentina-al-pisciadu/803161871/",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 1957
+        }
+      },
+      "restrictions": [],
+      "returnDescription": "Per tornare al Passo Gardena la guida indica il sentiero 666 attraverso la Val Setus. Il terreno in discesa comprende ghiaione e alcuni passaggi con funi di sicurezza: il rientro non va trattato come passeggiata semplice e non è rappresentato da una traccia di fonte importata.",
+      "shortSummary": "Ferrata Tridentina al Pisciadù nel Sella, con passaggi verticali presso Torre Exner e rientro attraverso Val Setus: percorso noto ma tecnicamente impegnativo.",
+      "slug": "tridentina-pisciadu",
+      "slugAliases": [],
+      "sourceIds": {
+        "valGardenaOutdoor": "803161871"
+      },
+      "sourceNamedPlaces": [
+        {
+          "name": "Passo Gardena",
+          "role": "approach_area"
+        },
+        {
+          "name": "Torre Exner",
+          "role": "source_named_waypoint"
+        },
+        {
+          "name": "Lech de Pisciadù",
+          "role": "source_named_waypoint"
+        },
+        {
+          "name": "Rifugio Pisciadù",
+          "role": "source_named_support_place"
+        },
+        {
+          "name": "Val Setus",
+          "role": "return_area"
+        }
+      ],
+      "sources": [
+        {
+          "id": "valgardena:outdoor:803161871",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "provider": "Dolomites Val Gardena · schede outdoor curate dalle associazioni turistiche locali",
+          "retrievedAt": "2026-11-29",
+          "sourceType": "official_local_tourism_route_sheet",
+          "url": "https://www.valgardena.it/it/outdoor/base/outdoor/pisciadu-tridentina-al-pisciadu/803161871/"
+        }
+      ],
+      "subtype": "via_ferrata",
+      "technicalDifficulty": {
+        "fact": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:803161871:technicalDifficulty",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/pisciadu-tridentina-al-pisciadu/803161871/",
+          "unit": "original_letter_grade",
+          "validFrom": null,
+          "validUntil": null,
+          "value": "C"
+        },
+        "originalScale": "grado letterale riportato nella scheda Val Gardena",
+        "originalValue": "C",
+        "sourceLabel": "Difficile"
+      },
+      "technicalSection": {
+        "durationMin": null,
+        "entry": null,
+        "exit": null,
+        "gainM": null,
+        "lengthM": null
+      },
+      "textSources": [
+        {
+          "language": "it",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "original_editorial_summary_from_official_facts",
+          "reviewedAt": "2026-11-29",
+          "sourceId": "valgardena:outdoor:803161871",
+          "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/pisciadu-tridentina-al-pisciadu/803161871/"
         }
       ],
       "updatedAt": "2026-11-29"
