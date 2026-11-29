@@ -16,7 +16,7 @@ le vie/falesie fisicamente esistenti in Italia.
 
 | Fonte primaria | Campo effettivamente interpretato | Disponibilità / limiti |
 |---|---|---|
-| OpenClimbing SQLite derivato OSM (ODbL) | Originale OSM ID, nome, geometria/centro, tipo; grade e scala di fonte, min/max lunghezza, numero vie di fonte; original tags `climbing:*`, `rock`, `height`, `ele`, `access`, `wikidata`, etc.; relazioni parent e membri | Import nazionale automatico, storico G0 e aggiornamenti differenziali fail-closed; **OpenClimbing non è un database indipendente da OSM** |
+| OpenClimbing SQLite derivato OSM (ODbL) | Originale OSM ID, nome, punto; **linee originali di geometria OSM** (`line` validata come [lon,lat][]); `materials`, `climbingTypes`, `inclinations`, `familyFriendly`, `routesWithPhoto`, `hasImages`; grade e scala, lunghezze, n. vie; tag tecnici e relazioni | Import nazionale automatico, G0 fail-closed; **OpenClimbing non è un database indipendente da OSM**, le linee non definiscono singoli pitch |
 | OSM/Commons reference-only (ODbL per TAG) | `image`, `wikimedia_commons`, `wikimedia_commons:path`, `mapillary` | Nuove chiavi preservate **solo come riferimenti di fonte**. NON creano una foto pubblicata, una licenza Commons, né un topo verificato; nessun nome utente/tick/descrizione copiati |
 | OpenBeta Parquet ufficiale (CC0) | ID UUID, nome, gradi originali, sport/trad/boulder/alpino/top rope, area gerarchica testuale, coordinate originali o rappresentative, metri, bolts, **first_ascent**, **safety** | Tutta Italia, refresh schedulato. `firstAscentReported` e `safetyClassificationReported` *quando non vuoti*; non creano soggetti biografici, permessi, sicurezza o relazioni OSM |
 | Garda Trentino (ufficiale) | Nome, n. vie dichiarate, gamma gradi, esposizione, min/max lunghezze dalle pagine note | Import pilota in staging, 8 URL noti; non pipeline pubblicazione G1/G2; in altra PR crosswalk da revisionare |
@@ -32,6 +32,8 @@ record quando cambiavano i fatti ma, a causa della firma, bloccava persino
 l'**aggiunta di nuovi campi**. `merge_additive_openbeta_facts` risolve il
 problema: soltanto campi aggiunti non nulli su record altrimenti identici
 vengono ammessi; mutazioni/cancellazioni dei campi precedenti vanno in review.
+
+A livello OSM, anche le colonne standard della **SQLite v12** per geometrie originali `line`, materiali, inclinazioni, stili, indicazioni family-friendly, flag foto e conteggi delle vie con topo erano fino ad ora ignorate. Ora vengono salvate quando presenti, tramite whitelist di colonne e validazione stretta della forma geografica; il dettaglio usa **lo stesso MapLibre esistente** per visualizzare le vere polilinee delle vie. Le geometrie sono linee OpenStreetMap, NON i singoli tiri o le soste; la mappa non genera tracce dagli altri punti.
 
 A livello OSM, i riferimenti fotografici/topografici erano omessi dalla whitelist
 pur essendo dati di origine: ora sono conservati come **ref**, mai come foto/tope
@@ -61,7 +63,7 @@ nazionale, senza inventare conteggi o inferire licenze.
    resta noindex senza autopromozioni.
 
 **Prova di copertura:** `scripts/audit_climbing_details_all_inventory_v1.py`
-misura anche referenze Commons OSM e primi ascensionisti/safety OpenBeta; counts
+misura anche le geometrie di via realmente presenti, materiali, stili, inclinazioni, indicatori foto/famiglia, referenze Commons OSM e primi ascensionisti/safety OpenBeta; counts
 sono zero quando manca il dato, non tabelle inventate.
 **Sorgenti schema:** https://github.com/OpenBeta/parquet-exporter/blob/main/schema.sql
 e https://openclimbing.org/export .
