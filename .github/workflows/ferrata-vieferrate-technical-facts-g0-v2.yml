@@ -1,0 +1,109 @@
+name: VieFerrate all 249 article factual extraction G0 V2
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/import_vieferrate_structured_facts_g0_v2.py'
+      - 'tests/test_import_vieferrate_structured_facts_g0_v2.py'
+      - '.github/workflows/ferrata-vieferrate-technical-facts-g0-v2.yml'
+  push:
+    branches:
+      - feat/ferrata-vieferrate-technical-facts-national-g0-v2
+    paths:
+      - 'scripts/import_vieferrate_structured_facts_g0_v2.py'
+      - 'tests/test_import_vieferrate_structured_facts_g0_v2.py'
+      - '.github/workflows/ferrata-vieferrate-technical-facts-g0-v2.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vieferrate-factual-g0-v2-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  offline-fact-extractor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fail closed on invented grades, route geography and missing source IDs
+        run: |
+          set -euo pipefail
+          python -m compileall -q scripts/import_vieferrate_structured_facts_g0_v2.py
+          python -m unittest discover -s tests -p 'test_import_vieferrate_structured_facts_g0_v2.py' -v
+          python -m unittest discover -s tests -p 'test_import_vieferrate_historical_source_g0_v1.py' -v
+
+  national-249-source-facts:
+    if: github.event_name != 'pull_request'
+    needs: offline-fact-extractor
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ferrata-vieferrate-structured-source-facts-g0-20261129-v2
+      OUT: build/via-ferrata-g0/vieferrate-technical-facts-v2.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch all 249 previously indexed source documents with polite pacing
+        run: |
+          set -euo pipefail
+          python scripts/import_vieferrate_structured_facts_g0_v2.py --delay 0.4 --out "$OUT"
+      - name: Validate full national source corpus, technical meanings and publication safety
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from collections import Counter
+          from pathlib import Path
+          import json
+          d=json.loads(Path('build/via-ferrata-g0/vieferrate-technical-facts-v2.json').read_text())
+          c=d['counts']
+          assert d['releaseChannel']=='FERRATA_VIEFERRATE_DOCUMENTED_TECHNICAL_FACTS_G0_V2'
+          assert len(d['records'])==249 and c['sourceDocuments']==249
+          assert c['parsedDetails']>=220 and c['unavailableDetails']<=29
+          assert len({r['sourceId'] for r in d['records']})==249
+          assert all(r['sourceUrl'].startswith('https://www.vieferrate.it/pag-relazioni/')
+                     and r['qualityGate']=='G0' and not r['isPublished']
+                     and not r['routingAllowed'] and not r['seoIndexable']
+                     and not r['sameAsOSMVerified'] for r in d['records'])
+          assert all(r['facts'] is None or (r['facts']['sourceNarrativesCopied'] is False
+                     and (r['facts']['explicitSourceCoordinates'] is None or
+                          r['facts']['explicitSourceCoordinates']['sourcePositionVerified'] is False))
+                     for r in d['records'])
+          assert all(not any(k in r for k in
+                     ['description','photos','comments','GPX','articleBody',
+                      'reviewText','copiedNarrative']) for r in d['records'])
+          print('VIEFERRATE_ALL_249_STRUCTURED_FACTS_G0',json.dumps(c,sort_keys=True))
+          print('SAMPLE_FACTS',json.dumps([{'name':r['sourceNameOriginal'],
+              'difficulty':r['facts']['sourceDifficultyOriginal'] if r['facts'] else None,
+              'time':r['facts']['timeMinutesByContext'] if r['facts'] else None,
+              'vertical':r['facts']['heightGainMByContext'] if r['facts'] else None,
+              'installed':r['facts']['fixedFeaturesMentionedHistorically'] if r['facts'] else []}
+              for r in d['records'] if r['facts']][:10],ensure_ascii=False))
+          PY
+          test -z "$(git status --porcelain -- public/ src/)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ferrata-vieferrate-249-original-technical-facts-g0-v2
+          path: build/via-ferrata-g0/vieferrate-technical-facts-v2.json
+          retention-days: 30
+          if-no-files-found: error
+      - name: Archive source-only facts; do not change public SEO records
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Existing immutable national facts review; no overwrite."
+            exit 0
+          fi
+          gh release create "$TAG" "$OUT" \
+            --repo "$GITHUB_REPOSITORY" --target main \
+            --title "VieFerrate Italia 249 schede: fatti tecnici storici G0" \
+            --notes "Source-only historical facts from all 249 VieFerrate articles: exact names, URLs, difficulties/elapsed times/altitude distinctions where explicitly evidenced, fixed equipment mentioned, and only explicit source coordinates. Source licence exact CC variant unresolved; no copyrighted narrative/photos/comments/GPX replicated. Not a validated ferrata sameAs, not safety, not G1/G2 SEO or routing. Cite VieFerrate.it authors." \
+            --prerelease --latest=false
