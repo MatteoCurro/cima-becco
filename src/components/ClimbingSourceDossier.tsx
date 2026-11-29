@@ -41,8 +41,6 @@ export function climbingDossierQuery(query:string):{kind:EntityKind;id:string}|n
 const osmName=(r:ClimbingOsmInventoryRecord)=>
   r.name||(r.sourceKind==='route'?'Via senza nome':r.sourceKind==='area'?'Area senza nome':'Falesia senza nome')
     +' · ID '+r.id.replace('osm:','');
-const grade=(r:ClimbingOsmInventoryRecord)=>
-  r.gradeReported?(r.gradeReported+' ('+(r.gradeSystemReported||'scala non indicata')+')'):'Non censito';
 const numeric=(n:number|null|undefined,unit:string)=>
   n!=null?fmt(n)+' '+unit:'Non disponibile';
 const typeLabel=(kind:ClimbingOsmInventoryRecord['sourceKind'])=>
@@ -313,7 +311,12 @@ export function ClimbingSourceDossier({data,kind,id,loading}:{
     <main className="cb-explore-workspace cb-climb-dossier-workspace">
       <article className="cb-explore-list cb-climb-dossier-main">
         {source?<OsmBody r={source} data={data} scene={scene} places={places}
-          onMapFocus={target=>setFocusedSourceId(target.id)}/>:
+          onMapFocus={target=>{
+            setFocusedSourceId(target.id);
+            if(window.matchMedia('(max-width: 900px)').matches)
+              document.getElementById('cb-climb-map-panel')?.scrollIntoView({
+                behavior:'smooth',block:'start'});
+          }}/>:
           ob?<OpenBetaBody r={ob} places={places}/>:null}
       </article>
       <section id="cb-climb-map-panel" className="cb-explore-map-panel cb-climb-dossier-map"
