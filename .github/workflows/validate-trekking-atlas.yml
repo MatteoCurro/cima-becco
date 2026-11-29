@@ -135,6 +135,16 @@ jobs:
           raw=fetch(source)
           print('VIA ALPINA RAW DIAG',len(raw),repr(raw[:400]),
                 'tokens',repr(parse_html(raw)[:16]))
+          from urllib.request import Request,urlopen
+          for u in ('https://r.jina.ai/https://traillegs.app/trails/via-alpina.html',
+                    'https://r.jina.ai/http://traillegs.app/trails/via-alpina.html'):
+              try:
+                  response=urlopen(Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=18).read(280000)
+                  print('VIA ALPINA MIRROR DIAG',u,len(response),
+                        repr(response[:180]),response.count(b'VA1 Stage'),
+                        response.count(b'VA3 Stage'))
+              except Exception as exc:
+                  print('VIA ALPINA MIRROR ERROR',u,str(exc)[:300])
           projects,issues=run(fetch)
           stages=projects.get('via-alpina',[])
           print('VIA ALPINA 116 LIVE',json.dumps({
