@@ -1,0 +1,67 @@
+name: Ferrate - official G2 to OSM name-only crosswalk review G0
+
+on:
+  push:
+    branches:
+      - main
+      - 'feat/ferrata-osm-g2-identity-review-*'
+    paths:
+      - 'public/data/atlas/ferrata-dossiers-v1.json'
+      - 'scripts/audit_ferrata_official_osm_name_review_g0_v1.py'
+      - 'tests/test_audit_ferrata_official_osm_name_review_g0_v1.py'
+      - '.github/workflows/ferrata-g2-osm-review-g0-v1.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/audit_ferrata_official_osm_name_review_g0_v1.py'
+      - 'tests/test_audit_ferrata_official_osm_name_review_g0_v1.py'
+      - '.github/workflows/ferrata-g2-osm-review-g0-v1.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ferrata-source-name-crosswalk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  source-review-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test dei falsi positivi, duplicati e zero promozioni
+        run: |
+          python -m unittest discover -s tests -p 'test_audit_ferrata_official_osm_name_review_g0_v1.py' -v
+      - name: Riuso inventario già disponibile e fonte G2 senza scritture public/
+        run: |
+          python scripts/audit_ferrata_official_osm_name_review_g0_v1.py
+      - name: Audit output non-pubblicabile
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('build/via-ferrata-g0/ferrata-osm-official-name-review-g0-v1.json')
+          d=json.loads(p.read_text())
+          assert d['releaseChannel']=='FERRATA_G2_TO_OSM_SOURCE_NAME_REVIEW_G0_V1'
+          assert d['counts']['officialG2']>=9
+          assert d['counts']['osmG0Candidates']>0
+          assert d['counts']['verifiedIdentityPairs']==0
+          assert d['verifiedSameAsLinks']==d['technicalGeometriesCreated']==0
+          assert d['isPublished'] is False and d['seoIndexable'] is False
+          assert all(not e['sameAsVerified'] and not e['routingAllowed'] for e in d['reviewPairs'])
+          print('G0 source name review:',d['counts'])
+          PY
+          test -z "$(git status --porcelain -- public/ src/)"
+      - name: Conserva coda QA non pubblicata
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ferrata-g2-to-osm-identity-review-g0
+          path: build/via-ferrata-g0/ferrata-osm-official-name-review-g0-v1.json
+          retention-days: 14
+          if-no-files-found: warn
