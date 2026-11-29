@@ -39,17 +39,18 @@ export function AdminClimbingReviewPage(){
     if(!user?.isAdmin){setRows([]);return;}
     let active=true;
     setBusy(true);setError(null);
-    void supabase.from('climbing_review_queue')
+    void Promise.resolve(supabase.from('climbing_review_queue')
       .select('id,source_key,source_provider,source_url,entity_kind,proposed_name,source_parent_key,latitude,longitude,coordinate_method,review_status,review_reasons,confidence,review_note,created_at,source_evidence')
       .eq('review_status',status)
       .order('created_at',{ascending:false})
-      .range(page*PAGE_SIZE,(page+1)*PAGE_SIZE-1)
+      .range(page*PAGE_SIZE,(page+1)*PAGE_SIZE-1))
       .then(({data,error:err})=>{
         if(!active)return;
         if(err){setError('Impossibile consultare la coda privata: '+err.message);setRows([]);}
         else setRows((data??[]) as ReviewRow[]);
-      })
-      .finally(()=>{if(active)setBusy(false);});
+      }).catch(err=>{
+        if(active)setError(err instanceof Error?err.message:'Errore nella consultazione privata.');
+      }).finally(()=>{if(active)setBusy(false);});
     return()=>{active=false;};
   },[user?.id,user?.isAdmin,status,page,nonce]);
 
