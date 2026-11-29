@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import type { AlpinePlace } from '../lib/alpinePlaces';
 import type { FerrataDossier, FerrataTourMetric } from '../lib/ferrataRelease';
 import { ferrataHref, loadFerrataDossiers } from '../lib/ferrataRelease';
+import { cortinaSourceDocuments, cortinaSourceHref } from '../lib/ferrataCortinaSources';
+import type { CortinaSourceDocument } from '../lib/ferrataCortinaSources';
 import { SiteHeader, SiteFooter } from './SiteChrome';
 import { DetailFacts, DetailLayout, DetailMetrics, DetailSectionHeading } from './DetailPrimitives';
 import { AlpineAtlasMap } from './AlpineAtlasMap';
@@ -18,6 +20,13 @@ const viewSlug=()=>{
   const path=window.location.pathname.startsWith(base)
     ?window.location.pathname.slice(base.length).split('/').filter(Boolean):[];
   return path.length===2&&path[0]==='ferrate'&&/^[a-z0-9-]+$/.test(path[1])?path[1]:null;
+};
+const viewCortinaSourceSlug=()=>{
+  const base=import.meta.env.BASE_URL;
+  const path=window.location.pathname.startsWith(base)
+    ?window.location.pathname.slice(base.length).split('/').filter(Boolean):[];
+  return path.length===4&&path[0]==='ferrate'&&path[1]==='fonti'&&
+    path[2]==='cortina'&&/^[a-z0-9-]+$/.test(path[3])?path[3]:null;
 };
 const formatted=(value:number,maximumFractionDigits=0)=>
   value.toLocaleString('it-IT',{maximumFractionDigits});
@@ -150,6 +159,86 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
     <SiteFooter/>
   </div>;
 }
+/** Source-document preview, deliberately NOT a geographically identified G1 ferrata. */
+function CortinaSourceDetail({entry}:{entry:CortinaSourceDocument}){
+  const hours=(v:number)=>Math.floor(v/60)+' h '+String(v%60).padStart(2,'0')+' min';
+  return <div className="cb-explore-page">
+    <SiteHeader sticky/>
+    <main className="cb-explore-detail-shell">
+      <DetailLayout backHref={import.meta.env.BASE_URL+'ferrate/'}
+        backLabel="Tutte le ferrate e le fonti"
+        sidebarLabel={'Fonte documentale Cortina · '+entry.name}
+        className="cb-ferrata-profile"
+        sidebar={<section className="cb-location-side-map" aria-label="Localizzazione non ancora verificata">
+          <MapContextLabel kicker="CENSIMENTO DELLA FONTE · NON TRACCIA" title="Geografia in verifica"/>
+          <div className="cb-location-muted-note cb-ferrata-map-warning">
+            La fonte indica il luogo di partenza del <strong>tour completo</strong>, ma non fornisce
+            coordinate riconciliate dell'attacco della ferrata. Non posizioniamo marker arbitrari
+            e non generiamo percorsi o collegamenti a sentieri e rifugi.
+          </div>
+          <p><a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">Consulta l'articolo ufficiale Cortina ↗</a></p>
+        </section>}>
+        <header className="cb-location-hero"><div className="cb-location-hero-copy">
+          <span className="cb-atlas-kind">ARCHIVIO FONTI · G0 · NON INDICIZZATO</span>
+          <h1>{entry.name}</h1>
+          <p className="cb-location-lead">Documento verificato nel catalogo Cortina Dolomiti. I dati indicati
+            appartengono al giro pubblicato dalla fonte: non certificano il grado tecnico, lo sviluppo dei cavi
+            né la percorribilità.</p>
+          <p className="cb-location-muted-note">{entry.sourceRegionalContext}</p>
+          <DetailMetrics label="Metriche dichiarate dalla fonte" items={[
+            {label:'Difficoltà · categoria Cortina',value:entry.sourceDifficulty},
+            {label:'Durata giro completo',value:hours(entry.durationMin!)},
+            {label:'Dislivello positivo · giro',value:entry.gainM!==null?formatted(entry.gainM)+' m':'Non disponibile'},
+            {label:'Quota riportata',value:entry.altitudeM!==null?formatted(entry.altitudeM)+' m':'Non disponibile'},
+          ]}/>
+          <div className="cb-location-actions"><a className="cb-location-action-primary"
+            href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">
+            LEGGI LA FONTE UFFICIALE ↗</a></div>
+        </div></header>
+        <section className="cb-location-section">
+          <DetailSectionHeading kicker="01 / FONTE" title="Dati dichiarati per il tour"/>
+          <DetailFacts rows={[
+            {label:'Categoria originale',value:entry.sourceDifficulty+' · scala qualitativa di Cortina Marketing'},
+            {label:'Tempo del tour',value:hours(entry.durationMin!)},
+            {label:'Salita complessiva',value:entry.gainM!==null?formatted(entry.gainM)+' m':'Non disponibile'},
+            {label:'Discesa complessiva',value:entry.lossM!==null?formatted(entry.lossM)+' m':'Non disponibile'},
+            {label:'Quota riportata',value:entry.altitudeM!==null?formatted(entry.altitudeM)+' m':'Non disponibile'},
+            {label:'Grado tecnico A–F',value:'Non riportato dalla fonte in questa scala'},
+            {label:'Lunghezza del tratto attrezzato',value:'Non disponibile'},
+            {label:'Attacco/uscita tecnici',value:'Identità geografica non verificata'},
+          ]}/>
+        </section>
+        <section className="cb-location-section">
+          <DetailSectionHeading kicker="02 / RIFERIMENTI" title="Luoghi citati dalla fonte"/>
+          <DetailFacts rows={[
+            {label:'Partenza del tour (testo)',value:entry.startAsText||'Non disponibile'},
+            {label:'Arrivo del tour (testo)',value:entry.endAsText||'Non disponibile'},
+          ]}/>
+          {entry.namedPlaceMentions.some(p=>p.role==='source_named_support_place')&&
+            <ul className="cb-ferrata-places">{entry.namedPlaceMentions
+              .filter(p=>p.role==='source_named_support_place').map((p,i)=>
+                <li key={p.name+i}><strong>{p.name}</strong><span>Luogo d'appoggio citato</span></li>)}</ul>}
+          <p className="cb-location-muted-note">Nessun collegamento percorribile o identità di rifugio è
+            desunto dal solo nome. Partenza/arrivo descrivono il giro turistico, non l'attacco tecnico.</p>
+        </section>
+        <section className="cb-location-section">
+          <DetailSectionHeading kicker="03 / QUALITÀ" title="Verifiche ancora necessarie"/>
+          <p>Documento originale riconciliato con l'indice della fonte. Non è ancora un dossier
+            geografico G1 né una scheda tecnica G2: mancano posizione fisica del tracciato,
+            verifica delle relazioni e, quando non presente, grado tecnico nella relativa scala.</p>
+          <p className="cb-ferrata-critical">Le informazioni non certificano apertura, condizioni dei cavi,
+            manutenzione, esposizione attuale, innevamento o sicurezza.
+            Prima di andare consulta sempre le indicazioni locali aggiornate.</p>
+          <p>Fonte: <a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">
+            Cortina Marketing · articolo originale</a>. <a href={import.meta.env.BASE_URL+'fonti-e-crediti/'}>
+            Fonti e crediti</a>.</p>
+        </section>
+      </DetailLayout>
+    </main>
+    <SiteFooter/>
+  </div>;
+}
+
 export function FerrataPage(){
   const [entries,setEntries]=useState<FerrataDossier[]>([]);
   const [pending,setPending]=useState(true);
@@ -157,8 +246,11 @@ export function FerrataPage(){
   const [query,setQuery]=useState('');
   const [grade,setGrade]=useState('');
   const slug=viewSlug();
+  const sourceSlug=viewCortinaSourceSlug();
   const selected=entries.find(x=>x.slug===slug);
-  usePageTitle(selected?selected.name+' · Ferrate | Cima Becco':'Vie ferrate documentate | Cima Becco');
+  const selectedSource=cortinaSourceDocuments.find(x=>x.slug===sourceSlug);
+  usePageTitle(selectedSource?selectedSource.name+' · Fonte Cortina | Cima Becco':
+    selected?selected.name+' · Ferrate | Cima Becco':'Vie ferrate documentate | Cima Becco');
   useEffect(()=>{
     let active=true;
     void loadFerrataDossiers().then(rows=>{if(active)setEntries(rows);})
@@ -172,9 +264,18 @@ export function FerrataPage(){
     (!query.trim()||[e.name,e.locationLabel,e.shortSummary,...e.aliases.map(a=>a.value)]
       .some(t=>t.toLocaleLowerCase('it-IT').includes(query.trim().toLocaleLowerCase('it-IT'))))
   ),[entries,query,grade]);
+  const sourceMatches=useMemo(()=>cortinaSourceDocuments.filter(item=>
+    !query.trim()||[item.name,item.sourceRegionalContext,item.startAsText||'',
+      item.endAsText||'',item.supportPlacesAsText||''].some(t=>
+        t.toLocaleLowerCase('it-IT').includes(query.trim().toLocaleLowerCase('it-IT')))),[query]);
   const points=useMemo(()=>matches.map(e=>({
     slug:e.slug,name:e.name,lat:e.geo.point.lat,lng:e.geo.point.lng,subtype:'ferrata_tour_reference_point',
   })),[matches]);
+  if(sourceSlug&&selectedSource)return <CortinaSourceDetail entry={selectedSource}/>;
+  if(sourceSlug)return <div className="cb-explore-page"><SiteHeader sticky/><main className="cb-explore-detail-shell">
+    <div className="cb-explore-no-data"><h1>Documento non disponibile</h1>
+      <a href={import.meta.env.BASE_URL+'ferrate/'}>Torna al catalogo ufficiale</a>
+    </div></main><SiteFooter/></div>;
   if(slug&&selected)return <FerrataDetail entry={selected}/>;
   if(slug)return <div className="cb-explore-page"><SiteHeader sticky/><main className="cb-explore-detail-shell">
     <div className="cb-explore-no-data"><h1>{pending?'Caricamento ferrata…':'Scheda non disponibile'}</h1>
@@ -186,7 +287,7 @@ export function FerrataPage(){
       <div className="cb-ferrata-catalogue-head">
         <span className="cb-atlas-kind">ATLANTE · VIE FERRATE</span>
         <h1>FERRATE.</h1>
-        <p>Solo schede con una fonte identificata, un grado nella scala originale e indicazioni specifiche di accesso e rientro. Le tracce OSM candidate rimangono separate e non creano itinerari certificati.</p>
+        <p>Dossier G2 verificati e archivio documentale Cortina G0: le informazioni mancanti restano mancanti, i gradi originali non vengono convertiti e le schede di fonte non producono tracce fittizie.</p>
       </div>
       <div className="cb-ferrata-filters">
         <label>Cerca ferrata <input value={query} onChange={event=>setQuery(event.target.value)} placeholder="Nome, zona, rifugio…"/></label>
@@ -207,6 +308,21 @@ export function FerrataPage(){
               <span>{formatted(tourValue(item,'distanceKm'),1)} km di giro · +{formatted(tourValue(item,'gainM'))} m · {Math.floor(tourValue(item,'durationMin')/60)} h {String(tourValue(item,'durationMin')%60).padStart(2,'0')} min</span></span>
           </a>
         </li>)}</ul>
+        <section className="cb-location-section cb-ferrata-source-census" aria-label="Censimento documentale Cortina">
+          <DetailSectionHeading kicker="FONTE UFFICIALE · CORTINA" title="26 documenti in verifica territoriale"/>
+          <p>22 ferrate nominate nella fonte, 3 sentieri attrezzati e 1 itinerario composito.
+            Sono pagine documentali <strong>G0 non indicizzate</strong>: ognuna conserva il proprio
+            articolo originale, le categorie e i dati del tour, senza simulare coordinate o gradi tecnici.</p>
+          <ul className="cb-ferrata-results">{sourceMatches.map(item=>
+            <li key={item.id}><a href={cortinaSourceHref(item.slug)}>
+              <span className="cb-ferrata-grade">{item.tourKind==='named_ferrata_tour_g0'?'G0':'DOC'}</span>
+              <span><strong>{item.name}</strong><small>{item.sourceDifficulty} · fonte Cortina Marketing</small>
+                <span>{Math.floor(item.durationMin!/60)} h {String(item.durationMin!%60).padStart(2,'0')} min di giro
+                  {item.gainM!==null?' · +'+formatted(item.gainM)+' m':''} · {item.startAsText||'Partenza non disponibile'}</span>
+              </span>
+            </a></li>)}</ul>
+          <p className="cb-location-muted-note">Le 26 pagine sono documenti della fonte, non 26 nuove identità geografiche di ferrate certificate G2. Nessuna scheda qui è aggiunta automaticamente alla sitemap.</p>
+        </section>
         <section className="cb-ferrata-map" aria-label="Mappa dei riferimenti della fonte">
           <MapContextLabel kicker="CARTOGRAFIA · PUNTI DI FONTE" title="Ferrate documentate"/>
           <AlpineAtlasMap places={EMPTY_PLACES} kind="borgo" naturalPoints={points}
