@@ -8,6 +8,8 @@ const mk=(id:string,sourceKind:ClimbingOsmInventoryRecord['sourceKind'],
    grade:string|null='6a'):ClimbingOsmInventoryRecord=>({
   id,sourceKind,name,gradeReported:grade,gradeSystemReported:'french',
   lat:46,lng:11,sourceUrl:'https://www.openstreetmap.org/node/100',
+  pointMethod:'osm_node',lengthMinReportedM:null,lengthMaxReportedM:null,
+  routeCountReported:null,
   relationStatus:'source_only',
   uniqueParentSourceIds:[...crags,...areas],
   uniqueCragParentSourceIds:crags,
