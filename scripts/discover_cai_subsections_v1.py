@@ -369,6 +369,34 @@ def main() -> None:
     result = build(subset, html, datetime.now(timezone.utc).isoformat(timespec="seconds"),
                    parents) if subset else {"subsections": [], "quality": {}}
     result["sourceFailures"] = errors
+    # When an official source misses its coverage floor, expose only a tiny
+    # normalized text window around a *preconfigured* witness for diagnosis.
+    # This does not invent a record or lower the fail-closed quality gate.
+    for src, stat in zip(subset, result.get("sourceStats", [])):
+        if stat["meetsConfiguredFloor"] or not src.get("explicitLabelWitnesses"):
+            continue
+        diagnostic_parser = DirectoryText()
+        diagnostic_parser.feed(html[src["url"]])
+        visible = normalized_name(" ".join(diagnostic_parser.text_blocks))
+        for witness in src["explicitLabelWitnesses"]:
+            match = CHILD_PATTERN.fullmatch(compact(witness))
+            if not match:
+                continue
+            name, parent = match.groups()
+            index = visible.find(normalized_name(name))
+            print("CAI_MISSING_SOURCE_WITNESS", json.dumps({
+                "source": src["url"],
+                "expectedName": name,
+                "expectedParent": parent,
+                "nameVisible": index >= 0,
+                "parentVisible": normalized_name(parent) in visible,
+                "nearName": visible[max(index - 32, 0):index + 110]
+                    if index >= 0 else None,
+                "matchingAnchorLabels": [
+                    compact(t)[:120] for t, _ in diagnostic_parser.anchors
+                    if normalized_name(name) in normalized_name(t)
+                ][:3],
+            }, ensure_ascii=False))
     out = Path(args.output)
     if "public" in out.parts or "dist" in out.parts:
         p.error("Discovery candidates are never publishable")
