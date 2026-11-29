@@ -17,9 +17,9 @@ import re
 import sys
 
 from import_via_ferrata_g0_v1 import (
-    ROOT, fetch_pilot, normalize, CHANNEL as WAY_CHANNEL,
+    ROOT, fetch_pilot, normalize, CHANNEL as WAY_CHANNEL, _explicit_way,
 )
-from import_trail_network_v1 import validate_bbox
+from import_trail_network_v1 import validate_bbox, canonical_source_json
 from audit_ferrata_osm_physical_ways_g0_v1 import haversine_m
 from audit_ferrata_official_osm_name_review_g0_v1 import matching
 
@@ -114,6 +114,12 @@ def regional_discovery(official, normalized_regions, *, errors=None):
             if item.get("qualityGate") != "G0" or not item.get("geometry"):
                 raise ValueError("Invalid source way quality/geometry")
             wid=way.split("/",1)[1]
+            if item.get("sourceUrl") != "https://www.openstreetmap.org/way/" + wid:
+                raise ValueError("OSM physical way URL source mismatch")
+            if not _explicit_way(item.get("originalSourceTags",{})):
+                raise ValueError("Physical ferrata was not explicitly tagged on the OSM way")
+            if not isinstance(item.get("osmNodeIds"), list) or len(item["osmNodeIds"])<2:
+                raise ValueError("No true source node way geometry")
             evidence = {
                 "osmWayId": wid, "osmWayUrl": item["sourceUrl"],
                 "sourceUpdatedAt": item.get("sourceUpdatedAt"),
@@ -213,17 +219,23 @@ def main():
         raise ValueError("Invalid minimum source count")
     official=json.loads(OFFICIAL.read_text(encoding="utf-8"))
     validate_official(official)
-    normalized, errors = {}, []
+    normalized, raw_sources, errors = {}, {}, []
     for region, bbox in REGIONS.items():
         try:
             source=fetch_pilot(bbox)
             timestamp=datetime.now(timezone.utc).isoformat(timespec="seconds")
             normalized[region]=normalize(source,bbox=bbox,captured_at=timestamp,sat_index={})
+            raw_sources[region]=source
         except (RuntimeError,OSError,TypeError,ValueError) as exc:
             errors.append({"region":region,"errorType":type(exc).__name__,
                            "message":str(exc)[:180],"sourceValidated":False})
     report=regional_discovery(official,normalized,errors=errors)
     target.mkdir(parents=True,exist_ok=True)
+    raw_path=target/"raw-source"
+    raw_path.mkdir(parents=True,exist_ok=True)
+    for region,source in raw_sources.items():
+        (raw_path/(region+".json")).write_text(
+            canonical_source_json(source),encoding="utf-8")
     (target/"regional-ferrata-explicit-ways-g0-v1.json").write_text(
         json.dumps(report,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(report["counts"],ensure_ascii=False,sort_keys=True))
