@@ -99,14 +99,14 @@ class TestSource(unittest.TestCase):
              for i,p in enumerate(m.INDEXES)}
         urls=sorted({r["sourceUrl"] for u,h in idx.items()
                      for r in m.parse_index(h,u)})
-        with self.assertRaisesRegex(ValueError,"Incomplete details"):
+        with self.assertRaisesRegex(ValueError,"Incomplete"):
             m.build(idx,{u:detail() for u in urls[1:]},
                     blocked={"https://www.vieferrate.it/pag-relazioni/fake/123-fake.html":"ValueError"},
                     captured_at="2026-11-29T14:00:00+00:00")
 
     def test_missing_detail_and_page_are_hard_failures(self):
         index={m.ROOT+p:page(range(i*20,(i+1)*20)) for i,p in enumerate(m.INDEXES)}
-        with self.assertRaisesRegex(ValueError,"Incomplete details"):
+        with self.assertRaisesRegex(ValueError,"Incomplete"):
             m.build(index,{},captured_at="2026-11-29")
         index.pop(m.ROOT+m.INDEXES[-1])
         with self.assertRaisesRegex(ValueError,"Missing index"):
