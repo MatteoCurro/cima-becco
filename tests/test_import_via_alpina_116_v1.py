@@ -1,0 +1,75 @@
+"""Modern Via Alpina source edition: 116 independent factual stages, no GPX fiction."""
+import json,sys,unittest
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"scripts"))
+import import_via_alpina_116_v1 as va
+import assemble_treks as asm
+CONF=json.loads(va.REGISTRY.read_text(encoding="utf-8"))
+
+def index_html():
+    html=["<article><h1>(New) Via Alpina stage by stage</h1>"]
+    for number in range(1,117):
+        part=1 if number<=55 else 2 if number<=82 else 3
+        title=f"VA{part} Stage {number}: Rifugio {number} to Rifugio {number+1}"
+        html.append(f"<h3>{title}</h3>")
+        html.append(f"<p>{12+(number%10)+.5:.1f} km · {400+number} m ascent · {300+number} m descent</p>")
+        html.append(f"<p>Independent route description of this day.</p>")
+    return ("".join(html)+"</article>").encode()
+
+class ViaAlpinaStages(unittest.TestCase):
+    def test_116_source_facts_sections_unique_ids_and_metadata(self):
+        stages=va.source_stages(index_html(),CONF)
+        self.assertEqual(len(stages),116)
+        self.assertEqual(len({x["sourceStageId"] for x in stages}),116)
+        self.assertTrue(all(x["detailVerified"] for x in stages))
+        self.assertEqual(stages[0]["sourceStageId"],"VA26 001")
+        self.assertEqual(stages[55]["sourceEditionSection"],"VA2")
+        self.assertEqual(stages[-1]["sourceEditionSection"],"VA3")
+        self.assertTrue(all(x["sourcePublisherIsOfficial"] is False for x in stages))
+        self.assertTrue(all(not x.get("gpxUrl") for x in stages))
+        self.assertTrue(all("geometryPath" not in x for x in stages))
+        self.assertEqual(stages[-1]["number"],116)
+        self.assertEqual(stages[0]["reportedGainM"],401)
+
+    def test_duplicate_missing_wrong_stages_fail_closed(self):
+        with self.assertRaisesRegex(ValueError,"116"):
+            va.source_stages(index_html().replace(b"VA3 Stage 116:",b"New Stage 116:"),CONF)
+        with self.assertRaisesRegex(ValueError,"numbered series"):
+            va.source_stages(index_html().replace(b"VA3 Stage 116:",b"VA3 Stage 115:"),CONF)
+
+    def test_missing_one_metric_stays_g0_and_no_phantom_geometry(self):
+        html=index_html().replace(b"12.5 km",b"unknown km",1)
+        rows=va.source_stages(html,CONF)
+        self.assertFalse(rows[0]["detailVerified"])
+        self.assertIsNone(rows[0]["reportedDistanceKm"])
+        self.assertIsNone(rows[0]["reportedGainM"])
+        self.assertTrue(rows[0]["sourceReviewRequired"])
+        self.assertTrue(rows[1]["detailVerified"])
+
+    def test_source_failure_preserves_only_existing_verified_cache(self):
+        def offline(url):raise OSError("provider down")
+        first=va.source_stages(index_html(),CONF)[0]
+        rows,issues=va.run(offline,cached={"via-alpina":[first]})
+        self.assertEqual(len(rows["via-alpina"]),1)
+        self.assertEqual(len(issues),1)
+        rows,issues=va.run(offline)
+        self.assertFalse(rows)
+        self.assertEqual(len(issues),1)
+
+    def test_atlas_116_page_entities_have_provenance_and_no_false_gpx(self):
+        base=asm.build([],json.loads(asm.REGISTRY.read_text()),
+                       json.loads(asm.STAGES.read_text()))
+        items=va.source_stages(index_html(),CONF)
+        result=asm._attach_official_harvest(base,{
+            "schemaVersion":"1.0","projects":{"via-alpina":items},"tracks":{}})
+        p=next(x for x in result if x["slug"]=="via-alpina")
+        self.assertEqual(len(p["documentedStages"]),116)
+        self.assertEqual(p["documentedStages"][0]["nextStageSlug"],"tappa-via-alpina-002")
+        self.assertFalse(any(x["quality"]["sourceGpxGeometryValidated"]
+                             for x in p["documentedStages"]))
+        self.assertTrue(all("TrailLegs" in x["sourceProvider"]
+                            for x in p["documentedStages"]))
+
+if __name__=="__main__":
+    unittest.main()
