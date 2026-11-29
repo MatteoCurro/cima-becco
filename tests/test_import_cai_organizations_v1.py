@@ -147,6 +147,25 @@ class CaiNormalizationTests(unittest.TestCase):
         self.assertEqual(entity["quality"]["gate"], "G0")
         self.assertFalse(entity["quality"]["seoIndexable"])
 
+    def test_multiple_hours_and_membership_values_do_not_poison_identity(self):
+        payload = copy.deepcopy(sample())
+        datas = payload[0]["contents"][0]["datas"]
+        datas.extend([
+            {"class": "orari", "value": "lunedi 18-20"},
+            {"class": "orari", "value": "mercoledi 18-20"},
+            {"class": "numeroiscritti", "value": "123"},
+            {"class": "numeroiscritti", "value": "124"},
+        ])
+        entity, _ = normalize(SEED, payload, AT)
+        self.assertEqual(entity["quality"]["gate"], "G0")
+        self.assertIn("multiple_official_opening_hours_unresolved",
+                      entity["quality"]["reviewReasons"])
+        self.assertIn("multiple_membership_counts_year_unresolved",
+                      entity["quality"]["reviewReasons"])
+        self.assertNotIn("openingHours", entity["facts"])
+        self.assertNotIn("membersCount", entity["facts"])
+        self.assertFalse(entity["quality"]["seoIndexable"])
+
     def test_registry_blocks_guesses_duplicates_and_external_urls(self):
         entry = {"tipo": "sezione", "codice": "9220008", "evidenceUrl": URL}
         with self.assertRaises(ValueError):
