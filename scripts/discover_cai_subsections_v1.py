@@ -24,7 +24,7 @@ from urllib.request import Request, urlopen
 
 TARGET_2025 = {"sections": 524, "subsections": 308}
 REPORT_2025 = "https://www.cai.it/wp-content/uploads/2026/06/Bilancio-Sociale_CAI-2025_Web.pdf"
-ALLOWED_HOSTS = {"organizzazione.cai.it", "www.sat.tn.it", "www.caibergamo.it", "www.caicampania.it"}
+ALLOWED_HOSTS = {"organizzazione.cai.it", "www.sat.tn.it", "www.caibergamo.it", "www.caicampania.it", "www.caitorino.it"}
 MAX_HTML_BYTES = 1_500_000
 CHILD_PATTERN = re.compile(
     r"^sottosezione\s+(?:di\s+)?(.{2,115}?)\s*\(\s*sez\.?\s+di\s+(.{2,90}?)\s*\)$", re.I)
@@ -83,7 +83,7 @@ def source_ok(source: dict) -> None:
     u = urlparse(url)
     if not u.scheme == "https" or u.hostname not in ALLOWED_HOSTS or u.username:
         raise ValueError("Source must be an allowlisted official HTTPS site")
-    if source.get("mode") not in {"sat_local_sections", "parent_section_list", "regional_list", "regional_heading_blocks"}:
+    if source.get("mode") not in {"sat_local_sections", "parent_section_list", "regional_list", "regional_heading_blocks", "parent_section_links"}:
         raise ValueError("Unknown official directory mode")
     if not source.get("region"):
         raise ValueError("Region required")
@@ -93,6 +93,8 @@ def source_ok(source: dict) -> None:
         raise ValueError("SAT directory URL mismatch")
     if source["mode"] == "parent_section_list" and u.hostname not in {"organizzazione.cai.it", "www.caibergamo.it"}:
         raise ValueError("CAI parent directory URL mismatch")
+    if source["mode"] == "parent_section_links" and (u.hostname != "www.caitorino.it" or u.path != "/gruppi-sottosezioni/"):
+        raise ValueError("CAI parent anchor directory URL mismatch")
     if source["mode"] == "regional_list" and u.hostname != "organizzazione.cai.it":
         raise ValueError("CAI regional directory URL mismatch")
     if source["mode"] == "regional_heading_blocks" and (u.hostname != "www.caicampania.it" or u.path != "/chi-siamo/sottosezioni/"):
@@ -134,6 +136,32 @@ def entries_from_html(html: str, source: dict) -> list[dict]:
                 output.setdefault(key, {"name": name, "detailUrl": url,
                     "parentName": source["parentName"],
                     "hierarchyEvidence": "SAT_official_parent_directory_and_CAI_2025_regional_total"})
+    elif source["mode"] == "parent_section_links":
+        # CAI Torino distinguishes its actual SOTTOSEZIONI from Gruppi.
+        # Follow only explicit subsection anchor labels on the official
+        # section domain, never generic site navigation 'Gruppi' or schools.
+        by_path = {}
+        for label, href in parser.anchors:
+            m = re.match(r"^sottosezione\\s+(?:(?:di)\\s+)?(.{2,85}?)\\s*(?:>.*)?$", compact(label), re.I)
+            if not m:
+                continue
+            url = urljoin(source["url"], href)
+            parsed = urlparse(url)
+            if parsed.scheme != "https" or parsed.hostname != "www.caitorino.it":
+                continue
+            name = compact(m.group(1)).split(" - ")[0].strip(" >")
+            if not name or len(name) > 85:
+                continue
+            # Same source page often links both brief menu label and expanded
+            # descriptive label; keep the most specific visible name.
+            path_key = parsed.path.rstrip("/")
+            older = by_path.get(path_key)
+            if older is None or len(name) > len(older["name"]):
+                by_path[path_key] = {"name": name, "detailUrl": url,
+                                    "parentName": source["parentName"],
+                                    "hierarchyEvidence": "CAI_parent_official_subsection_links"}
+        for row in by_path.values():
+            output.setdefault(normalized_name(row["name"]), row)
     elif source["mode"] == "regional_heading_blocks":
         # Campania publishes paired headings: "Sottosezione di X" followed
         # immediately by "sottosezione della sezione di Y". Ignore people
@@ -197,6 +225,21 @@ def entries_from_html(html: str, source: dict) -> list[dict]:
             output.setdefault(key, {"name": name, "parentName": parent,
                                     "detailUrl": None,
                                     "hierarchyEvidence": "CAI_regional_explicit_parent_html_text"})
+    if source["mode"] == "regional_list" and source.get("explicitLabelWitnesses"):
+        # Some official labels are split across markup with unusual Unicode.
+        # A witness is only admitted if the complete SECTION+PARENT text is
+        # actually present in the visible CAI page; no phantom subsections.
+        visible = normalized_name(" ".join(parser.text_blocks))
+        for label in source["explicitLabelWitnesses"]:
+            label = compact(label)
+            match = CHILD_PATTERN.fullmatch(label)
+            if not match or normalized_name(label) not in visible:
+                continue
+            name, parent = [compact(x) for x in match.groups()]
+            key = normalized_name(parent) + "/" + normalized_name(name)
+            output.setdefault(key, {"name": name, "parentName": parent,
+                                    "detailUrl": None,
+                                    "hierarchyEvidence": "CAI_regional_exact_visible_parent_witness"})
     return list(output.values())
 
 
