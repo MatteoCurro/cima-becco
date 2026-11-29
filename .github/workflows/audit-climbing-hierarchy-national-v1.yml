@@ -1,0 +1,30 @@
+name: Audit Italian climbing hierarchy and source coverage
+on:
+  pull_request:
+    paths:
+      - scripts/audit_climbing_hierarchy_and_fields_national_v1.py
+      - tests/test_audit_climbing_hierarchy_and_fields_national_v1.py
+      - .github/workflows/audit-climbing-hierarchy-national-v1.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit-full-inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test exact-source hierarchy, no proximity-based parent mutation
+        run: python -m unittest discover -s tests -p 'test_audit_climbing_hierarchy_and_fields_national_v1.py' -v
+      - name: Audit all Italian G0 entities and Rocca Pendice neighbours
+        run: python scripts/audit_climbing_hierarchy_and_fields_national_v1.py --output build/climbing-national-hierarchy-coverage-v1.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: climbing-national-hierarchy-coverage-v1
+          path: build/climbing-national-hierarchy-coverage-v1.json
+          retention-days: 30
