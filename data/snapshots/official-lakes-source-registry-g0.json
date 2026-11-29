@@ -12,7 +12,7 @@
       "observedSourceIds": 351,
       "reportedHitsReliabilityIssues": [],
       "regionEnumerationComplete": false,
-      "retrievedAt": "2026-11-28T11:31:10.766943+00:00"
+      "retrievedAt": "2026-11-29T14:10:45.720114+00:00"
     },
     "arpav_water_surfaces": {
       "reportedLayerCount": null,
@@ -25,7 +25,7 @@
         "region: hits 0 less than observed 87"
       ],
       "regionEnumerationComplete": false,
-      "retrievedAt": "2026-11-28T11:31:07.276902+00:00"
+      "retrievedAt": "2026-11-29T14:10:45.057498+00:00"
     }
   }
 }
