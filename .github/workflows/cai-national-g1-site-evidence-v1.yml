@@ -22,7 +22,7 @@ on:
 
 permissions:
   contents: read
-  actions: read
+  actions: write
 
 concurrency:
   group: cai-national-official-site-evidence
@@ -104,14 +104,23 @@ jobs:
           pattern: cai-independent-site-*
           merge-multiple: true
           path: build/cai-g1-site-shards
-      - name: Reuse previous independently corroborated G1 records, never regress on transient site outages
-        uses: actions/download-artifact@v4
-        with:
-          name: cai-national-g1-independent-site-evidence-review
-          run-id: 46254420871
-          repository: MatteoCurro/cima-becco
-          github-token: ${{ github.token }}
-          path: build/cai-g1-previous-evidence
+      - name: Rehydrate published and verified G1/G2 evidence instead of expiring run artifacts
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from scripts.merge_cai_published_g2_proofs_v1 import published_to_evidence
+          release=json.loads(Path('public/data/atlas/cai-organizations-v1.json').read_text())
+          if release.get('releaseChannel') != 'CAI_ORGANIZATIONS_G1_G2' or not release.get('isPublished'):
+              raise SystemExit('Only approved published CAI identities may seed G1')
+          proofs=[published_to_evidence(entity) for entity in release['entities']]
+          assert len({p['organizationId'] for p in proofs})==len(proofs)
+          destination=Path('build/cai-g1-previous-evidence/evidence.json')
+          destination.parent.mkdir(parents=True,exist_ok=True)
+          destination.write_text(json.dumps({'schemaVersion':'cai-organization-editorial-evidence-v1',
+              'organizations':proofs},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print('Durably rehydrated approved CAI identities:',len(proofs))
+          PY
       - name: Verify complete 533-row coverage and preserve audited editorial seeds
         shell: bash
         run: |
@@ -140,3 +149,17 @@ jobs:
           path: build/cai-g1-site-aggregate/
           retention-days: 14
           if-no-files-found: warn
+          retention-days: 60
+      - name: Dispatch exact reviewed G1 evidence to national staging
+        if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          G0_SOURCE_RUN: ${{ inputs.g0_run_id || '46240238608' }}
+        run: |
+          set -euo pipefail
+          gh workflow run cai-national-g1-to-g2-stage-v1.yml \
+            --ref main \
+            --field "site_run_id=$GITHUB_RUN_ID" \
+            --field "g0_run_id=$G0_SOURCE_RUN"
+          echo "CAI G1 source $GITHUB_RUN_ID queued for staging"
