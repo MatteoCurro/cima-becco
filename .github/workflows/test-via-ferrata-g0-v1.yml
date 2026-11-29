@@ -7,6 +7,10 @@ on:
     paths:
       - 'scripts/import_via_ferrata_g0_v1.py'
       - 'tests/test_import_via_ferrata_g0_v1.py'
+      - 'scripts/audit_ferrata_legacy_routes_g0_v1.py'
+      - 'tests/test_audit_ferrata_legacy_routes_g0_v1.py'
+      - 'scripts/audit_ferrata_legacy_routes_g0_v1.py'
+      - 'tests/test_audit_ferrata_legacy_routes_g0_v1.py'
       - '.github/workflows/test-via-ferrata-g0-v1.yml'
   pull_request:
     paths:
@@ -40,7 +44,27 @@ jobs:
       - name: Test del normalizzatore ferrate e regressioni di rete fisica
         run: |
           python -m unittest discover -s tests -p 'test_import_via_ferrata_g0_v1.py' -v
+          python -m unittest discover -s tests -p 'test_audit_ferrata_legacy_routes_g0_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_trail_network_v1.py' -v
+      - name: Censisci le relazioni ferrata dalle tile già esistenti senza nuove chiamate OSM
+        run: |
+          python scripts/audit_ferrata_legacy_routes_g0_v1.py --out build/via-ferrata-g0/legacy-relation-candidates-g0-v1.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('build/via-ferrata-g0/legacy-relation-candidates-g0-v1.json')
+          x=json.loads(p.read_text())
+          assert x['isPublished'] is False and x['qualityGate']=='G0'
+          assert x['counts']['candidateRelations'] > 0
+          assert x['counts']['verifiedOfficialFerratas'] == 0
+          print('Ferrata legacy G0 counts:', x['counts'])
+          PY
+      - name: Archivia il censimento della rete preesistente (senza pubblicare)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ferrata-legacy-g0-census
+          path: build/via-ferrata-g0/legacy-relation-candidates-g0-v1.json
+          retention-days: 14
       - name: Verifica che l'importatore non pubblichi dati
         run: |
           git diff --exit-code -- public/data/
