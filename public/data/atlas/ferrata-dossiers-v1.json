@@ -1,14 +1,850 @@
 {
   "counts": {
     "currentOpenStatusVerified": 0,
-    "identityG1Verified": 9,
-    "informativeG2Published": 9,
-    "nonduplicatedAlternativeTourDocuments": 1,
-    "sourceProfilesReviewed": 9,
+    "identityG1Verified": 17,
+    "informativeG2Published": 17,
+    "nonduplicatedAlternativeTourDocuments": 2,
+    "sourceProfilesReviewed": 17,
     "technicalRouteGeometriesVerified": 0,
     "unresolvedOSMCrosswalks": 1
   },
   "entities": [
+    {
+      "alerts": [],
+      "aliases": [],
+      "approachDescription": "L’avvicinamento ufficiale parte da Riva del Garda lungo il sentiero SAT 404, passando per la zona del Bastione e Capanna Santa Barbara. Si prosegue sulla direttrice SAT 404B fino all’inizio dei tratti di scale attrezzate, senza che il nostro punto geografico di fonte rappresenti l’attacco.",
+      "checkedAt": "2026-11-29",
+      "description": "Realizzata in occasione del centenario della SAT nel 1972, la ferrata dell’Amicizia attraversa le pareti sopra Riva del Garda e porta sulla cresta culminante a Cima SAT. Il percorso è noto per la sequenza di scale metalliche molto lunghe e fortemente esposte, intervallate da gradoni e settori rocciosi attrezzati. Il grado di fonte è C, ma il dislivello complessivo di oltre 1.100 metri impone un impegno fisico distinto dalla valutazione tecnica. La scheda ufficiale riporta un giro di quattro chilometri in salita, con discesa quasi assente nei dati del tour: non significa che il rientro reale sia privo di dislivello.",
+      "displayName": "Via ferrata dell’Amicizia – Cima SAT",
+      "documentedAlternativeTours": [],
+      "geo": {
+        "ferrataGeometry": null,
+        "point": {
+          "lat": 45.886118,
+          "lng": 10.83785,
+          "method": "reported",
+          "role": "official_route_reference_not_ferrata_entry",
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-dell-amicizia-cima-sat_tour_7395911"
+        },
+        "technicalEntryPoint": null,
+        "technicalExitPoint": null
+      },
+      "id": "cb-ferrata-0015",
+      "kind": "ferrata",
+      "locationLabel": "Riva del Garda, Rocchetta e Cima SAT",
+      "media": [],
+      "name": "Via ferrata dell’Amicizia – Cima SAT",
+      "operationalStatus": null,
+      "osmReviewCandidate": null,
+      "planning": "Le lunghe scale possono creare disagio anche a chi è allenato e non gradisce l’esposizione. Il sito richiede valutazione della stabilità meteorologica e attrezzatura adeguata. Prima di partire controllare le condizioni del versante e del percorso di rientro: le cifre di salita e discesa pubblicate non devono essere reinterpretate come un itinerario chiuso.",
+      "quality": {
+        "approachGeometryVerified": false,
+        "approachTextDocumented": true,
+        "equipmentInspected": false,
+        "gate": "G2",
+        "identityGatePassed": "G1",
+        "officialDocumentIdentityVerified": true,
+        "operationalStatusVerified": false,
+        "originalEditorialTextReviewed": true,
+        "osmCrosswalkVerified": false,
+        "returnGeometryVerified": false,
+        "reviewRequired": false,
+        "routingAllowed": false,
+        "safetyVerified": false,
+        "seoIndexable": true,
+        "sourceProvenanceRetained": true,
+        "technicalEntryExitVerified": false,
+        "technicalGradeSourceVerified": true,
+        "technicalRouteGeometryVerified": false
+      },
+      "relations": [],
+      "reportedWholeTour": {
+        "distanceKm": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:7395911:distanceKm",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-dell-amicizia-cima-sat_tour_7395911",
+          "unit": "km",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 4
+        },
+        "durationMin": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:7395911:durationMin",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-dell-amicizia-cima-sat_tour_7395911",
+          "unit": "min",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 240
+        },
+        "gainM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:7395911:gainM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-dell-amicizia-cima-sat_tour_7395911",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 1192
+        },
+        "highestM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:7395911:highestM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-dell-amicizia-cima-sat_tour_7395911",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 1231
+        },
+        "lossM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:7395911:lossM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-dell-amicizia-cima-sat_tour_7395911",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 46
+        },
+        "lowestM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:7395911:lowestM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-dell-amicizia-cima-sat_tour_7395911",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 85
+        }
+      },
+      "restrictions": [],
+      "returnDescription": "La fonte descrive due alternative dalla zona sommitale: scendere per un tratto attrezzato fino alla forcella e prendere SAT 418 e poi SAT 402 per Riva del Garda, oppure passare per cenge attrezzate sul SAT 413, riconnettersi al SAT 404 e scendere per Santa Barbara. Non si deduce una giunzione GPX dal testo.",
+      "shortSummary": "La ferrata dell’Amicizia raggiunge Cima SAT sopra Riva del Garda attraverso ripidi tratti rocciosi e lunghissime scale metalliche, con rientri alternativi documentati.",
+      "slug": "amicizia-cima-sat",
+      "slugAliases": [],
+      "sourceIds": {
+        "visitTrentinoTour": "7395911"
+      },
+      "sourceNamedPlaces": [
+        {
+          "name": "Riva del Garda",
+          "role": "approach_area"
+        },
+        {
+          "name": "Bastione",
+          "role": "approach_area"
+        },
+        {
+          "name": "Capanna Santa Barbara",
+          "role": "source_named_support_place"
+        },
+        {
+          "name": "Cima SAT",
+          "role": "summit_area"
+        }
+      ],
+      "sources": [
+        {
+          "id": "visittrentino:tour:7395911",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "provider": "Garda Trentino · percorso ufficiale sul portale VisitTrentino",
+          "retrievedAt": "2026-11-29",
+          "sourceType": "official_local_tourism_route_sheet",
+          "url": "https://www.visittrentino.info/it/guida/tour/via-ferrata-dell-amicizia-cima-sat_tour_7395911"
+        }
+      ],
+      "subtype": "via_ferrata",
+      "technicalDifficulty": {
+        "fact": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:7395911:technicalDifficulty",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-dell-amicizia-cima-sat_tour_7395911",
+          "unit": "original_letter_grade",
+          "validFrom": null,
+          "validUntil": null,
+          "value": "C"
+        },
+        "originalScale": "grado letterale tecnico originale VisitTrentino / Garda Trentino",
+        "originalValue": "C",
+        "sourceGradeVerbatim": "C",
+        "sourceLabel": "Media"
+      },
+      "technicalSection": {
+        "durationMin": null,
+        "entry": null,
+        "exit": null,
+        "gainM": null,
+        "lengthM": null
+      },
+      "textSources": [
+        {
+          "language": "it",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "original_editorial_summary_from_official_facts",
+          "reviewedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:7395911",
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-dell-amicizia-cima-sat_tour_7395911"
+        }
+      ],
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "alerts": [],
+      "aliases": [],
+      "approachDescription": "L’accesso documentato raggiunge la periferia di Pietramurata e la strada che passa accanto alla cava ai piedi della parete del Monte Casale; di qui un sentiero ripido nel bosco porta verso la prima sezione attrezzata, senza che il nostro dossier disponga del punto tecnico georeferenziato.",
+      "checkedAt": "2026-11-29",
+      "description": "Il Monte Casale domina la Valle del Sarca con un enorme versante roccioso. La via Che Guevara attraversa fessure, diedri, cenge e settori verticali prima di salire nell’ambiente aperto sommitale. La guida ufficiale distingue chiaramente la difficoltà tecnica D dalla fatica complessiva: il giro supera i tredici chilometri e comprende circa 1.590 metri di salita e altrettanti di discesa. L’estensione dei tratti equipaggiati non coincide con la distanza totale; le cifre pubblicate descrivono il giro con accesso, via e rientro.",
+      "displayName": "Via ferrata Che Guevara al Monte Casale",
+      "documentedAlternativeTours": [],
+      "geo": {
+        "ferrataGeometry": null,
+        "point": {
+          "lat": 46.026603,
+          "lng": 10.94384,
+          "method": "reported",
+          "role": "official_route_reference_not_ferrata_entry",
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-che-guevara-monte-casale_tour_10877562"
+        },
+        "technicalEntryPoint": null,
+        "technicalExitPoint": null
+      },
+      "id": "cb-ferrata-0011",
+      "kind": "ferrata",
+      "locationLabel": "Pietramurata, Monte Casale e Valle del Sarca",
+      "media": [],
+      "name": "Via ferrata Che Guevara al Monte Casale",
+      "operationalStatus": null,
+      "osmReviewCandidate": null,
+      "planning": "Si tratta di un impegno molto prolungato, con esposizione al sole e possibilità limitate di abbandonare la via. La fonte sconsiglia il caldo estivo e richiama una preparazione fisica superiore alla media. Occorre valutare meteo, durata residua, acqua e condizioni prima di partire: nessuno stato di apertura è qui attestato in tempo reale.",
+      "quality": {
+        "approachGeometryVerified": false,
+        "approachTextDocumented": true,
+        "equipmentInspected": false,
+        "gate": "G2",
+        "identityGatePassed": "G1",
+        "officialDocumentIdentityVerified": true,
+        "operationalStatusVerified": false,
+        "originalEditorialTextReviewed": true,
+        "osmCrosswalkVerified": false,
+        "returnGeometryVerified": false,
+        "reviewRequired": false,
+        "routingAllowed": false,
+        "safetyVerified": false,
+        "seoIndexable": true,
+        "sourceProvenanceRetained": true,
+        "technicalEntryExitVerified": false,
+        "technicalGradeSourceVerified": true,
+        "technicalRouteGeometryVerified": false
+      },
+      "relations": [],
+      "reportedWholeTour": {
+        "distanceKm": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:10877562:distanceKm",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-che-guevara-monte-casale_tour_10877562",
+          "unit": "km",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 13.9
+        },
+        "durationMin": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:10877562:durationMin",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-che-guevara-monte-casale_tour_10877562",
+          "unit": "min",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 480
+        },
+        "gainM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:10877562:gainM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-che-guevara-monte-casale_tour_10877562",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 1590
+        },
+        "highestM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:10877562:highestM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-che-guevara-monte-casale_tour_10877562",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 1623
+        },
+        "lossM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:10877562:lossM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-che-guevara-monte-casale_tour_10877562",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 1590
+        },
+        "lowestM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:10877562:lowestM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-che-guevara-monte-casale_tour_10877562",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 245
+        }
+      },
+      "restrictions": [],
+      "returnDescription": "Una volta terminati i settori attrezzati si prosegue verso la sommità del Monte Casale e l’area del Rifugio Don Zio. La fonte indica il rientro sul sentiero SAT 427 in direzione Sarche e quindi il ritorno verso Pietramurata.",
+      "shortSummary": "La Che Guevara sale l’imponente parete del Monte Casale da Pietramurata: un itinerario molto lungo e fisicamente impegnativo, con grado tecnico D e rientro verso Sarche.",
+      "slug": "che-guevara-monte-casale",
+      "slugAliases": [],
+      "sourceIds": {
+        "visitTrentinoTour": "10877562"
+      },
+      "sourceNamedPlaces": [
+        {
+          "name": "Pietramurata",
+          "role": "approach_area"
+        },
+        {
+          "name": "Monte Casale",
+          "role": "summit_area"
+        },
+        {
+          "name": "Rifugio Don Zio",
+          "role": "source_named_support_place"
+        },
+        {
+          "name": "Sarche",
+          "role": "return_area"
+        }
+      ],
+      "sources": [
+        {
+          "id": "visittrentino:tour:10877562",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "provider": "Garda Trentino · percorso ufficiale sul portale VisitTrentino",
+          "retrievedAt": "2026-11-29",
+          "sourceType": "official_local_tourism_route_sheet",
+          "url": "https://www.visittrentino.info/it/guida/tour/via-ferrata-che-guevara-monte-casale_tour_10877562"
+        }
+      ],
+      "subtype": "via_ferrata",
+      "technicalDifficulty": {
+        "fact": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:10877562:technicalDifficulty",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-che-guevara-monte-casale_tour_10877562",
+          "unit": "original_letter_grade",
+          "validFrom": null,
+          "validUntil": null,
+          "value": "D"
+        },
+        "originalScale": "grado letterale tecnico originale VisitTrentino / Garda Trentino",
+        "originalValue": "D",
+        "sourceGradeVerbatim": "D",
+        "sourceLabel": "Difficile"
+      },
+      "technicalSection": {
+        "durationMin": null,
+        "entry": null,
+        "exit": null,
+        "gainM": null,
+        "lengthM": null
+      },
+      "textSources": [
+        {
+          "language": "it",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "original_editorial_summary_from_official_facts",
+          "reviewedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:10877562",
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-che-guevara-monte-casale_tour_10877562"
+        }
+      ],
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "alerts": [],
+      "aliases": [],
+      "approachDescription": "Il portale indica di imboccare da Prabi il sentiero che sale dalla zona del parcheggio della piscina comunale verso la base della parete orientale del Monte Colodri. La relazione colloca l’avvio del tratto attrezzato sopra il conoide di massi, senza fornire nel nostro archivio un nodo tecnico di ingresso.",
+      "checkedAt": "2026-11-29",
+      "description": "La ferrata del Monte Colodri appartiene alla storia dell’arrampicata di Arco ed è descritta dal portale Garda Trentino come un itinerario relativamente accessibile, senza che questo elimini l’esposizione del terreno. L’avvicinamento breve da Prabi conduce a una successione di cenge, pioli, placche e staffe che culmina presso la croce di vetta. La fonte riporta A/B come grado della via e T5 come indicazione complementare: le due sigle non vengono fuse né convertite. I quattro chilometri registrati sono la distanza del giro e non la lunghezza della ferrata.",
+      "displayName": "Via ferrata Colodri – Colt",
+      "documentedAlternativeTours": [],
+      "geo": {
+        "ferrataGeometry": null,
+        "point": {
+          "lat": 45.927265,
+          "lng": 10.891344,
+          "method": "reported",
+          "role": "official_route_reference_not_ferrata_entry",
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-colodri-colt_tour_8279464"
+        },
+        "technicalEntryPoint": null,
+        "technicalExitPoint": null
+      },
+      "id": "cb-ferrata-0014",
+      "kind": "ferrata",
+      "locationLabel": "Arco, Prabi, Monte Colodri",
+      "media": [],
+      "name": "Via ferrata Colodri – Colt",
+      "operationalStatus": null,
+      "osmReviewCandidate": null,
+      "planning": "La definizione di percorso per avvicinarsi alle ferrate non equivale a sicurezza garantita. La variante di discesa per il Monte Colt è esposta e richiede attrezzatura completa, secondo la guida. Vanno verificati eventuali avvisi, la presenza di altre cordate e il meteo, senza assumere che tutti i tratti siano sempre percorribili.",
+      "quality": {
+        "approachGeometryVerified": false,
+        "approachTextDocumented": true,
+        "equipmentInspected": false,
+        "gate": "G2",
+        "identityGatePassed": "G1",
+        "officialDocumentIdentityVerified": true,
+        "operationalStatusVerified": false,
+        "originalEditorialTextReviewed": true,
+        "osmCrosswalkVerified": false,
+        "returnGeometryVerified": false,
+        "reviewRequired": false,
+        "routingAllowed": false,
+        "safetyVerified": false,
+        "seoIndexable": true,
+        "sourceProvenanceRetained": true,
+        "technicalEntryExitVerified": false,
+        "technicalGradeSourceVerified": true,
+        "technicalRouteGeometryVerified": false
+      },
+      "relations": [],
+      "reportedWholeTour": {
+        "distanceKm": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:8279464:distanceKm",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-colodri-colt_tour_8279464",
+          "unit": "km",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 4
+        },
+        "durationMin": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:8279464:durationMin",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-colodri-colt_tour_8279464",
+          "unit": "min",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 120
+        },
+        "gainM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:8279464:gainM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-colodri-colt_tour_8279464",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 280
+        },
+        "highestM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:8279464:highestM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-colodri-colt_tour_8279464",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 400
+        },
+        "lossM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:8279464:lossM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-colodri-colt_tour_8279464",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 282
+        },
+        "lowestM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:8279464:lowestM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-colodri-colt_tour_8279464",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 89
+        }
+      },
+      "restrictions": [],
+      "returnDescription": "Il rientro principale descritto scende per il Sentiero dei Lecci fino a Laghel e quindi torna ad Arco. La fonte descrive anche un’opzione attraverso il sentiero attrezzato del Monte Colt, il sentiero SAT 431 e la valletta di Malapreda: non è una deviazione tecnica automaticamente inclusa nella nostra mappa.",
+      "shortSummary": "La Colodri–Colt sale la parete orientale del Monte Colodri da Prabi, con grado A/B e possibili rientri distinti attraverso Laghel o il sentiero attrezzato del Monte Colt.",
+      "slug": "colodri-colt",
+      "slugAliases": [],
+      "sourceIds": {
+        "visitTrentinoTour": "8279464"
+      },
+      "sourceNamedPlaces": [
+        {
+          "name": "Prabi",
+          "role": "approach_area"
+        },
+        {
+          "name": "Arco",
+          "role": "approach_area"
+        },
+        {
+          "name": "Monte Colodri",
+          "role": "summit_area"
+        },
+        {
+          "name": "Laghel",
+          "role": "return_area"
+        },
+        {
+          "name": "Monte Colt",
+          "role": "return_area"
+        }
+      ],
+      "sources": [
+        {
+          "id": "visittrentino:tour:8279464",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "provider": "Garda Trentino · percorso ufficiale sul portale VisitTrentino",
+          "retrievedAt": "2026-11-29",
+          "sourceType": "official_local_tourism_route_sheet",
+          "url": "https://www.visittrentino.info/it/guida/tour/via-ferrata-colodri-colt_tour_8279464"
+        }
+      ],
+      "subtype": "via_ferrata",
+      "technicalDifficulty": {
+        "fact": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:8279464:technicalDifficulty",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-colodri-colt_tour_8279464",
+          "unit": "original_letter_grade",
+          "validFrom": null,
+          "validUntil": null,
+          "value": "A/B"
+        },
+        "originalScale": "grado letterale tecnico originale VisitTrentino / Garda Trentino",
+        "originalValue": "A/B",
+        "sourceGradeVerbatim": "A/B T5",
+        "sourceLabel": "Media"
+      },
+      "technicalSection": {
+        "durationMin": null,
+        "entry": null,
+        "exit": null,
+        "gainM": null,
+        "lengthM": null
+      },
+      "textSources": [
+        {
+          "language": "it",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "original_editorial_summary_from_official_facts",
+          "reviewedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:8279464",
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-colodri-colt_tour_8279464"
+        }
+      ],
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "alerts": [],
+      "aliases": [],
+      "approachDescription": "L’accesso del tour principale parte da Biacesa: la relazione ufficiale attraversa il paese, prosegue verso Via del Dazì e Via Cantodori e imbocca il sentiero SAT 470. All’incrocio con SAT 405 comincia la salita attrezzata sulla cresta; le coordinate pubblicate per la partenza a Biacesa non sono quelle del nodo tecnico di attacco.",
+      "checkedAt": "2026-11-29",
+      "description": "La ferrata Fausto Susatti sale la cresta rocciosa di Cima Capi tra il lago di Garda e la Valle di Ledro. Il portale turistico descrive un settore attrezzato con staffe, pioli e alcuni passaggi esposti; il grado tecnico originale pubblicato è B. Due schede ufficiali fanno riferimento alla stessa via con giri differenti, uno da Biacesa e uno da Riva del Garda: il nostro catalogo assegna una sola identità alla ferrata, conservando un secondo documento ufficiale come alternativa e senza assumere equivalenza dei rispettivi tracciati. I sette chilometri della scheda scelta misurano il giro con partenza da Biacesa.",
+      "displayName": "Via ferrata Fausto Susatti – Cima Capi",
+      "documentedAlternativeTours": [
+        {
+          "evidence": "Le due pagine ufficiali Garda Trentino chiamano esplicitamente la via Fausto Susatti su Cima Capi, ma indicano partenze separate Biacesa e Riva del Garda e rientri differenti; la via è la stessa, i giri non lo sono.",
+          "geometricRouteEquivalenceVerified": false,
+          "relation": "same_named_ferrata_different_tour",
+          "sourceTourId": "8270049",
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-fausto-susatti-cima-capi-da-riva-del-garda_tour_8270049"
+        }
+      ],
+      "geo": {
+        "ferrataGeometry": null,
+        "point": {
+          "lat": 45.865084,
+          "lng": 10.807808,
+          "method": "reported",
+          "role": "official_route_reference_not_ferrata_entry",
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-fausto-susatti-cima-capi-da-ledro_tour_24295273"
+        },
+        "technicalEntryPoint": null,
+        "technicalExitPoint": null
+      },
+      "id": "cb-ferrata-0017",
+      "kind": "ferrata",
+      "locationLabel": "Biacesa, Cima Capi, Valle di Ledro e Alto Garda",
+      "media": [],
+      "name": "Via ferrata Fausto Susatti – Cima Capi",
+      "operationalStatus": null,
+      "osmReviewCandidate": null,
+      "planning": "Il livello tecnico B non elimina l’esposizione in cresta né il rischio sulla discesa, che può comprendere un’ulteriore sezione attrezzata. Le due partenze ufficiali hanno tempi, dislivelli e collegamenti differenti: non fonderli in un unico GPX. Verificare meteo, impianti, accessi e avvisi territoriali con le fonti aggiornate.",
+      "quality": {
+        "approachGeometryVerified": false,
+        "approachTextDocumented": true,
+        "equipmentInspected": false,
+        "gate": "G2",
+        "identityGatePassed": "G1",
+        "officialDocumentIdentityVerified": true,
+        "operationalStatusVerified": false,
+        "originalEditorialTextReviewed": true,
+        "osmCrosswalkVerified": false,
+        "returnGeometryVerified": false,
+        "reviewRequired": false,
+        "routingAllowed": false,
+        "safetyVerified": false,
+        "seoIndexable": true,
+        "sourceProvenanceRetained": true,
+        "technicalEntryExitVerified": false,
+        "technicalGradeSourceVerified": true,
+        "technicalRouteGeometryVerified": false
+      },
+      "relations": [],
+      "reportedWholeTour": {
+        "distanceKm": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:24295273:distanceKm",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-fausto-susatti-cima-capi-da-ledro_tour_24295273",
+          "unit": "km",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 7
+        },
+        "durationMin": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:24295273:durationMin",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-fausto-susatti-cima-capi-da-ledro_tour_24295273",
+          "unit": "min",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 300
+        },
+        "gainM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:24295273:gainM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-fausto-susatti-cima-capi-da-ledro_tour_24295273",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 520
+        },
+        "highestM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:24295273:highestM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-fausto-susatti-cima-capi-da-ledro_tour_24295273",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 914
+        },
+        "lossM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:24295273:lossM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-fausto-susatti-cima-capi-da-ledro_tour_24295273",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 520
+        },
+        "lowestM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:24295273:lowestM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-fausto-susatti-cima-capi-da-ledro_tour_24295273",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 399
+        }
+      },
+      "restrictions": [],
+      "returnDescription": "La discesa della scheda da Ledro prosegue dalla cima verso la forcella tra Cima Capi e Cima Rocca, attraversando anche il settore della ferrata Mario Foletti sul SAT 460 e la zona del Bivacco Arcioni prima di rientrare a Biacesa. Il giro alternativo da Riva usa invece la direttrice del Ponale e rientra su un diverso itinerario, senza una geometria composita qui verificata.",
+      "shortSummary": "La Fausto Susatti percorre la cresta di Cima Capi sopra il Lago di Garda, con accesso da Biacesa in Valle di Ledro e un giro alternativo da Riva del Garda.",
+      "slug": "fausto-susatti-cima-capi",
+      "slugAliases": [],
+      "sourceIds": {
+        "visitTrentinoTour": "24295273"
+      },
+      "sourceNamedPlaces": [
+        {
+          "name": "Biacesa",
+          "role": "approach_area"
+        },
+        {
+          "name": "Cima Capi",
+          "role": "summit_area"
+        },
+        {
+          "name": "Cima Rocca",
+          "role": "return_area"
+        },
+        {
+          "name": "Bivacco Arcioni",
+          "role": "source_named_support_place"
+        },
+        {
+          "name": "Riva del Garda",
+          "role": "approach_area"
+        },
+        {
+          "name": "Sentiero del Ponale",
+          "role": "source_named_waypoint"
+        }
+      ],
+      "sources": [
+        {
+          "id": "visittrentino:tour:24295273",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "provider": "Garda Trentino · percorso ufficiale sul portale VisitTrentino",
+          "retrievedAt": "2026-11-29",
+          "sourceType": "official_local_tourism_route_sheet",
+          "url": "https://www.visittrentino.info/it/guida/tour/via-ferrata-fausto-susatti-cima-capi-da-ledro_tour_24295273"
+        }
+      ],
+      "subtype": "via_ferrata",
+      "technicalDifficulty": {
+        "fact": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:24295273:technicalDifficulty",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-fausto-susatti-cima-capi-da-ledro_tour_24295273",
+          "unit": "original_letter_grade",
+          "validFrom": null,
+          "validUntil": null,
+          "value": "B"
+        },
+        "originalScale": "grado letterale tecnico originale VisitTrentino / Garda Trentino",
+        "originalValue": "B",
+        "sourceGradeVerbatim": "B",
+        "sourceLabel": "Media"
+      },
+      "technicalSection": {
+        "durationMin": null,
+        "entry": null,
+        "exit": null,
+        "gainM": null,
+        "lengthM": null
+      },
+      "textSources": [
+        {
+          "language": "it",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "original_editorial_summary_from_official_facts",
+          "reviewedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:24295273",
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-fausto-susatti-cima-capi-da-ledro_tour_24295273"
+        }
+      ],
+      "updatedAt": "2026-11-29"
+    },
     {
       "alerts": [],
       "aliases": [
@@ -202,6 +1038,7 @@
         },
         "originalScale": "grado letterale riportato nella scheda Val Gardena",
         "originalValue": "C",
+        "sourceGradeVerbatim": "C",
         "sourceLabel": "Difficile"
       },
       "technicalSection": {
@@ -416,6 +1253,7 @@
         },
         "originalScale": "grado letterale riportato nella scheda Val Gardena",
         "originalValue": "A",
+        "sourceGradeVerbatim": "A",
         "sourceLabel": "Facile nella scala della fonte"
       },
       "technicalSection": {
@@ -628,6 +1466,7 @@
         },
         "originalScale": "grado letterale riportato nella scheda Val Gardena",
         "originalValue": "C",
+        "sourceGradeVerbatim": "C",
         "sourceLabel": "Media"
       },
       "technicalSection": {
@@ -846,6 +1685,7 @@
         },
         "originalScale": "grado letterale riportato nella scheda Val Gardena",
         "originalValue": "C/D",
+        "sourceGradeVerbatim": "C/D",
         "sourceLabel": "Difficile"
       },
       "technicalSection": {
@@ -1068,6 +1908,7 @@
         },
         "originalScale": "grado letterale riportato nella scheda Val Gardena",
         "originalValue": "A",
+        "sourceGradeVerbatim": "A",
         "sourceLabel": "Media"
       },
       "technicalSection": {
@@ -1299,6 +2140,7 @@
         },
         "originalScale": "grado letterale riportato nella scheda Val Gardena",
         "originalValue": "B/C",
+        "sourceGradeVerbatim": "B/C",
         "sourceLabel": "Difficile"
       },
       "technicalSection": {
@@ -1316,6 +2158,206 @@
           "reviewedAt": "2026-11-29",
           "sourceId": "valgardena:outdoor:67273629",
           "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/via-ferrata-oskar-schuster/67273629/"
+        }
+      ],
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "alerts": [],
+      "aliases": [],
+      "approachDescription": "Dall’abitato di Mori si seguono i riferimenti per il santuario del Monte Albano; la relazione della destinazione indica un breve sentiero fino alla base della parete. Il sito avverte di indossare il casco prima dell’avvicinamento sotto la roccia, per il rischio di caduta di sassi.",
+      "checkedAt": "2026-11-29",
+      "description": "La via ferrata Ottorino Marangoni attraversa le pareti del Monte Albano alle spalle dell’abitato di Mori. La scheda territoriale ne attribuisce la realizzazione alla sezione CAI-SAT locale nel 1976 e documenta un importante rifacimento nel 2014: sono riferimenti storici, non un controllo delle condizioni attuali. Il tracciato affronta una sequenza di camini, staffe e traversi esposti, con alcune sezioni volutamente impegnative già all’inizio. Il grado originale pubblicato è D/E; i 3,6 km e i 413 metri di salita si riferiscono al giro completo.",
+      "displayName": "Via ferrata Ottorino Marangoni al Monte Albano",
+      "documentedAlternativeTours": [],
+      "geo": {
+        "ferrataGeometry": null,
+        "point": {
+          "lat": 45.853783,
+          "lng": 10.979439,
+          "method": "reported",
+          "role": "official_route_reference_not_ferrata_entry",
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-ottorino-marangoni-monte-albano_tour_28480400"
+        },
+        "technicalEntryPoint": null,
+        "technicalExitPoint": null
+      },
+      "id": "cb-ferrata-0012",
+      "kind": "ferrata",
+      "locationLabel": "Mori, Monte Albano, Vallagarina",
+      "media": [],
+      "name": "Via ferrata Ottorino Marangoni al Monte Albano",
+      "operationalStatus": null,
+      "osmReviewCandidate": null,
+      "planning": "Il grado D/E corrisponde a progressione tecnica elevata e a passaggi atletici: la brevità del giro non lo rende adatto a principianti. La fonte segnala l’esposizione al caldo nei mesi estivi e il pericolo di sassi nel tratto di attacco. La ristrutturazione storica degli ancoraggi non costituisce una certificazione della sicurezza corrente.",
+      "quality": {
+        "approachGeometryVerified": false,
+        "approachTextDocumented": true,
+        "equipmentInspected": false,
+        "gate": "G2",
+        "identityGatePassed": "G1",
+        "officialDocumentIdentityVerified": true,
+        "operationalStatusVerified": false,
+        "originalEditorialTextReviewed": true,
+        "osmCrosswalkVerified": false,
+        "returnGeometryVerified": false,
+        "reviewRequired": false,
+        "routingAllowed": false,
+        "safetyVerified": false,
+        "seoIndexable": true,
+        "sourceProvenanceRetained": true,
+        "technicalEntryExitVerified": false,
+        "technicalGradeSourceVerified": true,
+        "technicalRouteGeometryVerified": false
+      },
+      "relations": [],
+      "reportedWholeTour": {
+        "distanceKm": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:28480400:distanceKm",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-ottorino-marangoni-monte-albano_tour_28480400",
+          "unit": "km",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 3.6
+        },
+        "durationMin": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:28480400:durationMin",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-ottorino-marangoni-monte-albano_tour_28480400",
+          "unit": "min",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 160
+        },
+        "gainM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:28480400:gainM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-ottorino-marangoni-monte-albano_tour_28480400",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 413
+        },
+        "highestM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:28480400:highestM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-ottorino-marangoni-monte-albano_tour_28480400",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 612
+        },
+        "lossM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:28480400:lossM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-ottorino-marangoni-monte-albano_tour_28480400",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 413
+        },
+        "lowestM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:28480400:lowestM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-ottorino-marangoni-monte-albano_tour_28480400",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 198
+        }
+      },
+      "restrictions": [],
+      "returnDescription": "Il rientro è descritto dalla fonte su un sentiero segnalato che costeggia il margine sinistro della parete e ritorna nella zona del santuario. Nel catalogo non è stata verificata una geometria specifica del percorso di discesa.",
+      "shortSummary": "La Marangoni al Monte Albano è una ferrata atletica sopra Mori: passaggi ripidi, traversi esposti e grado D/E, con avvicinamento breve e rientro segnalato.",
+      "slug": "ottorino-marangoni-monte-albano",
+      "slugAliases": [],
+      "sourceIds": {
+        "visitTrentinoTour": "28480400"
+      },
+      "sourceNamedPlaces": [
+        {
+          "name": "Mori",
+          "role": "approach_area"
+        },
+        {
+          "name": "Santuario di Monte Albano",
+          "role": "approach_area"
+        },
+        {
+          "name": "Monte Albano",
+          "role": "route_area"
+        }
+      ],
+      "sources": [
+        {
+          "id": "visittrentino:tour:28480400",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "provider": "Garda Trentino · percorso ufficiale sul portale VisitTrentino",
+          "retrievedAt": "2026-11-29",
+          "sourceType": "official_local_tourism_route_sheet",
+          "url": "https://www.visittrentino.info/it/guida/tour/via-ferrata-ottorino-marangoni-monte-albano_tour_28480400"
+        }
+      ],
+      "subtype": "via_ferrata",
+      "technicalDifficulty": {
+        "fact": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:28480400:technicalDifficulty",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-ottorino-marangoni-monte-albano_tour_28480400",
+          "unit": "original_letter_grade",
+          "validFrom": null,
+          "validUntil": null,
+          "value": "D/E"
+        },
+        "originalScale": "grado letterale tecnico originale VisitTrentino / Garda Trentino",
+        "originalValue": "D/E",
+        "sourceGradeVerbatim": "D/E",
+        "sourceLabel": "Difficile"
+      },
+      "technicalSection": {
+        "durationMin": null,
+        "entry": null,
+        "exit": null,
+        "gainM": null,
+        "lengthM": null
+      },
+      "textSources": [
+        {
+          "language": "it",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "original_editorial_summary_from_official_facts",
+          "reviewedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:28480400",
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-ottorino-marangoni-monte-albano_tour_28480400"
         }
       ],
       "updatedAt": "2026-11-29"
@@ -1509,6 +2551,7 @@
         },
         "originalScale": "grado letterale riportato nella scheda Val Gardena",
         "originalValue": "B",
+        "sourceGradeVerbatim": "B",
         "sourceLabel": "Facile nella scala della fonte"
       },
       "technicalSection": {
@@ -1526,6 +2569,418 @@
           "reviewedAt": "2026-11-29",
           "sourceId": "valgardena:outdoor:16420373",
           "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/pitla-cir-piccolo-cir/16420373/"
+        }
+      ],
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "alerts": [],
+      "aliases": [],
+      "approachDescription": "Da Sarche la relazione indica la strada verso Madonna di Campiglio e la deviazione per il parcheggio segnalato della ferrata. Si segue poi un sentiero nel bosco lungo la base della parete fino alla targa di inizio; non sono disponibili coordinate tecniche autonome per quel punto.",
+      "checkedAt": "2026-11-29",
+      "description": "La parete meridionale del Piccolo Dain, sopra Sarche e vicino al Lago di Toblino, ospita la via intitolata a Rino Pisetta. Secondo il portale turistico è una delle ferrate più severe della Valle del Sarca, caratterizzata da esposizione continua, placche di calcare e aiuti metallici relativamente radi. La prima parete è deliberatamente selettiva e vicino all’inizio la fonte segnala una possibilità di abbandono. Il grado della scheda è E; l’itinerario completo, comprensivo del rientro, misura 5,4 km e supera circa 800 metri in salita.",
+      "displayName": "Via ferrata Rino Pisetta al Dain Piccolo",
+      "documentedAlternativeTours": [],
+      "geo": {
+        "ferrataGeometry": null,
+        "point": {
+          "lat": 46.047417,
+          "lng": 10.951193,
+          "method": "reported",
+          "role": "official_route_reference_not_ferrata_entry",
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-rino-pisetta-dain-piccolo_tour_23666080"
+        },
+        "technicalEntryPoint": null,
+        "technicalExitPoint": null
+      },
+      "id": "cb-ferrata-0013",
+      "kind": "ferrata",
+      "locationLabel": "Sarche, Piccolo Dain, Valle del Sarca",
+      "media": [],
+      "name": "Via ferrata Rino Pisetta al Dain Piccolo",
+      "operationalStatus": null,
+      "osmReviewCandidate": null,
+      "planning": "L’esposizione e le difficoltà tecniche richiedono esperienza reale di arrampicata su roccia e uso delle attrezzature, non solo buon allenamento. Una volta superato il tratto iniziale le vie di abbandono diventano molto problematiche secondo la fonte. Le condizioni dell’itinerario e dell’attrezzatura devono essere verificate prima dell’accesso.",
+      "quality": {
+        "approachGeometryVerified": false,
+        "approachTextDocumented": true,
+        "equipmentInspected": false,
+        "gate": "G2",
+        "identityGatePassed": "G1",
+        "officialDocumentIdentityVerified": true,
+        "operationalStatusVerified": false,
+        "originalEditorialTextReviewed": true,
+        "osmCrosswalkVerified": false,
+        "returnGeometryVerified": false,
+        "reviewRequired": false,
+        "routingAllowed": false,
+        "safetyVerified": false,
+        "seoIndexable": true,
+        "sourceProvenanceRetained": true,
+        "technicalEntryExitVerified": false,
+        "technicalGradeSourceVerified": true,
+        "technicalRouteGeometryVerified": false
+      },
+      "relations": [],
+      "reportedWholeTour": {
+        "distanceKm": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:23666080:distanceKm",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-rino-pisetta-dain-piccolo_tour_23666080",
+          "unit": "km",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 5.4
+        },
+        "durationMin": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:23666080:durationMin",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-rino-pisetta-dain-piccolo_tour_23666080",
+          "unit": "min",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 300
+        },
+        "gainM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:23666080:gainM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-rino-pisetta-dain-piccolo_tour_23666080",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 800
+        },
+        "highestM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:23666080:highestM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-rino-pisetta-dain-piccolo_tour_23666080",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 967
+        },
+        "lossM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:23666080:lossM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-rino-pisetta-dain-piccolo_tour_23666080",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 800
+        },
+        "lowestM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:23666080:lowestM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-rino-pisetta-dain-piccolo_tour_23666080",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 255
+        }
+      },
+      "restrictions": [],
+      "returnDescription": "Il giro ufficiale scende dal settore sommitale verso Ranzo, proseguendo alla zona del capitello di San Vigilio e rientrando lungo il versante sud del Piccolo Dain. Alcuni tratti di discesa sono dotati di cavo e richiedono attenzione, prima del sentiero ripido che torna a Sarche.",
+      "shortSummary": "La Rino Pisetta risale la parete del Dain Piccolo sopra Sarche: grado E, placche molto esposte e lunga discesa per Ranzo, con tratti attrezzati anche sul rientro.",
+      "slug": "rino-pisetta-dain-piccolo",
+      "slugAliases": [],
+      "sourceIds": {
+        "visitTrentinoTour": "23666080"
+      },
+      "sourceNamedPlaces": [
+        {
+          "name": "Sarche",
+          "role": "approach_area"
+        },
+        {
+          "name": "Dain Piccolo",
+          "role": "summit_area"
+        },
+        {
+          "name": "Ranzo",
+          "role": "return_area"
+        },
+        {
+          "name": "San Vigilio",
+          "role": "return_area"
+        },
+        {
+          "name": "Lago di Toblino",
+          "role": "source_named_waypoint"
+        }
+      ],
+      "sources": [
+        {
+          "id": "visittrentino:tour:23666080",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "provider": "Garda Trentino · percorso ufficiale sul portale VisitTrentino",
+          "retrievedAt": "2026-11-29",
+          "sourceType": "official_local_tourism_route_sheet",
+          "url": "https://www.visittrentino.info/it/guida/tour/via-ferrata-rino-pisetta-dain-piccolo_tour_23666080"
+        }
+      ],
+      "subtype": "via_ferrata",
+      "technicalDifficulty": {
+        "fact": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:23666080:technicalDifficulty",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-rino-pisetta-dain-piccolo_tour_23666080",
+          "unit": "original_letter_grade",
+          "validFrom": null,
+          "validUntil": null,
+          "value": "E"
+        },
+        "originalScale": "grado letterale tecnico originale VisitTrentino / Garda Trentino",
+        "originalValue": "E",
+        "sourceGradeVerbatim": "E",
+        "sourceLabel": "Difficile"
+      },
+      "technicalSection": {
+        "durationMin": null,
+        "entry": null,
+        "exit": null,
+        "gainM": null,
+        "lengthM": null
+      },
+      "textSources": [
+        {
+          "language": "it",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "original_editorial_summary_from_official_facts",
+          "reviewedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:23666080",
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-rino-pisetta-dain-piccolo_tour_23666080"
+        }
+      ],
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "alerts": [],
+      "aliases": [],
+      "approachDescription": "Per raggiungere la zona di partenza la fonte indica la provinciale SP84 da Dro in direzione Drena e le aree di sosta nei pressi di Marocche o del campo sportivo di tamburello. La scheda riporta un punto geografico del tour, non le coordinate dell’attacco della sezione attrezzata nella forra.",
+      "checkedAt": "2026-11-29",
+      "description": "La ferrata del Rio Sallagoni percorre il canyon sotto la rupe di Castel Drena, dove il torrente incide pareti e passaggi ravvicinati. La fonte Garda Trentino descrive attraversate a staffe, ponti tibetani e il tratto superiore della forra riattrezzato alla fine del 2024. Il grado pubblicato per l’itinerario è C, con l’ulteriore indicazione T6 che riportiamo senza confonderla con la scala delle ferrate. I 2,7 chilometri del portale comprendono il giro turistico e non misurano lo sviluppo del solo cavo; la presenza di acqua rende essenziale valutare le condizioni del torrente.",
+      "displayName": "Via ferrata Rio Sallagoni",
+      "documentedAlternativeTours": [],
+      "geo": {
+        "ferrataGeometry": null,
+        "point": {
+          "lat": 45.973154,
+          "lng": 10.935349,
+          "method": "reported",
+          "role": "official_route_reference_not_ferrata_entry",
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-rio-sallagoni_tour_10449288"
+        },
+        "technicalEntryPoint": null,
+        "technicalExitPoint": null
+      },
+      "id": "cb-ferrata-0010",
+      "kind": "ferrata",
+      "locationLabel": "Drena, forra del Rio Sallagoni, Garda Trentino",
+      "media": [],
+      "name": "Via ferrata Rio Sallagoni",
+      "operationalStatus": null,
+      "osmReviewCandidate": null,
+      "planning": "Il percorso si svolge in un ambiente torrentizio soggetto a cambiamenti rapidi. Il portale segnala tratti faticosi e un’altezza minima indicata per alcuni passaggi: occorre consultare la fonte aggiornata e prestare attenzione alle condizioni della forra e alle piogge. Il riattrezzaggio storico riportato non è un’ispezione certificata odierna.",
+      "quality": {
+        "approachGeometryVerified": false,
+        "approachTextDocumented": true,
+        "equipmentInspected": false,
+        "gate": "G2",
+        "identityGatePassed": "G1",
+        "officialDocumentIdentityVerified": true,
+        "operationalStatusVerified": false,
+        "originalEditorialTextReviewed": true,
+        "osmCrosswalkVerified": false,
+        "returnGeometryVerified": false,
+        "reviewRequired": false,
+        "routingAllowed": false,
+        "safetyVerified": false,
+        "seoIndexable": true,
+        "sourceProvenanceRetained": true,
+        "technicalEntryExitVerified": false,
+        "technicalGradeSourceVerified": true,
+        "technicalRouteGeometryVerified": false
+      },
+      "relations": [],
+      "reportedWholeTour": {
+        "distanceKm": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:10449288:distanceKm",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-rio-sallagoni_tour_10449288",
+          "unit": "km",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 2.7
+        },
+        "durationMin": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:10449288:durationMin",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-rio-sallagoni_tour_10449288",
+          "unit": "min",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 150
+        },
+        "gainM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:10449288:gainM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-rio-sallagoni_tour_10449288",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 205
+        },
+        "highestM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:10449288:highestM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-rio-sallagoni_tour_10449288",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 378
+        },
+        "lossM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:10449288:lossM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-rio-sallagoni_tour_10449288",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 196
+        },
+        "lowestM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:10449288:lowestM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-rio-sallagoni_tour_10449288",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 187
+        }
+      },
+      "restrictions": [],
+      "returnDescription": "Il rientro della relazione segue il sentiero lungo l’argine del Rio Sallagoni, aggira il depuratore e riprende la strada verso Castel Drena prima di scendere alla zona del parcheggio; è segnalata un’area privata da non attraversare.",
+      "shortSummary": "La ferrata segue la forra del Rio Sallagoni sotto Castel Drena, con passerelle e ponti sospesi: un giro breve, ma l’ambiente stretto e umido richiede attenzione.",
+      "slug": "rio-sallagoni",
+      "slugAliases": [],
+      "sourceIds": {
+        "visitTrentinoTour": "10449288"
+      },
+      "sourceNamedPlaces": [
+        {
+          "name": "Rio Sallagoni",
+          "role": "route_area"
+        },
+        {
+          "name": "Drena",
+          "role": "approach_area"
+        },
+        {
+          "name": "Castel Drena",
+          "role": "source_named_waypoint"
+        },
+        {
+          "name": "Dro",
+          "role": "approach_area"
+        }
+      ],
+      "sources": [
+        {
+          "id": "visittrentino:tour:10449288",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "provider": "Garda Trentino · percorso ufficiale sul portale VisitTrentino",
+          "retrievedAt": "2026-11-29",
+          "sourceType": "official_local_tourism_route_sheet",
+          "url": "https://www.visittrentino.info/it/guida/tour/via-ferrata-rio-sallagoni_tour_10449288"
+        }
+      ],
+      "subtype": "via_ferrata",
+      "technicalDifficulty": {
+        "fact": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:10449288:technicalDifficulty",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-rio-sallagoni_tour_10449288",
+          "unit": "original_letter_grade",
+          "validFrom": null,
+          "validUntil": null,
+          "value": "C"
+        },
+        "originalScale": "grado letterale tecnico originale VisitTrentino / Garda Trentino",
+        "originalValue": "C",
+        "sourceGradeVerbatim": "C T6",
+        "sourceLabel": "Media"
+      },
+      "technicalSection": {
+        "durationMin": null,
+        "entry": null,
+        "exit": null,
+        "gainM": null,
+        "lengthM": null
+      },
+      "textSources": [
+        {
+          "language": "it",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "original_editorial_summary_from_official_facts",
+          "reviewedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:10449288",
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-rio-sallagoni_tour_10449288"
         }
       ],
       "updatedAt": "2026-11-29"
@@ -1727,6 +3182,7 @@
         },
         "originalScale": "grado letterale riportato nella scheda Val Gardena",
         "originalValue": "C",
+        "sourceGradeVerbatim": "C",
         "sourceLabel": "Media"
       },
       "technicalSection": {
@@ -1744,6 +3200,206 @@
           "reviewedAt": "2026-11-29",
           "sourceId": "valgardena:outdoor:16570835",
           "sourceUrl": "https://www.valgardena.it/it/outdoor/base/outdoor/sas-rigais-odle/16570835/"
+        }
+      ],
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "alerts": [],
+      "aliases": [],
+      "approachDescription": "L’accesso descritto parte dall’abitato di Ballino seguendo la segnaletica per la cascata del Sajant. La guida indica indicativamente venti minuti di sentiero nel bosco fino alla base della cascata e al settore attrezzato; il riferimento cartografico riportato rimane la coordinata della pagina dell’intero tour.",
+      "checkedAt": "2026-11-29",
+      "description": "La ferrata Signora delle Acque è costruita lungo la forra del Rio Ruzza, a fianco della cascata del Sajant. Il portale turistico la presenta come breve ma tecnicamente impegnativa, con sezioni su staffe, piattaforme e ponti sospesi che attraversano il salto d’acqua. La fonte pubblica un grado D e un percorso turistico di 5,2 chilometri con circa 295 metri di salita: sono valori del giro completo, non del solo tratto di roccia attrezzata. Il contesto torrentizio contribuisce al carattere del luogo, ma richiede particolare attenzione alle condizioni.",
+      "displayName": "Via ferrata Signora delle Acque – Rio Ruzza",
+      "documentedAlternativeTours": [],
+      "geo": {
+        "ferrataGeometry": null,
+        "point": {
+          "lat": 45.965201,
+          "lng": 10.811365,
+          "method": "reported",
+          "role": "official_route_reference_not_ferrata_entry",
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-signora-delle-acque-rio-ruzza_tour_28512661"
+        },
+        "technicalEntryPoint": null,
+        "technicalExitPoint": null
+      },
+      "id": "cb-ferrata-0016",
+      "kind": "ferrata",
+      "locationLabel": "Ballino, Val di Ballino e cascata del Sajant",
+      "media": [],
+      "name": "Via ferrata Signora delle Acque – Rio Ruzza",
+      "operationalStatus": null,
+      "osmReviewCandidate": null,
+      "planning": "Il portale indica espressamente che la via non è adatta a principianti e bambini, e richiama il pericolo di ghiaccio e neve che possono precipitare dall’alto lungo la cascata. La stagionalità suggerita non è uno stato di apertura corrente: verificare sempre le condizioni e gli avvisi del gestore prima di accedere alla forra.",
+      "quality": {
+        "approachGeometryVerified": false,
+        "approachTextDocumented": true,
+        "equipmentInspected": false,
+        "gate": "G2",
+        "identityGatePassed": "G1",
+        "officialDocumentIdentityVerified": true,
+        "operationalStatusVerified": false,
+        "originalEditorialTextReviewed": true,
+        "osmCrosswalkVerified": false,
+        "returnGeometryVerified": false,
+        "reviewRequired": false,
+        "routingAllowed": false,
+        "safetyVerified": false,
+        "seoIndexable": true,
+        "sourceProvenanceRetained": true,
+        "technicalEntryExitVerified": false,
+        "technicalGradeSourceVerified": true,
+        "technicalRouteGeometryVerified": false
+      },
+      "relations": [],
+      "reportedWholeTour": {
+        "distanceKm": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:28512661:distanceKm",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-signora-delle-acque-rio-ruzza_tour_28512661",
+          "unit": "km",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 5.2
+        },
+        "durationMin": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:28512661:durationMin",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-signora-delle-acque-rio-ruzza_tour_28512661",
+          "unit": "min",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 180
+        },
+        "gainM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:28512661:gainM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-signora-delle-acque-rio-ruzza_tour_28512661",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 295
+        },
+        "highestM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:28512661:highestM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-signora-delle-acque-rio-ruzza_tour_28512661",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 1048
+        },
+        "lossM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:28512661:lossM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-signora-delle-acque-rio-ruzza_tour_28512661",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 295
+        },
+        "lowestM": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:28512661:lowestM",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-signora-delle-acque-rio-ruzza_tour_28512661",
+          "unit": "m",
+          "validFrom": null,
+          "validUntil": null,
+          "value": 753
+        }
+      },
+      "restrictions": [],
+      "returnDescription": "Dalla sommità del settore roccioso si incontra una strada forestale che riporta verso Ballino, secondo l’itinerario descritto dalla fonte. Il nostro dossier non contiene una traccia di discesa verificata o un punto tecnico d’uscita.",
+      "shortSummary": "La Signora delle Acque risale le rocce a fianco della cascata del Sajant, presso Ballino: un tratto verticale e atletico di grado D con ponti sospesi e rientro forestale.",
+      "slug": "signora-delle-acque-rio-ruzza",
+      "slugAliases": [],
+      "sourceIds": {
+        "visitTrentinoTour": "28512661"
+      },
+      "sourceNamedPlaces": [
+        {
+          "name": "Ballino",
+          "role": "approach_area"
+        },
+        {
+          "name": "Cascata del Sajant",
+          "role": "route_area"
+        },
+        {
+          "name": "Rio Ruzza",
+          "role": "route_area"
+        }
+      ],
+      "sources": [
+        {
+          "id": "visittrentino:tour:28512661",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "provider": "Garda Trentino · percorso ufficiale sul portale VisitTrentino",
+          "retrievedAt": "2026-11-29",
+          "sourceType": "official_local_tourism_route_sheet",
+          "url": "https://www.visittrentino.info/it/guida/tour/via-ferrata-signora-delle-acque-rio-ruzza_tour_28512661"
+        }
+      ],
+      "subtype": "via_ferrata",
+      "technicalDifficulty": {
+        "fact": {
+          "confidence": "official_page_reported",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "reported",
+          "retrievedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:28512661:technicalDifficulty",
+          "sourceUpdatedAt": null,
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-signora-delle-acque-rio-ruzza_tour_28512661",
+          "unit": "original_letter_grade",
+          "validFrom": null,
+          "validUntil": null,
+          "value": "D"
+        },
+        "originalScale": "grado letterale tecnico originale VisitTrentino / Garda Trentino",
+        "originalValue": "D",
+        "sourceGradeVerbatim": "D",
+        "sourceLabel": "Difficile"
+      },
+      "technicalSection": {
+        "durationMin": null,
+        "entry": null,
+        "exit": null,
+        "gainM": null,
+        "lengthM": null
+      },
+      "textSources": [
+        {
+          "language": "it",
+          "licence": "Fatti citati con fonte; testi e media della pagina non riprodotti",
+          "method": "original_editorial_summary_from_official_facts",
+          "reviewedAt": "2026-11-29",
+          "sourceId": "visittrentino:tour:28512661",
+          "sourceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-signora-delle-acque-rio-ruzza_tour_28512661"
         }
       ],
       "updatedAt": "2026-11-29"
@@ -1950,6 +3606,7 @@
         },
         "originalScale": "grado letterale riportato nella scheda Val Gardena",
         "originalValue": "C",
+        "sourceGradeVerbatim": "C",
         "sourceLabel": "Difficile"
       },
       "technicalSection": {
