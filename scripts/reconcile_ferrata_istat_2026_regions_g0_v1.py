@@ -198,12 +198,29 @@ def analyze(graph, lines, polygons, region_meta, *, strict=True):
                 "geographicEvidence":"OSM source line intersects ISTAT 2026 polygons, not physical ferrata identity",
                 "physicalIdentityVerified":False,"sameAsAtlasVerified":False,
                 "routingAllowed":False})
+        consistent=sum(x["regionalReviewAssessment"]=="administrative_region_consistent"
+                       for x in annotated)
+        retained=(doc["candidateComponentCount"]==len(annotated))
+        if not retained:
+            priority="truncated_candidate_list_requires_source_review"
+        elif doc["candidateComponentCount"]>1 and consistent==1:
+            priority="single_geographically_compatible_source_candidate_not_verified"
+        elif consistent>1:
+            priority="multiple_geographically_compatible_candidates_review"
+        elif consistent==1:
+            priority="single_name_and_region_candidate_not_verified"
+        elif doc["candidateComponentCount"]>0:
+            priority="no_geographically_compatible_candidate_review"
+        else:
+            priority="no_name_based_component_candidate"
         documents.append({
             "sourceId":doc["sourceId"],"family":doc["family"],
-            "sourceNameOriginal":doc["nameOriginal"],
+            "sourceNameOriginal":doc["nameOriginal"],"sourceUrl":doc.get("sourceUrl"),
             "sourceRegionEvidence":expected,"regionEvidenceMethod":method,
             "originalCandidateCount":doc["candidateComponentCount"],
-            "allCandidatesPreserved":len(annotated)==len(doc["candidatePhysicalComponents"]),
+            "allCandidatesPreserved":retained,
+            "consistentRegionCandidateCount":consistent,
+            "regionalReviewPriority":priority,
             "assessedCandidates":annotated,
             "sourceStillG0":True,"identitySameAsVerified":False})
     if len(documents)!=graph["counts"]["sourceDocumentCount"]:
@@ -227,6 +244,17 @@ def analyze(graph, lines, polygons, region_meta, *, strict=True):
         "regionConsistentCandidateLinks":counts["administrative_region_consistent"],
         "regionDisjointCandidateLinks":counts["administrative_region_disjoint_review"],
         "regionUnknownCandidateLinks":counts["regional_evidence_unknown"],
+        "documentsWithRegionConsistentCandidates":sum(
+            x["consistentRegionCandidateCount"]>0 for x in documents),
+        "vieferrateDocumentsWithRegionConsistentCandidates":sum(
+            x["family"]=="vieferrate_article" and x["consistentRegionCandidateCount"]>0
+            for x in documents),
+        "ambiguousDocumentsWithSingleRegionConsistentCandidate":sum(
+            x["regionalReviewPriority"]=="single_geographically_compatible_source_candidate_not_verified"
+            for x in documents),
+        "documentsWithOnlyRegionDisjointOrUnknownCandidates":sum(
+            x["originalCandidateCount"]>0 and x["consistentRegionCandidateCount"]==0
+            for x in documents),
         "newG1":0,"newG2":0,"verifiedSameAs":0}
     return {"schema":SCHEMA,"qualityGate":"G0",
         "isPublished":False,"seoIndexable":False,"routingAllowed":False,
@@ -258,6 +286,22 @@ def run(istat, topo_geojson, graph_path, out):
     summary={k:result[k] for k in ("schema","qualityGate","isPublished","seoIndexable",
       "routingAllowed","sourcePbfSha256","istat2026","generatedAtUtc","counts","interpretation")}
     (root/"summary-g0.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2,sort_keys=True)+"\n")
+    import csv
+    with (root/"region-document-review-queue-g0.csv").open("w",newline="",encoding="utf-8") as file:
+        writer=csv.writer(file)
+        writer.writerow(("documentSourceId","documentFamily","documentNameOriginal","documentUrl",
+                         "documentExpectedRegion","regionalPriority","sourceComponentId",
+                         "componentISTAT2026Regions","regionalAlignment","originalNameTriageRank",
+                         "sameFerrataIdentityVerified"))
+        for doc in result["documentCandidateRegionalReview"]:
+            for row in doc["assessedCandidates"] or [None]:
+                writer.writerow((doc["sourceId"],doc["family"],doc["sourceNameOriginal"],
+                    doc["sourceUrl"],doc["sourceRegionEvidence"],doc["regionalReviewPriority"],
+                    row["sourceComponentId"] if row else "",
+                    ";".join(row["componentISTAT2026RegionCodes"]) if row else "",
+                    row["regionalReviewAssessment"] if row else "",
+                    row["originalNameRankForTriageOnly"] if row else "",
+                    "FALSE"))
     return summary
 
 
