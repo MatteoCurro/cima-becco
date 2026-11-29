@@ -9,6 +9,7 @@ Source GPX is not a cable geometry or an inspection of current conditions.
 from __future__ import annotations
 
 import argparse
+from bisect import bisect_left
 from datetime import date, datetime, timezone
 from hashlib import sha256
 import json
@@ -237,6 +238,36 @@ def _to_track_distance_m(point, track_segments):
     return min(_point_to_segment_m(point, a, b) for a,b in track_segments)
 
 
+def sample_way_entire_geometry(coords, *, spacing_m=70.0, max_points=1000):
+    """Length-uniformly sample the *whole* OSM way, independent of node order.
+
+    Fixed sample budget includes both endpoints; no prefix truncation, vertex
+    index bias, fabricated joining, or claim that the sampled way is a cable.
+    """
+    if len(coords) < 2:
+        return []
+    cumulative = [0.0]
+    for left, right in zip(coords, coords[1:]):
+        distance_m = haversine(left[:2], right[:2]) * 1000
+        if not math.isfinite(distance_m) or distance_m < 0:
+            raise ValueError("Invalid OSM source segment length")
+        cumulative.append(cumulative[-1] + distance_m)
+    length = cumulative[-1]
+    if length <= 0:
+        return [coords[0][:2]]
+    count = min(max_points, max(2, math.ceil(length / spacing_m) + 1))
+    result = []
+    for i in range(count):
+        target = length * i / (count - 1)
+        pos = max(1, min(len(coords) - 1, bisect_left(cumulative, target)))
+        start_d, end_d = cumulative[pos-1:pos+1]
+        t = (target - start_d) / (end_d - start_d) if end_d > start_d else 0.0
+        start, end = coords[pos-1], coords[pos]
+        result.append([start[0] + (end[0] - start[0]) * t,
+                       start[1] + (end[1] - start[1]) * t])
+    return result
+
+
 def source_overlap_hints(geometries, osm_report):
     """Score OSM way vs APT WHOLE TOUR, no inference of a technical route or sameAs."""
     if (osm_report.get("releaseChannel") != "FERRATA_REGIONAL_EXPLICIT_PHYSICAL_WAYS_G0_V1"
@@ -265,19 +296,9 @@ def source_overlap_hints(geometries, osm_report):
                 max(p[1] for p in coords) < tbox[1]-.003 or
                 min(p[1] for p in coords) > tbox[3]+.003):
                 continue
-            # Bounded sampling of the whole source OSM way; no snapping or joining.
-            sampled = []
-            for a,b in zip(coords, coords[1:]):
-                length = haversine(a[:2], b[:2]) * 1000
-                steps = max(1, min(100, math.ceil(length / 70)))
-                for i in range(steps):
-                    sampled.append([a[0]+(b[0]-a[0])*i/steps,
-                                    a[1]+(b[1]-a[1])*i/steps])
-                    if len(sampled) >= 1000:
-                        break
-                if len(sampled) >= 1000:
-                    break
-            sampled.append(coords[-1][:2])
+            # Fixed 1,000-point maximum across the *entire* way, including
+            # endpoints. Reversing the OSM node order does not bias overlap.
+            sampled = sample_way_entire_geometry(coords)
             distances = [_to_track_distance_m(point, segments) for point in sampled]
             near = sum(d <= OSM_OVERLAP_THRESHOLD_M for d in distances)
             if not near:
