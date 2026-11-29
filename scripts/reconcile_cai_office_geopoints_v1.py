@@ -17,7 +17,7 @@ import unicodedata
 from urllib.parse import urlparse
 
 OBJECT = re.compile(r"^https://www.openstreetmap.org/(?:node|way|relation)/[1-9][0-9]*$")
-CIVIC = re.compile(r"^\\d{1,5}[A-Za-z]?(?:/[A-Za-z0-9]+)?$")
+CIVIC = re.compile(r"^\d{1,5}[A-Za-z]?(?:/[A-Za-z0-9]+)?$")
 
 
 def ascii_words(s):
@@ -47,7 +47,7 @@ def evidence_valid(item, card):
             and re.search(r"(?<![a-z0-9])" + re.escape(city) + r"(?![a-z0-9])",addr)):
         return False
     postcode = item.get("postcode")
-    if postcode and (not re.fullmatch(r"\\d{5}",str(postcode))
+    if postcode and (not re.fullmatch(r"\d{5}",str(postcode))
                      or str(postcode) not in addr):
         return False
     source = item.get("osmObjectUrl")
