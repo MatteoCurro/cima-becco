@@ -1,0 +1,25 @@
+name: Audit climbing G0 technical field coverage
+
+on:
+  pull_request:
+    paths:
+      - scripts/audit_climbing_fields_v1.py
+      - src/components/ClimbingSourceDossier.tsx
+      - src/components/ClimbingCensusPage.tsx
+      - src/lib/climbingRichSources.ts
+      - .github/workflows/audit-climbing-g0-fields-v1.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-source-facts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/audit_climbing_fields_v1.py
