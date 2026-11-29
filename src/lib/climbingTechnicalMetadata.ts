@@ -63,6 +63,58 @@ const flag=(r:Source,key:string):string|null=>{
   const v=sourceTag(r,key);
   return v==='yes'?'Sì (fonte)':v==='no'?'No (fonte)':null;
 };
+export interface ClimbingHazardReported {tag:string;label:string;reported:string}
+const HAZARD_NAMES:Record<string,string>={
+  bad_protection:'Protezione segnalata come scarsa',
+  death_fall_zone:'Zona di caduta con conseguenze gravi segnalata',
+  highball:'Altezza elevata per boulder segnalata',
+  long_runout:'Distanza tra protezioni segnalata',
+  loose_rock:'Roccia instabile segnalata',
+  missing_anchor:'Sosta mancante segnalata',
+  rockfall_zone:'Possibile caduta sassi segnalata',
+  slippery_rock:'Roccia levigata o scivolosa segnalata',
+  unstable_anchor:'Sosta instabile segnalata',
+};
+export function sourceClimbingHazards(r:Source):ClimbingHazardReported[]{
+  return Object.entries(r.originalSourceTags??{})
+    .filter(([key,value])=>key.startsWith('climbing:hazard:')&&safe(value)!==null
+      &&!['no','false','0'].includes(value.trim().toLowerCase()))
+    .sort(([a],[b])=>a.localeCompare(b))
+    .slice(0,24)
+    .map(([key,value])=>({
+      tag:key,label:HAZARD_NAMES[key.replace('climbing:hazard:','')]||
+        key.replace('climbing:hazard:','').replace(/_/g,' '),
+      reported:value,
+    }));
+}
+const sourceInclination=(r:Source):string|null=>{
+  const types:{tag:string;label:string}[]=[
+    {tag:'climbing:inclination:slab',label:'Placca'},
+    {tag:'climbing:inclination:vertical',label:'Verticale'},
+    {tag:'climbing:inclination:overhang',label:'Strapiombo'},
+  ];
+  const present=types.flatMap(({tag,label})=>{
+    const value=sourceTag(r,tag);
+    return value!==null&&value.toLowerCase()!=='no'
+      ? [label+': '+value+' (fonte)']:[]; 
+  });
+  return present.length?present.join(' · '):null;
+};
+const sourceGradeRanges=(r:Source):string|null=>{
+  const ranges=new Map<string,{min?:string;max?:string}>();
+  for(const [key,value] of Object.entries(r.originalSourceTags??{})){
+    const match=key.match(/^climbing:grade:([a-zA-Z0-9_]+):(min|max)$/);
+    if(!match||!safe(value))continue;
+    const found=ranges.get(match[1])??{};
+    found[match[2] as 'min'|'max']=value.trim();
+    ranges.set(match[1],found);
+  }
+  const values=[...ranges.entries()].filter(([,v])=>v.min||v.max)
+    .sort(([a],[b])=>a.localeCompare(b))
+    .map(([scale,v])=>scale+': '+(v.min??'min non indicato')+
+      ' – '+(v.max??'max non indicato'));
+  return values.length?values.join(' · '):null;
+};
 const declaredStyles=(r:Source):string|null=>{
   const values=[
     ['climbing:sport','Sportiva'],['climbing:trad','Trad'],['climbing:toprope','Top rope'],
@@ -79,6 +131,8 @@ export function climbingRouteTechnicalFacts(r:Source):ClimbingTechnicalFact[]{
     fact('Tiri dichiarati',sourcePitchesCount(r)?.toString()??null,
       'Tiri assenti dalla fonte ≠ monotiro accertato'),
     fact('Stile di arrampicata',declaredStyles(r)),
+    fact('Multipitch dichiarata',sourceTag(r,'climbing:multipitch')),
+    fact('Inclinazione segnalata',sourceInclination(r)),
     fact('Punti fissi dichiarati',sourceBoltsCount(r)!=null?fmt(sourceBoltsCount(r)!)+' spit':null,
       'OSM climbing:bolts; non verificato in parete'),
     fact('Chiodatura dichiarata',flag(r,'climbing:bolted')??sourceTag(r,'climbing:bolted'),
@@ -107,6 +161,11 @@ export function climbingCragTechnicalFacts(r:Source,summary:ClimbingCragSummary,
     fact('Vie censite senza grado',fmt(summary.routesWithoutGrade)),
     fact('Gradi documentati',fmt(summary.gradeGroups.length)+' combinazioni',
       'Sono conteggi per scala originale, non un intervallo di gradi inventato'),
+    fact('Intervalli di gradi dichiarati dalla fonte',sourceGradeRanges(r),
+      'Non equivalgono necessariamente ai gradi delle vie realmente importate'),
+    fact('Vie multipitch dichiarate',sourceTag(r,'climbing:multipitch'),
+      'Tag originale: può essere sì/no o un numero di vie'),
+    fact('Inclinazioni riportate',sourceInclination(r)),
     fact('Lunghezze delle vie censite',
       summary.shortestCensusedRouteM!=null&&summary.longestCensusedRouteM!=null
         ? summary.shortestCensusedRouteM===summary.longestCensusedRouteM
