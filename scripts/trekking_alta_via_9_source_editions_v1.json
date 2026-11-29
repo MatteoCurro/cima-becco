@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0",
+  "trekSlug": "alta-via-dolomiti-9",
+  "sourceUrl": "https://altaviatreks.com/it/av9/",
+  "sourceProvider": "Alta Via Treks — guida editoriale indipendente",
+  "sourceEdition": "altaviatreks_2026_21_main_stages",
+  "sourceCheckedOn": "2026-11-29",
+  "independentMainStages": 21,
+  "officialDMOUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-9-delle-dolomiti",
+  "officialDMOStageCount": 14,
+  "secondaryTourismUrl": "https://www.suedtirol.info/it/it/esperienze-eventi/plp-esperienze/esperienze-alto-adige/pdp-esperienze.smgpoi0858d8cd7086f8e248fa74bcbaec9a6e.l-alta-via-delle-dolomiti-n--9.corvara",
+  "secondaryTourismStageCount": 23,
+  "sourceEditionWarning": "14 tappe nell'edizione turistica DMO Belluno, 23 giornate nell'itinerario Südtirol, 21 tappe nell'edizione indipendente Alta Via Treks. Non sono numerazioni equipollenti; non associare GPX o rifugi per numero fra edizioni.",
+  "sourceStageMetrics": "source reported daily ascent/descent, hours and technical grade; no daily distance on source",
+  "sourceLicense": "metadata-only_no_narrative_copying",
+  "sourceGpxStatus": "No official per-stage GPX is claimed or created from numbered editorial stage headings"
+}
