@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Strict G1 identity gate for climbing areas, no SEO/publication (§13, §31).
 
-Only a Wikidata QID explicitly tagged on one OSM climbing=area record can be
-checked. Independent Wikidata EntityData must confirm P31=Q1640361 (climbing
-area), the same name/alias, and P625 within 300m of the OSM locator.
+Only an explicit OSM QID can be checked against Wikidata. Evidence never
+promotes G1 without permalink validation under the canonical §31 gate.
 No proximity, common spelling, route association or OpenBeta token is a merge.
 """
 from __future__ import annotations
@@ -129,11 +128,12 @@ def check_entity(record, qid, wikidata, retrieved_at):
     if metres > MAX_DISTANCE_M:
         return None, "independent_coordinates_conflict"
     verified = deepcopy(record)
-    verified["editorialStatus"] = "linked"
+    verified["editorialStatus"] = "raw"  # permalink still unreviewed
     verified["sourceIds"]["wikidata"] = qid
     verified["quality"] = {
-        **verified["quality"], "gate": "G1", "identityVerified": True,
-        "crossSourceIdentityVerified": True, "publishable": False,
+        **verified["quality"], "gate": "G0", "identityVerified": True,
+        "crossSourceIdentityVerified": True, "g1IdentityEvidenceReady": True,
+        "g1PendingPermalinkAndHierarchyReview": True, "publishable": False,
         "seoIndexable": False, "noindexFollow": True,
         "identityMethod": "OSM_explicit_wikidata_id_plus_P31_P625_names",
     }
@@ -202,7 +202,7 @@ def verify(records, raw_sources, fetcher, ts, *, limit=12):
         "schemaVersion": 1, "retrievedAt": ts,
         "g0InputCount": len(records),
         "explicitQids": len(by_qid), "wikidataEntitiesChecked": checked_qids,
-        "verifiedG1Staging": len(verified), "g1NotPublished": True,
+        "g1IdentityEvidenceReady": len(verified), "publishedG1": 0,
         "publishedG2": 0, "seoPagesCreated": 0,
         "reviewCount": len(review),
         "reviewReasons": dict(sorted(Counter(x["reason"] for x in review).items())),
@@ -240,7 +240,7 @@ def main():
         ts, limit=args.limit)
     args.output.mkdir(parents=True, exist_ok=True)
     for path, value in (
-        ("identified-g1-staging.json", {"schemaVersion": 1, "records": verified}),
+        ("g1-identity-evidence.json", {"schemaVersion": 1, "records": verified}),
         ("review.json", {"schemaVersion": 1, "entries": review}),
         ("report.json", report),
     ):
