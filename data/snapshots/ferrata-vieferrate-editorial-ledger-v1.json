@@ -9,6 +9,949 @@
     "review": "Identità, coordinata, tipo ferrata/sentiero o diritti non sufficientemente verificati: invisibile al pubblico",
     "error": "Errore tecnico di acquisizione: non pubblicato; riprovare"
   },
-  "records": {},
+  "records": {
+    "vieferrate:article:07f891dac32d76e19e99": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/abruzzo/106-gran-sasso/229-ventricini.html",
+      "checkedAt": "2026-11-29T17:29:31.965Z",
+      "canonicalId": "cb-ferrata-vf-0001",
+      "kind": "equipped_trail",
+      "slug": "sentiero-pier-paolo-ventricini",
+      "name": "Sentiero attrezzato Pier Paolo Ventricini",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/abruzzo/106-gran-sasso/229-ventricini.html",
+          "note": "Relazione e fatti storici VieFerrate.it"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Ventricini",
+          "note": "Identità e coordinate denominate Ferrata nella fonte indipendente"
+        },
+        {
+          "url": "https://www.rifugiofranchetti.it/percorsi/percorsi-dal-rifugio/dal-sentiero-pier-paolo-ventricini/",
+          "note": "Riscontro indipendente di identità, località e descrizione"
+        }
+      ],
+      "geo": {
+        "lat": 42.4818,
+        "lng": 13.5527,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Ventricini",
+        "precisionNote": "Punto identificato come Ferrata dalla fonte: non una traccia tecnica, non una garanzia di raggiungibilità"
+      },
+      "editorial": {
+        "summary": "Percorso attrezzato sul fianco del Corno Piccolo nel Gran Sasso, con tratti su cengia, saliscendi rocciosi e passaggi protetti.",
+        "ferrata": "Il sentiero Pier Paolo Ventricini aggira il Corno Piccolo attraverso una successione di traversi, salite e discese. Scale e cavi aiutano nei passaggi su roccia. Le guide concordano sul carattere di sentiero attrezzato, mentre i tratti esposti e l'ambiente montano richiedono comunque esperienza.",
+        "approach": "L'avvicinamento usuale comincia a Prati di Tivo, prosegue verso la Madonnina e conduce ai tratti attrezzati sul versante del Corno Piccolo. La durata dipende dall'uso degli impianti e dalle varianti.",
+        "return": "Il percorso raggiunge il sistema di sentieri presso la Sella dei Due Corni; per rientrare si sceglie fra i collegamenti verso la Madonnina o il Rifugio Franchetti, con dislivelli diversi.",
+        "planning": "Le 5–5,5 ore e i circa 600 m della fonte si riferiscono al giro proposto, non alle sole attrezzature. Prima della visita verificare neve, impianti e segnaletica."
+      },
+      "facts": {
+        "originalGrade": "Facile",
+        "gradeScale": "Descrittiva VieFerrate.it (valore storico, non convertito)",
+        "equipment": [
+          "cavi",
+          "scalette"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "giro_completo": 330
+        },
+        "sourceGainMetresByRole": {
+          "giro_completo": 600
+        },
+        "provenance": {
+          "originalGrade": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/abruzzo/106-gran-sasso/229-ventricini.html",
+            "method": "reported"
+          },
+          "equipment": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/abruzzo/106-gran-sasso/229-ventricini.html",
+            "method": "reported"
+          },
+          "sourceDurationsMinutesByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/abruzzo/106-gran-sasso/229-ventricini.html",
+            "unit": "min"
+          },
+          "sourceGainMetresByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/abruzzo/106-gran-sasso/229-ventricini.html",
+            "unit": "m"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/abruzzo/106-gran-sasso/229-ventricini.html",
+        "licenceNote": "Rielaborazione originale di fatti e relazioni VieFerrate.it; riuso autorizzato secondo quanto dichiarato dall'utente, variante Creative Commons non precisata; nessun riuso di immagini, GPX o testi di terzi.",
+        "author": "VieFerrate.it e autore della relazione identificabile alla fonte"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:1c7b605a8be7f0fd7039": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/abruzzo/106-gran-sasso/345-ricci.html",
+      "checkedAt": "2026-11-29T17:29:31.965Z",
+      "canonicalId": "cb-ferrata-vf-0002",
+      "kind": "ferrata",
+      "slug": "via-ferrata-ernesto-ricci-corno-grande",
+      "name": "Via ferrata Ernesto Ricci al Corno Grande",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/abruzzo/106-gran-sasso/345-ricci.html",
+          "note": "Relazione e fatti storici VieFerrate.it"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Ricci",
+          "note": "Identità e coordinate denominate Ferrata nella fonte indipendente"
+        },
+        {
+          "url": "https://www.gransassolagapark.it/man_dettaglio.php?id=141150",
+          "note": "Riscontro indipendente di identità, località e descrizione"
+        }
+      ],
+      "geo": {
+        "lat": 42.476,
+        "lng": 13.5678,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Ricci",
+        "precisionNote": "Punto identificato come Ferrata dalla fonte: non una traccia tecnica, non una garanzia di raggiungibilità"
+      },
+      "editorial": {
+        "summary": "Ferrata d'alta montagna che dalla zona del Rifugio Franchetti raggiunge la Vetta Orientale del Corno Grande sul Gran Sasso.",
+        "ferrata": "La Ricci risale il settore settentrionale del Corno Grande verso la Vetta Orientale. Il tratto protetto è breve rispetto al percorso complessivo, che attraversa terreno roccioso e alpino. Grado della ferrata, difficoltà ambientale e impegno dell'avvicinamento devono restare grandezze distinte.",
+        "approach": "Dall'area di Prati di Tivo si raggiungono la Madonnina e il Rifugio Franchetti, poi si prosegue verso l'inizio della sezione tecnica, documentata poco oltre il rifugio.",
+        "return": "Dalla Vetta Orientale il ritorno richiede una discesa alpinistica su itinerario da definire con attenzione. La relazione storica indica circa due ore per la discesa del giro descritto.",
+        "planning": "VieFerrate assegna 45 minuti alla parte ferrata e circa tre ore alla salita complessiva. Condizioni meteorologiche e neve d'alta quota incidono sull'itinerario."
+      },
+      "facts": {
+        "originalGrade": "Moderatamente difficile",
+        "gradeScale": "Descrittiva VieFerrate.it (valore storico, non convertito)",
+        "equipment": [
+          "cavi"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "tratto_tecnico": 45,
+          "salita_giro": 180,
+          "discesa_giro": 120
+        },
+        "sourceGainMetresByRole": {
+          "salita_giro": 900
+        },
+        "provenance": {
+          "originalGrade": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/abruzzo/106-gran-sasso/345-ricci.html",
+            "method": "reported"
+          },
+          "equipment": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/abruzzo/106-gran-sasso/345-ricci.html",
+            "method": "reported"
+          },
+          "sourceDurationsMinutesByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/abruzzo/106-gran-sasso/345-ricci.html",
+            "unit": "min"
+          },
+          "sourceGainMetresByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/abruzzo/106-gran-sasso/345-ricci.html",
+            "unit": "m"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/abruzzo/106-gran-sasso/345-ricci.html",
+        "licenceNote": "Rielaborazione originale di fatti e relazioni VieFerrate.it; riuso autorizzato secondo quanto dichiarato dall'utente, variante Creative Commons non precisata; nessun riuso di immagini, GPX o testi di terzi.",
+        "author": "VieFerrate.it e autore della relazione identificabile alla fonte"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:8b091e88fea67dd570a2": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/62-appennini-bolognesi/27-rocca-di-badolo.html",
+      "checkedAt": "2026-11-29T17:29:31.965Z",
+      "canonicalId": "cb-ferrata-vf-0005",
+      "kind": "ferrata",
+      "slug": "via-ferrata-rocca-di-badolo",
+      "name": "Via ferrata Rocca di Badolo",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/62-appennini-bolognesi/27-rocca-di-badolo.html",
+          "note": "Relazione e fatti storici VieFerrate.it"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Rocca_di_Badolo",
+          "note": "Identità e coordinate denominate Ferrata nella fonte indipendente"
+        },
+        {
+          "url": "https://caifaenza.it/eventi/ferrata-alla-rocca-di-badolo-sasso-marconi-appennino-bolognese/",
+          "note": "Riscontro indipendente di identità, località e descrizione"
+        }
+      ],
+      "geo": {
+        "lat": 44.3658,
+        "lng": 11.2736,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Rocca_di_Badolo",
+        "precisionNote": "Punto identificato come Ferrata dalla fonte: non una traccia tecnica, non una garanzia di raggiungibilità"
+      },
+      "editorial": {
+        "summary": "Itinerario verticale sulle pareti di arenaria del Contrafforte Pliocenico sopra Badolo, nel territorio di Sasso Marconi.",
+        "ferrata": "La Rocca di Badolo si sviluppa su arenaria compatta, con sezioni ripide e appigli naturali talvolta ridotti. Il percorso utilizza scale, staffe e cavi; la vicinanza alle vie di arrampicata richiede di riconoscere e rispettare il tracciato effettivamente attrezzato.",
+        "approach": "Si raggiunge la località Badolo dalla zona di Sasso Marconi e si procede lungo il breve sentiero tra campi e bosco che porta ai piedi del contrafforte, seguendo le indicazioni per la ferrata.",
+        "return": "La via termina nella fascia superiore delle rocce, da cui si rientra verso la strada tramite sentieri locali; il percorso di ritorno non coincide con la parete attrezzata.",
+        "planning": "La relazione segnala 30–40 minuti per la ferrata e circa 1–1,5 ore per l'uscita complessiva. L'arenaria richiede cautela specialmente se bagnata."
+      },
+      "facts": {
+        "originalGrade": "Moderatamente difficile con alcuni passaggi difficili",
+        "gradeScale": "Descrittiva VieFerrate.it (valore storico, non convertito)",
+        "equipment": [
+          "cavi",
+          "scale",
+          "staffe"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "tratto_tecnico": 40,
+          "giro_completo": 90
+        },
+        "sourceGainMetresByRole": {
+          "giro_completo": 100
+        },
+        "provenance": {
+          "originalGrade": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/62-appennini-bolognesi/27-rocca-di-badolo.html",
+            "method": "reported"
+          },
+          "equipment": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/62-appennini-bolognesi/27-rocca-di-badolo.html",
+            "method": "reported"
+          },
+          "sourceDurationsMinutesByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/62-appennini-bolognesi/27-rocca-di-badolo.html",
+            "unit": "min"
+          },
+          "sourceGainMetresByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/62-appennini-bolognesi/27-rocca-di-badolo.html",
+            "unit": "m"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/62-appennini-bolognesi/27-rocca-di-badolo.html",
+        "licenceNote": "Rielaborazione originale di fatti e relazioni VieFerrate.it; riuso autorizzato secondo quanto dichiarato dall'utente, variante Creative Commons non precisata; nessun riuso di immagini, GPX o testi di terzi.",
+        "author": "VieFerrate.it e autore della relazione identificabile alla fonte"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:87615ad2eac0eafc4732": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/69-appennino-reggiano/134-balze-di-malpasso.html",
+      "checkedAt": "2026-11-29T17:29:31.965Z",
+      "canonicalId": "cb-ferrata-vf-0006",
+      "kind": "ferrata",
+      "slug": "via-ferrata-balze-del-malpasso",
+      "name": "Via ferrata Balze del Malpasso",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/69-appennino-reggiano/134-balze-di-malpasso.html",
+          "note": "Relazione e fatti storici VieFerrate.it"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Balze_di_Malpasso",
+          "note": "Identità e coordinate denominate Ferrata nella fonte indipendente"
+        },
+        {
+          "url": "https://www.caisesto.it/attivita/ferrata-balze-del-malpasso/",
+          "note": "Riscontro indipendente di identità, località e descrizione"
+        }
+      ],
+      "geo": {
+        "lat": 44.3485,
+        "lng": 10.5256,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Balze_di_Malpasso",
+        "precisionNote": "Punto identificato come Ferrata dalla fonte: non una traccia tecnica, non una garanzia di raggiungibilità"
+      },
+      "editorial": {
+        "summary": "Ferrata sopra la valle del Dolo, nell'Appennino reggiano presso Castagnola e Toano, con ponti e varianti attrezzate.",
+        "ferrata": "Le Balze del Malpasso alternano ponti sospesi, traversate e brevi pareti attrezzate. È documentata una variante tecnicamente più severa della linea principale: le difficoltà dei singoli rami non vanno appiattite in una conversione automatica di grado.",
+        "approach": "Dalla viabilità locale della zona di Quara e Toano si raggiunge la borgata di Castagnola; da qui le indicazioni conducono in discesa alla parete e agli attraversamenti iniziali.",
+        "return": "I sentieri del versante superiore riportano verso il nucleo di Castagnola, congiungendosi al tracciato dell'avvicinamento senza ripercorrere le sezioni più verticali.",
+        "planning": "VieFerrate riporta circa un'ora e mezza per l'escursione e 100 metri di dislivello tecnico. Le valutazioni delle varianti restano quelle delle rispettive fonti."
+      },
+      "facts": {
+        "originalGrade": "Moderatamente difficile",
+        "gradeScale": "Descrittiva VieFerrate.it (valore storico, non convertito)",
+        "equipment": [
+          "cavi",
+          "ponti",
+          "staffe"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "giro_completo": 90
+        },
+        "sourceGainMetresByRole": {
+          "tratto_tecnico": 100
+        },
+        "provenance": {
+          "originalGrade": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/69-appennino-reggiano/134-balze-di-malpasso.html",
+            "method": "reported"
+          },
+          "equipment": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/69-appennino-reggiano/134-balze-di-malpasso.html",
+            "method": "reported"
+          },
+          "sourceDurationsMinutesByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/69-appennino-reggiano/134-balze-di-malpasso.html",
+            "unit": "min"
+          },
+          "sourceGainMetresByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/69-appennino-reggiano/134-balze-di-malpasso.html",
+            "unit": "m"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/69-appennino-reggiano/134-balze-di-malpasso.html",
+        "licenceNote": "Rielaborazione originale di fatti e relazioni VieFerrate.it; riuso autorizzato secondo quanto dichiarato dall'utente, variante Creative Commons non precisata; nessun riuso di immagini, GPX o testi di terzi.",
+        "author": "VieFerrate.it e autore della relazione identificabile alla fonte"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:3c8a0b1c2e952a1ab5e1": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/69-appennino-reggiano/347-penna-civago.html",
+      "checkedAt": "2026-11-29T17:29:31.965Z",
+      "canonicalId": "cb-ferrata-vf-0007",
+      "kind": "ferrata",
+      "slug": "via-ferrata-monte-penna-civago",
+      "name": "Via ferrata Monte Penna di Civago",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/69-appennino-reggiano/347-penna-civago.html",
+          "note": "Relazione e fatti storici VieFerrate.it"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Monte_Penna",
+          "note": "Identità e coordinate denominate Ferrata nella fonte indipendente"
+        },
+        {
+          "url": "https://www.gulliver.it/itinerari/ferrata-del-monte-penna/",
+          "note": "Riscontro indipendente di identità, località e descrizione"
+        }
+      ],
+      "geo": {
+        "lat": 44.2458,
+        "lng": 10.4619,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Monte_Penna",
+        "precisionNote": "Punto identificato come Ferrata dalla fonte: non una traccia tecnica, non una garanzia di raggiungibilità"
+      },
+      "editorial": {
+        "summary": "Ferrata atletica presso Civago nell'Appennino reggiano: il nome tradizionale non indica una salita alla distante vetta omonima.",
+        "ferrata": "Il percorso attrezzato sale una formazione rocciosa con diedri, uno spigolo e passaggi verticali che richiedono buona tecnica di movimento. La denominazione Monte Penna può trarre in inganno: la ferrata non conduce alla vetta omonima situata diversi chilometri più lontano.",
+        "approach": "Da Civago si segue la strada forestale e la segnaletica che conduce al sentiero d'accesso. La relazione attribuisce circa mezz'ora all'avvicinamento dalla zona in cui si lascia il mezzo.",
+        "return": "Il percorso di discesa si collega a tracciati boschivi e alla zona di Case di Civago. Il rientro è una fase separata, stimata dalla relazione in circa un'ora.",
+        "planning": "La fonte distingue 230 metri di sviluppo e 145 metri di dislivello della ferrata dai circa 400 metri di salita dell'escursione complessiva."
+      },
+      "facts": {
+        "originalGrade": "Difficile",
+        "gradeScale": "Descrittiva VieFerrate.it (valore storico, non convertito)",
+        "equipment": [
+          "cavi",
+          "staffe",
+          "maniglie"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "avvicinamento": 30,
+          "tratto_tecnico": 70,
+          "rientro": 60
+        },
+        "sourceGainMetresByRole": {
+          "tratto_tecnico": 145,
+          "giro_completo": 400
+        },
+        "provenance": {
+          "originalGrade": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/69-appennino-reggiano/347-penna-civago.html",
+            "method": "reported"
+          },
+          "equipment": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/69-appennino-reggiano/347-penna-civago.html",
+            "method": "reported"
+          },
+          "sourceDurationsMinutesByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/69-appennino-reggiano/347-penna-civago.html",
+            "unit": "min"
+          },
+          "sourceGainMetresByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/69-appennino-reggiano/347-penna-civago.html",
+            "unit": "m"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/69-appennino-reggiano/347-penna-civago.html",
+        "licenceNote": "Rielaborazione originale di fatti e relazioni VieFerrate.it; riuso autorizzato secondo quanto dichiarato dall'utente, variante Creative Commons non precisata; nessun riuso di immagini, GPX o testi di terzi.",
+        "author": "VieFerrate.it e autore della relazione identificabile alla fonte"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:02130353de868c72767e": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/69-appennino-reggiano/373-dolo-barranco.html",
+      "checkedAt": "2026-11-29T17:29:31.965Z",
+      "canonicalId": "cb-ferrata-vf-0008",
+      "kind": "ferrata",
+      "slug": "via-ferrata-el-barranco-del-dolo",
+      "name": "Via ferrata El Barranco del Dolo",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/69-appennino-reggiano/373-dolo-barranco.html",
+          "note": "Relazione e fatti storici VieFerrate.it"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/El_Barranco_Del_Dolo",
+          "note": "Identità e coordinate denominate Ferrata nella fonte indipendente"
+        },
+        {
+          "url": "https://sferrati.com/it/vie-ferrate/ferrata-barranco-del-dolo",
+          "note": "Riscontro indipendente di identità, località e descrizione"
+        }
+      ],
+      "geo": {
+        "lat": 44.264,
+        "lng": 10.4876,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/El_Barranco_Del_Dolo",
+        "precisionNote": "Punto identificato come Ferrata dalla fonte: non una traccia tecnica, non una garanzia di raggiungibilità"
+      },
+      "editorial": {
+        "summary": "Via attrezzata impegnativa su una lama di arenaria sopra il torrente Dolo, raggiunta dalla strada per Civago nell'alto Appennino reggiano.",
+        "ferrata": "La ferrata El Barranco del Dolo risale una lunga lama rocciosa a poca distanza dall'alveo del torrente. Alterna placche inclinate, passaggi verticali e traversi esposti, con sezioni che richiedono forza e buona capacità di appoggiarsi sulla roccia levigata.",
+        "approach": "Dalla strada di Civago, presso una galleria, si imbocca un ripido sentiero che scende al torrente Dolo. Dal greto si raggiunge la base della parete attrezzata, distinta dal parcheggio soprastante.",
+        "return": "All'uscita della cresta un sentiero conduce nuovamente alla sede stradale e alla zona di sosta. Il rientro dalla ferrata è breve ma resta separato dalla parte verticale.",
+        "planning": "VieFerrate registra circa 260 metri di sviluppo, 150 metri di dislivello e un'ora sul tratto tecnico. Verificare le condizioni del torrente nei pressi dell'accesso."
+      },
+      "facts": {
+        "originalGrade": "Difficile",
+        "gradeScale": "Descrittiva VieFerrate.it (valore storico, non convertito)",
+        "equipment": [
+          "cavi",
+          "staffe",
+          "maniglie"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "avvicinamento": 20,
+          "tratto_tecnico": 60,
+          "rientro": 10
+        },
+        "sourceGainMetresByRole": {
+          "tratto_tecnico": 150
+        },
+        "provenance": {
+          "originalGrade": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/69-appennino-reggiano/373-dolo-barranco.html",
+            "method": "reported"
+          },
+          "equipment": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/69-appennino-reggiano/373-dolo-barranco.html",
+            "method": "reported"
+          },
+          "sourceDurationsMinutesByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/69-appennino-reggiano/373-dolo-barranco.html",
+            "unit": "min"
+          },
+          "sourceGainMetresByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/69-appennino-reggiano/373-dolo-barranco.html",
+            "unit": "m"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/69-appennino-reggiano/373-dolo-barranco.html",
+        "licenceNote": "Rielaborazione originale di fatti e relazioni VieFerrate.it; riuso autorizzato secondo quanto dichiarato dall'utente, variante Creative Commons non precisata; nessun riuso di immagini, GPX o testi di terzi.",
+        "author": "VieFerrate.it e autore della relazione identificabile alla fonte"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:af6a7e46201ad3c20c86": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/69-appennino-reggiano/39-alpini-bismantova.html",
+      "checkedAt": "2026-11-29T17:29:31.965Z",
+      "canonicalId": "cb-ferrata-vf-0009",
+      "kind": "ferrata",
+      "slug": "via-ferrata-degli-alpini-pietra-bismantova",
+      "name": "Via ferrata degli Alpini alla Pietra di Bismantova",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/69-appennino-reggiano/39-alpini-bismantova.html",
+          "note": "Relazione e fatti storici VieFerrate.it"
+        },
+        {
+          "url": "https://www.alpskyvudce.cz/ferrata/Pietra_di_Bismantova",
+          "note": "Identità e coordinate denominate Ferrata nella fonte indipendente"
+        },
+        {
+          "url": "https://www.bismantova.it/territorio/attivita-sportive/la-ferrata-degli-alpini",
+          "note": "Riscontro indipendente di identità, località e descrizione"
+        }
+      ],
+      "geo": {
+        "lat": 44.4221,
+        "lng": 10.4154,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://www.alpskyvudce.cz/ferrata/Pietra_di_Bismantova",
+        "precisionNote": "Punto identificato come Ferrata dalla fonte: non una traccia tecnica, non una garanzia di raggiungibilità"
+      },
+      "editorial": {
+        "summary": "Ferrata storica articolata in sezioni sulla Pietra di Bismantova, presso Castelnovo ne' Monti, tra cenge e pareti di arenaria.",
+        "ferrata": "La ferrata degli Alpini percorre più sezioni rocciose della Pietra di Bismantova con scale e tratti cavi su arenaria. I collegamenti fra una sezione e l'altra seguono brevi sentieri e cenge; non devono essere interpretati come una linea metallica continua.",
+        "approach": "Da Piazzale Dante si sale verso l'Eremo di San Benedetto e si segue la segnaletica del sentiero CAI 699 che conduce alla base delle pareti attrezzate.",
+        "return": "Dopo l'ultima sezione attrezzata il ritorno avviene sui percorsi dell'altopiano e poi sui sentieri di discesa che riportano verso la base della Pietra e Piazzale Dante.",
+        "planning": "La fonte riporta circa 40 minuti sul tratto attrezzato e due ore per l'uscita completa. La Pietra ospita anche vie sportive distinte dalla ferrata."
+      },
+      "facts": {
+        "originalGrade": "Moderatamente difficile",
+        "gradeScale": "Descrittiva VieFerrate.it (valore storico, non convertito)",
+        "equipment": [
+          "cavi",
+          "scale",
+          "staffe"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "tratto_tecnico": 40,
+          "giro_completo": 120
+        },
+        "sourceGainMetresByRole": {
+          "tratto_tecnico": 100
+        },
+        "provenance": {
+          "originalGrade": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/69-appennino-reggiano/39-alpini-bismantova.html",
+            "method": "reported"
+          },
+          "equipment": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/69-appennino-reggiano/39-alpini-bismantova.html",
+            "method": "reported"
+          },
+          "sourceDurationsMinutesByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/69-appennino-reggiano/39-alpini-bismantova.html",
+            "unit": "min"
+          },
+          "sourceGainMetresByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/69-appennino-reggiano/39-alpini-bismantova.html",
+            "unit": "m"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/69-appennino-reggiano/39-alpini-bismantova.html",
+        "licenceNote": "Rielaborazione originale di fatti e relazioni VieFerrate.it; riuso autorizzato secondo quanto dichiarato dall'utente, variante Creative Commons non precisata; nessun riuso di immagini, GPX o testi di terzi.",
+        "author": "VieFerrate.it e autore della relazione identificabile alla fonte"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:d1259a82d9581945d35d": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/77-alpi-carniche/225-adventure-climb-varmost.html",
+      "checkedAt": "2026-11-29T17:29:31.965Z",
+      "canonicalId": "cb-ferrata-vf-0011",
+      "kind": "ferrata",
+      "slug": "via-ferrata-adventure-climb-varmost",
+      "name": "Via ferrata Adventure Climb Varmost",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/77-alpi-carniche/225-adventure-climb-varmost.html",
+          "note": "Relazione e fatti storici VieFerrate.it"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Ferrata_Adventure_Climb_Varmost",
+          "note": "Identità e coordinate denominate Ferrata nella fonte indipendente"
+        },
+        {
+          "url": "https://www.turismofvg.it/it/montagna365/ferrate/clap-varmost-ferrata-adventure-climb-varmost?LangSetCMS=it",
+          "note": "Riscontro indipendente di identità, località e descrizione"
+        }
+      ],
+      "geo": {
+        "lat": 46.4415,
+        "lng": 12.5656,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Adventure_Climb_Varmost",
+        "precisionNote": "Punto identificato come Ferrata dalla fonte: non una traccia tecnica, non una garanzia di raggiungibilità"
+      },
+      "editorial": {
+        "summary": "Ferrata sportiva al Clap Varmost sopra Forni di Sopra, con ponte sospeso, passaggi atletici e avvicinamento possibile da Som Picol.",
+        "ferrata": "La Adventure Climb Varmost risale una parete del Clap Varmost alternando un ponte sospeso, sezioni verticali e traversi attrezzati. I rami iniziali presentano livelli d'impegno differenti; la parte superiore richiede capacità di gestire esposizione e sforzo fisico.",
+        "approach": "Dall'abitato di Forni di Sopra si può raggiungere Som Picol mediante seggiovia, quando operativa, oppure a piedi dalla zona Chianeit. Un ulteriore sentiero sale dalla stazione a monte alla parete.",
+        "return": "La discesa avviene dal settore sommitale lungo il versante settentrionale, fino ai sentieri che ritornano all'area del Rifugio Som Picol e degli impianti.",
+        "planning": "VieFerrate distingue un intervallo di 1–2 ore sulla ferrata dai tempi di avvicinamento. Verificare sempre l'effettiva disponibilità degli impianti."
+      },
+      "facts": {
+        "originalGrade": "Difficile",
+        "gradeScale": "Descrittiva VieFerrate.it (valore storico, non convertito)",
+        "equipment": [
+          "cavi",
+          "ponti sospesi",
+          "scalette",
+          "gradini"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "tratto_tecnico_min": 60,
+          "tratto_tecnico_max": 120,
+          "avvicinamento_a_piedi": 50,
+          "rientro": 30
+        },
+        "sourceGainMetresByRole": {
+          "tratto_tecnico": 200
+        },
+        "provenance": {
+          "originalGrade": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/77-alpi-carniche/225-adventure-climb-varmost.html",
+            "method": "reported"
+          },
+          "equipment": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/77-alpi-carniche/225-adventure-climb-varmost.html",
+            "method": "reported"
+          },
+          "sourceDurationsMinutesByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/77-alpi-carniche/225-adventure-climb-varmost.html",
+            "unit": "min"
+          },
+          "sourceGainMetresByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/77-alpi-carniche/225-adventure-climb-varmost.html",
+            "unit": "m"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/77-alpi-carniche/225-adventure-climb-varmost.html",
+        "licenceNote": "Rielaborazione originale di fatti e relazioni VieFerrate.it; riuso autorizzato secondo quanto dichiarato dall'utente, variante Creative Commons non precisata; nessun riuso di immagini, GPX o testi di terzi.",
+        "author": "VieFerrate.it e autore della relazione identificabile alla fonte"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:eb537b91359470ac07f0": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/77-alpi-carniche/59-cassiopea.html",
+      "checkedAt": "2026-11-29T17:29:31.965Z",
+      "canonicalId": "cb-ferrata-vf-0012",
+      "kind": "ferrata",
+      "slug": "via-ferrata-cassiopea-torrione-comici",
+      "name": "Via ferrata Cassiopea al Torrione Comici",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/77-alpi-carniche/59-cassiopea.html",
+          "note": "Relazione e fatti storici VieFerrate.it"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Cassiopea",
+          "note": "Identità e coordinate denominate Ferrata nella fonte indipendente"
+        }
+      ],
+      "geo": {
+        "lat": 46.3786,
+        "lng": 12.5504,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Cassiopea",
+        "precisionNote": "Punto identificato come Ferrata dalla fonte: non una traccia tecnica, non una garanzia di raggiungibilità"
+      },
+      "editorial": {
+        "summary": "Ferrata breve ma impegnativa al Torrione Comici, nelle Dolomiti Friulane sopra Forni di Sopra, inserita in una lunga escursione d'alta quota.",
+        "ferrata": "La Cassiopea affronta la parete rocciosa del Torrione Comici con passaggi verticali difficili in un ambiente isolato. La durata della sezione ferrata è contenuta rispetto all'intera giornata, che comprende molto cammino, detriti e dislivello.",
+        "approach": "Da Forni di Sopra si raggiunge il Rifugio Flaiban Pacherini e si prosegue sui sentieri verso Passo del Mus. Il tratto terminale verso il Torrione Comici attraversa terreno detritico.",
+        "return": "Il rientro segue i collegamenti montani verso il Passo del Mus e il Rifugio Flaiban Pacherini, quindi il sentiero di discesa verso il fondovalle.",
+        "planning": "Le nove ore e il dislivello di circa 1.400 metri sono del giro completo secondo la fonte, non della sola ferrata. La difficoltà dei passaggi e la lunghezza dell'escursione richiedono preparazione."
+      },
+      "facts": {
+        "originalGrade": "Molto difficile",
+        "gradeScale": "Descrittiva VieFerrate.it (valore storico, non convertito)",
+        "equipment": [
+          "cavi"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "giro_completo": 540
+        },
+        "sourceGainMetresByRole": {
+          "giro_completo": 1400
+        },
+        "provenance": {
+          "originalGrade": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/77-alpi-carniche/59-cassiopea.html",
+            "method": "reported"
+          },
+          "equipment": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/77-alpi-carniche/59-cassiopea.html",
+            "method": "reported"
+          },
+          "sourceDurationsMinutesByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/77-alpi-carniche/59-cassiopea.html",
+            "unit": "min"
+          },
+          "sourceGainMetresByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/77-alpi-carniche/59-cassiopea.html",
+            "unit": "m"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/77-alpi-carniche/59-cassiopea.html",
+        "licenceNote": "Rielaborazione originale di fatti e relazioni VieFerrate.it; riuso autorizzato secondo quanto dichiarato dall'utente, variante Creative Commons non precisata; nessun riuso di immagini, GPX o testi di terzi.",
+        "author": "VieFerrate.it e autore della relazione identificabile alla fonte"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:d5585d3040bfb621e80a": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/87-alpi-giulie/115-anita-goitan.html",
+      "checkedAt": "2026-11-29T17:29:31.965Z",
+      "canonicalId": "cb-ferrata-vf-0014",
+      "kind": "ferrata",
+      "slug": "via-ferrata-anita-goitan-jof-fuart",
+      "name": "Via ferrata Anita Goitan allo Jôf Fuart",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/87-alpi-giulie/115-anita-goitan.html",
+          "note": "Relazione e fatti storici VieFerrate.it"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Sentiero_attrezzato_Anita_Goitan",
+          "note": "Identità e coordinate denominate Ferrata nella fonte indipendente"
+        },
+        {
+          "url": "https://www.cai-fvg.it/sentieri-cai-fvg/settore-6-alpi-giulie/ferrata-anita-goitan/",
+          "note": "Riscontro indipendente di identità, località e descrizione"
+        }
+      ],
+      "geo": {
+        "lat": 46.4278,
+        "lng": 13.5055,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Sentiero_attrezzato_Anita_Goitan",
+        "precisionNote": "Punto identificato come Ferrata dalla fonte: non una traccia tecnica, non una garanzia di raggiungibilità"
+      },
+      "editorial": {
+        "summary": "Lunga traversata attrezzata sulle cenge dello Jôf Fuart nelle Alpi Giulie, tra la Forcella Riofreddo e la Forcella Lavinal dell'Orso.",
+        "ferrata": "La ferrata Anita Goitan attraversa le pareti meridionali dello Jôf Fuart con un sistema di cenge e cornici esposte, protette da cavi e brevi sezioni con pioli. L'itinerario non presenta soltanto una difficoltà tecnica: durata, esposizione e terreno di quota costituiscono parti rilevanti dell'impegno.",
+        "approach": "Dal settore di Sella Nevea si risale verso il Rifugio Corsi e poi alla Forcella di Riofreddo, dove il CAI colloca l'inizio dell'itinerario attrezzato.",
+        "return": "L'uscita è presso la Forcella Lavinal dell'Orso, con successive discese per sentieri alpini verso la zona del Rifugio Corsi. Il rientro richiede un itinerario preparato autonomamente.",
+        "planning": "Il CAI FVG censisce il percorso come 626F. Le undici ore e i 1.900 metri della relazione si riferiscono all'escursione prescelta, non alla sola ferrata."
+      },
+      "facts": {
+        "originalGrade": "Moderatamente difficile",
+        "gradeScale": "Descrittiva VieFerrate.it (valore storico, non convertito)",
+        "equipment": [
+          "cavi",
+          "pioli",
+          "corrimano"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "giro_completo": 660
+        },
+        "sourceGainMetresByRole": {
+          "giro_completo": 1900
+        },
+        "provenance": {
+          "originalGrade": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/87-alpi-giulie/115-anita-goitan.html",
+            "method": "reported"
+          },
+          "equipment": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/87-alpi-giulie/115-anita-goitan.html",
+            "method": "reported"
+          },
+          "sourceDurationsMinutesByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/87-alpi-giulie/115-anita-goitan.html",
+            "unit": "min"
+          },
+          "sourceGainMetresByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/87-alpi-giulie/115-anita-goitan.html",
+            "unit": "m"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/87-alpi-giulie/115-anita-goitan.html",
+        "licenceNote": "Rielaborazione originale di fatti e relazioni VieFerrate.it; riuso autorizzato secondo quanto dichiarato dall'utente, variante Creative Commons non precisata; nessun riuso di immagini, GPX o testi di terzi.",
+        "author": "VieFerrate.it e autore della relazione identificabile alla fonte"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:ca23d0ece981a6c896c2": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/87-alpi-giulie/130-leva.html",
+      "checkedAt": "2026-11-29T17:29:31.965Z",
+      "canonicalId": "cb-ferrata-vf-0015",
+      "kind": "equipped_trail",
+      "slug": "sentiero-attrezzato-augusto-elenita-leva",
+      "name": "Sentiero attrezzato Augusto ed Elenita Leva",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/87-alpi-giulie/130-leva.html",
+          "note": "Relazione e fatti storici VieFerrate.it"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Sentiero_attrezzato_Augusto_ed_Elenita_Leva",
+          "note": "Identità e coordinate denominate Ferrata nella fonte indipendente"
+        },
+        {
+          "url": "https://www.cai-fvg.it/sentieri-cai-fvg/settore-6-alpi-giulie/sentiero-leva/",
+          "note": "Riscontro indipendente di identità, località e descrizione"
+        }
+      ],
+      "geo": {
+        "lat": 46.4257,
+        "lng": 13.4518,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Sentiero_attrezzato_Augusto_ed_Elenita_Leva",
+        "precisionNote": "Punto identificato come Ferrata dalla fonte: non una traccia tecnica, non una garanzia di raggiungibilità"
+      },
+      "editorial": {
+        "summary": "Sentiero attrezzato delle cenge dello Jôf di Montasio tra Forca dei Disteis e Forca del Palone nelle Alpi Giulie.",
+        "ferrata": "Il sentiero Augusto ed Elenita Leva attraversa le cenge del versante meridionale del Montasio con brevi salite e discese attrezzate, esposte e con terreno talvolta friabile. La denominazione di sentiero attrezzato non indica un percorso privo di rischio né una difficoltà uniforme.",
+        "approach": "Dall'altopiano del Montasio si sale verso il Rifugio Di Brazzà e i sentieri diretti alle forche, da cui si raggiunge il settore delle lunghe cenge attrezzate.",
+        "return": "Dopo il settore attrezzato si utilizzano i sentieri di collegamento alle forche e al Rifugio Di Brazzà, distinguendo eventuali salite facoltative alle cime vicine.",
+        "planning": "Il CAI FVG cataloga il percorso con codice 663bF e una sua difficoltà D, mentre la relazione VieFerrate usa il termine storico 'Facile': valori non direttamente comparabili."
+      },
+      "facts": {
+        "originalGrade": "Facile",
+        "gradeScale": "Descrittiva VieFerrate.it (valore storico, non convertito)",
+        "equipment": [
+          "cavi",
+          "staffe",
+          "scalette"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "giro_completo": 540
+        },
+        "sourceGainMetresByRole": {
+          "tratto_tecnico": 230
+        },
+        "provenance": {
+          "originalGrade": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/87-alpi-giulie/130-leva.html",
+            "method": "reported"
+          },
+          "equipment": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/87-alpi-giulie/130-leva.html",
+            "method": "reported"
+          },
+          "sourceDurationsMinutesByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/87-alpi-giulie/130-leva.html",
+            "unit": "min"
+          },
+          "sourceGainMetresByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/87-alpi-giulie/130-leva.html",
+            "unit": "m"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/87-alpi-giulie/130-leva.html",
+        "licenceNote": "Rielaborazione originale di fatti e relazioni VieFerrate.it; riuso autorizzato secondo quanto dichiarato dall'utente, variante Creative Commons non precisata; nessun riuso di immagini, GPX o testi di terzi.",
+        "author": "VieFerrate.it e autore della relazione identificabile alla fonte"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:e76a496ecb651f22c7cf": {
+      "status": "review",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/abruzzo/106-gran-sasso/430-brizio.html",
+      "checkedAt": "2026-11-29T17:29:31.965Z",
+      "reason": "Ordinanza comunale Pietracamela n.36 del 4/9/2026: Ferrata dei Ginepri (ex Brizio) interdetta fino a nuove disposizioni; serve verifica di revoca e modulo alert prima di qualunque pagina operativa.",
+      "reviewEvidence": [
+        "https://www.loscarpone.cai.it/dettaglio/gran-sasso-chiude-la-ferrata-dei-ginepri-torna-il-nodo-manutenzione/"
+      ]
+    },
+    "vieferrate:article:8032eecbbf53ce31b5c1": {
+      "status": "review",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/calabria/113-parco-pollino/350-gravina.html",
+      "checkedAt": "2026-11-29T17:29:31.965Z",
+      "reason": "Gravina/Caldanello presso Cerchiara ha diversi rami e attacchi: l'ente comunale annuncia l'inaugurazione 21/7/2026, ma manca punto geografico specifico con geoRole certo e confronto delle varianti storiche.",
+      "reviewEvidence": [
+        "https://www.comune.cerchiaradicalabria.cs.it/Dettaglionews?IDNews=406225"
+      ]
+    },
+    "vieferrate:article:37c88d31bbab42b7022a": {
+      "status": "review",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/77-alpi-carniche/197-senza-confini.html",
+      "checkedAt": "2026-11-29T17:29:31.965Z",
+      "reason": "Senza Confini alla Creta di Collinetta ha diverse varianti e collegamenti di frontiera: il punto tecnico identificabile non è documentato con coordinate verificabili in questo lotto.",
+      "reviewEvidence": [
+        "https://www.ferrate365.it/itinerari/ferrate-alpi-carniche/"
+      ]
+    },
+    "vieferrate:article:b63530d95135b98bf10e": {
+      "status": "review",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/77-alpi-carniche/74-coglians.html",
+      "checkedAt": "2026-11-29T17:29:31.965Z",
+      "reason": "La relazione Coglians riguarda il versante austriaco e la possibile Weg der 26er; mancano coordinate di attacco corroborate e riconciliazione sicura con i diversi itinerari del monte.",
+      "reviewEvidence": [
+        "https://sferrati.com/it/vie-ferrate/ferrata-del-coglians"
+      ]
+    }
+  },
   "notes": "Ogni sourceId non presente in records è pending. Questo ledger vive nel repository pubblico, fuori da public/data; non è una risorsa riservata né un pannello admin. In futuro la coda amministrativa privata dovrà essere protetta lato server con autenticazione e autorizzazione."
 }
