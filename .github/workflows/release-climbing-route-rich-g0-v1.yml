@@ -8,6 +8,8 @@ on:
       - scripts/import_openclimbing_inventory_g0_v1.py
       - scripts/import_ferrata_openclimbing_italy_g0_v1.py
       - tests/test_import_ferrata_openclimbing_italy_g0_v1.py
+      - scripts/reconcile_ferrata_technical_ways_g0_v1.py
+      - tests/test_reconcile_ferrata_technical_ways_g0_v1.py
       - tests/test_import_openclimbing_inventory_g0_v1.py
       - scripts/import_openbeta_route_catalog_v1.py
       - tests/test_import_openclimbing_sqlite_routes_v1.py
@@ -17,6 +19,7 @@ on:
     paths:
       - .github/workflows/release-climbing-route-rich-g0-v1.yml
       # Refresh the FULL Italian source after an additive metadata importer change.
+      - scripts/reconcile_ferrata_technical_ways_g0_v1.py
       - scripts/import_openclimbing_inventory_g0_v1.py
       - scripts/import_ferrata_openclimbing_italy_g0_v1.py
       # Refresh the whole OpenBeta Italy CC0 dataset when new source facts are supported.
@@ -42,10 +45,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: |
-          python -m py_compile scripts/import_openclimbing_sqlite_routes_v1.py scripts/import_openbeta_route_catalog_v1.py scripts/import_openclimbing_inventory_g0_v1.py scripts/import_ferrata_openclimbing_italy_g0_v1.py
+          python -m py_compile scripts/import_openclimbing_sqlite_routes_v1.py scripts/import_openbeta_route_catalog_v1.py scripts/import_openclimbing_inventory_g0_v1.py scripts/import_ferrata_openclimbing_italy_g0_v1.py scripts/reconcile_ferrata_technical_ways_g0_v1.py
           python -m unittest discover -s tests -p test_import_openclimbing_sqlite_routes_v1.py -v
           python -m unittest discover -s tests -p test_import_openclimbing_inventory_g0_v1.py -v
           python -m unittest discover -s tests -p test_import_ferrata_openclimbing_italy_g0_v1.py -v
+          python -m unittest discover -s tests -p test_reconcile_ferrata_technical_ways_g0_v1.py -v
           python -m unittest discover -s tests -p test_import_openbeta_route_catalog_v1.py -v
 
   publish:
@@ -133,6 +137,25 @@ jobs:
           assert d["counts"]["newG1"]==d["counts"]["newG2"]==0
           assert all(x["routingAllowed"] is False and x["sameAsOfficialVerified"] is False for x in d["records"])
           print("ITALY_OSM_FERRATA_SOURCE",d["counts"])
+          PY
+      - name: Verify original ferrata OSM technical ways from SAME SQLite (G0 artifact only)
+        id: ferrata_geometry
+        if: steps.ferrata.outcome == 'success'
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          python scripts/reconcile_ferrata_technical_ways_g0_v1.py \
+            --sqlite build/rich-climbing/openclimbing.sqlite \
+            --inventory public/data/atlas/ferrata-openclimbing-italy-source-g0-v1.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          j=json.loads(Path("build/rich-climbing/ferrata-technical-source-lines-audit-g0-v1.json").read_text())
+          n=j["counts"]
+          assert j["qualityGate"]=="G0" and j["isPublished"] is False
+          assert j["routingAllowed"] is False and n["routesReconstructed"]==0
+          assert n["technicalWayLinesVerbatimVerified"]>=900
+          print("NATIONAL_FERRATA_PHYSICAL_WAY_LINES_G0",n)
           PY
       - name: Complete independent OpenBeta official Parquet source import
         id: ob
@@ -245,6 +268,8 @@ jobs:
             build/rich-climbing/osm-review.json
             build/rich-climbing/full-inventory-audit.json
             build/rich-climbing/openbeta-audit.json
+            build/rich-climbing/ferrata-technical-source-lines-audit-g0-v1.json
+            build/rich-climbing/ferrata-technical-source-lines-g0-v1.geojson
           if-no-files-found: warn
           retention-days: 14
       - name: Clean source SQLite and Parquet (may include unrelated user data)
