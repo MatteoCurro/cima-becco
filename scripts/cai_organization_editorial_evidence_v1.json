@@ -1,6 +1,6 @@
 {
   "schemaVersion": "cai-organization-editorial-evidence-v1",
-  "notes": "Explicit official source cross-check, not a national registry; no media without documented reuse rights. Four Padova course start dates independently checked on https://www.caipadova.it/corsi/ and their individual CAI pages 2026-11-29; only date precision, no claimed course time or enrolment status.",
+  "notes": "Explicit official source cross-check, not a national registry; no media without documented reuse rights. Four Padova course start dates independently checked on https://www.caipadova.it/corsi/ and their individual CAI pages 2026-11-29; only date precision, no claimed course time or enrolment status. Additional Mestre and Vicenza sections were traced from exact codes in the official 2023 CAI report and from independent current official section websites. G1/G2 still require current keyed API match; absence or mismatch keeps them in review.",
   "organizations": [
     {
       "organizationId": "org:cai:sezione:9220008",
@@ -80,6 +80,90 @@
           "registrationStatus": "unverified"
         }
       ]
+    },
+    {
+      "organizationId": "org:cai:sezione:9220021",
+      "identityName": "MESTRE",
+      "identityVerified": true,
+      "headOfficeConfirmed": true,
+      "officialSiteVerified": true,
+      "sourceUrl": "https://www.caimestre.it/",
+      "checkedAt": "2026-11-29T09:00:00+01:00",
+      "historyFactsVerified": true,
+      "editorial": {
+        "description": "Il Club Alpino Italiano di Mestre è una sezione territoriale costituita nel 1927 e tornata autonoma nel 1947. La sede cittadina è in via Fiume 47 a Mestre, dove si svolgono attività associative e di segreteria. La programmazione comprende escursionismo, alpinismo, sci alpinismo, corsi di montagna, alpinismo giovanile, progetti culturali e ambientali. Le date dei programmi e la disponibilità delle iscrizioni possono cambiare: Cima Becco rimanda agli annunci e ai contatti ufficiali della sezione senza considerarli conferme di apertura o sicurezza.",
+        "history": "La sezione nacque nel 1927 e recuperò l'autonomia sezionale nel 1947, dopo un periodo come sottosezione di Venezia.",
+        "authoredOriginal": true,
+        "sourceUrl": "https://www.caimestre.it/chi-siamo/",
+        "checkedAt": "2026-11-29T09:00:00+01:00"
+      },
+      "boardLinks": [
+        {
+          "kind": "news",
+          "name": "Notizie e avvisi ufficiali",
+          "sourceUrl": "https://www.caimestre.it/news/",
+          "checkedAt": "2026-11-29T09:00:00+01:00"
+        },
+        {
+          "kind": "courses",
+          "name": "Scuola di montagna Cesare Capuis e corsi",
+          "sourceUrl": "https://www.caimestre.it/scuola-di-montagna-cesare-capuis/",
+          "checkedAt": "2026-11-29T09:00:00+01:00"
+        },
+        {
+          "kind": "activities",
+          "name": "Programma sezionale 2027",
+          "sourceUrl": "https://www.caimestre.it/programma-sezionale-2027/",
+          "checkedAt": "2026-11-29T09:00:00+01:00"
+        }
+      ],
+      "boardItems": [],
+      "courseListings": [],
+      "media": [],
+      "relations": [],
+      "organizationEvents": []
+    },
+    {
+      "organizationId": "org:cai:sezione:9220004",
+      "identityName": "VICENZA",
+      "identityVerified": true,
+      "headOfficeConfirmed": true,
+      "officialSiteVerified": true,
+      "sourceUrl": "https://organizzazione.cai.it/sez-vicenza/",
+      "checkedAt": "2026-11-29T09:00:00+01:00",
+      "historyFactsVerified": true,
+      "editorial": {
+        "description": "La sezione CAI di Vicenza è attiva dal 1875 e affonda le proprie radici nel Circolo Alpino Vicentino, costituito l'anno precedente. Oltre alle escursioni e alle attività didattiche, mantiene un patrimonio documentale e culturale che comprende il periodico Le Piccole Dolomiti, materiali storici, progetti di sentieristica e iniziative di tutela ambientale. Sulla pagina della sezione sono pubblicati programmi e avvisi, compresi aggiornamenti relativi a sentieri e falesie: tali comunicazioni vanno consultate presso la fonte originale, perché le condizioni possono cambiare.",
+        "history": "La sezione è stata costituita nel 1875 a partire dal Circolo Alpino Vicentino nato nel 1874.",
+        "authoredOriginal": true,
+        "sourceUrl": "https://organizzazione.cai.it/sez-vicenza/le-piccole-dolomiti/",
+        "checkedAt": "2026-11-29T09:00:00+01:00"
+      },
+      "boardLinks": [
+        {
+          "kind": "news",
+          "name": "Notizie della sezione",
+          "sourceUrl": "https://organizzazione.cai.it/sez-vicenza/news/",
+          "checkedAt": "2026-11-29T09:00:00+01:00"
+        },
+        {
+          "kind": "courses",
+          "name": "Corsi Scuola Conforto 2026-2027",
+          "sourceUrl": "https://organizzazione.cai.it/sez-vicenza/2026/11/corsi-scuola-conforto/",
+          "checkedAt": "2026-11-29T09:00:00+01:00"
+        },
+        {
+          "kind": "activities",
+          "name": "Bollettino attività 2026-2027",
+          "sourceUrl": "https://organizzazione.cai.it/sez-vicenza/bollettino-attivita-2026-2027/",
+          "checkedAt": "2026-11-29T09:00:00+01:00"
+        }
+      ],
+      "boardItems": [],
+      "courseListings": [],
+      "media": [],
+      "relations": [],
+      "organizationEvents": []
     }
   ]
 }
