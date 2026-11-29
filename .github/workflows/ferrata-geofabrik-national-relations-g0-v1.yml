@@ -32,7 +32,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Regression tests: exact OSM members, node topology, no invented identity
+      - name: 'Regression tests - exact OSM members, node topology, no invented identity'
         run: |
           set -euo pipefail
           python -m unittest discover -s tests -p 'test_audit_ferrata_osm_national_index_g0_v1.py' -v
