@@ -21,7 +21,7 @@ import unicodedata
 from import_trekking_stage_gpx_v1 import parse_html, clean, verified_url
 
 REGISTRY=Path(__file__).resolve().parent/"trekking_sentiero_pace_source_groups_v1.json"
-TOUR_PATH=re.compile(r"^/it/guida/tour/[^/]*_tour_\d+/?$",re.I)
+TOUR_PATH=re.compile(r"^/it/guida/(?:tour|attivita-outdoor/escursioni-a-tappe)/[^/]*_tour_\d+/?$",re.I)
 DETAIL_METRICS=("reportedDistanceKm","reportedDurationMinutes",
                 "reportedGainM","reportedLossM")
 SOURCE_ID="sentiero-della-pace-trentino"
