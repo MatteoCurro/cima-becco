@@ -1,7 +1,9 @@
 """Official CAI subsection discovery: identity and hierarchy are never guessed."""
 import unittest
+from unittest.mock import patch
 from scripts.discover_cai_subsections_v1 import (
-    ALLOWED_HOSTS, TARGET_2025, build, entries_from_html, normalized_name, source_ok
+    ALLOWED_HOSTS, TARGET_2025, build, entries_from_html,
+    fetch_with_coverage_retry, normalized_name, source_ok
 )
 
 SAT = {"url": "https://www.sat.tn.it/sezioni/", "mode": "sat_local_sections",
@@ -96,6 +98,67 @@ class CaiSubsectionDiscoveryTests(unittest.TestCase):
         self.assertEqual([(x["name"], x["parentName"]) for x in rows],
                          [("SERRE CALABRE", "Catanzaro")])
         self.assertEqual(entries_from_html("<p>Le Sezioni e Sottosezioni</p>", src), [])
+
+    def test_calabria_format_character_and_full_section_label_are_visible_evidence(self):
+        src = dict(CALABRIA, explicitLabelWitnesses=[
+            "SOTTOSEZIONE SERRE CALABRE (Sez. di Catanzaro)"])
+        html = ('<p>SOTTOSEZIONE\u200b di <strong>SERRE CALABRE</strong>'
+                ' <small>(sezione di Catanzaro)</small></p>')
+        rows = entries_from_html(html, src)
+        self.assertEqual([(x["name"], x["parentName"]) for x in rows],
+                         [("SERRE CALABRE", "Catanzaro")])
+        doc = build([src], {src["url"]: html}, AT)
+        self.assertEqual(doc["quality"]["candidateCount"], 1)
+        self.assertFalse(doc["publishable"])
+        self.assertIsNone(doc["subsections"][0]["sourceIds"]["cai"])
+
+    def test_actual_calabria_split_sottose_zione_is_exact_source_witness(self):
+        src = dict(CALABRIA, explicitLabelWitnesses=[
+            "SOTTOSEZIONE SERRE CALABRE (Sez. di Catanzaro)"])
+        html = ('<a href="https://www.facebook.com/">SOTTOSE '
+                '<strong>ZIONE SERRE CALABRE</strong> (Sez. di Catanzaro)</a>')
+        rows = entries_from_html(html, src)
+        self.assertEqual([(x["name"], x["parentName"]) for x in rows],
+                         [("SERRE CALABRE", "Catanzaro")])
+        misleading = ('<p>SOTTOSE ZIONE SERRE CALABRE '
+                      '(Sez. di Reggio Calabria)</p>')
+        self.assertEqual(entries_from_html(misleading, src), [])
+
+    def test_calabria_witness_cannot_join_unrelated_source_blocks(self):
+        src = dict(CALABRIA, explicitLabelWitnesses=[
+            "SOTTOSEZIONE SERRE CALABRE (Sez. di Catanzaro)"])
+        wrong_parent = ('<p>Sottosezione Serre Calabre (Sezione di Cosenza)</p>')
+        self.assertEqual(entries_from_html(wrong_parent, src), [])
+        unrelated = ('<p>Sottosezione Serre Calabre, notizia e informazioni'
+                     ' sulle escursioni e sul turismo locale</p>'
+                     '<p>Sezione di Catanzaro</p>')
+        self.assertEqual(entries_from_html(unrelated, src), [])
+
+    def test_soft_200_undercoverage_retried_once_and_not_promoted(self):
+        src = dict(SAT, minimumCount=2)
+        empty = "<html><h1>Sezioni SAT</h1></html>"
+        with patch("scripts.discover_cai_subsections_v1.fetch",
+                   side_effect=[empty, SAT_HTML]) as client:
+            with patch("scripts.discover_cai_subsections_v1.time.sleep") as delay:
+                recovered = fetch_with_coverage_retry(src)
+        self.assertEqual(recovered, SAT_HTML)
+        self.assertEqual(client.call_count, 2)
+        delay.assert_called_once_with(1)
+        with patch("scripts.discover_cai_subsections_v1.fetch",
+                   side_effect=[empty, empty]) as client:
+            with patch("scripts.discover_cai_subsections_v1.time.sleep"):
+                still_degraded = fetch_with_coverage_retry(src)
+        self.assertEqual(client.call_count, 2)
+        self.assertFalse(build([src], {src["url"]: still_degraded}, AT)
+                         ["quality"]["allSourceFloorsPassed"])
+
+    def test_healthy_source_does_not_retry(self):
+        with patch("scripts.discover_cai_subsections_v1.fetch",
+                   return_value=SAT_HTML) as client:
+            with patch("scripts.discover_cai_subsections_v1.time.sleep") as delay:
+                self.assertEqual(fetch_with_coverage_retry(SAT), SAT_HTML)
+        client.assert_called_once()
+        delay.assert_not_called()
 
     def test_all_candidates_remain_nonpublishable_and_uncoded(self):
         sources = [SAT, BRESCIA, CALABRIA]
