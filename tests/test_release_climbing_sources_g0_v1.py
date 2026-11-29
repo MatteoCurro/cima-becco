@@ -26,9 +26,11 @@ def make_fixture(root,osm=True,openbeta=True):
 
 
 def launch(root,fixture,**kw):
-    return run_release(root=root/"build", public_file=root/"public"/"release.json",
-                       fixture_dir=fixture,checked_at=TS,osm_cells="arco_sarca",
-                       openbeta_pages=1,page_size=1,min_osm=1,min_openbeta=1,**kw)
+    options=dict(root=root/"build",public_file=root/"public"/"release.json",
+                 fixture_dir=fixture,checked_at=TS,osm_cells="arco_sarca",
+                 openbeta_pages=1,page_size=1,min_osm=1,min_openbeta=1)
+    options.update(kw)
+    return run_release(**options)
 
 
 class ProviderIsolationTests(unittest.TestCase):
