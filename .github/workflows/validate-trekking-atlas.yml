@@ -154,7 +154,12 @@ jobs:
           from import_pace_apt_gpx_v1 import augment
           config=json.load(open('scripts/trekking_pace_35_sources_v1.json'))
           article=next(x for x in config['articles'] if x['trattaNumber']==7)
-          selected=official_article_links(fetch(article['sourceUrl']),article)
+          from import_trekking_stage_gpx_v1 import parse_html
+          raw_article=fetch(article['sourceUrl'])
+          links=[(label,href) for typ,label,href in parse_html(raw_article)
+                 if typ=='link' and ('scopri' in label.casefold() or '_tour_' in href)]
+          print('PACE REAL ARTICLE LINKS',repr(links[:8]))
+          selected=official_article_links(raw_article,article)
           print('PACE LIVE SOURCE #32-34',[(r['number'],r['sourceUrl']) for r in selected])
           assert [r['number'] for r in selected]==[32,33,34]
           last=stage_facts(fetch(selected[2]['sourceUrl']),selected[2])
