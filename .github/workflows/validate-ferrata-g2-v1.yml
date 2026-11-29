@@ -1,0 +1,109 @@
+name: Ferrate - validazione dossier G1 G2, sito e SEO
+
+on:
+  push:
+    branches:
+      - 'feat/ferrata-g1-g2-*'
+    paths:
+      - 'scripts/assemble_ferrata_dossiers_v1.py'
+      - 'scripts/ferrata_official_profiles_v1.json'
+      - 'scripts/ferrata_seo_v1.mjs'
+      - 'scripts/build_seo.mjs'
+      - 'public/data/atlas/ferrata-dossiers-v1.json'
+      - 'src/lib/ferrataRelease.ts'
+      - 'src/lib/ferrataRelease.test.ts'
+      - 'src/components/FerrataPage.tsx'
+      - 'src/components/ferrataPage.css'
+      - 'src/App.tsx'
+      - 'tests/test_assemble_ferrata_dossiers_v1.py'
+      - '.github/workflows/validate-ferrata-g2-v1.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/assemble_ferrata_dossiers_v1.py'
+      - 'scripts/ferrata_official_profiles_v1.json'
+      - 'scripts/ferrata_seo_v1.mjs'
+      - 'scripts/build_seo.mjs'
+      - 'public/data/atlas/ferrata-dossiers-v1.json'
+      - 'src/lib/ferrataRelease.ts'
+      - 'src/lib/ferrataRelease.test.ts'
+      - 'src/components/FerrataPage.tsx'
+      - 'src/components/ferrataPage.css'
+      - 'src/App.tsx'
+      - 'tests/test_assemble_ferrata_dossiers_v1.py'
+      - '.github/workflows/validate-ferrata-g2-v1.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ferrata-dossier-g2-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ferrata-g2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Test indipendenti G1, G2, identità, provenienza, no-safety
+        run: python -m unittest discover -s tests -p 'test_assemble_ferrata_dossiers_v1.py' -v
+      - name: Verifica build deterministica JSON, senza rigenerare cataloghi paralleli
+        run: python scripts/assemble_ferrata_dossiers_v1.py --check
+      - name: Dipendenze, controllo TypeScript e test UI
+        run: |
+          npm ci
+          npm run typecheck
+          npx vitest run src/lib/ferrataRelease.test.ts
+      - name: Build sito e SEO con i dossier
+        env:
+          VITE_BASE: /
+          VITE_SITE_URL: https://www.cimabecco.it
+          SITE_URL: https://www.cimabecco.it
+        run: npm run build
+      - name: Verifica permalink, sitemap e noindex per i falsi dossier
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          from xml.etree import ElementTree as ET
+          base=Path('dist')
+          d=json.loads(Path('public/data/atlas/ferrata-dossiers-v1.json').read_text())
+          refs={row['slug'] for row in d['entities']}
+          assert refs=={'gran-cir','piccolo-cir','magico-alverman-col-rodella','sas-rigais-odle'}
+          index=(base/'ferrate/index.html').read_text()
+          assert 'Vie ferrate documentate' in index
+          sitemap=ET.parse(base/'sitemap.xml')
+          locs={e.text for e in sitemap.iter() if e.tag.endswith('loc')}
+          for row in d['entities']:
+              slug=row['slug']
+              html=(base/'ferrate'/slug/'index.html').read_text()
+              assert row['name'] in html
+              assert row['description'] in html
+              assert 'noindex' not in html
+              assert 'Grado' in html or 'GRADO' in html
+              assert 'Rientro' in html or 'rientro' in html
+              assert 'https://www.cimabecco.it/ferrate/'+slug+'/' in locs
+              assert '/route/osm-ferrata-' not in html
+          assert 'https://www.cimabecco.it/ferrate/' in locs
+          print('Ferrata SEO G2 published and sitemap verified:',len(refs))
+          PY
+          git diff --exit-code -- public/data/routes-manifest.json public/data/routes-tiles/ public/data/trekking-projects.json
+      - name: Archivia report esito G2
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ferrata-g1-g2-qa
+          path: |
+            dist/ferrate/
+            public/data/atlas/ferrata-dossiers-v1.json
+          retention-days: 7
+          if-no-files-found: warn
