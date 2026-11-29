@@ -123,6 +123,44 @@ jobs:
           python -m unittest discover -s tests -p 'test_import_dbt_official_stages_v1.py' -v
           python -m unittest discover -s tests -p 'test_import_cai_stage_v1.py' -v
           python -m compileall -q scripts/assemble_treks.py
+      - name: Temporary source-census pilot for 35 VisitTrentino Pace tour cards
+        run: |
+          python - <<'PY'
+          import json,sys
+          sys.path.insert(0,"scripts")
+          from import_trekking_stage_gpx_v1 import fetch,parse_html
+          from import_sentiero_pace_visittrentino_v1 import REGISTRY,parse_area_page,parse_detail,split_endpoints
+          conf=json.loads(REGISTRY.read_text())
+          tours=[]
+          for group in conf["stageGroups"]:
+              raw=fetch(group["sourceUrl"],max_bytes=6000000)
+              try: rows=parse_area_page(raw,group)
+              except Exception as e:
+                  links=[(text,url) for t,text,url in parse_html(raw)
+                    if t=="link" and ("scopri" in text.lower() or "_tour_" in url)]
+                  print("PACE SOURCE DIAG",group["groupId"],len(raw),repr(links[:17]))
+                  raise
+              tours.extend(rows)
+              print("PACE SOURCE AREA",group["groupId"],len(rows),rows[:2])
+          print("PACE SOURCE ALL",len(tours),"unique",len({u for _,u in tours}))
+          assert len(tours)==35
+          for i in (0,8,13,25,34):
+              title,url=tours[i]
+              start,end=split_endpoints(title)
+              row={"sourceStageId":f"SDP-VT {i+1:02d}","number":i+1,
+                   "sourceUrl":url,"from":start,"to":end}
+              raw=fetch(url,max_bytes=6000000)
+              try:
+                  out=parse_detail(row,raw)
+                  print("PACE TOUR VERIFIED",i+1,
+                        out["reportedDistanceKm"],out["reportedDurationMinutes"],
+                        out.get("gpxUrl"),repr(url))
+              except Exception as e:
+                  print("PACE TOUR G0",i+1,str(e),repr(url),
+                        "links",repr([(a,b) for t,a,b in parse_html(raw)
+                            if t=="link" and ("gpx" in a.lower()
+                                     or "gpx" in b.lower())][:5]))
+          PY
       - name: Real pilot against every existing route shard (no Overpass)
         run: |
           mkdir -p build/trekking
