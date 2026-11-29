@@ -37,6 +37,17 @@ class AV9SourceEdition(unittest.TestCase):
         self.assertIn("EEA",data[1]["sourceTechnicalHazard"])
         self.assertFalse(any(x.get("gpxUrl") for x in data))
 
+    def test_original_mixed_difficulty_E_EE_and_explicit_UIAA_grade(self):
+        first=fixture().replace(
+            "Grado EEA (UIAA II)".encode("utf-8"),
+            "Grado E/EE".encode("utf-8"),1)
+        item=av.parse_source(first,DOC)
+        self.assertEqual(item[1]["reportedDifficulty"],"E/EE")
+        self.assertEqual(item[2]["reportedDifficulty"],"EEA (UIAA II)")
+        # The 21 numbered headings are still original-source facts only,
+        # without any inferred geometry from nearby local paths.
+        self.assertFalse(any(x.get("gpxUrl") for x in item))
+
     def test_missing_or_duplicate_stage_number_fails_closed(self):
         with self.assertRaisesRegex(ValueError,"21"):
             av.parse_source(fixture().replace(b"Tappa 21:",b"Variante 21:"),DOC)
