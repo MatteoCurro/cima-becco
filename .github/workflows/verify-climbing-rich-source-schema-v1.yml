@@ -1,0 +1,123 @@
+name: Verify rich climbing sources - Italy SQLite and Parquet
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/verify-climbing-rich-source-schema-v1.yml
+      - scripts/import_openclimbing_sqlite_routes_v1.py
+      - scripts/import_openbeta_route_catalog_v1.py
+      - tests/test_import_climbing_rich_routes_v1.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  openclimbing-sqlite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download exact upstream SQLite export, never upload its user tables
+        run: |
+          python - <<'PY'
+          import hashlib
+          from pathlib import Path
+          import urllib.request
+          target=Path("build/climbing-rich-pilot/openclimbing.sqlite")
+          target.parent.mkdir(parents=True,exist_ok=True)
+          req=urllib.request.Request("https://openclimbing.org/api/climbing-tiles/export",
+            data=b"",method="POST",headers={"User-Agent":"CimaBecco-OSM-Climbing-Census/1.0 (www.cimabecco.it)"})
+          with urllib.request.urlopen(req,timeout=150) as resp, target.open("wb") as out:
+            url=resp.geturl()
+            if not url.startswith("https://openclimbing.org/download/openclimbing_"):
+              raise RuntimeError("Unexpected SQLite download URL: "+url[:160])
+            n=0
+            digest=hashlib.sha256()
+            while chunk:=resp.read(1024*1024):
+              n+=len(chunk)
+              if n>150_000_000: raise RuntimeError("Unbounded upstream database size")
+              digest.update(chunk);out.write(chunk)
+          print("sqlite_bytes",n,"sha256",digest.hexdigest(),"source",url)
+          if n<50000: raise RuntimeError("SQLite export too small")
+          PY
+      - name: Inspect upstream table and Italian climbing hierarchy (read-only)
+        run: |
+          python - <<'PY'
+          import sqlite3
+          from pathlib import Path
+          path=Path("build/climbing-rich-pilot/openclimbing.sqlite").absolute()
+          if path.open("rb").read(16)!=b"SQLite format 3\x00":
+            raise RuntimeError("Invalid SQLite export header")
+          db=sqlite3.connect(f"file:{path}?mode=ro&immutable=1",uri=True)
+          db.row_factory=sqlite3.Row
+          cols={r["name"] for r in db.execute("pragma table_info(climbing_features)")}
+          expected={"type","osmType","osmId","nameRaw","gradeTxt","parentId","countryCode","tags","lat","lon"}
+          assert expected.issubset(cols),{"missing":sorted(expected-cols)}
+          print("columns",sorted(cols))
+          print("integrity",db.execute("pragma quick_check").fetchone()[0])
+          for r in db.execute("select type,count(*) n,sum(case when gradeTxt is not null and trim(gradeTxt)<>'' then 1 else 0 end) graded,sum(case when parentId is not null then 1 else 0 end) parented from climbing_features where countryCode='IT' group by type order by n desc"):
+            print("ITALY_TYPE",dict(r))
+          for r in db.execute("select type,osmType,osmId,nameRaw,gradeTxt,parentId,routeCount,lengthMin,lengthMax from climbing_features where countryCode='IT' and gradeTxt is not null limit 10"):
+            print("ITALY_GRADED_EXAMPLE",dict(r))
+          total=db.execute("select count(*) from climbing_features where countryCode='IT'").fetchone()[0]
+          if total<100: raise RuntimeError(f"Suspiciously sparse Italian extract: {total}")
+          print("ITALY_TOTAL",total)
+          db.close()
+          PY
+      - name: Retain only schema and aggregate audit in Actions logs
+        if: always()
+        run: rm -f build/climbing-rich-pilot/openclimbing.sqlite
+
+  openbeta-parquet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'duckdb>=1.1,<2'
+      - name: Download newest official OpenBeta release and verify Italy route fields
+        run: |
+          python - <<'PY'
+          import json,urllib.request,hashlib
+          from pathlib import Path
+          target=Path("build/climbing-rich-pilot/openbeta-climbs.parquet")
+          target.parent.mkdir(parents=True,exist_ok=True)
+          req=urllib.request.Request("https://api.github.com/repos/OpenBeta/parquet-exporter/releases/latest",
+            headers={"User-Agent":"CimaBecco-Climbing-Catalogue/1.0","Accept":"application/vnd.github+json"})
+          with urllib.request.urlopen(req,timeout=40) as f:
+            doc=json.load(f)
+          assets=[a for a in doc["assets"] if a["name"]=="openbeta-climbs.parquet"]
+          if len(assets)!=1: raise RuntimeError("Missing unique official Parquet release asset")
+          a=assets[0]
+          if not a["browser_download_url"].startswith("https://github.com/OpenBeta/parquet-exporter/releases/download/"):
+            raise RuntimeError("Unexpected parquet source domain")
+          with urllib.request.urlopen(a["browser_download_url"],timeout=150) as f,target.open("wb") as out:
+            n=0;sha=hashlib.sha256()
+            while block:=f.read(1024*1024):
+              n+=len(block)
+              if n>60_000_000: raise RuntimeError("Unbounded Parquet file")
+              sha.update(block);out.write(block)
+          if n<100000: raise RuntimeError("Parquet file too small")
+          print("official_release",doc["tag_name"],"asset_bytes",n,"sha256",sha.hexdigest())
+          import duckdb
+          q=duckdb.connect()
+          table=str(target).replace("'","''")
+          columns=q.execute(f"describe select * from read_parquet('{table}')").fetchall()
+          print("columns",[x[0] for x in columns])
+          for row in q.execute(f"select country,count(*) as routes,count(grade_french) as graded,count(length_meters) as with_length,count(bolts_count) as bolts from read_parquet('{table}') group by 1 order by routes desc limit 12").fetchall():
+            print("TOP_COUNTRIES",row)
+          for row in q.execute(f"select climb_id,climb_name,grade_french,state_province,region,area,crag,length_meters,bolts_count from read_parquet('{table}') where country in ('Italy','Italia','IT') and grade_french is not null limit 8").fetchall():
+            print("ITALY_ROUTE_EXAMPLE",row)
+          total=q.execute(f"select count(*) from read_parquet('{table}') where country in ('Italy','Italia','IT')").fetchone()[0]
+          print("ITALY_OPENBETA_ROUTES",total)
+          if total==0: raise RuntimeError("Italy absent: path country extraction must be checked")
+          PY
+      - name: Remove upstream source file before uploading anything
+        if: always()
+        run: rm -f build/climbing-rich-pilot/openbeta-climbs.parquet
