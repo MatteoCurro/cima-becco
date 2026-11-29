@@ -1,6 +1,6 @@
 {
   "schemaVersion": "cai-organization-editorial-evidence-v1",
-  "notes": "Explicit official source cross-check, not a national registry; no media without documented reuse rights.",
+  "notes": "Explicit official source cross-check, not a national registry; no media without documented reuse rights. Four Padova course start dates independently checked on https://www.caipadova.it/corsi/ and their individual CAI pages 2026-11-29; only date precision, no claimed course time or enrolment status.",
   "organizations": [
     {
       "organizationId": "org:cai:sezione:9220008",
@@ -41,7 +41,45 @@
       "boardItems": [],
       "media": [],
       "relations": [],
-      "organizationEvents": []
+      "organizationEvents": [],
+      "courseListings": [
+        {
+          "organizationId": "org:cai:sezione:9220008",
+          "title": "1° Corso Alpinismo di Perfezionamento (A3)",
+          "startsOn": "2026-12-15",
+          "startDateSource": "official_course_directory",
+          "sourceUrl": "https://www.caipadova.it/attivita/dettaglio/corsi/1-corso-alpinismo-di-perfezionamento-a3/",
+          "checkedAt": "2026-11-29T04:36:08.749Z",
+          "registrationStatus": "unverified"
+        },
+        {
+          "organizationId": "org:cai:sezione:9220008",
+          "title": "13° Corso EAI1 - 2027",
+          "startsOn": "2027-01-21",
+          "startDateSource": "official_course_directory",
+          "sourceUrl": "https://www.caipadova.it/attivita/dettaglio/corsi/13-corso-eai1-2027/",
+          "checkedAt": "2026-11-29T04:36:08.749Z",
+          "registrationStatus": "unverified"
+        },
+        {
+          "organizationId": "org:cai:sezione:9220008",
+          "title": "55° Corso di Alpinismo (A1)",
+          "startsOn": "2027-02-02",
+          "startDateSource": "official_course_directory",
+          "sourceUrl": "https://www.caipadova.it/attivita/dettaglio/corsi/55-corso-di-alpinismo-a1/",
+          "checkedAt": "2026-11-29T04:36:08.749Z",
+          "registrationStatus": "unverified"
+        },
+        {
+          "organizationId": "org:cai:sezione:9220008",
+          "title": "3° Corso Attività Escursionistica Sociale E3 - 2027",
+          "startsOn": "2027-03-04",
+          "startDateSource": "official_course_directory",
+          "sourceUrl": "https://www.caipadova.it/attivita/dettaglio/corsi/3-corso-attivita-escursionistica-sociale-e3-2027/",
+          "checkedAt": "2026-11-29T04:36:08.749Z",
+          "registrationStatus": "unverified"
+        }
+      ]
     }
   ]
 }
