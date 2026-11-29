@@ -251,13 +251,21 @@ def fetch_page(url, timeout=7):
     return visible, target
 
 
-def process(records, offset, limit, fetcher=fetch_page_with_links, delay=0.2):
+def process(records, offset, limit, fetcher=fetch_page_with_links, delay=0.2, skip_ids=None):
     if offset < 0 or limit <= 0 or limit > 50:
         raise ValueError("Bounded 1-50 source records per shard")
     chosen = records[offset:offset + limit]
     out = []
+    skip_ids = set(skip_ids or ())
     for rec in chosen:
         now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        if rec.get("organizationId") in skip_ids:
+            out.append({"organizationId": rec["organizationId"], "checkedAt": now,
+                        "status": "published_G1_G2_proof_retained",
+                        "candidateG1Evidence": False, "evidence": None,
+                        "sourceWebsitesDeclaredByCAI": len(rec.get("websites") or []),
+                        "sourceWebsiteChecked": None})
+            continue
         sites = [item.get("url") for item in rec.get("websites", [])
                  if isinstance(item, dict) and public_url(item.get("url"))]
         official = official_network_candidate(rec)
@@ -336,6 +344,7 @@ def main():
     ap.add_argument("--offset", type=int, required=True)
     ap.add_argument("--limit", type=int, default=50)
     ap.add_argument("--output", required=True)
+    ap.add_argument("--skip-published", help="Current verified CAI release; do not re-probe approved G1/G2")
     args = ap.parse_args()
     output = Path(args.output)
     if "public" in output.parts or "dist" in output.parts:
@@ -346,10 +355,33 @@ def main():
         ap.error("Require the verified national 533-record G0 snapshot")
     # Canonical ordering is stable across shard boundaries.
     records = sorted(records, key=lambda x: x["organizationId"])
-    result = process(records, args.offset, args.limit)
+    already_verified = set()
+    if args.skip_published:
+        published = json.loads(Path(args.skip_published).read_text(encoding="utf-8"))
+        audit = published.get("releaseAudit") or {}
+        if (published.get("releaseChannel") != "CAI_ORGANIZATIONS_G1_G2"
+                or published.get("isPublished") is not True
+                or audit.get("sourceG0Count") != 533
+                or (audit.get("g1Noindex", -1) + audit.get("g2Indexable", -1)
+                    + audit.get("g0HeldOutsidePublic", -1) != 533)):
+            ap.error("Only approved 533-source CAI release can suppress G1 re-probes")
+        known = {r["organizationId"] for r in records}
+        for entity in published.get("entities", []):
+            oid = entity.get("organizationId")
+            quality = entity.get("quality") or {}
+            if (oid in already_verified or oid not in known
+                    or quality.get("gate") not in {"G1", "G2"}
+                    or quality.get("identityVerified") is not True
+                    or quality.get("headOfficeVerified") is not True):
+                ap.error("Refused invalid existing G1/G2 identity suppression")
+            already_verified.add(oid)
+        if len(already_verified) != audit["g1Noindex"] + audit["g2Indexable"]:
+            ap.error("Published CAI G1/G2 count inconsistent")
+    result = process(records, args.offset, args.limit, skip_ids=already_verified)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"offset": args.offset, "records": len(result["records"]),
+                      "alreadyPublishedSkipped": sum(r.get("status") == "published_G1_G2_proof_retained" for r in result["records"]),
                       "g1Candidate": sum(bool(r.get("evidence")) for r in result["records"]),
                       "review": sum(not bool(r.get("evidence")) for r in result["records"])},
                      ensure_ascii=False))
