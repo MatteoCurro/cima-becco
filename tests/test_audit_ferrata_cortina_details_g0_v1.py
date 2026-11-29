@@ -15,9 +15,9 @@ def url(name):
 def article(name, prev=None, next=None, diff="Ferrata per esperti"):
     links = []
     if prev:
-        links.append('<a href="/it/vie-ferrate/'+prev+'/">PRECEDENTE Via ferrata</a>')
+        links.append('<a href="/vie-ferrate/'+prev+'">PRECEDENTE Via ferrata</a>')
     if next:
-        links.append('<a href="/it/vie-ferrate/'+next+'/">SUCCESSIVO Via ferrata</a>')
+        links.append('<a href="https://cortina.dolomiti.org/vie-ferrate/'+next+'">SUCCESSIVO Via ferrata</a>')
     links.append('<a href="https://evil.test/it/vie-ferrate/bad/">SUCCESSIVO HACK</a>')
     links.append('<a href="/it/vie-ferrate/outside/">CONSULTA ALTRA FERRATA</a>')
     s = ("<html><title>Documento</title><body><nav>OTHER ROUTES</nav>"
