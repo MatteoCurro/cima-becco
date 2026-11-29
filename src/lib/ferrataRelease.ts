@@ -150,10 +150,14 @@ export function publishableFerrata(value:unknown):value is FerrataDossier{
      q.osmCrosswalkVerified!==false||q.technicalRouteGeometryVerified!==false||
      q.equipmentInspected!==false||q.operationalStatusVerified!==false||
      q.safetyVerified!==false||q.routingAllowed!==false)return false;
+  const original=e.technicalDifficulty?.originalValue;
+  const gradeSource=e.technicalDifficulty?.sourceGradeVerbatim;
+  const originalPlusT=typeof original==='string' && typeof gradeSource==='string' &&
+    gradeSource.startsWith(original+' ') && /^[A-F](?:\/[A-F])? T[1-6]$/.test(gradeSource);
   if(!e.description||e.description.length<180||!e.planning||!e.approachDescription||
-     !e.returnDescription||!validOriginalGrade(e.technicalDifficulty?.originalValue)||
+     !e.returnDescription||!validOriginalGrade(original)||
      !validFact(e.technicalDifficulty?.fact,url)||
-     !new RegExp('^'+e.technicalDifficulty.originalValue.replace('/','\\/')+'(?: T[1-6])?
+     !(gradeSource===original||originalPlusT))return false;
   const facts=e.reportedWholeTour;
   if(!facts||FIELDS.some(key=>!validFact(facts[key],url)||
     typeof facts[key].value!=='number'||facts[key].value<=0))return false;
