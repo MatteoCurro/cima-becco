@@ -23,7 +23,7 @@ from urllib.request import Request, urlopen
 
 TARGET_2025 = {"sections": 524, "subsections": 308}
 REPORT_2025 = "https://www.cai.it/wp-content/uploads/2026/06/Bilancio-Sociale_CAI-2025_Web.pdf"
-ALLOWED_HOSTS = {"organizzazione.cai.it", "www.sat.tn.it"}
+ALLOWED_HOSTS = {"organizzazione.cai.it", "www.sat.tn.it", "www.caibergamo.it", "www.caicampania.it"}
 MAX_HTML_BYTES = 1_500_000
 CHILD_PATTERN = re.compile(
     r"^sottosezione\s+(?:di\s+)?(.{2,115}?)\s*\(\s*sez\.?\s+di\s+(.{2,90}?)\s*\)$", re.I)
@@ -82,16 +82,20 @@ def source_ok(source: dict) -> None:
     u = urlparse(url)
     if not u.scheme == "https" or u.hostname not in ALLOWED_HOSTS or u.username:
         raise ValueError("Source must be an allowlisted official HTTPS site")
-    if source.get("mode") not in {"sat_local_sections", "parent_section_list", "regional_list"}:
+    if source.get("mode") not in {"sat_local_sections", "parent_section_list", "regional_list", "regional_heading_blocks"}:
         raise ValueError("Unknown official directory mode")
     if not source.get("region"):
         raise ValueError("Region required")
-    if source["mode"] != "regional_list" and not source.get("parentName"):
+    if source["mode"] not in {"regional_list", "regional_heading_blocks"} and not source.get("parentName"):
         raise ValueError("Explicit official parent required")
     if source["mode"] == "sat_local_sections" and u.path != "/sezioni/":
         raise ValueError("SAT directory URL mismatch")
-    if source["mode"] != "sat_local_sections" and u.hostname != "organizzazione.cai.it":
-        raise ValueError("CAI directory URL mismatch")
+    if source["mode"] == "parent_section_list" and u.hostname not in {"organizzazione.cai.it", "www.caibergamo.it"}:
+        raise ValueError("CAI parent directory URL mismatch")
+    if source["mode"] == "regional_list" and u.hostname != "organizzazione.cai.it":
+        raise ValueError("CAI regional directory URL mismatch")
+    if source["mode"] == "regional_heading_blocks" and (u.hostname != "www.caicampania.it" or u.path != "/chi-siamo/sottosezioni/"):
+        raise ValueError("Campania official directory URL mismatch")
 
 
 def fetch(source: dict) -> str:
@@ -129,6 +133,28 @@ def entries_from_html(html: str, source: dict) -> list[dict]:
                 output.setdefault(key, {"name": name, "detailUrl": url,
                     "parentName": source["parentName"],
                     "hierarchyEvidence": "SAT_official_parent_directory_and_CAI_2025_regional_total"})
+    elif source["mode"] == "regional_heading_blocks":
+        # Campania publishes paired headings: "Sottosezione di X" followed
+        # immediately by "sottosezione della sezione di Y". Ignore people
+        # and addresses, never infer parents from nearby page sections.
+        entries = parser.text_blocks
+        explicit_parent = re.compile(
+            r"^sottosezione\\s+della\\s+sezione\\s+di\\s+(.{2,90})$", re.I)
+        for i, label in enumerate(entries):
+            m = SECTION_CHILD_PATTERN.fullmatch(compact(label))
+            if m is None:
+                continue
+            sibling = [explicit_parent.fullmatch(compact(v))
+                       for v in entries[i+1:i+3]]
+            proof = next((match for match in sibling if match is not None), None)
+            if proof is None:
+                continue
+            name, parent = compact(m.group(1)), compact(proof.group(1))
+            key = normalized_name(parent) + "/" + normalized_name(name)
+            if key not in output:
+                output[key] = {"name": name, "parentName": parent,
+                               "detailUrl": None,
+                               "hierarchyEvidence": "CAI_regional_explicit_heading_parent"}
     else:
         # A dedicated parent-section page can prove organizational hierarchy;
         # a regional page must explicitly state "(Sez. di Parent)".
