@@ -19,6 +19,7 @@ on:
       - scripts/import_frassati_pastori_v1.py
       - scripts/import_sentiero_pace_visittrentino_v1.py
       - scripts/trekking_sentiero_pace_source_groups_v1.json
+      - scripts/trekking_sentiero_pace_external_gpx_v1.json
       - tests/test_import_sentiero_pace_visittrentino_v1.py
       - scripts/trekking_frassati_pastori_sources_v1.json
       - tests/test_import_frassati_pastori_v1.py
