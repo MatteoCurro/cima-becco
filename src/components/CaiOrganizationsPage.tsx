@@ -42,6 +42,21 @@ type CaiRelease = {
   releaseChannel: string; isPublished: boolean; entities: CaiOrganization[];
   generatedAt: string;
 };
+type CaiG0Source = {
+  organizationId: string; subtype: 'cai_section'; name: string; displayName: string;
+  regionReported?: string | null; sourceCode: string; directoryUrl: string;
+  qualityGate: 'G0'; independentSiteVerified: false; individualDossierAllowed: false;
+};
+type CaiG0Census = {
+  releaseChannel: 'CAI_NATIONAL_533_SOURCE_BROWSE_G0';
+  sourceOnlyCatalogue: true; individualG0PagesAllowed: false; seoIndexable: false;
+  currentG0Verified: 533; rows: CaiG0Source[];
+};
+type CaiListRow = {
+  organizationId: string; displayName: string; region: string | null;
+  subtype: 'cai_section' | 'cai_subsection'; verified: CaiOrganization | null;
+  directoryUrl: string;
+};
 const EMPTY: CaiRelease = { releaseChannel: '', isPublished: false, entities: [], generatedAt: '' };
 const BASE = import.meta.env.BASE_URL;
 const SECTION_BASE = BASE + 'sezioni-cai/';
@@ -193,8 +208,10 @@ function Profile({ organization }: { organization: CaiOrganization }) {
 }
 export function CaiOrganizationsPage() {
   const [release, setRelease] = useState<CaiRelease>(EMPTY);
+  const [census, setCensus] = useState<CaiG0Census | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [query, setQuery] = useState('');
+  const [visibleCount, setVisibleCount] = useState(60);
   const slug = sectionSlug();
   useEffect(() => {
     let active = true;
@@ -207,13 +224,60 @@ export function CaiOrganizationsPage() {
       }).catch(() => {}).finally(() => { if (active) setLoaded(true); });
     return () => { active = false; };
   }, []);
+  useEffect(() => {
+    let active = true;
+    fetch(BASE + 'data/atlas/cai-organizations-g0-census-v1.json', { cache: 'no-cache' })
+      .then(r => { if (!r.ok) throw new Error('Censimento CAI non disponibile'); return r.json() as Promise<CaiG0Census>; })
+      .then(v => {
+        if (active && v?.releaseChannel === 'CAI_NATIONAL_533_SOURCE_BROWSE_G0' &&
+            v.sourceOnlyCatalogue === true && v.individualG0PagesAllowed === false &&
+            v.seoIndexable === false && v.currentG0Verified === 533 &&
+            Array.isArray(v.rows) && v.rows.length === 533 &&
+            v.rows.every(e => e.qualityGate === 'G0' && e.individualDossierAllowed === false)) {
+          setCensus(v);
+        }
+      }).catch(() => {});
+    return () => { active = false; };
+  }, []);
   const entities = useMemo(() => release.entities.filter(e =>
     e.kind === 'organization' && e.quality?.publishable &&
     (e.quality.gate === 'G1' || e.quality.gate === 'G2') &&
     typeof e.slug === 'string' && /^[a-z0-9-]+$/.test(e.slug)), [release]);
   const current = slug ? entities.find(e => e.slug === slug) : null;
-  const filtered = entities.filter(e => e.displayName.toLocaleLowerCase('it')
-    .includes(query.toLocaleLowerCase('it'))).sort((a, b) => a.displayName.localeCompare(b.displayName, 'it'));
+  const catalogue = useMemo<CaiListRow[]>(() => {
+    const verified = new Map(entities.map(e => [e.organizationId, e]));
+    const listed = new Set<string>();
+    const rows: CaiListRow[] = [];
+    // G0 is a current official *source census*, not an individual dossier.
+    // Link only independently verified G1/G2 to a Cima Becco detail page.
+    for (const source of census?.rows ?? []) {
+      if (listed.has(source.organizationId)) continue;
+      listed.add(source.organizationId);
+      const full = verified.get(source.organizationId) ?? null;
+      rows.push({
+        organizationId: source.organizationId,
+        displayName: full?.displayName ?? source.displayName,
+        region: String(full?.facts?.regionalNameReported?.value ?? source.regionReported ?? '') || null,
+        subtype: full?.subtype ?? source.subtype,
+        verified: full,
+        directoryUrl: source.directoryUrl,
+      });
+    }
+    // Previously verified subsections are independent identities, not G0
+    // section records with a guessed parent.
+    for (const full of entities) {
+      if (listed.has(full.organizationId)) continue;
+      rows.push({
+        organizationId: full.organizationId, displayName: full.displayName,
+        region: String(full.facts?.regionalNameReported?.value ?? '') || null,
+        subtype: full.subtype, verified: full,
+        directoryUrl: 'https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/',
+      });
+    }
+    return rows.sort((a,b) => a.displayName.localeCompare(b.displayName, 'it'));
+  }, [entities, census]);
+  const filtered = catalogue.filter(e => e.displayName.toLocaleLowerCase('it')
+    .includes(query.toLocaleLowerCase('it')));
   usePageTitle((current?.displayName || 'Sezioni del Club Alpino Italiano') + ' · Cima Becco');
   return <div className="cb-atlas-page">
     <SiteHeader sticky/>
@@ -228,32 +292,52 @@ export function CaiOrganizationsPage() {
           <div className="cb-atlas-intro">
             <div><span className="cb-atlas-eyebrow">SEZIONI E SOTTOSEZIONI</span>
               <h1>CHI FA VIVERE LA MONTAGNA.</h1>
-              <p>Organizzazioni territoriali del Club Alpino Italiano, attività e contatti.
-                Nessuna sottosezione viene associata automaticamente per vicinanza geografica.</p>
+              <p>Repertorio nazionale delle sezioni del Club Alpino Italiano. Le sezioni G0 sono censite
+                nella fonte CAI, ma i loro dettagli rimangono in verifica; solo le G1/G2 hanno una scheda
+                Cima Becco autonoma. Le sottosezioni non vengono associate per vicinanza geografica.</p>
             </div>
           </div>
           <div className="cb-atlas-toolbar">
             <label htmlFor="cai-search">CERCA UNA SEZIONE</label>
             <input id="cai-search" type="search" value={query}
-              onChange={e => setQuery(e.target.value)} placeholder="Nome della sezione o sottosezione…"/>
-            <span>{filtered.length} organizzazioni verificate</span>
+              onChange={e => { setQuery(e.target.value); setVisibleCount(60); }}
+              placeholder="Nome della sezione o sottosezione…"/>
+            <span>{filtered.length} sezioni nel repertorio · {entities.length} schede G1/G2 verificate</span>
           </div>
-          <div className="cb-atlas-grid">{filtered.map((o, i) =>
-            <a key={o.id} className="cb-atlas-card" href={SECTION_BASE + o.slug + '/'}>
-              <span className="cb-atlas-card-count">{String(i + 1).padStart(2, '0')}</span>
-              <span className="cb-atlas-kind">{o.subtype === 'cai_subsection' ? 'SOTTOSEZIONE' : 'SEZIONE'}</span>
-              {verifiedVisuals(o.media).find(m => m.kind === 'institutional_logo')?.url &&
-                <img className="cb-atlas-card-photo"
-                  src={verifiedVisuals(o.media).find(m => m.kind === 'institutional_logo')?.url}
-                  alt="" loading="lazy"/>}
-              <h2>{o.displayName}</h2>
-              {o.facts?.regionalNameReported?.value &&
-                <strong>{o.facts.regionalNameReported.value}</strong>}
-              <span className="cb-atlas-card-go">SCOPRI LA SEZIONE ↗</span>
-            </a>)}</div>
+          <div className="cb-atlas-grid">{filtered.slice(0, visibleCount).map((o, i) =>
+            o.verified ?
+              <a key={o.organizationId} className="cb-atlas-card" href={SECTION_BASE + o.verified.slug + '/'}>
+                <span className="cb-atlas-card-count">{String(i + 1).padStart(2, '0')}</span>
+                <span className="cb-atlas-kind">
+                  {o.subtype === 'cai_subsection' ? 'SOTTOSEZIONE CAI' : 'SEZIONE CAI'}
+                  {' · '}{o.verified.quality.gate}
+                </span>
+                {verifiedVisuals(o.verified.media).find(m => m.kind === 'institutional_logo')?.url &&
+                  <img className="cb-atlas-card-photo"
+                    src={verifiedVisuals(o.verified.media).find(m => m.kind === 'institutional_logo')?.url}
+                    alt="" loading="lazy"/>}
+                <h2>{o.displayName}</h2>
+                {o.region && <strong>{o.region}</strong>}
+                <span className="cb-atlas-card-go">APRI LA SCHEDA VERIFICATA ↗</span>
+              </a> :
+              <div key={o.organizationId} className="cb-atlas-card">
+                <span className="cb-atlas-card-count">{String(i + 1).padStart(2, '0')}</span>
+                <span className="cb-atlas-kind">SEZIONE CAI · CENSIMENTO G0</span>
+                <h2>{o.displayName}</h2>
+                {o.region && <strong>{o.region}</strong>}
+                <p className="cb-location-muted-note">Identità censita nella directory CAI. Sede, attività e
+                  collegamenti in attesa di verifica indipendente: nessuna scheda dettagliata ancora pubblicata.</p>
+                <a className="cb-atlas-card-go" href={o.directoryUrl} target="_blank"
+                  rel="noopener noreferrer">CONSULTA IL REPERTORIO CAI ↗</a>
+              </div>)}</div>
+          {filtered.length > visibleCount && <div className="cb-atlas-toolbar">
+            <button type="button" onClick={() => setVisibleCount(n => n + 60)}>
+              MOSTRA ALTRE SEZIONI ({filtered.length - visibleCount} rimaste)
+            </button>
+          </div>}
           {!filtered.length && <section className="cb-atlas-empty">
-            <h2>{loaded ? 'Nessuna sezione verificata disponibile.' : 'Caricamento catalogo…'}</h2>
-            <p>Mostriamo solamente i dati che hanno superato i controlli sulle identità e sulle fonti.</p>
+            <h2>{loaded ? 'Nessuna sezione corrisponde alla ricerca.' : 'Caricamento catalogo…'}</h2>
+            <p>Il censimento nazionale distingue G0 da G1/G2: non vengono create schede individuali senza una fonte indipendente.</p>
           </section>}
         </>}
     </main>
