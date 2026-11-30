@@ -18,7 +18,9 @@ from urllib.parse import urlparse
 STAGE_SCHEMA = "cimabecco.climbing-curated-source-reconciliation.staging.v1"
 PUBLIC_SCHEMA = "cimabecco.climbing-curated-public.v1"
 ALLOWED = {"id", "kind", "name", "parentId", "sourceProvider", "sourceUrl",
-           "sourceOnly", "point", "gradeReported", "gradeSystemReported"}
+           "sourceOnly", "point", "gradeReported", "gradeSystemReported",
+           "lengthReportedM", "boltsCountReported", "pitchesReported",
+           "rockTypeReported", "boltingTypeReported", "factProvenance"}
 POINT_ALLOWED = {"lat", "lon", "method", "role", "coordinateSourceKey"}
 PARENT = {"site": {None}, "sector": {"site"}, "subsector": {"sector", "subsector"},
           "route": {"site", "sector", "subsector"}}
@@ -28,6 +30,49 @@ LOCATION_METHODS = {"source_site_coordinates", "source_sector_coordinates",
 ROUTE_ID = re.compile(r"^cragguide:route:[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$")
 ENTITY_ID = re.compile(r"^cragguide:/crags/[a-zA-Z0-9/_-]+$")
 
+
+
+TECHNICAL_ROUTE = {"lengthReportedM":(2, 2000),
+                   "boltsCountReported":(0, 200),
+                   "pitchesReported":(1, 80)}
+TECHNICAL_SITE = {"rockTypeReported", "boltingTypeReported"}
+PROVENANCE_FIELDS = {"sourceProvider", "sourceUrl", "sourceEntityId",
+                     "method", "corroboratingUrls"}
+
+
+def valid_facts(row: dict) -> bool:
+    kind = row.get("kind")
+    allowed = set(TECHNICAL_ROUTE) if kind == "route" else TECHNICAL_SITE
+    forbidden = TECHNICAL_SITE if kind == "route" else set(TECHNICAL_ROUTE)
+    if any(row.get(field) is not None for field in forbidden):
+        return False
+    current = {field for field in allowed if row.get(field) is not None}
+    refs = row.get("factProvenance") or {}
+    if not isinstance(refs, dict) or set(refs) != current:
+        return False
+    for field in current:
+        value = row[field]
+        if field in TECHNICAL_ROUTE:
+            low, high = TECHNICAL_ROUTE[field]
+            if type(value) is not int or not low <= value <= high:
+                return False
+        elif not isinstance(value, str) or not 2 <= len(value) <= 80:
+            return False
+        ref = refs[field]
+        if not isinstance(ref, dict) or set(ref) - PROVENANCE_FIELDS:
+            return False
+        if (ref.get("sourceProvider") not in {
+                "cragguide", "osm", "openbeta", "local_guide", "falesia_it"} or
+            not isinstance(ref.get("sourceEntityId"), str) or
+            not isinstance(ref.get("method"), str) or
+            not isinstance(ref.get("sourceUrl"), str) or
+            not ref["sourceUrl"].startswith("https://")):
+            return False
+        links = ref.get("corroboratingUrls", [])
+        if not isinstance(links, list) or not all(
+                isinstance(u, str) and u.startswith("https://") for u in links):
+            return False
+    return True
 
 def approved_shape(row: dict) -> bool:
     if not isinstance(row, dict) or set(row) - ALLOWED:
@@ -40,6 +85,8 @@ def approved_shape(row: dict) -> bool:
     if not (isinstance(row.get("name"), str) and 2 <= len(row["name"].strip()) <= 180):
         return False
     if row.get("sourceProvider") != "cragguide" or row.get("sourceOnly") is not False:
+        return False
+    if not valid_facts(row):
         return False
     url = row.get("sourceUrl")
     if not isinstance(url, str) or not url.startswith(SOURCE_PREFIX):
