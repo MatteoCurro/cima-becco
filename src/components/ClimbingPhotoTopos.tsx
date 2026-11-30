@@ -4,12 +4,13 @@ import {approvedToposForRoutes,commonsPhotoSrc,type ApprovedTopoCatalog,
 import type {CuratedClimbingRow} from '../lib/climbingCurated';
 import {decodeTopoPath,encodeTopoPath} from '../lib/climbingTopoPath';
 import {loadMyClimbingTopoDraft,saveMyClimbingTopoDraft} from '../lib/climbingUserActivity';
+import {coverSrc,type ApprovedClimbingCover} from '../lib/climbingCoverPhotos';
 import './climbingPhotoTopos.css';
 
 type Props={catalog:ApprovedTopoCatalog|null;routeIds:readonly string[];
   openRoute?:(id:string)=>void;focusedRouteId?:string|null;
   availableRoutes?:readonly CuratedClimbingRow[];
-  userId?:string|null;onSignIn?:()=>void;};
+  userId?:string|null;onSignIn?:()=>void;extraCover?:ApprovedClimbingCover;};
 const point=(x:number,y:number)=>({x:x*1000,y:y*1000});
 const markerTitle:Record<string,string>={
   A:'Sosta segnata nella fonte',B:'Spit segnalato nella fonte',
@@ -243,7 +244,7 @@ function PhotoTopo({photo,openRoute,focusedRouteId,availableRoutes,userId,onSign
 }
 /** Show only G1 manually verified OSM<->curated route associations. */
 export function ClimbingPhotoTopos({catalog,routeIds,openRoute,focusedRouteId,
-  availableRoutes,userId,onSignIn}:Props){
+  availableRoutes,userId,onSignIn,extraCover}:Props){
   const photos=approvedToposForRoutes(catalog,routeIds);
   if(!photos.length)return null;
   return <section className="cb-photo-topo-section" aria-label="Foto topo delle vie">
@@ -253,6 +254,18 @@ export function ClimbingPhotoTopos({catalog,routeIds,openRoute,focusedRouteId,
       {photos.map(p=><PhotoTopo key={p.commonsFile} photo={p} openRoute={openRoute}
         focusedRouteId={focusedRouteId} availableRoutes={availableRoutes}
         userId={userId} onSignIn={onSignIn}/>)}
+      {extraCover&&!photos.some(p=>p.commonsFile===extraCover.commonsFile)&&
+        <figure className="cb-photo-topo-extra">
+          <img src={coverSrc(extraCover,1000)} loading="lazy"
+            alt={extraCover.role==='local-rock-context'
+              ?'Pareti nei dintorni: '+extraCover.depicted
+              :'Fotografia aggiuntiva della falesia: '+extraCover.depicted}/>
+          <figcaption>{extraCover.role==='local-rock-context'
+            ?'Pareti vicine · immagine ambientale, non la falesia'
+            :'Fotografia aggiuntiva della parete, senza linee verificate'}
+            {' '}· <a href={extraCover.sourcePageUrl} target="_blank" rel="noopener noreferrer">
+              {extraCover.author} · {extraCover.license}</a></figcaption>
+        </figure>}
     </div>
   </section>;
 }
