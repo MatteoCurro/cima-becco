@@ -69,7 +69,11 @@ export function ClimbingTopoDraftEditor({imageUrl,commonsFile,osmRouteId,initial
       crop={history.present.crop} mode={mode} points={points}
       selectedIndex={selectedIndex} onSelect={setSelectedIndex}
       disabled={saving}
-      onAdd={p=>change([...points,{...p,marker,dottedNext:dotted,curveNext:smooth}])}
+      onAdd={p=>{
+        const next=points.map((point,index)=>smooth&&index===points.length-1
+          ?{...point,curveNext:true}:point);
+        change([...next,{...p,marker,dottedNext:dotted,curveNext:smooth}]);
+      }}
       onMove={(index,p)=>change(points.map((q,i)=>i===index?{...q,...p}:q))}
       onRemove={index=>{change(points.filter((_,i)=>i!==index));setSelectedIndex(null);}}/>
     <p>{points.length} punti · {path?'Tracciato valido':'Servono due punti distinti'}</p>
