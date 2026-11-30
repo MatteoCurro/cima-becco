@@ -1,0 +1,113 @@
+name: Stage national parking G0 proximity shards for Pages QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/osm-parking-tag-catalog-g0-v1]
+    paths:
+      - .github/workflows/stage-osm-parking-g0-v1.yml
+      - scripts/validate_parking_static_projection_v1.py
+      - tests/test_validate_parking_static_projection_v1.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stage-national-parking-g0-feature-branch
+  cancel-in-progress: false
+
+jobs:
+  staging:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_TAG: geofabrik-italy-parking-tags-g0-20261129
+      DEST: public/data/atlas/parking-g0-v1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify offline fail-closed publication contract
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests \
+            -p 'test_validate_parking_static_projection_v1.py' -v
+          python -m compileall -q scripts/validate_parking_static_projection_v1.py
+      - name: Skip if source unready or feature branch already contains shards
+        id: plan
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF_NAME" != "feature/osm-parking-tag-catalog-g0-v1" ]]; then
+            echo "::error::Only development branch is allowed for staging."
+            exit 1
+          fi
+          if [[ -f "$DEST/manifest.json" ]]; then
+            echo "Already staged; no duplicate source or public data modification."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if ! gh release view "$SOURCE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Raw parking source release not ready. No-op, stage after it is published."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "run=true" >> "$GITHUB_OUTPUT"
+      - name: Download verified G0 source projection
+        if: steps.plan.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq zstd
+          mkdir -p build/staged-parking/input build/staged-parking/content
+          gh release download "$SOURCE_TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern 'parking-shards-g0.tar.zst' \
+            --pattern 'parking-report.json' \
+            --dir build/staged-parking/input
+          for filename in parking-shards-g0.tar.zst parking-report.json; do
+            expected=$(gh release view "$SOURCE_TAG" --repo "$GITHUB_REPOSITORY" \
+              --json assets --jq '.assets[] | [.name,.digest] | @tsv' | awk -F '\t' -v needle="$filename" '$1==needle{print $2}')
+            actual="sha256:$(sha256sum "build/staged-parking/input/$filename" | cut -d' ' -f1)"
+            if [[ "$expected" != "$actual" ]]; then
+              echo "::error::Source asset digest mismatch $filename"
+              exit 1
+            fi
+          done
+          tar -C build/staged-parking/content -I zstd \
+            -xf build/staged-parking/input/parking-shards-g0.tar.zst
+      - name: Verify all geometry candidates, rights and national counts
+        if: steps.plan.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          python scripts/validate_parking_static_projection_v1.py \
+            --directory build/staged-parking/content/shards \
+            --parking-report build/staged-parking/input/parking-report.json \
+            --report build/staged-parking/qa.json
+          jq -e '
+            .totalSourceG0ParkingCandidates > 100000
+            and .cellCount > 50
+            and .shardCount >= .cellCount
+            and .publishedAsVerifiedAccess == false
+            and .seoIndexable == false
+          ' build/staged-parking/qa.json
+          bytes=$(du -sb build/staged-parking/content/shards | awk '{print $1}')
+          count=$(find build/staged-parking/content/shards -type f | wc -l)
+          echo "Staging $count files ($bytes bytes); source-only G0"
+          test "$count" -lt 6000
+          test "$bytes" -lt 130000000
+      - name: Commit only validated G0 static shards to feature branch (NOT main)
+        if: steps.plan.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          test ! -e "$DEST"
+          mkdir -p "$DEST"
+          cp -a build/staged-parking/content/shards/. "$DEST/"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A "$DEST"
+          git diff --cached --quiet && exit 0
+          git commit -m 'data(osm): stage verified national G0 parking proximity shards'
+          # Push only this feature branch; cross-branch release manager handles merge.
+          git push origin "HEAD:refs/heads/feature/osm-parking-tag-catalog-g0-v1"

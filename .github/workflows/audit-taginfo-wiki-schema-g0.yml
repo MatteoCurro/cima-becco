@@ -1,0 +1,27 @@
+name: Audit Taginfo Wiki open dictionary schema (G0 pilot)
+on:
+  push:
+    branches: [feature/osm-parking-tag-catalog-g0-v1]
+    paths:
+      - .github/workflows/audit-taginfo-wiki-schema-g0.yml
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Download community Taginfo wiki documentation database (not planet DB)
+        run: |
+          set -euo pipefail
+          curl --fail --show-error --location --retry 2 \
+            --output taginfo-wiki.db.bz2 \
+            https://taginfo.openstreetmap.org/download/taginfo-wiki.db.bz2
+          bunzip2 taginfo-wiki.db.bz2
+      - name: Show stable schema and sample wiki-documented keys
+        run: |
+          set -euo pipefail
+          sqlite3 taginfo-wiki.db '.tables'
+          sqlite3 taginfo-wiki.db "SELECT name,sql FROM sqlite_master WHERE type='table' AND (name LIKE '%wiki%' OR name LIKE '%page%') LIMIT 15;" | head -c 19000
+          echo
+          sqlite3 taginfo-wiki.db "SELECT lang,title,type,key,substr(description,1,120) FROM wikipages WHERE key IN ('amenity','parking','access') AND value IS NULL ORDER BY key,lang LIMIT 18;"

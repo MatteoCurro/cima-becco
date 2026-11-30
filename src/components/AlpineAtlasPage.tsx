@@ -23,6 +23,7 @@ import { DetailJumpNav } from './DetailJumpNav';
 import { FaIcon } from './FaIcon';
 import { scrollToDetailSection } from '../lib/detailNavigation';
 import { NearbyAtlasPlaces } from './NearbyAtlasPlaces';
+import { NearbyParking } from './NearbyParking';
 import { canonicalAtlasSlug } from '../lib/placePermalinks';
 import { nearbyAtlasPlaces } from '../lib/nearbyAtlas';
 import type { AtlasEntityMetadata } from '../lib/atlasDossier';
@@ -405,6 +406,7 @@ export function PlaceDetail({ place, onBack }: { place: AlpinePlace; onBack: str
         </footer>
         <p className="cb-location-safety"><strong>IN MONTAGNA SERVE LA TESTA.</strong> Posizione, meteo, apertura e condizioni possono cambiare. Verifica con le fonti ufficiali prima di partire.</p>
     </>}
+    <NearbyParking anchor={{lat:place.lat,lng:place.lng,kind:'mapped_place'}}/>
   </DetailLayout>;
 }
 

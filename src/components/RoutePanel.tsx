@@ -2,6 +2,7 @@ import { routeDetailHref } from '../lib/navigation';
 import { alpinePlaceLink } from '../lib/alpinePlaces';
 import { DetailMetrics, DetailSectionHeading } from './DetailPrimitives';
 import { AtlasDossierBlocks } from './AtlasDossierBlocks';
+import { NearbyParking } from './NearbyParking';
 import { DetailJumpNav } from './DetailJumpNav';
 import { FaIcon } from './FaIcon';
 import { scrollToDetailSection } from '../lib/detailNavigation';
@@ -665,6 +666,10 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
           Indicazioni per la partenza
         </a>
       )}
+
+      {fullDetail && route.coordinates.length>0 && <NearbyParking
+        id="cb-route-parking-nearby"
+        anchor={{lat:route.coordinates[0][1],lng:route.coordinates[0][0],kind:'route_start'}}/>}
 
       {/* Always rendered, so opening it can slide; inert while folded. */}
       <div className="route-more" id={`route-more-${route.slug}`} ref={moreRef}>

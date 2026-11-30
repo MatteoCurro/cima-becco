@@ -1,0 +1,5 @@
+# OpenStreetMap Wiki: https://wiki.openstreetmap.org/wiki/Tag:amenity%3Dparking
+# Dedicated car parking facilities and separate entrance nodes.
+# Do NOT include parking_space or road parking:lane as equivalent facilities.
+# Reference-complete mode: never pass -R / --omit-referenced.
+nwr/amenity=parking,parking_entrance
