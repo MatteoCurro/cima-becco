@@ -98,6 +98,7 @@ describe('M3 photographic authoring integration and isolation',()=>{
       routeId:'cragguide:via-uno',commonsFile:'Parete_Nord.jpg',
       points:[{x:.1,y:.9},{x:.7,y:.1},{x:.4,y:.65,curveNext:true}],
     });
+    expect(calls.save.mock.calls[0][0].points[1].curveNext).toBe(true);
     expect(calls.save.mock.calls[0][1]).toBe(0);
     expect(await screen.findByText(/revisione 1/)).not.toBeNull();
   });
