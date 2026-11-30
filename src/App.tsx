@@ -53,6 +53,7 @@ import { UnitsProvider, useUnits } from './components/UnitsContext';
 import { Modal } from './components/Modal';
 import { SiteFooter, SiteHeader } from './components/SiteChrome';
 import { MapContextLabel } from './components/MapContextLabel';
+import { ExploreNavigation } from './components/ExploreNavigation';
 import { errorText, fetchCommunityRoutes, fetchRoutePhotos, type RoutePhoto } from './lib/api';
 import { findOverlaps } from './lib/routeAnalysis';
 import { IMPORT_EVENT, REPORT_EVENT, ADD_PLACE_EVENT, type ReportRequest } from './lib/contribute';
@@ -1230,6 +1231,20 @@ function MapApp() {
       <main className={`stage${mapFullWidth ? ' map-expanded' : ''}${listOpen ? ' list-open' : ''}`}>
         {/* Wide screens start split and can expand the map; small screens toggle views. */}
         <div className={`list-pane${listOpen ? ' open' : ''}`}>
+          {!isRouteDetail && typeof document!=='undefined' &&
+            document.documentElement.classList.contains('cb-terra-forma') &&
+            <div className="cb-terra-map-index-intro" aria-label="Indice dell'Atlante">
+              <span className="cb-atlas-eyebrow">CIMA BECCO / ATLANTE / ESPLORAZIONE</span>
+              <h2>{mode==='routes'?'Sentieri.':'Cime.'}</h2>
+              <p>{mode==='routes'
+                ?'Percorsi geolocalizzati, altimetrie e difficoltà. Scegli un itinerario per aprirne la scheda.'
+                :'Cime, rilievi e punti della carta. Seleziona un luogo per visualizzarne posizione e informazioni.'}</p>
+              <ExploreNavigation active={mode==='routes'?'routes':'peaks'} onModeChange={next=>{
+                setMode(next==='routes'?'routes':'climbs');
+                setSelectedSlug(null);
+                if(next==='peaks')selectRoute(null);
+              }}/>
+            </div>}
           {!dataset && !loadError && <ListSkeleton />}
           {sidebarRoute && routePanel}
           {isRouteDetail && !selectedRoute && dataset && <p className="cb-route-detail-loading" role="status">Caricamento del percorso e della traccia cartografica…</p>}
