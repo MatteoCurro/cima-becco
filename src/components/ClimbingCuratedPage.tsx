@@ -4,7 +4,6 @@ import {usePageTitle} from '../lib/pageTitle';
 import {SiteHeader,SiteFooter} from './SiteChrome';
 import {ExploreNavigation} from './ExploreNavigation';
 import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
-import {ClimbingPhotoTopos} from './ClimbingPhotoTopos';
 import {ClimbingCuratedDossier} from './ClimbingCuratedDossier';
 import {buildClimbingPermalinks} from '../lib/climbingPermalinks.mjs';
 import {loadApprovedTopos,type ApprovedTopoCatalog} from '../lib/climbingPhotoTopos';
@@ -74,23 +73,6 @@ export function ClimbingCuratedPage(){
     if(requested&&selected&&links.byRecord.has(selected.id))
       window.history.replaceState(null,'',href(selected.id));
   },[requested,selected?.id,links]);
-  const selectedSite=selected?byId.get(descendants.get(selected.id)??''):undefined;
-  const selectedFactProvenance=selected?.factProvenance;
-  const topoRoutes=useMemo(()=>{
-    if(!selected)return [];
-    if(selected.kind==='route')return [selected.id];
-    return routes.filter(route=>{
-      let parent=route.parentId;
-      const visited=new Set<string>();
-      while(parent&&!visited.has(parent)){
-        if(parent===selected.id)return true;
-        visited.add(parent);
-        parent=byId.get(parent)?.parentId??null;
-      }
-      return false;
-    }).map(route=>route.id);
-  },[selected,byId,routes]);
-
   const sitePoints=useMemo<NaturalMapPoint[]>(()=>sites.flatMap(site=>site.point
     ?[{slug:site.id,name:site.name,lat:site.point.lat,lng:site.point.lon,subtype:'crag'}]
     :[]),[sites]);
@@ -118,37 +100,6 @@ export function ClimbingCuratedPage(){
         {(legacy||(requested&&!selected))&&<div className="cb-curated-empty" role="status">
           Questa vecchia scheda non è ancora inclusa nel catalogo verificato. Il dato sorgente è conservato per la riconciliazione, ma non viene presentato come una falesia o una via confermata.
         </div>}
-        {selected&&<section className="cb-curated-detail" aria-label="Dettaglio verificato">
-          <a href={import.meta.env.BASE_URL+'#falesie'}>Torna al catalogo</a>
-          <span>{selected.kind==='route'?'VIA':selected.kind==='site'?'FALESIA':'SETTORE'} · scheda G1</span>
-          <h2>{selected.name}</h2>
-          {selected.parentId&&byId.has(selected.parentId)&&<p>Parte di <a href={href(selected.parentId)}>{byId.get(selected.parentId)?.name}</a></p>}
-          {selected.kind==='route'&&<p>Grado: <strong>{selected.gradeReported??'non censito'}</strong>{selected.gradeSystemReported?' · '+selected.gradeSystemReported:''}</p>}
-          <div className="cb-curated-technical-facts">
-            {selected.kind==='route'&&<>
-              <span><strong>{selected.lengthReportedM!=null?selected.lengthReportedM+' m':'Non censita'}</strong><small>Lunghezza della via</small></span>
-              <span><strong>{selected.boltsCountReported!=null?String(selected.boltsCountReported):'Non censiti'}</strong><small>Spit / fix dichiarati (numero)</small></span>
-              {selected.pitchesReported!=null&&<span><strong>{selected.pitchesReported}</strong><small>Tiri</small></span>}
-            </>}
-            {(selected.rockTypeReported||selectedSite?.rockTypeReported)&&
-              <span><strong>{selected.rockTypeReported??selectedSite?.rockTypeReported}</strong>
-                <small>{selected.rockTypeReported?'Tipo di roccia':'Roccia della falesia (dato generale)'}</small></span>}
-            {(selected.boltingTypeReported||selectedSite?.boltingTypeReported)&&
-              <span><strong>{selected.boltingTypeReported??selectedSite?.boltingTypeReported}</strong>
-                <small>Tipo di chiodatura dichiarato {selected.boltingTypeReported?'':'(dato generale)'}</small></span>}
-          </div>
-          {selectedFactProvenance&&Object.entries(selectedFactProvenance).length>0&&
-            <p className="cb-curated-fact-sources">Fonti dei dati tecnici: {Object.entries(selectedFactProvenance).map(([field,ref],i)=>
-              <span key={field}>{i>0?' · ':''}<a href={ref.sourceUrl} target="_blank" rel="noreferrer">{field==='lengthReportedM'?'Lunghezza':field==='boltsCountReported'?'Spit':field==='rockTypeReported'?'Roccia':field==='pitchesReported'?'Tiri':'Chiodatura'}</a></span>)}
-            </p>}
-          {selectedSite?.factProvenance?.rockTypeReported&&selectedSite.id!==selected.id&&
-            <p className="cb-curated-fact-sources">Fonte roccia della falesia:
-              {' '}<a href={selectedSite.factProvenance.rockTypeReported.sourceUrl} target="_blank" rel="noreferrer">Consulta la fonte</a>
-            </p>}
-          <ClimbingPhotoTopos catalog={topos} routeIds={topoRoutes}
-            openRoute={id=>window.location.assign(href(id))}/>
-          {selected.point&&<p>Posizione: {selected.point.role==='site_reference_not_sector'?'punto indicativo della falesia madre, non del settore':'coordinate del luogo dichiarate dalla fonte'}. Non corrisponde necessariamente all’accesso.</p>}
-        </section>}
         <div className="cb-curated-layout">
           <section className="cb-curated-list" aria-label="Falesie e vie pubblicate">
             <label className="cb-curated-search">
