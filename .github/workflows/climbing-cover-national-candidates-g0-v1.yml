@@ -1,0 +1,66 @@
+name: National climbing cover photo sources G0 (2 batches, no publishing)
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/fetch_climbing_cover_national_g0_v1.py'
+      - 'scripts/build_climbing_cover_national_review_g0_v1.py'
+      - 'tests/test_climbing_cover_national_g0_v1.py'
+      - '.github/workflows/climbing-cover-national-candidates-g0-v1.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: climbing-cover-national-g0-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  discover:
+    name: G0 batch ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate source adapters, rights metadata and nonpublication
+        run: |
+          python -m unittest discover -s tests -p 'test_climbing_cover_national_g0_v1.py' -v
+      - name: Discover all G1 sites in this half (metadata only)
+        run: |
+          python -u scripts/fetch_climbing_cover_national_g0_v1.py \
+            --shard ${{ matrix.shard }} \
+            --workers 4 \
+            --openverse-budget 70 \
+            --output build/cover-national/lot-${{ matrix.shard }}/candidates.json
+      - name: Build offline reviewable catalog of this batch
+        run: |
+          python scripts/build_climbing_cover_national_review_g0_v1.py \
+            --source build/cover-national/lot-${{ matrix.shard }}/candidates.json \
+            --output build/cover-national/lot-${{ matrix.shard }}/review.html
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for p in Path("build/cover-national").glob("lot-*/candidates.json"):
+              d=json.loads(p.read_text(encoding="utf-8"))
+              assert d["qualityGate"]=="G0" and d["approvedForPublic"] is False
+              assert not d["publicationAllowed"]
+              assert all(not c["publicationAllowed"] and not c["rightsVerified"]
+                         for s in d["sites"] for c in s["candidates"])
+              print("COVER_NATIONAL_NO_PUBLICATION_GATE_OK", d["audit"])
+          PY
+      - name: Upload G0 candidates and visual review (never public website)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: climbing-cover-national-g0-lot-${{ matrix.shard }}
+          path: build/cover-national/lot-${{ matrix.shard }}/
+          if-no-files-found: warn
+          retention-days: 14
