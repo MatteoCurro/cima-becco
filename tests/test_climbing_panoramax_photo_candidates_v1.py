@@ -31,7 +31,7 @@ class PanoramaxPhotoDiscoveryTests(unittest.TestCase):
     def test_no_auto_publication_by_close_proximity(self):
         pilot={"schema":"cimabecco.climbing-photo-engine-pilot-g0.v1",
             "approvedForPublic":False,"sites":[{"siteId":"crag:1",
-            "point":{"lat":46.521,"lng":12.001}}]}
+            "point":{"lat":46.521,"lon":12.001}}]}
         with patch("scripts.fetch_panoramax_climbing_photo_candidates_v1.fetch_at",
                    return_value=parse_items(ITEM)):
             out=gather(pilot,max_sites=1,pace_seconds=0)
