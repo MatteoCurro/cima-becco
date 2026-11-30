@@ -92,13 +92,13 @@ jobs:
           set -euo pipefail
           mkdir -p build/climbing-cragguide-staging
           if [ "$MODE" = "national" ]; then
-            python scripts/import_cragguide_hierarchy_v1.py \
+            python -m scripts.import_cragguide_hierarchy_v1 \
               --snapshot build/climbing-national-source/external-crag-locations.json \
               --shard "$SHARD" --shards "$SHARDS" --max-pages "$MAX_PAGES" \
               --spacing 0.8 \
               --output build/climbing-cragguide-staging/source-checkpoint.json
           else
-            python scripts/import_cragguide_hierarchy_v1.py \
+            python -m scripts.import_cragguide_hierarchy_v1 \
               --seed-root https://crag.guide/crags/rocca-pendice \
               --max-pages 30 --spacing 0.8 \
               --output build/climbing-cragguide-staging/source-checkpoint.json
