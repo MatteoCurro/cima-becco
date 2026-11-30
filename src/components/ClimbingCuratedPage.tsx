@@ -393,10 +393,16 @@ export function ClimbingCuratedPage(){
           </section>
           <section className="cb-curated-map" aria-label="Mappa delle falesie">
             <div className="cb-curated-map-head"><h2>Falesie sulla mappa</h2>
-              <p>{count(filteredSites.length)} posizioni · clicca una falesia per aprire la scheda</p></div>
+              <p>{count(filteredSites.length)} posizioni · seleziona un punto e apri il dossier dall’anteprima</p></div>
             <AlpineAtlasMap places={NO_CURATED_MAP_PLACES} kind="borgo"
               highlightedNaturalSlug={hoveredSiteId} onNaturalHover={setHoveredSiteId}
               naturalPoints={mapPoints}
+              naturalPreviewHref={point=>{
+                if(communityPickEnabled||point.slug==='community-draft-coordinate')return null;
+                if(point.slug.startsWith('community:site:'))
+                  return '/falesie/?community='+encodeURIComponent(point.slug);
+                return links.byRecord.get(point.slug)?.path??null;
+              }}
               onCoordinatePick={communityPickEnabled?point=>{
                 setCommunityPick(point);setCommunityPickEnabled(false);
               }:undefined}
