@@ -20931,7 +20931,7 @@
     ],
     "sentiero-san-vili": [
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-11-30",
         "detailVerified": true,
         "from": "Trento/Cattedrale S. Vigilio",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/sva01.gpx",
@@ -20942,7 +20942,7 @@
         "reportedGainM": 1060,
         "reportedLossM": 543,
         "slug": "variante-sva-01",
-        "sourceCheckedOn": "2026-11-29",
+        "sourceCheckedOn": "2026-11-30",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -20961,7 +20961,7 @@
         "type": "documented_variant"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-11-30",
         "detailVerified": true,
         "from": "Trento/Cattedrale S. Vigilio",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/svb01.gpx",
@@ -20971,7 +20971,7 @@
         "reportedGainM": 668,
         "reportedLossM": 236,
         "slug": "tappa-svb-01",
-        "sourceCheckedOn": "2026-11-29",
+        "sourceCheckedOn": "2026-11-30",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -20990,7 +20990,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-11-30",
         "detailVerified": true,
         "from": "Monte Terlago",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/sva02.gpx",
@@ -21001,7 +21001,7 @@
         "reportedGainM": 928,
         "reportedLossM": 909,
         "slug": "variante-sva-02",
-        "sourceCheckedOn": "2026-11-29",
+        "sourceCheckedOn": "2026-11-30",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -21020,7 +21020,7 @@
         "type": "documented_variant"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-11-30",
         "detailVerified": true,
         "from": "Sopramonte",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/svb02.gpx",
@@ -21030,7 +21030,7 @@
         "reportedGainM": 252,
         "reportedLossM": 630,
         "slug": "tappa-svb-02",
-        "sourceCheckedOn": "2026-11-29",
+        "sourceCheckedOn": "2026-11-30",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -21049,7 +21049,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-11-30",
         "detailVerified": true,
         "from": "San Lorenzo in Banale",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/sva03.gpx",
@@ -21060,7 +21060,7 @@
         "reportedGainM": 1078,
         "reportedLossM": 863,
         "slug": "variante-sva-03",
-        "sourceCheckedOn": "2026-11-29",
+        "sourceCheckedOn": "2026-11-30",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -21079,7 +21079,7 @@
         "type": "documented_variant"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-11-30",
         "detailVerified": true,
         "from": "Due Laghi/Toblino",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/svb03.gpx",
@@ -21089,7 +21089,7 @@
         "reportedGainM": 764,
         "reportedLossM": 282,
         "slug": "tappa-svb-03",
-        "sourceCheckedOn": "2026-11-29",
+        "sourceCheckedOn": "2026-11-30",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -21119,7 +21119,7 @@
         "reportedLossM": 968,
         "reviewRequired": true,
         "slug": "variante-sva-04",
-        "sourceCheckedOn": "2026-11-29",
+        "sourceCheckedOn": "2026-11-30",
         "sourceConflict": "Nella sintesi Alto la tappa 4 è San Lorenzo in Banale–Saone, mentre l'elenco Alto descrittivo indica Larzana di Montagne–Caderzone Terme. Identità non conciliata.",
         "sourceFactsMethod": "manual_official_SAT_source_row_review",
         "sourceGpxEvidenceMethod": "exact_link_published_on_official_SAT_page",
@@ -21138,7 +21138,7 @@
         "type": "documented_variant"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-11-30",
         "detailVerified": true,
         "from": "San Lorenzo in Banale",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/svb04.gpx",
@@ -21148,7 +21148,7 @@
         "reportedGainM": 681,
         "reportedLossM": 915,
         "slug": "tappa-svb-04",
-        "sourceCheckedOn": "2026-11-29",
+        "sourceCheckedOn": "2026-11-30",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -21167,7 +21167,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-11-30",
         "detailVerified": true,
         "from": "Caderzone",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/sva05.gpx",
@@ -21178,7 +21178,7 @@
         "reportedGainM": 909,
         "reportedLossM": 128,
         "slug": "variante-sva-05",
-        "sourceCheckedOn": "2026-11-29",
+        "sourceCheckedOn": "2026-11-30",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -21197,7 +21197,7 @@
         "type": "documented_variant"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-11-30",
         "detailVerified": true,
         "from": "Saone",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/svb05.gpx",
@@ -21207,7 +21207,7 @@
         "reportedGainM": 498,
         "reportedLossM": 263,
         "slug": "tappa-svb-05",
-        "sourceCheckedOn": "2026-11-29",
+        "sourceCheckedOn": "2026-11-30",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -21226,7 +21226,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-11-30",
         "detailVerified": true,
         "from": "Caderzone",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/svb06.gpx",
@@ -21236,7 +21236,7 @@
         "reportedGainM": 909,
         "reportedLossM": 128,
         "slug": "tappa-svb-06",
-        "sourceCheckedOn": "2026-11-29",
+        "sourceCheckedOn": "2026-11-30",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -21560,7 +21560,7 @@
         "slug": "tappa-tmb-12",
         "sourceFactsMethod": "verified_regional_index_row",
         "sourceIndex": "https://www.lovevda.it/en/sport/trekking/international-tours/tour-du-mont-blanc",
-        "sourceIndexVerifiedOn": "2026-11-29",
+        "sourceIndexVerifiedOn": "2026-11-30",
         "sourceLicence": "metadata-only",
         "sourcePageFrom": "Elisabetta Soldini Refuge",
         "sourcePageTitle": "Elisabetta Soldini Refuge - Courmayeur",
