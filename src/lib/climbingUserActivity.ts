@@ -4,6 +4,8 @@
  */
 import {supabase} from './api';
 import {decodeTopoPath,encodeTopoPath} from './climbingTopoPath';
+import {fromLegacyTopoPath,legacyTopoPathFromV2,validatePhotoTopoV2,
+  type PhotoTopoDraftV2} from './climbingTopoV2';
 
 export const isG1RouteId=(id:string):boolean=>
   /^cragguide:\S{3,190}$/.test(id);
@@ -63,4 +65,78 @@ export async function saveMyClimbingTopoDraft(
     updated_at:new Date().toISOString(),
   },{onConflict:'user_id,route_id,commons_file'});
   if(error)throw Error('Salvataggio della bozza non riuscito');
+}
+
+/** M3: owner-only photo draft index. Existing v1 rows are lifted in memory;
+ * they are never rewritten until the owner explicitly saves an edit.
+ */
+export type MyTopoDraftVersion={
+  document:PhotoTopoDraftV2;revision:number;reviewStatus:string;
+};
+export type MyTopoRevision={
+  revision:number;document:PhotoTopoDraftV2;createdAt:string;
+};
+export async function listMyTopoPhotoDrafts(
+  userId:string,commonsFile:string,assetVersion='',
+):Promise<Map<string,MyTopoDraftVersion>>{
+  assertCommonsFile(commonsFile);
+  const {data:rows,error}=await supabase.from('climbing_topo_drafts')
+    .select('route_id,commons_file,path,topo_revision,review_status')
+    .eq('user_id',userId).eq('commons_file',commonsFile);
+  if(error)throw Error('Impossibile recuperare le bozze fotografiche');
+  const {data:versions,error:versionError}=await supabase
+    .from('climbing_topo_draft_revisions')
+    .select('route_id,revision,document')
+    .eq('user_id',userId).eq('commons_file',commonsFile)
+    .order('revision',{ascending:false});
+  if(versionError)throw Error('Impossibile leggere lo storico delle bozze');
+  const latest=new Map<string,{revision:number;document:unknown}>();
+  for(const entry of versions??[]){
+    if(typeof entry.route_id==='string'&&!latest.has(entry.route_id))
+      latest.set(entry.route_id,{revision:Number(entry.revision),document:entry.document});
+  }
+  const output=new Map<string,MyTopoDraftVersion>();
+  for(const row of rows??[]){
+    if(!isG1RouteId(row.route_id))continue;
+    const saved=latest.get(row.route_id);
+    const doc=saved?validatePhotoTopoV2(saved.document):
+      fromLegacyTopoPath({routeId:row.route_id,commonsFile,
+        path:row.path,assetVersion});
+    if(doc.routeId!==row.route_id||doc.commonsFile!==commonsFile)
+      throw Error('Identità della bozza in conflitto con il database');
+    output.set(row.route_id,{document:doc,
+      revision:Number(row.topo_revision??0),reviewStatus:row.review_status});
+  }
+  return output;
+}
+export async function listMyTopoRevisions(
+  userId:string,routeId:string,commonsFile:string,
+):Promise<MyTopoRevision[]>{
+  assertRouteId(routeId);assertCommonsFile(commonsFile);
+  const {data,error}=await supabase.from('climbing_topo_draft_revisions')
+    .select('revision,document,created_at').eq('user_id',userId)
+    .eq('route_id',routeId).eq('commons_file',commonsFile)
+    .order('revision',{ascending:false}).limit(30);
+  if(error)throw Error('Storico delle revisioni non disponibile');
+  return (data??[]).map(row=>({revision:Number(row.revision),
+    document:validatePhotoTopoV2(row.document),createdAt:String(row.created_at)}));
+}
+export async function saveMyClimbingTopoV2(
+  doc:PhotoTopoDraftV2,expectedRevision:number,
+):Promise<number>{
+  const verified=validatePhotoTopoV2(doc);
+  assertRouteId(verified.routeId);assertCommonsFile(verified.commonsFile);
+  if(!Number.isInteger(expectedRevision)||expectedRevision<0)throw Error('Revisione non valida');
+  const path=legacyTopoPathFromV2(verified);
+  const {data,error}=await supabase.rpc('save_climbing_topo_v2',{
+    p_route_id:verified.routeId,p_commons_file:verified.commonsFile,
+    p_path:path,p_document:verified,p_expected_revision:expectedRevision,
+  });
+  if(error)throw Error(/revision conflict|already reviewed/i.test(error.message)
+    ?'La bozza è stata modificata altrove o revisionata: ricarica prima di salvare.'
+    :'Salvataggio della bozza e della revisione non riuscito');
+  const revision=Number(data);
+  if(!Number.isInteger(revision)||revision<=expectedRevision)
+    throw Error('Il server non ha confermato una revisione nuova');
+  return revision;
 }
