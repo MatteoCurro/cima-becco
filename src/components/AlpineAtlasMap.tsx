@@ -195,6 +195,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,illu
   const onWaterSelectRef=useRef(onWaterSelect);onWaterSelectRef.current=onWaterSelect;
   const initialized=useRef(false);
   const [ready,setReady]=useState(false);
+  const [webglFailed,setWebglFailed]=useState(false);
   const [showTrails,setShowTrails]=useState(Boolean(selected || routes.length));
   // Route GPX polylines can contain thousands of nodes. Altitude hover updates
   // must not even recompute their bounds if the geographic data is unchanged.
@@ -219,12 +220,26 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,illu
     if(!container.current||mapRef.current)return;
     let hoverFrame=0;
     let lastNaturalHoverSlug:string|null=null;
-    const map=new MapLibreMap({
-      container:container.current,style:MAP_STYLE_URL,
-      center:selected?[selected.lng,selected.lat]:selectedPoint?[selectedPoint.lng,selectedPoint.lat]:[12.05,46.62],
-      zoom:selected||selectedPoint?initialPointZoom:8.6,minZoom:4,attributionControl:{compact:false},
-    });
+    let map:MapLibreMap;
+    try {
+      map=new MapLibreMap({
+        container:container.current,style:MAP_STYLE_URL,
+        center:selected?[selected.lng,selected.lat]:selectedPoint?[selectedPoint.lng,selectedPoint.lat]:[12.05,46.62],
+        zoom:selected||selectedPoint?initialPointZoom:8.6,minZoom:4,attributionControl:{compact:false},
+        pitch:0, // A reliable 2D base for touch screens and lower-power GPUs.
+      });
+    } catch (error) {
+      // MapLibre throws on unavailable WebGL. The fallback below uses raster
+      // OpenStreetMap (iframe), without a second map library or fake geometry.
+      console.warn('[atlas] WebGL unavailable, using raster fallback',error);
+      setWebglFailed(true);
+      return;
+    }
     mapRef.current=map;
+    map.on('error',event=>{
+      const reason=event.error?.name||'';
+      if(/GPUInitializationError|WebGL/i.test(reason))setWebglFailed(true);
+    });
     map.addControl(new MountainBasemapControl(initialBasemap),'top-right');
     map.addControl(new NavigationControl({showCompass:false}),'bottom-right');
     map.on('click',(event)=>{
@@ -626,6 +641,18 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,illu
       if(map.getLayer(id))map.setLayoutProperty(id,'visibility',showWater?'visible':'none');
   },[ready,showWater]);
 
+  const fallbackTarget=selected??selectedPoint??naturalPoints[0]??places[0];
+  const fallbackRoutePoint=routes.find(route=>route.coordinates.length)?.coordinates[0];
+  const fallbackLat=fallbackTarget?.lat??fallbackRoutePoint?.[1]??46.62;
+  const fallbackLng=fallbackTarget?.lng??fallbackRoutePoint?.[0]??12.05;
+  const fallbackSpan=.018;
+  const fallbackBbox=[
+    fallbackLng-fallbackSpan,fallbackLat-fallbackSpan,
+    fallbackLng+fallbackSpan,fallbackLat+fallbackSpan,
+  ].join(',');
+  const fallbackUrl='https://www.openstreetmap.org/export/embed.html?'+new URLSearchParams({
+    bbox:fallbackBbox,layer:'mapnik',marker:fallbackLat+','+fallbackLng,
+  }).toString();
   return <div className="cb-atlas-map-wrap" data-coordinate-pick={Boolean(onCoordinatePick)} data-route-cursor={hoverPoint?hoverPoint.join(","):"none"} data-cursor-ready={ready&&onRouteHover?"true":"false"}>
     <div className="cb-map-layer-switches" role="group" aria-label="Controlli della mappa">
       {frame&&<button type="button" aria-label="Inquadra elementi sulla mappa"
@@ -639,7 +666,18 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,illu
         <WaterPointIcon kind={waterKind} size={16}/>{waterKindLabel(waterKind)}
       </span>)}
     </div>}
-    <div ref={container} className="cb-atlas-map" style={{height}} role="application"
-      aria-label={caption ? `Mappa topografica: ${caption}` : selected||selectedPoint ? `Mappa topografica di ${(selected??selectedPoint)!.name} con sentieri vicini` : naturalPoints.length ? 'Mappa topografica dei passi con punti documentati' : naturalPolygons.length ? 'Mappa topografica dei laghi con perimetri verificati' : `Mappa topografica dedicata a ${kind==='rifugio'?'rifugi':kind==='bivacco'?'bivacchi':'paesi di montagna'}`}/>
+    {webglFailed
+      ? <div className="cb-atlas-map cb-atlas-raster-fallback" style={{height}}>
+          <iframe title={'Mappa semplificata di '+(caption||targetName||'Cima Becco')}
+            loading="lazy" src={fallbackUrl} referrerPolicy="no-referrer" />
+          <p>Vista 2D semplificata · I tracciati interattivi richiedono WebGL.
+            {' '}<a target="_blank" rel="noopener noreferrer"
+              href={'https://www.openstreetmap.org/?mlat='+fallbackLat+'&mlon='+fallbackLng+'#map=13/'+fallbackLat+'/'+fallbackLng}>
+              Apri la mappa completa
+            </a>
+          </p>
+        </div>
+      : <div ref={container} className="cb-atlas-map" style={{height}} role="application"
+          aria-label={caption ? `Mappa topografica: ${caption}` : selected||selectedPoint ? `Mappa topografica di ${(selected??selectedPoint)!.name} con sentieri vicini` : naturalPoints.length ? 'Mappa topografica dei passi con punti documentati' : naturalPolygons.length ? 'Mappa topografica dei laghi con perimetri verificati' : `Mappa topografica dedicata a ${kind==='rifugio'?'rifugi':kind==='bivacco'?'bivacchi':'paesi di montagna'}`}/>}
   </div>;
 }
