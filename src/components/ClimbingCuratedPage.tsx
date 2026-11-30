@@ -5,11 +5,13 @@ import {SiteHeader,SiteFooter} from './SiteChrome';
 import {ExploreNavigation} from './ExploreNavigation';
 import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
 import {ClimbingPhotoTopos} from './ClimbingPhotoTopos';
+import {ClimbingCuratedDossier} from './ClimbingCuratedDossier';
+import {buildClimbingPermalinks} from '../lib/climbingPermalinks.mjs';
 import {loadApprovedTopos,type ApprovedTopoCatalog} from '../lib/climbingPhotoTopos';
 import './climbingCurated.css';
 
 const count=(n:number)=>n.toLocaleString('it-IT');
-const href=(id:string)=>import.meta.env.BASE_URL+'?record='+encodeURIComponent(id)+'#falesie';
+
 const searchText=(x:CuratedClimbingRow)=>x.name.toLocaleLowerCase('it-IT');
 
 export function ClimbingCuratedPage(){
@@ -23,7 +25,7 @@ export function ClimbingCuratedPage(){
   const params=new URLSearchParams(window.location.search);
   const requested=params.get('record');
   const legacy=params.has('via')||params.has('luogo');
-  usePageTitle('Falesie, settori e vie · Cima Becco');
+
   useEffect(()=>{
     let mounted=true;
     loadCuratedClimbing().then(data=>{if(mounted)setCatalog(data);})
@@ -39,6 +41,8 @@ export function ClimbingCuratedPage(){
   },[]);
   const rows=catalog?.records??[];
   const byId=useMemo(()=>new Map(rows.map(r=>[r.id,r])),[rows]);
+  const links=useMemo(()=>buildClimbingPermalinks(rows),[rows]);
+  const href=(id:string)=>links.byRecord.get(id)?.path||'/falesie/';
   const sites=useMemo(()=>rows.filter(r=>r.kind==='site'),[rows]);
   const routes=useMemo(()=>rows.filter(r=>r.kind==='route'),[rows]);
   const descendants=useMemo(()=>{
@@ -62,7 +66,14 @@ export function ClimbingCuratedPage(){
   const filteredRoutes=useMemo(()=>routes.filter(r=>
     !needle||searchText(r).includes(needle)||
     (r.parentId?searchText(byId.get(r.parentId)??r).includes(needle):false)),[routes,needle,byId]);
-  const selected=requested?byId.get(requested):undefined;
+  const path=window.location.pathname.replace(/\/{2,}/g,'/');
+  const pathEntry=links.byPath.get(path);
+  const selected=requested?byId.get(requested):pathEntry?byId.get(pathEntry.id):undefined;
+  usePageTitle(selected?selected.name+' · Cima Becco':'Falesie, settori e vie · Cima Becco');
+  useEffect(()=>{
+    if(requested&&selected&&links.byRecord.has(selected.id))
+      window.history.replaceState(null,'',href(selected.id));
+  },[requested,selected?.id,links]);
   const selectedSite=selected?byId.get(descendants.get(selected.id)??''):undefined;
   const selectedFactProvenance=selected?.factProvenance;
   const topoRoutes=useMemo(()=>{
@@ -83,6 +94,10 @@ export function ClimbingCuratedPage(){
   const sitePoints=useMemo<NaturalMapPoint[]>(()=>sites.flatMap(site=>site.point
     ?[{slug:site.id,name:site.name,lat:site.point.lat,lng:site.point.lon,subtype:'crag'}]
     :[]),[sites]);
+  if(selected)return <div className="cb-curated-page"><SiteHeader sticky/>
+    <ExploreNavigation active="falesie"/>
+    <ClimbingCuratedDossier catalog={catalog!} selected={selected} links={links} topos={topos}/>
+  </div>;
   return <div className="cb-curated-page">
     <SiteHeader sticky/>
     <ExploreNavigation active="falesie"/>
