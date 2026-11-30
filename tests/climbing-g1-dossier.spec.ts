@@ -152,3 +152,21 @@ test('phone photo tab is visible without a fixed-height sidebar or horizontal ov
     await page.screenshot({path:'build/climbing-layout/photo-topo-mobile-390.png'});
   }
 });
+
+test('anonymous readers can see verified topos but cannot save ascent or edit a line',async({page})=>{
+  test.skip(!approved?.photos?.length,'No G1 approved photo');
+  const photo=approved.photos[0];
+  const route=photo.routes[0];
+  const siteId=links.byRecord.get(route.curatedRouteId)?.siteId;
+  test.skip(!siteId,'No G1 parent site');
+  await page.goto(get(siteId!)!);
+  await expect(page.locator('.cb-photo-topo-section')).toBeVisible();
+  const tick=page.getByRole('button',{name:/Accedi per registrare/}).first();
+  await expect(tick).toBeVisible();
+  const authoring=page.locator('.cb-climb-authoring-toggle').first();
+  await expect(authoring).toBeVisible();
+  await expect(authoring).toContainText('Disegna o correggi una linea');
+  await authoring.click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await expect(page.locator('.cb-climb-authoring-body')).toHaveCount(0);
+});
