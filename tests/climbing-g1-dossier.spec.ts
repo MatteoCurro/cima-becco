@@ -10,7 +10,7 @@ test('verified crag dossier has canonical direct URL, histogram and map satellit
   test.skip(!site,'No published G1 crag');
   await page.goto(get(site.id)!);
   await expect(page.getByRole('heading',{level:1,name:site.name})).toBeVisible();
-  await expect(page.getByText('La parete, dall’alto.',{exact:false})).toBeVisible();
+  await expect(page.locator('.cb-climb-map-frame h2')).toContainText('La parete');
   await expect(page.locator('.cb-climb-map-frame')).toBeVisible();
   await expect(page.locator('.cb-climb-dossier-hero')).toBeVisible();
   const bar=page.locator('.cb-climb-grade-filter button').first();
