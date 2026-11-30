@@ -33,3 +33,17 @@
 
 .cb-photo-topo-attribution{font-size:11px;line-height:1.6;color:#54695b;margin:0;overflow-wrap:anywhere}
 .cb-photo-topo-attribution a{color:#14543d;text-decoration:underline;text-underline-offset:2px}
+
+/* Editor shares the same photographic stage and controls as the published topo. */
+.cb-climb-authoring{display:grid;gap:8px;border-top:1px solid #dce6df;padding-top:11px}
+.cb-climb-authoring-toggle{justify-self:start;border:1px solid #c8d8c9;border-radius:9px;
+  padding:9px 13px;background:#eff5ed;color:#184638;font:800 12px/1.3 'Space Grotesk',sans-serif;
+  cursor:pointer}
+.cb-climb-authoring>small{color:#6c7c70;font-size:11px}
+.cb-climb-authoring-body{display:grid;gap:12px;min-width:0}
+.cb-climb-authoring-select{display:grid;gap:7px;color:#42634d;font:800 12px 'Space Grotesk',sans-serif}
+.cb-climb-authoring-select select{max-width:100%;width:100%;min-height:40px;padding:9px;
+  border:1px solid #ccdccd;border-radius:9px;color:#194936;background:#fff}
+.cb-climb-authoring .cb-photo-topo-section{padding:0;margin:0;border:0;border-radius:0;background:transparent}
+.cb-climb-editor-success{padding:10px;border-radius:8px;background:#e6f5df;color:#215037;font-size:12px}
+.cb-climb-editor-error{padding:10px;border-radius:8px;background:#fff1ec;color:#803d32;font-size:12px}

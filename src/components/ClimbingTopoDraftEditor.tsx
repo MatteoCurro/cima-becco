@@ -3,18 +3,22 @@
  * Existing source imagery and OSM objects are never changed by this component.
  * Advanced editing remains available in OpenClimbing's original GPL editor.
  */
-import {useMemo,useState,type MouseEvent} from 'react';
-import {encodeTopoPath} from '../lib/climbingTopoPath';
+import {useEffect,useMemo,useState,type MouseEvent} from 'react';
+import {decodeTopoPath,encodeTopoPath} from '../lib/climbingTopoPath';
 import type {TopoMarker,TopoPoint} from '../lib/climbingPhotoTopos';
 import './climbingPhotoTopos.css';
 
 export type TopoDraft={osmRouteId:string;commonsFile:string;path:string;
   status:'awaiting-review'};
-export function ClimbingTopoDraftEditor({imageUrl,commonsFile,osmRouteId,onDraft}:{
-  imageUrl:string;commonsFile:string;osmRouteId:string;
-  onDraft:(draft:TopoDraft)=>void;
+export function ClimbingTopoDraftEditor({imageUrl,commonsFile,osmRouteId,initialPath,onDraft}:{
+  imageUrl:string;commonsFile:string;osmRouteId:string;initialPath?:string;
+  onDraft:(draft:TopoDraft)=>void|Promise<void>;
 }){
-  const [points,setPoints]=useState<TopoPoint[]>([]);
+  const [points,setPoints]=useState<TopoPoint[]>(()=>decodeTopoPath(initialPath??''));
+  const [saving,setSaving]=useState(false);
+  const [saved,setSaved]=useState(false);
+  const [error,setError]=useState<string|null>(null);
+  useEffect(()=>{setPoints(decodeTopoPath(initialPath??''));setSaved(false);},[initialPath]);
   const [marker,setMarker]=useState<TopoMarker>(null);
   const [dotted,setDotted]=useState(false);
   const path=useMemo(()=>{
@@ -25,12 +29,13 @@ export function ClimbingTopoDraftEditor({imageUrl,commonsFile,osmRouteId,onDraft
     if(!rect.width||!rect.height||points.length>=160)return;
     const x=Math.min(1,Math.max(0,(event.clientX-rect.left)/rect.width));
     const y=Math.min(1,Math.max(0,(event.clientY-rect.top)/rect.height));
+    setSaved(false);
     setPoints(current=>[...current,{x,y,marker,dottedNext:dotted}]);
   };
   const openclimbing=/^osm:(node|way|relation):([1-9][0-9]+)$/.exec(osmRouteId);
   return <section className="cb-photo-topo-section" aria-label="Editor di bozza topo">
     <h3>Disegna una via sulla fotografia</h3>
-    <p>Bozza locale da revisionare: nessuna modifica viene inviata automaticamente a OSM.</p>
+    <p>Traccia una linea toccando o cliccando la foto. La bozza rimane privata finché non viene revisionata; non aggiorna OpenStreetMap.</p>
     <div className="cb-photo-topo-editor-toolbar">
       <label>Tipo di punto
         <select value={marker??''} onChange={event=>setMarker(
@@ -65,8 +70,15 @@ export function ClimbingTopoDraftEditor({imageUrl,commonsFile,osmRouteId,onDraft
     <label className="cb-photo-topo-draft-code">Tag OSM <code>wikimedia_commons:path</code>
       <textarea value={path} readOnly rows={3} aria-label="Tracciato nel formato OpenClimbing"/>
     </label>
-    <button type="button" disabled={!path} onClick={()=>onDraft({
-      osmRouteId,commonsFile,path,status:'awaiting-review'})}>Salva bozza per revisione</button>
+    <button type="button" disabled={!path||saving} aria-busy={saving}
+      onClick={()=>{setSaving(true);setError(null);setSaved(false);
+        void Promise.resolve(onDraft({osmRouteId,commonsFile,path,status:'awaiting-review'}))
+          .then(()=>setSaved(true))
+          .catch(()=>setError('La bozza non è stata salvata. Riprova.'))
+          .finally(()=>setSaving(false));
+      }}>{saving?'Salvataggio…':'Salva la mia bozza'}</button>
+    {saved&&<p className="cb-climb-editor-success" role="status">Bozza privata salvata sul tuo account. Sarà disponibile anche su altri dispositivi.</p>}
+    {error&&<p className="cb-climb-editor-error" role="alert">{error}</p>}
     {openclimbing&&<p>Per la modifica direttamente su OSM, usa
       {' '}<a href={'https://openclimbing.org/it/'+openclimbing[1]+'/'+openclimbing[2]}
       target="_blank" rel="noreferrer">l'editor originale OpenClimbing</a>.</p>}

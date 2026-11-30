@@ -1,18 +1,25 @@
 import {useEffect,useMemo,useState} from 'react';
 import {approvedToposForRoutes,commonsPhotoSrc,type ApprovedTopoCatalog,
   type ApprovedTopoPhoto,type ApprovedTopoRoute} from '../lib/climbingPhotoTopos';
+import type {CuratedClimbingRow} from '../lib/climbingCurated';
+import {ClimbingTopoAuthoring} from './ClimbingTopoAuthoring';
 import './climbingPhotoTopos.css';
 
 type Props={catalog:ApprovedTopoCatalog|null;routeIds:readonly string[];
-  openRoute?:(id:string)=>void;focusedRouteId?:string|null};
+  openRoute?:(id:string)=>void;focusedRouteId?:string|null;
+  availableRoutes?:readonly CuratedClimbingRow[];
+  userId?:string|null;onSignIn?:()=>void;};
 const point=(x:number,y:number)=>({x:x*1000,y:y*1000});
 const markerTitle:Record<string,string>={
   A:'Sosta segnata nella fonte',B:'Spit segnalato nella fonte',
   P:'Chiodo segnalato nella fonte',S:'Cordino segnalato nella fonte',
   U:'Linea incompleta nella fonte'
 };
-function PhotoTopo({photo,openRoute,focusedRouteId}:{photo:ApprovedTopoPhoto;
-  openRoute?:(id:string)=>void;focusedRouteId?:string|null}){
+function PhotoTopo({photo,openRoute,focusedRouteId,availableRoutes,userId,onSignIn}:{
+  photo:ApprovedTopoPhoto;openRoute?:(id:string)=>void;focusedRouteId?:string|null;
+  availableRoutes?:readonly CuratedClimbingRow[];
+  userId?:string|null;onSignIn?:()=>void;
+}){
   const [selected,setSelected]=useState(photo.routes[0]?.curatedRouteId??'');
   const [broken,setBroken]=useState(false);
   const [imageReady,setImageReady]=useState(false);
@@ -104,18 +111,23 @@ function PhotoTopo({photo,openRoute,focusedRouteId}:{photo:ApprovedTopoPhoto;
       {active?.points.some(p=>p.marker)&&<ul className="sr-only">
         {active.points.filter(p=>p.marker).map((p,i)=><li key={i}>{markerTitle[p.marker!]}</li>)}
       </ul>}
+      {availableRoutes&&onSignIn&&<ClimbingTopoAuthoring photo={photo}
+        routes={availableRoutes} userId={userId??null} onSignIn={onSignIn}/>}
     </div>
   </div>;
 }
 /** Show only G1 manually verified OSM<->curated route associations. */
-export function ClimbingPhotoTopos({catalog,routeIds,openRoute,focusedRouteId}:Props){
+export function ClimbingPhotoTopos({catalog,routeIds,openRoute,focusedRouteId,
+  availableRoutes,userId,onSignIn}:Props){
   const photos=approvedToposForRoutes(catalog,routeIds);
   if(!photos.length)return null;
   return <section className="cb-photo-topo-section" aria-label="Foto topo delle vie">
     <h3>Le vie sulla roccia</h3>
     <p>Fotografie reali con i tracciati delle vie già documentati e verificati.</p>
     <div className="cb-photo-topo-gallery">
-      {photos.map(p=><PhotoTopo key={p.commonsFile} photo={p} openRoute={openRoute} focusedRouteId={focusedRouteId}/>)}
+      {photos.map(p=><PhotoTopo key={p.commonsFile} photo={p} openRoute={openRoute}
+        focusedRouteId={focusedRouteId} availableRoutes={availableRoutes}
+        userId={userId} onSignIn={onSignIn}/>)}
     </div>
   </section>;
 }
