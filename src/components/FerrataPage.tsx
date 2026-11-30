@@ -308,6 +308,22 @@ function CortinaSourceDetail({entry}:{entry:CortinaSourceDocument}){
             Cortina Marketing · articolo originale</a>. <a href={import.meta.env.BASE_URL+'fonti-e-crediti/'}>
             Fonti e crediti</a>.</p>
         </FerrataSection>
+        <FerrataSection kicker="04 / ALTRE FONTI" title="Altri documenti del censimento" icon="book-open">
+          <p className="cb-location-muted-note">Documenti della stessa raccolta editoriale,
+            non relazioni geografiche verificate: nessuna distanza o accesso è stato dedotto.</p>
+          <div className="cb-nearby-entities-grid">
+            {cortinaSourceDocuments.filter(other=>other.id!==entry.id)
+              .sort((a,b)=>Number(b.sourceRegionalContext===entry.sourceRegionalContext)-
+                Number(a.sourceRegionalContext===entry.sourceRegionalContext))
+              .slice(0,4).map(other=><a key={other.id} className="cb-nearby-entity" href={cortinaSourceHref(other.slug)}>
+                <span className="cb-nearby-entity-icon"><FaIcon name="book-open" size={20}/></span>
+                <span className="cb-nearby-entity-content"><small>Archivio Cortina · G0</small>
+                  <strong>{other.name}</strong><span>Consulta il documento</span></span>
+                <span className="cb-nearby-entity-open" aria-hidden="true">↗</span>
+              </a>)}
+          </div>
+          <a href={import.meta.env.BASE_URL+'ferrate/'}>Esplora tutte le ferrate e i documenti ↗</a>
+        </FerrataSection>
       </DetailLayout>
     </main>
     <SiteFooter/>
