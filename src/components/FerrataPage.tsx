@@ -10,6 +10,7 @@ import { SiteHeader, SiteFooter } from './SiteChrome';
 import { DetailFacts, DetailLayout, DetailMetrics, DetailSectionHeading } from './DetailPrimitives';
 import { AlpineAtlasMap } from './AlpineAtlasMap';
 import { MapContextLabel } from './MapContextLabel';
+import { AtlasCompletionButton,usePublicCompletionCounts,CompletionPeople } from './AtlasCompletion';
 import { usePageTitle } from '../lib/pageTitle';
 import '../alpineAtlas.css';
 import '../alpineExplore.css';
@@ -104,6 +105,7 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
             <div className="cb-ferrata-ironic" aria-label="Soprannome ironico, non difficoltà ufficiale">
               <strong>{mood.label}</strong><p>{mood.reason}</p>
             </div>
+            <AtlasCompletionButton kind="ferrata" entityId={entry.slug} name={entry.name}/>
             <div className="cb-location-actions">
               <a className="cb-location-action-primary" href={source.url} target="_blank"
                 rel="noopener noreferrer">CONSULTA LA SCHEDA UFFICIALE ↗</a>
@@ -201,6 +203,7 @@ function ReviewedFerrataDetail({entry}:{entry:ReviewedVieferrate}){
           <span className="cb-atlas-kind">{entry.kind==='equipped_trail'?'SENTIERO ATTREZZATO':'VIA FERRATA'} · DOSSIER INFORMATIVO G2</span>
           <h1>{entry.name}</h1>
           <p className="cb-location-lead">{entry.editorial.summary}</p>
+          <AtlasCompletionButton kind="ferrata" entityId={entry.slug} name={entry.name}/>
           <div className="cb-location-actions">
             <a className="cb-location-action-primary" href={entry.sourceUrl}
               target="_blank" rel="noopener noreferrer">CONSULTA LA RELAZIONE ORIGINALE ↗</a>
@@ -373,6 +376,9 @@ export function FerrataPage(){
     !query.trim()||[item.name,item.sourceRegionalContext,item.startAsText||'',
       item.endAsText||'',item.supportPlacesAsText||''].some(t=>
         t.toLocaleLowerCase('it-IT').includes(query.trim().toLocaleLowerCase('it-IT')))),[query]);
+  const people=usePublicCompletionCounts('ferrata',[
+    ...matches.map(item=>item.slug),...reviewedMatches.map(item=>item.slug),
+  ]);
   const points=useMemo(()=>[
     ...matches.map(e=>({slug:e.slug,name:e.name,lat:e.geo.point.lat,lng:e.geo.point.lng,
       subtype:'ferrata_tour_reference_point'})),
@@ -415,13 +421,15 @@ export function FerrataPage(){
           <a href={ferrataHref(item.slug)}>
             <span className="cb-ferrata-grade">{item.technicalDifficulty.originalValue}</span>
             <span><strong>{item.name}</strong><small>{item.locationLabel}</small>
-              <span>{formatted(tourValue(item,'distanceKm'),1)} km di giro · +{formatted(tourValue(item,'gainM'))} m · {Math.floor(tourValue(item,'durationMin')/60)} h {String(tourValue(item,'durationMin')%60).padStart(2,'0')} min</span></span>
+              <span>{formatted(tourValue(item,'distanceKm'),1)} km di giro · +{formatted(tourValue(item,'gainM'))} m · {Math.floor(tourValue(item,'durationMin')/60)} h {String(tourValue(item,'durationMin')%60).padStart(2,'0')} min</span>
+              <CompletionPeople count={people.get(item.slug)}/></span>
           </a>
         </li>)}{reviewedMatches.filter(e=>!matches.some(m=>m.slug===e.slug)).map(item=><li key={item.sourceId}>
           <a href={ferrataHref(item.slug)}>
             <span className="cb-ferrata-grade">{item.facts.originalGrade||'G2'}</span>
             <span><strong>{item.name}</strong><small>{item.kind==='equipped_trail'?'Sentiero attrezzato':'Via ferrata'} · VieFerrate.it · posizione verificata</small>
-              <span>{item.editorial.summary}</span></span>
+              <span>{item.editorial.summary}</span>
+              <CompletionPeople count={people.get(item.slug)}/></span>
           </a>
         </li>)}</ul>
         <section className="cb-location-section cb-ferrata-source-census" aria-label="Censimento documentale Cortina">
