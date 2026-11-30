@@ -3,6 +3,7 @@
  * physical safety from an OSM tag. Bibbia §§14-18, 30-32.
  */
 import type {ClimbingOsmInventoryRecord} from './climbingRichSources';
+import {compareClimbingGrades} from './climbingGradeAdapter';
 
 type Source = Pick<ClimbingOsmInventoryRecord,
   'sourceKind'|'originalSourceTags'|'lengthMinReportedM'|'lengthMaxReportedM'|
@@ -241,6 +242,7 @@ export function summarizeClimbingCragRoutes(
     shortestCensusedRouteM:lengths.length?Math.min(...lengths):null,
     longestCensusedRouteM:lengths.length?Math.max(...lengths):null,
     gradeGroups:[...groups.values()].sort((a,b)=>a.scale.localeCompare(b.scale,'it')||
-      a.grade.localeCompare(b.grade,'it',{numeric:true})),
+      (compareClimbingGrades({grade:a.grade,scale:a.scale},{grade:b.grade,scale:b.scale})??
+   a.grade.localeCompare(b.grade,'it',{numeric:true}))),
   };
 }

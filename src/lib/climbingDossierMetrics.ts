@@ -1,5 +1,7 @@
 /** Climbing dossier derived facts — never infer identity or GPS points. */
 import type {CuratedClimbingRow} from './climbingCurated';
+import {parseClimbingGrade,normalizeClimbingGradeScale,climbingGradeScaleLabel,
+ type ClimbingGradeScale} from './climbingGradeAdapter';
 export type ClimbingGradeBin={grade:string;count:number};
 export function gradeDistribution(routes:readonly CuratedClimbingRow[]):ClimbingGradeBin[]{
   const grades=new Map<string,number>();
@@ -10,6 +12,29 @@ export function gradeDistribution(routes:readonly CuratedClimbingRow[]):Climbing
   return [...grades].sort((a,b)=>a[0].localeCompare(b[0],'it',{numeric:true}))
     .map(([grade,count])=>({grade,count}));
 }
+
+/** A histogram never treats equal-looking grades from distinct scales as one. */
+export type ClimbingGradeBucket={key:string;grade:string;scale:ClimbingGradeScale|null;
+ scaleLabel:string;count:number;sortScore:number|null};
+export function gradeDistributionByScale(routes:readonly CuratedClimbingRow[]):ClimbingGradeBucket[]{
+ const groups=new Map<string,ClimbingGradeBucket>();
+ for(const route of routes){
+  const grade=route.gradeReported?.trim();if(!grade)continue;
+  const scale=normalizeClimbingGradeScale(route.gradeSystemReported);
+  const scaleLabel=scale?climbingGradeScaleLabel(scale):
+   route.gradeSystemReported?.trim()||'Scala non dichiarata';
+  const key=JSON.stringify([scaleLabel.toLowerCase(),grade.toLowerCase()]);
+  const existing=groups.get(key);
+  if(existing){existing.count++;continue;}
+  const parsed=parseClimbingGrade({grade,scale:route.gradeSystemReported});
+  groups.set(key,{key,grade,scale,scaleLabel,count:1,
+   sortScore:parsed.status==='valid'?(parsed.minScore+parsed.maxScore)/2:null});
+ }
+ return [...groups.values()].sort((a,b)=>a.scaleLabel.localeCompare(b.scaleLabel,'it')||
+  (a.sortScore!=null&&b.sortScore!=null?a.sortScore-b.sortScore:0)||
+  a.grade.localeCompare(b.grade,'it',{numeric:true}));
+}
+
 export function gradeProfile(routes:readonly CuratedClimbingRow[]):string {
   // The thresholds only describe French sport climbing levels where the
   // French grading system is explicitly sourced. Never mix UIAA, YDS or Font.
