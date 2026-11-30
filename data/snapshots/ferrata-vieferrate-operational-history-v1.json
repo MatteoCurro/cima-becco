@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0",
+  "sourceType": "historical_operational_evidence_not_for_frontend",
+  "checkedAt": "2026-11-30T05:44:13.694Z",
+  "records": [
+    {
+      "sourceId": "vieferrate:article:e76a496ecb651f22c7cf",
+      "previousStatus": "review",
+      "previousReason": "Ordinanza comunale Pietracamela n.36 del 4/9/2026: Ferrata dei Ginepri (ex Brizio) interdetta fino a nuove disposizioni; serve verifica di revoca e modulo alert prima di qualunque pagina operativa.",
+      "previousEvidence": [
+        "https://www.loscarpone.cai.it/dettaglio/gran-sasso-chiude-la-ferrata-dei-ginepri-torna-il-nodo-manutenzione/"
+      ],
+      "reviewedAt": "2026-11-30T05:44:13.694Z"
+    },
+    {
+      "sourceId": "vieferrate:article:a6b040c1f38648baea97",
+      "previousStatus": "review",
+      "previousReason": "Ferrata Via della Vita: segnalata frana il 2 giugno 2026 e successiva chiusura; la sua pubblicazione necessita di un avviso ufficiale attuale e verificato, non di un itinerario attivo.",
+      "previousEvidence": [
+        "https://www.cai-fvg.it/sentieri-cai-fvg/settore-5-alpi-giulie/ferrata-via-della-vita/"
+      ],
+      "reviewedAt": "2026-11-30T05:44:13.694Z"
+    },
+    {
+      "sourceId": "vieferrate:article:a65f21da79587d9497fe",
+      "previousStatus": "review",
+      "previousReason": "Via ferrata Amalia Zuani Bornettini (611F): il CAI/Società Alpina delle Giulie ha pubblicato il 7 settembre 2026 la chiusura per frana e tratte inagibili; mantenere in revisione fino a revoca verificata.",
+      "previousEvidence": [
+        "https://caisag.ts.it/chiusa-la-via-ferrata-amalia-2026/",
+        "https://www.cai-fvg.it/sentieri-cai-fvg/settore-6-alpi-giulie/ferrata-via-amalia-zuani-bornettini/"
+      ],
+      "reviewedAt": "2026-11-30T05:44:13.694Z"
+    },
+    {
+      "sourceId": "vieferrate:article:24aa2b01d2cdb9e5a77a",
+      "previousStatus": "review",
+      "previousReason": "La ferrata Simone Contessi al Monte Due Mani è interdetta per ordinanza del Comune di Ballabio dopo smottamento; il CAI Ballabio conferma la chiusura fino a nuova comunicazione. Non presentarla come itinerario attivo.",
+      "previousEvidence": [
+        "https://caiballabio.it/?page_id=1643",
+        "https://cai.lecco.it/raccolta-fondi-ferrata-contessi/"
+      ],
+      "reviewedAt": "2026-11-30T05:44:13.694Z"
+    },
+    {
+      "sourceId": "vieferrate:article:188fb082fc6d1ebebc70",
+      "previousStatus": "review",
+      "previousReason": "Ferrata Gamma 1 al Pizzo d'Erna tuttora interdetta: il Comune di Lecco ha confermato il 20 agosto 2026 la sola riapertura della Gamma 2; la stampa locale ha ribadito il 10 novembre 2026 la chiusura della Gamma 1 per massi instabili.",
+      "previousEvidence": [
+        "https://www.comune.lecco.it/Novita/Avvisi/Riapertura-via-ferrata-Gamma-2",
+        "https://lecconotizie.com/montagna/lecco-montagna/la-ferrata-gamma-1-sul-pizzo-derna-e-ancora-chiusa-ci-sono-massi-instabili/"
+      ],
+      "reviewedAt": "2026-11-30T05:44:13.694Z"
+    },
+    {
+      "sourceId": "vieferrate:article:2ed6f727734285549036",
+      "previousStatus": "review",
+      "previousReason": "Ferrata Orrido di Foresto: CHIUSA per lavori di manutenzione sul portale comunale dal 13 novembre 2026 senza una riapertura verificata, controllata il 30 novembre.",
+      "previousEvidence": [
+        "https://www.orridoforesto.it/stato/"
+      ],
+      "reviewedAt": "2026-11-30T05:44:13.694Z"
+    },
+    {
+      "sourceId": "vieferrate:article:d1e07f61996d1dce2ab6",
+      "previousPlanning": "Il Comune di Oltre il Colle ha comunicato la riapertura dopo lavori di ripristino nel 2026. Le condizioni sul terreno richiedono comunque una verifica aggiornata.",
+      "operationalNotice": null,
+      "reviewedAt": "2026-11-30T05:44:13.694Z"
+    },
+    {
+      "sourceId": "vieferrate:article:2d5906ca683d409e34af",
+      "previousPlanning": "Dopo l'incendio del giugno 2026 e i lavori di ripristino, il percorso è stato riaperto il 3 luglio 2026. Il senso unico orario disposto per agosto non costituisce una regola annuale permanente.",
+      "operationalNotice": null,
+      "reviewedAt": "2026-11-30T05:44:13.694Z"
+    },
+    {
+      "sourceId": "vieferrate:article:f3d701813ce46fce5b91",
+      "previousPlanning": "Nel 2026 è stata segnalata la riapertura dopo lavori e verifiche. È opportuno controllare eventuali ordinanze comunali e scegliere con attenzione le varianti tecniche.",
+      "operationalNotice": null,
+      "reviewedAt": "2026-11-30T05:44:13.694Z"
+    },
+    {
+      "sourceId": "vieferrate:article:7d6baece7639b1c8cf04",
+      "previousPlanning": "Il Comune di Lecco ha comunicato la riapertura della Gamma 2 il 20 agosto 2026 dopo lavori sulle attrezzature. La Gamma 1, distinta e non intercambiabile, risultava invece ancora interdetta nello stesso avviso. Verificare eventuali aggiornamenti prima della partenza.",
+      "operationalNotice": {
+        "sourceUrl": "https://www.comune.lecco.it/Novita/Avvisi/Riapertura-via-ferrata-Gamma-2",
+        "date": "2026-08-20",
+        "message": "Riapertura annunciata dopo ripristino, da riverificare prima della partenza"
+      },
+      "reviewedAt": "2026-11-30T05:44:13.694Z"
+    },
+    {
+      "sourceId": "vieferrate:article:fc99f24e65e2a45298a2",
+      "previousPlanning": "Realizzata per il venticinquesimo anniversario del CAI di Canzo, è distinta dalla ferrata 30° OSA del Corno Rat, soggetta a ordinanza di chiusura separata.",
+      "operationalNotice": null,
+      "reviewedAt": "2026-11-30T05:44:13.694Z"
+    },
+    {
+      "sourceId": "vieferrate:article:903a3a892e48a2b28e07",
+      "previousPlanning": "La ferrata è normalmente chiusa nella stagione invernale dal 15 novembre al 14 aprile; verificare disposizioni e condizioni ufficiali prima della visita.",
+      "operationalNotice": {
+        "sourceUrl": "https://viaferratasofswitzerland.com/vf/klettersteig-gabi-simplon",
+        "checkedAt": "2026-11-30T05:34:39.564Z",
+        "text": "Chiusura stagionale invernale pubblicata dal portale alpino svizzero: periodo 15 novembre–14 aprile",
+        "reviewNeededAtSeasonChange": true
+      },
+      "reviewedAt": "2026-11-30T05:44:13.694Z"
+    },
+    {
+      "sourceId": "vieferrate:article:1d98689c3c7eb48ec83f",
+      "previousPlanning": "Il 29 aprile 2025 è stata ufficializzata la riapertura dopo lavori di consolidamento e monitoraggio. Questa data non certifica le condizioni odierne.",
+      "operationalNotice": null,
+      "reviewedAt": "2026-11-30T05:44:13.694Z"
+    }
+  ]
+}
