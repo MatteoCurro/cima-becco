@@ -97,7 +97,8 @@ function showView(view){
  if(view==='index'){renderIndex();}if(view==='detail'){renderDetail()}showTrack();
  refreshFocusMarkers();
 }
-function openDetail(id){const p=P.find(x=>x.id===id);if(!p)return;state.detailFromHome=state.view==='home';state.selected=id;state.tab='overview';state.cat=p.kind;showView('detail');focusCurrent(true);}function renderDetail(){
+function openDetail(id){const p=P.find(x=>x.id===id);if(!p)return;state.detailFromHome=state.view==='home';state.selected=id;state.tab='overview';state.cat=p.kind;showView('detail');focusCurrent(true);}
+function renderDetail(){
  const p=current();if(!p)return;
  $('#detailEyebrow').textContent=prettyKind(p.kind).toUpperCase()+' / DOSSIER GEOGRAFICO';$('#detailName').textContent=p.name;
  const tag=$('#detailTag');tag.textContent=p.kind==='sentiero'?'NON SPIANA':p.kind==='ferrata'?'VAI BOMBER':p.kind==='cima'?'STRATTONA':'MERENDEROS';
@@ -196,7 +197,8 @@ function applyWeather(){
   try{m.setRain(mode==='rain'?{density:['interpolate',['linear'],['zoom'],10,.06,12,.3,15,.53],intensity:.7,opacity:.46,color:'#d4dfe3',direction:[0,80],'droplet-size':[2.7,13]}:null)}catch{}
   try{m.setSnow(mode==='snow'?{density:['interpolate',['linear'],['zoom'],10,.12,12,.39,15,.59],intensity:.72,opacity:.7,color:'#fff','flake-size':.65,direction:[0,45]}:null)}catch{}
  },oldKey?900:120);
-}function updateWeatherUI(message){const chip=$('#weatherChip');if(state.view!=='home')return;const w=state.weather,mode=weatherMode(w),name={clear:'Sereno / variabile',rain:'Pioggia',snow:'Neve',fog:'Nebbia'}[mode];$('#weatherIcon').textContent={clear:'☀',rain:'☂',snow:'❄',fog:'≋'}[mode]||'◌';$('#weatherLabel').textContent=message||'METEO · CENTRO DELLA CAMERA';$('#weatherValue').textContent=w?.current?`${Math.round(w.current.temperature_2m)}° · ${name}`:'Meteo in aggiornamento';$('#weatherSub').textContent=w?.current?`${state.wxLocation?.lat.toFixed(2)}° N, ${state.wxLocation?.lng.toFixed(2)}° E · ${w.current.time?.slice(11,16)||'ora non nota'}`:'Seleziona un territorio o sposta la mappa';chip.title='Condizioni correnti Open-Meteo sul centro geografico della mappa; non è una previsione sul percorso in quota.';applyWeather();}
+}
+function updateWeatherUI(message){const chip=$('#weatherChip');if(state.view!=='home')return;const w=state.weather,mode=weatherMode(w),name={clear:'Sereno / variabile',rain:'Pioggia',snow:'Neve',fog:'Nebbia'}[mode];$('#weatherIcon').textContent={clear:'☀',rain:'☂',snow:'❄',fog:'≋'}[mode]||'◌';$('#weatherLabel').textContent=message||'METEO · CENTRO DELLA CAMERA';$('#weatherValue').textContent=w?.current?`${Math.round(w.current.temperature_2m)}° · ${name}`:'Meteo in aggiornamento';$('#weatherSub').textContent=w?.current?`${state.wxLocation?.lat.toFixed(2)}° N, ${state.wxLocation?.lng.toFixed(2)}° E · ${w.current.time?.slice(11,16)||'ora non nota'}`:'Seleziona un territorio o sposta la mappa';chip.title='Condizioni correnti Open-Meteo sul centro geografico della mappa; non è una previsione sul percorso in quota.';applyWeather();}
 function refreshWeatherSoon(ms=1300){if(state.view!=='home'||!state.mapReady)return;clearTimeout(state.wxTimer);state.wxTimer=setTimeout(fetchWeather,ms)}
 async function fetchWeather(force=false){const m=state.map;if(!m||state.view!=='home')return;const ctr=m.getCenter(),lat=Number(ctr.lat),lng=Number(ctr.lng);if(!Number.isFinite(lat)||!Number.isFinite(lng))return;const key=(Math.round(lat*20)/20).toFixed(2)+','+(Math.round(lng*20)/20).toFixed(2);state.wxLocation={lat,lng};const cached=state.wxCache.get(key);if(!force&&cached&&Date.now()-cached.at<9*60*1000){state.weather=cached.data;state.wxLastKey=key;updateWeatherUI();return}if(state.wxAbort)state.wxAbort.abort();const ctl=new AbortController();state.wxAbort=ctl;updateWeatherUI('METEO · LETTURA DELLA ZONA');const url='https://api.open-meteo.com/v1/forecast?latitude='+lat.toFixed(5)+'&longitude='+lng.toFixed(5)+'&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code,is_day,precipitation,snowfall,cloud_cover&daily=sunrise,sunset&timezone=auto';try{const r=await fetch(url,{signal:ctl.signal});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();if(ctl.signal.aborted||state.view!=='home')return;state.weather=data;state.wxLastKey=key;state.wxCache.set(key,{data,at:Date.now()});updateWeatherUI()}catch(err){if(ctl.signal.aborted)return;state.weather=null;updateWeatherUI('METEO · NON DISPONIBILE');$('#weatherValue').textContent='Servizio non raggiungibile';$('#weatherSub').textContent='La mappa resta disponibile';console.info('Open-Meteo',err.message)}}
 function initMap(){
@@ -295,7 +297,8 @@ async function loadFocusTrack(route){
 function openMega(){const e=$('#exploreOverlay');e.hidden=false;document.body.style.overflow='hidden';$('#closeExplore').focus();}
 function closeMega(){const e=$('#exploreOverlay');e.hidden=true;document.body.style.overflow='';$('#openExplore').focus();}
 function gradeClass(value){const s=String(value||'').trim().toUpperCase();if(/^A/.test(s))return 'grade-easy';if(/^B/.test(s))return 'grade-mid';if(/^C/.test(s))return 'grade-hard';if(/^D|^E|^F/.test(s))return 'grade-extreme';return 'grade-neutral'}
-function makeSiteHref(path){if(!path)return null;return /^https?:\/\//i.test(path)?path:SITE.replace(/\/$/,'')+'/'+String(path).replace(/^\//,'')}function romeDay(date=new Date()){
+function makeSiteHref(path){if(!path)return null;return /^https?:\/\//i.test(path)?path:SITE.replace(/\/$/,'')+'/'+String(path).replace(/^\//,'')}
+function romeDay(date=new Date()){
  const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date);
  const at=k=>parts.find(p=>p.type===k)?.value||'01',year=+at('year'),month=+at('month'),day=+at('day');
  return{key:`${year}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`,ordinal:Math.floor(Date.UTC(year,month-1,day)/86400000),label:new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',day:'numeric',month:'long',year:'numeric'}).format(date)};
@@ -394,7 +397,8 @@ function visibilityScore(p,bearing){const m=state.map;if(!m?.queryTerrainElevati
 }
 function showFocusPopup(p){const m=state.map;if(!m?.isStyleLoaded()||state.view!=='home')return;
  if(state.focusPopup)state.focusPopup.remove();
- const popup=new mapboxgl.Popup({closeButton:true,closeOnMove:false,offset:34,maxWidth:'295px'}).setLngLat([p.lng,p.lat]).setHTML(`<div class="focusPopup"><small>${esc(prettyKind(p.kind).toUpperCase())} · ${esc(numberInfo(p))}</small><strong>${esc(p.name)}</strong><p>${esc(p.kind==='ferrata'?'Punto di riferimento, non attacco':p.area)}</p><a href="#" id="focusPopupOpen">Apri scheda ↗</a></div>`).addTo(m); popup.getElement()?.querySelector('#focusPopupOpen')?.addEventListener('click',e=>{e.preventDefault();popup.remove();openDetail(p.id)});
+ const popup=new mapboxgl.Popup({closeButton:true,closeOnMove:false,offset:34,maxWidth:'295px'}).setLngLat([p.lng,p.lat]).setHTML(`<div class="focusPopup"><small>${esc(prettyKind(p.kind).toUpperCase())} · ${esc(numberInfo(p))}</small><strong>${esc(p.name)}</strong><p>${esc(p.kind==='ferrata'?'Punto di riferimento, non attacco':p.area)}</p><a href="#" id="focusPopupOpen">Apri scheda ↗</a></div>`).addTo(m);
+ popup.getElement()?.querySelector('#focusPopupOpen')?.addEventListener('click',e=>{e.preventDefault();popup.remove();openDetail(p.id)});
  state.focusPopup=popup;
 }
 
