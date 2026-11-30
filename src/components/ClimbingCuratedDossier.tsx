@@ -395,6 +395,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
                   p.slug.startsWith('community-reviewed-coordinate:'))return;
                 const url=links.byRecord.get(p.slug)?.path;if(url)window.location.assign(url);}}
               initialBasemap="satellite" highlightedNaturalSlug={mapHovered}
+              onNaturalHover={slug=>setHovered(slug&&byId.has(slug)?slug:null)}
               caption={'Punti documentati di '+selected.name} height="min(58vh, 630px)"/>:
               <p>Posizione geografica non ancora verificata.</p>}
             <p className="cb-climb-map-note">{geoPoints.length>0?
