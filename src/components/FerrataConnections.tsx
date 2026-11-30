@@ -63,9 +63,9 @@ export function FerrataConnections({lat,lng,slug}:{lat:number;lng:number;slug:st
       const dedup=new Map<string,Connection>();
       for(const item of links){
         if((item.kind==='ferrata'&&item.href===ferrataHref(slug))||item.id==='route:'+slug)continue;
-        // Deduplicate exact source names in the same kilometre only for display.
-        // Do not mutate canonical identifiers or merge unrelated entities.
-        const key=item.kind+':'+item.name.trim().toLocaleLowerCase('it-IT').replace(/\s+/g,' ');
+        // La stessa denominazione non prova che due record siano identici:
+        // elimina solo URL canonici esattamente ripetuti.
+        const key=item.href;
         const previous=dedup.get(key);
         if(!previous||item.distanceKm<previous.distanceKm)dedup.set(key,item);
       }
