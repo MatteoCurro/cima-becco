@@ -6,6 +6,7 @@ import {straightLineKm} from '../lib/nearbyAtlas';
 import {DetailLayout,DetailMetrics,DetailSectionHeading} from './DetailPrimitives';
 import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
 import {FaIcon} from './FaIcon';
+import {ClimbingTechnicalIcon} from './ClimbingTechnicalIcon';
 import {SiteHeader,SiteFooter} from './SiteChrome';
 import {ExploreNavigation} from './ExploreNavigation';
 import {
@@ -54,9 +55,9 @@ const gradeColor=(row:CuratedClimbingRow)=>{
   return GRADE_BANDS.find(b=>b.key===band)?.color??'#bcc6bc';
 };
 const routeDetail=(r:CuratedClimbingRow)=>[
-  r.lengthReportedM!=null?{icon:'route' as const,label:r.lengthReportedM+' m',title:'Lunghezza documentata'}:null,
-  r.boltsCountReported!=null?{icon:'bolt' as const,label:String(r.boltsCountReported)+' spit',title:'Numero di spit dichiarato, non rinvii consigliati'}:null,
-  r.pitchesReported!=null?{icon:'mountain' as const,label:String(r.pitchesReported)+' tiri',title:'Numero di tiri dichiarato'}:null,
+  r.lengthReportedM!=null?{icon:'length' as const,label:r.lengthReportedM+' m',title:'Lunghezza documentata'}:null,
+  r.boltsCountReported!=null?{icon:'bolts' as const,label:String(r.boltsCountReported)+' spit',title:'Numero di spit dichiarato, non rinvii consigliati'}:null,
+  r.pitchesReported!=null?{icon:'pitches' as const,label:String(r.pitchesReported)+' tiri',title:'Numero di tiri dichiarato'}:null,
 ].filter((v):v is NonNullable<typeof v>=>v!==null);
 
 export function ClimbingCuratedDossier({
@@ -173,7 +174,7 @@ export function ClimbingCuratedDossier({
         <p>Grado riportato: <span className="cb-curated-grade" style={{background:gradeColor(selected)}}>{selected.gradeReported||'Non censito'}</span>
           {selected.gradeSystemReported?' · '+selected.gradeSystemReported:''}</p>
         <div className="cb-curated-route-icons">{selectedDetails.map(item=>
-          <span key={item.title} title={item.title}><FaIcon name={item.icon} size={16}/>{item.label}</span>)}</div>
+          <span key={item.title} title={item.title}><ClimbingTechnicalIcon name={item.icon} size={16}/>{item.label}</span>)}</div>
         {selectedDetails.length===0&&<p>Non sono ancora disponibili dati individuali su lunghezza, spit o tiri.</p>}
       </section>}
       <section className="cb-curated-block">
@@ -221,7 +222,7 @@ export function ClimbingCuratedDossier({
                 <small className="cb-curated-route-number">{index+1}</small>
                 <a href={href(r)}>{r.name}</a>
                 <span className="cb-curated-route-icons">{routeDetail(r).map(item=>
-                  <small key={item.title} title={item.title}><FaIcon name={item.icon} size={12}/>{item.label}</small>)}</span>
+                  <small key={item.title} title={item.title}><ClimbingTechnicalIcon name={item.icon} size={12}/>{item.label}</small>)}</span>
                 <span className="cb-curated-grade" style={{background:gradeColor(r)}}>{r.gradeReported||'—'}</span>
               </li>)}</ul>}
             </article>;
