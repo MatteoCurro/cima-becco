@@ -1090,7 +1090,7 @@ export function MapView({
   const closeCard = useCallback(() => onSelectVenue(null), [onSelectVenue]);
   const fallbackLat=selectedVenue?.lat??42.5;
   const fallbackLng=selectedVenue?.lng??12.5;
-  const fallbackSpan=selectedVenue?.lat?.toString()?0.035:5;
+  const fallbackSpan=selectedVenue ? 0.035 : 5;
   const fallbackUrl='https://www.openstreetmap.org/export/embed.html?'+new URLSearchParams({
     bbox:[fallbackLng-fallbackSpan,fallbackLat-fallbackSpan,
       fallbackLng+fallbackSpan,fallbackLat+fallbackSpan].join(','),
