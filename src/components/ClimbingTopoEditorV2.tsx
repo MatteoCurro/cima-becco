@@ -4,7 +4,7 @@ import {commonsPhotoSrc,type ApprovedTopoPhoto,type TopoMarker} from '../lib/cli
 import {decodeTopoPath,encodeTopoPath} from '../lib/climbingTopoPath';
 import {fromLegacyTopoPath,newTopoHistory,commitTopoHistory,
   undoTopoHistory,redoTopoHistory,editTopoPoint,insertTopoPoint,
-  snapTopoPoint,legacyTopoPathFromV2,type PhotoTopoHistory,
+  snapTopoPoint,legacyTopoPathFromV2,FULL_TOPO_CROP,type PhotoTopoHistory,
   type PhotoTopoDraftV2,type TopoSnapAnchor} from '../lib/climbingTopoV2';
 import {listMyTopoPhotoDrafts,listMyTopoRevisions,
   saveMyClimbingTopoV2,type MyTopoRevision} from '../lib/climbingUserActivity';
@@ -140,7 +140,11 @@ export function ClimbingTopoEditorV2({photo,routes,userId,onDone}:{
   },[photo.routes,sessions,routeId,routes]);
   const add=(position:{x:number;y:number})=>{
     if(!document||locked||saving)return;
-    const snapped=snapTopoPoint({...position,marker,dottedNext:dotted,curveNext:smooth},anchors);
+    const segmentId='segment_'+(typeof crypto!=='undefined'&&'randomUUID' in crypto
+      ?crypto.randomUUID().replace(/-/g,'')
+      :Date.now().toString(36)+Math.random().toString(36).slice(2));
+    const snapped=snapTopoPoint({...position,marker,dottedNext:dotted,curveNext:smooth,
+      segmentId},anchors);
     const index=insertAfter&&selectedIndex!==null?selectedIndex+1:points.length;
     update(doc=>insertTopoPoint(doc,snapped,index));
     setSelectedIndex(index);
@@ -273,6 +277,33 @@ export function ClimbingTopoEditorV2({photo,routes,userId,onDone}:{
     {locked&&<p role="status" className="cb-climb-editor-error">
       Questa proposta è stata revisionata ({active.reviewStatus}).
       Non può essere sovrascritta dall'editor privato.</p>}
+    <details className="cb-topo-v2-crop">
+      <summary>Ritaglio della vista · coordinate sempre sulla foto originale</summary>
+      <p>Il ritaglio modifica soltanto la visualizzazione del documento,
+        non la posizione dei punti né la fotografia originale su Commons.</p>
+      <div>
+        {(['x','y','width','height'] as const).map(field=><label key={field}>
+          {({x:'Sinistra',y:'Alto',width:'Larghezza',height:'Altezza'} as const)[field]} (%)
+          <input type="number" min={0} max={100} step={1}
+            disabled={saving||locked} value={Math.round(document.crop[field]*100)}
+            onChange={event=>{
+              const value=Math.max(0,Math.min(1,Number(event.target.value)/100));
+              update(d=>{
+                const crop={...d.crop};
+                if(field==='x')crop.x=Math.min(value,1-crop.width);
+                else if(field==='y')crop.y=Math.min(value,1-crop.height);
+                else if(field==='width')crop.width=Math.min(
+                  Math.max(.05,value),1-crop.x);
+                else crop.height=Math.min(Math.max(.05,value),1-crop.y);
+                return {...d,crop};
+              });
+            }}/>
+        </label>)}
+      </div>
+      <button type="button" disabled={saving||locked}
+        onClick={()=>update(d=>({...d,crop:{...FULL_TOPO_CROP}}))}>
+        Ripristina foto intera</button>
+    </details>
     <div className="cb-topo-v2-footer">
       <button type="button" className="cb-topo-v2-save"
         disabled={!valid||!dirty||saving||locked}
