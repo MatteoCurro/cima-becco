@@ -15,6 +15,7 @@ import { computeGain, cumulativeDistances, totalDistanceM } from '../lib/elevati
 import { linkVenues, routeDirectionsUrl, routeEndpoints, routeHasElevation } from '../lib/routes';
 import { trailArea, trailDescription, trailMood, trailTitle } from '../lib/routeEditorial';
 import { ferrataRouteNarrative } from '../lib/ferrataRouteNarrative';
+import { FerrataConnections } from './FerrataConnections';
 import { routePresentationCategory } from '../lib/routeClassification';
 import { hasRealElevation, terrainElevations } from '../lib/terrain';
 import { assessRoute } from '../lib/routeQuality';
@@ -721,6 +722,10 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
 
           <OverlapChips overlaps={overlaps} onShowRoute={onShowRoute} />
           {fullDetail && <AtlasDossierBlocks record={route} placement="connections"/>}
+          {fullDetail&&(routeKind.kind==='ferrata'||routeKind.kind==='attrezzato')&&
+            route.coordinates.length>0&&<FerrataConnections slug={route.slug}
+              lat={route.coordinates[Math.floor(route.coordinates.length/2)][1]}
+              lng={route.coordinates[Math.floor(route.coordinates.length/2)][0]}/>}
           {fullDetail && <AtlasDossierBlocks record={route} placement="media"/>}
           {fullDetail && <AtlasDossierBlocks record={route} placement="credits"/>}
 
