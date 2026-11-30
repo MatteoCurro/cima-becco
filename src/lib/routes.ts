@@ -15,7 +15,7 @@ export const ROUTE_CATEGORIES: { id: RouteCategory; label: string; shortLabel: s
   { id: 'all', label: 'Tutti i percorsi', shortLabel: 'Tutti' },
   { id: 'hike', label: 'Escursioni', shortLabel: 'Escursioni' },
   { id: 'trail', label: 'Trail running', shortLabel: 'Trail' },
-  { id: 'ferrata', label: 'Ferrate e attrezzati', shortLabel: 'Ferrate' },
+  // La categoria ferrate ora ha un indice dedicato: evitare selettori ridondanti nei sentieri.
   { id: 'saved', label: 'Salvati', shortLabel: 'Salvati' },
   { id: 'device', label: 'Sul dispositivo', shortLabel: 'Dispositivo' },
 ];
@@ -77,7 +77,9 @@ export function filterRoutes(routes: Route[], filters: RouteFilters, bookmarks: 
       case 'device':
         return route.source === 'local';
       default:
-        return true;
+        // L'indice Sentieri mostra solo escursioni e trail: le ferrate e gli
+        // attrezzati sono consultabili nel loro indice dedicato, senza duplicazioni.
+        return !['ferrata','attrezzato'].includes(routePresentationCategory(route).kind);
     }
   });
 }
