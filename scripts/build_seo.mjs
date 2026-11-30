@@ -260,7 +260,12 @@ if(new Set(caiOrganizations.map(e=>e.slug)).size!==caiOrganizations.length||
    new Set(caiOrganizations.map(e=>e.organizationId)).size!==caiOrganizations.length)
   throw Error('CAI organization slug/source identity collision');
 
-const centralCredits = makeCentralCredits(alpinePlaces, routes, legacyPeakCredits, TODAY,municipalities,people,summits,naturalPasses,naturalLakes,lakePointsG1,caiOrganizations);
+const climbingTopoPath=join(DATA,'atlas','climbing-photo-topos-approved-v1.json');
+const climbingTopos=existsSync(climbingTopoPath)?readJson(climbingTopoPath):null;
+if(climbingTopos && (climbingTopos.schema!=='cimabecco.climbing-photo-topos-approved.v1'||
+   climbingTopos.qualityGate!=='G1'||climbingTopos.seoIndexable!==false))
+  throw Error('Unapproved climbing topo manifest found in public data');
+const centralCredits = makeCentralCredits(alpinePlaces, routes, legacyPeakCredits, TODAY,municipalities,people,summits,naturalPasses,naturalLakes,lakePointsG1,caiOrganizations,climbingTopos);
 mkdirSync(join(DIST,'data','atlas'),{recursive:true});
 writeFileSync(join(DIST,'data','atlas','credits-v1.json'),JSON.stringify(centralCredits));
 // Lightweight, public catalogue observability; regenerate on every deploy from
