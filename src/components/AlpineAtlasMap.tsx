@@ -98,6 +98,8 @@ interface Props {
   /** Frame all given source POIs only for appropriate parent views; clicking a single
    * route must still center that selected route. False for other Atlas uses. */
   fitNaturalPoints?:boolean;
+  /** Opt-in zoom for dense route node groups; standard atlas remains max 14. */
+  maxFitNaturalZoom?:number;
   /** Override only this map's initial base style; other Atlas maps keep user preference. */
   initialBasemap?:MountainBasemap;
   /** A list-hover interaction never manufactures a GPS position. */
@@ -131,7 +133,7 @@ function routeGeometry(routes: Route[]) {
 
 /** Mappa riusabile per listati rifugi, paesi e singole pagine locali. */
 const NO_ROUTES: Route[] = [];
-export function AlpineAtlasMap({places,kind,naturalPoints=[],illustrativeRegions=NO_SECTOR_REGIONS,naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,onNaturalSelect,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=[],selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap=preferredBasemap(),highlightedNaturalSlug=null}:Props) {
+export function AlpineAtlasMap({places,kind,naturalPoints=[],illustrativeRegions=NO_SECTOR_REGIONS,naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,maxFitNaturalZoom=14,onNaturalSelect,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=[],selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap=preferredBasemap(),highlightedNaturalSlug=null}:Props) {
   const container=useRef<HTMLDivElement>(null);
   const mapRef=useRef<MapLibreMap | null>(null);
   const onSelectRef=useRef(onSelect);
@@ -511,7 +513,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],illustrativeRegions
         map.fitBounds([
           [Math.min(...framePoints.map(p=>p.lng)),Math.min(...framePoints.map(p=>p.lat))],
           [Math.max(...framePoints.map(p=>p.lng)),Math.max(...framePoints.map(p=>p.lat))],
-        ],{padding:60,maxZoom:14,duration:400});
+        ],{padding:60,maxZoom:Math.max(8,Math.min(18,maxFitNaturalZoom)),duration:400});
       }else{
         map.easeTo({center:[target.lng,target.lat],zoom:13,duration:400});
       }
@@ -540,7 +542,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],illustrativeRegions
       const south=Math.min(...list.map(p=>p.lat)),north=Math.max(...list.map(p=>p.lat));
       map.fitBounds([[west,south],[east,north]],{padding:45,maxZoom:11,duration:300});
     }
-  },[selected,selectedPoint,kind,places,naturalPoints,fitNaturalPoints,naturalPolygons,routeExtent,ready]);
+  },[selected,selectedPoint,kind,places,naturalPoints,fitNaturalPoints,maxFitNaturalZoom,naturalPolygons,routeExtent,ready]);
 
   useEffect(()=>{
     const map=mapRef.current;if(!map||!ready)return;
