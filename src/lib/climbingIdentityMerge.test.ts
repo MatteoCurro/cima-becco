@@ -6,7 +6,7 @@ import type {CuratedClimbingRow} from './climbingCurated';
 import type {ClimbingState} from './climbingContributions';
 
 const SOURCE='community:site:aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa';
-const TARGET='cragguide:site:123';
+const TARGET='cragguide:/crags/rocca-pendice';
 const PATH='/falesie/rocca-pendice/';
 const site:CuratedClimbingRow={
   id:TARGET,kind:'site',name:'Rocca Pendice',parentId:null,
@@ -53,6 +53,9 @@ describe('M5 identity review preflight — never a destructive G1 merge',()=>{
     })).canPropose).toBe(false);
     expect(preflightClimbingIdentityMerge(input({targetId:'cragguide:site:999'}))
       .canPropose).toBe(false);
+    expect(preflightClimbingIdentityMerge(input({
+      targetId:'cragguide:/crags/rocca-pendice/settore-a',
+    })).canPropose).toBe(false);
     expect(preflightClimbingIdentityMerge(input({kind:'route'})).canPropose).toBe(false);
   });
   it('refuses dependent child entities and concurrent pending or active alias',()=>{
