@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { Route } from '../types';
 import { SiteFooter, SiteHeader } from './SiteChrome';
 import { ExploreNavigation } from './ExploreNavigation';
+import { AtlasIndexMapFallback } from './AtlasIndexMapFallback';
 import { homeHref } from '../lib/navigation';
 import { loadAlpinePlaces, alpinePlaceLink, atlasCategory, placeBounds, type AlpinePlace, type AlpinePlacesDataset } from '../lib/alpinePlaces';
 import { loadRouteBySlug, loadRoutesInBounds } from '../lib/routeTiles';
@@ -722,6 +723,9 @@ export function AlpineAtlasPage() {
             </div>
             <div className="cb-atlas-intro-symbol" aria-hidden="true">{section==='rifugi'?'⌂':section==='bivacchi'?'△':section==='borghi'?'↟':'↯'}</div>
           </div>
+          {section==='trekking'&&<AtlasIndexMapFallback
+            glyph="↯" title="Tappe e tracce geolocalizzate"
+            description="Le Alte Vie e i trekking hanno tappe e segmenti provenienti da fonti differenti. La cartografia verrà mostrata solo quando una singola geometria è verificata; nessun tracciato viene assemblato artificialmente nell'indice."/>}
           {section!=='trekking' ? <>
             {allSectionPlaces.length>0&&<section className="cb-atlas-list-map">
               <div className="cb-atlas-section-top"><span>{section==='rifugi'?'I RIFUGI IN QUOTA':section==='bivacchi'?'I RIPARI IN QUOTA':'PAESI DA CUI PARTIRE'}</span>
