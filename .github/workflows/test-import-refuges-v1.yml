@@ -47,7 +47,8 @@ permissions:
   actions: read
 
 concurrency:
-  group: cima-refuges-v1-test
+  # Different PRs must not cancel each other's queued verification.
+  group: cima-refuges-v1-test-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: false
 
 jobs:
