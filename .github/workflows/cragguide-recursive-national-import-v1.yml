@@ -1,0 +1,128 @@
+name: Crag Guide recursive hierarchy + route UUID source-only importer
+
+on:
+  push:
+    branches:
+      - audit/climbing-osm-national-source-gap-20261129
+    paths:
+      - scripts/import_cragguide_hierarchy_v1.py
+      - tests/test_import_cragguide_hierarchy_v1.py
+      - .github/workflows/cragguide-recursive-national-import-v1.yml
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "pilot or national source-only ingestion"
+        required: true
+        type: choice
+        options: [pilot, national]
+      shard:
+        description: "National root shard index (zero based)"
+        required: false
+        default: "0"
+      shards:
+        description: "Total shards for stable index"
+        required: false
+        default: "24"
+      max_pages:
+        description: "Max source pages per run (bounded)"
+        required: false
+        default: "150"
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: climbing-cragguide-recursive-${{ github.event.inputs.mode || 'pilot' }}-${{ github.event.inputs.shard || '0' }}
+  cancel-in-progress: false
+
+jobs:
+  offline-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the already-used collection dependencies
+        run: python -m pip install --disable-pip-version-check 'beautifulsoup4>=4.12,<5' 'requests>=2.31,<3'
+      - name: Verify real HTML parser + source identity and checkpoint
+        run: |
+          set -euo pipefail
+          python -m py_compile scripts/import_cragguide_hierarchy_v1.py
+          python -m unittest discover -s tests -p 'test_import_cragguide_hierarchy_v1.py' -v
+
+  source-real:
+    needs: offline-contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install parser and requests
+        run: python -m pip install --disable-pip-version-check 'beautifulsoup4>=4.12,<5' 'requests>=2.31,<3'
+      - name: Resolve existing, versioned national source WITHOUT fetching the 2,460 index pages again
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'national'
+        run: |
+          set -euo pipefail
+          mkdir -p build/climbing-national-source
+          gh run download "46283700547" --repo "$GITHUB_REPOSITORY" \
+            --name climbing-adaptive-site-dryrun-g0 --dir build/climbing-national-source
+          test -s build/climbing-national-source/external-crag-locations.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('build/climbing-national-source/external-crag-locations.json').read_text())
+          assert d['sourceAudit']['indexCensusLinks']==2460
+          assert len(d['siteRecords'])==2460
+          print('Reused 2460 source roots, no country index recrawl')
+          PY
+      - name: Run a real source-only checkpoint, never publish to public assets
+        env:
+          MODE: ${{ github.event.inputs.mode || 'pilot' }}
+          SHARD: ${{ github.event.inputs.shard || '0' }}
+          SHARDS: ${{ github.event.inputs.shards || '24' }}
+          MAX_PAGES: ${{ github.event.inputs.max_pages || '150' }}
+        run: |
+          set -euo pipefail
+          mkdir -p build/climbing-cragguide-staging
+          if [ "$MODE" = "national" ]; then
+            python scripts/import_cragguide_hierarchy_v1.py \
+              --snapshot build/climbing-national-source/external-crag-locations.json \
+              --shard "$SHARD" --shards "$SHARDS" --max-pages "$MAX_PAGES" \
+              --spacing 0.8 \
+              --output build/climbing-cragguide-staging/source-checkpoint.json
+          else
+            python scripts/import_cragguide_hierarchy_v1.py \
+              --seed-root https://crag.guide/crags/rocca-pendice \
+              --max-pages 30 --spacing 0.8 \
+              --output build/climbing-cragguide-staging/source-checkpoint.json
+          fi
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('build/climbing-cragguide-staging/source-checkpoint.json').read_text())
+          assert not d['seoIndexable']
+          assert d['stats']['publishedCanonicalEntities']==0
+          assert len(d['records'])>=1
+          if d['indexSha256'].startswith('pilot:'):
+            k=d['stats']['byKind']
+            assert k.get('site')==1, k
+            assert k.get('sector',0)>=15, k
+            assert k.get('route',0)>=120, k
+            assert d['stats']['pendingPages']==0, d['stats']
+            assert all(x.get('sourceRouteUuid') for x in d['records'].values() if x['kind']=='route')
+          print('SOURCE_ONLY_VERIFIED',d['stats'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cragguide-hierarchy-source-only-${{ github.event.inputs.mode || 'pilot' }}-${{ github.event.inputs.shard || '0' }}
+          path: build/climbing-cragguide-staging/source-checkpoint.json
+          if-no-files-found: warn
+          retention-days: 30
