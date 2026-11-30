@@ -41,6 +41,9 @@ NON_ROCK_HINTS = {"road", "strada", "station", "stazione", "hotel",
 ALLOWED_OPENVERSE = {"by", "by-sa", "cc0", "pdm", "publicdomain"}
 API_COUNTS = Counter()
 API_LOCK = threading.Lock()
+# Shared pacing across Commons, Wikidata and Openverse on each runner.
+REQUEST_SPACING_SECONDS = 1.0
+NEXT_REQUEST_AT = 0.0
 
 
 def clean(text: object) -> str:
@@ -95,7 +98,12 @@ def request_json(endpoint: str, params: dict, provider: str, *, timeout=10) -> d
     req = Request(url, headers={
         "User-Agent": UA, "Accept": "application/json",
     })
+    global NEXT_REQUEST_AT
     with API_LOCK:
+        pause = max(0.0, NEXT_REQUEST_AT - time.monotonic())
+        if pause:
+            time.sleep(pause)
+        NEXT_REQUEST_AT = time.monotonic() + REQUEST_SPACING_SECONDS
         API_COUNTS[provider + "_requests"] += 1
     try:
         with urlopen(req, timeout=timeout) as response:
@@ -282,7 +290,8 @@ def discover_site(site: dict, openverse_enabled: bool = True) -> dict:
         add([p for row in commons_name_search(site["name"])
              if (p := commons_image(row, site["name"], "commons-name-search"))])
     except (HTTPError, URLError, TimeoutError, OSError, ValueError) as e:
-        errors.append("commons:" + type(e).__name__)
+        errors.append("commons:" + type(e).__name__ +
+                      (str(e.code) if isinstance(e, HTTPError) else ""))
     try:
         files, category, qid = wikidata_candidates(site["name"])
         from_category = False
@@ -291,19 +300,22 @@ def discover_site(site: dict, openverse_enabled: bool = True) -> dict:
                 files = commons_category_lookup(category)[:5]
                 from_category = True
             except (HTTPError, URLError, TimeoutError, OSError, ValueError) as e:
-                errors.append("commons-category:" + type(e).__name__)
+                errors.append("commons-category:" + type(e).__name__ +
+                              (str(e.code) if isinstance(e, HTTPError) else ""))
         if files:
             source = "wikidata-p373-category" if from_category else "wikidata-p18"
             # Category results do NOT mean every photograph is the actual crag.
             add([p for row in commons_file_lookup(files)
                  if (p := commons_image(row, site["name"], source, qid=qid))])
     except (HTTPError, URLError, TimeoutError, OSError, ValueError) as e:
-        errors.append("wikidata:" + type(e).__name__)
+        errors.append("wikidata:" + type(e).__name__ +
+                      (str(e.code) if isinstance(e, HTTPError) else ""))
     if openverse_enabled:
         try:
             add(openverse_name_search(site["name"]))
         except (HTTPError, URLError, TimeoutError, OSError, ValueError) as e:
-            errors.append("openverse:" + type(e).__name__)
+            errors.append("openverse:" + type(e).__name__ +
+                          (str(e.code) if isinstance(e, HTTPError) else ""))
     # Deduplicate Commons photos discovered via both Wikidata and name search;
     # de-dupe Openverse records pointing to the same Commons file.
     unique = {}
@@ -375,11 +387,17 @@ def main() -> None:
     p.add_argument("--curated", type=Path, default=Path("public/data/atlas/climbing-curated-public-v1.json"))
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--shard", type=int, required=True, choices=(0, 1))
-    p.add_argument("--workers", type=int, default=4)
+    p.add_argument("--workers", type=int, default=1)
+    p.add_argument("--request-spacing", type=float, default=1.0,
+                   help="Minimum seconds between external requests within a runner")
     p.add_argument("--openverse-budget", type=int, default=70)
     p.add_argument("--limit-sites", type=int)
     args = p.parse_args()
     catalog = json.loads(args.curated.read_text(encoding="utf-8"))
+    global REQUEST_SPACING_SECONDS
+    if not 0.5 <= args.request_spacing <= 3.0:
+        raise ValueError("Request spacing must be 0.5..3.0 seconds")
+    REQUEST_SPACING_SECONDS = args.request_spacing
     report = build_shard(catalog, args.shard, workers=args.workers,
                          openverse_budget=args.openverse_budget, limit_sites=args.limit_sites)
     args.output.parent.mkdir(parents=True, exist_ok=True)
