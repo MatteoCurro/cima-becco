@@ -26,7 +26,7 @@ FIELDS = ("lengthReportedM", "boltsCountReported", "pitchesReported",
           "rockTypeReported", "boltingTypeReported")
 # Rock type is geology, bolt type is an attribute, count is a separate fact.
 METADATA_ALLOWED = set(FIELDS) | {"factProvenance"}
-SOURCES = {"cragguide", "osm", "openbeta", "regional_authority"}
+SOURCES = {"cragguide", "osm", "openbeta", "local_guide", "falesia_it"}
 ROCK_LABELS = {
     "limestone": "Calcare", "granite": "Granito", "gneiss": "Gneiss",
     "dolomite": "Dolomia", "sandstone": "Arenaria", "basalt": "Basalto",
@@ -164,7 +164,7 @@ def read_geology(data: dict, published: dict[str, dict], audit: Counter) -> None
         if not isinstance(source_links, list) or len(source_links) < 2 or not all(
             isinstance(source, dict) and
             set(source) == {"sourceProvider", "sourceUrl"} and
-            source["sourceProvider"] in {"regional_authority", "falesia_it"} and
+            source["sourceProvider"] in {"local_guide", "falesia_it"} and
             safe_url(source["sourceUrl"]) for source in source_links
         ):
             raise ValueError("Geology requires two attributed source references")
@@ -175,7 +175,7 @@ def read_geology(data: dict, published: dict[str, dict], audit: Counter) -> None
         # remain visible as safe source links, with no copied descriptions.
         src = source_links[0]
         source_fact(row, "rockTypeReported", parsed_rock,
-                    "regional_authority", src["sourceUrl"], row["id"],
+                    src["sourceProvider"], src["sourceUrl"], row["id"],
                     "reviewed_site_geology_two_independent_sources", audit)
         row["factProvenance"]["rockTypeReported"]["corroboratingUrls"] = [
             source["sourceUrl"] for source in source_links[1:]
