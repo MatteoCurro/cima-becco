@@ -1,7 +1,7 @@
 # Cima Becco — Osservatorio utility arrampicata e piano integrazioni
 
-**Versione:** 1.3 — 30 novembre 2026 (9/9 utility + audit dettagliato del codice theCrag)  
-**Stato:** analisi tranche 1, 2 e 3 completata (9/9 utility); proposta tecnica, non implementazione  
+**Versione:** 1.4 — 30 novembre 2026 (9/9 utility, audit dei sorgenti e masterplan Miglioramenti 1–8)  
+**Stato:** analisi 9/9 utility + backend complementari conclusa; masterplan operativo definito; nessuna implementazione autorizzata  
 **Ambito:** falesie, settori, vie e boulder; collegamenti all'Atlante e alla Community  
 **Fonti di verità vincolanti:** [MODELLO_METADATI_E_LAYOUT.md](MODELLO_METADATI_E_LAYOUT.md), [ARCHITECTURE.md](ARCHITECTURE.md), [COMMUNITY_PROFILI_E_SOCIAL.md](COMMUNITY_PROFILI_E_SOCIAL.md), [AGENTS.md](../AGENTS.md).
 
@@ -76,6 +76,18 @@ Ordine originale, analisi di **tre repository per tranche**. I link all'organizz
 | 8 | **P2 condizionato** | **CB-C30/C31/C32** | PDF falesie da fonti autorizzate; run-log importer; import personale del proprio logbook | attribuzione, nessuna nuova coda, privacy/diritti e token protetti |
 
 **Sequenza di PR:** una PR per contratto dati/algoritmo originale e test; una per UI; una per eventuali migrazioni RLS. Le funzionalità P1/P2 non devono rallentare la coda delle release falesie e le mappe/schede P0 già in sviluppo. Tutti i ticket restano **proposte non implementate**. Prima di introdurre nuovi campi la Bibbia canonica e la Bibbia Community devono essere aggiornate, mantenendo identificativi, permalink e qualità G1.
+
+## 1.4 Audit codice di tutti i repository e programma «Miglioramento 1» (30/11/2026)
+
+**Fonti nuove e vincolanti per la pianificazione, non per l'architettura runtime:**
+- [CLIMBING_OSS_CODE_AUDIT_FULL_20261130.md](CLIMBING_OSS_CODE_AUDIT_FULL_20261130.md) — **audit dei sorgenti delle 9 utility e delle repository backend associate**, con URL esatto dei file, licenze e mapping ai file esistenti di Cima Becco. I repository complementari realmente esaminati includono openbeta-graphql, climbing-ws, oblyk-api, oblyk-embedded e i progetti pubblici theCrag. Non sono stati eseguiti i test upstream né riesaminati i grandi asset Unity vendorizzati.
+- [CLIMBING_MIGLIORAMENTI_MASTERPLAN_V1.md](CLIMBING_MIGLIORAMENTI_MASTERPLAN_V1.md) — piano **M1–M8**, dettaglio file-per-file Cima Becco per ciascuna operazione, dipendenze, criteri di accettazione, test, rollback, gestione PR e divieti.
+
+**Delibera proposta al committente:**
+1. **Miglioramento 1 (M1)** è *solo* un adapter per gradi contestuali e la relativa integrazione di ordinamenti/filtri/badge/form, con sorgenti raw immutate, test Vitest e nessuna migrazione/ingest. Baseline MIT: OpenBeta/sandbag.
+2. **Miglioramento 2 (M2)** esperienze mappa/lista+dedup map-first; **M3** topo fotografico SVG v2 unico; **M4** ereditarietà fatti/GIS; **M5** merge governato e history; **M6** Libretto eventi e Quality Score; **M7** esportazione/statistica opzionale; **M8** diagnostica importer solo se necessaria.
+3. Nessun copia-incolla inconsapevole di codice GPL/AGPL; theCrag/website principalmente doc/template, thecrag-javascript LGPL vecchio e non adottabile, thecrag-py-runlog MIT riutilizzabile solo dopo gap analysis; niente importer API theCrag.
+4. Questa PR è **docs-only**. L'avvio di M1 è subordinato al prossimo via esplicito, e seguirà su PR di codice dedicate, senza toccare la coda delle release in corso.
 
 ## 2. Baseline reale di Cima Becco
 
