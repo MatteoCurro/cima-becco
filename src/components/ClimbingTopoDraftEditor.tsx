@@ -5,7 +5,7 @@
 import {useEffect,useMemo,useState} from 'react';
 import {ClimbingTopoCanvas,type TopoCanvasMode} from './ClimbingTopoCanvas';
 import {fromLegacyTopoPath,newTopoHistory,commitTopoHistory,
-  undoTopoHistory,redoTopoHistory,insertTopoPoint,editTopoPoint,
+  undoTopoHistory,redoTopoHistory,
   legacyTopoPathFromV2,type TopoPointV2} from '../lib/climbingTopoV2';
 import type {TopoMarker} from '../lib/climbingPhotoTopos';
 import './climbingPhotoTopos.css';
