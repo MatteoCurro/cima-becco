@@ -45,10 +45,14 @@ export function ClimbingTopoEditorV2({photo,routes,userId,onDone}:{
   const [revisions,setRevisions]=useState<MyTopoRevision[]|null>(null);
   const [revisionsBusy,setRevisionsBusy]=useState(false);
   const assetVersion=photo.media.reviewedAt||'';
+  // Reconstructed photo/route arrays are common when another UI panel hovers.
+  // Read drafts again only for a DIFFERENT photo or G1 identity set.
+  const routesKey=routes.map(r=>r.id).join('|');
+  const photoPathsKey=JSON.stringify(photo.routes.map(r=>[r.curatedRouteId,r.points]));
   const picturePaths=useMemo(()=>new Map(photo.routes.map(r=>{
     try{return [r.curatedRouteId,encodeTopoPath(r.points)] as const;}
     catch{return [r.curatedRouteId,''] as const;}
-  })),[photo.routes]);
+  })),[photoPathsKey]);
   useEffect(()=>{
     let live=true;
     setLoading(true);setLoadError(null);setSessions({});setRevisions(null);
@@ -71,7 +75,7 @@ export function ClimbingTopoEditorV2({photo,routes,userId,onDone}:{
       .catch(()=>{if(live)setLoadError('Impossibile recuperare le bozze private. Nessun dato viene sovrascritto.');})
       .finally(()=>{if(live)setLoading(false);});
     return()=>{live=false;};
-  },[userId,photo.commonsFile,assetVersion,routes,picturePaths]);
+  },[userId,photo.commonsFile,assetVersion,routesKey,photoPathsKey]);
   useEffect(()=>{
     if(!routes.some(r=>r.id===routeId))setRouteId(routes[0]?.id??'');
   },[routes,routeId]);
@@ -87,10 +91,13 @@ export function ClimbingTopoEditorV2({photo,routes,userId,onDone}:{
   const update=(change:(doc:PhotoTopoDraftV2)=>PhotoTopoDraftV2)=>{
     if(!active||locked||saving)return;
     try{
+      // Validate before scheduling the React updater; uncaught errors inside
+      // an updater otherwise crash the whole photograph/editor.
+      const next=change(active.history.present);
       setSessions(old=>{
         const current=old[routeId];if(!current)return old;
         return {...old,[routeId]:{...current,
-          history:commitTopoHistory(current.history,change(current.history.present))}};
+          history:commitTopoHistory(current.history,next)}};
       });
       setError(null);setSuccess(null);
     }catch{setError('Modifica non valida: controlla posizione e marker.');}
