@@ -434,7 +434,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
             className="cb-climb-map-frame" aria-label="Mappa satellitare della falesia">
             <span className="cb-climb-label">{coordinatePicking?'SCEGLI UNA POSIZIONE':'ATLANTE / VISTA DAL SATELLITE'}</span>
             <h2>La parete, dall'alto.</h2>
-            {mapSelection?<AlpineAtlasMap places={NO_DETAIL_PLACES} kind="borgo"
+            {mapSelection?<AlpineAtlasMap places={NO_DETAIL_PLACES} kind="borgo" presentation={coordinatePicking?"index":"detail"}
               selectedPoint={mapSelection} naturalPoints={mapped}
               contextualPoints={contextualPoints} illustrativeRegions={sectorZones}
               climbingApproaches={siteApproaches}
