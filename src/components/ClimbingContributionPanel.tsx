@@ -1,14 +1,16 @@
 import {useEffect,useMemo,useState} from 'react';
 import {useAuthUser} from '../lib/auth';
-import type {CuratedClimbingKind,CuratedClimbingRow} from '../lib/climbingCurated';
+import type {CuratedClimbingKind} from '../lib/climbingCurated';
 import {CLIMBING_FIELDS,prepareClimbingPatch,readClimbingState,submitClimbingContribution,
   type ClimbingAction} from '../lib/climbingContributions';
 import {straightLineKm} from '../lib/nearbyAtlas';
 import './climbingContributions.css';
 
 type Point={lat:number;lng:number};
+export type ClimbingSubject={id:string;kind:CuratedClimbingKind;name:string;
+  parentId:string|null;point?:{lat:number;lon:number}};
 type Props={
- selected:CuratedClimbingRow|null;
+ selected:ClimbingSubject|null;
  sitePoint?:Point|null;
  mapPicked?:Point|null;
  onPickModeChange?:(picking:boolean)=>void;
@@ -23,7 +25,7 @@ const placeholders:Record<string,string>={
  parkingNotes:'Parcheggio verificato, senza garantire disponibilità',
  topoNotes:'Indica fonte, posizione e dettagli della relazione',
 };
-const baseValue=(selected:CuratedClimbingRow|null,key:string)=>{
+const baseValue=(selected:ClimbingSubject|null,key:string)=>{
  if(!selected)return undefined;
  const data=selected as unknown as Record<string,unknown>;
  const value=data[key];
@@ -65,10 +67,9 @@ export function ClimbingContributionPanel({selected,sitePoint=null,mapPicked=nul
    setPicking(false);onPickModeChange?.(false);
  },[mapPicked?.lat,mapPicked?.lng,picking,kind]);
  const fields=useMemo(()=>CLIMBING_FIELDS.filter(f=>f.kinds.includes(kind) &&
-   !(mode==='create'&&f.key==='name'&&false) &&
    !(mode==='claim')), [kind,mode]);
  const modes:FormMode[]=selected
-   ?selected.kind==='route'?['edit','claim','create']:['edit','create']
+   ?selected.kind==='route'?['edit','claim']:['edit','create']
    :['create'];
  const optionsForCreate:CuratedClimbingKind[]=selected
    ?selected.kind==='site'?['sector','route']:
