@@ -1,0 +1,82 @@
+name: Crag Guide source-to-OSM curated candidate reconciliation (no publication)
+
+on:
+  push:
+    branches:
+      - audit/climbing-osm-national-source-gap-20261129
+    paths:
+      - scripts/reconcile_cragguide_curated_stage_v1.py
+      - scripts/climbing_curated_publication_gate_v1.py
+      - tests/test_reconcile_cragguide_curated_stage_v1.py
+      - tests/test_climbing_curated_publication_gate_v1.py
+      - .github/workflows/cragguide-curated-stage-reconcile-v1.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: cragguide-curated-stage-reconcile
+  cancel-in-progress: true
+
+jobs:
+  test-and-curate-pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing Python dependencies
+        run: python -m pip install --disable-pip-version-check 'beautifulsoup4>=4.12,<5' 'requests>=2.31,<3'
+      - name: Validate curated stage rules and GPS provenance
+        run: |
+          set -euo pipefail
+          python -m py_compile scripts/reconcile_cragguide_curated_stage_v1.py
+          python -m unittest discover -s tests -p test_climbing_curated_publication_gate_v1.py -v
+          python -m unittest discover -s tests -p test_reconcile_cragguide_curated_stage_v1.py -v
+      - name: Reuse validated pilot and original OSM exact geometry evidence; DO NOT re-crawl
+        run: |
+          set -euo pipefail
+          mkdir -p build/climbing-source-pilot build/climbing-source-osm build/climbing-reviewed-stage
+          gh run download "46351620514" \
+            --repo "$GITHUB_REPOSITORY" \
+            --name cragguide-hierarchy-source-only-pilot-0 \
+            --dir build/climbing-source-pilot
+          gh run download "46285433827" \
+            --repo "$GITHUB_REPOSITORY" \
+            --name climbing-source-crag-exact-geometry-crosswalk-g0 \
+            --dir build/climbing-source-osm
+          test -s build/climbing-source-pilot/source-checkpoint.json
+          test -s build/climbing-source-osm/original-crag-source-crosswalk.json
+          python -m scripts.reconcile_cragguide_curated_stage_v1 \
+            --source build/climbing-source-pilot/source-checkpoint.json \
+            --osm-crosswalk build/climbing-source-osm/original-crag-source-crosswalk.json \
+            --output build/climbing-reviewed-stage/approved-candidates-not-published.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('build/climbing-reviewed-stage/approved-candidates-not-published.json').read_text())
+          a=d['audit']
+          assert d['schema']=='cimabecco.climbing-curated-source-reconciliation.staging.v1'
+          assert d['publicationEnabled'] is False and d['seoIndexable'] is False
+          assert a['approvedCandidateByKind'].get('site')==1,a
+          assert a['approvedCandidateByKind'].get('sector')>=15,a
+          assert a['approvedCandidateByKind'].get('route')>=100,a
+          assert a['sameAsOsmAutomaticallyPromoted']==0
+          assert a['adminReviewRowsPersisted']==0 and a['publicPagesDeployed']==0
+          assert all('reviewReasons' not in item and 'sourceEvidence' not in item
+                     for item in d['approvedCandidates'])
+          print('CURATED_PILOT_SOURCE_ONLY',a)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cragguide-rocca-pendice-reviewed-candidates-NOT-PUBLISHED
+          path: build/climbing-reviewed-stage/approved-candidates-not-published.json
+          if-no-files-found: warn
+          retention-days: 30
