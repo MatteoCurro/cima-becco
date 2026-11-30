@@ -4,7 +4,7 @@ import { loadDataset } from '../lib/venues';
 import { straightLineKm } from '../lib/nearbyAtlas';
 import { ferrataHref, loadFerrataDossiers } from '../lib/ferrataRelease';
 import { loadReviewedVieferrate } from '../lib/ferrataVieferrateReviewed';
-import { routePresentationCategory } from '../lib/routeClassification';
+import { loadFerrataRouteCatalogue } from '../lib/ferrataRouteCatalogue';
 import { routeDetailHref, homeHref } from '../lib/navigation';
 import { FaIcon } from './FaIcon';
 import { DetailSectionHeading } from './DetailPrimitives';
@@ -35,7 +35,8 @@ export function FerrataConnections({lat,lng,slug}:{lat:number;lng:number;slug:st
       loadReviewedVieferrate().catch(()=>[]),
       loadAlpinePlaces().then(x=>x.places).catch(()=>[] as AlpinePlace[]),
       loadDataset().catch(()=>null),
-    ]).then(([official,reviewed,places,dataset])=>{
+      loadFerrataRouteCatalogue().catch(()=>[]),
+    ]).then(([official,reviewed,places,dataset,routeCatalog])=>{
       if(!active)return;
       const origin={lat,lng};
       const links:Connection[]=[];
@@ -54,15 +55,10 @@ export function FerrataConnections({lat,lng,slug}:{lat:number;lng:number;slug:st
       for(const v of dataset?.venues??[]){
         if(v.type==='hill'&&v.slug)add('summit:'+v.slug,v.name,'cima',homeHref('venue/'+v.slug),v);
       }
-      for(const route of dataset?.routes??[]){
-        if(route.source!=='curated'||!route.coordinates?.length)continue;
-        const c=routePresentationCategory(route);
-        if(c.kind!=='ferrata'&&c.kind!=='attrezzato')continue;
-        // A catalogued route has an independent geometry. It is not automatically
-        // the same entity as the ferrata dossier with a similar name.
-        const first=route.coordinates[0];
-        add('route:'+route.slug,route.name,c.kind==='ferrata'?'ferrata':'sentiero',
-          routeDetailHref(route.slug,route.source),{lat:first[1],lng:first[0]},c.evidence==='catalogued');
+      for(const route of routeCatalog){
+        // Una traccia cartografata resta distinta da una identità ferrata G2.
+        add('route:'+route.routeSlug,route.name,route.kind==='ferrata'?'ferrata':'sentiero',
+          routeDetailHref(route.routeSlug,'curated'),route.position,route.classificationEvidence==='catalogued');
       }
       const dedup=new Map<string,Connection>();
       for(const item of links){
