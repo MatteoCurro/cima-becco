@@ -1,0 +1,148 @@
+import {useEffect,useMemo,useState} from 'react';
+import {loadCuratedClimbing,type CuratedClimbingCatalog,type CuratedClimbingRow} from '../lib/climbingCurated';
+import {usePageTitle} from '../lib/pageTitle';
+import {SiteHeader,SiteFooter} from './SiteChrome';
+import {ExploreNavigation} from './ExploreNavigation';
+import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
+import './climbingCurated.css';
+
+const count=(n:number)=>n.toLocaleString('it-IT');
+const href=(id:string)=>'?record='+encodeURIComponent(id);
+const searchText=(x:CuratedClimbingRow)=>x.name.toLocaleLowerCase('it-IT');
+
+export function ClimbingCuratedPage(){
+  const [catalog,setCatalog]=useState<CuratedClimbingCatalog|null>(null);
+  const [loading,setLoading]=useState(true);
+  const [error,setError]=useState<string|null>(null);
+  const [search,setSearch]=useState('');
+  const [expanded,setExpanded]=useState<string|null>(null);
+  const [routeLimit,setRouteLimit]=useState(80);
+  const params=new URLSearchParams(window.location.search);
+  const requested=params.get('record');
+  const legacy=params.has('via')||params.has('luogo');
+  usePageTitle('Falesie, settori e vie · Cima Becco');
+  useEffect(()=>{
+    let mounted=true;
+    loadCuratedClimbing().then(data=>{if(mounted)setCatalog(data);})
+      .catch(()=>{if(mounted)setError('Il catalogo verificato non è disponibile. Nessun record provvisorio viene mostrato in sostituzione.');})
+      .finally(()=>{if(mounted)setLoading(false);});
+    return()=>{mounted=false;};
+  },[]);
+  const rows=catalog?.records??[];
+  const byId=useMemo(()=>new Map(rows.map(r=>[r.id,r])),[rows]);
+  const sites=useMemo(()=>rows.filter(r=>r.kind==='site'),[rows]);
+  const routes=useMemo(()=>rows.filter(r=>r.kind==='route'),[rows]);
+  const descendants=useMemo(()=>{
+    const memo=new Map<string,string>();
+    function siteId(row:CuratedClimbingRow):string{
+      if(row.kind==='site')return row.id;
+      const cached=memo.get(row.id);if(cached)return cached;
+      let current=row.parentId;const seen=new Set<string>();
+      while(current&&!seen.has(current)){
+        seen.add(current);
+        const ancestor=byId.get(current);
+        if(!ancestor)break;
+        if(ancestor.kind==='site'){memo.set(row.id,ancestor.id);return ancestor.id;}
+        current=ancestor.parentId;
+      }
+      return '';
+    }
+    return new Map(rows.map(row=>[row.id,siteId(row)]));
+  },[rows,byId]);
+  const needle=search.trim().toLocaleLowerCase('it-IT');
+  const filteredRoutes=useMemo(()=>routes.filter(r=>
+    !needle||searchText(r).includes(needle)||
+    (r.parentId?searchText(byId.get(r.parentId)??r).includes(needle):false)),[routes,needle,byId]);
+  const selected=requested?byId.get(requested):undefined;
+  const sitePoints=useMemo<NaturalMapPoint[]>(()=>sites.flatMap(site=>site.point
+    ?[{slug:site.id,name:site.name,lat:site.point.lat,lng:site.point.lon,subtype:'crag'}]
+    :[]),[sites]);
+  return <div className="cb-curated-page">
+    <SiteHeader sticky/>
+    <ExploreNavigation active="falesie"/>
+    <main className="cb-curated-shell">
+      <header className="cb-curated-hero">
+        <span className="cb-curated-kicker">ATLANTE / ARRAMPICATA</span>
+        <h1>Falesie, settori e vie</h1>
+        <p>Luoghi e vie identificati nelle fonti, organizzati per gerarchia reale. Le posizioni dei settori sono indicate solo quando documentate: il punto della falesia non è un attacco o un accesso verificato.</p>
+      </header>
+      {loading&&<p role="status">Caricamento delle schede verificate…</p>}
+      {error&&<div className="cb-curated-empty" role="status">{error}</div>}
+      {!loading&&!error&&catalog&&<>
+        <div className="cb-curated-stats">
+          <span><strong>{count(catalog.counts.site??0)}</strong> Falesie identificate</span>
+          <span><strong>{count((catalog.counts.sector??0)+(catalog.counts.subsector??0))}</strong> Settori censiti</span>
+          <span><strong>{count(catalog.counts.route??0)}</strong> Vie identificate</span>
+        </div>
+        {(legacy||(requested&&!selected))&&<div className="cb-curated-empty" role="status">
+          Questa vecchia scheda non è ancora inclusa nel catalogo verificato. Il dato sorgente è conservato per la riconciliazione, ma non viene presentato come una falesia o una via confermata.
+        </div>}
+        {selected&&<section className="cb-curated-detail" aria-label="Dettaglio verificato">
+          <a href="./">Torna al catalogo</a>
+          <span>{selected.kind==='route'?'VIA':selected.kind==='site'?'FALESIA':'SETTORE'} · scheda G1</span>
+          <h2>{selected.name}</h2>
+          {selected.parentId&&byId.has(selected.parentId)&&<p>Parte di <a href={href(selected.parentId)}>{byId.get(selected.parentId)?.name}</a></p>}
+          {selected.kind==='route'&&<p>Grado: <strong>{selected.gradeReported??'non censito'}</strong>{selected.gradeSystemReported?' · '+selected.gradeSystemReported:''}</p>}
+          {selected.point&&<p>Posizione: {selected.point.role==='site_reference_not_sector'?'punto indicativo della falesia madre, non del settore':'coordinate del luogo dichiarate dalla fonte'}. Non corrisponde necessariamente all’accesso.</p>}
+        </section>}
+        <div className="cb-curated-layout">
+          <section className="cb-curated-list" aria-label="Falesie e vie pubblicate">
+            <label className="cb-curated-search">
+              Cerca tra le vie verificate
+              <input type="search" placeholder="Nome via o settore…" value={search}
+                onChange={event=>{setSearch(event.target.value);setRouteLimit(80);}}/>
+            </label>
+            {sites.map(site=>{
+              const sectors=rows.filter(r=>(r.kind==='sector'||r.kind==='subsector')&&descendants.get(r.id)===site.id);
+              const siteRoutes=filteredRoutes.filter(r=>descendants.get(r.id)===site.id);
+              if(needle&&!searchText(site).includes(needle)&&!siteRoutes.length&&
+                 !sectors.some(r=>searchText(r).includes(needle)))return null;
+              return <article className="cb-curated-site" key={site.id}>
+                <div className="cb-curated-site-head"><span>FALESIA · G1</span><h2><a href={href(site.id)}>{site.name}</a></h2>
+                  <p>{count(sectors.length)} settori · {count(routes.filter(r=>descendants.get(r.id)===site.id).length)} vie individuali</p>
+                </div>
+                <h3>Settori</h3>
+                <div className="cb-curated-sectors">
+                  {sectors.map(sector=>{
+                    const sectorRoutes=siteRoutes.filter(r=>r.parentId===sector.id);
+                    const allCount=routes.filter(r=>r.parentId===sector.id).length;
+                    const opened=expanded===sector.id||Boolean(needle&&sectorRoutes.length);
+                    return <section key={sector.id} className="cb-curated-sector">
+                      <button type="button" aria-expanded={opened}
+                        onClick={()=>setExpanded(current=>current===sector.id?null:sector.id)}>
+                        <strong>{sector.name}</strong><span>{count(allCount)} vie · {opened?'−':'+'}</span>
+                      </button>
+                      {sector.point?.role==='site_reference_not_sector'&&
+                        <small>Posizione settore non censita; riferimento cartografico alla falesia madre</small>}
+                      {opened&&<ul>{sectorRoutes.slice(0,routeLimit).map(route=>
+                        <li key={route.id}><a href={href(route.id)}>{route.name}</a>
+                          <span>{route.gradeReported??'Grado non censito'}</span></li>)}
+                        {sectorRoutes.length>routeLimit&&<li><button type="button"
+                          onClick={()=>setRouteLimit(n=>n+80)}>Mostra altre vie</button></li>}
+                      </ul>}
+                    </section>;
+                  })}
+                </div>
+                {siteRoutes.filter(r=>r.parentId===site.id).length>0&&<div className="cb-curated-direct-routes">
+                  <h3>Vie collegate direttamente alla falesia</h3>
+                  <ul>{siteRoutes.filter(r=>r.parentId===site.id).slice(0,routeLimit).map(route=><li key={route.id}>
+                    <a href={href(route.id)}>{route.name}</a> · {route.gradeReported??'grado non censito'}
+                  </li>)}</ul>
+                </div>}
+              </article>;
+            })}
+            {filteredRoutes.length===0&&<p className="cb-curated-empty">Nessuna via corrisponde alla ricerca.</p>}
+            <p className="cb-curated-credits">I gradi provengono dalla fonte e non costituiscono una valutazione della sicurezza. I crediti sono raccolti nella pagina <a href={import.meta.env.BASE_URL+'fonti-e-crediti/'}>Fonti e crediti</a>. Le schede con dati incerti rimangono escluse dal catalogo.</p>
+          </section>
+          <section className="cb-curated-map" aria-label="Mappa delle falesie">
+            <h2>Mappa delle falesie</h2>
+            <p>Solo punti del sito documentati. Nessuna posizione di settore o attacco ricostruita.</p>
+            <AlpineAtlasMap places={[]} kind="borgo" naturalPoints={sitePoints}
+              height="480px" caption="Punti della fonte, non accessi verificati"/>
+          </section>
+        </div>
+      </>}
+    </main>
+    <SiteFooter/>
+  </div>;
+}
