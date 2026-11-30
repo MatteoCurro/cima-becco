@@ -42,7 +42,8 @@ function intro(route,cls){
   const type=cls.kind==='ferrata'?'via ferrata':'sentiero attrezzato';
   const status=cls.evidence==='catalogued'?'è catalogato come '+type:
     'presenta indizi di classificazione come '+type+', ancora da verificare';
-  const parts=[name+' '+status+' nell’area '+region(route)+'.'];
+  const area=region(route);
+  const parts=[name+' '+status+' '+(area==='Italia'?'nel territorio italiano':'nell’area '+area)+'.'];
   if(Number.isFinite(route.distanceM)&&route.distanceM>0)
     parts.push('La traccia disponibile si estende per '+fmt(route.distanceM/1000,1)+' km, non necessariamente coincidenti con il solo tratto attrezzato.');
   if(route.elevationAvailable!==false&&Number.isFinite(route.gainM)&&route.gainM>0)
@@ -91,7 +92,7 @@ for(const {route,cls} of unique.values()){
   });
 }
 entries.sort((a,b)=>a.routeSlug.localeCompare(b.routeSlug,'it'));
-const output={schemaVersion:'1.0',releaseChannel:'FERRATA_ROUTE_CATALOG_DERIVED_V1',isPublished:false,
+const output={schemaVersion:'1.0',releaseChannel:'FERRATA_ROUTE_CATALOG_DERIVED_V1',isPublished:true,publicBrowseOnly:true,
   note:'Indice da route.json e celle locali OSM già importate. Non crea nuove identità G2, safety facts o accessi.',count:entries.length,entities:entries};
 if(process.argv.includes('--write')){
   mkdirSync(dirname(outfile),{recursive:true});
