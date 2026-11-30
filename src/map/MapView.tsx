@@ -464,6 +464,7 @@ export function MapView({
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MlMap | null>(null);
   const [ready, setReady] = useState(false);
+  const [webglFailed, setWebglFailed] = useState(false);
   const { units } = useUnits();
 
   const [busy, setBusy] = useState(false);
@@ -530,15 +531,25 @@ export function MapView({
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
 
-    const map = new MapLibreMap({
-      container: containerRef.current,
-      style: MAP_STYLE_URL,
-      center: ITALY_CENTRE,
-      zoom: 5.8,
-      minZoom: 2,
-      renderWorldCopies: false,
-      attributionControl: { compact: false },
-    });
+    let map:MlMap;
+    try {
+      map = new MapLibreMap({
+        container: containerRef.current,
+        style: MAP_STYLE_URL,
+        center: ITALY_CENTRE,
+        zoom: 5.8,
+        minZoom: 2,
+        pitch: 0,
+        renderWorldCopies: false,
+        attributionControl: { compact: false },
+      });
+    } catch (error) {
+      // Browser without WebGL: preserve the entire Explorer UI and switch
+      // only the map canvas to the raster 2D reference.
+      console.warn('[explore] WebGL unavailable, showing 2D fallback',error);
+      setWebglFailed(true);
+      return;
+    }
     mapRef.current = map;
     let routeHoverFrame = 0;
 
@@ -1077,10 +1088,24 @@ export function MapView({
   }, [userLocation, ready]);
 
   const closeCard = useCallback(() => onSelectVenue(null), [onSelectVenue]);
+  const fallbackLat=selectedVenue?.lat??42.5;
+  const fallbackLng=selectedVenue?.lng??12.5;
+  const fallbackSpan=selectedVenue ? 0.035 : 5;
+  const fallbackUrl='https://www.openstreetmap.org/export/embed.html?'+new URLSearchParams({
+    bbox:[fallbackLng-fallbackSpan,fallbackLat-fallbackSpan,
+      fallbackLng+fallbackSpan,fallbackLat+fallbackSpan].join(','),
+    layer:'mapnik',marker:fallbackLat+','+fallbackLng,
+  }).toString();
 
   return (
     <>
-      <div ref={containerRef} className="map" />
+      {webglFailed
+        ? <div className="map cb-explore-raster-fallback" role="region" aria-label="Mappa 2D semplificata">
+            <iframe loading="lazy" title="Mappa OpenStreetMap senza WebGL"
+              src={fallbackUrl} referrerPolicy="no-referrer"/>
+            <p>Mappa 2D di riferimento. Le tracce interattive richiedono WebGL.</p>
+          </div>
+        : <div ref={containerRef} className="map" />}
       {busy && (
         <div className="map-busy" role="status" aria-live="polite">
           <span className="dots" aria-hidden="true">

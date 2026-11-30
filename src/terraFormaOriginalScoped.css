@@ -1,0 +1,332 @@
+/* GENERATO dal CSS originale Terra Forma V.1. Modificare la sorgente, non queste regole. */
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap");
+html.cb-terra-forma{--ink:#153b2e;--accent:#eb2877;--paper:#fbfbf8;--line:#c8d4cb;--soft:#ecf0ea;--muted:#60746a;--map:#d6e3d6;--panelWidth:clamp(470px,39vw,670px);--head:"Archivo","Arial Black",Arial,sans-serif;--body:"DM Sans","Helvetica Neue",Arial,sans-serif}
+html.cb-terra-forma,html.cb-terra-forma body{height:100%;margin:0}
+html.cb-terra-forma body{font-family:var(--body);font-size:16px;line-height:1.55;color:var(--ink);background:var(--paper)}
+html.cb-terra-forma #app,html.cb-terra-forma #workspace{height:100dvh;min-height:0}
+html.cb-terra-forma #workspace{display:grid;grid-template-columns:var(--panelWidth) minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:100dvh;min-height:0;overflow:hidden}
+html.cb-terra-forma #mobileHeader{display:none}
+html.cb-terra-forma #sidebar{display:flex;flex-direction:column;min-width:0;min-height:0;max-height:100%;overflow:hidden;background:#fff;z-index:10;height:100%;border-right:1px solid #d5ded6}
+html.cb-terra-forma .sideHeader{min-height:89px;padding:0 clamp(26px,3vw,54px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0}
+html.cb-terra-forma .brandMark{display:inline-flex;align-items:center;gap:10px;background:transparent;padding:0;text-align:left;white-space:nowrap;min-width:0}
+html.cb-terra-forma .brandShape{width:37px;height:37px;display:inline-flex;align-items:center;justify-content:center;transform:rotate(-5deg);color:var(--ink)}
+html.cb-terra-forma .brandShape svg{display:block;width:35px;height:35px}
+html.cb-terra-forma .brandMark b{font:900 28px/.95 var(--head);letter-spacing:-.08em;display:inline-flex;gap:4px;white-space:nowrap}
+html.cb-terra-forma .brandMark b span{color:var(--accent);font-style:italic;transform:rotate(-3deg)}
+html.cb-terra-forma .menuTrigger{padding:10px 0 10px 10px;background:transparent;color:var(--ink);font-weight:800;font-size:15px;display:inline-flex;align-items:center;gap:16px}
+html.cb-terra-forma .menuTrigger span{font-size:29px;font-weight:400;line-height:.7;color:var(--accent)}
+html.cb-terra-forma .menuTrigger:hover{color:var(--accent)}
+html.cb-terra-forma .sideNav{height:59px;padding:0 clamp(26px,3vw,54px);border-bottom:1px solid var(--line);border-top:1px solid var(--line);display:flex;align-items:center;gap:25px;flex:none;white-space:nowrap}
+html.cb-terra-forma .navBtn{height:100%;background:transparent;color:#7a8a7f;font-size:14px;font-weight:750;position:relative;letter-spacing:-.015em;padding:0}
+html.cb-terra-forma .navBtn.active{color:var(--ink)}
+html.cb-terra-forma .navBtn.active:after{content:"";position:absolute;bottom:-1px;height:4px;left:0;right:0;background:var(--ink)}
+html.cb-terra-forma .navSpacer{flex:1}
+html.cb-terra-forma .navIcon{background:none;font-size:21px;color:#8aa091}
+html.cb-terra-forma .scrollPane{flex:1 1 0%;height:0;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-color:#cddacf transparent;scrollbar-width:thin}
+html.cb-terra-forma .panelView{padding:clamp(27px,3vw,52px) clamp(26px,3vw,54px) 65px;min-height:100%}
+html.cb-terra-forma .eyebrow{font-family:var(--body);font-size:12px;letter-spacing:.105em;font-weight:850;color:#627969;line-height:1.35}
+html.cb-terra-forma .editorialHero,html.cb-terra-forma .indexHeader h1,html.cb-terra-forma .detailName{font:900 clamp(51px,5.25vw,91px)/.98 var(--head);letter-spacing:-.086em;overflow-wrap:normal;word-break:normal;margin:19px 0 21px;color:var(--ink)}
+html.cb-terra-forma .editorialHero{max-width:620px}
+html.cb-terra-forma .editorialHero em{color:var(--accent);font-style:normal}
+html.cb-terra-forma .lead,html.cb-terra-forma .indexLead,html.cb-terra-forma .detailDeck{font-size:clamp(17px,1.3vw,21px);line-height:1.48;font-weight:500;letter-spacing:-.025em;color:#3e5b4c;max-width:520px;margin:0 0 23px}
+html.cb-terra-forma .introNote{display:flex;align-items:center;gap:12px;padding:11px 0 27px;font-size:13px;font-weight:600;color:#688273}
+html.cb-terra-forma .tiltTag{display:inline-flex;align-items:center;justify-content:center;padding:8px 11px 6px;background:#d8f39b;color:#113e2c;font:850 13px/1 var(--head);transform:rotate(-5deg);box-shadow:3px 3px 0 #184331;border-radius:2px;white-space:nowrap}
+html.cb-terra-forma .tinyTilt{font-size:12px;line-height:1;padding:8px 10px 6px;transform:rotate(-7deg);color:#fff;background:var(--accent);box-shadow:2px 3px 0 #173b2b}
+html.cb-terra-forma .sectionHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 12px;padding-top:20px;border-top:2px solid var(--ink)}
+html.cb-terra-forma .topFigure{font-family:var(--head);font-size:22px;font-weight:900;color:var(--accent)}
+html.cb-terra-forma .featuredList{display:grid}
+html.cb-terra-forma .featuredItem{display:grid;grid-template-columns:38px minmax(0,1fr) 22px;gap:11px;align-items:center;text-align:left;padding:17px 0;background:transparent;border-bottom:1px solid #dfe7df;min-width:0}
+html.cb-terra-forma .featuredItem:hover .featuredName{color:var(--accent)}
+html.cb-terra-forma .featuredGlyph{font-size:23px;color:var(--accent);font-weight:600;line-height:1}
+html.cb-terra-forma .featuredName{display:block;font:800 clamp(17px,1.28vw,21px)/1.23 var(--head);letter-spacing:-.045em;overflow-wrap:anywhere}
+html.cb-terra-forma .featuredMeta{display:block;margin-top:3px;color:var(--muted);font-size:13px;font-weight:500}
+html.cb-terra-forma .featuredArrow{font-size:20px;align-self:start;padding-top:1px}
+html.cb-terra-forma .homeFoot{font-size:14px;line-height:1.65;color:#60796b;margin-top:22px}
+html.cb-terra-forma .homeFoot strong{color:var(--ink)}
+html.cb-terra-forma .homeFoot button{font-size:14px;color:var(--accent);background:none;font-weight:800;padding:0 0 0 5px}
+html.cb-terra-forma .homeSecondary{display:grid;gap:13px;margin:31px 0 0}
+html.cb-terra-forma .editorialLink{display:flex;justify-content:space-between;align-items:center;gap:12px;background:none;border:0;border-bottom:2px solid var(--ink);font-size:16px;font-weight:830;letter-spacing:-.025em;padding:11px 0 12px;text-align:left}
+html.cb-terra-forma .editorialLink span{font-size:19px}
+html.cb-terra-forma .editorialLink.muted{color:var(--muted);border-bottom:1px solid var(--line)}
+html.cb-terra-forma .indexHeader{display:flex;justify-content:space-between;align-items:center;gap:16px}
+html.cb-terra-forma .indexHeader h1{margin-top:12px;margin-bottom:19px}
+html.cb-terra-forma .indexLead{margin:0 0 28px}
+html.cb-terra-forma .categoryPicker{display:flex;flex-wrap:wrap;column-gap:17px;row-gap:5px;padding:12px 0 17px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+html.cb-terra-forma .categoryPicker button{background:none;padding:7px 0;color:#6b8172;font-size:14px;font-weight:750;position:relative;white-space:nowrap}
+html.cb-terra-forma .categoryPicker button.active{color:var(--ink);font-weight:900}
+html.cb-terra-forma .categoryPicker button.active:after{content:"";height:3px;background:var(--accent);position:absolute;bottom:1px;left:0;right:0}
+html.cb-terra-forma .categoryPicker .count{font-size:11px;color:#869a8c;margin-left:4px;font-weight:500}
+html.cb-terra-forma .searchWrap{display:flex;align-items:center;gap:11px;margin-top:18px;border-bottom:2px solid var(--ink);padding:11px 0 10px}
+html.cb-terra-forma .searchWrap svg{flex:none;color:#718676}
+html.cb-terra-forma .searchWrap input{min-width:0;width:100%;background:transparent;border:0;outline:0;font:650 clamp(16px,1.2vw,19px) var(--body);letter-spacing:-.025em;padding:5px 0}
+html.cb-terra-forma .searchWrap input::placeholder{color:#97a79d}
+html.cb-terra-forma .filterTop{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:8px}
+html.cb-terra-forma .filterTop strong{font:850 13px var(--head)}
+html.cb-terra-forma .textBtn{background:transparent;color:#638471;font-size:13px;font-weight:700;padding:3px}
+html.cb-terra-forma .filterPanel{display:grid;grid-template-columns:1fr 1fr;gap:15px 20px;align-items:center;padding:15px 0 19px;border-bottom:1px solid var(--line)}
+html.cb-terra-forma .appleSwitchLabel{display:flex;align-items:center;gap:9px;min-width:0;cursor:pointer;position:relative}
+html.cb-terra-forma .appleSwitchLabel input{position:absolute;width:24px;height:24px;opacity:0;cursor:pointer}
+html.cb-terra-forma .checkMark{width:20px;height:20px;border:1.6px solid #6f8372;display:inline-flex;flex:none;align-items:center;justify-content:center;border-radius:2px}
+html.cb-terra-forma .appleSwitchLabel input:checked+.checkMark{background:var(--ink);border-color:var(--ink)}
+html.cb-terra-forma .appleSwitchLabel input:checked+.checkMark:after{content:"✓";color:#fff;font-size:15px;line-height:1}
+html.cb-terra-forma .appleSwitchLabel input:focus-visible+.checkMark{outline:3px solid var(--accent);outline-offset:2px}
+html.cb-terra-forma .appleSwitchLabel>span:last-child{font-size:14px;line-height:1.15;font-weight:740}
+html.cb-terra-forma .appleSwitchLabel small{display:block;margin-top:3px;color:#85978c;font-size:11px;line-height:1.25;font-weight:500}
+html.cb-terra-forma .sortRow{grid-column:span 2;display:flex;justify-content:space-between;align-items:center;gap:10px}
+html.cb-terra-forma .sortRow label{font-size:14px;font-weight:740}
+html.cb-terra-forma .sortRow select{width:min(230px,65%);border:0;background:var(--soft);border-radius:3px;font-size:14px;font-weight:700;padding:9px 10px;cursor:pointer}
+html.cb-terra-forma .resultsHead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0 9px}
+html.cb-terra-forma .resultsHead>span:first-child{font:900 19px var(--head);letter-spacing:-.04em}
+html.cb-terra-forma .resultsHead>span:last-child{font-size:10px;letter-spacing:.08em;font-weight:800;color:#87988b}
+html.cb-terra-forma .resultsList{display:grid}
+html.cb-terra-forma .resultCard{display:grid;grid-template-columns:37px minmax(0,1fr) 20px;gap:13px;text-align:left;background:none;border-bottom:1px solid #dae3db;padding:18px 0;align-items:start}
+html.cb-terra-forma .resultCard:hover,html.cb-terra-forma .resultCard.active{background:#f4f7f1}
+html.cb-terra-forma .resultGlyph{font-size:23px;color:var(--accent)}
+html.cb-terra-forma .resultTitle{display:block;font:800 clamp(17px,1.28vw,21px)/1.25 var(--head);letter-spacing:-.045em;overflow-wrap:anywhere}
+html.cb-terra-forma .resultSub{display:block;font-size:13px;color:#67806e;margin-top:5px}
+html.cb-terra-forma .resultArrow{font-size:20px}
+html.cb-terra-forma .tagRow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:9px}
+html.cb-terra-forma .tinyPill{font:800 12px/1.2 var(--body);color:#356548}
+html.cb-terra-forma .tinyPill:before{content:"• ";color:var(--accent)}
+html.cb-terra-forma .loadDataBox{margin:32px 0 0;padding:24px 0;border-top:2px solid var(--ink)}
+html.cb-terra-forma .loadDataBox strong{display:block;font:850 19px var(--head);letter-spacing:-.04em}
+html.cb-terra-forma .loadDataBox p{font-size:14px;line-height:1.65;color:#687b6b;max-width:510px}
+html.cb-terra-forma .dataStatus{font-size:12px;color:#728b78;display:block;margin-top:10px}
+html.cb-terra-forma .emptyResult{padding:25px 0;color:#788b7e}
+html.cb-terra-forma .emptyResult strong{font-size:17px;color:var(--ink)}
+html.cb-terra-forma .backBtn{font:800 14px var(--body);color:#51715e;background:none;padding:0 0 10px}
+html.cb-terra-forma .backBtn:hover{color:var(--accent)}
+html.cb-terra-forma .detailHeader{display:flex;align-items:center;justify-content:space-between;gap:13px;margin:19px 0 2px}
+html.cb-terra-forma .detailName{font-size:clamp(48px,4.7vw,77px);margin:15px 0 21px}
+html.cb-terra-forma .detailDeck{margin-bottom:24px}
+html.cb-terra-forma .detailMetrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:21px 0}
+html.cb-terra-forma .detailMetric{min-width:0}
+html.cb-terra-forma .detailMetric strong{font:900 clamp(21px,1.9vw,31px)/1.1 var(--head);letter-spacing:-.065em;display:block;overflow-wrap:anywhere}
+html.cb-terra-forma .detailMetric span{display:block;font:600 12px/1.3 var(--body);margin-top:7px;color:#708879}
+html.cb-terra-forma .detailActions{display:flex;gap:15px;flex-wrap:wrap;align-items:center;padding:22px 0 25px}
+html.cb-terra-forma .primaryBtn{background:var(--ink);color:#fff;padding:14px 17px;font-size:15px;font-weight:800;border-radius:3px;white-space:normal}
+html.cb-terra-forma .primaryBtn:hover{background:#285b3f}
+html.cb-terra-forma .plainAction{font-weight:800;font-size:14px;background:none;padding:11px 0;color:#4e705d}
+html.cb-terra-forma .plainAction:hover{color:var(--accent)}
+html.cb-terra-forma .segmentTabs{display:flex;gap:26px;border-bottom:1px solid var(--line);margin:0 0 25px}
+html.cb-terra-forma .segmentTabs button{position:relative;padding:14px 0;border:0;background:none;color:#779084;font-size:15px;font-weight:750}
+html.cb-terra-forma .segmentTabs button.active{color:var(--ink)}
+html.cb-terra-forma .segmentTabs button.active:after{content:"";height:4px;background:var(--accent);position:absolute;bottom:-1px;left:0;right:0}
+html.cb-terra-forma .detailChapter{padding-bottom:28px}
+html.cb-terra-forma .detailChapter h3{font:900 27px/1.1 var(--head);letter-spacing:-.055em;margin:12px 0 12px}
+html.cb-terra-forma .detailChapter p{margin:0;font-size:16px;line-height:1.74;color:#516b5b}
+html.cb-terra-forma .factRow{display:flex;justify-content:space-between;gap:18px;padding:13px 0;border-bottom:1px solid #dce5dc;font-size:14px}
+html.cb-terra-forma .factRow dt{color:#768d7d;font-weight:600}
+html.cb-terra-forma .factRow dd{margin:0;text-align:right;font-weight:750;max-width:55%;overflow-wrap:anywhere}
+html.cb-terra-forma .relatedButton{border:0;border-bottom:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;text-align:left;width:100%;padding:17px 0;background:none;gap:18px}
+html.cb-terra-forma .relatedButton strong{font-size:17px;line-height:1.3;letter-spacing:-.03em}
+html.cb-terra-forma .relatedButton span{color:#648374;font-size:14px;white-space:nowrap}
+html.cb-terra-forma .routeDetailAction{display:flex;flex-wrap:wrap;gap:22px}
+html.cb-terra-forma .routeProfile{margin:23px 0 0;border-top:2px solid var(--ink);padding:22px 0}
+html.cb-terra-forma .routeProfile svg{max-width:100%;height:auto}
+html.cb-terra-forma .miniCaption{font-size:11px;letter-spacing:.07em;color:#6e8878;font-weight:850}
+html.cb-terra-forma .sideFooter{height:56px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 clamp(26px,3vw,54px);border-top:1px solid var(--line);flex:none}
+html.cb-terra-forma .sideFooter #uiStatus{font-size:11px;color:#718676;line-height:1.25}
+html.cb-terra-forma .footerAction{font-size:12px;font-weight:800;background:none;color:var(--accent);white-space:nowrap}
+html.cb-terra-forma #mapPane{position:relative;overflow:hidden;background:var(--map);min-width:0}
+html.cb-terra-forma #map{position:absolute;inset:0}
+html.cb-terra-forma .mapboxgl-ctrl-bottom-left .mapboxgl-ctrl{font-size:10px}
+html.cb-terra-forma .mapboxgl-ctrl-bottom-right{bottom:42px!important;right:17px!important}
+html.cb-terra-forma .mapboxgl-ctrl-attrib{font-family:var(--body);font-size:10px!important}
+html.cb-terra-forma #mapFallback{position:absolute;inset:0;z-index:1;display:grid;place-items:center;background:var(--map);transition:opacity .5s ease,visibility .5s ease}
+html.cb-terra-forma #mapFallback.hidden{opacity:0;visibility:hidden;pointer-events:none}
+html.cb-terra-forma .fakeTopo{position:absolute;inset:0}
+html.cb-terra-forma .fakeTopo svg{height:100%;width:100%;object-fit:cover}
+html.cb-terra-forma .fakeTopo path{stroke-width:1.7}
+html.cb-terra-forma .fallbackMessage{z-index:1;position:relative;padding:23px 27px;background:#fff;max-width:310px;box-shadow:0 18px 45px #102e1e28}
+html.cb-terra-forma .fallbackMessage strong{display:block;font:900 24px var(--head);letter-spacing:-.05em}
+html.cb-terra-forma .fallbackMessage span{display:block;color:#637c6d;font-size:13px;margin-top:6px;line-height:1.5}
+html.cb-terra-forma #mapOverlay{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:.5;transition:opacity 4s ease,background-color 4s ease;mix-blend-mode:normal}
+html.cb-terra-forma #mapOverlay[data-climate="clear"]{background-color:transparent}
+html.cb-terra-forma #mapOverlay[data-climate="rain"]{background-color:#46607018}
+html.cb-terra-forma #mapOverlay[data-climate="snow"]{background-color:#d6e8f124}
+html.cb-terra-forma #mapOverlay[data-climate="fog"]{background-color:#edf1ef51}
+html.cb-terra-forma #mapOverlay[data-light="night"]{background-color:#102c4142}
+html.cb-terra-forma #mapOverlay[data-light="dusk"]{background-color:#d7966b20}
+html.cb-terra-forma #mapTopBar{position:absolute;z-index:12;top:24px;right:27px;left:27px;display:flex;align-items:start;gap:15px;justify-content:space-between;pointer-events:none}
+html.cb-terra-forma .mapEyebrow{font-size:12px;line-height:1.1;font-weight:850;letter-spacing:.1em;color:var(--ink);background:#fffffff4;padding:15px 17px;pointer-events:auto}
+html.cb-terra-forma .mapTopActions{pointer-events:auto;display:flex;gap:5px;align-items:center;background:#fff;box-shadow:0 10px 30px #18342a15;padding:6px}
+html.cb-terra-forma .pillSwitch{display:flex;align-items:center;gap:0}
+html.cb-terra-forma .pillSwitch button{font-size:14px;font-weight:850;background:none;padding:8px 12px;border-radius:2px;color:#6a8170}
+html.cb-terra-forma .pillSwitch button.active{background:var(--ink);color:#fff}
+html.cb-terra-forma .pillSwitch button:disabled{opacity:.25;cursor:not-allowed}
+html.cb-terra-forma .iconLabelBtn,html.cb-terra-forma .roundBtn{height:37px;min-width:39px;background:#fff;font-size:14px;padding:0 9px;font-weight:800}
+html.cb-terra-forma .iconLabelBtn{padding:0 13px}
+html.cb-terra-forma .roundBtn:hover,html.cb-terra-forma .iconLabelBtn:hover{background:#eef4eb}
+html.cb-terra-forma .mapEyebrow,html.cb-terra-forma #weatherChip,html.cb-terra-forma .focusPhotoCard{box-shadow:0 12px 42px #20352d14}
+html.cb-terra-forma #mapBottom{position:absolute;bottom:38px;left:25px;right:25px;z-index:10;display:flex;align-items:end;justify-content:space-between;gap:14px;pointer-events:none}
+html.cb-terra-forma .cameraHint{font-size:10px;letter-spacing:.06em;font-weight:850;color:var(--ink);background:#fffefeec;padding:12px 13px;pointer-events:auto}
+html.cb-terra-forma .weatherCopy{min-width:0}
+html.cb-terra-forma #weatherChip{display:flex;gap:10px;align-items:center;background:#fffffff5;padding:12px 15px;min-width:265px;max-width:360px;pointer-events:auto}
+html.cb-terra-forma .weatherIcon{font-size:26px;line-height:1;width:30px;text-align:center}
+html.cb-terra-forma .weatherLabel{display:block;font-size:10px;letter-spacing:.07em;font-weight:850;color:#6d8576}
+html.cb-terra-forma .weatherSub{display:block;font-size:11px;color:#6f8377;margin-top:3px}
+html.cb-terra-forma #weatherValue{display:block;font:900 18px var(--head);letter-spacing:-.045em}
+html.cb-terra-forma .weatherRefresh{font-size:20px;background:none;padding:4px 8px;color:#618373;margin-left:auto}
+html.cb-terra-forma .miniLegend{position:absolute;bottom:12px;left:26px;font-size:11px;color:#5a7a65;z-index:9;background:#ffffffa8;padding:2px 6px}
+html.cb-terra-forma .legendSymbol{font-size:16px;color:var(--accent)}
+html.cb-terra-forma #mapPreview{position:absolute;z-index:16;left:50%;top:48%;min-width:215px;max-width:290px;padding:19px;background:white;transform:translate(-50%,-50%);box-shadow:0 16px 42px #173a2c2d;pointer-events:none}
+html.cb-terra-forma #mapPreview .previewKicker{font-size:11px;color:#6c8371;letter-spacing:.07em;font-weight:750;text-transform:uppercase}
+html.cb-terra-forma #mapPreview strong{display:block;font:900 22px/1.13 var(--head);letter-spacing:-.055em;margin:5px 0}
+html.cb-terra-forma #mapPreview span{display:block;font-size:13px;color:#5a7963}
+html.cb-terra-forma .loadingNotice{position:absolute;right:27px;bottom:144px;background:white;color:#486952;padding:15px 18px;font-size:13px;font-weight:750;z-index:20;box-shadow:0 9px 32px #223a2a27}
+html.cb-terra-forma .focusPhotoCard{position:absolute;z-index:11;bottom:127px;left:26px;max-width:min(330px,49%);min-height:108px;padding:18px 21px;color:white;background:#19392f;background-position:center;background-size:cover;overflow:hidden;pointer-events:auto;cursor:pointer}
+html.cb-terra-forma .focusPhotoCard:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#112c2bd9,#173a344d)}
+html.cb-terra-forma .focusPhotoCard>*{position:relative;z-index:1}
+html.cb-terra-forma .focusPhotoCard small{display:block;font-size:10px;letter-spacing:.085em;font-weight:850;margin:0 0 5px}
+html.cb-terra-forma .focusPhotoCard strong{display:block;font:900 clamp(19px,1.65vw,27px)/1.06 var(--head);letter-spacing:-.05em;max-width:270px}
+html.cb-terra-forma .focusPhotoCard p{font-size:12px;margin:8px 0 0;opacity:.92}
+html.cb-terra-forma .focusPhotoCard button{background:none;color:#fff;font-weight:850;padding:0;margin-top:10px;border-bottom:1px solid #fff}
+html.cb-terra-forma .focusPhotoCard:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+html.cb-terra-forma .focusPin{width:0;height:0;display:grid;place-items:center;cursor:pointer}
+html.cb-terra-forma .focusPinInner{display:flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:4px 10px;background:#fff;color:var(--ink);font:900 13px var(--head);box-shadow:0 5px 16px #17342750;border-radius:20px;border:2px solid var(--ink);white-space:nowrap;transform-origin:center bottom;transition:background .2s ease,box-shadow .2s ease}
+html.cb-terra-forma .focusPinInner i{font-style:normal;color:var(--accent);margin-right:5px;font-size:18px}
+html.cb-terra-forma .focusPin.isSelected .focusPinInner{background:#efffc8;border-color:var(--accent);box-shadow:0 4px 0 var(--accent),0 12px 22px #13352450}
+html.cb-terra-forma .focusPin.isOccluded .focusPinInner{outline:2px dashed #fff;outline-offset:2px}
+html.cb-terra-forma .mapboxgl-popup{z-index:18}
+html.cb-terra-forma .mapboxgl-popup-content{font-family:var(--body);border-radius:0;padding:16px 19px;box-shadow:0 15px 45px #173a2b33;min-width:210px}
+html.cb-terra-forma .mapboxgl-popup-tip{border-top-color:white!important}
+html.cb-terra-forma .focusPopup small{font-size:10px;letter-spacing:.07em;color:#66806b;font-weight:800}
+html.cb-terra-forma .focusPopup strong{display:block;font:900 21px/1.1 var(--head);letter-spacing:-.06em;margin:7px 0}
+html.cb-terra-forma .focusPopup p{margin:0 0 12px;font-size:13px;color:#64806a}
+html.cb-terra-forma .focusPopup a{display:inline-flex;color:#fff;background:var(--ink);font:800 13px var(--body);padding:8px 11px}
+html.cb-terra-forma .focusPopup a:hover{background:var(--accent)}
+html.cb-terra-forma .exploreOverlay{position:fixed;inset:0;background:var(--ink);color:#fff;z-index:110;overflow:auto;overscroll-behavior:contain}
+html.cb-terra-forma .exploreInner{max-width:1800px;margin:auto;min-height:100%;padding:clamp(24px,3.8vw,66px)}
+html.cb-terra-forma .exploreTop{display:flex;justify-content:space-between;gap:20px;align-items:center}
+html.cb-terra-forma .brandOverline,html.cb-terra-forma .megaHeading{font-size:12px;letter-spacing:.115em;font-weight:900;color:#b1ccbb}
+html.cb-terra-forma .overlayClose{font:850 18px var(--body);background:none;color:#fff;padding:8px}
+html.cb-terra-forma .overlayClose:hover{color:#f777a5}
+html.cb-terra-forma .exploreInner h2{font:900 clamp(65px,9vw,172px)/.88 var(--head);letter-spacing:-.095em;margin:7vh 0 20px;max-width:1450px}
+html.cb-terra-forma .exploreInner h2 em{font-style:normal;color:#e3fba9}
+html.cb-terra-forma .exploreIntro{font-size:clamp(17px,1.5vw,25px);color:#b4cfbf;margin:0 0 clamp(30px,6vh,80px)}
+html.cb-terra-forma .megaGroups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,60px);padding-top:25px;border-top:1px solid #709381}
+html.cb-terra-forma .megaGroups section{min-width:0}
+html.cb-terra-forma .megaGroups button,html.cb-terra-forma .megaGroups a{display:flex;justify-content:space-between;text-align:left;align-items:center;gap:10px;border:0;border-bottom:1px solid #648575;background:none;color:#fff;width:100%;padding:17px 0;font:800 clamp(23px,2.4vw,36px)/1.13 var(--head);letter-spacing:-.06em}
+html.cb-terra-forma .megaGroups button:hover,html.cb-terra-forma .megaGroups a:hover{color:#d8fa97}
+html.cb-terra-forma .megaGroups button span,html.cb-terra-forma .megaGroups a span{font-weight:500;font-size:20px}
+html.cb-terra-forma .megaGroups .megaHeading{display:block;margin-bottom:25px}
+html.cb-terra-forma .megaSpecial button{color:#e5fba1}
+html.cb-terra-forma .megaSpecial p{color:#bad0c1;font-size:15px;max-width:265px;line-height:1.65}
+html.cb-terra-forma #toast{position:fixed;z-index:120;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:13px 18px;font-size:14px;font-weight:650;max-width:min(500px,90vw);text-align:center;box-shadow:0 16px 40px #173c2b44}
+html.cb-terra-forma dialog{border:none;border-radius:4px;width:min(560px,calc(100vw - 35px));padding:32px;box-shadow:0 24px 90px #13282155;color:var(--ink)}
+html.cb-terra-forma dialog::backdrop{background:#10291e9c}
+html.cb-terra-forma .dialogHeader{display:flex;justify-content:space-between;align-items:center}
+html.cb-terra-forma dialog h2{font:900 35px/1.04 var(--head);letter-spacing:-.065em;margin:25px 0 18px}
+html.cb-terra-forma dialog p{font-size:15px;line-height:1.75;color:#657b6a}
+html.cb-terra-forma dialog .primaryBtn{margin-top:15px}
+@media  (max-width:1350px) and (min-width:731px){html.cb-terra-forma{--panelWidth:clamp(405px,39vw,540px)}
+html.cb-terra-forma .sideHeader,html.cb-terra-forma .sideNav,html.cb-terra-forma .panelView,html.cb-terra-forma .sideFooter{padding-left:29px;padding-right:29px}
+html.cb-terra-forma .editorialHero{font-size:clamp(51px,5vw,70px)}
+html.cb-terra-forma .detailName{font-size:clamp(47px,4.8vw,65px)}
+html.cb-terra-forma .mapEyebrow{display:none}
+html.cb-terra-forma .cameraHint{display:none}}
+@media  (max-width:900px) and (min-width:731px){html.cb-terra-forma{--panelWidth:42vw}
+html.cb-terra-forma .sideHeader,html.cb-terra-forma .sideNav,html.cb-terra-forma .panelView,html.cb-terra-forma .sideFooter{padding-left:22px;padding-right:22px}
+html.cb-terra-forma .brandMark b{font-size:22px}
+html.cb-terra-forma .menuTrigger{font-size:13px}
+html.cb-terra-forma .sideNav{gap:14px}
+html.cb-terra-forma .navBtn{font-size:12px}
+html.cb-terra-forma .editorialHero{font-size:clamp(45px,5.5vw,60px)}
+html.cb-terra-forma .detailMetrics{grid-template-columns:1fr 1fr 1fr;gap:7px}
+html.cb-terra-forma .detailMetric strong{font-size:21px}
+html.cb-terra-forma .mapTopActions{gap:0}}
+@media  (max-width:730px){html.cb-terra-forma #mobileHeader{display:flex;height:63px;background:#fff;position:fixed;top:0;left:0;right:0;align-items:center;justify-content:space-between;padding:0 17px;z-index:31;border-bottom:1px solid var(--line)}
+html.cb-terra-forma #mobileHeader .brandShape{width:30px;height:30px}
+html.cb-terra-forma #mobileHeader .brandShape svg{width:30px;height:30px}
+html.cb-terra-forma #mobileHeader .brandMark b{font-size:22px}
+html.cb-terra-forma .mobileHeaderButtons{display:flex;gap:14px;align-items:center}
+html.cb-terra-forma .mobileHeaderButtons .menuTrigger{font-size:13px;gap:7px}
+html.cb-terra-forma .mobileHeaderButtons .menuTrigger span{font-size:22px}
+html.cb-terra-forma .flatBtn{font-size:13px;background:var(--ink);color:#fff;padding:9px 12px;font-weight:800}
+html.cb-terra-forma #workspace{display:flex;flex-direction:column;padding-top:63px;height:100dvh}
+html.cb-terra-forma #mapPane{order:1;height:40dvh;min-height:145px;flex:none}
+html.cb-terra-forma #sidebar{order:2;width:100%;height:calc(100dvh - 63px - 40dvh);flex:none;border-right:0;border-top:2px solid var(--ink);z-index:7}
+html.cb-terra-forma .sideHeader{display:none}
+html.cb-terra-forma .sideNav{height:53px;padding:0 18px;gap:23px}
+html.cb-terra-forma .sideNav .navBtn{font-size:13px}
+html.cb-terra-forma .scrollPane{min-height:0}
+html.cb-terra-forma .panelView{padding:24px 21px 42px}
+html.cb-terra-forma .editorialHero{font-size:clamp(46px,11vw,70px);margin:14px 0 16px}
+html.cb-terra-forma .lead,html.cb-terra-forma .indexLead,html.cb-terra-forma .detailDeck{font-size:17px}
+html.cb-terra-forma .introNote{padding:5px 0 18px}
+html.cb-terra-forma .sectionHead{margin:15px 0 7px}
+html.cb-terra-forma .featuredItem{padding:13px 0}
+html.cb-terra-forma .featuredName{font-size:19px}
+html.cb-terra-forma .indexHeader h1{font-size:clamp(47px,11vw,69px)}
+html.cb-terra-forma .detailName{font-size:clamp(45px,10.5vw,66px)}
+html.cb-terra-forma .categoryPicker{column-gap:16px}
+html.cb-terra-forma .filterPanel{gap:14px}
+html.cb-terra-forma .detailMetrics{gap:8px}
+html.cb-terra-forma .detailMetric strong{font-size:clamp(19px,5vw,29px)}
+html.cb-terra-forma .detailMetric span{font-size:11px}
+html.cb-terra-forma .detailActions{padding:18px 0}
+html.cb-terra-forma .primaryBtn{font-size:13px}
+html.cb-terra-forma .sideFooter{padding:0 18px;height:49px}
+html.cb-terra-forma .sideFooter #uiStatus{font-size:10px}
+html.cb-terra-forma .footerAction{font-size:11px}
+html.cb-terra-forma #mapTopBar{top:11px;left:11px;right:11px}
+html.cb-terra-forma .mapEyebrow{display:none}
+html.cb-terra-forma .mapTopActions{gap:2px;padding:3px}
+html.cb-terra-forma .pillSwitch button{font-size:11px;padding:7px 9px}
+html.cb-terra-forma .iconLabelBtn{font-size:11px;padding:0 9px;height:31px}
+html.cb-terra-forma .roundBtn{height:31px;min-width:32px;font-size:11px;padding:0 6px}
+html.cb-terra-forma #mapBottom{bottom:16px;left:10px;right:10px}
+html.cb-terra-forma .cameraHint{display:none}
+html.cb-terra-forma #weatherChip{max-width:min(275px,75vw);min-width:0;padding:9px 11px;gap:8px}
+html.cb-terra-forma .weatherIcon{font-size:20px;width:23px}
+html.cb-terra-forma .weatherLabel{font-size:9px}
+html.cb-terra-forma .weatherSub{font-size:10px}
+html.cb-terra-forma .weatherRefresh{padding:3px;font-size:16px}
+html.cb-terra-forma #weatherValue{font-size:15px}
+html.cb-terra-forma .focusPhotoCard{left:10px;bottom:95px;max-width:min(220px,62vw);min-height:70px;padding:11px 13px}
+html.cb-terra-forma .focusPhotoCard strong{font-size:17px}
+html.cb-terra-forma .focusPhotoCard p{font-size:10px}
+html.cb-terra-forma .focusPhotoCard small{font-size:9px}
+html.cb-terra-forma .miniLegend{left:10px;bottom:2px;font-size:9px}
+html.cb-terra-forma #app.mapExpanded #mapPane{height:calc(100dvh - 63px - 57px)}
+html.cb-terra-forma #app.mapExpanded #sidebar{height:57px;overflow:hidden}
+html.cb-terra-forma #app.mapExpanded .scrollPane,html.cb-terra-forma #app.mapExpanded .sideFooter{display:none}
+html.cb-terra-forma #app.mapExpanded .sideNav{height:57px}
+html.cb-terra-forma #app.mapExpanded .mapTopActions .iconLabelBtn{display:none}
+html.cb-terra-forma #app.mapExpanded .focusPhotoCard{bottom:104px;max-width:270px}
+html.cb-terra-forma #app.mapExpanded #weatherChip{max-width:70vw}
+html.cb-terra-forma .exploreInner{padding:25px 22px}
+html.cb-terra-forma .exploreInner h2{font-size:clamp(60px,13vw,100px);margin:7vh 0 23px}
+html.cb-terra-forma .megaGroups{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+html.cb-terra-forma .megaGroups button,html.cb-terra-forma .megaGroups a{font-size:clamp(21px,5vw,31px)}
+html.cb-terra-forma .megaSpecial{grid-column:1/-1}
+html.cb-terra-forma .megaSpecial p{max-width:none}}
+@media  (max-width:375px){html.cb-terra-forma .brandMark b{font-size:20px!important}
+html.cb-terra-forma .mobileHeaderButtons{gap:6px}
+html.cb-terra-forma .flatBtn{padding:8px 9px;font-size:11px}
+html.cb-terra-forma .mobileHeaderButtons .menuTrigger{gap:4px}
+html.cb-terra-forma .sideNav{gap:14px}
+html.cb-terra-forma .navBtn{font-size:12px}
+html.cb-terra-forma .panelView{padding:20px 17px 32px}
+html.cb-terra-forma .editorialHero{font-size:45px}
+html.cb-terra-forma .indexHeader h1{font-size:46px}
+html.cb-terra-forma .detailName{font-size:44px}
+html.cb-terra-forma .detailMetrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+html.cb-terra-forma .detailMetric strong{font-size:17px}
+html.cb-terra-forma .detailMetric span{font-size:10px}
+html.cb-terra-forma .filterPanel{gap:8px}
+html.cb-terra-forma .appleSwitchLabel>span:last-child{font-size:12px}
+html.cb-terra-forma .appleSwitchLabel small{font-size:10px}
+html.cb-terra-forma .focusPhotoCard{bottom:84px;max-width:55vw}
+html.cb-terra-forma .megaGroups{gap:15px}
+html.cb-terra-forma .megaGroups button,html.cb-terra-forma .megaGroups a{font-size:20px}}
+@media (prefers-reduced-motion:reduce){}
+html.cb-terra-forma .gradeTag{font:900 14px/1 var(--head);letter-spacing:-.02em;color:#173c2b;padding:5px 8px 4px;display:inline-flex;transform:rotate(-4deg);margin:2px 6px 2px 0}
+html.cb-terra-forma .grade-easy{background:#dff19b;color:#25441f}
+html.cb-terra-forma .grade-mid{background:#e5e9a1;color:#374625}
+html.cb-terra-forma .grade-hard{background:#f7d17c;color:#694518}
+html.cb-terra-forma .grade-extreme{background:#f6a5a9;color:#752435}
+html.cb-terra-forma .grade-neutral{background:#e4e9e3;color:#4f6c59}
+html.cb-terra-forma .recordNote{color:#8b9b8b;font-size:12px;font-weight:600}
+@media  (max-width:730px){html.cb-terra-forma .focusPhotoCard{display:none!important}}

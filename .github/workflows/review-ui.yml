@@ -72,7 +72,8 @@ jobs:
       - name: Validate layout in real browser (desktop and mobile)
         env:
           CB_CAPTURE_CLIMBING_SCREENSHOTS: '1'
-        run: npx playwright test tests/ui-layout.spec.ts tests/home-navigation.spec.ts tests/climbing-g1-dossier.spec.ts --project=chromium --project=webkit
+          CB_CAPTURE_TERRA_SCREENSHOTS: '1'
+        run: npx playwright test tests/ui-layout.spec.ts tests/home-navigation.spec.ts tests/climbing-g1-dossier.spec.ts tests/terra-forma-ui.spec.ts --project=chromium --project=webkit
       - name: Keep climbing visual QA screenshots for review
         if: always()
         uses: actions/upload-artifact@v4
@@ -81,6 +82,15 @@ jobs:
           path: build/climbing-layout/*.png
           if-no-files-found: ignore
           retention-days: 7
+      - name: Keep Terra Forma faithful integration screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: terra-forma-visual-qa
+          path: build/terra-forma/*.png
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Keep screenshots and traces on failure
         if: failure()
         uses: actions/upload-artifact@v4

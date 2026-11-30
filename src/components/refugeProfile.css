@@ -2,10 +2,10 @@
    Le dimensioni editoriali dipendono dalla colonna DetailLayout esistente. */
 .cb-refuge-profile{min-width:0;color:#204735}
 .cb-refuge-hero{display:grid;gap:20px;min-width:0;margin:0 0 23px}
-.cb-refuge-hero-media{position:relative;min-width:0}
+.cb-refuge-hero-media{position:relative;min-width:0;width:calc(100% + 2 * var(--cb-detail-gutter, 0px));margin-inline:calc(-1 * var(--cb-detail-gutter, 0px))}
 .cb-refuge-gallery{margin:0;min-width:0}
 .cb-refuge-gallery-stage{position:relative;overflow:hidden;height:clamp(205px,25vw,360px);
-  background:#d9e8d5;border-radius:12px;outline-offset:3px}
+  background:#d9e8d5;border-radius:0;outline-offset:3px}
 .cb-refuge-gallery-stage>img{display:block;width:100%;height:100%;object-fit:cover}
 .cb-refuge-gallery-stage>button{position:absolute;z-index:2;top:50%;transform:translateY(-50%);
   display:grid;place-items:center;width:39px;height:43px;padding:0;border:1px solid #ffffffa8;
@@ -26,7 +26,7 @@
   border-radius:6px;background:#edf3e9;opacity:.62;cursor:pointer}
 .cb-refuge-gallery-thumbs button.is-active,.cb-refuge-gallery-thumbs button:focus-visible{border-color:#c10052;opacity:1}
 .cb-refuge-gallery-thumbs img{width:100%;height:100%;object-fit:cover}
-.cb-refuge-gallery .cb-place-visual{min-height:0;height:clamp(205px,25vw,360px);border-radius:12px}
+.cb-refuge-gallery .cb-place-visual{min-height:0;height:clamp(205px,25vw,360px);border-radius:0}
 .cb-refuge-avatar{position:absolute;z-index:4;top:13px;right:13px;display:grid;place-items:center;
   width:60px;height:60px;border:3px solid #fff;border-radius:11px;background:#ecf8e5;
   box-shadow:0 4px 14px #173d3440;color:#194d34;overflow:hidden}

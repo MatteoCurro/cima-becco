@@ -68,6 +68,10 @@ jobs:
           # backup site too; its JavaScript origins must include the
           # github.io domain in Google Cloud for the button to work there.
           VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
+          # Shared MapLibre renderer: public Mapbox tile token, optional.
+          VITE_MAPBOX_ACCESS_TOKEN: ${{ vars.CIMABECCO_MAPBOX_ACCESS_TOKEN }}
+          # Rollout switch: default classic until Terra Forma is accepted.
+          VITE_TERRA_FORMA_DEFAULT: ${{ vars.CIMABECCO_TERRA_FORMA_DEFAULT || 'false' }}
           # URL e key publishable NON sono segreti. Possono essere sostituiti
           # da GitHub Repository Variables senza cambiare il codice.
           # Il nuovo database ha soltanto account/profili/salvati, NON le

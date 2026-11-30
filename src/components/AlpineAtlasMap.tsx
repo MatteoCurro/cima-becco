@@ -5,7 +5,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import '../map/worker';
 import type { Route } from '../types';
 import { MAP_STYLE_URL } from '../map/constants';
-import { installMountainBasemap, MountainBasemapControl, preferredBasemap, type MountainBasemap } from '../map/mountainBasemap';
+import { installMountainBasemap, setMountainTerrain, MountainBasemapControl, preferredBasemap, type MountainBasemap } from '../map/mountainBasemap';
 import { addRouteHoverLayer, setRouteHover } from '../map/layers';
 import { nearestRoutePointIndex } from '../lib/routeHover';
 import { atlasCameraFrame, type AtlasCameraFrame } from '../map/atlasCamera';
@@ -100,6 +100,8 @@ interface Props {
   onNaturalPolygonSelect?:(place:NaturalWaterPolygon)=>void;
   selectedPolygonSlug?:string|null;
   naturalPoints?:NaturalMapPoint[];
+  /** Other verified POIs in view. These never enter the selected camera bounds. */
+  contextualPoints?:NaturalMapPoint[];
   /** Visual envelopes ONLY from independently verified route points; never real boundaries. */
   illustrativeRegions?:IllustrativeSectorRegion[];
   /** M4: separately reviewed original OSM access lines; NOT walking directions. */
@@ -118,6 +120,9 @@ interface Props {
   initialPointZoom?:number;
   /** Override only this map's initial base style; other Atlas maps keep user preference. */
   initialBasemap?:MountainBasemap;
+  /** Home 3D only; indexes and dossiers remain 2D by default. */
+  pitch?:number;
+  onCameraSettled?:(center:{lat:number;lng:number})=>void;
   /** A list-hover interaction never manufactures a GPS position. */
   highlightedNaturalSlug?:string|null;
   onNaturalSelect?:(place:NaturalMapPoint)=>void;
@@ -164,14 +169,17 @@ function navigateToFrame(map:MapLibreMap,frame:AtlasCameraFrame,resetZoom=false)
     map.fitBounds(frame.bounds,{padding:frame.padding,maxZoom:frame.maxZoom,duration:400});
   }
 }
-export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,illustrativeRegions=NO_SECTOR_REGIONS,climbingApproaches=NO_CLIMBING_APPROACHES,naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,maxFitNaturalZoom=14,initialPointZoom=13,onNaturalSelect,onNaturalHover,onCoordinatePick,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=NO_WATER,selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap=preferredBasemap(),highlightedNaturalSlug=null}:Props) {
+export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,contextualPoints=NO_NATURAL_POINTS,illustrativeRegions=NO_SECTOR_REGIONS,climbingApproaches=NO_CLIMBING_APPROACHES,naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,maxFitNaturalZoom=14,initialPointZoom=13,onNaturalSelect,onNaturalHover,onCoordinatePick,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=NO_WATER,selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap=preferredBasemap(),pitch=0,onCameraSettled,highlightedNaturalSlug=null}:Props) {
   const container=useRef<HTMLDivElement>(null);
   const mapRef=useRef<MapLibreMap | null>(null);
+  const cameraSettledRef=useRef(onCameraSettled);
+  cameraSettledRef.current=onCameraSettled;
   const onSelectRef=useRef(onSelect);
   onSelectRef.current=onSelect;
   const placesRef=useRef(places);
   placesRef.current=places;
-  const naturalRef=useRef(naturalPoints);naturalRef.current=naturalPoints;
+  const renderedPoints=useMemo(()=>[...naturalPoints,...contextualPoints],[naturalPoints,contextualPoints]);
+  const naturalRef=useRef(renderedPoints);naturalRef.current=renderedPoints;
   const regionsRef=useRef(illustrativeRegions);regionsRef.current=illustrativeRegions;
   const climbingApproachesRef=useRef(climbingApproaches);
   climbingApproachesRef.current=climbingApproaches;
@@ -195,6 +203,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,illu
   const onWaterSelectRef=useRef(onWaterSelect);onWaterSelectRef.current=onWaterSelect;
   const initialized=useRef(false);
   const [ready,setReady]=useState(false);
+  const [webglFailed,setWebglFailed]=useState(false);
   const [showTrails,setShowTrails]=useState(Boolean(selected || routes.length));
   // Route GPX polylines can contain thousands of nodes. Altitude hover updates
   // must not even recompute their bounds if the geographic data is unchanged.
@@ -219,14 +228,29 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,illu
     if(!container.current||mapRef.current)return;
     let hoverFrame=0;
     let lastNaturalHoverSlug:string|null=null;
-    const map=new MapLibreMap({
-      container:container.current,style:MAP_STYLE_URL,
-      center:selected?[selected.lng,selected.lat]:selectedPoint?[selectedPoint.lng,selectedPoint.lat]:[12.05,46.62],
-      zoom:selected||selectedPoint?initialPointZoom:8.6,minZoom:4,attributionControl:{compact:false},
-    });
+    let map:MapLibreMap;
+    try {
+      map=new MapLibreMap({
+        container:container.current,style:MAP_STYLE_URL,
+        center:selected?[selected.lng,selected.lat]:selectedPoint?[selectedPoint.lng,selectedPoint.lat]:[12.05,46.62],
+        zoom:selected||selectedPoint?initialPointZoom:8.6,minZoom:4,attributionControl:{compact:false},
+        pitch, // 0 in indexes; optionally oblique in the focus home.
+      });
+    } catch (error) {
+      // MapLibre throws on unavailable WebGL. The fallback below uses raster
+      // OpenStreetMap (iframe), without a second map library or fake geometry.
+      console.warn('[atlas] WebGL unavailable, using raster fallback',error);
+      setWebglFailed(true);
+      return;
+    }
     mapRef.current=map;
+    map.on('error',event=>{
+      const reason=String((event.error as {name?:string}|undefined)?.name||event.error||'');
+      if(/GPUInitializationError|WebGL/i.test(reason))setWebglFailed(true);
+    });
     map.addControl(new MountainBasemapControl(initialBasemap),'top-right');
     map.addControl(new NavigationControl({showCompass:false}),'bottom-right');
+    map.on('moveend',()=>{const center=map.getCenter();cameraSettledRef.current?.({lat:center.lat,lng:center.lng});});
     map.on('click',(event)=>{
       // Only the active editor provides this callback. Regular maps never edit GPS.
       coordinatePickRef.current?.({lat:event.lngLat.lat,lng:event.lngLat.lng});
@@ -343,9 +367,11 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,illu
           // Exact source roles: route points have a different pictogram colour
           // from their crag/area parent; all other Atlas types keep prior styling.
           'circle-color':['match',['get','subtype'],
-            'route','#f4b885','crag','#d8f28b','draft','#f2b65c','area','#a8e1d0','#e4ffbe'],
+            'route','#f4b885','crag','#d8f28b','draft','#f2b65c',
+            'refuge','#ffdd8a','village','#d4e5e0','area','#a8e1d0','#e4ffbe'],
           'circle-stroke-color':['match',['get','subtype'],
-            'route','#69422d','crag','#173f30','draft','#994a14','area','#2a6661','#173f30'],
+            'route','#69422d','crag','#173f30','draft','#994a14',
+            'refuge','#805e17','village','#315548','area','#2a6661','#173f30'],
           'circle-stroke-width':2.5}});
       map.addLayer({id:'cb-atlas-natural-focused',type:'circle',source:'cb-atlas-natural',
         filter:['==',['get','slug'],''],paint:{'circle-radius':19,'circle-color':'#f6cd59',
@@ -520,8 +546,8 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,illu
   useEffect(()=>{
     const map=mapRef.current;if(!map||!initialized.current)return;
     (map.getSource('cb-atlas-natural') as GeoJSONSource | undefined)
-      ?.setData(naturalPointsGeoJSON(naturalPoints));
-  },[naturalPoints,ready]);
+      ?.setData(naturalPointsGeoJSON(renderedPoints));
+  },[renderedPoints,ready]);
 
   useEffect(()=>{
     const map=mapRef.current;if(!map||!initialized.current)return;
@@ -626,6 +652,24 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,illu
       if(map.getLayer(id))map.setLayoutProperty(id,'visibility',showWater?'visible':'none');
   },[ready,showWater]);
 
+  useEffect(()=>{
+    const map=mapRef.current;if(!map||!ready)return;
+    setMountainTerrain(map,pitch>0);
+    if(Math.abs(map.getPitch()-pitch)<.25)return;
+    map.easeTo({pitch,duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:450});
+  },[pitch,ready]);
+  const fallbackTarget=selected??selectedPoint??naturalPoints[0]??places[0];
+  const fallbackRoutePoint=routes.find(route=>route.coordinates.length)?.coordinates[0];
+  const fallbackLat=fallbackTarget?.lat??fallbackRoutePoint?.[1]??46.62;
+  const fallbackLng=fallbackTarget?.lng??fallbackRoutePoint?.[0]??12.05;
+  const fallbackSpan=.018;
+  const fallbackBbox=[
+    fallbackLng-fallbackSpan,fallbackLat-fallbackSpan,
+    fallbackLng+fallbackSpan,fallbackLat+fallbackSpan,
+  ].join(',');
+  const fallbackUrl='https://www.openstreetmap.org/export/embed.html?'+new URLSearchParams({
+    bbox:fallbackBbox,layer:'mapnik',marker:fallbackLat+','+fallbackLng,
+  }).toString();
   return <div className="cb-atlas-map-wrap" data-coordinate-pick={Boolean(onCoordinatePick)} data-route-cursor={hoverPoint?hoverPoint.join(","):"none"} data-cursor-ready={ready&&onRouteHover?"true":"false"}>
     <div className="cb-map-layer-switches" role="group" aria-label="Controlli della mappa">
       {frame&&<button type="button" aria-label="Inquadra elementi sulla mappa"
@@ -639,7 +683,18 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,illu
         <WaterPointIcon kind={waterKind} size={16}/>{waterKindLabel(waterKind)}
       </span>)}
     </div>}
-    <div ref={container} className="cb-atlas-map" style={{height}} role="application"
-      aria-label={caption ? `Mappa topografica: ${caption}` : selected||selectedPoint ? `Mappa topografica di ${(selected??selectedPoint)!.name} con sentieri vicini` : naturalPoints.length ? 'Mappa topografica dei passi con punti documentati' : naturalPolygons.length ? 'Mappa topografica dei laghi con perimetri verificati' : `Mappa topografica dedicata a ${kind==='rifugio'?'rifugi':kind==='bivacco'?'bivacchi':'paesi di montagna'}`}/>
+    {webglFailed
+      ? <div className="cb-atlas-map cb-atlas-raster-fallback" style={{height}}>
+          <iframe title={'Mappa semplificata di '+(caption||targetName||'Cima Becco')}
+            loading="lazy" src={fallbackUrl} referrerPolicy="no-referrer" />
+          <p>Vista 2D semplificata · I tracciati interattivi richiedono WebGL.
+            {' '}<a target="_blank" rel="noopener noreferrer"
+              href={'https://www.openstreetmap.org/?mlat='+fallbackLat+'&mlon='+fallbackLng+'#map=13/'+fallbackLat+'/'+fallbackLng}>
+              Apri la mappa completa
+            </a>
+          </p>
+        </div>
+      : <div ref={container} className="cb-atlas-map" style={{height}} role="application"
+          aria-label={caption ? `Mappa topografica: ${caption}` : selected||selectedPoint ? `Mappa topografica di ${(selected??selectedPoint)!.name} con sentieri vicini` : naturalPoints.length ? 'Mappa topografica dei passi con punti documentati' : naturalPolygons.length ? 'Mappa topografica dei laghi con perimetri verificati' : `Mappa topografica dedicata a ${kind==='rifugio'?'rifugi':kind==='bivacco'?'bivacchi':'paesi di montagna'}`}/>}
   </div>;
 }

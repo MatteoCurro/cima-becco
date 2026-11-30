@@ -1,0 +1,187 @@
+/* CIMA BECCO · Terra Forma V.1 integration contract.
+   Source of truth: public/terra-forma-v1/styles.css (exact supplied original).
+   This adapter connects existing, data-rich React components to the original
+   Archivo/DM Sans, 39/61 map, unboxed metrics, rows and responsive rhythm.
+   ONLY ONE adapter file; do not layer overrides into the legacy CSS. */
+html.cb-terra-forma{--cb-detail-column:var(--panelWidth);--cb-detail-gutter:clamp(26px,3vw,54px);--cb-ink:var(--ink);--cb-muted:var(--muted);--cb-paper:var(--paper);--cb-line:var(--line);--cb-brand:var(--accent);--cb-body:var(--body);--cb-display:var(--head);--cb-radius:0;color:var(--ink);background:var(--paper)}
+html.cb-terra-forma body,html.cb-terra-forma #root{font:500 16px/1.55 var(--body);color:var(--ink);background:var(--paper);min-width:0}
+html.cb-terra-forma .site-header{z-index:50;position:relative;top:0;box-sizing:border-box;width:var(--panelWidth);max-width:100%;height:89px;min-height:89px;border:0;border-right:1px solid #d5ded6;background:#fff;box-shadow:none;padding:0}
+html.cb-terra-forma .site-header-row{height:89px;min-height:89px;width:100%;padding:0 clamp(26px,3vw,54px);display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:none;background:#fff;border:0}
+html.cb-terra-forma .site-header-center{display:none}
+html.cb-terra-forma .site-header-left,html.cb-terra-forma .site-header-right{min-width:0;display:flex;align-items:center}
+html.cb-terra-forma .site-header .wordmark{display:inline-flex;align-items:center;gap:10px;padding:0;color:var(--ink);white-space:nowrap;min-width:0;text-decoration:none;background:none}
+html.cb-terra-forma .site-header .wordmark .brandShape{width:37px;height:37px;display:inline-flex;align-items:center;justify-content:center;transform:rotate(-5deg);color:var(--ink)}
+html.cb-terra-forma .site-header .wordmark .brandShape svg{display:block;width:35px;height:35px}
+html.cb-terra-forma .site-header .wordmark-text{font:900 28px/.95 var(--head);letter-spacing:-.08em;display:inline-flex;gap:4px;white-space:nowrap}
+html.cb-terra-forma .site-header .wordmark-text b,html.cb-terra-forma .site-header .wordmark-text em{font:inherit;letter-spacing:inherit;color:var(--ink)}
+html.cb-terra-forma .site-header .wordmark-text em{color:var(--accent);font-style:italic;transform:rotate(-3deg)}
+html.cb-terra-forma .site-header-right>*:not(.cb-explore-trigger){display:none}
+html.cb-terra-forma .site-header-right .cb-explore-trigger{padding:10px 0 10px 10px;border:0;border-radius:0;box-shadow:none;background:transparent;color:var(--ink);font:800 15px var(--body);display:inline-flex;gap:16px;align-items:center;white-space:nowrap}
+html.cb-terra-forma .site-header-right .cb-explore-trigger svg{display:none}
+html.cb-terra-forma .site-header-right .cb-explore-trigger::after{content:'＋';color:var(--accent);font-size:29px;font-weight:400;line-height:.7}
+html.cb-terra-forma .site-header-right .cb-explore-trigger:hover{color:var(--accent)}
+html.cb-terra-forma .cb-browse-bar{width:var(--panelWidth);max-width:100%;min-height:59px;height:auto;display:flex;flex-direction:column;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-right:1px solid #d5ded6;background:#fff;color:var(--ink);box-shadow:none;z-index:11}
+html.cb-terra-forma .cb-browse-tabs{width:100%;min-height:58px;gap:20px;align-items:stretch;padding:0 clamp(26px,3vw,54px);white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+html.cb-terra-forma .cb-browse-tabs>a,html.cb-terra-forma .cb-browse-tabs>.is-upcoming{flex:0 0 auto;min-height:58px;padding:0;border:0;border-radius:0;box-shadow:none;color:#7a8a7f;background:transparent;font:750 14px/1 var(--body);letter-spacing:-.015em;position:relative}
+html.cb-terra-forma .cb-browse-tabs>a.is-active{font-weight:850;color:var(--ink);background:transparent}
+html.cb-terra-forma .cb-browse-tabs>a.is-active:after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:var(--ink)}
+html.cb-terra-forma .cb-browse-tabs>a:hover{color:var(--accent);background:none}
+html.cb-terra-forma .cb-browse-facets{width:100%;padding:11px clamp(26px,3vw,54px) 15px;display:flex;flex-wrap:wrap;gap:10px;overflow-x:auto;max-height:180px;background:#fff;border-top:1px solid var(--line)}
+html.cb-terra-forma .cb-browse-facets>button,html.cb-terra-forma .cb-browse-facets .cb-browse-sort{background:transparent;border:0;border-radius:0;min-height:40px;padding:8px 0;color:var(--muted);font:750 14px var(--body);box-shadow:none}
+html.cb-terra-forma .cb-browse-facets>button[aria-pressed=true]{color:var(--ink);background:transparent;border-bottom:3px solid var(--accent)}
+html.cb-terra-forma .cb-browse-facets select{border:0;border-radius:3px;background:var(--soft);padding:9px 10px;color:var(--ink);font:700 14px var(--body)}
+/* Inside an actual index the category menu follows the monument title,
+   and filters sit below the underlined search, exactly as V.1. */
+html.cb-terra-forma .cb-explore-list>.cb-browse-bar{position:relative;width:100%;max-width:none;height:auto;min-height:0;border:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin:26px 0 16px;padding:0;background:#fff}
+html.cb-terra-forma .cb-explore-list>.cb-browse-bar .cb-browse-tabs{display:flex;flex-wrap:wrap;column-gap:17px;row-gap:5px;width:100%;height:auto;min-height:0;max-height:none;overflow:visible;padding:12px 0 17px}
+html.cb-terra-forma .cb-explore-list>.cb-browse-bar .cb-browse-tabs>a,html.cb-terra-forma .cb-explore-list>.cb-browse-bar .cb-browse-tabs>.is-upcoming{flex:0 0 auto;min-height:0;height:auto;padding:7px 0;font:750 14px/1.1 var(--body);color:#6b8172}
+html.cb-terra-forma .cb-explore-list>.cb-browse-bar .cb-browse-tabs>a.is-active{font-weight:900;color:var(--ink)}
+html.cb-terra-forma .cb-explore-list>.cb-browse-bar .cb-browse-tabs>a.is-active:after{height:3px;background:var(--accent);bottom:1px}
+html.cb-terra-forma .cb-explore-list .filterTop{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:8px}
+html.cb-terra-forma .cb-explore-list .filterTop strong{font:850 13px var(--head)}
+html.cb-terra-forma .cb-explore-list .cb-browse-facets.filterPanel{width:100%;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;min-height:0;max-height:none;overflow:visible;padding:15px 0 19px;background:#fff;border:0;border-bottom:1px solid var(--line)}
+html.cb-terra-forma .cb-explore-list .cb-browse-facets.filterPanel>button{padding:7px 0;min-height:36px;font:750 14px/1.3 var(--body);border:0;border-radius:0;background:none;color:#60746a}
+html.cb-terra-forma .cb-explore-list .cb-browse-facets.filterPanel>button[aria-pressed=true]{color:var(--ink);border-bottom:3px solid var(--accent)}
+html.cb-terra-forma .cb-explore-list .resultsHead{padding:20px 0 9px;margin:0}
+html.cb-terra-forma .cb-explore-list .resultsHead>span:first-child{font:900 19px var(--head);letter-spacing:-.04em}
+html.cb-terra-forma .cb-explore-list .resultsHead>span:last-child{font-size:10px;letter-spacing:.08em;font-weight:800;color:#87988b}
+/* Indexes: one fluid editorial column and an always present, independent atlas. */
+@media (min-width:731px){
+ html.cb-terra-forma .cb-explore-screen,html.cb-terra-forma .cb-curated-page,html.cb-terra-forma .cb-ferrata-list{min-height:100dvh;background:var(--paper);color:var(--ink)}
+ html.cb-terra-forma .cb-explore-workspace,html.cb-terra-forma .cb-curated-layout{display:block;width:100%;min-height:0;overflow:visible;padding:0;gap:0;max-width:none}
+ html.cb-terra-forma .cb-explore-list,html.cb-terra-forma .cb-curated-list{box-sizing:border-box;width:var(--panelWidth);max-width:100%;height:calc(100dvh - 148px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;padding:clamp(27px,3vw,52px) clamp(26px,3vw,54px) 65px;min-width:0;background:#fff;border-right:1px solid #d5ded6}
+ html.cb-terra-forma .cb-explore-map-panel,html.cb-terra-forma .cb-curated-map,html.cb-terra-forma .cb-ferrata-map{position:fixed;inset:0 0 0 var(--panelWidth);width:auto;height:100dvh;max-height:none;min-height:0;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:var(--map);z-index:1;overflow:hidden}
+ html.cb-terra-forma .cb-curated-shell,html.cb-terra-forma .cb-ferrata-catalogue{max-width:none;width:100%;padding:0;margin:0}
+ html.cb-terra-forma .cb-curated-shell>.cb-curated-hero,html.cb-terra-forma .cb-curated-shell>.cb-curated-stats{box-sizing:border-box;width:var(--panelWidth);max-width:100%;padding-inline:clamp(26px,3vw,54px);background:#fff;margin:0;border-right:1px solid #d5ded6}
+ html.cb-terra-forma .cb-curated-shell>.cb-curated-hero{padding-block:27px 24px}
+ html.cb-terra-forma .cb-curated-shell>.cb-curated-stats{padding-block:14px}
+ html.cb-terra-forma .cb-curated-list{height:auto;min-height:calc(100dvh - 260px)}
+ html.cb-terra-forma .cb-curated-layout .cb-curated-map{position:fixed}
+}
+html.cb-terra-forma .cb-explore-result-header{display:block;margin:0 0 23px;padding:0;border:0}
+html.cb-terra-forma .cb-explore-result-header h1,html.cb-terra-forma .cb-curated-hero h1,html.cb-terra-forma .cb-ferrata-catalogue-head h1{font:900 clamp(51px,5.25vw,91px)/.98 var(--head);letter-spacing:-.086em;color:var(--ink);margin:12px 0 19px;overflow-wrap:anywhere;word-break:normal;text-transform:none}
+html.cb-terra-forma .cb-explore-result-header p,html.cb-terra-forma .cb-curated-hero p,html.cb-terra-forma .cb-ferrata-catalogue-head p{font:500 clamp(17px,1.3vw,21px)/1.48 var(--body);letter-spacing:-.025em;color:#3e5b4c;max-width:520px;margin:0 0 26px}
+html.cb-terra-forma .cb-explore-list-head{padding:0;margin:17px 0 20px;min-width:0}
+html.cb-terra-forma .cb-explore-search{display:flex;gap:10px;align-items:center;border:0;border-bottom:2px solid var(--ink);border-radius:0;padding:11px 0 10px;background:transparent;box-shadow:none}
+html.cb-terra-forma .cb-explore-search>span{display:none}
+html.cb-terra-forma .cb-explore-search input{border:0;border-radius:0;outline:0;box-shadow:none;background:transparent;width:100%;padding:5px 0;font:650 clamp(16px,1.2vw,19px) var(--body);color:var(--ink)}
+html.cb-terra-forma .cb-explore-search input::placeholder{color:#97a79d}
+html.cb-terra-forma .cb-explore-grid,html.cb-terra-forma .cb-curated-site{list-style:none;padding:0;margin:0;border:0;box-shadow:none;background:transparent}
+html.cb-terra-forma .cb-explore-card,html.cb-terra-forma .cb-curated-site{display:block;border:0;border-bottom:1px solid #dae3db;border-radius:0;padding:17px 0;margin:0;background:transparent;box-shadow:none;min-width:0}
+html.cb-terra-forma .cb-explore-card:hover,html.cb-terra-forma .cb-explore-card.is-selected,html.cb-terra-forma .cb-curated-site:hover{background:#f4f7f1}
+html.cb-terra-forma .cb-explore-card-select,html.cb-terra-forma .cb-curated-card-link{display:flex;flex-direction:row;align-items:flex-start;gap:15px;width:100%;background:transparent;border:0;border-radius:0;box-shadow:none;text-align:left;padding:0;min-width:0}
+html.cb-terra-forma .cb-explore-card .cb-place-visual,html.cb-terra-forma .cb-curated-site-photo{order:0;flex:0 0 96px;width:96px;height:89px;max-width:96px;max-height:89px;overflow:hidden;border:0;border-radius:0;box-shadow:none;object-fit:cover}
+html.cb-terra-forma .cb-explore-card-body,html.cb-terra-forma .cb-curated-site-head{order:1;display:flex;flex:1;flex-direction:column;min-width:0;padding:0;gap:5px}
+html.cb-terra-forma .cb-explore-card-name,html.cb-terra-forma .cb-curated-site-head h2{display:block;font:800 clamp(17px,1.28vw,21px)/1.23 var(--head);letter-spacing:-.045em;overflow-wrap:anywhere;white-space:normal;color:var(--ink);margin:0}
+html.cb-terra-forma .cb-explore-card-meta,html.cb-terra-forma .cb-curated-locality{font:500 13px/1.45 var(--body);color:var(--muted);margin:0}
+html.cb-terra-forma .cb-explore-card-facts,html.cb-terra-forma .cb-curated-site-counts{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 0;font:800 12px/1.2 var(--body);color:#356548}
+html.cb-terra-forma .cb-explore-card-facts>span{display:inline-flex;flex-direction:row;align-items:baseline;gap:3px;background:none;border:0;border-radius:0;padding:0;margin:0;box-shadow:none}
+html.cb-terra-forma .cb-explore-card-facts small{color:var(--muted);font-size:11px}
+html.cb-terra-forma .cb-explore-card-detail{display:inline-flex;width:auto;margin:8px 0 0 111px;padding:0;color:var(--accent);font:800 13px var(--body);background:none;border:0;border-radius:0;box-shadow:none}
+/* Dossiers: identical title and fact hierarchy in every entity kind. */
+html.cb-terra-forma .cb-location-profile,html.cb-terra-forma .cb-document-page{background:#fff;color:var(--ink);max-width:none;min-width:0}
+html.cb-terra-forma .cb-location-body{display:grid;grid-template-columns:var(--panelWidth) minmax(0,1fr);gap:0;max-width:none;min-height:calc(100dvh - 89px);width:100%;margin:0;align-items:start}
+html.cb-terra-forma .cb-location-content{box-sizing:border-box;width:100%;height:calc(100dvh - 89px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;min-width:0;padding:clamp(27px,3vw,52px) var(--cb-detail-gutter) 65px;container-type:inline-size;background:#fff}
+html.cb-terra-forma .cb-location-sidebar{position:fixed;inset:0 0 0 var(--panelWidth);width:auto;height:100dvh;max-height:100dvh;min-height:0;overflow:hidden;align-self:start;z-index:1;background:var(--map)}
+html.cb-terra-forma .cb-location-back{font:800 14px var(--body);color:#51715e;background:none;border:0;padding:0 0 10px;margin:0 0 18px;min-height:0}
+html.cb-terra-forma .cb-location-hero h1,html.cb-terra-forma .cb-refuge-hero h1,html.cb-terra-forma .cb-climb-dossier-hero h1,html.cb-terra-forma .cb-location-content h1,html.cb-terra-forma .cb-venue-grid .venue-detail-title-row h1{font:900 clamp(48px,4.7vw,77px)/.98 var(--head);letter-spacing:-.086em;color:var(--ink);margin:15px 0 21px;white-space:normal;word-break:normal;overflow-wrap:anywhere;max-width:100%;text-wrap:balance}
+html.cb-terra-forma .cb-location-lead,html.cb-terra-forma .cb-refuge-intro,html.cb-terra-forma .cb-climb-dossier-hero>p{font:500 clamp(17px,1.3vw,21px)/1.48 var(--body);color:#3e5b4c;letter-spacing:-.025em;max-width:520px;margin:0 0 23px}
+html.cb-terra-forma .cb-detail-metrics,html.cb-terra-forma .cb-refuge-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:21px 0;background:none;margin:15px 0 20px;box-shadow:none}
+html.cb-terra-forma .cb-detail-metric,html.cb-terra-forma .cb-refuge-metric{min-width:0;max-width:none;border:0;border-radius:0;padding:0;background:none;box-shadow:none}
+html.cb-terra-forma .cb-detail-metric strong{display:block;font:900 clamp(21px,1.9vw,31px)/1.1 var(--head);letter-spacing:-.065em;overflow-wrap:anywhere;white-space:normal;color:var(--ink)}
+html.cb-terra-forma .cb-detail-metric span{display:block;font:600 12px/1.3 var(--body);margin-top:7px;color:#708879}
+html.cb-terra-forma .cb-location-actions,html.cb-terra-forma .cb-refuge-actions{display:flex;gap:15px;flex-wrap:wrap;align-items:center;margin:0;padding:22px 0 25px;border:0}
+html.cb-terra-forma .cb-location-actions a,html.cb-terra-forma .cb-location-actions button,html.cb-terra-forma .cb-refuge-action-primary{font:800 15px/1.2 var(--body);border:0;border-radius:3px;box-shadow:none;padding:14px 17px;background:var(--ink);color:#fff}
+html.cb-terra-forma .cb-detail-section-heading h2,html.cb-terra-forma .cb-refuge-subsection h3,html.cb-terra-forma .cb-climb-detail-section h2{font:900 clamp(23px,2.1vw,30px)/1.12 var(--head);letter-spacing:-.055em;color:var(--ink);margin:12px 0}
+html.cb-terra-forma .cb-detail-section-heading>span{font:850 12px/1.35 var(--body);letter-spacing:.105em;color:#627969}
+html.cb-terra-forma .cb-detail-facts{display:block;margin:16px 0 24px;background:none;border:0;border-radius:0;padding:0}
+html.cb-terra-forma .cb-detail-facts>div{display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding:13px 0;border:0;border-bottom:1px solid #dce5dc;border-radius:0;box-shadow:none;background:none;min-width:0}
+html.cb-terra-forma .cb-detail-facts dt{color:#768d7d;font:600 14px/1.4 var(--body);text-transform:none;min-width:0}
+html.cb-terra-forma .cb-detail-facts dd{margin:0;text-align:right;font:750 14px/1.4 var(--body);max-width:55%;overflow-wrap:anywhere;color:var(--ink)}
+html.cb-terra-forma .cb-location-hero-media,html.cb-terra-forma .cb-climb-dossier-cover{width:calc(100% + 2 * var(--cb-detail-gutter));max-width:none;margin-inline:calc(-1 * var(--cb-detail-gutter));border-radius:0;overflow:hidden}
+html.cb-terra-forma .cb-location-hero-media img,html.cb-terra-forma .cb-refuge-gallery-stage,html.cb-terra-forma .cb-refuge-gallery-stage>img,html.cb-terra-forma .cb-climb-dossier-cover>img{border-radius:0}
+html.cb-terra-forma .cb-climb-dossier-g1 .cb-location-sidebar{position:fixed;inset:0 0 0 var(--panelWidth);width:auto;height:100dvh;min-height:0;max-height:100dvh;overflow-y:auto;overflow-x:hidden;background:var(--paper);scrollbar-width:thin}
+html.cb-terra-forma .cb-climb-dossier-g1 .cb-climb-map-column{padding:0;width:100%;max-width:none;overflow:visible}
+html.cb-terra-forma .cb-climb-dossier-g1 .cb-photo-topo-section,html.cb-terra-forma .cb-climb-dossier-g1 .cb-photo-topo{border:0;border-radius:0;box-shadow:none;background:#fff}
+html.cb-terra-forma .cb-climb-dossier-g1 .cb-climb-sidebar-header{border:0;border-radius:0;box-shadow:none;background:#fff;padding:22px clamp(24px,3vw,50px)}
+html.cb-terra-forma .cb-climb-dossier-g1 .cb-climb-dossier-hero{display:flex;flex-direction:column;align-items:stretch}
+html.cb-terra-forma .cb-venue-grid{grid-template-columns:var(--panelWidth) minmax(0,1fr);grid-template-areas:'hero map' 'content map';max-width:none;gap:0}
+html.cb-terra-forma .cb-venue-grid>.venue-detail-side{position:fixed;inset:0 0 0 var(--panelWidth);width:auto;height:100dvh;max-height:100dvh;top:0;overflow:hidden}
+html.cb-terra-forma .cb-venue-grid>.venue-detail-head,html.cb-terra-forma .cb-venue-grid>.venue-detail-main{padding-inline:var(--cb-detail-gutter)}
+html.cb-terra-forma .cb-venue-hero-media{width:calc(100% + 2 * var(--cb-detail-gutter));margin-inline:calc(-1 * var(--cb-detail-gutter));border-radius:0}
+html.cb-terra-forma .cb-venue-hero-media img{border-radius:0}
+/* Exact full screen exploration grammar from Terra Forma V.1. */
+html.cb-terra-forma .cb-explore-menu{display:none}
+html.cb-terra-forma .exploreOverlay{position:fixed;inset:0;background:var(--ink);color:#fff;z-index:110;overflow:auto;overscroll-behavior:contain}
+html.cb-terra-forma .exploreOverlay .exploreInner{max-width:1800px;margin:auto;min-height:100%;padding:clamp(24px,3.8vw,66px)}
+html.cb-terra-forma .exploreOverlay .exploreTop{display:flex;align-items:center;justify-content:space-between;gap:22px}
+html.cb-terra-forma .exploreOverlay .overlayClose{border:0;background:transparent;color:#fff;font:800 17px var(--body);padding:10px 0}
+html.cb-terra-forma .exploreOverlay h2{font:900 clamp(58px,9vw,150px)/.9 var(--head);letter-spacing:-.09em;margin:10vh 0 15px;color:#fff}
+html.cb-terra-forma .exploreOverlay h2 em{font-style:normal;color:var(--accent)}
+html.cb-terra-forma .exploreOverlay .exploreIntro{font:500 20px/1.5 var(--body);color:#b4c7ba;margin:0 0 45px}
+html.cb-terra-forma .exploreOverlay .megaGroups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,55px)}
+html.cb-terra-forma .exploreOverlay .megaGroups section{min-width:0;border-top:1px solid #82a08f;padding-top:15px}
+html.cb-terra-forma .exploreOverlay .megaHeading{display:block;font:800 12px var(--body);letter-spacing:.12em;color:#a6c1ae;margin-bottom:15px}
+html.cb-terra-forma .exploreOverlay .megaGroups a{display:flex;align-items:baseline;justify-content:space-between;gap:14px;font:800 clamp(20px,2.6vw,35px)/1.2 var(--head);letter-spacing:-.055em;color:#fff;padding:9px 0;border:0;border-bottom:1px solid #416253;border-radius:0;background:none}
+html.cb-terra-forma .exploreOverlay .megaGroups a:hover{color:#d8f39b}
+html.cb-terra-forma .exploreOverlay .megaGroups a span{color:var(--accent)}
+html.cb-terra-forma .exploreOverlay .megaSpecial p{color:#a6c1ae;font:500 14px/1.6 var(--body)}
+/* Responsive: map as panorama, no trapped scroll or clipped names. */
+@media(max-width:1350px) and (min-width:731px){html.cb-terra-forma{--cb-detail-gutter:29px}}
+@media(max-width:900px) and (min-width:731px){html.cb-terra-forma{--cb-detail-gutter:22px}html.cb-terra-forma .site-header-row,html.cb-terra-forma .cb-browse-tabs,html.cb-terra-forma .cb-browse-facets{padding-inline:22px}}
+@media(max-width:730px){
+ html.cb-terra-forma{--panelWidth:100vw;--cb-detail-gutter:clamp(17px,4vw,25px)}
+ html.cb-terra-forma .site-header,html.cb-terra-forma .site-header-row{width:100%;height:63px;min-height:63px;position:sticky;top:0;z-index:61;padding-inline:0}
+ html.cb-terra-forma .site-header-row{padding-inline:17px;border-bottom:1px solid var(--line)}
+ html.cb-terra-forma .site-header .wordmark-text{font-size:23px}
+ html.cb-terra-forma .site-header-right .cb-explore-trigger{font-size:13px;gap:7px}
+ html.cb-terra-forma .site-header-right .cb-explore-trigger::after{font-size:23px}
+ html.cb-terra-forma .cb-browse-bar{width:100%;height:auto;max-height:none;min-height:50px;border-right:0}
+ html.cb-terra-forma .cb-browse-tabs{min-height:50px;padding-inline:17px;gap:17px}
+ html.cb-terra-forma .cb-browse-tabs>a,html.cb-terra-forma .cb-browse-tabs>.is-upcoming{min-height:50px;font-size:13px}
+ html.cb-terra-forma .cb-browse-facets{padding-inline:17px;max-height:none}
+ html.cb-terra-forma .cb-explore-workspace,html.cb-terra-forma .cb-curated-layout{display:flex;flex-direction:column;gap:0;min-height:0;height:auto}
+ html.cb-terra-forma .cb-explore-list,html.cb-terra-forma .cb-curated-list{order:2;display:block;width:100%;height:auto;max-height:none;overflow:visible;padding:26px var(--cb-detail-gutter) 52px;background:#fff}
+ html.cb-terra-forma .cb-explore-map-panel,html.cb-terra-forma .cb-curated-map{order:1;display:block;position:relative;inset:auto;width:100%;height:clamp(285px,42dvh,400px);min-height:285px;max-height:400px;padding:0;margin:0;border:0}
+ html.cb-terra-forma .cb-explore-mobile-switch{display:flex;order:0;position:sticky;top:63px;z-index:15;width:100%;border:0;background:#fff;justify-content:flex-end;padding:6px 17px}
+ html.cb-terra-forma .cb-explore-mobile-switch button{min-height:40px;border:0;border-radius:0;background:none;color:var(--ink);font:800 13px var(--body)}
+ html.cb-terra-forma .cb-curated-shell{padding:0}
+ html.cb-terra-forma .cb-curated-shell>.cb-curated-hero,html.cb-terra-forma .cb-curated-shell>.cb-curated-stats{width:100%;max-width:none;padding-inline:var(--cb-detail-gutter)}
+ html.cb-terra-forma .cb-curated-shell>.cb-curated-hero{padding-block:25px}
+ html.cb-terra-forma .cb-curated-list{padding-top:20px}
+ html.cb-terra-forma .cb-location-body{display:flex;flex-direction:column;width:100%;min-height:0;gap:0}
+ html.cb-terra-forma .cb-location-content{order:2;flex:none;width:100%;height:auto;max-height:none;overflow:visible;padding:26px var(--cb-detail-gutter) 55px}
+ html.cb-terra-forma .cb-location-sidebar,html.cb-terra-forma .cb-climb-dossier-g1 .cb-location-sidebar{order:1;position:relative;inset:auto;width:100%;height:clamp(285px,42dvh,420px);min-height:285px;max-height:420px;overflow:hidden;z-index:1}
+ html.cb-terra-forma .cb-climb-dossier-g1 .cb-location-sidebar{height:auto;max-height:none;overflow:visible}
+ html.cb-terra-forma .cb-climb-dossier-g1 .cb-climb-map-column{width:100%;height:auto;max-height:none}
+ html.cb-terra-forma .cb-location-content h1,html.cb-terra-forma .cb-location-hero h1,html.cb-terra-forma .cb-climb-dossier-hero h1{font-size:clamp(42px,10.5vw,63px);line-height:1;letter-spacing:-.078em}
+ html.cb-terra-forma .cb-detail-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+ html.cb-terra-forma .cb-venue-grid{display:flex;flex-direction:column}
+ html.cb-terra-forma .cb-venue-grid>.venue-detail-side{order:1;position:relative;inset:auto;width:100%;height:clamp(285px,42dvh,420px);max-height:420px}
+ html.cb-terra-forma .cb-venue-grid>.venue-detail-head{order:2;width:100%;padding-inline:var(--cb-detail-gutter)}
+ html.cb-terra-forma .cb-venue-grid>.venue-detail-main{order:3;width:100%;padding-inline:var(--cb-detail-gutter)}
+ html.cb-terra-forma .exploreOverlay h2{font-size:clamp(53px,14vw,90px);margin-top:8vh}
+ html.cb-terra-forma .exploreOverlay .megaGroups{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px}
+}
+@media(max-width:390px){html.cb-terra-forma .cb-detail-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}html.cb-terra-forma .cb-explore-card .cb-place-visual{flex-basis:72px;width:72px;height:72px}html.cb-terra-forma .cb-explore-card-detail{margin-left:87px}}
+/* Keep the real MapLibre canvas occupying the complete photo-map stage of
+   the original HTML. The original #map was absolutely positioned. */
+html.cb-terra-forma .cb-tf-home #mapPane>.cb-atlas-map-wrap{
+  position:absolute;inset:0;display:block;width:100%;height:100%;
+  min-height:0;max-height:none;overflow:hidden;border:0;border-radius:0;
+}
+html.cb-terra-forma .cb-tf-home #mapPane>.cb-atlas-map-wrap>.cb-atlas-map{
+  position:absolute;inset:0;width:100%;height:100%!important;
+  min-height:0;border:0;border-radius:0;
+}
+html.cb-terra-forma .cb-tf-home #mapPane .maplibregl-canvas{outline:none}
+/* The existing SiteHeader is the exact mobile 63px brand/menu, not a second header. */
+@media(max-width:730px){
+ html.cb-terra-forma .cb-tf-home #sidebar>.site-header{
+   position:fixed;inset:0 0 auto 0;display:block;width:100vw;max-width:none;
+   height:63px;min-height:63px;z-index:82;margin:0;padding:0;
+ }
+ html.cb-terra-forma .cb-tf-home #sidebar{padding:0}
+ html.cb-terra-forma .cb-tf-home #mapPane{z-index:1}
+}
+@media(prefers-reduced-motion:reduce){html.cb-terra-forma *,html.cb-terra-forma *::before,html.cb-terra-forma *::after{scroll-behavior:auto;transition:none;animation:none}}
