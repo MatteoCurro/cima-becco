@@ -592,6 +592,62 @@ senza creare layout divergenti e rimanda al repertorio centralizzato
 nuovi campi orientamento/accesso richiedono provenienza verificata e
 **nessun** backfill inventato dei manifest precedenti.
 
+### M5 — merge identità governati, alias e rollback (30/11/2026)
+
+**Regola vincolante:** la deduplicazione non è una fusione fisica dei record,
+né un aggiornamento degli ID o degli importatori G1. Una somiglianza di
+nome/coordinate produce soltanto **candidati**, mai identità accertate.
+Il solo tipo approvabile automaticamente dal service M5 è un
+**alias non distruttivo da scheda community revisionata verso un record
+canonico G1 già presente dello stesso tipo**. Non sono consentiti in
+questo flusso G1→G1, community→community o G0→G1.
+I dati G1 e le loro URL sono immutabili, e nessun dato community viene
+copiato sulla scheda canonica.
+
+**Sequenza:** proposta con fonte HTTPS e motivazione → dry-run
+read-only con identità/stessa categoria, nome, versione sorgente,
+permalink G1 reale, figli e conflitti → controllo amministrativo
+con attestazione esplicita → RPC atomico che verifica *nuovamente*
+versione, dipendenze, spunte personali e topo fotografici →
+approvazione owner-only → alias pubblico privo di dati personali.
+I dati contestati restano nella scheda originale, non vengono
+automaticamente promossi. Una scheda con figli/relazioni attive,
+spunte o bozze foto non può essere "spostata" per convenienza:
+richiede un piano di migrazione diverso, individualmente revisionato.
+
+**Persistenza:** `climbing_identity_merges` (proposte, RLS
+autore/admin), `climbing_identity_aliases` (sola proiezione
+anonima di origine/destinazione/versione/permalink, senza UUID autore
+o motivazioni private), `climbing_identity_merge_events`
+(audit snapshot append-only, consultabile solo dall'admin).
+Modifiche alle tabelle possibili esclusivamente tramite RPC
+`submit_climbing_identity_merge`,
+`review_climbing_identity_merge` e
+`revert_climbing_identity_merge`, con blocchi di concorrenza
+sull'ID sorgente, controllo versioni e verifica di ruolo via
+`app_metadata` del JWT firmato, mai `user_metadata`.
+
+**Redirect e rollback:** il vecchio link `?community=...`
+indirizza al permalink canonico **solo se** alias attivo, versione
+originaria ancora uguale e permalink G1 corrente coincidente con
+quello registrato al momento della revisione. Se manca qualunque
+condizione, la scheda originale resta disponibile e non viene
+nascosta. Il rollback non prova a ricostruire archivi cancellati:
+rimuove la sola proiezione alias e registra un evento `reverted`,
+senza distruggere origine, contributi, media, topology,
+revisioni o spunte. Non riutilizzare ID o permalink di altri record
+per simulare la fusione.
+
+**Audit/Gate:** SQL additive e versionata, privacy e RLS
+verificate, snapshot dell'origine, revisioni prima e dopo,
+controllo di permalink e collisioni, test espliciti del
+ripristino e diniego a ruoli non amministrativi. La mancata
+conoscenza delle dipendenze blocca il merge. Il sistema può
+introdurre alias su altri tipi solo una volta testate tutte
+le relazioni; per le schede community di falesia esiste già
+un'interfaccia di proposta, per gli altri tipi la moderazione
+resta conservativa.
+
 ## 17. Via multipitch e via alpinistica
 
 Include tutti i campi della via monotiro più:
