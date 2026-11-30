@@ -93,8 +93,14 @@ function PhotoTopo({photo,openRoute,focusedRouteId,availableRoutes,userId,onSign
       .catch(()=>setDraftError('Non è stato possibile salvare la bozza. Riprova.'))
       .finally(()=>setSavingDraft(false));
   };
-  const tooltipLeft=Math.min(70,Math.max(7,(displayRoute?.points[0]?.x??0.2)*100))+'%';
-  const tooltipTop=Math.min(77,Math.max(5,(displayRoute?.points[0]?.y??0.2)*100))+'%';
+  const originX=displayRoute?.points[0]?.x??0.2;
+  const originY=displayRoute?.points[0]?.y??0.2;
+  const tooltipStyle={
+    left:originX<0.55?Math.min(26,Math.max(2,originX*100))+'%':undefined,
+    right:originX>=0.55?'8px':undefined,
+    top:originY<0.23?'8px':Math.min(78,originY*100)+'%',
+    transform:originY<0.23?'none':'translateY(-105%)',
+  };
   return <div className="cb-photo-topo">
     <div className={'cb-photo-topo-stage'+(!imageReady&&!broken?' is-loading':'')}>
       {broken?<p role="status">Fotografia attualmente non disponibile su Wikimedia Commons.</p>:<>
@@ -166,7 +172,7 @@ function PhotoTopo({photo,openRoute,focusedRouteId,availableRoutes,userId,onSign
           </>}
         </svg>}
         {imageReady&&!editing&&displayRoute&&<div className="cb-photo-topo-tip"
-          style={{left:tooltipLeft,top:tooltipTop}}>
+          style={tooltipStyle}>
           <strong>{displayRoute.name||'Via documentata'}</strong>
           {displayRoute.gradeReported&&<span>{displayRoute.gradeReported}</span>}
           {openRoute&&<button type="button"
