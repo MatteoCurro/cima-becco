@@ -111,8 +111,10 @@ export function ClimbingIdentityModerationPanel({enabled}:{enabled:boolean}){
   const viewHistory=async(id:string)=>{
     if(open===id){setOpen(null);return;}
     setOpen(id);setError('');
-    try{setEvents(old=>({...old,[id]:await listClimbingIdentityMergeEvents(id)]}));}
-    catch{setError('Storico non disponibile. Nessun dato viene modificato.');}
+    try{
+      const history=await listClimbingIdentityMergeEvents(id);
+      setEvents(old=>({...old,[id]:history}));
+    }catch{setError('Storico non disponibile. Nessun dato viene modificato.');}
   };
   const show=(item:ClimbingIdentityMerge,editable:boolean)=>{
     const plan=preview(item);
