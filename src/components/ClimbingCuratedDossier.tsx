@@ -4,6 +4,7 @@ import {DetailJumpNav} from './DetailJumpNav';
 import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
 import {ClimbingPhotoTopos} from './ClimbingPhotoTopos';
 import {ClimbingTickButton} from './ClimbingTickButton';
+import {CompletionPeople,usePublicCompletionCounts} from './AtlasCompletion';
 import {AuthModal} from './AuthModal';
 import {useClimbingTicks} from '../lib/useClimbingTicks';
 import {FaIcon} from './FaIcon';
@@ -28,9 +29,10 @@ function Grade({value}:{value:string|null|undefined}){
   const color=digit?Number(digit)<6?'easy':Number(digit)===6?'medium':'hard':'unknown';
   return <span className={'cb-climb-grade cb-climb-grade-'+color}>{value||'N.D.'}</span>;
 }
-function ClimbingRouteRow({row,links,focus,onFocus,done,busy,signedIn,onToggle,onSignIn}:{
+function ClimbingRouteRow({row,links,focus,onFocus,done,busy,signedIn,onToggle,onSignIn,people}:{
   row:CuratedClimbingRow;links:Links;focus:boolean;onFocus:(id:string|null)=>void;
   done:boolean;busy:boolean;signedIn:boolean;onToggle:()=>void;onSignIn:()=>void;
+  people?:number;
 }){
   return <li className={'cb-climb-route-row'+(focus?' is-active':'')}
     onMouseEnter={()=>onFocus(row.id)} onMouseLeave={()=>onFocus(null)}
@@ -40,6 +42,7 @@ function ClimbingRouteRow({row,links,focus,onFocus,done,busy,signedIn,onToggle,o
       {row.lengthReportedM!=null&&<span title="Lunghezza dichiarata"><FaIcon name="route" size={13}/>{row.lengthReportedM} m</span>}
       {row.boltsCountReported!=null&&<span title="Spit dichiarati, non rinvii consigliati"><FaIcon name="bolt" size={13}/>{row.boltsCountReported}</span>}
       <Grade value={row.gradeReported}/>
+      <CompletionPeople count={people}/>
       <ClimbingTickButton routeName={row.name} done={done} busy={busy}
         signedIn={signedIn} onToggle={onToggle} onSignIn={onSignIn}/>
     </div>
@@ -173,6 +176,7 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo}:P
   const routes=useMemo(()=>selected.kind==='route'?[selected]:children.filter(r=>r.kind==='route'),
     [selected,children]);
   const ticks=useClimbingTicks(routes.map(route=>route.id));
+  const publicCounts=usePublicCompletionCounts('climbing_route',routes.map(route=>route.id));
   const sectors=useMemo(()=>children.filter(r=>r.kind==='sector'||r.kind==='subsector'),[children]);
   const stats=useMemo(()=>gradeDistribution(routes),[routes]);
   const photoTopos=useMemo(()=>approvedToposForRoutes(topos,routes.map(r=>r.id)),[topos,routes]);
@@ -306,6 +310,7 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo}:P
             busy={ticks.busy.has(selected.id)} signedIn={ticks.isSignedIn}
             onToggle={()=>{void ticks.toggle(selected.id);}} onSignIn={()=>setAuthOpen(true)}/>
           <small>La spunta viene salvata privatamente sul tuo account.</small>
+          <CompletionPeople count={publicCounts.get(selected.id)}/>
         </div>}
         {selected.kind!=='route'&&<DetailMetrics label="Numeri della falesia" items={[
           {label:'Vie censite',value:fmt(routes.length)},
@@ -357,7 +362,7 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo}:P
         {direct.length>0&&<div className="cb-climb-sector-group">
           <h3>Vie direttamente collegate</h3>
           <ul>{direct.slice(0,limit).map(r=><ClimbingRouteRow key={r.id} row={r} links={links}
-            focus={hovered===r.id} onFocus={setHovered}
+            people={publicCounts.get(r.id)} focus={hovered===r.id} onFocus={setHovered}
             done={ticks.completed.has(r.id)} busy={ticks.busy.has(r.id)}
             signedIn={ticks.isSignedIn} onToggle={()=>{void ticks.toggle(r.id);}}
             onSignIn={()=>setAuthOpen(true)}/>)}</ul>
@@ -373,7 +378,7 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo}:P
             </a>}
           </div>
           <ul>{items.slice(0,limit).map(r=><ClimbingRouteRow key={r.id} row={r} links={links}
-            focus={hovered===r.id} onFocus={setHovered}
+            people={publicCounts.get(r.id)} focus={hovered===r.id} onFocus={setHovered}
             done={ticks.completed.has(r.id)} busy={ticks.busy.has(r.id)}
             signedIn={ticks.isSignedIn} onToggle={()=>{void ticks.toggle(r.id);}}
             onSignIn={()=>setAuthOpen(true)}/>)}</ul>
