@@ -133,12 +133,25 @@ def curated_publication_gate(candidates: list[dict[str, Any]]) -> GateDecision:
                     errs.add("invalid_site_reference")
         if kind == "route":
             # Grade may be missing and is NOT a reason to drop a real route.
+            # Technical data are optional but must not be copied if malformed.
+            for fact, lo, hi in (("lengthReportedM", 2, 2000),
+                                 ("boltsCountReported", 0, 200),
+                                 ("pitchesReported", 1, 80)):
+                value = row.get(fact)
+                if value is not None and (type(value) is not int or not lo <= value <= hi):
+                    errs.add("invalid_" + fact)
             if row.get("sourceRouteIdentityConfirmed") is not True:
                 errs.add("route_identity_not_proven")
             if row.get("gradeReported") is not None and (
                 not isinstance(row["gradeReported"], str)
                 or len(row["gradeReported"]) > 50):
                 errs.add("invalid_reported_grade")
+        if kind in {"site", "sector", "subsector"}:
+            for fact in ("rockTypeReported", "boltingTypeReported"):
+                value = row.get(fact)
+                if value is not None and (not isinstance(value, str)
+                                          or not (2 <= len(value) <= 80)):
+                    errs.add("invalid_" + fact)
         parent_kind = PARENT_KINDS.get(kind)
         if parent_kind is None and kind == "site" and row.get("parentSourceKey"):
             # District-level parent is kept in source graph, not inserted
@@ -237,6 +250,21 @@ def curated_publication_gate(candidates: list[dict[str, Any]]) -> GateDecision:
         if row["kind"] == "route":
             item["gradeReported"] = row.get("gradeReported")
             item["gradeSystemReported"] = row.get("gradeSystemReported")
+            optional_facts = ("lengthReportedM", "boltsCountReported", "pitchesReported")
+        else:
+            optional_facts = ("rockTypeReported", "boltingTypeReported")
+        for fact in optional_facts:
+            value = row.get(fact)
+            if value is None:
+                continue
+            item[fact] = value
+            item.setdefault("factProvenance", {})[fact] = {
+                "sourceProvider": row["sourceProvider"],
+                "sourceUrl": row["sourceUrl"],
+                "sourceEntityId": key,
+                "method": ("source_route_meta_exact_uuid" if row["kind"] == "route"
+                           else "source_structured_site_fact"),
+            }
         public_records.append(item)
 
     # Safe summaries contain no private draft names or source details.
