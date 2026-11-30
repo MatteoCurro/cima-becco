@@ -22,6 +22,7 @@ PARENT_KINDS = {
 GPS_METHODS = frozenset({
     "source_site_coordinates", "source_sector_coordinates",
     "source_subsector_coordinates", "original_osm_crag_coordinates",
+    "source_parent_site_reference",
 })
 IDENTITY_METHODS = frozenset({
     "source_documented_entity", "source_documented_child",
@@ -108,6 +109,9 @@ def curated_publication_gate(candidates: list[dict[str, Any]]) -> GateDecision:
             errs.add("missing_source_url")
         if row.get("sourceProvider") not in {"cragguide", "osm", "openbeta"}:
             errs.add("unsupported_source")
+        if (row.get("sourceProvider") == "cragguide" and
+                urlparse(row.get("sourceUrl") or "").hostname != "crag.guide"):
+            errs.add("source_url_provider_mismatch")
         if row.get("identityMethod") not in IDENTITY_METHODS:
             errs.add("identity_not_proven")
         if row.get("identityConfirmed") is not True:
@@ -122,6 +126,11 @@ def curated_publication_gate(candidates: list[dict[str, Any]]) -> GateDecision:
             if not valid_geo(row.get("latitude"), row.get("longitude"),
                              row.get("coordinateMethod")):
                 errs.add("uncertain_position")
+            if row.get("coordinateMethod") == "source_parent_site_reference":
+                if (kind not in {"sector", "subsector"}
+                        or row.get("pointRole") != "site_reference_not_sector"
+                        or not row.get("coordinateSourceKey")):
+                    errs.add("invalid_site_reference")
         if kind == "route":
             # Grade may be missing and is NOT a reason to drop a real route.
             if row.get("sourceRouteIdentityConfirmed") is not True:
@@ -171,6 +180,26 @@ def curated_publication_gate(candidates: list[dict[str, Any]]) -> GateDecision:
                 changed = True
                 break
             if pk in approved:
+                if row.get("coordinateMethod") == "source_parent_site_reference":
+                    site_key = row.get("coordinateSourceKey")
+                    site = by_key.get(site_key)
+                    ancestor = pk
+                    seen_ancestors = set()
+                    linked = False
+                    while ancestor and ancestor not in seen_ancestors:
+                        if ancestor == site_key:
+                            linked = True
+                            break
+                        seen_ancestors.add(ancestor)
+                        ancestor = by_key.get(ancestor, {}).get("parentSourceKey")
+                    if (not site or site.get("kind") != "site"
+                            or site_key not in approved or not linked
+                            or site.get("coordinateMethod") != "source_site_coordinates"
+                            or row.get("latitude") != site.get("latitude")
+                            or row.get("longitude") != site.get("longitude")):
+                        reasons[key].add("invalid_site_reference")
+                        changed = True
+                        break
                 approved.add(key)
                 remaining.remove(key)
                 changed = True
@@ -199,7 +228,12 @@ def curated_publication_gate(candidates: list[dict[str, Any]]) -> GateDecision:
                 "lat": row["latitude"],
                 "lon": row["longitude"],
                 "method": row["coordinateMethod"],
+                "role": ("site_reference_not_sector"
+                         if row["coordinateMethod"] == "source_parent_site_reference"
+                         else "source_reported_position"),
             }
+            if row["coordinateMethod"] == "source_parent_site_reference":
+                item["point"]["coordinateSourceKey"] = row["coordinateSourceKey"]
         if row["kind"] == "route":
             item["gradeReported"] = row.get("gradeReported")
             item["gradeSystemReported"] = row.get("gradeSystemReported")
