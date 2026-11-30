@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f8f8f4">
+<title>Cima Becco — Terra Forma V.1 · Swiss Alpine Atlas</title>
+<meta name="description" content="Laboratorio Cima Becco: un territorio del giorno con mappa 3D, atlante 2D topografico e schede geografiche immersive.">
+<link rel="preconnect" href="https://api.mapbox.com" crossorigin>
+<link rel="stylesheet" href="https://api.mapbox.com/mapbox-gl-js/v3.36.0/mapbox-gl.css">
+<script defer src="https://api.mapbox.com/mapbox-gl-js/v3.36.0/mapbox-gl.js"></script>
+<link rel="stylesheet" href="styles.css?v=5.1.1"><script defer src="app.js?v=5.1.1"></script>
+</head>
+<body>
+<div id="app">
+  <div id="mobileHeader">
+    <button id="mobileHome" class="brandMark" type="button" aria-label="Torna alla home"><span class="brandShape"><svg viewBox="0 0 42 42" fill="none"><path d="M8 37L21 8 34 37" stroke="currentColor" stroke-width="4.2"/><path d="M5 4v5c0 6 6 8 10 13l6 8 6-8C31 17 37 15 37 9V4" stroke="currentColor" stroke-width="4.2"/><path d="M21 0v5" stroke="#ed2c79" stroke-width="2.3"/></svg></span><b>CIMA<span>BECCO</span></b></button>
+    <div class="mobileHeaderButtons"><button type="button" class="menuTrigger" id="mobileExplore" aria-label="Apri Esplora">Esplora <span>＋</span></button><button type="button" class="flatBtn" id="mobileMapToggle" aria-label="Espandi mappa">Mappa ↗</button></div>
+  </div>
+  <div id="workspace">
+    <aside id="sidebar" aria-label="Contenuti e strumenti Cima Becco">
+      <header class="sideHeader">
+        <button type="button" class="brandMark" id="logoHome" aria-label="Cima Becco — homepage"><span class="brandShape"><svg viewBox="0 0 42 42" fill="none"><path d="M8 37L21 8 34 37" stroke="currentColor" stroke-width="4.2"/><path d="M5 4v5c0 6 6 8 10 13l6 8 6-8C31 17 37 15 37 9V4" stroke="currentColor" stroke-width="4.2"/><path d="M21 0v5" stroke="#ed2c79" stroke-width="2.3"/></svg></span><b>CIMA<span>BECCO</span></b></button>
+        <button id="openExplore" class="menuTrigger" type="button" aria-haspopup="dialog" aria-controls="exploreOverlay">Esplora <span aria-hidden="true">＋</span></button>
+      </header>
+      <nav class="sideNav" aria-label="Navigazione rapida"><button id="navHome" class="navBtn active" type="button">Il territorio di oggi</button><button id="navExplore" class="navBtn" type="button">Atlante</button><button id="navTrails" class="navBtn" type="button">Sentieri</button><span class="navSpacer"></span><button id="navInfo" class="navIcon" type="button" title="Informazioni sulla demo" aria-label="Informazioni">ⓘ</button></nav>
+      <div id="scrollPane" class="scrollPane" tabindex="0">
+        <section id="homeView" class="panelView" aria-label="Territorio del giorno">
+          <div class="eyebrow" id="homeDateLabel">OGNI GIORNO, UNA ZONA DIVERSA</div>
+          <h1 class="editorialHero" id="homeTerritoryTitle">La montagna,<br>in primo piano.</h1>
+          <p class="lead" id="homeTerritoryLead">Un territorio alla volta. Un percorso, un rifugio, una cima e i loro legami verificati.</p>
+          <div class="introNote"><span class="tiltTag">NON SPIANA</span><span id="homeFocusMode">Atlante in evidenza · carico le relazioni editoriali</span></div>
+          <div class="sectionHead"><span class="eyebrow">IN QUESTO TERRITORIO <span id="homeCounter">/ —</span></span><span class="topFigure">01 —</span></div>
+          <div id="featuredList" class="featuredList"></div>
+          <div id="homeFocusFoot" class="homeFoot">Seleziona un punto sulla mappa per vedere l'anteprima, poi apri la scheda completa.</div>
+          <div class="homeSecondary"><button id="homeToAtlas" type="button" class="editorialLink">Esplora tutti gli indici <span>↗</span></button><button id="homeReframe" type="button" class="editorialLink muted">Riquadra il territorio <span>⌖</span></button></div>
+          <div id="areaCards" hidden aria-hidden="true"></div>
+        </section>
+        <section id="indexView" class="panelView" hidden aria-label="Indice territoriale">
+          <div class="eyebrow">ATLANTE / ESPLORAZIONE</div>
+          <div class="indexHeader"><h1 id="indexTitle">Rifugi.</h1><span class="tiltTag tinyTilt">VAI BOMBER</span></div>
+          <p class="indexLead" id="indexSubtitle">Una scheda chiara, una posizione precisa.</p>
+          <nav id="categoryPicker" class="categoryPicker" aria-label="Altri indici"></nav>
+          <div class="searchWrap"><svg viewBox="0 0 24 24" fill="none" width="22" height="22" aria-hidden="true"><circle cx="10" cy="10" r="6.4" stroke="currentColor" stroke-width="1.7"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="1.7"/></svg><input id="searchInput" type="search" placeholder="Cerca in questo indice" autocomplete="off" aria-label="Cerca nell'indice"></div>
+          <div class="filterTop"><strong>Filtra</strong><button id="clearFilters" type="button" class="textBtn">Rimuovi filtri ↗</button></div>
+          <div class="filterPanel">
+            <label class="appleSwitchLabel"><input type="checkbox" id="hasElevation"><span class="checkMark" aria-hidden="true"></span><span>Con quota<small>Solo dati presenti</small></span></label>
+            <label class="appleSwitchLabel"><input type="checkbox" id="hasCapacity"><span class="checkMark" aria-hidden="true"></span><span>Con posti<small>Capienza documentata</small></span></label>
+            <div class="sortRow"><label for="sortSelect">Ordina</label><select id="sortSelect"><option value="smart">Pertinenza</option><option value="name">Nome · A–Z</option><option value="height">Quota · più alto</option></select></div>
+          </div>
+          <div class="resultsHead"><span id="resultsCount">— risultati</span><span id="resultScope">CAMPIONE GEOGRAFICO</span></div>
+          <div id="resultsList" class="resultsList"></div>
+          <div id="loadDataBox" class="loadDataBox"><strong>Esplora l'archivio completo.</strong><p>Il laboratorio include un campione reale. Puoi caricare gli altri elementi già pubblicati senza scaricare nuove geometrie fittizie.</p><button id="loadMoreData" class="editorialLink" type="button">Carica il catalogo online ↗</button><span id="loadDataStatus" class="dataStatus"></span></div>
+        </section>
+        <section id="detailView" class="panelView" hidden aria-label="Dossier del luogo">
+          <button id="backToIndex" type="button" class="backBtn">← Torna all'indice</button>
+          <div class="detailHeader"><span id="detailEyebrow" class="eyebrow">DOSSIER TERRITORIALE</span><span id="detailTag" class="tiltTag tinyTilt">MERENDEROS</span></div>
+          <h1 class="detailName" id="detailName">Rifugio</h1><p class="detailDeck" id="detailDeck"></p>
+          <div id="detailMetrics" class="detailMetrics"></div>
+          <div class="detailActions"><button id="detailMapFocus" class="primaryBtn" type="button">◎ Inquadra sulla mappa</button><a id="detailOriginal" class="plainAction" target="_blank" rel="noopener">Apri dossier ↗</a><button id="detailSave" type="button" class="plainAction">＋ Salva</button></div>
+          <div class="segmentTabs" role="tablist" aria-label="Contenuti scheda"><button type="button" data-detailtab="overview" role="tab" class="active" aria-selected="true">Panoramica</button><button type="button" data-detailtab="data" role="tab" aria-selected="false">Dati</button><button type="button" data-detailtab="related" role="tab" aria-selected="false">Dintorni</button></div>
+          <div id="detailChapters"></div>
+          <div id="routeDetailAction" class="routeDetailAction" hidden><button type="button" id="routeCameraBtn" class="editorialLink">◎ Orienta sul sentiero</button><button type="button" id="routePlayBtn" class="editorialLink">▶ Sorvola la traccia</button></div>
+          <div id="routeProfile" class="routeProfile" hidden><div class="miniCaption">PROFILO ALTITUDINALE / DATI GPS DISPONIBILI</div><svg id="profileSvg" viewBox="0 0 440 110" role="img" aria-label="Profilo altimetrico del percorso"></svg><div id="profileNote" class="dataStatus"></div></div>
+        </section>
+      </div>
+      <footer class="sideFooter"><span id="uiStatus">Territorio editoriale · dati Cima Becco</span><button id="loadTrailBtn" class="footerAction" type="button">＋ Importa GPX</button><input id="gpxFile" type="file" accept=".gpx,.xml,application/gpx+xml" hidden></footer>
+    </aside>
+    <main id="mapPane" aria-label="Mappa geografica">
+      <div id="map" aria-label="Mappa interattiva Mapbox" role="application"></div>
+      <div id="mapFallback" aria-live="polite"><div class="fakeTopo" aria-hidden="true"><svg viewBox="0 0 980 840" fill="none"><rect width="980" height="840" fill="#e9eee5"/><g stroke="#90aaa0" opacity=".55" fill="none"><path d="M-100 230Q140 -40 450 140T1050 120"/><path d="M-100 275Q140 0 450 195T1050 160"/><path d="M-100 320Q145 55 440 240T1050 225"/><path d="M-100 365Q155 85 450 290T1050 275"/><path d="M-100 410Q175 120 465 335T1050 325"/><path d="M-100 455Q190 160 465 375T1050 380"/><path d="M-100 500Q200 195 480 430T1050 435"/><path d="M-100 545Q220 235 480 470T1050 485"/><path d="M-100 595Q240 275 500 520T1050 545"/><path d="M-100 650Q260 325 515 575T1050 615"/><path d="M-100 705Q280 370 540 620T1050 675"/></g></svg></div><div class="fallbackMessage"><strong>Mapbox Terrain</strong><span id="fallbackReason">Avvio del terreno georeferenziato…</span></div></div>
+      <div id="mapOverlay" aria-hidden="true" data-climate="clear" data-light="day"></div>
+      <div id="focusPhotoCard" class="focusPhotoCard" hidden></div>
+      <div id="mapTopBar"><span class="mapEyebrow" id="mapModeName">TERRITORIO / 3D</span><div class="mapTopActions"><div id="terrainMode" class="pillSwitch" role="group" aria-label="Proiezione"><button id="btn3D" class="active" type="button" aria-pressed="true">3D</button><button id="btn2D" type="button" aria-pressed="false">2D</button></div><button id="btnBase" type="button" class="iconLabelBtn" title="Cambia base mappa"><span id="baseLabel">Satellite</span> ↻</button><button type="button" id="btnNorth" class="roundBtn" aria-label="Orienta a nord" title="Nord">N↑</button><button type="button" id="btnFit" class="roundBtn" aria-label="Inquadra il luogo" title="Riquadra">⌖</button></div></div>
+      <div id="mapBottom"><span id="cameraHint" class="cameraHint">TRASCINA PER ESPLORARE · SCORRI PER AVVICINARE</span><div id="weatherChip"><span id="weatherIcon" class="weatherIcon">◌</span><div class="weatherCopy"><span class="weatherLabel" id="weatherLabel">METEO SUL CENTRO MAPPA</span><strong id="weatherValue">In aggiornamento</strong><span class="weatherSub" id="weatherSub">Le condizioni seguono il centro camera</span></div><button type="button" id="wxRefresh" class="weatherRefresh" aria-label="Aggiorna il meteo">↻</button></div></div>
+      <div id="mapPreview" hidden role="status" aria-live="polite"></div>
+      <div class="miniLegend" id="miniLegend"><span class="legendSymbol">◌</span> <span id="legendText">Quote sul terreno · dati geografici verificati</span></div>
+      <div id="loadingNotice" class="loadingNotice" hidden></div>
+    </main>
+  </div>
+  <div id="exploreOverlay" class="exploreOverlay" hidden role="dialog" aria-modal="true" aria-label="Esplora Cima Becco" tabindex="-1"><div class="exploreInner"><div class="exploreTop"><span class="brandOverline">CIMA BECCO / L'ATLANTE DELLA MONTAGNA</span><button type="button" id="closeExplore" class="overlayClose" aria-label="Chiudi Esplora">Chiudi ×</button></div><h2>Fuori, <em>c'è tutto.</em></h2><p class="exploreIntro">Scegli una direzione. La mappa ti porta lì.</p><div class="megaGroups"><section><span class="megaHeading">01 / PERCORSI</span><button data-mega-cat="sentiero">Sentieri <span>↗</span></button><button data-mega-cat="ferrata">Ferrate <span>↗</span></button></section><section><span class="megaHeading">02 / LUOGHI</span><button data-mega-cat="cima">Cime <span>↗</span></button><button data-mega-cat="rifugio">Rifugi <span>↗</span></button><button data-mega-cat="bivacco">Bivacchi <span>↗</span></button><button data-mega-cat="paese">Paesi <span>↗</span></button></section><section><span class="megaHeading">03 / ARRAMPICATA</span><button data-mega-cat="falesia">Falesie <span>↗</span></button><a href="https://www.cimabecco.it/sezioni-cai/" target="_blank" rel="noopener">Sezioni CAI <span>↗</span></a></section><section class="megaSpecial"><span class="megaHeading">IL FOCUS DEL GIORNO</span><button type="button" id="megaToday">Scopri la zona di oggi <span>↗</span></button><p>Un luogo diverso ogni giorno. Le relazioni non sono decorative: appartengono all'Atlante.</p></section></div></div></div>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="aboutDialog"><div class="dialogHeader"><span class="eyebrow">TERRA FORMA / 05</span><button id="closeDialog" type="button" class="roundBtn" aria-label="Chiudi">×</button></div><h2>La mappa al centro. Senza rumore.</h2><p>La home tenta di utilizzare il feed editoriale già pubblicato da Cima Becco e la stessa rotazione giornaliera nel fuso Europe/Rome. Quando il feed non è accessibile dalla demo locale viene mostrato un territorio campione, indicato chiaramente. La carta è georeferenziata tramite Mapbox; indici 2D con curve di livello e quote, dettagli 3D e meteo della camera solo in home.</p><p><strong>Limiti:</strong> il 3D necessita di WebGL e connessione Mapbox. I riferimenti di ferrate non sono tracciati d'accesso; le distanze non certificano la percorribilità. Non si modificano i dati o il sito pubblico.</p><button type="button" id="aboutOkay" class="primaryBtn">Chiudi</button></dialog>
+</div>
+</body>
+</html>
