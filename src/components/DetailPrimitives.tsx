@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react';
+// Shared location dossier spacing is owned here, never duplicated in page CSS.
+import '../locationProfile.css';
 
 export type DetailMetric = { label: string; value: ReactNode; title?: string };
 export type DetailFact = { label: string; value: ReactNode };
