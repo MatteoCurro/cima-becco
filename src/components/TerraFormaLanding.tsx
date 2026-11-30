@@ -78,9 +78,7 @@ export function TerraFormaLanding({routes}:{routes:Route[]}){
  },[territory?.route.slug,selectedRoute]);
  const focusRoutes=useMemo<Route[]>(()=>focusRoute && (focusRoute.coordinates?.length??0)>1?[focusRoute]:[],[focusRoute]);
  const portrait=focusItems.find(item=>item.cover?.url&&item.lat!=null&&item.lng!=null);
- const focusCenter=territory?.center?{lat:territory.center.lat,lng:territory.center.lng,
-   name:territory.title,icon:'◌'}:null;
- const roundedCamera=camera?{lat:Math.round(camera.lat*20)/20,lng:Math.round(camera.lng*20)/20}:null;
+  const roundedCamera=camera?{lat:Math.round(camera.lat*20)/20,lng:Math.round(camera.lng*20)/20}:null;
  useEffect(()=>{
    if(!roundedCamera)return;
    let active=true;const controller=new AbortController();
@@ -150,11 +148,11 @@ export function TerraFormaLanding({routes}:{routes:Route[]}){
        <a className="footerAction" href="/#import">＋ Importa GPX</a></footer>
    </aside>
    <main id="mapPane" aria-label="Territorio del giorno sulla mappa">
-     <AlpineAtlasMap places={NO_PLACES} kind="borgo" naturalPoints={focusPoints}
-       routes={focusRoutes} selectedPoint={focusCenter}
+     <AlpineAtlasMap places={NO_PLACES} kind="borgo" presentation="home" naturalPoints={focusPoints}
+       routes={focusRoutes} naturalPreviewHref={point=>focusItems.find(item=>item.slug===point.slug)?.href??null}
        fitNaturalPoints maxFitNaturalZoom={13} initialPointZoom={11.5}
        highlightedNaturalSlug={hovered} initialBasemap="satellite"
-       pitch={pitch3d?57:0} onCameraSettled={setCamera}
+       pitch={pitch3d?61:0} onCameraSettled={setCamera}
        onNaturalSelect={item=>{const target=focusItems.find(x=>x.slug===item.slug);
          if(target)window.location.assign(target.href);}}
        height="100%" caption={territory?.title||'Atlante delle Dolomiti'}/>
