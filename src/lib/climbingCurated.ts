@@ -1,10 +1,23 @@
 /** Strict public G1 allowlist. Never ingest legacy G0 / source-only JSON in the browser. */
+export type CuratedClimbingFactName =
+  'lengthReportedM'|'boltsCountReported'|'pitchesReported'|
+  'rockTypeReported'|'boltingTypeReported';
+export type CuratedFactProvenance = {
+  sourceProvider:'cragguide'|'osm'|'openbeta'|'local_guide'|'falesia_it';
+  sourceUrl:string;
+  sourceEntityId:string;
+  method:string;
+  corroboratingUrls?:string[];
+};
 export type CuratedClimbingKind = 'site'|'sector'|'subsector'|'route';
 export type CuratedClimbingRow = {
   id:string;kind:CuratedClimbingKind;name:string;parentId:string|null;
   sourceProvider:'cragguide';sourceUrl:string;sourceOnly:false;
   point?:{lat:number;lon:number;method:string;role:string;coordinateSourceKey?:string};
   gradeReported?:string|null;gradeSystemReported?:string|null;
+  lengthReportedM?:number;boltsCountReported?:number;pitchesReported?:number;
+  rockTypeReported?:string;boltingTypeReported?:string;
+  factProvenance?:Partial<Record<CuratedClimbingFactName,CuratedFactProvenance>>;
 };
 export type CuratedClimbingCatalog = {
   schema:'cimabecco.climbing-curated-public.v1';
@@ -25,7 +38,9 @@ export function parseCuratedClimbing(input:unknown):CuratedClimbingCatalog {
      typeof d.heldForPrivateReviewCount!=='number')throw Error('Catalogo non approvato');
   const byId=new Map<string,CuratedClimbingRow>();
   const allowed=new Set(['id','kind','name','parentId','sourceProvider','sourceUrl',
-    'sourceOnly','point','gradeReported','gradeSystemReported']);
+    'sourceOnly','point','gradeReported','gradeSystemReported',
+    'lengthReportedM','boltsCountReported','pitchesReported',
+    'rockTypeReported','boltingTypeReported','factProvenance']);
   const types=new Set<CuratedClimbingKind>(['site','sector','subsector','route']);
   for(const row of d.records){
     if(!row||typeof row!=='object'||Object.keys(row).some(k=>!allowed.has(k))||
@@ -45,6 +60,47 @@ export function parseCuratedClimbing(input:unknown):CuratedClimbingCatalog {
       if(row.point.method==='source_parent_site_reference'&&
          (row.point.role!=='site_reference_not_sector'||!row.point.coordinateSourceKey))
         throw Error('Geolocalizzazione settore impropria');
+    }
+    // Technical facts are never accepted without independently stored
+    // provider + source page. A missing count is NOT the number zero.
+    const facts:CuratedClimbingFactName[]=[
+      'lengthReportedM','boltsCountReported','pitchesReported',
+      'rockTypeReported','boltingTypeReported'];
+    const present=facts.filter(f=>row[f]!==undefined&&row[f]!==null);
+    const provenance=row.factProvenance??{};
+    if(Object.keys(provenance).length!==present.length||
+       present.some(field=>!provenance[field])||
+       Object.keys(provenance).some(field=>!facts.includes(field as CuratedClimbingFactName))){
+      throw Error('Provenienza dei dati tecnici non verificata');
+    }
+    for(const name of present){
+      const ref=provenance[name];
+      if(!ref||!['cragguide','osm','openbeta','local_guide','falesia_it'].includes(ref.sourceProvider)||
+         typeof ref.sourceUrl!=='string'||!ref.sourceUrl.startsWith('https://')||
+         typeof ref.sourceEntityId!=='string'||!ref.sourceEntityId||
+         typeof ref.method!=='string'||!ref.method||
+         Object.keys(ref).some(k=>!['sourceProvider','sourceUrl','sourceEntityId','method','corroboratingUrls'].includes(k))||
+         (ref.corroboratingUrls!==undefined&&(!Array.isArray(ref.corroboratingUrls)||
+           !ref.corroboratingUrls.every(url=>typeof url==='string'&&url.startsWith('https://'))))){
+        throw Error('Fonte tecnica mancante o impropria');
+      }
+    }
+    if(row.kind==='route'){
+      if(row.rockTypeReported!==undefined||row.boltingTypeReported!==undefined)
+        throw Error('Geologia e tipo chiodatura non ereditati sulla via');
+    }else if(row.lengthReportedM!==undefined||row.boltsCountReported!==undefined||
+             row.pitchesReported!==undefined){
+      throw Error('Dati individuali non validi per falesia/settore');
+    }
+    if(row.lengthReportedM!==undefined&&(!Number.isInteger(row.lengthReportedM)||
+      row.lengthReportedM<2||row.lengthReportedM>2000))throw Error('Lunghezza via impropria');
+    if(row.boltsCountReported!==undefined&&(!Number.isInteger(row.boltsCountReported)||
+      row.boltsCountReported<0||row.boltsCountReported>200))throw Error('Spit non validi');
+    if(row.pitchesReported!==undefined&&(!Number.isInteger(row.pitchesReported)||
+      row.pitchesReported<1||row.pitchesReported>80))throw Error('Tiri non validi');
+    for(const label of [row.rockTypeReported,row.boltingTypeReported]){
+      if(label!==undefined&&(typeof label!=='string'||label.length<2||label.length>80))
+        throw Error('Etichetta tecnica impropria');
     }
     byId.set(row.id,row);
   }
