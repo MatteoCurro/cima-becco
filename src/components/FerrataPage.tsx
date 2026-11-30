@@ -408,7 +408,7 @@ export function FerrataPage(){
         <h1>FERRATE.</h1>
         <p>Mostriamo soltanto dossier verificati; le relazioni VieFerrate ancora prive di corrispondenza geografica sono in revisione e non sono pubblicate. I gradi originali restano nella scala della fonte.</p>
       </div>
-      <ExploreNavigation active="ferrate"/>
+      {document.documentElement.classList.contains('cb-terra-forma')&&<ExploreNavigation active="ferrate"/>}
       <div className="cb-ferrata-filters">
         <label>Cerca ferrata <input value={query} onChange={event=>setQuery(event.target.value)} placeholder="Nome, zona, rifugio…"/></label>
         <label>Grado nella scala della fonte
