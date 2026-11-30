@@ -16,7 +16,10 @@ from pathlib import Path
 import re
 import sqlite3
 
-from import_openclimbing_sqlite_routes_v1 import SQLITE_HEADER, dump
+if __package__:
+    from .import_openclimbing_sqlite_routes_v1 import SQLITE_HEADER, dump
+else:
+    from import_openclimbing_sqlite_routes_v1 import SQLITE_HEADER, dump
 
 SCHEMA = "cimabecco.climbing-photo-topos-source.v1"
 FILE_TAG = re.compile(r"^wikimedia_commons(?::([2-9][0-9]*))?$")
