@@ -19,7 +19,10 @@ import math
 from pathlib import Path
 from typing import Any
 
-from scripts.publish_climbing_photo_topos_verified_v1 import APPROVED_PHOTOS
+try:
+    from .publish_climbing_photo_topos_verified_v1 import APPROVED_PHOTOS
+except ImportError:
+    from publish_climbing_photo_topos_verified_v1 import APPROVED_PHOTOS
 
 SCHEMA = "cimabecco.climbing-photo-engine-pilot-g0.v1"
 INPUT_SCHEMA = "cimabecco.photo-candidates-source.v1"
