@@ -51,6 +51,37 @@ BOLTING_TYPES = {
 GRADE = re.compile(r"^(?:(?:[3-9][abc]\+?)|(?:[IVX]+[+-]?)|(?:[3-9][+-]?))$", re.I)
 GENERIC = re.compile(r"^(?:(?:s\.?\s*n\.?)(?:\s*\d+)?|unknown|unnamed|senza nome|route \d+)$", re.I)
 NAME_CLASSES = {"break-words", "font-bold", "text-foreground"}
+SOURCE_UUID = re.compile(
+    r"^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$", re.I,
+)
+SOURCE_ROUTE_LINK = re.compile(
+    r"^/(?:routes|climbs)/([0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12})(?:/|$)", re.I,
+)
+
+
+def explicit_route_uuid(row: BeautifulSoup) -> str | None:
+    """Only a real UUID in an explicit source attribute or route hyperlink.
+
+    Unknown IDs, ordinals and route names are NOT durable identities. Two
+    distinct UUIDs in a row mean conflicting evidence and remain in review.
+    """
+    candidates: set[str] = set()
+    for element in [row, *row.find_all(True)]:
+        for key in ("data-route-uuid", "data-route-id", "data-climb-uuid"):
+            raw = element.get(key)
+            if isinstance(raw, str) and SOURCE_UUID.fullmatch(raw.strip()):
+                candidates.add(raw.strip().lower())
+        href = element.get("href")
+        if not isinstance(href, str):
+            continue
+        parsed = urlparse(urljoin(BASE, href))
+        if parsed.hostname != urlparse(BASE).hostname:
+            continue
+        m = SOURCE_ROUTE_LINK.fullmatch(parsed.path)
+        if m:
+            candidates.add(m.group(1).lower())
+    return next(iter(candidates)) if len(candidates) == 1 else None
+
 
 
 def now_utc() -> str:
@@ -115,8 +146,9 @@ def route_rows(soup: BeautifulSoup, page_url: str) -> tuple[list[dict], list[dic
         button = row.select_one('button[aria-describedby]')
         desc = button.get("aria-describedby", "") if button else ""
         match = ROUTE_UUID.search(desc)
+        uuid = match.group(1).lower() if match else explicit_route_uuid(row)
         # The source UUID is essential. Never replace it with an ordinal.
-        if match is None:
+        if uuid is None:
             # Preserve even unidentifiable route rows as **provisional source
             # observations** for private review. Ordinal keys are NOT stable
             # canonical route IDs and MUST NEVER be promoted or published.
@@ -154,7 +186,6 @@ def route_rows(soup: BeautifulSoup, page_url: str) -> tuple[list[dict], list[dic
                            "row": position, "reason": "missing_source_route_uuid",
                            "provisionalSourceKey": provisional_key})
             continue
-        uuid = match.group(1).lower()
         key = "cragguide:route:" + uuid
         if key in seen:
             issues.append({"pageSourceId": source_id(page_url),
@@ -225,6 +256,8 @@ def route_rows(soup: BeautifulSoup, page_url: str) -> tuple[list[dict], list[dic
             "sourceEvidence": {
                 "sourceHtmlSelector": '[data-route-row="true"]',
                 "sourceRouteUuid": uuid,
+                "sourceRouteUuidMethod": ("aria-describedby" if match else
+                                          "explicit_html_id_or_route_link"),
                 "sourceRoutePosition": position,
                 "lengthFromRouteMeta": length is not None,
                 "boltsFromExplicitRouteMeta": bolts is not None,
