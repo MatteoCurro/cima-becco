@@ -181,3 +181,47 @@
 .cb-climb-nearby-trails .cb-climb-nearby-thumbnail{position:relative}
 .cb-climb-nearby-trails .cb-crag-vector-cover{width:100%;height:100%}
 .cb-climb-nearby-trails .cb-climb-nearby-thumbnail>img{position:absolute;inset:0}
+
+/* FIX: Some shared header and hero rules make every direct child a grid/flex column.
+   Always stack dossier heading, lead and metrics vertically in the 42% pane.
+   Never allow a headline to collapse to one-letter-wide fragments. */
+.cb-climb-dossier-g1 header.cb-climb-dossier-hero{
+  display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+  flex-wrap:nowrap;gap:0;float:none;clear:both;width:100%;min-width:0;
+  grid-template-columns:none;grid-auto-flow:row;
+}
+.cb-climb-dossier-g1 header.cb-climb-dossier-hero>.cb-climb-label,
+.cb-climb-dossier-g1 header.cb-climb-dossier-hero>h1,
+.cb-climb-dossier-g1 header.cb-climb-dossier-hero>p,
+.cb-climb-dossier-g1 header.cb-climb-dossier-hero>.cb-detail-metrics,
+.cb-climb-dossier-g1 header.cb-climb-dossier-hero>.cb-climb-route-actions{
+  display:block;position:static;float:none;flex:none;min-width:0;width:100%;max-width:100%;
+}
+.cb-climb-dossier-g1 header.cb-climb-dossier-hero>h1{
+  writing-mode:horizontal-tb;text-orientation:mixed;word-break:normal;
+  overflow-wrap:normal;hyphens:none;white-space:normal;
+  font-size:clamp(29px,3vw,46px);line-height:1.12;
+}
+.cb-climb-dossier-g1 header.cb-climb-dossier-hero>.cb-detail-metrics{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,112px),1fr));
+  align-items:stretch;gap:10px;margin-top:8px;
+}
+.cb-climb-dossier-g1 header.cb-climb-dossier-hero .cb-detail-metric{
+  min-width:0;max-width:none;padding:13px 12px;
+}
+.cb-climb-dossier-g1 header.cb-climb-dossier-hero .cb-detail-metric strong{
+  display:block;white-space:nowrap;overflow-wrap:normal;word-break:normal;
+  font-size:clamp(23px,2.4vw,36px);line-height:1.05;
+}
+.cb-climb-dossier-g1 header.cb-climb-dossier-hero .cb-detail-metric span{
+  display:block;word-break:normal;overflow-wrap:break-word;
+}
+.cb-climb-dossier-g1 header.cb-climb-dossier-hero>.cb-climb-route-actions{
+  display:flex;align-items:center;flex-wrap:wrap;
+}
+@media(max-width:520px){
+  .cb-climb-dossier-g1 header.cb-climb-dossier-hero>h1{font-size:clamp(27px,7vw,35px)}
+  .cb-climb-dossier-g1 header.cb-climb-dossier-hero>.cb-detail-metrics{
+    grid-template-columns:repeat(2,minmax(0,1fr))
+  }
+}

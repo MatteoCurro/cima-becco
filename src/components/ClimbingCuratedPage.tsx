@@ -5,6 +5,10 @@ import {SiteHeader,SiteFooter} from './SiteChrome';
 import {ExploreNavigation} from './ExploreNavigation';
 import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
 import {ClimbingCuratedDossier} from './ClimbingCuratedDossier';
+import {ClimbingContributionPanel} from './ClimbingContributionPanel';
+import {ClimbingCommunityDossier} from './ClimbingCommunityDossier';
+import {readClimbingCommunitySites,type ClimbingState} from '../lib/climbingContributions';
+import {AuthModal} from './AuthModal';
 import {buildClimbingPermalinks} from '../lib/climbingPermalinks.mjs';
 import {loadApprovedTopos,commonsPhotoSrc,type ApprovedTopoCatalog} from '../lib/climbingPhotoTopos';
 import {loadClimbingRouteGeo,type VerifiedClimbingRouteGeoCatalog} from '../lib/climbingRouteGeo';
@@ -31,6 +35,17 @@ export function ClimbingCuratedPage(){
   const [topos,setTopos]=useState<ApprovedTopoCatalog|null>(null);
   const [covers,setCovers]=useState<ApprovedClimbingCovers|null>(null);
   const [routeGeo,setRouteGeo]=useState<VerifiedClimbingRouteGeoCatalog|null>(null);
+  const [communitySites,setCommunitySites]=useState<ClimbingState[]>([]);
+  const [communityLoaded,setCommunityLoaded]=useState(false);
+  const [communityPickEnabled,setCommunityPickEnabled]=useState(false);
+  const [communityPick,setCommunityPick]=useState<{lat:number;lng:number}|null>(null);
+  const [communityAuthOpen,setCommunityAuthOpen]=useState(false);
+  useEffect(()=>{
+    let active=true;
+    void readClimbingCommunitySites().then(data=>{if(active)setCommunitySites(data);})
+      .catch(()=>{}).finally(()=>{if(active)setCommunityLoaded(true);});
+    return()=>{active=false;};
+  },[]);
   useEffect(()=>{
     let active=true;
     void loadApprovedClimbingCovers().then(data=>{if(active)setCovers(data);}).catch(()=>{});
@@ -45,6 +60,7 @@ export function ClimbingCuratedPage(){
   },[]);
   const params=new URLSearchParams(window.location.search);
   const requested=params.get('record');
+  const requestedCommunity=params.get('community');
   const legacy=params.has('via')||params.has('luogo');
 
   useEffect(()=>{
@@ -172,7 +188,11 @@ export function ClimbingCuratedPage(){
   const path=window.location.pathname.replace(/\/{2,}/g,'/');
   const pathEntry=links.byPath.get(path);
   const selected=requested?byId.get(requested):pathEntry?byId.get(pathEntry.id):undefined;
-  usePageTitle(selected?selected.name+' · Cima Becco':'Falesie, settori e vie · Cima Becco');
+  const communitySelected=requestedCommunity
+    ?communitySites.find(site=>site.entity_id===requestedCommunity):undefined;
+  usePageTitle(selected?selected.name+' · Cima Becco':
+    communitySelected?String(communitySelected.facts.name||'Falesia community')+' · Cima Becco':
+    'Falesie, settori e vie · Cima Becco');
   useEffect(()=>{
     if(requested&&selected&&links.byRecord.has(selected.id))
       window.history.replaceState(null,'',href(selected.id));
@@ -180,11 +200,30 @@ export function ClimbingCuratedPage(){
   const sitePoints=useMemo<NaturalMapPoint[]>(()=>filteredSites.flatMap(site=>site.point
     ?[{slug:site.id,name:site.name,lat:site.point.lat,lng:site.point.lon,subtype:'crag'}]
     :[]),[filteredSites]);
+  const communityPoints=useMemo<NaturalMapPoint[]>(()=>communitySites.flatMap(site=>
+    typeof site.facts.latitude==='number'&&typeof site.facts.longitude==='number'
+      ?[{slug:site.entity_id,name:String(site.facts.name||'Falesia community'),
+         lat:site.facts.latitude,lng:site.facts.longitude,subtype:'crag'}]:[]
+  ),[communitySites]);
+  const communityVisible=communitySites.filter(site=>
+    (facet==='all'||facet==='rock'&&Boolean(site.facts.rockTypeReported))&&
+    (!needle||String(site.facts.name||'').toLocaleLowerCase('it-IT').includes(needle)));
   if(selected)return <div className="cb-curated-page"><SiteHeader sticky/>
     <ExploreNavigation active="falesie"/>
     <ClimbingCuratedDossier catalog={catalog!} selected={selected} links={links}
       topos={topos} routeGeo={routeGeo}
       cover={coverBySite.get(links.byRecord.get(selected.id)?.siteId??'')}/>
+  </div>;
+  if(communitySelected)return <div className="cb-curated-page">
+    <SiteHeader sticky/><ExploreNavigation active="falesie"/>
+    <ClimbingCommunityDossier state={communitySelected}/>
+  </div>;
+  if(requestedCommunity)return <div className="cb-curated-page">
+    <SiteHeader sticky/><ExploreNavigation active="falesie"/>
+    <main className="cb-curated-shell" role="status">
+      {communityLoaded?'La falesia community non è pubblicata o non esiste.':'Caricamento della scheda community…'}
+      {' '}<a href="/falesie/">Torna alle falesie</a>
+    </main>
   </div>;
   return <div className="cb-curated-page">
     <SiteHeader sticky/>
@@ -228,6 +267,9 @@ export function ClimbingCuratedPage(){
                 </select>
               </label>
             </div>
+            <ClimbingContributionPanel selected={null} mapPicked={communityPick}
+              onPickModeChange={setCommunityPickEnabled}
+              onSignIn={()=>setCommunityAuthOpen(true)}/>
             <p className="cb-curated-result-count" role="status">{count(visibleSites.length)} di {count(filteredSites.length)} falesie</p>
             {visibleSites.map(site=>{
               const sitePhoto=photoBySite.get(site.id);
@@ -264,7 +306,21 @@ export function ClimbingCuratedPage(){
                 </a>
               </article>;
             })}
-            {filteredSites.length===0&&<p className="cb-curated-empty">Nessuna falesia corrisponde ai filtri selezionati.</p>}
+            {communityVisible.length>0&&<section aria-label="Falesie community revisionate" className="cb-curated-community-sites">
+              <h2>Nuove falesie dalla community <span>{count(communityVisible.length)}</span></h2>
+              <p>Proposte già revisionate, distinte dal censimento ufficiale G1.</p>
+              {communityVisible.map(site=><article key={site.entity_id} className="cb-curated-site">
+                <a className="cb-curated-card-link"
+                  href={'/falesie/?community='+encodeURIComponent(site.entity_id)}>
+                  <div className="cb-curated-site-head"><span>FALESIA COMMUNITY · V{site.version}</span>
+                    <h2>{String(site.facts.name||'Nuova falesia')}</h2>
+                    <p className="cb-curated-locality">Scheda revisionata · Apri dettagli e mappa</p>
+                  </div>
+                  <div className="cb-curated-site-photo is-placeholder"><ClimbingVectorCover/></div>
+                </a>
+              </article>)}
+            </section>}
+            {filteredSites.length===0&&!communityVisible.length&&<p className="cb-curated-empty">Nessuna falesia corrisponde ai filtri selezionati.</p>}
             {siteLimit<filteredSites.length&&<button className="cb-curated-loadmore" type="button"
               onClick={()=>setSiteLimit(n=>n+16)}>Carica altre falesie ({count(filteredSites.length-siteLimit)} rimanenti)</button>}
             <p className="cb-curated-credits">Le foto associate alle vie sono pubblicate solo dopo la verifica della licenza e dell'identità. Tutte le fonti sono raccolte in <a href="/fonti-e-crediti/">Fonti e crediti</a>.</p>
@@ -272,8 +328,17 @@ export function ClimbingCuratedPage(){
           <section className="cb-curated-map" aria-label="Mappa delle falesie">
             <div className="cb-curated-map-head"><h2>Falesie sulla mappa</h2>
               <p>{count(filteredSites.length)} posizioni · clicca una falesia per aprire la scheda</p></div>
-            <AlpineAtlasMap places={[]} kind="borgo" naturalPoints={sitePoints}
-              onNaturalSelect={point=>{const url=links.byRecord.get(point.slug)?.path;
+            <AlpineAtlasMap places={[]} kind="borgo" naturalPoints={[...sitePoints,...communityPoints]}
+              onCoordinatePick={communityPickEnabled?point=>{
+                setCommunityPick(point);setCommunityPickEnabled(false);
+              }:undefined}
+              onNaturalSelect={point=>{
+                if(communityPickEnabled)return;
+                if(point.slug.startsWith('community:site:')){
+                  window.location.assign('/falesie/?community='+encodeURIComponent(point.slug));
+                  return;
+                }
+                const url=links.byRecord.get(point.slug)?.path;
                 if(url)window.location.assign(url);}}
               height="min(79dvh, 830px)" caption="Posizioni documentate delle falesie, non accessi verificati"/>
           </section>
@@ -281,5 +346,6 @@ export function ClimbingCuratedPage(){
       </>}
     </main>
     <SiteFooter/>
+    {communityAuthOpen&&<AuthModal onClose={()=>setCommunityAuthOpen(false)}/>}
   </div>;
 }

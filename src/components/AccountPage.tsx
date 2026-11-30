@@ -10,6 +10,8 @@ import { AccountRoutes } from './AccountRoutes';
 import { AccountSaved } from './AccountSaved';
 import { AccountStats } from './AccountStats';
 import { AccountCompleted } from './AccountCompleted';
+import {ClimbingContributionHistory} from './ClimbingContributionHistory';
+import {ClimbingModerationPanel} from './ClimbingModerationPanel';
 import { AuthModal } from './AuthModal';
 import { SiteFooter, SiteHeader } from './SiteChrome';
 import { PublicProfileSettings } from './PublicProfileSettings';
@@ -67,6 +69,8 @@ export function AccountPage() {
                     </section>
                 )}
                 {view === 'routes' && <AccountCompleted userId={user.id} />}
+                {view === 'routes' && <ClimbingContributionHistory userId={user.id}/>}
+                {view === 'routes' && user.isAdmin && <ClimbingModerationPanel enabled={true}/>}
                 {view === 'stats' && route.page === 'account' && (
                   <AccountStats routes={routes} error={error} onRetry={reload} tab={route.statsTab} />
                 )}

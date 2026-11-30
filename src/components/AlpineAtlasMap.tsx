@@ -105,6 +105,8 @@ interface Props {
   /** A list-hover interaction never manufactures a GPS position. */
   highlightedNaturalSlug?:string|null;
   onNaturalSelect?:(place:NaturalMapPoint)=>void;
+  /** Optional explicit editing-only geographic point picker (never changes G1 source). */
+  onCoordinatePick?:(point:{lat:number;lng:number})=>void;
   kind: AlpinePlace['kind'];
   selected?: AlpinePlace | null;
   /** Punto geografico generico: per cime, falesie e future risorse senza anagrafica AlpinePlace. */
@@ -133,7 +135,7 @@ function routeGeometry(routes: Route[]) {
 
 /** Mappa riusabile per listati rifugi, paesi e singole pagine locali. */
 const NO_ROUTES: Route[] = [];
-export function AlpineAtlasMap({places,kind,naturalPoints=[],illustrativeRegions=NO_SECTOR_REGIONS,naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,maxFitNaturalZoom=14,onNaturalSelect,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=[],selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap=preferredBasemap(),highlightedNaturalSlug=null}:Props) {
+export function AlpineAtlasMap({places,kind,naturalPoints=[],illustrativeRegions=NO_SECTOR_REGIONS,naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,maxFitNaturalZoom=14,onNaturalSelect,onCoordinatePick,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=[],selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap=preferredBasemap(),highlightedNaturalSlug=null}:Props) {
   const container=useRef<HTMLDivElement>(null);
   const mapRef=useRef<MapLibreMap | null>(null);
   const onSelectRef=useRef(onSelect);
@@ -147,6 +149,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],illustrativeRegions
   const naturalSourceSelectRef=useRef(onNaturalSourceLineSelect);
   naturalSourceSelectRef.current=onNaturalSourceLineSelect;
   const naturalSelectRef=useRef(onNaturalSelect);naturalSelectRef.current=onNaturalSelect;
+  const coordinatePickRef=useRef(onCoordinatePick);coordinatePickRef.current=onCoordinatePick;
   const waterPolygonsRef=useRef(naturalPolygons);waterPolygonsRef.current=naturalPolygons;
   const polygonSelectRef=useRef(onNaturalPolygonSelect);polygonSelectRef.current=onNaturalPolygonSelect;
   const routesRef=useRef(routes);
@@ -182,6 +185,10 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],illustrativeRegions
     mapRef.current=map;
     map.addControl(new MountainBasemapControl(initialBasemap),'top-right');
     map.addControl(new NavigationControl({showCompass:false}),'bottom-right');
+    map.on('click',(event)=>{
+      // Only the active editor provides this callback. Regular maps never edit GPS.
+      coordinatePickRef.current?.({lat:event.lngLat.lat,lng:event.lngLat.lng});
+    });
     map.on('load',()=>{
       if(mapRef.current!==map)return;
       installMountainBasemap(map,initialBasemap);
@@ -575,7 +582,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],illustrativeRegions
       if(map.getLayer(id))map.setLayoutProperty(id,'visibility',showWater?'visible':'none');
   },[ready,showWater]);
 
-  return <div className="cb-atlas-map-wrap" data-route-cursor={hoverPoint?hoverPoint.join(","):"none"} data-cursor-ready={ready&&onRouteHover?"true":"false"}>
+  return <div className="cb-atlas-map-wrap" data-coordinate-pick={Boolean(onCoordinatePick)} data-route-cursor={hoverPoint?hoverPoint.join(","):"none"} data-cursor-ready={ready&&onRouteHover?"true":"false"}>
     <div className="cb-map-layer-switches" role="group" aria-label="Livelli sulla mappa">
       {(selected || routes.length>0)&&<button type="button" aria-pressed={showTrails} onClick={()=>setShowTrails(value=>!value)}>Sentieri {showTrails?'✓':'+'}</button>}
       {water.length>0&&<button type="button" aria-pressed={showWater} onClick={()=>setShowWater(value=>!value)}>Punti acqua {showWater?'✓':'+'}</button>}

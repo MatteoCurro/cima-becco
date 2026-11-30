@@ -4,6 +4,7 @@ import { SiteFooter, SiteHeader } from './SiteChrome';
 import { usePageTitle } from '../lib/pageTitle';
 import type { Route } from '../types';
 import '../alpineAtlas.css';
+import {ClimbingContributionHistory} from './ClimbingContributionHistory';
 
 /** Public nickname and bio projection; privacy opt-out remains authoritative.
  * Never query the private profiles or private completion tables.
@@ -18,6 +19,7 @@ interface PublicProfile {
   username: string;
   bio: string;
   saved: string[];
+  userId: string;
 }
 
 function handleFromHash(hash: string): string | null {
@@ -79,6 +81,7 @@ export function PublicProfilePage() {
         username: data.display_name,
         bio: data.bio || '',
         saved,
+        userId:data.user_id,
       });
     })()
       .catch(() => { if (active) setMissing(true); })
@@ -96,6 +99,7 @@ export function PublicProfilePage() {
           <>
             <h1>{profile.username}</h1>
             <p className="cb-atlas-lead">{profile.bio || 'Il profilo è pubblico; il diario e le attività restano privati salvo scelta dell’utente.'}</p>
+            {profile.userId&&<ClimbingContributionHistory userId={profile.userId!} publicOnly/>}
             {profile.saved.length > 0 && (
               <section className="cb-atlas-nearby">
                 <h2>PERCORSI SALVATI E CONDIVISI <span>{profile.saved.length}</span></h2>

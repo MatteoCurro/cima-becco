@@ -5,6 +5,10 @@ import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
 import {ClimbingPhotoTopos} from './ClimbingPhotoTopos';
 import {ClimbingVectorCover} from './ClimbingVectorCover';
 import {NearbyClimbingTrails} from './NearbyClimbingTrails';
+import {openClimbingPhotoGalleryUrl} from '../lib/climbingOpenClimbingLinks';
+import {ClimbingContributionPanel} from './ClimbingContributionPanel';
+import {ClimbingSetterAttribution} from './ClimbingSetterAttribution';
+import {readClimbingState,type ClimbingState,type ClimbingFactKey} from '../lib/climbingContributions';
 import {coverSrc,type ApprovedClimbingCover} from '../lib/climbingCoverPhotos';
 import {ClimbingTickButton} from './ClimbingTickButton';
 import {CompletionPeople,usePublicCompletionCounts} from './AtlasCompletion';
@@ -126,7 +130,31 @@ function Nearby({point,towns,refuges,summits}:{point:{lat:number;lng:number}|nul
     <small className="cb-climb-detail-footnote">Le distanze sono in linea d'aria, non certificano la presenza di sentieri di accesso.</small>
   </div>;
 }
-export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo,cover}:Props){
+export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topos,routeGeo,cover}:Props){
+  const [approvedState,setApprovedState]=useState<ClimbingState|null>(null);
+  const [coordinatePicking,setCoordinatePicking]=useState(false);
+  const [proposedPoint,setProposedPoint]=useState<{lat:number;lng:number}|null>(null);
+  useEffect(()=>{
+    let active=true;setApprovedState(null);setProposedPoint(null);setCoordinatePicking(false);
+    void readClimbingState(baseSelected.id).then(result=>{if(active)setApprovedState(result);}).catch(()=>{});
+    return()=>{active=false;};
+  },[baseSelected.id]);
+  // The G1 source JSON remains immutable. Only reviewed per-entity facts are projected.
+  const selected=useMemo(()=>{
+    if(!approvedState)return baseSelected;
+    const updated={...baseSelected};
+    const keys:ClimbingFactKey[]=['name','gradeReported','gradeSystemReported',
+      'lengthReportedM','boltsCountReported','pitchesReported','rockTypeReported','boltingTypeReported'];
+    for(const key of keys){
+      const value=approvedState.facts[key];
+      if(value===undefined||value===null)continue;
+      if(key==='name'||key==='gradeReported'||key==='gradeSystemReported'||key==='rockTypeReported'||key==='boltingTypeReported')
+        (updated as unknown as Record<string,unknown>)[key]=String(value);
+      else if(typeof value==='number')
+        (updated as unknown as Record<string,unknown>)[key]=value;
+    }
+    return updated;
+  },[baseSelected,approvedState]);
   const [grade,setGrade]=useState('all');
   const [search,setSearch]=useState('');
   const [limit,setLimit]=useState(150);
@@ -200,19 +228,34 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo,co
   const direct=useMemo(()=>filtered.filter(r=>r.parentId===selected.id),[filtered,selected.id]);
   // Only routes already identified to exact OSM nodes by reviewed Commons
   // photo crosswalk can acquire independent map positions.
+  const approvedCoordinate=approvedState&&
+    typeof approvedState.facts.latitude==='number'&&
+    typeof approvedState.facts.longitude==='number'
+    ?{lat:approvedState.facts.latitude,lng:approvedState.facts.longitude}:null;
   const geoPoints=useMemo(()=>routeGeo?.points.filter(p=>routes.some(r=>r.id===p.routeId) &&
     byId.get(p.routeId)?.kind==='route')??[],[routeGeo,routes,byId]);
   const mapped=useMemo<NaturalMapPoint[]>(()=>[
     ...[selected,...sectors].filter(r=>r.kind!=='route'&&independentlyMapped(r))
       .map(r=>({slug:r.id,name:r.name,lat:r.point!.lat,lng:r.point!.lon,
         subtype:r.kind==='site'?'crag':'sector'})),
+    ...(approvedCoordinate?[{
+       slug:'community-reviewed-coordinate:'+selected.id,
+       name:'Punto revisionato dalla community (v'+approvedState?.version+')',
+       lat:approvedCoordinate.lat,lng:approvedCoordinate.lng,
+       subtype:selected.kind==='route'?'route':'crag',
+       gradeReported:selected.gradeReported||undefined,
+     }]:[]),
+    ...(proposedPoint?[{
+       slug:'community-draft-coordinate',name:'Punto proposto: non verificato',
+       lat:proposedPoint.lat,lng:proposedPoint.lng,subtype:'route',
+     }]:[]),
     ...geoPoints.map(p=>({
       slug:p.routeId,name:byId.get(p.routeId)?.name||'Via documentata',
       lat:p.lat,lng:p.lng,subtype:'route',
       gradeReported:byId.get(p.routeId)?.gradeReported||undefined,
       sectorName:p.sectorId?byId.get(p.sectorId)?.name:undefined,
     })),
-  ],[selected,sectors,geoPoints,byId]);
+  ],[selected,sectors,geoPoints,byId,proposedPoint,approvedCoordinate?.lat,approvedCoordinate?.lng,approvedState?.version]);
   const sectorZones=useMemo(()=>{
     const positions:VerifiedRoutePoint[]=geoPoints.filter(p=>p.sectorId)
       .map(p=>({routeId:p.routeId,sectorId:p.sectorId!,lat:p.lat,lng:p.lng,verified:true}));
@@ -223,6 +266,7 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo,co
       return shape?[shape]:[];
     });
   },[geoPoints,sectors,selected]);
+  const sourceTopoUrl=openClimbingPhotoGalleryUrl(site?.id);
   const sitePoint=site?.point?{lat:site.point.lat,lng:site.point.lon}:null;
   const nearby=useClimbingSurroundings(sitePoint);
   const mappedFocus=independentlyMapped(selected)&&selected.point
@@ -242,7 +286,11 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo,co
         {photoTopos.length>0&&<div className="cb-climb-sidebar-header">
           <span className="cb-climb-label">FALESIA / VIE SULLA ROCCIA</span>
           <strong>{fmt(photoRouteCount)} linee tracciate sulle fotografie</strong>
-          <p>Seleziona direttamente una linea sulla foto per leggerne nome, grado e scheda.</p>
+          <p>Seleziona direttamente una linea sulla foto per leggerne nome, grado e scheda.
+          Le foto aggiuntive della sorgente attendono una riconciliazione verificata.</p>
+          {sourceTopoUrl&&<a className="cb-climb-source-topos" href={sourceTopoUrl}
+            target="_blank" rel="noopener noreferrer">
+            Guarda altre fotografie e linee su OpenClimbing ↗</a>}
           <div className="cb-climb-sidebar-tabs" role="tablist" aria-label="Vista della parete">
             <button type="button" role="tab" aria-controls="cb-climb-topo-panel"
               aria-selected={sidebarMode==='topos'} onClick={()=>setSidebarMode('topos')}>
@@ -257,6 +305,7 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo,co
         {sidebarMode==='topos'&&photoTopos.length>0?
           <div id="cb-climb-topo-panel" role="tabpanel" aria-label="Vie tracciate sulla fotografia">
             <ClimbingPhotoTopos catalog={topos} routeIds={routes.map(r=>r.id)}
+              extraCover={cover}
               focusedRouteId={hovered} availableRoutes={routes} userId={ticks.userId}
               onSignIn={()=>setAuthOpen(true)}
               openRoute={id=>window.location.assign(links.byRecord.get(id)?.path||'/falesie/')}/>
@@ -268,14 +317,19 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo,co
             {mapSelection?<AlpineAtlasMap places={[]} kind="borgo"
               selectedPoint={mapSelection} naturalPoints={mapped} illustrativeRegions={sectorZones}
               fitNaturalPoints={geoPoints.length>1} maxFitNaturalZoom={17.5}
-              onNaturalSelect={p=>{const url=links.byRecord.get(p.slug)?.path;if(url)window.location.assign(url);}}
+              onCoordinatePick={coordinatePicking?(point)=>{
+                setProposedPoint(point);setCoordinatePicking(false);
+              }:undefined}
+              onNaturalSelect={p=>{if(coordinatePicking||p.slug==='community-draft-coordinate'||
+                  p.slug.startsWith('community-reviewed-coordinate:'))return;
+                const url=links.byRecord.get(p.slug)?.path;if(url)window.location.assign(url);}}
               initialBasemap="satellite" highlightedNaturalSlug={hovered}
               caption={'Punti documentati di '+selected.name} height="min(58vh, 630px)"/>:
               <p>Posizione geografica non ancora verificata.</p>}
             <p className="cb-climb-map-note">{geoPoints.length>0?
               <>Sono visibili {fmt(geoPoints.length)} punti di vie da nodi OSM riconciliati; le aree colorate dei settori sono indicative e non delimitano la parete. </>:
               <>Non sono ancora disponibili coordinate individuali verificate per le vie di questa scheda. </>}
-              Mostriamo solo coordinate accertate:
+              Le coordinate community revisionate sono distinte dai punti OSM accertati. Mostriamo solo coordinate con provenienza:
               {selected.kind==='route'?' il segnaposto indica la falesia, non l’attacco della via.':
                 ' il punto del sito non equivale alla posizione di ogni via.'}
               {' '}Settori e vie senza coordinate individuali si consultano attraverso elenco e topo fotografici.</p>
@@ -303,7 +357,8 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo,co
           'ILLUSTRAZIONE VETTORIALE · CIMA BECCO'}</small>
       </div>
       <header className="cb-climb-dossier-hero">
-        <span className="cb-climb-label">{kind} / G1 VERIFICATO</span>
+        <span className="cb-climb-label">{kind} / G1 VERIFICATO
+          {approvedState&&' · REVISIONE COMMUNITY V'+approvedState.version}</span>
         <h1>{selected.name}</h1>
         <p>{selected.kind==='route'
           ?'Via del catalogo Cima Becco: solo metadati esplicitamente riportati dalle fonti, senza dedurre attacchi e protezioni.'
@@ -315,6 +370,7 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo,co
             ' m (campione parziale).':''}
           {nearby.towns.length?' Nei dintorni si trova '+nearby.towns[0].name+'.':''}
           {nearby.summits.length?' Tra le cime vicine risulta '+nearby.summits[0].name+'.':''}</p>
+        {selected.kind==='route'&&<ClimbingSetterAttribution routeId={selected.id}/>}
         {selected.kind==='route'&&<div className="cb-climb-route-actions">
           <ClimbingTickButton routeName={selected.name} done={ticks.completed.has(selected.id)}
             busy={ticks.busy.has(selected.id)} signedIn={ticks.isSignedIn}
@@ -350,6 +406,23 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo,co
         ]}/>
         <p className="cb-climb-detail-footnote">Mostriamo soltanto informazioni documentate: un dato mancante non equivale a zero.</p>
       </section>
+      {approvedState&&<section className="cb-climb-community-approved" aria-label="Revisione approvata">
+        <strong>Correzioni approvate dalla community · versione {approvedState.version}</strong>
+        <p>Le informazioni indicate sono state revisionate. Il catalogo sorgente e le versioni precedenti rimangono conservati.</p>
+        <dl>{Object.entries(approvedState.facts).filter(([key])=>!['parentId'].includes(key))
+          .slice(0,22).map(([key,value])=><div key={key}>
+            <dt>{({'name':'Nome','gradeReported':'Grado','boltsCountReported':'Spit / rinvii',
+              'latitude':'Latitudine proposta','longitude':'Longitudine proposta',
+              'orientation':'Orientamento','rockTypeReported':'Roccia','routeDescription':'Descrizione',
+              'routeHeightM':'Altezza (m)','boltingTypeReported':'Chiodatura','exposure':'Sole e ombra',
+              'approachNotes':'Avvicinamento','parkingNotes':'Parcheggio','accessNotes':'Accesso',
+              'topoNotes':'Relazione','routeType':'Tipo di via'} as Record<string,string>)[key]??key}</dt>
+            <dd>{value===null?'Rimosso':String(value)}</dd>
+          </div>)}</dl>
+      </section>}
+      <ClimbingContributionPanel selected={selected} sitePoint={sitePoint}
+        mapPicked={proposedPoint} onPickModeChange={setCoordinatePicking}
+        onSignIn={()=>setAuthOpen(true)}/>
       {selected.kind!=='route'&&routes.length>1&&<section className="cb-climb-detail-section" id="cb-climb-distribution">
         <DetailSectionHeading kicker="ANALISI DELLA FALESIA" title="La distribuzione dei gradi"/>
         <Histogram routes={routes}/>
