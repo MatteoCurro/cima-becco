@@ -160,7 +160,9 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
   const [limit,setLimit]=useState(150);
   const [hovered,setHovered]=useState<string|null>(null);
   const [heroImageBroken,setHeroImageBroken]=useState(false);
-  const [sidebarMode,setSidebarMode]=useState<'map'|'topos'>('map');
+  // Keep the user's explicit view even when photo-topos arrive asynchronously.
+  // Preferences are scoped to this record; another dossier gets its own default.
+  const [sidebarChoice,setSidebarChoice]=useState<{recordId:string;mode:'map'|'topos'}|null>(null);
   const [authOpen,setAuthOpen]=useState(false);
   const sidebarRef=useRef<HTMLDivElement>(null);
   // Direction-aware sticky navigation (like a tall social sidebar).
@@ -213,9 +215,11 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
   const stats=useMemo(()=>gradeDistribution(routes),[routes]);
   const photoTopos=useMemo(()=>approvedToposForRoutes(topos,routes.map(r=>r.id)),[topos,routes]);
   const photoRouteCount=photoTopos.reduce((n,photo)=>n+photo.routes.length,0);
-  // Once the approved catalog loads, immediately show the photographic lines.
-  // Never leave the photo gallery hidden underneath a viewport-height map.
-  useEffect(()=>{setSidebarMode(photoTopos.length?'topos':'map');},[selected.id,photoTopos.length]);
+  // Photo-topos are the default only until the reader chooses a view.
+  // Do not switch a visible map away while an asynchronous fetch finishes.
+  const sidebarMode: 'map'|'topos'=sidebarChoice?.recordId===selected.id
+    ?sidebarChoice.mode:(photoTopos.length?'topos':'map');
+  const setSidebarMode=(mode:'map'|'topos')=>setSidebarChoice({recordId:selected.id,mode});
   const topoRouteIds=useMemo(()=>new Set(photoTopos.flatMap(photo=>photo.routes.map(route=>route.curatedRouteId))),[photoTopos]);
   const heroPhoto=photoTopos[0]?.commonsFile;
   useEffect(()=>setHeroImageBroken(false),[heroPhoto,cover?.commonsFile]);
