@@ -157,16 +157,16 @@ jobs:
           gh run download 46283700547 --repo "$GITHUB_REPOSITORY" \
             --name climbing-adaptive-site-dryrun-g0 --dir build/climbing-national-source
           test -s build/climbing-national-source/external-crag-locations.json
-          name=cragguide-national-shard-0-of-96
+          name=cragguide-national-shard-1-of-96
           previous_run="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$name&per_page=30" \
             --jq '[.artifacts[] | select(.expired == false and .workflow_run.head_branch == "audit/climbing-osm-national-source-gap-20261129")] | sort_by(.created_at) | last | .workflow_run.id // empty')"
           if [ -n "$previous_run" ]; then
             gh run download "$previous_run" --repo "$GITHUB_REPOSITORY" \
               --name "$name" --dir build/climbing-national-next/previous
             test -s build/climbing-national-next/previous/source-checkpoint.json
-            echo "Resuming shard 0/96 from run $previous_run"
+            echo "Resuming shard 1/96 from run $previous_run"
           else
-            echo "Starting first national shard 0/96 checkpoint"
+            echo "Starting first national shard 1/96 checkpoint"
           fi
       - name: Process up to 250 additional pages without re-crawling completed pages
         run: |
@@ -177,7 +177,7 @@ jobs:
           fi
           python -m scripts.import_cragguide_hierarchy_v1 \
             --snapshot build/climbing-national-source/external-crag-locations.json \
-            --shard 0 --shards 96 --max-pages 250 --spacing 0.8 \
+            --shard 1 --shards 96 --max-pages 250 --spacing 0.8 \
             "${previous[@]}" \
             --output build/climbing-national-next/source-checkpoint.json
           python - <<'PY'
@@ -186,7 +186,7 @@ jobs:
           p=Path('build/climbing-national-next/source-checkpoint.json')
           d=json.loads(p.read_text())
           assert d['schema']=='cimabecco.cragguide-recursive-source-snapshot.g0.v1'
-          assert d['shard']==0 and d['shards']==96
+          assert d['shard']==1 and d['shards']==96
           assert d['seoIndexable'] is False
           assert d['stats']['publishedCanonicalEntities']==0
           assert d['stats']['pagesFetched']>0
@@ -195,7 +195,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: cragguide-national-shard-0-of-96
+          name: cragguide-national-shard-1-of-96
           path: build/climbing-national-next/source-checkpoint.json
           if-no-files-found: warn
           retention-days: 30
