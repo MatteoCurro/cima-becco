@@ -3,7 +3,7 @@
  * Bibbia §§13–18,30–32; no inferred access, safe anchors or quickdraws.
  */
 import {useEffect,useMemo,useState} from 'react';
-import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
+import {AlpineAtlasMap,type NaturalSourceLine,type NaturalMapPoint} from './AlpineAtlasMap';
 import {FaIcon} from './FaIcon';
 import {ClimbingFacts,ClimbingHero,ClimbingSection,ClimbingRouteExplorer,
   ClimbingRoutePager,OpenBetaClimbingHero,climbingSourceOverview,climbingSourceMetrics,
@@ -23,6 +23,7 @@ import type {ClimbingRichCatalogue,ClimbingOsmInventoryRecord,ClimbingOpenBetaRo
 import '../alpineExplore.css';
 import './climbingDossier.css';
 
+const EMPTY_NATURAL_LINES:NaturalSourceLine[]=[];
 const EMPTY_PLACES:AlpinePlace[]=[];
 type EntityKind='via'|'luogo';
 const idPattern=/^(?:osm:(?:node|way|relation):[1-9]\d{0,14}|openbeta:climb:[0-9a-f-]{36})$/;
@@ -345,7 +346,7 @@ export function ClimbingSourceDossier({data,kind,id,loading}:{
         {point?<AlpineAtlasMap places={refuges} kind="rifugio"
           onSelect={place=>window.location.assign(alpinePlaceLink(place))}
           naturalPoints={mapPoints}
-          naturalSourceLines={source?scene.mapLines:[]}
+          naturalSourceLines={source?scene.mapLines:EMPTY_NATURAL_LINES}
           fitNaturalPoints={Boolean(source&&source.sourceKind!=='route'&&
             focusedSourceId===id&&mapPoints.length>1)}
           onNaturalSelect={item=>setFocusedSourceId(item.slug)}

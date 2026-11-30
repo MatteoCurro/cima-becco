@@ -117,6 +117,30 @@ la struttura UI generale: niente nuovi layout, spaziature globali o barra
 di navigazione alternativa finché non sarà definito e completato il
 modello dei dati strutturati per l'importatore vero.
 
+## Contratto della camera MapLibre — 30 novembre 2026
+
+Le mappe interne di sentieri, tappe, ferrate, falesie, settori e vie riusano
+`AlpineAtlasMap` e la funzione pura `src/map/atlasCamera.ts`.
+L'inquadratura è governata da una **chiave geografica per valore**: coordinate
+del focus, estensione dei punti, dei percorsi o delle aree e parametri di framing.
+Non è governata dall'identità referenziale di array e oggetti React. Ne conseguono:
+
+- **Hover, focus visuale, variazione dei dati editoriali e stato del profilo
+  altimetrico non spostano né allargano automaticamente la vista**.
+- Una selezione cartografica **esplicita** può centrare il nuovo punto, ma non
+  riduce lo zoom manuale; il comando condiviso **«Inquadra»** ripristina
+  volontariamente l'estensione o la scala iniziale.
+- Modifiche **geografiche reali** (filtri che cambiano l'estensione, scelta di
+  un altro settore o via, selezione di un perimetro documentato) possono
+  reinquadrare la vista. L'evidenziazione è un effetto separato.
+- Attivare l'overlay nazionale delle 1.243 way OSM **G0** nelle ferrate non
+  comporta lo zoom out verso l'intero territorio: sono linee di fonte
+  indipendenti dalle ferrate G2 e non diventano tracciati percorribili.
+- `src/map/MapView.tsx` ha già una gestione distinta di hover e camera,
+  e conserva il controllo manuale in esplorazione; non replicare lì la logica.
+- Test di regressione: `src/map/atlasCamera.test.ts`, oltre alla verifica
+  delle referenze React nell'indice `ClimbingCuratedPage.camera.test.tsx`.
+
 **Contratti funzionali da preservare:**
 - `ElevationProfile → App.routeHoverIndex → AlpineAtlasMap.hoverPoint → route-hover`:
   il punto evidenziato nel grafico compare nello stesso indice GPS sulla

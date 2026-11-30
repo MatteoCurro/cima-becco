@@ -35,6 +35,7 @@ type Links=ReturnType<typeof buildClimbingPermalinks>;
 type Props={catalog:CuratedClimbingCatalog;selected:CuratedClimbingRow;links:Links;
   topos:ApprovedTopoCatalog|null;routeGeo:VerifiedClimbingRouteGeoCatalog|null;
   cover?:ApprovedClimbingCover};
+const NO_DETAIL_PLACES:AlpinePlace[]=[];
 const fmt=(n:number)=>n.toLocaleString('it-IT');
 function Grade({value,scale,displayScale=null}:{value:string|null|undefined;
  scale?:string|null;displayScale?:ClimbingGradeScale|null}){
@@ -324,7 +325,10 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
   const mappedFocus=independentlyMapped(selected)&&selected.point
     ?{lat:selected.point.lat,lng:selected.point.lon}
     :sitePoint??(geoPoints[0]?{lat:geoPoints[0].lat,lng:geoPoints[0].lng}:null);
-  const mapSelection=mappedFocus?{...mappedFocus,name:site?.name||selected.name,icon:'△'}:null;
+  const focusedLat=mappedFocus?.lat,focusedLng=mappedFocus?.lng;
+  const mapSelection=useMemo(()=>focusedLat!==undefined&&focusedLng!==undefined
+    ?{lat:focusedLat,lng:focusedLng,name:site?.name||selected.name,icon:'△'}:null,
+    [focusedLat,focusedLng,site?.name,selected.name]);
   const parent=selected.parentId?byId.get(selected.parentId):null;
   const length=routeLengthSummary(routes);
   const editorial=climbingNarrative({
@@ -385,7 +389,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
             className="cb-climb-map-frame" aria-label="Mappa satellitare della falesia">
             <span className="cb-climb-label">ATLANTE / VISTA DAL SATELLITE</span>
             <h2>La parete, dall'alto.</h2>
-            {mapSelection?<AlpineAtlasMap places={[]} kind="borgo"
+            {mapSelection?<AlpineAtlasMap places={NO_DETAIL_PLACES} kind="borgo"
               selectedPoint={mapSelection} naturalPoints={mapped} illustrativeRegions={sectorZones}
               fitNaturalPoints={geoPoints.length>1} maxFitNaturalZoom={18} initialPointZoom={16}
               onCoordinatePick={coordinatePicking?(point)=>{
@@ -395,6 +399,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
                   p.slug.startsWith('community-reviewed-coordinate:'))return;
                 const url=links.byRecord.get(p.slug)?.path;if(url)window.location.assign(url);}}
               initialBasemap="satellite" highlightedNaturalSlug={mapHovered}
+              onNaturalHover={slug=>setHovered(slug&&byId.has(slug)?slug:null)}
               caption={'Punti documentati di '+selected.name} height="min(58vh, 630px)"/>:
               <p>Posizione geografica non ancora verificata.</p>}
             <p className="cb-climb-map-note">{geoPoints.length>0?
