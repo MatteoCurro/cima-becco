@@ -2004,17 +2004,17 @@
           "note": "Confronto indipendente per identità e descrizione"
         },
         {
-          "url": "https://alpinverse.com/en/ferrata/Gamma_%282%29_al_Dente_del_Resegone",
-          "note": "Attacco ferrata georiferito a 45.8586, 9.4601"
+          "url": "https://www.outdooractive.com/it/poi/lecco/ferrata-del-resegone-gamma-ii/13071639/",
+          "note": "Outdooractive Editors, punto di inizio via ferrata con coordinate esplicite"
         }
       ],
       "geo": {
-        "lat": 45.8586,
-        "lng": 9.4601,
+        "lat": 45.858647,
+        "lng": 9.460802,
         "role": "ferrata_entry",
         "method": "reported",
-        "sourceUrl": "https://alpinverse.com/en/ferrata/Gamma_%282%29_al_Dente_del_Resegone",
-        "precisionNote": "Punto individuato dalla fonte come inizio ferrata, non traccia certificata né indicazione di percorribilità"
+        "sourceUrl": "https://www.outdooractive.com/it/poi/lecco/ferrata-del-resegone-gamma-ii/13071639/",
+        "precisionNote": "Outdooractive contrassegna questo punto come 'Punto di inizio via ferrata'; posizione cartografica, non garanzia delle condizioni."
       },
       "editorial": {
         "summary": "Ferrata impegnativa ai torrioni del Dente del Resegone, sopra i Piani d'Erna, con camino, traversi aerei e lunga progressione attrezzata.",
