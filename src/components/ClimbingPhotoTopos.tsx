@@ -1,9 +1,8 @@
-import {useEffect,useMemo,useState,type MouseEvent} from 'react';
+import {useEffect,useMemo,useState} from 'react';
 import {approvedToposForRoutes,commonsPhotoSrc,type ApprovedTopoCatalog,
-  type ApprovedTopoPhoto,type ApprovedTopoRoute,type TopoMarker,type TopoPoint} from '../lib/climbingPhotoTopos';
+  type ApprovedTopoPhoto,type ApprovedTopoRoute} from '../lib/climbingPhotoTopos';
 import type {CuratedClimbingRow} from '../lib/climbingCurated';
-import {decodeTopoPath,encodeTopoPath} from '../lib/climbingTopoPath';
-import {loadMyClimbingTopoDraft,saveMyClimbingTopoDraft} from '../lib/climbingUserActivity';
+import {ClimbingTopoEditorV2} from './ClimbingTopoEditorV2';
 import {coverSrc,type ApprovedClimbingCover} from '../lib/climbingCoverPhotos';
 import './climbingPhotoTopos.css';
 
@@ -27,14 +26,6 @@ function PhotoTopo({photo,openRoute,focusedRouteId,availableRoutes,userId,onSign
   const [broken,setBroken]=useState(false);
   const [imageReady,setImageReady]=useState(false);
   const [editing,setEditing]=useState(false);
-  const [draftRouteId,setDraftRouteId]=useState(photo.routes[0]?.curatedRouteId??'');
-  const [draftPoints,setDraftPoints]=useState<TopoPoint[]>([]);
-  const [marker,setMarker]=useState<TopoMarker>(null);
-  const [dotted,setDotted]=useState(false);
-  const [loadingDraft,setLoadingDraft]=useState(false);
-  const [savingDraft,setSavingDraft]=useState(false);
-  const [draftSaved,setDraftSaved]=useState(false);
-  const [draftError,setDraftError]=useState<string|null>(null);
   const active=photo.routes.find(r=>r.curatedRouteId===selected)??photo.routes[0];
   const displayRoute=photo.routes.find(r=>r.curatedRouteId===hovered)??active;
   const visible=useMemo(()=>active?[active,...photo.routes.filter(r=>r!==active)]:photo.routes,
@@ -49,50 +40,15 @@ function PhotoTopo({photo,openRoute,focusedRouteId,availableRoutes,userId,onSign
     const candidates=rows.filter(r=>pictured.has(r.id)||(r.parentId&&sectors.has(r.parentId)));
     return candidates.length?candidates:rows.filter(r=>pictured.has(r.id));
   },[availableRoutes,photo.routes]);
-  const draftPath=useMemo(()=>{
-    if(draftPoints.length<2)return '';
-    try{return encodeTopoPath(draftPoints);}catch{return '';}
-  },[draftPoints]);
   useEffect(()=>{
     if(focusedRouteId&&photo.routes.some(r=>r.curatedRouteId===focusedRouteId))
       setSelected(focusedRouteId);
   },[focusedRouteId,photo.routes]);
   useEffect(()=>setSelected(photo.routes[0]?.curatedRouteId??''),
     [photo.commonsFile,photo.routes[0]?.curatedRouteId]);
-  useEffect(()=>{
-    if(!choices.some(r=>r.id===draftRouteId))setDraftRouteId(choices[0]?.id??'');
-  },[choices,draftRouteId]);
-  useEffect(()=>{
-    if(!editing||!userId||!draftRouteId)return;
-    let live=true;
-    setLoadingDraft(true);setDraftError(null);setDraftSaved(false);setDraftPoints([]);
-    void loadMyClimbingTopoDraft(userId,draftRouteId,photo.commonsFile)
-      .then(saved=>{if(live)setDraftPoints(decodeTopoPath(saved?.path??''));})
-      .catch(()=>{if(live)setDraftError('La bozza precedente non è disponibile.');})
-      .finally(()=>{if(live)setLoadingDraft(false);});
-    return()=>{live=false;};
-  },[editing,userId,draftRouteId,photo.commonsFile]);
-  const addPoint=(event:MouseEvent<SVGSVGElement>)=>{
-    if(!editing||loadingDraft||draftPoints.length>=160)return;
-    const rect=event.currentTarget.getBoundingClientRect();
-    if(!rect.width||!rect.height)return;
-    const x=Math.min(1,Math.max(0,(event.clientX-rect.left)/rect.width));
-    const y=Math.min(1,Math.max(0,(event.clientY-rect.top)/rect.height));
-    setDraftSaved(false);
-    setDraftPoints(current=>[...current,{x,y,marker,dottedNext:dotted}]);
-  };
   const toggleEditing=()=>{
     if(!userId){onSignIn?.();return;}
-    if(!editing)setDraftRouteId(active?.curatedRouteId??choices[0]?.id??'');
-    setHovered(null);setEditing(!editing);
-  };
-  const saveDraft=()=>{
-    if(!userId||!draftRouteId||!draftPath)return;
-    setSavingDraft(true);setDraftSaved(false);setDraftError(null);
-    void saveMyClimbingTopoDraft(userId,draftRouteId,photo.commonsFile,draftPath)
-      .then(()=>setDraftSaved(true))
-      .catch(()=>setDraftError('Non è stato possibile salvare la bozza. Riprova.'))
-      .finally(()=>setSavingDraft(false));
+    setHovered(null);setEditing(true);
   };
   const originX=displayRoute?.points[0]?.x??0.2;
   const originY=displayRoute?.points[0]?.y??0.2;
@@ -102,6 +58,10 @@ function PhotoTopo({photo,openRoute,focusedRouteId,availableRoutes,userId,onSign
     top:originY<0.23?'8px':Math.min(78,originY*100)+'%',
     transform:originY<0.23?'none':'translateY(-105%)',
   };
+  if(editing&&userId)return <div className="cb-photo-topo">
+    <ClimbingTopoEditorV2 photo={photo} routes={choices}
+      userId={userId} onDone={()=>setEditing(false)}/>
+  </div>;
   return <div className="cb-photo-topo">
     <div className={'cb-photo-topo-stage'+(!imageReady&&!broken?' is-loading':'')}>
       {broken?<p role="status">Fotografia attualmente non disponibile su Wikimedia Commons.</p>:<>
@@ -113,9 +73,8 @@ function PhotoTopo({photo,openRoute,focusedRouteId,availableRoutes,userId,onSign
           Caricamento della fotografia e dei tracciati…
         </p>}
         {imageReady&&<svg viewBox="0 0 1000 1000" preserveAspectRatio="none"
-          className={'cb-photo-topo-overlay'+(editing?' is-editing':'')}
-          role="group" aria-label={editing?'Clicca sulla fotografia per aggiungere i punti della linea':'Seleziona una via cliccando sul tracciato'}
-          onClick={editing?addPoint:undefined}>
+          className="cb-photo-topo-overlay"
+          role="group" aria-label="Seleziona una via cliccando sul tracciato">
           {visible.slice().reverse().map((r:ApprovedTopoRoute)=>{
             const chosen=r.curatedRouteId===displayRoute?.curatedRouteId;
             const coords=r.points.map(p=>point(p.x,p.y));
@@ -141,7 +100,7 @@ function PhotoTopo({photo,openRoute,focusedRouteId,availableRoutes,userId,onSign
                   <text x={coords[i].x} y={coords[i].y+5}
                     fill="#fff" textAnchor="middle" fontSize={14} fontWeight={700}>{p.marker}</text>
                 </g>:null)}
-              {!editing&&<polyline points={coords.map(p=>p.x+','+p.y).join(' ')}
+              <polyline points={coords.map(p=>p.x+','+p.y).join(' ')}
                 fill="none" stroke="transparent" strokeWidth={30}
                 pointerEvents="stroke" role="button" tabIndex={0}
                 aria-label={'Seleziona '+(r.name||'Via documentata')+(r.gradeReported?' '+r.gradeReported:'')}
@@ -156,30 +115,17 @@ function PhotoTopo({photo,openRoute,focusedRouteId,availableRoutes,userId,onSign
                   }
                 }}>
                 <title>{(r.name||'Via documentata')+(r.gradeReported?' · '+r.gradeReported:'')}</title>
-              </polyline>}
+              </polyline>
             </g>;
           })}
-          {editing&&<>
-            <rect width={1000} height={1000} fill="transparent" pointerEvents="all"/>
-            {draftPoints.slice(1).map((b,i)=>{
-              const a=draftPoints[i];
-              return <line key={'draft-line-'+i} x1={a.x*1000} y1={a.y*1000}
-                x2={b.x*1000} y2={b.y*1000} stroke="#ee7359"
-                strokeWidth={6} strokeLinecap="round" strokeDasharray={a.dottedNext?'12 12':undefined}
-                pointerEvents="none"/>;
-            })}
-            {draftPoints.map((p,i)=><circle key={'draft-point-'+i} cx={p.x*1000} cy={p.y*1000}
-              r={9} fill="#ee7359" stroke="#fff" strokeWidth={3} pointerEvents="none"/>)}
-          </>}
         </svg>}
-        {imageReady&&!editing&&displayRoute&&<div className="cb-photo-topo-tip"
+        {imageReady&&displayRoute&&<div className="cb-photo-topo-tip"
           style={tooltipStyle}>
           <strong>{displayRoute.name||'Via documentata'}</strong>
           {displayRoute.gradeReported&&<span>{displayRoute.gradeReported}</span>}
           {openRoute&&<button type="button"
             onClick={()=>openRoute(displayRoute.curatedRouteId)}>Apri scheda</button>}
         </div>}
-        {editing&&<span className="cb-photo-topo-edit-pill">Disegno in corso · {draftPoints.length} punti</span>}
       </>}
     </div>
     <div className="cb-photo-topo-controls">
@@ -187,46 +133,11 @@ function PhotoTopo({photo,openRoute,focusedRouteId,availableRoutes,userId,onSign
         <div><strong>{photo.routes.length} {photo.routes.length===1?'linea':'linee'} sulla parete</strong>
           <small>Seleziona una linea nella foto per nome, grado e dettagli.</small></div>
         {availableRoutes&&onSignIn&&<button type="button"
-          className="cb-climb-authoring-toggle" aria-expanded={editing}
+          className="cb-climb-authoring-toggle" aria-expanded={false}
           onClick={toggleEditing} disabled={broken}>
-          {editing?'Termina disegno':'Disegna una via'}
+          Disegna o correggi le vie
         </button>}
       </div>
-      {editing&&userId&&<div className="cb-photo-topo-inline-editor"
-        aria-label="Aggiungi una linea sulla fotografia esistente">
-        <p>Disegna direttamente sulla foto, accanto alle linee già presenti. Solo una bozza privata: nessuna pubblicazione automatica.</p>
-        <label className="cb-climb-authoring-select">Via G1 da annotare
-          <select value={draftRouteId} disabled={loadingDraft||savingDraft}
-            onChange={event=>setDraftRouteId(event.target.value)}>
-            {choices.map(row=><option value={row.id} key={row.id}>
-              {row.name}{row.gradeReported?' · '+row.gradeReported:''}
-            </option>)}
-          </select>
-        </label>
-        <div className="cb-photo-topo-editor-toolbar">
-          <label>Tipo punto
-            <select value={marker??''} onChange={e=>setMarker((e.target.value||null) as TopoMarker)}>
-              <option value="">Normale</option><option value="B">Spit</option>
-              <option value="A">Sosta</option><option value="P">Chiodo</option>
-              <option value="S">Cordino</option><option value="U">Incompleta</option>
-            </select>
-          </label>
-          <label><input type="checkbox" checked={dotted}
-            onChange={e=>setDotted(e.target.checked)}/> Segmento tratteggiato</label>
-          <button type="button" disabled={loadingDraft||!draftPoints.length||savingDraft}
-            onClick={()=>{setDraftSaved(false);setDraftPoints(old=>old.slice(0,-1));}}>Annulla punto</button>
-          <button type="button" disabled={loadingDraft||!draftPoints.length||savingDraft}
-            onClick={()=>{setDraftSaved(false);setDraftPoints([]);}}>Ricomincia</button>
-        </div>
-        {loadingDraft&&<p role="status">Recupero della tua bozza…</p>}
-        {!loadingDraft&&<div className="cb-photo-topo-editor-actions">
-          <small>{draftPoints.length} punti · {draftPath?'Bozza pronta':'Servono almeno due punti'}</small>
-          <button type="button" disabled={!draftPath||savingDraft} aria-busy={savingDraft}
-            onClick={saveDraft}>{savingDraft?'Salvataggio…':'Salva bozza privata'}</button>
-        </div>}
-        {draftSaved&&<p role="status" className="cb-climb-editor-success">Bozza salvata e in attesa di revisione.</p>}
-        {draftError&&<p role="alert" className="cb-climb-editor-error">{draftError}</p>}
-      </div>}
       {!userId&&availableRoutes&&onSignIn&&<small>Registrati o accedi per proporre una nuova linea sulla fotografia.</small>}
       <p className="cb-photo-topo-attribution">
         Foto: <a href={photo.media.sourcePageUrl} target="_blank" rel="noopener noreferrer">{photo.media.author}</a>
