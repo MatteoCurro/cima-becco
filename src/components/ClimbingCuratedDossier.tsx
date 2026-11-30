@@ -10,6 +10,7 @@ import {buildClimbingPermalinks} from '../lib/climbingPermalinks.mjs';
 import {climbingChildren,gradeDistribution,gradeProfile,routeLengthSummary,independentlyMapped} from '../lib/climbingDossierMetrics';
 import {loadAlpinePlaces,alpinePlaceLink,type AlpinePlace} from '../lib/alpinePlaces';
 import {straightLineKm} from '../lib/nearbyAtlas';
+import {sectorColor,verifiedSectorEnvelope,type VerifiedRoutePoint} from '../lib/climbingSectorEnvelopes';
 import './climbingCuratedDossier.css';
 
 type Links=ReturnType<typeof buildClimbingPermalinks>;
@@ -90,10 +91,24 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos}:Props){
   const groupRows=useMemo(()=>sectors.map(s=>({sector:s,items:filtered.filter(r=>r.parentId===s.id)}))
     .filter(x=>x.items.length>0),[sectors,filtered]);
   const direct=useMemo(()=>filtered.filter(r=>r.parentId===selected.id),[filtered,selected.id]);
-  const mapped=useMemo<NaturalMapPoint[]>(()=>[selected,...sectors]
-    .filter(r=>r.kind!=='route'&&independentlyMapped(r))
-    .map(r=>({slug:r.id,name:r.name,lat:r.point!.lat,lng:r.point!.lon,
-      subtype:r.kind==='site'?'crag':'sector'})),[selected,sectors]);
+  const mapped=useMemo<NaturalMapPoint[]>(()=>[
+    ...[selected,...sectors].filter(r=>r.kind!=='route'&&independentlyMapped(r))
+      .map(r=>({slug:r.id,name:r.name,lat:r.point!.lat,lng:r.point!.lon,
+        subtype:r.kind==='site'?'crag':'sector'})),
+    ...routes.filter(independentlyMapped).map(r=>({slug:r.id,name:r.name,
+      lat:r.point!.lat,lng:r.point!.lon,subtype:'route',
+      gradeReported:r.gradeReported||undefined,
+      sectorName:byId.get(r.parentId||'')?.name||undefined})),
+  ],[selected,sectors,routes,byId]);
+  const sectorZones=useMemo(()=>{
+    const positions:VerifiedRoutePoint[]=routes.filter(independentlyMapped)
+      .filter(r=>r.parentId&&sectors.some(s=>s.id===r.parentId))
+      .map(r=>({routeId:r.id,sectorId:r.parentId!,lat:r.point!.lat,lng:r.point!.lon,verified:true}));
+    return sectors.flatMap((s,i)=>{
+      const shape=verifiedSectorEnvelope(s.id,s.name,positions,sectorColor(i));
+      return shape?[shape]:[];
+    });
+  },[routes,sectors]);
   const sitePoint=site?.point?{lat:site.point.lat,lng:site.point.lon}:null;
   const mappedFocus=independentlyMapped(selected)&&selected.point
     ?{lat:selected.point.lat,lng:selected.point.lon}:sitePoint;
@@ -113,7 +128,7 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos}:Props){
           <span className="cb-climb-label">ATLANTE / VISTA DAL SATELLITE</span>
           <h2>La parete, dall'alto.</h2>
           {mapSelection?<AlpineAtlasMap places={[]} kind="borgo"
-            selectedPoint={mapSelection} naturalPoints={mapped}
+            selectedPoint={mapSelection} naturalPoints={mapped} illustrativeRegions={sectorZones}
             initialBasemap="satellite" highlightedNaturalSlug={hovered}
             caption={'Punti documentati di '+selected.name} height="min(70vh, 760px)"/>:
             <p>Posizione geografica non ancora verificata.</p>}
@@ -201,7 +216,7 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos}:Props){
             focus={hovered===r.id} onFocus={setHovered}/>)}</ul>
         </div>}
         {groupRows.map(({sector,items})=><div className="cb-climb-sector-group" key={sector.id}>
-          <div className="cb-climb-sector-heading">
+          <div className="cb-climb-sector-heading" style={{borderLeft:'4px solid '+sectorColor(sectors.findIndex(s=>s.id===sector.id))}}>
             <span>SETTORE / {items.length} VIE</span>
             <h3><a href={links.byRecord.get(sector.id)?.path}>{sector.name}</a></h3>
             <small>{independentlyMapped(sector)?'Punto del settore verificato':'Vie non georeferenziate individualmente'}</small>
