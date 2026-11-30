@@ -3,7 +3,7 @@ import type { AlpinePlace } from '../lib/alpinePlaces';
 import type { FerrataDossier, FerrataTourMetric } from '../lib/ferrataRelease';
 import { ferrataHref, loadFerrataDossiers } from '../lib/ferrataRelease';
 import { loadReviewedVieferrate, type ReviewedVieferrate } from '../lib/ferrataVieferrateReviewed';
-import { loadFerrataOsmSourceLines, type FerrataOsmSourceLine } from '../lib/ferrataOsmSource';
+import { loadFerrataOsmSourceLines, nearbyFerrataSourceLines, type FerrataOsmSourceLine } from '../lib/ferrataOsmSource';
 import { cortinaSourceDocuments, cortinaSourceHref } from '../lib/ferrataCortinaSources';
 import type { CortinaSourceDocument } from '../lib/ferrataCortinaSources';
 import { SiteHeader, SiteFooter } from './SiteChrome';
@@ -73,6 +73,49 @@ function nameOfRole(role:string){
     return_area:'Area di rientro',
   } as Record<string,string>)[role]||'Luogo citato dalla fonte';
 }
+/** Original OSM physical ways in the neighbourhood, NOT a traced GPX or a sameAs
+ * assignment. Each line keeps its own OSM ID and opens the original source.
+ */
+function FerrataOsmContextMap({lat,lng,name,description}:{
+  lat:number;lng:number;name:string;description:string;
+}){
+  const [enabled,setEnabled]=useState(true);
+  const [source,setSource]=useState<FerrataOsmSourceLine[]>([]);
+  const [failed,setFailed]=useState(false);
+  const [loading,setLoading]=useState(false);
+  useEffect(()=>{
+    if(!enabled||source.length||failed)return;
+    let active=true;
+    setLoading(true);
+    void loadFerrataOsmSourceLines().then(lines=>{if(active)setSource(lines);})
+      .catch(()=>{if(active)setFailed(true);})
+      .finally(()=>{if(active)setLoading(false);});
+    return ()=>{active=false;};
+  },[enabled,source.length,failed]);
+  const nearby=useMemo(()=>nearbyFerrataSourceLines(source,{lat,lng}),[source,lat,lng]);
+  return <>
+    <AlpineAtlasMap places={EMPTY_PLACES} kind="borgo"
+      selectedPoint={{lat,lng,name,icon:'⚑'}}
+      naturalSourceLines={enabled?nearby:[]}
+      onNaturalSourceLineSelect={line=>{
+        const match=/^osm:way:([1-9][0-9]*)$/.exec(line.slug);
+        if(match)window.open('https://www.openstreetmap.org/way/'+match[1],
+          '_blank','noopener,noreferrer');
+      }}
+      height="100%" caption={description}/>
+    <label className="cb-location-muted-note">
+      <input type="checkbox" checked={enabled} onChange={event=>setEnabled(event.target.checked)}/>
+      {' '}Tratti fisici OSM nei dintorni (non ancora attribuiti a questa ferrata)
+    </label>
+    {loading&&<p className="cb-location-muted-note">Caricamento geometrie OSM…</p>}
+    {failed&&<p className="cb-location-muted-note">Geometrie OSM non disponibili in questo momento.</p>}
+    {enabled&&!loading&&!failed&&<p className="cb-location-muted-note">
+      {nearby.length?nearby.length+' segmenti reali OSM entro circa 1,5 km dal punto. Seleziona una linea per aprirla su OpenStreetMap.':'Nessun segmento ferrata OSM documentato entro 1,5 km dal punto.'}
+      {' '}Le linee sono elementi cartografici originali: possono riferirsi ad altre ferrate, non costituiscono una traccia validata della via e non sono idonee alla navigazione.
+    </p>}
+  </>;
+}
+
 function FerrataDetail({entry}:{entry:FerrataDossier}){
   const point=entry.geo.point;
   const mood=ironico(entry);
@@ -86,9 +129,8 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
         className="cb-ferrata-profile"
         sidebar={<section className="cb-location-side-map" aria-label="Mappa del riferimento della scheda ufficiale">
           <MapContextLabel kicker="PUNTO DI FONTE · NON ATTACCO" title={entry.name}/>
-          <AlpineAtlasMap places={EMPTY_PLACES} kind="borgo"
-            selectedPoint={{lat:point.lat,lng:point.lng,name:entry.name,icon:'⚑'}}
-            height="100%" caption={'Riferimento geografico della scheda '+entry.name}/>
+          <FerrataOsmContextMap lat={point.lat} lng={point.lng}
+            name={entry.name} description={'Riferimento geografico della scheda '+entry.name}/>
           <p className="cb-location-muted-note cb-ferrata-map-warning">
             Questo punto proviene dalla scheda dell'intero itinerario: non identifica l'attacco,
             l'uscita o una linea di ferrata. Nessuna connessione pedonale è calcolata da questa posizione.
@@ -191,9 +233,8 @@ function ReviewedFerrataDetail({entry}:{entry:ReviewedVieferrate}){
         sidebarLabel={'Riferimento verificato · '+entry.name}
         sidebar={<section className="cb-location-side-map" aria-label="Mappa del luogo documentato">
           <MapContextLabel kicker="COORDINATA DOCUMENTATA" title={entry.name}/>
-          <AlpineAtlasMap places={EMPTY_PLACES} kind="borgo"
-            selectedPoint={{lat:geo.lat,lng:geo.lng,name:entry.name,icon:'⚑'}}
-            height="100%" caption={positionDescription}/>
+          <FerrataOsmContextMap lat={geo.lat} lng={geo.lng}
+            name={entry.name} description={positionDescription}/>
           <p className="cb-location-muted-note cb-ferrata-map-warning">{positionDescription}.
             Un riferimento cartografico non è una traccia percorribile e non certifica l'integrità delle attrezzature.</p>
         </section>}>
