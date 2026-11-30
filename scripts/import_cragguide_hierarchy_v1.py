@@ -33,9 +33,55 @@ ROUTE_UUID = re.compile(
 ROUTE_COUNT = re.compile(r"\bRoutes?\s*[·:]\s*([\d,]+)", re.I)
 SECTOR_COUNT = re.compile(r"\bSectors?\s*[·:]\s*([\d,]+)", re.I)
 METRES = re.compile(r"^(\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?\s*m$", re.I)
+BOLTS_EXPLICIT = re.compile(r"^(\d{1,3})\s+(?:bolts?|spit|spits|fix)$", re.I)
+PITCHES_EXPLICIT = re.compile(r"^(\d{1,2})\s+(?:pitches|pitch|tiri|tiro)$", re.I)
+ROCK_TYPES = {
+    "trachite": "Trachite", "trachyte": "Trachite",
+    "limestone": "Calcare", "calcare": "Calcare",
+    "granite": "Granito", "granito": "Granito",
+    "gneiss": "Gneiss", "sandstone": "Arenaria",
+    "basalt": "Basalto", "dolomite": "Dolomia",
+    "quartzite": "Quarzite", "conglomerate": "Conglomerato",
+    "porphyry": "Porfido",
+}
+BOLTING_TYPES = {
+    "spit": "Spit", "fix": "Fix", "resinati": "Resinati",
+    "glue-in": "Resinati", "mixed": "Mista",
+}
 GRADE = re.compile(r"^(?:(?:[3-9][abc]\+?)|(?:[IVX]+[+-]?)|(?:[3-9][+-]?))$", re.I)
 GENERIC = re.compile(r"^(?:(?:s\.?\s*n\.?)(?:\s*\d+)?|unknown|unnamed|senza nome|route \d+)$", re.I)
 NAME_CLASSES = {"break-words", "font-bold", "text-foreground"}
+SOURCE_UUID = re.compile(
+    r"^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$", re.I,
+)
+SOURCE_ROUTE_LINK = re.compile(
+    r"^/(?:routes|climbs)/([0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12})(?:/|$)", re.I,
+)
+
+
+def explicit_route_uuid(row: BeautifulSoup) -> str | None:
+    """Only a real UUID in an explicit source attribute or route hyperlink.
+
+    Unknown IDs, ordinals and route names are NOT durable identities. Two
+    distinct UUIDs in a row mean conflicting evidence and remain in review.
+    """
+    candidates: set[str] = set()
+    for element in [row, *row.find_all(True)]:
+        for key in ("data-route-uuid", "data-route-id", "data-climb-uuid"):
+            raw = element.get(key)
+            if isinstance(raw, str) and SOURCE_UUID.fullmatch(raw.strip()):
+                candidates.add(raw.strip().lower())
+        href = element.get("href")
+        if not isinstance(href, str):
+            continue
+        parsed = urlparse(urljoin(BASE, href))
+        if parsed.hostname != urlparse(BASE).hostname:
+            continue
+        m = SOURCE_ROUTE_LINK.fullmatch(parsed.path)
+        if m:
+            candidates.add(m.group(1).lower())
+    return next(iter(candidates)) if len(candidates) == 1 else None
+
 
 
 def now_utc() -> str:
@@ -100,8 +146,9 @@ def route_rows(soup: BeautifulSoup, page_url: str) -> tuple[list[dict], list[dic
         button = row.select_one('button[aria-describedby]')
         desc = button.get("aria-describedby", "") if button else ""
         match = ROUTE_UUID.search(desc)
+        uuid = match.group(1).lower() if match else explicit_route_uuid(row)
         # The source UUID is essential. Never replace it with an ordinal.
-        if match is None:
+        if uuid is None:
             # Preserve even unidentifiable route rows as **provisional source
             # observations** for private review. Ordinal keys are NOT stable
             # canonical route IDs and MUST NEVER be promoted or published.
@@ -139,7 +186,6 @@ def route_rows(soup: BeautifulSoup, page_url: str) -> tuple[list[dict], list[dic
                            "row": position, "reason": "missing_source_route_uuid",
                            "provisionalSourceKey": provisional_key})
             continue
-        uuid = match.group(1).lower()
         key = "cragguide:route:" + uuid
         if key in seen:
             issues.append({"pageSourceId": source_id(page_url),
@@ -162,16 +208,27 @@ def route_rows(soup: BeautifulSoup, page_url: str) -> tuple[list[dict], list[dic
         if not GRADE.fullmatch(grade):
             grade = None
         length = None
+        bolts = None
+        pitches = None
         meta = row.select_one("[data-route-meta]")
         if meta:
             for span in meta.find_all("span"):
-                # Prefer a leaf text node to avoid unrelated ascents or averages.
+                # A source leaf must explicitly name the unit. Repetitions
+                # or quickdraws cannot be interpreted as the bolt count.
                 if span.find("span"):
                     continue
-                m = METRES.fullmatch(span.get_text(" ", strip=True))
-                if m:
-                    length = int(m.group(1))
-                    break
+                value = span.get_text(" ", strip=True)
+                m = METRES.fullmatch(value)
+                if m and length is None:
+                    candidate = int(m.group(1))
+                    if 2 <= candidate <= 2000 and not m.group(2):
+                        length = candidate
+                m = BOLTS_EXPLICIT.fullmatch(value)
+                if m and bolts is None and 0 <= int(m.group(1)) <= 200:
+                    bolts = int(m.group(1))
+                m = PITCHES_EXPLICIT.fullmatch(value)
+                if m and pitches is None and 1 <= int(m.group(1)) <= 80:
+                    pitches = int(m.group(1))
         valid_name = bool(2 <= len(name) <= 180 and not GENERIC.fullmatch(name))
         rows.append({
             "sourceKey": key,
@@ -186,6 +243,8 @@ def route_rows(soup: BeautifulSoup, page_url: str) -> tuple[list[dict], list[dic
             "gradeReported": grade,
             "gradeSystemReported": "French" if grade else None,
             "lengthReportedM": length,
+            "boltsCountReported": bolts,
+            "pitchesReported": pitches,
             "sourceRoutePosition": position,
             "identityMethod": "source_documented_child",
             "identityConfirmed": valid_name,
@@ -197,8 +256,12 @@ def route_rows(soup: BeautifulSoup, page_url: str) -> tuple[list[dict], list[dic
             "sourceEvidence": {
                 "sourceHtmlSelector": '[data-route-row="true"]',
                 "sourceRouteUuid": uuid,
+                "sourceRouteUuidMethod": ("aria-describedby" if match else
+                                          "explicit_html_id_or_route_link"),
                 "sourceRoutePosition": position,
                 "lengthFromRouteMeta": length is not None,
+                "boltsFromExplicitRouteMeta": bolts is not None,
+                "pitchesFromExplicitRouteMeta": pitches is not None,
             },
             "reviewReasons": [] if valid_name else ["unidentifiable_route_name"],
         })
@@ -217,6 +280,13 @@ def parse_page(html: str, url: str, parent_url: str | None = None) -> dict:
     declared_sector_count = listed_count(soup, SECTOR_COUNT)
     routes, issues = route_rows(soup, url)
     _, point, point_method = location_from_page(html)
+    # Only source-declared structured metadata, never descriptions guessed.
+    rock_tag = soup.select_one("[data-rock-type]")
+    rock_value = (rock_tag.get("data-rock-type") or rock_tag.get_text(" ", strip=True)) if rock_tag else None
+    rock_reported = ROCK_TYPES.get(str(rock_value).strip().casefold()) if rock_value else None
+    bolting_tag = soup.select_one("[data-bolting-type]")
+    bolting_value = (bolting_tag.get("data-bolting-type") or bolting_tag.get_text(" ", strip=True)) if bolting_tag else None
+    bolting_reported = BOLTING_TYPES.get(str(bolting_value).strip().casefold()) if bolting_value else None
 
     if parent_url is None and depth != 1:
         raise ValueError("Only first-level root URLs may start a crawl")
@@ -249,6 +319,8 @@ def parse_page(html: str, url: str, parent_url: str | None = None) -> dict:
         "longitude": point["lon"] if point else None,
         "coordinateMethod": coordinate_method if point else None,
         "coordinateSourceNote": point_method,
+        "rockTypeReported": rock_reported,
+        "boltingTypeReported": bolting_reported,
         "sourceReportedRoutes": declared_route_count,
         "sourceReportedSectors": declared_sector_count,
         "sourceRouteRowsExtracted": len(routes),

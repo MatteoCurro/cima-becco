@@ -1,0 +1,99 @@
+name: Rocca Pendice source UUID fallback diagnostic (no draft publication)
+on:
+  push:
+    branches: [feat/climbing-facts-through-importers-20261130]
+    paths:
+      - .github/workflows/climbing-route-uuid-fallback-pilot-v1.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: climbing-source-route-uuid-fallback-pilot-v1
+  cancel-in-progress: false
+
+jobs:
+  probe-real-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check 'beautifulsoup4>=4.12,<5' 'requests>=2.31,<3'
+      - name: Visit one known crag once under robots + respectful spacing
+        run: |
+          set -euo pipefail
+          mkdir -p build/climbing-identity-probe
+          python -m scripts.import_cragguide_hierarchy_v1 \
+            --seed-root https://crag.guide/crags/rocca-pendice \
+            --max-pages 30 --spacing 0.9 \
+            --output build/climbing-identity-probe/source-checkpoint.json
+      - name: Publish ONLY numeric audit, never unresolved names/rows or HTML
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from collections import Counter
+          from pathlib import Path
+          src=json.loads(Path('build/climbing-identity-probe/source-checkpoint.json').read_text())
+          assert src['status']=='source_only_snapshot_complete'
+          records=src['records']
+          routes=[r for r in records.values() if r.get('kind')=='route']
+          stable=[r for r in routes if r.get('sourceRouteUuid')]
+          tentative=[r for r in routes if not r.get('sourceRouteUuid')]
+          recovered=[r for r in stable if r.get('sourceEvidence',{}).get('sourceRouteUuidMethod')=='explicit_html_id_or_route_link']
+          stats={
+              'pages':len(src['pages']),
+              'routesObserved':len(routes),
+              'routesWithSourceUuid':len(stable),
+              'routesWithFallbackUuid':len(recovered),
+              'routesWithoutUuid':len(tentative),
+              'unresolvedRowsWithVisibleNames':sum(bool(r.get('name')) for r in tentative),
+              'routesWithSourceLength':sum(r.get('lengthReportedM') is not None for r in routes),
+              'routesWithExplicitBolts':sum(r.get('boltsCountReported') is not None for r in routes),
+              'routesWithExplicitPitches':sum(r.get('pitchesReported') is not None for r in routes),
+              'notPublished':True,
+          }
+          assert src['seoIndexable'] is False and src['stats']['publishedCanonicalEntities']==0
+          assert stats['routesWithSourceUuid']+stats['routesWithoutUuid']==stats['routesObserved']
+          output=Path('build/climbing-identity-probe/numeric-audit-only.json')
+          output.write_text(json.dumps(stats,ensure_ascii=False,indent=2)+'\n')
+          print('ROUTE_IDENTITY_FALLBACK_SOURCE_AUDIT',stats)
+          PY
+      - name: Reconcile and save ONLY approved technical facts, never the unresolved rows
+        run: |
+          set -euo pipefail
+          python -m scripts.reconcile_cragguide_curated_stage_v1 \
+            --source build/climbing-identity-probe/source-checkpoint.json \
+            --output build/climbing-identity-probe/approved-only/approved-candidates-not-published.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('build/climbing-identity-probe/approved-only/approved-candidates-not-published.json')
+          d=json.loads(p.read_text())
+          rows=d['approvedCandidates']
+          route_bolts=[r for r in rows if r['kind']=='route' and r.get('boltsCountReported') is not None]
+          assert d['publicationEnabled'] is False and d['seoIndexable'] is False
+          assert all('reviewReasons' not in r and 'sourceEvidence' not in r for r in rows)
+          assert d['audit']['requiresPrivateReviewCount']>=1
+          print('APPROVED_SOURCE_BOLT_FACTS',len(route_bolts),
+                'approvedTotal',len(rows),
+                'pendingReviewCount',d['audit']['requiresPrivateReviewCount'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: climbing-route-id-fallback-approved-technical-facts-only
+          path: build/climbing-identity-probe/approved-only/approved-candidates-not-published.json
+          if-no-files-found: warn
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: climbing-route-id-fallback-counts-NO-PRIVATE-ROWS
+          path: build/climbing-identity-probe/numeric-audit-only.json
+          if-no-files-found: warn
+          retention-days: 14

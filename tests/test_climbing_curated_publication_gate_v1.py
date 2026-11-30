@@ -92,6 +92,27 @@ class TestPublicationGate(unittest.TestCase):
         self.assertIn("source_conflict",d.review_reasons[
             "cragguide:rocca-pendice/dinamiche/route-11"])
 
+    def test_sector_with_individual_route_facts_is_reviewed_not_published_as_sector(self):
+        for field, value in (
+            ("lengthReportedM", 24),
+            ("boltsCountReported", 9),
+            ("pitchesReported", 2),
+            ("gradeReported", "6a"),
+            ("sourceRouteUuid", "992f347a-c640-4b8c-ba8e-2506eb1778c8"),
+        ):
+            with self.subTest(field=field):
+                s=sector(**{field:value})
+                d=curated_publication_gate([site(),s,route()])
+                self.assertEqual(d.summary["approved"],1)
+                self.assertEqual(d.summary["review"],2)
+                self.assertIn("individual_route_facts_on_nonroute",
+                    d.review_reasons["cragguide:rocca-pendice/dinamiche"])
+                self.assertNotIn(s["sourceKey"], [x["id"] for x in d.public])
+        # A documented count of the routes CONTAINED by the sector is
+        # different from a grade, a 24-m route or nine bolts on the entity.
+        d=curated_publication_gate([site(),sector(sourceReportedRoutes=17),route()])
+        self.assertEqual(d.summary["approved"],3)
+
     def test_geo_missing_from_site_cannot_be_replaced_by_parking(self):
         result=curated_publication_gate([
             site(latitude=45.34,longitude=11.68,
