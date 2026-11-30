@@ -271,10 +271,10 @@ export function ClimbingCuratedPage(){
       {' '}<a href="/falesie/">Torna alle falesie</a>
     </main>
   </div>;
-  return <div className="cb-curated-page">
+  return <div className="cb-curated-page cb-tf-index-root">
     <SiteHeader sticky/>
-    <ExploreNavigation active="falesie"/>
-    <main className="cb-curated-shell">
+    <main className="cb-curated-shell cb-tf-index-column">
+      <ExploreNavigation active="falesie"/>
       <header className="cb-curated-hero">
         <span className="cb-curated-kicker">ATLANTE / ARRAMPICATA</span>
         <h1>Falesie</h1>
