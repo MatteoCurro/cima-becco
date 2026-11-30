@@ -6,6 +6,23 @@ import type { Map as MlMap, IControl } from 'maplibre-gl';
  * Non facciamo prefetch e rispettiamo le attribution dei fornitori.
  */
 export type MountainBasemap = 'topo' | 'satellite';
+export type MapTileProvider = 'openfreemap' | 'mapbox';
+// MapLibre remains the only rendering engine. Mapbox is a tile provider,
+// never a second renderer: switching it cannot remove selected route overlays.
+const MAPBOX_TOKEN = String(import.meta.env.VITE_MAPBOX_ACCESS_TOKEN || '').trim();
+const PROVIDER_KEY = 'cimabecco:tile-provider';
+export const hasMapboxTiles = Boolean(MAPBOX_TOKEN);
+export function preferredTileProvider(): MapTileProvider {
+  try {
+    const saved = localStorage.getItem(PROVIDER_KEY);
+    if(saved === 'openfreemap') return 'openfreemap';
+    if(saved === 'mapbox' && hasMapboxTiles) return 'mapbox';
+  } catch { /* Local storage is optional. */ }
+  return hasMapboxTiles ? 'mapbox' : 'openfreemap';
+}
+function saveTileProvider(provider: MapTileProvider): void {
+  try { localStorage.setItem(PROVIDER_KEY, provider); } catch { /* Optional. */ }
+}
 const STORAGE_KEY = 'cimabecco:basemap';
 const TOPO_SOURCE = 'cb-topo-tiles';
 const SAT_SOURCE = 'cb-satellite-tiles';
@@ -15,6 +32,10 @@ const ROADS_SOURCE = 'cb-satellite-transport-reference';
 const ROADS_LAYER = 'cb-satellite-transport';
 const LABELS_SOURCE = 'cb-satellite-places-reference';
 const LABELS_LAYER = 'cb-satellite-places';
+const MAPBOX_TOPO_SOURCE = 'cb-mapbox-outdoors-tiles';
+const MAPBOX_SAT_SOURCE = 'cb-mapbox-satellite-tiles';
+const MAPBOX_TOPO_LAYER = 'cb-mapbox-outdoors-base';
+const MAPBOX_SAT_LAYER = 'cb-mapbox-satellite-base';
 
 export function preferredBasemap(): MountainBasemap {
   try {
@@ -81,16 +102,41 @@ export function installMountainBasemap(map: MlMap, preferred: MountainBasemap = 
       layout:{visibility:preferred==='satellite'?'visible':'none'},
       paint:{'raster-fade-duration':0}});
   }
+  if (hasMapboxTiles) {
+    for (const [source,layer,style] of [
+      [MAPBOX_TOPO_SOURCE, MAPBOX_TOPO_LAYER, 'outdoors-v12'],
+      [MAPBOX_SAT_SOURCE, MAPBOX_SAT_LAYER, 'satellite-streets-v12'],
+    ] as const) {
+      if (map.getSource(source)) continue;
+      map.addSource(source,{
+        type:'raster',
+        tiles:['https://api.mapbox.com/styles/v1/mapbox/'+style+'/tiles/256/{z}/{x}/{y}?access_token='+encodeURIComponent(MAPBOX_TOKEN)],
+        tileSize:256,maxzoom:19,
+        attribution:'<a href="https://www.mapbox.com/about/maps/" target="_blank" rel="noopener noreferrer">© Mapbox</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a>',
+      });
+      map.addLayer({id:layer,type:'raster',source,
+        layout:{visibility:'none'},paint:{'raster-fade-duration':120}});
+    }
+  }
+  setMountainBasemap(map,preferred);
 }
 
-export function setMountainBasemap(map: MlMap, mode: MountainBasemap): void {
+export function setMountainBasemap(map: MlMap, mode: MountainBasemap,
+  provider: MapTileProvider = preferredTileProvider()): void {
   if (!map.getLayer(TOPO_LAYER) || !map.getLayer(SAT_LAYER)) return;
-  map.setLayoutProperty(TOPO_LAYER, 'visibility', mode === 'topo' ? 'visible' : 'none');
-  map.setLayoutProperty(SAT_LAYER, 'visibility', mode === 'satellite' ? 'visible' : 'none');
-  for(const reference of [ROADS_LAYER,LABELS_LAYER]) {
-    if(map.getLayer(reference))map.setLayoutProperty(reference,'visibility',mode==='satellite'?'visible':'none');
+  const useMapbox = provider === 'mapbox' && hasMapboxTiles;
+  map.setLayoutProperty(TOPO_LAYER,'visibility',!useMapbox && mode==='topo'?'visible':'none');
+  map.setLayoutProperty(SAT_LAYER,'visibility',!useMapbox && mode==='satellite'?'visible':'none');
+  for (const reference of [ROADS_LAYER,LABELS_LAYER]) {
+    if(map.getLayer(reference))
+      map.setLayoutProperty(reference,'visibility',!useMapbox && mode==='satellite'?'visible':'none');
   }
+  if(map.getLayer(MAPBOX_TOPO_LAYER))
+    map.setLayoutProperty(MAPBOX_TOPO_LAYER,'visibility',useMapbox && mode==='topo'?'visible':'none');
+  if(map.getLayer(MAPBOX_SAT_LAYER))
+    map.setLayoutProperty(MAPBOX_SAT_LAYER,'visibility',useMapbox && mode==='satellite'?'visible':'none');
   try { localStorage.setItem(STORAGE_KEY, mode); } catch { /* Preferenza facoltativa */ }
+  saveTileProvider(useMapbox ? 'mapbox' : 'openfreemap');
 }
 
 /** Un unico selettore per atlante e planner: non ricarica MapLibre o i marker. */
@@ -98,6 +144,7 @@ export class MountainBasemapControl implements IControl {
   private root: HTMLDivElement | null = null;
   private buttons: HTMLButtonElement[] = [];
   private current:MountainBasemap;
+  private provider:MapTileProvider = preferredTileProvider();
 
   constructor(initial:MountainBasemap=preferredBasemap()) { this.current=initial; }
 
@@ -118,12 +165,34 @@ export class MountainBasemapControl implements IControl {
       button.setAttribute('aria-label', tip);
       button.addEventListener('click', () => {
         this.current = mode;
-        setMountainBasemap(map, mode);
+        setMountainBasemap(map, mode, this.provider);
         this.sync();
       });
       this.buttons.push(button);
       root.appendChild(button);
     }
+    const sourceSwitch=document.createElement('div');
+    sourceSwitch.className='cb-map-provider-switch';
+    sourceSwitch.setAttribute('role','group');
+    sourceSwitch.setAttribute('aria-label','Fornitore cartografico');
+    for (const [provider,name] of [
+      ['openfreemap','OpenFreeMap'],['mapbox','Mapbox'],
+    ] as const) {
+      const button=document.createElement('button');
+      button.type='button';
+      button.dataset.provider=provider;
+      button.textContent=name;
+      button.disabled=provider==='mapbox'&&!hasMapboxTiles;
+      button.title=button.disabled?'Richiede VITE_MAPBOX_ACCESS_TOKEN pubblico':name+' · cambia fonte senza perdere i percorsi';
+      button.addEventListener('click',()=>{
+        this.provider=provider;
+        setMountainBasemap(map,this.current,provider);
+        this.sync();
+      });
+      this.buttons.push(button);
+      sourceSwitch.appendChild(button);
+    }
+    root.appendChild(sourceSwitch);
     this.root = root;
     this.sync();
     return root;
@@ -137,7 +206,9 @@ export class MountainBasemapControl implements IControl {
 
   private sync(): void {
     for (const button of this.buttons) {
-      const selected = button.dataset.basemap === this.current;
+      const selected = button.dataset.basemap
+        ? button.dataset.basemap === this.current
+        : button.dataset.provider === this.provider;
       button.classList.toggle('is-active', selected);
       button.setAttribute('aria-pressed', String(selected));
     }
