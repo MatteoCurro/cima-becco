@@ -39,7 +39,7 @@ export function ClimbingTopoEditorV2({photo,routes,userId,onDone}:{
   const [mode,setMode]=useState<TopoCanvasMode>('draw');
   const [marker,setMarker]=useState<TopoMarker>(null);
   const [dotted,setDotted]=useState(false);
-  const [smooth,setSmooth]=useState(false);
+  const [smooth,setSmooth]=useState(true);
   const [insertAfter,setInsertAfter]=useState(false);
   const [selectedIndex,setSelectedIndex]=useState<number|null>(null);
   const [revisions,setRevisions]=useState<MyTopoRevision[]|null>(null);
@@ -146,7 +146,13 @@ export function ClimbingTopoEditorV2({photo,routes,userId,onDone}:{
     const snapped=snapTopoPoint({...position,marker,dottedNext:dotted,curveNext:smooth,
       segmentId},anchors);
     const index=insertAfter&&selectedIndex!==null?selectedIndex+1:points.length;
-    update(doc=>insertTopoPoint(doc,snapped,index));
+    update(doc=>{
+      const inserted=insertTopoPoint(doc,snapped,index);
+      // curveNext belongs to the segment START. Enabling smooth curves
+      // must also soften the segment ending at the newly inserted point.
+      return smooth&&index>0?
+        editTopoPoint(inserted,index-1,{curveNext:true}):inserted;
+    });
     setSelectedIndex(index);
   };
   const move=(index:number,position:{x:number;y:number})=>{

@@ -85,6 +85,7 @@ describe('M3 photographic authoring integration and isolation',()=>{
     render(<ClimbingTopoEditorV2 photo={photo} routes={routes}
       userId="account-1" onDone={()=>{}}/>);
     await screen.findByTestId('point-count');
+    expect((screen.getByLabelText('Curve morbide') as HTMLInputElement).checked).toBe(true);
     fireEvent.click(screen.getByRole('button',{name:'Simula tap sulla foto'}));
     fireEvent.click(screen.getByRole('button',{name:/Annulla/}));
     expect(screen.getByTestId('point-count').textContent).toBe('2');
@@ -95,8 +96,9 @@ describe('M3 photographic authoring integration and isolation',()=>{
     expect(calls.save.mock.calls[0][0]).toMatchObject({
       schema:'cimabecco.climbing-photo-topo-draft.v2',
       routeId:'cragguide:via-uno',commonsFile:'Parete_Nord.jpg',
-      points:[{x:.1,y:.9},{x:.7,y:.1},{x:.4,y:.65}],
+      points:[{x:.1,y:.9},{x:.7,y:.1},{x:.4,y:.65,curveNext:true}],
     });
+    expect(calls.save.mock.calls[0][0].points[1].curveNext).toBe(true);
     expect(calls.save.mock.calls[0][1]).toBe(0);
     expect(await screen.findByText(/revisione 1/)).not.toBeNull();
   });

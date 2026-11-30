@@ -12,6 +12,7 @@ import {AuthModal} from './AuthModal';
 import {buildClimbingPermalinks} from '../lib/climbingPermalinks.mjs';
 import {loadApprovedTopos,commonsPhotoSrc,type ApprovedTopoCatalog} from '../lib/climbingPhotoTopos';
 import {loadClimbingRouteGeo,type VerifiedClimbingRouteGeoCatalog} from '../lib/climbingRouteGeo';
+import {loadClimbingApproaches,type ClimbingApproachesCatalog} from '../lib/climbingApproachGeometry';
 import {loadAlpinePlaces,type AlpinePlace} from '../lib/alpinePlaces';
 import {straightLineKm} from '../lib/nearbyAtlas';
 import {climbingGradeBucketKey,gradeDistributionByScale} from '../lib/climbingDossierMetrics';
@@ -40,6 +41,7 @@ export function ClimbingCuratedPage(){
   const [topos,setTopos]=useState<ApprovedTopoCatalog|null>(null);
   const [covers,setCovers]=useState<ApprovedClimbingCovers|null>(null);
   const [routeGeo,setRouteGeo]=useState<VerifiedClimbingRouteGeoCatalog|null>(null);
+  const [approaches,setApproaches]=useState<ClimbingApproachesCatalog|null>(null);
   const [communitySites,setCommunitySites]=useState<ClimbingState[]>([]);
   const [communityLoaded,setCommunityLoaded]=useState(false);
   const [communityPickEnabled,setCommunityPickEnabled]=useState(false);
@@ -87,6 +89,12 @@ export function ClimbingCuratedPage(){
     void loadClimbingRouteGeo().then(result=>{if(active)setRouteGeo(result);})
       .catch(()=>{if(active)setRouteGeo(null);});
     return()=>{active=false;};
+  },[]);
+  useEffect(()=>{
+    let live=true;
+    void loadClimbingApproaches().then(data=>{if(live)setApproaches(data);})
+      .catch(()=>{if(live)setApproaches(null);});
+    return()=>{live=false;};
   },[]);
   const rows=catalog?.records??[];
   const byId=useMemo(()=>new Map(rows.map(r=>[r.id,r])),[rows]);
@@ -249,7 +257,7 @@ export function ClimbingCuratedPage(){
   if(selected)return <div className="cb-curated-page"><SiteHeader sticky/>
     <ExploreNavigation active="falesie"/>
     <ClimbingCuratedDossier catalog={catalog!} selected={selected} links={links}
-      topos={topos} routeGeo={routeGeo}
+      topos={topos} routeGeo={routeGeo} approaches={approaches}
       cover={coverBySite.get(links.byRecord.get(selected.id)?.siteId??'')}/>
   </div>;
   if(communitySelected)return <div className="cb-curated-page">

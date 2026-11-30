@@ -28,14 +28,38 @@ import {peaksInView} from '../lib/worldPeaks';
 import type {Venue} from '../types';
 import {straightLineKm} from '../lib/nearbyAtlas';
 import {sectorColor,verifiedSectorEnvelope,type VerifiedRoutePoint} from '../lib/climbingSectorEnvelopes';
-import type {VerifiedClimbingRouteGeoCatalog} from '../lib/climbingRouteGeo';
+import {verifiedRouteGeoForSite,type VerifiedClimbingRouteGeoCatalog} from '../lib/climbingRouteGeo';
+import {resolveCuratedClimbingFact,climbingContextHint,
+  type ResolvedClimbingFact} from '../lib/climbingFactContext';
+import {approvedApproachesForSite,type ClimbingApproachesCatalog} from '../lib/climbingApproachGeometry';
 import './climbingCuratedDossier.css';
 
 type Links=ReturnType<typeof buildClimbingPermalinks>;
 type Props={catalog:CuratedClimbingCatalog;selected:CuratedClimbingRow;links:Links;
   topos:ApprovedTopoCatalog|null;routeGeo:VerifiedClimbingRouteGeoCatalog|null;
-  cover?:ApprovedClimbingCover};
+  approaches?:ClimbingApproachesCatalog|null;cover?:ApprovedClimbingCover};
 const NO_DETAIL_PLACES:AlpinePlace[]=[];
+/** Compact per-field provenance, not a second bibliography. */
+function ClimbingSourceFact({fact,communityValue,limit,unit=''}:{
+  fact:ResolvedClimbingFact;communityValue?:string|null;limit?:string;unit?:string;
+}){
+  const value=communityValue??fact.value;
+  if(value===null)return null;
+  const community=communityValue!=null;
+  const origin=community?'Revisione community approvata':
+    climbingContextHint(fact);
+  const provider=community?'Community':
+    fact.source?.sourceProvider==='osm'?'OpenStreetMap':
+    fact.source?.sourceProvider==='cragguide'?'CragGuide':
+    fact.source?.sourceProvider||'Fonte G1';
+  return <span className="cb-climb-fact-provenance">
+    <strong>{String(value)}{unit}</strong>
+    <small>{origin}{fact.source&&!community?' · '+provider:''}
+      {limit?' · '+limit:''}
+      {' '}<a href="/fonti-e-crediti/" aria-label="Consulta le fonti e i crediti">Fonti</a>
+    </small>
+  </span>;
+}
 const fmt=(n:number)=>n.toLocaleString('it-IT');
 function Grade({value,scale,displayScale=null}:{value:string|null|undefined;
  scale?:string|null;displayScale?:ClimbingGradeScale|null}){
@@ -146,7 +170,7 @@ function Nearby({point,towns,refuges,summits}:{point:{lat:number;lng:number}|nul
     <small className="cb-climb-detail-footnote">Le distanze sono in linea d'aria, non certificano la presenza di sentieri di accesso.</small>
   </div>;
 }
-export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topos,routeGeo,cover}:Props){
+export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topos,routeGeo,approaches=null,cover}:Props){
   const [approvedState,setApprovedState]=useState<ClimbingState|null>(null);
   const [coordinatePicking,setCoordinatePicking]=useState(false);
   const [proposedPoint,setProposedPoint]=useState<{lat:number;lng:number}|null>(null);
@@ -240,8 +264,34 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
     };
   },[]);
   const byId=useMemo(()=>new Map(catalog.records.map(r=>[r.id,r])),[catalog.records]);
+  // The G1 provenance is read from the immutable source record, never
+  // retroactively assigned to a separate community-approved correction.
+  const rockFact=useMemo(()=>resolveCuratedClimbingFact(
+    baseSelected,catalog.records,'rockTypeReported'),
+    [baseSelected,catalog.records]);
+  const boltingFact=useMemo(()=>resolveCuratedClimbingFact(
+    baseSelected,catalog.records,'boltingTypeReported'),
+    [baseSelected,catalog.records]);
+  const orientationFact=useMemo(()=>resolveCuratedClimbingFact(
+    baseSelected,catalog.records,'orientationReported'),
+    [baseSelected,catalog.records]);
+  const accessFact=useMemo(()=>resolveCuratedClimbingFact(
+    baseSelected,catalog.records,'accessReported'),
+    [baseSelected,catalog.records]);
+  const lengthFact=useMemo(()=>resolveCuratedClimbingFact(
+    baseSelected,catalog.records,'lengthReportedM'),
+    [baseSelected,catalog.records]);
+  const pitchesFact=useMemo(()=>resolveCuratedClimbingFact(
+    baseSelected,catalog.records,'pitchesReported'),
+    [baseSelected,catalog.records]);
+  const boltCountFact=useMemo(()=>resolveCuratedClimbingFact(
+    baseSelected,catalog.records,'boltsCountReported'),
+    [baseSelected,catalog.records]);
   const link=links.byRecord.get(selected.id);
   const site=link?byId.get(link.siteId):undefined;
+  const siteApproaches=useMemo(()=>
+    approvedApproachesForSite(approaches,site?.id??'',catalog.records),
+    [approaches,site?.id,catalog.records]);
   const children=useMemo(()=>climbingChildren(selected.id,catalog.records),
     [catalog.records,selected.id]);
   const routes=useMemo(()=>selected.kind==='route'?[selected]:children.filter(r=>r.kind==='route'),
@@ -284,8 +334,11 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
     typeof approvedState.facts.latitude==='number'&&
     typeof approvedState.facts.longitude==='number'
     ?{lat:approvedState.facts.latitude,lng:approvedState.facts.longitude}:null;
-  const geoPoints=useMemo(()=>routeGeo?.points.filter(p=>routes.some(r=>r.id===p.routeId) &&
-    byId.get(p.routeId)?.kind==='route')??[],[routeGeo,routes,byId]);
+  const geoPoints=useMemo(()=>{
+    const routeIds=new Set(routes.map(route=>route.id));
+    return verifiedRouteGeoForSite(routeGeo,site?.id??'',catalog.records)
+      .filter(point=>routeIds.has(point.routeId));
+  },[routeGeo,site?.id,catalog.records,routes]);
   const mapped=useMemo<NaturalMapPoint[]>(()=>[
     ...[selected,...sectors].filter(r=>r.kind!=='route'&&independentlyMapped(r))
       .map(r=>({slug:r.id,name:r.name,lat:r.point!.lat,lng:r.point!.lon,
@@ -353,8 +406,12 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
   },[hovered,mapped,byId]);
   useEffect(()=>{if(coordinatePicking)setSidebarMode('map');},[coordinatePicking]);
   const kind=selected.kind==='site'?'FALESIA':selected.kind==='route'?'VIA':'SETTORE';
-  const rock=selected.rockTypeReported||site?.rockTypeReported;
-  const bolts=selected.boltingTypeReported||site?.boltingTypeReported;
+  const reviewedRock=approvedState?.facts.rockTypeReported;
+  const reviewedBolting=approvedState?.facts.boltingTypeReported;
+  const reviewedOrientation=approvedState?.facts.orientation;
+  const reviewedAccess=approvedState?.facts.accessNotes;
+  const rock=reviewedRock!=null?String(reviewedRock):rockFact.value;
+  const bolts=reviewedBolting!=null?String(reviewedBolting):boltingFact.value;
   useEffect(()=>{setGrade('all');setRangeScale('all');setRangeMin('');setRangeMax('');
     setSearch('');setLimit(150);setHovered(null);},[selected.id]);
   return <div className="cb-climb-dossier-g1">
@@ -391,6 +448,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
             <h2>La parete, dall'alto.</h2>
             {mapSelection?<AlpineAtlasMap places={NO_DETAIL_PLACES} kind="borgo"
               selectedPoint={mapSelection} naturalPoints={mapped} illustrativeRegions={sectorZones}
+              climbingApproaches={siteApproaches}
               fitNaturalPoints={geoPoints.length>1} maxFitNaturalZoom={18} initialPointZoom={16}
               onCoordinatePick={coordinatePicking?(point)=>{
                 setProposedPoint(point);setCoordinatePicking(false);
@@ -402,7 +460,12 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
               onNaturalHover={slug=>setHovered(slug&&byId.has(slug)?slug:null)}
               caption={'Punti documentati di '+selected.name} height="min(58vh, 630px)"/>:
               <p>Posizione geografica non ancora verificata.</p>}
-            <p className="cb-climb-map-note">{geoPoints.length>0?
+            <p className="cb-climb-map-note">
+              {siteApproaches.length?
+                <>In turchese tratteggiato: {siteApproaches.length} accessi geometrici
+                  documentati da OSM, senza garanzia di percorribilità o apertura attuale. </>:
+                <>Nessuna geometria d'accesso espressamente verificata per questa falesia. </>}
+              {geoPoints.length>0?
               <>Sono visibili {fmt(geoPoints.length)} punti di vie da nodi OSM riconciliati; le aree colorate dei settori sono indicative e non delimitano la parete. </>:
               <>Non sono ancora disponibili coordinate individuali verificate per le vie di questa scheda. </>}
               Le coordinate community revisionate sono distinte dai punti OSM accertati. Mostriamo solo coordinate con provenienza:
@@ -473,17 +536,54 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
          {displayScale&&<p className="cb-climb-result-count">Le conversioni sono indicative. Il grado originale rimane conservato e consultabile.</p>}
 
         <DetailFacts rows={[
-          ...(rock?[{label:'Tipo di roccia',value:rock}]:[]),
+          ...(rock?[{label:rockFact.status==='inherited_context'?
+            'Roccia nel contesto della falesia':'Tipo di roccia',
+            value:<ClimbingSourceFact fact={rockFact}
+              communityValue={reviewedRock!=null?String(reviewedRock):null}/> }]:[]),
           ...(selected.kind==='route'&&selected.gradeReported?[{label:'Grado',value:<Grade value={selected.gradeReported} scale={selected.gradeSystemReported} displayScale={displayScale}/>}]:[]),
-          ...(selected.kind==='route'&&selected.lengthReportedM!=null?[{label:'Lunghezza',value:selected.lengthReportedM+' m'}]:[]),
-          ...(selected.kind==='route'&&selected.pitchesReported!=null?[{label:'Tiri',value:String(selected.pitchesReported)}]:[]),
-          ...(selected.kind==='route'&&selected.boltsCountReported!=null?[{label:'Spit riportati',value:String(selected.boltsCountReported)}]:[]),
-          ...(selected.kind!=='route'&&bolts?[{label:'Chiodatura',value:bolts}]:[]),
+          ...(selected.kind==='route'&&selected.lengthReportedM!=null?[{
+            label:'Lunghezza',value:<ClimbingSourceFact fact={lengthFact} unit=" m"
+              communityValue={approvedState?.facts.lengthReportedM!=null?
+                String(approvedState.facts.lengthReportedM):null}/>,
+          }]:[]),
+          ...(selected.kind==='route'&&selected.pitchesReported!=null?[{
+            label:'Tiri',value:<ClimbingSourceFact fact={pitchesFact}
+              communityValue={approvedState?.facts.pitchesReported!=null?
+                String(approvedState.facts.pitchesReported):null}/>,
+          }]:[]),
+          ...(selected.kind==='route'&&selected.boltsCountReported!=null?[{
+            label:'Spit riportati',value:<ClimbingSourceFact fact={boltCountFact}
+              communityValue={approvedState?.facts.boltsCountReported!=null?
+                String(approvedState.facts.boltsCountReported):null}
+              limit="Non equivale ai rinvii consigliati"/>,
+          }]:[]),
+          ...(selected.kind!=='route'&&bolts?[{
+            label:boltingFact.status==='inherited_context'?
+              'Chiodatura nel contesto della zona':'Chiodatura',
+            value:<ClimbingSourceFact fact={boltingFact}
+              communityValue={reviewedBolting!=null?String(reviewedBolting):null}
+              limit="Non certifica lo stato delle protezioni"/>,
+          }]:[]),
+          ...(orientationFact.value!==null||reviewedOrientation!=null?[{
+            label:orientationFact.status==='inherited_context'&&reviewedOrientation==null?
+              'Orientamento della zona':'Orientamento dichiarato',
+            value:<ClimbingSourceFact fact={orientationFact}
+              communityValue={reviewedOrientation!=null?String(reviewedOrientation):null}/>,
+          }]:[]),
+          ...(accessFact.value!==null||reviewedAccess!=null?[{label:'Accesso riportato',
+            value:<ClimbingSourceFact fact={accessFact}
+              communityValue={reviewedAccess!=null?String(reviewedAccess):null}
+              limit="Non garantisce accesso consentito o percorribile"/> }]:[]),
           ...(selected.kind!=='route'&&length?[{label:'Lunghezza media',value:length.average+' m ('+length.measured+' vie misurate)'}]:[]),
           ...(site&&site.id!==selected.id?[{label:'Falesia',value:<a href={links.byRecord.get(site.id)?.path}>{site.name}</a>}]:[]),
           ...(parent&&parent.id!==site?.id?[{label:'Settore',value:<a href={links.byRecord.get(parent.id)?.path}>{parent.name}</a>}]:[]),
         ]}/>
-        <p className="cb-climb-detail-footnote">Mostriamo soltanto informazioni documentate: un dato mancante non equivale a zero.</p>
+        <p className="cb-climb-detail-footnote">Mostriamo soltanto informazioni
+          documentate: un dato mancante non equivale a zero. I dati ereditati
+          descrivono il contesto della parete, mai la via specifica.
+          {accessFact.status==='unknown'&&reviewedAccess==null&&
+             ' Non abbiamo un accesso verificato per questa entità.'}
+        </p>
       </section>
       {approvedState&&<section className="cb-climb-community-approved" aria-label="Revisione approvata">
         <strong>Correzioni approvate dalla community · versione {approvedState.version}</strong>

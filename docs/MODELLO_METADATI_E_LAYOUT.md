@@ -540,6 +540,58 @@ o copiare codice GPL/AGPL dai riferimenti OSS. UI responsive senza
 doppio scrolling; aria-label sui marker e comandi di tastiera; immagini
 solo autorizzate con fonte e licenza persistenti.
 
+### M4 — fonte per campo, contesto ereditato e GIS verificato (30/11/2026)
+
+**Contratto per attributo:** `explicit` (valore proprio con `factProvenance`),
+`inherited_context` (valore fonte di un antenato G1 indicato per ID/nome/tipo)
+oppure `unknown` (valore assente). Metadati della fonte:
+`sourceProvider`, `sourceUrl`, `sourceEntityId`, `method`, URL di riscontro
+opzionali, data `observedAt` e `sourceLicense` se documentati.
+La presentazione di un attributo ereditato deve sempre qualificarsi come
+**contesto di falesia/settore, non fatto individuale**. Gli originali G1
+non si sovrascrivono; gli aggiornamenti community hanno origine distinta.
+
+**Ereditarietà consentita:** la roccia/litologia e l'orientamento **della
+parete/zona** possono essere presentati come contesto del discendente.
+Indicazioni generali di chiodatura possono essere contesto soltanto per
+falesie/settori, mai prova della protezione sulla via. Un valore esplicito
+del figlio prevale sul contesto. È vietato attribuire automaticamente alla
+via **grado, lunghezza, numero spit, rinvii, pitch, soste, chiodatura,
+posizione d'attacco, condizioni o permesso d'accesso** del suo antenato.
+`null` non equivale a zero e una fonte mancante non diventa verificata
+per prossimità. Dati di accesso del padre non confermano accesso consentito
+alla singola via. Le note community approvate sono marcate separatamente
+dalla fonte G1.
+
+**GIS distinti per semantica:**
+- `verifiedSectorEnvelope` descrive un *inviluppo illustrativo*
+  `geometryStatus=illustrative_computed`, `boundaryVerified=false`,
+  `sourcePointMethod=independently_verified_route_nodes` e
+  `evidenceRouteIds[]`. Minimo **tre vie distinte con punti georeferenziati
+  e indipendenti**, senza outlier. Non interpretare il poligono come limite
+  ufficiale di proprietà/settore né come perimetro di sicurezza.
+- `climbing-approach-verified-v1.json` è un **manifest facoltativo G1**,
+  mantenuto separato da vie e tracciati fotografici. Ogni linea ha
+  `id=osm:way:*`, `siteId`, eventuale `sectorId` verificato come
+  discendente, `geometry=LineString` WGS84 GeoJSON [longitudine,
+  latitudine], `sourceTag=path=climbing_access`, URL way originale,
+  `proofOfSiteMatch` verificato, `reviewedAt`, licenza ODbL e
+  `accessAssured=false`, `isOfficialTrail=false`.
+  Un sentiero comune `highway=path`, una linea di arrampicata OSM
+  `climbing=route`, la coincidenza di coordinate o un collegamento
+  al sito non dimostrato **non** bastano. Senza manifest G1 la mappa
+  non renderizza nessuna geometria d'accesso.
+- La mappa MapLibre resta quella condivisa, con layer separati per
+  linee d'accesso documentate (turchese tratteggiato), punti via originali
+  e inviluppi di settore illustrativi. Non dichiarare percorso ufficiale,
+  sicuro o aperto, e non instradare automaticamente verso le vie.
+
+Il dettaglio usa `ClimbingSourceFact` per qualificare campo e origine
+senza creare layout divergenti e rimanda al repertorio centralizzato
+`/fonti-e-crediti/`. Lo schema e il parser G1 sono additive-only:
+nuovi campi orientamento/accesso richiedono provenienza verificata e
+**nessun** backfill inventato dei manifest precedenti.
+
 ## 17. Via multipitch e via alpinistica
 
 Include tutti i campi della via monotiro più:

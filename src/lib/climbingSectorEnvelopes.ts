@@ -5,6 +5,10 @@
 export type VerifiedRoutePoint={routeId:string;sectorId:string;lat:number;lng:number;verified:true};
 export type IllustrativeSectorRegion={
   slug:string;name:string;color:string;
+  /** Analytical visualization only; NEVER a real sector boundary. */
+  geometryStatus:'illustrative_computed';boundaryVerified:false;
+  sourcePointMethod:'independently_verified_route_nodes';
+  evidenceRouteIds:string[];
   geometry:{type:'Polygon';coordinates:number[][][]};
 };
 const PALETTE=['#e2a44d','#6a9f89','#91afd8','#ba8dab','#d28b7a','#b7ac65','#63a9aa'];
@@ -50,6 +54,7 @@ export function verifiedSectorEnvelope(
   const distinct=new Map(verified.map(p=>[p.lat+','+p.lng,p]));
   if(distinct.size<3)return null;
   const all=[...distinct.values()];
+  if(new Set(all.map(p=>p.routeId)).size<3)return null;
   const avgLat=all.reduce((n,p)=>n+p.lat,0)/all.length;
   const avgLon=all.reduce((n,p)=>n+p.lng,0)/all.length;
   const lonScale=111200*Math.max(.1,Math.cos(avgLat*Math.PI/180));
@@ -87,5 +92,8 @@ export function verifiedSectorEnvelope(
   if(!ring.length)return null;
   const coords=ring.map(p=>[avgLon+p[0]/lonScale,avgLat+p[1]/111200]);
   coords.push(coords[0]);
-  return {slug:id,name,color,geometry:{type:'Polygon',coordinates:[coords]}};
+  return {slug:id,name,color,geometryStatus:'illustrative_computed',
+    boundaryVerified:false,sourcePointMethod:'independently_verified_route_nodes',
+    evidenceRouteIds:all.map(p=>p.routeId).sort(),
+    geometry:{type:'Polygon',coordinates:[coords]}};
 }

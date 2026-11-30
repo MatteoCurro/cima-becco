@@ -12,6 +12,7 @@ import { atlasCameraFrame, type AtlasCameraFrame } from '../map/atlasCamera';
 import { addAlpinePlaceLayers, alpinePlacesGeoJSON } from '../map/alpineOverlays';
 import type { AlpinePlace } from '../lib/alpinePlaces';
 import type {IllustrativeSectorRegion} from '../lib/climbingSectorEnvelopes';
+import type {ClimbingApproachLine} from '../lib/climbingApproachGeometry';
 import type { AlpineWaterPoint } from '../lib/alpineWater';
 import { potabilityLabel } from '../lib/alpineWater';
 import { waterDisplayName, waterKindLabel } from '../lib/waterPresentation';
@@ -35,6 +36,15 @@ export interface NaturalSourceLine {
 const NO_NATURAL_LINES:NaturalSourceLine[]=[];
 const NO_NATURAL_POINTS:NaturalMapPoint[]=[];
 const NO_SECTOR_REGIONS:IllustrativeSectorRegion[]=[];
+const NO_CLIMBING_APPROACHES:ClimbingApproachLine[]=[];
+function approvedClimbingApproachesGeoJSON(lines:readonly ClimbingApproachLine[]){
+  return {type:'FeatureCollection' as const,
+    features:lines.map(line=>({type:'Feature' as const,
+      properties:{slug:line.id,name:line.name,sourceUrl:line.sourceUrl,
+        status:'source_reported_not_access_assured'},
+      geometry:line.geometry,
+    }))};
+}
 function sectorRegionsGeoJSON(regions:readonly IllustrativeSectorRegion[]){
   return {type:'FeatureCollection' as const,
     features:regions.map(r=>({type:'Feature' as const,
@@ -92,6 +102,8 @@ interface Props {
   naturalPoints?:NaturalMapPoint[];
   /** Visual envelopes ONLY from independently verified route points; never real boundaries. */
   illustrativeRegions?:IllustrativeSectorRegion[];
+  /** M4: separately reviewed original OSM access lines; NOT walking directions. */
+  climbingApproaches?:ClimbingApproachLine[];
   /** G0 original OSM route lines. Do not treat a geometry as separate pitches. */
   naturalSourceLines?:NaturalSourceLine[];
   /** Optional source-line action; a line is NOT a validated trail or ferrata. */
@@ -152,7 +164,7 @@ function navigateToFrame(map:MapLibreMap,frame:AtlasCameraFrame,resetZoom=false)
     map.fitBounds(frame.bounds,{padding:frame.padding,maxZoom:frame.maxZoom,duration:400});
   }
 }
-export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,illustrativeRegions=NO_SECTOR_REGIONS,naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,maxFitNaturalZoom=14,initialPointZoom=13,onNaturalSelect,onNaturalHover,onCoordinatePick,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=NO_WATER,selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap=preferredBasemap(),highlightedNaturalSlug=null}:Props) {
+export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,illustrativeRegions=NO_SECTOR_REGIONS,climbingApproaches=NO_CLIMBING_APPROACHES,naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,maxFitNaturalZoom=14,initialPointZoom=13,onNaturalSelect,onNaturalHover,onCoordinatePick,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=NO_WATER,selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap=preferredBasemap(),highlightedNaturalSlug=null}:Props) {
   const container=useRef<HTMLDivElement>(null);
   const mapRef=useRef<MapLibreMap | null>(null);
   const onSelectRef=useRef(onSelect);
@@ -161,6 +173,8 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,illu
   placesRef.current=places;
   const naturalRef=useRef(naturalPoints);naturalRef.current=naturalPoints;
   const regionsRef=useRef(illustrativeRegions);regionsRef.current=illustrativeRegions;
+  const climbingApproachesRef=useRef(climbingApproaches);
+  climbingApproachesRef.current=climbingApproaches;
   const naturalSourceLinesRef=useRef(naturalSourceLines);
   naturalSourceLinesRef.current=naturalSourceLines;
   const naturalSourceSelectRef=useRef(onNaturalSourceLineSelect);
@@ -276,6 +290,30 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,illu
       });
       map.on('mouseleave','cb-atlas-original-climbing-lines',()=>{
         map.getCanvas().style.cursor='';
+      });
+      // M4: original, independently reviewed climbing-access ways only.
+      // No source line may be computed from a route node or parent crag pin.
+      map.addSource('cb-climbing-approved-approaches',{type:'geojson',
+        data:approvedClimbingApproachesGeoJSON(climbingApproachesRef.current)});
+      map.addLayer({id:'cb-climbing-approved-approaches-line',type:'line',
+        source:'cb-climbing-approved-approaches',
+        paint:{'line-color':'#159ca5','line-width':3.5,
+          'line-opacity':0.92,'line-dasharray':[2,2]}});
+      map.on('click','cb-climbing-approved-approaches-line',event=>{
+        const slug=event.features?.[0]?.properties?.slug;
+        if(typeof slug!=='string')return;
+        const line=climbingApproachesRef.current.find(l=>l.id===slug);
+        if(!line)return;
+        const node=document.createElement('div');
+        const title=document.createElement('strong');title.textContent=line.name;
+        const info=document.createElement('p');
+        info.textContent='Traccia originale OSM documentata. Non certifica accessibilità, sicurezza o percorribilità.';
+        const link=document.createElement('a');
+        link.href=line.sourceUrl;link.rel='noopener noreferrer';
+        link.target='_blank';link.textContent='Verifica la fonte OSM';
+        node.append(title,info,link);
+        new Popup({closeButton:true,maxWidth:'270px'})
+          .setLngLat(event.lngLat).setDOMContent(node).addTo(map);
       });
       // Decorative zones are NOT measured sectors and never generated from a single site pin.
       map.addSource('cb-climbing-illustrative-zones',{type:'geojson',
@@ -438,6 +476,8 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,illu
       (map.getSource('cb-atlas-natural') as GeoJSONSource).setData(naturalPointsGeoJSON(naturalRef.current));
       (map.getSource('cb-climbing-illustrative-zones') as GeoJSONSource)
         .setData(sectorRegionsGeoJSON(regionsRef.current));
+      (map.getSource('cb-climbing-approved-approaches') as GeoJSONSource)
+        .setData(approvedClimbingApproachesGeoJSON(climbingApproachesRef.current));
       (map.getSource('cb-atlas-original-climbing-lines') as GeoJSONSource)
         .setData(naturalSourceLinesGeoJSON(naturalSourceLinesRef.current));
       (map.getSource('cb-atlas-nearby-routes') as GeoJSONSource).setData(routeGeometry(routes));
@@ -465,6 +505,11 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,illu
     (map.getSource('cb-climbing-illustrative-zones') as GeoJSONSource | undefined)
       ?.setData(sectorRegionsGeoJSON(illustrativeRegions));
   },[illustrativeRegions,ready]);
+  useEffect(()=>{
+    const map=mapRef.current;if(!map||!ready)return;
+    (map.getSource('cb-climbing-approved-approaches') as GeoJSONSource | undefined)
+      ?.setData(approvedClimbingApproachesGeoJSON(climbingApproaches));
+  },[climbingApproaches,ready]);
 
   useEffect(()=>{
     const map=mapRef.current;

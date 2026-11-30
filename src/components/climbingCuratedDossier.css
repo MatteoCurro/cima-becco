@@ -225,3 +225,12 @@
     grid-template-columns:repeat(2,minmax(0,1fr))
   }
 }
+
+/* M4: provenance lives within the existing shared facts hierarchy; no extra cards. */
+.cb-climb-fact-provenance{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+.cb-climb-fact-provenance>strong{font-size:inherit;font-weight:700;overflow-wrap:anywhere}
+.cb-climb-fact-provenance>small{font-size:10px;line-height:1.55;color:#5a7266;
+  font-weight:550;overflow-wrap:anywhere}
+.cb-climb-fact-provenance>small a{color:#1c6248;font-weight:750;
+  text-decoration:underline;text-underline-offset:2px}
+.cb-climb-fact-provenance>small a:focus-visible{outline:2px solid #d4005e;outline-offset:3px}

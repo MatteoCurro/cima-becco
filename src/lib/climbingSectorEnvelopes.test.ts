@@ -16,6 +16,10 @@ describe('illustrative climbing sectors',()=>{
     const shape=verifiedSectorEnvelope('sector:1','Parete',[a,b,c],sectorColor(0));
     expect(shape?.slug).toBe('sector:1');
     expect(shape?.geometry.type).toBe('Polygon');
+    expect(shape?.geometryStatus).toBe('illustrative_computed');
+    expect(shape?.boundaryVerified).toBe(false);
+    expect(shape?.sourcePointMethod).toBe('independently_verified_route_nodes');
+    expect(shape?.evidenceRouteIds).toEqual(['osm:node:1','osm:node:2','osm:node:3']);
     const ring=shape!.geometry.coordinates[0];
     expect(ring.length).toBeGreaterThan(6);
     expect(ring.at(0)).toEqual(ring.at(-1));
@@ -32,6 +36,10 @@ describe('illustrative climbing sectors',()=>{
     };
     expect([a,b,c].every(p=>isInside(p.lat,p.lng))).toBe(true);
     expect(sectorColor(0)).not.toBe(sectorColor(1));
+  });
+  it('never draws a sector polygon from multiple coordinates of just one route',()=>{
+    const sameRoute=[a,b,c].map(p=>({...p,routeId:'osm:node:1'}));
+    expect(verifiedSectorEnvelope('sector:1','Parete',sameRoute,sectorColor(0))).toBeNull();
   });
   it('rejects points with geographic outliers instead of inflating a boundary',()=>{
     const bad=point('osm:node:4','sector:1',48.0,11.8);
