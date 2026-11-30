@@ -116,7 +116,10 @@ jobs:
             assert k.get('sector',0)>=15, k
             assert k.get('route',0)>=120, k
             assert d['stats']['pendingPages']==0, d['stats']
-            assert all(x.get('sourceRouteUuid') for x in d['records'].values() if x['kind']=='route')
+            assert all(x.get('sourceRouteUuid') for x in d['records'].values()
+                       if x['kind']=='route' and x.get('identityConfirmed'))
+            assert any(x.get('sourceRouteUuid') is None and not x.get('identityConfirmed')
+                       for x in d['records'].values() if x['kind']=='route')
           print('SOURCE_ONLY_VERIFIED',d['stats'])
           PY
       - uses: actions/upload-artifact@v4
