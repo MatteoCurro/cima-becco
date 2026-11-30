@@ -202,8 +202,8 @@ export function NaturalFeaturePage(){
   usePageTitle((current?current.name:'Passi di montagna')+' · Cima Becco');
   return <div className="cb-atlas-page">
     <SiteHeader sticky/>
-    <ExploreNavigation active="passi"/>
-    <main className={slug?'cb-atlas-shell cb-atlas-shell--detail':'cb-atlas-shell'}>
+    <main className={slug?'cb-atlas-shell cb-atlas-shell--detail':'cb-atlas-shell cb-tf-index-root'}>
+      {!slug&&<ExploreNavigation active="passi"/>}
       {current?<PassDetail feature={current}/>:
        slug?<div className="cb-atlas-empty"><h1>Valico non disponibile.</h1>
            <p>Questa scheda non ha ancora superato i controlli di qualità dell'Atlante.</p>
