@@ -19,7 +19,6 @@ type Links=ReturnType<typeof buildClimbingPermalinks>;
 type Props={catalog:CuratedClimbingCatalog;selected:CuratedClimbingRow;links:Links;
   topos:ApprovedTopoCatalog|null};
 const fmt=(n:number)=>n.toLocaleString('it-IT');
-const display=(x:string|number|null|undefined)=>x==null?'Non censito':String(x);
 function Grade({value}:{value:string|null|undefined}){
   const digit=/^[3-9]/.exec(value||'')?.[0];
   const color=digit?Number(digit)<6?'easy':Number(digit)===6?'medium':'hard':'unknown';
