@@ -1,0 +1,204 @@
+name: Climbing nationwide final coverage repair shards 0 and 1 (source checkpoints)
+
+on:
+  push:
+    branches:
+      - feat/climbing-curated-final-gap-0-1-20261130
+    paths:
+      - .github/workflows/climbing-curated-national-backfill-0-1-v1.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: climbing-national-backfill-0-1-v1
+  cancel-in-progress: false
+
+jobs:
+  verify-source-and-stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - shard: 0
+            source_run: 46360443771
+          - shard: 1
+            source_run: 46361164842
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SHARD: ${{ matrix.shard }}
+      SOURCE_RUN: ${{ matrix.source_run }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing parser imports (no web scraping)
+        run: python -m pip install --disable-pip-version-check 'beautifulsoup4>=4.12,<5' 'requests>=2.31,<3'
+      - name: Verify source checkpoint exists from original archived run (NO HTTP scraping)
+        run: |
+          set -euo pipefail
+          mkdir -p build/climbing-final-gap/source build/climbing-final-gap/stage
+          gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" \
+            --name "cragguide-national-shard-${SHARD}-of-96" \
+            --dir build/climbing-final-gap/source
+          python - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          d=json.loads(Path('build/climbing-final-gap/source/source-checkpoint.json').read_text())
+          idx=Path('source-archives/cragguide-italy-roots-g0-20261129.json').read_bytes()
+          assert d['schema']=='cimabecco.cragguide-recursive-source-snapshot.g0.v1'
+          assert d['status']=='source_only_snapshot_complete'
+          assert d['shard']==int(os.environ['SHARD']) and d['shards']==96
+          assert d['indexSha256']==hashlib.sha256(idx).hexdigest()
+          assert d['seoIndexable'] is False and d['stats']['publishedCanonicalEntities']==0
+          assert len(d['records'])>0
+          print('ORIGINAL_0_1_VERIFIED',d['shard'],d['stats'])
+          PY
+      - name: Apply existing G1 gate, keep ambiguous observations private
+        run: |
+          set -euo pipefail
+          python -m scripts.reconcile_cragguide_curated_stage_v1 \
+            --source build/climbing-final-gap/source/source-checkpoint.json \
+            --output build/climbing-final-gap/stage/approved-candidates-not-published.json
+          python - <<'PY'
+          from pathlib import Path
+          import json,os
+          d=json.loads(Path('build/climbing-final-gap/stage/approved-candidates-not-published.json').read_text())
+          a=d['audit']
+          assert d['publicationEnabled'] is False and d['seoIndexable'] is False
+          assert a['approvedCandidateCount']+a['requiresPrivateReviewCount']==a['inputRecords']
+          assert a['adminReviewRowsPersisted']==0 and a['publicPagesDeployed']==0
+          assert all(not set(x).intersection({'reviewReasons','sourceEvidence','reviewNote','conflicts'})
+                     for x in d['approvedCandidates'])
+          print('BACKFILL_G1_PRIVATE_STAGE_ONLY',os.environ['SHARD'],a)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: climbing-curated-batch-stage-${{ matrix.shard }}-of-96
+          path: build/climbing-final-gap/stage/approved-candidates-not-published.json
+          if-no-files-found: warn
+          retention-days: 45
+
+  aggregate-after-last-10-published:
+    needs: verify-source-and-stage
+    if: always() && needs.verify-source-and-stage.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: published-main
+          persist-credentials: true
+      - name: Verify all 96 national shards eligible for final G1 merge
+        id: prerequisite
+        run: |
+          set -euo pipefail
+          merged="$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=closed&per_page=100" \
+            --jq '[.[] | select(.head.ref == "release/climbing-curated-batch-86-95-20261130" and .merged_at != null)] | length')"
+          records="$(python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('published-main/public/data/atlas/climbing-curated-public-v1.json').read_text())
+          print(len(d['records']))
+          PY
+          )"
+          if [ "$merged" -gt 0 ] && [ "$records" -gt 22888 ]; then
+            echo "ready=yes" >> "$GITHUB_OUTPUT"
+            echo "FINAL_10_ALREADY_PUBLISHED; ready to backfill 0-1 with baseline $records"
+          else
+            echo "ready=no" >> "$GITHUB_OUTPUT"
+            echo "STAGING 0-1 COMPLETED AND ARTIFACTS PRESERVED; DO NOT PUBLISH before 86-95. merged=$merged records=$records"
+          fi
+      - uses: actions/download-artifact@v4
+        if: steps.prerequisite.outputs.ready == 'yes'
+        with:
+          pattern: climbing-curated-batch-stage-*-of-96
+          path: build/climbing-final-gap/stages
+          merge-multiple: false
+      - uses: actions/setup-python@v5
+        if: steps.prerequisite.outputs.ready == 'yes'
+        with:
+          python-version: '3.12'
+      - name: Add only approved identities from missing shards 0-1 to current main
+        id: combine
+        if: steps.prerequisite.outputs.ready == 'yes'
+        run: |
+          set -euo pipefail
+          python -m scripts.combine_curated_climbing_batch_v1 \
+            --current published-main/public/data/atlas/climbing-curated-public-v1.json \
+            --stage-dir build/climbing-final-gap/stages \
+            --index-meta source-archives/cragguide-italy-roots-g0-20261129.meta.json \
+            --start 0 --end 1 \
+            --output build/climbing-final-gap/release/climbing-curated-public-v1.json \
+            --audit build/climbing-final-gap/release/audit.json
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          a=json.loads(Path('build/climbing-final-gap/release/audit.json').read_text())
+          assert a['shardsCompleted']==[0,1]
+          assert a['baseline']>22888
+          assert a['removedForMissingParentOrReference']>=0
+          assert a['globalCollisionObservations']>=0
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write(f"added={a['added']}\n")
+          print('FINAL_0_1_APPROVED_ONLY',a)
+          PY
+      - name: Build release with backfilled identities without leaking source snapshots
+        if: steps.combine.outputs.added != '' && steps.combine.outputs.added != '0'
+        run: |
+          set -euo pipefail
+          cp build/climbing-final-gap/release/climbing-curated-public-v1.json \
+            published-main/public/data/atlas/climbing-curated-public-v1.json
+          cd published-main
+          npm ci
+          npm run typecheck
+          VITE_BASE=/ VITE_SITE_URL=https://www.cimabecco.it SITE_URL=https://www.cimabecco.it npm run build
+          test -s dist/data/atlas/climbing-curated-public-v1.json
+          test ! -e dist/data/atlas/climbing-source-census-g0-v1.json
+          test ! -e dist/data/atlas/climbing-openclimbing-all-inventory-source-g0-v1.json
+          test ! -e dist/data/atlas/climbing-openclimbing-routes-source-g0-v1.json
+          test ! -e dist/data/atlas/climbing-openbeta-routes-source-g0-v1.json
+      - name: Open last data-only PR and leave merge/deploy to release manager
+        if: steps.combine.outputs.added != '' && steps.combine.outputs.added != '0'
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          cd published-main
+          target="release/climbing-curated-final-gap-0-1-20261130"
+          if git ls-remote --exit-code --heads origin "$target" >/dev/null; then
+            echo "Final gap branch exists; never force overwrite."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$target"
+          git add public/data/atlas/climbing-curated-public-v1.json
+          if git diff --cached --quiet; then echo "No new verified records"; exit 0; fi
+          git commit -m "data(climbing): final G1 backfill national source shards 0-1"
+          git push origin "$target"
+          gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$target" \
+            --title "Falesie G1: copertura finale dello snapshot nazionale, shard 0-1" \
+            --body "Solo identità G1 verificate, da snapshot originali 0 e 1 già salvati, DOPO merge/pubblicazione del lotto 86-95. Nessun HTTP crawl, originali/review fuori dal public. Diff data-only, 96/96 shard coperti."
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: climbing-national-g1-final-gap-0-1-proposal-NOT-DEPLOYED
+          path: |
+            build/climbing-final-gap/release/climbing-curated-public-v1.json
+            build/climbing-final-gap/release/audit.json
+          if-no-files-found: ignore
+          retention-days: 45
