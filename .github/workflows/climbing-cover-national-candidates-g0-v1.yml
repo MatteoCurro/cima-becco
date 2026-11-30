@@ -23,6 +23,7 @@ jobs:
     timeout-minutes: 40
     strategy:
       fail-fast: false
+      max-parallel: 1
       matrix:
         shard: [0, 1]
     steps:
@@ -37,8 +38,9 @@ jobs:
         run: |
           python -u scripts/fetch_climbing_cover_national_g0_v1.py \
             --shard ${{ matrix.shard }} \
-            --workers 4 \
-            --openverse-budget 70 \
+            --workers 1 \
+            --request-spacing 1.0 \
+            --openverse-budget 0 \
             --output build/cover-national/lot-${{ matrix.shard }}/candidates.json
       - name: Build offline reviewable catalog of this batch
         run: |
