@@ -62,6 +62,15 @@ Conservare il contratto di [ARCHITECTURE.md](ARCHITECTURE.md): dettaglio desktop
 
 **Ordine modulare**: hero verificata + titolo → metriche essenziali → contenuto descrittivo → blocco specialistico primario → informazioni operative/servizi → storia e approfondimenti → media/grafici → entità vicine/collegate. Le attribuzioni si consultano nella pagina centrale, non nel dossier. Un alert effettivo e datato è visibile in alto senza essere nascosto nei moduli.
 
+**Gestione coerente della camera cartografica (30/11/2026).** Tutte le mappe
+di dettaglio e indice distinguono evidenziazione, selezione e navigazione.
+Hover su schede, tracce, settori, punti e profili altimetrici è un effetto
+solo visuale: non deve innescare `fitBounds` o azzerare pan/zoom manuali.
+Il cambio di entità geografica può centrare la vista mantenendo lo zoom
+impostato; un controllo comune «Inquadra» ripristina volontariamente
+l'estensione. Gli overlay grezzi G0 non provocano reframe nazionale quando
+vengono semplicemente mostrati e non assumono lo stato di tracce verificate.
+
 ### 1.5 Politica unificata di fonti e crediti (decisione editoriale vincolante)
 
 L'attribuzione visibile di **dati, immagini, testi e fotografie** è in una pagina dedicata, `/fonti-e-crediti/`, raggiungibile nel menu/footer e indicizzata. Non inserire crediti fotografici, nomi di autori, licenze, collegamenti alla singola fonte o accordion di crediti all'interno del dossier di ogni luogo. Fanno eccezione i collegamenti **operativi indispensabili** a fonti ufficiali di avvisi/chiusure/restrizioni, il cui contenuto deve essere immediatamente verificabile per ragioni di sicurezza.
