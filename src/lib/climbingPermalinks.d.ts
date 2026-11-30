@@ -3,3 +3,6 @@ export function climbingSlugPart(value:string):string;
 export function climbingSiteSlug(row:ClimbingPermalinkRow):string;
 export function climbingRecordPath(row:ClimbingPermalinkRow):string;
 export function climbingIdFromPath(rows:ClimbingPermalinkRow[],pathname:string,base?:string):string|null;
+
+export function climbingRecordToken(row:ClimbingPermalinkRow):string;
+export function climbingIdFromRecordParam(rows:ClimbingPermalinkRow[],value:string|null):string|null;
