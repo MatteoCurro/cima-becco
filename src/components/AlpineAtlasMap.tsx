@@ -279,9 +279,9 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],illustrativeRegions
           // Exact source roles: route points have a different pictogram colour
           // from their crag/area parent; all other Atlas types keep prior styling.
           'circle-color':['match',['get','subtype'],
-            'route','#f4b885','crag','#d8f28b','area','#a8e1d0','#e4ffbe'],
+            'route','#f4b885','crag','#d8f28b','draft','#f2b65c','area','#a8e1d0','#e4ffbe'],
           'circle-stroke-color':['match',['get','subtype'],
-            'route','#69422d','crag','#173f30','area','#2a6661','#173f30'],
+            'route','#69422d','crag','#173f30','draft','#994a14','area','#2a6661','#173f30'],
           'circle-stroke-width':2.5}});
       map.addLayer({id:'cb-atlas-natural-focused',type:'circle',source:'cb-atlas-natural',
         filter:['==',['get','slug'],''],paint:{'circle-radius':19,'circle-color':'#f6cd59',
