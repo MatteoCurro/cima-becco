@@ -11,6 +11,17 @@
   "qualityGate": "G1",
   "records": [
     {
+      "factProvenance": {
+        "rockTypeReported": {
+          "corroboratingUrls": [
+            "https://www.falesia.it/crag/213/amm_wiki.php"
+          ],
+          "method": "reviewed_site_geology_two_independent_sources",
+          "sourceEntityId": "cragguide:/crags/rocca-pendice",
+          "sourceProvider": "local_guide",
+          "sourceUrl": "https://www.collieuganei.it/parchi-aree-naturalistiche/rocca-pendice/"
+        }
+      },
       "id": "cragguide:/crags/rocca-pendice",
       "kind": "site",
       "name": "Rocca Pendice",
@@ -21,6 +32,7 @@
         "method": "source_site_coordinates",
         "role": "source_reported_position"
       },
+      "rockTypeReported": "Trachite",
       "sourceOnly": false,
       "sourceProvider": "cragguide",
       "sourceUrl": "https://crag.guide/crags/rocca-pendice"
@@ -309,10 +321,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/punta-della-croce-nord"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:024b631d-8a55-473d-95a0-52ff3731fec7",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
+        }
+      },
       "gradeReported": "5c",
       "gradeSystemReported": "French",
       "id": "cragguide:route:024b631d-8a55-473d-95a0-52ff3731fec7",
       "kind": "route",
+      "lengthReportedM": 18,
       "name": "Spigolo",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-basse",
       "sourceOnly": false,
@@ -320,10 +341,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:04b0988c-87b9-4c21-828f-6c65a8913861",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
+        }
+      },
       "gradeReported": "4b",
       "gradeSystemReported": "French",
       "id": "cragguide:route:04b0988c-87b9-4c21-828f-6c65a8913861",
       "kind": "route",
+      "lengthReportedM": 22,
       "name": "Lo spigolo della Delicatina",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-alte",
       "sourceOnly": false,
@@ -331,10 +361,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:05565c58-c76f-49c3-a55a-26e96b347181",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/dinamiche"
+        }
+      },
       "gradeReported": "6a+",
       "gradeSystemReported": "French",
       "id": "cragguide:route:05565c58-c76f-49c3-a55a-26e96b347181",
       "kind": "route",
+      "lengthReportedM": 22,
       "name": "Batman",
       "parentId": "cragguide:/crags/rocca-pendice/dinamiche",
       "sourceOnly": false,
@@ -364,10 +403,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-est-attacchi"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:0dc742c6-2183-4937-835c-775167d632d5",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
+        }
+      },
       "gradeReported": "4b",
       "gradeSystemReported": "French",
       "id": "cragguide:route:0dc742c6-2183-4937-835c-775167d632d5",
       "kind": "route",
+      "lengthReportedM": 22,
       "name": "La Delicatina",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-alte",
       "sourceOnly": false,
@@ -375,10 +423,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:112eb048-7fd6-4a3f-afd6-dfee965cd511",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/dinamiche"
+        }
+      },
       "gradeReported": "5a",
       "gradeSystemReported": "French",
       "id": "cragguide:route:112eb048-7fd6-4a3f-afd6-dfee965cd511",
       "kind": "route",
+      "lengthReportedM": 20,
       "name": "Cetrioli vivi",
       "parentId": "cragguide:/crags/rocca-pendice/dinamiche",
       "sourceOnly": false,
@@ -386,10 +443,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/dinamiche"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:121184af-cb3e-4915-b402-37c3dc31d27d",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/punta-della-croce-nord"
+        }
+      },
       "gradeReported": "4c",
       "gradeSystemReported": "French",
       "id": "cragguide:route:121184af-cb3e-4915-b402-37c3dc31d27d",
       "kind": "route",
+      "lengthReportedM": 22,
       "name": "Diedro Dei Marinai",
       "parentId": "cragguide:/crags/rocca-pendice/punta-della-croce-nord",
       "sourceOnly": false,
@@ -397,10 +463,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/punta-della-croce-nord"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:1268d566-bab4-4f75-8cc3-ec944c0d1e83",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/kundalini"
+        }
+      },
       "gradeReported": "5c",
       "gradeSystemReported": "French",
       "id": "cragguide:route:1268d566-bab4-4f75-8cc3-ec944c0d1e83",
       "kind": "route",
+      "lengthReportedM": 30,
       "name": "Le Pleiadi",
       "parentId": "cragguide:/crags/rocca-pendice/kundalini",
       "sourceOnly": false,
@@ -408,10 +483,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/kundalini"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:128c758c-65d8-4e00-9d5f-f0a65627b111",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
+        }
+      },
       "gradeReported": "5c",
       "gradeSystemReported": "French",
       "id": "cragguide:route:128c758c-65d8-4e00-9d5f-f0a65627b111",
       "kind": "route",
+      "lengthReportedM": 20,
       "name": "Simona",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-alte",
       "sourceOnly": false,
@@ -419,10 +503,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:1298c6ce-1591-4e24-8e29-5c0d05935d4d",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
+        }
+      },
       "gradeReported": "5c",
       "gradeSystemReported": "French",
       "id": "cragguide:route:1298c6ce-1591-4e24-8e29-5c0d05935d4d",
       "kind": "route",
+      "lengthReportedM": 18,
       "name": "Fessure Di Stefy",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-basse",
       "sourceOnly": false,
@@ -452,10 +545,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/dinamiche"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:179d6843-6e9e-4d31-82f6-485137e9b840",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
+        }
+      },
       "gradeReported": "6c",
       "gradeSystemReported": "French",
       "id": "cragguide:route:179d6843-6e9e-4d31-82f6-485137e9b840",
       "kind": "route",
+      "lengthReportedM": 30,
       "name": "Erendira",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-basse",
       "sourceOnly": false,
@@ -463,10 +565,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:1883b5d0-1df2-48ae-8591-e8b8b4288cf3",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
+        }
+      },
       "gradeReported": "6b",
       "gradeSystemReported": "French",
       "id": "cragguide:route:1883b5d0-1df2-48ae-8591-e8b8b4288cf3",
       "kind": "route",
+      "lengthReportedM": 25,
       "name": "Papa Doc",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-basse",
       "sourceOnly": false,
@@ -485,10 +596,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/lavagne-nere"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:1ac8cf0e-b82e-4eb2-8fdb-f7db18c358b3",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
+        }
+      },
       "gradeReported": "6a",
       "gradeSystemReported": "French",
       "id": "cragguide:route:1ac8cf0e-b82e-4eb2-8fdb-f7db18c358b3",
       "kind": "route",
+      "lengthReportedM": 18,
       "name": "Tienamen",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-basse",
       "sourceOnly": false,
@@ -496,10 +616,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:1b38d819-50b1-48db-81f7-791369bb3189",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/kundalini"
+        }
+      },
       "gradeReported": "6a",
       "gradeSystemReported": "French",
       "id": "cragguide:route:1b38d819-50b1-48db-81f7-791369bb3189",
       "kind": "route",
+      "lengthReportedM": 25,
       "name": "Kundalini",
       "parentId": "cragguide:/crags/rocca-pendice/kundalini",
       "sourceOnly": false,
@@ -540,10 +669,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-est-attacchi"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:20157f4e-76ca-4dc7-a6a9-4dbc5886a8bf",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-est-attacchi"
+        }
+      },
       "gradeReported": "6c",
       "gradeSystemReported": "French",
       "id": "cragguide:route:20157f4e-76ca-4dc7-a6a9-4dbc5886a8bf",
       "kind": "route",
+      "lengthReportedM": 111,
       "name": "Banda Bassotti",
       "parentId": "cragguide:/crags/rocca-pendice/parete-est-attacchi",
       "sourceOnly": false,
@@ -551,10 +689,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-est-attacchi"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:20e96be6-c7d0-4aad-a465-7325608f181f",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
+        }
+      },
       "gradeReported": "4a",
       "gradeSystemReported": "French",
       "id": "cragguide:route:20e96be6-c7d0-4aad-a465-7325608f181f",
       "kind": "route",
+      "lengthReportedM": 23,
       "name": "senza nome 4 (n.26 in guida)",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-alte",
       "sourceOnly": false,
@@ -584,10 +731,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-est-attacchi"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:2541d912-b9e9-4c42-9d99-8cef616e052b",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/dinamiche"
+        }
+      },
       "gradeReported": "6a+",
       "gradeSystemReported": "French",
       "id": "cragguide:route:2541d912-b9e9-4c42-9d99-8cef616e052b",
       "kind": "route",
+      "lengthReportedM": 32,
       "name": "El barba",
       "parentId": "cragguide:/crags/rocca-pendice/dinamiche",
       "sourceOnly": false,
@@ -595,10 +751,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/dinamiche"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:2673f6fd-694f-443f-8ee5-1256c33d619f",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/kundalini"
+        }
+      },
       "gradeReported": "6c+",
       "gradeSystemReported": "French",
       "id": "cragguide:route:2673f6fd-694f-443f-8ee5-1256c33d619f",
       "kind": "route",
+      "lengthReportedM": 25,
       "name": "Le Pleiadi - Asterope",
       "parentId": "cragguide:/crags/rocca-pendice/kundalini",
       "sourceOnly": false,
@@ -628,10 +793,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-est-sinistra"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:2a27d080-5a82-48ad-9f6c-79a2bace2b32",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
+        }
+      },
       "gradeReported": "6a",
       "gradeSystemReported": "French",
       "id": "cragguide:route:2a27d080-5a82-48ad-9f6c-79a2bace2b32",
       "kind": "route",
+      "lengthReportedM": 25,
       "name": "Baby Doc",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-basse",
       "sourceOnly": false,
@@ -639,10 +813,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:2ac4a459-b5d6-4a1a-abaa-810887d857b6",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
+        }
+      },
       "gradeReported": null,
       "gradeSystemReported": null,
       "id": "cragguide:route:2ac4a459-b5d6-4a1a-abaa-810887d857b6",
       "kind": "route",
+      "lengthReportedM": 22,
       "name": "Oracolo Del Sud",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-alte",
       "sourceOnly": false,
@@ -650,10 +833,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:2b313bd7-f0f8-4c45-ac03-c12d789ce6cb",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
+        }
+      },
       "gradeReported": "6b",
       "gradeSystemReported": "French",
       "id": "cragguide:route:2b313bd7-f0f8-4c45-ac03-c12d789ce6cb",
       "kind": "route",
+      "lengthReportedM": 30,
       "name": "Bice",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-basse",
       "sourceOnly": false,
@@ -661,10 +853,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:318e8046-8c1c-4bcd-9a88-363b325edf1e",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/punta-della-croce-nord"
+        }
+      },
       "gradeReported": "6b+",
       "gradeSystemReported": "French",
       "id": "cragguide:route:318e8046-8c1c-4bcd-9a88-363b325edf1e",
       "kind": "route",
+      "lengthReportedM": 30,
       "name": "Nemesis",
       "parentId": "cragguide:/crags/rocca-pendice/punta-della-croce-nord",
       "sourceOnly": false,
@@ -672,10 +873,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/punta-della-croce-nord"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:337c448a-8b0e-49f7-a8d1-bb95f7a0c37b",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/dinamiche"
+        }
+      },
       "gradeReported": "5b+",
       "gradeSystemReported": "French",
       "id": "cragguide:route:337c448a-8b0e-49f7-a8d1-bb95f7a0c37b",
       "kind": "route",
+      "lengthReportedM": 34,
       "name": "Danzando verso il cielo",
       "parentId": "cragguide:/crags/rocca-pendice/dinamiche",
       "sourceOnly": false,
@@ -683,10 +893,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/dinamiche"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:360c6123-c2a4-4cc1-8bd2-91216869a25c",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/punta-della-croce-nord"
+        }
+      },
       "gradeReported": "6c+",
       "gradeSystemReported": "French",
       "id": "cragguide:route:360c6123-c2a4-4cc1-8bd2-91216869a25c",
       "kind": "route",
+      "lengthReportedM": 35,
       "name": "Far wet",
       "parentId": "cragguide:/crags/rocca-pendice/punta-della-croce-nord",
       "sourceOnly": false,
@@ -694,10 +913,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/punta-della-croce-nord"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:38722d3e-0ef4-4e9f-a4cf-1a013fea111f",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/dinamiche"
+        }
+      },
       "gradeReported": "5c",
       "gradeSystemReported": "French",
       "id": "cragguide:route:38722d3e-0ef4-4e9f-a4cf-1a013fea111f",
       "kind": "route",
+      "lengthReportedM": 12,
       "name": "Hulk",
       "parentId": "cragguide:/crags/rocca-pendice/dinamiche",
       "sourceOnly": false,
@@ -716,10 +944,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/lavagne-nere"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:3b253659-01a6-4f78-9eb7-8c0aa492cd28",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/lavagne-nere"
+        }
+      },
       "gradeReported": "5c",
       "gradeSystemReported": "French",
       "id": "cragguide:route:3b253659-01a6-4f78-9eb7-8c0aa492cd28",
       "kind": "route",
+      "lengthReportedM": 20,
       "name": "Via Del Ghiro",
       "parentId": "cragguide:/crags/rocca-pendice/lavagne-nere",
       "sourceOnly": false,
@@ -727,10 +964,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/lavagne-nere"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:3da77a00-0c12-40a9-a724-4902c2736dde",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/kundalini"
+        }
+      },
       "gradeReported": "6b+",
       "gradeSystemReported": "French",
       "id": "cragguide:route:3da77a00-0c12-40a9-a724-4902c2736dde",
       "kind": "route",
+      "lengthReportedM": 30,
       "name": "Le Pleiadi - Alcione",
       "parentId": "cragguide:/crags/rocca-pendice/kundalini",
       "sourceOnly": false,
@@ -738,10 +984,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/kundalini"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:3ee60ebd-06a5-4e6a-93fd-eb853dd3c4b2",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
+        }
+      },
       "gradeReported": "5a",
       "gradeSystemReported": "French",
       "id": "cragguide:route:3ee60ebd-06a5-4e6a-93fd-eb853dd3c4b2",
       "kind": "route",
+      "lengthReportedM": 23,
       "name": "La 7",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-alte",
       "sourceOnly": false,
@@ -749,10 +1004,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:413ec025-a795-4660-a55d-78146a02fdf6",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
+        }
+      },
       "gradeReported": "4b",
       "gradeSystemReported": "French",
       "id": "cragguide:route:413ec025-a795-4660-a55d-78146a02fdf6",
       "kind": "route",
+      "lengthReportedM": 10,
       "name": "senza nome 10 (n.1 in guida)",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-alte",
       "sourceOnly": false,
@@ -760,10 +1024,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:438ca91b-7d7d-4784-a81a-37f912076f04",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/palestrina"
+        }
+      },
       "gradeReported": "5c",
       "gradeSystemReported": "French",
       "id": "cragguide:route:438ca91b-7d7d-4784-a81a-37f912076f04",
       "kind": "route",
+      "lengthReportedM": 10,
       "name": "Bilbo",
       "parentId": "cragguide:/crags/rocca-pendice/palestrina",
       "sourceOnly": false,
@@ -782,10 +1055,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/lavagne-nere"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:4a4aa80c-1239-4b1e-a51d-97235a623747",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
+        }
+      },
       "gradeReported": null,
       "gradeSystemReported": null,
       "id": "cragguide:route:4a4aa80c-1239-4b1e-a51d-97235a623747",
       "kind": "route",
+      "lengthReportedM": 30,
       "name": "Valmentina La Dolce",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-basse",
       "sourceOnly": false,
@@ -793,10 +1075,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:4a8918da-5253-4d33-97eb-4339cfd538ae",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/sasso-delle-grotte"
+        }
+      },
       "gradeReported": "6a+",
       "gradeSystemReported": "French",
       "id": "cragguide:route:4a8918da-5253-4d33-97eb-4339cfd538ae",
       "kind": "route",
+      "lengthReportedM": 20,
       "name": "Bolle Di Sapone",
       "parentId": "cragguide:/crags/rocca-pendice/sasso-delle-grotte",
       "sourceOnly": false,
@@ -804,10 +1095,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/sasso-delle-grotte"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:4bcd8f50-7a99-4302-b1b5-61876c22c655",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/punta-della-croce-nord"
+        }
+      },
       "gradeReported": "6b",
       "gradeSystemReported": "French",
       "id": "cragguide:route:4bcd8f50-7a99-4302-b1b5-61876c22c655",
       "kind": "route",
+      "lengthReportedM": 30,
       "name": "Tee shot",
       "parentId": "cragguide:/crags/rocca-pendice/punta-della-croce-nord",
       "sourceOnly": false,
@@ -826,10 +1126,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/dinamiche"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:51f19322-74b5-486f-b955-3aa0c2bd7e9d",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
+        }
+      },
       "gradeReported": "6a",
       "gradeSystemReported": "French",
       "id": "cragguide:route:51f19322-74b5-486f-b955-3aa0c2bd7e9d",
       "kind": "route",
+      "lengthReportedM": 20,
       "name": "Tirami Su",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-basse",
       "sourceOnly": false,
@@ -848,10 +1157,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/dinamiche"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:54065270-5f74-45ff-b6fe-47824957da14",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/dinamiche"
+        }
+      },
       "gradeReported": "5c",
       "gradeSystemReported": "French",
       "id": "cragguide:route:54065270-5f74-45ff-b6fe-47824957da14",
       "kind": "route",
+      "lengthReportedM": 30,
       "name": "Occhioni blu",
       "parentId": "cragguide:/crags/rocca-pendice/dinamiche",
       "sourceOnly": false,
@@ -859,10 +1177,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/dinamiche"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:57b603f6-f2da-4124-9cfe-3418f7d87ae2",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/punta-della-croce-nord"
+        }
+      },
       "gradeReported": "6c",
       "gradeSystemReported": "French",
       "id": "cragguide:route:57b603f6-f2da-4124-9cfe-3418f7d87ae2",
       "kind": "route",
+      "lengthReportedM": 35,
       "name": "Cinghiale curioso",
       "parentId": "cragguide:/crags/rocca-pendice/punta-della-croce-nord",
       "sourceOnly": false,
@@ -870,10 +1197,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/punta-della-croce-nord"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:58147d0b-33a1-4444-8e7a-90031b00ca72",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
+        }
+      },
       "gradeReported": null,
       "gradeSystemReported": null,
       "id": "cragguide:route:58147d0b-33a1-4444-8e7a-90031b00ca72",
       "kind": "route",
+      "lengthReportedM": 22,
       "name": "Nasetto",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-alte",
       "sourceOnly": false,
@@ -881,10 +1217,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:5d7b5c34-6194-4a7b-adf1-a445e44f1048",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-est-attacchi"
+        }
+      },
       "gradeReported": "6a",
       "gradeSystemReported": "French",
       "id": "cragguide:route:5d7b5c34-6194-4a7b-adf1-a445e44f1048",
       "kind": "route",
+      "lengthReportedM": 18,
       "name": "Pal",
       "parentId": "cragguide:/crags/rocca-pendice/parete-est-attacchi",
       "sourceOnly": false,
@@ -892,10 +1237,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-est-attacchi"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:5f54fd04-678e-4efb-a435-3f6b934b9658",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/punta-della-croce-nord"
+        }
+      },
       "gradeReported": "6c+",
       "gradeSystemReported": "French",
       "id": "cragguide:route:5f54fd04-678e-4efb-a435-3f6b934b9658",
       "kind": "route",
+      "lengthReportedM": 22,
       "name": "Jackpot",
       "parentId": "cragguide:/crags/rocca-pendice/punta-della-croce-nord",
       "sourceOnly": false,
@@ -903,10 +1257,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/punta-della-croce-nord"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:60699e19-caed-4e12-9936-68ebd1a7e8df",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
+        }
+      },
       "gradeReported": "4a",
       "gradeSystemReported": "French",
       "id": "cragguide:route:60699e19-caed-4e12-9936-68ebd1a7e8df",
       "kind": "route",
+      "lengthReportedM": 20,
       "name": "3 X",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-alte",
       "sourceOnly": false,
@@ -925,10 +1288,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/dinamiche"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:624053cd-a217-42a8-8181-3d2c30d4b850",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
+        }
+      },
       "gradeReported": "5c",
       "gradeSystemReported": "French",
       "id": "cragguide:route:624053cd-a217-42a8-8181-3d2c30d4b850",
       "kind": "route",
+      "lengthReportedM": 22,
       "name": "Sinistra Del Nasetto",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-alte",
       "sourceOnly": false,
@@ -936,10 +1308,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:62c97ce2-ba96-4a26-83a2-681db8b4e62c",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
+        }
+      },
       "gradeReported": null,
       "gradeSystemReported": null,
       "id": "cragguide:route:62c97ce2-ba96-4a26-83a2-681db8b4e62c",
       "kind": "route",
+      "lengthReportedM": 30,
       "name": "Belli Si Pompieri No",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-basse",
       "sourceOnly": false,
@@ -947,10 +1328,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:638b4d52-cda5-48b9-b53d-cefb1faceb35",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-est-sinistra"
+        }
+      },
       "gradeReported": "4c",
       "gradeSystemReported": "French",
       "id": "cragguide:route:638b4d52-cda5-48b9-b53d-cefb1faceb35",
       "kind": "route",
+      "lengthReportedM": 140,
       "name": "Via Carugati var. diedro Sandi",
       "parentId": "cragguide:/crags/rocca-pendice/parete-est-sinistra",
       "sourceOnly": false,
@@ -958,10 +1348,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-est-sinistra"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:6467ba1c-80f7-4c58-b2d4-efc7d1bc03bc",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/dinamiche"
+        }
+      },
       "gradeReported": null,
       "gradeSystemReported": null,
       "id": "cragguide:route:6467ba1c-80f7-4c58-b2d4-efc7d1bc03bc",
       "kind": "route",
+      "lengthReportedM": 50,
       "name": "I Diedri",
       "parentId": "cragguide:/crags/rocca-pendice/dinamiche",
       "sourceOnly": false,
@@ -969,10 +1368,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/dinamiche"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:64bb2878-f5ae-4209-81ff-eb3e07bd47b8",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
+        }
+      },
       "gradeReported": "3",
       "gradeSystemReported": "French",
       "id": "cragguide:route:64bb2878-f5ae-4209-81ff-eb3e07bd47b8",
       "kind": "route",
+      "lengthReportedM": 10,
       "name": "canalino",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-alte",
       "sourceOnly": false,
@@ -980,10 +1388,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:674b2811-6249-42af-84a5-e109e70e1cf5",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/punta-della-croce-nord"
+        }
+      },
       "gradeReported": "6b+",
       "gradeSystemReported": "French",
       "id": "cragguide:route:674b2811-6249-42af-84a5-e109e70e1cf5",
       "kind": "route",
+      "lengthReportedM": 25,
       "name": "Amici Rampego",
       "parentId": "cragguide:/crags/rocca-pendice/punta-della-croce-nord",
       "sourceOnly": false,
@@ -1013,10 +1430,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-est-attacchi"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:6a529e30-9e7e-49ab-8b01-ae24a0af5abf",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/barbiero"
+        }
+      },
       "gradeReported": "4b",
       "gradeSystemReported": "French",
       "id": "cragguide:route:6a529e30-9e7e-49ab-8b01-ae24a0af5abf",
       "kind": "route",
+      "lengthReportedM": 128,
       "name": "Spigolo Barbiero",
       "parentId": "cragguide:/crags/rocca-pendice/barbiero",
       "sourceOnly": false,
@@ -1024,10 +1450,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/barbiero"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:6ba8a30c-a557-41a6-8fa4-960f3a7f2d92",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
+        }
+      },
       "gradeReported": "6a",
       "gradeSystemReported": "French",
       "id": "cragguide:route:6ba8a30c-a557-41a6-8fa4-960f3a7f2d92",
       "kind": "route",
+      "lengthReportedM": 20,
       "name": "Muro Del Pianto",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-alte",
       "sourceOnly": false,
@@ -1035,10 +1470,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:6c44f664-091d-4f45-abe3-2f1bfb744e20",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/punta-della-croce-nord"
+        }
+      },
       "gradeReported": "5c+",
       "gradeSystemReported": "French",
       "id": "cragguide:route:6c44f664-091d-4f45-abe3-2f1bfb744e20",
       "kind": "route",
+      "lengthReportedM": 25,
       "name": "L'ippopodromo",
       "parentId": "cragguide:/crags/rocca-pendice/punta-della-croce-nord",
       "sourceOnly": false,
@@ -1057,10 +1501,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/dinamiche"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:6f5cac9e-3e26-41f1-9533-fb3c3840501e",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/lavagne-nere"
+        }
+      },
       "gradeReported": "5c+",
       "gradeSystemReported": "French",
       "id": "cragguide:route:6f5cac9e-3e26-41f1-9533-fb3c3840501e",
       "kind": "route",
+      "lengthReportedM": 20,
       "name": "Via dello Scorpione",
       "parentId": "cragguide:/crags/rocca-pendice/lavagne-nere",
       "sourceOnly": false,
@@ -1068,10 +1521,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/lavagne-nere"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:713c67b0-e1d1-433c-8702-141004356f5c",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/palestrina"
+        }
+      },
       "gradeReported": "5b",
       "gradeSystemReported": "French",
       "id": "cragguide:route:713c67b0-e1d1-433c-8702-141004356f5c",
       "kind": "route",
+      "lengthReportedM": 10,
       "name": "Bobang",
       "parentId": "cragguide:/crags/rocca-pendice/palestrina",
       "sourceOnly": false,
@@ -1079,10 +1541,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/palestrina"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:717fae4c-b005-4867-a5c8-29cb137ba219",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
+        }
+      },
       "gradeReported": "6a+",
       "gradeSystemReported": "French",
       "id": "cragguide:route:717fae4c-b005-4867-a5c8-29cb137ba219",
       "kind": "route",
+      "lengthReportedM": 18,
       "name": "Pol Pot",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-basse",
       "sourceOnly": false,
@@ -1112,10 +1583,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/tartaruga"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:7294b5c5-14c1-4b32-a438-abca3eac293b",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/kundalini"
+        }
+      },
       "gradeReported": "7b",
       "gradeSystemReported": "French",
       "id": "cragguide:route:7294b5c5-14c1-4b32-a438-abca3eac293b",
       "kind": "route",
+      "lengthReportedM": 22,
       "name": "Le Stanze Di Dzyan",
       "parentId": "cragguide:/crags/rocca-pendice/kundalini",
       "sourceOnly": false,
@@ -1134,10 +1614,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/lavagne-nere"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:73753d51-191e-4a5a-a80a-ecbc601b0427",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-est-attacchi"
+        }
+      },
       "gradeReported": "5c",
       "gradeSystemReported": "French",
       "id": "cragguide:route:73753d51-191e-4a5a-a80a-ecbc601b0427",
       "kind": "route",
+      "lengthReportedM": 25,
       "name": "Edo Bacco",
       "parentId": "cragguide:/crags/rocca-pendice/parete-est-attacchi",
       "sourceOnly": false,
@@ -1145,10 +1634,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-est-attacchi"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:73799122-f1c2-4cc0-bb6c-4112d355f3fb",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
+        }
+      },
       "gradeReported": "5c",
       "gradeSystemReported": "French",
       "id": "cragguide:route:73799122-f1c2-4cc0-bb6c-4112d355f3fb",
       "kind": "route",
+      "lengthReportedM": 20,
       "name": "Sikh",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-basse",
       "sourceOnly": false,
@@ -1156,10 +1654,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:73e99705-cfde-44bb-9a1c-25948fe7cb69",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
+        }
+      },
       "gradeReported": "6a",
       "gradeSystemReported": "French",
       "id": "cragguide:route:73e99705-cfde-44bb-9a1c-25948fe7cb69",
       "kind": "route",
+      "lengthReportedM": 30,
       "name": "Nuova Etica",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-basse",
       "sourceOnly": false,
@@ -1167,10 +1674,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:752a35bf-1ca1-4f26-84a9-9df71c3e458b",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/punta-della-croce-nord"
+        }
+      },
       "gradeReported": "7a",
       "gradeSystemReported": "French",
       "id": "cragguide:route:752a35bf-1ca1-4f26-84a9-9df71c3e458b",
       "kind": "route",
+      "lengthReportedM": 25,
       "name": "Via Dell'oblio",
       "parentId": "cragguide:/crags/rocca-pendice/punta-della-croce-nord",
       "sourceOnly": false,
@@ -1178,10 +1694,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/punta-della-croce-nord"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:755c8fe7-80b8-4a62-9432-143957d3f9a1",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
+        }
+      },
       "gradeReported": "6a",
       "gradeSystemReported": "French",
       "id": "cragguide:route:755c8fe7-80b8-4a62-9432-143957d3f9a1",
       "kind": "route",
+      "lengthReportedM": 30,
       "name": "El Topo",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-basse",
       "sourceOnly": false,
@@ -1189,10 +1714,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:75e1a5d4-2cc8-4c1c-9d38-153138ad5912",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/punta-della-croce-nord"
+        }
+      },
       "gradeReported": "6a",
       "gradeSystemReported": "French",
       "id": "cragguide:route:75e1a5d4-2cc8-4c1c-9d38-153138ad5912",
       "kind": "route",
+      "lengthReportedM": 25,
       "name": "L'autosgatto",
       "parentId": "cragguide:/crags/rocca-pendice/punta-della-croce-nord",
       "sourceOnly": false,
@@ -1211,10 +1745,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-est-attacchi"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:7ac34975-1532-433c-b547-c15cae318b85",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
+        }
+      },
       "gradeReported": "4b",
       "gradeSystemReported": "French",
       "id": "cragguide:route:7ac34975-1532-433c-b547-c15cae318b85",
       "kind": "route",
+      "lengthReportedM": 15,
       "name": "Destra Noce",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-basse",
       "sourceOnly": false,
@@ -1244,10 +1787,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/sasso-delle-grotte"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:7d03854c-b69c-4721-83c8-5708f122aee5",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
+        }
+      },
       "gradeReported": "4a",
       "gradeSystemReported": "French",
       "id": "cragguide:route:7d03854c-b69c-4721-83c8-5708f122aee5",
       "kind": "route",
+      "lengthReportedM": 23,
       "name": "Senza nome 5 (n.25 in guida)",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-alte",
       "sourceOnly": false,
@@ -1255,10 +1807,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:820f5b0a-b67f-4a14-bc1c-8492dede28af",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/kundalini"
+        }
+      },
       "gradeReported": "7b+",
       "gradeSystemReported": "French",
       "id": "cragguide:route:820f5b0a-b67f-4a14-bc1c-8492dede28af",
       "kind": "route",
+      "lengthReportedM": 25,
       "name": "L'idillio Del Loto Bianco",
       "parentId": "cragguide:/crags/rocca-pendice/kundalini",
       "sourceOnly": false,
@@ -1266,10 +1827,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/kundalini"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:823e1a2a-a38f-4945-a0d2-b65d42ca3a8f",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
+        }
+      },
       "gradeReported": "4a",
       "gradeSystemReported": "French",
       "id": "cragguide:route:823e1a2a-a38f-4945-a0d2-b65d42ca3a8f",
       "kind": "route",
+      "lengthReportedM": 30,
       "name": "Camino",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-alte",
       "sourceOnly": false,
@@ -1277,10 +1847,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:841ea57a-407a-494c-b00e-546328be18e9",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/punta-della-croce-nord"
+        }
+      },
       "gradeReported": "6b",
       "gradeSystemReported": "French",
       "id": "cragguide:route:841ea57a-407a-494c-b00e-546328be18e9",
       "kind": "route",
+      "lengthReportedM": 35,
       "name": "Antico sentiero",
       "parentId": "cragguide:/crags/rocca-pendice/punta-della-croce-nord",
       "sourceOnly": false,
@@ -1288,10 +1867,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/punta-della-croce-nord"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:855d86c6-c2b1-4281-8793-e54c4d81d6d5",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/kundalini"
+        }
+      },
       "gradeReported": "5a",
       "gradeSystemReported": "French",
       "id": "cragguide:route:855d86c6-c2b1-4281-8793-e54c4d81d6d5",
       "kind": "route",
+      "lengthReportedM": 30,
       "name": "La Voce Del Silenzio",
       "parentId": "cragguide:/crags/rocca-pendice/kundalini",
       "sourceOnly": false,
@@ -1299,10 +1887,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/kundalini"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:872d8f1b-b852-46ad-b52c-49ab030380c6",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
+        }
+      },
       "gradeReported": "5c",
       "gradeSystemReported": "French",
       "id": "cragguide:route:872d8f1b-b852-46ad-b52c-49ab030380c6",
       "kind": "route",
+      "lengthReportedM": 30,
       "name": "Qumran",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-alte",
       "sourceOnly": false,
@@ -1310,10 +1907,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:87f015c1-e968-4526-8d07-3b32dcc98d5f",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/kundalini"
+        }
+      },
       "gradeReported": "6a+",
       "gradeSystemReported": "French",
       "id": "cragguide:route:87f015c1-e968-4526-8d07-3b32dcc98d5f",
       "kind": "route",
+      "lengthReportedM": 25,
       "name": "L'ombra Della Sera",
       "parentId": "cragguide:/crags/rocca-pendice/kundalini",
       "sourceOnly": false,
@@ -1332,10 +1938,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-est-attacchi"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:8ebcfcd8-ca31-4963-adaa-8234098aac0e",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-est-attacchi"
+        }
+      },
       "gradeReported": "6a",
       "gradeSystemReported": "French",
       "id": "cragguide:route:8ebcfcd8-ca31-4963-adaa-8234098aac0e",
       "kind": "route",
+      "lengthReportedM": 25,
       "name": "Così è La Vita",
       "parentId": "cragguide:/crags/rocca-pendice/parete-est-attacchi",
       "sourceOnly": false,
@@ -1343,10 +1958,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-est-attacchi"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:8f3cd823-0649-4553-83be-1cee74495717",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
+        }
+      },
       "gradeReported": "4b",
       "gradeSystemReported": "French",
       "id": "cragguide:route:8f3cd823-0649-4553-83be-1cee74495717",
       "kind": "route",
+      "lengthReportedM": 10,
       "name": "La dulfer",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-alte",
       "sourceOnly": false,
@@ -1354,10 +1978,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:9039cfea-d7b2-4058-ae7e-8b57ce284a15",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/lavagne-nere"
+        }
+      },
       "gradeReported": "7a",
       "gradeSystemReported": "French",
       "id": "cragguide:route:9039cfea-d7b2-4058-ae7e-8b57ce284a15",
       "kind": "route",
+      "lengthReportedM": 27,
       "name": "Claudia",
       "parentId": "cragguide:/crags/rocca-pendice/lavagne-nere",
       "sourceOnly": false,
@@ -1365,10 +1998,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/lavagne-nere"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:906d951c-eda9-4019-8ae7-0b12c46070d4",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
+        }
+      },
       "gradeReported": "4a",
       "gradeSystemReported": "French",
       "id": "cragguide:route:906d951c-eda9-4019-8ae7-0b12c46070d4",
       "kind": "route",
+      "lengthReportedM": 23,
       "name": "senza nome 2 (n.28 in guida)",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-alte",
       "sourceOnly": false,
@@ -1387,10 +2029,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-est-sinistra"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:92203cb3-1094-4e58-869e-88c8917c3909",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
+        }
+      },
       "gradeReported": "6b+",
       "gradeSystemReported": "French",
       "id": "cragguide:route:92203cb3-1094-4e58-869e-88c8917c3909",
       "kind": "route",
+      "lengthReportedM": 30,
       "name": "Pensionato",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-basse",
       "sourceOnly": false,
@@ -1409,10 +2060,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-est-sinistra"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:95194138-a237-4218-89ec-20006b105a3f",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
+        }
+      },
       "gradeReported": "5b",
       "gradeSystemReported": "French",
       "id": "cragguide:route:95194138-a237-4218-89ec-20006b105a3f",
       "kind": "route",
+      "lengthReportedM": 18,
       "name": "Soraparona",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-basse",
       "sourceOnly": false,
@@ -1420,10 +2080,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:954be3b8-14ca-4e03-87ad-68edc2552645",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
+        }
+      },
       "gradeReported": "4a",
       "gradeSystemReported": "French",
       "id": "cragguide:route:954be3b8-14ca-4e03-87ad-68edc2552645",
       "kind": "route",
+      "lengthReportedM": 15,
       "name": "senza nome 9 (n.7 in guida)",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-alte",
       "sourceOnly": false,
@@ -1442,10 +2111,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-est-sinistra"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:9740d8c8-05db-4157-9df7-0ac332119585",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/dinamiche"
+        }
+      },
       "gradeReported": "6a",
       "gradeSystemReported": "French",
       "id": "cragguide:route:9740d8c8-05db-4157-9df7-0ac332119585",
       "kind": "route",
+      "lengthReportedM": 12,
       "name": "iuhuuuu",
       "parentId": "cragguide:/crags/rocca-pendice/dinamiche",
       "sourceOnly": false,
@@ -1464,10 +2142,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/dinamiche"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:9b7bfd8d-5584-411e-ab10-75fc5ac0814e",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/dinamiche"
+        }
+      },
       "gradeReported": null,
       "gradeSystemReported": null,
       "id": "cragguide:route:9b7bfd8d-5584-411e-ab10-75fc5ac0814e",
       "kind": "route",
+      "lengthReportedM": 20,
       "name": "Se La Va La Va",
       "parentId": "cragguide:/crags/rocca-pendice/dinamiche",
       "sourceOnly": false,
@@ -1475,10 +2162,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/dinamiche"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:9d8946c5-3574-4583-b467-0143e1a8ab89",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/palestrina"
+        }
+      },
       "gradeReported": "6a",
       "gradeSystemReported": "French",
       "id": "cragguide:route:9d8946c5-3574-4583-b467-0143e1a8ab89",
       "kind": "route",
+      "lengthReportedM": 10,
       "name": "Bonsai",
       "parentId": "cragguide:/crags/rocca-pendice/palestrina",
       "sourceOnly": false,
@@ -1486,10 +2182,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/palestrina"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:9fb880a7-8cd0-4788-ba43-a741ed6df9e1",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/punta-della-croce-nord"
+        }
+      },
       "gradeReported": "6c",
       "gradeSystemReported": "French",
       "id": "cragguide:route:9fb880a7-8cd0-4788-ba43-a741ed6df9e1",
       "kind": "route",
+      "lengthReportedM": 30,
       "name": "Salta Claus",
       "parentId": "cragguide:/crags/rocca-pendice/punta-della-croce-nord",
       "sourceOnly": false,
@@ -1497,10 +2202,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/punta-della-croce-nord"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:a0f386bf-469b-447b-9333-27e1205662cc",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
+        }
+      },
       "gradeReported": "5a",
       "gradeSystemReported": "French",
       "id": "cragguide:route:a0f386bf-469b-447b-9333-27e1205662cc",
       "kind": "route",
+      "lengthReportedM": 15,
       "name": "Spigolo Del Nasetto",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-alte",
       "sourceOnly": false,
@@ -1508,10 +2222,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:a2e3d797-9ab1-4db0-8199-5f317235efc3",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/palestrina"
+        }
+      },
       "gradeReported": "6a",
       "gradeSystemReported": "French",
       "id": "cragguide:route:a2e3d797-9ab1-4db0-8199-5f317235efc3",
       "kind": "route",
+      "lengthReportedM": 10,
       "name": "Il futuro è di Elisa",
       "parentId": "cragguide:/crags/rocca-pendice/palestrina",
       "sourceOnly": false,
@@ -1519,10 +2242,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/palestrina"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:a31c73ef-e6be-4f00-a659-bc79f03f3e28",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-del-diavolo"
+        }
+      },
       "gradeReported": "5a",
       "gradeSystemReported": "French",
       "id": "cragguide:route:a31c73ef-e6be-4f00-a659-bc79f03f3e28",
       "kind": "route",
+      "lengthReportedM": 22,
       "name": "Vecchio scarpone",
       "parentId": "cragguide:/crags/rocca-pendice/parete-del-diavolo",
       "sourceOnly": false,
@@ -1530,10 +2262,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-del-diavolo"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:a39d9997-53ae-48a3-8c46-de1e638a3e86",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-est-attacchi"
+        }
+      },
       "gradeReported": "5c",
       "gradeSystemReported": "French",
       "id": "cragguide:route:a39d9997-53ae-48a3-8c46-de1e638a3e86",
       "kind": "route",
+      "lengthReportedM": 18,
       "name": "Videomare",
       "parentId": "cragguide:/crags/rocca-pendice/parete-est-attacchi",
       "sourceOnly": false,
@@ -1541,10 +2282,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-est-attacchi"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:a3a6cf72-ffeb-4041-8ee2-ff4e816de254",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/kundalini"
+        }
+      },
       "gradeReported": "6b",
       "gradeSystemReported": "French",
       "id": "cragguide:route:a3a6cf72-ffeb-4041-8ee2-ff4e816de254",
       "kind": "route",
+      "lengthReportedM": 25,
       "name": "Il Poeta E La Morte",
       "parentId": "cragguide:/crags/rocca-pendice/kundalini",
       "sourceOnly": false,
@@ -1563,10 +2313,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/punta-della-croce-nord"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:a41f1744-ecc2-4fd8-89e7-ef4cfbba839a",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/kundalini"
+        }
+      },
       "gradeReported": "6c",
       "gradeSystemReported": "French",
       "id": "cragguide:route:a41f1744-ecc2-4fd8-89e7-ef4cfbba839a",
       "kind": "route",
+      "lengthReportedM": 25,
       "name": "La Principessa Del Regno Dei Pulcini",
       "parentId": "cragguide:/crags/rocca-pendice/kundalini",
       "sourceOnly": false,
@@ -1585,10 +2344,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-est-attacchi"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:a9445d4b-1494-4ac0-b555-5c361e8a141c",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
+        }
+      },
       "gradeReported": "3",
       "gradeSystemReported": "French",
       "id": "cragguide:route:a9445d4b-1494-4ac0-b555-5c361e8a141c",
       "kind": "route",
+      "lengthReportedM": 22,
       "name": "Senza nome 3 (n.27 in guida)",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-alte",
       "sourceOnly": false,
@@ -1618,10 +2386,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/punta-della-croce-nord"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:b0042d29-5b43-46eb-972e-4546dbf4220b",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
+        }
+      },
       "gradeReported": "5c",
       "gradeSystemReported": "French",
       "id": "cragguide:route:b0042d29-5b43-46eb-972e-4546dbf4220b",
       "kind": "route",
+      "lengthReportedM": 30,
       "name": "Passerina",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-basse",
       "sourceOnly": false,
@@ -1629,10 +2406,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:b2f229b8-3a4e-47c7-8ad3-3812feee5a27",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/punta-della-croce-nord"
+        }
+      },
       "gradeReported": null,
       "gradeSystemReported": null,
       "id": "cragguide:route:b2f229b8-3a4e-47c7-8ad3-3812feee5a27",
       "kind": "route",
+      "lengthReportedM": 50,
       "name": "Evil Entity",
       "parentId": "cragguide:/crags/rocca-pendice/punta-della-croce-nord",
       "sourceOnly": false,
@@ -1640,10 +2426,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/punta-della-croce-nord"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:b4bbdb0d-3433-4a82-b9bc-e7b6fff1730e",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
+        }
+      },
       "gradeReported": "5a",
       "gradeSystemReported": "French",
       "id": "cragguide:route:b4bbdb0d-3433-4a82-b9bc-e7b6fff1730e",
       "kind": "route",
+      "lengthReportedM": 60,
       "name": "La Nord",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-basse",
       "sourceOnly": false,
@@ -1662,10 +2457,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/tartaruga"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:bce575aa-4f1a-431b-880c-e10cce8982b2",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
+        }
+      },
       "gradeReported": "5b",
       "gradeSystemReported": "French",
       "id": "cragguide:route:bce575aa-4f1a-431b-880c-e10cce8982b2",
       "kind": "route",
+      "lengthReportedM": 10,
       "name": "senza nome 10A",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-alte",
       "sourceOnly": false,
@@ -1706,10 +2510,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/sasso-delle-grotte"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:bff9d631-b8b4-4f47-9c86-6e12974db164",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
+        }
+      },
       "gradeReported": "5c",
       "gradeSystemReported": "French",
       "id": "cragguide:route:bff9d631-b8b4-4f47-9c86-6e12974db164",
       "kind": "route",
+      "lengthReportedM": 23,
       "name": "Pilastro Della Sette",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-alte",
       "sourceOnly": false,
@@ -1739,10 +2552,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/dinamiche"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:c0f47fc6-c07b-4441-816f-3d034daa5a68",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-est-sinistra"
+        }
+      },
       "gradeReported": "6a+",
       "gradeSystemReported": "French",
       "id": "cragguide:route:c0f47fc6-c07b-4441-816f-3d034daa5a68",
       "kind": "route",
+      "lengthReportedM": 35,
       "name": "Balla coi muschi",
       "parentId": "cragguide:/crags/rocca-pendice/parete-est-sinistra",
       "sourceOnly": false,
@@ -1772,10 +2594,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-est-attacchi"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:c96935d6-2349-4640-bfbd-4df027637a4f",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-est-attacchi"
+        }
+      },
       "gradeReported": "6a+",
       "gradeSystemReported": "French",
       "id": "cragguide:route:c96935d6-2349-4640-bfbd-4df027637a4f",
       "kind": "route",
+      "lengthReportedM": 18,
       "name": "Banana",
       "parentId": "cragguide:/crags/rocca-pendice/parete-est-attacchi",
       "sourceOnly": false,
@@ -1794,10 +2625,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/lavagne-nere"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:cbf49cc9-67a0-4290-abf3-f69a6c8e4598",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
+        }
+      },
       "gradeReported": "4b",
       "gradeSystemReported": "French",
       "id": "cragguide:route:cbf49cc9-67a0-4290-abf3-f69a6c8e4598",
       "kind": "route",
+      "lengthReportedM": 30,
       "name": "Senza nome 8 (n.21 in guida)",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-alte",
       "sourceOnly": false,
@@ -1805,10 +2645,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:cc40fee5-c413-47b9-b3e0-f230d43b4665",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
+        }
+      },
       "gradeReported": "4c",
       "gradeSystemReported": "French",
       "id": "cragguide:route:cc40fee5-c413-47b9-b3e0-f230d43b4665",
       "kind": "route",
+      "lengthReportedM": 15,
       "name": "Via Per Arrivare In Terrazzino Sx (scarpìe)",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-alte",
       "sourceOnly": false,
@@ -1849,10 +2698,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-est-attacchi"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:d7a81450-8501-43bb-8b2c-5f3283b4e77a",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/punta-della-croce-nord"
+        }
+      },
       "gradeReported": "5c+",
       "gradeSystemReported": "French",
       "id": "cragguide:route:d7a81450-8501-43bb-8b2c-5f3283b4e77a",
       "kind": "route",
+      "lengthReportedM": 32,
       "name": "Chiodi vecchi",
       "parentId": "cragguide:/crags/rocca-pendice/punta-della-croce-nord",
       "sourceOnly": false,
@@ -1871,10 +2729,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/dinamiche"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:d9eb4fca-e276-4aca-9cb0-459dbe553059",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-del-diavolo"
+        }
+      },
       "gradeReported": null,
       "gradeSystemReported": null,
       "id": "cragguide:route:d9eb4fca-e276-4aca-9cb0-459dbe553059",
       "kind": "route",
+      "lengthReportedM": 80,
       "name": "Diedro Carron Via Classica Disl. 80m 4a, 5a, A2 A3 (7b+ Solo",
       "parentId": "cragguide:/crags/rocca-pendice/parete-del-diavolo",
       "sourceOnly": false,
@@ -1904,10 +2771,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/sasso-delle-grotte"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:db835a15-c274-4b80-8d29-85df4e6b0c5b",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
+        }
+      },
       "gradeReported": "3",
       "gradeSystemReported": "French",
       "id": "cragguide:route:db835a15-c274-4b80-8d29-85df4e6b0c5b",
       "kind": "route",
+      "lengthReportedM": 22,
       "name": "Senza nome 1 (n.29 in guida)",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-alte",
       "sourceOnly": false,
@@ -1926,10 +2802,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-est-attacchi"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:dbcf7792-bafb-43dc-980f-ed4d04868349",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
+        }
+      },
       "gradeReported": "5c",
       "gradeSystemReported": "French",
       "id": "cragguide:route:dbcf7792-bafb-43dc-980f-ed4d04868349",
       "kind": "route",
+      "lengthReportedM": 18,
       "name": "Fessure di Stefy 2",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-basse",
       "sourceOnly": false,
@@ -1937,10 +2822,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:dd26f27e-9bab-47b6-b1d6-45a29f11cb97",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
+        }
+      },
       "gradeReported": null,
       "gradeSystemReported": null,
       "id": "cragguide:route:dd26f27e-9bab-47b6-b1d6-45a29f11cb97",
       "kind": "route",
+      "lengthReportedM": 30,
       "name": "Via Dotto",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-basse",
       "sourceOnly": false,
@@ -1948,10 +2842,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:df139d35-2257-4128-9e19-e29767b315ca",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/sasso-delle-grotte"
+        }
+      },
       "gradeReported": "4c",
       "gradeSystemReported": "French",
       "id": "cragguide:route:df139d35-2257-4128-9e19-e29767b315ca",
       "kind": "route",
+      "lengthReportedM": 17,
       "name": "Il mio amore per Emanuela",
       "parentId": "cragguide:/crags/rocca-pendice/sasso-delle-grotte",
       "sourceOnly": false,
@@ -1970,10 +2873,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/tartaruga"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:e081283a-ad70-4062-a5a6-ef93a35ada1e",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
+        }
+      },
       "gradeReported": "4a",
       "gradeSystemReported": "French",
       "id": "cragguide:route:e081283a-ad70-4062-a5a6-ef93a35ada1e",
       "kind": "route",
+      "lengthReportedM": 15,
       "name": "Via Per Arrivare In Terrazzino Dx",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-alte",
       "sourceOnly": false,
@@ -1981,10 +2893,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:e448797d-cf15-4ed1-8da0-bd9a815a87ce",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/dinamiche"
+        }
+      },
       "gradeReported": "5c",
       "gradeSystemReported": "French",
       "id": "cragguide:route:e448797d-cf15-4ed1-8da0-bd9a815a87ce",
       "kind": "route",
+      "lengthReportedM": 30,
       "name": "venerdì 13",
       "parentId": "cragguide:/crags/rocca-pendice/dinamiche",
       "sourceOnly": false,
@@ -1992,10 +2913,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/dinamiche"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:e47171b5-ef19-4dee-ba8b-4fdee750cf5d",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-est-attacchi"
+        }
+      },
       "gradeReported": "6a",
       "gradeSystemReported": "French",
       "id": "cragguide:route:e47171b5-ef19-4dee-ba8b-4fdee750cf5d",
       "kind": "route",
+      "lengthReportedM": 18,
       "name": "Ape Maia",
       "parentId": "cragguide:/crags/rocca-pendice/parete-est-attacchi",
       "sourceOnly": false,
@@ -2003,10 +2933,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-est-attacchi"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:e63ec35b-3b6c-4acc-9d2d-c119b4f1f3f3",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
+        }
+      },
       "gradeReported": "5c",
       "gradeSystemReported": "French",
       "id": "cragguide:route:e63ec35b-3b6c-4acc-9d2d-c119b4f1f3f3",
       "kind": "route",
+      "lengthReportedM": 20,
       "name": "Idi Amin",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-basse",
       "sourceOnly": false,
@@ -2014,10 +2953,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:e7cb2d2c-58a9-4ca0-94d3-1864be1a23b2",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
+        }
+      },
       "gradeReported": "5b",
       "gradeSystemReported": "French",
       "id": "cragguide:route:e7cb2d2c-58a9-4ca0-94d3-1864be1a23b2",
       "kind": "route",
+      "lengthReportedM": 25,
       "name": "Diedro dei due compari",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-basse",
       "sourceOnly": false,
@@ -2036,10 +2984,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-est-centrale"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:ecbdb134-b823-4798-bf08-1a2980425c83",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
+        }
+      },
       "gradeReported": "6b+",
       "gradeSystemReported": "French",
       "id": "cragguide:route:ecbdb134-b823-4798-bf08-1a2980425c83",
       "kind": "route",
+      "lengthReportedM": 25,
       "name": "Punto Rosso",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-basse",
       "sourceOnly": false,
@@ -2047,10 +3004,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:ecf9262a-8603-4159-9d7f-5cb68b590b11",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/dinamiche"
+        }
+      },
       "gradeReported": "5c",
       "gradeSystemReported": "French",
       "id": "cragguide:route:ecf9262a-8603-4159-9d7f-5cb68b590b11",
       "kind": "route",
+      "lengthReportedM": 34,
       "name": "Piove, governo ladro",
       "parentId": "cragguide:/crags/rocca-pendice/dinamiche",
       "sourceOnly": false,
@@ -2058,10 +3024,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/dinamiche"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:ed792173-748f-4e89-a869-b8554026bcd2",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/punta-della-croce-nord"
+        }
+      },
       "gradeReported": "7a",
       "gradeSystemReported": "French",
       "id": "cragguide:route:ed792173-748f-4e89-a869-b8554026bcd2",
       "kind": "route",
+      "lengthReportedM": 20,
       "name": "Frankies",
       "parentId": "cragguide:/crags/rocca-pendice/punta-della-croce-nord",
       "sourceOnly": false,
@@ -2091,10 +3066,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-est-attacchi"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:f2297dfb-5fc8-4342-919c-7ecae14ed58c",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/punta-della-croce-nord"
+        }
+      },
       "gradeReported": "7a",
       "gradeSystemReported": "French",
       "id": "cragguide:route:f2297dfb-5fc8-4342-919c-7ecae14ed58c",
       "kind": "route",
+      "lengthReportedM": 35,
       "name": "L'officina degli svitati",
       "parentId": "cragguide:/crags/rocca-pendice/punta-della-croce-nord",
       "sourceOnly": false,
@@ -2113,10 +3097,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/sasso-delle-grotte"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:f529c04a-2294-4a35-b0f2-28d20527b56e",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
+        }
+      },
       "gradeReported": "5b",
       "gradeSystemReported": "French",
       "id": "cragguide:route:f529c04a-2294-4a35-b0f2-28d20527b56e",
       "kind": "route",
+      "lengthReportedM": 20,
       "name": "Ghiro Ghiro Tondo",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-basse",
       "sourceOnly": false,
@@ -2124,10 +3117,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:f6846231-7279-4c6e-9a08-3abef4e5ab86",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-del-diavolo"
+        }
+      },
       "gradeReported": null,
       "gradeSystemReported": null,
       "id": "cragguide:route:f6846231-7279-4c6e-9a08-3abef4e5ab86",
       "kind": "route",
+      "lengthReportedM": 100,
       "name": "Spigolone Classica",
       "parentId": "cragguide:/crags/rocca-pendice/parete-del-diavolo",
       "sourceOnly": false,
@@ -2179,10 +3181,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/tartaruga"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:fba02a62-5d1b-41cb-8e1d-c44fff5fabdc",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
+        }
+      },
       "gradeReported": "4b",
       "gradeSystemReported": "French",
       "id": "cragguide:route:fba02a62-5d1b-41cb-8e1d-c44fff5fabdc",
       "kind": "route",
+      "lengthReportedM": 22,
       "name": "Senza nome 7 (n.23 in guida)",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-alte",
       "sourceOnly": false,
@@ -2190,10 +3201,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:fcccdcd5-fe23-4b41-912e-b56fcb97652e",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-del-diavolo"
+        }
+      },
       "gradeReported": "6a",
       "gradeSystemReported": "French",
       "id": "cragguide:route:fcccdcd5-fe23-4b41-912e-b56fcb97652e",
       "kind": "route",
+      "lengthReportedM": 30,
       "name": "Caramello",
       "parentId": "cragguide:/crags/rocca-pendice/parete-del-diavolo",
       "sourceOnly": false,
@@ -2212,10 +3232,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-est-sinistra"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:fd8a8773-795b-495b-852c-a749a0260265",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
+        }
+      },
       "gradeReported": "4a",
       "gradeSystemReported": "French",
       "id": "cragguide:route:fd8a8773-795b-495b-852c-a749a0260265",
       "kind": "route",
+      "lengthReportedM": 23,
       "name": "senza nome 6 (n.24 in guida)",
       "parentId": "cragguide:/crags/rocca-pendice/numerate-alte",
       "sourceOnly": false,
@@ -2223,10 +3252,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:fe420b12-4062-45cb-8071-2d5fe1544723",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/dinamiche"
+        }
+      },
       "gradeReported": null,
       "gradeSystemReported": null,
       "id": "cragguide:route:fe420b12-4062-45cb-8071-2d5fe1544723",
       "kind": "route",
+      "lengthReportedM": 20,
       "name": "Fessura Rinaldi",
       "parentId": "cragguide:/crags/rocca-pendice/dinamiche",
       "sourceOnly": false,
@@ -2234,10 +3272,19 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/dinamiche"
     },
     {
+      "factProvenance": {
+        "lengthReportedM": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:fe909b5b-d98d-4c1f-b3b3-61c673a5c0a8",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/punta-della-croce-nord"
+        }
+      },
       "gradeReported": "8a",
       "gradeSystemReported": "French",
       "id": "cragguide:route:fe909b5b-d98d-4c1f-b3b3-61c673a5c0a8",
       "kind": "route",
+      "lengthReportedM": 17,
       "name": "Il Sogno Delle Tartarughe Blu",
       "parentId": "cragguide:/crags/rocca-pendice/punta-della-croce-nord",
       "sourceOnly": false,
