@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import '../alpineMap.css';
 import { Map as MapLibreMap, Marker, NavigationControl, Popup, type GeoJSONSource } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
@@ -182,11 +182,15 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,illu
   const initialized=useRef(false);
   const [ready,setReady]=useState(false);
   const [showTrails,setShowTrails]=useState(Boolean(selected || routes.length));
-  const frame=atlasCameraFrame({
+  // Route GPX polylines can contain thousands of nodes. Altitude hover updates
+  // must not even recompute their bounds if the geographic data is unchanged.
+  const frame=useMemo(()=>atlasCameraFrame({
     selected,selectedPoint,places,kind,naturalPoints,naturalSourceLines,
     naturalPolygons,selectedPolygonSlug,routes,fitNaturalSourceLines,
     fitNaturalPoints,maxFitNaturalZoom,initialPointZoom,
-  });
+  }),[selected,selectedPoint,places,kind,naturalPoints,naturalSourceLines,
+    naturalPolygons,selectedPolygonSlug,routes,fitNaturalSourceLines,
+    fitNaturalPoints,maxFitNaturalZoom,initialPointZoom]);
   const frameKey=frame?.key??'';
   const frameRef=useRef(frame);
   frameRef.current=frame;
