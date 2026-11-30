@@ -328,12 +328,14 @@ export function ClimbingCuratedPage(){
           <section className="cb-curated-map" aria-label="Mappa delle falesie">
             <div className="cb-curated-map-head"><h2>Falesie sulla mappa</h2>
               <p>{count(filteredSites.length)} posizioni · clicca una falesia per aprire la scheda</p></div>
-            <AlpineAtlasMap places={[]} kind="borgo" naturalPoints={[...sitePoints,...communityPoints]}
+            <AlpineAtlasMap places={[]} kind="borgo" naturalPoints={[...sitePoints,...communityPoints,
+              ...(communityPick?[{slug:'community-draft-coordinate',name:'Punto scelto (da verificare)',
+                lat:communityPick.lat,lng:communityPick.lng,subtype:'draft'}]:[])]}
               onCoordinatePick={communityPickEnabled?point=>{
                 setCommunityPick(point);setCommunityPickEnabled(false);
               }:undefined}
               onNaturalSelect={point=>{
-                if(communityPickEnabled)return;
+                if(communityPickEnabled||point.slug==='community-draft-coordinate')return;
                 if(point.slug.startsWith('community:site:')){
                   window.location.assign('/falesie/?community='+encodeURIComponent(point.slug));
                   return;
