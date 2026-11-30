@@ -197,6 +197,14 @@ export function ClimbingTopoEditorV2({photo,routes,userId,onDone}:{
       event.preventDefault();historyMove('redo');
     }
   };
+  const unsavedCount=Object.values(sessions).filter(entry=>
+    JSON.stringify(entry.history.present)!==entry.saved).length;
+  const close=()=>{
+    if(saving)return;
+    if(unsavedCount&&typeof window!=='undefined'&&!window.confirm(
+      'Ci sono '+unsavedCount+' vie con modifiche non salvate. Chiudere senza salvarle?'))return;
+    onDone();
+  };
   if(!routes.length)return <p>Nessuna via G1 verificata è associabile alla fotografia.</p>;
   return <section className="cb-topo-v2-editor" aria-label="Editor topo fotografico v2"
     onKeyDown={keys}>
@@ -204,7 +212,7 @@ export function ClimbingTopoEditorV2({photo,routes,userId,onDone}:{
       <div><strong>EDITOR TOPO / V2</strong>
         <p>Le linee sono proposte private in coordinate fotografiche, non GPS.
           Le linee di fonte restano inalterate.</p></div>
-      <button type="button" onClick={onDone}>Chiudi editor</button>
+      <button type="button" onClick={close} disabled={saving}>Chiudi editor</button>
     </header>
     <div className="cb-topo-v2-route-picker">
       <label>Via da modificare
@@ -222,6 +230,20 @@ export function ClimbingTopoEditorV2({photo,routes,userId,onDone}:{
       <span>{photo.routes.length} linee documentate · {routes.length} vie selezionabili</span>
       <span>{active?.revision?'Revisione '+active.revision:'Nuova proposta'}</span>
     </div>
+    {photo.routes.length>1&&<div className="cb-topo-v2-photo-routes"
+      role="group" aria-label="Vie documentate sulla fotografia">
+      <strong>LINEE DI FONTE VISIBILI</strong>
+      {photo.routes.map((row,index)=>routes.some(r=>r.id===row.curatedRouteId)&&
+        <button type="button" key={row.curatedRouteId}
+          aria-pressed={routeId===row.curatedRouteId}
+          disabled={loading||saving}
+          onClick={()=>{setRouteId(row.curatedRouteId);setSelectedIndex(null);
+            setRevisions(null);setSuccess(null);setError(null);}}>
+          <span className="cb-topo-v2-photo-route-dot"
+            data-colour={index%5} aria-hidden="true"/>
+          {row.name||routes.find(r=>r.id===row.curatedRouteId)?.name||'Via documentata'}
+        </button>)}
+    </div>}
     {loadError&&<p role="alert" className="cb-climb-editor-error">{loadError}</p>}
     {loading?<p role="status">Recupero delle tue bozze…</p>:
     document&&<><div className="cb-topo-v2-toolbar" role="group" aria-label="Strumenti della linea">
