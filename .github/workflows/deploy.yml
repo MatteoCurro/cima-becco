@@ -68,7 +68,7 @@ jobs:
           # backup site too; its JavaScript origins must include the
           # github.io domain in Google Cloud for the button to work there.
           VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
-          # Public restricted Mapbox browser token, optional; when absent the UI uses OpenFreeMap.
+          # Shared MapLibre renderer: public Mapbox tile token, optional.
           VITE_MAPBOX_ACCESS_TOKEN: ${{ vars.CIMABECCO_MAPBOX_ACCESS_TOKEN }}
           # URL e key publishable NON sono segreti. Possono essere sostituiti
           # da GitHub Repository Variables senza cambiare il codice.
@@ -87,7 +87,7 @@ jobs:
           # Il client Google OAuth dell'account richiede configurazione separata.
           VITE_COMMUNITY_GOOGLE_ENABLED: 'false'
 
-      - name: Configure Terra Forma reference preview from a restricted public Mapbox token
+      - name: Configure isolated Terra Forma preview
         env:
           TERRA_MAPBOX_TOKEN: ${{ vars.CIMABECCO_MAPBOX_ACCESS_TOKEN }}
         run: |
