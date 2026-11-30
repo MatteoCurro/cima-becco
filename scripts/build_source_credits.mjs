@@ -46,7 +46,7 @@ export const SOURCE_PROVIDERS = Object.freeze([
    url:'https://github.com/StarlightsJourney/HillGPX',licence:'MIT e altre licenze nelle dipendenze'},
 ]);
 
-export function makeCentralCredits(places=[],routes=[],peakPhotos={}, generatedAt='',municipalities=[],people=[],summits=[],naturalPasses=[],naturalLakes=[],lakePointsG1=[],caiOrganizations=[]) {
+export function makeCentralCredits(places=[],routes=[],peakPhotos={}, generatedAt='',municipalities=[],people=[],summits=[],naturalPasses=[],naturalLakes=[],lakePointsG1=[],caiOrganizations=[],climbingTopos=null) {
   const records=[];
   const dedup=new Set();
   const add=(kind,slug,name,src,author,licence,mediaUrl)=>{
@@ -57,11 +57,11 @@ export function makeCentralCredits(places=[],routes=[],peakPhotos={}, generatedA
     // SAME detail page: uniqueness must include each individual media URL.
     const key=[kind,slug,src,mediaUrl||''].join('\x1f');
     if(dedup.has(key))return; dedup.add(key);
-    const path=kind==='person'?'fonti-e-crediti':kind==='route'?'route':kind==='peak'?'place':kind==='summit'?'cime':kind==='natural_pass'?'passi':kind==='natural_lake'?'laghi':kind==='natural_lake_g1'?'laghi/identificati':kind==='municipality'?'comuni':kind==='cai_organization'?'sezioni-cai':
+    const path=kind==='person'?'fonti-e-crediti':kind==='route'?'route':kind==='peak'?'place':kind==='summit'?'cime':kind==='natural_pass'?'passi':kind==='natural_lake'?'laghi':kind==='natural_lake_g1'?'laghi/identificati':kind==='municipality'?'comuni':kind==='cai_organization'?'sezioni-cai':kind==='climbing_topo'?'falesie':
       kind==='rifugio'?'rifugi':kind==='bivacco'?'bivacchi':'borghi';
     records.push({
       kind,slug,name:String(name||slug).slice(0,180),
-      entityUrl:kind==='person'?'/fonti-e-crediti/':'/'+path+'/'+encodeURIComponent(slug)+'/',
+      entityUrl:kind==='person'?'/fonti-e-crediti/':kind==='climbing_topo'?'/falesie/?record='+encodeURIComponent(slug):'/'+path+'/'+encodeURIComponent(slug)+'/',
       sourceUrl:src,author:author.trim().slice(0,240),
       licence:licence.slice(0,150),mediaUrl:mediaUrl||null,
     });
@@ -224,6 +224,16 @@ export function makeCentralCredits(places=[],routes=[],peakPhotos={}, generatedA
     for(const photo of r.photos||[])
       add('route',r.slug,r.name,photo.sourceUrl,photo.author||'Archivio della fonte',
           photo.license,photo.url);
+  }
+  // Every displayed climbing topo file is credited against its verified G1 route.
+  // The exact Commons file license/author is stored in the approval manifest.
+  for(const photo of climbingTopos?.photos||[]){
+    const media=photo.media;
+    if(!media||!photo.commonsFile)continue;
+    for(const route of photo.routes||[])
+      add('climbing_topo',route.curatedRouteId,route.name||route.curatedRouteId,
+        media.sourcePageUrl,media.author,media.license,
+        'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(photo.commonsFile.replace(/ /g,'_'))+'?width=1440');
   }
   for(const [slug,photo] of Object.entries(peakPhotos||{})) {
     if(Array.isArray(photo) && photo.length>=4)
