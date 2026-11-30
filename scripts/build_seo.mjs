@@ -439,21 +439,22 @@ const breadcrumbLd = (items) => ({
   itemListElement: [['Cima Becco', `${SITE}/`], ...items].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, ...(item ? { item } : {}) })),
 });
 
-// A navigable catalogue landing, but NO canonical climbing-area dossier or SEO
-// until individual G2 identity, facts and media pass the canonical quality gate.
+// Only reviewed G1 source-backed climbing records are browser-visible.
+// No individual SEO dossier is emitted until a separate G2 editorial gate.
 page({
   path:'falesie/',
-  title:'Falesie e aree di arrampicata · Censimento G0 · Cima Becco',
-  description:'Mappa consultabile dei record di fonte sulle aree di arrampicata: posizioni indicative, caratteristiche dichiarate e provenienza. Nessuna certificazione degli accessi.',
+  title:'Falesie, settori e vie verificate · Cima Becco',
+  description:'Catalogo curato delle falesie e delle vie con identità e relazioni documentate. Le posizioni dei settori non sono indicate come accessi verificati.',
   noindex:true,
   jsonLd:{'@context':'https://schema.org','@type':'CollectionPage',
-    name:'Falesie e aree di arrampicata · censimento fonte G0',
+    name:'Falesie, settori e vie · schede G1',
     url:SITE+'/falesie/'},
-  body:crumbs([['Falesie e aree di arrampicata',null]])+
-    '<div class="cima-seo-eyebrow">CIMA BECCO · CENSIMENTO DI FONTE · NOINDEX</div>'+
-    '<h1>Falesie e aree di arrampicata</h1>'+
-    '<p>La mappa interattiva censisce esclusivamente record OpenStreetMap/OpenBeta con coordinate documentate e attributi della fonte. Non sono indicati accessi sicuri, vie verificate o perimetri ufficiali.</p>'+
-    '<p><a href="'+SITE+'/#falesie">Apri la mappa e filtra il catalogo</a></p>'
+  body:crumbs([['Falesie e arrampicata',null]])+
+    '<div class="cima-seo-eyebrow">CIMA BECCO · FALESIE DOCUMENTATE</div>'+
+    '<h1>Falesie, settori e vie</h1>'+
+    '<p>Il catalogo mostra soltanto le schede con identità, relazioni e provenienza documentate. I dati non verificati sono esclusi dalla pubblicazione.</p>'+
+    '<p>Le coordinate indicano il luogo censito dalla fonte, non l’accesso alla parete o la partenza di una via.</p>'+
+    '<p><a href="'+SITE+'/#falesie">Esplora il catalogo curato</a></p>'
 });
 
 function placePage({ slug, name, lat, lng, heightM, kind, country, countryCode, text, photo, routesHere }) {
