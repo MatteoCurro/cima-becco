@@ -6,6 +6,8 @@ on:
       - .github/workflows/climbing-photo-topos-g0-v1.yml
       - scripts/import_openclimbing_photo_topos_v1.py
       - scripts/materialize_climbing_photo_topos_v1.py
+      - scripts/build_climbing_photo_topo_review_v1.py
+      - tests/test_build_climbing_photo_topo_review_v1.py
       - tests/test_openclimbing_photo_topos_v1.py
       - src/components/ClimbingPhotoTopos.tsx
       - src/lib/climbingPhotoTopos.ts
@@ -29,7 +31,8 @@ jobs:
           python-version: '3.12'
       - name: Python extract and manual-approval contract
         run: |
-          python -m py_compile scripts/import_openclimbing_photo_topos_v1.py scripts/materialize_climbing_photo_topos_v1.py
+          python -m py_compile scripts/import_openclimbing_photo_topos_v1.py scripts/materialize_climbing_photo_topos_v1.py scripts/build_climbing_photo_topo_review_v1.py
+          python -m unittest discover -s tests -p test_build_climbing_photo_topo_review_v1.py -v
           python -m unittest discover -s tests -p test_openclimbing_photo_topos_v1.py -v
       - uses: actions/setup-node@v4
         with:
@@ -74,10 +77,16 @@ jobs:
           assert audit["distinctPhotos"] == len(data["photos"])
           print("ITALY_PHOTO_TOPO_AUDIT", json.dumps(audit, sort_keys=True))
           PY
+      - name: Generate detached visual review page (not published in dist)
+        run: |
+          python scripts/build_climbing_photo_topo_review_v1.py \
+            --candidates build/climbing-topos/openclimbing-candidates.json \
+            --output build/climbing-topos/review.html
       - uses: actions/upload-artifact@v4
         with:
           name: climbing-photo-topo-italy-review-candidates
           path: |
             build/climbing-topos/audit.json
             build/climbing-topos/openclimbing-candidates.json
+            build/climbing-topos/review.html
           retention-days: 14
