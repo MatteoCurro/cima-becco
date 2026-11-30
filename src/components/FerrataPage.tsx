@@ -20,7 +20,7 @@ import { AtlasIndexWorkspace, AtlasIndexMobileSwitch } from './AtlasIndexWorkspa
 import { ClimbingVectorCover } from './ClimbingVectorCover';
 import { FerrataConnections } from './FerrataConnections';
 import { FaIcon, type FaIconName } from './FaIcon';
-import { AtlasCompletionButton,usePublicCompletionCounts,CompletionPeople } from './AtlasCompletion';
+import { AtlasCompletionButton } from './AtlasCompletion';
 import { usePageTitle } from '../lib/pageTitle';
 import '../alpineAtlas.css';
 import '../alpineExplore.css';
@@ -435,9 +435,6 @@ export function FerrataPage(){
     !query.trim()||[item.name,item.sourceRegionalContext,item.startAsText||'',
       item.endAsText||'',item.supportPlacesAsText||''].some(t=>
         t.toLocaleLowerCase('it-IT').includes(query.trim().toLocaleLowerCase('it-IT')))),[query]);
-  const people=usePublicCompletionCounts('ferrata',[
-    ...matches.map(item=>item.slug),...reviewedMatches.map(item=>item.slug),
-  ]);
   const points=useMemo(()=>[
     ...matches.map(e=>({slug:e.slug,name:e.name,lat:e.geo.point.lat,lng:e.geo.point.lng,
       subtype:'ferrata_tour_reference_point'})),
