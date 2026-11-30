@@ -4,7 +4,7 @@ import {commonsPhotoSrc,type ApprovedTopoPhoto,type TopoMarker} from '../lib/cli
 import {decodeTopoPath,encodeTopoPath} from '../lib/climbingTopoPath';
 import {fromLegacyTopoPath,newTopoHistory,commitTopoHistory,
   undoTopoHistory,redoTopoHistory,editTopoPoint,insertTopoPoint,
-  snapTopoPoint,legacyTopoPathFromV2,type TopoPointV2,type PhotoTopoHistory,
+  snapTopoPoint,legacyTopoPathFromV2,type PhotoTopoHistory,
   type PhotoTopoDraftV2,type TopoSnapAnchor} from '../lib/climbingTopoV2';
 import {listMyTopoPhotoDrafts,listMyTopoRevisions,
   saveMyClimbingTopoV2,type MyTopoRevision} from '../lib/climbingUserActivity';
