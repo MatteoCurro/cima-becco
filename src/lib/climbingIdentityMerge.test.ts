@@ -1,6 +1,7 @@
 import {describe,expect,it} from 'vitest';
 import {preflightClimbingIdentityMerge,readCanonicalAliases,
-  resolveClimbingCanonicalRedirect,type ClimbingIdentityMerge} from './climbingIdentityMerge';
+  resolveClimbingCanonicalRedirect,type ClimbingIdentityMerge,
+  type ClimbingCanonicalAlias} from './climbingIdentityMerge';
 import type {CuratedClimbingRow} from './climbingCurated';
 import type {ClimbingState} from './climbingContributions';
 
@@ -27,6 +28,11 @@ const alias:ClimbingIdentityMerge={
   author_id:null,reviewer_id:null,reviewer_note:'Identità verificata',
   target_path:PATH,target_name:'Rocca Pendice',
   reviewed_at:'2026-11-30T21:00:00Z',created_at:'2026-11-30T20:00:00Z',
+};
+const publicAlias:ClimbingCanonicalAlias={
+  source_id:SOURCE,target_id:TARGET,entity_kind:'site',
+  source_version:3,target_name:'Rocca Pendice',
+  target_path:PATH,merge_id:alias.id,reviewed_at:'2026-11-30T21:00:00Z',
 };
 const input=(overrides:Record<string,unknown>={})=>({
   sourceId:SOURCE,targetId:TARGET,kind:'site' as const,
@@ -84,12 +90,12 @@ describe('M5 identity review preflight — never a destructive G1 merge',()=>{
   });
   it('redirects only an approved same-version alias with canonical permalink',()=>{
     const links=(id:string)=>id===TARGET?PATH:null;
-    const valid=readCanonicalAliases([alias],[site],[state]);
+    const valid=readCanonicalAliases([publicAlias],[site],[state]);
     expect(resolveClimbingCanonicalRedirect(SOURCE,valid,links)).toBe(PATH);
-    expect(readCanonicalAliases([{...alias,status:'reverted'}],[site],[state]).size).toBe(0);
-    expect(readCanonicalAliases([alias],[site],[{...state,version:4}]).size).toBe(0);
+    expect(readCanonicalAliases([],[site],[state]).size).toBe(0);
+    expect(readCanonicalAliases([publicAlias],[site],[{...state,version:4}]).size).toBe(0);
     expect(resolveClimbingCanonicalRedirect(SOURCE,valid,()=>'/falesie/renamed/')).toBeNull();
-    expect(readCanonicalAliases([{...alias,target_id:'cragguide:site:missing'}],[site],[state]).size).toBe(0);
+    expect(readCanonicalAliases([{...publicAlias,target_id:'cragguide:site:missing'}],[site],[state]).size).toBe(0);
   });
   it('does not rewrite source history, private user data or a G1 ID in preflight',()=>{
     const before=JSON.stringify({site,state});
