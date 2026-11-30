@@ -1,0 +1,98 @@
+name: Audit falesie G1 — settori vs vie e sorgenti mancanti (no changes)
+
+on:
+  push:
+    branches:
+      - audit/climbing-sector-route-classification-20261130
+    paths:
+      - scripts/audit_climbing_sector_route_ontology_v1.py
+      - tests/test_audit_climbing_sector_route_ontology_v1.py
+      - .github/workflows/audit-climbing-sector-route-ontology-v1.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: climbing-ontology-g1-audit-v1
+  cancel-in-progress: true
+
+jobs:
+  audit-ontology:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate classification signals without altering public records
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_audit_climbing_sector_route_ontology_v1.py' -v
+          python -m py_compile scripts/audit_climbing_sector_route_ontology_v1.py
+      - name: Recover published G1 from main and 14 original national checkpoints
+        run: |
+          set -euo pipefail
+          mkdir -p build/climbing-ontology-audit/original
+          gh api "repos/$GITHUB_REPOSITORY/contents/public/data/atlas/climbing-curated-public-v1.json?ref=main" \
+            -H 'Accept: application/vnd.github.raw+json' \
+            > build/climbing-ontology-audit/public-manifest.json
+          test -s build/climbing-ontology-audit/public-manifest.json
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          p=Path('build/climbing-ontology-audit/public-manifest.json')
+          d=json.loads(p.read_text())
+          assert d['schema']=='cimabecco.climbing-curated-public.v1'
+          assert len(d['records'])>=4172
+          print('READ_MAIN_MANIFEST',len(d['records']))
+          PY
+          for shard in $(seq 0 13); do
+            if [ "$shard" -eq 0 ]; then run=46360443771
+            elif [ "$shard" -eq 1 ]; then run=46361164842
+            else run=46362351603
+            fi
+            gh run download "$run" --repo "$GITHUB_REPOSITORY" \
+              --name "cragguide-national-shard-${shard}-of-96" \
+              --dir "build/climbing-ontology-audit/original/national-$shard"
+          done
+          gh run download 46352230424 --repo "$GITHUB_REPOSITORY" \
+            --name "cragguide-hierarchy-source-only-pilot-0" \
+            --dir build/climbing-ontology-audit/original/rocca-pendice-pilot
+          test "$(find build/climbing-ontology-audit/original -name source-checkpoint.json | wc -l)" -eq 15
+      - name: Audit 419 source-backed sectors and publish ONLY aggregate metrics
+        run: |
+          set -euo pipefail
+          python -m scripts.audit_climbing_sector_route_ontology_v1 \
+            --manifest build/climbing-ontology-audit/public-manifest.json \
+            --sources build/climbing-ontology-audit/original \
+            --output build/climbing-ontology-audit/internal-full-audit-NOT-PUBLISHED.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path('build/climbing-ontology-audit')
+          d=json.loads((root/'internal-full-audit-NOT-PUBLISHED.json').read_text())
+          assert d['approvedCounts']['sector']+d['approvedCounts'].get('subsector',0)>=419
+          assert d['autoReclassified']==0 and d['publicRecordMutations']==0
+          assert d['draftRowsExported']==0
+          keep=('schema','inputRecords','approvedCounts','sourceRows',
+                'sectorCounts','sectorSourceMissingCount',
+                'criticalMisclassificationEvidenceCount','sameNameSectorRouteCount',
+                'duplicateNamesWithinSameParent','autoReclassified','publicRecordMutations',
+                'draftRowsExported','interpretation')
+          safe={k:d[k] for k in keep}
+          out=root/'aggregate-summary-only.json'
+          out.write_text(json.dumps(safe,ensure_ascii=False,indent=2,sort_keys=True)+'\n')
+          print('AUDIT_AGGREGATE_ONLY',json.dumps(safe,ensure_ascii=False,sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: climbing-sector-route-ontology-aggregate-only-no-private-review
+          path: build/climbing-ontology-audit/aggregate-summary-only.json
+          if-no-files-found: warn
+          retention-days: 30
