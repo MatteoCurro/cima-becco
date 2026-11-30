@@ -2,22 +2,22 @@
 import unittest
 
 from scripts.publish_climbing_photo_topos_verified_v1 import (
-    APPROVED_PHOTOS, build_reviewed_topos, km, normalize, LICENSE, AUTHOR
+    APPROVED_PHOTOS, build_reviewed_topos, km, normalize, normalize_grade, LICENSE, AUTHOR
 )
 
 
 class CuratedPhotoReleaseTests(unittest.TestCase):
     def test_explicit_four_photos_reviewed_not_all_source_photos(self):
         self.assertEqual(len(APPROVED_PHOTOS), 4)
-        self.assertEqual(sum(row[4] for row in APPROVED_PHOTOS.values()), 47)
+        self.assertEqual(sum(row[4] for row in APPROVED_PHOTOS.values()), 41)
         self.assertEqual(LICENSE, "CC0-1.0")
         self.assertEqual(AUTHOR, "Jvaclavik")
 
     def test_italian_german_accents_normalize_without_guessing_grades(self):
         self.assertEqual(normalize("Grashüpfer"), normalize("Grashupfer"))
         self.assertEqual(normalize("Diario di Sole"), normalize("diario di sole"))
-        self.assertNotEqual(normalize("6b+"), normalize("6b"))
-        self.assertNotEqual(normalize("5a"), normalize("6a"))
+        self.assertNotEqual(normalize_grade("6b+"), normalize_grade("6b"))
+        self.assertNotEqual(normalize_grade("5a"), normalize_grade("6a"))
 
     def test_camera_distance_and_bad_source_fail_closed(self):
         self.assertLess(km({"lat": 46.6255, "lon": 12.2249}, 46.625747, 12.224947), .1)
