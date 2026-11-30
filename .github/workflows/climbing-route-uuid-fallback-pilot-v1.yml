@@ -63,6 +63,33 @@ jobs:
           output.write_text(json.dumps(stats,ensure_ascii=False,indent=2)+'\n')
           print('ROUTE_IDENTITY_FALLBACK_SOURCE_AUDIT',stats)
           PY
+      - name: Reconcile and save ONLY approved technical facts, never the unresolved rows
+        run: |
+          set -euo pipefail
+          python -m scripts.reconcile_cragguide_curated_stage_v1 \
+            --source build/climbing-identity-probe/source-checkpoint.json \
+            --output build/climbing-identity-probe/approved-only/approved-candidates-not-published.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('build/climbing-identity-probe/approved-only/approved-candidates-not-published.json')
+          d=json.loads(p.read_text())
+          rows=d['approvedCandidates']
+          route_bolts=[r for r in rows if r['kind']=='route' and r.get('boltsCountReported') is not None]
+          assert d['publicationEnabled'] is False and d['seoIndexable'] is False
+          assert all('reviewReasons' not in r and 'sourceEvidence' not in r for r in rows)
+          assert d['audit']['requiresPrivateReviewCount']>=1
+          print('APPROVED_SOURCE_BOLT_FACTS',len(route_bolts),
+                'approvedTotal',len(rows),
+                'pendingReviewCount',d['audit']['requiresPrivateReviewCount'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: climbing-route-id-fallback-approved-technical-facts-only
+          path: build/climbing-identity-probe/approved-only/approved-candidates-not-published.json
+          if-no-files-found: warn
+          retention-days: 14
       - uses: actions/upload-artifact@v4
         if: always()
         with:
