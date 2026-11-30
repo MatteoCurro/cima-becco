@@ -8,6 +8,9 @@ import {ClimbingCuratedDossier} from './ClimbingCuratedDossier';
 import {ClimbingContributionPanel} from './ClimbingContributionPanel';
 import {ClimbingCommunityDossier} from './ClimbingCommunityDossier';
 import {readClimbingCommunitySites,type ClimbingState} from '../lib/climbingContributions';
+import {listApprovedClimbingIdentityAliases} from '../lib/climbingIdentityService';
+import {readCanonicalAliases,resolveClimbingCanonicalRedirect,
+  type ClimbingCanonicalAlias} from '../lib/climbingIdentityMerge';
 import {AuthModal} from './AuthModal';
 import {buildClimbingPermalinks} from '../lib/climbingPermalinks.mjs';
 import {loadApprovedTopos,commonsPhotoSrc,type ApprovedTopoCatalog} from '../lib/climbingPhotoTopos';
@@ -43,6 +46,7 @@ export function ClimbingCuratedPage(){
   const [routeGeo,setRouteGeo]=useState<VerifiedClimbingRouteGeoCatalog|null>(null);
   const [approaches,setApproaches]=useState<ClimbingApproachesCatalog|null>(null);
   const [communitySites,setCommunitySites]=useState<ClimbingState[]>([]);
+  const [identityAliases,setIdentityAliases]=useState<ClimbingCanonicalAlias[]>([]);
   const [communityLoaded,setCommunityLoaded]=useState(false);
   const [communityPickEnabled,setCommunityPickEnabled]=useState(false);
   const [communityPick,setCommunityPick]=useState<{lat:number;lng:number}|null>(null);
@@ -96,9 +100,24 @@ export function ClimbingCuratedPage(){
       .catch(()=>{if(live)setApproaches(null);});
     return()=>{live=false;};
   },[]);
+  useEffect(()=>{
+    let live=true;
+    void listApprovedClimbingIdentityAliases()
+      .then(data=>{if(live)setIdentityAliases(data);})
+      .catch(()=>{if(live)setIdentityAliases([]);});
+    return()=>{live=false;};
+  },[]);
   const rows=catalog?.records??[];
   const byId=useMemo(()=>new Map(rows.map(r=>[r.id,r])),[rows]);
   const links=useMemo(()=>buildClimbingPermalinks(rows),[rows]);
+  const canonicalPath=(id:string)=>links.byRecord.get(id)?.path??null;
+  const approvedAliases=useMemo(()=>
+    readCanonicalAliases(identityAliases,rows,communitySites),
+    [identityAliases,rows,communitySites]);
+  const activeCommunityAliases=useMemo(()=>new Set(
+    [...approvedAliases.keys()].filter(id=>resolveClimbingCanonicalRedirect(
+      id,approvedAliases,canonicalPath)!==null)),
+    [approvedAliases,links]);
   // One identity index for the editor: public G1 plus already-reviewed community.
   // Never include tentative G0 identities in duplicate suggestions.
   const duplicateSubjects=useMemo<ClimbingDuplicateSubject[]>(()=>[
@@ -108,14 +127,14 @@ export function ClimbingCuratedPage(){
         ?{lat:row.point.lat,lng:row.point.lon}:null,
       href:links.byRecord.get(row.id)?.path,
     })),
-    ...communitySites.map(site=>({
+    ...communitySites.filter(site=>!activeCommunityAliases.has(site.entity_id)).map(site=>({
       id:site.entity_id,kind:site.entity_kind,name:String(site.facts.name??''),
       parentId:typeof site.facts.parentId==='string'?site.facts.parentId:null,
       point:typeof site.facts.latitude==='number'&&typeof site.facts.longitude==='number'
         ?{lat:site.facts.latitude,lng:site.facts.longitude}:null,
       href:'/falesie/?community='+encodeURIComponent(site.entity_id),
     })),
-  ],[rows,links,communitySites]);
+  ],[rows,links,communitySites,activeCommunityAliases]);
   const href=(id:string)=>links.byRecord.get(id)?.path||'/falesie/';
   const sites=useMemo(()=>rows.filter(r=>r.kind==='site'),[rows]);
   const routes=useMemo(()=>rows.filter(r=>r.kind==='route'),[rows]);
@@ -227,6 +246,11 @@ export function ClimbingCuratedPage(){
   const selected=requested?byId.get(requested):pathEntry?byId.get(pathEntry.id):undefined;
   const communitySelected=requestedCommunity
     ?communitySites.find(site=>site.entity_id===requestedCommunity):undefined;
+  const canonicalRedirect=requestedCommunity?resolveClimbingCanonicalRedirect(
+    requestedCommunity,approvedAliases,canonicalPath):null;
+  useEffect(()=>{
+    if(canonicalRedirect)window.location.replace(canonicalRedirect);
+  },[canonicalRedirect]);
   usePageTitle(selected?selected.name+' · Cima Becco':
     communitySelected?String(communitySelected.facts.name||'Falesia community')+' · Cima Becco':
     'Falesie, settori e vie · Cima Becco');
@@ -238,9 +262,10 @@ export function ClimbingCuratedPage(){
     ?[{slug:site.id,name:site.name,lat:site.point.lat,lng:site.point.lon,subtype:'crag'}]
     :[]),[filteredSites]);
   const communityVisible=useMemo(()=>communitySites.filter(site=>
+    !activeCommunityAliases.has(site.entity_id)&&
     (facet==='all'||facet==='rock'&&Boolean(site.facts.rockTypeReported))&&
     (!needle||String(site.facts.name||'').toLocaleLowerCase('it-IT').includes(needle))),
-    [communitySites,facet,needle]);
+    [communitySites,facet,needle,activeCommunityAliases]);
   const communityPoints=useMemo<NaturalMapPoint[]>(()=>communityVisible.flatMap(site=>
     typeof site.facts.latitude==='number'&&typeof site.facts.longitude==='number'
       ?[{slug:site.entity_id,name:String(site.facts.name||'Falesia community'),
@@ -260,9 +285,18 @@ export function ClimbingCuratedPage(){
       topos={topos} routeGeo={routeGeo} approaches={approaches}
       cover={coverBySite.get(links.byRecord.get(selected.id)?.siteId??'')}/>
   </div>;
+  if(communitySelected&&canonicalRedirect)return <div className="cb-curated-page">
+    <SiteHeader sticky/><ExploreNavigation active="falesie"/>
+    <main className="cb-curated-shell" role="status">
+      <h1>Identità riconciliata</h1>
+      <p>La scheda community originale è conservata con il suo storico.
+        La destinazione canonica è verificata nel catalogo G1.</p>
+      <a href={canonicalRedirect}>Apri la falesia canonica</a>
+    </main>
+  </div>;
   if(communitySelected)return <div className="cb-curated-page">
     <SiteHeader sticky/><ExploreNavigation active="falesie"/>
-    <ClimbingCommunityDossier state={communitySelected}/>
+    <ClimbingCommunityDossier state={communitySelected} catalog={catalog} links={links}/>
   </div>;
   if(requestedCommunity)return <div className="cb-curated-page">
     <SiteHeader sticky/><ExploreNavigation active="falesie"/>

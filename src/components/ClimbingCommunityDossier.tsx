@@ -4,10 +4,16 @@ import {AlpineAtlasMap} from './AlpineAtlasMap';
 import {AuthModal} from './AuthModal';
 import {ClimbingVectorCover} from './ClimbingVectorCover';
 import {ClimbingContributionPanel} from './ClimbingContributionPanel';
+import {ClimbingIdentityProposalPanel} from './ClimbingIdentityProposalPanel';
+import type {CuratedClimbingCatalog} from '../lib/climbingCurated';
+import {buildClimbingPermalinks} from '../lib/climbingPermalinks.mjs';
 import {CLIMBING_FIELDS,type ClimbingState} from '../lib/climbingContributions';
 import './climbingCuratedDossier.css';
 
-export function ClimbingCommunityDossier({state}:{state:ClimbingState}){
+type Links=ReturnType<typeof buildClimbingPermalinks>;
+export function ClimbingCommunityDossier({state,catalog,links}:{
+  state:ClimbingState;catalog:CuratedClimbingCatalog|null;links:Links;
+}){
  const [picking,setPicking]=useState(false);
  const [point,setPoint]=useState<{lat:number;lng:number}|null>(null);
  const [authOpen,setAuthOpen]=useState(false);
@@ -55,6 +61,8 @@ export function ClimbingCommunityDossier({state}:{state:ClimbingState}){
    </section>
    <ClimbingContributionPanel selected={selected} sitePoint={sitePoint}
      mapPicked={point} onPickModeChange={setPicking} onSignIn={()=>setAuthOpen(true)}/>
+   {catalog&&<ClimbingIdentityProposalPanel state={state} catalog={catalog}
+     links={links} onSignIn={()=>setAuthOpen(true)}/>}
   </DetailLayout>
   {authOpen&&<AuthModal onClose={()=>setAuthOpen(false)}/>}
  </div>;

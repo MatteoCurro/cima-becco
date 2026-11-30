@@ -1,6 +1,8 @@
 import {useEffect,useMemo,useState} from 'react';
 import {loadCuratedClimbing,type CuratedClimbingRow} from '../lib/climbingCurated';
 import {buildClimbingPermalinks} from '../lib/climbingPermalinks.mjs';
+import {listMyClimbingIdentityMerges} from '../lib/climbingIdentityService';
+import type {ClimbingIdentityMerge} from '../lib/climbingIdentityMerge';
 import {readApprovedClimbingCredits,readMyClimbingProposals,
   type ClimbingCredit,type ClimbingProposal} from '../lib/climbingContributions';
 import './climbingContributions.css';
@@ -11,6 +13,7 @@ export function ClimbingContributionHistory({userId,publicOnly=false}:{
 }){
  const [proposals,setProposals]=useState<ClimbingProposal[]>([]);
  const [credits,setCredits]=useState<ClimbingCredit[]>([]);
+ const [merges,setMerges]=useState<ClimbingIdentityMerge[]>([]);
  const [catalog,setCatalog]=useState<CuratedClimbingRow[]>([]);
  const [loading,setLoading]=useState(true);
  const [error,setError]=useState('');
@@ -19,9 +22,11 @@ export function ClimbingContributionHistory({userId,publicOnly=false}:{
    void Promise.all([
      publicOnly?Promise.resolve([]):readMyClimbingProposals(userId),
      readApprovedClimbingCredits(userId),loadCuratedClimbing().catch(()=>null),
-   ]).then(([all,approved,dataset])=>{
+     publicOnly?Promise.resolve([]):listMyClimbingIdentityMerges(userId),
+   ]).then(([all,approved,dataset,identity])=>{
      if(!active)return;
      setProposals(all);setCredits(approved);setCatalog(dataset?.records??[]);
+     setMerges(identity);
    }).catch(()=>{if(active)setError('Contributi al momento non disponibili.');})
      .finally(()=>{if(active)setLoading(false);});
    return()=>{active=false;};
@@ -60,5 +65,19 @@ export function ClimbingContributionHistory({userId,publicOnly=false}:{
       {' '}{Object.keys(item.patch).filter(k=>k!=='parentId').join(', ')}</small>}
     {item.review_note&&<small>Risposta del revisore: {item.review_note}</small>}
   </li>)}</ol>}
+  {!publicOnly&&<details className="cb-climb-collaboration-advanced">
+    <summary>Proposte di riconciliazione identità ({merges.length})</summary>
+    {merges.length===0?<p>Non hai segnalato doppioni.</p>:
+    <ol>{merges.map(merge=><li key={merge.id}>
+      <strong>{merge.source_id} → {merge.target_name??merge.target_id}</strong>
+      <small>{merge.status==='approved'?'Alias approvato':
+        merge.status==='pending'?'In revisione':
+        merge.status==='reverted'?'Alias revocato':'Proposta non accolta'}
+        {' '}· {new Date(merge.created_at).toLocaleDateString('it-IT')}</small>
+      {merge.reviewer_note&&<small>Esito: {merge.reviewer_note}</small>}
+      {merge.status==='approved'&&merge.target_path&&
+        <a href={merge.target_path}>Apri l’identità canonica</a>}
+    </li>)}</ol>}
+  </details>}
  </section>;
 }
