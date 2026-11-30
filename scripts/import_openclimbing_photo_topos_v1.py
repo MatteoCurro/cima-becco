@@ -23,9 +23,9 @@ else:
 
 SCHEMA = "cimabecco.climbing-photo-topos-source.v1"
 FILE_TAG = re.compile(r"^wikimedia_commons(?::([2-9][0-9]*))?$")
-TOKEN = re.compile(r"^(0(?:\\.\\d+)?|1(?:\\.0+)?),(0(?:\\.\\d+)?|1(?:\\.0+)?)([ABPSU]?)(:?)$")
+TOKEN = re.compile(r"^(0(?:\.\d+)?|1(?:\.0+)?),(0(?:\.\d+)?|1(?:\.0+)?)([ABPSU]?)(:?)$")
 IDENTITY = re.compile(r"^(?:node|way|relation)$")
-VALID_IMAGE = re.compile(r"\\.(?:jpe?g|png|webp|tiff?)$", re.I)
+VALID_IMAGE = re.compile(r"\.(?:jpe?g|png|webp|tiff?)$", re.I)
 REQUIRED = {"type", "osmType", "osmId", "name", "nameRaw", "gradeTxt",
             "countryCode", "tags", "parentId"}
 
@@ -63,7 +63,7 @@ def parse_commons_file(raw):
     name = raw[5:].replace("_", " ").strip()
     if not name or len(name) > 240 or not VALID_IMAGE.search(name):
         return None
-    if any(c in name for c in ("<", ">", "#", "?", "\\", "\n", "\r")):
+    if any(c in name for c in ("<", ">", "#", "?", "\", "\n", "\r")):
         return None
     return name
 
