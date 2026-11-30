@@ -23,8 +23,9 @@ export function preferredTileProvider(defaultProvider?:MapTileProvider): MapTile
   if(defaultProvider==='mapbox'&&hasMapboxTiles)return 'mapbox';
   if(defaultProvider==='openfreemap')return 'openfreemap';
   // Light Swiss cartography in Terra Forma; classic retains old preferences.
-  return document.documentElement.classList.contains('cb-terra-forma')
-    ?'openfreemap':hasMapboxTiles?'mapbox':'openfreemap';
+  const terra=typeof document!=='undefined'&&
+    document.documentElement.classList.contains('cb-terra-forma');
+  return terra?'openfreemap':hasMapboxTiles?'mapbox':'openfreemap';
 }
 function saveTileProvider(provider: MapTileProvider): void {
   try { localStorage.setItem(PROVIDER_KEY, provider); } catch { /* Optional. */ }
@@ -194,7 +195,8 @@ export function setMountainBasemap(map: MlMap, mode: MountainBasemap,
   // Light topographic theme: OpenFreeMap Positron (vector roads/labels)
   // plus actual Terrain v2 contour lines; OpenTopoMap raster remains as the
   // fallback when a public Terrain token is unavailable.
-  const lightTopo=document.documentElement.classList.contains('cb-terra-forma')&&
+  const lightTopo=typeof document!=='undefined'&&
+    document.documentElement.classList.contains('cb-terra-forma')&&
     hasMapboxTiles&&!useMapbox;
   map.setLayoutProperty(TOPO_LAYER,'visibility',!useMapbox && mode==='topo'&&!lightTopo?'visible':'none');
   map.setLayoutProperty(SAT_LAYER,'visibility',!useMapbox && mode==='satellite'?'visible':'none');
