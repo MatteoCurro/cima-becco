@@ -80,7 +80,7 @@ const PlannerPage = lazy(() => import('./components/PlannerPage').then((m) => ({
 const AlpineAtlasPage = lazy(() => import('./components/AlpineAtlasPage').then((m) => ({ default: m.AlpineAtlasPage })));
 const NaturalFeaturePage = lazy(() => import('./components/NaturalFeaturePage').then(m => ({ default: m.NaturalFeaturePage })));
 const NaturalLakePage = lazy(() => import('./components/NaturalLakePage').then(m => ({ default: m.NaturalLakePage })));
-const ClimbingCensusPage = lazy(() => import('./components/ClimbingCensusPage').then(m=>({default:m.ClimbingCensusPage})));
+const ClimbingCensusPage = lazy(() => import('./components/ClimbingCuratedPage').then(m=>({default:m.ClimbingCuratedPage})));
 const FerrataPage = lazy(() => import('./components/FerrataPage').then(m => ({default:m.FerrataPage})));
 const CaiOrganizationsPage = lazy(() => import('./components/CaiOrganizationsPage').then(m => ({ default: m.CaiOrganizationsPage })));
 const AlpineExplorePage = lazy(() => import('./components/AlpineExplorePage').then((m) => ({ default: m.AlpineExplorePage })));
