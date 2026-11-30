@@ -88,7 +88,7 @@ export function parseCuratedClimbing(input:unknown):CuratedClimbingCatalog {
          typeof ref.method!=='string'||!ref.method||
          Object.keys(ref).some(k=>!['sourceProvider','sourceUrl','sourceEntityId','method','corroboratingUrls','observedAt','sourceLicense'].includes(k))||
          (ref.observedAt!==undefined&&
-           (typeof ref.observedAt!=='string'||!/^\\d{4}-\\d{2}-\\d{2}$/.test(ref.observedAt)))||
+           (typeof ref.observedAt!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(ref.observedAt)))||
          (ref.sourceLicense!==undefined&&
            (typeof ref.sourceLicense!=='string'||ref.sourceLicense.length<3||
              ref.sourceLicense.length>80))||
