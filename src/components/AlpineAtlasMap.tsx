@@ -5,7 +5,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import '../map/worker';
 import type { Route } from '../types';
 import { MAP_STYLE_URL } from '../map/constants';
-import { installMountainBasemap, MountainBasemapControl } from '../map/mountainBasemap';
+import { installMountainBasemap, MountainBasemapControl, preferredBasemap, type MountainBasemap } from '../map/mountainBasemap';
 import { addRouteHoverLayer, setRouteHover } from '../map/layers';
 import { nearestRoutePointIndex } from '../lib/routeHover';
 import { addAlpinePlaceLayers, alpinePlacesGeoJSON } from '../map/alpineOverlays';
@@ -22,6 +22,8 @@ export interface NaturalMapPoint {
   lat:number;
   lng:number;
   subtype:string;
+  grade?:string;
+  sector?:string;
 }
 export interface NaturalSourceLine {
   slug:string;name:string;
@@ -42,7 +44,7 @@ function naturalPointsGeoJSON(points:readonly NaturalMapPoint[]) {
     type:'FeatureCollection' as const,
     features:points.map(p=>({
       type:'Feature' as const,
-      properties:{slug:p.slug,name:p.name,subtype:p.subtype},
+      properties:{slug:p.slug,name:p.name,subtype:p.subtype,grade:p.grade||'',sector:p.sector||''},
       geometry:{type:'Point' as const,coordinates:[p.lng,p.lat]},
     })),
   };
@@ -60,6 +62,13 @@ export interface NaturalWaterPolygon {
   lng?:number;
   geometry:{type:'MultiPolygon';coordinates:number[][][][]};
 }
+export interface NaturalSectorEnvelope{slug:string;name:string;color:string;coordinates:number[][]}
+const NO_SECTOR_ENVELOPES:NaturalSectorEnvelope[]=[];
+function sectorEnvelopeGeoJSON(items:readonly NaturalSectorEnvelope[]){return {
+  type:'FeatureCollection' as const,features:items.map(item=>({
+    type:'Feature' as const,properties:{slug:item.slug,name:item.name,color:item.color},
+    geometry:{type:'Polygon' as const,coordinates:[item.coordinates]},
+  }))};}
 const NO_NATURAL_POLYGONS:NaturalWaterPolygon[]=[];
 function naturalWaterGeoJSON(features:readonly NaturalWaterPolygon[]){
   return {
@@ -78,6 +87,9 @@ interface Props {
   onNaturalPolygonSelect?:(place:NaturalWaterPolygon)=>void;
   selectedPolygonSlug?:string|null;
   naturalPoints?:NaturalMapPoint[];
+  naturalSectorEnvelopes?:NaturalSectorEnvelope[];
+  hoveredNaturalSlug?:string|null;
+  defaultBasemap?:MountainBasemap;
   /** G0 original OSM route lines. Do not treat a geometry as separate pitches. */
   naturalSourceLines?:NaturalSourceLine[];
   /** Optional source-line action; a line is NOT a validated trail or ferrata. */
@@ -115,7 +127,7 @@ function routeGeometry(routes: Route[]) {
 
 /** Mappa riusabile per listati rifugi, paesi e singole pagine locali. */
 const NO_ROUTES: Route[] = [];
-export function AlpineAtlasMap({places,kind,naturalPoints=[],naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,onNaturalSelect,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=[],selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover}:Props) {
+export function AlpineAtlasMap({places,kind,naturalPoints=[],naturalSectorEnvelopes=NO_SECTOR_ENVELOPES,hoveredNaturalSlug=null,defaultBasemap,naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,onNaturalSelect,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=[],selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover}:Props) {
   const container=useRef<HTMLDivElement>(null);
   const mapRef=useRef<MapLibreMap | null>(null);
   const onSelectRef=useRef(onSelect);
@@ -123,6 +135,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],naturalSourceLines=
   const placesRef=useRef(places);
   placesRef.current=places;
   const naturalRef=useRef(naturalPoints);naturalRef.current=naturalPoints;
+  const sectorRef=useRef(naturalSectorEnvelopes);sectorRef.current=naturalSectorEnvelopes;
   const naturalSourceLinesRef=useRef(naturalSourceLines);
   naturalSourceLinesRef.current=naturalSourceLines;
   const naturalSourceSelectRef=useRef(onNaturalSourceLineSelect);
@@ -154,17 +167,18 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],naturalSourceLines=
   useEffect(()=>{
     if(!container.current||mapRef.current)return;
     let hoverFrame=0;
+    const firstBasemap=defaultBasemap??preferredBasemap();
     const map=new MapLibreMap({
       container:container.current,style:MAP_STYLE_URL,
       center:selected?[selected.lng,selected.lat]:selectedPoint?[selectedPoint.lng,selectedPoint.lat]:[12.05,46.62],
       zoom:selected||selectedPoint?13:8.6,minZoom:4,attributionControl:{compact:false},
     });
     mapRef.current=map;
-    map.addControl(new MountainBasemapControl(),'top-right');
+    map.addControl(new MountainBasemapControl(firstBasemap),'top-right');
     map.addControl(new NavigationControl({showCompass:false}),'bottom-right');
     map.on('load',()=>{
       if(mapRef.current!==map)return;
-      installMountainBasemap(map);
+      installMountainBasemap(map,firstBasemap);
       addAlpinePlaceLayers(map,places,{kind,onSelect:(place)=>onSelectRef.current?.(place),getPlace:(slug)=>placesRef.current.find(p=>p.slug===slug)});
       // Same MapLibre source: G2 canonical lake boundaries and strictly
       // map-only G0 agency evidence, visually separated. Not a crosswalk.
@@ -222,6 +236,16 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],naturalSourceLines=
       map.on('mouseleave','cb-atlas-original-climbing-lines',()=>{
         map.getCanvas().style.cursor='';
       });
+      // Illustrative sector envelopes over independently geolocated route points.
+      // Never claim these are geological outlines or surveyed climbing boundaries.
+      map.addSource('cb-atlas-climbing-sector-envelopes',{type:'geojson',
+        data:sectorEnvelopeGeoJSON(sectorRef.current)});
+      map.addLayer({id:'cb-atlas-climbing-sector-fill',type:'fill',
+        source:'cb-atlas-climbing-sector-envelopes',
+        paint:{'fill-color':['get','color'],'fill-opacity':0.19}});
+      map.addLayer({id:'cb-atlas-climbing-sector-stroke',type:'line',
+        source:'cb-atlas-climbing-sector-envelopes',
+        paint:{'line-color':['get','color'],'line-width':2,'line-opacity':0.87}});
       // A generic POI overlay in the SAME map engine, not a parallel map.
       // Nature points remain distinct from source-only water and refuges.
       map.addSource('cb-atlas-natural',{type:'geojson',
@@ -245,6 +269,9 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],naturalSourceLines=
           'circle-stroke-color':['match',['get','subtype'],
             'route','#69422d','crag','#173f30','area','#2a6661','#173f30'],
           'circle-stroke-width':2.5}});
+      map.addLayer({id:'cb-atlas-climbing-route-highlight',type:'circle',source:'cb-atlas-natural',
+        filter:['==',['get','slug'],''],paint:{'circle-radius':17,
+          'circle-color':'#ffffff','circle-opacity':0.15,'circle-stroke-color':'#ffda69','circle-stroke-width':5}});
       map.addLayer({id:'cb-atlas-natural-label',type:'symbol',source:'cb-atlas-natural',
         filter:['!',['has','point_count']],minzoom:11,
         layout:{'text-field':['get','name'],'text-font':['Noto Sans Bold'],
@@ -266,6 +293,20 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],naturalSourceLines=
         if(naturalSelectRef.current)naturalSelectRef.current(item);
         else window.location.assign(import.meta.env.BASE_URL+'passi/'+encodeURIComponent(slug)+'/');
       });
+      map.on('mouseenter','cb-atlas-natural-pins',event=>{
+        const props=event.features?.[0]?.properties;
+        if(props?.subtype!=='route')return;
+        popupRef.current?.remove();
+        const body=document.createElement('div');
+        body.className='cb-climb-map-tooltip';
+        const strong=document.createElement('strong');strong.textContent=String(props.name||'Via');
+        const info=document.createElement('small');
+        info.textContent=[props.grade,props.sector].filter(Boolean).join(' · ');
+        body.append(strong,info);
+        popupRef.current=new Popup({closeButton:false,closeOnClick:false,offset:15})
+          .setLngLat(event.lngLat).setDOMContent(body).addTo(map);
+      });
+      map.on('mouseleave','cb-atlas-natural-pins',()=>{popupRef.current?.remove();popupRef.current=null;});
       for(const layer of ['cb-atlas-natural-pins','cb-atlas-natural-label']){
         map.on('mouseenter',layer,()=>{map.getCanvas().style.cursor='pointer';});
         map.on('mouseleave',layer,()=>{map.getCanvas().style.cursor='';});
@@ -344,6 +385,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],naturalSourceLines=
       if(!initialized.current||mapRef.current!==map)return;
       (map.getSource('cb-atlas-natural-lakes') as GeoJSONSource).setData(naturalWaterGeoJSON(waterPolygonsRef.current));
       (map.getSource('cb-atlas-natural') as GeoJSONSource).setData(naturalPointsGeoJSON(naturalRef.current));
+      (map.getSource('cb-atlas-climbing-sector-envelopes') as GeoJSONSource).setData(sectorEnvelopeGeoJSON(sectorRef.current));
       (map.getSource('cb-atlas-original-climbing-lines') as GeoJSONSource)
         .setData(naturalSourceLinesGeoJSON(naturalSourceLinesRef.current));
       (map.getSource('cb-atlas-nearby-routes') as GeoJSONSource).setData(routeGeometry(routes));
@@ -371,6 +413,19 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],naturalSourceLines=
     (map.getSource('cb-atlas-natural') as GeoJSONSource | undefined)
       ?.setData(naturalPointsGeoJSON(naturalPoints));
   },[naturalPoints,ready]);
+
+  useEffect(()=>{
+    const map=mapRef.current;if(!map||!initialized.current)return;
+    (map.getSource('cb-atlas-climbing-sector-envelopes') as GeoJSONSource|undefined)
+      ?.setData(sectorEnvelopeGeoJSON(naturalSectorEnvelopes));
+  },[naturalSectorEnvelopes,ready]);
+
+  useEffect(()=>{
+    const map=mapRef.current;if(!map||!initialized.current)return;
+    if(map.getLayer('cb-atlas-climbing-route-highlight'))
+      map.setFilter('cb-atlas-climbing-route-highlight',
+        ['==',['get','slug'],hoveredNaturalSlug||'']);
+  },[hoveredNaturalSlug,ready]);
 
   useEffect(()=>{
     const map=mapRef.current;if(!map||!initialized.current)return;
@@ -523,6 +578,6 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],naturalSourceLines=
       </span>)}
     </div>}
     <div ref={container} className="cb-atlas-map" style={{height}} role="application"
-      aria-label={caption ? `Mappa topografica: ${caption}` : selected||selectedPoint ? `Mappa topografica di ${(selected??selectedPoint)!.name} con sentieri vicini` : naturalPoints.length ? 'Mappa topografica dei passi con punti documentati' : naturalPolygons.length ? 'Mappa topografica dei laghi con perimetri verificati' : `Mappa topografica dedicata a ${kind==='rifugio'?'rifugi':kind==='bivacco'?'bivacchi':'paesi di montagna'}`}/>
+      aria-label={caption ? `Mappa ${defaultBasemap==='satellite'?'satellitare':'topografica'}: ${caption}` : selected||selectedPoint ? `Mappa topografica di ${(selected??selectedPoint)!.name} con sentieri vicini` : naturalPoints.length ? 'Mappa topografica dei passi con punti documentati' : naturalPolygons.length ? 'Mappa topografica dei laghi con perimetri verificati' : `Mappa topografica dedicata a ${kind==='rifugio'?'rifugi':kind==='bivacco'?'bivacchi':'paesi di montagna'}`}/>
   </div>;
 }
