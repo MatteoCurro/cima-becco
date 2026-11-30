@@ -9,7 +9,7 @@ import {decodeTopoPath,encodeTopoPath} from './climbingTopoPath';
 export const TOPO_V2_SCHEMA='cimabecco.climbing-photo-topo-draft.v2' as const;
 export type TopoCrop={x:number;y:number;width:number;height:number};
 export const FULL_TOPO_CROP:TopoCrop={x:0,y:0,width:1,height:1};
-export type TopoPointV2=TopoPoint&{anchorId?:string;curveNext?:boolean};
+export type TopoPointV2=TopoPoint&{anchorId?:string;curveNext?:boolean;segmentId?:string};
 export type PhotoTopoDraftV2={
   schema:typeof TOPO_V2_SCHEMA;
   routeId:string;commonsFile:string;
@@ -65,7 +65,8 @@ export function validatePhotoTopoV2(value:unknown):PhotoTopoDraftV2{
     if(!p||!valid(p.x)||!valid(p.y)||!markers.has(p.marker)||
       typeof p.dottedNext!=='boolean'||(p.curveNext!==undefined&&
       typeof p.curveNext!=='boolean')||(p.anchorId!==undefined&&
-      (!anchorsPattern.test(p.anchorId)||p.marker!=='A')))
+      (!anchorsPattern.test(p.anchorId)||p.marker!=='A'))||
+      (p.segmentId!==undefined&&!anchorsPattern.test(p.segmentId)))
       throw Error('Punto fotografico v2 non valido');
   }
   return {...doc,crop:{...doc.crop},points:doc.points.map(p=>({...p}))};
@@ -80,7 +81,7 @@ export function legacyTopoPathFromV2(doc:PhotoTopoDraftV2):string{
 }
 const rounded=(n:number)=>Number((n*1000).toFixed(2));
 const restrict=(n:number)=>Math.max(0,Math.min(1000,n));
-export type TopoSvgSegment={index:number;d:string;dotted:boolean};
+export type TopoSvgSegment={index:number;segmentId:string;d:string;dotted:boolean};
 /** Separate segments preserve OSM dotted runs; Catmull-Rom-derived cubic
  * handles are a *visual* curve in photo space, not invented geographic lines.
  */
@@ -98,7 +99,7 @@ export function topoSvgSegments(points:readonly TopoPointV2[]):TopoSvgSegment[]{
         y:restrict((b.y-(next.y-a.y)/6)*1000)};
       d=`${start} C ${rounded(c1.x/1000)} ${rounded(c1.y/1000)} ${rounded(c2.x/1000)} ${rounded(c2.y/1000)} ${rounded(b.x)} ${rounded(b.y)}`;
     }else d=`${start} L ${rounded(b.x)} ${rounded(b.y)}`;
-    segments.push({index:i,d,dotted:!!a.dottedNext});
+    segments.push({index:i,segmentId:a.segmentId??'legacy:'+i,d,dotted:!!a.dottedNext});
   }
   return segments;
 }
