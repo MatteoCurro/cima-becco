@@ -221,9 +221,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
   const [limit,setLimit]=useState(150);
   const [hovered,setHovered]=useState<string|null>(null);
   const [heroImageBroken,setHeroImageBroken]=useState(false);
-  // Keep the user's explicit view even when photo-topos arrive asynchronously.
-  // Preferences are scoped to this record; another dossier gets its own default.
-  const [sidebarChoice,setSidebarChoice]=useState<{recordId:string;mode:'map'|'topos'}|null>(null);
+  // Reviewed photo-topos are the primary visual for a mapped climbing route.
   const [authOpen,setAuthOpen]=useState(false);
   const sidebarRef=useRef<HTMLDivElement>(null);
   // Direction-aware sticky navigation (like a tall social sidebar).
@@ -306,11 +304,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
  const rangeCeiling=rangeOptions.find(b=>b.key===rangeMax)?.sortScore??null;
   const photoTopos=useMemo(()=>approvedToposForRoutes(topos,routes.map(r=>r.id)),[topos,routes]);
   const photoRouteCount=photoTopos.reduce((n,photo)=>n+photo.routes.length,0);
-  // Photo-topos are the default only until the reader chooses a view.
-  // Do not switch a visible map away while an asynchronous fetch finishes.
-  const sidebarMode: 'map'|'topos'=sidebarChoice?.recordId===selected.id
-    ?sidebarChoice.mode:(photoTopos.length?'topos':'map');
-  const setSidebarMode=(mode:'map'|'topos')=>setSidebarChoice({recordId:selected.id,mode});
+  const showPhotoTopos = photoTopos.length>0 && !coordinatePicking;
   const topoRouteIds=useMemo(()=>new Set(photoTopos.flatMap(photo=>photo.routes.map(route=>route.curatedRouteId))),[photoTopos]);
   const heroPhoto=photoTopos[0]?.commonsFile;
   useEffect(()=>setHeroImageBroken(false),[heroPhoto,cover?.commonsFile]);
@@ -404,7 +398,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
     const parentSector=hoveredRoute?.parentId?byId.get(hoveredRoute.parentId):null;
     return parentSector&&mapped.some(p=>p.slug===parentSector.id)?parentSector.id:null;
   },[hovered,mapped,byId]);
-  useEffect(()=>{if(coordinatePicking)setSidebarMode('map');},[coordinatePicking]);
+  // Coordinate editing temporarily presents the map; closing it restores the topo.
   const kind=selected.kind==='site'?'FALESIA':selected.kind==='route'?'VIA':'SETTORE';
   const reviewedRock=approvedState?.facts.rockTypeReported;
   const reviewedBolting=approvedState?.facts.boltingTypeReported;
@@ -423,18 +417,8 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
           <span className="cb-climb-label">FALESIA / VIE SULLA ROCCIA</span>
           <strong>{fmt(photoRouteCount)} linee tracciate sulle fotografie</strong>
           <p>Esplora le fotografie della parete e seleziona un tracciato per vedere la via corrispondente. Ogni linea è abbinata alla sua immagine originale.</p>
-          <div className="cb-climb-sidebar-tabs" role="tablist" aria-label="Vista della parete">
-            <button type="button" role="tab" aria-controls="cb-climb-topo-panel"
-              aria-selected={sidebarMode==='topos'} onClick={()=>setSidebarMode('topos')}>
-              <FaIcon name="mountain" size={15}/> Foto e vie ({fmt(photoRouteCount)})
-            </button>
-            <button type="button" role="tab" aria-controls="cb-climb-map-panel"
-              aria-selected={sidebarMode==='map'} onClick={()=>setSidebarMode('map')}>
-              <FaIcon name="compass" size={15}/> Mappa satellitare
-            </button>
-          </div>
         </div>}
-        {sidebarMode==='topos'&&photoTopos.length>0?
+        {showPhotoTopos?
           <div id="cb-climb-topo-panel" role="tabpanel" aria-label="Vie tracciate sulla fotografia">
             <ClimbingPhotoTopos catalog={topos} routeIds={routes.map(r=>r.id)}
               extraCover={cover}
@@ -442,9 +426,9 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
               onSignIn={()=>setAuthOpen(true)}
               openRoute={id=>window.location.assign(links.byRecord.get(id)?.path||'/falesie/')}/>
           </div>:
-          <section id="cb-climb-map-panel" role={photoTopos.length?'tabpanel':undefined}
+          <section id="cb-climb-map-panel" role={coordinatePicking?'status':undefined}
             className="cb-climb-map-frame" aria-label="Mappa satellitare della falesia">
-            <span className="cb-climb-label">ATLANTE / VISTA DAL SATELLITE</span>
+            <span className="cb-climb-label">{coordinatePicking?'SCEGLI UNA POSIZIONE':'ATLANTE / VISTA DAL SATELLITE'}</span>
             <h2>La parete, dall'alto.</h2>
             {mapSelection?<AlpineAtlasMap places={NO_DETAIL_PLACES} kind="borgo"
               selectedPoint={mapSelection} naturalPoints={mapped} illustrativeRegions={sectorZones}
@@ -480,7 +464,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
         {parent&&parent.id!==site?.id&&<span> / <a href={links.byRecord.get(parent.id)?.path}>{parent.name}</a></span>}
         <span> / {selected.name}</span>
       </nav>
-      <div className="cb-climb-dossier-cover" aria-label="Copertina della falesia">
+      <div className="cb-climb-dossier-cover" aria-label={'Copertina di '+selected.name}>
         <ClimbingVectorCover/>
         {!heroImageBroken&&(cover||heroPhoto)&&<img
           src={cover?coverSrc(cover,1200):commonsPhotoSrc(heroPhoto!,1200)}
@@ -519,7 +503,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
         ...(selected.kind!=='route'&&routes.length?[{id:'cb-climb-distribution',label:'Difficoltà'},
           {id:'cb-climb-routes',label:'Vie'}]:[]),
         {id:'cb-climb-surroundings',label:'Dintorni'},
-        {id:'cb-climb-map',label:photoTopos.length?'Foto e mappa':'Mappa'},
+        {id:'cb-climb-map',label:photoTopos.length?'Foto delle vie':'Mappa'},
       ]}/>
       <section className="cb-climb-detail-section" id="cb-climb-facts">
         <DetailSectionHeading kicker="INFORMAZIONI TECNICHE" title={selected.kind==='route'?'Scheda tecnica della via':'La parete, in breve'}/>
