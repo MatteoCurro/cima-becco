@@ -23,5 +23,5 @@ export function ferrataRouteNarrative(route:Route):string{
   const ref=route.trailRef?.trim()?` Il segnavia registrato è ${route.trailRef.trim()}.`:'';
   const stops=trailStopLine(route);
   const uncertainty=' La cartografia non documenta lo stato di cavi, ancoraggi, accessi o condizioni attuali: verifica le fonti locali prima della salita.';
-  return [opening,length,gain,grade,ref,stops?' '+stops:'',uncertainty].join('').replace(/\\s+/g,' ').trim();
+  return [opening,length,gain,grade,ref,stops?' '+stops:'',uncertainty].join('').replace(/\s+/g,' ').trim();
 }
