@@ -88,7 +88,7 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
         className="cb-ferrata-profile"
         sidebar={<section className="cb-location-side-map" aria-label="Mappa del riferimento della scheda ufficiale">
           <MapContextLabel kicker="PUNTO DI FONTE · NON ATTACCO" title={entry.name}/>
-          <AlpineAtlasMap places={EMPTY_PLACES} kind="borgo"
+          <AlpineAtlasMap places={EMPTY_PLACES} kind="borgo" presentation="detail"
             selectedPoint={{lat:point.lat,lng:point.lng,name:entry.name,icon:'⚑'}}
             height="100%" caption={'Riferimento geografico della scheda '+entry.name}/>
           <p className="cb-location-muted-note cb-ferrata-map-warning">
@@ -194,7 +194,7 @@ function ReviewedFerrataDetail({entry}:{entry:ReviewedVieferrate}){
         sidebarLabel={'Riferimento verificato · '+entry.name}
         sidebar={<section className="cb-location-side-map" aria-label="Mappa del luogo documentato">
           <MapContextLabel kicker="COORDINATA DOCUMENTATA" title={entry.name}/>
-          <AlpineAtlasMap places={EMPTY_PLACES} kind="borgo"
+          <AlpineAtlasMap places={EMPTY_PLACES} kind="borgo" presentation="detail"
             selectedPoint={{lat:geo.lat,lng:geo.lng,name:entry.name,icon:'⚑'}}
             height="100%" caption={positionDescription}/>
           <p className="cb-location-muted-note cb-ferrata-map-warning">{positionDescription}.
