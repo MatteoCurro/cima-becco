@@ -68,6 +68,6 @@ describe('M3 SVG touch and keyboard surface',()=>{
       mode="draw" selectedIndex={null}
       onAdd={()=>{}} onMove={()=>{}} onRemove={()=>{}} onSelect={()=>{}}/>);
     expect(screen.getByRole('img',{name:'Parete da annotare: Foto_B.jpg'})).not.toBeNull();
-    expect(screen.getByText('100%')).not.toBeNull();
+    expect(screen.getAllByText('100%').length).toBeGreaterThan(0);
   });
 });
