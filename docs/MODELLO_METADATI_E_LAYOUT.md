@@ -597,9 +597,12 @@ nuovi campi orientamento/accesso richiedono provenienza verificata e
 **Regola vincolante:** la deduplicazione non è una fusione fisica dei record,
 né un aggiornamento degli ID o degli importatori G1. Una somiglianza di
 nome/coordinate produce soltanto **candidati**, mai identità accertate.
-Il solo tipo approvabile automaticamente dal service M5 è un
-**alias non distruttivo da scheda community revisionata verso un record
-canonico G1 già presente dello stesso tipo**. Non sono consentiti in
+Il solo tipo candidabile alla revisione amministrativa nel service M5 è un
+**alias non distruttivo da falesia community revisionata verso una falesia
+canonica G1 già presente**. Per ora il database blocca la promozione di
+`sector`, `subsector` e `route`: non hanno ancora un flusso pubblico
+completo di schede, relazioni e permalink community. Il modello ne prevede
+i campi ma la loro pubblicazione non è autorizzata. Non sono consentiti in
 questo flusso G1→G1, community→community o G0→G1.
 I dati G1 e le loro URL sono immutabili, e nessun dato community viene
 copiato sulla scheda canonica.
