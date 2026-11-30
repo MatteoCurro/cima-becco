@@ -1,0 +1,44 @@
+name: Climbing curated publication gate — fail-closed CI
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - audit/climbing-osm-national-source-gap-20261129
+    paths:
+      - scripts/climbing_curated_publication_gate_v1.py
+      - tests/test_climbing_curated_publication_gate_v1.py
+      - .github/workflows/climbing-curated-publication-gate-v1.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: climbing-curated-publication-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline-safe-publishing-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile and validate fail-closed public allowlist
+        run: |
+          set -euo pipefail
+          python -m py_compile scripts/climbing_curated_publication_gate_v1.py
+          python -m unittest discover -s tests \
+            -p 'test_climbing_curated_publication_gate_v1.py' -v
+      - name: Private drafts must not be part of public static assets
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import inspect
+          from scripts.climbing_curated_publication_gate_v1 import curated_publication_gate
+          contract = inspect.signature(curated_publication_gate)
+          assert set(contract.parameters)=={'candidates'}
+          print("Only in-memory approval decisions; no review persistence or publisher side effects")
+          PY

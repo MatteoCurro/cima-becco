@@ -1,0 +1,120 @@
+name: Crag Guide hierarchy HTML discovery (source diagnostics only)
+
+on:
+  push:
+    branches:
+      - audit/climbing-osm-national-source-gap-20261129
+    paths:
+      - .github/workflows/cragguide-hierarchy-probe-v1.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cragguide-hierarchy-probe
+  cancel-in-progress: true
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install parser
+        run: python -m pip install 'beautifulsoup4>=4.12,<5' 'requests>=2.31,<3'
+      - name: Probe source structure, respect robots and no private data
+        run: |
+          python - <<'PY'
+          import requests, urllib.robotparser, re, json
+          from bs4 import BeautifulSoup
+          from urllib.parse import urlparse
+          ROOT="https://crag.guide"
+          UA="CimaBeccoResearch/0.1 (+https://github.com/MatteoCurro/cima-becco; climbing-source-structure)"
+          robots=requests.get(ROOT+"/robots.txt",timeout=20,headers={"User-Agent":UA})
+          if robots.status_code not in (200,404):
+              raise RuntimeError(f"Robots unavailable {robots.status_code}")
+          policy=None
+          if robots.status_code==200:
+              policy=urllib.robotparser.RobotFileParser()
+              policy.parse(robots.text.splitlines())
+          for path in ["/crags/rocca-pendice","/crags/rocca-pendice/dinamiche","/crags/finale-ligure"]:
+              if policy and not policy.can_fetch(UA,ROOT+path):
+                  print("BLOCKED",path);continue
+              resp=requests.get(ROOT+path,timeout=30,headers={"User-Agent":UA},allow_redirects=False)
+              print("PAGE",path,"HTTP",resp.status_code,"len",len(resp.content),"ctype",resp.headers.get("content-type"))
+              if resp.status_code!=200:continue
+              soup=BeautifulSoup(resp.text,"html.parser")
+              for bad in soup(["script","style","noscript","svg"]): bad.decompose()
+              print("HEADINGS",[(h.name,h.get_text(" ",strip=True)[:90]) for h in soup.find_all(re.compile("^h[1-5]$"))][:45])
+              links=[]
+              for a in soup.find_all("a",href=True):
+                  u=urlparse(a["href"]);p=u.path.rstrip("/")
+                  if p.startswith(path+"/") and len(p)>len(path)+1:
+                      links.append([p, a.get_text(" ",strip=True)[:70],str(a.parent.name), str(a.parent.get("class"))[:90]])
+              print("DESCENDANT_LINKS",json.dumps(links[:55],ensure_ascii=False))
+              # Route data structure without reproducing editorial source prose.
+              for heading in soup.find_all(re.compile("^h[1-5]$")):
+                  if re.search(r"route|sector|subsector|climbs?",heading.get_text(" ",strip=True),re.I):
+                      after=heading.find_next_sibling()
+                      print("HEADING_SECTION",heading.get_text(" ",strip=True)[:80],
+                            "NEXT_TAG",str(after.name if after else None),
+                            "NEXT_CLASSES",str(after.get("class") if after else None)[:140],
+                            "NEXT_TEXT",after.get_text(" ",strip=True)[:280] if after else "")
+              for table in soup.find_all("table")[:3]:
+                  print("TABLE_HEADERS",[th.get_text(" ",strip=True) for th in table.find_all("th")[:12]])
+                  print("TABLE_FIRST_ROWS",[[td.get_text(" ",strip=True)[:55] for td in tr.find_all(["td","th"])[:6]] for tr in table.find_all("tr")[:4]])
+
+              if "dinamiche" in path:
+                  import re
+                  h=soup.find("h2",string=re.compile(r"Routes\s*·"))
+                  if h:
+                      parent=h.parent
+                      print("ROUTE_PARENT_TAG",parent.name, "CLASS",str(parent.get("class"))[:140])
+                      for level in range(5):
+                          parent=parent.parent
+                          if not parent: break
+                          print("ROUTE_ANCESTOR",level,parent.name,str(parent.get("class"))[:160],str(parent.get("id"))[:50])
+                          print("ROUTE_CHILDREN",[
+                              (c.name,str(c.get("class"))[:130],c.get_text(" ",strip=True)[:140])
+                              for c in parent.find_all(recursive=False)[:12]
+                          ])
+                  # Short non-editorial markup snippets around known route names and
+                  # grade patterns, to identify data selectors.
+                  for marker in ["Via Crucis","Dinosauri","4b","6a+"]:
+                      node=soup.find(string=lambda s:isinstance(s,str) and marker.casefold() in s.casefold())
+                      if node:
+                          par=node.parent
+                          print("ROUTE_MARKER",marker,"NODE",node[:130],"PARENT",par.name,"CLASS",str(par.get("class"))[:120])
+                          for depth in range(3):
+                              par=par.parent
+                              if not par:break
+                              print("ROUTE_MARKER_ANCESTOR",depth,par.name,str(par.get("class"))[:130],par.get_text(" ",strip=True)[:260])
+
+                  route_rows = [
+                      div for div in soup.find_all("div") if
+                      div.get("class") and "border-border-dim" in div.get("class")
+                      and "items-center" in div.get("class") and "w-full" in div.get("class")
+                      and re.match(r"^\d+\s",div.get_text(" ",strip=True))
+                  ]
+                  print("DIRECT_ROUTE_ROWS",len(route_rows))
+                  for row in route_rows[:3]:
+                      print("ROW_CHILDREN",[(c.name,str(c.get("class"))[:120],c.get_text(" ",strip=True)[:180]) for c in row.find_all(recursive=False)])
+                      print("ROW_TITLE",[(v.name,str(v.get("class"))[:100],v.get_text(" ",strip=True)) for v in row.select("span.font-bold")][:5])
+                      print("ROW_LINKS",[(a.get("href"),a.get_text(" ",strip=True)[:60]) for a in row.select("a[href]")][:5])
+                      print("ROW_HTML",str(row)[:2100])
+                  print("ROUTE_TAGS_DIV",[
+                      (str(tag.get("class"))[:110],tag.get_text(" ",strip=True)[:170])
+                      for tag in soup.select("div") if
+                      re.search(r"\b(?:[3-8][abc]\+?)\b",tag.get_text(" ",strip=True))
+                      and len(tag.get_text(" ",strip=True))<100
+                  ][:18])
+              print("LIST_ROW_SAMPLES",[
+                  (tag.name,tag.get_text(" ",strip=True)[:120],str(tag.get("class"))[:70])
+                  for tag in soup.find_all(["tr","li"]) if
+                  re.search(r"\b(?:[4-8][abc]\+?|[4-8][abc]\+?\s+\d+m)\b",tag.get_text(" ",strip=True),re.I)
+              ][:12])
+          PY

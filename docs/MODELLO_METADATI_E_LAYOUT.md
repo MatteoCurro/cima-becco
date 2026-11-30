@@ -431,6 +431,9 @@ Il **sentiero** è l'elemento del **grafo fisico**; l'**itinerario** è una sequ
 
 ## 13. Aree di arrampicata e distretti
 
+**Decisione fonte/gerarchia nazionale (29/11/2026):** il titolare del progetto conferma di aver verificato personalmente la licenza e di poter riutilizzare il catalogo dati di **crag.guide** per Cima Becco; considerare questa autorizzazione acquisita, senza richiederne ripetutamente la verifica. Preservare per campo attribuzione, URL e identificativo fonte, distinguendo dal titolo sui singoli media/topo. La gerarchia documentata distretto/area → sito cercabile → parete (eventuale) → settore/sottosettore ricorsivo → via è prioritaria rispetto al clustering geografico di OSM; le 2.460 voci e le 93.854 vie dichiarate nel catalogo italiano sono denominatori sorgente, non conteggi già riconciliati o necessariamente univoci. Conservare tutti i G0 OSM e gli URL legacy; prima import ricorsivo nazionale di tutte le vie e dei parent, poi identità canonical tramite crosswalk e QA. Dettagli: [piano di chiusura falesie/vie](CLIMBING_SITE_ROUTE_COMPLETION_PLAN_20261129.md).
+
+
 | Metadati | Priorità | UI |
 |---|---|---|
 | nome e perimetro geografico, comuni/valle | P0 | H, M |
@@ -441,6 +444,20 @@ Il **sentiero** è l'elemento del **grafo fisico**; l'**itinerario** è una sequ
 | fotografie panoramiche e mappe di settore con licenza | P2 | V |
 
 **Layout**: pagina distretto con filtri, mappe e schede figlie; non simulare numero vie se alcune fonti non censiscono tutte le linee.
+
+### 13.1 Pubblicazione selettiva e revisione riservata — decisione 29/11/2026
+
+Per l'archivio falesie/vie, il titolare preferisce **copertura selettiva di alta qualità** a una pubblicazione completa con dati incerti; l'obiettivo indicativo 60–80% riguarda le risorse delle fonti di riferimento censite e non è prova di una percentuale sull'intera Italia. Nessuna soglia di volume autorizza a inventare un sito, una posizione o un legame.
+
+**Stati canonici separati**: `source_observation` (immutabile); `candidate_review` (bozza privata); `approved_public` (identità pubblicabile, con fonte e ubicazione); `published` (manifest versionato e verificato); `rejected` (esclusa dalla pubblicazione, osservazione fonte conservata). L'incertezza non va risolta per sottrazione distruttiva: **nascondere dal frontend senza cancellare i dati**. Se una via non possiede sito e settore di appartenenza attendibili, resta candidata privata, anche con grado documentato.
+
+**Gate minimo per un sito pubblico**: nome identificabile, posizione geografica di sito o settore esplicitamente documentata e attribuita, corretto livello sito/falesia rispetto a distretto e settore, almeno una fonte/URL con diritto d'uso, nessun conflitto grave di identità o accorpamento. Una coordinata stimata dal centro di un microcluster HDBSCAN NON è sufficiente. Contatori `routesReported` e `routesCensused` distinti. Un sito senza vie individuali può essere pubblicato se il sito è verificato; mostrare il censimento reale senza inventare vie.
+
+**Gate minimo per una via pubblica**: identificatore di fonte stabile o regola di disambiguazione verificata, nome non generico o ID di via documentato, gerarchia sito/settore certa, fonte e URL/ordine originali, grado mostrato **solo se presente in una scala originale riconosciuta**. Una via senza grado può essere pubblicata se l'identità della via è sufficientemente verificabile; non scartarla per il solo grado mancante. Materiale, sosta e pericoli sconosciuti restano `null`.
+
+**Le bozze non sono file pubblici**: GitHub Pages è statico, il repo è pubblico e `noindex`, URL nascosti, JS/CSS o build flags non proteggono i contenuti. Bozze e ragioni del rifiuto stanno in backend (Supabase con RLS e sessione Auth, ruolo admin in app_metadata) o in altro deposito privato autenticato; mai in `public/`, `dist/`, JS bundle, sourcemap o JSON distribuiti. La pagina amministrativa usa l'Auth esistente e verifiche server-side; non basta `isAdmin` nel client. I dati pubblici devono essere il **solo derivato allow-list** delle entità approvate, con verifica di assenza dei draft e dei relativi campi dai bundle e dai manifest.
+
+**Automazione**: una pipeline di ingest/matching può proporre nuove `approved_public` solo con regole di precisione e QA idempotente; gli incerti passano a `candidate_review` senza bloccare i certi. Nessun job di rilevamento può promuovere da `candidate_review` a `published` senza gate e traccia versionata. GitHub release manager esistente esegue merge/deploy soltanto con CI, controllo regressioni, status e rollback; mai rilanciare altri workflow import in conflitto. Dashboard admin: bozza, motivo, dati confrontati e provenienza, approva, respingi, cambia associazione; ogni edit è auditato.
 
 ## 14. Falesie e pareti
 

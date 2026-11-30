@@ -64,6 +64,11 @@ export function AccountPage() {
                       <p>Puoi già gestire la tua identità, i luoghi salvati e la visibilità del profilo. Il diario dei percorsi e la pubblicazione dei GPX arriveranno in seguito: nessuna traccia viene condivisa automaticamente.</p>
                     </section>
                 )}
+                {view === 'routes' && user.isAdmin && <section className="ac-card" aria-label="Area riservata revisione arrampicata">
+                  <h2 className="ac-h2">Gestione falesie e vie</h2>
+                  <p>Bozze e conflitti d'identità da validare; contenuti protetti dal database, non presenti nel catalogo pubblico.</p>
+                  <a className="ac-btn ink" href="#admin/falesie">Apri revisione riservata</a>
+                </section>}
                 {view === 'routes' && <PublicProfileSettings />}
                 {view === 'stats' && route.page === 'account' && (
                   <AccountStats routes={routes} error={error} onRetry={reload} tab={route.statsTab} />

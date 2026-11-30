@@ -1,0 +1,186 @@
+name: G0 dry-run adaptive climbing sites from national OSM
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - audit/climbing-osm-national-source-gap-20261129
+    paths:
+      - scripts/climbing_adaptive_site_candidates_g0_v1.py
+      - scripts/refine_climbing_site_candidates_g0_v1.py
+      - scripts/collect_italy_crag_locations_g0_v1.py
+      - scripts/reconcile_external_italy_crags_g0_v1.py
+      - tests/test_climbing_adaptive_site_candidates_g0_v1.py
+      - tests/test_refine_climbing_site_candidates_g0_v1.py
+      - tests/test_national_external_climbing_site_crosswalk_g0_v1.py
+      - .github/workflows/climbing-adaptive-site-candidates-g0-v1.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: climbing-adaptive-site-candidates-g0-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  national-dry-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      GH_TOKEN: ${{ github.token }}
+      INDEX_TAG: geofabrik-italy-index-g0-20261129
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install maintained variable-density clustering implementation
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check 'scikit-learn>=1.3,<1.9' 'requests>=2.31,<3' 'beautifulsoup4>=4.12,<5'
+          python - <<'PY'
+          from sklearn.cluster import HDBSCAN
+          print("HDBSCAN (scikit-learn) ready")
+          PY
+      - name: Source-only unit contracts and basic compilation
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_climbing_adaptive_site_candidates_g0_v1.py' -v
+          python -m unittest discover -s tests -p 'test_refine_climbing_site_candidates_g0_v1.py' -v
+          python -m unittest discover -s tests -p 'test_national_external_climbing_site_crosswalk_g0_v1.py' -v
+          python -m py_compile scripts/climbing_adaptive_site_candidates_g0_v1.py scripts/refine_climbing_site_candidates_g0_v1.py scripts/collect_italy_crag_locations_g0_v1.py scripts/reconcile_external_italy_crags_g0_v1.py
+          test -z "$(git status --porcelain -- public/ src/)"
+      - name: Reuse SHA-verified immutable national SQLite, no PBF re-extraction
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq zstd sqlite3
+          mkdir -p build/climbing-site-dryrun/parts
+          gh release download "$INDEX_TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern index-manifest.json --dir build/climbing-site-dryrun/parts
+          gh release download "$INDEX_TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern '*.part-*' --dir build/climbing-site-dryrun/parts
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          folder=Path("build/climbing-site-dryrun/parts")
+          man=json.loads((folder/"index-manifest.json").read_text())
+          assert man["schema"]=="cimabecco.osm-national-source-index-release.g0.v1"
+          assert man["sourceSnapshot"]=="20261129"
+          digest=hashlib.sha256()
+          size=0
+          with (folder.parent/"national.sqlite.zst").open("xb") as result:
+              for i,part in enumerate(man["parts"]):
+                  assert part["name"]==f"italy-outdoor-index-g0.sqlite.zst.part-{i:03d}"
+                  raw=(folder/part["name"]).read_bytes()
+                  assert len(raw)==part["sizeBytes"]
+                  assert hashlib.sha256(raw).hexdigest()==part["sha256"]
+                  digest.update(raw)
+                  size+=len(raw)
+                  result.write(raw)
+          assert size==man["derivedSizeBytes"]
+          assert digest.hexdigest()==man["derivedSha256"]
+          print("National source index checked",size,"bytes")
+          PY
+          zstd -d -q build/climbing-site-dryrun/national.sqlite.zst \
+            -o build/climbing-site-dryrun/national.sqlite
+          sqlite3 build/climbing-site-dryrun/national.sqlite \
+            'PRAGMA integrity_check;' | grep -Fx ok
+          rm -rf build/climbing-site-dryrun/parts \
+                 build/climbing-site-dryrun/national.sqlite.zst
+      - name: Run national site-first HDBSCAN dry-run with site relation checks
+        run: |
+          set -euo pipefail
+          python scripts/climbing_adaptive_site_candidates_g0_v1.py \
+            --inventory public/data/atlas/climbing-openclimbing-all-inventory-source-g0-v1.json \
+            --national-index build/climbing-site-dryrun/national.sqlite \
+            --out build/climbing-site-dryrun/report.json \
+            --geojson build/climbing-site-dryrun/candidates.geojson
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("build/climbing-site-dryrun/report.json").read_text())
+          s=d["summary"]
+          assert d["schema"]=="cimabecco.climbing-site-adaptive-candidates.g0.v1"
+          assert s["sourceCountByKind"]=={"area":67,"crag":3139,"route":3197,"route_top":18}
+          assert s["cragInputsToClustering"]==3139
+          assert s["siteCandidates"]>0
+          assert sum(c["cragCount"] for c in d["siteCandidates"])==3139
+          assert sum(s["routesByExplicitCragGrouping"].values())==3197
+          assert d["quality"]["sourceItemsPreserved"]==6421
+          assert not d["quality"]["seoIndexable"]
+          assert d["quality"]["canonicalSitesCreated"]==0
+          assert d["quality"]["routeParentsChanged"]==0
+          assert d["quality"]["oldRecordsDeleted"]==0
+          print("National G0 dry-run validated, no source or website mutation")
+          PY
+      - name: Propose source-aware site-level merges across natural spatial gaps (G0)
+        run: |
+          set -euo pipefail
+          python scripts/refine_climbing_site_candidates_g0_v1.py \
+            --first-pass build/climbing-site-dryrun/report.json \
+            --out build/climbing-site-dryrun/site-refinement.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("build/climbing-site-dryrun/site-refinement.json").read_text())
+          s=d["summary"]
+          assert d["schema"]=="cimabecco.climbing-adaptive-site-refinement.g0.v1"
+          assert d["quality"]["canonicalSitesCreated"]==0
+          assert d["quality"]["sourceRecordsDeleted"]==0
+          assert d["quality"]["sourceRouteParentsChanged"]==0
+          assert not d["quality"]["seoIndexable"]
+          assert s["sourceCragsInSiteMergeProposals"] >= 7
+          assert s["roccaPendiceQaSiteMergeProposals"]==1, (
+            "Rocca Pendice: seven source sectors must stay joinable without including the distant gym")
+          assert s["candidateNamesFromSourceFalesiaAndSectors"] >= 1
+          print("Second-stage QA passed; site proposals are review-only")
+          PY
+      - name: One national acquisition — crag names and crag coordinates only
+        run: |
+          set -euo pipefail
+          python scripts/collect_italy_crag_locations_g0_v1.py \
+            --output build/climbing-site-dryrun/external-crag-locations.json \
+            --spacing 0.28 --workers 3
+      - name: One national crosswalk — compare external named crags against all OSM microgroups
+        run: |
+          set -euo pipefail
+          python scripts/reconcile_external_italy_crags_g0_v1.py \
+            --external build/climbing-site-dryrun/external-crag-locations.json \
+            --microgroups build/climbing-site-dryrun/report.json \
+            --refinement build/climbing-site-dryrun/site-refinement.json \
+            --osm-inventory public/data/atlas/climbing-openclimbing-all-inventory-source-g0-v1.json \
+            --output build/climbing-site-dryrun/national-source-crosswalk.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          base=Path("build/climbing-site-dryrun")
+          external=json.loads((base/"external-crag-locations.json").read_text())
+          matched=json.loads((base/"national-source-crosswalk.json").read_text())
+          summary=matched["summary"]
+          assert summary["externalCrags"]>=1500
+          assert summary["internalSourceCrags"]==3139
+          assert summary["internalCandidateMicrogroups"]>0
+          assert summary["externalWithCoordinates"]>0
+          assert sum(summary["decisions"].values())==summary["externalCrags"]
+          assert matched["quality"]["publishedSites"]==0
+          assert matched["quality"]["canonicalSitesCreated"]==0
+          assert matched["quality"]["sourceParentsReassigned"]==0
+          assert matched["quality"]["sourceLicenseNotYetVerified"]
+          assert external["licenseStatus"]=="not_verified_no_publication"
+          print("National named crag crosswalk complete, all identities retained as G0")
+          PY
+      - name: Remove derived database after QA; never upload original index as artifact
+        if: always()
+        run: rm -f build/climbing-site-dryrun/national.sqlite
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: climbing-adaptive-site-dryrun-g0
+          path: |
+            build/climbing-site-dryrun/report.json
+            build/climbing-site-dryrun/candidates.geojson
+            build/climbing-site-dryrun/site-refinement.json
+            build/climbing-site-dryrun/external-crag-locations.json
+            build/climbing-site-dryrun/national-source-crosswalk.json
+          if-no-files-found: warn
+          retention-days: 14
