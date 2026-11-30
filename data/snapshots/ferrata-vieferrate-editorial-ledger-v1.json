@@ -3504,6 +3504,1480 @@
         "https://ferrataguide.com/ferrata/Sass_del_Tavarac"
       ],
       "reviewDisposition": "maintenance_uncertain"
+    },
+    "vieferrate:article:fc99f24e65e2a45298a2": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/228-venticinquennale.html",
+      "checkedAt": "2026-11-30T05:34:39.564Z",
+      "canonicalId": "cb-ferrata-vf-0067",
+      "kind": "ferrata",
+      "slug": "ferrata-venticinquennale-corno-occidentale-canzo",
+      "name": "Via ferrata del Venticinquennale al Corno Occidentale di Canzo",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/228-venticinquennale.html",
+          "note": "Relazione storica VieFerrate.it con identità e fatti originali"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Ferrata_del_25%C2%B0_Venticinquennale_-_Corno_di_Canzo",
+          "note": "Punto identificato come via ferrata dalla fonte geografica"
+        },
+        {
+          "url": "https://www.comune.canzo.co.it/vivere_il_comune/territorio/territorio_3.html",
+          "note": "Riscontro documentale indipendente sull'identità dell'itinerario"
+        }
+      ],
+      "geo": {
+        "lat": 45.8627,
+        "lng": 9.32,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_del_25%C2%B0_Venticinquennale_-_Corno_di_Canzo",
+        "precisionNote": "Riferimento etichettato Ferrata dalla fonte; non costituisce linea percorribile né certificazione di sicurezza."
+      },
+      "editorial": {
+        "summary": "Salita attrezzata sul versante meridionale del Corno Occidentale di Canzo, fra placche calcaree, tratti verticali e panorami sul Triangolo Lariano.",
+        "ferrata": "La via del Venticinquennale sale la parete del Corno Occidentale alternando cenge, placche e risalti attrezzati con cavi, catene e scale. Alcuni passaggi richiedono una progressione continua su roccia esposta. La parte superiore raggiunge la dorsale dei Corni, con aperture panoramiche sui versanti della Val Ravella.",
+        "approach": "Da Canzo si sale per la Val Ravella verso Terz'Alpe e Costa Bella; l'attacco si trova sul lato sud del Corno Occidentale, vicino al ghiaione che sale dal sentiero 1.",
+        "return": "Dalla parte superiore si prosegue sui sentieri della dorsale e si scende verso il Rifugio SEV oppure sul versante di Terz'Alpe, secondo l'anello prescelto.",
+        "planning": "Realizzata per il venticinquesimo anniversario del CAI di Canzo, è distinta dalla ferrata 30° OSA del Corno Rat, soggetta a ordinanza di chiusura separata."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [
+          "catene",
+          "pioli",
+          "cavo di sicurezza",
+          "staffe"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "technical_section": 75
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "historicData": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/228-venticinquennale.html",
+            "method": "reported",
+            "referenceDate": "historical"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_del_25%C2%B0_Venticinquennale_-_Corno_di_Canzo",
+            "role": "ferrata_entry"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/228-venticinquennale.html",
+        "licenceNote": "Rielaborazione editoriale originale su base VieFerrate.it; permesso di riutilizzo dichiarato dall'utente, variante CC del singolo contributo da confermare. Non sono stati copiati media, GPX o testi di terzi.",
+        "author": "VieFerrate.it, autore della singola relazione indicato alla fonte"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:3ba927eef85683b22a94": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/54-cai-mandello.html",
+      "checkedAt": "2026-11-30T05:34:39.564Z",
+      "canonicalId": "cb-ferrata-vf-0072",
+      "kind": "ferrata",
+      "slug": "via-ferrata-cai-mandello-sasso-carbonari",
+      "name": "Via ferrata CAI Mandello al Sasso dei Carbonari",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/54-cai-mandello.html",
+          "note": "Relazione storica VieFerrate.it con identità e fatti originali"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/CAI_Mandello_al_Sasso_dei_Carbonari",
+          "note": "Punto identificato come via ferrata dalla fonte geografica"
+        },
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/54-cai-mandello.html",
+          "note": "Riscontro documentale indipendente sull'identità dell'itinerario"
+        }
+      ],
+      "geo": {
+        "lat": 45.9494,
+        "lng": 9.3763,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/CAI_Mandello_al_Sasso_dei_Carbonari",
+        "precisionNote": "Riferimento etichettato Ferrata dalla fonte; non costituisce linea percorribile né certificazione di sicurezza."
+      },
+      "editorial": {
+        "summary": "Ferrata sulle rocce del Sasso dei Carbonari, sopra Mandello del Lario, inserita in una lunga salita nell'ambiente alpino delle Grigne.",
+        "ferrata": "La ferrata CAI Mandello affronta risalti calcarei e passaggi su cengia che richiedono attenzione all'esposizione. Il tratto attrezzato è una componente di un'escursione più ampia, con terreno roccioso e sentieri di quota che non possono essere considerati automaticamente protetti dalle attrezzature.",
+        "approach": "Dal versante di Mandello del Lario si seguono i sentieri diretti al Sasso dei Carbonari. L'avvicinamento attraversa tratti boschivi e rocciosi prima di raggiungere le protezioni.",
+        "return": "Il ritorno utilizza i sentieri dell'alta Grigna verso il versante di Mandello; la variante deve essere scelta prima della salita in base al tempo disponibile.",
+        "planning": "Il percorso descritto storicamente comporta un avvicinamento consistente e una lunga discesa. I tempi dell'intera escursione non coincidono con quelli dei soli cavi."
+      },
+      "facts": {
+        "originalGrade": "facile",
+        "gradeScale": "vieferrate_historical_descriptive_italian",
+        "equipment": [],
+        "sourceDurationsMinutesByRole": {
+          "approach": 150,
+          "descent": 180
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": 550,
+          "wholeTourGainM": 1000
+        },
+        "provenance": {
+          "historicData": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/54-cai-mandello.html",
+            "method": "reported",
+            "referenceDate": "historical"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/CAI_Mandello_al_Sasso_dei_Carbonari",
+            "role": "ferrata_entry"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/54-cai-mandello.html",
+        "licenceNote": "Rielaborazione editoriale originale su base VieFerrate.it; permesso di riutilizzo dichiarato dall'utente, variante CC del singolo contributo da confermare. Non sono stati copiati media, GPX o testi di terzi.",
+        "author": "VieFerrate.it, autore della singola relazione indicato alla fonte"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:775c177b1c0c181ee558": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/63-centenatio-cao-como.html",
+      "checkedAt": "2026-11-30T05:34:39.564Z",
+      "canonicalId": "cb-ferrata-vf-0074",
+      "kind": "ferrata",
+      "slug": "ferrata-centenario-cao-monte-grona",
+      "name": "Via ferrata del Centenario C.A.O. al Monte Grona",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/63-centenatio-cao-como.html",
+          "note": "Relazione storica VieFerrate.it con identità e fatti originali"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Ferrata_Centenario_CAO",
+          "note": "Punto identificato come via ferrata dalla fonte geografica"
+        },
+        {
+          "url": "https://www.cailodi.it/events/via-ferrata-ferrata-del-centenario-al-monte-grona",
+          "note": "Riscontro documentale indipendente sull'identità dell'itinerario"
+        }
+      ],
+      "geo": {
+        "lat": 46.0592,
+        "lng": 9.2128,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Centenario_CAO",
+        "precisionNote": "Riferimento etichettato Ferrata dalla fonte; non costituisce linea percorribile né certificazione di sicurezza."
+      },
+      "editorial": {
+        "summary": "Lunga ferrata esposta sul Monte Grona sopra Menaggio, con paretine, placche e traversi e uscita poco sotto la vetta panoramica.",
+        "ferrata": "La ferrata del Centenario supera più salti rocciosi del Monte Grona, intervallati da cenge e brevi ripiani. I tratti più verticali richiedono forza e sicurezza nell'appoggio; la progressione presenta difficoltà sostenute anche quando la sommità appare vicina. Dalla parte alta si apre la vista sul Lago di Como.",
+        "approach": "Da Breglia si raggiunge il Rifugio Menaggio e si prosegue verso le pendici del Monte Grona, seguendo la diramazione segnalata per la ferrata.",
+        "return": "Dalla vetta si rientra per il sentiero normale o attraverso Forcoletta, tornando al Rifugio Menaggio e poi a Breglia.",
+        "planning": "È una ferrata impegnativa e molto esposta: le escursioni CAI ne confermano l'identità, non lo stato delle attrezzature al momento della visita."
+      },
+      "facts": {
+        "originalGrade": "difficile",
+        "gradeScale": "vieferrate_historical_descriptive_italian",
+        "equipment": [
+          "staffe"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "approach": 80,
+          "technical_section": 150
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "historicData": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/63-centenatio-cao-como.html",
+            "method": "reported",
+            "referenceDate": "historical"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Centenario_CAO",
+            "role": "ferrata_entry"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/63-centenatio-cao-como.html",
+        "licenceNote": "Rielaborazione editoriale originale su base VieFerrate.it; permesso di riutilizzo dichiarato dall'utente, variante CC del singolo contributo da confermare. Non sono stati copiati media, GPX o testi di terzi.",
+        "author": "VieFerrate.it, autore della singola relazione indicato alla fonte"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:0c1258af30f5df5b03bc": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/64-centenario-resegone.html",
+      "checkedAt": "2026-11-30T05:34:39.564Z",
+      "canonicalId": "cb-ferrata-vf-0075",
+      "kind": "ferrata",
+      "slug": "ferrata-centenario-pian-serrada-resegone",
+      "name": "Via ferrata del Centenario al Pian Serrada del Resegone",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/64-centenario-resegone.html",
+          "note": "Relazione storica VieFerrate.it con identità e fatti originali"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Ferrata_del_Centenario_-_Monte_Resegone",
+          "note": "Punto identificato come via ferrata dalla fonte geografica"
+        },
+        {
+          "url": "https://www.cailodi.it/events/via-ferrata-ferrata-del-centenario-e-ferrata-silvano-de-franco",
+          "note": "Riscontro documentale indipendente sull'identità dell'itinerario"
+        }
+      ],
+      "geo": {
+        "lat": 45.8526,
+        "lng": 9.4615,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_del_Centenario_-_Monte_Resegone",
+        "precisionNote": "Riferimento etichettato Ferrata dalla fonte; non costituisce linea percorribile né certificazione di sicurezza."
+      },
+      "editorial": {
+        "summary": "Ferrata fra il Passo del Fò e il Pian Serrada sul Resegone, con gradini metallici, pareti calcaree e collegamenti ai sentieri d'alta quota.",
+        "ferrata": "La ferrata del Centenario risale una fascia di calcare sopra il Passo del Fò con un susseguirsi di gradoni, cavi e alcuni passaggi verticali. La sezione tecnica è relativamente breve ma si trova lungo un percorso escursionistico più esteso. Non va confusa con le vicine Gamma 2 e Silvano de Franco.",
+        "approach": "Dai Piani d'Erna si segue il sentiero 5 verso il Passo del Fò e il Rifugio Ghislandi; le indicazioni conducono poi alla base della parete.",
+        "return": "Dal Pian Serrada si rientra sui sentieri del Resegone verso i Piani d'Erna oppure si prosegue verso il settore sommitale, aumentando durata e dislivello.",
+        "planning": "Il collegamento con altre ferrate del Resegone richiede una pianificazione distinta: vicinanza geografica non significa continuità di cavi o itinerario."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [
+          "pioli",
+          "staffe"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "approach": 50,
+          "technical_section": 45
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "historicData": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/64-centenario-resegone.html",
+            "method": "reported",
+            "referenceDate": "historical"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_del_Centenario_-_Monte_Resegone",
+            "role": "ferrata_entry"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/64-centenario-resegone.html",
+        "licenceNote": "Rielaborazione editoriale originale su base VieFerrate.it; permesso di riutilizzo dichiarato dall'utente, variante CC del singolo contributo da confermare. Non sono stati copiati media, GPX o testi di terzi.",
+        "author": "VieFerrate.it, autore della singola relazione indicato alla fonte"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:5998b403be87e13cd605": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/87-defranco-silvano.html",
+      "checkedAt": "2026-11-30T05:34:39.564Z",
+      "canonicalId": "cb-ferrata-vf-0077",
+      "kind": "ferrata",
+      "slug": "ferrata-silvano-de-franco-resegone",
+      "name": "Via ferrata Silvano de Franco al Resegone",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/87-defranco-silvano.html",
+          "note": "Relazione storica VieFerrate.it con identità e fatti originali"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/De_Franco_Silvano",
+          "note": "Punto identificato come via ferrata dalla fonte geografica"
+        },
+        {
+          "url": "https://www.outdooractive.com/it/poi/lecco/via-ferrata-de-franco-silvano/15981535/",
+          "note": "Riscontro documentale indipendente sull'identità dell'itinerario"
+        }
+      ],
+      "geo": {
+        "lat": 45.8566,
+        "lng": 9.4672,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/De_Franco_Silvano",
+        "precisionNote": "Riferimento etichettato Ferrata dalla fonte; non costituisce linea percorribile né certificazione di sicurezza."
+      },
+      "editorial": {
+        "summary": "Breve ferrata sotto la Punta Cermenati del Resegone, con passaggi atletici e uscita in prossimità della croce di vetta.",
+        "ferrata": "La Silvano de Franco attraversa gli ultimi risalti rocciosi del Resegone con cavi e passaggi che sfruttano la roccia naturale. Pur essendo contenuta nello sviluppo, presenta movimenti tecnici ed esposizione: la fatica della salita si somma al lungo accesso dal fondovalle o dai Piani d'Erna.",
+        "approach": "Dai Piani d'Erna si procede per Passo del Fò e Pian Serrada, poi si segue il sentiero che porta verso la cresta alta e la deviazione della ferrata.",
+        "return": "Dalla croce di Punta Cermenati si scende verso il Rifugio Azzoni e si seguono i sentieri di ritorno ai Piani d'Erna o al parcheggio della funivia.",
+        "planning": "Il punto cartografico è dichiarato come ferrata, non costituisce una geometria del percorso. La porzione attrezzata è una parte della salita al Resegone."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [
+          "cavo di sicurezza",
+          "staffe"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "descent": 120,
+          "technical_section": 60
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "historicData": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/87-defranco-silvano.html",
+            "method": "reported",
+            "referenceDate": "historical"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/De_Franco_Silvano",
+            "role": "ferrata_entry"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/87-defranco-silvano.html",
+        "licenceNote": "Rielaborazione editoriale originale su base VieFerrate.it; permesso di riutilizzo dichiarato dall'utente, variante CC del singolo contributo da confermare. Non sono stati copiati media, GPX o testi di terzi.",
+        "author": "VieFerrate.it, autore della singola relazione indicato alla fonte"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:e80ae954f403721a91a4": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/120-alpi-pennine/408-falconera.html",
+      "checkedAt": "2026-11-30T05:34:39.564Z",
+      "canonicalId": "cb-ferrata-vf-0078",
+      "kind": "ferrata",
+      "slug": "via-ferrata-falconera-varallo",
+      "name": "Via ferrata Falconera a Varallo",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/piemonte/120-alpi-pennine/408-falconera.html",
+          "note": "Relazione storica VieFerrate.it con identità e fatti originali"
+        },
+        {
+          "url": "https://www.ferrataguide.com/ferrata/Falconera",
+          "note": "Punto identificato come via ferrata dalla fonte geografica"
+        },
+        {
+          "url": "https://comune.varallo.vc.it/Luoghi?ID=2321",
+          "note": "Riscontro documentale indipendente sull'identità dell'itinerario"
+        }
+      ],
+      "geo": {
+        "lat": 45.805,
+        "lng": 8.2761,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://www.ferrataguide.com/ferrata/Falconera",
+        "precisionNote": "Riferimento etichettato Ferrata dalla fonte; non costituisce linea percorribile né certificazione di sicurezza."
+      },
+      "editorial": {
+        "summary": "Ferrata sportiva sopra Varallo Sesia, con passaggi verticali, brevi strapiombi e traversi aerei, vicina alla più semplice Partusacc.",
+        "ferrata": "La Falconera affronta una parete con gradini metallici, sezioni quasi verticali e traversi in esposizione. Alcuni movimenti strapiombanti aumentano lo sforzo fisico e la rendono più impegnativa della ferrata scuola Partusacc. Le due linee sono vicine ma restano percorsi distinti, anche quando vengono percorse in successione.",
+        "approach": "Da Varallo si raggiunge la zona di via Brigate Garibaldi e si imbocca il sentiero segnato per l'inizio della ferrata sulla parete.",
+        "return": "Dall'uscita si seguono i sentieri dell'Alpe Falconera e il collegamento 636A verso Varallo, oppure le diramazioni per Civiasco.",
+        "planning": "Il Comune distingue difficoltà, esposizione e impegno fisico di Falconera e Partusacc; i due nomi non devono essere accorpati."
+      },
+      "facts": {
+        "originalGrade": "molto difficile",
+        "gradeScale": "vieferrate_historical_descriptive_italian",
+        "equipment": [
+          "cavo di sicurezza",
+          "staffe",
+          "ponte sospeso"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "approach": 20,
+          "descent": 45
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "historicData": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/120-alpi-pennine/408-falconera.html",
+            "method": "reported",
+            "referenceDate": "historical"
+          },
+          "geo": {
+            "sourceUrl": "https://www.ferrataguide.com/ferrata/Falconera",
+            "role": "ferrata_entry"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/120-alpi-pennine/408-falconera.html",
+        "licenceNote": "Rielaborazione editoriale originale su base VieFerrate.it; permesso di riutilizzo dichiarato dall'utente, variante CC del singolo contributo da confermare. Non sono stati copiati media, GPX o testi di terzi.",
+        "author": "VieFerrate.it, autore della singola relazione indicato alla fonte"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:4f70cca1d175c263378b": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/120-alpi-pennine/409-partusac.html",
+      "checkedAt": "2026-11-30T05:34:39.564Z",
+      "canonicalId": "cb-ferrata-vf-0079",
+      "kind": "ferrata",
+      "slug": "via-ferrata-partusacc-varallo",
+      "name": "Via ferrata Partusacc sopra Varallo",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/piemonte/120-alpi-pennine/409-partusac.html",
+          "note": "Relazione storica VieFerrate.it con identità e fatti originali"
+        },
+        {
+          "url": "https://www.ferrataguide.com/ferrata/Ferrata_di_Partasacc",
+          "note": "Punto identificato come via ferrata dalla fonte geografica"
+        },
+        {
+          "url": "https://comune.varallo.vc.it/Luoghi?ID=2321",
+          "note": "Riscontro documentale indipendente sull'identità dell'itinerario"
+        }
+      ],
+      "geo": {
+        "lat": 45.8066,
+        "lng": 8.2781,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://www.ferrataguide.com/ferrata/Ferrata_di_Partasacc",
+        "precisionNote": "Riferimento etichettato Ferrata dalla fonte; non costituisce linea percorribile né certificazione di sicurezza."
+      },
+      "editorial": {
+        "summary": "Ferrata scuola nei pressi del Monte Tovo e della Falconera sopra Varallo, con pioli, brevi tratti di cavo e percorso ad anello.",
+        "ferrata": "La Partusacc, chiamata anche Partasac, percorre un risalto roccioso fra il Monte Tovo e l'Alpe Falconera. I brevi tratti protetti consentono una salita attrezzata meno sostenuta della vicina ferrata Falconera, pur richiedendo corretta tecnica di autoassicurazione sui cavi e attenzione alla roccia.",
+        "approach": "Da Civiasco si può salire sul sentiero 636 oppure da Varallo si utilizzano i raccordi 636A e 636B che portano al settore del Monte Tovo.",
+        "return": "Dall'uscita della ferrata si rientra lungo i sentieri diretti a Civiasco oppure si scende verso Varallo sul tracciato 636A.",
+        "planning": "La fonte comunale indica circa 130 metri di fune e una classificazione da ferrata scuola; la differenza rispetto a Falconera va mantenuta anche nei filtri."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [
+          "cavo di sicurezza",
+          "staffe"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "approach": 20,
+          "descent": 20
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "historicData": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/120-alpi-pennine/409-partusac.html",
+            "method": "reported",
+            "referenceDate": "historical"
+          },
+          "geo": {
+            "sourceUrl": "https://www.ferrataguide.com/ferrata/Ferrata_di_Partasacc",
+            "role": "ferrata_entry"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/120-alpi-pennine/409-partusac.html",
+        "licenceNote": "Rielaborazione editoriale originale su base VieFerrate.it; permesso di riutilizzo dichiarato dall'utente, variante CC del singolo contributo da confermare. Non sono stati copiati media, GPX o testi di terzi.",
+        "author": "VieFerrate.it, autore della singola relazione indicato alla fonte"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:3ad7139fdce7d0357985": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/122-lago-maggiore/413-picasass.html",
+      "checkedAt": "2026-11-30T05:34:39.564Z",
+      "canonicalId": "cb-ferrata-vf-0080",
+      "kind": "ferrata",
+      "slug": "via-ferrata-picasass-monte-camoscio-baveno",
+      "name": "Via ferrata dei Picasass al Monte Camoscio",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/piemonte/122-lago-maggiore/413-picasass.html",
+          "note": "Relazione storica VieFerrate.it con identità e fatti originali"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Via_Ferratta_dei_Picasass",
+          "note": "Punto identificato come via ferrata dalla fonte geografica"
+        },
+        {
+          "url": "https://www.caibaveno.it/attivita/via-ferrata-dei-picasass",
+          "note": "Riscontro documentale indipendente sull'identità dell'itinerario"
+        }
+      ],
+      "geo": {
+        "lat": 45.913,
+        "lng": 8.4774,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Via_Ferratta_dei_Picasass",
+        "precisionNote": "Riferimento etichettato Ferrata dalla fonte; non costituisce linea percorribile né certificazione di sicurezza."
+      },
+      "editorial": {
+        "summary": "Ferrata sulle pareti di granito del Monte Camoscio sopra Baveno e il Lago Maggiore, con ponti, staffe e panorami sul Verbano.",
+        "ferrata": "La via dei Picasass risale il granito del Monte Camoscio con una successione di pareti e brevi traversi, attrezzati con gradini e cavo. La parte superiore conduce verso un ponte sospeso facoltativo e poi verso la zona sommitale, dove si apre il panorama sul Lago Maggiore.",
+        "approach": "Da Baveno si segue l'accesso alla località Tranquilla e il sentiero M3, poi la diramazione M3b che conduce ai pannelli della ferrata e all'attacco.",
+        "return": "Dopo la salita il sentiero segnato scende dal Monte Camoscio verso la viabilità e i percorsi che riportano alla località Tranquilla.",
+        "planning": "Il CAI Baveno pubblica un regolamento di accesso specifico. La ferrata dei Picasass è distinta dalla vicina Miccia."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [
+          "staffe",
+          "ponte sospeso"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "approach": 50,
+          "descent": 50,
+          "technical_section": 90
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "historicData": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/122-lago-maggiore/413-picasass.html",
+            "method": "reported",
+            "referenceDate": "historical"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/Via_Ferratta_dei_Picasass",
+            "role": "ferrata_entry"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/122-lago-maggiore/413-picasass.html",
+        "licenceNote": "Rielaborazione editoriale originale su base VieFerrate.it; permesso di riutilizzo dichiarato dall'utente, variante CC del singolo contributo da confermare. Non sono stati copiati media, GPX o testi di terzi.",
+        "author": "VieFerrate.it, autore della singola relazione indicato alla fonte"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:977425e3e1637b458c45": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/40-alpi-cozie/69-ciardelli.html",
+      "checkedAt": "2026-11-30T05:34:39.564Z",
+      "canonicalId": "cb-ferrata-vf-0081",
+      "kind": "ferrata",
+      "slug": "via-ferrata-nicola-ciardelli-bourcet",
+      "name": "Via ferrata Nicola Ciardelli nel Vallone di Bourcet",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/piemonte/40-alpi-cozie/69-ciardelli.html",
+          "note": "Relazione storica VieFerrate.it con identità e fatti originali"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Ferrata_Ciardelli",
+          "note": "Punto identificato come via ferrata dalla fonte geografica"
+        },
+        {
+          "url": "https://www.gulliver.it/itinerari/bourcet-vallone-di-ferrata-nicola-ciardelli/",
+          "note": "Riscontro documentale indipendente sull'identità dell'itinerario"
+        }
+      ],
+      "geo": {
+        "lat": 44.9904,
+        "lng": 7.1254,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Ciardelli",
+        "precisionNote": "Riferimento etichettato Ferrata dalla fonte; non costituisce linea percorribile né certificazione di sicurezza."
+      },
+      "editorial": {
+        "summary": "Ferrata atletica nel Vallone di Bourcet a Roure, in Val Chisone, con placche ripide, traversi e un breve ponte tibetano.",
+        "ferrata": "La Nicola Ciardelli supera pareti del Vallone di Bourcet con una placca iniziale ripida, tratti dove è necessario usare gli appoggi della roccia e un attraversamento su ponte tibetano. Alcuni passaggi risultano faticosi e richiedono una buona tecnica di piedi oltre alla forza delle braccia.",
+        "approach": "Dalla frazione di Roreto a Roure si attraversa il torrente Chisone verso il Vallone di Bourcet e si segue il sentiero che sale vicino alle pareti d'arrampicata.",
+        "return": "Dall'uscita si imbocca il sentiero di ritorno nel bosco e si ridiscende verso il fondovalle e Roreto, evitando le vie di arrampicata.",
+        "planning": "La ferrata è dedicata a Nicola Ciardelli ed è distinta dagli itinerari di arrampicata presenti nel vallone."
+      },
+      "facts": {
+        "originalGrade": "difficile",
+        "gradeScale": "vieferrate_historical_descriptive_italian",
+        "equipment": [
+          "ponte sospeso"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "approach": 20,
+          "descent": 40
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "historicData": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/40-alpi-cozie/69-ciardelli.html",
+            "method": "reported",
+            "referenceDate": "historical"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Ciardelli",
+            "role": "ferrata_entry"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/40-alpi-cozie/69-ciardelli.html",
+        "licenceNote": "Rielaborazione editoriale originale su base VieFerrate.it; permesso di riutilizzo dichiarato dall'utente, variante CC del singolo contributo da confermare. Non sono stati copiati media, GPX o testi di terzi.",
+        "author": "VieFerrate.it, autore della singola relazione indicato alla fonte"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:20017691e10386160057": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/41-alpi-biellesi/154-nito-staich.html",
+      "checkedAt": "2026-11-30T05:34:39.564Z",
+      "canonicalId": "cb-ferrata-vf-0085",
+      "kind": "ferrata",
+      "slug": "via-ferrata-nito-staich-monte-tovo",
+      "name": "Via ferrata Nito Staich al Monte Tovo",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/piemonte/41-alpi-biellesi/154-nito-staich.html",
+          "note": "Relazione storica VieFerrate.it con identità e fatti originali"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Nito_Staich",
+          "note": "Punto identificato come via ferrata dalla fonte geografica"
+        },
+        {
+          "url": "https://www.funivieoropa.it/estate/ferrate/",
+          "note": "Riscontro documentale indipendente sull'identità dell'itinerario"
+        }
+      ],
+      "geo": {
+        "lat": 45.6313,
+        "lng": 7.9679,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Nito_Staich",
+        "precisionNote": "Riferimento etichettato Ferrata dalla fonte; non costituisce linea percorribile né certificazione di sicurezza."
+      },
+      "editorial": {
+        "summary": "Ferrata sulle rocce del Monte Tovo sopra Oropa, con ponti di cavi, passaggi verticali e salita lungo un vecchio pilone in cemento.",
+        "ferrata": "La Nito Staich alterna muri attrezzati e traversi esposti, con due ponti sospesi e un tratto caratteristico su un pilone di funivia dismesso. La varietà dei passaggi richiede esperienza, soprattutto negli attraversamenti e nelle sezioni verticali dove cambiano la posizione degli appoggi.",
+        "approach": "Dalla zona di Oropa si risale sui sentieri verso il Monte Tovo fino alla base della ferrata, identificando le indicazioni per il percorso attrezzato.",
+        "return": "Dalla parte alta si percorrono i sentieri che attraversano le pendici del Monte Tovo e scendono verso la conca di Oropa.",
+        "planning": "La funzionalità degli impianti di risalita della zona non è garantita e non coincide con lo stato della ferrata."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [],
+        "sourceDurationsMinutesByRole": {
+          "approach": 20,
+          "descent": null,
+          "technical_section": 80
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "historicData": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/41-alpi-biellesi/154-nito-staich.html",
+            "method": "reported",
+            "referenceDate": "historical"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/Nito_Staich",
+            "role": "ferrata_entry"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/41-alpi-biellesi/154-nito-staich.html",
+        "licenceNote": "Rielaborazione editoriale originale su base VieFerrate.it; permesso di riutilizzo dichiarato dall'utente, variante CC del singolo contributo da confermare. Non sono stati copiati media, GPX o testi di terzi.",
+        "author": "VieFerrate.it, autore della singola relazione indicato alla fonte"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:d01dbbe7bbba92884219": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/42-monte-rosa/70-emilio-detomasi.html",
+      "checkedAt": "2026-11-30T05:34:39.564Z",
+      "canonicalId": "cb-ferrata-vf-0086",
+      "kind": "ferrata",
+      "slug": "via-ferrata-emilio-detomasi-cimalegna",
+      "name": "Via ferrata Emilio Detomasi a Cimalegna",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/piemonte/42-monte-rosa/70-emilio-detomasi.html",
+          "note": "Relazione storica VieFerrate.it con identità e fatti originali"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Ferrata_Detomasi_Cimalegna",
+          "note": "Punto identificato come via ferrata dalla fonte geografica"
+        },
+        {
+          "url": "https://www.valsesia.travel/it/via-ferrata-emilio-detomasi-a-cimalegna",
+          "note": "Riscontro documentale indipendente sull'identità dell'itinerario"
+        }
+      ],
+      "geo": {
+        "lat": 45.8754,
+        "lng": 7.9016,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Detomasi_Cimalegna",
+        "precisionNote": "Riferimento etichettato Ferrata dalla fonte; non costituisce linea percorribile né certificazione di sicurezza."
+      },
+      "editorial": {
+        "summary": "Ferrata sull'alta cresta di Cimalegna sopra Alagna Valsesia, con passaggi attrezzati, un ponte sospeso e vedute sul massiccio del Monte Rosa.",
+        "ferrata": "La Emilio Detomasi percorre una cresta rocciosa sopra la Bocchetta delle Pisse con tratti protetti, un ponte sospeso e risalti che richiedono buona gestione dell'esposizione. Il panorama sul Monte Rosa è ampio, ma il terreno d'alta quota può conservare neve o cambiare rapidamente condizioni.",
+        "approach": "Da Alagna si raggiunge Pianalunga mediante impianti, quando operativi, e poi il settore della Bocchetta delle Pisse, dove si trova l'inizio della ferrata.",
+        "return": "Dall'uscita si raggiungono i collegamenti dell'altopiano di Cimalegna e della zona dei Passi Salati, tornando verso Pianalunga per sentieri o impianti.",
+        "planning": "Il funzionamento degli impianti varia per stagione; la chiusura di un tronco di seggiovia può modificare nettamente durata e dislivello dell'accesso."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [
+          "ponte sospeso"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "approach": 120
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "historicData": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/42-monte-rosa/70-emilio-detomasi.html",
+            "method": "reported",
+            "referenceDate": "historical"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Detomasi_Cimalegna",
+            "role": "ferrata_entry"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/42-monte-rosa/70-emilio-detomasi.html",
+        "licenceNote": "Rielaborazione editoriale originale su base VieFerrate.it; permesso di riutilizzo dichiarato dall'utente, variante CC del singolo contributo da confermare. Non sono stati copiati media, GPX o testi di terzi.",
+        "author": "VieFerrate.it, autore della singola relazione indicato alla fonte"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:903a3a892e48a2b28e07": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/43-valle-di-gondo-svizzera/107-gabi-simplon.html",
+      "checkedAt": "2026-11-30T05:34:39.564Z",
+      "canonicalId": "cb-ferrata-vf-0087",
+      "kind": "ferrata",
+      "slug": "via-ferrata-gabi-simplon",
+      "name": "Via ferrata Gabi Simplon",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/piemonte/43-valle-di-gondo-svizzera/107-gabi-simplon.html",
+          "note": "Relazione storica VieFerrate.it con identità e fatti originali"
+        },
+        {
+          "url": "https://viaferratasofswitzerland.com/vf/klettersteig-gabi-simplon",
+          "note": "Punto identificato come via ferrata dalla fonte geografica"
+        },
+        {
+          "url": "https://www.sac-cas.ch/it/capanne-e-escursioni/portale-escursionistico-del-cas/bleikuwald-7798/via-ferrata/via-ferrata-gabi-simplon-726/",
+          "note": "Riscontro documentale indipendente sull'identità dell'itinerario"
+        }
+      ],
+      "geo": {
+        "lat": 46.18476,
+        "lng": 8.07338,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://viaferratasofswitzerland.com/vf/klettersteig-gabi-simplon",
+        "precisionNote": "Riferimento etichettato Ferrata dalla fonte; non costituisce linea percorribile né certificazione di sicurezza."
+      },
+      "editorial": {
+        "summary": "Ferrata sul versante di Gabi presso il Passo del Sempione in Svizzera, con muri verticali, pioli e un ponte di cavi facoltativo.",
+        "ferrata": "La Gabi Simplon risale la parete rocciosa sopra il torrente Doveria attraverso ripiani e tratti ripidi con numerosi gradini metallici. Dopo una cengia centrale si affronta un muro quasi verticale, dove la progressione richiede resistenza. All'attacco esiste un ponte di cavi facoltativo.",
+        "approach": "Da Gabi si raggiunge il portale della galleria stradale e si segue un sentiero segnato che scende verso il greto della Doveria e la base della parete.",
+        "return": "Dall'uscita si raggiunge la strada del Bleikuwald e si scende lungo il sentiero attraverso il lariceto, tornando a Gabi.",
+        "planning": "La ferrata è normalmente chiusa nella stagione invernale dal 15 novembre al 14 aprile; verificare disposizioni e condizioni ufficiali prima della visita."
+      },
+      "facts": {
+        "originalGrade": "difficile",
+        "gradeScale": "vieferrate_historical_descriptive_italian",
+        "equipment": [
+          "pioli",
+          "cavo di sicurezza",
+          "ponte sospeso"
+        ],
+        "sourceDurationsMinutesByRole": {},
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "historicData": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/43-valle-di-gondo-svizzera/107-gabi-simplon.html",
+            "method": "reported",
+            "referenceDate": "historical"
+          },
+          "geo": {
+            "sourceUrl": "https://viaferratasofswitzerland.com/vf/klettersteig-gabi-simplon",
+            "role": "ferrata_entry"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/43-valle-di-gondo-svizzera/107-gabi-simplon.html",
+        "licenceNote": "Rielaborazione editoriale originale su base VieFerrate.it; permesso di riutilizzo dichiarato dall'utente, variante CC del singolo contributo da confermare. Non sono stati copiati media, GPX o testi di terzi.",
+        "author": "VieFerrate.it, autore della singola relazione indicato alla fonte"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false,
+      "operationalNotice": {
+        "sourceUrl": "https://viaferratasofswitzerland.com/vf/klettersteig-gabi-simplon",
+        "checkedAt": "2026-11-30T05:34:39.564Z",
+        "text": "Chiusura stagionale invernale pubblicata dal portale alpino svizzero: periodo 15 novembre–14 aprile",
+        "reviewNeededAtSeasonChange": true
+      }
+    },
+    "vieferrate:article:43ed0434fd9c5738931d": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/44-valle-di-susa/185-carlo-giorda.html",
+      "checkedAt": "2026-11-30T05:34:39.564Z",
+      "canonicalId": "cb-ferrata-vf-0090",
+      "kind": "ferrata",
+      "slug": "via-ferrata-carlo-giorda-sacra-san-michele",
+      "name": "Via ferrata Carlo Giorda alla Sacra di San Michele",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/piemonte/44-valle-di-susa/185-carlo-giorda.html",
+          "note": "Relazione storica VieFerrate.it con identità e fatti originali"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Ferrata_Carlo_Giorda_-_Monte_Pirchiriano",
+          "note": "Punto identificato come via ferrata dalla fonte geografica"
+        },
+        {
+          "url": "https://sacradisanmichele.com/informazioni/",
+          "note": "Riscontro documentale indipendente sull'identità dell'itinerario"
+        }
+      ],
+      "geo": {
+        "lat": 45.1007,
+        "lng": 7.3307,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Carlo_Giorda_-_Monte_Pirchiriano",
+        "precisionNote": "Riferimento etichettato Ferrata dalla fonte; non costituisce linea percorribile né certificazione di sicurezza."
+      },
+      "editorial": {
+        "summary": "Lunga ferrata sul Monte Pirchiriano in Val di Susa, con cavi, ponti sospesi e arrivo nei pressi della Sacra di San Michele.",
+        "ferrata": "La Carlo Giorda si sviluppa sul versante del Monte Pirchiriano in più sezioni, intervallando pareti attrezzate e raccordi su sentiero. Gradini, traversi e due piccoli ponti sospesi conducono progressivamente verso il complesso della Sacra di San Michele, che domina lo sbocco della valle.",
+        "approach": "Dalla zona di Sant'Ambrogio di Torino si raggiunge la strada per Chiusa San Michele e l'accesso al sentiero posto sotto la montagna.",
+        "return": "La ferrata termina presso il lato nord della Sacra; il ritorno segue la rete di sentieri del Monte Pirchiriano verso il punto di partenza.",
+        "planning": "La visita dell'abbazia segue regole e orari propri, indipendenti dall'accesso alla ferrata."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [],
+        "sourceDurationsMinutesByRole": {
+          "technical_section": 210
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "historicData": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/44-valle-di-susa/185-carlo-giorda.html",
+            "method": "reported",
+            "referenceDate": "historical"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Carlo_Giorda_-_Monte_Pirchiriano",
+            "role": "ferrata_entry"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/44-valle-di-susa/185-carlo-giorda.html",
+        "licenceNote": "Rielaborazione editoriale originale su base VieFerrate.it; permesso di riutilizzo dichiarato dall'utente, variante CC del singolo contributo da confermare. Non sono stati copiati media, GPX o testi di terzi.",
+        "author": "VieFerrate.it, autore della singola relazione indicato alla fonte"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:e105c797a631f712c6be": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/44-valle-di-susa/397-rocca-bianca.html",
+      "checkedAt": "2026-11-30T05:34:39.564Z",
+      "canonicalId": "cb-ferrata-vf-0091",
+      "kind": "ferrata",
+      "slug": "via-ferrata-guido-rossa-caprie-rocca-bianca",
+      "name": "Via ferrata Guido Rossa alla Rocca Bianca di Caprie",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/piemonte/44-valle-di-susa/397-rocca-bianca.html",
+          "note": "Relazione storica VieFerrate.it con identità e fatti originali"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Guido_Rossa_a_Caprie",
+          "note": "Punto identificato come via ferrata dalla fonte geografica"
+        },
+        {
+          "url": "https://www.comune.caprie.to.it/it-it/amministrazione/regolamenti/reg-dett/regolamento-per-l-utilizzo-delle-pareti-di-arrampicata-anticaprie-e-della-via-ferrata-rocca-21536-1-c800a8c52e28a5ed6cc7ad5c183cf567",
+          "note": "Riscontro documentale indipendente sull'identità dell'itinerario"
+        }
+      ],
+      "geo": {
+        "lat": 45.1227,
+        "lng": 7.3385,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Guido_Rossa_a_Caprie",
+        "precisionNote": "Riferimento etichettato Ferrata dalla fonte; non costituisce linea percorribile né certificazione di sicurezza."
+      },
+      "editorial": {
+        "summary": "Ferrata sulle pareti della Rocca Bianca sopra Caprie in bassa Val di Susa, con placche, staffe e un breve ponte sospeso.",
+        "ferrata": "La Guido Rossa risale un settore della Rocca Bianca con pareti e traversi attrezzati, alternando una prima sezione più ripida e una prosecuzione fra cenge e risalti. La vicinanza alle vie di arrampicata richiede di non confondere la linea ferrata con le soste e i percorsi delle falesie.",
+        "approach": "Da Caprie si seguono le indicazioni per la Rocca Bianca e il sentiero che risale dalla viabilità locale fino all'inizio della ferrata.",
+        "return": "Dal settore alto si scende lungo il sentiero per Campambiardo e i raccordi boschivi che ritornano verso Caprie.",
+        "planning": "Il nome storico Rocca Bianca e quello attuale Guido Rossa si riferiscono alla stessa ferrata. Consultare il regolamento comunale d'accesso."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [
+          "cavo di sicurezza",
+          "ponte sospeso"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "descent": 30
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "historicData": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/44-valle-di-susa/397-rocca-bianca.html",
+            "method": "reported",
+            "referenceDate": "historical"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/Guido_Rossa_a_Caprie",
+            "role": "ferrata_entry"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/44-valle-di-susa/397-rocca-bianca.html",
+        "licenceNote": "Rielaborazione editoriale originale su base VieFerrate.it; permesso di riutilizzo dichiarato dall'utente, variante CC del singolo contributo da confermare. Non sono stati copiati media, GPX o testi di terzi.",
+        "author": "VieFerrate.it, autore della singola relazione indicato alla fonte"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:1d98689c3c7eb48ec83f": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/44-valle-di-susa/67-orrido-chianocco.html",
+      "checkedAt": "2026-11-30T05:34:39.564Z",
+      "canonicalId": "cb-ferrata-vf-0092",
+      "kind": "ferrata",
+      "slug": "via-ferrata-orrido-di-chianocco",
+      "name": "Via ferrata dell'Orrido di Chianocco",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/piemonte/44-valle-di-susa/67-orrido-chianocco.html",
+          "note": "Relazione storica VieFerrate.it con identità e fatti originali"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Orrido_di_Chianocco",
+          "note": "Punto identificato come via ferrata dalla fonte geografica"
+        },
+        {
+          "url": "https://www.parchialpicozie.it/it/news/2025/04/29/riapertura-orrido-di-chianocco-e-ferrata/",
+          "note": "Riscontro documentale indipendente sull'identità dell'itinerario"
+        }
+      ],
+      "geo": {
+        "lat": 45.1502,
+        "lng": 7.1719,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Orrido_di_Chianocco",
+        "precisionNote": "Riferimento etichettato Ferrata dalla fonte; non costituisce linea percorribile né certificazione di sicurezza."
+      },
+      "editorial": {
+        "summary": "Breve ferrata nella gola dell'Orrido di Chianocco in Val di Susa, con pareti ravvicinate, cavi e attraversamenti sopra il torrente.",
+        "ferrata": "La ferrata di Chianocco attraversa una forra stretta e suggestiva. L'itinerario alterna brevi sezioni verticali, passaggi su roccia e un attraversamento sospeso, in un ambiente dove la portata d'acqua e l'umidità delle pareti possono rendere delicata la progressione.",
+        "approach": "Dal paese di Chianocco si raggiunge la riserva naturale e si seguono i sentieri per l'imbocco dell'orrido, poi si raggiungono i primi passaggi protetti.",
+        "return": "Dall'uscita della gola i sentieri della riserva riportano verso Chianocco, distinguendo la breve ferrata dagli altri percorsi escursionistici.",
+        "planning": "Il 29 aprile 2025 è stata ufficializzata la riapertura dopo lavori di consolidamento e monitoraggio. Questa data non certifica le condizioni odierne."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [
+          "cavo di sicurezza",
+          "ponte sospeso"
+        ],
+        "sourceDurationsMinutesByRole": {},
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": 150,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "historicData": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/44-valle-di-susa/67-orrido-chianocco.html",
+            "method": "reported",
+            "referenceDate": "historical"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/Orrido_di_Chianocco",
+            "role": "ferrata_entry"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/44-valle-di-susa/67-orrido-chianocco.html",
+        "licenceNote": "Rielaborazione editoriale originale su base VieFerrate.it; permesso di riutilizzo dichiarato dall'utente, variante CC del singolo contributo da confermare. Non sono stati copiati media, GPX o testi di terzi.",
+        "author": "VieFerrate.it, autore della singola relazione indicato alla fonte"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:87548efac00fcac66695": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/44-valle-di-susa/73-perogna-saglia.html",
+      "checkedAt": "2026-11-30T05:34:39.564Z",
+      "canonicalId": "cb-ferrata-vf-0093",
+      "kind": "ferrata",
+      "slug": "via-ferrata-perona-saglia-rocca-clari",
+      "name": "Via ferrata Perona-Saglia alla Rocca Clarì",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/piemonte/44-valle-di-susa/73-perogna-saglia.html",
+          "note": "Relazione storica VieFerrate.it con identità e fatti originali"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Ferrata_Rocca_Clari",
+          "note": "Punto identificato come via ferrata dalla fonte geografica"
+        },
+        {
+          "url": "https://www.ferrate365.it/vie-ferrate/ferrata-perona-saglia-rocca-clari/",
+          "note": "Riscontro documentale indipendente sull'identità dell'itinerario"
+        }
+      ],
+      "geo": {
+        "lat": 44.9437,
+        "lng": 6.7639,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Rocca_Clari",
+        "precisionNote": "Riferimento etichettato Ferrata dalla fonte; non costituisce linea percorribile né certificazione di sicurezza."
+      },
+      "editorial": {
+        "summary": "Ferrata impegnativa sulle pareti della Rocca Clarì sopra Claviere, con passaggi ripidi e terreno esposto vicino alle Gorge di San Gervasio.",
+        "ferrata": "La Perona-Saglia supera la roccia della Rocca Clarì con tratti verticali e passaggi tecnici nei quali gli appoggi metallici possono essere limitati. Il percorso si svolge in ambiente alpino e ha una propria identità rispetto alle ferrate del Bunker e delle batterie presenti nella zona delle gorge.",
+        "approach": "Da Claviere si scende verso le Gorge di San Gervasio, seguendo il sentiero che conduce alla base della Rocca Clarì e all'attacco.",
+        "return": "Dalla parte superiore si rientra sui sentieri e sulle piste verso La Coche e poi Claviere, con una discesa separata dalla ferrata.",
+        "planning": "La salita è impegnativa e richiede preparazione. Gli eventuali servizi del ponte tibetano non sono parte obbligatoria della ferrata."
+      },
+      "facts": {
+        "originalGrade": "difficile",
+        "gradeScale": "vieferrate_historical_descriptive_italian",
+        "equipment": [],
+        "sourceDurationsMinutesByRole": {
+          "approach": 15,
+          "descent": 90
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "historicData": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/44-valle-di-susa/73-perogna-saglia.html",
+            "method": "reported",
+            "referenceDate": "historical"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Rocca_Clari",
+            "role": "ferrata_entry"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/44-valle-di-susa/73-perogna-saglia.html",
+        "licenceNote": "Rielaborazione editoriale originale su base VieFerrate.it; permesso di riutilizzo dichiarato dall'utente, variante CC del singolo contributo da confermare. Non sono stati copiati media, GPX o testi di terzi.",
+        "author": "VieFerrate.it, autore della singola relazione indicato alla fonte"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:9160948f6b39a2fdccce": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/45-valle-maira/158-alpini.html",
+      "checkedAt": "2026-11-30T05:34:39.564Z",
+      "canonicalId": "cb-ferrata-vf-0094",
+      "kind": "equipped_trail",
+      "slug": "sentiero-attrezzato-alpini-oronaye",
+      "name": "Sentiero attrezzato degli Alpini all'Oronaye",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/piemonte/45-valle-maira/158-alpini.html",
+          "note": "Relazione storica VieFerrate.it con identità e fatti originali"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Degli_Alpini_Oronaye",
+          "note": "Riferimento territoriale, non attacco"
+        },
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/piemonte/45-valle-maira/158-alpini.html",
+          "note": "Riscontro documentale indipendente sull'identità dell'itinerario"
+        }
+      ],
+      "geo": {
+        "lat": 44.4403,
+        "lng": 6.939,
+        "role": "ferrata_reference",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Degli_Alpini_Oronaye",
+        "precisionNote": "Riferimento cartografico, non attacco tecnico o parcheggio."
+      },
+      "editorial": {
+        "summary": "Itinerario alpinistico sulle pendici dell'Oronaye in alta Valle Maira, lungo un'antica linea militare con tratti attrezzati e roccia instabile.",
+        "ferrata": "Il sentiero degli Alpini percorre il versante roccioso dell'Oronaye lungo un tracciato storico. Alcuni passaggi sono protetti, ma esistono sezioni di roccia e pietraia prive di assicurazioni continue. L'impegno alpinistico e la necessità di orientarsi nel terreno detritico prevalgono sul carattere di ferrata sportiva.",
+        "approach": "Dal lato italiano si risale la Valle Maira in direzione del Bivacco Enrico e Mario; dal lato francese sono possibili accessi differenti dal settore del Colle della Maddalena.",
+        "return": "Il ritorno utilizza generalmente la stessa linea di avvicinamento e i sentieri della valle, valutando le condizioni dei passaggi rocciosi.",
+        "planning": "Possibili tratti non attrezzati richiedono competenze e, secondo la variante, corda alpinistica. La posizione è un riferimento e non un attacco tecnico certo."
+      },
+      "facts": {
+        "originalGrade": "difficile",
+        "gradeScale": "vieferrate_historical_descriptive_italian",
+        "equipment": [
+          "scale"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "approach": 180,
+          "descent": 150,
+          "technical_section": 90
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "historicData": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/45-valle-maira/158-alpini.html",
+            "method": "reported",
+            "referenceDate": "historical"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/Degli_Alpini_Oronaye",
+            "role": "ferrata_reference"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/45-valle-maira/158-alpini.html",
+        "licenceNote": "Rielaborazione editoriale originale su base VieFerrate.it; permesso di riutilizzo dichiarato dall'utente, variante CC del singolo contributo da confermare. Non sono stati copiati media, GPX o testi di terzi.",
+        "author": "VieFerrate.it, autore della singola relazione indicato alla fonte"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:6d45f92b24498b04466b": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/45-valle-maira/50-camoglieres.html",
+      "checkedAt": "2026-11-30T05:34:39.564Z",
+      "canonicalId": "cb-ferrata-vf-0095",
+      "kind": "ferrata",
+      "slug": "via-ferrata-camoglieres-valle-maira",
+      "name": "Via ferrata di Camoglieres in Valle Maira",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/piemonte/45-valle-maira/50-camoglieres.html",
+          "note": "Relazione storica VieFerrate.it con identità e fatti originali"
+        },
+        {
+          "url": "https://ferrataguide.com/en/ferrata/Ferrata_Camoglieres",
+          "note": "Punto identificato come via ferrata dalla fonte geografica"
+        },
+        {
+          "url": "https://www.vallemaira.org/esperienze/via-ferrata-di-camoglieres/",
+          "note": "Riscontro documentale indipendente sull'identità dell'itinerario"
+        }
+      ],
+      "geo": {
+        "lat": 44.504,
+        "lng": 7.1968,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/en/ferrata/Ferrata_Camoglieres",
+        "precisionNote": "Riferimento etichettato Ferrata dalla fonte; non costituisce linea percorribile né certificazione di sicurezza."
+      },
+      "editorial": {
+        "summary": "Ferrata sulle balze rocciose sopra Camoglieres, nel comune di Macra in Valle Maira, con cenge, pareti e un ponte tibetano.",
+        "ferrata": "La ferrata di Camoglieres attraversa un versante solare e roccioso, alternando placche, camini e terrazze naturali. La salita presenta sezioni di differente impegno e un ponte sospeso; il tracciato si sviluppa sopra la frazione con panorami sulla Valle Maira.",
+        "approach": "Dalla frazione di Camoglieres il sentiero segnalato conduce in breve ai pannelli informativi e all'inizio della ferrata.",
+        "return": "Dall'uscita superiore si seguono i sentieri panoramici che riportano al paese; alcune varianti consentono di interrompere prima il percorso.",
+        "planning": "Il versante può essere molto caldo in estate. È necessario leggere il regolamento e le eventuali limitazioni sul pannello all'attacco."
+      },
+      "facts": {
+        "originalGrade": "difficile",
+        "gradeScale": "vieferrate_historical_descriptive_italian",
+        "equipment": [
+          "cavo di sicurezza",
+          "ponte sospeso"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "descent": 40
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": 270,
+          "wholeTourGainM": 330
+        },
+        "provenance": {
+          "historicData": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/45-valle-maira/50-camoglieres.html",
+            "method": "reported",
+            "referenceDate": "historical"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/en/ferrata/Ferrata_Camoglieres",
+            "role": "ferrata_entry"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/45-valle-maira/50-camoglieres.html",
+        "licenceNote": "Rielaborazione editoriale originale su base VieFerrate.it; permesso di riutilizzo dichiarato dall'utente, variante CC del singolo contributo da confermare. Non sono stati copiati media, GPX o testi di terzi.",
+        "author": "VieFerrate.it, autore della singola relazione indicato alla fonte"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:c24cc0f6388662b827e0": {
+      "status": "review",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/226-vasche.html",
+      "checkedAt": "2026-11-30T05:34:39.564Z",
+      "reason": "Sentiero delle Vasche in Valmadrera: percorso torrentizio nel letto del torrente Inferno, senza georiferimento specifico dei tratti eventualmente protetti; non classificare automaticamente come ferrata.",
+      "reviewEvidence": [
+        "https://www.turismovalmadrera.it/portale/scopri-valmadrera/itinerari-naturalistici/12-i-sentieri-delle-vasche"
+      ],
+      "reviewDisposition": "geo_kind_pending"
+    },
+    "vieferrate:article:2ee1c9ef8f6332fd7de5": {
+      "status": "review",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/230-vergella.html",
+      "checkedAt": "2026-11-30T05:34:39.564Z",
+      "reason": "Sentiero della Vergella: identità e percorso attuale non sufficientemente documentati, coordinate della parte attrezzata assenti.",
+      "reviewEvidence": [
+        "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/230-vergella.html"
+      ],
+      "reviewDisposition": "identity_geo_pending"
+    },
+    "vieferrate:article:1b1d986173d51720e39b": {
+      "status": "review",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/233-carlo-villa.html",
+      "checkedAt": "2026-11-30T05:34:39.564Z",
+      "reason": "Sentiero Carlo Villa: mancano riscontro dell'itinerario attrezzato attuale e punto identificato dei passaggi protetti.",
+      "reviewEvidence": [
+        "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/233-carlo-villa.html"
+      ],
+      "reviewDisposition": "identity_geo_pending"
+    },
+    "vieferrate:article:a7c3533063d03fe92fa7": {
+      "status": "review",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/25-attrezzato-medale.html",
+      "checkedAt": "2026-11-30T05:34:39.564Z",
+      "reason": "Sentiero del Medale: non confondere con la già distinta ferrata Gruppo Alpini al Corno Medale. Serve prova di linea autonoma e coordinate.",
+      "reviewEvidence": [
+        "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/25-attrezzato-medale.html"
+      ],
+      "reviewDisposition": "crosswalk_geo_pending"
+    },
+    "vieferrate:article:f39db0973e08e9f1b270": {
+      "status": "review",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/31-canalone-belasa.html",
+      "checkedAt": "2026-11-30T05:34:39.564Z",
+      "reason": "Canalone Belasa: il punto Google Maps riportato nella relazione è un riferimento cartografico non classificato, non un attacco tecnico verificato.",
+      "reviewEvidence": [
+        "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/31-canalone-belasa.html"
+      ],
+      "reviewDisposition": "geo_pending"
+    },
+    "vieferrate:article:e5c5d7ec2f871f2003f4": {
+      "status": "review",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/55-buco-della-carlotta.html",
+      "checkedAt": "2026-11-30T05:34:39.564Z",
+      "reason": "Buco della Carlotta al Resegone: mancano le coordinate dell'inizio dei tratti attrezzati e la riconciliazione con i collegamenti del Pian Serrada.",
+      "reviewEvidence": [
+        "https://www.ferrate365.it/vie-ferrate/ferrata-del-centenario-resegone/"
+      ],
+      "reviewDisposition": "geo_pending"
+    },
+    "vieferrate:article:caf3d451754b90555e26": {
+      "status": "review",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/79-30-osa.html",
+      "checkedAt": "2026-11-30T05:34:39.564Z",
+      "reason": "Ferrata 30° OSA al Corno Rat: CHIUSA per ordinanza 11/2026 del Comune di Valmadrera dopo smottamento, senza revoca verificata. Non suggerire percorribilità.",
+      "reviewEvidence": [
+        "https://organizzazione.cai.it/sez-valmadrera/2026/08/chiusura-ferrata-30-osa-al-corno-rat/"
+      ],
+      "reviewDisposition": "closed_official"
+    },
+    "vieferrate:article:bb5e7d64b76165d76d4e": {
+      "status": "review",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/41-alpi-biellesi/125-infernone.html",
+      "checkedAt": "2026-11-30T05:34:39.564Z",
+      "reason": "Ferrata dell'Infernone a Sordevolo: identità documentata, ma manca una coordinata d'attacco georiferita distinta dal parcheggio. Segnalazione storica di attrezzature mancanti su ponte.",
+      "reviewEvidence": [
+        "https://www.ferrate365.it/vie-ferrate/ferrata-infernone-sordevolo/"
+      ],
+      "reviewDisposition": "geo_status_pending"
+    },
+    "vieferrate:article:2607d6733475f2bc1ffb": {
+      "status": "review",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/41-alpi-biellesi/131-limbo.html",
+      "checkedAt": "2026-11-30T05:34:39.564Z",
+      "reason": "Ferrata del Limbo al Mucrone: riapertura comunale documentata nel 2024; manca un punto di attacco della parte attrezzata corroborato e distinto da lago e vie d'arrampicata.",
+      "reviewEvidence": [
+        "https://comune.biella.it/novita/torna-il-via-libera-per-le-ferrate/"
+      ],
+      "reviewDisposition": "geo_pending"
+    },
+    "vieferrate:article:7d23307919cbb3bde118": {
+      "status": "review",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/41-alpi-biellesi/146-miki.html",
+      "checkedAt": "2026-11-30T05:34:39.564Z",
+      "reason": "Ferrata Ciao Miki al Monte Mars: nome e percorso accertati ma non un riferimento preciso d'inizio dei passaggi ferrati, distinto da cresta e vetta.",
+      "reviewEvidence": [
+        "https://guidemonterosa.info/activities/via-ferrata-ciao-miki-mont-mars"
+      ],
+      "reviewDisposition": "geo_pending"
+    },
+    "vieferrate:article:2ed6f727734285549036": {
+      "status": "review",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/44-valle-di-susa/106-orrido-foresto.html",
+      "checkedAt": "2026-11-30T05:34:39.564Z",
+      "reason": "Ferrata Orrido di Foresto: CHIUSA per lavori di manutenzione sul portale comunale dal 13 novembre 2026 senza una riapertura verificata, controllata il 30 novembre.",
+      "reviewEvidence": [
+        "https://www.orridoforesto.it/stato/"
+      ],
+      "reviewDisposition": "closed_official"
+    },
+    "vieferrate:article:023a4cb5e85c7736075f": {
+      "status": "review",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/44-valle-di-susa/117-gorge.html",
+      "checkedAt": "2026-11-30T05:34:39.564Z",
+      "reason": "GORGE nelle Gorge di San Gervasio a Claviere: il nome generico non permette di distinguere univocamente le ferrate del Bunker, Batterie e altri rami. Richiesta verifica della linea.",
+      "reviewEvidence": [
+        "https://www.piemonteoutdoor.it/it/interessi/parchi-avventura-e-divertimento/ponte-tibetano-cesana-claviere"
+      ],
+      "reviewDisposition": "identity_variant_pending"
     }
   },
   "notes": "Ogni sourceId non presente in records è pending. Questo ledger vive nel repository pubblico, fuori da public/data; non è una risorsa riservata né un pannello admin. In futuro la coda amministrativa privata dovrà essere protetta lato server con autenticazione e autorizzazione."
