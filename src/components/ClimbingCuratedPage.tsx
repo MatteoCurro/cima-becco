@@ -216,7 +216,7 @@ export function ClimbingCuratedPage(){
                     <span>FALESIA</span>
                     <h2>{site.name}</h2>
                     {town&&<p className="cb-curated-locality"><FaIcon name="location-dot" size={12}/>
-                      Nei dintorni di {town.name}</p>}
+                      Nei dintorni di {town.name}{town.administrativeHierarchy?.region&&<> · {town.administrativeHierarchy.region}</>}</p>}
                     <p className="cb-curated-site-counts">
                       <span>{count(sectors.length)} settori</span><span>{count(routeCount)} vie</span>
                     </p>
