@@ -84,7 +84,7 @@ function LakeDetail({feature}:{feature:NaturalLake}){
     sidebarLabel={'Perimetro e mappa del '+feature.name}
     sidebar={<section id="cb-lake-map" tabIndex={-1} className="cb-location-side-map">
       <MapContextLabel kicker="CARTOGRAFIA · PERIMETRO VERIFICATO" title={feature.name}/>
-      <AlpineAtlasMap places={NO_PLACES} kind="borgo"
+      <AlpineAtlasMap places={NO_PLACES} kind="borgo" presentation="detail"
         selectedPoint={{...point,name:feature.name,icon:'≈'}}
         naturalPolygons={polygon}
         routes={routes} water={water}
@@ -222,7 +222,7 @@ function AgencyLakeSourceDetail({source}:{source:LakeSourceCensusRecord}){
     sidebarLabel={'Perimetro documentato dalla fonte di '+lakeSourceLabel(source)}
     sidebar={<section id="cb-lake-source-map" className="cb-location-side-map" tabIndex={-1}>
       <MapContextLabel kicker="PERIMETRO WFS · CENSIMENTO" title={lakeSourceLabel(source)}/>
-      <AlpineAtlasMap places={NO_PLACES} kind="borgo"
+      <AlpineAtlasMap places={NO_PLACES} kind="borgo" presentation="detail"
         naturalPolygons={poly} selectedPolygonSlug={source.sourceKey}
         height="100%" caption={'Perimetro WFS di '+lakeSourceLabel(source)}/>
     </section>}>
@@ -328,7 +328,7 @@ function IdentifiedLakeDetail({feature}:{feature:LakeIdentifiedG1}){
     sidebar={<section id="cb-lake-g1-map" tabIndex={-1} className="cb-location-side-map">
       <MapContextLabel kicker={feature.geo.area?'PERIMETRO OSM · IDENTITÀ G1':'POSIZIONE GEONAMES · IDENTITÀ G1'}
         title={display}/>
-      <AlpineAtlasMap places={NO_PLACES} kind="borgo"
+      <AlpineAtlasMap places={NO_PLACES} kind="borgo" presentation="detail"
         selectedPoint={{...feature.geo.point,name:display,icon:'≈'}}
         naturalPolygons={poly}
         height="100%"
