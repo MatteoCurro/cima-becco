@@ -257,7 +257,7 @@ export function PlaceDetail({ place, onBack }: { place: AlpinePlace; onBack: str
     sidebarLabel="Posizione e contatti"
     sidebar={<section id="cb-place-map" tabIndex={-1} className="cb-location-side-map">
       <MapContextLabel kicker="CARTOGRAFIA DEL LUOGO" title={place.name}/>
-      <AlpineAtlasMap places={mapPlaces} kind={place.kind} selected={place} routes={nearby}
+      <AlpineAtlasMap places={mapPlaces} kind={place.kind} presentation="detail" selected={place} routes={nearby}
         contextualPoints={mapNearbyPoints}
         onNaturalSelect={point=>{
           const neighbor=nearbyPlaces.find(item=>item.place.slug===point.slug);
@@ -435,7 +435,7 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
     sidebar={<div className="cb-trek-stage-sidebar">
       {stageRoutes.length>0&&<section className="cb-location-side-map" aria-label="Traccia cartografica GPX della tappa">
         <MapContextLabel kicker="TRACCIA DI FONTE" title={stage.title}/>
-        <AlpineAtlasMap places={EMPTY_PLACES} kind="borgo" routes={stageRoutes} height={340} caption="TRACCIA VERIFICATA"/>
+        <AlpineAtlasMap places={EMPTY_PLACES} kind="borgo" presentation="detail" routes={stageRoutes} height={340} caption="TRACCIA VERIFICATA"/>
       </section>}
       {stageRoutes.some(route=>route.elevationAvailable&&route.coordinates.length>2)&&
         <section className="cb-location-section" aria-label="Profilo altimetrico della tappa">
@@ -556,7 +556,7 @@ function TrekDetail({ trek, onBack }: { trek: TrekProject; onBack: string }) {
     className="cb-trek-profile"
     sidebar={<section id="cb-place-map" tabIndex={-1} className="cb-location-side-map">
       <MapContextLabel kicker="TAPPE DEL TREKKING" title={trek.title}/>
-      {previewRoutes.length?<AlpineAtlasMap places={EMPTY_PLACES} kind="borgo" routes={previewRoutes}
+      {previewRoutes.length?<AlpineAtlasMap places={EMPTY_PLACES} kind="borgo" presentation="detail" routes={previewRoutes}
         caption="ANTEPRIMA TAPPE" height="100%"/>:
         <div className="cb-trek-empty-map">{loading?'Caricamento delle tracce…':'Nessuna traccia disponibile per questa anteprima.'}</div>}
     </section>}
