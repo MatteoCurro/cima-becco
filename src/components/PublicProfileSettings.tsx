@@ -7,7 +7,7 @@ export function PublicProfileSettings(){
   const user=useAuthUser();
   const saved=useSavedRoutes();
   const [bio,setBio]=useState('');
-  const [visible,setVisible]=useState(false);
+  const [visible,setVisible]=useState(true);
   const [showSaved,setShowSaved]=useState(false);
   const [ready,setReady]=useState(false);
   const [busy,setBusy]=useState(false);
@@ -22,6 +22,9 @@ export function PublicProfileSettings(){
         if(error){setMessage('Database dei profili pubblici non ancora configurato.');return;}
         if(data){
           setBio(data.bio||'');setVisible(Boolean(data.is_public));setShowSaved(Boolean(data.show_saved_routes));
+        }else{
+          // Nuovi account confermati: default pubblico, senza altri dati condivisi.
+          setVisible(true);
         }
         setReady(true);
       });
@@ -55,9 +58,9 @@ export function PublicProfileSettings(){
 
   return <section className="cb-public-profile-controls">
     <span>LA TUA IDENTITÀ SUL SENTIERO</span><h2>FATTI VEDERE. O NO.</h2>
-    <p>Il profilo pubblico è facoltativo. I preferiti restano privati finché non decidi di mostrarli. I GPX creati saranno attribuiti solo dopo aver verificato l’account proprietario, mai dal nome inserito in una traccia.</p>
+    <p>Il profilo nasce pubblico dopo la conferma email: sono visibili soltanto nickname e biografia. Puoi renderlo privato qui sotto in qualsiasi momento. Preferiti, spunte, diario e GPX restano privati, salvo condivisioni separate.</p>
     <label>Due parole su di te<textarea rows={3} maxLength={600} value={bio} onChange={e=>setBio(e.target.value)} placeholder="Cime, rifugi, gambe in sciopero…"/></label>
-    <label className="cb-profile-check"><input type="checkbox" checked={visible} onChange={e=>setVisible(e.target.checked)}/> Pubblica il mio profilo</label>
+    <label className="cb-profile-check"><input type="checkbox" checked={visible} onChange={e=>setVisible(e.target.checked)}/> Profilo visibile a tutti (disattiva per renderlo privato)</label>
     <label className="cb-profile-check"><input type="checkbox" checked={showSaved} onChange={e=>setShowSaved(e.target.checked)} disabled={!visible}/> Rendi pubblici anche i miei {saved.size} percorsi salvati</label>
     <div className="cb-profile-actions"><button type="button" disabled={!ready||busy} onClick={()=>void save()}>{busy?'SALVATAGGIO…':'SALVA LE PREFERENZE'}</button>
       {visible&&<a href={`#profilo/${encodeURIComponent(user.username)}`}>APRI IL MIO PROFILO ↗</a>}</div>
