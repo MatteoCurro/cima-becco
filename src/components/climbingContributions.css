@@ -61,3 +61,16 @@
 .cb-climb-setters>p{font-size:11px;line-height:1.55;color:#5a7160;margin:5px 0}
 .cb-climb-setters ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:7px 0 0;padding:0}
 .cb-climb-setters a{display:inline-block;padding:6px 9px;border-radius:6px;background:#fff;color:#24563f;font-weight:800;font-size:12px;text-decoration:none}
+
+/* Immutable revision comparison: field by field, not a destructive edit form. */
+.cb-wiki-diff{display:grid;grid-template-columns:1fr;gap:0;min-width:0;margin:12px 0;border:1px solid #d5e0d6;border-radius:9px;overflow:hidden;font:500 12px/1.5 'Space Grotesk',sans-serif}
+.cb-wiki-diff-header,.cb-wiki-diff-row{display:grid;grid-template-columns:minmax(90px,1fr) repeat(2,minmax(0,1.25fr));min-width:0}
+.cb-wiki-diff-header{background:#e5eee4;color:#204e35}
+.cb-wiki-diff-header>*,.cb-wiki-diff-row>*{min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:9px 10px;border-right:1px solid #e3ebe2}
+.cb-wiki-diff-row{border-top:1px solid #e3ebe2;background:white}
+.cb-wiki-diff-row>strong{font-weight:800;color:#2e543c}
+.cb-wiki-diff-row del{color:#8e4545;text-decoration:none;background:#fff0ec}
+.cb-wiki-diff-row ins{color:#17633e;text-decoration:none;background:#e8f5e9;font-weight:700}
+.cb-wiki-diff-row.is-added del{background:#f7f8f6;color:#78877b}
+.cb-wiki-diff-row.is-removed ins{background:#f7f8f6;color:#78877b}
+@media(max-width:550px){.cb-wiki-diff-header,.cb-wiki-diff-row{grid-template-columns:minmax(75px,.8fr) repeat(2,minmax(0,1fr))}.cb-wiki-diff-header>*,.cb-wiki-diff-row>*{padding:7px 5px;font-size:10px}}
