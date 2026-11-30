@@ -73,7 +73,12 @@ test('G1 photographed lines appear only for approved Commons evidence',async({pa
   await expect(gallery.getByRole('link',{name:photo.media.author}).first()).toBeVisible();
   await expect(gallery.getByRole('link',{name:photo.media.license}).first()).toBeVisible();
   await expect(gallery.locator('polyline[role="button"]').first()).toBeAttached();
-  await gallery.locator('polyline[role="button"]').first().dispatchEvent('click');
+  // The SVG draws the selected path last to keep it on top: DOM order is
+  // intentionally different from the manifest order. Select the named route.
+  const targetLine=gallery.getByRole('button',{name:'Seleziona '+route.name+
+    (route.gradeReported?' '+route.gradeReported:'')});
+  await expect(targetLine).toBeAttached();
+  await targetLine.dispatchEvent('click');
   await expect(gallery.locator('.cb-photo-topo-tip')).toContainText(route.name);
 });
 test('phone widths do not clip the map and topo column or overflow route names',async({page})=>{
