@@ -1,11 +1,13 @@
-/** Internal-only authoring primitive. Not mounted on public pages.
- * Drafts use the standard OSM wikimedia_commons:path coordinate notation.
- * Existing source imagery and OSM objects are never changed by this component.
- * Dati sorgente e modifiche community restano separati.
+/** Legacy authoring adapter maintained for older integrations.
+ * Both v1 and M3 use the SAME image-space SVG/pointer engine. The onDraft
+ * callback remains v1-compatible and never publishes to G1 automatically.
  */
-import {useEffect,useMemo,useState,type MouseEvent} from 'react';
-import {decodeTopoPath,encodeTopoPath} from '../lib/climbingTopoPath';
-import type {TopoMarker,TopoPoint} from '../lib/climbingPhotoTopos';
+import {useEffect,useMemo,useState} from 'react';
+import {ClimbingTopoCanvas,type TopoCanvasMode} from './ClimbingTopoCanvas';
+import {fromLegacyTopoPath,newTopoHistory,commitTopoHistory,
+  undoTopoHistory,redoTopoHistory,insertTopoPoint,editTopoPoint,
+  legacyTopoPathFromV2,type TopoPointV2} from '../lib/climbingTopoV2';
+import type {TopoMarker} from '../lib/climbingPhotoTopos';
 import './climbingPhotoTopos.css';
 
 export type TopoDraft={osmRouteId:string;commonsFile:string;path:string;
@@ -14,70 +16,76 @@ export function ClimbingTopoDraftEditor({imageUrl,commonsFile,osmRouteId,initial
   imageUrl:string;commonsFile:string;osmRouteId:string;initialPath?:string;
   onDraft:(draft:TopoDraft)=>void|Promise<void>;
 }){
-  const [points,setPoints]=useState<TopoPoint[]>(()=>decodeTopoPath(initialPath??''));
+  const [history,setHistory]=useState(()=>newTopoHistory(fromLegacyTopoPath({
+    routeId:'cragguide:legacy-draft-adapter',commonsFile,path:initialPath,
+  })));
+  const [mode,setMode]=useState<TopoCanvasMode>('draw');
+  const [marker,setMarker]=useState<TopoMarker>(null);
+  const [dotted,setDotted]=useState(false);
+  const [smooth,setSmooth]=useState(false);
+  const [selectedIndex,setSelectedIndex]=useState<number|null>(null);
   const [saving,setSaving]=useState(false);
   const [saved,setSaved]=useState(false);
   const [error,setError]=useState<string|null>(null);
-  useEffect(()=>{setPoints(decodeTopoPath(initialPath??''));setSaved(false);},[initialPath]);
-  const [marker,setMarker]=useState<TopoMarker>(null);
-  const [dotted,setDotted]=useState(false);
+  useEffect(()=>{
+    setHistory(newTopoHistory(fromLegacyTopoPath({
+      routeId:'cragguide:legacy-draft-adapter',commonsFile,path:initialPath,
+    })));
+    setSaved(false);setSelectedIndex(null);
+  },[commonsFile,initialPath]);
+  const points=history.present.points;
   const path=useMemo(()=>{
-    try{return encodeTopoPath(points);}catch{return '';}
-  },[points]);
-  const addPoint=(event:MouseEvent<SVGSVGElement>)=>{
-    const rect=event.currentTarget.getBoundingClientRect();
-    if(!rect.width||!rect.height||points.length>=160)return;
-    const x=Math.min(1,Math.max(0,(event.clientX-rect.left)/rect.width));
-    const y=Math.min(1,Math.max(0,(event.clientY-rect.top)/rect.height));
-    setSaved(false);
-    setPoints(current=>[...current,{x,y,marker,dottedNext:dotted}]);
+    try{return legacyTopoPathFromV2(history.present);}catch{return '';}
+  },[history.present]);
+  const change=(next:TopoPointV2[])=>{
+    setHistory(h=>commitTopoHistory(h,{...h.present,points:next}));
+    setSaved(false);setError(null);
   };
-  return <section className="cb-photo-topo-section" aria-label="Editor di bozza topo">
-    <h3>Disegna una via sulla fotografia</h3>
-    <p>Traccia una linea toccando o cliccando la foto. La bozza rimane privata finché non viene revisionata; non aggiorna OpenStreetMap.</p>
-    <div className="cb-photo-topo-editor-toolbar">
-      <label>Tipo di punto
-        <select value={marker??''} onChange={event=>setMarker(
-          (event.target.value||null) as TopoMarker)}>
-          <option value="">Normale</option>
-          <option value="B">Spit</option><option value="A">Sosta</option>
-          <option value="P">Chiodo</option><option value="S">Cordino</option>
-          <option value="U">Linea incompleta</option>
-        </select>
-      </label>
-      <label><input type="checkbox" checked={dotted} onChange={event=>setDotted(event.target.checked)}/>
-        Segmento seguente tratteggiato</label>
-      <button type="button" disabled={!points.length}
-        onClick={()=>setPoints(old=>old.slice(0,-1))}>Annulla punto</button>
-      <button type="button" disabled={!points.length} onClick={()=>setPoints([])}>Azzera</button>
+  return <section className="cb-photo-topo-section" aria-label="Editor topo v1 compatibile">
+    <h3>Disegna la via sulla fotografia</h3>
+    <p>Il motore grafico è condiviso con la versione 2. Il formato di questa
+      integrazione conserva solo i punti OSM originali: le curve e gli ancoraggi
+      avanzati richiedono l’editor v2 del dossier.</p>
+    <div className="cb-topo-v2-toolbar">
+      {(['draw','move','pan'] as const).map(x=><button type="button" key={x}
+        aria-pressed={mode===x} onClick={()=>setMode(x)}>{x==='draw'?'Disegna':
+          x==='move'?'Sposta':'Pan'}</button>)}
+      <label>Tipo punto <select value={marker??''}
+        onChange={e=>setMarker((e.target.value||null) as TopoMarker)}>
+        <option value="">Normale</option><option value="A">Sosta</option>
+        <option value="B">Spit</option><option value="P">Chiodo</option>
+        <option value="S">Cordino</option><option value="U">Incompleta</option>
+      </select></label>
+      <label><input type="checkbox" checked={dotted} onChange={e=>setDotted(e.target.checked)}/>
+        Tratteggiato</label>
+      <label><input type="checkbox" checked={smooth} onChange={e=>setSmooth(e.target.checked)}/>
+        Curva (solo anteprima v1)</label>
+      <button type="button" disabled={!history.past.length}
+        onClick={()=>{setHistory(undoTopoHistory);setSaved(false);}}>Annulla</button>
+      <button type="button" disabled={!history.future.length}
+        onClick={()=>{setHistory(redoTopoHistory);setSaved(false);}}>Ripristina</button>
     </div>
-    <div className="cb-photo-topo-stage cb-photo-topo-draft-stage">
-      <img src={imageUrl} alt={'Foto da annotare: '+commonsFile} />
-      <svg viewBox="0 0 1000 1000" preserveAspectRatio="none"
-        onClick={addPoint} aria-label="Clicca sulla fotografia per aggiungere punti alla linea">
-        {points.slice(1).map((p,i)=>{
-          const a=points[i];
-          return <line key={i} x1={a.x*1000} y1={a.y*1000} x2={p.x*1000} y2={p.y*1000}
-            stroke="#f7d563" strokeWidth={5} strokeLinecap="round"
-            strokeDasharray={a.dottedNext?'12 12':undefined}/>;
-        })}
-        {points.map((p,i)=><circle key={i} cx={p.x*1000} cy={p.y*1000} r={8}
-          fill={p.marker?'#ef8b42':'#174e3b'} stroke="white" strokeWidth={3}/>)}
-      </svg>
-    </div>
-    <p>{points.length} punti · {path?'Tracciato pronto come bozza':'Servono due punti distinti'}</p>
+    <ClimbingTopoCanvas imageUrl={imageUrl} commonsFile={commonsFile}
+      crop={history.present.crop} mode={mode} points={points}
+      selectedIndex={selectedIndex} onSelect={setSelectedIndex}
+      disabled={saving}
+      onAdd={p=>change([...points,{...p,marker,dottedNext:dotted,curveNext:smooth}])}
+      onMove={(index,p)=>change(points.map((q,i)=>i===index?{...q,...p}:q))}
+      onRemove={index=>{change(points.filter((_,i)=>i!==index));setSelectedIndex(null);}}/>
+    <p>{points.length} punti · {path?'Tracciato valido':'Servono due punti distinti'}</p>
     <label className="cb-photo-topo-draft-code">Tag OSM <code>wikimedia_commons:path</code>
       <textarea value={path} readOnly rows={3} aria-label="Tracciato fotografico normalizzato"/>
     </label>
     <button type="button" disabled={!path||saving} aria-busy={saving}
-      onClick={()=>{setSaving(true);setError(null);setSaved(false);
+      onClick={()=>{
+        setSaving(true);setError(null);setSaved(false);
         void Promise.resolve(onDraft({osmRouteId,commonsFile,path,status:'awaiting-review'}))
           .then(()=>setSaved(true))
-          .catch(()=>setError('La bozza non è stata salvata. Riprova.'))
+          .catch(()=>setError('Bozza non salvata. Riprova.'))
           .finally(()=>setSaving(false));
       }}>{saving?'Salvataggio…':'Salva la mia bozza'}</button>
-    {saved&&<p className="cb-climb-editor-success" role="status">Bozza privata salvata sul tuo account. Sarà disponibile anche su altri dispositivi.</p>}
-    {error&&<p className="cb-climb-editor-error" role="alert">{error}</p>}
-
+    {saved&&<p role="status" className="cb-climb-editor-success">
+      Bozza privata salvata; nessuna pubblicazione automatica.</p>}
+    {error&&<p role="alert" className="cb-climb-editor-error">{error}</p>}
   </section>;
 }
