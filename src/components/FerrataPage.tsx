@@ -18,6 +18,7 @@ import '../locationProfile.css';
 import './ferrataPage.css';
 
 const EMPTY_PLACES: AlpinePlace[]=[];
+const EMPTY_SOURCE_LINES:FerrataOsmSourceLine[]=[];
 const viewSlug=()=>{
   const base=import.meta.env.BASE_URL;
   const path=window.location.pathname.startsWith(base)
