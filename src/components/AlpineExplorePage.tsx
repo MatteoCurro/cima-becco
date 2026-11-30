@@ -100,8 +100,25 @@ export function AlpineExplorePage(){
       </main>
     </> : <div className="cb-explore-screen">
       <SiteHeader sticky/>
-      <ExploreNavigation active={nav.section}>
-        {hasPhotoData&&<button type="button" className={onlyPhoto?'cb-facet-active':''} aria-pressed={onlyPhoto} onClick={()=>setOnlyPhoto(v=>!v)}>Con foto</button>}
+
+      <main className={'cb-explore-workspace cb-explore-mobile-'+mobileTab}>
+        <section className="cb-explore-list" aria-label="Elenco dei luoghi">
+          <div className="cb-explore-result-header">
+            <span className="eyebrow">ATLANTE / ESPLORAZIONE</span>
+            <h1>{config.title}</h1>
+            <p>{config.lead}</p>
+          </div>
+          <ExploreNavigation active={nav.section}/>
+          <div className="cb-explore-list-head">
+            <label className="cb-explore-search"><span>Cerca per nome</span>
+              <input type="search" placeholder={'Cerca un '+config.singular+'…'} value={query} onChange={e=>setQuery(e.target.value)} />
+            </label>
+          </div>
+          <div className="filterTop"><strong>Filtra</strong>
+            <button type="button" className="textBtn" onClick={()=>{resetFacets();setQuery('');}}>Rimuovi filtri ↗</button>
+          </div>
+          <div className="cb-browse-facets filterPanel">
+            {hasPhotoData&&<button type="button" className={onlyPhoto?'cb-facet-active':''} aria-pressed={onlyPhoto} onClick={()=>setOnlyPhoto(v=>!v)}>Con foto</button>}
         {hasContactData&&<button type="button" className={onlyContacts?'cb-facet-active':''} aria-pressed={onlyContacts} onClick={()=>setOnlyContacts(v=>!v)}>Con recapiti</button>}
         {availableFacets.map(facet=><button key={facet.id} type="button" className={selectedFacets.includes(facet.id)?'cb-facet-active':''}
           aria-pressed={selectedFacets.includes(facet.id)} onClick={()=>setSelectedFacets(current=>current.includes(facet.id)?current.filter(id=>id!==facet.id):[...current,facet.id])}>{facet.label}</button>)}
@@ -122,17 +139,9 @@ export function AlpineExplorePage(){
           </select>
         </label>
         <span className="cb-browse-count">{loaded?count:'…'} {nav.section}</span>
-      </ExploreNavigation>
-      <main className={'cb-explore-workspace cb-explore-mobile-'+mobileTab}>
-        <section className="cb-explore-list" aria-label="Elenco dei luoghi">
-          <div className="cb-explore-list-head">
-            <label className="cb-explore-search"><span>Cerca per nome</span>
-              <input type="search" placeholder={'Cerca un '+config.singular+'…'} value={query} onChange={e=>setQuery(e.target.value)} />
-            </label>
           </div>
-          <div className="cb-explore-result-header"><h1>{loaded?count:'…'} {nav.section} <span>in elenco</span></h1>
-            <p>Seleziona una scheda per individuarla sulla mappa, poi apri il dettaglio.</p>
-          </div>
+          <div className="resultsHead"><span>{loaded?count:'…'} {nav.section}</span>
+            <span>SCHEDE DOCUMENTATE</span></div>
           {loaded&&!filtered.length&&<div className="cb-explore-empty"><strong>Nessun risultato con questi filtri.</strong><p>Prova a modificare quota, posti disponibili nei dati o termini di ricerca.</p><button type="button" onClick={()=>{resetFacets();setQuery('');}}>Mostra tutti</button></div>}
           <ul className="cb-explore-grid">
             {filtered.slice(0,limit).map(place=><li key={place.slug} className={selected===place.slug?'cb-explore-card is-selected':'cb-explore-card'}>
