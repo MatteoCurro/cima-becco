@@ -37,6 +37,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install existing parser imports (no web scraping)
+        run: python -m pip install --disable-pip-version-check 'beautifulsoup4>=4.12,<5' 'requests>=2.31,<3'
       - name: Verify source checkpoint exists from original archived run (NO HTTP scraping)
         run: |
           set -euo pipefail
