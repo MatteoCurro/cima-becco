@@ -4,6 +4,8 @@ import {usePageTitle} from '../lib/pageTitle';
 import {SiteHeader,SiteFooter} from './SiteChrome';
 import {ExploreNavigation} from './ExploreNavigation';
 import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
+import {ClimbingPhotoTopos} from './ClimbingPhotoTopos';
+import {loadApprovedTopos,type ApprovedTopoCatalog} from '../lib/climbingPhotoTopos';
 import './climbingCurated.css';
 
 const count=(n:number)=>n.toLocaleString('it-IT');
@@ -17,6 +19,7 @@ export function ClimbingCuratedPage(){
   const [search,setSearch]=useState('');
   const [expanded,setExpanded]=useState<string|null>(null);
   const [routeLimit,setRouteLimit]=useState(80);
+  const [topos,setTopos]=useState<ApprovedTopoCatalog|null>(null);
   const params=new URLSearchParams(window.location.search);
   const requested=params.get('record');
   const legacy=params.has('via')||params.has('luogo');
@@ -26,6 +29,12 @@ export function ClimbingCuratedPage(){
     loadCuratedClimbing().then(data=>{if(mounted)setCatalog(data);})
       .catch(()=>{if(mounted)setError('Il catalogo verificato non è disponibile. Nessun record provvisorio viene mostrato in sostituzione.');})
       .finally(()=>{if(mounted)setLoading(false);});
+    return()=>{mounted=false;};
+  },[]);
+  useEffect(()=>{
+    let mounted=true;
+    void loadApprovedTopos().then(data=>{if(mounted)setTopos(data);})
+      .catch(()=>{if(mounted)setTopos(null);});
     return()=>{mounted=false;};
   },[]);
   const rows=catalog?.records??[];
@@ -56,6 +65,20 @@ export function ClimbingCuratedPage(){
   const selected=requested?byId.get(requested):undefined;
   const selectedSite=selected?byId.get(descendants.get(selected.id)??''):undefined;
   const selectedFactProvenance=selected?.factProvenance;
+  const topoRoutes=useMemo(()=>{
+    if(!selected)return [];
+    if(selected.kind==='route')return [selected.id];
+    return routes.filter(route=>{
+      let parent=route.parentId;
+      const visited=new Set<string>();
+      while(parent&&!visited.has(parent)){
+        if(parent===selected.id)return true;
+        visited.add(parent);
+        parent=byId.get(parent)?.parentId??null;
+      }
+      return false;
+    }).map(route=>route.id);
+  },[selected,byId,routes]);
 
   const sitePoints=useMemo<NaturalMapPoint[]>(()=>sites.flatMap(site=>site.point
     ?[{slug:site.id,name:site.name,lat:site.point.lat,lng:site.point.lon,subtype:'crag'}]
@@ -107,6 +130,8 @@ export function ClimbingCuratedPage(){
             <p className="cb-curated-fact-sources">Fonte roccia della falesia:
               {' '}<a href={selectedSite.factProvenance.rockTypeReported.sourceUrl} target="_blank" rel="noreferrer">Consulta la fonte</a>
             </p>}
+          <ClimbingPhotoTopos catalog={topos} routeIds={topoRoutes}
+            openRoute={id=>window.location.assign(href(id))}/>
           {selected.point&&<p>Posizione: {selected.point.role==='site_reference_not_sector'?'punto indicativo della falesia madre, non del settore':'coordinate del luogo dichiarate dalla fonte'}. Non corrisponde necessariamente all’accesso.</p>}
         </section>}
         <div className="cb-curated-layout">

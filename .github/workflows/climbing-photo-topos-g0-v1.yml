@@ -1,0 +1,92 @@
+name: Climbing photo-topo candidate audit (no publishing)
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/climbing-photo-topos-g0-v1.yml
+      - scripts/import_openclimbing_photo_topos_v1.py
+      - scripts/materialize_climbing_photo_topos_v1.py
+      - scripts/build_climbing_photo_topo_review_v1.py
+      - tests/test_build_climbing_photo_topo_review_v1.py
+      - tests/test_openclimbing_photo_topos_v1.py
+      - src/components/ClimbingPhotoTopos.tsx
+      - src/lib/climbingPhotoTopos.ts
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: climbing-photo-topos-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Python extract and manual-approval contract
+        run: |
+          python -m py_compile scripts/import_openclimbing_photo_topos_v1.py scripts/materialize_climbing_photo_topos_v1.py scripts/build_climbing_photo_topo_review_v1.py
+          python -m unittest discover -s tests -p test_build_climbing_photo_topo_review_v1.py -v
+          python -m unittest discover -s tests -p test_openclimbing_photo_topos_v1.py -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run test
+      - run: npm run build
+
+  source-audit:
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reuse existing OpenClimbing official SQLite downloader
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from scripts.import_openclimbing_sqlite_routes_v1 import fetch_sqlite
+          print("UPSTREAM_SQLITE", fetch_sqlite(Path("build/climbing-topos/openclimbing.sqlite")))
+          PY
+      - name: Audit ALL Italian photo routes; keep candidates off the public site
+        run: |
+          python scripts/import_openclimbing_photo_topos_v1.py \
+            --sqlite build/climbing-topos/openclimbing.sqlite \
+            --minimum 1000 \
+            --output build/climbing-topos/openclimbing-candidates.json \
+            --audit-output build/climbing-topos/audit.json
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          root = Path("build/climbing-topos")
+          audit = json.loads((root/"audit.json").read_text())
+          data = json.loads((root/"openclimbing-candidates.json").read_text())
+          assert data["qualityGate"] == "G0" and data["approvedForPublic"] is False
+          assert audit["routesScanned"] >= 1000
+          assert audit["distinctPhotos"] == len(data["photos"])
+          print("ITALY_PHOTO_TOPO_AUDIT", json.dumps(audit, sort_keys=True))
+          PY
+      - name: Generate detached visual review page (not published in dist)
+        run: |
+          python scripts/build_climbing_photo_topo_review_v1.py \
+            --candidates build/climbing-topos/openclimbing-candidates.json \
+            --output build/climbing-topos/review.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: climbing-photo-topo-italy-review-candidates
+          path: |
+            build/climbing-topos/audit.json
+            build/climbing-topos/openclimbing-candidates.json
+            build/climbing-topos/review.html
+          retention-days: 14
