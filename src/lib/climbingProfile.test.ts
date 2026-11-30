@@ -1,7 +1,7 @@
 import {describe,expect,it} from 'vitest';
 import type {CuratedClimbingRow} from './climbingCurated';
 import {parseCuratedClimbing} from './climbingCurated';
-import {climbingIdFromPath,climbingRecordPath} from './climbingPermalinks';
+import {climbingIdFromPath,climbingIdFromRecordParam,climbingRecordPath} from './climbingPermalinks';
 import {climbingGradeBand,climbingGradeCounts,climbingSectorEnvelope,gradeMatches,isClimbingDescendant,meanClimbingLength} from './climbingProfile';
 
 const make=(kind:CuratedClimbingRow['kind'],id:string,parentId:string|null,extras:Partial<CuratedClimbingRow>={}):CuratedClimbingRow=>({
@@ -41,6 +41,11 @@ describe('G1 falesie',()=>{
     expect(path.startsWith('falesie/rocca-pendice-')).toBe(true);
     expect(climbingIdFromPath([site],'/'+path,'/')).toBe(site.id);
     expect(climbingRecordPath(r1)).toContain('falesie/?record=');
+    expect(climbingRecordPath(r1)).not.toContain('cragguide');
+    expect(climbingRecordPath(site)).not.toContain('cragguide');
+    expect(climbingRecordPath(site)).not.toContain('osm');
+    expect(climbingIdFromRecordParam([r1],new URLSearchParams(climbingRecordPath(r1).split('?')[1]).get('record'))).toBe(r1.id);
+    expect(climbingIdFromRecordParam([r1],r1.id)).toBe(r1.id);
   });
   it('rejects inherited GPS coordinates on routes but allows own documented coordinates',()=>{
     const wrapper=(route:CuratedClimbingRow)=>({
