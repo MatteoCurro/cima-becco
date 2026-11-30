@@ -98,7 +98,7 @@ function PassDetail({feature}: {feature:NaturalPass}){
     sidebarLabel={'Mappa del valico '+feature.name}
     sidebar={<section id="cb-pass-map" tabIndex={-1} className="cb-location-side-map">
       <MapContextLabel kicker="CARTOGRAFIA ALPINA" title={feature.name}/>
-      <AlpineAtlasMap places={NO_ALPINE_PLACES} kind="borgo"
+      <AlpineAtlasMap places={NO_ALPINE_PLACES} kind="borgo" presentation="detail"
         selectedPoint={{...point,name:feature.name,icon:'◇'}}
         water={water} selectedWaterSlug={waterSlug} onWaterSelect={setWaterSlug}
         routes={routes} height="100%" caption={feature.name}/>
