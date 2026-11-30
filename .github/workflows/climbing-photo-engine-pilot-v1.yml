@@ -1,0 +1,46 @@
+name: Climbing oriented photo engine - G0 pilot (60 sites, no publishing)
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/pilot_climbing_photo_engine_v1.py'
+      - 'tests/test_climbing_photo_engine_pilot_v1.py'
+      - '.github/workflows/climbing-photo-engine-pilot-v1.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Photo geometry and source adapter regression tests
+        run: |
+          python -m unittest discover -s tests -p 'test_climbing_photo_engine_pilot_v1.py' -v
+      - name: Build a nonpublishing 60-crag baseline against real G1 catalog
+        run: |
+          python scripts/pilot_climbing_photo_engine_v1.py --limit 60 \
+            --output build/climbing-photo/pilot-60.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('build/climbing-photo/pilot-60.json')
+          x=json.loads(p.read_text(encoding='utf-8'))
+          assert x['schema']=='cimabecco.climbing-photo-engine-pilot-g0.v1'
+          assert x['qualityGate']=='G0' and x['approvedForPublic'] is False
+          assert x['audit']['pilotSites']==60 and len(x['sites'])==60
+          assert all(not p['publicationAllowed'] for site in x['sites']
+                     for p in site['candidatePhotos'])
+          print('ORIENTED_PHOTO_PILOT_G0_OK',x['audit'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: climbing-photo-engine-g0-pilot-60
+          path: build/climbing-photo/pilot-60.json
+          retention-days: 14
