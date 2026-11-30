@@ -83,6 +83,7 @@ def audit(manifest: dict, source: dict) -> dict:
     empty_ids=[]
     duplicate_names=[]
     identical_name_children=[]
+    identical_name_only_child=[]
     for row in rows:
         if row["kind"] not in ("sector","subsector"):
             continue
@@ -125,6 +126,8 @@ def audit(manifest: dict, source: dict) -> dict:
                 if child.get("kind")=="route" and (
                     child.get("name","").casefold().strip()==row.get("name","").casefold().strip()):
                     identical_name_children.append({"sectorId":key,"routeId":child["id"]})
+                    if len(direct_children)==1:
+                        identical_name_only_child.append({"sectorId":key,"routeId":child["id"]})
 
     # Duplicate names with DIFFERENT stable UUIDs are review candidates,
     # never de-duplicated by name.
@@ -148,7 +151,9 @@ def audit(manifest: dict, source: dict) -> dict:
         "criticalPublishedIds":sorted(set(critical)),
         "childlessSectorIds":sorted(empty_ids),
         "sameNameSectorRouteCount":len(identical_name_children),
+        "sameNameSectorRouteSingleChildCount":len(identical_name_only_child),
         "sameNameSectorRoutePairs":identical_name_children,
+        "sameNameSectorRouteSingleChildPairs":identical_name_only_child,
         "duplicateNamesWithinSameParent":len(duplicate_names),
         "duplicateRouteNamePairs":duplicate_names,
         "autoReclassified":0,
@@ -181,7 +186,7 @@ def main():
     temp.replace(args.output)
     summary={k:v for k,v in report.items() if k not in {
         "sectorSourceMissingIds","criticalPublishedIds","childlessSectorIds",
-        "sameNameSectorRoutePairs","duplicateRouteNamePairs"}}
+        "sameNameSectorRoutePairs","sameNameSectorRouteSingleChildPairs","duplicateRouteNamePairs"}}
     print("CLIMBING_ONTOLOGY_G1_AUDIT",json.dumps(summary,ensure_ascii=False,sort_keys=True))
 
 
