@@ -21,6 +21,8 @@ import {ClimbingVectorCover} from './ClimbingVectorCover';
 import {loadApprovedClimbingCovers,coverSrc,type ApprovedClimbingCover,type ApprovedClimbingCovers} from '../lib/climbingCoverPhotos';
 import './climbingCurated.css';
 
+// A stable empty source: the shared map must not reframe on highlight-only renders.
+const NO_CURATED_MAP_PLACES:AlpinePlace[]=[];
 const count=(n:number)=>n.toLocaleString('it-IT');
 
 const searchText=(x:CuratedClimbingRow)=>x.name.toLocaleLowerCase('it-IT');
@@ -236,6 +238,14 @@ export function ClimbingCuratedPage(){
       ?[{slug:site.entity_id,name:String(site.facts.name||'Falesia community'),
          lat:site.facts.latitude,lng:site.facts.longitude,subtype:'crag'}]:[]
   ),[communityVisible]);
+  // Passing a freshly spread array to the map on every hover re-ran its
+  // fitBounds effect, resetting a user-controlled zoom. Only real changes to
+  // the filtered results or to the editor's draft location can reframe it.
+  const mapPoints=useMemo<NaturalMapPoint[]>(()=>[
+    ...sitePoints,...communityPoints,
+    ...(communityPick?[{slug:'community-draft-coordinate',name:'Punto scelto (da verificare)',
+      lat:communityPick.lat,lng:communityPick.lng,subtype:'draft'}]:[]),
+  ],[sitePoints,communityPoints,communityPick]);
   if(selected)return <div className="cb-curated-page"><SiteHeader sticky/>
     <ExploreNavigation active="falesie"/>
     <ClimbingCuratedDossier catalog={catalog!} selected={selected} links={links}
@@ -376,11 +386,9 @@ export function ClimbingCuratedPage(){
           <section className="cb-curated-map" aria-label="Mappa delle falesie">
             <div className="cb-curated-map-head"><h2>Falesie sulla mappa</h2>
               <p>{count(filteredSites.length)} posizioni · clicca una falesia per aprire la scheda</p></div>
-            <AlpineAtlasMap places={[]} kind="borgo"
+            <AlpineAtlasMap places={NO_CURATED_MAP_PLACES} kind="borgo"
               highlightedNaturalSlug={hoveredSiteId} onNaturalHover={setHoveredSiteId}
-              naturalPoints={[...sitePoints,...communityPoints,
-              ...(communityPick?[{slug:'community-draft-coordinate',name:'Punto scelto (da verificare)',
-                lat:communityPick.lat,lng:communityPick.lng,subtype:'draft'}]:[])]}
+              naturalPoints={mapPoints}
               onCoordinatePick={communityPickEnabled?point=>{
                 setCommunityPick(point);setCommunityPickEnabled(false);
               }:undefined}
