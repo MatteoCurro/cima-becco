@@ -1,7 +1,7 @@
 import {describe,it,expect} from 'vitest';
 import {parseClimbingGrade,normalizeClimbingGradeScale,comparableClimbingGrade,
   compareClimbingGrades,displayClimbingGrade,climbingGradeOptions} from './climbingGradeAdapter';
-import {gradeDistributionByScale} from './climbingDossierMetrics';
+import {gradeDistributionByScale,climbingGradeBucketKey} from './climbingDossierMetrics';
 import type {CuratedClimbingRow} from './climbingCurated';
 
 const grade=(name:string|null,scale:string|null='french')=>({grade:name,scale});
@@ -61,6 +61,8 @@ describe('M1-A: source-first climbing grade adaptation',()=>{
     const data=[make('a','6a','french'),make('b','6a','Fontainebleau'),
       make('c','6a','french'),make('d','6a')];
     const bins=gradeDistributionByScale(data);
+    expect(climbingGradeBucketKey('6a','french')).toBe(climbingGradeBucketKey('6a','Francese'));
+    expect(climbingGradeBucketKey('6a','Fontainebleau')).not.toBe(climbingGradeBucketKey('6a','french'));
     expect(bins).toHaveLength(3);
     expect(bins.find(b=>b.scale==='french')?.count).toBe(2);
     expect(bins.find(b=>b.scale==='font')?.count).toBe(1);

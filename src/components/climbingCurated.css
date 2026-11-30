@@ -55,7 +55,7 @@
 }
 @media(max-width:500px){
  .cb-curated-tools{grid-template-columns:1fr}
- .cb-curated-sort{grid-row:3}
+ .cb-curated-sort{grid-row:auto}
  .cb-curated-card-link{grid-template-columns:minmax(0,1fr) minmax(100px,37%);gap:8px;padding:10px}
  .cb-curated-site-head h2{font-size:clamp(18px,5.1vw,24px)}
  .cb-curated-site-photo{min-height:110px}

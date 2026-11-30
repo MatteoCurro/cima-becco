@@ -16,6 +16,12 @@ export function gradeDistribution(routes:readonly CuratedClimbingRow[]):Climbing
 /** A histogram never treats equal-looking grades from distinct scales as one. */
 export type ClimbingGradeBucket={key:string;grade:string;scale:ClimbingGradeScale|null;
  scaleLabel:string;count:number;sortScore:number|null};
+export function climbingGradeBucketKey(grade:string|null|undefined,scaleRaw:string|null|undefined):string{
+ const raw=grade?.trim();if(!raw)return '';
+ const scale=normalizeClimbingGradeScale(scaleRaw);
+ const label=scale?climbingGradeScaleLabel(scale):scaleRaw?.trim()||'Scala non dichiarata';
+ return JSON.stringify([label.toLowerCase(),raw.toLowerCase()]);
+}
 export function gradeDistributionByScale(routes:readonly CuratedClimbingRow[]):ClimbingGradeBucket[]{
  const groups=new Map<string,ClimbingGradeBucket>();
  for(const route of routes){
@@ -23,7 +29,7 @@ export function gradeDistributionByScale(routes:readonly CuratedClimbingRow[]):C
   const scale=normalizeClimbingGradeScale(route.gradeSystemReported);
   const scaleLabel=scale?climbingGradeScaleLabel(scale):
    route.gradeSystemReported?.trim()||'Scala non dichiarata';
-  const key=JSON.stringify([scaleLabel.toLowerCase(),grade.toLowerCase()]);
+  const key=climbingGradeBucketKey(grade,route.gradeSystemReported);
   const existing=groups.get(key);
   if(existing){existing.count++;continue;}
   const parsed=parseClimbingGrade({grade,scale:route.gradeSystemReported});

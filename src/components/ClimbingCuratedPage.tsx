@@ -14,6 +14,7 @@ import {loadApprovedTopos,commonsPhotoSrc,type ApprovedTopoCatalog} from '../lib
 import {loadClimbingRouteGeo,type VerifiedClimbingRouteGeoCatalog} from '../lib/climbingRouteGeo';
 import {loadAlpinePlaces,type AlpinePlace} from '../lib/alpinePlaces';
 import {straightLineKm} from '../lib/nearbyAtlas';
+import {climbingGradeBucketKey,gradeDistributionByScale} from '../lib/climbingDossierMetrics';
 import {FaIcon} from './FaIcon';
 import {ClimbingVectorCover} from './ClimbingVectorCover';
 import {loadApprovedClimbingCovers,coverSrc,type ApprovedClimbingCover,type ApprovedClimbingCovers} from '../lib/climbingCoverPhotos';
@@ -30,6 +31,7 @@ export function ClimbingCuratedPage(){
   const [search,setSearch]=useState('');
   const [facet,setFacet]=useState<'all'|'photo'|'grade'|'rock'>('all');
   const [order,setOrder]=useState<'name'|'routes'>('name');
+  const [gradeScope,setGradeScope]=useState('all');
   const [localities,setLocalities]=useState<AlpinePlace[]>([]);
   const [siteLimit,setSiteLimit]=useState(16);
   const [topos,setTopos]=useState<ApprovedTopoCatalog|null>(null);
@@ -88,6 +90,7 @@ export function ClimbingCuratedPage(){
   const href=(id:string)=>links.byRecord.get(id)?.path||'/falesie/';
   const sites=useMemo(()=>rows.filter(r=>r.kind==='site'),[rows]);
   const routes=useMemo(()=>rows.filter(r=>r.kind==='route'),[rows]);
+  const gradeBuckets=useMemo(()=>gradeDistributionByScale(routes),[routes]);
   const descendants=useMemo(()=>{
     const memo=new Map<string,string>();
     function siteId(row:CuratedClimbingRow):string{
@@ -116,6 +119,9 @@ export function ClimbingCuratedPage(){
       const group=grouped.get(id)??[];group.push(r);grouped.set(id,group);}
     return grouped;
   },[routes,descendants]);
+  const gradeSiteIds=useMemo(()=>new Set(routes
+    .filter(r=>climbingGradeBucketKey(r.gradeReported,r.gradeSystemReported)===gradeScope)
+    .map(r=>descendants.get(r.id)).filter(Boolean)),[routes,descendants,gradeScope]);
   const filteredBySite=useMemo(()=>{
     const grouped=new Map<string,CuratedClimbingRow[]>();
     for(const r of filteredRoutes){const id=descendants.get(r.id);if(!id)continue;
@@ -175,6 +181,7 @@ export function ClimbingCuratedPage(){
       (sectorsBySite.get(site.id)??[]).some(sector=>searchText(sector).includes(needle))||
       (nearbyTown.get(site.id)?.name.toLocaleLowerCase('it-IT').includes(needle)??false);
     if(!matched)return false;
+    if(gradeScope!=='all'&&!gradeSiteIds.has(site.id))return false;
     if(facet==='photo')return photoBySite.has(site.id)||coverBySite.has(site.id);
     if(facet==='grade')return routeGroup.some(r=>Boolean(r.gradeReported));
     if(facet==='rock')return Boolean(site.rockTypeReported);
@@ -183,7 +190,8 @@ export function ClimbingCuratedPage(){
       ?(routesBySite.get(b.id)?.length??0)-(routesBySite.get(a.id)?.length??0)||
          a.name.localeCompare(b.name,'it-IT')
       :a.name.localeCompare(b.name,'it-IT')),[sites,needle,filteredBySite,
-        sectorsBySite,nearbyTown,facet,photoBySite,coverBySite,routesBySite,order]);
+        sectorsBySite,nearbyTown,facet,photoBySite,coverBySite,routesBySite,order,
+        gradeScope,gradeSiteIds]);
   const visibleSites=filteredSites.slice(0,siteLimit);
   const path=window.location.pathname.replace(/\/{2,}/g,'/');
   const pathEntry=links.byPath.get(path);
@@ -261,6 +269,16 @@ export function ClimbingCuratedPage(){
                   aria-pressed={facet===id}
                   onClick={()=>{setFacet(id);setSiteLimit(16);}}>{label}</button>)}
               </div>
+              <label className="cb-curated-sort">Grado originale
+                <select value={gradeScope} onChange={event=>{
+                  setGradeScope(event.target.value);setSiteLimit(16);
+                }} aria-label="Filtra falesie per grado originale e scala">
+                  <option value="all">Tutti i gradi</option>
+                  {gradeBuckets.map(b=><option key={b.key} value={b.key}>
+                    {b.grade} · {b.scaleLabel} ({b.count})
+                  </option>)}
+                </select>
+              </label>
               <label className="cb-curated-sort">Ordina
                 <select value={order} onChange={e=>{setOrder(e.target.value as 'name'|'routes');setSiteLimit(16);}}>
                   <option value="name">Nome A–Z</option><option value="routes">Numero vie</option>
