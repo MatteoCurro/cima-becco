@@ -154,7 +154,8 @@ export function ClimbingCuratedPage(){
             <p className="cb-curated-result-count" role="status">{count(visibleSites.length)} di {count(filteredSites.length)} falesie</p>
             {visibleSites.map(site=>{
               const sectors=sectorsBySite.get(site.id)??[];
-              const siteRoutes=filteredBySite.get(site.id)??[];
+              const siteRoutes=needle&&searchText(site).includes(needle)
+                ?(routesBySite.get(site.id)??[]):(filteredBySite.get(site.id)??[]);
               const sitePhoto=photoBySite.get(site.id);
               return <article className="cb-curated-site" key={site.id}>
                 <div className="cb-curated-site-summary">
