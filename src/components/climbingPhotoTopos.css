@@ -3,7 +3,12 @@
 .cb-photo-topo-section>p{font-size:13px;color:#607469;margin:0 0 16px}
 .cb-photo-topo-gallery{display:grid;gap:22px}
 .cb-photo-topo{overflow:hidden;border:1px solid #dce6df;border-radius:13px;background:#f7f8f4}
-.cb-photo-topo-stage{position:relative;width:100%;min-height:120px;background:#dde1dc}
+.cb-photo-topo-stage{position:relative;width:100%;min-height:0;background:#dde1dc}
+.cb-photo-topo-stage.is-loading{min-height:200px}
+.cb-photo-topo-loading{position:absolute;inset:0;display:grid;place-items:center;
+  margin:0;padding:24px;text-align:center;color:#51675a;background:#e7ede7;
+  font:750 12px/1.5 'Space Grotesk',sans-serif}
+.cb-photo-topo-stage>p[role=status]{padding:20px;color:#526d5d;font-size:12px}
 .cb-photo-topo-stage img{display:block;width:100%;height:auto}
 .cb-photo-topo-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .cb-photo-topo-controls{padding:13px;display:grid;gap:11px;min-width:0}
