@@ -1,0 +1,38 @@
+name: Climbing source-to-G1 technical facts contract
+on:
+  push:
+    branches: [feat/climbing-facts-through-importers-20261130]
+    paths:
+      - scripts/import_cragguide_hierarchy_v1.py
+      - scripts/climbing_curated_publication_gate_v1.py
+      - scripts/combine_curated_climbing_batch_v1.py
+      - tests/test_pipeline_climbing_technical_fields_v1.py
+      - .github/workflows/climbing-technical-fields-contract-v1.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: climbing-facts-import-contract-v1
+  cancel-in-progress: true
+
+jobs:
+  preserve-technical-metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check 'beautifulsoup4>=4.12,<5' 'requests>=2.31,<3'
+      - name: Full route parser, quality gate and national combiner regression
+        run: |
+          set -euo pipefail
+          python -m py_compile scripts/import_cragguide_hierarchy_v1.py scripts/climbing_curated_publication_gate_v1.py scripts/combine_curated_climbing_batch_v1.py
+          python -m unittest discover -s tests -p test_import_cragguide_hierarchy_v1.py -v
+          python -m unittest discover -s tests -p test_climbing_curated_publication_gate_v1.py -v
+          python -m unittest discover -s tests -p test_reconcile_cragguide_curated_stage_v1.py -v
+          python -m unittest discover -s tests -p test_combine_curated_climbing_batch_v1.py -v
+          python -m unittest discover -s tests -p test_pipeline_climbing_technical_fields_v1.py -v
