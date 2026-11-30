@@ -102,6 +102,12 @@ parte delle falesie reali. Nessun record pregresso è stato modificato. La terza
   zero proposte, zero alias e zero eventi di audit**; nessuna
   identità community realmente attiva era presente al momento
   dell'attivazione dello schema.
+- Verifica negativa sull'RPC reale: in transazione
+  `SET LOCAL ROLE authenticated` senza JWT owner, una chiamata
+  `review_climbing_identity_merge` è rifiutata con
+  `Owner moderator role required`; nessuna scrittura effettuata.
+  Verificati anche i deny di grant per `anon`, la negazione di
+  mutazioni dirette sulle tre tabelle e i gate `site` nelle due RPC.
 - La CI di PR verifica TypeScript, unit test, importatori
   Python, CSS, build Vite/SEO e browser Chromium/WebKit
   desktop/mobile. Non pubblicare prima dei quality gate verdi.
