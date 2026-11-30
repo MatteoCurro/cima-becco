@@ -88,7 +88,7 @@ describe('M3 photographic authoring integration and isolation',()=>{
     fireEvent.click(screen.getByRole('button',{name:'Simula tap sulla foto'}));
     fireEvent.click(screen.getByRole('button',{name:/Annulla/}));
     expect(screen.getByTestId('point-count').textContent).toBe('2');
-    fireEvent.click(screen.getByRole('button',{name:/Ripristina/}));
+    fireEvent.click(screen.getByRole('button',{name:'↷ Ripristina'}));
     expect(screen.getByTestId('point-count').textContent).toBe('3');
     fireEvent.click(screen.getByRole('button',{name:'Salva nuova revisione privata'}));
     await waitFor(()=>expect(calls.save).toHaveBeenCalledTimes(1));
