@@ -1,0 +1,723 @@
+/*
+ * Terra Forma · indici e dossier di produzione.
+ * UNICO proprietario dell'adattamento interno React: i token sono quelli
+ * originali in terraFormaOriginalScoped.css. Non aggiungere riquadri, ombre,
+ * microchip o stili specifici per categoria in altri file.
+ *
+ * Desktop: editoriale scroll indipendente 39%, mappa fissa 61%.
+ * Mobile: mappa panoramica al primo posto, contenuti sotto, nessun doppio scroll.
+ */
+html.cb-terra-forma{--cb-tf-header:89px;--cb-tf-pad:clamp(26px,3vw,54px);}
+html.cb-terra-forma .cb-tf-index-column,
+html.cb-terra-forma .cb-tf-index-root{font-family:var(--body);color:var(--ink);}
+
+/* La navigazione degli indici è contestuale, accessibile, SEMPRE nella pagina.
+ * Sul desktop rimane in vista scorrendo il testo; l'Esplora generale è fullscreen. */
+html.cb-terra-forma .cb-contextual-index-nav{
+  width:100%;max-width:none;min-width:0;height:auto;min-height:0;
+  position:sticky;top:0;z-index:16;box-sizing:border-box;
+  background:#fff;border:0;border-top:2px solid var(--ink);
+  border-bottom:1px solid var(--line);margin:24px 0 20px;
+}
+html.cb-terra-forma .cb-contextual-index-nav .cb-browse-tabs{
+  display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;
+  gap:4px 17px;width:100%;height:auto;min-height:0;max-height:none;
+  padding:12px 0 16px;overflow:visible;white-space:normal;
+}
+html.cb-terra-forma .cb-contextual-index-nav .cb-browse-tabs>a{
+  display:inline-flex;flex:0 0 auto;min-height:36px;height:auto;
+  padding:7px 0;border:0;background:transparent;
+  font:750 14px/1.2 var(--body);color:#688071;
+  letter-spacing:-.02em;white-space:normal;
+}
+html.cb-terra-forma .cb-contextual-index-nav .cb-browse-tabs>a.is-active{
+  font-weight:900;color:var(--ink);background:none;
+}
+html.cb-terra-forma .cb-contextual-index-nav .cb-browse-tabs>a.is-active:after{
+  height:3px;bottom:2px;background:var(--accent);
+}
+html.cb-terra-forma .cb-contextual-index-nav .cb-browse-more{
+  position:relative;min-width:0;max-width:100%;
+  align-self:center;
+}
+html.cb-terra-forma .cb-contextual-index-nav .cb-browse-more>summary{
+  display:flex;align-items:center;gap:7px;min-height:36px;
+  padding:6px 0;list-style:none;cursor:pointer;
+  font:750 14px var(--body);color:var(--ink);
+}
+html.cb-terra-forma .cb-contextual-index-nav .cb-browse-more>summary::-webkit-details-marker{display:none}
+html.cb-terra-forma .cb-contextual-index-nav .cb-browse-more>summary span{color:var(--accent);font-size:21px}
+html.cb-terra-forma .cb-contextual-index-nav .cb-browse-more-links{
+  position:absolute;left:0;top:100%;width:min(310px,80vw);
+  max-height:60dvh;overflow-y:auto;z-index:20;
+  background:#fff;border:2px solid var(--ink);padding:16px 21px;
+  box-shadow:6px 7px 0 #153b2e20;
+  display:grid;gap:4px;
+}
+html.cb-terra-forma .cb-contextual-index-nav .cb-browse-more-links>a{
+  display:block;padding:9px 0;border-bottom:1px solid var(--line);
+  font:750 15px/1.2 var(--body);color:var(--ink);text-decoration:none;
+}
+html.cb-terra-forma .cb-contextual-index-nav .cb-browse-more-links>a:hover{color:var(--accent)}
+
+/* Tipografia comune, poi varianti strettamente legate al dato. */
+html.cb-terra-forma .cb-atlas-intro,
+html.cb-terra-forma .cb-ferrata-catalogue-head,
+html.cb-terra-forma .cb-curated-hero,
+html.cb-terra-forma .cb-explore-result-header{
+  border:0;border-radius:0;box-shadow:none;background:#fff;
+  padding:clamp(26px,3vw,52px) 0 12px;min-width:0;
+  max-width:none;display:block;
+}
+html.cb-terra-forma .cb-atlas-intro:after{display:none}
+html.cb-terra-forma .cb-atlas-intro-symbol{display:none}
+html.cb-terra-forma .cb-atlas-intro h1,
+html.cb-terra-forma .cb-ferrata-catalogue-head h1,
+html.cb-terra-forma .cb-curated-hero h1,
+html.cb-terra-forma .cb-explore-result-header h1{
+  display:block;font:900 clamp(51px,5.25vw,91px)/.98 var(--head);
+  letter-spacing:-.086em;white-space:normal;word-break:normal;
+  overflow-wrap:anywhere;max-width:100%;margin:12px 0 22px;
+  text-wrap:balance;color:var(--ink);text-transform:none;
+}
+html.cb-terra-forma .cb-atlas-intro p,
+html.cb-terra-forma .cb-ferrata-catalogue-head p,
+html.cb-terra-forma .cb-curated-hero p,
+html.cb-terra-forma .cb-explore-result-header p{
+  font:500 clamp(17px,1.35vw,21px)/1.52 var(--body);
+  letter-spacing:-.022em;color:#3e5b4c;max-width:550px;margin:0;
+}
+html.cb-terra-forma .cb-atlas-overline,
+html.cb-terra-forma .cb-atlas-eyebrow,
+html.cb-terra-forma .cb-curated-kicker,
+html.cb-terra-forma .cb-atlas-kind,
+html.cb-terra-forma .cb-explore-result-header .eyebrow{
+  font:800 12px/1.4 var(--body);letter-spacing:.085em;
+  color:#60796b;white-space:normal;
+}
+
+/* Index data: NO microcards. Large scan-friendly rows with one meaningful
+ * photograph only when its matching source has been verified. */
+html.cb-terra-forma .cb-atlas-grid{display:grid;grid-template-columns:1fr;gap:0;min-width:0}
+html.cb-terra-forma .cb-atlas-card{
+  position:relative;display:block;box-sizing:border-box;min-width:0;
+  width:100%;max-width:none;min-height:114px;margin:0;
+  padding:20px 127px 20px 0;border:0;border-bottom:1px solid #dfe7df;
+  border-radius:0;background:transparent;box-shadow:none;
+  color:var(--ink);text-align:left;
+}
+html.cb-terra-forma .cb-atlas-card:hover,
+html.cb-terra-forma .cb-atlas-card:focus-within{background:#f4f7f1}
+html.cb-terra-forma .cb-atlas-card h2,
+html.cb-terra-forma .cb-ferrata-results strong,
+html.cb-terra-forma .cb-curated-site-head h2{
+  display:block;min-width:0;max-width:none;
+  font:800 clamp(18px,1.55vw,24px)/1.17 var(--head);
+  letter-spacing:-.045em;overflow-wrap:anywhere;word-break:normal;
+  margin:7px 0 5px;text-transform:none;color:var(--ink);
+}
+html.cb-terra-forma .cb-atlas-card-photo{
+  position:absolute;right:0;top:calc(50% - 42px);
+  width:113px;height:84px;max-width:113px;min-height:0;
+  border:0;border-radius:0;object-fit:cover;box-shadow:none;
+}
+html.cb-terra-forma .cb-atlas-card-count{font:800 12px var(--body);color:var(--accent)}
+html.cb-terra-forma .cb-atlas-card-go{
+  display:inline-flex;position:static;width:auto;min-height:0;
+  padding:4px 0 0;margin:6px 0 0;border:0;border-radius:0;
+  color:var(--accent);background:none;font:800 13px/1.35 var(--body);
+  text-align:left;overflow-wrap:anywhere;
+}
+html.cb-terra-forma .cb-atlas-card p,
+html.cb-terra-forma .cb-atlas-card strong{font-family:var(--body);line-height:1.55}
+html.cb-terra-forma .cb-atlas-card strong{font-weight:750;font-size:15px}
+html.cb-terra-forma .cb-atlas-card p{font-size:14px;color:var(--muted)}
+html.cb-terra-forma .cb-atlas-toolbar{
+  display:flex;flex-wrap:wrap;gap:9px 12px;align-items:center;
+  width:100%;padding:16px 0 20px;margin:12px 0 5px;
+  border:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);
+  background:none;border-radius:0;box-shadow:none;
+}
+html.cb-terra-forma .cb-atlas-toolbar input,
+html.cb-terra-forma .cb-ferrata-filters input,
+html.cb-terra-forma .cb-curated-search input{
+  flex:1 1 100%;box-sizing:border-box;min-width:0;width:100%;height:auto;
+  min-height:46px;padding:8px 0;
+  border:0;border-bottom:2px solid var(--ink);border-radius:0;
+  background:transparent;color:var(--ink);box-shadow:none;
+  font:650 clamp(16px,1.2vw,19px)/1.4 var(--body);
+}
+html.cb-terra-forma .cb-atlas-toolbar label,
+html.cb-terra-forma .cb-ferrata-filters label,
+html.cb-terra-forma .cb-curated-tools label{
+  font:750 14px/1.4 var(--body);color:var(--muted);max-width:100%;
+}
+html.cb-terra-forma .cb-atlas-toolbar select,
+html.cb-terra-forma .cb-ferrata-filters select,
+html.cb-terra-forma .cb-curated-tools select{
+  min-height:42px;width:auto;max-width:100%;
+  border:0;border-radius:2px;background:var(--soft);
+  padding:9px 12px;font:750 14px var(--body);
+}
+html.cb-terra-forma .cb-atlas-toolbar>span{font:700 13px var(--body);color:var(--muted)}
+html.cb-terra-forma .cb-atlas-more,
+html.cb-terra-forma .cb-curated-loadmore{
+  width:100%;display:flex;justify-content:space-between;margin:16px 0;
+  padding:15px 0;background:transparent;border:0;border-bottom:2px solid var(--ink);
+  font:800 16px var(--body);color:var(--ink);text-align:left;
+}
+html.cb-terra-forma .cb-lake-census-stats,
+html.cb-terra-forma .cb-curated-stats{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 20px;
+  padding:19px 0;border:0;border-top:2px solid var(--ink);
+  border-bottom:1px solid var(--line);border-radius:0;
+  background:none;box-shadow:none;margin:20px 0;
+}
+html.cb-terra-forma .cb-lake-census-stats>span,
+html.cb-terra-forma .cb-curated-stats>span{
+  display:flex;flex-direction:column;gap:4px;padding:0;
+  min-width:0;border:0;background:none;box-shadow:none;font:650 12px/1.3 var(--body);color:var(--muted)
+}
+html.cb-terra-forma .cb-lake-census-stats strong,
+html.cb-terra-forma .cb-curated-stats strong{
+  font:900 clamp(22px,2.4vw,36px)/1.08 var(--head);letter-spacing:-.065em;color:var(--ink)
+}
+
+/* One 2D map stage. Source/scale and place counts can change; geometry does
+ * not. The heading is an OVERLAY on the image instead of another card. */
+html.cb-terra-forma .cb-atlas-list-map,
+html.cb-terra-forma .cb-ferrata-map,
+html.cb-terra-forma .cb-curated-map,
+html.cb-terra-forma .cb-explore-map-panel{
+  border:0;border-radius:0;box-shadow:none;overflow:hidden;
+  background:#d6e3d6;
+}
+html.cb-terra-forma .cb-atlas-list-map .cb-atlas-section-top,
+html.cb-terra-forma .cb-curated-map-head{
+  position:absolute;top:14px;left:15px;z-index:6;
+  display:block;max-width:min(360px,calc(100% - 30px));
+  margin:0;padding:13px 18px;background:rgba(251,251,248,.95);
+  box-shadow:none;border:0;border-radius:0;pointer-events:none;
+}
+html.cb-terra-forma .cb-atlas-list-map .cb-atlas-section-top h2,
+html.cb-terra-forma .cb-curated-map-head h2{
+  font:900 20px/1.15 var(--head);letter-spacing:-.035em;color:var(--ink);margin:7px 0 0;
+}
+html.cb-terra-forma .cb-atlas-list-map .cb-atlas-section-top span,
+html.cb-terra-forma .cb-curated-map-head p{
+  font:750 12px/1.3 var(--body);color:var(--muted);
+}
+html.cb-terra-forma .cb-atlas-list-map>.cb-atlas-map-wrap,
+html.cb-terra-forma .cb-curated-map>.cb-atlas-map-wrap,
+html.cb-terra-forma .cb-ferrata-map>.cb-atlas-map-wrap,
+html.cb-terra-forma .cb-explore-map-panel>.cb-atlas-map-wrap{
+  width:100%;height:100%;max-height:none;
+  margin:0;padding:0;border:0;border-radius:0;overflow:hidden;
+}
+html.cb-terra-forma .cb-atlas-list-map .cb-atlas-map,
+html.cb-terra-forma .cb-ferrata-map .cb-atlas-map,
+html.cb-terra-forma .cb-curated-map .cb-atlas-map,
+html.cb-terra-forma .cb-explore-map-panel .cb-atlas-map{
+  width:100%;height:100%!important;max-height:none;
+  border:0;border-radius:0;
+}
+html.cb-terra-forma .cb-basemap-control{
+  box-shadow:none;border-radius:0;overflow:visible;
+}
+html.cb-terra-forma .cb-basemap-control button{
+  border:0;border-radius:0;font:800 13px/1.2 var(--body);
+  min-height:38px;padding:8px 10px;
+}
+html.cb-terra-forma .cb-map-layer-switches button{
+  padding:9px 13px;border:0;border-radius:0;
+  box-shadow:none;font:800 13px var(--body);
+  min-height:40px;
+}
+html.cb-terra-forma .cb-atlas-selected-pin{
+  opacity:1;filter:drop-shadow(0 1px 5px #fff);
+}
+html.cb-terra-forma .cb-terra-map-preview small{
+  display:block;font:800 11px/1.2 var(--body);
+  letter-spacing:.09em;color:var(--accent);text-transform:uppercase;
+}
+html.cb-terra-forma .cb-terra-map-preview strong{
+  display:block;margin:7px 0;font:900 22px/1.16 var(--head);letter-spacing:-.05em;color:var(--ink)
+}
+html.cb-terra-forma .cb-terra-map-preview p{
+  font:600 13px/1.4 var(--body);color:var(--muted);margin:7px 0
+}
+html.cb-terra-forma .cb-terra-map-preview a{
+  display:block;margin-top:12px;padding:10px 0;
+  font:850 14px/1.2 var(--body);color:var(--accent);
+  text-decoration:none;border-top:1px solid var(--line)
+}
+html.cb-terra-forma .maplibregl-popup-content{
+  border-radius:0;box-shadow:0 8px 32px #153b2e22;padding:15px 17px;
+}
+
+/* Ferrate: refactored index column and one map panel. Source G0 census stays
+ * separate from G2 ferrate and never gets fake coordinates. */
+html.cb-terra-forma .cb-ferrata-catalogue{
+  display:block;width:100%;max-width:none;padding:0;margin:0;
+}
+html.cb-terra-forma .cb-ferrata-catalogue-body{display:block;width:100%;padding:0;gap:0}
+html.cb-terra-forma .cb-ferrata-index-column{
+  width:var(--panelWidth);max-width:100%;min-width:0;
+  height:calc(100dvh - var(--cb-tf-header));overflow-y:auto;overflow-x:hidden;
+  overscroll-behavior:contain;scrollbar-width:thin;
+  padding:0 var(--cb-tf-pad) 72px;background:#fff;
+  border-right:1px solid #d5ded6;
+}
+html.cb-terra-forma .cb-ferrata-filters{
+  display:flex;flex-wrap:wrap;gap:13px 18px;
+  padding:19px 0;margin:0;border:0;border-bottom:1px solid var(--line);background:#fff;
+}
+html.cb-terra-forma .cb-ferrata-filters label{display:flex;flex:1 1 160px;flex-direction:column;gap:6px}
+html.cb-terra-forma .cb-ferrata-results{display:block;list-style:none;gap:0;padding:0;margin:0}
+html.cb-terra-forma .cb-ferrata-results>li{border-bottom:1px solid var(--line);padding:0;margin:0}
+html.cb-terra-forma .cb-ferrata-results a{
+  display:grid;grid-template-columns:60px minmax(0,1fr);gap:13px;
+  border:0;border-radius:0;padding:20px 0;margin:0;
+  box-shadow:none;background:transparent;align-items:start;
+}
+html.cb-terra-forma .cb-ferrata-results a:hover{background:#f4f7f1;outline:none}
+html.cb-terra-forma .cb-ferrata-grade{
+  font:900 16px/1.25 var(--head);letter-spacing:-.03em;
+  background:#d8f39b;color:var(--ink);
+  border:0;border-radius:2px;box-shadow:2px 3px 0 #184331;
+  padding:8px 7px;text-align:center;transform:rotate(-3deg);
+}
+html.cb-terra-forma .cb-ferrata-results small{
+  display:block;font:650 13px/1.4 var(--body);color:var(--muted)
+}
+html.cb-terra-forma .cb-ferrata-source-census{
+  margin:37px 0 15px;padding:22px 0 12px;border:0;
+  border-top:2px solid var(--ink);background:transparent;
+}
+html.cb-terra-forma .cb-ferrata-map{
+  position:fixed;inset:0 0 0 var(--panelWidth);
+  width:auto;height:100dvh;min-height:0;max-height:none;
+  padding:0;margin:0;background:var(--map);z-index:1;
+}
+html.cb-terra-forma .cb-ferrata-map>.cb-map-context-label{
+  position:absolute;z-index:5;pointer-events:none;
+  left:15px;top:15px;max-width:320px;background:rgba(251,251,248,.94);
+  padding:14px 18px;border:0;
+}
+html.cb-terra-forma .cb-ferrata-map>.cb-ferrata-osm-source-toggle{
+  position:absolute;z-index:5;left:15px;top:106px;max-width:min(360px,calc(100% - 30px));
+  background:#fff;border:0;border-radius:0;padding:12px 15px;
+  font:750 13px var(--body);box-shadow:none;
+}
+html.cb-terra-forma .cb-ferrata-map>.cb-location-muted-note{
+  position:absolute;bottom:0;left:0;right:0;
+  max-height:70px;overflow-y:auto;margin:0;padding:9px 15px;
+  z-index:5;background:rgba(251,251,248,.93);
+  font:550 12px/1.4 var(--body);color:var(--muted);
+}
+
+/* Falesie: the same index panel geometry and photographic line items. */
+html.cb-terra-forma .cb-curated-shell{
+  width:var(--panelWidth);max-width:100%;height:calc(100dvh - var(--cb-tf-header));
+  overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+  scrollbar-width:thin;background:#fff;padding:0 var(--cb-tf-pad) 72px;
+  border-right:1px solid #d5ded6;
+}
+html.cb-terra-forma .cb-curated-shell>.cb-curated-hero,
+html.cb-terra-forma .cb-curated-shell>.cb-curated-stats{
+  box-sizing:border-box;width:100%;max-width:none;padding:0;background:none;
+  margin:0;border:0;
+}
+html.cb-terra-forma .cb-curated-shell>.cb-curated-hero{padding:30px 0 16px}
+html.cb-terra-forma .cb-curated-list{width:100%;height:auto;min-height:0;
+  overflow:visible;padding:0;background:none;border:0}
+html.cb-terra-forma .cb-curated-layout{display:block;overflow:visible}
+html.cb-terra-forma .cb-curated-tools{display:flex;flex-wrap:wrap;gap:10px 18px;padding:12px 0 21px;margin:0}
+html.cb-terra-forma .cb-curated-search{display:block;flex:1 1 100%;min-width:0}
+html.cb-terra-forma .cb-curated-filters{
+  display:flex;flex-wrap:wrap;gap:8px 16px;width:100%;padding:8px 0;
+  border:0;background:none;
+}
+html.cb-terra-forma .cb-curated-filters button{
+  flex:0 0 auto;min-height:40px;padding:8px 0;border:0;border-radius:0;
+  background:none;font:750 14px var(--body);color:var(--muted);
+}
+html.cb-terra-forma .cb-curated-filters button[aria-pressed=true]{
+  color:var(--ink);border-bottom:3px solid var(--accent);
+}
+html.cb-terra-forma .cb-curated-site{
+  padding:19px 0;border:0;border-bottom:1px solid var(--line);
+  border-radius:0;background:none;box-shadow:none;
+}
+html.cb-terra-forma .cb-curated-map{
+  position:fixed;inset:0 0 0 var(--panelWidth);height:100dvh;
+  min-height:0;max-height:none;width:auto;border:0;
+  padding:0;margin:0;box-shadow:none;overflow:hidden;
+}
+html.cb-terra-forma .cb-curated-site .cb-curated-site-photo{
+  order:0;flex:0 0 100px;width:100px;height:95px;
+  max-height:95px;border:0;border-radius:0;box-shadow:none;
+}
+html.cb-terra-forma .cb-curated-site .cb-curated-site-head{order:1}
+html.cb-terra-forma .cb-curated-map .cb-atlas-map-wrap{height:100%}
+html.cb-terra-forma .cb-curated-map .cb-atlas-map{height:100%!important}
+
+/* Natural features, lakes, refuges/bivacchi, municipalities, CAI and trekking.
+ * One index shell, with right-side verified map or an explicit no-geometry state. */
+html.cb-terra-forma .cb-atlas-shell.cb-tf-index-root{
+  box-sizing:border-box;display:flex;flex-direction:column;
+  width:var(--panelWidth);min-width:0;max-width:100%;
+  height:calc(100dvh - var(--cb-tf-header));
+  padding:0 var(--cb-tf-pad) 70px;margin:0;overflow-y:auto;overflow-x:hidden;
+  overscroll-behavior:contain;scrollbar-width:thin;background:#fff;
+  border-right:1px solid #d5ded6;
+}
+html.cb-terra-forma .cb-atlas-shell.cb-tf-index-root>.cb-atlas-overline{
+  padding:19px 0 0;margin:0;background:none;border:0;
+}
+html.cb-terra-forma .cb-atlas-shell.cb-tf-index-root>.cb-atlas-intro{
+  margin:0;padding:30px 0 15px;max-width:none;
+}
+html.cb-terra-forma .cb-atlas-shell.cb-tf-index-root .cb-atlas-list-map{
+  position:fixed;inset:0 0 0 var(--panelWidth);
+  width:auto;height:100dvh;max-height:100dvh;min-height:0;
+  margin:0;padding:0;z-index:1;background:var(--map);
+  border:0;border-radius:0;overflow:hidden;
+}
+html.cb-terra-forma .cb-atlas-shell.cb-tf-index-root .cb-atlas-list-map>.cb-atlas-map-wrap,
+html.cb-terra-forma .cb-atlas-shell.cb-tf-index-root .cb-atlas-list-map .cb-atlas-map{
+  display:block;width:100%;height:100%!important;min-height:0;max-height:none;border:0;
+}
+/* Empty-stage placeholders never appear when the classic design is selected. */
+.cb-tf-map-unavailable{display:none}
+html.cb-terra-forma .cb-tf-map-unavailable{
+  display:flex!important;flex-direction:column;align-items:flex-start;
+  justify-content:center;padding:clamp(30px,5vw,95px)!important;
+  background:#e9f0e7!important;color:var(--ink);
+}
+html.cb-terra-forma .cb-tf-map-unavailable .cb-tf-no-map-glyph{
+  font:900 clamp(85px,10vw,190px)/1 var(--head);color:#7b9b86;
+  letter-spacing:-.09em;
+}
+html.cb-terra-forma .cb-tf-map-unavailable h2{
+  max-width:540px;margin:12px 0 16px;
+  font:900 clamp(26px,3vw,48px)/1.05 var(--head);letter-spacing:-.065em;
+}
+html.cb-terra-forma .cb-tf-map-unavailable p{
+  max-width:440px;font:550 17px/1.5 var(--body);color:#537160;
+}
+
+/* Dossiers and photo-topos are structural, not a second style per entity.
+ * Real verified cover spans the complete left pane, without rounded corners. */
+html.cb-terra-forma .cb-location-profile .cb-location-body,
+html.cb-terra-forma .cb-climb-dossier-g1 .cb-location-body{
+  grid-template-columns:var(--panelWidth) minmax(0,1fr);max-width:none;
+}
+html.cb-terra-forma .cb-location-content h1,
+html.cb-terra-forma .cb-climb-dossier-hero h1,
+html.cb-terra-forma .cb-refuge-hero h1{
+  font:900 clamp(49px,4.7vw,80px)/.98 var(--head);
+  letter-spacing:-.086em;line-height:1.02;max-width:100%;
+  overflow-wrap:anywhere;white-space:normal;
+}
+html.cb-terra-forma .cb-location-content .cb-location-lead,
+html.cb-terra-forma .cb-refuge-intro,
+html.cb-terra-forma .cb-climb-dossier-hero>p{
+  font:500 clamp(17px,1.3vw,21px)/1.54 var(--body);color:#3e5b4c;
+}
+html.cb-terra-forma .cb-location-hero-media,
+html.cb-terra-forma .cb-climb-dossier-cover,
+html.cb-terra-forma .cb-refuge-gallery{
+  display:block;width:calc(100% + 2 * var(--cb-detail-gutter));
+  max-width:none;margin-inline:calc(-1 * var(--cb-detail-gutter));
+  border:0;border-radius:0;box-shadow:none;overflow:hidden;
+}
+html.cb-terra-forma .cb-location-hero-media img,
+html.cb-terra-forma .cb-climb-dossier-cover img,
+html.cb-terra-forma .cb-refuge-gallery img{object-fit:cover;width:100%;border-radius:0}
+html.cb-terra-forma .cb-location-profile .cb-detail-metrics,
+html.cb-terra-forma .cb-climb-dossier-g1 .cb-detail-metrics,
+html.cb-terra-forma .cb-refuge-metrics{
+  background:none;border:0;border-top:2px solid var(--ink);
+  border-bottom:1px solid var(--line);border-radius:0;
+  box-shadow:none;gap:13px 16px;padding:22px 0;
+}
+html.cb-terra-forma .cb-location-profile .cb-detail-metric,
+html.cb-terra-forma .cb-refuge-metric,
+html.cb-terra-forma .cb-location-content .cb-place-facts>div{
+  min-width:0;background:none;border:0;border-radius:0;box-shadow:none;padding:0;
+}
+html.cb-terra-forma .cb-location-content .cb-detail-section-heading h2,
+html.cb-terra-forma .cb-refuge-subsection h3,
+html.cb-terra-forma .cb-climb-detail-section h2{
+  font:900 clamp(24px,2.3vw,34px)/1.13 var(--head);letter-spacing:-.055em;
+  margin:10px 0 18px;
+}
+html.cb-terra-forma .cb-location-section{
+  border:0;border-top:1px solid var(--line);
+  border-radius:0;box-shadow:none;margin:24px 0;padding:23px 0 8px;background:transparent;
+}
+html.cb-terra-forma .cb-location-content .cb-detail-facts>div{
+  border:0;border-bottom:1px solid var(--line);border-radius:0;
+  background:none;box-shadow:none;padding:13px 0;
+}
+html.cb-terra-forma .cb-location-sidebar{
+  inset:0 0 0 var(--panelWidth);height:100dvh;max-height:100dvh;
+  border:0;border-radius:0;box-shadow:none;
+}
+html.cb-terra-forma .cb-location-side-map,
+html.cb-terra-forma .cb-location-side-map>.cb-atlas-map-wrap{
+  box-sizing:border-box;width:100%;height:100%;min-height:0;
+  max-height:none;overflow:hidden;
+}
+html.cb-terra-forma .cb-location-side-map .cb-atlas-map{
+  width:100%;height:100%!important;min-height:0;
+}
+html.cb-terra-forma .cb-photo-topo-section,
+html.cb-terra-forma .cb-photo-topo,
+html.cb-terra-forma .cb-climb-map-column{
+  border:0;border-radius:0;box-shadow:none;
+}
+html.cb-terra-forma .cb-climb-grade,
+html.cb-terra-forma .cb-ferrata-ironic{
+  display:inline-flex;min-height:0;align-items:center;
+  border-radius:2px;border:0;box-shadow:2px 3px 0 #19433122;
+  font-weight:900;letter-spacing:-.03em;
+}
+html.cb-terra-forma .cb-detail-jump{
+  position:sticky;top:0;z-index:8;padding:12px 0;margin:18px 0;
+  background:#fff;border:0;border-top:2px solid var(--ink);
+  border-bottom:1px solid var(--line);box-shadow:none;
+}
+html.cb-terra-forma .cb-detail-jump a{
+  font:750 14px/1.25 var(--body);min-height:39px;
+  border:0;border-radius:0;background:none;box-shadow:none;
+}
+html.cb-terra-forma .cb-detail-jump a:hover{color:var(--accent)}
+
+/* Fullscreen/immersive gallery panels. */
+html.cb-terra-forma .cb-climb-dossier-g1 .cb-photo-topo-section{
+  width:100%;max-width:none;overflow:visible;
+}
+html.cb-terra-forma .cb-climb-dossier-g1 .cb-photo-topo img{
+  display:block;width:100%;height:auto;max-height:72dvh;object-fit:contain;
+  border:0;border-radius:0;
+}
+html.cb-terra-forma .cb-climb-dossier-g1 .cb-photo-topo-routes button{
+  font:800 14px/1.3 var(--body);border:0;border-radius:0;
+}
+@media(min-width:731px){
+  html.cb-terra-forma .cb-ferrata-catalogue-head,
+  html.cb-terra-forma .cb-curated-hero{padding-top:37px}
+  html.cb-terra-forma .cb-explore-list{
+    width:var(--panelWidth);height:calc(100dvh - var(--cb-tf-header));
+    padding:clamp(27px,3vw,52px) var(--cb-tf-pad) 65px;
+  }
+  html.cb-terra-forma .cb-explore-workspace{display:block}
+  html.cb-terra-forma .cb-explore-map-panel{
+    position:fixed;inset:0 0 0 var(--panelWidth);
+    width:auto;height:100dvh;max-height:none;
+  }
+  html.cb-terra-forma .cb-explore-map-panel .cb-atlas-map-wrap{
+    height:100%;max-height:none;
+  }
+  html.cb-terra-forma .cb-contextual-index-nav{
+    margin:20px 0 16px;
+  }
+}
+/* Mobile: map panorama first, editorial below. No internal trapped scrolling. */
+@media(max-width:730px){
+  html.cb-terra-forma{--cb-tf-header:63px;--cb-tf-pad:clamp(17px,5vw,28px)}
+  html.cb-terra-forma .cb-contextual-index-nav{
+    position:relative;top:auto;margin:18px 0;
+  }
+  html.cb-terra-forma .cb-contextual-index-nav .cb-browse-tabs{
+    flex-wrap:nowrap;overflow-x:auto;overflow-y:visible;
+    gap:17px;white-space:nowrap;scrollbar-width:thin;
+  }
+  html.cb-terra-forma .cb-contextual-index-nav .cb-browse-tabs>a{
+    min-height:44px;white-space:nowrap;
+  }
+  html.cb-terra-forma .cb-contextual-index-nav .cb-browse-more{
+    position:static;flex:none;
+  }
+  html.cb-terra-forma .cb-contextual-index-nav .cb-browse-more-links{
+    position:absolute;left:0;right:0;top:100%;width:100%;
+  }
+  html.cb-terra-forma .cb-atlas-shell.cb-tf-index-root{
+    display:flex;flex-direction:column;width:100%;max-width:none;height:auto;
+    padding:0 var(--cb-tf-pad) 48px;overflow:visible;border:0;
+  }
+  html.cb-terra-forma .cb-atlas-shell.cb-tf-index-root>.cb-atlas-intro{
+    order:-1;padding:20px 0 12px;
+  }
+  html.cb-terra-forma .cb-atlas-shell.cb-tf-index-root>.cb-atlas-list-map{
+    position:relative;inset:auto;order:-2;
+    width:calc(100% + 2 * var(--cb-tf-pad));max-width:none;
+    height:clamp(275px,42dvh,410px);min-height:275px;max-height:410px;
+    margin:0 calc(-1 * var(--cb-tf-pad)) 0;
+  }
+  html.cb-terra-forma .cb-atlas-shell.cb-tf-index-root>.cb-contextual-index-nav{order:0}
+  html.cb-terra-forma .cb-atlas-shell.cb-tf-index-root>:not(.cb-atlas-intro):not(.cb-atlas-list-map):not(.cb-contextual-index-nav){order:1}
+  html.cb-terra-forma .cb-atlas-shell.cb-tf-index-root .cb-atlas-list-map>.cb-atlas-map-wrap,
+  html.cb-terra-forma .cb-atlas-shell.cb-tf-index-root .cb-atlas-list-map .cb-atlas-map{height:100%!important}
+  html.cb-terra-forma .cb-explore-workspace{display:flex;flex-direction:column}
+  html.cb-terra-forma .cb-explore-list,
+  html.cb-terra-forma .cb-curated-list{order:2;width:100%;height:auto;overflow:visible;padding:22px var(--cb-tf-pad) 50px}
+  html.cb-terra-forma .cb-explore-map-panel,
+  html.cb-terra-forma .cb-curated-map{
+    position:relative;order:1;inset:auto;
+    width:100%;height:clamp(275px,42dvh,410px);min-height:275px;
+    max-height:410px;
+  }
+  html.cb-terra-forma .cb-ferrata-catalogue-body,
+  html.cb-terra-forma .cb-curated-layout{display:flex;flex-direction:column;gap:0}
+  html.cb-terra-forma .cb-ferrata-catalogue-body{position:relative}
+  html.cb-terra-forma .cb-ferrata-map{
+    order:1;position:relative;inset:auto;width:100%;
+    height:clamp(275px,42dvh,410px);min-height:275px;max-height:410px;
+  }
+  html.cb-terra-forma .cb-ferrata-index-column{
+    order:2;width:100%;max-width:none;height:auto;min-height:0;
+    overflow:visible;border:0;padding:0 var(--cb-tf-pad) 54px;
+  }
+  html.cb-terra-forma .cb-ferrata-map>.cb-ferrata-osm-source-toggle{top:92px}
+  html.cb-terra-forma .cb-curated-shell{
+    display:flex;flex-direction:column;
+    width:100%;height:auto;min-height:0;overflow:visible;
+    padding:0 var(--cb-tf-pad) 50px;border:0;
+  }
+  /* Layout subtree flattened only in mobile presentation, so the panorama
+     actually comes BEFORE the hero instead of merely before the results. */
+  html.cb-terra-forma .cb-curated-shell .cb-curated-layout{display:contents}
+  html.cb-terra-forma .cb-curated-shell>.cb-curated-hero{
+    order:-2;padding:20px 0 12px
+  }
+  html.cb-terra-forma .cb-curated-shell>.cb-curated-stats{order:-1}
+  html.cb-terra-forma .cb-curated-shell>.cb-contextual-index-nav{order:0}
+  html.cb-terra-forma .cb-curated-map{
+    order:-3;position:relative;inset:auto;
+    width:calc(100% + 2 * var(--cb-tf-pad));
+    max-width:none;margin:0 calc(-1 * var(--cb-tf-pad));
+  }
+  html.cb-terra-forma .cb-curated-list{order:1;padding:0}
+  html.cb-terra-forma .cb-curated-stats,
+  html.cb-terra-forma .cb-lake-census-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html.cb-terra-forma .cb-atlas-card{padding-right:105px;min-height:115px}
+  html.cb-terra-forma .cb-atlas-card-photo{width:95px;height:80px;top:calc(50% - 40px)}
+  html.cb-terra-forma .cb-location-sidebar{
+    position:relative;inset:auto;width:100%;height:clamp(280px,43dvh,420px);
+    min-height:280px;max-height:420px;order:1;
+  }
+  html.cb-terra-forma .cb-location-body{display:flex;flex-direction:column}
+  html.cb-terra-forma .cb-location-content{
+    width:100%;height:auto;max-height:none;overflow:visible;order:2;
+  }
+  html.cb-terra-forma .cb-location-content h1,
+  html.cb-terra-forma .cb-refuge-hero h1{
+    font-size:clamp(42px,10.5vw,69px);
+  }
+  html.cb-terra-forma .cb-tf-map-unavailable{
+    padding:25px var(--cb-tf-pad)!important;
+  }
+  html.cb-terra-forma .cb-tf-map-unavailable .cb-tf-no-map-glyph{font-size:74px}
+}
+@media(prefers-reduced-motion:reduce){
+  html.cb-terra-forma .maplibregl-canvas{scroll-behavior:auto}
+}
+
+
+/* Document DOM order deliberately keeps shared navigation before the content
+ * for classic mode. Terra Forma orders the oversized hero first, followed by
+ * always-visible contextual links, the search and results. */
+@media(min-width:731px){
+ html.cb-terra-forma .cb-atlas-shell.cb-tf-index-root>.cb-atlas-overline{order:-4}
+ html.cb-terra-forma .cb-atlas-shell.cb-tf-index-root>.cb-atlas-intro{order:-3}
+ html.cb-terra-forma .cb-atlas-shell.cb-tf-index-root>.cb-contextual-index-nav{order:-2}
+ html.cb-terra-forma .cb-atlas-shell.cb-tf-index-root>.cb-atlas-list-map{order:-1}
+}
+@media(max-width:730px){
+ html.cb-terra-forma .cb-atlas-shell.cb-tf-index-root>.cb-atlas-overline{order:-1}
+ html.cb-terra-forma .cb-atlas-shell.cb-tf-index-root>.cb-atlas-intro{order:-1}
+ html.cb-terra-forma .cb-atlas-shell.cb-tf-index-root>.cb-atlas-list-map{order:-3}
+}
+/* Main sentieri/cime index is the same Atlas, not an unrelated third style. */
+html.cb-terra-forma .map-page:not(.is-route-detail) .cb-terra-map-index-intro{
+ padding:clamp(23px,2.4vw,36px) var(--cb-tf-pad) 17px;
+ border:0;background:#fff;margin:0;
+}
+html.cb-terra-forma .map-page:not(.is-route-detail) .cb-terra-map-index-intro h2{
+ font:900 clamp(51px,5.25vw,91px)/.98 var(--head);
+ letter-spacing:-.086em;overflow-wrap:anywhere;white-space:normal;
+ text-wrap:balance;color:var(--ink);margin:12px 0 20px;
+}
+html.cb-terra-forma .map-page:not(.is-route-detail) .cb-terra-map-index-intro p{
+ font:500 clamp(17px,1.3vw,21px)/1.52 var(--body);color:#3e5b4c;
+ margin:0;max-width:530px;
+}
+html.cb-terra-forma .map-page:not(.is-route-detail) .cb-terra-map-index-intro .cb-contextual-index-nav{
+ position:sticky;top:0;margin:20px 0 4px;
+}
+html.cb-terra-forma .map-page:not(.is-route-detail) .results,
+html.cb-terra-forma .map-page:not(.is-route-detail) .route-list{
+ padding:17px var(--cb-tf-pad);background:#fff;border:0;border-radius:0;
+}
+html.cb-terra-forma .map-page:not(.is-route-detail) .results-head h2{
+ font:900 clamp(24px,2.3vw,35px)/1.12 var(--head);
+ letter-spacing:-.06em;white-space:normal;overflow-wrap:anywhere;
+}
+html.cb-terra-forma .map-page:not(.is-route-detail) .results-grid{
+ display:grid;grid-template-columns:1fr;gap:0;
+}
+html.cb-terra-forma .map-page:not(.is-route-detail) .results-grid>li{
+ padding:15px 0;margin:0;border:0;border-bottom:1px solid var(--line);
+ border-radius:0;box-shadow:none;background:#fff;
+}
+html.cb-terra-forma .map-page:not(.is-route-detail) .map-filters{
+ width:var(--panelWidth);max-width:100%;
+ padding:0;background:#fff;border-right:1px solid #d5ded6;
+}
+html.cb-terra-forma .map-page:not(.is-route-detail) .map-top{
+ position:relative;z-index:35;background:transparent;
+}
+html.cb-terra-forma .map-page:not(.is-route-detail) .stage{
+ width:100%;height:auto;min-height:0;
+ background:#fff;gap:0;
+}
+@media(min-width:731px){
+ html.cb-terra-forma .map-page:not(.is-route-detail) .stage{
+   display:grid;grid-template-columns:var(--panelWidth) minmax(0,1fr);
+   min-height:calc(100dvh - var(--map-top,0px));
+ }
+ html.cb-terra-forma .map-page:not(.is-route-detail) .stage .list-pane,
+ html.cb-terra-forma .map-page:not(.is-route-detail) .stage .list-pane.open{
+   position:relative;grid-column:1;display:block;
+   height:calc(100dvh - var(--map-top,0px));
+   min-height:0;max-height:none;overflow-y:auto;overflow-x:hidden;
+   scrollbar-width:thin;overscroll-behavior:contain;
+   border-right:1px solid #d5ded6;background:#fff;
+ }
+ html.cb-terra-forma .map-page:not(.is-route-detail) .stage .map-wrap{
+   grid-column:2;position:relative;top:0;
+   height:calc(100dvh - var(--map-top,0px));
+   width:100%;max-width:none;min-height:0;border:0;
+ }
+}
+@media(max-width:730px){
+ html.cb-terra-forma .map-page:not(.is-route-detail) .map-filters{width:100%;max-width:none}
+ html.cb-terra-forma .map-page:not(.is-route-detail) .stage{
+   display:flex;flex-direction:column;height:auto;min-height:0;
+ }
+ html.cb-terra-forma .map-page:not(.is-route-detail) .stage .list-pane,
+ html.cb-terra-forma .map-page:not(.is-route-detail) .stage .list-pane.open{
+   order:2;display:block;position:relative;
+   width:100%;height:auto;max-height:none;overflow:visible;
+   background:#fff;
+ }
+ html.cb-terra-forma .map-page:not(.is-route-detail) .stage .map-wrap{
+   order:1;display:block;visibility:visible;pointer-events:auto;
+   position:relative;inset:auto;width:100%;
+   height:clamp(275px,42dvh,410px);min-height:275px;max-height:410px;
+ }
+ html.cb-terra-forma .map-page:not(.is-route-detail) .view-toggle{display:none}
+}

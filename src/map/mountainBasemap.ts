@@ -9,16 +9,23 @@ export type MountainBasemap = 'topo' | 'satellite';
 export type MapTileProvider = 'openfreemap' | 'mapbox';
 // MapLibre remains the only rendering engine. Mapbox is a tile provider,
 // never a second renderer: switching it cannot remove selected route overlays.
-const MAPBOX_TOKEN = String(import.meta.env.VITE_MAPBOX_ACCESS_TOKEN || '').trim();
+const TOKEN_CANDIDATE = String(import.meta.env.VITE_MAPBOX_ACCESS_TOKEN || '').trim();
+// Strictly public tokens only: never let an sk. secret become a browser-side API argument.
+const MAPBOX_TOKEN=TOKEN_CANDIDATE.startsWith('pk.')?TOKEN_CANDIDATE:'';
 const PROVIDER_KEY = 'cimabecco:tile-provider';
 export const hasMapboxTiles = Boolean(MAPBOX_TOKEN);
-export function preferredTileProvider(): MapTileProvider {
+export function preferredTileProvider(defaultProvider?:MapTileProvider): MapTileProvider {
   try {
     const saved = localStorage.getItem(PROVIDER_KEY);
     if(saved === 'openfreemap') return 'openfreemap';
     if(saved === 'mapbox' && hasMapboxTiles) return 'mapbox';
   } catch { /* Local storage is optional. */ }
-  return hasMapboxTiles ? 'mapbox' : 'openfreemap';
+  if(defaultProvider==='mapbox'&&hasMapboxTiles)return 'mapbox';
+  if(defaultProvider==='openfreemap')return 'openfreemap';
+  // Light Swiss cartography in Terra Forma; classic retains old preferences.
+  const terra=typeof document!=='undefined'&&
+    document.documentElement.classList.contains('cb-terra-forma');
+  return terra?'openfreemap':hasMapboxTiles?'mapbox':'openfreemap';
 }
 function saveTileProvider(provider: MapTileProvider): void {
   try { localStorage.setItem(PROVIDER_KEY, provider); } catch { /* Optional. */ }
@@ -36,6 +43,10 @@ const MAPBOX_TOPO_SOURCE = 'cb-mapbox-outdoors-tiles';
 const MAPBOX_SAT_SOURCE = 'cb-mapbox-satellite-tiles';
 const MAPBOX_TOPO_LAYER = 'cb-mapbox-outdoors-base';
 const MAPBOX_SAT_LAYER = 'cb-mapbox-satellite-base';
+const CONTOUR_SOURCE='cb-terra-forma-elevation-contours';
+const CONTOUR_LAYER='cb-terra-forma-contours';
+const CONTOUR_LABELS='cb-terra-forma-contour-labels';
+/** Mapbox Terrain v2: index contours appear at z9+, full detail at z12+. */
 
 export function preferredBasemap(): MountainBasemap {
   try {
@@ -45,7 +56,8 @@ export function preferredBasemap(): MountainBasemap {
   }
 }
 
-export function installMountainBasemap(map: MlMap, preferred: MountainBasemap = preferredBasemap()): void {
+export function installMountainBasemap(map: MlMap, preferred: MountainBasemap = preferredBasemap(),
+  provider:MapTileProvider=preferredTileProvider()): void {
   if (!map.getSource(TOPO_SOURCE)) {
     map.addSource(TOPO_SOURCE, {
       type: 'raster',
@@ -118,7 +130,41 @@ export function installMountainBasemap(map: MlMap, preferred: MountainBasemap = 
         layout:{visibility:'none'},paint:{'raster-fade-duration':120}});
     }
   }
-  setMountainBasemap(map,preferred);
+  // Terrain v2's 'ele' is the actual source elevation in metres.
+  // Readable over both the 2D light topographic map and the satellite photo.
+  // Added before Atlas POIs/GPX layers so waypoints always remain topmost.
+  if(hasMapboxTiles && !map.getSource(CONTOUR_SOURCE)){
+    map.addSource(CONTOUR_SOURCE,{
+      type:'vector',
+      url:'https://api.mapbox.com/v4/mapbox.mapbox-terrain-v2.json?access_token='+encodeURIComponent(MAPBOX_TOKEN),
+      attribution:'<a href="https://www.mapbox.com/about/maps/" target="_blank" rel="noopener noreferrer">© Mapbox Terrain</a>',
+    });
+    map.addLayer({id:CONTOUR_LAYER,type:'line',source:CONTOUR_SOURCE,
+      'source-layer':'contour',minzoom:9,
+      layout:{visibility:'none','line-join':'round','line-cap':'round'},
+      paint:{
+        'line-color':'#69816d',
+        'line-width':['interpolate',['linear'],['zoom'],9,0.5,12,0.85,15,1.15],
+        'line-opacity':['interpolate',['linear'],['zoom'],9,0.28,13,0.43,16,0.28],
+      }});
+    map.addLayer({id:CONTOUR_LABELS,type:'symbol',source:CONTOUR_SOURCE,
+      'source-layer':'contour',minzoom:10,
+      filter:['any',['==',['get','index'],5],['==',['get','index'],10]],
+      layout:{
+        visibility:'none','symbol-placement':'line','symbol-spacing':390,
+        'text-field':['concat',['to-string',['get','ele']],' m'],
+        'text-size':['interpolate',['linear'],['zoom'],10,10,14,12],
+        'text-font':['Noto Sans Regular'],
+        'text-max-angle':30,
+        'text-allow-overlap':false,
+      },
+      paint:{
+        'text-color':'#294c39',
+        'text-halo-color':'#fbfbf8',
+        'text-halo-width':2,
+      }});
+  }
+  setMountainBasemap(map,preferred,provider);
 }
 
 /** Optional Mapbox RGB DEM: only the home opts in. 2D indexes and geo overlays
@@ -146,7 +192,13 @@ export function setMountainBasemap(map: MlMap, mode: MountainBasemap,
   provider: MapTileProvider = preferredTileProvider()): void {
   if (!map.getLayer(TOPO_LAYER) || !map.getLayer(SAT_LAYER)) return;
   const useMapbox = provider === 'mapbox' && hasMapboxTiles;
-  map.setLayoutProperty(TOPO_LAYER,'visibility',!useMapbox && mode==='topo'?'visible':'none');
+  // Light topographic theme: OpenFreeMap Positron (vector roads/labels)
+  // plus actual Terrain v2 contour lines; OpenTopoMap raster remains as the
+  // fallback when a public Terrain token is unavailable.
+  const lightTopo=typeof document!=='undefined'&&
+    document.documentElement.classList.contains('cb-terra-forma')&&
+    hasMapboxTiles&&!useMapbox;
+  map.setLayoutProperty(TOPO_LAYER,'visibility',!useMapbox && mode==='topo'&&!lightTopo?'visible':'none');
   map.setLayoutProperty(SAT_LAYER,'visibility',!useMapbox && mode==='satellite'?'visible':'none');
   for (const reference of [ROADS_LAYER,LABELS_LAYER]) {
     if(map.getLayer(reference))
@@ -156,6 +208,12 @@ export function setMountainBasemap(map: MlMap, mode: MountainBasemap,
     map.setLayoutProperty(MAPBOX_TOPO_LAYER,'visibility',useMapbox && mode==='topo'?'visible':'none');
   if(map.getLayer(MAPBOX_SAT_LAYER))
     map.setLayoutProperty(MAPBOX_SAT_LAYER,'visibility',useMapbox && mode==='satellite'?'visible':'none');
+  // Contour labels remain legible on Mapbox raster or OpenFreeMap/OpenTopoMap;
+  // no 'ele' fabrication from refuge/summit metadata.
+  if(map.getLayer(CONTOUR_LAYER))
+    map.setLayoutProperty(CONTOUR_LAYER,'visibility',mode==='topo'?'visible':'none');
+  if(map.getLayer(CONTOUR_LABELS))
+    map.setLayoutProperty(CONTOUR_LABELS,'visibility',mode==='topo'?'visible':'none');
   try { localStorage.setItem(STORAGE_KEY, mode); } catch { /* Preferenza facoltativa */ }
   saveTileProvider(useMapbox ? 'mapbox' : 'openfreemap');
 }
@@ -165,9 +223,13 @@ export class MountainBasemapControl implements IControl {
   private root: HTMLDivElement | null = null;
   private buttons: HTMLButtonElement[] = [];
   private current:MountainBasemap;
-  private provider:MapTileProvider = preferredTileProvider();
+  private provider:MapTileProvider;
 
-  constructor(initial:MountainBasemap=preferredBasemap()) { this.current=initial; }
+  constructor(initial:MountainBasemap=preferredBasemap(),
+    provider:MapTileProvider=preferredTileProvider()) {
+    this.current=initial;
+    this.provider=provider;
+  }
 
   onAdd(map: MlMap): HTMLElement {
     const root = document.createElement('div');

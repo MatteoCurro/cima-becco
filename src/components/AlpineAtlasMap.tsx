@@ -4,11 +4,12 @@ import { Map as MapLibreMap, Marker, NavigationControl, Popup, type GeoJSONSourc
 import 'maplibre-gl/dist/maplibre-gl.css';
 import '../map/worker';
 import type { Route } from '../types';
-import { MAP_STYLE_URL } from '../map/constants';
-import { installMountainBasemap, setMountainTerrain, MountainBasemapControl, preferredBasemap, type MountainBasemap } from '../map/mountainBasemap';
+import { MAP_STYLE_URL,MAP_LIGHT_STYLE_URL } from '../map/constants';
+import { installMountainBasemap, setMountainTerrain, MountainBasemapControl, preferredBasemap, preferredTileProvider, hasMapboxTiles, type MountainBasemap } from '../map/mountainBasemap';
 import { addRouteHoverLayer, setRouteHover } from '../map/layers';
 import { nearestRoutePointIndex } from '../lib/routeHover';
 import { atlasCameraFrame, type AtlasCameraFrame } from '../map/atlasCamera';
+import { chooseClearTerrainBearing } from '../map/terrainCamera';
 import { addAlpinePlaceLayers, alpinePlacesGeoJSON } from '../map/alpineOverlays';
 import type { AlpinePlace } from '../lib/alpinePlaces';
 import type {IllustrativeSectorRegion} from '../lib/climbingSectorEnvelopes';
@@ -120,8 +121,15 @@ interface Props {
   initialPointZoom?:number;
   /** Override only this map's initial base style; other Atlas maps keep user preference. */
   initialBasemap?:MountainBasemap;
-  /** Home 3D only; indexes and dossiers remain 2D by default. */
+  /** Unified cartography contract: north-up 2D for every index, optional 3D
+   * for an individual verified dossier; home pitch is explicitly controlled. */
+  presentation?:'index'|'detail'|'home';
   pitch?:number;
+  /** Home: the first click opens a persistent factual preview; the linked
+   * action is what opens the dossier, never an instant jump. */
+  naturalPreviewHref?:(place:NaturalMapPoint)=>string|null;
+  /** A home focus route is opened from its mapped GPX only after a preview. */
+  routePreviewHref?:(route:Route)=>string|null;
   onCameraSettled?:(center:{lat:number;lng:number})=>void;
   /** A list-hover interaction never manufactures a GPS position. */
   highlightedNaturalSlug?:string|null;
@@ -169,11 +177,22 @@ function navigateToFrame(map:MapLibreMap,frame:AtlasCameraFrame,resetZoom=false)
     map.fitBounds(frame.bounds,{padding:frame.padding,maxZoom:frame.maxZoom,duration:400});
   }
 }
-export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,contextualPoints=NO_NATURAL_POINTS,illustrativeRegions=NO_SECTOR_REGIONS,climbingApproaches=NO_CLIMBING_APPROACHES,naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,maxFitNaturalZoom=14,initialPointZoom=13,onNaturalSelect,onNaturalHover,onCoordinatePick,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=NO_WATER,selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap=preferredBasemap(),pitch=0,onCameraSettled,highlightedNaturalSlug=null}:Props) {
+export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,contextualPoints=NO_NATURAL_POINTS,illustrativeRegions=NO_SECTOR_REGIONS,climbingApproaches=NO_CLIMBING_APPROACHES,naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,maxFitNaturalZoom=14,initialPointZoom=13,onNaturalSelect,onNaturalHover,onCoordinatePick,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=NO_WATER,selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap:requestedBasemap,pitch:requestedPitch,onCameraSettled,highlightedNaturalSlug=null,presentation='index',naturalPreviewHref,routePreviewHref}:Props) {
+  const initialBasemap=requestedBasemap??(presentation==='index'?'topo':preferredBasemap());
+  const initialProvider=preferredTileProvider(
+    presentation==='home'&&hasMapboxTiles?'mapbox':'openfreemap');
+  const pitch=presentation==='index'?0:
+    requestedPitch??(presentation==='detail'&&hasMapboxTiles?48:0);
+  const [detail3d,setDetail3d]=useState(true);
+  const activePitch=presentation==='detail'&&!detail3d?0:pitch;
   const container=useRef<HTMLDivElement>(null);
   const mapRef=useRef<MapLibreMap | null>(null);
   const cameraSettledRef=useRef(onCameraSettled);
   cameraSettledRef.current=onCameraSettled;
+  const previewHrefRef=useRef(naturalPreviewHref);
+  previewHrefRef.current=naturalPreviewHref;
+  const routePreviewHrefRef=useRef(routePreviewHref);
+  routePreviewHrefRef.current=routePreviewHref;
   const onSelectRef=useRef(onSelect);
   onSelectRef.current=onSelect;
   const placesRef=useRef(places);
@@ -199,6 +218,9 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
   const markerRef=useRef<Marker | null>(null);
   const popupRef=useRef<Popup | null>(null);
   const naturalPopupRef=useRef<Popup|null>(null);
+  const naturalClickPopupRef=useRef<Popup|null>(null);
+  const routeClickPopupRef=useRef<Popup|null>(null);
+  const orientationRef=useRef('');
   const waterRef=useRef(water);waterRef.current=water;
   const onWaterSelectRef=useRef(onWaterSelect);onWaterSelectRef.current=onWaterSelect;
   const initialized=useRef(false);
@@ -231,10 +253,13 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
     let map:MapLibreMap;
     try {
       map=new MapLibreMap({
-        container:container.current,style:MAP_STYLE_URL,
+        container:container.current,
+        style:document.documentElement.classList.contains('cb-terra-forma')
+          ?MAP_LIGHT_STYLE_URL:MAP_STYLE_URL,
         center:selected?[selected.lng,selected.lat]:selectedPoint?[selectedPoint.lng,selectedPoint.lat]:[12.05,46.62],
         zoom:selected||selectedPoint?initialPointZoom:8.6,minZoom:4,attributionControl:{compact:false},
-        pitch, // 0 in indexes; optionally oblique in the focus home.
+        pitch:activePitch,
+        bearing:0, // Index: always north-up, no uncontrolled basemap rotation.
       });
     } catch (error) {
       // MapLibre throws on unavailable WebGL. The fallback below uses raster
@@ -248,8 +273,12 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
       const reason=String((event.error as {name?:string}|undefined)?.name||event.error||'');
       if(/GPUInitializationError|WebGL/i.test(reason))setWebglFailed(true);
     });
-    map.addControl(new MountainBasemapControl(initialBasemap),'top-right');
-    map.addControl(new NavigationControl({showCompass:false}),'bottom-right');
+    map.addControl(new MountainBasemapControl(initialBasemap,initialProvider),'top-right');
+    map.addControl(new NavigationControl({showCompass:presentation!=='index'}),'bottom-right');
+    if(presentation==='index'){
+      map.dragRotate.disable();
+      map.touchZoomRotate.disableRotation();
+    }
     map.on('moveend',()=>{const center=map.getCenter();cameraSettledRef.current?.({lat:center.lat,lng:center.lng});});
     map.on('click',(event)=>{
       // Only the active editor provides this callback. Regular maps never edit GPS.
@@ -257,7 +286,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
     });
     map.on('load',()=>{
       if(mapRef.current!==map)return;
-      installMountainBasemap(map,initialBasemap);
+      installMountainBasemap(map,initialBasemap,initialProvider);
       addAlpinePlaceLayers(map,places,{kind,onSelect:(place)=>onSelectRef.current?.(place),getPlace:(slug)=>placesRef.current.find(p=>p.slug===slug)});
       // Same MapLibre source: G2 canonical lake boundaries and strictly
       // map-only G0 agency evidence, visually separated. Not a crosswalk.
@@ -394,7 +423,24 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
         if(typeof slug!=='string')return;
         const item=naturalRef.current.find(p=>p.slug===slug);
         if(!item)return;
-        if(naturalSelectRef.current)naturalSelectRef.current(item);
+        const preview=previewHrefRef.current?.(item);
+        if(preview){
+          naturalClickPopupRef.current?.remove();
+          naturalPopupRef.current?.remove();naturalPopupRef.current=null;
+          const root=document.createElement('div');
+          root.className='cb-terra-map-preview';
+          const category=document.createElement('small');category.textContent=item.subtype.toLocaleUpperCase('it-IT');
+          const name=document.createElement('strong');name.textContent=item.name;
+          const details=document.createElement('p');
+          details.textContent=[item.gradeReported,item.sectorName].filter(Boolean).join(' · ');
+          const link=document.createElement('a');
+          link.href=preview;link.textContent='Apri la scheda completa ↗';
+          root.append(category,name);
+          if(details.textContent)root.append(details);
+          root.append(link);
+          naturalClickPopupRef.current=new Popup({closeButton:true,closeOnClick:false,offset:16,maxWidth:'295px'})
+            .setLngLat([item.lng,item.lat]).setDOMContent(root).addTo(map);
+        }else if(naturalSelectRef.current)naturalSelectRef.current(item);
         else window.location.assign(import.meta.env.BASE_URL+'passi/'+encodeURIComponent(slug)+'/');
       });
       map.on('mousemove','cb-atlas-natural-pins',(event)=>{
@@ -431,6 +477,31 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
         paint:{'line-color':'#fff','line-width':6,'line-opacity':.92}});
       map.addLayer({id:'cb-atlas-nearby-route-line',type:'line',source:'cb-atlas-nearby-routes',
         paint:{'line-color':'#f71970','line-width':3.2,'line-opacity':.9}});
+      // Home focus: GPX is a real interactive route, not a decorative line.
+      map.on('click','cb-atlas-nearby-route-line',event=>{
+        const slug=event.features?.[0]?.properties?.slug;
+        if(typeof slug!=='string')return;
+        const route=routesRef.current.find(item=>item.slug===slug);
+        const preview=route&&routePreviewHrefRef.current?.(route);
+        if(!route||!preview)return;
+        routeClickPopupRef.current?.remove();
+        const root=document.createElement('div');
+        root.className='cb-terra-map-preview';
+        const kind=document.createElement('small');kind.textContent='PERCORSO DOCUMENTATO';
+        const title=document.createElement('strong');title.textContent=route.name;
+        const metrics=document.createElement('p');
+        metrics.textContent=(route.distanceM/1000).toLocaleString('it-IT',{maximumFractionDigits:1})+
+          ' km · +'+Math.round(route.gainM).toLocaleString('it-IT')+' m';
+        const link=document.createElement('a');link.href=preview;
+        link.textContent='Apri il percorso ↗';
+        root.append(kind,title,metrics,link);
+        routeClickPopupRef.current=new Popup({closeButton:true,closeOnClick:false,maxWidth:'295px'})
+          .setLngLat(event.lngLat).setDOMContent(root).addTo(map);
+      });
+      map.on('mouseenter','cb-atlas-nearby-route-line',()=>{
+        if(routePreviewHrefRef.current)map.getCanvas().style.cursor='pointer';
+      });
+      map.on('mouseleave','cb-atlas-nearby-route-line',()=>{map.getCanvas().style.cursor='';});
       registerWaterMapIcons(map);
       map.addSource('cb-atlas-water',{type:'geojson',data:EMPTY_LINE});
       map.addLayer({id:'cb-atlas-water-focus',type:'circle',source:'cb-atlas-water',minzoom:8,
@@ -516,7 +587,9 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
     }
     const observer=new ResizeObserver(()=>map.resize());
     if(container.current)observer.observe(container.current);
-    return ()=>{cancelAnimationFrame(hoverFrame);observer.disconnect();initialized.current=false;markerRef.current?.remove();markerRef.current=null;popupRef.current?.remove();popupRef.current=null;naturalPopupRef.current?.remove();naturalPopupRef.current=null;map.remove();mapRef.current=null;};
+    return ()=>{cancelAnimationFrame(hoverFrame);observer.disconnect();initialized.current=false;markerRef.current?.remove();markerRef.current=null;popupRef.current?.remove();popupRef.current=null;naturalPopupRef.current?.remove();naturalPopupRef.current=null;naturalClickPopupRef.current?.remove();naturalClickPopupRef.current=null;
+      routeClickPopupRef.current?.remove();routeClickPopupRef.current=null;
+      map.remove();mapRef.current=null;};
     // Map init is deliberate: props are updated by separate effects, never re-create the map.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   },[]);
@@ -600,7 +673,10 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
     if(!markerRef.current){
       const pin=document.createElement('span');
       pin.className='cb-atlas-selected-pin';
-      markerRef.current=new Marker({element:pin,anchor:'bottom'}).setLngLat(coords).addTo(map);
+      // MapLibre supports "opacityWhenCovered"; keep the selected point usable
+      // when a rock ridge happens to stand in front of it in 3D.
+      markerRef.current=new Marker({element:pin,anchor:'bottom',opacityWhenCovered:0.94})
+        .setLngLat(coords).addTo(map);
     }else{
       markerRef.current.setLngLat(coords);
     }
@@ -654,10 +730,39 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
 
   useEffect(()=>{
     const map=mapRef.current;if(!map||!ready)return;
-    setMountainTerrain(map,pitch>0);
-    if(Math.abs(map.getPitch()-pitch)<.25)return;
-    map.easeTo({pitch,duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:450});
-  },[pitch,ready]);
+    setMountainTerrain(map,activePitch>0);
+    if(Math.abs(map.getPitch()-activePitch)<.25)return;
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    map.easeTo({pitch:activePitch,bearing:presentation==='index'?0:map.getBearing(),
+      duration:reduced?0:1100,
+      easing:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2});
+  },[activePitch,presentation,ready]);
+
+  // One bearing choice per geographic dossier, never on hover or every camera
+  // move. If DEM tiles aren't available the orientation stays unchanged.
+  useEffect(()=>{
+    const map=mapRef.current;
+    if(!map||!ready||presentation!=='detail'||activePitch===0||
+      targetLat===undefined||targetLng===undefined)return;
+    const targetKey=targetLng.toFixed(5)+':'+targetLat.toFixed(5);
+    if(orientationRef.current===targetKey)return;
+    orientationRef.current=targetKey;
+    let cancelled=false;
+    const reorient=()=>{
+      if(cancelled||mapRef.current!==map)return;
+      const result=chooseClearTerrainBearing(
+        {lat:targetLat,lng:targetLng},
+        point=>map.queryTerrainElevation([point.lng,point.lat]),
+        1400,map.getBearing(),
+      );
+      if(result.measured && Math.abs(result.bearing-map.getBearing())>1){
+        map.easeTo({bearing:result.bearing,duration:900,
+          easing:t=>t*t*(3-2*t)});
+      }
+    };
+    map.once('idle',reorient);
+    return()=>{cancelled=true;map.off('idle',reorient);};
+  },[targetLat,targetLng,activePitch,presentation,ready]);
   const fallbackTarget=selected??selectedPoint??naturalPoints[0]??places[0];
   const fallbackRoutePoint=routes.find(route=>route.coordinates.length)?.coordinates[0];
   const fallbackLat=fallbackTarget?.lat??fallbackRoutePoint?.[1]??46.62;
@@ -672,6 +777,11 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
   }).toString();
   return <div className="cb-atlas-map-wrap" data-coordinate-pick={Boolean(onCoordinatePick)} data-route-cursor={hoverPoint?hoverPoint.join(","):"none"} data-cursor-ready={ready&&onRouteHover?"true":"false"}>
     <div className="cb-map-layer-switches" role="group" aria-label="Controlli della mappa">
+      {presentation==='detail'&&hasMapboxTiles&&<button type="button"
+        aria-label={detail3d?'Passa alla vista 2D zenitale':'Attiva rilievo 3D'}
+        aria-pressed={detail3d} onClick={()=>setDetail3d(v=>!v)}>
+        {detail3d?'3D ✓':'2D · attiva 3D'}
+      </button>}
       {frame&&<button type="button" aria-label="Inquadra elementi sulla mappa"
         onClick={()=>{const map=mapRef.current;const next=frameRef.current;
           if(map&&next)navigateToFrame(map,next,true);}}>⊞ Inquadra</button>}

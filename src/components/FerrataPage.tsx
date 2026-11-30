@@ -10,6 +10,7 @@ import { SiteHeader, SiteFooter } from './SiteChrome';
 import { DetailFacts, DetailLayout, DetailMetrics, DetailSectionHeading } from './DetailPrimitives';
 import { AlpineAtlasMap } from './AlpineAtlasMap';
 import { MapContextLabel } from './MapContextLabel';
+import { ExploreNavigation } from './ExploreNavigation';
 import { AtlasCompletionButton,usePublicCompletionCounts,CompletionPeople } from './AtlasCompletion';
 import { usePageTitle } from '../lib/pageTitle';
 import '../alpineAtlas.css';
@@ -88,7 +89,7 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
         className="cb-ferrata-profile"
         sidebar={<section className="cb-location-side-map" aria-label="Mappa del riferimento della scheda ufficiale">
           <MapContextLabel kicker="PUNTO DI FONTE · NON ATTACCO" title={entry.name}/>
-          <AlpineAtlasMap places={EMPTY_PLACES} kind="borgo"
+          <AlpineAtlasMap places={EMPTY_PLACES} kind="borgo" presentation="detail"
             selectedPoint={{lat:point.lat,lng:point.lng,name:entry.name,icon:'⚑'}}
             height="100%" caption={'Riferimento geografico della scheda '+entry.name}/>
           <p className="cb-location-muted-note cb-ferrata-map-warning">
@@ -194,7 +195,7 @@ function ReviewedFerrataDetail({entry}:{entry:ReviewedVieferrate}){
         sidebarLabel={'Riferimento verificato · '+entry.name}
         sidebar={<section className="cb-location-side-map" aria-label="Mappa del luogo documentato">
           <MapContextLabel kicker="COORDINATA DOCUMENTATA" title={entry.name}/>
-          <AlpineAtlasMap places={EMPTY_PLACES} kind="borgo"
+          <AlpineAtlasMap places={EMPTY_PLACES} kind="borgo" presentation="detail"
             selectedPoint={{lat:geo.lat,lng:geo.lng,name:entry.name,icon:'⚑'}}
             height="100%" caption={positionDescription}/>
           <p className="cb-location-muted-note cb-ferrata-map-warning">{positionDescription}.
@@ -399,12 +400,15 @@ export function FerrataPage(){
     </div></main><SiteFooter/></div>;
   return <div className="cb-explore-page cb-ferrata-list">
     <SiteHeader sticky/>
-    <main className="cb-ferrata-catalogue">
-      <div className="cb-ferrata-catalogue-head">
+    <main className="cb-ferrata-catalogue cb-tf-index-root">
+      <div className="cb-ferrata-catalogue-body">
+        <section className="cb-ferrata-index-column cb-tf-index-column">
+          <div className="cb-ferrata-catalogue-head">
         <span className="cb-atlas-kind">ATLANTE · VIE FERRATE</span>
         <h1>FERRATE.</h1>
         <p>Mostriamo soltanto dossier verificati; le relazioni VieFerrate ancora prive di corrispondenza geografica sono in revisione e non sono pubblicate. I gradi originali restano nella scala della fonte.</p>
       </div>
+      {document.documentElement.classList.contains('cb-terra-forma')&&<ExploreNavigation active="ferrate"/>}
       <div className="cb-ferrata-filters">
         <label>Cerca ferrata <input value={query} onChange={event=>setQuery(event.target.value)} placeholder="Nome, zona, rifugio…"/></label>
         <label>Grado nella scala della fonte
@@ -417,8 +421,7 @@ export function FerrataPage(){
       {error&&<p role="alert">L'archivio delle ferrate non è al momento disponibile. Nessuna scheda non verificata è stata sostituita con dati presunti.</p>}
       {reviewedError&&<p role="alert">I nuovi dossier VieFerrate verificati non sono al momento disponibili.</p>}
       {pending?<p>Caricamento delle schede documentate…</p>:<p className="cb-location-muted-note">{matches.length+reviewedMatches.length} schede informative G2 · la scala tecnica resta quella della fonte, senza conversioni automatiche.</p>}
-      <div className="cb-ferrata-catalogue-body">
-        <ul className="cb-ferrata-results">{matches.map(item=><li key={item.id}>
+      <ul className="cb-ferrata-results">{matches.map(item=><li key={item.id}>
           <a href={ferrataHref(item.slug)}>
             <span className="cb-ferrata-grade">{item.technicalDifficulty.originalValue}</span>
             <span><strong>{item.name}</strong><small>{item.locationLabel}</small>
@@ -448,6 +451,7 @@ export function FerrataPage(){
             </a></li>)}</ul>
           <p className="cb-location-muted-note">Le 26 pagine sono documenti della fonte, non 26 nuove identità geografiche di ferrate certificate G2. Nessuna scheda qui è aggiunta automaticamente alla sitemap.</p>
         </section>
+        </section>
         <section className="cb-ferrata-map" aria-label="Mappa dei riferimenti della fonte">
           <MapContextLabel kicker="CARTOGRAFIA · PUNTI DI FONTE" title="Ferrate documentate"/>
           <button className="cb-ferrata-osm-source-toggle" type="button"
@@ -463,7 +467,7 @@ export function FerrataPage(){
               if(match)window.open('https://www.openstreetmap.org/way/'+match[1],
                 '_blank','noopener,noreferrer');
             }}
-            onNaturalSelect={p=>window.location.assign(ferrataHref(p.slug))}
+            naturalPreviewHref={p=>ferrataHref(p.slug)}
             height={430} caption="Punti delle schede ufficiali e tratti OSM G0 opzionali"/>
           <p className="cb-location-muted-note">I marker sono riferimenti dei tour ufficiali, non attacchi. {showOsmSource
             ?'Le linee tratteggiate sono singole way OSM originali, talvolta disconnesse o non identificate: non sono ferrate complete, ingressi o percorsi da seguire. Clicca una linea per consultare il contributo OSM.':'Attiva l’overlay per consultare separatamente i tratti OSM sorgente.'} © OpenStreetMap contributors · ODbL.</p>

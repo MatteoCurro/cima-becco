@@ -98,7 +98,7 @@ function PassDetail({feature}: {feature:NaturalPass}){
     sidebarLabel={'Mappa del valico '+feature.name}
     sidebar={<section id="cb-pass-map" tabIndex={-1} className="cb-location-side-map">
       <MapContextLabel kicker="CARTOGRAFIA ALPINA" title={feature.name}/>
-      <AlpineAtlasMap places={NO_ALPINE_PLACES} kind="borgo"
+      <AlpineAtlasMap places={NO_ALPINE_PLACES} kind="borgo" presentation="detail"
         selectedPoint={{...point,name:feature.name,icon:'◇'}}
         water={water} selectedWaterSlug={waterSlug} onWaterSelect={setWaterSlug}
         routes={routes} height="100%" caption={feature.name}/>
@@ -202,8 +202,9 @@ export function NaturalFeaturePage(){
   usePageTitle((current?current.name:'Passi di montagna')+' · Cima Becco');
   return <div className="cb-atlas-page">
     <SiteHeader sticky/>
-    <ExploreNavigation active="passi"/>
-    <main className={slug?'cb-atlas-shell cb-atlas-shell--detail':'cb-atlas-shell'}>
+    {!document.documentElement.classList.contains('cb-terra-forma')&&<ExploreNavigation active="passi"/>}
+    <main className={slug?'cb-atlas-shell cb-atlas-shell--detail':'cb-atlas-shell cb-tf-index-root'}>
+      {!slug&&document.documentElement.classList.contains('cb-terra-forma')&&<ExploreNavigation active="passi"/>}
       {current?<PassDetail feature={current}/>:
        slug?<div className="cb-atlas-empty"><h1>Valico non disponibile.</h1>
            <p>Questa scheda non ha ancora superato i controlli di qualità dell'Atlante.</p>
@@ -224,6 +225,7 @@ export function NaturalFeaturePage(){
            <AlpineAtlasMap places={NO_ALPINE_PLACES} kind="borgo"
              naturalPoints={features.map(f=>({slug:f.slug,name:f.name,
                lat:f.geo.point.lat,lng:f.geo.point.lng,subtype:f.subtype}))}
+             naturalPreviewHref={point=>naturalPassUrl(point.slug)}
              height={350} caption="Passi e valichi alpini"/>
          </section>}
          <div className="cb-atlas-toolbar">

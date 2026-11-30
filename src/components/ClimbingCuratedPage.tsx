@@ -271,15 +271,16 @@ export function ClimbingCuratedPage(){
       {' '}<a href="/falesie/">Torna alle falesie</a>
     </main>
   </div>;
-  return <div className="cb-curated-page">
+  return <div className="cb-curated-page cb-tf-index-root">
     <SiteHeader sticky/>
-    <ExploreNavigation active="falesie"/>
-    <main className="cb-curated-shell">
+    {!document.documentElement.classList.contains('cb-terra-forma')&&<ExploreNavigation active="falesie"/>}
+    <main className="cb-curated-shell cb-tf-index-column">
       <header className="cb-curated-hero">
         <span className="cb-curated-kicker">ATLANTE / ARRAMPICATA</span>
         <h1>Falesie</h1>
         <p>Esplora le pareti censite, confronta settori e vie disponibili e apri le schede per scoprire ogni linea. I punti in mappa indicano le falesie, non gli accessi.</p>
       </header>
+      {document.documentElement.classList.contains('cb-terra-forma')&&<ExploreNavigation active="falesie"/>}
       {loading&&<p role="status">Caricamento delle schede verificate…</p>}
       {error&&<div className="cb-curated-empty" role="status">{error}</div>}
       {!loading&&!error&&catalog&&<>
@@ -393,10 +394,16 @@ export function ClimbingCuratedPage(){
           </section>
           <section className="cb-curated-map" aria-label="Mappa delle falesie">
             <div className="cb-curated-map-head"><h2>Falesie sulla mappa</h2>
-              <p>{count(filteredSites.length)} posizioni · clicca una falesia per aprire la scheda</p></div>
+              <p>{count(filteredSites.length)} posizioni · seleziona un punto e apri il dossier dall’anteprima</p></div>
             <AlpineAtlasMap places={NO_CURATED_MAP_PLACES} kind="borgo"
               highlightedNaturalSlug={hoveredSiteId} onNaturalHover={setHoveredSiteId}
               naturalPoints={mapPoints}
+              naturalPreviewHref={point=>{
+                if(communityPickEnabled||point.slug==='community-draft-coordinate')return null;
+                if(point.slug.startsWith('community:site:'))
+                  return '/falesie/?community='+encodeURIComponent(point.slug);
+                return links.byRecord.get(point.slug)?.path??null;
+              }}
               onCoordinatePick={communityPickEnabled?point=>{
                 setCommunityPick(point);setCommunityPickEnabled(false);
               }:undefined}

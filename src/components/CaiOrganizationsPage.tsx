@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { SiteFooter, SiteHeader } from './SiteChrome';
+import { ExploreNavigation } from './ExploreNavigation';
+import { AtlasIndexMapFallback } from './AtlasIndexMapFallback';
 import { DetailLayout, DetailFacts, DetailMetrics, DetailSectionHeading } from './DetailPrimitives';
 import { usePageTitle } from '../lib/pageTitle';
 import '../alpineAtlas.css';
@@ -281,7 +283,8 @@ export function CaiOrganizationsPage() {
   usePageTitle((current?.displayName || 'Sezioni del Club Alpino Italiano') + ' · Cima Becco');
   return <div className="cb-atlas-page">
     <SiteHeader sticky/>
-    <main className={slug ? 'cb-atlas-shell cb-atlas-shell--detail' : 'cb-atlas-shell'}>
+    <main className={slug ? 'cb-atlas-shell cb-atlas-shell--detail' : 'cb-atlas-shell cb-tf-index-root'}>
+      {!slug&&document.documentElement.classList.contains('cb-terra-forma')&&<ExploreNavigation active="sezioni-cai"/>}
       {current ? <Profile organization={current}/> : slug ?
         <section className="cb-atlas-empty">
           <h1>Scheda non disponibile</h1>
@@ -297,6 +300,9 @@ export function CaiOrganizationsPage() {
                 Cima Becco autonoma. Le sottosezioni non vengono associate per vicinanza geografica.</p>
             </div>
           </div>
+          <AtlasIndexMapFallback glyph="⌂"
+            title="Sezioni CAI sul territorio"
+            description="La directory CAI censisce sezioni e sottosezioni, ma non tutte le sedi hanno coordinate verificate. Le associazioni tra sedi e rifugi non vengono create per vicinanza."/>
           <div className="cb-atlas-toolbar">
             <label htmlFor="cai-search">CERCA UNA SEZIONE</label>
             <input id="cai-search" type="search" value={query}

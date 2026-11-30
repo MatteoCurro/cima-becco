@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { Route } from '../types';
 import { SiteFooter, SiteHeader } from './SiteChrome';
 import { ExploreNavigation } from './ExploreNavigation';
+import { AtlasIndexMapFallback } from './AtlasIndexMapFallback';
 import { homeHref } from '../lib/navigation';
 import { loadAlpinePlaces, alpinePlaceLink, atlasCategory, placeBounds, type AlpinePlace, type AlpinePlacesDataset } from '../lib/alpinePlaces';
 import { loadRouteBySlug, loadRoutesInBounds } from '../lib/routeTiles';
@@ -257,7 +258,7 @@ export function PlaceDetail({ place, onBack }: { place: AlpinePlace; onBack: str
     sidebarLabel="Posizione e contatti"
     sidebar={<section id="cb-place-map" tabIndex={-1} className="cb-location-side-map">
       <MapContextLabel kicker="CARTOGRAFIA DEL LUOGO" title={place.name}/>
-      <AlpineAtlasMap places={mapPlaces} kind={place.kind} selected={place} routes={nearby}
+      <AlpineAtlasMap places={mapPlaces} kind={place.kind} presentation="detail" selected={place} routes={nearby}
         contextualPoints={mapNearbyPoints}
         onNaturalSelect={point=>{
           const neighbor=nearbyPlaces.find(item=>item.place.slug===point.slug);
@@ -435,7 +436,7 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
     sidebar={<div className="cb-trek-stage-sidebar">
       {stageRoutes.length>0&&<section className="cb-location-side-map" aria-label="Traccia cartografica GPX della tappa">
         <MapContextLabel kicker="TRACCIA DI FONTE" title={stage.title}/>
-        <AlpineAtlasMap places={EMPTY_PLACES} kind="borgo" routes={stageRoutes} height={340} caption="TRACCIA VERIFICATA"/>
+        <AlpineAtlasMap places={EMPTY_PLACES} kind="borgo" presentation="detail" routes={stageRoutes} height={340} caption="TRACCIA VERIFICATA"/>
       </section>}
       {stageRoutes.some(route=>route.elevationAvailable&&route.coordinates.length>2)&&
         <section className="cb-location-section" aria-label="Profilo altimetrico della tappa">
@@ -556,7 +557,7 @@ function TrekDetail({ trek, onBack }: { trek: TrekProject; onBack: string }) {
     className="cb-trek-profile"
     sidebar={<section id="cb-place-map" tabIndex={-1} className="cb-location-side-map">
       <MapContextLabel kicker="TAPPE DEL TREKKING" title={trek.title}/>
-      {previewRoutes.length?<AlpineAtlasMap places={EMPTY_PLACES} kind="borgo" routes={previewRoutes}
+      {previewRoutes.length?<AlpineAtlasMap places={EMPTY_PLACES} kind="borgo" presentation="detail" routes={previewRoutes}
         caption="ANTEPRIMA TAPPE" height="100%"/>:
         <div className="cb-trek-empty-map">{loading?'Caricamento delle tracce…':'Nessuna traccia disponibile per questa anteprima.'}</div>}
     </section>}
@@ -703,8 +704,9 @@ export function AlpineAtlasPage() {
     .find(s=>s.slug===stageSlug):null;
   return <div className="cb-atlas-page">
     <SiteHeader sticky/>
-    {!slug && <ExploreNavigation active={section==='trekking'?'trekking':section==='borghi'?'paesi':section}/>}
-    <main className={slug ? 'cb-atlas-shell cb-atlas-shell--detail' : 'cb-atlas-shell'}>
+    {!slug&&!document.documentElement.classList.contains('cb-terra-forma')&&<ExploreNavigation active={section==='trekking'?'trekking':section==='borghi'?'paesi':section}/>}
+    <main className={slug ? 'cb-atlas-shell cb-atlas-shell--detail' : 'cb-atlas-shell cb-tf-index-root'}>
+      {!slug&&document.documentElement.classList.contains('cb-terra-forma')&&<ExploreNavigation active={section==='trekking'?'trekking':section==='borghi'?'paesi':section}/>} 
       {!slug && <div className="cb-atlas-overline">CIMA BECCO / ESPLORA</div>} 
       {place ? <PlaceDetail place={place} onBack={`#atlante/${section}`}/>
         : trek&&trekStage ? <TrekStageDetail trek={trek} stage={trekStage}/>
@@ -722,6 +724,9 @@ export function AlpineAtlasPage() {
             </div>
             <div className="cb-atlas-intro-symbol" aria-hidden="true">{section==='rifugi'?'⌂':section==='bivacchi'?'△':section==='borghi'?'↟':'↯'}</div>
           </div>
+          {section==='trekking'&&<AtlasIndexMapFallback
+            glyph="↯" title="Tappe e tracce geolocalizzate"
+            description="Le Alte Vie e i trekking hanno tappe e segmenti provenienti da fonti differenti. La cartografia verrà mostrata solo quando una singola geometria è verificata; nessun tracciato viene assemblato artificialmente nell'indice."/>}
           {section!=='trekking' ? <>
             {allSectionPlaces.length>0&&<section className="cb-atlas-list-map">
               <div className="cb-atlas-section-top"><span>{section==='rifugi'?'I RIFUGI IN QUOTA':section==='bivacchi'?'I RIPARI IN QUOTA':'PAESI DA CUI PARTIRE'}</span>
