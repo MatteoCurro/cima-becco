@@ -237,7 +237,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,illu
     }
     mapRef.current=map;
     map.on('error',event=>{
-      const reason=event.error?.name||'';
+      const reason=String((event.error as {name?:string}|undefined)?.name||event.error||'');
       if(/GPUInitializationError|WebGL/i.test(reason))setWebglFailed(true);
     });
     map.addControl(new MountainBasemapControl(initialBasemap),'top-right');
