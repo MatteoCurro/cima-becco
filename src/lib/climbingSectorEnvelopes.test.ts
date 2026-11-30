@@ -19,6 +19,18 @@ describe('illustrative climbing sectors',()=>{
     const ring=shape!.geometry.coordinates[0];
     expect(ring.length).toBeGreaterThan(6);
     expect(ring.at(0)).toEqual(ring.at(-1));
+    // All real route positions must be inside the organic envelope, not lost
+    // when Chaikin subdivision rounds the corners.
+    const isInside=(lat:number,lng:number)=>{
+      let flag=false;
+      for(let i=0,j=ring.length-2;i<ring.length-1;j=i++){
+        const a=ring[i],b=ring[j];
+        if((a[1]>lat)!==(b[1]>lat)&&
+          lng<(b[0]-a[0])*(lat-a[1])/(b[1]-a[1])+a[0])flag=!flag;
+      }
+      return flag;
+    };
+    expect([a,b,c].every(p=>isInside(p.lat,p.lng))).toBe(true);
     expect(sectorColor(0)).not.toBe(sectorColor(1));
   });
   it('rejects points with geographic outliers instead of inflating a boundary',()=>{
