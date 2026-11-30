@@ -194,7 +194,7 @@ export function ClimbingContributionPanel({selected,sitePoint=null,mapPicked=nul
            onClick={()=>{
              const next=!picking;setPicking(next);onPickModeChange(next);
              if(next)requestAnimationFrame(()=>{
-               document.querySelector('#cb-climb-map, .cb-curated-map, .cb-community-climbing-map')
+               document.querySelector('#cb-climb-map, .cb-curated-map, .cb-community-climbing-map, .cb-atlas-map-wrap')
                  ?.scrollIntoView({behavior:'smooth',block:'nearest'});
              });
            }}>
