@@ -128,6 +128,8 @@ interface Props {
   /** Home: the first click opens a persistent factual preview; the linked
    * action is what opens the dossier, never an instant jump. */
   naturalPreviewHref?:(place:NaturalMapPoint)=>string|null;
+  /** A home focus route is opened from its mapped GPX only after a preview. */
+  routePreviewHref?:(route:Route)=>string|null;
   onCameraSettled?:(center:{lat:number;lng:number})=>void;
   /** A list-hover interaction never manufactures a GPS position. */
   highlightedNaturalSlug?:string|null;
@@ -175,7 +177,7 @@ function navigateToFrame(map:MapLibreMap,frame:AtlasCameraFrame,resetZoom=false)
     map.fitBounds(frame.bounds,{padding:frame.padding,maxZoom:frame.maxZoom,duration:400});
   }
 }
-export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,contextualPoints=NO_NATURAL_POINTS,illustrativeRegions=NO_SECTOR_REGIONS,climbingApproaches=NO_CLIMBING_APPROACHES,naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,maxFitNaturalZoom=14,initialPointZoom=13,onNaturalSelect,onNaturalHover,onCoordinatePick,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=NO_WATER,selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap:requestedBasemap,pitch:requestedPitch,onCameraSettled,highlightedNaturalSlug=null,presentation='index',naturalPreviewHref}:Props) {
+export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,contextualPoints=NO_NATURAL_POINTS,illustrativeRegions=NO_SECTOR_REGIONS,climbingApproaches=NO_CLIMBING_APPROACHES,naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,maxFitNaturalZoom=14,initialPointZoom=13,onNaturalSelect,onNaturalHover,onCoordinatePick,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=NO_WATER,selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap:requestedBasemap,pitch:requestedPitch,onCameraSettled,highlightedNaturalSlug=null,presentation='index',naturalPreviewHref,routePreviewHref}:Props) {
   const initialBasemap=requestedBasemap??(presentation==='index'?'topo':preferredBasemap());
   const pitch=presentation==='index'?0:
     requestedPitch??(presentation==='detail'&&hasMapboxTiles?48:0);
@@ -187,6 +189,8 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
   cameraSettledRef.current=onCameraSettled;
   const previewHrefRef=useRef(naturalPreviewHref);
   previewHrefRef.current=naturalPreviewHref;
+  const routePreviewHrefRef=useRef(routePreviewHref);
+  routePreviewHrefRef.current=routePreviewHref;
   const onSelectRef=useRef(onSelect);
   onSelectRef.current=onSelect;
   const placesRef=useRef(places);
@@ -213,6 +217,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
   const popupRef=useRef<Popup | null>(null);
   const naturalPopupRef=useRef<Popup|null>(null);
   const naturalClickPopupRef=useRef<Popup|null>(null);
+  const routeClickPopupRef=useRef<Popup|null>(null);
   const orientationRef=useRef('');
   const waterRef=useRef(water);waterRef.current=water;
   const onWaterSelectRef=useRef(onWaterSelect);onWaterSelectRef.current=onWaterSelect;
@@ -468,6 +473,31 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
         paint:{'line-color':'#fff','line-width':6,'line-opacity':.92}});
       map.addLayer({id:'cb-atlas-nearby-route-line',type:'line',source:'cb-atlas-nearby-routes',
         paint:{'line-color':'#f71970','line-width':3.2,'line-opacity':.9}});
+      // Home focus: GPX is a real interactive route, not a decorative line.
+      map.on('click','cb-atlas-nearby-route-line',event=>{
+        const slug=event.features?.[0]?.properties?.slug;
+        if(typeof slug!=='string')return;
+        const route=routesRef.current.find(item=>item.slug===slug);
+        const preview=route&&routePreviewHrefRef.current?.(route);
+        if(!route||!preview)return;
+        routeClickPopupRef.current?.remove();
+        const root=document.createElement('div');
+        root.className='cb-terra-map-preview';
+        const kind=document.createElement('small');kind.textContent='PERCORSO DOCUMENTATO';
+        const title=document.createElement('strong');title.textContent=route.name;
+        const metrics=document.createElement('p');
+        metrics.textContent=(route.distanceM/1000).toLocaleString('it-IT',{maximumFractionDigits:1})+
+          ' km · +'+Math.round(route.gainM).toLocaleString('it-IT')+' m';
+        const link=document.createElement('a');link.href=preview;
+        link.textContent='Apri il percorso ↗';
+        root.append(kind,title,metrics,link);
+        routeClickPopupRef.current=new Popup({closeButton:true,closeOnClick:false,maxWidth:'295px'})
+          .setLngLat(event.lngLat).setDOMContent(root).addTo(map);
+      });
+      map.on('mouseenter','cb-atlas-nearby-route-line',()=>{
+        if(routePreviewHrefRef.current)map.getCanvas().style.cursor='pointer';
+      });
+      map.on('mouseleave','cb-atlas-nearby-route-line',()=>{map.getCanvas().style.cursor='';});
       registerWaterMapIcons(map);
       map.addSource('cb-atlas-water',{type:'geojson',data:EMPTY_LINE});
       map.addLayer({id:'cb-atlas-water-focus',type:'circle',source:'cb-atlas-water',minzoom:8,
@@ -553,7 +583,9 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
     }
     const observer=new ResizeObserver(()=>map.resize());
     if(container.current)observer.observe(container.current);
-    return ()=>{cancelAnimationFrame(hoverFrame);observer.disconnect();initialized.current=false;markerRef.current?.remove();markerRef.current=null;popupRef.current?.remove();popupRef.current=null;naturalPopupRef.current?.remove();naturalPopupRef.current=null;naturalClickPopupRef.current?.remove();naturalClickPopupRef.current=null;map.remove();mapRef.current=null;};
+    return ()=>{cancelAnimationFrame(hoverFrame);observer.disconnect();initialized.current=false;markerRef.current?.remove();markerRef.current=null;popupRef.current?.remove();popupRef.current=null;naturalPopupRef.current?.remove();naturalPopupRef.current=null;naturalClickPopupRef.current?.remove();naturalClickPopupRef.current=null;
+      routeClickPopupRef.current?.remove();routeClickPopupRef.current=null;
+      map.remove();mapRef.current=null;};
     // Map init is deliberate: props are updated by separate effects, never re-create the map.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   },[]);
