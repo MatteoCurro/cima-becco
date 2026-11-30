@@ -9,6 +9,7 @@ import { Breadcrumb } from './AccountParts';
 import { AccountRoutes } from './AccountRoutes';
 import { AccountSaved } from './AccountSaved';
 import { AccountStats } from './AccountStats';
+import { AccountCompleted } from './AccountCompleted';
 import { AuthModal } from './AuthModal';
 import { SiteFooter, SiteHeader } from './SiteChrome';
 import { PublicProfileSettings } from './PublicProfileSettings';
@@ -64,6 +65,7 @@ export function AccountPage() {
                       <p>Puoi già gestire la tua identità, i luoghi salvati e la visibilità del profilo. Il diario dei percorsi e la pubblicazione dei GPX arriveranno in seguito: nessuna traccia viene condivisa automaticamente.</p>
                     </section>
                 )}
+                {view === 'routes' && <AccountCompleted userId={user.id} />}
                 {view === 'routes' && <PublicProfileSettings />}
                 {view === 'stats' && route.page === 'account' && (
                   <AccountStats routes={routes} error={error} onRetry={reload} tab={route.statsTab} />
