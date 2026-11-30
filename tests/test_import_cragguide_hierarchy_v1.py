@@ -104,7 +104,8 @@ class TestSourceHierarchy(unittest.TestCase):
         self.assertFalse(res["routes"][0]["identityConfirmed"])
         self.assertIn("unresolved:", res["routes"][0]["sourceKey"])
         self.assertEqual(res["issues"][0]["reason"], "missing_source_route_uuid")
-        self.assertIn("source_route_count_mismatch", res["entity"]["reviewReasons"])
+        self.assertEqual(res["entity"]["sourceRouteRowsExtracted"], 1)
+        self.assertNotIn("source_route_count_mismatch", res["entity"]["reviewReasons"])
 
     def test_recursive_and_checkpoint_resume_without_rereads(self):
         pages = {ROOT:ROOT_HTML,SECTOR:NESTED_HTML,SUB:LEAF_HTML}
