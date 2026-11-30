@@ -4,6 +4,7 @@
  */
 import {SUPABASE_CONFIGURED,supabase} from './api';
 import type {CuratedClimbingKind} from './climbingCurated';
+import type {ClimbingState} from './climbingContributions';
 import type {ClimbingCanonicalAlias,ClimbingIdentityMerge,ClimbingIdentityAudit} from './climbingIdentityMerge';
 const PROPOSAL_FIELDS='id,source_id,target_id,entity_kind,source_version,author_id,evidence_url,reason,status,reviewer_id,reviewer_note,target_name,target_path,reviewed_at,created_at';
 const ALIAS_FIELDS='source_id,target_id,entity_kind,source_version,target_name,target_path,merge_id,reviewed_at';
@@ -17,6 +18,17 @@ export async function listApprovedClimbingIdentityAliases():Promise<ClimbingCano
   // for redirect/hiding. We never synthesize aliases from proximity.
   if(error)throw error;
   return (data??[]) as ClimbingCanonicalAlias[];
+}
+/** Review preflight needs all approved community relationships, not just
+ * nearby sites. A truncated server result must not yield false confidence. */
+export async function listReviewedCommunityIdentityStates():Promise<ClimbingState[]>{
+  if(!SUPABASE_CONFIGURED)return [];
+  const {data,error}=await supabase.from('climbing_entity_state')
+    .select('entity_id,entity_kind,version,facts,updated_at')
+    .like('entity_id','community:%').limit(3000);
+  if(error)throw error;
+  if((data??[]).length===3000)throw Error('Inventario community troncato: approvazione sospesa');
+  return (data??[]) as ClimbingState[];
 }
 export async function submitClimbingIdentityMerge(args:{
   sourceId:string;targetId:string;kind:CuratedClimbingKind;
