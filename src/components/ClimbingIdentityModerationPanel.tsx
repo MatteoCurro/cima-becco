@@ -10,6 +10,14 @@ import {listClimbingIdentityMergeQueue,listReviewedClimbingIdentityMerges,
 import type {ClimbingState} from '../lib/climbingContributions';
 import './climbingContributions.css';
 
+const COMPARED_IDENTITY_FIELDS=['name','gradeReported','gradeSystemReported',
+  'lengthReportedM','boltsCountReported','pitchesReported','rockTypeReported',
+  'boltingTypeReported','orientationReported','accessReported',
+  'orientation','routeDescription'] as const;
+const comparableFacts=(facts:Record<string,unknown>):Record<string,unknown>=>
+  Object.fromEntries(COMPARED_IDENTITY_FIELDS.filter(key=>facts[key]!=null)
+    .map(key=>[key,facts[key]]));
+
 export function ClimbingIdentityModerationPanel({enabled}:{enabled:boolean}){
   const [pending,setPending]=useState<ClimbingIdentityMerge[]>([]);
   const [history,setHistory]=useState<ClimbingIdentityMerge[]>([]);
@@ -141,9 +149,16 @@ export function ClimbingIdentityModerationPanel({enabled}:{enabled:boolean}){
             {' '}· versione origine {plan.sourceVersion??'non disponibile'}</p>
           {plan.blockers.map(b=><p role="alert" key={b}>{b}</p>)}
           {plan.warnings.map(w=><small key={w}>{w}</small>)}
-          {source&&target&&<ClimbingVersionDiff
-            before={source.facts as Record<string,unknown>}
-            after={target as unknown as Record<string,unknown>}/>}
+          {source&&target&&<>
+            <small>Coordinate origine: {typeof source.facts.latitude==='number'?
+              source.facts.latitude+' / '+source.facts.longitude:'non documentate'};
+              {' '}coordinate fonte G1:
+              {' '}{target.point?target.point.lat+' / '+target.point.lon:'non documentate'}.
+              La prossimità non dimostra l'identità.</small>
+            <ClimbingVersionDiff
+              before={comparableFacts(source.facts as Record<string,unknown>)}
+              after={comparableFacts(target as unknown as Record<string,unknown>)}/>
+          </>}
         </>}
         <p>Le differenze **non** vengono sovrascritte nel G1. Una
           fusione con figli, spunte o topo privati viene respinta dal server.</p>
