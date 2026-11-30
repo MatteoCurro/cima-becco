@@ -317,7 +317,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],illustrativeRegions
         if(typeof hoveredSlug==='string')naturalHoverRef.current?.(hoveredSlug);
         const grade=String(f.properties?.gradeReported||'');
         const sector=String(f.properties?.sectorName||'');
-        if(!grade&&!sector)return;
+        // Site-only pins need a hover label too: the matching card can be paginated.
         naturalPopupRef.current?.remove();
         const node=document.createElement('div');
         const strong=document.createElement('strong');strong.textContent=String(f.properties?.name||'Via');node.append(strong);
