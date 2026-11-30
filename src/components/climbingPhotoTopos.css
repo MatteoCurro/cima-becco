@@ -190,3 +190,14 @@
 @media(prefers-reduced-motion:reduce){
   .cb-topo-v2-surface{transition:none!important}
 }
+
+.cb-topo-v2-crop{border:1px solid #d2e0d4;background:#fff;border-radius:10px;padding:10px}
+.cb-topo-v2-crop summary{cursor:pointer;color:#174e38;font:800 12px/1.5 'Space Grotesk',sans-serif}
+.cb-topo-v2-crop>p{margin:8px 0;color:#55715e;font-size:11px;line-height:1.55}
+.cb-topo-v2-crop>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:9px 0}
+.cb-topo-v2-crop label{display:grid;gap:4px;min-width:0;font:650 11px/1.4 'Space Grotesk',sans-serif}
+.cb-topo-v2-crop input{width:100%;min-width:0;box-sizing:border-box;min-height:34px;
+  padding:6px;border:1px solid #bfcfc1;border-radius:7px}
+.cb-topo-v2-crop button{border:1px solid #bfcebe;background:#e8f2e7;border-radius:8px;
+  padding:8px 10px;color:#194937;cursor:pointer;font:750 11px/1.4 'Space Grotesk',sans-serif}
+@media(max-width:520px){.cb-topo-v2-crop>div{grid-template-columns:repeat(2,minmax(0,1fr))}}
