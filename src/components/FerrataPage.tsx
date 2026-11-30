@@ -10,6 +10,7 @@ import { SiteHeader, SiteFooter } from './SiteChrome';
 import { DetailFacts, DetailLayout, DetailMetrics, DetailSectionHeading } from './DetailPrimitives';
 import { AlpineAtlasMap } from './AlpineAtlasMap';
 import { MapContextLabel } from './MapContextLabel';
+import { ExploreNavigation } from './ExploreNavigation';
 import { AtlasCompletionButton,usePublicCompletionCounts,CompletionPeople } from './AtlasCompletion';
 import { usePageTitle } from '../lib/pageTitle';
 import '../alpineAtlas.css';
@@ -399,12 +400,15 @@ export function FerrataPage(){
     </div></main><SiteFooter/></div>;
   return <div className="cb-explore-page cb-ferrata-list">
     <SiteHeader sticky/>
-    <main className="cb-ferrata-catalogue">
-      <div className="cb-ferrata-catalogue-head">
+    <main className="cb-ferrata-catalogue cb-tf-index-root">
+      <div className="cb-ferrata-catalogue-body">
+        <section className="cb-ferrata-index-column cb-tf-index-column">
+          <div className="cb-ferrata-catalogue-head">
         <span className="cb-atlas-kind">ATLANTE · VIE FERRATE</span>
         <h1>FERRATE.</h1>
         <p>Mostriamo soltanto dossier verificati; le relazioni VieFerrate ancora prive di corrispondenza geografica sono in revisione e non sono pubblicate. I gradi originali restano nella scala della fonte.</p>
       </div>
+      <ExploreNavigation active="ferrate"/>
       <div className="cb-ferrata-filters">
         <label>Cerca ferrata <input value={query} onChange={event=>setQuery(event.target.value)} placeholder="Nome, zona, rifugio…"/></label>
         <label>Grado nella scala della fonte
@@ -417,8 +421,7 @@ export function FerrataPage(){
       {error&&<p role="alert">L'archivio delle ferrate non è al momento disponibile. Nessuna scheda non verificata è stata sostituita con dati presunti.</p>}
       {reviewedError&&<p role="alert">I nuovi dossier VieFerrate verificati non sono al momento disponibili.</p>}
       {pending?<p>Caricamento delle schede documentate…</p>:<p className="cb-location-muted-note">{matches.length+reviewedMatches.length} schede informative G2 · la scala tecnica resta quella della fonte, senza conversioni automatiche.</p>}
-      <div className="cb-ferrata-catalogue-body">
-        <ul className="cb-ferrata-results">{matches.map(item=><li key={item.id}>
+      <ul className="cb-ferrata-results">{matches.map(item=><li key={item.id}>
           <a href={ferrataHref(item.slug)}>
             <span className="cb-ferrata-grade">{item.technicalDifficulty.originalValue}</span>
             <span><strong>{item.name}</strong><small>{item.locationLabel}</small>
@@ -447,6 +450,7 @@ export function FerrataPage(){
               </span>
             </a></li>)}</ul>
           <p className="cb-location-muted-note">Le 26 pagine sono documenti della fonte, non 26 nuove identità geografiche di ferrate certificate G2. Nessuna scheda qui è aggiunta automaticamente alla sitemap.</p>
+        </section>
         </section>
         <section className="cb-ferrata-map" aria-label="Mappa dei riferimenti della fonte">
           <MapContextLabel kicker="CARTOGRAFIA · PUNTI DI FONTE" title="Ferrate documentate"/>
