@@ -1,6 +1,6 @@
 # Cima Becco — Osservatorio utility arrampicata e piano integrazioni
 
-**Versione:** 1.2 — 30 novembre 2026 (tutte e 3 le tranche)  
+**Versione:** 1.3 — 30 novembre 2026 (9/9 utility + audit dettagliato del codice theCrag)  
 **Stato:** analisi tranche 1, 2 e 3 completata (9/9 utility); proposta tecnica, non implementazione  
 **Ambito:** falesie, settori, vie e boulder; collegamenti all'Atlante e alla Community  
 **Fonti di verità vincolanti:** [MODELLO_METADATI_E_LAYOUT.md](MODELLO_METADATI_E_LAYOUT.md), [ARCHITECTURE.md](ARCHITECTURE.md), [COMMUNITY_PROFILI_E_SOCIAL.md](COMMUNITY_PROFILI_E_SOCIAL.md), [AGENTS.md](../AGENTS.md).
@@ -48,6 +48,34 @@ Ordine originale, analisi di **tre repository per tranche**. I link all'organizz
 - **Nuovi ticket CB-C13–C20:** ordine delle vie sulle singole foto, alias storici, merge sicuro con redirect e audit, reputazione editor, feedback separati, analytics WHR eventuale e ML indoor differito.
 
 **Conclusione 9/9:** mappe Oblyk e adattatore Sandbag come interventi più immediati; editor fotografico con spunti climbing-web e RouteMaker; linee guida storiche theCrag per identity/revisioni/relazioni; climbing_ratings solo a community matura. Nessuna nuova dipendenza runtime in questa PR.
+
+## 1.3 Audit effettivo del codice theCrag, formule e workflow (30/11/2026)
+
+**Documento operativo e verificabile:** [THECRAG_CODE_ALGORITHMS_WORKFLOWS_AUDIT_V1.md](research/thecrag/THECRAG_CODE_ALGORITHMS_WORKFLOWS_AUDIT_V1.md). Audit esteso di repository, template eseguibili, formule di qualità e CPR, parsing gradi, foto-topo, merge, diritti API e codice Python MIT per monitoraggio.
+
+**Esito delle verifiche:**
+- Il repo **theCrag/website NON contiene il backend completo**: Grades contiene un client JS che chiama /api/grade, non il parser; CPR e CragKarma ricevono parametri/weight dall'applicazione. Le formule documentate sono **specifiche di prodotto**, non moduli server copiable.
+- **Riutilizzo diretto teoricamente fattibile:** [thecrag-py-runlog](https://github.com/theCrag/thecrag-py-runlog) (MIT 2026): `Recorder` per JSON atomico, run stats, heartbeat; nel nostro ambiente Actions Python3.12 ha senso solo per **artifact di esecuzione**, non per heartbeat di job effimeri. Prima confrontare il costo con report già prodotti.
+- **Non copiare** [thecrag-javascript/lib/theCrag.js](https://github.com/theCrag/thecrag-javascript/blob/master/lib/theCrag.js): è **LGPL-3.0+**, del 2011, jQuery Deferred/JSONP e API legacy. I template storici hanno diritti misti non equivalenti a licenza software.
+- **Quality score:** 100 × somma(voti 0..6)/(6×N), almeno 3 valutazioni distinte; soglie storiche 41,7 / 58,3 / 75 per 1/2/3 stelle. Il contributo dell'editore è descritto in modo non perfettamente uniforme: il modello di aggregazione finale non va inventato. Implementazione **originale** e testabile solo su voti della community CB.
+- **Progressione CPR:** principio di somma delle potenze e logaritmo in base **P=5 per passo Ewbank**, una via distinta per contributo, offset per stile, consolidamento ~3 salite, decadimento dichiarato **0,7 Ewbank/anno**. Il backend completo non è pubblico: prototipo *non ufficiale* e opzionale, non indicatore di sicurezza e non sostituto del grado G1.
+- **Workflow:** merge historizzato (origin→target), snapshot immutabile al momento del tick, redirect, relazioni foto e topo, recalc idempotenti; snapping delle soste, ordine dei tracciati **per singola foto**, tag ereditati con provenienza, permessi basati su rischio dell'azione anziché punteggi non verificati.
+- **Vincolo legale forte:** termini API correnti limitano caching e l'uso per costruire un altro catalogo e richiedono accordi; **nessun importer theCrag**. Esaminare eventualmente solo import manuale del **proprio** logbook, opt-in e con revisione separata dei diritti.
+
+### Roadmap di implementazione, senza nuove infrastrutture
+
+| Passo | Priorità | Ticket | Deliverable, riferimenti esistenti | Gate di accettazione |
+|---|---|---|---|---|
+| 1 | **P0** | **CB-C21** con C04 | GradeAdapter e parser contestuale in climbingTechnicalMetadata, climbingDossierMetrics e preferenze account | FR sport/Font/V/YDS/UIAA separati, dato originale intatto, range e ambiguo senza conversione |
+| 2 | **P1** | **CB-C26** con C07 | Un editor topo v2: snap di soste/varianti e ordine per foto in ClimbingPhotoTopos/ClimbingTopoDraftEditor | no corruzione path v1, mobile e undo/redo, media con diritti |
+| 3 | **P1** | **CB-C27/C28** | Ereditarietà tipizzata e topologia delle aree su MapLibre/GeoJSON | source/inherited distinti, niente falsa precisione GPS e no poligoni ufficiali inventati |
+| 4 | **P1** | **CB-C23** | Eventi di salita privati, append-only, con nome e grado all'epoca, stile e esito | spunta v1 compatibile, RLS e storico stabile dopo merge |
+| 5 | **P1** | **CB-C22** | Score qualità e stelle da soli voti CB, senza confondere grado e bellezza | N≥3, uno per utente, score e soglie testate, nessun valore se copertura insufficiente |
+| 6 | **P1 alto rischio** | **CB-C25/C29** | Wizard di merge con dry-run, snapshot, tombstone/redirect, ricalcoli e audit | rollback, idempotenza, nessun tick/linea orfana, review admin |
+| 7 | **P2** | **CB-C24** | Progressione personale e spike power/log **non CPR ufficiale** | dataset interno, validazione e trasparenza, nessun decadimento arbitrario di default |
+| 8 | **P2 condizionato** | **CB-C30/C31/C32** | PDF falesie da fonti autorizzate; run-log importer; import personale del proprio logbook | attribuzione, nessuna nuova coda, privacy/diritti e token protetti |
+
+**Sequenza di PR:** una PR per contratto dati/algoritmo originale e test; una per UI; una per eventuali migrazioni RLS. Le funzionalità P1/P2 non devono rallentare la coda delle release falesie e le mappe/schede P0 già in sviluppo. Tutti i ticket restano **proposte non implementate**. Prima di introdurre nuovi campi la Bibbia canonica e la Bibbia Community devono essere aggiornate, mantenendo identificativi, permalink e qualità G1.
 
 ## 2. Baseline reale di Cima Becco
 
