@@ -14,6 +14,8 @@ import type { Route, RoutePoint, Venue } from '../types';
 import { computeGain, cumulativeDistances, totalDistanceM } from '../lib/elevation';
 import { linkVenues, routeDirectionsUrl, routeEndpoints, routeHasElevation } from '../lib/routes';
 import { trailArea, trailDescription, trailMood, trailTitle } from '../lib/routeEditorial';
+import { ferrataRouteNarrative } from '../lib/ferrataRouteNarrative';
+import { FerrataConnections } from './FerrataConnections';
 import { routePresentationCategory } from '../lib/routeClassification';
 import { hasRealElevation, terrainElevations } from '../lib/terrain';
 import { assessRoute } from '../lib/routeQuality';
@@ -584,7 +586,9 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
         <span className="cima-mood-technical">{mood.label}</span>
         <span className="cima-trail-area">{region}{route.loop ? ' · Anello' : ''}</span>
       </div>
-      <p className="cima-route-description">{trailDescription(route)}</p>
+      <p className="cima-route-description">{(routeKind.kind==='ferrata'||routeKind.kind==='attrezzato')&&
+        (!route.description?.trim()||/^(?:tracciato osm da verificare|gpx route)/i.test(route.description))
+          ? ferrataRouteNarrative(route) : trailDescription(route)}</p>
       {route.source==='curated'&&<AtlasCompletionButton kind={
         routeKind.kind==='ferrata'&&routeKind.evidence==='catalogued'?'ferrata':'trail'
       } entityId={route.slug} name={route.name}/>}
@@ -718,6 +722,10 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
 
           <OverlapChips overlaps={overlaps} onShowRoute={onShowRoute} />
           {fullDetail && <AtlasDossierBlocks record={route} placement="connections"/>}
+          {fullDetail&&(routeKind.kind==='ferrata'||routeKind.kind==='attrezzato')&&
+            route.coordinates.length>0&&<FerrataConnections slug={route.slug}
+              lat={route.coordinates[Math.floor(route.coordinates.length/2)][1]}
+              lng={route.coordinates[Math.floor(route.coordinates.length/2)][0]}/>}
           {fullDetail && <AtlasDossierBlocks record={route} placement="media"/>}
           {fullDetail && <AtlasDossierBlocks record={route} placement="credits"/>}
 

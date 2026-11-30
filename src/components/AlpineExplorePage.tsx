@@ -11,6 +11,7 @@ import { usePageTitle } from '../lib/pageTitle';
 import { atlasHasPhoto, atlasHasContact, availableLocalFacets, atlasMatchesFacet, type LocalAtlasFacetId } from '../lib/atlasFacets';
 import { presentAtlasFacts } from '../lib/atlasDossier';
 import { ExploreNavigation } from './ExploreNavigation';
+import { AtlasIndexWorkspace, AtlasIndexMobileSwitch } from './AtlasIndexWorkspace';
 import '../alpineExplore.css';
 
 type Section = 'rifugi' | 'bivacchi' | 'paesi';
@@ -123,7 +124,7 @@ export function AlpineExplorePage(){
         </label>
         <span className="cb-browse-count">{loaded?count:'…'} {nav.section}</span>
       </ExploreNavigation>
-      <main className={'cb-explore-workspace cb-explore-mobile-'+mobileTab}>
+      <AtlasIndexWorkspace mobileTab={mobileTab}>
         <section className="cb-explore-list" aria-label="Elenco dei luoghi">
           <div className="cb-explore-list-head">
             <label className="cb-explore-search"><span>Cerca per nome</span>
@@ -166,11 +167,8 @@ export function AlpineExplorePage(){
             </div>
           </aside>}
         </section>
-        <div className="cb-explore-mobile-switch" role="group" aria-label="Visualizzazione">
-          <button type="button" aria-pressed={mobileTab==='list'} onClick={()=>setMobileTab('list')}>Elenco</button>
-          <button type="button" aria-pressed={mobileTab==='map'} onClick={()=>setMobileTab('map')}>Mappa</button>
-        </div>
-      </main>
+        <AtlasIndexMobileSwitch mobileTab={mobileTab} onChange={setMobileTab}/>
+      </AtlasIndexWorkspace>
     </div>}
     <SiteFooter/>
   </div>;
