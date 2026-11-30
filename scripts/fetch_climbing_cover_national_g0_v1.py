@@ -285,13 +285,15 @@ def discover_site(site: dict, openverse_enabled: bool = True) -> dict:
         errors.append("commons:" + type(e).__name__)
     try:
         files, category, qid = wikidata_candidates(site["name"])
+        from_category = False
         if category and len(category) < 140 and not files:
             try:
                 files = commons_category_lookup(category)[:5]
+                from_category = True
             except (HTTPError, URLError, TimeoutError, OSError, ValueError) as e:
                 errors.append("commons-category:" + type(e).__name__)
         if files:
-            source = "wikidata-p18" if not category or files else "wikidata-p373-category"
+            source = "wikidata-p373-category" if from_category else "wikidata-p18"
             # Category results do NOT mean every photograph is the actual crag.
             add([p for row in commons_file_lookup(files)
                  if (p := commons_image(row, site["name"], source, qid=qid))])
