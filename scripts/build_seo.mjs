@@ -1091,7 +1091,7 @@ for (const route of routes) {
   page({
     path: `route/${route.slug}/`,
     title: `${title} · GPX e informazioni | Cima Becco`,
-    description: description.slice(0, 280),
+    description: mountainSeoDescription(description),
     image: image?.url || null,
     jsonLd: {
       '@context': 'https://schema.org',
