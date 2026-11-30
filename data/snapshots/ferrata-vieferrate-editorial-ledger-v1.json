@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "sourceDataset": "public/data/atlas/ferrata-vieferrate-historical-source-g0-v1.json",
   "sourceCount": 249,
-  "batchSize": 15,
+  "batchSize": 30,
   "statusDefinitions": {
     "published": "Ferrata G2 con identità e coordinate corroborate: dossier separato verificato dal quality gate",
     "linked": "Fonte riconciliata a dossier G2 già esistente: evitare duplicato",
@@ -951,6 +951,1611 @@
       "reviewEvidence": [
         "https://sferrati.com/it/vie-ferrate/ferrata-del-coglians"
       ]
+    },
+    "vieferrate:article:9d8219ff32a159b67a6b": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/87-alpi-giulie/135-mangart.html",
+      "checkedAt": "2026-11-30T04:10:43.115Z",
+      "canonicalId": "cb-ferrata-vf-0016",
+      "kind": "ferrata",
+      "slug": "via-ferrata-italiana-mangart",
+      "name": "Via ferrata Italiana al Mangart",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/87-alpi-giulie/135-mangart.html",
+          "note": "Relazione di origine: identità, tipologia e dati tecnici storici"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Via_Italiana_-_Mangart",
+          "note": "Identità e coordinate geografiche dichiarate da fonte esterna"
+        },
+        {
+          "url": "https://www.cai-fvg.it/sentieri-cai-fvg/settore-5-alpi-giulie/ferrata-via-italiana-al-monte-mangart/",
+          "note": "Confronto di identità, ambiente e percorso con fonte indipendente o relazione originale"
+        }
+      ],
+      "geo": {
+        "lat": 46.4455,
+        "lng": 13.6522,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Via_Italiana_-_Mangart",
+        "precisionNote": "Punto di inizio ferrata identificato dalla fonte cartografica esterna; non è una traccia né una verifica delle condizioni"
+      },
+      "editorial": {
+        "summary": "La Via Italiana al Mangart risale la parete settentrionale del massiccio nelle Alpi Giulie, tra detriti, rocce ripide e tratti protetti esposti.",
+        "ferrata": "Dalla base della parete settentrionale del Mangart la Via Italiana alterna traversi, gradini e risalite lungo un ambiente severo di alta montagna. I cavi e i pioli accompagnano la progressione fino al raccordo con la normale; l'eventuale ferrata slovena costituisce un itinerario distinto e non un prolungamento automatico della stessa via.",
+        "approach": "Il principale accesso italiano passa per i Laghi di Fusine e il Bivacco Nogara. Dal bivacco si risale verso la parete per raggiungere l'attacco della Via Italiana.",
+        "return": "L'uscita si ricongiunge al sentiero normale in prossimità del confine. Da qui è possibile raggiungere la cima del Mangart oppure rientrare lungo gli itinerari indicati, separati dalla parte attrezzata.",
+        "planning": "La quota e il terreno detritico impongono attenzione alle condizioni stagionali. Il collegamento con la Via Slovena richiede una scelta specifica e non è implicito nel percorso."
+      },
+      "facts": {
+        "originalGrade": "Moderatamente difficile",
+        "gradeScale": "Classificazione descrittiva originaria VieFerrate.it",
+        "equipment": [
+          "pioli",
+          "cavo metallico"
+        ],
+        "sourceDurationsMinutesByRole": {},
+        "sourceGainMetresByRole": {},
+        "provenance": {
+          "originalGrade": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/87-alpi-giulie/135-mangart.html",
+            "method": "reported",
+            "historical": true
+          },
+          "equipment": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/87-alpi-giulie/135-mangart.html",
+            "method": "reported",
+            "historical": true
+          },
+          "sourceDurationsMinutesByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/87-alpi-giulie/135-mangart.html",
+            "unit": "min",
+            "historical": true
+          },
+          "sourceGainMetresByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/87-alpi-giulie/135-mangart.html",
+            "unit": "m",
+            "historical": true
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/87-alpi-giulie/135-mangart.html",
+        "author": "VieFerrate.it e autore della relazione secondo la pagina originale",
+        "licenceNote": "Testo editoriale originale sui fatti della relazione VieFerrate.it, riuso dichiarato autorizzato dall'autore secondo Creative Commons; variante esatta da registrare. Nessuna fotografia, traccia GPX o testo di terzi riprodotto."
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:08adae63822895154135": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/liguria/47-alpi-liguri/319-artisti.html",
+      "checkedAt": "2026-11-30T04:10:43.115Z",
+      "canonicalId": "cb-ferrata-vf-0019",
+      "kind": "ferrata",
+      "slug": "via-ferrata-artisti-bric-agnellino",
+      "name": "Via ferrata degli Artisti al Bric dell’Agnellino",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/liguria/47-alpi-liguri/319-artisti.html",
+          "note": "Relazione di origine: identità, tipologia e dati tecnici storici"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Via_Ferrata_degli_Artisti",
+          "note": "Identità e coordinate geografiche dichiarate da fonte esterna"
+        }
+      ],
+      "geo": {
+        "lat": 44.2044,
+        "lng": 8.1915,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Via_Ferrata_degli_Artisti",
+        "precisionNote": "Punto di inizio ferrata identificato dalla fonte cartografica esterna; non è una traccia né una verifica delle condizioni"
+      },
+      "editorial": {
+        "summary": "La Ferrata degli Artisti supera il versante roccioso del Bric dell’Agnellino, sopra Magliolo nelle Alpi Liguri, tra passaggi verticali e ponti sospesi.",
+        "ferrata": "L'itinerario degli Artisti alterna placche, traversi e sezioni aeree su roccia, con un caratteristico ponte sospeso sopra un profondo salto. La progressione non è sempre uniforme: il carattere sportivo dei passaggi si combina con l'esposizione, per cui sono importanti una corretta gestione della longe e un passo sicuro.",
+        "approach": "Dalla zona di Magliolo si raggiunge il sentiero di accesso verso le pareti del Bric dell'Agnellino. La relazione storica considera circa tre quarti d'ora di avvicinamento.",
+        "return": "Dall'uscita superiore si utilizzano i sentieri del versante per scendere verso il punto di partenza. Il ritorno si svolge prevalentemente su terreno escursionistico, distinto dalla ferrata.",
+        "planning": "L'itinerario richiede indicativamente tre ore di progressione attrezzata e altre due ore per la discesa, oltre all'avvicinamento; questi tempi variano con affollamento ed esperienza."
+      },
+      "facts": {
+        "originalGrade": "Moderatamente difficile",
+        "gradeScale": "Classificazione descrittiva originaria VieFerrate.it",
+        "equipment": [
+          "pioli",
+          "gradini metallici",
+          "ponte sospeso"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "approach": 45,
+          "descent": 120,
+          "technical_section": 180
+        },
+        "sourceGainMetresByRole": {},
+        "provenance": {
+          "originalGrade": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/liguria/47-alpi-liguri/319-artisti.html",
+            "method": "reported",
+            "historical": true
+          },
+          "equipment": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/liguria/47-alpi-liguri/319-artisti.html",
+            "method": "reported",
+            "historical": true
+          },
+          "sourceDurationsMinutesByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/liguria/47-alpi-liguri/319-artisti.html",
+            "unit": "min",
+            "historical": true
+          },
+          "sourceGainMetresByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/liguria/47-alpi-liguri/319-artisti.html",
+            "unit": "m",
+            "historical": true
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/liguria/47-alpi-liguri/319-artisti.html",
+        "author": "VieFerrate.it e autore della relazione secondo la pagina originale",
+        "licenceNote": "Testo editoriale originale sui fatti della relazione VieFerrate.it, riuso dichiarato autorizzato dall'autore secondo Creative Commons; variante esatta da registrare. Nessuna fotografia, traccia GPX o testo di terzi riprodotto."
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:a2afd25c03833698cad3": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/125-valchiavenna/423-gianni-succetti.html",
+      "checkedAt": "2026-11-30T04:10:43.115Z",
+      "canonicalId": "cb-ferrata-vf-0020",
+      "kind": "ferrata",
+      "slug": "via-ferrata-gianni-succetti-mese",
+      "name": "Via ferrata Gianni Succetti alle Placche di Mese",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/lombardia/125-valchiavenna/423-gianni-succetti.html",
+          "note": "Relazione di origine: identità, tipologia e dati tecnici storici"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Succetti",
+          "note": "Identità e coordinate geografiche dichiarate da fonte esterna"
+        }
+      ],
+      "geo": {
+        "lat": 46.3075,
+        "lng": 9.3787,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Succetti",
+        "precisionNote": "Punto di inizio ferrata identificato dalla fonte cartografica esterna; non è una traccia né una verifica delle condizioni"
+      },
+      "editorial": {
+        "summary": "Breve ferrata sulle placche sopra Mese, in Valchiavenna, caratterizzata da roccia compatta, passaggi continui e forte esposizione.",
+        "ferrata": "La via Gianni Succetti supera una successione di placche ripide con cavo di sicurezza e passaggi che richiedono precisione nell'uso degli appoggi. Il dislivello limitato può trarre in inganno: l'itinerario mantiene un carattere tecnico ed esposto, soprattutto nei traversi e sulle sezioni più lisce.",
+        "approach": "Dal centro di Mese si seguono le indicazioni verso il campo sportivo e il sentiero che raggiunge la base delle placche. L'attacco è vicino all'abitato, ma va individuato sul terreno.",
+        "return": "Dopo l'uscita sommitale si scende per un sentiero di collegamento che ritorna verso Mese. La discesa non si svolge lungo la linea attrezzata.",
+        "planning": "La relazione considera circa cinquanta minuti sulla ferrata e un'uscita complessiva breve, senza ridurre la valutazione dell'impegno alla sola durata."
+      },
+      "facts": {
+        "originalGrade": "Moderatamente difficile",
+        "gradeScale": "Classificazione descrittiva originaria VieFerrate.it",
+        "equipment": [],
+        "sourceDurationsMinutesByRole": {
+          "technical_section": 50
+        },
+        "sourceGainMetresByRole": {},
+        "provenance": {
+          "originalGrade": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/125-valchiavenna/423-gianni-succetti.html",
+            "method": "reported",
+            "historical": true
+          },
+          "equipment": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/125-valchiavenna/423-gianni-succetti.html",
+            "method": "reported",
+            "historical": true
+          },
+          "sourceDurationsMinutesByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/125-valchiavenna/423-gianni-succetti.html",
+            "unit": "min",
+            "historical": true
+          },
+          "sourceGainMetresByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/125-valchiavenna/423-gianni-succetti.html",
+            "unit": "m",
+            "historical": true
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/125-valchiavenna/423-gianni-succetti.html",
+        "author": "VieFerrate.it e autore della relazione secondo la pagina originale",
+        "licenceNote": "Testo editoriale originale sui fatti della relazione VieFerrate.it, riuso dichiarato autorizzato dall'autore secondo Creative Commons; variante esatta da registrare. Nessuna fotografia, traccia GPX o testo di terzi riprodotto."
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:2c11cbd9cf342eed403e": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/50-orobie-valtellinesi/162-cuore-alla-croce.html",
+      "checkedAt": "2026-11-30T04:10:43.115Z",
+      "canonicalId": "cb-ferrata-vf-0022",
+      "kind": "ferrata",
+      "slug": "via-ferrata-cuore-alla-croce-palabione",
+      "name": "Via ferrata del Cuore alla Croce al Palabione",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/lombardia/50-orobie-valtellinesi/162-cuore-alla-croce.html",
+          "note": "Relazione di origine: identità, tipologia e dati tecnici storici"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Cuore_alla_Croce_v_Palabione",
+          "note": "Identità e coordinate geografiche dichiarate da fonte esterna"
+        },
+        {
+          "url": "https://www.caiaprica.com/ferrata.htm",
+          "note": "Confronto di identità, ambiente e percorso con fonte indipendente o relazione originale"
+        }
+      ],
+      "geo": {
+        "lat": 46.1254,
+        "lng": 10.1686,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Cuore_alla_Croce_v_Palabione",
+        "precisionNote": "Punto di inizio ferrata identificato dalla fonte cartografica esterna; non è una traccia né una verifica delle condizioni"
+      },
+      "editorial": {
+        "summary": "Ferrata del Cuore alla Croce sul versante del Palabione, sopra Aprica, con tratto attrezzato breve inserito in una salita più lunga.",
+        "ferrata": "Il percorso del Cuore alla Croce sale una breve porzione rocciosa del Palabione con tratti protetti da cavo. La parte tecnica resta relativamente contenuta rispetto all'impegno del giro, che richiede di superare un dislivello importante prima di raggiungere la zona sommitale.",
+        "approach": "Da Aprica si sale verso il settore del Palabione e del lago omonimo. I collegamenti e le eventuali risalite meccaniche modificano sensibilmente il tempo necessario a raggiungere la ferrata.",
+        "return": "Dopo l'uscita in quota si utilizzano i sentieri della zona del Palabione per tornare verso Aprica. Le opzioni di discesa dipendono dal punto effettivo di partenza.",
+        "planning": "Il dislivello tecnico storico indicato è di circa 150 metri, distinto dagli oltre mille metri di salita dell'escursione completa riportata dalla relazione."
+      },
+      "facts": {
+        "originalGrade": "Facile",
+        "gradeScale": "Classificazione descrittiva originaria VieFerrate.it",
+        "equipment": [
+          "cavo metallico"
+        ],
+        "sourceDurationsMinutesByRole": {},
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": 150,
+          "wholeTourGainM": 1150
+        },
+        "provenance": {
+          "originalGrade": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/50-orobie-valtellinesi/162-cuore-alla-croce.html",
+            "method": "reported",
+            "historical": true
+          },
+          "equipment": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/50-orobie-valtellinesi/162-cuore-alla-croce.html",
+            "method": "reported",
+            "historical": true
+          },
+          "sourceDurationsMinutesByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/50-orobie-valtellinesi/162-cuore-alla-croce.html",
+            "unit": "min",
+            "historical": true
+          },
+          "sourceGainMetresByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/50-orobie-valtellinesi/162-cuore-alla-croce.html",
+            "unit": "m",
+            "historical": true
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/50-orobie-valtellinesi/162-cuore-alla-croce.html",
+        "author": "VieFerrate.it e autore della relazione secondo la pagina originale",
+        "licenceNote": "Testo editoriale originale sui fatti della relazione VieFerrate.it, riuso dichiarato autorizzato dall'autore secondo Creative Commons; variante esatta da registrare. Nessuna fotografia, traccia GPX o testo di terzi riprodotto."
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:f9e3e4ed44c88980ab9f": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/51-monti-del-garda/29-spigolo-bandiera.html",
+      "checkedAt": "2026-11-30T04:10:43.115Z",
+      "canonicalId": "cb-ferrata-vf-0024",
+      "kind": "ferrata",
+      "slug": "via-ferrata-spigolo-della-bandiera",
+      "name": "Via ferrata Spigolo della Bandiera",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/lombardia/51-monti-del-garda/29-spigolo-bandiera.html",
+          "note": "Relazione di origine: identità, tipologia e dati tecnici storici"
+        },
+        {
+          "url": "https://www.google.it/maps/place/45%C2%B038'54.3%22N+10%C2%B032'41.0%22E/@45.64842,10.5425313,17z/data=!3m1!4b1!4m5!3m4!1s0x0:0x0!8m2!3d45.64842!4d10.54472?hl=en",
+          "note": "Coordinata d'area indicata dall'autore, non attacco"
+        },
+        {
+          "url": "https://sferrati.com/it/vie-ferrate/ferrata-spigolo-della-bandiera",
+          "note": "Confronto di identità, ambiente e percorso con fonte indipendente o relazione originale"
+        }
+      ],
+      "geo": {
+        "lat": 45.64842,
+        "lng": 10.54472,
+        "role": "ferrata_reference",
+        "method": "reported",
+        "sourceUrl": "https://www.google.it/maps/place/45%C2%B038'54.3%22N+10%C2%B032'41.0%22E/@45.64842,10.5425313,17z/data=!3m1!4b1!4m5!3m4!1s0x0:0x0!8m2!3d45.64842!4d10.54472?hl=en",
+        "precisionNote": "Punto di riferimento geografico indicato nella relazione originale; non identifica l'attacco tecnico né un itinerario percorribile"
+      },
+      "editorial": {
+        "summary": "Spigolo della Bandiera, breve ferrata sulla roccia del Monte Spino sopra il Lago di Garda, con un passaggio più impegnativo su spigolo.",
+        "ferrata": "Lo Spigolo della Bandiera supera un evidente risalto roccioso lungo il fianco del Monte Spino. Il tracciato attrezzato è relativamente breve ma presenta una sezione più verticale che richiede attenzione, in particolare nel passaggio sullo spigolo e negli appoggi sulla roccia.",
+        "approach": "Dalla zona di Gardone Riviera si risale verso i sentieri del Monte Spino e il Rifugio Pirlo. L'accesso alla ferrata si raggiunge seguendo i collegamenti locali; il riferimento cartografico è soltanto indicativo dell'area.",
+        "return": "L'uscita si collega ai sentieri del Monte Spino e alla zona del Rifugio Pirlo, da cui si torna al punto di partenza per la variante prescelta.",
+        "planning": "La sezione attrezzata dura circa mezz'ora nella descrizione storica, oltre a un avvicinamento e un rientro di circa un'ora ciascuno."
+      },
+      "facts": {
+        "originalGrade": "Moderatamente difficile, con un tratto molto difficile",
+        "gradeScale": "Classificazione descrittiva originaria VieFerrate.it",
+        "equipment": [
+          "cavo metallico",
+          "gradini metallici"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "approach": 70,
+          "descent": 70,
+          "technical_section": 30
+        },
+        "sourceGainMetresByRole": {},
+        "provenance": {
+          "originalGrade": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/51-monti-del-garda/29-spigolo-bandiera.html",
+            "method": "reported",
+            "historical": true
+          },
+          "equipment": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/51-monti-del-garda/29-spigolo-bandiera.html",
+            "method": "reported",
+            "historical": true
+          },
+          "sourceDurationsMinutesByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/51-monti-del-garda/29-spigolo-bandiera.html",
+            "unit": "min",
+            "historical": true
+          },
+          "sourceGainMetresByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/51-monti-del-garda/29-spigolo-bandiera.html",
+            "unit": "m",
+            "historical": true
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/51-monti-del-garda/29-spigolo-bandiera.html",
+        "author": "VieFerrate.it e autore della relazione secondo la pagina originale",
+        "licenceNote": "Testo editoriale originale sui fatti della relazione VieFerrate.it, riuso dichiarato autorizzato dall'autore secondo Creative Commons; variante esatta da registrare. Nessuna fotografia, traccia GPX o testo di terzi riprodotto."
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:667871465c67d4ae32ba": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/52-alpi-orobie/30-pizzo-del-becco.html",
+      "checkedAt": "2026-11-30T04:10:43.115Z",
+      "canonicalId": "cb-ferrata-vf-0029",
+      "kind": "ferrata",
+      "slug": "via-ferrata-pizzo-del-becco",
+      "name": "Via ferrata del Pizzo del Becco",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/lombardia/52-alpi-orobie/30-pizzo-del-becco.html",
+          "note": "Relazione di origine: identità, tipologia e dati tecnici storici"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Pizzo_del_Becco",
+          "note": "Identità e coordinate geografiche dichiarate da fonte esterna"
+        }
+      ],
+      "geo": {
+        "lat": 46.0007,
+        "lng": 9.8176,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Pizzo_del_Becco",
+        "precisionNote": "Punto di inizio ferrata identificato dalla fonte cartografica esterna; non è una traccia né una verifica delle condizioni"
+      },
+      "editorial": {
+        "summary": "Breve tratto attrezzato nei pressi del Pizzo del Becco, sopra i Laghi Gemelli nelle Orobie bergamasche, inserito in una salita di quota.",
+        "ferrata": "La parte attrezzata del Pizzo del Becco supera un ripido risalto roccioso con catene e pioli. Il tratto tecnico ha sviluppo ridotto, mentre la prosecuzione verso la sommità e gli eventuali passaggi di cresta richiedono attenzione al terreno esposto anche fuori dalle protezioni metalliche.",
+        "approach": "L'itinerario di accesso raggiunge il Rifugio Laghi Gemelli e poi risale verso il Pizzo del Becco. Il punto di attacco si trova sopra il sistema dei laghi, lontano dai parcheggi di fondovalle.",
+        "return": "Dalla cima si scende lungo gli itinerari segnalati verso i Laghi Gemelli, senza confondere la discesa escursionistica con il breve tratto attrezzato.",
+        "planning": "La relazione storica distingue venti minuti di ferrata e circa settanta metri di dislivello tecnico dal percorso escursionistico più esteso."
+      },
+      "facts": {
+        "originalGrade": "Facile",
+        "gradeScale": "Classificazione descrittiva originaria VieFerrate.it",
+        "equipment": [
+          "catene",
+          "pioli"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "technical_section": 20,
+          "whole_tour": 120
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": 70,
+          "wholeTourGainM": 500
+        },
+        "provenance": {
+          "originalGrade": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/52-alpi-orobie/30-pizzo-del-becco.html",
+            "method": "reported",
+            "historical": true
+          },
+          "equipment": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/52-alpi-orobie/30-pizzo-del-becco.html",
+            "method": "reported",
+            "historical": true
+          },
+          "sourceDurationsMinutesByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/52-alpi-orobie/30-pizzo-del-becco.html",
+            "unit": "min",
+            "historical": true
+          },
+          "sourceGainMetresByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/52-alpi-orobie/30-pizzo-del-becco.html",
+            "unit": "m",
+            "historical": true
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/52-alpi-orobie/30-pizzo-del-becco.html",
+        "author": "VieFerrate.it e autore della relazione secondo la pagina originale",
+        "licenceNote": "Testo editoriale originale sui fatti della relazione VieFerrate.it, riuso dichiarato autorizzato dall'autore secondo Creative Commons; variante esatta da registrare. Nessuna fotografia, traccia GPX o testo di terzi riprodotto."
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:d1e07f61996d1dce2ab6": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/52-alpi-orobie/339-anticima-alben.html",
+      "checkedAt": "2026-11-30T04:10:43.115Z",
+      "canonicalId": "cb-ferrata-vf-0030",
+      "kind": "ferrata",
+      "slug": "via-ferrata-maurizio-monte-alben",
+      "name": "Via ferrata Maurizio alla Cima Croce del Monte Alben",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/lombardia/52-alpi-orobie/339-anticima-alben.html",
+          "note": "Relazione di origine: identità, tipologia e dati tecnici storici"
+        },
+        {
+          "url": "https://viapeaks.com/via/maurizio-al-monte-alben-bergamo",
+          "note": "Identità e coordinate geografiche dichiarate da fonte esterna"
+        },
+        {
+          "url": "https://www.visitbrembo.it/itinerario/ferrata-maurizio/",
+          "note": "Confronto di identità, ambiente e percorso con fonte indipendente o relazione originale"
+        }
+      ],
+      "geo": {
+        "lat": 45.8769,
+        "lng": 9.7791,
+        "role": "ferrata_reference",
+        "method": "reported",
+        "sourceUrl": "https://viapeaks.com/via/maurizio-al-monte-alben-bergamo",
+        "precisionNote": "Coordinata riferita all'area della ferrata, non all'attacco tecnico"
+      },
+      "editorial": {
+        "summary": "La Ferrata Maurizio percorre torri e pareti calcaree del gruppo del Monte Alben, sopra la Conca dell’Alben, con progressione verticale ed esposta.",
+        "ferrata": "La Ferrata Maurizio risale il fianco del Monte Croce attraverso un alternarsi di placche, pareti e brevi tratti di cresta. Le sezioni attrezzate richiedono continuità di movimento e attenzione all'esposizione; la salita al Monte Alben resta un prolungamento distinto rispetto alla sola ferrata.",
+        "approach": "L'accesso abituale passa per la Conca dell'Alben nel territorio di Oltre il Colle e conduce verso il piede della parete. Il punto geografico qui riportato identifica l'area della via, non l'attacco tecnico.",
+        "return": "Dall'uscita presso la Cima Croce si prosegue sui sentieri dell'area sommitale verso la Conca dell'Alben oppure lungo le varianti che interessano il Monte Alben.",
+        "planning": "Il Comune di Oltre il Colle ha comunicato la riapertura dopo lavori di ripristino nel 2026. Le condizioni sul terreno richiedono comunque una verifica aggiornata."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [
+          "cavo metallico",
+          "gradini metallici"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "approach": 20,
+          "technical_section": 120
+        },
+        "sourceGainMetresByRole": {},
+        "provenance": {
+          "originalGrade": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/52-alpi-orobie/339-anticima-alben.html",
+            "method": "reported",
+            "historical": true
+          },
+          "equipment": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/52-alpi-orobie/339-anticima-alben.html",
+            "method": "reported",
+            "historical": true
+          },
+          "sourceDurationsMinutesByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/52-alpi-orobie/339-anticima-alben.html",
+            "unit": "min",
+            "historical": true
+          },
+          "sourceGainMetresByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/52-alpi-orobie/339-anticima-alben.html",
+            "unit": "m",
+            "historical": true
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/52-alpi-orobie/339-anticima-alben.html",
+        "author": "VieFerrate.it e autore della relazione secondo la pagina originale",
+        "licenceNote": "Testo editoriale originale sui fatti della relazione VieFerrate.it, riuso dichiarato autorizzato dall'autore secondo Creative Commons; variante esatta da registrare. Nessuna fotografia, traccia GPX o testo di terzi riprodotto."
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:f7ef9f52b8ea5dc98009": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/52-alpi-orobie/422-monte-ocone.html",
+      "checkedAt": "2026-11-30T04:10:43.115Z",
+      "canonicalId": "cb-ferrata-vf-0031",
+      "kind": "ferrata",
+      "slug": "via-ferrata-monte-ocone",
+      "name": "Via ferrata del Monte Ocone",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/lombardia/52-alpi-orobie/422-monte-ocone.html",
+          "note": "Relazione di origine: identità, tipologia e dati tecnici storici"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Ferrata_Monte_Ocone",
+          "note": "Identità e coordinate geografiche dichiarate da fonte esterna"
+        },
+        {
+          "url": "https://www.traillovers.it/2026/05/17/ferrata-monte-ocone-e-cresta-per-la-vera-vetta-del-monte-ocone/",
+          "note": "Confronto di identità, ambiente e percorso con fonte indipendente o relazione originale"
+        }
+      ],
+      "geo": {
+        "lat": 45.8221,
+        "lng": 9.4789,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Monte_Ocone",
+        "precisionNote": "Punto di inizio ferrata identificato dalla fonte cartografica esterna; non è una traccia né una verifica delle condizioni"
+      },
+      "editorial": {
+        "summary": "Ferrata articolata sulle torri rocciose del Monte Ocone, in Valle Imagna, con più salti verticali e progressione lungo una cresta.",
+        "ferrata": "La ferrata del Monte Ocone supera una successione di risalti rocciosi, torri e tratti di raccordo su cresta. Alcuni passaggi sono verticali e fisicamente impegnativi; la prosecuzione sulla dorsale richiede di muoversi anche fuori dalla sezione attrezzata.",
+        "approach": "L'accesso avviene dalla strada tra Valsecca e Costa Valle Imagna, in prossimità delle indicazioni per la ferrata. Un breve sentiero conduce dalla strada al primo tratto attrezzato.",
+        "return": "Dall'uscita in alto si rientra lungo i sentieri del Monte Ocone verso la viabilità di partenza; la cresta può allungare il percorso rispetto alla sola via attrezzata.",
+        "planning": "La relazione storica indica un dislivello complessivo vicino a cinquecento metri, differente da quello della sola porzione tecnica."
+      },
+      "facts": {
+        "originalGrade": "Difficile",
+        "gradeScale": "Classificazione descrittiva originaria VieFerrate.it",
+        "equipment": [
+          "catene",
+          "pioli",
+          "gradini metallici"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "approach": 20,
+          "descent": 75
+        },
+        "sourceGainMetresByRole": {
+          "wholeTourGainM": 500
+        },
+        "provenance": {
+          "originalGrade": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/52-alpi-orobie/422-monte-ocone.html",
+            "method": "reported",
+            "historical": true
+          },
+          "equipment": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/52-alpi-orobie/422-monte-ocone.html",
+            "method": "reported",
+            "historical": true
+          },
+          "sourceDurationsMinutesByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/52-alpi-orobie/422-monte-ocone.html",
+            "unit": "min",
+            "historical": true
+          },
+          "sourceGainMetresByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/52-alpi-orobie/422-monte-ocone.html",
+            "unit": "m",
+            "historical": true
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/52-alpi-orobie/422-monte-ocone.html",
+        "author": "VieFerrate.it e autore della relazione secondo la pagina originale",
+        "licenceNote": "Testo editoriale originale sui fatti della relazione VieFerrate.it, riuso dichiarato autorizzato dall'autore secondo Creative Commons; variante esatta da registrare. Nessuna fotografia, traccia GPX o testo di terzi riprodotto."
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:2d5906ca683d409e34af": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/53-gruppo-adamello/102-fiori.html",
+      "checkedAt": "2026-11-30T04:10:43.115Z",
+      "canonicalId": "cb-ferrata-vf-0033",
+      "kind": "equipped_trail",
+      "slug": "sentiero-attrezzato-dei-fiori-tonale",
+      "name": "Sentiero attrezzato dei Fiori al Tonale",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/lombardia/53-gruppo-adamello/102-fiori.html",
+          "note": "Relazione di origine: identità, tipologia e dati tecnici storici"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Sentiero_dei_Fiori_al_Tonale",
+          "note": "Identità e coordinate geografiche dichiarate da fonte esterna"
+        },
+        {
+          "url": "https://www.pontedilegnotonale.com/it/bike-hike-area/impianti/",
+          "note": "Confronto di identità, ambiente e percorso con fonte indipendente o relazione originale"
+        }
+      ],
+      "geo": {
+        "lat": 46.2205,
+        "lng": 10.5689,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Sentiero_dei_Fiori_al_Tonale",
+        "precisionNote": "Punto di inizio ferrata identificato dalla fonte cartografica esterna; non è una traccia né una verifica delle condizioni"
+      },
+      "editorial": {
+        "summary": "Sentiero attrezzato d'alta quota tra Passo Castellaccio e Passo Lagoscuro, con gallerie e passerelle della Grande Guerra nel gruppo dell’Adamello.",
+        "ferrata": "Il Sentiero dei Fiori attraversa un sistema di creste e postazioni storiche attorno ai tremila metri di quota. Tratti su cengia, gallerie e passerelle sospese alternano passaggi rocciosi e terreno alpino. La quota e il lungo sviluppo del percorso pesano quanto la difficoltà dei singoli punti attrezzati.",
+        "approach": "L'avvicinamento abituale sfrutta gli impianti dal Passo Tonale verso Passo Paradiso e il settore di Passo Castellaccio, da cui si raggiungono i primi camminamenti attrezzati.",
+        "return": "Il rientro si organizza lungo le varianti in direzione Passo Lagoscuro, Passo Presena e Passo Paradiso, facendo attenzione alle modalità stagionali degli impianti.",
+        "planning": "Dopo l'incendio del giugno 2026 e i lavori di ripristino, il percorso è stato riaperto il 3 luglio 2026. Il senso unico orario disposto per agosto non costituisce una regola annuale permanente."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [
+          "cavo metallico",
+          "gradini metallici",
+          "gallerie"
+        ],
+        "sourceDurationsMinutesByRole": {},
+        "sourceGainMetresByRole": {},
+        "provenance": {
+          "originalGrade": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/53-gruppo-adamello/102-fiori.html",
+            "method": "reported",
+            "historical": true
+          },
+          "equipment": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/53-gruppo-adamello/102-fiori.html",
+            "method": "reported",
+            "historical": true
+          },
+          "sourceDurationsMinutesByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/53-gruppo-adamello/102-fiori.html",
+            "unit": "min",
+            "historical": true
+          },
+          "sourceGainMetresByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/53-gruppo-adamello/102-fiori.html",
+            "unit": "m",
+            "historical": true
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/53-gruppo-adamello/102-fiori.html",
+        "author": "VieFerrate.it e autore della relazione secondo la pagina originale",
+        "licenceNote": "Testo editoriale originale sui fatti della relazione VieFerrate.it, riuso dichiarato autorizzato dall'autore secondo Creative Commons; variante esatta da registrare. Nessuna fotografia, traccia GPX o testo di terzi riprodotto."
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:a1b0eb35e92cd25b0dde": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/53-gruppo-adamello/118-erminio-arosio.html",
+      "checkedAt": "2026-11-30T04:10:43.115Z",
+      "canonicalId": "cb-ferrata-vf-0034",
+      "kind": "ferrata",
+      "slug": "via-ferrata-erminio-arosio-corno-grevo",
+      "name": "Via ferrata Erminio Arosio al Corno di Grevo",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/lombardia/53-gruppo-adamello/118-erminio-arosio.html",
+          "note": "Relazione di origine: identità, tipologia e dati tecnici storici"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Ferrata_Erminio_Arosio_-_Corno_di_Grevo",
+          "note": "Identità e coordinate geografiche dichiarate da fonte esterna"
+        }
+      ],
+      "geo": {
+        "lat": 46.0779,
+        "lng": 10.4997,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Erminio_Arosio_-_Corno_di_Grevo",
+        "precisionNote": "Punto di inizio ferrata identificato dalla fonte cartografica esterna; non è una traccia né una verifica delle condizioni"
+      },
+      "editorial": {
+        "summary": "Ferrata impegnativa al Corno di Grevo nel gruppo dell'Adamello, con avvicinamento dalla Val Adamè e passaggi verticali in ambiente alpino.",
+        "ferrata": "La via Erminio Arosio guadagna quota lungo la parete del Corno di Grevo su un tracciato attrezzato che alterna passaggi atletici ed esposizione. I raccordi su terreno roccioso e la lunghezza della giornata rendono essenziale distinguere l'impegno complessivo dalle difficoltà del solo tratto metallico.",
+        "approach": "Da Malga Lincino si risale la Val Adamè tramite le Scale dell'Adamè, in direzione del Rifugio CAI Lissone. Da qui si raggiunge la base del Corno di Grevo e l'attacco della ferrata.",
+        "return": "Dalla parte sommitale si utilizzano i collegamenti alpini verso la Val Adamè e il Rifugio Lissone, con una lunga discesa su sentieri e terreno detritico.",
+        "planning": "La relazione storica indica circa un'ora e cinquanta di avvicinamento e oltre due ore per il rientro, oltre al tempo necessario per la parte attrezzata."
+      },
+      "facts": {
+        "originalGrade": "Difficile",
+        "gradeScale": "Classificazione descrittiva originaria VieFerrate.it",
+        "equipment": [
+          "pioli",
+          "cavo metallico",
+          "gradini metallici"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "approach": 110,
+          "descent": 150
+        },
+        "sourceGainMetresByRole": {},
+        "provenance": {
+          "originalGrade": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/53-gruppo-adamello/118-erminio-arosio.html",
+            "method": "reported",
+            "historical": true
+          },
+          "equipment": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/53-gruppo-adamello/118-erminio-arosio.html",
+            "method": "reported",
+            "historical": true
+          },
+          "sourceDurationsMinutesByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/53-gruppo-adamello/118-erminio-arosio.html",
+            "unit": "min",
+            "historical": true
+          },
+          "sourceGainMetresByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/53-gruppo-adamello/118-erminio-arosio.html",
+            "unit": "m",
+            "historical": true
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/53-gruppo-adamello/118-erminio-arosio.html",
+        "author": "VieFerrate.it e autore della relazione secondo la pagina originale",
+        "licenceNote": "Testo editoriale originale sui fatti della relazione VieFerrate.it, riuso dichiarato autorizzato dall'autore secondo Creative Commons; variante esatta da registrare. Nessuna fotografia, traccia GPX o testo di terzi riprodotto."
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:b6e84fa0740378172373": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/153-nasego.html",
+      "checkedAt": "2026-11-30T04:10:43.115Z",
+      "canonicalId": "cb-ferrata-vf-0036",
+      "kind": "ferrata",
+      "slug": "via-ferrata-nasego-corna-savallo",
+      "name": "Via ferrata Nasego alla Corna di Savallo",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/153-nasego.html",
+          "note": "Relazione di origine: identità, tipologia e dati tecnici storici"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Nasego",
+          "note": "Identità e coordinate geografiche dichiarate da fonte esterna"
+        },
+        {
+          "url": "https://www.visitvalletrompia.it/esperienze/attivita/sport-e-natura/climbing-vie-ferrate/via-ferrata-nasego/",
+          "note": "Confronto di identità, ambiente e percorso con fonte indipendente o relazione originale"
+        }
+      ],
+      "geo": {
+        "lat": 45.7136,
+        "lng": 10.3148,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Nasego",
+        "precisionNote": "Punto di inizio ferrata identificato dalla fonte cartografica esterna; non è una traccia né una verifica delle condizioni"
+      },
+      "editorial": {
+        "summary": "Ferrata sulla Corna di Savallo presso Lodrino, nelle Prealpi Bresciane, con passaggi su calcare e collegamenti fra la parete e la sommità.",
+        "ferrata": "La ferrata Nasego supera una parete calcarea articolata in tratti verticali, brevi traversi e collegamenti su roccia. Alcuni passaggi richiedono forza e precisione negli appoggi; la conclusione della salita avvicina ai sentieri panoramici della Corna di Savallo.",
+        "approach": "La località di riferimento si trova nel territorio di Casto, verso la Corna di Savallo. Dalla strada e dai sentieri locali si raggiunge il settore attrezzato seguendo la segnaletica presente.",
+        "return": "Il ritorno si compie lungo i sentieri del versante che scendono verso gli accessi della Corna di Savallo, con tempi variabili secondo il punto di partenza.",
+        "planning": "L'avvicinamento storico è breve, ma i tempi del giro completo dipendono dalla scelta dei collegamenti e delle eventuali varianti."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [],
+        "sourceDurationsMinutesByRole": {
+          "approach": 20,
+          "descent": 45
+        },
+        "sourceGainMetresByRole": {},
+        "provenance": {
+          "originalGrade": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/153-nasego.html",
+            "method": "reported",
+            "historical": true
+          },
+          "equipment": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/153-nasego.html",
+            "method": "reported",
+            "historical": true
+          },
+          "sourceDurationsMinutesByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/153-nasego.html",
+            "unit": "min",
+            "historical": true
+          },
+          "sourceGainMetresByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/153-nasego.html",
+            "unit": "m",
+            "historical": true
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/153-nasego.html",
+        "author": "VieFerrate.it e autore della relazione secondo la pagina originale",
+        "licenceNote": "Testo editoriale originale sui fatti della relazione VieFerrate.it, riuso dichiarato autorizzato dall'autore secondo Creative Commons; variante esatta da registrare. Nessuna fotografia, traccia GPX o testo di terzi riprodotto."
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:73ca97e243ff15b91fa2": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/16-punta-almana.html",
+      "checkedAt": "2026-11-30T04:10:43.115Z",
+      "canonicalId": "cb-ferrata-vf-0037",
+      "kind": "equipped_trail",
+      "slug": "sentiero-attrezzato-filippo-benedetti-punta-almana",
+      "name": "Sentiero attrezzato Filippo Benedetti a Punta Almana",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/16-punta-almana.html",
+          "note": "Relazione di origine: identità, tipologia e dati tecnici storici"
+        },
+        {
+          "url": "https://www.google.it/maps/place/45%C2%B042'34.5%22N+10%C2%B007'48.1%22E/@45.7096995,10.130119,17z/data=!4m5!3m4!1s0x0:0x0!8m2!3d45.70958!4d10.13004?hl=en",
+          "note": "Coordinata d'area indicata dall'autore, non attacco"
+        },
+        {
+          "url": "https://visitlakeiseo.info/sport-e-natura/ferrata-punta-almana/",
+          "note": "Confronto di identità, ambiente e percorso con fonte indipendente o relazione originale"
+        }
+      ],
+      "geo": {
+        "lat": 45.70958,
+        "lng": 10.13004,
+        "role": "ferrata_reference",
+        "method": "reported",
+        "sourceUrl": "https://www.google.it/maps/place/45%C2%B042'34.5%22N+10%C2%B007'48.1%22E/@45.7096995,10.130119,17z/data=!4m5!3m4!1s0x0:0x0!8m2!3d45.70958!4d10.13004?hl=en",
+        "precisionNote": "Punto di riferimento geografico indicato nella relazione originale; non identifica l'attacco tecnico né un itinerario percorribile"
+      },
+      "editorial": {
+        "summary": "Sentiero attrezzato che attraversa il versante roccioso di Punta Almana sopra Sale Marasino e il Lago d’Iseo, tra cenge e brevi risalti.",
+        "ferrata": "Il sentiero Filippo Benedetti segue una linea panoramica sul fianco di Punta Almana. Brevi protezioni metalliche aiutano lungo i passaggi più esposti, alternati a terreno escursionistico su roccia e sentieri ripidi. La presenza di una via attrezzata non elimina la necessità di passo sicuro.",
+        "approach": "L'accesso tradizionale avviene dalla zona di Portole, sopra Sale Marasino, percorrendo i sentieri diretti alle pendici di Punta Almana. Il punto cartografico è un riferimento dell'area, non l'attacco dichiarato della ferrata.",
+        "return": "L'uscita permette di scegliere i sentieri della Forcella di Sale e i collegamenti verso Portole, secondo la variante e il dislivello previsti.",
+        "planning": "La fonte storica distingue una sezione attrezzata relativamente breve da un rientro escursionistico più lungo."
+      },
+      "facts": {
+        "originalGrade": "Facile",
+        "gradeScale": "Classificazione descrittiva originaria VieFerrate.it",
+        "equipment": [],
+        "sourceDurationsMinutesByRole": {
+          "descent": 90
+        },
+        "sourceGainMetresByRole": {},
+        "provenance": {
+          "originalGrade": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/16-punta-almana.html",
+            "method": "reported",
+            "historical": true
+          },
+          "equipment": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/16-punta-almana.html",
+            "method": "reported",
+            "historical": true
+          },
+          "sourceDurationsMinutesByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/16-punta-almana.html",
+            "unit": "min",
+            "historical": true
+          },
+          "sourceGainMetresByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/16-punta-almana.html",
+            "unit": "m",
+            "historical": true
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/16-punta-almana.html",
+        "author": "VieFerrate.it e autore della relazione secondo la pagina originale",
+        "licenceNote": "Testo editoriale originale sui fatti della relazione VieFerrate.it, riuso dichiarato autorizzato dall'autore secondo Creative Commons; variante esatta da registrare. Nessuna fotografia, traccia GPX o testo di terzi riprodotto."
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:1f788739960a401c5c1e": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/218-trentapassi.html",
+      "checkedAt": "2026-11-30T04:10:43.115Z",
+      "canonicalId": "cb-ferrata-vf-0038",
+      "kind": "ferrata",
+      "slug": "via-ferrata-corna-trentapassi",
+      "name": "Via ferrata della Corna Trentapassi",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/218-trentapassi.html",
+          "note": "Relazione di origine: identità, tipologia e dati tecnici storici"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Corno_Trentapassi",
+          "note": "Identità e coordinate geografiche dichiarate da fonte esterna"
+        },
+        {
+          "url": "https://visitlakeiseo.info/sport-e-natura/ferrata-da-toline-alla-corna-trentapassi/",
+          "note": "Confronto di identità, ambiente e percorso con fonte indipendente o relazione originale"
+        }
+      ],
+      "geo": {
+        "lat": 45.7732,
+        "lng": 10.0845,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Corno_Trentapassi",
+        "precisionNote": "Punto di inizio ferrata identificato dalla fonte cartografica esterna; non è una traccia né una verifica delle condizioni"
+      },
+      "editorial": {
+        "summary": "Itinerario attrezzato sulla Corna Trentapassi, sopra Toline e il Lago d'Iseo, con arrivo su una cima panoramica delle Prealpi Bresciane.",
+        "ferrata": "La ferrata della Corna Trentapassi percorre tratti di parete e cenge in ambiente aperto sopra il Lago d'Iseo. La parte attrezzata è inserita in un'escursione più ampia con una salita su sentiero e alcuni risalti rocciosi dove la prudenza resta necessaria.",
+        "approach": "Da Toline si sale per i sentieri che raggiungono i versanti della Corna Trentapassi. Il tempo di accesso alla ferrata può essere rilevante rispetto alla lunghezza del tratto attrezzato.",
+        "return": "Dalla sommità si rientra lungo i sentieri segnalati della Corna Trentapassi e delle sue pendici fino alla zona di Toline.",
+        "planning": "La via è parte di un itinerario montano più lungo: il tempo di discesa storico è vicino a un'ora e mezza e varia con il percorso prescelto."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [
+          "catene"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "descent": 90
+        },
+        "sourceGainMetresByRole": {},
+        "provenance": {
+          "originalGrade": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/218-trentapassi.html",
+            "method": "reported",
+            "historical": true
+          },
+          "equipment": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/218-trentapassi.html",
+            "method": "reported",
+            "historical": true
+          },
+          "sourceDurationsMinutesByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/218-trentapassi.html",
+            "unit": "min",
+            "historical": true
+          },
+          "sourceGainMetresByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/218-trentapassi.html",
+            "unit": "m",
+            "historical": true
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/218-trentapassi.html",
+        "author": "VieFerrate.it e autore della relazione secondo la pagina originale",
+        "licenceNote": "Testo editoriale originale sui fatti della relazione VieFerrate.it, riuso dichiarato autorizzato dall'autore secondo Creative Commons; variante esatta da registrare. Nessuna fotografia, traccia GPX o testo di terzi riprodotto."
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:f3d701813ce46fce5b91": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/257-corna-caspai.html",
+      "checkedAt": "2026-11-30T04:10:43.115Z",
+      "canonicalId": "cb-ferrata-vf-0039",
+      "kind": "ferrata",
+      "slug": "via-ferrata-corna-caspai",
+      "name": "Via ferrata alla Corna Caspai",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/257-corna-caspai.html",
+          "note": "Relazione di origine: identità, tipologia e dati tecnici storici"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Ferrata_Caspai",
+          "note": "Identità e coordinate geografiche dichiarate da fonte esterna"
+        },
+        {
+          "url": "https://www.visitvalletrompia.it/esperienze/attivita/sport-e-natura/climbing-vie-ferrate/via-ferrata-caspai/",
+          "note": "Confronto di identità, ambiente e percorso con fonte indipendente o relazione originale"
+        }
+      ],
+      "geo": {
+        "lat": 45.7232,
+        "lng": 10.2815,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Caspai",
+        "precisionNote": "Punto di inizio ferrata identificato dalla fonte cartografica esterna; non è una traccia né una verifica delle condizioni"
+      },
+      "editorial": {
+        "summary": "Ferrata della Corna Caspai sopra Lodrino, tra Valle Trompia e Valle Sabbia, con lunghi passaggi su calcare e varianti di difficoltà.",
+        "ferrata": "La ferrata della Corna Caspai risale le pareti sopra Lodrino con un percorso piuttosto articolato. I traversi e le sezioni verticali si alternano a collegamenti su terreno naturale; le varianti hanno impegno tecnico diverso e richiedono di scegliere la linea adatta prima di imboccare i passaggi più ripidi.",
+        "approach": "Da Lodrino si seguono i collegamenti per le pendici della Corna Caspai. Il percorso di avvicinamento attraversa il versante boscoso fino alla base della struttura rocciosa.",
+        "return": "Dalla sommità della Corna Caspai si utilizzano i sentieri della dorsale per scendere verso Lodrino, con possibilità di varianti più o meno lunghe.",
+        "planning": "Nel 2026 è stata segnalata la riapertura dopo lavori e verifiche. È opportuno controllare eventuali ordinanze comunali e scegliere con attenzione le varianti tecniche."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [
+          "pioli",
+          "cavo metallico"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "approach": 30,
+          "descent": 60
+        },
+        "sourceGainMetresByRole": {},
+        "provenance": {
+          "originalGrade": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/257-corna-caspai.html",
+            "method": "reported",
+            "historical": true
+          },
+          "equipment": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/257-corna-caspai.html",
+            "method": "reported",
+            "historical": true
+          },
+          "sourceDurationsMinutesByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/257-corna-caspai.html",
+            "unit": "min",
+            "historical": true
+          },
+          "sourceGainMetresByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/257-corna-caspai.html",
+            "unit": "m",
+            "historical": true
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/257-corna-caspai.html",
+        "author": "VieFerrate.it e autore della relazione secondo la pagina originale",
+        "licenceNote": "Testo editoriale originale sui fatti della relazione VieFerrate.it, riuso dichiarato autorizzato dall'autore secondo Creative Commons; variante esatta da registrare. Nessuna fotografia, traccia GPX o testo di terzi riprodotto."
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:9db2bca8d6c4a751357c": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/26-pizzo-badile.html",
+      "checkedAt": "2026-11-30T04:10:43.115Z",
+      "canonicalId": "cb-ferrata-vf-0040",
+      "kind": "ferrata",
+      "slug": "via-ferrata-pizzo-badile-camuno",
+      "name": "Via ferrata del Pizzo Badile Camuno",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/26-pizzo-badile.html",
+          "note": "Relazione di origine: identità, tipologia e dati tecnici storici"
+        },
+        {
+          "url": "https://alpinverse.com/en/ferrata/del_Pizzo_Badile_Camuno",
+          "note": "Identità e coordinate geografiche dichiarate da fonte esterna"
+        },
+        {
+          "url": "https://www.rifugi.lombardia.it/attivita/trekking/salita-al-pizzo-badile-camuno.html",
+          "note": "Confronto di identità, ambiente e percorso con fonte indipendente o relazione originale"
+        }
+      ],
+      "geo": {
+        "lat": 46.0087,
+        "lng": 10.3998,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://alpinverse.com/en/ferrata/del_Pizzo_Badile_Camuno",
+        "precisionNote": "Punto di inizio ferrata identificato dalla fonte cartografica esterna; non è una traccia né una verifica delle condizioni"
+      },
+      "editorial": {
+        "summary": "Via ferrata del Pizzo Badile Camuno nelle Alpi dell'Adamello, con accesso dal settore del Rifugio De Marie al Volano e tratto finale su roccia.",
+        "ferrata": "La parte attrezzata del Pizzo Badile Camuno supera tratti ripidi che conducono verso il settore sommitale della montagna. Le protezioni metalliche accompagnano alcuni passaggi esposti, mentre il terreno fuori dalla ferrata conserva carattere alpino e richiede attenzione a pietre mobili e condizioni stagionali.",
+        "approach": "L'accesso usuale passa per Paspardo e il Rifugio De Marie al Volano, da cui si prosegue verso le pendici del Pizzo Badile Camuno. Il punto riportato identifica la parte attrezzata, non il parcheggio.",
+        "return": "La discesa avviene lungo i sentieri alpini che riportano verso il Rifugio De Marie al Volano e poi al punto di partenza nel fondovalle.",
+        "planning": "Il percorso comprende una lunga escursione prima e dopo i passaggi protetti. Le quote elevate rendono rilevanti neve residua e condizioni del terreno."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [
+          "cavo metallico"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "technical_section": 30
+        },
+        "sourceGainMetresByRole": {},
+        "provenance": {
+          "originalGrade": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/26-pizzo-badile.html",
+            "method": "reported",
+            "historical": true
+          },
+          "equipment": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/26-pizzo-badile.html",
+            "method": "reported",
+            "historical": true
+          },
+          "sourceDurationsMinutesByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/26-pizzo-badile.html",
+            "unit": "min",
+            "historical": true
+          },
+          "sourceGainMetresByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/26-pizzo-badile.html",
+            "unit": "m",
+            "historical": true
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/26-pizzo-badile.html",
+        "author": "VieFerrate.it e autore della relazione secondo la pagina originale",
+        "licenceNote": "Testo editoriale originale sui fatti della relazione VieFerrate.it, riuso dichiarato autorizzato dall'autore secondo Creative Commons; variante esatta da registrare. Nessuna fotografia, traccia GPX o testo di terzi riprodotto."
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:3d2c0f9cc81e553949fb": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/324-sasse.html",
+      "checkedAt": "2026-11-30T04:10:43.115Z",
+      "canonicalId": "cb-ferrata-vf-0041",
+      "kind": "equipped_trail",
+      "slug": "sentiero-attrezzato-sasse-lago-idro",
+      "name": "Sentiero attrezzato Sasse al Lago d'Idro",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/324-sasse.html",
+          "note": "Relazione di origine: identità, tipologia e dati tecnici storici"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Ferrata_Sasse",
+          "note": "Identità e coordinate geografiche dichiarate da fonte esterna"
+        },
+        {
+          "url": "https://www.visitlakeidro.com/ferrata-sasse-sul-lago-didro/",
+          "note": "Confronto di identità, ambiente e percorso con fonte indipendente o relazione originale"
+        }
+      ],
+      "geo": {
+        "lat": 45.7969,
+        "lng": 10.5322,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Sasse",
+        "precisionNote": "Punto di inizio ferrata identificato dalla fonte cartografica esterna; non è una traccia né una verifica delle condizioni"
+      },
+      "editorial": {
+        "summary": "Traversata attrezzata sul fianco orientale del Lago d'Idro, tra Baitoni e Vesta, con cenge a pochi metri dall'acqua e brevi passaggi protetti.",
+        "ferrata": "Il sentiero Sasse segue le rocce sopra il Lago d'Idro con un tracciato prevalentemente orizzontale. Cavi, gradini e brevi attraversamenti facilitano i passaggi più stretti, ma lo sviluppo complessivo della traversata e l'eventuale presenza di tratti umidi rendono necessario procedere con attenzione.",
+        "approach": "L'itinerario si sviluppa tra i settori di Baitoni e Vesta, sulle rive del Lago d'Idro. La scelta della direzione incide sulla logistica e sul collegamento al punto di partenza.",
+        "return": "All'uscita si raggiungono i sentieri e la viabilità locale del lago. Il ritorno al punto di partenza va organizzato secondo il verso di percorrenza.",
+        "planning": "La traversata è comunemente descritta come sentiero attrezzato più che come ferrata di salita, pur essendo presenti cavi e brevi passaggi tecnici."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [
+          "cavo metallico",
+          "gradini metallici"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "approach": 20
+        },
+        "sourceGainMetresByRole": {},
+        "provenance": {
+          "originalGrade": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/324-sasse.html",
+            "method": "reported",
+            "historical": true
+          },
+          "equipment": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/324-sasse.html",
+            "method": "reported",
+            "historical": true
+          },
+          "sourceDurationsMinutesByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/324-sasse.html",
+            "unit": "min",
+            "historical": true
+          },
+          "sourceGainMetresByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/324-sasse.html",
+            "unit": "m",
+            "historical": true
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/324-sasse.html",
+        "author": "VieFerrate.it e autore della relazione secondo la pagina originale",
+        "licenceNote": "Testo editoriale originale sui fatti della relazione VieFerrate.it, riuso dichiarato autorizzato dall'autore secondo Creative Commons; variante esatta da registrare. Nessuna fotografia, traccia GPX o testo di terzi riprodotto."
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:d09551d36f8889f579b6": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/404-corno-del-bene.html",
+      "checkedAt": "2026-11-30T04:10:43.115Z",
+      "canonicalId": "cb-ferrata-vf-0044",
+      "kind": "ferrata",
+      "slug": "via-ferrata-corno-del-bene",
+      "name": "Via ferrata Corno del Bene",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/404-corno-del-bene.html",
+          "note": "Relazione di origine: identità, tipologia e dati tecnici storici"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Corno_del_Bene",
+          "note": "Identità e coordinate geografiche dichiarate da fonte esterna"
+        },
+        {
+          "url": "https://visitlakeiseo.info/sport-e-natura/ferrata-corno-del-bene-monte-guglielmo/",
+          "note": "Confronto di identità, ambiente e percorso con fonte indipendente o relazione originale"
+        }
+      ],
+      "geo": {
+        "lat": 45.7566,
+        "lng": 10.1494,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Corno_del_Bene",
+        "precisionNote": "Punto di inizio ferrata identificato dalla fonte cartografica esterna; non è una traccia né una verifica delle condizioni"
+      },
+      "editorial": {
+        "summary": "Ferrata del Corno del Bene sul versante del Monte Guglielmo, sopra Zone e il Lago d’Iseo, con passaggi su roccia calcarea.",
+        "ferrata": "La ferrata del Corno del Bene affronta una parete a risalti nel massiccio del Monte Guglielmo. I tratti protetti richiedono continuità nella progressione e attenzione all'esposizione; il terreno di accesso e discesa resta quello tipico delle Prealpi Bresciane.",
+        "approach": "Dalla zona di Zone si seguono i sentieri diretti alle pendici del Monte Guglielmo e alla parete del Corno del Bene. L'attacco tecnico è distinto dalle aree di parcheggio più lontane.",
+        "return": "Dall'uscita superiore si ritrovano i collegamenti escursionistici del Monte Guglielmo che riportano ai sentieri di partenza.",
+        "planning": "La durata totale dipende dai sentieri scelti per l'andata e il ritorno. Prima della salita controllare eventuali variazioni della linea attrezzata."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [],
+        "sourceDurationsMinutesByRole": {
+          "approach": 120
+        },
+        "sourceGainMetresByRole": {},
+        "provenance": {
+          "originalGrade": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/404-corno-del-bene.html",
+            "method": "reported",
+            "historical": true
+          },
+          "equipment": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/404-corno-del-bene.html",
+            "method": "reported",
+            "historical": true
+          },
+          "sourceDurationsMinutesByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/404-corno-del-bene.html",
+            "unit": "min",
+            "historical": true
+          },
+          "sourceGainMetresByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/404-corno-del-bene.html",
+            "unit": "m",
+            "historical": true
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/404-corno-del-bene.html",
+        "author": "VieFerrate.it e autore della relazione secondo la pagina originale",
+        "licenceNote": "Testo editoriale originale sui fatti della relazione VieFerrate.it, riuso dichiarato autorizzato dall'autore secondo Creative Commons; variante esatta da registrare. Nessuna fotografia, traccia GPX o testo di terzi riprodotto."
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:308485295af60f713761": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/425-corna-delle-capre.html",
+      "checkedAt": "2026-11-30T04:10:43.115Z",
+      "canonicalId": "cb-ferrata-vf-0045",
+      "kind": "ferrata",
+      "slug": "via-ferrata-corna-delle-capre",
+      "name": "Via ferrata Corna delle Capre",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/425-corna-delle-capre.html",
+          "note": "Relazione di origine: identità, tipologia e dati tecnici storici"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Corna_delle_Capre",
+          "note": "Identità e coordinate geografiche dichiarate da fonte esterna"
+        },
+        {
+          "url": "https://visitlakeiseo.info/sport-e-natura/ferrata-corna-delle-capre/",
+          "note": "Confronto di identità, ambiente e percorso con fonte indipendente o relazione originale"
+        }
+      ],
+      "geo": {
+        "lat": 45.7494,
+        "lng": 10.1396,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Corna_delle_Capre",
+        "precisionNote": "Punto di inizio ferrata identificato dalla fonte cartografica esterna; non è una traccia né una verifica delle condizioni"
+      },
+      "editorial": {
+        "summary": "Via ferrata della Corna delle Capre sopra Zone, nelle Prealpi Bresciane, con un tratto iniziale sostenuto e successiva progressione su roccia.",
+        "ferrata": "La ferrata della Corna delle Capre affronta la parete calcarea con una partenza più verticale e impegnativa, seguita da passaggi di difficoltà inferiore. L'esposizione è significativa soprattutto nella prima parte; la prosecuzione offre una salita più articolata fino ai sentieri sommitali.",
+        "approach": "Dalla zona di Zone si raggiungono le pendici della Corna delle Capre lungo i sentieri locali. L'avvicinamento si svolge su terreno boschivo prima di arrivare alla roccia.",
+        "return": "Dopo l'uscita della ferrata si rientra verso Zone lungo i percorsi escursionistici della zona, evitando di ridiscendere la via attrezzata.",
+        "planning": "La descrizione storica attribuisce circa un'ora alla parte tecnica. I passaggi della sezione iniziale richiedono una preparazione adeguata."
+      },
+      "facts": {
+        "originalGrade": "Difficile nel tratto verticale, moderatamente difficile nel finale",
+        "gradeScale": "Classificazione descrittiva originaria VieFerrate.it",
+        "equipment": [],
+        "sourceDurationsMinutesByRole": {
+          "approach": 60
+        },
+        "sourceGainMetresByRole": {},
+        "provenance": {
+          "originalGrade": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/425-corna-delle-capre.html",
+            "method": "reported",
+            "historical": true
+          },
+          "equipment": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/425-corna-delle-capre.html",
+            "method": "reported",
+            "historical": true
+          },
+          "sourceDurationsMinutesByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/425-corna-delle-capre.html",
+            "unit": "min",
+            "historical": true
+          },
+          "sourceGainMetresByRole": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/425-corna-delle-capre.html",
+            "unit": "m",
+            "historical": true
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/425-corna-delle-capre.html",
+        "author": "VieFerrate.it e autore della relazione secondo la pagina originale",
+        "licenceNote": "Testo editoriale originale sui fatti della relazione VieFerrate.it, riuso dichiarato autorizzato dall'autore secondo Creative Commons; variante esatta da registrare. Nessuna fotografia, traccia GPX o testo di terzi riprodotto."
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:a6b040c1f38648baea97": {
+      "status": "review",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/87-alpi-giulie/234-vita.html",
+      "checkedAt": "2026-11-30T04:10:43.115Z",
+      "reason": "Ferrata Via della Vita: segnalata frana il 2 giugno 2026 e successiva chiusura; la sua pubblicazione necessita di un avviso ufficiale attuale e verificato, non di un itinerario attivo.",
+      "reviewEvidence": [
+        "https://www.cai-fvg.it/sentieri-cai-fvg/settore-5-alpi-giulie/ferrata-via-della-vita/",
+        "https://www.montagna.tv/274715/frana-sulla-via-della-vita-chiusa-la-storica-ferrata-delle-alpi-giulie/"
+      ]
+    },
+    "vieferrate:article:a65f21da79587d9497fe": {
+      "status": "review",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/87-alpi-giulie/322-amalia.html",
+      "checkedAt": "2026-11-30T04:10:43.115Z",
+      "reason": "Via ferrata Amalia Zuani Bornettini (611F): il CAI/Società Alpina delle Giulie ha pubblicato il 7 settembre 2026 la chiusura per frana e tratte inagibili; mantenere in revisione fino a revoca verificata.",
+      "reviewEvidence": [
+        "https://caisag.ts.it/chiusa-la-via-ferrata-amalia-2026/"
+      ]
+    },
+    "vieferrate:article:94849b0ca58d60176b10": {
+      "status": "review",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/49-franciacorta/57-cascate.html",
+      "checkedAt": "2026-11-30T04:10:43.115Z",
+      "reason": "Sentiero delle Cascate della Valle di Gaina: identità confermata presso Monticelli Brusati ma manca una coordinata di sezione attrezzata con ruolo geografico verificato; non utilizzare il centro abitato come attacco.",
+      "reviewEvidence": [
+        "https://visitlakeiseo.info/sport-e-natura/sentiero-delle-cascate/"
+      ]
+    },
+    "vieferrate:article:8733e534537d4ba91480": {
+      "status": "review",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/51-monti-del-garda/94-ernesto-franco.html",
+      "checkedAt": "2026-11-30T04:10:43.115Z",
+      "reason": "Via Ernesto Franco presso il Monte Spino: la via attrezzata risulta smantellata e sostituita da una piccola falesia; nessuna pagina pubblica che suggerisca percorribilità.",
+      "reviewEvidence": [
+        "https://www.ferrate365.it/vie-ferrate/ferrata-spigolo-della-bandiera-monte-spino/"
+      ]
+    },
+    "vieferrate:article:3962291e40cc1b7c9f2a": {
+      "status": "review",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/52-alpi-orobie/177-passo-porta.html",
+      "checkedAt": "2026-11-30T04:10:43.115Z",
+      "reason": "Passo della Porta: necessita una verifica dell'esatta identità con la ferrata della Porta e di coordinate tecniche specifiche; l'omonimia del passo non basta.",
+      "reviewEvidence": [
+        "https://www.valseriana.eu/sport-e-divertimento/ferrata-della-porta/"
+      ]
+    },
+    "vieferrate:article:4381fa452c7db98880d7": {
+      "status": "review",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/52-alpi-orobie/209-guerino-rossi.html",
+      "checkedAt": "2026-11-30T04:10:43.115Z",
+      "reason": "Ferrata Guerino Rossi al Pizzo Strinato: ferrata smantellata il 31 luglio 2020, confermata anche da VieFerrate e Ferrate365; conserva soltanto scheda storica in coda di revisione.",
+      "reviewEvidence": [
+        "https://www.vieferrate.it/pag-relazioni/lombardia/52-alpi-orobie/209-guerino-rossi.html",
+        "https://www.ferrate365.it/vie-ferrate/ferrata-guerino-rossi-pizzo-strinato/"
+      ]
+    },
+    "vieferrate:article:a5a5b56a051cb1d66300": {
+      "status": "review",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/52-alpi-orobie/77-madonnina-del-coren.html",
+      "checkedAt": "2026-11-30T04:10:43.115Z",
+      "reason": "Madonnina del Coren: attrezzatura rimossa e ferrata smantellata secondo più ricognizioni; mantenerla come documento storico non accessibile al pubblico.",
+      "reviewEvidence": [
+        "https://ferrataguide.com/ferrata/Madonnina_del_Coren",
+        "https://www.ferrate365.it/vie-ferrate/ferrata-madonnina-coren/"
+      ]
+    },
+    "vieferrate:article:dc410a4a4974079ed3fa": {
+      "status": "review",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/152-virginio-quarenghi.html",
+      "checkedAt": "2026-11-30T04:10:43.115Z",
+      "reason": "Sentiero dei Mughi / Virginio Quarenghi: non verificata una coordinata specifica della parte attrezzata e permane ambiguità con itinerari vicini; da riconciliare prima di pubblicare.",
+      "reviewEvidence": [
+        "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/152-virginio-quarenghi.html"
+      ]
+    },
+    "vieferrate:article:5931677b0844191c9e66": {
+      "status": "review",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/399-fregio.html",
+      "checkedAt": "2026-11-30T04:10:43.115Z",
+      "reason": "Ferrata del Fregio nella zona di Idro: mappatura disponibile soltanto come concatenamento Fregio-Ginestre senza punti di attacco distinti e accertati; evitare duplicati/coordinate non specifiche.",
+      "reviewEvidence": [
+        "https://alpinverse.com/en/ferrata/Ferrata_Fregio_und_Ginestre"
+      ]
+    },
+    "vieferrate:article:05c45fcfebd8645b6c93": {
+      "status": "review",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/400-ginestre.html",
+      "checkedAt": "2026-11-30T04:10:43.115Z",
+      "reason": "Ferrata delle Ginestre nella zona di Idro: non è documentata una coordinata di attacco separata dalla Ferrata del Fregio; registrare in revisione fino a riconciliazione geografica.",
+      "reviewEvidence": [
+        "https://alpinverse.com/en/ferrata/Ferrata_Fregio_und_Ginestre"
+      ]
+    },
+    "vieferrate:article:31dd2e517e8c0fee2635": {
+      "status": "linked",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/51-monti-del-garda/192-amicizia-sat.html",
+      "checkedAt": "2026-11-30T04:10:43.115Z",
+      "canonicalId": "cb-ferrata-0015",
+      "canonicalSlug": "amicizia-cima-sat",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/lombardia/51-monti-del-garda/192-amicizia-sat.html",
+          "note": "Relazione VieFerrate con identità corrispondente"
+        },
+        {
+          "url": "https://www.visittrentino.info/it/guida/tour/via-ferrata-dell-amicizia-cima-sat_tour_7395911",
+          "note": "Dossier territoriale ufficiale G2 già pubblicato"
+        }
+      ],
+      "reason": "Riconciliata a ferrata G2 già pubblicata; nessun nuovo permalink"
+    },
+    "vieferrate:article:e8560e6ce977577e0220": {
+      "status": "linked",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/51-monti-del-garda/53-fausto-susatti.html",
+      "checkedAt": "2026-11-30T04:10:43.115Z",
+      "canonicalId": "cb-ferrata-0017",
+      "canonicalSlug": "fausto-susatti-cima-capi",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/lombardia/51-monti-del-garda/53-fausto-susatti.html",
+          "note": "Relazione VieFerrate con identità corrispondente"
+        },
+        {
+          "url": "https://www.visittrentino.info/it/guida/tour/via-ferrata-fausto-susatti-cima-capi-da-ledro_tour_24295273",
+          "note": "Dossier territoriale ufficiale G2 già pubblicato"
+        }
+      ],
+      "reason": "Riconciliata a ferrata G2 già pubblicata; nessun nuovo permalink"
     }
   },
   "notes": "Ogni sourceId non presente in records è pending. Questo ledger vive nel repository pubblico, fuori da public/data; non è una risorsa riservata né un pannello admin. In futuro la coda amministrativa privata dovrà essere protetta lato server con autenticazione e autorizzazione."
