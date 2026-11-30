@@ -181,6 +181,10 @@ export function PlaceDetail({ place, onBack }: { place: AlpinePlace; onBack: str
         target.href===pathname || target.href?.replace(/^https?:\/\/[^/]+/,'')===pathname);
     });
   },[place,localAtlas]);
+  const mapNearbyPoints=useMemo(()=>nearbyPlaces.map(({place:other})=>({
+    slug:other.slug,name:other.name,lat:other.lat,lng:other.lng,
+    subtype:other.kind==='borgo'?'village':'refuge',
+  })),[nearbyPlaces]);
   useEffect(()=>{
     let alive=true;
     void loadAlpinePlaces().then(dataset=>{if(alive)setLocalAtlas(dataset.places);});
@@ -254,6 +258,11 @@ export function PlaceDetail({ place, onBack }: { place: AlpinePlace; onBack: str
     sidebar={<section id="cb-place-map" tabIndex={-1} className="cb-location-side-map">
       <MapContextLabel kicker="CARTOGRAFIA DEL LUOGO" title={place.name}/>
       <AlpineAtlasMap places={mapPlaces} kind={place.kind} selected={place} routes={nearby}
+        contextualPoints={mapNearbyPoints}
+        onNaturalSelect={point=>{
+          const neighbor=nearbyPlaces.find(item=>item.place.slug===point.slug);
+          if(neighbor)window.location.assign(alpinePlaceLink(neighbor.place));
+        }}
         water={water} selectedWaterSlug={selectedWaterSlug} onWaterSelect={setSelectedWaterSlug}
         height="100%" caption={place.name}/>
     </section>}
