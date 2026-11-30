@@ -16,11 +16,12 @@ import {peaksInView} from '../lib/worldPeaks';
 import type {Venue} from '../types';
 import {straightLineKm} from '../lib/nearbyAtlas';
 import {sectorColor,verifiedSectorEnvelope,type VerifiedRoutePoint} from '../lib/climbingSectorEnvelopes';
+import type {VerifiedClimbingRouteGeoCatalog} from '../lib/climbingRouteGeo';
 import './climbingCuratedDossier.css';
 
 type Links=ReturnType<typeof buildClimbingPermalinks>;
 type Props={catalog:CuratedClimbingCatalog;selected:CuratedClimbingRow;links:Links;
-  topos:ApprovedTopoCatalog|null};
+  topos:ApprovedTopoCatalog|null;routeGeo:VerifiedClimbingRouteGeoCatalog|null};
 const fmt=(n:number)=>n.toLocaleString('it-IT');
 function Grade({value}:{value:string|null|undefined}){
   const digit=/^[3-9]/.exec(value||'')?.[0];
@@ -97,7 +98,7 @@ function Nearby({point,towns,summits}:{point:{lat:number;lng:number}|null;
     <small className="cb-climb-detail-footnote">Le distanze sono in linea d'aria e non indicano un itinerario di accesso.</small>
   </div>;
 }
-export function ClimbingCuratedDossier({catalog,selected,links,topos}:Props){
+export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo}:Props){
   const [grade,setGrade]=useState('all');
   const [search,setSearch]=useState('');
   const [limit,setLimit]=useState(150);
@@ -130,24 +131,29 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos}:Props){
   const groupRows=useMemo(()=>sectors.map(s=>({sector:s,items:filtered.filter(r=>r.parentId===s.id)}))
     .filter(x=>x.items.length>0),[sectors,filtered]);
   const direct=useMemo(()=>filtered.filter(r=>r.parentId===selected.id),[filtered,selected.id]);
+  // Only routes already identified to exact OSM nodes by reviewed Commons
+  // photo crosswalk can acquire independent map positions.
+  const geoPoints=useMemo(()=>routeGeo?.points.filter(p=>routes.some(r=>r.id===p.routeId) &&
+    byId.get(p.routeId)?.kind==='route')??[],[routeGeo,routes,byId]);
   const mapped=useMemo<NaturalMapPoint[]>(()=>[
     ...[selected,...sectors].filter(r=>r.kind!=='route'&&independentlyMapped(r))
       .map(r=>({slug:r.id,name:r.name,lat:r.point!.lat,lng:r.point!.lon,
         subtype:r.kind==='site'?'crag':'sector'})),
-    ...routes.filter(independentlyMapped).map(r=>({slug:r.id,name:r.name,
-      lat:r.point!.lat,lng:r.point!.lon,subtype:'route',
-      gradeReported:r.gradeReported||undefined,
-      sectorName:byId.get(r.parentId||'')?.name||undefined})),
-  ],[selected,sectors,routes,byId]);
+    ...geoPoints.map(p=>({
+      slug:p.routeId,name:byId.get(p.routeId)?.name||'Via documentata',
+      lat:p.lat,lng:p.lng,subtype:'route',
+      gradeReported:byId.get(p.routeId)?.gradeReported||undefined,
+      sectorName:p.sectorId?byId.get(p.sectorId)?.name:undefined,
+    })),
+  ],[selected,sectors,geoPoints,byId]);
   const sectorZones=useMemo(()=>{
-    const positions:VerifiedRoutePoint[]=routes.filter(independentlyMapped)
-      .filter(r=>r.parentId&&sectors.some(s=>s.id===r.parentId))
-      .map(r=>({routeId:r.id,sectorId:r.parentId!,lat:r.point!.lat,lng:r.point!.lon,verified:true}));
-    return sectors.flatMap((s,i)=>{
-      const shape=verifiedSectorEnvelope(s.id,s.name,positions,sectorColor(i));
+    const positions:VerifiedRoutePoint[]=geoPoints.filter(p=>p.sectorId)
+      .map(p=>({routeId:p.routeId,sectorId:p.sectorId!,lat:p.lat,lng:p.lng,verified:true}));
+    return sectors.flatMap((sector,i)=>{
+      const shape=verifiedSectorEnvelope(sector.id,sector.name,positions,sectorColor(i));
       return shape?[shape]:[];
     });
-  },[routes,sectors]);
+  },[geoPoints,sectors]);
   const sitePoint=site?.point?{lat:site.point.lat,lng:site.point.lon}:null;
   const nearby=useClimbingSurroundings(sitePoint);
   const mappedFocus=independentlyMapped(selected)&&selected.point
@@ -192,10 +198,15 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos}:Props){
             <h2>La parete, dall'alto.</h2>
             {mapSelection?<AlpineAtlasMap places={[]} kind="borgo"
               selectedPoint={mapSelection} naturalPoints={mapped} illustrativeRegions={sectorZones}
+              fitNaturalPoints={geoPoints.length>1} maxFitNaturalZoom={17.5}
+              onNaturalSelect={p=>{const url=links.byRecord.get(p.slug)?.path;if(url)window.location.assign(url);}}
               initialBasemap="satellite" highlightedNaturalSlug={hovered}
               caption={'Punti documentati di '+selected.name} height="min(58vh, 630px)"/>:
               <p>Posizione geografica non ancora verificata.</p>}
-            <p className="cb-climb-map-note">Mostriamo solo coordinate accertate:
+            <p className="cb-climb-map-note">{geoPoints.length>0?
+              <>Sono visibili {fmt(geoPoints.length)} punti di vie da nodi OSM riconciliati; le aree colorate dei settori sono indicative e non delimitano la parete. </>:
+              <>Non sono ancora disponibili coordinate individuali verificate per le vie di questa scheda. </>}
+              Mostriamo solo coordinate accertate:
               {selected.kind==='route'?' il segnaposto indica la falesia, non l’attacco della via.':
                 ' il punto del sito non equivale alla posizione di ogni via.'}
               {' '}Settori e vie senza coordinate individuali si consultano attraverso elenco e topo fotografici.</p>
