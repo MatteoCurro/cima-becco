@@ -100,6 +100,8 @@ interface Props {
   onNaturalPolygonSelect?:(place:NaturalWaterPolygon)=>void;
   selectedPolygonSlug?:string|null;
   naturalPoints?:NaturalMapPoint[];
+  /** Other verified POIs in view. These never enter the selected camera bounds. */
+  contextualPoints?:NaturalMapPoint[];
   /** Visual envelopes ONLY from independently verified route points; never real boundaries. */
   illustrativeRegions?:IllustrativeSectorRegion[];
   /** M4: separately reviewed original OSM access lines; NOT walking directions. */
@@ -164,14 +166,15 @@ function navigateToFrame(map:MapLibreMap,frame:AtlasCameraFrame,resetZoom=false)
     map.fitBounds(frame.bounds,{padding:frame.padding,maxZoom:frame.maxZoom,duration:400});
   }
 }
-export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,illustrativeRegions=NO_SECTOR_REGIONS,climbingApproaches=NO_CLIMBING_APPROACHES,naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,maxFitNaturalZoom=14,initialPointZoom=13,onNaturalSelect,onNaturalHover,onCoordinatePick,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=NO_WATER,selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap=preferredBasemap(),highlightedNaturalSlug=null}:Props) {
+export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,contextualPoints=NO_NATURAL_POINTS,illustrativeRegions=NO_SECTOR_REGIONS,climbingApproaches=NO_CLIMBING_APPROACHES,naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,maxFitNaturalZoom=14,initialPointZoom=13,onNaturalSelect,onNaturalHover,onCoordinatePick,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=NO_WATER,selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap=preferredBasemap(),highlightedNaturalSlug=null}:Props) {
   const container=useRef<HTMLDivElement>(null);
   const mapRef=useRef<MapLibreMap | null>(null);
   const onSelectRef=useRef(onSelect);
   onSelectRef.current=onSelect;
   const placesRef=useRef(places);
   placesRef.current=places;
-  const naturalRef=useRef(naturalPoints);naturalRef.current=naturalPoints;
+  const renderedPoints=useMemo(()=>[...naturalPoints,...contextualPoints],[naturalPoints,contextualPoints]);
+  const naturalRef=useRef(renderedPoints);naturalRef.current=renderedPoints;
   const regionsRef=useRef(illustrativeRegions);regionsRef.current=illustrativeRegions;
   const climbingApproachesRef=useRef(climbingApproaches);
   climbingApproachesRef.current=climbingApproaches;
@@ -358,9 +361,11 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,illu
           // Exact source roles: route points have a different pictogram colour
           // from their crag/area parent; all other Atlas types keep prior styling.
           'circle-color':['match',['get','subtype'],
-            'route','#f4b885','crag','#d8f28b','draft','#f2b65c','area','#a8e1d0','#e4ffbe'],
+            'route','#f4b885','crag','#d8f28b','draft','#f2b65c',
+            'refuge','#ffdd8a','village','#d4e5e0','area','#a8e1d0','#e4ffbe'],
           'circle-stroke-color':['match',['get','subtype'],
-            'route','#69422d','crag','#173f30','draft','#994a14','area','#2a6661','#173f30'],
+            'route','#69422d','crag','#173f30','draft','#994a14',
+            'refuge','#805e17','village','#315548','area','#2a6661','#173f30'],
           'circle-stroke-width':2.5}});
       map.addLayer({id:'cb-atlas-natural-focused',type:'circle',source:'cb-atlas-natural',
         filter:['==',['get','slug'],''],paint:{'circle-radius':19,'circle-color':'#f6cd59',
@@ -535,8 +540,8 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,illu
   useEffect(()=>{
     const map=mapRef.current;if(!map||!initialized.current)return;
     (map.getSource('cb-atlas-natural') as GeoJSONSource | undefined)
-      ?.setData(naturalPointsGeoJSON(naturalPoints));
-  },[naturalPoints,ready]);
+      ?.setData(naturalPointsGeoJSON(renderedPoints));
+  },[renderedPoints,ready]);
 
   useEffect(()=>{
     const map=mapRef.current;if(!map||!initialized.current)return;
