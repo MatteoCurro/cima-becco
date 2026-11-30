@@ -33,7 +33,7 @@ La valutazione visiva non equivale a verifica dei diritti, e l'export G0 non pu�
 
 ## Feedback editoriale G0 del 30 novembre 2026
 
-Il file `data/snapshots/climbing-cover-user-review-20261130-g0.json` conserva le **62 decisioni visuali** fornite tramite la pagina di review (codici: `c=commons`, `p=panoramax`, `a=adatta`, `s=scarta`, `i=incerta`). Esito: **15 adatte**, **39 scartate**, **8 incerte** su **9 falesie**, 11 fotografie sorgente distinte fra gli abbinamenti positivi, **7 siti con almeno una proposta positiva**. Nessuna decisione promuove G0 a G1 né conferma i diritti. Gli altri candidati non presenti nell'export restano non valutati, non implicitamente scartati.
+Il file `data/snapshots/climbing-cover-user-review-20261130-g0.json` conserva le **62 decisioni visuali** fornite tramite la pagina di review (codici: `c=commons`, `p=panoramax`, `a=adatta`, `s=scarta`, `i=incerta`). Esito: **15 adatte**, **39 scartate**, **8 incerte** su **9 falesie**, 11 fotografie sorgente distinte fra gli abbinamenti positivi, **6 siti con almeno una proposta positiva**. Nessuna decisione promuove G0 a G1 né conferma i diritti. Gli altri candidati non presenti nell'export restano non valutati, non implicitamente scartati.
 
 ### Correzione del criterio per la foto copertina
 
