@@ -22,6 +22,8 @@ function PhotoTopo({photo,openRoute,focusedRouteId,availableRoutes,userId,onSign
 }){
   const [selected,setSelected]=useState(photo.routes[0]?.curatedRouteId??'');
   const [broken,setBroken]=useState(false);
+  const [imageReady,setImageReady]=useState(false);
+  useEffect(()=>{setImageReady(false);setBroken(false);},[photo.commonsFile]);
   const active=photo.routes.find(r=>r.curatedRouteId===selected)??photo.routes[0];
   const visible=useMemo(()=>active?[active,...photo.routes.filter(r=>r!==active)]:photo.routes,
     [active,photo.routes]);
@@ -32,15 +34,19 @@ function PhotoTopo({photo,openRoute,focusedRouteId,availableRoutes,userId,onSign
   useEffect(()=>setSelected(photo.routes[0]?.curatedRouteId??''),
     [photo.commonsFile,photo.routes[0]?.curatedRouteId]);
   return <div className="cb-photo-topo">
-    <div className="cb-photo-topo-stage">
+    <div className={"cb-photo-topo-stage"+(!imageReady&&!broken?" is-loading":"")}>
       {broken?
         <p role="status">Fotografia attualmente non disponibile su Wikimedia Commons.</p>:
         <>
-          <img loading="lazy" decoding="async"
-            src={commonsPhotoSrc(photo.commonsFile)}
+          <img loading="eager" decoding="async"
+            src={commonsPhotoSrc(photo.commonsFile,960)}
             alt={'Foto topo: '+photo.commonsFile.replace(/_/g,' ')}
-            onError={()=>setBroken(true)}/>
-          <svg viewBox="0 0 1000 1000" preserveAspectRatio="none"
+            onLoad={()=>setImageReady(true)}
+            onError={()=>{setBroken(true);setImageReady(false);}}/>
+          {!imageReady&&<p className="cb-photo-topo-loading" role="status">
+            Caricamento della fotografia e dei tracciati…
+          </p>}
+          {imageReady&&<svg viewBox="0 0 1000 1000" preserveAspectRatio="none"
             className="cb-photo-topo-overlay" aria-hidden="true">
             {visible.slice().reverse().map((r:ApprovedTopoRoute)=>{
               const chosen=r.curatedRouteId===active?.curatedRouteId;
@@ -71,7 +77,7 @@ function PhotoTopo({photo,openRoute,focusedRouteId,availableRoutes,userId,onSign
                   </g>:null)}
               </g>;
             })}
-          </svg>
+          </svg>}
         </>
       }
     </div>
