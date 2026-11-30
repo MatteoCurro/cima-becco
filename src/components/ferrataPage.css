@@ -1,22 +1,18 @@
-.cb-ferrata-catalogue{width:min(1640px,100%);margin:0 auto;padding:clamp(20px,3vw,52px);box-sizing:border-box}
-.cb-ferrata-catalogue-head{max-width:880px}
-.cb-ferrata-catalogue-head h1{font-family:'Barlow Condensed',Impact,sans-serif;font-size:clamp(56px,9vw,120px);font-weight:900;line-height:.85;margin:12px 0 24px;letter-spacing:-.03em}
-.cb-ferrata-catalogue-head p{font-size:clamp(16px,2vw,20px);line-height:1.5}
-.cb-ferrata-filters{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 18px}
-.cb-ferrata-filters label{display:grid;gap:6px;flex:1 1 240px;font-weight:700;font-size:13px}
-.cb-ferrata-filters input,.cb-ferrata-filters select{width:100%;box-sizing:border-box;padding:12px;border:1px solid #b5c7b5;border-radius:8px;font:inherit;background:var(--paper,#fff);color:inherit}
-.cb-ferrata-catalogue-body{display:grid;grid-template-columns:minmax(320px,42%) minmax(0,58%);gap:20px;align-items:start}
-.cb-ferrata-results{list-style:none;display:grid;gap:12px;margin:0;padding:0}
-.cb-ferrata-results a{display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:center;text-decoration:none;color:inherit;padding:18px;border:1px solid #d0ddd1;border-radius:14px;background:var(--paper,#fff)}
-.cb-ferrata-results a:focus-visible,.cb-ferrata-results a:hover{outline:2px solid #ef2473}
-.cb-ferrata-results a>span:last-child{display:grid;gap:7px}
-.cb-ferrata-results strong{font-size:19px;line-height:1.2}
-.cb-ferrata-results small{font-size:12px;line-height:1.4;color:#596e62}
-.cb-ferrata-results a>span:last-child>span{font-size:13px}
-.cb-ferrata-grade{display:grid;place-items:center;width:50px;height:50px;border-radius:10px;font:900 29px 'Barlow Condensed',Impact,sans-serif;background:#143d2f;color:#e4ffbe}
-.cb-ferrata-map{min-width:0;position:sticky;top:90px}
-.cb-ferrata-map .cb-location-muted-note{margin:10px 0}
+/* Ferrate: la shell, la mappa, il numero di card e i breakpoint
+   appartengono SOLO al sistema cb-explore-* in alpineExplore.css. */
+.cb-ferrata-card-link{text-decoration:none}
+.cb-ferrata-cover{display:block;position:relative;overflow:hidden}
+.cb-ferrata-cover .cb-crag-vector-cover{display:block;width:100%;height:100%;object-fit:cover}
+.cb-ferrata-card-summary{font:500 11px/1.5 'Space Grotesk',sans-serif;color:#597362;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+.cb-ferrata-source-census{margin-top:30px;padding-top:20px;border-top:1px solid #d5e4d1}
+.cb-ferrata-source-census .cb-detail-section-heading h2{font-size:clamp(23px,3vw,34px)}
+.cb-ferrata-map-tools{position:absolute;z-index:11;top:15px;left:15px;max-width:min(360px,calc(100% - 30px));display:flex;flex-direction:column;align-items:flex-start;gap:6px;pointer-events:none}
+.cb-ferrata-map-tools>*{pointer-events:auto}
+.cb-ferrata-map-tools>p{margin:0;padding:7px 10px;background:#fff;border-radius:6px;font-size:12px}
+.cb-ferrata-map-tools .cb-map-context{margin:0}
 .cb-ferrata-profile .cb-location-content p{line-height:1.7}
+.cb-ferrata-profile .cb-refuge-block-heading{margin-bottom:14px}
+.cb-ferrata-profile .cb-detail-group{scroll-margin-top:100px}
 .cb-ferrata-ironic{margin-top:16px;padding:12px 14px;border-left:4px solid #ef2473}
 .cb-ferrata-ironic strong{font:900 clamp(22px,3vw,32px) 'Barlow Condensed',Impact,sans-serif}
 .cb-ferrata-ironic p{margin:4px 0;font-size:13px}
@@ -25,22 +21,9 @@
 .cb-ferrata-places span{font-size:12px;color:#627367}
 .cb-ferrata-critical{padding:16px;background:#fff1e0;color:#5d4027;border-left:5px solid #b56b35;border-radius:8px}
 .cb-ferrata-map-warning{padding:12px;margin:8px 0}
-@media(max-width:880px){.cb-ferrata-catalogue-body{grid-template-columns:1fr}.cb-ferrata-map{position:static}.cb-ferrata-places{grid-template-columns:1fr}}
-
-/* Separate G0 OSM source evidence from confirmed informational ferrata dossiers. */
-.cb-ferrata-osm-source-toggle {
-  display: inline-flex; align-items: center; justify-content: center;
-  max-width: 100%; margin: .7rem 0 .9rem; padding: .65rem .95rem;
-  border: 1px solid var(--cb-border, #7b9484); border-radius: 9px;
-  background: transparent; color: inherit; font: inherit;
-  font-weight: 650; cursor: pointer; text-align: center;
-}
-.cb-ferrata-osm-source-toggle[aria-pressed="true"] {
-  background: rgba(83, 123, 92, .12); border-color: #50785d;
-}
-.cb-ferrata-osm-source-toggle:focus-visible { outline: 3px solid #50785d; outline-offset: 3px; }
-
-/* VieFerrate source-documents: browse by historical region without adding fake map pins. */
-.cb-ferrata-vieferrate-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin: 1rem 0; font-weight: 650; }
-.cb-ferrata-vieferrate-filter select { max-width: 100%; padding: .55rem .7rem; border: 1px solid var(--cb-border, #87978b); border-radius: 8px; background: var(--cb-surface, #fff); color: var(--cb-text, #202b25); font: inherit; }
-.cb-ferrata-vieferrate-filter select:focus-visible { outline: 3px solid #648f70; outline-offset: 2px; }
+.cb-ferrata-connection-group{margin-top:18px}
+.cb-ferrata-connection-group h3{font:800 17px 'Bricolage Grotesque',sans-serif;margin:0 0 9px;color:#244a38}
+.cb-ferrata-osm-source-toggle{display:inline-flex;align-items:center;justify-content:center;max-width:100%;margin:0;padding:.65rem .95rem;border:1px solid #7b9484;border-radius:9px;background:#fffffff0;color:#163d2f;font:700 12px 'Space Grotesk',sans-serif;cursor:pointer;text-align:center;box-shadow:0 4px 18px #1a372820}
+.cb-ferrata-osm-source-toggle[aria-pressed="true"]{background:#e8ffcc;border-color:#50785d}
+.cb-ferrata-osm-source-toggle:focus-visible{outline:3px solid #50785d;outline-offset:3px}
+@media(max-width:880px){.cb-ferrata-places{grid-template-columns:1fr}.cb-ferrata-map-tools{top:12px;left:12px}}
