@@ -234,6 +234,10 @@ export function ClimbingContributionPanel({selected,sitePoint=null,mapPicked=nul
            La proposta sarà verificata prima della pubblicazione.</small>}
          {!onPickModeChange&&<span>La selezione grafica sarà disponibile sulla mappa della falesia.</span>}
        </div>
+       <h3 className="cb-climb-editor-subheading">Informazioni principali</h3>
+       <div className="cb-climb-collaboration-fields">
+         {fields.filter(field=>!ADVANCED_FIELDS.has(field.key)).map(renderField)}
+       </div>
        {mode==='create'&&draft.name?.trim()&&<section className="cb-climb-duplicates"
          aria-label="Controllo dei possibili duplicati" aria-live="polite">
          <h3>Verifica prima di proporre un nuovo elemento</h3>
@@ -260,10 +264,6 @@ export function ClimbingContributionPanel({selected,sitePoint=null,mapPicked=nul
              </label>}
            </>}
        </section>}
-       <h3 className="cb-climb-editor-subheading">Informazioni principali</h3>
-       <div className="cb-climb-collaboration-fields">
-         {fields.filter(field=>!ADVANCED_FIELDS.has(field.key)).map(renderField)}
-       </div>
        <details className="cb-climb-collaboration-advanced">
          <summary>Altre caratteristiche e informazioni di accesso (facoltative)</summary>
          <div className="cb-climb-collaboration-fields">
