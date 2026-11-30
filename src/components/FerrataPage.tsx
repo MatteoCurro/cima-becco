@@ -457,8 +457,7 @@ export function FerrataPage(){
           {osmLoading&&<p className="cb-location-muted-note">Caricamento delle linee originali OSM…</p>}
           {osmError&&<p className="cb-location-muted-note" role="alert">L'overlay OSM non è disponibile; le schede ufficiali restano consultabili.</p>}
           <AlpineAtlasMap places={EMPTY_PLACES} kind="borgo" naturalPoints={points}
-            naturalSourceLines={showOsmSource?osmSourceLines:[]}
-            fitNaturalSourceLines={showOsmSource}
+            naturalSourceLines={showOsmSource?osmSourceLines:EMPTY_SOURCE_LINES}
             onNaturalSourceLineSelect={line=>{
               const match=/^osm:way:([1-9][0-9]*)$/.exec(line.slug);
               if(match)window.open('https://www.openstreetmap.org/way/'+match[1],
