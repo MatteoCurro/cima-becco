@@ -97,7 +97,19 @@ jobs:
           git add public/data/atlas/climbing-curated-public-v1.json
           if git diff --cached --quiet; then echo "Already enriched"; exit 0; fi
           git commit -m "data(climbing): restore 115 lengths and Rocca Pendice rock with citations"
-          git push origin HEAD:feat/climbing-enriched-facts-v1-20261130
+          target="feat/climbing-enriched-facts-v1-20261130"
+          pushed=0
+          for attempt in 1 2 3; do
+            git fetch origin "$target"
+            if ! git rebase "origin/$target"; then
+              git rebase --abort || true
+              echo "Concurrent manifest conflict; refusing to overwrite"
+              exit 1
+            fi
+            if git push origin "HEAD:$target"; then pushed=1; break; fi
+            sleep "$((attempt * 2))"
+          done
+          test "$pushed" = 1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
