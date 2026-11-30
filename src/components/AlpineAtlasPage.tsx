@@ -704,8 +704,9 @@ export function AlpineAtlasPage() {
     .find(s=>s.slug===stageSlug):null;
   return <div className="cb-atlas-page">
     <SiteHeader sticky/>
+    {!slug&&!document.documentElement.classList.contains('cb-terra-forma')&&<ExploreNavigation active={section==='trekking'?'trekking':section==='borghi'?'paesi':section}/>}
     <main className={slug ? 'cb-atlas-shell cb-atlas-shell--detail' : 'cb-atlas-shell cb-tf-index-root'}>
-      {!slug&&<ExploreNavigation active={section==='trekking'?'trekking':section==='borghi'?'paesi':section}/>} 
+      {!slug&&document.documentElement.classList.contains('cb-terra-forma')&&<ExploreNavigation active={section==='trekking'?'trekking':section==='borghi'?'paesi':section}/>} 
       {!slug && <div className="cb-atlas-overline">CIMA BECCO / ESPLORA</div>} 
       {place ? <PlaceDetail place={place} onBack={`#atlante/${section}`}/>
         : trek&&trekStage ? <TrekStageDetail trek={trek} stage={trekStage}/>
