@@ -102,8 +102,42 @@ def route_rows(soup: BeautifulSoup, page_url: str) -> tuple[list[dict], list[dic
         match = ROUTE_UUID.search(desc)
         # The source UUID is essential. Never replace it with an ordinal.
         if match is None:
+            # Preserve even unidentifiable route rows as **provisional source
+            # observations** for private review. Ordinal keys are NOT stable
+            # canonical route IDs and MUST NEVER be promoted or published.
+            title = row.select_one("span.break-words.font-bold.text-foreground")
+            name_unresolved = title.get_text(" ", strip=True) if title else None
+            grade_tag = row.select_one("[data-route-grade]")
+            grade_unresolved = grade_tag.get_text(" ", strip=True) if grade_tag else None
+            if not grade_unresolved or not GRADE.fullmatch(grade_unresolved):
+                grade_unresolved = None
+            provisional_key = "cragguide:unresolved:" + source_path(page_url) + ":row:" + str(position)
+            rows.append({
+                "sourceKey": provisional_key, "kind": "route",
+                "sourceProvider": "cragguide", "sourceUrl": page_url,
+                "sourceParentKey": source_id(page_url),
+                "parentSourceKey": source_id(page_url),
+                "parentMethod": "source_explicit",
+                "name": name_unresolved, "gradeReported": grade_unresolved,
+                "gradeSystemReported": "French" if grade_unresolved else None,
+                "sourceRouteUuid": None, "sourceRoutePosition": position,
+                "identityMethod": "source_documented_child",
+                "identityConfirmed": False,
+                "sourceRouteIdentityConfirmed": False,
+                "sourceReuseAllowed": True, "qualityGate": "G0",
+                "seoIndexable": False, "canonicalId": None,
+                "reviewReasons": ["missing_source_route_uuid",
+                                  "provisional_ordinal_key_not_canonical"],
+                "sourceEvidence": {
+                    "sourceHtmlSelector": '[data-route-row="true"]',
+                    "sourceRoutePosition": position,
+                    "routeUuidAbsent": True,
+                    "unstableProvisionalKey": True,
+                },
+            })
             issues.append({"pageSourceId": source_id(page_url),
-                           "row": position, "reason": "missing_source_route_uuid"})
+                           "row": position, "reason": "missing_source_route_uuid",
+                           "provisionalSourceKey": provisional_key})
             continue
         uuid = match.group(1).lower()
         key = "cragguide:route:" + uuid
