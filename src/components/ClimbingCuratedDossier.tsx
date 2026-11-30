@@ -107,16 +107,42 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo}:P
   const [sidebarMode,setSidebarMode]=useState<'map'|'topos'>('map');
   const [authOpen,setAuthOpen]=useState(false);
   const sidebarRef=useRef<HTMLDivElement>(null);
-  // Recalculate sticky offset as photographs load or the viewport changes.
+  // Direction-aware sticky navigation (like a tall social sidebar).
+  // On scroll down the pane yields only the portion outside the viewport;
+  // on scroll up it slides back to expose the map/photo switch immediately.
   useEffect(()=>{
     const node=sidebarRef.current;
     const aside=node?.parentElement;
     if(!node||!aside)return;
-    const update=()=>aside.style.setProperty('--cb-climb-sidebar-height',
-      Math.ceil(node.getBoundingClientRect().height)+'px');
+    const topLimit=82;
+    let stickyTop=topLimit;
+    let previousScroll=window.scrollY;
+    const lowerBound=()=>Math.min(topLimit,
+      window.innerHeight-node.getBoundingClientRect().height-16);
+    const paint=()=>aside.style.setProperty('--cb-climb-sticky-top',stickyTop+'px');
+    const update=()=>{
+      stickyTop=Math.max(lowerBound(),Math.min(topLimit,stickyTop));
+      paint();
+    };
+    const scroll=()=>{
+      const current=window.scrollY;
+      const delta=current-previousScroll;
+      previousScroll=current;
+      if(window.innerWidth<=900)return;
+      stickyTop=Math.max(lowerBound(),Math.min(topLimit,stickyTop-delta));
+      paint();
+    };
     const observer=new ResizeObserver(update);
-    observer.observe(node);update();
-    return()=>{observer.disconnect();aside.style.removeProperty('--cb-climb-sidebar-height');};
+    observer.observe(node);
+    window.addEventListener('scroll',scroll,{passive:true});
+    window.addEventListener('resize',update);
+    update();
+    return()=>{
+      observer.disconnect();
+      window.removeEventListener('scroll',scroll);
+      window.removeEventListener('resize',update);
+      aside.style.removeProperty('--cb-climb-sticky-top');
+    };
   },[]);
   const byId=useMemo(()=>new Map(catalog.records.map(r=>[r.id,r])),[catalog.records]);
   const link=links.byRecord.get(selected.id);
