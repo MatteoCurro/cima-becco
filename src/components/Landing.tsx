@@ -14,6 +14,7 @@ import { TrailHero } from './TrailHero';
 import { RouteBookmarkButton } from './RouteBookmarkButton';
 import { useUnits } from './UnitsContext';
 import { HomeEditorial } from './HomeEditorial';
+import { TerraFormaLanding } from './TerraFormaLanding';
 
 const ROUTES_LINK = '#routes';
 
@@ -38,6 +39,9 @@ export function Landing() {
   const routes=useMemo(()=>featuredRoutes
     ? mixByDifficulty(featuredRoutes.length?featuredRoutes:dataset?.routes??[])
     : dataset?.routes?mixByDifficulty(dataset.routes):null,[dataset,featuredRoutes]);
+  // One reversible facade, same source datasets and editorials.
+  if(typeof document!=='undefined'&&document.documentElement.classList.contains('cb-terra-forma'))
+    return <TerraFormaLanding routes={[...(featuredRoutes??[]),...(dataset?.routes??[])]}/>;
   return <div className="home">
     <SiteHeader sticky center={<SiteSearch/>}/>
     <TrailHero/>
