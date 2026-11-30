@@ -365,7 +365,7 @@ html.cb-terra-forma .cb-curated-map .cb-atlas-map{height:100%!important}
 /* Natural features, lakes, refuges/bivacchi, municipalities, CAI and trekking.
  * One index shell, with right-side verified map or an explicit no-geometry state. */
 html.cb-terra-forma .cb-atlas-shell.cb-tf-index-root{
-  box-sizing:border-box;display:block;
+  box-sizing:border-box;display:flex;flex-direction:column;
   width:var(--panelWidth);min-width:0;max-width:100%;
   height:calc(100dvh - var(--cb-tf-header));
   padding:0 var(--cb-tf-pad) 70px;margin:0;overflow-y:auto;overflow-x:hidden;
@@ -388,6 +388,8 @@ html.cb-terra-forma .cb-atlas-shell.cb-tf-index-root .cb-atlas-list-map>.cb-atla
 html.cb-terra-forma .cb-atlas-shell.cb-tf-index-root .cb-atlas-list-map .cb-atlas-map{
   display:block;width:100%;height:100%!important;min-height:0;max-height:none;border:0;
 }
+/* Empty-stage placeholders never appear when the classic design is selected. */
+.cb-tf-map-unavailable{display:none}
 html.cb-terra-forma .cb-tf-map-unavailable{
   display:flex!important;flex-direction:column;align-items:flex-start;
   justify-content:center;padding:clamp(30px,5vw,95px)!important;
@@ -610,4 +612,100 @@ html.cb-terra-forma .cb-climb-dossier-g1 .cb-photo-topo-routes button{
 }
 @media(prefers-reduced-motion:reduce){
   html.cb-terra-forma .maplibregl-canvas{scroll-behavior:auto}
+}
+
+
+/* Document DOM order deliberately keeps shared navigation before the content
+ * for classic mode. Terra Forma orders the oversized hero first, followed by
+ * always-visible contextual links, the search and results. */
+@media(min-width:731px){
+ html.cb-terra-forma .cb-atlas-shell.cb-tf-index-root>.cb-atlas-overline{order:-4}
+ html.cb-terra-forma .cb-atlas-shell.cb-tf-index-root>.cb-atlas-intro{order:-3}
+ html.cb-terra-forma .cb-atlas-shell.cb-tf-index-root>.cb-contextual-index-nav{order:-2}
+ html.cb-terra-forma .cb-atlas-shell.cb-tf-index-root>.cb-atlas-list-map{order:-1}
+}
+@media(max-width:730px){
+ html.cb-terra-forma .cb-atlas-shell.cb-tf-index-root>.cb-atlas-overline{order:-1}
+ html.cb-terra-forma .cb-atlas-shell.cb-tf-index-root>.cb-atlas-intro{order:-1}
+ html.cb-terra-forma .cb-atlas-shell.cb-tf-index-root>.cb-atlas-list-map{order:-3}
+}
+/* Main sentieri/cime index is the same Atlas, not an unrelated third style. */
+html.cb-terra-forma .map-page:not(.is-route-detail) .cb-terra-map-index-intro{
+ padding:clamp(23px,2.4vw,36px) var(--cb-tf-pad) 17px;
+ border:0;background:#fff;margin:0;
+}
+html.cb-terra-forma .map-page:not(.is-route-detail) .cb-terra-map-index-intro h2{
+ font:900 clamp(51px,5.25vw,91px)/.98 var(--head);
+ letter-spacing:-.086em;overflow-wrap:anywhere;white-space:normal;
+ text-wrap:balance;color:var(--ink);margin:12px 0 20px;
+}
+html.cb-terra-forma .map-page:not(.is-route-detail) .cb-terra-map-index-intro p{
+ font:500 clamp(17px,1.3vw,21px)/1.52 var(--body);color:#3e5b4c;
+ margin:0;max-width:530px;
+}
+html.cb-terra-forma .map-page:not(.is-route-detail) .cb-terra-map-index-intro .cb-contextual-index-nav{
+ position:sticky;top:0;margin:20px 0 4px;
+}
+html.cb-terra-forma .map-page:not(.is-route-detail) .results,
+html.cb-terra-forma .map-page:not(.is-route-detail) .route-list{
+ padding:17px var(--cb-tf-pad);background:#fff;border:0;border-radius:0;
+}
+html.cb-terra-forma .map-page:not(.is-route-detail) .results-head h2{
+ font:900 clamp(24px,2.3vw,35px)/1.12 var(--head);
+ letter-spacing:-.06em;white-space:normal;overflow-wrap:anywhere;
+}
+html.cb-terra-forma .map-page:not(.is-route-detail) .results-grid{
+ display:grid;grid-template-columns:1fr;gap:0;
+}
+html.cb-terra-forma .map-page:not(.is-route-detail) .results-grid>li{
+ padding:15px 0;margin:0;border:0;border-bottom:1px solid var(--line);
+ border-radius:0;box-shadow:none;background:#fff;
+}
+html.cb-terra-forma .map-page:not(.is-route-detail) .map-filters{
+ width:var(--panelWidth);max-width:100%;
+ padding:0;background:#fff;border-right:1px solid #d5ded6;
+}
+html.cb-terra-forma .map-page:not(.is-route-detail) .map-top{
+ position:relative;z-index:35;background:transparent;
+}
+html.cb-terra-forma .map-page:not(.is-route-detail) .stage{
+ width:100%;height:auto;min-height:0;
+ background:#fff;gap:0;
+}
+@media(min-width:731px){
+ html.cb-terra-forma .map-page:not(.is-route-detail) .stage{
+   display:grid;grid-template-columns:var(--panelWidth) minmax(0,1fr);
+   min-height:calc(100dvh - var(--map-top,0px));
+ }
+ html.cb-terra-forma .map-page:not(.is-route-detail) .stage .list-pane,
+ html.cb-terra-forma .map-page:not(.is-route-detail) .stage .list-pane.open{
+   position:relative;grid-column:1;display:block;
+   height:calc(100dvh - var(--map-top,0px));
+   min-height:0;max-height:none;overflow-y:auto;overflow-x:hidden;
+   scrollbar-width:thin;overscroll-behavior:contain;
+   border-right:1px solid #d5ded6;background:#fff;
+ }
+ html.cb-terra-forma .map-page:not(.is-route-detail) .stage .map-wrap{
+   grid-column:2;position:relative;top:0;
+   height:calc(100dvh - var(--map-top,0px));
+   width:100%;max-width:none;min-height:0;border:0;
+ }
+}
+@media(max-width:730px){
+ html.cb-terra-forma .map-page:not(.is-route-detail) .map-filters{width:100%;max-width:none}
+ html.cb-terra-forma .map-page:not(.is-route-detail) .stage{
+   display:flex;flex-direction:column;height:auto;min-height:0;
+ }
+ html.cb-terra-forma .map-page:not(.is-route-detail) .stage .list-pane,
+ html.cb-terra-forma .map-page:not(.is-route-detail) .stage .list-pane.open{
+   order:2;display:block;position:relative;
+   width:100%;height:auto;max-height:none;overflow:visible;
+   background:#fff;
+ }
+ html.cb-terra-forma .map-page:not(.is-route-detail) .stage .map-wrap{
+   order:1;display:block;visibility:visible;pointer-events:auto;
+   position:relative;inset:auto;width:100%;
+   height:clamp(275px,42dvh,410px);min-height:275px;max-height:410px;
+ }
+ html.cb-terra-forma .map-page:not(.is-route-detail) .view-toggle{display:none}
 }
