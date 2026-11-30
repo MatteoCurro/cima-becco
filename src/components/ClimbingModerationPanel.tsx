@@ -1,6 +1,8 @@
 import {useEffect,useState} from 'react';
+import {loadCuratedClimbing} from '../lib/climbingCurated';
+import {ClimbingProposalDiff,ClimbingVersionDiff} from './ClimbingRevisionDiff';
 import {readClimbingReviewQueue,reviewClimbingContribution,readClimbingEntityRevisions,
-  revertClimbingEntity,type ClimbingProposal} from '../lib/climbingContributions';
+  revertClimbingEntity,readClimbingState,type ClimbingProposal} from '../lib/climbingContributions';
 import './climbingContributions.css';
 
 export function ClimbingModerationPanel({enabled}:{enabled:boolean}){
@@ -10,8 +12,12 @@ export function ClimbingModerationPanel({enabled}:{enabled:boolean}){
  const [confirmed,setConfirmed]=useState<Record<string,boolean>>({});
  const [expanded,setExpanded]=useState<string|null>(null);
  const [revisions,setRevisions]=useState<{
-   version:number;change_type:string;created_at:string;reason:string|null
+   version:number;change_type:string;created_at:string;reason:string|null;
+   previous_facts:Record<string,unknown>;next_facts:Record<string,unknown>
  }[]>([]);
+ const [diffId,setDiffId]=useState<string|null>(null);
+ const [comparison,setComparison]=useState<Record<string,unknown>>({});
+ const [currentVersion,setCurrentVersion]=useState(0);
  const [error,setError]=useState('');
  const [loaded,setLoaded]=useState(false);
  const reload=()=>{setLoaded(false);setError('');
@@ -21,6 +27,18 @@ export function ClimbingModerationPanel({enabled}:{enabled:boolean}){
  };
  useEffect(()=>{if(enabled)reload();},[enabled]);
  if(!enabled)return null;
+ const compare=async(item:ClimbingProposal)=>{
+   if(diffId===item.id){setDiffId(null);return;}
+   setDiffId(item.id);setError('');setComparison({});
+   try{
+     const [catalog,overlay]=await Promise.all([
+       loadCuratedClimbing().catch(()=>null),readClimbingState(item.entity_id),
+     ]);
+     const source=catalog?.records.find(row=>row.id===item.entity_id);
+     setCurrentVersion(overlay?.version??0);
+     setComparison({...source,...(overlay?.facts??{})});
+   }catch{setError('Confronto non disponibile. Ricarica la scheda prima di decidere.');}
+ };
  const decision=async(item:ClimbingProposal,result:'approved'|'rejected')=>{
    if(busy)return;setError('');
    const reason=note[item.id]?.trim()||'';
@@ -69,9 +87,16 @@ export function ClimbingModerationPanel({enabled}:{enabled:boolean}){
       item.action==='create'?'Nuova entità':'Correzione'} · {item.entity_kind}</strong>
     <small>{item.entity_id} · utente {item.author_id||'account cancellato'} ·
       {' '}{new Date(item.created_at).toLocaleString('it-IT')}</small>
-    <dl>{Object.entries(item.patch).map(([field,value])=><div key={field}>
-      <dt>{field}</dt><dd>{String(value)}</dd>
-    </div>)}</dl>
+    <button type="button" aria-expanded={diffId===item.id}
+      onClick={()=>void compare(item)}>{diffId===item.id?'Nascondi confronto':'Confronta modifiche'}</button>
+    {diffId===item.id&&<section aria-label="Confronto modifica prima e dopo">
+      <small>Base: versione approvata {currentVersion} ·
+        {' '}proposta dalla versione {item.base_version}</small>
+      {currentVersion!==item.base_version&&item.action!=='claim'&&<p role="alert">
+        La versione è cambiata. Non approvare senza riconciliare il conflitto.
+      </p>}
+      <ClimbingProposalDiff current={comparison} patch={item.patch}/>
+    </section>}
     <p>{item.note||'Nessuna nota.'}</p>
     {item.source_url&&<a href={item.source_url} target="_blank" rel="noopener noreferrer">
       Apri la fonte della proposta</a>}
@@ -95,8 +120,10 @@ export function ClimbingModerationPanel({enabled}:{enabled:boolean}){
     {expanded===item.id&&<div className="cb-community-revision-log">
       {revisions.length===0&&<p>Nessuna revisione approvata precedente.</p>}
       {revisions.map(rev=><div key={rev.version}>
-        <span>v{rev.version} · {rev.change_type} ·
-          {' '}{new Date(rev.created_at).toLocaleDateString('it-IT')}</span>
+        <strong>v{rev.version} · {rev.change_type} ·
+          {' '}{new Date(rev.created_at).toLocaleDateString('it-IT')}</strong>
+        {rev.reason&&<small>Nota: {rev.reason}</small>}
+        <ClimbingVersionDiff before={rev.previous_facts} after={rev.next_facts}/>
         <button type="button" disabled={busy!==null||!confirmed[item.id]}
           onClick={()=>void revert(item,rev.version)}>Ripristina questa versione</button>
       </div>)}
