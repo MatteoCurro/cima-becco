@@ -91,3 +91,8 @@
  .cb-photo-topo-editor-toolbar label{flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){.cb-photo-topo-tip{scroll-behavior:auto}}
+
+.cb-photo-topo-extra{margin:0 0 15px;border:1px solid #d5e1d4;background:#f4f7f0;border-radius:12px;padding:9px;min-width:0}
+.cb-photo-topo-extra img{display:block;width:100%;height:auto;max-height:430px;object-fit:contain;border-radius:7px}
+.cb-photo-topo-extra figcaption{font-size:11px;line-height:1.55;color:#55715e;margin:8px 3px 4px}
+.cb-photo-topo-extra figcaption a{color:#23543b}
