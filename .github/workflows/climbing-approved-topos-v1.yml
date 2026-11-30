@@ -59,7 +59,7 @@ jobs:
           import json
           from pathlib import Path
           data=json.loads(Path('public/data/atlas/climbing-photo-topos-approved-v1.json').read_text())
-          assert data['photoCount']==4 and data['routeLinksCount']==47
+          assert data['photoCount']==4 and data['routeLinksCount']==41
           assert all(item['media']['license']=='CC0-1.0' for item in data['photos'])
           print("APPROVED_G1",data['photoCount'],data['routeLinksCount'])
           PY
@@ -73,7 +73,7 @@ jobs:
           test "$(git branch --show-current)" = "feature/climbing-dossiers-redesign-v1"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "data(climbing): publish four reviewed Commons CC0 photo topos (47 routes)"
+          git commit -m "data(climbing): publish four reviewed Commons CC0 photo topos (41 routes)"
           git push origin HEAD:feature/climbing-dossiers-redesign-v1
       - uses: actions/upload-artifact@v4
         with:
