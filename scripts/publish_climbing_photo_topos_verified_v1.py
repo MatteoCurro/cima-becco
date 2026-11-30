@@ -21,8 +21,12 @@ import re
 import unicodedata
 from urllib.parse import quote
 
-from scripts.materialize_climbing_photo_topos_v1 import materialize
-from scripts.import_openclimbing_sqlite_routes_v1 import dump
+try:
+    from .materialize_climbing_photo_topos_v1 import materialize
+    from .import_openclimbing_sqlite_routes_v1 import dump
+except ImportError:
+    from materialize_climbing_photo_topos_v1 import materialize
+    from import_openclimbing_sqlite_routes_v1 import dump
 
 REVIEWED = "2026-11-30"
 # filename: (G1 site ID, camera lat, camera lon, OSM parent relation, exact match count)
