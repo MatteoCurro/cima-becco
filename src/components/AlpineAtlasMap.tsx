@@ -5,7 +5,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import '../map/worker';
 import type { Route } from '../types';
 import { MAP_STYLE_URL } from '../map/constants';
-import { installMountainBasemap, MountainBasemapControl } from '../map/mountainBasemap';
+import { installMountainBasemap, MountainBasemapControl, preferredBasemap, type MountainBasemap } from '../map/mountainBasemap';
 import { addRouteHoverLayer, setRouteHover } from '../map/layers';
 import { nearestRoutePointIndex } from '../lib/routeHover';
 import { addAlpinePlaceLayers, alpinePlacesGeoJSON } from '../map/alpineOverlays';
@@ -22,6 +22,8 @@ export interface NaturalMapPoint {
   lat:number;
   lng:number;
   subtype:string;
+  gradeReported?:string;
+  sectorName?:string;
 }
 export interface NaturalSourceLine {
   slug:string;name:string;
@@ -42,7 +44,7 @@ function naturalPointsGeoJSON(points:readonly NaturalMapPoint[]) {
     type:'FeatureCollection' as const,
     features:points.map(p=>({
       type:'Feature' as const,
-      properties:{slug:p.slug,name:p.name,subtype:p.subtype},
+      properties:{slug:p.slug,name:p.name,subtype:p.subtype,gradeReported:p.gradeReported||'',sectorName:p.sectorName||''},
       geometry:{type:'Point' as const,coordinates:[p.lng,p.lat]},
     })),
   };
@@ -86,6 +88,10 @@ interface Props {
   /** Frame all given source POIs only for appropriate parent views; clicking a single
    * route must still center that selected route. False for other Atlas uses. */
   fitNaturalPoints?:boolean;
+  /** Override only this map's initial base style; other Atlas maps keep user preference. */
+  initialBasemap?:MountainBasemap;
+  /** A list-hover interaction never manufactures a GPS position. */
+  highlightedNaturalSlug?:string|null;
   onNaturalSelect?:(place:NaturalMapPoint)=>void;
   kind: AlpinePlace['kind'];
   selected?: AlpinePlace | null;
@@ -115,7 +121,7 @@ function routeGeometry(routes: Route[]) {
 
 /** Mappa riusabile per listati rifugi, paesi e singole pagine locali. */
 const NO_ROUTES: Route[] = [];
-export function AlpineAtlasMap({places,kind,naturalPoints=[],naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,onNaturalSelect,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=[],selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover}:Props) {
+export function AlpineAtlasMap({places,kind,naturalPoints=[],naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,onNaturalSelect,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=[],selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap=preferredBasemap(),highlightedNaturalSlug=null}:Props) {
   const container=useRef<HTMLDivElement>(null);
   const mapRef=useRef<MapLibreMap | null>(null);
   const onSelectRef=useRef(onSelect);
@@ -136,6 +142,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],naturalSourceLines=
   onRouteHoverRef.current=onRouteHover;
   const markerRef=useRef<Marker | null>(null);
   const popupRef=useRef<Popup | null>(null);
+  const naturalPopupRef=useRef<Popup|null>(null);
   const waterRef=useRef(water);waterRef.current=water;
   const onWaterSelectRef=useRef(onWaterSelect);onWaterSelectRef.current=onWaterSelect;
   const initialized=useRef(false);
@@ -160,11 +167,11 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],naturalSourceLines=
       zoom:selected||selectedPoint?13:8.6,minZoom:4,attributionControl:{compact:false},
     });
     mapRef.current=map;
-    map.addControl(new MountainBasemapControl(),'top-right');
+    map.addControl(new MountainBasemapControl(initialBasemap),'top-right');
     map.addControl(new NavigationControl({showCompass:false}),'bottom-right');
     map.on('load',()=>{
       if(mapRef.current!==map)return;
-      installMountainBasemap(map);
+      installMountainBasemap(map,initialBasemap);
       addAlpinePlaceLayers(map,places,{kind,onSelect:(place)=>onSelectRef.current?.(place),getPlace:(slug)=>placesRef.current.find(p=>p.slug===slug)});
       // Same MapLibre source: G2 canonical lake boundaries and strictly
       // map-only G0 agency evidence, visually separated. Not a crosswalk.
@@ -245,6 +252,9 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],naturalSourceLines=
           'circle-stroke-color':['match',['get','subtype'],
             'route','#69422d','crag','#173f30','area','#2a6661','#173f30'],
           'circle-stroke-width':2.5}});
+      map.addLayer({id:'cb-atlas-natural-focused',type:'circle',source:'cb-atlas-natural',
+        filter:['==',['get','slug'],''],paint:{'circle-radius':19,'circle-color':'#f6cd59',
+          'circle-opacity':0.28,'circle-stroke-color':'#fff','circle-stroke-width':3}});
       map.addLayer({id:'cb-atlas-natural-label',type:'symbol',source:'cb-atlas-natural',
         filter:['!',['has','point_count']],minzoom:11,
         layout:{'text-field':['get','name'],'text-font':['Noto Sans Bold'],
@@ -265,6 +275,23 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],naturalSourceLines=
         if(!item)return;
         if(naturalSelectRef.current)naturalSelectRef.current(item);
         else window.location.assign(import.meta.env.BASE_URL+'passi/'+encodeURIComponent(slug)+'/');
+      });
+      map.on('mousemove','cb-atlas-natural-pins',(event)=>{
+        const f=event.features?.[0];
+        if(f?.geometry.type!=='Point')return;
+        const grade=String(f.properties?.gradeReported||'');
+        const sector=String(f.properties?.sectorName||'');
+        if(!grade&&!sector)return;
+        naturalPopupRef.current?.remove();
+        const node=document.createElement('div');
+        const strong=document.createElement('strong');strong.textContent=String(f.properties?.name||'Via');node.append(strong);
+        const small=document.createElement('small');small.style.display='block';
+        small.textContent=[grade,sector].filter(Boolean).join(' · ');node.append(small);
+        naturalPopupRef.current=new Popup({closeButton:false,offset:17,maxWidth:'240px'})
+          .setLngLat(f.geometry.coordinates as [number,number]).setDOMContent(node).addTo(map);
+      });
+      map.on('mouseleave','cb-atlas-natural-pins',()=>{
+        naturalPopupRef.current?.remove();naturalPopupRef.current=null;
       });
       for(const layer of ['cb-atlas-natural-pins','cb-atlas-natural-label']){
         map.on('mouseenter',layer,()=>{map.getCanvas().style.cursor='pointer';});
@@ -356,7 +383,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],naturalSourceLines=
     }
     const observer=new ResizeObserver(()=>map.resize());
     if(container.current)observer.observe(container.current);
-    return ()=>{cancelAnimationFrame(hoverFrame);observer.disconnect();initialized.current=false;markerRef.current?.remove();markerRef.current=null;popupRef.current?.remove();popupRef.current=null;map.remove();mapRef.current=null;};
+    return ()=>{cancelAnimationFrame(hoverFrame);observer.disconnect();initialized.current=false;markerRef.current?.remove();markerRef.current=null;popupRef.current?.remove();popupRef.current=null;naturalPopupRef.current?.remove();naturalPopupRef.current=null;map.remove();mapRef.current=null;};
     // Map init is deliberate: props are updated by separate effects, never re-create the map.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   },[]);
@@ -365,6 +392,12 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],naturalSourceLines=
     const map=mapRef.current;if(!map||!ready)return;
     setRouteHover(map,hoverPoint);
   },[hoverPoint,ready]);
+
+  useEffect(()=>{
+    const map=mapRef.current;
+    if(!map||!ready||!map.getLayer('cb-atlas-natural-focused'))return;
+    map.setFilter('cb-atlas-natural-focused',['==',['get','slug'],highlightedNaturalSlug||'']);
+  },[highlightedNaturalSlug,ready]);
 
   useEffect(()=>{
     const map=mapRef.current;if(!map||!initialized.current)return;
