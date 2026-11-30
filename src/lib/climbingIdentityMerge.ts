@@ -84,6 +84,11 @@ export function preflightClimbingIdentityMerge(args:{
 }):ClimbingIdentityPreflight{
   const {sourceId,targetId,kind,catalog,states,currentMerges,canonicalPath}=args;
   const blockers:string[]=[],warnings:string[]=[];
+  // M5 stage 1: the only public community dossier with a stable navigable
+  // lifecycle is a crag/site. Keep route/sector aliases locked until their
+  // public dossier, relation graph and rollback work end-to-end.
+  if(kind!=='site')blockers.push(
+    'Per il momento sono riconciliabili solo le falesie community. Settori e vie richiedono un flusso di migrazione dedicato.');
   const source=states.find(s=>s.entity_id===sourceId);
   const target=catalog.find(r=>r.id===targetId);
   if(!isCommunityClimbingIdentity(sourceId,kind))blockers.push(
