@@ -160,24 +160,7 @@ export function ClimbingCensusPage(){
   return <div className="cb-explore-page">
     <div className="cb-explore-screen">
       <SiteHeader sticky/>
-      <ExploreNavigation active="falesie">
-        <button type="button" className={browseMode==='routes'?'cb-facet-active':''}
-          aria-pressed={browseMode==='routes'} onClick={()=>setBrowseMode('routes')}>
-          Vie ({fmt(routeCatalogue.length)})
-        </button>
-        {LABELS.map(f=><button type="button" key={f.id}
-          className={browseMode==='places'&&kind===f.id?'cb-facet-active':''}
-          aria-pressed={browseMode==='places'&&kind===f.id}
-          onClick={()=>{setBrowseMode('places');setKind(f.id);}}>{f.label}</button>)}
-        <label className="cb-browse-sort">Fonte
-          <select aria-label="Fonte dati" value={provider} onChange={e=>setProvider(e.target.value as typeof provider)}>
-            <option value="all">Tutte le fonti</option>
-            <option value="osm">OpenStreetMap</option>
-            <option value="openbeta">OpenBeta</option>
-          </select>
-        </label>
-        <span className="cb-browse-count">{browseReady?fmt(browseCount):'…'} in catalogo</span>
-      </ExploreNavigation>
+
       <main className={'cb-explore-workspace cb-explore-mobile-'+mobileTab}>
         <section className="cb-explore-list" aria-label="Censimento aree di arrampicata">
           <div className="cb-explore-list-head">
@@ -202,6 +185,24 @@ export function ClimbingCensusPage(){
                   : null}</>}.
             </p>
           </div>
+      <ExploreNavigation active="falesie">
+        <button type="button" className={browseMode==='routes'?'cb-facet-active':''}
+          aria-pressed={browseMode==='routes'} onClick={()=>setBrowseMode('routes')}>
+          Vie ({fmt(routeCatalogue.length)})
+        </button>
+        {LABELS.map(f=><button type="button" key={f.id}
+          className={browseMode==='places'&&kind===f.id?'cb-facet-active':''}
+          aria-pressed={browseMode==='places'&&kind===f.id}
+          onClick={()=>{setBrowseMode('places');setKind(f.id);}}>{f.label}</button>)}
+        <label className="cb-browse-sort">Fonte
+          <select aria-label="Fonte dati" value={provider} onChange={e=>setProvider(e.target.value as typeof provider)}>
+            <option value="all">Tutte le fonti</option>
+            <option value="osm">OpenStreetMap</option>
+            <option value="openbeta">OpenBeta</option>
+          </select>
+        </label>
+        <span className="cb-browse-count">{browseReady?fmt(browseCount):'…'} in catalogo</span>
+      </ExploreNavigation>
           <p className="cb-climbing-census-disclaimer">
             <strong>Censimento G0.</strong> Una localizzazione sulla mappa non dimostra accessibilità,
             condizioni della roccia o sicurezza delle vie. Record OpenStreetMap e OpenBeta
