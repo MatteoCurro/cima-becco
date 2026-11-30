@@ -85,6 +85,12 @@ jobs:
           # Il client Google OAuth dell'account richiede configurazione separata.
           VITE_COMMUNITY_GOOGLE_ENABLED: 'false'
 
+      - name: Configure isolated Terra Forma preview
+        env:
+          TERRA_MAPBOX_TOKEN: ${{ vars.CIMABECCO_MAPBOX_ACCESS_TOKEN }}
+        run: |
+          node -e "require('node:fs').writeFileSync('dist/terra-forma-v1/config.js','window.CB_TERRA_MAPBOX_TOKEN='+JSON.stringify(process.env.TERRA_MAPBOX_TOKEN||'')+';\\n')"
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
