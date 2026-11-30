@@ -93,6 +93,19 @@ jobs:
                               par=par.parent
                               if not par:break
                               print("ROUTE_MARKER_ANCESTOR",depth,par.name,str(par.get("class"))[:130],par.get_text(" ",strip=True)[:260])
+
+                  route_rows = [
+                      div for div in soup.find_all("div") if
+                      div.get("class") and "border-border-dim" in div.get("class")
+                      and "items-center" in div.get("class") and "w-full" in div.get("class")
+                      and re.match(r"^\d+\s",div.get_text(" ",strip=True))
+                  ]
+                  print("DIRECT_ROUTE_ROWS",len(route_rows))
+                  for row in route_rows[:3]:
+                      print("ROW_CHILDREN",[(c.name,str(c.get("class"))[:120],c.get_text(" ",strip=True)[:180]) for c in row.find_all(recursive=False)])
+                      print("ROW_TITLE",[(v.name,str(v.get("class"))[:100],v.get_text(" ",strip=True)) for v in row.select("span.font-bold")][:5])
+                      print("ROW_LINKS",[(a.get("href"),a.get_text(" ",strip=True)[:60]) for a in row.select("a[href]")][:5])
+                      print("ROW_HTML",str(row)[:2100])
                   print("ROUTE_TAGS_DIV",[
                       (str(tag.get("class"))[:110],tag.get_text(" ",strip=True)[:170])
                       for tag in soup.select("div") if
