@@ -18,7 +18,10 @@ import {FaIcon} from './FaIcon';
 import type {CuratedClimbingCatalog,CuratedClimbingRow} from '../lib/climbingCurated';
 import {approvedToposForRoutes,commonsPhotoSrc,type ApprovedTopoCatalog} from '../lib/climbingPhotoTopos';
 import {buildClimbingPermalinks} from '../lib/climbingPermalinks.mjs';
-import {climbingChildren,gradeDistribution,gradeProfile,routeLengthSummary,independentlyMapped} from '../lib/climbingDossierMetrics';
+import {climbingChildren,gradeDistributionByScale,climbingGradeBucketKey,gradeProfile,
+  routeLengthSummary,independentlyMapped} from '../lib/climbingDossierMetrics';
+import {parseClimbingGrade,displayClimbingGrade,climbingGradeScaleLabel,CLIMBING_GRADE_SCALES,
+  type ClimbingGradeScale} from '../lib/climbingGradeAdapter';
 import {loadAlpinePlaces,alpinePlaceLink,placeBounds,type AlpinePlace} from '../lib/alpinePlaces';
 import {peaksInView} from '../lib/worldPeaks';
 import type {Venue} from '../types';
@@ -32,15 +35,26 @@ type Props={catalog:CuratedClimbingCatalog;selected:CuratedClimbingRow;links:Lin
   topos:ApprovedTopoCatalog|null;routeGeo:VerifiedClimbingRouteGeoCatalog|null;
   cover?:ApprovedClimbingCover};
 const fmt=(n:number)=>n.toLocaleString('it-IT');
-function Grade({value}:{value:string|null|undefined}){
-  const digit=/^[3-9]/.exec(value||'')?.[0];
-  const color=digit?Number(digit)<6?'easy':Number(digit)===6?'medium':'hard':'unknown';
-  return <span className={'cb-climb-grade cb-climb-grade-'+color}>{value||'N.D.'}</span>;
+function Grade({value,scale,displayScale=null}:{value:string|null|undefined;
+ scale?:string|null;displayScale?:ClimbingGradeScale|null}){
+ const parsed=parseClimbingGrade({grade:value,scale});
+ const view=displayClimbingGrade({grade:value,scale},displayScale);
+ const color=parsed.status!=='valid'?'unknown':
+  parsed.band==='beginner'?'easy':parsed.band==='intermediate'?'medium':'hard';
+ const title=view.converted
+  ?'Conversione indicativa: originale '+view.original+' ('+
+    (parsed.status==='valid'?climbingGradeScaleLabel(parsed.scale):'Scala non nota')+')'
+  :view.reason?'Grado di fonte: '+view.original+'. '+view.reason:
+    'Grado originale di fonte: '+view.original;
+ return <span className={'cb-climb-grade cb-climb-grade-'+color} title={title}
+   aria-label={view.converted?view.label+' circa, da '+view.original:view.label}>
+   {view.label}{view.converted&&<abbr title="Conversione indicativa, non sostituisce il grado originale"> ≈</abbr>}
+ </span>;
 }
-function ClimbingRouteRow({row,links,focus,onFocus,done,busy,signedIn,onToggle,onSignIn,people}:{
+function ClimbingRouteRow({row,links,focus,onFocus,done,busy,signedIn,onToggle,onSignIn,people,displayScale}:{
   row:CuratedClimbingRow;links:Links;focus:boolean;onFocus:(id:string|null)=>void;
   done:boolean;busy:boolean;signedIn:boolean;onToggle:()=>void;onSignIn:()=>void;
-  people?:number;
+  people?:number;displayScale:ClimbingGradeScale|null;
 }){
   return <li className={'cb-climb-route-row'+(focus?' is-active':'')}
     onMouseEnter={()=>onFocus(row.id)} onMouseLeave={()=>onFocus(null)}
@@ -49,7 +63,7 @@ function ClimbingRouteRow({row,links,focus,onFocus,done,busy,signedIn,onToggle,o
     <div className="cb-climb-route-row-meta">
       {row.lengthReportedM!=null&&<span title="Lunghezza dichiarata"><FaIcon name="route" size={13}/>{row.lengthReportedM} m</span>}
       {row.boltsCountReported!=null&&<span title="Spit dichiarati, non rinvii consigliati"><FaIcon name="bolt" size={13}/>{row.boltsCountReported}</span>}
-      <Grade value={row.gradeReported}/>
+      <Grade value={row.gradeReported} scale={row.gradeSystemReported} displayScale={displayScale}/>
       <CompletionPeople count={people}/>
       <ClimbingTickButton routeName={row.name} done={done} busy={busy}
         signedIn={signedIn} onToggle={onToggle} onSignIn={onSignIn}/>
@@ -57,20 +71,20 @@ function ClimbingRouteRow({row,links,focus,onFocus,done,busy,signedIn,onToggle,o
   </li>;
 }
 function Histogram({routes}:{routes:CuratedClimbingRow[]}){
-  const groups=gradeDistribution(routes);
-  const peak=Math.max(1,...groups.map(g=>g.count));
-  if(!groups.length)return <p>Gradi non censiti nelle vie di questa scheda.</p>;
-  return <div className="cb-climb-grade-chart">
-    <div className="cb-climb-grade-bars" aria-label="Numero di vie per ciascun grado dichiarato">
-      {groups.map(group=><div className="cb-climb-grade-bar" key={group.grade}
-        title={group.grade+': '+group.count+' vie'}>
-        <span>{group.count}</span><div><b style={{height:Math.max(5,100*group.count/peak)+'%'}}/></div>
-        <small>{group.grade}</small>
-      </div>)}
-    </div>
-    <small>{fmt(groups.reduce((s,g)=>s+g.count,0))} vie con grado dichiarato su {fmt(routes.length)}.
-      Gradi originali, senza conversioni di scala.</small>
-  </div>;
+ const groups=gradeDistributionByScale(routes);
+ const peak=Math.max(1,...groups.map(g=>g.count));
+ if(!groups.length)return <p>Gradi non censiti nelle vie di questa scheda.</p>;
+ return <div className="cb-climb-grade-chart">
+  <div className="cb-climb-grade-bars" aria-label="Vie per grado originale e scala documentata">
+   {groups.map(group=><div className="cb-climb-grade-bar" key={group.key}
+      title={group.grade+' ('+group.scaleLabel+'): '+group.count+' vie'}>
+    <span>{group.count}</span><div><b style={{height:Math.max(5,100*group.count/peak)+'%'}}/></div>
+    <small>{group.grade} · {group.scaleLabel}</small>
+   </div>)}
+  </div>
+  <small>{fmt(groups.reduce((sum,g)=>sum+g.count,0))} vie con grado dichiarato su {fmt(routes.length)}.
+   Gradi originali raggruppati per scala; non si confrontano sistemi incompatibili.</small>
+ </div>;
 }
 function useClimbingSurroundings(point:{lat:number;lng:number}|null){
   const [towns,setTowns]=useState<AlpinePlace[]>([]);
@@ -156,6 +170,18 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
     return updated;
   },[baseSelected,approvedState]);
   const [grade,setGrade]=useState('all');
+ const [displayScale,setDisplayScale]=useState<ClimbingGradeScale|null>(()=>{
+   try{
+     const stored=typeof window!=='undefined'?window.localStorage.getItem('cb-climbing-grade-display-v1'):null;
+     return CLIMBING_GRADE_SCALES.find(scale=>scale===stored)??null;
+   }catch{return null;}
+ });
+ useEffect(()=>{
+   try{
+     if(displayScale)window.localStorage.setItem('cb-climbing-grade-display-v1',displayScale);
+     else window.localStorage.removeItem('cb-climbing-grade-display-v1');
+   }catch{/* Browser preference storage unavailable */}
+ },[displayScale]);
   const [search,setSearch]=useState('');
   const [limit,setLimit]=useState(150);
   const [hovered,setHovered]=useState<string|null>(null);
@@ -212,7 +238,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
   const ticks=useClimbingTicks(routes.map(route=>route.id));
   const publicCounts=usePublicCompletionCounts('climbing_route',routes.map(route=>route.id));
   const sectors=useMemo(()=>children.filter(r=>r.kind==='sector'||r.kind==='subsector'),[children]);
-  const stats=useMemo(()=>gradeDistribution(routes),[routes]);
+  const stats=useMemo(()=>gradeDistributionByScale(routes),[routes]);
   const photoTopos=useMemo(()=>approvedToposForRoutes(topos,routes.map(r=>r.id)),[topos,routes]);
   const photoRouteCount=photoTopos.reduce((n,photo)=>n+photo.routes.length,0);
   // Photo-topos are the default only until the reader chooses a view.
@@ -224,7 +250,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
   const heroPhoto=photoTopos[0]?.commonsFile;
   useEffect(()=>setHeroImageBroken(false),[heroPhoto,cover?.commonsFile]);
   const filtered=useMemo(()=>routes.filter(r=>
-    (grade==='all'||r.gradeReported===grade)&&
+    (grade==='all'||climbingGradeBucketKey(r.gradeReported,r.gradeSystemReported)===grade)&&
     (!search||r.name.toLocaleLowerCase('it').includes(search.toLocaleLowerCase('it')))),
     [routes,grade,search]);
   const groupRows=useMemo(()=>sectors.map(s=>({sector:s,items:filtered.filter(r=>r.parentId===s.id)}))
@@ -409,7 +435,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
         <DetailSectionHeading kicker="INFORMAZIONI TECNICHE" title={selected.kind==='route'?'Scheda tecnica della via':'La parete, in breve'}/>
         <DetailFacts rows={[
           ...(rock?[{label:'Tipo di roccia',value:rock}]:[]),
-          ...(selected.kind==='route'&&selected.gradeReported?[{label:'Grado',value:<Grade value={selected.gradeReported}/>}]:[]),
+          ...(selected.kind==='route'&&selected.gradeReported?[{label:'Grado',value:<Grade value={selected.gradeReported} scale={selected.gradeSystemReported} displayScale={displayScale}/>}]:[]),
           ...(selected.kind==='route'&&selected.lengthReportedM!=null?[{label:'Lunghezza',value:selected.lengthReportedM+' m'}]:[]),
           ...(selected.kind==='route'&&selected.pitchesReported!=null?[{label:'Tiri',value:String(selected.pitchesReported)}]:[]),
           ...(selected.kind==='route'&&selected.boltsCountReported!=null?[{label:'Spit riportati',value:String(selected.boltsCountReported)}]:[]),
@@ -448,17 +474,30 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
         <label className="cb-climb-route-search">Cerca una via
           <input type="search" value={search} placeholder="Nome della via…"
             onChange={e=>setSearch(e.target.value)}/></label>
-        <div className="cb-climb-grade-filter" role="group" aria-label="Filtra per grado">
+        <label className="cb-climb-route-search">Visualizza i gradi nella scala
+           <select aria-label="Scala dei gradi da visualizzare" value={displayScale??'source'}
+             onChange={event=>setDisplayScale(event.target.value==='source'?null:
+               event.target.value as ClimbingGradeScale)}>
+             <option value="source">Originale della fonte</option>
+             {CLIMBING_GRADE_SCALES.map(scale=><option key={scale} value={scale}>
+               {climbingGradeScaleLabel(scale)}
+             </option>)}
+           </select>
+         </label>
+         {displayScale&&<p className="cb-climb-result-count">Le conversioni sono indicative. Il grado originale rimane conservato e consultabile.</p>}
+         <div className="cb-climb-grade-filter" role="group" aria-label="Filtra per grado e scala">
           <button type="button" aria-pressed={grade==='all'} onClick={()=>setGrade('all')}>Tutti</button>
-          {stats.map(item=><button type="button" key={item.grade}
-            aria-pressed={grade===item.grade} onClick={()=>setGrade(item.grade)}>
-            <Grade value={item.grade}/><small>{item.count}</small></button>)}
+          {stats.map(item=><button type="button" key={item.key}
+             aria-pressed={grade===item.key} onClick={()=>setGrade(item.key)}
+             title={item.grade+' · '+item.scaleLabel}>
+             <Grade value={item.grade} scale={item.scale??item.scaleLabel}
+               displayScale={displayScale}/><small>{item.scaleLabel} · {item.count}</small></button>)}
         </div>
         <p className="cb-climb-result-count">{fmt(filtered.length)} vie corrispondenti</p>
         {ticks.error&&<p role="alert" className="cb-climb-editor-error">{ticks.error}</p>}
         {direct.length>0&&<div className="cb-climb-sector-group">
           <h3>Vie direttamente collegate</h3>
-          <ul>{direct.slice(0,limit).map(r=><ClimbingRouteRow key={r.id} row={r} links={links}
+          <ul>{direct.slice(0,limit).map(r=><ClimbingRouteRow key={r.id} row={r} links={links} displayScale={displayScale}
             people={publicCounts.get(r.id)} focus={hovered===r.id} onFocus={setHovered}
             done={ticks.completed.has(r.id)} busy={ticks.busy.has(r.id)}
             signedIn={ticks.isSignedIn} onToggle={()=>{void ticks.toggle(r.id);}}
@@ -477,7 +516,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
               <FaIcon name="mountain" size={14}/> Apri foto con {items.filter(r=>topoRouteIds.has(r.id)).length} vie tracciate
             </a>}
           </div>
-          <ul>{items.slice(0,limit).map(r=><ClimbingRouteRow key={r.id} row={r} links={links}
+          <ul>{items.slice(0,limit).map(r=><ClimbingRouteRow key={r.id} row={r} links={links} displayScale={displayScale}
             people={publicCounts.get(r.id)} focus={hovered===r.id} onFocus={setHovered}
             done={ticks.completed.has(r.id)} busy={ticks.busy.has(r.id)}
             signedIn={ticks.isSignedIn} onToggle={()=>{void ticks.toggle(r.id);}}
