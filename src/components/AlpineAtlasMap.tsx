@@ -10,6 +10,7 @@ import { addRouteHoverLayer, setRouteHover } from '../map/layers';
 import { nearestRoutePointIndex } from '../lib/routeHover';
 import { addAlpinePlaceLayers, alpinePlacesGeoJSON } from '../map/alpineOverlays';
 import type { AlpinePlace } from '../lib/alpinePlaces';
+import type {IllustrativeSectorRegion} from '../lib/climbingSectorEnvelopes';
 import type { AlpineWaterPoint } from '../lib/alpineWater';
 import { potabilityLabel } from '../lib/alpineWater';
 import { waterDisplayName, waterKindLabel } from '../lib/waterPresentation';
@@ -31,6 +32,13 @@ export interface NaturalSourceLine {
   coordinates:number[][];
 }
 const NO_NATURAL_LINES:NaturalSourceLine[]=[];
+const NO_SECTOR_REGIONS:IllustrativeSectorRegion[]=[];
+function sectorRegionsGeoJSON(regions:readonly IllustrativeSectorRegion[]){
+  return {type:'FeatureCollection' as const,
+    features:regions.map(r=>({type:'Feature' as const,
+      properties:{slug:r.slug,name:r.name,color:r.color,illustrative:true},
+      geometry:r.geometry}))};
+}
 function naturalSourceLinesGeoJSON(lines:readonly NaturalSourceLine[]){
   return {type:'FeatureCollection' as const,
     features:lines.filter(l=>l.coordinates.length>=2).map(l=>({
@@ -80,6 +88,8 @@ interface Props {
   onNaturalPolygonSelect?:(place:NaturalWaterPolygon)=>void;
   selectedPolygonSlug?:string|null;
   naturalPoints?:NaturalMapPoint[];
+  /** Visual envelopes ONLY from independently verified route points; never real boundaries. */
+  illustrativeRegions?:IllustrativeSectorRegion[];
   /** G0 original OSM route lines. Do not treat a geometry as separate pitches. */
   naturalSourceLines?:NaturalSourceLine[];
   /** Optional source-line action; a line is NOT a validated trail or ferrata. */
@@ -121,7 +131,7 @@ function routeGeometry(routes: Route[]) {
 
 /** Mappa riusabile per listati rifugi, paesi e singole pagine locali. */
 const NO_ROUTES: Route[] = [];
-export function AlpineAtlasMap({places,kind,naturalPoints=[],naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,onNaturalSelect,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=[],selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap=preferredBasemap(),highlightedNaturalSlug=null}:Props) {
+export function AlpineAtlasMap({places,kind,naturalPoints=[],illustrativeRegions=NO_SECTOR_REGIONS,naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,onNaturalSelect,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=[],selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap=preferredBasemap(),highlightedNaturalSlug=null}:Props) {
   const container=useRef<HTMLDivElement>(null);
   const mapRef=useRef<MapLibreMap | null>(null);
   const onSelectRef=useRef(onSelect);
@@ -129,6 +139,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],naturalSourceLines=
   const placesRef=useRef(places);
   placesRef.current=places;
   const naturalRef=useRef(naturalPoints);naturalRef.current=naturalPoints;
+  const regionsRef=useRef(illustrativeRegions);regionsRef.current=illustrativeRegions;
   const naturalSourceLinesRef=useRef(naturalSourceLines);
   naturalSourceLinesRef.current=naturalSourceLines;
   const naturalSourceSelectRef=useRef(onNaturalSourceLineSelect);
@@ -229,6 +240,15 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],naturalSourceLines=
       map.on('mouseleave','cb-atlas-original-climbing-lines',()=>{
         map.getCanvas().style.cursor='';
       });
+      // Decorative zones are NOT measured sectors and never generated from a single site pin.
+      map.addSource('cb-climbing-illustrative-zones',{type:'geojson',
+        data:sectorRegionsGeoJSON(regionsRef.current)});
+      map.addLayer({id:'cb-climbing-illustrative-zones-fill',type:'fill',
+        source:'cb-climbing-illustrative-zones',
+        paint:{'fill-color':['get','color'],'fill-opacity':0.2}});
+      map.addLayer({id:'cb-climbing-illustrative-zones-line',type:'line',
+        source:'cb-climbing-illustrative-zones',
+        paint:{'line-color':['get','color'],'line-width':2.5,'line-opacity':0.92}});
       // A generic POI overlay in the SAME map engine, not a parallel map.
       // Nature points remain distinct from source-only water and refuges.
       map.addSource('cb-atlas-natural',{type:'geojson',
@@ -371,6 +391,8 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],naturalSourceLines=
       if(!initialized.current||mapRef.current!==map)return;
       (map.getSource('cb-atlas-natural-lakes') as GeoJSONSource).setData(naturalWaterGeoJSON(waterPolygonsRef.current));
       (map.getSource('cb-atlas-natural') as GeoJSONSource).setData(naturalPointsGeoJSON(naturalRef.current));
+      (map.getSource('cb-climbing-illustrative-zones') as GeoJSONSource)
+        .setData(sectorRegionsGeoJSON(regionsRef.current));
       (map.getSource('cb-atlas-original-climbing-lines') as GeoJSONSource)
         .setData(naturalSourceLinesGeoJSON(naturalSourceLinesRef.current));
       (map.getSource('cb-atlas-nearby-routes') as GeoJSONSource).setData(routeGeometry(routes));
@@ -392,6 +414,12 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],naturalSourceLines=
     const map=mapRef.current;if(!map||!ready)return;
     setRouteHover(map,hoverPoint);
   },[hoverPoint,ready]);
+
+  useEffect(()=>{
+    const map=mapRef.current;if(!map||!ready)return;
+    (map.getSource('cb-climbing-illustrative-zones') as GeoJSONSource | undefined)
+      ?.setData(sectorRegionsGeoJSON(illustrativeRegions));
+  },[illustrativeRegions,ready]);
 
   useEffect(()=>{
     const map=mapRef.current;
