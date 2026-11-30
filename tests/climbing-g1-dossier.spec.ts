@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import {readFileSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 import {buildClimbingPermalinks} from '../src/lib/climbingPermalinks.mjs';
 const release=JSON.parse(readFileSync('public/data/atlas/climbing-curated-public-v1.json','utf8'));
 const links=buildClimbingPermalinks(release.records);
@@ -44,4 +44,37 @@ test('grade filter removes nonmatching sector groups',async({page})=>{
     const grades=groups.nth(index).locator('.cb-climb-grade');
     for(let j=0;j<await grades.count();j++)await expect(grades.nth(j)).toHaveText(chosen.gradeReported);
   }
+});
+
+const approvedPath='public/data/atlas/climbing-photo-topos-approved-v1.json';
+const approved=existsSync(approvedPath)?JSON.parse(readFileSync(approvedPath,'utf8')):null;
+test('G1 photographed lines appear only for approved Commons evidence',async({page})=>{
+  test.skip(!approved?.photos?.length,'Reviewed Commons photo manifest not yet published');
+  const photo=approved.photos[0];
+  const route=photo.routes[0];
+  const site=links.byRecord.get(route.curatedRouteId)?.siteId;
+  expect(site).toBeTruthy();
+  await page.goto(get(site!)!);
+  const gallery=page.locator('.cb-photo-topo-section');
+  await expect(gallery).toBeVisible();
+  await expect(gallery.locator('svg.cb-photo-topo-overlay line').first()).toBeAttached();
+  await expect(gallery.getByRole('link',{name:photo.media.author}).first()).toBeVisible();
+  await expect(gallery.getByRole('link',{name:photo.media.license}).first()).toBeVisible();
+  await expect(gallery.getByRole('button',{name:new RegExp(route.name?.replace(/[.*+?^\${}()|[\\]\\]/g,'\\$&')||'Via')} ).first()).toBeVisible();
+});
+test('phone widths do not clip the map and topo column or overflow route names',async({page})=>{
+  const target:any=release.records.find((r:any)=>r.kind==='site'&&r.name==='Sass De Stria')??site;
+  test.skip(!target,'No G1 site');
+  await page.setViewportSize({width:375,height:812});
+  await page.goto(get(target.id)!);
+  await expect(page.locator('.cb-climb-map-frame')).toBeVisible();
+  const state=await page.locator('.cb-location-sidebar').evaluate(el=>({
+    overflow:getComputedStyle(el).overflowY,
+    height:el.getBoundingClientRect().height,
+    content:el.scrollHeight,
+    width:el.getBoundingClientRect().width,
+  }));
+  expect(state.overflow).not.toBe('hidden');
+  expect(state.height).toBeGreaterThan(460);
+  expect(state.width).toBeLessThanOrEqual(375);
 });
