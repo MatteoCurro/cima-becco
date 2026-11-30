@@ -22,7 +22,7 @@ test('individual climbing route loads without a generated GPS attack pin',async(
   test.skip(!route,'No published G1 route');
   await page.goto(get(route.id)!);
   await expect(page.getByRole('heading',{level:1,name:route.name})).toBeVisible();
-  await expect(page.getByText('Rinvii consigliati')).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Scheda tecnica della via'})).toBeVisible();
   const photoToggle=page.getByRole('tab',{name:/Foto e vie/});
   if(await photoToggle.count())await page.getByRole('tab',{name:/Mappa satellitare/}).click();
   await expect(page.locator('.cb-climb-map-note')).toContainText('non l’attacco della via');

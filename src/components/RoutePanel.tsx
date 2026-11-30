@@ -9,6 +9,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { endpointIconMarkup } from '../map/endpoints';
 import { RouteBookmarkButton } from './RouteBookmarkButton';
+import { AtlasCompletionButton } from './AtlasCompletion';
 import type { Route, RoutePoint, Venue } from '../types';
 import { computeGain, cumulativeDistances, totalDistanceM } from '../lib/elevation';
 import { linkVenues, routeDirectionsUrl, routeEndpoints, routeHasElevation } from '../lib/routes';
@@ -584,6 +585,10 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
         <span className="cima-trail-area">{region}{route.loop ? ' · Anello' : ''}</span>
       </div>
       <p className="cima-route-description">{trailDescription(route)}</p>
+      {route.source==='curated'&&<AtlasCompletionButton kind={
+        routeKind.kind==='ferrata'&&routeKind.evidence==='catalogued'?'ferrata':'trail'
+      } entityId={route.slug} name={route.name}/>}
+
       {(fullDetail||expanded)&&<div className="cb-route-effort-explanation">
         <strong>Perché questa etichetta?</strong>
         <p>{mood.explanation}</p>

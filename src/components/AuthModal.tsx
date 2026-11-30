@@ -310,7 +310,7 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
               setUsername(generateBattleName(username));
               setUsernameSuggested(true);
             }}>🎲 Fatti dare un altro nome dal Becco</button>
-            <p className="profile-note">Il nome è solo una proposta: puoi scriverne uno tuo ora o dal profilo. Il nickname rimane privato finché non pubblichi il profilo. Se è già utilizzato, ne riceverai uno provvisorio modificabile dalle impostazioni. Leggi l’<a href="/#privacy">informativa privacy</a>.</p>
+            <p className="profile-note">Il nome è solo una proposta: puoi scriverne uno tuo ora o dal profilo. Dopo la conferma email, nickname e biografia del profilo sono pubblici per impostazione iniziale; potrai renderlo privato nelle impostazioni. Email, preferiti, attività e GPX restano privati. Se è già utilizzato, ne riceverai uno provvisorio modificabile dalle impostazioni. Leggi l’<a href="/#privacy">informativa privacy</a>.</p>
             <label className="field">
               Email
               <input
@@ -435,7 +435,7 @@ export function SetPasswordModal({ onClose }: { onClose: () => void }) {
           if (ready && !busy) void submit();
         }}
       >
-        <p className="profile-note">Hai aperto un invito o un link di recupero: la sessione è già stata verificata. Scegli una password personale per accedere anche in futuro. Il profilo resta privato per impostazione predefinita.</p>
+        <p className="profile-note">Hai aperto un invito o un link di recupero: la sessione è già stata verificata. Scegli una password personale per accedere anche in futuro. Alla conferma email il profilo (solo nickname e biografia) è pubblico, salvo che tu lo renda privato nelle impostazioni. Le attività restano riservate.</p>
         <label className="field">
           Nuova password
           <input

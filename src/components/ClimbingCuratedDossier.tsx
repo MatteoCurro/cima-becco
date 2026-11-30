@@ -3,7 +3,11 @@ import {DetailLayout,DetailMetrics,DetailFacts,DetailSectionHeading} from './Det
 import {DetailJumpNav} from './DetailJumpNav';
 import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
 import {ClimbingPhotoTopos} from './ClimbingPhotoTopos';
+import {ClimbingVectorCover} from './ClimbingVectorCover';
+import {NearbyClimbingTrails} from './NearbyClimbingTrails';
+import {coverSrc,type ApprovedClimbingCover} from '../lib/climbingCoverPhotos';
 import {ClimbingTickButton} from './ClimbingTickButton';
+import {CompletionPeople,usePublicCompletionCounts} from './AtlasCompletion';
 import {AuthModal} from './AuthModal';
 import {useClimbingTicks} from '../lib/useClimbingTicks';
 import {FaIcon} from './FaIcon';
@@ -21,16 +25,18 @@ import './climbingCuratedDossier.css';
 
 type Links=ReturnType<typeof buildClimbingPermalinks>;
 type Props={catalog:CuratedClimbingCatalog;selected:CuratedClimbingRow;links:Links;
-  topos:ApprovedTopoCatalog|null;routeGeo:VerifiedClimbingRouteGeoCatalog|null};
+  topos:ApprovedTopoCatalog|null;routeGeo:VerifiedClimbingRouteGeoCatalog|null;
+  cover?:ApprovedClimbingCover};
 const fmt=(n:number)=>n.toLocaleString('it-IT');
 function Grade({value}:{value:string|null|undefined}){
   const digit=/^[3-9]/.exec(value||'')?.[0];
   const color=digit?Number(digit)<6?'easy':Number(digit)===6?'medium':'hard':'unknown';
   return <span className={'cb-climb-grade cb-climb-grade-'+color}>{value||'N.D.'}</span>;
 }
-function ClimbingRouteRow({row,links,focus,onFocus,done,busy,signedIn,onToggle,onSignIn}:{
+function ClimbingRouteRow({row,links,focus,onFocus,done,busy,signedIn,onToggle,onSignIn,people}:{
   row:CuratedClimbingRow;links:Links;focus:boolean;onFocus:(id:string|null)=>void;
   done:boolean;busy:boolean;signedIn:boolean;onToggle:()=>void;onSignIn:()=>void;
+  people?:number;
 }){
   return <li className={'cb-climb-route-row'+(focus?' is-active':'')}
     onMouseEnter={()=>onFocus(row.id)} onMouseLeave={()=>onFocus(null)}
@@ -40,6 +46,7 @@ function ClimbingRouteRow({row,links,focus,onFocus,done,busy,signedIn,onToggle,o
       {row.lengthReportedM!=null&&<span title="Lunghezza dichiarata"><FaIcon name="route" size={13}/>{row.lengthReportedM} m</span>}
       {row.boltsCountReported!=null&&<span title="Spit dichiarati, non rinvii consigliati"><FaIcon name="bolt" size={13}/>{row.boltsCountReported}</span>}
       <Grade value={row.gradeReported}/>
+      <CompletionPeople count={people}/>
       <ClimbingTickButton routeName={row.name} done={done} busy={busy}
         signedIn={signedIn} onToggle={onToggle} onSignIn={onSignIn}/>
     </div>
@@ -63,15 +70,20 @@ function Histogram({routes}:{routes:CuratedClimbingRow[]}){
 }
 function useClimbingSurroundings(point:{lat:number;lng:number}|null){
   const [towns,setTowns]=useState<AlpinePlace[]>([]);
+  const [refuges,setRefuges]=useState<AlpinePlace[]>([]);
   const [summits,setSummits]=useState<Venue[]>([]);
   useEffect(()=>{
     let active=true;
-    if(!point){setTowns([]);setSummits([]);return()=>{active=false;};}
+    if(!point){setTowns([]);setRefuges([]);setSummits([]);return()=>{active=false;};}
     const p={lat:point.lat,lng:point.lng};
     void loadAlpinePlaces().then(d=>{
-      if(active)setTowns(d.places.filter(x=>x.kind==='borgo'&&
+      if(!active)return;
+      setTowns(d.places.filter(x=>x.kind==='borgo'&&
         straightLineKm(p,x)<20)
         .sort((a,b)=>straightLineKm(p,a)-straightLineKm(p,b)).slice(0,4));
+      setRefuges(d.places.filter(x=>x.kind==='rifugio'&&
+        straightLineKm(p,x)<15)
+        .sort((a,b)=>straightLineKm(p,a)-straightLineKm(p,b)).slice(0,3));
     });
     void peaksInView(placeBounds({lat:p.lat,lng:p.lng},12))
       .then(items=>{
@@ -82,23 +94,39 @@ function useClimbingSurroundings(point:{lat:number;lng:number}|null){
       }).catch(()=>{});
     return()=>{active=false;};
   },[point?.lat,point?.lng]);
-  return {towns,summits};
+  return {towns,refuges,summits};
 }
-function Nearby({point,towns,summits}:{point:{lat:number;lng:number}|null;
-  towns:AlpinePlace[];summits:Venue[]}){
-  if(!point)return <p>Località e montagne vicine non attribuibili senza coordinate geografiche verificate.</p>;
-  if(!towns.length&&!summits.length)return <p>Le coordinate del luogo sono censite; gli altri collegamenti territoriali saranno aggiunti solo quando documentati.</p>;
+function Nearby({point,towns,refuges,summits}:{point:{lat:number;lng:number}|null;
+  towns:AlpinePlace[];refuges:AlpinePlace[];summits:Venue[]}){
+  if(!point)return <p>La posizione di questa falesia non consente ancora di identificare località o rifugi nei dintorni.</p>;
+  const nearest=[towns[0],refuges[0]].filter((p):p is AlpinePlace=>Boolean(p));
+  const photo=(place:AlpinePlace)=>place.photo?.url||
+    place.media?.find(m=>m.kind==='photo'&&m.reuseAllowed&&m.subjectVerified)?.url;
   return <div className="cb-climb-nearby-copy">
-    {towns.length>0&&<p>Tra i paesi e le località documentati nei dintorni:
-      {' '}{towns.map((x,i)=><span key={x.slug}>{i?', ':''}
-        <a href={alpinePlaceLink(x)}>{x.name}</a>
-        {' '}({straightLineKm(point,x).toLocaleString('it-IT',{maximumFractionDigits:1})} km)</span>)}.</p>}
-    {summits.length>0&&<p>Tra le montagne geograficamente vicine si trovano
-      {' '}{summits.map((x,i)=><span key={x.slug}>{i?', ':''}{x.name}</span>)}.</p>}
-    <small className="cb-climb-detail-footnote">Le distanze sono in linea d'aria e non indicano un itinerario di accesso.</small>
+    {nearest.length>0&&<div className="cb-climb-nearby-cards">
+      {nearest.map(place=><a key={place.kind+':'+place.slug} href={alpinePlaceLink(place)}
+        className="cb-climb-nearby-card">
+        <span className="cb-climb-nearby-thumbnail">
+          {photo(place)?<img src={photo(place)} alt={place.name} loading="lazy"/>:
+            <FaIcon name={place.kind==='rifugio'?'bed':'location-dot'} size={23}/>}
+        </span>
+        <span className="cb-climb-nearby-text">
+          <small>{place.kind==='rifugio'?'Rifugio nei dintorni':'Località vicina'} · {straightLineKm(point,place).toLocaleString('it-IT',{maximumFractionDigits:1})} km</small>
+          <strong>{place.name}</strong>
+          {place.elevationM!=null&&<span>{place.elevationM.toLocaleString('it-IT')} m di quota</span>}
+        </span>
+      </a>)}
+    </div>}
+    {towns.length>1&&<p>Altre località vicine: {towns.slice(1).map((x,i)=><span key={x.slug}>
+      {i?', ':''}<a href={alpinePlaceLink(x)}>{x.name}</a>
+    </span>)}.</p>}
+    {summits.length>0&&<p>Tra le cime vicine: {summits.map((x,i)=><span key={x.slug}>
+      {i?', ':''}{x.name}</span>)}.</p>}
+    {nearest.length===0&&summits.length===0&&<p>Nessun luogo vicino verificato nel catalogo corrente.</p>}
+    <small className="cb-climb-detail-footnote">Le distanze sono in linea d'aria, non certificano la presenza di sentieri di accesso.</small>
   </div>;
 }
-export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo}:Props){
+export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo,cover}:Props){
   const [grade,setGrade]=useState('all');
   const [search,setSearch]=useState('');
   const [limit,setLimit]=useState(150);
@@ -152,6 +180,7 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo}:P
   const routes=useMemo(()=>selected.kind==='route'?[selected]:children.filter(r=>r.kind==='route'),
     [selected,children]);
   const ticks=useClimbingTicks(routes.map(route=>route.id));
+  const publicCounts=usePublicCompletionCounts('climbing_route',routes.map(route=>route.id));
   const sectors=useMemo(()=>children.filter(r=>r.kind==='sector'||r.kind==='subsector'),[children]);
   const stats=useMemo(()=>gradeDistribution(routes),[routes]);
   const photoTopos=useMemo(()=>approvedToposForRoutes(topos,routes.map(r=>r.id)),[topos,routes]);
@@ -161,7 +190,7 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo}:P
   useEffect(()=>{setSidebarMode(photoTopos.length?'topos':'map');},[selected.id,photoTopos.length]);
   const topoRouteIds=useMemo(()=>new Set(photoTopos.flatMap(photo=>photo.routes.map(route=>route.curatedRouteId))),[photoTopos]);
   const heroPhoto=photoTopos[0]?.commonsFile;
-  useEffect(()=>setHeroImageBroken(false),[heroPhoto]);
+  useEffect(()=>setHeroImageBroken(false),[heroPhoto,cover?.commonsFile]);
   const filtered=useMemo(()=>routes.filter(r=>
     (grade==='all'||r.gradeReported===grade)&&
     (!search||r.name.toLocaleLowerCase('it').includes(search.toLocaleLowerCase('it')))),
@@ -258,32 +287,40 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo}:P
         {parent&&parent.id!==site?.id&&<span> / <a href={links.byRecord.get(parent.id)?.path}>{parent.name}</a></span>}
         <span> / {selected.name}</span>
       </nav>
-      <div className="cb-climb-dossier-cover" aria-label="Immagine introduttiva della falesia">
-        {heroPhoto&&!heroImageBroken?<img src={commonsPhotoSrc(heroPhoto,960)}
-          alt={'Fotografia verificata della parete: '+heroPhoto}
-          onError={()=>setHeroImageBroken(true)} loading="eager"/>:
-          <div className="cb-climb-dossier-cover-fallback" aria-label="Illustrazione astratta, non fotografia reale">
-            <FaIcon name="mountain" size={56}/><span>CIMA BECCO / ARRAMPICATA</span>
-          </div>}
-        <small>{heroPhoto&&!heroImageBroken?'Fotografia da Wikimedia Commons · crediti in fondo alla scheda':'ATLANTE DELLA MONTAGNA'}</small>
+      <div className="cb-climb-dossier-cover" aria-label="Copertina della falesia">
+        <ClimbingVectorCover/>
+        {!heroImageBroken&&(cover||heroPhoto)&&<img
+          src={cover?coverSrc(cover,1200):commonsPhotoSrc(heroPhoto!,1200)}
+          alt={cover?.role==='local-rock-context'
+            ?'Pareti vicine documentate: '+cover.depicted
+            :'Fotografia della parete di '+(site?.name||selected.name)}
+          onError={()=>setHeroImageBroken(true)} loading="eager"/>}
+        <small>{!heroImageBroken&&cover?
+          <> {cover.role==='local-rock-context'?'Parete nei dintorni (non la falesia)':'Fotografia verificata'}:
+            {' '}<a href={cover.sourcePageUrl} target="_blank" rel="noopener noreferrer">
+              {cover.author} · {cover.license}</a></>:
+          !heroImageBroken&&heroPhoto?'Foto-topo Commons · crediti nella galleria':
+          'ILLUSTRAZIONE VETTORIALE · CIMA BECCO'}</small>
       </div>
       <header className="cb-climb-dossier-hero">
         <span className="cb-climb-label">{kind} / G1 VERIFICATO</span>
         <h1>{selected.name}</h1>
         <p>{selected.kind==='route'
           ?'Via del catalogo Cima Becco: solo metadati esplicitamente riportati dalle fonti, senza dedurre attacchi e protezioni.'
-          :'In questa parete sono censite '+fmt(routes.length)+' vie'+
+          :(selected.kind==='site'?'Nella falesia':'In questo settore')+
+            ' sono censite '+fmt(routes.length)+' vie'+
             (sectors.length?' e '+fmt(sectors.length)+' settori e sottosettori':'')+'.'}
           {rock?' La roccia indicata per il luogo è '+rock+'.':''}
           {length?' La lunghezza media delle '+length.measured+' vie misurate è '+length.average+
             ' m (campione parziale).':''}
-          {nearby.towns.length?' La falesia si trova nei dintorni di '+nearby.towns.slice(0,2).map(x=>x.name).join(' e ')+'.':''}
+          {nearby.towns.length?' Nei dintorni si trova '+nearby.towns[0].name+'.':''}
           {nearby.summits.length?' Tra le cime vicine risulta '+nearby.summits[0].name+'.':''}</p>
         {selected.kind==='route'&&<div className="cb-climb-route-actions">
           <ClimbingTickButton routeName={selected.name} done={ticks.completed.has(selected.id)}
             busy={ticks.busy.has(selected.id)} signedIn={ticks.isSignedIn}
             onToggle={()=>{void ticks.toggle(selected.id);}} onSignIn={()=>setAuthOpen(true)}/>
           <small>La spunta viene salvata privatamente sul tuo account.</small>
+          <CompletionPeople count={publicCounts.get(selected.id)}/>
         </div>}
         {selected.kind!=='route'&&<DetailMetrics label="Numeri della falesia" items={[
           {label:'Vie censite',value:fmt(routes.length)},
@@ -293,13 +330,13 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo}:P
       </header>
       <DetailJumpNav items={[
         {id:'cb-climb-facts',label:'Dati'},
-        ...(routes.length?[{id:'cb-climb-distribution',label:'Difficoltà'},
+        ...(selected.kind!=='route'&&routes.length?[{id:'cb-climb-distribution',label:'Difficoltà'},
           {id:'cb-climb-routes',label:'Vie'}]:[]),
         {id:'cb-climb-surroundings',label:'Dintorni'},
         {id:'cb-climb-map',label:photoTopos.length?'Foto e mappa':'Mappa'},
       ]}/>
       <section className="cb-climb-detail-section" id="cb-climb-facts">
-        <DetailSectionHeading kicker="INFORMAZIONI TECNICHE" title="La parete, in breve"/>
+        <DetailSectionHeading kicker="INFORMAZIONI TECNICHE" title={selected.kind==='route'?'Scheda tecnica della via':'La parete, in breve'}/>
         <DetailFacts rows={[
           ...(rock?[{label:'Tipo di roccia',value:rock}]:[]),
           ...(selected.kind==='route'&&selected.gradeReported?[{label:'Grado',value:<Grade value={selected.gradeReported}/>}]:[]),
@@ -308,17 +345,17 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo}:P
           ...(selected.kind==='route'&&selected.boltsCountReported!=null?[{label:'Spit riportati',value:String(selected.boltsCountReported)}]:[]),
           ...(selected.kind!=='route'&&bolts?[{label:'Chiodatura',value:bolts}]:[]),
           ...(selected.kind!=='route'&&length?[{label:'Lunghezza media',value:length.average+' m ('+length.measured+' vie misurate)'}]:[]),
-          ...(selected.kind==='route'?[{label:'Rinvii consigliati',value:'Non documentati: non deducibili dagli spit'},
-            {label:'Sosta',value:'Non verificata'}]:[]),
+          ...(site&&site.id!==selected.id?[{label:'Falesia',value:<a href={links.byRecord.get(site.id)?.path}>{site.name}</a>}]:[]),
+          ...(parent&&parent.id!==site?.id?[{label:'Settore',value:<a href={links.byRecord.get(parent.id)?.path}>{parent.name}</a>}]:[]),
         ]}/>
         <p className="cb-climb-detail-footnote">Mostriamo soltanto informazioni documentate: un dato mancante non equivale a zero.</p>
       </section>
-      {routes.length>0&&<section className="cb-climb-detail-section" id="cb-climb-distribution">
+      {selected.kind!=='route'&&routes.length>1&&<section className="cb-climb-detail-section" id="cb-climb-distribution">
         <DetailSectionHeading kicker="ANALISI DELLA FALESIA" title="La distribuzione dei gradi"/>
         <Histogram routes={routes}/>
         <p className="cb-climb-grade-reading">{gradeProfile(routes)}</p>
       </section>}
-      {routes.length>0&&<section className="cb-climb-detail-section" id="cb-climb-routes">
+      {selected.kind!=='route'&&routes.length>0&&<section className="cb-climb-detail-section" id="cb-climb-routes">
         <DetailSectionHeading kicker="VIE E SETTORI" title="Scegli la tua linea"
           description="Filtra per grado: i settori che non contengono vie corrispondenti non vengono mostrati."/>
         <label className="cb-climb-route-search">Cerca una via
@@ -335,7 +372,7 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo}:P
         {direct.length>0&&<div className="cb-climb-sector-group">
           <h3>Vie direttamente collegate</h3>
           <ul>{direct.slice(0,limit).map(r=><ClimbingRouteRow key={r.id} row={r} links={links}
-            focus={hovered===r.id} onFocus={setHovered}
+            people={publicCounts.get(r.id)} focus={hovered===r.id} onFocus={setHovered}
             done={ticks.completed.has(r.id)} busy={ticks.busy.has(r.id)}
             signedIn={ticks.isSignedIn} onToggle={()=>{void ticks.toggle(r.id);}}
             onSignIn={()=>setAuthOpen(true)}/>)}</ul>
@@ -351,7 +388,7 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo}:P
             </a>}
           </div>
           <ul>{items.slice(0,limit).map(r=><ClimbingRouteRow key={r.id} row={r} links={links}
-            focus={hovered===r.id} onFocus={setHovered}
+            people={publicCounts.get(r.id)} focus={hovered===r.id} onFocus={setHovered}
             done={ticks.completed.has(r.id)} busy={ticks.busy.has(r.id)}
             signedIn={ticks.isSignedIn} onToggle={()=>{void ticks.toggle(r.id);}}
             onSignIn={()=>setAuthOpen(true)}/>)}</ul>
@@ -362,7 +399,8 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo}:P
       </section>}
       <section className="cb-climb-detail-section" id="cb-climb-surroundings">
         <DetailSectionHeading kicker="TERRITORIO" title="Intorno alla falesia"/>
-        <Nearby point={sitePoint} towns={nearby.towns} summits={nearby.summits}/>
+        <Nearby point={sitePoint} towns={nearby.towns} refuges={nearby.refuges} summits={nearby.summits}/>
+        <NearbyClimbingTrails point={sitePoint}/>
       </section>
       <p className="cb-climb-detail-credits">Gradi e valori sono dati descrittivi, non verifiche della sicurezza.
         Fotografie con licenza controllata e altre fonti sono raccolte in

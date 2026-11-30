@@ -5,9 +5,8 @@ import { usePageTitle } from '../lib/pageTitle';
 import type { Route } from '../types';
 import '../alpineAtlas.css';
 
-/**
- * A public profile is an opt-in projection: never fetch "profiles" to discover
- * private users, even if the account handle is known.
+/** Public nickname and bio projection; privacy opt-out remains authoritative.
+ * Never query the private profiles or private completion tables.
  */
 interface PublishedProfile {
   display_name: string;
@@ -118,13 +117,13 @@ export function PublicProfilePage() {
           <div className="cb-atlas-empty">
             <h1>QUI NON C’È NESSUNO. ANCORA.</h1>
             <p>{SUPABASE_CONFIGURED
-              ? 'Il profilo non esiste oppure il proprietario non ha scelto di renderlo pubblico.'
+              ? 'Il profilo non esiste o è stato impostato come privato dal proprietario.'
               : 'I profili sono in preparazione. Nessun dato personale è pubblicato senza consenso.'}</p>
             <a href="#routes">Esplora i sentieri ↗</a>
           </div>
         )}
         {missing && SUPABASE_CONFIGURED && (
-          <p className="cb-atlas-sourcing">Le informazioni personali non sono accessibili senza consenso.</p>
+          <p className="cb-atlas-sourcing">I contenuti privati non sono accessibili pubblicamente.</p>
         )}
       </main>
       <SiteFooter />
