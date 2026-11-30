@@ -66,7 +66,9 @@ export function setMountainBasemap(map: MlMap, mode: MountainBasemap): void {
 export class MountainBasemapControl implements IControl {
   private root: HTMLDivElement | null = null;
   private buttons: HTMLButtonElement[] = [];
-  private current = preferredBasemap();
+  private current:MountainBasemap;
+
+  constructor(initial:MountainBasemap=preferredBasemap()) { this.current=initial; }
 
   onAdd(map: MlMap): HTMLElement {
     const root = document.createElement('div');
