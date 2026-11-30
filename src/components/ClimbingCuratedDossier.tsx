@@ -226,12 +226,23 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
   const direct=useMemo(()=>filtered.filter(r=>r.parentId===selected.id),[filtered,selected.id]);
   // Only routes already identified to exact OSM nodes by reviewed Commons
   // photo crosswalk can acquire independent map positions.
+  const approvedCoordinate=approvedState&&
+    typeof approvedState.facts.latitude==='number'&&
+    typeof approvedState.facts.longitude==='number'
+    ?{lat:approvedState.facts.latitude,lng:approvedState.facts.longitude}:null;
   const geoPoints=useMemo(()=>routeGeo?.points.filter(p=>routes.some(r=>r.id===p.routeId) &&
     byId.get(p.routeId)?.kind==='route')??[],[routeGeo,routes,byId]);
   const mapped=useMemo<NaturalMapPoint[]>(()=>[
     ...[selected,...sectors].filter(r=>r.kind!=='route'&&independentlyMapped(r))
       .map(r=>({slug:r.id,name:r.name,lat:r.point!.lat,lng:r.point!.lon,
         subtype:r.kind==='site'?'crag':'sector'})),
+    ...(approvedCoordinate?[{
+       slug:'community-reviewed-coordinate:'+selected.id,
+       name:'Punto revisionato dalla community (v'+approvedState?.version+')',
+       lat:approvedCoordinate.lat,lng:approvedCoordinate.lng,
+       subtype:selected.kind==='route'?'route':'crag',
+       gradeReported:selected.gradeReported||undefined,
+     }]:[]),
     ...(proposedPoint?[{
        slug:'community-draft-coordinate',name:'Punto proposto: non verificato',
        lat:proposedPoint.lat,lng:proposedPoint.lng,subtype:'route',
@@ -242,7 +253,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
       gradeReported:byId.get(p.routeId)?.gradeReported||undefined,
       sectorName:p.sectorId?byId.get(p.sectorId)?.name:undefined,
     })),
-  ],[selected,sectors,geoPoints,byId,proposedPoint]);
+  ],[selected,sectors,geoPoints,byId,proposedPoint,approvedCoordinate?.lat,approvedCoordinate?.lng,approvedState?.version]);
   const sectorZones=useMemo(()=>{
     const positions:VerifiedRoutePoint[]=geoPoints.filter(p=>p.sectorId)
       .map(p=>({routeId:p.routeId,sectorId:p.sectorId!,lat:p.lat,lng:p.lng,verified:true}));
@@ -301,7 +312,8 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
               onCoordinatePick={coordinatePicking?(point)=>{
                 setProposedPoint(point);setCoordinatePicking(false);
               }:undefined}
-              onNaturalSelect={p=>{if(coordinatePicking||p.slug==='community-draft-coordinate')return;
+              onNaturalSelect={p=>{if(coordinatePicking||p.slug==='community-draft-coordinate'||
+                  p.slug.startsWith('community-reviewed-coordinate:'))return;
                 const url=links.byRecord.get(p.slug)?.path;if(url)window.location.assign(url);}}
               initialBasemap="satellite" highlightedNaturalSlug={hovered}
               caption={'Punti documentati di '+selected.name} height="min(58vh, 630px)"/>:
@@ -309,7 +321,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
             <p className="cb-climb-map-note">{geoPoints.length>0?
               <>Sono visibili {fmt(geoPoints.length)} punti di vie da nodi OSM riconciliati; le aree colorate dei settori sono indicative e non delimitano la parete. </>:
               <>Non sono ancora disponibili coordinate individuali verificate per le vie di questa scheda. </>}
-              Mostriamo solo coordinate accertate:
+              Le coordinate community revisionate sono distinte dai punti OSM accertati. Mostriamo solo coordinate con provenienza:
               {selected.kind==='route'?' il segnaposto indica la falesia, non l’attacco della via.':
                 ' il punto del sito non equivale alla posizione di ogni via.'}
               {' '}Settori e vie senza coordinate individuali si consultano attraverso elenco e topo fotografici.</p>
