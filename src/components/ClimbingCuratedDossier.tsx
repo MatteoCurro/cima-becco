@@ -5,7 +5,7 @@ import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
 import {ClimbingPhotoTopos} from './ClimbingPhotoTopos';
 import {FaIcon} from './FaIcon';
 import type {CuratedClimbingCatalog,CuratedClimbingRow} from '../lib/climbingCurated';
-import type {ApprovedTopoCatalog} from '../lib/climbingPhotoTopos';
+import {approvedToposForRoutes,commonsPhotoSrc,type ApprovedTopoCatalog} from '../lib/climbingPhotoTopos';
 import {buildClimbingPermalinks} from '../lib/climbingPermalinks.mjs';
 import {climbingChildren,gradeDistribution,gradeProfile,routeLengthSummary,independentlyMapped} from '../lib/climbingDossierMetrics';
 import {loadAlpinePlaces,alpinePlaceLink,placeBounds,type AlpinePlace} from '../lib/alpinePlaces';
@@ -96,6 +96,7 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos}:Props){
   const [search,setSearch]=useState('');
   const [limit,setLimit]=useState(150);
   const [hovered,setHovered]=useState<string|null>(null);
+  const [heroImageBroken,setHeroImageBroken]=useState(false);
   const byId=useMemo(()=>new Map(catalog.records.map(r=>[r.id,r])),[catalog.records]);
   const link=links.byRecord.get(selected.id);
   const site=link?byId.get(link.siteId):undefined;
@@ -105,6 +106,9 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos}:Props){
     [selected,children]);
   const sectors=useMemo(()=>children.filter(r=>r.kind==='sector'||r.kind==='subsector'),[children]);
   const stats=useMemo(()=>gradeDistribution(routes),[routes]);
+  const photoTopos=useMemo(()=>approvedToposForRoutes(topos,routes.map(r=>r.id)),[topos,routes]);
+  const heroPhoto=photoTopos[0]?.commonsFile;
+  useEffect(()=>setHeroImageBroken(false),[heroPhoto]);
   const filtered=useMemo(()=>routes.filter(r=>
     (grade==='all'||r.gradeReported===grade)&&
     (!search||r.name.toLocaleLowerCase('it').includes(search.toLocaleLowerCase('it')))),
@@ -169,6 +173,15 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos}:Props){
         {parent&&parent.id!==site?.id&&<span> / <a href={links.byRecord.get(parent.id)?.path}>{parent.name}</a></span>}
         <span> / {selected.name}</span>
       </nav>
+      <div className="cb-climb-dossier-cover" aria-label="Immagine introduttiva della falesia">
+        {heroPhoto&&!heroImageBroken?<img src={commonsPhotoSrc(heroPhoto,960)}
+          alt={'Fotografia verificata della parete: '+heroPhoto}
+          onError={()=>setHeroImageBroken(true)} loading="eager"/>:
+          <div className="cb-climb-dossier-cover-fallback" aria-label="Illustrazione astratta, non fotografia reale">
+            <FaIcon name="mountain" size={56}/><span>CIMA BECCO / ARRAMPICATA</span>
+          </div>}
+        <small>{heroPhoto&&!heroImageBroken?'Fotografia da Wikimedia Commons · crediti in fondo alla scheda':'ATLANTE DELLA MONTAGNA'}</small>
+      </div>
       <header className="cb-climb-dossier-hero">
         <span className="cb-climb-label">{kind} / G1 VERIFICATO</span>
         <h1>{selected.name}</h1>
