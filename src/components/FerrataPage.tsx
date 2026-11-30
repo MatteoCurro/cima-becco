@@ -570,6 +570,8 @@ export function FerrataPage(){
               aria-pressed={showOsmSource} onClick={()=>setShowOsmSource(value=>!value)}>
               {showOsmSource?'Nascondi':'Mostra'} i tratti OSM di fonte · G0
             </button>
+            {showOsmSource&&<p>Segmenti OSM sorgente G0, non ferrate complete né
+              percorsi verificati da seguire. © OpenStreetMap contributors · ODbL.</p>}
             {osmLoading&&<p>Caricamento segmenti OSM…</p>}
             {osmError&&<p role="alert">Overlay OSM non disponibile.</p>}
           </div>
