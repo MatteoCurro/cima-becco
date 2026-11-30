@@ -923,7 +923,10 @@
       "reason": "Ordinanza comunale Pietracamela n.36 del 4/9/2026: Ferrata dei Ginepri (ex Brizio) interdetta fino a nuove disposizioni; serve verifica di revoca e modulo alert prima di qualunque pagina operativa.",
       "reviewEvidence": [
         "https://www.loscarpone.cai.it/dettaglio/gran-sasso-chiude-la-ferrata-dei-ginepri-torna-il-nodo-manutenzione/"
-      ]
+      ],
+      "reviewDisposition": "closed_official",
+      "reviewFollowup": "Ferrata dei Ginepri già Brizio: richiedere revoca ordinanza n.36/2026 prima di una pagina percorribile",
+      "reviewCheckedAt": "2026-11-30T04:23:28.702Z"
     },
     "vieferrate:article:8032eecbbf53ce31b5c1": {
       "status": "review",
@@ -931,8 +934,12 @@
       "checkedAt": "2026-11-29T17:29:31.965Z",
       "reason": "Gravina/Caldanello presso Cerchiara ha diversi rami e attacchi: l'ente comunale annuncia l'inaugurazione 21/7/2026, ma manca punto geografico specifico con geoRole certo e confronto delle varianti storiche.",
       "reviewEvidence": [
-        "https://www.comune.cerchiaradicalabria.cs.it/Dettaglionews?IDNews=406225"
-      ]
+        "https://www.comune.cerchiaradicalabria.cs.it/Dettaglionews?IDNews=406225",
+        "https://www.ravennagravityfighters.com/vie-ferrate/ferrata-gravina-pollino-caldanello/"
+      ],
+      "reviewDisposition": "identity_variant_pending",
+      "reviewFollowup": "Distinguere rami della ferrata Gravina/Caldanello inaugurata nel 2026; nessun attacco da centroide del canyon",
+      "reviewCheckedAt": "2026-11-30T04:23:28.702Z"
     },
     "vieferrate:article:37c88d31bbab42b7022a": {
       "status": "review",
@@ -940,8 +947,12 @@
       "checkedAt": "2026-11-29T17:29:31.965Z",
       "reason": "Senza Confini alla Creta di Collinetta ha diverse varianti e collegamenti di frontiera: il punto tecnico identificabile non è documentato con coordinate verificabili in questo lotto.",
       "reviewEvidence": [
-        "https://www.ferrate365.it/itinerari/ferrate-alpi-carniche/"
-      ]
+        "https://www.ravennagravityfighters.com/vie-ferrate/ferrata-senza-confini-creta-collinetta/",
+        "https://caisag.ts.it/creta-di-collinetta-%E2%80%A8dal-passo-di-monte-croce-carnico/"
+      ],
+      "reviewDisposition": "geo_pending",
+      "reviewFollowup": "Identificata Ferrata Senza Confini sulla Creta di Collinetta/Cellon; geoRole tecnico non confermato",
+      "reviewCheckedAt": "2026-11-30T04:23:28.702Z"
     },
     "vieferrate:article:b63530d95135b98bf10e": {
       "status": "review",
@@ -949,8 +960,11 @@
       "checkedAt": "2026-11-29T17:29:31.965Z",
       "reason": "La relazione Coglians riguarda il versante austriaco e la possibile Weg der 26er; mancano coordinate di attacco corroborate e riconciliazione sicura con i diversi itinerari del monte.",
       "reviewEvidence": [
-        "https://sferrati.com/it/vie-ferrate/ferrata-del-coglians"
-      ]
+        "https://www.ravennagravityfighters.com/vie-ferrate/ferrata-nord-coglians-weg-der-26er/"
+      ],
+      "reviewDisposition": "geo_pending",
+      "reviewFollowup": "Identificata Weg der 26er sul lato austriaco del Coglians: attacco 2276 m ma coordinate non verificate; distinguere 427-1/427-2",
+      "reviewCheckedAt": "2026-11-30T04:23:28.702Z"
     },
     "vieferrate:article:9d8219ff32a159b67a6b": {
       "status": "published",
@@ -2434,9 +2448,11 @@
       "checkedAt": "2026-11-30T04:10:43.115Z",
       "reason": "Ferrata Via della Vita: segnalata frana il 2 giugno 2026 e successiva chiusura; la sua pubblicazione necessita di un avviso ufficiale attuale e verificato, non di un itinerario attivo.",
       "reviewEvidence": [
-        "https://www.cai-fvg.it/sentieri-cai-fvg/settore-5-alpi-giulie/ferrata-via-della-vita/",
-        "https://www.montagna.tv/274715/frana-sulla-via-della-vita-chiusa-la-storica-ferrata-delle-alpi-giulie/"
-      ]
+        "https://www.cai-fvg.it/sentieri-cai-fvg/settore-5-alpi-giulie/ferrata-via-della-vita/"
+      ],
+      "reviewDisposition": "closed_official",
+      "reviewFollowup": "CAI FVG documenta frana del 2026 e necessità di verifica di riapertura della Via della Vita",
+      "reviewCheckedAt": "2026-11-30T04:23:28.702Z"
     },
     "vieferrate:article:a65f21da79587d9497fe": {
       "status": "review",
@@ -2444,8 +2460,12 @@
       "checkedAt": "2026-11-30T04:10:43.115Z",
       "reason": "Via ferrata Amalia Zuani Bornettini (611F): il CAI/Società Alpina delle Giulie ha pubblicato il 7 settembre 2026 la chiusura per frana e tratte inagibili; mantenere in revisione fino a revoca verificata.",
       "reviewEvidence": [
-        "https://caisag.ts.it/chiusa-la-via-ferrata-amalia-2026/"
-      ]
+        "https://caisag.ts.it/chiusa-la-via-ferrata-amalia-2026/",
+        "https://www.cai-fvg.it/sentieri-cai-fvg/settore-6-alpi-giulie/ferrata-via-amalia-zuani-bornettini/"
+      ],
+      "reviewDisposition": "closed_official",
+      "reviewFollowup": "Ferrata Amalia 611F: CAI SAG conferma inagibilità per frana 07/09/2026; verificare revoca",
+      "reviewCheckedAt": "2026-11-30T04:23:28.702Z"
     },
     "vieferrate:article:94849b0ca58d60176b10": {
       "status": "review",
@@ -2453,8 +2473,12 @@
       "checkedAt": "2026-11-30T04:10:43.115Z",
       "reason": "Sentiero delle Cascate della Valle di Gaina: identità confermata presso Monticelli Brusati ma manca una coordinata di sezione attrezzata con ruolo geografico verificato; non utilizzare il centro abitato come attacco.",
       "reviewEvidence": [
-        "https://visitlakeiseo.info/sport-e-natura/sentiero-delle-cascate/"
-      ]
+        "https://visitlakeiseo.info/sport-e-natura/sentiero-delle-cascate/",
+        "https://comune.monticellibrusati.bs.it/it/page/itinerari-nella-natura"
+      ],
+      "reviewDisposition": "geo_pending",
+      "reviewFollowup": "Sentiero delle Cascate in Val Gaina: fonti ufficiali confermano percorso e variante attrezzata, ma coordinate disponibili sono di centro abitato/parcheggi, non attacco",
+      "reviewCheckedAt": "2026-11-30T04:23:28.702Z"
     },
     "vieferrate:article:8733e534537d4ba91480": {
       "status": "review",
@@ -2463,16 +2487,91 @@
       "reason": "Via Ernesto Franco presso il Monte Spino: la via attrezzata risulta smantellata e sostituita da una piccola falesia; nessuna pagina pubblica che suggerisca percorribilità.",
       "reviewEvidence": [
         "https://www.ferrate365.it/vie-ferrate/ferrata-spigolo-della-bandiera-monte-spino/"
-      ]
+      ],
+      "reviewDisposition": "archived_dismantled",
+      "reviewFollowup": "Via Ernesto Franco: segnalazione di smantellamento; non promuovere a via percorribile senza nuovo rilievo ufficiale",
+      "reviewCheckedAt": "2026-11-30T04:23:28.702Z"
     },
     "vieferrate:article:3962291e40cc1b7c9f2a": {
-      "status": "review",
+      "status": "published",
       "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/52-alpi-orobie/177-passo-porta.html",
-      "checkedAt": "2026-11-30T04:10:43.115Z",
-      "reason": "Passo della Porta: necessita una verifica dell'esatta identità con la ferrata della Porta e di coordinate tecniche specifiche; l'omonimia del passo non basta.",
-      "reviewEvidence": [
-        "https://www.valseriana.eu/sport-e-divertimento/ferrata-della-porta/"
-      ]
+      "checkedAt": "2026-11-30T04:23:28.702Z",
+      "canonicalId": "cb-ferrata-vf-0027",
+      "kind": "ferrata",
+      "slug": "via-ferrata-passo-della-porta-presolana",
+      "name": "Via ferrata del Passo della Porta alla Presolana",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/lombardia/52-alpi-orobie/177-passo-porta.html",
+          "note": "Relazione storica e identità VieFerrate.it"
+        },
+        {
+          "url": "https://alpskyvudce.cz/ferrata/Passo_della_Porta",
+          "note": "Punto Ferrata/attacco dichiarato dalla fonte indipendente"
+        },
+        {
+          "url": "https://www.valseriana.eu/sport-e-divertimento/ferrata-della-porta/",
+          "note": "Confronto indipendente per identità e descrizione"
+        },
+        {
+          "url": "https://www.in-lombardia.it/itinerari/presolana-il-sentiero-della-porta",
+          "note": "Confronto indipendente per identità e descrizione"
+        }
+      ],
+      "geo": {
+        "lat": 45.9625,
+        "lng": 10.0692,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://alpskyvudce.cz/ferrata/Passo_della_Porta",
+        "precisionNote": "Punto individuato dalla fonte come inizio ferrata, non traccia certificata né indicazione di percorribilità"
+      },
+      "editorial": {
+        "summary": "Lunga traversata attrezzata sul versante settentrionale della Presolana, tra il Rifugio Albani, il Passo della Porta e il Monte Visolo, con scale e passaggi su cengia.",
+        "ferrata": "La ferrata del Passo della Porta si sviluppa in ambiente calcareo ai piedi delle pareti della Presolana. Scale metalliche, catene e cenge permettono di superare risalti e canaloni, alternando tratti attrezzati a cammino su pietraia e sentieri esposti. Il Passo della Porta è uno dei passaggi dell'itinerario: non coincide con l'attacco, che si trova più in basso sul versante.",
+        "approach": "Dalla località Carbonera di Colere si segue la rete dei sentieri verso il Rifugio Albani e il versante nord della Presolana. Dal settore del rifugio si raggiunge la base del primo tratto attrezzato. Esistono accessi alternativi dal Passo della Presolana.",
+        "return": "Il sentiero attrezzato prosegue oltre il Passo della Porta verso la zona del Monte Visolo; il rientro può avvenire sul versante del Passo della Presolana, richiedendo di organizzare il trasferimento al punto di partenza se si compie la traversata.",
+        "planning": "Il punto cartografico identifica l'inizio della sezione attrezzata, non il parcheggio. Le diverse varianti di partenza rendono variabili tempi e dislivello; l'ambiente richiede orientamento e attenzione a eventuali nevai."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [
+          "catene",
+          "scale",
+          "staffe"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "technical_section": 150
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "technicalHistoric": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/52-alpi-orobie/177-passo-porta.html",
+            "method": "reported",
+            "date": "storico"
+          },
+          "geo": {
+            "sourceUrl": "https://alpskyvudce.cz/ferrata/Passo_della_Porta",
+            "method": "reported",
+            "role": "ferrata_entry"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/52-alpi-orobie/177-passo-porta.html",
+        "licenceNote": "Rielaborazione editoriale originale sulla base della relazione VieFerrate.it; riuso della fonte dichiarato autorizzato dall'utente; condizioni precise della variante Creative Commons da riportare in attribuzione definitiva. Nessuna immagine, GPX o testo di terzi riprodotto.",
+        "author": "VieFerrate.it (attribuzione originale da completare quando esplicita)"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
     },
     "vieferrate:article:4381fa452c7db98880d7": {
       "status": "review",
@@ -2482,7 +2581,10 @@
       "reviewEvidence": [
         "https://www.vieferrate.it/pag-relazioni/lombardia/52-alpi-orobie/209-guerino-rossi.html",
         "https://www.ferrate365.it/vie-ferrate/ferrata-guerino-rossi-pizzo-strinato/"
-      ]
+      ],
+      "reviewDisposition": "archived_dismantled",
+      "reviewFollowup": "Ferrata Guerino Rossi al Pizzo Strinato smantellata nel 2020; mantenere documento storico",
+      "reviewCheckedAt": "2026-11-30T04:23:28.702Z"
     },
     "vieferrate:article:a5a5b56a051cb1d66300": {
       "status": "review",
@@ -2492,7 +2594,10 @@
       "reviewEvidence": [
         "https://ferrataguide.com/ferrata/Madonnina_del_Coren",
         "https://www.ferrate365.it/vie-ferrate/ferrata-madonnina-coren/"
-      ]
+      ],
+      "reviewDisposition": "archived_dismantled",
+      "reviewFollowup": "Ferrata Madonnina del Coren rimossa: conservare in storico, non pubblicare indicazioni operative",
+      "reviewCheckedAt": "2026-11-30T04:23:28.702Z"
     },
     "vieferrate:article:dc410a4a4974079ed3fa": {
       "status": "review",
@@ -2501,7 +2606,10 @@
       "reason": "Sentiero dei Mughi / Virginio Quarenghi: non verificata una coordinata specifica della parte attrezzata e permane ambiguità con itinerari vicini; da riconciliare prima di pubblicare.",
       "reviewEvidence": [
         "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/152-virginio-quarenghi.html"
-      ]
+      ],
+      "reviewDisposition": "geo_pending",
+      "reviewFollowup": "Sentiero dei Mughi/Virginio Quarenghi richiede punto del tratto attrezzato, evitando sovrapposizioni con altre vie della zona",
+      "reviewCheckedAt": "2026-11-30T04:23:28.702Z"
     },
     "vieferrate:article:5931677b0844191c9e66": {
       "status": "review",
@@ -2509,8 +2617,12 @@
       "checkedAt": "2026-11-30T04:10:43.115Z",
       "reason": "Ferrata del Fregio nella zona di Idro: mappatura disponibile soltanto come concatenamento Fregio-Ginestre senza punti di attacco distinti e accertati; evitare duplicati/coordinate non specifiche.",
       "reviewEvidence": [
-        "https://alpinverse.com/en/ferrata/Ferrata_Fregio_und_Ginestre"
-      ]
+        "https://www.gulliver.it/itinerari/idro-lago-d-vie-ferrate-fregio-e-ginestre/",
+        "https://www.ravennagravityfighters.com/vie-ferrate/ferrata-fregio-idro/"
+      ],
+      "reviewDisposition": "paired_route_geo_pending",
+      "reviewFollowup": "Ferrata del Fregio distinta da Ginestre, anteriore nel concatenamento da Vesta; fonti descrivono due vie e un unico punto cartografico complessivo, che non è geolocalizzazione della singola ferrata",
+      "reviewCheckedAt": "2026-11-30T04:23:28.702Z"
     },
     "vieferrate:article:05c45fcfebd8645b6c93": {
       "status": "review",
@@ -2518,8 +2630,12 @@
       "checkedAt": "2026-11-30T04:10:43.115Z",
       "reason": "Ferrata delle Ginestre nella zona di Idro: non è documentata una coordinata di attacco separata dalla Ferrata del Fregio; registrare in revisione fino a riconciliazione geografica.",
       "reviewEvidence": [
-        "https://alpinverse.com/en/ferrata/Ferrata_Fregio_und_Ginestre"
-      ]
+        "https://www.gulliver.it/itinerari/idro-lago-d-vie-ferrate-fregio-e-ginestre/",
+        "https://www.ferrate365.it/vie-ferrate/ferrata-delle-ginestre-idro/"
+      ],
+      "reviewDisposition": "paired_route_geo_pending",
+      "reviewFollowup": "Ginestre segue Fregio ma ha inizio distinto; evitare di sovrapporre attacco e identità della ferrata precedente, serve punto specifico",
+      "reviewCheckedAt": "2026-11-30T04:23:28.702Z"
     },
     "vieferrate:article:31dd2e517e8c0fee2635": {
       "status": "linked",
@@ -2556,6 +2672,834 @@
         }
       ],
       "reason": "Riconciliata a ferrata G2 già pubblicata; nessun nuovo permalink"
+    },
+    "vieferrate:article:0745f1d47f21819b7a10": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/82-crench.html",
+      "checkedAt": "2026-11-30T04:23:28.702Z",
+      "canonicalId": "cb-ferrata-vf-0047",
+      "kind": "ferrata",
+      "slug": "via-ferrata-crench-lago-idro",
+      "name": "Via ferrata Crench sopra il Lago d'Idro",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/82-crench.html",
+          "note": "Relazione storica e identità VieFerrate.it"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Ferrata_Crench",
+          "note": "Punto Ferrata/attacco dichiarato dalla fonte indipendente"
+        },
+        {
+          "url": "https://www.grupposentieriidro.it/sito/default.aspx?Id=51",
+          "note": "Confronto indipendente per identità e descrizione"
+        },
+        {
+          "url": "https://www.gulliver.it/itinerari/crench-cima-manos-ferrata-crench/",
+          "note": "Confronto indipendente per identità e descrizione"
+        }
+      ],
+      "geo": {
+        "lat": 45.7466,
+        "lng": 10.4877,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Crench",
+        "precisionNote": "Punto individuato dalla fonte come inizio ferrata, non traccia certificata né indicazione di percorribilità"
+      },
+      "editorial": {
+        "summary": "Breve ferrata calcarea sopra Crone e il Lago d'Idro, caratterizzata da passaggi verticali e arrivo alla panoramica Cima Crench.",
+        "ferrata": "La parete meridionale di Punta Pelada offre una salita attrezzata abbastanza sostenuta, con risalti verticali e traversi in cui si sfruttano sia gli appoggi naturali sia il cavo. Più in alto la roccia lascia spazio a un collegamento di cresta verso la Cima Crench. Il panorama si apre progressivamente sul lago e sulle montagne della Val Sabbia.",
+        "approach": "Da Crone, sul Lago d'Idro, si sale lungo Via Preonde fino al settore dei sentieri per Crench e Punta Pelada. Un breve accesso nel bosco conduce alla base della parete attrezzata, distinta dalle vicine vie di arrampicata.",
+        "return": "Dall'uscita si può raggiungere la Cima Crench e scendere attraverso i sentieri boschivi verso Crone, scegliendo il rientro in relazione al punto di sosta iniziale.",
+        "planning": "Il tratto attrezzato è relativamente breve ma presenta esposizione e risalti ripidi. L'itinerario è generalmente affrontato in mezza giornata; le tempistiche degli accessi cambiano con la variante."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [
+          "cavo di sicurezza",
+          "staffe"
+        ],
+        "sourceDurationsMinutesByRole": {},
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "technicalHistoric": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/82-crench.html",
+            "method": "reported",
+            "date": "storico"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Crench",
+            "method": "reported",
+            "role": "ferrata_entry"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/82-crench.html",
+        "licenceNote": "Rielaborazione editoriale originale sulla base della relazione VieFerrate.it; riuso della fonte dichiarato autorizzato dall'utente; condizioni precise della variante Creative Commons da riportare in attribuzione definitiva. Nessuna immagine, GPX o testo di terzi riprodotto.",
+        "author": "VieFerrate.it (attribuzione originale da completare quando esplicita)"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:0e17e7f773739d8f69a5": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/55-prealpi-luganesi/20-angelino.html",
+      "checkedAt": "2026-11-30T04:23:28.702Z",
+      "canonicalId": "cb-ferrata-vf-0048",
+      "kind": "ferrata",
+      "slug": "via-ferrata-angelino-monte-generoso",
+      "name": "Via ferrata Angelino al Monte Generoso",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/lombardia/55-prealpi-luganesi/20-angelino.html",
+          "note": "Relazione storica e identità VieFerrate.it"
+        },
+        {
+          "url": "https://www.ferrataguide.com/ferrata/Ferrata_Angelino_-_Monte_Generoso_CH",
+          "note": "Punto Ferrata/attacco dichiarato dalla fonte indipendente"
+        },
+        {
+          "url": "https://www.sac-cas.ch/it/capanne-e-escursioni/portale-escursionistico-del-cas/monte-generoso-7797/via-ferrata/monte-generoso-via-ferrata-angelino-725/",
+          "note": "Confronto indipendente per identità e descrizione"
+        },
+        {
+          "url": "https://vivaferrata.ch/it/percorsi/monte-generoso-via-ferrata-angelino",
+          "note": "Confronto indipendente per identità e descrizione"
+        }
+      ],
+      "geo": {
+        "lat": 45.9419,
+        "lng": 9.0175,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://www.ferrataguide.com/ferrata/Ferrata_Angelino_-_Monte_Generoso_CH",
+        "precisionNote": "Punto individuato dalla fonte come inizio ferrata, non traccia certificata né indicazione di percorribilità"
+      },
+      "editorial": {
+        "summary": "Ferrata breve sul versante settentrionale del Monte Generoso, in territorio svizzero vicino al confine italiano, con scale, cenge e panorami sul lago di Lugano.",
+        "ferrata": "L'Angelino sale un breve settore roccioso poco sotto il Monte Generoso. L'itinerario alterna una cengia, scale metalliche e un traverso esposto, seguito da un diedro e da brevi gradoni. La successione dei passaggi concentra la difficoltà in pochi punti, mentre lo sviluppo complessivo della ferrata è contenuto rispetto all'escursione d'accesso.",
+        "approach": "Dal versante svizzero si può salire da Bellavista o raggiungere il settore della stazione di vetta del Monte Generoso. Prima della cima si seguono le indicazioni che traversano verso il versante di Lanzo d'Intelvi fino all'attacco.",
+        "return": "Dalla parte superiore dell'itinerario si procede verso la zona della vetta e si rientra sui sentieri segnalati verso la stazione del treno a cremagliera e il punto di partenza prescelto.",
+        "planning": "La ferrata si trova in Svizzera, nelle Alpi a ridosso del confine italiano. La progressione sul tratto attrezzato può richiedere circa mezz'ora, ma l'accesso pedonale è molto più lungo se non si usano impianti."
+      },
+      "facts": {
+        "originalGrade": "facile",
+        "gradeScale": "vieferrate_historical_descriptive_italian",
+        "equipment": [
+          "scale",
+          "pioli",
+          "cavo di sicurezza"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "approach": 135
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "technicalHistoric": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/55-prealpi-luganesi/20-angelino.html",
+            "method": "reported",
+            "date": "storico"
+          },
+          "geo": {
+            "sourceUrl": "https://www.ferrataguide.com/ferrata/Ferrata_Angelino_-_Monte_Generoso_CH",
+            "method": "reported",
+            "role": "ferrata_entry"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/55-prealpi-luganesi/20-angelino.html",
+        "licenceNote": "Rielaborazione editoriale originale sulla base della relazione VieFerrate.it; riuso della fonte dichiarato autorizzato dall'utente; condizioni precise della variante Creative Commons da riportare in attribuzione definitiva. Nessuna immagine, GPX o testo di terzi riprodotto.",
+        "author": "VieFerrate.it (attribuzione originale da completare quando esplicita)"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:2604b1b452dcb141cfcb": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/119-direttissima.html",
+      "checkedAt": "2026-11-30T04:23:28.702Z",
+      "canonicalId": "cb-ferrata-vf-0053",
+      "kind": "equipped_trail",
+      "slug": "sentiero-attrezzato-direttissima-grignetta",
+      "name": "Sentiero attrezzato della Direttissima alla Grignetta",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/119-direttissima.html",
+          "note": "Relazione storica e identità VieFerrate.it"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Direttissima",
+          "note": "Punto Ferrata/attacco dichiarato dalla fonte indipendente"
+        },
+        {
+          "url": "https://www.sassbaloss.com/pagine/ferrate.htm",
+          "note": "Confronto indipendente per identità e descrizione"
+        },
+        {
+          "url": "https://www.ferrate365.it/vie-ferrate/sentiero-direttissima-grigna-meridionale/",
+          "note": "Confronto indipendente per identità e descrizione"
+        }
+      ],
+      "geo": {
+        "lat": 45.9168,
+        "lng": 9.3878,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Direttissima",
+        "precisionNote": "Punto individuato dalla fonte come inizio ferrata, non traccia certificata né indicazione di percorribilità"
+      },
+      "editorial": {
+        "summary": "Itinerario attrezzato sul versante della Grigna Meridionale, fra torrioni e canaloni di calcare, con traversi, catene e scale metalliche.",
+        "ferrata": "La Direttissima si addentra tra i torrioni della Grignetta con una sequenza di sentieri rocciosi, attraversamenti e passaggi protetti. Le catene e alcune scale aiutano a superare i salti più ripidi; nella parte alta si incrociano collegamenti verso il Rifugio Rosalba e il sentiero Cecilia. L'impegno deriva anche dalla lunghezza e dalla natura articolata del terreno.",
+        "approach": "Il punto di riferimento è Pian dei Resinelli, da cui partono i sentieri per la Grigna Meridionale. Seguendo le indicazioni per la Direttissima si raggiunge l'inizio del percorso attrezzato, ai piedi dei primi canali rocciosi.",
+        "return": "Il rientro dipende dal percorso scelto nella parte alta: i collegamenti ai sentieri della Grignetta e al Rifugio Rosalba consentono anelli diversi, con tratti esposti anche fuori dalle attrezzature.",
+        "planning": "La Direttissima è un sentiero alpino attrezzato, non una linea continua di cavo. I tempi indicati per l'escursione completa includono cammino e raccordi, da valutare in rapporto alla stagione e alle condizioni."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [
+          "catene",
+          "scale",
+          "cavo di sicurezza"
+        ],
+        "sourceDurationsMinutesByRole": {},
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "technicalHistoric": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/119-direttissima.html",
+            "method": "reported",
+            "date": "storico"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/Direttissima",
+            "method": "reported",
+            "role": "ferrata_entry"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/119-direttissima.html",
+        "licenceNote": "Rielaborazione editoriale originale sulla base della relazione VieFerrate.it; riuso della fonte dichiarato autorizzato dall'utente; condizioni precise della variante Creative Commons da riportare in attribuzione definitiva. Nessuna immagine, GPX o testo di terzi riprodotto.",
+        "author": "VieFerrate.it (attribuzione originale da completare quando esplicita)"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:027d4e242746b7f888f5": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/137-mario-minonzio.html",
+      "checkedAt": "2026-11-30T04:23:28.702Z",
+      "canonicalId": "cb-ferrata-vf-0054",
+      "kind": "ferrata",
+      "slug": "via-ferrata-mario-minonzio-zuccone-campelli",
+      "name": "Via ferrata Mario Minonzio allo Zuccone Campelli",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/137-mario-minonzio.html",
+          "note": "Relazione storica e identità VieFerrate.it"
+        },
+        {
+          "url": "https://www.via-ferrata.de/klettersteige/topo/sentiero-attrezzato-mario-minonzio",
+          "note": "Coordinata di riferimento pubblicata per l'itinerario (non attacco)"
+        },
+        {
+          "url": "https://www.gulliver.it/itinerari/zuccone-campelli-mario-minonzio/",
+          "note": "Confronto indipendente per identità e descrizione"
+        },
+        {
+          "url": "https://www.ravennagravityfighters.com/vie-ferrate/ferrata-mario-minonzio/",
+          "note": "Confronto indipendente per identità e descrizione"
+        }
+      ],
+      "geo": {
+        "lat": 45.954579,
+        "lng": 9.51681,
+        "role": "ferrata_reference",
+        "method": "reported",
+        "sourceUrl": "https://www.via-ferrata.de/klettersteige/topo/sentiero-attrezzato-mario-minonzio",
+        "precisionNote": "Riferimento cartografico nominativo, non punto di attacco o itinerario GPS"
+      },
+      "editorial": {
+        "summary": "Via ferrata di cresta allo Zuccone Campelli, sopra i Piani di Bobbio, tra paretine verticali, intagli e traversi nel calcare delle Prealpi Lecchesi.",
+        "ferrata": "La via Mario Minonzio percorre un lungo tratto di cresta dello Zuccone Campelli, alternando rocce gradinate, salite più verticali e attraversamenti su cenge. I passaggi attrezzati richiedono dimestichezza con il terreno esposto, mentre i tratti non protetti conservano un carattere decisamente alpinistico. Al termine della ferrata una breve prosecuzione conduce al settore sommitale.",
+        "approach": "Dai Piani di Bobbio si raggiunge il Rifugio Lecco e si prosegue verso il Vallone dei Camosci. L'itinerario d'accesso attraversa pendii detritici e porta all'intaglio dove cominciano i passaggi della ferrata.",
+        "return": "La discesa dalla zona dello Zuccone Campelli richiede di scegliere uno dei sentieri di collegamento verso il Vallone dei Camosci e i Piani di Bobbio, senza confondere il rientro con le vicine vie di arrampicata.",
+        "planning": "Il punto cartografico identifica un riferimento d'itinerario, non un attacco tecnico certificato. La ferrata può impegnare una parte significativa della giornata in funzione dell'accesso agli impianti e delle condizioni delle rocce."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [
+          "pioli"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "approach": 60,
+          "descent": null,
+          "technical_section": 120
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "technicalHistoric": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/137-mario-minonzio.html",
+            "method": "reported",
+            "date": "storico"
+          },
+          "geo": {
+            "sourceUrl": "https://www.via-ferrata.de/klettersteige/topo/sentiero-attrezzato-mario-minonzio",
+            "method": "reported",
+            "role": "ferrata_reference"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/137-mario-minonzio.html",
+        "licenceNote": "Rielaborazione editoriale originale sulla base della relazione VieFerrate.it; riuso della fonte dichiarato autorizzato dall'utente; condizioni precise della variante Creative Commons da riportare in attribuzione definitiva. Nessuna immagine, GPX o testo di terzi riprodotto.",
+        "author": "VieFerrate.it (attribuzione originale da completare quando esplicita)"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:4ad2d934bf9dc52ce2d3": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/143-gruppo-alpini.html",
+      "checkedAt": "2026-11-30T04:23:28.702Z",
+      "canonicalId": "cb-ferrata-vf-0055",
+      "kind": "ferrata",
+      "slug": "via-ferrata-alpini-corno-medale",
+      "name": "Via ferrata degli Alpini al Corno Medale",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/143-gruppo-alpini.html",
+          "note": "Relazione storica e identità VieFerrate.it"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Medale_Gruppo_Alpini",
+          "note": "Punto Ferrata/attacco dichiarato dalla fonte indipendente"
+        },
+        {
+          "url": "https://www.sassbaloss.com/pagine/ferrate.htm",
+          "note": "Confronto indipendente per identità e descrizione"
+        },
+        {
+          "url": "https://www.ferrate365.it/vie-ferrate/ferrata-gruppo-alpini-corno-medale/",
+          "note": "Confronto indipendente per identità e descrizione"
+        }
+      ],
+      "geo": {
+        "lat": 45.8743,
+        "lng": 9.3945,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Medale_Gruppo_Alpini",
+        "precisionNote": "Punto individuato dalla fonte come inizio ferrata, non traccia certificata né indicazione di percorribilità"
+      },
+      "editorial": {
+        "summary": "Ferrata lunga e sostenuta sulla parete del Corno Medale sopra Lecco, fra placche compatte, diedri e traversi con vista sul lago di Como.",
+        "ferrata": "La ferrata degli Alpini affronta il ripido calcare del Corno Medale lungo una linea prevalentemente verticale. Placca dopo placca si superano diedri, brevi traversi e passaggi atletici; la parte centrale è particolarmente impegnativa. La possibilità di utilizzare gli appigli naturali non riduce l'esposizione del percorso, che richiede esperienza e resistenza.",
+        "approach": "Dall'abitato di Rancio Alto, sopra Lecco, si seguono i sentieri per il Monte San Martino e si devia verso la parete del Corno Medale. Un sentiero ripido attraversa il bosco e porta ai piedi dell'attacco della ferrata.",
+        "return": "Dopo l'uscita superiore si può salire alla croce del Corno Medale e scendere attraverso i sentieri sul versante meridionale, facendo riferimento alle indicazioni per il Monte San Martino e Rancio Alto.",
+        "planning": "È una salita fisica e continuativa, con poche possibilità di abbandono. I tempi della sola ferrata vanno distinti da quelli di avvicinamento e discesa; sulle pareti soleggiate l'esposizione al caldo può essere marcata."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [
+          "cavo di sicurezza",
+          "staffe"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "approach": 40,
+          "descent": 60,
+          "technical_section": 120
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": 400,
+          "wholeTourGainM": 700
+        },
+        "provenance": {
+          "technicalHistoric": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/143-gruppo-alpini.html",
+            "method": "reported",
+            "date": "storico"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/Medale_Gruppo_Alpini",
+            "method": "reported",
+            "role": "ferrata_entry"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/143-gruppo-alpini.html",
+        "licenceNote": "Rielaborazione editoriale originale sulla base della relazione VieFerrate.it; riuso della fonte dichiarato autorizzato dall'utente; condizioni precise della variante Creative Commons da riportare in attribuzione definitiva. Nessuna immagine, GPX o testo di terzi riprodotto.",
+        "author": "VieFerrate.it (attribuzione originale da completare quando esplicita)"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:f7ac004008cd0082cd46": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/166-pesciola.html",
+      "checkedAt": "2026-11-30T04:23:28.702Z",
+      "canonicalId": "cb-ferrata-vf-0058",
+      "kind": "ferrata",
+      "slug": "via-ferrata-zucco-di-pesciola",
+      "name": "Via ferrata allo Zucco di Pesciola",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/166-pesciola.html",
+          "note": "Relazione storica e identità VieFerrate.it"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Zucco_Pesciola",
+          "note": "Punto Ferrata/attacco dichiarato dalla fonte indipendente"
+        },
+        {
+          "url": "https://www.ravennagravityfighters.com/vie-ferrate/ferrata-zucco-pesciola-rebuzzini/",
+          "note": "Confronto indipendente per identità e descrizione"
+        },
+        {
+          "url": "https://www.ferrate365.it/vie-ferrate/ferrata-zucco-pesciola-rebuzzini/",
+          "note": "Confronto indipendente per identità e descrizione"
+        }
+      ],
+      "geo": {
+        "lat": 45.9514,
+        "lng": 9.511,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Zucco_Pesciola",
+        "precisionNote": "Punto individuato dalla fonte come inizio ferrata, non traccia certificata né indicazione di percorribilità"
+      },
+      "editorial": {
+        "summary": "Ferrata dello Zucco di Pesciola sopra i Piani di Bobbio, lungo pareti e spigoli delle Prealpi Lecchesi, con tratti verticali e collegamenti su roccia.",
+        "ferrata": "La via attrezzata dello Zucco di Pesciola sale una successione di placche e risalti calcarei in ambiente aperto. Le parti più ripide sono protette da cavo e ausili metallici; fra un passaggio e l'altro occorre muoversi su terreno roccioso non sempre continuo. L'uscita raggiunge il settore della cresta dello Zucco di Pesciola.",
+        "approach": "Dai Piani di Bobbio si procede verso il Rifugio Lecco e i pendii sotto la parete dello Zucco di Pesciola. I raccordi su ghiaione e prati portano all'inizio del tracciato attrezzato.",
+        "return": "Dalla parte superiore si raggiungono i sentieri che scendono alla zona del Rifugio Lecco e ai Piani di Bobbio. Le connessioni alle vie dello Zuccone Campelli non costituiscono automaticamente un unico itinerario ferrato.",
+        "planning": "La ferrata è spesso identificata anche con il nome Rebuzzini. Le difficoltà tecniche non vanno confuse con il dislivello e la durata dell'intera escursione dai Piani di Bobbio."
+      },
+      "facts": {
+        "originalGrade": "difficile",
+        "gradeScale": "vieferrate_historical_descriptive_italian",
+        "equipment": [
+          "scale"
+        ],
+        "sourceDurationsMinutesByRole": {},
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "technicalHistoric": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/166-pesciola.html",
+            "method": "reported",
+            "date": "storico"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/Zucco_Pesciola",
+            "method": "reported",
+            "role": "ferrata_entry"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/166-pesciola.html",
+        "licenceNote": "Rielaborazione editoriale originale sulla base della relazione VieFerrate.it; riuso della fonte dichiarato autorizzato dall'utente; condizioni precise della variante Creative Commons da riportare in attribuzione definitiva. Nessuna immagine, GPX o testo di terzi riprodotto.",
+        "author": "VieFerrate.it (attribuzione originale da completare quando esplicita)"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:475e142f5eb9ffd489eb": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/174-pizzetti.html",
+      "checkedAt": "2026-11-30T04:23:28.702Z",
+      "canonicalId": "cb-ferrata-vf-0060",
+      "kind": "equipped_trail",
+      "slug": "sentiero-attrezzato-dei-pizzetti-lecco",
+      "name": "Sentiero attrezzato dei Pizzetti al San Martino",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/174-pizzetti.html",
+          "note": "Relazione storica e identità VieFerrate.it"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Sentiero_attrezzato_dei_Pizzetti",
+          "note": "Punto Ferrata/attacco dichiarato dalla fonte indipendente"
+        },
+        {
+          "url": "https://www.gulliver.it/itinerari/san-martino-monte-da-lecco/",
+          "note": "Confronto indipendente per identità e descrizione"
+        },
+        {
+          "url": "https://www.ferrate365.it/vie-ferrate/sentiero-attrezzato-pizzetti-lecco/",
+          "note": "Confronto indipendente per identità e descrizione"
+        }
+      ],
+      "geo": {
+        "lat": 45.8666,
+        "lng": 9.3835,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Sentiero_attrezzato_dei_Pizzetti",
+        "precisionNote": "Punto individuato dalla fonte come inizio ferrata, non traccia certificata né indicazione di percorribilità"
+      },
+      "editorial": {
+        "summary": "Sentiero attrezzato sopra Lecco che collega cenge, camini e brevi passaggi con catene verso il Rifugio Piazza e il Monte San Martino.",
+        "ferrata": "Il sentiero dei Pizzetti risale il versante del Monte San Martino immediatamente sopra Lecco. Fra bosco e rocce si incontrano canalini, passaggi in camino e alcune traversate esposte protette da catene e gradini. Gran parte del tracciato rimane un sentiero ripido, con attrezzature concentrate nei passaggi più delicati.",
+        "approach": "Dalla zona di Rancio Alto o dall'abitato di Lecco si raggiungono i sentieri ai piedi del Monte San Martino. Una mulattiera e poi una salita nel bosco conducono al primo settore attrezzato, riconoscibile dalla segnaletica locale.",
+        "return": "Il percorso termina nei pressi del Rifugio Piazza; da qui il rientro può seguire i sentieri per la Cappella della Madonna del Carmine e poi scendere verso Lecco.",
+        "planning": "Il dislivello dell'escursione è più significativo della difficoltà dei singoli passaggi ferrati. In estate la parete può essere molto calda; il tracciato conserva tratti esposti anche fuori dalle catene."
+      },
+      "facts": {
+        "originalGrade": "facile",
+        "gradeScale": "vieferrate_historical_descriptive_italian",
+        "equipment": [],
+        "sourceDurationsMinutesByRole": {},
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "technicalHistoric": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/174-pizzetti.html",
+            "method": "reported",
+            "date": "storico"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/Sentiero_attrezzato_dei_Pizzetti",
+            "method": "reported",
+            "role": "ferrata_entry"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/174-pizzetti.html",
+        "licenceNote": "Rielaborazione editoriale originale sulla base della relazione VieFerrate.it; riuso della fonte dichiarato autorizzato dall'utente; condizioni precise della variante Creative Commons da riportare in attribuzione definitiva. Nessuna immagine, GPX o testo di terzi riprodotto.",
+        "author": "VieFerrate.it (attribuzione originale da completare quando esplicita)"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:7d6baece7639b1c8cf04": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/180-gamma-due-2.html",
+      "checkedAt": "2026-11-30T04:23:28.702Z",
+      "canonicalId": "cb-ferrata-vf-0061",
+      "kind": "ferrata",
+      "slug": "via-ferrata-gamma-2-dente-resegone",
+      "name": "Via ferrata Gamma 2 al Dente del Resegone",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/180-gamma-due-2.html",
+          "note": "Relazione storica e identità VieFerrate.it"
+        },
+        {
+          "url": "https://www.ferrataguide.com/ferrata/Gamma_%282%29_al_Dente_del_Resegone",
+          "note": "Punto Ferrata/attacco dichiarato dalla fonte indipendente"
+        },
+        {
+          "url": "https://www.comune.lecco.it/Novita/Avvisi/Riapertura-via-ferrata-Gamma-2",
+          "note": "Confronto indipendente per identità e descrizione"
+        },
+        {
+          "url": "https://www.ferrate365.it/vie-ferrate/ferrata-gamma-2-resegone/",
+          "note": "Confronto indipendente per identità e descrizione"
+        }
+      ],
+      "geo": {
+        "lat": 45.8586,
+        "lng": 9.4601,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://www.ferrataguide.com/ferrata/Gamma_%282%29_al_Dente_del_Resegone",
+        "precisionNote": "Punto individuato dalla fonte come inizio ferrata, non traccia certificata né indicazione di percorribilità"
+      },
+      "editorial": {
+        "summary": "Ferrata impegnativa ai torrioni del Dente del Resegone, sopra i Piani d'Erna, con camino, traversi aerei e lunga progressione attrezzata.",
+        "ferrata": "La Gamma 2 supera un sistema articolato di pareti e torrioni sul Dente del Resegone. Dopo un inizio relativamente più semplice, il percorso presenta camini, placche e sezioni molto esposte che richiedono forza e movimento preciso. Il terreno ripido e i tratti non protetti tra le attrezzature aumentano l'impegno complessivo dell'ascensione.",
+        "approach": "Dai Piani d'Erna, raggiungibili per funivia o a piedi da Versasio, si seguono i sentieri verso il Passo del Fò e il settore del Dente del Resegone, fino alle indicazioni dell'attacco.",
+        "return": "Dalla parte superiore si raggiungono i sentieri del Resegone, con possibilità di dirigersi verso il Rifugio Azzoni oppure rientrare ai Piani d'Erna attraverso la rete escursionistica del versante.",
+        "planning": "Il Comune di Lecco ha comunicato la riapertura della Gamma 2 il 20 agosto 2026 dopo lavori sulle attrezzature. La Gamma 1, distinta e non intercambiabile, risultava invece ancora interdetta nello stesso avviso. Verificare eventuali aggiornamenti prima della partenza."
+      },
+      "facts": {
+        "originalGrade": "difficile",
+        "gradeScale": "vieferrate_historical_descriptive_italian",
+        "equipment": [
+          "pioli",
+          "cavo di sicurezza",
+          "staffe"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "approach": 30,
+          "descent": 90
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": 630
+        },
+        "provenance": {
+          "technicalHistoric": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/180-gamma-due-2.html",
+            "method": "reported",
+            "date": "storico"
+          },
+          "geo": {
+            "sourceUrl": "https://www.ferrataguide.com/ferrata/Gamma_%282%29_al_Dente_del_Resegone",
+            "method": "reported",
+            "role": "ferrata_entry"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/180-gamma-due-2.html",
+        "licenceNote": "Rielaborazione editoriale originale sulla base della relazione VieFerrate.it; riuso della fonte dichiarato autorizzato dall'utente; condizioni precise della variante Creative Commons da riportare in attribuzione definitiva. Nessuna immagine, GPX o testo di terzi riprodotto.",
+        "author": "VieFerrate.it (attribuzione originale da completare quando esplicita)"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false,
+      "operationalNotice": {
+        "sourceUrl": "https://www.comune.lecco.it/Novita/Avvisi/Riapertura-via-ferrata-Gamma-2",
+        "date": "2026-08-20",
+        "message": "Riapertura annunciata dopo ripristino, da riverificare prima della partenza"
+      }
+    },
+    "vieferrate:article:aee8d0e5cc1258c2c4d8": {
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/200-sileggio.html",
+      "checkedAt": "2026-11-30T04:23:28.702Z",
+      "canonicalId": "cb-ferrata-vf-0062",
+      "kind": "ferrata",
+      "slug": "via-ferrata-zucco-di-sileggio",
+      "name": "Via ferrata allo Zucco di Sileggio",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/200-sileggio.html",
+          "note": "Relazione storica e identità VieFerrate.it"
+        },
+        {
+          "url": "https://www.outdooractive.com/it/poi/lecco/vie-ferrata-di-zucco-di-sileggio/16659550/",
+          "note": "Coordinata di riferimento pubblicata per l'itinerario (non attacco)"
+        },
+        {
+          "url": "https://www.ferrate365.it/vie-ferrate/ferrata-zucco-sileggio/",
+          "note": "Confronto indipendente per identità e descrizione"
+        },
+        {
+          "url": "https://www.outdooractive.com/it/route/via-ferrata/lecco/ferrata-zucco-di-sileggio/",
+          "note": "Confronto indipendente per identità e descrizione"
+        }
+      ],
+      "geo": {
+        "lat": 45.941217,
+        "lng": 9.339617,
+        "role": "ferrata_reference",
+        "method": "reported",
+        "sourceUrl": "https://www.outdooractive.com/it/poi/lecco/vie-ferrata-di-zucco-di-sileggio/16659550/",
+        "precisionNote": "Riferimento cartografico nominativo, non punto di attacco o itinerario GPS"
+      },
+      "editorial": {
+        "summary": "Percorso attrezzato sullo Zucco di Sileggio, sopra Mandello del Lario, che supera il risalto di cresta con scale aeree e passaggi rocciosi.",
+        "ferrata": "La ferrata dello Zucco di Sileggio affronta il tratto finale della montagna sopra Mandello del Lario. Dopo un primo settore di roccette si incontrano scale metalliche esposte che aiutano a superare la cresta e ad accedere al crinale sommitale. L'escursione ha carattere prevalentemente escursionistico fino ai passaggi protetti, dove servono attrezzatura ed esperienza adeguate.",
+        "approach": "Dal versante di Mandello del Lario si sale verso Sonvico e i sentieri delle pendici meridionali dello Zucco di Sileggio. Le diramazioni nel bosco portano alla base della cresta e ai tratti attrezzati.",
+        "return": "Dalla cima dello Zucco di Sileggio si può scendere lungo i sentieri che riportano verso la dorsale e le frazioni a monte di Mandello del Lario. La variante scelta determina lunghezza e dislivello del giro.",
+        "planning": "Il punto cartografico è riferito alla via ferrata nell'insieme, non a una coordinata dichiarata di attacco. Le scale si trovano in una zona esposta della cresta e non sono l'unico tratto impegnativo dell'escursione."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [],
+        "sourceDurationsMinutesByRole": {},
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "technicalHistoric": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/200-sileggio.html",
+            "method": "reported",
+            "date": "storico"
+          },
+          "geo": {
+            "sourceUrl": "https://www.outdooractive.com/it/poi/lecco/vie-ferrata-di-zucco-di-sileggio/16659550/",
+            "method": "reported",
+            "role": "ferrata_reference"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/200-sileggio.html",
+        "licenceNote": "Rielaborazione editoriale originale sulla base della relazione VieFerrate.it; riuso della fonte dichiarato autorizzato dall'utente; condizioni precise della variante Creative Commons da riportare in attribuzione definitiva. Nessuna immagine, GPX o testo di terzi riprodotto.",
+        "author": "VieFerrate.it (attribuzione originale da completare quando esplicita)"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    "vieferrate:article:b631da3f134ee6d6ffa5": {
+      "status": "review",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/61-casto.html",
+      "checkedAt": "2026-11-30T04:23:28.702Z",
+      "reason": "Casto designa un complesso di molte ferrate distinte nel Parco delle Fucine; la relazione non permette una scheda univoca per singola linea. Inoltre la stagione 2026 del parco è terminata il 31 ottobre: creare in seguito un'entità padre e schede dei percorsi numerati, senza pubblicare una falsa ferrata unica.",
+      "reviewEvidence": [
+        "https://www.ferratecasto.com/news-v39fl",
+        "https://www.ferratecasto.com/copia-di-ferrate"
+      ],
+      "reviewDisposition": "group_reconciliation"
+    },
+    "vieferrate:article:cff22cae32e2638c2b4b": {
+      "status": "review",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/104-fiume.html",
+      "checkedAt": "2026-11-30T04:23:28.702Z",
+      "reason": "Sentiero del Fiume nella zona di Mandello del Lario e Alpe Era: identità territoriale accertata, ma il punto della sezione propriamente attrezzata non è sufficientemente documentato; non confondere percorso escursionistico, torrente e attacco.",
+      "reviewEvidence": [
+        "https://www.outdooractive.com/it/poi/lecco/vie-ferrata-di-zucco-di-sileggio/16659550/"
+      ],
+      "reviewDisposition": "geo_pending"
+    },
+    "vieferrate:article:3f8b05927de01a652928": {
+      "status": "review",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/108-gallavesa.html",
+      "checkedAt": "2026-11-30T04:23:28.702Z",
+      "reason": "Sentiero attrezzato del Gallavesa nell'area Vercurago-Erve indicato come percorso smantellato e chiuso a tempo indeterminato; non pubblicare istruzioni che presuppongano la presenza delle protezioni.",
+      "reviewEvidence": [
+        "https://www.gulliver.it/itinerari/erve-sentiero-attrezzato-del-gallavesa/"
+      ],
+      "reviewDisposition": "archived_dismantled"
+    },
+    "vieferrate:article:d9a225146e3e9ec200ad": {
+      "status": "review",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/111-ger.html",
+      "checkedAt": "2026-11-30T04:23:28.702Z",
+      "reason": "Sentiero attrezzato GER del Coltignone identificato ma senza un riferimento cartografico univoco dell'inizio dei passaggi protetti. Le coordinate degli altri itinerari del Monte San Martino non sono intercambiabili.",
+      "reviewEvidence": [
+        "https://www.ferrate365.it/vie-ferrate/sentiero-attrezzato-ger-coltignone/"
+      ],
+      "reviewDisposition": "geo_pending"
+    },
+    "vieferrate:article:600d7d630b304224b46b": {
+      "status": "review",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/114-cresta-giumenta.html",
+      "checkedAt": "2026-11-30T04:23:28.702Z",
+      "reason": "Sentiero attrezzato Cresta della Giumenta tra Magnodeno e Passo Fò confermato da un programma CAI del novembre 2026; la località di partenza della gita non coincide con l'inizio del sentiero attrezzato: serve punto tecnico con ruolo certo.",
+      "reviewEvidence": [
+        "https://www.gam.milano.it/attivita/sentiero-attrezzato-della-cresta-della-giumenta-1348m/"
+      ],
+      "reviewDisposition": "geo_pending"
+    },
+    "vieferrate:article:24aa2b01d2cdb9e5a77a": {
+      "status": "review",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/148-simone-contessi.html",
+      "checkedAt": "2026-11-30T04:23:28.702Z",
+      "reason": "La ferrata Simone Contessi al Monte Due Mani è interdetta per ordinanza del Comune di Ballabio dopo smottamento; il CAI Ballabio conferma la chiusura fino a nuova comunicazione. Non presentarla come itinerario attivo.",
+      "reviewEvidence": [
+        "https://caiballabio.it/?page_id=1643",
+        "https://cai.lecco.it/raccolta-fondi-ferrata-contessi/"
+      ],
+      "reviewDisposition": "closed_official"
+    },
+    "vieferrate:article:575209a9662cd3540bf2": {
+      "status": "review",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/150-moregallo.html",
+      "checkedAt": "2026-11-30T04:23:28.702Z",
+      "reason": "Sentiero attrezzato del Moregallo esistente ma manca una coordinata georeferenziata che individui il tratto oggetto della relazione. Necessaria anche distinzione fra cresta OSA e sentiero attrezzato.",
+      "reviewEvidence": [
+        "https://www.sassbaloss.com/pagine/ferrate.htm"
+      ],
+      "reviewDisposition": "geo_pending"
+    },
+    "vieferrate:article:188fb082fc6d1ebebc70": {
+      "status": "review",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/167-gamma-1.html",
+      "checkedAt": "2026-11-30T04:23:28.702Z",
+      "reason": "Ferrata Gamma 1 al Pizzo d'Erna tuttora interdetta: il Comune di Lecco ha confermato il 20 agosto 2026 la sola riapertura della Gamma 2; la stampa locale ha ribadito il 10 novembre 2026 la chiusura della Gamma 1 per massi instabili.",
+      "reviewEvidence": [
+        "https://www.comune.lecco.it/Novita/Avvisi/Riapertura-via-ferrata-Gamma-2",
+        "https://lecconotizie.com/montagna/lecco-montagna/la-ferrata-gamma-1-sul-pizzo-derna-e-ancora-chiusa-ci-sono-massi-instabili/"
+      ],
+      "reviewDisposition": "closed_official"
+    },
+    "vieferrate:article:2f837ff43f97c1c766eb": {
+      "status": "review",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/201-silvia.html",
+      "checkedAt": "2026-11-30T04:23:28.702Z",
+      "reason": "Sentiero Silvia al Monte San Martino confermato, distinto dai Pizzetti e dal sentiero GER. La ricognizione narrativa non fornisce coordinate dichiarate dei passaggi attrezzati; non riutilizzare il punto d'attacco del vicino Pizzetti.",
+      "reviewEvidence": [
+        "https://www.ravennagravityfighters.com/vie-ferrate/sentiero-attrezzato-silvia/"
+      ],
+      "reviewDisposition": "geo_pending"
+    },
+    "vieferrate:article:aff57090cac3691105ab": {
+      "status": "review",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/207-stradini.html",
+      "checkedAt": "2026-11-30T04:23:28.702Z",
+      "reason": "Sentiero degli Stradini tra Piani di Bobbio e Piani di Artavaggio documentato come collegamento attrezzato, ma senza riferimento geografico affidabile di inizio del tratto attrezzato; non usare il centro delle due località.",
+      "reviewEvidence": [
+        "https://www.outdooractive.com/it/route/escursione/italy/piani-di-artavaggio-itinerario-n.-14-anello-dei-campelli-dai-piani/243634882/"
+      ],
+      "reviewDisposition": "geo_pending"
+    },
+    "vieferrate:article:e9daa060b6ee44e0f5f0": {
+      "status": "review",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/212-sass-tavarac.html",
+      "checkedAt": "2026-11-30T04:23:28.702Z",
+      "reason": "Sass del Tavarac presso l'Eremo di San Salvatore geolocalizzato, ma il riferimento cartografico dichiara che il sentiero non è più mantenuto; in assenza di notizie affidabili sullo stato delle attrezzature non proporre l'itinerario.",
+      "reviewEvidence": [
+        "https://ferrataguide.com/ferrata/Sass_del_Tavarac"
+      ],
+      "reviewDisposition": "maintenance_uncertain"
     }
   },
   "notes": "Ogni sourceId non presente in records è pending. Questo ledger vive nel repository pubblico, fuori da public/data; non è una risorsa riservata né un pannello admin. In futuro la coda amministrativa privata dovrà essere protetta lato server con autenticazione e autorizzazione."
