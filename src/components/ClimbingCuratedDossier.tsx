@@ -367,6 +367,10 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
   },[geoPoints,sectors,selected]);
   const sitePoint=site?.point?{lat:site.point.lat,lng:site.point.lon}:null;
   const nearby=useClimbingSurroundings(sitePoint);
+  const contextualPoints=useMemo(()=>[...nearby.towns,...nearby.refuges].map(place=>({
+    slug:'context:'+place.kind+':'+place.slug,name:place.name,
+    lat:place.lat,lng:place.lng,subtype:place.kind==='borgo'?'village':'refuge',
+  })),[nearby.towns,nearby.refuges]);
   // A mapped sector may have no independent sector pin: anchor its map to the
   // *verified* OSM route node, never an invented centroid or presumed attack.
   const mappedFocus=independentlyMapped(selected)&&selected.point
@@ -431,7 +435,8 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
             <span className="cb-climb-label">{coordinatePicking?'SCEGLI UNA POSIZIONE':'ATLANTE / VISTA DAL SATELLITE'}</span>
             <h2>La parete, dall'alto.</h2>
             {mapSelection?<AlpineAtlasMap places={NO_DETAIL_PLACES} kind="borgo"
-              selectedPoint={mapSelection} naturalPoints={mapped} illustrativeRegions={sectorZones}
+              selectedPoint={mapSelection} naturalPoints={mapped}
+              contextualPoints={contextualPoints} illustrativeRegions={sectorZones}
               climbingApproaches={siteApproaches}
               fitNaturalPoints={geoPoints.length>1} maxFitNaturalZoom={18} initialPointZoom={16}
               onCoordinatePick={coordinatePicking?(point)=>{
@@ -439,6 +444,12 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
               }:undefined}
               onNaturalSelect={p=>{if(coordinatePicking||p.slug==='community-draft-coordinate'||
                   p.slug.startsWith('community-reviewed-coordinate:'))return;
+                if(p.slug.startsWith('context:')){
+                  const near=[...nearby.towns,...nearby.refuges].find(place=>
+                    p.slug==='context:'+place.kind+':'+place.slug);
+                  if(near)window.location.assign(alpinePlaceLink(near));
+                  return;
+                }
                 const url=links.byRecord.get(p.slug)?.path;if(url)window.location.assign(url);}}
               initialBasemap="satellite" highlightedNaturalSlug={mapHovered}
               onNaturalHover={slug=>setHovered(slug&&byId.has(slug)?slug:null)}
