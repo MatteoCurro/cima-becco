@@ -66,3 +66,5 @@
 .cb-curated-site-photo>img{position:absolute;inset:0;z-index:1}
 .cb-curated-photo-badge{z-index:2}
 .cb-curated-site-photo.is-placeholder{background:#dfe8d7}
+
+.cb-curated-photo-credit{position:absolute;z-index:2;right:5px;bottom:5px;max-width:60%;padding:4px 5px;border-radius:4px;background:#193c2dcf;color:white;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
