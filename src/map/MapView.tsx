@@ -555,6 +555,12 @@ export function MapView({
     let routeHoverFrame = 0;
 
 
+    // The Sentieri/Cime explorer is an index. Keep a stable north-up 2D
+    // orientation on mouse and multi-touch without disabling normal zoom/pan.
+    if(document.documentElement.classList.contains('cb-terra-forma')){
+      map.dragRotate.disable();
+      map.touchZoomRotate.disableRotation();
+    }
     if (import.meta.env.DEV) (window as unknown as { map: MlMap }).map = map;
 
     map.on('error', (e: ErrorEvent & { sourceId?: string; tile?: unknown }) => {
