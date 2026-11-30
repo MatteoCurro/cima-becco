@@ -1996,16 +1996,16 @@
           "note": "Relazione storica e identità VieFerrate.it"
         },
         {
-          "url": "https://www.ferrataguide.com/ferrata/Gamma_%282%29_al_Dente_del_Resegone",
-          "note": "Punto Ferrata/attacco dichiarato dalla fonte indipendente"
-        },
-        {
           "url": "https://www.comune.lecco.it/Novita/Avvisi/Riapertura-via-ferrata-Gamma-2",
           "note": "Confronto indipendente per identità e descrizione"
         },
         {
           "url": "https://www.ferrate365.it/vie-ferrate/ferrata-gamma-2-resegone/",
           "note": "Confronto indipendente per identità e descrizione"
+        },
+        {
+          "url": "https://alpinverse.com/en/ferrata/Gamma_%282%29_al_Dente_del_Resegone",
+          "note": "Attacco ferrata georiferito a 45.8586, 9.4601"
         }
       ],
       "geo": {
@@ -2013,7 +2013,7 @@
         "lng": 9.4601,
         "role": "ferrata_entry",
         "method": "reported",
-        "sourceUrl": "https://www.ferrataguide.com/ferrata/Gamma_%282%29_al_Dente_del_Resegone",
+        "sourceUrl": "https://alpinverse.com/en/ferrata/Gamma_%282%29_al_Dente_del_Resegone",
         "precisionNote": "Punto individuato dalla fonte come inizio ferrata, non traccia certificata né indicazione di percorribilità"
       },
       "editorial": {
@@ -2253,15 +2253,19 @@
         {
           "url": "https://www.ravennagravityfighters.com/vie-ferrate/ferrata-mario-minonzio/",
           "note": "Confronto indipendente per identità e descrizione"
+        },
+        {
+          "url": "https://viapeaks.com/via/ferrata-sentiero-attrezzato-mario-minonzio-zuccone-campelli",
+          "note": "Punto geografico della via, distinto dalle coordinate del parcheggio dichiarate separatamente"
         }
       ],
       "geo": {
-        "lat": 45.954579,
-        "lng": 9.51681,
+        "lat": 45.9563,
+        "lng": 9.5169,
         "role": "ferrata_reference",
         "method": "reported",
-        "sourceUrl": "https://www.via-ferrata.de/klettersteige/topo/sentiero-attrezzato-mario-minonzio",
-        "precisionNote": "Riferimento cartografico nominativo, non punto di attacco o itinerario GPS"
+        "sourceUrl": "https://viapeaks.com/via/ferrata-sentiero-attrezzato-mario-minonzio-zuccone-campelli",
+        "precisionNote": "Posizione geografica della ferrata distinta dal parcheggio e dall'avvicinamento; non è un attacco tecnico certificato."
       },
       "editorial": {
         "summary": "Via ferrata di cresta allo Zuccone Campelli, sopra i Piani di Bobbio, tra paretine verticali, intagli e traversi nel calcare delle Prealpi Lecchesi.",
