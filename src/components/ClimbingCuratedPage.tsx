@@ -5,7 +5,7 @@ import {SiteHeader,SiteFooter} from './SiteChrome';
 import {ExploreNavigation} from './ExploreNavigation';
 import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
 import {ClimbingCuratedDossier} from './ClimbingCuratedDossier';
-import {climbingIdFromPath,climbingRecordPath} from '../lib/climbingPermalinks';
+import {climbingIdFromPath,climbingIdFromRecordParam,climbingRecordPath} from '../lib/climbingPermalinks';
 import './climbingCurated.css';
 
 const count=(n:number)=>n.toLocaleString('it-IT');
@@ -31,7 +31,7 @@ export function ClimbingCuratedPage(){
     return()=>{mounted=false;};
   },[]);
   const rows=catalog?.records??[];
-  const requested=requestedParam||climbingIdFromPath(rows,window.location.pathname,import.meta.env.BASE_URL);
+  const requested=climbingIdFromRecordParam(rows,requestedParam)||climbingIdFromPath(rows,window.location.pathname,import.meta.env.BASE_URL);
   const byId=useMemo(()=>new Map(rows.map(r=>[r.id,r])),[rows]);
   const sites=useMemo(()=>rows.filter(r=>r.kind==='site'),[rows]);
   const routes=useMemo(()=>rows.filter(r=>r.kind==='route'),[rows]);
