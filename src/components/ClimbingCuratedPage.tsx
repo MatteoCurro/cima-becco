@@ -273,13 +273,14 @@ export function ClimbingCuratedPage(){
   </div>;
   return <div className="cb-curated-page cb-tf-index-root">
     <SiteHeader sticky/>
+    {!document.documentElement.classList.contains('cb-terra-forma')&&<ExploreNavigation active="falesie"/>}
     <main className="cb-curated-shell cb-tf-index-column">
       <header className="cb-curated-hero">
         <span className="cb-curated-kicker">ATLANTE / ARRAMPICATA</span>
         <h1>Falesie</h1>
         <p>Esplora le pareti censite, confronta settori e vie disponibili e apri le schede per scoprire ogni linea. I punti in mappa indicano le falesie, non gli accessi.</p>
       </header>
-      <ExploreNavigation active="falesie"/>
+      {document.documentElement.classList.contains('cb-terra-forma')&&<ExploreNavigation active="falesie"/>}
       {loading&&<p role="status">Caricamento delle schede verificate…</p>}
       {error&&<div className="cb-curated-empty" role="status">{error}</div>}
       {!loading&&!error&&catalog&&<>
