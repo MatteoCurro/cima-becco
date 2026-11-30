@@ -62,6 +62,21 @@ class TestAuditOntology(unittest.TestCase):
         self.assertEqual(a["sectorCounts"]["with_approved_children"],1)
         self.assertEqual(a["sectorCounts"].get("no_approved_children",0),0)
         self.assertEqual(a["draftRowsExported"],0)
+    def test_single_name_wrapper_is_more_suspicious_than_a_real_multi_route_sector(self):
+        m=manifest()
+        m["records"][1]["name"]="South ridge"
+        out=audit(m,source())
+        self.assertEqual(out["sameNameSectorRouteCount"],1)
+        self.assertEqual(out["sameNameSectorRouteSingleChildCount"],1)
+        second=copy.deepcopy(m["records"][-1])
+        second["id"]="cragguide:route:172f347a-c640-4b8c-ba8e-2506eb1778c8"
+        second["name"]="Another route"
+        m["records"].append(second)
+        out=audit(m,source(routes=2,rows=2))
+        self.assertEqual(out["sameNameSectorRouteCount"],1)
+        self.assertEqual(out["sameNameSectorRouteSingleChildCount"],0)
+        self.assertEqual(out["autoReclassified"],0)
+
     def test_duplicate_names_never_automerge(self):
         m=manifest()
         second=copy.deepcopy(m["records"][-1])
