@@ -405,6 +405,8 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
   const kind=selected.kind==='site'?'FALESIA':selected.kind==='route'?'VIA':'SETTORE';
   const reviewedRock=approvedState?.facts.rockTypeReported;
   const reviewedBolting=approvedState?.facts.boltingTypeReported;
+  const reviewedOrientation=approvedState?.facts.orientation;
+  const reviewedAccess=approvedState?.facts.accessNotes;
   const rock=reviewedRock!=null?String(reviewedRock):rockFact.value;
   const bolts=reviewedBolting!=null?String(reviewedBolting):boltingFact.value;
   useEffect(()=>{setGrade('all');setRangeScale('all');setRangeMin('');setRangeMax('');
@@ -559,11 +561,15 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
               communityValue={reviewedBolting!=null?String(reviewedBolting):null}
               limit="Non certifica lo stato delle protezioni"/>,
           }]:[]),
-          ...(orientationFact.value!==null?[{label:orientationFact.status==='inherited_context'?
-            'Orientamento della zona':'Orientamento dichiarato',
-            value:<ClimbingSourceFact fact={orientationFact}/> }]:[]),
-          ...(accessFact.value!==null?[{label:'Accesso riportato',
+          ...(orientationFact.value!==null||reviewedOrientation!=null?[{
+            label:orientationFact.status==='inherited_context'&&reviewedOrientation==null?
+              'Orientamento della zona':'Orientamento dichiarato',
+            value:<ClimbingSourceFact fact={orientationFact}
+              communityValue={reviewedOrientation!=null?String(reviewedOrientation):null}/>,
+          }]:[]),
+          ...(accessFact.value!==null||reviewedAccess!=null?[{label:'Accesso riportato',
             value:<ClimbingSourceFact fact={accessFact}
+              communityValue={reviewedAccess!=null?String(reviewedAccess):null}
               limit="Non garantisce accesso consentito o percorribile"/> }]:[]),
           ...(selected.kind!=='route'&&length?[{label:'Lunghezza media',value:length.average+' m ('+length.measured+' vie misurate)'}]:[]),
           ...(site&&site.id!==selected.id?[{label:'Falesia',value:<a href={links.byRecord.get(site.id)?.path}>{site.name}</a>}]:[]),
@@ -572,7 +578,8 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
         <p className="cb-climb-detail-footnote">Mostriamo soltanto informazioni
           documentate: un dato mancante non equivale a zero. I dati ereditati
           descrivono il contesto della parete, mai la via specifica.
-          {accessFact.status==='unknown'&&' Non abbiamo un accesso verificato per questa entità.'}
+          {accessFact.status==='unknown'&&reviewedAccess==null&&
+             ' Non abbiamo un accesso verificato per questa entità.'}
         </p>
       </section>
       {approvedState&&<section className="cb-climb-community-approved" aria-label="Revisione approvata">
