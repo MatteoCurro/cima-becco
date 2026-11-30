@@ -55,3 +55,9 @@
 .cb-community-moderation-actions button:first-child{background:#1b5038;color:white;border-color:#1b5038}
 .cb-community-revision-log{background:#eff6ed;padding:12px;border-radius:8px}
 .cb-community-revision-log span{font-size:11px;color:#496957}
+
+.cb-climb-setters{margin:12px 0;padding:13px;border:1px solid #cfe0d3;border-radius:10px;background:#edf5ee}
+.cb-climb-setters>strong{font:800 13px 'Bricolage Grotesque',sans-serif;color:#1b5036}
+.cb-climb-setters>p{font-size:11px;line-height:1.55;color:#5a7160;margin:5px 0}
+.cb-climb-setters ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:7px 0 0;padding:0}
+.cb-climb-setters a{display:inline-block;padding:6px 9px;border-radius:6px;background:#fff;color:#24563f;font-weight:800;font-size:12px;text-decoration:none}
