@@ -378,7 +378,7 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo}:P
             </a>}
           </div>
           <ul>{items.slice(0,limit).map(r=><ClimbingRouteRow key={r.id} row={r} links={links}
-            people={publicCounts.get(r.id)} people={publicCounts.get(r.id)} focus={hovered===r.id} onFocus={setHovered}
+            people={publicCounts.get(r.id)} focus={hovered===r.id} onFocus={setHovered}
             done={ticks.completed.has(r.id)} busy={ticks.busy.has(r.id)}
             signedIn={ticks.isSignedIn} onToggle={()=>{void ticks.toggle(r.id);}}
             onSignIn={()=>setAuthOpen(true)}/>)}</ul>
