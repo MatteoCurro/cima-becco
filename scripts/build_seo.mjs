@@ -25,6 +25,7 @@ import { mergeSettlementsForSeo } from './merge_settlements_for_seo.mjs';
 import { applyRuralStructureEvidence } from '../src/lib/ruralStructureEvidence.js';
 import { makeCentralCredits } from './build_source_credits.mjs';
 import { atlasCanonicalPath,atlasLegacyPath,canonicalAtlasSlug } from '../src/lib/placePermalinks.js';
+import { climbingRecordPath } from '../src/lib/climbingPermalinks.js';
 import { resolveRefugeTerritory, relatedAtlasPlaces } from '../src/lib/atlasConnections.js';
 import { refugeFact, refugeOverview, refugeSeoDescription, refugeServiceFacts } from '../src/lib/refugeEditorial.js';
 import { hutAliases,hutServiceFacts,sortHutServices,shelterSeoDescription } from '../src/lib/hutEditorial.js';
@@ -439,6 +440,41 @@ const breadcrumbLd = (items) => ({
   itemListElement: [['Cima Becco', `${SITE}/`], ...items].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, ...(item ? { item } : {}) })),
 });
 
+// G1 falesie receive real HTTP-200, non-indexed shells, even while the
+// importer continues in independent branches. IDs are immutable; slug can
+// change with the name only after an explicit aliases/redirect migration.
+const climbingSitePages=()=>{
+  const path=join(DATA,'atlas','climbing-curated-public-v1.json');
+  if(!existsSync(path))return;
+  const doc=readJson(path);
+  if(doc.schema!=='cimabecco.climbing-curated-public.v1'||
+     doc.qualityGate!=='G1'||doc.publicationEnabled!==true||
+     doc.seoIndexable!==false||doc.individualSeoPagesEnabled!==false||
+     !Array.isArray(doc.records)||!doc.counts||doc.counts.site<1)
+    throw Error('Unsafe curated climbing static dossier gate');
+  const sites=doc.records.filter(e=>e.kind==='site'&&e.sourceOnly===false&&
+    e.point&&e.name&&e.id&&e.sourceProvider==='cragguide');
+  if(sites.length!==doc.counts.site)throw Error('Unmatched source crag count for static dossiers');
+  const unique=new Set();
+  for(const crag of sites){
+    const path=climbingRecordPath(crag);
+    if(unique.has(path))throw Error('Duplicate static crag pathname: '+path);
+    unique.add(path);
+    page({
+      path,title:crag.name+' · Falesia | Cima Becco',
+      description:'Falesia '+crag.name+': settori, vie e gradi effettivamente censiti, dettagli tecnici e mappa satellitare. Scheda documentale G1.',
+      noindex:true,
+      jsonLd:{'@context':'https://schema.org','@type':'WebPage',
+        name:crag.name+' · falesia documentata',url:SITE+'/'+path},
+      body:crumbs([['Falesie',SITE+'/falesie/'],[crag.name,null]])+
+        '<div class="cima-seo-eyebrow">FALESIA · SCHEDA DOCUMENTALE G1</div>'+
+        '<h1>'+escape(crag.name)+'</h1>'+
+        '<p>Dati di vie, settori e gradi visibili nell’atlante interattivo. Il punto geografico della falesia non identifica necessariamente un accesso alla parete.</p>'+
+        '<p><a href="'+SITE+'/falesie/">Tutte le falesie</a></p>'
+    });
+  }
+  console.log('Climbing G1 standalone noindex pages:',sites.length);
+};
 // Only reviewed G1 source-backed climbing records are browser-visible.
 // No individual SEO dossier is emitted until a separate G2 editorial gate.
 page({
@@ -456,6 +492,8 @@ page({
     '<p>Le coordinate indicano il luogo censito dalla fonte, non l’accesso alla parete o la partenza di una via.</p>'+
     '<p><a href="'+SITE+'/#falesie">Esplora il catalogo curato</a></p>'
 });
+
+climbingSitePages();
 
 function placePage({ slug, name, lat, lng, heightM, kind, country, countryCode, text, photo, routesHere }) {
   const where = country ? ` in ${country}` : '';

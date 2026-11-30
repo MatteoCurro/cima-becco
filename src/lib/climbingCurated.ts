@@ -51,12 +51,19 @@ export function parseCuratedClimbing(input:unknown):CuratedClimbingCatalog {
        typeof row.sourceUrl!=='string'||!row.sourceUrl.startsWith('https://crag.guide/crags/')){
       throw Error('Record pubblico non verificato');
     }
-    if(row.kind==='route'&&row.point!==undefined)throw Error('Punto via non verificato');
-    if(row.kind!=='route'){
-      if(!row.point||typeof row.point.lat!=='number'||typeof row.point.lon!=='number'||
+    // Optional route point must be a document-specific source coordinate.
+    // It cannot be copied from the sector or site, and NEVER claims an attack.
+    if(row.kind==='route'&&row.point!==undefined&&
+       (row.point.method!=='source_own_route_point'||
+        row.point.role!=='route_source_point_not_verified_start'||
+        row.point.coordinateSourceKey!==row.id))
+      throw Error('Punto via non documentato o ereditato');
+    if(row.kind!=='route'&&!row.point)throw Error('Coordinate falesia non verificate');
+    if(row.point){
+      if(typeof row.point.lat!=='number'||typeof row.point.lon!=='number'||
          !Number.isFinite(row.point.lat)||!Number.isFinite(row.point.lon)||
          row.point.lat<35||row.point.lat>48||row.point.lon<6||row.point.lon>20)
-        throw Error('Coordinate falesia non verificate');
+        throw Error('Coordinate arrampicata non verificate');
       if(row.point.method==='source_parent_site_reference'&&
          (row.point.role!=='site_reference_not_sector'||!row.point.coordinateSourceKey))
         throw Error('Geolocalizzazione settore impropria');

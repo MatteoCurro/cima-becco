@@ -4,10 +4,12 @@ import {usePageTitle} from '../lib/pageTitle';
 import {SiteHeader,SiteFooter} from './SiteChrome';
 import {ExploreNavigation} from './ExploreNavigation';
 import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
+import {ClimbingCuratedDossier} from './ClimbingCuratedDossier';
+import {climbingIdFromPath,climbingIdFromRecordParam,climbingRecordPath,climbingRecordToken} from '../lib/climbingPermalinks';
 import './climbingCurated.css';
 
 const count=(n:number)=>n.toLocaleString('it-IT');
-const href=(id:string)=>import.meta.env.BASE_URL+'?record='+encodeURIComponent(id)+'#falesie';
+const href=(id:string)=>import.meta.env.BASE_URL+'falesie/?record='+climbingRecordToken({id});
 const searchText=(x:CuratedClimbingRow)=>x.name.toLocaleLowerCase('it-IT');
 
 export function ClimbingCuratedPage(){
@@ -18,7 +20,7 @@ export function ClimbingCuratedPage(){
   const [expanded,setExpanded]=useState<string|null>(null);
   const [routeLimit,setRouteLimit]=useState(80);
   const params=new URLSearchParams(window.location.search);
-  const requested=params.get('record');
+  const requestedParam=params.get('record');
   const legacy=params.has('via')||params.has('luogo');
   usePageTitle('Falesie, settori e vie · Cima Becco');
   useEffect(()=>{
@@ -29,6 +31,7 @@ export function ClimbingCuratedPage(){
     return()=>{mounted=false;};
   },[]);
   const rows=catalog?.records??[];
+  const requested=climbingIdFromRecordParam(rows,requestedParam)||climbingIdFromPath(rows,window.location.pathname,import.meta.env.BASE_URL);
   const byId=useMemo(()=>new Map(rows.map(r=>[r.id,r])),[rows]);
   const sites=useMemo(()=>rows.filter(r=>r.kind==='site'),[rows]);
   const routes=useMemo(()=>rows.filter(r=>r.kind==='route'),[rows]);
@@ -60,6 +63,7 @@ export function ClimbingCuratedPage(){
   const sitePoints=useMemo<NaturalMapPoint[]>(()=>sites.flatMap(site=>site.point
     ?[{slug:site.id,name:site.name,lat:site.point.lat,lng:site.point.lon,subtype:'crag'}]
     :[]),[sites]);
+  if(selected&&selectedSite)return <ClimbingCuratedDossier selected={selected} site={selectedSite} records={rows} byId={byId}/>;
   return <div className="cb-curated-page">
     <SiteHeader sticky/>
     <ExploreNavigation active="falesie"/>
@@ -122,7 +126,7 @@ export function ClimbingCuratedPage(){
               if(needle&&!searchText(site).includes(needle)&&!siteRoutes.length&&
                  !sectors.some(r=>searchText(r).includes(needle)))return null;
               return <article className="cb-curated-site" key={site.id}>
-                <div className="cb-curated-site-head"><span>FALESIA · G1</span><h2><a href={href(site.id)}>{site.name}</a></h2>
+                <div className="cb-curated-site-head"><span>FALESIA · G1</span><h2><a href={import.meta.env.BASE_URL+climbingRecordPath(site)}>{site.name}</a></h2>
                   <p>{count(sectors.length)} settori · {count(routes.filter(r=>descendants.get(r.id)===site.id).length)} vie individuali</p>
                   {site.rockTypeReported&&<p className="cb-curated-rock"><strong>Roccia:</strong> {site.rockTypeReported}</p>}
                 </div>
