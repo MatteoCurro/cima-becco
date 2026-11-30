@@ -107,7 +107,7 @@ function PhotoTopo({photo,openRoute,focusedRouteId,availableRoutes,userId,onSign
         </p>}
         {imageReady&&<svg viewBox="0 0 1000 1000" preserveAspectRatio="none"
           className={'cb-photo-topo-overlay'+(editing?' is-editing':'')}
-          aria-hidden={!editing} aria-label={editing?'Clicca sulla fotografia per aggiungere i punti della linea':undefined}
+          role="group" aria-label={editing?'Clicca sulla fotografia per aggiungere i punti della linea':'Seleziona una via cliccando sul tracciato'}
           onClick={editing?addPoint:undefined}>
           {visible.slice().reverse().map((r:ApprovedTopoRoute)=>{
             const chosen=r.curatedRouteId===displayRoute?.curatedRouteId;
