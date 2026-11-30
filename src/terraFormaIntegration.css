@@ -149,4 +149,13 @@ html.cb-terra-forma .exploreOverlay .megaSpecial p{color:#a6c1ae;font:500 14px/1
  html.cb-terra-forma .exploreOverlay .megaGroups{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px}
 }
 @media(max-width:390px){html.cb-terra-forma .cb-detail-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}html.cb-terra-forma .cb-explore-card .cb-place-visual{flex-basis:72px;width:72px;height:72px}html.cb-terra-forma .cb-explore-card-detail{margin-left:87px}}
+/* The existing SiteHeader is the exact mobile 63px brand/menu, not a second header. */
+@media(max-width:730px){
+ html.cb-terra-forma .cb-tf-home #sidebar>.site-header{
+   position:fixed;inset:0 0 auto 0;display:block;width:100vw;max-width:none;
+   height:63px;min-height:63px;z-index:82;margin:0;padding:0;
+ }
+ html.cb-terra-forma .cb-tf-home #sidebar{padding:0}
+ html.cb-terra-forma .cb-tf-home #mapPane{z-index:1}
+}
 @media(prefers-reduced-motion:reduce){html.cb-terra-forma *,html.cb-terra-forma *::before,html.cb-terra-forma *::after{scroll-behavior:auto;transition:none;animation:none}}
