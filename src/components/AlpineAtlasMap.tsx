@@ -5,7 +5,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import '../map/worker';
 import type { Route } from '../types';
 import { MAP_STYLE_URL } from '../map/constants';
-import { installMountainBasemap, MountainBasemapControl, preferredBasemap, type MountainBasemap } from '../map/mountainBasemap';
+import { installMountainBasemap, setMountainTerrain, MountainBasemapControl, preferredBasemap, type MountainBasemap } from '../map/mountainBasemap';
 import { addRouteHoverLayer, setRouteHover } from '../map/layers';
 import { nearestRoutePointIndex } from '../lib/routeHover';
 import { atlasCameraFrame, type AtlasCameraFrame } from '../map/atlasCamera';
@@ -654,6 +654,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
 
   useEffect(()=>{
     const map=mapRef.current;if(!map||!ready)return;
+    setMountainTerrain(map,pitch>0);
     if(Math.abs(map.getPitch()-pitch)<.25)return;
     map.easeTo({pitch,duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:450});
   },[pitch,ready]);
