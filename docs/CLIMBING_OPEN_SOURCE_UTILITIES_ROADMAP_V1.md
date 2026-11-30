@@ -1,7 +1,7 @@
 # Cima Becco — Osservatorio utility arrampicata e piano integrazioni
 
-**Versione:** 1.1 — 30 novembre 2026 (tranche 1 e 2)  
-**Stato:** analisi delle tranche 1/3 e 2/3 completata; proposta tecnica, non implementazione  
+**Versione:** 1.2 — 30 novembre 2026 (tutte e 3 le tranche)  
+**Stato:** analisi tranche 1, 2 e 3 completata (9/9 utility); proposta tecnica, non implementazione  
 **Ambito:** falesie, settori, vie e boulder; collegamenti all'Atlante e alla Community  
 **Fonti di verità vincolanti:** [MODELLO_METADATI_E_LAYOUT.md](MODELLO_METADATI_E_LAYOUT.md), [ARCHITECTURE.md](ARCHITECTURE.md), [COMMUNITY_PROFILI_E_SOCIAL.md](COMMUNITY_PROFILI_E_SOCIAL.md), [AGENTS.md](../AGENTS.md).
 
@@ -19,11 +19,11 @@ Ordine originale, analisi di **tre repository per tranche**. I link all'organizz
 | 4 | [jossi87/climbing-web](https://github.com/jossi87/climbing-web) | 2 | **Analizzato** | Architettura, funzionalità climbing e componenti riutilizzabili |
 | 5 | [lucien-chastan/oblyk](https://github.com/lucien-chastan/oblyk) e [organizzazione oblyk](https://github.com/oblyk) | 2 | **Analizzato — priorità funzionale massima** | Navigazione, mappe, UX, gerarchie di contenuti: confronto funzionale dettagliato |
 | 6 | [Grantismo/climbing-grade.js](https://github.com/Grantismo/climbing-grade.js) | 2 | **Analizzato** | Alternative/complementi a sandbag e preferenze di scala |
-| 7 | [nandium/RouteMaker](https://github.com/nandium/RouteMaker) | 3 | Da analizzare | Disegno dei tracciati su foto e georeferenziazione |
-| 8 | [theCrag/website](https://github.com/theCrag/website) e [organizzazione theCrag](https://github.com/theCrag) | 3 | Da analizzare | Ricognizione storica dei branch, commit, file eliminati e repository correlati; recuperabilità e licenze |
-| 9 | [p00ya/climbing_ratings](https://github.com/p00ya/climbing_ratings) | 3 | Da analizzare | Modelli di valutazione e aggregazione responsabile |
+| 7 | [nandium/RouteMaker](https://github.com/nandium/RouteMaker) | 3 | **Analizzato** | Disegno dei tracciati su foto e georeferenziazione |
+| 8 | [theCrag/website](https://github.com/theCrag/website) e [organizzazione theCrag](https://github.com/theCrag) | 3 | **Analizzato; snapshot 78 file inventariato** | Ricognizione storica dei branch, commit, file eliminati e repository correlati; recuperabilità e licenze |
+| 9 | [p00ya/climbing_ratings](https://github.com/p00ya/climbing_ratings) | 3 | **Analizzato** | Modelli di valutazione e aggregazione responsabile |
 
-**Regola per le tranche successive:** recuperare README, licenza, dipendenze, commit, componenti effettivi e feature concrete; distinguere fatto verificato / proposta / rischio. Nel caso di theCrag, la ricostruzione storica va svolta su copie di studio: non assume che contenuti rimossi siano liberamente riutilizzabili.
+**Criterio di lettura:** distinguere fatto verificato / proposta / rischio. I contenuti storici di theCrag sono catalogati per studio; il recupero e la disponibilità in Git **non** implicano licenza di riutilizzo. Le tre analisi sono documentate nelle sezioni successive e nei deep dive.
 
 ## 1.1 Analisi approfondita tranche 2 (30/11/2026)
 
@@ -36,6 +36,18 @@ Ordine originale, analisi di **tre repository per tranche**. I link all'organizz
 - **Licenze e API:** la visibilità di Oblyk e la disponibilità dell'API con token non equivalgono a licenza per scraping o import massivo di fotografie, topo o descrizioni. Nessun dato esterno importato da questa analisi.
 
 **Ordine consigliato per l'esecuzione:** mappa↔lista e wizard geografico; adapter scala globale; accessi/basemap; editor SVG v2 e revisioni, seguendo i ticket CB-C01–CB-C12 dell'approfondimento.
+
+## 1.2 Analisi approfondita tranche 3 (30/11/2026)
+
+**Documento verificabile:** [CLIMBING_OSS_DEEP_DIVE_TRANCHE_3_20261130.md](CLIMBING_OSS_DEEP_DIVE_TRANCHE_3_20261130.md). **Ricostruzione theCrag:** [manifest 78 file con hash Git](research/thecrag/website-precleanup-2021-manifest.tsv) e [script di ripristino locale](research/thecrag/recover-thecrag-website-history.sh).
+
+- **RouteMaker (MIT nel LICENSE / ISC nel package root, da chiarire):** editor Ionic/Konva con upload foto, box interattivi, pinch zoom e inferenza YOLOv4-tiny sulle **prese artificiali indoor**, non riconoscimento automatico delle vie outdoor. Priorità UX editor P1, ML P3.
+- **theCrag/website:** il commit 7dd56cd del 28/10/2021 cancella 78 file (6.744 righe); il suo genitore a37acde conserva esattamente i 78 blob. Inventario verificato (302.394 byte) e script per clonare/ripristinare lo snapshot con cronologia ed enumerazione delle eliminazioni più antiche. **Script non eseguito**, perché il container non raggiunge GitHub via Git; nessun contenuto storico copiato in CB. Il repository è principalmente documentazione/help, non codice completo del portale; diritti misti e richieste di autorizzazione esplicite nel documento MixedCopyright.
+- **climbing_ratings (Apache-2.0):** motore Whole-History Rating con prior e variabilità delle capacità nel tempo; potenziale modello **futuro** su tick riusciti *e falliti* con consenso, validità statistica, stime d'incertezza. Non è conversione delle scale, rating stelle o sostituzione del grado G1.
+- **Repo collaterale utile:** theCrag/thecrag-py-runlog (MIT, 2026) per report run/heartbeat, solo se emerge un gap reale negli importatori; nessun nuovo scheduler.
+- **Nuovi ticket CB-C13–C20:** ordine delle vie sulle singole foto, alias storici, merge sicuro con redirect e audit, reputazione editor, feedback separati, analytics WHR eventuale e ML indoor differito.
+
+**Conclusione 9/9:** mappe Oblyk e adattatore Sandbag come interventi più immediati; editor fotografico con spunti climbing-web e RouteMaker; linee guida storiche theCrag per identity/revisioni/relazioni; climbing_ratings solo a community matura. Nessuna nuova dipendenza runtime in questa PR.
 
 ## 2. Baseline reale di Cima Becco
 
@@ -150,4 +162,4 @@ Verificata sulla branch main del 30/11/2026:
 - [OpenBeta/open-tacos README](https://github.com/OpenBeta/open-tacos/blob/develop/README.md) · [AGPL LICENSE](https://github.com/OpenBeta/open-tacos/blob/develop/LICENSE)
 - [Madalaski/ClimbingTutorial](https://github.com/Madalaski/ClimbingTutorial) · [GPL LICENSE](https://github.com/Madalaski/ClimbingTutorial/blob/main/LICENSE)
 
-**Aggiornamento atteso:** al termine della tranche 3 integrare qui per ogni repository stato, licenza, funzioni verificabili, percorso di integrazione, piano test e motivazioni di esclusione. **Non confondere proposta, implementazione, merge e deploy.**
+**Registro completo (9/9 analizzate):** tutte le proposte e le motivazioni di adozione/esclusione sono nei documenti delle tre tranche. Nuove utility potranno essere aggiunte mantenendo questo processo. **Non confondere proposta, implementazione, merge e deploy.**
