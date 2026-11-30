@@ -337,10 +337,10 @@
       "geo": {
         "lat": 45.7046,
         "lng": 11.1154,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/Sentiero_Alpinistico_Angelo_Pojesi",
-        "precisionNote": "Posizione della ferrata indicata dalla fonte cartografica; non è un GPX o una garanzia delle condizioni."
+        "precisionNote": "Posizione della ferrata pubblicata dalla fonte cartografica; non identifica necessariamente l'attacco tecnico e non è una traccia percorribile."
       },
       "editorial": {
         "summary": "Itinerario misto su roccia e sentiero nelle Piccole Dolomiti, dal Passo Pertica verso Costa Media e il gruppo del Carega.",
@@ -374,7 +374,7 @@
           "geo": {
             "sourceUrl": "https://ferrataguide.com/ferrata/Sentiero_Alpinistico_Angelo_Pojesi",
             "method": "reported",
-            "role": "ferrata_entry"
+            "role": "ferrata_reference"
           }
         }
       },
@@ -1118,10 +1118,10 @@
       "geo": {
         "lat": 46.5847,
         "lng": 12.2881,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/Sentiero_Durissini",
-        "precisionNote": "Posizione della ferrata indicata dalla fonte cartografica; non è un GPX o una garanzia delle condizioni."
+        "precisionNote": "Posizione della ferrata pubblicata dalla fonte cartografica; non identifica necessariamente l'attacco tecnico e non è una traccia percorribile."
       },
       "editorial": {
         "summary": "Breve sentiero attrezzato nei Cadini di Misurina, sotto il Rifugio Fonda Savio, utile come raccordo nell'itinerario delle forcelle.",
@@ -1150,7 +1150,7 @@
           "geo": {
             "sourceUrl": "https://ferrataguide.com/ferrata/Sentiero_Durissini",
             "method": "reported",
-            "role": "ferrata_entry"
+            "role": "ferrata_reference"
           }
         }
       },
@@ -1423,10 +1423,10 @@
       "geo": {
         "lat": 45.7438,
         "lng": 11.1765,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/Attrezzato_al_Monte_Corneto",
-        "precisionNote": "Posizione della ferrata indicata dalla fonte cartografica; non è un GPX o una garanzia delle condizioni."
+        "precisionNote": "Posizione della ferrata pubblicata dalla fonte cartografica; non identifica necessariamente l'attacco tecnico e non è una traccia percorribile."
       },
       "editorial": {
         "summary": "Sentiero storico del Monte Cornetto nelle Piccole Dolomiti, fra vecchie gallerie militari, catene e brevi tratti protetti.",
@@ -1456,7 +1456,7 @@
           "geo": {
             "sourceUrl": "https://ferrataguide.com/ferrata/Attrezzato_al_Monte_Corneto",
             "method": "reported",
-            "role": "ferrata_entry"
+            "role": "ferrata_reference"
           }
         }
       },
@@ -1583,10 +1583,10 @@
       "geo": {
         "lat": 46.5757,
         "lng": 11.9777,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/ConturinessteigTru_Dolomieu",
-        "precisionNote": "Posizione della ferrata indicata dalla fonte cartografica; non è un GPX o una garanzia delle condizioni."
+        "precisionNote": "Posizione della ferrata pubblicata dalla fonte cartografica; non identifica necessariamente l'attacco tecnico e non è una traccia percorribile."
       },
       "editorial": {
         "summary": "Sentiero alpinistico attrezzato sopra Capanna Alpina, con sviluppo in ambiente isolato fino alla cresta della Cima Conturines.",
@@ -1620,7 +1620,7 @@
           "geo": {
             "sourceUrl": "https://ferrataguide.com/ferrata/ConturinessteigTru_Dolomieu",
             "method": "reported",
-            "role": "ferrata_entry"
+            "role": "ferrata_reference"
           }
         }
       },
@@ -2146,10 +2146,10 @@
       "geo": {
         "lat": 45.6753,
         "lng": 11.1614,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/Via_Ferrata_Angelo_Viali_%28inkl_Via_Ferrata_Ezio_Ferrari%29",
-        "precisionNote": "Posizione della ferrata indicata dalla fonte cartografica; non è un GPX o una garanzia delle condizioni."
+        "precisionNote": "Posizione della ferrata pubblicata dalla fonte cartografica; non identifica necessariamente l'attacco tecnico e non è una traccia percorribile."
       },
       "editorial": {
         "summary": "Ferrata al Monte Gramolon nelle Piccole Dolomiti, con lunghe scale, salti rocciosi e collegamento al Rifugio Bertagnoli.",
@@ -2178,7 +2178,7 @@
           "geo": {
             "sourceUrl": "https://ferrataguide.com/ferrata/Via_Ferrata_Angelo_Viali_%28inkl_Via_Ferrata_Ezio_Ferrari%29",
             "method": "reported",
-            "role": "ferrata_entry"
+            "role": "ferrata_reference"
           }
         }
       },
@@ -2770,10 +2770,10 @@
       "geo": {
         "lat": 45.7202,
         "lng": 11.1338,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/Via_Ferrata_Carlo_Campalani",
-        "precisionNote": "Posizione della ferrata indicata dalla fonte cartografica; non è un GPX o una garanzia delle condizioni."
+        "precisionNote": "Posizione della ferrata pubblicata dalla fonte cartografica; non identifica necessariamente l'attacco tecnico e non è una traccia percorribile."
       },
       "editorial": {
         "summary": "Breve ferrata sulle rocce superiori del Carega, con partenza dai sentieri del Rifugio Scalorbi e uscita verso la cresta.",
@@ -2806,7 +2806,7 @@
           "geo": {
             "sourceUrl": "https://ferrataguide.com/ferrata/Via_Ferrata_Carlo_Campalani",
             "method": "reported",
-            "role": "ferrata_entry"
+            "role": "ferrata_reference"
           }
         }
       },
@@ -2922,10 +2922,10 @@
       "geo": {
         "lat": 45.8735,
         "lng": 11.8178,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/en/ferrata/Ferrata_Carlo_Guzzella",
-        "precisionNote": "Posizione della ferrata indicata dalla fonte cartografica; non è un GPX o una garanzia delle condizioni."
+        "precisionNote": "Posizione della ferrata pubblicata dalla fonte cartografica; non identifica necessariamente l'attacco tecnico e non è una traccia percorribile."
       },
       "editorial": {
         "summary": "Ferrata della Valle di San Liberale sul massiccio del Grappa, con lungo avvicinamento, placche, cavi e salita verso la dorsale.",
@@ -2958,7 +2958,7 @@
           "geo": {
             "sourceUrl": "https://ferrataguide.com/en/ferrata/Ferrata_Carlo_Guzzella",
             "method": "reported",
-            "role": "ferrata_entry"
+            "role": "ferrata_reference"
           }
         }
       },
@@ -3078,10 +3078,10 @@
       "geo": {
         "lat": 46.5804,
         "lng": 12.2881,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/Via_ferrata_Ceria_Merlone",
-        "precisionNote": "Posizione della ferrata indicata dalla fonte cartografica; non è un GPX o una garanzia delle condizioni."
+        "precisionNote": "Posizione della ferrata pubblicata dalla fonte cartografica; non identifica necessariamente l'attacco tecnico e non è una traccia percorribile."
       },
       "editorial": {
         "summary": "Ferrata della Ceria Merlone nel gruppo dei Cadini di Misurina, con lunghe scale e uscita in prossimità delle creste del Cadin.",
@@ -3110,7 +3110,7 @@
           "geo": {
             "sourceUrl": "https://ferrataguide.com/ferrata/Via_ferrata_Ceria_Merlone",
             "method": "reported",
-            "role": "ferrata_entry"
+            "role": "ferrata_reference"
           }
         }
       },
@@ -3157,10 +3157,10 @@
       "geo": {
         "lat": 46.5438,
         "lng": 12.0174,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://www.ferrataguide.com/ferrata/Cesco_Tomaselli",
-        "precisionNote": "Posizione della ferrata indicata dalla fonte cartografica; non è un GPX o una garanzia delle condizioni."
+        "precisionNote": "Posizione della ferrata pubblicata dalla fonte cartografica; non identifica necessariamente l'attacco tecnico e non è una traccia percorribile."
       },
       "editorial": {
         "summary": "Ferrata difficile alla Punta Fanes Sud, sopra il Passo Falzarego, con traversi atletici e uscita su terreno d'alta quota.",
@@ -3189,7 +3189,7 @@
           "geo": {
             "sourceUrl": "https://www.ferrataguide.com/ferrata/Cesco_Tomaselli",
             "method": "reported",
-            "role": "ferrata_entry"
+            "role": "ferrata_reference"
           }
         }
       },
@@ -5346,10 +5346,10 @@
       "geo": {
         "lat": 45.7041,
         "lng": 11.1162,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Giancarlo_Biasin",
-        "precisionNote": "Posizione della ferrata indicata dalla fonte cartografica; non è un GPX o una garanzia delle condizioni."
+        "precisionNote": "Posizione della ferrata pubblicata dalla fonte cartografica; non identifica necessariamente l'attacco tecnico e non è una traccia percorribile."
       },
       "editorial": {
         "summary": "Ferrata breve e verticale vicino al Rifugio Passo Pertica, tra il versante veronese del Carega e la dorsale di Costa Media.",
@@ -5383,7 +5383,7 @@
           "geo": {
             "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Giancarlo_Biasin",
             "method": "reported",
-            "role": "ferrata_entry"
+            "role": "ferrata_reference"
           }
         }
       },
@@ -6912,10 +6912,10 @@
       "geo": {
         "lat": 46.3938,
         "lng": 11.8827,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/Via_ferrata_Paolin_Piccolin",
-        "precisionNote": "Posizione della ferrata indicata dalla fonte cartografica; non è un GPX o una garanzia delle condizioni."
+        "precisionNote": "Posizione della ferrata pubblicata dalla fonte cartografica; non identifica necessariamente l'attacco tecnico e non è una traccia percorribile."
       },
       "editorial": {
         "summary": "Ferrata alpinistica delle Cime d'Auta nell'Agordino, con lunga salita da Colmean e tratti rocciosi presso la Forcella del Medil.",
@@ -6944,7 +6944,7 @@
           "geo": {
             "sourceUrl": "https://ferrataguide.com/ferrata/Via_ferrata_Paolin_Piccolin",
             "method": "reported",
-            "role": "ferrata_entry"
+            "role": "ferrata_reference"
           }
         }
       },
@@ -6987,10 +6987,10 @@
       "geo": {
         "lat": 46.193,
         "lng": 12.2983,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/Parete_dei_Falchi",
-        "precisionNote": "Posizione della ferrata indicata dalla fonte cartografica; non è un GPX o una garanzia delle condizioni."
+        "precisionNote": "Posizione della ferrata pubblicata dalla fonte cartografica; non identifica necessariamente l'attacco tecnico e non è una traccia percorribile."
       },
       "editorial": {
         "summary": "Breve ferrata su parete dolomitica in provincia di Belluno, con scale e passaggi esposti distinti dalle vie sportive della zona.",
@@ -7024,7 +7024,7 @@
           "geo": {
             "sourceUrl": "https://ferrataguide.com/ferrata/Parete_dei_Falchi",
             "method": "reported",
-            "role": "ferrata_entry"
+            "role": "ferrata_reference"
           }
         }
       },
@@ -7704,10 +7704,10 @@
       "geo": {
         "lat": 45.8188,
         "lng": 11.7537,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/Via_Ferrata_Santa_Felicita",
-        "precisionNote": "Posizione della ferrata indicata dalla fonte cartografica; non è un GPX o una garanzia delle condizioni."
+        "precisionNote": "Posizione della ferrata pubblicata dalla fonte cartografica; non identifica necessariamente l'attacco tecnico e non è una traccia percorribile."
       },
       "editorial": {
         "summary": "Ferrata sportiva breve nelle pareti della Valle Santa Felicita sotto il Monte Grappa, con gradini e passaggi verticali.",
@@ -7739,7 +7739,7 @@
           "geo": {
             "sourceUrl": "https://ferrataguide.com/ferrata/Via_Ferrata_Santa_Felicita",
             "method": "reported",
-            "role": "ferrata_entry"
+            "role": "ferrata_reference"
           }
         }
       },
@@ -7782,10 +7782,10 @@
       "geo": {
         "lat": 45.8787,
         "lng": 11.8224,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Sass_Brusai",
-        "precisionNote": "Posizione della ferrata indicata dalla fonte cartografica; non è un GPX o una garanzia delle condizioni."
+        "precisionNote": "Posizione della ferrata pubblicata dalla fonte cartografica; non identifica necessariamente l'attacco tecnico e non è una traccia percorribile."
       },
       "editorial": {
         "summary": "Ferrata di cresta sopra la Valle di San Liberale sul Monte Grappa, caratterizzata da traversi rocciosi e un ponte di cavi.",
@@ -7818,7 +7818,7 @@
           "geo": {
             "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Sass_Brusai",
             "method": "reported",
-            "role": "ferrata_entry"
+            "role": "ferrata_reference"
           }
         }
       },
@@ -7865,10 +7865,10 @@
       "geo": {
         "lat": 46.4494,
         "lng": 11.9751,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/Sass_de_Rocia",
-        "precisionNote": "Posizione della ferrata indicata dalla fonte cartografica; non è un GPX o una garanzia delle condizioni."
+        "precisionNote": "Posizione della ferrata pubblicata dalla fonte cartografica; non identifica necessariamente l'attacco tecnico e non è una traccia percorribile."
       },
       "editorial": {
         "summary": "Breve ferrata sui grandi massi del Sass de Rocia sopra Laste, con scale e passerelle e accesso al Bivacco Pian delle Stelle.",
@@ -7897,7 +7897,7 @@
           "geo": {
             "sourceUrl": "https://ferrataguide.com/ferrata/Sass_de_Rocia",
             "method": "reported",
-            "role": "ferrata_entry"
+            "role": "ferrata_reference"
           }
         }
       },
@@ -8241,10 +8241,10 @@
       "geo": {
         "lat": 46.5403,
         "lng": 12.6813,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/Simone",
-        "precisionNote": "Posizione della ferrata indicata dalla fonte cartografica; non è un GPX o una garanzia delle condizioni."
+        "precisionNote": "Posizione della ferrata pubblicata dalla fonte cartografica; non identifica necessariamente l'attacco tecnico e non è una traccia percorribile."
       },
       "editorial": {
         "summary": "Ferrata della cresta del Creton dell'Arco nelle Alpi Carniche, con salita dal Passo dell'Arco e possibilità di collegamento alla Cinquanta del Clap.",
@@ -8273,7 +8273,7 @@
           "geo": {
             "sourceUrl": "https://ferrataguide.com/ferrata/Simone",
             "method": "reported",
-            "role": "ferrata_entry"
+            "role": "ferrata_reference"
           }
         }
       },
@@ -8554,10 +8554,10 @@
       "geo": {
         "lat": 45.7512,
         "lng": 11.1774,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Vajo_Stretto",
-        "precisionNote": "Posizione della ferrata indicata dalla fonte cartografica; non è un GPX o una garanzia delle condizioni."
+        "precisionNote": "Posizione della ferrata pubblicata dalla fonte cartografica; non identifica necessariamente l'attacco tecnico e non è una traccia percorribile."
       },
       "editorial": {
         "summary": "Ferrata di canalone nelle Piccole Dolomiti, fra pareti ravvicinate e passaggi attrezzati sul versante del Monte Cornetto.",
@@ -8589,7 +8589,7 @@
           "geo": {
             "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Vajo_Stretto",
             "method": "reported",
-            "role": "ferrata_entry"
+            "role": "ferrata_reference"
           }
         }
       },

@@ -3,7 +3,7 @@
 ## Esito del passaggio
 - Base: PR #220, 155 sourceId processati / 249. Prima: 106 G2, 47 review, 2 collegamenti.
 - Dopo: 112 G2, 41 review, 2 collegamenti. Sei ferrate identificate e georeferenziate con fonti indipendenti.
-- Audit georuoli: 28 punti declassati da attacco tecnico a riferimento perché la fonte diceva semplicemente 'Ferrata'; coordinate intatte, nessun GPX inventato.
+- Audit georuoli: 45 punti declassati da attacco tecnico a riferimento perché la fonte diceva semplicemente 'Ferrata'; coordinate intatte, nessun GPX inventato.
 - Le review rimanenti non sono contenuti 'scartati'; restano nella coda editoriale fino a riscontro dell'identità/posizione. Solo smantellamenti accertati non danno luogo a dossier.
 - Casi multipli: Vandelli e Berti sono due ferrate indipendenti con geo candidate distinte; Cascate di Fanes richiede tre entità; Fregio e Ginestre restano due ferrate diverse; Casto e Val Gallina sono complessi e richiedono schede figlie.
 
@@ -17,7 +17,6 @@
 
 ## Review rimaste, prossima prova necessaria
 - **GRAVINA** (identity_split_or_variant): Separare le singole linee con nomi e coordinate indipendenti, senza accorpare un intero anello a una ferrata. [Fonte](https://www.vieferrate.it/pag-relazioni/calabria/113-parco-pollino/350-gravina.html)
-- **SENZA CONFINI** (georeference): Punto di riferimento della specifica ferrata o del tratto attrezzato, distinto da parcheggio, vetta e altri percorsi. [Fonte](https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/77-alpi-carniche/197-senza-confini.html)
 - **COGLIANS** (georeference): Verificare se la relazione storica della parete nord del Coglians coincida con Weg der 26er o con la variante storica precedente; coordinate candidate non ancora attribuite.. [Fonte](https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/77-alpi-carniche/74-coglians.html)
 - **sentiero delle CASCATE** (georeference): Punto di riferimento della specifica ferrata o del tratto attrezzato, distinto da parcheggio, vetta e altri percorsi. [Fonte](https://www.vieferrate.it/pag-relazioni/lombardia/49-franciacorta/57-cascate.html)
 - **ERNESTO FRANCO** (historical_absent): Conferma che la via attrezzata non esista più; nessuna scheda operativa di ferrata finché risulta smantellata. [Fonte](https://www.vieferrate.it/pag-relazioni/lombardia/51-monti-del-garda/94-ernesto-franco.html)
@@ -67,3 +66,7 @@
 
 ## Correzione CI Cortina
 - Il controllo originale della sitemap vietava una voce `/ferrate/{slug}/` anche quando lo stesso slug era diventato una ferrata G2 legittima. Un articolo fonte G0 deve invece essere escluso dal solo namespace `/ferrate/fonti/cortina/`: il test applica già noindex per tutti i 26 documenti generati e verifica l'assenza del namespace fonti dalla sitemap. Eliminato l'assert duplicato che bloccava erroneamente le pagine G2 pubblicabili.
+
+## Ulteriore audit delle schede pubblicate
+- Altri 17 punti genericamente descritti come posizione della ferrata sono stati riclassificati in `ferrata_reference` (45 rettifiche totali); coordinate e URL invariati.
+- Un nuovo controllo nel validatore blocca esplicitamente l'uso di `ferrata_entry` quando la `precisionNote` dichiara solo una ferrata generica, senza attestare l'attacco.

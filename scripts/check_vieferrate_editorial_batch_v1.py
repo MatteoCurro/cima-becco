@@ -83,6 +83,13 @@ def verify_published(sid, item):
     assert any(urlparse(url).hostname not in {"www.vieferrate.it", "vieferrate.it"} for url in urls if url), sid
     geo = item.get("geo") or {}
     assert geo.get("role") in ROLES, f"ambiguous coordinate role for {sid}"
+    # A generic labelled ferrata location cannot be passed off as the cable start.
+    if geo.get("role") == "ferrata_entry":
+        note = geo.get("precisionNote") or ""
+        assert not re.search(
+            r"^(?:Punto identificato come Ferrata|Riferimento etichettato Ferrata|"
+            r"Posizione della ferrata indicata dalla fonte)", note, re.I
+        ), f"generic ferrata point incorrectly marked as technical entry: {sid}"
     assert geo.get("sourceUrl") in urls, f"unsubstantiated geo for {sid}"
     assert geo.get("method") in {"reported", "crosschecked"}, sid
     assert 35 <= geo.get("lat", 0) <= 48.5 and 6 <= geo.get("lng", 0) <= 20, sid
