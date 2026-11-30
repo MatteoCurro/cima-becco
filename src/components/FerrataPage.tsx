@@ -1,10 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { AlpinePlace } from '../lib/alpinePlaces';
-import type { Route } from '../types';
-import { loadDataset } from '../lib/venues';
-import { routePresentationCategory } from '../lib/routeClassification';
 import { routeDetailHref } from '../lib/navigation';
-import { ferrataRouteNarrative } from '../lib/ferrataRouteNarrative';
+import { loadFerrataRouteCatalogue, type FerrataRouteListing } from '../lib/ferrataRouteCatalogue';
 import type { FerrataDossier, FerrataTourMetric } from '../lib/ferrataRelease';
 import { ferrataHref, loadFerrataDossiers } from '../lib/ferrataRelease';
 import { loadReviewedVieferrate, type ReviewedVieferrate } from '../lib/ferrataVieferrateReviewed';
@@ -365,7 +362,7 @@ export function FerrataPage(){
   const [pending,setPending]=useState(true);
   const [error,setError]=useState(false);
   const [query,setQuery]=useState('');
-  const [routeEntries,setRouteEntries]=useState<Route[]>([]);
+  const [routeEntries,setRouteEntries]=useState<FerrataRouteListing[]>([]);
   const [mobileTab,setMobileTab]=useState<'list'|'map'>('list');
   const [limit,setLimit]=useState(48);
   const [grade,setGrade]=useState('');
@@ -397,10 +394,8 @@ export function FerrataPage(){
   },[]);
   useEffect(()=>{
     let active=true;
-    void loadDataset().then(dataset=>{
-      if(active)setRouteEntries(dataset.routes.filter(route=>route.source==='curated'&&
-        ['ferrata','attrezzato'].includes(routePresentationCategory(route).kind)&&
-        route.coordinates.length>0));
+    void loadFerrataRouteCatalogue().then(routes=>{
+      if(active)setRouteEntries(routes);
     }).catch(()=>{});
     return ()=>{active=false;};
   },[]);
@@ -415,7 +410,7 @@ export function FerrataPage(){
       .finally(()=>{if(active)setOsmLoading(false);});
     return ()=>{active=false;};
   },[showOsmSource,osmSourceLines.length,osmError]);
-  const availableGrades=useMemo(()=>[...new Set([...entries.map(e=>e.technicalDifficulty.originalValue),...reviewed.map(e=>e.facts.originalGrade||''),...routeEntries.map(e=>e.viaFerrataScale||e.caiDifficulty||'')].filter(Boolean))].sort((a,b)=>a.localeCompare(b)),[entries,reviewed,routeEntries]);
+  const availableGrades=useMemo(()=>[...new Set([...entries.map(e=>e.technicalDifficulty.originalValue),...reviewed.map(e=>e.facts.originalGrade||''),...routeEntries.map(e=>e.factsUsed.viaFerrataScale||e.factsUsed.caiDifficulty||'')].filter(Boolean))].sort((a,b)=>a.localeCompare(b)),[entries,reviewed,routeEntries]);
   const matches=useMemo(()=>entries.filter(e=>
     (!grade||e.technicalDifficulty.originalValue===grade) &&
     (!query.trim()||[e.name,e.locationLabel,e.shortSummary,...e.aliases.map(a=>a.value)]
@@ -427,8 +422,8 @@ export function FerrataPage(){
       .some(t=>t.toLocaleLowerCase('it-IT').includes(query.trim().toLocaleLowerCase('it-IT'))))
   ),[reviewed,query,grade]);
   const routeMatches=useMemo(()=>routeEntries.filter(e=>
-    (!grade||(e.viaFerrataScale||e.caiDifficulty)===grade) &&
-    (!query.trim()||[e.name,e.description||'',e.trailRef||'',ferrataRouteNarrative(e)]
+    (!grade||(e.factsUsed.viaFerrataScale||e.factsUsed.caiDifficulty)===grade) &&
+    (!query.trim()||[e.name,e.narrative,e.factsUsed.trailRef||'']
       .some(t=>t.toLocaleLowerCase('it-IT').includes(query.trim().toLocaleLowerCase('it-IT'))))
   ),[routeEntries,query,grade]);
   const sourceMatches=useMemo(()=>cortinaSourceDocuments.filter(item=>
@@ -440,9 +435,9 @@ export function FerrataPage(){
       subtype:'ferrata_tour_reference_point'})),
     ...reviewedMatches.filter(e=>!matches.some(m=>m.slug===e.slug)).map(e=>({
       slug:e.slug,name:e.name,lat:e.geo.lat,lng:e.geo.lng,subtype:'ferrata_tour_reference_point'})),
-    ...routeMatches.filter(route=>route.coordinates.length>0).map(route=>({
-      slug:'route-'+route.slug,name:route.name,
-      lat:route.coordinates[0][1],lng:route.coordinates[0][0],
+    ...routeMatches.map(route=>({
+      slug:'route-'+route.routeSlug,name:route.name,
+      lat:route.position.lat,lng:route.position.lng,
       subtype:'equipped_trail_route_geometry_reference',
     })),
   ],[matches,reviewedMatches,routeMatches]);
@@ -463,8 +458,8 @@ export function FerrataPage(){
   const shownCount=Math.min(limit,resultCount);
   const number=(n:number)=>n.toLocaleString('it-IT');
   const mapSelect=(slug:string)=>{
-    const route=routeMatches.find(r=>'route-'+r.slug===slug);
-    window.location.assign(route?routeDetailHref(route.slug,route.source):ferrataHref(slug));
+    const route=routeMatches.find(r=>'route-'+r.routeSlug===slug);
+    window.location.assign(route?routeDetailHref(route.routeSlug,'curated'):ferrataHref(slug));
   };
   return <div className="cb-explore-page cb-ferrata-list">
     <div className="cb-explore-screen">
@@ -511,15 +506,14 @@ export function FerrataPage(){
               grade={item.facts.originalGrade} meta="Posizione documentata · dossier storico"
               summary={item.editorial.summary}/>)}
             {routeMatches.slice(0,Math.max(0,limit-matches.length-visibleReviewed.length)).map(item=>{
-              const category=routePresentationCategory(item);
-              return <FerrataIndexCard key={'route:'+item.slug}
-                href={routeDetailHref(item.slug,item.source)} name={item.name}
-                kind={category.evidence==='inferred'?'TIPOLOGIA DA VERIFICARE · TRACCIA':category.kind==='attrezzato'?'SENTIERO ATTREZZATO · TRACCIA':'FERRATA · TRACCIA'}
-                grade={item.viaFerrataScale||item.caiDifficulty}
-                meta="Traccia nel catalogo Sentieri · geometria disponibile"
-                summary={item.description?.trim()||ferrataRouteNarrative(item)}
-                stats={[{label:'Traccia · km',value:formatted(item.distanceM/1000,1)},
-                  {label:'Salita · m',value:item.elevationAvailable===false?'n.d.':'+'+formatted(item.gainM)}]}/>;
+              return <FerrataIndexCard key={'route:'+item.routeSlug}
+                href={routeDetailHref(item.routeSlug,'curated')} name={item.name}
+                kind={item.classificationEvidence==='inferred'?'TIPOLOGIA DA VERIFICARE · TRACCIA':item.kind==='attrezzato'?'SENTIERO ATTREZZATO · TRACCIA':'FERRATA · TRACCIA'}
+                grade={item.factsUsed.viaFerrataScale||item.factsUsed.caiDifficulty}
+                meta="Traccia catalogata · posizione sulla geometria di fonte"
+                summary={item.narrative}
+                stats={[{label:'Traccia · km',value:item.factsUsed.distanceM!==null?formatted(item.factsUsed.distanceM/1000,1):'n.d.'},
+                  {label:'Salita · m',value:item.factsUsed.gainM===null?'n.d.':'+'+formatted(item.factsUsed.gainM)}]}/>;
             })}
           </ul>
           {resultCount>shownCount&&<button type="button" className="cb-explore-more"
@@ -545,7 +539,7 @@ export function FerrataPage(){
         </section>
         <section className="cb-explore-map-panel cb-ferrata-map-panel" aria-label="Mappa ferrate e sentieri attrezzati">
           <AlpineAtlasMap places={EMPTY_PLACES} kind="borgo" naturalPoints={points}
-            naturalSourceLines={showOsmSource?osmSourceLines:[]}
+            fitNaturalPoints naturalSourceLines={showOsmSource?osmSourceLines:[]}
             fitNaturalSourceLines={showOsmSource}
             onNaturalSourceLineSelect={line=>{
               const match=/^osm:way:([1-9][0-9]*)$/.exec(line.slug);
