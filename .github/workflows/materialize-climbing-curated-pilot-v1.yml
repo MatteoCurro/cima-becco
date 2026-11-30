@@ -1,0 +1,106 @@
+name: Build curated climbing G1 pilot and retire legacy G0 from Pages
+on:
+  push:
+    branches:
+      - release/climbing-curated-public-switch-20261130
+    paths:
+      - scripts/materialize_climbing_curated_pilot_v1.py
+      - tests/test_materialize_climbing_curated_pilot_v1.py
+      - scripts/retire_climbing_g0_from_dist.mjs
+      - src/lib/climbingCurated.ts
+      - src/components/ClimbingCuratedPage.tsx
+      - src/components/climbingCurated.css
+      - src/App.tsx
+      - scripts/build_seo.mjs
+      - package.json
+      - .github/workflows/materialize-climbing-curated-pilot-v1.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: cimabecco-curated-climbing-release-v1
+  cancel-in-progress: false
+
+jobs:
+  approved-only-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Quality gate contract and private-data leakage regression
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_materialize_climbing_curated_pilot_v1.py' -v
+      - name: Read immutable vetted candidate stage, not pending-review data
+        run: |
+          set -euo pipefail
+          mkdir -p build/approved-climbing-stage
+          gh run download 46360320566 --repo "$GITHUB_REPOSITORY" \
+            --name cragguide-rocca-pendice-reviewed-candidates-NOT-PUBLISHED \
+            --dir build/approved-climbing-stage
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          raw=json.loads(Path('build/approved-climbing-stage/approved-candidates-not-published.json').read_text())
+          a=raw['audit']
+          assert a['inputRecords']==275,a
+          assert a['approvedCandidateCount']==196,a
+          assert a['requiresPrivateReviewCount']==79,a
+          assert a['approvedCandidateByKind']=={'site':1,'sector':17,'route':178},a
+          assert a['adminReviewRowsPersisted']==0 and a['publicPagesDeployed']==0,a
+          PY
+      - name: Generate sanitized G1 manifest from explicit allowlist
+        run: |
+          set -euo pipefail
+          python -m scripts.materialize_climbing_curated_pilot_v1 \
+            --stage build/approved-climbing-stage/approved-candidates-not-published.json \
+            --output public/data/atlas/climbing-curated-public-v1.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data=json.loads(Path('public/data/atlas/climbing-curated-public-v1.json').read_text())
+          assert data['schema']=='cimabecco.climbing-curated-public.v1'
+          assert data['qualityGate']=='G1' and not data['seoIndexable']
+          assert data['counts']=={'site':1,'sector':17,'route':178}
+          assert data['heldForPrivateReviewCount']==79
+          assert len(data['records'])==196
+          assert all('reviewReasons' not in r and 'sourceEvidence' not in r for r in data['records'])
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Build site and test exclusion of all legacy G0 static files
+        run: |
+          set -euo pipefail
+          npm ci
+          npm run typecheck
+          VITE_BASE=/ VITE_SITE_URL=https://www.cimabecco.it SITE_URL=https://www.cimabecco.it npm run build
+          test -s dist/data/atlas/climbing-curated-public-v1.json
+          for f in climbing-source-census-g0-v1.json climbing-openclimbing-all-inventory-source-g0-v1.json climbing-openclimbing-routes-source-g0-v1.json climbing-openbeta-routes-source-g0-v1.json; do
+            test ! -e "dist/data/atlas/$f" || { echo "G0 source exposed: $f"; exit 1; }
+          done
+      - name: Commit only sanitized curated manifest on this release branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/atlas/climbing-curated-public-v1.json
+          if git diff --cached --quiet; then echo "Already up-to-date"; exit 0; fi
+          git commit -m "data(climbing): publish quality-gated Rocca Pendice G1 allowlist"
+          git push origin HEAD:release/climbing-curated-public-switch-20261130
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: climbing-curated-g1-build-smoke
+          path: public/data/atlas/climbing-curated-public-v1.json
+          if-no-files-found: warn
+          retention-days: 30
