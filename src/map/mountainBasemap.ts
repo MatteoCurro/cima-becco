@@ -36,6 +36,10 @@ const MAPBOX_TOPO_SOURCE = 'cb-mapbox-outdoors-tiles';
 const MAPBOX_SAT_SOURCE = 'cb-mapbox-satellite-tiles';
 const MAPBOX_TOPO_LAYER = 'cb-mapbox-outdoors-base';
 const MAPBOX_SAT_LAYER = 'cb-mapbox-satellite-base';
+const CONTOUR_SOURCE='cb-terra-forma-elevation-contours';
+const CONTOUR_LAYER='cb-terra-forma-contours';
+const CONTOUR_LABELS='cb-terra-forma-contour-labels';
+/** Mapbox Terrain v2: index contours appear at z9+, full detail at z12+. */
 
 export function preferredBasemap(): MountainBasemap {
   try {
@@ -118,6 +122,40 @@ export function installMountainBasemap(map: MlMap, preferred: MountainBasemap = 
         layout:{visibility:'none'},paint:{'raster-fade-duration':120}});
     }
   }
+  // Terrain v2's 'ele' is the actual source elevation in metres.
+  // Readable over both the 2D light topographic map and the satellite photo.
+  // Added before Atlas POIs/GPX layers so waypoints always remain topmost.
+  if(hasMapboxTiles && !map.getSource(CONTOUR_SOURCE)){
+    map.addSource(CONTOUR_SOURCE,{
+      type:'vector',
+      url:'https://api.mapbox.com/v4/mapbox.mapbox-terrain-v2.json?access_token='+encodeURIComponent(MAPBOX_TOKEN),
+      attribution:'<a href="https://www.mapbox.com/about/maps/" target="_blank" rel="noopener noreferrer">© Mapbox Terrain</a>',
+    });
+    map.addLayer({id:CONTOUR_LAYER,type:'line',source:CONTOUR_SOURCE,
+      'source-layer':'contour',minzoom:9,
+      layout:{visibility:'none','line-join':'round','line-cap':'round'},
+      paint:{
+        'line-color':'#69816d',
+        'line-width':['interpolate',['linear'],['zoom'],9,0.5,12,0.85,15,1.15],
+        'line-opacity':['interpolate',['linear'],['zoom'],9,0.28,13,0.43,16,0.28],
+      }});
+    map.addLayer({id:CONTOUR_LABELS,type:'symbol',source:CONTOUR_SOURCE,
+      'source-layer':'contour',minzoom:10,
+      filter:['any',['==',['get','index'],5],['==',['get','index'],10]],
+      layout:{
+        visibility:'none','symbol-placement':'line','symbol-spacing':390,
+        'text-field':['concat',['to-string',['get','ele']],' m'],
+        'text-size':['interpolate',['linear'],['zoom'],10,10,14,12],
+        'text-font':['Noto Sans Regular'],
+        'text-max-angle':30,
+        'text-allow-overlap':false,
+      },
+      paint:{
+        'text-color':'#294c39',
+        'text-halo-color':'#fbfbf8',
+        'text-halo-width':2,
+      }});
+  }
   setMountainBasemap(map,preferred);
 }
 
@@ -156,6 +194,12 @@ export function setMountainBasemap(map: MlMap, mode: MountainBasemap,
     map.setLayoutProperty(MAPBOX_TOPO_LAYER,'visibility',useMapbox && mode==='topo'?'visible':'none');
   if(map.getLayer(MAPBOX_SAT_LAYER))
     map.setLayoutProperty(MAPBOX_SAT_LAYER,'visibility',useMapbox && mode==='satellite'?'visible':'none');
+  // Contour labels remain legible on Mapbox raster or OpenFreeMap/OpenTopoMap;
+  // no 'ele' fabrication from refuge/summit metadata.
+  if(map.getLayer(CONTOUR_LAYER))
+    map.setLayoutProperty(CONTOUR_LAYER,'visibility',mode==='topo'?'visible':'none');
+  if(map.getLayer(CONTOUR_LABELS))
+    map.setLayoutProperty(CONTOUR_LABELS,'visibility',mode==='topo'?'visible':'none');
   try { localStorage.setItem(STORAGE_KEY, mode); } catch { /* Preferenza facoltativa */ }
   saveTileProvider(useMapbox ? 'mapbox' : 'openfreemap');
 }
