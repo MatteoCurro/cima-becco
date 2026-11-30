@@ -84,6 +84,12 @@ function PhotoTopo({photo,openRoute,focusedRouteId}:{photo:ApprovedTopoPhoto;
         <span>{active.name||'Via documentata'} {active.gradeReported?' · '+active.gradeReported:''}</span>
         {openRoute&&<button type="button" onClick={()=>openRoute(active.curatedRouteId)}>Apri scheda via</button>}
       </div>}
+      <p className="cb-photo-topo-attribution">
+        Foto: <a href={photo.media.sourcePageUrl} target="_blank" rel="noopener noreferrer">{photo.media.author}</a>
+        {' '}· <a href={photo.media.licenseUrl} target="_blank" rel="noopener noreferrer">{photo.media.license}</a>
+        {' '}· Tracciati: <a href="https://www.openstreetmap.org/copyright"
+          target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors (ODbL)</a>
+      </p>
       <small>Linee e marcatori sono annotazioni fotografiche OSM, non rilievi GPS né verifiche della chiodatura.
         {active?.points.some(p=>p.marker)&&' A=sosta · B=spit · P=chiodo · S=cordino · U=incompleta.'}
         {' '}Crediti nella pagina Fonti e crediti.</small>
