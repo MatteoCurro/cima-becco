@@ -23,7 +23,9 @@ function PhotoTopo({photo,openRoute,focusedRouteId,availableRoutes,userId,onSign
   const [selected,setSelected]=useState(photo.routes[0]?.curatedRouteId??'');
   const [broken,setBroken]=useState(false);
   const [imageReady,setImageReady]=useState(false);
-  useEffect(()=>{setImageReady(false);setBroken(false);},[photo.commonsFile]);
+  // PhotoTopo is keyed by commonsFile, so new files create fresh state.
+  // Resetting imageReady in a post-mount effect races the cached image onLoad.
+  // In particular, fast Commons images could become stuck on the loading screen.
   const active=photo.routes.find(r=>r.curatedRouteId===selected)??photo.routes[0];
   const visible=useMemo(()=>active?[active,...photo.routes.filter(r=>r!==active)]:photo.routes,
     [active,photo.routes]);
