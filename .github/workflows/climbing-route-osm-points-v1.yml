@@ -1,0 +1,74 @@
+name: Climbing route GPS bridge — approved OSM nodes (G1)
+on:
+  push:
+    branches:
+      - feature/climbing-route-osm-geometry-and-sector-map-v1
+    paths:
+      - 'scripts/materialize_climbing_route_osm_points_v1.py'
+      - 'tests/test_climbing_route_osm_points_v1.py'
+      - '.github/workflows/climbing-route-osm-points-v1.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: climbing-route-osm-points-v1
+  cancel-in-progress: false
+
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify exact-ID and coordinate quality gates
+        run: python -m unittest discover -s tests -p 'test_climbing_route_osm_points_v1.py' -v
+      - name: Download official OpenClimbing OSM SQLite export
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from scripts.import_openclimbing_sqlite_routes_v1 import fetch_sqlite
+          print('OSM_SOURCE',fetch_sqlite(Path('build/climbing-geo/openclimbing.sqlite')))
+          PY
+      - name: Count original GPS nodes and materialize only approved G1 identities
+        run: |
+          python scripts/materialize_climbing_route_osm_points_v1.py \
+            --sqlite build/climbing-geo/openclimbing.sqlite \
+            --output public/data/atlas/climbing-route-osm-verified-points-v1.json \
+            --audit-output build/climbing-geo/route-points-audit.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          a=json.loads(Path('build/climbing-geo/route-points-audit.json').read_text())
+          x=json.loads(Path('public/data/atlas/climbing-route-osm-verified-points-v1.json').read_text())
+          assert 1<=len(x['points'])<=41, 'No synthetic routes or expanded catalog'
+          assert len(x['points'])==a['verifiedRoutePointLinks']
+          assert len({p['routeId'] for p in x['points']})==len(x['points'])
+          assert all(p['osmRouteId'].startswith('osm:node:') for p in x['points'])
+          print('VERIFIED_G1_ROUTE_POINTS',a)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: climbing-original-osm-gps-and-g1-crosswalk-audit
+          path: |
+            build/climbing-geo/route-points-audit.json
+            public/data/atlas/climbing-route-osm-verified-points-v1.json
+          retention-days: 14
+      - name: Commit only the small verified points manifest to the development branch
+        run: |
+          set -euo pipefail
+          git add public/data/atlas/climbing-route-osm-verified-points-v1.json
+          if git diff --cached --quiet; then
+            echo 'Original point manifest already current'; exit 0
+          fi
+          test "$(git branch --show-current)" = "feature/climbing-route-osm-geometry-and-sector-map-v1"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data(climbing): exact crosswalk of approved OSM climbing node positions"
+          git push origin HEAD:feature/climbing-route-osm-geometry-and-sector-map-v1
