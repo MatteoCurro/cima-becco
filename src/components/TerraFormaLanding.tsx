@@ -75,7 +75,7 @@ export function TerraFormaLanding({routes}:{routes:Route[]}){
      .catch(()=>{if(active)setFocusRoute(null);});
    return()=>{active=false;};
  },[territory?.route.slug,selectedRoute]);
- const focusRoutes=useMemo(()=>focusRoute?.coordinates.length>1?[focusRoute]:[],[focusRoute]);
+ const focusRoutes=useMemo<Route[]>(()=>focusRoute && (focusRoute.coordinates?.length??0)>1?[focusRoute]:[],[focusRoute]);
  const portrait=focusItems.find(item=>item.cover?.url&&item.lat!=null&&item.lng!=null);
  const focusCenter=territory?.center?{lat:territory.center.lat,lng:territory.center.lng,
    name:territory.title,icon:'◌'}:null;
