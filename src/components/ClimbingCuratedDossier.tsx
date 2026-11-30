@@ -3,6 +3,9 @@ import {DetailLayout,DetailMetrics,DetailFacts,DetailSectionHeading} from './Det
 import {DetailJumpNav} from './DetailJumpNav';
 import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
 import {ClimbingPhotoTopos} from './ClimbingPhotoTopos';
+import {ClimbingTickButton} from './ClimbingTickButton';
+import {AuthModal} from './AuthModal';
+import {useClimbingTicks} from '../lib/useClimbingTicks';
 import {FaIcon} from './FaIcon';
 import type {CuratedClimbingCatalog,CuratedClimbingRow} from '../lib/climbingCurated';
 import {approvedToposForRoutes,commonsPhotoSrc,type ApprovedTopoCatalog} from '../lib/climbingPhotoTopos';
@@ -24,8 +27,10 @@ function Grade({value}:{value:string|null|undefined}){
   const color=digit?Number(digit)<6?'easy':Number(digit)===6?'medium':'hard':'unknown';
   return <span className={'cb-climb-grade cb-climb-grade-'+color}>{value||'N.D.'}</span>;
 }
-function ClimbingRouteRow({row,links,focus,onFocus}:{row:CuratedClimbingRow;links:Links;
-  focus:boolean;onFocus:(id:string|null)=>void}){
+function ClimbingRouteRow({row,links,focus,onFocus,done,busy,signedIn,onToggle,onSignIn}:{
+  row:CuratedClimbingRow;links:Links;focus:boolean;onFocus:(id:string|null)=>void;
+  done:boolean;busy:boolean;signedIn:boolean;onToggle:()=>void;onSignIn:()=>void;
+}){
   return <li className={'cb-climb-route-row'+(focus?' is-active':'')}
     onMouseEnter={()=>onFocus(row.id)} onMouseLeave={()=>onFocus(null)}
     onFocusCapture={()=>onFocus(row.id)} onBlurCapture={()=>onFocus(null)}>
@@ -34,6 +39,8 @@ function ClimbingRouteRow({row,links,focus,onFocus}:{row:CuratedClimbingRow;link
       {row.lengthReportedM!=null&&<span title="Lunghezza dichiarata"><FaIcon name="route" size={13}/>{row.lengthReportedM} m</span>}
       {row.boltsCountReported!=null&&<span title="Spit dichiarati, non rinvii consigliati"><FaIcon name="bolt" size={13}/>{row.boltsCountReported}</span>}
       <Grade value={row.gradeReported}/>
+      <ClimbingTickButton routeName={row.name} done={done} busy={busy}
+        signedIn={signedIn} onToggle={onToggle} onSignIn={onSignIn}/>
     </div>
   </li>;
 }
@@ -97,6 +104,7 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos}:Props){
   const [hovered,setHovered]=useState<string|null>(null);
   const [heroImageBroken,setHeroImageBroken]=useState(false);
   const [sidebarMode,setSidebarMode]=useState<'map'|'topos'>('map');
+  const [authOpen,setAuthOpen]=useState(false);
   const byId=useMemo(()=>new Map(catalog.records.map(r=>[r.id,r])),[catalog.records]);
   const link=links.byRecord.get(selected.id);
   const site=link?byId.get(link.siteId):undefined;
@@ -104,6 +112,7 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos}:Props){
     [catalog.records,selected.id]);
   const routes=useMemo(()=>selected.kind==='route'?[selected]:children.filter(r=>r.kind==='route'),
     [selected,children]);
+  const ticks=useClimbingTicks(routes.map(route=>route.id));
   const sectors=useMemo(()=>children.filter(r=>r.kind==='sector'||r.kind==='subsector'),[children]);
   const stats=useMemo(()=>gradeDistribution(routes),[routes]);
   const photoTopos=useMemo(()=>approvedToposForRoutes(topos,routes.map(r=>r.id)),[topos,routes]);
@@ -173,7 +182,8 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos}:Props){
         {sidebarMode==='topos'&&photoTopos.length>0?
           <div id="cb-climb-topo-panel" role="tabpanel" aria-label="Vie tracciate sulla fotografia">
             <ClimbingPhotoTopos catalog={topos} routeIds={routes.map(r=>r.id)}
-              focusedRouteId={hovered}
+              focusedRouteId={hovered} availableRoutes={routes} userId={ticks.userId}
+              onSignIn={()=>setAuthOpen(true)}
               openRoute={id=>window.location.assign(links.byRecord.get(id)?.path||'/falesie/')}/>
           </div>:
           <section id="cb-climb-map-panel" role={photoTopos.length?'tabpanel':undefined}
@@ -218,6 +228,12 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos}:Props){
             ' m (campione parziale).':''}
           {nearby.towns.length?' La falesia si trova nei dintorni di '+nearby.towns.slice(0,2).map(x=>x.name).join(' e ')+'.':''}
           {nearby.summits.length?' Tra le cime vicine risulta '+nearby.summits[0].name+'.':''}</p>
+        {selected.kind==='route'&&<div className="cb-climb-route-actions">
+          <ClimbingTickButton routeName={selected.name} done={ticks.completed.has(selected.id)}
+            busy={ticks.busy.has(selected.id)} signedIn={ticks.isSignedIn}
+            onToggle={()=>{void ticks.toggle(selected.id);}} onSignIn={()=>setAuthOpen(true)}/>
+          <small>La spunta viene salvata privatamente sul tuo account.</small>
+        </div>}
         {selected.kind!=='route'&&<DetailMetrics label="Numeri della falesia" items={[
           {label:'Vie censite',value:fmt(routes.length)},
           ...(sectors.length?[{label:'Settori',value:fmt(sectors.length)}]:[]),
@@ -264,10 +280,14 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos}:Props){
             <Grade value={item.grade}/><small>{item.count}</small></button>)}
         </div>
         <p className="cb-climb-result-count">{fmt(filtered.length)} vie corrispondenti</p>
+        {ticks.error&&<p role="alert" className="cb-climb-editor-error">{ticks.error}</p>}
         {direct.length>0&&<div className="cb-climb-sector-group">
           <h3>Vie direttamente collegate</h3>
           <ul>{direct.slice(0,limit).map(r=><ClimbingRouteRow key={r.id} row={r} links={links}
-            focus={hovered===r.id} onFocus={setHovered}/>)}</ul>
+            focus={hovered===r.id} onFocus={setHovered}
+            done={ticks.completed.has(r.id)} busy={ticks.busy.has(r.id)}
+            signedIn={ticks.isSignedIn} onToggle={()=>{void ticks.toggle(r.id);}}
+            onSignIn={()=>setAuthOpen(true)}/>)}</ul>
         </div>}
         {groupRows.map(({sector,items})=><div className="cb-climb-sector-group" key={sector.id}>
           <div className="cb-climb-sector-heading" style={{borderLeft:'4px solid '+sectorColor(sectors.findIndex(s=>s.id===sector.id))}}>
@@ -280,7 +300,10 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos}:Props){
             </a>}
           </div>
           <ul>{items.slice(0,limit).map(r=><ClimbingRouteRow key={r.id} row={r} links={links}
-            focus={hovered===r.id} onFocus={setHovered}/>)}</ul>
+            focus={hovered===r.id} onFocus={setHovered}
+            done={ticks.completed.has(r.id)} busy={ticks.busy.has(r.id)}
+            signedIn={ticks.isSignedIn} onToggle={()=>{void ticks.toggle(r.id);}}
+            onSignIn={()=>setAuthOpen(true)}/>)}</ul>
         </div>)}
         {!filtered.length&&<p className="cb-climb-empty">Nessuna via con i filtri selezionati.</p>}
         {filtered.length>limit&&<button type="button" className="cb-climb-showmore"
@@ -294,5 +317,6 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos}:Props){
         Fotografie con licenza controllata e altre fonti sono raccolte in
         {' '}<a href="/fonti-e-crediti/">Fonti e crediti</a>.</p>
     </DetailLayout>
+    {authOpen&&<AuthModal onClose={()=>setAuthOpen(false)}/>}
   </div>;
 }
