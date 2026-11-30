@@ -18,6 +18,18 @@ type Props={
 };
 type FormMode='edit'|'claim'|'create';
 const labels:Record<CuratedClimbingKind,string>={site:'falesia',sector:'settore',subsector:'sottosettore',route:'via'};
+const FIELD_HINTS:Partial<Record<string,readonly string[]>>={
+  gradeReported:['3a','4a','4b','4c','5a','5a+','5b','5b+','5c','5c+','6a','6a+','6b','6b+','6c','6c+','7a','7a+','7b','7b+','7c','8a','8a+','8b','8c','9a'],
+  rockTypeReported:['Calcare','Dolomia','Granito','Porfido','Arenaria','Conglomerato','Gneiss','Scisto','Basalto','Serpentino','Quarzite'],
+  boltingTypeReported:['Spit','Spit inox','Fittoni resinati','Chiodi','Trad / protezioni mobili','Mista'],
+  exposure:['Sole al mattino','Sole al pomeriggio','Sole tutto il giorno','Prevalentemente in ombra','Esposizione variabile'],
+};
+const COORDINATE_LABELS:Record<string,string>={
+  site_reference:'Posizione della falesia',sector_reference:'Posizione del settore',
+  route_bottom:'Base della via rilevata',route_node_not_necessarily_attack:'Punto indicativo sulla via',
+  approximate:'Posizione approssimativa',
+};
+const ADVANCED_FIELDS=new Set(['routeHeightM','exposure','approachNotes','parkingNotes','accessNotes','topoNotes','coordinateRole']);
 const placeholders:Record<string,string>={
  name:'Nome documentato',gradeReported:'Es. 6b+ (senza cambiare scala)',
  rockTypeReported:'Es. calcare, granito, dolomia',boltingTypeReported:'Es. spit inox',
@@ -119,6 +131,31 @@ export function ClimbingContributionPanel({selected,sitePoint=null,mapPicked=nul
    }catch(e){setError(e instanceof Error?e.message:'Impossibile inviare la proposta.');}
    finally{setBusy(false);}
  }
+ const renderField=(field:typeof CLIMBING_FIELDS[number])=><label key={field.key}>
+   {field.label}
+   {field.type==='textarea'
+     ?<textarea rows={3} maxLength={1400} value={draft[field.key]??''}
+        placeholder={baseValue(selected,field.key)||placeholders[field.key]||''}
+        onChange={e=>patchField(field.key,e.target.value)}/>
+     :field.type==='select'
+       ?<select value={draft[field.key]??''} onChange={e=>patchField(field.key,e.target.value)}>
+         <option value="">— {mode==='edit'?'Non modificare':'Seleziona'} —</option>
+         {field.options?.map(opt=><option value={opt} key={opt}>
+           {field.key==='coordinateRole'?COORDINATE_LABELS[opt]||opt:opt}
+         </option>)}
+       </select>
+       :<>
+         <input type={field.type==='number'?'number':'text'}
+           step={field.type==='number'?'1':undefined} maxLength={field.type==='text'?150:undefined}
+           list={FIELD_HINTS[field.key]?'cb-climb-hints-'+field.key:undefined}
+           value={draft[field.key]??''}
+           placeholder={baseValue(selected,field.key)||placeholders[field.key]||''}
+           onChange={e=>patchField(field.key,e.target.value)}/>
+         {FIELD_HINTS[field.key]&&<datalist id={'cb-climb-hints-'+field.key}>
+           {FIELD_HINTS[field.key]!.map(hint=><option key={hint} value={hint}/>)}
+         </datalist>}
+       </>}
+ </label>;
  return <section className="cb-climb-collaboration" aria-labelledby="cb-climb-collab-heading">
    <div className="cb-climb-collaboration-head">
      <div><small>ATLANTE COLLABORATIVO</small>
@@ -148,45 +185,52 @@ export function ClimbingContributionPanel({selected,sitePoint=null,mapPicked=nul
        Allega una prova verificabile: la richiesta non cambia l’attribuzione originale finché
        non viene controllata.</p>:<>
        <p className="cb-climb-collaboration-hint">
-         {mode==='edit'?'Compila solo i campi che desideri correggere.':
+         {mode==='edit'?'Compila soltanto i dati da correggere, usando le opzioni suggerite oppure scrivendo liberamente.':
          'Il nuovo elemento rimane in revisione; nessuna pagina viene creata automaticamente.'}
          {' '}I dati non disponibili restano sconosciuti, mai zero.</p>
-       <div className="cb-climb-collaboration-fields">
-         {fields.map(field=><label key={field.key}>
-           {field.label}
-           {field.type==='textarea'
-             ?<textarea rows={3} maxLength={1400} value={draft[field.key]??''}
-                placeholder={baseValue(selected,field.key)||placeholders[field.key]||''}
-                onChange={e=>patchField(field.key,e.target.value)}/>
-             :field.type==='select'
-               ?<select value={draft[field.key]??''} onChange={e=>patchField(field.key,e.target.value)}>
-                 <option value="">— Non modificare —</option>
-                 {field.options?.map(opt=><option value={opt} key={opt}>{opt}</option>)}
-               </select>
-               :<input type={field.type==='number'?'number':'text'}
-                 step={field.type==='number'?'1':undefined} maxLength={field.type==='text'?150:undefined}
-                 value={draft[field.key]??''}
-                 placeholder={baseValue(selected,field.key)||placeholders[field.key]||''}
-                 onChange={e=>patchField(field.key,e.target.value)}/>}
-         </label>)}
-         <label>Latitudine
-           <input type="number" step="any" min={35} max={49} value={draft.latitude??''}
-             placeholder={selected?.point?.lat.toFixed(6)||'46.00000'}
-             onChange={e=>patchField('latitude',e.target.value)}/></label>
-         <label>Longitudine
-           <input type="number" step="any" min={5} max={20} value={draft.longitude??''}
-             placeholder={selected?.point?.lon.toFixed(6)||'12.00000'}
-             onChange={e=>patchField('longitude',e.target.value)}/></label>
-       </div>
-       {onPickModeChange&&<div className="cb-climb-collaboration-map-action">
-         <button type="button" aria-pressed={picking}
-           onClick={()=>{setPicking(!picking);onPickModeChange(!picking);}}>
-           {picking?'Annulla selezione punto':'📍 Scegli posizione sulla mappa'}
-         </button>
-         {picking&&<span>Clicca sulla mappa a destra per proporre il punto di {labels[kind]}.</span>}
+       <div className="cb-climb-collaboration-map-action cb-climb-collaboration-point-first">
+         {onPickModeChange&&<button type="button" className="cb-climb-map-pick-primary"
+           aria-pressed={picking}
+           onClick={()=>{
+             const next=!picking;setPicking(next);onPickModeChange(next);
+             if(next)requestAnimationFrame(()=>{
+               document.querySelector('#cb-climb-map, .cb-curated-map, .cb-community-climbing-map, .cb-atlas-map-wrap')
+                 ?.scrollIntoView({behavior:'smooth',block:'nearest'});
+             });
+           }}>
+           {picking?'Annulla selezione':'📍 '+(draft.latitude&&draft.longitude?'Cambia punto sulla mappa':'Seleziona un punto sulla mappa')}
+         </button>}
+         {picking&&<span>Clicca sulla mappa per indicare {kind==='route'?'il punto noto della via':'la posizione di '+(kind==='site'?'questa falesia':'questo settore')}. Non è necessario conoscere le coordinate.</span>}
          {(draft.latitude&&draft.longitude)&&<small>
-           Punto proposto: {draft.latitude}, {draft.longitude}. Non è ancora verificato.</small>}
-       </div>}
+           <strong>Posizione selezionata:</strong> {Number(draft.latitude).toLocaleString('it-IT',{maximumFractionDigits:6})},
+           {' '}{Number(draft.longitude).toLocaleString('it-IT',{maximumFractionDigits:6})}.
+           La proposta sarà verificata prima della pubblicazione.</small>}
+         {!onPickModeChange&&<span>La selezione grafica sarà disponibile sulla mappa della falesia.</span>}
+       </div>
+       <h3 className="cb-climb-editor-subheading">Informazioni principali</h3>
+       <div className="cb-climb-collaboration-fields">
+         {fields.filter(field=>!ADVANCED_FIELDS.has(field.key)).map(renderField)}
+       </div>
+       <details className="cb-climb-collaboration-advanced">
+         <summary>Altre caratteristiche e informazioni di accesso (facoltative)</summary>
+         <div className="cb-climb-collaboration-fields">
+           {fields.filter(field=>ADVANCED_FIELDS.has(field.key)).map(renderField)}
+         </div>
+       </details>
+       <details className="cb-climb-collaboration-advanced">
+         <summary>Coordinate numeriche (solo per chi le conosce)</summary>
+         <p>Di norma è sufficiente scegliere il punto direttamente sulla mappa.</p>
+         <div className="cb-climb-collaboration-fields">
+           <label>Latitudine
+             <input type="number" step="any" min={35} max={49} value={draft.latitude??''}
+               placeholder={selected?.point?.lat.toFixed(6)||'46.00000'}
+               onChange={e=>patchField('latitude',e.target.value)}/></label>
+           <label>Longitudine
+             <input type="number" step="any" min={5} max={20} value={draft.longitude??''}
+               placeholder={selected?.point?.lon.toFixed(6)||'12.00000'}
+               onChange={e=>patchField('longitude',e.target.value)}/></label>
+         </div>
+       </details>
      </>}
      <label>Fonte o documento di riferimento (URL HTTPS)
        <input type="url" maxLength={700} value={sourceUrl}

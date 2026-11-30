@@ -96,3 +96,14 @@
 .cb-photo-topo-extra img{display:block;width:100%;height:auto;max-height:430px;object-fit:contain;border-radius:7px}
 .cb-photo-topo-extra figcaption{font-size:11px;line-height:1.55;color:#55715e;margin:8px 3px 4px}
 .cb-photo-topo-extra figcaption a{color:#23543b}
+
+/* One selected photograph at a time; each keeps its independent draft state. */
+.cb-photo-topo-photo-picker{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;margin:0 0 7px;scrollbar-width:thin}
+.cb-photo-topo-photo-picker button{display:flex;flex-direction:column;flex:0 0 116px;min-width:0;gap:7px;
+  padding:6px;border:2px solid #d5e0d4;border-radius:11px;background:#fff;color:#24513a;cursor:pointer;text-align:left}
+.cb-photo-topo-photo-picker button[aria-pressed=true]{border-color:#196243;background:#e9f4e8}
+.cb-photo-topo-photo-picker button:focus-visible{outline:2px solid #e7006f;outline-offset:3px}
+.cb-photo-topo-photo-picker img{width:100%;height:78px;object-fit:cover;border-radius:6px;background:#e8ede7}
+.cb-photo-topo-photo-picker span{font-size:12px;font-weight:800;line-height:1.35}
+.cb-photo-topo-photo-picker small{display:block;color:#567361;font-size:10px;font-weight:650}
+.cb-photo-topo-gallery>div[hidden]{display:none}

@@ -11,6 +11,10 @@ const TOPO_SOURCE = 'cb-topo-tiles';
 const SAT_SOURCE = 'cb-satellite-tiles';
 const TOPO_LAYER = 'cb-topographic-base';
 const SAT_LAYER = 'cb-satellite-base';
+const ROADS_SOURCE = 'cb-satellite-transport-reference';
+const ROADS_LAYER = 'cb-satellite-transport';
+const LABELS_SOURCE = 'cb-satellite-places-reference';
+const LABELS_LAYER = 'cb-satellite-places';
 
 export function preferredBasemap(): MountainBasemap {
   try {
@@ -53,12 +57,39 @@ export function installMountainBasemap(map: MlMap, preferred: MountainBasemap = 
       paint: { 'raster-fade-duration': 180 },
     });
   }
+  // Raster di riferimento ufficiali Esri, trasparenti: strade e toponimi
+  // restano visibili sopra le ortofoto. Non sono un secondo motore mappa.
+  if (!map.getSource(ROADS_SOURCE)) {
+    map.addSource(ROADS_SOURCE,{
+      type:'raster',
+      tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}'],
+      tileSize:256,maxzoom:19,
+      attribution:'<a href="https://www.esri.com/en-us/legal/terms/full-master-agreement" target="_blank" rel="noopener noreferrer">© Esri · World Transportation</a>',
+    });
+    map.addLayer({id:ROADS_LAYER,type:'raster',source:ROADS_SOURCE,
+      layout:{visibility:preferred==='satellite'?'visible':'none'},
+      paint:{'raster-fade-duration':0,'raster-opacity':0.92}});
+  }
+  if (!map.getSource(LABELS_SOURCE)) {
+    map.addSource(LABELS_SOURCE,{
+      type:'raster',
+      tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'],
+      tileSize:256,maxzoom:19,
+      attribution:'<a href="https://www.esri.com/en-us/legal/terms/full-master-agreement" target="_blank" rel="noopener noreferrer">© Esri · World Boundaries and Places</a>',
+    });
+    map.addLayer({id:LABELS_LAYER,type:'raster',source:LABELS_SOURCE,
+      layout:{visibility:preferred==='satellite'?'visible':'none'},
+      paint:{'raster-fade-duration':0}});
+  }
 }
 
 export function setMountainBasemap(map: MlMap, mode: MountainBasemap): void {
   if (!map.getLayer(TOPO_LAYER) || !map.getLayer(SAT_LAYER)) return;
   map.setLayoutProperty(TOPO_LAYER, 'visibility', mode === 'topo' ? 'visible' : 'none');
   map.setLayoutProperty(SAT_LAYER, 'visibility', mode === 'satellite' ? 'visible' : 'none');
+  for(const reference of [ROADS_LAYER,LABELS_LAYER]) {
+    if(map.getLayer(reference))map.setLayoutProperty(reference,'visibility',mode==='satellite'?'visible':'none');
+  }
   try { localStorage.setItem(STORAGE_KEY, mode); } catch { /* Preferenza facoltativa */ }
 }
 

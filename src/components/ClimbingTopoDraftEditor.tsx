@@ -1,7 +1,7 @@
 /** Internal-only authoring primitive. Not mounted on public pages.
  * Drafts use the standard OSM wikimedia_commons:path coordinate notation.
  * Existing source imagery and OSM objects are never changed by this component.
- * Advanced editing remains available in OpenClimbing's original GPL editor.
+ * Dati sorgente e modifiche community restano separati.
  */
 import {useEffect,useMemo,useState,type MouseEvent} from 'react';
 import {decodeTopoPath,encodeTopoPath} from '../lib/climbingTopoPath';
@@ -32,7 +32,6 @@ export function ClimbingTopoDraftEditor({imageUrl,commonsFile,osmRouteId,initial
     setSaved(false);
     setPoints(current=>[...current,{x,y,marker,dottedNext:dotted}]);
   };
-  const openclimbing=/^osm:(node|way|relation):([1-9][0-9]+)$/.exec(osmRouteId);
   return <section className="cb-photo-topo-section" aria-label="Editor di bozza topo">
     <h3>Disegna una via sulla fotografia</h3>
     <p>Traccia una linea toccando o cliccando la foto. La bozza rimane privata finché non viene revisionata; non aggiorna OpenStreetMap.</p>
@@ -68,7 +67,7 @@ export function ClimbingTopoDraftEditor({imageUrl,commonsFile,osmRouteId,initial
     </div>
     <p>{points.length} punti · {path?'Tracciato pronto come bozza':'Servono due punti distinti'}</p>
     <label className="cb-photo-topo-draft-code">Tag OSM <code>wikimedia_commons:path</code>
-      <textarea value={path} readOnly rows={3} aria-label="Tracciato nel formato OpenClimbing"/>
+      <textarea value={path} readOnly rows={3} aria-label="Tracciato fotografico normalizzato"/>
     </label>
     <button type="button" disabled={!path||saving} aria-busy={saving}
       onClick={()=>{setSaving(true);setError(null);setSaved(false);
@@ -79,8 +78,6 @@ export function ClimbingTopoDraftEditor({imageUrl,commonsFile,osmRouteId,initial
       }}>{saving?'Salvataggio…':'Salva la mia bozza'}</button>
     {saved&&<p className="cb-climb-editor-success" role="status">Bozza privata salvata sul tuo account. Sarà disponibile anche su altri dispositivi.</p>}
     {error&&<p className="cb-climb-editor-error" role="alert">{error}</p>}
-    {openclimbing&&<p>Per la modifica direttamente su OSM, usa
-      {' '}<a href={'https://openclimbing.org/it/'+openclimbing[1]+'/'+openclimbing[2]}
-      target="_blank" rel="noreferrer">l'editor originale OpenClimbing</a>.</p>}
+
   </section>;
 }

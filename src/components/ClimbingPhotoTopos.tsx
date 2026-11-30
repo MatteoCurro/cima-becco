@@ -246,14 +246,29 @@ function PhotoTopo({photo,openRoute,focusedRouteId,availableRoutes,userId,onSign
 export function ClimbingPhotoTopos({catalog,routeIds,openRoute,focusedRouteId,
   availableRoutes,userId,onSignIn,extraCover}:Props){
   const photos=approvedToposForRoutes(catalog,routeIds);
+  const [chosenFile,setChosenFile]=useState<string|null>(null);
+  const focusedPhoto=photos.find(p=>p.routes.some(r=>r.curatedRouteId===focusedRouteId));
+  const activeFile=focusedPhoto?.commonsFile??(photos.some(p=>p.commonsFile===chosenFile)?chosenFile:photos[0]?.commonsFile);
   if(!photos.length)return null;
   return <section className="cb-photo-topo-section" aria-label="Foto topo delle vie">
     <h3>Le vie sulla roccia</h3>
-    <p>Fotografie reali con i tracciati delle vie già documentati e verificati.</p>
+    <p>Seleziona la fotografia del settore e tocca una linea per individuare la via.</p>
+    {photos.length>1&&<nav className="cb-photo-topo-photo-picker" aria-label="Fotografie del settore">
+      {photos.map((p,i)=><button type="button" key={p.commonsFile}
+        onClick={()=>setChosenFile(p.commonsFile)}
+        aria-pressed={p.commonsFile===activeFile}
+        aria-label={'Mostra fotografia '+(i+1)+' con '+p.routes.length+' vie'}>
+        <img src={commonsPhotoSrc(p.commonsFile,240)} loading="lazy"
+          alt={'Anteprima '+p.commonsFile}/>
+        <span>Foto {i+1} <small>{p.routes.length} {p.routes.length===1?'via':'vie'}</small></span>
+      </button>)}
+    </nav>}
     <div className="cb-photo-topo-gallery">
-      {photos.map(p=><PhotoTopo key={p.commonsFile} photo={p} openRoute={openRoute}
-        focusedRouteId={focusedRouteId} availableRoutes={availableRoutes}
-        userId={userId} onSignIn={onSignIn}/>)}
+      {photos.map(p=><div key={p.commonsFile} hidden={p.commonsFile!==activeFile}>
+        <PhotoTopo photo={p} openRoute={openRoute}
+          focusedRouteId={focusedRouteId} availableRoutes={availableRoutes}
+          userId={userId} onSignIn={onSignIn}/>
+      </div>)}
       {extraCover&&!photos.some(p=>p.commonsFile===extraCover.commonsFile)&&
         <figure className="cb-photo-topo-extra">
           <img src={coverSrc(extraCover,1000)} loading="lazy"

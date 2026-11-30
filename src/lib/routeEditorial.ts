@@ -1,6 +1,7 @@
 import type { Route } from '../types';
 import { routeActivity } from './routeAnalysis';
 import { routePhysicalEffort, routePresentationCategory } from './routeClassification';
+import { trailNarrative } from './mountainEditorial.js';
 
 export type EffortLevel = 'gentle' | 'regular' | 'demanding' | 'technical' | 'unknown';
 export interface TrailMood {
@@ -168,21 +169,11 @@ export function trailMood(route: Route, metrics?: {gainM?:number;elevationAvaila
 export function trailDescription(route: Route): string {
   const raw = (route.description ?? '').trim();
   if (raw && !/Tracciato OSM da verificare|non certifica percorribilità|^GPX route/i.test(raw)) return `${raw} ${trailStopLine(route)}`.trim();
-  const area = trailArea(route);
-  const kind = routeActivity(route) === 'ferrata' ? 'Il tratto attrezzato' : 'Il percorso';
-  const km = (route.distanceM / 1000).toLocaleString('it-IT', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
-  const basic = `${kind} si sviluppa ${area === 'Italia' ? 'in Italia' : 'nell’area ' + area} per circa ${km} km${route.loop ? ', con partenza e arrivo nello stesso punto' : ''}.`;
-  const ref = route.trailRef || route.name.match(/^sentiero\s+(\d+[a-z]?)$/i)?.[1];
-  const number = ref ? ` Il riferimento segnaletico presente nei dati è ${ref}.` : '';
-  const gain = route.elevationAvailable !== false && Number.isFinite(route.gainM)
-    ? ` Il dislivello positivo stimato è di ${Math.round(route.gainM)} metri.`
-    : '';
-  const technical = routeActivity(route) === 'ferrata'
-    ? ` È una via ferrata: verifica relazione tecnica, attrezzatura e condizioni prima di affrontarla.`
-    : route.caiDifficulty
-      ? ` La classificazione riportata è CAI ${route.caiDifficulty}.`
-      : '';
-  return `${basic}${number}${gain}${technical} ${trailStopLine(route)}`.trim();
+  const narrative=trailNarrative({...route,activity:routeActivity(route)==='ferrata'?'ferrata':'hike'},{
+    name:trailTitle(route),area:trailArea(route),
+    lengthKm:Number.isFinite(route.distanceM)&&route.distanceM>0?route.distanceM/1000:undefined,
+  });
+  return (narrative+' '+trailStopLine(route)).trim();
 }
 
 /** Link puntuali: la homepage dell'ente non è una descrizione ufficiale del sentiero. */

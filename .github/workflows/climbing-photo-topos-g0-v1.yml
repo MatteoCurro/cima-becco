@@ -6,6 +6,17 @@ on:
       - .github/workflows/climbing-photo-topos-g0-v1.yml
       - scripts/import_openclimbing_photo_topos_v1.py
       - scripts/materialize_climbing_photo_topos_v1.py
+      - scripts/stage_climbing_sector_photo_topos_g0_v1.py
+      - tests/test_stage_climbing_sector_photo_topos_g0_v1.py
+      - src/lib/mountainEditorial.js
+      - src/lib/mountainEditorial.d.ts
+      - src/lib/mountainEditorial.test.ts
+      - src/lib/routeEditorial.ts
+      - src/map/mountainBasemap.ts
+      - src/components/AlpineAtlasMap.tsx
+      - src/components/ClimbingContributionPanel.tsx
+      - src/components/ClimbingCuratedDossier.tsx
+      - scripts/build_seo.mjs
       - scripts/build_climbing_photo_topo_review_v1.py
       - tests/test_build_climbing_photo_topo_review_v1.py
       - tests/test_openclimbing_photo_topos_v1.py
@@ -31,7 +42,8 @@ jobs:
           python-version: '3.12'
       - name: Python extract and manual-approval contract
         run: |
-          python -m py_compile scripts/import_openclimbing_photo_topos_v1.py scripts/materialize_climbing_photo_topos_v1.py scripts/build_climbing_photo_topo_review_v1.py
+          python -m py_compile scripts/import_openclimbing_photo_topos_v1.py scripts/materialize_climbing_photo_topos_v1.py scripts/build_climbing_photo_topo_review_v1.py scripts/stage_climbing_sector_photo_topos_g0_v1.py
+          python -m unittest discover -s tests -p test_stage_climbing_sector_photo_topos_g0_v1.py -v
           python -m unittest discover -s tests -p test_build_climbing_photo_topo_review_v1.py -v
           python -m unittest discover -s tests -p test_openclimbing_photo_topos_v1.py -v
       - uses: actions/setup-node@v4
@@ -77,6 +89,14 @@ jobs:
           assert audit["distinctPhotos"] == len(data["photos"])
           print("ITALY_PHOTO_TOPO_AUDIT", json.dumps(audit, sort_keys=True))
           PY
+      - name: Relate source photos to source parent groups, never to unverified curated sectors
+        run: |
+          python scripts/stage_climbing_sector_photo_topos_g0_v1.py \
+            --source build/climbing-topos/openclimbing-candidates.json \
+            --approved public/data/atlas/climbing-photo-topos-approved-v1.json \
+            --curated public/data/atlas/climbing-curated-public-v1.json \
+            --output build/climbing-topos/sector-photo-candidates-g0.json \
+            --audit-output build/climbing-topos/sector-photo-review-audit.json
       - name: Generate detached visual review page (not published in dist)
         run: |
           python scripts/build_climbing_photo_topo_review_v1.py \
@@ -89,4 +109,6 @@ jobs:
             build/climbing-topos/audit.json
             build/climbing-topos/openclimbing-candidates.json
             build/climbing-topos/review.html
+            build/climbing-topos/sector-photo-candidates-g0.json
+            build/climbing-topos/sector-photo-review-audit.json
           retention-days: 14

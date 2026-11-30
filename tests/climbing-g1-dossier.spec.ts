@@ -231,11 +231,24 @@ test('G1 sector dossier itself has mapped OSM route points (not only the parent 
   test.skip(!selected,'No mapped sector');
   const url=get(selected![0]);
   test.skip(!url,'No G1 sector permalink');
+  // Both independent manifests load after React mounts. Do not assert the
+  // default tab mid-fetch: approved photo-topos can legitimately become the
+  // initial view while the verified route coordinates are still loading.
+  const sourceReady=Promise.all([
+    page.waitForResponse(response=>response.url().includes('/data/atlas/climbing-photo-topos-approved-v1.json')),
+    page.waitForResponse(response=>response.url().includes('/data/atlas/climbing-route-osm-verified-points-v1.json')),
+  ]);
   await page.goto(url!);
+  await sourceReady;
+  await expect(page.locator('.cb-climb-dossier-hero')).toBeVisible();
+  // This sector was selected from routes linked to reviewed photo-topos:
+  // its satellite switch must exist, not merely appear on a lucky render.
   const tab=page.getByRole('tab',{name:/Mappa satellitare/});
-  if(await tab.count())await tab.click();
+  await expect(tab).toBeVisible();
+  await tab.click();
+  await expect(tab).toHaveAttribute('aria-selected','true');
   await expect(page.locator('.cb-climb-map-note')).toContainText('punti di vie da nodi OSM');
-  await expect(page.locator('.cb-climb-map-frame .maplibregl-canvas')).toBeVisible();
+  await expect(page.locator('.cb-climb-map-frame .maplibregl-canvas')).toBeVisible({timeout:15000});
 });
 
 test('index shows reviewed photo previews and loads falesie progressively',async({page})=>{

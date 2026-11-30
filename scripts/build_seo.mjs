@@ -25,6 +25,7 @@ import { mergeSettlementsForSeo } from './merge_settlements_for_seo.mjs';
 import { applyRuralStructureEvidence } from '../src/lib/ruralStructureEvidence.js';
 import { makeCentralCredits } from './build_source_credits.mjs';
 import { buildClimbingPermalinks } from '../src/lib/climbingPermalinks.mjs';
+import { climbingNarrative, mountainSeoDescription, trailNarrative } from '../src/lib/mountainEditorial.js';
 import { atlasCanonicalPath,atlasLegacyPath,canonicalAtlasSlug } from '../src/lib/placePermalinks.js';
 import { resolveRefugeTerritory, relatedAtlasPlaces } from '../src/lib/atlasConnections.js';
 import { refugeFact, refugeOverview, refugeSeoDescription, refugeServiceFacts } from '../src/lib/refugeEditorial.js';
@@ -1053,12 +1054,12 @@ function trailText(route) {
     villages.length?'Località attraversate o nelle vicinanze: '+villages.map(s=>s.name).join(', ')+'.':''].filter(Boolean).join(' ');
   if(raw && !/Tracciato OSM da verificare|non certifica percorribilità|^GPX route/i.test(raw))
     return [raw,places].filter(Boolean).join(' ');
-  const area=trailArea(route),len=km(route.distanceM);
-  const start=route.activity==='ferrata'?'Questo tratto attrezzato':'Questo percorso a piedi';
-  const ref=route.trailRef?' Segnavia o riferimento: '+route.trailRef+'.':'';
-  const gain=route.elevationAvailable!==false?' Dislivello positivo stimato: '+metres(route.gainM)+'.':'';
-  const tech=route.activity==='ferrata'?' Ferrata: verifica una relazione tecnica aggiornata.':route.caiDifficulty?' Classificazione riportata CAI '+route.caiDifficulty+'.':'';
-  return [start+' attraversa '+area+' per circa '+len+(route.loop?', ad anello':'')+'.'+ref+gain+tech,places].filter(Boolean).join(' ');
+  const area=trailArea(route);
+  const editorial=trailNarrative(route,{
+    name:trailName(route),area,
+    lengthKm:Number.isFinite(route.distanceM)&&route.distanceM>0?route.distanceM/1000:undefined,
+  });
+  return [editorial,places].filter(Boolean).join(' ');
 }
 function routeSketch(route) {
   const pts=route.coordinates || [];
@@ -1090,7 +1091,7 @@ for (const route of routes) {
   page({
     path: `route/${route.slug}/`,
     title: `${title} · GPX e informazioni | Cima Becco`,
-    description: description.slice(0, 280),
+    description: mountainSeoDescription(description),
     image: image?.url || null,
     jsonLd: {
       '@context': 'https://schema.org',
@@ -1709,6 +1710,17 @@ if(existsSync(climbingCuratedPath)){
     throw Error('Climbing G1 permalink build: invalid published catalogue');
   const linkRegistry=buildClimbingPermalinks(climbingRelease.records);
   const dossierById=new Map(climbingRelease.records.map(r=>[r.id,r]));
+  const routeDescendantCounts=new Map(),sectorDescendantCounts=new Map();
+  for(const record of climbingRelease.records){
+    if(record.kind!=='route'&&record.kind!=='sector'&&record.kind!=='subsector')continue;
+    const visited=new Set();let parentId=record.parentId;
+    while(parentId&&!visited.has(parentId)){
+      visited.add(parentId);
+      const counts=record.kind==='route'?routeDescendantCounts:sectorDescendantCounts;
+      counts.set(parentId,(counts.get(parentId)||0)+1);
+      parentId=dossierById.get(parentId)?.parentId;
+    }
+  }
   if(linkRegistry.rows.length!==climbingRelease.records.length)
     throw Error('Climbing G1 orphan record found during permalink build');
   page({
@@ -1726,23 +1738,31 @@ if(existsSync(climbingCuratedPath)){
     const siteEntry=linkRegistry.byRecord.get(entry.siteId);
     const site=siteEntry?dossierById.get(siteEntry.id):null;
     const lead=record.kind==='route'?'Via di arrampicata':record.kind==='site'?'Falesia di arrampicata':'Settore di arrampicata';
-    const summary=[lead,record.name,
-      site?.name&&site.id!==record.id?'presso '+site.name:null,
-      record.gradeReported?'grado originale '+record.gradeReported:null,
-      record.lengthReportedM?'lunghezza dichiarata '+record.lengthReportedM+' metri':null,
-      record.rockTypeReported?'roccia '+record.rockTypeReported:null].filter(Boolean).join(' · ');
+    const parentRecord=record.parentId?dossierById.get(record.parentId):null;
+    const narrative=climbingNarrative({
+      id:record.id,name:record.name,kind:record.kind,
+      siteName:site?.name,
+      sectorName:parentRecord&&parentRecord.kind!=='site'?parentRecord.name:undefined,
+      gradeReported:record.gradeReported,gradeSystemReported:record.gradeSystemReported,
+      lengthReportedM:record.lengthReportedM,boltsCountReported:record.boltsCountReported,
+      pitchesReported:record.pitchesReported,rockTypeReported:record.rockTypeReported,
+      boltingTypeReported:record.boltingTypeReported,siteRock:site?.rockTypeReported,
+      routeCount:routeDescendantCounts.get(record.id)||0,
+      sectorCount:sectorDescendantCounts.get(record.id)||0,
+    });
+    const summary=mountainSeoDescription(narrative);
     const parent=record.parentId?linkRegistry.byRecord.get(record.parentId):null;
     const back=parent?.path||'/falesie/';
     page({
       path:entry.path.replace(/^\//,''),
       title:record.name+' · '+lead+' | Cima Becco',
-      description:summary.slice(0,290),
+      description:summary,
       noindex:true,
       jsonLd:{'@context':'https://schema.org','@type':'WebPage',name:record.name,
         url:SITE+entry.path,isAccessibleForFree:true},
       body:'<p><a href="'+SITE+back+'">Torna alla falesia</a></p>'+
         '<h1>'+escape(record.name)+'</h1>'+
-        '<p class="cima-seo-lead">'+escape(summary)+'</p>'+
+        '<p class="cima-seo-lead">'+escape(narrative)+'</p>'+
         '<p>La scheda interattiva mostra gradi, settori, dati tecnici documentati e cartografia: non è una relazione di sicurezza.</p>',
     });
   }

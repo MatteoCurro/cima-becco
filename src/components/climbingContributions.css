@@ -74,3 +74,14 @@
 .cb-wiki-diff-row.is-added del{background:#f7f8f6;color:#78877b}
 .cb-wiki-diff-row.is-removed ins{background:#f7f8f6;color:#78877b}
 @media(max-width:550px){.cb-wiki-diff-header,.cb-wiki-diff-row{grid-template-columns:minmax(75px,.8fr) repeat(2,minmax(0,1fr))}.cb-wiki-diff-header>*,.cb-wiki-diff-row>*{padding:7px 5px;font-size:10px}}
+
+/* Map-first community editor: coordinate numbers and optional properties are progressive disclosure. */
+.cb-climb-collaboration-point-first{margin:13px 0 17px;padding:14px;border:1px solid #b7d5c2;border-radius:12px;background:#edf5ed}
+.cb-climb-collaboration-point-first .cb-climb-map-pick-primary{font-size:13px;font-weight:850;padding:12px 16px}
+.cb-climb-collaboration-point-first small{width:100%;margin:7px 0 0;color:#315b41}
+.cb-climb-editor-subheading{font:800 14px/1.35 'Bricolage Grotesque',sans-serif;color:#28573f;margin:18px 0 9px}
+.cb-climb-collaboration-advanced{margin:10px 0;border:1px solid #d5e4d7;border-radius:10px;padding:10px 13px;background:#fff}
+.cb-climb-collaboration-advanced summary{cursor:pointer;color:#28573f;font:750 12px/1.5 'Space Grotesk',sans-serif}
+.cb-climb-collaboration-advanced[open] summary{margin-bottom:13px}
+.cb-climb-collaboration-advanced p{font-size:12px;line-height:1.55;color:#617e6b}
+.cb-climb-collaboration-advanced .cb-climb-collaboration-fields{margin:4px 0}
