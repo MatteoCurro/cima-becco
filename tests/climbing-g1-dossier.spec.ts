@@ -241,11 +241,14 @@ test('G1 sector dossier itself has mapped OSM route points (not only the parent 
   await page.goto(url!);
   await sourceReady;
   await expect(page.locator('.cb-climb-dossier-hero')).toBeVisible();
+  // This sector was selected from routes linked to reviewed photo-topos:
+  // its satellite switch must exist, not merely appear on a lucky render.
   const tab=page.getByRole('tab',{name:/Mappa satellitare/});
-  if(await tab.count())await tab.click();
+  await expect(tab).toBeVisible();
+  await tab.click();
+  await expect(tab).toHaveAttribute('aria-selected','true');
   await expect(page.locator('.cb-climb-map-note')).toContainText('punti di vie da nodi OSM');
   await expect(page.locator('.cb-climb-map-frame .maplibregl-canvas')).toBeVisible({timeout:15000});
-  if(await tab.count())await expect(tab).toHaveAttribute('aria-selected','true');
 });
 
 test('index shows reviewed photo previews and loads falesie progressively',async({page})=>{
