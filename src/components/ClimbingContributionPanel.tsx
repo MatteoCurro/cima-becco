@@ -4,6 +4,7 @@ import type {CuratedClimbingKind} from '../lib/climbingCurated';
 import {CLIMBING_FIELDS,prepareClimbingPatch,readClimbingState,submitClimbingContribution,
   type ClimbingAction} from '../lib/climbingContributions';
 import {straightLineKm} from '../lib/nearbyAtlas';
+import {climbingGradeOptions,normalizeClimbingGradeScale} from '../lib/climbingGradeAdapter';
 import './climbingContributions.css';
 
 type Point={lat:number;lng:number};
@@ -19,7 +20,6 @@ type Props={
 type FormMode='edit'|'claim'|'create';
 const labels:Record<CuratedClimbingKind,string>={site:'falesia',sector:'settore',subsector:'sottosettore',route:'via'};
 const FIELD_HINTS:Partial<Record<string,readonly string[]>>={
-  gradeReported:['3a','4a','4b','4c','5a','5a+','5b','5b+','5c','5c+','6a','6a+','6b','6b+','6c','6c+','7a','7a+','7b','7b+','7c','8a','8a+','8b','8c','9a'],
   rockTypeReported:['Calcare','Dolomia','Granito','Porfido','Arenaria','Conglomerato','Gneiss','Scisto','Basalto','Serpentino','Quarzite'],
   boltingTypeReported:['Spit','Spit inox','Fittoni resinati','Chiodi','Trad / protezioni mobili','Mista'],
   exposure:['Sole al mattino','Sole al pomeriggio','Sole tutto il giorno','Prevalentemente in ombra','Esposizione variabile'],
@@ -131,6 +131,11 @@ export function ClimbingContributionPanel({selected,sitePoint=null,mapPicked=nul
    }catch(e){setError(e instanceof Error?e.message:'Impossibile inviare la proposta.');}
    finally{setBusy(false);}
  }
+ const gradeHintScale=normalizeClimbingGradeScale(
+   draft.gradeSystemReported||baseValue(selected,'gradeSystemReported'));
+ const hintsForField=(key:string):readonly string[]=>
+   key==='gradeReported'?(gradeHintScale?climbingGradeOptions(gradeHintScale):[]):
+   FIELD_HINTS[key]??[];
  const renderField=(field:typeof CLIMBING_FIELDS[number])=><label key={field.key}>
    {field.label}
    {field.type==='textarea'
@@ -147,14 +152,15 @@ export function ClimbingContributionPanel({selected,sitePoint=null,mapPicked=nul
        :<>
          <input type={field.type==='number'?'number':'text'}
            step={field.type==='number'?'1':undefined} maxLength={field.type==='text'?150:undefined}
-           list={FIELD_HINTS[field.key]?'cb-climb-hints-'+field.key:undefined}
+           list={hintsForField(field.key).length?'cb-climb-hints-'+field.key:undefined}
            value={draft[field.key]??''}
            placeholder={baseValue(selected,field.key)||placeholders[field.key]||''}
            onChange={e=>patchField(field.key,e.target.value)}/>
-         {FIELD_HINTS[field.key]&&<datalist id={'cb-climb-hints-'+field.key}>
-           {FIELD_HINTS[field.key]!.map(hint=><option key={hint} value={hint}/>)}
+         {hintsForField(field.key).length>0&&<datalist id={'cb-climb-hints-'+field.key}>
+           {hintsForField(field.key).map(hint=><option key={hint} value={hint}/>)}
          </datalist>}
        </>}
+   {field.key==='gradeReported'&&!gradeHintScale&&<small>Seleziona prima la scala di difficoltà per avere suggerimenti contestuali. Un grado senza scala non è confrontabile.</small>}
  </label>;
  return <section className="cb-climb-collaboration" aria-labelledby="cb-climb-collab-heading">
    <div className="cb-climb-collaboration-head">
