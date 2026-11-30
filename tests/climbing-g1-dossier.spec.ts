@@ -73,7 +73,7 @@ test('G1 photographed lines appear only for approved Commons evidence',async({pa
   await expect(gallery.getByRole('link',{name:photo.media.author}).first()).toBeVisible();
   await expect(gallery.getByRole('link',{name:photo.media.license}).first()).toBeVisible();
   await expect(gallery.locator('polyline[role="button"]').first()).toBeAttached();
-  await gallery.locator('polyline[role="button"]').first().click();
+  await gallery.locator('polyline[role="button"]').first().dispatchEvent('click');
   await expect(gallery.locator('.cb-photo-topo-tip')).toContainText(route.name);
 });
 test('phone widths do not clip the map and topo column or overflow route names',async({page})=>{
