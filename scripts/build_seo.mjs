@@ -1712,7 +1712,7 @@ if(existsSync(climbingCuratedPath)){
   if(linkRegistry.rows.length!==climbingRelease.records.length)
     throw Error('Climbing G1 orphan record found during permalink build');
   page({
-    path:'falesie',
+    path:'falesie/',
     title:'Falesie, settori e vie · Cima Becco',
     description:'Catalogo delle falesie di arrampicata censite e delle singole vie con grado di fonte.',
     noindex:true,
@@ -1734,7 +1734,7 @@ if(existsSync(climbingCuratedPath)){
     const parent=record.parentId?linkRegistry.byRecord.get(record.parentId):null;
     const back=parent?.path||'/falesie/';
     page({
-      path:entry.path.replace(/^\/|\/$/g,''),
+      path:entry.path.replace(/^\//,''),
       title:record.name+' · '+lead+' | Cima Becco',
       description:summary.slice(0,290),
       noindex:true,
