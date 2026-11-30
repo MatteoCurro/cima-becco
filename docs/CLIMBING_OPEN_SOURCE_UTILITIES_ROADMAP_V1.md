@@ -1,7 +1,7 @@
 # Cima Becco — Osservatorio utility arrampicata e piano integrazioni
 
-**Versione:** 1.0 — 30 novembre 2026  
-**Stato:** analisi della tranche 1/3; proposta tecnica, non implementazione  
+**Versione:** 1.1 — 30 novembre 2026 (tranche 1 e 2)  
+**Stato:** analisi delle tranche 1/3 e 2/3 completata; proposta tecnica, non implementazione  
 **Ambito:** falesie, settori, vie e boulder; collegamenti all'Atlante e alla Community  
 **Fonti di verità vincolanti:** [MODELLO_METADATI_E_LAYOUT.md](MODELLO_METADATI_E_LAYOUT.md), [ARCHITECTURE.md](ARCHITECTURE.md), [COMMUNITY_PROFILI_E_SOCIAL.md](COMMUNITY_PROFILI_E_SOCIAL.md), [AGENTS.md](../AGENTS.md).
 
@@ -16,14 +16,26 @@ Ordine originale, analisi di **tre repository per tranche**. I link all'organizz
 | 1 | [OpenBeta/sandbag](https://github.com/OpenBeta/sandbag) | 1 | Analizzato | Conversione, validazione, ordinamento e fasce dei gradi |
 | 2 | [OpenBeta/open-tacos](https://github.com/OpenBeta/open-tacos) | 1 | Analizzato | Mappa, gerarchia territoriale, coordinate picker, editing, statistiche |
 | 3 | [Madalaski/ClimbingTutorial](https://github.com/Madalaski/ClimbingTutorial) | 1 | Analizzato | Prototipo Unity 3D: identificare utilità reale per il portale |
-| 4 | [jossi87/climbing-web](https://github.com/jossi87/climbing-web) | 2 | Da analizzare | Architettura, funzionalità climbing e componenti riutilizzabili |
-| 5 | [lucien-chastan/oblyk](https://github.com/lucien-chastan/oblyk) e [organizzazione oblyk](https://github.com/oblyk) | 2 | **Priorità di ricerca massima** | Navigazione, mappe, UX, gerarchie di contenuti: confronto funzionale dettagliato |
-| 6 | [Grantismo/climbing-grade.js](https://github.com/Grantismo/climbing-grade.js) | 2 | Da analizzare | Alternative/complementi a sandbag e preferenze di scala |
+| 4 | [jossi87/climbing-web](https://github.com/jossi87/climbing-web) | 2 | **Analizzato** | Architettura, funzionalità climbing e componenti riutilizzabili |
+| 5 | [lucien-chastan/oblyk](https://github.com/lucien-chastan/oblyk) e [organizzazione oblyk](https://github.com/oblyk) | 2 | **Analizzato — priorità funzionale massima** | Navigazione, mappe, UX, gerarchie di contenuti: confronto funzionale dettagliato |
+| 6 | [Grantismo/climbing-grade.js](https://github.com/Grantismo/climbing-grade.js) | 2 | **Analizzato** | Alternative/complementi a sandbag e preferenze di scala |
 | 7 | [nandium/RouteMaker](https://github.com/nandium/RouteMaker) | 3 | Da analizzare | Disegno dei tracciati su foto e georeferenziazione |
 | 8 | [theCrag/website](https://github.com/theCrag/website) e [organizzazione theCrag](https://github.com/theCrag) | 3 | Da analizzare | Ricognizione storica dei branch, commit, file eliminati e repository correlati; recuperabilità e licenze |
 | 9 | [p00ya/climbing_ratings](https://github.com/p00ya/climbing_ratings) | 3 | Da analizzare | Modelli di valutazione e aggregazione responsabile |
 
 **Regola per le tranche successive:** recuperare README, licenza, dipendenze, commit, componenti effettivi e feature concrete; distinguere fatto verificato / proposta / rischio. Nel caso di theCrag, la ricostruzione storica va svolta su copie di studio: non assume che contenuti rimossi siano liberamente riutilizzabili.
+
+## 1.1 Analisi approfondita tranche 2 (30/11/2026)
+
+**Documento verificabile:** [CLIMBING_OSS_DEEP_DIVE_TRANCHE_2_20261130.md](CLIMBING_OSS_DEEP_DIVE_TRANCHE_2_20261130.md).
+
+- **Oblyk:** il repo `lucien-chastan/oblyk` è legacy archiviato. Il codice attuale è in `oblyk/oblyk-app` (Vue/Nuxt, Leaflet, AGPL-3.0) e `oblyk/oblyk-api` (Rails, AGPL-3.0). È il riferimento P0 per comportamento di mappa, filtri, accessi, gerarchie e schede, da realizzare **in MapLibre con codice originale**.
+- **climbing-web:** applicazione React/Vite/Leaflet GPL-3.0. Editor SVG con curve e maniglie, crop, zoom/pan, annotazioni e soste; trasferire le **funzioni** nei nostri componenti `ClimbingPhotoTopos` / `ClimbingTopoDraftEditor`, non il codice.
+- **climbing-grade.js:** convertitore MIT ma non aggiornato dal 2022. `@openbeta/sandbag` resta candidato principale per l'adapter di **presentazione** dei gradi; doppia validazione su corpus reale e distinzione rigorosa sport/boulder.
+- **Vincolo di qualità:** Oblyk eredita lat/lon di via da settore/falesia quando manca un GPS autonomo. CB deve preservare `coordinateRole`, `method`, `confidence` e NON rappresentare il punto ereditato come l'attacco della via.
+- **Licenze e API:** la visibilità di Oblyk e la disponibilità dell'API con token non equivalgono a licenza per scraping o import massivo di fotografie, topo o descrizioni. Nessun dato esterno importato da questa analisi.
+
+**Ordine consigliato per l'esecuzione:** mappa↔lista e wizard geografico; adapter scala globale; accessi/basemap; editor SVG v2 e revisioni, seguendo i ticket CB-C01–CB-C12 dell'approfondimento.
 
 ## 2. Baseline reale di Cima Becco
 
@@ -138,4 +150,4 @@ Verificata sulla branch main del 30/11/2026:
 - [OpenBeta/open-tacos README](https://github.com/OpenBeta/open-tacos/blob/develop/README.md) · [AGPL LICENSE](https://github.com/OpenBeta/open-tacos/blob/develop/LICENSE)
 - [Madalaski/ClimbingTutorial](https://github.com/Madalaski/ClimbingTutorial) · [GPL LICENSE](https://github.com/Madalaski/ClimbingTutorial/blob/main/LICENSE)
 
-**Aggiornamento atteso:** al termine delle tranche 2 e 3 integrare qui per ogni repository stato, licenza, funzioni verificabili, percorso di integrazione, piano test e motivazioni di esclusione. **Non confondere proposta, implementazione, merge e deploy.**
+**Aggiornamento atteso:** al termine della tranche 3 integrare qui per ogni repository stato, licenza, funzioni verificabili, percorso di integrazione, piano test e motivazioni di esclusione. **Non confondere proposta, implementazione, merge e deploy.**
