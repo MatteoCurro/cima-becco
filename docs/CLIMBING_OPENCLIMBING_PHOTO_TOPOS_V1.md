@@ -37,6 +37,8 @@ python -m unittest discover -s tests -p test_openclimbing_photo_topos_v1.py -v
 npm run typecheck && npm run test && npm run build
 ```
 
+The workflow additionally generates a stand-alone **`review.html`** with photo-by-photo overlays and the exact OSM IDs. Open it locally from the `climbing-photo-topo-italy-review-candidates` Actions artifact to review visual alignment before manually approving any crosswalk. Images load remotely from Commons in the reviewer's browser, and are not archived in GitHub. **This is a public repository:** Actions artifacts can be accessible to people with appropriate GitHub access; they contain only public OSM source data, never private moderator notes, tokens or unpublished user submissions.
+
 The G0 manifest records `photos[].commonsFile` and `routes[].sourceRouteId`, exact per-photo `points`, original `gradeReported` and `sourcePathTag`; source-only `approvedForPublic=false` and `seoIndexable=false`. Candidate artifacts are retained for **14 days**, with no automatic Git commit or Pages deploy. They are NOT included in `dist`.
 
 For a full quantitative report, count source photos, distinct routes with topo, sector/area identity evidence, duplicate references, invalid paths, Commons rights coverage and how many original OSM route IDs can be mapped to a vetted Cima Becco G1 ID. Do not state coverage until the audit runs. A photo-topo *exists* only when the same Commons file and path coexist on one OSM climbing route.
