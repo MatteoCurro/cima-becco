@@ -329,6 +329,34 @@ function CortinaSourceDetail({entry}:{entry:CortinaSourceDocument}){
   </div>;
 }
 
+/** Card con la stessa struttura di Rifugi/Paesi; solo il markup dei fatti è specialistico. */
+function FerrataIndexCard({href,name,kind,grade,meta,summary,stats}:{
+  href:string;name:string;kind:string;grade?:string|null;meta:string;summary?:string;
+  stats?:readonly {label:string;value:string}[];
+}){
+  return <li className="cb-explore-card cb-ferrata-index-card">
+    <a className="cb-explore-card-select cb-ferrata-card-link" href={href}>
+      <span className="cb-place-visual cb-ferrata-cover">
+        <ClimbingVectorCover variant="trail"/>
+        <span className="cb-visual-caption">SEGNAPOSTO ILLUSTRATO</span>
+      </span>
+      <span className="cb-explore-card-body">
+        <span className="cb-explore-card-kicker"><FaIcon name="route" size={14}/>{kind}</span>
+        <strong className="cb-explore-card-name">{name}</strong>
+        <span className="cb-explore-card-meta">{meta}</span>
+        {summary&&<span className="cb-ferrata-card-summary">{summary}</span>}
+        <span className="cb-explore-card-facts">
+          <span><strong>{grade||'n.d.'}</strong><small>Grado fonte</small></span>
+          {stats?.filter(item=>Boolean(item.value)).map(item=><span key={item.label}>
+            <strong>{item.value}</strong><small>{item.label}</small>
+          </span>)}
+        </span>
+      </span>
+    </a>
+    <a className="cb-explore-card-detail" href={href}>Apri scheda <span aria-hidden="true">↗</span></a>
+  </li>;
+}
+
 export function FerrataPage(){
   const [entries,setEntries]=useState<FerrataDossier[]>([]);
   const [reviewed,setReviewed]=useState<ReviewedVieferrate[]>([]);
@@ -432,80 +460,116 @@ export function FerrataPage(){
     <div className="cb-explore-no-data"><h1>{pending||reviewedPending?'Caricamento ferrata…':'Scheda non disponibile'}</h1>
       <a href={import.meta.env.BASE_URL+'ferrate/'}>Consulta le ferrate documentate</a>
     </div></main><SiteFooter/></div>;
+
+  const visibleReviewed=reviewedMatches.filter(e=>!matches.some(m=>m.slug===e.slug));
+  const resultCount=matches.length+visibleReviewed.length+routeMatches.length;
+  const shownCount=Math.min(limit,resultCount);
+  const number=(n:number)=>n.toLocaleString('it-IT');
+  const mapSelect=(slug:string)=>{
+    const route=routeMatches.find(r=>'route-'+r.slug===slug);
+    window.location.assign(route?routeDetailHref(route.slug,route.source):ferrataHref(slug));
+  };
   return <div className="cb-explore-page cb-ferrata-list">
-    <SiteHeader sticky/>
-    <main className="cb-ferrata-catalogue">
-      <div className="cb-ferrata-catalogue-head">
-        <span className="cb-atlas-kind">ATLANTE · VIE FERRATE</span>
-        <h1>FERRATE.</h1>
-        <p>Mostriamo soltanto dossier verificati; le relazioni VieFerrate ancora prive di corrispondenza geografica sono in revisione e non sono pubblicate. I gradi originali restano nella scala della fonte.</p>
-      </div>
-      <div className="cb-ferrata-filters">
-        <label>Cerca ferrata <input value={query} onChange={event=>setQuery(event.target.value)} placeholder="Nome, zona, rifugio…"/></label>
-        <label>Grado nella scala della fonte
-          <select value={grade} onChange={event=>setGrade(event.target.value)}>
+    <div className="cb-explore-screen">
+      <SiteHeader sticky/>
+      <ExploreNavigation active="ferrate">
+        <label className="cb-browse-sort">Grado originale
+          <select aria-label="Grado della fonte" value={grade} onChange={event=>setGrade(event.target.value)}>
             <option value="">Tutti i gradi</option>
             {availableGrades.map(value=><option key={value} value={value}>{value}</option>)}
           </select>
         </label>
-      </div>
-      {error&&<p role="alert">L'archivio delle ferrate non è al momento disponibile. Nessuna scheda non verificata è stata sostituita con dati presunti.</p>}
-      {reviewedError&&<p role="alert">I nuovi dossier VieFerrate verificati non sono al momento disponibili.</p>}
-      {pending?<p>Caricamento delle schede documentate…</p>:<p className="cb-location-muted-note">{matches.length+reviewedMatches.length} schede informative G2 · la scala tecnica resta quella della fonte, senza conversioni automatiche.</p>}
-      <div className="cb-ferrata-catalogue-body">
-        <ul className="cb-ferrata-results">{matches.map(item=><li key={item.id}>
-          <a href={ferrataHref(item.slug)}>
-            <span className="cb-ferrata-grade">{item.technicalDifficulty.originalValue}</span>
-            <span><strong>{item.name}</strong><small>{item.locationLabel}</small>
-              <span>{formatted(tourValue(item,'distanceKm'),1)} km di giro · +{formatted(tourValue(item,'gainM'))} m · {Math.floor(tourValue(item,'durationMin')/60)} h {String(tourValue(item,'durationMin')%60).padStart(2,'0')} min</span>
-              <CompletionPeople count={people.get(item.slug)}/></span>
-          </a>
-        </li>)}{reviewedMatches.filter(e=>!matches.some(m=>m.slug===e.slug)).map(item=><li key={item.sourceId}>
-          <a href={ferrataHref(item.slug)}>
-            <span className="cb-ferrata-grade">{item.facts.originalGrade||'G2'}</span>
-            <span><strong>{item.name}</strong><small>{item.kind==='equipped_trail'?'Sentiero attrezzato':'Via ferrata'} · VieFerrate.it · posizione verificata</small>
-              <span>{item.editorial.summary}</span>
-              <CompletionPeople count={people.get(item.slug)}/></span>
-          </a>
-        </li>)}</ul>
-        <section className="cb-location-section cb-ferrata-source-census" aria-label="Censimento documentale Cortina">
-          <DetailSectionHeading kicker="FONTE UFFICIALE · CORTINA" title="26 documenti in verifica territoriale"/>
-          <p>22 ferrate nominate nella fonte, 3 sentieri attrezzati e 1 itinerario composito.
-            Sono pagine documentali <strong>G0 non indicizzate</strong>: ognuna conserva il proprio
-            articolo originale, le categorie e i dati del tour, senza simulare coordinate o gradi tecnici.</p>
-          <ul className="cb-ferrata-results">{sourceMatches.map(item=>
-            <li key={item.id}><a href={cortinaSourceHref(item.slug)}>
-              <span className="cb-ferrata-grade">{item.tourKind==='named_ferrata_tour_g0'?'G0':'DOC'}</span>
-              <span><strong>{item.name}</strong><small>{item.sourceDifficulty} · fonte Cortina Marketing</small>
-                <span>{Math.floor(item.durationMin!/60)} h {String(item.durationMin!%60).padStart(2,'0')} min di giro
-                  {item.gainM!==null?' · +'+formatted(item.gainM)+' m':''} · {item.startAsText||'Partenza non disponibile'}</span>
-              </span>
-            </a></li>)}</ul>
-          <p className="cb-location-muted-note">Le 26 pagine sono documenti della fonte, non 26 nuove identità geografiche di ferrate certificate G2. Nessuna scheda qui è aggiunta automaticamente alla sitemap.</p>
+        <span className="cb-browse-count">{number(resultCount)} ferrate e attrezzati</span>
+      </ExploreNavigation>
+      <AtlasIndexWorkspace mobileTab={mobileTab}>
+        <section className="cb-explore-list" aria-label="Elenco vie ferrate e itinerari attrezzati">
+          <div className="cb-explore-list-head">
+            <label className="cb-explore-search">Cerca per nome e zona
+              <input type="search" value={query} onChange={event=>setQuery(event.target.value)}
+                placeholder="Cerca ferrate, sentieri attrezzati, rifugi…"/>
+            </label>
+          </div>
+          <div className="cb-explore-result-header">
+            <h1>{number(resultCount)} ferrate <span>e itinerari attrezzati</span></h1>
+            <p>Seleziona un elemento per aprire il dossier. Le tracce senza grado restano consultabili.</p>
+          </div>
+          {error&&<p role="alert">Il catalogo dei dossier ufficiali non è disponibile. Nessun record non verificato lo sostituisce.</p>}
+          {reviewedError&&<p role="alert">I dossier VieFerrate verificati non sono disponibili.</p>}
+          {pending||reviewedPending?<p role="status">Caricamento delle schede documentate…</p>:null}
+          {!pending&&!reviewedPending&&resultCount===0&&
+            <div className="cb-explore-empty"><strong>Nessun risultato.</strong>
+              <p>Prova un altro nome o rimuovi il filtro del grado.</p>
+              <button type="button" onClick={()=>{setQuery('');setGrade('');}}>Mostra tutti</button>
+            </div>}
+          <ul className="cb-explore-grid cb-ferrata-index-grid">
+            {matches.slice(0,limit).map(item=><FerrataIndexCard key={item.id}
+              href={ferrataHref(item.slug)} name={item.name} kind="VIA FERRATA · G2"
+              grade={item.technicalDifficulty.originalValue} meta={item.locationLabel}
+              summary={item.shortSummary}
+              stats={[{label:'Giro · km',value:formatted(tourValue(item,'distanceKm'),1)},
+                {label:'Salita · m',value:'+'+formatted(tourValue(item,'gainM'))}]}/>)}
+            {visibleReviewed.slice(0,Math.max(0,limit-matches.length)).map(item=><FerrataIndexCard
+              key={item.sourceId} href={ferrataHref(item.slug)} name={item.name}
+              kind={item.kind==='equipped_trail'?'SENTIERO ATTREZZATO · G2':'VIA FERRATA · G2'}
+              grade={item.facts.originalGrade} meta="Posizione documentata · dossier storico"
+              summary={item.editorial.summary}/>)}
+            {routeMatches.slice(0,Math.max(0,limit-matches.length-visibleReviewed.length)).map(item=>{
+              const category=routePresentationCategory(item);
+              return <FerrataIndexCard key={'route:'+item.slug}
+                href={routeDetailHref(item.slug,item.source)} name={item.name}
+                kind={category.evidence==='inferred'?'TIPOLOGIA DA VERIFICARE · TRACCIA':category.kind==='attrezzato'?'SENTIERO ATTREZZATO · TRACCIA':'FERRATA · TRACCIA'}
+                grade={item.viaFerrataScale||item.caiDifficulty}
+                meta="Traccia nel catalogo Sentieri · geometria disponibile"
+                summary={item.description?.trim()||ferrataRouteNarrative(item)}
+                stats={[{label:'Traccia · km',value:formatted(item.distanceM/1000,1)},
+                  {label:'Salita · m',value:item.elevationAvailable===false?'n.d.':'+'+formatted(item.gainM)}]}/>;
+            })}
+          </ul>
+          {resultCount>shownCount&&<button type="button" className="cb-explore-more"
+            onClick={()=>setLimit(current=>current+48)}>
+            Mostra altri {Math.min(48,resultCount-shownCount)} elementi ↓
+          </button>}
+          <section className="cb-ferrata-source-census cb-location-section" aria-label="Documenti Cortina non riconciliati">
+            <DetailSectionHeading kicker="ARCHIVIO DOCUMENTALE · G0" title="Fonti Cortina da riconciliare"
+              description="26 articoli storici consultabili, ma non altrettante nuove ferrate certificate. Senza coordinate verificate non compaiono sulla mappa né nella sitemap."/>
+            <ul className="cb-explore-grid cb-ferrata-index-grid">
+              {sourceMatches.map(item=><FerrataIndexCard key={item.id}
+                href={cortinaSourceHref(item.slug)} name={item.name}
+                kind={item.tourKind==='equipped_trail_g0'?'SENTIERO ATTREZZATO · FONTE G0':'DOCUMENTO DI FONTE · G0'}
+                grade={null} meta={item.sourceDifficulty+' · Cortina Marketing'}
+                summary={'Durata giro: '+Math.floor(item.durationMin!/60)+' h '+String(item.durationMin!%60).padStart(2,'0')+
+                  ' min'+(item.startAsText?' · Partenza dichiarata: '+item.startAsText:'')}/>)}
+            </ul>
+          </section>
+          <p className="cb-explore-source">
+            I dossier G2 e le tracce cartografiche restano entità distinte finché un'identità condivisa non sia verificata.
+            Una traccia non certifica attrezzatura, accesso o condizioni attuali. Le immagini illustrative non sono foto della ferrata.
+          </p>
         </section>
-        <section className="cb-ferrata-map" aria-label="Mappa dei riferimenti della fonte">
-          <MapContextLabel kicker="CARTOGRAFIA · PUNTI DI FONTE" title="Ferrate documentate"/>
-          <button className="cb-ferrata-osm-source-toggle" type="button"
-            aria-pressed={showOsmSource} onClick={()=>setShowOsmSource(value=>!value)}>
-            {showOsmSource?'Nascondi':'Mostra'} tratti attrezzati mappati in OSM · G0 ({formatted(1243)})
-          </button>
-          {osmLoading&&<p className="cb-location-muted-note">Caricamento delle linee originali OSM…</p>}
-          {osmError&&<p className="cb-location-muted-note" role="alert">L'overlay OSM non è disponibile; le schede ufficiali restano consultabili.</p>}
+        <section className="cb-explore-map-panel cb-ferrata-map-panel" aria-label="Mappa ferrate e sentieri attrezzati">
           <AlpineAtlasMap places={EMPTY_PLACES} kind="borgo" naturalPoints={points}
             naturalSourceLines={showOsmSource?osmSourceLines:[]}
             fitNaturalSourceLines={showOsmSource}
             onNaturalSourceLineSelect={line=>{
               const match=/^osm:way:([1-9][0-9]*)$/.exec(line.slug);
-              if(match)window.open('https://www.openstreetmap.org/way/'+match[1],
-                '_blank','noopener,noreferrer');
+              if(match)window.open('https://www.openstreetmap.org/way/'+match[1],'_blank','noopener,noreferrer');
             }}
-            onNaturalSelect={p=>window.location.assign(ferrataHref(p.slug))}
-            height={430} caption="Punti delle schede ufficiali e tratti OSM G0 opzionali"/>
-          <p className="cb-location-muted-note">I marker sono riferimenti dei tour ufficiali, non attacchi. {showOsmSource
-            ?'Le linee tratteggiate sono singole way OSM originali, talvolta disconnesse o non identificate: non sono ferrate complete, ingressi o percorsi da seguire. Clicca una linea per consultare il contributo OSM.':'Attiva l’overlay per consultare separatamente i tratti OSM sorgente.'} © OpenStreetMap contributors · ODbL.</p>
+            onNaturalSelect={p=>mapSelect(p.slug)}
+            height="100%" caption="Riferimenti di fonte e tracce catalogate: non indicano necessariamente l'attacco"/>
+          <div className="cb-ferrata-map-tools">
+            <MapContextLabel kicker="CARTOGRAFIA / FERRATE" title="Esplora sul territorio"
+              detail={number(points.length)+' punti catalogati'}/>
+            <button className="cb-ferrata-osm-source-toggle" type="button"
+              aria-pressed={showOsmSource} onClick={()=>setShowOsmSource(value=>!value)}>
+              {showOsmSource?'Nascondi':'Mostra'} i tratti OSM di fonte · G0
+            </button>
+            {osmLoading&&<p>Caricamento segmenti OSM…</p>}
+            {osmError&&<p role="alert">Overlay OSM non disponibile.</p>}
+          </div>
         </section>
-      </div>
-    </main>
+        <AtlasIndexMobileSwitch mobileTab={mobileTab} onChange={setMobileTab}/>
+      </AtlasIndexWorkspace>
+    </div>
     <SiteFooter/>
   </div>;
 }
