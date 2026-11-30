@@ -224,6 +224,7 @@ export function NaturalFeaturePage(){
            <AlpineAtlasMap places={NO_ALPINE_PLACES} kind="borgo"
              naturalPoints={features.map(f=>({slug:f.slug,name:f.name,
                lat:f.geo.point.lat,lng:f.geo.point.lng,subtype:f.subtype}))}
+             naturalPreviewHref={point=>naturalPassUrl(point.slug)}
              height={350} caption="Passi e valichi alpini"/>
          </section>}
          <div className="cb-atlas-toolbar">
