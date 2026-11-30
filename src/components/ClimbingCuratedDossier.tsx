@@ -107,6 +107,8 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo}:P
   const [sidebarMode,setSidebarMode]=useState<'map'|'topos'>('map');
   const [authOpen,setAuthOpen]=useState(false);
   const sidebarRef=useRef<HTMLDivElement>(null);
+  const manuallySelectedSidebarRef=useRef(false);
+  const selectedDossierRef=useRef(selected.id);
   // Direction-aware sticky navigation (like a tall social sidebar).
   // On scroll down the pane yields only the portion outside the viewport;
   // on scroll up it slides back to expose the map/photo switch immediately.
@@ -158,7 +160,16 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo}:P
   const photoRouteCount=photoTopos.reduce((n,photo)=>n+photo.routes.length,0);
   // Once the approved catalog loads, immediately show the photographic lines.
   // Never leave the photo gallery hidden underneath a viewport-height map.
-  useEffect(()=>{setSidebarMode(photoTopos.length?'topos':'map');},[selected.id,photoTopos.length]);
+  useEffect(()=>{
+    // Late loading of approved topo metadata must not undo the user's explicit
+    // "Mappa satellitare" / "Foto e vie" selection.
+    if(selectedDossierRef.current!==selected.id){
+      selectedDossierRef.current=selected.id;
+      manuallySelectedSidebarRef.current=false;
+    }
+    if(!manuallySelectedSidebarRef.current)
+      setSidebarMode(photoTopos.length?'topos':'map');
+  },[selected.id,photoTopos.length]);
   const topoRouteIds=useMemo(()=>new Set(photoTopos.flatMap(photo=>photo.routes.map(route=>route.curatedRouteId))),[photoTopos]);
   const heroPhoto=photoTopos[0]?.commonsFile;
   useEffect(()=>setHeroImageBroken(false),[heroPhoto]);
@@ -216,11 +227,11 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo}:P
           <p>Seleziona direttamente una linea sulla foto per leggerne nome, grado e scheda.</p>
           <div className="cb-climb-sidebar-tabs" role="tablist" aria-label="Vista della parete">
             <button type="button" role="tab" aria-controls="cb-climb-topo-panel"
-              aria-selected={sidebarMode==='topos'} onClick={()=>setSidebarMode('topos')}>
+              aria-selected={sidebarMode==='topos'} onClick={()=>{manuallySelectedSidebarRef.current=true;setSidebarMode('topos');}}>
               <FaIcon name="mountain" size={15}/> Foto e vie ({fmt(photoRouteCount)})
             </button>
             <button type="button" role="tab" aria-controls="cb-climb-map-panel"
-              aria-selected={sidebarMode==='map'} onClick={()=>setSidebarMode('map')}>
+              aria-selected={sidebarMode==='map'} onClick={()=>{manuallySelectedSidebarRef.current=true;setSidebarMode('map');}}>
               <FaIcon name="compass" size={15}/> Mappa satellitare
             </button>
           </div>
