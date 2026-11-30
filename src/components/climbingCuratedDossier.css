@@ -73,7 +73,11 @@
 /* Layout shared with all DetailLayout dossiers. No second grid or nested
    scroll container: the document itself is the sole vertical scroller. */
 .cb-climb-dossier-g1 .cb-location-sidebar{
-  position:relative;top:auto;align-self:stretch;
+  /* When the photo is taller than the viewport, anchor its bottom on the way
+     down. Reversing the scroll reveals the switch without an inner scrollbar. */
+  position:sticky;
+  top:var(--cb-climb-sticky-top, 82px);
+  align-self:start;
   width:100%;height:auto;min-height:0;overflow:visible;background:#f7f8f4;
 }
 .cb-climb-dossier-g1 .cb-climb-map-column{
@@ -143,3 +147,8 @@
 .cb-climb-tick:focus-visible{outline:3px solid #a8c9ad;outline-offset:2px}
 .cb-climb-tick[aria-busy=true]{cursor:wait;opacity:.65}
 @media(max-width:520px){.cb-climb-route-row-meta{gap:6px}.cb-climb-tick{min-height:38px}}
+
+/* Link hover and keyboard focus should stay obvious without duplicating the route list. */
+.cb-climb-route-row:focus-within,.cb-climb-route-row:hover{background:#f7f9ed}
+.cb-climb-route-row a:focus-visible,.cb-climb-sector-topo-link:focus-visible{outline:2px solid #1f6543;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.cb-climb-dossier-g1 .cb-location-sidebar{scroll-behavior:auto}}

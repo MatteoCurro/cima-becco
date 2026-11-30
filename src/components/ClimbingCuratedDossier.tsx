@@ -1,4 +1,4 @@
-import {useEffect,useMemo,useState} from 'react';
+import {useEffect,useMemo,useRef,useState} from 'react';
 import {DetailLayout,DetailMetrics,DetailFacts,DetailSectionHeading} from './DetailPrimitives';
 import {DetailJumpNav} from './DetailJumpNav';
 import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
@@ -106,6 +106,44 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo}:P
   const [heroImageBroken,setHeroImageBroken]=useState(false);
   const [sidebarMode,setSidebarMode]=useState<'map'|'topos'>('map');
   const [authOpen,setAuthOpen]=useState(false);
+  const sidebarRef=useRef<HTMLDivElement>(null);
+  // Direction-aware sticky navigation (like a tall social sidebar).
+  // On scroll down the pane yields only the portion outside the viewport;
+  // on scroll up it slides back to expose the map/photo switch immediately.
+  useEffect(()=>{
+    const node=sidebarRef.current;
+    const aside=node?.parentElement;
+    if(!node||!aside)return;
+    const topLimit=82;
+    let stickyTop=topLimit;
+    let previousScroll=window.scrollY;
+    const lowerBound=()=>Math.min(topLimit,
+      window.innerHeight-node.getBoundingClientRect().height-16);
+    const paint=()=>aside.style.setProperty('--cb-climb-sticky-top',stickyTop+'px');
+    const update=()=>{
+      stickyTop=Math.max(lowerBound(),Math.min(topLimit,stickyTop));
+      paint();
+    };
+    const scroll=()=>{
+      const current=window.scrollY;
+      const delta=current-previousScroll;
+      previousScroll=current;
+      if(window.innerWidth<=900)return;
+      stickyTop=Math.max(lowerBound(),Math.min(topLimit,stickyTop-delta));
+      paint();
+    };
+    const observer=typeof ResizeObserver==='undefined'?null:new ResizeObserver(update);
+    observer?.observe(node);
+    window.addEventListener('scroll',scroll,{passive:true});
+    window.addEventListener('resize',update);
+    update();
+    return()=>{
+      observer?.disconnect();
+      window.removeEventListener('scroll',scroll);
+      window.removeEventListener('resize',update);
+      aside.style.removeProperty('--cb-climb-sticky-top');
+    };
+  },[]);
   const byId=useMemo(()=>new Map(catalog.records.map(r=>[r.id,r])),[catalog.records]);
   const link=links.byRecord.get(selected.id);
   const site=link?byId.get(link.siteId):undefined;
@@ -149,11 +187,13 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo}:P
   const sectorZones=useMemo(()=>{
     const positions:VerifiedRoutePoint[]=geoPoints.filter(p=>p.sectorId)
       .map(p=>({routeId:p.routeId,sectorId:p.sectorId!,lat:p.lat,lng:p.lng,verified:true}));
-    return sectors.flatMap((sector,i)=>{
+    const mapSectors=(selected.kind==='sector'||selected.kind==='subsector')
+      ?[selected,...sectors]:sectors;
+    return mapSectors.flatMap((sector,i)=>{
       const shape=verifiedSectorEnvelope(sector.id,sector.name,positions,sectorColor(i));
       return shape?[shape]:[];
     });
-  },[geoPoints,sectors]);
+  },[geoPoints,sectors,selected]);
   const sitePoint=site?.point?{lat:site.point.lat,lng:site.point.lon}:null;
   const nearby=useClimbingSurroundings(sitePoint);
   const mappedFocus=independentlyMapped(selected)&&selected.point
@@ -169,11 +209,11 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo}:P
     <DetailLayout backHref="/falesie/" backLabel="Tutte le falesie"
       sidebarLabel={'Mappa e topo di '+selected.name}
       className="cb-climb-detail-layout"
-      sidebar={<div className="cb-climb-map-column" id="cb-climb-map">
+      sidebar={<div className="cb-climb-map-column" id="cb-climb-map" ref={sidebarRef}>
         {photoTopos.length>0&&<div className="cb-climb-sidebar-header">
           <span className="cb-climb-label">FALESIA / VIE SULLA ROCCIA</span>
           <strong>{fmt(photoRouteCount)} linee tracciate sulle fotografie</strong>
-          <p>Le vie sono disegnate sulla parete: seleziona un nome per evidenziare il tracciato.</p>
+          <p>Seleziona direttamente una linea sulla foto per leggerne nome, grado e scheda.</p>
           <div className="cb-climb-sidebar-tabs" role="tablist" aria-label="Vista della parete">
             <button type="button" role="tab" aria-controls="cb-climb-topo-panel"
               aria-selected={sidebarMode==='topos'} onClick={()=>setSidebarMode('topos')}>

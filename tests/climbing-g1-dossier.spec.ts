@@ -72,7 +72,14 @@ test('G1 photographed lines appear only for approved Commons evidence',async({pa
   await expect(gallery.locator('svg.cb-photo-topo-overlay line').first()).toBeAttached();
   await expect(gallery.getByRole('link',{name:photo.media.author}).first()).toBeVisible();
   await expect(gallery.getByRole('link',{name:photo.media.license}).first()).toBeVisible();
-  await expect(gallery.locator('.cb-photo-topo-routes button').filter({hasText:route.name}).first()).toBeVisible();
+  await expect(gallery.locator('polyline[role="button"]').first()).toBeAttached();
+  // The SVG draws the selected path last to keep it on top: DOM order is
+  // intentionally different from the manifest order. Select the named route.
+  const targetLine=gallery.getByRole('button',{name:'Seleziona '+route.name+
+    (route.gradeReported?' '+route.gradeReported:'')});
+  await expect(targetLine).toBeAttached();
+  await targetLine.dispatchEvent('click');
+  await expect(gallery.locator('.cb-photo-topo-tip')).toContainText(route.name);
 });
 test('phone widths do not clip the map and topo column or overflow route names',async({page})=>{
   const target:any=release.records.find((r:any)=>r.kind==='site'&&r.name==='Sass De Stria')??site;
@@ -186,10 +193,10 @@ test('anonymous readers can see verified topos but cannot save ascent or edit a 
   await expect(tick).toBeVisible();
   const authoring=page.locator('.cb-climb-authoring-toggle').first();
   await expect(authoring).toBeVisible();
-  await expect(authoring).toContainText('Disegna o correggi una linea');
+  await expect(authoring).toContainText('Disegna una via');
   await authoring.click();
   await expect(page.getByRole('dialog')).toBeVisible();
-  await expect(page.locator('.cb-climb-authoring-body')).toHaveCount(0);
+  await expect(page.locator('.cb-photo-topo-inline-editor')).toHaveCount(0);
 });
 
 test('approved OSM route nodes appear in satellite map with organic sector group when available',async({page})=>{
@@ -210,4 +217,46 @@ test('approved OSM route nodes appear in satellite map with organic sector group
   await expect(page.locator('.cb-climb-map-note')).toContainText('punti di vie da nodi OSM');
   const map=page.locator('.cb-climb-map-frame .maplibregl-canvas').first();
   await expect(map).toBeVisible();
+});
+
+test('G1 sector dossier itself has mapped OSM route points (not only the parent site)',async({page})=>{
+  const path='public/data/atlas/climbing-route-osm-verified-points-v1.json';
+  test.skip(!existsSync(path),'No reviewed route coordinates');
+  const geo=JSON.parse(readFileSync(path,'utf8'));
+  const bySector=new Map<string,any[]>();
+  for(const p of geo.points??[]){if(!p.sectorId)continue;
+    const a=bySector.get(p.sectorId)??[];a.push(p);bySector.set(p.sectorId,a);}
+  const selected=[...bySector.entries()].find(([,pts])=>pts.length>=3&&
+    new Set(pts.map(p=>p.lat+','+p.lng)).size>=3);
+  test.skip(!selected,'No mapped sector');
+  const url=get(selected![0]);
+  test.skip(!url,'No G1 sector permalink');
+  await page.goto(url!);
+  const tab=page.getByRole('tab',{name:/Mappa satellitare/});
+  if(await tab.count())await tab.click();
+  await expect(page.locator('.cb-climb-map-note')).toContainText('punti di vie da nodi OSM');
+  await expect(page.locator('.cb-climb-map-frame .maplibregl-canvas')).toBeVisible();
+});
+
+test('index shows reviewed photo previews and loads falesie progressively',async({page})=>{
+  await mockApprovedPhotos(page);
+  await page.goto('/falesie/');
+  await expect(page.locator('.cb-curated-site').first()).toBeVisible();
+  const n=await page.locator('.cb-curated-site').count();
+  expect(n).toBeLessThanOrEqual(16);
+  if(approved?.photos?.length){
+    const photo=approved.photos[0];
+    const siteId=links.byRecord.get(photo.routes[0].curatedRouteId)?.siteId;
+    if(siteId){
+      const input=page.locator('.cb-curated-search input');
+      const s=release.records.find((r:any)=>r.id===siteId);
+      if(s){await input.fill(s.name);
+        await expect(page.locator('.cb-curated-site-photo img').first()).toBeVisible();
+      }
+    }
+  }
+  await page.locator('.cb-curated-search input').fill('');
+  const button=page.getByRole('button',{name:/Carica altre falesie/});
+  if(await button.count()){await button.click();
+    expect(await page.locator('.cb-curated-site').count()).toBeGreaterThan(n);}
 });

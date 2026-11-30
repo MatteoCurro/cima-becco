@@ -6,7 +6,7 @@ import {ExploreNavigation} from './ExploreNavigation';
 import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
 import {ClimbingCuratedDossier} from './ClimbingCuratedDossier';
 import {buildClimbingPermalinks} from '../lib/climbingPermalinks.mjs';
-import {loadApprovedTopos,type ApprovedTopoCatalog} from '../lib/climbingPhotoTopos';
+import {loadApprovedTopos,commonsPhotoSrc,type ApprovedTopoCatalog} from '../lib/climbingPhotoTopos';
 import {loadClimbingRouteGeo,type VerifiedClimbingRouteGeoCatalog} from '../lib/climbingRouteGeo';
 import './climbingCurated.css';
 
@@ -21,6 +21,7 @@ export function ClimbingCuratedPage(){
   const [search,setSearch]=useState('');
   const [expanded,setExpanded]=useState<string|null>(null);
   const [routeLimit,setRouteLimit]=useState(80);
+  const [siteLimit,setSiteLimit]=useState(16);
   const [topos,setTopos]=useState<ApprovedTopoCatalog|null>(null);
   const [routeGeo,setRouteGeo]=useState<VerifiedClimbingRouteGeoCatalog|null>(null);
   const params=new URLSearchParams(window.location.search);
@@ -73,6 +74,40 @@ export function ClimbingCuratedPage(){
   const filteredRoutes=useMemo(()=>routes.filter(r=>
     !needle||searchText(r).includes(needle)||
     (r.parentId?searchText(byId.get(r.parentId)??r).includes(needle):false)),[routes,needle,byId]);
+  // Group once: the original full-list rendering scanned every route per site.
+  const routesBySite=useMemo(()=>{
+    const grouped=new Map<string,CuratedClimbingRow[]>();
+    for(const r of routes){const id=descendants.get(r.id);if(!id)continue;
+      const group=grouped.get(id)??[];group.push(r);grouped.set(id,group);}
+    return grouped;
+  },[routes,descendants]);
+  const filteredBySite=useMemo(()=>{
+    const grouped=new Map<string,CuratedClimbingRow[]>();
+    for(const r of filteredRoutes){const id=descendants.get(r.id);if(!id)continue;
+      const group=grouped.get(id)??[];group.push(r);grouped.set(id,group);}
+    return grouped;
+  },[filteredRoutes,descendants]);
+  const sectorsBySite=useMemo(()=>{
+    const grouped=new Map<string,CuratedClimbingRow[]>();
+    for(const r of rows){if(r.kind!=='sector'&&r.kind!=='subsector')continue;
+      const id=descendants.get(r.id);if(!id)continue;
+      const group=grouped.get(id)??[];group.push(r);grouped.set(id,group);}
+    return grouped;
+  },[rows,descendants]);
+  const photoBySite=useMemo(()=>{
+    const grouped=new Map<string,ApprovedTopoCatalog['photos'][number]>();
+    for(const photo of topos?.photos??[]){
+      const id=descendants.get(photo.routes[0]?.curatedRouteId??'');
+      if(id&&!grouped.has(id))grouped.set(id,photo);
+    }
+    return grouped;
+  },[topos,descendants]);
+  const filteredSites=useMemo(()=>sites.filter(site=>!needle||
+    searchText(site).includes(needle)||
+    (filteredBySite.get(site.id)?.length??0)>0||
+    (sectorsBySite.get(site.id)??[]).some(sector=>searchText(sector).includes(needle))),
+    [sites,needle,filteredBySite,sectorsBySite]);
+  const visibleSites=filteredSites.slice(0,siteLimit);
   const path=window.location.pathname.replace(/\/{2,}/g,'/');
   const pathEntry=links.byPath.get(path);
   const selected=requested?byId.get(requested):pathEntry?byId.get(pathEntry.id):undefined;
@@ -112,25 +147,38 @@ export function ClimbingCuratedPage(){
         <div className="cb-curated-layout">
           <section className="cb-curated-list" aria-label="Falesie e vie pubblicate">
             <label className="cb-curated-search">
-              Cerca tra le vie verificate
+              Cerca falesie, settori e vie
               <input type="search" placeholder="Nome via o settore…" value={search}
-                onChange={event=>{setSearch(event.target.value);setRouteLimit(80);}}/>
+                onChange={event=>{setSearch(event.target.value);setRouteLimit(80);setSiteLimit(16);}}/>
             </label>
-            {sites.map(site=>{
-              const sectors=rows.filter(r=>(r.kind==='sector'||r.kind==='subsector')&&descendants.get(r.id)===site.id);
-              const siteRoutes=filteredRoutes.filter(r=>descendants.get(r.id)===site.id);
-              if(needle&&!searchText(site).includes(needle)&&!siteRoutes.length&&
-                 !sectors.some(r=>searchText(r).includes(needle)))return null;
+            <p className="cb-curated-result-count" role="status">{count(visibleSites.length)} di {count(filteredSites.length)} falesie</p>
+            {visibleSites.map(site=>{
+              const sectors=sectorsBySite.get(site.id)??[];
+              const siteRoutes=needle&&searchText(site).includes(needle)
+                ?(routesBySite.get(site.id)??[]):(filteredBySite.get(site.id)??[]);
+              const sitePhoto=photoBySite.get(site.id);
               return <article className="cb-curated-site" key={site.id}>
-                <div className="cb-curated-site-head"><span>FALESIA · G1</span><h2><a href={href(site.id)}>{site.name}</a></h2>
-                  <p>{count(sectors.length)} settori · {count(routes.filter(r=>descendants.get(r.id)===site.id).length)} vie individuali</p>
-                  {site.rockTypeReported&&<p className="cb-curated-rock"><strong>Roccia:</strong> {site.rockTypeReported}</p>}
+                <div className="cb-curated-site-summary">
+                  <div className="cb-curated-site-head"><span>FALESIA · G1</span>
+                    <h2><a href={href(site.id)}>{site.name}</a></h2>
+                    <p>{count(sectors.length)} settori · {count((routesBySite.get(site.id)??[]).length)} vie individuali</p>
+                    {site.rockTypeReported&&<p className="cb-curated-rock"><strong>Roccia:</strong> {site.rockTypeReported}</p>}
+                  </div>
+                  {sitePhoto&&<figure className="cb-curated-site-photo">
+                    <a href={href(site.id)} aria-label={'Apri le vie fotografate di '+site.name}>
+                      <img src={commonsPhotoSrc(sitePhoto.commonsFile,480)} loading="lazy" decoding="async"
+                        alt={'Parete di '+site.name+' con '+sitePhoto.routes.length+' vie tracciate'}/>
+                      <span>{sitePhoto.routes.length} vie in foto</span>
+                    </a>
+                    <figcaption>Foto: <a href={sitePhoto.media.sourcePageUrl} target="_blank"
+                      rel="noopener noreferrer">{sitePhoto.media.author}</a> · {sitePhoto.media.license}</figcaption>
+                  </figure>}
                 </div>
                 <h3>Settori</h3>
                 <div className="cb-curated-sectors">
                   {sectors.map(sector=>{
                     const sectorRoutes=siteRoutes.filter(r=>r.parentId===sector.id);
-                    const allCount=routes.filter(r=>r.parentId===sector.id).length;
+                    const allCount=(routesBySite.get(site.id)??[]).filter(r=>r.parentId===sector.id).length;
                     const opened=expanded===sector.id||Boolean(needle&&sectorRoutes.length);
                     return <section key={sector.id} className="cb-curated-sector">
                       <button type="button" aria-expanded={opened}
@@ -161,7 +209,9 @@ export function ClimbingCuratedPage(){
                 </div>}
               </article>;
             })}
-            {filteredRoutes.length===0&&<p className="cb-curated-empty">Nessuna via corrisponde alla ricerca.</p>}
+            {filteredSites.length===0&&<p className="cb-curated-empty">Nessuna falesia, settore o via corrisponde alla ricerca.</p>}
+            {siteLimit<filteredSites.length&&<button className="cb-curated-loadmore" type="button"
+              onClick={()=>setSiteLimit(n=>n+16)}>Carica altre falesie ({count(filteredSites.length-siteLimit)} rimanenti)</button>}
             <p className="cb-curated-credits">I gradi provengono dalla fonte e non costituiscono una valutazione della sicurezza. I crediti sono raccolti nella pagina <a href={import.meta.env.BASE_URL+'fonti-e-crediti/'}>Fonti e crediti</a>. Le schede con dati incerti rimangono escluse dal catalogo.</p>
           </section>
           <section className="cb-curated-map" aria-label="Mappa delle falesie">
