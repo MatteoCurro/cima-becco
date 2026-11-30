@@ -1,0 +1,66 @@
+name: Archive immutable crag.guide Italy root source index (not public build)
+on:
+  push:
+    branches: [audit/climbing-osm-national-source-gap-20261129]
+    paths:
+      - .github/workflows/archive-cragguide-national-source-index-v1.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: archive-cragguide-root-index-20261129
+  cancel-in-progress: false
+
+jobs:
+  archive-once:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recover source index artifact before expiration 13 Dec 2026
+        run: |
+          set -euo pipefail
+          mkdir -p build/cragguide-original-index source-archives
+          gh run download 46283700547 --repo "$GITHUB_REPOSITORY" \
+            --name climbing-adaptive-site-dryrun-g0 \
+            --dir build/cragguide-original-index
+          test -s build/cragguide-original-index/external-crag-locations.json
+      - name: Validate original 2460-root snapshot and seal SHA256
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          p=Path('build/cragguide-original-index/external-crag-locations.json')
+          d=json.loads(p.read_text(encoding='utf-8'))
+          rows=d.get('siteRecords')
+          assert d['schema']=='cimabecco.external-crag-location-inventory.g0.v1'
+          assert len(rows)==2460 and d['sourceAudit']['indexCensusLinks']==2460
+          assert len({r['sourceUrl'] for r in rows})==2460
+          assert all(r['sourceUrl'].startswith('https://crag.guide/crags/') for r in rows)
+          destination=Path('source-archives/cragguide-italy-roots-g0-20261129.json')
+          destination.write_bytes(p.read_bytes())
+          digest=hashlib.sha256(p.read_bytes()).hexdigest()
+          metadata={'schema':'cimabecco.cragguide-national-root-index-archive.v1',
+                    'source':'crag.guide','roots':2460,'sourceRunId':46283700547,
+                    'sourceArtifact':'climbing-adaptive-site-dryrun-g0',
+                    'sha256':digest,'path':str(destination),
+                    'containsPrivateReviewData':False,'publicSiteAsset':False}
+          Path('source-archives/cragguide-italy-roots-g0-20261129.meta.json').write_text(
+            json.dumps(metadata,sort_keys=True,indent=2)+'\n',encoding='utf-8')
+          print('NATIONAL_SOURCE_ARCHIVED',len(rows),digest)
+          PY
+      - name: Commit source-only index to durable repo archive, not Pages
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add source-archives/cragguide-italy-roots-g0-20261129.json source-archives/cragguide-italy-roots-g0-20261129.meta.json
+          if git diff --cached --quiet; then echo 'Root index already archived'; exit 0; fi
+          git commit -m 'data(climbing): archive original 2460-root index and checksum before expiry'
+          git push origin HEAD:audit/climbing-osm-national-source-gap-20261129
