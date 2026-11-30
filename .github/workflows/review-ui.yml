@@ -10,6 +10,7 @@ on:
       - 'scripts/**'
       - 'tests/**'
       - 'public/data/alpine-places.json'
+      - 'public/data/atlas/climbing-photo-topos-approved-v1.json'
       - '.github/workflows/review-ui.yml'
   push:
     branches:
