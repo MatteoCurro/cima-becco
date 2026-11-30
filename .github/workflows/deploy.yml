@@ -38,6 +38,18 @@ jobs:
           cache: npm
 
       - run: npm ci
+      - name: Verifica configurazione Mapbox senza stampare il token
+        env:
+          MAPBOX_PUBLIC_TOKEN: ${{ vars.CIMABECCO_MAPBOX_ACCESS_TOKEN }}
+        run: |
+          node - <<'NODE'
+          const token = String(process.env.MAPBOX_PUBLIC_TOKEN || '').trim();
+          if (token.startsWith('pk.') && token.length > 10) {
+            console.log('Mapbox: token pubblico pk. presente nelle repository variables.');
+          } else {
+            console.log('::warning::Mapbox: token pubblico pk. non configurato; il sito userà il fallback 2D.');
+          }
+          NODE
       - run: npm run typecheck
       - name: Site address
         id: site
