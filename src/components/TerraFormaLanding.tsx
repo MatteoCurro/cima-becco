@@ -4,6 +4,7 @@ import {useEffect,useMemo,useState} from 'react';
 import {SiteHeader} from './SiteChrome';
 import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
 import {loadRouteBySlug} from '../lib/routeTiles';
+import {hasMapboxTiles} from '../map/mountainBasemap';
 import {DATA_BASE} from '../lib/venues';
 import {validHomeEditorialFeed,homeTerritoryForDay,romeDay,
   type HomeEditorialFeed,type HomeEditorialPlace} from '../lib/homeEditorial';
@@ -43,7 +44,7 @@ export function TerraFormaLanding({routes}:{routes:Route[]}){
  const [feed,setFeed]=useState<HomeEditorialFeed|null>(null);
  const [loaded,setLoaded]=useState(false);
  const [focusRoute,setFocusRoute]=useState<Route|null>(null);
- const [pitch3d,setPitch3d]=useState(true);
+ const [pitch3d,setPitch3d]=useState(hasMapboxTiles);
  const [hovered,setHovered]=useState<string|null>(null);
  const [camera,setCamera]=useState<{lat:number;lng:number}|null>(null);
  const [weather,setWeather]=useState<{temp:number;label:string}|null>(null);
@@ -161,6 +162,7 @@ export function TerraFormaLanding({routes}:{routes:Route[]}){
        <span className="mapEyebrow">TERRITORIO / {pitch3d?'3D':'2D'}</span>
        <div className="mapTopActions"><div className="pillSwitch" role="group" aria-label="Proiezione">
          <button type="button" className={pitch3d?'active':''} aria-pressed={pitch3d}
+           disabled={!hasMapboxTiles} title={!hasMapboxTiles?'Configura il token pubblico Mapbox per il rilievo DEM 3D':'Attiva il terreno 3D'}
            onClick={()=>setPitch3d(true)}>3D</button>
          <button type="button" className={!pitch3d?'active':''} aria-pressed={!pitch3d}
            onClick={()=>setPitch3d(false)}>2D</button>
