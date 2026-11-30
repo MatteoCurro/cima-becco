@@ -120,6 +120,9 @@ interface Props {
   initialPointZoom?:number;
   /** Override only this map's initial base style; other Atlas maps keep user preference. */
   initialBasemap?:MountainBasemap;
+  /** Home 3D only; indexes and dossiers remain 2D by default. */
+  pitch?:number;
+  onCameraSettled?:(center:{lat:number;lng:number})=>void;
   /** A list-hover interaction never manufactures a GPS position. */
   highlightedNaturalSlug?:string|null;
   onNaturalSelect?:(place:NaturalMapPoint)=>void;
@@ -166,9 +169,11 @@ function navigateToFrame(map:MapLibreMap,frame:AtlasCameraFrame,resetZoom=false)
     map.fitBounds(frame.bounds,{padding:frame.padding,maxZoom:frame.maxZoom,duration:400});
   }
 }
-export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,contextualPoints=NO_NATURAL_POINTS,illustrativeRegions=NO_SECTOR_REGIONS,climbingApproaches=NO_CLIMBING_APPROACHES,naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,maxFitNaturalZoom=14,initialPointZoom=13,onNaturalSelect,onNaturalHover,onCoordinatePick,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=NO_WATER,selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap=preferredBasemap(),highlightedNaturalSlug=null}:Props) {
+export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,contextualPoints=NO_NATURAL_POINTS,illustrativeRegions=NO_SECTOR_REGIONS,climbingApproaches=NO_CLIMBING_APPROACHES,naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,maxFitNaturalZoom=14,initialPointZoom=13,onNaturalSelect,onNaturalHover,onCoordinatePick,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=NO_WATER,selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap=preferredBasemap(),pitch=0,onCameraSettled,highlightedNaturalSlug=null}:Props) {
   const container=useRef<HTMLDivElement>(null);
   const mapRef=useRef<MapLibreMap | null>(null);
+  const cameraSettledRef=useRef(onCameraSettled);
+  cameraSettledRef.current=onCameraSettled;
   const onSelectRef=useRef(onSelect);
   onSelectRef.current=onSelect;
   const placesRef=useRef(places);
@@ -229,7 +234,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
         container:container.current,style:MAP_STYLE_URL,
         center:selected?[selected.lng,selected.lat]:selectedPoint?[selectedPoint.lng,selectedPoint.lat]:[12.05,46.62],
         zoom:selected||selectedPoint?initialPointZoom:8.6,minZoom:4,attributionControl:{compact:false},
-        pitch:0, // A reliable 2D base for touch screens and lower-power GPUs.
+        pitch, // 0 in indexes; optionally oblique in the focus home.
       });
     } catch (error) {
       // MapLibre throws on unavailable WebGL. The fallback below uses raster
@@ -245,6 +250,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
     });
     map.addControl(new MountainBasemapControl(initialBasemap),'top-right');
     map.addControl(new NavigationControl({showCompass:false}),'bottom-right');
+    map.on('moveend',()=>{const center=map.getCenter();cameraSettledRef.current?.({lat:center.lat,lng:center.lng});});
     map.on('click',(event)=>{
       // Only the active editor provides this callback. Regular maps never edit GPS.
       coordinatePickRef.current?.({lat:event.lngLat.lat,lng:event.lngLat.lng});
@@ -646,6 +652,11 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
       if(map.getLayer(id))map.setLayoutProperty(id,'visibility',showWater?'visible':'none');
   },[ready,showWater]);
 
+  useEffect(()=>{
+    const map=mapRef.current;if(!map||!ready)return;
+    if(Math.abs(map.getPitch()-pitch)<.25)return;
+    map.easeTo({pitch,duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:450});
+  },[pitch,ready]);
   const fallbackTarget=selected??selectedPoint??naturalPoints[0]??places[0];
   const fallbackRoutePoint=routes.find(route=>route.coordinates.length)?.coordinates[0];
   const fallbackLat=fallbackTarget?.lat??fallbackRoutePoint?.[1]??46.62;
