@@ -40,8 +40,8 @@ type Props={catalog:CuratedClimbingCatalog;selected:CuratedClimbingRow;links:Lin
   approaches?:ClimbingApproachesCatalog|null;cover?:ApprovedClimbingCover};
 const NO_DETAIL_PLACES:AlpinePlace[]=[];
 /** Compact per-field provenance, not a second bibliography. */
-function ClimbingSourceFact({fact,communityValue,limit}:{
-  fact:ResolvedClimbingFact;communityValue?:string|null;limit?:string;
+function ClimbingSourceFact({fact,communityValue,limit,unit=''}:{
+  fact:ResolvedClimbingFact;communityValue?:string|null;limit?:string;unit?:string;
 }){
   const value=communityValue??fact.value;
   if(value===null)return null;
@@ -53,7 +53,7 @@ function ClimbingSourceFact({fact,communityValue,limit}:{
     fact.source?.sourceProvider==='cragguide'?'CragGuide':
     fact.source?.sourceProvider||'Fonte G1';
   return <span className="cb-climb-fact-provenance">
-    <strong>{String(value)}</strong>
+    <strong>{String(value)}{unit}</strong>
     <small>{origin}{fact.source&&!community?' · '+provider:''}
       {limit?' · '+limit:''}
       {' '}<a href="/fonti-e-crediti/" aria-label="Consulta le fonti e i crediti">Fonti</a>
@@ -277,6 +277,15 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
     [baseSelected,catalog.records]);
   const accessFact=useMemo(()=>resolveCuratedClimbingFact(
     baseSelected,catalog.records,'accessReported'),
+    [baseSelected,catalog.records]);
+  const lengthFact=useMemo(()=>resolveCuratedClimbingFact(
+    baseSelected,catalog.records,'lengthReportedM'),
+    [baseSelected,catalog.records]);
+  const pitchesFact=useMemo(()=>resolveCuratedClimbingFact(
+    baseSelected,catalog.records,'pitchesReported'),
+    [baseSelected,catalog.records]);
+  const boltCountFact=useMemo(()=>resolveCuratedClimbingFact(
+    baseSelected,catalog.records,'boltsCountReported'),
     [baseSelected,catalog.records]);
   const link=links.byRecord.get(selected.id);
   const site=link?byId.get(link.siteId):undefined;
@@ -527,9 +536,22 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
             value:<ClimbingSourceFact fact={rockFact}
               communityValue={reviewedRock!=null?String(reviewedRock):null}/> }]:[]),
           ...(selected.kind==='route'&&selected.gradeReported?[{label:'Grado',value:<Grade value={selected.gradeReported} scale={selected.gradeSystemReported} displayScale={displayScale}/>}]:[]),
-          ...(selected.kind==='route'&&selected.lengthReportedM!=null?[{label:'Lunghezza',value:selected.lengthReportedM+' m'}]:[]),
-          ...(selected.kind==='route'&&selected.pitchesReported!=null?[{label:'Tiri',value:String(selected.pitchesReported)}]:[]),
-          ...(selected.kind==='route'&&selected.boltsCountReported!=null?[{label:'Spit riportati',value:String(selected.boltsCountReported)}]:[]),
+          ...(selected.kind==='route'&&selected.lengthReportedM!=null?[{
+            label:'Lunghezza',value:<ClimbingSourceFact fact={lengthFact} unit=" m"
+              communityValue={approvedState?.facts.lengthReportedM!=null?
+                String(approvedState.facts.lengthReportedM):null}/>,
+          }]:[]),
+          ...(selected.kind==='route'&&selected.pitchesReported!=null?[{
+            label:'Tiri',value:<ClimbingSourceFact fact={pitchesFact}
+              communityValue={approvedState?.facts.pitchesReported!=null?
+                String(approvedState.facts.pitchesReported):null}/>,
+          }]:[]),
+          ...(selected.kind==='route'&&selected.boltsCountReported!=null?[{
+            label:'Spit riportati',value:<ClimbingSourceFact fact={boltCountFact}
+              communityValue={approvedState?.facts.boltsCountReported!=null?
+                String(approvedState.facts.boltsCountReported):null}
+              limit="Non equivale ai rinvii consigliati"/>,
+          }]:[]),
           ...(selected.kind!=='route'&&bolts?[{
             label:boltingFact.status==='inherited_context'?
               'Chiodatura nel contesto della zona':'Chiodatura',
