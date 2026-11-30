@@ -32,11 +32,11 @@ APPROVED_PHOTOS = {
     "Castel Badia - Sonnenburg - Hauptwand.jpg": (
         "cragguide:/crags/castel-badia-sonnenburg", 46.792978, 11.880528, 19324830, 7),
     "Landro Classico - Hexentanz4.jpg": (
-        "cragguide:/crags/landro", 46.625747, 12.224947, 19307265, 7),
+        "cragguide:/crags/landro", 46.625747, 12.224947, 19307265, 2),
     "Passo Falzarego - Sass de Stria.jpg": (
         "cragguide:/crags/sass-de-stria", 46.522919, 12.000222, 19317832, 26),
     "Pietra di Bismantova - Pilone Giallo.jpg": (
-        "cragguide:/crags/pietra-di-bismantova", 44.419983, 10.413375, 18772922, 7),
+        "cragguide:/crags/pietra-di-bismantova", 44.419983, 10.413375, 18772922, 6),
 }
 AUTHOR = "Jvaclavik"
 LICENSE = "CC0-1.0"
@@ -49,6 +49,11 @@ def normalize(name: str) -> str:
     value = unicodedata.normalize("NFKD", name.lower())
     return re.sub(r"[^a-z0-9]", "", "".join(
         ch for ch in value if not unicodedata.combining(ch)))
+
+
+def normalize_grade(grade: str) -> str:
+    """Preserve +/- and every grade modifier. NEVER collapse 6a+ into 6a."""
+    return re.sub(r"\\s+", "", grade.strip().casefold()) if isinstance(grade, str) else ""
 
 
 def km(a: dict, lat: float, lon: float) -> float:
@@ -75,7 +80,7 @@ def build_reviewed_topos(candidates: dict, curated: dict) -> tuple[dict, dict]:
     for row in curated["records"]:
         if row["kind"] == "route":
             routes_by_site[site_of.get(row["id"])][
-                (normalize(row["name"]), normalize(row.get("gradeReported")))].append(row)
+                (normalize(row["name"]), normalize_grade(row.get("gradeReported")))].append(row)
 
     photos = {p["commonsFile"]: p for p in candidates["photos"]}
     approvals = []
@@ -103,7 +108,7 @@ def build_reviewed_topos(candidates: dict, curated: dict) -> tuple[dict, dict]:
             if source.get("sourceParentRelationOsmId") != relation:
                 raise ValueError("OSM photo relation changed: " + filename)
             name, grade = source.get("name"), source.get("gradeReported")
-            matches = routes_by_site[site_id][(normalize(name), normalize(grade))] \
+            matches = routes_by_site[site_id][(normalize(name), normalize_grade(grade))] \
                 if name and grade else []
             if len(matches) != 1:
                 audit["unmatchedRoutePairsHeldInG0"] += 1
@@ -131,7 +136,7 @@ def build_reviewed_topos(candidates: dict, curated: dict) -> tuple[dict, dict]:
         "approvals": approvals,
     }
     result = materialize(candidates, crosswalk, curated)
-    if result["photoCount"] != len(APPROVED_PHOTOS) or result["routeLinksCount"] != 47:
+    if result["photoCount"] != len(APPROVED_PHOTOS) or result["routeLinksCount"] != 41:
         raise ValueError("Unexpected number of approved photo-topo mappings")
     return result, audit
 
