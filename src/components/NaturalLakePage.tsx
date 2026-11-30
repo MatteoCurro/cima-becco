@@ -490,8 +490,8 @@ export function NaturalLakePage(){
     preview?lakeSourceLabel(preview)+' · Censimento':'Laghi e invasi alpini')+' · Cima Becco');
   return <div className="cb-atlas-page">
     <SiteHeader sticky/>
-    <ExploreNavigation active="laghi"/>
-    <main className={slug||identifiedSlug||sourceSlug?'cb-atlas-shell cb-atlas-shell--detail':'cb-atlas-shell'}>
+    <main className={slug||identifiedSlug||sourceSlug?'cb-atlas-shell cb-atlas-shell--detail':'cb-atlas-shell cb-tf-index-root'}>
+      {!slug&&!identifiedSlug&&!sourceSlug&&<ExploreNavigation active="laghi"/>}
       {current?<LakeDetail feature={current}/>:
        identifiedSlug?(g1Detail?<IdentifiedLakeDetail feature={g1Detail}/>:
          loadingIdentified?<div className="cb-atlas-loading">Caricamento della scheda…</div>:
