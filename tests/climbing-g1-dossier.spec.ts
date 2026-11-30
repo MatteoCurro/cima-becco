@@ -60,7 +60,7 @@ test('G1 photographed lines appear only for approved Commons evidence',async({pa
   await expect(gallery.locator('svg.cb-photo-topo-overlay line').first()).toBeAttached();
   await expect(gallery.getByRole('link',{name:photo.media.author}).first()).toBeVisible();
   await expect(gallery.getByRole('link',{name:photo.media.license}).first()).toBeVisible();
-  await expect(gallery.getByRole('button',{name:new RegExp(route.name?.replace(/[.*+?^\${}()|[\\]\\]/g,'\\$&')||'Via')} ).first()).toBeVisible();
+  await expect(gallery.locator('.cb-photo-topo-routes button').filter({hasText:route.name}).first()).toBeVisible();
 });
 test('phone widths do not clip the map and topo column or overflow route names',async({page})=>{
   const target:any=release.records.find((r:any)=>r.kind==='site'&&r.name==='Sass De Stria')??site;
