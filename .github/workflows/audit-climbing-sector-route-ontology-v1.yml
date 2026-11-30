@@ -82,7 +82,7 @@ jobs:
           keep=('schema','inputRecords','approvedCounts','sourceRows',
                 'sectorCounts','sectorSourceMissingCount',
                 'criticalMisclassificationEvidenceCount','sameNameSectorRouteCount',
-                'duplicateNamesWithinSameParent','autoReclassified','publicRecordMutations',
+                'sameNameSectorRouteSingleChildCount','duplicateNamesWithinSameParent','autoReclassified','publicRecordMutations',
                 'draftRowsExported','interpretation')
           safe={k:d[k] for k in keep}
           out=root/'aggregate-summary-only.json'
