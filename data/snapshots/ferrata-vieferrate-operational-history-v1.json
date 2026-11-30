@@ -110,6 +110,24 @@
       "previousPlanning": "Il 29 aprile 2025 è stata ufficializzata la riapertura dopo lavori di consolidamento e monitoraggio. Questa data non certifica le condizioni odierne.",
       "operationalNotice": null,
       "reviewedAt": "2026-11-30T05:44:13.694Z"
+    },
+    {
+      "sourceId": "vieferrate:article:caf3d451754b90555e26",
+      "previousStatus": "review",
+      "previousReason": "Ferrata 30° OSA al Corno Rat: CHIUSA per ordinanza 11/2026 del Comune di Valmadrera dopo smottamento, senza revoca verificata. Non suggerire percorribilità.",
+      "previousEvidence": [
+        "https://organizzazione.cai.it/sez-valmadrera/2026/08/chiusura-ferrata-30-osa-al-corno-rat/"
+      ],
+      "reviewedAt": "2026-11-30T05:47:46.717Z"
+    },
+    {
+      "sourceId": "vieferrate:article:e9daa060b6ee44e0f5f0",
+      "previousStatus": "review",
+      "previousReason": "Sass del Tavarac presso l'Eremo di San Salvatore geolocalizzato, ma il riferimento cartografico dichiara che il sentiero non è più mantenuto; in assenza di notizie affidabili sullo stato delle attrezzature non proporre l'itinerario.",
+      "previousEvidence": [
+        "https://ferrataguide.com/ferrata/Sass_del_Tavarac"
+      ],
+      "reviewedAt": "2026-11-30T05:47:46.717Z"
     }
   ]
 }

@@ -3,7 +3,7 @@
   "releaseChannel": "FERRATA_VIEFERRATE_REVIEWED_G2_V1",
   "isPublished": true,
   "counts": {
-    "informativeG2Published": 84,
+    "informativeG2Published": 86,
     "totalVieFerrateSources": 249
   },
   "entities": [
@@ -6133,6 +6133,79 @@
       "safetyVerified": false
     },
     {
+      "sourceId": "vieferrate:article:e9daa060b6ee44e0f5f0",
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/212-sass-tavarac.html",
+      "checkedAt": "2026-11-30T05:47:46.717Z",
+      "canonicalId": "cb-ferrata-vf-0065",
+      "kind": "ferrata",
+      "slug": "via-ferrata-sass-del-tavarac-erba",
+      "name": "Via ferrata Sass del Tavarac sopra Erba",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/212-sass-tavarac.html",
+          "note": "Relazione VieFerrate.it originale"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Sass_del_Tavarac",
+          "note": "Coordinate della ferrata riportate nella scheda georiferita, non parcheggio"
+        },
+        {
+          "url": "https://www.ravennagravityfighters.com/vie-ferrate/ferrata-sass-tavarac/",
+          "note": "Riscontro indipendente su identità e avvicinamento"
+        }
+      ],
+      "geo": {
+        "lat": 45.83,
+        "lng": 9.2142,
+        "role": "ferrata_reference",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Sass_del_Tavarac",
+        "precisionNote": "Punto geografico relativo alla ferrata, non individuazione certificata dell'attacco."
+      },
+      "editorial": {
+        "summary": "Ferrata atletica sopra l'Eremo di San Salvatore a Erba, tra placche, tratti esposti e roccia delle Prealpi Comasche.",
+        "ferrata": "La ferrata del Sass del Tavarac attraversa un settore calcareo sul versante sopra Erba. La salita si sviluppa in due sezioni con cavi e catene, superando placche e passaggi piuttosto verticali. Il carattere tecnico è più marcato di quello del sentiero di avvicinamento, mentre la parte superiore raggiunge un ambiente boscoso di cresta.",
+        "approach": "Dall'Eremo di San Salvatore, sopra Erba, si percorrono i collegamenti pedonali verso i settori rocciosi del Sass del Tavarac. Il punto dell'itinerario si trova nei pressi delle falesie, da non confondere con le vie di arrampicata.",
+        "return": "Dall'uscita è possibile rientrare per i sentieri boscosi che riportano all'Eremo di San Salvatore, oppure per il collegamento attrezzato verso la parte inferiore della parete.",
+        "planning": "Il percorso è distinto dai settori di arrampicata del Sasso San Salvatore e dal sentiero di collegamento con catene. Il riferimento geografico indica l'area ferrata, non un tracciato GPS verificato."
+      },
+      "facts": {
+        "originalGrade": "difficile",
+        "gradeScale": "vieferrate_historical_descriptive_italian",
+        "equipment": [
+          "catene",
+          "cavo di sicurezza"
+        ],
+        "sourceDurationsMinutesByRole": {},
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "historicData": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/212-sass-tavarac.html",
+            "method": "reported"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/Sass_del_Tavarac",
+            "role": "ferrata_reference"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/212-sass-tavarac.html",
+        "licenceNote": "Rielaborazione editoriale originale basata su VieFerrate.it, con riuso dichiarato autorizzato; variante CC e attribuzione del contributo originale da accertare. Nessuna foto o GPX di terzi copiata.",
+        "author": "VieFerrate.it, autore come riportato nell'originale"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    {
       "sourceId": "vieferrate:article:1f5669edf9bac313eae6",
       "status": "published",
       "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/100-faloria/195-sci-club-18.html",
@@ -6446,6 +6519,82 @@
       "safetyVerified": false,
       "technicalRouteGeometryVerified": false,
       "operationalStatusVerified": false
+    },
+    {
+      "sourceId": "vieferrate:article:caf3d451754b90555e26",
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/79-30-osa.html",
+      "checkedAt": "2026-11-30T05:47:46.717Z",
+      "canonicalId": "cb-ferrata-vf-0076",
+      "kind": "ferrata",
+      "slug": "via-ferrata-trentennale-osa-corno-rat",
+      "name": "Via ferrata del Trentennale OSA al Corno Rat",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/79-30-osa.html",
+          "note": "Relazione VieFerrate.it originale"
+        },
+        {
+          "url": "https://viapeaks.com/via/ferrata-del-30-trentennale-o-s-a-corno-rat-corno-di-canzo-corno-rat",
+          "note": "Coordinate della ferrata riportate nella scheda georiferita, non parcheggio"
+        },
+        {
+          "url": "https://www.osavalmadrera.it/ferrata-30ampdeg-osa.htm",
+          "note": "Riscontro indipendente su identità e avvicinamento"
+        }
+      ],
+      "geo": {
+        "lat": 45.8539,
+        "lng": 9.3404,
+        "role": "ferrata_reference",
+        "method": "reported",
+        "sourceUrl": "https://viapeaks.com/via/ferrata-del-30-trentennale-o-s-a-corno-rat-corno-di-canzo-corno-rat",
+        "precisionNote": "Punto geografico relativo alla ferrata, non individuazione certificata dell'attacco."
+      },
+      "editorial": {
+        "summary": "Ferrata sulla parete del Corno Rat sopra Valmadrera, lungo il grande itinerario attrezzato Trentennale OSA che prosegue verso il Corno Orientale di Canzo.",
+        "ferrata": "Il Trentennale OSA comprende un primo risalto presso il Sasso G.G. OSA, la salita verticale del Corno Rat e una successiva traversata attrezzata verso la Croce OSA. La ferrata del Corno Rat supera la parete calcarea con cavo e maniglie metalliche, senza scale, intercalando passaggi atletici e brevi cenge. La parte conclusiva alterna sentieri di cresta e singoli salti protetti.",
+        "approach": "Da Valmadrera si raggiunge San Tomaso lungo il sentiero 3; successivamente il sentiero 5 conduce verso la sorgente Treminola e il Sasso G.G. OSA, dove iniziano i primi tratti attrezzati.",
+        "return": "Dal Corno Rat si può proseguire sull'itinerario attrezzato 30° OSA verso il Corno Orientale di Canzo, utilizzando poi i sentieri di discesa verso San Tomaso e Valmadrera.",
+        "planning": "Il tracciato comprende segmenti differenti per lunghezza e difficoltà: la ferrata del Corno Rat non coincide con l'intero itinerario fino alla Croce OSA. Il punto cartografico è un riferimento di via, non una traccia navigabile."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [
+          "catene",
+          "cavo di sicurezza",
+          "staffe"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "approach": 40
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "historicData": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/79-30-osa.html",
+            "method": "reported"
+          },
+          "geo": {
+            "sourceUrl": "https://viapeaks.com/via/ferrata-del-30-trentennale-o-s-a-corno-rat-corno-di-canzo-corno-rat",
+            "role": "ferrata_reference"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/79-30-osa.html",
+        "licenceNote": "Rielaborazione editoriale originale basata su VieFerrate.it, con riuso dichiarato autorizzato; variante CC e attribuzione del contributo originale da accertare. Nessuna foto o GPX di terzi copiata.",
+        "author": "VieFerrate.it, autore come riportato nell'originale"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
     },
     {
       "sourceId": "vieferrate:article:f7ac004008cd0082cd46",
