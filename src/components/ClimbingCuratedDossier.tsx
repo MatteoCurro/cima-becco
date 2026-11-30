@@ -19,7 +19,6 @@ type Links=ReturnType<typeof buildClimbingPermalinks>;
 type Props={catalog:CuratedClimbingCatalog;selected:CuratedClimbingRow;links:Links;
   topos:ApprovedTopoCatalog|null};
 const fmt=(n:number)=>n.toLocaleString('it-IT');
-const display=(x:string|number|null|undefined)=>x==null?'Non censito':String(x);
 function Grade({value}:{value:string|null|undefined}){
   const digit=/^[3-9]/.exec(value||'')?.[0];
   const color=digit?Number(digit)<6?'easy':Number(digit)===6?'medium':'hard':'unknown';
@@ -97,6 +96,7 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos}:Props){
   const [limit,setLimit]=useState(150);
   const [hovered,setHovered]=useState<string|null>(null);
   const [heroImageBroken,setHeroImageBroken]=useState(false);
+  const [sidebarMode,setSidebarMode]=useState<'map'|'topos'>('map');
   const byId=useMemo(()=>new Map(catalog.records.map(r=>[r.id,r])),[catalog.records]);
   const link=links.byRecord.get(selected.id);
   const site=link?byId.get(link.siteId):undefined;
@@ -107,6 +107,11 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos}:Props){
   const sectors=useMemo(()=>children.filter(r=>r.kind==='sector'||r.kind==='subsector'),[children]);
   const stats=useMemo(()=>gradeDistribution(routes),[routes]);
   const photoTopos=useMemo(()=>approvedToposForRoutes(topos,routes.map(r=>r.id)),[topos,routes]);
+  const photoRouteCount=photoTopos.reduce((n,photo)=>n+photo.routes.length,0);
+  // Once the approved catalog loads, immediately show the photographic lines.
+  // Never leave the photo gallery hidden underneath a viewport-height map.
+  useEffect(()=>{setSidebarMode(photoTopos.length?'topos':'map');},[selected.id,photoTopos.length]);
+  const topoRouteIds=useMemo(()=>new Set(photoTopos.flatMap(photo=>photo.routes.map(route=>route.curatedRouteId))),[photoTopos]);
   const heroPhoto=photoTopos[0]?.commonsFile;
   useEffect(()=>setHeroImageBroken(false),[heroPhoto]);
   const filtered=useMemo(()=>routes.filter(r=>
@@ -149,23 +154,42 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos}:Props){
     <DetailLayout backHref="/falesie/" backLabel="Tutte le falesie"
       sidebarLabel={'Mappa e topo di '+selected.name}
       className="cb-climb-detail-layout"
-      sidebar={<div className="cb-climb-map-column">
-        <section id="cb-climb-map" className="cb-climb-map-frame">
-          <span className="cb-climb-label">ATLANTE / VISTA DAL SATELLITE</span>
-          <h2>La parete, dall'alto.</h2>
-          {mapSelection?<AlpineAtlasMap places={[]} kind="borgo"
-            selectedPoint={mapSelection} naturalPoints={mapped} illustrativeRegions={sectorZones}
-            initialBasemap="satellite" highlightedNaturalSlug={hovered}
-            caption={'Punti documentati di '+selected.name} height="min(70vh, 760px)"/>:
-            <p>Posizione geografica non ancora verificata.</p>}
-          <p className="cb-climb-map-note">Mostriamo solo coordinate accertate:
-            {selected.kind==='route'?' il segnaposto indica la falesia, non l’attacco della via.':
-              ' il punto del sito non equivale alla posizione di ogni via.'}
-            {' '}Settori e vie senza coordinate individuali si consultano attraverso elenco e topo fotografici.</p>
-        </section>
-        <ClimbingPhotoTopos catalog={topos} routeIds={routes.map(r=>r.id)}
-          focusedRouteId={hovered}
-          openRoute={id=>window.location.assign(links.byRecord.get(id)?.path||'/falesie/')}/>
+      sidebar={<div className="cb-climb-map-column" id="cb-climb-map">
+        {photoTopos.length>0&&<div className="cb-climb-sidebar-header">
+          <span className="cb-climb-label">FALESIA / VIE SULLA ROCCIA</span>
+          <strong>{fmt(photoRouteCount)} linee tracciate sulle fotografie</strong>
+          <p>Le vie sono disegnate sulla parete: seleziona un nome per evidenziare il tracciato.</p>
+          <div className="cb-climb-sidebar-tabs" role="tablist" aria-label="Vista della parete">
+            <button type="button" role="tab" aria-controls="cb-climb-topo-panel"
+              aria-selected={sidebarMode==='topos'} onClick={()=>setSidebarMode('topos')}>
+              <FaIcon name="mountain" size={15}/> Foto e vie ({fmt(photoRouteCount)})
+            </button>
+            <button type="button" role="tab" aria-controls="cb-climb-map-panel"
+              aria-selected={sidebarMode==='map'} onClick={()=>setSidebarMode('map')}>
+              <FaIcon name="compass" size={15}/> Mappa satellitare
+            </button>
+          </div>
+        </div>}
+        {sidebarMode==='topos'&&photoTopos.length>0?
+          <div id="cb-climb-topo-panel" role="tabpanel" aria-label="Vie tracciate sulla fotografia">
+            <ClimbingPhotoTopos catalog={topos} routeIds={routes.map(r=>r.id)}
+              focusedRouteId={hovered}
+              openRoute={id=>window.location.assign(links.byRecord.get(id)?.path||'/falesie/')}/>
+          </div>:
+          <section id="cb-climb-map-panel" role={photoTopos.length?'tabpanel':undefined}
+            className="cb-climb-map-frame" aria-label="Mappa satellitare della falesia">
+            <span className="cb-climb-label">ATLANTE / VISTA DAL SATELLITE</span>
+            <h2>La parete, dall'alto.</h2>
+            {mapSelection?<AlpineAtlasMap places={[]} kind="borgo"
+              selectedPoint={mapSelection} naturalPoints={mapped} illustrativeRegions={sectorZones}
+              initialBasemap="satellite" highlightedNaturalSlug={hovered}
+              caption={'Punti documentati di '+selected.name} height="min(58vh, 630px)"/>:
+              <p>Posizione geografica non ancora verificata.</p>}
+            <p className="cb-climb-map-note">Mostriamo solo coordinate accertate:
+              {selected.kind==='route'?' il segnaposto indica la falesia, non l’attacco della via.':
+                ' il punto del sito non equivale alla posizione di ogni via.'}
+              {' '}Settori e vie senza coordinate individuali si consultano attraverso elenco e topo fotografici.</p>
+          </section>}
       </div>}>
       <nav className="cb-climb-trail" aria-label="Percorso">
         <a href="/falesie/">Falesie</a>
@@ -194,40 +218,33 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos}:Props){
             ' m (campione parziale).':''}
           {nearby.towns.length?' La falesia si trova nei dintorni di '+nearby.towns.slice(0,2).map(x=>x.name).join(' e ')+'.':''}
           {nearby.summits.length?' Tra le cime vicine risulta '+nearby.summits[0].name+'.':''}</p>
-        <DetailMetrics label="Numeri della falesia" items={[
-          {label:'Vie',value:fmt(routes.length)},
-          {label:'Settori',value:fmt(sectors.length)},
-          {label:'Con grado',value:fmt(routes.filter(r=>r.gradeReported).length)},
-        ]}/>
+        {selected.kind!=='route'&&<DetailMetrics label="Numeri della falesia" items={[
+          {label:'Vie censite',value:fmt(routes.length)},
+          ...(sectors.length?[{label:'Settori',value:fmt(sectors.length)}]:[]),
+          ...(routes.some(r=>r.gradeReported)?[{label:'Vie con grado',value:fmt(routes.filter(r=>r.gradeReported).length)}]:[]),
+        ]}/>}
       </header>
       <DetailJumpNav items={[
         {id:'cb-climb-facts',label:'Dati'},
         ...(routes.length?[{id:'cb-climb-distribution',label:'Difficoltà'},
           {id:'cb-climb-routes',label:'Vie'}]:[]),
         {id:'cb-climb-surroundings',label:'Dintorni'},
-        {id:'cb-climb-map',label:'Mappa'},
+        {id:'cb-climb-map',label:photoTopos.length?'Foto e mappa':'Mappa'},
       ]}/>
       <section className="cb-climb-detail-section" id="cb-climb-facts">
         <DetailSectionHeading kicker="INFORMAZIONI TECNICHE" title="La parete, in breve"/>
-        <div className="cb-climb-facts-icons">
-          {([
-            {icon:'mountain' as const,label:'Roccia',value:rock||'Non censita'},
-            {icon:'compass' as const,label:'Esposizione',value:'Non censita'},
-            {icon:'route' as const,label:selected.kind==='route'?'Lunghezza via':'Lunghezza media (misurate)',
-              value:selected.kind==='route'?display(selected.lengthReportedM!=null?selected.lengthReportedM+' m':null):
-                length?length.average+' m / '+length.measured+' vie':'Non censita'},
-            {icon:'bolt' as const,label:selected.kind==='route'?'Spit dichiarati':'Chiodatura del sito',
-              value:selected.kind==='route'?display(selected.boltsCountReported):bolts||'Non censita'},
-          ]).map(f=><div key={f.label}><FaIcon name={f.icon} size={19}/>
-            <span><strong>{f.value}</strong><small>{f.label}</small></span></div>)}
-        </div>
-        {selected.kind==='route'&&<DetailFacts rows={[
-          {label:'Grado',value:<><Grade value={selected.gradeReported}/> {selected.gradeSystemReported||''}</>},
-          {label:'Tiri',value:display(selected.pitchesReported)},
-          {label:'Rinvii consigliati',value:'Non disponibili; non deducibili dal numero di spit'},
-          {label:'Sosta',value:'Non verificata'},
-        ]}/>}
-        <p className="cb-climb-detail-footnote">Un dato assente non significa zero. La chiodatura del sito è distinta dai dati della singola via.</p>
+        <DetailFacts rows={[
+          ...(rock?[{label:'Tipo di roccia',value:rock}]:[]),
+          ...(selected.kind==='route'&&selected.gradeReported?[{label:'Grado',value:<Grade value={selected.gradeReported}/>}]:[]),
+          ...(selected.kind==='route'&&selected.lengthReportedM!=null?[{label:'Lunghezza',value:selected.lengthReportedM+' m'}]:[]),
+          ...(selected.kind==='route'&&selected.pitchesReported!=null?[{label:'Tiri',value:String(selected.pitchesReported)}]:[]),
+          ...(selected.kind==='route'&&selected.boltsCountReported!=null?[{label:'Spit riportati',value:String(selected.boltsCountReported)}]:[]),
+          ...(selected.kind!=='route'&&bolts?[{label:'Chiodatura',value:bolts}]:[]),
+          ...(selected.kind!=='route'&&length?[{label:'Lunghezza media',value:length.average+' m ('+length.measured+' vie misurate)'}]:[]),
+          ...(selected.kind==='route'?[{label:'Rinvii consigliati',value:'Non documentati: non deducibili dagli spit'},
+            {label:'Sosta',value:'Non verificata'}]:[]),
+        ]}/>
+        <p className="cb-climb-detail-footnote">Mostriamo soltanto informazioni documentate: un dato mancante non equivale a zero.</p>
       </section>
       {routes.length>0&&<section className="cb-climb-detail-section" id="cb-climb-distribution">
         <DetailSectionHeading kicker="ANALISI DELLA FALESIA" title="La distribuzione dei gradi"/>
@@ -257,6 +274,10 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos}:Props){
             <span>SETTORE / {items.length} VIE</span>
             <h3><a href={links.byRecord.get(sector.id)?.path}>{sector.name}</a></h3>
             <small>{independentlyMapped(sector)?'Punto del settore verificato':'Vie non georeferenziate individualmente'}</small>
+            {items.some(r=>topoRouteIds.has(r.id))&&<a className="cb-climb-sector-topo-link"
+              href={links.byRecord.get(sector.id)?.path||'/falesie/'}>
+              <FaIcon name="mountain" size={14}/> Apri foto con {items.filter(r=>topoRouteIds.has(r.id)).length} vie tracciate
+            </a>}
           </div>
           <ul>{items.slice(0,limit).map(r=><ClimbingRouteRow key={r.id} row={r} links={links}
             focus={hovered===r.id} onFocus={setHovered}/>)}</ul>

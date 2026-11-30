@@ -1,5 +1,5 @@
-import {test,expect} from '@playwright/test';
-import {existsSync,readFileSync} from 'node:fs';
+import {test,expect,type Page} from '@playwright/test';
+import {existsSync,readFileSync,mkdirSync} from 'node:fs';
 import {buildClimbingPermalinks} from '../src/lib/climbingPermalinks.mjs';
 const release=JSON.parse(readFileSync('public/data/atlas/climbing-curated-public-v1.json','utf8'));
 const links=buildClimbingPermalinks(release.records);
@@ -10,6 +10,8 @@ test('verified crag dossier has canonical direct URL, histogram and map satellit
   test.skip(!site,'No published G1 crag');
   await page.goto(get(site.id)!);
   await expect(page.getByRole('heading',{level:1,name:site.name})).toBeVisible();
+  const photoToggle=page.getByRole('tab',{name:/Foto e vie/});
+  if(await photoToggle.count())await page.getByRole('tab',{name:/Mappa satellitare/}).click();
   await expect(page.locator('.cb-climb-map-frame h2')).toContainText('La parete');
   await expect(page.locator('.cb-climb-map-frame')).toBeVisible();
   await expect(page.locator('.cb-climb-dossier-hero')).toBeVisible();
@@ -21,6 +23,8 @@ test('individual climbing route loads without a generated GPS attack pin',async(
   await page.goto(get(route.id)!);
   await expect(page.getByRole('heading',{level:1,name:route.name})).toBeVisible();
   await expect(page.getByText('Rinvii consigliati')).toBeVisible();
+  const photoToggle=page.getByRole('tab',{name:/Foto e vie/});
+  if(await photoToggle.count())await page.getByRole('tab',{name:/Mappa satellitare/}).click();
   await expect(page.locator('.cb-climb-map-note')).toContainText('non l’attacco della via');
 });
 test('grade filter removes nonmatching sector groups',async({page})=>{
@@ -46,6 +50,12 @@ test('grade filter removes nonmatching sector groups',async({page})=>{
   }
 });
 
+/** Deterministic Commons fixture: browser screenshot tests must not race a remote JPEG. */
+const photoFixture='<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780"><rect width="1200" height="780" fill="#bbccc4"/><path d="M0 780L260 260L470 470L710 110L940 390L1200 180V780Z" fill="#819c89"/><path d="M260 260L315 325L370 307L425 395L470 470M710 110L751 160L800 192L850 302L940 390" fill="none" stroke="#577867" stroke-width="5"/></svg>';
+async function mockApprovedPhotos(page:Page):Promise<void>{
+  await page.route('**/wiki/Special:FilePath/**',route=>
+    route.fulfill({status:200,contentType:'image/svg+xml',body:photoFixture}));
+}
 const approvedPath='public/data/atlas/climbing-photo-topos-approved-v1.json';
 const approved=existsSync(approvedPath)?JSON.parse(readFileSync(approvedPath,'utf8')):null;
 test('G1 photographed lines appear only for approved Commons evidence',async({page})=>{
@@ -54,8 +64,10 @@ test('G1 photographed lines appear only for approved Commons evidence',async({pa
   const route=photo.routes[0];
   const site=links.byRecord.get(route.curatedRouteId)?.siteId;
   expect(site).toBeTruthy();
+  await mockApprovedPhotos(page);
   await page.goto(get(site!)!);
   const gallery=page.locator('.cb-photo-topo-section');
+  await expect(page.getByRole('tab',{name:/Foto e vie/})).toHaveAttribute('aria-selected','true');
   await expect(gallery).toBeVisible();
   await expect(gallery.locator('svg.cb-photo-topo-overlay line').first()).toBeAttached();
   await expect(gallery.getByRole('link',{name:photo.media.author}).first()).toBeVisible();
@@ -67,7 +79,13 @@ test('phone widths do not clip the map and topo column or overflow route names',
   test.skip(!target,'No G1 site');
   await page.setViewportSize({width:375,height:812});
   await page.goto(get(target.id)!);
-  await expect(page.locator('.cb-climb-map-frame')).toBeVisible();
+  const photoTab=page.getByRole('tab',{name:/Foto e vie/});
+  if(await photoTab.count()){
+    await expect(photoTab).toHaveAttribute('aria-selected','true');
+    await expect(page.locator('.cb-photo-topo-section')).toBeVisible();
+  }else{
+    await expect(page.locator('.cb-climb-map-frame')).toBeVisible();
+  }
   const state=await page.locator('.cb-location-sidebar').evaluate(el=>({
     overflow:getComputedStyle(el).overflowY,
     height:el.getBoundingClientRect().height,
@@ -77,4 +95,79 @@ test('phone widths do not clip the map and topo column or overflow route names',
   expect(state.overflow).not.toBe('hidden');
   expect(state.height).toBeGreaterThan(460);
   expect(state.width).toBeLessThanOrEqual(375);
+});
+
+test('desktop shows the verified photo lines first, offers map toggle and keeps grid tracks aligned',async({page})=>{
+  test.skip(!approved?.photos?.length,'No verified photo overlays');
+  const photo=approved.photos.find((p:any)=>p.routes.length>=20)??approved.photos[0];
+  const siteId=links.byRecord.get(photo.routes[0].curatedRouteId)?.siteId;
+  expect(siteId).toBeTruthy();
+  await page.setViewportSize({width:1440,height:900});
+  await mockApprovedPhotos(page);
+  await page.goto(get(siteId!)!);
+  const photoTab=page.getByRole('tab',{name:/Foto e vie/});
+  const mapTab=page.getByRole('tab',{name:/Mappa satellitare/});
+  await expect(photoTab).toBeVisible();
+  await expect(photoTab).toHaveAttribute('aria-selected','true');
+  const gallery=page.locator('.cb-photo-topo-section');
+  await expect(gallery).toBeVisible();
+  await expect(gallery.locator('svg.cb-photo-topo-overlay line').first()).toBeAttached();
+  const geometry=await page.evaluate(()=>{
+    const b=(selector:string)=>document.querySelector(selector)?.getBoundingClientRect();
+    const left=b('.cb-location-content');
+    const right=b('.cb-location-sidebar');
+    const topo=b('.cb-photo-topo-section');
+    return {viewport:innerWidth,
+      left:left?{x:left.x,right:left.right,width:left.width}:null,
+      right:right?{x:right.x,right:right.right,width:right.width}:null,
+      topo:topo?{x:topo.x,right:topo.right,top:topo.top,width:topo.width}:null};
+  });
+  expect(geometry.left).toBeTruthy();
+  expect(geometry.right).toBeTruthy();
+  expect(geometry.topo).toBeTruthy();
+  // The content must inherit the shared DetailLayout's horizontal padding.
+  const padding=await page.locator('.cb-location-content').evaluate(el=>({
+    left:parseFloat(getComputedStyle(el).paddingLeft),
+    right:parseFloat(getComputedStyle(el).paddingRight),
+  }));
+  expect(padding.left).toBeGreaterThanOrEqual(16);
+  expect(padding.right).toBeGreaterThanOrEqual(16);
+  expect(geometry.left!.right).toBeLessThanOrEqual(geometry.right!.x+2);
+  expect(geometry.topo!.x).toBeGreaterThanOrEqual(geometry.right!.x-2);
+  expect(geometry.topo!.right).toBeLessThanOrEqual(geometry.viewport+2);
+  expect(geometry.topo!.top).toBeLessThan(850);
+  if(process.env.CB_CAPTURE_CLIMBING_SCREENSHOTS==='1'){
+    mkdirSync('build/climbing-layout',{recursive:true});
+    await page.screenshot({path:'build/climbing-layout/photo-topo-desktop-1440.png'});
+  }
+  await mapTab.click();
+  await expect(mapTab).toHaveAttribute('aria-selected','true');
+  await expect(page.locator('.cb-climb-map-frame')).toBeVisible();
+  await photoTab.click();
+  await expect(gallery).toBeVisible();
+});
+test('phone photo tab is visible without a fixed-height sidebar or horizontal overflow',async({page})=>{
+  test.skip(!approved?.photos?.length,'No approved topos');
+  const photo=approved.photos.find((p:any)=>p.routes.length>=20)??approved.photos[0];
+  const siteId=links.byRecord.get(photo.routes[0].curatedRouteId)?.siteId;
+  await page.setViewportSize({width:390,height:844});
+  await mockApprovedPhotos(page);
+  await page.goto(get(siteId!)!);
+  await expect(page.getByRole('tab',{name:/Foto e vie/})).toHaveAttribute('aria-selected','true');
+  await expect(page.locator('.cb-photo-topo-section')).toBeVisible();
+  const rect=await page.locator('.cb-location-sidebar').evaluate(el=>{
+    const r=el.getBoundingClientRect();
+    return {width:r.width,overflow:getComputedStyle(el).overflowY,height:r.height};
+  });
+  const mobilePadding=await page.locator('.cb-location-content').evaluate(el=>
+    parseFloat(getComputedStyle(el).paddingLeft));
+  expect(mobilePadding).toBeGreaterThanOrEqual(14);
+  expect(rect.width).toBeLessThanOrEqual(391);
+  expect(rect.overflow).not.toBe('hidden');
+  expect(rect.height).toBeGreaterThan(500);
+  if(process.env.CB_CAPTURE_CLIMBING_SCREENSHOTS==='1'){
+    mkdirSync('build/climbing-layout',{recursive:true});
+    await page.locator('.cb-location-sidebar').scrollIntoViewIfNeeded();
+    await page.screenshot({path:'build/climbing-layout/photo-topo-mobile-390.png'});
+  }
 });
