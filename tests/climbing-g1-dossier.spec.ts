@@ -125,6 +125,13 @@ test('desktop shows the verified photo lines first, offers map toggle and keeps 
   expect(geometry.left).toBeTruthy();
   expect(geometry.right).toBeTruthy();
   expect(geometry.topo).toBeTruthy();
+  // The content must inherit the shared DetailLayout's horizontal padding.
+  const padding=await page.locator('.cb-location-content').evaluate(el=>({
+    left:parseFloat(getComputedStyle(el).paddingLeft),
+    right:parseFloat(getComputedStyle(el).paddingRight),
+  }));
+  expect(padding.left).toBeGreaterThanOrEqual(16);
+  expect(padding.right).toBeGreaterThanOrEqual(16);
   expect(geometry.left!.right).toBeLessThanOrEqual(geometry.right!.x+2);
   expect(geometry.topo!.x).toBeGreaterThanOrEqual(geometry.right!.x-2);
   expect(geometry.topo!.right).toBeLessThanOrEqual(geometry.viewport+2);
@@ -152,6 +159,9 @@ test('phone photo tab is visible without a fixed-height sidebar or horizontal ov
     const r=el.getBoundingClientRect();
     return {width:r.width,overflow:getComputedStyle(el).overflowY,height:r.height};
   });
+  const mobilePadding=await page.locator('.cb-location-content').evaluate(el=>
+    parseFloat(getComputedStyle(el).paddingLeft));
+  expect(mobilePadding).toBeGreaterThanOrEqual(14);
   expect(rect.width).toBeLessThanOrEqual(391);
   expect(rect.overflow).not.toBe('hidden');
   expect(rect.height).toBeGreaterThan(500);
