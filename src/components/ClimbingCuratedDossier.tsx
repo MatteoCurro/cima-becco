@@ -129,6 +129,8 @@ export function ClimbingCuratedDossier({
   const sitePoint=site.point;
   const focus=selected.point?.role==='route_source_point_not_verified_start'?selected.point:
     selected.point?.role!=='site_reference_not_sector'&&selected.point?selected.point:sitePoint;
+  const focusName=(selected.kind==='route'&&selected.point?.role!=='route_source_point_not_verified_start')||
+    selected.point?.role==='site_reference_not_sector'?site.name:selected.name;
   const countsMessage=graded===scope.length?'':'Distribuzione riferita a '+fmt(graded)+' vie con grado leggibile su '+fmt(scope.length)+' censite.';
   const selectedDetails=routeDetail(selected);
   const isRoute=selected.kind==='route';
@@ -140,7 +142,7 @@ export function ClimbingCuratedDossier({
       sidebar={<div className="cb-curated-dossier-map">
         <div className="cb-curated-map-heading"><strong>{site.name}</strong><small>Mappa satellitare · punti documentati</small></div>
         <AlpineAtlasMap places={[]} kind="borgo" defaultBasemap="satellite"
-          selectedPoint={focus?{lat:focus.lat,lng:focus.lon,name:selected.name}:null}
+          selectedPoint={focus?{lat:focus.lat,lng:focus.lon,name:focusName}:null}
           naturalPoints={mapPoints} naturalSectorEnvelopes={mapAreas}
           hoveredNaturalSlug={hovered|| (isRoute?selected.id:null)}
           fitNaturalPoints={true} height="min(76vh,790px)"
@@ -194,7 +196,7 @@ export function ClimbingCuratedDossier({
         <DetailSectionHeading kicker="CATALOGO" title="Settori e vie"
           description="Seleziona una fascia: i settori senza vie corrispondenti scompaiono dall'elenco."/>
         <div className="cb-curated-filters" role="group" aria-label="Filtra le vie per grado">
-          {([{key:'all',label:'Tutte'},{key:'unknown',label:'Senza grado'},...GRADE_BANDS] as const).map(item=>
+          {([{key:'all',label:'Tutte'},{key:'unknown',label:'Altro / n.d.'},...GRADE_BANDS] as const).map(item=>
             <button key={item.key} type="button" aria-pressed={filter===item.key}
               className={filter===item.key?'is-active':''}
               onClick={()=>{setFilter(item.key);setExpanded([]);}}>
@@ -213,7 +215,7 @@ export function ClimbingCuratedDossier({
             return <article className="cb-curated-sector-card" key={sector.id}>
               <div className="cb-curated-sector-header">
                 <i style={{background:sectorColors.get(sector.id)}}/>
-                <a href={href(sector)}>{sector.name}</a><small>{routes.length} vie</small>
+                <a href={href(sector)}>{sector.name}</a><small>{shown.filter(r=>isClimbingDescendant(r,sector.id,byId)).length} vie</small>
                 <button type="button" aria-expanded={open} aria-label={'Apri/chiudi '+sector.name}
                   onClick={()=>setExpanded(current=>open?current.filter(x=>x!==sector.id):[...current,sector.id])}>{open?'−':'+'}</button>
               </div>
