@@ -36,8 +36,8 @@ export function climbingNarrative(v) {
       name+' è una via di arrampicata'+context+(v.gradeReported?', di grado '+v.gradeReported:'')+'.',
       'Tra le linee'+(v.sectorName?' del settore '+v.sectorName:v.siteName?' di '+v.siteName:'')+
         ' trovi '+name+(v.gradeReported?' ('+v.gradeReported+')':'')+'.',
-      'La via '+name+(v.gradeReported?' ha difficoltà dichiarata '+v.gradeReported:'')+
-        (context||' e fa parte delle proposte di arrampicata della zona')+'.',
+      'La via '+name+(context?' si trova'+context:' fa parte delle linee della zona')+
+        (v.gradeReported?' e presenta il grado '+v.gradeReported:'')+'.',
     ]));
     if(validNumber(v.lengthReportedM)){
       lines.push(pick(id,'length',[
@@ -113,12 +113,13 @@ export function trailNarrative(route,{name,area,lengthKm}={}) {
   const title=name||route.name||'Questo itinerario';
   const id=route.id||route.slug||title;
   const ferrata=route.activity==='ferrata';
+  const where=area?(area==='Italia'?' in Italia':' nell’area di '+area):'';
   const lines=[pick(id,'intro',ferrata?[
-    title+' è un itinerario attrezzato'+(area?' nell’area di '+area:'')+'.',
-    'La ferrata '+title+(area?' si sviluppa nella zona di '+area:'')+'.',
+    title+' è un itinerario attrezzato'+where+'.',
+    'La ferrata '+title+(area?' si sviluppa'+where:' è un itinerario attrezzato')+'.',
   ]:[
-    title+' è un percorso escursionistico'+(area?' nell’area di '+area:'')+'.',
-    'L’escursione '+title+(area?' attraversa il territorio di '+area:'')+'.',
+    title+' è un percorso escursionistico'+where+'.',
+    'L’escursione '+title+(area?' si sviluppa'+where:' è un percorso a piedi')+'.',
   ])];
   if(validNumber(lengthKm))lines.push('La distanza riportata è di circa '+naturalNumber(lengthKm)+' km'+(route.loop?', con tracciato ad anello':'')+'.');
   if(validNumber(route.gainM)&&route.elevationAvailable!==false)
