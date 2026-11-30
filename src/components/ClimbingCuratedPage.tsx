@@ -11,6 +11,8 @@ import {loadClimbingRouteGeo,type VerifiedClimbingRouteGeoCatalog} from '../lib/
 import {loadAlpinePlaces,type AlpinePlace} from '../lib/alpinePlaces';
 import {straightLineKm} from '../lib/nearbyAtlas';
 import {FaIcon} from './FaIcon';
+import {ClimbingVectorCover} from './ClimbingVectorCover';
+import {loadApprovedClimbingCovers,coverSrc,type ApprovedClimbingCover,type ApprovedClimbingCovers} from '../lib/climbingCoverPhotos';
 import './climbingCurated.css';
 
 const count=(n:number)=>n.toLocaleString('it-IT');
@@ -27,7 +29,13 @@ export function ClimbingCuratedPage(){
   const [localities,setLocalities]=useState<AlpinePlace[]>([]);
   const [siteLimit,setSiteLimit]=useState(16);
   const [topos,setTopos]=useState<ApprovedTopoCatalog|null>(null);
+  const [covers,setCovers]=useState<ApprovedClimbingCovers|null>(null);
   const [routeGeo,setRouteGeo]=useState<VerifiedClimbingRouteGeoCatalog|null>(null);
+  useEffect(()=>{
+    let active=true;
+    void loadApprovedClimbingCovers().then(data=>{if(active)setCovers(data);}).catch(()=>{});
+    return()=>{active=false;};
+  },[]);
   useEffect(()=>{
     let active=true;
     void loadAlpinePlaces().then(dataset=>{
@@ -113,6 +121,21 @@ export function ClimbingCuratedPage(){
     }
     return grouped;
   },[topos,descendants]);
+  // Explicit cover approvals only; a reviewed topo anchors images to stable G1 identities.
+  // Never pick the nearest photograph merely from a geotag.
+  const coverBySite=useMemo(()=>{
+    const map=new Map<string,ApprovedClimbingCover>();
+    const bySlug=new Map(sites.map(site=>[links.byRecord.get(site.id)?.slug,site.id]));
+    for(const cover of covers?.photos??[]){
+      let siteId:string|undefined;
+      if(cover.anchorTopoFile){
+        const anchorPhoto=topos?.photos.find(p=>p.commonsFile===cover.anchorTopoFile);
+        siteId=anchorPhoto?descendants.get(anchorPhoto.routes[0]?.curatedRouteId??''):undefined;
+      }else siteId=bySlug.get(cover.siteSlug);
+      if(siteId)map.set(siteId,cover);
+    }
+    return map;
+  },[covers,topos,sites,links,descendants]);
   const nearbyTown=useMemo(()=>{
     const result=new Map<string,AlpinePlace>();
     for(const site of sites){
@@ -136,7 +159,7 @@ export function ClimbingCuratedPage(){
       (sectorsBySite.get(site.id)??[]).some(sector=>searchText(sector).includes(needle))||
       (nearbyTown.get(site.id)?.name.toLocaleLowerCase('it-IT').includes(needle)??false);
     if(!matched)return false;
-    if(facet==='photo')return photoBySite.has(site.id);
+    if(facet==='photo')return photoBySite.has(site.id)||coverBySite.has(site.id);
     if(facet==='grade')return routeGroup.some(r=>Boolean(r.gradeReported));
     if(facet==='rock')return Boolean(site.rockTypeReported);
     return true;
@@ -144,7 +167,7 @@ export function ClimbingCuratedPage(){
       ?(routesBySite.get(b.id)?.length??0)-(routesBySite.get(a.id)?.length??0)||
          a.name.localeCompare(b.name,'it-IT')
       :a.name.localeCompare(b.name,'it-IT')),[sites,needle,filteredBySite,
-        sectorsBySite,nearbyTown,facet,photoBySite,routesBySite,order]);
+        sectorsBySite,nearbyTown,facet,photoBySite,coverBySite,routesBySite,order]);
   const visibleSites=filteredSites.slice(0,siteLimit);
   const path=window.location.pathname.replace(/\/{2,}/g,'/');
   const pathEntry=links.byPath.get(path);
@@ -160,7 +183,8 @@ export function ClimbingCuratedPage(){
   if(selected)return <div className="cb-curated-page"><SiteHeader sticky/>
     <ExploreNavigation active="falesie"/>
     <ClimbingCuratedDossier catalog={catalog!} selected={selected} links={links}
-      topos={topos} routeGeo={routeGeo}/>
+      topos={topos} routeGeo={routeGeo}
+      cover={coverBySite.get(links.byRecord.get(selected.id)?.siteId??'')}/>
   </div>;
   return <div className="cb-curated-page">
     <SiteHeader sticky/>
@@ -207,6 +231,8 @@ export function ClimbingCuratedPage(){
             <p className="cb-curated-result-count" role="status">{count(visibleSites.length)} di {count(filteredSites.length)} falesie</p>
             {visibleSites.map(site=>{
               const sitePhoto=photoBySite.get(site.id);
+              const cover=coverBySite.get(site.id);
+              const coverUrl=cover?coverSrc(cover,480):sitePhoto?commonsPhotoSrc(sitePhoto.commonsFile,480):null;
               const town=nearbyTown.get(site.id);
               const sectors=sectorsBySite.get(site.id)??[];
               const routeCount=(routesBySite.get(site.id)??[]).length;
@@ -222,12 +248,16 @@ export function ClimbingCuratedPage(){
                     </p>
                     {site.rockTypeReported&&<p className="cb-curated-rock">{site.rockTypeReported}</p>}
                   </div>
-                  <div className={'cb-curated-site-photo'+(!sitePhoto?' is-placeholder':'')}>
-                    {sitePhoto?<img src={commonsPhotoSrc(sitePhoto.commonsFile,480)}
-                      loading="lazy" decoding="async" alt={'Fotografia della parete di '+site.name}/>:
-                      <span className="cb-curated-photo-pending"><FaIcon name="mountain" size={26}/>
-                        Foto in revisione</span>}
-                    {sitePhoto&&<span className="cb-curated-photo-badge">Foto vie</span>}
+                  <div className={'cb-curated-site-photo'+(!coverUrl?' is-placeholder':'')}>
+                    <ClimbingVectorCover/>
+                    {coverUrl&&<img src={coverUrl} loading="lazy" decoding="async"
+                      alt={cover?.role==='local-rock-context'
+                        ?'Pareti nei dintorni: '+cover.depicted
+                        :'Fotografia della parete di '+site.name}
+                      onError={e=>{e.currentTarget.style.display='none';}}/>}
+                    {coverUrl&&<span className="cb-curated-photo-badge">
+                      {cover?.role==='local-rock-context'?'Parete nei dintorni':cover?'Foto della falesia':'Foto vie'}
+                    </span>}
                   </div>
                 </a>
               </article>;
