@@ -58,6 +58,7 @@ export function AccountPage() {
                     {nameError && <p className="review-error" role="alert">{nameError}</p>}
                   </section>
                 )}
+                {view === 'routes' && <PublicProfileSettings />}
                 {view === 'routes' && (COMMUNITY_ARCHIVE_ENABLED
                   ? <AccountRoutes user={user} routes={routes} error={error} onRetry={reload} />
                   : <section className="ac-card">
@@ -66,7 +67,6 @@ export function AccountPage() {
                     </section>
                 )}
                 {view === 'routes' && <AccountCompleted userId={user.id} />}
-                {view === 'routes' && <PublicProfileSettings />}
                 {view === 'stats' && route.page === 'account' && (
                   <AccountStats routes={routes} error={error} onRetry={reload} tab={route.statsTab} />
                 )}
