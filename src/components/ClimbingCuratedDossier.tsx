@@ -5,6 +5,7 @@ import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
 import {ClimbingPhotoTopos} from './ClimbingPhotoTopos';
 import {ClimbingVectorCover} from './ClimbingVectorCover';
 import {NearbyClimbingTrails} from './NearbyClimbingTrails';
+import {openClimbingPhotoGalleryUrl} from '../lib/climbingOpenClimbingLinks';
 import {ClimbingContributionPanel} from './ClimbingContributionPanel';
 import {readClimbingState,type ClimbingState,type ClimbingFactKey} from '../lib/climbingContributions';
 import {coverSrc,type ApprovedClimbingCover} from '../lib/climbingCoverPhotos';
@@ -264,6 +265,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
       return shape?[shape]:[];
     });
   },[geoPoints,sectors,selected]);
+  const sourceTopoUrl=openClimbingPhotoGalleryUrl(site?.id);
   const sitePoint=site?.point?{lat:site.point.lat,lng:site.point.lon}:null;
   const nearby=useClimbingSurroundings(sitePoint);
   const mappedFocus=independentlyMapped(selected)&&selected.point
@@ -283,7 +285,11 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
         {photoTopos.length>0&&<div className="cb-climb-sidebar-header">
           <span className="cb-climb-label">FALESIA / VIE SULLA ROCCIA</span>
           <strong>{fmt(photoRouteCount)} linee tracciate sulle fotografie</strong>
-          <p>Seleziona direttamente una linea sulla foto per leggerne nome, grado e scheda.</p>
+          <p>Seleziona direttamente una linea sulla foto per leggerne nome, grado e scheda.
+          Le foto aggiuntive della sorgente attendono una riconciliazione verificata.</p>
+          {sourceTopoUrl&&<a className="cb-climb-source-topos" href={sourceTopoUrl}
+            target="_blank" rel="noopener noreferrer">
+            Guarda altre fotografie e linee su OpenClimbing ↗</a>}
           <div className="cb-climb-sidebar-tabs" role="tablist" aria-label="Vista della parete">
             <button type="button" role="tab" aria-controls="cb-climb-topo-panel"
               aria-selected={sidebarMode==='topos'} onClick={()=>setSidebarMode('topos')}>
@@ -298,6 +304,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
         {sidebarMode==='topos'&&photoTopos.length>0?
           <div id="cb-climb-topo-panel" role="tabpanel" aria-label="Vie tracciate sulla fotografia">
             <ClimbingPhotoTopos catalog={topos} routeIds={routes.map(r=>r.id)}
+              extraCover={cover}
               focusedRouteId={hovered} availableRoutes={routes} userId={ticks.userId}
               onSignIn={()=>setAuthOpen(true)}
               openRoute={id=>window.location.assign(links.byRecord.get(id)?.path||'/falesie/')}/>
