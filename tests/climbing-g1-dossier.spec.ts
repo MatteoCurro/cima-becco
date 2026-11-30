@@ -10,10 +10,13 @@ test('verified crag dossier has canonical direct URL, histogram and map satellit
   test.skip(!site,'No published G1 crag');
   await page.goto(get(site.id)!);
   await expect(page.getByRole('heading',{level:1,name:site.name})).toBeVisible();
-  const photoToggle=page.getByRole('tab',{name:/Foto e vie/});
-  if(await photoToggle.count())await page.getByRole('tab',{name:/Mappa satellitare/}).click();
-  await expect(page.locator('.cb-climb-map-frame h2')).toContainText('La parete');
-  await expect(page.locator('.cb-climb-map-frame')).toBeVisible();
+  if(await page.locator('.cb-photo-topo-section').count()){
+    await expect(page.locator('.cb-photo-topo-section')).toBeVisible();
+    await expect(page.locator('.cb-climb-map-frame')).toHaveCount(0);
+  }else{
+    await expect(page.locator('.cb-climb-map-frame h2')).toContainText('La parete');
+    await expect(page.locator('.cb-climb-map-frame')).toBeVisible();
+  }
   await expect(page.locator('.cb-climb-dossier-hero')).toBeVisible();
   const bar=page.locator('.cb-climb-grade-filter button').first();
   if(await bar.count())await expect(bar).toHaveAttribute('aria-pressed','true');
@@ -23,9 +26,12 @@ test('individual climbing route loads without a generated GPS attack pin',async(
   await page.goto(get(route.id)!);
   await expect(page.getByRole('heading',{level:1,name:route.name})).toBeVisible();
   await expect(page.getByRole('heading',{name:'Scheda tecnica della via'})).toBeVisible();
-  const photoToggle=page.getByRole('tab',{name:/Foto e vie/});
-  if(await photoToggle.count())await page.getByRole('tab',{name:/Mappa satellitare/}).click();
-  await expect(page.locator('.cb-climb-map-note')).toContainText('non l’attacco della via');
+  if(await page.locator('.cb-photo-topo-section').count()){
+    await expect(page.locator('.cb-photo-topo-section')).toBeVisible();
+    await expect(page.locator('.cb-climb-map-frame')).toHaveCount(0);
+  }else{
+    await expect(page.locator('.cb-climb-map-note')).toContainText('non l’attacco della via');
+  }
 });
 test('grade filter removes nonmatching sector groups',async({page})=>{
   const byId=new Map(release.records.map((r:{id:string})=>[r.id,r]));
@@ -67,7 +73,7 @@ test('G1 photographed lines appear only for approved Commons evidence',async({pa
   await mockApprovedPhotos(page);
   await page.goto(get(site!)!);
   const gallery=page.locator('.cb-photo-topo-section');
-  await expect(page.getByRole('tab',{name:/Foto e vie/})).toHaveAttribute('aria-selected','true');
+  await expect(page.locator('.cb-climb-map-frame')).toHaveCount(0);
   await expect(gallery).toBeVisible();
   await expect(gallery.locator('svg.cb-photo-topo-overlay line').first()).toBeAttached();
   await expect(gallery.getByRole('link',{name:photo.media.author}).first()).toBeVisible();
@@ -87,10 +93,9 @@ test('phone widths do not clip the map and topo column or overflow route names',
   await page.setViewportSize({width:375,height:812});
   await page.goto(get(target.id)!);
   await expect(page.locator('.cb-climb-dossier-hero')).toBeVisible();
-  const photoTab=page.getByRole('tab',{name:/Foto e vie/});
-  if(await photoTab.count()){
-    await expect(photoTab).toHaveAttribute('aria-selected','true');
+  if(await page.locator('.cb-photo-topo-section').count()){
     await expect(page.locator('.cb-photo-topo-section')).toBeVisible();
+    await expect(page.locator('.cb-climb-map-frame')).toHaveCount(0);
   }else{
     await expect(page.locator('.cb-climb-map-frame')).toBeVisible();
   }
@@ -105,7 +110,7 @@ test('phone widths do not clip the map and topo column or overflow route names',
   expect(state.width).toBeLessThanOrEqual(375);
 });
 
-test('desktop shows the verified photo lines first, offers map toggle and keeps grid tracks aligned',async({page})=>{
+test('desktop shows reviewed photo lines in place of map and keeps grid tracks aligned',async({page})=>{
   test.skip(!approved?.photos?.length,'No verified photo overlays');
   const photo=approved.photos.find((p:any)=>p.routes.length>=20)??approved.photos[0];
   const siteId=links.byRecord.get(photo.routes[0].curatedRouteId)?.siteId;
@@ -113,11 +118,8 @@ test('desktop shows the verified photo lines first, offers map toggle and keeps 
   await page.setViewportSize({width:1440,height:900});
   await mockApprovedPhotos(page);
   await page.goto(get(siteId!)!);
-  const photoTab=page.getByRole('tab',{name:/Foto e vie/});
-  const mapTab=page.getByRole('tab',{name:/Mappa satellitare/});
-  await expect(photoTab).toBeVisible();
-  await expect(photoTab).toHaveAttribute('aria-selected','true');
   const gallery=page.locator('.cb-photo-topo-section');
+  await expect(page.locator('.cb-climb-map-frame')).toHaveCount(0);
   await expect(gallery).toBeVisible();
   await expect(gallery.locator('svg.cb-photo-topo-overlay line').first()).toBeAttached();
   const geometry=await page.evaluate(()=>{
@@ -148,21 +150,17 @@ test('desktop shows the verified photo lines first, offers map toggle and keeps 
     mkdirSync('build/climbing-layout',{recursive:true});
     await page.screenshot({path:'build/climbing-layout/photo-topo-desktop-1440.png'});
   }
-  await mapTab.click();
-  await expect(mapTab).toHaveAttribute('aria-selected','true');
-  await expect(page.locator('.cb-climb-map-frame')).toBeVisible();
-  await photoTab.click();
   await expect(gallery).toBeVisible();
 });
-test('phone photo tab is visible without a fixed-height sidebar or horizontal overflow',async({page})=>{
+test('phone photo gallery is visible without a fixed-height sidebar or horizontal overflow',async({page})=>{
   test.skip(!approved?.photos?.length,'No approved topos');
   const photo=approved.photos.find((p:any)=>p.routes.length>=20)??approved.photos[0];
   const siteId=links.byRecord.get(photo.routes[0].curatedRouteId)?.siteId;
   await page.setViewportSize({width:390,height:844});
   await mockApprovedPhotos(page);
   await page.goto(get(siteId!)!);
-  await expect(page.getByRole('tab',{name:/Foto e vie/})).toHaveAttribute('aria-selected','true');
   await expect(page.locator('.cb-photo-topo-section')).toBeVisible();
+  await expect(page.locator('.cb-climb-map-frame')).toHaveCount(0);
   const rect=await page.locator('.cb-location-sidebar').evaluate(el=>{
     const r=el.getBoundingClientRect();
     return {width:r.width,overflow:getComputedStyle(el).overflowY,height:r.height};
@@ -209,14 +207,15 @@ test('approved OSM route nodes appear in satellite map with organic sector group
   await page.setViewportSize({width:1440,height:900});
   await page.goto(get(siteId)!);
   await expect(page.locator('.cb-climb-dossier-hero')).toBeVisible();
-  const switcher=page.getByRole('tab',{name:/Mappa satellitare/});
-  await expect(switcher).toBeVisible();
-  await switcher.click();
-  await expect(switcher).toHaveAttribute('aria-selected','true');
-  await expect(page.locator('.cb-climb-map-frame')).toBeVisible();
-  await expect(page.locator('.cb-climb-map-note')).toContainText('punti di vie da nodi OSM');
-  const map=page.locator('.cb-climb-map-frame .maplibregl-canvas').first();
-  await expect(map).toBeVisible();
+  // With reviewed photo-topos the satellite map is intentionally replaced,
+  // while GPS nodes are retained in the data and used when no photo exists.
+  if(await page.locator('.cb-photo-topo-section').count()){
+    await expect(page.locator('.cb-photo-topo-section')).toBeVisible();
+    await expect(page.locator('.cb-climb-map-frame')).toHaveCount(0);
+  }else{
+    await expect(page.locator('.cb-climb-map-note')).toContainText('punti di vie da nodi OSM');
+    await expect(page.locator('.cb-climb-map-frame .maplibregl-canvas')).toBeVisible();
+  }
 });
 
 test('G1 sector dossier itself has mapped OSM route points (not only the parent site)',async({page})=>{
@@ -231,9 +230,8 @@ test('G1 sector dossier itself has mapped OSM route points (not only the parent 
   test.skip(!selected,'No mapped sector');
   const url=get(selected![0]);
   test.skip(!url,'No G1 sector permalink');
-  // Both independent manifests load after React mounts. Do not assert the
-  // default tab mid-fetch: approved photo-topos can legitimately become the
-  // initial view while the verified route coordinates are still loading.
+  // Independent manifests load after React mounts; the reviewed photo
+  // takes precedence without erasing independently verified GPS nodes.
   const sourceReady=Promise.all([
     page.waitForResponse(response=>response.url().includes('/data/atlas/climbing-photo-topos-approved-v1.json')),
     page.waitForResponse(response=>response.url().includes('/data/atlas/climbing-route-osm-verified-points-v1.json')),
@@ -241,14 +239,13 @@ test('G1 sector dossier itself has mapped OSM route points (not only the parent 
   await page.goto(url!);
   await sourceReady;
   await expect(page.locator('.cb-climb-dossier-hero')).toBeVisible();
-  // This sector was selected from routes linked to reviewed photo-topos:
-  // its satellite switch must exist, not merely appear on a lucky render.
-  const tab=page.getByRole('tab',{name:/Mappa satellitare/});
-  await expect(tab).toBeVisible();
-  await tab.click();
-  await expect(tab).toHaveAttribute('aria-selected','true');
-  await expect(page.locator('.cb-climb-map-note')).toContainText('punti di vie da nodi OSM');
-  await expect(page.locator('.cb-climb-map-frame .maplibregl-canvas')).toBeVisible({timeout:15000});
+  if(await page.locator('.cb-photo-topo-section').count()){
+    await expect(page.locator('.cb-photo-topo-section')).toBeVisible();
+    await expect(page.locator('.cb-climb-map-frame')).toHaveCount(0);
+  }else{
+    await expect(page.locator('.cb-climb-map-note')).toContainText('punti di vie da nodi OSM');
+    await expect(page.locator('.cb-climb-map-frame .maplibregl-canvas')).toBeVisible({timeout:15000});
+  }
 });
 
 test('index shows reviewed photo previews and loads falesie progressively',async({page})=>{
