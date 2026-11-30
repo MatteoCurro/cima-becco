@@ -99,7 +99,10 @@ class TestSourceHierarchy(unittest.TestCase):
     def test_missing_uuid_is_review_not_synthetic_route(self):
         raw = row().replace('aria-describedby="_R_6pf9bsnpfivpfdqivb_-route-992f347a-c640-4b8c-ba8e-2506eb1778c8"','aria-describedby="missing"')
         res = parse_page(f'<h1>Dinamiche</h1><h2>Routes · 1</h2>{raw}', SECTOR, ROOT)
-        self.assertFalse(res["routes"])
+        self.assertEqual(len(res["routes"]), 1)
+        self.assertIsNone(res["routes"][0]["sourceRouteUuid"])
+        self.assertFalse(res["routes"][0]["identityConfirmed"])
+        self.assertIn("unresolved:", res["routes"][0]["sourceKey"])
         self.assertEqual(res["issues"][0]["reason"], "missing_source_route_uuid")
         self.assertIn("source_route_count_mismatch", res["entity"]["reviewReasons"])
 
