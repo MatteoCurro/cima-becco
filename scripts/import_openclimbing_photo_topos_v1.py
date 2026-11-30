@@ -22,7 +22,7 @@ else:
     from import_openclimbing_sqlite_routes_v1 import SQLITE_HEADER, dump
 
 SCHEMA = "cimabecco.climbing-photo-topos-source.v1"
-FILE_TAG = re.compile(r"^wikimedia_commons(?::([2-9][0-9]*))?$")
+FILE_TAG = re.compile(r"^wikimedia_commons(?::((?:[2-9]|[1-9][0-9]+)))?$")
 TOKEN = re.compile(r"^(0(?:\.\d+)?|1(?:\.0+)?),(0(?:\.\d+)?|1(?:\.0+)?)([ABPSU]?)(:?)$")
 IDENTITY = re.compile(r"^(?:node|way|relation)$")
 VALID_IMAGE = re.compile(r"\.(?:jpe?g|png|webp|tiff?)$", re.I)
