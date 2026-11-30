@@ -281,7 +281,8 @@ export function CaiOrganizationsPage() {
   usePageTitle((current?.displayName || 'Sezioni del Club Alpino Italiano') + ' · Cima Becco');
   return <div className="cb-atlas-page">
     <SiteHeader sticky/>
-    <main className={slug ? 'cb-atlas-shell cb-atlas-shell--detail' : 'cb-atlas-shell'}>
+    <main className={slug ? 'cb-atlas-shell cb-atlas-shell--detail' : 'cb-atlas-shell cb-tf-index-root'}>
+      {!slug&&<ExploreNavigation active="sezioni-cai"/>}
       {current ? <Profile organization={current}/> : slug ?
         <section className="cb-atlas-empty">
           <h1>Scheda non disponibile</h1>
