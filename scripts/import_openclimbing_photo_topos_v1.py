@@ -63,7 +63,7 @@ def parse_commons_file(raw):
     name = raw[5:].replace("_", " ").strip()
     if not name or len(name) > 240 or not VALID_IMAGE.search(name):
         return None
-    if any(c in name for c in ("<", ">", "#", "?", "\", "\n", "\r")):
+    if any(c in name for c in ("<", ">", "#", "?", chr(92), chr(10), chr(13))):
         return None
     return name
 
