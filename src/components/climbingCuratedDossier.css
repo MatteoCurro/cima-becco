@@ -173,3 +173,11 @@
 .cb-climb-dossier-cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cb-climb-dossier-cover>small{z-index:2;max-width:calc(100% - 24px)}
 .cb-climb-dossier-cover>small a{color:inherit;text-underline-offset:2px}
+
+/* Access routes are filtered by genuine GPX proximity, never inferred from names. */
+.cb-climb-nearby-trails{margin:19px 0 8px;padding-top:16px;border-top:1px solid #dfe8df}
+.cb-climb-nearby-trails h3{margin:0 0 8px;font:850 21px/1.2 'Bricolage Grotesque',sans-serif}
+.cb-climb-nearby-trails>p{margin:0 0 13px;color:#597362;font-size:12px;line-height:1.55}
+.cb-climb-nearby-trails .cb-climb-nearby-thumbnail{position:relative}
+.cb-climb-nearby-trails .cb-crag-vector-cover{width:100%;height:100%}
+.cb-climb-nearby-trails .cb-climb-nearby-thumbnail>img{position:absolute;inset:0}
