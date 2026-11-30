@@ -67,6 +67,38 @@ jobs:
               for table in soup.find_all("table")[:3]:
                   print("TABLE_HEADERS",[th.get_text(" ",strip=True) for th in table.find_all("th")[:12]])
                   print("TABLE_FIRST_ROWS",[[td.get_text(" ",strip=True)[:55] for td in tr.find_all(["td","th"])[:6]] for tr in table.find_all("tr")[:4]])
+
+              if "dinamiche" in path:
+                  import re
+                  h=soup.find("h2",string=re.compile(r"Routes\s*·"))
+                  if h:
+                      parent=h.parent
+                      print("ROUTE_PARENT_TAG",parent.name, "CLASS",str(parent.get("class"))[:140])
+                      for level in range(5):
+                          parent=parent.parent
+                          if not parent: break
+                          print("ROUTE_ANCESTOR",level,parent.name,str(parent.get("class"))[:160],str(parent.get("id"))[:50])
+                          print("ROUTE_CHILDREN",[
+                              (c.name,str(c.get("class"))[:130],c.get_text(" ",strip=True)[:140])
+                              for c in parent.find_all(recursive=False)[:12]
+                          ])
+                  # Short non-editorial markup snippets around known route names and
+                  # grade patterns, to identify data selectors.
+                  for marker in ["Via Crucis","Dinosauri","4b","6a+"]:
+                      node=soup.find(string=lambda s:isinstance(s,str) and marker.casefold() in s.casefold())
+                      if node:
+                          par=node.parent
+                          print("ROUTE_MARKER",marker,"NODE",node[:130],"PARENT",par.name,"CLASS",str(par.get("class"))[:120])
+                          for depth in range(3):
+                              par=par.parent
+                              if not par:break
+                              print("ROUTE_MARKER_ANCESTOR",depth,par.name,str(par.get("class"))[:130],par.get_text(" ",strip=True)[:260])
+                  print("ROUTE_TAGS_DIV",[
+                      (str(tag.get("class"))[:110],tag.get_text(" ",strip=True)[:170])
+                      for tag in soup.select("div") if
+                      re.search(r"\b(?:[3-8][abc]\+?)\b",tag.get_text(" ",strip=True))
+                      and len(tag.get_text(" ",strip=True))<100
+                  ][:18])
               print("LIST_ROW_SAMPLES",[
                   (tag.name,tag.get_text(" ",strip=True)[:120],str(tag.get("class"))[:70])
                   for tag in soup.find_all(["tr","li"]) if
