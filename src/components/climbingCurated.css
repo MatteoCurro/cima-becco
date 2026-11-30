@@ -35,3 +35,10 @@
 .cb-curated-detail>span{display:block;margin-top:12px;font-size:12px;color:#6a8170}
 .cb-curated-detail h2{font-size:30px;margin:8px 0}
 @media(max-width:850px){.cb-curated-layout{grid-template-columns:1fr}.cb-curated-map{position:static}.cb-curated-stats{gap:12px}.cb-curated-stats span{flex:1 1 120px;flex-direction:column;gap:0}.cb-curated-shell{padding:16px 16px 56px}.cb-curated-site{padding:15px}.cb-curated-hero{padding:14px 0}}
+.cb-curated-technical-facts{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+.cb-curated-technical-facts>span{min-width:125px;padding:12px 14px;border-radius:11px;background:#fff;border:1px solid #dce5dc}
+.cb-curated-technical-facts strong{display:block;font-size:20px;font-weight:800;color:#214936}
+.cb-curated-technical-facts small{display:block;font-size:11px;color:#667c70;line-height:1.4}
+.cb-curated-rock{font-size:13px;color:#43664c!important;margin-top:7px!important}
+.cb-curated-fact-sources{font-size:12px;color:#627a68}
+.cb-curated-fact-sources a{color:#25694c;text-decoration:underline}
