@@ -85,3 +85,13 @@
 .cb-climb-collaboration-advanced[open] summary{margin-bottom:13px}
 .cb-climb-collaboration-advanced p{font-size:12px;line-height:1.55;color:#617e6b}
 .cb-climb-collaboration-advanced .cb-climb-collaboration-fields{margin:4px 0}
+
+/* M2: duplicate review is a verification step, not an automatic merge. */
+.cb-climb-duplicates{margin:12px 0 18px;padding:12px 14px;border:1px solid #c8d9d0;border-radius:10px;background:#fff}
+.cb-climb-duplicates h3{margin:0 0 8px;color:#24513a;font:800 14px/1.35 'Bricolage Grotesque',sans-serif}
+.cb-climb-duplicates p,.cb-climb-duplicates li{margin:5px 0;color:#365847;font-size:12px;line-height:1.55}
+.cb-climb-duplicates ul{margin:8px 0 12px;padding-left:18px}
+.cb-climb-duplicates a{color:#165b45;text-decoration:underline;text-underline-offset:2px}
+.cb-climb-duplicates li small{font-size:11px;color:#607767}
+.cb-climb-collaboration .cb-climb-duplicate-confirm{display:flex;flex-direction:row;align-items:flex-start;gap:9px;margin:12px 0 0;font-size:12px;line-height:1.5;cursor:pointer}
+.cb-climb-collaboration .cb-climb-duplicate-confirm input[type=checkbox]{flex:none;width:17px;height:17px;min-width:17px;margin:0;accent-color:#184e35}

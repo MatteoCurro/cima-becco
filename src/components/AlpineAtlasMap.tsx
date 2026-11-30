@@ -107,6 +107,8 @@ interface Props {
   /** A list-hover interaction never manufactures a GPS position. */
   highlightedNaturalSlug?:string|null;
   onNaturalSelect?:(place:NaturalMapPoint)=>void;
+  /** Bidirectional list/marker focus; purely visual and never changes identity. */
+  onNaturalHover?:(slug:string|null)=>void;
   /** Optional explicit editing-only geographic point picker (never changes G1 source). */
   onCoordinatePick?:(point:{lat:number;lng:number})=>void;
   kind: AlpinePlace['kind'];
@@ -137,7 +139,7 @@ function routeGeometry(routes: Route[]) {
 
 /** Mappa riusabile per listati rifugi, paesi e singole pagine locali. */
 const NO_ROUTES: Route[] = [];
-export function AlpineAtlasMap({places,kind,naturalPoints=[],illustrativeRegions=NO_SECTOR_REGIONS,naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,maxFitNaturalZoom=14,initialPointZoom=13,onNaturalSelect,onCoordinatePick,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=[],selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap=preferredBasemap(),highlightedNaturalSlug=null}:Props) {
+export function AlpineAtlasMap({places,kind,naturalPoints=[],illustrativeRegions=NO_SECTOR_REGIONS,naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,maxFitNaturalZoom=14,initialPointZoom=13,onNaturalSelect,onNaturalHover,onCoordinatePick,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=[],selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap=preferredBasemap(),highlightedNaturalSlug=null}:Props) {
   const container=useRef<HTMLDivElement>(null);
   const mapRef=useRef<MapLibreMap | null>(null);
   const onSelectRef=useRef(onSelect);
@@ -151,6 +153,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],illustrativeRegions
   const naturalSourceSelectRef=useRef(onNaturalSourceLineSelect);
   naturalSourceSelectRef.current=onNaturalSourceLineSelect;
   const naturalSelectRef=useRef(onNaturalSelect);naturalSelectRef.current=onNaturalSelect;
+  const naturalHoverRef=useRef(onNaturalHover);naturalHoverRef.current=onNaturalHover;
   const coordinatePickRef=useRef(onCoordinatePick);coordinatePickRef.current=onCoordinatePick;
   const waterPolygonsRef=useRef(naturalPolygons);waterPolygonsRef.current=naturalPolygons;
   const polygonSelectRef=useRef(onNaturalPolygonSelect);polygonSelectRef.current=onNaturalPolygonSelect;
@@ -310,9 +313,11 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],illustrativeRegions
       map.on('mousemove','cb-atlas-natural-pins',(event)=>{
         const f=event.features?.[0];
         if(f?.geometry.type!=='Point')return;
+        const hoveredSlug=f.properties?.slug;
+        if(typeof hoveredSlug==='string')naturalHoverRef.current?.(hoveredSlug);
         const grade=String(f.properties?.gradeReported||'');
         const sector=String(f.properties?.sectorName||'');
-        if(!grade&&!sector)return;
+        // Site-only pins need a hover label too: the matching card can be paginated.
         naturalPopupRef.current?.remove();
         const node=document.createElement('div');
         const strong=document.createElement('strong');strong.textContent=String(f.properties?.name||'Via');node.append(strong);
@@ -323,6 +328,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],illustrativeRegions
       });
       map.on('mouseleave','cb-atlas-natural-pins',()=>{
         naturalPopupRef.current?.remove();naturalPopupRef.current=null;
+        naturalHoverRef.current?.(null);
       });
       for(const layer of ['cb-atlas-natural-pins','cb-atlas-natural-label']){
         map.on('mouseenter',layer,()=>{map.getCanvas().style.cursor='pointer';});

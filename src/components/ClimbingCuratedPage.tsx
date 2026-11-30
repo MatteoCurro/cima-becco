@@ -15,6 +15,7 @@ import {loadClimbingRouteGeo,type VerifiedClimbingRouteGeoCatalog} from '../lib/
 import {loadAlpinePlaces,type AlpinePlace} from '../lib/alpinePlaces';
 import {straightLineKm} from '../lib/nearbyAtlas';
 import {climbingGradeBucketKey,gradeDistributionByScale} from '../lib/climbingDossierMetrics';
+import type {ClimbingDuplicateSubject} from '../lib/climbingDuplicateCheck';
 import {FaIcon} from './FaIcon';
 import {ClimbingVectorCover} from './ClimbingVectorCover';
 import {loadApprovedClimbingCovers,coverSrc,type ApprovedClimbingCover,type ApprovedClimbingCovers} from '../lib/climbingCoverPhotos';
@@ -42,6 +43,7 @@ export function ClimbingCuratedPage(){
   const [communityPickEnabled,setCommunityPickEnabled]=useState(false);
   const [communityPick,setCommunityPick]=useState<{lat:number;lng:number}|null>(null);
   const [communityAuthOpen,setCommunityAuthOpen]=useState(false);
+  const [hoveredSiteId,setHoveredSiteId]=useState<string|null>(null);
   useEffect(()=>{
     let active=true;
     void readClimbingCommunitySites().then(data=>{if(active)setCommunitySites(data);})
@@ -87,6 +89,23 @@ export function ClimbingCuratedPage(){
   const rows=catalog?.records??[];
   const byId=useMemo(()=>new Map(rows.map(r=>[r.id,r])),[rows]);
   const links=useMemo(()=>buildClimbingPermalinks(rows),[rows]);
+  // One identity index for the editor: public G1 plus already-reviewed community.
+  // Never include tentative G0 identities in duplicate suggestions.
+  const duplicateSubjects=useMemo<ClimbingDuplicateSubject[]>(()=>[
+    ...rows.map(row=>({
+      id:row.id,kind:row.kind,name:row.name,parentId:row.parentId,
+      point:row.point&&(row.kind==='site'||row.point.role!=='site_reference_not_sector')
+        ?{lat:row.point.lat,lng:row.point.lon}:null,
+      href:links.byRecord.get(row.id)?.path,
+    })),
+    ...communitySites.map(site=>({
+      id:site.entity_id,kind:site.entity_kind,name:String(site.facts.name??''),
+      parentId:typeof site.facts.parentId==='string'?site.facts.parentId:null,
+      point:typeof site.facts.latitude==='number'&&typeof site.facts.longitude==='number'
+        ?{lat:site.facts.latitude,lng:site.facts.longitude}:null,
+      href:'/falesie/?community='+encodeURIComponent(site.entity_id),
+    })),
+  ],[rows,links,communitySites]);
   const href=(id:string)=>links.byRecord.get(id)?.path||'/falesie/';
   const sites=useMemo(()=>rows.filter(r=>r.kind==='site'),[rows]);
   const routes=useMemo(()=>rows.filter(r=>r.kind==='route'),[rows]);
@@ -208,14 +227,15 @@ export function ClimbingCuratedPage(){
   const sitePoints=useMemo<NaturalMapPoint[]>(()=>filteredSites.flatMap(site=>site.point
     ?[{slug:site.id,name:site.name,lat:site.point.lat,lng:site.point.lon,subtype:'crag'}]
     :[]),[filteredSites]);
-  const communityPoints=useMemo<NaturalMapPoint[]>(()=>communitySites.flatMap(site=>
+  const communityVisible=useMemo(()=>communitySites.filter(site=>
+    (facet==='all'||facet==='rock'&&Boolean(site.facts.rockTypeReported))&&
+    (!needle||String(site.facts.name||'').toLocaleLowerCase('it-IT').includes(needle))),
+    [communitySites,facet,needle]);
+  const communityPoints=useMemo<NaturalMapPoint[]>(()=>communityVisible.flatMap(site=>
     typeof site.facts.latitude==='number'&&typeof site.facts.longitude==='number'
       ?[{slug:site.entity_id,name:String(site.facts.name||'Falesia community'),
          lat:site.facts.latitude,lng:site.facts.longitude,subtype:'crag'}]:[]
-  ),[communitySites]);
-  const communityVisible=communitySites.filter(site=>
-    (facet==='all'||facet==='rock'&&Boolean(site.facts.rockTypeReported))&&
-    (!needle||String(site.facts.name||'').toLocaleLowerCase('it-IT').includes(needle)));
+  ),[communityVisible]);
   if(selected)return <div className="cb-curated-page"><SiteHeader sticky/>
     <ExploreNavigation active="falesie"/>
     <ClimbingCuratedDossier catalog={catalog!} selected={selected} links={links}
@@ -286,6 +306,7 @@ export function ClimbingCuratedPage(){
               </label>
             </div>
             <ClimbingContributionPanel selected={null} mapPicked={communityPick}
+              duplicateSubjects={duplicateSubjects}
               onPickModeChange={setCommunityPickEnabled}
               onSignIn={()=>setCommunityAuthOpen(true)}/>
             <p className="cb-curated-result-count" role="status">{count(visibleSites.length)} di {count(filteredSites.length)} falesie</p>
@@ -296,8 +317,13 @@ export function ClimbingCuratedPage(){
               const town=nearbyTown.get(site.id);
               const sectors=sectorsBySite.get(site.id)??[];
               const routeCount=(routesBySite.get(site.id)??[]).length;
-              return <article className="cb-curated-site" key={site.id}>
-                <a className="cb-curated-card-link" href={href(site.id)}>
+              return <article className={'cb-curated-site'+(hoveredSiteId===site.id?' is-map-focused':'')}
+                key={site.id}
+                onMouseEnter={()=>setHoveredSiteId(site.id)}
+                onMouseLeave={()=>setHoveredSiteId(null)}>
+                <a className="cb-curated-card-link" href={href(site.id)}
+                  onFocus={()=>setHoveredSiteId(site.id)}
+                  onBlur={()=>setHoveredSiteId(null)}>
                   <div className="cb-curated-site-head">
                     <span>FALESIA</span>
                     <h2>{site.name}</h2>
@@ -327,8 +353,12 @@ export function ClimbingCuratedPage(){
             {communityVisible.length>0&&<section aria-label="Falesie community revisionate" className="cb-curated-community-sites">
               <h2>Nuove falesie dalla community <span>{count(communityVisible.length)}</span></h2>
               <p>Proposte già revisionate, distinte dal censimento ufficiale G1.</p>
-              {communityVisible.map(site=><article key={site.entity_id} className="cb-curated-site">
+              {communityVisible.map(site=><article key={site.entity_id}
+                className={'cb-curated-site'+(hoveredSiteId===site.entity_id?' is-map-focused':'')}
+                onMouseEnter={()=>setHoveredSiteId(site.entity_id)}
+                onMouseLeave={()=>setHoveredSiteId(null)}>
                 <a className="cb-curated-card-link"
+                  onFocus={()=>setHoveredSiteId(site.entity_id)} onBlur={()=>setHoveredSiteId(null)}
                   href={'/falesie/?community='+encodeURIComponent(site.entity_id)}>
                   <div className="cb-curated-site-head"><span>FALESIA COMMUNITY · V{site.version}</span>
                     <h2>{String(site.facts.name||'Nuova falesia')}</h2>
@@ -346,7 +376,9 @@ export function ClimbingCuratedPage(){
           <section className="cb-curated-map" aria-label="Mappa delle falesie">
             <div className="cb-curated-map-head"><h2>Falesie sulla mappa</h2>
               <p>{count(filteredSites.length)} posizioni · clicca una falesia per aprire la scheda</p></div>
-            <AlpineAtlasMap places={[]} kind="borgo" naturalPoints={[...sitePoints,...communityPoints,
+            <AlpineAtlasMap places={[]} kind="borgo"
+              highlightedNaturalSlug={hoveredSiteId} onNaturalHover={setHoveredSiteId}
+              naturalPoints={[...sitePoints,...communityPoints,
               ...(communityPick?[{slug:'community-draft-coordinate',name:'Punto scelto (da verificare)',
                 lat:communityPick.lat,lng:communityPick.lng,subtype:'draft'}]:[])]}
               onCoordinatePick={communityPickEnabled?point=>{
