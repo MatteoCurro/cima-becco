@@ -79,6 +79,7 @@ test('phone widths do not clip the map and topo column or overflow route names',
   test.skip(!target,'No G1 site');
   await page.setViewportSize({width:375,height:812});
   await page.goto(get(target.id)!);
+  await expect(page.locator('.cb-climb-dossier-hero')).toBeVisible();
   const photoTab=page.getByRole('tab',{name:/Foto e vie/});
   if(await photoTab.count()){
     await expect(photoTab).toHaveAttribute('aria-selected','true');
@@ -189,4 +190,24 @@ test('anonymous readers can see verified topos but cannot save ascent or edit a 
   await authoring.click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await expect(page.locator('.cb-climb-authoring-body')).toHaveCount(0);
+});
+
+test('approved OSM route nodes appear in satellite map with organic sector group when available',async({page})=>{
+  const path='public/data/atlas/climbing-route-osm-verified-points-v1.json';
+  test.skip(!existsSync(path),'No independently verified OSM route node manifest yet');
+  const geo=JSON.parse(readFileSync(path,'utf8'));
+  test.skip(!geo.points?.length,'No approved route points');
+  const siteId=geo.points.find((p:any)=>geo.points.filter((q:any)=>q.siteId===p.siteId).length>=3)?.siteId;
+  test.skip(!siteId,'No site with sufficient route locations');
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto(get(siteId)!);
+  await expect(page.locator('.cb-climb-dossier-hero')).toBeVisible();
+  const switcher=page.getByRole('tab',{name:/Mappa satellitare/});
+  await expect(switcher).toBeVisible();
+  await switcher.click();
+  await expect(switcher).toHaveAttribute('aria-selected','true');
+  await expect(page.locator('.cb-climb-map-frame')).toBeVisible();
+  await expect(page.locator('.cb-climb-map-note')).toContainText('punti di vie da nodi OSM');
+  const map=page.locator('.cb-climb-map-frame .maplibregl-canvas').first();
+  await expect(map).toBeVisible();
 });
