@@ -123,6 +123,16 @@ def curated_publication_gate(candidates: list[dict[str, Any]]) -> GateDecision:
         if key in duplicates:
             errs.add("duplicate_source_key")
         if kind in {"site", "sector", "subsector"}:
+            # A route has its *own* length, bolt count, pitches, grade,
+            # or UUID. If attached to a nominal sector, this is a potential
+            # type error and MUST be reviewed before publication.
+            # sourceReportedRoutes, by contrast, is a sector aggregate.
+            if any(row.get(field) is not None
+                   for field in ("lengthReportedM", "boltsCountReported",
+                                 "pitchesReported", "gradeReported",
+                                 "sourceRouteUuid")):
+                errs.add("individual_route_facts_on_nonroute")
+        if kind in {"site", "sector", "subsector"}:
             if not valid_geo(row.get("latitude"), row.get("longitude"),
                              row.get("coordinateMethod")):
                 errs.add("uncertain_position")
