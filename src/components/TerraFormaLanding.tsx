@@ -150,6 +150,7 @@ export function TerraFormaLanding({routes}:{routes:Route[]}){
    <main id="mapPane" aria-label="Territorio del giorno sulla mappa">
      <AlpineAtlasMap places={NO_PLACES} kind="borgo" presentation="home" naturalPoints={focusPoints}
        routes={focusRoutes} naturalPreviewHref={point=>focusItems.find(item=>item.slug===point.slug)?.href??null}
+       routePreviewHref={route=>focusItems.find(item=>item.slug==='route:'+route.slug)?.href??null}
        fitNaturalPoints maxFitNaturalZoom={13} initialPointZoom={11.5}
        highlightedNaturalSlug={hovered} initialBasemap="satellite"
        pitch={pitch3d?61:0} onCameraSettled={setCamera}
