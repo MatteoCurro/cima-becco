@@ -1,14 +1,14 @@
 # Cima Becco — Miglioramento 5: riconciliazione identità governata
 
 **PR:** #248 · 30 novembre 2026  
-**Ambito:** falesie, settori e vie. Non introdurre altre forme di merge senza audit di tutte le dipendenze.
+**Ambito operativo M5 fase 1:** soltanto falesie community → falesie G1. Settori e vie restano esclusi finché non esistono navigazione pubblica e rollback end-to-end delle relative dipendenze.
 
 ## Obiettivo e limiti
 
 Il precedente controllo duplicati `climbingDuplicateCheck.ts` suggerisce candidati da
 nome, posizione o identificatori. Il suo output non è una prova di identità.
 M5 aggiunge una **revisione umana** che può associare una scheda *community*
-approvata all'identità **G1 esistente della stessa categoria**, ma **non**
+approvata all'identità **G1 esistente della stessa categoria** (per ora solo `site`), ma **non**
 esegue una fusione fisica. Rimangono invariati:
 - catalogo statico G1 (22.888 record al momento dell'audit), qualità, importatori,
   ID della fonte, grado originale, permalink, media, foto-topo;
@@ -78,13 +78,14 @@ riesaminare ad ogni cambio di ruoli, non un'autorizzazione implicita.
 Migrazioni **già applicate** su progetto Supabase e presenti in repo:
 - `supabase/migrations/20261130204543_cimabecco_climbing_m5_identity_merge_audit_v1.sql`
 - `supabase/migrations/20261130205035_cimabecco_climbing_m5_real_g1_ids_v2.sql`
+- `supabase/migrations/20261130205541_cimabecco_climbing_m5_sites_only_v3.sql`
 
 La seconda corregge il validatore sulla **vera** struttura degli ID G1
 (falesie `cragguide:/crags/2013`, settori
 `cragguide:/crags/2013/block-1`, vie
 `cragguide:route:<uuid>`); un regex che accetta soltanto
 `cragguide:site:...` renderebbe inoperante l'editor sulla maggior
-parte delle falesie reali. Nessun record pregresso è stato modificato.
+parte delle falesie reali. Nessun record pregresso è stato modificato. La terza migrazione blocca lato RPC, anche con client malevolo, invio/approvazione degli alias non-`site`.
 
 ## Test e verifica del rollback
 
