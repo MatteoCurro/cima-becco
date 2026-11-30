@@ -1,13 +1,17 @@
 /** Strict public G1 allowlist. Never ingest legacy G0 / source-only JSON in the browser. */
 export type CuratedClimbingFactName =
   'lengthReportedM'|'boltsCountReported'|'pitchesReported'|
-  'rockTypeReported'|'boltingTypeReported';
+  'rockTypeReported'|'boltingTypeReported'|
+  'orientationReported'|'accessReported';
 export type CuratedFactProvenance = {
   sourceProvider:'cragguide'|'osm'|'openbeta'|'local_guide'|'falesia_it';
   sourceUrl:string;
   sourceEntityId:string;
   method:string;
   corroboratingUrls?:string[];
+  /** Optional documented revision of the field's underlying source. */
+  observedAt?:string;
+  sourceLicense?:string;
 };
 export type CuratedClimbingKind = 'site'|'sector'|'subsector'|'route';
 export type CuratedClimbingRow = {
@@ -17,6 +21,7 @@ export type CuratedClimbingRow = {
   gradeReported?:string|null;gradeSystemReported?:string|null;
   lengthReportedM?:number;boltsCountReported?:number;pitchesReported?:number;
   rockTypeReported?:string;boltingTypeReported?:string;
+  orientationReported?:string;accessReported?:string;
   factProvenance?:Partial<Record<CuratedClimbingFactName,CuratedFactProvenance>>;
 };
 export type CuratedClimbingCatalog = {
@@ -40,7 +45,8 @@ export function parseCuratedClimbing(input:unknown):CuratedClimbingCatalog {
   const allowed=new Set(['id','kind','name','parentId','sourceProvider','sourceUrl',
     'sourceOnly','point','gradeReported','gradeSystemReported',
     'lengthReportedM','boltsCountReported','pitchesReported',
-    'rockTypeReported','boltingTypeReported','factProvenance']);
+    'rockTypeReported','boltingTypeReported','orientationReported','accessReported',
+    'factProvenance']);
   const types=new Set<CuratedClimbingKind>(['site','sector','subsector','route']);
   for(const row of d.records){
     if(!row||typeof row!=='object'||Object.keys(row).some(k=>!allowed.has(k))||
@@ -65,7 +71,8 @@ export function parseCuratedClimbing(input:unknown):CuratedClimbingCatalog {
     // provider + source page. A missing count is NOT the number zero.
     const facts:CuratedClimbingFactName[]=[
       'lengthReportedM','boltsCountReported','pitchesReported',
-      'rockTypeReported','boltingTypeReported'];
+      'rockTypeReported','boltingTypeReported',
+      'orientationReported','accessReported'];
     const present=facts.filter(f=>row[f]!==undefined&&row[f]!==null);
     const provenance=row.factProvenance??{};
     if(Object.keys(provenance).length!==present.length||
@@ -79,7 +86,12 @@ export function parseCuratedClimbing(input:unknown):CuratedClimbingCatalog {
          typeof ref.sourceUrl!=='string'||!ref.sourceUrl.startsWith('https://')||
          typeof ref.sourceEntityId!=='string'||!ref.sourceEntityId||
          typeof ref.method!=='string'||!ref.method||
-         Object.keys(ref).some(k=>!['sourceProvider','sourceUrl','sourceEntityId','method','corroboratingUrls'].includes(k))||
+         Object.keys(ref).some(k=>!['sourceProvider','sourceUrl','sourceEntityId','method','corroboratingUrls','observedAt','sourceLicense'].includes(k))||
+         (ref.observedAt!==undefined&&
+           (typeof ref.observedAt!=='string'||!/^\\d{4}-\\d{2}-\\d{2}$/.test(ref.observedAt)))||
+         (ref.sourceLicense!==undefined&&
+           (typeof ref.sourceLicense!=='string'||ref.sourceLicense.length<3||
+             ref.sourceLicense.length>80))||
          (ref.corroboratingUrls!==undefined&&(!Array.isArray(ref.corroboratingUrls)||
            !ref.corroboratingUrls.every(url=>typeof url==='string'&&url.startsWith('https://'))))){
         throw Error('Fonte tecnica mancante o impropria');
@@ -98,8 +110,10 @@ export function parseCuratedClimbing(input:unknown):CuratedClimbingCatalog {
       row.boltsCountReported<0||row.boltsCountReported>200))throw Error('Spit non validi');
     if(row.pitchesReported!==undefined&&(!Number.isInteger(row.pitchesReported)||
       row.pitchesReported<1||row.pitchesReported>80))throw Error('Tiri non validi');
-    for(const label of [row.rockTypeReported,row.boltingTypeReported]){
-      if(label!==undefined&&(typeof label!=='string'||label.length<2||label.length>80))
+    for(const label of [row.rockTypeReported,row.boltingTypeReported,
+       row.orientationReported,row.accessReported]){
+      if(label!==undefined&&(typeof label!=='string'||label.length<2||
+        label.length>(label===row.accessReported?180:80)))
         throw Error('Etichetta tecnica impropria');
     }
     byId.set(row.id,row);
