@@ -7,7 +7,7 @@ import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
 import './climbingCurated.css';
 
 const count=(n:number)=>n.toLocaleString('it-IT');
-const href=(id:string)=>'?record='+encodeURIComponent(id);
+const href=(id:string)=>import.meta.env.BASE_URL+'?record='+encodeURIComponent(id)+'#falesie';
 const searchText=(x:CuratedClimbingRow)=>x.name.toLocaleLowerCase('it-IT');
 
 export function ClimbingCuratedPage(){
@@ -78,7 +78,7 @@ export function ClimbingCuratedPage(){
           Questa vecchia scheda non è ancora inclusa nel catalogo verificato. Il dato sorgente è conservato per la riconciliazione, ma non viene presentato come una falesia o una via confermata.
         </div>}
         {selected&&<section className="cb-curated-detail" aria-label="Dettaglio verificato">
-          <a href="./">Torna al catalogo</a>
+          <a href={import.meta.env.BASE_URL+'#falesie'}>Torna al catalogo</a>
           <span>{selected.kind==='route'?'VIA':selected.kind==='site'?'FALESIA':'SETTORE'} · scheda G1</span>
           <h2>{selected.name}</h2>
           {selected.parentId&&byId.has(selected.parentId)&&<p>Parte di <a href={href(selected.parentId)}>{byId.get(selected.parentId)?.name}</a></p>}
