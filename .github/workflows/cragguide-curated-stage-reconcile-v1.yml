@@ -43,7 +43,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p build/climbing-source-pilot build/climbing-source-osm build/climbing-reviewed-stage
-          gh run download "46351620514" \
+          gh run download "46352230424" \
             --repo "$GITHUB_REPOSITORY" \
             --name cragguide-hierarchy-source-only-pilot-0 \
             --dir build/climbing-source-pilot
@@ -69,6 +69,12 @@ jobs:
           assert a['approvedCandidateByKind'].get('route')>=100,a
           assert a['sameAsOsmAutomaticallyPromoted']==0
           assert a['adminReviewRowsPersisted']==0 and a['publicPagesDeployed']==0
+          # The new parser retains source rows without stable UUID in PRIVATE
+          # review accounting; the 196 previously verified rows remain stable.
+          assert a['inputRecords'] >= 270, a
+          assert a['requiresPrivateReviewCount'] >= 79, a
+          assert a['approvedCandidateCount'] >= 190, a
+          assert a['sourceIssueReasons'].get('missing_source_route_uuid', 0) >= 76, a
           assert all('reviewReasons' not in item and 'sourceEvidence' not in item
                      for item in d['approvedCandidates'])
           print('CURATED_PILOT_SOURCE_ONLY',a)
