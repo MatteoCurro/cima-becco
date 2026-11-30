@@ -11,6 +11,7 @@ import './routeDetail.css';
 // Terra Forma: the untouched V.1 declarations (scoped) + one React mapping layer.
 import './terraFormaOriginalScoped.css';
 import './terraFormaIntegration.css';
+import './terraFormaInternal.css';
 import { initAnalytics } from './lib/analytics';
 
 // Fully reversible preview: ?design=classic / ?design=terra, persisted locally.
