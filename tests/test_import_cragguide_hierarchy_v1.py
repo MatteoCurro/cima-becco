@@ -157,8 +157,10 @@ class TestSourceHierarchy(unittest.TestCase):
                 save_atomic(Path(d)/"public"/"stage.json",{"x":1})
             with self.assertRaises(ValueError):
                 save_atomic(Path(d)/"dist"/"stage.json",{"x":1})
+            checkpoint = Path(d)/"stage.json"
+            save_atomic(checkpoint, initialize([ROOT],"pilot:correct",0,1))
             with self.assertRaises(ValueError):
-                initialize([ROOT],"different-sha",0,1,Path(d)/"stage.json")
+                initialize([ROOT],"different-sha",0,1,checkpoint)
 
 if __name__=="__main__":
     unittest.main()
