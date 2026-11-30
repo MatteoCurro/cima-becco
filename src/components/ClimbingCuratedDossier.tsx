@@ -7,6 +7,7 @@ import {ClimbingVectorCover} from './ClimbingVectorCover';
 import {NearbyClimbingTrails} from './NearbyClimbingTrails';
 import {openClimbingPhotoGalleryUrl} from '../lib/climbingOpenClimbingLinks';
 import {ClimbingContributionPanel} from './ClimbingContributionPanel';
+import {ClimbingSetterAttribution} from './ClimbingSetterAttribution';
 import {readClimbingState,type ClimbingState,type ClimbingFactKey} from '../lib/climbingContributions';
 import {coverSrc,type ApprovedClimbingCover} from '../lib/climbingCoverPhotos';
 import {ClimbingTickButton} from './ClimbingTickButton';
@@ -369,6 +370,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
             ' m (campione parziale).':''}
           {nearby.towns.length?' Nei dintorni si trova '+nearby.towns[0].name+'.':''}
           {nearby.summits.length?' Tra le cime vicine risulta '+nearby.summits[0].name+'.':''}</p>
+        {selected.kind==='route'&&<ClimbingSetterAttribution routeId={selected.id}/>}
         {selected.kind==='route'&&<div className="cb-climb-route-actions">
           <ClimbingTickButton routeName={selected.name} done={ticks.completed.has(selected.id)}
             busy={ticks.busy.has(selected.id)} signedIn={ticks.isSignedIn}
