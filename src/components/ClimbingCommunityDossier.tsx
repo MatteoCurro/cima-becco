@@ -29,6 +29,8 @@ export function ClimbingCommunityDossier({state}:{state:ClimbingState}){
       <h2>Posizione proposta e revisionata</h2>
       {sitePoint?<AlpineAtlasMap places={[]} kind="borgo"
        selectedPoint={{...sitePoint,name:selected.name,icon:'△'}}
+       naturalPoints={point?[{slug:'community-draft-coordinate',name:'Punto scelto (da verificare)',
+         lat:point.lat,lng:point.lng,subtype:'draft'}]:[]}
        onCoordinatePick={picking?newPoint=>{setPoint(newPoint);setPicking(false);}:undefined}
        caption="Punto di nuova falesia approvato dalla community" height="min(66vh,640px)"/>:
        <p>Coordinate non disponibili.</p>}
