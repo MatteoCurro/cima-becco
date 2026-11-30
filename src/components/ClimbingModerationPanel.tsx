@@ -1,6 +1,7 @@
 import {useEffect,useState} from 'react';
 import {loadCuratedClimbing} from '../lib/climbingCurated';
 import {ClimbingProposalDiff,ClimbingVersionDiff} from './ClimbingRevisionDiff';
+import {ClimbingIdentityModerationPanel} from './ClimbingIdentityModerationPanel';
 import {readClimbingReviewQueue,reviewClimbingContribution,readClimbingEntityRevisions,
   revertClimbingEntity,readClimbingState,type ClimbingProposal} from '../lib/climbingContributions';
 import './climbingContributions.css';
@@ -131,5 +132,6 @@ export function ClimbingModerationPanel({enabled}:{enabled:boolean}){
         onClick={()=>void revert(item,0)}>Ripristina i dati originali (v0)</button>
     </div>}
   </li>)}</ol>
+  <ClimbingIdentityModerationPanel enabled={enabled}/>
  </section>;
 }
