@@ -76,7 +76,7 @@
   /* When the photo is taller than the viewport, anchor its bottom on the way
      down. Reversing the scroll reveals the switch without an inner scrollbar. */
   position:sticky;
-  top:min(82px, calc(100dvh - var(--cb-climb-sidebar-height, 640px) - 16px));
+  top:var(--cb-climb-sticky-top, 82px);
   align-self:start;
   width:100%;height:auto;min-height:0;overflow:visible;background:#f7f8f4;
 }
