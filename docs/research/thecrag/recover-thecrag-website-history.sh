@@ -27,10 +27,10 @@ git -C "$OUT/repository" diff --name-only "$PRE_CLEANUP" "$CLEANUP" \
 
 # Tutti gli eventi di cancellazione raggiungibili nell'intera storia pubblica
 # (inclusi documenti eliminati PRIMA del grande cleanup).
-git -C "$OUT/repository" log --all --diff-filter=D \
+git -C "$OUT/repository" log -m --all --diff-filter=D \
   --format='COMMIT %H %aI %s' --name-status \
   > "$OUT/all-deletion-events.txt"
-git -C "$OUT/repository" log --all --diff-filter=D --format= --name-only \
+git -C "$OUT/repository" log -m --all --diff-filter=D --format= --name-only \
   | sed '/^$/d' | LC_ALL=C sort -u \
   > "$OUT/all-ever-deleted-paths.txt"
 
