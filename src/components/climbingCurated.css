@@ -68,3 +68,10 @@
 .cb-curated-site-photo.is-placeholder{background:#dfe8d7}
 
 .cb-curated-photo-credit{position:absolute;z-index:2;right:5px;bottom:5px;max-width:60%;padding:4px 5px;border-radius:4px;background:#193c2dcf;color:white;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* M2: one focus state for keyboard navigation, list hover and map pin hover. */
+.cb-curated-site.is-map-focused,.cb-curated-site:focus-within{
+  border-color:#287c54;box-shadow:0 0 0 2px #287c5430,0 6px 20px #15422d18;
+}
+.cb-curated-site.is-map-focused .cb-curated-site-head h2{color:#0d5d39}
+.cb-curated-card-link:focus-visible{outline:2px solid #e7006f;outline-offset:-3px}
