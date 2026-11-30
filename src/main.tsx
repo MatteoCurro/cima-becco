@@ -18,9 +18,9 @@ const designOverride=new URLSearchParams(window.location.search).get('design');
 if(designOverride==='terra'||designOverride==='classic'){
   try{window.localStorage.setItem('cimabecco:design',designOverride);}catch{/* optional */}
 }
-let chosenDesign='terra';
+let chosenDesign=import.meta.env.VITE_TERRA_FORMA_DEFAULT==='true'?'terra':'classic';
 try{chosenDesign=designOverride==='terra'||designOverride==='classic'
-  ?designOverride:window.localStorage.getItem('cimabecco:design')||'terra';}catch{
+  ?designOverride:window.localStorage.getItem('cimabecco:design')||chosenDesign;}catch{
   if(designOverride==='classic')chosenDesign='classic';
 }
 document.documentElement.classList.toggle('cb-terra-forma',chosenDesign!=='classic');
