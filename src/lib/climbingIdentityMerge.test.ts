@@ -86,7 +86,8 @@ describe('M5 identity review preflight — never a destructive G1 merge',()=>{
       states:[s],catalog:[site,route],
       canonicalPath:(id:string)=>id===route.id?'/falesie/rocca-pendice/vie/via-blu/':PATH,
     }));
-    expect(plan.canPropose).toBe(true);
+    expect(plan.canPropose).toBe(false); // Community route navigation isn't released.
+    expect(plan.blockers.some(b=>b.includes('solo le falesie'))).toBe(true);
     expect(plan.warnings.filter(w=>w.includes('Dati divergenti')).length).toBeGreaterThan(0);
     expect(route.gradeReported).toBe('6b');
     expect(route.lengthReportedM).toBe(22);
