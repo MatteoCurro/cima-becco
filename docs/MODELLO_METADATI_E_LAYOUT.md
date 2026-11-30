@@ -500,6 +500,46 @@ Il **sentiero** è l'elemento del **grafo fisico**; l'**itinerario** è una sequ
 
 **Layout**: grado, lunghezza e stile → tabella **protezioni/rinvii/sosta/corda** con campi mancanti marcati «Non disponibile» → contesto e storia → settore e vie vicine. **Numero di spit ≠ numero di rinvii**. Dato assente ≠ via con 0 spit.
 
+### Topo fotografica versionata M3 (30/11/2026)
+
+**Modello e identità:** `photoId` = nome del file Commons verificato, con autore/licenza
+nel manifest G1; `routeId` = identità canonica della via; `segmentId` =
+identità locale del tratto del disegno, `anchorId` = riferimento
+grafico a una sosta condivisa, **non** a un ancoraggio fisicamente verificato.
+Una fotografia può contenere molte linee, nell'ordine `displayOrder`
+autonomo rispetto all'indice delle vie. Non far derivare un nuovo `routeId`
+dal nome, dai pixel o dalla prossimità fra linee.
+
+**Geometria:** `x,y` sono numeri in [0,1] relativi alla **fotografia originale**,
+non longitudine/latitudine. Curve SVG, marker A/B/P/S/U, tratteggi, snap fra
+soste e ritaglio `crop={x,y,width,height}` restano metadati fotografici:
+il ritaglio non cambia i pixel o le coordinate sorgente. `assetVersion`
+registra la versione dell'immagine usata come riferimento; un'immagine
+sostituita richiede nuova verifica dell'allineamento. Touch/pinch, pan e
+viewport non alterano il documento.
+
+**Versioni e diritti:** `src/lib/climbingTopoV2.ts` valida e mantiene lo
+schema `cimabecco.climbing-photo-topo-draft.v2`, con ponte di sola
+compatibilità verso il tag OSM `wikimedia_commons:path` v1. Le
+informazioni v2 aggiuntive non sono proiettate nel formato v1.
+I documenti proposti sono **bozze private**, salvate in
+`climbing_topo_drafts` con revisioni append-only
+`climbing_topo_draft_revisions` sullo stesso Supabase Cima Becco,
+RLS `auth.uid()=user_id`, controllo di concorrenza per revisione e
+nessuna pubblicazione automatica. Undo/redo è locale; ripristinare una
+versione storica richiede un nuovo salvataggio, mai una sovrascrittura
+silenziosa. Solo un processo editoriale successivo, separato e
+autorizzato, può aggiornare il manifest pubblico G1, verificando
+identità via↔foto, coordinate, diritti e sicurezza.
+
+**Componenti riusabili:** `ClimbingTopoCanvas` è il solo motore SVG:
+`ClimbingTopoEditorV2` lo monta nei dossier fotografici pubblici dopo
+login; `ClimbingTopoDraftEditor` conserva la compatibilità con
+l'editor v1 ma riusa lo stesso motore. Non aggiungere canvas paralleli
+o copiare codice GPL/AGPL dai riferimenti OSS. UI responsive senza
+doppio scrolling; aria-label sui marker e comandi di tastiera; immagini
+solo autorizzate con fonte e licenza persistenti.
+
 ## 17. Via multipitch e via alpinistica
 
 Include tutti i campi della via monotiro più:
