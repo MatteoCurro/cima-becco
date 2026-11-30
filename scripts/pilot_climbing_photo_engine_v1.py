@@ -111,6 +111,7 @@ def adapt_candidate(item: dict) -> dict | None:
         return None
     return {
         "provider": provider, "providerId": str(ident), "camera": {"lat": coord[0], "lon": coord[1]},
+        "coordinateRole": raw.get("coordinateRole") if provider=="commons" else "provider_camera",
         "headingDeg": angle, "sourceUrl": source_url, "licenseReview": license_info,
         "publicationAllowed": False,
     }
@@ -141,13 +142,17 @@ def make_pilot(curated: dict, candidates: list[dict], limit: int = 60) -> dict:
             kilometers = distance_km(cam, place)
             if kilometers > 5:  # Candidate search window, NEVER crag grouping or automatic approval.
                 continue
-            direction = bearing(cam, place)
-            delta = heading_error(img["headingDeg"], direction) if img["headingDeg"] is not None else None
+            # Commons File:Location is not unambiguously a camera coordinate;
+            # no heading or computed bearing is asserted for such an unknown role.
+            reliable_camera=img["coordinateRole"]!="unspecified_geotag"
+            direction = bearing(cam, place) if reliable_camera else None
+            delta = heading_error(img["headingDeg"], direction) if (
+                direction is not None and img["headingDeg"] is not None) else None
             status = "candidate_heading" if delta is not None and delta <= 65 else (
                 "candidate_no_heading" if delta is None else "orientation_conflict")
             suggestions.append({
                 "photo": img, "distanceKm": round(kilometers, 3),
-                "bearingToSiteDeg": round(direction, 1),
+                "bearingToSiteDeg": round(direction, 1) if direction is not None else None,
                 "headingErrorDeg": round(delta, 1) if delta is not None else None,
                 "status": status, "publicationAllowed": False,
                 "manualVisualReviewRequired": True,
