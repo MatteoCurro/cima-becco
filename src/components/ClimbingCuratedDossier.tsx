@@ -86,8 +86,8 @@ export function ClimbingCuratedDossier({
     (!query||r.name.toLocaleLowerCase('it').includes(query.toLocaleLowerCase('it')))),
     [scope,query,filter]);
   const sectorRows=useMemo(()=>allSectors.filter(s=>
-    (selected.kind==='site'||s.id===selected.id||isClimbingDescendant(s,selected.id,byId))&&
-    shown.some(r=>isClimbingDescendant(r,s.id,byId))),[allSectors,shown,selected,byId]);
+    (selected.kind==='site'||selected.kind==='route'||s.id===selected.id||isClimbingDescendant(s,selected.id,byId))&&
+    ((filter==='all'&&!query)||shown.some(r=>isClimbingDescendant(r,s.id,byId)))),[allSectors,shown,selected,byId,filter,query]);
   const direct=shown.filter(r=>r.parentId===site.id);
   const counts=climbingGradeCounts(scope);
   const graded=Object.values(counts).reduce((a,b)=>a+b,0);
@@ -204,11 +204,11 @@ export function ClimbingCuratedDossier({
         </label>
         <p className="cb-curated-note">{shown.length} vie corrispondenti</p>
         <div className="cb-curated-sectors-list">
-          {displayedSectors.map((sector,i)=>{
+          {displayedSectors.map((sector)=>{
             const routes=shown.filter(r=>isClimbingDescendant(r,sector.id,byId)&&
               (r.parentId===sector.id||!allSectors.some(inner=>inner.id!==sector.id&&
                 isClimbingDescendant(inner,sector.id,byId)&&isClimbingDescendant(r,inner.id,byId))));
-            const open=expanded.includes(sector.id)||filter!=='all'||query.length>0||displayedSectors.length<4;
+            const open=expanded.includes(sector.id)||filter!=='all'||query.length>0;
             return <article className="cb-curated-sector-card" key={sector.id}>
               <div className="cb-curated-sector-header">
                 <i style={{background:sectorColors.get(sector.id)}}/>
