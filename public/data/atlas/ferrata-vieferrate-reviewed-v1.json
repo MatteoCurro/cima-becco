@@ -3,7 +3,7 @@
   "releaseChannel": "FERRATA_VIEFERRATE_REVIEWED_G2_V1",
   "isPublished": true,
   "counts": {
-    "informativeG2Published": 86,
+    "informativeG2Published": 112,
     "totalVieFerrateSources": 249
   },
   "entities": [
@@ -33,10 +33,10 @@
       "geo": {
         "lat": 46.0592,
         "lng": 9.2128,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Centenario_CAO",
-        "precisionNote": "Riferimento etichettato Ferrata dalla fonte; non costituisce linea percorribile né certificazione di sicurezza."
+        "precisionNote": "Riferimento georeferenziato alla ferrata indicato dalla fonte cartografica; non è documentato come inizio tecnico dei cavi, né come traccia."
       },
       "editorial": {
         "summary": "Lunga ferrata esposta sul Monte Grona sopra Menaggio, con paretine, placche e traversi e uscita poco sotto la vetta panoramica.",
@@ -67,7 +67,7 @@
           },
           "geo": {
             "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Centenario_CAO",
-            "role": "ferrata_entry"
+            "role": "ferrata_reference"
           }
         }
       },
@@ -109,10 +109,10 @@
       "geo": {
         "lat": 45.8526,
         "lng": 9.4615,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_del_Centenario_-_Monte_Resegone",
-        "precisionNote": "Riferimento etichettato Ferrata dalla fonte; non costituisce linea percorribile né certificazione di sicurezza."
+        "precisionNote": "Riferimento georeferenziato alla ferrata indicato dalla fonte cartografica; non è documentato come inizio tecnico dei cavi, né come traccia."
       },
       "editorial": {
         "summary": "Ferrata fra il Passo del Fò e il Pian Serrada sul Resegone, con gradini metallici, pareti calcaree e collegamenti ai sentieri d'alta quota.",
@@ -144,7 +144,7 @@
           },
           "geo": {
             "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_del_Centenario_-_Monte_Resegone",
-            "role": "ferrata_entry"
+            "role": "ferrata_reference"
           }
         }
       },
@@ -186,10 +186,10 @@
       "geo": {
         "lat": 45.8566,
         "lng": 9.4672,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/De_Franco_Silvano",
-        "precisionNote": "Riferimento etichettato Ferrata dalla fonte; non costituisce linea percorribile né certificazione di sicurezza."
+        "precisionNote": "Riferimento georeferenziato alla ferrata indicato dalla fonte cartografica; non è documentato come inizio tecnico dei cavi, né come traccia."
       },
       "editorial": {
         "summary": "Breve ferrata sotto la Punta Cermenati del Resegone, con passaggi atletici e uscita in prossimità della croce di vetta.",
@@ -221,7 +221,7 @@
           },
           "geo": {
             "sourceUrl": "https://ferrataguide.com/ferrata/De_Franco_Silvano",
-            "role": "ferrata_entry"
+            "role": "ferrata_reference"
           }
         }
       },
@@ -263,10 +263,10 @@
       "geo": {
         "lat": 45.8627,
         "lng": 9.32,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_del_25%C2%B0_Venticinquennale_-_Corno_di_Canzo",
-        "precisionNote": "Riferimento etichettato Ferrata dalla fonte; non costituisce linea percorribile né certificazione di sicurezza."
+        "precisionNote": "Riferimento georeferenziato alla ferrata indicato dalla fonte cartografica; non è documentato come inizio tecnico dei cavi, né come traccia."
       },
       "editorial": {
         "summary": "Salita attrezzata sul versante meridionale del Corno Occidentale di Canzo, fra placche calcaree, tratti verticali e panorami sul Triangolo Lariano.",
@@ -299,7 +299,7 @@
           },
           "geo": {
             "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_del_25%C2%B0_Venticinquennale_-_Corno_di_Canzo",
-            "role": "ferrata_entry"
+            "role": "ferrata_reference"
           }
         }
       },
@@ -314,6 +314,86 @@
       "operationalStatusVerified": false,
       "technicalRouteGeometryVerified": false,
       "safetyVerified": false
+    },
+    {
+      "sourceId": "vieferrate:article:7a8369e97583da30a579",
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/80-piccole-dolomiti/175-pojesi.html",
+      "checkedAt": "2026-11-30T06:45:53.262Z",
+      "canonicalId": "cb-ferrata-vf-0142",
+      "kind": "equipped_trail",
+      "slug": "sentiero-alpinistico-angelo-pojesi-carega",
+      "name": "Sentiero alpinistico Angelo Pojesi al Carega",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/80-piccole-dolomiti/175-pojesi.html",
+          "note": "Relazione storica VieFerrate.it, identità e caratteristiche"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Sentiero_Alpinistico_Angelo_Pojesi",
+          "note": "Riferimento geografico etichettato Ferrata dalla fonte indipendente"
+        }
+      ],
+      "geo": {
+        "lat": 45.7046,
+        "lng": 11.1154,
+        "role": "ferrata_reference",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Sentiero_Alpinistico_Angelo_Pojesi",
+        "precisionNote": "Posizione della ferrata pubblicata dalla fonte cartografica; non identifica necessariamente l'attacco tecnico e non è una traccia percorribile."
+      },
+      "editorial": {
+        "summary": "Itinerario misto su roccia e sentiero nelle Piccole Dolomiti, dal Passo Pertica verso Costa Media e il gruppo del Carega.",
+        "ferrata": "Il sentiero Pojesi alterna brevi sezioni attrezzate a terreno escursionistico su una dorsale aperta. La salita segue il bordo dei risalti rocciosi verso Costa Media e non coincide con una ferrata sportiva continua; parte dell'impegno deriva dal dislivello e dai collegamenti nel gruppo del Carega.",
+        "approach": "Dal Rifugio Revolto si raggiunge il Rifugio Passo Pertica, quindi la diramazione che scende brevemente all'inizio dei tratti attrezzati.",
+        "return": "Dall'uscita sul crinale si rientra verso il Rifugio Passo Pertica attraverso i sentieri del Carega, oppure si prosegue verso altri valichi.",
+        "planning": "Per valutare il giro occorre distinguere i tratti di cavo dagli spostamenti sui sentieri d'alta quota."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [
+          "scale",
+          "pioli",
+          "cavo di sicurezza"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "approach": 30,
+          "descent": 120
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "historic": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/80-piccole-dolomiti/175-pojesi.html",
+            "method": "reported",
+            "date": "relazione storica"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/Sentiero_Alpinistico_Angelo_Pojesi",
+            "method": "reported",
+            "role": "ferrata_reference"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/80-piccole-dolomiti/175-pojesi.html",
+        "licenceNote": "Testo editoriale originale basato su dati VieFerrate.it, riuso dichiarato autorizzato; diritti delle fotografie, topo e GPX separati.",
+        "author": "VieFerrate.it, autore originale come indicato nella relazione"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false,
+      "geometryReconciliation": {
+        "status": "unmatched",
+        "physicalWayIds": [],
+        "wholeItineraryGpx": null,
+        "meaning": "La geometria della ferrata non è ancora legata per identità alle way OSM; sulla mappa sono visibili solo sorgenti fisiche vicine."
+      }
     },
     {
       "sourceId": "vieferrate:article:9160948f6b39a2fdccce",
@@ -491,10 +571,10 @@
       "geo": {
         "lat": 46.4257,
         "lng": 13.4518,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/Sentiero_attrezzato_Augusto_ed_Elenita_Leva",
-        "precisionNote": "Punto identificato come Ferrata dalla fonte: non una traccia tecnica, non una garanzia di raggiungibilità"
+        "precisionNote": "Riferimento georeferenziato alla ferrata indicato dalla fonte cartografica; non è documentato come inizio tecnico dei cavi, né come traccia."
       },
       "editorial": {
         "summary": "Sentiero attrezzato delle cenge dello Jôf di Montasio tra Forca dei Disteis e Forca del Palone nelle Alpi Giulie.",
@@ -547,6 +627,163 @@
       "operationalStatusVerified": false,
       "technicalRouteGeometryVerified": false,
       "safetyVerified": false
+    },
+    {
+      "sourceId": "vieferrate:article:4127541a269a8701dbed",
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/70-cadini/41-bonacossa.html",
+      "checkedAt": "2026-11-30T06:45:53.262Z",
+      "canonicalId": "cb-ferrata-vf-0127",
+      "kind": "equipped_trail",
+      "slug": "sentiero-attrezzato-bonacossa-cadini-misurina",
+      "name": "Sentiero attrezzato Alberto Bonacossa ai Cadini di Misurina",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/70-cadini/41-bonacossa.html",
+          "note": "Relazione storica VieFerrate.it, identità e caratteristiche"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Sentiero_Bonacossa",
+          "note": "Punto cartografico della via, non attacco certificato"
+        }
+      ],
+      "geo": {
+        "lat": 46.603,
+        "lng": 12.2985,
+        "role": "ferrata_reference",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Sentiero_Bonacossa",
+        "precisionNote": "Punto di riferimento della via; non prova l'attacco o la geometria del percorso."
+      },
+      "editorial": {
+        "summary": "Traversata attrezzata nei Cadini di Misurina fra forcelle, canaloni e cenge, con possibilità di collegare il Rifugio Col de Varda e Fonda Savio.",
+        "ferrata": "Il sentiero Bonacossa attraversa i Cadini lungo un percorso vario, che collega diversi intagli rocciosi e attraversa valloni detritici. Scale e cavi proteggono i passaggi più ripidi, ma gran parte della traversata resta escursionistica su terreno esposto e ghiaioso.",
+        "approach": "Si può partire dal settore del Rifugio Col de Varda oppure dal versante delle Tre Cime, passando per Forcella Rimbianco e gli accessi del gruppo.",
+        "return": "Il percorso può concludersi in altra località rispetto alla partenza; il rientro va pianificato sui sentieri di collegamento tra Col de Varda, Fonda Savio e le Tre Cime.",
+        "planning": "Il punto geografico è riferito a uno dei passaggi attrezzati, non alla geometria completa dell'intera traversata."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [
+          "scale",
+          "pioli",
+          "cavo di sicurezza",
+          "galleria"
+        ],
+        "sourceDurationsMinutesByRole": {},
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "historic": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/70-cadini/41-bonacossa.html",
+            "method": "reported",
+            "date": "relazione storica"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/Sentiero_Bonacossa",
+            "method": "reported",
+            "role": "ferrata_reference"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/70-cadini/41-bonacossa.html",
+        "licenceNote": "Testo editoriale originale basato su dati VieFerrate.it, riuso dichiarato autorizzato; diritti delle fotografie, topo e GPX separati.",
+        "author": "VieFerrate.it, autore originale come indicato nella relazione"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false,
+      "geometryReconciliation": {
+        "status": "unmatched",
+        "physicalWayIds": [],
+        "wholeItineraryGpx": null,
+        "meaning": "La geometria della ferrata non è ancora legata per identità alle way OSM; sulla mappa sono visibili solo sorgenti fisiche vicine."
+      }
+    },
+    {
+      "sourceId": "vieferrate:article:5e539143a0c61d75ef75",
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/73-fanes/231-cengia-veronesi.html",
+      "checkedAt": "2026-11-30T06:45:53.262Z",
+      "canonicalId": "cb-ferrata-vf-0134",
+      "kind": "equipped_trail",
+      "slug": "sentiero-attrezzato-cengia-luigi-veronesi",
+      "name": "Sentiero attrezzato della Cengia Luigi Veronesi",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/73-fanes/231-cengia-veronesi.html",
+          "note": "Relazione storica VieFerrate.it, identità e caratteristiche"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Via_ferrata_Luigi_Veronesi",
+          "note": "Punto cartografico della via, non attacco certificato"
+        },
+        {
+          "url": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/ferrate/ferrata-cesco-tomaselli-cengia-luigi-veronesi",
+          "note": "Riscontro indipendente di denominazione, ubicazione e itinerario"
+        }
+      ],
+      "geo": {
+        "lat": 46.5429,
+        "lng": 12.0181,
+        "role": "ferrata_reference",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Via_ferrata_Luigi_Veronesi",
+        "precisionNote": "Punto di riferimento della via; non prova l'attacco o la geometria del percorso."
+      },
+      "editorial": {
+        "summary": "Traversata su cengia e in galleria sul versante della Punta Fanes Sud, con accesso collegato ai primi tratti della Tomaselli.",
+        "ferrata": "La Cengia Veronesi segue un percorso a mezzacosta sulle pareti di Fanes, toccando un tunnel e traversi esposti. Il collegamento iniziale sfrutta parte dell'accesso alla Tomaselli, ma il sentiero attrezzato ha un proprio sviluppo e non rappresenta l'intera ferrata di salita alla Punta Fanes Sud.",
+        "approach": "Dal Passo Falzarego si raggiunge il Bivacco della Chiesa e la zona della Tomaselli; si segue poi la diramazione per la cengia.",
+        "return": "La traversata riporta a sentieri e ghiaioni del versante, per rientrare verso il Lagazuoi o al Passo Falzarego secondo la variante.",
+        "planning": "L'accesso richiede di riconoscere la biforcazione: la ferrata Tomaselli e la Cengia Veronesi non sono la stessa via."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [
+          "cavo di sicurezza"
+        ],
+        "sourceDurationsMinutesByRole": {},
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "historic": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/73-fanes/231-cengia-veronesi.html",
+            "method": "reported",
+            "date": "relazione storica"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/Via_ferrata_Luigi_Veronesi",
+            "method": "reported",
+            "role": "ferrata_reference"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/73-fanes/231-cengia-veronesi.html",
+        "licenceNote": "Testo editoriale originale basato su dati VieFerrate.it, riuso dichiarato autorizzato; diritti delle fotografie, topo e GPX separati.",
+        "author": "VieFerrate.it, autore originale come indicato nella relazione"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false,
+      "geometryReconciliation": {
+        "status": "unmatched",
+        "physicalWayIds": [],
+        "wholeItineraryGpx": null,
+        "meaning": "La geometria della ferrata non è ancora legata per identità alle way OSM; sulla mappa sono visibili solo sorgenti fisiche vicine."
+      }
     },
     {
       "sourceId": "vieferrate:article:2d5906ca683d409e34af",
@@ -860,6 +1097,81 @@
       "safetyVerified": false
     },
     {
+      "sourceId": "vieferrate:article:7a7334a506cb9927ebc2",
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/70-cadini/428-durissini.html",
+      "checkedAt": "2026-11-30T06:45:53.262Z",
+      "canonicalId": "cb-ferrata-vf-0128",
+      "kind": "equipped_trail",
+      "slug": "sentiero-attrezzato-durissini-cadini",
+      "name": "Sentiero attrezzato Durissini ai Cadini",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/70-cadini/428-durissini.html",
+          "note": "Relazione storica VieFerrate.it, identità e caratteristiche"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Sentiero_Durissini",
+          "note": "Riferimento geografico etichettato Ferrata dalla fonte indipendente"
+        }
+      ],
+      "geo": {
+        "lat": 46.5847,
+        "lng": 12.2881,
+        "role": "ferrata_reference",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Sentiero_Durissini",
+        "precisionNote": "Posizione della ferrata pubblicata dalla fonte cartografica; non identifica necessariamente l'attacco tecnico e non è una traccia percorribile."
+      },
+      "editorial": {
+        "summary": "Breve sentiero attrezzato nei Cadini di Misurina, sotto il Rifugio Fonda Savio, utile come raccordo nell'itinerario delle forcelle.",
+        "ferrata": "Il sentiero Durissini supera un breve risalto roccioso in prossimità dei Cadini con un passaggio protetto e una scala metallica. Il percorso è corto e si inserisce in escursioni più lunghe tra le forcelle: non deve essere presentato come una ferrata autonoma di grande sviluppo.",
+        "approach": "Dal Rifugio Fonda Savio e dai sentieri che attraversano i Cadini si raggiunge il breve tratto protetto, vicino alle altre diramazioni del gruppo.",
+        "return": "Dopo il passaggio attrezzato si rientra sul medesimo sentiero o si continua verso il Rifugio Fonda Savio, secondo l'itinerario scelto.",
+        "planning": "Il breve sviluppo tecnico e la lunghezza del giro montano restano dati distinti."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [
+          "scale"
+        ],
+        "sourceDurationsMinutesByRole": {},
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "historic": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/70-cadini/428-durissini.html",
+            "method": "reported",
+            "date": "relazione storica"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/Sentiero_Durissini",
+            "method": "reported",
+            "role": "ferrata_reference"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/70-cadini/428-durissini.html",
+        "licenceNote": "Testo editoriale originale basato su dati VieFerrate.it, riuso dichiarato autorizzato; diritti delle fotografie, topo e GPX separati.",
+        "author": "VieFerrate.it, autore originale come indicato nella relazione"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false,
+      "geometryReconciliation": {
+        "status": "unmatched",
+        "physicalWayIds": [],
+        "wholeItineraryGpx": null,
+        "meaning": "La geometria della ferrata non è ancora legata per identità alle way OSM; sulla mappa sono visibili solo sorgenti fisiche vicine."
+      }
+    },
+    {
       "sourceId": "vieferrate:article:73ca97e243ff15b91fa2",
       "status": "published",
       "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/16-punta-almana.html",
@@ -1015,6 +1327,157 @@
       "operationalStatusVerified": false
     },
     {
+      "sourceId": "vieferrate:article:cc009d564d5acc7ae869",
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/80-piccole-dolomiti/97-falcipieri.html",
+      "checkedAt": "2026-11-30T06:59:02.235Z",
+      "canonicalId": "cb-ferrata-vf-0149",
+      "kind": "equipped_trail",
+      "slug": "sentiero-attrezzato-gaetano-falcipieri-cinque-cime-pasubio",
+      "name": "Sentiero attrezzato Gaetano Falcipieri alle Cinque Cime del Pasubio",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/80-piccole-dolomiti/97-falcipieri.html",
+          "note": "Relazione originale VieFerrate.it, nome, percorso e classificazione"
+        },
+        {
+          "url": "https://alpinverse.com/en/ferrata/Ferrata_Gaetano_Falcipieri_-_Pasubio",
+          "note": "Inizio ferrata distinto dal parcheggio indicato esplicitamente da fonte cartografica indipendente"
+        },
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/80-piccole-dolomiti/97-falcipieri.html",
+          "note": "Fonte indipendente a riscontro di nome, percorso e settore montuoso"
+        }
+      ],
+      "geo": {
+        "lat": 45.7796,
+        "lng": 11.2258,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://alpinverse.com/en/ferrata/Ferrata_Gaetano_Falcipieri_-_Pasubio",
+        "precisionNote": "Coordinate segnalate come 'Start of the ferrata' dalla fonte cartografica; non equivalgono a una traccia del percorso."
+      },
+      "editorial": {
+        "summary": "Lunga traversata di cresta sopra la Strada delle 52 Gallerie, attraverso le Cinque Cime del Pasubio, con brevi tratti attrezzati.",
+        "ferrata": "Il sentiero Falcipieri percorre lo spartiacque fra la Val Leogra e la Val Posina, collegando selle, torri e cime con numerosi tratti di cammino. I passaggi protetti sono concentrati in alcuni canalini, camini e brevi cenge: scale, catene e cavi aiutano nei risalti rocciosi ma non formano una ferrata continua. Il percorso è caratteristico per lo sviluppo lungo la cresta e la presenza delle fortificazioni della Grande Guerra.",
+        "approach": "Da Bocchetta Campiglia si segue il sentiero che sale a destra dell'imbocco della Strada delle 52 Gallerie, puntando alle prime rocce della cresta; l'inizio dell'itinerario attrezzato è distinto dalla galleria iniziale.",
+        "return": "Dopo le ultime cime si raggiunge il settore di Porte di Pasubio e del Rifugio Achille Papa. Il rientro classico segue la Strada delle 52 Gallerie fino a Bocchetta Campiglia.",
+        "planning": "Il tratto delle Cinque Cime va classificato come sentiero attrezzato, non come una sequenza senza soluzione di continuità di ferrate verticali. L'intero giro è lungo e richiede un buon margine di tempo."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [
+          "galleria"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "descent": 150
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "historical": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/80-piccole-dolomiti/97-falcipieri.html",
+            "method": "reported"
+          },
+          "geo": {
+            "sourceUrl": "https://alpinverse.com/en/ferrata/Ferrata_Gaetano_Falcipieri_-_Pasubio",
+            "method": "reported",
+            "role": "ferrata_entry"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/80-piccole-dolomiti/97-falcipieri.html",
+        "licenceNote": "Testo editoriale originale, basato sulla relazione storica VieFerrate.it. Permesso di riuso della fonte dichiarato dal proprietario del progetto; nessuna immagine o GPX di terzi riprodotti.",
+        "author": "VieFerrate.it, crediti della relazione come riportati alla fonte"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    {
+      "sourceId": "vieferrate:article:b043b8a37c75f0ec0dab",
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/80-piccole-dolomiti/78-cornetto.html",
+      "checkedAt": "2026-11-30T06:45:53.262Z",
+      "canonicalId": "cb-ferrata-vf-0148",
+      "kind": "equipped_trail",
+      "slug": "sentiero-attrezzato-monte-cornetto-piccole-dolomiti",
+      "name": "Sentiero attrezzato del Monte Cornetto",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/80-piccole-dolomiti/78-cornetto.html",
+          "note": "Relazione storica VieFerrate.it, identità e caratteristiche"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Attrezzato_al_Monte_Corneto",
+          "note": "Riferimento geografico etichettato Ferrata dalla fonte indipendente"
+        }
+      ],
+      "geo": {
+        "lat": 45.7438,
+        "lng": 11.1765,
+        "role": "ferrata_reference",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Attrezzato_al_Monte_Corneto",
+        "precisionNote": "Posizione della ferrata pubblicata dalla fonte cartografica; non identifica necessariamente l'attacco tecnico e non è una traccia percorribile."
+      },
+      "editorial": {
+        "summary": "Sentiero storico del Monte Cornetto nelle Piccole Dolomiti, fra vecchie gallerie militari, catene e brevi tratti protetti.",
+        "ferrata": "Il percorso attrezzato del Monte Cornetto attraversa resti e gallerie della Grande Guerra, con alcuni passaggi assistiti da catene. La via conserva principalmente carattere escursionistico e storico, intervallando attraversamenti su roccia a tratti di sentiero nel gruppo del Pasubio.",
+        "approach": "Da Passo Campogrosso si seguono i sentieri in direzione Passo Seletta e Monte Cornetto, raggiungendo la zona dei primi raccordi attrezzati.",
+        "return": "Il rientro può seguire la dorsale dei Tre Apostoli e gli itinerari che toccano le gallerie storiche, oppure la salita.",
+        "planning": "Per le gallerie può essere utile una lampada frontale; non sono tratti di ferrata continua."
+      },
+      "facts": {
+        "originalGrade": "facile",
+        "gradeScale": "vieferrate_historical_descriptive_italian",
+        "equipment": [
+          "catene",
+          "galleria"
+        ],
+        "sourceDurationsMinutesByRole": {},
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": 100,
+          "wholeTourGainM": 450
+        },
+        "provenance": {
+          "historic": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/80-piccole-dolomiti/78-cornetto.html",
+            "method": "reported",
+            "date": "relazione storica"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/Attrezzato_al_Monte_Corneto",
+            "method": "reported",
+            "role": "ferrata_reference"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/80-piccole-dolomiti/78-cornetto.html",
+        "licenceNote": "Testo editoriale originale basato su dati VieFerrate.it, riuso dichiarato autorizzato; diritti delle fotografie, topo e GPX separati.",
+        "author": "VieFerrate.it, autore originale come indicato nella relazione"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false,
+      "geometryReconciliation": {
+        "status": "unmatched",
+        "physicalWayIds": [],
+        "wholeItineraryGpx": null,
+        "meaning": "La geometria della ferrata non è ancora legata per identità alle way OSM; sulla mappa sono visibili solo sorgenti fisiche vicine."
+      }
+    },
+    {
       "sourceId": "vieferrate:article:3d2c0f9cc81e553949fb",
       "status": "published",
       "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/324-sasse.html",
@@ -1099,6 +1562,86 @@
       "safetyVerified": false
     },
     {
+      "sourceId": "vieferrate:article:1195577a9885ec05de17",
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/73-fanes/91-tru-dolomieu.html",
+      "checkedAt": "2026-11-30T06:45:53.262Z",
+      "canonicalId": "cb-ferrata-vf-0137",
+      "kind": "equipped_trail",
+      "slug": "sentiero-attrezzato-tru-dolomieu-conturines",
+      "name": "Sentiero attrezzato Tru Dolomieu alla Cima Conturines",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/73-fanes/91-tru-dolomieu.html",
+          "note": "Relazione storica VieFerrate.it, identità e caratteristiche"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/ConturinessteigTru_Dolomieu",
+          "note": "Riferimento geografico etichettato Ferrata dalla fonte indipendente"
+        }
+      ],
+      "geo": {
+        "lat": 46.5757,
+        "lng": 11.9777,
+        "role": "ferrata_reference",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/ConturinessteigTru_Dolomieu",
+        "precisionNote": "Posizione della ferrata pubblicata dalla fonte cartografica; non identifica necessariamente l'attacco tecnico e non è una traccia percorribile."
+      },
+      "editorial": {
+        "summary": "Sentiero alpinistico attrezzato sopra Capanna Alpina, con sviluppo in ambiente isolato fino alla cresta della Cima Conturines.",
+        "ferrata": "Il Tru Dolomieu risale la parte alta della Cima Conturines attraverso gradoni, cenge e brevi tratti assicurati. La sezione metallica non è lunga rispetto alla salita complessiva, che attraversa una vasta zona d'alta montagna con sentieri, pietraie e cambiamenti di direzione.",
+        "approach": "Dalla Capanna Alpina si sale verso il Passo Tadega e la Valle di Laveres, poi ai sentieri che portano verso la cresta della Conturines.",
+        "return": "Il ritorno segue generalmente la via di salita, passando nuovamente per la zona del lago e il Passo Tadega fino alla Capanna Alpina.",
+        "planning": "L'impegno deriva soprattutto dal lungo accesso, dal dislivello e dall'ambiente d'alta quota."
+      },
+      "facts": {
+        "originalGrade": "facile",
+        "gradeScale": "vieferrate_historical_descriptive_italian",
+        "equipment": [
+          "scale",
+          "cavo di sicurezza",
+          "staffe"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "approach": 210,
+          "descent": 150
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": 100,
+          "wholeTourGainM": 1350
+        },
+        "provenance": {
+          "historic": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/73-fanes/91-tru-dolomieu.html",
+            "method": "reported",
+            "date": "relazione storica"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/ConturinessteigTru_Dolomieu",
+            "method": "reported",
+            "role": "ferrata_reference"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/73-fanes/91-tru-dolomieu.html",
+        "licenceNote": "Testo editoriale originale basato su dati VieFerrate.it, riuso dichiarato autorizzato; diritti delle fotografie, topo e GPX separati.",
+        "author": "VieFerrate.it, autore originale come indicato nella relazione"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false,
+      "geometryReconciliation": {
+        "status": "unmatched",
+        "physicalWayIds": [],
+        "wholeItineraryGpx": null,
+        "meaning": "La geometria della ferrata non è ancora legata per identità alle way OSM; sulla mappa sono visibili solo sorgenti fisiche vicine."
+      }
+    },
+    {
       "sourceId": "vieferrate:article:07f891dac32d76e19e99",
       "status": "published",
       "sourceUrl": "https://www.vieferrate.it/pag-relazioni/abruzzo/106-gran-sasso/229-ventricini.html",
@@ -1124,10 +1667,10 @@
       "geo": {
         "lat": 42.4818,
         "lng": 13.5527,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/Ventricini",
-        "precisionNote": "Punto identificato come Ferrata dalla fonte: non una traccia tecnica, non una garanzia di raggiungibilità"
+        "precisionNote": "Riferimento georeferenziato alla ferrata indicato dalla fonte cartografica; non è documentato come inizio tecnico dei cavi, né come traccia."
       },
       "editorial": {
         "summary": "Percorso attrezzato sul fianco del Corno Piccolo nel Gran Sasso, con tratti su cengia, saliscendi rocciosi e passaggi protetti.",
@@ -1206,10 +1749,10 @@
       "geo": {
         "lat": 46.4415,
         "lng": 12.5656,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Adventure_Climb_Varmost",
-        "precisionNote": "Punto identificato come Ferrata dalla fonte: non una traccia tecnica, non una garanzia di raggiungibilità"
+        "precisionNote": "Riferimento georeferenziato alla ferrata indicato dalla fonte cartografica; non è documentato come inizio tecnico dei cavi, né come traccia."
       },
       "editorial": {
         "summary": "Ferrata sportiva al Clap Varmost sopra Forni di Sopra, con ponte sospeso, passaggi atletici e avvicinamento possibile da Som Picol.",
@@ -1582,6 +2125,81 @@
       "safetyVerified": false
     },
     {
+      "sourceId": "vieferrate:article:6d9d538c19c014fd8c89",
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/80-piccole-dolomiti/232-angelo-viali.html",
+      "checkedAt": "2026-11-30T06:45:53.262Z",
+      "canonicalId": "cb-ferrata-vf-0145",
+      "kind": "ferrata",
+      "slug": "via-ferrata-angelo-viali-gramolon",
+      "name": "Via ferrata Angelo Viali al Monte Gramolon",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/80-piccole-dolomiti/232-angelo-viali.html",
+          "note": "Relazione storica VieFerrate.it, identità e caratteristiche"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Via_Ferrata_Angelo_Viali_%28inkl_Via_Ferrata_Ezio_Ferrari%29",
+          "note": "Riferimento geografico etichettato Ferrata dalla fonte indipendente"
+        }
+      ],
+      "geo": {
+        "lat": 45.6753,
+        "lng": 11.1614,
+        "role": "ferrata_reference",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Via_Ferrata_Angelo_Viali_%28inkl_Via_Ferrata_Ezio_Ferrari%29",
+        "precisionNote": "Posizione della ferrata pubblicata dalla fonte cartografica; non identifica necessariamente l'attacco tecnico e non è una traccia percorribile."
+      },
+      "editorial": {
+        "summary": "Ferrata al Monte Gramolon nelle Piccole Dolomiti, con lunghe scale, salti rocciosi e collegamento al Rifugio Bertagnoli.",
+        "ferrata": "La Angelo Viali affronta un ripido canalone roccioso con scale metalliche, brevi passaggi verticali e tratti di raccordo sul terreno naturale. La parte sommitale può essere collegata alla via Ezio Ferrari, ma i nomi identificano due tratti con caratteristiche differenti.",
+        "approach": "Dal Rifugio Bertagnoli si segue il sentiero 221 verso la base della parete, dove iniziano le scale e i passaggi attrezzati.",
+        "return": "Dalla sommità si può scendere dai sentieri verso Passo Ristele e Passo Scagina, tornando sul versante del Rifugio Bertagnoli.",
+        "planning": "La fonte cartografica descrive anche l'eventuale prosecuzione Ezio Ferrari: non equivale a un'unica linea tecnica."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [
+          "cavo di sicurezza"
+        ],
+        "sourceDurationsMinutesByRole": {},
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": 200,
+          "wholeTourGainM": 560
+        },
+        "provenance": {
+          "historic": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/80-piccole-dolomiti/232-angelo-viali.html",
+            "method": "reported",
+            "date": "relazione storica"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/Via_Ferrata_Angelo_Viali_%28inkl_Via_Ferrata_Ezio_Ferrari%29",
+            "method": "reported",
+            "role": "ferrata_reference"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/80-piccole-dolomiti/232-angelo-viali.html",
+        "licenceNote": "Testo editoriale originale basato su dati VieFerrate.it, riuso dichiarato autorizzato; diritti delle fotografie, topo e GPX separati.",
+        "author": "VieFerrate.it, autore originale come indicato nella relazione"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false,
+      "geometryReconciliation": {
+        "status": "unmatched",
+        "physicalWayIds": [],
+        "wholeItineraryGpx": null,
+        "meaning": "La geometria della ferrata non è ancora legata per identità alle way OSM; sulla mappa sono visibili solo sorgenti fisiche vicine."
+      }
+    },
+    {
       "sourceId": "vieferrate:article:d5585d3040bfb621e80a",
       "status": "published",
       "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/87-alpi-giulie/115-anita-goitan.html",
@@ -1607,10 +2225,10 @@
       "geo": {
         "lat": 46.4278,
         "lng": 13.5055,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/Sentiero_attrezzato_Anita_Goitan",
-        "precisionNote": "Punto identificato come Ferrata dalla fonte: non una traccia tecnica, non una garanzia di raggiungibilità"
+        "precisionNote": "Riferimento georeferenziato alla ferrata indicato dalla fonte cartografica; non è documentato come inizio tecnico dei cavi, né come traccia."
       },
       "editorial": {
         "summary": "Lunga traversata attrezzata sulle cenge dello Jôf Fuart nelle Alpi Giulie, tra la Forcella Riofreddo e la Forcella Lavinal dell'Orso.",
@@ -1848,10 +2466,10 @@
       "geo": {
         "lat": 44.3485,
         "lng": 10.5256,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/Balze_di_Malpasso",
-        "precisionNote": "Punto identificato come Ferrata dalla fonte: non una traccia tecnica, non una garanzia di raggiungibilità"
+        "precisionNote": "Riferimento georeferenziato alla ferrata indicato dalla fonte cartografica; non è documentato come inizio tecnico dei cavi, né come traccia."
       },
       "editorial": {
         "summary": "Ferrata sopra la valle del Dolo, nell'Appennino reggiano presso Castagnola e Toano, con ponti e varianti attrezzate.",
@@ -1931,10 +2549,10 @@
       "geo": {
         "lat": 45.9494,
         "lng": 9.3763,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/CAI_Mandello_al_Sasso_dei_Carbonari",
-        "precisionNote": "Riferimento etichettato Ferrata dalla fonte; non costituisce linea percorribile né certificazione di sicurezza."
+        "precisionNote": "Riferimento georeferenziato alla ferrata indicato dalla fonte cartografica; non è documentato come inizio tecnico dei cavi, né come traccia."
       },
       "editorial": {
         "summary": "Ferrata sulle rocce del Sasso dei Carbonari, sopra Mandello del Lario, inserita in una lunga salita nell'ambiente alpino delle Grigne.",
@@ -1963,7 +2581,7 @@
           },
           "geo": {
             "sourceUrl": "https://ferrataguide.com/ferrata/CAI_Mandello_al_Sasso_dei_Carbonari",
-            "role": "ferrata_entry"
+            "role": "ferrata_reference"
           }
         }
       },
@@ -1971,6 +2589,81 @@
         "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/54-cai-mandello.html",
         "licenceNote": "Rielaborazione editoriale originale su base VieFerrate.it; permesso di riutilizzo dichiarato dall'utente, variante CC del singolo contributo da confermare. Non sono stati copiati media, GPX o testi di terzi.",
         "author": "VieFerrate.it, autore della singola relazione indicato alla fonte"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    {
+      "sourceId": "vieferrate:article:47c8ad8f1b328fd14a5b",
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/76-alpi-carniche/66-cai-portogruaro.html",
+      "checkedAt": "2026-11-30T06:59:02.235Z",
+      "canonicalId": "cb-ferrata-vf-0139",
+      "kind": "ferrata",
+      "slug": "via-ferrata-cai-portogruaro-monte-chiadenis",
+      "name": "Via ferrata CAI Portogruaro al Monte Chiadenis",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/76-alpi-carniche/66-cai-portogruaro.html",
+          "note": "Relazione originale VieFerrate.it, nome, percorso e classificazione"
+        },
+        {
+          "url": "https://alpinverse.com/en/ferrata/CAI_Portogruaro",
+          "note": "Inizio ferrata distinto dal parcheggio indicato esplicitamente da fonte cartografica indipendente"
+        },
+        {
+          "url": "https://www.cai-fvg.it/sentieri-cai-fvg/le-vie-ferrate-in-friuli-venezia-giulia/",
+          "note": "Fonte indipendente a riscontro di nome, percorso e settore montuoso"
+        }
+      ],
+      "geo": {
+        "lat": 46.622,
+        "lng": 12.7277,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://alpinverse.com/en/ferrata/CAI_Portogruaro",
+        "precisionNote": "Coordinate segnalate come 'Start of the ferrata' dalla fonte cartografica; non equivalgono a una traccia del percorso."
+      },
+      "editorial": {
+        "summary": "Ferrata della cresta sud-occidentale del Monte Chiadenis, nelle Alpi Carniche, tra vecchie fortificazioni, cenge e brevi risalti rocciosi.",
+        "ferrata": "La via CAI Portogruaro risale il versante sud-occidentale del Monte Chiadenis dal sistema di forcelle e fortificazioni a monte del Rifugio Calvi. Tratti rocciosi e passaggi attrezzati si alternano a resti militari, grotte e camminamenti. Sul lato opposto della montagna si trova la distinta Via di Guerra, spesso percorsa in successione ma non coincidente con la Portogruaro.",
+        "approach": "Dal Rifugio Pier Fortunato Calvi si sale alla vicina forcella con i resti delle fortificazioni per raggiungere l'attacco della cresta sud-occidentale. Il rifugio si raggiunge dai sentieri della Val Sesis.",
+        "return": "Dall'uscita in alto si può scegliere il ritorno per la stessa linea oppure una traversata sulla Via di Guerra del versante orientale, che è una ferrata autonoma e richiede una pianificazione specifica.",
+        "planning": "La relazione storica descrive anche l'itinerario combinato con la Via di Guerra. La denominazione CAI Portogruaro identifica soltanto la linea sud-occidentale; le due vie non devono essere fuse in un unico dato geografico."
+      },
+      "facts": {
+        "originalGrade": "difficile",
+        "gradeScale": "vieferrate_historical_descriptive_italian",
+        "equipment": [
+          "staffe"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "technical_section": 225
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "historical": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/76-alpi-carniche/66-cai-portogruaro.html",
+            "method": "reported"
+          },
+          "geo": {
+            "sourceUrl": "https://alpinverse.com/en/ferrata/CAI_Portogruaro",
+            "method": "reported",
+            "role": "ferrata_entry"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/76-alpi-carniche/66-cai-portogruaro.html",
+        "licenceNote": "Testo editoriale originale, basato sulla relazione storica VieFerrate.it. Permesso di riuso della fonte dichiarato dal proprietario del progetto; nessuna immagine o GPX di terzi riprodotti.",
+        "author": "VieFerrate.it, crediti della relazione come riportati alla fonte"
       },
       "qualityGate": "G2",
       "seoIndexable": true,
@@ -2005,10 +2698,10 @@
       "geo": {
         "lat": 44.504,
         "lng": 7.1968,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/en/ferrata/Ferrata_Camoglieres",
-        "precisionNote": "Riferimento etichettato Ferrata dalla fonte; non costituisce linea percorribile né certificazione di sicurezza."
+        "precisionNote": "Riferimento georeferenziato alla ferrata indicato dalla fonte cartografica; non è documentato come inizio tecnico dei cavi, né come traccia."
       },
       "editorial": {
         "summary": "Ferrata sulle balze rocciose sopra Camoglieres, nel comune di Macra in Valle Maira, con cenge, pareti e un ponte tibetano.",
@@ -2039,7 +2732,7 @@
           },
           "geo": {
             "sourceUrl": "https://ferrataguide.com/en/ferrata/Ferrata_Camoglieres",
-            "role": "ferrata_entry"
+            "role": "ferrata_reference"
           }
         }
       },
@@ -2054,6 +2747,85 @@
       "operationalStatusVerified": false,
       "technicalRouteGeometryVerified": false,
       "safetyVerified": false
+    },
+    {
+      "sourceId": "vieferrate:article:e90fd3e5383d32a0a9b6",
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/80-piccole-dolomiti/51-campalani.html",
+      "checkedAt": "2026-11-30T06:45:53.262Z",
+      "canonicalId": "cb-ferrata-vf-0147",
+      "kind": "ferrata",
+      "slug": "via-ferrata-carlo-campalani-cima-carega",
+      "name": "Via ferrata Carlo Campalani alla Cima Carega",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/80-piccole-dolomiti/51-campalani.html",
+          "note": "Relazione storica VieFerrate.it, identità e caratteristiche"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Via_Ferrata_Carlo_Campalani",
+          "note": "Riferimento geografico etichettato Ferrata dalla fonte indipendente"
+        }
+      ],
+      "geo": {
+        "lat": 45.7202,
+        "lng": 11.1338,
+        "role": "ferrata_reference",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Via_Ferrata_Carlo_Campalani",
+        "precisionNote": "Posizione della ferrata pubblicata dalla fonte cartografica; non identifica necessariamente l'attacco tecnico e non è una traccia percorribile."
+      },
+      "editorial": {
+        "summary": "Breve ferrata sulle rocce superiori del Carega, con partenza dai sentieri del Rifugio Scalorbi e uscita verso la cresta.",
+        "ferrata": "La Carlo Campalani sale una breve parete del Carega con alcuni movimenti sostenuti all'inizio e tratti più semplici nella parte alta. La ferrata costituisce solo un segmento del lungo accesso ai pascoli e alle dorsali del gruppo; l'intero giro non può essere ridotto ai metri di cavo.",
+        "approach": "Dal Rifugio Revolto si passa al Rifugio Passo Pertica e si prosegue verso lo Scalorbi, poi sul sentiero 192 fino alla deviazione che attraversa alla parete.",
+        "return": "Dall'uscita si raggiungono i sentieri presso il Rifugio Fraccaroli e si scende verso il Rifugio Scalorbi e il Passo Pertica.",
+        "planning": "È un itinerario distinto da Pojesi e Biasin, che si trovano in altri settori del Carega."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [
+          "pioli",
+          "cavo di sicurezza",
+          "staffe"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "approach": 135
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": 200,
+          "wholeTourGainM": 850
+        },
+        "provenance": {
+          "historic": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/80-piccole-dolomiti/51-campalani.html",
+            "method": "reported",
+            "date": "relazione storica"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/Via_Ferrata_Carlo_Campalani",
+            "method": "reported",
+            "role": "ferrata_reference"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/80-piccole-dolomiti/51-campalani.html",
+        "licenceNote": "Testo editoriale originale basato su dati VieFerrate.it, riuso dichiarato autorizzato; diritti delle fotografie, topo e GPX separati.",
+        "author": "VieFerrate.it, autore originale come indicato nella relazione"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false,
+      "geometryReconciliation": {
+        "status": "unmatched",
+        "physicalWayIds": [],
+        "wholeItineraryGpx": null,
+        "meaning": "La geometria della ferrata non è ancora legata per identità alle way OSM; sulla mappa sono visibili solo sorgenti fisiche vicine."
+      }
     },
     {
       "sourceId": "vieferrate:article:43ed0434fd9c5738931d",
@@ -2081,10 +2853,10 @@
       "geo": {
         "lat": 45.1007,
         "lng": 7.3307,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Carlo_Giorda_-_Monte_Pirchiriano",
-        "precisionNote": "Riferimento etichettato Ferrata dalla fonte; non costituisce linea percorribile né certificazione di sicurezza."
+        "precisionNote": "Riferimento georeferenziato alla ferrata indicato dalla fonte cartografica; non è documentato come inizio tecnico dei cavi, né come traccia."
       },
       "editorial": {
         "summary": "Lunga ferrata sul Monte Pirchiriano in Val di Susa, con cavi, ponti sospesi e arrivo nei pressi della Sacra di San Michele.",
@@ -2112,7 +2884,7 @@
           },
           "geo": {
             "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Carlo_Giorda_-_Monte_Pirchiriano",
-            "role": "ferrata_entry"
+            "role": "ferrata_reference"
           }
         }
       },
@@ -2127,6 +2899,85 @@
       "operationalStatusVerified": false,
       "technicalRouteGeometryVerified": false,
       "safetyVerified": false
+    },
+    {
+      "sourceId": "vieferrate:article:1d12e2700aac8bc4de0a",
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/71-grappa/123-carlo-guzzella.html",
+      "checkedAt": "2026-11-30T06:45:53.262Z",
+      "canonicalId": "cb-ferrata-vf-0129",
+      "kind": "ferrata",
+      "slug": "via-ferrata-carlo-guzzella-monte-grappa",
+      "name": "Via ferrata Carlo Guzzella al Monte Grappa",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/71-grappa/123-carlo-guzzella.html",
+          "note": "Relazione storica VieFerrate.it, identità e caratteristiche"
+        },
+        {
+          "url": "https://ferrataguide.com/en/ferrata/Ferrata_Carlo_Guzzella",
+          "note": "Riferimento geografico etichettato Ferrata dalla fonte indipendente"
+        }
+      ],
+      "geo": {
+        "lat": 45.8735,
+        "lng": 11.8178,
+        "role": "ferrata_reference",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/en/ferrata/Ferrata_Carlo_Guzzella",
+        "precisionNote": "Posizione della ferrata pubblicata dalla fonte cartografica; non identifica necessariamente l'attacco tecnico e non è una traccia percorribile."
+      },
+      "editorial": {
+        "summary": "Ferrata della Valle di San Liberale sul massiccio del Grappa, con lungo avvicinamento, placche, cavi e salita verso la dorsale.",
+        "ferrata": "La Carlo Guzzella affronta un tratto roccioso del versante meridionale del Monte Grappa con una successione di placche, gradoni e cavi. La parte attrezzata comporta dislivello rilevante e si inserisce in un'escursione complessa per accesso e ritorno.",
+        "approach": "Dalla Valle di San Liberale si sale sui sentieri verso il versante del Monte Boccaor e la base della ferrata, riconoscendo le diramazioni segnalate.",
+        "return": "Il ritorno utilizza i sentieri della dorsale e il collegamento verso la Valle di San Liberale, distinto dalle altre ferrate del massiccio.",
+        "planning": "La relazione storica distingue 380 metri di dislivello tecnico dal dislivello complessivo del giro, molto superiore."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [
+          "cavo di sicurezza",
+          "staffe"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "approach": 90,
+          "descent": 120
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": 380,
+          "wholeTourGainM": 1150
+        },
+        "provenance": {
+          "historic": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/71-grappa/123-carlo-guzzella.html",
+            "method": "reported",
+            "date": "relazione storica"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/en/ferrata/Ferrata_Carlo_Guzzella",
+            "method": "reported",
+            "role": "ferrata_reference"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/71-grappa/123-carlo-guzzella.html",
+        "licenceNote": "Testo editoriale originale basato su dati VieFerrate.it, riuso dichiarato autorizzato; diritti delle fotografie, topo e GPX separati.",
+        "author": "VieFerrate.it, autore originale come indicato nella relazione"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false,
+      "geometryReconciliation": {
+        "status": "unmatched",
+        "physicalWayIds": [],
+        "wholeItineraryGpx": null,
+        "meaning": "La geometria della ferrata non è ancora legata per identità alle way OSM; sulla mappa sono visibili solo sorgenti fisiche vicine."
+      }
     },
     {
       "sourceId": "vieferrate:article:eb537b91359470ac07f0",
@@ -2150,10 +3001,10 @@
       "geo": {
         "lat": 46.3786,
         "lng": 12.5504,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/Cassiopea",
-        "precisionNote": "Punto identificato come Ferrata dalla fonte: non una traccia tecnica, non una garanzia di raggiungibilità"
+        "precisionNote": "Riferimento georeferenziato alla ferrata indicato dalla fonte cartografica; non è documentato come inizio tecnico dei cavi, né come traccia."
       },
       "editorial": {
         "summary": "Ferrata breve ma impegnativa al Torrione Comici, nelle Dolomiti Friulane sopra Forni di Sopra, inserita in una lunga escursione d'alta quota.",
@@ -2204,6 +3055,235 @@
       "operationalStatusVerified": false,
       "technicalRouteGeometryVerified": false,
       "safetyVerified": false
+    },
+    {
+      "sourceId": "vieferrate:article:112ca3982283bafaa8ac",
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/70-cadini/144-merlone.html",
+      "checkedAt": "2026-11-30T06:45:53.262Z",
+      "canonicalId": "cb-ferrata-vf-0126",
+      "kind": "ferrata",
+      "slug": "via-ferrata-ceria-merlone-cadin-nord-est",
+      "name": "Via ferrata Ceria Merlone al Cadin Nord-Est",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/70-cadini/144-merlone.html",
+          "note": "Relazione storica VieFerrate.it, identità e caratteristiche"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Via_ferrata_Ceria_Merlone",
+          "note": "Riferimento geografico etichettato Ferrata dalla fonte indipendente"
+        }
+      ],
+      "geo": {
+        "lat": 46.5804,
+        "lng": 12.2881,
+        "role": "ferrata_reference",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Via_ferrata_Ceria_Merlone",
+        "precisionNote": "Posizione della ferrata pubblicata dalla fonte cartografica; non identifica necessariamente l'attacco tecnico e non è una traccia percorribile."
+      },
+      "editorial": {
+        "summary": "Ferrata della Ceria Merlone nel gruppo dei Cadini di Misurina, con lunghe scale e uscita in prossimità delle creste del Cadin.",
+        "ferrata": "La Ceria Merlone risale un settore ripido e appartato dei Cadini attraverso scale metalliche, passaggi su roccia e cenge esposte. La salita si svolge in ambiente dolomitico d'alta quota e alterna sezioni assicurate a terreno dove serve passo sicuro.",
+        "approach": "L'avvicinamento raggiunge il Rifugio Fonda Savio dai sentieri dei Cadini e prosegue verso il versante del Cadin di Nord-Est, fino alla base delle scale.",
+        "return": "Dall'uscita si utilizzano i sentieri di collegamento e i valloni detritici dei Cadini per rientrare al Rifugio Fonda Savio e alla località di partenza.",
+        "planning": "La difficoltà tecnica dei tratti verticali va considerata insieme a quota, detriti e lunghezza della salita."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [
+          "scale"
+        ],
+        "sourceDurationsMinutesByRole": {},
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "historic": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/70-cadini/144-merlone.html",
+            "method": "reported",
+            "date": "relazione storica"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/Via_ferrata_Ceria_Merlone",
+            "method": "reported",
+            "role": "ferrata_reference"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/70-cadini/144-merlone.html",
+        "licenceNote": "Testo editoriale originale basato su dati VieFerrate.it, riuso dichiarato autorizzato; diritti delle fotografie, topo e GPX separati.",
+        "author": "VieFerrate.it, autore originale come indicato nella relazione"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false,
+      "geometryReconciliation": {
+        "status": "unmatched",
+        "physicalWayIds": [],
+        "wholeItineraryGpx": null,
+        "meaning": "La geometria della ferrata non è ancora legata per identità alle way OSM; sulla mappa sono visibili solo sorgenti fisiche vicine."
+      }
+    },
+    {
+      "sourceId": "vieferrate:article:45647cf285601185e5f0",
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/73-fanes/217-tomaselli.html",
+      "checkedAt": "2026-11-30T06:45:53.262Z",
+      "canonicalId": "cb-ferrata-vf-0133",
+      "kind": "ferrata",
+      "slug": "via-ferrata-cesco-tomaselli-fanes-sud",
+      "name": "Via ferrata Cesco Tomaselli alla Punta Fanes Sud",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/73-fanes/217-tomaselli.html",
+          "note": "Relazione storica VieFerrate.it, identità e caratteristiche"
+        },
+        {
+          "url": "https://www.ferrataguide.com/ferrata/Cesco_Tomaselli",
+          "note": "Riferimento geografico etichettato Ferrata dalla fonte indipendente"
+        },
+        {
+          "url": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/ferrate/ferrata-cesco-tomaselli-cengia-luigi-veronesi",
+          "note": "Riscontro indipendente di denominazione, ubicazione e itinerario"
+        }
+      ],
+      "geo": {
+        "lat": 46.5438,
+        "lng": 12.0174,
+        "role": "ferrata_reference",
+        "method": "reported",
+        "sourceUrl": "https://www.ferrataguide.com/ferrata/Cesco_Tomaselli",
+        "precisionNote": "Posizione della ferrata pubblicata dalla fonte cartografica; non identifica necessariamente l'attacco tecnico e non è una traccia percorribile."
+      },
+      "editorial": {
+        "summary": "Ferrata difficile alla Punta Fanes Sud, sopra il Passo Falzarego, con traversi atletici e uscita su terreno d'alta quota.",
+        "ferrata": "La Cesco Tomaselli risale la parete della Punta Fanes Sud con passaggi impegnativi, spesso esposti e con appoggi naturali limitati. Un traverso basso concentra parte delle difficoltà; più in alto proseguono placche e risalti fino al settore sommitale vicino ai tremila metri.",
+        "approach": "Dal Passo Falzarego si seguono i sentieri 402 e 20B verso Forcella Travenanzes e il Bivacco della Chiesa, poi le indicazioni per l'attacco.",
+        "return": "Dalla sommità si utilizza una diversa discesa attrezzata, con possibilità di raccordo al Lagazuoi e alle gallerie; non confondere la discesa con la salita Tomaselli.",
+        "planning": "La Cengia Veronesi costituisce un itinerario distinto che si dirama nel sistema di cenge della stessa montagna."
+      },
+      "facts": {
+        "originalGrade": "molto difficile",
+        "gradeScale": "vieferrate_historical_descriptive_italian",
+        "equipment": [],
+        "sourceDurationsMinutesByRole": {
+          "technical_section": 105
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "historic": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/73-fanes/217-tomaselli.html",
+            "method": "reported",
+            "date": "relazione storica"
+          },
+          "geo": {
+            "sourceUrl": "https://www.ferrataguide.com/ferrata/Cesco_Tomaselli",
+            "method": "reported",
+            "role": "ferrata_reference"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/73-fanes/217-tomaselli.html",
+        "licenceNote": "Testo editoriale originale basato su dati VieFerrate.it, riuso dichiarato autorizzato; diritti delle fotografie, topo e GPX separati.",
+        "author": "VieFerrate.it, autore originale come indicato nella relazione"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false,
+      "geometryReconciliation": {
+        "status": "unmatched",
+        "physicalWayIds": [],
+        "wholeItineraryGpx": null,
+        "meaning": "La geometria della ferrata non è ancora legata per identità alle way OSM; sulla mappa sono visibili solo sorgenti fisiche vicine."
+      }
+    },
+    {
+      "sourceId": "vieferrate:article:a1214a240b746814bea1",
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/76-alpi-carniche/72-cinquanta-50-del-clap.html",
+      "checkedAt": "2026-11-30T06:45:53.262Z",
+      "canonicalId": "cb-ferrata-vf-0140",
+      "kind": "ferrata",
+      "slug": "via-ferrata-cinquanta-del-clap-creton-culzei",
+      "name": "Via ferrata Cinquanta del Clap al Creton di Culzei",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/76-alpi-carniche/72-cinquanta-50-del-clap.html",
+          "note": "Relazione storica VieFerrate.it, identità e caratteristiche"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Cinquanta_del_Clap",
+          "note": "Raccordo di cresta documentato, NON punto di attacco"
+        }
+      ],
+      "geo": {
+        "lat": 46.5309,
+        "lng": 12.6802,
+        "role": "technical_waypoint",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Cinquanta_del_Clap",
+        "precisionNote": "Punto tecnico di raccordo esplicito; non attacco né uscita."
+      },
+      "editorial": {
+        "summary": "Itinerario alpinistico attrezzato sulle creste del Creton di Culzei, nelle Dolomiti Pesarine, collegabile alla Simone Haller.",
+        "ferrata": "La Cinquanta del Clap attraversa una cresta rocciosa articolata del gruppo dei Clap con passaggi attrezzati e tratti non protetti. Il percorso ha varianti storiche e collegamenti con la ferrata Simone, ma la geometria di una variante non deve essere confusa con quella delle altre.",
+        "approach": "Dalla zona di Sappada e dal versante del Rifugio De Gasperi si sale ai valichi che consentono l'accesso alle creste del Creton di Culzei.",
+        "return": "Dalla parte superiore si raggiungono i sentieri verso Forca dell'Alpino oppure si rientra lungo i raccordi delle creste, secondo l'itinerario.",
+        "planning": "La coordinata è quella del raccordo di cresta con la Simone, non l'attacco originario della Cinquanta; i diversi accessi devono restare separati."
+      },
+      "facts": {
+        "originalGrade": "difficile",
+        "gradeScale": "vieferrate_historical_descriptive_italian",
+        "equipment": [
+          "staffe"
+        ],
+        "sourceDurationsMinutesByRole": {},
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "historic": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/76-alpi-carniche/72-cinquanta-50-del-clap.html",
+            "method": "reported",
+            "date": "relazione storica"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/Cinquanta_del_Clap",
+            "method": "reported",
+            "role": "technical_waypoint"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/76-alpi-carniche/72-cinquanta-50-del-clap.html",
+        "licenceNote": "Testo editoriale originale basato su dati VieFerrate.it, riuso dichiarato autorizzato; diritti delle fotografie, topo e GPX separati.",
+        "author": "VieFerrate.it, autore originale come indicato nella relazione"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false,
+      "geometryReconciliation": {
+        "status": "unmatched",
+        "physicalWayIds": [],
+        "wholeItineraryGpx": null,
+        "meaning": "La geometria della ferrata non è ancora legata per identità alle way OSM; sulla mappa sono visibili solo sorgenti fisiche vicine."
+      }
     },
     {
       "sourceId": "vieferrate:article:f3d701813ce46fce5b91",
@@ -2699,6 +3779,83 @@
       "safetyVerified": false
     },
     {
+      "sourceId": "vieferrate:article:336d08ec3a58f633b4dd",
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/73-fanes/75-col-dei-bos.html",
+      "checkedAt": "2026-11-30T06:59:02.235Z",
+      "canonicalId": "cb-ferrata-vf-0136",
+      "kind": "ferrata",
+      "slug": "via-ferrata-degli-alpini-col-dei-bos",
+      "name": "Via ferrata degli Alpini al Col dei Bos",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/73-fanes/75-col-dei-bos.html",
+          "note": "Relazione originale VieFerrate.it, nome, percorso e classificazione"
+        },
+        {
+          "url": "https://alpinverse.com/en/ferrata/Degli_Alpini",
+          "note": "Inizio ferrata distinto dal parcheggio indicato esplicitamente da fonte cartografica indipendente"
+        },
+        {
+          "url": "https://www.suedtirol.info/it/it/esperienze-eventi/plp-esperienze/esperienze-alto-adige/pdp-esperienze.smgpoi96a7cde1516592c1a599d927793051a5.via-ferrata-col-dei-bos.san-cassiano",
+          "note": "Fonte indipendente a riscontro di nome, percorso e settore montuoso"
+        }
+      ],
+      "geo": {
+        "lat": 46.5256,
+        "lng": 12.0269,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://alpinverse.com/en/ferrata/Degli_Alpini",
+        "precisionNote": "Coordinate segnalate come 'Start of the ferrata' dalla fonte cartografica; non equivalgono a una traccia del percorso."
+      },
+      "editorial": {
+        "summary": "Ferrata sportiva sul Col dei Bos vicino al Passo Falzarego, con una partenza atletica e risalti calcarei sopra le ex postazioni militari.",
+        "ferrata": "La ferrata degli Alpini supera il fianco roccioso del Col dei Bos attraverso un primo tratto verticale impegnativo, seguito da placche e cenge più regolari. Il percorso utilizza numerosi appigli naturali, con cavo e ancoraggi lungo le sezioni esposte. Il paesaggio è segnato dai resti delle costruzioni militari della Grande Guerra ai piedi della parete.",
+        "approach": "Dalla strada del Passo Falzarego si raggiunge il Ristorante da Strobel e si segue il sentiero che sale alle postazioni militari sotto le pareti del Col dei Bos. L'attacco si trova poco sopra i ruderi.",
+        "return": "Dalla parte alta si raggiungono i sentieri che tagliano i ghiaioni sul versante settentrionale e riportano alla zona del Falzarego, con varianti che proseguono verso il Lagazuoi.",
+        "planning": "Conosciuta anche come ferrata Brigata Alpina al Col dei Bos, è distinta dalle altre vie attrezzate della zona del Lagazuoi. Il percorso è sostenuto soprattutto nel settore iniziale."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [
+          "cavo di sicurezza",
+          "staffe"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "approach": 20,
+          "descent": 60
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "historical": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/73-fanes/75-col-dei-bos.html",
+            "method": "reported"
+          },
+          "geo": {
+            "sourceUrl": "https://alpinverse.com/en/ferrata/Degli_Alpini",
+            "method": "reported",
+            "role": "ferrata_entry"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/73-fanes/75-col-dei-bos.html",
+        "licenceNote": "Testo editoriale originale, basato sulla relazione storica VieFerrate.it. Permesso di riuso della fonte dichiarato dal proprietario del progetto; nessuna immagine o GPX di terzi riprodotti.",
+        "author": "VieFerrate.it, crediti della relazione come riportati alla fonte"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    {
       "sourceId": "vieferrate:article:af6a7e46201ad3c20c86",
       "status": "published",
       "sourceUrl": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/69-appennino-reggiano/39-alpini-bismantova.html",
@@ -2724,10 +3881,10 @@
       "geo": {
         "lat": 44.4221,
         "lng": 10.4154,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://www.alpskyvudce.cz/ferrata/Pietra_di_Bismantova",
-        "precisionNote": "Punto identificato come Ferrata dalla fonte: non una traccia tecnica, non una garanzia di raggiungibilità"
+        "precisionNote": "Riferimento georeferenziato alla ferrata indicato dalla fonte cartografica; non è documentato come inizio tecnico dei cavi, né come traccia."
       },
       "editorial": {
         "summary": "Ferrata storica articolata in sezioni sulla Pietra di Bismantova, presso Castelnovo ne' Monti, tra cenge e pareti di arenaria.",
@@ -3085,6 +4242,83 @@
       "operationalStatusVerified": false
     },
     {
+      "sourceId": "vieferrate:article:f9bcafe52633ccef877c",
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/84-marmolada/220-trincee.html",
+      "checkedAt": "2026-11-30T06:59:02.235Z",
+      "canonicalId": "cb-ferrata-vf-0154",
+      "kind": "ferrata",
+      "slug": "via-ferrata-delle-trincee-cresta-padon",
+      "name": "Via ferrata delle Trincee sulla cresta del Padon",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/84-marmolada/220-trincee.html",
+          "note": "Relazione originale VieFerrate.it, nome, percorso e classificazione"
+        },
+        {
+          "url": "https://alpinverse.com/en/ferrata/Trincee_Klettersteig",
+          "note": "Inizio ferrata distinto dal parcheggio indicato esplicitamente da fonte cartografica indipendente"
+        },
+        {
+          "url": "https://sferrati.com/it/vie-ferrate/ferrata-delle-trincee-al-padon",
+          "note": "Fonte indipendente a riscontro di nome, percorso e settore montuoso"
+        }
+      ],
+      "geo": {
+        "lat": 46.4729,
+        "lng": 11.8737,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://alpinverse.com/en/ferrata/Trincee_Klettersteig",
+        "precisionNote": "Coordinate segnalate come 'Start of the ferrata' dalla fonte cartografica; non equivalgono a una traccia del percorso."
+      },
+      "editorial": {
+        "summary": "Ferrata della cresta Mesola-Mesolina nel gruppo del Padon, con una parete iniziale verticale, tratti di cresta e gallerie della Grande Guerra.",
+        "ferrata": "La ferrata delle Trincee inizia con un tratto ripido ed esposto sulla roccia della Mesola, seguito da passaggi di cresta meno atletici ma in ambiente aereo. Lungo l'itinerario si incontrano resti di trincee, gallerie e postazioni militari, con continue visuali sulla Marmolada. Le parti attrezzate si alternano a sentieri rocciosi e tratti all'interno delle fortificazioni.",
+        "approach": "Da Porta Vescovo, raggiungibile a piedi dalla diga del Lago di Fedaia oppure con gli impianti da Arabba quando disponibili, si segue il sentiero verso la cresta Mesola fino alla parete attrezzata.",
+        "return": "Dopo l'attraversamento della cresta si raggiunge il settore del Bivacco Bontadini; il ritorno si organizza per i sentieri verso Porta Vescovo o verso la diga del Fedaia.",
+        "planning": "La geometria tecnica non va confusa con il sentiero di accesso alla stazione di Porta Vescovo o con la discesa dal Bivacco Bontadini. I tratti delle gallerie richiedono una fonte luminosa."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [
+          "pioli",
+          "cavo di sicurezza",
+          "galleria"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "descent": 60
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "historical": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/84-marmolada/220-trincee.html",
+            "method": "reported"
+          },
+          "geo": {
+            "sourceUrl": "https://alpinverse.com/en/ferrata/Trincee_Klettersteig",
+            "method": "reported",
+            "role": "ferrata_entry"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/84-marmolada/220-trincee.html",
+        "licenceNote": "Testo editoriale originale, basato sulla relazione storica VieFerrate.it. Permesso di riuso della fonte dichiarato dal proprietario del progetto; nessuna immagine o GPX di terzi riprodotti.",
+        "author": "VieFerrate.it, crediti della relazione come riportati alla fonte"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    {
       "sourceId": "vieferrate:article:02130353de868c72767e",
       "status": "published",
       "sourceUrl": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/69-appennino-reggiano/373-dolo-barranco.html",
@@ -3110,10 +4344,10 @@
       "geo": {
         "lat": 44.264,
         "lng": 10.4876,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/El_Barranco_Del_Dolo",
-        "precisionNote": "Punto identificato come Ferrata dalla fonte: non una traccia tecnica, non una garanzia di raggiungibilità"
+        "precisionNote": "Riferimento georeferenziato alla ferrata indicato dalla fonte cartografica; non è documentato come inizio tecnico dei cavi, né come traccia."
       },
       "editorial": {
         "summary": "Via attrezzata impegnativa su una lama di arenaria sopra il torrente Dolo, raggiunta dalla strada per Civago nell'alto Appennino reggiano.",
@@ -3195,10 +4429,10 @@
       "geo": {
         "lat": 45.8754,
         "lng": 7.9016,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Detomasi_Cimalegna",
-        "precisionNote": "Riferimento etichettato Ferrata dalla fonte; non costituisce linea percorribile né certificazione di sicurezza."
+        "precisionNote": "Riferimento georeferenziato alla ferrata indicato dalla fonte cartografica; non è documentato come inizio tecnico dei cavi, né come traccia."
       },
       "editorial": {
         "summary": "Ferrata sull'alta cresta di Cimalegna sopra Alagna Valsesia, con passaggi attrezzati, un ponte sospeso e vedute sul massiccio del Monte Rosa.",
@@ -3228,7 +4462,7 @@
           },
           "geo": {
             "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Detomasi_Cimalegna",
-            "role": "ferrata_entry"
+            "role": "ferrata_reference"
           }
         }
       },
@@ -3352,10 +4586,10 @@
       "geo": {
         "lat": 42.476,
         "lng": 13.5678,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/Ricci",
-        "precisionNote": "Punto identificato come Ferrata dalla fonte: non una traccia tecnica, non una garanzia di raggiungibilità"
+        "precisionNote": "Riferimento georeferenziato alla ferrata indicato dalla fonte cartografica; non è documentato come inizio tecnico dei cavi, né come traccia."
       },
       "editorial": {
         "summary": "Ferrata d'alta montagna che dalla zona del Rifugio Franchetti raggiunge la Vetta Orientale del Corno Grande sul Gran Sasso.",
@@ -3507,10 +4741,10 @@
       "geo": {
         "lat": 45.805,
         "lng": 8.2761,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://www.ferrataguide.com/ferrata/Falconera",
-        "precisionNote": "Riferimento etichettato Ferrata dalla fonte; non costituisce linea percorribile né certificazione di sicurezza."
+        "precisionNote": "Riferimento georeferenziato alla ferrata indicato dalla fonte cartografica; non è documentato come inizio tecnico dei cavi, né come traccia."
       },
       "editorial": {
         "summary": "Ferrata sportiva sopra Varallo Sesia, con passaggi verticali, brevi strapiombi e traversi aerei, vicina alla più semplice Partusacc.",
@@ -3543,7 +4777,7 @@
           },
           "geo": {
             "sourceUrl": "https://www.ferrataguide.com/ferrata/Falconera",
-            "role": "ferrata_entry"
+            "role": "ferrata_reference"
           }
         }
       },
@@ -3780,6 +5014,83 @@
       "operationalStatusVerified": false
     },
     {
+      "sourceId": "vieferrate:article:5931677b0844191c9e66",
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/399-fregio.html",
+      "checkedAt": "2026-11-30T06:59:02.235Z",
+      "canonicalId": "cb-ferrata-vf-0042",
+      "kind": "ferrata",
+      "slug": "via-ferrata-fregio-zappatori-lago-idro",
+      "name": "Via ferrata del Fregio degli Zappatori",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/399-fregio.html",
+          "note": "Relazione originale VieFerrate.it, nome, percorso e classificazione"
+        },
+        {
+          "url": "https://alpinverse.com/en/ferrata/Ferrata_Fregio_und_Ginestre",
+          "note": "Inizio ferrata distinto dal parcheggio indicato esplicitamente da fonte cartografica indipendente"
+        },
+        {
+          "url": "https://www.ferrate365.it/vie-ferrate/ferrata-fregio-idro/",
+          "note": "Fonte indipendente a riscontro di nome, percorso e settore montuoso"
+        }
+      ],
+      "geo": {
+        "lat": 45.7764,
+        "lng": 10.5259,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://alpinverse.com/en/ferrata/Ferrata_Fregio_und_Ginestre",
+        "precisionNote": "Coordinate segnalate come 'Start of the ferrata' dalla fonte cartografica; non equivalgono a una traccia del percorso."
+      },
+      "editorial": {
+        "summary": "Una ferrata corta ma molto atletica sopra Vesta e il Lago d'Idro, con torrione verticale, tratti strapiombanti e una cengia panoramica.",
+        "ferrata": "La via del Fregio degli Zappatori attacca una parete decisamente verticale presso la vecchia galleria militare, richiedendo un notevole sforzo di braccia già nei primi metri. Dopo il torrione iniziale prosegue lungo cenge e brevi paretine protette da cavo e pioli, guadagnando un sentiero nel bosco. La successiva ferrata delle Ginestre è un itinerario distinto, raggiungibile anche direttamente dal sentiero di accesso.",
+        "approach": "Dalla frazione di Vesta, sul lago d'Idro, si imbocca il sentiero che attraversa il torrente e sale nel bosco fino al torrione con il fregio degli Zappatori. Il punto di partenza pubblicato dalla fonte cartografica è riferito alla prima ferrata del concatenamento.",
+        "return": "Dall'uscita si può scendere direttamente per il sentiero verso Vesta oppure proseguire verso la vicina ferrata delle Ginestre, che ha un proprio attacco e un diverso sviluppo.",
+        "planning": "La relazione storica distingue Fregio basso e Ginestre o Fregio alto. Pur potendo formare un'unica escursione, sono due vie separate, con difficoltà e tempi propri."
+      },
+      "facts": {
+        "originalGrade": "molto difficile",
+        "gradeScale": "vieferrate_historical_descriptive_italian",
+        "equipment": [
+          "pioli",
+          "cavo di sicurezza",
+          "staffe"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "approach": 10
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "historical": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/399-fregio.html",
+            "method": "reported"
+          },
+          "geo": {
+            "sourceUrl": "https://alpinverse.com/en/ferrata/Ferrata_Fregio_und_Ginestre",
+            "method": "reported",
+            "role": "ferrata_entry"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/399-fregio.html",
+        "licenceNote": "Testo editoriale originale, basato sulla relazione storica VieFerrate.it. Permesso di riuso della fonte dichiarato dal proprietario del progetto; nessuna immagine o GPX di terzi riprodotti.",
+        "author": "VieFerrate.it, crediti della relazione come riportati alla fonte"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    {
       "sourceId": "vieferrate:article:903a3a892e48a2b28e07",
       "status": "published",
       "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/43-valle-di-gondo-svizzera/107-gabi-simplon.html",
@@ -3805,10 +5116,10 @@
       "geo": {
         "lat": 46.18476,
         "lng": 8.07338,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://viaferratasofswitzerland.com/vf/klettersteig-gabi-simplon",
-        "precisionNote": "Riferimento etichettato Ferrata dalla fonte; non costituisce linea percorribile né certificazione di sicurezza."
+        "precisionNote": "Riferimento georeferenziato alla ferrata indicato dalla fonte cartografica; non è documentato come inizio tecnico dei cavi, né come traccia."
       },
       "editorial": {
         "summary": "Ferrata sul versante di Gabi presso il Passo del Sempione in Svizzera, con muri verticali, pioli e un ponte di cavi facoltativo.",
@@ -3838,7 +5149,7 @@
           },
           "geo": {
             "sourceUrl": "https://viaferratasofswitzerland.com/vf/klettersteig-gabi-simplon",
-            "role": "ferrata_entry"
+            "role": "ferrata_reference"
           }
         }
       },
@@ -4012,6 +5323,86 @@
       "operationalStatusVerified": false,
       "technicalRouteGeometryVerified": false,
       "safetyVerified": false
+    },
+    {
+      "sourceId": "vieferrate:article:5aa777f7c5497f4efdec",
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/80-piccole-dolomiti/37-biasin.html",
+      "checkedAt": "2026-11-30T06:45:53.262Z",
+      "canonicalId": "cb-ferrata-vf-0146",
+      "kind": "ferrata",
+      "slug": "via-ferrata-giancarlo-biasin-passo-pertica",
+      "name": "Via ferrata Giancarlo Biasin al Passo Pertica",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/80-piccole-dolomiti/37-biasin.html",
+          "note": "Relazione storica VieFerrate.it, identità e caratteristiche"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Ferrata_Giancarlo_Biasin",
+          "note": "Riferimento geografico etichettato Ferrata dalla fonte indipendente"
+        }
+      ],
+      "geo": {
+        "lat": 45.7041,
+        "lng": 11.1162,
+        "role": "ferrata_reference",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Giancarlo_Biasin",
+        "precisionNote": "Posizione della ferrata pubblicata dalla fonte cartografica; non identifica necessariamente l'attacco tecnico e non è una traccia percorribile."
+      },
+      "editorial": {
+        "summary": "Ferrata breve e verticale vicino al Rifugio Passo Pertica, tra il versante veronese del Carega e la dorsale di Costa Media.",
+        "ferrata": "La Giancarlo Biasin supera una parete compatta con cavo di sicurezza, gradini e passaggi che richiedono forza sulle braccia. La lunghezza contenuta la distingue dalla vicina traversata del Pojesi, ma l'esposizione concentrata rende impegnativa la parte tecnica.",
+        "approach": "Dal Rifugio Revolto si raggiunge il Rifugio Passo Pertica; da qui il breve sentiero di accesso conduce al piede della parete attrezzata.",
+        "return": "Dall'uscita superiore si seguono le indicazioni per il sentiero di ritorno al Rifugio Passo Pertica, evitando di scendere la parete.",
+        "planning": "Si presta a un giro distinto o a un concatenamento con Pojesi, senza confondere le due identità."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [
+          "pioli",
+          "cavo di sicurezza",
+          "staffe"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "approach": 5,
+          "descent": 15
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "historic": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/80-piccole-dolomiti/37-biasin.html",
+            "method": "reported",
+            "date": "relazione storica"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Giancarlo_Biasin",
+            "method": "reported",
+            "role": "ferrata_reference"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/80-piccole-dolomiti/37-biasin.html",
+        "licenceNote": "Testo editoriale originale basato su dati VieFerrate.it, riuso dichiarato autorizzato; diritti delle fotografie, topo e GPX separati.",
+        "author": "VieFerrate.it, autore originale come indicato nella relazione"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false,
+      "geometryReconciliation": {
+        "status": "unmatched",
+        "physicalWayIds": [],
+        "wholeItineraryGpx": null,
+        "meaning": "La geometria della ferrata non è ancora legata per identità alle way OSM; sulla mappa sono visibili solo sorgenti fisiche vicine."
+      }
     },
     {
       "sourceId": "vieferrate:article:834a548b7aec936b41f9",
@@ -4414,10 +5805,10 @@
       "geo": {
         "lat": 45.1227,
         "lng": 7.3385,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/Guido_Rossa_a_Caprie",
-        "precisionNote": "Riferimento etichettato Ferrata dalla fonte; non costituisce linea percorribile né certificazione di sicurezza."
+        "precisionNote": "Riferimento georeferenziato alla ferrata indicato dalla fonte cartografica; non è documentato come inizio tecnico dei cavi, né come traccia."
       },
       "editorial": {
         "summary": "Ferrata sulle pareti della Rocca Bianca sopra Caprie in bassa Val di Susa, con placche, staffe e un breve ponte sospeso.",
@@ -4448,7 +5839,7 @@
           },
           "geo": {
             "sourceUrl": "https://ferrataguide.com/ferrata/Guido_Rossa_a_Caprie",
-            "role": "ferrata_entry"
+            "role": "ferrata_reference"
           }
         }
       },
@@ -4983,10 +6374,10 @@
       "geo": {
         "lat": 44.2458,
         "lng": 10.4619,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/Monte_Penna",
-        "precisionNote": "Punto identificato come Ferrata dalla fonte: non una traccia tecnica, non una garanzia di raggiungibilità"
+        "precisionNote": "Riferimento georeferenziato alla ferrata indicato dalla fonte cartografica; non è documentato come inizio tecnico dei cavi, né come traccia."
       },
       "editorial": {
         "summary": "Ferrata atletica presso Civago nell'Appennino reggiano: il nome tradizionale non indica una salita alla distante vetta omonima.",
@@ -5151,10 +6542,10 @@
       "geo": {
         "lat": 44.9904,
         "lng": 7.1254,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Ciardelli",
-        "precisionNote": "Riferimento etichettato Ferrata dalla fonte; non costituisce linea percorribile né certificazione di sicurezza."
+        "precisionNote": "Riferimento georeferenziato alla ferrata indicato dalla fonte cartografica; non è documentato come inizio tecnico dei cavi, né come traccia."
       },
       "editorial": {
         "summary": "Ferrata atletica nel Vallone di Bourcet a Roure, in Val Chisone, con placche ripide, traversi e un breve ponte tibetano.",
@@ -5185,7 +6576,7 @@
           },
           "geo": {
             "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Ciardelli",
-            "role": "ferrata_entry"
+            "role": "ferrata_reference"
           }
         }
       },
@@ -5227,10 +6618,10 @@
       "geo": {
         "lat": 45.6313,
         "lng": 7.9679,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/Nito_Staich",
-        "precisionNote": "Riferimento etichettato Ferrata dalla fonte; non costituisce linea percorribile né certificazione di sicurezza."
+        "precisionNote": "Riferimento georeferenziato alla ferrata indicato dalla fonte cartografica; non è documentato come inizio tecnico dei cavi, né come traccia."
       },
       "editorial": {
         "summary": "Ferrata sulle rocce del Monte Tovo sopra Oropa, con ponti di cavi, passaggi verticali e salita lungo un vecchio pilone in cemento.",
@@ -5260,7 +6651,7 @@
           },
           "geo": {
             "sourceUrl": "https://ferrataguide.com/ferrata/Nito_Staich",
-            "role": "ferrata_entry"
+            "role": "ferrata_reference"
           }
         }
       },
@@ -5302,10 +6693,10 @@
       "geo": {
         "lat": 45.1502,
         "lng": 7.1719,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/Orrido_di_Chianocco",
-        "precisionNote": "Riferimento etichettato Ferrata dalla fonte; non costituisce linea percorribile né certificazione di sicurezza."
+        "precisionNote": "Riferimento georeferenziato alla ferrata indicato dalla fonte cartografica; non è documentato come inizio tecnico dei cavi, né come traccia."
       },
       "editorial": {
         "summary": "Breve ferrata nella gola dell'Orrido di Chianocco in Val di Susa, con pareti ravvicinate, cavi e attraversamenti sopra il torrente.",
@@ -5334,7 +6725,7 @@
           },
           "geo": {
             "sourceUrl": "https://ferrataguide.com/ferrata/Orrido_di_Chianocco",
-            "role": "ferrata_entry"
+            "role": "ferrata_reference"
           }
         }
       },
@@ -5496,6 +6887,165 @@
       "operationalStatusVerified": false
     },
     {
+      "sourceId": "vieferrate:article:b7dbd48ad01baf671e79",
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/84-marmolada/170-paolin-piccolin.html",
+      "checkedAt": "2026-11-30T06:45:53.262Z",
+      "canonicalId": "cb-ferrata-vf-0152",
+      "kind": "ferrata",
+      "slug": "via-ferrata-paolin-piccolin-cime-dauta",
+      "name": "Via ferrata Paolin Piccolin alle Cime d'Auta",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/84-marmolada/170-paolin-piccolin.html",
+          "note": "Relazione storica VieFerrate.it, identità e caratteristiche"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Via_ferrata_Paolin_Piccolin",
+          "note": "Riferimento geografico etichettato Ferrata dalla fonte indipendente"
+        },
+        {
+          "url": "https://www.dolomiti.org/it/canale-d-agordo/esperienze/vie-ferratearrampicate/ferrata-paolin-piccolin/",
+          "note": "Riscontro indipendente di denominazione, ubicazione e itinerario"
+        }
+      ],
+      "geo": {
+        "lat": 46.3938,
+        "lng": 11.8827,
+        "role": "ferrata_reference",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Via_ferrata_Paolin_Piccolin",
+        "precisionNote": "Posizione della ferrata pubblicata dalla fonte cartografica; non identifica necessariamente l'attacco tecnico e non è una traccia percorribile."
+      },
+      "editorial": {
+        "summary": "Ferrata alpinistica delle Cime d'Auta nell'Agordino, con lunga salita da Colmean e tratti rocciosi presso la Forcella del Medil.",
+        "ferrata": "La Paolin Piccolin attraversa una fascia di roccia delle Cime d'Auta lungo un itinerario non breve, con cavi, risalti e passaggi da affrontare su terreno montano. Il dislivello e l'avvicinamento attraverso il bosco e il canalone costituiscono parte significativa della giornata.",
+        "approach": "Da Colmean si sale per i sentieri delle pendici delle Cime d'Auta, passando nei pressi della baita Giovanni Paolo I e verso il canalone sotto Forcella del Medil.",
+        "return": "Dalla sommità il rientro si svolge sulle vie normali segnalate verso il bivio dell'avvicinamento, quindi attraverso il bosco fino a Colmean.",
+        "planning": "La ferrata è distinta dalle vie attrezzate di Focobon e dalle altre ascensioni alla Marmolada."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [
+          "cavo di sicurezza"
+        ],
+        "sourceDurationsMinutesByRole": {},
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": 340,
+          "wholeTourGainM": 1350
+        },
+        "provenance": {
+          "historic": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/84-marmolada/170-paolin-piccolin.html",
+            "method": "reported",
+            "date": "relazione storica"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/Via_ferrata_Paolin_Piccolin",
+            "method": "reported",
+            "role": "ferrata_reference"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/84-marmolada/170-paolin-piccolin.html",
+        "licenceNote": "Testo editoriale originale basato su dati VieFerrate.it, riuso dichiarato autorizzato; diritti delle fotografie, topo e GPX separati.",
+        "author": "VieFerrate.it, autore originale come indicato nella relazione"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false,
+      "geometryReconciliation": {
+        "status": "unmatched",
+        "physicalWayIds": [],
+        "wholeItineraryGpx": null,
+        "meaning": "La geometria della ferrata non è ancora legata per identità alle way OSM; sulla mappa sono visibili solo sorgenti fisiche vicine."
+      }
+    },
+    {
+      "sourceId": "vieferrate:article:c9edc451e07d0fc653f0",
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/82-parete-falchi/96-parete-dei-falchi.html",
+      "checkedAt": "2026-11-30T06:45:53.262Z",
+      "canonicalId": "cb-ferrata-vf-0150",
+      "kind": "ferrata",
+      "slug": "via-ferrata-parete-dei-falchi",
+      "name": "Via ferrata della Parete dei Falchi",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/82-parete-falchi/96-parete-dei-falchi.html",
+          "note": "Relazione storica VieFerrate.it, identità e caratteristiche"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Parete_dei_Falchi",
+          "note": "Riferimento geografico etichettato Ferrata dalla fonte indipendente"
+        }
+      ],
+      "geo": {
+        "lat": 46.193,
+        "lng": 12.2983,
+        "role": "ferrata_reference",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Parete_dei_Falchi",
+        "precisionNote": "Posizione della ferrata pubblicata dalla fonte cartografica; non identifica necessariamente l'attacco tecnico e non è una traccia percorribile."
+      },
+      "editorial": {
+        "summary": "Breve ferrata su parete dolomitica in provincia di Belluno, con scale e passaggi esposti distinti dalle vie sportive della zona.",
+        "ferrata": "La Parete dei Falchi presenta una sezione ripida in roccia con pioli e cavi fissi. Lo sviluppo relativamente contenuto non consente di dedurne automaticamente la difficoltà: alcuni passaggi sono sostenuti e l'accesso si svolge presso pareti che ospitano anche altri itinerari.",
+        "approach": "Dal settore di accesso alla parete si segue il sentiero segnalato fino all'inizio delle attrezzature, senza utilizzare gli attacchi delle vie di arrampicata vicine.",
+        "return": "Dalla fine della parte attrezzata si rientra sui sentieri locali che riportano alle pendici della parete e alla viabilità di partenza.",
+        "planning": "La posizione di riferimento individua la ferrata; non esiste una traccia completa georeferenziata validata."
+      },
+      "facts": {
+        "originalGrade": "difficile",
+        "gradeScale": "vieferrate_historical_descriptive_italian",
+        "equipment": [
+          "scale",
+          "pioli",
+          "cavo di sicurezza"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "approach": 15,
+          "descent": 40
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "historic": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/82-parete-falchi/96-parete-dei-falchi.html",
+            "method": "reported",
+            "date": "relazione storica"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/Parete_dei_Falchi",
+            "method": "reported",
+            "role": "ferrata_reference"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/82-parete-falchi/96-parete-dei-falchi.html",
+        "licenceNote": "Testo editoriale originale basato su dati VieFerrate.it, riuso dichiarato autorizzato; diritti delle fotografie, topo e GPX separati.",
+        "author": "VieFerrate.it, autore originale come indicato nella relazione"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false,
+      "geometryReconciliation": {
+        "status": "unmatched",
+        "physicalWayIds": [],
+        "wholeItineraryGpx": null,
+        "meaning": "La geometria della ferrata non è ancora legata per identità alle way OSM; sulla mappa sono visibili solo sorgenti fisiche vicine."
+      }
+    },
+    {
       "sourceId": "vieferrate:article:4f70cca1d175c263378b",
       "status": "published",
       "sourceUrl": "https://www.vieferrate.it/pag-relazioni/piemonte/120-alpi-pennine/409-partusac.html",
@@ -5521,10 +7071,10 @@
       "geo": {
         "lat": 45.8066,
         "lng": 8.2781,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://www.ferrataguide.com/ferrata/Ferrata_di_Partasacc",
-        "precisionNote": "Riferimento etichettato Ferrata dalla fonte; non costituisce linea percorribile né certificazione di sicurezza."
+        "precisionNote": "Riferimento georeferenziato alla ferrata indicato dalla fonte cartografica; non è documentato come inizio tecnico dei cavi, né come traccia."
       },
       "editorial": {
         "summary": "Ferrata scuola nei pressi del Monte Tovo e della Falconera sopra Varallo, con pioli, brevi tratti di cavo e percorso ad anello.",
@@ -5556,7 +7106,7 @@
           },
           "geo": {
             "sourceUrl": "https://www.ferrataguide.com/ferrata/Ferrata_di_Partasacc",
-            "role": "ferrata_entry"
+            "role": "ferrata_reference"
           }
         }
       },
@@ -5680,10 +7230,10 @@
       "geo": {
         "lat": 44.9437,
         "lng": 6.7639,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Rocca_Clari",
-        "precisionNote": "Riferimento etichettato Ferrata dalla fonte; non costituisce linea percorribile né certificazione di sicurezza."
+        "precisionNote": "Riferimento georeferenziato alla ferrata indicato dalla fonte cartografica; non è documentato come inizio tecnico dei cavi, né come traccia."
       },
       "editorial": {
         "summary": "Ferrata impegnativa sulle pareti della Rocca Clarì sopra Claviere, con passaggi ripidi e terreno esposto vicino alle Gorge di San Gervasio.",
@@ -5712,7 +7262,7 @@
           },
           "geo": {
             "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Rocca_Clari",
-            "role": "ferrata_entry"
+            "role": "ferrata_reference"
           }
         }
       },
@@ -5754,10 +7304,10 @@
       "geo": {
         "lat": 45.913,
         "lng": 8.4774,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/Via_Ferratta_dei_Picasass",
-        "precisionNote": "Riferimento etichettato Ferrata dalla fonte; non costituisce linea percorribile né certificazione di sicurezza."
+        "precisionNote": "Riferimento georeferenziato alla ferrata indicato dalla fonte cartografica; non è documentato come inizio tecnico dei cavi, né come traccia."
       },
       "editorial": {
         "summary": "Ferrata sulle pareti di granito del Monte Camoscio sopra Baveno e il Lago Maggiore, con ponti, staffe e panorami sul Verbano.",
@@ -5790,7 +7340,7 @@
           },
           "geo": {
             "sourceUrl": "https://ferrataguide.com/ferrata/Via_Ferratta_dei_Picasass",
-            "role": "ferrata_entry"
+            "role": "ferrata_reference"
           }
         }
       },
@@ -6074,10 +7624,10 @@
       "geo": {
         "lat": 44.3658,
         "lng": 11.2736,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://ferrataguide.com/ferrata/Rocca_di_Badolo",
-        "precisionNote": "Punto identificato come Ferrata dalla fonte: non una traccia tecnica, non una garanzia di raggiungibilità"
+        "precisionNote": "Riferimento georeferenziato alla ferrata indicato dalla fonte cartografica; non è documentato come inizio tecnico dei cavi, né come traccia."
       },
       "editorial": {
         "summary": "Itinerario verticale sulle pareti di arenaria del Contrafforte Pliocenico sopra Badolo, nel territorio di Sasso Marconi.",
@@ -6131,6 +7681,242 @@
       "operationalStatusVerified": false,
       "technicalRouteGeometryVerified": false,
       "safetyVerified": false
+    },
+    {
+      "sourceId": "vieferrate:article:09edbe5644add7914c8f",
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/71-grappa/188-santa-felicita.html",
+      "checkedAt": "2026-11-30T06:45:53.262Z",
+      "canonicalId": "cb-ferrata-vf-0130",
+      "kind": "ferrata",
+      "slug": "via-ferrata-santa-felicita-monte-grappa",
+      "name": "Via ferrata Santa Felicita al Monte Grappa",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/71-grappa/188-santa-felicita.html",
+          "note": "Relazione storica VieFerrate.it, identità e caratteristiche"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Via_Ferrata_Santa_Felicita",
+          "note": "Riferimento geografico etichettato Ferrata dalla fonte indipendente"
+        }
+      ],
+      "geo": {
+        "lat": 45.8188,
+        "lng": 11.7537,
+        "role": "ferrata_reference",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Via_Ferrata_Santa_Felicita",
+        "precisionNote": "Posizione della ferrata pubblicata dalla fonte cartografica; non identifica necessariamente l'attacco tecnico e non è una traccia percorribile."
+      },
+      "editorial": {
+        "summary": "Ferrata sportiva breve nelle pareti della Valle Santa Felicita sotto il Monte Grappa, con gradini e passaggi verticali.",
+        "ferrata": "La via Santa Felicita è una salita attrezzata di dimensioni contenute nel fondovalle, con cavo di sicurezza e gradini metallici nei tratti più ripidi. Lo sviluppo breve non elimina l'impegno dei movimenti verticali e l'esposizione dei passaggi sulla parete.",
+        "approach": "Dalla viabilità della Valle Santa Felicita si raggiungono i sentieri che conducono alle pareti e all'imbocco della ferrata.",
+        "return": "L'uscita si ricollega ai brevi sentieri del versante, che consentono di scendere verso la valle e la zona dell'accesso.",
+        "planning": "L'intero giro è distinto dalla sola sezione tecnica; il dato storico indica circa quaranta metri di dislivello attrezzato."
+      },
+      "facts": {
+        "originalGrade": "difficile",
+        "gradeScale": "vieferrate_historical_descriptive_italian",
+        "equipment": [
+          "cavo di sicurezza",
+          "staffe"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "descent": 20
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": 40,
+          "wholeTourGainM": 140
+        },
+        "provenance": {
+          "historic": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/71-grappa/188-santa-felicita.html",
+            "method": "reported",
+            "date": "relazione storica"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/Via_Ferrata_Santa_Felicita",
+            "method": "reported",
+            "role": "ferrata_reference"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/71-grappa/188-santa-felicita.html",
+        "licenceNote": "Testo editoriale originale basato su dati VieFerrate.it, riuso dichiarato autorizzato; diritti delle fotografie, topo e GPX separati.",
+        "author": "VieFerrate.it, autore originale come indicato nella relazione"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false,
+      "geometryReconciliation": {
+        "status": "unmatched",
+        "physicalWayIds": [],
+        "wholeItineraryGpx": null,
+        "meaning": "La geometria della ferrata non è ancora legata per identità alle way OSM; sulla mappa sono visibili solo sorgenti fisiche vicine."
+      }
+    },
+    {
+      "sourceId": "vieferrate:article:1913a80fd7c722fc3d39",
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/71-grappa/44-sass-brusai.html",
+      "checkedAt": "2026-11-30T06:45:53.262Z",
+      "canonicalId": "cb-ferrata-vf-0131",
+      "kind": "ferrata",
+      "slug": "via-ferrata-sass-brusai-monte-boccaor",
+      "name": "Via ferrata Sass Brusai al Monte Boccaor",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/71-grappa/44-sass-brusai.html",
+          "note": "Relazione storica VieFerrate.it, identità e caratteristiche"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Ferrata_Sass_Brusai",
+          "note": "Riferimento geografico etichettato Ferrata dalla fonte indipendente"
+        }
+      ],
+      "geo": {
+        "lat": 45.8787,
+        "lng": 11.8224,
+        "role": "ferrata_reference",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Sass_Brusai",
+        "precisionNote": "Posizione della ferrata pubblicata dalla fonte cartografica; non identifica necessariamente l'attacco tecnico e non è una traccia percorribile."
+      },
+      "editorial": {
+        "summary": "Ferrata di cresta sopra la Valle di San Liberale sul Monte Grappa, caratterizzata da traversi rocciosi e un ponte di cavi.",
+        "ferrata": "La Sass Brusai risale un tratto panoramico della dorsale del Monte Boccaor, alternando passaggi attrezzati, cenge e tratti di sentiero. La via comprende un attraversamento su ponte e alcuni risalti più impegnativi nella parte terminale, con esposizione verso la valle.",
+        "approach": "Dalla Valle di San Liberale si segue la salita al Monte Boccaor, lasciando il sentiero principale alla diramazione che porta all'attacco.",
+        "return": "Dalla parte alta si raggiungono i sentieri per Boccaor e le discese verso Pian della Bala o Monte Meatte, scegliendo l'anello opportuno.",
+        "planning": "È distinta dalla vicina Carlo Guzzella, anche quando un'escursione collega entrambe le vie."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [
+          "cavo di sicurezza",
+          "staffe"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "approach": 75,
+          "descent": 120
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": 360,
+          "wholeTourGainM": 930
+        },
+        "provenance": {
+          "historic": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/71-grappa/44-sass-brusai.html",
+            "method": "reported",
+            "date": "relazione storica"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Sass_Brusai",
+            "method": "reported",
+            "role": "ferrata_reference"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/71-grappa/44-sass-brusai.html",
+        "licenceNote": "Testo editoriale originale basato su dati VieFerrate.it, riuso dichiarato autorizzato; diritti delle fotografie, topo e GPX separati.",
+        "author": "VieFerrate.it, autore originale come indicato nella relazione"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false,
+      "geometryReconciliation": {
+        "status": "unmatched",
+        "physicalWayIds": [],
+        "wholeItineraryGpx": null,
+        "meaning": "La geometria della ferrata non è ancora legata per identità alle way OSM; sulla mappa sono visibili solo sorgenti fisiche vicine."
+      }
+    },
+    {
+      "sourceId": "vieferrate:article:3a639ebf6eddfe4e0649",
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/84-marmolada/191-sass-de-rocia.html",
+      "checkedAt": "2026-11-30T06:45:53.262Z",
+      "canonicalId": "cb-ferrata-vf-0153",
+      "kind": "ferrata",
+      "slug": "via-ferrata-sass-de-rocia-laste",
+      "name": "Via ferrata Sass de Rocia a Laste",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/84-marmolada/191-sass-de-rocia.html",
+          "note": "Relazione storica VieFerrate.it, identità e caratteristiche"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Sass_de_Rocia",
+          "note": "Riferimento geografico etichettato Ferrata dalla fonte indipendente"
+        },
+        {
+          "url": "https://www.visitmarmolada.com/attivita/vie-ferrate/via-ferrata-sass-de-rocia/",
+          "note": "Riscontro indipendente di denominazione, ubicazione e itinerario"
+        }
+      ],
+      "geo": {
+        "lat": 46.4494,
+        "lng": 11.9751,
+        "role": "ferrata_reference",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Sass_de_Rocia",
+        "precisionNote": "Posizione della ferrata pubblicata dalla fonte cartografica; non identifica necessariamente l'attacco tecnico e non è una traccia percorribile."
+      },
+      "editorial": {
+        "summary": "Breve ferrata sui grandi massi del Sass de Rocia sopra Laste, con scale e passerelle e accesso al Bivacco Pian delle Stelle.",
+        "ferrata": "La Sass de Rocia risale un insieme di torrioni rocciosi tramite passaggi attrezzati, scale e piccoli ponti sospesi. Dalle prime balze si procede attraverso strette fenditure e gradoni fino al piano sommitale, dove si trova il Bivacco Pian delle Stelle.",
+        "approach": "Da Ronch di Laste si raggiunge il sentiero che attraversa il bosco fino alla base delle rocce, presso le indicazioni della ferrata.",
+        "return": "Dal pianoro superiore si scende lungo i passaggi di collegamento che tornano al sentiero di accesso e alla frazione Ronch.",
+        "planning": "Non confondere le vicine strutture di arrampicata con il percorso attrezzato che attraversa i torrioni."
+      },
+      "facts": {
+        "originalGrade": "facile",
+        "gradeScale": "vieferrate_historical_descriptive_italian",
+        "equipment": [],
+        "sourceDurationsMinutesByRole": {
+          "approach": 15
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "historic": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/84-marmolada/191-sass-de-rocia.html",
+            "method": "reported",
+            "date": "relazione storica"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/Sass_de_Rocia",
+            "method": "reported",
+            "role": "ferrata_reference"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/84-marmolada/191-sass-de-rocia.html",
+        "licenceNote": "Testo editoriale originale basato su dati VieFerrate.it, riuso dichiarato autorizzato; diritti delle fotografie, topo e GPX separati.",
+        "author": "VieFerrate.it, autore originale come indicato nella relazione"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false,
+      "geometryReconciliation": {
+        "status": "unmatched",
+        "physicalWayIds": [],
+        "wholeItineraryGpx": null,
+        "meaning": "La geometria della ferrata non è ancora legata per identità alle way OSM; sulla mappa sono visibili solo sorgenti fisiche vicine."
+      }
     },
     {
       "sourceId": "vieferrate:article:e9daa060b6ee44e0f5f0",
@@ -6282,6 +8068,81 @@
       "operationalStatusVerified": false
     },
     {
+      "sourceId": "vieferrate:article:37c88d31bbab42b7022a",
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/77-alpi-carniche/197-senza-confini.html",
+      "checkedAt": "2026-11-30T07:01:17.529Z",
+      "canonicalId": "cb-ferrata-vf-0010",
+      "kind": "ferrata",
+      "slug": "via-ferrata-senza-confini-creta-collinetta",
+      "name": "Via ferrata Senza Confini alla Creta di Collinetta",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/77-alpi-carniche/197-senza-confini.html",
+          "note": "Relazione VieFerrate.it della linea Senza Confini sul Cellon con accesso e rientro"
+        },
+        {
+          "url": "https://alpinverse.com/en/ferrata/Weg_ohne_Grenze",
+          "note": "Fonte cartografica: Weg ohne Grenze / targa Senza Confini, coordinate esplicitamente come start"
+        },
+        {
+          "url": "https://www.ravennagravityfighters.com/vie-ferrate/ferrata-senza-confini-creta-collinetta/",
+          "note": "Conferma indipendente del nome e della parete"
+        },
+        {
+          "url": "https://caisag.ts.it/creta-di-collinetta-%E2%80%A8dal-passo-di-monte-croce-carnico/",
+          "note": "Identità e raggiungimento del Cellon dal Passo Monte Croce Carnico"
+        }
+      ],
+      "geo": {
+        "lat": 46.6065,
+        "lng": 12.9372,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://alpinverse.com/en/ferrata/Weg_ohne_Grenze",
+        "precisionNote": "Punto etichettato 'Start of the ferrata' dalla fonte cartografica, distinto da parcheggio e galleria militare; nessuna geometria tecnica verificata."
+      },
+      "editorial": {
+        "summary": "Ferrata impegnativa sulla parete settentrionale della Creta di Collinetta, o Cellon, lungo il confine italo-austriaco presso Passo Monte Croce Carnico, tra rocce esposte e testimonianze della Grande Guerra.",
+        "ferrata": "La Senza Confini risale una fascia rocciosa del Cellon, alternando passaggi verticali e traversi su placche, con lunghi tratti esposti. La salita guadagna gradualmente uno spallone da cui si prosegue per cresta verso la vetta della Creta di Collinetta. Lungo il percorso si incontrano opere e sentieri militari; la vicina Steinbergerweg è una via diversa, che può costituire una variante di un itinerario più ampio.",
+        "approach": "Dal Passo Monte Croce Carnico si seguono sul versante austriaco le indicazioni per le gallerie del Cellon e la ferrata Senza Confini. Il percorso storico utilizza la galleria attrezzata dello Schulter e un raccordo sul pendio roccioso fino alla base dei cavi.",
+        "return": "Dalla parte alta si raggiunge la vetta della Creta di Collinetta; la discesa classica passa per la Cresta Verde e i sentieri segnalati che riportano al passo, mentre l'eventuale Steinbergerweg richiede una scelta alpinistica separata.",
+        "planning": "L'itinerario si svolge in un ambiente di confine con numerosi manufatti militari. La parte attrezzata e la salita alla vetta non coincidono con il giro completo; distinguere sempre il sentiero 147 e i collegamenti di rientro dalla linea principale della ferrata."
+      },
+      "facts": {
+        "originalGrade": "difficile",
+        "gradeScale": "vieferrate_historical_descriptive_italian",
+        "equipment": [],
+        "sourceDurationsMinutesByRole": {},
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "historicFacts": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/77-alpi-carniche/197-senza-confini.html",
+            "method": "reported"
+          },
+          "geo": {
+            "sourceUrl": "https://alpinverse.com/en/ferrata/Weg_ohne_Grenze",
+            "role": "ferrata_entry",
+            "method": "reported"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/77-alpi-carniche/197-senza-confini.html",
+        "author": "VieFerrate.it, autore come indicato dalla relazione",
+        "licenceNote": "Testo originale rielaborato sulla base della relazione VieFerrate.it con permesso di riuso dichiarato dall'utente; fotografie, GPX e tracciati di terzi non riprodotti."
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
+    },
+    {
       "sourceId": "vieferrate:article:24aa2b01d2cdb9e5a77a",
       "status": "published",
       "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/148-simone-contessi.html",
@@ -6357,6 +8218,81 @@
       "safetyVerified": false,
       "technicalRouteGeometryVerified": false,
       "operationalStatusVerified": false
+    },
+    {
+      "sourceId": "vieferrate:article:09e57b8fd2591a69bbb4",
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/76-alpi-carniche/202-simone.html",
+      "checkedAt": "2026-11-30T06:45:53.262Z",
+      "canonicalId": "cb-ferrata-vf-0138",
+      "kind": "ferrata",
+      "slug": "via-ferrata-simone-haller-creton-dell-arco",
+      "name": "Via ferrata Simone Haller al Creton dell'Arco",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/76-alpi-carniche/202-simone.html",
+          "note": "Relazione storica VieFerrate.it, identità e caratteristiche"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Simone",
+          "note": "Riferimento geografico etichettato Ferrata dalla fonte indipendente"
+        }
+      ],
+      "geo": {
+        "lat": 46.5403,
+        "lng": 12.6813,
+        "role": "ferrata_reference",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Simone",
+        "precisionNote": "Posizione della ferrata pubblicata dalla fonte cartografica; non identifica necessariamente l'attacco tecnico e non è una traccia percorribile."
+      },
+      "editorial": {
+        "summary": "Ferrata della cresta del Creton dell'Arco nelle Alpi Carniche, con salita dal Passo dell'Arco e possibilità di collegamento alla Cinquanta del Clap.",
+        "ferrata": "La Simone Haller risale le rocce del Creton dell'Arco con cavi e brevi passaggi su terreno esposto. L'uscita porta alla cresta da cui è possibile scegliere se tornare indietro oppure proseguire verso la diversa ferrata Cinquanta del Clap, senza confondere i due itinerari.",
+        "approach": "Da Sappada si raggiunge il settore del Laghetto Ziegelhütte e si sale sui sentieri verso il Passo dell'Arco, presso un caratteristico foro nella roccia.",
+        "return": "Si può tornare lungo la stessa salita oppure concatenare i sentieri di cresta, verificando tempi e impegno del successivo percorso.",
+        "planning": "La Simone e la Cinquanta del Clap sono vie distinte; il loro raccordo non dimostra che tutta la cresta sia attrezzata."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [],
+        "sourceDurationsMinutesByRole": {
+          "approach": 90
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "historic": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/76-alpi-carniche/202-simone.html",
+            "method": "reported",
+            "date": "relazione storica"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/Simone",
+            "method": "reported",
+            "role": "ferrata_reference"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/76-alpi-carniche/202-simone.html",
+        "licenceNote": "Testo editoriale originale basato su dati VieFerrate.it, riuso dichiarato autorizzato; diritti delle fotografie, topo e GPX separati.",
+        "author": "VieFerrate.it, autore originale come indicato nella relazione"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false,
+      "geometryReconciliation": {
+        "status": "unmatched",
+        "physicalWayIds": [],
+        "wholeItineraryGpx": null,
+        "meaning": "La geometria della ferrata non è ancora legata per identità alle way OSM; sulla mappa sono visibili solo sorgenti fisiche vicine."
+      }
     },
     {
       "sourceId": "vieferrate:article:f9e3e4ed44c88980ab9f",
@@ -6595,6 +8531,84 @@
       "operationalStatusVerified": false,
       "technicalRouteGeometryVerified": false,
       "safetyVerified": false
+    },
+    {
+      "sourceId": "vieferrate:article:4033eae6278cf236a1f1",
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/80-piccole-dolomiti/208-vajo-stretto.html",
+      "checkedAt": "2026-11-30T06:45:53.262Z",
+      "canonicalId": "cb-ferrata-vf-0143",
+      "kind": "ferrata",
+      "slug": "via-ferrata-vajo-stretto-cornetto",
+      "name": "Via ferrata del Vajo Stretto al Cornetto",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/80-piccole-dolomiti/208-vajo-stretto.html",
+          "note": "Relazione storica VieFerrate.it, identità e caratteristiche"
+        },
+        {
+          "url": "https://ferrataguide.com/ferrata/Ferrata_Vajo_Stretto",
+          "note": "Riferimento geografico etichettato Ferrata dalla fonte indipendente"
+        }
+      ],
+      "geo": {
+        "lat": 45.7512,
+        "lng": 11.1774,
+        "role": "ferrata_reference",
+        "method": "reported",
+        "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Vajo_Stretto",
+        "precisionNote": "Posizione della ferrata pubblicata dalla fonte cartografica; non identifica necessariamente l'attacco tecnico e non è una traccia percorribile."
+      },
+      "editorial": {
+        "summary": "Ferrata di canalone nelle Piccole Dolomiti, fra pareti ravvicinate e passaggi attrezzati sul versante del Monte Cornetto.",
+        "ferrata": "Il Vajo Stretto risale un intaglio di roccia caratteristico del gruppo del Cornetto. La progressione alterna brevi pareti, traversi e passaggi che seguono la forma del canalone, dove la pendenza e l'ambiente chiuso richiedono attenzione anche al di fuori dei tratti di cavo.",
+        "approach": "L'accesso avviene dal settore di Malga Cornetto e dai sentieri che conducono alla base del vajo, distinguendo la ferrata da altri canali vicini.",
+        "return": "Dall'uscita si ritorna per i sentieri del versante del Monte Cornetto e della zona di Campogrosso, secondo il percorso di collegamento scelto.",
+        "planning": "La geometria del vajo non è ricavabile semplicemente con una linea tra imbocco e sommità."
+      },
+      "facts": {
+        "originalGrade": null,
+        "gradeScale": null,
+        "equipment": [
+          "scale",
+          "galleria"
+        ],
+        "sourceDurationsMinutesByRole": {
+          "descent": null
+        },
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "historic": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/80-piccole-dolomiti/208-vajo-stretto.html",
+            "method": "reported",
+            "date": "relazione storica"
+          },
+          "geo": {
+            "sourceUrl": "https://ferrataguide.com/ferrata/Ferrata_Vajo_Stretto",
+            "method": "reported",
+            "role": "ferrata_reference"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/80-piccole-dolomiti/208-vajo-stretto.html",
+        "licenceNote": "Testo editoriale originale basato su dati VieFerrate.it, riuso dichiarato autorizzato; diritti delle fotografie, topo e GPX separati.",
+        "author": "VieFerrate.it, autore originale come indicato nella relazione"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false,
+      "geometryReconciliation": {
+        "status": "unmatched",
+        "physicalWayIds": [],
+        "wholeItineraryGpx": null,
+        "meaning": "La geometria della ferrata non è ancora legata per identità alle way OSM; sulla mappa sono visibili solo sorgenti fisiche vicine."
+      }
     },
     {
       "sourceId": "vieferrate:article:f7ac004008cd0082cd46",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseFerrataOsmSource } from './ferrataOsmSource';
+import { nearbyFerrataSourceLines, parseFerrataOsmSource } from './ferrataOsmSource';
 function fixture(){
   return {type:'FeatureCollection',features:Array.from({length:1243},(_,i)=>({
     type:'Feature',
@@ -31,4 +31,14 @@ describe('national OSM ferrata G0 source overlay',()=>{
     expect(()=>parseFerrataOsmSource(d)).toThrow();
     d.features.pop();expect(()=>parseFerrataOsmSource(d)).toThrow();
   });
+  it('finds only mapped nearby lines without building synthetic route links',()=>{
+    const lines=parseFerrataOsmSource(fixture());
+    expect(nearbyFerrataSourceLines(lines,{lat:46.5005,lng:11.7005},150)).toHaveLength(18);
+    expect(nearbyFerrataSourceLines(lines,{lat:46.8,lng:12.7},150)).toEqual([]);
+    expect(nearbyFerrataSourceLines(lines,{lat:46.5005,lng:11.7005},0)).toEqual([]);
+    const crossing=[{slug:'osm:way:1234',name:'Fonte OSM',coordinates:[[11.68,46.5],[11.72,46.5]]}];
+    expect(nearbyFerrataSourceLines(crossing,{lat:46.5,lng:11.7},40)).toHaveLength(1);
+    expect(nearbyFerrataSourceLines(crossing,{lat:46.6,lng:11.7},40)).toHaveLength(0);
+  });
+
 });

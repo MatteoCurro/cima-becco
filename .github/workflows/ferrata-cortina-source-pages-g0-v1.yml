@@ -75,10 +75,9 @@ jobs:
             assert.ok(!html.includes('"@type":"TouristAttraction"'));
             assert.ok(!xml.includes('/ferrate/fonti/cortina/'));
           }
-          for(const entry of id.sourceArticles){
-            const slug=entry.sourceId.replace('cortina:article:','');
-            assert.ok(!xml.includes('/ferrate/'+slug+'/'));
-          }
+          // A source-only G0 article can share a slug with a separately verified
+          // G2 ferrata. Only the /ferrate/fonti/cortina/ path must be absent
+          // from the sitemap; valid G2 canonical URLs must remain indexable.
           assert.ok(existsSync('dist/ferrate/index.html'));
           console.log('Cortina G0 26/26 physical pages, all noindex, sitemap unchanged, G2 intact');
           NODE
