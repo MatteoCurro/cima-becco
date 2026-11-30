@@ -29,7 +29,7 @@ export const CLIMBING_FIELDS:readonly {
   {key:'name',label:'Nome / denominazione',type:'text',kinds:['site','sector','subsector','route']},
   {key:'gradeReported',label:'Grado originale',type:'text',kinds:['route']},
   {key:'gradeSystemReported',label:'Scala di difficoltà',type:'select',kinds:['route'],
-    options:['Francese','UIAA','YDS','Fontainebleau','V','Altra / non definita']},
+    options:['Francese','UIAA','YDS','Ewbank','Fontainebleau','V','Altra / non definita']},
   {key:'lengthReportedM',label:'Lunghezza via (m)',type:'number',kinds:['route']},
   {key:'routeHeightM',label:'Altezza complessiva (m)',type:'number',kinds:['site','sector','subsector','route']},
   {key:'boltsCountReported',label:'Spit / rinvii (numero)',type:'number',kinds:['route']},
