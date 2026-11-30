@@ -33,7 +33,8 @@ export function parseClimbingRouteGeo(input:unknown):VerifiedClimbingRouteGeoCat
       p.sourceProvider!=='openstreetmap'||
       p.sourcePointMethod!=='exact_approved_photo_osm_node_identity'||
       p.sourceUrl!=='https://www.openstreetmap.org/node/'+p.osmRouteId.split(':')[2]||
-      !Number.isFinite(p.distanceToSourceSiteM)||p.distanceToSourceSiteM>1500||
+      !Number.isFinite(p.distanceToSourceSiteM)||p.distanceToSourceSiteM<0||
+      p.distanceToSourceSiteM>1500||
       unique.has(p.routeId))
       throw Error('Identità o coordinate di via non verificabili');
     unique.add(p.routeId);
