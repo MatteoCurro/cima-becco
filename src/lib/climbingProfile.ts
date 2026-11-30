@@ -16,7 +16,7 @@ export function climbingGradeBand(row:Pick<CuratedClimbingRow,'gradeReported'|'g
   const match=text.match(/^([3-9])([abc])?(\+)?$/);
   if(!match)return null;
   const scale=(row.gradeSystemReported||'').toLowerCase();
-  if(scale&&!/(french|francese|sport|fontainebleau|uiaa.*fr)/.test(scale))
+  if(scale&&!/(french|francese|sport|uiaa.*fr)/.test(scale))
     return null;
   const major=Number(match[1]);
   return major<=5?'easy':major===6?'intermediate':major===7?'hard':'elite';
