@@ -95,3 +95,67 @@
 .cb-climb-duplicates li small{font-size:11px;color:#607767}
 .cb-climb-collaboration .cb-climb-duplicate-confirm{display:flex;flex-direction:row;align-items:flex-start;gap:9px;margin:12px 0 0;font-size:12px;line-height:1.5;cursor:pointer}
 .cb-climb-collaboration .cb-climb-duplicate-confirm input[type=checkbox]{flex:none;width:17px;height:17px;min-width:17px;margin:0;accent-color:#184e35}
+
+/* M5: one compact, source-first reconciliation workspace; reuse global dossier
+   typography and moderation controls rather than introducing another layout. */
+.cb-climb-identity-proposal{display:grid;gap:12px;padding:14px 0}
+.cb-climb-identity-proposal>strong{font:800 16px/1.35 'Bricolage Grotesque',sans-serif;
+  color:#16472f}
+.cb-climb-identity-proposal>p{margin:0;color:#577061;font-size:12px;line-height:1.55}
+.cb-climb-identity-proposal>button,.cb-climb-identity-form>button{
+  justify-self:start;border-radius:9px;padding:10px 14px;cursor:pointer;
+  background:#1b553c;color:#fff;border:1px solid #1b553c;
+  font:750 12px/1.4 'Space Grotesk',sans-serif}
+.cb-climb-identity-form{display:grid;gap:12px;padding:14px;
+  background:#f7faf6;border:1px solid #d5e0d4;border-radius:12px;min-width:0}
+.cb-climb-identity-form>label,.cb-climb-identity-moderation-row>label{
+  display:grid;gap:6px;min-width:0;color:#24563c;
+  font:700 12px/1.4 'Space Grotesk',sans-serif}
+.cb-climb-identity-form input:not([type=checkbox],[type=radio]),
+.cb-climb-identity-form textarea,.cb-climb-identity-moderation-row textarea{
+  border:1px solid #c1d3c3;padding:10px 12px;border-radius:8px;
+  background:#fff;color:#194937;width:100%;min-width:0;box-sizing:border-box;
+  font:500 13px/1.5 'Space Grotesk',sans-serif}
+.cb-climb-identity-form>p{margin:0;font-size:12px;line-height:1.5;color:#597362}
+.cb-climb-identity-form input[type=checkbox],.cb-climb-identity-candidates input{
+  accent-color:#205e43}
+.cb-climb-identity-candidates{display:grid;gap:5px;max-height:300px;overflow:auto;
+  padding:6px;background:#fff;border:1px solid #cbd9ce;border-radius:9px}
+.cb-climb-identity-candidates>label{display:flex;gap:9px;align-items:center;
+  border-radius:7px;padding:9px;min-width:0;font-size:12px;cursor:pointer}
+.cb-climb-identity-candidates>label:has(input:checked){background:#e8f1e5}
+.cb-climb-identity-candidates>label>span{flex:1;overflow-wrap:anywhere}
+.cb-climb-identity-candidates>label>a{font-size:11px;color:#245d42;white-space:nowrap}
+.cb-climb-identity-preview{display:grid;gap:8px;min-width:0;padding:13px;
+  border:1px solid #cbdad0;background:#fff;border-radius:10px}
+.cb-climb-identity-preview h3{margin:0;color:#1c573d;
+  font:800 13px/1.4 'Bricolage Grotesque',sans-serif}
+.cb-climb-identity-preview p,.cb-climb-identity-preview small{
+  display:block;margin:0;font-size:11px;line-height:1.55;color:#4f6b56;
+  overflow-wrap:anywhere}
+.cb-climb-identity-preview p[role=alert]{color:#a03939;font-weight:700}
+.cb-climb-identity-moderation{margin-top:24px;padding-top:20px;
+  border-top:2px solid #dbe6dd}
+.cb-climb-identity-moderation-row{display:grid;gap:9px;padding:16px;margin:12px 0;
+  border:1px solid #cfddd1;border-radius:12px;background:#fff;min-width:0}
+.cb-climb-identity-moderation-row>strong{color:#1b5338;
+  font:850 13px/1.4 'Space Grotesk',sans-serif}
+.cb-climb-identity-moderation-row>p{margin:0;font-size:12px;line-height:1.5;
+  overflow-wrap:anywhere}
+.cb-climb-identity-moderation-row>p>small{font-size:10px;color:#6b7b71}
+.cb-climb-identity-moderation-row .cb-climb-identity-preview{background:#f9fbf7}
+.cb-climb-identity-moderation-row .cb-community-revision-log{
+  margin:4px 0 0;padding:9px 10px 9px 24px;min-width:0}
+.cb-climb-identity-moderation-row .cb-community-revision-log li{margin:8px 0}
+.cb-climb-identity-moderation-row .cb-community-revision-log pre{
+  max-width:100%;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px}
+.cb-climb-identity-form button:disabled,.cb-climb-identity-moderation button:disabled{
+  opacity:.45;cursor:not-allowed}
+.cb-climb-identity-proposal :is(button,input,textarea):focus-visible,
+.cb-climb-identity-moderation :is(button,input,textarea):focus-visible{
+  outline:2px solid #c11b60;outline-offset:2px}
+@media(max-width:600px){
+  .cb-climb-identity-form{padding:10px;gap:10px}
+  .cb-climb-identity-candidates>label{flex-wrap:wrap}
+  .cb-climb-identity-moderation-row{padding:10px}
+}
