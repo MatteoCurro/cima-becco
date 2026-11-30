@@ -2,12 +2,13 @@
 
 ## Esito del passaggio
 - Base: PR #220, 155 sourceId processati / 249. Prima: 106 G2, 47 review, 2 collegamenti.
-- Dopo: 111 G2, 42 review, 2 collegamenti. Cinque ferrate identificate e georeferenziate con fonti indipendenti.
+- Dopo: 112 G2, 41 review, 2 collegamenti. Sei ferrate identificate e georeferenziate con fonti indipendenti.
 - Audit georuoli: 28 punti declassati da attacco tecnico a riferimento perché la fonte diceva semplicemente 'Ferrata'; coordinate intatte, nessun GPX inventato.
 - Le review rimanenti non sono contenuti 'scartati'; restano nella coda editoriale fino a riscontro dell'identità/posizione. Solo smantellamenti accertati non danno luogo a dossier.
 - Casi multipli: Vandelli e Berti sono due ferrate indipendenti con geo candidate distinte; Cascate di Fanes richiede tre entità; Fregio e Ginestre restano due ferrate diverse; Casto e Val Gallina sono complessi e richiedono schede figlie.
 
 ## Promozioni G2
+- Via ferrata Senza Confini alla Creta di Collinetta: `via-ferrata-senza-confini-creta-collinetta` — 46.6065, 12.9372 — https://alpinverse.com/en/ferrata/Weg_ohne_Grenze
 - Via ferrata del Fregio degli Zappatori: `via-ferrata-fregio-zappatori-lago-idro` — 45.7764, 10.5259 — https://alpinverse.com/en/ferrata/Ferrata_Fregio_und_Ginestre
 - Sentiero attrezzato Gaetano Falcipieri alle Cinque Cime del Pasubio: `sentiero-attrezzato-gaetano-falcipieri-cinque-cime-pasubio` — 45.7796, 11.2258 — https://alpinverse.com/en/ferrata/Ferrata_Gaetano_Falcipieri_-_Pasubio
 - Via ferrata delle Trincee sulla cresta del Padon: `via-ferrata-delle-trincee-cresta-padon` — 46.4729, 11.8737 — https://alpinverse.com/en/ferrata/Trincee_Klettersteig
@@ -63,3 +64,6 @@
 - Una OSM way fisica vicina è soltanto contesto. Identità geometrica = nome+collocazione+prove indipendenti, con ID dei segmenti e distinzione da accesso/rientro.
 - Per geo senza prova diretta del ruolo `ferrata_entry`, si mantiene `ferrata_reference`. Le coordinate geografiche non sono modificate durante la correzione dei ruoli.
 - I dati mancanti per gradi o tempi non sono criteri di esclusione di una ferrata che abbia identità e geo documentati.
+
+## Correzione CI Cortina
+- Il controllo originale della sitemap vietava una voce `/ferrate/{slug}/` anche quando lo stesso slug era diventato una ferrata G2 legittima. Un articolo fonte G0 deve invece essere escluso dal solo namespace `/ferrate/fonti/cortina/`: il test applica già noindex per tutti i 26 documenti generati e verifica l'assenza del namespace fonti dalla sitemap. Eliminato l'assert duplicato che bloccava erroneamente le pagine G2 pubblicabili.

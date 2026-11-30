@@ -3,7 +3,7 @@
   "releaseChannel": "FERRATA_VIEFERRATE_REVIEWED_G2_V1",
   "isPublished": true,
   "counts": {
-    "informativeG2Published": 111,
+    "informativeG2Published": 112,
     "totalVieFerrateSources": 249
   },
   "entities": [
@@ -8066,6 +8066,81 @@
       "safetyVerified": false,
       "technicalRouteGeometryVerified": false,
       "operationalStatusVerified": false
+    },
+    {
+      "sourceId": "vieferrate:article:37c88d31bbab42b7022a",
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/77-alpi-carniche/197-senza-confini.html",
+      "checkedAt": "2026-11-30T07:01:17.529Z",
+      "canonicalId": "cb-ferrata-vf-0010",
+      "kind": "ferrata",
+      "slug": "via-ferrata-senza-confini-creta-collinetta",
+      "name": "Via ferrata Senza Confini alla Creta di Collinetta",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/77-alpi-carniche/197-senza-confini.html",
+          "note": "Relazione VieFerrate.it della linea Senza Confini sul Cellon con accesso e rientro"
+        },
+        {
+          "url": "https://alpinverse.com/en/ferrata/Weg_ohne_Grenze",
+          "note": "Fonte cartografica: Weg ohne Grenze / targa Senza Confini, coordinate esplicitamente come start"
+        },
+        {
+          "url": "https://www.ravennagravityfighters.com/vie-ferrate/ferrata-senza-confini-creta-collinetta/",
+          "note": "Conferma indipendente del nome e della parete"
+        },
+        {
+          "url": "https://caisag.ts.it/creta-di-collinetta-%E2%80%A8dal-passo-di-monte-croce-carnico/",
+          "note": "Identità e raggiungimento del Cellon dal Passo Monte Croce Carnico"
+        }
+      ],
+      "geo": {
+        "lat": 46.6065,
+        "lng": 12.9372,
+        "role": "ferrata_entry",
+        "method": "reported",
+        "sourceUrl": "https://alpinverse.com/en/ferrata/Weg_ohne_Grenze",
+        "precisionNote": "Punto etichettato 'Start of the ferrata' dalla fonte cartografica, distinto da parcheggio e galleria militare; nessuna geometria tecnica verificata."
+      },
+      "editorial": {
+        "summary": "Ferrata impegnativa sulla parete settentrionale della Creta di Collinetta, o Cellon, lungo il confine italo-austriaco presso Passo Monte Croce Carnico, tra rocce esposte e testimonianze della Grande Guerra.",
+        "ferrata": "La Senza Confini risale una fascia rocciosa del Cellon, alternando passaggi verticali e traversi su placche, con lunghi tratti esposti. La salita guadagna gradualmente uno spallone da cui si prosegue per cresta verso la vetta della Creta di Collinetta. Lungo il percorso si incontrano opere e sentieri militari; la vicina Steinbergerweg è una via diversa, che può costituire una variante di un itinerario più ampio.",
+        "approach": "Dal Passo Monte Croce Carnico si seguono sul versante austriaco le indicazioni per le gallerie del Cellon e la ferrata Senza Confini. Il percorso storico utilizza la galleria attrezzata dello Schulter e un raccordo sul pendio roccioso fino alla base dei cavi.",
+        "return": "Dalla parte alta si raggiunge la vetta della Creta di Collinetta; la discesa classica passa per la Cresta Verde e i sentieri segnalati che riportano al passo, mentre l'eventuale Steinbergerweg richiede una scelta alpinistica separata.",
+        "planning": "L'itinerario si svolge in un ambiente di confine con numerosi manufatti militari. La parte attrezzata e la salita alla vetta non coincidono con il giro completo; distinguere sempre il sentiero 147 e i collegamenti di rientro dalla linea principale della ferrata."
+      },
+      "facts": {
+        "originalGrade": "difficile",
+        "gradeScale": "vieferrate_historical_descriptive_italian",
+        "equipment": [],
+        "sourceDurationsMinutesByRole": {},
+        "sourceGainMetresByRole": {
+          "technicalEquippedPartGainM": null,
+          "wholeTourGainM": null
+        },
+        "provenance": {
+          "historicFacts": {
+            "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/77-alpi-carniche/197-senza-confini.html",
+            "method": "reported"
+          },
+          "geo": {
+            "sourceUrl": "https://alpinverse.com/en/ferrata/Weg_ohne_Grenze",
+            "role": "ferrata_entry",
+            "method": "reported"
+          }
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/77-alpi-carniche/197-senza-confini.html",
+        "author": "VieFerrate.it, autore come indicato dalla relazione",
+        "licenceNote": "Testo originale rielaborato sulla base della relazione VieFerrate.it con permesso di riuso dichiarato dall'utente; fotografie, GPX e tracciati di terzi non riprodotti."
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "operationalStatusVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "safetyVerified": false
     },
     {
       "sourceId": "vieferrate:article:24aa2b01d2cdb9e5a77a",
