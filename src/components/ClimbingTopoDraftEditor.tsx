@@ -22,7 +22,7 @@ export function ClimbingTopoDraftEditor({imageUrl,commonsFile,osmRouteId,initial
   const [mode,setMode]=useState<TopoCanvasMode>('draw');
   const [marker,setMarker]=useState<TopoMarker>(null);
   const [dotted,setDotted]=useState(false);
-  const [smooth,setSmooth]=useState(false);
+  const [smooth,setSmooth]=useState(true);
   const [selectedIndex,setSelectedIndex]=useState<number|null>(null);
   const [saving,setSaving]=useState(false);
   const [saved,setSaved]=useState(false);
