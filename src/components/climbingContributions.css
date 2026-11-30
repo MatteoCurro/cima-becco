@@ -1,0 +1,25 @@
+.cb-climb-collaboration{margin:18px 0 24px;padding:18px;border:1px solid #cfe0d1;border-radius:14px;background:#f1f6ef;color:#1b4434}
+.cb-climb-collaboration-head{display:flex;align-items:center;justify-content:space-between;gap:14px;min-width:0}
+.cb-climb-collaboration-head>div{flex:1;min-width:0}
+.cb-climb-collaboration-head small{font-size:10px;font-weight:900;letter-spacing:.13em;color:#52725b}
+.cb-climb-collaboration-head h2{font:850 clamp(20px,2.1vw,27px)/1.2 'Bricolage Grotesque',sans-serif;margin:7px 0;color:#194931}
+.cb-climb-collaboration-head p{font-size:12px;line-height:1.55;margin:5px 0;color:#547060}
+.cb-climb-collaboration button{border:1px solid #a9c5ac;border-radius:8px;cursor:pointer;background:white;color:#214d38;font:800 12px/1.35 'Space Grotesk',sans-serif;padding:9px 12px;min-height:37px}
+.cb-climb-collaboration-head>button,.cb-climb-collaboration-footer>button{background:#184e35;color:white;border-color:#184e35;flex-shrink:0}
+.cb-climb-collaboration button:disabled{opacity:.55;cursor:wait}
+.cb-climb-collaboration button:focus-visible{outline:2px solid #ff1275;outline-offset:3px}
+.cb-climb-collaboration-form{margin-top:19px;border-top:1px solid #d5e4d7;padding-top:16px}
+.cb-climb-collaboration-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.cb-climb-collaboration-tabs>button[aria-pressed=true],.cb-climb-collaboration-map-action>button[aria-pressed=true]{color:white;background:#184e35;border-color:#184e35}
+.cb-climb-collaboration label{display:flex;flex-direction:column;gap:6px;min-width:0;font:800 11px/1.35 'Space Grotesk',sans-serif;color:#315b41;margin-bottom:10px}
+.cb-climb-collaboration input,.cb-climb-collaboration select,.cb-climb-collaboration textarea{max-width:100%;width:100%;min-width:0;box-sizing:border-box;background:white;color:#163d2f;border:1px solid #cbdbcc;border-radius:7px;font:500 13px/1.45 'Space Grotesk',sans-serif;padding:9px 10px}
+.cb-climb-collaboration input:focus,.cb-climb-collaboration textarea:focus,.cb-climb-collaboration select:focus{border-color:#e7006f;outline:1px solid #e7006f}
+.cb-climb-collaboration-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px;margin:12px 0}
+.cb-climb-collaboration-hint,.cb-climb-collaboration-map-action small{display:block;color:#567465;font-size:12px;line-height:1.6;margin:0 0 10px}
+.cb-climb-collaboration-map-action{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 16px}
+.cb-climb-collaboration-map-action span{font-size:11px;color:#0b6340}
+.cb-climb-collaboration-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0}
+.cb-climb-collaboration-footer small{font-size:10px;line-height:1.5;color:#607767;max-width:310px}
+.cb-climb-collaboration-ok{background:#dcebdd;padding:10px;border-radius:7px;font-size:12px}
+.cb-climb-collaboration-error{background:#fff1e9;color:#823d28;padding:10px;border-radius:7px;font-size:12px}
+@media(max-width:550px){.cb-climb-collaboration-head{align-items:flex-start;flex-direction:column}.cb-climb-collaboration-fields{grid-template-columns:1fr}}
