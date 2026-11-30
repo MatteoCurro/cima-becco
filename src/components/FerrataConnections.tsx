@@ -69,7 +69,7 @@ export function FerrataConnections({lat,lng,slug}:{lat:number;lng:number;slug:st
         if((item.kind==='ferrata'&&item.href===ferrataHref(slug))||item.id==='route:'+slug)continue;
         // Deduplicate exact source names in the same kilometre only for display.
         // Do not mutate canonical identifiers or merge unrelated entities.
-        const key=item.kind+':'+item.name.trim().toLocaleLowerCase('it-IT').replace(/\\s+/g,' ');
+        const key=item.kind+':'+item.name.trim().toLocaleLowerCase('it-IT').replace(/\s+/g,' ');
         const previous=dedup.get(key);
         if(!previous||item.distanceKm<previous.distanceKm)dedup.set(key,item);
       }
@@ -89,7 +89,7 @@ export function FerrataConnections({lat,lng,slug}:{lat:number;lng:number;slug:st
       description="Distanze geografiche in linea d’aria: vicinanza non significa accesso diretto, attacco della ferrata, attraversamento né percorribilità."/>
     {!loaded&&<p className="cb-location-muted-note" role="status">Ricerca dei luoghi cartografati nei dintorni…</p>}
     {loaded&&connections.length===0&&<p className="cb-location-muted-note">
-      Non risultano altre schede sufficientemente vicine e collegabili. <a href={ferrataHref('').replace(/\\/$/,'/')}>Consulta l'indice ferrate</a>.
+      Non risultano altre schede sufficientemente vicine e collegabili. <a href={import.meta.env.BASE_URL+'ferrate/'}>Consulta l'indice ferrate</a>.
     </p>}
     {groups.map(group=>group.items.length>0&&<div className="cb-ferrata-connection-group" key={group.key}>
       <h3>{group.title}</h3>
