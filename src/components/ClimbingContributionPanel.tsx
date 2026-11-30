@@ -5,6 +5,7 @@ import {CLIMBING_FIELDS,prepareClimbingPatch,readClimbingState,submitClimbingCon
   type ClimbingAction} from '../lib/climbingContributions';
 import {straightLineKm} from '../lib/nearbyAtlas';
 import {climbingGradeOptions,normalizeClimbingGradeScale} from '../lib/climbingGradeAdapter';
+import {findPotentialClimbingDuplicates,type ClimbingDuplicateSubject} from '../lib/climbingDuplicateCheck';
 import './climbingContributions.css';
 
 type Point={lat:number;lng:number};
@@ -14,6 +15,8 @@ type Props={
  selected:ClimbingSubject|null;
  sitePoint?:Point|null;
  mapPicked?:Point|null;
+ /** Read-only G1 and reviewed community subjects; proposals are never merged. */
+ duplicateSubjects?:readonly ClimbingDuplicateSubject[];
  onPickModeChange?:(picking:boolean)=>void;
  onSignIn:()=>void;
 };
@@ -43,7 +46,7 @@ const baseValue=(selected:ClimbingSubject|null,key:string)=>{
  const value=data[key];
  return typeof value==='string'||typeof value==='number'?String(value):undefined;
 };
-export function ClimbingContributionPanel({selected,sitePoint=null,mapPicked=null,onPickModeChange,onSignIn}:Props){
+export function ClimbingContributionPanel({selected,sitePoint=null,mapPicked=null,duplicateSubjects=[],onPickModeChange,onSignIn}:Props){
  const user=useAuthUser();
  const [open,setOpen]=useState(false);
  const [mode,setMode]=useState<FormMode>(selected?'edit':'create');
@@ -54,14 +57,29 @@ export function ClimbingContributionPanel({selected,sitePoint=null,mapPicked=nul
  const [version,setVersion]=useState(0);
  const [picking,setPicking]=useState(false);
  const [busy,setBusy]=useState(false);
+ const [confirmedFingerprint,setConfirmedFingerprint]=useState<string|null>(null);
  const [message,setMessage]=useState('');
  const [error,setError]=useState('');
  const kind=mode==='create'?createKind:(selected?.kind??'site');
  const entityId=selected?.id??null;
  const parentForNew=selected?.kind==='route'?selected.parentId:selected?.id??null;
+ const duplicateFingerprint=[kind,parentForNew??'',draft.name??'',
+   draft.latitude??'',draft.longitude??''].join('|');
+ const duplicateMatches=useMemo(()=>{
+   if(mode!=='create'||!draft.name?.trim())return [];
+   const latitude=Number((draft.latitude??'').replace(',','.'));
+   const longitude=Number((draft.longitude??'').replace(',','.'));
+   const point=draft.latitude?.trim()&&draft.longitude?.trim()&&
+     Number.isFinite(latitude)&&Number.isFinite(longitude)?{lat:latitude,lng:longitude}:null;
+   return findPotentialClimbingDuplicates({kind,name:draft.name,
+     parentId:parentForNew,point},duplicateSubjects);
+ },[mode,kind,draft.name,draft.latitude,draft.longitude,parentForNew,duplicateSubjects]);
+ const matchesCertain=duplicateMatches.some(match=>match.classification==='certain');
+ const duplicatesAcknowledged=confirmedFingerprint===duplicateFingerprint;
  useEffect(()=>{
    setOpen(false);setMode(selected?'edit':'create');setCreateKind(selected?.kind==='site'?'sector':'site');
    setDraft({});setSourceUrl('');setReason('');setError('');setMessage('');setPicking(false);
+   setConfirmedFingerprint(null);
    onPickModeChange?.(false);
  },[selected?.id]);
  useEffect(()=>{
@@ -89,7 +107,7 @@ export function ClimbingContributionPanel({selected,sitePoint=null,mapPicked=nul
    :['site'];
  function selectMode(next:FormMode){
    if(next==='create'&&!optionsForCreate.length)return;
-   setMode(next);setDraft({});setError('');setMessage('');
+   setMode(next);setDraft({});setError('');setMessage('');setConfirmedFingerprint(null);
    setCreateKind(optionsForCreate[0]??'site');
  }
  function patchField(key:string,value:string){
@@ -106,6 +124,9 @@ export function ClimbingContributionPanel({selected,sitePoint=null,mapPicked=nul
        ?{claimRole:'route_setter' as const}:prepareClimbingPatch(draft);
      if(mode==='create'){
        if(!patch.name||String(patch.name).length<3)throw Error('Indica il nome del nuovo elemento.');
+       if(matchesCertain)throw Error('Un identificativo documentato corrisponde a un elemento esistente: modifica la scheda già presente.');
+       if(duplicateMatches.length&&!duplicatesAcknowledged)
+         throw Error('Controlla i possibili duplicati e conferma di averli esaminati.');
        if(parentForNew)patch={...patch,parentId:parentForNew};
        if(kind==='site'&&(typeof patch.latitude!=='number'||typeof patch.longitude!=='number'))
          throw Error('Per una nuova falesia serve un punto geografico.');
@@ -127,7 +148,7 @@ export function ClimbingContributionPanel({selected,sitePoint=null,mapPicked=nul
      setMessage(mode==='claim'
        ?'Richiesta di attribuzione inviata. Non conferisce privilegi prima della verifica.'
        :'Proposta salvata con storico e in attesa di revisione. Il catalogo pubblico non viene modificato automaticamente.');
-     setDraft({});setReason('');setSourceUrl('');
+     setDraft({});setReason('');setSourceUrl('');setConfirmedFingerprint(null);
    }catch(e){setError(e instanceof Error?e.message:'Impossibile inviare la proposta.');}
    finally{setBusy(false);}
  }
@@ -181,7 +202,7 @@ export function ClimbingContributionPanel({selected,sitePoint=null,mapPicked=nul
      </div>
      {mode==='create'&&optionsForCreate.length>1&&<label>Tipo di elemento
        <select value={createKind} onChange={event=>{
-         setCreateKind(event.target.value as CuratedClimbingKind);setDraft({});
+         setCreateKind(event.target.value as CuratedClimbingKind);setDraft({});setConfirmedFingerprint(null);
        }}>
          {optionsForCreate.map(x=><option key={x} value={x}>{labels[x]}</option>)}
        </select>
@@ -213,6 +234,32 @@ export function ClimbingContributionPanel({selected,sitePoint=null,mapPicked=nul
            La proposta sarà verificata prima della pubblicazione.</small>}
          {!onPickModeChange&&<span>La selezione grafica sarà disponibile sulla mappa della falesia.</span>}
        </div>
+       {mode==='create'&&draft.name?.trim()&&<section className="cb-climb-duplicates"
+         aria-label="Controllo dei possibili duplicati" aria-live="polite">
+         <h3>Verifica prima di proporre un nuovo elemento</h3>
+         {duplicateMatches.length===0
+           ?<p>Non sono emerse corrispondenze nell'atlante G1 e nelle schede community revisionate. È un controllo indicativo, non una garanzia di unicità.</p>
+           :<>
+             <p>{matchesCertain?'Identificativo già censito: utilizza la scheda esistente.':
+               'Esistono nomi o posizioni che potrebbero riferirsi allo stesso elemento. Controllali prima di continuare.'}</p>
+             <ul>{duplicateMatches.map(match=><li key={match.subject.id}>
+               <strong>{match.classification==='certain'?'Match certo':'Possibile duplicato'}:</strong>{' '}
+               {match.subject.href
+                 ?<a href={match.subject.href} target="_blank" rel="noopener noreferrer">{match.subject.name}</a>
+                 :match.subject.name}
+               {match.distanceKm!==null&&<small> · {match.distanceKm<1
+                 ?Math.round(match.distanceKm*1000)+' m':match.distanceKm.toFixed(1)+' km'} circa</small>}
+               <small> · {match.reason==='documented-id'?'ID verificato':
+                 match.reason==='same-name'?'nome coincidente':
+                 match.reason==='same-location'?'posizione molto vicina':'nome simile nella zona'}</small>
+             </li>)}</ul>
+             {!matchesCertain&&<label className="cb-climb-duplicate-confirm">
+               <input type="checkbox" checked={duplicatesAcknowledged}
+                 onChange={event=>setConfirmedFingerprint(event.target.checked?duplicateFingerprint:null)}/>
+               Ho verificato le schede suggerite: sto proponendo un elemento distinto.
+             </label>}
+           </>}
+       </section>}
        <h3 className="cb-climb-editor-subheading">Informazioni principali</h3>
        <div className="cb-climb-collaboration-fields">
          {fields.filter(field=>!ADVANCED_FIELDS.has(field.key)).map(renderField)}
