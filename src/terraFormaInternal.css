@@ -583,11 +583,23 @@ html.cb-terra-forma .cb-climb-dossier-g1 .cb-photo-topo-routes button{
   }
   html.cb-terra-forma .cb-ferrata-map>.cb-ferrata-osm-source-toggle{top:92px}
   html.cb-terra-forma .cb-curated-shell{
+    display:flex;flex-direction:column;
     width:100%;height:auto;min-height:0;overflow:visible;
     padding:0 var(--cb-tf-pad) 50px;border:0;
   }
-  html.cb-terra-forma .cb-curated-shell>.cb-curated-hero{padding:20px 0 12px}
-  html.cb-terra-forma .cb-curated-map{order:-1}
+  /* Layout subtree flattened only in mobile presentation, so the panorama
+     actually comes BEFORE the hero instead of merely before the results. */
+  html.cb-terra-forma .cb-curated-shell .cb-curated-layout{display:contents}
+  html.cb-terra-forma .cb-curated-shell>.cb-curated-hero{
+    order:-2;padding:20px 0 12px
+  }
+  html.cb-terra-forma .cb-curated-shell>.cb-curated-stats{order:-1}
+  html.cb-terra-forma .cb-curated-shell>.cb-contextual-index-nav{order:0}
+  html.cb-terra-forma .cb-curated-map{
+    order:-3;position:relative;inset:auto;
+    width:calc(100% + 2 * var(--cb-tf-pad));
+    max-width:none;margin:0 calc(-1 * var(--cb-tf-pad));
+  }
   html.cb-terra-forma .cb-curated-list{order:1;padding:0}
   html.cb-terra-forma .cb-curated-stats,
   html.cb-terra-forma .cb-lake-census-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
