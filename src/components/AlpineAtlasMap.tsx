@@ -4,8 +4,8 @@ import { Map as MapLibreMap, Marker, NavigationControl, Popup, type GeoJSONSourc
 import 'maplibre-gl/dist/maplibre-gl.css';
 import '../map/worker';
 import type { Route } from '../types';
-import { MAP_STYLE_URL } from '../map/constants';
-import { installMountainBasemap, setMountainTerrain, MountainBasemapControl, preferredBasemap, hasMapboxTiles, type MountainBasemap } from '../map/mountainBasemap';
+import { MAP_STYLE_URL,MAP_LIGHT_STYLE_URL } from '../map/constants';
+import { installMountainBasemap, setMountainTerrain, MountainBasemapControl, preferredBasemap, preferredTileProvider, hasMapboxTiles, type MountainBasemap } from '../map/mountainBasemap';
 import { addRouteHoverLayer, setRouteHover } from '../map/layers';
 import { nearestRoutePointIndex } from '../lib/routeHover';
 import { atlasCameraFrame, type AtlasCameraFrame } from '../map/atlasCamera';
@@ -179,6 +179,8 @@ function navigateToFrame(map:MapLibreMap,frame:AtlasCameraFrame,resetZoom=false)
 }
 export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,contextualPoints=NO_NATURAL_POINTS,illustrativeRegions=NO_SECTOR_REGIONS,climbingApproaches=NO_CLIMBING_APPROACHES,naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,maxFitNaturalZoom=14,initialPointZoom=13,onNaturalSelect,onNaturalHover,onCoordinatePick,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=NO_WATER,selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap:requestedBasemap,pitch:requestedPitch,onCameraSettled,highlightedNaturalSlug=null,presentation='index',naturalPreviewHref,routePreviewHref}:Props) {
   const initialBasemap=requestedBasemap??(presentation==='index'?'topo':preferredBasemap());
+  const initialProvider=preferredTileProvider(
+    presentation==='home'&&hasMapboxTiles?'mapbox':'openfreemap');
   const pitch=presentation==='index'?0:
     requestedPitch??(presentation==='detail'&&hasMapboxTiles?48:0);
   const [detail3d,setDetail3d]=useState(true);
@@ -251,7 +253,9 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
     let map:MapLibreMap;
     try {
       map=new MapLibreMap({
-        container:container.current,style:MAP_STYLE_URL,
+        container:container.current,
+        style:document.documentElement.classList.contains('cb-terra-forma')
+          ?MAP_LIGHT_STYLE_URL:MAP_STYLE_URL,
         center:selected?[selected.lng,selected.lat]:selectedPoint?[selectedPoint.lng,selectedPoint.lat]:[12.05,46.62],
         zoom:selected||selectedPoint?initialPointZoom:8.6,minZoom:4,attributionControl:{compact:false},
         pitch:activePitch,
@@ -269,7 +273,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
       const reason=String((event.error as {name?:string}|undefined)?.name||event.error||'');
       if(/GPUInitializationError|WebGL/i.test(reason))setWebglFailed(true);
     });
-    map.addControl(new MountainBasemapControl(initialBasemap),'top-right');
+    map.addControl(new MountainBasemapControl(initialBasemap,initialProvider),'top-right');
     map.addControl(new NavigationControl({showCompass:presentation!=='index'}),'bottom-right');
     if(presentation==='index'){
       map.dragRotate.disable();
@@ -282,7 +286,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
     });
     map.on('load',()=>{
       if(mapRef.current!==map)return;
-      installMountainBasemap(map,initialBasemap);
+      installMountainBasemap(map,initialBasemap,initialProvider);
       addAlpinePlaceLayers(map,places,{kind,onSelect:(place)=>onSelectRef.current?.(place),getPlace:(slug)=>placesRef.current.find(p=>p.slug===slug)});
       // Same MapLibre source: G2 canonical lake boundaries and strictly
       // map-only G0 agency evidence, visually separated. Not a crosswalk.
