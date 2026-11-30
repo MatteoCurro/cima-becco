@@ -4,20 +4,24 @@ import {approvedToposForRoutes,commonsPhotoSrc,type ApprovedTopoCatalog,
 import './climbingPhotoTopos.css';
 
 type Props={catalog:ApprovedTopoCatalog|null;routeIds:readonly string[];
-  openRoute?:(id:string)=>void};
+  openRoute?:(id:string)=>void;focusedRouteId?:string|null};
 const point=(x:number,y:number)=>({x:x*1000,y:y*1000});
 const markerTitle:Record<string,string>={
   A:'Sosta segnata nella fonte',B:'Spit segnalato nella fonte',
   P:'Chiodo segnalato nella fonte',S:'Cordino segnalato nella fonte',
   U:'Linea incompleta nella fonte'
 };
-function PhotoTopo({photo,openRoute}:{photo:ApprovedTopoPhoto;
-  openRoute?:(id:string)=>void}){
+function PhotoTopo({photo,openRoute,focusedRouteId}:{photo:ApprovedTopoPhoto;
+  openRoute?:(id:string)=>void;focusedRouteId?:string|null}){
   const [selected,setSelected]=useState(photo.routes[0]?.curatedRouteId??'');
   const [broken,setBroken]=useState(false);
   const active=photo.routes.find(r=>r.curatedRouteId===selected)??photo.routes[0];
   const visible=useMemo(()=>active?[active,...photo.routes.filter(r=>r!==active)]:photo.routes,
     [active,photo.routes]);
+  useEffect(()=>{
+    if(focusedRouteId&&photo.routes.some(r=>r.curatedRouteId===focusedRouteId))
+      setSelected(focusedRouteId);
+  },[focusedRouteId,photo.routes]);
   useEffect(()=>setSelected(photo.routes[0]?.curatedRouteId??''),
     [photo.commonsFile,photo.routes[0]?.curatedRouteId]);
   return <div className="cb-photo-topo">
@@ -90,14 +94,14 @@ function PhotoTopo({photo,openRoute}:{photo:ApprovedTopoPhoto;
   </div>;
 }
 /** Show only G1 manually verified OSM<->curated route associations. */
-export function ClimbingPhotoTopos({catalog,routeIds,openRoute}:Props){
+export function ClimbingPhotoTopos({catalog,routeIds,openRoute,focusedRouteId}:Props){
   const photos=approvedToposForRoutes(catalog,routeIds);
   if(!photos.length)return null;
   return <section className="cb-photo-topo-section" aria-label="Foto topo delle vie">
     <h3>Le vie sulla roccia</h3>
     <p>Fotografie reali con i tracciati delle vie già documentati e verificati.</p>
     <div className="cb-photo-topo-gallery">
-      {photos.map(p=><PhotoTopo key={p.commonsFile} photo={p} openRoute={openRoute}/>)}
+      {photos.map(p=><PhotoTopo key={p.commonsFile} photo={p} openRoute={openRoute} focusedRouteId={focusedRouteId}/>)}
     </div>
   </section>;
 }
