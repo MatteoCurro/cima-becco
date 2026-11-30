@@ -51,7 +51,7 @@
 .cb-climb-route-row>a:hover{text-decoration:underline}
 .cb-climb-route-row-meta{flex:0 0 auto;display:flex;gap:9px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .cb-climb-route-row-meta>span:not(.cb-climb-grade){display:inline-flex;gap:4px;align-items:center;font-size:11px;color:#67806c;white-space:nowrap}
-.cb-climb-map-column{display:flex;flex-direction:column;gap:12px;min-width:0;padding:14px clamp(12px,1.4vw,24px) 26px}
+.cb-climb-map-column{display:flex;flex-direction:column;gap:12px;min-width:0;padding:0 0 26px}
 .cb-climb-map-frame{border:0;border-radius:0;overflow:hidden;background:#fff;padding:0;scroll-margin-top:80px}
 .cb-climb-map-frame h2{font-family:'Bricolage Grotesque',sans-serif;font-size:23px;margin:5px 0 12px}
 .cb-climb-map-note{font-size:11px;line-height:1.65;color:#5b7464;margin:10px 0 0}
@@ -98,8 +98,8 @@
   text-decoration:underline;text-underline-offset:3px;
 }
 .cb-climb-sidebar-header{
-  display:grid;gap:7px;min-width:0;padding:14px 16px;
-  border:1px solid #d8e3d8;border-radius:14px;background:#fff;
+  display:grid;gap:7px;min-width:0;padding:18px clamp(16px,2vw,32px);
+  border:0;border-radius:0;background:transparent;
 }
 .cb-climb-sidebar-header>strong{
   font:850 clamp(18px,1.8vw,25px)/1.18 'Bricolage Grotesque',sans-serif;
@@ -112,13 +112,13 @@
     position:static;top:auto;height:auto;min-height:0;overflow:visible;
   }
   .cb-climb-dossier-g1 .cb-location-content{padding-top:14px}
-  .cb-climb-dossier-g1 .cb-climb-map-column{padding:14px clamp(14px,4vw,28px) 28px}
+  .cb-climb-dossier-g1 .cb-climb-map-column{padding:0 0 28px}
   .cb-climb-dossier-g1 .cb-climb-route-row{align-items:flex-start}
 }
 @media(max-width:520px){
   .cb-climb-dossier-g1 .cb-climb-route-row{flex-wrap:wrap}
   .cb-climb-dossier-g1 .cb-climb-route-row-meta{flex-basis:100%;justify-content:flex-start}
-  .cb-climb-sidebar-header{padding:12px}
+  .cb-climb-sidebar-header{padding:16px clamp(14px,4vw,28px)}
   .cb-climb-dossier-g1 .cb-photo-topo-routes button{max-width:100%;overflow-wrap:anywhere}
 }
 
