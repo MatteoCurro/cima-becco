@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect,type Page} from '@playwright/test';
 import {existsSync,readFileSync,mkdirSync} from 'node:fs';
 import {buildClimbingPermalinks} from '../src/lib/climbingPermalinks.mjs';
 const release=JSON.parse(readFileSync('public/data/atlas/climbing-curated-public-v1.json','utf8'));
@@ -50,6 +50,12 @@ test('grade filter removes nonmatching sector groups',async({page})=>{
   }
 });
 
+/** Deterministic Commons fixture: browser screenshot tests must not race a remote JPEG. */
+const photoFixture='<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780"><rect width="1200" height="780" fill="#bbccc4"/><path d="M0 780L260 260L470 470L710 110L940 390L1200 180V780Z" fill="#819c89"/><path d="M260 260L315 325L370 307L425 395L470 470M710 110L751 160L800 192L850 302L940 390" fill="none" stroke="#577867" stroke-width="5"/></svg>';
+async function mockApprovedPhotos(page:Page):Promise<void>{
+  await page.route('**/wiki/Special:FilePath/**',route=>
+    route.fulfill({status:200,contentType:'image/svg+xml',body:photoFixture}));
+}
 const approvedPath='public/data/atlas/climbing-photo-topos-approved-v1.json';
 const approved=existsSync(approvedPath)?JSON.parse(readFileSync(approvedPath,'utf8')):null;
 test('G1 photographed lines appear only for approved Commons evidence',async({page})=>{
@@ -58,6 +64,7 @@ test('G1 photographed lines appear only for approved Commons evidence',async({pa
   const route=photo.routes[0];
   const site=links.byRecord.get(route.curatedRouteId)?.siteId;
   expect(site).toBeTruthy();
+  await mockApprovedPhotos(page);
   await page.goto(get(site!)!);
   const gallery=page.locator('.cb-photo-topo-section');
   await expect(page.getByRole('tab',{name:/Foto e vie/})).toHaveAttribute('aria-selected','true');
@@ -96,6 +103,7 @@ test('desktop shows the verified photo lines first, offers map toggle and keeps 
   const siteId=links.byRecord.get(photo.routes[0].curatedRouteId)?.siteId;
   expect(siteId).toBeTruthy();
   await page.setViewportSize({width:1440,height:900});
+  await mockApprovedPhotos(page);
   await page.goto(get(siteId!)!);
   const photoTab=page.getByRole('tab',{name:/Foto e vie/});
   const mapTab=page.getByRole('tab',{name:/Mappa satellitare/});
@@ -136,6 +144,7 @@ test('phone photo tab is visible without a fixed-height sidebar or horizontal ov
   const photo=approved.photos.find((p:any)=>p.routes.length>=20)??approved.photos[0];
   const siteId=links.byRecord.get(photo.routes[0].curatedRouteId)?.siteId;
   await page.setViewportSize({width:390,height:844});
+  await mockApprovedPhotos(page);
   await page.goto(get(siteId!)!);
   await expect(page.getByRole('tab',{name:/Foto e vie/})).toHaveAttribute('aria-selected','true');
   await expect(page.locator('.cb-photo-topo-section')).toBeVisible();
@@ -159,6 +168,7 @@ test('anonymous readers can see verified topos but cannot save ascent or edit a 
   const route=photo.routes[0];
   const siteId=links.byRecord.get(route.curatedRouteId)?.siteId;
   test.skip(!siteId,'No G1 parent site');
+  await mockApprovedPhotos(page);
   await page.goto(get(siteId!)!);
   await expect(page.locator('.cb-photo-topo-section')).toBeVisible();
   const tick=page.getByRole('button',{name:/Accedi per registrare/}).first();
