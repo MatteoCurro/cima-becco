@@ -25,6 +25,7 @@ export function ClimbingTopoCanvas({imageUrl,commonsFile,points,overlays=[],crop
   const [zoom,setZoom]=useState(1);
   const [pan,setPan]=useState({x:0,y:0});
   const [loaded,setLoaded]=useState(false);
+  const [naturalSize,setNaturalSize]=useState<{width:number;height:number}|null>(null);
   const [broken,setBroken]=useState(false);
   const [dragPreview,setDragPreview]=useState<{index:number;x:number;y:number}|null>(null);
   const pointers=useRef(new Map<number,ActivePointer>());
@@ -33,10 +34,10 @@ export function ClimbingTopoCanvas({imageUrl,commonsFile,points,overlays=[],crop
     index:number|null;distance?:number;startZoom?:number;startPan?:{x:number;y:number};
     moved:boolean;
   }|null>(null);
-  const imageRef=useRef<HTMLImageElement>(null);
   const svgRef=useRef<SVGSVGElement>(null);
   useEffect(()=>{
     setZoom(1);setPan({x:0,y:0});setLoaded(false);setBroken(false);
+    setNaturalSize(null);
     pointers.current.clear();gesture.current=null;setDragPreview(null);
   },[imageUrl]);
   // Use SVG client geometry after CSS transforms, so normalized coordinates do
@@ -134,8 +135,9 @@ export function ClimbingTopoCanvas({imageUrl,commonsFile,points,overlays=[],crop
     event.preventDefault();
     setZoom(v=>clamp(v*(event.deltaY<0?1.12:1/1.12),1,5));
   };
-  const actualImageSize=imageRef.current?.naturalWidth&&imageRef.current?.naturalHeight
-    ?imageRef.current.naturalWidth+' × '+imageRef.current.naturalHeight+' px':'';
+  const actualImageSize=naturalSize
+    ?naturalSize.width+' × '+naturalSize.height+' px':'';
+  const isCropped=crop.x!==0||crop.y!==0||crop.width!==1||crop.height!==1;
   return <section className="cb-topo-v2-canvas" aria-label="Editor topo fotografico">
     <div className="cb-topo-v2-zoom-controls" role="group" aria-label="Zoom fotografia">
       <button type="button" onClick={()=>setZoom(v=>clamp(v*1.25,1,5))}
@@ -149,9 +151,22 @@ export function ClimbingTopoCanvas({imageUrl,commonsFile,points,overlays=[],crop
     <div className="cb-topo-v2-viewport" onWheel={wheel}>
       {broken?<p role="alert">La fotografia non è attualmente disponibile su Wikimedia Commons.</p>:
       <div className="cb-topo-v2-surface" style={{
-        transform:`translate(${pan.x}px, ${pan.y}px) scale(${zoom})`}}>
-        <img ref={imageRef} src={imageUrl} alt={'Parete da annotare: '+commonsFile}
-          draggable={false} onLoad={()=>setLoaded(true)}
+        transform:`translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
+        aspectRatio:naturalSize
+          ?(naturalSize.width*crop.width)+' / '+(naturalSize.height*crop.height)
+          :undefined,
+      }}>
+        <img src={imageUrl} alt={'Parete da annotare: '+commonsFile}
+          style={isCropped?{
+            position:'absolute',top:0,left:0,
+            width:(100/crop.width)+'%',
+            transform:`translate(-${crop.x*100}%, -${crop.y*100}%)`,
+          }:undefined}
+          draggable={false} onLoad={event=>{
+            setNaturalSize({width:event.currentTarget.naturalWidth,
+              height:event.currentTarget.naturalHeight});
+            setLoaded(true);
+          }}
           onError={()=>{setBroken(true);setLoaded(false);}}/>
         {loaded&&<svg ref={svgRef} viewBox={`${crop.x*1000} ${crop.y*1000} ${crop.width*1000} ${crop.height*1000}`}
           preserveAspectRatio="none" role="group" aria-label="Disegna e modifica le linee sulla fotografia"
