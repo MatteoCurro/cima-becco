@@ -467,7 +467,7 @@ export function FerrataPage(){
               if(match)window.open('https://www.openstreetmap.org/way/'+match[1],
                 '_blank','noopener,noreferrer');
             }}
-            onNaturalSelect={p=>window.location.assign(ferrataHref(p.slug))}
+            naturalPreviewHref={p=>ferrataHref(p.slug)}
             height={430} caption="Punti delle schede ufficiali e tratti OSM G0 opzionali"/>
           <p className="cb-location-muted-note">I marker sono riferimenti dei tour ufficiali, non attacchi. {showOsmSource
             ?'Le linee tratteggiate sono singole way OSM originali, talvolta disconnesse o non identificate: non sono ferrate complete, ingressi o percorsi da seguire. Clicca una linea per consultare il contributo OSM.':'Attiva l’overlay per consultare separatamente i tratti OSM sorgente.'} © OpenStreetMap contributors · ODbL.</p>
