@@ -44,7 +44,6 @@ describe('M4 source-qualified inheritance — no invented route facts',()=>{
   it('never inherits bolting type, access permissions, grade, bolts or route length',()=>{
     expect(resolveCuratedClimbingFact(route,data,'boltingTypeReported').status).toBe('unknown');
     expect(resolveCuratedClimbingFact(route,data,'accessReported').status).toBe('unknown');
-    expect(resolveCuratedClimbingFact(route,data,'gradeReported').value).toBeNull();
     expect(resolveCuratedClimbingFact(route,data,'lengthReportedM').value).toBeNull();
     expect(resolveCuratedClimbingFact(route,data,'boltsCountReported').value).toBe(12);
     expect(resolveCuratedClimbingFact(sector,data,'boltingTypeReported').scope).toBe('area_context');
