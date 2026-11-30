@@ -1,0 +1,11 @@
+{
+  "containsPrivateReviewData": false,
+  "path": "source-archives/cragguide-italy-roots-g0-20261129.json",
+  "publicSiteAsset": false,
+  "roots": 2460,
+  "schema": "cimabecco.cragguide-national-root-index-archive.v1",
+  "sha256": "cc81e9b6d7903fc11357418ae5f7e89ec359a2ab0c70139d9ab81eee1b466538",
+  "source": "crag.guide",
+  "sourceArtifact": "climbing-adaptive-site-dryrun-g0",
+  "sourceRunId": 46283700547
+}
