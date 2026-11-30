@@ -258,6 +258,8 @@ export function ClimbingCuratedPage(){
                     {coverUrl&&<span className="cb-curated-photo-badge">
                       {cover?.role==='local-rock-context'?'Parete nei dintorni':cover?'Foto della falesia':'Foto vie'}
                     </span>}
+                    {cover&&<span className="cb-curated-photo-credit" title={cover.sourcePageUrl}>
+                      {cover.author} · {cover.license}</span>}
                   </div>
                 </a>
               </article>;
