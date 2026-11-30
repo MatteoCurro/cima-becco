@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { SiteFooter, SiteHeader } from './SiteChrome';
 import { ExploreNavigation } from './ExploreNavigation';
+import { AtlasIndexMapFallback } from './AtlasIndexMapFallback';
 import { DetailLayout, DetailFacts, DetailMetrics, DetailSectionHeading } from './DetailPrimitives';
 import { usePageTitle } from '../lib/pageTitle';
 import '../alpineAtlas.css';
@@ -299,6 +300,9 @@ export function CaiOrganizationsPage() {
                 Cima Becco autonoma. Le sottosezioni non vengono associate per vicinanza geografica.</p>
             </div>
           </div>
+          <AtlasIndexMapFallback glyph="⌂"
+            title="Sezioni CAI sul territorio"
+            description="La directory CAI censisce sezioni e sottosezioni, ma non tutte le sedi hanno coordinate verificate. Le associazioni tra sedi e rifugi non vengono create per vicinanza."/>
           <div className="cb-atlas-toolbar">
             <label htmlFor="cai-search">CERCA UNA SEZIONE</label>
             <input id="cai-search" type="search" value={query}
