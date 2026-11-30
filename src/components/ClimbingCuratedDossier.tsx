@@ -3,6 +3,8 @@ import {DetailLayout,DetailMetrics,DetailFacts,DetailSectionHeading} from './Det
 import {DetailJumpNav} from './DetailJumpNav';
 import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
 import {ClimbingPhotoTopos} from './ClimbingPhotoTopos';
+import {ClimbingVectorCover} from './ClimbingVectorCover';
+import {coverSrc,type ApprovedClimbingCover} from '../lib/climbingCoverPhotos';
 import {ClimbingTickButton} from './ClimbingTickButton';
 import {CompletionPeople,usePublicCompletionCounts} from './AtlasCompletion';
 import {AuthModal} from './AuthModal';
@@ -22,7 +24,8 @@ import './climbingCuratedDossier.css';
 
 type Links=ReturnType<typeof buildClimbingPermalinks>;
 type Props={catalog:CuratedClimbingCatalog;selected:CuratedClimbingRow;links:Links;
-  topos:ApprovedTopoCatalog|null;routeGeo:VerifiedClimbingRouteGeoCatalog|null};
+  topos:ApprovedTopoCatalog|null;routeGeo:VerifiedClimbingRouteGeoCatalog|null;
+  cover?:ApprovedClimbingCover};
 const fmt=(n:number)=>n.toLocaleString('it-IT');
 function Grade({value}:{value:string|null|undefined}){
   const digit=/^[3-9]/.exec(value||'')?.[0];
@@ -122,7 +125,7 @@ function Nearby({point,towns,refuges,summits}:{point:{lat:number;lng:number}|nul
     <small className="cb-climb-detail-footnote">Le distanze sono in linea d'aria, non certificano la presenza di sentieri di accesso.</small>
   </div>;
 }
-export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo}:Props){
+export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo,cover}:Props){
   const [grade,setGrade]=useState('all');
   const [search,setSearch]=useState('');
   const [limit,setLimit]=useState(150);
@@ -186,7 +189,7 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo}:P
   useEffect(()=>{setSidebarMode(photoTopos.length?'topos':'map');},[selected.id,photoTopos.length]);
   const topoRouteIds=useMemo(()=>new Set(photoTopos.flatMap(photo=>photo.routes.map(route=>route.curatedRouteId))),[photoTopos]);
   const heroPhoto=photoTopos[0]?.commonsFile;
-  useEffect(()=>setHeroImageBroken(false),[heroPhoto]);
+  useEffect(()=>setHeroImageBroken(false),[heroPhoto,cover?.commonsFile]);
   const filtered=useMemo(()=>routes.filter(r=>
     (grade==='all'||r.gradeReported===grade)&&
     (!search||r.name.toLocaleLowerCase('it').includes(search.toLocaleLowerCase('it')))),
@@ -283,14 +286,20 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo}:P
         {parent&&parent.id!==site?.id&&<span> / <a href={links.byRecord.get(parent.id)?.path}>{parent.name}</a></span>}
         <span> / {selected.name}</span>
       </nav>
-      <div className="cb-climb-dossier-cover" aria-label="Immagine introduttiva della falesia">
-        {heroPhoto&&!heroImageBroken?<img src={commonsPhotoSrc(heroPhoto,960)}
-          alt={'Fotografia verificata della parete: '+heroPhoto}
-          onError={()=>setHeroImageBroken(true)} loading="eager"/>:
-          <div className="cb-climb-dossier-cover-fallback" aria-label="Illustrazione astratta, non fotografia reale">
-            <FaIcon name="mountain" size={56}/><span>CIMA BECCO / ARRAMPICATA</span>
-          </div>}
-        <small>{heroPhoto&&!heroImageBroken?'Fotografia da Wikimedia Commons · crediti in fondo alla scheda':'ATLANTE DELLA MONTAGNA'}</small>
+      <div className="cb-climb-dossier-cover" aria-label="Copertina della falesia">
+        <ClimbingVectorCover/>
+        {!heroImageBroken&&(cover||heroPhoto)&&<img
+          src={cover?coverSrc(cover,1200):commonsPhotoSrc(heroPhoto!,1200)}
+          alt={cover?.role==='local-rock-context'
+            ?'Pareti vicine documentate: '+cover.depicted
+            :'Fotografia della parete di '+(site?.name||selected.name)}
+          onError={()=>setHeroImageBroken(true)} loading="eager"/>}
+        <small>{!heroImageBroken&&cover?
+          <> {cover.role==='local-rock-context'?'Parete nei dintorni (non la falesia)':'Fotografia verificata'}:
+            {' '}<a href={cover.sourcePageUrl} target="_blank" rel="noopener noreferrer">
+              {cover.author} · {cover.license}</a></>:
+          !heroImageBroken&&heroPhoto?'Foto-topo Commons · crediti nella galleria':
+          'ILLUSTRAZIONE VETTORIALE · CIMA BECCO'}</small>
       </div>
       <header className="cb-climb-dossier-hero">
         <span className="cb-climb-label">{kind} / G1 VERIFICATO</span>
