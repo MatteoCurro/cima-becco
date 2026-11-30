@@ -51,22 +51,35 @@ promozione automatica di bozze utente a verità editoriale.
 
 ## D. Motore fotografico — successivo, dopo QA di A–C
 
-1. **Inventario**: Commons/Wikidata/OSM e fotografie ufficiali con ID oggetto,
-   contesto di falesia, licenza per file, autore, page URL, luogo e timestamp.
-   No download massivo di immagini protette.
-2. **Riconciliazione gerarchica**: foto→falesia→settore→via tramite
-   identificativi e prove, non soltanto omonimia o distanza GPS.
-   Mantenere `G0` tutto ciò che non supera la prova.
-3. **Analisi media**: orientamento, rapporto dimensioni, lato lungo,
-   EXIF quando riusabile, hash per deduplica; servire miniature ottimizzate
-   senza deformare le coordinate normalizzate delle linee.
-4. **Contributi**: nuova foto inviata da utente autenticato a bucket staging
-   privato con dichiarazione di titolarità/licenza, limiti e moderazione.
-   Solo dopo validazione entra nel manifest pubblico.
-5. **Esperienza**: galleria foto di settore, vista topo predefinita,
-   gestore versioni dei tracciati, eventuale overlay della linea
-   selezionata e collegamento al check della via. Ricerca fotografica
-   possibile per falesia e settore, non per proxy imprecisi.
+1. **Inventario fonti**: priorità **Mapillary**, **Wikimedia Commons**
+   e **Panoramax**, con i relativi endpoint/documentazione e licenze per
+   singola immagine; Google Street View ammesso solo come vista incorporata,
+   mai come immagine scaricata/riutilizzata per creare schede o overlay.
+   Conservare ID sorgente, autore, licenza, URL originale, timestamp e punto
+   della fotocamera. Nessuno scraping di foto protette.
+2. **Motore orientamento**: dal punto falesia/settore e dalle geometrie OSM
+   ricavare un azimut candidato verso la parete, confrontarlo con heading
+   della fotocamera e, dove disponibile, DEM/linea di vista. Camera heading
+   assente = non verificato; una semplice prossimità non basta.
+3. **Riconciliazione gerarchica**: foto→falesia→settore→via tramite
+   identificativi, orientamento e verifica visiva; qualità `G0` per tutte le
+   immagini che non superano i controlli, senza copertine attribuite male.
+4. **Archivio separato**: storage dedicato R2 con WebP ridimensionate
+   soltanto quando licenza e attribuzione consentono il riuso. Manifest
+   immutabile per foto con sorgente, posizione, heading, autore, licenza,
+   relazione e stato di verifica; hash per deduplica. Preservare il rapporto
+   d'aspetto per non spostare i tracciati normalizzati.
+5. **Pilota su 60 falesie**: misurare quante hanno almeno una foto
+   geograficamente verificata, quanti settori riconciliabili e quanti
+   falsi positivi prima dell'import nazionale.
+   Priorità display: **foto verificata della parete → foto del settore →
+   panorama orientato → immagine generica dichiarata esplicitamente**.
+6. **Contributi**: nuove fotografie di utenti autenticati in area staging
+   privata con dichiarazione di titolarità/licenza, limiti e moderazione,
+   da pubblicare soltanto dopo validazione editoriale.
+7. **Esperienza**: galleria fotografica per settore, topo prioritario,
+   editor versionato, sincronizzazione linea selezionata e check personale.
+   Ricerca fotografica per falesia/settore senza inferire attacchi GPS.
 
 ### Criteri di rilascio
 
