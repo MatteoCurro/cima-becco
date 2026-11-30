@@ -24,6 +24,7 @@ import { mergeSheltersForSeo } from './merge_shelters_for_seo.mjs';
 import { mergeSettlementsForSeo } from './merge_settlements_for_seo.mjs';
 import { applyRuralStructureEvidence } from '../src/lib/ruralStructureEvidence.js';
 import { makeCentralCredits } from './build_source_credits.mjs';
+import { buildClimbingPermalinks } from '../src/lib/climbingPermalinks.mjs';
 import { atlasCanonicalPath,atlasLegacyPath,canonicalAtlasSlug } from '../src/lib/placePermalinks.js';
 import { resolveRefugeTerritory, relatedAtlasPlaces } from '../src/lib/atlasConnections.js';
 import { refugeFact, refugeOverview, refugeSeoDescription, refugeServiceFacts } from '../src/lib/refugeEditorial.js';
@@ -1694,6 +1695,58 @@ if (existsSync(reviewedVieFerrateFile)) {
     page,escape,crumbs,breadcrumbLd,site:SITE,
   });
   console.log('VieFerrate reviewed G2 SEO:',reviewedSeo.count,'additional dossiers');
+}
+
+// Static, noindex G1 climbing dossiers: every link must have an actual
+// HTML shell for deep loads on static hosting. No speculative G2 SEO promotion.
+const climbingCuratedPath=join(DATA,'atlas','climbing-curated-public-v1.json');
+if(existsSync(climbingCuratedPath)){
+  const climbingRelease=readJson(climbingCuratedPath);
+  if(climbingRelease.schema!=='cimabecco.climbing-curated-public.v1'||
+     climbingRelease.qualityGate!=='G1'||climbingRelease.publicationEnabled!==true||
+     climbingRelease.seoIndexable!==false||!Array.isArray(climbingRelease.records)||
+     !climbingRelease.counts?.site)
+    throw Error('Climbing G1 permalink build: invalid published catalogue');
+  const linkRegistry=buildClimbingPermalinks(climbingRelease.records);
+  const dossierById=new Map(climbingRelease.records.map(r=>[r.id,r]));
+  if(linkRegistry.rows.length!==climbingRelease.records.length)
+    throw Error('Climbing G1 orphan record found during permalink build');
+  page({
+    path:'falesie/',
+    title:'Falesie, settori e vie · Cima Becco',
+    description:'Catalogo delle falesie di arrampicata censite e delle singole vie con grado di fonte.',
+    noindex:true,
+    jsonLd:{'@context':'https://schema.org','@type':'CollectionPage',
+      name:'Falesie di Cima Becco',url:SITE+'/falesie/'},
+    body:'<h1>Falesie e vie di arrampicata</h1><p class="cima-seo-lead">Esplora falesie, settori, vie e schede tecniche del catalogo verificato.</p>',
+  });
+  for(const entry of linkRegistry.rows){
+    const record=dossierById.get(entry.id);
+    if(!record)throw Error('Missing climbing record '+entry.id);
+    const siteEntry=linkRegistry.byRecord.get(entry.siteId);
+    const site=siteEntry?dossierById.get(siteEntry.id):null;
+    const lead=record.kind==='route'?'Via di arrampicata':record.kind==='site'?'Falesia di arrampicata':'Settore di arrampicata';
+    const summary=[lead,record.name,
+      site?.name&&site.id!==record.id?'presso '+site.name:null,
+      record.gradeReported?'grado originale '+record.gradeReported:null,
+      record.lengthReportedM?'lunghezza dichiarata '+record.lengthReportedM+' metri':null,
+      record.rockTypeReported?'roccia '+record.rockTypeReported:null].filter(Boolean).join(' · ');
+    const parent=record.parentId?linkRegistry.byRecord.get(record.parentId):null;
+    const back=parent?.path||'/falesie/';
+    page({
+      path:entry.path.replace(/^\//,''),
+      title:record.name+' · '+lead+' | Cima Becco',
+      description:summary.slice(0,290),
+      noindex:true,
+      jsonLd:{'@context':'https://schema.org','@type':'WebPage',name:record.name,
+        url:SITE+entry.path,isAccessibleForFree:true},
+      body:'<p><a href="'+SITE+back+'">Torna alla falesia</a></p>'+
+        '<h1>'+escape(record.name)+'</h1>'+
+        '<p class="cima-seo-lead">'+escape(summary)+'</p>'+
+        '<p>La scheda interattiva mostra gradi, settori, dati tecnici documentati e cartografia: non è una relazione di sicurezza.</p>',
+    });
+  }
+  console.log('Climbing G1: '+linkRegistry.rows.length+' real, noindex dossier permalinks generated');
 }
 
 // Dedicated, canonical credits page: reusable site shell + searchable

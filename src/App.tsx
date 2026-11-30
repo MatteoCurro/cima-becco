@@ -119,7 +119,7 @@ function viewFromHash(): View {
   if(!hash && /^\/laghi\/identificati\/[a-z0-9-]+$/.test(pathWithoutBase)) return 'lakes';
   if(!hash && /^\/laghi(?:\/[a-z0-9-]+)?$/.test(pathWithoutBase)) return 'lakes';
   if(/^#laghi(?:\/[a-z0-9-]+)?$/.test(hash)) return 'lakes';
-  if(!hash && pathWithoutBase==='/falesie') return 'falesie';
+  if(!hash && /^\/falesie(?:\/[a-z0-9-]+(?:\/(?:vie|settori)\/[a-z0-9-]+)?)?$/.test(pathWithoutBase)) return 'falesie';
   if(hash==='#falesie') return 'falesie';
   if(!hash && (/^\/ferrate(?:\/[a-z0-9-]+)?$/.test(pathWithoutBase)||
     /^\/ferrate\/fonti\/cortina\/[a-z0-9-]+$/.test(pathWithoutBase))) return 'ferrate';

@@ -1,0 +1,73 @@
+name: Cima Becco - anteprima scaricabile falesie G1
+
+on:
+  push:
+    branches:
+      - feature/climbing-dossiers-redesign-v1
+    paths:
+      - '.github/workflows/climbing-g1-preview.yml'
+      - 'src/components/ClimbingCuratedPage.tsx'
+      - 'src/components/ClimbingCuratedDossier.tsx'
+      - 'src/components/climbingCuratedDossier.css'
+      - 'src/lib/climbingPermalinks.mjs'
+      - 'src/lib/climbingDossierMetrics.ts'
+      - 'scripts/build_seo.mjs'
+      - 'scripts/check_climbing_permalinks_v1.mjs'
+      - 'public/data/atlas/climbing-curated-public-v1.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Verify build and all 22888 G1 physical permalinks
+        env:
+          VITE_BASE: /
+          VITE_SITE_URL: https://www.cimabecco.it
+          SITE_URL: https://www.cimabecco.it
+        run: |
+          npm run typecheck
+          npm run build
+      - name: Package self-contained local static preview
+        run: |
+          set -euo pipefail
+          echo "Generated site size:"
+          du -sh dist
+          mkdir -p preview-archive
+          cat > preview-archive/LEGGIMI.txt <<'EOF'
+          CIMA BECCO - ANTEPRIMA FALESIE G1 (PR #227)
+
+          Questa e' una build statica di prova, non un deploy online.
+          1. Decomprimi il file sito-falesie-g1.tar.gz in una cartella vuota.
+             macOS/Linux: mkdir -p sito-preview && tar -xzf sito-falesie-g1.tar.gz -C sito-preview
+          2. Apri il Terminale in quella cartella: cd sito-preview
+          3. Avvia il server locale: python3 -m http.server 5180
+          4. Apri nel browser: http://localhost:5180/falesie/
+          5. Prova schede, gradi, settori, URL diretti, SAT/TOPO e responsive.
+          6. Per interrompere il server: Ctrl+C.
+
+          Non aprire index.html con file:// : la SPA carica i dati tramite fetch().
+          Le fotografie/topo G0 non approvati non sono pubblicati.
+          Le coordinate delle singole vie assenti non sono ricostruite.
+          Nessuna modifica viene applicata a cimabecco.it da questa anteprima.
+          EOF
+          tar -czf preview-archive/sito-falesie-g1.tar.gz -C dist .
+          du -sh preview-archive/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cima-becco-falesie-g1-preview
+          path: preview-archive/
+          retention-days: 14
+          compression-level: 0
+          if-no-files-found: error

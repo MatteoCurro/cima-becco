@@ -1,0 +1,1095 @@
+{
+  "approvalRequired": true,
+  "dataLicense": "ODbL-1.0",
+  "photoCount": 4,
+  "photos": [
+    {
+      "commonsFile": "Castel Badia - Sonnenburg - Hauptwand.jpg",
+      "media": {
+        "author": "Jvaclavik",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "reviewedAt": "2026-11-30",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Castel_Badia_-_Sonnenburg_-_Hauptwand.jpg"
+      },
+      "routes": [
+        {
+          "curatedRouteId": "cragguide:route:09210a9e-e1ed-4c7f-a789-18b4c0a25cc4",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12980345205",
+          "gradeReported": "6b+",
+          "name": "Stoanbock",
+          "osmRouteId": "osm:node:12980345205",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.926,
+              "y": 0.896
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.683,
+              "y": 0.212
+            }
+          ]
+        },
+        {
+          "curatedRouteId": "cragguide:route:1bac883f-38e2-475a-bfa0-d50a1b5bbb41",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12980345202",
+          "gradeReported": "6a+",
+          "name": "Milupa",
+          "osmRouteId": "osm:node:12980345202",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.371,
+              "y": 0.815
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.39,
+              "y": 0.052
+            }
+          ]
+        },
+        {
+          "curatedRouteId": "cragguide:route:42234c4f-e6ed-499e-b434-bc67a51736f3",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12979690624",
+          "gradeReported": "6a+",
+          "name": "Zick zack",
+          "osmRouteId": "osm:node:12979690624",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.181,
+              "y": 0.637
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.283,
+              "y": 0.041
+            }
+          ]
+        },
+        {
+          "curatedRouteId": "cragguide:route:452724b8-c526-4cae-a9c8-9913e53d0ec8",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12979683712",
+          "gradeReported": "6a",
+          "name": "Grisu",
+          "osmRouteId": "osm:node:12979683712",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.968,
+              "y": 0.896
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.742,
+              "y": 0.278
+            }
+          ]
+        },
+        {
+          "curatedRouteId": "cragguide:route:4e27cb44-5fe9-4a18-af02-d3bcfdd54d5b",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12980345204",
+          "gradeReported": "6b+",
+          "name": "Mogli",
+          "osmRouteId": "osm:node:12980345204",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.853,
+              "y": 0.927
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.623,
+              "y": 0.171
+            }
+          ]
+        },
+        {
+          "curatedRouteId": "cragguide:route:9e10df5a-c292-488e-8f68-77fe974ffcb5",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12979603740",
+          "gradeReported": "6b",
+          "name": "Tarzan",
+          "osmRouteId": "osm:node:12979603740",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.783,
+              "y": 0.93
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.641,
+              "y": 0.354
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.52,
+              "y": 0.078
+            }
+          ]
+        },
+        {
+          "curatedRouteId": "cragguide:route:bdffdfad-a193-4bb0-b04b-6eb2a7d51ef7",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12980345203",
+          "gradeReported": "5c",
+          "name": "First cut",
+          "osmRouteId": "osm:node:12980345203",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.578,
+              "y": 0.898
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.503,
+              "y": 0.124
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.52,
+              "y": 0.078
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "commonsFile": "Landro Classico - Hexentanz4.jpg",
+      "media": {
+        "author": "Jvaclavik",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "reviewedAt": "2026-11-30",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Landro_Classico_-_Hexentanz4.jpg"
+      },
+      "routes": [
+        {
+          "curatedRouteId": "cragguide:route:4b92efcd-fd4f-44e3-a7a2-0a53d22ae627",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12964742249",
+          "gradeReported": "7a+",
+          "name": "Grashüpfer",
+          "osmRouteId": "osm:node:12964742249",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.616,
+              "y": 0.393
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.591,
+              "y": 0.273
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.614,
+              "y": 0.248
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.584,
+              "y": 0.21
+            }
+          ]
+        },
+        {
+          "curatedRouteId": "cragguide:route:de24cce2-194d-4a3a-9e9e-54fe018fcbed",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12964170246",
+          "gradeReported": "5a+",
+          "name": "Landroverschneidung",
+          "osmRouteId": "osm:node:12964170246",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.763,
+              "y": 0.729
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.733,
+              "y": 0.628
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.798,
+              "y": 0.59
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.716,
+              "y": 0.429
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "commonsFile": "Passo Falzarego - Sass de Stria.jpg",
+      "media": {
+        "author": "Jvaclavik",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "reviewedAt": "2026-11-30",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Passo_Falzarego_-_Sass_de_Stria.jpg"
+      },
+      "routes": [
+        {
+          "curatedRouteId": "cragguide:route:1ba8ebf9-5f04-478b-83e1-96eeb80e21e9",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12973764378",
+          "gradeReported": "6a",
+          "name": "Rioby",
+          "osmRouteId": "osm:node:12973764378",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.884,
+              "y": 0.681
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.853,
+              "y": 0.589
+            }
+          ]
+        },
+        {
+          "curatedRouteId": "cragguide:route:2d3a2eb3-b5c5-40de-82fa-e5327a0f3bdf",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12973764390",
+          "gradeReported": "4b",
+          "name": "Mano morta",
+          "osmRouteId": "osm:node:12973764390",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.641,
+              "y": 0.885
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.642,
+              "y": 0.697
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.653,
+              "y": 0.622
+            }
+          ]
+        },
+        {
+          "curatedRouteId": "cragguide:route:3bdf2aca-6e13-46d7-b92d-d456683d26a4",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12973764375",
+          "gradeReported": "5a",
+          "name": "Osso di banana",
+          "osmRouteId": "osm:node:12973764375",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.301,
+              "y": 0.913
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.321,
+              "y": 0.598
+            }
+          ]
+        },
+        {
+          "curatedRouteId": "cragguide:route:3d1a54ce-a455-429d-bcfc-583e9c1bc9c2",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12973764396",
+          "gradeReported": "5a",
+          "name": "Willy coyote",
+          "osmRouteId": "osm:node:12973764396",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.444,
+              "y": 0.901
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.433,
+              "y": 0.724
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.434,
+              "y": 0.652
+            }
+          ]
+        },
+        {
+          "curatedRouteId": "cragguide:route:3d3e9bc9-9f69-403b-9a77-22ec8640aab1",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12973764385",
+          "gradeReported": "5b",
+          "name": "Pamir",
+          "osmRouteId": "osm:node:12973764385",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.747,
+              "y": 0.871
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.746,
+              "y": 0.629
+            }
+          ]
+        },
+        {
+          "curatedRouteId": "cragguide:route:4520c6e8-772e-4ee7-a522-200f97f01253",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12973803603",
+          "gradeReported": "5b",
+          "name": "Totem",
+          "osmRouteId": "osm:node:12973803603",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.346,
+              "y": 0.937
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.361,
+              "y": 0.697
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.36,
+              "y": 0.623
+            }
+          ]
+        },
+        {
+          "curatedRouteId": "cragguide:route:4a259548-938e-4fa3-84c0-b69abb086174",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12973764391",
+          "gradeReported": "6a",
+          "name": "Super trombetta",
+          "osmRouteId": "osm:node:12973764391",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.622,
+              "y": 0.873
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.613,
+              "y": 0.803
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.616,
+              "y": 0.552
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.613,
+              "y": 0.502
+            }
+          ]
+        },
+        {
+          "curatedRouteId": "cragguide:route:4f8088fc-9dc1-4510-8d90-edaa522aa609",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12973764395",
+          "gradeReported": "5b",
+          "name": "Bip Bip",
+          "osmRouteId": "osm:node:12973764395",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.456,
+              "y": 0.872
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.454,
+              "y": 0.63
+            }
+          ]
+        },
+        {
+          "curatedRouteId": "cragguide:route:50637d44-0874-496f-ae5c-2eb0e70bda42",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12973764374",
+          "gradeReported": "4a",
+          "name": "Nuts",
+          "osmRouteId": "osm:node:12973764374",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.288,
+              "y": 0.883
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.304,
+              "y": 0.651
+            }
+          ]
+        },
+        {
+          "curatedRouteId": "cragguide:route:5cecb054-4a1d-4365-a3d6-d46d0d6bcea8",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12973764373",
+          "gradeReported": "4a",
+          "name": "Friends",
+          "osmRouteId": "osm:node:12973764373",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.277,
+              "y": 0.898
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.283,
+              "y": 0.655
+            }
+          ]
+        },
+        {
+          "curatedRouteId": "cragguide:route:6185a4b2-39b1-4a57-a3d3-d6a1f6513c08",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12973803602",
+          "gradeReported": "5a",
+          "name": "Gatto vecio",
+          "osmRouteId": "osm:node:12973803602",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.686,
+              "y": 0.839
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.686,
+              "y": 0.57
+            }
+          ]
+        },
+        {
+          "curatedRouteId": "cragguide:route:6be64822-b742-4cce-9dd0-0e1f21777aec",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12974060245",
+          "gradeReported": "6b",
+          "name": "Cherokee",
+          "osmRouteId": "osm:node:12974060245",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.123,
+              "y": 0.718
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.144,
+              "y": 0.561
+            }
+          ]
+        },
+        {
+          "curatedRouteId": "cragguide:route:6f5c4c23-248b-49ad-8d2d-fdfa432e583d",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12973764383",
+          "gradeReported": "6a",
+          "name": "Sfigoi",
+          "osmRouteId": "osm:node:12973764383",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.854,
+              "y": 0.813
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.793,
+              "y": 0.624
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.769,
+              "y": 0.528
+            }
+          ]
+        },
+        {
+          "curatedRouteId": "cragguide:route:6fd0671b-d954-4f22-b534-e307da4c048c",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12973764388",
+          "gradeReported": "5b",
+          "name": "Semi di papavero",
+          "osmRouteId": "osm:node:12973764388",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.706,
+              "y": 0.853
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.704,
+              "y": 0.586
+            }
+          ]
+        },
+        {
+          "curatedRouteId": "cragguide:route:750cb26a-5805-4f5f-8b8f-ccc9f93bf6a7",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12974084952",
+          "gradeReported": "5b+",
+          "name": "Baba yaga",
+          "osmRouteId": "osm:node:12974084952",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.108,
+              "y": 0.705
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.12,
+              "y": 0.589
+            }
+          ]
+        },
+        {
+          "curatedRouteId": "cragguide:route:7793f628-e0e8-41a7-b93c-4d276ad446e4",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12973764376",
+          "gradeReported": "4a",
+          "name": "Nuvolari",
+          "osmRouteId": "osm:node:12973764376",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.907,
+              "y": 0.649
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.879,
+              "y": 0.558
+            }
+          ]
+        },
+        {
+          "curatedRouteId": "cragguide:route:80b9cd3e-d183-43b1-8a0a-74b4ee44e3ef",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12973764382",
+          "gradeReported": "5b",
+          "name": "Sacripante",
+          "osmRouteId": "osm:node:12973764382",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.868,
+              "y": 0.757
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.814,
+              "y": 0.636
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.794,
+              "y": 0.564
+            }
+          ]
+        },
+        {
+          "curatedRouteId": "cragguide:route:8aca1bef-4731-4709-ab11-12699c0f0b59",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12973764393",
+          "gradeReported": "4b",
+          "name": "Incas",
+          "osmRouteId": "osm:node:12973764393",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.507,
+              "y": 0.854
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.514,
+              "y": 0.592
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.521,
+              "y": 0.509
+            }
+          ]
+        },
+        {
+          "curatedRouteId": "cragguide:route:8bc0f8e3-1f1d-448e-af0f-2a9b71e2d218",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12973764389",
+          "gradeReported": "4a",
+          "name": "Welcome in padania",
+          "osmRouteId": "osm:node:12973764389",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.656,
+              "y": 0.866
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.667,
+              "y": 0.751
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.669,
+              "y": 0.586
+            }
+          ]
+        },
+        {
+          "curatedRouteId": "cragguide:route:a67aab8b-2e1e-42e3-86e5-6a71406b4f9f",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12974075824",
+          "gradeReported": "4b",
+          "name": "Cosmopolitan",
+          "osmRouteId": "osm:node:12974075824",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.171,
+              "y": 0.716
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.212,
+              "y": 0.546
+            }
+          ]
+        },
+        {
+          "curatedRouteId": "cragguide:route:a9f95cd9-3415-41f1-a819-a8212f93351e",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12973764398",
+          "gradeReported": "5c",
+          "name": "Blowing in the wind",
+          "osmRouteId": "osm:node:12973764398",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.369,
+              "y": 0.927
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.383,
+              "y": 0.711
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.386,
+              "y": 0.538
+            }
+          ]
+        },
+        {
+          "curatedRouteId": "cragguide:route:af5d4edc-eaf3-424d-8df6-9352af400478",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12974082313",
+          "gradeReported": "4a",
+          "name": "Phytonissam",
+          "osmRouteId": "osm:node:12974082313",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.189,
+              "y": 0.715
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.227,
+              "y": 0.548
+            }
+          ]
+        },
+        {
+          "curatedRouteId": "cragguide:route:b088761f-784e-4586-a4ed-68fdd299ec98",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12973764377",
+          "gradeReported": "5b",
+          "name": "Citrullina",
+          "osmRouteId": "osm:node:12973764377",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.893,
+              "y": 0.664
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.864,
+              "y": 0.565
+            }
+          ]
+        },
+        {
+          "curatedRouteId": "cragguide:route:d650c789-1ab2-403c-9181-f3a82cbfa472",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12974076007",
+          "gradeReported": "5b",
+          "name": "Ranatan",
+          "osmRouteId": "osm:node:12974076007",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.138,
+              "y": 0.722
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.165,
+              "y": 0.538
+            }
+          ]
+        },
+        {
+          "curatedRouteId": "cragguide:route:efd3ae4f-9432-464e-979a-96409017def2",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12973764381",
+          "gradeReported": "5b",
+          "name": "Progressione fondamentale",
+          "osmRouteId": "osm:node:12973764381",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.872,
+              "y": 0.72
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.846,
+              "y": 0.68
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.837,
+              "y": 0.606
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.814,
+              "y": 0.562
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.81,
+              "y": 0.521
+            }
+          ]
+        },
+        {
+          "curatedRouteId": "cragguide:route:fa9a84c7-c909-4372-a8f9-64ff5c347548",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12973764392",
+          "gradeReported": "4a",
+          "name": "Bilanciamento",
+          "osmRouteId": "osm:node:12973764392",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.522,
+              "y": 0.833
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.541,
+              "y": 0.666
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.541,
+              "y": 0.594
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "commonsFile": "Pietra di Bismantova - Pilone Giallo.jpg",
+      "media": {
+        "author": "Jvaclavik",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "reviewedAt": "2026-11-30",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Pietra_di_Bismantova_-_Pilone_Giallo.jpg"
+      },
+      "routes": [
+        {
+          "curatedRouteId": "cragguide:route:31c111a2-4565-45d6-a685-dd3eef257385",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12630051322",
+          "gradeReported": "7c",
+          "name": "Bagdad",
+          "osmRouteId": "osm:node:12630051322",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.016,
+              "y": 0.573
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.297,
+              "y": 0.178
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.316,
+              "y": 0.11
+            }
+          ]
+        },
+        {
+          "curatedRouteId": "cragguide:route:8e573c0a-550f-4be1-83ce-023d4b026716",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12630051316",
+          "gradeReported": "7a",
+          "name": "Diario di Sole",
+          "osmRouteId": "osm:node:12630051316",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.812,
+              "y": 0.857
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.491,
+              "y": 0.34
+            }
+          ]
+        },
+        {
+          "curatedRouteId": "cragguide:route:8f64c54a-9cbf-439a-9de7-25c6cb9e1793",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12630051320",
+          "gradeReported": "7b",
+          "name": "Karen B",
+          "osmRouteId": "osm:node:12630051320",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.407,
+              "y": 0.93
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.4,
+              "y": 0.55
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.439,
+              "y": 0.487
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.432,
+              "y": 0.33
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.4,
+              "y": 0.279
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.395,
+              "y": 0.139
+            }
+          ]
+        },
+        {
+          "curatedRouteId": "cragguide:route:91254251-0367-41cf-823a-92f9a44c6438",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12630051318",
+          "gradeReported": "8a",
+          "name": "Castelli di Sabbia",
+          "osmRouteId": "osm:node:12630051318",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.407,
+              "y": 0.93
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.4,
+              "y": 0.55
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.4,
+              "y": 0.279
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.395,
+              "y": 0.139
+            }
+          ]
+        },
+        {
+          "curatedRouteId": "cragguide:route:a940e3f6-9d76-4ba2-9510-7716ae43b772",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12630051321",
+          "gradeReported": "7a",
+          "name": "Rainbow Warrior",
+          "osmRouteId": "osm:node:12630051321",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.119,
+              "y": 0.976
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.35,
+              "y": 0.281
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.345,
+              "y": 0.144
+            }
+          ]
+        },
+        {
+          "curatedRouteId": "cragguide:route:e58d8a1d-b5a5-479e-9ef8-50ff45cfa6cc",
+          "evidenceUrl": "https://www.openstreetmap.org/node/12630051324",
+          "gradeReported": "6a+",
+          "name": "Figli dei Fiori",
+          "osmRouteId": "osm:node:12630051324",
+          "points": [
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.037,
+              "y": 0.289
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.285,
+              "y": 0.147
+            },
+            {
+              "dottedNext": false,
+              "marker": null,
+              "x": 0.284,
+              "y": 0.115
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "qualityGate": "G1",
+  "routeLinksCount": 41,
+  "schema": "cimabecco.climbing-photo-topos-approved.v1",
+  "seoIndexable": false,
+  "sourceProvider": "openstreetmap-via-openclimbing"
+}
