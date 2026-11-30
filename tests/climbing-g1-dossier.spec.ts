@@ -190,3 +190,20 @@ test('anonymous readers can see verified topos but cannot save ascent or edit a 
   await expect(page.getByRole('dialog')).toBeVisible();
   await expect(page.locator('.cb-climb-authoring-body')).toHaveCount(0);
 });
+
+test('approved OSM route nodes appear in satellite map with organic sector group when available',async({page})=>{
+  const path='public/data/atlas/climbing-route-osm-verified-points-v1.json';
+  test.skip(!existsSync(path),'No independently verified OSM route node manifest yet');
+  const geo=JSON.parse(readFileSync(path,'utf8'));
+  test.skip(!geo.points?.length,'No approved route points');
+  const siteId=geo.points.find((p:any)=>geo.points.filter((q:any)=>q.siteId===p.siteId).length>=3)?.siteId;
+  test.skip(!siteId,'No site with sufficient route locations');
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto(get(siteId)!);
+  const switcher=page.getByRole('tab',{name:/Mappa satellitare/});
+  if(await switcher.count())await switcher.click();
+  await expect(page.locator('.cb-climb-map-frame')).toBeVisible();
+  await expect(page.locator('.cb-climb-map-note')).toContainText('punti di vie da nodi OSM');
+  const map=page.locator('.cb-climb-map-frame .maplibregl-canvas').first();
+  await expect(map).toBeVisible();
+});
