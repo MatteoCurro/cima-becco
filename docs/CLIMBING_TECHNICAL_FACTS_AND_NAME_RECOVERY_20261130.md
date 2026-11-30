@@ -31,6 +31,12 @@ Ogni campo pubblicato ha `factProvenance[field]` = `sourceProvider`, `sourceUrl`
 5. **Falesia.it e altre guide web**: utili per ricercare settori, nomi, lunghezze e tipologia di roccia. La disponibilità pubblica non equivale a licenza per estrarre e ripubblicare integralmente la banca dati; consultare i termini del sito, ottenere autorizzazione quando necessario. Nel frattempo mantenere **link e suggerimenti di riconciliazione**, non un crawler massivo non autorizzato.
 6. **Altre guide CAI/locali**: usare solo fatti/documentazione consentiti e origine verificata. Nessun recupero per automatismo di testi editoriali, PDF o fotografie protette.
 
+## Verifica reale dei nomi provvisori: prima recuperare gli ID
+
+Nel pilot Rocca Pendice, delle 79 osservazioni in review, **76 righe senza UUID contengono già il nome della via** e **73 contengono un grado**. Per queste non occorre copiare nomi da altre guide; bisogna recuperare l'ID stabile quando esiste nell'HTML originale. La PR #213 prova anche attributi espliciti `data-route-uuid`, `data-route-id` e link `/routes/<UUID>` o `/climbs/<UUID>`, ma solo se l'UUID è univoco. Se manca o è contraddittorio, mantiene una riga privata provvisoria; non deduce un ID da posizione in tabella, nome o grado. Il pilot diagnostico `climbing-route-uuid-fallback-pilot-v1.yml` conserva **solo contatori** nell'artifact, mai bozze.
+
+Falesia.it conferma che esistono nomi e lunghezze per singole vie, ma [le condizioni d'uso](https://www.falesia.it/Disclaimer.html) riservano i diritti di riproduzione dei contenuti. Non avviare scraping massivo di quei record senza chiarire permesso/licenza; preferire OpenBeta CC0 e OSM ODbL per dataset sistematici, con attribuzione e crosswalk certo.
+
 ## Matching per acquisire nomi mancanti e fatti tecnici
 
 ```text
