@@ -19,7 +19,7 @@ import { ExploreNavigation } from './ExploreNavigation';
 import { AtlasIndexWorkspace, AtlasIndexMobileSwitch } from './AtlasIndexWorkspace';
 import { ClimbingVectorCover } from './ClimbingVectorCover';
 import { FerrataConnections } from './FerrataConnections';
-import { FaIcon } from './FaIcon';
+import { FaIcon, type FaIconName } from './FaIcon';
 import { AtlasCompletionButton,usePublicCompletionCounts,CompletionPeople } from './AtlasCompletion';
 import { usePageTitle } from '../lib/pageTitle';
 import '../alpineAtlas.css';
@@ -123,8 +123,7 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
             </div>
           </div>
         </header>
-        <section className="cb-location-section">
-          <DetailSectionHeading kicker="01 / LA FERRATA" title="Caratteristiche e contesto"/>
+        <FerrataSection kicker="01 / LA FERRATA" title="Caratteristiche e contesto" icon="route">
           <p>{entry.description}</p>
           <DetailFacts rows={[
             {label:'Grado tecnico ferrata · originale',value:entry.technicalDifficulty.originalValue+' · '+entry.technicalDifficulty.sourceLabel},
@@ -138,19 +137,16 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
             {label:'Attacco e uscita esatti',value:'Non georeferenziati in modo autonomo'},
             {label:'Controllo dei dati descrittivi',value:entry.checkedAt},
           ]}/>
-        </section>
-        <section className="cb-location-section">
-          <DetailSectionHeading kicker="02 / AVVICINAMENTO" title="Come si raggiunge la zona della ferrata"/>
+        </FerrataSection>
+        <FerrataSection kicker="02 / AVVICINAMENTO" title="Come si raggiunge la zona della ferrata" icon="person-hiking">
           <p>{entry.approachDescription}</p>
           <p className="cb-location-muted-note">Descrizione editoriale verificata nella fonte; non è un percorso di routing né sostituisce la cartografia escursionistica aggiornata.</p>
-        </section>
-        <section className="cb-location-section">
-          <DetailSectionHeading kicker="03 / RIENTRO" title="Discesa e alternative documentate"/>
+        </FerrataSection>
+        <FerrataSection kicker="03 / RIENTRO" title="Discesa e alternative documentate" icon="map">
           <p>{entry.returnDescription}</p>
           <p className="cb-location-muted-note">Non è disponibile una geometria autonoma verificata per concatenare avvicinamento, ferrata e rientro.</p>
-        </section>
-        <section className="cb-location-section">
-          <DetailSectionHeading kicker="04 / TERRITORIO" title="Rifugi e luoghi citati nella guida"/>
+        </FerrataSection>
+        <FerrataSection kicker="04 / TERRITORIO" title="Rifugi e luoghi citati nella guida" icon="location-dot">
           <ul className="cb-ferrata-places">{entry.sourceNamedPlaces.map(place=>
             <li key={place.name}><strong>{place.name}</strong><span>{nameOfRole(place.role)}</span></li>)}</ul>
           <p className="cb-location-muted-note">Luoghi nominati dalla fonte del percorso: non sono collegamenti verificati alle schede dell'Atlante, né garanzie di accessibilità, apertura o pernottamento.</p>
@@ -162,13 +158,12 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
                 <p key={t.sourceTourId}><a href={t.sourceUrl} target="_blank" rel="noopener noreferrer">
                   Consulta il giro alternativo ufficiale {t.sourceTourId} ↗</a></p>)}
             </div>}
-        </section>
-        <section className="cb-location-section">
-          <DetailSectionHeading kicker="05 / SICUREZZA" title="Prima di metterti in marcia"/>
+        </FerrataSection>
+        <FerrataSection kicker="05 / SICUREZZA" title="Prima di metterti in marcia" icon="circle-question">
           <p>{entry.planning}</p>
           <p className="cb-ferrata-critical"><strong>CONDIZIONI DA VERIFICARE.</strong> Il dossier non certifica apertura, integrità di cavi e ancoraggi, presenza di neve, percorribilità o disponibilità degli impianti. Consulta la fonte e le comunicazioni locali aggiornate, usa equipaggiamento da ferrata adeguato alle competenze e valuta l'aiuto di una guida alpina.</p>
           <p>Fonte descrittiva e metrica: <a href={source.url} target="_blank" rel="noopener noreferrer">{source.provider}</a>. Per attribuzioni e provenienza consulta <a href={import.meta.env.BASE_URL+'fonti-e-crediti/'}>Fonti e crediti</a>.</p>
-        </section>
+        </FerrataSection>
         <FerrataConnections lat={point.lat} lng={point.lng} slug={entry.slug}/>
       </DetailLayout>
     </main>
@@ -221,27 +216,23 @@ function ReviewedFerrataDetail({entry}:{entry:ReviewedVieferrate}){
               target="_blank" rel="noopener noreferrer">CONSULTA LA RELAZIONE ORIGINALE ↗</a>
           </div>
         </div></header>
-        <section className="cb-location-section">
-          <DetailSectionHeading kicker="01 / PERCORSO" title="Caratteristiche della ferrata"/>
+        <FerrataSection kicker="01 / PERCORSO" title="Caratteristiche della ferrata" icon="route">
           <p>{entry.editorial.ferrata}</p><DetailFacts rows={facts}/>
-        </section>
-        <section className="cb-location-section">
-          <DetailSectionHeading kicker="02 / AVVICINAMENTO" title="Accesso e avvicinamento"/>
+        </FerrataSection>
+        <FerrataSection kicker="02 / AVVICINAMENTO" title="Accesso e avvicinamento" icon="person-hiking">
           <p>{entry.editorial.approach}</p>
-        </section>
-        <section className="cb-location-section">
-          <DetailSectionHeading kicker="03 / RIENTRO" title="Discesa e rientro"/>
+        </FerrataSection>
+        <FerrataSection kicker="03 / RIENTRO" title="Discesa e rientro" icon="map">
           <p>{entry.editorial.return}</p>
-        </section>
-        <section className="cb-location-section">
-          <DetailSectionHeading kicker="04 / PREPARAZIONE" title="Informazioni per pianificare"/>
+        </FerrataSection>
+        <FerrataSection kicker="04 / PREPARAZIONE" title="Informazioni per pianificare" icon="circle-question">
           {entry.editorial.planning&&<p>{entry.editorial.planning}</p>}
           <p className="cb-ferrata-critical"><strong>CONDIZIONI DA VERIFICARE.</strong>
             Queste informazioni non garantiscono apertura, sicurezza, percorribilità o stato
             attuale di cavi, staffe e ancoraggi. Controlla avvisi locali e attrezzatura necessaria.</p>
           <p>Fonte storica: <a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">VieFerrate.it</a>.
             Per attribuzioni e licenze consulta <a href={import.meta.env.BASE_URL+'fonti-e-crediti/'}>Fonti e crediti</a>.</p>
-        </section>
+        </FerrataSection>
         <FerrataConnections lat={geo.lat} lng={geo.lng} slug={entry.slug}/>
       </DetailLayout>
     </main>
@@ -285,8 +276,7 @@ function CortinaSourceDetail({entry}:{entry:CortinaSourceDocument}){
             href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">
             LEGGI LA FONTE UFFICIALE ↗</a></div>
         </div></header>
-        <section className="cb-location-section">
-          <DetailSectionHeading kicker="01 / FONTE" title="Dati dichiarati per il tour"/>
+        <FerrataSection kicker="01 / FONTE" title="Dati dichiarati per il tour" icon="route">
           <DetailFacts rows={[
             {label:'Categoria originale',value:entry.sourceDifficulty+' · scala qualitativa di Cortina Marketing'},
             {label:'Tempo del tour',value:hours(entry.durationMin!)},
@@ -297,9 +287,8 @@ function CortinaSourceDetail({entry}:{entry:CortinaSourceDocument}){
             {label:'Lunghezza del tratto attrezzato',value:'Non disponibile'},
             {label:'Attacco/uscita tecnici',value:'Identità geografica non verificata'},
           ]}/>
-        </section>
-        <section className="cb-location-section">
-          <DetailSectionHeading kicker="02 / RIFERIMENTI" title="Luoghi citati dalla fonte"/>
+        </FerrataSection>
+        <FerrataSection kicker="02 / RIFERIMENTI" title="Luoghi citati dalla fonte" icon="person-hiking">
           <DetailFacts rows={[
             {label:'Partenza del tour (testo)',value:entry.startAsText||'Non disponibile'},
             {label:'Arrivo del tour (testo)',value:entry.endAsText||'Non disponibile'},
@@ -310,9 +299,8 @@ function CortinaSourceDetail({entry}:{entry:CortinaSourceDocument}){
                 <li key={p.name+i}><strong>{p.name}</strong><span>Luogo d'appoggio citato</span></li>)}</ul>}
           <p className="cb-location-muted-note">Nessun collegamento percorribile o identità di rifugio è
             desunto dal solo nome. Partenza/arrivo descrivono il giro turistico, non l'attacco tecnico.</p>
-        </section>
-        <section className="cb-location-section">
-          <DetailSectionHeading kicker="03 / QUALITÀ" title="Verifiche ancora necessarie"/>
+        </FerrataSection>
+        <FerrataSection kicker="03 / QUALITÀ" title="Verifiche ancora necessarie" icon="circle-question">
           <p>Documento originale riconciliato con l'indice della fonte. Non è ancora un dossier
             geografico G1 né una scheda tecnica G2: mancano posizione fisica del tracciato,
             verifica delle relazioni e, quando non presente, grado tecnico nella relativa scala.</p>
@@ -322,11 +310,23 @@ function CortinaSourceDetail({entry}:{entry:CortinaSourceDocument}){
           <p>Fonte: <a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">
             Cortina Marketing · articolo originale</a>. <a href={import.meta.env.BASE_URL+'fonti-e-crediti/'}>
             Fonti e crediti</a>.</p>
-        </section>
+        </FerrataSection>
       </DetailLayout>
     </main>
     <SiteFooter/>
   </div>;
+}
+
+/** Intestazione a icone e gerarchie identica a quella dei moduli rifugio. */
+function FerrataSection({kicker,title,icon,children}:{
+  kicker:string;title:string;icon:FaIconName;children:import('react').ReactNode;
+}){
+  return <section className="cb-location-section cb-refuge-block cb-detail-group cb-ferrata-section">
+    <div className="cb-refuge-block-heading">
+      <span className="cb-refuge-block-icon"><FaIcon name={icon} size={20}/></span>
+      <div><span>{kicker}</span><h2>{title}</h2></div>
+    </div>{children}
+  </section>;
 }
 
 /** Card con la stessa struttura di Rifugi/Paesi; solo il markup dei fatti è specialistico. */
