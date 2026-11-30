@@ -33,8 +33,8 @@ ROUTE_UUID = re.compile(
 ROUTE_COUNT = re.compile(r"\bRoutes?\s*[·:]\s*([\d,]+)", re.I)
 SECTOR_COUNT = re.compile(r"\bSectors?\s*[·:]\s*([\d,]+)", re.I)
 METRES = re.compile(r"^(\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?\s*m$", re.I)
-BOLTS_EXPLICIT = re.compile(r"^(\\d{1,3})\\s+(?:bolts?|spit|spits|fix)$", re.I)
-PITCHES_EXPLICIT = re.compile(r"^(\\d{1,2})\\s+(?:pitches|pitch|tiri|tiro)$", re.I)
+BOLTS_EXPLICIT = re.compile(r"^(\d{1,3})\s+(?:bolts?|spit|spits|fix)$", re.I)
+PITCHES_EXPLICIT = re.compile(r"^(\d{1,2})\s+(?:pitches|pitch|tiri|tiro)$", re.I)
 ROCK_TYPES = {
     "trachite": "Trachite", "trachyte": "Trachite",
     "limestone": "Calcare", "calcare": "Calcare",
