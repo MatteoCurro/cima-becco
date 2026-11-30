@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the VieFerrate editorial queue and select <=15 unprocessed sources.
+"""Validate the VieFerrate editorial queue and select <=30 unprocessed sources.
 
 Absence from the ledger means pending. Only verified 'published' records enter
 the curated release; source documents and ambiguous matches never do.
@@ -43,7 +43,7 @@ def check_sources(source):
 
 def verify_ledger(ledger, sources):
     assert ledger["schemaVersion"] == "1.0"
-    assert ledger["sourceCount"] == 249 and ledger["batchSize"] == 15
+    assert ledger["sourceCount"] == 249 and ledger["batchSize"] == 30
     processed = ledger["records"]
     assert isinstance(processed, dict)
     for sid, entry in processed.items():
@@ -119,11 +119,11 @@ def checked_release(ledger, sources):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--limit", type=int, default=15)
+    ap.add_argument("--limit", type=int, default=30)
     ap.add_argument("--write-release", action="store_true")
     args = ap.parse_args()
-    if args.limit < 1 or args.limit > 15:
-        ap.error("limit must be between 1 and 15")
+    if args.limit < 1 or args.limit > 30:
+        ap.error("limit must be between 1 and 30")
     sources = check_sources(read(SOURCE))
     ledger = read(LEDGER)
     processed = verify_ledger(ledger, sources)

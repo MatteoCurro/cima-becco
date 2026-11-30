@@ -23,12 +23,12 @@ class VieferrateEditorialGateTests(unittest.TestCase):
                          len([r for r in processed.values() if r["status"] == "published"]))
         self.assertEqual(mod.read(mod.RELEASE), output)
 
-    def test_first_batch_is_15_unique_source_documents(self):
+    def test_first_batch_is_30_unique_source_documents(self):
         remaining = [row for row in mod.read(mod.SOURCE)["records"]
                      if row["sourceId"] not in self.ledger["records"]]
-        batch = remaining[:15]
+        batch = remaining[:30]
         self.assertEqual(len({x["sourceId"] for x in batch}), len(batch))
-        self.assertLessEqual(len(batch), 15)
+        self.assertLessEqual(len(batch), 30)
 
     def test_unverified_source_is_never_promoted(self):
         sid, row = next(iter(self.source.items()))

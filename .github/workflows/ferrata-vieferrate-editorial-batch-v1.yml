@@ -31,4 +31,4 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p 'test_vieferrate_editorial_batch_v1.py' -v
-      - run: python scripts/check_vieferrate_editorial_batch_v1.py --limit 15
+      - run: python scripts/check_vieferrate_editorial_batch_v1.py --limit 30
