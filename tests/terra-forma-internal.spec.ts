@@ -80,3 +80,26 @@ test('ferrata index on mobile shows map panorama above its list, no double-scrol
     await page.screenshot({path:'build/terra-forma/ferrata-index-390.png',fullPage:true});
   }
 });
+
+
+test('crag catalog mobile puts verified map panorama before editorial hero and route rows',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/falesie/?design=terra');
+  await expect(page.locator('.cb-curated-map')).toBeVisible({timeout:25_000});
+  await expect(page.locator('.cb-curated-hero')).toBeVisible();
+  await expect(page.locator('.cb-contextual-index-nav')).toBeVisible();
+  const geometry=await page.evaluate(()=>{
+    const map=document.querySelector('.cb-curated-map')!.getBoundingClientRect();
+    const hero=document.querySelector('.cb-curated-hero')!.getBoundingClientRect();
+    const body=document.documentElement;
+    return {mapTop:map.top,mapBottom:map.bottom,heroTop:hero.top,
+      totalWidth:body.scrollWidth,width:body.clientWidth};
+  });
+  expect(geometry.mapTop).toBeLessThan(geometry.heroTop);
+  expect(geometry.mapBottom).toBeLessThanOrEqual(geometry.heroTop+4);
+  expect(geometry.totalWidth).toBeLessThanOrEqual(geometry.width+2);
+  if(process.env.CB_CAPTURE_TERRA_SCREENSHOTS==='1'){
+    mkdirSync('build/terra-forma',{recursive:true});
+    await page.screenshot({path:'build/terra-forma/falesie-index-390.png',fullPage:true});
+  }
+});
