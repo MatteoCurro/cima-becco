@@ -1,4 +1,4 @@
-import {useEffect,useMemo,useState} from 'react';
+import {useEffect,useState} from 'react';
 import {useAuthUser} from '../lib/auth';
 import {COMMUNITY_ACCOUNTS_READY} from '../lib/communityAccess';
 import {loadMyAtlasCompletions,loadPublicCompletionCounts,writeAtlasCompletion,
@@ -38,7 +38,7 @@ export function AtlasCompletionButton({kind,entityId,name}:{
   const [busy,setBusy]=useState(false);
   const [error,setError]=useState<string|null>(null);
   const [authOpen,setAuthOpen]=useState(false);
-  const counts=usePublicCompletionCounts(kind,useMemo(()=>[entityId],[entityId]));
+  const counts=usePublicCompletionCounts(kind,[entityId]);
   useEffect(()=>{
     let active=true;
     setDone(false);setError(null);
