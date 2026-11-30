@@ -167,3 +167,9 @@
 .cb-climb-dossier-g1 .cb-climb-dossier-hero h1,
 .cb-climb-dossier-g1 .cb-detail-section-heading h2{max-width:100%;min-width:0;writing-mode:horizontal-tb;text-orientation:mixed;word-break:normal;overflow-wrap:break-word}
 @media(max-width:520px){.cb-climb-nearby-card{gap:9px}.cb-climb-nearby-thumbnail{flex-basis:68px;height:70px}}
+
+/* Editorial placeholder rendered whenever no suitable licensed photo exists. */
+.cb-climb-dossier-cover .cb-crag-vector-cover{display:block;width:100%;height:100%;position:absolute;inset:0}
+.cb-climb-dossier-cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cb-climb-dossier-cover>small{z-index:2;max-width:calc(100% - 24px)}
+.cb-climb-dossier-cover>small a{color:inherit;text-underline-offset:2px}
