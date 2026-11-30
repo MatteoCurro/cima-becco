@@ -4,6 +4,7 @@ import {DetailJumpNav} from './DetailJumpNav';
 import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
 import {ClimbingPhotoTopos} from './ClimbingPhotoTopos';
 import {ClimbingVectorCover} from './ClimbingVectorCover';
+import {NearbyClimbingTrails} from './NearbyClimbingTrails';
 import {coverSrc,type ApprovedClimbingCover} from '../lib/climbingCoverPhotos';
 import {ClimbingTickButton} from './ClimbingTickButton';
 import {CompletionPeople,usePublicCompletionCounts} from './AtlasCompletion';
@@ -399,6 +400,7 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo,co
       <section className="cb-climb-detail-section" id="cb-climb-surroundings">
         <DetailSectionHeading kicker="TERRITORIO" title="Intorno alla falesia"/>
         <Nearby point={sitePoint} towns={nearby.towns} refuges={nearby.refuges} summits={nearby.summits}/>
+        <NearbyClimbingTrails point={sitePoint}/>
       </section>
       <p className="cb-climb-detail-credits">Gradi e valori sono dati descrittivi, non verifiche della sicurezza.
         Fotografie con licenza controllata e altre fonti sono raccolte in
