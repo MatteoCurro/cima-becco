@@ -1,5 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { AlpinePlace } from '../lib/alpinePlaces';
+import type { Route } from '../types';
+import { loadDataset } from '../lib/venues';
+import { routePresentationCategory } from '../lib/routeClassification';
+import { routeDetailHref } from '../lib/navigation';
+import { ferrataRouteNarrative } from '../lib/ferrataRouteNarrative';
 import type { FerrataDossier, FerrataTourMetric } from '../lib/ferrataRelease';
 import { ferrataHref, loadFerrataDossiers } from '../lib/ferrataRelease';
 import { loadReviewedVieferrate, type ReviewedVieferrate } from '../lib/ferrataVieferrateReviewed';
@@ -10,11 +15,17 @@ import { SiteHeader, SiteFooter } from './SiteChrome';
 import { DetailFacts, DetailLayout, DetailMetrics, DetailSectionHeading } from './DetailPrimitives';
 import { AlpineAtlasMap } from './AlpineAtlasMap';
 import { MapContextLabel } from './MapContextLabel';
+import { ExploreNavigation } from './ExploreNavigation';
+import { AtlasIndexWorkspace, AtlasIndexMobileSwitch } from './AtlasIndexWorkspace';
+import { ClimbingVectorCover } from './ClimbingVectorCover';
+import { FerrataConnections } from './FerrataConnections';
+import { FaIcon } from './FaIcon';
 import { AtlasCompletionButton,usePublicCompletionCounts,CompletionPeople } from './AtlasCompletion';
 import { usePageTitle } from '../lib/pageTitle';
 import '../alpineAtlas.css';
 import '../alpineExplore.css';
 import '../locationProfile.css';
+import './refugeProfile.css';
 import './ferrataPage.css';
 
 const EMPTY_PLACES: AlpinePlace[]=[];
@@ -158,6 +169,7 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
           <p className="cb-ferrata-critical"><strong>CONDIZIONI DA VERIFICARE.</strong> Il dossier non certifica apertura, integrità di cavi e ancoraggi, presenza di neve, percorribilità o disponibilità degli impianti. Consulta la fonte e le comunicazioni locali aggiornate, usa equipaggiamento da ferrata adeguato alle competenze e valuta l'aiuto di una guida alpina.</p>
           <p>Fonte descrittiva e metrica: <a href={source.url} target="_blank" rel="noopener noreferrer">{source.provider}</a>. Per attribuzioni e provenienza consulta <a href={import.meta.env.BASE_URL+'fonti-e-crediti/'}>Fonti e crediti</a>.</p>
         </section>
+        <FerrataConnections lat={point.lat} lng={point.lng} slug={entry.slug}/>
       </DetailLayout>
     </main>
     <SiteFooter/>
@@ -230,6 +242,7 @@ function ReviewedFerrataDetail({entry}:{entry:ReviewedVieferrate}){
           <p>Fonte storica: <a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">VieFerrate.it</a>.
             Per attribuzioni e licenze consulta <a href={import.meta.env.BASE_URL+'fonti-e-crediti/'}>Fonti e crediti</a>.</p>
         </section>
+        <FerrataConnections lat={geo.lat} lng={geo.lng} slug={entry.slug}/>
       </DetailLayout>
     </main>
     <SiteFooter/>
@@ -324,6 +337,9 @@ export function FerrataPage(){
   const [pending,setPending]=useState(true);
   const [error,setError]=useState(false);
   const [query,setQuery]=useState('');
+  const [routeEntries,setRouteEntries]=useState<Route[]>([]);
+  const [mobileTab,setMobileTab]=useState<'list'|'map'>('list');
+  const [limit,setLimit]=useState(48);
   const [grade,setGrade]=useState('');
   const [showOsmSource,setShowOsmSource]=useState(false);
   const [osmSourceLines,setOsmSourceLines]=useState<FerrataOsmSourceLine[]>([]);
@@ -352,6 +368,16 @@ export function FerrataPage(){
     return ()=>{active=false;};
   },[]);
   useEffect(()=>{
+    let active=true;
+    void loadDataset().then(dataset=>{
+      if(active)setRouteEntries(dataset.routes.filter(route=>route.source==='curated'&&
+        ['ferrata','attrezzato'].includes(routePresentationCategory(route).kind)&&
+        route.coordinates.length>0));
+    }).catch(()=>{});
+    return ()=>{active=false;};
+  },[]);
+  useEffect(()=>{setLimit(48);},[query,grade]);
+  useEffect(()=>{
     if(!showOsmSource||osmSourceLines.length||osmError)return;
     let active=true;
     setOsmLoading(true);
@@ -361,7 +387,7 @@ export function FerrataPage(){
       .finally(()=>{if(active)setOsmLoading(false);});
     return ()=>{active=false;};
   },[showOsmSource,osmSourceLines.length,osmError]);
-  const availableGrades=useMemo(()=>[...new Set([...entries.map(e=>e.technicalDifficulty.originalValue),...reviewed.map(e=>e.facts.originalGrade||'').filter(Boolean)])].sort((a,b)=>a.localeCompare(b)),[entries,reviewed]);
+  const availableGrades=useMemo(()=>[...new Set([...entries.map(e=>e.technicalDifficulty.originalValue),...reviewed.map(e=>e.facts.originalGrade||''),...routeEntries.map(e=>e.viaFerrataScale||e.caiDifficulty||'')].filter(Boolean))].sort((a,b)=>a.localeCompare(b)),[entries,reviewed,routeEntries]);
   const matches=useMemo(()=>entries.filter(e=>
     (!grade||e.technicalDifficulty.originalValue===grade) &&
     (!query.trim()||[e.name,e.locationLabel,e.shortSummary,...e.aliases.map(a=>a.value)]
@@ -372,6 +398,11 @@ export function FerrataPage(){
     (!query.trim()||[e.name,e.editorial.summary,e.editorial.approach]
       .some(t=>t.toLocaleLowerCase('it-IT').includes(query.trim().toLocaleLowerCase('it-IT'))))
   ),[reviewed,query,grade]);
+  const routeMatches=useMemo(()=>routeEntries.filter(e=>
+    (!grade||(e.viaFerrataScale||e.caiDifficulty)===grade) &&
+    (!query.trim()||[e.name,e.description||'',e.trailRef||'',ferrataRouteNarrative(e)]
+      .some(t=>t.toLocaleLowerCase('it-IT').includes(query.trim().toLocaleLowerCase('it-IT'))))
+  ),[routeEntries,query,grade]);
   const sourceMatches=useMemo(()=>cortinaSourceDocuments.filter(item=>
     !query.trim()||[item.name,item.sourceRegionalContext,item.startAsText||'',
       item.endAsText||'',item.supportPlacesAsText||''].some(t=>
@@ -384,7 +415,12 @@ export function FerrataPage(){
       subtype:'ferrata_tour_reference_point'})),
     ...reviewedMatches.filter(e=>!matches.some(m=>m.slug===e.slug)).map(e=>({
       slug:e.slug,name:e.name,lat:e.geo.lat,lng:e.geo.lng,subtype:'ferrata_tour_reference_point'})),
-  ],[matches,reviewedMatches]);
+    ...routeMatches.filter(route=>route.coordinates.length>0).map(route=>({
+      slug:'route-'+route.slug,name:route.name,
+      lat:route.coordinates[0][1],lng:route.coordinates[0][0],
+      subtype:'equipped_trail_route_geometry_reference',
+    })),
+  ],[matches,reviewedMatches,routeMatches]);
   if(sourceSlug&&selectedSource)return <CortinaSourceDetail entry={selectedSource}/>;
   if(sourceSlug)return <div className="cb-explore-page"><SiteHeader sticky/><main className="cb-explore-detail-shell">
     <div className="cb-explore-no-data"><h1>Documento non disponibile</h1>
