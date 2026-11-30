@@ -1,0 +1,141 @@
+# Cima Becco — Osservatorio utility arrampicata e piano integrazioni
+
+**Versione:** 1.0 — 30 novembre 2026  
+**Stato:** analisi della tranche 1/3; proposta tecnica, non implementazione  
+**Ambito:** falesie, settori, vie e boulder; collegamenti all'Atlante e alla Community  
+**Fonti di verità vincolanti:** [MODELLO_METADATI_E_LAYOUT.md](MODELLO_METADATI_E_LAYOUT.md), [ARCHITECTURE.md](ARCHITECTURE.md), [COMMUNITY_PROFILI_E_SOCIAL.md](COMMUNITY_PROFILI_E_SOCIAL.md), [AGENTS.md](../AGENTS.md).
+
+> Obiettivo: assorbire funzioni e schemi UX utili senza duplicare motore mappa, design system, importer o dati canonici. La valutazione non autorizza copia di codice, contenuti o fotografie non compatibili con le relative licenze. Le scelte proposte diventano vincolanti solo dopo approvazione e allineamento al modello canonico.
+
+## 1. Registro delle nove utility segnalate
+
+Ordine originale, analisi di **tre repository per tranche**. I link all'organizzazione sono riferimenti aggiuntivi, non repository analizzati.
+
+| # | Repository / riferimento | Tranche | Stato | Fuoco della valutazione |
+|---|---|---:|---|---|
+| 1 | [OpenBeta/sandbag](https://github.com/OpenBeta/sandbag) | 1 | Analizzato | Conversione, validazione, ordinamento e fasce dei gradi |
+| 2 | [OpenBeta/open-tacos](https://github.com/OpenBeta/open-tacos) | 1 | Analizzato | Mappa, gerarchia territoriale, coordinate picker, editing, statistiche |
+| 3 | [Madalaski/ClimbingTutorial](https://github.com/Madalaski/ClimbingTutorial) | 1 | Analizzato | Prototipo Unity 3D: identificare utilità reale per il portale |
+| 4 | [jossi87/climbing-web](https://github.com/jossi87/climbing-web) | 2 | Da analizzare | Architettura, funzionalità climbing e componenti riutilizzabili |
+| 5 | [lucien-chastan/oblyk](https://github.com/lucien-chastan/oblyk) e [organizzazione oblyk](https://github.com/oblyk) | 2 | **Priorità di ricerca massima** | Navigazione, mappe, UX, gerarchie di contenuti: confronto funzionale dettagliato |
+| 6 | [Grantismo/climbing-grade.js](https://github.com/Grantismo/climbing-grade.js) | 2 | Da analizzare | Alternative/complementi a sandbag e preferenze di scala |
+| 7 | [nandium/RouteMaker](https://github.com/nandium/RouteMaker) | 3 | Da analizzare | Disegno dei tracciati su foto e georeferenziazione |
+| 8 | [theCrag/website](https://github.com/theCrag/website) e [organizzazione theCrag](https://github.com/theCrag) | 3 | Da analizzare | Ricognizione storica dei branch, commit, file eliminati e repository correlati; recuperabilità e licenze |
+| 9 | [p00ya/climbing_ratings](https://github.com/p00ya/climbing_ratings) | 3 | Da analizzare | Modelli di valutazione e aggregazione responsabile |
+
+**Regola per le tranche successive:** recuperare README, licenza, dipendenze, commit, componenti effettivi e feature concrete; distinguere fatto verificato / proposta / rischio. Nel caso di theCrag, la ricostruzione storica va svolta su copie di studio: non assume che contenuti rimossi siano liberamente riutilizzabili.
+
+## 2. Baseline reale di Cima Becco
+
+Verificata sulla branch main del 30/11/2026:
+
+- Frontend **React 18 + Vite + TypeScript**, mappa **MapLibre GL**, autenticazione e dati community **Supabase**. Non usare Next.js, MongoDB, GraphQL o Tailwind solo per importare una feature OpenBeta.
+- Esistono già i moduli **ClimbingCuratedDossier**, **ClimbingPhotoTopos**, **ClimbingTopoDraftEditor**, **ClimbingContributionHistory**, **ClimbingRevisionDiff**, **ClimbingModerationPanel**, **climbingTechnicalMetadata**, **climbingSectorEnvelopes** e il motore **MapView**. Estendere quelli, senza fork di UI o doppio motore di mappe.
+- La scheda visualizza attualmente i **gradi originali senza conversione** e costruisce distribuzioni per grado. È un comportamento prudente da preservare per la fonte canonica; le eventuali conversioni sono una **vista utente**.
+- Il modello canonico richiede fonte, scala dichiarata, precisione, timestamp e confidenza; **grado riportato e grado visualizzato non sono lo stesso dato**. Settore, via, tiro, falesia, poligono e punto GPS restano entità distinte.
+- Le proposte editoriali dei registrati, le revisioni e la moderazione devono restare separate dagli import G1 verificati. La Bibbia Community regola privacy, salite personali e profili.
+- Rimangono vincolanti componenti/layout unici e proporzione dettaglio desktop **42% contenuti / 58% mappa**, con responsive e crediti centralizzati.
+
+## 3. Analisi tranche 1 — tre repository
+
+### 3.1 OpenBeta/sandbag — **adottare tramite adapter, dopo test**
+
+- **Scopo reale:** libreria TypeScript/JavaScript per gradi di arrampicata, versione nel package consultato **0.0.57**. Esporta scale French, Yosemite Decimal, UIAA, Ewbank, Saxon, Norwegian, Brazilian, Font, V, Aid, WI, AI; parsing, punteggi per ordinamento, conversione e grade bands.
+- **Licenza:** MIT (file LICENSE, copyright 2022 OpenBeta). Riuso ammissibile con conservazione del copyright e delle condizioni.
+- **Attività rilevata:** ultimo commit sul branch develop **5 ottobre 2026** (version bump 0.0.57); repository non archiviato. Verificare versione pubblicata e bundle prima di installarlo.
+- **Codice consultato:** [src/GradeParser.ts](https://github.com/OpenBeta/sandbag/blob/develop/src/GradeParser.ts), [src/GradeScale.ts](https://github.com/OpenBeta/sandbag/blob/develop/src/GradeScale.ts), [src/scales](https://github.com/OpenBeta/sandbag/tree/develop/src/scales), [package.json](https://github.com/OpenBeta/sandbag/blob/develop/package.json).
+- **Punti forti:** API indipendente dal framework, nessuna dipendenza runtime dichiarata, controlli per disciplina, gestione di intervalli/mezzi gradi, riuso già presente in open-tacos.
+- **Limiti da verificare:** equivalenze indicative, intervalli ambigui e gradi fuori catalogo; documentazione mostra una forma semplificata dei confronti dei punteggi che non va riprodotta senza operatori numerici espliciti. Non supporta automaticamente scale CAI/SAC/ferrate e gradi editoriali Cima Becco.
+- **Valutazione:** **P0**, prova limitata in un modulo adattatore. Preferire una sola libreria scelta dopo confronto con climbing-grade.js nella tranche 2; prima si può fare una spike di compatibilità senza dipendenza definitiva.
+
+**Proposta implementativa:**
+
+1. Introdurre un contratto di presentazione: grado originale + sistema originale + disciplina + grado convertito proposto + sistema di destinazione + flag di approssimazione/errore, senza mutare il record Atlas o l'URL.
+2. Adapter TypeScript unico per normalizzazione, conversione, sorting e fallback; nessuna conversione silenziosa se scala/discipline ignote.
+3. Preferenze globali per disciplina: **sport/trad (French, UIAA, YDS...)**, **boulder (Font, V)**; eventuali ice/aid solo dove dati validi. Ospite: memoria locale; autenticato: preferenza account Supabase con fallback locale e sincronizzazione controllata. Evitare hydration mismatch.
+4. Applica la scelta a **scheda via, liste falesie/settori, filtri, tooltip, istogrammi e profilo salite**, senza contaminare gradi originali, JSON d'importazione, OCR, SEO e cronologia correzioni.
+5. Le preferenze di scala **non** riconvertono automaticamente difficoltà escursionistiche E/EE/EEA, SAC, ferrate o classi ironiche: domini distinti, da mappare solo con progetto e fonte specifici.
+
+**Gate QA:** matrice di test French/UIAA/YDS e Font/V con intervalli, più e slash; risultati impossibili, ambigui e discipline diverse; locale/utente; ricarica; lista/filtri/istogramma coerenti. Mostrare sempre «equivalenza indicativa» quando opportuno.
+
+### 3.2 OpenBeta/open-tacos — **riferimento architetturale e UX, non drop-in**
+
+- **Scopo reale:** frontend del catalogo openbeta.io, Next.js/React/Tailwind, GraphQL backend separato; **licenza AGPL-3.0-or-later**, diversa dalla MIT di sandbag.
+- **Attività rilevata:** ultimo commit sul branch develop **28 luglio 2026**; il repository non è archiviato. Questo non prova che ogni modulo sia completo.
+- **Componenti studiati:**
+  - [GlobalMap.tsx](https://github.com/OpenBeta/open-tacos/blob/develop/src/components/maps/GlobalMap.tsx): selezione/hover distinti, feature-state, livelli, camera e drawer collegato alla mappa;
+  - [AreaMap.tsx](https://github.com/OpenBeta/open-tacos/blob/develop/src/components/maps/AreaMap.tsx): bbox e poligoni di aree, max zoom specifici;
+  - [CoordinatePickerMap.tsx](https://github.com/OpenBeta/open-tacos/blob/develop/src/components/maps/CoordinatePickerMap.tsx): scelta coordinate cliccando sulla mappa, conferma e geolocalizzazione;
+  - [MapSelector.tsx](https://github.com/OpenBeta/open-tacos/blob/develop/src/components/maps/MapSelector.tsx): outdoor, light, dark, satellite (la satellite è solo raster nell'esempio, **non** incorpora necessariamente strade/etichette);
+  - [RecentChangeHistory.tsx](https://github.com/OpenBeta/open-tacos/blob/develop/src/components/edit/RecentChangeHistory.tsx): changeset, operazione, autore e campo;
+  - [cragTable.tsx](https://github.com/OpenBeta/open-tacos/blob/develop/src/components/crag/cragTable.tsx): ordinamento delle vie per posizione e grado;
+  - [logbook/DifficultyPyramid.tsx](https://github.com/OpenBeta/open-tacos/blob/develop/src/components/logbook/DifficultyPyramid.tsx): statistiche di salite e grado.
+- **Cautela concreta:** [nearbyCrags.tsx](https://github.com/OpenBeta/open-tacos/blob/develop/src/components/crag/nearbyCrags.tsx) è un semplice placeholder, non una funzionalità da considerare pronta; alcune funzioni richiedono API key e backend. MapLibre è già nel nostro stack, ma renderer, tileset, backend e componenti Next non si trasferiscono direttamente.
+- **Licenza:** non copiare file/componenti AGPL nel portale senza verifica di compatibilità e obblighi di rilascio del sorgente. **Replicare requisiti e interazioni con codice originale su Cima Becco**, attribuendo le ispirazioni nel documento tecnico. Le immagini e i dati hanno diritti separati dal codice.
+- **Valutazione:** **P0/P1 per esperienza d'uso**, non migrazione tecnologica.
+
+**Proposte implementative:**
+
+1. **Mappa falesie davvero interattiva (P0):** hover su settore/via nel pannello = feature evidenziata sulla mappa; click e selection = stato persistente; aggiungere punto settore solo se coordinate verificate. Identità feature coerente tra mappa e lista.
+2. **Gerarchia falesia → settore → via (P0):** fitBounds con padding per contesto, poligoni dei settori soltanto se derivabili da geometrie verificate; niente «blob» geografici fittizi attorno a punti senza precisione. Markers per vie con GPS affidabile, non inventare coordinate dalle linee disegnate sulle fotografie.
+3. **Coordinate picker (P0):** prima scelta grafica del punto, geolocalizzazione opzionale, input lat/lon come modalità avanzata, conferma visiva e avviso sul livello di precisione. Riutilizzare flusso di editing già esistente.
+4. **Satellite + orientamento (P1):** strato satellitare con eventuale overlay vettoriale di strade, toponimi, limiti e accessi, ma solo dopo controllo provider, licenza, disponibilità e prestazioni. Una base raster non soddisfa da sola il requisito.
+5. **Editor e changeset (P1):** migliorare i nostri diff/revisioni per campo; storico navigabile per via/settore/falesia, autore, timestamp, fonte, diff, revert amministratore e stato review. Nessuna promozione automatica di un edit community a G1.
+6. **Statistica climbing (P2):** distribuzioni dei gradi per falesia/settore, intervalli di lunghezza, tipo roccia; logbook privato con tentativi/salite e analisi opt-in. Non sovrapporre difficoltà canonica e valutazione soggettiva.
+7. **Relazioni Atlas (P0):** dalla falesia link alle altre falesie, sentieri, rifugi, cime, paesi davvero vicini o raggiungibili secondo la rispettiva relazione; non affidarsi al componente vicino incompleto di OpenBeta.
+
+### 3.3 Madalaski/ClimbingTutorial — **non integrare ora**
+
+- Il repository **non** è un portale tutorial per arrampicatori o un editor di vie; contiene un **progetto Unity/C#** con scene, fisica del player, raycast delle pareti e inverse kinematics.
+- **Evidenza:** [PlayerClimbing3.cs](https://github.com/Madalaski/ClimbingTutorial/blob/main/BOTWTutorial/Assets/Scripts/PlayerClimbing3.cs), [IKClimbingScript.cs](https://github.com/Madalaski/ClimbingTutorial/blob/main/BOTWTutorial/Assets/Scripts/IKClimbingScript.cs).
+- **Licenza:** GPL-3.0; presenti anche cartelle di asset/terze parti, i cui diritti richiederebbero controllo separato.
+- **Attività:** unico commit sul branch main rilevato **2 aprile 2022**.
+- **Valutazione:** **P3 / archiviare come riferimento sperimentale**. Potenziale molto remoto per simulazione 3D didattica, ma nessun beneficio diretto a mappe, foto topo, gradi, database o contribuzioni. Non usare risorse di progetto.
+
+## 4. Piano operativo per Cima Becco
+
+| Lotto | Priorità | Deliverable | Riutilizzo Cima Becco | Condizione di accettazione |
+|---|---|---|---|---|
+| A. Grading adapter e preference spike | P0 | API interna, UI switch per disciplina, test equivalenze | climbingTechnicalMetadata, ClimbingCuratedDossier, preferenze profilo | Originali intatti; fallbacks corretti; zero modifiche ai JSON G1 |
+| B. Interaction map/list | P0 | Hover/click bidirezionali, settore/waypoint, bounding box | MapLibre, climbingSectorEnvelopes, dossier e navigazione | Test su falesia multi-settore, coordinate presenti/assenti e mobile |
+| C. New/edit wizard | P0 | Picker grafico di coordinate, dropdown, anteprima e revisione | ClimbingContributionPanel, ModerationPanel, editor topo | Una via proposta è una bozza versionata; non aggiorna Atlas in automatico |
+| D. Basemap satellite vettoriale | P1 | Satellite con overlay strade/etichette e controllo livelli | Modulo mappe unico e stile già esistente | Licenza provider verificata; niente doppio renderer; resa 375/390/1440 |
+| E. History e logbook | P1–P2 | Diff per campo, revert, activity privata e statistiche opt-in | ClimbingRevisionDiff, TickButton, tabelle Supabase | RLS, privacy, audit e rollback verificati |
+| F. Oblyk deep dive | P0 ricerca | Parità funzionale per mappe, navigazione e struttura UX | Nessuna riscrittura prima di confronto | Specifica feature-by-feature con gap analysis e licenze |
+| G. theCrag storico | P1 ricerca | Inventario branch/commit/oggetti raggiungibili e ripristinabilità | Area di studio separata | Catena di provenienza; nessuna incorporazione di dati protetti |
+
+### Sequenza di lavoro e dipendenze
+
+1. **Ora — ricerca:** pubblicare questo documento di sola analisi senza modificare produzione/importatori; valutare tranche 2 con particolare attenzione a Oblyk e confronto sandbag vs climbing-grade.js.
+2. **Spike tecnica A:** introdurre adapter in feature branch isolata e test; scegliere tra dipendenza MIT, implementazione originale o alternativa dopo la comparativa. Non modificare la Bibbia con una soluzione ancora da validare.
+3. **Implementazione B e C:** refactor incrementale dei componenti esistenti, con test e preview visiva; non bloccare release manager o cron in corso.
+4. **Evoluzione D/E:** solo quando la UI mappe è stabile e i controlli Supabase su revisions/RLS sono dimostrati.
+5. **Integrazione degli spunti Oblyk:** partire da una matrice «funzione attesa / componente corrente / adattamento / vincolo licenza / test», preservando l'identità grafica originale di Cima Becco.
+
+### Verifiche per ogni PR applicativa
+
+- Test TypeScript, unit test mirati, lint, build e Playwright dove applicabile; screenshot mobile/desktop confrontati.
+- Nessun cambiamento indesiderato a slug, permalink 404, indice SEO, foto topo esistenti o record dei 22.888 dossier G1.
+- Prestazioni: viewport falesie con molte vie, cluster, caricamento pigrizia dati e layer; cleanup di listeners mappa e nessun caricamento non necessario.
+- Accessibilità: tastiera, focus, etichette del picker, feedback di hover non dipendente solo dal colore.
+- Sicurezza/diritti: license manifest per dipendenze, fonti tiles e media; rate limit, RLS e storico modifiche delle proposte utente.
+- Rollback: feature flag e branch/PR indipendenti, senza mutazioni massive irreversibili a record o storico.
+
+## 5. Rischi e decisioni da confermare
+
+| Rischio | Mitigazione |
+|---|---|
+| Conversioni dei gradi interpretate come fatti certi | Etichetta di equivalenza indicativa; dato original/provenance immutabile; error handling su scale incompatibili |
+| Trapianto AGPL in codice proprietario o con licenza diversa | Usare open-tacos come riferimento di comportamento; eventuale copia soltanto dopo specifica verifica legale/tecnica |
+| Mappe duplicate o sovraccariche | Un solo MapLibre, GeoJSON e layers contestuali; limitare draw a viewport/zoom e feature verificate |
+| Fonti di immagini/tiles con licenze diverse | Inventario per media/provider; attribuzioni e termini rispettati; nessuna presunzione di riuso dal repository |
+| Edizioni community che alterano il catalogo canonico | Proposte versionate, moderazione, audit, revert, separazione Atlas/community |
+| Troppe feature contemporanee | Una PR per capacità indipendente; le analisi non entrano nella coda deploy applicativa |
+
+## 6. Collegamenti di evidenza
+
+- [OpenBeta/sandbag README](https://github.com/OpenBeta/sandbag/blob/develop/README.md) · [MIT LICENSE](https://github.com/OpenBeta/sandbag/blob/develop/LICENSE)
+- [OpenBeta/open-tacos README](https://github.com/OpenBeta/open-tacos/blob/develop/README.md) · [AGPL LICENSE](https://github.com/OpenBeta/open-tacos/blob/develop/LICENSE)
+- [Madalaski/ClimbingTutorial](https://github.com/Madalaski/ClimbingTutorial) · [GPL LICENSE](https://github.com/Madalaski/ClimbingTutorial/blob/main/LICENSE)
+
+**Aggiornamento atteso:** al termine delle tranche 2 e 3 integrare qui per ogni repository stato, licenza, funzioni verificabili, percorso di integrazione, piano test e motivazioni di esclusione. **Non confondere proposta, implementazione, merge e deploy.**
