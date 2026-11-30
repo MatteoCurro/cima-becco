@@ -268,8 +268,11 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
   },[geoPoints,sectors,selected]);
   const sitePoint=site?.point?{lat:site.point.lat,lng:site.point.lon}:null;
   const nearby=useClimbingSurroundings(sitePoint);
+  // A mapped sector may have no independent sector pin: anchor its map to the
+  // *verified* OSM route node, never an invented centroid or presumed attack.
   const mappedFocus=independentlyMapped(selected)&&selected.point
-    ?{lat:selected.point.lat,lng:selected.point.lon}:sitePoint;
+    ?{lat:selected.point.lat,lng:selected.point.lon}
+    :sitePoint??(geoPoints[0]?{lat:geoPoints[0].lat,lng:geoPoints[0].lng}:null);
   const mapSelection=mappedFocus?{...mappedFocus,name:site?.name||selected.name,icon:'△'}:null;
   const parent=selected.parentId?byId.get(selected.parentId):null;
   const length=routeLengthSummary(routes);
