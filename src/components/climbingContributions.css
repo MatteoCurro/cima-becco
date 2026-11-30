@@ -23,3 +23,5 @@
 .cb-climb-collaboration-ok{background:#dcebdd;padding:10px;border-radius:7px;font-size:12px}
 .cb-climb-collaboration-error{background:#fff1e9;color:#823d28;padding:10px;border-radius:7px;font-size:12px}
 @media(max-width:550px){.cb-climb-collaboration-head{align-items:flex-start;flex-direction:column}.cb-climb-collaboration-fields{grid-template-columns:1fr}}
+
+.cb-atlas-map-wrap[data-coordinate-pick=true] .maplibregl-canvas{cursor:crosshair!important}
