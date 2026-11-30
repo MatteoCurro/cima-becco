@@ -7,6 +7,7 @@ import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
 import {ClimbingCuratedDossier} from './ClimbingCuratedDossier';
 import {buildClimbingPermalinks} from '../lib/climbingPermalinks.mjs';
 import {loadApprovedTopos,type ApprovedTopoCatalog} from '../lib/climbingPhotoTopos';
+import {loadClimbingRouteGeo,type VerifiedClimbingRouteGeoCatalog} from '../lib/climbingRouteGeo';
 import './climbingCurated.css';
 
 const count=(n:number)=>n.toLocaleString('it-IT');
@@ -21,6 +22,7 @@ export function ClimbingCuratedPage(){
   const [expanded,setExpanded]=useState<string|null>(null);
   const [routeLimit,setRouteLimit]=useState(80);
   const [topos,setTopos]=useState<ApprovedTopoCatalog|null>(null);
+  const [routeGeo,setRouteGeo]=useState<VerifiedClimbingRouteGeoCatalog|null>(null);
   const params=new URLSearchParams(window.location.search);
   const requested=params.get('record');
   const legacy=params.has('via')||params.has('luogo');
@@ -37,6 +39,12 @@ export function ClimbingCuratedPage(){
     void loadApprovedTopos().then(data=>{if(mounted)setTopos(data);})
       .catch(()=>{if(mounted)setTopos(null);});
     return()=>{mounted=false;};
+  },[]);
+  useEffect(()=>{
+    let active=true;
+    void loadClimbingRouteGeo().then(result=>{if(active)setRouteGeo(result);})
+      .catch(()=>{if(active)setRouteGeo(null);});
+    return()=>{active=false;};
   },[]);
   const rows=catalog?.records??[];
   const byId=useMemo(()=>new Map(rows.map(r=>[r.id,r])),[rows]);
@@ -78,7 +86,8 @@ export function ClimbingCuratedPage(){
     :[]),[sites]);
   if(selected)return <div className="cb-curated-page"><SiteHeader sticky/>
     <ExploreNavigation active="falesie"/>
-    <ClimbingCuratedDossier catalog={catalog!} selected={selected} links={links} topos={topos}/>
+    <ClimbingCuratedDossier catalog={catalog!} selected={selected} links={links}
+      topos={topos} routeGeo={routeGeo}/>
   </div>;
   return <div className="cb-curated-page">
     <SiteHeader sticky/>
