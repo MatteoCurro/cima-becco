@@ -483,7 +483,14 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/kundalini"
     },
     {
+      "boltsCountReported": 6,
       "factProvenance": {
+        "boltsCountReported": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:128c758c-65d8-4e00-9d5f-f0a65627b111",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
+        },
         "lengthReportedM": {
           "method": "source_route_meta_exact_uuid",
           "sourceEntityId": "cragguide:route:128c758c-65d8-4e00-9d5f-f0a65627b111",
@@ -1328,7 +1335,14 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
     },
     {
+      "boltsCountReported": 10,
       "factProvenance": {
+        "boltsCountReported": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:638b4d52-cda5-48b9-b53d-cefb1faceb35",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-est-sinistra"
+        },
         "lengthReportedM": {
           "method": "source_route_meta_exact_uuid",
           "sourceEntityId": "cragguide:route:638b4d52-cda5-48b9-b53d-cefb1faceb35",
@@ -1430,7 +1444,14 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-est-attacchi"
     },
     {
+      "boltsCountReported": 12,
       "factProvenance": {
+        "boltsCountReported": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:6a529e30-9e7e-49ab-8b01-ae24a0af5abf",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/barbiero"
+        },
         "lengthReportedM": {
           "method": "source_route_meta_exact_uuid",
           "sourceEntityId": "cragguide:route:6a529e30-9e7e-49ab-8b01-ae24a0af5abf",
@@ -1745,7 +1766,14 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-est-attacchi"
     },
     {
+      "boltsCountReported": 8,
       "factProvenance": {
+        "boltsCountReported": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:7ac34975-1532-433c-b547-c15cae318b85",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-basse"
+        },
         "lengthReportedM": {
           "method": "source_route_meta_exact_uuid",
           "sourceEntityId": "cragguide:route:7ac34975-1532-433c-b547-c15cae318b85",
@@ -1978,7 +2006,14 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
     },
     {
+      "boltsCountReported": 13,
       "factProvenance": {
+        "boltsCountReported": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:9039cfea-d7b2-4058-ae7e-8b57ce284a15",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/lavagne-nere"
+        },
         "lengthReportedM": {
           "method": "source_route_meta_exact_uuid",
           "sourceEntityId": "cragguide:route:9039cfea-d7b2-4058-ae7e-8b57ce284a15",
@@ -2552,7 +2587,14 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/dinamiche"
     },
     {
+      "boltsCountReported": 17,
       "factProvenance": {
+        "boltsCountReported": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:c0f47fc6-c07b-4441-816f-3d034daa5a68",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-est-sinistra"
+        },
         "lengthReportedM": {
           "method": "source_route_meta_exact_uuid",
           "sourceEntityId": "cragguide:route:c0f47fc6-c07b-4441-816f-3d034daa5a68",
@@ -2645,7 +2687,14 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
     },
     {
+      "boltsCountReported": 5,
       "factProvenance": {
+        "boltsCountReported": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:cc40fee5-c413-47b9-b3e0-f230d43b4665",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
+        },
         "lengthReportedM": {
           "method": "source_route_meta_exact_uuid",
           "sourceEntityId": "cragguide:route:cc40fee5-c413-47b9-b3e0-f230d43b4665",
@@ -2873,7 +2922,14 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/tartaruga"
     },
     {
+      "boltsCountReported": 5,
       "factProvenance": {
+        "boltsCountReported": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:e081283a-ad70-4062-a5a6-ef93a35ada1e",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
+        },
         "lengthReportedM": {
           "method": "source_route_meta_exact_uuid",
           "sourceEntityId": "cragguide:route:e081283a-ad70-4062-a5a6-ef93a35ada1e",
@@ -3201,7 +3257,14 @@
       "sourceUrl": "https://crag.guide/crags/rocca-pendice/numerate-alte"
     },
     {
+      "boltsCountReported": 12,
       "factProvenance": {
+        "boltsCountReported": {
+          "method": "source_route_meta_exact_uuid",
+          "sourceEntityId": "cragguide:route:fcccdcd5-fe23-4b41-912e-b56fcb97652e",
+          "sourceProvider": "cragguide",
+          "sourceUrl": "https://crag.guide/crags/rocca-pendice/parete-del-diavolo"
+        },
         "lengthReportedM": {
           "method": "source_route_meta_exact_uuid",
           "sourceEntityId": "cragguide:route:fcccdcd5-fe23-4b41-912e-b56fcb97652e",
