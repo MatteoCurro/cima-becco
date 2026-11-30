@@ -115,6 +115,14 @@ def main() -> None:
         ap.error("Output must be the dedicated public atlas allowlist")
     raw = json.loads(args.stage.read_text(encoding="utf-8"))
     curated = materialize(raw)
+    # Stable manifests are essential for repeated Actions. Preserve the prior
+    # timestamp ONLY when the entire public allowlist is byte-equivalent apart
+    # from its generation time. A changed source creates a new release.
+    if args.output.exists():
+        previous = json.loads(args.output.read_text(encoding="utf-8"))
+        comparable = lambda data: {k:v for k,v in data.items() if k != "generatedAt"}
+        if comparable(previous) == comparable(curated) and isinstance(previous.get("generatedAt"), str):
+            curated["generatedAt"] = previous["generatedAt"]
     args.output.parent.mkdir(parents=True, exist_ok=True)
     tmp = args.output.with_suffix(".tmp")
     tmp.write_text(json.dumps(curated, ensure_ascii=False, indent=2, sort_keys=True)+"\n", encoding="utf-8")
