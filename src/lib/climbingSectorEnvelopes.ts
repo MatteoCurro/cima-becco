@@ -26,6 +26,21 @@ function convexHull(coords:number[][]):number[][]{
   lower.pop();upper.pop();
   return [...lower,...upper];
 }
+/** Ray casting in the local planar coordinate frame, with edge tolerance. */
+function contains(point:number[],ring:number[][]):boolean {
+  let inside=false;
+  for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+    const a=ring[i],b=ring[j];
+    const crossEdge=(point[0]-a[0])*(b[1]-a[1])-(point[1]-a[1])*(b[0]-a[0]);
+    const dot=(point[0]-a[0])*(point[0]-b[0])+(point[1]-a[1])*(point[1]-b[1]);
+    if(Math.abs(crossEdge)<1e-5&&dot<=1e-5)return true;
+    if((a[1]>point[1])!==(b[1]>point[1])){
+      const intersection=(b[0]-a[0])*(point[1]-a[1])/(b[1]-a[1])+a[0];
+      if(point[0]<intersection)inside=!inside;
+    }
+  }
+  return inside;
+}
 export function verifiedSectorEnvelope(
   id:string,name:string,points:readonly VerifiedRoutePoint[],color:string,
 ):IllustrativeSectorRegion|null {
@@ -48,22 +63,28 @@ export function verifiedSectorEnvelope(
   if(polygonArea<8)return null;
   const center=[hull.reduce((n,p)=>n+p[0],0)/hull.length,
     hull.reduce((n,p)=>n+p[1],0)/hull.length];
-  const expanded=hull.map(p=>{
-    const dx=p[0]-center[0],dy=p[1]-center[1];
-    const dist=Math.max(1,Math.hypot(dx,dy));
-    return [p[0]+dx/dist*12,p[1]+dy/dist*12];
-  });
-  // Chaikin subdivision, a visually organic edge. Not a spatial claim.
-  let ring=expanded;
-  for(let n=0;n<2;n++){
-    const out:number[][]=[];
-    for(let i=0;i<ring.length;i++){
-      const a=ring[i],b=ring[(i+1)%ring.length];
-      out.push([.75*a[0]+.25*b[0],.75*a[1]+.25*b[1]]);
-      out.push([.25*a[0]+.75*b[0],.25*a[1]+.75*b[1]]);
+  // Chaikin smooths AND contracts convex corners; first guarantee all route
+  // points remain INSIDE the illustrated region, otherwise suppress it.
+  let ring:number[][]=[];
+  for(const buffer of [12,24,48,96,192]){
+    const expanded=hull.map(p=>{
+      const dx=p[0]-center[0],dy=p[1]-center[1];
+      const dist=Math.max(1,Math.hypot(dx,dy));
+      return [p[0]+dx/dist*buffer,p[1]+dy/dist*buffer];
+    });
+    let smooth=expanded;
+    for(let n=0;n<2;n++){
+      const out:number[][]=[];
+      for(let i=0;i<smooth.length;i++){
+        const a=smooth[i],b=smooth[(i+1)%smooth.length];
+        out.push([.75*a[0]+.25*b[0],.75*a[1]+.25*b[1]]);
+        out.push([.25*a[0]+.75*b[0],.25*a[1]+.75*b[1]]);
+      }
+      smooth=out;
     }
-    ring=out;
+    if(flat.every(p=>contains(p,smooth))){ring=smooth;break;}
   }
+  if(!ring.length)return null;
   const coords=ring.map(p=>[avgLon+p[0]/lonScale,avgLat+p[1]/111200]);
   coords.push(coords[0]);
   return {slug:id,name,color,geometry:{type:'Polygon',coordinates:[coords]}};
