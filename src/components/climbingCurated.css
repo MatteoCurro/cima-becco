@@ -42,3 +42,16 @@
 .cb-curated-rock{font-size:13px;color:#43664c!important;margin-top:7px!important}
 .cb-curated-fact-sources{font-size:12px;color:#627a68}
 .cb-curated-fact-sources a{color:#25694c;text-decoration:underline}
+
+/* Long route names/grades must not force an implicit grid minimum track on mobile. */
+.cb-curated-site,.cb-curated-sector,.cb-curated-sector>button,.cb-curated-list{min-width:0;max-width:100%}
+.cb-curated-sector>button strong{min-width:0;overflow-wrap:anywhere}
+.cb-curated-sector li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,max-content);gap:8px 12px;min-width:0}
+.cb-curated-sector li a{min-width:0;overflow-wrap:anywhere}
+.cb-curated-sector li span{min-width:0;max-width:min(100%,200px);white-space:normal;text-align:right;overflow-wrap:anywhere}
+@media(max-width:520px){
+ .cb-curated-sector li{grid-template-columns:minmax(0,1fr);gap:5px}
+ .cb-curated-sector li span{text-align:left;max-width:100%}
+ .cb-curated-sector>button{align-items:flex-start}
+ .cb-curated-sector>button span{flex:0 0 auto}
+}
