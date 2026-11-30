@@ -135,7 +135,7 @@ function PhotoTopo({photo,openRoute,focusedRouteId,availableRoutes,userId,onSign
         {availableRoutes&&onSignIn&&<button type="button"
           className="cb-climb-authoring-toggle" aria-expanded={false}
           onClick={toggleEditing} disabled={broken}>
-          Disegna o correggi le vie
+          Disegna una via o correggi le altre
         </button>}
       </div>
       {!userId&&availableRoutes&&onSignIn&&<small>Registrati o accedi per proporre una nuova linea sulla fotografia.</small>}
