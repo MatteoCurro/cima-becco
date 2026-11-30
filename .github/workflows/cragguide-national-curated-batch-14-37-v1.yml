@@ -9,7 +9,7 @@ on:
       - tests/test_pipeline_climbing_technical_fields_v1.py
       - scripts/import_cragguide_hierarchy_v1.py
       - scripts/climbing_curated_publication_gate_v1.py
-      - .github/workflows/cragguide-national-curated-batch-v1.yml
+      - .github/workflows/cragguide-national-curated-batch-14-37-v1.yml
   workflow_dispatch:
 
 permissions:
