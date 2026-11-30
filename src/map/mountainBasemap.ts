@@ -121,6 +121,27 @@ export function installMountainBasemap(map: MlMap, preferred: MountainBasemap = 
   setMountainBasemap(map,preferred);
 }
 
+/** Optional Mapbox RGB DEM: only the home opts in. 2D indexes and geo overlays
+ * remain available with either tile provider and on unsupported devices. */
+export function setMountainTerrain(map:MlMap,enabled:boolean):void {
+  const DEM='cb-terra-forma-mapbox-dem';
+  if(!enabled || !hasMapboxTiles){
+    if(map.getTerrain())map.setTerrain(null);
+    return;
+  }
+  try{
+    if(!map.getSource(DEM))map.addSource(DEM,{
+      type:'raster-dem',
+      url:'https://api.mapbox.com/v4/mapbox.mapbox-terrain-dem-v1.json?access_token='+encodeURIComponent(MAPBOX_TOKEN),
+      tileSize:512,maxzoom:14,
+    });
+    map.setTerrain({source:DEM,exaggeration:1.17});
+  }catch(error){
+    console.warn('[terrain] DEM unavailable; continuing with 2D basemap',error);
+    if(map.getTerrain())map.setTerrain(null);
+  }
+}
+
 export function setMountainBasemap(map: MlMap, mode: MountainBasemap,
   provider: MapTileProvider = preferredTileProvider()): void {
   if (!map.getLayer(TOPO_LAYER) || !map.getLayer(SAT_LAYER)) return;
