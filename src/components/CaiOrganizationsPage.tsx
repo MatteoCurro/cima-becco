@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { SiteFooter, SiteHeader } from './SiteChrome';
+import { ExploreNavigation } from './ExploreNavigation';
 import { DetailLayout, DetailFacts, DetailMetrics, DetailSectionHeading } from './DetailPrimitives';
 import { usePageTitle } from '../lib/pageTitle';
 import '../alpineAtlas.css';
