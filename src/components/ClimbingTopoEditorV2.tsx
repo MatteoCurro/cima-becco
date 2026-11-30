@@ -146,7 +146,13 @@ export function ClimbingTopoEditorV2({photo,routes,userId,onDone}:{
     const snapped=snapTopoPoint({...position,marker,dottedNext:dotted,curveNext:smooth,
       segmentId},anchors);
     const index=insertAfter&&selectedIndex!==null?selectedIndex+1:points.length;
-    update(doc=>insertTopoPoint(doc,snapped,index));
+    update(doc=>{
+      const inserted=insertTopoPoint(doc,snapped,index);
+      // curveNext belongs to the segment START. Enabling smooth curves
+      // must also soften the segment ending at the newly inserted point.
+      return smooth&&index>0?
+        editTopoPoint(inserted,index-1,{curveNext:true}):inserted;
+    });
     setSelectedIndex(index);
   };
   const move=(index:number,position:{x:number;y:number})=>{
