@@ -433,6 +433,18 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
       ]}/>
       <section className="cb-climb-detail-section" id="cb-climb-facts">
         <DetailSectionHeading kicker="INFORMAZIONI TECNICHE" title={selected.kind==='route'?'Scheda tecnica della via':'La parete, in breve'}/>
+         <label className="cb-climb-route-search">Visualizza i gradi nella scala
+           <select aria-label="Scala dei gradi da visualizzare" value={displayScale??'source'}
+             onChange={event=>setDisplayScale(event.target.value==='source'?null:
+               event.target.value as ClimbingGradeScale)}>
+             <option value="source">Originale della fonte</option>
+             {CLIMBING_GRADE_SCALES.map(scale=><option key={scale} value={scale}>
+               {climbingGradeScaleLabel(scale)}
+             </option>)}
+           </select>
+         </label>
+         {displayScale&&<p className="cb-climb-result-count">Le conversioni sono indicative. Il grado originale rimane conservato e consultabile.</p>}
+
         <DetailFacts rows={[
           ...(rock?[{label:'Tipo di roccia',value:rock}]:[]),
           ...(selected.kind==='route'&&selected.gradeReported?[{label:'Grado',value:<Grade value={selected.gradeReported} scale={selected.gradeSystemReported} displayScale={displayScale}/>}]:[]),
@@ -474,17 +486,6 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
         <label className="cb-climb-route-search">Cerca una via
           <input type="search" value={search} placeholder="Nome della via…"
             onChange={e=>setSearch(e.target.value)}/></label>
-        <label className="cb-climb-route-search">Visualizza i gradi nella scala
-           <select aria-label="Scala dei gradi da visualizzare" value={displayScale??'source'}
-             onChange={event=>setDisplayScale(event.target.value==='source'?null:
-               event.target.value as ClimbingGradeScale)}>
-             <option value="source">Originale della fonte</option>
-             {CLIMBING_GRADE_SCALES.map(scale=><option key={scale} value={scale}>
-               {climbingGradeScaleLabel(scale)}
-             </option>)}
-           </select>
-         </label>
-         {displayScale&&<p className="cb-climb-result-count">Le conversioni sono indicative. Il grado originale rimane conservato e consultabile.</p>}
          <div className="cb-climb-grade-filter" role="group" aria-label="Filtra per grado e scala">
           <button type="button" aria-pressed={grade==='all'} onClick={()=>setGrade('all')}>Tutti</button>
           {stats.map(item=><button type="button" key={item.key}
