@@ -1,16 +1,17 @@
 #!/usr/bin/env node
 /**
- * Deriva intro originali per le ferrate e gli attrezzati G0 presenti in routes.json.
+ * Deriva un indice leggero e intro originali da routes.json e dalle celle già importate.
  * Non inserisce G2, non inventa un attacco/collegamento né cambia il dataset.
- * Default: dry-run. Usare --write per produrre manifest derivato in public/data/atlas.
+ * Default: dry-run. Usare --write per produrre l'indice derivato in public/data/atlas.
  */
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const infile=resolve(root,'public/data/routes.json');
-const outfile=resolve(root,'public/data/atlas/ferrata-route-intros-v1.json');
+const tilesDir=resolve(root,'public/data/routes-tiles');
+const outfile=resolve(root,'public/data/atlas/ferrata-route-catalog-v1.json');
 const catalogue=JSON.parse(readFileSync(infile,'utf8'));
 if(!Array.isArray(catalogue.routes))throw Error('Missing routes array; no output written');
 
@@ -54,26 +55,46 @@ function intro(route,cls){
   parts.push('Il dato cartografico non descrive lo stato attuale di cavi, ancoraggi, accessi o condizioni di sicurezza.');
   return parts.join(' ');
 }
-const seen=new Set(),entries=[];
-for(const route of catalogue.routes){
-  if(route.source!=='curated'||!route.slug||seen.has(route.slug)||!route.coordinates?.length)continue;
-  const kind=classify(route);
-  if(!kind)continue;
-  seen.add(route.slug);
-  entries.push({routeSlug:route.slug,sourceType:'curated_route',status:'derived_unreviewed',
-    kind:kind.kind,classificationEvidence:kind.evidence,seoIndexable:false,
-    narrative:intro(route,kind),factsUsed:{
+// Scansiona anche le celle esistenti: NON riscarica dati e NON allarga il catalogo.
+// Un solo record per slug anche quando una relation ricade in più tile.
+const unique=new Map();
+const files=[infile,...readdirSync(tilesDir).filter(name=>name.endsWith('.json')).sort().map(name=>resolve(tilesDir,name))];
+for(const file of files){
+  const document=file===infile?catalogue:JSON.parse(readFileSync(file,'utf8'));
+  if(!Array.isArray(document.routes))throw Error('Missing routes in '+file);
+  for(const route of document.routes){
+    if(route.source!=='curated'||!route.slug||!route.coordinates?.length)continue;
+    const cls=classify(route);
+    if(!cls)continue;
+    const earlier=unique.get(route.slug);
+    if(!earlier||earlier.route.coordinates.length<route.coordinates.length)unique.set(route.slug,{route,cls});
+  }
+}
+const entries=[];
+for(const {route,cls} of unique.values()){
+  const pos=route.coordinates[Math.floor(route.coordinates.length/2)];
+  if(!pos||![pos[0],pos[1]].every(Number.isFinite))continue;
+  const narrative=intro(route,cls);
+  const original=route.description?.trim()||'';
+  const keepOriginal=original&&!/^(?:tracciato osm da verificare|gpx route)/i.test(original);
+  entries.push({
+    routeSlug:route.slug,name:route.name||route.slug,sourceType:'curated_route',
+    status:'derived_unreviewed',kind:cls.kind,classificationEvidence:cls.evidence,
+    seoIndexable:false,position:{lat:pos[1],lng:pos[0],role:'point_on_source_route_not_ferrata_entry'},
+    narrative:keepOriginal?original:narrative,
+    factsUsed:{
       distanceM:Number.isFinite(route.distanceM)?route.distanceM:null,
       gainM:route.elevationAvailable!==false&&Number.isFinite(route.gainM)?route.gainM:null,
       viaFerrataScale:route.viaFerrataScale||null,caiDifficulty:route.caiDifficulty||null,
       trailRef:route.trailRef||null,
-    }});
+    },
+  });
 }
 entries.sort((a,b)=>a.routeSlug.localeCompare(b.routeSlug,'it'));
-const output={schemaVersion:'1.0',releaseChannel:'FERRATA_ROUTE_INTRO_DERIVED_V1',isPublished:false,
-  note:'Derivazione editoriale da routes.json. Non aggiunge ferrate G2, safety facts, identity links o GPX.',count:entries.length,entities:entries};
+const output={schemaVersion:'1.0',releaseChannel:'FERRATA_ROUTE_CATALOG_DERIVED_V1',isPublished:false,
+  note:'Indice da route.json e celle locali OSM già importate. Non crea nuove identità G2, safety facts o accessi.',count:entries.length,entities:entries};
 if(process.argv.includes('--write')){
   mkdirSync(dirname(outfile),{recursive:true});
   writeFileSync(outfile,JSON.stringify(output,null,2)+'\n');
   console.log('Scritto manifest delle intro: '+outfile);
-}else console.log('Dry-run: '+entries.length+' intro derivate. Esegui con --write per salvare, senza promuovere SEO.');
+}else console.log('Dry-run: '+entries.length+' percorsi con intro da '+files.length+' file locali. Esegui con --write per salvare, senza promuovere SEO.');
