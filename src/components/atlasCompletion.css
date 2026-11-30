@@ -1,0 +1,18 @@
+.cb-completion-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0}
+.cb-completion-actions>small[role=alert]{color:#a5403e;font-size:12px}
+.cb-completion-people{display:inline-flex;align-items:center;gap:5px;font:750 11px/1.5 'Space Grotesk',sans-serif;color:#456955}
+.cb-completion-people svg{flex:0 0 auto}
+.cb-completion-action-label{display:block;color:#567568;font-size:11px;margin:7px 0}
+.cb-account-completed{margin:18px 0;padding:20px;border:1px solid #d6e5d7;background:#fff;border-radius:12px;color:#234b37}
+.cb-account-completed h2{font:850 clamp(20px,2.4vw,27px)/1.2 'Bricolage Grotesque',sans-serif;margin:0 0 7px}
+.cb-account-completed>p{font-size:12px;line-height:1.55;color:#5d7464}
+.cb-account-completed-summary{display:flex;flex-wrap:wrap;gap:9px;margin:13px 0}
+.cb-account-completed-summary span{font-size:11px;padding:8px;background:#f0f5ee;border-radius:7px}
+.cb-account-completed ul{list-style:none;padding:0;margin:13px 0}
+.cb-account-completed li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid #e6eee6}
+.cb-account-completed li a{font-size:13px;font-weight:800;color:#1c523a;min-width:0;overflow-wrap:anywhere}
+.cb-account-completed li label{display:flex;align-items:center;gap:7px;color:#536d59;font-size:11px}
+.cb-account-completed li input{accent-color:#1b5b3e}
+.cb-account-completed li small{color:#688070}
+.cb-account-completed li button{border:0;background:#e8f0e5;border-radius:8px;cursor:pointer;padding:7px}
+@media(max-width:500px){.cb-account-completed li{flex-wrap:wrap}.cb-account-completed li label{width:100%}}
