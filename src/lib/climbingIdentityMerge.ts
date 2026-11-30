@@ -42,7 +42,8 @@ export type ClimbingIdentityPreflight={
   canPropose:boolean;canApproveWithManualReview:boolean;
 };
 const COMMUNITY=/^community:(site|sector|subsector|route):[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const G1=/^cragguide:[a-z0-9:_-]{2,130}$/;
+// Genuine G1 IDs include cragguide:/crags/<site>/<sector> and route UUIDs.
+const G1=/^cragguide:(?:\/crags\/[a-z0-9-]+(?:\/[a-z0-9-]+)*|[a-z0-9:_-]{2,130})$/;
 export function isCommunityClimbingIdentity(id:string,kind?:CuratedClimbingKind){
   const found=COMMUNITY.exec(id);
   return Boolean(found&&(!kind||found[1]===kind));
