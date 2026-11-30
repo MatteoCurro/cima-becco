@@ -28,7 +28,7 @@ import {peaksInView} from '../lib/worldPeaks';
 import type {Venue} from '../types';
 import {straightLineKm} from '../lib/nearbyAtlas';
 import {sectorColor,verifiedSectorEnvelope,type VerifiedRoutePoint} from '../lib/climbingSectorEnvelopes';
-import type {VerifiedClimbingRouteGeoCatalog} from '../lib/climbingRouteGeo';
+import {verifiedRouteGeoForSite,type VerifiedClimbingRouteGeoCatalog} from '../lib/climbingRouteGeo';
 import {resolveCuratedClimbingFact,climbingContextHint,
   type ResolvedClimbingFact} from '../lib/climbingFactContext';
 import {approvedApproachesForSite,type ClimbingApproachesCatalog} from '../lib/climbingApproachGeometry';
@@ -334,8 +334,11 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
     typeof approvedState.facts.latitude==='number'&&
     typeof approvedState.facts.longitude==='number'
     ?{lat:approvedState.facts.latitude,lng:approvedState.facts.longitude}:null;
-  const geoPoints=useMemo(()=>routeGeo?.points.filter(p=>routes.some(r=>r.id===p.routeId) &&
-    byId.get(p.routeId)?.kind==='route')??[],[routeGeo,routes,byId]);
+  const geoPoints=useMemo(()=>{
+    const routeIds=new Set(routes.map(route=>route.id));
+    return verifiedRouteGeoForSite(routeGeo,site?.id??'',catalog.records)
+      .filter(point=>routeIds.has(point.routeId));
+  },[routeGeo,site?.id,catalog.records,routes]);
   const mapped=useMemo<NaturalMapPoint[]>(()=>[
     ...[selected,...sectors].filter(r=>r.kind!=='route'&&independentlyMapped(r))
       .map(r=>({slug:r.id,name:r.name,lat:r.point!.lat,lng:r.point!.lon,
