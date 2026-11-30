@@ -1,0 +1,45 @@
+{
+  "schema": "cimabecco.climbing-cover-photos-approved.v1",
+  "qualityGate": "G1",
+  "seoIndexable": false,
+  "reviewedAt": "2026-11-30",
+  "photos": [
+    {
+      "siteSlug": "landro",
+      "anchorTopoFile": "Landro Classico - Hexentanz4.jpg",
+      "commonsFile": "Landro Classico - Hägar3.jpg",
+      "role": "exact-site",
+      "depicted": "Landro Classico, settore Hägar",
+      "author": "Jvaclavik",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Landro_Classico_-_H%C3%A4gar3.jpg",
+      "evidenceUrl": "https://openclimbing.org/relation/19307202",
+      "reviewMethod": "verified Commons description + OSM source + user's visual acceptance + approved Landro topo anchor"
+    },
+    {
+      "siteSlug": "balzi-rossi",
+      "commonsFile": "Falesia dei Balzi Rossi 01.JPG",
+      "role": "exact-site",
+      "depicted": "Falesia dei Balzi Rossi",
+      "author": "Aangelo",
+      "license": "Public-Domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Falesia_dei_Balzi_Rossi_01.JPG",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:Falesia_dei_Balzi_Rossi_01.JPG",
+      "reviewMethod": "Commons file subject expressly identifies the cliff and unrestricted own-work licence"
+    },
+    {
+      "siteSlug": "antecima-meluzzo",
+      "commonsFile": "Croda Cimoliana.jpg",
+      "role": "local-rock-context",
+      "depicted": "Croda Cimoliana e Bivacco Perugini",
+      "author": "BiriS ud",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Croda_Cimoliana.jpg",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:Croda_Cimoliana.jpg",
+      "reviewMethod": "user visually accepted as landscape context, NOT as image of Meluzzo; explicit area label required"
+    }
+  ]
+}
