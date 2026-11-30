@@ -2,7 +2,7 @@
 import sqlite3
 import unittest
 
-from scripts.import_openclimbing_photo_topos_v1 import parse_path, extract
+from scripts.import_openclimbing_photo_topos_v1 import parse_path, extract, FILE_TAG
 from scripts.materialize_climbing_photo_topos_v1 import materialize
 
 
@@ -18,6 +18,13 @@ def sample_db():
 
 
 class ClimbingToposTest(unittest.TestCase):
+    def test_all_legal_numbered_photo_slots(self):
+        self.assertIsNotNone(FILE_TAG.fullmatch('wikimedia_commons'))
+        self.assertIsNotNone(FILE_TAG.fullmatch('wikimedia_commons:2'))
+        self.assertIsNotNone(FILE_TAG.fullmatch('wikimedia_commons:10'))
+        self.assertIsNotNone(FILE_TAG.fullmatch('wikimedia_commons:125'))
+        self.assertIsNone(FILE_TAG.fullmatch('wikimedia_commons:1'))
+
     def test_path_uses_original_normalized_coordinates_and_markers(self):
         points = parse_path("0.682,0.823:|0.642,0.453B|0.557,0.177A")
         self.assertEqual(len(points), 3)
