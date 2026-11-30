@@ -7,6 +7,7 @@ import {ClimbingVectorCover} from './ClimbingVectorCover';
 import {NearbyClimbingTrails} from './NearbyClimbingTrails';
 import {climbingNarrative} from '../lib/mountainEditorial.js';
 import {ClimbingContributionPanel} from './ClimbingContributionPanel';
+import type {ClimbingDuplicateSubject} from '../lib/climbingDuplicateCheck';
 import {ClimbingSetterAttribution} from './ClimbingSetterAttribution';
 import {readClimbingState,type ClimbingState,type ClimbingFactKey} from '../lib/climbingContributions';
 import {coverSrc,type ApprovedClimbingCover} from '../lib/climbingCoverPhotos';
@@ -169,6 +170,12 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
     }
     return updated;
   },[baseSelected,approvedState]);
+  const duplicateSubjects=useMemo<ClimbingDuplicateSubject[]>(()=>catalog.records.map(row=>({
+    id:row.id,kind:row.kind,name:row.name,parentId:row.parentId,
+    point:row.point&&(row.kind==='site'||row.point.role!=='site_reference_not_sector')
+      ?{lat:row.point.lat,lng:row.point.lon}:null,
+    href:links.byRecord.get(row.id)?.path,
+  })),[catalog,links]);
   const [grade,setGrade]=useState('all');
  const [rangeScale,setRangeScale]=useState<'all'|ClimbingGradeScale>('all');
  const [rangeMin,setRangeMin]=useState('');
@@ -488,6 +495,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
           </div>)}</dl>
       </section>}
       <ClimbingContributionPanel selected={selected} sitePoint={sitePoint}
+        duplicateSubjects={duplicateSubjects}
         mapPicked={proposedPoint} onPickModeChange={setCoordinatePicking}
         onSignIn={()=>setAuthOpen(true)}/>
       {selected.kind!=='route'&&routes.length>1&&<section className="cb-climb-detail-section" id="cb-climb-distribution">
