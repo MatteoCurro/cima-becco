@@ -62,23 +62,23 @@ describe('M3 photographic authoring integration and isolation',()=>{
   it('edits multiple G1 routes on the same Commons photo without losing unsaved edits',async()=>{
     const {rerender}=render(<ClimbingTopoEditorV2 photo={photo} routes={routes}
       userId="account-1" onDone={()=>{}}/>);
-    expect(await screen.findByTestId('point-count')).toHaveTextContent('2');
+    expect((await screen.findByTestId('point-count')).textContent).toBe('2');
     fireEvent.click(screen.getByRole('button',{name:'Simula tap sulla foto'}));
-    expect(screen.getByTestId('point-count')).toHaveTextContent('3');
+    expect(screen.getByTestId('point-count').textContent).toBe('3');
     fireEvent.change(screen.getByLabelText('Via da modificare'),{
       target:{value:'cragguide:via-due'},
     });
-    expect(screen.getByTestId('point-count')).toHaveTextContent('2');
+    expect(screen.getByTestId('point-count').textContent).toBe('2');
     fireEvent.click(screen.getByRole('button',{name:'Simula tap sulla foto'}));
-    expect(screen.getByTestId('point-count')).toHaveTextContent('3');
+    expect(screen.getByTestId('point-count').textContent).toBe('3');
     fireEvent.change(screen.getByLabelText('Via da modificare'),{
       target:{value:'cragguide:via-uno'},
     });
-    expect(screen.getByTestId('point-count')).toHaveTextContent('3');
+    expect(screen.getByTestId('point-count').textContent).toBe('3');
     rerender(<ClimbingTopoEditorV2 photo={{...photo,routes:[...photo.routes]}}
       routes={[...routes]} userId="account-1" onDone={()=>{}}/>);
     await act(async()=>Promise.resolve());
-    expect(screen.getByTestId('point-count')).toHaveTextContent('3');
+    expect(screen.getByTestId('point-count').textContent).toBe('3');
     expect(calls.list).toHaveBeenCalledTimes(1);
   });
   it('supports undo redo then persists private v2 revision rather than public G1 changes',async()=>{
@@ -87,9 +87,9 @@ describe('M3 photographic authoring integration and isolation',()=>{
     await screen.findByTestId('point-count');
     fireEvent.click(screen.getByRole('button',{name:'Simula tap sulla foto'}));
     fireEvent.click(screen.getByRole('button',{name:/Annulla/}));
-    expect(screen.getByTestId('point-count')).toHaveTextContent('2');
+    expect(screen.getByTestId('point-count').textContent).toBe('2');
     fireEvent.click(screen.getByRole('button',{name:/Ripristina/}));
-    expect(screen.getByTestId('point-count')).toHaveTextContent('3');
+    expect(screen.getByTestId('point-count').textContent).toBe('3');
     fireEvent.click(screen.getByRole('button',{name:'Salva nuova revisione privata'}));
     await waitFor(()=>expect(calls.save).toHaveBeenCalledTimes(1));
     expect(calls.save.mock.calls[0][0]).toMatchObject({
@@ -98,7 +98,7 @@ describe('M3 photographic authoring integration and isolation',()=>{
       points:[{x:.1,y:.9},{x:.7,y:.1},{x:.4,y:.65}],
     });
     expect(calls.save.mock.calls[0][1]).toBe(0);
-    expect(await screen.findByText(/revisione 1/)).toBeInTheDocument();
+    expect(await screen.findByText(/revisione 1/)).not.toBeNull();
   });
   it('recovers v1 owner drafts without modifying public routes or overwriting moderated records',async()=>{
     const legacy=fromLegacyTopoPath({routeId:'cragguide:via-uno',
@@ -109,9 +109,9 @@ describe('M3 photographic authoring integration and isolation',()=>{
     render(<ClimbingTopoEditorV2 photo={photo} routes={routes}
       userId="account-1" onDone={()=>{}}/>);
     await screen.findByTestId('point-count');
-    expect(screen.getByTestId('point-count')).toHaveTextContent('2');
-    expect(screen.getByText(/Questa proposta è stata revisionata/)).toBeInTheDocument();
-    expect(screen.getByRole('button',{name:'Salva nuova revisione privata'})).toBeDisabled();
+    expect(screen.getByTestId('point-count').textContent).toBe('2');
+    expect(screen.getByText(/Questa proposta è stata revisionata/)).not.toBeNull();
+    expect((screen.getByRole('button',{name:'Salva nuova revisione privata'}) as HTMLButtonElement).disabled).toBe(true);
     expect(calls.save).not.toHaveBeenCalled();
   });
 });
