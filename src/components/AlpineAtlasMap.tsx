@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import '../alpineMap.css';
 import { Map as MapLibreMap, Marker, NavigationControl, Popup, type GeoJSONSource } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
@@ -8,6 +8,7 @@ import { MAP_STYLE_URL } from '../map/constants';
 import { installMountainBasemap, MountainBasemapControl, preferredBasemap, type MountainBasemap } from '../map/mountainBasemap';
 import { addRouteHoverLayer, setRouteHover } from '../map/layers';
 import { nearestRoutePointIndex } from '../lib/routeHover';
+import { atlasCameraFrame, type AtlasCameraFrame } from '../map/atlasCamera';
 import { addAlpinePlaceLayers, alpinePlacesGeoJSON } from '../map/alpineOverlays';
 import type { AlpinePlace } from '../lib/alpinePlaces';
 import type {IllustrativeSectorRegion} from '../lib/climbingSectorEnvelopes';
@@ -32,6 +33,7 @@ export interface NaturalSourceLine {
   coordinates:number[][];
 }
 const NO_NATURAL_LINES:NaturalSourceLine[]=[];
+const NO_NATURAL_POINTS:NaturalMapPoint[]=[];
 const NO_SECTOR_REGIONS:IllustrativeSectorRegion[]=[];
 function sectorRegionsGeoJSON(regions:readonly IllustrativeSectorRegion[]){
   return {type:'FeatureCollection' as const,
@@ -139,7 +141,18 @@ function routeGeometry(routes: Route[]) {
 
 /** Mappa riusabile per listati rifugi, paesi e singole pagine locali. */
 const NO_ROUTES: Route[] = [];
-export function AlpineAtlasMap({places,kind,naturalPoints=[],illustrativeRegions=NO_SECTOR_REGIONS,naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,maxFitNaturalZoom=14,initialPointZoom=13,onNaturalSelect,onNaturalHover,onCoordinatePick,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=[],selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap=preferredBasemap(),highlightedNaturalSlug=null}:Props) {
+const NO_WATER:AlpineWaterPoint[]=[];
+function navigateToFrame(map:MapLibreMap,frame:AtlasCameraFrame,resetZoom=false){
+  if(frame.type==='point'){
+    // Clicking an individual route/sector must never zoom OUT from a user's
+    // manually chosen scale. The explicit Reframe control can reset it.
+    map.easeTo({center:frame.center,
+      zoom:resetZoom?frame.zoom:Math.max(map.getZoom(),frame.zoom),duration:400});
+  }else{
+    map.fitBounds(frame.bounds,{padding:frame.padding,maxZoom:frame.maxZoom,duration:400});
+  }
+}
+export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,illustrativeRegions=NO_SECTOR_REGIONS,naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,maxFitNaturalZoom=14,initialPointZoom=13,onNaturalSelect,onNaturalHover,onCoordinatePick,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=NO_WATER,selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap=preferredBasemap(),highlightedNaturalSlug=null}:Props) {
   const container=useRef<HTMLDivElement>(null);
   const mapRef=useRef<MapLibreMap | null>(null);
   const onSelectRef=useRef(onSelect);
@@ -169,19 +182,25 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],illustrativeRegions
   const initialized=useRef(false);
   const [ready,setReady]=useState(false);
   const [showTrails,setShowTrails]=useState(Boolean(selected || routes.length));
-  const routeExtent=useMemo(() => {
-    let west=Infinity,east=-Infinity,south=Infinity,north=-Infinity;
-    for(const route of routes) for(const [lng,lat] of route.coordinates){
-      west=Math.min(west,lng);east=Math.max(east,lng);south=Math.min(south,lat);north=Math.max(north,lat);
-    }
-    return Number.isFinite(west) ? [[west,south],[east,north]] as [[number,number],[number,number]] : null;
-  },[routes]);
+  const frame=atlasCameraFrame({
+    selected,selectedPoint,places,kind,naturalPoints,naturalSourceLines,
+    naturalPolygons,selectedPolygonSlug,routes,fitNaturalSourceLines,
+    fitNaturalPoints,maxFitNaturalZoom,initialPointZoom,
+  });
+  const frameKey=frame?.key??'';
+  const frameRef=useRef(frame);
+  frameRef.current=frame;
+  const target=selected??selectedPoint;
+  const targetLat=target?.lat,targetLng=target?.lng,targetName=target?.name;
+  const targetIcon=selectedPoint?(selectedPoint.icon||'◇'):
+    kind==='rifugio'?'⌂':kind==='bivacco'?'△':'◆';
   useEffect(()=>{if(routes.length && !places.length) setShowTrails(true);},[routes.length,places.length]);
   const [showWater,setShowWater]=useState(true);
 
   useEffect(()=>{
     if(!container.current||mapRef.current)return;
     let hoverFrame=0;
+    let lastNaturalHoverSlug:string|null=null;
     const map=new MapLibreMap({
       container:container.current,style:MAP_STYLE_URL,
       center:selected?[selected.lng,selected.lat]:selectedPoint?[selectedPoint.lng,selectedPoint.lat]:[12.05,46.62],
@@ -314,7 +333,9 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],illustrativeRegions
         const f=event.features?.[0];
         if(f?.geometry.type!=='Point')return;
         const hoveredSlug=f.properties?.slug;
-        if(typeof hoveredSlug==='string')naturalHoverRef.current?.(hoveredSlug);
+        if(typeof hoveredSlug!=='string'||hoveredSlug===lastNaturalHoverSlug)return;
+        lastNaturalHoverSlug=hoveredSlug;
+        naturalHoverRef.current?.(hoveredSlug);
         const grade=String(f.properties?.gradeReported||'');
         const sector=String(f.properties?.sectorName||'');
         // Site-only pins need a hover label too: the matching card can be paginated.
@@ -328,7 +349,10 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],illustrativeRegions
       });
       map.on('mouseleave','cb-atlas-natural-pins',()=>{
         naturalPopupRef.current?.remove();naturalPopupRef.current=null;
-        naturalHoverRef.current?.(null);
+        if(lastNaturalHoverSlug!==null){
+          lastNaturalHoverSlug=null;
+          naturalHoverRef.current?.(null);
+        }
       });
       for(const layer of ['cb-atlas-natural-pins','cb-atlas-natural-label']){
         map.on('mouseenter',layer,()=>{map.getCanvas().style.cursor='pointer';});
@@ -457,37 +481,16 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],illustrativeRegions
   },[naturalSourceLines,ready]);
 
   useEffect(()=>{
-    const map=mapRef.current;
-    if(!map||!ready||!fitNaturalSourceLines||!naturalSourceLines.length||selected||selectedPoint)return;
-    let west=Infinity,east=-Infinity,south=Infinity,north=-Infinity;
-    for(const line of naturalSourceLines)for(const point of line.coordinates){
-      west=Math.min(west,point[0]);east=Math.max(east,point[0]);
-      south=Math.min(south,point[1]);north=Math.max(north,point[1]);
-    }
-    if(Number.isFinite(west)&&west<east&&south<north)
-      map.fitBounds([[west,south],[east,north]],{padding:44,maxZoom:9,duration:380});
-  },[naturalSourceLines,fitNaturalSourceLines,ready,selected,selectedPoint]);
-  useEffect(()=>{
     const map=mapRef.current;if(!map||!initialized.current)return;
     (map.getSource('cb-atlas-natural-lakes') as GeoJSONSource | undefined)
       ?.setData(naturalWaterGeoJSON(naturalPolygons));
   },[naturalPolygons,ready]);
   useEffect(()=>{
-    const map=mapRef.current;
-    if(!map||!initialized.current)return;
-    const match=naturalPolygons.find(p=>p.slug===selectedPolygonSlug);
+    const map=mapRef.current;if(!map||!ready)return;
     map.setFilter('cb-atlas-natural-lakes-focused',
-      ['==',['get','slug'],match?.slug||'']);
-    if(!match)return;
-    // Framing derives from the true outline, not from an invented WFS
-    // centroid or a presumed trail/shore access point.
-    const coords=match.geometry.coordinates.flatMap(group=>group.flatMap(ring=>ring));
-    if(!coords.length)return;
-    const xs=coords.map(p=>p[0]),ys=coords.map(p=>p[1]);
-    map.fitBounds([[Math.min(...xs),Math.min(...ys)],
-                   [Math.max(...xs),Math.max(...ys)]],
-      {padding:54,maxZoom:14,duration:320});
-  },[naturalPolygons,selectedPolygonSlug,ready]);
+      ['==',['get','slug'],selectedPolygonSlug||'']);
+    // Polygon camera intent is handled once in the shared framing effect.
+  },[selectedPolygonSlug,ready]);
 
   useEffect(()=>{
     const map=mapRef.current;if(!map||!initialized.current)return;
@@ -510,59 +513,43 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],illustrativeRegions
     });
   },[water,ready]);
 
+  // Updating the selected pin is visual: unchanged geographic focus must not
+  // reconstruct the marker or recenter the user's hand-controlled camera.
   useEffect(()=>{
-    const map=mapRef.current;if(!map||!initialized.current)return;
-    markerRef.current?.remove();
-    markerRef.current=null;
-    const target=selected??selectedPoint;
-    if(target){
+    const map=mapRef.current;if(!map||!ready)return;
+    if(targetLat===undefined||targetLng===undefined||!Number.isFinite(targetLat)||
+        !Number.isFinite(targetLng)){
+      markerRef.current?.remove();markerRef.current=null;return;
+    }
+    const coords:[number,number]=[targetLng,targetLat];
+    if(!markerRef.current){
       const pin=document.createElement('span');
       pin.className='cb-atlas-selected-pin';
-      pin.setAttribute('aria-label',target.name);
-      pin.textContent=selectedPoint?(selectedPoint.icon||'◇'):kind==='rifugio'?'⌂':kind==='bivacco'?'△':'◆';
-      markerRef.current=new Marker({element:pin,anchor:'bottom'})
-        .setLngLat([target.lng,target.lat]).addTo(map);
-      const framePoints=fitNaturalPoints?naturalPoints.filter(p=>
-        Number.isFinite(p.lat)&&Number.isFinite(p.lng)):[];
-      if(framePoints.length>1){
-        map.fitBounds([
-          [Math.min(...framePoints.map(p=>p.lng)),Math.min(...framePoints.map(p=>p.lat))],
-          [Math.max(...framePoints.map(p=>p.lng)),Math.max(...framePoints.map(p=>p.lat))],
-        ],{padding:60,maxZoom:Math.max(8,Math.min(18,maxFitNaturalZoom)),duration:400});
-      }else{
-        map.easeTo({center:[target.lng,target.lat],zoom:initialPointZoom,duration:400});
-      }
+      markerRef.current=new Marker({element:pin,anchor:'bottom'}).setLngLat(coords).addTo(map);
     }else{
-      const list=places.filter(p=>p.kind===kind);
-      if(!list.length && naturalPoints.length){
-        const west=Math.min(...naturalPoints.map(p=>p.lng)),east=Math.max(...naturalPoints.map(p=>p.lng));
-        const south=Math.min(...naturalPoints.map(p=>p.lat)),north=Math.max(...naturalPoints.map(p=>p.lat));
-        map.fitBounds([[west,south],[east,north]],{padding:45,maxZoom:11,duration:300});
-        return;
-      }
-      if(!list.length && naturalPolygons.length){
-        // The actual shoreline, not a provider's centroid, controls framing.
-        const coords=naturalPolygons.flatMap(lake=>lake.geometry.coordinates.flatMap(
-          group=>group.flatMap(ring=>ring)));
-        if(coords.length){
-          map.fitBounds([
-            [Math.min(...coords.map(p=>p[0])),Math.min(...coords.map(p=>p[1]))],
-            [Math.max(...coords.map(p=>p[0])),Math.max(...coords.map(p=>p[1]))],
-          ],{padding:45,maxZoom:11,duration:300});
-          return;
-        }
-      }
-      if(!list.length){if(routeExtent) map.fitBounds(routeExtent,{padding:45,maxZoom:11,duration:300});return;}
-      const west=Math.min(...list.map(p=>p.lng)),east=Math.max(...list.map(p=>p.lng));
-      const south=Math.min(...list.map(p=>p.lat)),north=Math.max(...list.map(p=>p.lat));
-      map.fitBounds([[west,south],[east,north]],{padding:45,maxZoom:11,duration:300});
+      markerRef.current.setLngLat(coords);
     }
-  },[selected,selectedPoint,kind,places,naturalPoints,fitNaturalPoints,maxFitNaturalZoom,initialPointZoom,naturalPolygons,routeExtent,ready]);
+    const pin=markerRef.current.getElement();
+    pin.setAttribute('aria-label',targetName||'Punto selezionato');
+    pin.textContent=targetIcon;
+  },[targetLat,targetLng,targetName,targetIcon,ready]);
 
+  // A semantic, value-based key, not prop/array identity. In particular:
+  // route elevation hover, sector focus and user editing leave zoom untouched.
+  useEffect(()=>{
+    const map=mapRef.current;
+    const targetFrame=frameRef.current;
+    if(!map||!ready||!targetFrame)return;
+    navigateToFrame(map,targetFrame);
+  },[frameKey,ready]);
+
+  const selectedWaterPoint=water.find(p=>p.slug===selectedWaterSlug);
+  const selectedWaterLat=selectedWaterPoint?.lat;
+  const selectedWaterLng=selectedWaterPoint?.lng;
   useEffect(()=>{
     const map=mapRef.current;if(!map||!ready)return;
     map.setFilter('cb-atlas-water-focus',['==',['get','slug'],selectedWaterSlug||'']);
-    const item=water.find(p=>p.slug===selectedWaterSlug);
+    const item=waterRef.current.find(p=>p.slug===selectedWaterSlug);
     if(!item)return;
     const index=water.findIndex(p=>p.slug===selectedWaterSlug)+1;
     map.easeTo({center:[item.lng,item.lat],zoom:Math.max(map.getZoom(),14),duration:400});
@@ -576,7 +563,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],illustrativeRegions
     node.append(heading,detail);
     popupRef.current=new Popup({closeButton:true,maxWidth:'280px'})
       .setLngLat([item.lng,item.lat]).setDOMContent(node).addTo(map);
-  },[selectedWaterSlug,ready,water]);
+  },[selectedWaterSlug,selectedWaterLat,selectedWaterLng,ready]);
 
   useEffect(()=>{
     const map=mapRef.current;if(!map||!ready)return;
@@ -591,7 +578,10 @@ export function AlpineAtlasMap({places,kind,naturalPoints=[],illustrativeRegions
   },[ready,showWater]);
 
   return <div className="cb-atlas-map-wrap" data-coordinate-pick={Boolean(onCoordinatePick)} data-route-cursor={hoverPoint?hoverPoint.join(","):"none"} data-cursor-ready={ready&&onRouteHover?"true":"false"}>
-    <div className="cb-map-layer-switches" role="group" aria-label="Livelli sulla mappa">
+    <div className="cb-map-layer-switches" role="group" aria-label="Controlli della mappa">
+      {frame&&<button type="button" aria-label="Inquadra elementi sulla mappa"
+        onClick={()=>{const map=mapRef.current;const next=frameRef.current;
+          if(map&&next)navigateToFrame(map,next,true);}}>⊞ Inquadra</button>}
       {(selected || routes.length>0)&&<button type="button" aria-pressed={showTrails} onClick={()=>setShowTrails(value=>!value)}>Sentieri {showTrails?'✓':'+'}</button>}
       {water.length>0&&<button type="button" aria-pressed={showWater} onClick={()=>setShowWater(value=>!value)}>Punti acqua {showWater?'✓':'+'}</button>}
     </div>
