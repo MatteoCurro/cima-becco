@@ -5,6 +5,8 @@ on:
   pull_request:
     paths:
       - 'scripts/pilot_climbing_photo_engine_v1.py'
+      - 'scripts/build_climbing_cover_review_v1.py'
+      - 'tests/test_build_climbing_cover_review_v1.py'
       - 'tests/test_climbing_photo_engine_pilot_v1.py'
       - 'scripts/fetch_commons_climbing_photo_candidates_v1.py'
       - 'tests/test_climbing_commons_photo_candidates_v1.py'
@@ -95,8 +97,16 @@ jobs:
             --limit 60 \
             --candidates build/climbing-photo/combined-candidates-g0.json \
             --output build/climbing-photo/pilot-60-with-candidates.json
+      - name: Generate human cover-photo review board (G0 only)
+        run: |
+          python scripts/build_climbing_cover_review_v1.py \
+            --pilot build/climbing-photo/pilot-60-with-candidates.json \
+            --output build/climbing-photo/review.html
+          python -m unittest discover -s tests -p 'test_build_climbing_cover_review_v1.py' -v
       - uses: actions/upload-artifact@v4
         with:
           name: climbing-photo-engine-g0-pilot-60
-          path: build/climbing-photo/*.json
+          path: |
+            build/climbing-photo/*.json
+            build/climbing-photo/review.html
           retention-days: 14
