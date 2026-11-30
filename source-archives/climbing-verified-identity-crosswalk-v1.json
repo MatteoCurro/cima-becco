@@ -1,0 +1,5 @@
+{
+  "schema": "cimabecco.climbing-verified-identity-crosswalk.v1",
+  "description": "La mappatura fra provider inizia vuota: nessuna corrispondenza fra vie nasce per sola vicinanza o nome. Ogni link futuro richiede revisione ID+padre.",
+  "links": []
+}

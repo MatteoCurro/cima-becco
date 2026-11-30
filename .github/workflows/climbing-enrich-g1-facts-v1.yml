@@ -1,0 +1,119 @@
+name: Climbing G1 restore technical lengths and verified rock (no new entities)
+
+on:
+  push:
+    branches:
+      - feat/climbing-enriched-facts-v1-20261130
+    paths:
+      - scripts/enrich_climbing_facts_g1_v1.py
+      - tests/test_enrich_climbing_facts_g1_v1.py
+      - src/lib/climbingCurated.ts
+      - src/components/ClimbingCuratedPage.tsx
+      - src/components/climbingCurated.css
+      - source-archives/climbing-verified-geology-facts-v1.json
+      - source-archives/climbing-verified-identity-crosswalk-v1.json
+      - .github/workflows/climbing-enrich-g1-facts-v1.yml
+  workflow_dispatch:
+
+concurrency:
+  group: climbing-g1-facts-enrichment-single-writer
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  enrich-approved-facts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Unit tests of identity, field provenance, bolts and length
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_enrich_climbing_facts_g1_v1.py' -v
+      - name: Recover the original Rocca Pendice source checkpoint; do not re-crawl
+        run: |
+          set -euo pipefail
+          mkdir -p build/climbing-facts/source build/climbing-facts/audit
+          gh run download 46352230424 \
+            --repo "$GITHUB_REPOSITORY" \
+            --name cragguide-hierarchy-source-only-pilot-0 \
+            --dir build/climbing-facts/source
+          test -s build/climbing-facts/source/source-checkpoint.json
+      - name: Restore all explicit route lengths and verified site geology
+        run: |
+          set -euo pipefail
+          python -m scripts.enrich_climbing_facts_g1_v1 \
+            --current public/data/atlas/climbing-curated-public-v1.json \
+            --source-snapshot build/climbing-facts/source/source-checkpoint.json \
+            --geology source-archives/climbing-verified-geology-facts-v1.json \
+            --crosswalk source-archives/climbing-verified-identity-crosswalk-v1.json \
+            --output public/data/atlas/climbing-curated-public-v1.json \
+            --audit build/climbing-facts/audit/enrichment-audit.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          release=json.loads(Path('public/data/atlas/climbing-curated-public-v1.json').read_text())
+          data=json.loads(Path('build/climbing-facts/audit/enrichment-audit.json').read_text())
+          routes=[r for r in release['records'] if r['kind']=='route']
+          sites=[r for r in release['records'] if r['kind']=='site']
+          assert release['counts']=={'site':1,'sector':17,'route':178}
+          assert len(routes)==178 and len(sites)==1
+          assert sum(r.get('lengthReportedM') is not None for r in routes)==115, data
+          assert sites[0].get('rockTypeReported')=='Trachite'
+          assert sum(r.get('boltsCountReported') is not None for r in routes)==0
+          assert data['unapprovedCandidatesPublished']==0
+          assert release['seoIndexable'] is False
+          print('RESTORED_TECHNICAL_FACTS',data)
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: TypeScript, tests, full build and old-G0 retirement
+        run: |
+          set -euo pipefail
+          npm ci
+          npm run typecheck
+          npm run test
+          VITE_BASE=/ VITE_SITE_URL=https://www.cimabecco.it SITE_URL=https://www.cimabecco.it npm run build
+          test -s dist/data/atlas/climbing-curated-public-v1.json
+          test ! -e dist/data/atlas/climbing-source-census-g0-v1.json
+          test ! -e dist/data/atlas/climbing-openclimbing-all-inventory-source-g0-v1.json
+          test ! -e dist/data/atlas/climbing-openclimbing-routes-source-g0-v1.json
+          test ! -e dist/data/atlas/climbing-openbeta-routes-source-g0-v1.json
+      - name: Commit ONLY the sanitized approved manifest onto the feature branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/atlas/climbing-curated-public-v1.json
+          if git diff --cached --quiet; then echo "Already enriched"; exit 0; fi
+          git commit -m "data(climbing): restore 115 lengths and Rocca Pendice rock with citations"
+          target="feat/climbing-enriched-facts-v1-20261130"
+          pushed=0
+          for attempt in 1 2 3; do
+            git fetch origin "$target"
+            if ! git rebase "origin/$target"; then
+              git rebase --abort || true
+              echo "Concurrent manifest conflict; refusing to overwrite"
+              exit 1
+            fi
+            if git push origin "HEAD:$target"; then pushed=1; break; fi
+            sleep "$((attempt * 2))"
+          done
+          test "$pushed" = 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: climbing-g1-technical-facts-audit-no-drafts
+          path: build/climbing-facts/audit/enrichment-audit.json
+          if-no-files-found: warn
+          retention-days: 30

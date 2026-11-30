@@ -1,0 +1,23 @@
+{
+  "schema": "cimabecco.climbing-verified-geology-facts.v1",
+  "description": "Solo fatti geologici espliciti, controllati contro due fonti. Nessuna descrizione o immagine copiata.",
+  "siteFacts": [
+    {
+      "canonicalSiteId": "cragguide:/crags/rocca-pendice",
+      "name": "Rocca Pendice",
+      "rockType": "trachite",
+      "evidenceStatus": "reviewed",
+      "scope": "site",
+      "sources": [
+        {
+          "sourceProvider": "local_guide",
+          "sourceUrl": "https://www.collieuganei.it/parchi-aree-naturalistiche/rocca-pendice/"
+        },
+        {
+          "sourceProvider": "falesia_it",
+          "sourceUrl": "https://www.falesia.it/crag/213/amm_wiki.php"
+        }
+      ]
+    }
+  ]
+}

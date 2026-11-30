@@ -1,0 +1,141 @@
+name: Restore identity-approved bolt counts to G1 manifests (no new routes)
+on:
+  push:
+    branches: [feat/climbing-enriched-facts-v1-20261130]
+    paths:
+      - scripts/merge_approved_climbing_technical_fields_v1.py
+      - tests/test_merge_approved_climbing_technical_fields_v1.py
+      - .github/workflows/climbing-approved-bolts-backfill-v1.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: climbing-identity-approved-bolts-backfill
+  cancel-in-progress: false
+
+jobs:
+  approved-bolts-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Separate copy of the national data-only release
+        uses: actions/checkout@v4
+        with:
+          ref: release/climbing-curated-batch-2-13-20261130
+          path: release-batch
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify fail-closed bolt import contracts
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p test_merge_approved_climbing_technical_fields_v1.py -v
+          python -m unittest discover -s tests -p test_enrich_climbing_facts_g1_v1.py -v
+      - name: Reuse only approved routes from the real UUID fallback source run
+        run: |
+          set -euo pipefail
+          mkdir -p build/approved-bolts/curated
+          gh run download 46363945194 --repo "$GITHUB_REPOSITORY" \
+            --name climbing-route-id-fallback-approved-technical-facts-only \
+            --dir build/approved-bolts/curated
+          test -s build/approved-bolts/curated/approved-candidates-not-published.json
+      - name: Merge only nine source-backed bolt counts into both EXISTING G1 releases
+        run: |
+          set -euo pipefail
+          mkdir -p build/approved-bolts/output
+          python -m scripts.merge_approved_climbing_technical_fields_v1 \
+            --current public/data/atlas/climbing-curated-public-v1.json \
+            --approved-stage build/approved-bolts/curated/approved-candidates-not-published.json \
+            --output build/approved-bolts/output/pilot-g1.json \
+            --audit build/approved-bolts/output/pilot-audit.json
+          python -m scripts.merge_approved_climbing_technical_fields_v1 \
+            --current release-batch/public/data/atlas/climbing-curated-public-v1.json \
+            --approved-stage build/approved-bolts/curated/approved-candidates-not-published.json \
+            --output build/approved-bolts/output/national-g1.json \
+            --audit build/approved-bolts/output/national-audit.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          folder=Path('build/approved-bolts/output')
+          for kind,total,lengths in [('pilot',196,115),('national',4172,3221)]:
+              output=json.loads((folder/(kind+'-g1.json')).read_text())
+              report=json.loads((folder/(kind+'-audit.json')).read_text())
+              routes=[r for r in output['records'] if r['kind']=='route']
+              assert len(output['records'])==total
+              assert sum('lengthReportedM' in r for r in routes)==lengths
+              assert sum('boltsCountReported' in r for r in routes)==9
+              assert report['added:boltsCountReported']==9,report
+              assert report['newCanonicalRecords']==0 and report['reviewRecordsPublished']==0
+              assert output['publicationEnabled'] is True and output['seoIndexable'] is False
+              print('IDENTITY_APPROVED_BOLT_BACKFILL',kind,report)
+          PY
+          cp build/approved-bolts/output/pilot-g1.json public/data/atlas/climbing-curated-public-v1.json
+          cp build/approved-bolts/output/national-g1.json release-batch/public/data/atlas/climbing-curated-public-v1.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: TypeScript, tests and real build using national candidate data
+        run: |
+          set -euo pipefail
+          npm ci
+          npm run typecheck
+          npm run test
+          cp public/data/atlas/climbing-curated-public-v1.json build/approved-bolts/output/pilot-g1-for-commit.json
+          cp release-batch/public/data/atlas/climbing-curated-public-v1.json public/data/atlas/climbing-curated-public-v1.json
+          VITE_BASE=/ VITE_SITE_URL=https://www.cimabecco.it SITE_URL=https://www.cimabecco.it npm run build
+          test -s dist/data/atlas/climbing-curated-public-v1.json
+          test ! -e dist/data/atlas/climbing-source-census-g0-v1.json
+          cp build/approved-bolts/output/pilot-g1-for-commit.json public/data/atlas/climbing-curated-public-v1.json
+      - name: Commit public-approved technical delta on both branches, never merge to main
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/atlas/climbing-curated-public-v1.json
+          if ! git diff --cached --quiet; then
+            git commit -m "data(climbing): add nine verified Rocca Pendice bolt counts"
+            pushed=0
+            for attempt in 1 2 3; do
+              git fetch origin feat/climbing-enriched-facts-v1-20261130
+              if ! git rebase origin/feat/climbing-enriched-facts-v1-20261130; then
+                git rebase --abort || true; exit 1
+              fi
+              if git push origin HEAD:feat/climbing-enriched-facts-v1-20261130; then pushed=1; break; fi
+              sleep "$((attempt*2))"
+            done
+            test "$pushed" -eq 1
+          fi
+          cd release-batch
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/atlas/climbing-curated-public-v1.json
+          if ! git diff --cached --quiet; then
+            git commit -m "data(climbing): retain source-backed bolt counts in national G1 release"
+            pushed=0
+            for attempt in 1 2 3; do
+              git fetch origin release/climbing-curated-batch-2-13-20261130
+              if ! git rebase origin/release/climbing-curated-batch-2-13-20261130; then
+                git rebase --abort || true; exit 1
+              fi
+              if git push origin HEAD:release/climbing-curated-batch-2-13-20261130; then pushed=1; break; fi
+              sleep "$((attempt*2))"
+            done
+            test "$pushed" -eq 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: climbing-identity-approved-bolts-qa
+          path: |
+            build/approved-bolts/output/pilot-audit.json
+            build/approved-bolts/output/national-audit.json
+          if-no-files-found: warn
+          retention-days: 30

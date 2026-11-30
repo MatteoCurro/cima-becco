@@ -54,6 +54,9 @@ export function ClimbingCuratedPage(){
     !needle||searchText(r).includes(needle)||
     (r.parentId?searchText(byId.get(r.parentId)??r).includes(needle):false)),[routes,needle,byId]);
   const selected=requested?byId.get(requested):undefined;
+  const selectedSite=selected?byId.get(descendants.get(selected.id)??''):undefined;
+  const selectedFactProvenance=selected?.factProvenance;
+
   const sitePoints=useMemo<NaturalMapPoint[]>(()=>sites.flatMap(site=>site.point
     ?[{slug:site.id,name:site.name,lat:site.point.lat,lng:site.point.lon,subtype:'crag'}]
     :[]),[sites]);
@@ -83,6 +86,27 @@ export function ClimbingCuratedPage(){
           <h2>{selected.name}</h2>
           {selected.parentId&&byId.has(selected.parentId)&&<p>Parte di <a href={href(selected.parentId)}>{byId.get(selected.parentId)?.name}</a></p>}
           {selected.kind==='route'&&<p>Grado: <strong>{selected.gradeReported??'non censito'}</strong>{selected.gradeSystemReported?' · '+selected.gradeSystemReported:''}</p>}
+          <div className="cb-curated-technical-facts">
+            {selected.kind==='route'&&<>
+              <span><strong>{selected.lengthReportedM!=null?selected.lengthReportedM+' m':'Non censita'}</strong><small>Lunghezza della via</small></span>
+              <span><strong>{selected.boltsCountReported!=null?String(selected.boltsCountReported):'Non censiti'}</strong><small>Spit / fix dichiarati (numero)</small></span>
+              {selected.pitchesReported!=null&&<span><strong>{selected.pitchesReported}</strong><small>Tiri</small></span>}
+            </>}
+            {(selected.rockTypeReported||selectedSite?.rockTypeReported)&&
+              <span><strong>{selected.rockTypeReported??selectedSite?.rockTypeReported}</strong>
+                <small>{selected.rockTypeReported?'Tipo di roccia':'Roccia della falesia (dato generale)'}</small></span>}
+            {(selected.boltingTypeReported||selectedSite?.boltingTypeReported)&&
+              <span><strong>{selected.boltingTypeReported??selectedSite?.boltingTypeReported}</strong>
+                <small>Tipo di chiodatura dichiarato {selected.boltingTypeReported?'':'(dato generale)'}</small></span>}
+          </div>
+          {selectedFactProvenance&&Object.entries(selectedFactProvenance).length>0&&
+            <p className="cb-curated-fact-sources">Fonti dei dati tecnici: {Object.entries(selectedFactProvenance).map(([field,ref],i)=>
+              <span key={field}>{i>0?' · ':''}<a href={ref.sourceUrl} target="_blank" rel="noreferrer">{field==='lengthReportedM'?'Lunghezza':field==='boltsCountReported'?'Spit':field==='rockTypeReported'?'Roccia':field==='pitchesReported'?'Tiri':'Chiodatura'}</a></span>)}
+            </p>}
+          {selectedSite?.factProvenance?.rockTypeReported&&selectedSite.id!==selected.id&&
+            <p className="cb-curated-fact-sources">Fonte roccia della falesia:
+              {' '}<a href={selectedSite.factProvenance.rockTypeReported.sourceUrl} target="_blank" rel="noreferrer">Consulta la fonte</a>
+            </p>}
           {selected.point&&<p>Posizione: {selected.point.role==='site_reference_not_sector'?'punto indicativo della falesia madre, non del settore':'coordinate del luogo dichiarate dalla fonte'}. Non corrisponde necessariamente all’accesso.</p>}
         </section>}
         <div className="cb-curated-layout">
@@ -100,6 +124,7 @@ export function ClimbingCuratedPage(){
               return <article className="cb-curated-site" key={site.id}>
                 <div className="cb-curated-site-head"><span>FALESIA · G1</span><h2><a href={href(site.id)}>{site.name}</a></h2>
                   <p>{count(sectors.length)} settori · {count(routes.filter(r=>descendants.get(r.id)===site.id).length)} vie individuali</p>
+                  {site.rockTypeReported&&<p className="cb-curated-rock"><strong>Roccia:</strong> {site.rockTypeReported}</p>}
                 </div>
                 <h3>Settori</h3>
                 <div className="cb-curated-sectors">
@@ -116,7 +141,10 @@ export function ClimbingCuratedPage(){
                         <small>Posizione settore non censita; riferimento cartografico alla falesia madre</small>}
                       {opened&&<ul>{sectorRoutes.slice(0,routeLimit).map(route=>
                         <li key={route.id}><a href={href(route.id)}>{route.name}</a>
-                          <span>{route.gradeReported??'Grado non censito'}</span></li>)}
+                          <span>{route.gradeReported??'Grado non censito'}
+                            {route.lengthReportedM!=null&&<> · {route.lengthReportedM} m</>}
+                            {route.boltsCountReported!=null&&<> · {route.boltsCountReported} spit</>}
+                          </span></li>)}
                         {sectorRoutes.length>routeLimit&&<li><button type="button"
                           onClick={()=>setRouteLimit(n=>n+80)}>Mostra altre vie</button></li>}
                       </ul>}
@@ -127,6 +155,8 @@ export function ClimbingCuratedPage(){
                   <h3>Vie collegate direttamente alla falesia</h3>
                   <ul>{siteRoutes.filter(r=>r.parentId===site.id).slice(0,routeLimit).map(route=><li key={route.id}>
                     <a href={href(route.id)}>{route.name}</a> · {route.gradeReported??'grado non censito'}
+                    {route.lengthReportedM!=null&&<> · {route.lengthReportedM} m</>}
+                    {route.boltsCountReported!=null&&<> · {route.boltsCountReported} spit</>}
                   </li>)}</ul>
                 </div>}
               </article>;

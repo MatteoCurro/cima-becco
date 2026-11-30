@@ -1,0 +1,134 @@
+name: Backfill curated national G1 technical facts from existing shard checkpoints
+on:
+  push:
+    branches: [feat/climbing-enriched-facts-v1-20261130]
+    paths:
+      - .github/workflows/climbing-enrich-national-batch-v1.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: climbing-approved-national-facts-backfill-v1
+  cancel-in-progress: false
+
+jobs:
+  restore-national-route-facts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout national batch DATA-ONLY release branch
+        uses: actions/checkout@v4
+        with:
+          ref: release/climbing-curated-batch-2-13-20261130
+          path: release-batch
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reuse immutable original pilot and 12 NATIONAL source checkpoints
+        run: |
+          set -euo pipefail
+          for shard in 2 3 4 5 6 7 8 9 10 11 12 13; do
+            mkdir -p "build/national-facts/source/$shard"
+            gh run download 46362351603 --repo "$GITHUB_REPOSITORY" \
+              --name "cragguide-national-shard-$shard-of-96" \
+              --dir "build/national-facts/source/$shard"
+            test -s "build/national-facts/source/$shard/source-checkpoint.json"
+          done
+          mkdir -p build/national-facts/source/pilot
+          gh run download 46352230424 --repo "$GITHUB_REPOSITORY" \
+            --name cragguide-hierarchy-source-only-pilot-0 \
+            --dir build/national-facts/source/pilot
+          test -s build/national-facts/source/pilot/source-checkpoint.json
+      - name: Recover explicit route metres from every snapshot without touching draft data
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from datetime import datetime,timezone
+          from pathlib import Path
+          from collections import Counter
+          from scripts.enrich_climbing_facts_g1_v1 import enrich
+          manifest_path=Path('release-batch/public/data/atlas/climbing-curated-public-v1.json')
+          out=json.loads(manifest_path.read_text(encoding='utf-8'))
+          assert out['schema']=='cimabecco.climbing-curated-public.v1'
+          assert out['qualityGate']=='G1' and out['seoIndexable'] is False
+          assert len(out['records'])==4172 and out['counts']=={'site':81,'sector':419,'route':3672}
+          geology=json.loads(Path('source-archives/climbing-verified-geology-facts-v1.json').read_text())
+          crosswalk=json.loads(Path('source-archives/climbing-verified-identity-crosswalk-v1.json').read_text())
+          summaries={}
+          for shard in ['pilot']+[str(n) for n in range(2,14)]:
+              path=Path('build/national-facts/source')/shard/'source-checkpoint.json'
+              source=json.loads(path.read_text(encoding='utf-8'))
+              assert source['status']=='source_only_snapshot_complete',shard
+              out,audit=enrich(out,source,geology,crosswalk)
+              summaries[shard]=audit
+          routes=[r for r in out['records'] if r['kind']=='route']
+          with_length=sum(r.get('lengthReportedM') is not None for r in routes)
+          with_bolts=sum(r.get('boltsCountReported') is not None for r in routes)
+          rock_sites=sum(r.get('rockTypeReported') is not None for r in out['records'] if r['kind']=='site')
+          assert with_length>115,with_length
+          assert with_bolts==0,with_bolts
+          assert rock_sites>=1
+          assert out['seoIndexable'] is False and out['publicationEnabled'] is True
+          assert len(out['records'])==4172
+          out['generatedAt']=datetime.now(timezone.utc).isoformat()
+          manifest_path.write_text(json.dumps(out,ensure_ascii=False,sort_keys=True,indent=2)+'\n',encoding='utf-8')
+          report={'records':len(out['records']),'routes':len(routes),'routesWithLength':with_length,
+                  'routesWithBolts':with_bolts,'sitesWithRock':rock_sites,
+                  'approvedIdentitiesAdded':0,'shardsUsed':list(summaries),
+                  'details':summaries}
+          path=Path('build/national-facts/technical-coverage.json')
+          path.parent.mkdir(parents=True,exist_ok=True)
+          path.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+          print('NATIONAL_G1_FACT_BACKFILL',json.dumps({k:v for k,v in report.items() if k!='details'}))
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Build frontend compatible with enriched 4,172-record release
+        run: |
+          set -euo pipefail
+          cp release-batch/public/data/atlas/climbing-curated-public-v1.json \
+            public/data/atlas/climbing-curated-public-v1.json
+          npm ci
+          npm run typecheck
+          VITE_BASE=/ VITE_SITE_URL=https://www.cimabecco.it SITE_URL=https://www.cimabecco.it npm run build
+          test -s dist/data/atlas/climbing-curated-public-v1.json
+          test ! -e dist/data/atlas/climbing-source-census-g0-v1.json
+      - name: Commit only revised, cited technical facts to DATA-ONLY release branch
+        run: |
+          set -euo pipefail
+          cd release-batch
+          branch="release/climbing-curated-batch-2-13-20261130"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/atlas/climbing-curated-public-v1.json
+          if git diff --cached --quiet; then echo "No delta"; exit 0; fi
+          git commit -m "data(climbing): restore nationally documented route lengths with provenance"
+          pushed=0
+          for attempt in 1 2 3; do
+            git fetch origin "$branch"
+            if ! git rebase "origin/$branch"; then
+              git rebase --abort || true
+              echo "Concurrent curated data change, refusing to overwrite"
+              exit 1
+            fi
+            if git push origin "HEAD:$branch"; then pushed=1; break; fi
+            sleep "$((attempt*2))"
+          done
+          test "$pushed" = 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: climbing-national-technical-field-coverage-AUDIT
+          path: build/national-facts/technical-coverage.json
+          if-no-files-found: warn
+          retention-days: 30
