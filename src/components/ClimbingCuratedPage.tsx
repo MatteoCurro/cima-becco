@@ -5,11 +5,11 @@ import {SiteHeader,SiteFooter} from './SiteChrome';
 import {ExploreNavigation} from './ExploreNavigation';
 import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
 import {ClimbingCuratedDossier} from './ClimbingCuratedDossier';
-import {climbingIdFromPath,climbingIdFromRecordParam,climbingRecordPath} from '../lib/climbingPermalinks';
+import {climbingIdFromPath,climbingIdFromRecordParam,climbingRecordPath,climbingRecordToken} from '../lib/climbingPermalinks';
 import './climbingCurated.css';
 
 const count=(n:number)=>n.toLocaleString('it-IT');
-const href=(id:string)=>import.meta.env.BASE_URL+'falesie/?record='+encodeURIComponent(id);
+const href=(id:string)=>import.meta.env.BASE_URL+'falesie/?record='+climbingRecordToken({id});
 const searchText=(x:CuratedClimbingRow)=>x.name.toLocaleLowerCase('it-IT');
 
 export function ClimbingCuratedPage(){
