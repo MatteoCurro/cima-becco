@@ -1,0 +1,84 @@
+name: Materialize reviewed photo topos G1 (strict allowlist)
+
+on:
+  push:
+    branches:
+      - feature/climbing-dossiers-redesign-v1
+    paths:
+      - 'scripts/publish_climbing_photo_topos_verified_v1.py'
+      - 'scripts/materialize_climbing_photo_topos_v1.py'
+      - 'scripts/import_openclimbing_photo_topos_v1.py'
+      - 'tests/test_climbing_reviewed_publication_v1.py'
+      - '.github/workflows/climbing-approved-topos-v1.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: climbing-approved-photo-topos-g1
+  cancel-in-progress: false
+
+jobs:
+  materialize:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test rights gates, topology links, crosswalk regression
+        run: |
+          python -m unittest discover -s tests -p 'test_openclimbing_photo_topos_v1.py' -v
+          python -m unittest discover -s tests -p 'test_climbing_reviewed_publication_v1.py' -v
+      - name: Download official OpenClimbing SQLite snapshot
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from scripts.import_openclimbing_sqlite_routes_v1 import fetch_sqlite
+          print("UPSTREAM_SQLITE", fetch_sqlite(Path("build/climbing-topos/openclimbing.sqlite")))
+          PY
+      - name: Extract only original Italian OSM photo lines
+        run: |
+          python scripts/import_openclimbing_photo_topos_v1.py \
+            --sqlite build/climbing-topos/openclimbing.sqlite \
+            --minimum 1000 \
+            --output build/climbing-topos/openclimbing-candidates.json \
+            --audit-output build/climbing-topos/audit-source.json
+      - name: Build reproducible strictly reviewed G1 manifest
+        run: |
+          python scripts/publish_climbing_photo_topos_verified_v1.py \
+            --candidates build/climbing-topos/openclimbing-candidates.json \
+            --curated public/data/atlas/climbing-curated-public-v1.json \
+            --output public/data/atlas/climbing-photo-topos-approved-v1.json \
+            --audit-output build/climbing-topos/audit-published.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data=json.loads(Path('public/data/atlas/climbing-photo-topos-approved-v1.json').read_text())
+          assert data['photoCount']==4 and data['routeLinksCount']==47
+          assert all(item['media']['license']=='CC0-1.0' for item in data['photos'])
+          print("APPROVED_G1",data['photoCount'],data['routeLinksCount'])
+          PY
+      - name: Commit only the reviewed static manifest to this PR branch
+        run: |
+          set -euo pipefail
+          git add public/data/atlas/climbing-photo-topos-approved-v1.json
+          if git diff --cached --quiet; then
+            echo 'Reviewed manifest already current'; exit 0
+          fi
+          test "$(git branch --show-current)" = "feature/climbing-dossiers-redesign-v1"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data(climbing): publish four reviewed Commons CC0 photo topos (47 routes)"
+          git push origin HEAD:feature/climbing-dossiers-redesign-v1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: climbing-photo-topos-reviewed-g1-audit
+          path: |
+            build/climbing-topos/audit-published.json
+            build/climbing-topos/audit-source.json
+          retention-days: 14
