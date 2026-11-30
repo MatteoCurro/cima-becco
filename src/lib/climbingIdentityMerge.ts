@@ -18,6 +18,12 @@ export type ClimbingIdentityMerge={
   reviewer_note:string|null;target_path:string|null;
   target_name:string|null;reviewed_at:string|null;created_at:string;
 };
+/** Public alias projection: deliberately has no author/reviewer UUID or private evidence. */
+export type ClimbingCanonicalAlias={
+  source_id:string;target_id:string;entity_kind:CuratedClimbingKind;
+  source_version:number;target_name:string;target_path:string;
+  merge_id:string;reviewed_at:string;
+};
 export type ClimbingIdentityAudit={
   id:number;merge_id:string;event:'submitted'|'approved'|'rejected'|'reverted';
   before_status:ClimbingIdentityMergeStatus|null;
@@ -43,7 +49,7 @@ export function isCommunityClimbingIdentity(id:string,kind?:CuratedClimbingKind)
 }
 export function isG1ClimbingIdentity(id:string){return G1.test(id);}
 export function readCanonicalAliases(
-  records:readonly ClimbingIdentityMerge[],
+  records:readonly ClimbingCanonicalAlias[],
   validG1:readonly CuratedClimbingRow[],
   states:readonly ClimbingState[],
 ):Map<string,{canonicalId:string;canonicalPath:string}>{
@@ -53,7 +59,7 @@ export function readCanonicalAliases(
   // Caller must provide canonical G1 paths explicitly; never guess URL from a
   // source name. Invalid/missing aliases must not hide a community record.
   for(const merge of records){
-    if(merge.status!=='approved'||!isCommunityClimbingIdentity(merge.source_id,
+    if(!isCommunityClimbingIdentity(merge.source_id,
       merge.entity_kind)||!isG1ClimbingIdentity(merge.target_id))continue;
     const target=catalog.get(merge.target_id);
     if(!target||target.kind!==merge.entity_kind||
