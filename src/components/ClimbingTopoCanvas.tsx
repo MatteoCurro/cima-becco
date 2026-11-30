@@ -3,7 +3,7 @@
  */
 import {useEffect,useMemo,useRef,useState,type PointerEvent,type KeyboardEvent,
   type WheelEvent} from 'react';
-import {topoSvgSegments,photoPointInCrop,
+import {topoSvgSegments,
   type TopoPointV2,type TopoCrop} from '../lib/climbingTopoV2';
 
 export type TopoCanvasMode='draw'|'move'|'pan';
