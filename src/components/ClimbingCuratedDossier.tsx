@@ -132,13 +132,13 @@ export function ClimbingCuratedDossier({catalog,selected,links,topos,routeGeo}:P
       stickyTop=Math.max(lowerBound(),Math.min(topLimit,stickyTop-delta));
       paint();
     };
-    const observer=new ResizeObserver(update);
-    observer.observe(node);
+    const observer=typeof ResizeObserver==='undefined'?null:new ResizeObserver(update);
+    observer?.observe(node);
     window.addEventListener('scroll',scroll,{passive:true});
     window.addEventListener('resize',update);
     update();
     return()=>{
-      observer.disconnect();
+      observer?.disconnect();
       window.removeEventListener('scroll',scroll);
       window.removeEventListener('resize',update);
       aside.style.removeProperty('--cb-climb-sticky-top');
