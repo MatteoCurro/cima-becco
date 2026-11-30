@@ -39,7 +39,7 @@ export function ClimbingTopoEditorV2({photo,routes,userId,onDone}:{
   const [mode,setMode]=useState<TopoCanvasMode>('draw');
   const [marker,setMarker]=useState<TopoMarker>(null);
   const [dotted,setDotted]=useState(false);
-  const [smooth,setSmooth]=useState(false);
+  const [smooth,setSmooth]=useState(true);
   const [insertAfter,setInsertAfter]=useState(false);
   const [selectedIndex,setSelectedIndex]=useState<number|null>(null);
   const [revisions,setRevisions]=useState<MyTopoRevision[]|null>(null);
