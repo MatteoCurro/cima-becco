@@ -8,8 +8,8 @@ set -euo pipefail
 SOURCE="https://github.com/theCrag/website.git"
 PRE_CLEANUP="a37acde75626b6c3b51ef537e1543301dc393b44"
 CLEANUP="7dd56cd1d3c3200c08d751249e2d841ed50ea73b"
-OUT="$1"
-if [[ -z "$OUT" ]]; then OUT="$PWD/thecrag-website-history-2021"; fi
+OUT="$PWD/thecrag-website-history-2021"
+if [[ $# -ge 1 ]]; then OUT="$1"; fi
 
 if [[ -e "$OUT" ]]; then
   printf 'Percorso gia esistente, non sovrascrivo: %s\n' "$OUT" >&2
