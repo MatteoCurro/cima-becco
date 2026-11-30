@@ -8783,6 +8783,12 @@ html,body{font-family:'Space Grotesk',var(--font-sans);color:var(--cima-ink)}
 .cb-basemap-control button.is-active{background:#ff2677;color:#fff}
 .cb-basemap-control button:hover{background:#e4ffbe;color:#18422f}
 .cb-basemap-control button.is-active:hover{background:#e5005c;color:#fff}
+/* MapLibre renderer condiviso: il cambio del fornitore non modifica gli overlay. */
+.cb-map-provider-switch{display:flex;align-items:stretch;border-left:1px solid #aebfb2}
+.cb-basemap-control .cb-map-provider-switch button{min-width:0;padding-inline:8px;font:750 11px/1 'Space Grotesk',sans-serif;letter-spacing:0}
+.cb-basemap-control button:disabled{opacity:.42;cursor:not-allowed}
+@media(max-width:520px){.cb-basemap-control{max-width:calc(100vw - 28px);flex-wrap:wrap}.cb-map-provider-switch{width:100%;border-left:0;border-top:1px solid #aebfb2}.cb-basemap-control .cb-map-provider-switch button{flex:1;min-height:36px}}
+
 .maplibregl-ctrl-attrib{font-size:10px!important;background:rgba(247,251,242,.88)!important;border-radius:4px}
 .maplibregl-ctrl-attrib a{color:#335b45!important}
 .cb-more-routes,.cima-more-routes{font-family:'Barlow Condensed',sans-serif;font-size:20px!important;font-weight:900!important;letter-spacing:.01em;text-transform:uppercase;border:2px solid #194130!important}
