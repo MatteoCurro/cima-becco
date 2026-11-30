@@ -11,5 +11,5 @@ const documented:Readonly<Record<string,number>>={
 export function openClimbingPhotoGalleryUrl(siteId:string|undefined):string|null{
  if(!siteId)return null;
  const relation=documented[siteId];
- return relation?'https://openclimbing.org/relation/'+relation+'/climbing':null;
+ return relation?'https://openclimbing.org/it/relation/'+relation:null;
 }
