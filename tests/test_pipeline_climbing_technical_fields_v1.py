@@ -64,6 +64,44 @@ class TestSourceToRelease(unittest.TestCase):
         staging=stage(source)
         self.assertEqual(staging["audit"]["approvedCandidateCount"],2)
         self.assertEqual(staging["audit"]["requiresPrivateReviewCount"],1)
+    def test_missing_aria_recovers_real_uuid_from_explicit_id(self):
+        html=(f'<h1>Dinamiche</h1><h2>Routes · 1</h2>'
+              f'<div data-route-row="true" data-route-uuid="{UUID}">'
+              f'<button aria-describedby="not-a-uuid">'
+              f'<span class="break-words font-bold text-foreground">Dinosauri</span>'
+              f'<span data-route-grade>5b</span>'
+              f'<span data-route-meta><span>27 m</span></span>'
+              f'</button></div>')
+        result=parse_page(html,SECTOR,SITE)
+        r=result["routes"][0]
+        self.assertEqual(r["sourceRouteUuid"],UUID)
+        self.assertTrue(r["identityConfirmed"])
+        self.assertEqual(r["sourceEvidence"]["sourceRouteUuidMethod"],
+                         "explicit_html_id_or_route_link")
+
+    def test_missing_aria_recovers_real_uuid_from_route_link(self):
+        html=(f'<h1>Dinamiche</h1><h2>Routes · 1</h2>'
+              f'<div data-route-row="true">'
+              f'<a href="/routes/{UUID}">Dinosauri</a>'
+              f'<button aria-describedby="not-a-uuid">'
+              f'<span class="break-words font-bold text-foreground">Dinosauri</span>'
+              f'<span data-route-grade>5b</span></button></div>')
+        result=parse_page(html,SECTOR,SITE)
+        self.assertEqual(result["routes"][0]["sourceRouteUuid"],UUID)
+
+    def test_conflicting_uuid_sources_stay_provisional(self):
+        other="11111111-2222-3333-4444-555555555555"
+        html=(f'<h1>Dinamiche</h1><h2>Routes · 1</h2>'
+              f'<div data-route-row="true" data-route-uuid="{UUID}">'
+              f'<a href="/routes/{other}">Dinosauri</a>'
+              f'<button aria-describedby="not-a-uuid">'
+              f'<span class="break-words font-bold text-foreground">Dinosauri</span>'
+              f'<span data-route-grade>5b</span></button></div>')
+        result=parse_page(html,SECTOR,SITE)
+        r=result["routes"][0]
+        self.assertIsNone(r["sourceRouteUuid"])
+        self.assertFalse(r["identityConfirmed"])
+
     def test_route_count_does_not_become_bolts(self):
         source=example()
         row=source["records"][ROUTE_ID]
