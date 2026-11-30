@@ -78,3 +78,30 @@
  .cb-climb-route-row-meta{max-width:53%}
  .cb-climb-grade-bars{gap:4px}
 }
+
+/* G1: the shared location shell owns the sticky sidebar. Never nest a second sticky
+   column with its own viewport clipping, especially when photographic topos follow the map. */
+.cb-climb-dossier-g1 .cb-location-sidebar{background:#f7f8f4}
+.cb-climb-dossier-g1 .cb-climb-map-column{
+  position:relative;top:auto;display:flex;flex-direction:column;gap:16px;
+  width:100%;min-width:0;height:100%;max-height:none;overflow-x:hidden;overflow-y:auto;
+  overscroll-behavior-y:contain;padding:16px clamp(12px,1.4vw,25px) 28px;
+}
+.cb-climb-dossier-g1 .cb-climb-map-frame,.cb-climb-dossier-g1 .cb-photo-topo-section{
+  flex:0 0 auto;width:100%;min-width:0;max-width:100%;
+}
+.cb-climb-dossier-g1 .cb-photo-topo-gallery,.cb-climb-dossier-g1 .cb-photo-topo{min-width:0;max-width:100%}
+.cb-climb-dossier-g1 .cb-climb-dossier-hero,.cb-climb-dossier-g1 .cb-climb-detail-section{min-width:0}
+.cb-climb-dossier-g1 .cb-climb-sector-heading h3{overflow-wrap:anywhere}
+@media(max-width:900px){
+  .cb-climb-dossier-g1 .cb-location-sidebar{position:static;top:auto;height:auto;min-height:0;max-height:none;overflow:visible}
+  .cb-climb-dossier-g1 .cb-climb-map-column{height:auto;max-height:none;overflow:visible;padding:16px clamp(14px,4vw,28px) 32px}
+  .cb-climb-dossier-g1 .cb-climb-map-frame{padding:12px}
+  .cb-climb-dossier-g1 .cb-atlas-map-wrap{max-width:100%}
+}
+@media(max-width:520px){
+  .cb-climb-dossier-g1 .cb-climb-route-row{flex-wrap:wrap}
+  .cb-climb-dossier-g1 .cb-climb-route-row-meta{max-width:100%;justify-content:flex-start}
+  .cb-climb-dossier-g1 .cb-climb-grade-filter{width:100%;scrollbar-width:thin}
+  .cb-climb-dossier-g1 .cb-photo-topo-routes button{max-width:100%;overflow-wrap:anywhere}
+}
