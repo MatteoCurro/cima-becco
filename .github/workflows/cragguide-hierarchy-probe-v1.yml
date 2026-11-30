@@ -1,0 +1,75 @@
+name: Crag Guide hierarchy HTML discovery (source diagnostics only)
+
+on:
+  push:
+    branches:
+      - audit/climbing-osm-national-source-gap-20261129
+    paths:
+      - .github/workflows/cragguide-hierarchy-probe-v1.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cragguide-hierarchy-probe
+  cancel-in-progress: true
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install parser
+        run: python -m pip install 'beautifulsoup4>=4.12,<5' 'requests>=2.31,<3'
+      - name: Probe source structure, respect robots and no private data
+        run: |
+          python - <<'PY'
+          import requests, urllib.robotparser, re, json
+          from bs4 import BeautifulSoup
+          from urllib.parse import urlparse
+          ROOT="https://crag.guide"
+          UA="CimaBeccoResearch/0.1 (+https://github.com/MatteoCurro/cima-becco; climbing-source-structure)"
+          robots=requests.get(ROOT+"/robots.txt",timeout=20,headers={"User-Agent":UA})
+          if robots.status_code not in (200,404):
+              raise RuntimeError(f"Robots unavailable {robots.status_code}")
+          policy=None
+          if robots.status_code==200:
+              policy=urllib.robotparser.RobotFileParser()
+              policy.parse(robots.text.splitlines())
+          for path in ["/crags/rocca-pendice","/crags/rocca-pendice/dinamiche","/crags/finale-ligure"]:
+              if policy and not policy.can_fetch(UA,ROOT+path):
+                  print("BLOCKED",path);continue
+              resp=requests.get(ROOT+path,timeout=30,headers={"User-Agent":UA},allow_redirects=False)
+              print("PAGE",path,"HTTP",resp.status_code,"len",len(resp.content),"ctype",resp.headers.get("content-type"))
+              if resp.status_code!=200:continue
+              soup=BeautifulSoup(resp.text,"html.parser")
+              for bad in soup(["script","style","noscript","svg"]): bad.decompose()
+              print("HEADINGS",[(h.name,h.get_text(" ",strip=True)[:90]) for h in soup.find_all(re.compile("^h[1-5]$"))][:45])
+              links=[]
+              for a in soup.find_all("a",href=True):
+                  u=urlparse(a["href"]);p=u.path.rstrip("/")
+                  if p.startswith(path+"/") and len(p)>len(path)+1:
+                      links.append([p, a.get_text(" ",strip=True)[:70],str(a.parent.name), str(a.parent.get("class"))[:90]])
+              print("DESCENDANT_LINKS",json.dumps(links[:55],ensure_ascii=False))
+              # Route data structure without reproducing editorial source prose.
+              for heading in soup.find_all(re.compile("^h[1-5]$")):
+                  if re.search(r"route|sector|subsector|climbs?",heading.get_text(" ",strip=True),re.I):
+                      after=heading.find_next_sibling()
+                      print("HEADING_SECTION",heading.get_text(" ",strip=True)[:80],
+                            "NEXT_TAG",str(after.name if after else None),
+                            "NEXT_CLASSES",str(after.get("class") if after else None)[:140],
+                            "NEXT_TEXT",after.get_text(" ",strip=True)[:280] if after else "")
+              for table in soup.find_all("table")[:3]:
+                  print("TABLE_HEADERS",[th.get_text(" ",strip=True) for th in table.find_all("th")[:12]])
+                  print("TABLE_FIRST_ROWS",[[td.get_text(" ",strip=True)[:55] for td in tr.find_all(["td","th"])[:6]] for tr in table.find_all("tr")[:4]])
+              print("LIST_ROW_SAMPLES",[
+                  (tag.name,tag.get_text(" ",strip=True)[:120],str(tag.get("class"))[:70])
+                  for tag in soup.find_all(["tr","li"]) if
+                  re.search(r"\b(?:[4-8][abc]\+?|[4-8][abc]\+?\s+\d+m)\b",tag.get_text(" ",strip=True),re.I)
+              ][:12])
+          PY
