@@ -18,7 +18,8 @@ function PhotoTopo({photo,openRoute}:{photo:ApprovedTopoPhoto;
   const active=photo.routes.find(r=>r.curatedRouteId===selected)??photo.routes[0];
   const visible=useMemo(()=>active?[active,...photo.routes.filter(r=>r!==active)]:photo.routes,
     [active,photo.routes]);
-  useEffect(()=>setSelected(photo.routes[0]?.curatedRouteId??''),[photo]);
+  useEffect(()=>setSelected(photo.routes[0]?.curatedRouteId??''),
+    [photo.commonsFile,photo.routes[0]?.curatedRouteId]);
   return <div className="cb-photo-topo">
     <div className="cb-photo-topo-stage">
       {broken?
