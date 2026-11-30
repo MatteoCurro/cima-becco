@@ -121,14 +121,19 @@ def make_pilot(curated: dict, candidates: list[dict], limit: int = 60) -> dict:
         raise ValueError("Only published G1 crag source identities are accepted")
     sites = {r["id"]: r for r in curated.get("records", [])
              if r.get("kind") == "site" and coordinates(r.get("point"))}
-    seed_ids = [entry[0] for entry in APPROVED_PHOTOS.values() if entry[0] in sites]
-    ordered_ids = list(dict.fromkeys(seed_ids + sorted(sites, key=lambda k: sites[k]["name"].lower())))
+    # Exclude obviously unsuitable pilot labels such as a bare date/year.
+    # Do not mutate, delete, or silently repair the canonical catalog.
+    valid_sites = {key: row for key, row in sites.items()
+                   if isinstance(row.get("name"),str) and
+                   any(char.isalpha() for char in row["name"])}
+    seed_ids = [entry[0] for entry in APPROVED_PHOTOS.values() if entry[0] in valid_sites]
+    ordered_ids = list(dict.fromkeys(seed_ids + sorted(valid_sites, key=lambda k: valid_sites[k]["name"].lower())))
     selected = ordered_ids[:limit]
     images = [x for x in (adapt_candidate(c) for c in candidates) if x]
     audit = Counter()
     output = []
     for site_id in selected:
-        site = sites[site_id]
+        site = valid_sites[site_id]
         place = coordinates(site["point"])
         suggestions = []
         for img in images:
@@ -158,6 +163,7 @@ def make_pilot(curated: dict, candidates: list[dict], limit: int = 60) -> dict:
             "hasManuallyApprovedG1Topo":site_id in seed_ids,
         })
     audit["sitesWithCoordinates"]=len(sites)
+    audit["excludedObviousNonNames"]=len(sites)-len(valid_sites)
     audit["pilotSites"]=len(selected)
     audit["sitesWithCandidatePhotos"]=sum(bool(s["candidatePhotos"]) for s in output)
     audit["manuallyApprovedSeedSites"]=sum(s["hasManuallyApprovedG1Topo"] for s in output)
