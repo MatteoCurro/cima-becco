@@ -148,7 +148,7 @@ export function AlpineExplorePage(){
     {nav.slug ? <>
       {/* I dossier V1 possiedono già la navigazione flottante dalla shell:
           il SiteHeader classic qui creava un secondo menu sovrapposto. */}
-      {!v1Enabled && <SiteHeader sticky/>}
+      {(!v1Enabled || !detail) && <SiteHeader sticky/>}
       <main className="cb-explore-detail-shell">
       {detail?<PlaceDetail place={detail} onBack={import.meta.env.BASE_URL+'#'+nav.section}/>:
       <div className="cb-explore-no-data"><h1>{loaded?'Luogo non trovato':'Caricamento in corso…'}</h1><a href={'#'+nav.section}>Torna all'elenco</a></div>}
@@ -206,6 +206,6 @@ export function AlpineExplorePage(){
         </div>
       </main>
     </div>}
-    {(!v1Enabled || !nav.slug) && <SiteFooter/>}
+    {(!v1Enabled || !nav.slug || !detail) && <SiteFooter/>}
   </div>;
 }

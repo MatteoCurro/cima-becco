@@ -346,3 +346,13 @@ Ogni passo si chiude con: codice sul branch, file interessati, prova su dati rea
 - [x] `AlpineExplorePage` sopprime header/footer esterni soltanto nel dossier V1 e mantiene il `SiteHeader` classico sulla scheda classic: niente salto o layer duplicati.
 - [x] Il test unit `PublicProfilePage` ora verifica che ogni lettura sia solo nella proiezione autorizzata (`cima_public_profiles`) anziché imporre un conteggio di invocazioni di React, il quale può variare in StrictMode.
 - [ ] Gate aggiornato da eseguire sul nuovo SHA prima del merge. QA Mapbox dal dominio autorizzato ancora aperto.
+
+
+### Stabilizzazione pre-live — run #46717320502
+
+- [x] Diagnosi dei sette workflow rossi (cime, laghi G2/G1/G0, valichi, community, audit foto-topo): tutti terminano sullo stesso test unitario `PublicProfilePage`; non risultano sette errori degli importatori.
+- [x] Corretto il test: il componente storico `ClimbingContributionHistory publicOnly` legge legittimamente `climbing_approved_credits` per `author_id`; il mock riproduce la risposta, attende il render e verifica whitelist esatta dei due endpoint pubblici. I salvataggi non consentiti, `profiles` e le proposte `climbing_contributions` restano vietati. Nessun cambiamento a query, RLS o schema Supabase.
+- [x] Il dossier job era cancellato durante `playwright install --with-deps` sul mirror Ubuntu, dopo il limite di 25 minuti, prima degli E2E. Solo quel job passa all'immagine ufficiale Playwright `v1.63.0-noble`, identica al lockfile, con check degli eseguibili Chromium/WebKit e timeout 35 min; gli altri job conservano il percorso già validato.
+- [x] Il dettaglio V1 di rifugi/bivacchi mantiene header e footer legacy in loading/404, senza duplicarli quando la shell V1 è effettivamente disponibile.
+- [ ] Nuova QA integrale sull'esatto commit; verificare anche la nuova immagine container (non certificata dal solo cambio YAML).
+- [ ] Canary live e rollback: seguire `RUNBOOK_LIVE.md`; nessuna promozione del tema a default prima del controllo reale Mapbox.
