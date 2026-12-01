@@ -61,3 +61,36 @@
 @media (prefers-reduced-motion: reduce) {
   .cbv1-shell *, .cbv1-shell *::before, .cbv1-shell *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+/* Nav riusa SiteHeader in un portal top-level: il fullscreen non viene tagliato
+   dall'overflow della mappa e nessun nuovo menu duplicato viene creato. */
+.cbv1-floating-nav-root {
+  position: fixed;
+  top: clamp(16px,2vw,30px);
+  right: clamp(16px,2vw,30px);
+  z-index: 980;
+  max-width: calc(100vw - 32px);
+  font-family: var(--cbv1-font-body, 'DM Sans', Arial, sans-serif);
+}
+.cbv1-floating-nav-root .cbv1-header--floating {
+  position: static;
+  min-height: 0;
+  width: max-content;
+  max-width: 100%;
+  background: #153e30;
+  color: #fff;
+  border: none;
+  box-shadow: 0 12px 35px #0e2b1f38;
+}
+.cbv1-floating-nav-root .site-header-row {
+  display: flex;
+  padding: 0 8px;
+  max-width: 100%;
+}
+.cbv1-floating-nav-root .site-header-center { display: none; }
+.cbv1-floating-nav-root .site-header-right { display: flex; align-items: center; gap: 5px; }
+.cbv1-floating-nav-root .exploreOverlay { position: fixed; inset: 0; z-index: 990; width: 100vw; height: 100dvh; overflow-y: auto; }
+@media (max-width:730px) {
+  .cbv1-floating-nav-root { top: 16px; right: 14px; max-width: calc(100vw - 28px); }
+  .cbv1-floating-nav-root .site-header-cta-label { display:none; }
+}
