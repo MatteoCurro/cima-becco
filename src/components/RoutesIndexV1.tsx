@@ -5,7 +5,6 @@ import type { Bounds } from '../lib/venues';
 import { routeDetailHref } from '../lib/navigation';
 import { routePresentationCategory } from '../lib/routeClassification';
 import { trailTitle, trailArea } from '../lib/routeEditorial';
-import { routeEstimateS } from '../lib/routeTime';
 import { AtlasShell, IndexResultRow, IndexTemplate, V1Brand, V1Categories, V1FloatingNavigation } from '../cimabecco-v1';
 import { RouteThumb } from './RouteThumb';
 import { RouteBookmarkButton } from './RouteBookmarkButton';
@@ -54,8 +53,10 @@ export function RoutesIndexV1({
     stageLabel="Mappa MapLibre con le geometrie originali dei percorsi"
     railFooter={<p className="cbv1-rail__source">Tracce GPX e categorie riportate dalla fonte; non sono indicazioni di percorribilità attuale · <a href="/fonti-e-crediti/">Fonti e crediti</a></p>}
     stage={<div className="cbv1-route__map">
-      {map}
-      {mapStatus}
+      <div className="map-wrap cbv1-route__map-wrap">
+        {map}
+        {mapStatus}
+      </div>
     </div>}
   >
     {sidebarPanel}
