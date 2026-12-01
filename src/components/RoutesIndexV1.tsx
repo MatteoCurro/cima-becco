@@ -82,7 +82,7 @@ export function RoutesIndexV1({
           route.caiDifficulty?'CAI '+route.caiDifficulty+' (fonte)':null,
           route.trailRef?'Segnavia '+route.trailRef:null,
           route.caiTrailNumber&&!route.trailRef?'CAI '+route.caiTrailNumber:null,
-          route.coordinates.length>1?'GPX originale':null,
+          route.coordinates.length>1?'Traccia GPX disponibile':null,
         ].filter(Boolean).join(' · ');
         const canLink=route.source==='curated';
         return <div className="cbv1-route__row">
