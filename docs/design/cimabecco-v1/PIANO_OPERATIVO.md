@@ -1,0 +1,62 @@
+# CimaBecco V1 — piano operativo eseguibile
+
+## Obiettivo e perimetro
+Passare dai laboratori approvati a un **unico sistema di template React** per l'intero Atlante Cima Becco, con componenti visivi riusabili e logica di dominio isolata. La PR di design system non deve cambiare automaticamente homepage pubblica, sitemap, importatori o profili reali.
+
+## Stato preesistente e dipendenze
+- Prima integrazione parziale sul sito: `TerraFormaLanding`, `AlpineAtlasMap`, `SiteHeader` e tema opzionale già presenti su `main`. Il nome storico dei file **non è il nome del prodotto**.
+- PR #251: lavoro interno su indici e dossier **in corso in un branch distinto**. Non sovrascrivere o duplicare i suoi interventi: riconciliare in una PR successiva dopo confronto sui file, sui test e sul merge-base.
+- PR/importer CAI/Ferrate/Falesie attivi: modificarne **solo** gli adapter di presentazione dopo la stabilizzazione. Nessun job, cron, dato o fonte riscritto per adattarsi al tema.
+- L'autenticazione e la community sono **funzionalità condizionate al backend**, non contenuti da simulare in produzione.
+
+## Step 0 — Baseline & audit (P0)
+- [x] Salvare laboratori UI e decisioni grafiche nel repo in cartella `docs/design/cimabecco-v1/`.
+- [x] Fix demo: il profilo ripristina la copertina se il mouse lascia le attività, senza flicker nel passaggio tra righe; tap rimane selezionabile.
+- [ ] Inventariare con conteggio verificato componenti legacy, route, differenze CSS e override nella working tree definitiva.
+- [ ] Diff `main` ↔ PR #251 su mappe, shell e pagine; stabilire un solo branch di integrazione senza cherry-pick ciechi.
+- **Gate:** screenshot di baseline per home, indice 2D, falesia, ferrata, CAI, profilo.
+
+## Step 1 — Fondazioni del tema (P0, iniziato)
+- [x] Sorgente `src/cimabecco-v1/` con `AtlasShell`, `IndexTemplate`, `ActivitySpotlight` e CSS **scoped**; nessuna duplicazione dei dati.
+- [ ] Inserire un solo ingresso della navigazione `Esplora` esistente nella floating nav; non creare un secondo menu o un secondo state manager.
+- [ ] Riallocare `Wordmark` e gli strumenti esistenti nel left rail/media stage, senza modificare le URL.
+- [ ] Portare token CSS originali in una sola sorgente e rimuovere i precedenti override dopo confronto screenshot. Evitare CSS cumulativo; consentiti file di compatibilità con obiettivo di eliminazione esplicito.
+- **Gate:** layout 39/61 e 50/50, area destra `100dvh` desktop, 320→1440 px, keyboard e reduced motion, fallback no-WebGL.
+
+## Step 2 — Indice unico (P0)
+- [ ] Adapter di categoria da `EXPLORE_CATEGORIES` e `homeHref` senza permalink alternativi; categorie disabilitate (palestre finché dati approvati) non diventano pagine finte.
+- [ ] Una sola search/filter/list e una sola mappa persistente con dati di categoria; **hover non fa zoom/fit né rimonta il layer**.
+- [ ] Migrarli tutti: sentieri, ferrate, falesie, cime, passi, laghi, rifugi, bivacchi, paesi, trekking, sezioni CAI, palestre quando dati reali.
+- **Gate:** stesso scheletro DOM/CSS, selezione mappa ↔ elenco corretta, filtri in rail, test su dati veri e vuoti.
+
+## Step 3 — Dossier dei luoghi e arrampicata (P0)
+- [ ] `DossierTemplate` e moduli facts/media/related, mai una nuova pagina ad hoc per categoria.
+- [ ] Falesie: stessa foto-topo versionata in lettura/editing; marker settore/via, linee selezionabili e tooltip accessibili; wizard in step e proposta moderata/storico.
+- [ ] Sentieri/ferrate: geometrie originali, profili quota se misurati; rifugi/bivacchi/cime/laghi e correlati con identità verificata.
+- [ ] Home: ripristinare separatamente animazioni della camera, rilievi 3D e condizioni meteo originali; mappa 2D topografica per indici, 3D opzionale per home/dossier. Supportare MapLibre/OpenFreeMap quando Mapbox non c'è.
+- **Gate:** foto e geometry QA, mobile e WebKit, nessuna perdita nei permalink o nelle schede reali.
+
+## Step 4 — Community e organizzazioni (P1)
+- [ ] Profilo `ActivitySpotlight`: copertina iniziale, hover/focus/tap su attività, mappa solo con GPX effettivo/autorizzato; progressione e grafici senza valori inventati.
+- [ ] CAI: bacheca `boardItems`, `courseListings`, `boardLinks` già disponibili, distinguere `publishedAt` da `startsAt`. Il feed precede i fatti amministrativi.
+- [ ] Palestre: impianto e geolocalizzazione indipendente da società FASI; foto/logo, statistiche dichiarate dal gestore verificato e **setting versionati**, news/corsi/eventi con validità e fonte.
+- [ ] Proposte utente, claim, badge e diario su backend separato dall'Atlante; tutti i record privati di default.
+- **Gate:** autorizzazioni server-side/RLS, revoca, assenza di dati sensibili nell'hosting statico, graceful fallback senza API.
+
+## Step 5 — CI, rollout, pulizia (P0)
+- [ ] Browser: Chromium + WebKit a 320/390/768/1024/1440, test touch/keyboard/overflow/tooltip/sticky/screenshot 32k limite.
+- [ ] CI: typecheck, unit, CSS, build, SEO, tests Python e smoke sul branch.
+- [ ] Test cross-category: un solo IndexTemplate montato, camera stabile, immagini non attribuite per somiglianza, GPS privato non in Atlas.
+- [ ] Reversibilità: `?design=classic` fino a signoff; nessun deploy senza CI verde e confronto mobile reale.
+- [ ] Merge in lotti NON conflittuali; monitorare 3D, tempo di prima visualizzazione e memoria GPU.
+
+## Invarianti invalicabili
+1. Lo stile e le interazioni dei componenti sono indipendenti da dati/auth/map renderer.
+2. Nessun nuovo CSS di override per verticali; estensioni tramite slot/config.
+3. ID stabili: `atlasEntityId` diverso da `slug`; GPX user non modifica facts Atlas.
+4. Foto, metriche, news e corsi solo se fonti/date/diritti realmente disponibili.
+5. Le modifiche editoriale/claim non producono scritture Atlas automatiche; le pipeline già attive non si fermano.
+6. Nessun cambio nel `main` senza verifiche complete e rollback definito.
+
+## Criterio di completamento
+Ogni passo si chiude con: codice sul branch, file interessati, prova su dati reali, test riproducibili, eventuali limiti dichiarati, PR pronta a revisione. La PR V1 iniziale è **fondazione**, non una dichiarazione di restyling completo.
