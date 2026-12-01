@@ -328,3 +328,60 @@ html.cb-cimabecco-v1 .maplibregl-popup:has(.cbv1-map-preview) .maplibregl-popup-
   pointer-events:none; z-index:6;
 }
 @media(max-width:730px){.cbv1-ferrata__stage-note{font-size:11px;padding:9px 11px}}
+
+/* Correzione del conflitto con Terra Forma legacy: il SiteHeader in portal
+   è un vero comando flottante compatto, mai una barra bianca da 89 px.
+   La specificità è deliberatamente superiore ai vecchi selettori globali,
+   senza !important e senza creare un secondo componente di navigazione. */
+html.cb-cimabecco-v1 .cbv1-floating-nav-root {
+  width:max-content; max-width:calc(100vw - 24px);
+}
+html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header.cbv1-header--floating {
+  position:static; top:auto; inset:auto; display:inline-flex; align-items:center;
+  width:max-content; max-width:100%; min-width:0;
+  height:auto; min-height:0; padding:0; margin:0;
+  background:#153e30; color:#fff; border:0;
+  box-shadow:0 12px 35px #0e2b1f38;
+}
+html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-row {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:auto; max-width:100%; min-width:0;
+  height:50px; min-height:50px; padding:0 14px;
+  margin:0; gap:0; background:transparent; border:0; box-shadow:none;
+}
+html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right {
+  display:inline-flex; width:auto; min-width:0; margin:0; padding:0;
+}
+html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger {
+  display:inline-flex; align-items:center; gap:12px;
+  min-height:48px; margin:0; padding:0 3px; border:0;
+  background:transparent; color:#fff; white-space:nowrap;
+  font:800 15px/1 var(--cbv1-font-body,'DM Sans',Arial,sans-serif);
+}
+html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger::after {
+  content:'＋'; color:#e92a79; font-size:26px; font-weight:500;
+}
+html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger:hover {
+  color:#e2f49b;
+}
+html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger:focus-visible {
+  outline:3px solid #e92a79; outline-offset:3px;
+}
+/* Non sovrapporre TOPO/SAT e selettore provider al comando Esplora. */
+html.cb-cimabecco-v1 .cbv1-stage .cb-atlas-map-wrap .maplibregl-ctrl-top-right {
+  top:80px; right:clamp(8px,1vw,17px);
+}
+@media(max-width:730px){
+  html.cb-cimabecco-v1 .cbv1-floating-nav-root {
+    top:12px; right:12px; max-width:calc(100vw - 24px);
+  }
+  html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-row {
+    height:46px; min-height:46px; padding:0 12px;
+  }
+  html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger {
+    font-size:13px; min-height:44px; gap:8px;
+  }
+  html.cb-cimabecco-v1 .cbv1-stage .cb-atlas-map-wrap .maplibregl-ctrl-top-right {
+    top:66px; right:9px;
+  }
+}
