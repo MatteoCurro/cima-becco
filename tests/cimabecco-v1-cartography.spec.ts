@@ -31,7 +31,7 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
       expect(overflow).toBeLessThanOrEqual(3);
       if (process.env.CB_CAPTURE_CBV1_CARTO === '1') {
         mkdirSync('build/cimabecco-v1', { recursive: true });
-        await page.screenshot({path:`build/cimabecco-v1/rifugi-${width}.png`,fullPage:true});
+        await page.screenshot({path:`build/cimabecco-v1/rifugi-${width}-${test.info().project.name}.png`,fullPage:true});
       }
     });
   }
@@ -62,7 +62,7 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
     expect(overflow).toBeLessThanOrEqual(3);
     if (process.env.CB_CAPTURE_CBV1_CARTO === '1') {
       mkdirSync('build/cimabecco-v1', { recursive: true });
-      await page.screenshot({path:'build/cimabecco-v1/home-1440.png',fullPage:true});
+      await page.screenshot({path:`build/cimabecco-v1/home-1440-${test.info().project.name}.png`,fullPage:true});
     }
   });
 
