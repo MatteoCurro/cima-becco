@@ -74,6 +74,36 @@ test.describe('CimaBecco V1 · trekking documentati e GPX delle singole tappe',(
       await shell.getByRole('button',{name:'Chiudi anteprima'}).click();
       await expect(shell.locator('.cbv1-trek__map-caption')).toContainText('Seleziona un trekking');
     }
+    // A real multi-stage source must let users browse separately documented
+    // stages without joining GPX fragments or remounting MapLibre.
+    const multiple=data.projects.find(project=>
+      (project.documentedStages??[]).filter(stage=>Boolean(stage.geometryPath)).length>=2);
+    if(multiple){
+      await shell.locator('#cbv1-trek-quality').selectOption('with-gpx');
+      await shell.locator('#cbv1-trek-search').fill(multiple.slug.replace(/-/g,' '));
+      const projectRow=shell.locator('[data-trek-project="'+multiple.slug+'"]');
+      if(await projectRow.count()===0){
+        // The user-facing title may differ materially from its URL slug.
+        await shell.locator('#cbv1-trek-search').fill('');
+      }
+      await expect(projectRow).toBeVisible({timeout:25_000});
+      await projectRow.getByRole('button',{name:/Apri tappe documentate/}).click();
+      const stageChoices=projectRow.locator('.cbv1-trek__stage-choice button');
+      await expect.poll(()=>stageChoices.count()).toBeGreaterThan(1);
+      const map=shell.locator('.cbv1-trek__stage .cb-atlas-map');
+      await map.evaluate(el=>el.setAttribute('data-trek-switch-stable','yes'));
+      await stageChoices.nth(0).click();
+      const firstId=await stageChoices.nth(0).locator('xpath=../..').getAttribute('data-source-stage-id');
+      await stageChoices.nth(1).click();
+      const secondId=await stageChoices.nth(1).locator('xpath=../..').getAttribute('data-source-stage-id');
+      expect(firstId).toBeTruthy();
+      expect(secondId).toBeTruthy();
+      expect(firstId).not.toBe(secondId);
+      await expect(stageChoices.nth(1)).toHaveAttribute('aria-pressed','true');
+      await expect(map).toHaveAttribute('data-trek-switch-stable','yes');
+      await projectRow.getByRole('button',{name:/Nascondi tappe e varianti/}).click();
+      await expect(projectRow.locator('.cbv1-trek__stage-picker')).toHaveCount(0);
+    }
     await expect(shell.locator('.cbv1-trek__counts')).toContainText('tappe documentate');
   });
 

@@ -20,6 +20,8 @@ test.describe('CimaBecco V1 · cime G2 verificate e GeoNames G0 non promossi',()
       expect(release.isPublished).toBe(true);
       expect(release.entities.length).toBeGreaterThanOrEqual(80);
       await expect(shell.locator('.cbv1-summits__counts')).toContainText('dossier G2');
+      // Credit metadata remains in the source, displayed at /fonti-e-crediti/.
+      await expect(shell.locator('.cbv1-row__media figcaption')).toHaveCount(0);
 
       const map=shell.locator('.cbv1-route__map .map');
       await expect(map).toBeVisible({timeout:40_000});

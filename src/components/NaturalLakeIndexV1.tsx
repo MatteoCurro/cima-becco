@@ -101,7 +101,6 @@ export function NaturalLakeIndexV1({
         summary={row.summary} facts={row.facts}
         media={row.photo?<img src={row.photo.url} alt={'Fotografia verificata: '+row.title}
           decoding="async" loading="lazy"/>:undefined}
-        mediaCaption={row.photo?.caption}
         highlighted={Boolean(hovered?.key===row.key||
           (row.sourceKey&&selectedSource?.sourceKey===row.sourceKey))}
         onHighlight={active=>setHovered(active?row:null)}

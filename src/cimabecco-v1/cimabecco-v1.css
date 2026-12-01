@@ -691,3 +691,51 @@ html.cb-cimabecco-v1 .cbv1-summit-shell .maplibregl-ctrl-top-right {
   .cbv1-trek__map-caption span { font-size:11px; }
   .cbv1-trek__map-caption small { font-size:9px; }
 }
+
+/* Tappe/varianti: un pannello alla volta dentro il medesimo indice.
+   Ogni pulsante può selezionare SOLO un tracciato GPX fonte verificabile. */
+.cbv1-trek__toggle {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  min-height:40px; width:100%; padding:11px 2px 12px;
+  border:0; border-top:1px solid var(--cbv1-line); border-radius:0;
+  color:var(--cbv1-green); background:transparent;
+  font:800 12px/1.35 var(--cbv1-font-body); text-align:left; cursor:pointer;
+}
+.cbv1-trek__toggle span { font-size:22px; line-height:1; }
+.cbv1-trek__stage-picker { margin:4px 0 25px; padding:16px;
+  background:#f0f5ee; color:var(--cbv1-green); }
+.cbv1-trek__stage-picker h3 { font:900 20px/1.05 var(--cbv1-font-display); margin:0 0 9px; }
+.cbv1-trek__stage-picker h4 { font:900 16px/1.1 var(--cbv1-font-display); margin:22px 0 10px; }
+.cbv1-trek__stage-picker > p { margin:0 0 12px; font:500 12px/1.45 var(--cbv1-font-body); }
+.cbv1-trek__stage-list { list-style:none; margin:0; padding:0; display:grid; gap:0; }
+.cbv1-trek__stage-choice { display:grid; gap:6px; min-width:0;
+  border-top:1px solid #d5e0d3; padding:13px 0; }
+.cbv1-trek__stage-choice small { font:850 10px/1.2 var(--cbv1-font-body); letter-spacing:.06em; }
+.cbv1-trek__stage-choice strong { font:850 clamp(16px,1.3vw,20px)/1.13 var(--cbv1-font-display); overflow-wrap:anywhere; }
+.cbv1-trek__stage-choice > span { font:550 12px/1.4 var(--cbv1-font-body); }
+.cbv1-trek__stage-choice.is-selected { border-left:3px solid var(--cbv1-pink); padding-left:10px; }
+.cbv1-trek__stage-actions, .cbv1-trek__stage-links {
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px 13px;
+}
+.cbv1-trek__stage-actions a, .cbv1-trek__stage-actions button,
+.cbv1-trek__stage-actions span, .cbv1-trek__project-link {
+  font:800 12px/1.35 var(--cbv1-font-body);
+}
+.cbv1-trek__stage-actions a, .cbv1-trek__stage-links a,
+.cbv1-trek__project-link, .cbv1-trek__detail-link {
+  color:var(--cbv1-green); text-decoration:underline; text-underline-offset:3px;
+}
+.cbv1-trek__stage-actions button { min-height:38px; padding:7px 10px;
+  border:0; border-radius:0; background:var(--cbv1-green); color:#fff; cursor:pointer; }
+.cbv1-trek__stage-actions button[aria-pressed=true] { background:var(--cbv1-pink); }
+.cbv1-trek__project-link { display:inline-block; margin:15px 0 0; }
+.cbv1-trek__detail-link { display:block; font:800 12px/1.3 var(--cbv1-font-body); }
+.cbv1-trek__stage-links a { font:750 11px/1.3 var(--cbv1-font-body); }
+.cbv1-trek__toggle:focus-visible, .cbv1-trek__stage-actions button:focus-visible,
+.cbv1-trek__stage-picker a:focus-visible, .cbv1-trek__stage-links a:focus-visible,
+.cbv1-trek__detail-link:focus-visible { outline:3px solid var(--cbv1-pink); outline-offset:3px; }
+@media(max-width:730px) {
+  .cbv1-trek__stage-picker { padding:13px; }
+  .cbv1-trek__stage-choice strong { font-size:17px; }
+  .cbv1-trek__stage-actions button { min-height:42px; }
+}

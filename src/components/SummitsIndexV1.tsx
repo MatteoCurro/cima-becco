@@ -182,7 +182,6 @@ export function SummitsIndexV1({
           facts={row.facts}
           media={row.photo?<img src={row.photo.url} alt={'Fotografia verificata: '+row.name}
             loading="lazy" decoding="async"/>:undefined}
-          mediaCaption={row.photo?.caption}
           highlighted={Boolean(row.originalSlug&&row.originalSlug===selectedSlug)}
           onHighlight={active=>onHover(active?row.originalSlug||null:null)}
         />

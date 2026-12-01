@@ -10,6 +10,11 @@ const NO_PLACES:AlpinePlace[]=[];
 type Filter='all'|'source-stages'|'with-gpx';
 type Sort='name'|'stages';
 
+/** Separate official source stages and documented variants from OSM candidates. */
+const stageOptions=(project:TrekProject):TrekSourceStage[]=>[
+  ...(project.documentedStages??[]),...(project.documentedVariants??[]),
+];
+
 /** The original catalog has two INDEPENDENT evidence structures:
  * published source stages/variants and candidate OSM segment relations.
  * Never equate these or fabricate a track by joining OSM fragments. */
@@ -20,6 +25,7 @@ export function TrekkingIndexV1({
   const [filter,setFilter]=useState<Filter>('all');
   const [sort,setSort]=useState<Sort>('name');
   const [limit,setLimit]=useState(36);
+  const [expandedProject,setExpandedProject]=useState<string|null>(null);
   const [preview,setPreview]=useState<{project:TrekProject;stage:TrekSourceStage}|null>(null);
   const [previewRoutes,setPreviewRoutes]=useState<Route[]>([]);
   const [loadingPreview,setLoadingPreview]=useState(false);
@@ -27,7 +33,7 @@ export function TrekkingIndexV1({
     const q=query.trim().toLocaleLowerCase('it-IT');
     return projects.filter(project=>{
       if(filter==='source-stages'&&!(project.documentedStages?.length))return false;
-      if(filter==='with-gpx'&&!(project.documentedStages??[])
+      if(filter==='with-gpx'&&!stageOptions(project)
         .some(stage=>Boolean(stage.geometryPath)))return false;
       return !q||[project.title,project.region,project.slogan,
         project.description,project.source?.provider].filter(Boolean)
@@ -78,7 +84,35 @@ export function TrekkingIndexV1({
   </div>;
   const sourceStages=(project:TrekProject)=>project.documentedStages?.length||0;
   const firstGeometry=(project:TrekProject)=>
-    (project.documentedStages??[]).find(stage=>Boolean(stage.geometryPath));
+    stageOptions(project).find(stage=>Boolean(stage.geometryPath));
+  const stageHref=(project:TrekProject,stage:TrekSourceStage)=>
+    import.meta.env.BASE_URL+'trekking/'+encodeURIComponent(project.slug)+'/'+encodeURIComponent(stage.slug)+'/';
+  const previousStage=preview?.stage.quality?.sourceStageGraphJoinVerified?
+    preview.project.documentedStages?.find(stage=>stage.slug===preview.stage.previousStageSlug):null;
+  const nextStage=preview?.stage.quality?.sourceStageGraphJoinVerified?
+    preview.project.documentedStages?.find(stage=>stage.slug===preview.stage.nextStageSlug):null;
+  const renderStage=(project:TrekProject,stage:TrekSourceStage)=>{
+    const selected=preview?.project.slug===project.slug&&
+      preview.stage.sourceStageId===stage.sourceStageId;
+    return <li key={stage.sourceStageId} data-source-stage-id={stage.sourceStageId}
+      className={'cbv1-trek__stage-choice'+(selected?' is-selected':'')}>
+      <small>{stage.type==='documented_variant'?'VARIANTE DOCUMENTATA':'TAPPA DI FONTE'} {stage.number}</small>
+      <strong>{stage.title}</strong>
+      {stage.from&&stage.to&&<span>{stage.from} → {stage.to}</span>}
+      {typeof stage.reportedDistanceKm==='number'&&
+        <span>{stage.reportedDistanceKm.toLocaleString('it-IT',{maximumFractionDigits:1})} km · lunghezza dichiarata dalla fonte</span>}
+      <div className="cbv1-trek__stage-actions">
+        {stage.slug&&<a href={stageHref(project,stage)}>Scheda tappa</a>}
+        {stage.geometryPath?
+          <button type="button" aria-pressed={selected}
+            aria-label={'Mostra GPX documentato di '+stage.title}
+            onClick={()=>setPreview({project,stage})}>
+            {selected?'Selezionata sulla mappa':'Mostra GPX sulla mappa'}
+          </button>:
+          <span>GPX non disponibile per questa tappa</span>}
+      </div>
+    </li>;
+  };
   return <AtlasShell
     layout="index"
     className="cbv1-trekking-shell"
@@ -98,10 +132,19 @@ export function TrekkingIndexV1({
           <>
             <small>{loadingPreview?'RECUPERO GPX DOCUMENTATO':
               previewRoutes.length?'TRACCIA DI FONTE · NON INTERO TREKKING':'GEOMETRIA NON DISPONIBILE'}</small>
-            <strong>{preview.project.title} · Tappa {preview.stage.number}</strong>
+            <strong>Tappa {preview.stage.number} · {preview.stage.title}</strong>
             <span>{previewRoutes.length?
               'Mostriamo soltanto la geometria associata a questa tappa; non colleghiamo arbitrariamente segmenti OSM.':
               'Non è possibile disegnare una linea verificata per questa tappa.'}</span>
+            {preview.stage.slug&&<a className="cbv1-trek__detail-link"
+              href={stageHref(preview.project,preview.stage)}>Apri scheda tappa ↗</a>}
+            {(previousStage?.slug||nextStage?.slug)&&
+              <nav className="cbv1-trek__stage-links" aria-label="Collegamenti verificati tra tappe">
+                {previousStage?.slug&&<a href={stageHref(preview.project,previousStage)}>
+                  ← Tappa precedente</a>}
+                {nextStage?.slug&&<a href={stageHref(preview.project,nextStage)}>
+                  Tappa successiva →</a>}
+              </nav>}
             <button type="button" onClick={()=>setPreview(null)}>Chiudi anteprima</button>
           </>:
           <>
@@ -134,7 +177,7 @@ export function TrekkingIndexV1({
           variants?variants+' varianti documentate':null,
           project.routeSlugs.length?project.routeSlugs.length+' segmenti OSM candidati':null,
         ].filter(Boolean).join(' · ');
-        return <div className="cbv1-trek__row">
+        return <div className="cbv1-trek__row" data-trek-project={project.slug}>
           <IndexResultRow
             href={import.meta.env.BASE_URL+'trekking/'+encodeURIComponent(project.slug)+'/'}
             title={project.title}
@@ -148,6 +191,31 @@ export function TrekkingIndexV1({
             aria-label={'Mostra sulla mappa la traccia documentata della tappa '+gpx.number+' di '+project.title}>
             Mostra GPX tappa {gpx.number} sulla mappa
           </button>}
+          {(count>0||variants>0)&&<button type="button" className="cbv1-trek__toggle"
+            aria-expanded={expandedProject===project.slug}
+            aria-controls={expandedProject===project.slug?'cbv1-trek-stages-'+project.slug:undefined}
+            onClick={()=>setExpandedProject(current=>current===project.slug?null:project.slug)}>
+            {expandedProject===project.slug?'Nascondi tappe e varianti':'Apri tappe documentate'}
+            <span aria-hidden="true">{expandedProject===project.slug?' −':' +'}</span>
+          </button>}
+          {expandedProject===project.slug&&<section id={'cbv1-trek-stages-'+project.slug}
+            className="cbv1-trek__stage-picker" aria-label={'Tappe e varianti di '+project.title}>
+            <h3>TAPPE DOCUMENTATE.</h3>
+            <p>Identificativi e relazioni di fonte: le geometrie GPX sono disponibili solo dove dichiarate.</p>
+            {(project.documentedStages??[]).length>0&&<ol className="cbv1-trek__stage-list">
+              {project.documentedStages!.map(stage=>renderStage(project,stage))}
+            </ol>}
+            {(project.documentedVariants??[]).length>0&&<>
+              <h4>VARIANTI DOCUMENTATE.</h4>
+              <ol className="cbv1-trek__stage-list">
+                {project.documentedVariants!.map(stage=>renderStage(project,stage))}
+              </ol>
+            </>}
+            <a className="cbv1-trek__project-link"
+              href={import.meta.env.BASE_URL+'trekking/'+encodeURIComponent(project.slug)+'/'}>
+              Vai al dossier completo del trekking ↗
+            </a>
+          </section>}
         </div>;
       }}
     />

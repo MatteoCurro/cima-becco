@@ -25,6 +25,7 @@ test.describe('CimaBecco V1 — un unico indice laghi senza inventare equivalenz
 
       // All datasets are loaded under their original strict quality readers.
       await quality.selectOption('G2');
+      await expect(shell.locator('.cbv1-row__media figcaption')).toHaveCount(0);
       const g2=shell.locator('a.cbv1-row').first();
       await expect(g2).toBeVisible({timeout:30_000});
       expect(await g2.getAttribute('href')).toMatch(/^\/laghi\/[a-z0-9-]+\/$/);

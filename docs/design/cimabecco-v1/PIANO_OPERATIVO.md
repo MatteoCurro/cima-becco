@@ -170,6 +170,16 @@ La PR precedente è ancora **draft e indipendente** rispetto a CimaBecco V1; lo 
 - [ ] **Nuovo gate condiviso:** attendere esito di TypeScript/unit/build e suite Chromium/WebKit dell'ultimo commit che contiene sia la correzione cime sia l'indice trekking; poi ispezionare i due set di screenshot. Nessun merge/deploy su `main` prima del gate.
 - [ ] Solo dopo gate verde: rifinitura dettagli cartografici, legame alle tappe/rifugi, deduplicazione delle classi legacy e controllo 3D Mapbox dal dominio autorizzato.
 
+## Tranche 11 — navigazione reale delle tappe, crediti centralizzati (1/12/2026)
+
+- [x] Gate tranche 9+10 concluso: [run 46670935602](https://github.com/MatteoCurro/cima-becco/actions/runs/46670935602) **SUCCESS** su TypeScript, unit, build/SEO, browser Chromium/WebKit e screenshot congiunti.
+- [x] Ispezionati realmente i 26 artefatti grafici: tutti gli indici usano il layout V1 desktop/mobile. Alcune basi cartografiche negli screenshot CI risultano incomplete o poco leggibili a causa della disponibilità dei tile esterni: controllo su origine autorizzata richiesto separatamente, senza modificare il modello geografico.
+- [x] Nel solo adapter `TrekkingIndexV1`, elenco delle **tappe e varianti documentate** espandibile per singolo trekking: ciascuna tappa mostra titolo fonte, da/a e distanza SOLO se riferita, link alla propria scheda se esistente e pulsante GPX SOLO se `geometryPath` presente. Le varianti non sono equiparate alle tappe principali.
+- [x] Cambio di tappa GPS nella stessa mappa `AlpineAtlasMap`, usando la cache `loadTrekkingStageTrack`. Una sola tappa alla volta: nessun assemblaggio di geometrie OSM e nessun dato interpolato. Collegamenti precedente/successiva compaiono solo se `sourceStageGraphJoinVerified` è vero e la tappa referenziata esiste nel progetto.
+- [x] Coerenza con la bibbia §1.5: crediti individuali di foto rimossi dalle righe dell'indice laghi/cime, **non** dai metadati pubblicati, che restano disponibili per `/fonti-e-crediti/`. Test delle due categorie aggiornati.
+- [x] Suite trekking ampliata con selezione di due diverse tappe GPX, identità di fonte distinta, persistenza dell'istanza mappa e chiusura del pannello.
+- [ ] **Nuovo gate:** verificare la CI sul solo commit cumulativo della tranche 11 e controllare screenshot cime/trekking; non effettuare merge/deploy in automatico. Separare QA tile e Terrain/DEM dal dominio reale dal gate delle geometrie.
+
 ## Step 3 — Dossier dei luoghi e arrampicata (P0)
 - [ ] `DossierTemplate` e moduli facts/media/related, mai una nuova pagina ad hoc per categoria.
 - [ ] Falesie: stessa foto-topo versionata in lettura/editing; marker settore/via, linee selezionabili e tooltip accessibili; wizard in step e proposta moderata/storico.
