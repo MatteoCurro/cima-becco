@@ -110,14 +110,14 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
     const documentedCover=page.locator('#mapPane .focusPhotoCard');
     if(await documentedCover.count()){
       await expect(documentedCover).toBeVisible();
-      await expect(documentedCover).toHaveAttribute('href',/^\\//);
+      await expect(documentedCover).toHaveAttribute('href',new RegExp('^/'));
     }
     await expect(page.locator('#mapPane .cb-atlas-map-wrap')).toBeVisible();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow).toBeLessThanOrEqual(3);
     if (process.env.CB_CAPTURE_CBV1_CARTO === '1') {
       mkdirSync('build/cimabecco-v1', { recursive: true });
-      await page.screenshot({path:`build/cimabecco-v1/home-1440-${test.info().project.name}.png`,fullPage:true});
+      await page.screenshot({path:`build/cimabecco-v1/home-390-${test.info().project.name}.png`,fullPage:true});
     }
   });
 
