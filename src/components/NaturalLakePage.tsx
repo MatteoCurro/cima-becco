@@ -10,7 +10,8 @@ import {routesNear} from '../lib/routes';
 import {loadAlpineWater,alpineWaterNear,type AlpineWaterPoint} from '../lib/alpineWater';
 import {SiteFooter,SiteHeader} from './SiteChrome';
 import {ExploreNavigation} from './ExploreNavigation';
-import {DetailLayout,DetailFacts,DetailMetrics,DetailSectionHeading} from './DetailPrimitives';
+import {DetailFacts,DetailMetrics,DetailSectionHeading} from './DetailPrimitives';
+import {ThemedDetailLayout} from '../cimabecco-v1/ThemedDetailLayout';
 import {AlpineAtlasMap,type NaturalWaterPolygon} from './AlpineAtlasMap';
 import {NaturalLakeIndexV1,type LakeIndexV1Row} from './NaturalLakeIndexV1';
 import {AlpineWeatherPanel} from './AlpineWeatherPanel';
@@ -79,7 +80,7 @@ function LakeDetail({feature}:{feature:NaturalLake}){
   const alternativeElevation=feature.facts.wikidataElevationReportedM;
   const wikiAlt=feature.factsAlternatives?.find(x=>x.key==='elevationM'&&
     typeof x.fact.value==='number'&&x.fact.value!==reported.value);
-  return <DetailLayout
+  return <ThemedDetailLayout category="laghi"
     backHref={import.meta.env.BASE_URL+'laghi/'}
     backLabel="Tutti i laghi"
     sidebarLabel={'Perimetro e mappa del '+feature.name}
@@ -175,7 +176,7 @@ function LakeDetail({feature}:{feature:NaturalLake}){
     <footer className="cb-location-credits">
       La geometria visualizzata rappresenta il contorno mappato in OpenStreetMap e non certifica superficie ufficiale, balneabilità, accesso alle rive, qualità dell'acqua o condizioni di sicurezza.
     </footer>
-  </DetailLayout>;
+  </ThemedDetailLayout>;
 }
 
 const sourcePolygon=(r:LakeSourceCensusRecord):NaturalWaterPolygon=>({
@@ -218,7 +219,7 @@ function AgencyLakeSourceDetail({source}:{source:LakeSourceCensusRecord}){
   const aliases=source.names.filter(n=>n.name!==source.name);
   const poly=useMemo(()=>[sourcePolygon(source)],[source]);
   useEffect(()=>{track('atlas_lake_source_preview',source.provider);},[source.provider,source.sourceFeatureId]);
-  return <DetailLayout
+  return <ThemedDetailLayout category="laghi"
     backHref={import.meta.env.BASE_URL+'laghi/'}
     backLabel="Torna all’atlante dei laghi"
     sidebarLabel={'Perimetro documentato dalla fonte di '+lakeSourceLabel(source)}
@@ -270,7 +271,7 @@ function AgencyLakeSourceDetail({source}:{source:LakeSourceCensusRecord}){
       <p>Questa scheda descrive un singolo record geografico ufficiale. La verifica con GeoNames, Wikidata e OpenStreetMap, l’eventuale classificazione naturale o artificiale e le fotografie del soggetto sono ancora in corso. Non rappresenta un dossier G2 e non è nella sitemap.</p>
       <p>Il perimetro WFS rappresenta l’estensione cartografata, non il punto di accesso, la percorribilità della riva, la potabilità o l’idoneità alla balneazione.</p>
     </section>
-  </DetailLayout>;
+  </ThemedDetailLayout>;
 }
 function SourceRow({row,active,onLocate}:{row:LakeSourceCensusRecord;active:boolean;onLocate:()=>void}){
   const cells=<>
@@ -323,7 +324,7 @@ function IdentifiedLakeDetail({feature}:{feature:LakeIdentifiedG1}){
       value:feature.geo.area?'Perimetro OSM':'Posizione GeoNames'},
   ];
   useEffect(()=>{track('atlas_lake_identified_view',feature.slug);},[feature.slug]);
-  return <DetailLayout
+  return <ThemedDetailLayout category="laghi"
     backHref={import.meta.env.BASE_URL+'laghi/'}
     backLabel="Torna all’atlante dei laghi"
     sidebarLabel={feature.geo.area?'Perimetro verificato del '+display:'Posizione verificata del '+display}
@@ -392,7 +393,7 @@ function IdentifiedLakeDetail({feature}:{feature:LakeIdentifiedG1}){
       <DetailSectionHeading kicker="QUALITÀ / STATO DEI DATI" title="Una scheda in arricchimento."/>
       <p>Identità verificata, contenuti pubblicati solo se documentati. Il perimetro, quando presente, è cartografia OSM e non una misura ufficiale della superficie. Un punto GeoNames non rappresenta un punto di partenza, una riva né un accesso. Balneabilità, potabilità e percorribilità richiedono fonti specifiche.</p>
     </section>
-  </DetailLayout>;
+  </ThemedDetailLayout>;
 }
 
 const INITIAL_PAGE=36;
@@ -631,10 +632,13 @@ export function NaturalLakePage(){
     />;
   }
 
+  // Solo i dossier realmente disponibili condividono la shell V1: lo stato
+  // loading/404 non apre mappe senza dati né promuove G0 a scheda indicizzata.
+  const v1Detail=v1Enabled&&Boolean(current||g1Detail||preview);
   return <div className="cb-atlas-page">
-    <SiteHeader sticky/>
-    <ExploreNavigation active="laghi"/>
-    <main className={slug||identifiedSlug||sourceSlug?'cb-atlas-shell cb-atlas-shell--detail':'cb-atlas-shell'}>
+    {!v1Detail&&<><SiteHeader sticky/><ExploreNavigation active="laghi"/></>}
+    <main className={v1Detail?'cb-atlas-shell cb-atlas-shell--v1-detail':
+      slug||identifiedSlug||sourceSlug?'cb-atlas-shell cb-atlas-shell--detail':'cb-atlas-shell'}>
       {current?<LakeDetail feature={current}/>:
        identifiedSlug?(g1Detail?<IdentifiedLakeDetail feature={g1Detail}/>:
          loadingIdentified?<div className="cb-atlas-loading">Caricamento della scheda…</div>:
@@ -780,6 +784,6 @@ export function NaturalLakePage(){
          </section>
        </>}
     </main>
-    <SiteFooter/>
+    {!v1Detail&&<SiteFooter/>}
   </div>;
 }

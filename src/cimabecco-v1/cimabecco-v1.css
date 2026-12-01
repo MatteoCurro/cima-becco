@@ -754,3 +754,6 @@ html.cb-cimabecco-v1 .cbv1-summit-shell .maplibregl-ctrl-top-right {
   .cbv1-dossier-shell--scroll-stage .cbv1-stage__media { overflow: visible; height: auto; }
   .cbv1-dossier-shell--scroll-stage .cbv1-stage__media > * { min-height: 0; }
 }
+
+/* V1 standalone dossiers own the viewport; legacy atlas-page gutters must not nest a second rail. */
+.cb-atlas-shell--v1-detail { padding: 0; width: 100%; max-width: none; margin: 0; min-width: 0; }

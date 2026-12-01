@@ -275,3 +275,11 @@ Ogni passo si chiude con: codice sul branch, file interessati, prova su dati rea
 - [x] Un solo header V1 e navigazione reale; header/footer classici rimangono quando classic e non creano un secondo menu flottante.
 - [x] Test browser aggiuntivi 390/1440 per dossier G2 e rollback classic. Verifica CI ancora da effettuare, non promuovere la PR prima del verde del lotto.
 - [ ] In una successiva tranche sostituire l'hero legacy ferrate con `DossierTemplate` unico senza perdere metriche e avvisi di sicurezza.
+
+
+### Tranche 14C — stesso adapter per dossier lago G2/G1/G0 (branch preparatorio)
+
+- [x] `NaturalLakePage` usa il `ThemedDetailLayout` comune nei tre dossier disponibili: G2 con GeoNames/OSM e profilo, G1 con posizione o perimetro verificato, G0 con solo poligono di fonte e identità non riconciliata.
+- [x] L'indice V1 resta immutato; il dettaglio V1 elimina un secondo header/footer e un secondo gutter. La modalità classic conserva interamente `DetailLayout`, filtri e URL.
+- [x] Browser E2E G2 390/1440 e G0 documentale, con assert di stage, H1 singolo, rollback classic, overflow e assenza di doppio header. Il test CI sarà eseguito soltanto quando il lotto verrà promosso sulla PR.
+- [ ] Portare poi lo stesso adapter alle schede rifugi/bivacchi/paesi senza annidare una shell dentro un'altra, rispettando le differenze nei componenti esistenti.

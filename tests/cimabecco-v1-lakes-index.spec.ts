@@ -83,6 +83,57 @@ test.describe('CimaBecco V1 — un unico indice laghi senza inventare equivalenz
     await expect(page.locator('.cbv1-lakes__legend')).toContainText('G2');
   });
 
+
+  for (const width of [390, 1440]) {
+    test('dossier G2 laghi con mappa autentica, shell unica e rollback a '+width+'px', async ({page}) => {
+      test.setTimeout(110_000);
+      await page.setViewportSize({width,height:900});
+      await page.goto('/laghi/?design=cimabecco-v1');
+      await page.locator('#cb-lake-quality').selectOption('G2');
+      const lake=page.locator('a.cbv1-row[href^="/laghi/"]').first();
+      await expect(lake).toBeVisible({timeout:30_000});
+      const href=await lake.getAttribute('href');
+      expect(href).toMatch(new RegExp('^/laghi/[a-z0-9-]+/,async({page})=>{
+    await page.goto('/laghi/?design=cimabecco-v1');
+    await expect(page.locator('.cbv1-shell--index')).toBeVisible({timeout:30_000});
+    await page.goto('/laghi/?design=classic');
+    await expect(page.locator('.cbv1-shell')).toHaveCount(0);
+    await expect(page.locator('.cb-lake-census-toolbar #cb-lake-query')).toBeVisible();
+    await expect(page.locator('.cb-lake-census-list')).toBeVisible({timeout:30_000});
+  });
+});
+));
+      await page.goto(href+'?design=cimabecco-v1');
+      const shell=page.locator('.cbv1-dossier-shell');
+      await expect(shell).toHaveCount(1);
+      await expect(shell.locator('h1')).toHaveCount(1);
+      await expect(shell.locator('#cb-lake-map .cb-atlas-map')).toBeVisible({timeout:30_000});
+      await expect(shell.getByRole('link',{name:/Tutti i laghi/})).toBeVisible();
+      await expect(page.locator('.cb-location-body')).toHaveCount(0);
+      await expect(page.locator('.cb-atlas-page > .site-header')).toHaveCount(0);
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(3);
+      await page.goto(href+'?design=classic');
+      await expect(page.locator('.cbv1-dossier-shell')).toHaveCount(0);
+      await expect(page.locator('.cb-location-body')).toHaveCount(1);
+      await expect(page.locator('.cb-atlas-page > .site-header')).toHaveCount(1);
+    });
+  }
+
+  test('la preview documentale G0 conserva perimetro di fonte ma non un punto GPS inventato', async ({page}) => {
+    await page.goto('/laghi/?design=cimabecco-v1');
+    await page.locator('#cb-lake-quality').selectOption('G0');
+    const preview=page.locator('a.cbv1-row[href*="/laghi/censiti/"]').first();
+    await expect(preview).toBeVisible({timeout:30_000});
+    const href=await preview.getAttribute('href');
+    await page.goto(href+'?design=cimabecco-v1');
+    const shell=page.locator('.cbv1-dossier-shell');
+    await expect(shell).toHaveCount(1);
+    await expect(shell).toContainText('G0 / NON INDICIZZATA');
+    await expect(shell.locator('#cb-lake-source-map')).toBeVisible();
+    await expect(shell.getByRole('link',{name:/Torna all’atlante dei laghi/})).toBeVisible();
+    await expect(shell.locator('h1')).toHaveCount(1);
+  });
+
   test('rollback classic conserva filtri e pagine originarie',async({page})=>{
     await page.goto('/laghi/?design=cimabecco-v1');
     await expect(page.locator('.cbv1-shell--index')).toBeVisible({timeout:30_000});
