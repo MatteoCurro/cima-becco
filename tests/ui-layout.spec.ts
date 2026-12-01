@@ -217,7 +217,11 @@ test('unico selettore: cambia categoria e mostra solo i filtri pertinenti',async
   await page.goto('/#rifugi');
   const selector=page.getByRole('navigation',{name:'Esplora e filtra le risorse'});
   await expect(selector.getByRole('tab',{name:'Rifugi'})).toHaveAttribute('aria-selected','true');
-  await expect(selector.getByRole('button',{name:'Con recapiti'})).toBeVisible();
+  // Le faccette appaiono solo se supportate dai dati: non imporre il filtro
+  // «Con recapiti» quando nessun rifugio pubblicato ne dispone.
+  const sourceFilters=page.locator('.cb-explore-list .filterPanel');
+  await expect(sourceFilters).toBeVisible();
+  await expect(sourceFilters.locator('select').last()).toBeVisible();
   await selector.getByRole('tab',{name:'Sentieri'}).click();
   await expect(page).toHaveURL(/#routes$/);
   await expect(page.locator('.cb-browse-tabs a.is-active')).toHaveText('Sentieri');
@@ -252,24 +256,32 @@ test('cima: hero nella colonna sinistra e mappa nel 58% destro',async({page})=>{
   expect(mobile?.width||0).toBeGreaterThanOrEqual(388);
 });
 
-test('navbar e filtri: occupano l’intera larghezza e non hanno slot fissi',async({page})=>{
+test('navigazione senza overflow: filtri nel loro pannello, non sovrapposti alla mappa',async({page})=>{
   test.setTimeout(150_000);
   for(const width of [1024,1440]){
     await page.setViewportSize({width,height:900});
     for(const path of ['/#routes','/#map','/#rifugi','/#paesi']){
       await page.goto(path);
-      // WebKit può sostituire il nav una seconda volta durante il mount React.
-      // Misuriamo in modo atomico e attendiamo la stabilizzazione, senza
-      // interpretare boundingBox() di un nodo smontato come larghezza 0.
-      await expect.poll(async()=>page.evaluate(expectedWidth=>{
-        const selectors=['.site-header','.site-header-row','.cb-browse-bar','.cb-browse-tabs','.cb-browse-facets'];
-        const rects=selectors.map(selector=>document.querySelector(selector)?.getBoundingClientRect());
-        const tabs=document.querySelectorAll('.cb-browse-tabs > a, .cb-browse-tabs > span.is-upcoming');
-        const last=tabs.length?tabs[tabs.length-1].getBoundingClientRect():null;
-        if(rects.some(r=>!r)||!last)return false;
-        return rects.every(r=>r && r.left>=-2 && r.left<=2 && r.right>=expectedWidth-2)
-          && last.right>expectedWidth-48;
-      },width),{timeout:20000,message:'Layout navbar e tabs '+path+' a '+width+' px'}).toBe(true);
+      await expect(page.locator('.site-header')).toBeVisible({timeout:20000});
+      const nav=page.getByRole('navigation',{name:'Esplora e filtra le risorse'});
+      await expect(nav).toBeVisible({timeout:20000});
+      // Nei cataloghi geografici Esplora appartiene al rail; nella mappa
+      // centrale appartiene alla toolbar. I tab eccedenti scorrono dentro
+      // il proprio pannello, senza allargare la pagina o invadere la mappa.
+      await expect.poll(async()=>page.evaluate(()=>{
+        const header=document.querySelector('.site-header')?.getBoundingClientRect();
+        const nav=document.querySelector('.cb-browse-bar')?.getBoundingClientRect();
+        const tabs=document.querySelector('.cb-browse-tabs');
+        const leftRail=document.querySelector('.cb-explore-list')?.getBoundingClientRect();
+        const context=leftRail??document.querySelector('.map-top')?.getBoundingClientRect();
+        if(!header||!nav||!tabs||!context)return false;
+        const tolerance=3;
+        return header.left>=-tolerance&&header.right<=innerWidth+tolerance&&
+          nav.width>100&&nav.left>=context.left-tolerance&&
+          nav.right<=context.right+tolerance&&
+          tabs.getBoundingClientRect().right<=context.right+tolerance&&
+          document.documentElement.scrollWidth<=innerWidth+tolerance;
+      }),{timeout:20000,message:'Navigazione dentro il rail/toolbar '+path+' a '+width+'px'}).toBe(true);
     }
   }
 });
