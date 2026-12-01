@@ -23,3 +23,6 @@ Suite generale trasferita ai contratti effettivi della shell unica (non ai conte
 
 ## Nono commit — account, falesie community e accessibilità
 Il profilo privato usa la shell e la copertina V1, senza inventare attività o coordinate; i dati e i controlli privacy rimangono quelli esistenti. Il menu riprende la voce IL MIO BECCO della demo, con accesso nel fullscreen anche a 320/390 px e link assoluti. Modali sopra la nav flottante; permalink cime senza una mappa sottostante nascosta; dossier community delle falesie sulla stessa shell. La build del commit 5be4e044 era verde. Ultima QA da completare su questo SHA. La pulizia dei CSS di dominio e delle pagine documentali/utilità non va confusa con il ripristino di un secondo tema runtime.
+
+## Decimo commit — anteprima manuale e link account
+Sul commit d9aaed65 sono verdi indici e confronto tipografico demo, dossier geografici e cartografia. L'unico fallimento unitario (498/499) era il contratto relativo degli href account: ora asserisce l'indirizzo assoluto necessario per la navigazione da permalink. La build già usata dal job indici viene anche impacchettata come artifact cima-becco-v1-manual-preview, senza un nuovo deploy né una build duplicata. Mapbox su localhost e autenticazione non certificati da questa anteprima.

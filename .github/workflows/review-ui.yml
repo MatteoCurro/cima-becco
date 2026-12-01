@@ -129,6 +129,19 @@ jobs:
           SITE_URL: https://www.cimabecco.it
           VITE_MAPBOX_ACCESS_TOKEN: ${{ inputs.mapbox_qa && vars.CIMABECCO_MAPBOX_ACCESS_TOKEN || '' }}
         run: npm run build
+      - name: Package navigable static site for manual review
+        run: |
+          mkdir -p build/manual-preview
+          tar -czf build/manual-preview/cima-becco-v1.tar.gz -C dist .
+          printf '%s\n' 'Anteprima locale della PR, non pubblicata. Estrai il tar.gz in una cartella, entra nella cartella da Terminale ed esegui python3 -m http.server 8080. Apri http://localhost:8080/ . Mapbox con token vincolato al dominio, login e servizi esterni possono non funzionare in locale.' > build/manual-preview/LEGGIMI.txt
+      - name: Upload navigable static preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: cima-becco-v1-manual-preview
+          path: build/manual-preview/
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
       - name: Verify the bundled Playwright version and browser executables
         run: node scripts/check_playwright_container.mjs
       - name: Validate built-site home and all CimaBecco V1 indices together (Chromium/WebKit)
