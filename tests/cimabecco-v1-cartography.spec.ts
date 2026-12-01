@@ -66,6 +66,15 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/?design=cimabecco-v1');
     await expect(page.locator('#workspace.cb-tf-home')).toBeVisible({ timeout: 30_000 });
+    // The V1 dashboard must consume the VERIFIED dist projection produced after build.
+    // Previously this test used Vite dev and silently accepted a missing JSON feed.
+    const feed = await page.request.get('/data/home-editorial-v1.json');
+    expect(feed.status(), 'V1 QA must serve generated dist home projection').toBe(200);
+    const data = await feed.json() as {territories?:unknown[];policy?:string};
+    expect(data.policy).toBe('published-source-only');
+    expect(data.territories?.length).toBeGreaterThan(0);
+    await expect(page.locator('#sidebar .featuredItem').first()).toBeVisible({timeout:30_000});
+    await expect(page.locator('.editorialHero')).not.toContainText('La montagna,');
     const map = page.locator('#mapPane .cb-atlas-map-wrap[data-presentation="home"]');
     await expect(map).toBeVisible();
     const eligible = await map.getAttribute('data-dem-eligible');
