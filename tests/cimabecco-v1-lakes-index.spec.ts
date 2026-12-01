@@ -85,24 +85,15 @@ test.describe('CimaBecco V1 — un unico indice laghi senza inventare equivalenz
 
 
   for (const width of [390, 1440]) {
-    test('@dossier G2 laghi con mappa autentica, shell unica e rollback a '+width+'px', async ({page}) => {
+    test('@dossier lago G2: mappa, shell unica e classic a '+width+'px', async ({page}) => {
       test.setTimeout(110_000);
       await page.setViewportSize({width,height:900});
       await page.goto('/laghi/?design=cimabecco-v1');
       await page.locator('#cb-lake-quality').selectOption('G2');
-      const lake=page.locator('a.cbv1-row[href^="/laghi/"]').first();
+      const lake=page.locator('a.cbv1-row').first();
       await expect(lake).toBeVisible({timeout:30_000});
       const href=await lake.getAttribute('href');
-      expect(href).toMatch(new RegExp('^/laghi/[a-z0-9-]+/,async({page})=>{
-    await page.goto('/laghi/?design=cimabecco-v1');
-    await expect(page.locator('.cbv1-shell--index')).toBeVisible({timeout:30_000});
-    await page.goto('/laghi/?design=classic');
-    await expect(page.locator('.cbv1-shell')).toHaveCount(0);
-    await expect(page.locator('.cb-lake-census-toolbar #cb-lake-query')).toBeVisible();
-    await expect(page.locator('.cb-lake-census-list')).toBeVisible({timeout:30_000});
-  });
-});
-));
+      expect(href).toMatch(/^\/laghi\/[a-z0-9-]+\/$/);
       await page.goto(href+'?design=cimabecco-v1');
       const shell=page.locator('.cbv1-dossier-shell');
       await expect(shell).toHaveCount(1);
@@ -118,8 +109,7 @@ test.describe('CimaBecco V1 — un unico indice laghi senza inventare equivalenz
       await expect(page.locator('.cb-atlas-page > .site-header')).toHaveCount(1);
     });
   }
-
-  test('@dossier la preview documentale G0 conserva perimetro di fonte ma non un punto GPS inventato', async ({page}) => {
+  test('@dossier laghi G0: il censimento conserva il solo perimetro di fonte',async({page})=>{
     await page.goto('/laghi/?design=cimabecco-v1');
     await page.locator('#cb-lake-quality').selectOption('G0');
     const preview=page.locator('a.cbv1-row[href*="/laghi/censiti/"]').first();
@@ -142,4 +132,6 @@ test.describe('CimaBecco V1 — un unico indice laghi senza inventare equivalenz
     await expect(page.locator('.cb-lake-census-toolbar #cb-lake-query')).toBeVisible();
     await expect(page.locator('.cb-lake-census-list')).toBeVisible({timeout:30_000});
   });
+});
+
 });

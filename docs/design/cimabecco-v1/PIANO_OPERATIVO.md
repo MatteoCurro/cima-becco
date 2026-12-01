@@ -301,3 +301,11 @@ Ogni passo si chiude con: codice sul branch, file interessati, prova su dati rea
 - [x] `browser-v1` testa home + indici di contenuto; `browser-v1-cartography` testa cime, trekking, DEM/diagnostica; `browser-v1-dossiers` testa esclusivamente le nuove schede marcate `@dossier`.
 - [x] Ogni suite browser usa Chromium/WebKit e una build pubblicata con un solo preview-server per gruppo. Artefatti di errore con nomi diversi; nessun controllo obbligatorio viene disattivato.
 - [ ] La modifica alla CI va verificata in Actions sul commit consolidato. Lo split non certifica automaticamente il rendering del terreno Mapbox sul dominio autorizzato.
+
+
+### Prima del macro-step B/C — ripristino gate A (1/12/2026)
+
+- [x] Diagnostica run #46707126447: core e classic success; i job V1 indici e cartografia hanno fallito prima dell'esecuzione browser per file spec malformati (duplicazione test/coda, `Unterminated string constant`). Non è evidenza di un difetto visivo del prodotto.
+- [x] Ricostruiti integralmente gli ultimi tre test Playwright per ferrate, laghi e trekking, eliminando le sezioni duplicate, con matcher URL riusati dagli assert preesistenti.
+- [x] Nuovo `scripts/check_browser_spec_syntax.mjs`: TypeScript parser su tutti i file `tests/**/*.spec.ts(x)`, blocca la CI in pochi secondi prima di scaricare Chromium/WebKit.
+- [ ] Rieseguire i cinque gate sul commit che integrerà B/C; nessun merge finché ogni gate non è verde.
