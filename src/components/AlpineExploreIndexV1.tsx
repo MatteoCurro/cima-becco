@@ -75,7 +75,7 @@ export function AlpineExploreIndexV1({
       headingSlot={<span className="cbv1-index__eyebrow">ATLANTE / ESPLORAZIONE</span>}
       items={items}
       getKey={item => item.slug}
-      emptyMessage={loaded ? 'Nessun risultato. Modifica i filtri per vedere altre schede documentate.' : 'Caricamento delle schede…'}
+      emptyMessage={loaded ? `Nessun ${singular} corrisponde ai filtri. Modifica la ricerca per vedere altre schede documentate.` : 'Caricamento delle schede…'}
       resultLabel={() => loaded
         ? `${items.length.toLocaleString('it-IT')} di ${total.toLocaleString('it-IT')} ${section}`
         : 'Caricamento…'}
