@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { AtlasShell, IndexResultRow, IndexTemplate, V1Brand, V1Categories, V1FloatingNavigation } from '../cimabecco-v1';
 import { AlpineAtlasMap } from './AlpineAtlasMap';
 import { AlpinePlaceVisual } from './AlpinePlaceVisual';
@@ -46,6 +46,7 @@ export function AlpineExploreIndexV1({
   section, kind, title, description, singular, items, mapPlaces, total, loaded, filters,
   selectedPlace, onSelect, onClearSelected, onLoadMore, remaining,
 }: AlpineExploreIndexV1Props) {
+  const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
   return <AtlasShell
     layout="index"
     brand={<V1Brand />}
@@ -57,7 +58,8 @@ export function AlpineExploreIndexV1({
     railFooter={<p className="cbv1-rail__source">Schede documentate, fonti dichiarate · <a href="/fonti-e-crediti/">Fonti e crediti</a></p>}
     stage={<div className="cbv1-explore__map">
       <AlpineAtlasMap places={mapPlaces}
-        kind={kind} selected={selectedPlace} height="100%" onSelect={onSelect} initialBasemap="topo" pitch={0}/>
+        kind={kind} selected={selectedPlace} height="100%"
+        highlightedPlaceSlug={hoveredSlug} onSelect={onSelect} initialBasemap="topo" pitch={0}/>
       {selectedPlace && <aside className="cbv1-explore__preview" aria-label={'Selezionato: ' + selectedPlace.name}>
         <button type="button" className="cbv1-explore__preview-close" aria-label="Chiudi anteprima"
           onClick={onClearSelected}>×</button>
@@ -85,7 +87,8 @@ export function AlpineExploreIndexV1({
         facts={facts(place)}
         media={<AlpinePlaceVisual place={place} compact />}
         mediaCaption={place.photo ? [place.photo.author, place.photo.license].filter(Boolean).join(' · ') : undefined}
-        highlighted={selectedPlace?.slug === place.slug}
+        highlighted={selectedPlace?.slug === place.slug || hoveredSlug === place.slug}
+        onHighlight={active => setHoveredSlug(active ? place.slug : null)}
       />}
     />
     {remaining > 0 && onLoadMore && <button className="cbv1-index__more" type="button"
