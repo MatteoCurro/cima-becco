@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 
 /**
  * CimaBecco V1 MapLibre contract. Real source coordinates, no synthetic elevation
@@ -10,6 +10,18 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
     test(`indice topografico 2D e marker stabili, ${width}px`, async ({ page }) => {
       test.setTimeout(90_000);
       await page.setViewportSize({ width, height: 850 });
+      // Only tile host/path and HTTP status are kept; query parameters,
+      // including public Mapbox tokens, must never enter CI artifacts.
+      const tileReport:Array<{status:number|string;host:string;path:string}>=[];
+      const track=(url:string,status:number|string)=>{
+        try{
+          const parsed=new URL(url);
+          if(!/(?:openfreemap\.org|openmaps\.fr|arcgisonline\.com|mapbox\.com|openstreetmap\.org)$/.test(parsed.hostname))return;
+          if(tileReport.length<100)tileReport.push({status,host:parsed.hostname,path:parsed.pathname.slice(0,130)});
+        }catch{/* ignore opaque/internal requests */}
+      };
+      page.on('response',response=>track(response.url(),response.status()));
+      page.on('requestfailed',request=>track(request.url(),request.failure()?.errorText??'failed'));
       await page.goto('/?design=cimabecco-v1#rifugi');
       const map = page.locator('.cbv1-stage__media .cb-atlas-map-wrap[data-presentation="index"]');
       await expect(map).toBeVisible({ timeout: 30_000 });
@@ -38,6 +50,13 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
       if (process.env.CB_CAPTURE_CBV1_CARTO === '1') {
         mkdirSync('build/cimabecco-v1', { recursive: true });
         await page.screenshot({path:`build/cimabecco-v1/rifugi-${width}-${test.info().project.name}.png`,fullPage:true});
+        writeFileSync(`build/cimabecco-v1/tiles-${width}-${test.info().project.name}.json`,
+          JSON.stringify({source:'Playwright browser',captured:tileReport.length,
+            failed:tileReport.filter(x=>typeof x.status==='string'||x.status>=400),
+            statuses:tileReport.reduce<Record<string,number>>((acc,x)=>{
+              const key=x.host+' '+String(x.status);
+              acc[key]=(acc[key]??0)+1;return acc;
+            },{})},null,2));
       }
     });
   }
