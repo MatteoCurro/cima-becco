@@ -163,3 +163,13 @@
   .cbv1-row__media { flex-basis: 94px; min-height: 87px; }
   .cbv1-rail__source { display: none; }
 }
+
+/* CimaBecco V1 · stage veritiero per organizzazioni senza coordinate documentate. */
+.cbv1-org__stage-fallback { display:flex; flex-direction:column; justify-content:flex-end; padding:clamp(28px,5vw,86px);
+  height:100%; min-height:0; color:#f8fff8; background:
+  radial-gradient(ellipse at 75% 30%, #5b8166 0%, transparent 58%),
+  linear-gradient(160deg, #1d4d3a, #123729 80%); }
+.cbv1-org__stage-label { font: 800 12px/1.2 var(--cbv1-font-body); letter-spacing:.12em; margin-bottom:22px; }
+.cbv1-org__stage-fallback strong { font:900 clamp(42px,5vw,92px)/.93 var(--cbv1-font-display); letter-spacing:-.05em; max-width:13ch; overflow-wrap:anywhere; }
+.cbv1-org__stage-fallback p { max-width:30ch; font-size:14px; line-height:1.55; margin:24px 0 0; }
+.cbv1-org__sources { padding:24px 0; border-top:1px solid var(--cbv1-line); }
