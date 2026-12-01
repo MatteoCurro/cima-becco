@@ -136,7 +136,10 @@ La PR precedente è ancora **draft e indipendente** rispetto a CimaBecco V1; lo 
 - [x] GPX curati mantengono l'URL `routeHref`/permalink statico; community/local usano il controller originale, senza falsi URL. Tipologie `ferrata/attrezzato` inferite dal nome sono marcate *da verificare*; nessuna via OSM/SAT/PAT G0 è promossa a percorso navigabile o grado CAI.
 - [x] `MapView` conserva la geometria tracciata e il collegamento lista-hover; la nuova shell gestisce la vista espansa su azione esplicita, senza reframe a ogni hover.
 - [x] `tests/cimabecco-v1-routes-index.spec.ts` aggiunto a `review-ui.yml`: veri percorsi, ricerca, filtri, mappa persistente, 390/1440, Chromium/WebKit, rollback classic, screenshot V1.
-- [ ] **Gate:** verificare la prima CI completa di questa tranche; correggere typecheck/browser regressions prima di cime o trekking. Ispezionare gli screenshot e controllare i widget MapLibre su mobile.
+- [x] Prima suite sentieri `46657038605`: **70/72 browser verdi**, TypeScript/unit/build verdi. I due errori solo su `390px` Chromium+WebKit: `Expand map` invisibile, benché il bottone MapLibre fosse creato nel DOM. Causa: regola legacy `src/styles.css` `@media(max-width:899px){.map-expand-ctrl{display:none}}`, studiata per il toggle classic. Non era un problema dei dati né del DEM.
+- [x] Fix scoped al solo `.cbv1-route-shell` dentro `@media(max-width:730px)`: ripristinata la visibilità del controllo MapLibre esistente. `MapView`, la callback `setMapExpanded` e la camera non sono stati ricreati; il classic a 390px continua a usare `.view-toggle`.
+- [x] Test E2E aggiornato: asserisce sia la visibilità e funzionamento di `Expand map`/ `Show list` in V1 mobile senza ricreare il canvas sia l'assenza del controllo legacy nel classic mobile.
+- [ ] **Gate:** verificare CI dell'ultimo commit, il test responsive e gli screenshot post-fix; non dichiarare completo prima del run verde. Poi cime/trekking.
 - [ ] **Residuo grafico:** ripulire i filtri mobile e i vecchi override dopo confronto e conferma della resa su contenuti veri.
 - [ ] **Step successivo:** indice cime con stesso template e coordinate documentate; poi trekking/Alte Vie, tappe e dossier topo.
 
