@@ -1268,8 +1268,6 @@ function MapApp() {
             }
             setRouteFilters(next);
           }}/>
-        <RunNeedsBar whereLabel={planner.whereLabel} busy={planner.busy}
-          onPlan={planner.plan} onClear={planner.clear}/>
       </div>}
       map={<>
         <Suspense fallback={<div className="map-skeleton"><div className="map-skeleton-pulse"/></div>}>
@@ -1284,6 +1282,8 @@ function MapApp() {
           onDismiss={()=>setLocateHint(null)}/>}
       </>}
       sidebarPanel={sidebarRoute?routePanel:null}
+      headingActions={<RunNeedsBar whereLabel={planner.whereLabel} busy={planner.busy}
+        onPlan={planner.plan} onClear={planner.clear}/>}
       onSelect={openRoute} onHover={setHoveredRouteSlug} onImport={openImport}
       onShowAll={frameRoutes} pending={!routesReady}
       expanded={mapExpanded}
