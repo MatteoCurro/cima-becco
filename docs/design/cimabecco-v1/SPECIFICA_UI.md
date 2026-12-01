@@ -51,3 +51,10 @@
 2. Click/hover/focus/out e reset della copertina; nav sopra stage; filtri nel rail.
 3. Mappe 2D/3D con token e senza token, GPU e WebGL disabilitati.
 4. Typecheck, unit, CSS check, build, SEO e browser reali prima del merge.
+
+
+## Consolidamento dei CSS V1 (macro-step C)
+- Proprietario esclusivo delle regole di tema V1: `src/cimabecco-v1/cimabecco-v1.css`. Nessun nuovo override V1 in `terraFormaIntegration.css`, in `terraFormaOriginalScoped.css` o nelle schede legacy.
+- `DossierPageShell` è la cornice 50/50; `DossierTemplate` governa titolo, contenuti e moduli. Fino alla migrazione completa degli hero legacy, i medesimi token tipografici si applicano soltanto alla rail dei dossier V1.
+- Animazioni Home solo nel CSS V1, con `prefers-reduced-motion`. La fotocamera MapLibre non è una libreria di animazione parallela; `initialAtlasPitch()` governa soltanto il fotogramma iniziale.
+- Verifiche automatiche: `scripts/check_cimabecco_theme.mjs`, `scripts/check_browser_spec_syntax.mjs`, registrazione Playwright `--list` PR prima di installare browser, `verify` verde su cinque job.

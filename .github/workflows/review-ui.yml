@@ -63,8 +63,12 @@ jobs:
           python -m unittest discover -s tests -p 'test_enrich_alpine_photos.py' -v
       - name: Validate browser-test syntax before installing browsers
         run: node scripts/check_browser_spec_syntax.mjs
+      - name: Ensure Playwright specifications register without runtime errors
+        run: npx playwright test tests/cimabecco-v1-alpine-index.spec.ts tests/cimabecco-v1-ferrata-index.spec.ts tests/cimabecco-v1-lakes-index.spec.ts tests/cimabecco-v1-trekking-index.spec.ts tests/cimabecco-v1-cartography.spec.ts --project=chromium --list
       - name: CSS layout integrity (real source files)
         run: node scripts/check_css_layout.mjs
+      - name: CimaBecco V1 shared-theme ownership
+        run: node scripts/check_cimabecco_theme.mjs
       - name: TypeScript
         run: npm run typecheck
       - name: Unit tests

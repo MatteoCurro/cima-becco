@@ -325,3 +325,12 @@ Ogni passo si chiude con: codice sul branch, file interessati, prova su dati rea
 - [x] `PublicProfilePage` passa al tema solo le informazioni della proiezione Supabase `cima_public_profiles` filtrata `is_public=true`, e i soli salvataggi consentiti da `show_saved_routes`. Le query RLS non sono state modificate.
 - [x] Lo stage senza una geometria autorizzata è editoriale e dichiara che il GPS non è disponibile; non costruisce tracce di fantasia o mostra diari privati. Il classic è identico al precedente.
 - [ ] UI community di modifica/claim e archivio completo delle attività restano feature separate dal rollout grafico, non vanno simulate con dati non pubblici.
+
+
+### Macro-step C — deduplica CSS e audit PR #251 (1/12/2026)
+
+- [x] Le animazioni e gli override mobile della Home V1 sono stati trasferiti nel CSS canonico del tema. Il file storico `terraFormaOriginalScoped.css` è rimasto invariato; il bridge Terra ha mantenuto soltanto il supporto legacy.
+- [x] Titoli, capoversi, sezioni e focus su tutti i dossier V1 ereditano la stessa gerarchia di design, senza toccare classic; l'estensione delle componenti progressiva evita breaking changes.
+- [x] Nuovo controllo automatico dei token condivisi e ownership V1; enumerazione di tutti i test Playwright nuovi con `--list` prima di installare browser.
+- [x] Audit differenze PR #251 vs PR #252: cartografia DEM, progetto Home, pannelli foto-topo e layout presenti nelle versioni successive della #252; non cherry-pickare l'intera PR #251. Vedere `RECONCILIAZIONE_PR251.md`.
+- [ ] QA finale, screenshots e canary con origine Mapbox autorizzata; nessun merge finché core, classic, indici, cartografia e dossier non sono verdi sull'esatto commit.

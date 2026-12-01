@@ -26,3 +26,7 @@ Le cinque demo HTML sono versionate, consultabili senza backend e non importate 
 
 ### Regola di architettura
 Separare presentazione e dominio: `src/cimabecco-v1` contiene **solo shell, componenti puri, token e template**. Cataloghi, router, auth, MapLibre/Mapbox e API rimangono nei rispettivi moduli già esistenti. Non duplicare alcuna pipeline. Nessun contenuto privato in `public/`.
+
+
+## Audit della PR precedente
+- [Riconciliazione PR #251](RECONCILIAZIONE_PR251.md): differenze effettive e regole di integrazione selettiva.
