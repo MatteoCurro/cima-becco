@@ -200,3 +200,49 @@
   color:var(--cbv1-green); text-decoration:none; padding:7px 0 16px; }
 .cbv1-org__back:hover { color:var(--cbv1-pink); }
 .cbv1-org__back:focus-visible { outline:3px solid var(--cbv1-pink); outline-offset:3px; }
+
+/* Unico indice dei luoghi: rifugi, bivacchi e paesi. Solo adattamenti a slot. */
+.cbv1-explore__map { position:relative; isolation:isolate; width:100%; height:100%; min-height:0; overflow:hidden; }
+.cbv1-explore__map > .cb-atlas-map-wrap { width:100%; height:100%; min-height:0; }
+.cbv1-explore__map .cb-atlas-map { max-width:none; }
+.cbv1-explore__filters { display:grid; gap:12px; }
+.cbv1-explore__filters .cb-explore-list-head { display:block; padding:0; border:0; background:transparent; min-width:0; }
+.cbv1-explore__filters .cb-explore-search { display:grid; gap:6px; min-width:0; font:750 12px/1.35 var(--cbv1-font-body); }
+.cbv1-explore__filters .cb-explore-search input { display:block; width:100%; min-width:0; min-height:44px;
+  padding:7px 3px; border:0; border-bottom:2px solid var(--cbv1-green); border-radius:0;
+  background:transparent; font:500 16px var(--cbv1-font-body); }
+.cbv1-explore__filters .filterTop { display:flex; justify-content:space-between; align-items:center;
+  gap:15px; padding:0; margin:0; font:800 12px/1.2 var(--cbv1-font-body); }
+.cbv1-explore__filters .filterTop .textBtn { font:750 11px/1.2 var(--cbv1-font-body);
+  border:0; background:transparent; color:var(--cbv1-green-soft); cursor:pointer; padding:4px 0; }
+.cbv1-explore__filters .cb-browse-facets.filterPanel { display:flex; flex-wrap:wrap; align-items:flex-end; gap:9px;
+  padding:0; margin:0; border:0; box-shadow:none; background:none; width:100%; max-width:100%;
+  min-width:0; max-height:220px; overflow:auto; }
+.cbv1-explore__filters .cb-browse-facets button { cursor:pointer; flex:none; min-height:38px; border:0; border-radius:0;
+  background:#e9eee9; padding:8px 11px; color:var(--cbv1-green); font:800 12px var(--cbv1-font-body); }
+.cbv1-explore__filters .cb-browse-facets button[aria-pressed=true],
+.cbv1-explore__filters .cb-browse-facets button.cb-facet-active { background:var(--cbv1-green); color:#fff; }
+.cbv1-explore__filters .cb-browse-sort { display:grid; flex:1 1 118px; min-width:0; gap:4px;
+  font:750 12px var(--cbv1-font-body); background:transparent; border:0; padding:0; }
+.cbv1-explore__filters .cb-browse-sort select { display:block; min-height:38px; max-width:100%;
+  padding:6px 3px; background:transparent; border:0; border-bottom:2px solid var(--cbv1-green);
+  border-radius:0; font:500 13px var(--cbv1-font-body); }
+.cbv1-explore__filters .cb-browse-count { flex:1 0 100%; margin-left:0; }
+.cbv1-row__media .cb-place-visual, .cbv1-row__media .cb-place-visual img { width:100%; height:100%; min-height:92px; }
+.cbv1-row__media .cb-place-visual img { object-fit:cover; }
+.cbv1-row__media .cb-place-visual-art { min-height:92px; }
+.cbv1-explore__preview { position:absolute; z-index:12; left:clamp(16px,2vw,32px); bottom:clamp(16px,2vw,32px);
+  display:flex; flex-direction:column; gap:7px; padding:22px 47px 24px 23px;
+  background:#fcfff9; color:var(--cbv1-green); width:min(340px,calc(100% - 32px)); max-width:100%;
+  box-shadow:0 10px 35px #0e292f36; }
+.cbv1-explore__preview-eyebrow { font:850 10px/1.1 var(--cbv1-font-body); letter-spacing:.09em; }
+.cbv1-explore__preview strong { font:900 26px/1.05 var(--cbv1-font-display); letter-spacing:-.03em; overflow-wrap:anywhere; }
+.cbv1-explore__preview a { display:inline-block; color:var(--cbv1-green); font-weight:800; font-size:12px; text-decoration:underline; }
+.cbv1-explore__preview-close { position:absolute; top:10px; right:12px; width:35px; height:35px;
+  background:transparent; border:0; color:var(--cbv1-green); font:700 29px/1 var(--cbv1-font-body); cursor:pointer; }
+.cbv1-explore__source { margin:25px 0 0; max-width:55ch; color:#4c6154; font:500 12px/1.5 var(--cbv1-font-body); }
+@media(max-width:730px) {
+  .cbv1-explore__preview { left:12px; bottom:12px; padding:12px 40px 13px 15px; width:min(280px,calc(100% - 24px)); }
+  .cbv1-explore__preview strong { font-size:21px; }
+  .cbv1-explore__filters .cb-browse-facets.filterPanel { max-height:unset; overflow:visible; }
+}
