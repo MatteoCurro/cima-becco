@@ -21,11 +21,13 @@ export type OrganizationTemplateProps = {
   sections?: readonly DossierSection[];
   related?: readonly DossierLink[];
   sourceLinks?: ReactNode;
+  indexHref?: string;
+  indexLabel?: string;
 };
 
 export function OrganizationTemplate({
   kind, title, summary, logo, metrics, actions, mediaStage,
-  board, sections = [], related = [], sourceLinks,
+  board, sections = [], related = [], sourceLinks, indexHref, indexLabel,
 }: OrganizationTemplateProps) {
   const sectionName = kind === 'cai' ? 'SEZIONE CAI' : 'PALESTRA DI ARRAMPICATA';
   return (
@@ -34,6 +36,9 @@ export function OrganizationTemplate({
       brand={<V1Brand />}
       categories={<V1Categories active={kind === 'cai' ? 'sezioni-cai' : 'palestre'} />}
       floatingNavigation={<V1FloatingNavigation />}
+      railHeading={indexHref ? <a className="cbv1-org__back" href={indexHref}>
+        <span aria-hidden="true">←</span> {indexLabel ?? 'Torna all’indice'}
+      </a> : undefined}
       stage={mediaStage ?? <div className="cbv1-org__stage-fallback">
         <span className="cbv1-org__stage-label">{sectionName} / CIMA BECCO</span>
         <strong>{title}</strong>
