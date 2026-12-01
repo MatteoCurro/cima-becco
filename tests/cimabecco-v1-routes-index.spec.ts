@@ -19,6 +19,17 @@ test.describe('CimaBecco V1 · indice sentieri con unico MapView e GPX originali
       await row.hover();
       await expect(map).toHaveAttribute('data-trails-map-instance','stable');
       await expect(shell.locator('.cbv1-route__filters .categories')).toBeVisible();
+      // The reusable classic control provides both full and short labels;
+      // responsive V1 must never show both at once ("EscursioniEscursioni").
+      const full=shell.locator('.cbv1-route__filters .category-label').first();
+      const short=shell.locator('.cbv1-route__filters .category-label-short').first();
+      if(width<=730){
+        await expect(full).toBeHidden();
+        await expect(short).toBeVisible();
+      }else{
+        await expect(full).toBeVisible();
+        await expect(short).toBeHidden();
+      }
       const available=page.locator('.cbv1-route__filters .categories button:not([disabled])').first();
       await expect(available).toBeVisible();
       await available.click();
