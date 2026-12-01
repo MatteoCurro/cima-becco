@@ -37,9 +37,17 @@ test('P18 verificata compare solo nella scheda G1 del giusto lago',async({page,r
 test('la lista laghi include G1 ma non confonde i due dossier G2',async({page,request})=>{
   const data=await (await request.get('/data/atlas/natural-lake-points-g1-v1.json')).json();
   await page.goto('/laghi/');
-  await expect(page.getByRole('heading',{name:'UN NOME, UNA POSIZIONE, UNA STORIA DA COMPLETARE.'})).toBeVisible();
-  const links=page.locator('.cb-lake-g1-grid a[href*="/laghi/identificati/"]');
+  await expect(page.locator('.cbv1-index__title')).toHaveText('LAGHI.');
+  await page.locator('#cb-lake-quality').selectOption('G1');
+  const links=page.locator('a.cbv1-row[href*="/laghi/identificati/"]');
+  await expect(links.first()).toBeVisible({timeout:30000});
+  while(await page.locator('.cbv1-index__more').count()){
+    const previous=await links.count();
+    await page.locator('.cbv1-index__more').click();
+    await expect.poll(()=>links.count()).toBeGreaterThan(previous);
+  }
   await expect(links).toHaveCount(data.counts.profiles);
-  await expect(page.locator('.cb-lake-g1-grid a[href$="/lago-sorapis/"]')).toHaveCount(0);
-  await expect(page.locator('.cb-lake-g1-grid a[href$="/lago-di-landro/"]')).toHaveCount(0);
+  await expect(page.locator('a.cbv1-row[href$="/lago-sorapis/"]')).toHaveCount(0);
+  await expect(page.locator('a.cbv1-row[href$="/lago-di-landro/"]')).toHaveCount(0);
+  await expect(page.locator('.cbv1-row__eyebrow',{hasText:'G2'})).toHaveCount(0);
 });

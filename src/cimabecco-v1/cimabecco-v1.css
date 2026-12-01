@@ -360,7 +360,7 @@ html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trig
   font:800 15px/1 var(--cbv1-font-body,'DM Sans',Arial,sans-serif);
 }
 html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger::after {
-  content:'＋'; color:#e92a79; font-size:26px; font-weight:500;
+  content:'☰'; color:#eb2877; font-size:26px; font-weight:500;
 }
 html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger:hover {
   color:#e2f49b;
@@ -370,7 +370,7 @@ html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trig
 }
 /* Non sovrapporre TOPO/SAT e selettore provider al comando Esplora. */
 html.cb-cimabecco-v1 .cbv1-stage .cb-atlas-map-wrap .maplibregl-ctrl-top-right {
-  top:80px; right:clamp(8px,1vw,17px);
+  top:calc(clamp(18px,2vw,29px) + 54px + 13px); right:clamp(8px,1vw,17px);
 }
 @media(max-width:730px){
   html.cb-cimabecco-v1 .cbv1-floating-nav-root {
@@ -383,7 +383,7 @@ html.cb-cimabecco-v1 .cbv1-stage .cb-atlas-map-wrap .maplibregl-ctrl-top-right {
     font-size:13px; min-height:44px; gap:8px;
   }
   html.cb-cimabecco-v1 .cbv1-stage .cb-atlas-map-wrap .maplibregl-ctrl-top-right {
-    top:66px; right:9px;
+    top:77px; right:9px;
   }
 }
 
@@ -1000,7 +1000,7 @@ html.cb-cimabecco-v1 .cbv1-unavailable{display:block;color:#afcbbb;padding:9px 0
  .cbv1-home #weatherChip{min-width:0;max-width:185px;padding:7px;gap:5px}
  .cbv1-home .miniLegend{bottom:8px;left:10px;font-size:9px}
 }
-@media(max-width:390px){html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right>.account-menu{display:none}.cbv1-stage__mobile-brand{left:12px}}
+@media(max-width:390px){html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right>.account,html.cb-cimabecco-v1 .cbv1-floating-nav-root .cbv1-floating-divider{display:none}.cbv1-stage__mobile-brand{left:12px}}
 
 /* Demo 00 — title, description, filters, results share the same scroller. */
 .cbv1-index > .cbv1-rail__filters{padding:15px 0 19px;margin:0 0 24px;border-bottom:1px solid var(--cbv1-line);z-index:auto}
@@ -1039,3 +1039,11 @@ html.cb-cimabecco-v1 .cbv1-section-heading.cb-detail-section-heading>span{displa
 html.cb-cimabecco-v1 .cbv1-section-heading.cb-detail-section-heading h2{font:900 28px/1.1 var(--head);letter-spacing:-.055em;margin:8px 0 16px;color:var(--ink)}
 html.cb-cimabecco-v1 .cbv1-section-heading.cb-detail-section-heading>p{font:500 15px/1.7 var(--body);color:var(--muted);max-width:56ch}
 @media(max-width:730px){.cbv1-dossier__lead{font-size:17px}html.cb-cimabecco-v1 .cbv1-metrics.cb-detail-metrics{gap:7px;padding:18px 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,95px),1fr))}html.cb-cimabecco-v1 .cbv1-metrics .cbv1-metric strong{font-size:clamp(18px,5vw,25px)}html.cb-cimabecco-v1 .cbv1-metrics .cbv1-metric span{font-size:10px}}
+
+/* Demo 03: just account + divider + Explore on the map; utilities in the fullscreen menu. */
+.cbv1-floating-nav-root .cbv1-floating-divider{height:21px;width:1px;background:#60836d;flex:none}
+html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right{min-width:0;gap:0;flex-wrap:nowrap}
+html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger{white-space:nowrap;gap:0;text-transform:uppercase}
+html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger::after{content:'☰';margin-left:12px}
+.cbv1-floating-nav-root .account-btn{width:43px;max-width:43px;padding:0;min-width:0}
+@media(max-width:730px){html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger::after{margin-left:6px}}

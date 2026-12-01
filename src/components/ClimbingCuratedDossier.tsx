@@ -1,5 +1,5 @@
 import {useEffect,useMemo,useRef,useState} from 'react';
-import {DetailLayout,DetailMetrics,DetailFacts,DetailSectionHeading} from './DetailPrimitives';
+import {DetailMetrics,DetailFacts,DetailSectionHeading} from './DetailPrimitives';
 import {DossierTemplate} from '../cimabecco-v1/DossierTemplate';
 import {DossierPageShell} from '../cimabecco-v1/DossierPageShell';
 import {DetailJumpNav} from './DetailJumpNav';
@@ -414,11 +414,9 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
   const bolts=reviewedBolting!=null?String(reviewedBolting):boltingFact.value;
   useEffect(()=>{setGrade('all');setRangeScale('all');setRangeMin('');setRangeMax('');
     setSearch('');setLimit(150);setHovered(null);},[selected.id]);
-  const v1Design = typeof document !== 'undefined' &&
-    document.documentElement.classList.contains('cb-cimabecco-v1');
   const dossierEyebrow = kind+' / G1 VERIFICATO'+
     (approvedState?' · REVISIONE COMMUNITY V'+approvedState.version:'');
-  // Domain actions/metrics have one owner; classic and V1 only choose markup.
+  // Domain actions and metrics have one canonical presentation.
   const dossierActions=selected.kind==='route'?<>
     <ClimbingSetterAttribution routeId={selected.id}/>
     <div className="cb-climb-route-actions">
@@ -514,19 +512,11 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
           !heroImageBroken&&heroPhoto?'Foto-topo Commons · crediti nella galleria':
           'ILLUSTRAZIONE VETTORIALE · CIMA BECCO'}</small>
       </div>
-      {v1Design?
-        <div className="cb-climb-dossier-hero">
+      <div className="cb-climb-dossier-hero">
           <DossierTemplate eyebrow={dossierEyebrow} title={selected.name}
             summary={editorial} metrics={dossierMetrics}
             actions={dossierActions} sections={[]}/>
-        </div>:
-        <header className="cb-climb-dossier-hero">
-          <span className="cb-climb-label">{dossierEyebrow}</span>
-          <h1>{selected.name}</h1>
-          <p>{editorial}</p>
-          {dossierActions}
-          {dossierMetrics}
-        </header>}
+        </div>
       <DetailJumpNav items={[
         {id:'cb-climb-facts',label:'Dati'},
         ...(selected.kind!=='route'&&routes.length?[{id:'cb-climb-distribution',label:'Difficoltà'},
@@ -709,17 +699,11 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
         {' '}<a href="/fonti-e-crediti/">Fonti e crediti</a>.</p>
   </>);
   return <div className="cb-climb-dossier-g1">
-    {v1Design?
-      <DossierPageShell category="falesie" scrollStage backHref="/falesie/" backLabel="Tutte le falesie"
+    <DossierPageShell category="falesie" scrollStage backHref="/falesie/" backLabel="Tutte le falesie"
         stage={dossierStage} stageLabel={'Mappa e topo di '+selected.name}
         railLabel={'Dossier e vie di '+selected.name}>
         {dossierContent}
-      </DossierPageShell>:
-      <DetailLayout backHref="/falesie/" backLabel="Tutte le falesie"
-        sidebarLabel={'Mappa e topo di '+selected.name}
-        className="cb-climb-detail-layout" sidebar={dossierStage}>
-        {dossierContent}
-      </DetailLayout>}
+      </DossierPageShell>
     {authOpen&&<AuthModal onClose={()=>setAuthOpen(false)}/>}
   </div>;
 }

@@ -11,3 +11,6 @@ Filtri dopo intestazione e prima dei risultati in tutti e nove gli adapter: la p
 
 ## Quarto commit
 Intestazione editoriale `DossierHero` estratta dal DossierTemplate e riutilizzata in 12 hero di rifugi, comuni, luoghi, trekking, tappe, ferrate, laghi e passi. Tutti i contenuti e le foto già presenti restano slot; metriche, fatti e intestazioni di sezione ricevono primitive condivise. Il dossier dei passi usa finalmente la shell V1. La Bibbia registra la decisione di tema unico. **Da verificare:** rendering, responsive, test storici, componenti specialistici, dossier cime/sentieri e profili, fonti reali, CSS generali residui e parità visiva. Nessun deploy.
+
+## Sesto commit — regressioni rilevate dal primo ciclo CI
+Sul commit c676ca49: build/typecheck/unit/SEO, indici V1 e dossier geografici verdi; 24/26 test del job cartografico superati, due fallimenti sul menu desktop (larghezza/sovrapposizione). Il menu flottante segue la struttura a due azioni della demo 03 (account + Esplora); Pianifica e Carica GPX restano disponibili nel fullscreen. Due suite laghi cercavano markup classic non più attivo: aggiornati selettori e filtro qualità, preservando il controllo di tutti i G1 e dei permalink noindex G0. Rimosso anche il ramo classic dalle schede falesia/settore/via. I risultati del nuovo commit devono ancora essere verificati.

@@ -60,14 +60,16 @@ export function SiteHeader({ center = <SiteSearch />, sticky = false, floating =
         {!floating && <div className="site-header-left"><Wordmark /></div>}
         <div className="site-header-center">{center}</div>
         <div className="site-header-right">
+          {floating&&COMMUNITY_ACCOUNTS_READY&&<AccountMenu />}
+          {floating&&COMMUNITY_ACCOUNTS_READY&&<span className="cbv1-floating-divider" aria-hidden="true"/>}
           <button type="button" className="site-header-cta cb-explore-trigger" ref={triggerRef} aria-controls="cb-explore-menu" aria-expanded={exploreOpen} onClick={() => setExploreOpen(v => !v)}><FaIcon name="compass" size={14}/> Esplora</button>
-          <a className="site-header-cta cb-plan-link" href="/#pianifica" aria-label="Pianifica un percorso"><FaIcon name="route" size={14}/> Pianifica</a>
+          {!floating&&<><a className="site-header-cta cb-plan-link" href="/#pianifica" aria-label="Pianifica un percorso"><FaIcon name="route" size={14}/> Pianifica</a>
           <a className="site-header-cta" href="/#import" onClick={openImportHere} aria-label="Carica GPX" data-tip="Carica GPX">
             <FaIcon name="arrow-up-right-from-square" size={14}/>
             <span className="site-header-cta-label" aria-hidden="true">Carica GPX</span>
           </a>
           <HeaderControls />
-          {COMMUNITY_ACCOUNTS_READY && <AccountMenu />}
+          {COMMUNITY_ACCOUNTS_READY && <AccountMenu />}</>}
         </div>
       </div>
       {exploreOpen && (
@@ -94,6 +96,7 @@ export function SiteHeader({ center = <SiteSearch />, sticky = false, floating =
                 <a href="/" onClick={()=>setExploreOpen(false)}>Scopri la zona di oggi <span aria-hidden="true">↗</span></a>
                 <p>Un territorio diverso ogni giorno. Le connessioni sono quelle documentate nell'Atlante.</p>
                 <a href="/#pianifica" onClick={()=>setExploreOpen(false)}>Pianifica un percorso <span aria-hidden="true">↗</span></a>
+                <a href="/#import" onClick={event=>{setExploreOpen(false);openImportHere(event);}}>Carica GPX <span aria-hidden="true">↗</span></a>
               </section>
             </div>
           </div>

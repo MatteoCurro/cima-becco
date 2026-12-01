@@ -29,8 +29,9 @@ test('source index links to a real documentary page; unverified titles never get
   const nonames=data.records.filter((x:{previewSlug:string|null})=>!x.previewSlug);
   expect(nonames.length).toBeGreaterThan(0);
   await page.goto('/laghi/');
-  const first=page.locator('.cb-lake-source-rows a[href*="/laghi/censiti/"]').first();
-  await expect(first).toBeVisible();
+  await page.locator('#cb-lake-quality').selectOption('G0');
+  const first=page.locator('a.cbv1-row[href*="/laghi/censiti/"]').first();
+  await expect(first).toBeVisible({timeout:30000});
   const href=await first.getAttribute('href');
   await first.click();
   await expect(page).toHaveURL(/\/laghi\/censiti\/[a-z0-9-]+\/?$/);
