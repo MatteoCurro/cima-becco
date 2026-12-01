@@ -66,12 +66,13 @@ test.describe('CimaBecco V1 — un unico indice sui cataloghi reali', () => {
       await expect(shell.locator('#cb-place-map .cb-atlas-map')).toBeVisible({timeout:30_000});
       await expect(shell.locator('a.cbv1-dossier__back')).toHaveAttribute('href','/#'+section.hash);
       await expect(page.locator('.cb-location-body')).toHaveCount(0);
-      await expect(page.locator('.cb-atlas-page > .site-header')).toHaveCount(0);
+      await expect(page.locator('.cb-explore-page > .site-header')).toHaveCount(0);
+      await expect(page.locator('.cbv1-floating-nav-root .site-header')).toHaveCount(1);
       expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(3);
       await page.goto(href+'?design=classic');
       await expect(page.locator('.cbv1-dossier-shell')).toHaveCount(0);
       await expect(page.locator('.cb-location-body')).toHaveCount(1);
-      await expect(page.locator('.cb-atlas-page > .site-header')).toHaveCount(1);
+      await expect(page.locator('.cb-explore-page > .site-header')).toHaveCount(1);
     });
   }
 

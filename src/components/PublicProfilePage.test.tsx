@@ -111,7 +111,9 @@ describe('public profile privacy', () => {
     await screen.findByRole('heading', { name: 'rocky' });
     expect(view.container.querySelector('.cbv1-dossier-shell')).toBeTruthy();
     expect(view.container.querySelector('.cbv1-profile__stage')).toBeTruthy();
-    expect(mock.from).toHaveBeenCalledTimes(1);
+    // React may re-run the effect in StrictMode; only the allowed table matters.
+    expect(mock.from.mock.calls.length).toBeGreaterThanOrEqual(1);
+    expect(mock.from.mock.calls.every(([table]) => table === 'cima_public_profiles')).toBe(true);
     expect(mock.from).not.toHaveBeenCalledWith('cima_public_saved_routes');
     expect(mock.fetchCommunityRoutes).not.toHaveBeenCalled();
   });

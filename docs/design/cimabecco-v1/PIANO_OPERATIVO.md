@@ -337,3 +337,12 @@ Ogni passo si chiude con: codice sul branch, file interessati, prova su dati rea
 
 - [x] Deduplicata la definizione dei token nel popup mappa V1: vengono ereditati dall'elemento `html.cb-cimabecco-v1` come ogni altro componente del tema. Il controllo CSS verifica che ci sia una sola definizione per token.
 - [x] Test privacy V1: la scheda pubblica renderizza la shell condivisa, ma non legge `cima_public_saved_routes` quando `show_saved_routes=false`.
+
+
+### Rientro da QA B/C — fix due gate (1/12/2026)
+
+- [x] Run #46710784487: indici V1, cartografia Cime/Trekking/DEM e classic tutti verdi. 12/16 browser dossier superati, 498/499 test unit verdi.
+- [x] I quattro fallimenti dossier sono tutti sul controllo dell'header classic dopo rollback. La scheda rifugio/bivacco canonica usa `AlpineExplorePage`, non `AlpineAtlasPage`: cambiato il test al selettore reale `.cb-explore-page > .site-header`, e corretto il difetto sottostante, ossia la doppia navigazione V1 (header classic e menu floating).
+- [x] `AlpineExplorePage` sopprime header/footer esterni soltanto nel dossier V1 e mantiene il `SiteHeader` classico sulla scheda classic: niente salto o layer duplicati.
+- [x] Il test unit `PublicProfilePage` ora verifica che ogni lettura sia solo nella proiezione autorizzata (`cima_public_profiles`) anziché imporre un conteggio di invocazioni di React, il quale può variare in StrictMode.
+- [ ] Gate aggiornato da eseguire sul nuovo SHA prima del merge. QA Mapbox dal dominio autorizzato ancora aperto.
