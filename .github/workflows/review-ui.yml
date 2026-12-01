@@ -107,6 +107,7 @@ jobs:
           tests/cimabecco-v1-lakes-index.spec.ts
           tests/cimabecco-v1-routes-index.spec.ts
           tests/cimabecco-v1-summits-index.spec.ts
+          tests/cimabecco-v1-trekking-index.spec.ts
           tests/cimabecco-v1-cartography.spec.ts
           --project=chromium --project=webkit
       # Old G0 source dossier tests target a source-only view retired from public/dist.
