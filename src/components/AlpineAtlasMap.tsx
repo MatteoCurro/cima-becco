@@ -178,8 +178,8 @@ function navigateToFrame(map:MapLibreMap,frame:AtlasCameraFrame,resetZoom=false)
 }
 export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,contextualPoints=NO_NATURAL_POINTS,illustrativeRegions=NO_SECTOR_REGIONS,climbingApproaches=NO_CLIMBING_APPROACHES,naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,maxFitNaturalZoom=14,initialPointZoom=13,onNaturalSelect,onNaturalHover,onCoordinatePick,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=NO_WATER,selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap:requestedBasemap,pitch:requestedPitch,onCameraSettled,highlightedNaturalSlug=null,highlightedPlaceSlug=null,presentation='index',naturalPreviewHref,routePreviewHref}:Props) {
   const v1=typeof document!=='undefined'&&document.documentElement.classList.contains('cb-cimabecco-v1');
-  const initialBasemap=requestedBasemap??(presentation==='index'?'topo':preferredBasemap());
-  const initialProvider=preferredTileProvider(presentation==='home'&&hasMapboxTiles?'mapbox':'openfreemap');
+  const initialBasemap=requestedBasemap??(v1&&presentation==='index'?'topo':preferredBasemap());
+  const initialProvider=preferredTileProvider(v1?(presentation==='home'&&hasMapboxTiles?'mapbox':'openfreemap'):undefined);
   const pitch=presentation==='index'||!hasMapboxTiles ? 0
     : requestedPitch??(presentation==='detail'?48:0);
   const [detail3d,setDetail3d]=useState(true);
@@ -275,8 +275,8 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
       if(/GPUInitializationError|WebGL/i.test(reason))setWebglFailed(true);
     });
     map.addControl(new MountainBasemapControl(initialBasemap,initialProvider),'top-right');
-    map.addControl(new NavigationControl({showCompass:presentation!=='index'}),'bottom-right');
-    if(presentation==='index'){
+    map.addControl(new NavigationControl({showCompass:v1&&presentation!=='index'}),'bottom-right');
+    if(v1&&presentation==='index'){
       map.dragRotate.disable();
       map.touchZoomRotate.disableRotation();
     }
@@ -794,7 +794,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
   const fallbackUrl='https://www.openstreetmap.org/export/embed.html?'+new URLSearchParams({
     bbox:fallbackBbox,layer:'mapnik',marker:fallbackLat+','+fallbackLng,
   }).toString();
-  return <div className="cb-atlas-map-wrap" data-coordinate-pick={Boolean(onCoordinatePick)} data-route-cursor={hoverPoint?hoverPoint.join(","):"none"} data-cursor-ready={ready&&onRouteHover?"true":"false"}>
+  return <div className="cb-atlas-map-wrap" data-presentation={presentation} data-dem-eligible={hasMapboxTiles} data-coordinate-pick={Boolean(onCoordinatePick)} data-route-cursor={hoverPoint?hoverPoint.join(","):"none"} data-cursor-ready={ready&&onRouteHover?"true":"false"}>
     <div className="cb-map-layer-switches" role="group" aria-label="Controlli della mappa">
       {presentation==='detail'&&hasMapboxTiles&&<button type="button"
         aria-label={detail3d?'Passa alla vista 2D zenitale':'Attiva rilievo 3D'}
