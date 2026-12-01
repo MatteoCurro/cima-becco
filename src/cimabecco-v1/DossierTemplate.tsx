@@ -21,24 +21,35 @@ export type DossierTemplateProps = {
   related?: readonly DossierLink[];
 };
 
+/** One editorial hero for every kind, with optional verified media and domain slots. */
+export function DossierHero({ eyebrow, title, summary, identityMedia, metrics, actions, children, media }: {
+  eyebrow?: ReactNode; title: ReactNode; summary?: ReactNode; identityMedia?: ReactNode;
+  metrics?: ReactNode; actions?: ReactNode; children?: ReactNode; media?: ReactNode;
+}) {
+  return <header className="cbv1-dossier__header">
+    {eyebrow && <div className="cbv1-dossier__eyebrow">{eyebrow}</div>}
+    <div className="cbv1-dossier__identity">
+      <div className="cbv1-dossier__intro">
+        <h1 className="cbv1-dossier__title">{title}</h1>
+        {summary && <div className="cbv1-dossier__summary">{summary}</div>}
+      </div>
+      {identityMedia && <div className="cbv1-dossier__identity-media">{identityMedia}</div>}
+    </div>
+    {children && <div className="cbv1-dossier__intro-content">{children}</div>}
+    {metrics && <div className="cbv1-dossier__metrics">{metrics}</div>}
+    {actions && <div className="cbv1-dossier__actions">{actions}</div>}
+    {media && <div className="cbv1-dossier__media">{media}</div>}
+  </header>;
+}
+
 export function DossierTemplate({
   eyebrow, title, summary, identityMedia, metrics,
   actions, sections, related = [],
 }: DossierTemplateProps) {
   return (
     <article className="cbv1-dossier">
-      <header className="cbv1-dossier__header">
-        {eyebrow && <span className="cbv1-dossier__eyebrow">{eyebrow}</span>}
-        <div className="cbv1-dossier__identity">
-          <div className="cbv1-dossier__intro">
-            <h1 className="cbv1-dossier__title">{title}</h1>
-            {summary && <div className="cbv1-dossier__summary">{summary}</div>}
-          </div>
-          {identityMedia && <div className="cbv1-dossier__identity-media">{identityMedia}</div>}
-        </div>
-        {metrics && <div className="cbv1-dossier__metrics">{metrics}</div>}
-        {actions && <div className="cbv1-dossier__actions">{actions}</div>}
-      </header>
+      <DossierHero eyebrow={eyebrow} title={title} summary={summary}
+        identityMedia={identityMedia} metrics={metrics} actions={actions}/>
       {sections.map((section) => (
         <section key={section.id} id={section.id} className="cbv1-dossier__section">
           {section.eyebrow && <span className="cbv1-dossier__eyebrow">{section.eyebrow}</span>}

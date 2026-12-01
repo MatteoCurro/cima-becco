@@ -1,3 +1,4 @@
+import { DossierHero } from '../cimabecco-v1/DossierTemplate';
 import {useEffect,useMemo,useState} from 'react';
 import type {Route} from '../types';
 import type {AlpinePlace} from '../lib/alpinePlaces';
@@ -94,14 +95,16 @@ function LakeDetail({feature}:{feature:NaturalLake}){
         selectedWaterSlug={waterSlug} onWaterSelect={setWaterSlug}
         height="100%" caption={'Perimetro cartografico di '+feature.name}/>
     </section>}>
-    <header className="cb-location-hero">
-      <div className="cb-location-hero-copy">
-        <span className="cb-atlas-kind">{naturalLakeLabel(feature).toUpperCase()}</span>
-        <h1>{feature.name}</h1>
+    <DossierHero eyebrow={<><span className="cb-atlas-kind">{naturalLakeLabel(feature).toUpperCase()}</span></>} title={feature.name}
+        media={<><figure className="cb-location-hero-media">
+        {photo?.url&&<img src={photo.url} loading="eager" decoding="async"
+          alt={'Fotografia documentata associata a '+feature.name}/>}
+        <figcaption>{photo?.caption||'Fotografia associata al lago tramite Wikidata'}</figcaption>
+      </figure></>}>
         {Boolean(feature.localNames?.length)&&<p className="cb-location-muted-note">
           Noto anche come {feature.localNames!.slice(0,4).map(x=>x.value).join(' · ')}
         </p>}
-        <p className="cb-location-lead">{feature.shortSummary||wikipedia.slice(0,180)}</p>
+        <p className="cbv1-dossier__lead">{feature.shortSummary||wikipedia.slice(0,180)}</p>
         <DetailMetrics label="Dati essenziali dello specchio d'acqua" items={[
           {label:reported.method==='estimated'?'Quota · stima DEM GeoNames':'Quota · GeoNames',
             value:meters(Number(reported.value))},
@@ -112,13 +115,7 @@ function LakeDetail({feature}:{feature:NaturalLake}){
           <button type="button" className="cb-location-action-primary"
             onClick={()=>scrollToDetailSection('cb-lake-map')}>ESPLORA IL PERIMETRO</button>
         </div>
-      </div>
-      <figure className="cb-location-hero-media">
-        {photo?.url&&<img src={photo.url} loading="eager" decoding="async"
-          alt={'Fotografia documentata associata a '+feature.name}/>}
-        <figcaption>{photo?.caption||'Fotografia associata al lago tramite Wikidata'}</figcaption>
-      </figure>
-    </header>
+      </DossierHero>
     <DetailJumpNav items={[
       {id:'cb-lake-data',label:'Dati',icon:'compass'},
       {id:'cb-lake-about',label:'Il lago',icon:'mountain'},
@@ -229,14 +226,16 @@ function AgencyLakeSourceDetail({source}:{source:LakeSourceCensusRecord}){
         naturalPolygons={poly} selectedPolygonSlug={source.sourceKey}
         height="100%" caption={'Perimetro WFS di '+lakeSourceLabel(source)}/>
     </section>}>
-    <header className="cb-location-hero cb-lake-preview-hero">
-      <div className="cb-location-hero-copy">
-        <span className="cb-atlas-kind">SCHEDA DI CENSIMENTO · G0 / NON INDICIZZATA</span>
-        <h1>{lakeSourceLabel(source)}</h1>
+    <DossierHero eyebrow={<><span className="cb-atlas-kind">SCHEDA DI CENSIMENTO · G0 / NON INDICIZZATA</span></>} title={lakeSourceLabel(source)}
+        media={<><div className="cb-lake-preview-topo" aria-label="Fotografia non ancora verificata">
+        <span aria-hidden="true">≈</span>
+        <strong>PAESAGGIO IN VERIFICA.</strong>
+        <small>Una fotografia appare soltanto dopo una verifica del soggetto e della licenza.</small>
+      </div></>}>
         {aliases.length>0&&<p className="cb-location-muted-note">
           {aliases.map(n=>n.name+' ('+n.lang+')').join(' · ')}
         </p>}
-        <p className="cb-location-lead">
+        <p className="cbv1-dossier__lead">
           {lakeSourceProvider(source.provider)}
           {source.municipalityReported?' · Comune riportato: '+source.municipalityReported:''}.
           {' '}Informazioni e perimetro cartografico disponibili; l’identità fra archivi è ancora in verifica.
@@ -246,13 +245,7 @@ function AgencyLakeSourceDetail({source}:{source:LakeSourceCensusRecord}){
           <button type="button" className="cb-location-action-primary"
             onClick={()=>scrollToDetailSection('cb-lake-source-map')}>ESPLORA IL CONTORNO</button>
         </div>
-      </div>
-      <div className="cb-lake-preview-topo" aria-label="Fotografia non ancora verificata">
-        <span aria-hidden="true">≈</span>
-        <strong>PAESAGGIO IN VERIFICA.</strong>
-        <small>Una fotografia appare soltanto dopo una verifica del soggetto e della licenza.</small>
-      </div>
-    </header>
+      </DossierHero>
     <section id="cb-lake-source-facts" className="cb-detail-group cb-location-section">
       <DetailSectionHeading kicker="INVENTARIO · DATO SORGENTE" title="Quello che sappiamo."/>
       <div className="cb-lake-source-fact-list">
@@ -339,24 +332,8 @@ function IdentifiedLakeDetail({feature}:{feature:LakeIdentifiedG1}){
         caption={feature.geo.area?'Perimetro OSM associato con identità verificata':
           'Punto geografico verificato GeoNames e Wikidata; contorno non disponibile'}/>
     </section>}>
-    <header className="cb-location-hero cb-lake-preview-hero">
-      <div className="cb-location-hero-copy">
-        <span className="cb-atlas-kind">LAGO IDENTIFICATO · G1 / NON INDICIZZATO</span>
-        <h1>{display}</h1>
-        {altNames.length>0&&<p className="cb-location-muted-note">
-          Noto anche come {altNames.join(' · ')}
-        </p>}
-        <p className="cb-location-lead">{summary?.slice(0,240)||
-          'Il lago ha un’identità geografica verificata tramite GeoNames e Wikidata. La scheda si arricchisce con informazioni ulteriori quando documentate.'}</p>
-        <DetailMetrics label="Dati geografici verificati" items={facts}/>
-        <div className="cb-location-actions">
-          <button className="cb-location-action-primary" type="button"
-            onClick={()=>scrollToDetailSection('cb-lake-g1-map')}>
-            {feature.geo.area?'ESPLORA IL PERIMETRO':'VEDI LA POSIZIONE'}
-          </button>
-        </div>
-      </div>
-      {photo?
+    <DossierHero eyebrow={<><span className="cb-atlas-kind">LAGO IDENTIFICATO · G1 / NON INDICIZZATO</span></>} title={display}
+        media={<>{photo?
         <figure className="cb-location-hero-media">
           <img src={photo.url} alt={'Fotografia documentata associata a '+display}
             loading="eager" decoding="async"/>
@@ -366,8 +343,20 @@ function IdentifiedLakeDetail({feature}:{feature:LakeIdentifiedG1}){
           <span aria-hidden="true">≈</span>
           <strong>UN LAGO. NON UNA FOTO A CASO.</strong>
           <small>Le immagini vengono aggiunte solo dopo la verifica del soggetto e dei diritti.</small>
-        </div>}
-    </header>
+        </div>}</>}>
+        {altNames.length>0&&<p className="cb-location-muted-note">
+          Noto anche come {altNames.join(' · ')}
+        </p>}
+        <p className="cbv1-dossier__lead">{summary?.slice(0,240)||
+          'Il lago ha un’identità geografica verificata tramite GeoNames e Wikidata. La scheda si arricchisce con informazioni ulteriori quando documentate.'}</p>
+        <DetailMetrics label="Dati geografici verificati" items={facts}/>
+        <div className="cb-location-actions">
+          <button className="cb-location-action-primary" type="button"
+            onClick={()=>scrollToDetailSection('cb-lake-g1-map')}>
+            {feature.geo.area?'ESPLORA IL PERIMETRO':'VEDI LA POSIZIONE'}
+          </button>
+        </div>
+      </DossierHero>
     {summary&&<section className="cb-detail-group cb-location-section">
       <DetailSectionHeading kicker="TERRITORIO / TESTO DOCUMENTATO" title="Paesaggio e territorio."/>
       <p>{summary}</p>

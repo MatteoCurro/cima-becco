@@ -8,3 +8,6 @@ Primo commit: rimozione dei due CSS Terra Forma e del bootstrap con preferenze t
 
 ## Secondo e terzo commit
 Filtri dopo intestazione e prima dei risultati in tutti e nove gli adapter: la posizione è una proprietà di IndexTemplate, non di categoria. Caricati i font Archivo e DM Sans effettivi dall'URL del laboratorio. I vecchi parametri URL sono verificati come inerti nei test dedicati; ricerca globale disponibile nell'overlay per non perdere la funzione precedente. La suite generale dei vecchi layout resta da riallineare prima del merge. Gli screenshot e le misure sono da eseguire, non risultati già ottenuti.
+
+## Quarto commit
+Intestazione editoriale `DossierHero` estratta dal DossierTemplate e riutilizzata in 12 hero di rifugi, comuni, luoghi, trekking, tappe, ferrate, laghi e passi. Tutti i contenuti e le foto già presenti restano slot; metriche, fatti e intestazioni di sezione ricevono primitive condivise. Il dossier dei passi usa finalmente la shell V1. La Bibbia registra la decisione di tema unico. **Da verificare:** rendering, responsive, test storici, componenti specialistici, dossier cime/sentieri e profili, fonti reali, CSS generali residui e parità visiva. Nessun deploy.

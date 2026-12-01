@@ -29,7 +29,7 @@
 - Curve di livello: layer vettoriale `mapbox.mapbox-terrain-v2`, `source-layer: contour`, proprietà sorgente `ele` espressa in metri. Solo se token `pk.` disponibile, stile V1 attivo e mappa in modalità topo. Nessuna interpolazione da quote di rifugi.
 - 3D: `mapbox.mapbox-terrain-dem-v1` in `raster-dem` e `setTerrain` soltanto quando disponibile; 2D sempre ripristinabile. `chooseClearTerrainBearing` è una stima della visuale su campioni reali, non un rilievo/visibilità certificata.
 - Home: `presentation=home`, GPX originario non sintetizzato; preview solo se il controller fornisce un percorso di scheda interno verificato. Dossier `presentation=detail` soltanto V1; indici `presentation=index`, 2D e nord in alto.
-- Classic non cambia provider di default, inquadratura e comportamento; CimaBecco V1 si attiva con `?design=cimabecco-v1`, rollback `?design=classic`.
+- CimaBecco V1 è l’unica presentazione runtime. I temi precedenti sono recuperabili solo da Git; i parametri storici non modificano il tema.
 - Hover listato → marker usa i layer già montati `cbv1-alpine-hover` / `cb-atlas-natural-focused`, non ricrea il canvas né aggiorna la camera; i click di selezione e «Inquadra» sono espliciti.
 - QA: `src/map/terrainCamera.test.ts`, `tests/cimabecco-v1-cartography.spec.ts`, Chromium/WebKit 390/1440, screenshot in `build/cimabecco-v1/`; mai affermare che le tile esterne funzionino prima di prova visiva e di rete.
 - Riferimenti tecnici ufficiali: https://docs.mapbox.com/data/tilesets/reference/mapbox-terrain-v2/ e https://maplibre.org/maplibre-gl-js/docs/API/classes/Map/.
@@ -55,6 +55,9 @@
 
 ## Consolidamento dei CSS V1 (macro-step C)
 - Proprietario esclusivo delle regole di tema V1: `src/cimabecco-v1/cimabecco-v1.css`. Nessun nuovo override V1 in `terraFormaIntegration.css`, in `terraFormaOriginalScoped.css` o nelle schede legacy.
-- `DossierPageShell` è la cornice 50/50; `DossierTemplate` governa titolo, contenuti e moduli. Fino alla migrazione completa degli hero legacy, i medesimi token tipografici si applicano soltanto alla rail dei dossier V1.
+- `DossierPageShell` è la cornice 50/50; `DossierTemplate` governa titolo, contenuti e moduli. `DossierHero` è l’unica intestazione editoriale condivisa da dossier e template; i contenuti specialistici sono slot, non alternative di layout.
 - Animazioni Home solo nel CSS V1, con `prefers-reduced-motion`. La fotocamera MapLibre non è una libreria di animazione parallela; `initialAtlasPitch()` governa soltanto il fotogramma iniziale.
 - Verifiche automatiche: `scripts/check_cimabecco_theme.mjs`, `scripts/check_browser_spec_syntax.mjs`, registrazione Playwright `--list` PR prima di installare browser, `verify` verde su cinque job.
+
+## Decisione di sostituzione integrale (1/12/2026)
+La specifica runtime precedente è superata. Le cinque demo sono la fonte grafica vincolante. Il ramo di lavoro #255 è draft fino al confronto browser e alla chiusura dell'issue #254. Nessun recupero di CSS Terra Forma; classic soltanto nello storico Git.

@@ -1,3 +1,4 @@
+import { DossierHero } from '../cimabecco-v1/DossierTemplate';
 import { useEffect, useMemo, useState } from 'react';
 import type { Route } from '../types';
 import { SiteFooter, SiteHeader } from './SiteChrome';
@@ -283,12 +284,14 @@ export function PlaceDetail({ place, onBack }: { place: AlpinePlace; onBack: str
         loadingRoutes={loading} nearbyPlaces={nearbyPlaces} water={water}
         selectedWaterSlug={selectedWaterSlug}
         onWaterSelect={slug=>{setSelectedWaterSlug(slug);scrollToDetailSection('cb-place-map');}}/> : <>
-    <header className="cb-location-hero">
-      <div className="cb-location-hero-copy">
-        <PlaceBadge place={place}/>
-        <h1>{place.name}</h1>
+    <DossierHero eyebrow={<><PlaceBadge place={place}/></>} title={place.name}
+        media={<><figure className="cb-location-hero-media">
+        <AlpinePlaceVisual key={place.slug} place={place}/>
+        <div className="cb-location-avatar">{place.logo?<img src={place.logo.url} alt={'Logo ufficiale di '+place.name}/>:<AlpinePlaceIcon kind={place.kind} size={39}/>}</div>
+        <figcaption>{place.photo?'Fotografia del luogo':'Rappresentazione topografica: fotografia del luogo non disponibile'}</figcaption>
+      </figure></>}>
         {municipality&&Boolean(place.aliases?.length)&&<p className="cb-location-muted-note">Noto anche come {(place.aliases||[]).map(a=>a.value).join(' · ')}</p>}
-        <p className="cb-location-lead">{place.shortSummary || placeLine}</p>
+        <p className="cbv1-dossier__lead">{place.shortSummary || placeLine}</p>
         {place.kind==='borgo'&&place.description&&<p className="cb-location-story">{place.description}</p>}
         {isCensusSettlement&&verifiedParent&&<p className="cb-location-muted-note">Località del <a href={`${import.meta.env.BASE_URL}comuni/${encodeURIComponent(verifiedParent.target.slug||'')}/`}>Comune di {verifiedParent.target.name}</a> · classificazione ISTAT 2021</p>}
 
@@ -315,14 +318,7 @@ export function PlaceDetail({ place, onBack }: { place: AlpinePlace; onBack: str
           {place.phone&&<a href={'tel:'+place.phone.replace(/[^+\d]/g,'')}>CHIAMA</a>}
           {place.email&&<a href={'mailto:'+place.email}>SCRIVI</a>}
         </div>
-        
-      </div>
-      <figure className="cb-location-hero-media">
-        <AlpinePlaceVisual key={place.slug} place={place}/>
-        <div className="cb-location-avatar">{place.logo?<img src={place.logo.url} alt={'Logo ufficiale di '+place.name}/>:<AlpinePlaceIcon kind={place.kind} size={39}/>}</div>
-        <figcaption>{place.photo?'Fotografia del luogo':'Rappresentazione topografica: fotografia del luogo non disponibile'}</figcaption>
-      </figure>
-    </header>
+      </DossierHero>
     <DetailJumpNav items={[
       {id:"cb-place-essential",label:"Dati",icon:"compass"},
       ...(hasContactInfo?[{id:"cb-place-contacts",label:"Contatti",icon:"house" as const}]:[]),
@@ -467,12 +463,9 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
       <p className="cb-location-muted-note">La presenza di un rifugio nella guida non conferma apertura, disponibilità dei letti o possibilità di prenotazione.</p>
     </section></div>}
   >
-    <header className="cb-location-hero">
-      <figure className="cb-trek-hero-art" aria-label="Illustrazione topografica, non fotografia della tappa"><span>{isVariant?'VARIANTE':'TAPPA'} {ordinal}</span></figure>
-      <div className="cb-location-hero-copy">
-        <span className="cb-atlas-kind cb-atlas-kind--trek">{isVariant?'VARIANTE DOCUMENTATA':'TAPPA DOCUMENTATA'} · {stage.sourceStageId}</span>
-        <h1>{stage.title}</h1>
-        <p className="cb-location-lead">{stage.from&&stage.to?stage.from+' → '+stage.to:trek.title}</p>
+    <DossierHero eyebrow={<><span className="cb-atlas-kind cb-atlas-kind--trek">{isVariant?'VARIANTE DOCUMENTATA':'TAPPA DOCUMENTATA'} · {stage.sourceStageId}</span></>} title={stage.title}
+        media={<><figure className="cb-trek-hero-art" aria-label="Illustrazione topografica, non fotografia della tappa"><span>{isVariant?'VARIANTE':'TAPPA'} {ordinal}</span></figure></>}>
+        <p className="cbv1-dossier__lead">{stage.from&&stage.to?stage.from+' → '+stage.to:trek.title}</p>
         <p className="cb-location-story">{stage.editorial?.description??'Dati in aggiornamento: consulta la fonte originale.'}</p>
         <DetailMetrics label="Dati della tappa" items={[
           ...(typeof stage.reportedDistanceKm==='number'?[{label:'Distanza riportata dalla fonte',value:stage.reportedDistanceKm+' km'}]:[]),
@@ -487,8 +480,7 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
         {lengthUnknown&&<p className="cb-location-muted-note">La lunghezza della singola tappa non è stata calcolata: il link GPX rimanda alla traccia ufficiale, senza inventare chilometri.</p>}
         {stage.editorial?.sourceDiscrepancy&&<p className="cb-location-alert">Indicazione della fonte: {stage.editorial.sourceDiscrepancy}</p>}
         <p className="cb-location-alert">Tempi e difficoltà appartengono alla fonte indicata e non attestano condizioni attuali. Verifica chiusure, meteo, acqua e appoggi prima di partire.</p>
-      </div>
-    </header>
+      </DossierHero>
     <DetailJumpNav items={[
       {id:'cb-trek-stage-passages',label:'Passaggi',icon:'route'},
       {id:'cb-trek-stage-planning',label:'Organizzazione',icon:'compass'},
@@ -570,12 +562,9 @@ function TrekDetail({ trek, onBack }: { trek: TrekProject; onBack: string }) {
         <div className="cb-trek-empty-map">{loading?'Caricamento delle tracce…':'Nessuna traccia disponibile per questa anteprima.'}</div>}
     </section>}
   >
-        <header className="cb-location-hero">
-          <figure className="cb-trek-hero-art" aria-label="Illustrazione topografica; fotografia del trekking non disponibile"><span>ALTE VIE / TREKKING</span></figure>
-          <div className="cb-location-hero-copy">
-            <span className="cb-atlas-kind cb-atlas-kind--trek">TREKKING A TAPPE</span>
-            <h1>{trek.title}</h1>
-            <p className="cb-location-lead">{trek.slogan}</p>
+        <DossierHero eyebrow={<><span className="cb-atlas-kind cb-atlas-kind--trek">TREKKING A TAPPE</span></>} title={trek.title}
+        media={<><figure className="cb-trek-hero-art" aria-label="Illustrazione topografica; fotografia del trekking non disponibile"><span>ALTE VIE / TREKKING</span></figure></>}>
+        <p className="cbv1-dossier__lead">{trek.slogan}</p>
             <p className="cb-location-story">{trek.description}</p>
             {trek.editorial?.planning&&<p className="cb-location-story">{trek.editorial.planning}</p>}
             <AtlasDossierBlocks record={trek.atlas ?? {}} placement="alerts"/>
@@ -596,8 +585,7 @@ function TrekDetail({ trek, onBack }: { trek: TrekProject; onBack: string }) {
             {trek.sourceContext==='iniziativa_storica_2022_2023'&&
               <p className="cb-location-muted-note">Itinerario documentato come iniziativa storica SAT: non è indicazione di un trekking attualmente attivo.</p>}
             <p className="cb-location-alert">Le metriche e le tappe sono riportate dalla fonte indicata. Le relazioni OSM candidate non sono abbinate automaticamente alle tappe: continuità, accessibilità e percorribilità vanno verificate.</p>
-          </div>
-        </header>
+      </DossierHero>
         <DetailJumpNav items={[
           ...((trek.documentedStages?.length||trek.documentedVariants?.length)?[{id:"cb-trek-sourced-stages",label:"Tappe di fonte",icon:"route" as const}]:[]),
           ...(trek.stages.length?[{id:"cb-trek-stages",label:"Tappe nominate OSM",icon:"route" as const}]:[]),

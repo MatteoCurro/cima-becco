@@ -1,3 +1,4 @@
+import { DossierHero } from '../cimabecco-v1/DossierTemplate';
 import type { Route } from '../types';
 import type { AlpinePlace } from '../lib/alpinePlaces';
 import type { NearbyAtlasPlace } from '../lib/nearbyAtlas';
@@ -101,15 +102,20 @@ export function MunicipalityProfile({place,routeGroups,loadingRoutes,nearbyPlace
     place.name+' è un comune delle Alpi italiane. Tra cime e sentieri da scoprire.';
 
   return <div className="cb-municipality-profile">
-    <header className="cb-location-hero cb-municipality-hero">
-      <div className="cb-location-hero-copy">
-        <span className="cb-municipality-eyebrow"><AlpinePlaceIcon kind="borgo" size={16}/> PAESE DI MONTAGNA
-          {province?' · '+province:''}</span>
-        <h1>{place.name}</h1>
+    <DossierHero eyebrow={<><span className="cb-municipality-eyebrow"><AlpinePlaceIcon kind="borgo" size={16}/> PAESE DI MONTAGNA
+          {province?' · '+province:''}</span></>} title={place.name}
+        media={<><figure className="cb-location-hero-media">
+        <AlpinePlaceVisual key={place.slug} place={place}/>
+        <div className="cb-location-avatar">{place.logo?
+          <img src={place.logo.url} alt={(place.logo.symbolType==='coat_of_arms'?'Stemma di ':'Logo istituzionale di ')+place.name}/>:
+          <AlpinePlaceIcon kind="borgo" size={39}/>}</div>
+        <figcaption>{place.photo?'Fotografia documentata del territorio':
+          'Rappresentazione topografica: fotografia non disponibile'}</figcaption>
+      </figure></>}>
         {aliases.length>0&&<p className="cb-municipality-aliases">
           Anche <strong>{aliases.map(a=>a.value).join(' · ')}</strong>
         </p>}
-        <p className="cb-municipality-intro">{synopsis}</p>
+        <p className="cbv1-dossier__lead">{synopsis}</p>
         <AtlasDossierBlocks record={place} placement="alerts"/>
         <DetailMetrics label="Il comune in sintesi" items={[
           ...(centre!==null?[{label:'Altitudine del centro',value:centre.toLocaleString('it-IT')+' m'}]:
@@ -124,16 +130,7 @@ export function MunicipalityProfile({place,routeGroups,loadingRoutes,nearbyPlace
           {website&&<a className="cb-icon-link" href={website} target="_blank" rel="noopener noreferrer">
             <FaIcon name="arrow-up-right-from-square" size={12}/> Sito istituzionale</a>}
         </div>
-      </div>
-      <figure className="cb-location-hero-media">
-        <AlpinePlaceVisual key={place.slug} place={place}/>
-        <div className="cb-location-avatar">{place.logo?
-          <img src={place.logo.url} alt={(place.logo.symbolType==='coat_of_arms'?'Stemma di ':'Logo istituzionale di ')+place.name}/>:
-          <AlpinePlaceIcon kind="borgo" size={39}/>}</div>
-        <figcaption>{place.photo?'Fotografia documentata del territorio':
-          'Rappresentazione topografica: fotografia non disponibile'}</figcaption>
-      </figure>
-    </header>
+      </DossierHero>
 
     <DetailJumpNav items={[
       {id:'cb-municipality-territory',label:'Territorio',icon:'mountain'},

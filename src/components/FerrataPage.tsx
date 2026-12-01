@@ -1,3 +1,4 @@
+import { DossierHero } from '../cimabecco-v1/DossierTemplate';
 import { useEffect, useMemo, useState } from 'react';
 import type { AlpinePlace } from '../lib/alpinePlaces';
 import type { FerrataDossier, FerrataTourMetric } from '../lib/ferrataRelease';
@@ -101,11 +102,8 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
             l'uscita o una linea di ferrata. Nessuna connessione pedonale è calcolata da questa posizione.
           </p>
         </section>}>
-        <header className="cb-location-hero">
-          <div className="cb-location-hero-copy">
-            <span className="cb-atlas-kind">VIA FERRATA · DOSSIER INFORMATIVO G2</span>
-            <h1>{entry.name}</h1>
-            <p className="cb-location-lead">{entry.shortSummary}</p>
+        <DossierHero eyebrow={<><span className="cb-atlas-kind">VIA FERRATA · DOSSIER INFORMATIVO G2</span></>} title={entry.name}>
+        <p className="cbv1-dossier__lead">{entry.shortSummary}</p>
             <p className="cb-location-muted-note">{entry.locationLabel}</p>
             <DetailMetrics items={tours(entry)} label="Metriche e grado riportati dall'ente"/>
             <div className="cb-ferrata-ironic" aria-label="Soprannome ironico, non difficoltà ufficiale">
@@ -116,8 +114,7 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
               <a className="cb-location-action-primary" href={source.url} target="_blank"
                 rel="noopener noreferrer">CONSULTA LA SCHEDA UFFICIALE ↗</a>
             </div>
-          </div>
-        </header>
+      </DossierHero>
         <section className="cb-location-section">
           <DetailSectionHeading kicker="01 / LA FERRATA" title="Caratteristiche e contesto"/>
           <p>{entry.description}</p>
@@ -208,16 +205,14 @@ function ReviewedFerrataDetail({entry}:{entry:ReviewedVieferrate}){
           <p className="cb-location-muted-note cb-ferrata-map-warning">{positionDescription}.
             Un riferimento cartografico non è una traccia percorribile e non certifica l'integrità delle attrezzature.</p>
         </section>}>
-        <header className="cb-location-hero"><div className="cb-location-hero-copy">
-          <span className="cb-atlas-kind">{entry.kind==='equipped_trail'?'SENTIERO ATTREZZATO':'VIA FERRATA'} · DOSSIER INFORMATIVO G2</span>
-          <h1>{entry.name}</h1>
-          <p className="cb-location-lead">{entry.editorial.summary}</p>
+        <DossierHero eyebrow={<><span className="cb-atlas-kind">{entry.kind==='equipped_trail'?'SENTIERO ATTREZZATO':'VIA FERRATA'} · DOSSIER INFORMATIVO G2</span></>} title={entry.name}>
+        <p className="cbv1-dossier__lead">{entry.editorial.summary}</p>
           <AtlasCompletionButton kind="ferrata" entityId={entry.slug} name={entry.name}/>
           <div className="cb-location-actions">
             <a className="cb-location-action-primary" href={entry.sourceUrl}
               target="_blank" rel="noopener noreferrer">CONSULTA LA RELAZIONE ORIGINALE ↗</a>
           </div>
-        </div></header>
+      </DossierHero>
         <section className="cb-location-section">
           <DetailSectionHeading kicker="01 / PERCORSO" title="Caratteristiche della ferrata"/>
           <p>{entry.editorial.ferrata}</p><DetailFacts rows={facts}/>
@@ -266,10 +261,8 @@ function CortinaSourceDetail({entry}:{entry:CortinaSourceDocument}){
           </div>
           <p><a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">Consulta l'articolo ufficiale Cortina ↗</a></p>
         </section>}>
-        <header className="cb-location-hero"><div className="cb-location-hero-copy">
-          <span className="cb-atlas-kind">ARCHIVIO FONTI · G0 · NON INDICIZZATO</span>
-          <h1>{entry.name}</h1>
-          <p className="cb-location-lead">Documento verificato nel catalogo Cortina Dolomiti. I dati indicati
+        <DossierHero eyebrow={<><span className="cb-atlas-kind">ARCHIVIO FONTI · G0 · NON INDICIZZATO</span></>} title={entry.name}>
+        <p className="cbv1-dossier__lead">Documento verificato nel catalogo Cortina Dolomiti. I dati indicati
             appartengono al giro pubblicato dalla fonte: non certificano il grado tecnico, lo sviluppo dei cavi
             né la percorribilità.</p>
           <p className="cb-location-muted-note">{entry.sourceRegionalContext}</p>
@@ -282,7 +275,7 @@ function CortinaSourceDetail({entry}:{entry:CortinaSourceDocument}){
           <div className="cb-location-actions"><a className="cb-location-action-primary"
             href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">
             LEGGI LA FONTE UFFICIALE ↗</a></div>
-        </div></header>
+      </DossierHero>
         <section className="cb-location-section">
           <DetailSectionHeading kicker="01 / FONTE" title="Dati dichiarati per il tour"/>
           <DetailFacts rows={[

@@ -1,3 +1,4 @@
+import { DossierHero } from '../cimabecco-v1/DossierTemplate';
 import type { ReactNode } from 'react';
 import type { Route } from '../types';
 import type { AlpinePlace } from '../lib/alpinePlaces';
@@ -181,14 +182,11 @@ export function RefugeProfile({place,routes,loadingRoutes,nearbyPlaces,allPlaces
   const elevation=refugeFact(place,'elevationM')??place.elevationM;
 
   return <div className={'cb-refuge-profile'+(isShelter?' cb-refuge-profile--bivacco':'')}>
-    <header className="cb-refuge-hero">
-      <div className="cb-refuge-hero-media">
+    <DossierHero eyebrow={<><div className="cb-refuge-kicker"><AlpinePlaceIcon kind={place.kind} size={16}/> {displayKind.toLocaleUpperCase('it-IT')}</div></>} title={place.name}
+        media={<><div className="cb-refuge-hero-media">
         <RefugeGallery key={place.slug} place={place}/>
         <div className="cb-refuge-avatar">{logo?<img src={logo} alt={'Logo di '+place.name}/>:<AlpinePlaceIcon kind={place.kind} size={33}/>}</div>
-      </div>
-      <div className="cb-refuge-hero-info">
-        <div className="cb-refuge-kicker"><AlpinePlaceIcon kind={place.kind} size={16}/> {displayKind.toLocaleUpperCase('it-IT')}</div>
-        <h1>{place.name}</h1>
+      </div></>}>
         {aliases.length>0&&<div className="cb-hut-aliases">
           <span>Conosciuto anche come</span>
           <p>{aliases.slice(0,3).map((item,i)=><span key={item.value}>
@@ -200,7 +198,7 @@ export function RefugeProfile({place,routes,loadingRoutes,nearbyPlaces,allPlaces
             <p>{aliases.slice(3).map(item=>item.value).join(' · ')}</p>
           </details>}
         </div>}
-        <p className="cb-refuge-intro">{fullDescription||(isShelter?(place.shortSummary||shelterOverview(place)):refugeOverview(place))}</p>
+        <p className="cbv1-dossier__lead">{fullDescription||(isShelter?(place.shortSummary||shelterOverview(place)):refugeOverview(place))}</p>
         {isShelter&&<p className="cb-hut-safety-notice">{isRuralSupportPoint?
           "Malga e punto di ristoro, non struttura per il pernottamento ordinario. L'eventuale ricovero d'emergenza e i servizi stagionali non sono garantiti: verifica apertura e condizioni prima della salita.":
           isRuralUnverified?"Struttura rurale censita da OSM, ma non ancora verificata come rifugio, bivacco o luogo di ristoro. Non sono attestati pernottamento, apertura o accessibilità.":
@@ -217,9 +215,7 @@ export function RefugeProfile({place,routes,loadingRoutes,nearbyPlaces,allPlaces
           {place.website&&/^https:\/\//.test(place.website)&&<a href={place.website} target="_blank" rel="noopener noreferrer"><FaIcon name="globe" size={15}/> Sito ufficiale</a>}
           <button type="button" onClick={()=>scrollToDetailSection('cb-place-map')}><FaIcon name="map" size={15}/> Mappa</button>
         </div>
-
-      </div>
-    </header>
+      </DossierHero>
     <AtlasDossierBlocks record={place} placement="alerts"/>
     <DetailJumpNav items={items}/>
     <RefugeBlock id="cb-refuge-stay" kicker="PRIMA DI SALIRE"
