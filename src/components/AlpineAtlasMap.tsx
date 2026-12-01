@@ -100,6 +100,8 @@ interface Props {
   naturalPolygons?:NaturalWaterPolygon[];
   onNaturalPolygonSelect?:(place:NaturalWaterPolygon)=>void;
   selectedPolygonSlug?:string|null;
+  /** Hover-only polygon highlight: never enters atlasCameraFrame and never changes zoom. */
+  highlightedPolygonSlug?:string|null;
   naturalPoints?:NaturalMapPoint[];
   /** Other verified POIs in view. These never enter the selected camera bounds. */
   contextualPoints?:NaturalMapPoint[];
@@ -176,7 +178,7 @@ function navigateToFrame(map:MapLibreMap,frame:AtlasCameraFrame,resetZoom=false)
     map.fitBounds(frame.bounds,{padding:frame.padding,maxZoom:frame.maxZoom,duration:400});
   }
 }
-export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,contextualPoints=NO_NATURAL_POINTS,illustrativeRegions=NO_SECTOR_REGIONS,climbingApproaches=NO_CLIMBING_APPROACHES,naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,maxFitNaturalZoom=14,initialPointZoom=13,onNaturalSelect,onNaturalHover,onCoordinatePick,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=NO_WATER,selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap:requestedBasemap,pitch:requestedPitch,onCameraSettled,highlightedNaturalSlug=null,highlightedPlaceSlug=null,presentation='index',naturalPreviewHref,routePreviewHref}:Props) {
+export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,contextualPoints=NO_NATURAL_POINTS,illustrativeRegions=NO_SECTOR_REGIONS,climbingApproaches=NO_CLIMBING_APPROACHES,naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,maxFitNaturalZoom=14,initialPointZoom=13,onNaturalSelect,onNaturalHover,onCoordinatePick,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,highlightedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=NO_WATER,selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap:requestedBasemap,pitch:requestedPitch,onCameraSettled,highlightedNaturalSlug=null,highlightedPlaceSlug=null,presentation='index',naturalPreviewHref,routePreviewHref}:Props) {
   const v1=typeof document!=='undefined'&&document.documentElement.classList.contains('cb-cimabecco-v1');
   const initialBasemap=requestedBasemap??(v1&&presentation==='index'?'topo':preferredBasemap());
   const initialProvider=preferredTileProvider(v1?(presentation==='home'&&hasMapboxTiles?'mapbox':'openfreemap'):undefined);
@@ -665,9 +667,10 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
   useEffect(()=>{
     const map=mapRef.current;if(!map||!ready)return;
     map.setFilter('cb-atlas-natural-lakes-focused',
-      ['==',['get','slug'],selectedPolygonSlug||'']);
-    // Polygon camera intent is handled once in the shared framing effect.
-  },[selectedPolygonSlug,ready]);
+      ['==',['get','slug'],highlightedPolygonSlug||selectedPolygonSlug||'']);
+    // Hover never enters the semantic camera key or calls fitBounds/easeTo.
+    // An explicit selectedPolygonSlug may still reframe intentionally.
+  },[selectedPolygonSlug,highlightedPolygonSlug,ready]);
 
   useEffect(()=>{
     const map=mapRef.current;if(!map||!initialized.current)return;
