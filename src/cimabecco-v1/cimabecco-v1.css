@@ -299,3 +299,32 @@ html.cb-cimabecco-v1 .maplibregl-popup:has(.cbv1-map-preview) .maplibregl-popup-
     animation-duration:.01ms !important; transition-duration:.01ms !important;
   }
 }
+
+/* Toolbar semantica condivisa: i controller forniscono i filtri reali. */
+.cbv1-filters { display:grid; gap:14px; min-width:0; }
+.cbv1-filters :is(.cb-ferrata-filters, .cb-atlas-toolbar) {
+  display:flex; flex-direction:column; gap:12px; min-width:0;
+  background:transparent; padding:0; margin:0; box-shadow:none; border:none;
+}
+.cbv1-filters label { display:grid; gap:6px; min-width:0;
+  color:var(--cbv1-green); font:800 12px/1.35 var(--cbv1-font-body);
+}
+.cbv1-filters :is(input, select) { display:block; width:100%; min-width:0;
+  min-height:44px; padding:8px 3px; border:0; border-bottom:2px solid var(--cbv1-green);
+  border-radius:0; background:transparent; color:var(--cbv1-green);
+  font:500 15px/1.4 var(--cbv1-font-body);
+}
+.cbv1-filters button { min-height:42px; border:0; padding:10px 12px;
+  background:var(--cbv1-green); color:#fff; font:800 12px/1.35 var(--cbv1-font-body); cursor:pointer;
+}
+.cbv1-filters :is(input, select, button):focus-visible {
+  outline:3px solid var(--cbv1-pink); outline-offset:3px;
+}
+.cbv1-ferrata__source-toggle p { padding:4px 0; margin:0; font:500 12px/1.4 var(--cbv1-font-body); }
+.cbv1-ferrata__stage-note { position:absolute; left:clamp(12px,2vw,25px);
+  bottom:clamp(12px,2vw,25px); width:min(340px,calc(100% - 24px));
+  margin:0; padding:13px 15px; color:#153e30; background:rgba(255,255,255,.92);
+  box-shadow:0 6px 24px #13312122; font:700 12px/1.45 var(--cbv1-font-body);
+  pointer-events:none; z-index:6;
+}
+@media(max-width:730px){.cbv1-ferrata__stage-note{font-size:11px;padding:9px 11px}}
