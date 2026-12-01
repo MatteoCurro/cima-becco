@@ -46,6 +46,10 @@ export function IndexResultRow({
   };
   if(href)return <a className={className} href={href} target={target}
       rel={target==='_blank'?'noopener noreferrer':undefined} {...handlers}>{body}</a>;
-  if(onActivate)return <button className={className+' cbv1-row--button'}
-      type="button" onClick={onActivate} {...handlers}>{body}</button>;
+  if(onActivate)return <div className={className+' cbv1-row--source'} {...handlers}>
+    {body}
+    <button className="cbv1-row--button" type="button"
+      aria-label={'Evidenzia il perimetro di fonte sulla mappa: '+title}
+      onClick={onActivate}/>
+  </div>;
   return <div className={className} {...handlers}>{body}</div>;}
