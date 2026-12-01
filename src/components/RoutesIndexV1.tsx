@@ -25,6 +25,7 @@ export type RoutesIndexV1Props={
   map:ReactNode;
   mapStatus?:ReactNode;
   sidebarPanel?:ReactNode;
+  headingActions?:ReactNode;
   onSelect:(slug:string)=>void;
   onHover:(slug:string|null)=>void;
   onImport:()=>void;
@@ -35,7 +36,7 @@ export type RoutesIndexV1Props={
 
 export function RoutesIndexV1({
   routes,bounds,ranking=null,savedOnly=false,selectedSlug,
-  filters,map,mapStatus,sidebarPanel,onSelect,onHover,onImport,onShowAll,pending,expanded,
+  filters,map,mapStatus,sidebarPanel,headingActions,onSelect,onHover,onImport,onShowAll,pending,expanded,
 }:RoutesIndexV1Props) {
   const [limit,setLimit]=useState(18);
   const local=useMemo(()=>bounds&&!ranking?routes.filter(route=>routeIntersects(route,bounds)):routes,
@@ -61,6 +62,7 @@ export function RoutesIndexV1({
     </div>}
   >
     {sidebarPanel}
+    {headingActions}
     <IndexTemplate
       title="SENTIERI."
       description="Percorsi a piedi e tracce georeferenziate. Distanza, dislivello e segnavia sono presentati con il loro livello di evidenza: una linea GPX non certifica la manutenzione o la difficoltà tecnica."
