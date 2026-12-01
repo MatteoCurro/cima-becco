@@ -25,7 +25,6 @@ export function NaturalPassIndexV1({items,allPoints,total,loaded,filters,onLoadM
     brand={<V1Brand />}
     categories={<V1Categories active="passi" />}
     floatingNavigation={<V1FloatingNavigation />}
-    filters={filters}
     railLabel="Indice dei passi e valichi verificati"
     stageLabel="Carta topografica dei valichi documentati"
     railFooter={<p className="cbv1-rail__source">Identità e posizione da fonti riconciliate · <a href="/fonti-e-crediti/">Fonti e crediti</a></p>}
@@ -38,6 +37,7 @@ export function NaturalPassIndexV1({items,allPoints,total,loaded,filters,onLoadM
     </div>}
   >
     <IndexTemplate
+      filters={filters}
       title="PASSI E VALICHI."
       description="I passi alpini verificati, con quote documentate e denominazioni locali. La carta non certifica l'apertura dei collegamenti o la percorribilità dei sentieri."
       headingSlot={<span className="cbv1-index__eyebrow">ATLANTE / GEOGRAFIA / VALICHI</span>}

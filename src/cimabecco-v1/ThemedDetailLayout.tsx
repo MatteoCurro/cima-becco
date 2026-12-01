@@ -14,8 +14,7 @@ export function ThemedDetailLayout({
   sidebarLabel: string;
   className?: string;
 }) {
-  return
-    <DossierPageShell category={category}
+  return <DossierPageShell category={category}
       stage={sidebar} stageLabel={sidebarLabel} railLabel="Informazioni e dossier"
       backHref={backHref} backLabel={backLabel}>
       <div className={className}>{children}</div>

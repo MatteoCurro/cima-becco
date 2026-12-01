@@ -119,7 +119,6 @@ export function TrekkingIndexV1({
     brand={<V1Brand/>}
     categories={<V1Categories active="trekking"/>}
     floatingNavigation={<V1FloatingNavigation/>}
-    filters={filters}
     railLabel="Indice unico delle Alte Vie e dei trekking a tappe documentati"
     stageLabel="Cartografia 2D di una singola tappa GPS verificata, quando disponibile"
     railFooter={<p className="cbv1-rail__source">Tappe pubblicate e segmenti OSM sono archivi distinti · <a href="/fonti-e-crediti/">Fonti e crediti</a></p>}
@@ -156,6 +155,7 @@ export function TrekkingIndexV1({
     </div>}
   >
     <IndexTemplate
+      filters={filters}
       title="TREKKING."
       description="Alte Vie, cammini e percorsi a tappe. Le tappe identificate dalle fonti sono distinte dai segmenti OpenStreetMap candidati: niente collegamenti GPX, tempi o pernottamenti inventati."
       headingSlot={<div className="cbv1-trek__counts">

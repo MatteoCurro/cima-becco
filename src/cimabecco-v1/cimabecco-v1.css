@@ -37,7 +37,7 @@ html.cb-cimabecco-v1, .cbv1-shell {
 .cbv1-stage__controls { position: absolute; z-index: 20; top: 96px; right: clamp(16px,2vw,30px); max-width: calc(100% - 32px); }
 /* Un solo indice, qualunque sia la categoria. Le righe mantengono markup libero. */
 .cbv1-index__heading { margin: 0 0 20px; }
-.cbv1-index__title {font:900 clamp(51px,5.25vw,91px)/.98 var(--head);letter-spacing:-.086em;overflow-wrap:normal;word-break:normal;margin:19px 0 21px;color:var(--ink);overflow-wrap:anywhere}
+.cbv1-index__title {font:900 clamp(51px,5.25vw,91px)/.98 var(--cbv1-font-display);letter-spacing:-.086em;overflow-wrap:anywhere;word-break:normal;margin:19px 0 21px;color:var(--cbv1-green)}
 .cbv1-index__description {font-size:clamp(17px,1.3vw,21px);line-height:1.48;font-weight:500;letter-spacing:-.025em;color:#3e5b4c;max-width:520px;margin:0 0 23px}
 .cbv1-index__count { margin: 24px 0 5px; font-size: 11px; font-weight: 850; letter-spacing: .07em; text-transform: uppercase; }
 .cbv1-index__results { list-style: none; padding: 0; margin: 0; }
@@ -102,9 +102,8 @@ html.cb-cimabecco-v1, .cbv1-shell {
 .cbv1-dossier__eyebrow { font: 850 11px/1.3 var(--cbv1-font-body); letter-spacing: .075em; text-transform: uppercase; color: var(--cbv1-green-soft); }
 .cbv1-dossier__identity { display: flex; gap: 20px; align-items: flex-start; justify-content: space-between; }
 .cbv1-dossier__intro { min-width: 0; flex: 1 1 auto; }
-.cbv1-dossier__title { font:900 clamp(48px,4.7vw,77px)/.98 var(--cbv1-font-display); overflow-wrap: anywhere; letter-spacing:-.086em;margin:15px 0 21px; }
+.cbv1-dossier__title { color:var(--cbv1-text); font:900 clamp(48px,4.7vw,77px)/.98 var(--cbv1-font-display); overflow-wrap: anywhere; letter-spacing:-.086em;margin:15px 0 21px; }
 /* Shared dossier typography also wins over the older category-specific hero styles. */
-html.cb-cimabecco-v1 .cbv1-dossier__title { font:900 clamp(48px,4.7vw,77px)/.98 var(--cbv1-font-display); color: var(--cbv1-text); }
 .cbv1-dossier__identity-media { flex: 0 0 min(27%,130px); }
 .cbv1-dossier__summary {font-size:clamp(17px,1.3vw,21px);line-height:1.48;font-weight:500;letter-spacing:-.025em;color:#3e5b4c;max-width:520px;margin:0 0 23px}
 .cbv1-dossier__metrics, .cbv1-dossier__actions { margin-top: 20px; }
@@ -1002,3 +1001,15 @@ html.cb-cimabecco-v1 .cbv1-unavailable{display:block;color:#afcbbb;padding:9px 0
  .cbv1-home .miniLegend{bottom:8px;left:10px;font-size:9px}
 }
 @media(max-width:390px){html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right>.account-menu{display:none}.cbv1-stage__mobile-brand{left:12px}}
+
+/* Demo 00 — title, description, filters, results share the same scroller. */
+.cbv1-index > .cbv1-rail__filters{padding:15px 0 19px;margin:0 0 24px;border-bottom:1px solid var(--cbv1-line);z-index:auto}
+.cbv1-index > .cbv1-rail__filters :is(input[type=search],input[type=text],select){font-family:var(--cbv1-font-body);border-radius:0;box-shadow:none}
+.cbv1-index > .cbv1-rail__filters :is(button,input,select):focus-visible{outline:3px solid var(--cbv1-pink);outline-offset:3px}
+.cbv1-home .editorialHero{max-width:620px}
+.cbv1-floating-nav-root .account{flex:none}
+.cbv1-floating-nav-root .account-btn{border:0;border-radius:0;box-shadow:none;background:transparent;color:inherit;min-height:43px}
+html.cb-cimabecco-v1 .exploreOverlay .cbv1-global-search{position:relative;max-width:640px;margin:0 0 40px;color:var(--cbv1-green)}
+html.cb-cimabecco-v1 .exploreOverlay .cbv1-global-search .searchbar{width:100%;max-width:none}
+@media(max-width:730px){.cbv1-index > .cbv1-rail__filters{padding-inline:0}.cbv1-floating-nav-root .account-btn{min-height:43px}.cbv1-stage__mobile-brand .wordmark{gap:4px}}
+@media(max-width:375px){.cbv1-rail__body{padding:20px 17px 42px}.cbv1-index__title{font-size:clamp(44px,11.2vw,58px)}}

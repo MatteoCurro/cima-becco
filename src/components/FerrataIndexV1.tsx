@@ -45,7 +45,6 @@ export function FerrataIndexV1({
     brand={<V1Brand />}
     categories={<V1Categories active="ferrate" />}
     floatingNavigation={<V1FloatingNavigation />}
-    filters={filters}
     railLabel="Indice delle vie ferrate e degli articoli documentali"
     stageLabel="Mappa delle ferrate G2, punti di riferimento dei tour"
     railFooter={<p className="cbv1-rail__source">G2 = dossier geografico verificato; G0 = documento senza posizione verificata · <a href="/fonti-e-crediti/">Fonti e crediti</a></p>}
@@ -62,6 +61,7 @@ export function FerrataIndexV1({
   >
     {status}
     <IndexTemplate
+      filters={filters}
       title="FERRATE."
       description="Vie ferrate e sentieri attrezzati verificati, con gradi originali della fonte. I documenti Cortina G0 restano distinguibili e non sono una nuova identità geografica."
       headingSlot={<span className="cbv1-index__eyebrow">ATLANTE / PERCORSI ATTREZZATI</span>}

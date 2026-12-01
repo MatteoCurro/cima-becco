@@ -37,7 +37,6 @@ export function ClimbingIndexV1({
       layout="index"
       brand={<V1Brand />}
       categories={<V1Categories active="falesie" />}
-      filters={filters}
       floatingNavigation={<V1FloatingNavigation />}
       stage={map}
       stageLabel="Mappa topografica delle falesie"
@@ -46,6 +45,7 @@ export function ClimbingIndexV1({
     >
       {status}
       <IndexTemplate
+        filters={filters}
         title="Falesie."
         description="Pareti, settori e vie dell'Atlante. Filtra le falesie, osserva i punti sulla mappa e apri il dossier verificato."
         headingSlot={<span className="cbv1-index__eyebrow">ATLANTE / ARRAMPICATA</span>}

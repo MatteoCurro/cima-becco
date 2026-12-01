@@ -52,7 +52,6 @@ export function AlpineExploreIndexV1({
     brand={<V1Brand />}
     categories={<V1Categories active={section} />}
     floatingNavigation={<V1FloatingNavigation />}
-    filters={filters}
     railLabel={'Indice e filtri: ' + section}
     stageLabel={'Mappa topografica: ' + section}
     railFooter={<p className="cbv1-rail__source">Schede documentate, fonti dichiarate · <a href="/fonti-e-crediti/">Fonti e crediti</a></p>}
@@ -70,6 +69,7 @@ export function AlpineExploreIndexV1({
     </div>}
   >
     <IndexTemplate
+      filters={filters}
       title={title}
       description={description}
       headingSlot={<span className="cbv1-index__eyebrow">ATLANTE / ESPLORAZIONE</span>}

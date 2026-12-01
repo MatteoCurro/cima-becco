@@ -149,7 +149,6 @@ export function SummitsIndexV1({
     brand={<V1Brand/>}
     categories={<V1Categories active="peaks"/>}
     floatingNavigation={<V1FloatingNavigation/>}
-    filters={<div className="cbv1-summits__filter-stack">{filters}{qualityFilters}</div>}
     railLabel="Indice delle cime: dossier pubblicati G2 e sorgente GeoNames G0"
     stageLabel="Mappa MapLibre con i punti GeoNames già caricati a vista"
     railFooter={<p className="cbv1-rail__source">Punto georeferenziato ≠ accesso alla vetta. Dati e licenze in <a href="/fonti-e-crediti/">Fonti e crediti</a>.</p>}
@@ -158,6 +157,7 @@ export function SummitsIndexV1({
     </div>}
   >
     <IndexTemplate
+      filters={<div className="cbv1-summits__filter-stack">{filters}{qualityFilters}</div>}
       title="CIME."
       description="Le montagne verificate G2 hanno un proprio dossier. I punti GeoNames consultabili sulla carta restano fonte G0, senza permalink canonico o attestazioni sulla percorribilità."
       headingSlot={<div className="cbv1-summits__counts">
