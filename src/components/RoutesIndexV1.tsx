@@ -30,11 +30,12 @@ export type RoutesIndexV1Props={
   onImport:()=>void;
   onShowAll:(routes:Route[])=>void;
   pending:boolean;
+  expanded:boolean;
 };
 
 export function RoutesIndexV1({
   routes,bounds,ranking=null,savedOnly=false,selectedSlug,
-  filters,map,mapStatus,sidebarPanel,onSelect,onHover,onImport,onShowAll,pending,
+  filters,map,mapStatus,sidebarPanel,onSelect,onHover,onImport,onShowAll,pending,expanded,
 }:RoutesIndexV1Props) {
   const [limit,setLimit]=useState(18);
   const local=useMemo(()=>bounds&&!ranking?routes.filter(route=>routeIntersects(route,bounds)):routes,
@@ -44,7 +45,7 @@ export function RoutesIndexV1({
   useEffect(()=>setLimit(18),[bounds,ranking,savedOnly]);
   return <AtlasShell
     layout="index"
-    className="cbv1-route-shell"
+    className={expanded?'cbv1-route-shell is-expanded':'cbv1-route-shell'}
     brand={<V1Brand/>}
     categories={<V1Categories active="routes"/>}
     floatingNavigation={<V1FloatingNavigation/>}
