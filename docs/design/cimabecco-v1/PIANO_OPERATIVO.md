@@ -244,3 +244,11 @@ Ogni passo si chiude con: codice sul branch, file interessati, prova su dati rea
 - [ ] Seguono gli adapter dossier e le foto-topo falesie nel **solo** `DossierTemplate` comune, quindi home 3D e profilo, sempre senza importatori duplicati e senza copiare CSS della PR #251.
 
 **Gate:** PR #252 draft; `main` e pubblicazione invariati. Nessun merge/deploy in automatico. Gli screenshot CI da soli non certificano la disponibilità delle tile esterne.
+
+### Tranche 13B — header dossier falesia con template V1 condiviso (1/12/2026)
+
+- [x] Il dossier G1 falesia/settore/via ora **riusa davvero** `DossierTemplate` per titolo, racconto, azioni e numeri quando `?design=cimabecco-v1`; il tema classico mantiene il proprio markup. Una sola definizione di dati/azioni, nessuna duplicazione di stato, GPX, mappe o URL.
+- [x] I token tipografici V1 sono condivisi da `AtlasShell` e dai dossier standalone, con **un unico owner CSS**: non viene creato uno stylesheet per categoria.
+- [x] La colonna fotografica conserva `ClimbingPhotoTopos` esistente, le linee OSM riviste, il selettore multi-foto e l'editor community; se la foto non è disponibile resta la mappa con provenienza verificata. Non si aggiungono immagini, linee o coordinate.
+- [x] E2E Chromium/WebKit previsto nella suite climbing classica (dossier V1 a 390/1440, immagine verificata prioritaria, H1 singolo, sezione dati e rollback classico); nuovi PNG dedicati nello stesso artifact.
+- [ ] **Nuovo gate:** l'ultimo commit deve superare la CI prima di considerare questa tranche validata. Il dossier completo conserva momentaneamente il `DetailLayout` comune con la propria colonna laterale: la successiva tranche riconcilia la shell interna, senza spezzare editor, storico e schede correlate.

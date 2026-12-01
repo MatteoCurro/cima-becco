@@ -1,5 +1,5 @@
-/* CimaBecco V1: token e shell ONLY. Nessun CSS per singole tipologie. */
-.cbv1-shell {
+/* CimaBecco V1: un solo registro token per indici E dossier standalone. */
+html.cb-cimabecco-v1, .cbv1-shell {
   --cbv1-green: #153e30;
   --cbv1-green-soft: #315d4a;
   --cbv1-lime: #e2f49b;
@@ -9,6 +9,8 @@
   --cbv1-text: #173c30;
   --cbv1-font-display: 'Archivo', 'Arial Narrow', sans-serif;
   --cbv1-font-body: 'DM Sans', Arial, sans-serif;
+}
+.cbv1-shell {
   color: var(--cbv1-text);
   background: var(--cbv1-surface);
   font-family: var(--cbv1-font-body);
@@ -101,6 +103,8 @@
 .cbv1-dossier__identity { display: flex; gap: 20px; align-items: flex-start; justify-content: space-between; }
 .cbv1-dossier__intro { min-width: 0; flex: 1 1 auto; }
 .cbv1-dossier__title { font: 900 clamp(42px,4.2vw,80px)/.93 var(--cbv1-font-display); overflow-wrap: anywhere; letter-spacing: -.05em; margin: 15px 0; }
+/* Shared dossier typography also wins over the older category-specific hero styles. */
+html.cb-cimabecco-v1 .cbv1-dossier__title { font: 900 clamp(42px,4.2vw,80px)/.93 var(--cbv1-font-display); color: var(--cbv1-text); }
 .cbv1-dossier__identity-media { flex: 0 0 min(27%,130px); }
 .cbv1-dossier__summary { font: 400 clamp(14px,1.15vw,17px)/1.52 var(--cbv1-font-body); }
 .cbv1-dossier__metrics, .cbv1-dossier__actions { margin-top: 20px; }

@@ -1,5 +1,6 @@
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {DetailLayout,DetailMetrics,DetailFacts,DetailSectionHeading} from './DetailPrimitives';
+import {DossierTemplate} from '../cimabecco-v1/DossierTemplate';
 import {DetailJumpNav} from './DetailJumpNav';
 import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
 import {ClimbingPhotoTopos} from './ClimbingPhotoTopos';
@@ -412,6 +413,27 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
   const bolts=reviewedBolting!=null?String(reviewedBolting):boltingFact.value;
   useEffect(()=>{setGrade('all');setRangeScale('all');setRangeMin('');setRangeMax('');
     setSearch('');setLimit(150);setHovered(null);},[selected.id]);
+  const v1Design = typeof document !== 'undefined' &&
+    document.documentElement.classList.contains('cb-cimabecco-v1');
+  const dossierEyebrow = kind+' / G1 VERIFICATO'+
+    (approvedState?' · REVISIONE COMMUNITY V'+approvedState.version:'');
+  // Domain actions/metrics have one owner; classic and V1 only choose markup.
+  const dossierActions=selected.kind==='route'?<>
+    <ClimbingSetterAttribution routeId={selected.id}/>
+    <div className="cb-climb-route-actions">
+      <ClimbingTickButton routeName={selected.name} done={ticks.completed.has(selected.id)}
+        busy={ticks.busy.has(selected.id)} signedIn={ticks.isSignedIn}
+        onToggle={()=>{void ticks.toggle(selected.id);}} onSignIn={()=>setAuthOpen(true)}/>
+      <small>La spunta viene salvata privatamente sul tuo account.</small>
+      <CompletionPeople count={publicCounts.get(selected.id)}/>
+    </div>
+  </>:null;
+  const dossierMetrics=selected.kind!=='route'?<DetailMetrics
+    label="Numeri della falesia" items={[
+      {label:'Vie censite',value:fmt(routes.length)},
+      ...(sectors.length?[{label:'Settori',value:fmt(sectors.length)}]:[]),
+      ...(routes.some(r=>r.gradeReported)?[{label:'Vie con grado',value:fmt(routes.filter(r=>r.gradeReported).length)}]:[]),
+    ]}/>:null;
   return <div className="cb-climb-dossier-g1">
     <DetailLayout backHref="/falesie/" backLabel="Tutte le falesie"
       sidebarLabel={'Mappa e topo di '+selected.name}
@@ -490,25 +512,19 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
           !heroImageBroken&&heroPhoto?'Foto-topo Commons · crediti nella galleria':
           'ILLUSTRAZIONE VETTORIALE · CIMA BECCO'}</small>
       </div>
-      <header className="cb-climb-dossier-hero">
-        <span className="cb-climb-label">{kind} / G1 VERIFICATO
-          {approvedState&&' · REVISIONE COMMUNITY V'+approvedState.version}</span>
-        <h1>{selected.name}</h1>
-        <p>{editorial}</p>
-        {selected.kind==='route'&&<ClimbingSetterAttribution routeId={selected.id}/>}
-        {selected.kind==='route'&&<div className="cb-climb-route-actions">
-          <ClimbingTickButton routeName={selected.name} done={ticks.completed.has(selected.id)}
-            busy={ticks.busy.has(selected.id)} signedIn={ticks.isSignedIn}
-            onToggle={()=>{void ticks.toggle(selected.id);}} onSignIn={()=>setAuthOpen(true)}/>
-          <small>La spunta viene salvata privatamente sul tuo account.</small>
-          <CompletionPeople count={publicCounts.get(selected.id)}/>
-        </div>}
-        {selected.kind!=='route'&&<DetailMetrics label="Numeri della falesia" items={[
-          {label:'Vie censite',value:fmt(routes.length)},
-          ...(sectors.length?[{label:'Settori',value:fmt(sectors.length)}]:[]),
-          ...(routes.some(r=>r.gradeReported)?[{label:'Vie con grado',value:fmt(routes.filter(r=>r.gradeReported).length)}]:[]),
-        ]}/>}
-      </header>
+      {v1Design?
+        <div className="cb-climb-dossier-hero">
+          <DossierTemplate eyebrow={dossierEyebrow} title={selected.name}
+            summary={editorial} metrics={dossierMetrics}
+            actions={dossierActions} sections={[]}/>
+        </div>:
+        <header className="cb-climb-dossier-hero">
+          <span className="cb-climb-label">{dossierEyebrow}</span>
+          <h1>{selected.name}</h1>
+          <p>{editorial}</p>
+          {dossierActions}
+          {dossierMetrics}
+        </header>}
       <DetailJumpNav items={[
         {id:'cb-climb-facts',label:'Dati'},
         ...(selected.kind!=='route'&&routes.length?[{id:'cb-climb-distribution',label:'Difficoltà'},

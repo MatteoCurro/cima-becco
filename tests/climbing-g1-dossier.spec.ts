@@ -87,6 +87,36 @@ test('G1 photographed lines appear only for approved Commons evidence',async({pa
   await targetLine.dispatchEvent('click');
   await expect(gallery.locator('.cb-photo-topo-tip')).toContainText(route.name);
 });
+for(const width of [390,1440]){
+  test('CimaBecco V1 crag dossier reuses one hero and verified photo-topos at '+width+'px',async({page})=>{
+    test.skip(!approved?.photos?.length,'No approved photo-topos');
+    const photo=approved.photos[0];
+    const siteId=links.byRecord.get(photo.routes[0].curatedRouteId)?.siteId;
+    test.skip(!siteId,'No verified site for the topo');
+    const name=release.records.find((row:{id:string})=>row.id===siteId)?.name;
+    await page.setViewportSize({width,height:900});
+    await mockApprovedPhotos(page);
+    await page.goto(get(siteId!)+'?design=cimabecco-v1');
+    const hero=page.locator('.cb-climb-dossier-hero');
+    await expect(hero).toBeVisible();
+    await expect(hero.locator('.cbv1-dossier')).toHaveCount(1);
+    await expect(hero.locator('.cbv1-dossier__title')).toHaveText(name);
+    await expect(hero.locator('h1')).toHaveCount(1);
+    await expect(page.locator('.cb-photo-topo-section')).toBeVisible();
+    await expect(page.locator('.cb-climb-map-frame')).toHaveCount(0);
+    await expect(page.locator('.cb-climb-detail-section#cb-climb-facts')).toBeVisible();
+    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+    expect(overflow).toBeLessThanOrEqual(3);
+    if(process.env.CB_CAPTURE_CLIMBING_SCREENSHOTS==='1'){
+      mkdirSync('build/climbing-layout',{recursive:true});
+      await page.screenshot({path:'build/climbing-layout/v1-photo-dossier-'+width+'.png'});
+    }
+    await page.goto(get(siteId!)+'?design=classic');
+    await expect(page.locator('.cbv1-dossier')).toHaveCount(0);
+    await expect(page.locator('.cb-climb-dossier-hero h1')).toHaveText(name);
+  });
+}
+
 test('phone widths do not clip the map and topo column or overflow route names',async({page})=>{
   const target:any=release.records.find((r:any)=>r.kind==='site'&&r.name==='Sass De Stria')??site;
   test.skip(!target,'No G1 site');

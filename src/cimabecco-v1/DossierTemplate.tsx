@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import './cimabecco-v1.css';
 
 /** Le sezioni sono renderate dagli adapter di dominio; il tema non legge API. */
 export type DossierSection = {
