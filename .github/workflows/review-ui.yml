@@ -140,6 +140,7 @@ jobs:
         run: >-
           npx playwright test
           tests/home-editorial-preview.spec.ts
+          tests/cimabecco-v1-demo-parity.spec.ts
           tests/cimabecco-v1-index.spec.ts
           tests/cimabecco-v1-alpine-index.spec.ts
           tests/cimabecco-v1-cai-index.spec.ts
@@ -240,7 +241,7 @@ jobs:
         run: npm run build
       - name: Verify the bundled Playwright version and browser executables
         run: node scripts/check_playwright_container.mjs
-      - name: Verify G2/G1/G0 dossier adapters, original map and classic rollback
+      - name: Verify G2/G1/G0 dossier adapters, original map and historical URL invariance
         env:
           CB_HOME_PREVIEW: '1'
         run: >-
@@ -260,7 +261,7 @@ jobs:
           retention-days: 7
 
   browser-classic:
-    name: Classic, climbing and Terra Forma browser regressions
+    name: Canonical navigation, climbing and dossier browser regressions
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
@@ -286,7 +287,7 @@ jobs:
           path: build/climbing-layout/*.png
           if-no-files-found: ignore
           retention-days: 7
-      - name: Keep Terra Forma faithful integration screenshots
+      - name: Keep canonical theme layout screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -295,7 +296,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
-      - name: Keep classic screenshots and traces on failure
+      - name: Keep canonical screenshots and traces on failure
         if: failure()
         uses: actions/upload-artifact@v4
         with:

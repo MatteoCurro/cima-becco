@@ -294,7 +294,7 @@ test('index shows reviewed photo previews and loads falesie progressively',async
   await page.goto('/falesie/');
   await expect(page.locator('.cbv1-row').first()).toBeVisible();
   const n=await page.locator('.cbv1-row').count();
-  expect(n).toBeLessThanOrEqual(40);
+  expect(n).toBeLessThanOrEqual(16);
   if(approved?.photos?.length){
     const photo=approved.photos[0];
     const siteId=links.byRecord.get(photo.routes[0].curatedRouteId)?.siteId;

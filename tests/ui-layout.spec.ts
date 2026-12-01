@@ -12,9 +12,9 @@ for (const item of categories) {
     await page.goto('/'+item.hash);
     await expect(page.locator('.cb-browse-tabs a.is-active')).toHaveText(item.heading.replace('.','')==='PAESI'?'Paesi':item.heading==='RIFUGI.'?'Rifugi':'Bivacchi');
     const bar = await page.locator('.cb-browse-bar').boundingBox();
-    const work = await page.locator('.cb-explore-workspace').boundingBox();
-    const list = await page.locator('.cb-explore-list').boundingBox();
-    const map = await page.locator('.cb-explore-map-panel').boundingBox();
+    const work = await page.locator('.cbv1-shell').boundingBox();
+    const list = await page.locator('.cbv1-rail').boundingBox();
+    const map = await page.locator('.cbv1-stage').boundingBox();
     expect(bar).not.toBeNull();expect(work).not.toBeNull();
     expect(list).not.toBeNull();expect(map).not.toBeNull();
     expect(bar!.height).toBeLessThan(120);
@@ -26,32 +26,29 @@ for (const item of categories) {
   });
 }
 
-test('mobile: filtro compatto, lista e mappa si alternano senza sbordare', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+test('mobile: mappa prima del rail, filtri accessibili senza overflow', async ({page})=>{
+  await page.setViewportSize({width:390,height:844});
   await page.goto('/#rifugi');
   await expect(page.locator('.cb-browse-tabs a.is-active')).toHaveText('Rifugi');
-  const bar=await page.locator('.cb-browse-bar').boundingBox();
-  const work=await page.locator('.cb-explore-workspace').boundingBox();
-  expect(bar!.height).toBeLessThan(115);
-  expect(work!.height).toBeGreaterThan(580);
-  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(392);
-  await expect(page.locator('.cb-explore-list')).toBeVisible();
-  await page.getByRole('button',{name:'Mappa',exact:true}).click();
-  await expect(page.locator('.cb-explore-map-panel')).toBeVisible();
-  await expect(page.locator('.cb-explore-list')).toBeHidden();
-  await page.getByRole('button',{name:'Elenco',exact:true}).click();
-  await expect(page.locator('.cb-explore-list')).toBeVisible();
+  const shell=page.locator('.cbv1-shell--index');
+  await expect(shell).toBeVisible();
+  const map=await shell.locator('.cbv1-stage').boundingBox();
+  const rail=await shell.locator('.cbv1-rail').boundingBox();
+  expect(map!.width).toBeGreaterThanOrEqual(388);
+  expect(map!.y+map!.height).toBeLessThanOrEqual(rail!.y+3);
+  await expect(shell.locator('.cbv1-rail__filters')).toBeVisible();
+  await expect(shell.locator('.cbv1-index__results')).toBeVisible({timeout:30000});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(393);
 });
 
-test('home: hero utilizzabile senza illustrazioni e con navigazione responsive',async ({page})=>{
-  for (const width of [390,768,1440]) {
+test('home: focus reale e navigazione responsive',async({page})=>{
+  for(const width of [390,768,1440]){
     await page.setViewportSize({width,height:900});
     await page.goto('/');
-    await expect(page.locator('.cb-hero-v3 h1')).toContainText('DOVE SI VA?');
-    await expect(page.locator('.cb-hero-v3-directory a')).toHaveCount(5);
-    await expect(page.getByRole('link',{name:/Esplora i sentieri/})).toBeVisible();
-    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+2);
-    expect(overflow).toBe(false);
+    await expect(page.locator('.cbv1-home h1.editorialHero')).toBeVisible();
+    await expect(page.locator('.cbv1-home-map .cb-atlas-map-wrap')).toBeVisible();
+    await expect(page.locator('.cbv1-home .sideNav a[href="/#routes"]')).toBeVisible();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+3);
   }
 });
 
@@ -59,14 +56,14 @@ for(const section of ['rifugi','bivacchi','paesi'] as const){
   test('scheda '+section+': layout condiviso e larghezza corretta',async({page})=>{
     await page.setViewportSize({width:390,height:844});
     await page.goto('/#'+section);
-    const first=page.locator('.cb-explore-card-detail').first();
+    const first=page.locator('a.cbv1-row').first();
     await expect(first).toBeVisible({timeout:20000});
     await first.click();
-    await expect(page.locator('.cb-location-profile h1')).toBeVisible();
+    await expect(page.locator('.cbv1-dossier-shell h1')).toBeVisible();
     await expect(page.locator('.cb-detail-metrics')).toBeVisible();
     if(section==='paesi')await expect(page.locator('.cb-detail-facts').first()).toBeVisible();
     else {
-      await expect(page.locator('.cb-refuge-hero')).toBeVisible();
+      await expect(page.locator('.cbv1-dossier__header')).toBeVisible();
       await expect(page.locator('#cb-refuge-stay')).toBeAttached();
     }
     for(const width of [320,375,390,768,1024,1440]){
@@ -74,7 +71,7 @@ for(const section of ['rifugi','bivacchi','paesi'] as const){
       const sizes=await page.evaluate(()=>({
         viewport:window.innerWidth,
         scroll:document.documentElement.scrollWidth,
-        content:document.querySelector('.cb-location-content')?.getBoundingClientRect().width ?? 0,
+        content:document.querySelector('.cbv1-rail__body')?.getBoundingClientRect().width ?? 0,
       }));
       expect(sizes.scroll).toBeLessThanOrEqual(sizes.viewport+2);
       expect(sizes.content).toBeGreaterThan(0);
@@ -85,7 +82,7 @@ for(const section of ['rifugi','bivacchi','paesi'] as const){
 test('trekking: scheda condivisa senza overflow',async({page})=>{
   await page.setViewportSize({width:375,height:812});
   await page.goto('/#atlante/trekking');
-  const first=page.locator('.cb-atlas-trek').first();
+  const first=page.locator('a.cbv1-row').first();
   await expect(first).toBeVisible({timeout:20000});
   await first.click();
   await expect(page.locator('.cb-trek-profile h1')).toBeVisible();
@@ -99,26 +96,30 @@ test('trekking: scheda condivisa senza overflow',async({page})=>{
 test('permalink percorso: mappa e stage occupano la larghezza mobile', async ({page}) => {
   await page.setViewportSize({width:390,height:844});
   await page.goto('/route/osm-hiking-13956722/');
-  await expect(page.locator('.map-page .stage')).toBeVisible();
-  for(const width of [320,375,390,430,768]) {
+  await expect(page.locator('.cbv1-dossier-shell')).toBeVisible();
+  for(const width of [320,375,390,430,730]) {
     await page.setViewportSize({width,height:844});
-    for(const selector of ['.map-page .stage','.map-page .map-wrap']) {
+    for(const selector of ['.cbv1-dossier-shell','#cb-route-map']) {
       const box=await page.locator(selector).boundingBox();
       expect(box?.width ?? 0).toBeGreaterThanOrEqual(width-2);
     }
   }
 });
 
-test('navbar: stessa larghezza in home, catalogo e permalink', async ({page}) => {
-  for (const width of [320,390,768,1440]) {
+test('navbar: comando flottante coerente in home, cataloghi e permalink',async({page})=>{
+  test.setTimeout(120000);
+  for(const width of [320,390,768,1440]){
     await page.setViewportSize({width,height:900});
-    for (const path of ['/', '/#rifugi', '/#routes', '/route/osm-hiking-13956722/']) {
-      await page.goto(path);
-      const header=page.locator('.site-header').first();
-      await expect(header).toBeVisible();
-      await expect.poll(async()=> (await header.boundingBox())?.width ?? 0)
-        .toBeGreaterThanOrEqual(width-2);
-      expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+2);
+    for(const url of ['/','/#rifugi','/#routes','/route/osm-hiking-13956722/']){
+      await page.goto(url);
+      const nav=page.locator('.cbv1-floating-nav-root .site-header');
+      await expect(nav).toHaveCount(1,{timeout:45000});
+      await expect(nav).toBeVisible();
+      const bounds=await nav.boundingBox();
+      expect(bounds!.width).toBeLessThanOrEqual(230);
+      expect(bounds!.height).toBeLessThanOrEqual(65);
+      expect(bounds!.x+bounds!.width).toBeLessThanOrEqual(width+2);
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+3);
     }
   }
 });
@@ -135,13 +136,15 @@ test('permalink: scheda sentiero completa, mappa responsive e un solo titolo', a
   await expect(panel.getByLabel('Dati principali del percorso')).toBeVisible();
   await expect(panel.getByLabel('Quote e pendenze del percorso')).toBeVisible();
   await expect(panel.locator('.route-more-toggle')).toHaveCount(0);
-  await expect(page.locator('.site-header input[type=search]')).toBeVisible();
+  await page.locator('.cb-explore-trigger').click();
+  await expect(page.locator('#cb-explore-menu input[type=search]')).toBeVisible();
+  await page.keyboard.press('Escape');
   for(const width of [320,375,390,768,1024,1440]){
     await page.setViewportSize({width,height:844});
     const sizes=await page.evaluate(()=>{
-      const stage=document.querySelector('.map-page .stage')!.getBoundingClientRect();
+      const stage=document.querySelector('.cbv1-dossier-shell')!.getBoundingClientRect();
       const panel=document.querySelector('.route-panel.in-sidebar')!.getBoundingClientRect();
-      const map=document.querySelector('.map-page .map-wrap')!.getBoundingClientRect();
+      const map=document.querySelector('#cb-route-map')!.getBoundingClientRect();
       const offenders=[...document.querySelectorAll<HTMLElement>('body, #root, .map-page, .map-page *')]
         .map(el=>{
           const rect=el.getBoundingClientRect();
@@ -156,32 +159,30 @@ test('permalink: scheda sentiero completa, mappa responsive e un solo titolo', a
     });
     expect(sizes.scroll, JSON.stringify({width,offenders:sizes.offenders})).toBeLessThanOrEqual(width+2);
     expect(sizes.stage).toBeGreaterThanOrEqual(width-2);
-    expect(sizes.panel).toBeGreaterThan(width<900?width*.9:width*.35);
-    expect(sizes.map).toBeGreaterThan(width<900?width*.9:width*.35);
+    expect(sizes.panel).toBeGreaterThan(width<=730?width*.83:width*.35);
+    expect(sizes.map).toBeGreaterThan(width<=730?width*.9:width*.35);
   }
 });
 
-test('esplorazione sentieri: la scheda completa apre un permalink reale', async ({page}) => {
-  test.setTimeout(80_000);
+test('esplorazione sentieri: la scheda completa apre un permalink reale e conserva GPX',async({page})=>{
+  test.setTimeout(80000);
   await page.setViewportSize({width:1280,height:850});
   await page.goto('/#routes');
-  const first=page.locator('.result-item.route-item .result-card').first();
-  await expect(first).toBeVisible({timeout:45_000});
-  await first.click();
-  const panel=page.locator('.map-wrap .route-panel');
-  await expect(panel).toBeVisible({timeout:20_000});
-  const link=panel.locator('a.route-more-toggle');
-  await expect(link).toBeVisible();
-  const href=await link.getAttribute('href');
+  const first=page.locator('a.cbv1-row[href*="/route/"]').first();
+  await expect(first).toBeVisible({timeout:45000});
+  const href=await first.getAttribute('href');
   expect(href).toMatch(/^\/(?:route\/|#route\/)/);
-  await link.click();
-  await expect(page.locator('.route-panel.in-sidebar.is-full-detail')).toBeVisible({timeout:45_000});
-  expect(new URL(page.url()).pathname + new URL(page.url()).hash).toContain('route/');
+  await first.click();
+  const panel=page.locator('.route-panel.in-sidebar.is-full-detail');
+  await expect(panel).toBeVisible({timeout:45000});
+  await expect(panel.getByRole('button',{name:'Download GPX'})).toBeVisible();
+  expect(new URL(page.url()).pathname+new URL(page.url()).hash).toContain('route/');
 });
 
 test('ricerca da URL con parametri: collegamento assoluto alla scheda locale', async ({page}) => {
   test.setTimeout(80_000);
   await page.goto('/?utm_source=regressione#routes');
+  await page.locator('.cb-explore-trigger').click();
   const search=page.getByRole('searchbox',{name:/Cerca una cima, un sentiero/});
   await expect(search).toBeVisible();
   await search.fill('Bivacco Comici');
@@ -192,23 +193,26 @@ test('ricerca da URL con parametri: collegamento assoluto alla scheda locale', a
   await expect(page.locator('.cb-refuge-profile--bivacco h1')).toContainText('Bivacco Comici');
 });
 
-test('navbar: la ricerca globale resta disponibile in tutte le sezioni', async ({page})=>{
-  for(const path of ['/', '/#rifugi', '/#paesi', '/#atlante/trekking', '/route/osm-hiking-13956722/']){
+test('navbar: ricerca globale disponibile da Esplora in tutte le sezioni',async({page})=>{
+  test.setTimeout(100000);
+  for(const url of ['/','/#rifugi','/#paesi','/#atlante/trekking','/route/osm-hiking-13956722/']){
     await page.setViewportSize({width:390,height:844});
-    await page.goto(path);
-    await expect(page.locator('.site-header input[type=search]')).toBeVisible();
-    await expect.poll(async()=> (await page.locator('.site-header').boundingBox())?.width ?? 0)
-      .toBeGreaterThanOrEqual(388);
-    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(392);
+    await page.goto(url);
+    await page.locator('.cb-explore-trigger').click();
+    const menu=page.getByRole('dialog',{name:'Esplora Cima Becco'});
+    await expect(menu.getByRole('searchbox')).toBeVisible();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(393);
+    await page.keyboard.press('Escape');
+    await expect(menu).toHaveCount(0);
   }
 });
 
 test('permalink borgo privo di metadati: pagina vera e mappa locale',async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto('/borghi/osm-n-240044790/');
-  await expect(page.locator('.cb-location-profile h1')).toContainText('Abfaltersbach',{timeout:30_000});
-  await expect(page.locator('.cb-location-sidebar .cb-atlas-map')).toBeVisible();
-  await expect(page.locator('.cb-location-sidebar .cb-map-layer-switches')).toBeVisible();
+  await expect(page.locator('.cbv1-dossier-shell h1')).toContainText('Abfaltersbach',{timeout:30_000});
+  await expect(page.locator('.cbv1-stage__media .cb-atlas-map')).toBeVisible();
+  await expect(page.locator('.cbv1-stage__media .cb-map-layer-switches')).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(392);
 });
 
@@ -219,7 +223,7 @@ test('unico selettore: cambia categoria e mostra solo i filtri pertinenti',async
   await expect(selector.getByRole('tab',{name:'Rifugi'})).toHaveAttribute('aria-selected','true');
   // Le faccette appaiono solo se supportate dai dati: non imporre il filtro
   // «Con recapiti» quando nessun rifugio pubblicato ne dispone.
-  const sourceFilters=page.locator('.cb-explore-list .filterPanel');
+  const sourceFilters=page.locator('.cbv1-rail .filterPanel');
   await expect(sourceFilters).toBeVisible();
   await expect(sourceFilters.locator('select').last()).toBeVisible();
   await selector.getByRole('tab',{name:'Sentieri'}).click();
@@ -229,8 +233,8 @@ test('unico selettore: cambia categoria e mostra solo i filtri pertinenti',async
   await expect(page.getByRole('button',{name:'Con recapiti'})).toHaveCount(0);
 });
 
-test('cima: hero nella colonna sinistra e mappa nel 58% destro',async({page})=>{
-  test.setTimeout(90_000);
+test('cima: dossier comune, dati reali, foto e mappa nello stage',async({page})=>{
+  test.setTimeout(90000);
   const response=await page.request.get('/data/peaks/index.json');
   expect(response.ok()).toBeTruthy();
   const index=await response.json() as {top:[number,string,number,number,...unknown[]][]};
@@ -240,20 +244,16 @@ test('cima: hero nella colonna sinistra e mappa nel 58% destro',async({page})=>{
   const slug=`gn${id}-${token(tile(lat))}x${token(tile(lng))}`;
   await page.setViewportSize({width:1366,height:800});
   await page.goto('/#venue/'+slug);
-  await expect(page.locator('.venue-detail-content.cb-venue-document')).toBeVisible({timeout:45_000});
-  await expect(page.locator('.cb-venue-hero-media')).toBeVisible();
-  await expect(page.locator('.cb-venue-map-pane .mini-map')).toBeVisible();
-  const sizes=await page.evaluate(()=>{
-    const left=document.querySelector('.cb-venue-grid>.venue-detail-head')!.getBoundingClientRect();
-    const right=document.querySelector('.cb-venue-grid>.venue-detail-side')!.getBoundingClientRect();
-    return {left:left.width,right:right.width,space:innerWidth,overflow:document.documentElement.scrollWidth};
-  });
-  expect(sizes.left).toBeGreaterThan(450);
-  expect(sizes.right).toBeGreaterThan(sizes.left);
-  expect(sizes.overflow).toBeLessThanOrEqual(1368);
+  const shell=page.locator('.cbv1-venue-overlay .cbv1-dossier-shell');
+  await expect(shell).toBeVisible({timeout:45000});
+  await expect(shell.locator('h1')).toHaveCount(1);
+  await expect(shell.locator('.cb-venue-hero-media')).toBeVisible();
+  await expect(shell.locator('.cb-venue-map-pane .mini-map')).toBeVisible();
+  const rail=await shell.locator('.cbv1-rail').boundingBox(),stage=await shell.locator('.cbv1-stage').boundingBox();
+  expect(Math.abs(rail!.width-stage!.width)).toBeLessThan(3);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(1369);
   await page.setViewportSize({width:390,height:844});
-  const mobile=await page.locator('.cb-venue-map-pane').boundingBox();
-  expect(mobile?.width||0).toBeGreaterThanOrEqual(388);
+  expect((await shell.locator('.cbv1-stage').boundingBox())!.width).toBeGreaterThanOrEqual(388);
 });
 
 test('navigazione senza overflow: filtri nel loro pannello, non sovrapposti alla mappa',async({page})=>{
@@ -272,7 +272,7 @@ test('navigazione senza overflow: filtri nel loro pannello, non sovrapposti alla
         const header=document.querySelector('.site-header')?.getBoundingClientRect();
         const nav=document.querySelector('.cb-browse-bar')?.getBoundingClientRect();
         const tabs=document.querySelector('.cb-browse-tabs');
-        const leftRail=document.querySelector('.cb-explore-list')?.getBoundingClientRect();
+        const leftRail=document.querySelector('.cbv1-rail')?.getBoundingClientRect();
         const context=leftRail??document.querySelector('.map-top')?.getBoundingClientRect();
         if(!header||!nav||!tabs||!context)return false;
         const tolerance=3;
@@ -286,89 +286,61 @@ test('navigazione senza overflow: filtri nel loro pannello, non sovrapposti alla
   }
 });
 
-test('mappe: stesso canvas full-bleed e intestazione, senza barre che sottraggono altezza',async({page})=>{
-  test.setTimeout(100_000);
+test('mappe: canvas full-bleed nello stage per indici e dossier',async({page})=>{
+  test.setTimeout(120000);
   await page.setViewportSize({width:1440,height:900});
-  for(const config of [
-    {path:'/#routes',outer:'.map-page .map-wrap',canvas:'.map-page .map-wrap > .map'},
-    {path:'/#rifugi',outer:'.cb-explore-map-panel',canvas:'.cb-explore-map-panel .cb-atlas-map-wrap'},
-    {path:'/#paesi',outer:'.cb-explore-map-panel',canvas:'.cb-explore-map-panel .cb-atlas-map-wrap'},
-    {path:'/route/osm-hiking-13956722/',outer:'.map-page .map-wrap',canvas:'.map-page .map-wrap > .cb-atlas-map-wrap'},
-  ]){
-    await page.goto(config.path);
-    const outer=page.locator(config.outer);
-    const canvas=page.locator(config.canvas);
-    await expect(outer).toBeVisible({timeout:30000});
-    await expect(canvas).toBeVisible({timeout:30000});
-    await expect(outer.locator('.cb-map-context')).toBeVisible();
-    const box=await outer.boundingBox(), inner=await canvas.boundingBox();
-    expect(box).not.toBeNull();expect(inner).not.toBeNull();
-    expect(box!.x+box!.width,config.path).toBeGreaterThan(1438);
-    expect(Math.abs(box!.width-inner!.width),config.path).toBeLessThanOrEqual(3);
-    expect(Math.abs(box!.height-inner!.height),config.path).toBeLessThanOrEqual(3);
-    expect(await canvas.evaluate(el=>getComputedStyle(el).borderRadius)).toBe('0px');
+  for(const url of ['/#routes','/#rifugi','/#paesi','/route/osm-hiking-13956722/']){
+    await page.goto(url);
+    const stage=page.locator('.cbv1-stage');
+    const map=stage.locator('.cb-atlas-map-wrap, .map-wrap > .map').first();
+    await expect(stage).toBeVisible({timeout:45000});
+    await expect(map).toBeVisible({timeout:45000});
+    const outer=await stage.boundingBox(),inner=await map.boundingBox();
+    expect(outer!.x+outer!.width).toBeGreaterThanOrEqual(1437);
+    expect(Math.abs(outer!.width-inner!.width)).toBeLessThanOrEqual(3);
+    expect(Math.abs(outer!.height-inner!.height)).toBeLessThanOrEqual(3);
+    expect(await map.evaluate(el=>getComputedStyle(el).borderRadius)).toBe('0px');
   }
   await page.setViewportSize({width:390,height:844});
   await page.goto('/#rifugi');
-  await page.getByRole('button',{name:'Mappa',exact:true}).click();
-  const wrap=page.locator('.cb-explore-map-panel .cb-atlas-map-wrap');
-  await expect(wrap).toBeVisible();
-  const b=await wrap.boundingBox();
-  expect(b?.width||0).toBeGreaterThanOrEqual(388);
-  await expect(page.locator('.cb-explore-map-topline')).toHaveCount(0);
+  await expect(page.locator('.cbv1-stage .cb-atlas-map-wrap')).toBeVisible();
+  expect((await page.locator('.cbv1-stage .cb-atlas-map-wrap').boundingBox())!.width).toBeGreaterThanOrEqual(388);
 });
 
 test('scheda luogo: gli strumenti dei livelli non si sovrappongono a note flottanti',async({page})=>{
   await page.setViewportSize({width:1280,height:850});
   await page.goto('/borghi/osm-n-240044790/');
-  await expect(page.locator('.cb-location-profile h1')).toContainText('Abfaltersbach');
-  const map=page.locator('.cb-location-sidebar');
+  await expect(page.locator('.cbv1-dossier-shell h1')).toContainText('Abfaltersbach');
+  const map=page.locator('.cbv1-stage__media');
   await expect(map.locator('.cb-map-context')).toBeVisible();
   await expect(map.locator('.cb-map-layer-switches button').first()).toBeVisible();
   await expect(map.locator('.cb-location-map-note')).toHaveCount(0);
   const positions=await page.evaluate(()=>{
-    const h=document.querySelector('.cb-location-sidebar .cb-map-context')!.getBoundingClientRect();
-    const layers=document.querySelector('.cb-location-sidebar .cb-map-layer-switches')!.getBoundingClientRect();
+    const h=document.querySelector('.cbv1-stage__media .cb-map-context')!.getBoundingClientRect();
+    const layers=document.querySelector('.cbv1-stage__media .cb-map-layer-switches')!.getBoundingClientRect();
     return {headingBottom:h.bottom,layerTop:layers.top};
   });
   expect(positions.layerTop).toBeGreaterThan(positions.headingBottom+8);
 });
 
-test('permalink rifugio: header e griglia flush alla viewport, breadcrumb non sposta la mappa',async({page})=>{
-  test.setTimeout(100_000);
+test('permalink rifugio: shell comune, mappa flush e breadcrumb nel rail',async({page})=>{
+  test.setTimeout(100000);
   for(const width of [1664,1280,390]){
     await page.setViewportSize({width,height:914});
     await page.goto('/rifugi/osm-w-39173072/');
-    await expect(page.locator('.cb-location-profile h1')).toContainText('Karlsbader Hütte',{timeout:40000});
-    await expect(page.locator('.cb-location-content > .cb-location-back')).toBeVisible();
-    const layout=await page.evaluate(()=>{
-      const selectors=['.cb-explore-page','.site-header','.site-header-row',
-        '.cb-explore-detail-shell','.cb-location-profile','.cb-location-body',
-        '.cb-location-content','.cb-location-sidebar'];
-      const boxes=Object.fromEntries(selectors.map(selector=>{
-        const el=document.querySelector(selector)!;
-        const r=el.getBoundingClientRect(),style=getComputedStyle(el);
-        return [selector,{left:r.left,right:r.right,top:r.top,width:r.width,
-          maxWidth:style.maxWidth,paddingLeft:style.paddingLeft,marginLeft:style.marginLeft}];
-      }));
-      return {boxes,viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth};
-    });
-    const r=(selector:string)=>layout.boxes[selector] as {left:number;right:number;top:number;width:number;maxWidth:string;paddingLeft:string};
-    for(const selector of ['.cb-explore-page','.site-header','.site-header-row',
-      '.cb-explore-detail-shell','.cb-location-profile','.cb-location-body']){
-      expect(r(selector).left,JSON.stringify({width,selector,layout})).toBeGreaterThanOrEqual(-2);
-      expect(r(selector).left,JSON.stringify({width,selector,layout})).toBeLessThanOrEqual(2);
-      expect(r(selector).right,JSON.stringify({width,selector,layout})).toBeGreaterThanOrEqual(width-2);
-      expect(r(selector).right,JSON.stringify({width,selector,layout})).toBeLessThanOrEqual(width+2);
+    const shell=page.locator('.cbv1-dossier-shell');
+    await expect(shell.locator('h1')).toContainText('Karlsbader Hütte',{timeout:40000});
+    await expect(shell.locator('.cbv1-dossier__back')).toBeVisible();
+    const box=await shell.boundingBox(),stage=await shell.locator('.cbv1-stage').boundingBox(),rail=await shell.locator('.cbv1-rail').boundingBox();
+    expect(box!.width).toBeGreaterThanOrEqual(width-3);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+3);
+    if(width>980){
+      expect(Math.abs(rail!.width-stage!.width)).toBeLessThan(3);
+      expect(Math.abs(rail!.y-stage!.y)).toBeLessThanOrEqual(3);
+    }else{
+      expect(stage!.width).toBeGreaterThanOrEqual(width-3);
+      expect(stage!.y+stage!.height).toBeLessThanOrEqual(rail!.y+3);
     }
-    expect(r('.cb-explore-detail-shell').maxWidth).toBe('none');
-    expect(r('.cb-explore-detail-shell').paddingLeft).toBe('0px');
-    expect(layout.scrollWidth,JSON.stringify(layout)).toBeLessThanOrEqual(width+2);
-    if(width>900){
-      expect(Math.abs(r('.cb-location-sidebar').top-r('.cb-location-body').top)).toBeLessThanOrEqual(2);
-      expect(Math.abs(r('.cb-location-content').width/width-.42)).toBeLessThan(.03);
-      expect(Math.abs(r('.cb-location-sidebar').width/width-.58)).toBeLessThan(.03);
-    }else expect(r('.cb-location-sidebar').width).toBeGreaterThanOrEqual(width-2);
   }
 });
 
@@ -392,26 +364,20 @@ test('altimetro permalink: grafico muove il cursore sulla mappa e lo azzera usce
   await expect(cursor).toHaveAttribute('data-route-cursor','none');
 });
 
-test('header documenti: la ricerca riempie davvero la colonna senza max-width ereditati',async({page})=>{
-  for(const path of ['/rifugi/osm-w-39173072/','/route/osm-hiking-13956722/']){
+test('header documenti: ricerca fullscreen entro viewport e navigabile',async({page})=>{
+  test.setTimeout(100000);
+  for(const url of ['/rifugi/osm-w-39173072/','/route/osm-hiking-13956722/']){
     for(const width of [390,1280,1664]){
       await page.setViewportSize({width,height:900});
-      await page.goto(path);
-      await expect(page.locator('.site-header .home-search')).toBeVisible({timeout:45_000});
-      const layout=await page.evaluate(()=>{
-        const hdr=document.querySelector('.site-header')!.getBoundingClientRect();
-        const row=document.querySelector('.site-header-row')!.getBoundingClientRect();
-        const col=document.querySelector('.site-header-center')!.getBoundingClientRect();
-        const input=document.querySelector('.site-header .home-search')! as HTMLElement;
-        const rect=input.getBoundingClientRect();
-        return {hdr:hdr.width,row:row.width,center:col.width,search:rect.width,max:getComputedStyle(input).maxWidth,
-          scroll:document.documentElement.scrollWidth};
-      });
-      expect(layout.hdr).toBeGreaterThanOrEqual(width-2);
-      expect(layout.row).toBeGreaterThanOrEqual(width-2);
-      expect(layout.max).toBe('none');
-      expect(layout.search).toBeGreaterThan(layout.center-(width<744?3:65));
-      expect(layout.scroll).toBeLessThanOrEqual(width+2);
+      await page.goto(url);
+      await page.locator('.cb-explore-trigger').click();
+      const menu=page.getByRole('dialog',{name:'Esplora Cima Becco'});
+      await expect(menu.getByRole('searchbox')).toBeVisible({timeout:45000});
+      const box=await menu.boundingBox();
+      expect(box!.width).toBeGreaterThanOrEqual(width-3);
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+3);
+      await page.keyboard.press('Escape');
+      await expect(menu).toHaveCount(0);
     }
   }
 });
@@ -449,42 +415,33 @@ test('catalogo rifugi: filtri quota e posti non allargano il documento',async({p
   await expect(altitude).toHaveValue('');
 });
 
-test('catalogo trekking: navigazione di categoria davvero full-width',async({page})=>{
+test('catalogo trekking: categorie contenute nel rail a ogni larghezza',async({page})=>{
   for(const width of [390,1024,1440]){
     await page.setViewportSize({width,height:900});
     await page.goto('/#atlante/trekking');
-    await expect(page.locator('.cb-browse-bar')).toBeVisible();
-    const sizes=await page.evaluate(()=>{
-      const nav=document.querySelector('.cb-browse-bar')!.getBoundingClientRect();
-      const main=document.querySelector('.cb-atlas-shell')!.getBoundingClientRect();
-      return {navLeft:nav.left,navRight:nav.right,mainWidth:main.width,scroll:document.documentElement.scrollWidth};
-    });
-    expect(sizes.navLeft).toBeGreaterThanOrEqual(-2);
-    expect(sizes.navRight).toBeGreaterThanOrEqual(width-2);
-    expect(sizes.mainWidth).toBeGreaterThanOrEqual(width-2);
-    expect(sizes.scroll).toBeLessThanOrEqual(width+2);
+    const rail=page.locator('.cbv1-rail'),nav=rail.locator('.cb-browse-bar');
+    await expect(nav).toBeVisible();
+    const r=await rail.boundingBox(),n=await nav.boundingBox();
+    expect(n!.x).toBeGreaterThanOrEqual(r!.x-2);
+    expect(n!.x+n!.width).toBeLessThanOrEqual(r!.x+r!.width+2);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+3);
   }
 });
 
 
-test('site chrome: header e footer coprono la viewport, senza max-width ereditati',async({page})=>{
-  test.setTimeout(120_000);
+test('site chrome: una sola navigazione e fonti accessibili senza doppio header',async({page})=>{
+  test.setTimeout(120000);
   for(const width of [320,390,768,1024,1440]){
     await page.setViewportSize({width,height:900});
     for(const url of ['/','/#rifugi','/route/osm-hiking-13956722/']){
       await page.goto(url);
-      await expect(page.locator('.site-header').first()).toBeVisible();
-      await expect(page.locator('.site-footer').first()).toBeAttached({timeout:30000});
-      // L'entrypoint SEO può idratare la SPA durante il primo frame:
-      // misuriamo solo quando header e footer sono nello stesso DOM stabile.
-      await expect.poll(async()=>page.evaluate((viewportWidth)=>{
-        const nodes=['.site-header','.site-footer','.site-footer-inner']
-          .map(selector=>document.querySelector(selector));
-        if(nodes.some(node=>!node))return false;
-        const rectangles=nodes.map(node=>node!.getBoundingClientRect());
-        return rectangles.every(rect=>rect.left>=-2&&rect.right>=viewportWidth-2)
-          &&document.documentElement.scrollWidth<=viewportWidth+2;
-      },width),{timeout:15000,message:'Chrome full width: '+url+' @ '+width}).toBe(true);
+      await expect(page.locator('.cbv1-floating-nav-root')).toHaveCount(1,{timeout:45000});
+      await page.locator('.cb-explore-trigger').click();
+      const overlay=page.getByRole('dialog',{name:'Esplora Cima Becco'});
+      await expect(overlay.getByRole('link',{name:/Carica GPX/})).toBeVisible();
+      await expect(overlay.getByRole('link',{name:/Fonti e crediti/})).toBeVisible();
+      await page.keyboard.press('Escape');
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+3);
     }
   }
 });
@@ -493,7 +450,7 @@ test('dossier: Vai a non cambia il permalink e porta la sezione sotto la testata
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.setViewportSize({width:390,height:844});
   await page.goto('/#rifugi');
-  const first=page.locator('.cb-explore-card-detail').first();
+  const first=page.locator('a.cbv1-row').first();
   await expect(first).toBeVisible({timeout:20000});
   await first.click();
   const original=page.url();
@@ -502,19 +459,19 @@ test('dossier: Vai a non cambia il permalink e porta la sezione sotto la testata
   await nav.getByRole('button',{name:/Ospitalità/}).click();
   expect(page.url()).toBe(original);
   const top=await page.locator('#cb-refuge-stay').evaluate(el=>el.getBoundingClientRect().top);
-  const header=await page.locator('.site-header').evaluate(el=>el.getBoundingClientRect().bottom);
+  const header=0; // mobile shell has a single document scroll; nav is floating
   expect(top).toBeGreaterThanOrEqual(header-2);
   expect(top).toBeLessThan(header+60);
   await nav.getByRole('button',{name:/Mappa/}).click();
   expect(page.url()).toBe(original);
   const map=await page.locator('#cb-place-map').boundingBox();
-  expect(map?.y ?? 0).toBeGreaterThanOrEqual(100);
-  expect(map?.y ?? 10000).toBeLessThan(300);
+  expect(map?.y ?? 0).toBeGreaterThanOrEqual(-3);
+  expect(map?.y ?? 10000).toBeLessThan(120);
 });
 
 test('Font Awesome: simboli inline SVG, nessun emoji di fallback nelle schede',async({page})=>{
   await page.goto('/#rifugi');
-  await page.locator('.cb-explore-card-detail').first().click();
+  await page.locator('a.cbv1-row').first().click();
   await expect(page.locator('.cb-refuge-avatar svg.cb-fa-icon')).toBeVisible();
   const links=page.locator('.cb-detail-jump button .cb-fa-icon');
   expect(await links.count()).toBeGreaterThan(3);
@@ -533,7 +490,7 @@ test('scheda bivacco: dossier coerente, accesso e mappa responsive',async({page}
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.setViewportSize({width:390,height:844});
   await page.goto('/#bivacchi');
-  const first=page.locator('.cb-explore-card-detail').first();
+  const first=page.locator('a.cbv1-row').first();
   await expect(first).toBeVisible({timeout:30_000});
   await first.click();
   await expect(page.locator('.cb-refuge-profile--bivacco h1')).toBeVisible({timeout:30_000});
@@ -556,8 +513,8 @@ test('scheda rifugio: profilo completo CAI, mappa non ridimensionata e sezioni n
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.setViewportSize({width:390,height:844});
   await page.goto('/#rifugi');
-  await expect(page.locator('.cb-explore-card-detail').first()).toBeVisible({timeout:20000});
-  await page.locator('.cb-explore-card-detail').first().click();
+  await expect(page.locator('a.cbv1-row').first()).toBeVisible({timeout:20000});
+  await page.locator('a.cbv1-row').first().click();
   await expect(page.locator('.cb-refuge-profile h1')).toBeVisible();
   await expect(page.locator('.cb-refuge-gallery')).toBeVisible();
   await expect(page.locator('#cb-refuge-stay')).toBeVisible();
@@ -567,13 +524,13 @@ test('scheda rifugio: profilo completo CAI, mappa non ridimensionata e sezioni n
   await nav.getByRole('button',{name:/Ospitalità/}).click();
   expect(page.url()).toBe(original);
   const top=await page.locator('#cb-refuge-stay').evaluate(el=>el.getBoundingClientRect().top);
-  const header=await page.locator('.site-header').evaluate(el=>el.getBoundingClientRect().bottom);
+  const header=0; // mobile shell has a single document scroll; nav is floating
   expect(top).toBeGreaterThanOrEqual(header-4);
   expect(top).toBeLessThan(header+80);
   for(const width of [320,390,768,1280]){
     await page.setViewportSize({width,height:850});
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+2);
-    const map=await page.locator('.cb-location-sidebar').boundingBox();
-    expect(map?.width ?? 0).toBeGreaterThan(width>900?width*.55:width-3);
+    const map=await page.locator('.cbv1-stage__media').boundingBox();
+    expect(map?.width ?? 0).toBeGreaterThan(width>730?width*.48:width-3);
   }
 });

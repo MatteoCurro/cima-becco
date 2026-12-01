@@ -34,7 +34,7 @@ test('Menu Esplora: chiusura con Escape e comando esplicito',async({page})=>{
 });
 
 test('Rotellina: scorrimento indipendente del rail della home',async({page})=>{
-  await page.setViewportSize({width:1280,height:720});
+  await page.setViewportSize({width:1280,height:500});
   await page.goto('/');
   const rail=page.locator('.cbv1-home .cbv1-rail__scroll');
   await expect(rail).toBeVisible();

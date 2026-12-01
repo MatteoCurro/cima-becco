@@ -17,3 +17,6 @@ Sul commit c676ca49: build/typecheck/unit/SEO, indici V1 e dossier geografici ve
 
 ## Settimo commit — cime, sentieri e foto-topo
 I dossier GPX e Venue/Cime sono trasferiti alla stessa DossierPageShell (restano i controller, le foto, le recensioni, le azioni GPX e i modali). La navigazione può ricevere la ricerca specifica dell'adapter. Aggiornati i controlli foto-topo e catalogo falesie senza ripristinare il markup classic. La suite e il confronto visivo devono ancora essere validati sul nuovo SHA.
+
+## Ottavo commit — QA canonica
+Suite generale trasferita ai contratti effettivi della shell unica (non ai contenitori classic): mappa mobile prima del rail, colonne dei dossier, permalink GPX, altimetro, fonti, foto e ricerca fullscreen. Test browser aggiuntivo: il file demo 00 viene aperto direttamente e confrontato nelle due risoluzioni per famiglia/peso/dimensioni/interlinea/spaziatura dei titoli; vengono salvati entrambi gli screenshot. Questo è un confronto misurabile ma non certifica l'intera parità visiva delle cinque demo. Il gate resta obbligatorio. Sui commit precedenti i due laghi sono tornati verdi. Non mergeare su un risultato parziale.
