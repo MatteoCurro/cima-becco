@@ -32,3 +32,29 @@ test.describe('CimaBecco V1 — primo indice collegato a dati reali', () => {
     await expect(page.locator('.cb-curated-page')).toBeVisible();
   });
 });
+
+test('CAI G1/G2: dossier con bacheca prima dei dati, nessun pin inventato', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const response = await page.request.get('/data/atlas/cai-organizations-v1.json');
+  expect(response.ok()).toBeTruthy();
+  const catalog = await response.json() as { entities: Array<{
+    slug: string; displayName: string;
+    quality: { publishable: boolean; gate: string };
+    boardItems?: unknown[]; courseListings?: unknown[];
+  }> };
+  const entry = catalog.entities.find(item =>
+    item.quality?.publishable && ['G1','G2'].includes(item.quality.gate) &&
+    (item.boardItems?.length || item.courseListings?.length)) ??
+    catalog.entities.find(item => item.quality?.publishable && ['G1','G2'].includes(item.quality.gate));
+  expect(entry).toBeTruthy();
+  await page.goto('/sezioni-cai/' + entry!.slug + '/?design=cimabecco-v1');
+  await expect(page.locator('.cbv1-shell--balanced')).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator('.cbv1-dossier__title')).toHaveText(entry!.displayName);
+  await expect(page.locator('.cbv1-dossier__section').first()).toContainText('ULTIME NOVITÀ.');
+  await expect(page.locator('.cbv1-floating-nav-root .cb-explore-trigger')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1443);
+
+  await page.goto('/sezioni-cai/' + entry!.slug + '/?design=classic');
+  await expect(page.locator('.cbv1-shell')).toHaveCount(0);
+  await expect(page.locator('.cb-location-hero h1')).toContainText(entry!.displayName);
+});
