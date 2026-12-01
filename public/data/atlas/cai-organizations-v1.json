@@ -1,24 +1,20 @@
 {
   "schemaVersion": "cai-organizations-g1-g2-v1",
-  "generatedAt": "2026-11-30T19:34:10+00:00",
+  "generatedAt": "2026-12-01T06:20:41+00:00",
   "releaseChannel": "CAI_ORGANIZATIONS_G1_G2",
   "isPublished": true,
   "releaseAudit": {
     "scope": "verified_G1_noindex_plus_prior_G2",
     "publicationApproval": "national_533_G0_G1_independent_sources_v1",
     "sourceG0Count": 533,
-    "g1Noindex": 120,
+    "g1Noindex": 122,
     "g2Indexable": 37,
-    "g0HeldOutsidePublic": 376,
+    "g0HeldOutsidePublic": 374,
     "publishedOnlyVerifiedIdentity": true,
     "officeMapPointsApproved": 0,
     "existingG2ContentPreserved": true,
     "unverifiedFacilityRelationsExcluded": true,
-    "nationalDirectoryIsNotFullyPublished": true,
-    "sourceVerifiedFeedsIncluded": 27,
-    "newOfficialFeedArticlesAdded": 64,
-    "officialFeedArticlesEverAdded": 64,
-    "feedItemsRemainAnnouncementsNotCalendarEvents": true
+    "nationalDirectoryIsNotFullyPublished": true
   },
   "entities": [
     {
@@ -2703,6 +2699,156 @@
       "verifiedHomepage": {
         "url": "https://organizzazione.cai.it/sez-volpiano/",
         "checkedAt": "2026-11-29T11:07:57+00:00"
+      },
+      "boardLinks": [],
+      "boardItems": [],
+      "courseListings": [],
+      "mediaReview": [],
+      "relationsReview": [],
+      "boardReview": [],
+      "description": null
+    },
+    {
+      "id": "org:cai:sezione:9212054",
+      "organizationId": "org:cai:sezione:9212054",
+      "kind": "organization",
+      "subtype": "cai_section",
+      "name": "NOVI LIGURE",
+      "displayName": "CAI NOVI LIGURE",
+      "aliases": [],
+      "slug": "cai-novi-ligure",
+      "slugAliases": [],
+      "sourceIds": {
+        "cai": {
+          "tipo": "sezione",
+          "codice": "9212054"
+        }
+      },
+      "headOffice": {
+        "officeType": "legal_office_reported",
+        "addressLines": [
+          "Via Giuseppe Verdi 37",
+          "NOVI LIGURE - 15067 (AL)"
+        ],
+        "geo": null,
+        "sourceId": "cai:sezione:9212054",
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9212054&tipo=sezione",
+        "checkedAt": "2026-11-29T14:31:36+00:00"
+      },
+      "physicalOffices": [],
+      "contacts": [
+        {
+          "type": "email",
+          "value": "noviligure@cai.it",
+          "sourceId": "cai:sezione:9212054",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9212054&tipo=sezione",
+          "checkedAt": "2026-11-29T14:31:36+00:00"
+        },
+        {
+          "type": "pec",
+          "value": "noviligure@pec.cai.it",
+          "sourceId": "cai:sezione:9212054",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9212054&tipo=sezione",
+          "checkedAt": "2026-11-29T14:31:36+00:00"
+        },
+        {
+          "type": "telefono",
+          "value": "3249898748",
+          "sourceId": "cai:sezione:9212054",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9212054&tipo=sezione",
+          "checkedAt": "2026-11-29T14:31:36+00:00"
+        },
+        {
+          "type": "telefono",
+          "value": "3480304321",
+          "sourceId": "cai:sezione:9212054",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9212054&tipo=sezione",
+          "checkedAt": "2026-11-29T14:31:36+00:00"
+        }
+      ],
+      "websites": [
+        {
+          "url": "http://lnx.cainoviligure.it/wp",
+          "sourceId": "cai:sezione:9212054",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9212054&tipo=sezione",
+          "checkedAt": "2026-11-29T14:31:36+00:00"
+        }
+      ],
+      "parentOrganizationId": null,
+      "regionalGroupId": null,
+      "affiliatedOrganizations": [],
+      "ownedFacilities": [],
+      "operatedFacilities": [],
+      "managedTrails": [],
+      "relations": [],
+      "activities": [],
+      "courses": [],
+      "events": [],
+      "institutionalMedia": [],
+      "media": [],
+      "textSources": [],
+      "facts": {
+        "regionalNameReported": {
+          "value": "Piemonte",
+          "unit": null,
+          "sourceId": "cai:sezione:9212054",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9212054&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T14:31:36+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        },
+        "foundationYearReported": {
+          "value": 1960,
+          "unit": "year",
+          "sourceId": "cai:sezione:9212054",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9212054&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T14:31:36+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        }
+      },
+      "factsAlternatives": [],
+      "history": null,
+      "source": {
+        "provider": "cai",
+        "sourceId": "cai:sezione:9212054",
+        "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9212054&tipo=sezione",
+        "evidenceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9212054",
+        "licence": null,
+        "retrievedAt": "2026-11-29T14:31:36+00:00",
+        "officialSiteUrl": "https://lnx.cainoviligure.it/wp/"
+      },
+      "editorialStatus": "linked",
+      "quality": {
+        "gate": "G1",
+        "identityVerified": true,
+        "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
+        "headOfficeVerified": true,
+        "seoIndexable": false,
+        "publishable": true,
+        "reviewRequired": false
+      },
+      "identityEvidence": {
+        "sourceCodeFrom": "current_CAI_public_directory",
+        "directorySourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9212054",
+        "directoryCheckedAt": "2026-11-29T14:26:52+00:00",
+        "verifiedAgainstCurrentKeyedApiAt": "2026-11-29T14:31:36+00:00",
+        "crosscheck": "same_CAI_code+same_subtype+exact_name"
+      },
+      "directoryOfficeObservation": {
+        "addressReported": "Via Giuseppe Verdi, 37 Novi Ligure (AL) 15067",
+        "geo": null,
+        "sourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/",
+        "checkedAt": "2026-11-29T14:26:52+00:00",
+        "status": "requires_exact_office_crosscheck"
+      },
+      "verifiedHomepage": {
+        "url": "https://lnx.cainoviligure.it/wp/",
+        "checkedAt": "2026-12-01T06:12:44+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
@@ -24741,6 +24887,149 @@
       "verifiedHomepage": {
         "url": "https://www.coppodellorso.it/",
         "checkedAt": "2026-11-29T11:17:20+00:00"
+      },
+      "boardLinks": [],
+      "boardItems": [],
+      "courseListings": [],
+      "mediaReview": [],
+      "relationsReview": [],
+      "boardReview": [],
+      "description": null
+    },
+    {
+      "id": "org:cai:sezione:9238003",
+      "organizationId": "org:cai:sezione:9238003",
+      "kind": "organization",
+      "subtype": "cai_section",
+      "name": "SALERNO",
+      "displayName": "CAI SALERNO",
+      "aliases": [],
+      "slug": "cai-salerno",
+      "slugAliases": [],
+      "sourceIds": {
+        "cai": {
+          "tipo": "sezione",
+          "codice": "9238003"
+        }
+      },
+      "headOffice": {
+        "officeType": "legal_office_reported",
+        "addressLines": [
+          "Via Porta Di Mare 26",
+          "SALERNO - 84121 (SA)"
+        ],
+        "geo": null,
+        "sourceId": "cai:sezione:9238003",
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9238003&tipo=sezione",
+        "checkedAt": "2026-11-29T14:53:12+00:00"
+      },
+      "physicalOffices": [],
+      "contacts": [
+        {
+          "type": "email",
+          "value": "info@caisalerno.it",
+          "sourceId": "cai:sezione:9238003",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9238003&tipo=sezione",
+          "checkedAt": "2026-11-29T14:53:12+00:00"
+        },
+        {
+          "type": "pec",
+          "value": "salerno@pec.cai.it",
+          "sourceId": "cai:sezione:9238003",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9238003&tipo=sezione",
+          "checkedAt": "2026-11-29T14:53:12+00:00"
+        },
+        {
+          "type": "telefono",
+          "value": "3338502818",
+          "sourceId": "cai:sezione:9238003",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9238003&tipo=sezione",
+          "checkedAt": "2026-11-29T14:53:12+00:00"
+        }
+      ],
+      "websites": [
+        {
+          "url": "http://caisalerno.it",
+          "sourceId": "cai:sezione:9238003",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9238003&tipo=sezione",
+          "checkedAt": "2026-11-29T14:53:12+00:00"
+        }
+      ],
+      "parentOrganizationId": null,
+      "regionalGroupId": null,
+      "affiliatedOrganizations": [],
+      "ownedFacilities": [],
+      "operatedFacilities": [],
+      "managedTrails": [],
+      "relations": [],
+      "activities": [],
+      "courses": [],
+      "events": [],
+      "institutionalMedia": [],
+      "media": [],
+      "textSources": [],
+      "facts": {
+        "regionalNameReported": {
+          "value": "Campania",
+          "unit": null,
+          "sourceId": "cai:sezione:9238003",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9238003&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T14:53:12+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        },
+        "foundationYearReported": {
+          "value": 1986,
+          "unit": "year",
+          "sourceId": "cai:sezione:9238003",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9238003&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T14:53:12+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        }
+      },
+      "factsAlternatives": [],
+      "history": null,
+      "source": {
+        "provider": "cai",
+        "sourceId": "cai:sezione:9238003",
+        "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9238003&tipo=sezione",
+        "evidenceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9238003",
+        "licence": null,
+        "retrievedAt": "2026-11-29T14:53:12+00:00",
+        "officialSiteUrl": "https://caisalerno.it"
+      },
+      "editorialStatus": "linked",
+      "quality": {
+        "gate": "G1",
+        "identityVerified": true,
+        "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
+        "headOfficeVerified": true,
+        "seoIndexable": false,
+        "publishable": true,
+        "reviewRequired": false
+      },
+      "identityEvidence": {
+        "sourceCodeFrom": "current_CAI_public_directory",
+        "directorySourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9238003",
+        "directoryCheckedAt": "2026-11-29T14:26:52+00:00",
+        "verifiedAgainstCurrentKeyedApiAt": "2026-11-29T14:53:12+00:00",
+        "crosscheck": "same_CAI_code+same_subtype+exact_name"
+      },
+      "directoryOfficeObservation": {
+        "addressReported": "Via Porta Di Mare, 26 Salerno (SA) 84121",
+        "geo": null,
+        "sourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/",
+        "checkedAt": "2026-11-29T14:26:52+00:00",
+        "status": "requires_exact_office_crosscheck"
+      },
+      "verifiedHomepage": {
+        "url": "https://caisalerno.it",
+        "checkedAt": "2026-12-01T06:18:52+00:00"
       },
       "boardLinks": [],
       "boardItems": [],
