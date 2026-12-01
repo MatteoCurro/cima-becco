@@ -272,10 +272,8 @@ html.cb-cimabecco-v1 .cbv1-dossier__title { font: 900 clamp(42px,4.2vw,80px)/.93
 /* Mappa CimaBecco V1 · anteprima documentata con link canonico verificato.
    La stessa classe serve sia GPX sia punti reali: nessun layout verticale. */
 html.cb-cimabecco-v1 .cbv1-map-preview {
-  /* Home uses the same component but has no AtlasShell token ancestor. */
-  --cbv1-green:#153e30; --cbv1-green-soft:#315d4a; --cbv1-pink:#e92a79;
-  --cbv1-font-display:'Archivo','Arial Narrow',sans-serif;
-  --cbv1-font-body:'DM Sans',Arial,sans-serif;
+  /* All tokens resolve from the canonical html.cb-cimabecco-v1 root.
+     A second local definition caused drift between map popup and dossier. */
   display:flex; flex-direction:column; gap:7px; color:var(--cbv1-green);
   max-width:min(310px,78vw); padding:4px 2px 6px;
   font:500 13px/1.45 var(--cbv1-font-body);

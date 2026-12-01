@@ -334,3 +334,6 @@ Ogni passo si chiude con: codice sul branch, file interessati, prova su dati rea
 - [x] Nuovo controllo automatico dei token condivisi e ownership V1; enumerazione di tutti i test Playwright nuovi con `--list` prima di installare browser.
 - [x] Audit differenze PR #251 vs PR #252: cartografia DEM, progetto Home, pannelli foto-topo e layout presenti nelle versioni successive della #252; non cherry-pickare l'intera PR #251. Vedere `RECONCILIAZIONE_PR251.md`.
 - [ ] QA finale, screenshots e canary con origine Mapbox autorizzata; nessun merge finché core, classic, indici, cartografia e dossier non sono verdi sull'esatto commit.
+
+- [x] Deduplicata la definizione dei token nel popup mappa V1: vengono ereditati dall'elemento `html.cb-cimabecco-v1` come ogni altro componente del tema. Il controllo CSS verifica che ci sia una sola definizione per token.
+- [x] Test privacy V1: la scheda pubblica renderizza la shell condivisa, ma non legge `cima_public_saved_routes` quando `show_saved_routes=false`.

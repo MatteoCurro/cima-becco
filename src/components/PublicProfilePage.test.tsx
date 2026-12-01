@@ -15,6 +15,7 @@ vi.mock('../lib/api', () => ({
 vi.mock('../lib/pageTitle', () => ({ usePageTitle: vi.fn() }));
 vi.mock('./SiteChrome', () => ({
   SiteHeader: () => <header>Header</header>,
+  Wordmark: () => <span>Marchio CimaBecco</span>,
   SiteFooter: () => <footer>Footer</footer>,
 }));
 
@@ -22,6 +23,7 @@ afterEach(() => {
   cleanup();
   vi.clearAllMocks();
   window.location.hash = '';
+  document.documentElement.classList.remove('cb-cimabecco-v1');
 });
 
 describe('public profile privacy', () => {
@@ -83,4 +85,35 @@ describe('public profile privacy', () => {
     await screen.findByRole('heading', { name: 'QUI NON C’È NESSUNO. ANCORA.' });
     expect(mock.from).not.toHaveBeenCalled();
   });
+  it('V1 riusa la shell pubblica senza leggere salvataggi non consentiti', async () => {
+    document.documentElement.classList.add('cb-cimabecco-v1');
+    window.location.hash = '#profilo/rocky';
+    mock.from.mockImplementation((table: string) => {
+      if (table !== 'cima_public_profiles') throw new Error('Unexpected private read: '+table);
+      return {
+        select: () => ({
+          eq: () => ({
+            eq: () => ({
+              maybeSingle: async () => ({
+                data: {
+                  display_name: 'rocky',
+                  user_id: '00000000-0000-0000-0000-000000000001',
+                  bio: 'Amo la montagna.',
+                  show_saved_routes: false,
+                }, error: null,
+              }),
+            }),
+          }),
+        }),
+      };
+    });
+    const view=render(<PublicProfilePage />);
+    await screen.findByRole('heading', { name: 'rocky' });
+    expect(view.container.querySelector('.cbv1-dossier-shell')).toBeTruthy();
+    expect(view.container.querySelector('.cbv1-profile__stage')).toBeTruthy();
+    expect(mock.from).toHaveBeenCalledTimes(1);
+    expect(mock.from).not.toHaveBeenCalledWith('cima_public_saved_routes');
+    expect(mock.fetchCommunityRoutes).not.toHaveBeenCalled();
+  });
+
 });
