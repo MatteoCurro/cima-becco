@@ -16,13 +16,11 @@ import { SiteSearch } from './SearchBar';
 export function Wordmark({ size = 36, href = '/#' }: { size?: number; href?: string }) {
   return (
     <a className="wordmark" href={href} aria-label="Cima Becco — home" title="Non è un cervo. Grazie.">
-      {typeof document!=='undefined'&&document.documentElement.classList.contains('cb-terra-forma')
-        ? <span className="brandShape" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none" width={size} height={size}>
+      <span className="brandShape" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none" width={size} height={size}>
             <path d="M8 37L21 8 34 37" stroke="currentColor" strokeWidth="4.2"/>
             <path d="M5 4v5c0 6 6 8 10 13l6 8 6-8C31 17 37 15 37 9V4" stroke="currentColor" strokeWidth="4.2"/>
             <path d="M21 0v5" stroke="#ed2c79" strokeWidth="2.3"/>
           </svg></span>
-        : <Mark size={size}/>}
       <span className="wordmark-text"><b>CIMA</b><em>BECCO</em></span>
     </a>
   );
@@ -36,7 +34,6 @@ export function Wordmark({ size = 36, href = '/#' }: { size?: number; href?: str
 export function SiteHeader({ center = <SiteSearch />, sticky = false, floating = false }: { center?: ReactNode; sticky?: boolean; floating?: boolean }) {
   const [exploreOpen, setExploreOpen] = useState(false);
   const headerRef=useRef<HTMLElement>(null);
-  const isTerra=floating || (typeof document!=='undefined'&&document.documentElement.classList.contains('cb-terra-forma'));
   useEffect(()=>{
     if(!exploreOpen)return;
     const closeOutside=(event:PointerEvent)=>{
@@ -45,17 +42,17 @@ export function SiteHeader({ center = <SiteSearch />, sticky = false, floating =
     const onKey=(event:KeyboardEvent)=>{if(event.key==='Escape')setExploreOpen(false);};
     const onHash=()=>setExploreOpen(false);
     const previousOverflow=document.body.style.overflow;
-    if(isTerra)document.body.style.overflow='hidden';
+    document.body.style.overflow='hidden';
     document.addEventListener('pointerdown',closeOutside);
     document.addEventListener('keydown',onKey);
     window.addEventListener('hashchange',onHash);
     return ()=>{
       document.removeEventListener('pointerdown',closeOutside);
-      if(isTerra)document.body.style.overflow=previousOverflow;
+      document.body.style.overflow=previousOverflow;
       document.removeEventListener('keydown',onKey);
       window.removeEventListener('hashchange',onHash);
     };
-  },[exploreOpen,isTerra]);
+  },[exploreOpen]);
   return (
     <header ref={headerRef} className={`site-header${sticky ? ' sticky' : ''}${floating ? ' cbv1-header--floating' : ''}`}>
       <div className="site-header-row">
@@ -72,7 +69,7 @@ export function SiteHeader({ center = <SiteSearch />, sticky = false, floating =
           {COMMUNITY_ACCOUNTS_READY && <AccountMenu />}
         </div>
       </div>
-      {exploreOpen && (isTerra ?
+      {exploreOpen && (
         <div id="cb-explore-menu" className="exploreOverlay" role="dialog" aria-modal="true" aria-label="Esplora Cima Becco">
           <div className="exploreInner">
             <div className="exploreTop">
@@ -80,7 +77,7 @@ export function SiteHeader({ center = <SiteSearch />, sticky = false, floating =
               <button type="button" className="overlayClose" aria-label="Chiudi Esplora"
                 onClick={()=>setExploreOpen(false)}>Chiudi ×</button>
             </div>
-            <h2>Fuori, <em>c'è tutto.</em></h2>
+            <h2>Fuori.<br/><em>Dentro.</em><br/>Ovunque.</h2>
             <p className="exploreIntro">Scegli una direzione. La mappa ti porta lì.</p>
             <div className="megaGroups">
               {exploreGroups.map((group,index)=><section key={group.title}>
@@ -88,25 +85,17 @@ export function SiteHeader({ center = <SiteSearch />, sticky = false, floating =
                 {group.items.map(item=>item.href
                   ?<a key={item.label} href={item.href} onClick={()=>setExploreOpen(false)}>
                     {item.label}<span aria-hidden="true">↗</span></a>
-                  :<span key={item.label} className="cb-tf-unavailable">{item.label} · presto</span>)}
+                  :<span key={item.label} className="cbv1-unavailable">{item.label} · presto</span>)}
               </section>)}
               <section className="megaSpecial">
                 <span className="megaHeading">IL FOCUS DEL GIORNO</span>
                 <a href="/" onClick={()=>setExploreOpen(false)}>Scopri la zona di oggi <span aria-hidden="true">↗</span></a>
                 <p>Un territorio diverso ogni giorno. Le connessioni sono quelle documentate nell'Atlante.</p>
                 <a href="/#pianifica" onClick={()=>setExploreOpen(false)}>Pianifica un percorso <span aria-hidden="true">↗</span></a>
-                <a href="/?design=classic" className="cb-tf-classic" onClick={()=>setExploreOpen(false)}>Torna alla grafica precedente <span aria-hidden="true">↗</span></a>
               </section>
             </div>
           </div>
-        </div> :
-        <nav id="cb-explore-menu" className="cb-explore-menu" aria-label="Esplora Cima Becco">
-          {exploreGroups.map(group=><section key={group.title}><strong>{group.title}</strong>
-            {group.items.map(item=>item.href?<a key={item.label} href={item.href} onClick={()=>setExploreOpen(false)}>{item.label}</a>
-              :<span key={item.label}>{item.label} · prossimamente</span>)}</section>)}
-          <section><strong>Strumenti</strong><a href="/#pianifica" onClick={()=>setExploreOpen(false)}>Pianifica un percorso</a>
-            <a href="/?design=terra" onClick={()=>setExploreOpen(false)}>Prova la grafica Terra Forma</a></section>
-        </nav>)};
+        </div>)}
     </header>
   );
 }
