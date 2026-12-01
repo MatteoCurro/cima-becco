@@ -6,7 +6,9 @@ import { ResultsList } from './components/ResultsList';
 import { GpxDropzone, type LoadedGpx } from './components/GpxDropzone';
 import { GpxPanel } from './components/GpxPanel';
 import { SearchBar } from './components/SearchBar';
-import { FilterBar, RouteFilterControls, type BrowseMode } from './components/FilterBar';
+import { FilterBar, RouteFilterControls, SummitFilterControls, type BrowseMode } from './components/FilterBar';
+import { SummitsIndexV1 } from './components/SummitsIndexV1';
+import type { PublishedSummit } from './lib/summitRelease';
 import { RoutesIndexV1 } from './components/RoutesIndexV1';
 import { VenueDetail, VenueDetailSkeleton, VenueNotFound } from './components/VenueDetail';
 import { RoutesList } from './components/RoutesList';
@@ -65,7 +67,7 @@ import { track } from './lib/analytics';
 import { openMapWith, takeMapIntent } from './lib/mapIntent';
 import { countryArea, detectCountry } from './lib/country';
 import { formatRadius } from './lib/units';
-import { isWorldPeakSlug, peaksInView, worldPeakBySlug, worldPeakByCanonicalSlug } from './lib/worldPeaks';
+import { isWorldPeakSlug, peaksInView, worldPeakBySlug, worldPeakByCanonicalSlug, loadVerifiedSummitProfiles } from './lib/worldPeaks';
 
 /** One shared empty list, so "no dataset yet" is a stable reference to memo on. */
 const NO_VENUES: Venue[] = [];
@@ -324,9 +326,38 @@ function MapApp() {
   const [peakLooked, setPeakLooked] = useState<string | null>(null);
   const [filters, setFilters] = useState<VenueFilters>(NO_FILTERS);
   const [mode, setMode] = useState<BrowseMode>(() =>
-    initialMapMode(window.location.hash,lastMapMode(),isRouteDetail),
+    document.documentElement.classList.contains('cb-cimabecco-v1') &&
+      window.location.pathname.replace(/\\/$/,'').endsWith('/cime') ?
+      'climbs':initialMapMode(window.location.hash,lastMapMode(),isRouteDetail),
   );
   const [routeFilters, setRouteFilters] = useState<RouteFilters>(NO_ROUTE_FILTERS);
+  const [summitProfiles,setSummitProfiles]=useState<PublishedSummit[]>([]);
+  const [summitSourceReady,setSummitSourceReady]=useState(false);
+  const [summitSourceError,setSummitSourceError]=useState<string|null>(null);
+  useEffect(()=>{
+    if(!document.documentElement.classList.contains('cb-cimabecco-v1')||mode!=='climbs')return;
+    let cancelled=false;
+    void loadVerifiedSummitProfiles().then(profiles=>{
+      if(cancelled)return;
+      setSummitProfiles([...profiles.values()]);
+      setSummitSourceReady(true);
+      setSummitSourceError(profiles.size===0?
+        'Catalogo G2 non disponibile: nessun dossier è stato ricostruito dalle fonti G0.':null);
+    }).catch(()=>{
+      if(cancelled)return;
+      setSummitSourceReady(true);
+      setSummitSourceError('Catalogo G2 momentaneamente non disponibile.');
+    });
+    return ()=>{cancelled=true;};
+  },[mode]);
+  useEffect(()=>{
+    // V1 /cime uses the same classic VenueFilters, constrained to summits.
+    // Avoid rendering old stair/urban POIs in a mountain summit catalogue.
+    if(document.documentElement.classList.contains('cb-cimabecco-v1')&&mode==='climbs'){
+      setFilters(current=>current.types.length===1&&current.types[0]==='hill'?
+        current:{...current,types:['hill']});
+    }
+  },[mode]);
   const [selectedRouteSlug, setSelectedRouteSlug] = useState<string | null>(null);
   const [hoveredRouteSlug, setHoveredRouteSlug] = useState<string | null>(null);
   const [routeHoverIndex, setRouteHoverIndex] = useState<number | null>(null);
@@ -1249,6 +1280,55 @@ function MapApp() {
   const v1RouteIndex=typeof document!=='undefined'&&
     document.documentElement.classList.contains('cb-cimabecco-v1')&&
     mode==='routes'&&!isRouteDetail&&!detailSlug&&!droppedGpx&&!gpxOpen&&Boolean(dataset);
+  const v1SummitIndex=typeof document!=='undefined'&&
+    document.documentElement.classList.contains('cb-cimabecco-v1')&&
+    mode==='climbs'&&!isRouteDetail&&!detailSlug&&!droppedGpx&&!gpxOpen&&Boolean(dataset);
+  if(v1SummitIndex)return <SummitsIndexV1
+    verified={summitProfiles}
+    raw={venues}
+    loaded={Boolean(dataset)}
+    sourceReady={summitSourceReady}
+    error={summitSourceError}
+    selectedSlug={hoveredSlug||selectedSlug}
+    expanded={mapExpanded}
+    filters={<div className="cbv1-summits__filter-bar">
+      <SearchBar venues={allVenues} routes={allRoutes}
+        onPick={slug=>{
+          setMode('climbs');
+          setSelectedRouteSlug(null);
+          if(!venues.some(venue=>venue.slug===slug))setFilters({...NO_FILTERS,types:['hill']});
+          selectVenue(slug,true);
+        }}
+        onPickRoute={pickRouteFromSearch}
+        onFitBounds={bounds=>{
+          setMode('climbs');
+          showArea(bounds,true);
+        }}
+        onLocate={handleLocate}/>
+      <SummitFilterControls types={['hill']}
+        visibleVenues={viewportVenues.filter(v=>v.type==='hill')}
+        filters={filters}
+        savedCount={favorites.size}
+        onChange={next=>{
+          if(next.savedOnly&&!filters.savedOnly){
+            const bounds=boundsOf(allVenues.filter(v=>v.type==='hill'&&favorites.has(v.slug)));
+            if(bounds)setFocusBounds({bounds,nonce:Date.now()});
+          }
+          setFilters({...next,types:['hill']});
+        }}/>
+    </div>}
+    map={<>
+      <Suspense fallback={<div className="map-skeleton"><div className="map-skeleton-pulse"/></div>}>
+        {browseMap}
+      </Suspense>
+      {mapError&&<p role="alert" className="cbv1-route__map-status">{mapError}</p>}
+    </>}
+    onFocus={({lat,lng,slug})=>{
+      setFocus({lng,lat,nonce:Date.now()});
+      if(slug)setSelectedSlug(slug);
+    }}
+    onHover={setHoveredSlug}
+  />;
   if(v1RouteIndex)return (
     <RoutesIndexV1
       routes={planner.listedRoutes}
