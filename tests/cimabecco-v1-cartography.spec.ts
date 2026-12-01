@@ -1,0 +1,78 @@
+import { expect, test } from '@playwright/test';
+import { mkdirSync } from 'node:fs';
+
+/**
+ * CimaBecco V1 MapLibre contract. Real source coordinates, no synthetic elevation
+ * or alternate map engine. Tests exercise the actual index and home controllers.
+ */
+test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
+  for (const width of [390, 1440]) {
+    test(`indice topografico 2D e marker stabili, ${width}px`, async ({ page }) => {
+      test.setTimeout(90_000);
+      await page.setViewportSize({ width, height: 850 });
+      await page.goto('/?design=cimabecco-v1#rifugi');
+      const map = page.locator('.cbv1-stage__media .cb-atlas-map-wrap[data-presentation="index"]');
+      await expect(map).toBeVisible({ timeout: 30_000 });
+      await expect(page.locator('.cbv1-shell--index')).toBeVisible();
+      await expect(map.locator('[aria-label="Attiva rilievo 3D"]')).toHaveCount(0);
+
+      // Changing hover must not discard the canvas or instantiate another map.
+      const canvas = map.locator('.cb-atlas-map').first();
+      await expect(canvas).toBeVisible();
+      await canvas.evaluate(el => el.setAttribute('data-camera-qa', 'preserved'));
+      const first = page.locator('.cbv1-row').first();
+      await expect(first).toBeVisible({ timeout: 30_000 });
+      await first.hover();
+      await expect(canvas).toHaveAttribute('data-camera-qa', 'preserved');
+      await first.hover({ force: true });
+      await expect(canvas).toHaveAttribute('data-camera-qa', 'preserved');
+
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      expect(overflow).toBeLessThanOrEqual(3);
+      if (process.env.CB_CAPTURE_CBV1_CARTO === '1') {
+        mkdirSync('build/cimabecco-v1', { recursive: true });
+        await page.screenshot({path:`build/cimabecco-v1/rifugi-${width}.png`,fullPage:true});
+      }
+    });
+  }
+
+  test('home V1 con focus editoriale reale: 3D opzionale, preview e fallback coerente', async ({ page }) => {
+    test.setTimeout(90_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/?design=cimabecco-v1');
+    await expect(page.locator('#workspace.cb-tf-home')).toBeVisible({ timeout: 30_000 });
+    const map = page.locator('#mapPane .cb-atlas-map-wrap[data-presentation="home"]');
+    await expect(map).toBeVisible();
+    const eligible = await map.getAttribute('data-dem-eligible');
+    const activate3d = page.getByRole('button', { name: '3D', exact:true });
+    await expect(activate3d).toBeVisible();
+    if (eligible === 'false') await expect(activate3d).toBeDisabled();
+    else await expect(activate3d).toBeEnabled();
+
+    // Explicit 2D must remain available, including without Mapbox tiles.
+    await page.getByRole('button', { name:'2D',exact:true }).click();
+    await expect(page.getByRole('button', {name:'2D',exact:true})).toHaveAttribute('aria-pressed','true');
+    await expect(map).toBeVisible();
+    const items = page.locator('#sidebar .featuredItem');
+    if (await items.count()) {
+      const links = await items.evaluateAll(nodes => nodes.map(node => node.getAttribute('href')||''));
+      expect(links.every(link => link.startsWith('/') && !link.startsWith('//'))).toBe(true);
+    }
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow).toBeLessThanOrEqual(3);
+    if (process.env.CB_CAPTURE_CBV1_CARTO === '1') {
+      mkdirSync('build/cimabecco-v1', { recursive: true });
+      await page.screenshot({path:'build/cimabecco-v1/home-1440.png',fullPage:true});
+    }
+  });
+
+  test('classic mantiene la visualizzazione originale e non richiede token Mapbox', async ({page}) => {
+    await page.goto('/?design=classic#rifugi');
+    await expect(page.locator('html')).not.toHaveClass(/cb-cimabecco-v1/);
+    await expect(page.locator('.cbv1-shell')).toHaveCount(0);
+    await expect(page.locator('.cb-explore-workspace')).toBeVisible({timeout:25_000});
+    const atlasMap = page.locator('.cb-explore-map-panel .cb-atlas-map-wrap');
+    await expect(atlasMap).toBeVisible();
+    await expect(atlasMap).toHaveAttribute('data-presentation','index');
+  });
+});
