@@ -24,12 +24,13 @@ test.describe('CimaBecco V1 — primo indice collegato a dati reali', () => {
     });
   }
 
-  test('rollback classico senza alterare dati o permalink', async ({ page }) => {
+  test('parametro storico inerte senza alterare dati o permalink', async ({ page }) => {
     await page.goto('/falesie/?design=cimabecco-v1');
     await expect(page.locator('.cbv1-shell--index')).toBeVisible();
     await page.goto('/falesie/?design=classic');
-    await expect(page.locator('.cbv1-shell')).toHaveCount(0);
-    await expect(page.locator('.cb-curated-page')).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute('data-cb-design','cimabecco-v1');
+    await expect(page.locator('html')).not.toHaveClass(/cb-terra-forma/);
+    await expect(page.locator('.cbv1-shell--index')).toBeVisible({timeout:40_000});
   });
 });
 
@@ -55,6 +56,7 @@ test('CAI G1/G2: dossier con bacheca prima dei dati, nessun pin inventato', asyn
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1443);
 
   await page.goto('/sezioni-cai/' + entry!.slug + '/?design=classic');
-  await expect(page.locator('.cbv1-shell')).toHaveCount(0);
-  await expect(page.locator('.cb-location-hero h1')).toContainText(entry!.displayName);
+  await expect(page.locator('html')).toHaveAttribute('data-cb-design','cimabecco-v1');
+  await expect(page.locator('html')).not.toHaveClass(/cb-terra-forma/);
+  await expect(page.locator('.cbv1-shell--balanced')).toBeVisible({timeout:40_000});
 });

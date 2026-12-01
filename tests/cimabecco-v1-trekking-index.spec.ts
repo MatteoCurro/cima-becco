@@ -112,7 +112,7 @@ test.describe('CimaBecco V1 · trekking documentati e GPX delle singole tappe',(
   });
 
 
-  test('@dossier trekking: shell condivisa, fonti e classic',async({page})=>{
+  test('@dossier trekking: shell condivisa, fonti e URL storico',async({page})=>{
     test.setTimeout(110_000);
     await page.goto('/?design=cimabecco-v1#atlante/trekking');
     const row=page.locator('.cbv1-trekking-shell a.cbv1-row').first();
@@ -127,16 +127,17 @@ test.describe('CimaBecco V1 · trekking documentati e GPX delle singole tappe',(
     await expect(shell.locator('#cb-place-map')).toBeVisible();
     await expect(page.locator('.cb-atlas-page > .site-header')).toHaveCount(0);
     await page.goto(href+'?design=classic');
-    await expect(page.locator('.cbv1-dossier-shell')).toHaveCount(0);
-    await expect(page.locator('.cb-location-body')).toHaveCount(1);
+    await expect(page.locator('html')).toHaveAttribute('data-cb-design','cimabecco-v1');
+    await expect(page.locator('html')).not.toHaveClass(/cb-terra-forma/);
+    await expect(page.locator('.cbv1-shell--balanced')).toBeVisible({timeout:40_000});
   });
 
-  test('rollback classic riusa lo stesso catalogo e lascia i dossier intatti',async({page})=>{
+  test('parametro storico inerte riusa lo stesso catalogo e lascia i dossier intatti',async({page})=>{
     await page.goto('/?design=cimabecco-v1#atlante/trekking');
     await expect(page.locator('.cbv1-trekking-shell')).toBeVisible({timeout:35_000});
     await page.goto('/?design=classic#atlante/trekking');
-    await expect(page.locator('.cbv1-trekking-shell')).toHaveCount(0);
-    await expect(page.locator('.cb-atlas-page')).toBeVisible({timeout:35_000});
-    await expect(page.locator('.cb-atlas-trek').first()).toBeVisible({timeout:35_000});
+    await expect(page.locator('html')).toHaveAttribute('data-cb-design','cimabecco-v1');
+    await expect(page.locator('html')).not.toHaveClass(/cb-terra-forma/);
+    await expect(page.locator('.cbv1-trekking-shell')).toBeVisible({timeout:40_000});
   });
 });

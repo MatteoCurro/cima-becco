@@ -1,79 +1,65 @@
 import {test,expect} from '@playwright/test';
 import {mkdirSync} from 'node:fs';
 
-/** Source-of-truth CSS is the supplied Terra Forma V.1 ZIP, not a reskinned mock. */
-test('Terra Forma real daily focus, independent scrolling and fullscreen Explore',async({page})=>{
+/** Legacy filename retained for the workflow only; the runtime has one theme. */
+for(const width of [320,390,768,1024,1440]) {
+  test('Demo canonica: shell, navigazione e scroll a '+width+'px', async ({page})=>{
+    await page.setViewportSize({width,height:900});
+    await page.goto('/');
+    const shell=page.locator('.cbv1-home');
+    await expect(shell).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute('data-cb-design','cimabecco-v1');
+    await expect(page.locator('html')).not.toHaveClass(/cb-terra-forma/);
+    const rail=shell.locator('.cbv1-rail'),stage=shell.locator('.cbv1-stage');
+    const left=await rail.boundingBox(),right=await stage.boundingBox();
+    expect(left).not.toBeNull();expect(right).not.toBeNull();
+    if(width>730){
+      expect(Math.abs(left!.x+left!.width-right!.x)).toBeLessThan(3);
+      expect(right!.height).toBeGreaterThan(850);
+      if(width>980)expect(Math.abs(left!.width/width-.39)).toBeLessThan(.02);
+    }else{
+      expect(right!.y+right!.height).toBeLessThanOrEqual(left!.y+3);
+      await expect(shell.locator('.cbv1-stage__mobile-brand')).toBeVisible();
+    }
+    await expect(page.locator('.cbv1-floating-nav-root .cb-explore-trigger')).toBeVisible();
+    await page.locator('.cb-explore-trigger').click();
+    const menu=page.getByRole('dialog',{name:'Esplora Cima Becco'});
+    await expect(menu).toBeVisible();
+    await expect(menu.getByRole('heading')).toContainText('Fuori.');
+    await expect(menu.getByRole('link',{name:/Falesie/})).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(menu).toHaveCount(0);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+3);
+    if(process.env.CB_CAPTURE_TERRA_SCREENSHOTS==='1'){
+      mkdirSync('build/terra-forma',{recursive:true});
+      await page.screenshot({path:'build/terra-forma/home-'+width+'.png',fullPage:true});
+    }
+  });
+}
+test('Parametri e preferenze storiche non riattivano temi archiviati',async({page})=>{
+  await page.addInitScript(()=>localStorage.setItem('cimabecco:design','classic'));
+  for(const path of ['/?design=classic','/?design=terra','/falesie/','/?design=classic#rifugi']){
+    await page.goto(path);
+    await expect(page.locator('html')).toHaveAttribute('data-cb-design','cimabecco-v1');
+    await expect(page.locator('.cbv1-shell')).toBeVisible();
+    await expect(page.locator('html')).not.toHaveClass(/cb-terra-forma/);
+  }
+});
+test('Indice: gerarchia e tipografia della demo 00',async({page})=>{
   await page.setViewportSize({width:1440,height:900});
-  await page.goto('/?design=terra');
-  await expect(page.locator('#workspace.cb-tf-home')).toBeVisible();
-  await expect(page.locator('#mapPane')).toBeVisible();
-  await expect(page.locator('#scrollPane')).toBeVisible();
-  await expect(page.locator('html')).toHaveClass(/cb-terra-forma/);
-  const position=await page.evaluate(()=>{
-    const m=document.querySelector('#mapPane')?.getBoundingClientRect();
-    const s=document.querySelector('#sidebar')?.getBoundingClientRect();
-    return {mapLeft:m?.left??0,mapTop:m?.top??0,mapHeight:m?.height??0,sideRight:s?.right??0};
+  await page.goto('/#rifugi');
+  const index=page.locator('.cbv1-index');
+  await expect(index).toBeVisible();
+  const typography=await index.locator('h1').evaluate(el=>{
+    const css=getComputedStyle(el);
+    return {font:css.fontFamily,size:parseFloat(css.fontSize),weight:css.fontWeight};
   });
-  expect(position.mapLeft).toBeGreaterThanOrEqual(position.sideRight-2);
-  expect(position.mapTop).toBeLessThanOrEqual(2);
-  expect(position.mapHeight).toBeGreaterThan(700);
-  await page.locator('.cb-explore-trigger').click();
-  const overlay=page.getByRole('dialog',{name:'Esplora Cima Becco'});
-  await expect(overlay).toBeVisible();
-  await expect(overlay.getByText('Fuori,')).toBeVisible();
-  await expect(overlay.getByRole('link',{name:/Falesie/})).toBeVisible();
-  await overlay.getByRole('button',{name:'Chiudi Esplora'}).click();
-  await expect(overlay).toHaveCount(0);
-  if(process.env.CB_CAPTURE_TERRA_SCREENSHOTS==='1'){
-    mkdirSync('build/terra-forma',{recursive:true});
-    await page.screenshot({path:'build/terra-forma/home-1440.png',fullPage:true});
-  }
-});
-
-test('Terra Forma mobile panorama before text, no horizontal overflow and working scrolling',async({page})=>{
-  await page.setViewportSize({width:390,height:844});
-  await page.goto('/?design=terra');
-  await expect(page.locator('#mapPane')).toBeVisible();
-  await expect(page.locator('#sidebar')).toBeVisible();
-  const layout=await page.evaluate(()=>{
-    const b=(sel:string)=>document.querySelector(sel)?.getBoundingClientRect();
-    const map=b('#mapPane'),sidebar=b('#sidebar'),header=b('#sidebar>.site-header');
-    const scroll=document.querySelector('#scrollPane') as HTMLElement|null;
-    if(scroll)scroll.scrollTop=240;
-    return {width:document.documentElement.scrollWidth,client:document.documentElement.clientWidth,
-      mapTop:map?.top,mapBottom:map?.bottom,sidebarTop:sidebar?.top,
-      mapHeight:map?.height,headerTop:header?.top,scrollTop:scroll?.scrollTop||0};
-  });
-  expect(layout.width).toBeLessThanOrEqual(layout.client+2);
-  expect(layout.mapHeight).toBeGreaterThan(200);
-  expect(layout.mapBottom).toBeLessThanOrEqual((layout.sidebarTop??0)+3);
-  expect(layout.headerTop).toBeLessThanOrEqual(2);
-  await page.locator('.cb-explore-trigger').click();
-  await expect(page.getByRole('dialog',{name:'Esplora Cima Becco'})).toBeVisible();
-  if(process.env.CB_CAPTURE_TERRA_SCREENSHOTS==='1'){
-    await page.getByRole('button',{name:'Chiudi Esplora'}).click();
-    mkdirSync('build/terra-forma',{recursive:true});
-    await page.screenshot({path:'build/terra-forma/home-390.png',fullPage:true});
-  }
-});
-
-test('classic design persists as a one-click rollback without touching underlying data',async({page})=>{
-  await page.goto('/?design=classic');
-  await expect(page.locator('html')).not.toHaveClass(/cb-terra-forma/);
-  await expect(page.locator('.home')).toBeVisible();
-  await page.goto('/?design=terra');
-  await expect(page.locator('html')).toHaveClass(/cb-terra-forma/);
-  await expect(page.locator('#workspace.cb-tf-home')).toBeVisible();
-});
-
-test('existing atlas index uses the Terra Forma panel while keeping selectable records',async({page})=>{
-  await page.goto('/?design=terra#rifugi');
-  await expect(page.locator('.cb-explore-workspace')).toBeVisible({timeout:20000});
-  await expect(page.locator('.cb-explore-search input')).toBeVisible();
-  await expect(page.locator('.cb-explore-map-panel')).toBeVisible();
-  const results=page.locator('.cb-explore-card-select');
-  if(await results.count()){
-    await results.first().click();
-    await expect(page.locator('.cb-explore-map-preview')).toBeVisible();
-  }
+  expect(typography.font).toContain('Archivo');
+  expect(typography.size).toBeCloseTo(75.6,0);
+  expect(typography.weight).toBe('900');
+  const heading=await index.locator('.cbv1-index__heading').boundingBox();
+  const filters=await index.locator('.cbv1-rail__filters').boundingBox();
+  const results=await index.locator('.cbv1-index__count').boundingBox();
+  expect(heading!.y+heading!.height).toBeLessThanOrEqual(filters!.y+1);
+  expect(filters!.y+filters!.height).toBeLessThanOrEqual(results!.y+1);
 });

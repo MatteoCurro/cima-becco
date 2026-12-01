@@ -47,7 +47,7 @@ test.describe('CimaBecco V1 — un unico indice CAI, G0 separato dai dossier G1/
     void g0;
   });
 
-  test('G1/G2 apre dossier CimaBecco con il permalink canonico; classic resta reversibile', async ({page}) => {
+  test('G1/G2 apre dossier CimaBecco con il permalink canonico; il parametro storico non cambia tema', async ({page}) => {
     const response=await page.request.get('/data/atlas/cai-organizations-v1.json');
     expect(response.ok()).toBeTruthy();
     const data=await response.json() as {entities:Array<{
@@ -69,7 +69,9 @@ test.describe('CimaBecco V1 — un unico indice CAI, G0 separato dai dossier G1/
 
 
     await page.goto('/sezioni-cai/?design=classic');
-    await expect(page.locator('.cbv1-shell')).toHaveCount(0);
-    await expect(page.locator('.cb-atlas-toolbar #cai-search')).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute('data-cb-design','cimabecco-v1');
+    await expect(page.locator('html')).not.toHaveClass(/cb-terra-forma/);
+    await expect(page.locator('.cbv1-shell--index')).toBeVisible({timeout:40_000});
+    await expect(page.locator('#cai-search')).toBeVisible();
   });
 });

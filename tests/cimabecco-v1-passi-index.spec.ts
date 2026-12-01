@@ -42,7 +42,9 @@ test.describe('CimaBecco V1 · valichi G2 sul template unico',()=>{
       await expect(map.getByRole('button',{name:'Passa alla vista 2D zenitale'})).toBeVisible();
     }
     await page.goto('/passi/?design=classic');
-    await expect(page.locator('.cbv1-shell')).toHaveCount(0);
+    await expect(page.locator('html')).toHaveAttribute('data-cb-design','cimabecco-v1');
+    await expect(page.locator('html')).not.toHaveClass(/cb-terra-forma/);
+    await expect(page.locator('.cbv1-shell--index')).toBeVisible({timeout:40_000});
     await expect(page.locator('#cb-pass-query')).toBeVisible();
   });
 });

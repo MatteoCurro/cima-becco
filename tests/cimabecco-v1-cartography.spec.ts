@@ -78,7 +78,7 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
     test.setTimeout(90_000);
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/?design=cimabecco-v1');
-    await expect(page.locator('#workspace.cb-tf-home')).toBeVisible({ timeout: 30_000 });
+    await expect(page.locator('.cbv1-home')).toBeVisible({ timeout: 30_000 });
     // The V1 dashboard must consume the VERIFIED dist projection produced after build.
     // Previously this test used Vite dev and silently accepted a missing JSON feed.
     const feed = await page.request.get('/data/home-editorial-v1.json');
@@ -86,9 +86,9 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
     const data = await feed.json() as {territories?:unknown[];policy?:string};
     expect(data.policy).toBe('published-source-only');
     expect(data.territories?.length).toBeGreaterThan(0);
-    await expect(page.locator('#sidebar .featuredItem').first()).toBeVisible({timeout:30_000});
+    await expect(page.locator('.cbv1-home .featuredItem').first()).toBeVisible({timeout:30_000});
     await expect(page.locator('.editorialHero')).not.toContainText('La montagna,');
-    const map = page.locator('#mapPane .cb-atlas-map-wrap[data-presentation="home"]');
+    const map = page.locator('.cbv1-home-map .cb-atlas-map-wrap[data-presentation="home"]');
     await expect(map).toBeVisible();
     const eligible = await map.getAttribute('data-dem-eligible');
     const activate3d = page.getByRole('button', { name: '3D', exact:true });
@@ -100,19 +100,19 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
     await page.getByRole('button', { name:'2D',exact:true }).click();
     await expect(page.getByRole('button', {name:'2D',exact:true})).toHaveAttribute('aria-pressed','true');
     await expect(map).toBeVisible();
-    const items = page.locator('#sidebar .featuredItem');
+    const items = page.locator('.cbv1-home .featuredItem');
     if (await items.count()) {
       const links = await items.evaluateAll(nodes => nodes.map(node => node.getAttribute('href')||''));
       expect(links.every(link => link.startsWith('/') && !link.startsWith('//'))).toBe(true);
     }
     // La copertina reale, se presente nel feed, non deve sparire sul telefono.
     await page.setViewportSize({width:390,height:844});
-    const documentedCover=page.locator('#mapPane .focusPhotoCard');
+    const documentedCover=page.locator('.cbv1-home-map .focusPhotoCard');
     if(await documentedCover.count()){
       await expect(documentedCover).toBeVisible();
       await expect(documentedCover).toHaveAttribute('href',new RegExp('^/'));
     }
-    await expect(page.locator('#mapPane .cb-atlas-map-wrap')).toBeVisible();
+    await expect(page.locator('.cbv1-home-map .cb-atlas-map-wrap')).toBeVisible();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow).toBeLessThanOrEqual(3);
     if (process.env.CB_CAPTURE_CBV1_CARTO === '1') {
@@ -146,13 +146,11 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
     expect(overflow).toBeLessThanOrEqual(3);
   });
 
-  test('classic mantiene la visualizzazione originale e non richiede token Mapbox', async ({page}) => {
+  test('URL storico mantiene V1 e il fallback cartografico', async ({page}) => {
     await page.goto('/?design=classic#rifugi');
-    await expect(page.locator('html')).not.toHaveClass(/cb-cimabecco-v1/);
-    await expect(page.locator('.cbv1-shell')).toHaveCount(0);
-    await expect(page.locator('.cb-explore-workspace')).toBeVisible({timeout:25_000});
-    const atlasMap = page.locator('.cb-explore-map-panel .cb-atlas-map-wrap');
-    await expect(atlasMap).toBeVisible();
-    await expect(atlasMap).toHaveAttribute('data-presentation','index');
+    await expect(page.locator('html')).toHaveAttribute('data-cb-design','cimabecco-v1');
+    await expect(page.locator('html')).not.toHaveClass(/cb-terra-forma/);
+    await expect(page.locator('.cbv1-shell--index')).toBeVisible({timeout:40_000});
+    await expect(page.locator('.cbv1-stage__media .cb-atlas-map-wrap')).toHaveAttribute('data-presentation','index');
   });
 });
