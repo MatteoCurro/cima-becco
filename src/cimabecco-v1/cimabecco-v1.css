@@ -25,7 +25,7 @@
 .cbv1-rail__categories::-webkit-scrollbar { display: none; }
 .cbv1-rail__scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .cbv1-rail__heading { padding: 20px clamp(22px,3vw,48px) 0; }
-.cbv1-rail__filters { position: sticky; top: 0; z-index: 4; background: var(--cbv1-surface); padding: 12px clamp(22px,3vw,48px); }
+.cbv1-rail__filters { position: relative; flex: 0 0 auto; z-index: 4; min-width: 0; background: var(--cbv1-surface); padding: 12px clamp(22px,3vw,48px); border-bottom: 1px solid var(--cbv1-line); }
 .cbv1-rail__body { padding: 20px clamp(22px,3vw,48px) 38px; min-width: 0; }
 .cbv1-rail__footer { flex: 0 0 auto; padding: 8px clamp(22px,3vw,48px); border-top: 1px solid var(--cbv1-line); }
 .cbv1-stage { position: relative; isolation: isolate; min-height: 0; height: 100%; min-width: 0; overflow: hidden; background: #d1dfd2; }
@@ -52,7 +52,7 @@
   .cbv1-rail__brand { display: none; }
   .cbv1-rail__categories { position: sticky; top: 0; z-index: 15; background: var(--cbv1-surface); padding-inline: 18px; }
   .cbv1-rail__scroll { overflow: visible; }
-  .cbv1-rail__filters { top: 0; }
+  .cbv1-rail__filters { position: relative; padding-inline: 18px; }
   .cbv1-rail__footer { display: none; }
   .cbv1-stage__navigation { top: 17px; right: 15px; }
   .cbv1-stage__controls { top: 74px; right: 15px; }
