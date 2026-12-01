@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { SiteFooter, SiteHeader } from './SiteChrome';
 import { DetailLayout, DetailFacts, DetailMetrics, DetailSectionHeading } from './DetailPrimitives';
 import { usePageTitle } from '../lib/pageTitle';
+import { OrganizationTemplate, caiBoardToFeed } from '../cimabecco-v1';
+
 import '../alpineAtlas.css';
 import '../alpineExplore.css';
 import '../locationProfile.css';
@@ -130,6 +132,75 @@ function Board({ organization }: { organization: CaiOrganization }) {
     <p className="cb-location-muted-note">Programmi, iscrizioni, modifiche e cancellazioni vanno confermati direttamente dalla sezione.</p>
   </section>;
 }
+/** V1: lo stesso dossier viene usato anche per le palestre, senza nuovi fetch.
+ * Un indirizzo istituzionale NON diventa una coordinata sullo stage.
+ */
+function ProfileV1({ organization }: { organization: CaiOrganization }) {
+  const visuals = verifiedVisuals(organization.media);
+  const logo = visuals.find(media => media.kind === 'institutional_logo' || media.kind === 'coat_of_arms');
+  const cover = visuals.find(media => media.kind === 'photo');
+  const region = organization.facts?.regionalNameReported?.value;
+  const foundation = organization.facts?.foundationYearReported?.value;
+  const contacts = (organization.contacts ?? []).filter(contact =>
+    ['email','pec','telefono'].includes(contact.type));
+  const office = organization.headOffice?.addressLines?.join(', ');
+  const sections = [
+    ...(organization.description || organization.history ? [{
+      id: 'cai-identita', eyebrow: 'IDENTITÀ', title: 'LA SEZIONE.',
+      content: <div className="cbv1-org__text">
+        {organization.description && <p>{organization.description}</p>}
+        {organization.history && <p>{organization.history}</p>}
+      </div>,
+    }] : []),
+    {
+      id: 'cai-riferimenti', eyebrow: 'DATI VERIFICATI', title: 'SEDI E CONTATTI.',
+      content: <dl className="cbv1-org__facts">
+        <dt>Organizzazione</dt><dd>{organization.subtype === 'cai_section' ? 'Sezione CAI' : 'Sottosezione CAI'}</dd>
+        {office && <><dt>Sede dichiarata</dt><dd>{office}</dd></>}
+        {region && <><dt>Regione dichiarata</dt><dd>{region}</dd></>}
+        {contacts.map(contact => <div key={contact.type + contact.value} className="cbv1-org__fact">
+          <dt>{contact.type === 'pec' ? 'PEC' : contact.type === 'email' ? 'Email' : 'Telefono'}</dt>
+          <dd>{contact.value}</dd>
+        </div>)}
+        <dt>Qualità scheda</dt><dd>{organization.quality.gate}</dd>
+      </dl>,
+    },
+    ...(organization.relations?.length ? [{
+      id: 'cai-relazioni', eyebrow: 'COLLEGAMENTI', title: 'RUOLI DOCUMENTATI.',
+      content: <ul className="cbv1-org__relations">{organization.relations.map((relation, index) =>
+        <li key={index}>{relation.type === 'owned_by' ? 'Proprietà' : relation.type === 'managed_by' ? 'Gestione' : relation.type}
+          {' · '}{relation.fromId || relation.targetId || relation.toId || 'Fonte verificata'}</li>)}</ul>,
+    }] : []),
+  ];
+  const links = [
+    ...(organization.verifiedHomepage ? [{ url: organization.verifiedHomepage.url, name: 'Sito ufficiale verificato' }] : []),
+    ...(organization.websites ?? []).map(site => ({url: site.url, name: 'Sito dichiarato'})),
+    ...(organization.boardLinks ?? []).map(link => ({url: link.url, name: link.name})),
+  ].filter(link => /^https:\/\//.test(link.url));
+  return <OrganizationTemplate
+    kind="cai" title={organization.displayName}
+    summary={organization.description || 'Sezione verificata nell’Atlante Cima Becco. I contenuti della bacheca provengono dalle fonti ufficiali.'}
+    logo={logo && <img className="cbv1-org__logo" src={logo.url}
+      alt={'Stemma documentato della ' + organization.displayName} />}
+    metrics={<p className="cbv1-org__metrics">
+      {foundation && <span>Fondata nel {foundation} · </span>}
+      {region && <span>{region} · </span>}
+      <span>{organization.quality.gate} / dati verificati</span>
+    </p>}
+    mediaStage={cover && <figure className="cbv1-org__photo">
+      <img src={cover.url} alt={cover.caption || 'Foto documentata di ' + organization.displayName} />
+      <figcaption>{cover.caption || organization.displayName} · {cover.author} · {cover.licence}</figcaption>
+    </figure>}
+    board={caiBoardToFeed(organization)}
+    sections={sections}
+    sourceLinks={<><h3>Canali ufficiali</h3>
+      <div className="cbv1-org__links">{links.map(link =>
+        <a key={link.url + link.name} href={link.url} rel="noopener noreferrer" target="_blank">{link.name} ↗</a>)}</div>
+      <p>La data di una notizia non certifica l'apertura delle iscrizioni o lo svolgimento di un evento.</p>
+    </>}
+  />;
+}
+
 function Profile({ organization }: { organization: CaiOrganization }) {
   const visuals = verifiedVisuals(organization.media);
   const emblem = visuals.find(m => m.kind === 'institutional_logo' || m.kind === 'coat_of_arms');
@@ -279,6 +350,11 @@ export function CaiOrganizationsPage() {
   const filtered = catalogue.filter(e => e.displayName.toLocaleLowerCase('it')
     .includes(query.toLocaleLowerCase('it')));
   usePageTitle((current?.displayName || 'Sezioni del Club Alpino Italiano') + ' · Cima Becco');
+  // Solo dossier G1/G2 effettivamente pubblicati; l'indice G0 resta source-only.
+  if (current && typeof document !== 'undefined' &&
+      document.documentElement.classList.contains('cb-cimabecco-v1')) {
+    return <ProfileV1 organization={current}/>;
+  }
   return <div className="cb-atlas-page">
     <SiteHeader sticky/>
     <main className={slug ? 'cb-atlas-shell cb-atlas-shell--detail' : 'cb-atlas-shell'}>
