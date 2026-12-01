@@ -7,7 +7,8 @@ import { loadFerrataOsmSourceLines, type FerrataOsmSourceLine } from '../lib/fer
 import { cortinaSourceDocuments, cortinaSourceHref } from '../lib/ferrataCortinaSources';
 import type { CortinaSourceDocument } from '../lib/ferrataCortinaSources';
 import { SiteHeader, SiteFooter } from './SiteChrome';
-import { DetailFacts, DetailLayout, DetailMetrics, DetailSectionHeading } from './DetailPrimitives';
+import { DetailFacts, DetailMetrics, DetailSectionHeading } from './DetailPrimitives';
+import { ThemedDetailLayout } from '../cimabecco-v1/ThemedDetailLayout';
 import { AlpineAtlasMap } from './AlpineAtlasMap';
 import { FerrataIndexV1, type FerrataIndexV1Item } from './FerrataIndexV1';
 import { MapContextLabel } from './MapContextLabel';
@@ -80,10 +81,12 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
   const point=entry.geo.point;
   const mood=ironico(entry);
   const source=ferrataSource(entry);
+  const v1Design=typeof document!=='undefined'&&
+    document.documentElement.classList.contains('cb-cimabecco-v1');
   return <div className="cb-explore-page">
-    <SiteHeader sticky/>
+    {!v1Design&&<SiteHeader sticky/>}
     <main className="cb-explore-detail-shell">
-      <DetailLayout backHref={import.meta.env.BASE_URL+'ferrate/'}
+      <ThemedDetailLayout category="ferrate" backHref={import.meta.env.BASE_URL+'ferrate/'}
         backLabel="Tutte le ferrate"
         sidebarLabel={'Riferimento geografico ufficiale · '+entry.name}
         className="cb-ferrata-profile"
@@ -161,9 +164,9 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
           <p className="cb-ferrata-critical"><strong>CONDIZIONI DA VERIFICARE.</strong> Il dossier non certifica apertura, integrità di cavi e ancoraggi, presenza di neve, percorribilità o disponibilità degli impianti. Consulta la fonte e le comunicazioni locali aggiornate, usa equipaggiamento da ferrata adeguato alle competenze e valuta l'aiuto di una guida alpina.</p>
           <p>Fonte descrittiva e metrica: <a href={source.url} target="_blank" rel="noopener noreferrer">{source.provider}</a>. Per attribuzioni e provenienza consulta <a href={import.meta.env.BASE_URL+'fonti-e-crediti/'}>Fonti e crediti</a>.</p>
         </section>
-      </DetailLayout>
+      </ThemedDetailLayout>
     </main>
-    <SiteFooter/>
+    {!v1Design&&<SiteFooter/>}
   </div>;
 }
 
@@ -188,10 +191,12 @@ function ReviewedFerrataDetail({entry}:{entry:ReviewedVieferrate}){
       .map(([k,v])=>({label:'Dislivello dichiarato · '+k,value:String(v)+' m'})),
     {label:'Fatti controllati',value:entry.checkedAt},
   ];
+  const v1Design=typeof document!=='undefined'&&
+    document.documentElement.classList.contains('cb-cimabecco-v1');
   return <div className="cb-explore-page">
-    <SiteHeader sticky/>
+    {!v1Design&&<SiteHeader sticky/>}
     <main className="cb-explore-detail-shell">
-      <DetailLayout backHref={import.meta.env.BASE_URL+'ferrate/'}
+      <ThemedDetailLayout category="ferrate" backHref={import.meta.env.BASE_URL+'ferrate/'}
         backLabel="Tutte le ferrate" className="cb-ferrata-profile"
         sidebarLabel={'Riferimento verificato · '+entry.name}
         sidebar={<section className="cb-location-side-map" aria-label="Mappa del luogo documentato">
@@ -234,19 +239,21 @@ function ReviewedFerrataDetail({entry}:{entry:ReviewedVieferrate}){
           <p>Fonte storica: <a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">VieFerrate.it</a>.
             Per attribuzioni e licenze consulta <a href={import.meta.env.BASE_URL+'fonti-e-crediti/'}>Fonti e crediti</a>.</p>
         </section>
-      </DetailLayout>
+      </ThemedDetailLayout>
     </main>
-    <SiteFooter/>
+    {!v1Design&&<SiteFooter/>}
   </div>;
 }
 
 /** Source-document preview, deliberately NOT a geographically identified G1 ferrata. */
 function CortinaSourceDetail({entry}:{entry:CortinaSourceDocument}){
   const hours=(v:number)=>Math.floor(v/60)+' h '+String(v%60).padStart(2,'0')+' min';
+  const v1Design=typeof document!=='undefined'&&
+    document.documentElement.classList.contains('cb-cimabecco-v1');
   return <div className="cb-explore-page">
-    <SiteHeader sticky/>
+    {!v1Design&&<SiteHeader sticky/>}
     <main className="cb-explore-detail-shell">
-      <DetailLayout backHref={import.meta.env.BASE_URL+'ferrate/'}
+      <ThemedDetailLayout category="ferrate" backHref={import.meta.env.BASE_URL+'ferrate/'}
         backLabel="Tutte le ferrate e le fonti"
         sidebarLabel={'Fonte documentale Cortina · '+entry.name}
         className="cb-ferrata-profile"
@@ -314,9 +321,9 @@ function CortinaSourceDetail({entry}:{entry:CortinaSourceDocument}){
             Cortina Marketing · articolo originale</a>. <a href={import.meta.env.BASE_URL+'fonti-e-crediti/'}>
             Fonti e crediti</a>.</p>
         </section>
-      </DetailLayout>
+      </ThemedDetailLayout>
     </main>
-    <SiteFooter/>
+    {!v1Design&&<SiteFooter/>}
   </div>;
 }
 
