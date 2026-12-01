@@ -505,6 +505,13 @@ html.cb-cimabecco-v1 .cbv1-route-shell .maplibregl-ctrl-top-right {
   html.cb-cimabecco-v1 .cbv1-route-shell.is-expanded .cbv1-rail { display:none; }
   html.cb-cimabecco-v1 .cbv1-route-shell.is-expanded .cbv1-stage { height:100dvh; }
   html.cb-cimabecco-v1 .cbv1-route-shell .maplibregl-ctrl-top-right { top:64px; right:9px; }
+  /* The legacy map hides expand below 900px because classic owns a separate
+     Show map/list toggle. V1 needs the ORIGINAL MapView button here: it has a
+     map-first stage and its list beneath, with no classic toggle. Keep this
+     override strictly within V1 routes; never change classic behavior. */
+  html.cb-cimabecco-v1 .cbv1-route-shell .maplibregl-ctrl-group.map-expand-ctrl {
+    display:block;
+  }
 }
 
 /* Planner 'vicino a me' resta un'azione del contenuto, non monopolizza i filtri sticky. */
