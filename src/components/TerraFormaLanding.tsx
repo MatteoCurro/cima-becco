@@ -1,5 +1,6 @@
-/** Terra Forma V.1 home. Exact ZIP visual classes; real Cima Becco feed,
- * no duplicate catalogues or generated geographic connections. */
+/** CimaBecco V1 home. Legacy CSS selectors are kept only for visual parity
+ * with the approved prototype; the feed, GPX and geographic identities are real.
+ * Do not introduce a second map engine or make up geographic connections. */
 import {useEffect,useMemo,useState} from 'react';
 import {SiteHeader} from './SiteChrome';
 import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
