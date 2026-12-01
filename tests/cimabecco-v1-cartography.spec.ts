@@ -37,6 +37,19 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
       const configured=(await canvas.getAttribute('data-cbv1-mapbox-public-token'))==='configured';
       await expect(canvas).toHaveAttribute('data-cbv1-contours',
         configured?'installed':'unavailable');
+      // The former 89px legacy SiteHeader covered MapLibre controls. Require
+      // a genuinely compact floating menu and disjoint controls at all widths.
+      const floating=page.locator('.cbv1-floating-nav-root .site-header');
+      await expect(floating).toBeVisible();
+      await expect.poll(async()=>page.evaluate(()=>{
+        const nav=document.querySelector('.cbv1-floating-nav-root .site-header')?.getBoundingClientRect();
+        const controls=document.querySelector('.cbv1-stage .maplibregl-ctrl-top-right')?.getBoundingClientRect();
+        if(!nav||!controls)return false;
+        const intersectionX=Math.min(nav.right,controls.right)-Math.max(nav.left,controls.left);
+        const intersectionY=Math.min(nav.bottom,controls.bottom)-Math.max(nav.top,controls.top);
+        return nav.height<=65 && nav.width<=230 && nav.right<=innerWidth+2 &&
+          (intersectionX<=1 || intersectionY<=1);
+      }),{timeout:15000,message:'Il menu Esplora deve restare compatto e non coprire i comandi cartografici'}).toBe(true);
       await canvas.evaluate(el => el.setAttribute('data-camera-qa', 'preserved'));
       const first = page.locator('.cbv1-row').first();
       await expect(first).toBeVisible({ timeout: 30_000 });
