@@ -380,16 +380,25 @@ function RouteFilterModal({
  * room to be understood — the type choice, the height distribution — lives in
  * the dialog.
  */
-function ClimbCategories({ types, visibleVenues, filters, onChange, savedCount }: FilterBarProps) {
+/** V1 reuses the classic filter implementation, but constrains its taxonomy
+ * to mountain summits instead of offering Singapore HDB/stairs categories. */
+export function SummitFilterControls(props:FilterBarProps) {
+  return <ClimbCategories {...props} summitOnly/>;
+}
+function ClimbCategories({ types, visibleVenues, filters, onChange, savedCount, summitOnly=false }: FilterBarProps & {summitOnly?:boolean}) {
   const [modalOpen, setModalOpen] = useState(false);
   const openerRef = useRef<HTMLButtonElement>(null);
 
   const count = activeFilterCount(filters);
-  const active = climbCategoryOf(filters);
+  const active = summitOnly ?
+    filters.savedOnly?'liked':filters.withPhoto?'photo':
+    !filters.notableOnly?'hill':null
+    : climbCategoryOf(filters);
   const pick = (category: ClimbCategory) =>
     onChange({
       ...filters,
-      types: category === 'all' || category === 'photo' || category === 'liked' ? [] : [category],
+      types: summitOnly?['hill']:
+        category === 'all' || category === 'photo' || category === 'liked' ? [] : [category],
       notableOnly: false,
       withPhoto: category === 'photo',
       savedOnly: category === 'liked',
@@ -407,16 +416,22 @@ function ClimbCategories({ types, visibleVenues, filters, onChange, savedCount }
     return kinds;
   }, [visibleVenues]);
 
-  const categories: { id: ClimbCategory; label: string; shortLabel?: string }[] = [
-    { id: 'all', label: 'All', shortLabel: 'All' },
-    ...types.map((type) => ({
-      id: type as ClimbCategory,
-      label: type === 'hill' ? 'Hills & summits' : `${VENUE_TYPE_LABEL[type]}s`,
-      shortLabel: type === 'hill' ? 'Hills' : type === 'hdb_block' ? 'Blocks' : type === 'stairs' ? 'Stairs' : `${VENUE_TYPE_LABEL[type]}s`,
-    })),
-    { id: 'photo', label: 'Con foto', shortLabel: 'Foto' },
-    ...(savedCount > 0 || filters.savedOnly ? [{ id: 'liked' as const, label: `Saved (${savedCount})`, shortLabel: 'Saved' }] : []),
-  ];
+  const categories: { id: ClimbCategory; label: string; shortLabel?: string }[] = summitOnly
+    ? [
+      { id:'hill',label:'Cime',shortLabel:'Cime' },
+      { id:'photo',label:'Con foto',shortLabel:'Foto' },
+      ...(savedCount > 0 || filters.savedOnly ?
+        [{id:'liked' as const,label:'Salvate',shortLabel:'Salvate'}]:[]),
+    ] : [
+      { id: 'all', label: 'All', shortLabel: 'All' },
+      ...types.map((type) => ({
+        id: type as ClimbCategory,
+        label: type === 'hill' ? 'Hills & summits' : `${VENUE_TYPE_LABEL[type]}s`,
+        shortLabel: type === 'hill' ? 'Hills' : type === 'hdb_block' ? 'Blocks' : type === 'stairs' ? 'Stairs' : `${VENUE_TYPE_LABEL[type]}s`,
+      })),
+      { id: 'photo', label: 'Con foto', shortLabel: 'Foto' },
+      ...(savedCount > 0 || filters.savedOnly ? [{ id: 'liked' as const, label: `Saved (${savedCount})`, shortLabel: 'Saved' }] : []),
+    ];
 
   return (
     <>
