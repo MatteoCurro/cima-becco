@@ -517,3 +517,16 @@ html.cb-cimabecco-v1 .cbv1-route-shell .maplibregl-ctrl-top-right {
   background:#e9eee9; color:var(--cbv1-green); padding:8px 13px;
   font:800 12px var(--cbv1-font-body); }
 .cbv1-route-shell .run-needs .run-needs-clear { color:var(--cbv1-green); font-weight:800; }
+
+/* FilterBar contiene correttamente etichette estese e brevi per il legacy.
+   Nell'indice V1 deve renderizzarne una sola alla volta, non due in sequenza. */
+html.cb-cimabecco-v1 .cbv1-route__filters .category {
+  display:inline-flex; align-items:center; justify-content:center;
+  gap:7px; max-width:100%; white-space:normal;
+}
+html.cb-cimabecco-v1 .cbv1-route__filters .category .category-label { display:inline; }
+html.cb-cimabecco-v1 .cbv1-route__filters .category .category-label-short { display:none; }
+@media(max-width:730px){
+  html.cb-cimabecco-v1 .cbv1-route__filters .category .category-label { display:none; }
+  html.cb-cimabecco-v1 .cbv1-route__filters .category .category-label-short { display:inline; }
+}
