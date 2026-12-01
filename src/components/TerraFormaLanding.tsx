@@ -1,5 +1,6 @@
-/** Terra Forma V.1 home. Exact ZIP visual classes; real Cima Becco feed,
- * no duplicate catalogues or generated geographic connections. */
+/** CimaBecco V1 home. Legacy CSS selectors are kept only for visual parity
+ * with the approved prototype; the feed, GPX and geographic identities are real.
+ * Do not introduce a second map engine or make up geographic connections. */
 import {useEffect,useMemo,useState} from 'react';
 import {SiteHeader} from './SiteChrome';
 import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
@@ -9,6 +10,8 @@ import {DATA_BASE} from '../lib/venues';
 import {validHomeEditorialFeed,homeTerritoryForDay,romeDay,
   type HomeEditorialFeed,type HomeEditorialPlace} from '../lib/homeEditorial';
 import type {Route} from '../types';
+// Shared V1 map popup CSS is loaded even when home has no AtlasShell instance.
+import '../cimabecco-v1/cimabecco-v1.css';
 
 const NO_PLACES:never[]=[];
 const fmt=(n:number)=>n.toLocaleString('it-IT',{maximumFractionDigits:1});
@@ -78,6 +81,7 @@ export function TerraFormaLanding({routes}:{routes:Route[]}){
  },[territory?.route.slug,selectedRoute]);
  const focusRoutes=useMemo<Route[]>(()=>focusRoute && (focusRoute.coordinates?.length??0)>1?[focusRoute]:[],[focusRoute]);
  const portrait=focusItems.find(item=>item.cover?.url&&item.lat!=null&&item.lng!=null);
+ const v1=typeof document!=='undefined'&&document.documentElement.classList.contains('cb-cimabecco-v1');
  const focusCenter=territory?.center?{lat:territory.center.lat,lng:territory.center.lng,
    name:territory.title,icon:'◌'}:null;
  const roundedCamera=camera?{lat:Math.round(camera.lat*20)/20,lng:Math.round(camera.lng*20)/20}:null;
@@ -150,13 +154,17 @@ export function TerraFormaLanding({routes}:{routes:Route[]}){
        <a className="footerAction" href="/#import">＋ Importa GPX</a></footer>
    </aside>
    <main id="mapPane" aria-label="Territorio del giorno sulla mappa">
-     <AlpineAtlasMap places={NO_PLACES} kind="borgo" naturalPoints={focusPoints}
-       routes={focusRoutes} selectedPoint={focusCenter}
+     <AlpineAtlasMap places={NO_PLACES} kind="borgo" presentation="home" naturalPoints={focusPoints}
+       routes={focusRoutes} selectedPoint={v1?null:focusCenter}
+       naturalPreviewHref={v1?(point=>focusItems.find(item=>item.slug===point.slug)?.href??null):undefined}
+       routePreviewHref={v1?(route=>focusItems.find(item=>item.slug==='route:'+route.slug)?.href??null):undefined}
        fitNaturalPoints maxFitNaturalZoom={13} initialPointZoom={11.5}
-       highlightedNaturalSlug={hovered} initialBasemap="satellite"
-       pitch={pitch3d?57:0} onCameraSettled={setCamera}
+       highlightedNaturalSlug={hovered}
+       initialBasemap={v1&&!hasMapboxTiles?'topo':'satellite'}
+       pitch={pitch3d?(v1?61:57):0} onCameraSettled={setCamera}
        onNaturalSelect={item=>{const target=focusItems.find(x=>x.slug===item.slug);
-         if(target)window.location.assign(target.href);}}
+         // Classic retains direct navigation; V1 always requires factual preview first.
+         if(!v1&&target)window.location.assign(target.href);}}
        height="100%" caption={territory?.title||'Atlante delle Dolomiti'}/>
      <div id="mapTopBar">
        <span className="mapEyebrow">TERRITORIO / {pitch3d?'3D':'2D'}</span>

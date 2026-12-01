@@ -13,11 +13,13 @@ import { usePageTitle } from '../lib/pageTitle';
 import { AlpinePlaceIcon } from './AlpinePlaceIcon';
 import { AlpinePlaceVisual } from './AlpinePlaceVisual';
 import { AlpineAtlasMap } from './AlpineAtlasMap';
+import { TrekkingIndexV1 } from './TrekkingIndexV1';
 import { ElevationProfile } from './ElevationProfile';
 import { MapContextLabel } from './MapContextLabel';
 import { AlpineWeatherPanel } from './AlpineWeatherPanel';
 import { RefugeProfile } from './RefugeProfile';
-import { DetailFacts, DetailLayout, DetailMetrics, DetailSectionHeading } from './DetailPrimitives';
+import { DetailFacts, DetailMetrics, DetailSectionHeading } from './DetailPrimitives';
+import { ThemedDetailLayout } from '../cimabecco-v1/ThemedDetailLayout';
 import { AtlasDossierBlocks } from './AtlasDossierBlocks';
 import { DetailJumpNav } from './DetailJumpNav';
 import { FaIcon } from './FaIcon';
@@ -32,6 +34,13 @@ import { track } from '../lib/analytics';
 import '../alpineAtlas.css';
 import '../locationProfile.css';
 import '../alpineExplore.css';
+
+/** A genuine 3D dossier is opt-in. The existing public index stays 2D. */
+function dossierPresentation(): 'index' | 'detail' {
+  return typeof document !== 'undefined' &&
+    document.documentElement.classList.contains('cb-cimabecco-v1') ? 'detail' : 'index';
+}
+
 
 interface TrekAccommodation {
   name:string;
@@ -69,7 +78,7 @@ function TrekAccommodationItem({item}:{item:TrekAccommodation}){
   </div>;
 }
 
-interface TrekSourceStage {
+export interface TrekSourceStage {
   sourceStageId: string;
   number: number;
   type: 'source_published_stage'|'documented_variant';
@@ -112,7 +121,7 @@ interface TrekSourceStage {
     openingAndSafetyCurrent:boolean;
   };
 }
-interface TrekProject {
+export interface TrekProject {
   slug: string;
   title: string;
   slogan: string;
@@ -251,13 +260,13 @@ export function PlaceDetail({ place, onBack }: { place: AlpinePlace; onBack: str
     {label:'Coordinate WGS84',value:`${place.lat.toFixed(5)}, ${place.lng.toFixed(5)}`},
     ...(place.elevationSource?[{label:'Fonte della quota',value:place.elevationSource==='dem'?'Stima del modello altimetrico DEM':'Quota registrata in OpenStreetMap'}]:[]),
   ];
-  return <DetailLayout
+  return <ThemedDetailLayout category={place.kind==='rifugio'?'rifugi':place.kind==='bivacco'?'bivacchi':'paesi'}
     backHref={onBack}
     backLabel={`Esplora ${place.kind==='rifugio'?'i rifugi':place.kind==='bivacco'?'i bivacchi':'i paesi'}`}
     sidebarLabel="Posizione e contatti"
     sidebar={<section id="cb-place-map" tabIndex={-1} className="cb-location-side-map">
       <MapContextLabel kicker="CARTOGRAFIA DEL LUOGO" title={place.name}/>
-      <AlpineAtlasMap places={mapPlaces} kind={place.kind} selected={place} routes={nearby}
+      <AlpineAtlasMap places={mapPlaces} kind={place.kind} presentation={dossierPresentation()} selected={place} routes={nearby}
         contextualPoints={mapNearbyPoints}
         onNaturalSelect={point=>{
           const neighbor=nearbyPlaces.find(item=>item.place.slug===point.slug);
@@ -405,7 +414,7 @@ export function PlaceDetail({ place, onBack }: { place: AlpinePlace; onBack: str
         </footer>
         <p className="cb-location-safety"><strong>IN MONTAGNA SERVE LA TESTA.</strong> Posizione, meteo, apertura e condizioni possono cambiare. Verifica con le fonti ufficiali prima di partire.</p>
     </>}
-  </DetailLayout>;
+  </ThemedDetailLayout>;
 }
 
 function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) {
@@ -427,7 +436,7 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
     return ()=>{alive=false;};
   },[stage.geometryPath,stage.title,stage.gpxUrl,stage.sourceUrl]);
   const lengthUnknown=typeof stage.reportedDistanceKm!=='number' && typeof stage.distanceKmDerived!=='number';
-  return <DetailLayout
+  return <ThemedDetailLayout category="trekking"
     backHref={parentHref}
     backLabel={"Torna a "+trek.title}
     className="cb-trek-profile"
@@ -435,7 +444,7 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
     sidebar={<div className="cb-trek-stage-sidebar">
       {stageRoutes.length>0&&<section className="cb-location-side-map" aria-label="Traccia cartografica GPX della tappa">
         <MapContextLabel kicker="TRACCIA DI FONTE" title={stage.title}/>
-        <AlpineAtlasMap places={EMPTY_PLACES} kind="borgo" routes={stageRoutes} height={340} caption="TRACCIA VERIFICATA"/>
+        <AlpineAtlasMap places={EMPTY_PLACES} kind="borgo" presentation={dossierPresentation()} routes={stageRoutes} height={340} caption="TRACCIA VERIFICATA"/>
       </section>}
       {stageRoutes.some(route=>route.elevationAvailable&&route.coordinates.length>2)&&
         <section className="cb-location-section" aria-label="Profilo altimetrico della tappa">
@@ -522,7 +531,7 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
       </div>
     </section>
     <footer className="cb-location-credits">Testi editoriali Cima Becco e metadati riportati dalla fonte indicata. La cartografia, se presente, proviene dal GPX associato alla singola tappa; la continuità e la percorribilità attuali non sono garantite. Provenienza e attribuzioni nel registro centralizzato delle fonti.</footer>
-  </DetailLayout>;
+  </ThemedDetailLayout>;
 }
 
 function TrekDetail({ trek, onBack }: { trek: TrekProject; onBack: string }) {
@@ -549,14 +558,14 @@ function TrekDetail({ trek, onBack }: { trek: TrekProject; onBack: string }) {
     return () => { active = false; };
   }, [trek]);
 
-  return <DetailLayout
+  return <ThemedDetailLayout category="trekking"
     backHref={onBack}
     backLabel="Tutti i trekking"
     sidebarLabel="Cartografia del trekking"
     className="cb-trek-profile"
     sidebar={<section id="cb-place-map" tabIndex={-1} className="cb-location-side-map">
       <MapContextLabel kicker="TAPPE DEL TREKKING" title={trek.title}/>
-      {previewRoutes.length?<AlpineAtlasMap places={EMPTY_PLACES} kind="borgo" routes={previewRoutes}
+      {previewRoutes.length?<AlpineAtlasMap places={EMPTY_PLACES} kind="borgo" presentation={dossierPresentation()} routes={previewRoutes}
         caption="ANTEPRIMA TAPPE" height="100%"/>:
         <div className="cb-trek-empty-map">{loading?'Caricamento delle tracce…':'Nessuna traccia disponibile per questa anteprima.'}</div>}
     </section>}
@@ -663,13 +672,14 @@ function TrekDetail({ trek, onBack }: { trek: TrekProject; onBack: string }) {
         <AtlasDossierBlocks record={trek.atlas ?? {}} placement="connections"/>
         <AtlasDossierBlocks record={trek.atlas ?? {}} placement="media"/>
         <footer className="cb-location-credits">Dati escursionistici e geometrie dei singoli segmenti: verifica sempre segnaletica e condizioni prima della partenza.</footer>
-  </DetailLayout>;
+  </ThemedDetailLayout>;
 }
 
 export function AlpineAtlasPage() {
   const [hash,setHash] = useState(() => window.location.hash);
   const [data,setData] = useState<AlpinePlacesDataset>(EMPTY);
   const [treks,setTreks] = useState<TreksDataset>(EMPTY_TREKS);
+  const [treksLoaded,setTreksLoaded]=useState(false);
   const [query,setQuery] = useState('');
   const [visible,setVisible] = useState(36);
   const {section,slug,stageSlug}=parseAtlas(hash);
@@ -690,7 +700,8 @@ export function AlpineAtlasPage() {
     void loadAlpinePlaces().then(setData);
     void fetch(`${import.meta.env.BASE_URL}data/trekking-projects.json`)
       .then(r=>r.ok?r.json():EMPTY_TREKS).then((result:TreksDataset)=>{if(Array.isArray(result.projects))setTreks(result);})
-      .catch(()=>undefined);
+      .catch(()=>undefined)
+      .finally(()=>setTreksLoaded(true));
   },[]);
   const onlyComuni=!slug && window.location.pathname.endsWith('/comuni/');
   const allSectionPlaces=useMemo(()=>data.places.filter(place=>atlasCategory(place.kind)===section &&
@@ -701,14 +712,26 @@ export function AlpineAtlasPage() {
   const trek=slug?treks.projects.find(p=>p.slug===slug):null;
   const trekStage=trek&&stageSlug ? [...(trek.documentedStages??[]),...(trek.documentedVariants??[])]
     .find(s=>s.slug===stageSlug):null;
+  // Same canonical index as ferrate, lakes, summits and GPX trails.
+  // Detail/stage routes and the classic rendering remain untouched.
+  if(section==='trekking'&&!slug&&
+    typeof document!=='undefined'&&
+    document.documentElement.classList.contains('cb-cimabecco-v1')){
+    return <TrekkingIndexV1 projects={treks.projects} loaded={treksLoaded}/>;
+  }
+  const v1Detail=typeof document!=='undefined'&&
+    document.documentElement.classList.contains('cb-cimabecco-v1')&&
+    Boolean(place||trek&&(!stageSlug||trekStage));
   return <div className="cb-atlas-page">
-    <SiteHeader sticky/>
+    {!v1Detail&&<SiteHeader sticky/>}
     {!slug && <ExploreNavigation active={section==='trekking'?'trekking':section==='borghi'?'paesi':section}/>}
-    <main className={slug ? 'cb-atlas-shell cb-atlas-shell--detail' : 'cb-atlas-shell'}>
+    <main className={v1Detail?'cb-atlas-shell cb-atlas-shell--v1-detail':
+      slug?'cb-atlas-shell cb-atlas-shell--detail':'cb-atlas-shell'}>
       {!slug && <div className="cb-atlas-overline">CIMA BECCO / ESPLORA</div>} 
-      {place ? <PlaceDetail place={place} onBack={`#atlante/${section}`}/>
+      {place ? <PlaceDetail place={place} onBack={v1Detail?
+        homeHref(section==='borghi'?'paesi':section):`#atlante/${section}`}/>
         : trek&&trekStage ? <TrekStageDetail trek={trek} stage={trekStage}/>
-        : trek&&!stageSlug ? <TrekDetail trek={trek} onBack="#atlante/trekking"/>
+        : trek&&!stageSlug ? <TrekDetail trek={trek} onBack={v1Detail?homeHref('atlante/trekking'):"#atlante/trekking"}/>
         : slug ? <div className="cb-atlas-empty"><h1>Questa tappa ci sfugge.</h1><p>Il dato non è ancora disponibile in questo atlante.</p><a href={`#atlante/${section}`}>Vai all'elenco</a></div>
         : <>
           <div className="cb-atlas-intro">
@@ -768,6 +791,6 @@ export function AlpineAtlasPage() {
           </>}
         </>}
     </main>
-    <SiteFooter/>
+    {!v1Detail&&<SiteFooter/>}
   </div>;
 }

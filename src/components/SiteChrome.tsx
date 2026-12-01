@@ -33,10 +33,10 @@ export function Wordmark({ size = 36, href = '/#' }: { size?: number; href?: str
  * (search) in the centre, and the same actions on the right. It keeps one
  * fixed size, so a sticky header never resizes on scroll.
  */
-export function SiteHeader({ center = <SiteSearch />, sticky = false }: { center?: ReactNode; sticky?: boolean }) {
+export function SiteHeader({ center = <SiteSearch />, sticky = false, floating = false }: { center?: ReactNode; sticky?: boolean; floating?: boolean }) {
   const [exploreOpen, setExploreOpen] = useState(false);
   const headerRef=useRef<HTMLElement>(null);
-  const isTerra=typeof document!=='undefined'&&document.documentElement.classList.contains('cb-terra-forma');
+  const isTerra=floating || (typeof document!=='undefined'&&document.documentElement.classList.contains('cb-terra-forma'));
   useEffect(()=>{
     if(!exploreOpen)return;
     const closeOutside=(event:PointerEvent)=>{
@@ -57,11 +57,9 @@ export function SiteHeader({ center = <SiteSearch />, sticky = false }: { center
     };
   },[exploreOpen,isTerra]);
   return (
-    <header ref={headerRef} className={`site-header${sticky ? ' sticky' : ''}`}>
+    <header ref={headerRef} className={`site-header${sticky ? ' sticky' : ''}${floating ? ' cbv1-header--floating' : ''}`}>
       <div className="site-header-row">
-        <div className="site-header-left">
-          <Wordmark />
-        </div>
+        {!floating && <div className="site-header-left"><Wordmark /></div>}
         <div className="site-header-center">{center}</div>
         <div className="site-header-right">
           <button type="button" className="site-header-cta cb-explore-trigger" aria-controls="cb-explore-menu" aria-expanded={exploreOpen} onClick={() => setExploreOpen(v => !v)}><FaIcon name="compass" size={14}/> Esplora</button>

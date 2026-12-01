@@ -45,6 +45,11 @@ function verifiedSummits(): Promise<Map<string, PublishedSummit>> {
   return summitPromise;
 }
 
+/** Shared, cached G2 gate for the map overlay AND the editorial index.
+ * Never fetch a second summit release or bypass summitByGeonames. */
+export function loadVerifiedSummitProfiles(): Promise<Map<string, PublishedSummit>> {
+  return verifiedSummits();
+}
 
 export function loadPeakIndex(): Promise<PeakIndex | null> {
   indexPromise ??= fetch(`${BASE}/index.json`)

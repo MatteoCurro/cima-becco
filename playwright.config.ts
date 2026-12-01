@@ -4,8 +4,11 @@ export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
-  retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
+  // Browser failures were repeated twice per engine, turning a real layout
+  // regression into 8+ minutes of retries. Keep one diagnostic retry and run
+  // independent tests in parallel; the tests use isolated pages/contexts.
+  retries: process.env.CI ? 1 : 0,
+  workers: process.env.CI ? 2 : undefined,
   reporter: 'list',
   use: {
     baseURL: 'http://localhost:5180',

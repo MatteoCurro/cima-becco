@@ -1,0 +1,60 @@
+# CimaBecco V1 — contratto del sistema visivo
+
+## Identità
+- Nome canonico: **CimaBecco V1**, non la denominazione provvisoria precedente.
+- Direzione: minimalismo svizzero, editorialità di montagna, gerarchia forte; Archivo 900 titoli, DM Sans contenuti; accenti limitati a difficoltà/tag e feedback.
+- Evitare bordi decorativi, card replicate, CSS per pagina con `!important`, testi piccoli privi di gerarchia.
+
+## Grammatica dei template
+| Template | Layout | Superficie destra | Controlli sinistri |
+| --- | --- | --- | --- |
+| `IndexTemplate` | 39/61 | mappa topografica 2D a tutta altezza | categorie, ricerca, filtri, elenco |
+| `DossierTemplate` | proporzione adattabile | foto-topo prioritario, poi foto/mappa/route; 3D opzionale | breadcrumb, fatti, contenuti, correlati |
+| `OrganizationTemplate` | 50/50 | mappa sede/foto a tutta altezza | identità e feed prima dei dati operativi |
+| `ProfileTemplate` | 50/50 | copertina → GPX al hover/focus/tap → copertina all'uscita | avatar, attività, grafici, progressi, privacy |
+| `EditorWizard` | shell condivisa | foto-topo/map/selector coerente con scheda | cinque step con controllo bozza/versioni |
+- Stage desktop: `height:100dvh`; mobile prima dello scroll, altezza compatta, categorie/filtri sempre nel contenuto a sinistra/sotto; *non* scroll annidati su mobile.
+- Floating navigation nell'angolo alto destro dello stage: **riuso dell'Esplora fullscreen esistente**, account quando disponibile. Non coprire tooltip, marker o layer interattivi; overlay con focus management.
+- Una singola origine `EXPLORE_CATEGORIES` e `homeHref`. La categoria non decide shell o stili. URL già pubblicate invarianti.
+
+## Interazioni
+- L'hover di riga/marker evidenzia oggetti, non aggiorna camera né altera i filtri.
+- Nel profilo `activeActivityId` è *transitorio per mouse/focus*; quando il puntatore abbandona le attività ritorna cover. Su touch la scelta dell'attività resta fino a nuova scelta.
+- Foto di topo: stesso `assetVersion` per lettura ed editor; coordinate relative alla foto originale e trasformazioni reversibili. Non ridisegnare la via su immagini casuali.
+- Stage restituisce asset originale, attribuzione, qualità, fallback se assenti. Niente geometry fallback false.
+- Map renderer dietro adapter per Mapbox/MapLibre; access token pubblico solo via variabili; niente dipendenza Mapbox obbligatoria sugli indici.
+
+## Cartografia reale e politica del fallback
+- **Unico renderer:** MapLibre. OpenFreeMap light vector per l'indice V1; OpenTopoMap-R resta il fallback topografico senza token; Mapbox è **solo un provider di tile**, mai un secondo renderer.
+- Curve di livello: layer vettoriale `mapbox.mapbox-terrain-v2`, `source-layer: contour`, proprietà sorgente `ele` espressa in metri. Solo se token `pk.` disponibile, stile V1 attivo e mappa in modalità topo. Nessuna interpolazione da quote di rifugi.
+- 3D: `mapbox.mapbox-terrain-dem-v1` in `raster-dem` e `setTerrain` soltanto quando disponibile; 2D sempre ripristinabile. `chooseClearTerrainBearing` è una stima della visuale su campioni reali, non un rilievo/visibilità certificata.
+- Home: `presentation=home`, GPX originario non sintetizzato; preview solo se il controller fornisce un percorso di scheda interno verificato. Dossier `presentation=detail` soltanto V1; indici `presentation=index`, 2D e nord in alto.
+- Classic non cambia provider di default, inquadratura e comportamento; CimaBecco V1 si attiva con `?design=cimabecco-v1`, rollback `?design=classic`.
+- Hover listato → marker usa i layer già montati `cbv1-alpine-hover` / `cb-atlas-natural-focused`, non ricrea il canvas né aggiorna la camera; i click di selezione e «Inquadra» sono espliciti.
+- QA: `src/map/terrainCamera.test.ts`, `tests/cimabecco-v1-cartography.spec.ts`, Chromium/WebKit 390/1440, screenshot in `build/cimabecco-v1/`; mai affermare che le tile esterne funzionino prima di prova visiva e di rete.
+- Riferimenti tecnici ufficiali: https://docs.mapbox.com/data/tilesets/reference/mapbox-terrain-v2/ e https://maplibre.org/maplibre-gl-js/docs/API/classes/Map/.
+
+## Scomposizione tecnica
+- **Presentazione**: `src/cimabecco-v1/AtlasShell.tsx`, `IndexTemplate.tsx`, `ActivitySpotlight.tsx`, `cimabecco-v1.css`. Componenti puri, slot e callback.
+- **Controller**: pagine esistenti (`AccountPage`, `CaiOrganizationsPage`, `ClimbingCuratedPage`, `AlpineAtlasPage`...), che forniscono lo stato e gli adapter.
+- **Domain**: `src/lib/` per cataloghi, GPX, auth, CAI e climbing; non inserire fetch nei componenti del tema.
+- **Mappe**: `AlpineAtlasMap` e `MapView`; un solo motore per pagina, niente ricreazione per hover.
+
+## Accessibilità e policy
+- Hover equivalente a focus; mobile selezione esplicita, comandi ≥44px dove opportuno; `prefers-reduced-motion`; tastiera/ESC e focus ritornato dal menu.
+- Activity, tick, foto e luogo di partenza privati di default; GPX non è prova di percorribilità; sicurezza e avvisi mai ironici.
+- CAI feed prova la pubblicazione, non lo svolgimento del corso; la palestra può dichiarare vie/setting **con data** dopo claim e revisione.
+- Nessun dato di esempio si trasferisce in build o SEO.
+
+## Test obbligatori
+1. Screenshot/DOM responsive 320, 390, 768, 1024, 1440.
+2. Click/hover/focus/out e reset della copertina; nav sopra stage; filtri nel rail.
+3. Mappe 2D/3D con token e senza token, GPU e WebGL disabilitati.
+4. Typecheck, unit, CSS check, build, SEO e browser reali prima del merge.
+
+
+## Consolidamento dei CSS V1 (macro-step C)
+- Proprietario esclusivo delle regole di tema V1: `src/cimabecco-v1/cimabecco-v1.css`. Nessun nuovo override V1 in `terraFormaIntegration.css`, in `terraFormaOriginalScoped.css` o nelle schede legacy.
+- `DossierPageShell` è la cornice 50/50; `DossierTemplate` governa titolo, contenuti e moduli. Fino alla migrazione completa degli hero legacy, i medesimi token tipografici si applicano soltanto alla rail dei dossier V1.
+- Animazioni Home solo nel CSS V1, con `prefers-reduced-motion`. La fotocamera MapLibre non è una libreria di animazione parallela; `initialAtlasPitch()` governa soltanto il fotogramma iniziale.
+- Verifiche automatiche: `scripts/check_cimabecco_theme.mjs`, `scripts/check_browser_spec_syntax.mjs`, registrazione Playwright `--list` PR prima di installare browser, `verify` verde su cinque job.

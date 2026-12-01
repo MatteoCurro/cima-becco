@@ -11,6 +11,7 @@ import { usePageTitle } from '../lib/pageTitle';
 import { atlasHasPhoto, atlasHasContact, availableLocalFacets, atlasMatchesFacet, type LocalAtlasFacetId } from '../lib/atlasFacets';
 import { presentAtlasFacts } from '../lib/atlasDossier';
 import { ExploreNavigation } from './ExploreNavigation';
+import { AlpineExploreIndexV1 } from './AlpineExploreIndexV1';
 import '../alpineExplore.css';
 
 type Section = 'rifugi' | 'bivacchi' | 'paesi';
@@ -91,9 +92,63 @@ export function AlpineExplorePage(){
   const onSelect=(p:AlpinePlace)=>{setSelected(p.slug);setMobileTab('map');};
   const count=filtered.length.toLocaleString('it-IT');
   const detailHref=(p:AlpinePlace)=>alpinePlaceLink(p);
+  // Il controller resta l'unica sorgente di dati e filtri per classic e V1.
+  // Non si monta mai un secondo motore mappa; è un branch di presentazione.
+  const filterToolbar = (
+    <div className="cbv1-explore__filters">
+      <div className="cb-explore-list-head">
+                  <label className="cb-explore-search"><span>Cerca per nome</span>
+                    <input type="search" placeholder={'Cerca un '+config.singular+'…'} value={query} onChange={e=>setQuery(e.target.value)} />
+                  </label>
+                </div>
+                <div className="filterTop"><strong>Filtra</strong>
+                  <button type="button" className="textBtn" onClick={()=>{resetFacets();setQuery('');}}>Rimuovi filtri ↗</button>
+                </div>
+                <div className="cb-browse-facets filterPanel">
+                  {hasPhotoData&&<button type="button" className={onlyPhoto?'cb-facet-active':''} aria-pressed={onlyPhoto} onClick={()=>setOnlyPhoto(v=>!v)}>Con foto</button>}
+              {hasContactData&&<button type="button" className={onlyContacts?'cb-facet-active':''} aria-pressed={onlyContacts} onClick={()=>setOnlyContacts(v=>!v)}>Con recapiti</button>}
+              {availableFacets.map(facet=><button key={facet.id} type="button" className={selectedFacets.includes(facet.id)?'cb-facet-active':''}
+                aria-pressed={selectedFacets.includes(facet.id)} onClick={()=>setSelectedFacets(current=>current.includes(facet.id)?current.filter(id=>id!==facet.id):[...current,facet.id])}>{facet.label}</button>)}
+              {hasElevationData&&<label className="cb-browse-sort">Quota
+                <select aria-label="Quota minima" value={minAltitude??''} onChange={e=>setMinAltitude(e.target.value===''?null:Number(e.target.value))}>
+                  <option value="">Tutte le quote</option><option value="1000">Da 1.000 m</option><option value="1500">Da 1.500 m</option><option value="2000">Da 2.000 m</option><option value="2500">Da 2.500 m</option>
+                </select>
+              </label>}
+              {hasBedData&&<label className="cb-browse-sort">Posti
+                <select aria-label="Numero minimo di posti" value={minBeds??''} onChange={e=>setMinBeds(e.target.value===''?null:Number(e.target.value))}>
+                  <option value="">Tutti</option><option value="10">Almeno 10</option><option value="25">Almeno 25</option><option value="50">Almeno 50</option>
+                </select>
+              </label>}
+              {activeFacets>0&&<button type="button" className="cb-facet-reset" onClick={resetFacets}>Azzera filtri ({activeFacets})</button>}
+              <label className="cb-browse-sort">Ordina
+                <select value={sort} onChange={event=>setSort(event.target.value as Sort)}>
+                  <option value="richness">Più documentati</option><option value="altitude">Quota più alta</option>{hasBedData&&<option value="capacity">Più posti</option>}<option value="name">Nome A–Z</option>
+                </select>
+              </label>
+              <span className="cb-browse-count">{loaded?count:'…'} {nav.section}</span>
+                </div>
+    </div>
+  );
+  const v1Enabled = typeof document !== 'undefined' &&
+    document.documentElement.classList.contains('cb-cimabecco-v1');
+  if (v1Enabled && !nav.slug) return (
+    <AlpineExploreIndexV1
+      section={nav.section} kind={config.kind}
+      title={config.title} description={config.lead} singular={config.singular}
+      items={filtered.slice(0, limit)} mapPlaces={mapPlaces}
+      total={filtered.length} loaded={loaded}
+      filters={filterToolbar}
+      selectedPlace={selectedPlace} onSelect={onSelect}
+      onClearSelected={() => setSelected(null)}
+      onLoadMore={limit < filtered.length ? () => setLimit(n => n + 24) : undefined}
+      remaining={Math.max(0, filtered.length - limit)}
+    />
+  );
   return <div className="cb-explore-page">
     {nav.slug ? <>
-      <SiteHeader sticky/>
+      {/* I dossier V1 possiedono già la navigazione flottante dalla shell:
+          il SiteHeader classic qui creava un secondo menu sovrapposto. */}
+      {(!v1Enabled || !detail) && <SiteHeader sticky/>}
       <main className="cb-explore-detail-shell">
       {detail?<PlaceDetail place={detail} onBack={import.meta.env.BASE_URL+'#'+nav.section}/>:
       <div className="cb-explore-no-data"><h1>{loaded?'Luogo non trovato':'Caricamento in corso…'}</h1><a href={'#'+nav.section}>Torna all'elenco</a></div>}
@@ -109,37 +164,7 @@ export function AlpineExplorePage(){
             <p>{config.lead}</p>
           </div>
           <ExploreNavigation active={nav.section}/>
-          <div className="cb-explore-list-head">
-            <label className="cb-explore-search"><span>Cerca per nome</span>
-              <input type="search" placeholder={'Cerca un '+config.singular+'…'} value={query} onChange={e=>setQuery(e.target.value)} />
-            </label>
-          </div>
-          <div className="filterTop"><strong>Filtra</strong>
-            <button type="button" className="textBtn" onClick={()=>{resetFacets();setQuery('');}}>Rimuovi filtri ↗</button>
-          </div>
-          <div className="cb-browse-facets filterPanel">
-            {hasPhotoData&&<button type="button" className={onlyPhoto?'cb-facet-active':''} aria-pressed={onlyPhoto} onClick={()=>setOnlyPhoto(v=>!v)}>Con foto</button>}
-        {hasContactData&&<button type="button" className={onlyContacts?'cb-facet-active':''} aria-pressed={onlyContacts} onClick={()=>setOnlyContacts(v=>!v)}>Con recapiti</button>}
-        {availableFacets.map(facet=><button key={facet.id} type="button" className={selectedFacets.includes(facet.id)?'cb-facet-active':''}
-          aria-pressed={selectedFacets.includes(facet.id)} onClick={()=>setSelectedFacets(current=>current.includes(facet.id)?current.filter(id=>id!==facet.id):[...current,facet.id])}>{facet.label}</button>)}
-        {hasElevationData&&<label className="cb-browse-sort">Quota
-          <select aria-label="Quota minima" value={minAltitude??''} onChange={e=>setMinAltitude(e.target.value===''?null:Number(e.target.value))}>
-            <option value="">Tutte le quote</option><option value="1000">Da 1.000 m</option><option value="1500">Da 1.500 m</option><option value="2000">Da 2.000 m</option><option value="2500">Da 2.500 m</option>
-          </select>
-        </label>}
-        {hasBedData&&<label className="cb-browse-sort">Posti
-          <select aria-label="Numero minimo di posti" value={minBeds??''} onChange={e=>setMinBeds(e.target.value===''?null:Number(e.target.value))}>
-            <option value="">Tutti</option><option value="10">Almeno 10</option><option value="25">Almeno 25</option><option value="50">Almeno 50</option>
-          </select>
-        </label>}
-        {activeFacets>0&&<button type="button" className="cb-facet-reset" onClick={resetFacets}>Azzera filtri ({activeFacets})</button>}
-        <label className="cb-browse-sort">Ordina
-          <select value={sort} onChange={event=>setSort(event.target.value as Sort)}>
-            <option value="richness">Più documentati</option><option value="altitude">Quota più alta</option>{hasBedData&&<option value="capacity">Più posti</option>}<option value="name">Nome A–Z</option>
-          </select>
-        </label>
-        <span className="cb-browse-count">{loaded?count:'…'} {nav.section}</span>
-          </div>
+          {filterToolbar}
           <div className="resultsHead"><span>{loaded?count:'…'} {nav.section}</span>
             <span>SCHEDE DOCUMENTATE</span></div>
           {loaded&&!filtered.length&&<div className="cb-explore-empty"><strong>Nessun risultato con questi filtri.</strong><p>Prova a modificare quota, posti disponibili nei dati o termini di ricerca.</p><button type="button" onClick={()=>{resetFacets();setQuery('');}}>Mostra tutti</button></div>}
@@ -181,6 +206,6 @@ export function AlpineExplorePage(){
         </div>
       </main>
     </div>}
-    <SiteFooter/>
+    {(!v1Enabled || !nav.slug || !detail) && <SiteFooter/>}
   </div>;
 }

@@ -123,63 +123,65 @@ export function CategoryIcon({ id }: { id: string }) {
  * row of icon categories, then Filters — Airbnb's category bar, pointed at
  * climbs and routes instead of homes.
  */
+/** Route chips and technical range dialog share their original state between
+ * the classic FilterBar and CimaBecco V1's side rail. No duplicate controllers. */
+export type RouteFilterControlsProps={
+  viewport:Bounds|null;
+  routes:Route[];
+  routeFilters:RouteFilters;
+  onRouteFiltersChange:(filters:RouteFilters)=>void;
+};
+export function RouteFilterControls({viewport,routes,routeFilters,onRouteFiltersChange}:RouteFilterControlsProps){
+  const [routeModalOpen,setRouteModalOpen]=useState(false);
+  const routeOpenerRef=useRef<HTMLButtonElement>(null);
+  const routeFilterCount=
+    (routeFilters.minGainM!=null?1:0)+(routeFilters.maxGainM!=null?1:0)+
+    (routeFilters.minDistanceM!=null?1:0)+(routeFilters.maxDistanceM!=null?1:0)+
+    (routeFilters.minDurationS!=null?1:0)+(routeFilters.maxDurationS!=null?1:0);
+  const routePool=useMemo(()=>{
+    const inView=viewport?routes.filter(route=>routeIntersects(route,viewport)):routes;
+    return inView.length>0?inView:routes;
+  },[routes,viewport]);
+  const bookmarks=useRouteBookmarks();
+  const hiddenRouteCategory=(id:RouteCategory)=>
+    id==='device'&&routeFilters.category!==id&&
+    filterRoutes(routes,{...NO_ROUTE_FILTERS,category:id},bookmarks).length===0;
+  return <>
+    <div className="categories" role="group" aria-label="Tipologia di sentiero">
+      {ROUTE_CATEGORIES.map(category=>{
+        if(hiddenRouteCategory(category.id))return null;
+        const active=routeFilters.category===category.id;
+        const pool=category.id==='device'||category.id==='saved'?routes:routePool;
+        const count=filterRoutes(pool,{...NO_ROUTE_FILTERS,category:category.id},bookmarks).length;
+        return <CategoryButton key={category.id} id={category.id} label={category.label}
+          shortLabel={category.shortLabel} active={active}
+          unavailable={!active&&count===0&&category.id!=='saved'}
+          onClick={()=>onRouteFiltersChange({...routeFilters,category:category.id as RouteCategory})}/>;
+      })}
+    </div>
+    <button type="button" ref={routeOpenerRef}
+      className={`filter-open${routeFilterCount>0?' on':''}`}
+      aria-haspopup="dialog" aria-expanded={routeModalOpen}
+      onClick={()=>setRouteModalOpen(true)}>
+      <SlidersIcon/><span className="filter-open-label">Filtri</span>
+      {routeFilterCount>0&&<span className="filter-badge">{routeFilterCount}</span>}
+    </button>
+    {routeModalOpen&&<RouteFilterModal routes={routePool}
+      scope={routePool===routes?'everywhere':'in this area'}
+      filters={routeFilters} onChange={onRouteFiltersChange}
+      onClose={()=>setRouteModalOpen(false)} returnFocusTo={routeOpenerRef}/>}
+  </>;
+}
+
 function CategoryBarInner({
-  viewport,
-  mode,
-  onModeChange,
-  routes,
-  routeFilters,
-  onRouteFiltersChange,
-  ...climbProps
-}: CategoryBarProps) {
-  const [routeModalOpen, setRouteModalOpen] = useState(false);
-  const routeOpenerRef = useRef<HTMLButtonElement>(null);
-  const routeFilterCount =
-    (routeFilters.minGainM != null ? 1 : 0) +
-    (routeFilters.maxGainM != null ? 1 : 0) +
-    (routeFilters.minDistanceM != null ? 1 : 0) +
-    (routeFilters.maxDistanceM != null ? 1 : 0) +
-    (routeFilters.minDurationS != null ? 1 : 0) +
-    (routeFilters.maxDurationS != null ? 1 : 0);
-
-  // Routes the list would show for this view: the ones crossing it, or every
-  // route when none do (the list falls back to "everywhere" rather than going
-  // blank, so the chips must agree with it).
-  const routePool = useMemo(() => {
-    const inView = viewport ? routes.filter((route) => routeIntersects(route, viewport)) : routes;
-    return inView.length > 0 ? inView : routes;
-  }, [routes, viewport]);
-  const bookmarks = useRouteBookmarks();
-  // Route category ids: `saved` is the hearted routes ("Saved"), always shown
-  // so it can say how to fill it; `device` is GPX files kept on this device
-  // ("On this device"), shown once there is one, or while picked.
-  const hiddenRouteCategory = (id: RouteCategory) =>
-    id === 'device' &&
-    routeFilters.category !== id &&
-    filterRoutes(routes, { ...NO_ROUTE_FILTERS, category: id }, bookmarks).length === 0;
-
-  return <ExploreNavigation active={mode==='climbs'?'peaks':'routes'} onModeChange={value=>onModeChange(value==='peaks'?'climbs':'routes')}>
-    {mode==='climbs' ? <ClimbCategories {...climbProps}/> : <>
-      <div className="categories" role="group" aria-label="Tipologia di sentiero">
-        {ROUTE_CATEGORIES.map(category=>{
-          if(hiddenRouteCategory(category.id))return null;
-          const active=routeFilters.category===category.id;
-          const pool=category.id==='device'||category.id==='saved'?routes:routePool;
-          const count=filterRoutes(pool,{...NO_ROUTE_FILTERS,category:category.id},bookmarks).length;
-          return <CategoryButton key={category.id} id={category.id} label={category.label} shortLabel={category.shortLabel}
-            active={active} unavailable={!active && count===0 && category.id!=='saved'}
-            onClick={()=>onRouteFiltersChange({...routeFilters,category:category.id as RouteCategory})}/>;
-        })}
-      </div>
-      <button type="button" ref={routeOpenerRef} className={`filter-open${routeFilterCount>0?' on':''}`}
-        aria-haspopup="dialog" onClick={()=>setRouteModalOpen(true)}>
-        <SlidersIcon/><span className="filter-open-label">Filtri</span>
-        {routeFilterCount>0&&<span className="filter-badge">{routeFilterCount}</span>}
-      </button>
-      {routeModalOpen&&<RouteFilterModal routes={routePool} scope={routePool===routes?'everywhere':'in this area'}
-        filters={routeFilters} onChange={onRouteFiltersChange} onClose={()=>setRouteModalOpen(false)}
-        returnFocusTo={routeOpenerRef}/>}
-    </>}
+  viewport,mode,onModeChange,routes,routeFilters,onRouteFiltersChange,...climbProps
+}:CategoryBarProps){
+  return <ExploreNavigation
+    active={mode==='climbs'?'peaks':'routes'}
+    onModeChange={value=>onModeChange(value==='peaks'?'climbs':'routes')}>
+    {mode==='climbs'?<ClimbCategories {...climbProps}/>:
+      <RouteFilterControls viewport={viewport} routes={routes} routeFilters={routeFilters}
+        onRouteFiltersChange={onRouteFiltersChange}/>}
   </ExploreNavigation>;
 }
 
@@ -378,16 +380,25 @@ function RouteFilterModal({
  * room to be understood — the type choice, the height distribution — lives in
  * the dialog.
  */
-function ClimbCategories({ types, visibleVenues, filters, onChange, savedCount }: FilterBarProps) {
+/** V1 reuses the classic filter implementation, but constrains its taxonomy
+ * to mountain summits instead of offering Singapore HDB/stairs categories. */
+export function SummitFilterControls(props:FilterBarProps) {
+  return <ClimbCategories {...props} summitOnly/>;
+}
+function ClimbCategories({ types, visibleVenues, filters, onChange, savedCount, summitOnly=false }: FilterBarProps & {summitOnly?:boolean}) {
   const [modalOpen, setModalOpen] = useState(false);
   const openerRef = useRef<HTMLButtonElement>(null);
 
   const count = activeFilterCount(filters);
-  const active = climbCategoryOf(filters);
+  const active = summitOnly ?
+    filters.savedOnly?'liked':filters.withPhoto?'photo':
+    !filters.notableOnly?'hill':null
+    : climbCategoryOf(filters);
   const pick = (category: ClimbCategory) =>
     onChange({
       ...filters,
-      types: category === 'all' || category === 'photo' || category === 'liked' ? [] : [category],
+      types: summitOnly?['hill']:
+        category === 'all' || category === 'photo' || category === 'liked' ? [] : [category],
       notableOnly: false,
       withPhoto: category === 'photo',
       savedOnly: category === 'liked',
@@ -405,16 +416,22 @@ function ClimbCategories({ types, visibleVenues, filters, onChange, savedCount }
     return kinds;
   }, [visibleVenues]);
 
-  const categories: { id: ClimbCategory; label: string; shortLabel?: string }[] = [
-    { id: 'all', label: 'All', shortLabel: 'All' },
-    ...types.map((type) => ({
-      id: type as ClimbCategory,
-      label: type === 'hill' ? 'Hills & summits' : `${VENUE_TYPE_LABEL[type]}s`,
-      shortLabel: type === 'hill' ? 'Hills' : type === 'hdb_block' ? 'Blocks' : type === 'stairs' ? 'Stairs' : `${VENUE_TYPE_LABEL[type]}s`,
-    })),
-    { id: 'photo', label: 'Con foto', shortLabel: 'Foto' },
-    ...(savedCount > 0 || filters.savedOnly ? [{ id: 'liked' as const, label: `Saved (${savedCount})`, shortLabel: 'Saved' }] : []),
-  ];
+  const categories: { id: ClimbCategory; label: string; shortLabel?: string }[] = summitOnly
+    ? [
+      { id:'hill',label:'Cime',shortLabel:'Cime' },
+      { id:'photo',label:'Con foto',shortLabel:'Foto' },
+      ...(savedCount > 0 || filters.savedOnly ?
+        [{id:'liked' as const,label:'Salvate',shortLabel:'Salvate'}]:[]),
+    ] : [
+      { id: 'all', label: 'All', shortLabel: 'All' },
+      ...types.map((type) => ({
+        id: type as ClimbCategory,
+        label: type === 'hill' ? 'Hills & summits' : `${VENUE_TYPE_LABEL[type]}s`,
+        shortLabel: type === 'hill' ? 'Hills' : type === 'hdb_block' ? 'Blocks' : type === 'stairs' ? 'Stairs' : `${VENUE_TYPE_LABEL[type]}s`,
+      })),
+      { id: 'photo', label: 'Con foto', shortLabel: 'Foto' },
+      ...(savedCount > 0 || filters.savedOnly ? [{ id: 'liked' as const, label: `Saved (${savedCount})`, shortLabel: 'Saved' }] : []),
+    ];
 
   return (
     <>

@@ -1,0 +1,39 @@
+import type { Key, ReactNode } from 'react';
+
+/** Presentazione della lista, indipendente dagli adapter dati e dalla mappa. */
+export type IndexTemplateProps<T> = {
+  title: string;
+  description?: ReactNode;
+  items: readonly T[];
+  getKey: (item: T, index: number) => Key;
+  renderRow: (item: T, index: number) => ReactNode;
+  emptyMessage?: string;
+  resultLabel?: (count: number) => string;
+  headingSlot?: ReactNode;
+};
+
+export function IndexTemplate<T>({
+  title, description, items, getKey, renderRow,
+  headingSlot, emptyMessage = 'Nessun risultato per questi filtri.',
+  resultLabel = (count) => `${count.toLocaleString('it-IT')} risultati`,
+}: IndexTemplateProps<T>) {
+  return (
+    <div className="cbv1-index">
+      <header className="cbv1-index__heading">
+        {headingSlot}
+        <h1 className="cbv1-index__title">{title}</h1>
+        {description && <div className="cbv1-index__description">{description}</div>}
+      </header>
+      <p className="cbv1-index__count" aria-live="polite">{resultLabel(items.length)}</p>
+      {items.length ? (
+        <ol className="cbv1-index__results">
+          {items.map((item, index) => (
+            <li className="cbv1-index__result" key={getKey(item, index)}>
+              {renderRow(item, index)}
+            </li>
+          ))}
+        </ol>
+      ) : <p className="cbv1-index__empty">{emptyMessage}</p>}
+    </div>
+  );
+}

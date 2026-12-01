@@ -1,6 +1,12 @@
 name: Validate UI and alpine data
 on:
   workflow_dispatch:
+    inputs:
+      mapbox_qa:
+        description: 'Esegui collaudo visivo Mapbox Terrain v2/DEM con il token pubblico della repository variable'
+        required: false
+        type: boolean
+        default: false
   pull_request:
     paths:
       - 'src/**'
@@ -16,13 +22,20 @@ on:
     branches:
       - main
       - 'refactor/unified-mountain-experience'
+# Cancel obsolete PR attempts: only the newest commit can gate the PR.
+# Five independent checks are summarized in the stable required 'verify' gate.
+concurrency:
+  group: ui-review-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read
+# The five gates run in parallel; the heavy cartography cannot block the lighter
+# index and dossier suites. All five MUST succeed before merging.
 jobs:
-  verify:
-    # Playwright --with-deps non è ancora compatibile coi pacchetti Ubuntu 26.04 del runner latest.
+  verify-core:
+    name: Types, data, unit tests and SEO build
     runs-on: ubuntu-24.04
-    timeout-minutes: 22
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -34,21 +47,51 @@ jobs:
           python-version: '3.12'
       - name: Install dependencies
         run: npm ci
+      - name: Verify patched cross-spawn development toolchain
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { createRequire } from 'node:module';
+          const require = createRequire(import.meta.url);
+          const version = require('cross-spawn/package.json').version;
+          assert.equal(version, '7.1.1', 'Unpatched cross-spawn version in npm ci');
+          console.log('cross-spawn patched version verified');
+          NODE
       - name: Python importer and photo matching regression tests
         run: |
           python -m unittest discover -s tests -p 'test_alpine_places.py' -v
           python -m unittest discover -s tests -p 'test_enrich_alpine_photos.py' -v
+      - name: Validate browser-test syntax before installing browsers
+        run: node scripts/check_browser_spec_syntax.mjs
+      - name: Ensure Playwright specifications register without runtime errors
+        run: npx playwright test tests/cimabecco-v1-alpine-index.spec.ts tests/cimabecco-v1-ferrata-index.spec.ts tests/cimabecco-v1-lakes-index.spec.ts tests/cimabecco-v1-trekking-index.spec.ts tests/cimabecco-v1-cartography.spec.ts --project=chromium --list
       - name: CSS layout integrity (real source files)
         run: node scripts/check_css_layout.mjs
+      - name: CimaBecco V1 shared-theme ownership
+        run: node scripts/check_cimabecco_theme.mjs
       - name: TypeScript
         run: npm run typecheck
       - name: Unit tests
         run: npm run test
+      - name: Validate optional public Mapbox configuration
+        env:
+          # Only an explicitly dispatched QA run consumes Mapbox API traffic.
+          MAPBOX_PUBLIC_TOKEN: ${{ inputs.mapbox_qa && vars.CIMABECCO_MAPBOX_ACCESS_TOKEN || '' }}
+        run: |
+          node --input-type=module <<'NODE'
+          const token = (process.env.MAPBOX_PUBLIC_TOKEN || '').trim();
+          if (!token) console.log('Mapbox: nessun token nella repository variable; test fallback gratuito');
+          else if (!/^pk\.[A-Za-z0-9._-]{30,}$/.test(token))
+            throw Error('Mapbox richiede un token pubblico pk. valido, non una chiave segreta');
+          else console.log('Mapbox: token pubblico presente, abilita QA isoipse/DEM');
+          NODE
       - name: Vite and static SEO build
         env:
           VITE_BASE: /
           VITE_SITE_URL: https://www.cimabecco.it
           SITE_URL: https://www.cimabecco.it
+          # Identico al deploy Pages; non memorizzare mai il token nel repository.
+          VITE_MAPBOX_ACCESS_TOKEN: ${{ inputs.mapbox_qa && vars.CIMABECCO_MAPBOX_ACCESS_TOKEN || '' }}
         run: npm run build
 
       - name: Check territorial home snapshot
@@ -63,12 +106,173 @@ jobs:
           retention-days: 7
       - name: Check deep link SEO pages boot into React
         run: node scripts/check_permalinks.mjs
-      - name: Install headless Chromium for responsive review
+
+  browser-v1:
+    name: V1 index published-preview QA (Chromium + WebKit)
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
+      options: --ipc=host
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build once for V1 published-preview browser QA
+        env:
+          VITE_BASE: /
+          VITE_SITE_URL: https://www.cimabecco.it
+          SITE_URL: https://www.cimabecco.it
+          VITE_MAPBOX_ACCESS_TOKEN: ${{ inputs.mapbox_qa && vars.CIMABECCO_MAPBOX_ACCESS_TOKEN || '' }}
+        run: npm run build
+      - name: Verify the bundled Playwright version and browser executables
+        run: node scripts/check_playwright_container.mjs
+      - name: Validate built-site home and all CimaBecco V1 indices together (Chromium/WebKit)
+        env:
+          # One preview-server startup, one fullyParallel Playwright invocation
+          # with 2 workers. The home feed is generated under dist at build.
+          CB_HOME_PREVIEW: '1'
+          CB_CAPTURE_CBV1_CARTO: '1'
+        run: >-
+          npx playwright test
+          tests/home-editorial-preview.spec.ts
+          tests/cimabecco-v1-index.spec.ts
+          tests/cimabecco-v1-alpine-index.spec.ts
+          tests/cimabecco-v1-cai-index.spec.ts
+          tests/cimabecco-v1-ferrata-index.spec.ts
+          tests/cimabecco-v1-passi-index.spec.ts
+          tests/cimabecco-v1-lakes-index.spec.ts
+          tests/cimabecco-v1-routes-index.spec.ts
+          --grep-invert '@dossier'
+          --project=chromium --project=webkit
+      - name: Keep index screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cimabecco-v1-index-qa
+          path: build/cimabecco-v1/*
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Keep screenshots and traces on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: responsive-failure-v1-index
+          path: test-results/
+          retention-days: 7
+
+
+  browser-v1-cartography:
+    name: V1 summits, trekking and terrain browser QA
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build once for published-preview cartography
+        env:
+          VITE_BASE: /
+          VITE_SITE_URL: https://www.cimabecco.it
+          SITE_URL: https://www.cimabecco.it
+          VITE_MAPBOX_ACCESS_TOKEN: ${{ inputs.mapbox_qa && vars.CIMABECCO_MAPBOX_ACCESS_TOKEN || '' }}
+        run: npm run build
+      - name: Install Chromium and WebKit
         run: npx playwright install --with-deps chromium webkit
-      - name: Validate published editorial home in Chromium and WebKit
-        run: CB_HOME_PREVIEW=1 npx playwright test tests/home-editorial-preview.spec.ts --project=chromium --project=webkit
-      # Old G0 source dossier tests target a source-only view retired from public/dist.
-      # G1 climbing dossier tests run on the dedicated redesign PR.
+      - name: Terrain, summit and trekking responsive browser QA
+        env:
+          CB_HOME_PREVIEW: '1'
+          CB_CAPTURE_CBV1_CARTO: '1'
+        run: >-
+          npx playwright test
+          tests/cimabecco-v1-summits-index.spec.ts
+          tests/cimabecco-v1-trekking-index.spec.ts
+          tests/cimabecco-v1-cartography.spec.ts
+          --grep-invert '@dossier'
+          --project=chromium --project=webkit
+      - name: Keep cartography screenshots and tile diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cimabecco-v1-cartography-qa
+          path: build/cimabecco-v1/*
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Keep failing browser traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: responsive-failure-v1-cartography
+          path: test-results/
+          retention-days: 7
+
+  browser-v1-dossiers:
+    name: V1 geographic dossiers browser QA
+    runs-on: ubuntu-24.04
+    # Match package-lock.json exactly. Bundled WebKit/Chromium and Linux
+    # libraries avoid the mirror timeout that canceled run 46717320502.
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
+      options: --ipc=host
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build once for published-preview dossier QA
+        env:
+          VITE_BASE: /
+          VITE_SITE_URL: https://www.cimabecco.it
+          SITE_URL: https://www.cimabecco.it
+          VITE_MAPBOX_ACCESS_TOKEN: ${{ inputs.mapbox_qa && vars.CIMABECCO_MAPBOX_ACCESS_TOKEN || '' }}
+        run: npm run build
+      - name: Verify the bundled Playwright version and browser executables
+        run: node scripts/check_playwright_container.mjs
+      - name: Verify G2/G1/G0 dossier adapters, original map and classic rollback
+        env:
+          CB_HOME_PREVIEW: '1'
+        run: >-
+          npx playwright test
+          tests/cimabecco-v1-alpine-index.spec.ts
+          tests/cimabecco-v1-ferrata-index.spec.ts
+          tests/cimabecco-v1-lakes-index.spec.ts
+          tests/cimabecco-v1-trekking-index.spec.ts
+          --grep '@dossier'
+          --project=chromium --project=webkit
+      - name: Keep dossier failure screenshots and traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: responsive-failure-v1-dossiers
+          path: test-results/
+          retention-days: 7
+
+  browser-classic:
+    name: Classic, climbing and Terra Forma browser regressions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Install headless Chromium and WebKit
+        run: npx playwright install --with-deps chromium webkit
       - name: Validate layout in real browser (desktop and mobile)
         env:
           CB_CAPTURE_CLIMBING_SCREENSHOTS: '1'
@@ -91,10 +295,34 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
-      - name: Keep screenshots and traces on failure
+      - name: Keep classic screenshots and traces on failure
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: responsive-failure
+          name: responsive-failure-classic
           path: test-results/
           retention-days: 7
+
+
+  # Preserve protected 'verify' status; all five gates must pass.
+  verify:
+    name: verify
+    if: always()
+    needs: [verify-core, browser-v1, browser-v1-cartography, browser-v1-dossiers, browser-classic]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Require all parallel gates to pass
+        env:
+          CORE: ${{ needs.verify-core.result }}
+          V1: ${{ needs.browser-v1.result }}
+          MAPS: ${{ needs.browser-v1-cartography.result }}
+          DOSSIERS: ${{ needs.browser-v1-dossiers.result }}
+          CLASSIC: ${{ needs.browser-classic.result }}
+        run: |
+          echo "Core: $CORE | V1: $V1 | Cartography: $MAPS | Dossiers: $DOSSIERS | Classic: $CLASSIC"
+          test "$CORE" = success
+          test "$V1" = success
+          test "$MAPS" = success
+          test "$DOSSIERS" = success
+          test "$CLASSIC" = success

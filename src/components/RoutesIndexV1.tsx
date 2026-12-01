@@ -1,0 +1,123 @@
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import type { Route } from '../types';
+import { routeIntersects } from '../lib/routes';
+import type { Bounds } from '../lib/venues';
+import { routeDetailHref } from '../lib/navigation';
+import { routePresentationCategory } from '../lib/routeClassification';
+import { trailTitle, trailArea } from '../lib/routeEditorial';
+import { AtlasShell, IndexResultRow, IndexTemplate, V1Brand, V1Categories, V1FloatingNavigation } from '../cimabecco-v1';
+import { RouteThumb } from './RouteThumb';
+import { RouteBookmarkButton } from './RouteBookmarkButton';
+import { downloadRoute } from './VenueCard';
+
+/**
+ * Adapter for the EXISTING route controller (MapApp) and its single MapView.
+ * A curated GPX is not automatically an official CAI-certified trail. Neither
+ * a name nor a line determines technical difficulty, access or present safety.
+ */
+export type RoutesIndexV1Props={
+  routes:Route[];
+  bounds:Bounds|null;
+  ranking?:{title:string}|null;
+  savedOnly?:boolean;
+  selectedSlug:string|null;
+  filters:ReactNode;
+  map:ReactNode;
+  mapStatus?:ReactNode;
+  sidebarPanel?:ReactNode;
+  headingActions?:ReactNode;
+  onSelect:(slug:string)=>void;
+  onHover:(slug:string|null)=>void;
+  onImport:()=>void;
+  onShowAll:(routes:Route[])=>void;
+  pending:boolean;
+  expanded:boolean;
+};
+
+export function RoutesIndexV1({
+  routes,bounds,ranking=null,savedOnly=false,selectedSlug,
+  filters,map,mapStatus,sidebarPanel,headingActions,onSelect,onHover,onImport,onShowAll,pending,expanded,
+}:RoutesIndexV1Props) {
+  const [limit,setLimit]=useState(18);
+  const local=useMemo(()=>bounds&&!ranking?routes.filter(route=>routeIntersects(route,bounds)):routes,
+    [routes,bounds,ranking]);
+  const showingAll=local.length===0&&routes.length>0;
+  const rows=showingAll?routes:local;
+  useEffect(()=>setLimit(18),[bounds,ranking,savedOnly]);
+  return <AtlasShell
+    layout="index"
+    className={expanded?'cbv1-route-shell is-expanded':'cbv1-route-shell'}
+    brand={<V1Brand/>}
+    categories={<V1Categories active="routes"/>}
+    floatingNavigation={<V1FloatingNavigation/>}
+    filters={filters}
+    railLabel="Indice dei sentieri e dei tracciati GPX documentati"
+    stageLabel="Mappa MapLibre con le geometrie originali dei percorsi"
+    railFooter={<p className="cbv1-rail__source">Tracce GPX e categorie riportate dalla fonte; non sono indicazioni di percorribilità attuale · <a href="/fonti-e-crediti/">Fonti e crediti</a></p>}
+    stage={<div className="cbv1-route__map">
+      <div className="map-wrap cbv1-route__map-wrap">
+        {map}
+        {mapStatus}
+      </div>
+    </div>}
+  >
+    {sidebarPanel}
+    {headingActions}
+    <IndexTemplate
+      title="SENTIERI."
+      description="Percorsi a piedi e tracce georeferenziate. Distanza, dislivello e segnavia sono presentati con il loro livello di evidenza: una linea GPX non certifica la manutenzione o la difficoltà tecnica."
+      headingSlot={<span className="cbv1-index__eyebrow">ATLANTE / RETE ESCURSIONISTICA</span>}
+      items={rows.slice(0,limit)}
+      getKey={route=>route.source+':'+route.slug}
+      emptyMessage={pending?'Caricamento dei percorsi documentati…':
+        savedOnly?'Nessun percorso salvato. Usa il segnalibro di una scheda per ritrovarla.':
+        'Nessun percorso corrisponde ai filtri. Prova un’altra categoria o importa una traccia GPX.'}
+      resultLabel={()=>`${Math.min(limit,rows.length).toLocaleString('it-IT')} di ${rows.length.toLocaleString('it-IT')} tracce disponibili${ranking?' · '+ranking.title:''}`}
+      renderRow={route=>{
+        const category=routePresentationCategory(route);
+        const area=trailArea(route);
+        const facts=[
+          Number.isFinite(route.distanceM)&&route.distanceM>0?
+            (route.distanceM/1000).toLocaleString('it-IT',{maximumFractionDigits:1})+' km':null,
+          route.elevationAvailable!==false&&Number.isFinite(route.gainM)?
+            '+'+Math.round(route.gainM).toLocaleString('it-IT')+' m':null,
+          route.caiDifficulty?'CAI '+route.caiDifficulty+' (fonte)':null,
+          route.trailRef?'Segnavia '+route.trailRef:null,
+          route.caiTrailNumber&&!route.trailRef?'CAI '+route.caiTrailNumber:null,
+          route.coordinates.length>1?'Traccia GPX disponibile':null,
+        ].filter(Boolean).join(' · ');
+        const canLink=route.source==='curated';
+        return <div className="cbv1-route__row">
+          <IndexResultRow
+            href={canLink?routeDetailHref(route.slug,route.source):undefined}
+            onActivate={!canLink?()=>onSelect(route.slug):undefined}
+            actionLabel={'Apri il percorso sulla mappa: '+trailTitle(route)}
+            title={trailTitle(route)}
+            eyebrow={category.label.toLocaleUpperCase('it-IT')+
+              (category.evidence==='inferred'?' · CLASSIFICAZIONE DA VERIFICARE':'')+
+              (route.source==='community'?' · COMMUNITY':route.source==='local'?' · SUL DISPOSITIVO':' · GPX')}
+            summary={[area,route.loop?'Anello':'Andata',
+              category.evidence==='unverified'?'Grado tecnico non attribuito':null].filter(Boolean).join(' · ')}
+            facts={facts}
+            media={route.coordinates.length>1?<RouteThumb route={route} animate={false}/>:undefined}
+            highlighted={route.slug===selectedSlug}
+            onHighlight={active=>onHover(active?route.slug:null)}
+          />
+          <div className="cbv1-route__row-tools">
+            <RouteBookmarkButton route={route} variant="card"/>
+            {route.coordinates.length>1&&<button type="button" className="cbv1-route__download"
+              aria-label={'Scarica GPX: '+trailTitle(route)} onClick={()=>downloadRoute(route)}>GPX</button>}
+          </div>
+        </div>;
+      }}
+    />
+    {showingAll&&<p className="cbv1-route__scope">Non ci sono percorsi nell’inquadratura attuale.
+      <button type="button" onClick={()=>onShowAll(routes)}>Inquadra le tracce disponibili</button>
+    </p>}
+    {rows.length>limit&&<button className="cbv1-index__more" type="button"
+      onClick={()=>setLimit(n=>n+18)}>Mostra altri percorsi ({rows.length-limit} rimanenti)</button>}
+    {rows.length===0&&!pending&&!savedOnly&&<button type="button"
+      className="cbv1-index__more" onClick={onImport}>Importa GPX</button>}
+    <p className="cbv1-explore__source">Le tracce degli utenti e i GPX pubblicati sono distinti dai censimenti fisici G0 OSM/SAT/PAT. Un way G0 non viene trasformato in itinerario o reso navigabile senza verifiche.</p>
+  </AtlasShell>;
+}

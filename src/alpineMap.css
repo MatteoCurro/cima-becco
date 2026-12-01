@@ -18,3 +18,15 @@
 .cb-atlas-raster-fallback iframe{display:block;border:0;width:100%;flex:1;min-height:210px}
 .cb-atlas-raster-fallback p{margin:0;padding:10px 14px;background:#fff;color:#254938;font:600 12px/1.5 'Space Grotesk',sans-serif;overflow-wrap:anywhere}
 .cb-atlas-raster-fallback a{color:#14503a;font-weight:800;text-decoration:underline;text-underline-offset:2px}
+
+/* Genuine MapLibre tile delays: a discreet notice, never a fabricated map. */
+.cb-atlas-render-notice {
+  position:absolute;z-index:16;left:clamp(12px,2vw,25px);
+  top:clamp(76px,10vw,112px);max-width:min(330px,calc(100% - 35px));
+  display:grid;gap:6px;padding:13px 15px;color:#153e30;
+  background:#fcfff5f5;box-shadow:0 6px 26px #173a2d21;
+  font:500 12px/1.45 'DM Sans',Arial,sans-serif;pointer-events:none;
+}
+.cb-atlas-render-notice strong {font-weight:850;font-size:13px}
+@media(max-width:730px){.cb-atlas-render-notice{top:68px;left:10px;
+  max-width:min(250px,calc(100% - 30px));padding:10px 12px;font-size:11px}}

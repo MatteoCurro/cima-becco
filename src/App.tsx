@@ -6,7 +6,10 @@ import { ResultsList } from './components/ResultsList';
 import { GpxDropzone, type LoadedGpx } from './components/GpxDropzone';
 import { GpxPanel } from './components/GpxPanel';
 import { SearchBar } from './components/SearchBar';
-import { FilterBar, type BrowseMode } from './components/FilterBar';
+import { FilterBar, RouteFilterControls, SummitFilterControls, type BrowseMode } from './components/FilterBar';
+import { SummitsIndexV1 } from './components/SummitsIndexV1';
+import type { PublishedSummit } from './lib/summitRelease';
+import { RoutesIndexV1 } from './components/RoutesIndexV1';
 import { VenueDetail, VenueDetailSkeleton, VenueNotFound } from './components/VenueDetail';
 import { RoutesList } from './components/RoutesList';
 import { RoutePanel } from './components/RoutePanel';
@@ -64,7 +67,7 @@ import { track } from './lib/analytics';
 import { openMapWith, takeMapIntent } from './lib/mapIntent';
 import { countryArea, detectCountry } from './lib/country';
 import { formatRadius } from './lib/units';
-import { isWorldPeakSlug, peaksInView, worldPeakBySlug, worldPeakByCanonicalSlug } from './lib/worldPeaks';
+import { isWorldPeakSlug, peaksInView, worldPeakBySlug, worldPeakByCanonicalSlug, loadVerifiedSummitProfiles } from './lib/worldPeaks';
 
 /** One shared empty list, so "no dataset yet" is a stable reference to memo on. */
 const NO_VENUES: Venue[] = [];
@@ -323,9 +326,38 @@ function MapApp() {
   const [peakLooked, setPeakLooked] = useState<string | null>(null);
   const [filters, setFilters] = useState<VenueFilters>(NO_FILTERS);
   const [mode, setMode] = useState<BrowseMode>(() =>
-    initialMapMode(window.location.hash,lastMapMode(),isRouteDetail),
+    document.documentElement.classList.contains('cb-cimabecco-v1') &&
+      window.location.pathname.replace(/\/$/,'').endsWith('/cime') ?
+      'climbs':initialMapMode(window.location.hash,lastMapMode(),isRouteDetail),
   );
   const [routeFilters, setRouteFilters] = useState<RouteFilters>(NO_ROUTE_FILTERS);
+  const [summitProfiles,setSummitProfiles]=useState<PublishedSummit[]>([]);
+  const [summitSourceReady,setSummitSourceReady]=useState(false);
+  const [summitSourceError,setSummitSourceError]=useState<string|null>(null);
+  useEffect(()=>{
+    if(!document.documentElement.classList.contains('cb-cimabecco-v1')||mode!=='climbs')return;
+    let cancelled=false;
+    void loadVerifiedSummitProfiles().then(profiles=>{
+      if(cancelled)return;
+      setSummitProfiles([...profiles.values()]);
+      setSummitSourceReady(true);
+      setSummitSourceError(profiles.size===0?
+        'Catalogo G2 non disponibile: nessun dossier è stato ricostruito dalle fonti G0.':null);
+    }).catch(()=>{
+      if(cancelled)return;
+      setSummitSourceReady(true);
+      setSummitSourceError('Catalogo G2 momentaneamente non disponibile.');
+    });
+    return ()=>{cancelled=true;};
+  },[mode]);
+  useEffect(()=>{
+    // V1 /cime uses the same classic VenueFilters, constrained to summits.
+    // Avoid rendering old stair/urban POIs in a mountain summit catalogue.
+    if(document.documentElement.classList.contains('cb-cimabecco-v1')&&mode==='climbs'){
+      setFilters(current=>current.types.length===1&&current.types[0]==='hill'?
+        current:{...current,types:['hill']});
+    }
+  },[mode]);
   const [selectedRouteSlug, setSelectedRouteSlug] = useState<string | null>(null);
   const [hoveredRouteSlug, setHoveredRouteSlug] = useState<string | null>(null);
   const [routeHoverIndex, setRouteHoverIndex] = useState<number | null>(null);
@@ -1182,6 +1214,164 @@ function MapApp() {
                   />
     ) : null;
 
+  // Both classic and V1 render exactly the same MapView instance, with the
+  // same selection/hover/fit callbacks. Never mount two map engines at once.
+  const browseMap=!isRouteDetail&&mapNeeded?(
+    <MapView
+                    allRoutes={mode === 'routes' ? planner.listedRoutes : allRoutes}
+                    mode={mode}
+                    selectedRouteSlug={selectedRouteSlug}
+                    hoveredRouteSlug={hoveredRouteSlug}
+                    onSelectRoute={openRoute}
+                    onHoverRoute={setHoveredRouteSlug}
+                    venues={mode === 'routes' ? NO_VENUES : venues}
+                    selectedSlug={selectedSlug}
+                    selectedVenue={selectedVenue}
+                    routes={venueRoutes}
+                    activeRoute={activeRoutePoints}
+                    onSelectVenue={(slug) => selectVenue(slug)}
+                    hoveredSlug={hoveredSlug}
+                    onHover={setHoveredSlug}
+                    focus={focus}
+                    focusBounds={focusBounds}
+                    mapExpanded={mapFullWidth}
+                    onToggleExpand={() => {
+                      if (mapExpanded) restoreListScroll();
+                      else {
+                        rememberListScroll();
+                        track('map_expand');
+                      }
+                      setMapExpanded(!mapExpanded);
+                    }}
+                    injectedVenueSlugs={gpxVenueSlugs}
+                    activeRouteTrim={droppedGpx ? gpxTrim : routeEdit && routeEdit.slug === selectedRouteSlug ? routeEdit.trim : null}
+                    hoverPoint={gpxHoverPoint ?? routeHoverPoint}
+                    onRouteHover={droppedGpx ? setGpxHoverIndex : setRouteHoverIndex}
+                    routePanelOpen={Boolean(droppedGpx || selectedRoute)}
+                    spotlight={spotlightTarget}
+                    overlapSlugs={overlapSlugs}
+                    routePhotos={droppedGpx ? NO_PHOTOS : routePhotos}
+                    photoFocus={photoFocus}
+                    favorites={favorites}
+                    onToggleFavorite={toggleFavorite}
+                    onLocateHint={(text) => setLocateHint(text ? askAgain(text) : null)}
+                    userLocation={userLocation}
+                    onMapError={setMapError}
+                    // The first pan or zoom by hand closes a note that only informs.
+                    // and folds the route panel out of the way until the map rests.
+                    onUserMove={() => {
+                      setLocateHint((hint) => (hint && hint.retry === null ? null : hint));
+                      panelFold.fold();
+                    }}
+                    onUserMoveEnd={panelFold.settle}
+                    onViewportChange={(b, userInitiated) => {
+                      // Every zoom or pan ends here, and a new bounds object
+                      // re-runs the list's filter over ~12k venues and re-renders
+                      // forty image cards. Most gestures barely change what is on
+                      // screen, so ignore movements too small to alter the results.
+                      setViewport((prev) => (boundsChangedMeaningfully(prev, b) ? b : prev));
+                      // A card left pinned over a map you have panned away from is
+                      // describing somewhere no longer on screen. Only a real pan
+                      // counts — a flyTo from search must not undo its own pick.
+                      if (userInitiated) selectVenue(null);
+                    }}
+                  />
+  ):null;
+  const v1RouteIndex=typeof document!=='undefined'&&
+    document.documentElement.classList.contains('cb-cimabecco-v1')&&
+    mode==='routes'&&!isRouteDetail&&!detailSlug&&!droppedGpx&&!gpxOpen&&Boolean(dataset);
+  const v1SummitIndex=typeof document!=='undefined'&&
+    document.documentElement.classList.contains('cb-cimabecco-v1')&&
+    mode==='climbs'&&!isRouteDetail&&!detailSlug&&!droppedGpx&&!gpxOpen&&Boolean(dataset);
+  if(v1SummitIndex)return <SummitsIndexV1
+    verified={summitProfiles}
+    raw={venues}
+    filtersState={filters}
+    favorites={favorites}
+    loaded={Boolean(dataset)}
+    sourceReady={summitSourceReady}
+    error={summitSourceError}
+    selectedSlug={hoveredSlug||selectedSlug}
+    expanded={mapExpanded}
+    filters={<div className="cbv1-summits__filter-bar">
+      <SearchBar venues={allVenues} routes={allRoutes}
+        onPick={slug=>{
+          setMode('climbs');
+          setSelectedRouteSlug(null);
+          if(!venues.some(venue=>venue.slug===slug))setFilters({...NO_FILTERS,types:['hill']});
+          selectVenue(slug,true);
+        }}
+        onPickRoute={pickRouteFromSearch}
+        onFitBounds={bounds=>{
+          setMode('climbs');
+          showArea(bounds,true);
+        }}
+        onLocate={handleLocate}/>
+      <SummitFilterControls types={['hill']}
+        visibleVenues={viewportVenues.filter(v=>v.type==='hill')}
+        filters={filters}
+        savedCount={favorites.size}
+        onChange={next=>{
+          if(next.savedOnly&&!filters.savedOnly){
+            const bounds=boundsOf(allVenues.filter(v=>v.type==='hill'&&favorites.has(v.slug)));
+            if(bounds)setFocusBounds({bounds,nonce:Date.now()});
+          }
+          setFilters({...next,types:['hill']});
+        }}/>
+    </div>}
+    map={<>
+      <Suspense fallback={<div className="map-skeleton"><div className="map-skeleton-pulse"/></div>}>
+        {browseMap}
+      </Suspense>
+      {mapError&&<p role="alert" className="cbv1-route__map-status">{mapError}</p>}
+    </>}
+    onFocus={({lat,lng,slug})=>{
+      setFocus({lng,lat,nonce:Date.now()});
+      if(slug)setSelectedSlug(slug);
+    }}
+    onHover={setHoveredSlug}
+  />;
+  if(v1RouteIndex)return (
+    <RoutesIndexV1
+      routes={planner.listedRoutes}
+      bounds={viewport} ranking={planner.ranking}
+      savedOnly={routeFilters.category==='saved'}
+      selectedSlug={selectedRouteSlug}
+      filters={<div className="cbv1-route__filters">
+        <SearchBar venues={allVenues} routes={allRoutes}
+          onPick={pickFromSearch} onPickRoute={pickRouteFromSearch}
+          onFitBounds={searchArea} onLocate={handleLocate}/>
+        <RouteFilterControls viewport={viewport} routes={allRoutes}
+          routeFilters={routeFilters}
+          onRouteFiltersChange={next=>{
+            if(next.category==='saved'&&routeFilters.category!=='saved'){
+              const bounds=routesBounds(allRoutes.filter(route=>routeBookmarks.has(route.slug)));
+              if(bounds)setFocusBounds({bounds,nonce:Date.now()});
+            }
+            setRouteFilters(next);
+          }}/>
+      </div>}
+      map={<>
+        <Suspense fallback={<div className="map-skeleton"><div className="map-skeleton-pulse"/></div>}>
+          {browseMap}
+        </Suspense>
+        {!sidebarRoute&&routePanel}
+      </>}
+      mapStatus={<>
+        {mapError&&<p role="alert" className="cbv1-route__map-status">Errore cartografico: {mapError}</p>}
+        {locateHint&&<LocateNote hint={locateHint}
+          onRetry={locateHint.retry==='plan'?planner.plan:locateHint.retry==='near-me'?handleLocate:undefined}
+          onDismiss={()=>setLocateHint(null)}/>}
+      </>}
+      sidebarPanel={sidebarRoute?routePanel:null}
+      headingActions={<RunNeedsBar whereLabel={planner.whereLabel} busy={planner.busy}
+        onPlan={planner.plan} onClear={planner.clear}/>}
+      onSelect={openRoute} onHover={setHoveredRouteSlug} onImport={openImport}
+      onShowAll={frameRoutes} pending={!routesReady}
+      expanded={mapExpanded}
+    />
+  );
+
   return (
     <div className={`app map-page${isRouteDetail ? ' is-route-detail' : ''}${mapFullWidth ? ' is-expanded' : ''}${routeOpen && mapFullWidth ? ' bar-folded' : ''}`} ref={pageRef}>
       {/* Header and category bar stay put while the page scrolls the list. */}
@@ -1286,66 +1476,11 @@ function MapApp() {
               title={isRouteDetail?(selectedRoute?.name??"Caricamento tracciato"):mode==='routes'?"Esplora i percorsi":"Esplora le cime"}
             />
             <Suspense fallback={<div className="map-skeleton"><div className="map-skeleton-pulse" /></div>}>
-              {isRouteDetail && <AlpineAtlasMap places={NO_ALPINE_PLACES} kind="borgo" routes={detailRouteMap} water={detailWater} caption="TRACCIA E PUNTI ACQUA" height="100%" hoverPoint={routeHoverPoint} onRouteHover={setRouteHoverIndex} />}
-              {!isRouteDetail && mapNeeded && <MapView
-                allRoutes={mode === 'routes' ? planner.listedRoutes : allRoutes}
-                mode={mode}
-                selectedRouteSlug={selectedRouteSlug}
-                hoveredRouteSlug={hoveredRouteSlug}
-                onSelectRoute={openRoute}
-                onHoverRoute={setHoveredRouteSlug}
-                venues={mode === 'routes' ? NO_VENUES : venues}
-                selectedSlug={selectedSlug}
-                selectedVenue={selectedVenue}
-                routes={venueRoutes}
-                activeRoute={activeRoutePoints}
-                onSelectVenue={(slug) => selectVenue(slug)}
-                hoveredSlug={hoveredSlug}
-                onHover={setHoveredSlug}
-                focus={focus}
-                focusBounds={focusBounds}
-                mapExpanded={mapFullWidth}
-                onToggleExpand={() => {
-                  if (mapExpanded) restoreListScroll();
-                  else {
-                    rememberListScroll();
-                    track('map_expand');
-                  }
-                  setMapExpanded(!mapExpanded);
-                }}
-                injectedVenueSlugs={gpxVenueSlugs}
-                activeRouteTrim={droppedGpx ? gpxTrim : routeEdit && routeEdit.slug === selectedRouteSlug ? routeEdit.trim : null}
-                hoverPoint={gpxHoverPoint ?? routeHoverPoint}
-                onRouteHover={droppedGpx ? setGpxHoverIndex : setRouteHoverIndex}
-                routePanelOpen={Boolean(droppedGpx || selectedRoute)}
-                spotlight={spotlightTarget}
-                overlapSlugs={overlapSlugs}
-                routePhotos={droppedGpx ? NO_PHOTOS : routePhotos}
-                photoFocus={photoFocus}
-                favorites={favorites}
-                onToggleFavorite={toggleFavorite}
-                onLocateHint={(text) => setLocateHint(text ? askAgain(text) : null)}
-                userLocation={userLocation}
-                onMapError={setMapError}
-                // The first pan or zoom by hand closes a note that only informs.
-                // and folds the route panel out of the way until the map rests.
-                onUserMove={() => {
-                  setLocateHint((hint) => (hint && hint.retry === null ? null : hint));
-                  panelFold.fold();
-                }}
-                onUserMoveEnd={panelFold.settle}
-                onViewportChange={(b, userInitiated) => {
-                  // Every zoom or pan ends here, and a new bounds object
-                  // re-runs the list's filter over ~12k venues and re-renders
-                  // forty image cards. Most gestures barely change what is on
-                  // screen, so ignore movements too small to alter the results.
-                  setViewport((prev) => (boundsChangedMeaningfully(prev, b) ? b : prev));
-                  // A card left pinned over a map you have panned away from is
-                  // describing somewhere no longer on screen. Only a real pan
-                  // counts — a flyTo from search must not undo its own pick.
-                  if (userInitiated) selectVenue(null);
-                }}
-              />}
+              {isRouteDetail && <AlpineAtlasMap places={NO_ALPINE_PLACES} kind="borgo"
+                presentation={document.documentElement.classList.contains('cb-cimabecco-v1')?'detail':'index'}
+                routes={detailRouteMap} water={detailWater} caption="TRACCIA E PUNTI ACQUA"
+                height="100%" hoverPoint={routeHoverPoint} onRouteHover={setRouteHoverIndex} />}
+              {browseMap}
             </Suspense>
 
 

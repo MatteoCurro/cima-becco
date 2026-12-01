@@ -10,8 +10,10 @@ import {routesNear} from '../lib/routes';
 import {loadAlpineWater,alpineWaterNear,type AlpineWaterPoint} from '../lib/alpineWater';
 import {SiteFooter,SiteHeader} from './SiteChrome';
 import {ExploreNavigation} from './ExploreNavigation';
-import {DetailLayout,DetailFacts,DetailMetrics,DetailSectionHeading} from './DetailPrimitives';
+import {DetailFacts,DetailMetrics,DetailSectionHeading} from './DetailPrimitives';
+import {ThemedDetailLayout} from '../cimabecco-v1/ThemedDetailLayout';
 import {AlpineAtlasMap,type NaturalWaterPolygon} from './AlpineAtlasMap';
+import {NaturalLakeIndexV1,type LakeIndexV1Row} from './NaturalLakeIndexV1';
 import {AlpineWeatherPanel} from './AlpineWeatherPanel';
 import {AtlasRouteGroup} from './AtlasRouteGroup';
 import {DetailJumpNav} from './DetailJumpNav';
@@ -78,13 +80,14 @@ function LakeDetail({feature}:{feature:NaturalLake}){
   const alternativeElevation=feature.facts.wikidataElevationReportedM;
   const wikiAlt=feature.factsAlternatives?.find(x=>x.key==='elevationM'&&
     typeof x.fact.value==='number'&&x.fact.value!==reported.value);
-  return <DetailLayout
+  return <ThemedDetailLayout category="laghi"
     backHref={import.meta.env.BASE_URL+'laghi/'}
     backLabel="Tutti i laghi"
     sidebarLabel={'Perimetro e mappa del '+feature.name}
     sidebar={<section id="cb-lake-map" tabIndex={-1} className="cb-location-side-map">
       <MapContextLabel kicker="CARTOGRAFIA · PERIMETRO VERIFICATO" title={feature.name}/>
       <AlpineAtlasMap places={NO_PLACES} kind="borgo"
+        presentation={document.documentElement.classList.contains('cb-cimabecco-v1')?'detail':'index'}
         selectedPoint={{...point,name:feature.name,icon:'≈'}}
         naturalPolygons={polygon}
         routes={routes} water={water}
@@ -173,7 +176,7 @@ function LakeDetail({feature}:{feature:NaturalLake}){
     <footer className="cb-location-credits">
       La geometria visualizzata rappresenta il contorno mappato in OpenStreetMap e non certifica superficie ufficiale, balneabilità, accesso alle rive, qualità dell'acqua o condizioni di sicurezza.
     </footer>
-  </DetailLayout>;
+  </ThemedDetailLayout>;
 }
 
 const sourcePolygon=(r:LakeSourceCensusRecord):NaturalWaterPolygon=>({
@@ -216,7 +219,7 @@ function AgencyLakeSourceDetail({source}:{source:LakeSourceCensusRecord}){
   const aliases=source.names.filter(n=>n.name!==source.name);
   const poly=useMemo(()=>[sourcePolygon(source)],[source]);
   useEffect(()=>{track('atlas_lake_source_preview',source.provider);},[source.provider,source.sourceFeatureId]);
-  return <DetailLayout
+  return <ThemedDetailLayout category="laghi"
     backHref={import.meta.env.BASE_URL+'laghi/'}
     backLabel="Torna all’atlante dei laghi"
     sidebarLabel={'Perimetro documentato dalla fonte di '+lakeSourceLabel(source)}
@@ -268,7 +271,7 @@ function AgencyLakeSourceDetail({source}:{source:LakeSourceCensusRecord}){
       <p>Questa scheda descrive un singolo record geografico ufficiale. La verifica con GeoNames, Wikidata e OpenStreetMap, l’eventuale classificazione naturale o artificiale e le fotografie del soggetto sono ancora in corso. Non rappresenta un dossier G2 e non è nella sitemap.</p>
       <p>Il perimetro WFS rappresenta l’estensione cartografata, non il punto di accesso, la percorribilità della riva, la potabilità o l’idoneità alla balneazione.</p>
     </section>
-  </DetailLayout>;
+  </ThemedDetailLayout>;
 }
 function SourceRow({row,active,onLocate}:{row:LakeSourceCensusRecord;active:boolean;onLocate:()=>void}){
   const cells=<>
@@ -321,7 +324,7 @@ function IdentifiedLakeDetail({feature}:{feature:LakeIdentifiedG1}){
       value:feature.geo.area?'Perimetro OSM':'Posizione GeoNames'},
   ];
   useEffect(()=>{track('atlas_lake_identified_view',feature.slug);},[feature.slug]);
-  return <DetailLayout
+  return <ThemedDetailLayout category="laghi"
     backHref={import.meta.env.BASE_URL+'laghi/'}
     backLabel="Torna all’atlante dei laghi"
     sidebarLabel={feature.geo.area?'Perimetro verificato del '+display:'Posizione verificata del '+display}
@@ -329,6 +332,7 @@ function IdentifiedLakeDetail({feature}:{feature:LakeIdentifiedG1}){
       <MapContextLabel kicker={feature.geo.area?'PERIMETRO OSM · IDENTITÀ G1':'POSIZIONE GEONAMES · IDENTITÀ G1'}
         title={display}/>
       <AlpineAtlasMap places={NO_PLACES} kind="borgo"
+        presentation={document.documentElement.classList.contains('cb-cimabecco-v1')?'detail':'index'}
         selectedPoint={{...feature.geo.point,name:display,icon:'≈'}}
         naturalPolygons={poly}
         height="100%"
@@ -389,7 +393,7 @@ function IdentifiedLakeDetail({feature}:{feature:LakeIdentifiedG1}){
       <DetailSectionHeading kicker="QUALITÀ / STATO DEI DATI" title="Una scheda in arricchimento."/>
       <p>Identità verificata, contenuti pubblicati solo se documentati. Il perimetro, quando presente, è cartografia OSM e non una misura ufficiale della superficie. Un punto GeoNames non rappresenta un punto di partenza, una riva né un accesso. Balneabilità, potabilità e percorribilità richiedono fonti specifiche.</p>
     </section>
-  </DetailLayout>;
+  </ThemedDetailLayout>;
 }
 
 const INITIAL_PAGE=36;
@@ -409,6 +413,7 @@ export function NaturalLakePage(){
   const [providerFilter,setProviderFilter]=useState<'all'|'bolzano_lakes'|'arpav_water_surfaces'>('all');
   const [typeFilter,setTypeFilter]=useState<'all'|'lake'|'reservoir'|'other'|'unclassified'>('all');
   const [visibleLimit,setVisibleLimit]=useState(INITIAL_PAGE);
+  const [v1Quality,setV1Quality]=useState<'all'|'G0'|'G1'|'G2'>('all');
   const [selectedSourceKey,setSelectedSourceKey]=useState<string|null>(null);
 
   useEffect(()=>{
@@ -488,10 +493,152 @@ export function NaturalLakePage(){
     .reduce((sum,p)=>sum+p.namedSourceRecords,0):0;
   usePageTitle((current?current.name:g1Detail?lakeIdentifiedDisplayName(g1Detail):
     preview?lakeSourceLabel(preview)+' · Censimento':'Laghi e invasi alpini')+' · Cima Becco');
+  const v1Enabled=typeof document!=='undefined'&&
+    document.documentElement.classList.contains('cb-cimabecco-v1');
+  // One original toolbar, one filter state; G0-only provider/class controls
+  // never masquerade as filters on G1/G2 identities.
+  const lakeFilterToolbar=<>
+             <div className="cb-atlas-toolbar cb-lake-census-toolbar">
+           <label htmlFor="cb-lake-query">CERCA</label>
+           <input id="cb-lake-query" type="search" value={query}
+             onChange={e=>{setQuery(e.target.value);setVisibleLimit(INITIAL_PAGE);setSelectedSourceKey(null);}}
+             placeholder="Nome del lago o codice ufficiale…" />
+           <label htmlFor="cb-lake-provider">TERRITORIO</label>
+           <select id="cb-lake-provider" value={providerFilter}
+             onChange={e=>{setProviderFilter(e.target.value as typeof providerFilter);setVisibleLimit(INITIAL_PAGE);setSelectedSourceKey(null);}}>
+             <option value="all">Tutte le fonti</option>
+             <option value="bolzano_lakes">Alto Adige</option>
+             <option value="arpav_water_surfaces">Veneto</option>
+           </select>
+           <label htmlFor="cb-lake-type">TIPO FONTE</label>
+           <select id="cb-lake-type" value={typeFilter}
+             onChange={e=>{setTypeFilter(e.target.value as typeof typeFilter);setVisibleLimit(INITIAL_PAGE);setSelectedSourceKey(null);}}>
+             <option value="all">Tutti</option>
+             <option value="lake">Lago (ARPAV)</option>
+             <option value="reservoir">Invaso / bacino (ARPAV)</option>
+             <option value="other">Altri specchi d'acqua (ARPAV)</option>
+             <option value="unclassified">Non classificati (Bolzano)</option>
+           </select>
+           <label htmlFor="cb-lake-sort">ORDINA</label>
+           <select id="cb-lake-sort" value={sort}
+             onChange={e=>{setSort(e.target.value as typeof sort);setVisibleLimit(INITIAL_PAGE);}}>
+             <option value="name">Nome</option>
+             <option value="height">Quota riportata</option>
+             <option value="surface">Superficie</option>
+           </select>
+           <span>{shownSource.length} record di fonte · {shown.length} dossier</span>
+         </div>
+    {v1Enabled&&<div className="cbv1-lakes__quality-filter">
+      <label htmlFor="cb-lake-quality">QUALITÀ DOCUMENTALE</label>
+      <select id="cb-lake-quality" value={v1Quality} onChange={event=>{
+        setV1Quality(event.target.value as typeof v1Quality);
+        setVisibleLimit(INITIAL_PAGE);setSelectedSourceKey(null);
+      }}>
+        <option value="all">Tutti · livelli separati</option>
+        <option value="G2">Dossier verificati G2</option>
+        <option value="G1">Identità geografiche G1</option>
+        <option value="G0">Record regionali G0</option>
+      </select>
+    </div>}
+  </>;
+  const v1Rows=useMemo<LakeIndexV1Row[]>(()=>{
+    const result:LakeIndexV1Row[]=[];
+    if(v1Quality==='all'||v1Quality==='G2'){
+      for(const lake of shown){
+        const photo=lake.media.find(m=>m.kind==='photo'&&m.subjectVerified&&
+          m.reuseAllowed&&m.url?.startsWith('https://'));
+        result.push({
+          key:'g2:'+lake.id,title:lake.name,
+          eyebrow:naturalLakeLabel(lake).toLocaleUpperCase('it-IT')+' · G2 · DOSSIER',
+          summary:lake.description.slice(0,175),
+          facts:meters(Number(lake.facts.elevationM.value))+' · '+
+            mappedSurface(Number(lake.facts.osmMappedWaterSurfaceKm2.value)),
+          href:naturalLakeHref(lake.slug),quality:'G2',polygonKey:lake.slug,
+          photo:photo?{url:photo.url,caption:[photo.author,photo.licence].filter(Boolean).join(' · ')}:undefined,
+        });
+      }
+    }
+    if(v1Quality==='all'||v1Quality==='G1'){
+      for(const lake of shownG1){
+        const name=lakeIdentifiedDisplayName(lake);
+        const photo=lake.media.find(m=>m.kind==='photo'&&m.subjectVerified&&
+          m.reuseAllowed&&m.url?.startsWith('https://'));
+        result.push({
+          key:'g1:'+lake.id,title:name,
+          eyebrow:'LAGO IDENTIFICATO · G1 · NOINDEX',
+          summary:lake.description||'Nome e posizione GeoNames/Wikidata riconciliati. Identità e sponde in approfondimento.',
+          facts:lake.geo.area?'Perimetro OSM verificato · non è un accesso':
+            'Posizione GeoNames verificata · contorno assente',
+          href:lakeIdentifiedHref(lake),quality:'G1',
+          polygonKey:lake.geo.area?'g1:'+lake.slug:undefined,
+          pointSlug:lake.slug,
+          photo:photo?{url:photo.url,caption:[photo.author,photo.licence].filter(Boolean).join(' · ')}:undefined,
+        });
+      }
+    }
+    if(v1Quality==='all'||v1Quality==='G0'){
+      for(const source of shownSource){
+        result.push({
+          key:'g0:'+source.sourceKey,title:lakeSourceLabel(source),
+          eyebrow:'CENSIMENTO REGIONALE · G0 · FONTE NON RICONCILIATA',
+          summary:lakeSourceProvider(source.provider)+' · '+lakeSourceClass(source)+
+            ' · Perimetro WFS di fonte, non identità geografica unica.',
+          facts:viewSurface(source)+' · ID: '+source.sourceFeatureId,
+          href:lakeSourcePreviewHref(source),quality:'G0',sourceKey:source.sourceKey,
+          polygonKey:source.sourceKey,
+        });
+      }
+    }
+    return result;
+  },[shown,shownG1,shownSource,v1Quality]);
+  const v1Polygons=useMemo(()=>[
+    ...(v1Quality==='all'||v1Quality==='G0'?shownSource.map(sourcePolygon):[]),
+    ...(v1Quality==='all'||v1Quality==='G1'?shownG1.flatMap(identifiedAsPolygon):[]),
+    ...(v1Quality==='all'||v1Quality==='G2'?shown.map(x=>({...lakePolygon(x),quality:'G2' as const})):[]),
+  ],[shownSource,shownG1,shown,v1Quality]);
+  const v1G1Points=useMemo(()=>v1Quality==='G0'||v1Quality==='G2'?[]:
+    shownG1.map(x=>({slug:x.slug,name:lakeIdentifiedDisplayName(x),
+      lat:x.geo.point.lat,lng:x.geo.point.lng,subtype:x.subtype})),[shownG1,v1Quality]);
+  if(v1Enabled&&!slug&&!identifiedSlug&&!sourceSlug){
+    return <NaturalLakeIndexV1
+      rows={v1Rows.slice(0,visibleLimit)}
+      total={v1Rows.length}
+      counts={{g0:shownSource.length,g1:shownG1.length,g2:shown.length}}
+      loaded={!loading&&!loadingIdentified&&!loadingCensus}
+      filters={lakeFilterToolbar}
+      status={<p className="cbv1-lakes__status">Perimetri di fonte {loadingCensus?'in caricamento':census?.shownPolygons||0}
+        {' · '}Geometrie da rivedere: {census?.geometryPendingReview||0}. La cartografia non certifica rive accessibili, balneabilità o potabilità.</p>}
+      polygons={v1Polygons}
+      g1Points={v1G1Points}
+      selectedSource={selectedSource}
+      onSelectSource={setSelectedSourceKey}
+      onSelectPoint={point=>{
+        const lake=identified.entities.find(x=>x.slug===point.slug);
+        if(lake)window.location.assign(lakeIdentifiedHref(lake));
+      }}
+      onSelectPolygon={polygon=>{
+        if(polygon.quality==='G0'){setSelectedSourceKey(polygon.sourceKey||null);return;}
+        if(polygon.quality==='G1'){
+          const lake=identified.entities.find(x=>'g1:'+x.slug===polygon.slug);
+          if(lake)window.location.assign(lakeIdentifiedHref(lake));
+          return;
+        }
+        // G2 already passed the publishability gate.
+        const lake=features.find(x=>x.slug===polygon.slug);
+        if(lake)window.location.assign(naturalLakeHref(lake.slug));
+      }}
+      onLoadMore={visibleLimit<v1Rows.length?()=>setVisibleLimit(n=>n+INITIAL_PAGE):undefined}
+      remaining={Math.max(0,v1Rows.length-visibleLimit)}
+    />;
+  }
+
+  // Solo i dossier realmente disponibili condividono la shell V1: lo stato
+  // loading/404 non apre mappe senza dati né promuove G0 a scheda indicizzata.
+  const v1Detail=v1Enabled&&Boolean(current||g1Detail||preview);
   return <div className="cb-atlas-page">
-    <SiteHeader sticky/>
-    <ExploreNavigation active="laghi"/>
-    <main className={slug||identifiedSlug||sourceSlug?'cb-atlas-shell cb-atlas-shell--detail':'cb-atlas-shell'}>
+    {!v1Detail&&<><SiteHeader sticky/><ExploreNavigation active="laghi"/></>}
+    <main className={v1Detail?'cb-atlas-shell cb-atlas-shell--v1-detail':
+      slug||identifiedSlug||sourceSlug?'cb-atlas-shell cb-atlas-shell--detail':'cb-atlas-shell'}>
       {current?<LakeDetail feature={current}/>:
        identifiedSlug?(g1Detail?<IdentifiedLakeDetail feature={g1Detail}/>:
          loadingIdentified?<div className="cb-atlas-loading">Caricamento della scheda…</div>:
@@ -523,36 +670,7 @@ export function NaturalLakePage(){
            <span><strong>{loading?'…':features.length}</strong> dossier completi</span>
            <span><strong>{loadingIdentified?'…':identified.counts.profiles}</strong> laghi identificati G1</span>
          </div>
-         <div className="cb-atlas-toolbar cb-lake-census-toolbar">
-           <label htmlFor="cb-lake-query">CERCA</label>
-           <input id="cb-lake-query" type="search" value={query}
-             onChange={e=>{setQuery(e.target.value);setVisibleLimit(INITIAL_PAGE);setSelectedSourceKey(null);}}
-             placeholder="Nome del lago o codice ufficiale…" />
-           <label htmlFor="cb-lake-provider">TERRITORIO</label>
-           <select id="cb-lake-provider" value={providerFilter}
-             onChange={e=>{setProviderFilter(e.target.value as typeof providerFilter);setVisibleLimit(INITIAL_PAGE);setSelectedSourceKey(null);}}>
-             <option value="all">Tutte le fonti</option>
-             <option value="bolzano_lakes">Alto Adige</option>
-             <option value="arpav_water_surfaces">Veneto</option>
-           </select>
-           <label htmlFor="cb-lake-type">TIPO FONTE</label>
-           <select id="cb-lake-type" value={typeFilter}
-             onChange={e=>{setTypeFilter(e.target.value as typeof typeFilter);setVisibleLimit(INITIAL_PAGE);setSelectedSourceKey(null);}}>
-             <option value="all">Tutti</option>
-             <option value="lake">Lago (ARPAV)</option>
-             <option value="reservoir">Invaso / bacino (ARPAV)</option>
-             <option value="other">Altri specchi d'acqua (ARPAV)</option>
-             <option value="unclassified">Non classificati (Bolzano)</option>
-           </select>
-           <label htmlFor="cb-lake-sort">ORDINA</label>
-           <select id="cb-lake-sort" value={sort}
-             onChange={e=>{setSort(e.target.value as typeof sort);setVisibleLimit(INITIAL_PAGE);}}>
-             <option value="name">Nome</option>
-             <option value="height">Quota riportata</option>
-             <option value="surface">Superficie</option>
-           </select>
-           <span>{shownSource.length} record di fonte · {shown.length} dossier</span>
-         </div>
+         {lakeFilterToolbar}
          <section className="cb-atlas-list-map" aria-label="Mappa dei corpi idrici censiti">
            <div className="cb-atlas-section-top"><span>ATLANTE / CARTOGRAFIA</span>
              <h2>PERIMETRI, NON IPOTESI.</h2>
@@ -666,6 +784,6 @@ export function NaturalLakePage(){
          </section>
        </>}
     </main>
-    <SiteFooter/>
+    {!v1Detail&&<SiteFooter/>}
   </div>;
 }

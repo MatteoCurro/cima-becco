@@ -1,0 +1,876 @@
+/* CimaBecco V1: un solo registro token per indici E dossier standalone. */
+html.cb-cimabecco-v1, .cbv1-shell {
+  --cbv1-green: #153e30;
+  --cbv1-green-soft: #315d4a;
+  --cbv1-lime: #e2f49b;
+  --cbv1-pink: #e92a79;
+  --cbv1-surface: #fff;
+  --cbv1-line: #dce5dc;
+  --cbv1-text: #173c30;
+  --cbv1-font-display: 'Archivo', 'Arial Narrow', sans-serif;
+  --cbv1-font-body: 'DM Sans', Arial, sans-serif;
+}
+.cbv1-shell {
+  color: var(--cbv1-text);
+  background: var(--cbv1-surface);
+  font-family: var(--cbv1-font-body);
+  display: grid;
+  grid-template-columns: minmax(0,39%) minmax(0,61%);
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+.cbv1-shell--balanced { grid-template-columns: minmax(0,50%) minmax(0,50%); }
+.cbv1-rail { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--cbv1-surface); border-right: 1px solid var(--cbv1-line); }
+.cbv1-rail__brand { flex: 0 0 auto; display: flex; align-items: center; padding: 18px clamp(22px,3vw,48px); min-height: 82px; }
+.cbv1-rail__categories { flex: 0 0 auto; padding: 0 clamp(22px,3vw,48px); min-width: 0; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--cbv1-line); }
+.cbv1-rail__categories::-webkit-scrollbar { display: none; }
+.cbv1-rail__scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.cbv1-rail__heading { padding: 20px clamp(22px,3vw,48px) 0; }
+.cbv1-rail__filters { position: relative; flex: 0 0 auto; z-index: 4; min-width: 0; background: var(--cbv1-surface); padding: 12px clamp(22px,3vw,48px); border-bottom: 1px solid var(--cbv1-line); }
+.cbv1-rail__body { padding: 20px clamp(22px,3vw,48px) 38px; min-width: 0; }
+.cbv1-rail__footer { flex: 0 0 auto; padding: 8px clamp(22px,3vw,48px); border-top: 1px solid var(--cbv1-line); }
+.cbv1-stage { position: relative; isolation: isolate; min-height: 0; height: 100%; min-width: 0; overflow: hidden; background: #d1dfd2; }
+.cbv1-stage__media, .cbv1-stage__media > * { width: 100%; height: 100%; min-height: 0; }
+.cbv1-stage__navigation { position: absolute; z-index: 24; top: clamp(16px,2vw,30px); right: clamp(16px,2vw,30px); max-width: calc(100% - 32px); pointer-events: none; }
+.cbv1-stage__navigation > * { pointer-events: auto; }
+.cbv1-stage__controls { position: absolute; z-index: 20; top: 96px; right: clamp(16px,2vw,30px); max-width: calc(100% - 32px); }
+/* Un solo indice, qualunque sia la categoria. Le righe mantengono markup libero. */
+.cbv1-index__heading { margin: 0 0 20px; }
+.cbv1-index__title { font: 900 clamp(42px,4.2vw,78px)/.93 var(--cbv1-font-display); letter-spacing: -.05em; margin: 0 0 16px; overflow-wrap: anywhere; }
+.cbv1-index__description { max-width: 55ch; font: 400 clamp(14px,1.15vw,17px)/1.52 var(--cbv1-font-body); }
+.cbv1-index__count { margin: 24px 0 5px; font-size: 11px; font-weight: 850; letter-spacing: .07em; text-transform: uppercase; }
+.cbv1-index__results { list-style: none; padding: 0; margin: 0; }
+.cbv1-index__result { border-top: 1px solid var(--cbv1-line); }
+.cbv1-index__result:last-child { border-bottom: 1px solid var(--cbv1-line); }
+.cbv1-index__empty { padding: 28px 0; }
+@media (max-width: 980px) {
+  .cbv1-shell--index { grid-template-columns: minmax(0,46%) minmax(0,54%); }
+}
+@media (max-width: 730px) {
+  .cbv1-shell, .cbv1-shell--balanced { display: flex; flex-direction: column; min-height: 100dvh; height: auto; overflow: visible; }
+  .cbv1-stage { order: 0; height: clamp(330px,49dvh,520px); flex: 0 0 auto; }
+  .cbv1-rail { order: 1; min-height: 0; overflow: visible; border-right: none; }
+  .cbv1-rail__brand { display: none; }
+  .cbv1-rail__categories { position: sticky; top: 0; z-index: 15; background: var(--cbv1-surface); padding-inline: 18px; }
+  .cbv1-rail__scroll { overflow: visible; }
+  .cbv1-rail__filters { position: relative; padding-inline: 18px; }
+  .cbv1-rail__footer { display: none; }
+  .cbv1-stage__navigation { top: 17px; right: 15px; }
+  .cbv1-stage__controls { top: 74px; right: 15px; }
+  .cbv1-index__title { font-size: clamp(41px,13vw,64px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cbv1-shell *, .cbv1-shell *::before, .cbv1-shell *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+
+/* Nav riusa SiteHeader in un portal top-level: il fullscreen non viene tagliato
+   dall'overflow della mappa e nessun nuovo menu duplicato viene creato. */
+.cbv1-floating-nav-root {
+  position: fixed;
+  top: clamp(16px,2vw,30px);
+  right: clamp(16px,2vw,30px);
+  z-index: 980;
+  max-width: calc(100vw - 32px);
+  font-family: var(--cbv1-font-body, 'DM Sans', Arial, sans-serif);
+}
+.cbv1-floating-nav-root .cbv1-header--floating {
+  position: static;
+  min-height: 0;
+  width: max-content;
+  max-width: 100%;
+  background: #153e30;
+  color: #fff;
+  border: none;
+  box-shadow: 0 12px 35px #0e2b1f38;
+}
+.cbv1-floating-nav-root .site-header-row {
+  display: flex;
+  padding: 0 8px;
+  max-width: 100%;
+}
+.cbv1-floating-nav-root .site-header-center { display: none; }
+.cbv1-floating-nav-root .site-header-right { display: flex; align-items: center; gap: 5px; }
+.cbv1-floating-nav-root .exploreOverlay { position: fixed; inset: 0; z-index: 990; width: 100vw; height: 100dvh; overflow-y: auto; }
+@media (max-width:730px) {
+  .cbv1-floating-nav-root { top: 16px; right: 14px; max-width: calc(100vw - 28px); }
+  .cbv1-floating-nav-root .site-header-cta-label { display:none; }
+}
+
+/* Moduli editoriali e bacheca, identici per ciascun verticale. */
+.cbv1-dossier__header { padding-bottom: 28px; }
+.cbv1-dossier__eyebrow { font: 850 11px/1.3 var(--cbv1-font-body); letter-spacing: .075em; text-transform: uppercase; color: var(--cbv1-green-soft); }
+.cbv1-dossier__identity { display: flex; gap: 20px; align-items: flex-start; justify-content: space-between; }
+.cbv1-dossier__intro { min-width: 0; flex: 1 1 auto; }
+.cbv1-dossier__title { font: 900 clamp(42px,4.2vw,80px)/.93 var(--cbv1-font-display); overflow-wrap: anywhere; letter-spacing: -.05em; margin: 15px 0; }
+/* Shared dossier typography also wins over the older category-specific hero styles. */
+html.cb-cimabecco-v1 .cbv1-dossier__title { font: 900 clamp(42px,4.2vw,80px)/.93 var(--cbv1-font-display); color: var(--cbv1-text); }
+.cbv1-dossier__identity-media { flex: 0 0 min(27%,130px); }
+.cbv1-dossier__summary { font: 400 clamp(14px,1.15vw,17px)/1.52 var(--cbv1-font-body); }
+.cbv1-dossier__metrics, .cbv1-dossier__actions { margin-top: 20px; }
+.cbv1-dossier__section { padding: 28px 0; border-top: 1px solid var(--cbv1-line); }
+.cbv1-dossier__section h2 { font: 900 clamp(27px,2.4vw,48px)/.99 var(--cbv1-font-display); margin: 12px 0 18px; letter-spacing: -.035em; overflow-wrap: anywhere; }
+.cbv1-dossier__section-body { line-height: 1.5; }
+.cbv1-dossier__related { border-top: 1px solid var(--cbv1-line); padding-top: 22px; }
+.cbv1-dossier__related a { display: flex; align-items: center; justify-content: space-between; text-decoration: none; gap: 12px; color: var(--cbv1-green); padding: 17px 0; border-bottom: 1px solid var(--cbv1-line); }
+.cbv1-dossier__related a small { display: block; opacity: .7; margin-top: 3px; }
+.cbv1-feed__item { padding: 20px 0; border-top: 1px solid var(--cbv1-line); }
+.cbv1-feed__item h3 { font: 800 clamp(18px,1.8vw,27px)/1.08 var(--cbv1-font-display); margin: 10px 0; overflow-wrap: anywhere; }
+.cbv1-feed__item h3 a { text-decoration: none; color: inherit; }
+.cbv1-feed__item h3 a:hover { color: var(--cbv1-pink); }
+.cbv1-feed__item p { margin: 8px 0; line-height: 1.5; }
+.cbv1-feed__date { font-size: 12px; color: #536e5b; }
+.cbv1-wizard__steps { list-style: none; padding: 0; margin: 0; display: flex; gap: 10px; overflow-x: auto; }
+.cbv1-wizard__steps li { flex: 1 0 auto; padding: 12px 2px; font-size: 12px; border-bottom: 3px solid var(--cbv1-line); font-weight: 750; }
+.cbv1-wizard__steps li[aria-current="step"] { border-color: var(--cbv1-pink); }
+.cbv1-wizard__steps li span { font-weight: 900; }
+.cbv1-wizard__body { padding: 22px 0; }
+.cbv1-wizard__actions { display: flex; justify-content: space-between; gap: 12px; }
+.cbv1-wizard__actions button { min-height: 44px; cursor: pointer; border: 0; padding: 11px 20px; background: var(--cbv1-green); color: #fff; font: 800 13px var(--cbv1-font-body); }
+.cbv1-wizard__actions button:disabled { opacity: .4; cursor: not-allowed; }
+@media (max-width:730px) { .cbv1-dossier__title { font-size: clamp(42px,12vw,66px); } .cbv1-dossier__identity { gap: 12px; } }
+
+/* La stessa riga editoriale viene istanziata da ogni adapter dell'indice. */
+.cbv1-row { display: flex; position: relative; align-items: flex-start; gap: clamp(12px,1.4vw,25px);
+  padding: clamp(17px,2vw,28px) 25px clamp(17px,2vw,28px) 0;
+  color: inherit; text-decoration: none; min-height: 120px; }
+.cbv1-row__copy { flex: 1 1 auto; min-width: 0; }
+.cbv1-row__eyebrow, .cbv1-index__eyebrow { font-size: 11px; font-weight: 850; letter-spacing: .075em; color: var(--cbv1-green-soft); }
+.cbv1-row__title { font: 850 clamp(20px,2vw,32px)/1.08 var(--cbv1-font-display); letter-spacing: -.035em; margin: 8px 0; overflow-wrap: anywhere; }
+.cbv1-row__summary { font-size: 13px; line-height: 1.4; margin: 10px 0 0; }
+.cbv1-row__facts { font-size: 12px; font-weight: 750; line-height: 1.4; margin: 9px 0 0; }
+.cbv1-row__media { margin: 0; flex: 0 0 clamp(80px,11vw,145px); align-self: stretch; min-height: 92px; background: #d7e5d7; }
+.cbv1-row__media img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 92px; }
+.cbv1-row__media-placeholder { min-height: 92px; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; background: #e4ece4; color: var(--cbv1-green-soft); text-align: center; }
+.cbv1-row__media-placeholder span { font: 900 39px/1 var(--cbv1-font-display); }
+.cbv1-row__media-placeholder small { font: 800 9px/1.3 var(--cbv1-font-body); letter-spacing: .04em; max-width: 90%; }
+
+.cbv1-row__media figcaption { font-size: 10px; padding: 3px 4px; background: white; }
+.cbv1-row__arrow { position: absolute; right: 0; top: 22px; font-size: 20px; font-weight: 700; }
+.cbv1-row:hover .cbv1-row__title, .cbv1-row:focus-visible .cbv1-row__title, .cbv1-row.is-highlighted .cbv1-row__title { color: var(--cbv1-pink); }
+.cbv1-row:focus-visible { outline: 3px solid var(--cbv1-pink); outline-offset: -3px; }
+.cbv1-index__more { width: 100%; font: 800 13px var(--cbv1-font-body); border: none; background: var(--cbv1-green); color: white; margin: 20px 0; padding: 15px; cursor: pointer; min-height: 44px; }
+.cbv1-rail__source { font-size: 11px; line-height: 1.4; opacity: .8; }
+.cbv1-rail__source a { color: inherit; }
+.cbv1-shell .cb-curated-tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; border: 0; box-shadow: none; padding: 0; background: transparent; }
+.cbv1-shell .cb-curated-tools > label, .cbv1-shell .cb-curated-tools > .cb-curated-filters { min-width: 0; }
+.cbv1-shell .cb-curated-tools label { display: grid; flex: 1 1 130px; gap: 5px; font-size: 12px; font-weight: 750; }
+.cbv1-shell .cb-curated-tools .cb-curated-search { flex-basis: 100%; }
+.cbv1-shell .cb-curated-tools input, .cbv1-shell .cb-curated-tools select { width: 100%; min-width: 0; min-height: 43px; border: 0; border-bottom: 2px solid var(--cbv1-green); border-radius: 0; background: white; font: 500 15px var(--cbv1-font-body); padding: 7px; }
+.cbv1-shell .cb-curated-filters { display: flex; flex-wrap: wrap; flex: 1 0 100%; gap: 8px; }
+.cbv1-shell .cb-curated-filters button { min-height: 38px; border: 0; border-radius: 0; background: #e9eee9; color: var(--cbv1-green); padding: 8px 12px; font: 800 12px var(--cbv1-font-body); cursor: pointer; }
+.cbv1-shell .cb-curated-filters button[aria-pressed=true] { color: #fff; background: var(--cbv1-green); }
+.cbv1-shell .cbv1-stage__media > .cb-alpine-map,
+.cbv1-shell .cbv1-stage__media > .cb-alpine-map-wrapper { height: 100%; }
+@media (max-width:730px) {
+  .cbv1-row { padding-right: 22px; }
+  .cbv1-row__media { flex-basis: 94px; min-height: 87px; }
+  .cbv1-rail__source { display: none; }
+}
+
+/* CimaBecco V1 · stage veritiero per organizzazioni senza coordinate documentate. */
+.cbv1-org__stage-fallback { display:flex; flex-direction:column; justify-content:flex-end; padding:clamp(28px,5vw,86px);
+  height:100%; min-height:0; color:#f8fff8; background:
+  radial-gradient(ellipse at 75% 30%, #5b8166 0%, transparent 58%),
+  linear-gradient(160deg, #1d4d3a, #123729 80%); }
+.cbv1-org__stage-label { font: 800 12px/1.2 var(--cbv1-font-body); letter-spacing:.12em; margin-bottom:22px; }
+.cbv1-org__stage-fallback strong { font:900 clamp(42px,5vw,92px)/.93 var(--cbv1-font-display); letter-spacing:-.05em; max-width:13ch; overflow-wrap:anywhere; }
+.cbv1-org__stage-fallback p { max-width:30ch; font-size:14px; line-height:1.55; margin:24px 0 0; }
+.cbv1-org__sources { padding:24px 0; border-top:1px solid var(--cbv1-line); }
+
+/* CAI e palestre: foto reali e fatti senza scatoline grafiche. */
+.cbv1-org__photo { margin: 0; width:100%; height:100%; position:relative; background:#244c38; }
+.cbv1-org__photo img { width:100%; height:100%; object-fit:cover; display:block; }
+.cbv1-org__photo figcaption { position:absolute; bottom:0; inset-inline:0; padding:24px;
+  color:#fff; font:500 12px/1.35 var(--cbv1-font-body);
+  background:linear-gradient(transparent,rgba(8,28,21,.78)); }
+.cbv1-org__logo { max-width:110px; max-height:110px; width:100%; height:auto; object-fit:contain; }
+.cbv1-org__facts { display:grid; grid-template-columns:minmax(0,40%) minmax(0,60%); column-gap:15px; margin:0; }
+.cbv1-org__facts > dt, .cbv1-org__facts > dd { padding:14px 0; border-top:1px solid var(--cbv1-line); margin:0; font-size:14px; line-height:1.45; }
+.cbv1-org__facts dt { font-weight:800; }
+.cbv1-org__facts > .cbv1-org__fact { grid-column:1 / -1; display:grid; grid-template-columns: minmax(0,40%) minmax(0,60%); column-gap:15px; border-top:1px solid var(--cbv1-line); padding:14px 0; }
+.cbv1-org__fact dt, .cbv1-org__fact dd { margin:0; overflow-wrap:anywhere; font-size:14px; line-height:1.45; }
+.cbv1-org__fact dt { font-weight:800; }
+.cbv1-org__text { font-size:15px; line-height:1.65; }
+.cbv1-org__links { display:flex; flex-direction:column; }
+.cbv1-org__links a { color:var(--cbv1-green); text-decoration:none; padding:12px 0; border-bottom:1px solid var(--cbv1-line); font-weight:700; }
+.cbv1-org__links a:hover { color:var(--cbv1-pink); }
+.cbv1-org__sources h3 { font:900 24px/1.1 var(--cbv1-font-display); }
+.cbv1-org__sources p { font:400 12px/1.5 var(--cbv1-font-body); }
+.cbv1-org__metrics { font-size:13px; font-weight:750; line-height:1.5; }
+.cbv1-org__relations { padding-left:20px; line-height:1.5; }
+
+.cbv1-dossier__back { display:inline-flex; align-items:center; gap:9px; font:800 13px/1.3 var(--cbv1-font-body);
+  color:var(--cbv1-green); text-decoration:none; padding:7px 0 16px; }
+.cbv1-dossier__back:hover { color:var(--cbv1-pink); }
+.cbv1-dossier__back:focus-visible { outline:3px solid var(--cbv1-pink); outline-offset:3px; }
+
+/* Unico indice dei luoghi: rifugi, bivacchi e paesi. Solo adattamenti a slot. */
+.cbv1-explore__map { position:relative; isolation:isolate; width:100%; height:100%; min-height:0; overflow:hidden; }
+.cbv1-explore__map > .cb-atlas-map-wrap { width:100%; height:100%; min-height:0; }
+.cbv1-explore__map .cb-atlas-map { max-width:none; }
+.cbv1-explore__filters { display:grid; gap:12px; }
+.cbv1-explore__filters .cb-explore-list-head { display:block; padding:0; border:0; background:transparent; min-width:0; }
+.cbv1-explore__filters .cb-explore-search { display:grid; gap:6px; min-width:0; font:750 12px/1.35 var(--cbv1-font-body); }
+.cbv1-explore__filters .cb-explore-search input { display:block; width:100%; min-width:0; min-height:44px;
+  padding:7px 3px; border:0; border-bottom:2px solid var(--cbv1-green); border-radius:0;
+  background:transparent; font:500 16px var(--cbv1-font-body); }
+.cbv1-explore__filters .filterTop { display:flex; justify-content:space-between; align-items:center;
+  gap:15px; padding:0; margin:0; font:800 12px/1.2 var(--cbv1-font-body); }
+.cbv1-explore__filters .filterTop .textBtn { font:750 11px/1.2 var(--cbv1-font-body);
+  border:0; background:transparent; color:var(--cbv1-green-soft); cursor:pointer; padding:4px 0; }
+.cbv1-explore__filters .cb-browse-facets.filterPanel { display:flex; flex-wrap:wrap; align-items:flex-end; gap:9px;
+  padding:0; margin:0; border:0; box-shadow:none; background:none; width:100%; max-width:100%;
+  min-width:0; max-height:220px; overflow:auto; }
+.cbv1-explore__filters .cb-browse-facets button { cursor:pointer; flex:none; min-height:38px; border:0; border-radius:0;
+  background:#e9eee9; padding:8px 11px; color:var(--cbv1-green); font:800 12px var(--cbv1-font-body); }
+.cbv1-explore__filters .cb-browse-facets button[aria-pressed=true],
+.cbv1-explore__filters .cb-browse-facets button.cb-facet-active { background:var(--cbv1-green); color:#fff; }
+.cbv1-explore__filters .cb-browse-sort { display:grid; flex:1 1 118px; min-width:0; gap:4px;
+  font:750 12px var(--cbv1-font-body); background:transparent; border:0; padding:0; }
+.cbv1-explore__filters .cb-browse-sort select { display:block; min-height:38px; max-width:100%;
+  padding:6px 3px; background:transparent; border:0; border-bottom:2px solid var(--cbv1-green);
+  border-radius:0; font:500 13px var(--cbv1-font-body); }
+.cbv1-explore__filters .cb-browse-count { flex:1 0 100%; margin-left:0; }
+.cbv1-row__media .cb-place-visual, .cbv1-row__media .cb-place-visual img { width:100%; height:100%; min-height:92px; }
+.cbv1-row__media .cb-place-visual img { object-fit:cover; }
+.cbv1-row__media .cb-place-visual-art { min-height:92px; }
+.cbv1-explore__preview { position:absolute; z-index:12; left:clamp(16px,2vw,32px); bottom:clamp(16px,2vw,32px);
+  display:flex; flex-direction:column; gap:7px; padding:22px 47px 24px 23px;
+  background:#fcfff9; color:var(--cbv1-green); width:min(340px,calc(100% - 32px)); max-width:100%;
+  box-shadow:0 10px 35px #0e292f36; }
+.cbv1-explore__preview-eyebrow { font:850 10px/1.1 var(--cbv1-font-body); letter-spacing:.09em; }
+.cbv1-explore__preview strong { font:900 26px/1.05 var(--cbv1-font-display); letter-spacing:-.03em; overflow-wrap:anywhere; }
+.cbv1-explore__preview a { display:inline-block; color:var(--cbv1-green); font-weight:800; font-size:12px; text-decoration:underline; }
+.cbv1-explore__preview-close { position:absolute; top:10px; right:12px; width:35px; height:35px;
+  background:transparent; border:0; color:var(--cbv1-green); font:700 29px/1 var(--cbv1-font-body); cursor:pointer; }
+.cbv1-explore__source { margin:25px 0 0; max-width:55ch; color:#4c6154; font:500 12px/1.5 var(--cbv1-font-body); }
+@media(max-width:730px) {
+  .cbv1-explore__preview { left:12px; bottom:12px; padding:12px 40px 13px 15px; width:min(280px,calc(100% - 24px)); }
+  .cbv1-explore__preview strong { font-size:21px; }
+  .cbv1-explore__filters .cb-browse-facets.filterPanel { max-height:unset; overflow:visible; }
+}
+
+/* Sezioni CAI: medesimo indice, non una griglia di card. G0 solo fonte CAI. */
+.cbv1-cai__stage { width:100%; height:100%; min-height:0; display:flex; flex-direction:column;
+  justify-content:flex-end; padding:clamp(25px,5.4vw,85px); color:#fafff1;
+  background:radial-gradient(ellipse at 63% 22%,#64926d 0%,transparent 56%),linear-gradient(150deg,#1d4e39,#123a2d 80%); }
+.cbv1-cai__stage-eyebrow { font:850 12px/1.1 var(--cbv1-font-body); letter-spacing:.11em; }
+.cbv1-cai__stage strong { max-width:12ch; font:900 clamp(42px,5.8vw,95px)/.93 var(--cbv1-font-display);
+  letter-spacing:-.055em; margin:clamp(18px,3vw,42px) 0; overflow-wrap:anywhere; }
+.cbv1-cai__stage p { max-width:48ch; font:600 clamp(14px,1.3vw,19px)/1.4 var(--cbv1-font-body); }
+.cbv1-cai__stage small { max-width:45ch; opacity:.72; font:500 12px/1.5 var(--cbv1-font-body); }
+.cbv1-cai__filters .cb-atlas-toolbar { display:grid; gap:7px; padding:0; margin:0; background:transparent;
+  box-shadow:none; border:0; max-width:100%; min-width:0; }
+.cbv1-cai__filters .cb-atlas-toolbar label { font:850 12px var(--cbv1-font-body); }
+.cbv1-cai__filters .cb-atlas-toolbar input { display:block; min-width:0; width:100%; min-height:44px;
+  padding:7px 3px; border:0; border-bottom:2px solid var(--cbv1-green); border-radius:0;
+  background:transparent; color:var(--cbv1-green); font:500 16px var(--cbv1-font-body); }
+.cbv1-cai__filters .cb-atlas-toolbar span { font:650 12px/1.4 var(--cbv1-font-body); }
+@media(max-width:730px){.cbv1-cai__stage{padding:26px}.cbv1-cai__stage strong{font-size:clamp(37px,10vw,61px);max-width:14ch}}
+
+/* Mappa CimaBecco V1 · anteprima documentata con link canonico verificato.
+   La stessa classe serve sia GPX sia punti reali: nessun layout verticale. */
+html.cb-cimabecco-v1 .cbv1-map-preview {
+  /* All tokens resolve from the canonical html.cb-cimabecco-v1 root.
+     A second local definition caused drift between map popup and dossier. */
+  display:flex; flex-direction:column; gap:7px; color:var(--cbv1-green);
+  max-width:min(310px,78vw); padding:4px 2px 6px;
+  font:500 13px/1.45 var(--cbv1-font-body);
+}
+html.cb-cimabecco-v1 .cbv1-map-preview small {
+  font:850 10px/1.2 var(--cbv1-font-body); letter-spacing:.075em; color:var(--cbv1-green-soft);
+}
+html.cb-cimabecco-v1 .cbv1-map-preview strong {
+  font:900 23px/1.07 var(--cbv1-font-display); letter-spacing:-.03em;
+  overflow-wrap:anywhere;
+}
+html.cb-cimabecco-v1 .cbv1-map-preview p { margin:2px 0; font-size:12px; }
+html.cb-cimabecco-v1 .cbv1-map-preview a {
+  color:var(--cbv1-green); font-weight:800; text-decoration:underline;
+  text-underline-offset:3px; min-height:30px;
+}
+html.cb-cimabecco-v1 .cbv1-map-preview a:focus-visible {
+  outline:3px solid var(--cbv1-pink); outline-offset:3px;
+}
+html.cb-cimabecco-v1 .maplibregl-popup:has(.cbv1-map-preview) .maplibregl-popup-content {
+  border-radius:0; padding:16px 21px; box-shadow:0 12px 40px #0e292f33;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.cb-cimabecco-v1 .cbv1-map-preview * {
+    animation-duration:.01ms !important; transition-duration:.01ms !important;
+  }
+}
+
+/* Toolbar semantica condivisa: i controller forniscono i filtri reali. */
+.cbv1-filters { display:grid; gap:14px; min-width:0; }
+.cbv1-filters :is(.cb-ferrata-filters, .cb-atlas-toolbar) {
+  display:flex; flex-direction:column; gap:12px; min-width:0;
+  background:transparent; padding:0; margin:0; box-shadow:none; border:none;
+}
+.cbv1-filters label { display:grid; gap:6px; min-width:0;
+  color:var(--cbv1-green); font:800 12px/1.35 var(--cbv1-font-body);
+}
+.cbv1-filters :is(input, select) { display:block; width:100%; min-width:0;
+  min-height:44px; padding:8px 3px; border:0; border-bottom:2px solid var(--cbv1-green);
+  border-radius:0; background:transparent; color:var(--cbv1-green);
+  font:500 15px/1.4 var(--cbv1-font-body);
+}
+.cbv1-filters button { min-height:42px; border:0; padding:10px 12px;
+  background:var(--cbv1-green); color:#fff; font:800 12px/1.35 var(--cbv1-font-body); cursor:pointer;
+}
+.cbv1-filters :is(input, select, button):focus-visible {
+  outline:3px solid var(--cbv1-pink); outline-offset:3px;
+}
+.cbv1-ferrata__source-toggle p { padding:4px 0; margin:0; font:500 12px/1.4 var(--cbv1-font-body); }
+.cbv1-ferrata__stage-note { position:absolute; left:clamp(12px,2vw,25px);
+  bottom:clamp(12px,2vw,25px); width:min(340px,calc(100% - 24px));
+  margin:0; padding:13px 15px; color:#153e30; background:rgba(255,255,255,.92);
+  box-shadow:0 6px 24px #13312122; font:700 12px/1.45 var(--cbv1-font-body);
+  pointer-events:none; z-index:6;
+}
+@media(max-width:730px){.cbv1-ferrata__stage-note{font-size:11px;padding:9px 11px}}
+
+/* Correzione del conflitto con Terra Forma legacy: il SiteHeader in portal
+   è un vero comando flottante compatto, mai una barra bianca da 89 px.
+   La specificità è deliberatamente superiore ai vecchi selettori globali,
+   senza !important e senza creare un secondo componente di navigazione. */
+html.cb-cimabecco-v1 .cbv1-floating-nav-root {
+  width:max-content; max-width:calc(100vw - 24px);
+}
+html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header.cbv1-header--floating {
+  position:static; top:auto; inset:auto; display:inline-flex; align-items:center;
+  width:max-content; max-width:100%; min-width:0;
+  height:auto; min-height:0; padding:0; margin:0;
+  background:#153e30; color:#fff; border:0;
+  box-shadow:0 12px 35px #0e2b1f38;
+}
+html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-row {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:auto; max-width:100%; min-width:0;
+  height:50px; min-height:50px; padding:0 14px;
+  margin:0; gap:0; background:transparent; border:0; box-shadow:none;
+}
+html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right {
+  display:inline-flex; width:auto; min-width:0; margin:0; padding:0;
+}
+html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger {
+  display:inline-flex; align-items:center; gap:12px;
+  min-height:48px; margin:0; padding:0 3px; border:0;
+  background:transparent; color:#fff; white-space:nowrap;
+  font:800 15px/1 var(--cbv1-font-body,'DM Sans',Arial,sans-serif);
+}
+html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger::after {
+  content:'＋'; color:#e92a79; font-size:26px; font-weight:500;
+}
+html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger:hover {
+  color:#e2f49b;
+}
+html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger:focus-visible {
+  outline:3px solid #e92a79; outline-offset:3px;
+}
+/* Non sovrapporre TOPO/SAT e selettore provider al comando Esplora. */
+html.cb-cimabecco-v1 .cbv1-stage .cb-atlas-map-wrap .maplibregl-ctrl-top-right {
+  top:80px; right:clamp(8px,1vw,17px);
+}
+@media(max-width:730px){
+  html.cb-cimabecco-v1 .cbv1-floating-nav-root {
+    top:12px; right:12px; max-width:calc(100vw - 24px);
+  }
+  html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-row {
+    height:46px; min-height:46px; padding:0 12px;
+  }
+  html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger {
+    font-size:13px; min-height:44px; gap:8px;
+  }
+  html.cb-cimabecco-v1 .cbv1-stage .cb-atlas-map-wrap .maplibregl-ctrl-top-right {
+    top:66px; right:9px;
+  }
+}
+
+/* Indicizzazione unificata delle acque: G0 non deve fingere un permalink.
+   Le righe di fonte senza pagina attivano un vero pulsante per il perimetro. */
+.cbv1-row--source { cursor:pointer; }
+.cbv1-row--source .cbv1-row__arrow { color:var(--cbv1-green); }
+.cbv1-row--button { position:absolute; inset:0; z-index:2; width:100%; height:100%;
+  background:transparent; border:0; border-radius:0; padding:0; cursor:pointer; }
+.cbv1-row--button:focus-visible { outline:3px solid var(--cbv1-pink); outline-offset:-3px; }
+.cbv1-lakes__quality-filter { display:grid; gap:5px; padding:10px 0 0; min-width:0; }
+.cbv1-lakes__quality-filter label { font:850 12px/1.35 var(--cbv1-font-body); }
+.cbv1-lakes__quality-filter select { display:block; min-height:44px; width:100%;
+  border:0; border-bottom:2px solid var(--cbv1-green); border-radius:0;
+  background:transparent; color:var(--cbv1-green); font:700 14px var(--cbv1-font-body); }
+.cbv1-lakes__counts { display:grid; gap:9px; }
+.cbv1-lakes__counts span { font:850 11px/1.3 var(--cbv1-font-body); letter-spacing:.075em; }
+.cbv1-lakes__counts p { margin:0; font:700 12px/1.5 var(--cbv1-font-body); }
+.cbv1-lakes__status { margin:8px 0 20px; font:600 12px/1.5 var(--cbv1-font-body); color:var(--cbv1-green-soft); }
+.cbv1-lakes__legend { position:absolute; z-index:9; top:15px; left:15px;
+  max-width:min(360px,calc(100% - 155px)); display:flex; flex-wrap:wrap; gap:8px 12px;
+  padding:12px; background:rgba(255,255,255,.95); color:#153e30;
+  box-shadow:0 6px 25px #0e292f22; }
+.cbv1-lakes__legend span { display:inline-flex; gap:5px; align-items:center;
+  font:750 11px/1.3 var(--cbv1-font-body); }
+.cbv1-lakes__legend i { width:13px; height:13px; border-radius:50%; flex:none; }
+.cbv1-lakes__source-detail { position:absolute; z-index:12; left:clamp(12px,2vw,24px);
+  bottom:clamp(12px,2vw,24px); width:min(340px,calc(100% - 24px));
+  display:flex; flex-direction:column; gap:9px; padding:20px 46px 20px 20px;
+  background:#fcfff8; color:#153e30; box-shadow:0 10px 35px #0e292f33; }
+.cbv1-lakes__source-detail small { font:850 10px/1.3 var(--cbv1-font-body); letter-spacing:.07em; }
+.cbv1-lakes__source-detail strong { font:900 23px/1.1 var(--cbv1-font-display); overflow-wrap:anywhere; }
+.cbv1-lakes__source-detail p { margin:0; font:500 12px/1.4 var(--cbv1-font-body); }
+.cbv1-lakes__source-detail a { color:inherit; font-weight:800; text-underline-offset:3px; }
+.cbv1-lakes__close { position:absolute; right:8px; top:8px; border:0;
+  min-height:36px; width:36px; background:transparent; font:700 26px/1 var(--cbv1-font-body); cursor:pointer; }
+@media(max-width:730px){
+  .cbv1-lakes__legend { top:10px; left:10px; max-width:calc(100% - 130px);
+    gap:5px 8px; padding:8px; }
+  .cbv1-lakes__legend span { font-size:9px; }
+  .cbv1-lakes__source-detail { padding:13px 41px 14px 14px; }
+  .cbv1-lakes__source-detail strong { font-size:19px; }
+}
+
+/* Sentieri/GPX: stessi template e MapView esistente, non una seconda carta.
+   I controlli originali rimangono accessibili anche a rail chiuso. */
+.cbv1-route__map { position:relative; isolation:isolate; width:100%; height:100%; min-height:0; overflow:hidden; }
+.cbv1-route__map-wrap { position:absolute; inset:0; height:100%; width:100%; min-width:0; }
+.cbv1-route__map-wrap > .map,
+.cbv1-route__map-wrap > .maplibregl-map { position:absolute; inset:0; width:100%; height:100%; border-radius:0; }
+.cbv1-route__map .map-error, .cbv1-route__map-status {
+  position:absolute; left:15px; bottom:75px; z-index:12;
+  max-width:min(310px,calc(100% - 35px));
+  margin:0; padding:12px 15px; background:#fff; color:#153e30;
+  box-shadow:0 6px 25px #0e292f22; font:700 12px/1.5 var(--cbv1-font-body);
+}
+.cbv1-route-shell .cbv1-rail__filters .cbv1-route__filters { display:grid; gap:13px; min-width:0; }
+.cbv1-route__filters .header-search {
+  position:relative; width:100%; max-width:100%; display:flex;
+  align-items:stretch; gap:4px; min-width:0; margin:0; padding:0;
+}
+.cbv1-route__filters .home-search.map-search {
+  position:relative; flex:1 1 auto; width:100%; min-width:0; max-width:100%;
+  margin:0; border-radius:0; background:#f6faf3; border:0;
+  border-bottom:2px solid var(--cbv1-green); box-shadow:none;
+}
+.cbv1-route__filters .home-search-field { min-width:0; }
+.cbv1-route__filters .home-search input { min-width:0; width:100%; font-size:15px; }
+.cbv1-route__filters .locate-btn {
+  position:static; flex:0 0 42px; min-width:42px; min-height:42px;
+  margin:0; border:0; border-radius:0; background:#e9eee9; color:#153e30;
+}
+.cbv1-route__filters .searchbar-results {
+  position:absolute; left:0; right:0; top:100%; z-index:35;
+  width:100%; min-width:0; max-width:100%; box-sizing:border-box;
+}
+.cbv1-route__filters .categories { display:flex; flex-wrap:wrap; gap:8px;
+  max-width:100%; width:100%; overflow:visible; padding:0; margin:0;
+  border:0; box-shadow:none; background:none; }
+.cbv1-route__filters .category {
+  min-height:40px; padding:8px 11px; border:0; border-radius:0;
+  background:#e8eee8; color:var(--cbv1-green);
+  font:750 12px/1.3 var(--cbv1-font-body); cursor:pointer;
+}
+.cbv1-route__filters .category.on { color:#fff; background:var(--cbv1-green); }
+.cbv1-route__filters .category svg { width:16px; height:16px; }
+.cbv1-route__filters .filter-open { min-height:42px; display:inline-flex; align-items:center;
+  gap:9px; width:max-content; max-width:100%; padding:8px 13px;
+  border:0; border-radius:0; background:#153e30; color:white; cursor:pointer; }
+.cbv1-route__filters :is(.category,.filter-open,.locate-btn,input,button):focus-visible {
+  outline:3px solid var(--cbv1-pink); outline-offset:3px;
+}
+.cbv1-route__filters .run-needs-bar { min-width:0; max-width:100%; }
+.cbv1-route__row { position:relative; min-width:0; }
+.cbv1-route__row .cbv1-row__media { overflow:hidden; }
+.cbv1-route__row .route-thumb { width:100%; height:100%; min-height:92px;
+  display:block; overflow:hidden; background:#d6e5d7; }
+.cbv1-route__row .route-thumb svg { display:block; width:100%; height:100%; min-height:92px; }
+.cbv1-route__row-tools { display:flex; align-items:center; justify-content:flex-end;
+  gap:10px; padding:0 0 13px; }
+.cbv1-route__download { border:0; min-height:38px; min-width:50px; padding:8px 12px;
+  background:#e7eee6; color:var(--cbv1-green); font:800 12px var(--cbv1-font-body);
+  cursor:pointer; }
+.cbv1-route__scope { padding:16px 0; font:500 13px/1.55 var(--cbv1-font-body); }
+.cbv1-route__scope button { display:inline; margin-left:6px; border:0; padding:0;
+  background:transparent; color:var(--cbv1-green); font:800 13px var(--cbv1-font-body);
+  text-decoration:underline; cursor:pointer; }
+html.cb-cimabecco-v1 .cbv1-route-shell.is-expanded {
+  grid-template-columns:0 minmax(0,100%);
+}
+html.cb-cimabecco-v1 .cbv1-route-shell.is-expanded .cbv1-rail {
+  visibility:hidden; pointer-events:none; overflow:hidden;
+}
+html.cb-cimabecco-v1 .cbv1-route-shell .maplibregl-ctrl-top-right {
+  top:80px; right:clamp(8px,1vw,17px);
+}
+@media(max-width:730px) {
+  .cbv1-route__filters .category { font-size:11px; }
+  .cbv1-route__filters .home-search input { font-size:14px; }
+  html.cb-cimabecco-v1 .cbv1-route-shell.is-expanded .cbv1-rail { display:none; }
+  html.cb-cimabecco-v1 .cbv1-route-shell.is-expanded .cbv1-stage { height:100dvh; }
+  html.cb-cimabecco-v1 .cbv1-route-shell .maplibregl-ctrl-top-right { top:64px; right:9px; }
+  /* The legacy map hides expand below 900px because classic owns a separate
+     Show map/list toggle. V1 needs the ORIGINAL MapView button here: it has a
+     map-first stage and its list beneath, with no classic toggle. Keep this
+     override strictly within V1 routes; never change classic behavior. */
+  html.cb-cimabecco-v1 .cbv1-route-shell .maplibregl-ctrl-group.map-expand-ctrl {
+    display:block;
+  }
+}
+
+/* Planner 'vicino a me' resta un'azione del contenuto, non monopolizza i filtri sticky. */
+.cbv1-route-shell .cbv1-rail__body > .run-needs {
+  display:flex; flex-wrap:wrap; align-items:center; gap:9px;
+  min-height:42px; margin:0 0 23px; padding:0 0 15px;
+  border-bottom:1px solid var(--cbv1-line); background:none; box-shadow:none;
+}
+.cbv1-route-shell .run-needs .run-need { min-height:39px; border:0; border-radius:0;
+  background:#e9eee9; color:var(--cbv1-green); padding:8px 13px;
+  font:800 12px var(--cbv1-font-body); }
+.cbv1-route-shell .run-needs .run-needs-clear { color:var(--cbv1-green); font-weight:800; }
+
+/* FilterBar contiene correttamente etichette estese e brevi per il legacy.
+   Nell'indice V1 deve renderizzarne una sola alla volta, non due in sequenza. */
+html.cb-cimabecco-v1 .cbv1-route__filters .category {
+  display:inline-flex; align-items:center; justify-content:center;
+  gap:7px; max-width:100%; white-space:normal;
+}
+html.cb-cimabecco-v1 .cbv1-route__filters .category .category-label { display:inline; }
+html.cb-cimabecco-v1 .cbv1-route__filters .category .category-label-short { display:none; }
+@media(max-width:730px){
+  html.cb-cimabecco-v1 .cbv1-route__filters .category .category-label { display:none; }
+  html.cb-cimabecco-v1 .cbv1-route__filters .category .category-label-short { display:inline; }
+}
+
+/* Cime: stesso AtlasShell e stessa mappa dei sentieri; nessun sistema parallelo.
+   I filtri già esistenti sono solo ricollocati nel rail. */
+.cbv1-summit-shell .cbv1-rail__filters .cbv1-summits__filter-stack,
+.cbv1-summits__filter-bar { display:grid; gap:13px; min-width:0; }
+.cbv1-summits__filter-bar .header-search {
+  position:relative; display:flex; align-items:stretch; gap:4px;
+  min-width:0; width:100%; max-width:100%; margin:0; padding:0;
+}
+.cbv1-summits__filter-bar .home-search.map-search {
+  position:relative; flex:1 1 auto; min-width:0; width:100%;
+  max-width:100%; margin:0; border-radius:0; border:0;
+  border-bottom:2px solid var(--cbv1-green); background:#f6faf3; box-shadow:none;
+}
+.cbv1-summits__filter-bar .home-search-field,
+.cbv1-summits__filter-bar .home-search input { min-width:0; width:100%; }
+.cbv1-summits__filter-bar .locate-btn {
+  position:static; flex:0 0 42px; min-width:42px; min-height:42px;
+  margin:0; border:0; border-radius:0; background:#e9eee9; color:#153e30;
+}
+.cbv1-summits__filter-bar .searchbar-results {
+  position:absolute; top:100%; left:0; right:0; z-index:35;
+  width:100%; max-width:100%; min-width:0; box-sizing:border-box;
+}
+.cbv1-summits__filter-bar .categories {
+  display:flex; flex-wrap:wrap; gap:8px; width:100%; max-width:100%;
+  margin:0; padding:0; border:0; box-shadow:none; background:none;
+}
+html.cb-cimabecco-v1 .cbv1-summits__filter-bar .category {
+  display:inline-flex; align-items:center; justify-content:center;
+  gap:7px; min-height:40px; padding:8px 11px; border:0; border-radius:0;
+  background:#e8eee8; color:var(--cbv1-green);
+  font:750 12px/1.3 var(--cbv1-font-body);
+}
+html.cb-cimabecco-v1 .cbv1-summits__filter-bar .category.on {
+  color:#fff; background:var(--cbv1-green);
+}
+html.cb-cimabecco-v1 .cbv1-summits__filter-bar .category svg {
+  flex:none; width:16px; height:16px;
+}
+html.cb-cimabecco-v1 .cbv1-summits__filter-bar .category-label {
+  display:inline;
+}
+html.cb-cimabecco-v1 .cbv1-summits__filter-bar .category-label-short {
+  display:none;
+}
+.cbv1-summits__filter-bar .filter-open {
+  display:inline-flex; align-items:center; gap:9px; width:max-content;
+  max-width:100%; min-height:42px; padding:8px 13px;
+  border:0; border-radius:0; background:#153e30; color:#fff; cursor:pointer;
+}
+.cbv1-summits__filters { display:grid; gap:12px; min-width:0; }
+.cbv1-summits__filters label {
+  display:grid; gap:6px; min-width:0;
+  font:850 11px/1.3 var(--cbv1-font-body); letter-spacing:.02em;
+}
+.cbv1-summits__filters :is(input,select) {
+  display:block; min-height:41px; min-width:0; width:100%;
+  padding:7px 3px; border:0; border-bottom:2px solid var(--cbv1-green);
+  border-radius:0; background:transparent; color:var(--cbv1-green);
+  font:600 14px/1.4 var(--cbv1-font-body);
+}
+.cbv1-summits__filter-bar :is(button,input,select):focus-visible,
+.cbv1-summits__filters :is(input,select):focus-visible,
+.cbv1-summits__focus:focus-visible {
+  outline:3px solid var(--cbv1-pink); outline-offset:3px;
+}
+.cbv1-summits__counts { display:grid; gap:7px; }
+.cbv1-summits__counts span { font:850 11px/1.3 var(--cbv1-font-body); letter-spacing:.075em; }
+.cbv1-summits__counts p { margin:0; font:600 12px/1.45 var(--cbv1-font-body); }
+.cbv1-summits__row { min-width:0; }
+.cbv1-summits__focus {
+  display:block; width:max-content; max-width:100%;
+  margin:0 0 12px auto; border:0; border-bottom:2px solid var(--cbv1-green);
+  padding:7px 0; background:transparent; color:var(--cbv1-green);
+  font:850 12px/1.4 var(--cbv1-font-body); cursor:pointer;
+}
+html.cb-cimabecco-v1 .cbv1-summit-shell.is-expanded {
+  grid-template-columns:0 minmax(0,100%);
+}
+html.cb-cimabecco-v1 .cbv1-summit-shell.is-expanded .cbv1-rail {
+  visibility:hidden; pointer-events:none; overflow:hidden;
+}
+html.cb-cimabecco-v1 .cbv1-summit-shell .maplibregl-ctrl-top-right {
+  top:80px; right:clamp(8px,1vw,17px);
+}
+@media(max-width:730px){
+  html.cb-cimabecco-v1 .cbv1-summits__filter-bar .category-label { display:none; }
+  html.cb-cimabecco-v1 .cbv1-summits__filter-bar .category-label-short { display:inline; }
+  html.cb-cimabecco-v1 .cbv1-summit-shell .maplibregl-ctrl-top-right {
+    top:64px; right:9px;
+  }
+  html.cb-cimabecco-v1 .cbv1-summit-shell .maplibregl-ctrl-group.map-expand-ctrl {
+    display:block;
+  }
+  html.cb-cimabecco-v1 .cbv1-summit-shell.is-expanded .cbv1-rail { display:none; }
+  html.cb-cimabecco-v1 .cbv1-summit-shell.is-expanded .cbv1-stage { height:100dvh; }
+}
+
+/* Trekking: stesso indice e stesso stage di tutti i verticali, con mappa
+   originale della singola tappa (mai geometria interpolata fra segmenti). */
+.cbv1-trekking-shell .cbv1-rail__filters .cbv1-trek__filters {
+  display:grid; gap:13px; min-width:0;
+}
+.cbv1-trek__filters label {
+  display:grid; gap:6px; min-width:0;
+  font:850 11px/1.3 var(--cbv1-font-body);
+}
+.cbv1-trek__filters :is(input,select) {
+  display:block; min-width:0; width:100%; min-height:41px;
+  padding:7px 3px; border:0; border-bottom:2px solid var(--cbv1-green);
+  border-radius:0; background:transparent; color:var(--cbv1-green);
+  font:600 14px/1.35 var(--cbv1-font-body);
+}
+.cbv1-trek__filters :is(input,select):focus-visible,
+.cbv1-trek__preview:focus-visible,
+.cbv1-trek__map-caption button:focus-visible {
+  outline:3px solid var(--cbv1-pink); outline-offset:3px;
+}
+.cbv1-trek__counts { display:grid; gap:9px; }
+.cbv1-trek__counts span { font:850 11px/1.3 var(--cbv1-font-body); letter-spacing:.075em; }
+.cbv1-trek__counts p { margin:0; font:700 12px/1.45 var(--cbv1-font-body); }
+.cbv1-trek__row { min-width:0; }
+.cbv1-trek__preview {
+  display:block; margin:0 0 15px auto; width:max-content; max-width:100%;
+  border:0; border-bottom:2px solid var(--cbv1-green);
+  padding:8px 0; background:transparent; color:var(--cbv1-green);
+  font:800 12px/1.45 var(--cbv1-font-body); cursor:pointer;
+}
+.cbv1-trek__stage { position:relative; isolation:isolate; height:100%; width:100%;
+  min-width:0; min-height:0; overflow:hidden; }
+.cbv1-trek__stage .cb-atlas-map { height:100%; min-height:0; }
+.cbv1-trek__map-caption {
+  position:absolute; bottom:clamp(12px,2vw,27px); left:clamp(12px,2vw,27px);
+  max-width:min(420px,calc(100% - 34px)); z-index:11;
+  background:#f7fcf5; color:#153e30; box-shadow:0 9px 32px #0f332e30;
+  display:flex; flex-direction:column; gap:9px; padding:19px;
+  pointer-events:auto;
+}
+.cbv1-trek__map-caption small { font:850 11px/1.3 var(--cbv1-font-body); letter-spacing:.07em; }
+.cbv1-trek__map-caption strong { font:900 clamp(19px,2vw,30px)/1.08 var(--cbv1-font-display); }
+.cbv1-trek__map-caption span { font:500 12px/1.45 var(--cbv1-font-body); }
+.cbv1-trek__map-caption button {
+  min-height:38px; width:max-content; max-width:100%; border:0;
+  padding:8px 0; background:transparent; color:#153e30;
+  font:800 12px var(--cbv1-font-body); text-decoration:underline;
+  cursor:pointer;
+}
+@media(max-width:730px) {
+  .cbv1-trek__map-caption { bottom:9px; left:9px; max-width:calc(100% - 18px); padding:11px 13px; gap:5px; }
+  .cbv1-trek__map-caption strong { font-size:17px; }
+  .cbv1-trek__map-caption span { font-size:11px; }
+  .cbv1-trek__map-caption small { font-size:9px; }
+}
+
+/* Tappe/varianti: un pannello alla volta dentro il medesimo indice.
+   Ogni pulsante può selezionare SOLO un tracciato GPX fonte verificabile. */
+.cbv1-trek__toggle {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  min-height:40px; width:100%; padding:11px 2px 12px;
+  border:0; border-top:1px solid var(--cbv1-line); border-radius:0;
+  color:var(--cbv1-green); background:transparent;
+  font:800 12px/1.35 var(--cbv1-font-body); text-align:left; cursor:pointer;
+}
+.cbv1-trek__toggle span { font-size:22px; line-height:1; }
+.cbv1-trek__stage-picker { margin:4px 0 25px; padding:16px;
+  background:#f0f5ee; color:var(--cbv1-green); }
+.cbv1-trek__stage-picker h3 { font:900 20px/1.05 var(--cbv1-font-display); margin:0 0 9px; }
+.cbv1-trek__stage-picker h4 { font:900 16px/1.1 var(--cbv1-font-display); margin:22px 0 10px; }
+.cbv1-trek__stage-picker > p { margin:0 0 12px; font:500 12px/1.45 var(--cbv1-font-body); }
+.cbv1-trek__stage-list { list-style:none; margin:0; padding:0; display:grid; gap:0; }
+.cbv1-trek__stage-choice { display:grid; gap:6px; min-width:0;
+  border-top:1px solid #d5e0d3; padding:13px 0; }
+.cbv1-trek__stage-choice small { font:850 10px/1.2 var(--cbv1-font-body); letter-spacing:.06em; }
+.cbv1-trek__stage-choice strong { font:850 clamp(16px,1.3vw,20px)/1.13 var(--cbv1-font-display); overflow-wrap:anywhere; }
+.cbv1-trek__stage-choice > span { font:550 12px/1.4 var(--cbv1-font-body); }
+.cbv1-trek__stage-choice.is-selected { border-left:3px solid var(--cbv1-pink); padding-left:10px; }
+.cbv1-trek__stage-actions, .cbv1-trek__stage-links {
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px 13px;
+}
+.cbv1-trek__stage-actions a, .cbv1-trek__stage-actions button,
+.cbv1-trek__stage-actions span, .cbv1-trek__project-link {
+  font:800 12px/1.35 var(--cbv1-font-body);
+}
+.cbv1-trek__stage-actions a, .cbv1-trek__stage-links a,
+.cbv1-trek__project-link, .cbv1-trek__detail-link {
+  color:var(--cbv1-green); text-decoration:underline; text-underline-offset:3px;
+}
+.cbv1-trek__stage-actions button { min-height:38px; padding:7px 10px;
+  border:0; border-radius:0; background:var(--cbv1-green); color:#fff; cursor:pointer; }
+.cbv1-trek__stage-actions button[aria-pressed=true] { background:var(--cbv1-pink); }
+.cbv1-trek__project-link { display:inline-block; margin:15px 0 0; }
+.cbv1-trek__detail-link { display:block; font:800 12px/1.3 var(--cbv1-font-body); }
+.cbv1-trek__stage-links a { font:750 11px/1.3 var(--cbv1-font-body); }
+.cbv1-trek__toggle:focus-visible, .cbv1-trek__stage-actions button:focus-visible,
+.cbv1-trek__stage-picker a:focus-visible, .cbv1-trek__stage-links a:focus-visible,
+.cbv1-trek__detail-link:focus-visible { outline:3px solid var(--cbv1-pink); outline-offset:3px; }
+@media(max-width:730px) {
+  .cbv1-trek__stage-picker { padding:13px; }
+  .cbv1-trek__stage-choice strong { font-size:17px; }
+  .cbv1-trek__stage-actions button { min-height:42px; }
+}
+
+/* Dossier geografici: una sola shell con stage scrollabile desktop.
+   Sul telefono le foto complete scorrono nel documento, senza tagli. */
+.cbv1-dossier-shell--scroll-stage .cbv1-stage__media { overflow-y: auto; overscroll-behavior: contain; }
+.cbv1-dossier-shell--scroll-stage .cbv1-stage__media > * { height: auto; min-height: 100%; }
+.cbv1-dossier-shell--scroll-stage .cb-climb-dossier-cover { max-width: 100%; }
+@media (max-width: 730px) {
+  .cbv1-dossier-shell--scroll-stage .cbv1-stage { height: auto; min-height: 330px; overflow: visible; }
+  .cbv1-dossier-shell--scroll-stage .cbv1-stage__media { overflow: visible; height: auto; }
+  .cbv1-dossier-shell--scroll-stage .cbv1-stage__media > * { min-height: 0; }
+}
+
+/* V1 standalone dossiers own the viewport; legacy atlas-page gutters must not nest a second rail. */
+.cb-atlas-shell--v1-detail { padding: 0; width: 100%; max-width: none; margin: 0; min-width: 0; }
+
+
+/* CimaBecco V1 · profilo pubblico: stesso 50/50 dei dossier, niente dati finti. */
+.cbv1-profile__stage {
+  display:flex;flex-direction:column;justify-content:flex-end;
+  min-height:100%;width:100%;padding:clamp(28px,5vw,86px);
+  color:#f8fff8;
+  background:radial-gradient(ellipse at 70% 22%,#73936f 0%,transparent 55%),
+    linear-gradient(145deg,#254f39,#102f24 80%);
+}
+.cbv1-profile__stage-kicker {
+  font:800 12px/1.3 var(--cbv1-font-body);letter-spacing:.13em;
+  margin-bottom:22px;
+}
+.cbv1-profile__stage>strong {
+  font:900 clamp(42px,5vw,90px)/.96 var(--cbv1-font-display);
+  letter-spacing:-.06em;max-width:16ch;overflow-wrap:anywhere;
+}
+.cbv1-profile__stage>p {
+  max-width:32ch;font:500 clamp(15px,1.3vw,18px)/1.5 var(--cbv1-font-body);
+  margin:20px 0 0;
+}
+.cbv1-profile__reset {align-self:flex-start;border:0;border-bottom:2px solid currentColor;
+  margin-top:22px;background:transparent;color:inherit;padding:9px 0;cursor:pointer;font:800 13px var(--cbv1-font-body);}
+.cbv1-profile__activities {border-top:1px solid var(--cbv1-line);}
+.cbv1-profile__activity {display:grid;align-items:center;
+  grid-template-columns:45px minmax(0,1fr) 22px;gap:12px;
+  padding:15px 0;border-bottom:1px solid var(--cbv1-line);}
+.cbv1-profile__activity>button {width:44px;height:44px;cursor:pointer;border:0;
+  background:#e9eee9;color:var(--cbv1-green);font-size:24px;}
+.cbv1-profile__activity>button[aria-pressed=true]{background:var(--cbv1-green);color:#fff;}
+.cbv1-profile__activity>a {display:grid;gap:5px;color:inherit;text-decoration:none;}
+.cbv1-profile__activity>a strong {font:850 clamp(18px,1.7vw,23px)/1.15 var(--cbv1-font-display);overflow-wrap:anywhere;}
+.cbv1-profile__activity>a small {font:500 13px/1.4 var(--cbv1-font-body);color:var(--cbv1-green-soft);}
+.cbv1-profile__activity :is(a,button):focus-visible,.cbv1-profile__reset:focus-visible {
+  outline:3px solid var(--cbv1-pink);outline-offset:3px;
+}
+@media(max-width:730px){.cbv1-profile__stage{min-height:300px;padding:24px}
+  .cbv1-profile__stage>strong{font-size:clamp(35px,10vw,62px)}
+}
+
+/* Home V1 · ingresso cinematografico senza introdurre un secondo renderer.
+   I testi sono sempre visibili; si muove solo la loro posizione iniziale.
+   Le animazioni originali Terra e il fallback classic non cambiano. */
+@keyframes cbv1-home-text-in {
+  from { transform:translateY(12px); }
+  to { transform:translateY(0); }
+}
+@keyframes cbv1-home-photo-in {
+  from { opacity:.78; transform:translateY(10px); }
+  to { opacity:1; transform:translateY(0); }
+}
+html.cb-terra-forma.cb-cimabecco-v1 .cb-tf-home .editorialHero {
+  animation:cbv1-home-text-in 520ms cubic-bezier(.16,1,.3,1) both;
+}
+html.cb-terra-forma.cb-cimabecco-v1 .cb-tf-home .featuredList {
+  animation:cbv1-home-text-in 650ms cubic-bezier(.16,1,.3,1) both;
+}
+html.cb-terra-forma.cb-cimabecco-v1 .cb-tf-home .focusPhotoCard {
+  animation:cbv1-home-photo-in 600ms ease-out both;
+}
+@media (max-width:730px) {
+  /* Il prototipo nascondeva la copertina mobile: mostriamo la foto verificata
+     senza sottrarre spazio alla camera o sovrapporla al meteo in basso. */
+  html.cb-terra-forma.cb-cimabecco-v1 .cb-tf-home .focusPhotoCard {
+    display:block!important;
+    bottom:90px;left:10px;max-width:min(210px,52vw);
+    min-height:64px;padding:10px 12px;
+  }
+  html.cb-terra-forma.cb-cimabecco-v1 .cb-tf-home .focusPhotoCard strong {
+    font-size:clamp(15px,4vw,18px);
+  }
+  html.cb-terra-forma.cb-cimabecco-v1 .cb-tf-home .focusPhotoCard p {
+    margin-top:3px;font-size:10px;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  html.cb-terra-forma.cb-cimabecco-v1 .cb-tf-home .editorialHero,
+  html.cb-terra-forma.cb-cimabecco-v1 .cb-tf-home .featuredList,
+  html.cb-terra-forma.cb-cimabecco-v1 .cb-tf-home .focusPhotoCard {
+    animation:none!important;
+  }
+}
+
+
+/* CimaBecco V1 · una grammatica tipografica su tutte le schede.
+   I CSS verticali legacy continuano a funzionare sotto ?design=classic;
+   qui cambiano soltanto i dossier dentro la shell condivisa. */
+.cbv1-dossier-shell .cbv1-rail__body {
+  font:500 clamp(15px,1.08vw,17px)/1.62 var(--cbv1-font-body);
+  min-width:0;
+}
+.cbv1-dossier-shell .cbv1-rail__body :is(
+  .cb-location-hero h1,.cb-refuge-hero h1,.cb-municipality-hero h1
+){
+  font:900 clamp(37px,4.2vw,76px)/.98 var(--cbv1-font-display);
+  letter-spacing:-.055em;color:var(--cbv1-green);
+  max-width:100%;overflow-wrap:break-word;
+}
+.cbv1-dossier-shell .cbv1-rail__body .cb-detail-section-heading h2 {
+  font:900 clamp(27px,2.7vw,39px)/1.08 var(--cbv1-font-display);
+  letter-spacing:-.045em;overflow-wrap:break-word;
+}
+.cbv1-dossier-shell .cbv1-rail__body :is(.cb-location-lead,.cb-refuge-intro,.cb-municipality-intro) {
+  font:500 clamp(16px,1.35vw,19px)/1.53 var(--cbv1-font-body);
+  max-width:56ch;
+}
+.cbv1-dossier-shell .cbv1-rail__body :is(.cb-detail-group,.cb-location-section) {
+  min-width:0;
+}
+.cbv1-dossier-shell .cbv1-rail__body :is(a,button):focus-visible {
+  outline:3px solid var(--cbv1-pink);outline-offset:3px;
+}
+@media (max-width:730px) {
+  .cbv1-dossier-shell .cbv1-rail__body :is(
+    .cb-location-hero h1,.cb-refuge-hero h1,.cb-municipality-hero h1
+  ) { font-size:clamp(34px,10.5vw,55px); }
+  .cbv1-dossier-shell .cbv1-rail__body { line-height:1.55; }
+}

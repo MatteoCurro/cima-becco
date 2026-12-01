@@ -5,6 +5,7 @@ import { usePageTitle } from '../lib/pageTitle';
 import type { Route } from '../types';
 import '../alpineAtlas.css';
 import {ClimbingContributionHistory} from './ClimbingContributionHistory';
+import {ProfileTemplate, type PublicProfileActivity} from '../cimabecco-v1/ProfileTemplate';
 
 /** Public nickname and bio projection; privacy opt-out remains authoritative.
  * Never query the private profiles or private completion tables.
@@ -90,6 +91,27 @@ export function PublicProfilePage() {
     return () => { active = false; };
   }, [username]);
 
+  // Solo la proiezione pubblica gia' autorizzata dalla query sopra entra nel
+  // nuovo tema: non richiedere nuove tabelle o GPS dei visitatori.
+  const v1Design=typeof document!=='undefined'&&
+    document.documentElement.classList.contains('cb-cimabecco-v1');
+  if(v1Design&&profile){
+    const publicActivities:PublicProfileActivity[]=profile.saved.map(slug=>{
+      const route=routes.find(item=>item.slug===slug);
+      return {
+        id:slug, name:route?.name||'Percorso condiviso',
+        href:route?'#route/'+encodeURIComponent(slug):'#routes',
+        detail:route?(route.distanceM/1000).toFixed(1)+' km · dati del percorso condiviso':
+          'Attività condivisa · geometria non disponibile',
+      };
+    });
+    return <div className="cbv1-public-profile-page">
+      <ProfileTemplate title={profile.username}
+        summary={profile.bio||'Il diario rimane privato, salvo scelta esplicita.'}
+        history={<ClimbingContributionHistory userId={profile.userId} publicOnly/>}
+        activities={publicActivities}/>
+    </div>;
+  }
   return (
     <div className="cb-atlas-page">
       <SiteHeader sticky />

@@ -1,0 +1,56 @@
+import type { ReactNode } from 'react';
+
+/** Riga editoriale universale: falesie, sentieri, rifugi, CAI e futuri cataloghi. */
+export type IndexResultRowProps = {
+  /** Existing canonical or permitted preview URL. Undefined for G0 records without a page. */
+  href?: string;
+  /** Select a source geometry when no individual page exists. */
+  onActivate?: () => void;
+  actionLabel?: string;
+  /** G0 source directory entries may navigate externally, never to an invented dossier. */
+  target?: '_blank' | '_self';
+  title: string;
+  eyebrow: string;
+  summary?: ReactNode;
+  facts?: ReactNode;
+  media?: ReactNode;
+  mediaCaption?: string;
+  highlighted?: boolean;
+  onHighlight?: (highlight: boolean) => void;
+};
+
+export function IndexResultRow({
+  href, onActivate, actionLabel, target, title, eyebrow, summary, facts, media, mediaCaption,
+  highlighted = false, onHighlight,
+}: IndexResultRowProps) {
+  const body = <>
+    <div className="cbv1-row__copy">
+      <small className="cbv1-row__eyebrow">{eyebrow}</small>
+      <h2 className="cbv1-row__title">{title}</h2>
+      {summary && <p className="cbv1-row__summary">{summary}</p>}
+      {facts && <div className="cbv1-row__facts">{facts}</div>}
+    </div>
+    <figure className="cbv1-row__media">
+      {media || <div className="cbv1-row__media-placeholder" aria-label="Fotografia non disponibile">
+        <span aria-hidden="true">△</span><small>FOTO NON DISPONIBILE</small>
+      </div>}
+      {media && mediaCaption && <figcaption>{mediaCaption}</figcaption>}
+    </figure>
+    <span className="cbv1-row__arrow" aria-hidden="true">{href ? '↗' : '◎'}</span>
+  </>;
+  const className='cbv1-row'+(highlighted?' is-highlighted':'');
+  const handlers={
+    onMouseEnter:()=>onHighlight?.(true),
+    onMouseLeave:()=>onHighlight?.(false),
+    onFocus:()=>onHighlight?.(true),
+    onBlur:()=>onHighlight?.(false),
+  };
+  if(href)return <a className={className} href={href} target={target}
+      rel={target==='_blank'?'noopener noreferrer':undefined} {...handlers}>{body}</a>;
+  if(onActivate)return <div className={className+' cbv1-row--source'} {...handlers}>
+    {body}
+    <button className="cbv1-row--button" type="button"
+      aria-label={actionLabel || ('Apri: '+title)}
+      onClick={onActivate}/>
+  </div>;
+  return <div className={className} {...handlers}>{body}</div>;}

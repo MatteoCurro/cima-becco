@@ -42,11 +42,12 @@ import {
 import { RouteEndpointMarkers } from './endpoints';
 import { RouteMarkers, VenueMarkers } from './markers';
 import './worker';
-import { MAP_STYLE_URL } from './constants';
-import { installMountainBasemap, MountainBasemapControl } from './mountainBasemap';
+import { MAP_STYLE_URL, MAP_LIGHT_STYLE_URL } from './constants';
+import { installMountainBasemap, MountainBasemapControl, preferredBasemap } from './mountainBasemap';
 import { parseSvg, textSpan } from '../lib/dom';
 import { glyphSvg } from '../lib/venueGlyphs';
 import { frameableBounds, isFiniteBounds } from './camera';
+import { observeMapRenderHealth } from './mapRenderHealth';
 
 /**
  * Basemap tiles come from OpenFreeMap, which is free to use and needs no API
@@ -535,7 +536,8 @@ export function MapView({
     try {
       map = new MapLibreMap({
         container: containerRef.current,
-        style: MAP_STYLE_URL,
+        style: document.documentElement.classList.contains('cb-cimabecco-v1')
+          ? MAP_LIGHT_STYLE_URL : MAP_STYLE_URL,
         center: ITALY_CENTRE,
         zoom: 5.8,
         minZoom: 2,
@@ -551,7 +553,13 @@ export function MapView({
       return;
     }
     mapRef.current = map;
+    const stopRenderHealth=observeMapRenderHealth(map);
     let routeHoverFrame = 0;
+    // CimaBecco V1 indexes: north-up 2D. Pan/zoom remain enabled; no hover recenter.
+    if(document.documentElement.classList.contains('cb-cimabecco-v1')){
+      map.dragRotate.disable();
+      map.touchZoomRotate.disableRotation();
+    }
 
 
     if (import.meta.env.DEV) (window as unknown as { map: MlMap }).map = map;
@@ -573,7 +581,9 @@ export function MapView({
       onToggleExpandRef.current(),
     );
     map.addControl(expandControlRef.current, 'top-right');
-    map.addControl(new MountainBasemapControl(), 'top-right');
+    map.addControl(new MountainBasemapControl(
+      document.documentElement.classList.contains('cb-cimabecco-v1')?'topo':preferredBasemap()
+    ), 'top-right');
 
     const geolocate = new GeolocateControl({
       positionOptions: { enableHighAccuracy: true },
@@ -614,7 +624,8 @@ export function MapView({
     map.on('load', () => {
       if (mapRef.current !== map) return;
 
-      installMountainBasemap(map);
+      installMountainBasemap(map,
+        document.documentElement.classList.contains('cb-cimabecco-v1')?'topo':preferredBasemap());
       addVenueLayers(map, venuesToGeoJson(venuesRef.current));
       addUserLocationSource(map);
       const loc = userLocationRef.current;
@@ -842,6 +853,7 @@ export function MapView({
     });
 
     return () => {
+      stopRenderHealth();
       stopLift();
       clearTimeout(settle);
       clearTimeout(refitTimer);
