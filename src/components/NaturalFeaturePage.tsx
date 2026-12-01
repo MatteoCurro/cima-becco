@@ -229,12 +229,12 @@ export function NaturalFeaturePage(){
     remaining={Math.max(0,shown.length-v1VisibleCount)}
   />;
 
+  if(current)return <PassDetail feature={current}/>;
   return <div className="cb-atlas-page">
-    {!slug&&<SiteHeader sticky/>}
+    <SiteHeader sticky/>
     <ExploreNavigation active="passi"/>
     <main className={slug?'cb-atlas-shell cb-atlas-shell--detail':'cb-atlas-shell'}>
-      {current?<PassDetail feature={current}/>:
-       slug?<div className="cb-atlas-empty"><h1>Valico non disponibile.</h1>
+      {slug?<div className="cb-atlas-empty"><h1>Valico non disponibile.</h1>
            <p>Questa scheda non ha ancora superato i controlli di qualità dell'Atlante.</p>
            <a href={import.meta.env.BASE_URL+'passi/'}>Vai ai passi verificati</a>
          </div>:
