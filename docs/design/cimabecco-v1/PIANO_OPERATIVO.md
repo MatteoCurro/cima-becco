@@ -356,3 +356,5 @@ Ogni passo si chiude con: codice sul branch, file interessati, prova su dati rea
 - [x] Il dettaglio V1 di rifugi/bivacchi mantiene header e footer legacy in loading/404, senza duplicarli quando la shell V1 è effettivamente disponibile.
 - [ ] Nuova QA integrale sull'esatto commit; verificare anche la nuova immagine container (non certificata dal solo cambio YAML).
 - [ ] Canary live e rollback: seguire `RUNBOOK_LIVE.md`; nessuna promozione del tema a default prima del controllo reale Mapbox.
+
+- [x] Secondo riscontro sul run #46717320502: anche il job indici V1 risulta ancora nello step di installazione delle dipendenze, mentre il job classic ha raggiunto gli E2E e cartografia ha concluso. Applicato lo stesso container preinstallato anche agli indici; preflight condiviso in `scripts/check_playwright_container.mjs`. Nessuna modifica alle suite o ai gate obbligatori.

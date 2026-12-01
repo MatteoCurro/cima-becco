@@ -110,6 +110,9 @@ jobs:
   browser-v1:
     name: V1 index published-preview QA (Chromium + WebKit)
     runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
+      options: --ipc=host
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
@@ -126,8 +129,8 @@ jobs:
           SITE_URL: https://www.cimabecco.it
           VITE_MAPBOX_ACCESS_TOKEN: ${{ inputs.mapbox_qa && vars.CIMABECCO_MAPBOX_ACCESS_TOKEN || '' }}
         run: npm run build
-      - name: Install headless Chromium and WebKit
-        run: npx playwright install --with-deps chromium webkit
+      - name: Verify the bundled Playwright version and browser executables
+        run: node scripts/check_playwright_container.mjs
       - name: Validate built-site home and all CimaBecco V1 indices together (Chromium/WebKit)
         env:
           # One preview-server startup, one fullyParallel Playwright invocation
@@ -236,20 +239,7 @@ jobs:
           VITE_MAPBOX_ACCESS_TOKEN: ${{ inputs.mapbox_qa && vars.CIMABECCO_MAPBOX_ACCESS_TOKEN || '' }}
         run: npm run build
       - name: Verify the bundled Playwright version and browser executables
-        run: |
-          node --input-type=module <<'NODE'
-          import assert from 'node:assert/strict';
-          import { createRequire } from 'node:module';
-          import { existsSync } from 'node:fs';
-          import { chromium, webkit } from 'playwright';
-          const require = createRequire(import.meta.url);
-          assert.equal(require('@playwright/test/package.json').version, '1.63.0',
-            'Update the pinned Docker image together with the Playwright lockfile');
-          for (const browser of [chromium, webkit]) {
-            assert(existsSync(browser.executablePath()), 'Browser not included: '+browser.name());
-          }
-          console.log('Bundled Chromium and WebKit are installed; no apt-get step required.');
-          NODE
+        run: node scripts/check_playwright_container.mjs
       - name: Verify G2/G1/G0 dossier adapters, original map and classic rollback
         env:
           CB_HOME_PREVIEW: '1'
