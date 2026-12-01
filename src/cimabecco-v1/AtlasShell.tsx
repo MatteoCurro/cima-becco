@@ -39,9 +39,13 @@ export function AtlasShell({
       <section className="cbv1-rail" aria-label={railLabel}>
         <div className="cbv1-rail__brand">{brand}</div>
         <div className="cbv1-rail__categories">{categories}</div>
+        {/* Filters occupy real space ABOVE the list scroller. A sticky filter
+            inside this scroller overlapped the first row when Playwright or
+            keyboard users scrolled it into view (verified in both browsers).
+            Shared fix: one scrollable results pane, zero overlay interception. */}
+        {filters && <div className="cbv1-rail__filters">{filters}</div>}
         <div className="cbv1-rail__scroll">
           {railHeading && <div className="cbv1-rail__heading">{railHeading}</div>}
-          {filters && <div className="cbv1-rail__filters">{filters}</div>}
           <div className="cbv1-rail__body">{children}</div>
         </div>
         {railFooter && <div className="cbv1-rail__footer">{railFooter}</div>}
