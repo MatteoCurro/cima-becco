@@ -101,6 +101,9 @@ for(const width of [390,1440]){
     await expect(hero).toBeVisible();
     const shell=page.locator('.cbv1-dossier-shell');
     await expect(shell).toHaveCount(1);
+    await expect(shell).toHaveClass(/cbv1-dossier-shell--scroll-stage/);
+    const stageOverflow=await shell.locator('.cbv1-stage__media').evaluate(el=>getComputedStyle(el).overflowY);
+    expect(stageOverflow).toBe(width>730?'auto':'visible');
     await expect(shell.locator('.cbv1-stage .cb-climb-map-column')).toHaveCount(1);
     await expect(shell.getByRole('link',{name:/Tutte le falesie/})).toBeVisible();
     await expect(page.locator('.cb-location-body')).toHaveCount(0);

@@ -63,6 +63,10 @@ test.describe('CimaBecco V1 — un unico indice CAI, G0 separato dai dossier G1/
     await expect(row).toBeVisible({timeout:30_000});
     await row.click();
     await expect(page.locator('.cbv1-shell--balanced')).toBeVisible();
+    const dossierShell=page.locator('.cbv1-dossier-shell');
+    await expect(dossierShell).toHaveCount(1);
+    await expect(dossierShell).not.toHaveClass(/cbv1-dossier-shell--scroll-stage/);
+
 
     await page.goto('/sezioni-cai/?design=classic');
     await expect(page.locator('.cbv1-shell')).toHaveCount(0);
