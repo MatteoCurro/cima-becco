@@ -57,7 +57,8 @@ export function NaturalLakeIndexV1({
     stage={<div className="cbv1-explore__map cbv1-lakes__stage">
       <AlpineAtlasMap places={NO_PLACES} kind="borgo" naturalPolygons={polygons}
         naturalPoints={g1Points}
-        selectedPolygonSlug={hovered?.polygonKey || selectedSource?.sourceKey || null}
+        selectedPolygonSlug={selectedSource?.sourceKey || null}
+        highlightedPolygonSlug={hovered?.polygonKey || null}
         highlightedNaturalSlug={hovered?.pointSlug || null}
         onNaturalPolygonSelect={onSelectPolygon}
         onNaturalSelect={onSelectPoint}
