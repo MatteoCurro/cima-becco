@@ -1286,6 +1286,7 @@ function MapApp() {
       sidebarPanel={sidebarRoute?routePanel:null}
       onSelect={openRoute} onHover={setHoveredRouteSlug} onImport={openImport}
       onShowAll={frameRoutes} pending={!routesReady}
+      expanded={mapExpanded}
     />
   );
 
