@@ -11,6 +11,7 @@ import { nearestRoutePointIndex } from '../lib/routeHover';
 import { atlasCameraFrame, type AtlasCameraFrame } from '../map/atlasCamera';
 import { addAlpinePlaceLayers, alpinePlacesGeoJSON } from '../map/alpineOverlays';
 import { chooseClearTerrainBearing } from '../map/terrainCamera';
+import { initialAtlasPitch } from '../map/initialAtlasPitch';
 import { observeMapRenderHealth, type MapRenderPhase } from '../map/mapRenderHealth';
 import type { AlpinePlace } from '../lib/alpinePlaces';
 import type {IllustrativeSectorRegion} from '../lib/climbingSectorEnvelopes';
@@ -263,7 +264,10 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
         container:container.current,style:v1?MAP_LIGHT_STYLE_URL:MAP_STYLE_URL,
         center:selected?[selected.lng,selected.lat]:selectedPoint?[selectedPoint.lng,selectedPoint.lat]:[12.05,46.62],
         zoom:selected||selectedPoint?initialPointZoom:8.6,minZoom:4,attributionControl:{compact:false},
-        pitch:activePitch,
+        // V1 home: real camera fly-in from zenith to the DEM-backed pitch.
+        // Classic and prefers-reduced-motion render their final pose directly.
+        pitch:initialAtlasPitch(activePitch,presentation,v1,
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches),
         bearing:0,
       });
     } catch (error) {

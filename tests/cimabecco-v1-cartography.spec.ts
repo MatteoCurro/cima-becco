@@ -105,6 +105,14 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
       const links = await items.evaluateAll(nodes => nodes.map(node => node.getAttribute('href')||''));
       expect(links.every(link => link.startsWith('/') && !link.startsWith('//'))).toBe(true);
     }
+    // La copertina reale, se presente nel feed, non deve sparire sul telefono.
+    await page.setViewportSize({width:390,height:844});
+    const documentedCover=page.locator('#mapPane .focusPhotoCard');
+    if(await documentedCover.count()){
+      await expect(documentedCover).toBeVisible();
+      await expect(documentedCover).toHaveAttribute('href',/^\\//);
+    }
+    await expect(page.locator('#mapPane .cb-atlas-map-wrap')).toBeVisible();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow).toBeLessThanOrEqual(3);
     if (process.env.CB_CAPTURE_CBV1_CARTO === '1') {

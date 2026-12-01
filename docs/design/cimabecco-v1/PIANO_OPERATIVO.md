@@ -309,3 +309,11 @@ Ogni passo si chiude con: codice sul branch, file interessati, prova su dati rea
 - [x] Ricostruiti integralmente gli ultimi tre test Playwright per ferrate, laghi e trekking, eliminando le sezioni duplicate, con matcher URL riusati dagli assert preesistenti.
 - [x] Nuovo `scripts/check_browser_spec_syntax.mjs`: TypeScript parser su tutti i file `tests/**/*.spec.ts(x)`, blocca la CI in pochi secondi prima di scaricare Chromium/WebKit.
 - [ ] Rieseguire i cinque gate sul commit che integrerà B/C; nessun merge finché ogni gate non è verde.
+
+
+### Macro-step B — Home V1: ingresso cinematico e copertine reali mobile (1/12/2026)
+
+- [x] La prima inquadratura della mappa parte zenitale solo in Home V1 con DEM attivo e motion consentito; l'effetto già presente in `AlpineAtlasMap` inclina la camera sul rilievo Mapbox senza cambiare centro, GPS o layer. Classic, indici, dossier e reduced-motion mantengono l'orientamento iniziale invariato.
+- [x] Titolo e lista focus entrano con transizioni minime senza occultare testi; nessuna animazione indipendente del motore MapLibre, nessun GPX sintetico.
+- [x] La copertina della zona, SOLO se ha una foto verificata, resta visibile anche sotto 730px; pannello meteo e controlli mappa rimangono separati.
+- [x] Test unitari per tutte le transizioni della camera e assert browser mobile della foto condizionata alla reale presenza nel feed. Gate CI ancora da eseguire.
