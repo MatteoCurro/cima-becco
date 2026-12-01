@@ -95,7 +95,7 @@ La PR precedente è ancora **draft e indipendente** rispetto a CimaBecco V1; lo 
 - [x] Confermato che il deploy `.github/workflows/deploy.yml` usa già `vars.CIMABECCO_MAPBOX_ACCESS_TOKEN` come `VITE_MAPBOX_ACCESS_TOKEN`; il valore pk. ricevuto non è stato scritto nei file Git.
 - [x] In `.github/workflows/review-ui.yml` aggiunta modalità manuale `mapbox_qa` (default **false**) per build real DEM senza moltiplicare traffico/costi nelle PR; validazione che la chiave sia `pk.`, senza stamparla.
 - [x] `AlpineAtlasMap` espone soli attributi read-only di QA per layer `cbv1-contours` e fonte DEM: presenza layer != risposta HTTP delle tile. `tests/cimabecco-v1-cartography.spec.ts` controlla la compatibilità con e senza token.
-- [x] Procedura di setup della repository variable e verifica provider in `docs/design/cimabecco-v1/MAPBOX_QA.md`. **Resta azione manuale:** il connettore GitHub disponibile non ha permessi API per scrivere repository variables; la CI del branch non può impiegare il token fino a configurazione.
+- [x] Procedura di setup della repository variable e verifica provider in `docs/design/cimabecco-v1/MAPBOX_QA.md`. **Variabile già presente, confermata dal titolare:** il connettore GitHub non può leggerne o modificarne il valore. La CI PR prova il fallback; QA manuale con `mapbox_qa=true` e verifica finale dalle origin consentite.
 - [x] `FerrataIndexV1` e `FerrataPage`: `AtlasShell` + `IndexTemplate` e **uno** stato esistente di ricerca/grado. G2 ufficiali e VieFerrate verificati con pin di *riferimento del giro*; 26 Cortina G0 nella stessa lista ma senza posizione/linea. Filtro grado esclude G0 per evitare false equivalenze; way OSM G0 come overlay opzionale non navigabile.
 - [x] `NaturalPassIndexV1` e `NaturalFeaturePage`: 5 dossier G2 già presenti nel dataset `natural-features-v1.json`, punti e fotografie già validati; search e sort invariati, no camera reset, 3D del dossier facoltativo e classic intatto.
 - [x] Suite E2E Chromium/WebKit per ferrate e passi aggiunte a `review-ui.yml`.
@@ -112,7 +112,19 @@ La PR precedente è ancora **draft e indipendente** rispetto a CimaBecco V1; lo 
 - [x] Test geometrico a 390/1440 per trigger Esplora compatto e **non sovrapposto** ai comandi cartografici.
 - [x] Diagnostica HTTP di base nella cartella screenshots QA: hostname, path e status richieste tile; mai query param o valore `pk.` nel report.
 - [ ] **Gate:** confermare nuovamente tutti i test dopo il cambio del server E2E, ispezionare screenshot aggiornati e file `tiles-*.json`. Bloccare pubblicazione se il motore cartografico non renderizza sul target, senza sostituire i tile con immagini inventate.
-- [ ] **Gate Mapbox:** la variabile GitHub deve essere impostata via interfaccia dell'utente; `mapbox_qa=true` da run manuale e prova finale dall'origine approvata. Non dichiarare attiva la sorgente fino a quel controllo.
+- [ ] **Gate Mapbox:** la variabile GitHub è già configurata dal titolare e non deve essere sostituita; `mapbox_qa=true` da run manuale e prova finale dall'origine approvata. Non dichiarare attiva la sorgente fino a quel controllo.
+
+## Tranche 7 — indice unico dei laghi e QA visiva (1/12/2026)
+
+- [x] Confermato **verde** il run [46648585575](https://github.com/MatteoCurro/cima-becco/actions/runs/46648585575): unit, TypeScript, build, SEO, Python, Chromium/WebKit, browser responsive, 4 artefatti QA.
+- [x] Ispezionati gli screenshot effettivi: indice rifugi con mappa OpenTopoMap e clustering visibile, menu Esplora compattato; limite noto nella disposizione controlli mobile. La home ora include un territorio reale, ma lo sfondo satellite Esri era vuoto nel runner senza pk.; impostato fallback **topo** V1 in assenza del token, senza toccare classic.
+- [x] Dati laghi esistenti accertati: **2 G2** (`natural-lakes-v1.json`), **11 G1** (`natural-lake-points-g1-v1.json`), **396 perimetri G0** (`natural-lake-census-map-v1.json`), di cui **65** senza preview noindex. Nessun merge per nome/vicinanza.
+- [x] `NaturalLakeIndexV1` usa il sistema `AtlasShell`/`IndexTemplate`/`IndexResultRow` già presente; la mappa persiste e mostra i dati originali: poligoni ufficiali G0, punti e perimetri G1, dossier G2. Filtro qualità G0/G1/G2 e filtri territoriali originali, stessi stati e stessi servizi.
+- [x] URL G2 canonici, preview G1 noindex e G0 solo fonte. Per i **65 G0 senza pagina** la riga fornisce un pulsante semantico *evidenzia perimetro* anziché un permalink inventato. `IndexResultRow` ora supporta la stessa grammatica visiva con un'azione del pulsante accessibile.
+- [x] Dossier laghi G1/G2 con 3D opzionale solo in V1 con DEM autorizzato; G0 rimane censimento 2D.
+- [x] Test `tests/cimabecco-v1-lakes-index.spec.ts` per cataloghi reali a 390/1440, G0/G1/G2, coordinate, ricerca/ordinamento, mappa persistente e rollback, più screenshot CI.
+- [ ] **Nuovo gate:** verificare la CI dell'ultimo commit e valutare gli screenshot laghi prima di proseguire con sentieri, cime o trekking.
+- [ ] Riconciliare la PR #251 a valle del confronto finale; nessun merge in produzione automatico.
 
 ## Step 3 — Dossier dei luoghi e arrampicata (P0)
 - [ ] `DossierTemplate` e moduli facts/media/related, mai una nuova pagina ad hoc per categoria.
