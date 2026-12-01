@@ -23,6 +23,17 @@ Passare dai laboratori approvati a un **unico sistema di template React** per l'
 - [ ] Portare token CSS originali in una sola sorgente e rimuovere i precedenti override dopo confronto screenshot. Evitare CSS cumulativo; consentiti file di compatibilità con obiettivo di eliminazione esplicito.
 - **Gate:** layout 39/61 e 50/50, area destra `100dvh` desktop, 320→1440 px, keyboard e reduced motion, fallback no-WebGL.
 
+## Tranche eseguita il 1/12/2026 — primo adapter live isolato
+- [x] Il catalogo **falesie G1** usa gli stessi dati reali di `ClimbingCuratedPage`, senza nuova fetch o nuovo dataset.
+- [x] `ClimbingIndexV1` collega `AtlasShell`, `IndexTemplate` e `IndexResultRow` alla mappa `AlpineAtlasMap` già presente.
+- [x] La barra dei filtri resta **unica**: lo stesso `filterToolbar` viene montato nella vista corrente o nella V1 (mai due sorgenti di filtri).
+- [x] La mappa usa le coordinate verificate e le foto già autorizzate; hover su riga e marker sincronizzato, senza `setStyle` o remount.
+- [x] Anteprima `/falesie/?design=cimabecco-v1` con scelta conservata nel browser, reversibile con `?design=classic`. Nessun importatore o URL canonico modificato.
+- [x] Test E2E aggiunti per 390/1440, mantenimento dell'istanza mappa, filtri nel rail e rollback.
+- [ ] **CI ancora da verificare**, incluso WebKit. Il codice in un branch non equivale a rilascio o certificazione.
+- [ ] Le schede interne, il 3D e le altre categorie non sono ancora collegate alla shell V1: affrontarle dopo la validazione di questo primo adapter.
+- [ ] La PR #251 va confrontata **prima di integrare altre mappe**, non confondere i due temi e non unire entrambi senza riconciliazione.
+
 ## Step 2 — Indice unico (P0)
 - [ ] Adapter di categoria da `EXPLORE_CATEGORIES` e `homeHref` senza permalink alternativi; categorie disabilitate (palestre finché dati approvati) non diventano pagine finte.
 - [ ] Una sola search/filter/list e una sola mappa persistente con dati di categoria; **hover non fa zoom/fit né rimonta il layer**.
