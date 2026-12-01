@@ -26,6 +26,13 @@ test.describe('CimaBecco V1 · un solo indice ferrate per G2 verificati e G0 Cor
       const source=shell.locator('.cbv1-row').filter({
         has:page.locator('.cbv1-row__eyebrow',{hasText:'DOCUMENTO CORTINA · G0'}),
       }).first();
+      // The G0 documents may follow >40 verified G2 dossiers. Test the real
+      // pagination instead of assuming they are visible in the first batch.
+      for(let pageIndex=0;pageIndex<20 && await source.count()===0;pageIndex++){
+        const more=shell.getByRole('button',{name:/Mostra altri risultati/});
+        if(!(await more.count()))break;
+        await more.click();
+      }
       await expect(source).toBeVisible({timeout:30_000});
       expect(await source.getAttribute('href')).toMatch(/^\/ferrate\/fonti\/cortina\/[a-z0-9-]+\/$/);
       const note=shell.locator('.cbv1-ferrata__stage-note');
