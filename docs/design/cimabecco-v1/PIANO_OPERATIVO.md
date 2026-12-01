@@ -291,3 +291,5 @@ Ogni passo si chiude con: codice sul branch, file interessati, prova su dati rea
 - [x] Un solo header/floating nav nel dossier V1, niente footer e gutter esterni annidati; ritorni alle categorie geografiche tramite `homeHref` reale mentre classic mantiene il comportamento precedente.
 - [x] Foto, profili quota, metriche, relazioni, tappe e GPX sono renderizzati dai componenti originali senza nuovi importatori o geometrie concatenate.
 - [x] E2E V1 dossier rifugio, bivacco, trekking con rollback, posizione mappa e controllo duplicazioni, integrati nelle suite che il browser runner già esegue. Gate CI ancora da lanciare sul commit del lotto.
+
+- [x] Verificato `homeHref()` reale: i link di categoria dell'Atlante usano `/#rifugi`, `/#bivacchi`, `/#paesi`; il trekking usa `/#atlante/trekking`. Test dei ritorni basati sul router reale, non su URL /rifugi/ presunti.

@@ -731,7 +731,7 @@ export function AlpineAtlasPage() {
       {place ? <PlaceDetail place={place} onBack={v1Detail?
         homeHref(section==='borghi'?'paesi':section):`#atlante/${section}`}/>
         : trek&&trekStage ? <TrekStageDetail trek={trek} stage={trekStage}/>
-        : trek&&!stageSlug ? <TrekDetail trek={trek} onBack={v1Detail?homeHref('trekking'):"#atlante/trekking"}/>
+        : trek&&!stageSlug ? <TrekDetail trek={trek} onBack={v1Detail?homeHref('atlante/trekking'):"#atlante/trekking"}/>
         : slug ? <div className="cb-atlas-empty"><h1>Questa tappa ci sfugge.</h1><p>Il dato non è ancora disponibile in questo atlante.</p><a href={`#atlante/${section}`}>Vai all'elenco</a></div>
         : <>
           <div className="cb-atlas-intro">

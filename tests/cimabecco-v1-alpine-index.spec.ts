@@ -64,7 +64,7 @@ test.describe('CimaBecco V1 — un unico indice sui cataloghi reali', () => {
       await expect(shell).toHaveCount(1);
       await expect(shell.locator('h1')).toHaveCount(1);
       await expect(shell.locator('#cb-place-map .cb-atlas-map')).toBeVisible({timeout:30_000});
-      await expect(shell.locator('a.cbv1-dossier__back')).toHaveAttribute('href','/'+section.hash+'/');
+      await expect(shell.locator('a.cbv1-dossier__back')).toHaveAttribute('href','/#'+section.hash);
       await expect(page.locator('.cb-location-body')).toHaveCount(0);
       await expect(page.locator('.cb-atlas-page > .site-header')).toHaveCount(0);
       expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(3);
