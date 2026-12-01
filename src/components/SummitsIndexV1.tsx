@@ -2,7 +2,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import type { Venue } from '../types';
 import type { PublishedSummit } from '../lib/summitRelease';
 import { isWorldPeakSlug } from '../lib/worldPeaks';
-import { venueHeight } from '../lib/venues';
+import { venueHeight, type VenueFilters } from '../lib/venues';
 import { AtlasShell, IndexResultRow, IndexTemplate, V1Brand, V1Categories, V1FloatingNavigation } from '../cimabecco-v1';
 
 /**
@@ -19,6 +19,7 @@ export function inCimaBeccoSummitScope(lat:number,lng:number):boolean {
 type SummitRow={
   key:string;name:string;gate:'G2'|'G0';
   href?:string;summary:string;facts:string;
+  altitudeM:number|null;
   originalSlug?:string;
   lat:number;lng:number;
   photo?:{url:string;caption:string};
@@ -27,6 +28,8 @@ type SummitRow={
 export type SummitsIndexV1Props={
   verified:readonly PublishedSummit[];
   raw:readonly Venue[];
+  filtersState:VenueFilters;
+  favorites:ReadonlySet<string>;
   filters:ReactNode;
   map:ReactNode;
   selectedSlug:string|null;
@@ -41,7 +44,7 @@ export type SummitsIndexV1Props={
 /** Same AtlasShell/IndexTemplate as lakes, ferratas, trails and shelters.
  * Raw GeoNames is never allowed to mint /cime/<slug>/ canonical routes. */
 export function SummitsIndexV1({
-  verified,raw,filters,map,selectedSlug,onFocus,onHover,expanded,
+  verified,raw,filtersState,favorites,filters,map,selectedSlug,onFocus,onHover,expanded,
   loaded,sourceReady,error,
 }:SummitsIndexV1Props){
   const [query,setQuery]=useState('');
@@ -57,9 +60,22 @@ export function SummitsIndexV1({
       const photo=peak.media?.find(m=>m.kind==='photo'&&m.subjectVerified&&
         m.reuseAllowed&&Boolean(m.url)&&Boolean(m.author)&&Boolean(m.licence));
       const elevation=peak.facts?.elevationM;
-      const altitude=typeof elevation?.value==='number'&&Number.isFinite(elevation.value)?
-        elevation.value.toLocaleString('it-IT')+' m · quota documentata':
-        'Quota non documentata';
+      const altitudeM=typeof elevation?.value==='number'&&Number.isFinite(elevation.value)?
+        elevation.value:null;
+      const altitude=altitudeM!==null?
+        altitudeM.toLocaleString('it-IT')+' m · quota documentata':'Quota non documentata';
+      const originalSlug=peak.slugAliases.find(isWorldPeakSlug);
+      // Reuse classic favorites/height/notable filters without making up a
+      // site-derived popularity flag for published G2 records.
+      if(filtersState.savedOnly&&!(favorites.has(peak.slug)||
+        (originalSlug?favorites.has(originalSlug):false)))continue;
+      if(filtersState.minHeightM!==null&&
+        (altitudeM===null||altitudeM<filtersState.minHeightM))continue;
+      if(filtersState.maxHeightM!==null&&
+        (altitudeM===null||altitudeM>filtersState.maxHeightM))continue;
+      if(filtersState.notableOnly&&
+        !raw.some(v=>v.slug===originalSlug&&v.notable))continue;
+      if(filtersState.withPhoto&&!photo)continue;
       result.push({
         key:'g2:'+peak.id,name:peak.name,gate:'G2',
         href:import.meta.env.BASE_URL+'cime/'+encodeURIComponent(peak.slug)+'/',
@@ -67,8 +83,7 @@ export function SummitsIndexV1({
           peak.administrativeHierarchy?.province].filter(Boolean).join(' · ')||
           'Identità geografica riconciliata con GeoNames e Wikidata',
         facts:altitude+' · G2 · GeoNames + Wikidata',
-        lat,lng,
-        originalSlug:peak.slugAliases.find(isWorldPeakSlug),
+        altitudeM,lat,lng,originalSlug,
         photo:photo?.url?{url:photo.url,caption:[photo.author,photo.licence].filter(Boolean).join(' · ')}:undefined,
       });
     }
@@ -84,7 +99,7 @@ export function SummitsIndexV1({
         key:'g0:'+peak.slug,name:peak.name,gate:'G0',
         summary:'Punto GeoNames da riconciliare · non è un dossier pubblicato',
         facts:measured+' · '+(peak.elevationSource==='dem'?'quota da modello DEM':'quota riportata dal dataset')+' · G0',
-        lat:peak.lat,lng:peak.lng,originalSlug:peak.slug,
+        altitudeM:height?.value??null,lat:peak.lat,lng:peak.lng,originalSlug:peak.slug,
       });
     }
     const normalized=query.trim().toLocaleLowerCase('it-IT');
@@ -92,15 +107,12 @@ export function SummitsIndexV1({
       (v.name+' '+v.summary+' '+v.facts).toLocaleLowerCase('it-IT').includes(normalized)):result;
     return matching.sort((a,b)=>{
       if(sort==='height'){
-        const heightOf=(r:SummitRow)=>{
-          const n=r.facts.match(/^([\d.,]+) m/);
-          return n?Number(n[1].replace(/\./g,'').replace(',','.')):-Infinity;
-        };
-        return heightOf(b)-heightOf(a)||a.name.localeCompare(b.name,'it');
+        return (b.altitudeM??-Infinity)-(a.altitudeM??-Infinity)||
+          a.name.localeCompare(b.name,'it');
       }
       return a.name.localeCompare(b.name,'it');
     });
-  },[verified,raw,quality,query,sort,knownIds]);
+  },[verified,raw,quality,query,sort,knownIds,filtersState,favorites]);
   const counts=useMemo(()=>({
     g2:verified.filter(v=>inCimaBeccoSummitScope(v.geo.point.lat,v.geo.point.lng)).length,
     g0:raw.filter(v=>v.type==='hill'&&isWorldPeakSlug(v.slug)&&
@@ -151,7 +163,7 @@ export function SummitsIndexV1({
       headingSlot={<div className="cbv1-summits__counts">
         <span>ATLANTE / GEOGRAFIA / VETTE</span>
         <p>{counts.g2.toLocaleString('it-IT')} dossier G2 · {counts.g0.toLocaleString('it-IT')} punti G0 caricati nella zona</p>
-        <p>La ricerca locale riguarda i dati presenti; per trovare cime fuori carta usa la ricerca geografica.</p>
+        <p>Il filtro G0/G2 agisce sull'elenco; la mappa conserva tutte le geometrie della zona. Per cercare fuori carta usa la ricerca geografica.</p>
         {error&&<p role="alert">{error}</p>}
       </div>}
       items={rows.slice(0,limit)}
