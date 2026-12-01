@@ -89,6 +89,9 @@ jobs:
         run: CB_HOME_PREVIEW=1 npx playwright test tests/home-editorial-preview.spec.ts --project=chromium --project=webkit
       - name: Validate CimaBecco V1 real indices, dossiers and cartography
         env:
+          # V1 home-editorial-v1.json is generated into dist AFTER Vite build,
+          # not into public/. Test against the built site, never a dev 404.
+          CB_HOME_PREVIEW: '1'
           CB_CAPTURE_CBV1_CARTO: '1'
         run: npx playwright test tests/cimabecco-v1-index.spec.ts tests/cimabecco-v1-alpine-index.spec.ts tests/cimabecco-v1-cai-index.spec.ts tests/cimabecco-v1-ferrata-index.spec.ts tests/cimabecco-v1-passi-index.spec.ts tests/cimabecco-v1-cartography.spec.ts --project=chromium --project=webkit
       # Old G0 source dossier tests target a source-only view retired from public/dist.
