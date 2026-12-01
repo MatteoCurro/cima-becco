@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { SiteFooter, SiteHeader } from './SiteChrome';
 import { DetailLayout, DetailFacts, DetailMetrics, DetailSectionHeading } from './DetailPrimitives';
 import { usePageTitle } from '../lib/pageTitle';
+import { CaiIndexV1 } from './CaiIndexV1';
 import { OrganizationTemplate, caiBoardToFeed } from '../cimabecco-v1';
 
 import '../alpineAtlas.css';
@@ -351,9 +352,57 @@ export function CaiOrganizationsPage() {
   const filtered = catalogue.filter(e => e.displayName.toLocaleLowerCase('it')
     .includes(query.toLocaleLowerCase('it')));
   usePageTitle((current?.displayName || 'Sezioni del Club Alpino Italiano') + ' · Cima Becco');
+  // Gli indici classic e V1 condividono esattamente questo stesso controllo.
+  const filterToolbar = (
+    <div className="cbv1-cai__filters">
+      <div className="cb-atlas-toolbar">
+            <label htmlFor="cai-search">CERCA UNA SEZIONE</label>
+            <input id="cai-search" type="search" value={query}
+              onChange={e => { setQuery(e.target.value); setVisibleCount(60); }}
+              placeholder="Nome della sezione o sottosezione…"/>
+            <span>{filtered.length} sezioni nel repertorio · {entities.length} schede G1/G2 verificate</span>
+          </div>
+    </div>
+  );
+  const v1Enabled = typeof document !== 'undefined' &&
+    document.documentElement.classList.contains('cb-cimabecco-v1');
+  if (v1Enabled && !slug) {
+    const rows = filtered.slice(0, visibleCount).map(o => {
+      const emblem = o.verified
+        ? verifiedVisuals(o.verified.media).find(m =>
+          m.kind === 'institutional_logo' || m.kind === 'coat_of_arms')
+        : undefined;
+      const verified = o.verified;
+      const directory = o.directoryUrl;
+      const validDirectory = directory.startsWith('https://www.cai.it/') ||
+        directory.startsWith('https://cai.it/') ? directory
+        : 'https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/';
+      return {
+        id: o.organizationId,
+        name: o.displayName,
+        region: o.region,
+        isSubsection: o.subtype === 'cai_subsection',
+        gate: verified ? verified.quality.gate as 'G1' | 'G2' : 'G0' as const,
+        href: verified ? SECTION_BASE + verified.slug + '/' : validDirectory,
+        external: !verified,
+        emblem: emblem ? { url: emblem.url,
+          caption: [emblem.author, emblem.licence].filter(Boolean).join(' · ') } : undefined,
+      };
+    });
+    return <CaiIndexV1
+      items={rows}
+      totalFiltered={filtered.length}
+      totalVerified={entities.length}
+      loaded={loaded}
+      filters={filterToolbar}
+      onLoadMore={visibleCount < filtered.length
+        ? () => setVisibleCount(n => n + 60) : undefined}
+      remaining={Math.max(0, filtered.length - visibleCount)}
+    />;
+  }
+
   // Solo dossier G1/G2 effettivamente pubblicati; l'indice G0 resta source-only.
-  if (current && typeof document !== 'undefined' &&
-      document.documentElement.classList.contains('cb-cimabecco-v1')) {
+  if (current && v1Enabled) {
     return <ProfileV1 organization={current}/>;
   }
   return <div className="cb-atlas-page">
@@ -374,13 +423,7 @@ export function CaiOrganizationsPage() {
                 Cima Becco autonoma. Le sottosezioni non vengono associate per vicinanza geografica.</p>
             </div>
           </div>
-          <div className="cb-atlas-toolbar">
-            <label htmlFor="cai-search">CERCA UNA SEZIONE</label>
-            <input id="cai-search" type="search" value={query}
-              onChange={e => { setQuery(e.target.value); setVisibleCount(60); }}
-              placeholder="Nome della sezione o sottosezione…"/>
-            <span>{filtered.length} sezioni nel repertorio · {entities.length} schede G1/G2 verificate</span>
-          </div>
+          {filterToolbar}
           <div className="cb-atlas-grid">{filtered.slice(0, visibleCount).map((o, i) =>
             o.verified ?
               <a key={o.organizationId} className="cb-atlas-card" href={SECTION_BASE + o.verified.slug + '/'}>
