@@ -264,3 +264,34 @@
   background:transparent; color:var(--cbv1-green); font:500 16px var(--cbv1-font-body); }
 .cbv1-cai__filters .cb-atlas-toolbar span { font:650 12px/1.4 var(--cbv1-font-body); }
 @media(max-width:730px){.cbv1-cai__stage{padding:26px}.cbv1-cai__stage strong{font-size:clamp(37px,10vw,61px);max-width:14ch}}
+
+/* Mappa CimaBecco V1 · anteprima documentata con link canonico verificato.
+   La stessa classe serve sia GPX sia punti reali: nessun layout verticale. */
+html.cb-cimabecco-v1 .cbv1-map-preview {
+  display:flex; flex-direction:column; gap:7px; color:var(--cbv1-green);
+  max-width:min(310px,78vw); padding:4px 2px 6px;
+  font:500 13px/1.45 var(--cbv1-font-body);
+}
+html.cb-cimabecco-v1 .cbv1-map-preview small {
+  font:850 10px/1.2 var(--cbv1-font-body); letter-spacing:.075em; color:var(--cbv1-green-soft);
+}
+html.cb-cimabecco-v1 .cbv1-map-preview strong {
+  font:900 23px/1.07 var(--cbv1-font-display); letter-spacing:-.03em;
+  overflow-wrap:anywhere;
+}
+html.cb-cimabecco-v1 .cbv1-map-preview p { margin:2px 0; font-size:12px; }
+html.cb-cimabecco-v1 .cbv1-map-preview a {
+  color:var(--cbv1-green); font-weight:800; text-decoration:underline;
+  text-underline-offset:3px; min-height:30px;
+}
+html.cb-cimabecco-v1 .cbv1-map-preview a:focus-visible {
+  outline:3px solid var(--cbv1-pink); outline-offset:3px;
+}
+html.cb-cimabecco-v1 .maplibregl-popup:has(.cbv1-map-preview) .maplibregl-popup-content {
+  border-radius:0; padding:16px 21px; box-shadow:0 12px 40px #0e292f33;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.cb-cimabecco-v1 .cbv1-map-preview * {
+    animation-duration:.01ms !important; transition-duration:.01ms !important;
+  }
+}
