@@ -5,15 +5,15 @@ Il token è **pubblico pk.** e viene incluso nel JavaScript inviato al browser s
 in fase di build. Non pubblicarlo in una commit, in screenshot, nei log di Actions
 o nel corpo delle PR: in questo repository è una **Repository Variable**.
 
-1. In GitHub, aprire **MatteoCurro/cima-becco → Settings → Secrets and variables → Actions → Variables**.
-2. Creare la variabile **`CIMABECCO_MAPBOX_ACCESS_TOKEN`**, incollando il valore pk. fornito dal titolare.
+1. **Configurazione già presente, confermata dal titolare il 1/12/2026:** `CIMABECCO_MAPBOX_ACCESS_TOKEN` è già una Repository Variable di GitHub Actions con token pubblico `pk.` limitato al dominio. **Non sovrascriverla, non duplicarla e non ridurre le limitazioni.**
+2. Per future verifiche amministrative, la si trova in **MatteoCurro/cima-becco → Settings → Secrets and variables → Actions → Variables**. Non copiare il valore nei file o nella PR.
 3. Su Mapbox, verificare gli scope di lettura tile/stili e limitare l'uso ai
    domini autorizzati (almeno `https://www.cimabecco.it`; aggiungere solo gli
    eventuali domini di anteprima effettivamente utilizzati).
 4. Il deploy Pages legge già questa variabile come
    `VITE_MAPBOX_ACCESS_TOKEN` (non modificare token/cron di importazione).
-   Dopo la release del design, il browser V1 mostra quote `ele`, contour v2
-   e DEM opzionale; il tema classico e le mappe senza token restano utilizzabili.
+   Dopo il rilascio del design, il browser V1 **potrà** mostrare quote `ele`, contour v2
+   e DEM opzionale, previa verifica delle richieste tile dal dominio autorizzato; il tema classico e le mappe senza token restano utilizzabili.
 5. Le CI PR non usano Mapbox, per evitare traffico ripetuto e costi.
    Per QA manuale: **Actions → Validate UI and alpine data → Run workflow**
    → branch `feature/cimabecco-v1-design-system-20261201` →
@@ -55,3 +55,14 @@ o nel corpo delle PR: in questo repository è una **Repository Variable**.
 
 Documentazione provider: https://docs.mapbox.com/data/tilesets/reference/mapbox-terrain-v2/
 e https://docs.mapbox.com/help/dive-deeper/how-to-use-mapbox-securely/
+
+## Evidenza visiva 1/12/2026
+- Pipeline baseline `46648585575` **success** anche in Chromium/WebKit.
+- Screenshot desktop dell'indice rifugi con tile topo e cluster reali. Su home V1, in
+  assenza di pk. nel runner il fallback iniziale satellitare Esri appariva vuoto:
+  corretta la scelta automatica a **topo** per V1 senza Mapbox. Il tema classico
+  conserva il satellite originale.
+- La variabile GitHub è dichiarata **già configurata** dal titolare e limitata al
+  dominio; non è necessario né opportuno sostituirla per fare test localhost.
+- I test senza token dimostrano il fallback, **non** che le tile 3D Mapbox siano
+  state scaricate da `www.cimabecco.it`. Restano due verifiche distinte.
