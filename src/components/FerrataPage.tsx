@@ -431,13 +431,13 @@ export function FerrataPage(){
       facts:'Identità geografica verificata · VieFerrate.it',
       gate:'G2' as const,mapSlug:e.slug,
     })),
-    ...sourceMatches.map(e=>({
+    ...(grade?[]:sourceMatches.map(e=>({
       id:e.id,href:cortinaSourceHref(e.slug),title:e.name,
       eyebrow:'DOCUMENTO CORTINA · G0 · NON GEOREFERENZIATO',
       summary:e.sourceRegionalContext+' · '+e.sourceDifficulty+' (categoria documentale non convertita)',
       facts:'Giro descritto dalla fonte · nessuna posizione, via o attacco verificati',
       gate:'G0' as const,
-    })),
+    }))),
   ];
   const v1Enabled=typeof document!=='undefined'&&
     document.documentElement.classList.contains('cb-cimabecco-v1');
@@ -446,7 +446,7 @@ export function FerrataPage(){
       items={indexItems.slice(0,v1VisibleCount)}
       total={indexItems.length} remaining={Math.max(0,indexItems.length-v1VisibleCount)}
       pending={pending||reviewedPending}
-      filters={<>{ferrataFilters}{sourceOverlayToggle}</>}
+      filters={<div className="cbv1-filters">{ferrataFilters}{sourceOverlayToggle}</div>}
       status={<>
         {error&&<p role="alert">Il catalogo ufficiale non è disponibile; nessun record è stato ricostruito.</p>}
         {reviewedError&&<p role="alert">I dossier G2 VieFerrate non sono temporaneamente disponibili.</p>}
