@@ -44,7 +44,7 @@ export function observeMapRenderHealth(
     if(event.sourceId!=='cb-topo-tiles'&&event.sourceId!=='cb-satellite-tiles')return;
     if(settled){settled=false;update('loading');}
   };
-  const onError=(event:{sourceId?:string;error?:Error})=>{
+  const onError=(event:{sourceId?:string;error?:{message?:string}})=>{
     if(event.sourceId!=='cb-topo-tiles'&&
       !/openmaps\\.fr|opentopomap/i.test(String(event.error?.message||'')))return;
     topoFailures+=1;
