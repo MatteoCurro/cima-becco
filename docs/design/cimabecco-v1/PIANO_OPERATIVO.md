@@ -157,6 +157,19 @@ La PR precedente è ancora **draft e indipendente** rispetto a CimaBecco V1; lo 
 - [x] `tests/cimabecco-v1-summits-index.spec.ts` in Chromium/WebKit 390/1440: rilascio G2 autentico, link canonici, G0 map-only, filtri, mappa stabile, fullscreen mobile e classic rollback; screenshot QA nella stessa cartella delle altre categorie.
 - [ ] **Nuovo gate:** verificare la CI dell'ultimo commit e ispezionare gli screenshot cime. Solo dopo passare a trekking/Alte Vie e la rifinitura dei dossier cartografici.
 
+## Gate condiviso — tranche 9 (cime), 10 (trekking) e CI rapida — 1/12/2026
+
+- [x] Diagnosi basata sui log reali del run [46665633194](https://github.com/MatteoCurro/cima-becco/actions/runs/46665633194): **76/80 browser verdi**, 4 falliti solo su `cimabecco-v1-summits-index.spec.ts`. I due hover fallivano per **intercettazione da filtri sticky sovrapposti** alla prima riga; i due rollback classic perché **il canvas è volutamente nascosto in modalità elenco mobile**. TypeScript, 495 unit test e build erano verdi.
+- [x] Fix strutturale condiviso in `AtlasShell.tsx`: spostati i filtri **fuori** dal pane che scorre. Un solo scroll delle righe, filtri persistenti senza intercettare click/hover. Nessuna personalizzazione per singolo indice; CSS `.cbv1-rail__filters` ora non sticky.
+- [x] Test rollback classico delle cime usa il reale pulsante `Show map` (non forza una mappa a vista che il classic non mostrerebbe). Nessun cambiamento del classic.
+- [x] CI `.github/workflows/review-ui.yml`: aggiunto `concurrency.cancel-in-progress` sulle PR per **cancellare le pipeline obsolete**; riuniti il test home pubblicata e tutte le suite indici V1 nello stesso Playwright con **una sola preview build**; i test classici rimangono nel gruppo separato su dev, così il loro ambiente non cambia.
+- [x] `playwright.config.ts`: 2 worker indipendenti in CI anziché 1; 1 retry per guasto anziché 2 (con trace/screenshot). Manteniamo il gate completo prima del merge ma non eseguiamo 3 tentativi identici per ogni difetto strutturale.
+- [x] **Tranche 10 Trekking** nello stesso lotto: `TrekkingIndexV1` usa `AtlasShell`/`IndexTemplate`/`IndexResultRow` e i `TrekProject` già caricati da `AlpineAtlasPage`. Ricerca, filtro tappe pubblicate, filtro GPX di fonte e ordinamento; URL `/trekking/{slug}/` originali.
+- [x] Per la mappa Trekking, `loadTrekkingStageTrack` già memorizzato e validato carica **una singola tappa** esplicitamente selezionata: nessun merge di tappe e nessun tratto interpolato fra i segmenti OSM. Se il GPX manca resta una mappa topo di contesto con spiegazione esplicita, non una traccia inventata.
+- [x] Il dettaglio trekking e le schede tappa, le relazioni e il tema classic rimangono invariati. Nuova suite E2E `tests/cimabecco-v1-trekking-index.spec.ts` per dati reali, 390/1440, filtri, anteprima di fonte, persistenza della mappa e rollback.
+- [ ] **Nuovo gate condiviso:** attendere esito di TypeScript/unit/build e suite Chromium/WebKit dell'ultimo commit che contiene sia la correzione cime sia l'indice trekking; poi ispezionare i due set di screenshot. Nessun merge/deploy su `main` prima del gate.
+- [ ] Solo dopo gate verde: rifinitura dettagli cartografici, legame alle tappe/rifugi, deduplicazione delle classi legacy e controllo 3D Mapbox dal dominio autorizzato.
+
 ## Step 3 — Dossier dei luoghi e arrampicata (P0)
 - [ ] `DossierTemplate` e moduli facts/media/related, mai una nuova pagina ad hoc per categoria.
 - [ ] Falesie: stessa foto-topo versionata in lettura/editing; marker settore/via, linee selezionabili e tooltip accessibili; wizard in step e proposta moderata/storico.
