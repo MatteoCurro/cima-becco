@@ -283,3 +283,11 @@ Ogni passo si chiude con: codice sul branch, file interessati, prova su dati rea
 - [x] L'indice V1 resta immutato; il dettaglio V1 elimina un secondo header/footer e un secondo gutter. La modalità classic conserva interamente `DetailLayout`, filtri e URL.
 - [x] Browser E2E G2 390/1440 e G0 documentale, con assert di stage, H1 singolo, rollback classic, overflow e assenza di doppio header. Il test CI sarà eseguito soltanto quando il lotto verrà promosso sulla PR.
 - [ ] Portare poi lo stesso adapter alle schede rifugi/bivacchi/paesi senza annidare una shell dentro un'altra, rispettando le differenze nei componenti esistenti.
+
+
+### Tranche 14D — alpine e trekking nello stesso layout, dati invariati (branch preparatorio)
+
+- [x] `PlaceDetail` (rifugi, bivacchi, paesi/comuni), `TrekDetail` e `TrekStageDetail` riusano lo stesso `ThemedDetailLayout`; classic conserva il vecchio layout quando V1 non è attivo.
+- [x] Un solo header/floating nav nel dossier V1, niente footer e gutter esterni annidati; ritorni alle categorie geografiche tramite `homeHref` reale mentre classic mantiene il comportamento precedente.
+- [x] Foto, profili quota, metriche, relazioni, tappe e GPX sono renderizzati dai componenti originali senza nuovi importatori o geometrie concatenate.
+- [x] E2E V1 dossier rifugio, bivacco, trekking con rollback, posizione mappa e controllo duplicazioni, integrati nelle suite che il browser runner già esegue. Gate CI ancora da lanciare sul commit del lotto.

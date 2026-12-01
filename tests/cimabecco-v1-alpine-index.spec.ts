@@ -49,6 +49,32 @@ test.describe('CimaBecco V1 — un unico indice sui cataloghi reali', () => {
     }
   }
 
+
+  for(const section of sections.slice(0,2)){
+    test(section.hash+': dossier V1 usa un solo stage e ritorno all’indice',async({page})=>{
+      test.setTimeout(110_000);
+      await page.setViewportSize({width:390,height:850});
+      await page.goto('/?design=cimabecco-v1#'+section.hash);
+      const first=page.locator('.cbv1-shell--index a.cbv1-row').first();
+      await expect(first).toBeVisible({timeout:30_000});
+      const href=await first.getAttribute('href');
+      expect(href).toMatch(section.href);
+      await page.goto(href+'?design=cimabecco-v1');
+      const shell=page.locator('.cbv1-dossier-shell');
+      await expect(shell).toHaveCount(1);
+      await expect(shell.locator('h1')).toHaveCount(1);
+      await expect(shell.locator('#cb-place-map .cb-atlas-map')).toBeVisible({timeout:30_000});
+      await expect(shell.locator('a.cbv1-dossier__back')).toHaveAttribute('href','/'+section.hash+'/');
+      await expect(page.locator('.cb-location-body')).toHaveCount(0);
+      await expect(page.locator('.cb-atlas-page > .site-header')).toHaveCount(0);
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(3);
+      await page.goto(href+'?design=classic');
+      await expect(page.locator('.cbv1-dossier-shell')).toHaveCount(0);
+      await expect(page.locator('.cb-location-body')).toHaveCount(1);
+      await expect(page.locator('.cb-atlas-page > .site-header')).toHaveCount(1);
+    });
+  }
+
   test('la selezione categoria con link canonico mantiene il layout condiviso', async ({page}) => {
     await page.goto('/?design=cimabecco-v1#rifugi');
     await expect(page.locator('.cbv1-index__title')).toHaveText('RIFUGI.');

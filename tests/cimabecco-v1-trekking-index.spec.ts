@@ -111,6 +111,35 @@ test.describe('CimaBecco V1 · trekking documentati e GPX delle singole tappe',(
     await expect(shell.locator('.cbv1-trek__counts')).toContainText('tappe documentate');
   });
 
+
+  test('dossier trekking V1 riusa la shell e i soli documenti del progetto',async({page})=>{
+    test.setTimeout(110_000);
+    await page.goto('/?design=cimabecco-v1#atlante/trekking');
+    const row=page.locator('.cbv1-trekking-shell a.cbv1-row').first();
+    await expect(row).toBeVisible({timeout:35_000});
+    const href=await row.getAttribute('href');
+    expect(href).toMatch(new RegExp('^/trekking/[a-z0-9-]+/,async({page})=>{
+    await page.goto('/?design=cimabecco-v1#atlante/trekking');
+    await expect(page.locator('.cbv1-trekking-shell')).toBeVisible({timeout:35_000});
+    await page.goto('/?design=classic#atlante/trekking');
+    await expect(page.locator('.cbv1-trekking-shell')).toHaveCount(0);
+    await expect(page.locator('.cb-atlas-page')).toBeVisible({timeout:35_000});
+    await expect(page.locator('.cb-atlas-trek').first()).toBeVisible({timeout:35_000});
+  });
+});
+));
+    await page.goto(href+'?design=cimabecco-v1');
+    const shell=page.locator('.cbv1-dossier-shell');
+    await expect(shell).toHaveCount(1);
+    await expect(shell.locator('h1')).toHaveCount(1);
+    await expect(shell.getByRole('link',{name:/Tutti i trekking/})).toBeVisible();
+    await expect(shell.locator('#cb-place-map')).toBeVisible();
+    await expect(page.locator('.cb-atlas-page > .site-header')).toHaveCount(0);
+    await page.goto(href+'?design=classic');
+    await expect(page.locator('.cbv1-dossier-shell')).toHaveCount(0);
+    await expect(page.locator('.cb-location-body')).toHaveCount(1);
+  });
+
   test('rollback classic riusa lo stesso catalogo e lascia i dossier intatti',async({page})=>{
     await page.goto('/?design=cimabecco-v1#atlante/trekking');
     await expect(page.locator('.cbv1-trekking-shell')).toBeVisible({timeout:35_000});

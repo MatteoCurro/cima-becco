@@ -18,7 +18,8 @@ import { ElevationProfile } from './ElevationProfile';
 import { MapContextLabel } from './MapContextLabel';
 import { AlpineWeatherPanel } from './AlpineWeatherPanel';
 import { RefugeProfile } from './RefugeProfile';
-import { DetailFacts, DetailLayout, DetailMetrics, DetailSectionHeading } from './DetailPrimitives';
+import { DetailFacts, DetailMetrics, DetailSectionHeading } from './DetailPrimitives';
+import { ThemedDetailLayout } from '../cimabecco-v1/ThemedDetailLayout';
 import { AtlasDossierBlocks } from './AtlasDossierBlocks';
 import { DetailJumpNav } from './DetailJumpNav';
 import { FaIcon } from './FaIcon';
@@ -259,7 +260,7 @@ export function PlaceDetail({ place, onBack }: { place: AlpinePlace; onBack: str
     {label:'Coordinate WGS84',value:`${place.lat.toFixed(5)}, ${place.lng.toFixed(5)}`},
     ...(place.elevationSource?[{label:'Fonte della quota',value:place.elevationSource==='dem'?'Stima del modello altimetrico DEM':'Quota registrata in OpenStreetMap'}]:[]),
   ];
-  return <DetailLayout
+  return <ThemedDetailLayout category={place.kind==='rifugio'?'rifugi':place.kind==='bivacco'?'bivacchi':'paesi'}
     backHref={onBack}
     backLabel={`Esplora ${place.kind==='rifugio'?'i rifugi':place.kind==='bivacco'?'i bivacchi':'i paesi'}`}
     sidebarLabel="Posizione e contatti"
@@ -413,7 +414,7 @@ export function PlaceDetail({ place, onBack }: { place: AlpinePlace; onBack: str
         </footer>
         <p className="cb-location-safety"><strong>IN MONTAGNA SERVE LA TESTA.</strong> Posizione, meteo, apertura e condizioni possono cambiare. Verifica con le fonti ufficiali prima di partire.</p>
     </>}
-  </DetailLayout>;
+  </ThemedDetailLayout>;
 }
 
 function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) {
@@ -435,7 +436,7 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
     return ()=>{alive=false;};
   },[stage.geometryPath,stage.title,stage.gpxUrl,stage.sourceUrl]);
   const lengthUnknown=typeof stage.reportedDistanceKm!=='number' && typeof stage.distanceKmDerived!=='number';
-  return <DetailLayout
+  return <ThemedDetailLayout category="trekking"
     backHref={parentHref}
     backLabel={"Torna a "+trek.title}
     className="cb-trek-profile"
@@ -530,7 +531,7 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
       </div>
     </section>
     <footer className="cb-location-credits">Testi editoriali Cima Becco e metadati riportati dalla fonte indicata. La cartografia, se presente, proviene dal GPX associato alla singola tappa; la continuità e la percorribilità attuali non sono garantite. Provenienza e attribuzioni nel registro centralizzato delle fonti.</footer>
-  </DetailLayout>;
+  </ThemedDetailLayout>;
 }
 
 function TrekDetail({ trek, onBack }: { trek: TrekProject; onBack: string }) {
@@ -557,7 +558,7 @@ function TrekDetail({ trek, onBack }: { trek: TrekProject; onBack: string }) {
     return () => { active = false; };
   }, [trek]);
 
-  return <DetailLayout
+  return <ThemedDetailLayout category="trekking"
     backHref={onBack}
     backLabel="Tutti i trekking"
     sidebarLabel="Cartografia del trekking"
@@ -671,7 +672,7 @@ function TrekDetail({ trek, onBack }: { trek: TrekProject; onBack: string }) {
         <AtlasDossierBlocks record={trek.atlas ?? {}} placement="connections"/>
         <AtlasDossierBlocks record={trek.atlas ?? {}} placement="media"/>
         <footer className="cb-location-credits">Dati escursionistici e geometrie dei singoli segmenti: verifica sempre segnaletica e condizioni prima della partenza.</footer>
-  </DetailLayout>;
+  </ThemedDetailLayout>;
 }
 
 export function AlpineAtlasPage() {
@@ -718,14 +719,19 @@ export function AlpineAtlasPage() {
     document.documentElement.classList.contains('cb-cimabecco-v1')){
     return <TrekkingIndexV1 projects={treks.projects} loaded={treksLoaded}/>;
   }
+  const v1Detail=typeof document!=='undefined'&&
+    document.documentElement.classList.contains('cb-cimabecco-v1')&&
+    Boolean(place||trek&&(!stageSlug||trekStage));
   return <div className="cb-atlas-page">
-    <SiteHeader sticky/>
+    {!v1Detail&&<SiteHeader sticky/>}
     {!slug && <ExploreNavigation active={section==='trekking'?'trekking':section==='borghi'?'paesi':section}/>}
-    <main className={slug ? 'cb-atlas-shell cb-atlas-shell--detail' : 'cb-atlas-shell'}>
+    <main className={v1Detail?'cb-atlas-shell cb-atlas-shell--v1-detail':
+      slug?'cb-atlas-shell cb-atlas-shell--detail':'cb-atlas-shell'}>
       {!slug && <div className="cb-atlas-overline">CIMA BECCO / ESPLORA</div>} 
-      {place ? <PlaceDetail place={place} onBack={`#atlante/${section}`}/>
+      {place ? <PlaceDetail place={place} onBack={v1Detail?
+        homeHref(section==='borghi'?'paesi':section):`#atlante/${section}`}/>
         : trek&&trekStage ? <TrekStageDetail trek={trek} stage={trekStage}/>
-        : trek&&!stageSlug ? <TrekDetail trek={trek} onBack="#atlante/trekking"/>
+        : trek&&!stageSlug ? <TrekDetail trek={trek} onBack={v1Detail?homeHref('trekking'):"#atlante/trekking"}/>
         : slug ? <div className="cb-atlas-empty"><h1>Questa tappa ci sfugge.</h1><p>Il dato non è ancora disponibile in questo atlante.</p><a href={`#atlante/${section}`}>Vai all'elenco</a></div>
         : <>
           <div className="cb-atlas-intro">
@@ -785,6 +791,6 @@ export function AlpineAtlasPage() {
           </>}
         </>}
     </main>
-    <SiteFooter/>
+    {!v1Detail&&<SiteFooter/>}
   </div>;
 }
