@@ -180,6 +180,16 @@ La PR precedente è ancora **draft e indipendente** rispetto a CimaBecco V1; lo 
 - [x] Suite trekking ampliata con selezione di due diverse tappe GPX, identità di fonte distinta, persistenza dell'istanza mappa e chiusura del pannello.
 - [ ] **Nuovo gate:** verificare la CI sul solo commit cumulativo della tranche 11 e controllare screenshot cime/trekking; non effettuare merge/deploy in automatico. Separare QA tile e Terrain/DEM dal dominio reale dal gate delle geometrie.
 
+## Tranche 12 — monitor cartografico reale e screenshot verificabili (1/12/2026)
+
+- [x] Run tranche 11: [46677558327](https://github.com/MatteoCurro/cima-becco/actions/runs/46677558327) **SUCCESS** su TypeScript, unit, build/SEO, browser Chromium/WebKit e responsive.
+- [x] Screenshot scaricati e ispezionati: alcuni stage Cime/Trekking erano visivamente quasi vuoti anche quando i test controllavano solo la presenza del contenitore. Non dichiarare questo un malfunzionamento del provider senza dati sulle tile della **specifica pagina**.
+- [x] Verificata la documentazione pubblica di MapLibre: `idle` scatta quando non restano tile richieste o transizioni, `areTilesLoaded()` controlla il caricamento delle sorgenti nello viewport. Non confondere style load, canvas visibile e immagine realmente utile.
+- [x] `mapRenderHealth.ts` riusato **dallo stesso MapLibre** in Atlas e Explorer: stato `loading/ready/slow/degraded`, contatori fonte raster OpenTopoMap senza URL/token in DOM. Niente secondo renderer, nessun GPX sintetico e nessuna nuova API.
+- [x] Atlante V1: se la cartografia ritarda o registra fallimenti ripetuti delle tile topografiche, avviso non bloccante con suggerimento di scegliere SAT tramite il selettore già esistente. Mappe e azioni non smontate.
+- [x] E2E Cime e Trekking aggiornati: attendere uno stato di rendering concreto anziché limitarsi a `toBeVisible()`. Il test non finge successo di servizi terzi e documenta gli stati degrado/lentezza separatamente.
+- [ ] Gate: verificare la nuova CI completa e le screenshot post-fix; confermare il mosaico cartografico sul dominio autorizzato per il token Mapbox. PR resta draft, nessun merge/deploy.
+
 ## Step 3 — Dossier dei luoghi e arrampicata (P0)
 - [ ] `DossierTemplate` e moduli facts/media/related, mai una nuova pagina ad hoc per categoria.
 - [ ] Falesie: stessa foto-topo versionata in lettura/editing; marker settore/via, linee selezionabili e tooltip accessibili; wizard in step e proposta moderata/storico.

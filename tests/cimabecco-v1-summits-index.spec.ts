@@ -25,6 +25,8 @@ test.describe('CimaBecco V1 · cime G2 verificate e GeoNames G0 non promossi',()
 
       const map=shell.locator('.cbv1-route__map .map');
       await expect(map).toBeVisible({timeout:40_000});
+      await expect(map).toHaveAttribute('data-cbv1-render-phase',
+        /^(ready|slow|degraded)$/,{timeout:17_000});
       await expect(map).toHaveCount(1);
       await map.evaluate(el=>el.setAttribute('data-summits-map-instance','stable'));
       const quality=shell.locator('#cbv1-summit-quality');

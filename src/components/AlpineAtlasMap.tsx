@@ -11,6 +11,7 @@ import { nearestRoutePointIndex } from '../lib/routeHover';
 import { atlasCameraFrame, type AtlasCameraFrame } from '../map/atlasCamera';
 import { addAlpinePlaceLayers, alpinePlacesGeoJSON } from '../map/alpineOverlays';
 import { chooseClearTerrainBearing } from '../map/terrainCamera';
+import { observeMapRenderHealth, type MapRenderPhase } from '../map/mapRenderHealth';
 import type { AlpinePlace } from '../lib/alpinePlaces';
 import type {IllustrativeSectorRegion} from '../lib/climbingSectorEnvelopes';
 import type {ClimbingApproachLine} from '../lib/climbingApproachGeometry';
@@ -231,6 +232,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
   const initialized=useRef(false);
   const [ready,setReady]=useState(false);
   const [webglFailed,setWebglFailed]=useState(false);
+  const [mapRenderPhase,setMapRenderPhase]=useState<MapRenderPhase>('loading');
   const [showTrails,setShowTrails]=useState(Boolean(selected || routes.length));
   // Route GPX polylines can contain thousands of nodes. Altitude hover updates
   // must not even recompute their bounds if the geographic data is unchanged.
@@ -272,6 +274,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
       return;
     }
     mapRef.current=map;
+    const stopRenderHealth=observeMapRenderHealth(map,setMapRenderPhase);
     map.on('error',event=>{
       const reason=String((event.error as {name?:string}|undefined)?.name||event.error||'');
       if(/GPUInitializationError|WebGL/i.test(reason))setWebglFailed(true);
@@ -606,7 +609,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
     }
     const observer=new ResizeObserver(()=>map.resize());
     if(container.current)observer.observe(container.current);
-    return ()=>{cancelAnimationFrame(hoverFrame);observer.disconnect();initialized.current=false;markerRef.current?.remove();markerRef.current=null;popupRef.current?.remove();popupRef.current=null;naturalPopupRef.current?.remove();naturalPopupRef.current=null;naturalClickPopupRef.current?.remove();naturalClickPopupRef.current=null;routeClickPopupRef.current?.remove();routeClickPopupRef.current=null;map.remove();mapRef.current=null;};
+    return ()=>{stopRenderHealth();cancelAnimationFrame(hoverFrame);observer.disconnect();initialized.current=false;markerRef.current?.remove();markerRef.current=null;popupRef.current?.remove();popupRef.current=null;naturalPopupRef.current?.remove();naturalPopupRef.current=null;naturalClickPopupRef.current?.remove();naturalClickPopupRef.current=null;routeClickPopupRef.current?.remove();routeClickPopupRef.current=null;map.remove();mapRef.current=null;};
     // Map init is deliberate: props are updated by separate effects, never re-create the map.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   },[]);
@@ -830,6 +833,11 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
         <WaterPointIcon kind={waterKind} size={16}/>{waterKindLabel(waterKind)}
       </span>)}
     </div>}
+    {!webglFailed&&v1&&(mapRenderPhase==='slow'||mapRenderPhase==='degraded')&&
+      <div className="cb-atlas-render-notice" role="status">
+        <strong>{mapRenderPhase==='degraded'?'Carta topografica incompleta':'Caricamento cartografico lento'}</strong>
+        <span>La mappa resta navigabile. Puoi provare SAT dai controlli in alto a destra.</span>
+      </div>}
     {webglFailed
       ? <div className="cb-atlas-map cb-atlas-raster-fallback" style={{height}}>
           <iframe title={'Mappa semplificata di '+(caption||targetName||'Cima Becco')}

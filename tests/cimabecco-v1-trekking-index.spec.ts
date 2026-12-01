@@ -15,6 +15,10 @@ test.describe('CimaBecco V1 · trekking documentati e GPX delle singole tappe',(
       expect(await first.getAttribute('href')).toMatch(/^\/trekking\/[a-z0-9-]+\/$/);
       const map=shell.locator('.cbv1-trek__stage .cb-atlas-map');
       await expect(map).toBeVisible({timeout:35_000});
+      // Rendering readiness is different from DOM visibility: external raster
+      // hosts may be delayed or incomplete despite a mounted WebGL canvas.
+      await expect(map).toHaveAttribute('data-cbv1-render-phase',
+        /^(ready|slow|degraded)$/,{timeout:17_000});
       await map.evaluate(el=>el.setAttribute('data-trek-map-instance','stable'));
       await expect(shell.locator('.cbv1-trek__map-caption')).toContainText('Seleziona un trekking');
       const query=shell.locator('#cbv1-trek-search');

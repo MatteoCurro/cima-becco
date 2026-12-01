@@ -47,6 +47,7 @@ import { installMountainBasemap, MountainBasemapControl, preferredBasemap } from
 import { parseSvg, textSpan } from '../lib/dom';
 import { glyphSvg } from '../lib/venueGlyphs';
 import { frameableBounds, isFiniteBounds } from './camera';
+import { observeMapRenderHealth } from './mapRenderHealth';
 
 /**
  * Basemap tiles come from OpenFreeMap, which is free to use and needs no API
@@ -552,6 +553,7 @@ export function MapView({
       return;
     }
     mapRef.current = map;
+    const stopRenderHealth=observeMapRenderHealth(map);
     let routeHoverFrame = 0;
     // CimaBecco V1 indexes: north-up 2D. Pan/zoom remain enabled; no hover recenter.
     if(document.documentElement.classList.contains('cb-cimabecco-v1')){
@@ -851,6 +853,7 @@ export function MapView({
     });
 
     return () => {
+      stopRenderHealth();
       stopLift();
       clearTimeout(settle);
       clearTimeout(refitTimer);
