@@ -44,11 +44,24 @@ jobs:
         run: npm run typecheck
       - name: Unit tests
         run: npm run test
+      - name: Validate optional public Mapbox configuration
+        env:
+          MAPBOX_PUBLIC_TOKEN: ${{ vars.CIMABECCO_MAPBOX_ACCESS_TOKEN }}
+        run: |
+          node --input-type=module <<'NODE'
+          const token = (process.env.MAPBOX_PUBLIC_TOKEN || '').trim();
+          if (!token) console.log('Mapbox: nessun token nella repository variable; test fallback gratuito');
+          else if (!/^pk\.[A-Za-z0-9._-]{30,}$/.test(token))
+            throw Error('Mapbox richiede un token pubblico pk. valido, non una chiave segreta');
+          else console.log('Mapbox: token pubblico presente, abilita QA isoipse/DEM');
+          NODE
       - name: Vite and static SEO build
         env:
           VITE_BASE: /
           VITE_SITE_URL: https://www.cimabecco.it
           SITE_URL: https://www.cimabecco.it
+          # Identico al deploy Pages; non memorizzare mai il token nel repository.
+          VITE_MAPBOX_ACCESS_TOKEN: ${{ vars.CIMABECCO_MAPBOX_ACCESS_TOKEN }}
         run: npm run build
 
       - name: Check territorial home snapshot
