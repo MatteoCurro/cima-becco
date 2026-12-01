@@ -91,6 +91,7 @@ export function RoutesIndexV1({
           <IndexResultRow
             href={canLink?routeDetailHref(route.slug,route.source):undefined}
             onActivate={!canLink?()=>onSelect(route.slug):undefined}
+            actionLabel={'Apri il percorso sulla mappa: '+trailTitle(route)}
             title={trailTitle(route)}
             eyebrow={category.label.toLocaleUpperCase('it-IT')+
               (category.evidence==='inferred'?' · CLASSIFICAZIONE DA VERIFICARE':'')+
