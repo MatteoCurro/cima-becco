@@ -48,6 +48,16 @@ jobs:
           python-version: '3.12'
       - name: Install dependencies
         run: npm ci
+      - name: Verify patched cross-spawn development toolchain
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { createRequire } from 'node:module';
+          const require = createRequire(import.meta.url);
+          const version = require('cross-spawn/package.json').version;
+          assert.equal(version, '7.1.1', 'Unpatched cross-spawn version in npm ci');
+          console.log('cross-spawn patched version verified');
+          NODE
       - name: Python importer and photo matching regression tests
         run: |
           python -m unittest discover -s tests -p 'test_alpine_places.py' -v

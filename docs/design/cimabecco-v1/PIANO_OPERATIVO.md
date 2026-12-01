@@ -233,3 +233,14 @@ La PR precedente è ancora **draft e indipendente** rispetto a CimaBecco V1; lo 
 
 ## Criterio di completamento
 Ogni passo si chiude con: codice sul branch, file interessati, prova su dati reali, test riproducibili, eventuali limiti dichiarati, PR pronta a revisione. La PR V1 iniziale è **fondazione**, non una dichiarazione di restyling completo.
+
+
+## Tranche 13 — QA pipeline parallela e sicurezza toolchain (01/12/2026)
+
+- [x] [Run 46690538437](https://github.com/MatteoCurro/cima-becco/actions/runs/46690538437): `verify-core`, `browser-v1`, `browser-classic`, `verify` **tutti success**. La nuova CI parallela risolve il precedente timeout aggregato, preservando il check protetto.
+- [x] Scaricati ed esaminati **26 artefatti** (`cimabecco-v1-cartography-qa`): immagini 390/1440 Chromium/WebKit per Cime, Laghi, Rifugi, Sentieri, Trekking e Home, con quattro resoconti diagnostici HTTP. Alcuni mosaici raster restano parziali negli screenshot CI; i resoconti contengono sia HTTP 200 sia `ERR_ABORTED` / `Load request cancelled`. Sono eventi di rete/camera da distinguere da HTTP 4xx/5xx: non indicano da soli un disservizio permanente né autorizzano a dichiarare il rendering corretto in ogni contesto.
+- [x] Vulnerabilità Windows di sviluppo: `cross-spawn 7.0.6` è transitiva di ESLint; override npm **7.1.1** e corrispondente lockfile aggiornati, con controllo esplicito dopo `npm ci` nel gate `verify-core`. La versione 7.1.1 include anche la correzione successiva alla 7.1.0; la CI del nuovo commit **deve ancora essere confermata**. La correzione non altera librerie runtime del portale.
+- [ ] Prima del merge: verificare la nuova pipeline completa e il lockfile effettivamente installato; ripetere QA cartografico delle zone Cime/Laghi/Rifugi con tile disponibili sul dominio autorizzato; controllare DEM/isoipse Mapbox da origine consentita e la resa reale mobile.
+- [ ] Seguono gli adapter dossier e le foto-topo falesie nel **solo** `DossierTemplate` comune, quindi home 3D e profilo, sempre senza importatori duplicati e senza copiare CSS della PR #251.
+
+**Gate:** PR #252 draft; `main` e pubblicazione invariati. Nessun merge/deploy in automatico. Gli screenshot CI da soli non certificano la disponibilità delle tile esterne.
