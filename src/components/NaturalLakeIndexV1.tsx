@@ -96,6 +96,7 @@ export function NaturalLakeIndexV1({
       renderRow={row=><IndexResultRow
         href={row.href||undefined}
         onActivate={row.sourceKey?()=>onSelectSource(row.sourceKey!):undefined}
+        actionLabel={'Evidenzia il perimetro di fonte sulla mappa: '+row.title}
         title={row.title} eyebrow={row.eyebrow}
         summary={row.summary} facts={row.facts}
         media={row.photo?<img src={row.photo.url} alt={'Fotografia verificata: '+row.title}
