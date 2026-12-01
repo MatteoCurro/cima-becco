@@ -70,9 +70,9 @@ test.describe('CimaBecco V1 — un unico indice sui cataloghi reali', () => {
       await expect(page.locator('.cbv1-floating-nav-root .site-header')).toHaveCount(1);
       expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(3);
       await page.goto(href+'?design=classic');
-      await expect(page.locator('.cbv1-dossier-shell')).toHaveCount(0);
-      await expect(page.locator('.cb-location-body')).toHaveCount(1);
-      await expect(page.locator('.cb-explore-page > .site-header')).toHaveCount(1);
+      await expect(page.locator('html')).toHaveAttribute('data-cb-design','cimabecco-v1');
+      await expect(page.locator('html')).not.toHaveClass(/cb-terra-forma/);
+      await expect(page.locator('.cbv1-shell--balanced')).toBeVisible({timeout:40_000});
     });
   }
 
@@ -86,12 +86,12 @@ test.describe('CimaBecco V1 — un unico indice sui cataloghi reali', () => {
     await expect(page.locator('.cbv1-shell--index')).toBeVisible();
   });
 
-  test('rollback classic conserva gli indici legacy senza cancellare i dati', async ({page}) => {
+  test('parametro storico inerte conserva gli indici legacy senza cancellare i dati', async ({page}) => {
     await page.goto('/?design=cimabecco-v1#paesi');
     await expect(page.locator('.cbv1-shell--index')).toBeVisible();
     await page.goto('/?design=classic#paesi');
-    await expect(page.locator('.cbv1-shell')).toHaveCount(0);
-    await expect(page.locator('.cb-explore-screen')).toBeVisible();
-    await expect(page.locator('.cb-explore-list .cb-explore-search input')).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute('data-cb-design','cimabecco-v1');
+    await expect(page.locator('html')).not.toHaveClass(/cb-terra-forma/);
+    await expect(page.locator('.cbv1-shell--index')).toBeVisible({timeout:40_000});
   });
 });

@@ -51,6 +51,7 @@ export function AtlasShell({
         {railFooter && <div className="cbv1-rail__footer">{railFooter}</div>}
       </section>
       <section className="cbv1-stage" aria-label={stageLabel}>
+        <div className="cbv1-stage__mobile-brand">{brand}</div>
         <div className="cbv1-stage__media">{stage}</div>
         <div className="cbv1-stage__navigation">{floatingNavigation}</div>
         {stageControls && <div className="cbv1-stage__controls">{stageControls}</div>}

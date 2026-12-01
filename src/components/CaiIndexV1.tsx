@@ -31,7 +31,6 @@ export function CaiIndexV1({
     brand={<V1Brand />}
     categories={<V1Categories active="sezioni-cai" />}
     floatingNavigation={<V1FloatingNavigation />}
-    filters={filters}
     railLabel="Indice delle sezioni e sottosezioni CAI"
     stageLabel="Repertorio nazionale CAI, senza geolocalizzazioni inventate"
     railFooter={<p className="cbv1-rail__source">Fonte istituzionale CAI · <a href="/fonti-e-crediti/">Fonti e crediti</a></p>}
@@ -43,6 +42,7 @@ export function CaiIndexV1({
     </div>}
   >
     <IndexTemplate
+      filters={filters}
       title="SEZIONI CAI."
       description="Repertorio nazionale delle sezioni e sottosezioni. Il censimento G0 rimanda alla fonte ufficiale; soltanto G1/G2 dispone di un dossier Cima Becco."
       headingSlot={<span className="cbv1-index__eyebrow">ATLANTE / COMUNITÀ / CAI</span>}

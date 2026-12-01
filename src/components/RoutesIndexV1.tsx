@@ -50,7 +50,6 @@ export function RoutesIndexV1({
     brand={<V1Brand/>}
     categories={<V1Categories active="routes"/>}
     floatingNavigation={<V1FloatingNavigation/>}
-    filters={filters}
     railLabel="Indice dei sentieri e dei tracciati GPX documentati"
     stageLabel="Mappa MapLibre con le geometrie originali dei percorsi"
     railFooter={<p className="cbv1-rail__source">Tracce GPX e categorie riportate dalla fonte; non sono indicazioni di percorribilità attuale · <a href="/fonti-e-crediti/">Fonti e crediti</a></p>}
@@ -64,6 +63,7 @@ export function RoutesIndexV1({
     {sidebarPanel}
     {headingActions}
     <IndexTemplate
+      filters={filters}
       title="SENTIERI."
       description="Percorsi a piedi e tracce georeferenziate. Distanza, dislivello e segnavia sono presentati con il loro livello di evidenza: una linea GPX non certifica la manutenzione o la difficoltà tecnica."
       headingSlot={<span className="cbv1-index__eyebrow">ATLANTE / RETE ESCURSIONISTICA</span>}

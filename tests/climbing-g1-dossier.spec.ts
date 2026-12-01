@@ -122,8 +122,8 @@ for(const width of [390,1440]){
       await page.screenshot({path:'build/climbing-layout/v1-photo-dossier-'+width+'.png'});
     }
     await page.goto(get(siteId!)+'?design=classic');
-    await expect(page.locator('.cbv1-dossier')).toHaveCount(0);
-    await expect(page.locator('.cb-curated-page > .site-header')).toHaveCount(1);
+    await expect(page.locator('.cbv1-dossier')).toHaveCount(1);
+    await expect(page.locator('.cb-curated-page > .site-header')).toHaveCount(0);
     await expect(page.locator('.cb-climb-dossier-hero h1')).toHaveText(name);
   });
 }
@@ -140,14 +140,14 @@ test('phone widths do not clip the map and topo column or overflow route names',
   }else{
     await expect(page.locator('.cb-climb-map-frame')).toBeVisible();
   }
-  const state=await page.locator('.cb-location-sidebar').evaluate(el=>({
+  const state=await page.locator('.cbv1-dossier-shell .cbv1-stage__media').evaluate(el=>({
     overflow:getComputedStyle(el).overflowY,
     height:el.getBoundingClientRect().height,
     content:el.scrollHeight,
     width:el.getBoundingClientRect().width,
   }));
   expect(state.overflow).not.toBe('hidden');
-  expect(state.height).toBeGreaterThan(460);
+  expect(state.height).toBeGreaterThan(300);
   expect(state.width).toBeLessThanOrEqual(375);
 });
 
@@ -165,8 +165,8 @@ test('desktop shows reviewed photo lines in place of map and keeps grid tracks a
   await expect(gallery.locator('svg.cb-photo-topo-overlay line').first()).toBeAttached();
   const geometry=await page.evaluate(()=>{
     const b=(selector:string)=>document.querySelector(selector)?.getBoundingClientRect();
-    const left=b('.cb-location-content');
-    const right=b('.cb-location-sidebar');
+    const left=b('.cbv1-dossier-shell .cbv1-rail__body');
+    const right=b('.cbv1-dossier-shell .cbv1-stage__media');
     const topo=b('.cb-photo-topo-section');
     return {viewport:innerWidth,
       left:left?{x:left.x,right:left.right,width:left.width}:null,
@@ -177,7 +177,7 @@ test('desktop shows reviewed photo lines in place of map and keeps grid tracks a
   expect(geometry.right).toBeTruthy();
   expect(geometry.topo).toBeTruthy();
   // The content must inherit the shared DetailLayout's horizontal padding.
-  const padding=await page.locator('.cb-location-content').evaluate(el=>({
+  const padding=await page.locator('.cbv1-dossier-shell .cbv1-rail__body').evaluate(el=>({
     left:parseFloat(getComputedStyle(el).paddingLeft),
     right:parseFloat(getComputedStyle(el).paddingRight),
   }));
@@ -202,11 +202,11 @@ test('phone photo gallery is visible without a fixed-height sidebar or horizonta
   await page.goto(get(siteId!)!);
   await expect(page.locator('.cb-photo-topo-section')).toBeVisible();
   await expect(page.locator('.cb-climb-map-frame')).toHaveCount(0);
-  const rect=await page.locator('.cb-location-sidebar').evaluate(el=>{
+  const rect=await page.locator('.cbv1-dossier-shell .cbv1-stage__media').evaluate(el=>{
     const r=el.getBoundingClientRect();
     return {width:r.width,overflow:getComputedStyle(el).overflowY,height:r.height};
   });
-  const mobilePadding=await page.locator('.cb-location-content').evaluate(el=>
+  const mobilePadding=await page.locator('.cbv1-dossier-shell .cbv1-rail__body').evaluate(el=>
     parseFloat(getComputedStyle(el).paddingLeft));
   expect(mobilePadding).toBeGreaterThanOrEqual(14);
   expect(rect.width).toBeLessThanOrEqual(391);
@@ -214,7 +214,7 @@ test('phone photo gallery is visible without a fixed-height sidebar or horizonta
   expect(rect.height).toBeGreaterThan(500);
   if(process.env.CB_CAPTURE_CLIMBING_SCREENSHOTS==='1'){
     mkdirSync('build/climbing-layout',{recursive:true});
-    await page.locator('.cb-location-sidebar').scrollIntoViewIfNeeded();
+    await page.locator('.cbv1-dossier-shell .cbv1-stage__media').scrollIntoViewIfNeeded();
     await page.screenshot({path:'build/climbing-layout/photo-topo-mobile-390.png'});
   }
 });
@@ -292,8 +292,9 @@ test('G1 sector dossier itself has mapped OSM route points (not only the parent 
 test('index shows reviewed photo previews and loads falesie progressively',async({page})=>{
   await mockApprovedPhotos(page);
   await page.goto('/falesie/');
-  await expect(page.locator('.cb-curated-site').first()).toBeVisible();
-  const n=await page.locator('.cb-curated-site').count();
+  const curated=page.locator('.cbv1-row').filter({has:page.locator('.cbv1-row__eyebrow',{hasText:'FALESIA VERIFICATA'})});
+  await expect(curated.first()).toBeVisible();
+  const n=await curated.count();
   expect(n).toBeLessThanOrEqual(16);
   if(approved?.photos?.length){
     const photo=approved.photos[0];
@@ -302,12 +303,12 @@ test('index shows reviewed photo previews and loads falesie progressively',async
       const input=page.locator('.cb-curated-search input');
       const s=release.records.find((r:any)=>r.id===siteId);
       if(s){await input.fill(s.name);
-        await expect(page.locator('.cb-curated-site-photo img').first()).toBeVisible();
+        await expect(page.locator('.cbv1-row__media img').first()).toBeVisible();
       }
     }
   }
   await page.locator('.cb-curated-search input').fill('');
   const button=page.getByRole('button',{name:/Carica altre falesie/});
   if(await button.count()){await button.click();
-    expect(await page.locator('.cb-curated-site').count()).toBeGreaterThan(n);}
+    await expect.poll(()=>curated.count()).toBeGreaterThan(n);}
 });

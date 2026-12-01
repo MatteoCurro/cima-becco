@@ -99,8 +99,8 @@ describe('avatar menu keyboard behaviour', () => {
     const names = screen.getAllByRole('menuitem').map((item) => item.textContent ?? '');
     expect(names[0]).toContain('Il mio profilo');
     expect(names.at(-1)).toContain('Esci');
-    expect(screen.getByRole('menuitem', { name: /Impostazioni/ }).getAttribute('href')).toBe('#settings/profile');
-    expect(screen.getByRole('menuitem', { name: /Salvati/ }).getAttribute('href')).toBe('#account/saved');
+    expect(screen.getByRole('menuitem', { name: /Impostazioni/ }).getAttribute('href')).toBe('/#settings/profile');
+    expect(screen.getByRole('menuitem', { name: /Salvati/ }).getAttribute('href')).toBe('/#account/saved');
   });
 });
 

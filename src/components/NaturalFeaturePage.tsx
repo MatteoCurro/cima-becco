@@ -1,3 +1,4 @@
+import { DossierHero } from '../cimabecco-v1/DossierTemplate';
 import { useEffect, useMemo, useState } from 'react';
 import type { Route } from '../types';
 import type { AlpinePlace } from '../lib/alpinePlaces';
@@ -8,7 +9,8 @@ import { routesNear } from '../lib/routes';
 import { loadAlpineWater, alpineWaterNear, type AlpineWaterPoint } from '../lib/alpineWater';
 import { SiteFooter, SiteHeader } from './SiteChrome';
 import { ExploreNavigation } from './ExploreNavigation';
-import { DetailLayout, DetailFacts, DetailMetrics, DetailSectionHeading } from './DetailPrimitives';
+import { DetailFacts, DetailMetrics, DetailSectionHeading } from './DetailPrimitives';
+import { ThemedDetailLayout } from '../cimabecco-v1/ThemedDetailLayout';
 import { AlpineAtlasMap } from './AlpineAtlasMap';
 import { NaturalPassIndexV1 } from './NaturalPassIndexV1';
 import { AlpineWeatherPanel } from './AlpineWeatherPanel';
@@ -93,7 +95,7 @@ function PassDetail({feature}: {feature:NaturalPass}){
     ...(feature.localNames?.length?[{label:'Altri toponimi documentati',
        value:feature.localNames.slice(0,8).map(a=>a.value).join(' · ')}]:[]),
   ];
-  return <DetailLayout
+  return <ThemedDetailLayout category="passi"
     backHref={import.meta.env.BASE_URL+'passi/'}
     backLabel="Tutti i passi"
     sidebarLabel={'Mappa del valico '+feature.name}
@@ -106,26 +108,22 @@ function PassDetail({feature}: {feature:NaturalPass}){
         routes={routes} height="100%" caption={feature.name}/>
     </section>}
   >
-    <header className="cb-location-hero">
-      <div className="cb-location-hero-copy">
-        <span className="cb-atlas-kind">{naturalPassLabel(feature).toUpperCase()}</span>
-        <h1>{feature.name}</h1>
+    <DossierHero eyebrow={<><span className="cb-atlas-kind">{naturalPassLabel(feature).toUpperCase()}</span></>} title={feature.name}
+        media={<><figure className="cb-location-hero-media">
+        {photo?.url?<img src={photo.url} alt={'Immagine documentata associata a '+feature.name}
+          loading="eager" decoding="async"/>:null}
+        <figcaption>{photo?.caption||'Immagine documentata del territorio'}</figcaption>
+      </figure></>}>
         {Boolean(feature.localNames?.length)&&<p className="cb-location-muted-note">
           Noto anche come {feature.localNames?.slice(0,4).map(a=>a.value).join(' · ')}
         </p>}
-        <p className="cb-location-lead">{feature.shortSummary||lead.slice(0,200)}</p>
+        <p className="cbv1-dossier__lead">{feature.shortSummary||lead.slice(0,200)}</p>
         <DetailMetrics label="Dati essenziali del valico" items={metrics}/>
         <div className="cb-location-actions">
           <button type="button" className="cb-location-action-primary"
             onClick={()=>scrollToDetailSection('cb-pass-map')}>ESPLORA SULLA MAPPA</button>
         </div>
-      </div>
-      <figure className="cb-location-hero-media">
-        {photo?.url?<img src={photo.url} alt={'Immagine documentata associata a '+feature.name}
-          loading="eager" decoding="async"/>:null}
-        <figcaption>{photo?.caption||'Immagine documentata del territorio'}</figcaption>
-      </figure>
-    </header>
+      </DossierHero>
     <DetailJumpNav items={[
       {id:'cb-pass-essential',label:'Dati',icon:'compass'},
       {id:'cb-pass-about',label:'Il luogo',icon:'mountain'},
@@ -174,7 +172,7 @@ function PassDetail({feature}: {feature:NaturalPass}){
     <footer className="cb-location-credits">
       I dati sono indicativi e documentati per fonte; verificare segnaletica, condizioni locali e avvisi ufficiali prima di intraprendere un percorso.
     </footer>
-  </DetailLayout>;
+  </ThemedDetailLayout>;
 }
 
 export function NaturalFeaturePage(){
@@ -231,12 +229,12 @@ export function NaturalFeaturePage(){
     remaining={Math.max(0,shown.length-v1VisibleCount)}
   />;
 
+  if(current)return <PassDetail feature={current}/>;
   return <div className="cb-atlas-page">
     <SiteHeader sticky/>
     <ExploreNavigation active="passi"/>
     <main className={slug?'cb-atlas-shell cb-atlas-shell--detail':'cb-atlas-shell'}>
-      {current?<PassDetail feature={current}/>:
-       slug?<div className="cb-atlas-empty"><h1>Valico non disponibile.</h1>
+      {slug?<div className="cb-atlas-empty"><h1>Valico non disponibile.</h1>
            <p>Questa scheda non ha ancora superato i controlli di qualità dell'Atlante.</p>
            <a href={import.meta.env.BASE_URL+'passi/'}>Vai ai passi verificati</a>
          </div>:

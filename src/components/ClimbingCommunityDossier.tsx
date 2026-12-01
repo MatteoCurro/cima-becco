@@ -1,5 +1,7 @@
 import {useMemo,useState} from 'react';
-import {DetailFacts,DetailLayout,DetailSectionHeading} from './DetailPrimitives';
+import {DetailFacts,DetailSectionHeading} from './DetailPrimitives';
+import {DossierPageShell} from '../cimabecco-v1/DossierPageShell';
+import {DossierHero} from '../cimabecco-v1/DossierTemplate';
 import {AlpineAtlasMap} from './AlpineAtlasMap';
 import {AuthModal} from './AuthModal';
 import {ClimbingVectorCover} from './ClimbingVectorCover';
@@ -21,9 +23,9 @@ export function ClimbingCommunityDossier({state}:{state:ClimbingState}){
  const rows=CLIMBING_FIELDS.filter(f=>f.kinds.includes('site')&&state.facts[f.key]!=null)
   .map(f=>({label:f.label,value:String(state.facts[f.key])}));
  return <div className="cb-climb-dossier-g1">
-  <DetailLayout backHref="/falesie/" backLabel="Tutte le falesie"
-   sidebarLabel={'Mappa della nuova falesia '+selected.name}
-   className="cb-climb-detail-layout" sidebar={<div className="cb-climb-map-column">
+  <DossierPageShell category="falesie" scrollStage backHref="/falesie/" backLabel="Tutte le falesie"
+   stageLabel={'Mappa della nuova falesia '+selected.name}
+   stage={<div className="cb-climb-map-column">
     <section className="cb-climb-map-frame">
       <span className="cb-climb-label">ATLANTE / FALESIA COMMUNITY</span>
       <h2>Posizione proposta e revisionata</h2>
@@ -41,13 +43,9 @@ export function ClimbingCommunityDossier({state}:{state:ClimbingState}){
    <nav className="cb-climb-trail"><a href="/falesie/">Falesie</a> / {selected.name}</nav>
    <div className="cb-climb-dossier-cover"><ClimbingVectorCover/>
      <small>ILLUSTRAZIONE VETTORIALE · SCHEDA COMMUNITY</small></div>
-   <header className="cb-climb-dossier-hero">
-     <span className="cb-climb-label">FALESIA / COMMUNITY REVISIONATA · V{state.version}</span>
-     <h1>{selected.name}</h1>
-     <p>Questa falesia è stata proposta da un utente e revisionata: non fa ancora
-       parte del catalogo ufficiale G1. Nomi, posizioni e caratteristiche sono
-       registrati con storico delle modifiche.</p>
-   </header>
+   <DossierHero eyebrow={'FALESIA / COMMUNITY REVISIONATA · V'+state.version}
+     title={selected.name}
+     summary="Questa falesia è stata proposta da un utente e revisionata: non fa ancora parte del catalogo ufficiale G1. Nomi, posizioni e caratteristiche sono registrati con storico delle modifiche."/>
    <section className="cb-climb-detail-section">
     <DetailSectionHeading kicker="INFORMAZIONI PROPOSTE" title="Dati della falesia"/>
     <DetailFacts rows={rows}/>
@@ -55,7 +53,7 @@ export function ClimbingCommunityDossier({state}:{state:ClimbingState}){
    </section>
    <ClimbingContributionPanel selected={selected} sitePoint={sitePoint}
      mapPicked={point} onPickModeChange={setPicking} onSignIn={()=>setAuthOpen(true)}/>
-  </DetailLayout>
+  </DossierPageShell>
   {authOpen&&<AuthModal onClose={()=>setAuthOpen(false)}/>}
  </div>;
 }

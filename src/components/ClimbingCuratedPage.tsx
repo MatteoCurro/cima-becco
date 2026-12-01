@@ -367,7 +367,6 @@ export function ClimbingCuratedPage(){
       cover={coverBySite.get(links.byRecord.get(selected.id)?.siteId??'')}/>
   </div>;
   if(communitySelected)return <div className="cb-curated-page">
-    <SiteHeader sticky/><ExploreNavigation active="falesie"/>
     <ClimbingCommunityDossier state={communitySelected}/>
   </div>;
   if(requestedCommunity)return <div className="cb-curated-page">

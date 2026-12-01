@@ -8,7 +8,7 @@ export function scrollToDetailSection(id:string,behavior?:ScrollBehavior):boolea
   const mode=behavior??(reduceMotion?'auto':'smooth');
 
   // La mappa è già visibile a destra sul desktop: navigare significa focalizzarla.
-  if(window.innerWidth>900 && (id.endsWith('-map')||id.endsWith('-map-pane'))){
+  if(window.innerWidth>730 && (id.endsWith('-map')||id.endsWith('-map-pane'))){
     target.focus({preventScroll:true});
     return true;
   }
@@ -23,7 +23,7 @@ export function scrollToDetailSection(id:string,behavior?:ScrollBehavior):boolea
     element=element.parentElement;
   }
   const viewportTop=scroller?.getBoundingClientRect().top??0;
-  const stickySelector='.site-header.sticky, .map-top, .venue-detail > .site-header';
+  const stickySelector='.cbv1-rail__categories, .site-header.sticky, .map-top, .venue-detail > .site-header';
   const sticky=(scroller??document).querySelector<HTMLElement>(stickySelector);
   const rect=sticky?.getBoundingClientRect();
   const stickyOffset=rect && rect.bottom>viewportTop && rect.top<=viewportTop+1

@@ -1,8 +1,6 @@
-/** CimaBecco V1 home. Legacy CSS selectors are kept only for visual parity
- * with the approved prototype; the feed, GPX and geographic identities are real.
- * Do not introduce a second map engine or make up geographic connections. */
+/** Daily territorial editorial on the canonical shell. Real geographic data only. */
 import {useEffect,useMemo,useState} from 'react';
-import {SiteHeader} from './SiteChrome';
+import {AtlasShell, V1Brand, V1FloatingNavigation} from '../cimabecco-v1';
 import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
 import {loadRouteBySlug} from '../lib/routeTiles';
 import {hasMapboxTiles} from '../map/mountainBasemap';
@@ -43,7 +41,7 @@ function itemsFor(feed:HomeEditorialFeed|null,now:Date):FocusItem[]{
  }
  return items;
 }
-export function TerraFormaLanding({routes}:{routes:Route[]}){
+export function HomeV1({routes}:{routes:Route[]}){
  const [feed,setFeed]=useState<HomeEditorialFeed|null>(null);
  const [loaded,setLoaded]=useState(false);
  const [focusRoute,setFocusRoute]=useState<Route|null>(null);
@@ -81,9 +79,6 @@ export function TerraFormaLanding({routes}:{routes:Route[]}){
  },[territory?.route.slug,selectedRoute]);
  const focusRoutes=useMemo<Route[]>(()=>focusRoute && (focusRoute.coordinates?.length??0)>1?[focusRoute]:[],[focusRoute]);
  const portrait=focusItems.find(item=>item.cover?.url&&item.lat!=null&&item.lng!=null);
- const v1=typeof document!=='undefined'&&document.documentElement.classList.contains('cb-cimabecco-v1');
- const focusCenter=territory?.center?{lat:territory.center.lat,lng:territory.center.lng,
-   name:territory.title,icon:'◌'}:null;
  const roundedCamera=camera?{lat:Math.round(camera.lat*20)/20,lng:Math.round(camera.lng*20)/20}:null;
  useEffect(()=>{
    if(!roundedCamera)return;
@@ -104,18 +99,14 @@ export function TerraFormaLanding({routes}:{routes:Route[]}){
    },1600);
    return()=>{active=false;clearTimeout(timer);controller.abort();};
  },[roundedCamera?.lat,roundedCamera?.lng]);
- return <div id="workspace" className="cb-tf-home">
-   <aside id="sidebar" aria-label="Territorio del giorno">
-     <SiteHeader center={null}/>
-     <nav className="sideNav" aria-label="Navigazione rapida">
+ const categories=<nav className="sideNav" aria-label="Navigazione rapida">
        <a className="navBtn active" href="/">Il territorio di oggi</a>
        <a className="navBtn" href="/#rifugi">Atlante</a>
        <a className="navBtn" href="/#routes">Sentieri</a>
        <span className="navSpacer"/>
        <a className="navIcon" href="/fonti-e-crediti/" title="Fonti dell'Atlante">ⓘ</a>
-     </nav>
-     <div id="scrollPane" className="scrollPane" tabIndex={0}>
-       <section className="panelView" aria-label="Focus editoriale quotidiano">
+     </nav>;
+ const editorial=<section className="panelView" aria-label="Focus editoriale quotidiano">
          <div className="eyebrow">{date.label.toLocaleUpperCase('it-IT')} · OGNI GIORNO, UNA ZONA DIVERSA</div>
          <h1 className="editorialHero">{territory?territory.title:<>La montagna,<em> in primo piano.</em></>}</h1>
          <p className="lead">{territory
@@ -148,23 +139,18 @@ export function TerraFormaLanding({routes}:{routes:Route[]}){
            <a className="editorialLink" href="/#rifugi">Esplora tutti gli indici <span>↗</span></a>
            <a className="editorialLink muted" href="/#routes">Scopri i sentieri <span>⌁</span></a>
          </div>
-       </section>
-     </div>
-     <footer className="sideFooter"><span>Dati editoriali Cima Becco · fuso Europe/Rome</span>
-       <a className="footerAction" href="/#import">＋ Importa GPX</a></footer>
-   </aside>
-   <main id="mapPane" aria-label="Territorio del giorno sulla mappa">
+       </section>;
+ const footer=<div className="sideFooter"><span>Dati editoriali Cima Becco · fuso Europe/Rome</span>
+       <a className="footerAction" href="/#import">＋ Importa GPX</a></div>;
+ const stage=<div className="cbv1-home-map" aria-label="Territorio del giorno sulla mappa">
      <AlpineAtlasMap places={NO_PLACES} kind="borgo" presentation="home" naturalPoints={focusPoints}
-       routes={focusRoutes} selectedPoint={v1?null:focusCenter}
-       naturalPreviewHref={v1?(point=>focusItems.find(item=>item.slug===point.slug)?.href??null):undefined}
-       routePreviewHref={v1?(route=>focusItems.find(item=>item.slug==='route:'+route.slug)?.href??null):undefined}
+       routes={focusRoutes} selectedPoint={null}
+       naturalPreviewHref={point=>focusItems.find(item=>item.slug===point.slug)?.href??null}
+       routePreviewHref={route=>focusItems.find(item=>item.slug==='route:'+route.slug)?.href??null}
        fitNaturalPoints maxFitNaturalZoom={13} initialPointZoom={11.5}
        highlightedNaturalSlug={hovered}
-       initialBasemap={v1&&!hasMapboxTiles?'topo':'satellite'}
-       pitch={pitch3d?(v1?61:57):0} onCameraSettled={setCamera}
-       onNaturalSelect={item=>{const target=focusItems.find(x=>x.slug===item.slug);
-         // Classic retains direct navigation; V1 always requires factual preview first.
-         if(!v1&&target)window.location.assign(target.href);}}
+       initialBasemap={hasMapboxTiles?'satellite':'topo'}
+       pitch={pitch3d?61:0} onCameraSettled={setCamera}
        height="100%" caption={territory?.title||'Atlante delle Dolomiti'}/>
      <div id="mapTopBar">
        <span className="mapEyebrow">TERRITORIO / {pitch3d?'3D':'2D'}</span>
@@ -194,6 +180,9 @@ export function TerraFormaLanding({routes}:{routes:Route[]}){
        </div>
      </div>
      <div className="miniLegend"><span className="legendSymbol">◌</span> Posizioni documentate · nessun percorso inventato</div>
-   </main>
- </div>;
+   </div>;
+ return <AtlasShell layout="index" className="cbv1-home" brand={<V1Brand/>}
+   categories={categories} floatingNavigation={<V1FloatingNavigation/>}
+   stage={stage} stageLabel="Territorio del giorno sulla mappa" railLabel="Territorio del giorno"
+   railFooter={footer}>{editorial}</AtlasShell>;
 }

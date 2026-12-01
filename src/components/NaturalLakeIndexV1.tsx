@@ -50,7 +50,6 @@ export function NaturalLakeIndexV1({
     brand={<V1Brand />}
     categories={<V1Categories active="laghi"/>}
     floatingNavigation={<V1FloatingNavigation/>}
-    filters={filters}
     railLabel="Indice unico dei laghi: censimenti G0, identità G1 e dossier G2"
     stageLabel="Cartografia reale dei laghi con perimetri distinti per gate"
     railFooter={<p className="cbv1-rail__source">G0, G1 e G2 non vengono uniti per nome o vicinanza · <a href="/fonti-e-crediti/">Fonti e crediti</a></p>}
@@ -83,6 +82,7 @@ export function NaturalLakeIndexV1({
   >
     {status}
     <IndexTemplate
+      filters={filters}
       title="LAGHI."
       description="Un solo indice, tre livelli di conoscenza: perimetri regionali G0, laghi identificati G1 e dossier G2. Nessuna sponda, identità o accessibilità viene inventata."
       headingSlot={<div className="cbv1-lakes__counts">

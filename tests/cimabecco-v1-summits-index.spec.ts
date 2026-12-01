@@ -81,7 +81,7 @@ test.describe('CimaBecco V1 · cime G2 verificate e GeoNames G0 non promossi',()
     await expect(shell.locator('.cbv1-summits__focus').first()).toBeVisible();
   });
 
-  test('mappa fullscreen mobile V1 e classic reversibile',async({page})=>{
+  test('mappa fullscreen mobile V1 e URL storico inerte',async({page})=>{
     await page.setViewportSize({width:390,height:850});
     await page.goto('/cime/?design=cimabecco-v1');
     const shell=page.locator('.cbv1-summit-shell');
@@ -95,15 +95,8 @@ test.describe('CimaBecco V1 · cime G2 verificate e GeoNames G0 non promossi',()
     await shell.getByRole('button',{name:'Show list'}).click();
     await expect(shell).not.toHaveClass(/is-expanded/);
     await page.goto('/cime/?design=classic');
-    await expect(page.locator('.cbv1-summit-shell')).toHaveCount(0);
-    await expect(page.locator('.app.map-page')).toBeVisible({timeout:30_000});
-    // Classic mobile is deliberately list-first: the map exists but is hidden
-    // until the original view-toggle is activated. Assert the real workflow.
-    const classicToggle=page.locator('.view-toggle');
-    await expect(classicToggle).toBeVisible();
-    await expect(page.locator('.map-wrap .map')).toBeHidden();
-    await classicToggle.click();
-    await expect(page.locator('.map-wrap .map')).toBeVisible({timeout:15_000});
-    await expect(classicToggle).toContainText('Show list');
+    await expect(page.locator('html')).toHaveAttribute('data-cb-design','cimabecco-v1');
+    await expect(page.locator('html')).not.toHaveClass(/cb-terra-forma/);
+    await expect(page.locator('.cbv1-summit-shell')).toBeVisible({timeout:40_000});
   });
 });

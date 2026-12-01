@@ -85,7 +85,7 @@ test.describe('CimaBecco V1 — un unico indice laghi senza inventare equivalenz
 
 
   for (const width of [390, 1440]) {
-    test('@dossier lago G2: mappa, shell unica e classic a '+width+'px', async ({page}) => {
+    test('@dossier lago G2: mappa, shell unica e URL storico a '+width+'px', async ({page}) => {
       test.setTimeout(110_000);
       await page.setViewportSize({width,height:900});
       await page.goto('/laghi/?design=cimabecco-v1');
@@ -104,9 +104,9 @@ test.describe('CimaBecco V1 — un unico indice laghi senza inventare equivalenz
       await expect(page.locator('.cb-atlas-page > .site-header')).toHaveCount(0);
       expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(3);
       await page.goto(href+'?design=classic');
-      await expect(page.locator('.cbv1-dossier-shell')).toHaveCount(0);
-      await expect(page.locator('.cb-location-body')).toHaveCount(1);
-      await expect(page.locator('.cb-atlas-page > .site-header')).toHaveCount(1);
+      await expect(page.locator('html')).toHaveAttribute('data-cb-design','cimabecco-v1');
+      await expect(page.locator('html')).not.toHaveClass(/cb-terra-forma/);
+      await expect(page.locator('.cbv1-shell--balanced')).toBeVisible({timeout:40_000});
     });
   }
   test('@dossier laghi G0: il censimento conserva il solo perimetro di fonte',async({page})=>{
@@ -124,12 +124,13 @@ test.describe('CimaBecco V1 — un unico indice laghi senza inventare equivalenz
     await expect(shell.locator('h1')).toHaveCount(1);
   });
 
-  test('rollback classic conserva filtri e pagine originarie',async({page})=>{
+  test('parametro storico inerte conserva filtri e pagine originarie',async({page})=>{
     await page.goto('/laghi/?design=cimabecco-v1');
     await expect(page.locator('.cbv1-shell--index')).toBeVisible({timeout:30_000});
     await page.goto('/laghi/?design=classic');
-    await expect(page.locator('.cbv1-shell')).toHaveCount(0);
-    await expect(page.locator('.cb-lake-census-toolbar #cb-lake-query')).toBeVisible();
-    await expect(page.locator('.cb-lake-census-list')).toBeVisible({timeout:30_000});
+    await expect(page.locator('html')).toHaveAttribute('data-cb-design','cimabecco-v1');
+    await expect(page.locator('html')).not.toHaveClass(/cb-terra-forma/);
+    await expect(page.locator('.cbv1-shell--index')).toBeVisible({timeout:40_000});
+    await expect(page.locator('#cb-lake-query')).toBeVisible();
   });
 });

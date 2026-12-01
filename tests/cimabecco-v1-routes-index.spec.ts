@@ -75,20 +75,13 @@ test.describe('CimaBecco V1 · indice sentieri con unico MapView e GPX originali
     await expect(shell.locator('.cbv1-index__description')).toContainText('non certifica');
   });
 
-  test('rollback classic non perde filtri, mappa e accesso ai GPX',async({page})=>{
+  test('parametro storico inerte non perde filtri, mappa e accesso ai GPX',async({page})=>{
     await page.goto('/?design=cimabecco-v1#routes');
     await expect(page.locator('.cbv1-route-shell')).toBeVisible({timeout:40_000});
     await page.goto('/?design=classic#routes');
-    await expect(page.locator('.cbv1-route-shell')).toHaveCount(0);
-    await expect(page.locator('.app.map-page')).toBeVisible({timeout:30_000});
-    await expect(page.locator('.map-wrap .map')).toBeVisible({timeout:30_000});
-    await expect(page.locator('.map-filters')).toBeVisible();
-    // The classic mobile mode deliberately keeps the legacy Show map/list UI.
-    await page.setViewportSize({width:390,height:850});
-    await expect(page.locator('.view-toggle')).toBeVisible();
-    const classicExpand=page.locator('.map-expand-ctrl');
-    if(await classicExpand.count()){
-      await expect(classicExpand).toBeHidden();
-    }
+    await expect(page.locator('html')).toHaveAttribute('data-cb-design','cimabecco-v1');
+    await expect(page.locator('html')).not.toHaveClass(/cb-terra-forma/);
+    await expect(page.locator('.cbv1-route-shell')).toBeVisible({timeout:40_000});
+    await expect(page.locator('.cbv1-rail__filters')).toBeVisible();
   });
 });
