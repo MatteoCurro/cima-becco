@@ -31,7 +31,7 @@ export function Wordmark({ size = 36, href = '/#' }: { size?: number; href?: str
  * (search) in the centre, and the same actions on the right. It keeps one
  * fixed size, so a sticky header never resizes on scroll.
  */
-export function SiteHeader({ center = <SiteSearch />, sticky = false, floating = false }: { center?: ReactNode; sticky?: boolean; floating?: boolean }) {
+export function SiteHeader({ center = <SiteSearch />, sticky = false, floating = false, overlaySearch }: { center?: ReactNode; sticky?: boolean; floating?: boolean; overlaySearch?: ReactNode }) {
   const [exploreOpen, setExploreOpen] = useState(false);
   const headerRef=useRef<HTMLElement>(null);
   const triggerRef=useRef<HTMLButtonElement>(null);
@@ -82,7 +82,7 @@ export function SiteHeader({ center = <SiteSearch />, sticky = false, floating =
             </div>
             <h2>Fuori.<br/><em>Dentro.</em><br/>Ovunque.</h2>
             <p className="exploreIntro">Scegli una direzione. La mappa ti porta lì.</p>
-            {floating && <div className="cbv1-global-search"><SiteSearch /></div>}
+            {floating && <div className="cbv1-global-search">{overlaySearch??<SiteSearch />}</div>}
             <div className="megaGroups">
               {exploreGroups.map((group,index)=><section key={group.title}>
                 <span className="megaHeading">{String(index+1).padStart(2,'0')} / {group.title.toLocaleUpperCase('it-IT')}</span>

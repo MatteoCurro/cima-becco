@@ -1,4 +1,5 @@
 import { createPortal } from 'react-dom';
+import type { ReactNode } from 'react';
 import { ExploreNavigation } from '../components/ExploreNavigation';
 import { SiteHeader, Wordmark } from '../components/SiteChrome';
 import type { ExploreKind } from '../lib/exploreNavigation';
@@ -16,11 +17,11 @@ export function V1Categories({ active }: { active: ExploreKind }) {
  * un portal evita che stage isolation/overflow taglino l'overlay.
  * La nav rimane comunque visivamente sovrapposta allo stage.
  */
-export function V1FloatingNavigation() {
+export function V1FloatingNavigation({search}:{search?:ReactNode}={}) {
   if (typeof document === 'undefined') return null;
   return createPortal(
     <div className="cbv1-floating-nav-root">
-      <SiteHeader center={null} floating />
+      <SiteHeader center={null} floating overlaySearch={search}/>
     </div>,
     document.body,
   );

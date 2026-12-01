@@ -65,7 +65,7 @@ function RouteTitle({ name, headingLevel = 2 }: { name: string; headingLevel?: 1
   const text = <span className={`route-name${open ? ' open' : ''}`}>{name}</span>;
   const Heading = headingLevel === 1 ? 'h1' : 'h2';
   return (
-    <Heading ref={headingRef} title={name} className="route-title-heading">
+    <Heading ref={headingRef} title={name} className={`route-title-heading${headingLevel===1?' cbv1-dossier__title':''}`}>
       {cut || open ? (
         <button type="button" className="route-name-toggle" aria-expanded={open} onClick={() => setOpen((current) => !current)}>
           {text}
@@ -478,7 +478,7 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
 
   return (
     <section className={`gpx-panel route-panel ${expanded ? 'expanded' : 'compact'}${folded ? ' folded' : ''}${sidebar ? ' in-sidebar' : ''}${fullDetail ? ' is-full-detail' : ''}`} aria-label={`Route: ${route.name}`} key={route.slug}>
-      {sidebar ? (
+      {sidebar ? (!fullDetail&&
         <button type="button" className="route-back" onClick={onClose}>
           <ArrowLeftIcon size={16} />
           Tutti i percorsi
@@ -490,12 +490,7 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
       {folded && (
         <button type="button" className="route-panel-unfold" onClick={onUnfold} aria-label={`Show details for ${route.name}`} />
       )}
-      {fullDetail&&<figure className="cb-route-hero">
-        {route.photos?.[0]?<img src={route.photos[0].url} loading="lazy" alt={route.photos[0].caption||displayTitle}/>:
-          <div className="cb-route-hero-fallback" role="img" aria-label="Illustrazione topografica del sentiero: fotografia non disponibile"/>}
-        <figcaption><span>{routeKind.kind==='ferrata'?(routeKind.evidence==='inferred'?'POSSIBILE VIA FERRATA':'VIA FERRATA'):routeKind.kind==='attrezzato'?'ITINERARIO ATTREZZATO · DA VERIFICARE':'SENTIERO / ESCURSIONE'}</span>
-          {route.photos?.[0]?<small>Foto: {route.photos[0].author||'Wikimedia Commons'} · {route.photos[0].license||'Licenza nella fonte'}</small>:<small>Foto da documentare</small>}</figcaption>
-      </figure>}
+      
       <header className="gpx-panel-head">
         <div className="route-panel-title">
           <RouteTitle name={displayTitle} headingLevel={fullDetail ? 1 : 2} />
@@ -540,6 +535,12 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
           )}
         </div>
       </header>
+      {fullDetail&&<figure className="cb-route-hero">
+        {route.photos?.[0]?<img src={route.photos[0].url} loading="lazy" alt={route.photos[0].caption||displayTitle}/>:
+          <div className="cb-route-hero-fallback" role="img" aria-label="Illustrazione topografica del sentiero: fotografia non disponibile"/>}
+        <figcaption><span>{routeKind.kind==='ferrata'?(routeKind.evidence==='inferred'?'POSSIBILE VIA FERRATA':'VIA FERRATA'):routeKind.kind==='attrezzato'?'ITINERARIO ATTREZZATO · DA VERIFICARE':'SENTIERO / ESCURSIONE'}</span>
+          {route.photos?.[0]?<small>Foto: {route.photos[0].author||'Wikimedia Commons'} · {route.photos[0].license||'Licenza nella fonte'}</small>:<small>Foto da documentare</small>}</figcaption>
+      </figure>}
       {fullDetail&&<DetailJumpNav items={[
         {id:'cb-route-summary',label:'In breve',icon:'route'},
         {id:'cb-route-elevation',label:'Altimetria',icon:'mountain'},

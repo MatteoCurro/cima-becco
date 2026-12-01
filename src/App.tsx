@@ -10,6 +10,7 @@ import { FilterBar, RouteFilterControls, SummitFilterControls, type BrowseMode }
 import { SummitsIndexV1 } from './components/SummitsIndexV1';
 import type { PublishedSummit } from './lib/summitRelease';
 import { RoutesIndexV1 } from './components/RoutesIndexV1';
+import { DossierPageShell } from './cimabecco-v1/DossierPageShell';
 import { VenueDetail, VenueDetailSkeleton, VenueNotFound } from './components/VenueDetail';
 import { RoutesList } from './components/RoutesList';
 import { RoutePanel } from './components/RoutePanel';
@@ -1372,6 +1373,30 @@ function MapApp() {
     />
   );
 
+  // The actual trail dossier uses the same shell as every geographic dossier.
+  // Import/edit overlays keep their existing controllers.
+  if(isRouteDetail&&!gpxOpen&&!droppedGpx&&!detailSlug){
+    return <div className="cbv1-route-document" ref={pageRef}>
+      <DossierPageShell category="routes" backHref={homeHref('routes')} backLabel="Tutti i percorsi"
+        stageLabel="Traccia e punti acqua" railLabel="Dossier del percorso"
+        search={<SearchBar venues={allVenues} routes={allRoutes} onPick={pickFromSearch}
+          onPickRoute={pickRouteFromSearch} onFitBounds={searchArea} onLocate={handleLocate}/>}
+        stage={<div className="cbv1-detail-map" id="cb-route-map" tabIndex={-1}>
+          <MapContextLabel kicker="MAPPA DEL PERCORSO" title={selectedRoute?.name??"Caricamento tracciato"}/>
+          <Suspense fallback={<div className="map-skeleton"><div className="map-skeleton-pulse"/></div>}>
+            <AlpineAtlasMap places={NO_ALPINE_PLACES} kind="borgo" presentation="detail"
+              routes={detailRouteMap} water={detailWater} caption="TRACCIA E PUNTI ACQUA"
+              height="100%" hoverPoint={routeHoverPoint} onRouteHover={setRouteHoverIndex}/>
+          </Suspense>
+          {mapError&&<p role="alert" className="cbv1-route__map-status">{mapError}</p>}
+          {locateHint&&<LocateNote hint={locateHint}
+            onRetry={locateHint.retry==='plan'?planner.plan:locateHint.retry==='near-me'?handleLocate:undefined}
+            onDismiss={()=>setLocateHint(null)}/>}
+        </div>}>
+        {routePanel??<p className="cb-route-detail-loading" role="status">{loadError||'Caricamento del percorso e della traccia cartografica…'}</p>}
+      </DossierPageShell>
+    </div>;
+  }
   return (
     <div className={`app map-page${isRouteDetail ? ' is-route-detail' : ''}${mapFullWidth ? ' is-expanded' : ''}${routeOpen && mapFullWidth ? ' bar-folded' : ''}`} ref={pageRef}>
       {/* Header and category bar stay put while the page scrolls the list. */}

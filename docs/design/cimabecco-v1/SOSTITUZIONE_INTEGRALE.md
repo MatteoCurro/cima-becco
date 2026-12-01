@@ -14,3 +14,6 @@ Intestazione editoriale `DossierHero` estratta dal DossierTemplate e riutilizzat
 
 ## Sesto commit — regressioni rilevate dal primo ciclo CI
 Sul commit c676ca49: build/typecheck/unit/SEO, indici V1 e dossier geografici verdi; 24/26 test del job cartografico superati, due fallimenti sul menu desktop (larghezza/sovrapposizione). Il menu flottante segue la struttura a due azioni della demo 03 (account + Esplora); Pianifica e Carica GPX restano disponibili nel fullscreen. Due suite laghi cercavano markup classic non più attivo: aggiornati selettori e filtro qualità, preservando il controllo di tutti i G1 e dei permalink noindex G0. Rimosso anche il ramo classic dalle schede falesia/settore/via. I risultati del nuovo commit devono ancora essere verificati.
+
+## Settimo commit — cime, sentieri e foto-topo
+I dossier GPX e Venue/Cime sono trasferiti alla stessa DossierPageShell (restano i controller, le foto, le recensioni, le azioni GPX e i modali). La navigazione può ricevere la ricerca specifica dell'adapter. Aggiornati i controlli foto-topo e catalogo falesie senza ripristinare il markup classic. La suite e il confronto visivo devono ancora essere validati sul nuovo SHA.

@@ -1047,3 +1047,25 @@ html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trig
 html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger::after{content:'☰';margin-left:12px}
 .cbv1-floating-nav-root .account-btn{width:43px;max-width:43px;padding:0;min-width:0}
 @media(max-width:730px){html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger::after{margin-left:6px}}
+
+/* GPX and summit dossiers now mount the same canonical shell, not a second grid. */
+.cbv1-route-document{min-width:0;width:100%;height:auto}
+.cbv1-detail-map{position:relative;width:100%;height:100%;min-height:0;background:var(--map)}
+.cbv1-detail-map>.cb-atlas-map-wrap{position:relative;width:100%;height:100%;border:0;border-radius:0}
+html.cb-cimabecco-v1 .cbv1-route-document .route-panel.in-sidebar.is-full-detail{
+ display:flex;flex-direction:column;position:relative;inset:auto;width:100%;min-width:0;max-width:none;height:auto;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;animation:none
+}
+.cbv1-route-document .route-panel .gpx-panel-head{display:flex;flex-wrap:wrap;gap:12px;padding:0;background:none;border:0}
+.cbv1-route-document .route-panel .route-panel-title{flex:1 1 100%;min-width:0}
+html.cb-cimabecco-v1 .cbv1-route-document .route-panel .route-title-heading{font:900 clamp(48px,4.7vw,77px)/.98 var(--head);letter-spacing:-.086em;color:var(--ink);white-space:normal;overflow-wrap:anywhere;margin:12px 0 16px}
+.cbv1-route-document .route-panel .route-name{display:block;-webkit-line-clamp:unset;line-clamp:unset;white-space:normal}
+.cbv1-route-document .route-panel .gpx-panel-actions{margin:0 0 15px;min-width:0}
+.cbv1-route-document .cb-route-hero{border-radius:0;margin:18px 0 24px}
+.cbv1-venue-overlay{z-index:970;overflow-y:auto}
+.cbv1-venue-content,.cbv1-venue-content .venue-detail-main{display:block;min-width:0;width:100%;max-width:none;margin:0;padding:0}
+.cbv1-venue-content .venue-detail-sub{font:inherit;margin:0}
+.cbv1-venue-content .venue-detail-title-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start}
+html.cb-cimabecco-v1 .cbv1-venue-overlay .venue-detail-side{display:block;position:relative;inset:auto;top:auto;width:100%;height:100%;min-width:0;min-height:0;margin:0;padding:0}
+.cbv1-venue-overlay .cb-venue-map-pane{width:100%;height:100%;min-height:0}
+.cbv1-venue-content .cb-venue-hero-media{margin:0;width:100%;max-width:none}
+@media(max-width:730px){html.cb-cimabecco-v1 .cbv1-route-document .route-panel .route-title-heading{font-size:clamp(42px,12vw,66px)}.cbv1-venue-content{padding-bottom:72px}}

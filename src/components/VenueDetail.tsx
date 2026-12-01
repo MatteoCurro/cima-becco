@@ -21,6 +21,8 @@ import { CheckIcon, ChevronLeftIcon, ChevronRightIcon, CloseIcon, DownloadIcon, 
 import { FlagIcon, LinkIcon, PlusIcon, ReportModal } from './ReportModal';
 import { useReveal } from './useReveal';
 import { SiteFooter, SiteHeader } from './SiteChrome';
+import { DossierPageShell } from '../cimabecco-v1/DossierPageShell';
+import { DossierHero } from '../cimabecco-v1/DossierTemplate';
 import { AtlasDossierBlocks } from './AtlasDossierBlocks';
 import { SummitConnections } from './SummitConnections';
 import { SummitGeography } from './SummitGeography';
@@ -847,22 +849,20 @@ function VenueDetailInner({
   const heightBlock = height ? <><strong>{units.height(height.value)}</strong> {isSummit?'di quota':HEIGHT_LABEL[height.kind]}</> : 'Quota non disponibile';
 
   return createPortal(
-    <div className="venue-detail" ref={pageRef}>
-      {/* A page of its own (cards open it in a new tab): the site header with
-          search on top, no back button. */}
-      <SiteHeader
-        center={headerCenter ?? (
-          <SearchBar venues={allVenues} {...SEARCH_OPENS_MAP} />
-        )}
-      />
-
-      <main className={`venue-detail-content cb-venue-document cb-document-page${isSummit?' cb-is-summit':''}`}>
-        <div className="venue-detail-layout cb-venue-grid">
-          <div className="venue-detail-head">
-            <div className="venue-detail-title-row">
-          <div>
-            <h1>{venue.name}</h1>
-            <p className="venue-detail-sub">
+    <div className="venue-detail cbv1-venue-overlay" ref={pageRef}>
+      <DossierPageShell category="peaks" backHref="/#map" backLabel="Tutte le cime"
+        stageLabel={'Mappa di '+venue.name} railLabel={'Dossier di '+venue.name}
+        search={headerCenter??<SearchBar venues={allVenues} {...SEARCH_OPENS_MAP}/>}
+        stage={<aside id="cb-venue-map" tabIndex={-1} className="venue-detail-side" aria-label={'Mappa di '+venue.name}>
+            <div className="cb-venue-map-pane">
+              <MapContextLabel kicker="CARTOGRAFIA DEL LUOGO" title={venue.name}/>
+              <Suspense fallback={<div className="mini-map mini-map-fallback" />}><MiniMap venue={venue}/></Suspense>
+              <button type="button" className="cb-venue-map-open" onClick={()=>onShowOnMap()}><MapIcon size={15}/> {isSummit?'Esplora la posizione e le tracce nei dintorni':'Esplora i percorsi sulla mappa'} <FaIcon name="arrow-up-right-from-square" size={12}/></button>
+            </div>
+          </aside>}>
+        <div className={`cbv1-venue-content cb-venue-document cb-document-page${isSummit?' cb-is-summit':''}`}>
+          <DossierHero eyebrow={typeLabel} title={venue.name}
+            summary={<p className="venue-detail-sub">
               {!isSummit&&<button type="button" className="venue-rating-link" onClick={() => reviewsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
                 {rating ? (
                   <><StarIcon size={12} filled /> {rating.average.toFixed(2)} · <u>{rating.count} recensioni</u></>
@@ -872,10 +872,8 @@ function VenueDetailInner({
               </button>}
               {!isSummit&&<span aria-hidden="true"> · </span>}
               {area ? `${typeLabel} · ${area}` : typeLabel}
-            </p>
-          </div>
-          {!narrow && (
-            <div className="venue-detail-title-actions">
+            </p>}
+            actions={!narrow?<div className="venue-detail-title-actions">
               <button type="button" onClick={() => void share()} aria-label={copied ? 'Link copiato' : 'Condividi'}>
                 {copied ? <CheckIcon size={16} /> : <LinkIcon />}
                 <span className="venue-action-label">{copied ? 'Link copiato' : 'Condividi'}</span>
@@ -884,20 +882,15 @@ function VenueDetailInner({
                 <HeartIcon size={16} filled={isFavorite} />
                 <span className="venue-action-label">{isFavorite ? 'Salvato' : 'Salva'}</span>
               </button>
-            </div>
-          )}
-        </div>
-
-        <div className="cb-venue-hero-media">
+            </div>:undefined}
+            media={<div className="cb-venue-hero-media">
           {photos.length===0?<NoPhotos venue={venue} onAdd={()=>setAddingPhotos(true)} actions={iconActions}/>:
             <PhotoCarousel photos={photos} onAdd={()=>setAddingPhotos(true)} actions={iconActions} centralCreditsOnly={isVerifiedSummit}/>}
           {photos.length>1&&!narrow&&<details className="cb-venue-gallery-more">
             <summary>Apri tutte le {photos.length} fotografie</summary>
             <PhotoGrid photos={photos} venueName={venue.name} onAdd={()=>setAddingPhotos(true)} centralCreditsOnly={isVerifiedSummit}/>
           </details>}
-        </div>
-
-          </div>
+        </div>}/>
           <div className="venue-detail-main">
             <AtlasDossierBlocks record={venue} placement="alerts"/>
             <DetailJumpNav items={[
@@ -1051,16 +1044,8 @@ function VenueDetailInner({
             <AtlasDossierBlocks record={venue} placement="credits"/>
           </div>
 
-          <aside id="cb-venue-map" tabIndex={-1} className="venue-detail-side" aria-label={'Mappa di '+venue.name}>
-            <div className="cb-venue-map-pane">
-              <MapContextLabel kicker="CARTOGRAFIA DEL LUOGO" title={venue.name}/>
-              <Suspense fallback={<div className="mini-map mini-map-fallback" />}><MiniMap venue={venue}/></Suspense>
-              <button type="button" className="cb-venue-map-open" onClick={()=>onShowOnMap()}><MapIcon size={15}/> {isSummit?'Esplora la posizione e le tracce nei dintorni':'Esplora i percorsi sulla mappa'} <FaIcon name="arrow-up-right-from-square" size={12}/></button>
-            </div>
-          </aside>
-        </div>
-      </main>
-      <SiteFooter />
+                  </div>
+      </DossierPageShell>
 
       <div className="venue-mobile-bar">
         <button type="button" className="venue-mobile-secondary" onClick={() => onShowOnMap()}>Mostra sulla mappa</button>
