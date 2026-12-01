@@ -66,6 +66,31 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
     }
   });
 
+  test('dossier rifugio verificato: 3D solo se disponibile e ritorno al 2D', async ({page}) => {
+    test.setTimeout(90_000);
+    await page.setViewportSize({width:1440,height:900});
+    await page.goto('/?design=cimabecco-v1#rifugi');
+    const first = page.locator('.cbv1-row').first();
+    await expect(first).toBeVisible({timeout:30_000});
+    const href = await first.getAttribute('href');
+    expect(href).toMatch(/^\/rifugi\/[^/]+\/$/);
+    await page.goto(href!);
+    const map = page.locator('.cb-atlas-map-wrap[data-presentation="detail"]');
+    await expect(map).toBeVisible({timeout:30_000});
+    const available = await map.getAttribute('data-dem-eligible');
+    const cameraButton=map.getByRole('button',{name:'Passa alla vista 2D zenitale'});
+    if (available === 'true') {
+      await expect(cameraButton).toBeVisible();
+      await cameraButton.click();
+      await expect(map.getByRole('button',{name:'Attiva rilievo 3D'})).toBeVisible();
+      await expect(map.locator('.cb-atlas-map')).toBeVisible();
+    } else {
+      await expect(cameraButton).toHaveCount(0);
+    }
+    const overflow = await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);
+    expect(overflow).toBeLessThanOrEqual(3);
+  });
+
   test('classic mantiene la visualizzazione originale e non richiede token Mapbox', async ({page}) => {
     await page.goto('/?design=classic#rifugi');
     await expect(page.locator('html')).not.toHaveClass(/cb-cimabecco-v1/);
