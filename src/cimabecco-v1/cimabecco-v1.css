@@ -506,3 +506,14 @@ html.cb-cimabecco-v1 .cbv1-route-shell .maplibregl-ctrl-top-right {
   html.cb-cimabecco-v1 .cbv1-route-shell.is-expanded .cbv1-stage { height:100dvh; }
   html.cb-cimabecco-v1 .cbv1-route-shell .maplibregl-ctrl-top-right { top:64px; right:9px; }
 }
+
+/* Planner 'vicino a me' resta un'azione del contenuto, non monopolizza i filtri sticky. */
+.cbv1-route-shell .cbv1-rail__body > .run-needs {
+  display:flex; flex-wrap:wrap; align-items:center; gap:9px;
+  min-height:42px; margin:0 0 23px; padding:0 0 15px;
+  border-bottom:1px solid var(--cbv1-line); background:none; box-shadow:none;
+}
+.cbv1-route-shell .run-needs .run-need { min-height:39px; border:0; border-radius:0;
+  background:#e9eee9; color:var(--cbv1-green); padding:8px 13px;
+  font:800 12px var(--cbv1-font-body); }
+.cbv1-route-shell .run-needs .run-needs-clear { color:var(--cbv1-green); font-weight:800; }
