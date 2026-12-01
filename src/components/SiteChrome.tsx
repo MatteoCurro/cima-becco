@@ -105,7 +105,7 @@ export function SiteHeader({ center = <SiteSearch />, sticky = false, floating =
             {group.items.map(item=>item.href?<a key={item.label} href={item.href} onClick={()=>setExploreOpen(false)}>{item.label}</a>
               :<span key={item.label}>{item.label} · prossimamente</span>)}</section>)}
           <section><strong>Strumenti</strong><a href="/#pianifica" onClick={()=>setExploreOpen(false)}>Pianifica un percorso</a>
-            <a href="/?design=terra" onClick={()=>setExploreOpen(false)}>Prova la grafica Terra Forma</a></section>
+            <a href="/?design=cimabecco-v1" onClick={()=>setExploreOpen(false)}>Passa alla nuova grafica CimaBecco</a></section>
         </nav>)};
     </header>
   );

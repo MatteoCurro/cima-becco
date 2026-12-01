@@ -29,7 +29,7 @@
 - Curve di livello: layer vettoriale `mapbox.mapbox-terrain-v2`, `source-layer: contour`, proprietà sorgente `ele` espressa in metri. Solo se token `pk.` disponibile, stile V1 attivo e mappa in modalità topo. Nessuna interpolazione da quote di rifugi.
 - 3D: `mapbox.mapbox-terrain-dem-v1` in `raster-dem` e `setTerrain` soltanto quando disponibile; 2D sempre ripristinabile. `chooseClearTerrainBearing` è una stima della visuale su campioni reali, non un rilievo/visibilità certificata.
 - Home: `presentation=home`, GPX originario non sintetizzato; preview solo se il controller fornisce un percorso di scheda interno verificato. Dossier `presentation=detail` soltanto V1; indici `presentation=index`, 2D e nord in alto.
-- Classic non cambia provider di default, inquadratura e comportamento; CimaBecco V1 si attiva con `?design=cimabecco-v1`, rollback `?design=classic`.
+- Classic non cambia provider di default, inquadratura e comportamento; CimaBecco V1 è il default della build Pages, ripristinabile via flag dedicato. Override espliciti `?design=cimabecco-v1` e `?design=classic` persistono attraverso i link e i refresh; la vecchia preferenza di anteprima non governa il rollout.
 - Hover listato → marker usa i layer già montati `cbv1-alpine-hover` / `cb-atlas-natural-focused`, non ricrea il canvas né aggiorna la camera; i click di selezione e «Inquadra» sono espliciti.
 - QA: `src/map/terrainCamera.test.ts`, `tests/cimabecco-v1-cartography.spec.ts`, Chromium/WebKit 390/1440, screenshot in `build/cimabecco-v1/`; mai affermare che le tile esterne funzionino prima di prova visiva e di rete.
 - Riferimenti tecnici ufficiali: https://docs.mapbox.com/data/tilesets/reference/mapbox-terrain-v2/ e https://maplibre.org/maplibre-gl-js/docs/API/classes/Map/.

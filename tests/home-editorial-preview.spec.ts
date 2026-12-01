@@ -4,7 +4,8 @@ import { test, expect } from '@playwright/test';
 test.skip(!process.env.CB_HOME_PREVIEW, 'Richiede preview della build pubblicata');
 test('Home: focus editoriale stabile nel giorno e senza vette GeoNames legacy',async({page})=>{
   await page.setViewportSize({width:1440,height:900});
-  await page.goto('/');
+  // This suite covers the original editorial home, not V1's alternate markup.
+  await page.goto('/?design=classic');
   await expect(page.getByRole('heading',{name:/Cime delle Dolomiti|Le vette più alte/})).toHaveCount(0);
   await expect(page.locator('.cb-home-daily')).toBeVisible({timeout:30_000});
   const title=await page.locator('#cb-home-daily-title').textContent();

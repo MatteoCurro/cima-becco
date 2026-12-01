@@ -358,3 +358,10 @@ Ogni passo si chiude con: codice sul branch, file interessati, prova su dati rea
 - [ ] Canary live e rollback: seguire `RUNBOOK_LIVE.md`; nessuna promozione del tema a default prima del controllo reale Mapbox.
 
 - [x] Secondo riscontro sul run #46717320502: anche il job indici V1 risulta ancora nello step di installazione delle dipendenze, mentre il job classic ha raggiunto gli E2E e cartografia ha concluso. Applicato lo stesso container preinstallato anche agli indici; preflight condiviso in `scripts/check_playwright_container.mjs`. Nessuna modifica alle suite o ai gate obbligatori.
+
+### Default V1 — promozione dopo deploy opt-in
+
+- [x] Richiesta del titolare: V1 predefinito, mantenendo rollback classic. Il parametro non si perde normalmente (persistenza locale); vecchie preferenze e componenti legacy possono produrre discontinuità.
+- [x] Resolver unico con chiave versionata, precedenza URL e gestione storage inaccessibile/valori invalidi; flag deploy esplicito separato da Terra.
+- [x] Test unitari e test browser sulla build V1 default (home, deep link senza query, reload, classic e ritorno V1). Test della home classic esplicitato, nessuna eliminazione di copertura.
+- [ ] QA, deploy e controllo effettivo sul dominio; migrazione residua dei componenti legacy e collaudo Mapbox separati.
