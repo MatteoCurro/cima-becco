@@ -90,6 +90,19 @@ La PR precedente è ancora **draft e indipendente** rispetto a CimaBecco V1; lo 
 
 **Conferma esterna delle proprietà della sorgente:** [Mapbox Terrain v2](https://docs.mapbox.com/data/tilesets/reference/mapbox-terrain-v2/), [MapLibre Map API](https://maplibre.org/maplibre-gl-js/docs/API/classes/Map/). Mapbox resta provider opzionale soggetto a token, diritti e disponibilità della rete.
 
+## Tranche 6 — Mapbox pubblico senza commit; ferrate e valichi nell'indice condiviso (1/12/2026)
+
+- [x] Confermato che il deploy `.github/workflows/deploy.yml` usa già `vars.CIMABECCO_MAPBOX_ACCESS_TOKEN` come `VITE_MAPBOX_ACCESS_TOKEN`; il valore pk. ricevuto non è stato scritto nei file Git.
+- [x] In `.github/workflows/review-ui.yml` aggiunta modalità manuale `mapbox_qa` (default **false**) per build real DEM senza moltiplicare traffico/costi nelle PR; validazione che la chiave sia `pk.`, senza stamparla.
+- [x] `AlpineAtlasMap` espone soli attributi read-only di QA per layer `cbv1-contours` e fonte DEM: presenza layer != risposta HTTP delle tile. `tests/cimabecco-v1-cartography.spec.ts` controlla la compatibilità con e senza token.
+- [x] Procedura di setup della repository variable e verifica provider in `docs/design/cimabecco-v1/MAPBOX_QA.md`. **Resta azione manuale:** il connettore GitHub disponibile non ha permessi API per scrivere repository variables; la CI del branch non può impiegare il token fino a configurazione.
+- [x] `FerrataIndexV1` e `FerrataPage`: `AtlasShell` + `IndexTemplate` e **uno** stato esistente di ricerca/grado. G2 ufficiali e VieFerrate verificati con pin di *riferimento del giro*; 26 Cortina G0 nella stessa lista ma senza posizione/linea. Filtro grado esclude G0 per evitare false equivalenze; way OSM G0 come overlay opzionale non navigabile.
+- [x] `NaturalPassIndexV1` e `NaturalFeaturePage`: 5 dossier G2 già presenti nel dataset `natural-features-v1.json`, punti e fotografie già validati; search e sort invariati, no camera reset, 3D del dossier facoltativo e classic intatto.
+- [x] Suite E2E Chromium/WebKit per ferrate e passi aggiunte a `review-ui.yml`.
+- [ ] **Verificare CI finale dopo queste modifiche:** test browser, CSS, TypeScript, unit, build e SEO. Documentare esattamente eventuali errori prima di estendere gli altri indici.
+- [ ] **Mapbox online QA** da origin consentita, con confronto screenshot delle isoipse e dei rilievi 3D: impedire false dichiarazioni di visibilità finché il token non è configurato.
+- [ ] **Passi successivi:** laghi (G0/G1/G2 separati), sentieri con geometrie GPX originali, cime e trekking/Alte Vie; falesie dossier/topo, home e profili da rifinire. Niente nuovi importatori o merge paralleli.
+
 ## Step 3 — Dossier dei luoghi e arrampicata (P0)
 - [ ] `DossierTemplate` e moduli facts/media/related, mai una nuova pagina ad hoc per categoria.
 - [ ] Falesie: stessa foto-topo versionata in lettura/editing; marker settore/via, linee selezionabili e tooltip accessibili; wizard in step e proposta moderata/storico.
