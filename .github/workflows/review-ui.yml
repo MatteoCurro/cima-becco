@@ -1,6 +1,12 @@
 name: Validate UI and alpine data
 on:
   workflow_dispatch:
+    inputs:
+      mapbox_qa:
+        description: 'Esegui collaudo visivo Mapbox Terrain v2/DEM con il token pubblico della repository variable'
+        required: false
+        type: boolean
+        default: false
   pull_request:
     paths:
       - 'src/**'
@@ -46,7 +52,8 @@ jobs:
         run: npm run test
       - name: Validate optional public Mapbox configuration
         env:
-          MAPBOX_PUBLIC_TOKEN: ${{ vars.CIMABECCO_MAPBOX_ACCESS_TOKEN }}
+          # Only an explicitly dispatched QA run consumes Mapbox API traffic.
+          MAPBOX_PUBLIC_TOKEN: ${{ inputs.mapbox_qa && vars.CIMABECCO_MAPBOX_ACCESS_TOKEN || '' }}
         run: |
           node --input-type=module <<'NODE'
           const token = (process.env.MAPBOX_PUBLIC_TOKEN || '').trim();
@@ -61,7 +68,7 @@ jobs:
           VITE_SITE_URL: https://www.cimabecco.it
           SITE_URL: https://www.cimabecco.it
           # Identico al deploy Pages; non memorizzare mai il token nel repository.
-          VITE_MAPBOX_ACCESS_TOKEN: ${{ vars.CIMABECCO_MAPBOX_ACCESS_TOKEN }}
+          VITE_MAPBOX_ACCESS_TOKEN: ${{ inputs.mapbox_qa && vars.CIMABECCO_MAPBOX_ACCESS_TOKEN || '' }}
         run: npm run build
 
       - name: Check territorial home snapshot
