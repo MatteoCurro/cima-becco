@@ -3,6 +3,8 @@ import type { ReactNode } from 'react';
 /** Riga editoriale universale: falesie, sentieri, rifugi, CAI e futuri cataloghi. */
 export type IndexResultRowProps = {
   href: string;
+  /** G0 source directory entries may navigate externally, never to an invented dossier. */
+  target?: '_blank' | '_self';
   title: string;
   eyebrow: string;
   summary?: ReactNode;
@@ -14,12 +16,14 @@ export type IndexResultRowProps = {
 };
 
 export function IndexResultRow({
-  href, title, eyebrow, summary, facts, media, mediaCaption,
+  href, target, title, eyebrow, summary, facts, media, mediaCaption,
   highlighted = false, onHighlight,
 }: IndexResultRowProps) {
   return (
     <a className={'cbv1-row' + (highlighted ? ' is-highlighted' : '')}
       href={href}
+      target={target}
+      rel={target === '_blank' ? 'noopener noreferrer' : undefined}
       onMouseEnter={() => onHighlight?.(true)}
       onMouseLeave={() => onHighlight?.(false)}
       onFocus={() => onHighlight?.(true)}
