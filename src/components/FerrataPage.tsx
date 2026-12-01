@@ -9,6 +9,7 @@ import type { CortinaSourceDocument } from '../lib/ferrataCortinaSources';
 import { SiteHeader, SiteFooter } from './SiteChrome';
 import { DetailFacts, DetailLayout, DetailMetrics, DetailSectionHeading } from './DetailPrimitives';
 import { AlpineAtlasMap } from './AlpineAtlasMap';
+import { FerrataIndexV1, type FerrataIndexV1Item } from './FerrataIndexV1';
 import { MapContextLabel } from './MapContextLabel';
 import { AtlasCompletionButton,usePublicCompletionCounts,CompletionPeople } from './AtlasCompletion';
 import { usePageTitle } from '../lib/pageTitle';
@@ -89,6 +90,7 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
         sidebar={<section className="cb-location-side-map" aria-label="Mappa del riferimento della scheda ufficiale">
           <MapContextLabel kicker="PUNTO DI FONTE · NON ATTACCO" title={entry.name}/>
           <AlpineAtlasMap places={EMPTY_PLACES} kind="borgo"
+            presentation={document.documentElement.classList.contains('cb-cimabecco-v1')?'detail':'index'}
             selectedPoint={{lat:point.lat,lng:point.lng,name:entry.name,icon:'⚑'}}
             height="100%" caption={'Riferimento geografico della scheda '+entry.name}/>
           <p className="cb-location-muted-note cb-ferrata-map-warning">
@@ -195,6 +197,7 @@ function ReviewedFerrataDetail({entry}:{entry:ReviewedVieferrate}){
         sidebar={<section className="cb-location-side-map" aria-label="Mappa del luogo documentato">
           <MapContextLabel kicker="COORDINATA DOCUMENTATA" title={entry.name}/>
           <AlpineAtlasMap places={EMPTY_PLACES} kind="borgo"
+            presentation={document.documentElement.classList.contains('cb-cimabecco-v1')?'detail':'index'}
             selectedPoint={{lat:geo.lat,lng:geo.lng,name:entry.name,icon:'⚑'}}
             height="100%" caption={positionDescription}/>
           <p className="cb-location-muted-note cb-ferrata-map-warning">{positionDescription}.
@@ -325,6 +328,7 @@ export function FerrataPage(){
   const [pending,setPending]=useState(true);
   const [error,setError]=useState(false);
   const [query,setQuery]=useState('');
+  const [v1VisibleCount,setV1VisibleCount]=useState(40);
   const [grade,setGrade]=useState('');
   const [showOsmSource,setShowOsmSource]=useState(false);
   const [osmSourceLines,setOsmSourceLines]=useState<FerrataOsmSourceLine[]>([]);
@@ -386,6 +390,79 @@ export function FerrataPage(){
     ...reviewedMatches.filter(e=>!matches.some(m=>m.slug===e.slug)).map(e=>({
       slug:e.slug,name:e.name,lat:e.geo.lat,lng:e.geo.lng,subtype:'ferrata_tour_reference_point'})),
   ],[matches,reviewedMatches]);
+  // Classic and V1 consume exactly the same published G2 and documentary G0.
+  // Grade filtering intentionally applies only to actual ferrata dossiers.
+  const ferrataFilters=<div className="cb-ferrata-filters">
+    <label>Cerca ferrata <input type="search" value={query} onChange={event=>{
+      setQuery(event.target.value);setV1VisibleCount(40);
+    }} placeholder="Nome, zona, rifugio…"/></label>
+    <label>Grado nella scala della fonte
+      <select value={grade} onChange={event=>{
+        setGrade(event.target.value);setV1VisibleCount(40);
+      }}>
+        <option value="">Tutti i gradi</option>
+        {availableGrades.map(value=><option key={value} value={value}>{value}</option>)}
+      </select>
+    </label>
+  </div>;
+  const sourceOverlayToggle=<div className="cbv1-ferrata__source-toggle">
+    <button className="cb-ferrata-osm-source-toggle" type="button" aria-pressed={showOsmSource}
+      onClick={()=>setShowOsmSource(value=>!value)}>
+      {showOsmSource?'Nascondi':'Mostra'} tratti attrezzati OSM · solo evidenza G0
+    </button>
+    {osmLoading&&<p>Caricamento delle geometrie di fonte…</p>}
+    {osmError&&<p role="alert">Il livello OSM non è disponibile. I dossier restano consultabili.</p>}
+  </div>;
+  const verifiedReviewMatches=reviewedMatches.filter(e=>!matches.some(m=>m.slug===e.slug));
+  const indexItems:FerrataIndexV1Item[]=[
+    ...matches.map(e=>({
+      id:e.id,href:ferrataHref(e.slug),title:e.name,
+      eyebrow:'VIA FERRATA · G2 · '+e.technicalDifficulty.originalValue,
+      summary:e.locationLabel+' · '+e.shortSummary,
+      facts:formatted(tourValue(e,'distanceKm'),1)+' km del giro completo · +'+
+        formatted(tourValue(e,'gainM'))+' m del giro · '+Math.floor(tourValue(e,'durationMin')/60)+' h',
+      gate:'G2' as const,mapSlug:e.slug,
+    })),
+    ...verifiedReviewMatches.map(e=>({
+      id:e.canonicalId,href:ferrataHref(e.slug),title:e.name,
+      eyebrow:(e.kind==='equipped_trail'?'SENTIERO ATTREZZATO':'VIA FERRATA')+
+        ' · G2 · '+(e.facts.originalGrade||'grado non pubblicato'),
+      summary:e.editorial.summary,
+      facts:'Identità geografica verificata · VieFerrate.it',
+      gate:'G2' as const,mapSlug:e.slug,
+    })),
+    ...sourceMatches.map(e=>({
+      id:e.id,href:cortinaSourceHref(e.slug),title:e.name,
+      eyebrow:'DOCUMENTO CORTINA · G0 · NON GEOREFERENZIATO',
+      summary:e.sourceRegionalContext+' · '+e.sourceDifficulty+' (categoria documentale non convertita)',
+      facts:'Giro descritto dalla fonte · nessuna posizione, via o attacco verificati',
+      gate:'G0' as const,
+    })),
+  ];
+  const v1Enabled=typeof document!=='undefined'&&
+    document.documentElement.classList.contains('cb-cimabecco-v1');
+  if(v1Enabled&&!slug&&!sourceSlug){
+    return <FerrataIndexV1
+      items={indexItems.slice(0,v1VisibleCount)}
+      total={indexItems.length} remaining={Math.max(0,indexItems.length-v1VisibleCount)}
+      pending={pending||reviewedPending}
+      filters={<>{ferrataFilters}{sourceOverlayToggle}</>}
+      status={<>
+        {error&&<p role="alert">Il catalogo ufficiale non è disponibile; nessun record è stato ricostruito.</p>}
+        {reviewedError&&<p role="alert">I dossier G2 VieFerrate non sono temporaneamente disponibili.</p>}
+      </>}
+      mapPoints={points}
+      osmSourceLines={showOsmSource?osmSourceLines:EMPTY_SOURCE_LINES}
+      onOsmSourceLineSelect={line=>{
+        const match=/^osm:way:([1-9][0-9]*)$/.exec(line.slug);
+        if(match)window.open('https://www.openstreetmap.org/way/'+match[1],
+          '_blank','noopener,noreferrer');
+      }}
+      onLoadMore={v1VisibleCount<indexItems.length
+        ?()=>setV1VisibleCount(n=>n+40):undefined}
+    />;
+  }
+
   if(sourceSlug&&selectedSource)return <CortinaSourceDetail entry={selectedSource}/>;
   if(sourceSlug)return <div className="cb-explore-page"><SiteHeader sticky/><main className="cb-explore-detail-shell">
     <div className="cb-explore-no-data"><h1>Documento non disponibile</h1>
@@ -405,15 +482,7 @@ export function FerrataPage(){
         <h1>FERRATE.</h1>
         <p>Mostriamo soltanto dossier verificati; le relazioni VieFerrate ancora prive di corrispondenza geografica sono in revisione e non sono pubblicate. I gradi originali restano nella scala della fonte.</p>
       </div>
-      <div className="cb-ferrata-filters">
-        <label>Cerca ferrata <input value={query} onChange={event=>setQuery(event.target.value)} placeholder="Nome, zona, rifugio…"/></label>
-        <label>Grado nella scala della fonte
-          <select value={grade} onChange={event=>setGrade(event.target.value)}>
-            <option value="">Tutti i gradi</option>
-            {availableGrades.map(value=><option key={value} value={value}>{value}</option>)}
-          </select>
-        </label>
-      </div>
+      {ferrataFilters}
       {error&&<p role="alert">L'archivio delle ferrate non è al momento disponibile. Nessuna scheda non verificata è stata sostituita con dati presunti.</p>}
       {reviewedError&&<p role="alert">I nuovi dossier VieFerrate verificati non sono al momento disponibili.</p>}
       {pending?<p>Caricamento delle schede documentate…</p>:<p className="cb-location-muted-note">{matches.length+reviewedMatches.length} schede informative G2 · la scala tecnica resta quella della fonte, senza conversioni automatiche.</p>}
