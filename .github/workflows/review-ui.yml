@@ -29,11 +29,14 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read
+# Three independent gates run in parallel. A slow responsive suite can no
+# longer cancel an otherwise valid V1 suite at the old 22-minute job limit.
+# All three jobs MUST succeed before a merge is considered.
 jobs:
-  verify:
-    # Playwright --with-deps non è ancora compatibile coi pacchetti Ubuntu 26.04 del runner latest.
+  verify-core:
+    name: Types, data, unit tests and SEO build
     runs-on: ubuntu-24.04
-    timeout-minutes: 22
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -88,7 +91,27 @@ jobs:
           retention-days: 7
       - name: Check deep link SEO pages boot into React
         run: node scripts/check_permalinks.mjs
-      - name: Install headless Chromium for responsive review
+
+  browser-v1:
+    name: V1 published-preview browser QA (Chromium + WebKit)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build once for V1 published-preview browser QA
+        env:
+          VITE_BASE: /
+          VITE_SITE_URL: https://www.cimabecco.it
+          SITE_URL: https://www.cimabecco.it
+          VITE_MAPBOX_ACCESS_TOKEN: ${{ inputs.mapbox_qa && vars.CIMABECCO_MAPBOX_ACCESS_TOKEN || '' }}
+        run: npm run build
+      - name: Install headless Chromium and WebKit
         run: npx playwright install --with-deps chromium webkit
       - name: Validate built-site home and all CimaBecco V1 indices together (Chromium/WebKit)
         env:
@@ -110,13 +133,6 @@ jobs:
           tests/cimabecco-v1-trekking-index.spec.ts
           tests/cimabecco-v1-cartography.spec.ts
           --project=chromium --project=webkit
-      # Old G0 source dossier tests target a source-only view retired from public/dist.
-      # G1 climbing dossier tests run on the dedicated redesign PR.
-      - name: Validate layout in real browser (desktop and mobile)
-        env:
-          CB_CAPTURE_CLIMBING_SCREENSHOTS: '1'
-          CB_CAPTURE_TERRA_SCREENSHOTS: '1'
-        run: npx playwright test tests/ui-layout.spec.ts tests/home-navigation.spec.ts tests/climbing-g1-dossier.spec.ts tests/terra-forma-ui.spec.ts --project=chromium --project=webkit
       - name: Keep CimaBecco V1 cartographic screenshots
         if: always()
         uses: actions/upload-artifact@v4
@@ -125,6 +141,33 @@ jobs:
           path: build/cimabecco-v1/*
           if-no-files-found: ignore
           retention-days: 7
+      - name: Keep screenshots and traces on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: responsive-failure
+          path: test-results/
+          retention-days: 7
+
+  browser-classic:
+    name: Classic, climbing and Terra Forma browser regressions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Install headless Chromium and WebKit
+        run: npx playwright install --with-deps chromium webkit
+      - name: Validate layout in real browser (desktop and mobile)
+        env:
+          CB_CAPTURE_CLIMBING_SCREENSHOTS: '1'
+          CB_CAPTURE_TERRA_SCREENSHOTS: '1'
+        run: npx playwright test tests/ui-layout.spec.ts tests/home-navigation.spec.ts tests/climbing-g1-dossier.spec.ts tests/terra-forma-ui.spec.ts --project=chromium --project=webkit
       - name: Keep climbing visual QA screenshots for review
         if: always()
         uses: actions/upload-artifact@v4
@@ -142,10 +185,11 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
-      - name: Keep screenshots and traces on failure
+      - name: Keep classic screenshots and traces on failure
         if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: responsive-failure
           path: test-results/
           retention-days: 7
+
