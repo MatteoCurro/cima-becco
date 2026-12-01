@@ -292,8 +292,9 @@ test('G1 sector dossier itself has mapped OSM route points (not only the parent 
 test('index shows reviewed photo previews and loads falesie progressively',async({page})=>{
   await mockApprovedPhotos(page);
   await page.goto('/falesie/');
-  await expect(page.locator('.cbv1-row').first()).toBeVisible();
-  const n=await page.locator('.cbv1-row').count();
+  const curated=page.locator('.cbv1-row').filter({has:page.locator('.cbv1-row__eyebrow',{hasText:'FALESIA VERIFICATA'})});
+  await expect(curated.first()).toBeVisible();
+  const n=await curated.count();
   expect(n).toBeLessThanOrEqual(16);
   if(approved?.photos?.length){
     const photo=approved.photos[0];
@@ -309,5 +310,5 @@ test('index shows reviewed photo previews and loads falesie progressively',async
   await page.locator('.cb-curated-search input').fill('');
   const button=page.getByRole('button',{name:/Carica altre falesie/});
   if(await button.count()){await button.click();
-    expect(await page.locator('.cbv1-row').count()).toBeGreaterThan(n);}
+    await expect.poll(()=>curated.count()).toBeGreaterThan(n);}
 });

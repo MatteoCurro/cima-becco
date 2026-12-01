@@ -18,7 +18,7 @@ import { ChevronRightIcon, GearIcon, HeartIcon, HelpIcon, LogOutIcon, RouteLineI
  * open it onto the first item, the arrows (and Home/End) move between items,
  * Escape closes it and puts focus back on the avatar.
  */
-export function AccountMenu() {
+export function AccountMenu({labelled=false}:{labelled?:boolean}={}) {
   const user = useAuthUser();
   const [menuOpen, setMenuOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
@@ -95,7 +95,7 @@ export function AccountMenu() {
       <button
         ref={triggerRef}
         type="button"
-        className={`account-btn${user ? ' in' : ''}`}
+        className={`account-btn${user ? ' in' : ''}${labelled?' cbv1-account-labelled':''}`}
         aria-label={user ? `Account: ${user.username}` : 'Accedi a Cima Becco'}
         aria-haspopup={user ? 'menu' : undefined}
         aria-expanded={user ? menuOpen : undefined}
@@ -107,7 +107,7 @@ export function AccountMenu() {
           if (event.detail > 0) setMenuOpen((open) => !open);
         }}
       >
-        {user ? (
+        {labelled?<span>IL MIO BECCO</span>:user ? (
           user.avatarUrl ? (
             <img className="account-avatar" src={user.avatarUrl} alt="" />
           ) : (
@@ -119,7 +119,7 @@ export function AccountMenu() {
       </button>
       {menuOpen && user && (
         <div className="account-menu v2" role="menu" aria-label="Account" ref={menuRef} onKeyDown={onMenuKey}>
-          <a className="am-head" role="menuitem" tabIndex={-1} href={accountHref.routes} onClick={() => close(false)}>
+          <a className="am-head" role="menuitem" tabIndex={-1} href={'/'+accountHref.routes} onClick={() => close(false)}>
             <Avatar url={user.avatarUrl} username={user.username} size={44} />
             <span className="am-head-text">
               <strong>{user.username}</strong>
@@ -128,17 +128,17 @@ export function AccountMenu() {
             <ChevronRightIcon size={16} />
           </a>
           <div className="am-group">
-            <a className="am-item" role="menuitem" tabIndex={-1} href={accountHref.routes} onClick={() => close(false)}>
+            <a className="am-item" role="menuitem" tabIndex={-1} href={'/'+accountHref.routes} onClick={() => close(false)}>
               <RouteLineIcon />
               <span>Profilo</span>
               {routes && <em>{routes.length}</em>}
             </a>
-            <a className="am-item" role="menuitem" tabIndex={-1} href={accountHref.saved()} onClick={() => close(false)}>
+            <a className="am-item" role="menuitem" tabIndex={-1} href={'/'+accountHref.saved()} onClick={() => close(false)}>
               <HeartIcon size={20} />
               <span>Salvati</span>
               <em>{savedCount}</em>
             </a>
-            <a className="am-item" role="menuitem" tabIndex={-1} href={accountHref.settings()} onClick={() => close(false)}>
+            <a className="am-item" role="menuitem" tabIndex={-1} href={'/'+accountHref.settings()} onClick={() => close(false)}>
               <GearIcon />
               <span>Impostazioni</span>
             </a>

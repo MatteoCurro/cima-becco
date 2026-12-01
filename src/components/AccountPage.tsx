@@ -13,7 +13,7 @@ import { AccountCompleted } from './AccountCompleted';
 import {ClimbingContributionHistory} from './ClimbingContributionHistory';
 import {ClimbingModerationPanel} from './ClimbingModerationPanel';
 import { AuthModal } from './AuthModal';
-import { SiteFooter, SiteHeader } from './SiteChrome';
+import { DossierPageShell } from '../cimabecco-v1/DossierPageShell';
 import { PublicProfileSettings } from './PublicProfileSettings';
 
 const VIEW_LABEL = { routes: 'Your routes', stats: 'Stats', saved: 'Saved' } as const;
@@ -32,13 +32,21 @@ export function AccountPage() {
   const view = route.page === 'account' ? route.view : 'routes';
 
   return (
-    <div className="info-page ac">
-      <SiteHeader sticky />
-      <main className="ac-main">
+    <div className="cbv1-account-page">
+      <DossierPageShell category="routes" backHref="/#routes" backLabel="Esplora Cima Becco"
+        railLabel="Il mio Becco" stageLabel="Copertina del profilo privato"
+        stage={<div className="cbv1-profile__stage">
+          <span className="cbv1-profile__stage-kicker">COMMUNITY / IL MIO BECCO</span>
+          <strong>{user?'@'+user.username:'Il mio Becco.'}</strong>
+          <p>Identità, attività e contributi. Le informazioni non vengono condivise automaticamente.</p>
+          {user?<a href="/#settings/profile" className="cbv1-profile__reset">Impostazioni del profilo ↗</a>:
+            <button type="button" className="cbv1-profile__reset" onClick={()=>setAuthOpen(true)}>Accedi ↗</button>}
+        </div>}>
+      <div className="ac cbv1-account-content">
         {user ? (
           <>
             <Breadcrumb trail={[{ label: 'Map', href: '#map' }, { label: user.username, href: '#account' }, { label: VIEW_LABEL[view] }]} />
-            <div className="ac-grid">
+            <div className="cbv1-account-flow">
               <AccountIdentity user={user} routes={routes} view={view} />
               <div className="ac-content">
                 {view === 'routes' && user.usernameSuggested && (
@@ -80,15 +88,15 @@ export function AccountPage() {
           </>
         ) : (
           <div className="ac-signed-out">
-            <h1 className="ac-h2">Your profile</h1>
-            <p>Log in to see your routes, stats and saved places.</p>
+            <h1 className="cbv1-dossier__title">Il mio Becco.</h1>
+            <p>Accedi per consultare i tuoi percorsi, le statistiche e i luoghi salvati.</p>
             <button type="button" className="ac-btn primary" onClick={() => setAuthOpen(true)}>
-              Log in
+              Accedi
             </button>
           </div>
         )}
-      </main>
-      <SiteFooter openSourcePill />
+      </div>
+      </DossierPageShell>
       {authOpen && <AuthModal onClose={() => setAuthOpen(false)} />}
     </div>
   );

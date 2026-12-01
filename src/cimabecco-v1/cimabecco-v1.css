@@ -1061,7 +1061,7 @@ html.cb-cimabecco-v1 .cbv1-route-document .route-panel .route-title-heading{font
 .cbv1-route-document .route-panel .route-name{display:block;-webkit-line-clamp:unset;line-clamp:unset;white-space:normal}
 .cbv1-route-document .route-panel .gpx-panel-actions{margin:0 0 15px;min-width:0}
 .cbv1-route-document .cb-route-hero{border-radius:0;margin:18px 0 24px}
-.cbv1-venue-overlay{z-index:970;overflow-y:auto}
+.cbv1-venue-overlay{z-index:40;overflow-y:auto}
 .cbv1-venue-content,.cbv1-venue-content .venue-detail-main{display:block;min-width:0;width:100%;max-width:none;margin:0;padding:0}
 .cbv1-venue-content .venue-detail-sub{font:inherit;margin:0}
 .cbv1-venue-content .venue-detail-title-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start}
@@ -1074,3 +1074,19 @@ html.cb-cimabecco-v1 .cbv1-venue-overlay .venue-detail-side{display:block;positi
 .cbv1-global-search .home-search,.cbv1-global-search .header-search{width:100%;max-width:none;min-width:0}
 .cbv1-global-search .home-search-field{min-width:0}
 @media(max-width:730px){.cbv1-rail__categories{scroll-margin-top:0}.cbv1-dossier-shell [id]{scroll-margin-top:68px}}
+
+/* One canonical account entry point, including the demo's compact mobile navigation.
+   The original modal layer must remain above the portal-based floating menu. */
+html.cb-cimabecco-v1 .modal-root{z-index:1300}
+.cbv1-floating-nav-root .account-btn.cbv1-account-labelled{width:auto;max-width:none;min-height:54px;padding:0 12px;font:850 12px/1 var(--body);white-space:nowrap}
+.cbv1-account-content{width:100%;min-width:0;color:var(--ink);font-family:var(--body)}
+.cbv1-account-flow{display:flex;flex-direction:column;gap:26px;min-width:0}
+.cbv1-account-flow .ac-identity{position:relative;inset:auto;width:100%;min-width:0;max-width:none;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:0 0 25px}
+.cbv1-account-flow .ac-identity-art{display:none}
+.cbv1-account-flow .ac-name{font:900 clamp(48px,4.7vw,77px)/.98 var(--head);letter-spacing:-.086em;color:var(--ink);overflow-wrap:anywhere}
+.cbv1-account-flow .ac-content{width:100%;min-width:0}
+.cbv1-account-flow .ac-card{border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;background:none}
+.cbv1-account-flow .ac-h2{font:900 28px/1.1 var(--head);letter-spacing:-.055em}
+.cbv1-account-flow .ac-nav a,.cbv1-account-flow .ac-btn,.cbv1-account-flow .ac-primary{border-radius:0}
+.cbv1-account-content .ac-signed-out{margin:0;max-width:none;text-align:left;background:none;box-shadow:none}
+@media(max-width:730px){.cbv1-floating-nav-root .account-btn.cbv1-account-labelled{min-height:43px;padding:0 8px;font-size:10px}.cbv1-account-flow .ac-name{font-size:clamp(42px,12vw,66px)}}

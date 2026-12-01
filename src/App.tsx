@@ -1278,6 +1278,12 @@ function MapApp() {
                     }}
                   />
   ):null;
+  // A permalink dossier is a full page, not a second map hidden under a portal.
+  if(detailVenue&&!gpxOpen&&!droppedGpx)return <VenueDetail
+    venue={detailVenue} routes={detailRoutes} onShowOnMap={showDetailOnMap}
+    isFavorite={favorites.has(detailVenue.slug)}
+    onToggleFavorite={()=>toggleFavorite(detailVenue.slug)}
+    allVenues={allVenues} onRemoveLocalRoute={removeLocalRoute}/>;
   const v1RouteIndex=typeof document!=='undefined'&&
     document.documentElement.classList.contains('cb-cimabecco-v1')&&
     mode==='routes'&&!isRouteDetail&&!detailSlug&&!droppedGpx&&!gpxOpen&&Boolean(dataset);

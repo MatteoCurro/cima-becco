@@ -459,7 +459,7 @@ test('dossier: Vai a non cambia il permalink e porta la sezione sotto la testata
   await nav.getByRole('button',{name:/Ospitalità/}).click();
   expect(page.url()).toBe(original);
   const top=await page.locator('#cb-refuge-stay').evaluate(el=>el.getBoundingClientRect().top);
-  const header=0; // mobile shell has a single document scroll; nav is floating
+  const header=await page.locator('.cbv1-rail__categories').evaluate(el=>el.getBoundingClientRect().height);
   expect(top).toBeGreaterThanOrEqual(header-2);
   expect(top).toBeLessThan(header+60);
   await nav.getByRole('button',{name:/Mappa/}).click();
@@ -524,7 +524,7 @@ test('scheda rifugio: profilo completo CAI, mappa non ridimensionata e sezioni n
   await nav.getByRole('button',{name:/Ospitalità/}).click();
   expect(page.url()).toBe(original);
   const top=await page.locator('#cb-refuge-stay').evaluate(el=>el.getBoundingClientRect().top);
-  const header=0; // mobile shell has a single document scroll; nav is floating
+  const header=await page.locator('.cbv1-rail__categories').evaluate(el=>el.getBoundingClientRect().height);
   expect(top).toBeGreaterThanOrEqual(header-4);
   expect(top).toBeLessThan(header+80);
   for(const width of [320,390,768,1280]){
