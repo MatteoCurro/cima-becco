@@ -321,6 +321,7 @@ export function ClimbingCuratedPage(){
     })),
   ];
   if (v1Enabled && !selected && !communitySelected && !requestedCommunity) return (
+    <>
     <ClimbingIndexV1
       items={v1Items} totalFiltered={filteredSites.length + communityVisible.length}
       filters={filterToolbar}
@@ -356,6 +357,8 @@ export function ClimbingCuratedPage(){
         }}
         height="100%" caption="Posizioni documentate delle falesie, non accessi verificati"/>}
     />
+    {communityAuthOpen && <AuthModal onClose={() => setCommunityAuthOpen(false)}/>}
+    </>
   );
   if(selected)return <div className="cb-curated-page"><SiteHeader sticky/>
     <ExploreNavigation active="falesie"/>
