@@ -1,8 +1,7 @@
 import type { ReactNode } from 'react';
-import { AtlasShell } from './AtlasShell';
+import { DossierPageShell } from './DossierPageShell';
 import { DossierTemplate, type DossierSection, type DossierLink } from './DossierTemplate';
 import { OrganizationFeed, type OrganizationFeedItem } from './OrganizationFeed';
-import { V1Brand, V1Categories, V1FloatingNavigation } from './V1Navigation';
 
 /**
  * Un solo dossier per sezioni CAI e palestre.
@@ -31,14 +30,10 @@ export function OrganizationTemplate({
 }: OrganizationTemplateProps) {
   const sectionName = kind === 'cai' ? 'SEZIONE CAI' : 'PALESTRA DI ARRAMPICATA';
   return (
-    <AtlasShell
-      layout="balanced"
-      brand={<V1Brand />}
-      categories={<V1Categories active={kind === 'cai' ? 'sezioni-cai' : 'palestre'} />}
-      floatingNavigation={<V1FloatingNavigation />}
-      railHeading={indexHref ? <a className="cbv1-org__back" href={indexHref}>
-        <span aria-hidden="true">←</span> {indexLabel ?? 'Torna all’indice'}
-      </a> : undefined}
+    <DossierPageShell
+      category={kind === 'cai' ? 'sezioni-cai' : 'palestre'}
+      backHref={indexHref}
+      backLabel={indexLabel ?? 'Torna all’indice'}
       stage={mediaStage ?? <div className="cbv1-org__stage-fallback">
         <span className="cbv1-org__stage-label">{sectionName} / CIMA BECCO</span>
         <strong>{title}</strong>
@@ -66,6 +61,6 @@ export function OrganizationTemplate({
         related={related}
       />
       {sourceLinks && <div className="cbv1-org__sources">{sourceLinks}</div>}
-    </AtlasShell>
+    </DossierPageShell>
   );
 }

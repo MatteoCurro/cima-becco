@@ -1,0 +1,36 @@
+import type { ReactNode } from 'react';
+import type { ExploreKind } from '../lib/exploreNavigation';
+import { AtlasShell } from './AtlasShell';
+import { V1Brand, V1Categories, V1FloatingNavigation } from './V1Navigation';
+
+/**
+ * Unica cornice dei dossier V1: CAI, falesie e futuri adapter geografici.
+ * I dati e le interazioni appartengono agli adapter; qui soltanto struttura.
+ * La foto-topo puo' essere piu' alta della finestra: lo stage ha uno scroll
+ * indipendente sul desktop, ma non viene tagliato sul telefono.
+ */
+export function DossierPageShell({
+  category, stage, children, backHref, backLabel, stageLabel, railLabel,
+}: {
+  category: ExploreKind;
+  stage: ReactNode;
+  children: ReactNode;
+  backHref?: string;
+  backLabel?: string;
+  stageLabel?: string;
+  railLabel?: string;
+}) {
+  return <AtlasShell
+    layout="balanced"
+    className="cbv1-dossier-shell"
+    brand={<V1Brand />}
+    categories={<V1Categories active={category} />}
+    floatingNavigation={<V1FloatingNavigation />}
+    railHeading={backHref ? <a className="cbv1-dossier__back" href={backHref}>
+      <span aria-hidden="true">←</span> {backLabel ?? 'Torna all’indice'}
+    </a> : undefined}
+    stage={stage}
+    stageLabel={stageLabel ?? 'Foto, topo o posizione verificata'}
+    railLabel={railLabel ?? 'Dossier e informazioni'}
+  >{children}</AtlasShell>;
+}

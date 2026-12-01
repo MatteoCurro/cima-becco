@@ -252,3 +252,15 @@ Ogni passo si chiude con: codice sul branch, file interessati, prova su dati rea
 - [x] La colonna fotografica conserva `ClimbingPhotoTopos` esistente, le linee OSM riviste, il selettore multi-foto e l'editor community; se la foto non è disponibile resta la mappa con provenienza verificata. Non si aggiungono immagini, linee o coordinate.
 - [x] E2E Chromium/WebKit previsto nella suite climbing classica (dossier V1 a 390/1440, immagine verificata prioritaria, H1 singolo, sezione dati e rollback classico); nuovi PNG dedicati nello stesso artifact.
 - [ ] **Nuovo gate:** l'ultimo commit deve superare la CI prima di considerare questa tranche validata. Il dossier completo conserva momentaneamente il `DetailLayout` comune con la propria colonna laterale: la successiva tranche riconcilia la shell interna, senza spezzare editor, storico e schede correlate.
+
+
+### Tranche 14 — macro-lotto A, shell dossier realmente condivisa (1/12/2026)
+
+- [x] Baseline c2b95f3483: [CI 46698829568](https://github.com/MatteoCurro/cima-becco/actions/runs/46698829568) **SUCCESS** su core, classic, V1 Chromium/WebKit e aggregatore `verify`; sicurezza separata verde.
+- [x] Branch di integrazione `work/cimabecco-v1-macro-a-20261201` senza PR: preparazione di piu' cambi coerenti prima di un singolo push sulla PR #252, riducendo i 22 workflow PR attivati per commit. Non interrompe gli importer pianificati.
+- [x] `DossierPageShell` usa la stessa `AtlasShell` 50/50 per organizzazioni CAI e falesie; un solo brand, menu fullscreen, ritorno all'indice, token e scroll. `DossierTemplate` rimane il solo owner dell'hero.
+- [x] La stessa istanza React del contenuto e della colonna foto-topo e' riusata dalle due varianti V1/classic della falesia, senza clonare mappe, editor, ID o dati. Classic conserva `DetailLayout`.
+- [x] Test E2E esteso con assert shell V1 unica, colonna foto-topo presente, ritorno all'indice e assenza di doppio `DetailLayout`. Da verificare nella CI del lotto finale.
+- [ ] Effettuare review visuale su carta e topografia con token Mapbox reale dall'origine autorizzata; il workflow manuale `mapbox_qa=true` resta specifico a questo collaudo.
+- [ ] Completare gli adapter degli altri dossier geografici e ottimizzare i workflow importatori `pull_request` solo dopo audit per ciascun dominio; non disabilitare controlli necessari con ignore generici.
+- [ ] Gate per avanzamento PR: CI completa sul commit consolidato (core, WebKit/Chromium, classic) e screenshot mobile/desktop. Nessun merge/deploy su `main` prima del superamento.

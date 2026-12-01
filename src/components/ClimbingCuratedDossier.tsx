@@ -1,6 +1,7 @@
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {DetailLayout,DetailMetrics,DetailFacts,DetailSectionHeading} from './DetailPrimitives';
 import {DossierTemplate} from '../cimabecco-v1/DossierTemplate';
+import {DossierPageShell} from '../cimabecco-v1/DossierPageShell';
 import {DetailJumpNav} from './DetailJumpNav';
 import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
 import {ClimbingPhotoTopos} from './ClimbingPhotoTopos';
@@ -434,11 +435,10 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
       ...(sectors.length?[{label:'Settori',value:fmt(sectors.length)}]:[]),
       ...(routes.some(r=>r.gradeReported)?[{label:'Vie con grado',value:fmt(routes.filter(r=>r.gradeReported).length)}]:[]),
     ]}/>:null;
-  return <div className="cb-climb-dossier-g1">
-    <DetailLayout backHref="/falesie/" backLabel="Tutte le falesie"
-      sidebarLabel={'Mappa e topo di '+selected.name}
-      className="cb-climb-detail-layout"
-      sidebar={<div className="cb-climb-map-column" id="cb-climb-map" ref={sidebarRef}>
+  // V1 e classic condividono esattamente lo stesso stage e corpo dati.
+  // Cambia solo il contenitore: uno split responsive, nessun editor duplicato.
+  const dossierStage=(
+    <div className="cb-climb-map-column" id="cb-climb-map" ref={sidebarRef}>
         {photoTopos.length>0&&<div className="cb-climb-sidebar-header">
           <span className="cb-climb-label">FALESIA / VIE SULLA ROCCIA</span>
           <strong>{fmt(photoRouteCount)} linee tracciate sulle fotografie</strong>
@@ -490,7 +490,9 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
                 ' il punto del sito non equivale alla posizione di ogni via.'}
               {' '}Settori e vie senza coordinate individuali si consultano attraverso elenco e topo fotografici.</p>
           </section>}
-      </div>}>
+      </div>
+  );
+  const dossierContent=(<>
       <nav className="cb-climb-trail" aria-label="Percorso">
         <a href="/falesie/">Falesie</a>
         {site&&site.id!==selected.id&&<span> / <a href={links.byRecord.get(site.id)?.path}>{site.name}</a></span>}
@@ -705,7 +707,19 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
       <p className="cb-climb-detail-credits">Gradi e valori sono dati descrittivi, non verifiche della sicurezza.
         Fotografie con licenza controllata e altre fonti sono raccolte in
         {' '}<a href="/fonti-e-crediti/">Fonti e crediti</a>.</p>
-    </DetailLayout>
+  </>);
+  return <div className="cb-climb-dossier-g1">
+    {v1Design?
+      <DossierPageShell category="falesie" backHref="/falesie/" backLabel="Tutte le falesie"
+        stage={dossierStage} stageLabel={'Mappa e topo di '+selected.name}
+        railLabel={'Dossier e vie di '+selected.name}>
+        {dossierContent}
+      </DossierPageShell>:
+      <DetailLayout backHref="/falesie/" backLabel="Tutte le falesie"
+        sidebarLabel={'Mappa e topo di '+selected.name}
+        className="cb-climb-detail-layout" sidebar={dossierStage}>
+        {dossierContent}
+      </DetailLayout>}
     {authOpen&&<AuthModal onClose={()=>setAuthOpen(false)}/>}
   </div>;
 }

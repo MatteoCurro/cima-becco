@@ -99,6 +99,11 @@ for(const width of [390,1440]){
     await page.goto(get(siteId!)+'?design=cimabecco-v1');
     const hero=page.locator('.cb-climb-dossier-hero');
     await expect(hero).toBeVisible();
+    const shell=page.locator('.cbv1-dossier-shell');
+    await expect(shell).toHaveCount(1);
+    await expect(shell.locator('.cbv1-stage .cb-climb-map-column')).toHaveCount(1);
+    await expect(shell.getByRole('link',{name:/Tutte le falesie/})).toBeVisible();
+    await expect(page.locator('.cb-location-body')).toHaveCount(0);
     await expect(hero.locator('.cbv1-dossier')).toHaveCount(1);
     await expect(hero.locator('.cbv1-dossier__title')).toHaveText(name);
     await expect(hero.locator('h1')).toHaveCount(1);
