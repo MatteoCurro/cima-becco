@@ -103,7 +103,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: cimabecco-v1-cartography-qa
-          path: build/cimabecco-v1/*.png
+          path: build/cimabecco-v1/*
           if-no-files-found: ignore
           retention-days: 7
       - name: Keep climbing visual QA screenshots for review
