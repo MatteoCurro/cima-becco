@@ -327,7 +327,7 @@ function MapApp() {
   const [filters, setFilters] = useState<VenueFilters>(NO_FILTERS);
   const [mode, setMode] = useState<BrowseMode>(() =>
     document.documentElement.classList.contains('cb-cimabecco-v1') &&
-      window.location.pathname.replace(/\\/$/,'').endsWith('/cime') ?
+      window.location.pathname.replace(/\/$/,'').endsWith('/cime') ?
       'climbs':initialMapMode(window.location.hash,lastMapMode(),isRouteDetail),
   );
   const [routeFilters, setRouteFilters] = useState<RouteFilters>(NO_ROUTE_FILTERS);
