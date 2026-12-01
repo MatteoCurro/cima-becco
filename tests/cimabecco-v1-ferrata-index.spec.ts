@@ -46,9 +46,11 @@ test.describe('CimaBecco V1 · un solo indice ferrate per G2 verificati e G0 Cor
     await page.goto('/ferrate/?design=cimabecco-v1');
     const select=page.locator('.cbv1-rail__filters select').first();
     await expect(select).toBeVisible();
-    const available=await select.locator('option:not([value=""])').all();
-    expect(available.length).toBeGreaterThan(0);
-    const value=await available[0].getAttribute('value');
+    // The verified G2 grade options are populated by async catalog fetches.
+    // WebKit can paint the select before the data arrives: await a REAL option.
+    const options=select.locator('option:not([value=""])');
+    await expect.poll(()=>options.count(),{timeout:30_000}).toBeGreaterThan(0);
+    const value=await options.first().getAttribute('value');
     expect(value).toBeTruthy();
     await select.selectOption(value!);
     await expect(page.locator('.cbv1-row__eyebrow',{hasText:'DOCUMENTO CORTINA · G0'})).toHaveCount(0);
