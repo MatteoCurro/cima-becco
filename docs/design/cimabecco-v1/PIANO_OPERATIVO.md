@@ -63,13 +63,32 @@ Passare dai laboratori approvati a un **unico sistema di template React** per l'
 - [ ] L'indice della palestra potrà condividere il template, ma solo dopo disponibilità del catalogo verificato e delle autorizzazioni gestore.
 
 ## Riconciliazione funzionale PR #251 (necessaria prima del rilascio)
-La PR precedente è ancora **draft e non mergeabile** rispetto a `main`; non inglobare il CSS delle vecchie varianti visive in CimaBecco V1. Il confronto codice indica modifiche condivise a `AlpineAtlasMap`, `ClimbingCuratedPage`, `CaiOrganizationsPage`, `src/main.tsx` e alle Actions; un merge cieco causerebbe regressioni.
+La PR precedente è ancora **draft e indipendente** rispetto a CimaBecco V1; lo stato di mergeabilità può cambiare e non costituisce approvazione. Non inglobare il CSS delle vecchie varianti visive in CimaBecco V1. Il confronto codice indica modifiche condivise a `AlpineAtlasMap`, `ClimbingCuratedPage`, `CaiOrganizationsPage`, `src/main.tsx` e alle Actions; un merge cieco causerebbe regressioni.
 
 1. Ricuperare separatamente il **comportamento cartografico** di `terrainCamera.ts` e la gestione delle quote di `mountainBasemap.ts` (curve reali `ele`, provider e fallback), con nuova nomenclatura CimaBecco V1.
 2. Integrare nel solo `AlpineAtlasMap` finale le funzionalità di camera 2D/3D, DEM opzionale e preview cliccabili; preservare `highlightedPlaceSlug` di questa tranche e l'highlight naturale/falesie.
 3. Recuperare `MapView.tsx` per gli indici sentieri/cime senza copiare la CSS `terraFormaInternal.css` o montare nuovi provider.
 4. Verificare su veri luoghi foto, quota, 3D e marker; confrontare screenshot WebKit/mobile e ripetere la CI. Soltanto dopo riconciliare il resto della PR #251 e chiarire il suo stato.
 5. Le modifiche storiche al branding della PR #251 sono superate: **nome pubblico e nuovi componenti = CimaBecco V1**.
+
+## Tranche 5 — recupero cartografico selettivo dalla PR #251 (1/12/2026)
+
+**Regola:** recuperare *funzioni*, non stili delle vecchie proposte, e non fare merge/cherry-pick integrali di una PR concorrente.
+
+- [x] Confermata la baseline della PR #252: [Validate UI and alpine data #46631002650](https://github.com/MatteoCurro/cima-becco/actions/runs/46631002650) **success**, inclusi Chromium/WebKit.
+- [x] **Step 1:** portato `src/map/terrainCamera.ts` con test `terrainCamera.test.ts`; il risultato è un punteggio euristico DEM, non clearance fisica misurata. Fallback a bearing corrente se dati DEM insufficienti/non finiti.
+- [x] **Step 1:** riconciliati `src/map/mountainBasemap.ts` e `src/map/constants.ts`: controlli provider MapLibre unici, token `pk.` obbligatorio per Mapbox, OpenFreeMap/OpenTopoMap-R di fallback, curve vere Mapbox Terrain v2 `contour.ele` attive solo in V1 con cartografia topo. Nessuna quota sintetica.
+- [x] **Step 2:** `AlpineAtlasMap` ha `presentation=index|home|detail`; indici 2D con nord in alto, DEM opzionale per home/dossier, controllo reversibile 2D; selezione camera da DEM solo sul dossier e solo con dati disponibili. Conservati `cbv1-alpine-hover`, marker settori/falesie, GPX, acqua e layer originali.
+- [x] **Step 2:** popup documentato su punto e GPX della home soltanto con href **interno** verificato. Nessuna navigazione istantanea in V1 o costruzione di linee da pin. Il tema classic mantiene la navigazione e l'inquadratura originale.
+- [x] **Step 3:** portata la cartografia light nella mappa `src/map/MapView.tsx` usata dagli indici sentieri; stessa scelta provider, nord in alto e 2D senza cambiare la logica di ricerca/routing.
+- [x] **Step 3:** `AlpineAtlasPage.tsx` usa il 3D opzionale solo su dossier di luoghi/tappe/trekking quando è attiva la preview V1; il classic resta 2D. La home usa `presentation=home` e continua a consumare il feed territoriale/GPX esistente.
+- [x] **Step 4 — test predisposti:** `tests/cimabecco-v1-cartography.spec.ts` (390/1440, index 2D, home 3D condizionato al token, dossier reale, classic, WebKit/Chromium) e snapshot QA come artifact `cimabecco-v1-cartography-qa`; plus `terrainCamera.test.ts` nel Vitest corrente.
+- [x] Norme permanenti aggiornate in `docs/MODELLO_METADATI_E_LAYOUT.md` e `SPECIFICA_UI.md`.
+- [ ] **Gate non superato fino al verde dell'ultima CI:** controllare typecheck, unit, build/SEO e browser V1 + regressione generale; verificare artefatti screenshot e disponibilità di tile esterne. I test automatizzati non sostituiscono il controllo visivo della resa reale delle isoipse con token pubblico.
+- [ ] **Confronto finale PR #251**: restano da valutare separatamente gli adapter dei restanti indici e CSS non migrato; solo allora chiudere/rendere superseded la vecchia PR. La PR #252 resta draft, senza deploy.
+- [ ] **Fine progetto**, oltre questa tranche: template unico per sentieri/ferrate/cime/laghi/trekking, dossier arrampicata/topo e home/3D visivamente approvati, profili/community con privacy verificata.
+
+**Conferma esterna delle proprietà della sorgente:** [Mapbox Terrain v2](https://docs.mapbox.com/data/tilesets/reference/mapbox-terrain-v2/), [MapLibre Map API](https://maplibre.org/maplibre-gl-js/docs/API/classes/Map/). Mapbox resta provider opzionale soggetto a token, diritti e disponibilità della rete.
 
 ## Step 3 — Dossier dei luoghi e arrampicata (P0)
 - [ ] `DossierTemplate` e moduli facts/media/related, mai una nuova pagina ad hoc per categoria.
