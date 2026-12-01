@@ -179,6 +179,7 @@ function ProfileV1({ organization }: { organization: CaiOrganization }) {
   ].filter(link => /^https:\/\//.test(link.url));
   return <OrganizationTemplate
     kind="cai" title={organization.displayName}
+    indexHref={SECTION_BASE} indexLabel="Tutte le sezioni CAI"
     summary={organization.description || 'Sezione verificata nell’Atlante Cima Becco. I contenuti della bacheca provengono dalle fonti ufficiali.'}
     logo={logo && <img className="cbv1-org__logo" src={logo.url}
       alt={'Stemma documentato della ' + organization.displayName} />}
