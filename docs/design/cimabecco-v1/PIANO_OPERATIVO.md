@@ -103,6 +103,17 @@ La PR precedente è ancora **draft e indipendente** rispetto a CimaBecco V1; lo 
 - [ ] **Mapbox online QA** da origin consentita, con confronto screenshot delle isoipse e dei rilievi 3D: impedire false dichiarazioni di visibilità finché il token non è configurato.
 - [ ] **Passi successivi:** laghi (G0/G1/G2 separati), sentieri con geometrie GPX originali, cime e trekking/Alte Vie; falesie dossier/topo, home e profili da rifinire. Niente nuovi importatori o merge paralleli.
 
+## Tranche 6B — QA visiva reale e correzioni di regressioni
+- [x] Ispezionati gli screenshot prodotti dalla CI precedente con `cimabecco-v1-cartography-qa`: mappa vuota nelle catture premature, menu flottante troppo ingombrante e home V1 priva del focus.
+- [x] Risolta la sovrapposizione fra `SiteHeader` flottante, CSS legacy da 89px e controlli `TOPO/SAT`: `src/cimabecco-v1/cimabecco-v1.css` usa uno scope più specifico e posiziona le toolbar fuori dall'area del trigger. Nessun nuovo menu aggiunto.
+- [x] Identificata causa verificabile del focus mancante nei test: `home-editorial-v1.json` è prodotto in **`dist/data/` dopo `vite build`**, mentre l'E2E V1 avviava il **dev server** privo di tale asset. `.github/workflows/review-ui.yml` usa ora `CB_HOME_PREVIEW=1` per tutta la suite V1; le regressioni legacy continuano a usare dev server. Nessun feed inventato né pubblicazione del duplicato in `public`.
+- [x] E2E della home adesso carica realmente la proiezione compilata (`policy=published-source-only`, territori non vuoti) ed esige almeno una riga di focus documentato.
+- [x] E2E MapLibre attende lo stato sorgente (`data-cbv1-contours`) prima dello screenshot: un canvas DOM esistente **non** basta a dimostrare che la mappa è stata caricata.
+- [x] Test geometrico a 390/1440 per trigger Esplora compatto e **non sovrapposto** ai comandi cartografici.
+- [x] Diagnostica HTTP di base nella cartella screenshots QA: hostname, path e status richieste tile; mai query param o valore `pk.` nel report.
+- [ ] **Gate:** confermare nuovamente tutti i test dopo il cambio del server E2E, ispezionare screenshot aggiornati e file `tiles-*.json`. Bloccare pubblicazione se il motore cartografico non renderizza sul target, senza sostituire i tile con immagini inventate.
+- [ ] **Gate Mapbox:** la variabile GitHub deve essere impostata via interfaccia dell'utente; `mapbox_qa=true` da run manuale e prova finale dall'origine approvata. Non dichiarare attiva la sorgente fino a quel controllo.
+
 ## Step 3 — Dossier dei luoghi e arrampicata (P0)
 - [ ] `DossierTemplate` e moduli facts/media/related, mai una nuova pagina ad hoc per categoria.
 - [ ] Falesie: stessa foto-topo versionata in lettura/editing; marker settore/via, linee selezionabili e tooltip accessibili; wizard in step e proposta moderata/storico.
