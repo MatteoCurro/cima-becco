@@ -288,6 +288,13 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
     map.on('load',()=>{
       if(mapRef.current!==map)return;
       installMountainBasemap(map,initialBasemap,initialProvider);
+      // Read-only QA metadata: whether real Terrain v2 contour source exists.
+      // Presence is NOT proof that the remote tiles were downloaded successfully.
+      if(v1){
+        map.getContainer().dataset.cbv1Contours=
+          map.getLayer('cbv1-contours')?'installed':'unavailable';
+        map.getContainer().dataset.cbv1MapboxPublicToken=hasMapboxTiles?'configured':'missing';
+      }
       addAlpinePlaceLayers(map,places,{kind,onSelect:(place)=>onSelectRef.current?.(place),getPlace:(slug)=>placesRef.current.find(p=>p.slug===slug)});
       // V1 only: separate unclustered halo; the classic map has no extra layers.
       // Hover on rows never calls fitBounds/easeTo or reinitializes MapLibre.
@@ -752,6 +759,10 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
   useEffect(()=>{
     const map=mapRef.current;if(!map||!ready)return;
     setMountainTerrain(map,activePitch>0);
+    if(v1){
+      map.getContainer().dataset.cbv1Terrain=
+        activePitch>0&&Boolean(map.getTerrain())?'enabled':'off';
+    }
     if(Math.abs(map.getPitch()-activePitch)<.25)return;
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     map.easeTo({pitch:activePitch,bearing:presentation==='index'?0:map.getBearing(),
