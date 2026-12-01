@@ -695,7 +695,9 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
     if(!markerRef.current){
       const pin=document.createElement('span');
       pin.className='cb-atlas-selected-pin';
-      markerRef.current=new Marker({element:pin,anchor:'bottom'}).setLngLat(coords).addTo(map);
+      markerRef.current=new Marker({element:pin,anchor:'bottom',
+        ...(v1&&presentation==='detail'?{opacityWhenCovered:0.94}:{})})
+        .setLngLat(coords).addTo(map);
     }else{
       markerRef.current.setLngLat(coords);
     }
