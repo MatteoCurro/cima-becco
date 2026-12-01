@@ -140,5 +140,3 @@ test.describe('CimaBecco V1 · trekking documentati e GPX delle singole tappe',(
     await expect(page.locator('.cb-atlas-trek').first()).toBeVisible({timeout:35_000});
   });
 });
-
-});

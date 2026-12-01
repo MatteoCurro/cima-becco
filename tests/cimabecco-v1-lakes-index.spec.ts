@@ -133,5 +133,3 @@ test.describe('CimaBecco V1 — un unico indice laghi senza inventare equivalenz
     await expect(page.locator('.cb-lake-census-list')).toBeVisible({timeout:30_000});
   });
 });
-
-});

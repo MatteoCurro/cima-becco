@@ -96,5 +96,3 @@ test.describe('CimaBecco V1 · un solo indice ferrate per G2 verificati e G0 Cor
     await expect(page.locator('.cb-ferrata-catalogue .cb-ferrata-filters')).toBeVisible();
   });
 });
-
-});
