@@ -10,7 +10,7 @@ import { V1Brand, V1Categories, V1FloatingNavigation } from './V1Navigation';
  * indipendente sul desktop, ma non viene tagliato sul telefono.
  */
 export function DossierPageShell({
-  category, stage, children, backHref, backLabel, stageLabel, railLabel,
+  category, stage, children, backHref, backLabel, stageLabel, railLabel, scrollStage = false,
 }: {
   category: ExploreKind;
   stage: ReactNode;
@@ -19,10 +19,11 @@ export function DossierPageShell({
   backLabel?: string;
   stageLabel?: string;
   railLabel?: string;
+  scrollStage?: boolean;
 }) {
   return <AtlasShell
     layout="balanced"
-    className="cbv1-dossier-shell"
+    className={scrollStage ? "cbv1-dossier-shell cbv1-dossier-shell--scroll-stage" : "cbv1-dossier-shell"}
     brand={<V1Brand />}
     categories={<V1Categories active={category} />}
     floatingNavigation={<V1FloatingNavigation />}

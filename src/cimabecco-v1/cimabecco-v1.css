@@ -746,11 +746,11 @@ html.cb-cimabecco-v1 .cbv1-summit-shell .maplibregl-ctrl-top-right {
 
 /* Dossier geografici: una sola shell con stage scrollabile desktop.
    Sul telefono le foto complete scorrono nel documento, senza tagli. */
-.cbv1-dossier-shell .cbv1-stage__media { overflow-y: auto; overscroll-behavior: contain; }
-.cbv1-dossier-shell .cbv1-stage__media > * { height: auto; min-height: 100%; }
-.cbv1-dossier-shell .cb-climb-dossier-cover { max-width: 100%; }
+.cbv1-dossier-shell--scroll-stage .cbv1-stage__media { overflow-y: auto; overscroll-behavior: contain; }
+.cbv1-dossier-shell--scroll-stage .cbv1-stage__media > * { height: auto; min-height: 100%; }
+.cbv1-dossier-shell--scroll-stage .cb-climb-dossier-cover { max-width: 100%; }
 @media (max-width: 730px) {
-  .cbv1-dossier-shell .cbv1-stage { height: auto; min-height: 330px; overflow: visible; }
-  .cbv1-dossier-shell .cbv1-stage__media { overflow: visible; height: auto; }
-  .cbv1-dossier-shell .cbv1-stage__media > * { min-height: 0; }
+  .cbv1-dossier-shell--scroll-stage .cbv1-stage { height: auto; min-height: 330px; overflow: visible; }
+  .cbv1-dossier-shell--scroll-stage .cbv1-stage__media { overflow: visible; height: auto; }
+  .cbv1-dossier-shell--scroll-stage .cbv1-stage__media > * { min-height: 0; }
 }

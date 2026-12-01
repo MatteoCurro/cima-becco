@@ -710,7 +710,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
   </>);
   return <div className="cb-climb-dossier-g1">
     {v1Design?
-      <DossierPageShell category="falesie" backHref="/falesie/" backLabel="Tutte le falesie"
+      <DossierPageShell category="falesie" scrollStage backHref="/falesie/" backLabel="Tutte le falesie"
         stage={dossierStage} stageLabel={'Mappa e topo di '+selected.name}
         railLabel={'Dossier e vie di '+selected.name}>
         {dossierContent}
