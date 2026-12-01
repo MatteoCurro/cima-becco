@@ -123,8 +123,22 @@ La PR precedente è ancora **draft e indipendente** rispetto a CimaBecco V1; lo 
 - [x] URL G2 canonici, preview G1 noindex e G0 solo fonte. Per i **65 G0 senza pagina** la riga fornisce un pulsante semantico *evidenzia perimetro* anziché un permalink inventato. `IndexResultRow` ora supporta la stessa grammatica visiva con un'azione del pulsante accessibile.
 - [x] Dossier laghi G1/G2 con 3D opzionale solo in V1 con DEM autorizzato; G0 rimane censimento 2D.
 - [x] Test `tests/cimabecco-v1-lakes-index.spec.ts` per cataloghi reali a 390/1440, G0/G1/G2, coordinate, ricerca/ordinamento, mappa persistente e rollback, più screenshot CI.
-- [ ] **Nuovo gate:** verificare la CI dell'ultimo commit e valutare gli screenshot laghi prima di proseguire con sentieri, cime o trekking.
+- [x] Gate laghi: run 46652380496 verde. Screenshot esaminati; restano rifiniture mobile e verifica tile Mapbox da origine autorizzata, separata dai test localhost.
 - [ ] Riconciliare la PR #251 a valle del confronto finale; nessun merge in produzione automatico.
+
+## Tranche 8 — indice sentieri/GPX sullo stesso tema (1/12/2026)
+
+- [x] Tranche 7 conclusa: run [46652380496](https://github.com/MatteoCurro/cima-becco/actions/runs/46652380496) **success**, con test laghi Chromium/WebKit, build, SEO e QA mobile/desktop.
+- [x] Ispezionati gli screenshot laghi 1440/390: poligoni G0/G1/G2 visibili e reale mappa OpenTopoMap. In Chromium parte dei tile è arrivata dopo la cattura o è stata annullata durante i cambi camera; WebKit mostra risposte 200 e alcune cancellazioni di navigazione. Non sostituire i tile con immagini inventate né dichiarare un errore Mapbox senza prova dall'origine consentita.
+- [x] Riusato il **solo `MapApp`** come controller per ricerca, fonte GPX, eventi di hover, pianificazione e selezione delle schede; `MapView` viene istanziato **una volta** in V1 oppure in classic.
+- [x] `RoutesIndexV1` usa `AtlasShell`, `IndexTemplate` e `IndexResultRow` degli altri indici, con tracciati/thumbnail `RouteThumb`, bookmark, download GPX e dati di fonte.
+- [x] `RouteFilterControls` estratto da `FilterBar`: una sola logica esistente per categoria, range dislivello/distanza/durata, preferiti/locali; montata nella toolbar classica o nel rail V1, senza duplicazione.
+- [x] GPX curati mantengono l'URL `routeHref`/permalink statico; community/local usano il controller originale, senza falsi URL. Tipologie `ferrata/attrezzato` inferite dal nome sono marcate *da verificare*; nessuna via OSM/SAT/PAT G0 è promossa a percorso navigabile o grado CAI.
+- [x] `MapView` conserva la geometria tracciata e il collegamento lista-hover; la nuova shell gestisce la vista espansa su azione esplicita, senza reframe a ogni hover.
+- [x] `tests/cimabecco-v1-routes-index.spec.ts` aggiunto a `review-ui.yml`: veri percorsi, ricerca, filtri, mappa persistente, 390/1440, Chromium/WebKit, rollback classic, screenshot V1.
+- [ ] **Gate:** verificare la prima CI completa di questa tranche; correggere typecheck/browser regressions prima di cime o trekking. Ispezionare gli screenshot e controllare i widget MapLibre su mobile.
+- [ ] **Residuo grafico:** ripulire i filtri mobile e i vecchi override dopo confronto e conferma della resa su contenuti veri.
+- [ ] **Step successivo:** indice cime con stesso template e coordinate documentate; poi trekking/Alte Vie, tappe e dossier topo.
 
 ## Step 3 — Dossier dei luoghi e arrampicata (P0)
 - [ ] `DossierTemplate` e moduli facts/media/related, mai una nuova pagina ad hoc per categoria.
