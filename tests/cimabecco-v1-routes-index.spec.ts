@@ -37,6 +37,11 @@ test.describe('CimaBecco V1 · indice sentieri con unico MapView e GPX originali
       // Keep the existing MapView expand action functional in V1, never a dead icon.
       const expand=shell.getByRole('button',{name:'Expand map'});
       await expect(expand).toBeVisible({timeout:25_000});
+      // Legacy CSS hides this control below 900px; V1 must explicitly restore it.
+      if(width<=730){
+        expect(await expand.evaluate(el=>getComputedStyle(el.closest('.map-expand-ctrl')!).display))
+          .not.toBe('none');
+      }
       await expand.click();
       await expect(shell).toHaveClass(/is-expanded/);
       await expect(map).toHaveAttribute('data-trails-map-instance','stable');
@@ -78,5 +83,12 @@ test.describe('CimaBecco V1 · indice sentieri con unico MapView e GPX originali
     await expect(page.locator('.app.map-page')).toBeVisible({timeout:30_000});
     await expect(page.locator('.map-wrap .map')).toBeVisible({timeout:30_000});
     await expect(page.locator('.map-filters')).toBeVisible();
+    // The classic mobile mode deliberately keeps the legacy Show map/list UI.
+    await page.setViewportSize({width:390,height:850});
+    await expect(page.locator('.view-toggle')).toBeVisible();
+    const classicExpand=page.locator('.map-expand-ctrl');
+    if(await classicExpand.count()){
+      await expect(classicExpand).toBeHidden();
+    }
   });
 });
