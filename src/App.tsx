@@ -1286,6 +1286,8 @@ function MapApp() {
   if(v1SummitIndex)return <SummitsIndexV1
     verified={summitProfiles}
     raw={venues}
+    filtersState={filters}
+    favorites={favorites}
     loaded={Boolean(dataset)}
     sourceReady={summitSourceReady}
     error={summitSourceError}
