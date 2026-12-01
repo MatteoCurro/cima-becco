@@ -10,6 +10,7 @@ import { SiteFooter, SiteHeader } from './SiteChrome';
 import { ExploreNavigation } from './ExploreNavigation';
 import { DetailLayout, DetailFacts, DetailMetrics, DetailSectionHeading } from './DetailPrimitives';
 import { AlpineAtlasMap } from './AlpineAtlasMap';
+import { NaturalPassIndexV1 } from './NaturalPassIndexV1';
 import { AlpineWeatherPanel } from './AlpineWeatherPanel';
 import { AtlasRouteGroup } from './AtlasRouteGroup';
 import { DetailJumpNav } from './DetailJumpNav';
@@ -99,6 +100,7 @@ function PassDetail({feature}: {feature:NaturalPass}){
     sidebar={<section id="cb-pass-map" tabIndex={-1} className="cb-location-side-map">
       <MapContextLabel kicker="CARTOGRAFIA ALPINA" title={feature.name}/>
       <AlpineAtlasMap places={NO_ALPINE_PLACES} kind="borgo"
+        presentation={document.documentElement.classList.contains('cb-cimabecco-v1')?'detail':'index'}
         selectedPoint={{...point,name:feature.name,icon:'◇'}}
         water={water} selectedWaterSlug={waterSlug} onWaterSelect={setWaterSlug}
         routes={routes} height="100%" caption={feature.name}/>
@@ -180,6 +182,7 @@ export function NaturalFeaturePage(){
   const [dataset,setDataset]=useState<NaturalPassDataset>(DATA_EMPTY);
   const [loaded,setLoaded]=useState(false);
   const [query,setQuery]=useState('');
+  const [v1VisibleCount,setV1VisibleCount]=useState(40);
   const [order,setOrder]=useState<'name'|'height'>('name');
   useEffect(()=>{
     let active=true;
@@ -200,6 +203,34 @@ export function NaturalFeaturePage(){
       ?Number(b.facts.elevationM.value)-Number(a.facts.elevationM.value)
       :a.name.localeCompare(b.name,'it')),[features,query,order]);
   usePageTitle((current?current.name:'Passi di montagna')+' · Cima Becco');
+  // Both presentations use the same search/sort controls and verified G2 feed.
+  const filterToolbar=<div className="cbv1-filters">
+             <div className="cb-atlas-toolbar">
+           <label htmlFor="cb-pass-query">CERCA UN PASSO</label>
+           <input id="cb-pass-query" type="search" value={query}
+             onChange={e=>{setQuery(e.target.value);setV1VisibleCount(40);}} placeholder="Nome italiano, tedesco o ladino…"/>
+           <label htmlFor="cb-pass-sort">ORDINA</label>
+           <select id="cb-pass-sort" value={order} onChange={e=>{setOrder(e.target.value as 'name'|'height');setV1VisibleCount(40);}}>
+             <option value="name">Nome</option>
+             <option value="height">Quota più alta</option>
+           </select>
+           <span>{shown.length} valichi verificati</span>
+         </div>
+  </div>;
+  const mapPoints=useMemo(()=>features.map(feature=>({
+    slug:feature.slug,name:feature.name,
+    lat:feature.geo.point.lat,lng:feature.geo.point.lng,subtype:feature.subtype,
+  })),[features]);
+  const v1Enabled=typeof document!=='undefined'&&
+    document.documentElement.classList.contains('cb-cimabecco-v1');
+  if(v1Enabled&&!slug)return <NaturalPassIndexV1
+    items={shown.slice(0,v1VisibleCount)}
+    allPoints={mapPoints} total={shown.length} loaded={loaded}
+    filters={filterToolbar}
+    onLoadMore={v1VisibleCount<shown.length?()=>setV1VisibleCount(n=>n+40):undefined}
+    remaining={Math.max(0,shown.length-v1VisibleCount)}
+  />;
+
   return <div className="cb-atlas-page">
     <SiteHeader sticky/>
     <ExploreNavigation active="passi"/>
@@ -226,17 +257,7 @@ export function NaturalFeaturePage(){
                lat:f.geo.point.lat,lng:f.geo.point.lng,subtype:f.subtype}))}
              height={350} caption="Passi e valichi alpini"/>
          </section>}
-         <div className="cb-atlas-toolbar">
-           <label htmlFor="cb-pass-query">CERCA UN PASSO</label>
-           <input id="cb-pass-query" type="search" value={query}
-             onChange={e=>setQuery(e.target.value)} placeholder="Nome italiano, tedesco o ladino…"/>
-           <label htmlFor="cb-pass-sort">ORDINA</label>
-           <select id="cb-pass-sort" value={order} onChange={e=>setOrder(e.target.value as 'name'|'height')}>
-             <option value="name">Nome</option>
-             <option value="height">Quota più alta</option>
-           </select>
-           <span>{shown.length} valichi verificati</span>
-         </div>
+         {filterToolbar}
          {shown.length>0?<div className="cb-atlas-grid">
            {shown.map((feature,i)=><a className="cb-atlas-card" key={feature.id}
              href={naturalPassUrl(feature.slug)}>
