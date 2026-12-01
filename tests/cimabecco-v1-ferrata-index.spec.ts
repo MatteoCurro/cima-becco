@@ -59,7 +59,7 @@ test.describe('CimaBecco V1 · un solo indice ferrate per G2 verificati e G0 Cor
 
 
   for (const width of [390, 1440]) {
-    test('dossier G2 delle ferrate usa una sola shell V1 e mantiene classic a '+width+'px', async ({page}) => {
+    test('@dossier G2 delle ferrate usa una sola shell V1 e mantiene classic a '+width+'px', async ({page}) => {
       test.setTimeout(100_000);
       await page.setViewportSize({width,height:900});
       await page.goto('/ferrate/?design=cimabecco-v1');

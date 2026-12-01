@@ -293,3 +293,11 @@ Ogni passo si chiude con: codice sul branch, file interessati, prova su dati rea
 - [x] E2E V1 dossier rifugio, bivacco, trekking con rollback, posizione mappa e controllo duplicazioni, integrati nelle suite che il browser runner già esegue. Gate CI ancora da lanciare sul commit del lotto.
 
 - [x] Verificato `homeHref()` reale: i link di categoria dell'Atlante usano `/#rifugi`, `/#bivacchi`, `/#paesi`; il trekking usa `/#atlante/trekking`. Test dei ritorni basati sul router reale, non su URL /rifugi/ presunti.
+
+
+### Tranche 14E — QA V1 parallela per unità funzionali (branch preparatorio)
+
+- [x] Il gate pubblico `verify` mantiene identità stabile e ora richiede **cinque** job verdi: core, indici V1, cartografia V1, dossier V1, classic.
+- [x] `browser-v1` testa home + indici di contenuto; `browser-v1-cartography` testa cime, trekking, DEM/diagnostica; `browser-v1-dossiers` testa esclusivamente le nuove schede marcate `@dossier`.
+- [x] Ogni suite browser usa Chromium/WebKit e una build pubblicata con un solo preview-server per gruppo. Artefatti di errore con nomi diversi; nessun controllo obbligatorio viene disattivato.
+- [ ] La modifica alla CI va verificata in Actions sul commit consolidato. Lo split non certifica automaticamente il rendering del terreno Mapbox sul dominio autorizzato.

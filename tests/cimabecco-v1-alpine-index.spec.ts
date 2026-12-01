@@ -51,7 +51,7 @@ test.describe('CimaBecco V1 — un unico indice sui cataloghi reali', () => {
 
 
   for(const section of sections.slice(0,2)){
-    test(section.hash+': dossier V1 usa un solo stage e ritorno all’indice',async({page})=>{
+    test(section.hash+': @dossier V1 usa un solo stage e ritorno all’indice',async({page})=>{
       test.setTimeout(110_000);
       await page.setViewportSize({width:390,height:850});
       await page.goto('/?design=cimabecco-v1#'+section.hash);

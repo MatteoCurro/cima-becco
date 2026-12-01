@@ -23,15 +23,14 @@ on:
       - main
       - 'refactor/unified-mountain-experience'
 # Cancel obsolete PR attempts: only the newest commit can gate the PR.
-# All three independently running checks are summarized in the legacy 'verify' gate.
+# Five independent checks are summarized in the stable required 'verify' gate.
 concurrency:
   group: ui-review-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read
-# Three independent gates run in parallel. A slow responsive suite can no
-# longer cancel an otherwise valid V1 suite at the old 22-minute job limit.
-# All three jobs MUST succeed before a merge is considered.
+# The five gates run in parallel; the heavy cartography cannot block the lighter
+# index and dossier suites. All five MUST succeed before merging.
 jobs:
   verify-core:
     name: Types, data, unit tests and SEO build
@@ -103,7 +102,7 @@ jobs:
         run: node scripts/check_permalinks.mjs
 
   browser-v1:
-    name: V1 published-preview browser QA (Chromium + WebKit)
+    name: V1 index published-preview QA (Chromium + WebKit)
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
@@ -139,15 +138,13 @@ jobs:
           tests/cimabecco-v1-passi-index.spec.ts
           tests/cimabecco-v1-lakes-index.spec.ts
           tests/cimabecco-v1-routes-index.spec.ts
-          tests/cimabecco-v1-summits-index.spec.ts
-          tests/cimabecco-v1-trekking-index.spec.ts
-          tests/cimabecco-v1-cartography.spec.ts
+          --grep-invert '@dossier'
           --project=chromium --project=webkit
-      - name: Keep CimaBecco V1 cartographic screenshots
+      - name: Keep index screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cimabecco-v1-cartography-qa
+          name: cimabecco-v1-index-qa
           path: build/cimabecco-v1/*
           if-no-files-found: ignore
           retention-days: 7
@@ -155,7 +152,96 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: responsive-failure-v1
+          name: responsive-failure-v1-index
+          path: test-results/
+          retention-days: 7
+
+
+  browser-v1-cartography:
+    name: V1 summits, trekking and terrain browser QA
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build once for published-preview cartography
+        env:
+          VITE_BASE: /
+          VITE_SITE_URL: https://www.cimabecco.it
+          SITE_URL: https://www.cimabecco.it
+          VITE_MAPBOX_ACCESS_TOKEN: ${{ inputs.mapbox_qa && vars.CIMABECCO_MAPBOX_ACCESS_TOKEN || '' }}
+        run: npm run build
+      - name: Install Chromium and WebKit
+        run: npx playwright install --with-deps chromium webkit
+      - name: Terrain, summit and trekking responsive browser QA
+        env:
+          CB_HOME_PREVIEW: '1'
+          CB_CAPTURE_CBV1_CARTO: '1'
+        run: >-
+          npx playwright test
+          tests/cimabecco-v1-summits-index.spec.ts
+          tests/cimabecco-v1-trekking-index.spec.ts
+          tests/cimabecco-v1-cartography.spec.ts
+          --grep-invert '@dossier'
+          --project=chromium --project=webkit
+      - name: Keep cartography screenshots and tile diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cimabecco-v1-cartography-qa
+          path: build/cimabecco-v1/*
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Keep failing browser traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: responsive-failure-v1-cartography
+          path: test-results/
+          retention-days: 7
+
+  browser-v1-dossiers:
+    name: V1 geographic dossiers browser QA
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build once for published-preview dossier QA
+        env:
+          VITE_BASE: /
+          VITE_SITE_URL: https://www.cimabecco.it
+          SITE_URL: https://www.cimabecco.it
+          VITE_MAPBOX_ACCESS_TOKEN: ${{ inputs.mapbox_qa && vars.CIMABECCO_MAPBOX_ACCESS_TOKEN || '' }}
+        run: npm run build
+      - name: Install Chromium and WebKit
+        run: npx playwright install --with-deps chromium webkit
+      - name: Verify G2/G1/G0 dossier adapters, original map and classic rollback
+        env:
+          CB_HOME_PREVIEW: '1'
+        run: >-
+          npx playwright test
+          tests/cimabecco-v1-alpine-index.spec.ts
+          tests/cimabecco-v1-ferrata-index.spec.ts
+          tests/cimabecco-v1-lakes-index.spec.ts
+          tests/cimabecco-v1-trekking-index.spec.ts
+          --grep '@dossier'
+          --project=chromium --project=webkit
+      - name: Keep dossier failure screenshots and traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: responsive-failure-v1-dossiers
           path: test-results/
           retention-days: 7
 
@@ -204,13 +290,11 @@ jobs:
           retention-days: 7
 
 
-  # Keep the original required check identity stable for branch protection.
-  # The job runs even if an upstream gate fails/cancels, and never reports
-  # success unless all three independently running suites succeeded.
+  # Preserve protected 'verify' status; all five gates must pass.
   verify:
     name: verify
     if: always()
-    needs: [verify-core, browser-v1, browser-classic]
+    needs: [verify-core, browser-v1, browser-v1-cartography, browser-v1-dossiers, browser-classic]
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     steps:
@@ -218,9 +302,13 @@ jobs:
         env:
           CORE: ${{ needs.verify-core.result }}
           V1: ${{ needs.browser-v1.result }}
+          MAPS: ${{ needs.browser-v1-cartography.result }}
+          DOSSIERS: ${{ needs.browser-v1-dossiers.result }}
           CLASSIC: ${{ needs.browser-classic.result }}
         run: |
-          echo "Core: $CORE | V1: $V1 | Classic: $CLASSIC"
+          echo "Core: $CORE | V1: $V1 | Cartography: $MAPS | Dossiers: $DOSSIERS | Classic: $CLASSIC"
           test "$CORE" = success
           test "$V1" = success
+          test "$MAPS" = success
+          test "$DOSSIERS" = success
           test "$CLASSIC" = success

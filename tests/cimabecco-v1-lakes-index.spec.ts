@@ -85,7 +85,7 @@ test.describe('CimaBecco V1 — un unico indice laghi senza inventare equivalenz
 
 
   for (const width of [390, 1440]) {
-    test('dossier G2 laghi con mappa autentica, shell unica e rollback a '+width+'px', async ({page}) => {
+    test('@dossier G2 laghi con mappa autentica, shell unica e rollback a '+width+'px', async ({page}) => {
       test.setTimeout(110_000);
       await page.setViewportSize({width,height:900});
       await page.goto('/laghi/?design=cimabecco-v1');
@@ -119,7 +119,7 @@ test.describe('CimaBecco V1 — un unico indice laghi senza inventare equivalenz
     });
   }
 
-  test('la preview documentale G0 conserva perimetro di fonte ma non un punto GPS inventato', async ({page}) => {
+  test('@dossier la preview documentale G0 conserva perimetro di fonte ma non un punto GPS inventato', async ({page}) => {
     await page.goto('/laghi/?design=cimabecco-v1');
     await page.locator('#cb-lake-quality').selectOption('G0');
     const preview=page.locator('a.cbv1-row[href*="/laghi/censiti/"]').first();

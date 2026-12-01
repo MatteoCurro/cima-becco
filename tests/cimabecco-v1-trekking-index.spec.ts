@@ -112,7 +112,7 @@ test.describe('CimaBecco V1 · trekking documentati e GPX delle singole tappe',(
   });
 
 
-  test('dossier trekking V1 riusa la shell e i soli documenti del progetto',async({page})=>{
+  test('@dossier trekking V1 riusa la shell e i soli documenti del progetto',async({page})=>{
     test.setTimeout(110_000);
     await page.goto('/?design=cimabecco-v1#atlante/trekking');
     const row=page.locator('.cbv1-trekking-shell a.cbv1-row').first();
