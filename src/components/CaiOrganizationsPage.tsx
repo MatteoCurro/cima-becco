@@ -187,10 +187,10 @@ function ProfileV1({ organization }: { organization: CaiOrganization }) {
       {region && <span>{region} · </span>}
       <span>{organization.quality.gate} / dati verificati</span>
     </p>}
-    mediaStage={cover && <figure className="cbv1-org__photo">
+    mediaStage={cover ? <figure className="cbv1-org__photo">
       <img src={cover.url} alt={cover.caption || 'Foto documentata di ' + organization.displayName} />
       <figcaption>{cover.caption || organization.displayName} · {cover.author} · {cover.licence}</figcaption>
-    </figure>}
+    </figure> : undefined}
     board={caiBoardToFeed(organization)}
     sections={sections}
     sourceLinks={<><h3>Canali ufficiali</h3>
