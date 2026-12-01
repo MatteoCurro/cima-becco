@@ -125,6 +125,8 @@ interface Props {
   onCameraSettled?:(center:{lat:number;lng:number})=>void;
   /** A list-hover interaction never manufactures a GPS position. */
   highlightedNaturalSlug?:string|null;
+  /** Separate, non-clustered hover halo: changing rows must never move the camera. */
+  highlightedPlaceSlug?:string|null;
   onNaturalSelect?:(place:NaturalMapPoint)=>void;
   /** Bidirectional list/marker focus; purely visual and never changes identity. */
   onNaturalHover?:(slug:string|null)=>void;
@@ -169,7 +171,7 @@ function navigateToFrame(map:MapLibreMap,frame:AtlasCameraFrame,resetZoom=false)
     map.fitBounds(frame.bounds,{padding:frame.padding,maxZoom:frame.maxZoom,duration:400});
   }
 }
-export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,contextualPoints=NO_NATURAL_POINTS,illustrativeRegions=NO_SECTOR_REGIONS,climbingApproaches=NO_CLIMBING_APPROACHES,naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,maxFitNaturalZoom=14,initialPointZoom=13,onNaturalSelect,onNaturalHover,onCoordinatePick,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=NO_WATER,selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap=preferredBasemap(),pitch=0,onCameraSettled,highlightedNaturalSlug=null}:Props) {
+export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,contextualPoints=NO_NATURAL_POINTS,illustrativeRegions=NO_SECTOR_REGIONS,climbingApproaches=NO_CLIMBING_APPROACHES,naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,maxFitNaturalZoom=14,initialPointZoom=13,onNaturalSelect,onNaturalHover,onCoordinatePick,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=NO_WATER,selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap=preferredBasemap(),pitch=0,onCameraSettled,highlightedNaturalSlug=null,highlightedPlaceSlug=null}:Props) {
   const container=useRef<HTMLDivElement>(null);
   const mapRef=useRef<MapLibreMap | null>(null);
   const cameraSettledRef=useRef(onCameraSettled);
@@ -259,6 +261,15 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
       if(mapRef.current!==map)return;
       installMountainBasemap(map,initialBasemap);
       addAlpinePlaceLayers(map,places,{kind,onSelect:(place)=>onSelectRef.current?.(place),getPlace:(slug)=>placesRef.current.find(p=>p.slug===slug)});
+      // A filtered source separate from clustered place markers. On list hover
+      // the halo is visible at any zoom without setStyle, fitBounds or easeTo.
+      map.addSource('cbv1-alpine-hover',{type:'geojson',data:{
+        type:'FeatureCollection',features:[],
+      }});
+      map.addLayer({id:'cbv1-alpine-hover-halo',type:'circle',source:'cbv1-alpine-hover',
+        paint:{'circle-radius':19,'circle-color':'#eb2877','circle-opacity':0.26,
+          'circle-stroke-color':'#173e30','circle-stroke-width':2.8}});
+
       // Same MapLibre source: G2 canonical lake boundaries and strictly
       // map-only G0 agency evidence, visually separated. Not a crosswalk.
       map.addSource('cb-atlas-natural-lakes',{type:'geojson',
@@ -536,6 +547,20 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
     (map.getSource('cb-climbing-approved-approaches') as GeoJSONSource | undefined)
       ?.setData(approvedClimbingApproachesGeoJSON(climbingApproaches));
   },[climbingApproaches,ready]);
+
+  useEffect(()=>{
+    const map=mapRef.current;
+    if(!map||!ready)return;
+    const source=map.getSource('cbv1-alpine-hover') as GeoJSONSource | undefined;
+    if(!source)return;
+    const place=highlightedPlaceSlug
+      ? places.find(p=>p.kind===kind&&p.slug===highlightedPlaceSlug)
+      : undefined;
+    source.setData({type:'FeatureCollection',features:place
+      ? [{type:'Feature',properties:{slug:place.slug},
+          geometry:{type:'Point',coordinates:[place.lng,place.lat]}}]
+      : []});
+  },[highlightedPlaceSlug,places,kind,ready]);
 
   useEffect(()=>{
     const map=mapRef.current;
