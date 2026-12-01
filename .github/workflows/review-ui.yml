@@ -67,6 +67,8 @@ jobs:
         run: npx playwright install --with-deps chromium webkit
       - name: Validate published editorial home in Chromium and WebKit
         run: CB_HOME_PREVIEW=1 npx playwright test tests/home-editorial-preview.spec.ts --project=chromium --project=webkit
+      - name: Validate CimaBecco V1 real climbing index and classic rollback
+        run: npx playwright test tests/cimabecco-v1-index.spec.ts --project=chromium --project=webkit
       # Old G0 source dossier tests target a source-only view retired from public/dist.
       # G1 climbing dossier tests run on the dedicated redesign PR.
       - name: Validate layout in real browser (desktop and mobile)
