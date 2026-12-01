@@ -1,0 +1,63 @@
+/* CimaBecco V1: token e shell ONLY. Nessun CSS per singole tipologie. */
+.cbv1-shell {
+  --cbv1-green: #153e30;
+  --cbv1-green-soft: #315d4a;
+  --cbv1-lime: #e2f49b;
+  --cbv1-pink: #e92a79;
+  --cbv1-surface: #fff;
+  --cbv1-line: #dce5dc;
+  --cbv1-text: #173c30;
+  --cbv1-font-display: 'Archivo', 'Arial Narrow', sans-serif;
+  --cbv1-font-body: 'DM Sans', Arial, sans-serif;
+  color: var(--cbv1-text);
+  background: var(--cbv1-surface);
+  font-family: var(--cbv1-font-body);
+  display: grid;
+  grid-template-columns: minmax(0,39%) minmax(0,61%);
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+.cbv1-shell--balanced { grid-template-columns: minmax(0,50%) minmax(0,50%); }
+.cbv1-rail { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--cbv1-surface); border-right: 1px solid var(--cbv1-line); }
+.cbv1-rail__brand { flex: 0 0 auto; display: flex; align-items: center; padding: 18px clamp(22px,3vw,48px); min-height: 82px; }
+.cbv1-rail__categories { flex: 0 0 auto; padding: 0 clamp(22px,3vw,48px); min-width: 0; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--cbv1-line); }
+.cbv1-rail__categories::-webkit-scrollbar { display: none; }
+.cbv1-rail__scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.cbv1-rail__heading { padding: 20px clamp(22px,3vw,48px) 0; }
+.cbv1-rail__filters { position: sticky; top: 0; z-index: 4; background: var(--cbv1-surface); padding: 12px clamp(22px,3vw,48px); }
+.cbv1-rail__body { padding: 20px clamp(22px,3vw,48px) 38px; min-width: 0; }
+.cbv1-rail__footer { flex: 0 0 auto; padding: 8px clamp(22px,3vw,48px); border-top: 1px solid var(--cbv1-line); }
+.cbv1-stage { position: relative; isolation: isolate; min-height: 0; height: 100%; min-width: 0; overflow: hidden; background: #d1dfd2; }
+.cbv1-stage__media, .cbv1-stage__media > * { width: 100%; height: 100%; min-height: 0; }
+.cbv1-stage__navigation { position: absolute; z-index: 24; top: clamp(16px,2vw,30px); right: clamp(16px,2vw,30px); max-width: calc(100% - 32px); pointer-events: none; }
+.cbv1-stage__navigation > * { pointer-events: auto; }
+.cbv1-stage__controls { position: absolute; z-index: 20; top: 96px; right: clamp(16px,2vw,30px); max-width: calc(100% - 32px); }
+/* Un solo indice, qualunque sia la categoria. Le righe mantengono markup libero. */
+.cbv1-index__heading { margin: 0 0 20px; }
+.cbv1-index__title { font: 900 clamp(42px,4.2vw,78px)/.93 var(--cbv1-font-display); letter-spacing: -.05em; margin: 0 0 16px; overflow-wrap: anywhere; }
+.cbv1-index__description { max-width: 55ch; font: 400 clamp(14px,1.15vw,17px)/1.52 var(--cbv1-font-body); }
+.cbv1-index__count { margin: 24px 0 5px; font-size: 11px; font-weight: 850; letter-spacing: .07em; text-transform: uppercase; }
+.cbv1-index__results { list-style: none; padding: 0; margin: 0; }
+.cbv1-index__result { border-top: 1px solid var(--cbv1-line); }
+.cbv1-index__result:last-child { border-bottom: 1px solid var(--cbv1-line); }
+.cbv1-index__empty { padding: 28px 0; }
+@media (max-width: 980px) {
+  .cbv1-shell--index { grid-template-columns: minmax(0,46%) minmax(0,54%); }
+}
+@media (max-width: 730px) {
+  .cbv1-shell, .cbv1-shell--balanced { display: flex; flex-direction: column; min-height: 100dvh; height: auto; overflow: visible; }
+  .cbv1-stage { order: 0; height: clamp(330px,49dvh,520px); flex: 0 0 auto; }
+  .cbv1-rail { order: 1; min-height: 0; overflow: visible; border-right: none; }
+  .cbv1-rail__brand { display: none; }
+  .cbv1-rail__categories { position: sticky; top: 0; z-index: 15; background: var(--cbv1-surface); padding-inline: 18px; }
+  .cbv1-rail__scroll { overflow: visible; }
+  .cbv1-rail__filters { top: 0; }
+  .cbv1-rail__footer { display: none; }
+  .cbv1-stage__navigation { top: 17px; right: 15px; }
+  .cbv1-stage__controls { top: 74px; right: 15px; }
+  .cbv1-index__title { font-size: clamp(41px,13vw,64px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cbv1-shell *, .cbv1-shell *::before, .cbv1-shell *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
