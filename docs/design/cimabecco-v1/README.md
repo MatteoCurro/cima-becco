@@ -9,11 +9,13 @@
 - **Non pubblicato:** questa cartella non deve essere collegata a sitemap/SEO, né usata per aggirare i gate G0/G1/G2.
 
 ## Laboratori statici (autonomi)
-1. [Ecosistema](labs/01-ecosistema.html): profilo, editing foto-topo, CAI, palestre, agenda, GPX, condivisione.
-2. [Profili, CAI, palestre](labs/02-profili-cai-palestre.html): bilanciamento e contenuti organizzativi.
-3. [Navigazione flottante](labs/03-nav-flottante.html): variante approvata, con il fix copertina→mappa→copertina.
+1. [Indice unico e dossier](labs/00-indice-dossier-design-kit.html): base del design kit, layout e gerarchie.
+2. [Falesie, settori, vie e editor](labs/00-falesie-varianti.html): varianti della scheda più complessa.
+3. [Ecosistema](labs/01-ecosistema.html): profilo, editing foto-topo, CAI, palestre, agenda, GPX, condivisione.
+4. [Profili, CAI, palestre](labs/02-profili-cai-palestre.html): bilanciamento e contenuti organizzativi.
+5. [Navigazione flottante](labs/03-nav-flottante.html): variante approvata, con il fix copertina→mappa→copertina.
 
-I laboratori originali indice/dossier e varianti delle falesie sono preservati negli ZIP forniti durante il lavoro; l'obiettivo della prossima tranche è archiviare anche i loro sorgenti senza allegare screenshot pesanti in build. Le vecchie denominazioni possono rimanere *solo* nello storico della demo, mai nel marchio UI, nei nuovi componenti o nelle specifiche canoniche.
+Le cinque demo HTML sono versionate, consultabili senza backend e non importate nell'app. I PNG delle prove storiche non sono nel bundle di produzione. Le vecchie denominazioni possono rimanere *solo* nello storico della demo, mai nel marchio UI, nei nuovi componenti o nelle specifiche canoniche.
 
 ## Punti di riferimento (non sostituire)
 - [Bibbia dei metadati](../../MODELLO_METADATI_E_LAYOUT.md).
