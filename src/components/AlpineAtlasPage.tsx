@@ -13,12 +13,6 @@ import { usePageTitle } from '../lib/pageTitle';
 import { AlpinePlaceIcon } from './AlpinePlaceIcon';
 import { AlpinePlaceVisual } from './AlpinePlaceVisual';
 import { AlpineAtlasMap } from './AlpineAtlasMap';
-/** A genuine 3D dossier is opt-in. The existing public index stays 2D. */
-function dossierPresentation(): 'index' | 'detail' {
-  return typeof document !== 'undefined' &&
-    document.documentElement.classList.contains('cb-cimabecco-v1') ? 'detail' : 'index';
-}
-
 import { ElevationProfile } from './ElevationProfile';
 import { MapContextLabel } from './MapContextLabel';
 import { AlpineWeatherPanel } from './AlpineWeatherPanel';
@@ -38,6 +32,13 @@ import { track } from '../lib/analytics';
 import '../alpineAtlas.css';
 import '../locationProfile.css';
 import '../alpineExplore.css';
+
+/** A genuine 3D dossier is opt-in. The existing public index stays 2D. */
+function dossierPresentation(): 'index' | 'detail' {
+  return typeof document !== 'undefined' &&
+    document.documentElement.classList.contains('cb-cimabecco-v1') ? 'detail' : 'index';
+}
+
 
 interface TrekAccommodation {
   name:string;
