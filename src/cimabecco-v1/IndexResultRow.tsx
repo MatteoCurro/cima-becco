@@ -30,10 +30,12 @@ export function IndexResultRow({
         {summary && <p className="cbv1-row__summary">{summary}</p>}
         {facts && <div className="cbv1-row__facts">{facts}</div>}
       </div>
-      {media && <figure className="cbv1-row__media">
-        {media}
-        {mediaCaption && <figcaption>{mediaCaption}</figcaption>}
-      </figure>}
+      <figure className="cbv1-row__media">
+        {media || <div className="cbv1-row__media-placeholder" aria-label="Fotografia non disponibile">
+          <span aria-hidden="true">△</span><small>FOTO NON DISPONIBILE</small>
+        </div>}
+        {media && mediaCaption && <figcaption>{mediaCaption}</figcaption>}
+      </figure>
       <span className="cbv1-row__arrow" aria-hidden="true">↗</span>
     </a>
   );
