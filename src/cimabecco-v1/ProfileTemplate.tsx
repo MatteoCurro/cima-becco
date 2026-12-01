@@ -1,0 +1,63 @@
+import type { ReactNode } from 'react';
+import { DossierTemplate } from './DossierTemplate';
+import { DossierPageShell } from './DossierPageShell';
+import { useActivitySpotlight } from './ActivitySpotlight';
+
+/** All records in this component must already pass the public projection RLS.
+ * It never fetches a route, profile, photo or GPS coordinate itself. */
+export type PublicProfileActivity = {
+  id:string;
+  name:string;
+  href:string;
+  detail?:string;
+};
+export function ProfileTemplate({
+  title, summary, activities, history,
+}:{
+  title:string;
+  summary:ReactNode;
+  activities:readonly PublicProfileActivity[];
+  history?:ReactNode;
+}){
+  const spotlight=useActivitySpotlight(activities,item=>item.id);
+  const selected=spotlight.activeItem;
+  const stage=<div className="cbv1-profile__stage" aria-live="polite">
+    <span className="cbv1-profile__stage-kicker">
+      {selected?'ATTIVITÀ CONDIVISA':'PROFILO PUBBLICO / CIMA BECCO'}
+    </span>
+    <strong>{selected?selected.name:title}</strong>
+    <p>{selected
+      ?selected.detail||'Attività condivisa; nessuna geometria pubblica verificata in questa anteprima.'
+      :'Le attività restano private salvo una scelta esplicita di condivisione.'}</p>
+    {selected&&<button type="button" className="cbv1-profile__reset"
+      onClick={spotlight.showCover}>Mostra copertina</button>}
+  </div>;
+  const activityContent=<div className="cbv1-profile__activities"
+    onPointerLeave={spotlight.onListPointerLeave} onBlur={spotlight.onListBlur}>
+    {activities.map(item=><div key={item.id} className="cbv1-profile__activity"
+      onPointerEnter={event=>spotlight.onRowPointerEnter(event,item.id)}
+      onFocus={()=>spotlight.select(item.id)}>
+      <button type="button" aria-pressed={spotlight.activeId===item.id}
+        onClick={()=>spotlight.select(item.id)}
+        aria-label={'Mostra anteprima di '+item.name}>◌</button>
+      <a href={item.href}>
+        <strong>{item.name}</strong>
+        <small>{item.detail||'Percorso condiviso · dati cartografici non verificati'}</small>
+      </a>
+      <span aria-hidden="true">↗</span>
+    </div>)}
+  </div>;
+  return <DossierPageShell category="routes" stage={stage}
+    stageLabel={selected?'Anteprima attività condivisa':'Copertina del profilo pubblico'}
+    railLabel={'Profilo pubblico di '+title}
+    backHref="/#routes" backLabel="Esplora Cima Becco">
+    <DossierTemplate eyebrow="COMMUNITY / PROFILO PUBBLICO"
+      title={title} summary={summary}
+      sections={[
+        ...(history?[{id:'cbv1-profile-contributions',eyebrow:'CONTRIBUTI VISIBILI',
+          title:'CONTRIBUTI PUBBLICATI.',content:history}]:[]),
+        ...(activities.length?[{id:'cbv1-profile-activities',eyebrow:'ATTIVITÀ CONDIVISE',
+          title:'ITINERARI PUBBLICI.',content:activityContent}]:[]),
+      ]}/>
+  </DossierPageShell>;
+}

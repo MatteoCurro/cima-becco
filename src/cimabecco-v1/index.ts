@@ -10,4 +10,5 @@ export { IndexResultRow, type IndexResultRowProps } from './IndexResultRow';
 
 
 export { OrganizationTemplate, type OrganizationTemplateProps } from './OrganizationTemplate';
+export { ProfileTemplate, type PublicProfileActivity } from './ProfileTemplate';
 export { caiBoardToFeed, type CaiBoardSource } from './adapters/caiBoard';

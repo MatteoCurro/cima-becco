@@ -317,3 +317,11 @@ Ogni passo si chiude con: codice sul branch, file interessati, prova su dati rea
 - [x] Titolo e lista focus entrano con transizioni minime senza occultare testi; nessuna animazione indipendente del motore MapLibre, nessun GPX sintetico.
 - [x] La copertina della zona, SOLO se ha una foto verificata, resta visibile anche sotto 730px; pannello meteo e controlli mappa rimangono separati.
 - [x] Test unitari per tutte le transizioni della camera e assert browser mobile della foto condizionata alla reale presenza nel feed. Gate CI ancora da eseguire.
+
+
+### Macro-step B — profili pubblici V1 (1/12/2026)
+
+- [x] `ProfileTemplate` 50/50 riutilizza `DossierPageShell`, `DossierTemplate` e `useActivitySpotlight` esistenti. Attività mouse/focus mostrano l'anteprima, mouseleave ripristina la copertina; tap mostra una preview prima del link.
+- [x] `PublicProfilePage` passa al tema solo le informazioni della proiezione Supabase `cima_public_profiles` filtrata `is_public=true`, e i soli salvataggi consentiti da `show_saved_routes`. Le query RLS non sono state modificate.
+- [x] Lo stage senza una geometria autorizzata è editoriale e dichiara che il GPS non è disponibile; non costruisce tracce di fantasia o mostra diari privati. Il classic è identico al precedente.
+- [ ] UI community di modifica/claim e archivio completo delle attività restano feature separate dal rollout grafico, non vanno simulate con dati non pubblici.
