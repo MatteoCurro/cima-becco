@@ -24,6 +24,16 @@
 - Stage restituisce asset originale, attribuzione, qualità, fallback se assenti. Niente geometry fallback false.
 - Map renderer dietro adapter per Mapbox/MapLibre; access token pubblico solo via variabili; niente dipendenza Mapbox obbligatoria sugli indici.
 
+## Cartografia reale e politica del fallback
+- **Unico renderer:** MapLibre. OpenFreeMap light vector per l'indice V1; OpenTopoMap-R resta il fallback topografico senza token; Mapbox è **solo un provider di tile**, mai un secondo renderer.
+- Curve di livello: layer vettoriale `mapbox.mapbox-terrain-v2`, `source-layer: contour`, proprietà sorgente `ele` espressa in metri. Solo se token `pk.` disponibile, stile V1 attivo e mappa in modalità topo. Nessuna interpolazione da quote di rifugi.
+- 3D: `mapbox.mapbox-terrain-dem-v1` in `raster-dem` e `setTerrain` soltanto quando disponibile; 2D sempre ripristinabile. `chooseClearTerrainBearing` è una stima della visuale su campioni reali, non un rilievo/visibilità certificata.
+- Home: `presentation=home`, GPX originario non sintetizzato; preview solo se il controller fornisce un percorso di scheda interno verificato. Dossier `presentation=detail` soltanto V1; indici `presentation=index`, 2D e nord in alto.
+- Classic non cambia provider di default, inquadratura e comportamento; CimaBecco V1 si attiva con `?design=cimabecco-v1`, rollback `?design=classic`.
+- Hover listato → marker usa i layer già montati `cbv1-alpine-hover` / `cb-atlas-natural-focused`, non ricrea il canvas né aggiorna la camera; i click di selezione e «Inquadra» sono espliciti.
+- QA: `src/map/terrainCamera.test.ts`, `tests/cimabecco-v1-cartography.spec.ts`, Chromium/WebKit 390/1440, screenshot in `build/cimabecco-v1/`; mai affermare che le tile esterne funzionino prima di prova visiva e di rete.
+- Riferimenti tecnici ufficiali: https://docs.mapbox.com/data/tilesets/reference/mapbox-terrain-v2/ e https://maplibre.org/maplibre-gl-js/docs/API/classes/Map/.
+
 ## Scomposizione tecnica
 - **Presentazione**: `src/cimabecco-v1/AtlasShell.tsx`, `IndexTemplate.tsx`, `ActivitySpotlight.tsx`, `cimabecco-v1.css`. Componenti puri, slot e callback.
 - **Controller**: pagine esistenti (`AccountPage`, `CaiOrganizationsPage`, `ClimbingCuratedPage`, `AlpineAtlasPage`...), che forniscono lo stato e gli adapter.
