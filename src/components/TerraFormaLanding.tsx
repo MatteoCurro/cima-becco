@@ -159,7 +159,8 @@ export function TerraFormaLanding({routes}:{routes:Route[]}){
        naturalPreviewHref={v1?(point=>focusItems.find(item=>item.slug===point.slug)?.href??null):undefined}
        routePreviewHref={v1?(route=>focusItems.find(item=>item.slug==='route:'+route.slug)?.href??null):undefined}
        fitNaturalPoints maxFitNaturalZoom={13} initialPointZoom={11.5}
-       highlightedNaturalSlug={hovered} initialBasemap="satellite"
+       highlightedNaturalSlug={hovered}
+       initialBasemap={v1&&!hasMapboxTiles?'topo':'satellite'}
        pitch={pitch3d?(v1?61:57):0} onCameraSettled={setCamera}
        onNaturalSelect={item=>{const target=focusItems.find(x=>x.slug===item.slug);
          // Classic retains direct navigation; V1 always requires factual preview first.
