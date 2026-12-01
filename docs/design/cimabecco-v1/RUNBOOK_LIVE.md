@@ -19,3 +19,7 @@
 - Registrare esito e commit/deploy URL effettivi in PIANO_OPERATIVO.md. Non chiudere il rilascio finché la verifica sul dominio reale non è documentata.
 
 Stato iniziale: non ancora autorizzato al merge; nessun deploy avviato da questo runbook.
+
+## 4. Promozione a default — 1/12/2026
+
+Autorizzata esplicitamente dal titolare dopo il primo deploy opt-in riuscito (#46726407044). Il deploy Pages imposta `VITE_CIMABECCO_V1_DEFAULT=true` salvo Repository Variable `CIMABECCO_V1_DEFAULT=false`. La variabile Terra rimane distinta. Il resolver ignora una volta la chiave storica di anteprima e persiste solo le nuove scelte esplicite su `cimabecco:design:rollout-v1`: URL valido > nuova preferenza > V1 default > flag Terra/classic. Il parametro non deve essere ripetuto in tutti i link; anche i deep link e il refresh funzionano. `?design=classic` resta rollback esplicito, dal menu classic il link V1 ripristina il nuovo tema. Nessuna modifica alle credenziali Mapbox o ai dati. Il collaudo tile reali resta aperto: il default non implica che la migrazione di tutti i componenti legacy sia completa. Una build con `CIMABECCO_V1_DEFAULT=false` ripristina il default precedente per chi non ha scelto esplicitamente un tema.

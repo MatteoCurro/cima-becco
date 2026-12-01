@@ -125,6 +125,7 @@ jobs:
       - name: Build once for V1 published-preview browser QA
         env:
           VITE_BASE: /
+          VITE_CIMABECCO_V1_DEFAULT: 'true'
           VITE_SITE_URL: https://www.cimabecco.it
           SITE_URL: https://www.cimabecco.it
           VITE_MAPBOX_ACCESS_TOKEN: ${{ inputs.mapbox_qa && vars.CIMABECCO_MAPBOX_ACCESS_TOKEN || '' }}
@@ -140,6 +141,7 @@ jobs:
         run: >-
           npx playwright test
           tests/home-editorial-preview.spec.ts
+          tests/cimabecco-v1-default.spec.ts
           tests/cimabecco-v1-index.spec.ts
           tests/cimabecco-v1-alpine-index.spec.ts
           tests/cimabecco-v1-cai-index.spec.ts
