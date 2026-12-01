@@ -143,6 +143,14 @@ La PR precedente è ancora **draft e indipendente** rispetto a CimaBecco V1; lo 
 - [ ] **Residuo grafico:** ripulire i filtri mobile e i vecchi override dopo confronto e conferma della resa su contenuti veri.
 - [ ] **Step successivo:** indice cime con stesso template e coordinate documentate; poi trekking/Alte Vie, tappe e dossier topo.
 
+## Tranche 9 — predisposizione indice Cime (solo analisi, in attesa del gate sentieri)
+
+- [x] Verificata la **sorgente pubblicata reale** `data/atlas/summits-v1.json`: `releaseChannel=GEONAMES_SUMMITS_G2`, `isPublished=true`, **86 dossier G2**. Il validatore `summitByGeonames` richiede match GeoNames + Wikidata P1566/P625, foto riutilizzabile verificata e testo con licenza; deve continuare a essere l'unica soglia per il permalink canonico.
+- [x] Verificato `data/peaks/index.json`: **24.518 righe geografiche raw**, indice leggero di 15 celle, overview 468 e top 74. Questo archivio **non** è un rilascio G2: non promuovere automaticamente record G0/G1 o creare SEO canonici per ogni punto.
+- [x] `src/lib/worldPeaks.ts` già gestisce ricerca, tile caricati a vista, profili `worldPeakByCanonicalSlug` e arricchimento `withVerifiedSummit`; `src/components/SummitGeography.tsx` distingue quota primaria e secondaria e conserva il metodo della fonte.
+- [ ] Solo dopo CI sentieri verde: costruire `SummitIndexV1` con **gli stessi** `AtlasShell`/`IndexTemplate`/`IndexResultRow`, una sola mappa `MapView`, i filtri geografici esistenti, visualizzazione G2 verificati distinta dall'overview GeoNames con fonte e senza falsi dossier. Conservare perimetro editoriale Italia + Alpi confinanti, non fare diventare globali i risultati dell'indice V1.
+- [ ] E2E: 390/1440, classico reversibile, no zoom su hover, quota/method non alterata, G2 canonici e G0 senza falsa indicizzazione, fotografia/attributi con licenza.
+
 ## Step 3 — Dossier dei luoghi e arrampicata (P0)
 - [ ] `DossierTemplate` e moduli facts/media/related, mai una nuova pagina ad hoc per categoria.
 - [ ] Falesie: stessa foto-topo versionata in lettura/editing; marker settore/via, linee selezionabili e tooltip accessibili; wizard in step e proposta moderata/storico.
