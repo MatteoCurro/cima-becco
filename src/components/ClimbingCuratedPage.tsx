@@ -360,8 +360,8 @@ export function ClimbingCuratedPage(){
     {communityAuthOpen && <AuthModal onClose={() => setCommunityAuthOpen(false)}/>}
     </>
   );
-  if(selected)return <div className="cb-curated-page"><SiteHeader sticky/>
-    <ExploreNavigation active="falesie"/>
+  if(selected)return <div className="cb-curated-page">
+    {!v1Enabled&&<><SiteHeader sticky/><ExploreNavigation active="falesie"/></>}
     <ClimbingCuratedDossier catalog={catalog!} selected={selected} links={links}
       topos={topos} routeGeo={routeGeo} approaches={approaches}
       cover={coverBySite.get(links.byRecord.get(selected.id)?.siteId??'')}/>

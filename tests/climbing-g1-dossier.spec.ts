@@ -102,6 +102,8 @@ for(const width of [390,1440]){
     const shell=page.locator('.cbv1-dossier-shell');
     await expect(shell).toHaveCount(1);
     await expect(shell).toHaveClass(/cbv1-dossier-shell--scroll-stage/);
+    await expect(page.locator('.cb-curated-page > .site-header')).toHaveCount(0);
+    await expect(page.locator('.cbv1-floating-nav-root .site-header')).toHaveCount(1);
     const stageOverflow=await shell.locator('.cbv1-stage__media').evaluate(el=>getComputedStyle(el).overflowY);
     expect(stageOverflow).toBe(width>730?'auto':'visible');
     await expect(shell.locator('.cbv1-stage .cb-climb-map-column')).toHaveCount(1);
@@ -121,6 +123,7 @@ for(const width of [390,1440]){
     }
     await page.goto(get(siteId!)+'?design=classic');
     await expect(page.locator('.cbv1-dossier')).toHaveCount(0);
+    await expect(page.locator('.cb-curated-page > .site-header')).toHaveCount(1);
     await expect(page.locator('.cb-climb-dossier-hero h1')).toHaveText(name);
   });
 }

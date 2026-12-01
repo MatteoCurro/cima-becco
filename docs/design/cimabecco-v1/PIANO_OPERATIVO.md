@@ -264,3 +264,5 @@ Ogni passo si chiude con: codice sul branch, file interessati, prova su dati rea
 - [ ] Effettuare review visuale su carta e topografia con token Mapbox reale dall'origine autorizzata; il workflow manuale `mapbox_qa=true` resta specifico a questo collaudo.
 - [ ] Completare gli adapter degli altri dossier geografici e ottimizzare i workflow importatori `pull_request` solo dopo audit per ciascun dominio; non disabilitare controlli necessari con ignore generici.
 - [ ] Gate per avanzamento PR: CI completa sul commit consolidato (core, WebKit/Chromium, classic) e screenshot mobile/desktop. Nessun merge/deploy su `main` prima del superamento.
+
+- [x] Revisione navigazione: sui dossier V1 falesie il `SiteHeader` sticky e il menu categorie classici non si montano assieme al menu flottante della `DossierPageShell`. In classic restano invariati. Nuovi assert E2E per doppio header e rollback.
