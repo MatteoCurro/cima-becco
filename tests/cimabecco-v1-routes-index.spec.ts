@@ -23,6 +23,14 @@ test.describe('CimaBecco V1 · indice sentieri con unico MapView e GPX originali
       await expect(available).toBeVisible();
       await available.click();
       await expect(map).toHaveAttribute('data-trails-map-instance','stable');
+      // Keep the existing MapView expand action functional in V1, never a dead icon.
+      const expand=shell.getByRole('button',{name:'Expand map'});
+      await expect(expand).toBeVisible({timeout:25_000});
+      await expand.click();
+      await expect(shell).toHaveClass(/is-expanded/);
+      await expect(map).toHaveAttribute('data-trails-map-instance','stable');
+      await shell.getByRole('button',{name:'Show list'}).click();
+      await expect(shell).not.toHaveClass(/is-expanded/);
       const search=shell.locator('.cbv1-route__filters input[type=search]').first();
       await expect(search).toBeVisible();
       const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
