@@ -51,6 +51,17 @@ Passare dai laboratori approvati a un **unico sistema di template React** per l'
 - [ ] **Verificare il risultato dell'ultimo run**; l'implementazione non costituisce da sola certificazione mobile/WebKit.
 - [ ] Estendere lo stesso pattern a ferrate, sentieri, laghi, cime, trekking e organizzazioni quando il loro adapter restituisce coordinate/fonte verificate.
 
+## Tranche 4 — indice CAI unico con gate G0/G1/G2
+- [x] `CaiIndexV1` usa gli stessi `AtlasShell`, `IndexTemplate` e `IndexResultRow` delle falesie e degli indici geografici.
+- [x] Il controller CAI originale continua a fare due sole fetch (`cai-organizations-v1` e censimento nazionale G0); **nessuna** nuova query o pipeline.
+- [x] La ricerca è lo stesso stato `query` tra classic e V1, con paginazione di 60 e stesso filtro sul catalogo.
+- [x] Ogni G0 viene etichettato *censimento G0* e apre **solo** la directory ufficiale CAI in una nuova scheda sicura; G1/G2 usa esclusivamente il permalink del dossier verificato.
+- [x] Nessun pin per le sedi CAI senza coordinate verificate. Stage editoriale esplicito, non una carta geografica fittizia.
+- [x] Solo immagini/stemmi `subjectVerified && reuseAllowed` per l'identità visuale.
+- [x] E2E `tests/cimabecco-v1-cai-index.spec.ts`: 390/1440, ricerca con filtro vuoto, G0 esterno, G1/G2 canonico, classic rollback.
+- [ ] **Verificare il run finale della CI** prima di dichiarare la categoria pronta a release.
+- [ ] L'indice della palestra potrà condividere il template, ma solo dopo disponibilità del catalogo verificato e delle autorizzazioni gestore.
+
 ## Riconciliazione funzionale PR #251 (necessaria prima del rilascio)
 La PR precedente è ancora **draft e non mergeabile** rispetto a `main`; non inglobare il CSS delle vecchie varianti visive in CimaBecco V1. Il confronto codice indica modifiche condivise a `AlpineAtlasMap`, `ClimbingCuratedPage`, `CaiOrganizationsPage`, `src/main.tsx` e alle Actions; un merge cieco causerebbe regressioni.
 
