@@ -19,6 +19,12 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
       // Changing hover must not discard the canvas or instantiate another map.
       const canvas = map.locator('.cb-atlas-map').first();
       await expect(canvas).toBeVisible();
+      // Assert *source installation*, not tile download. A restricted token can
+      // return 403 on a localhost test origin even when the production site works.
+      await expect(canvas).toHaveAttribute('data-cbv1-mapbox-public-token', /^(configured|missing)$/);
+      const configured=(await canvas.getAttribute('data-cbv1-mapbox-public-token'))==='configured';
+      await expect(canvas).toHaveAttribute('data-cbv1-contours',
+        configured?'installed':'unavailable');
       await canvas.evaluate(el => el.setAttribute('data-camera-qa', 'preserved'));
       const first = page.locator('.cbv1-row').first();
       await expect(first).toBeVisible({ timeout: 30_000 });
