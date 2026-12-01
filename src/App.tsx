@@ -6,7 +6,8 @@ import { ResultsList } from './components/ResultsList';
 import { GpxDropzone, type LoadedGpx } from './components/GpxDropzone';
 import { GpxPanel } from './components/GpxPanel';
 import { SearchBar } from './components/SearchBar';
-import { FilterBar, type BrowseMode } from './components/FilterBar';
+import { FilterBar, RouteFilterControls, type BrowseMode } from './components/FilterBar';
+import { RoutesIndexV1 } from './components/RoutesIndexV1';
 import { VenueDetail, VenueDetailSkeleton, VenueNotFound } from './components/VenueDetail';
 import { RoutesList } from './components/RoutesList';
 import { RoutePanel } from './components/RoutePanel';
@@ -1182,6 +1183,112 @@ function MapApp() {
                   />
     ) : null;
 
+  // Both classic and V1 render exactly the same MapView instance, with the
+  // same selection/hover/fit callbacks. Never mount two map engines at once.
+  const browseMap=!isRouteDetail&&mapNeeded?(
+    <MapView
+                    allRoutes={mode === 'routes' ? planner.listedRoutes : allRoutes}
+                    mode={mode}
+                    selectedRouteSlug={selectedRouteSlug}
+                    hoveredRouteSlug={hoveredRouteSlug}
+                    onSelectRoute={openRoute}
+                    onHoverRoute={setHoveredRouteSlug}
+                    venues={mode === 'routes' ? NO_VENUES : venues}
+                    selectedSlug={selectedSlug}
+                    selectedVenue={selectedVenue}
+                    routes={venueRoutes}
+                    activeRoute={activeRoutePoints}
+                    onSelectVenue={(slug) => selectVenue(slug)}
+                    hoveredSlug={hoveredSlug}
+                    onHover={setHoveredSlug}
+                    focus={focus}
+                    focusBounds={focusBounds}
+                    mapExpanded={mapFullWidth}
+                    onToggleExpand={() => {
+                      if (mapExpanded) restoreListScroll();
+                      else {
+                        rememberListScroll();
+                        track('map_expand');
+                      }
+                      setMapExpanded(!mapExpanded);
+                    }}
+                    injectedVenueSlugs={gpxVenueSlugs}
+                    activeRouteTrim={droppedGpx ? gpxTrim : routeEdit && routeEdit.slug === selectedRouteSlug ? routeEdit.trim : null}
+                    hoverPoint={gpxHoverPoint ?? routeHoverPoint}
+                    onRouteHover={droppedGpx ? setGpxHoverIndex : setRouteHoverIndex}
+                    routePanelOpen={Boolean(droppedGpx || selectedRoute)}
+                    spotlight={spotlightTarget}
+                    overlapSlugs={overlapSlugs}
+                    routePhotos={droppedGpx ? NO_PHOTOS : routePhotos}
+                    photoFocus={photoFocus}
+                    favorites={favorites}
+                    onToggleFavorite={toggleFavorite}
+                    onLocateHint={(text) => setLocateHint(text ? askAgain(text) : null)}
+                    userLocation={userLocation}
+                    onMapError={setMapError}
+                    // The first pan or zoom by hand closes a note that only informs.
+                    // and folds the route panel out of the way until the map rests.
+                    onUserMove={() => {
+                      setLocateHint((hint) => (hint && hint.retry === null ? null : hint));
+                      panelFold.fold();
+                    }}
+                    onUserMoveEnd={panelFold.settle}
+                    onViewportChange={(b, userInitiated) => {
+                      // Every zoom or pan ends here, and a new bounds object
+                      // re-runs the list's filter over ~12k venues and re-renders
+                      // forty image cards. Most gestures barely change what is on
+                      // screen, so ignore movements too small to alter the results.
+                      setViewport((prev) => (boundsChangedMeaningfully(prev, b) ? b : prev));
+                      // A card left pinned over a map you have panned away from is
+                      // describing somewhere no longer on screen. Only a real pan
+                      // counts — a flyTo from search must not undo its own pick.
+                      if (userInitiated) selectVenue(null);
+                    }}
+                  />
+  ):null;
+  const v1RouteIndex=typeof document!=='undefined'&&
+    document.documentElement.classList.contains('cb-cimabecco-v1')&&
+    mode==='routes'&&!isRouteDetail&&!detailSlug&&!droppedGpx&&!gpxOpen&&Boolean(dataset);
+  if(v1RouteIndex)return (
+    <RoutesIndexV1
+      routes={planner.listedRoutes}
+      bounds={viewport} ranking={planner.ranking}
+      savedOnly={routeFilters.category==='saved'}
+      selectedSlug={selectedRouteSlug}
+      filters={<div className="cbv1-route__filters">
+        <SearchBar venues={allVenues} routes={allRoutes}
+          onPick={pickFromSearch} onPickRoute={pickRouteFromSearch}
+          onFitBounds={searchArea} onLocate={handleLocate}/>
+        <RouteFilterControls viewport={viewport} routes={allRoutes}
+          routeFilters={routeFilters}
+          onRouteFiltersChange={next=>{
+            if(next.category==='saved'&&routeFilters.category!=='saved'){
+              const bounds=routesBounds(allRoutes.filter(route=>routeBookmarks.has(route.slug)));
+              if(bounds)setFocusBounds({bounds,nonce:Date.now()});
+            }
+            setRouteFilters(next);
+          }}/>
+        <RunNeedsBar whereLabel={planner.whereLabel} busy={planner.busy}
+          onPlan={planner.plan} onClear={planner.clear}/>
+      </div>}
+      map={<>
+        <Suspense fallback={<div className="map-skeleton"><div className="map-skeleton-pulse"/></div>}>
+          {browseMap}
+        </Suspense>
+        {!sidebarRoute&&routePanel}
+      </>}
+      mapStatus={<>
+        {mapError&&<p role="alert" className="cbv1-route__map-status">Errore cartografico: {mapError}</p>}
+        {locateHint&&<LocateNote hint={locateHint}
+          onRetry={locateHint.retry==='plan'?planner.plan:locateHint.retry==='near-me'?handleLocate:undefined}
+          onDismiss={()=>setLocateHint(null)}/>}
+      </>}
+      sidebarPanel={sidebarRoute?routePanel:null}
+      onSelect={openRoute} onHover={setHoveredRouteSlug} onImport={openImport}
+      onShowAll={frameRoutes} pending={!routesReady}
+    />
+  );
+
   return (
     <div className={`app map-page${isRouteDetail ? ' is-route-detail' : ''}${mapFullWidth ? ' is-expanded' : ''}${routeOpen && mapFullWidth ? ' bar-folded' : ''}`} ref={pageRef}>
       {/* Header and category bar stay put while the page scrolls the list. */}
@@ -1287,65 +1394,7 @@ function MapApp() {
             />
             <Suspense fallback={<div className="map-skeleton"><div className="map-skeleton-pulse" /></div>}>
               {isRouteDetail && <AlpineAtlasMap places={NO_ALPINE_PLACES} kind="borgo" routes={detailRouteMap} water={detailWater} caption="TRACCIA E PUNTI ACQUA" height="100%" hoverPoint={routeHoverPoint} onRouteHover={setRouteHoverIndex} />}
-              {!isRouteDetail && mapNeeded && <MapView
-                allRoutes={mode === 'routes' ? planner.listedRoutes : allRoutes}
-                mode={mode}
-                selectedRouteSlug={selectedRouteSlug}
-                hoveredRouteSlug={hoveredRouteSlug}
-                onSelectRoute={openRoute}
-                onHoverRoute={setHoveredRouteSlug}
-                venues={mode === 'routes' ? NO_VENUES : venues}
-                selectedSlug={selectedSlug}
-                selectedVenue={selectedVenue}
-                routes={venueRoutes}
-                activeRoute={activeRoutePoints}
-                onSelectVenue={(slug) => selectVenue(slug)}
-                hoveredSlug={hoveredSlug}
-                onHover={setHoveredSlug}
-                focus={focus}
-                focusBounds={focusBounds}
-                mapExpanded={mapFullWidth}
-                onToggleExpand={() => {
-                  if (mapExpanded) restoreListScroll();
-                  else {
-                    rememberListScroll();
-                    track('map_expand');
-                  }
-                  setMapExpanded(!mapExpanded);
-                }}
-                injectedVenueSlugs={gpxVenueSlugs}
-                activeRouteTrim={droppedGpx ? gpxTrim : routeEdit && routeEdit.slug === selectedRouteSlug ? routeEdit.trim : null}
-                hoverPoint={gpxHoverPoint ?? routeHoverPoint}
-                onRouteHover={droppedGpx ? setGpxHoverIndex : setRouteHoverIndex}
-                routePanelOpen={Boolean(droppedGpx || selectedRoute)}
-                spotlight={spotlightTarget}
-                overlapSlugs={overlapSlugs}
-                routePhotos={droppedGpx ? NO_PHOTOS : routePhotos}
-                photoFocus={photoFocus}
-                favorites={favorites}
-                onToggleFavorite={toggleFavorite}
-                onLocateHint={(text) => setLocateHint(text ? askAgain(text) : null)}
-                userLocation={userLocation}
-                onMapError={setMapError}
-                // The first pan or zoom by hand closes a note that only informs.
-                // and folds the route panel out of the way until the map rests.
-                onUserMove={() => {
-                  setLocateHint((hint) => (hint && hint.retry === null ? null : hint));
-                  panelFold.fold();
-                }}
-                onUserMoveEnd={panelFold.settle}
-                onViewportChange={(b, userInitiated) => {
-                  // Every zoom or pan ends here, and a new bounds object
-                  // re-runs the list's filter over ~12k venues and re-renders
-                  // forty image cards. Most gestures barely change what is on
-                  // screen, so ignore movements too small to alter the results.
-                  setViewport((prev) => (boundsChangedMeaningfully(prev, b) ? b : prev));
-                  // A card left pinned over a map you have panned away from is
-                  // describing somewhere no longer on screen. Only a real pan
-                  // counts — a flyTo from search must not undo its own pick.
-                  if (userInitiated) selectVenue(null);
-                }}
-              />}
+              {browseMap}
             </Suspense>
 
 
