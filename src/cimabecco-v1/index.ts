@@ -8,3 +8,6 @@ export { EditorWizard, EDITOR_STEPS, type EditorStep, type EditorWizardProps } f
 
 export { IndexResultRow, type IndexResultRowProps } from './IndexResultRow';
 
+
+export { OrganizationTemplate, type OrganizationTemplateProps } from './OrganizationTemplate';
+export { caiBoardToFeed, type CaiBoardSource } from './adapters/caiBoard';
