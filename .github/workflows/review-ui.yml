@@ -22,8 +22,8 @@ on:
     branches:
       - main
       - 'refactor/unified-mountain-experience'
-# Every source edit to the draft PR used to launch a 9-minute run.
-# Cancel obsolete attempts: only the newest commit can gate the PR.
+# Cancel obsolete PR attempts: only the newest commit can gate the PR.
+# All three independently running checks are summarized in the legacy 'verify' gate.
 concurrency:
   group: ui-review-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -145,7 +145,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: responsive-failure
+          name: responsive-failure-v1
           path: test-results/
           retention-days: 7
 
@@ -189,7 +189,28 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: responsive-failure
+          name: responsive-failure-classic
           path: test-results/
           retention-days: 7
 
+
+  # Keep the original required check identity stable for branch protection.
+  # The job runs even if an upstream gate fails/cancels, and never reports
+  # success unless all three independently running suites succeeded.
+  verify:
+    name: verify
+    if: always()
+    needs: [verify-core, browser-v1, browser-classic]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Require all parallel gates to pass
+        env:
+          CORE: ${{ needs.verify-core.result }}
+          V1: ${{ needs.browser-v1.result }}
+          CLASSIC: ${{ needs.browser-classic.result }}
+        run: |
+          echo "Core: $CORE | V1: $V1 | Classic: $CLASSIC"
+          test "$CORE" = success
+          test "$V1" = success
+          test "$CLASSIC" = success
