@@ -86,6 +86,7 @@ function LakeDetail({feature}:{feature:NaturalLake}){
     sidebar={<section id="cb-lake-map" tabIndex={-1} className="cb-location-side-map">
       <MapContextLabel kicker="CARTOGRAFIA · PERIMETRO VERIFICATO" title={feature.name}/>
       <AlpineAtlasMap places={NO_PLACES} kind="borgo"
+        presentation={document.documentElement.classList.contains('cb-cimabecco-v1')?'detail':'index'}
         selectedPoint={{...point,name:feature.name,icon:'≈'}}
         naturalPolygons={polygon}
         routes={routes} water={water}
@@ -330,6 +331,7 @@ function IdentifiedLakeDetail({feature}:{feature:LakeIdentifiedG1}){
       <MapContextLabel kicker={feature.geo.area?'PERIMETRO OSM · IDENTITÀ G1':'POSIZIONE GEONAMES · IDENTITÀ G1'}
         title={display}/>
       <AlpineAtlasMap places={NO_PLACES} kind="borgo"
+        presentation={document.documentElement.classList.contains('cb-cimabecco-v1')?'detail':'index'}
         selectedPoint={{...feature.geo.point,name:display,icon:'≈'}}
         naturalPolygons={poly}
         height="100%"
