@@ -13,6 +13,7 @@ import { usePageTitle } from '../lib/pageTitle';
 import { AlpinePlaceIcon } from './AlpinePlaceIcon';
 import { AlpinePlaceVisual } from './AlpinePlaceVisual';
 import { AlpineAtlasMap } from './AlpineAtlasMap';
+import { TrekkingIndexV1 } from './TrekkingIndexV1';
 import { ElevationProfile } from './ElevationProfile';
 import { MapContextLabel } from './MapContextLabel';
 import { AlpineWeatherPanel } from './AlpineWeatherPanel';
@@ -76,7 +77,7 @@ function TrekAccommodationItem({item}:{item:TrekAccommodation}){
   </div>;
 }
 
-interface TrekSourceStage {
+export interface TrekSourceStage {
   sourceStageId: string;
   number: number;
   type: 'source_published_stage'|'documented_variant';
@@ -119,7 +120,7 @@ interface TrekSourceStage {
     openingAndSafetyCurrent:boolean;
   };
 }
-interface TrekProject {
+export interface TrekProject {
   slug: string;
   title: string;
   slogan: string;
@@ -677,6 +678,7 @@ export function AlpineAtlasPage() {
   const [hash,setHash] = useState(() => window.location.hash);
   const [data,setData] = useState<AlpinePlacesDataset>(EMPTY);
   const [treks,setTreks] = useState<TreksDataset>(EMPTY_TREKS);
+  const [treksLoaded,setTreksLoaded]=useState(false);
   const [query,setQuery] = useState('');
   const [visible,setVisible] = useState(36);
   const {section,slug,stageSlug}=parseAtlas(hash);
@@ -697,7 +699,8 @@ export function AlpineAtlasPage() {
     void loadAlpinePlaces().then(setData);
     void fetch(`${import.meta.env.BASE_URL}data/trekking-projects.json`)
       .then(r=>r.ok?r.json():EMPTY_TREKS).then((result:TreksDataset)=>{if(Array.isArray(result.projects))setTreks(result);})
-      .catch(()=>undefined);
+      .catch(()=>undefined)
+      .finally(()=>setTreksLoaded(true));
   },[]);
   const onlyComuni=!slug && window.location.pathname.endsWith('/comuni/');
   const allSectionPlaces=useMemo(()=>data.places.filter(place=>atlasCategory(place.kind)===section &&
@@ -708,6 +711,13 @@ export function AlpineAtlasPage() {
   const trek=slug?treks.projects.find(p=>p.slug===slug):null;
   const trekStage=trek&&stageSlug ? [...(trek.documentedStages??[]),...(trek.documentedVariants??[])]
     .find(s=>s.slug===stageSlug):null;
+  // Same canonical index as ferrate, lakes, summits and GPX trails.
+  // Detail/stage routes and the classic rendering remain untouched.
+  if(section==='trekking'&&!slug&&
+    typeof document!=='undefined'&&
+    document.documentElement.classList.contains('cb-cimabecco-v1')){
+    return <TrekkingIndexV1 projects={treks.projects} loaded={treksLoaded}/>;
+  }
   return <div className="cb-atlas-page">
     <SiteHeader sticky/>
     {!slug && <ExploreNavigation active={section==='trekking'?'trekking':section==='borghi'?'paesi':section}/>}
