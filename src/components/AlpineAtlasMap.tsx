@@ -289,14 +289,16 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
       if(mapRef.current!==map)return;
       installMountainBasemap(map,initialBasemap,initialProvider);
       addAlpinePlaceLayers(map,places,{kind,onSelect:(place)=>onSelectRef.current?.(place),getPlace:(slug)=>placesRef.current.find(p=>p.slug===slug)});
-      // A filtered source separate from clustered place markers. On list hover
-      // the halo is visible at any zoom without setStyle, fitBounds or easeTo.
-      map.addSource('cbv1-alpine-hover',{type:'geojson',data:{
-        type:'FeatureCollection',features:[],
-      }});
-      map.addLayer({id:'cbv1-alpine-hover-halo',type:'circle',source:'cbv1-alpine-hover',
-        paint:{'circle-radius':19,'circle-color':'#eb2877','circle-opacity':0.26,
-          'circle-stroke-color':'#173e30','circle-stroke-width':2.8}});
+      // V1 only: separate unclustered halo; the classic map has no extra layers.
+      // Hover on rows never calls fitBounds/easeTo or reinitializes MapLibre.
+      if(v1){
+        map.addSource('cbv1-alpine-hover',{type:'geojson',data:{
+          type:'FeatureCollection',features:[],
+        }});
+        map.addLayer({id:'cbv1-alpine-hover-halo',type:'circle',source:'cbv1-alpine-hover',
+          paint:{'circle-radius':19,'circle-color':'#eb2877','circle-opacity':0.26,
+            'circle-stroke-color':'#173e30','circle-stroke-width':2.8}});
+      }
 
       // Same MapLibre source: G2 canonical lake boundaries and strictly
       // map-only G0 agency evidence, visually separated. Not a crosswalk.
