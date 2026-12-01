@@ -93,7 +93,7 @@ jobs:
           # not into public/. Test against the built site, never a dev 404.
           CB_HOME_PREVIEW: '1'
           CB_CAPTURE_CBV1_CARTO: '1'
-        run: npx playwright test tests/cimabecco-v1-index.spec.ts tests/cimabecco-v1-alpine-index.spec.ts tests/cimabecco-v1-cai-index.spec.ts tests/cimabecco-v1-ferrata-index.spec.ts tests/cimabecco-v1-passi-index.spec.ts tests/cimabecco-v1-lakes-index.spec.ts tests/cimabecco-v1-routes-index.spec.ts tests/cimabecco-v1-cartography.spec.ts --project=chromium --project=webkit
+        run: npx playwright test tests/cimabecco-v1-index.spec.ts tests/cimabecco-v1-alpine-index.spec.ts tests/cimabecco-v1-cai-index.spec.ts tests/cimabecco-v1-ferrata-index.spec.ts tests/cimabecco-v1-passi-index.spec.ts tests/cimabecco-v1-lakes-index.spec.ts tests/cimabecco-v1-routes-index.spec.ts tests/cimabecco-v1-summits-index.spec.ts tests/cimabecco-v1-cartography.spec.ts --project=chromium --project=webkit
       # Old G0 source dossier tests target a source-only view retired from public/dist.
       # G1 climbing dossier tests run on the dedicated redesign PR.
       - name: Validate layout in real browser (desktop and mobile)
