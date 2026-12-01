@@ -9,6 +9,8 @@ import {DATA_BASE} from '../lib/venues';
 import {validHomeEditorialFeed,homeTerritoryForDay,romeDay,
   type HomeEditorialFeed,type HomeEditorialPlace} from '../lib/homeEditorial';
 import type {Route} from '../types';
+// Shared V1 map popup CSS is loaded even when home has no AtlasShell instance.
+import '../cimabecco-v1/cimabecco-v1.css';
 
 const NO_PLACES:never[]=[];
 const fmt=(n:number)=>n.toLocaleString('it-IT',{maximumFractionDigits:1});
@@ -159,7 +161,8 @@ export function TerraFormaLanding({routes}:{routes:Route[]}){
        highlightedNaturalSlug={hovered} initialBasemap="satellite"
        pitch={pitch3d?(v1?61:57):0} onCameraSettled={setCamera}
        onNaturalSelect={item=>{const target=focusItems.find(x=>x.slug===item.slug);
-         if(target)window.location.assign(target.href);}}
+         // Classic retains direct navigation; V1 always requires factual preview first.
+         if(!v1&&target)window.location.assign(target.href);}}
        height="100%" caption={territory?.title||'Atlante delle Dolomiti'}/>
      <div id="mapTopBar">
        <span className="mapEyebrow">TERRITORIO / {pitch3d?'3D':'2D'}</span>
