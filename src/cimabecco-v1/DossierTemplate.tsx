@@ -1,0 +1,61 @@
+import type { ReactNode } from 'react';
+
+/** Le sezioni sono renderate dagli adapter di dominio; il tema non legge API. */
+export type DossierSection = {
+  id: string;
+  eyebrow?: string;
+  title: string;
+  content: ReactNode;
+};
+export type DossierLink = { id: string; label: string; href: string; description?: string };
+
+export type DossierTemplateProps = {
+  eyebrow?: string;
+  title: string;
+  summary?: ReactNode;
+  identityMedia?: ReactNode;
+  metrics?: ReactNode;
+  actions?: ReactNode;
+  sections: readonly DossierSection[];
+  related?: readonly DossierLink[];
+};
+
+export function DossierTemplate({
+  eyebrow, title, summary, identityMedia, metrics,
+  actions, sections, related = [],
+}: DossierTemplateProps) {
+  return (
+    <article className="cbv1-dossier">
+      <header className="cbv1-dossier__header">
+        {eyebrow && <span className="cbv1-dossier__eyebrow">{eyebrow}</span>}
+        <div className="cbv1-dossier__identity">
+          <div className="cbv1-dossier__intro">
+            <h1 className="cbv1-dossier__title">{title}</h1>
+            {summary && <div className="cbv1-dossier__summary">{summary}</div>}
+          </div>
+          {identityMedia && <div className="cbv1-dossier__identity-media">{identityMedia}</div>}
+        </div>
+        {metrics && <div className="cbv1-dossier__metrics">{metrics}</div>}
+        {actions && <div className="cbv1-dossier__actions">{actions}</div>}
+      </header>
+      {sections.map((section) => (
+        <section key={section.id} id={section.id} className="cbv1-dossier__section">
+          {section.eyebrow && <span className="cbv1-dossier__eyebrow">{section.eyebrow}</span>}
+          <h2>{section.title}</h2>
+          <div className="cbv1-dossier__section-body">{section.content}</div>
+        </section>
+      ))}
+      {related.length > 0 && (
+        <nav className="cbv1-dossier__related" aria-label="Luoghi e pagine collegate">
+          <span className="cbv1-dossier__eyebrow">COLLEGAMENTI VERIFICATI</span>
+          {related.map((link) => (
+            <a key={link.id} href={link.href}>
+              <span><strong>{link.label}</strong>{link.description && <small>{link.description}</small>}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </nav>
+      )}
+    </article>
+  );
+}
