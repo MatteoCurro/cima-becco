@@ -47,6 +47,18 @@ Passare dai laboratori approvati a un **unico sistema di template React** per l'
 - [ ] Home: ripristinare separatamente animazioni della camera, rilievi 3D e condizioni meteo originali; mappa 2D topografica per indici, 3D opzionale per home/dossier. Supportare MapLibre/OpenFreeMap quando Mapbox non c'è.
 - **Gate:** foto e geometry QA, mobile e WebKit, nessuna perdita nei permalink o nelle schede reali.
 
+## Tranche 2 — navigazione, CI e organizzazioni CAI
+- [x] Adeguata la suite `ui-layout.spec.ts`: «Con recapiti» è una faccetta condizionata alla presenza di dati; la navigazione deve essere contenuta nel rail, non estendersi a tutta la finestra quando la pagina usa una mappa a destra.
+- [x] Aggiunto alla CI `tests/cimabecco-v1-index.spec.ts` per Chromium e WebKit, inclusa verifica di persistenza mappa e rollback classico.
+- [x] Creato `OrganizationTemplate` 50/50 che compone i componenti già presenti: `AtlasShell`, `DossierTemplate` e `OrganizationFeed`. Ritorno all'indice esplicito, non URL inventati.
+- [x] Adapter `caiBoardToFeed` fonte-verificata: news/corsi e date distinte, deduplica degli URL e test unitari.
+- [x] Montato il template su vere schede CAI G1/G2 solo con `?design=cimabecco-v1`; il G0 resta senza scheda pubblica autonoma.
+- [x] Foto/stemmi solo con permesso di riuso e soggetto verificato, altrimenti placeholder geografico senza pin o coordinate inventate.
+- [x] Test E2E della scheda CAI con selezione da catalogo G1/G2 e ritorno alla grafica classic.
+- [ ] **Le CI dell'ultimo commit vanno confermate**: lo stato del codice non equivale a test browser passati.
+- [ ] Le palestre non dispongono ancora di catalogo pubblico/claim gestore verificato: riutilizzare lo stesso template senza creare schede dimostrative indicizzabili.
+- [ ] Coordinare PR #251: conflitti attesi su `ClimbingCuratedPage`, `main.tsx` e sui nuovi punti d'innesto CAI; aprire una sola integrazione definitiva dopo review.
+
 ## Step 4 — Community e organizzazioni (P1)
 - [ ] Profilo `ActivitySpotlight`: copertina iniziale, hover/focus/tap su attività, mappa solo con GPX effettivo/autorizzato; progressione e grafici senza valori inventati.
 - [ ] CAI: bacheca `boardItems`, `courseListings`, `boardLinks` già disponibili, distinguere `publishedAt` da `startsAt`. Il feed precede i fatti amministrativi.
