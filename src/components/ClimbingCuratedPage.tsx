@@ -18,6 +18,7 @@ import {straightLineKm} from '../lib/nearbyAtlas';
 import {climbingGradeBucketKey,gradeDistributionByScale} from '../lib/climbingDossierMetrics';
 import type {ClimbingDuplicateSubject} from '../lib/climbingDuplicateCheck';
 import {FaIcon} from './FaIcon';
+import {ClimbingIndexV1} from './ClimbingIndexV1';
 import {ClimbingVectorCover} from './ClimbingVectorCover';
 import {loadApprovedClimbingCovers,coverSrc,type ApprovedClimbingCover,type ApprovedClimbingCovers} from '../lib/climbingCoverPhotos';
 import './climbingCurated.css';
@@ -254,6 +255,108 @@ export function ClimbingCuratedPage(){
     ...(communityPick?[{slug:'community-draft-coordinate',name:'Punto scelto (da verificare)',
       lat:communityPick.lat,lng:communityPick.lng,subtype:'draft'}]:[]),
   ],[sitePoints,communityPoints,communityPick]);
+  // Condivide i filtri con l'indice esistente; nessun secondo catalogo.
+  const filterToolbar = (
+    <div className="cb-curated-tools">
+                  <label className="cb-curated-search">
+                    Cerca falesia, settore, via o località
+                    <input type="search" placeholder="Cerca nell'atlante…" value={search}
+                      onChange={event=>{setSearch(event.target.value);setSiteLimit(16);}}/>
+                  </label>
+                  <div className="cb-curated-filters" role="group" aria-label="Filtri falesie">
+                    {([
+                      ['all','Tutte'],['photo','Con foto delle vie'],
+                      ['grade','Vie con grado'],['rock','Roccia censita'],
+                    ] as const).map(([id,label])=><button type="button" key={id}
+                      aria-pressed={facet===id}
+                      onClick={()=>{setFacet(id);setSiteLimit(16);}}>{label}</button>)}
+                  </div>
+                  <label className="cb-curated-sort">Grado originale
+                    <select value={gradeScope} onChange={event=>{
+                      setGradeScope(event.target.value);setSiteLimit(16);
+                    }} aria-label="Filtra falesie per grado originale e scala">
+                      <option value="all">Tutti i gradi</option>
+                      {gradeBuckets.map(b=><option key={b.key} value={b.key}>
+                        {b.grade} · {b.scaleLabel} ({b.count})
+                      </option>)}
+                    </select>
+                  </label>
+                  <label className="cb-curated-sort">Ordina
+                    <select value={order} onChange={e=>{setOrder(e.target.value as 'name'|'routes');setSiteLimit(16);}}>
+                      <option value="name">Nome A–Z</option><option value="routes">Numero vie</option>
+                    </select>
+                  </label>
+                </div>
+  );
+  const v1Enabled = typeof document !== 'undefined' &&
+    document.documentElement.classList.contains('cb-cimabecco-v1');
+  const v1Items = [
+    ...visibleSites.map(site => {
+      const topo = photoBySite.get(site.id);
+      const cover = coverBySite.get(site.id);
+      const src = cover ? coverSrc(cover, 480) : topo ? commonsPhotoSrc(topo.commonsFile, 480) : null;
+      const town = nearbyTown.get(site.id);
+      return {
+        id: site.id, href: href(site.id), title: site.name, eyebrow: 'FALESIA VERIFICATA',
+        summary: town ? 'Nei dintorni di ' + town.name : undefined,
+        facts: [
+          count((sectorsBySite.get(site.id) ?? []).length) + ' settori',
+          count((routesBySite.get(site.id) ?? []).length) + ' vie',
+          ...(site.rockTypeReported ? [site.rockTypeReported] : []),
+        ],
+        cover: src ? {
+          src, alt: cover?.role === 'local-rock-context'
+            ? 'Parete nei dintorni: ' + cover.depicted
+            : 'Fotografia documentata della falesia ' + site.name,
+          caption: cover ? cover.author + ' · ' + cover.license : 'Foto delle vie documentata',
+        } : undefined,
+      };
+    }),
+    ...communityVisible.map(site => ({
+      id: site.entity_id, href: '/falesie/?community=' + encodeURIComponent(site.entity_id),
+      title: String(site.facts.name ?? 'Falesia community'),
+      eyebrow: 'FALESIA COMMUNITY REVISIONATA · V' + site.version,
+      summary: 'Contenuto community distinto dalla scheda ufficiale',
+      facts: [] as string[],
+    })),
+  ];
+  if (v1Enabled && !selected && !communitySelected && !requestedCommunity) return (
+    <ClimbingIndexV1
+      items={v1Items} totalFiltered={filteredSites.length + communityVisible.length}
+      filters={filterToolbar}
+      selectedId={hoveredSiteId} onHighlight={setHoveredSiteId}
+      onLoadMore={siteLimit < filteredSites.length ? () => setSiteLimit(n => n + 16) : undefined}
+      remainingCount={Math.max(0, filteredSites.length - siteLimit)}
+      status={<>
+        {loading && <p role="status">Caricamento delle schede verificate…</p>}
+        {error && <p role="status">{error}</p>}
+        {(legacy || (requested && !selected)) && <p role="status">
+          La vecchia scheda non è ancora nel catalogo verificato. Nessun dato G0 viene promosso.
+        </p>}
+      </>}
+      afterList={<ClimbingContributionPanel selected={null} mapPicked={communityPick}
+        duplicateSubjects={duplicateSubjects}
+        onPickModeChange={setCommunityPickEnabled}
+        onSignIn={() => setCommunityAuthOpen(true)}/>}
+      map={<AlpineAtlasMap places={NO_CURATED_MAP_PLACES} kind="borgo"
+        naturalPoints={mapPoints}
+        highlightedNaturalSlug={hoveredSiteId} onNaturalHover={setHoveredSiteId}
+        initialBasemap="topo" pitch={0}
+        onCoordinatePick={communityPickEnabled ? point => {
+          setCommunityPick(point); setCommunityPickEnabled(false);
+        } : undefined}
+        onNaturalSelect={point => {
+          if (communityPickEnabled || point.slug === 'community-draft-coordinate') return;
+          if (point.slug.startsWith('community:site:')) {
+            window.location.assign('/falesie/?community=' + encodeURIComponent(point.slug));
+            return;
+          }
+          const url = links.byRecord.get(point.slug)?.path;
+          if (url) window.location.assign(url);
+        }}
+        height="100%" caption="Posizioni documentate delle falesie, non accessi verificati"/>}
+    />
+  );
   if(selected)return <div className="cb-curated-page"><SiteHeader sticky/>
     <ExploreNavigation active="falesie"/>
     <ClimbingCuratedDossier catalog={catalog!} selected={selected} links={links}
@@ -293,36 +396,7 @@ export function ClimbingCuratedPage(){
         </div>}
         <div className="cb-curated-layout">
           <section className="cb-curated-list" aria-label="Falesie pubblicate">
-            <div className="cb-curated-tools">
-              <label className="cb-curated-search">
-                Cerca falesia, settore, via o località
-                <input type="search" placeholder="Cerca nell'atlante…" value={search}
-                  onChange={event=>{setSearch(event.target.value);setSiteLimit(16);}}/>
-              </label>
-              <div className="cb-curated-filters" role="group" aria-label="Filtri falesie">
-                {([
-                  ['all','Tutte'],['photo','Con foto delle vie'],
-                  ['grade','Vie con grado'],['rock','Roccia censita'],
-                ] as const).map(([id,label])=><button type="button" key={id}
-                  aria-pressed={facet===id}
-                  onClick={()=>{setFacet(id);setSiteLimit(16);}}>{label}</button>)}
-              </div>
-              <label className="cb-curated-sort">Grado originale
-                <select value={gradeScope} onChange={event=>{
-                  setGradeScope(event.target.value);setSiteLimit(16);
-                }} aria-label="Filtra falesie per grado originale e scala">
-                  <option value="all">Tutti i gradi</option>
-                  {gradeBuckets.map(b=><option key={b.key} value={b.key}>
-                    {b.grade} · {b.scaleLabel} ({b.count})
-                  </option>)}
-                </select>
-              </label>
-              <label className="cb-curated-sort">Ordina
-                <select value={order} onChange={e=>{setOrder(e.target.value as 'name'|'routes');setSiteLimit(16);}}>
-                  <option value="name">Nome A–Z</option><option value="routes">Numero vie</option>
-                </select>
-              </label>
-            </div>
+            {filterToolbar}
             <ClimbingContributionPanel selected={null} mapPicked={communityPick}
               duplicateSubjects={duplicateSubjects}
               onPickModeChange={setCommunityPickEnabled}
