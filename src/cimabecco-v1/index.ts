@@ -7,4 +7,4 @@ export { OrganizationFeed, type OrganizationFeedItem, type OrganizationFeedKind 
 export { EditorWizard, EDITOR_STEPS, type EditorStep, type EditorWizardProps } from './EditorWizard';
 
 export { IndexResultRow, type IndexResultRowProps } from './IndexResultRow';
-export { V1Brand, V1Categories, V1FloatingNavigation } from './V1Navigation';
+
