@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { mkdirSync } from 'node:fs';
 
 test.describe('CimaBecco V1 — un unico indice laghi senza inventare equivalenze G0/G1/G2',()=>{
   for(const width of [390,1440]){
@@ -38,9 +39,16 @@ test.describe('CimaBecco V1 — un unico indice laghi senza inventare equivalenz
       await quality.selectOption('G0');
       await expect(shell.locator('.cbv1-row__eyebrow',{hasText:'G0'}).first()).toBeVisible({timeout:30_000});
       await expect(shell.locator('.cbv1-row__eyebrow',{hasText:'G2'})).toHaveCount(0);
-      // The many anonymous source polygons must not have fake canonical URLs.
+      // Select a real anonymous source ID from the published census (G0):
+      // sorting/pagination must not make a test depend on first-page accidents.
+      const response=await page.request.get('/data/atlas/natural-lake-census-map-v1.json');
+      expect(response.ok()).toBeTruthy();
+      const raw=await response.json() as {records:Array<{previewSlug:string|null;sourceFeatureId:string}>};
+      const anonymous=raw.records.find(x=>x.previewSlug===null);
+      expect(anonymous).toBeTruthy();
+      await search.fill(anonymous!.sourceFeatureId);
       const sourceButton=shell.locator('button.cbv1-row--button').first();
-      await expect(sourceButton).toBeVisible();
+      await expect(sourceButton).toBeVisible({timeout:30_000});
       await sourceButton.click();
       await expect(shell.locator('.cbv1-lakes__source-detail')).toBeVisible();
       await expect(shell.locator('.cbv1-lakes__source-detail')).toContainText('G0');
@@ -54,6 +62,10 @@ test.describe('CimaBecco V1 — un unico indice laghi senza inventare equivalenz
       await expect(shell.locator('.cbv1-row').first()).toBeVisible();
       await expect(map).toHaveAttribute('data-lakes-map-instance','stable');
       expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(3);
+      if(process.env.CB_CAPTURE_CBV1_CARTO==='1'){
+        mkdirSync('build/cimabecco-v1',{recursive:true});
+        await page.screenshot({path:`build/cimabecco-v1/laghi-${width}-${test.info().project.name}.png`,fullPage:false});
+      }
     });
   }
 
