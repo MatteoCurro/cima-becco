@@ -40,6 +40,26 @@ Passare dai laboratori approvati a un **unico sistema di template React** per l'
 - [ ] Migrarli tutti: sentieri, ferrate, falesie, cime, passi, laghi, rifugi, bivacchi, paesi, trekking, sezioni CAI, palestre quando dati reali.
 - **Gate:** stesso scheletro DOM/CSS, selezione mappa ↔ elenco corretta, filtri in rail, test su dati veri e vuoti.
 
+## Tranche 3 — indici geografici sul template V1
+- [x] Una **sola** UI `AlpineExploreIndexV1` per `rifugi`, `bivacchi`, `paesi`, alimentata dai rispettivi controller e `loadAlpinePlaces()` esistenti.
+- [x] Catalogo e filtri riusati: nessuna API, fonte, permalink o pipeline duplicata. La toolbar originale viene montata nella shell V1 oppure nella pagina classic.
+- [x] Stage MapLibre `AlpineAtlasMap` a tutta altezza; foto reali e immagini topografiche dichiarate solo tramite `AlpinePlaceVisual`. Le schede mantengono URL `alpinePlaceLink()`.
+- [x] Un layer d'evidenziazione **non clusterizzato** mostra la posizione reale all'hover anche quando i pin appartengono a cluster, senza cambiare zoom, direzione o centro mappa.
+- [x] Filtri, ordinamenti e categorie rimangono nel rail. La preview della posizione selezionata dalla mappa è sovrapposta allo stage; il link apre la scheda.
+- [x] E2E `tests/cimabecco-v1-alpine-index.spec.ts`: 3 categorie × 390/1440, persistenza DOM MapLibre durante la ricerca, assenza di overflow, cambio categoria e rollback classic.
+- [x] Il test E2E viene eseguito dalla pipeline `review-ui.yml`, oltre alla suite falesie e CAI.
+- [ ] **Verificare il risultato dell'ultimo run**; l'implementazione non costituisce da sola certificazione mobile/WebKit.
+- [ ] Estendere lo stesso pattern a ferrate, sentieri, laghi, cime, trekking e organizzazioni quando il loro adapter restituisce coordinate/fonte verificate.
+
+## Riconciliazione funzionale PR #251 (necessaria prima del rilascio)
+La PR precedente è ancora **draft e non mergeabile** rispetto a `main`; non inglobare il CSS delle vecchie varianti visive in CimaBecco V1. Il confronto codice indica modifiche condivise a `AlpineAtlasMap`, `ClimbingCuratedPage`, `CaiOrganizationsPage`, `src/main.tsx` e alle Actions; un merge cieco causerebbe regressioni.
+
+1. Ricuperare separatamente il **comportamento cartografico** di `terrainCamera.ts` e la gestione delle quote di `mountainBasemap.ts` (curve reali `ele`, provider e fallback), con nuova nomenclatura CimaBecco V1.
+2. Integrare nel solo `AlpineAtlasMap` finale le funzionalità di camera 2D/3D, DEM opzionale e preview cliccabili; preservare `highlightedPlaceSlug` di questa tranche e l'highlight naturale/falesie.
+3. Recuperare `MapView.tsx` per gli indici sentieri/cime senza copiare la CSS `terraFormaInternal.css` o montare nuovi provider.
+4. Verificare su veri luoghi foto, quota, 3D e marker; confrontare screenshot WebKit/mobile e ripetere la CI. Soltanto dopo riconciliare il resto della PR #251 e chiarire il suo stato.
+5. Le modifiche storiche al branding della PR #251 sono superate: **nome pubblico e nuovi componenti = CimaBecco V1**.
+
 ## Step 3 — Dossier dei luoghi e arrampicata (P0)
 - [ ] `DossierTemplate` e moduli facts/media/related, mai una nuova pagina ad hoc per categoria.
 - [ ] Falesie: stessa foto-topo versionata in lettura/editing; marker settore/via, linee selezionabili e tooltip accessibili; wizard in step e proposta moderata/storico.
