@@ -67,10 +67,10 @@ test.describe('CimaBecco V1 · trekking documentati e GPX delle singole tappe',(
       await expect(shell.locator('.cbv1-trek__map-caption')).toContainText('Tappa');
       const sourcePath=withGeometry.documentedStages!.find(x=>x.geometryPath)?.geometryPath;
       expect(sourcePath).toMatch(/^\/data\/trekking-tracks\/[a-z0-9-]+\/[a-z0-9-]+\.json$/);
-      await expect(shell.locator('.cbv1-trek__map-caption')).not.toContainText('intero trekking');
       // When missing or invalid, the real loader may report no line; the UI
-      // must then say so instead of inventing a polyline.
-      await expect(shell.locator('.cbv1-trek__map-caption')).toContainText(/TRACCIA DI FONTE|GEOMETRIA NON DISPONIBILE/,{timeout:30_000});
+      // must then say so instead of inventing a polyline or promising a complete trek.
+      await expect(shell.locator('.cbv1-trek__map-caption')).toContainText(
+        /NON INTERO TREKKING|GEOMETRIA NON DISPONIBILE/,{timeout:30_000});
       await shell.getByRole('button',{name:'Chiudi anteprima'}).click();
       await expect(shell.locator('.cbv1-trek__map-caption')).toContainText('Seleziona un trekking');
     }
