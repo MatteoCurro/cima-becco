@@ -6,6 +6,7 @@ export type IndexResultRowProps = {
   href?: string;
   /** Select a source geometry when no individual page exists. */
   onActivate?: () => void;
+  actionLabel?: string;
   /** G0 source directory entries may navigate externally, never to an invented dossier. */
   target?: '_blank' | '_self';
   title: string;
@@ -19,7 +20,7 @@ export type IndexResultRowProps = {
 };
 
 export function IndexResultRow({
-  href, onActivate, target, title, eyebrow, summary, facts, media, mediaCaption,
+  href, onActivate, actionLabel, target, title, eyebrow, summary, facts, media, mediaCaption,
   highlighted = false, onHighlight,
 }: IndexResultRowProps) {
   const body = <>
@@ -49,7 +50,7 @@ export function IndexResultRow({
   if(onActivate)return <div className={className+' cbv1-row--source'} {...handlers}>
     {body}
     <button className="cbv1-row--button" type="button"
-      aria-label={'Evidenzia il perimetro di fonte sulla mappa: '+title}
+      aria-label={actionLabel || ('Apri: '+title)}
       onClick={onActivate}/>
   </div>;
   return <div className={className} {...handlers}>{body}</div>;}
