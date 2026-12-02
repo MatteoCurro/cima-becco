@@ -1,0 +1,56 @@
+name: Review external GitHub climbing inventories G0
+
+on:
+  pull_request:
+    paths:
+      - scripts/audit_climbing_github_sources_g0_v1.py
+      - tests/test_audit_climbing_github_sources_g0_v1.py
+      - docs/CLIMBING_GITHUB_REPOSITORIES_AUDIT_G0_V1.md
+      - .github/workflows/audit-climbing-github-external-g0-v1.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  review-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prevent automatic merges and unlicensed data publication
+        run: |
+          python -m py_compile scripts/audit_climbing_github_sources_g0_v1.py
+          python -m unittest discover -s tests -p 'test_audit_climbing_github_sources_g0_v1.py' -v
+      - name: Compare two GitHub crag datasets and four source route lists
+        run: |
+          python scripts/audit_climbing_github_sources_g0_v1.py --fetch-sources --output build/climbing-github-external-g0/review.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = json.loads(Path('build/climbing-github-external-g0/review.json').read_text())
+          assert p['sourceOnly'] and not p['publicationAllowed']
+          assert p['crossSourceMerges'] == p['publishedG1'] == p['publishedG2'] == p['seoPagesCreated'] == 0
+          assert p['verifiedSectorParents'] == 0
+          assert p['reviewCandidateCount'] >= 0
+          print('Providers checked:', list(p['sources']))
+          print('Names/points requiring review:', p['reviewCandidateCount'])
+          print('Source failures:', p['sourceErrors'])
+          for provider, stats in sorted(p['sources'].items()):
+              print('Source', provider, 'valid:', stats['totalValidClimbingPlaces'],
+                    'exact-name candidates:', stats['exactNameCandidateRecords'],
+                    'nearby candidates:', stats['nearbyCandidateRecords'])
+          for name, stats in sorted(p['guideRouteLists'].items()):
+              print('Guide', name, 'route records:', stats['routeRows'],
+                    'with grades:', stats['withReportedGrade'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: climbing-external-github-review-g0
+          path: build/climbing-github-external-g0/review.json
+          if-no-files-found: warn
+          retention-days: 14
