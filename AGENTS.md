@@ -8,6 +8,9 @@ Questo file conserva le **decisioni tecniche e di prodotto vincolanti per chi sv
 3. [Fonti escursionistiche](docs/FONTI_ESCURSIONISTICHE.md) — provenienza, licenze, limiti tecnici dei sentieri.
 4. [Bibbia Community, Profili e Social](docs/COMMUNITY_PROFILI_E_SOCIAL.md) — **solo per account, activity/route utenti, rivendicazioni, social sharing, privacy e gamification**; non modifica la fonte canonica dell'Atlante.
 
+## Studi esterni (riferimenti, non decisioni applicative)
+- [Utility open source climbing e piano per tranche](docs/CLIMBING_OPEN_SOURCE_UTILITIES_ROADMAP_V1.md) — registro delle sorgenti da valutare, licenze, gap analysis e proposta di implementazione. Non sostituisce le Bibbie canoniche e non autorizza import o copia di contenuti.
+
 ## Decisioni di prodotto da ricordare
 
 - Cima Becco è **atlante informativo della montagna**. Arricchimento massivo dei metadati e relazioni territoriali sono prioritari rispetto all'import di nuove tracce.
