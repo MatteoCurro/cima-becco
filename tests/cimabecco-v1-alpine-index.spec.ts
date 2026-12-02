@@ -95,3 +95,41 @@ test.describe('CimaBecco V1 — un unico indice sui cataloghi reali', () => {
     await expect(page.locator('.cbv1-shell--index')).toBeVisible({timeout:40_000});
   });
 });
+
+test('Comuni: @dossier permalink SEO pubblicato, tema identico e larghezza piena', async ({page,browser})=>{
+  test.skip(!process.env.CB_HOME_PREVIEW,'Verifica del vero HTML prerenderizzato, non del fallback Vite dev');
+  test.setTimeout(120_000);
+  const records=[['montorso-vicentino','Montorso Vicentino'],['cassago-brianza','Cassago Brianza']] as const;
+  const noJs=await browser.newContext({javaScriptEnabled:false,baseURL:'http://localhost:5180'});
+  try {
+    const raw=await noJs.newPage();
+    for(const [slug,name] of records){
+      const path='/comuni/'+slug+'/';
+      const response=await raw.goto(path);
+      expect(response?.ok()).toBeTruthy();
+      await expect(raw.locator('h1')).toHaveText(name);
+      await expect(raw.locator('link[rel=canonical]')).toHaveAttribute('href',new RegExp('/comuni/'+slug+'/$'));
+      await expect(raw.locator('#cb-seo-fallback-style')).toHaveCount(1);
+      await expect(raw.locator('script[type=module]')).toHaveCount(1);
+    }
+  } finally {await noJs.close();}
+  for(const [slug,name] of records){
+    await page.setViewportSize({width:1440,height:900});
+    await page.goto('/comuni/'+slug+'/');
+    const shell=page.locator('.cbv1-dossier-shell');
+    await expect(shell.locator('h1')).toHaveText(name,{timeout:45_000});
+    await expect(shell.locator('.cb-municipality-profile')).toHaveCount(1);
+    await expect(page.locator('#cb-seo-fallback-style')).toHaveCount(0);
+    await expect(page.locator('link[href*="family=Archivo"]')).toHaveCount(1);
+    await expect(page.locator('.cbv1-floating-nav-root .site-header')).toHaveCount(1);
+    await expect.poll(async()=>shell.evaluate(el=>{
+      const s=el.getBoundingClientRect(),rail=el.querySelector('.cbv1-rail')?.getBoundingClientRect(),stage=el.querySelector('.cbv1-stage')?.getBoundingClientRect();
+      return !!rail&&!!stage&&s.width>=innerWidth-3&&s.left<=3&&stage.right>=innerWidth-3&&Math.abs(rail.right-stage.left)<=3&&stage.height>=innerHeight-3;
+    }),{timeout:20_000}).toBe(true);
+    await page.setViewportSize({width:390,height:844});
+    await expect.poll(async()=>shell.evaluate(el=>{
+      const rail=el.querySelector('.cbv1-rail')?.getBoundingClientRect(),stage=el.querySelector('.cbv1-stage')?.getBoundingClientRect();
+      return !!rail&&!!stage&&stage.width>=innerWidth-3&&stage.bottom<=rail.top+3&&document.documentElement.scrollWidth<=innerWidth+3;
+    })).toBe(true);
+  }
+});
