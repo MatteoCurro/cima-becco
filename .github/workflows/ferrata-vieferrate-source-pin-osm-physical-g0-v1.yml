@@ -1,0 +1,120 @@
+name: VieFerrate authored map pins versus original OSM ferrata technical lines G0
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feat/ferrata-vieferrate-source-pins-to-physical-osm-g0-v1
+    paths:
+      - scripts/reconcile_vieferrate_source_map_pins_osm_physical_g0_v1.py
+      - tests/test_reconcile_vieferrate_source_map_pins_osm_physical_g0_v1.py
+      - .github/workflows/ferrata-vieferrate-source-pin-osm-physical-g0-v1.yml
+  pull_request:
+    paths:
+      - scripts/reconcile_vieferrate_source_map_pins_osm_physical_g0_v1.py
+      - tests/test_reconcile_vieferrate_source_map_pins_osm_physical_g0_v1.py
+      - .github/workflows/ferrata-vieferrate-source-pin-osm-physical-g0-v1.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ferrata-vieferrate-source-pin-osm-g0-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  reviewed-map-point-to-original-osm-geometry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MAP_TAG: ferrata-vieferrate-source-linked-maps-g0-20261129
+      REVIEW_TAG: ferrata-vieferrate-249-spatial-technical-review-g0-20261129
+      OSM_TAG: geofabrik-ferrata-relations-g0-20261129
+      OUT: build/via-ferrata-g0/vieferrate-author-map-pin-osm-review
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned geometry projection libraries
+        run: |
+          python -m pip install --disable-pip-version-check 'shapely==2.1.2' 'pyproj==3.7.2'
+      - name: Test separate map pins, original OSM geometry and G0-only sameAs gate
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_reconcile_vieferrate_source_map_pins_osm_physical_g0_v1.py' -v
+          python -m compileall -q scripts/reconcile_vieferrate_source_map_pins_osm_physical_g0_v1.py
+      - name: Reuse three existing immutable national source releases
+        if: github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          mkdir -p build/ferrata-map-join
+          gh release download "$MAP_TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern vieferrate-source-linked-map-refs-g0-v1.json --dir build/ferrata-map-join
+          gh release download "$REVIEW_TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern vieferrate-249-source-reconciled-g0.json --dir build/ferrata-map-join
+          gh release download "$OSM_TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern physical-source-lines.geojson --dir build/ferrata-map-join
+      - name: Measure actual author map pin distance to OSM physical source geometries
+        if: github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          python scripts/reconcile_vieferrate_source_map_pins_osm_physical_g0_v1.py \
+            --source-maps build/ferrata-map-join/vieferrate-source-linked-map-refs-g0-v1.json \
+            --source-review build/ferrata-map-join/vieferrate-249-source-reconciled-g0.json \
+            --original-osm-lines build/ferrata-map-join/physical-source-lines.geojson \
+            --out "$OUT"
+          jq -e '
+            .releaseChannel == "FERRATA_VIEFERRATE_249_AUTHOR_MAP_PIN_OSM_PHYSICAL_PROXIMITY_G0_V1"
+            and .qualityGate == "G0" and .isPublished == false
+            and .seoIndexable == false and .routingAllowed == false
+            and .counts.documentsPreserved == 249
+            and .counts.originalSourceOSMWayGeometries == 1243
+            and .counts.sourceDocumentsWithSinglePlacePin == 30
+            and .counts.physicalSameAsVerified == 0
+            and .counts.newG1 == 0 and .counts.newG2 == 0
+          ' "$OUT/summary.json"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('build/via-ferrata-g0/vieferrate-author-map-pin-osm-review')
+          j=json.loads((p/'source-pin-osm-way-review-g0.json').read_text())
+          assert len(j['records'])==249
+          assert len({row['sourceId'] for row in j['records']})==249
+          assert all(not row['sameFerrataVerified'] and not row['routingAllowed']
+                     for row in j['records'])
+          assert all(not c['sameFerrataVerified'] and not c['technicalEntryVerified']
+                     for row in j['records'] for c in row['sourceCandidateComponentDistances'])
+          print('SOURCE_PIN_OSM_ORIGINAL_WAY_METRE_QA',json.dumps(j['counts'],sort_keys=True))
+          print('SOURCE_PIN_EXAMPLES',json.dumps([{
+            'name':row['sourceNameOriginal'],
+            'minimumOSMWayDistanceM':row['nearestPhysicalWayM'],
+            'sourceCandidateCount':len(row['sourceCandidateComponentDistances']),
+            'reviewState':row['sourceMapPointStatus']}
+            for row in j['records'] if row['sourceMapPoint']][:16],ensure_ascii=False))
+          PY
+          test -z "$(git status --porcelain -- public/ src/)"
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          name: ferrata-vieferrate-30-map-pins-original-osm-physical-geometry-g0
+          path: build/via-ferrata-g0/vieferrate-author-map-pin-osm-review/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Archive read-only 249 source references and 30 proximity reviews
+        if: github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          TAG=ferrata-vieferrate-30-source-pins-osm-review-g0-20261129
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Existing immutable map-pin/source-line G0 review; do not overwrite."
+            exit 0
+          fi
+          gh release create "$TAG" \
+            "$OUT/summary.json" "$OUT/source-pin-osm-way-review-g0.json" \
+            "$OUT/source-pin-osm-distances-g0.csv" \
+            --repo "$GITHUB_REPOSITORY" --target main \
+            --title "Ferrate VieFerrate: 30 punti autore × segmenti OSM reali G0" \
+            --notes "Original source Google Maps point, actual OSM way geometry, local azimuthal equidistant metre distance. Candidate proximity ONLY, no ferrata sameAs, no confirmed entry or parking, no G1/G2/routing/SEO. Geodata attribution VieFerrate.it and OSM contributors (ODbL)." \
+            --prerelease --latest=false
