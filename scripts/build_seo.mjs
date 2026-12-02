@@ -36,6 +36,7 @@ import { renderReviewedVieFerrateSeo } from './ferrata_vieferrate_reviewed_seo_v
 import { renderCortinaSourceSeo } from './ferrata_cortina_source_seo_g0.mjs';
 import { refugeSchemaProperties } from '../src/lib/refugeStructuredData.js';
 
+import { buildAtlasSitemaps } from './build_atlas_sitemaps.mjs';
 import { summarizeImportCatalog, importHistory } from './import_metrics_v1.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -399,6 +400,7 @@ const APP_ASSETS=[
 const MARK = '<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="25" fill="#143d2f"/><path d="M18 18 Q18 54 42 57 L51 31 L68 55 Q96 50 99 19" fill="none" stroke="#ff2677" stroke-width="13" stroke-linecap="square"/><path d="M30 66 L54 42 L78 62 L69 90 L39 90Z" fill="#e4ffbe"/><path d="M77 63 L108 73 L74 79Z" fill="#ff2677"/><circle cx="57" cy="65" r="3.7" fill="#143d2f"/></svg>';const pages = [];
 
 function page({ path, title, description, image, jsonLd, body, noindex = false }) {
+  path = path.replace(/^\/+|\/+$/g, '') + '/';
   const url = `${SITE}/${path}`;
   const html = `<!doctype html>
 <html lang="it">
@@ -428,7 +430,7 @@ ${APP_ASSETS}
 <main>
 ${body}
 </main>
-<footer>Cima Becco · Ogni cima, un nuovo percorso. <a href="${SITE}/fonti-e-crediti/">Fonti e crediti</a> · <a href="${SITE}/#privacy">Privacy</a></footer>
+<footer>Cima Becco · Ogni cima, un nuovo percorso. <a href="${SITE}/catalogo/">Catalogo completo</a> · <a href="${SITE}/fonti-e-crediti/">Fonti e crediti</a> · <a href="${SITE}/#privacy">Privacy</a></footer>
 </div>
 </body>
 </html>
@@ -473,6 +475,8 @@ function placePage({ slug, name, lat, lng, heightM, kind, country, countryCode, 
   placeUrlBySlug.set(slug, `${SITE}/place/${slug}/`);
   page({
     path: `place/${slug}/`,
+    // Legacy worldwide HillGPX data: preserve the URL, but noindex outside the alpine scope or without substantive source content.
+    noindex: !['IT','AT','CH','FR','DE','SI','LI','MC'].includes(countryCode) || !(routesHere.length || (typeof text==='string' && text.trim().length>=120)),
     title: `${name}${heightM ? ` (${metres(heightM)})` : ''}${where} · Cima Becco`,
     description: description.slice(0, 300),
     image,
@@ -975,6 +979,7 @@ for (const [code, [count]] of Object.entries(index.byCountry)) {
   const [, west, south, east, north] = index.byCountry[code];
   page({
     path: `country/${code.toLowerCase()}/`,
+    noindex: !['IT','AT','CH','FR','DE','SI','LI','MC'].includes(code),
     title: `Highest peaks in ${name} · Cima Becco`,
     description,
     image: photoUrl(peakPhotos[peaks[0].slug]?.[0]),
@@ -1090,6 +1095,7 @@ for (const route of routes) {
   ];
   page({
     path: `route/${route.slug}/`,
+    noindex: !(route.coordinates?.length>=2 && Number.isFinite(route.distanceM) && route.distanceM>0),
     title: `${title} · GPX e informazioni | Cima Becco`,
     description: mountainSeoDescription(description),
     image: image?.url || null,
@@ -1786,17 +1792,21 @@ page({
 });
 // The address list for search engines, the rules for crawlers, and a plain
 // summary for AI assistants.
-const urls = [`${SITE}/`, ...pages];
-writeFileSync(
-  join(DIST, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((url) => `<url><loc>${url}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')}\n</urlset>\n`,
-);
+const territorialEntries=[
+  ...municipalities.map(e=>({url:SITE+'/comuni/'+encodeURIComponent(e.slug)+'/',
+    region:e.administrativeHierarchy?.region,province:e.administrativeHierarchy?.province})),
+  ...(settlementRelease?.isPublished===true&&Array.isArray(settlementRelease.entities)?settlementRelease.entities:[])
+    .filter(e=>e.kind==='settlement'&&e.quality?.gate==='G2'&&e.quality?.seoIndexable===true)
+    .map(e=>({url:SITE+'/borghi/'+encodeURIComponent(e.slug)+'/',
+      region:e.administrativeHierarchy?.region,province:e.administrativeHierarchy?.province})),
+];
+const sitemapReport = buildAtlasSitemaps({dist:DIST,site:SITE,candidates:pages,territorialEntries});
 // Everyone may read everything; the AI search crawlers are named so it is
 // unmistakable that they are welcome.
 const AI_CRAWLERS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended', 'Bingbot'];
 writeFileSync(
   join(DIST, 'robots.txt'),
-  `User-agent: *\nAllow: /\n\n${AI_CRAWLERS.map((bot) => `User-agent: ${bot}\nAllow: /`).join('\n\n')}\n\nSitemap: ${SITE}/sitemap.xml\n`,
+  `User-agent: *\nAllow: /\n\n${AI_CRAWLERS.map((bot) => `User-agent: ${bot}\nAllow: /`).join('\n\n')}\n\nSitemap: ${SITE}/sitemap-index.xml\n`,
 );
 const topCountries = Object.entries(index.byCountry).sort((a, b) => b[1][0] - a[1][0]).slice(0, 12);
 writeFileSync(
@@ -1808,7 +1818,8 @@ writeFileSync(
 - Home and map: ${SITE}/
 - Routes: ${SITE}/#routes
 - Every place has a page at ${SITE}/place/<slug>/ and every country at ${SITE}/country/<iso-code>/
-- Sitemap: ${SITE}/sitemap.xml
+- Sitemap: ${SITE}/sitemap-index.xml
+- Catalogo HTML: ${SITE}/catalogo/
 - Credits and image source references: ${SITE}/fonti-e-crediti/
 
 ## Countries with the most mapped summits
@@ -1827,4 +1838,4 @@ writeFileSync(
   `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Not found · Cima Becco</title><meta name="robots" content="noindex"><style>${STYLE}</style></head><body><header><a class="brand" href="${SITE}/">${MARK}Cima Becco</a></header><main><h1>That page is not here</h1><p class="sub">It may have moved, or the address has a typo.</p><p><a class="cta" href="${SITE}/">Go to Cima Becco</a></p></main></body></html>\n`,
 );
 
-console.log(`SEO: ${pages.length.toLocaleString('en')} pages, sitemap with ${urls.length.toLocaleString('en')} URLs, robots.txt, llms.txt for ${SITE}`);
+console.log(`SEO: ${pages.length.toLocaleString('en')} pages, sitemap with ${sitemapReport.totalUrls.toLocaleString('en')} URLs, robots.txt, llms.txt for ${SITE}`);
