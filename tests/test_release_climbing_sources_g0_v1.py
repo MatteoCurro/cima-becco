@@ -99,10 +99,59 @@ class ProviderIsolationTests(unittest.TestCase):
             self.assertEqual(previous,after)
             self.assertEqual(audit["changedHeldForReview"],1)
 
-    def test_failed_provider_does_not_submit_partial_normalized_file(self):
+    def test_failed_cell_keeps_only_complete_neighbour_cell(self):
         with tempfile.TemporaryDirectory() as d:
             home=Path(d);fixture=make_fixture(home)
-            # One requested cell is missing, so a partial OSM result must be discarded.
+            # The missing Val di Mello cell is rejected; Arco is separately
+            # complete and must survive beside OpenBeta.
+            release,audit=run_release(
+                root=home/"build",public_file=home/"public"/"release.json",
+                fixture_dir=fixture,checked_at=TS,
+                osm_cells="arco_sarca,val_di_mello",openbeta_pages=1,
+                page_size=1,min_osm=1,min_openbeta=1)
+            self.assertEqual(release["recordCount"],2)
+            self.assertEqual({r["sourceProvider"] for r in release["records"]},
+                             {"osm","openbeta"})
+            self.assertEqual(audit["successfulOsmCells"],["arco_sarca"])
+            self.assertFalse(audit["osmCoverageCompleteForRequestedCells"])
+            self.assertTrue(audit["partialProviderAvailability"])
+            self.assertEqual(audit["providerFailures"][0]["scope"],"val_di_mello")
+
+
+    def test_osm_cell_survives_when_openbeta_and_neighbour_are_down(self):
+        with tempfile.TemporaryDirectory() as d:
+            home=Path(d);fixture=make_fixture(home,openbeta=False)
+            release,audit=run_release(
+                root=home/"build",public_file=home/"public"/"release.json",
+                fixture_dir=fixture,checked_at=TS,
+                osm_cells="arco_sarca,val_di_mello",openbeta_pages=1,
+                page_size=1,min_osm=1,min_openbeta=1)
+            self.assertEqual(release["recordCount"],1)
+            self.assertEqual(release["records"][0]["sourceProvider"],"osm")
+            self.assertEqual(audit["successfulProviders"],1)
+            self.assertEqual(len(audit["providerFailures"]),2)
+
+    def test_overlapping_osm_cells_deduplicate_same_source_identity(self):
+        with tempfile.TemporaryDirectory() as d:
+            home=Path(d);fixture=make_fixture(home)
+            (fixture/"osm_val_di_mello.json").write_text(json.dumps(OSM))
+            release,audit=run_release(
+                root=home/"build",public_file=home/"public"/"release.json",
+                fixture_dir=fixture,checked_at=TS,
+                osm_cells="arco_sarca,val_di_mello",openbeta_pages=1,
+                page_size=1,min_osm=1,min_openbeta=1)
+            self.assertEqual(release["recordCount"],2)
+            self.assertTrue(audit["osmCoverageCompleteForRequestedCells"])
+            osm=[p for p in audit["providers"] if p["provider"]=="osm"][0]
+            self.assertEqual(osm["duplicateIdsBetweenBatches"],1)
+            self.assertEqual(osm["acceptedG0"],1)
+
+    def test_conflicting_osm_source_id_across_cells_is_not_promoted(self):
+        with tempfile.TemporaryDirectory() as d:
+            home=Path(d);fixture=make_fixture(home)
+            conflicting=json.loads(json.dumps(OSM))
+            conflicting["elements"][0]["tags"]["name"]="Conflicting source name"
+            (fixture/"osm_val_di_mello.json").write_text(json.dumps(conflicting))
             release,audit=run_release(
                 root=home/"build",public_file=home/"public"/"release.json",
                 fixture_dir=fixture,checked_at=TS,
@@ -110,7 +159,23 @@ class ProviderIsolationTests(unittest.TestCase):
                 page_size=1,min_osm=1,min_openbeta=1)
             self.assertEqual(release["recordCount"],1)
             self.assertEqual(release["records"][0]["sourceProvider"],"openbeta")
-            self.assertEqual(audit["providerFailures"][0]["provider"],"osm")
+            self.assertEqual(audit["providerFailures"][0]["scope"],"cross_cell_identity")
+            self.assertFalse(audit["osmCoverageCompleteForRequestedCells"])
+
+    def test_bad_osm_cell_does_not_replace_prior_valid_source_records(self):
+        with tempfile.TemporaryDirectory() as d:
+            home=Path(d);fixture=make_fixture(home)
+            earlier,_=launch(home,fixture)
+            previous=(home/"public"/"release.json").read_bytes()
+            (fixture/"osm_arco_sarca.json").unlink()
+            next_release,audit=run_release(
+                root=home/"build",public_file=home/"public"/"release.json",
+                fixture_dir=fixture,checked_at=TS,
+                osm_cells="arco_sarca,val_di_mello",openbeta_pages=1,
+                page_size=1,min_osm=1,min_openbeta=1)
+            self.assertEqual(next_release,earlier)
+            self.assertEqual((home/"public"/"release.json").read_bytes(),previous)
+            self.assertEqual(audit["successfulOsmCells"],[])
 
     def test_invalid_scope_stops_before_writing(self):
         with tempfile.TemporaryDirectory() as d:
