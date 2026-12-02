@@ -1,0 +1,240 @@
+name: Climbing curated national batch 14-37 of 96 (24 shards, G1 provenance)
+on:
+  push:
+    branches:
+      - feat/climbing-curated-national-batch-14-37-20261130
+    paths:
+      - scripts/combine_curated_climbing_batch_v1.py
+      - tests/test_combine_curated_climbing_batch_v1.py
+      - tests/test_pipeline_climbing_technical_fields_v1.py
+      - scripts/import_cragguide_hierarchy_v1.py
+      - scripts/climbing_curated_publication_gate_v1.py
+      - .github/workflows/cragguide-national-curated-batch-14-37-v1.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+# The entire batch (including publishing the PR proposal) is serialized.
+# Never cancel a running crawl: partial checkpoints matter.
+concurrency:
+  group: cragguide-national-curated-batch-14-37
+  cancel-in-progress: false
+
+jobs:
+  offline-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reuse tested parser/curation and verify additive batch gates
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check 'beautifulsoup4>=4.12,<5' 'requests>=2.31,<3'
+          python -m unittest discover -s tests -p 'test_import_cragguide_hierarchy_v1.py' -v
+          python -m unittest discover -s tests -p 'test_climbing_curated_publication_gate_v1.py' -v
+          python -m unittest discover -s tests -p 'test_reconcile_cragguide_curated_stage_v1.py' -v
+          python -m unittest discover -s tests -p 'test_combine_curated_climbing_batch_v1.py' -v
+          python -m unittest discover -s tests -p 'test_pipeline_climbing_technical_fields_v1.py' -v
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          data=Path('source-archives/cragguide-italy-roots-g0-20261129.json').read_bytes()
+          meta=json.loads(Path('source-archives/cragguide-italy-roots-g0-20261129.meta.json').read_text())
+          assert len(data)>1000
+          assert hashlib.sha256(data).hexdigest()==meta['sha256']
+          assert meta['roots']==2460 and not meta['publicSiteAsset']
+          print('IMMUTABLE_SOURCE_INDEX',meta['sha256'],'roots',meta['roots'])
+          PY
+
+  collect-and-gate:
+    needs: offline-contract
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing source parser
+        run: python -m pip install --disable-pip-version-check 'beautifulsoup4>=4.12,<5' 'requests>=2.31,<3'
+      - name: Recover ONLY same-shard checksum-validated checkpoint
+        run: |
+          set -euo pipefail
+          mkdir -p build/climbing-batch/staging build/climbing-batch/reviewed
+          name="cragguide-national-shard-${SHARD}-of-96"
+          previous_run="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$name&per_page=100" \
+            --jq '[.artifacts[] | select(.expired == false and .workflow_run.head_branch == "feat/climbing-curated-national-batch-14-37-20261130")] | sort_by(.created_at) | last | .workflow_run.id // empty')"
+          if [ -n "$previous_run" ]; then
+            gh run download "$previous_run" --repo "$GITHUB_REPOSITORY" \
+              --name "$name" --dir build/climbing-batch/previous
+            test -s build/climbing-batch/previous/source-checkpoint.json
+            echo "RESUME_SHARD=$SHARD PREVIOUS_RUN=$previous_run"
+          else
+            echo "NEW_SHARD=$SHARD"
+          fi
+      - name: Recursively acquire at most 250 additional pages, robots and spacing enforced
+        run: |
+          set -euo pipefail
+          previous=()
+          if [ -s build/climbing-batch/previous/source-checkpoint.json ]; then
+            previous=(--previous build/climbing-batch/previous/source-checkpoint.json)
+          fi
+          python -m scripts.import_cragguide_hierarchy_v1 \
+            --snapshot source-archives/cragguide-italy-roots-g0-20261129.json \
+            --shard "$SHARD" --shards 96 --max-pages 250 --spacing 1.2 \
+            "${previous[@]}" \
+            --output build/climbing-batch/staging/source-checkpoint.json
+      - name: Reconcile only a COMPLETE shard; never include drafts in artifact
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import json,os
+          s=json.loads(Path('build/climbing-batch/staging/source-checkpoint.json').read_text())
+          assert s['shard']==int(os.environ['SHARD']) and s['shards']==96
+          assert s['seoIndexable'] is False and s['stats']['publishedCanonicalEntities']==0
+          print('NATIONAL_SOURCE',s['shard'],s['stats'])
+          if s['status']!='source_only_snapshot_complete':
+              print('INCOMPLETE_CHECKPOINT_HELD_FROM_PUBLICATION')
+              Path('build/climbing-batch/partial-shard.txt').write_text(str(s['shard']))
+          PY
+          if [ -s build/climbing-batch/partial-shard.txt ]; then exit 0; fi
+          python -m scripts.reconcile_cragguide_curated_stage_v1 \
+            --source build/climbing-batch/staging/source-checkpoint.json \
+            --output build/climbing-batch/reviewed/approved-candidates-not-published.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('build/climbing-batch/reviewed/approved-candidates-not-published.json').read_text())
+          a=d['audit']
+          assert d['publicationEnabled'] is False and d['seoIndexable'] is False
+          assert a['approvedCandidateCount']+a['requiresPrivateReviewCount']==a['inputRecords']
+          assert a['adminReviewRowsPersisted']==0 and a['publicPagesDeployed']==0
+          assert a['sameAsOsmAutomaticallyPromoted']==0
+          assert all(not any(k in row for k in ('sourceEvidence','reviewReasons','reviewNote','conflicts'))
+                     for row in d['approvedCandidates'])
+          print('CURATED_G1_PROPOSAL_NOT_PUBLISHED',a)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cragguide-national-shard-${{ matrix.shard }}-of-96
+          path: build/climbing-batch/staging/source-checkpoint.json
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: climbing-curated-batch-stage-${{ matrix.shard }}-of-96
+          path: build/climbing-batch/reviewed/approved-candidates-not-published.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+  aggregate-ready-for-release:
+    needs: [offline-contract, collect-and-gate]
+    if: always() && needs.offline-contract.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the ACTUAL main release for additive, immutable merge
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: published-main
+          persist-credentials: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: climbing-curated-batch-stage-*-of-96
+          path: build/climbing-curated-gates
+          merge-multiple: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Consolidate cross-shard site/sector/route identities and quarantine conflicts
+        id: aggregate
+        run: |
+          set -euo pipefail
+          python -m scripts.combine_curated_climbing_batch_v1 \
+            --current published-main/public/data/atlas/climbing-curated-public-v1.json \
+            --stage-dir build/climbing-curated-gates \
+            --index-meta source-archives/cragguide-italy-roots-g0-20261129.meta.json \
+            --start 14 --end 37 \
+            --output build/climbing-release-ready/climbing-curated-public-v1.json \
+            --audit build/climbing-release-ready/curated-batch-audit.json
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          a=json.loads(Path('build/climbing-release-ready/curated-batch-audit.json').read_text())
+          assert len(a['shardsCompleted'])>=1
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write(f"added={a['added']}\n")
+              f.write(f"shards={len(a['shardsCompleted'])}\n")
+          PY
+      - name: Smoke-test merged G1 manifest in the real static site
+        if: steps.aggregate.outputs.added != '' && steps.aggregate.outputs.added != '0'
+        run: |
+          set -euo pipefail
+          cp build/climbing-release-ready/climbing-curated-public-v1.json \
+            published-main/public/data/atlas/climbing-curated-public-v1.json
+          cd published-main
+          npm ci
+          npm run typecheck
+          VITE_BASE=/ VITE_SITE_URL=https://www.cimabecco.it SITE_URL=https://www.cimabecco.it npm run build
+          test -s dist/data/atlas/climbing-curated-public-v1.json
+          test ! -e dist/data/atlas/climbing-source-census-g0-v1.json
+          test ! -e dist/data/atlas/climbing-openclimbing-all-inventory-source-g0-v1.json
+          test ! -e dist/data/atlas/climbing-openclimbing-routes-source-g0-v1.json
+          test ! -e dist/data/atlas/climbing-openbeta-routes-source-g0-v1.json
+      - name: Open data-only PR, leaving merge/deploy to release manager
+        if: steps.aggregate.outputs.added != '' && steps.aggregate.outputs.added != '0'
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          cd published-main
+          target="release/climbing-curated-batch-14-37-20261130"
+          if git ls-remote --exit-code --heads origin "$target" >/dev/null; then
+            echo "Release branch already exists; do NOT force overwrite"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$target"
+          git add public/data/atlas/climbing-curated-public-v1.json
+          if git diff --cached --quiet; then echo "No additions"; exit 0; fi
+          git commit -m "data(climbing): approved G1 national shard batch 14-37"
+          git push origin "$target"
+          gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$target" \
+            --title "Falesie G1: lotto nazionale 2–13, solo schede curate" \
+            --body "Manifest G1 additivo generato dai 12 shard nazionali (solo completati), con gate identità/gerarchia/GPS, collisioni scartate e senza bozze. Build e typecheck su main eseguiti. Merge/deploy riservati al release manager; verificare QA e pagine prima del merge."
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: climbing-national-g1-batch-14-37-proposal-NOT-DEPLOYED
+          path: |
+            build/climbing-release-ready/climbing-curated-public-v1.json
+            build/climbing-release-ready/curated-batch-audit.json
+          if-no-files-found: warn
+          retention-days: 30
