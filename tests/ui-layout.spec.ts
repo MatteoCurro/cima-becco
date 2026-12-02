@@ -115,10 +115,12 @@ test('navbar: comando flottante coerente in home, cataloghi e permalink',async({
       const nav=page.locator('.cbv1-floating-nav-root .site-header');
       await expect(nav).toHaveCount(1,{timeout:45000});
       await expect(nav).toBeVisible();
-      const bounds=await nav.boundingBox();
-      expect(bounds!.width).toBeLessThanOrEqual(230);
-      expect(bounds!.height).toBeLessThanOrEqual(65);
-      expect(bounds!.x+bounds!.width).toBeLessThanOrEqual(width+2);
+      // React can replace the header while the route is hydrating. Wait for
+      // the actual measured layout, retaining all original geometry limits.
+      await expect.poll(async()=>{
+        const bounds=await nav.boundingBox();
+        return !!bounds&&bounds.width<=230&&bounds.height<=65&&bounds.x+bounds.width<=width+2;
+      },{timeout:15000,message:'Floating navbar bounds '+url+' at '+width+'px'}).toBe(true);
       expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+3);
     }
   }
@@ -183,10 +185,11 @@ test('ricerca da URL con parametri: collegamento assoluto alla scheda locale', a
   test.setTimeout(80_000);
   await page.goto('/?utm_source=regressione#routes');
   await page.locator('.cb-explore-trigger').click();
-  const search=page.getByRole('searchbox',{name:/Cerca una cima, un sentiero/});
+  const dialog=page.getByRole('dialog',{name:'Esplora Cima Becco'});
+  const search=dialog.getByRole('searchbox',{name:/Cerca una cima, un sentiero/});
   await expect(search).toBeVisible();
   await search.fill('Bivacco Comici');
-  const suggestion=page.locator('.searchbar-results button').filter({hasText:'Bivacco Comici'}).first();
+  const suggestion=dialog.locator('.searchbar-results button').filter({hasText:'Bivacco Comici'}).first();
   await expect(suggestion).toBeVisible({timeout:30_000});
   await suggestion.click();
   await expect(page).toHaveURL(/\/bivacchi\/[^/]+\/$/,{timeout:30_000});
@@ -295,10 +298,16 @@ test('mappe: canvas full-bleed nello stage per indici e dossier',async({page})=>
     const map=stage.locator('.cb-atlas-map-wrap, .map-wrap > .map').first();
     await expect(stage).toBeVisible({timeout:45000});
     await expect(map).toBeVisible({timeout:45000});
-    const outer=await stage.boundingBox(),inner=await map.boundingBox();
-    expect(outer!.x+outer!.width).toBeGreaterThanOrEqual(1437);
-    expect(Math.abs(outer!.width-inner!.width)).toBeLessThanOrEqual(3);
-    expect(Math.abs(outer!.height-inner!.height)).toBeLessThanOrEqual(3);
+    // Measure both boxes in the same frame; WebKit may detach either node
+    // during route hydration. Never accept a missing box or relaxed bounds.
+    await expect.poll(async()=>page.evaluate(()=>{
+      const stage=document.querySelector('.cbv1-stage');
+      const map=stage?.querySelector('.cb-atlas-map-wrap, .map-wrap > .map');
+      if(!stage||!map)return false;
+      const outer=stage.getBoundingClientRect(),inner=map.getBoundingClientRect();
+      return outer.width>0&&outer.height>0&&inner.width>0&&inner.height>0&&
+        outer.right>=1437&&Math.abs(outer.width-inner.width)<=3&&Math.abs(outer.height-inner.height)<=3;
+    }),{timeout:20000,message:'Full-bleed map bounds '+url}).toBe(true);
     expect(await map.evaluate(el=>getComputedStyle(el).borderRadius)).toBe('0px');
   }
   await page.setViewportSize({width:390,height:844});
