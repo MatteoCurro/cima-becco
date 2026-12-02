@@ -1,7 +1,7 @@
 /** Sitemap and crawlable catalogue derived from the existing SEO publisher.
  * No dataset imports, inferred entities, alias promotion or build-date lastmod.
  */
-import {existsSync,mkdirSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
+import {existsSync,mkdirSync,readFileSync,readdirSync,rmSync,writeFileSync} from 'node:fs';
 import {join,dirname,resolve,sep} from 'node:path';
 
 const xml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
@@ -56,7 +56,7 @@ function catalogHtml(site,url,title,body){
     '<style>body{margin:0;font:1rem/1.6 system-ui,sans-serif;background:#f7f8f2;color:#173b2b}main,header,footer{max-width:76rem;margin:auto;padding:1.5rem}header,footer{border-block-end:1px solid #c9d6c9}a{color:#174c34;text-decoration:underline;text-underline-offset:.2em}h1{font-size:clamp(2rem,6vw,4rem);line-height:1.05}li{padding:.35rem 0}ul{padding-left:1.5rem}small{display:block;color:#42614f}nav a{margin-right:1rem}.catalog-list{columns:2;column-gap:3rem}.catalog-list li{break-inside:avoid}@media(max-width:680px){.catalog-list{columns:1}}</style>'+
     '</head><body><header>'+link(site+'/','CIMA BECCO')+' · '+link(site+'/catalogo/','Catalogo')+'</header><main><h1>'+xml(title)+'</h1>'+body+'</main><footer>'+link(site+'/','Torna alla mappa e all’atlante')+' · '+link(site+'/fonti-e-crediti/','Fonti e crediti')+'</footer></body></html>';
 }
-export function buildAtlasSitemaps({dist,site,candidates,shardSize=5000,directorySize=250}){
+export function buildAtlasSitemaps({dist,site,candidates,territorialEntries=[],shardSize=5000,directorySize=250}){
   if(!Number.isInteger(shardSize)||shardSize<1||shardSize>50000||!Number.isInteger(directorySize)||directorySize<1)throw Error('Invalid sitemap sizing');
   site=site.replace(/\/+$/,'');const root=site+'/';
   const basePath=new URL(root).pathname;
@@ -107,9 +107,50 @@ export function buildAtlasSitemaps({dist,site,candidates,shardSize=5000,director
   // Every paginated directory has a distinct subset, self canonical and links
   // to all neighbours; labels do not invent a relation or physical connection.
   rmSync(join(dist,'catalogo'),{recursive:true,force:true});
-  rmSync(join(dist,'sitemaps'),{recursive:true,force:true});
+  for(const name of readdirSync(dist))if(/^sitemap-[a-z]+-\d{3,}\.xml$/.test(name))rmSync(join(dist,name),{force:true});
   const catalogRows=[], sections=[];
   const catRoot=site+'/catalogo/';
+  // Explicit administrative hierarchy of G2 municipalities/localities only.
+  const regionGroups=new Map(), regionByUrl=new Map();
+  for(const entry of territorialEntries){
+    const row=rows.get(entry.url);
+    if(!row||!['comuni','borghi'].includes(row.group)||typeof entry.region!=='string')continue;
+    const name=entry.region.trim();
+    const slug=name.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+    if(!slug||name.length<3||regionByUrl.has(row.url))continue;
+    if(!regionGroups.has(slug))regionGroups.set(slug,{name,items:[]});
+    const group=regionGroups.get(slug);
+    if(group.name!==name)continue; // do not silently merge conflicting names
+    group.items.push({...row,province:typeof entry.province==='string'?entry.province.trim():''});
+    regionByUrl.set(row.url,slug);
+  }
+  const eligibleRegions=[...regionGroups.entries()].filter(([,g])=>g.items.length>=3).sort((a,b)=>a[1].name.localeCompare(b[1].name,'it'));
+  const publishedRegionSlugs=new Set(eligibleRegions.map(([slug])=>slug));
+  const regionRoot=catRoot+'regioni/';
+  const regionSections=[];
+  const relationLinks=row=>{
+    const related=[...new Set([...row.related,...(inbound.get(row.url)||[])])].filter(u=>rows.get(u)?.group!=='pagine').slice(0,2);
+    return related.length?'<small>Collegamenti nei dossier: '+related.map(u=>link(u,rows.get(u).title)).join(' · ')+'</small>':'';
+  };
+  for(const [slug,region] of eligibleRegions){
+    const list=region.items.slice().sort((a,b)=>a.province.localeCompare(b.province,'it')||a.title.localeCompare(b.title,'it'));
+    const parts=chunks(list,directorySize), path=i=>regionRoot+slug+'/'+(i+1)+'/';
+    regionSections.push('<li>'+link(path(0),region.name)+' · '+list.length+' comuni e località</li>');
+    for(let i=0;i<parts.length;i++){
+      const u=path(i), title=region.name+' – comuni e località ('+(i+1)+'/'+parts.length+')';
+      const nav='<nav aria-label="Pagine del territorio">'+link(regionRoot,'Tutte le regioni')+
+        (i?link(path(i-1),'Precedente'):'')+(i+1<parts.length?link(path(i+1),'Successiva'):'')+'</nav>';
+      const content='<p>Gerarchia amministrativa documentata nel catalogo. I collegamenti dei dossier possono indicare anche luoghi vicini fuori regione, non appartenenza né accessibilità.</p>'+nav+
+        '<ul class="catalog-list">'+parts[i].map(row=>'<li>'+link(row.url,row.title)+(row.province?' · '+xml(row.province):'')+relationLinks(row)+'</li>').join('')+'</ul>'+
+        '<nav aria-label="Seleziona pagina">'+parts.map((_,j)=>j===i?'<strong aria-current="page">'+(j+1)+'</strong>':link(path(j),String(j+1))).join(' ')+'</nav>'+nav;
+      write(fileFor(dist,site,u),catalogHtml(site,u,title,content));catalogRows.push({url:u,group:'catalogo'});
+    }
+  }
+  if(regionSections.length){
+    write(fileFor(dist,site,regionRoot),catalogHtml(site,regionRoot,'Esplora per regione','<p>Comuni e località con gerarchia amministrativa verificata; apri le schede per i collegamenti documentati con altri luoghi dell’atlante.</p><ul>'+regionSections.join('')+'</ul>'));
+    catalogRows.push({url:regionRoot,group:'catalogo'});
+    sections.push('<li>'+link(regionRoot,'Esplora per regione')+' · '+regionSections.length+' regioni</li>');
+  }
   for(const [group,items] of [...groups.entries()].sort(([a],[b])=>a.localeCompare(b))){
     const list=items.slice().sort((a,b)=>a.title.localeCompare(b.title,'it')||a.url.localeCompare(b.url));
     const parts=chunks(list,directorySize);
@@ -122,8 +163,9 @@ export function buildAtlasSitemaps({dist,site,candidates,shardSize=5000,director
       const indexLinks=parts.map((_,j)=>j===i?'<strong aria-current="page">'+(j+1)+'</strong>':link(path(j),String(j+1))).join(' ');
       const body='<p>Voci '+(i*directorySize+1)+'–'+(i*directorySize+parts[i].length)+' di '+items.length+'. Le schede sono ordinate alfabeticamente.</p>'+nav+
         '<ul class="catalog-list">'+parts[i].map(row=>{
-          const related=[...new Set([...row.related,...(inbound.get(row.url)||[])])].filter(u=>rows.get(u)?.group!=='pagine').slice(0,2);
-          return '<li>'+link(row.url,row.title)+(related.length?'<small>Collegamenti nei dossier: '+related.map(u=>link(u,rows.get(u).title)).join(' · ')+'</small>':'')+'</li>';
+          const region=regionByUrl.get(row.url);
+          const territory=publishedRegionSlugs.has(region)?'<small>Regione: '+link(regionRoot+region+'/1/',regionGroups.get(region).name)+'</small>':'';
+          return '<li>'+link(row.url,row.title)+territory+relationLinks(row)+'</li>';
         }).join('')+'</ul><nav aria-label="Seleziona pagina">'+indexLinks+'</nav>'+nav;
       write(fileFor(dist,site,u),catalogHtml(site,u,title,body));catalogRows.push({url:u,group:'catalogo'});
     }
@@ -153,6 +195,7 @@ export function buildAtlasSitemaps({dist,site,candidates,shardSize=5000,director
     catalogUrls:catalogRows.length,totalUrls:all.length,sitemapFiles:sitemapFiles.length,
     byCategory:Object.fromEntries([...groups.entries()].map(([g,v])=>[g,v.length])),
     excluded,documentedLinkEdges:edges,withoutIncomingDossierLinkBeforeCatalog:orphanCount,
+    geographicRegions:eligibleRegions.length,territorialEntities:eligibleRegions.reduce((n,[,g])=>n+g.items.length,0),
     legacyFlat,realLastmodAvailable:false};
   write(join(dist,'data','seo-sitemap-report.json'),JSON.stringify(report,null,2)+'\n');
   console.log('SEO_SITEMAP_AUDIT',JSON.stringify(report));

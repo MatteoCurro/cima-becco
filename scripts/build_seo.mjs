@@ -1792,7 +1792,15 @@ page({
 });
 // The address list for search engines, the rules for crawlers, and a plain
 // summary for AI assistants.
-const sitemapReport = buildAtlasSitemaps({dist:DIST,site:SITE,candidates:pages});
+const territorialEntries=[
+  ...municipalities.map(e=>({url:SITE+'/comuni/'+encodeURIComponent(e.slug)+'/',
+    region:e.administrativeHierarchy?.region,province:e.administrativeHierarchy?.province})),
+  ...(settlementRelease?.isPublished===true&&Array.isArray(settlementRelease.entities)?settlementRelease.entities:[])
+    .filter(e=>e.kind==='settlement'&&e.quality?.gate==='G2'&&e.quality?.seoIndexable===true)
+    .map(e=>({url:SITE+'/borghi/'+encodeURIComponent(e.slug)+'/',
+      region:e.administrativeHierarchy?.region,province:e.administrativeHierarchy?.province})),
+];
+const sitemapReport = buildAtlasSitemaps({dist:DIST,site:SITE,candidates:pages,territorialEntries});
 // Everyone may read everything; the AI search crawlers are named so it is
 // unmistakable that they are welcome.
 const AI_CRAWLERS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended', 'Bingbot'];

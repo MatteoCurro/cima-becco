@@ -16,6 +16,12 @@ test('only final indexable canonical documents, paginated catalogue and sitemap 
   assert.match(flat,/\/cime\/b\/<\/loc>/);assert.doesNotMatch(flat,/falesie\/g1|place\/alias|lastmod/);
   assert.match(readFileSync(join(dist,'catalogo','rifugi','1','index.html'),'utf8'),/\/cime\/b\//);
   assert.match(readFileSync(join(dist,'catalogo','cime','1','index.html'),'utf8'),/\/catalogo\/cime\/2\//);
+  put('comuni/a');put('comuni/b');put('comuni/c');put('comuni/noindex',{noindex:true});
+  const towns=['a','b','c','noindex'].map(p=>site+'/comuni/'+p+'/');
+  const territory=buildAtlasSitemaps({dist,site,candidates:towns,territorialEntries:towns.map(url=>({url,region:'Veneto',province:'Belluno'})),directorySize:2});
+  assert.equal(territory.geographicRegions,1);assert.equal(territory.territorialEntities,3);
+  assert.match(readFileSync(join(dist,'catalogo','regioni','veneto','1','index.html'),'utf8'),/Belluno/);
+  assert.doesNotMatch(readFileSync(join(dist,'catalogo','regioni','veneto','2','index.html'),'utf8'),/comuni\/noindex/);
   put('bad',{canonical:site+'/elsewhere/'});assert.throws(()=>buildAtlasSitemaps({dist,site,candidates:[site+'/bad/']}),/Canonical mismatch/);
   assert.throws(()=>buildAtlasSitemaps({dist,site,candidates:[site+'/missing/']}),/missing HTML/);
  }finally{rmSync(dist,{recursive:true,force:true});}
