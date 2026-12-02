@@ -54,6 +54,8 @@ Tipi richiesti: **located_in, part_of, contains, near (con straightLineKm e meto
 
 ### 1.3 SEO e permalink
 
+**Sitemap Atlas (02/12/2026):** `scripts/build_atlas_sitemaps.mjs` riusa l’allowlist del publisher SEO e verifica l’HTML finale: canonical assoluto univoco, documento reale, nessun `noindex`/redirect. Indice primario `/sitemap-index.xml` con shard tematici root-level; `/sitemap.xml` resta compatibilità transitoria dei workflow esistenti. Nessuna data `lastmod` sintetica. Il catalogo navigabile `/catalogo/` rende raggiungibili tutte le schede ammesse con paginazione e link HTML esistenti nei dossier, senza inventare legami geografici o duplicare le entità. Le nuove famiglie entrano solo quando i loro gate canonici le autorizzano; G0/G1 non promossi. Dettagli, metriche e piano in [SEO_ATLAS.md](SEO_ATLAS.md).
+
 Title e meta description si basano su fatti specifici; schema.org selezionato secondo tipologia solo con contenuto verificato; canonical, hreflang dove presente, alt fotografici e breadcrumb. **Un URL stabile per entità**; gli ID delle sorgenti non sono rivolti al pubblico. Non cambiare gli URL live senza gestione degli alias e dei redirect. Il contenuto scarso o solo template resta **noindex,follow**, ma accessibile via mappa. Le migrazioni rispetto agli URL oggi in uso sono un progetto SEO separato.
 
 ### 1.4 Sistema unico di layout

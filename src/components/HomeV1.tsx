@@ -104,6 +104,7 @@ export function HomeV1({routes}:{routes:Route[]}){
        <a className="navBtn" href="/#rifugi">Atlante</a>
        <a className="navBtn" href="/#routes">Sentieri</a>
        <span className="navSpacer"/>
+       <a className="navIcon" href="/catalogo/" title="Catalogo completo" aria-label="Catalogo completo">☷</a>
        <a className="navIcon" href="/fonti-e-crediti/" title="Fonti dell'Atlante">ⓘ</a>
      </nav>;
  const editorial=<section className="panelView" aria-label="Focus editoriale quotidiano">
