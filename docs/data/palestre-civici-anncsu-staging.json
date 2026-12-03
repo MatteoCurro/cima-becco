@@ -1,11 +1,11 @@
 {
   "status": "verified civic evidence only; not imported into catalog",
-  "inputCommit": "d03477a17585d52ac65b48326e5bad9773769b52",
+  "inputCommit": "9f80cce9f99f935c79bda39f026995b881763993",
   "checkedOn": "2026-12-03",
-  "inputGyms": 213,
+  "inputGyms": 255,
   "existingPositionsPreserved": 4,
-  "matchedCivics": 91,
-  "unmatched": 118,
+  "matchedCivics": 109,
+  "unmatched": 141,
   "source": {
     "producer": "Agenzia delle Entrate / Istat (ANNCSU)",
     "publisher": "anncsu-open/anncsu-viewer original ZIP archive; CC BY 4.0; Cose&Robe API for candidate lookup and boundary check",
@@ -24,7 +24,9 @@
       "sha256": "b011a590656c3a3ebc297fba80726a376aa843b6f164641cf6a4a990021a81d6",
       "date": "2026-01-01",
       "layer": "Com01012026_g/Com01012026_g_WGS84.shp",
-      "method": "Istat municipal polygon keyed by exact PRO_COM_T, validated geometry. A civic point must lie inside and at least 100 m from the generalized polygon boundary. Municipality coordinates projected to UTM32N for distance check. Other records use Cose&Robe published municipal boundary screening."
+      "method": "Istat municipal polygon keyed by exact PRO_COM_T, validated geometry. A civic point must lie inside and at least 100 m from the generalized polygon boundary. Municipality coordinates projected to UTM32N for distance check. Other records use Cose&Robe published municipal boundary screening.",
+      "sardiniaCrosswalk": "https://www.istat.it/wp-content/uploads/2024/09/Codici-statistici-e-denominazioni-delle-unita-amministrative-della-Sardegna.zip",
+      "crosswalkNote": "ANNCSU's historical commune codes 090064 (Sassari) and 092068 (Selargius) match current Istat boundary codes 112050 and 118048 respectively; both code transitions independently verified in official Istat CSV."
     }
   },
   "byId": {
@@ -489,6 +491,38 @@
       ],
       "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.D311&ODONIMO=eq.VIA%20AL%20LAGO&CIVICO=eq.16&ESPONENTE=is.null"
     },
+    "it-gym-0038": {
+      "catalogAddress": "Mindelheimer Straße 12, 39040 Termeno sulla Strada del Vino",
+      "civicAddress": {
+        "municipality": "Termeno sulla Strada del Vino",
+        "istat": "021098",
+        "cadastralCode": "L111",
+        "street": "VIA MINDELHEIM",
+        "houseNumber": 12,
+        "suffix": null
+      },
+      "position": {
+        "lat": 46.3402649,
+        "lng": 11.240175,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "33318984",
+        "surveyMethod": 3
+      },
+      "outsideMunicipality": false,
+      "boundaryEvidence": {
+        "dataset": "https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip",
+        "proComT": "021098",
+        "distanceMetresRounded": 801
+      },
+      "officialIdentifiers": {
+        "nationalStreetId": "1215099",
+        "specificity": null
+      }
+    },
     "it-gym-0045": {
       "catalogAddress": "Via Trento 26, 24035 Curno",
       "civicAddress": {
@@ -656,6 +690,38 @@
       },
       "outsideMunicipality": false,
       "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.C860&ODONIMO=eq.VIA%20TORINO&CIVICO=eq.168&ESPONENTE=is.null"
+    },
+    "it-gym-0059": {
+      "catalogAddress": "Via Giulio e Giacinto Sicuri 17/A, 43124 Alberi, Parma",
+      "civicAddress": {
+        "municipality": "Parma",
+        "istat": "034027",
+        "cadastralCode": "G337",
+        "street": "VIA GIULIO E GIACINTO SICURI",
+        "houseNumber": 17,
+        "suffix": "A"
+      },
+      "position": {
+        "lat": 44.7641525,
+        "lng": 10.3268538,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "30793046",
+        "surveyMethod": 3
+      },
+      "outsideMunicipality": false,
+      "boundaryEvidence": {
+        "dataset": "https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip",
+        "proComT": "034027",
+        "distanceMetresRounded": 3385
+      },
+      "officialIdentifiers": {
+        "nationalStreetId": "530254",
+        "specificity": null
+      }
     },
     "it-gym-0061": {
       "catalogAddress": "Via Vecchia Frigole 36, Lecce",
@@ -912,6 +978,22 @@
         "nationalStreetId": "180125",
         "specificity": null
       }
+    },
+    "it-gym-0075": {
+      "catalogAddress": "Via Combattenti Alleati 1, Silea",
+      "position": {
+        "lat": 45.6512638,
+        "lng": 12.3062094,
+        "source": "https://www.openstreetmap.org/way/246536232",
+        "license": "ODbL"
+      },
+      "evidencePrecision": "building polygon centroid inside the mapped climbing centre, not the public entrance",
+      "sourceMatch": [
+        "https://movelab-climbing.it/",
+        "https://sportlerclimbingcenter.it/contatti-contatti",
+        "https://www.usacli.it/calendario/",
+        "https://api.openstreetmap.org/api/0.6/way/246536232/full.json"
+      ]
     },
     "it-gym-0077": {
       "catalogAddress": "Via Ercole Negri di Sanfront 4, 12100 Cuneo",
@@ -1266,6 +1348,39 @@
       "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.H294&ODONIMO=eq.VIA%20NORVEGIA&CIVICO=eq.11&ESPONENTE=is.null",
       "officialIdentifiers": {
         "nationalStreetId": "592163",
+        "specificity": null
+      }
+    },
+    "it-gym-0109": {
+      "catalogAddress": "Via Antonio Meucci 14, 09047 Selargius",
+      "civicAddress": {
+        "municipality": "Selargius",
+        "istat": "092068",
+        "cadastralCode": "I580",
+        "street": "VIA ANTONIO MEUCCI",
+        "houseNumber": 14,
+        "suffix": null
+      },
+      "position": {
+        "lat": 39.2631239,
+        "lng": 9.1775916,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "12677674",
+        "surveyMethod": 4
+      },
+      "outsideMunicipality": false,
+      "boundaryEvidence": {
+        "dataset": "https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip",
+        "proComT": "118048",
+        "distanceMetresRounded": 315,
+        "crosswalk": "https://www.istat.it/wp-content/uploads/2024/09/Codici-statistici-e-denominazioni-delle-unita-amministrative-della-Sardegna.zip"
+      },
+      "officialIdentifiers": {
+        "nationalStreetId": "977178",
         "specificity": null
       }
     },
@@ -1868,6 +1983,39 @@
       },
       "officialIdentifiers": {
         "nationalStreetId": "833154",
+        "specificity": null
+      }
+    },
+    "it-gym-0154": {
+      "catalogAddress": "Via Giovanni Antonio Carbonazzi 2",
+      "civicAddress": {
+        "municipality": "Sassari",
+        "istat": "090064",
+        "cadastralCode": "I452",
+        "street": "VIA GIOVANNI ANTONIO CARBONAZZI",
+        "houseNumber": 2,
+        "suffix": null
+      },
+      "position": {
+        "lat": 40.716014,
+        "lng": 8.5766463,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "3268599",
+        "surveyMethod": 3
+      },
+      "outsideMunicipality": false,
+      "boundaryEvidence": {
+        "dataset": "https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip",
+        "proComT": "112050",
+        "distanceMetresRounded": 1938,
+        "crosswalk": "https://www.istat.it/wp-content/uploads/2024/09/Codici-statistici-e-denominazioni-delle-unita-amministrative-della-Sardegna.zip"
+      },
+      "officialIdentifiers": {
+        "nationalStreetId": "212220",
         "specificity": null
       }
     },
@@ -2638,480 +2786,1021 @@
         "nationalStreetId": "759851",
         "specificity": null
       }
+    },
+    "it-gym-0217": {
+      "catalogAddress": "Via Carlo De Iuliis 1",
+      "civicAddress": {
+        "municipality": "Pellezzano",
+        "istat": "065090",
+        "cadastralCode": "G426",
+        "street": "VIA CARLO DE IULIIS",
+        "houseNumber": 1,
+        "suffix": null
+      },
+      "position": {
+        "lat": 40.718167,
+        "lng": 14.7735897,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "31602789",
+        "surveyMethod": 4
+      },
+      "outsideMunicipality": false,
+      "boundaryEvidence": {
+        "dataset": "https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip",
+        "proComT": "065090",
+        "distanceMetresRounded": 549
+      },
+      "officialIdentifiers": {
+        "nationalStreetId": "822595",
+        "specificity": null
+      }
+    },
+    "it-gym-0221": {
+      "catalogAddress": "Via Officina Elettrica 7",
+      "civicAddress": {
+        "municipality": "Tolmezzo",
+        "istat": "030121",
+        "cadastralCode": "L195",
+        "street": "VIA OFFICINA ELETTRICA",
+        "houseNumber": 7,
+        "suffix": null
+      },
+      "position": {
+        "lat": 46.409285,
+        "lng": 13.014648,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "20414419",
+        "surveyMethod": 3
+      },
+      "outsideMunicipality": false,
+      "boundaryEvidence": {
+        "dataset": "https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip",
+        "proComT": "030121",
+        "distanceMetresRounded": 1780
+      },
+      "officialIdentifiers": {
+        "nationalStreetId": "422856",
+        "specificity": null
+      }
+    },
+    "it-gym-0224": {
+      "catalogAddress": "Via Alberto Mario 42",
+      "civicAddress": {
+        "municipality": "Fermo",
+        "istat": "109006",
+        "cadastralCode": "D542",
+        "street": "VIA ALBERTO MARIO",
+        "houseNumber": 42,
+        "suffix": null
+      },
+      "position": {
+        "lat": 43.1558614,
+        "lng": 13.7312367,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "20215406",
+        "surveyMethod": 4
+      },
+      "outsideMunicipality": false,
+      "boundaryEvidence": {
+        "dataset": "https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip",
+        "proComT": "109006",
+        "distanceMetresRounded": 3296
+      },
+      "officialIdentifiers": {
+        "nationalStreetId": "933702",
+        "specificity": null
+      }
+    },
+    "it-gym-0226": {
+      "catalogAddress": "Via Galileo Galilei 1, accesso da Via Giuseppe Michielon",
+      "civicAddress": {
+        "municipality": "Portogruaro",
+        "istat": "027029",
+        "cadastralCode": "G914",
+        "street": "VIA GALILEO GALILEI",
+        "houseNumber": 1,
+        "suffix": null
+      },
+      "position": {
+        "lat": 45.780363,
+        "lng": 12.844842,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "6979449",
+        "surveyMethod": 4
+      },
+      "outsideMunicipality": false,
+      "boundaryEvidence": {
+        "dataset": "https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip",
+        "proComT": "027029",
+        "distanceMetresRounded": 1820
+      },
+      "officialIdentifiers": {
+        "nationalStreetId": "499956",
+        "specificity": null
+      }
+    },
+    "it-gym-0227": {
+      "catalogAddress": "Via Quarto Negroni 24",
+      "civicAddress": {
+        "municipality": "Ariccia",
+        "istat": "058009",
+        "cadastralCode": "A401",
+        "street": "VIA QUARTO NEGRONI",
+        "houseNumber": 24,
+        "suffix": null
+      },
+      "position": {
+        "lat": 41.7113579,
+        "lng": 12.6301794,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "28142503",
+        "surveyMethod": 4
+      },
+      "outsideMunicipality": false,
+      "boundaryEvidence": {
+        "dataset": "https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip",
+        "proComT": "058009",
+        "distanceMetresRounded": 656
+      },
+      "officialIdentifiers": {
+        "nationalStreetId": "932703",
+        "specificity": null
+      }
+    },
+    "it-gym-0231": {
+      "catalogAddress": "Via Enrico Mattei 31",
+      "civicAddress": {
+        "municipality": "Scorzè",
+        "istat": "027037",
+        "cadastralCode": "I551",
+        "street": "VIA ENRICO MATTEI",
+        "houseNumber": 31,
+        "suffix": null
+      },
+      "position": {
+        "lat": 45.5612589,
+        "lng": 12.1221071,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "13740343",
+        "surveyMethod": 4
+      },
+      "outsideMunicipality": false,
+      "boundaryEvidence": {
+        "dataset": "https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip",
+        "proComT": "027037",
+        "distanceMetresRounded": 314
+      },
+      "officialIdentifiers": {
+        "nationalStreetId": "656475",
+        "specificity": null
+      }
+    },
+    "it-gym-0233": {
+      "catalogAddress": "Via Cuneo 51, 41012 Carpi",
+      "civicAddress": {
+        "municipality": "Carpi",
+        "istat": "036005",
+        "cadastralCode": "B819",
+        "street": "VIA CUNEO",
+        "houseNumber": 51,
+        "suffix": null
+      },
+      "position": {
+        "lat": 44.767487,
+        "lng": 10.867552,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "3424419",
+        "surveyMethod": 4
+      },
+      "outsideMunicipality": false,
+      "boundaryEvidence": {
+        "dataset": "https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip",
+        "proComT": "036005",
+        "distanceMetresRounded": 2618
+      },
+      "officialIdentifiers": {
+        "nationalStreetId": "731810",
+        "specificity": null
+      }
+    },
+    "it-gym-0234": {
+      "catalogAddress": "Via Duccio di Boninsegna 76, 53100 Siena",
+      "civicAddress": {
+        "municipality": "Siena",
+        "istat": "052032",
+        "cadastralCode": "I726",
+        "street": "VIA DUCCIO DI BONINSEGNA",
+        "houseNumber": 76,
+        "suffix": null
+      },
+      "position": {
+        "lat": 43.3220265,
+        "lng": 11.3437421,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "509889",
+        "surveyMethod": 1
+      },
+      "outsideMunicipality": false,
+      "boundaryEvidence": {
+        "dataset": "https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip",
+        "proComT": "052032",
+        "distanceMetresRounded": 3340
+      },
+      "officialIdentifiers": {
+        "nationalStreetId": "674623",
+        "specificity": null
+      }
+    },
+    "it-gym-0236": {
+      "catalogAddress": "Via Monte Grappa 9, 21040 Castronno",
+      "civicAddress": {
+        "municipality": "Castronno",
+        "istat": "012047",
+        "cadastralCode": "C343",
+        "street": "VIA MONTE GRAPPA",
+        "houseNumber": 9,
+        "suffix": null
+      },
+      "position": {
+        "lat": 45.7517428,
+        "lng": 8.8114647,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "7395578",
+        "surveyMethod": 3
+      },
+      "outsideMunicipality": false,
+      "boundaryEvidence": {
+        "dataset": "https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip",
+        "proComT": "012047",
+        "distanceMetresRounded": 645
+      },
+      "officialIdentifiers": {
+        "nationalStreetId": "403784",
+        "specificity": null
+      }
+    },
+    "it-gym-0238": {
+      "catalogAddress": "Via Trionfale 11258, 00135 Roma",
+      "civicAddress": {
+        "municipality": "Roma",
+        "istat": "058091",
+        "cadastralCode": "H501",
+        "street": "VIA TRIONFALE",
+        "houseNumber": 11258,
+        "suffix": null
+      },
+      "position": {
+        "lat": 41.9602695,
+        "lng": 12.4112547,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "33173551",
+        "surveyMethod": 3
+      },
+      "outsideMunicipality": false,
+      "boundaryEvidence": {
+        "dataset": "https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip",
+        "proComT": "058091",
+        "distanceMetresRounded": 6805
+      },
+      "officialIdentifiers": {
+        "nationalStreetId": "920930",
+        "specificity": null
+      }
+    },
+    "it-gym-0243": {
+      "catalogAddress": "Via Roccafranca 7/B, palestra della scuola Toscanini, 25032 Chiari",
+      "civicAddress": {
+        "municipality": "Chiari",
+        "istat": "017052",
+        "cadastralCode": "C618",
+        "street": "VIA ROCCAFRANCA",
+        "houseNumber": 7,
+        "suffix": "B"
+      },
+      "position": {
+        "lat": 45.5304597,
+        "lng": 9.9255026,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "9020644",
+        "surveyMethod": 4
+      },
+      "outsideMunicipality": false,
+      "boundaryEvidence": {
+        "dataset": "https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip",
+        "proComT": "017052",
+        "distanceMetresRounded": 2521
+      },
+      "officialIdentifiers": {
+        "nationalStreetId": "358367",
+        "specificity": null
+      }
+    },
+    "it-gym-0244": {
+      "catalogAddress": "Viale Europa 4, Centro polisportivo Bellaria, 56025 Pontedera",
+      "civicAddress": {
+        "municipality": "Pontedera",
+        "istat": "050029",
+        "cadastralCode": "G843",
+        "street": "VIALE EUROPA",
+        "houseNumber": 4,
+        "suffix": null
+      },
+      "position": {
+        "lat": 43.6539719,
+        "lng": 10.6331914,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "21613413",
+        "surveyMethod": 3
+      },
+      "outsideMunicipality": false,
+      "boundaryEvidence": {
+        "dataset": "https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip",
+        "proComT": "050029",
+        "distanceMetresRounded": 1288
+      },
+      "officialIdentifiers": {
+        "nationalStreetId": "846918",
+        "specificity": null
+      }
+    },
+    "it-gym-0252": {
+      "catalogAddress": "Via Mazzangrugno 11, 60035 Jesi",
+      "civicAddress": {
+        "municipality": "Jesi",
+        "istat": "042021",
+        "cadastralCode": "E388",
+        "street": "VIA MAZZANGRUGNO",
+        "houseNumber": 11,
+        "suffix": null
+      },
+      "position": {
+        "lat": 43.511423,
+        "lng": 13.266024,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "27722749",
+        "surveyMethod": 4
+      },
+      "outsideMunicipality": false,
+      "boundaryEvidence": {
+        "dataset": "https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip",
+        "proComT": "042021",
+        "distanceMetresRounded": 3140
+      },
+      "officialIdentifiers": {
+        "nationalStreetId": "526817",
+        "specificity": null
+      }
+    },
+    "it-gym-0257": {
+      "catalogAddress": "Via del Picco 7, 26013 Crema",
+      "civicAddress": {
+        "municipality": "Crema",
+        "istat": "019035",
+        "cadastralCode": "D142",
+        "street": "VIA DEL PICCO",
+        "houseNumber": 7,
+        "suffix": null
+      },
+      "position": {
+        "lat": 45.3684863,
+        "lng": 9.676573,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "29522229",
+        "surveyMethod": 3
+      },
+      "outsideMunicipality": false,
+      "boundaryEvidence": {
+        "dataset": "https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip",
+        "proComT": "019035",
+        "distanceMetresRounded": 1835
+      },
+      "officialIdentifiers": {
+        "nationalStreetId": "274177",
+        "specificity": null
+      }
     }
   },
   "missing": [
     {
       "id": "it-gym-0003",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0004",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0009",
-      "reason": "official civic exists but has no usable coordinates"
+      "reason": "official coordinates or survey method absent"
     },
     {
       "id": "it-gym-0022",
-      "reason": "multiple official civic rows including variants; verify the venue"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0023",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0024",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0025",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0027",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0029",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0030",
-      "reason": "official civic exists but has no usable coordinates"
+      "reason": "official coordinates or survey method absent"
     },
     {
       "id": "it-gym-0032",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0033",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0035",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0037",
-      "reason": "no single parseable civic or unique municipality identifier"
-    },
-    {
-      "id": "it-gym-0038",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0039",
-      "reason": "official civic exists but has no usable coordinates"
+      "reason": "official coordinates or survey method absent"
     },
     {
       "id": "it-gym-0040",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0041",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0042",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0043",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0044",
-      "reason": "multiple official civic rows including variants; verify the venue"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0046",
-      "reason": "official civic exists but has no usable coordinates"
+      "reason": "official coordinates or survey method absent"
     },
     {
       "id": "it-gym-0049",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0054",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0055",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0056",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0057",
-      "reason": "multiple official civic rows including variants; verify the venue"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0058",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
-    },
-    {
-      "id": "it-gym-0059",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0060",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0063",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0065",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0069",
-      "reason": "official civic exists but has no usable coordinates"
+      "reason": "official coordinates or survey method absent"
     },
     {
       "id": "it-gym-0071",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0074",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
-    },
-    {
-      "id": "it-gym-0075",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0076",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0079",
-      "reason": "official civic exists but has no usable coordinates"
+      "reason": "official coordinates or survey method absent"
     },
     {
       "id": "it-gym-0081",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0082",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0084",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0086",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0088",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0089",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0093",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0094",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0095",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0097",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0098",
-      "reason": "official civic exists but has no usable coordinates"
+      "reason": "official coordinates or survey method absent"
     },
     {
       "id": "it-gym-0100",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0101",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0102",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0103",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0105",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0106",
-      "reason": "official civic exists but has no usable coordinates"
+      "reason": "official coordinates or survey method absent"
     },
     {
       "id": "it-gym-0107",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0108",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
-    },
-    {
-      "id": "it-gym-0109",
-      "reason": "unique original civic; official municipal feature unavailable or invalid"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0110",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0111",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0113",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0114",
-      "reason": "multiple official civic rows including variants; verify the venue"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0115",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0116",
-      "reason": "official civic exists but has no usable coordinates"
+      "reason": "official coordinates or survey method absent"
     },
     {
       "id": "it-gym-0117",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0118",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0119",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0122",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0123",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0124",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0125",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0126",
-      "reason": "official civic exists but has no usable coordinates"
+      "reason": "official coordinates or survey method absent"
     },
     {
       "id": "it-gym-0127",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0138",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0140",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0144",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0145",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0146",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0148",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0149",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0151",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0152",
-      "reason": "multiple official civic rows including variants; verify the venue"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0153",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
-    },
-    {
-      "id": "it-gym-0154",
-      "reason": "unique original civic; official municipal feature unavailable or invalid"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0155",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0156",
-      "reason": "multiple official civic rows including variants; verify the venue"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0158",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0159",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0160",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0161",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0162",
-      "reason": "official civic exists but has no usable coordinates"
+      "reason": "official coordinates or survey method absent"
     },
     {
       "id": "it-gym-0164",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0167",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0170",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0173",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0177",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0178",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0179",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0182",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0184",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0188",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0189",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0192",
-      "reason": "official civic exists but has no usable coordinates"
+      "reason": "official coordinates or survey method absent"
     },
     {
       "id": "it-gym-0193",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0194",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0195",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0197",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0198",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0199",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0200",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0204",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0205",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0206",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0207",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0209",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
     },
     {
       "id": "it-gym-0212",
-      "reason": "no single parseable civic or unique municipality identifier"
+      "reason": "ambiguous or incomplete municipality/civic"
     },
     {
       "id": "it-gym-0213",
-      "reason": "official civic exists but has no usable coordinates"
+      "reason": "official coordinates or survey method absent"
     },
     {
       "id": "it-gym-0214",
-      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+      "reason": "no uniquely matching original civic"
+    },
+    {
+      "id": "it-gym-0215",
+      "reason": "official coordinates or survey method absent"
+    },
+    {
+      "id": "it-gym-0216",
+      "reason": "official coordinates or survey method absent"
+    },
+    {
+      "id": "it-gym-0218",
+      "reason": "no uniquely matching original civic"
+    },
+    {
+      "id": "it-gym-0219",
+      "reason": "no uniquely matching original civic"
+    },
+    {
+      "id": "it-gym-0220",
+      "reason": "no uniquely matching original civic"
+    },
+    {
+      "id": "it-gym-0222",
+      "reason": "no uniquely matching original civic"
+    },
+    {
+      "id": "it-gym-0223",
+      "reason": "ambiguous or incomplete municipality/civic"
+    },
+    {
+      "id": "it-gym-0225",
+      "reason": "ambiguous or incomplete municipality/civic"
+    },
+    {
+      "id": "it-gym-0228",
+      "reason": "no uniquely matching original civic"
+    },
+    {
+      "id": "it-gym-0229",
+      "reason": "no uniquely matching original civic"
+    },
+    {
+      "id": "it-gym-0230",
+      "reason": "ambiguous or incomplete municipality/civic"
+    },
+    {
+      "id": "it-gym-0232",
+      "reason": "official coordinates or survey method absent"
+    },
+    {
+      "id": "it-gym-0235",
+      "reason": "ambiguous or incomplete municipality/civic"
+    },
+    {
+      "id": "it-gym-0237",
+      "reason": "no uniquely matching original civic"
+    },
+    {
+      "id": "it-gym-0239",
+      "reason": "no uniquely matching original civic"
+    },
+    {
+      "id": "it-gym-0241",
+      "reason": "ambiguous or incomplete municipality/civic"
+    },
+    {
+      "id": "it-gym-0242",
+      "reason": "no uniquely matching original civic"
+    },
+    {
+      "id": "it-gym-0245",
+      "reason": "no uniquely matching original civic"
+    },
+    {
+      "id": "it-gym-0246",
+      "reason": "ambiguous or incomplete municipality/civic"
+    },
+    {
+      "id": "it-gym-0247",
+      "reason": "no uniquely matching original civic"
+    },
+    {
+      "id": "it-gym-0248",
+      "reason": "ambiguous or incomplete municipality/civic"
+    },
+    {
+      "id": "it-gym-0249",
+      "reason": "no uniquely matching original civic"
+    },
+    {
+      "id": "it-gym-0250",
+      "reason": "ambiguous or incomplete municipality/civic"
+    },
+    {
+      "id": "it-gym-0251",
+      "reason": "no uniquely matching original civic"
+    },
+    {
+      "id": "it-gym-0253",
+      "reason": "ambiguous or incomplete municipality/civic"
+    },
+    {
+      "id": "it-gym-0254",
+      "reason": "ambiguous or incomplete municipality/civic"
+    },
+    {
+      "id": "it-gym-0255",
+      "reason": "no uniquely matching original civic"
+    },
+    {
+      "id": "it-gym-0256",
+      "reason": "no uniquely matching original civic"
     }
-  ]
+  ],
+  "matchedNewOsm": 1
 }
