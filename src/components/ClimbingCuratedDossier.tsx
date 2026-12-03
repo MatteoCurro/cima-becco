@@ -433,8 +433,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
       ...(sectors.length?[{label:'Settori',value:fmt(sectors.length)}]:[]),
       ...(routes.some(r=>r.gradeReported)?[{label:'Vie con grado',value:fmt(routes.filter(r=>r.gradeReported).length)}]:[]),
     ]}/>:null;
-  // V1 e classic condividono esattamente lo stesso stage e corpo dati.
-  // Cambia solo il contenitore: uno split responsive, nessun editor duplicato.
+  // Stesso template e stessi dati per stage mappa e foto-topo.
   const dossierStage=(
     <div className={'cb-climb-map-column'+(showPhotoTopos?'':' cb-climb-map-column--map')} id="cb-climb-map" ref={sidebarRef}>
         {showPhotoTopos&&<div className="cb-climb-sidebar-header">

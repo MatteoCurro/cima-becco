@@ -13,11 +13,11 @@
 .cb-refuge-gallery-stage>button:hover,.cb-refuge-gallery-stage>button:focus-visible{background:#b7004a}
 .cb-refuge-gallery-prev{left:11px}.cb-refuge-gallery-next{right:11px}
 .cb-refuge-gallery-count{position:absolute;bottom:12px;right:13px;background:#183e2de8;color:#fff;
-  border-radius:5px;padding:5px 8px;font:750 11px 'Space Grotesk',sans-serif}
+  border-radius:5px;padding:5px 8px;font:750 11px var(--body)}
 .cb-refuge-gallery-historical{position:absolute;top:13px;left:14px;padding:6px 9px;border-radius:4px;
-  background:#224531ed;color:#fff;font:800 10px 'Space Grotesk',sans-serif;letter-spacing:.08em}
+  background:#224531ed;color:#fff;font:800 10px var(--body);letter-spacing:.08em}
 .cb-refuge-gallery-caption{display:grid;gap:3px;padding-top:8px;color:#526c59;
-  font:600 11px/1.5 'Space Grotesk',sans-serif;overflow-wrap:anywhere}
+  font:600 11px/1.5 var(--body);overflow-wrap:anywhere}
 .cb-refuge-gallery-caption small{color:#768b7a;overflow-wrap:anywhere}
 .cb-refuge-gallery-caption a{color:#af0051}
 .cb-refuge-gallery-thumbs{display:flex;gap:8px;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;
@@ -32,25 +32,16 @@
   box-shadow:0 4px 14px #173d3440;color:#194d34;overflow:hidden}
 .cb-refuge-avatar img{width:100%;height:100%;object-fit:contain}
 .cb-refuge-kicker{display:flex;align-items:center;gap:7px;color:#a2004b;
-  font:850 11px 'Space Grotesk',sans-serif;letter-spacing:.085em}
+  font:850 11px var(--body);letter-spacing:.085em}
 .cb-refuge-hero h1{margin:8px 0 12px;color:#19412e;letter-spacing:-.045em;
-  font:900 clamp(31px,3vw,48px)/1.03 'Bricolage Grotesque',sans-serif;overflow-wrap:anywhere}
-.cb-refuge-intro{margin:0 0 18px;font:500 clamp(15px,1.3vw,17px)/1.8 'Space Grotesk',sans-serif;
+  font:900 clamp(31px,3vw,48px)/1.03 var(--head);overflow-wrap:anywhere}
+.cb-refuge-intro{margin:0 0 18px;font:500 clamp(15px,1.3vw,17px)/1.8 var(--body);
   color:#405d49;overflow-wrap:anywhere}
-/* In apertura le cifre sono una banda tipografica, non tre schede concorrenti. */
-.cb-refuge-hero .cb-detail-metrics{display:flex;flex-wrap:wrap;gap:0;
-  margin:17px 0 20px;padding:14px 0;border-top:1px solid #d6e6d1;border-bottom:1px solid #d6e6d1}
-.cb-refuge-hero .cb-detail-metric{flex:1 1 115px;min-width:0;max-width:none;
-  padding:7px 15px 7px 0;border:0;border-radius:0;background:transparent}
-.cb-refuge-hero .cb-detail-metric:not(:last-child){border-right:1px solid #d5e2d1;margin-right:14px}
-.cb-refuge-hero .cb-detail-metric strong{color:#174a32;
-  font:900 clamp(24px,2.5vw,34px)/1.08 'Bricolage Grotesque',sans-serif;letter-spacing:-.035em}
-.cb-refuge-hero .cb-detail-metric span{color:#6d8171;font:750 10px/1.5 'Space Grotesk',sans-serif}
 .cb-refuge-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
 .cb-refuge-actions a,.cb-refuge-actions button,.cb-refuge-map-link{
   display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:41px;
   padding:9px 12px;border:1px solid #c8d8c3;border-radius:6px;background:#f0f6ec;
-  color:#20523c;text-decoration:none;font:800 12px/1.4 'Space Grotesk',sans-serif;
+  color:#20523c;text-decoration:none;font:800 12px/1.4 var(--body);
   cursor:pointer;overflow-wrap:anywhere}
 .cb-refuge-actions .cb-refuge-action-primary{color:#fff;background:#b90052;border-color:#b90052}
 .cb-refuge-actions a:hover,.cb-refuge-actions button:hover,.cb-refuge-map-link:hover{border-color:#b90052}
@@ -60,58 +51,58 @@
   border-radius:9px;background:#eaf4e5;color:#2a5e43}
 .cb-refuge-block-heading>div{min-width:0}
 .cb-refuge-block-heading span:not(.cb-refuge-block-icon){display:block;margin:0 0 5px;color:#a7004c;
-  font:850 10px/1.3 'Space Grotesk',sans-serif;letter-spacing:.075em}
+  font:850 10px/1.3 var(--body);letter-spacing:.075em}
 .cb-refuge-block-heading h2{margin:0;color:#1d4633;line-height:1.13;letter-spacing:-.04em;
-  font:850 clamp(26px,2.7vw,37px)/1.15 'Bricolage Grotesque',sans-serif;overflow-wrap:anywhere}
+  font:850 clamp(26px,2.7vw,37px)/1.15 var(--head);overflow-wrap:anywhere}
 .cb-refuge-subsection{padding:21px 0 17px;border-top:1px solid #e2eadd}
 .cb-refuge-subsection:first-of-type{border-top:0;padding-top:0}
 .cb-refuge-subsection h3,.cb-refuge-route-list h3{display:flex;align-items:center;gap:9px;
-  margin:0 0 17px;color:#284c37;font:850 clamp(17px,1.6vw,21px)/1.3 'Bricolage Grotesque',sans-serif}
+  margin:0 0 17px;color:#284c37;font:850 clamp(17px,1.6vw,21px)/1.3 var(--head)}
 /* Metadati come tipografia di una pagina: righe editoriali, non mini-card con fonte. */
 .cb-refuge-fact-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
   column-gap:23px;row-gap:0;margin:0;min-width:0}
 .cb-refuge-fact{min-width:0;display:flex;flex-direction:column;gap:6px;
   padding:14px 0 16px;border-bottom:1px solid #dce7d9;background:none}
 .cb-refuge-fact dt{color:#718174;text-transform:uppercase;letter-spacing:.065em;
-  font:800 10px/1.5 'Space Grotesk',sans-serif}
+  font:800 10px/1.5 var(--body)}
 .cb-refuge-fact dd{margin:0;color:#234734;overflow-wrap:anywhere;
-  font:750 clamp(15px,1.45vw,20px)/1.45 'Bricolage Grotesque',sans-serif}
+  font:750 clamp(15px,1.45vw,20px)/1.45 var(--head)}
 .cb-refuge-fact.is-prominent dd{color:#164931;letter-spacing:-.045em;
-  font:850 clamp(25px,2.8vw,37px)/1.13 'Bricolage Grotesque',sans-serif}
-.cb-refuge-disclaimer,.cb-refuge-section-intro{color:#5e7566;font:500 13px/1.75 'Space Grotesk',sans-serif}
+  font:850 clamp(25px,2.8vw,37px)/1.13 var(--head)}
+.cb-refuge-disclaimer,.cb-refuge-section-intro{color:#5e7566;font:500 13px/1.75 var(--body)}
 /* Le dotazioni restano in tre capitoli testuali, non in 20 schede uguali. */
 .cb-refuge-service-chapters{display:grid;gap:0;margin:17px 0 8px}
 .cb-refuge-service-chapter{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:14px;
   padding:23px 4px;border-top:1px solid #dce9db}
 .cb-refuge-service-chapter:last-child{border-bottom:1px solid #dce9db}
 .cb-refuge-chapter-counter{color:#a3004a;opacity:.65;
-  font:900 28px/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.08em}
+  font:900 28px/1 var(--head);letter-spacing:-.08em}
 .cb-refuge-chapter-copy{min-width:0}
-.cb-refuge-chapter-copy h3{margin:1px 0 7px;color:#1e4634;font:850 clamp(19px,1.7vw,23px)/1.15 'Bricolage Grotesque',sans-serif}
-.cb-refuge-chapter-copy>p{margin:0 0 12px;font:500 13px/1.7 'Space Grotesk',sans-serif;color:#647a68}
+.cb-refuge-chapter-copy h3{margin:1px 0 7px;color:#1e4634;font:850 clamp(19px,1.7vw,23px)/1.15 var(--head)}
+.cb-refuge-chapter-copy>p{margin:0 0 12px;font:500 13px/1.7 var(--body);color:#647a68}
 .cb-refuge-chapter-copy .cb-refuge-available-services,
 .cb-refuge-chapter-copy .cb-refuge-absent-services{margin:12px 0 0;
-  color:#31533e;font:500 clamp(13px,1.2vw,15px)/1.8 'Space Grotesk',sans-serif}
+  color:#31533e;font:500 clamp(13px,1.2vw,15px)/1.8 var(--body)}
 .cb-refuge-chapter-copy .cb-refuge-available-services strong,
 .cb-refuge-chapter-copy .cb-refuge-absent-services strong{color:#214b33;font-weight:850}
 .cb-refuge-chapter-copy .cb-refuge-absent-services{color:#6d575d}
 .cb-refuge-chapter-copy .cb-refuge-absent-services strong{color:#785057}
 .cb-refuge-service-qualifier{display:block;margin-top:3px;
-  color:#708075;font:500 11px/1.6 'Space Grotesk',sans-serif}
+  color:#708075;font:500 11px/1.6 var(--body)}
 /* Il toponimo diventa un invito esplorabile, non l'ennesimo dato tabellare. */
 .cb-refuge-territory-feature{margin:7px 0 25px;padding:22px 21px;
   border-radius:10px;background:linear-gradient(135deg,#204c38,#143c2c);color:#effbec}
 .cb-refuge-territory-feature>span{display:block;margin-bottom:12px;
   color:#bedfca;font:850 10px/1.4 'Space Grotesque',sans-serif;letter-spacing:.11em}
 .cb-refuge-territory-feature p{margin:0 0 12px;
-  font:800 clamp(17px,1.8vw,23px)/1.4 'Bricolage Grotesque',sans-serif;letter-spacing:-.025em}
+  font:800 clamp(17px,1.8vw,23px)/1.4 var(--head);letter-spacing:-.025em}
 .cb-refuge-territory-feature p strong{font-weight:850;color:#f0f7e8}
 .cb-refuge-territory-feature p a{color:#d1f1a9;text-decoration:underline;text-underline-offset:3px}
 .cb-refuge-territory-feature p .cb-fa-icon{display:inline-block;vertical-align:baseline}
-.cb-refuge-territory-feature small{display:block;font:550 11px/1.6 'Space Grotesk',sans-serif;color:#d2e5d4}
+.cb-refuge-territory-feature small{display:block;font:550 11px/1.6 var(--body);color:#d2e5d4}
 .cb-refuge-story-prose{margin:20px 0 23px}
 .cb-refuge-story-prose h3,.cb-refuge-territory-details h3,.cb-refuge-history-feature h3{
-  margin:0 0 12px;color:#214833;font:850 clamp(18px,1.8vw,23px)/1.2 'Bricolage Grotesque',sans-serif}
+  margin:0 0 12px;color:#214833;font:850 clamp(18px,1.8vw,23px)/1.2 var(--head)}
 .cb-refuge-story-prose .cb-refuge-editorial{font-size:15px;line-height:1.85}
 .cb-refuge-territory-details{margin:19px 0 27px}
 .cb-refuge-territory-details .cb-refuge-fact{padding:12px 0}
@@ -120,35 +111,35 @@
 .cb-refuge-history-feature:not(:has(.cb-refuge-history-date)){grid-template-columns:1fr}
 .cb-refuge-history-date{display:grid;align-content:start;gap:8px;padding:17px 12px;
   border-radius:8px;background:#f5f0e3;color:#90643a}
-.cb-refuge-history-date small{font:800 10px/1.4 'Space Grotesk',sans-serif;letter-spacing:.04em}
-.cb-refuge-history-date strong{font:900 clamp(31px,3.4vw,47px)/1.1 'Bricolage Grotesque',sans-serif;
+.cb-refuge-history-date small{font:800 10px/1.4 var(--body);letter-spacing:.04em}
+.cb-refuge-history-date strong{font:900 clamp(31px,3.4vw,47px)/1.1 var(--head);
   letter-spacing:-.06em;overflow-wrap:anywhere}
 .cb-refuge-history-feature .cb-refuge-fact-list{grid-template-columns:1fr}
 .cb-refuge-archive{padding:12px 0 20px}
 .cb-refuge-archive details{padding:16px 0;border-top:1px solid #dce8d8;border-bottom:1px solid #dce8d8}
-.cb-refuge-archive summary{cursor:pointer;color:#3c624b;font:850 13px/1.6 'Space Grotesk',sans-serif}
+.cb-refuge-archive summary{cursor:pointer;color:#3c624b;font:850 13px/1.6 var(--body)}
 .cb-refuge-archive details[open] summary{margin-bottom:16px}
 .cb-refuge-route-list{display:grid;gap:7px;margin:12px 0 18px}
 .cb-refuge-route{display:flex;gap:11px;align-items:center;min-width:0;padding:12px 11px;
   background:#f3f8ef;border:1px solid #dbe8d7;border-radius:8px;color:#27553b;text-decoration:none}
 .cb-refuge-route>.cb-fa-icon:first-child{color:#a4004b;flex:none}
 .cb-refuge-route>span{display:grid;gap:4px;min-width:0;flex:1}
-.cb-refuge-route strong{font:800 13px 'Bricolage Grotesque',sans-serif;overflow-wrap:anywhere}
-.cb-refuge-route small{font:600 11px 'Space Grotesk',sans-serif;color:#6f806f}
-.cb-refuge-more{margin:14px 0}.cb-refuge-more summary{cursor:pointer;font:750 12px 'Space Grotesk',sans-serif}
-.cb-refuge-editorial{font:500 clamp(15px,1.25vw,17px)/1.9 'Space Grotesk',sans-serif;color:#476452;white-space:pre-line;overflow-wrap:anywhere}
+.cb-refuge-route strong{font:800 13px var(--head);overflow-wrap:anywhere}
+.cb-refuge-route small{font:600 11px var(--body);color:#6f806f}
+.cb-refuge-more{margin:14px 0}.cb-refuge-more summary{cursor:pointer;font:750 12px var(--body)}
+.cb-refuge-editorial{font:500 clamp(15px,1.25vw,17px)/1.9 var(--body);color:#476452;white-space:pre-line;overflow-wrap:anywhere}
 .cb-refuge-contact-links{display:flex;flex-wrap:wrap;gap:9px;padding:0 0 9px}
 .cb-refuge-contact-links a{display:inline-flex;align-items:center;gap:7px;padding:7px 9px;
-  border-radius:5px;background:#f1f6ee;color:#a9004d;font:750 12px/1.4 'Space Grotesk',sans-serif;
+  border-radius:5px;background:#f1f6ee;color:#a9004d;font:750 12px/1.4 var(--body);
   text-decoration:none;overflow-wrap:anywhere}
 .cb-refuge-water-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .cb-refuge-water-list>div{display:flex;align-items:center;gap:10px;min-width:0;padding:11px;
   border:1px solid #dce8da;border-radius:7px;background:#f5f9f2}
 .cb-refuge-water-list strong,.cb-refuge-water-list small{display:block;overflow-wrap:anywhere}
-.cb-refuge-water-list small{font:600 10px/1.5 'Space Grotesk',sans-serif;color:#637a68}
+.cb-refuge-water-list small{font:600 10px/1.5 var(--body);color:#637a68}
 .cb-refuge-water-list>.cb-fa-icon{flex:none}
 .cb-refuge-credits{margin:24px 0 0;padding:17px 0;border-top:1px solid #dce8da;
-  color:#6e806e;font:600 11px/1.8 'Space Grotesk',sans-serif}
+  color:#6e806e;font:600 11px/1.8 var(--body)}
 .cb-refuge-credits a{color:#a80050}
 .cb-refuge-profile .cb-dossier-modules{gap:0}
 .cb-refuge-profile .cb-dossier-section{margin:12px 0}
@@ -176,26 +167,26 @@
 
 /* Rifugio e bivacco: sinonimi in apertura, non sepolti nell'archivio. */
 .cb-hut-aliases{margin:0 0 18px;padding-left:13px;border-left:3px solid #a50051}
-.cb-hut-aliases>span{display:block;color:#8a687b;font:800 10px/1.5 'Space Grotesk',sans-serif;
+.cb-hut-aliases>span{display:block;color:#8a687b;font:800 10px/1.5 var(--body);
   letter-spacing:.085em;text-transform:uppercase}
-.cb-hut-aliases p{margin:4px 0;color:#27543c;font:600 clamp(13px,1.25vw,16px)/1.6 'Space Grotesk',sans-serif}
+.cb-hut-aliases p{margin:4px 0;color:#27543c;font:600 clamp(13px,1.25vw,16px)/1.6 var(--body)}
 .cb-hut-aliases strong{font-weight:850;color:#214635}
-.cb-hut-aliases em{font:500 10px/1.4 'Space Grotesk',sans-serif;color:#7f8a7e}
-.cb-hut-aliases summary{cursor:pointer;color:#9b1558;font:750 11px/1.7 'Space Grotesk',sans-serif}
+.cb-hut-aliases em{font:500 10px/1.4 var(--body);color:#7f8a7e}
+.cb-hut-aliases summary{cursor:pointer;color:#9b1558;font:750 11px/1.7 var(--body)}
 .cb-refuge-intro{white-space:pre-line}
 .cb-hut-safety-notice{border-left:3px solid #c58b42;padding:9px 14px;background:#fbf7ee;
-  color:#72562e;font:550 12px/1.7 'Space Grotesk',sans-serif}
+  color:#72562e;font:550 12px/1.7 var(--body)}
 /* Iconografia: una singola icona utile per voce; la diagonale sul simbolo
    significa "no", mentre l'assenza del campo non genera alcuna voce. */
 .cb-hut-service-chapters{display:grid;gap:0}
 .cb-hut-service-chapter{padding:19px 0 23px;border-bottom:1px solid #dce8db}
 .cb-hut-service-chapter:first-child{padding-top:2px}
 .cb-hut-service-chapter>header{display:flex;align-items:baseline;gap:13px;margin-bottom:16px}
-.cb-hut-chapter-index{color:#b5005a;font:900 18px/1.2 'Bricolage Grotesque',sans-serif}
-.cb-hut-service-chapter h3{margin:0;color:#234b35;font:850 clamp(18px,1.6vw,23px)/1.25 'Bricolage Grotesque',sans-serif}
+.cb-hut-chapter-index{color:#b5005a;font:900 18px/1.2 var(--head)}
+.cb-hut-service-chapter h3{margin:0;color:#234b35;font:850 clamp(18px,1.6vw,23px)/1.25 var(--head)}
 .cb-hut-service-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 22px}
 .cb-hut-service{display:flex;align-items:flex-start;gap:11px;min-width:0;
-  color:#245b3b;font:700 13px/1.45 'Space Grotesk',sans-serif}
+  color:#245b3b;font:700 13px/1.45 var(--body)}
 .cb-hut-service-icon{position:relative;display:grid;place-items:center;flex:0 0 26px;
   width:26px;height:26px;color:#28734d}
 .cb-hut-service-icon svg{display:block}
@@ -206,19 +197,19 @@
   height:3px;width:26px;left:0;top:12px;background:#a14d62;border-radius:2px;
   transform:rotate(-40deg);box-shadow:0 0 0 1px #fff8}
 .cb-hut-service-label small{display:block;margin:1px 0 0;color:#9a5c66;
-  font:650 10px/1.4 'Space Grotesk',sans-serif}
+  font:650 10px/1.4 var(--body)}
 .cb-refuge-profile--bivacco .cb-refuge-kicker{color:#99475d}
 /* Accordion a capitoli: no tile di fonte o inventari senza gerarchia. */
 .cb-refuge-archive details>summary{display:flex;flex-direction:column;gap:4px;list-style:none;
-  color:#284c3c;font:850 16px/1.4 'Bricolage Grotesque',sans-serif}
+  color:#284c3c;font:850 16px/1.4 var(--head)}
 .cb-refuge-archive details>summary::-webkit-details-marker{display:none}
 .cb-refuge-archive details>summary::before{content:'+';float:right;align-self:end;
-  font:900 24px/1 'Space Grotesk',sans-serif;color:#a50053}
+  font:900 24px/1 var(--body);color:#a50053}
 .cb-refuge-archive details[open]>summary::before{content:'−'}
-.cb-refuge-archive details>summary small{color:#758676;font:500 12px/1.6 'Space Grotesk',sans-serif}
+.cb-refuge-archive details>summary small{color:#758676;font:500 12px/1.6 var(--body)}
 .cb-hut-archive-contents{padding-top:20px;display:grid;gap:19px}
 .cb-hut-archive-category{min-width:0}
-.cb-hut-archive-category h3{color:#214c36;font:850 19px/1.3 'Bricolage Grotesque',sans-serif}
+.cb-hut-archive-category h3{color:#214c36;font:850 19px/1.3 var(--head)}
 .cb-refuge-archive .cb-dossier-section{margin:0;padding:15px 0 22px;border-top:0;border-bottom:1px solid #e1e9de}
 .cb-refuge-archive .cb-dossier-heading h2{font-size:20px}
 .cb-refuge-archive .cb-dossier-heading small{display:none}

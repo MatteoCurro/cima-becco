@@ -59,7 +59,7 @@ export function AtlasShell({
         <div id={stageId} className="cbv1-stage__media">{stage}</div>
         {expandStage && <button type="button" className="cbv1-stage__expand" aria-controls={stageId}
           aria-expanded={stageExpanded} aria-label={stageExpanded ? 'Riduci vista' : 'Espandi vista'} title={stageExpanded ? 'Riduci vista' : 'Espandi vista'} onClick={() => setStageExpanded(value => !value)}>
-          <span className="cbv1-stage__expand-label">{stageExpanded ? 'Riduci vista' : 'Espandi vista'}</span><span aria-hidden="true" style={stageExpanded?{transform:'rotate(180deg)'}:undefined}><ExternalLinkIcon size={20}/></span>
+          <span className="cbv1-stage__expand-label">{stageExpanded ? 'Riduci vista' : 'Espandi vista'}</span><span className="cbv1-stage__expand-icon" aria-hidden="true"><ExternalLinkIcon size={20}/></span>
         </button>}
         <div className="cbv1-stage__navigation">{floatingNavigation}</div>
         {stageControls && <div className="cbv1-stage__controls">{stageControls}</div>}

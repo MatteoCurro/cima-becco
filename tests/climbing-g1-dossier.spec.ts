@@ -14,10 +14,10 @@ test('verified crag dossier has canonical direct URL, histogram and map satellit
     await expect(page.locator('.cb-photo-topo-section')).toBeVisible();
     await expect(page.locator('.cb-climb-map-frame')).toHaveCount(0);
   }else{
-    await expect(page.locator('.cb-climb-map-frame h2')).toContainText('La parete');
+    await expect(page.locator('.cb-climb-map-frame')).toHaveAttribute('aria-label','Mappa satellitare della falesia');
     await expect(page.locator('.cb-climb-map-frame')).toBeVisible();
   }
-  await expect(page.locator('.cb-climb-dossier-hero')).toBeVisible();
+  await expect(page.locator('.cb-climb-dossier-g1 .cbv1-dossier__header')).toBeVisible();
   const bar=page.locator('.cb-climb-grade-filter button').first();
   if(await bar.count())await expect(bar).toHaveAttribute('aria-pressed','true');
 });
@@ -30,6 +30,8 @@ test('individual climbing route loads without a generated GPS attack pin',async(
     await expect(page.locator('.cb-photo-topo-section')).toBeVisible();
     await expect(page.locator('.cb-climb-map-frame')).toHaveCount(0);
   }else{
+    await page.locator('.cb-climb-map-provenance summary').click();
+    await expect(page.locator('.cb-climb-map-note')).toBeVisible();
     await expect(page.locator('.cb-climb-map-note')).toContainText('non l’attacco della via');
   }
 });
@@ -97,7 +99,7 @@ for(const width of [390,1440]){
     await page.setViewportSize({width,height:900});
     await mockApprovedPhotos(page);
     await page.goto(get(siteId!)+'?design=cimabecco-v1');
-    const hero=page.locator('.cb-climb-dossier-hero');
+    const hero=page.locator('.cb-climb-dossier-g1 .cbv1-dossier__header');
     await expect(hero).toBeVisible();
     const shell=page.locator('.cbv1-dossier-shell');
     await expect(shell).toHaveCount(1);
@@ -109,7 +111,7 @@ for(const width of [390,1440]){
     await expect(shell.locator('.cbv1-stage .cb-climb-map-column')).toHaveCount(1);
     await expect(shell.getByRole('link',{name:/Tutte le falesie/})).toBeVisible();
     await expect(page.locator('.cb-location-body')).toHaveCount(0);
-    await expect(hero.locator('.cbv1-dossier')).toHaveCount(1);
+    await expect(shell.locator('.cbv1-dossier')).toHaveCount(1);
     await expect(hero.locator('.cbv1-dossier__title')).toHaveText(name);
     await expect(hero.locator('h1')).toHaveCount(1);
     await expect(page.locator('.cb-photo-topo-section')).toBeVisible();
@@ -124,7 +126,7 @@ for(const width of [390,1440]){
     await page.goto(get(siteId!)+'?design=classic');
     await expect(page.locator('.cbv1-dossier')).toHaveCount(1);
     await expect(page.locator('.cb-curated-page > .site-header')).toHaveCount(0);
-    await expect(page.locator('.cb-climb-dossier-hero h1')).toHaveText(name);
+    await expect(page.locator('.cb-climb-dossier-g1 .cbv1-dossier__header h1')).toHaveText(name);
   });
 }
 
@@ -133,7 +135,7 @@ test('phone widths do not clip the map and topo column or overflow route names',
   test.skip(!target,'No G1 site');
   await page.setViewportSize({width:375,height:812});
   await page.goto(get(target.id)!);
-  await expect(page.locator('.cb-climb-dossier-hero')).toBeVisible();
+  await expect(page.locator('.cb-climb-dossier-g1 .cbv1-dossier__header')).toBeVisible();
   if(await page.locator('.cb-photo-topo-section').count()){
     await expect(page.locator('.cb-photo-topo-section')).toBeVisible();
     await expect(page.locator('.cb-climb-map-frame')).toHaveCount(0);
@@ -149,6 +151,24 @@ test('phone widths do not clip the map and topo column or overflow route names',
   expect(state.overflow).not.toBe('hidden');
   expect(state.height).toBeGreaterThan(300);
   expect(state.width).toBeLessThanOrEqual(375);
+  const metrics=page.locator('.cbv1-dossier__header .cbv1-metrics');
+  if(await metrics.count()){
+    const geometry=await metrics.evaluate(el=>{
+      const first=el.children[0]?.getBoundingClientRect(),second=el.children[1]?.getBoundingClientRect();
+      return {width:el.getBoundingClientRect().width, parent:el.parentElement!.getBoundingClientRect().width,
+        sameRow:!second||Math.abs(first!.top-second.top)<3};
+    });
+    expect(geometry.width).toBeGreaterThan(geometry.parent-3);
+    expect(geometry.sameRow).toBe(true);
+  }
+  const row=page.locator('.cb-climb-route-row').first();
+  if(await row.count()){
+    const edge=await row.evaluate(el=>{
+      const button=el.querySelector('.cb-climb-tick');
+      return button?Math.abs(el.getBoundingClientRect().right-button.getBoundingClientRect().right):Infinity;
+    });
+    expect(edge).toBeLessThan(3);
+  }
 });
 
 test('desktop shows reviewed photo lines in place of map and keeps grid tracks aligned',async({page})=>{
@@ -247,13 +267,15 @@ test('approved OSM route nodes appear in satellite map with organic sector group
   test.skip(!siteId,'No site with sufficient route locations');
   await page.setViewportSize({width:1440,height:900});
   await page.goto(get(siteId)!);
-  await expect(page.locator('.cb-climb-dossier-hero')).toBeVisible();
+  await expect(page.locator('.cb-climb-dossier-g1 .cbv1-dossier__header')).toBeVisible();
   // With reviewed photo-topos the satellite map is intentionally replaced,
   // while GPS nodes are retained in the data and used when no photo exists.
   if(await page.locator('.cb-photo-topo-section').count()){
     await expect(page.locator('.cb-photo-topo-section')).toBeVisible();
     await expect(page.locator('.cb-climb-map-frame')).toHaveCount(0);
   }else{
+    await page.locator('.cb-climb-map-provenance summary').click();
+    await expect(page.locator('.cb-climb-map-note')).toBeVisible();
     await expect(page.locator('.cb-climb-map-note')).toContainText('punti di vie da nodi OSM');
     await expect(page.locator('.cb-climb-map-frame .maplibregl-canvas')).toBeVisible();
   }
@@ -279,11 +301,13 @@ test('G1 sector dossier itself has mapped OSM route points (not only the parent 
   ]);
   await page.goto(url!);
   await sourceReady;
-  await expect(page.locator('.cb-climb-dossier-hero')).toBeVisible();
+  await expect(page.locator('.cb-climb-dossier-g1 .cbv1-dossier__header')).toBeVisible();
   if(await page.locator('.cb-photo-topo-section').count()){
     await expect(page.locator('.cb-photo-topo-section')).toBeVisible();
     await expect(page.locator('.cb-climb-map-frame')).toHaveCount(0);
   }else{
+    await page.locator('.cb-climb-map-provenance summary').click();
+    await expect(page.locator('.cb-climb-map-note')).toBeVisible();
     await expect(page.locator('.cb-climb-map-note')).toContainText('punti di vie da nodi OSM');
     await expect(page.locator('.cb-climb-map-frame .maplibregl-canvas')).toBeVisible({timeout:15000});
   }

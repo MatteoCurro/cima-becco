@@ -4,12 +4,12 @@
 .cb-climb-dossier-main{padding:clamp(18px,3.1vw,44px);overflow-y:auto;min-width:0}
 .cb-climb-title{margin-bottom:23px;padding:10px 0 22px;border-bottom:1px solid #dbe6dd}
 .cb-climb-title small{display:block;color:#567963;font-size:.71rem;font-weight:800;letter-spacing:.12em}
-.cb-climb-title h1{color:#193e2e;font:800 clamp(28px,3.5vw,52px)/1.06 'Bricolage Grotesque',sans-serif;letter-spacing:-.05em;overflow-wrap:anywhere;margin:8px 0 12px}
+.cb-climb-title h1{color:#193e2e;font:800 clamp(28px,3.5vw,52px)/1.06 var(--head);letter-spacing:-.05em;overflow-wrap:anywhere;margin:8px 0 12px}
 .cb-climb-title p{max-width:60ch;line-height:1.6;color:#4e6556;margin:0}
 .cb-climb-crumbs{font-size:.82rem;line-height:1.8;overflow-wrap:anywhere;color:#4c6c5b;padding-bottom:10px}
 .cb-climb-crumbs a,.cb-climb-section a{color:#136342;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .cb-climb-section{margin:18px 0 24px;scroll-margin-top:75px}
-.cb-climb-section h2{font:800 clamp(19px,2vw,27px)/1.15 'Bricolage Grotesque',sans-serif;color:#173d2a;margin:0 0 15px}
+.cb-climb-section h2{font:800 clamp(19px,2vw,27px)/1.15 var(--head);color:#173d2a;margin:0 0 15px}
 .cb-climb-section h3{font-size:1rem;color:#254d38;margin:16px 0 9px}
 .cb-climb-section p{font-size:.9rem;line-height:1.6;color:#526a59}
 .cb-climb-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0}
@@ -25,7 +25,7 @@
 .cb-climb-warning{padding:10px 12px;border-left:2px solid #8fae8d;background:#f5f8f3;color:#526651;font-size:.8rem;line-height:1.6}
 .cb-climb-dossier-map{min-width:0}
 .cb-climb-not-found{padding:36px clamp(16px,4vw,56px);min-height:65vh}
-.cb-climb-not-found h1{font:800 2rem 'Bricolage Grotesque',sans-serif}
+.cb-climb-not-found h1{font:800 2rem var(--head)}
 .cb-climb-dossier-main code{overflow-wrap:anywhere}
 /* The explore catalogue intentionally uses an app-height viewport with internal
  * scrolling; dossiers are DOCUMENTS. On phones the fixed/overflow-hidden
@@ -56,7 +56,7 @@
 /* Source-only grade distribution: no mixed-scale grade range or invented grades. */
 .cb-climb-source-note{font-size:.83rem;color:#566b5e;line-height:1.55;margin:0 0 14px}
 .cb-climb-grade-breakdown{max-width:100%;overflow-x:auto;border:1px solid #dce8dd;border-radius:9px}
-.cb-climb-grade-breakdown table{border-collapse:collapse;width:100%;font:500 .85rem/1.45 'Space Grotesk',sans-serif}
+.cb-climb-grade-breakdown table{border-collapse:collapse;width:100%;font:500 .85rem/1.45 var(--body)}
 .cb-climb-grade-breakdown th,.cb-climb-grade-breakdown td{
   padding:9px 12px;text-align:left;border-bottom:1px solid #e2e9e2
 }
@@ -76,16 +76,16 @@
     linear-gradient(136deg,#153e2f,#376b4a 57%,#779e72)}
 .cb-climb-topographic svg{position:absolute;right:9%;bottom:16%;width:112px;height:112px;
   opacity:.16;transform:rotate(-8deg)}
-.cb-climb-topographic>span{font:900 clamp(17px,2vw,25px)/1.1 'Bricolage Grotesque',sans-serif;
+.cb-climb-topographic>span{font:900 clamp(17px,2vw,25px)/1.1 var(--head);
   position:relative;z-index:1;letter-spacing:-.02em}
-.cb-climb-topographic>small{position:relative;z-index:1;font:750 10px 'Space Grotesk',sans-serif;
+.cb-climb-topographic>small{position:relative;z-index:1;font:750 10px var(--body);
   letter-spacing:.08em;color:#d3e8c8}
 .cb-climb-hero .cb-refuge-kicker{margin-top:4px}
 .cb-climb-hero .cb-refuge-intro{line-height:1.62;max-width:70ch}
 .cb-climb-hero .cb-detail-metric strong{display:flex;align-items:center;gap:7px}
 .cb-climb-hero .cb-detail-metric strong svg{flex:none;color:#347e55}
 .cb-climb-gate-caption{display:flex;gap:8px;align-items:start;padding:10px 12px;margin:4px 0;
-  background:#f1f6ed;border-radius:7px;font:600 11px/1.55 'Space Grotesk',sans-serif;
+  background:#f1f6ed;border-radius:7px;font:600 11px/1.55 var(--body);
   color:#56755b}
 .cb-climb-gate-caption svg{flex:none;margin-top:2px}
 .cb-climb-illustrated-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
@@ -95,78 +95,78 @@
 .cb-climb-fact-icon{flex:none;display:grid;place-items:center;width:31px;height:31px;
   border:1px solid #d2e1ce;border-radius:8px;background:#ecf4e8;color:#286747}
 .cb-climb-illustrated-facts>div>div{min-width:0;overflow-wrap:anywhere}
-.cb-climb-illustrated-facts dt{font:750 10px/1.5 'Space Grotesk',sans-serif;
+.cb-climb-illustrated-facts dt{font:750 10px/1.5 var(--body);
   color:#617d68}
-.cb-climb-illustrated-facts dd{margin:4px 0 0;font:780 clamp(12px,1.12vw,15px)/1.35 'Space Grotesk',sans-serif;
+.cb-climb-illustrated-facts dd{margin:4px 0 0;font:780 clamp(12px,1.12vw,15px)/1.35 var(--body);
   color:#19462d;overflow-wrap:anywhere}
 .cb-climb-illustrated-facts small{display:block;margin-top:5px;color:#6f8170;
-  font:500 10px/1.5 'Space Grotesk',sans-serif}
+  font:500 10px/1.5 var(--body)}
 .cb-climb-missing{border:1px solid #d7e6d6;border-radius:8px;margin:10px 0 15px;
   background:#f8fbf7}
-.cb-climb-missing summary{cursor:pointer;padding:11px 13px;font:750 12px 'Space Grotesk',sans-serif;color:#44704b}
+.cb-climb-missing summary{cursor:pointer;padding:11px 13px;font:750 12px var(--body);color:#44704b}
 .cb-climb-missing .cb-climb-illustrated-facts{padding:0 12px 12px}
 .cb-climb-missing .cb-climb-illustrated-facts>div{background:#fff}
-.cb-climb-muted{color:#6b806e!important;font:500 12px/1.6 'Space Grotesk',sans-serif}
+.cb-climb-muted{color:#6b806e!important;font:500 12px/1.6 var(--body)}
 .cb-climb-section.cb-refuge-block{margin:0;padding:26px 0 30px}
 .cb-climb-section .cb-refuge-block-heading{margin:0 0 15px;align-items:center}
 .cb-climb-section .cb-detail-section-heading h2{margin:3px 0 0!important}
 .cb-climb-section .cb-detail-section-heading>p{margin:8px 0 0}
 .cb-climb-nearby-group{margin:20px 0 25px}
 .cb-climb-nearby-group>h3{display:flex;align-items:center;gap:9px;
-  font:800 14px 'Space Grotesk',sans-serif;color:#315c42}
+  font:800 14px var(--body);color:#315c42}
 .cb-climb-nearby-group>.cb-nearby-entities{margin-top:8px}
 .cb-climb-route-explorer{min-width:0;margin:10px 0 16px}
 .cb-climb-route-search{display:flex;align-items:center;gap:9px;max-width:100%;
   min-height:42px;border:1px solid #cbdccb;border-radius:8px;background:#fff;
   padding:0 10px;color:#52785b}
 .cb-climb-route-search input{width:100%;min-width:0;flex:1;border:0;outline:none;
-  background:transparent;font:600 12px 'Space Grotesk',sans-serif;color:#254733}
+  background:transparent;font:600 12px var(--body);color:#254733}
 .cb-climb-route-search:focus-within{outline:2px solid #82b994;outline-offset:1px}
-.cb-climb-route-search small{flex:none;font:650 10px 'Space Grotesk',sans-serif;color:#668071}
+.cb-climb-route-search small{flex:none;font:650 10px var(--body);color:#668071}
 .cb-climb-route-grid{display:grid;gap:6px;margin-top:10px}
 .cb-climb-route-tile{display:flex;align-items:center;gap:11px;padding:10px 12px;min-width:0;
   border:1px solid #e0e8de;border-radius:7px;background:#fafcf9}
 .cb-climb-route-tile.is-current{border-color:#8ab997;background:#eaf5e9}
 .cb-climb-route-num{width:25px;flex:none;color:#91a396;
-  font:850 11px 'Space Grotesk',sans-serif;text-align:center}
+  font:850 11px var(--body);text-align:center}
 .cb-climb-route-copy{display:grid;gap:4px;min-width:0;flex:1}
 .cb-climb-route-copy>a{color:#214e34;text-decoration:none;overflow-wrap:anywhere}
 .cb-climb-route-copy>a:hover{text-decoration:underline}
-.cb-climb-route-copy strong{font:850 13px/1.3 'Bricolage Grotesque',sans-serif}
-.cb-climb-route-copy>span{font:650 11px/1.4 'Space Grotesk',sans-serif;color:#6a826e}
+.cb-climb-route-copy strong{font:850 13px/1.3 var(--head)}
+.cb-climb-route-copy>span{font:650 11px/1.4 var(--body);color:#6a826e}
 .cb-climb-route-focus,.cb-climb-route-open{display:grid;place-items:center;flex:none;
   width:32px;height:32px;border:1px solid #d6e3d3;border-radius:6px;
   background:#f3f9ef;color:#21583e;cursor:pointer}
 .cb-climb-route-focus:hover,.cb-climb-route-open:hover{background:#d9ebd7}
 .cb-climb-showmore{margin-top:10px;padding:11px 14px;border:1px solid #b9d1b9;border-radius:7px;
-  background:#eef5ec;color:#204b36;font:750 12px 'Space Grotesk',sans-serif;cursor:pointer}
+  background:#eef5ec;color:#204b36;font:750 12px var(--body);cursor:pointer}
 .cb-climb-route-pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
   gap:8px;margin:12px 0 23px}
 .cb-climb-route-pager>a,.cb-climb-route-pager-empty{display:flex;align-items:center;justify-content:space-between;
   gap:8px;padding:11px 12px;min-height:56px;min-width:0;border-radius:8px;border:1px solid #d6e5d3;
   background:#f5f9f3;text-decoration:none;color:#23543b}
 .cb-climb-route-pager a span{min-width:0;overflow-wrap:anywhere}
-.cb-climb-route-pager a small{display:block;font:700 10px 'Space Grotesk',sans-serif;color:#6b816c}
-.cb-climb-route-pager a strong{display:block;font:800 12px/1.4 'Bricolage Grotesque',sans-serif}
+.cb-climb-route-pager a small{display:block;font:700 10px var(--body);color:#6b816c}
+.cb-climb-route-pager a strong{display:block;font:800 12px/1.4 var(--head)}
 .cb-climb-route-pager>a:hover{border-color:#b90052}
 .cb-climb-route-pager>.cb-climb-route-pager-parent{grid-column:1/-1;grid-row:1;
   justify-content:center;background:#e9f3e7}
-.cb-climb-route-pager-empty{font:650 11px 'Space Grotesk',sans-serif;color:#84988a}
+.cb-climb-route-pager-empty{font:650 11px var(--body);color:#84988a}
 .cb-climb-dossier-map{display:flex;flex-direction:column;gap:0;min-height:0}
 .cb-climb-dossier-map>.cb-atlas-map-wrap{flex:1;min-height:245px;overflow:hidden}
 .cb-climb-dossier-map .cb-atlas-map{min-height:245px}
 .cb-climb-map-key{display:flex;flex-wrap:wrap;gap:8px 15px;padding:10px 15px;
   border-top:1px solid #d8e5d6;background:#f5f9f3;
-  font:700 11px 'Space Grotesk',sans-serif;color:#3b614b}
+  font:700 11px var(--body);color:#3b614b}
 .cb-climb-map-key>span{display:inline-flex;gap:5px;align-items:center}
 .cb-climb-map-selected{display:flex;align-items:center;flex-wrap:wrap;gap:7px;
   padding:12px 15px;border-top:1px solid #d8e5d6;background:#eaf4e7;
-  font:700 12px 'Space Grotesk',sans-serif;color:#24543b}
+  font:700 12px var(--body);color:#24543b}
 .cb-climb-map-selected strong{flex:1;overflow-wrap:anywhere}
 .cb-climb-map-selected>a{display:inline-flex;align-items:center;gap:7px;
   color:#a2004b;text-decoration:underline}
 .cb-climb-map-disclaimer{margin:0;padding:8px 15px 12px;
-  font:550 10px/1.5 'Space Grotesk',sans-serif;color:#647967;background:#f5f9f3}
+  font:550 10px/1.5 var(--body);color:#647967;background:#f5f9f3}
 @media (max-width:900px){
   .cb-climb-dossier-map{height:auto;min-height:0}
   .cb-climb-dossier-map>.cb-atlas-map-wrap{height:clamp(300px,52dvh,440px);min-height:300px;flex:none}
