@@ -99,7 +99,7 @@ export function HomeV1({routes}:{routes:Route[]}){
    },1600);
    return()=>{active=false;clearTimeout(timer);controller.abort();};
  },[roundedCamera?.lat,roundedCamera?.lng]);
- const categories=<nav className="sideNav" aria-label="Navigazione rapida">
+ const categories=<nav className="sideNav cb-row cb-align-center" aria-label="Navigazione rapida">
        <a className="navBtn active" href="/">Il territorio di oggi</a>
        <a className="navBtn" href="/#rifugi">Atlante</a>
        <a className="navBtn" href="/#routes">Sentieri</a>
@@ -113,11 +113,11 @@ export function HomeV1({routes}:{routes:Route[]}){
          <p className="lead">{territory
            ?'Una traccia, un paese e i luoghi documentati del territorio di '+territory.location+'.'
            :'Un territorio alla volta. Un percorso, un rifugio, una cima e i loro legami verificati.'}</p>
-         <div className="introNote"><span className="tiltTag">NON SPIANA</span>
+         <div className="introNote cb-row cb-align-center cb-gap-3 cb-wrap"><span className="tiltTag">NON SPIANA</span>
            <span>{territory?'Il focus reale del giorno · relazioni editoriali verificate':
              loaded?'Focus momentaneamente non disponibile':'Caricamento delle relazioni editoriali…'}</span>
          </div>
-         <div className="sectionHead"><span className="eyebrow">
+         <div className="sectionHead cb-row cb-align-center cb-justify-between cb-gap-2"><span className="eyebrow">
            IN QUESTO TERRITORIO / {focusItems.length||'—'}</span>
            <span className="topFigure">01 —</span></div>
          <div className="featuredList">
@@ -137,11 +137,11 @@ export function HomeV1({routes}:{routes:Route[]}){
            {' '}La mappa mostra solo i punti effettivamente collegati dal focus.
            I tracciati sono rappresentati soltanto quando il GPX originale è disponibile.</p>
          <div className="homeSecondary">
-           <a className="editorialLink" href="/#rifugi">Esplora tutti gli indici <span>↗</span></a>
-           <a className="editorialLink muted" href="/#routes">Scopri i sentieri <span>⌁</span></a>
+           <a className="editorialLink cb-row cb-align-center cb-justify-between cb-gap-3" href="/#rifugi">Esplora tutti gli indici <span>↗</span></a>
+           <a className="editorialLink muted cb-row cb-align-center cb-justify-between cb-gap-3" href="/#routes">Scopri i sentieri <span>⌁</span></a>
          </div>
        </section>;
- const footer=<div className="sideFooter"><span>Dati editoriali Cima Becco · fuso Europe/Rome</span>
+ const footer=<div className="sideFooter cb-row cb-align-center cb-justify-between"><span>Dati editoriali Cima Becco · fuso Europe/Rome</span>
        <a className="footerAction" href="/#import">＋ Importa GPX</a></div>;
  const stage=<div className="cbv1-home-map" aria-label="Territorio del giorno sulla mappa">
      <AlpineAtlasMap places={NO_PLACES} kind="borgo" presentation="home" naturalPoints={focusPoints}

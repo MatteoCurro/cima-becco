@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { ExternalLinkIcon } from '../components/icons';
 import './cimabecco-v1.css';
 
 /** Le sezioni sono renderate dagli adapter di dominio; il tema non legge API. */
@@ -26,9 +27,9 @@ export function DossierHero({ eyebrow, title, summary, identityMedia, metrics, a
   eyebrow?: ReactNode; title: ReactNode; summary?: ReactNode; identityMedia?: ReactNode;
   metrics?: ReactNode; actions?: ReactNode; children?: ReactNode; media?: ReactNode;
 }) {
-  return <header className="cbv1-dossier__header">
+  return <header className="cbv1-dossier__header cb-column">
     {eyebrow && <div className="cbv1-dossier__eyebrow">{eyebrow}</div>}
-    <div className="cbv1-dossier__identity">
+    <div className="cbv1-dossier__identity cb-row cb-align-start cb-justify-between">
       <div className="cbv1-dossier__intro">
         <h1 className="cbv1-dossier__title">{title}</h1>
         {summary && <div className="cbv1-dossier__summary">{summary}</div>}
@@ -47,7 +48,7 @@ export function DossierTemplate({
   actions, sections, related = [],
 }: DossierTemplateProps) {
   return (
-    <article className="cbv1-dossier">
+    <article className="cbv1-dossier cb-column">
       <DossierHero eyebrow={eyebrow} title={title} summary={summary}
         identityMedia={identityMedia} metrics={metrics} actions={actions}/>
       {sections.map((section) => (
@@ -63,7 +64,7 @@ export function DossierTemplate({
           {related.map((link) => (
             <a key={link.id} href={link.href}>
               <span><strong>{link.label}</strong>{link.description && <small>{link.description}</small>}</span>
-              <span aria-hidden="true">↗</span>
+              <ExternalLinkIcon size={18}/>
             </a>
           ))}
         </nav>

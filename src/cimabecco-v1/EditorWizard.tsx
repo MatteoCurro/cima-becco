@@ -36,7 +36,7 @@ export function EditorWizard({
         ))}
       </ol>
       <div className="cbv1-wizard__body">{content}</div>
-      <div className="cbv1-wizard__actions">
+      <div className="cbv1-wizard__actions cb-row cb-justify-between cb-gap-3 cb-wrap">
         <button type="button" onClick={() => onStepChange(EDITOR_STEPS[position - 1].id)}
           disabled={position === 0 || submitting}>Indietro</button>
         {!isLast ? (

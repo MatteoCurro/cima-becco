@@ -543,7 +543,7 @@ export function MapView({
         minZoom: 2,
         pitch: 0,
         renderWorldCopies: false,
-        attributionControl: { compact: false },
+        attributionControl: { compact: true },
       });
     } catch (error) {
       // Browser without WebGL: preserve the entire Explorer UI and switch

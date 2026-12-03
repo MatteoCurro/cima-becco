@@ -1,0 +1,42 @@
+/* Tema CimaBecco V1 — unica fonte dei token, derivati dalla demo 00. */
+:root {
+  --cbv1-green: #153b2e;
+  --cbv1-green-soft: #315d4a;
+  --cbv1-lime: #e2f49b;
+  --cbv1-pink: #eb2877;
+  --cbv1-surface: #fff;
+  --cbv1-line: #c8d4cb;
+  --cbv1-text: #153b2e;
+  --cbv1-font-display: 'Archivo', 'Arial Black', Arial, sans-serif;
+  --cbv1-mobile-header: 58px;
+  --cbv1-gutter: 21px;
+  /* Compatibility aliases for domain components; no second palette or type scale. */
+  --cb-ink: var(--cbv1-green); --cb-muted: var(--cbv1-green-soft); --cb-paper: var(--cbv1-surface);
+  --cb-line: var(--cbv1-line); --cb-brand: var(--cbv1-pink); --cb-radius: 0px;
+  --cb-body: var(--cbv1-font-body); --cb-display: var(--cbv1-font-display);
+  --cb-forest: var(--cbv1-green); --cb-pink: var(--cbv1-pink); --cb-pale: var(--cbv1-lime); --cb-sage: #e7f0e3;
+  --cbv1-font-body: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+  --ink: var(--cbv1-green); --accent: var(--cbv1-pink); --paper: #fbfbf8;
+  --line: var(--cbv1-line); --soft: #ecf0ea; --muted: #60746a; --map: #d6e3d6;
+  --head: var(--cbv1-font-display); --body: var(--cbv1-font-body);
+  --bg: var(--paper); --surface: var(--cbv1-surface); --bg-raised: var(--soft); --border: var(--line);
+  --font-sans: var(--body); --font-display: var(--head); --font-impact: var(--head);
+  --cima-hot: var(--accent); --cima-hot-dark: #db0056; --cima-neon: var(--cbv1-lime); --cima-forest: var(--ink); --cima-ink: var(--ink);
+  --cima-sage: #b9cab9; --cima-pine: var(--cbv1-green-soft); --cima-paper: var(--paper); --cima-stone: var(--soft); --cima-ochre: #d8ae75;
+  /* Compatibility dimensions for the still-active GPX and search controls. */
+  --danger: #c13515;
+  --shadow-card: 0 6px 16px rgb(0 0 0 / 12%);
+  --radius: 12px;
+  --topbar-h: 64px;
+  --t1: 13px;
+  --t2: 15px;
+  --t3: 17px;
+  --t4: 20px;
+  --t5: 26px;
+  --s1: 8px;
+  --s2: 16px;
+  --s3: 24px;
+  --s4: 40px;
+  --s5: 64px;
+  color-scheme: light;
+}

@@ -1,7 +1,7 @@
 /* Solo componenti editoriali delle schede locali. La griglia condivisa è in cimaWorkspace.css. */
 .cb-location-profile{background:#fff;color:#1d4433;min-height:100dvh;position:relative}
 .cb-location-profile *{box-sizing:border-box}
-.cb-location-back{display:inline-flex;align-items:center;min-height:36px;margin:0 0 18px;padding:0;border:0;background:transparent;color:#20513d;text-decoration:none;font:800 12px/1.4 'Space Grotesk',sans-serif}
+.cb-location-back{display:inline-flex;align-items:center;min-height:36px;margin:0 0 18px;padding:0;border:0;background:transparent;color:#20513d;text-decoration:none;font:800 12px/1.4 var(--body)}
 .cb-location-back:hover{color:#be0053}
 .cb-location-content{--cb-detail-gutter:clamp(16px,3vw,46px);padding:22px var(--cb-detail-gutter) 48px;background:#fff;container-type:inline-size}
 .cb-location-hero{display:flex;flex-direction:column;gap:0;margin:0 0 25px;width:100%}
@@ -12,20 +12,20 @@
 .cb-location-hero-media figcaption{font-size:11px;color:#718577;margin-top:8px}
 .cb-location-avatar{width:64px;height:64px;position:absolute;top:14px;right:14px;margin:0;display:grid;place-items:center;z-index:2;background:#f4ffeb;border:3px solid #fff;border-radius:11px;box-shadow:0 5px 14px #19412d29}
 .cb-location-avatar img{width:100%;height:100%;object-fit:contain}
-.cb-location-hero h1{font:900 clamp(30px,3.2vw,51px)/1.04 'Bricolage Grotesque',sans-serif;letter-spacing:-.052em;overflow-wrap:anywhere;color:#1b4231;margin:7px 0 13px}
-.cb-location-lead{font:650 15px/1.65 'Space Grotesk',sans-serif;color:#425f49;margin:0 0 10px}
-.cb-location-story{font:500 13px/1.8 'Space Grotesk',sans-serif;color:#4d6a54;margin:10px 0 18px}
+.cb-location-hero h1{font:900 clamp(30px,3.2vw,51px)/1.04 var(--head);letter-spacing:-.052em;overflow-wrap:anywhere;color:#1b4231;margin:7px 0 13px}
+.cb-location-lead{font:650 15px/1.65 var(--body);color:#425f49;margin:0 0 10px}
+.cb-location-story{font:500 13px/1.8 var(--body);color:#4d6a54;margin:10px 0 18px}
 .cb-location-actions,.cb-location-contact-links{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:15px 0}
 .cb-location-actions a,.cb-location-actions button,.cb-location-contact-links a{
   display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 14px;border-radius:7px;
   border:1px solid #c5d8c1;background:#eff5eb;color:#204a35;text-decoration:none;cursor:pointer;
-  font:800 12px/1.25 'Space Grotesk',sans-serif;overflow-wrap:anywhere}
+  font:800 12px/1.25 var(--body);overflow-wrap:anywhere}
 .cb-location-actions .cb-location-action-primary{background:#bf0052;color:#fff;border-color:#bf0052}
-.cb-location-alert,.cb-location-safety{padding:14px 16px;margin:18px 0;background:#fff3dc;border-left:4px solid #bd8a3f;border-radius:5px;color:#6b512d;font:600 12px/1.65 'Space Grotesk',sans-serif}
+.cb-location-alert,.cb-location-safety{padding:14px 16px;margin:18px 0;background:#fff3dc;border-left:4px solid #bd8a3f;border-radius:5px;color:#6b512d;font:600 12px/1.65 var(--body)}
 .cb-location-muted-note{color:#6b8170;font-size:12px;line-height:1.7}
 .cb-location-cost{display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding:14px;margin:12px 0;border:1px solid #e6d2a5;background:#fff8e8;border-radius:7px}
 .cb-location-cost>span:first-child{font-size:11px;font-weight:800;color:#8a703c}
-.cb-location-cost>strong{font:800 15px 'Bricolage Grotesque',sans-serif}
+.cb-location-cost>strong{font:800 15px var(--head)}
 .cb-location-dobloni{font-size:12px;color:#a56c25}
 .cb-location-water-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .cb-location-water-grid>div{display:flex;align-items:center;gap:10px;min-width:0;padding:12px;background:#f1f7ed;border:1px solid #dce8d8;border-radius:7px}
@@ -52,13 +52,13 @@
 /* Profili biografici come relazioni del dossier locale, senza una seconda shell. */
 .cb-person-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:15px 0}
 .cb-person-card{border:1px solid #cee2c5;border-radius:9px;background:#f5faef;padding:18px;min-width:0}
-.cb-person-card-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:#ad004f;font:800 9px 'Space Grotesk',sans-serif;letter-spacing:.04em}
-.cb-person-card h3{font:900 clamp(20px,2.2vw,26px)/1.08 'Bricolage Grotesque',sans-serif;letter-spacing:-.045em;color:#214c34;margin:12px 0 6px}
-.cb-person-card p{font:500 12px/1.6 'Space Grotesk',sans-serif;color:#435a47;margin:6px 0}
+.cb-person-card-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:#ad004f;font:800 9px var(--body);letter-spacing:.04em}
+.cb-person-card h3{font:900 clamp(20px,2.2vw,26px)/1.08 var(--head);letter-spacing:-.045em;color:#214c34;margin:12px 0 6px}
+.cb-person-card p{font:500 12px/1.6 var(--body);color:#435a47;margin:6px 0}
 .cb-person-card .cb-person-role{font-weight:800;color:#21563d}
 .cb-person-card .cb-person-dates{font-size:11px;color:#68806c}
-.cb-person-card a{display:inline-flex;margin:12px 0 0;font:800 11px 'Space Grotesk',sans-serif;color:#c3005d;text-decoration:underline}
-.cb-person-section-subtitle{font:900 21px 'Bricolage Grotesque',sans-serif;color:#214c34;margin:22px 0 10px}
+.cb-person-card a{display:inline-flex;margin:12px 0 0;font:800 11px var(--body);color:#c3005d;text-decoration:underline}
+.cb-person-section-subtitle{font:900 21px var(--head);color:#214c34;margin:22px 0 10px}
 
 /* Personaggi: la fotografia P18 è archivio pubblico verificato, non avatar utente. */
 .cb-person-portrait{display:block;width:100%;height:clamp(142px,17vw,205px);object-fit:cover;object-position:center 24%;border-radius:6px;margin:13px 0 6px;background:#e3ede0}

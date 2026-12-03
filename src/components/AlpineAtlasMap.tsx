@@ -263,7 +263,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
       map=new MapLibreMap({
         container:container.current,style:v1?MAP_LIGHT_STYLE_URL:MAP_STYLE_URL,
         center:selected?[selected.lng,selected.lat]:selectedPoint?[selectedPoint.lng,selectedPoint.lat]:[12.05,46.62],
-        zoom:selected||selectedPoint?initialPointZoom:8.6,minZoom:4,attributionControl:{compact:false},
+        zoom:selected||selectedPoint?initialPointZoom:8.6,minZoom:4,attributionControl:{compact:true},
         // V1 home: real camera fly-in from zenith to the DEM-backed pitch.
         // Classic and prefers-reduced-motion render their final pose directly.
         pitch:initialAtlasPitch(activePitch,presentation,v1,
