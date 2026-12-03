@@ -3,6 +3,7 @@ import {useEffect,useMemo,useState} from 'react';
 import {AtlasShell, V1Brand, V1FloatingNavigation} from '../cimabecco-v1';
 import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
 import {loadRouteBySlug} from '../lib/routeTiles';
+import {FaIcon, type FaIconName} from './FaIcon';
 import {hasMapboxTiles} from '../map/mountainBasemap';
 import {DATA_BASE} from '../lib/venues';
 import {validHomeEditorialFeed,homeTerritoryForDay,romeDay,
@@ -14,13 +15,13 @@ import '../cimabecco-v1/theme/theme.scss';
 const NO_PLACES:never[]=[];
 const fmt=(n:number)=>n.toLocaleString('it-IT',{maximumFractionDigits:1});
 const href=(raw:string)=>raw.startsWith('http')?raw:'/'+raw.replace(/^\//,'');
-const kinds:{field:'town'|'refuge'|'bivacco'|'summit';label:string;glyph:string}[]=[
-  {field:'town',label:'PAESE',glyph:'◇'},
-  {field:'refuge',label:'RIFUGIO',glyph:'⌂'},
-  {field:'bivacco',label:'BIVACCO',glyph:'▱'},
-  {field:'summit',label:'CIMA',glyph:'△'},
+const kinds:{field:'town'|'refuge'|'bivacco'|'summit';label:string;icon:FaIconName}[]=[
+  {field:'town',label:'PAESE',icon:'location-dot'},
+  {field:'refuge',label:'RIFUGIO',icon:'house'},
+  {field:'bivacco',label:'BIVACCO',icon:'tent'},
+  {field:'summit',label:'CIMA',icon:'mountain'},
 ];
-type FocusItem={slug:string;name:string;label:string;glyph:string;
+type FocusItem={slug:string;name:string;label:string;icon:FaIconName;
   href:string;meta:string;lat?:number;lng?:number;cover?:HomeEditorialPlace['cover']};
 function itemsFor(feed:HomeEditorialFeed|null,now:Date):FocusItem[]{
  const territory=feed?homeTerritoryForDay(feed,now):null;
@@ -28,13 +29,13 @@ function itemsFor(feed:HomeEditorialFeed|null,now:Date):FocusItem[]{
  const items:FocusItem[]=[];
  items.push({
    slug:'route:'+territory.route.slug,name:territory.route.name,
-   label:'SENTIERO',glyph:'⌁',href:href(territory.route.href),
+   label:'SENTIERO',icon:'route',href:href(territory.route.href),
    meta:fmt(territory.route.distanceKm)+' km'+(territory.route.gainM!=null?' · +'+fmt(territory.route.gainM)+' m':''),
  });
- for(const {field,label,glyph} of kinds){
+ for(const {field,label,icon} of kinds){
    const place=territory[field];
    if(!place)continue;
-   items.push({slug:field+':'+place.slug,name:place.name,label,glyph,
+   items.push({slug:field+':'+place.slug,name:place.name,label,icon,
      href:href(place.href),meta:place.elevationM!=null
        ?fmt(place.elevationM)+' m · '+territory.location:territory.location,
      lat:place.lat,lng:place.lng,cover:place.cover});
@@ -104,8 +105,8 @@ export function HomeV1({routes}:{routes:Route[]}){
        <a className="navBtn" href="/#rifugi">Atlante</a>
        <a className="navBtn" href="/#routes">Sentieri</a>
        <span className="navSpacer"/>
-       <a className="navIcon" href="/catalogo/" title="Catalogo completo" aria-label="Catalogo completo">☷</a>
-       <a className="navIcon" href="/fonti-e-crediti/" title="Fonti dell'Atlante">ⓘ</a>
+       <a className="navIcon" href="/catalogo/" title="Catalogo completo" aria-label="Catalogo completo"><FaIcon name="book-open" size={17}/></a>
+       <a className="navIcon" href="/fonti-e-crediti/" title="Fonti dell'Atlante" aria-label="Fonti dell'Atlante"><FaIcon name="circle-question" size={17}/></a>
      </nav>;
  const editorial=<section className="panelView" aria-label="Focus editoriale quotidiano">
          <div className="eyebrow">{date.label.toLocaleUpperCase('it-IT')} · OGNI GIORNO, UNA ZONA DIVERSA</div>
@@ -125,10 +126,10 @@ export function HomeV1({routes}:{routes:Route[]}){
              href={item.href} onMouseEnter={()=>setHovered(item.slug)}
              onMouseLeave={()=>setHovered(null)}
              onFocus={()=>setHovered(item.slug)} onBlur={()=>setHovered(null)}>
-             <span className="featuredGlyph">{item.glyph}</span>
-             <span><strong className="featuredName">{item.name}</strong>
+             <FaIcon name={item.icon} size={19} className="featuredGlyph"/>
+             <span className="featuredCopy"><strong className="featuredName">{item.name}</strong>
                <small className="featuredMeta">{item.label} · {item.meta}</small></span>
-             <span className="featuredArrow">↗</span>
+             <FaIcon name="arrow-right" size={17} className="featuredArrow"/>
            </a>)}
            {loaded&&!focusItems.length&&<p className="homeFoot">
              La selezione editoriale è temporaneamente indisponibile. Gli indici del sito restano consultabili.</p>}
@@ -137,8 +138,8 @@ export function HomeV1({routes}:{routes:Route[]}){
            {' '}La mappa mostra solo i punti effettivamente collegati dal focus.
            I tracciati sono rappresentati soltanto quando il GPX originale è disponibile.</p>
          <div className="homeSecondary">
-           <a className="editorialLink cb-row cb-align-center cb-justify-between cb-gap-3" href="/#rifugi">Esplora tutti gli indici <span>↗</span></a>
-           <a className="editorialLink muted cb-row cb-align-center cb-justify-between cb-gap-3" href="/#routes">Scopri i sentieri <span>⌁</span></a>
+           <a className="editorialLink cb-row cb-align-center cb-justify-between cb-gap-3" href="/#rifugi">Esplora tutti gli indici <FaIcon name="arrow-right" size={17}/></a>
+           <a className="editorialLink muted cb-row cb-align-center cb-justify-between cb-gap-3" href="/#routes">Scopri i sentieri <FaIcon name="arrow-right" size={17}/></a>
          </div>
        </section>;
  const footer=<div className="sideFooter cb-row cb-align-center cb-justify-between"><span>Dati editoriali Cima Becco · fuso Europe/Rome</span>
@@ -166,7 +167,7 @@ export function HomeV1({routes}:{routes:Route[]}){
        style={{backgroundImage:'url('+JSON.stringify(portrait.cover.url)+')'}}>
        <small>{portrait.label} · FOTO VERIFICATA</small>
        <strong>{portrait.name}</strong>
-       <p>Apri la scheda del luogo ↗</p></a>}
+       <p>Apri la scheda del luogo <FaIcon name="arrow-right" size={14}/></p></a>}
      <div id="mapBottom">
        <div id="weatherChip">
          <span className="weatherIcon">{weather?.label==='Neve'?'❄':weather?.label==='Pioggia'?'☂':'☀'}</span>
