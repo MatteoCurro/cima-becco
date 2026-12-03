@@ -18,64 +18,95 @@ export interface ParsedGpx {
   startedAt: string | null;
   /** Epoch ms per point (aligned with `points`), null where the file has no time. */
   times: (number | null)[];
+  /** Contiguous ranges, never crossing another track, segment, or invalid point. */
+  /** Real elevation, or null when absent; the existing points tuple retains its display fallback. */
+  elevations?: (number | null)[];
+  /** Original track/route point counts, for local import-quality guidance only. */
+  sourceQuality?: { invalidTrackPoints: number; totalTrackPoints: number };
+  segments: { startIndex: number; endIndexExclusive: number; trackIndex: number; isRecorded?: boolean }[];
 }
 
 export class GpxParseError extends Error {}
 
+/** Time with a stated zone only; don't interpret an offset-free value as browser-local time. */
+export function parseGpxInstant(value: string): number | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,9}))?(Z|[+-]\d{2}:\d{2})$/.exec(value.trim());
+  if (!match) return null;
+  const [, yr, mo, day, hr, min, sec, fraction, zone] = match;
+  const local = new Date(0);
+  local.setUTCFullYear(Number(yr), Number(mo) - 1, Number(day));
+  local.setUTCHours(Number(hr), Number(min), Number(sec), Number((fraction ?? '').padEnd(3, '0').slice(0, 3)));
+  if (local.getUTCFullYear() !== Number(yr) || local.getUTCMonth() !== Number(mo) - 1 ||
+      local.getUTCDate() !== Number(day) || local.getUTCHours() !== Number(hr) ||
+      local.getUTCMinutes() !== Number(min) || local.getUTCSeconds() !== Number(sec)) return null;
+  if (zone === 'Z') return local.getTime();
+  const hours = Number(zone.slice(1, 3)), minutes = Number(zone.slice(4, 6));
+  if (hours > 14 || minutes > 59 || (hours === 14 && minutes !== 0) || zone === '-00:00') return null;
+  return local.getTime() - (zone[0] === '+' ? 1 : -1) * (hours * 60 + minutes) * 60_000;
+}
+
+export const MAX_GPX_TEXT_LENGTH = 10 * 1024 * 1024;
+const MAX_POINTS = 100_000;
+
 export function parseGpx(xml: string): ParsedGpx {
+  if (xml.length > MAX_GPX_TEXT_LENGTH) throw new GpxParseError('GPX troppo grande.');
+  if (/<!\s*(DOCTYPE|ENTITY)\b/i.test(xml)) throw new GpxParseError('Dichiarazioni XML non consentite nel GPX.');
   const doc = new DOMParser().parseFromString(xml, 'application/xml');
-
-  if (doc.querySelector('parsererror')) {
-    throw new GpxParseError('That file is not valid XML.');
-  }
-  if (!doc.querySelector('gpx')) {
+  if (doc.querySelector('parsererror')) throw new GpxParseError('That file is not valid XML.');
+  const root = doc.documentElement;
+  const ns = root.namespaceURI;
+  if (root.localName !== 'gpx' ||
+      (ns !== null && ns !== 'http://www.topografix.com/GPX/1/1' && ns !== 'http://www.topografix.com/GPX/1/0'))
     throw new GpxParseError('That file has no <gpx> root — is it really a GPX?');
+  const children = (parent: Element | undefined, name: string) =>
+    Array.from(parent?.children ?? []).filter(e => e.localName === name && e.namespaceURI === ns);
+  const read = (parent: Element | undefined, name: string) => children(parent, name)[0]?.textContent?.trim() || null;
+  const point = (node: Element): [number, number, number | null] | null => {
+    const rawLat = node.getAttribute('lat')?.trim(), rawLng = node.getAttribute('lon')?.trim();
+    if (!rawLat || !rawLng || !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(rawLat) || !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(rawLng)) return null;
+    const lat = Number(rawLat), lng = Number(rawLng);
+    if (!Number.isFinite(lat) || Math.abs(lat) > 90 || !Number.isFinite(lng) || Math.abs(lng) > 180) return null;
+    const rawEle = read(node, 'ele');
+    const ele = rawEle == null ? NaN : Number(rawEle);
+    return [lng, lat, Number.isFinite(ele) ? ele : null];
+  };
+
+  const points: RoutePoint[] = [], times: (number | null)[] = [], segments: ParsedGpx['segments'] = [];
+  const elevations: (number | null)[] = [];
+  let visited = 0, invalidTrackPoints = 0;
+  function collect(nodes: Element[], trackIndex: number, recordedTrack: boolean) {
+    let startIndex = points.length;
+    const close = () => {
+      if (points.length > startIndex) segments.push({ startIndex, endIndexExclusive: points.length, trackIndex, isRecorded: recordedTrack });
+      startIndex = points.length;
+    };
+    for (const node of nodes) {
+      if (++visited > MAX_POINTS) throw new GpxParseError('Troppi punti nel GPX.');
+      const parsed = point(node);
+      if (!parsed) { invalidTrackPoints++; close(); continue; }
+      const [lng, lat, elevation] = parsed;
+      points.push([lng, lat, elevation ?? 0]);
+      elevations.push(elevation);
+      times.push(parseGpxInstant(read(node, 'time') ?? ''));
+    }
+    close();
   }
+  const tracks = children(root, 'trk'), routes = children(root, 'rte');
+  tracks.forEach((track, i) => children(track, 'trkseg').forEach(segment => collect(children(segment, 'trkpt'), i, true)));
+  if (points.length === 0) routes.forEach((route, i) => collect(children(route, 'rtept'), i, false));
+  if (points.length === 0) throw new GpxParseError('No track or route points found in that GPX.');
 
-  // Track points are the normal case; fall back to route points for files
-  // exported as a planned route rather than a recorded activity.
-  let nodes = Array.from(doc.getElementsByTagName('trkpt'));
-  if (nodes.length === 0) nodes = Array.from(doc.getElementsByTagName('rtept'));
-
-  const points: RoutePoint[] = [];
-  const times: (number | null)[] = [];
-  for (const node of nodes) {
-    const lat = Number(node.getAttribute('lat'));
-    const lng = Number(node.getAttribute('lon'));
-    if (!Number.isFinite(lat) || !Number.isFinite(lng)) continue;
-    const eleText = node.getElementsByTagName('ele')[0]?.textContent;
-    const ele = eleText ? Number(eleText) : 0;
-    points.push([lng, lat, Number.isFinite(ele) ? ele : 0]);
-    const time = Date.parse(node.getElementsByTagName('time')[0]?.textContent ?? '');
-    times.push(Number.isFinite(time) ? time : null);
-  }
-
-  if (points.length === 0) {
-    throw new GpxParseError('No track or route points found in that GPX.');
-  }
-
-  const waypoints = Array.from(doc.getElementsByTagName('wpt'))
-    .map((node) => ({
-      name: node.getElementsByTagName('name')[0]?.textContent ?? null,
-      lat: Number(node.getAttribute('lat')),
-      lng: Number(node.getAttribute('lon')),
-    }))
-    .filter((w) => Number.isFinite(w.lat) && Number.isFinite(w.lng));
-
-  const name =
-    doc.querySelector('trk > name')?.textContent ??
-    doc.querySelector('metadata > name')?.textContent ??
-    doc.querySelector('rte > name')?.textContent ??
-    null;
-
-  // The first track timestamp, falling back to the file's metadata time.
-  const firstTime = times.find((t): t is number => t != null);
-  const metadataTime = Date.parse(doc.querySelector('metadata > time')?.textContent ?? '');
-  const startedAt = firstTime != null
-    ? new Date(firstTime).toISOString()
-    : Number.isFinite(metadataTime) ? new Date(metadataTime).toISOString() : null;
-
-  return { name, points, waypoints, startedAt, times };
+  const sourceQuality = { invalidTrackPoints, totalTrackPoints: visited };
+  const waypoints = children(root, 'wpt').flatMap(node => {
+    if (++visited > MAX_POINTS) throw new GpxParseError('Troppi punti nel GPX.');
+    const parsed = point(node);
+    return parsed ? [{ name: read(node, 'name'), lng: parsed[0], lat: parsed[1] }] : [];
+  });
+  const metadata = children(root, 'metadata')[0];
+  const name = read(tracks[0], 'name') ?? read(metadata, 'name') ?? read(routes[0], 'name') ?? read(root, 'name');
+  const firstTime = times.find((t): t is number => t != null) ?? parseGpxInstant(read(metadata, 'time') ?? '');
+  const startedAt = firstTime == null ? null : new Date(firstTime).toISOString();
+  return { name, points, waypoints, startedAt, times, segments, elevations, sourceQuality };
 }
 
 /**
