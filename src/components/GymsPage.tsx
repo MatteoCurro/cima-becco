@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AtlasShell, IndexResultRow, IndexTemplate, OrganizationTemplate, V1Brand, V1Categories, V1FloatingNavigation } from '../cimabecco-v1';
-import { CloseIcon, ExternalLinkIcon, LocationArrowIcon, MapIcon } from './icons';
+import { CloseIcon, ExternalLinkIcon, MapIcon } from './icons';
 import './GymsPage.scss';
 import { AlpineAtlasMap, type NaturalMapPoint } from './AlpineAtlasMap';
 
@@ -17,10 +17,20 @@ const ANNCSU_LICENSE = 'https://creativecommons.org/licenses/by/4.0/';
 function AnncsuCredit() {
   return <><a href={ANNCSU_DATA}>ANNCSU (Agenzia delle Entrate / Istat)</a> · <a href={ANNCSU_LICENSE}>CC BY 4.0</a></>;
 }
+type AdmissionPriceType = 'single' | 'reduced' | 'student' | 'child' | 'family' | 'multi-entry' | 'subscription' | 'first-visit';
+type AdmissionPrices = {
+  currency: 'EUR'; checkedOn: string; source: string;
+  options: Array<{type: AdmissionPriceType; label: string; amountCents: number; notes?: string}>;
+};
+const eur = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' });
+function pricesDate(iso: string) {
+  return iso.split('-').reverse().join('/');
+}
 type Gym = {
   id: string; slug: string; name: string; city: string; region: string; address: string;
   website?: string; phone: string | null; email: string | null;
   disciplines: Discipline[]; description: string; sources: string[]; verifiedOn: string;
+  admissionPrices?: AdmissionPrices;
   openingHours?: {
     timezone: 'Europe/Rome'; checkedOn: string; source: string;
     week: Array<{ day: keyof typeof DAY_LABELS; season?: [number, number]; intervals: Array<{ opens: string; closes: string }> }>;
@@ -60,12 +70,11 @@ function GymDossier({ gym }: { gym: Gym }) {
   const photo = allowedMedia(gym, 'photo');
   const logo = allowedMedia(gym, 'logo');
   const [photoFailed, setPhotoFailed] = useState(false);
+  const [logoFailed, setLogoFailed] = useState(false);
   const [stageView, setStageView] = useState<'photo' | 'map'>(photo ? 'photo' : 'map');
   const official = [gym.website, gym.sources[0]].find(url => url?.startsWith('https://'));
   const position = gym.position;
-  const mapLink = position?.provider === 'anncsu'
-    ? 'https://www.openstreetmap.org/?mlat=' + position.lat + '&mlon=' + position.lng + '#map=18/' + position.lat + '/' + position.lng
-    : position?.source ?? 'https://www.openstreetmap.org/search?query=' + encodeURIComponent(gym.address);
+  const prices = gym.admissionPrices;
   const heightLabel = gym.height?.kind === 'tower' ? 'Altezza della torre' : gym.height?.kind === 'boulder' ? 'Altezza pareti boulder' : 'Altezza delle pareti';
   const facts = [
     ['Indirizzo', gym.address], ['Discipline', gym.disciplines.map(x => DISCIPLINES[x]).join(', ')],
@@ -91,13 +100,8 @@ function GymDossier({ gym }: { gym: Gym }) {
   </div>;
   return <OrganizationTemplate
     kind="gym" title={gym.name} summary={<><span className="cbv1-gym__location">{gym.city}, {gym.region}</span><p>{gym.description}</p></>}
-    logo={logo && mediaImage(logo, 'Logo di ' + gym.name)}
-    actions={<div className="cbv1-gym__actions">
-      {official && <a href={official} rel="noopener noreferrer">Sito ufficiale <ExternalLinkIcon size={16}/></a>}
-      <a href={mapLink} rel="noopener noreferrer" aria-label={position ? 'Apri sulla mappa (OpenStreetMap)' : 'Cerca indirizzo su OpenStreetMap'}>
-        <LocationArrowIcon size={16}/> {position ? 'Apri sulla mappa' : 'Cerca indirizzo'}
-      </a>
-    </div>}
+    logo={logo && !logoFailed && <img className="cbv1-org__logo" src={logo.url} alt={'Logo di ' + gym.name} decoding="async" onError={() => setLogoFailed(true)} />}
+    actions={official && <div className="cbv1-gym__actions"><a href={official} rel="noopener noreferrer">Sito ufficiale <ExternalLinkIcon size={16}/></a></div>}
     mediaStage={stage || <div className="cbv1-org__stage-fallback cbv1-gym-stage--empty">
       <span className="cbv1-org__stage-label">PALESTRE / {gym.region}</span>
       <p>La posizione sulla mappa non è ancora verificata.</p>
@@ -114,6 +118,13 @@ function GymDossier({ gym }: { gym: Gym }) {
         </div>)}</dl>
         <p>Orario locale. Per festività, corsi e primo accesso, consulta il gestore.</p>
       </> : <p>Orari non disponibili. Consulta il gestore prima della visita.</p> },
+      ...(prices?.options.length ? [{ id: 'prezzi', title: 'INGRESSI E PREZZI.', content: <>
+        <dl className="cbv1-org__facts cbv1-gym__prices">{prices.options.map((option, i) => <div className="cbv1-org__fact" key={option.type + ':' + i}>
+          <dt>{option.label}{option.notes && <small>{option.notes}</small>}</dt>
+          <dd>{eur.format(option.amountCents / 100)}</dd>
+        </div>)}</dl>
+        <p>Verificati il <time dateTime={prices.checkedOn}>{pricesDate(prices.checkedOn)}</time> · <a href={prices.source} rel="noopener noreferrer">Tariffe ufficiali</a></p>
+      </> }] : []),
       ...(gym.phone || gym.email ? [{ id: 'contatti', title: 'CONTATTI.', content: <div className="cbv1-org__links cbv1-gym__contacts">
         {gym.phone && <a href={'tel:' + gym.phone}>{gym.phone}</a>}
         {gym.email && <a href={'mailto:' + gym.email}>{gym.email}</a>}
