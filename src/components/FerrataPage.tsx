@@ -392,7 +392,8 @@ export function FerrataPage(){
   ],[matches,reviewedMatches]);
   // Classic and V1 consume exactly the same published G2 and documentary G0.
   // Grade filtering intentionally applies only to actual ferrata dossiers.
-  const ferrataFilters=<div className="cb-ferrata-filters">
+  const v1Enabled=typeof document!=='undefined'&&document.documentElement.classList.contains('cb-cimabecco-v1');
+  const ferrataFilters=<div className={v1Enabled ? "cb-ferrata-filters cb-ferrata-filters--v1" : "cb-ferrata-filters"}>
     <label>Cerca ferrata <input type="search" value={query} onChange={event=>{
       setQuery(event.target.value);setV1VisibleCount(40);
     }} placeholder="Nome, zona, rifugio…"/></label>
@@ -439,19 +440,19 @@ export function FerrataPage(){
       gate:'G0' as const,
     }))),
   ];
-  const v1Enabled=typeof document!=='undefined'&&
-    document.documentElement.classList.contains('cb-cimabecco-v1');
+  const mapLinks=new Map(indexItems.filter(item=>item.mapSlug).map(item=>[item.mapSlug!,item.href]));
   if(v1Enabled&&!slug&&!sourceSlug){
     return <FerrataIndexV1
       items={indexItems.slice(0,v1VisibleCount)}
       total={indexItems.length} remaining={Math.max(0,indexItems.length-v1VisibleCount)}
       pending={pending||reviewedPending}
-      filters={<div className="cbv1-filters">{ferrataFilters}{sourceOverlayToggle}</div>}
+      filters={<div className="cbv1-filters cb-ferrata-index-controls">{ferrataFilters}{sourceOverlayToggle}</div>}
       status={<>
         {error&&<p role="alert">Il catalogo ufficiale non è disponibile; nessun record è stato ricostruito.</p>}
         {reviewedError&&<p role="alert">Le schede VieFerrate non sono temporaneamente disponibili.</p>}
       </>}
       mapPoints={points}
+      mapLinks={mapLinks}
       osmSourceLines={showOsmSource?osmSourceLines:EMPTY_SOURCE_LINES}
       onOsmSourceLineSelect={line=>{
         const match=/^osm:way:([1-9][0-9]*)$/.exec(line.slug);
@@ -532,7 +533,7 @@ export function FerrataPage(){
               if(match)window.open('https://www.openstreetmap.org/way/'+match[1],
                 '_blank','noopener,noreferrer');
             }}
-            onNaturalSelect={p=>window.location.assign(ferrataHref(p.slug))}
+            onNaturalSelect={p=>{const href=mapLinks.get(p.slug); if(href)window.location.assign(href);}}
             height={430} caption="Punti delle schede e tratti OSM opzionali"/>
           <p className="cb-location-muted-note">I marker sono riferimenti dei tour ufficiali, non attacchi. {showOsmSource
             ?'Le linee tratteggiate sono singole way OSM originali, talvolta disconnesse o non identificate: non sono ferrate complete, ingressi o percorsi da seguire. Clicca una linea per consultare il contributo OSM.':'Attiva l’overlay per consultare separatamente i tratti OSM sorgente.'} © OpenStreetMap contributors · ODbL.</p>

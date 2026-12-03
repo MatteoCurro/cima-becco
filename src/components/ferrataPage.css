@@ -44,3 +44,23 @@
 .cb-ferrata-vieferrate-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin: 1rem 0; font-weight: 650; }
 .cb-ferrata-vieferrate-filter select { max-width: 100%; padding: .55rem .7rem; border: 1px solid var(--cb-border, #87978b); border-radius: 8px; background: var(--cb-surface, #fff); color: var(--cb-text, #202b25); font: inherit; }
 .cb-ferrata-vieferrate-filter select:focus-visible { outline: 3px solid #648f70; outline-offset: 2px; }
+
+/* Legacy flex basis is horizontal; in the V1 rail a column flex basis would
+   become 240px of empty vertical space for each label. */
+.cbv1-filters.cb-ferrata-index-controls { gap: 10px; }
+.cbv1-filters.cb-ferrata-index-controls .cb-ferrata-filters--v1 {
+  display:grid; grid-template-columns:minmax(0,1fr); gap:8px;
+}
+.cb-ferrata-index-controls .cb-ferrata-filters--v1 label { min-width:0; overflow-wrap:anywhere; }
+.cb-ferrata-index-controls .cb-ferrata-osm-source-toggle {
+  margin:0; width:100%; min-height:44px; border-radius:0;
+}
+.cb-ferrata-map-preview { max-width:min(310px,calc(100% - 24px)); }
+.cb-ferrata-map-preview :is(strong,small) { display:block; overflow-wrap:anywhere; }
+.cb-ferrata-map-preview a { display:inline-flex; align-items:center; gap:4px; }
+@media (min-width:1100px) {
+  .cbv1-filters.cb-ferrata-index-controls .cb-ferrata-filters--v1 {
+    grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:12px;
+  }
+  .cb-ferrata-index-controls .cb-ferrata-osm-source-toggle { width:auto; }
+}
