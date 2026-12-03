@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { parseGpx, parseGpxInstant, type ParsedGpx } from './gpx';
+import { assessGpxReview, type GpxGeometryPoint } from './gpxReview';
+import { parseTcx } from './tcx';
 import { nearestPhotoTrackPoint, readJpegCaptureTime, suggestPhotoTrackPoint } from './gpxPhoto';
 
 const time = Date.UTC(2026, 9, 25, 0, 30);
@@ -80,6 +82,8 @@ describe('parse actual GPX structure', () => {
     expect(g.name).toBe('Test');
     expect(g.points).toEqual([[11, 45, 0], [12, 45, 0], [13, 46, 0], [14, 47, 0]]);
     expect(g.times).toEqual([null, time, null, null]);
+    expect(g.elevations).toEqual([null, null, null, null]);
+    expect(g.sourceQuality).toEqual({ invalidTrackPoints: 1, totalTrackPoints: 5 });
     expect(g.segments).toEqual([0, 0, 0, 1].map((trackIndex, i) => ({ startIndex: i, endIndexExclusive: i + 1, trackIndex, isRecorded: true })));
   });
   it('does not trust planned route points or an XML document with a nested fake root', () => {
@@ -89,5 +93,29 @@ describe('parse actual GPX structure', () => {
     expect(() => parseGpx('<root><gpx/></root>')).toThrow();
     expect(() => parseGpx('<!DOCTYPE gpx><gpx/>')).toThrow();
     expect(() => parseGpx('<gpx><trk><trkseg><trkpt lat="91" lon="11"/></trkseg></trk></gpx>')).toThrow();
+  });
+});
+
+describe('advisory trail review hints', () => {
+  it('flags only material category-specific geometry warnings', () => {
+    const sparse: GpxGeometryPoint[][] = [[[11, 45], [11, 45.006]]];
+    expect(assessGpxReview(sparse, 'ferrata').reasons).toEqual(['large_point_jump', 'sparse_geometry']);
+    expect(assessGpxReview(sparse, 'hike').reasons).toEqual(['sparse_geometry']);
+    const long = [Array.from({ length: 701 }, (_, i): GpxGeometryPoint => [11, 45 + i * .0012])];
+    expect(assessGpxReview(long, 'hike').reasons).toEqual([]);
+    expect(assessGpxReview(long, 'ferrata').reasons).toEqual(['ferrata_distance_review']);
+  });
+  it('does not count the gap as trail distance or hold solely because of missing optional values', () => {
+    const gap: GpxGeometryPoint[][] = [[[11, 45], [11, 45.001]], [[11, 45.1], [11, 45.101]]];
+    const review = assessGpxReview(gap, 'trail', { invalidTrackPoints: 4, totalTrackPoints: 15 });
+    expect(review.reasons).toEqual(['large_segment_gap']);
+    expect(review.distanceM).toBeCloseTo(222.39);
+    expect(review.discardedPointsWarning).toBe(true);
+    expect(assessGpxReview(gap.slice(0, 1), 'trail').reasons).toEqual([]);
+  });
+  it('keeps TCX track groups compatible with shared preview metadata', () => {
+    const tcx = parseTcx('<TrainingCenterDatabase><Track><Trackpoint><Position><LatitudeDegrees>45</LatitudeDegrees><LongitudeDegrees>11</LongitudeDegrees></Position></Trackpoint></Track><Track><Trackpoint><Position><LatitudeDegrees>46</LatitudeDegrees><LongitudeDegrees>12</LongitudeDegrees></Position></Trackpoint></Track></TrainingCenterDatabase>');
+    expect(tcx.points.length).toBe(2);
+    expect(tcx.segments).toEqual([0, 1].map((trackIndex, i) => ({ startIndex: i, endIndexExclusive: i + 1, trackIndex, isRecorded: true })));
   });
 });
