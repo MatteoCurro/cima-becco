@@ -4747,6 +4747,1373 @@
         }
       ],
       "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0078",
+      "slug": "air-climbing-viareggio",
+      "name": "Air Climbing",
+      "city": "Viareggio",
+      "region": "Toscana",
+      "address": "Via Monte Nona 2, 55049 Viareggio",
+      "phone": "+393925206158",
+      "email": "info@airclimbing.it",
+      "sources": [
+        "https://airclimbing.it/"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Air Climbing è una palestra indoor a Viareggio. Si può fare boulder in via Monte Nona con aperture serali e due fasce mattutine in settimana.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://airclimbing.it/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "17:30",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "09:30",
+                "closes": "13:30"
+              },
+              {
+                "opens": "17:30",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "17:30",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "09:30",
+                "closes": "13:30"
+              },
+              {
+                "opens": "17:30",
+                "closes": "23:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0079",
+      "slug": "akira-climbing-carate-brianza",
+      "name": "Akira Climbing Center",
+      "city": "Carate Brianza",
+      "region": "Lombardia",
+      "address": "Piazza Risorgimento 1, Carate Brianza",
+      "phone": "+390362936871",
+      "email": "info@akiraclimbing.it",
+      "sources": [
+        "https://www.akiraclimbing.it/"
+      ],
+      "disciplines": [
+        "lead",
+        "boulder"
+      ],
+      "description": "A Carate Brianza, Akira Climbing Center offre pareti lead alte 15 metri, aree boulder su due livelli e una parete luminosa a inclinazione variabile per l’allenamento.",
+      "height": {
+        "metres": 15,
+        "kind": "wall",
+        "source": "https://www.akiraclimbing.it/"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.akiraclimbing.it/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "19:30"
+              }
+            ]
+          },
+          {
+            "day": "sun",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "19:30"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0080",
+      "slug": "blocstation-forli",
+      "name": "Blocstation Boulder Club",
+      "city": "Forlì",
+      "region": "Emilia-Romagna",
+      "address": "Via Monte Santo 6, 47122 Forlì",
+      "phone": null,
+      "email": "info@blocstation.it",
+      "sources": [
+        "https://eleonora80.wixsite.com/blocstation",
+        "https://www.coni.it/it/registro-societa-sportive/home/registro-2-0/RegistroDettaglio.html?id_societa=77429"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Blocstation è una palestra boulder in via Monte Santo, a Forlì. Accanto ai blocchi su diverse inclinazioni ha una Kilter Board, una Japan Wall e un’area circuiti.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0081",
+      "slug": "boulder-garage-cumiana",
+      "name": "Boulder Garage",
+      "city": "Cumiana",
+      "region": "Piemonte",
+      "address": "Via Giusto Lanteri, 10040 Cumiana",
+      "phone": "+393930876268",
+      "email": "bouldergarage2024@gmail.com",
+      "sources": [
+        "https://www.bouldergarage.it/dovesiamo",
+        "https://www.bouldergarage.it/corsi"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Boulder Garage è una sala boulder a Cumiana. La società sportiva propone corsi suddivisi per età, dai primi passi dei bambini alle lezioni serali per adulti.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0082",
+      "slug": "palacus-arrampicata-pavia",
+      "name": "PalaCUS · Arrampicata sportiva",
+      "city": "Pavia",
+      "region": "Lombardia",
+      "address": "Via Bassi 11/13, PalaCUS, Pavia",
+      "phone": null,
+      "email": "climbing@cuspavia.org",
+      "sources": [
+        "https://www.cuspavia.org/arrampicata-sportiva/",
+        "https://www.cuspavia.org/2017/12/21/al-cus-pavia-una-nuova-parete-per-larrampicata-sportiva/"
+      ],
+      "disciplines": [
+        "climbing",
+        "boulder"
+      ],
+      "description": "Al PalaCUS di via Bassi, a Pavia, il centro sportivo universitario gestisce una parete d’arrampicata e organizza corsi di più livelli, anche per chi vuole avvicinarsi al boulder.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0083",
+      "slug": "dreamtime-perugia",
+      "name": "Dreamtime Climbing & Fitness",
+      "city": "Perugia",
+      "region": "Umbria",
+      "address": "Via del Tabacchificio 6, 06125 Perugia",
+      "phone": null,
+      "email": null,
+      "sources": [
+        "https://dreamtime.pg.it/"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "A Perugia, Dreamtime ha una parete boulder lunga 50 metri, con inclinazioni da placca a forte strapiombo. Una parte è dedicata ai circuiti e agli esercizi al campus board.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://dreamtime.pg.it/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "08:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "08:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "08:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "08:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "08:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "09:00",
+                "closes": "19:30"
+              }
+            ]
+          },
+          {
+            "day": "sun",
+            "intervals": [
+              {
+                "opens": "14:30",
+                "closes": "19:30"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0084",
+      "slug": "gekoclimb-modena",
+      "name": "Gekoclimb",
+      "city": "Modena",
+      "region": "Emilia-Romagna",
+      "address": "Via Cassiani 161, centro Sport Village, 41122 Modena",
+      "phone": "+393334208936",
+      "email": "infogekoclimb@gmail.com",
+      "sources": [
+        "https://www.gekoclimb.com/"
+      ],
+      "disciplines": [
+        "climbing",
+        "boulder"
+      ],
+      "description": "Gekoclimb è la palestra di arrampicata del centro Sport Village di Modena. Offre blocchi, vie e corsi, con accesso serale nei giorni feriali.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.gekoclimb.com/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "18:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "18:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "18:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "18:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "18:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": []
+          },
+          {
+            "day": "sun",
+            "intervals": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0085",
+      "slug": "grip-climbing-gym-montale",
+      "name": "Grip Climbing Gym",
+      "city": "Castelnuovo Rangone",
+      "region": "Emilia-Romagna",
+      "address": "Via Zenzalose 48, Montale, Castelnuovo Rangone",
+      "phone": "+393758171583",
+      "email": "GriphuntersASD@outlook.it",
+      "sources": [
+        "https://gripclimbingym.framer.website/contatti-e-tesseramento",
+        "https://gripclimbingym.framer.website/"
+      ],
+      "disciplines": [
+        "boulder",
+        "climbing"
+      ],
+      "description": "A Montale di Castelnuovo Rangone, Grip Climbing Gym ha una zona boulder e pareti per la corda. Le aree si possono usare per allenamento libero o tramite i corsi del centro.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://gripclimbingym.framer.website/contatti-e-tesseramento",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "21:00"
+              }
+            ]
+          },
+          {
+            "day": "sun",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "21:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0086",
+      "slug": "ikigai-climbing-legnano",
+      "name": "Ikigai Climbing",
+      "city": "Legnano",
+      "region": "Lombardia",
+      "address": "Via Carlo Juker 14, 20025 Legnano",
+      "phone": "+3903311524033",
+      "email": "info@ikigai-climbing.it",
+      "sources": [
+        "https://www.ikigai-climbing.it/"
+      ],
+      "disciplines": [
+        "boulder",
+        "climbing"
+      ],
+      "description": "Ikigai a Legnano offre boulder e arrampicata con corda, con noleggio di scarpette, imbrago e altro materiale. Gli orari della sala di arrampicata sono distinti da quelli del bar.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.ikigai-climbing.it/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "19:30"
+              }
+            ]
+          },
+          {
+            "day": "sun",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "19:30"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0087",
+      "slug": "infinity-boulder-mattarello",
+      "name": "Infinity Boulder",
+      "city": "Trento",
+      "region": "Trentino-Alto Adige",
+      "address": "Località Le Basse 25, Mattarello, 38123 Trento",
+      "phone": "+393420949574",
+      "email": "infinityboulder@gmail.com",
+      "sources": [
+        "https://infinityboulder.it/orari-prezzi/",
+        "https://infinityboulder.it/palestra/"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "A Mattarello, Infinity Boulder propone settori con inclinazioni diverse, un’area bambini e due pannelli da allenamento regolabili, Kilter Board e Tension Board. Le tracciature cambiano a rotazione.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://infinityboulder.it/orari-prezzi/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "08:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "09:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "08:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "09:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "20:00"
+              }
+            ]
+          },
+          {
+            "day": "sun",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "20:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0088",
+      "slug": "jungle-rock-latina",
+      "name": "JungleRock",
+      "city": "Latina",
+      "region": "Lazio",
+      "address": "Via Mario Siciliano 64/66, 04100 Latina",
+      "phone": "+393406419182",
+      "email": null,
+      "sources": [
+        "https://junglerock.it/orari-e-contributi",
+        "https://junglerock.it/"
+      ],
+      "disciplines": [
+        "boulder",
+        "climbing"
+      ],
+      "description": "JungleRock, in via Mario Siciliano a Latina, offre blocchi e vie di arrampicata indoor. L’associazione propone corsi divisi per fasce d’età e prove su prenotazione.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://junglerock.it/orari-e-contributi",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0089",
+      "slug": "lezard-climb-mozzate",
+      "name": "Lezard",
+      "city": "Mozzate",
+      "region": "Lombardia",
+      "address": "Via Anna Frank 1/3, 22076 Mozzate",
+      "phone": null,
+      "email": "info@lezardclimb.it",
+      "sources": [
+        "https://www.lezardclimb.it/"
+      ],
+      "disciplines": [
+        "lead",
+        "boulder",
+        "top-rope"
+      ],
+      "description": "A Mozzate, Lezard ha una parete boulder alta 4,5 metri, con inclinazioni dalla placca allo strapiombo, e una zona a corda con vie fino a 10 metri di sviluppo.",
+      "height": {
+        "metres": 4.5,
+        "kind": "boulder",
+        "source": "https://www.lezardclimb.it/"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.lezardclimb.it/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "16:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "16:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "19:00"
+              }
+            ]
+          },
+          {
+            "day": "sun",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "19:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0090",
+      "slug": "mad-climbers-brescia",
+      "name": "Mad Climbers",
+      "city": "Brescia",
+      "region": "Lombardia",
+      "address": "Via Triumplina 251, 25136 Brescia",
+      "phone": null,
+      "email": "info@madclimbers.com",
+      "sources": [
+        "https://www.madclimbers.com/"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Mad Climbers è una palestra boulder di Brescia, in via Triumplina. Il centro organizza attività di arrampicata e ospita uno spazio per articoli e abbigliamento dedicati ai climber.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0091",
+      "slug": "megalab-climbing-vallecrosia",
+      "name": "Megalab Climbing",
+      "city": "Vallecrosia",
+      "region": "Liguria",
+      "address": "Via Roma 55, 18019 Vallecrosia",
+      "phone": null,
+      "email": "info@megalabclimbing.it",
+      "sources": [
+        "https://www.megalabclimbing.it/contact/",
+        "https://www.megalabclimbing.it/boulder/"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Megalab Climbing è una sala boulder in via Roma a Vallecrosia. Il club pubblica i dettagli dei pannelli e dei set di prese usati per gli allenamenti.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0092",
+      "slug": "macaco-climbing-gym-piacenza",
+      "name": "Macaco Climbing Gym",
+      "city": "Piacenza",
+      "region": "Emilia-Romagna",
+      "address": "Via Gabriele Villani 14, Piacenza",
+      "phone": "+393512000332",
+      "email": "info@macaco.tv",
+      "sources": [
+        "https://macaco.tv/"
+      ],
+      "disciplines": [
+        "boulder",
+        "lead"
+      ],
+      "description": "Macaco Climbing Gym, in via Villani a Piacenza, ha una sala boulder, pareti lead e una zona per preparazione e allenamento a secco. Organizza corsi per adulti e bambini.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://macaco.tv/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "15:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "15:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "15:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "15:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "15:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "14:00",
+                "closes": "19:00"
+              }
+            ]
+          },
+          {
+            "day": "sun",
+            "intervals": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0093",
+      "slug": "pareti-sport-center-parma",
+      "name": "Pareti Sport Center",
+      "city": "Parma",
+      "region": "Emilia-Romagna",
+      "address": "Via Magani 14, San Pancrazio Parmense, Parma",
+      "phone": "+390521647136",
+      "email": null,
+      "sources": [
+        "https://paretisportcenter.com/"
+      ],
+      "disciplines": [
+        "lead",
+        "boulder"
+      ],
+      "description": "A San Pancrazio, Parma, Pareti Sport Center ha una sala lead alta 15 metri e aree boulder sia al coperto sia all’aperto. Ci sono spazi distinti per allenamento e attività dei bambini.",
+      "height": {
+        "metres": 15,
+        "kind": "wall",
+        "source": "https://paretisportcenter.com/"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://paretisportcenter.com/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "19:00"
+              }
+            ],
+            "season": [
+              9,
+              7
+            ]
+          },
+          {
+            "day": "sun",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "19:00"
+              }
+            ],
+            "season": [
+              9,
+              6
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0094",
+      "slug": "presa-b-piu-bologna",
+      "name": "Presa B+",
+      "city": "Bologna",
+      "region": "Emilia-Romagna",
+      "address": "Via Emilio Zago 7 F/E, 40128 Bologna",
+      "phone": "+390514982156",
+      "email": "presabpiu@gmail.com",
+      "sources": [
+        "https://www.presabpiu.it/"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Presa B+, in via Zago a Bologna, è una sala boulder con una Quantum Board e un’area per incontri ed eventi. La zona arrampicata chiude prima del bar.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.presabpiu.it/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "21:00"
+              }
+            ]
+          },
+          {
+            "day": "sun",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "21:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0095",
+      "slug": "rock-and-fire-modena",
+      "name": "Rock’n Fire",
+      "city": "Modena",
+      "region": "Emilia-Romagna",
+      "address": "Ingresso da Via Luigi Monsignor della Valle, Modena",
+      "phone": "+393714727381",
+      "email": null,
+      "sources": [
+        "https://www.rockandfire.it/"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Rock’n Fire è una palestra di arrampicata indoor a Modena, con attività boulder e corsi giovanili. L’accesso per i visitatori è da via Monsignor della Valle, non dal cancello di via Formigina.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.rockandfire.it/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "16:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "09:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "16:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "09:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "16:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "09:00",
+                "closes": "20:00"
+              }
+            ]
+          },
+          {
+            "day": "sun",
+            "intervals": [
+              {
+                "opens": "09:00",
+                "closes": "20:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0096",
+      "slug": "rockspot-milano-fantoli",
+      "name": "Rockspot",
+      "city": "Milano",
+      "region": "Lombardia",
+      "address": "Via Gaudenzio Fantoli 11, Milano",
+      "phone": "+390270018236",
+      "email": "info@rockspot.it",
+      "sources": [
+        "https://www.rockspot.it/palestra_orari_lu_ve.html",
+        "https://www.rockspot.it/"
+      ],
+      "disciplines": [
+        "lead",
+        "boulder",
+        "speed"
+      ],
+      "description": "Rockspot, in via Fantoli a Milano, offre pareti lead, boulder, linee speed e postazioni con autoassicuratore. Si può lavorare anche su circuiti, Tension Board e MoonBoard.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.rockspot.it/palestra_orari_lu_ve.html",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "08:00",
+                "closes": "23:30"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "08:00",
+                "closes": "23:30"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "08:00",
+                "closes": "23:30"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "08:00",
+                "closes": "23:30"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "08:00",
+                "closes": "23:30"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "09:00",
+                "closes": "19:30"
+              }
+            ]
+          },
+          {
+            "day": "sun",
+            "intervals": [
+              {
+                "opens": "09:00",
+                "closes": "19:30"
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }
