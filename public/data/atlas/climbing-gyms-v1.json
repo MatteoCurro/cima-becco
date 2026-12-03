@@ -1222,6 +1222,53 @@
           }
         ]
       }
+    },
+    {
+      "id": "it-gym-0028",
+      "slug": "arterisko-climbing-macerata",
+      "name": "Arterisko Climbing · La Piramide",
+      "city": "Macerata",
+      "region": "Marche",
+      "address": "Contrada Fontezucca 30, 62100 Macerata",
+      "phone": "+390733239372",
+      "email": "info@arterisko.com",
+      "sources": [
+        "https://www.arterisko.com/page/26-la-palestra",
+        "https://www.comune.macerata.it/vivere-il-comune/luoghi/arterisko-climbing/"
+      ],
+      "disciplines": [
+        "climbing",
+        "boulder"
+      ],
+      "description": "Impianto indoor di Macerata con una zona boulder e corsi di arrampicata per adulti e bambini.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0029",
+      "slug": "morgia-climbing-oratino",
+      "name": "Morgia · Climbing Experience",
+      "city": "Oratino",
+      "region": "Molise",
+      "address": "Contrada Fonte Nuova, Oratino (CB)",
+      "phone": null,
+      "email": null,
+      "sources": [
+        "https://morgiaclimbing.it/",
+        "https://bandi.sportesalute.eu/api/static/notices/692eae41e9a2875bcd41f251/attachments/Voucher%20sportivi%20-%20Regione%20Molise_Elenco%20corsi.pdf",
+        "https://wellhub.com/it-it/search/partners/morgia-climbing-experience/"
+      ],
+      "disciplines": [
+        "climbing",
+        "boulder"
+      ],
+      "description": "Palestra di arrampicata su strutture artificiali nell’area di Oratino; è distinta dalla falesia della Morgia Quadra.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
     }
   ]
 }
