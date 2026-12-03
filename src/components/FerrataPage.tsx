@@ -13,6 +13,7 @@ import { ThemedDetailLayout } from '../cimabecco-v1/ThemedDetailLayout';
 import { AlpineAtlasMap } from './AlpineAtlasMap';
 import { FerrataIndexV1, type FerrataIndexV1Item } from './FerrataIndexV1';
 import { MapContextLabel } from './MapContextLabel';
+import { FerrataMappedGpx } from './FerrataMappedGpx';
 import { AtlasCompletionButton,usePublicCompletionCounts,CompletionPeople } from './AtlasCompletion';
 import { usePageTitle } from '../lib/pageTitle';
 import '../alpineAtlas.css';
@@ -131,6 +132,7 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
             {label:'Controllo dei dati descrittivi',value:entry.checkedAt},
           ]}/>
         </section>
+        <FerrataMappedGpx entry={entry}/>
         <section className="cb-location-section">
           <DetailSectionHeading kicker="02 / AVVICINAMENTO" title="Come si raggiunge la zona della ferrata"/>
           <p>{entry.approachDescription}</p>
