@@ -46,8 +46,8 @@ export function FerrataIndexV1({
     categories={<V1Categories active="ferrate" />}
     floatingNavigation={<V1FloatingNavigation />}
     railLabel="Indice delle vie ferrate e degli articoli documentali"
-    stageLabel="Mappa delle ferrate G2, punti di riferimento dei tour"
-    railFooter={<p className="cbv1-rail__source">G2 = dossier geografico verificato; G0 = documento senza posizione verificata · <a href="/fonti-e-crediti/">Fonti e crediti</a></p>}
+    stageLabel="Mappa delle ferrate"
+    railFooter={<p className="cbv1-rail__source"><a href="/fonti-e-crediti/">Fonti e crediti</a></p>}
     stage={<div className="cbv1-explore__map">
       <AlpineAtlasMap places={[]} kind="borgo" naturalPoints={mapPoints}
         naturalSourceLines={osmSourceLines}
@@ -55,20 +55,19 @@ export function FerrataIndexV1({
         highlightedNaturalSlug={hovered}
         naturalPreviewHref={point => known.has(point.slug) ? ferrataHref(point.slug) : null}
         presentation="index" initialBasemap="topo" pitch={0} height="100%"
-        caption="Riferimenti geografici dei tour G2: non sono punti di attacco delle ferrate" />
-      <p className="cbv1-ferrata__stage-note">I punti rappresentano riferimenti di fonte, non attacchi o vie percorribili. I tratti OSM G0 non sono un percorso continuo.</p>
+        caption="Riferimenti geografici delle ferrate" />
     </div>}
   >
     {status}
     <IndexTemplate
       filters={filters}
       title="FERRATE."
-      description="Vie ferrate e sentieri attrezzati verificati, con gradi originali della fonte. I documenti Cortina G0 restano distinguibili e non sono una nuova identità geografica."
+      description="Vie ferrate e sentieri attrezzati, con relazioni e gradi di difficoltà."
       headingSlot={<span className="cbv1-index__eyebrow">ATLANTE / PERCORSI ATTREZZATI</span>}
       items={items}
       getKey={item => item.id}
       emptyMessage={pending ? 'Caricamento delle schede…' : 'Nessuna ferrata corrisponde ai filtri.'}
-      resultLabel={() => `${items.length.toLocaleString('it-IT')} di ${total.toLocaleString('it-IT')} risultati · G2 + documenti G0`}
+      resultLabel={() => `${items.length.toLocaleString('it-IT')} di ${total.toLocaleString('it-IT')} risultati`}
       renderRow={item => <IndexResultRow
         href={item.href}
         title={item.title}
@@ -82,6 +81,6 @@ export function FerrataIndexV1({
     {onLoadMore && remaining > 0 && <button className="cbv1-index__more" type="button" onClick={onLoadMore}>
       Mostra altri risultati ({remaining.toLocaleString('it-IT')} rimanenti)
     </button>}
-    <p className="cbv1-explore__source">Le descrizioni dei tour non forniscono indicazioni di sicurezza in tempo reale. Nessuna via tecnica, accesso o continuità viene dedotta dai dati G0.</p>
+    <details className="cbv1-explore__source"><summary>Fonti e sicurezza</summary><p>I punti sono riferimenti documentali, non indicazioni di attacco. I tratti OSM non attestano un itinerario continuo o la percorribilità. Verifica le condizioni prima della partenza.</p></details>
   </AtlasShell>;
 }

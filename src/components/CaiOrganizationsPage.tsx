@@ -360,7 +360,7 @@ export function CaiOrganizationsPage() {
             <input id="cai-search" type="search" value={query}
               onChange={e => { setQuery(e.target.value); setVisibleCount(60); }}
               placeholder="Nome della sezione o sottosezione…"/>
-            <span>{filtered.length} sezioni nel repertorio · {entities.length} schede G1/G2 verificate</span>
+            <span>{filtered.length} sezioni nel repertorio · {entities.length} schede disponibili</span>
           </div>
     </div>
   );
@@ -418,8 +418,8 @@ export function CaiOrganizationsPage() {
           <div className="cb-atlas-intro">
             <div><span className="cb-atlas-eyebrow">SEZIONI E SOTTOSEZIONI</span>
               <h1>CHI FA VIVERE LA MONTAGNA.</h1>
-              <p>Repertorio nazionale delle sezioni del Club Alpino Italiano. Le sezioni G0 sono censite
-                nella fonte CAI, ma i loro dettagli rimangono in verifica; solo le G1/G2 hanno una scheda
+              <p>Repertorio nazionale delle sezioni del Club Alpino Italiano. Le sezioni del repertorio sono censite
+                nella fonte CAI, ma i loro dettagli rimangono in verifica; le sezioni documentate hanno una scheda
                 Cima Becco autonoma. Le sottosezioni non vengono associate per vicinanza geografica.</p>
             </div>
           </div>
@@ -442,7 +442,7 @@ export function CaiOrganizationsPage() {
               </a> :
               <div key={o.organizationId} className="cb-atlas-card">
                 <span className="cb-atlas-card-count">{String(i + 1).padStart(2, '0')}</span>
-                <span className="cb-atlas-kind">SEZIONE CAI · CENSIMENTO G0</span>
+                <span className="cb-atlas-kind">SEZIONE CAI</span>
                 <h2>{o.displayName}</h2>
                 {o.region && <strong>{o.region}</strong>}
                 <p className="cb-location-muted-note">Identità censita nella directory CAI. Sede, attività e
@@ -457,7 +457,7 @@ export function CaiOrganizationsPage() {
           </div>}
           {!filtered.length && <section className="cb-atlas-empty">
             <h2>{loaded ? 'Nessuna sezione corrisponde alla ricerca.' : 'Caricamento catalogo…'}</h2>
-            <p>Il censimento nazionale distingue G0 da G1/G2: non vengono create schede individuali senza una fonte indipendente.</p>
+            <p>Le schede individuali si basano su fonti documentate.</p>
           </section>}
         </>}
     </main>

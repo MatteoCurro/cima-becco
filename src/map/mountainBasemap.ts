@@ -12,23 +12,13 @@ export type MapTileProvider = 'openfreemap' | 'mapbox';
 const TOKEN_CANDIDATE = String(import.meta.env.VITE_MAPBOX_ACCESS_TOKEN || '').trim();
 // Strictly public tokens only: never let an sk. secret become a browser-side API argument.
 const MAPBOX_TOKEN=TOKEN_CANDIDATE.startsWith('pk.')?TOKEN_CANDIDATE:'';
-const PROVIDER_KEY = 'cimabecco:tile-provider';
 export const hasMapboxTiles = Boolean(MAPBOX_TOKEN);
-export function preferredTileProvider(defaultProvider?:MapTileProvider): MapTileProvider {
-  try {
-    const saved = localStorage.getItem(PROVIDER_KEY);
-    if(saved === 'openfreemap') return 'openfreemap';
-    if(saved === 'mapbox' && hasMapboxTiles) return 'mapbox';
-  } catch { /* Local storage is optional. */ }
-  if(defaultProvider==='mapbox'&&hasMapboxTiles)return 'mapbox';
-  if(defaultProvider==='openfreemap')return 'openfreemap';
-  // Light vector base is opt-in in CimaBecco V1; classic retains old preferences.
-  const v1=typeof document!=='undefined'&&
-    document.documentElement.classList.contains('cb-cimabecco-v1');
-  return v1?'openfreemap':hasMapboxTiles?'mapbox':'openfreemap';
-}
-function saveTileProvider(provider: MapTileProvider): void {
-  try { localStorage.setItem(PROVIDER_KEY, provider); } catch { /* Optional. */ }
+// Single application setting. Future administration may supply a centrally
+// persisted value; public browsers cannot override the provider.
+export const configuredTileProvider: MapTileProvider =
+  import.meta.env.VITE_MAP_TILE_PROVIDER === 'openfreemap' ? 'openfreemap' : 'mapbox';
+export function preferredTileProvider(): MapTileProvider {
+  return configuredTileProvider === 'mapbox' && hasMapboxTiles ? 'mapbox' : 'openfreemap';
 }
 const STORAGE_KEY = 'cimabecco:basemap';
 const TOPO_SOURCE = 'cb-topo-tiles';
@@ -215,7 +205,6 @@ export function setMountainBasemap(map: MlMap, mode: MountainBasemap,
   if(map.getLayer(CONTOUR_LABELS))
     map.setLayoutProperty(CONTOUR_LABELS,'visibility',v1&&mode==='topo'?'visible':'none');
   try { localStorage.setItem(STORAGE_KEY, mode); } catch { /* Preferenza facoltativa */ }
-  saveTileProvider(useMapbox ? 'mapbox' : 'openfreemap');
 }
 
 /** Un unico selettore per atlante e planner: non ricarica MapLibre o i marker. */
@@ -254,28 +243,6 @@ export class MountainBasemapControl implements IControl {
       this.buttons.push(button);
       root.appendChild(button);
     }
-    const sourceSwitch=document.createElement('div');
-    sourceSwitch.className='cb-map-provider-switch';
-    sourceSwitch.setAttribute('role','group');
-    sourceSwitch.setAttribute('aria-label','Fornitore cartografico');
-    for (const [provider,name] of [
-      ['openfreemap','OpenFreeMap'],['mapbox','Mapbox'],
-    ] as const) {
-      const button=document.createElement('button');
-      button.type='button';
-      button.dataset.provider=provider;
-      button.textContent=name;
-      button.disabled=provider==='mapbox'&&!hasMapboxTiles;
-      button.title=button.disabled?'Richiede VITE_MAPBOX_ACCESS_TOKEN pubblico':name+' · cambia fonte senza perdere i percorsi';
-      button.addEventListener('click',()=>{
-        this.provider=provider;
-        setMountainBasemap(map,this.current,provider);
-        this.sync();
-      });
-      this.buttons.push(button);
-      sourceSwitch.appendChild(button);
-    }
-    root.appendChild(sourceSwitch);
     this.root = root;
     this.sync();
     return root;
@@ -289,9 +256,7 @@ export class MountainBasemapControl implements IControl {
 
   private sync(): void {
     for (const button of this.buttons) {
-      const selected = button.dataset.basemap
-        ? button.dataset.basemap === this.current
-        : button.dataset.provider === this.provider;
+      const selected = button.dataset.basemap === this.current;
       button.classList.toggle('is-active', selected);
       button.setAttribute('aria-pressed', String(selected));
     }

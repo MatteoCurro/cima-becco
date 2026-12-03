@@ -8,7 +8,7 @@ import { AccountMenu } from './AccountMenu';
 import { COMMUNITY_ACCOUNTS_READY } from '../lib/communityAccess';
 import { HeaderControls } from './HeaderControls';
 import { CoverageModal, useCoverage } from './Coverage';
-import { Mark } from './icons';
+import { Mark, ExternalLinkIcon, MenuIcon, CloseIcon } from './icons';
 import { exploreGroups } from '../lib/exploreNavigation';
 import { SiteSearch } from './SearchBar';
 
@@ -62,7 +62,7 @@ export function SiteHeader({ center = <SiteSearch />, sticky = false, floating =
         <div className="site-header-right">
           {floating&&COMMUNITY_ACCOUNTS_READY&&<AccountMenu labelled/>}
           {floating&&COMMUNITY_ACCOUNTS_READY&&<span className="cbv1-floating-divider" aria-hidden="true"/>}
-          <button type="button" className="site-header-cta cb-explore-trigger" ref={triggerRef} aria-controls="cb-explore-menu" aria-expanded={exploreOpen} onClick={() => setExploreOpen(v => !v)}><FaIcon name="compass" size={14}/> Esplora</button>
+          <button type="button" className="site-header-cta cb-explore-trigger" ref={triggerRef} aria-controls="cb-explore-menu" aria-expanded={exploreOpen} onClick={() => setExploreOpen(v => !v)}>Esplora <MenuIcon size={19}/></button>
           {!floating&&<><a className="site-header-cta cb-plan-link" href="/#pianifica" aria-label="Pianifica un percorso"><FaIcon name="route" size={14}/> Pianifica</a>
           <a className="site-header-cta" href="/#import" onClick={openImportHere} aria-label="Carica GPX" data-tip="Carica GPX">
             <FaIcon name="arrow-up-right-from-square" size={14}/>
@@ -78,7 +78,7 @@ export function SiteHeader({ center = <SiteSearch />, sticky = false, floating =
             <div className="exploreTop">
               <span className="brandOverline">CIMA BECCO / L'ATLANTE DELLA MONTAGNA</span>
               <button type="button" className="overlayClose" aria-label="Chiudi Esplora"
-                onClick={()=>{setExploreOpen(false);triggerRef.current?.focus();}}>Chiudi ×</button>
+                onClick={()=>{setExploreOpen(false);triggerRef.current?.focus();}}>Chiudi <CloseIcon size={16}/></button>
             </div>
             <h2>Fuori.<br/><em>Dentro.</em><br/>Ovunque.</h2>
             <p className="exploreIntro">Scegli una direzione. La mappa ti porta lì.</p>
@@ -88,17 +88,17 @@ export function SiteHeader({ center = <SiteSearch />, sticky = false, floating =
                 <span className="megaHeading">{String(index+1).padStart(2,'0')} / {group.title.toLocaleUpperCase('it-IT')}</span>
                 {group.items.map(item=>item.href
                   ?<a key={item.label} href={item.href} onClick={()=>setExploreOpen(false)}>
-                    {item.label}<span aria-hidden="true">↗</span></a>
+                    {item.label}<ExternalLinkIcon size={20}/></a>
                   :<span key={item.label} className="cbv1-unavailable">{item.label} · presto</span>)}
               </section>)}
               <section className="megaSpecial">
                 <span className="megaHeading">IL FOCUS DEL GIORNO</span>
-                <a href="/" onClick={()=>setExploreOpen(false)}>Scopri la zona di oggi <span aria-hidden="true">↗</span></a>
+                <a href="/" onClick={()=>setExploreOpen(false)}>Scopri la zona di oggi <ExternalLinkIcon size={20}/></a>
                 <p>Un territorio diverso ogni giorno. Le connessioni sono quelle documentate nell'Atlante.</p>
-                <a href="/#pianifica" onClick={()=>setExploreOpen(false)}>Pianifica un percorso <span aria-hidden="true">↗</span></a>
-                <a href="/#import" onClick={event=>{setExploreOpen(false);openImportHere(event);}}>Carica GPX <span aria-hidden="true">↗</span></a>
-                {COMMUNITY_ACCOUNTS_READY&&<a href="/#account" onClick={()=>setExploreOpen(false)}>Il mio Becco <span aria-hidden="true">↗</span></a>}
-                <a href="/fonti-e-crediti/" onClick={()=>setExploreOpen(false)}>Fonti e crediti <span aria-hidden="true">↗</span></a>
+                <a href="/#pianifica" onClick={()=>setExploreOpen(false)}>Pianifica un percorso <ExternalLinkIcon size={20}/></a>
+                <a href="/#import" onClick={event=>{setExploreOpen(false);openImportHere(event);}}>Carica GPX <ExternalLinkIcon size={20}/></a>
+                {COMMUNITY_ACCOUNTS_READY&&<a href="/#account" onClick={()=>setExploreOpen(false)}>Il mio Becco <ExternalLinkIcon size={20}/></a>}
+                <a href="/fonti-e-crediti/" onClick={()=>setExploreOpen(false)}>Fonti e crediti <ExternalLinkIcon size={20}/></a>
               </section>
             </div>
           </div>

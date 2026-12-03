@@ -342,7 +342,7 @@ export function ClimbingSourceDossier({data,kind,id,loading}:{
         <MapContextLabel kicker="ATLANTE · ARRAMPICATA" title="POSIZIONI."
           detail={source&&scene.mappedRoutes.length>0
             ?scene.mappedRoutes.length+' punti delle vie OSM · '+refuges.length+' rifugi vicini'
-            :'Punto di fonte G0, non attacco verificato'}/>
+            :'Punto di fonte, non attacco verificato'}/>
         {point?<AlpineAtlasMap places={refuges} kind="rifugio"
           onSelect={place=>window.location.assign(alpinePlaceLink(place))}
           naturalPoints={mapPoints}

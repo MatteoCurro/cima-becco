@@ -154,7 +154,6 @@ export function HomeV1({routes}:{routes:Route[]}){
        pitch={pitch3d?61:0} onCameraSettled={setCamera}
        height="100%" caption={territory?.title||'Atlante delle Dolomiti'}/>
      <div id="mapTopBar">
-       <span className="mapEyebrow">TERRITORIO / {pitch3d?'3D':'2D'}</span>
        <div className="mapTopActions"><div className="pillSwitch" role="group" aria-label="Proiezione">
          <button type="button" className={pitch3d?'active':''} aria-pressed={pitch3d}
            disabled={!hasMapboxTiles} title={!hasMapboxTiles?'Configura il token pubblico Mapbox per il rilievo DEM 3D':'Attiva il terreno 3D'}
@@ -168,7 +167,7 @@ export function HomeV1({routes}:{routes:Route[]}){
        <small>{portrait.label} · FOTO VERIFICATA</small>
        <strong>{portrait.name}</strong>
        <p>Apri la scheda del luogo ↗</p></a>}
-     <div id="mapBottom"><span className="cameraHint">TRASCINA PER ESPLORARE · SCORRI PER AVVICINARE</span>
+     <div id="mapBottom">
        <div id="weatherChip">
          <span className="weatherIcon">{weather?.label==='Neve'?'❄':weather?.label==='Pioggia'?'☂':'☀'}</span>
          <div className="weatherCopy"><span className="weatherLabel">METEO · CENTRO DELLA CAMERA</span>
@@ -180,7 +179,6 @@ export function HomeV1({routes}:{routes:Route[]}){
          </div>
        </div>
      </div>
-     <div className="miniLegend"><span className="legendSymbol">◌</span> Posizioni documentate · nessun percorso inventato</div>
    </div>;
  return <AtlasShell layout="index" className="cbv1-home" brand={<V1Brand/>}
    categories={categories} floatingNavigation={<V1FloatingNavigation/>}

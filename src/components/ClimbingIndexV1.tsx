@@ -41,7 +41,7 @@ export function ClimbingIndexV1({
       stage={map}
       stageLabel="Mappa topografica delle falesie"
       railLabel="Indice delle falesie e relativi filtri"
-      railFooter={<p className="cbv1-rail__source">Coordinate delle falesie, non indicazioni di accesso · <a href="/fonti-e-crediti/">Fonti e crediti</a></p>}
+      railFooter={<p className="cbv1-rail__source"><a href="/fonti-e-crediti/">Fonti e crediti</a></p>}
     >
       {status}
       <IndexTemplate

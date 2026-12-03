@@ -226,7 +226,7 @@ function AgencyLakeSourceDetail({source}:{source:LakeSourceCensusRecord}){
         naturalPolygons={poly} selectedPolygonSlug={source.sourceKey}
         height="100%" caption={'Perimetro WFS di '+lakeSourceLabel(source)}/>
     </section>}>
-    <DossierHero eyebrow={<><span className="cb-atlas-kind">SCHEDA DI CENSIMENTO · G0 / NON INDICIZZATA</span></>} title={lakeSourceLabel(source)}
+    <DossierHero eyebrow={<><span className="cb-atlas-kind">CENSIMENTO REGIONALE</span></>} title={lakeSourceLabel(source)}
         media={<><div className="cb-lake-preview-topo" aria-label="Fotografia non ancora verificata">
         <span aria-hidden="true">≈</span>
         <strong>PAESAGGIO IN VERIFICA.</strong>
@@ -261,7 +261,7 @@ function AgencyLakeSourceDetail({source}:{source:LakeSourceCensusRecord}){
     </section>
     <section className="cb-detail-group cb-location-section">
       <DetailSectionHeading kicker="QUALITÀ · IN ARRICCHIMENTO" title="Le informazioni ancora da collegare."/>
-      <p>Questa scheda descrive un singolo record geografico ufficiale. La verifica con GeoNames, Wikidata e OpenStreetMap, l’eventuale classificazione naturale o artificiale e le fotografie del soggetto sono ancora in corso. Non rappresenta un dossier G2 e non è nella sitemap.</p>
+      <p>Questa scheda descrive un singolo record geografico ufficiale. La verifica con GeoNames, Wikidata e OpenStreetMap, l’eventuale classificazione naturale o artificiale e le fotografie del soggetto sono ancora in corso. Le informazioni disponibili sono quelle del record di fonte.</p>
       <p>Il perimetro WFS rappresenta l’estensione cartografata, non il punto di accesso, la percorribilità della riva, la potabilità o l’idoneità alla balneazione.</p>
     </section>
   </ThemedDetailLayout>;
@@ -322,7 +322,7 @@ function IdentifiedLakeDetail({feature}:{feature:LakeIdentifiedG1}){
     backLabel="Torna all’atlante dei laghi"
     sidebarLabel={feature.geo.area?'Perimetro verificato del '+display:'Posizione verificata del '+display}
     sidebar={<section id="cb-lake-g1-map" tabIndex={-1} className="cb-location-side-map">
-      <MapContextLabel kicker={feature.geo.area?'PERIMETRO OSM · IDENTITÀ G1':'POSIZIONE GEONAMES · IDENTITÀ G1'}
+      <MapContextLabel kicker={feature.geo.area?'PERIMETRO OSM':'POSIZIONE GEONAMES'}
         title={display}/>
       <AlpineAtlasMap places={NO_PLACES} kind="borgo"
         presentation={document.documentElement.classList.contains('cb-cimabecco-v1')?'detail':'index'}
@@ -332,7 +332,7 @@ function IdentifiedLakeDetail({feature}:{feature:LakeIdentifiedG1}){
         caption={feature.geo.area?'Perimetro OSM associato con identità verificata':
           'Punto geografico verificato GeoNames e Wikidata; contorno non disponibile'}/>
     </section>}>
-    <DossierHero eyebrow={<><span className="cb-atlas-kind">LAGO IDENTIFICATO · G1 / NON INDICIZZATO</span></>} title={display}
+    <DossierHero eyebrow={<><span className="cb-atlas-kind">LAGO IDENTIFICATO</span></>} title={display}
         media={<>{photo?
         <figure className="cb-location-hero-media">
           <img src={photo.url} alt={'Fotografia documentata associata a '+display}
@@ -524,9 +524,9 @@ export function NaturalLakePage(){
         setVisibleLimit(INITIAL_PAGE);setSelectedSourceKey(null);
       }}>
         <option value="all">Tutti · livelli separati</option>
-        <option value="G2">Dossier verificati G2</option>
-        <option value="G1">Identità geografiche G1</option>
-        <option value="G0">Record regionali G0</option>
+        <option value="G2">Schede complete</option>
+        <option value="G1">Laghi identificati</option>
+        <option value="G0">Censimenti regionali</option>
       </select>
     </div>}
   </>;
@@ -538,7 +538,7 @@ export function NaturalLakePage(){
           m.reuseAllowed&&m.url?.startsWith('https://'));
         result.push({
           key:'g2:'+lake.id,title:lake.name,
-          eyebrow:naturalLakeLabel(lake).toLocaleUpperCase('it-IT')+' · G2 · DOSSIER',
+          eyebrow:naturalLakeLabel(lake).toLocaleUpperCase('it-IT'),
           summary:lake.description.slice(0,175),
           facts:meters(Number(lake.facts.elevationM.value))+' · '+
             mappedSurface(Number(lake.facts.osmMappedWaterSurfaceKm2.value)),
@@ -554,7 +554,7 @@ export function NaturalLakePage(){
           m.reuseAllowed&&m.url?.startsWith('https://'));
         result.push({
           key:'g1:'+lake.id,title:name,
-          eyebrow:'LAGO IDENTIFICATO · G1 · NOINDEX',
+          eyebrow:'LAGO IDENTIFICATO',
           summary:lake.description||'Nome e posizione GeoNames/Wikidata riconciliati. Identità e sponde in approfondimento.',
           facts:lake.geo.area?'Perimetro OSM verificato · non è un accesso':
             'Posizione GeoNames verificata · contorno assente',
@@ -569,7 +569,7 @@ export function NaturalLakePage(){
       for(const source of shownSource){
         result.push({
           key:'g0:'+source.sourceKey,title:lakeSourceLabel(source),
-          eyebrow:'CENSIMENTO REGIONALE · G0 · FONTE NON RICONCILIATA',
+          eyebrow:'CENSIMENTO REGIONALE',
           summary:lakeSourceProvider(source.provider)+' · '+lakeSourceClass(source)+
             ' · Perimetro WFS di fonte, non identità geografica unica.',
           facts:viewSurface(source)+' · ID: '+source.sourceFeatureId,
@@ -657,18 +657,18 @@ export function NaturalLakePage(){
            <span><strong>{loadingCensus?'…':namedCount}</strong> con nome censito</span>
            <span><strong>{loadingCensus?'…':census?.geometryPendingReview||0}</strong> geometrie in revisione</span>
            <span><strong>{loading?'…':features.length}</strong> dossier completi</span>
-           <span><strong>{loadingIdentified?'…':identified.counts.profiles}</strong> laghi identificati G1</span>
+           <span><strong>{loadingIdentified?'…':identified.counts.profiles}</strong> laghi identificati</span>
          </div>
          {lakeFilterToolbar}
          <section className="cb-atlas-list-map" aria-label="Mappa dei corpi idrici censiti">
            <div className="cb-atlas-section-top"><span>ATLANTE / CARTOGRAFIA</span>
              <h2>PERIMETRI, NON IPOTESI.</h2>
-             <p>I contorni chiari sono record ufficiali G0; i punti e i perimetri intermedi sono laghi G1 identificati; i contorni marcati sono dossier G2. Una sovrapposizione fra fonti non ne dimostra automaticamente l’identità.</p>
+             <p>I contorni chiari sono record regionali; i punti e i perimetri intermedi identificano i laghi; i contorni marcati corrispondono alle schede complete. Una sovrapposizione fra fonti non ne dimostra automaticamente l’identità.</p>
            </div>
            <div className="cb-lake-map-key" aria-label="Legenda livello dei dati">
-             <span><i className="cb-lake-key-g0" aria-hidden="true"/>Censimento · G0</span>
-             <span><i className="cb-lake-key-g1" aria-hidden="true"/>Identificato · G1</span>
-             <span><i className="cb-lake-key-g2" aria-hidden="true"/>Dossier · G2</span>
+             <span><i className="cb-lake-key-g0" aria-hidden="true"/>Censimento</span>
+             <span><i className="cb-lake-key-g1" aria-hidden="true"/>Identificato</span>
+             <span><i className="cb-lake-key-g2" aria-hidden="true"/>Scheda completa</span>
            </div>
            {polygons.length>0?
              <AlpineAtlasMap places={NO_PLACES} kind="borgo"
@@ -691,10 +691,10 @@ export function NaturalLakePage(){
                  }
                  window.location.assign(naturalLakeHref(p.slug));
                }}
-               height={430} caption="Perimetri WFS G0, punti e poligoni G1 e dossier documentati G2"/>:
+               height={430} caption="Perimetri e laghi documentati"/>:
              <p className="cb-atlas-loading">{loadingCensus?'Caricamento dei perimetri…':'Nessun perimetro corrisponde ai filtri.'}</p>}
            {selectedSource&&<div className="cb-lake-source-selected" id="cb-lake-source-selected" aria-live="polite">
-             <div><span className="cb-atlas-eyebrow">RECORD CARTOGRAFICO · G0</span>
+             <div><span className="cb-atlas-eyebrow">RECORD CARTOGRAFICO</span>
                <h3>{lakeSourceLabel(selectedSource)}</h3>
                <p>{lakeSourceProvider(selectedSource.provider)} · {lakeSourceClass(selectedSource)}</p>
                <p>{viewSurface(selectedSource)}
@@ -707,7 +707,7 @@ export function NaturalLakePage(){
          </section>
 
          <section className="cb-lake-complete-section" aria-label="Schede verificate">
-           <div className="cb-atlas-section-top"><span>LETTURE / DOSSIER G2</span>
+           <div className="cb-atlas-section-top"><span>LETTURE / SCHEDE</span>
              <h2>QUELLI CHE CONOSCIAMO DAVVERO.</h2>
              <p>Fotografie, narrativa, provenienza, geometrie e collegamenti verificati. Queste sono le sole schede con URL individuale indicizzabile.</p>
            </div>
@@ -727,13 +727,13 @@ export function NaturalLakePage(){
          </section>
 
          <section className="cb-lake-complete-section" aria-label="Laghi identificati anche senza perimetro">
-           <div className="cb-atlas-section-top"><span>IDENTITÀ / GEOREFERENZIAZIONE G1</span>
+           <div className="cb-atlas-section-top"><span>LAGHI IDENTIFICATI</span>
              <h2>UN NOME, UNA POSIZIONE, UNA STORIA DA COMPLETARE.</h2>
              <p>Laghi già collegati a GeoNames e Wikidata tramite identificativi e coordinate verificati. Le schede sono consultabili ma non indicizzate. Il punto geografico non dimostra l’accesso e i contorni mancanti non sono simulati.</p>
            </div>
            {shownG1.length>0?<div className="cb-atlas-grid cb-lake-g1-grid">
              {shownG1.map(x=><a href={lakeIdentifiedHref(x)} key={x.id} className="cb-atlas-card">
-               <span className="cb-atlas-kind">IDENTIFICATO · G1</span>
+               <span className="cb-atlas-kind">IDENTIFICATO</span>
                {x.media[0]?.url?
                  <img className="cb-atlas-card-photo" src={x.media[0].url}
                    alt="" loading="lazy"/>:
@@ -746,7 +746,7 @@ export function NaturalLakePage(){
              </a>)}
            </div>:<p className="cb-atlas-loading">
              {loadingIdentified?'Caricamento dei laghi identificati…':
-               q?'Nessun lago G1 corrisponde alla ricerca.':'Nessun lago G1 aggiuntivo rispetto ai dossier completi.'}
+               q?'Nessun lago identificato corrisponde alla ricerca.':'Nessun lago identificato aggiuntivo rispetto ai dossier completi.'}
            </p>}
          </section>
          <section className="cb-lake-census-list" aria-label="Elenco dei record regionali">

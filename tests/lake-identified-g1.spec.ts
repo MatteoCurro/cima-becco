@@ -11,7 +11,7 @@ test('un lago G1 con QID e punto GeoNames apre la scheda senza perimetro inventa
   expect(entry).toBeTruthy();
   await page.goto('/laghi/identificati/'+entry.slug+'/');
   await expect(page.getByRole('heading',{name:entry.name,exact:true}).first()).toBeVisible();
-  await expect(page.getByText('IDENTIFICATO · G1', {exact:false}).first()).toBeVisible();
+  await expect(page.getByText('LAGO IDENTIFICATO', {exact:false}).first()).toBeVisible();
   await expect(page.getByText('Non ancora disponibile: la mappa mostra solo il punto geografico')).toBeVisible();
   await expect(page.locator('h1')).toHaveCount(1);
   await expect(page.locator('[aria-label*="Mappa topografica"]')).toBeVisible();
@@ -27,7 +27,7 @@ test('P18 verificata compare solo nella scheda G1 del giusto lago',async({page,r
   expect(withPhoto).toBeTruthy();
   await page.goto('/laghi/identificati/'+withPhoto.slug+'/');
   await expect(page.locator('.cb-location-hero-media img')).toHaveAttribute('src',withPhoto.media[0].url);
-  await expect(page.getByText('LAGO IDENTIFICATO · G1', {exact:false}).first()).toBeVisible();
+  await expect(page.getByText('LAGO IDENTIFICATO', {exact:false}).first()).toBeVisible();
   const noPhoto=data.entities.find((x:{media:unknown[]})=>x.media.length===0);
   expect(noPhoto).toBeTruthy();
   await page.goto('/laghi/identificati/'+noPhoto.slug+'/');
