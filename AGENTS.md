@@ -34,3 +34,15 @@ Questo file conserva le **decisioni tecniche e di prodotto vincolanti per chi sv
 - Per dettagli e limiti usare i report e gli script nelle rispettive PR. Non dichiarare pubblicati dati che sono soltanto in staging sperimentale.
 
 Quando una nuova decisione modifica la tassonomia, aggiornare **prima** il dizionario canonico, poi codice, test e documenti di progetto.
+
+## Passaggio tra sessioni
+
+1. Prima di modificare, leggere questo file e i documenti canonici indicati sotto. Poi verificare PR aperta, branch, ultimo commit e risultati CI riferiti a quel commit. Continuare sulla PR esistente quando copre lo stesso lavoro.
+2. Una correzione che vale anche per le release future va registrata con data, decisione sostituita, comportamento atteso e riferimento verificabile (documento, issue, PR o test). Aggiornare la fonte canonica prima del codice se la decisione la modifica. Non copiare conversazioni o dati riservati nel repo.
+3. Per ogni regressione: riprodurre il caso segnalato, aggiungere o aggiornare una prova che fallisca prima della correzione, quindi verificare i flussi adiacenti. Se una prova su browser, dispositivo o produzione non è stata eseguita, dirlo.
+4. Prima di consegnare, lasciare sulla PR il prossimo passo preciso, il commit, i test passati o mancanti e lo stato distinto di preview, merge e deploy. Conservare la cronologia in Git, ma tenere una sola decisione corrente per argomento. Non chiedere un riepilogo di informazioni già documentate.
+
+## Correzioni da non perdere · 3 dicembre 2026
+
+- **Indici e schede:** tema e componenti condivisi, non CSS per singola pagina. Indici con filtri coerenti, elenco a sinistra e mappa 2D a destra su desktop. Il 3D è riservato ai contesti previsti dal tema, non agli indici. Collaudare indice, scheda e accesso diretto via permalink su desktop e mobile; tenere come coppia di regressione Montorso Vicentino e Cassago Brianza ([PR #257](https://github.com/MatteoCurro/cima-becco/pull/257)). Per la bonifica Sass, partire dalla [PR #262](https://github.com/MatteoCurro/cima-becco/pull/262) e verificare anche gli import rimasti e il lockfile.
+- **CAI:** per la chiusura del censimento usare il macro-import unico ([PR #261](https://github.com/MatteoCurro/cima-becco/pull/261)), non il monitor periodico CAI dismesso. Questa indicazione non cancella le schedulazioni degli altri importatori. Distinguere le sezioni dell’elenco ufficiale dalle sottosezioni candidate e i dati compilati dalle route effettivamente pubblicate. Un job di preparazione verde non dimostra l’avvenuto deploy Pages.
