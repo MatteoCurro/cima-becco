@@ -9656,6 +9656,799 @@
       "position": null,
       "media": [],
       "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0169",
+      "slug": "dolmen-climb-trapani",
+      "name": "Dolmen Climb",
+      "city": "Trapani",
+      "region": "Sicilia",
+      "address": "Via dei Mulini 17, ingresso da Via del Diamante",
+      "phone": "+393312274085",
+      "email": "dolmen.climb@gmail.com",
+      "sources": [
+        "https://www.dolmenclimb.com/",
+        "https://bestclimbingwalls.com/climbing-walls/dolmen-climb"
+      ],
+      "disciplines": [
+        "boulder",
+        "lead"
+      ],
+      "description": "Palestra di arrampicata di Trapani con settori boulder e vie da primo. Il centro propone anche prove con istruttore e lezioni per bambini e adulti.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.dolmenclimb.com/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "16:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "11:30",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "15:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "11:30",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "16:00",
+                "closes": "21:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0170",
+      "slug": "climb-project-foggia",
+      "name": "Climb Project · CUS Foggia",
+      "city": "Foggia",
+      "region": "Puglia",
+      "address": "Via Napoli 109",
+      "phone": "+393292727444",
+      "email": "raffaele.berlantini@gmail.com",
+      "sources": [
+        "https://www.climbproject.it/",
+        "https://bestclimbingwalls.com/climbing-walls/climb-project"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Centro di arrampicata indoor al CUS di Foggia. L'associazione propone corsi serali di arrampicata sportiva per principianti e per chi vuole migliorare la tecnica.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0171",
+      "slug": "arakni-climbing-fabriano",
+      "name": "Arakni Climbing",
+      "city": "Fabriano",
+      "region": "Marche",
+      "address": "Via Giacomo Brodolini 77",
+      "phone": "+393760849262",
+      "email": "info@arakniclimbing.it",
+      "sources": [
+        "https://www.arakniclimbing.it/it/"
+      ],
+      "disciplines": [
+        "boulder",
+        "climbing"
+      ],
+      "description": "Palestra di Fabriano con nove linee in corda su pareti fino a nove metri, un'area boulder e una MoonBoard strapiombante per l'allenamento.",
+      "height": {
+        "metres": 9,
+        "kind": "wall",
+        "source": "https://www.arakniclimbing.it/it/"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0172",
+      "slug": "tuscia-verticale-viterbo",
+      "name": "Tuscia Verticale",
+      "city": "Viterbo",
+      "region": "Lazio",
+      "address": "Via dei Sindacati 16",
+      "phone": null,
+      "email": null,
+      "sources": [
+        "https://www.tusciaverticale.it/"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Palestra di arrampicata sportiva a Viterbo dove prenotare prove e lezioni. Il sabato mattina è riservato ai corsi dei più piccoli; l'accesso generale riprende nel pomeriggio.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.tusciaverticale.it/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "13:30",
+                "closes": "19:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0173",
+      "slug": "climbing-area-riccione",
+      "name": "Climbing Area Riccione",
+      "city": "Riccione",
+      "region": "Emilia-Romagna",
+      "address": "Viale Albana 36",
+      "phone": null,
+      "email": "climbingarea14@gmail.com",
+      "sources": [
+        "https://www.climbingareariccione.com/info-e-orari/",
+        "https://www.climbingareariccione.com/contatti/",
+        "https://www.climbingareariccione.com/"
+      ],
+      "disciplines": [
+        "boulder",
+        "climbing"
+      ],
+      "description": "Sala di arrampicata di Riccione con corsi per blocchi e vie in corda. La struttura propone prove con istruttore e noleggio delle scarpette.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.climbingareariccione.com/info-e-orari/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "17:30",
+                "closes": "21:30"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "17:30",
+                "closes": "21:30"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "17:30",
+                "closes": "21:30"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "17:30",
+                "closes": "21:30"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "17:30",
+                "closes": "21:30"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0174",
+      "slug": "rock-time-center-pistoia",
+      "name": "Rock Time Center",
+      "city": "Pistoia",
+      "region": "Toscana",
+      "address": "Via Galileo Galilei 45",
+      "phone": "+393299190676",
+      "email": "info@rocktimecenter.it",
+      "sources": [
+        "https://rocktimecenter.it/"
+      ],
+      "disciplines": [
+        "boulder",
+        "lead"
+      ],
+      "description": "Palestra di Pistoia con oltre 600 m² arrampicabili, pareti boulder fino a 4,5 metri e un settore lead con vie su pareti alte 10 metri.",
+      "height": {
+        "metres": 10,
+        "kind": "wall",
+        "source": "https://rocktimecenter.it/"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://rocktimecenter.it/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "16:30",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "16:30",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "16:30",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "16:30",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "16:30",
+                "closes": "21:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0175",
+      "slug": "just-climb-reggio-emilia",
+      "name": "Just Climb!",
+      "city": "Reggio nell’Emilia",
+      "region": "Emilia-Romagna",
+      "address": "Via Caduti delle Reggiane 24/A",
+      "phone": "+393792900669",
+      "email": "ciao@just-climb.it",
+      "sources": [
+        "https://just-climb.it/orario-invernale-2026-2027/",
+        "https://just-climb.it/la-struttura/"
+      ],
+      "disciplines": [
+        "boulder",
+        "lead"
+      ],
+      "description": "Palestra di Reggio Emilia con pareti da primo fino a 17 metri, un settore boulder e una zona di allenamento attrezzata con MoonBoard.",
+      "height": {
+        "metres": 17,
+        "kind": "wall",
+        "source": "https://just-climb.it/la-struttura/"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://just-climb.it/orario-invernale-2026-2027/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "12:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "12:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "12:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "12:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "12:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "19:30"
+              }
+            ]
+          },
+          {
+            "day": "sun",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "19:30"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0176",
+      "slug": "la-cavallerizza-piacenza",
+      "name": "La Cavallerizza Climbing Gym",
+      "city": "Piacenza",
+      "region": "Emilia-Romagna",
+      "address": "Stradone Farnese 39",
+      "phone": null,
+      "email": null,
+      "sources": [
+        "https://www.lacavallerizzaclimbing.it/"
+      ],
+      "disciplines": [
+        "boulder",
+        "top-rope",
+        "lead"
+      ],
+      "description": "Palestra del CAI di Piacenza con blocchi, vie con corda dall'alto e alcune linee da primo sugli archi del soffitto. Gli ingressi sono riservati ai soci CAI.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.lacavallerizzaclimbing.it/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "19:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "13:00",
+                "closes": "15:00"
+              },
+              {
+                "opens": "19:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "19:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "13:00",
+                "closes": "15:00"
+              },
+              {
+                "opens": "17:30",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "19:00",
+                "closes": "22:30"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0177",
+      "slug": "orizzonti-verticali-campobasso",
+      "name": "Orizzonti Verticali Campobasso",
+      "city": "Campobasso",
+      "region": "Molise",
+      "address": "Via Scardocchia, ex liceo scientifico",
+      "phone": "+393394360362",
+      "email": "segreteria@orizzontiverticali.it",
+      "sources": [
+        "https://www.orizzontiverticali.it/la-palestra/",
+        "https://www.orizzontiverticali.it/modulistica/"
+      ],
+      "disciplines": [
+        "boulder",
+        "climbing"
+      ],
+      "description": "Palestra indoor a Campobasso per boulder e arrampicata con corda. L'associazione organizza corsi e consente ai soci formati di allenarsi in autonomia nei turni di apertura.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0178",
+      "slug": "orizzonti-verticali-montebelluna",
+      "name": "Orizzonti Verticali · Palamazzalovo",
+      "city": "Montebelluna",
+      "region": "Veneto",
+      "address": "Via Malipiero 125/A",
+      "phone": null,
+      "email": "info@orizzontiverticali.tv.it",
+      "sources": [
+        "https://orizzontiverticali.tv.it/palestra-arrampicata/"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Sala boulder al Palamazzalovo di Montebelluna, frazione San Gaetano, con 160 m² di pannelli a inclinazione diversa e altezza di 3,5 metri.",
+      "height": {
+        "metres": 3.5,
+        "kind": "boulder",
+        "source": "https://orizzontiverticali.tv.it/palestra-arrampicata/"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0179",
+      "slug": "gioco-verticale-treviso",
+      "name": "Gioco Verticale",
+      "city": "Treviso",
+      "region": "Veneto",
+      "address": "Viale Reginato 51",
+      "phone": "+393490979881",
+      "email": null,
+      "sources": [
+        "https://giocoverticale.it/contatti/",
+        "https://giocoverticale.it/"
+      ],
+      "disciplines": [
+        "boulder",
+        "climbing"
+      ],
+      "description": "Palestra di arrampicata di Treviso con un'area boulder e sezioni di placca, tetto e strapiombo. Il centro si trova nella zona artigianale verso Quinto.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://giocoverticale.it/contatti/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "18:30",
+                "closes": "21:30"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "18:30",
+                "closes": "21:30"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "18:30",
+                "closes": "21:30"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "18:30",
+                "closes": "21:30"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "18:30",
+                "closes": "21:30"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0180",
+      "slug": "mica-micro-muro-spello",
+      "name": "Il Mica Micro Muro · CAI Foligno",
+      "city": "Spello",
+      "region": "Umbria",
+      "address": "Via Acquatino 52",
+      "phone": null,
+      "email": "ilmuro.arrampicata@gmail.com",
+      "sources": [
+        "https://caifoligno.it/il-muro-2/"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Sala boulder a Spello gestita dal CAI Foligno, con 190 m² di spazio, una MoonBoard, un pan Güllich e una parete per bambini.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://caifoligno.it/il-muro-2/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "18:00",
+                "closes": "21:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "18:00",
+                "closes": "21:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "18:00",
+                "closes": "21:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "18:00",
+                "closes": "21:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0181",
+      "slug": "corno-monte-isola-del-gran-sasso",
+      "name": "Corno Monte · Palestra CAI",
+      "city": "Isola del Gran Sasso d’Italia",
+      "region": "Abruzzo",
+      "address": "Salita del Torrione 8",
+      "phone": "+393491038663",
+      "email": "isoladelgransasso@cai.it",
+      "sources": [
+        "https://www.valledelgransasso.it/esperienze/falesie-e-torrenti/la-palestra-di-arrampicata-sede-cai",
+        "https://www.caiisola.it/contatti/"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Parete al coperto nella sede CAI di Isola del Gran Sasso, dedicata a Paolo Verzilli. I soci possono accordarsi con i referenti per allenarsi o fare pratica.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0182",
+      "slug": "orsi-marsicani-avezzano",
+      "name": "Orsi Marsicani Climbing",
+      "city": "Avezzano",
+      "region": "Abruzzo",
+      "address": "Via Enrico Palanza 87",
+      "phone": "+393473393454",
+      "email": null,
+      "sources": [
+        "https://bestclimbingwalls.com/climbing-walls/orsi-marsicani-climbing",
+        "https://www.coni.it/it/registro-societa-sportive/home/registro-2-0/RegistroDettaglio.html?id_societa=46274"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Palestra boulder ad Avezzano con pannelli di varie inclinazioni e corsi rivolti a diverse fasce d'età, organizzati dall'associazione Orsi Marsicani Climbing.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0183",
+      "slug": "bricas-boulderhouse-orvieto",
+      "name": "Bricas Boulderhouse",
+      "city": "Orvieto",
+      "region": "Umbria",
+      "address": "Località Pian del Vantaggio 38",
+      "phone": "+393403790498",
+      "email": null,
+      "sources": [
+        "https://bestclimbingwalls.com/climbing-walls/bricas-boulderhouse",
+        "https://www.coni.it/it/registro-societa-sportive/home/registro-2-0/RegistroDettaglio.html?id_societa=4485",
+        "https://www.cylex-italia.it/orvieto/palestra-bricas--orario-sala-pesi--14866273.html"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Sala boulder nel centro sportivo Bricas, a Pian del Vantaggio nel comune di Orvieto. Gli orari della sala pesi non sono gli orari della parete.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
     }
   ]
 }
