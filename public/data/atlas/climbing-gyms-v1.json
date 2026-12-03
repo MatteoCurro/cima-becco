@@ -2110,7 +2110,17 @@
       ],
       "description": "Nel palazzetto Raiffeisen di Termeno si può scalare da primi di cordata o allenarsi nella sala boulder. L’area a corda conta circa 65 vie e la sala boulder comprende una parete di allenamento.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 46.3402649,
+        "lng": 11.240175,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "33318984",
+        "surveyMethod": 3
+      },
       "media": [],
       "verifiedOn": "2026-12-03",
       "openingHours": {
@@ -3846,7 +3856,17 @@
         "kind": "boulder",
         "source": "https://www.stonetempleclimbing.com/arrampicata-3/"
       },
-      "position": null,
+      "position": {
+        "lat": 44.7641525,
+        "lng": 10.3268538,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "30793046",
+        "surveyMethod": 3
+      },
       "media": [],
       "verifiedOn": "2026-12-03",
       "openingHours": {
@@ -7424,7 +7444,17 @@
         "kind": "boulder",
         "source": "https://www.v10climbing.it/palestra/"
       },
-      "position": null,
+      "position": {
+        "lat": 39.2631239,
+        "lng": 9.1775916,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "12677674",
+        "surveyMethod": 4
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -9623,7 +9653,17 @@
         "kind": "wall",
         "source": "https://www.caisassari.it/gruppo-palestra/"
       },
-      "position": null,
+      "position": {
+        "lat": 40.716014,
+        "lng": 8.5766463,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "3268599",
+        "surveyMethod": 3
+      },
       "media": [],
       "verifiedOn": "2026-12-03",
       "openingHours": {
@@ -12944,7 +12984,17 @@
       ],
       "description": "Sala boulder del centro multidisciplinare MAD Factory a Pellezzano, con parete attrezzata per l'arrampicata indoor senza corda. I corsi di arrampicata hanno disponibilità proprie.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 40.718167,
+        "lng": 14.7735897,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "31602789",
+        "surveyMethod": 4
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -13066,7 +13116,17 @@
       ],
       "description": "Sala boulder al coperto di Tolmezzo, con blocchi rinnovati nel tempo. L'ASD Chiodo Fisso gestisce gli ingressi e mette a disposizione il tesseramento per la pratica indoor.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 46.409285,
+        "lng": 13.014648,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "20414419",
+        "surveyMethod": 3
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -13135,7 +13195,17 @@
       ],
       "description": "Parete della scuola Leonardo da Vinci di Fermo, con appuntamenti serali del CAI riservati ai soci. Il programma indica l'inizio alle 21:15 del martedì.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 43.1558614,
+        "lng": 13.7312367,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "20215406",
+        "surveyMethod": 4
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -13179,7 +13249,17 @@
       ],
       "description": "Parete d'arrampicata al complesso scolastico Leonardo da Vinci di Portogruaro, accessibile ai soci CAI. L'ingresso della sala è dal lato del campo da basket.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 45.780363,
+        "lng": 12.844842,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "6979449",
+        "surveyMethod": 4
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -13201,7 +13281,17 @@
       ],
       "description": "Palestra boulder ad Ariccia, nei Castelli Romani, con ingressi liberi e corsi di arrampicata per principianti, adulti e bambini.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 41.7113579,
+        "lng": 12.6301794,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "28142503",
+        "surveyMethod": 4
+      },
       "media": [],
       "verifiedOn": "2026-12-03",
       "openingHours": {
@@ -13389,7 +13479,17 @@
       ],
       "description": "Sala boulder a Scorzè con pannelli per l'allenamento e blocchi ritracciati. La palestra offre ingressi singoli e abbonamenti con assicurazione specifica.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 45.5612589,
+        "lng": 12.1221071,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "13740343",
+        "surveyMethod": 4
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -13498,7 +13598,17 @@
       ],
       "description": "La palestra Totem si trova nella sede del CAI di Carpi. La sezione propone attività su parete artificiale, avviamento al boulder per ragazzi e giornate di prova anche per adulti.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 44.767487,
+        "lng": 10.867552,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "3424419",
+        "surveyMethod": 4
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -13524,7 +13634,17 @@
       ],
       "description": "Chiodofisso gestisce la parete di arrampicata con corda nella palestra della scuola Mattioli a Siena. L'associazione organizza corsi base e avanzati; per frequentare la struttura serve il tesseramento.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 43.3220265,
+        "lng": 11.3437421,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "509889",
+        "surveyMethod": 1
+      },
       "media": [],
       "verifiedOn": "2026-12-03",
       "openingHours": {
@@ -13606,7 +13726,17 @@
       ],
       "description": "3D Climbing si trova nella palestra comunale di Castronno. La sala boulder comprende muri verticali, strapiombi e tetti, oltre a un'area di allenamento con MoonBoard, campus board e anelli.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 45.7517428,
+        "lng": 8.8114647,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "7395578",
+        "surveyMethod": 3
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -13653,7 +13783,17 @@
       ],
       "description": "BGOOD è una palestra associativa di Roma, in zona Trionfale. Ha settori per arrampicata con corda, blocchi boulder e pannelli di allenamento; propone corsi per adulti e ragazzi.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 41.9602695,
+        "lng": 12.4112547,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "33173551",
+        "surveyMethod": 3
+      },
       "media": [],
       "verifiedOn": "2026-12-03",
       "openingHours": {
@@ -13882,7 +14022,17 @@
       ],
       "description": "Nella palestra della scuola Toscanini il CAI di Chiari offre vie da primo e da secondo di cordata, oltre a una zona boulder. Le sessioni libere e i corsi prevedono turni distinti per bambini e adulti.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 45.5304597,
+        "lng": 9.9255026,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "9020644",
+        "surveyMethod": 4
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -13904,7 +14054,17 @@
       ],
       "description": "Il Muretto Bellaria è la parete artificiale nella palestra comunale del Centro polisportivo Bellaria di Pontedera. Il CAI gestisce gli accessi dei soci e indica le condizioni assicurative per una prima prova.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 43.6539719,
+        "lng": 10.6331914,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "21613413",
+        "surveyMethod": 3
+      },
       "media": [],
       "verifiedOn": "2026-12-03",
       "openingHours": {
@@ -14168,7 +14328,17 @@
       ],
       "description": "Il Cubo è una piccola struttura per l'arrampicata indoor in via Mazzangrugno, vicino alla Country House MyNonna a Jesi. Per verificare l'accesso e gli orari della sala è indicato il recapito della struttura.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 43.511423,
+        "lng": 13.266024,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "27722749",
+        "surveyMethod": 4
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -14304,7 +14474,17 @@
         "kind": "wall",
         "source": "https://caicrema.it/informazioni-palestra/"
       },
-      "position": null,
+      "position": {
+        "lat": 45.3684863,
+        "lng": 9.676573,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "29522229",
+        "surveyMethod": 3
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     }
