@@ -3358,6 +3358,599 @@
           }
         ]
       }
+    },
+    {
+      "id": "it-gym-0056",
+      "slug": "arezzo-verticale",
+      "name": "Arezzo Verticale",
+      "city": "Arezzo",
+      "region": "Toscana",
+      "address": "Via Camillo Golgi 36/C, Palasport Mario d’Agata, Arezzo",
+      "phone": null,
+      "email": "info@arezzoverticale.it",
+      "sources": [
+        "https://arezzoverticale.it/la-struttura/",
+        "https://www.comune.arezzo.it/impianto-di-arrampicata"
+      ],
+      "disciplines": [
+        "boulder",
+        "climbing"
+      ],
+      "description": "Al palasport Mario d’Agata di Arezzo si può fare boulder su circuiti di più difficoltà o scalare con la corda su vie di oltre 10 metri di sviluppo. Si entra da via Golgi.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://arezzoverticale.it/la-struttura/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "19:15",
+                "closes": "21:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "18:00",
+                "closes": "21:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "18:00",
+                "closes": "21:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "18:00",
+                "closes": "21:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0057",
+      "slug": "forge-climb-genova-borzoli",
+      "name": "The ForGeClimb · Borzoli",
+      "city": "Genova",
+      "region": "Liguria",
+      "address": "Via Borzoli 39, lotto G, 16153 Genova",
+      "phone": "+393770404628",
+      "email": "segreteria@theforgeclimb.it",
+      "sources": [
+        "https://theforgeclimb.it/contatti/",
+        "https://theforgeclimb.it/"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "La sede di Borzoli, a Genova, propone boulder e ingressi singoli. Organizza corsi per adulti e bambini; le attività su corda del gestore si svolgono invece a Voltri.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://theforgeclimb.it/contatti/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "11:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0058",
+      "slug": "sciorba-arrampicata-genova",
+      "name": "Sciorba · Sala di arrampicata",
+      "city": "Genova",
+      "region": "Liguria",
+      "address": "Via Gilberto Adamoli 57, Genova",
+      "phone": "+390108380764",
+      "email": "arrampicata@sciorba.it",
+      "sources": [
+        "https://www.piscinesciorba.com/stadium/",
+        "https://sciorba.it/home.html"
+      ],
+      "disciplines": [
+        "boulder",
+        "climbing"
+      ],
+      "description": "Nel complesso Sciorba di Genova, la sala di arrampicata si trova sotto la tribuna. Dispone di circuiti boulder, due strutture per la corda e attrezzi per l’allenamento.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0059",
+      "slug": "stone-temple-parma",
+      "name": "Stone Temple Climb & Wellness",
+      "city": "Parma",
+      "region": "Emilia-Romagna",
+      "address": "Via Giulio e Giacinto Sicuri 17/A, 43124 Alberi, Parma",
+      "phone": "+393883628590",
+      "email": "stonetempleclimbing@gmail.com",
+      "sources": [
+        "https://www.stonetempleclimbing.com/contatti-2/",
+        "https://www.stonetempleclimbing.com/arrampicata-3/"
+      ],
+      "disciplines": [
+        "boulder",
+        "lead"
+      ],
+      "description": "Stone Temple, ad Alberi di Parma, ha una sala boulder su un solo piano con muri fino a 4,5 metri. Accanto ai blocchi c’è una zona lead utilizzata anche per i corsi.",
+      "height": {
+        "metres": 4.5,
+        "kind": "boulder",
+        "source": "https://www.stonetempleclimbing.com/arrampicata-3/"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.stonetempleclimbing.com/contatti-2/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "19:30"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0060",
+      "slug": "etna-climbing-ragalna",
+      "name": "Etna Climbing",
+      "city": "Ragalna",
+      "region": "Sicilia",
+      "address": "Via Paternò SNC, palestra dell’Istituto Mongibello, 95030 Ragalna",
+      "phone": "+393358270301",
+      "email": "presidente@etnaclimbing.com",
+      "sources": [
+        "https://etnaclimbing.com/",
+        "https://fasi.web.coninet.it/societ%C3%A0/societa.html?layout=elenco&start=160"
+      ],
+      "disciplines": [
+        "boulder",
+        "lead",
+        "speed"
+      ],
+      "description": "Etna Climbing si allena nella palestra dell’Istituto Mongibello, a Ragalna. Propone corsi per bambini e ragazzi e percorsi per adulti che vogliono imparare boulder e arrampicata con la corda.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0061",
+      "slug": "sudest-climb-lecce",
+      "name": "SudEst Climb",
+      "city": "Lecce",
+      "region": "Puglia",
+      "address": "Via Vecchia Frigole 36, Lecce",
+      "phone": null,
+      "email": "info@sudestclimb.it",
+      "sources": [
+        "https://www.sudestclimb.it/contatti/",
+        "https://www.sudestclimb.it/galleria-fotografica-palestra/"
+      ],
+      "disciplines": [
+        "boulder",
+        "climbing"
+      ],
+      "description": "SudEst Climb, a Lecce, ha un’area boulder e una zona per l’arrampicata con la corda. Si può scalare su placche verticali, strapiombi e tetti con inclinazioni diverse.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0062",
+      "slug": "foxtail-martina-franca",
+      "name": "Foxtail Arrampicata Indoor",
+      "city": "Martina Franca",
+      "region": "Puglia",
+      "address": "Via della Sanità 34, c/o TimeFit, 74015 Martina Franca",
+      "phone": "+393491060481",
+      "email": "timefitmartinafranca@gmail.com",
+      "sources": [
+        "https://www.foxtail.it/corsi-ed-iscrizioni/",
+        "https://www.foxtail.it/la-palestra/"
+      ],
+      "disciplines": [
+        "boulder",
+        "climbing"
+      ],
+      "description": "Foxtail è la sala di arrampicata del centro TimeFit di Martina Franca. Offre circa 250 metri quadrati di boulder, circuiti di resistenza e una parete didattica per imparare a usare la corda.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.foxtail.it/corsi-ed-iscrizioni/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "17:30",
+                "closes": "21:30"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "17:30",
+                "closes": "21:30"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "19:00",
+                "closes": "21:30"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "17:30",
+                "closes": "21:30"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "17:30",
+                "closes": "21:30"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0063",
+      "slug": "bigwall-climb-carmagnola",
+      "name": "BigWall Climb",
+      "city": "Carmagnola",
+      "region": "Piemonte",
+      "address": "Viale Garibaldi 24/B, 10022 Carmagnola",
+      "phone": "+3901119116396",
+      "email": "info@bigwallclimb.com",
+      "sources": [
+        "https://www.bigwallclimb.com/la-palestra/",
+        "https://www.bigwallclimb.com/",
+        "https://www.bigwallclimb.com/contatti/"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "A Carmagnola, BigWall Climb occupa gli spazi dell’ex cinema Margherita. La sala gestita da Rotpunkt ha blocchi e circuiti distribuiti su circa 500 metri quadrati di superficie arrampicabile.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.bigwallclimb.com/la-palestra/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "12:00",
+                "closes": "22:30"
+              }
+            ],
+            "season": [
+              10,
+              5
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "12:00",
+                "closes": "22:30"
+              }
+            ],
+            "season": [
+              10,
+              5
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "12:00",
+                "closes": "22:30"
+              }
+            ],
+            "season": [
+              10,
+              5
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "12:00",
+                "closes": "22:30"
+              }
+            ],
+            "season": [
+              10,
+              5
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "12:00",
+                "closes": "22:30"
+              }
+            ],
+            "season": [
+              10,
+              5
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "14:00",
+                "closes": "19:00"
+              }
+            ],
+            "season": [
+              10,
+              5
+            ]
+          },
+          {
+            "day": "sun",
+            "intervals": [
+              {
+                "opens": "14:00",
+                "closes": "19:00"
+              }
+            ],
+            "season": [
+              10,
+              5
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0064",
+      "slug": "global-wall-borgo-san-dalmazzo",
+      "name": "Global Wall",
+      "city": "Borgo San Dalmazzo",
+      "region": "Piemonte",
+      "address": "Via Boves 4, ex Officine Bertello, Borgo San Dalmazzo",
+      "phone": null,
+      "email": "wall@globalmountain.it",
+      "sources": [
+        "https://www.globalwall.it/",
+        "https://www.comune.borgosandalmazzo.cn.it/novita/news/1139/Global-Wall-2c-una-scommessa--e2-80-9cverticale-e2-80-9d-e-vincente"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Nelle ex Officine Bertello di Borgo San Dalmazzo, Global Wall offre pareti boulder con inclinazioni diverse. Le guide di Global Mountain organizzano lezioni e corsi di arrampicata per bambini e ragazzi.",
+      "height": null,
+      "position": null,
+      "media": [
+        {
+          "kind": "photo",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Global_Wall.jpg/960px-Global_Wall.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Global_Wall.jpg",
+          "author": "Paolitosss",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "caption": "Foto di ottobre 2026 · miniatura",
+          "subjectVerified": true,
+          "reuseAllowed": true
+        }
+      ],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.globalwall.it/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "14:30",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "10:30",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "14:30",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "10:30",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "14:30",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "14:30",
+                "closes": "19:30"
+              }
+            ]
+          },
+          {
+            "day": "sun",
+            "intervals": []
+          }
+        ]
+      }
     }
   ]
 }
