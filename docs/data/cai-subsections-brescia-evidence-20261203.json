@@ -1,0 +1,150 @@
+{
+  "schemaVersion": "CAI_SUBSECTION_MANUAL_EVIDENCE_STAGING_V1",
+  "checkedOn": "2026-12-03",
+  "eligibleForPublication": false,
+  "rows": [
+    {
+      "name": "Bagolino",
+      "region": "Lombardia",
+      "sourceType": "cai_subsection",
+      "status": "parent_verified_code_missing",
+      "parentName": "BRESCIA",
+      "parentOrganizationId": "org:cai:sezione:9216005",
+      "officialSubsectionCode": null,
+      "eligibleForPublication": false,
+      "evidenceUrls": [
+        "https://organizzazione.cai.it/sez-brescia/chi-siamo/le-sottosezioni/",
+        "https://organizzazione.cai.it/sez-brescia/wp-content/uploads/sites/7/2026/03/Convocazione-Assemblea-Soci-CAIBS-2026_signed.pdf#page=1"
+      ],
+      "review": "La pagina sezionale nomina la sottosezione; la convocazione 2026 conferma l'ordinamento complessivo, non l'identificativo individuale."
+    },
+    {
+      "name": "Collebeato",
+      "region": "Lombardia",
+      "sourceType": "cai_subsection",
+      "status": "parent_verified_code_missing",
+      "parentName": "BRESCIA",
+      "parentOrganizationId": "org:cai:sezione:9216005",
+      "officialSubsectionCode": null,
+      "eligibleForPublication": false,
+      "evidenceUrls": [
+        "https://organizzazione.cai.it/sez-brescia/chi-siamo/le-sottosezioni/",
+        "https://organizzazione.cai.it/sez-brescia/wp-content/uploads/sites/7/2026/03/Convocazione-Assemblea-Soci-CAIBS-2026_signed.pdf#page=1"
+      ],
+      "review": "La pagina sezionale nomina la sottosezione; la convocazione 2026 conferma l'ordinamento complessivo, non l'identificativo individuale."
+    },
+    {
+      "name": "Manerbio",
+      "region": "Lombardia",
+      "sourceType": "cai_subsection",
+      "status": "parent_verified_code_missing",
+      "parentName": "BRESCIA",
+      "parentOrganizationId": "org:cai:sezione:9216005",
+      "officialSubsectionCode": null,
+      "eligibleForPublication": false,
+      "evidenceUrls": [
+        "https://organizzazione.cai.it/sez-brescia/chi-siamo/le-sottosezioni/",
+        "https://organizzazione.cai.it/sez-brescia/wp-content/uploads/sites/7/2026/03/Convocazione-Assemblea-Soci-CAIBS-2026_signed.pdf#page=1"
+      ],
+      "review": "La pagina sezionale nomina la sottosezione; la convocazione 2026 conferma l'ordinamento complessivo, non l'identificativo individuale."
+    },
+    {
+      "name": "Marone",
+      "region": "Lombardia",
+      "sourceType": "cai_subsection",
+      "status": "parent_verified_code_missing",
+      "parentName": "BRESCIA",
+      "parentOrganizationId": "org:cai:sezione:9216005",
+      "officialSubsectionCode": null,
+      "eligibleForPublication": false,
+      "evidenceUrls": [
+        "https://organizzazione.cai.it/sez-brescia/chi-siamo/le-sottosezioni/",
+        "https://organizzazione.cai.it/sez-brescia/wp-content/uploads/sites/7/2026/03/Convocazione-Assemblea-Soci-CAIBS-2026_signed.pdf#page=1"
+      ],
+      "review": "La pagina sezionale nomina la sottosezione; la convocazione 2026 conferma l'ordinamento complessivo, non l'identificativo individuale."
+    },
+    {
+      "name": "Nave",
+      "region": "Lombardia",
+      "sourceType": "cai_subsection",
+      "status": "parent_verified_code_missing",
+      "parentName": "BRESCIA",
+      "parentOrganizationId": "org:cai:sezione:9216005",
+      "officialSubsectionCode": null,
+      "eligibleForPublication": false,
+      "evidenceUrls": [
+        "https://organizzazione.cai.it/sez-brescia/chi-siamo/le-sottosezioni/",
+        "https://organizzazione.cai.it/sez-brescia/wp-content/uploads/sites/7/2026/03/Convocazione-Assemblea-Soci-CAIBS-2026_signed.pdf#page=1"
+      ],
+      "review": "La pagina sezionale nomina la sottosezione; la convocazione 2026 conferma l'ordinamento complessivo, non l'identificativo individuale."
+    },
+    {
+      "name": "Odolo",
+      "region": "Lombardia",
+      "sourceType": "cai_subsection",
+      "status": "parent_verified_code_missing",
+      "parentName": "BRESCIA",
+      "parentOrganizationId": "org:cai:sezione:9216005",
+      "officialSubsectionCode": null,
+      "eligibleForPublication": false,
+      "evidenceUrls": [
+        "https://organizzazione.cai.it/sez-brescia/chi-siamo/le-sottosezioni/",
+        "https://organizzazione.cai.it/sez-brescia/wp-content/uploads/sites/7/2026/03/Convocazione-Assemblea-Soci-CAIBS-2026_signed.pdf#page=1"
+      ],
+      "review": "La pagina sezionale nomina la sottosezione; la convocazione 2026 conferma l'ordinamento complessivo, non l'identificativo individuale."
+    },
+    {
+      "name": "Provaglio d’Iseo",
+      "region": "Lombardia",
+      "sourceType": "cai_subsection",
+      "status": "parent_verified_code_missing",
+      "parentName": "BRESCIA",
+      "parentOrganizationId": "org:cai:sezione:9216005",
+      "officialSubsectionCode": null,
+      "eligibleForPublication": false,
+      "evidenceUrls": [
+        "https://organizzazione.cai.it/sez-brescia/chi-siamo/le-sottosezioni/",
+        "https://organizzazione.cai.it/sez-brescia/wp-content/uploads/sites/7/2026/03/Convocazione-Assemblea-Soci-CAIBS-2026_signed.pdf#page=1"
+      ],
+      "review": "La pagina sezionale nomina la sottosezione; la convocazione 2026 conferma l'ordinamento complessivo, non l'identificativo individuale."
+    },
+    {
+      "name": "Santicolo",
+      "region": "Lombardia",
+      "sourceType": "cai_subsection",
+      "status": "parent_verified_code_missing",
+      "parentName": "BRESCIA",
+      "parentOrganizationId": "org:cai:sezione:9216005",
+      "officialSubsectionCode": null,
+      "eligibleForPublication": false,
+      "evidenceUrls": [
+        "https://organizzazione.cai.it/sez-brescia/chi-siamo/le-sottosezioni/",
+        "https://organizzazione.cai.it/sez-brescia/wp-content/uploads/sites/7/2026/03/Convocazione-Assemblea-Soci-CAIBS-2026_signed.pdf#page=1"
+      ],
+      "review": "La pagina sezionale nomina la sottosezione; la convocazione 2026 conferma l'ordinamento complessivo, non l'identificativo individuale."
+    }
+  ],
+  "existingSectionReconciliation": [
+    {
+      "name": "ISEO",
+      "organizationId": "org:cai:sezione:9216157",
+      "decision": "retain_current_section_id",
+      "evidenceUrl": "https://organizzazione.cai.it/sez-iseo/",
+      "review": "La homepage istituzionale si definisce sezione, fondazione indicata 2025; esclusa dalle sottosezioni di Brescia nonostante l’elenco non aggiornato."
+    },
+    {
+      "name": "GAVARDO",
+      "organizationId": "org:cai:sezione:9216154",
+      "decision": "retain_current_section_id",
+      "evidenceUrl": "https://organizzazione.cai.it/sez-brescia/wp-content/uploads/sites/7/2025/04/Relazione-di-missione_2023.docx.pdf#page=28",
+      "review": "La relazione della sezione madre documenta l’autonomia da 1 gennaio 2024."
+    },
+    {
+      "name": "VESTONE",
+      "organizationId": "org:cai:sezione:9216155",
+      "decision": "retain_current_section_id",
+      "evidenceUrl": "https://organizzazione.cai.it/sez-brescia/wp-content/uploads/sites/7/2025/04/Relazione-di-missione_2023.docx.pdf#page=28",
+      "review": "La relazione della sezione madre documenta l’autonomia da 1 gennaio 2024."
+    }
+  ]
+}
