@@ -1,6 +1,6 @@
 {
   "schemaVersion": "cai-organizations-g1-g2-v1",
-  "generatedAt": "2026-12-02T03:09:13+00:00",
+  "generatedAt": "2026-12-03T01:17:53+00:00",
   "releaseChannel": "CAI_ORGANIZATIONS_G1_G2",
   "isPublished": true,
   "releaseAudit": {
@@ -14,11 +14,7 @@
     "officeMapPointsApproved": 0,
     "existingG2ContentPreserved": true,
     "unverifiedFacilityRelationsExcluded": true,
-    "nationalDirectoryIsNotFullyPublished": true,
-    "sourceVerifiedFeedsIncluded": 27,
-    "newOfficialFeedArticlesAdded": 15,
-    "officialFeedArticlesEverAdded": 15,
-    "feedItemsRemainAnnouncementsNotCalendarEvents": true
+    "nationalDirectoryIsNotFullyPublished": true
   },
   "entities": [
     {
