@@ -13127,6 +13127,30 @@
       "position": null,
       "media": [],
       "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0250",
+      "slug": "don-milani-san-teodoro-lamezia-terme",
+      "name": "Don Milani · Parete indoor San Teodoro",
+      "city": "Lamezia Terme",
+      "region": "Calabria",
+      "address": "Via Maggiordomo, plesso San Teodoro, 88046 Lamezia Terme",
+      "phone": "+393389539783",
+      "email": "catanzaro@uisp.it",
+      "sources": [
+        "https://www.uisp.it/catanzaro/pagina/corso-nazionale-di-formazione-per-istruttori-di-arrampicata-a-lamezia-terme",
+        "https://icperripitagoradonmilani.edu.it/wp-content/uploads/2025/03/1-DVR_IC_PERRI-PITAGORA_2024-25-AGGIORNAMENTO-4-GENNAIO.pdf#page=5",
+        "https://www.lametino.it/sport/lamezia-lassociazione-gaiarrampicata-si-e-distinta-a-sport-days-rimini.html",
+        "https://marcorossidoria.blogspot.com/2012/"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "La palestra scolastica Don Milani, nel quartiere San Teodoro di Lamezia Terme, ospita una parete artificiale al coperto utilizzata dalla UISP per la formazione di arrampicata sportiva. Non è documentato un ingresso libero: il contatto riportato è quello del comitato organizzatore delle attività.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
     }
   ]
 }
