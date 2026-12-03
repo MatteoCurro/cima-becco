@@ -162,7 +162,7 @@ do $$ begin
 end $$;
 set local role authenticated;
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-0000000000a2',true);
-do $ begin
+do $$ begin
   if exists(select from public.cima_cms_proposal_capability() where eligible) then
     raise exception 'unverified proposal eligibility';
   end if;
@@ -170,13 +170,13 @@ do $ begin
     perform * from public.cima_cms_submit_proposal('gym','it-gym-9001','{"description":"Denied"}','Reasons for change');
     raise exception 'unverified account submitted';
   exception when insufficient_privilege then null; end;
-end $;
+end $$;
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-0000000000a1',true);
 select id as proposal from public.cima_cms_submit_proposal('gym','it-gym-9001','{"description":"Corrected"}','Verified publicly available correction') \gset
 select id as stale_proposal from public.cima_cms_submit_proposal('refuge','refuge:smoke-test','{"description":"Proposed newer refuge"}','Proposed independent correction of description') \gset
 select set_config('cima.smoke.proposal',:'proposal',true);
 select set_config('cima.smoke.stale_proposal',:'stale_proposal',true);
-do $ begin
+do $$ begin
   if not exists(select from public.cima_cms_list_my_proposals() where id=current_setting('cima.smoke.proposal')::uuid) then
     raise exception 'cannot read own proposal';
   end if;
@@ -184,19 +184,19 @@ do $ begin
     perform * from public.cima_cms_review_proposal(current_setting('cima.smoke.proposal')::uuid,'approved','Self-approve');
     raise exception 'self-approval allowed';
   exception when insufficient_privilege then null; end;
-end $;
+end $$;
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-0000000000a2',true);
-do $ begin
+do $$ begin
   if exists(select from public.cima_cms_list_my_proposals() where id=current_setting('cima.smoke.proposal')::uuid) then
     raise exception 'other user proposal visible';
   end if;
-end $;
+end $$;
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-0000000000ad',true);
 select * from public.cima_cms_list_proposal_queue();
 select * from public.cima_cms_review_proposal(:'proposal','approved','Verified');
 select * from public.cima_cms_save_revision('refuge','refuge:smoke-test',
   (select revision_id from public.cima_cms_get_entry('refuge','refuge:smoke-test')),'{"description":"Independent later correction"}');
-do $ begin
+do $$ begin
   if not exists(select from public.cima_cms_get_entry('gym','it-gym-9001')
       where revision_no=4 and content->>'description'='Corrected') then
     raise exception 'approved edit did not append to CMS';
@@ -205,6 +205,6 @@ do $ begin
     perform * from public.cima_cms_review_proposal(current_setting('cima.smoke.stale_proposal')::uuid,'approved','Stale');
     raise exception 'stale proposal overwrote newer revision';
   exception when serialization_failure then null; end;
-end $;
+end $$;
 select * from public.cima_cms_review_proposal(:'stale_proposal','rejected','Needs resubmission against current revision');
 rollback;
