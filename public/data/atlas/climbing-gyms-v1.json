@@ -13227,6 +13227,43 @@
       "position": null,
       "media": [],
       "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0255",
+      "slug": "vertical-rock-vernante",
+      "name": "Vertical Rock · Vernante",
+      "city": "Vernante",
+      "region": "Piemonte",
+      "address": "Strada Provinciale Valle Grande 10, 12019 Vernante",
+      "phone": "+390171713275",
+      "email": null,
+      "sources": [
+        "https://www.cuneoclimbing.it/new/2015/02/02/nuova-palestra-di-arrampicata-a-vernante/",
+        "https://palestre.fitness/it/i/24402-palestra-di-arrampicata-vertical-rock-vernante/",
+        "https://www.albergodellavalle.com/site/privacy-cookie-policy",
+        "https://www.oraridiapertura24.it/filiale/Vernante-Vertical%2520Rock%2520S.r.l.%2520-%2520Societ%25E0%2520sportiva%2520dilettantistica-775900T.html",
+        "https://commons.wikimedia.org/wiki/File:Vertical_Rock_Vernante.jpg"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Vertical Rock è la palestra di arrampicata con corda a Vernante, sulla strada per Palanfré. L'edificio, costruito per ospitare la parete, si trova presso l'Albergo della Valle in Strada Provinciale Valle Grande.",
+      "height": null,
+      "position": null,
+      "media": [
+        {
+          "kind": "photo",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Vertical_Rock_Vernante.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Vertical_Rock_Vernante.jpg",
+          "author": "Paolitosss",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "caption": "Parete della palestra Vertical Rock · novembre 2026",
+          "subjectVerified": true,
+          "reuseAllowed": true
+        }
+      ],
+      "verifiedOn": "2026-12-03"
     }
   ]
 }

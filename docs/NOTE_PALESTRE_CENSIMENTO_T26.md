@@ -1,0 +1,1 @@
+253 schede, 91/110 territori, 20/20 regioni, quattro schede con fotografia esatta. La foto di Vernante mostra la sala indoor, soggetto esatto, scattata 22 novembre 2026 da Paolitosss, CC BY 4.0. Borgo San Dalmazzo e Vernante sono diverse sedi, non si confonde la foto con Boves. Nessun orario non verificato.
