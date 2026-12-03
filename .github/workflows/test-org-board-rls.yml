@@ -1,0 +1,38 @@
+name: Validate CAI and gym bulletin permissions
+on:
+  pull_request:
+    paths:
+      - 'supabase/migrations/*_cima_org_access_v1.sql'
+      - 'supabase/migrations/*_cima_org_board_v1.sql'
+      - 'tests/sql/cima_org_*'
+      - 'scripts/prepare_org_registry_v1.mjs'
+      - '.github/workflows/test-org-board-rls.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-org-rls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    services:
+      db:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: local-ci-only
+        options: >-
+          --health-cmd pg_isready --health-interval 5s
+          --health-timeout 4s --health-retries 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run real Postgres role smoke test against an isolated fixture
+        env:
+          DB_CONTAINER: ${{ job.services.db.id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          db() { docker exec -i "$DB_CONTAINER" psql -X -U postgres -v ON_ERROR_STOP=1; }
+          db < tests/sql/cima_org_ci_bootstrap.sql
+          db < supabase/migrations/20261203210600_cima_org_access_v1.sql
+          db < supabase/migrations/20261203210601_cima_org_board_v1.sql
+          node scripts/prepare_org_registry_v1.mjs | db
+          db < tests/sql/cima_org_scoped_rls_smoke.sql
