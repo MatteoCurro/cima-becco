@@ -17,6 +17,7 @@ export type OrganizationTemplateProps = {
   actions?: ReactNode;
   mediaStage?: ReactNode;
   board: readonly OrganizationFeedItem[];
+  hideEmptyBoard?: boolean;
   sections?: readonly DossierSection[];
   related?: readonly DossierLink[];
   sourceLinks?: ReactNode;
@@ -26,7 +27,7 @@ export type OrganizationTemplateProps = {
 
 export function OrganizationTemplate({
   kind, title, summary, logo, metrics, actions, mediaStage,
-  board, sections = [], related = [], sourceLinks, indexHref, indexLabel,
+  board, hideEmptyBoard = false, sections = [], related = [], sourceLinks, indexHref, indexLabel,
 }: OrganizationTemplateProps) {
   const sectionName = kind === 'cai' ? 'SEZIONE CAI' : 'PALESTRA DI ARRAMPICATA';
   return (
@@ -50,12 +51,12 @@ export function OrganizationTemplate({
         metrics={metrics}
         actions={actions}
         sections={[
-          {
+          ...(!hideEmptyBoard || board.length ? [{
             id: 'bacheca-organizzazione',
             eyebrow: 'DAL TERRITORIO',
             title: 'ULTIME NOVITÀ.',
             content: <OrganizationFeed items={board} />,
-          },
+          }] : []),
           ...sections,
         ]}
         related={related}
