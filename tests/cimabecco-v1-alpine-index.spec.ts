@@ -6,6 +6,24 @@ const sections = [
   { hash: 'paesi', label: 'PAESI.', href: /^\/(?:borghi|comuni|paesi)\/[^/]+\/$/ },
 ] as const;
 
+test('Comune diretto: lo stato di caricamento non mostra un falso dossier mancante',async({page})=>{
+  let release!:()=>void;
+  const pending=new Promise<void>(resolve=>{release=resolve;});
+  await page.route('**/data/atlas/municipalities-v1.json',async route=>{
+    await pending;
+    await route.continue();
+  });
+  try {
+    await page.goto('/comuni/cassago-brianza/',{waitUntil:'domcontentloaded'});
+    const loading=page.getByRole('status').filter({hasText:'Caricamento della scheda'});
+    await expect(loading).toBeVisible({timeout:30_000});
+    await expect(page.getByRole('heading',{name:'Questa tappa ci sfugge.'})).toHaveCount(0);
+  } finally { release(); }
+  await expect(page.locator('.cbv1-dossier-shell').getByRole('heading',{name:'Cassago Brianza',exact:true}))
+    .toBeVisible({timeout:40_000});
+  await expect(page.getByRole('status').filter({hasText:'Caricamento della scheda'})).toHaveCount(0);
+});
+
 test.describe('CimaBecco V1 — un unico indice sui cataloghi reali', () => {
   for (const section of sections) {
     for (const width of [390, 1440]) {
