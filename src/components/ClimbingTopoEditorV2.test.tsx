@@ -87,8 +87,8 @@ describe('M3 photographic authoring integration and isolation',()=>{
     await screen.findByTestId('point-count');
     expect((screen.getByLabelText('Curve morbide') as HTMLInputElement).checked).toBe(true);
     fireEvent.click(screen.getByRole('button',{name:'Simula tap sulla foto'}));
-    const undo=screen.getByRole('button',{name:'Annulla',exact:true});
-    const redo=screen.getByRole('button',{name:'Ripristina',exact:true});
+    const undo=screen.getByRole('button',{name:/^Annulla$/});
+    const redo=screen.getByRole('button',{name:/^Ripristina$/});
     expect(undo.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
     expect(redo.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
     fireEvent.click(undo);
