@@ -8509,6 +8509,462 @@
       "position": null,
       "media": [],
       "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0145",
+      "slug": "palestra-cai-cremona",
+      "name": "Palestra di Arrampicata Libera · CAI Cremona",
+      "city": "Cremona",
+      "region": "Lombardia",
+      "address": "Piazzale Azzurri d’Italia",
+      "phone": "+390372422400",
+      "email": "segreteria@caicremona.it",
+      "sources": [
+        "https://www.caicremona.it/palestra-di-arrampicata-libera/"
+      ],
+      "disciplines": [
+        "boulder",
+        "top-rope"
+      ],
+      "description": "Sala d'arrampicata del CAI al complesso delle piscine comunali di Cremona, con pannelli boulder inclinati, parete da 7 metri per corda dall'alto e un settore per bambini.",
+      "height": {
+        "metres": 7,
+        "kind": "wall",
+        "source": "https://www.caicremona.it/palestra-di-arrampicata-libera/"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.caicremona.it/palestra-di-arrampicata-libera/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "19:00",
+                "closes": "22:00"
+              }
+            ],
+            "season": [
+              10,
+              6
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "19:00",
+                "closes": "22:00"
+              }
+            ],
+            "season": [
+              10,
+              6
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "19:00",
+                "closes": "22:00"
+              }
+            ],
+            "season": [
+              10,
+              6
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "19:00",
+                "closes": "22:00"
+              }
+            ],
+            "season": [
+              10,
+              6
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0146",
+      "slug": "palestra-cai-lodi",
+      "name": "Palestra di arrampicata · CAI Lodi",
+      "city": "Lodi",
+      "region": "Lombardia",
+      "address": "Piazzale degli Sport",
+      "phone": null,
+      "email": "palestra@cailodi.it",
+      "sources": [
+        "https://www.cailodi.it/palestra-arrampicata"
+      ],
+      "disciplines": [
+        "top-rope",
+        "lead"
+      ],
+      "description": "Palestra a Lodi con vie attrezzate per corda dall'alto e possibilità di salire da primo per chi è autonomo. Il venerdì è riservato agli autonomi e due sabati al mese sono aperti a tutti.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.cailodi.it/palestra-arrampicata",
+        "week": [
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "21:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "21:00",
+                "closes": "23:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0147",
+      "slug": "palestra-lemuri-volta-mantovana",
+      "name": "Palestra del Gruppo Lemuri",
+      "city": "Volta Mantovana",
+      "region": "Lombardia",
+      "address": "Via Ivanoe Bonomi 35",
+      "phone": null,
+      "email": null,
+      "sources": [
+        "https://www.caicastiglione.it/wp-content/uploads/2025/12/2026_LIBRETTO_4WEB.pdf#page=8",
+        "https://gruppolemuri.wordpress.com/informazioni/",
+        "https://bestclimbingwalls.com/climbing-walls/palestra-di-arrampicata-gruppo-lemuri"
+      ],
+      "disciplines": [
+        "top-rope"
+      ],
+      "description": "Parete di arrampicata nel palazzetto di Volta Mantovana, gestita dal Gruppo Lemuri. Le serate sono riservate ai tesserati CAI che aderiscono al gruppo.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.caicastiglione.it/wp-content/uploads/2025/12/2026_LIBRETTO_4WEB.pdf#page=8",
+        "week": [
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "21:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "21:00",
+                "closes": "23:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0148",
+      "slug": "palestra-cai-tortona",
+      "name": "Palestra di arrampicata · CAI Tortona",
+      "city": "Tortona",
+      "region": "Piemonte",
+      "address": "Via Trento 3",
+      "phone": "+393398262118",
+      "email": "segreteria@caitortona.net",
+      "sources": [
+        "https://www.caitortona.net/palestra/",
+        "https://lnx.cainoviligure.it/wp/tesseramento/"
+      ],
+      "disciplines": [
+        "boulder",
+        "climbing"
+      ],
+      "description": "Sala d'arrampicata nel complesso Fausto Coppi di Tortona, con parete in corda e settore boulder. L'accesso avviene nei turni con i volontari della sezione CAI.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.caitortona.net/palestra/",
+        "week": [
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "20:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "20:00",
+                "closes": "23:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0149",
+      "slug": "palestra-rolandi-alagna-valsesia",
+      "name": "Palestra · Palazzetto Giorgio Rolandi",
+      "city": "Alagna Valsesia",
+      "region": "Piemonte",
+      "address": "Piazza Giorgio Rolandi",
+      "phone": null,
+      "email": null,
+      "sources": [
+        "https://guidealagna.com/attivita/indoor-climbing/",
+        "https://www.valsesia.travel/it/arrampicare-in-palestra-ad-alagna-e-varallo"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Parete di 10,5 metri al palazzetto di Alagna Valsesia, con tratti strapiombanti e tiri fino a 20 metri di sviluppo. Le guide locali propongono lezioni su prenotazione.",
+      "height": {
+        "metres": 10.5,
+        "kind": "wall",
+        "source": "https://www.valsesia.travel/it/arrampicare-in-palestra-ad-alagna-e-varallo"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://guidealagna.com/attivita/indoor-climbing/",
+        "week": [
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "18:30",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "18:30",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "18:30",
+                "closes": "22:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0150",
+      "slug": "tullio-vidoni-varallo",
+      "name": "Palestra Tullio Vidoni",
+      "city": "Varallo",
+      "region": "Piemonte",
+      "address": "Via d’Adda 33",
+      "phone": null,
+      "email": null,
+      "sources": [
+        "https://www.valsesia.travel/it/arrampicare-in-palestra-ad-alagna-e-varallo",
+        "https://www.piemonteitalia.eu/it/sport/impianti-sportivi/palazzetto-dello-sport-italo-grassi",
+        "https://www.comune.varallo.vc.it/Dettaglionews?IDNews=393883"
+      ],
+      "disciplines": [
+        "boulder",
+        "climbing"
+      ],
+      "description": "Sala nel palazzetto Italo Grassi di Varallo con due settori distinti per boulder e arrampicata sportiva. Le condizioni di accesso vanno verificate con la gestione dell'impianto.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0151",
+      "slug": "runout-occhieppo-inferiore",
+      "name": "Runout Climbing School",
+      "city": "Occhieppo Inferiore",
+      "region": "Piemonte",
+      "address": "Via San Clemente",
+      "phone": null,
+      "email": null,
+      "sources": [
+        "https://www.montagnabiellese.com/run-out-palestra-di-arrampicata/",
+        "https://pietromicca.it/corso-di-arrampicata/",
+        "https://bestclimbingwalls.com/climbing-walls/runout-climbing-school"
+      ],
+      "disciplines": [
+        "boulder",
+        "top-rope",
+        "lead"
+      ],
+      "description": "Palestra di Occhieppo Inferiore con blocchi e vie in corda, sede di corsi per bambini, ragazzi e adulti, anche per chi si avvicina alla disciplina.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0152",
+      "slug": "rocodromo-pinerolo",
+      "name": "Rocodromo",
+      "city": "Pinerolo",
+      "region": "Piemonte",
+      "address": "Via Tabona 31",
+      "phone": "+393397563803",
+      "email": "rocodromo.pinerolo@gmail.com",
+      "sources": [
+        "https://www.orangogo.it/corsi/corso-di-arrampicata-per-bambini-ragazzi-e-adulti-rocodromo-associazione-sportiva-dilettantistica-pinerolo",
+        "https://fasi.web.coninet.it/societ%C3%A0/societa.html?layout=elenco&start=220",
+        "https://www.coni.it/it/registro-societa-sportive/home/registro-2-0/RegistroDettaglio.html?id_societa=34491"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Palestra di arrampicata a Pinerolo che organizza attività per più fasce d'età, dal primo approccio per i bambini ai corsi per adulti.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0153",
+      "slug": "boulder-cai-pallanza",
+      "name": "Sala Boulder CAI Pallanza",
+      "city": "Verbania",
+      "region": "Piemonte",
+      "address": "Via Cadorna 17",
+      "phone": "+390323558862",
+      "email": "info@cai-pallanza.it",
+      "sources": [
+        "https://www.cai-pallanza.it/palestra/",
+        "https://www.cai-pallanza.it/contatti/",
+        "https://www.cai-pallanza.it/palestra-di-bouldering-si-riapre/"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Sala boulder coperta di Verbania Pallanza con materassi e blocchi per varie età. Richiede tesseramento CAI, anche presso una sezione diversa da Pallanza.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0154",
+      "slug": "palestra-cai-sassari",
+      "name": "Palestra Indoor · CAI Sassari",
+      "city": "Sassari",
+      "region": "Sardegna",
+      "address": "Via Giovanni Antonio Carbonazzi 2",
+      "phone": null,
+      "email": "segreteria@caisassari.it",
+      "sources": [
+        "https://www.caisassari.it/gruppo-palestra/"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Parete indoor da 6 metri nella sede CAI di Sassari, destinata all'arrampicata in corda e all'allenamento nelle manovre. La sezione pubblica i turni per i soci.",
+      "height": {
+        "metres": 6,
+        "kind": "wall",
+        "source": "https://www.caisassari.it/gruppo-palestra/"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.caisassari.it/gruppo-palestra/",
+        "week": [
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "18:00",
+                "closes": "20:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "18:00",
+                "closes": "20:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0155",
+      "slug": "zestos-oristano",
+      "name": "Zestos Climbing",
+      "city": "Oristano",
+      "region": "Sardegna",
+      "address": "Via Benedetto Croce, palestra dell’Istituto Magistrale Benedetto Croce",
+      "phone": null,
+      "email": "asdzestosclimbing@gmail.com",
+      "sources": [
+        "https://www.sport.governo.it/media/eomh2cm4/dote-famiglia-per-pubblicazione-aggiornata.pdf#page=481",
+        "https://www.findglocal.com/IT/Oristano/1883523488577219/Asd--Zestos-Climbing",
+        "https://www.oraridiapertura24.it/filiale/Oristano-Asd%2520Zestos%2520Climbing-4418613P.html"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Palestra di Oristano utilizzata dall'ASD Zestos Climbing per corsi indoor, compreso l'avviamento dei bambini e dei ragazzi.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
     }
   ]
 }
