@@ -1,0 +1,4 @@
+@use "sass:map";
+$spaces: (0: 0, 1: .25rem, 2: .5rem, 3: .75rem, 4: 1rem, 5: 1.5rem, 6: 2rem, 7: 3rem);
+$breakpoints: (md: 731px, lg: 981px);
+@mixin from($size) { @media (min-width: map.get($breakpoints, $size)) { @content; } }

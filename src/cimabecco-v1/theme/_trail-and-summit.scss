@@ -1,0 +1,205 @@
+/* Sentieri/GPX: stessi template e MapView esistente, non una seconda carta.
+   I controlli originali rimangono accessibili anche a rail chiuso. */
+.cbv1-route__map { position:relative; isolation:isolate; width:100%; height:100%; min-height:0; overflow:hidden; }
+.cbv1-route__map-wrap { position:absolute; inset:0; height:100%; width:100%; min-width:0; }
+.cbv1-route__map-wrap > .map,
+.cbv1-route__map-wrap > .maplibregl-map { position:absolute; inset:0; width:100%; height:100%; border-radius:0; }
+.cbv1-route__map .map-error, .cbv1-route__map-status {
+  position:absolute; left:15px; bottom:75px; z-index:12;
+  max-width:min(310px,calc(100% - 35px));
+  margin:0; padding:12px 15px; background:#fff; color:#153e30;
+  box-shadow:0 6px 25px #0e292f22; font:700 12px/1.5 var(--cbv1-font-body);
+}
+.cbv1-route-shell .cbv1-rail__filters .cbv1-route__filters { display:grid; gap:13px; min-width:0; }
+.cbv1-route__filters .header-search {
+  position:relative; width:100%; max-width:100%; display:flex;
+  align-items:stretch; gap:4px; min-width:0; margin:0; padding:0;
+}
+.cbv1-route__filters .home-search.map-search {
+  position:relative; flex:1 1 auto; width:100%; min-width:0; max-width:100%;
+  margin:0; border-radius:0; background:#f6faf3; border:0;
+  border-bottom:2px solid var(--cbv1-green); box-shadow:none;
+}
+.cbv1-route__filters .home-search-field { min-width:0; }
+.cbv1-route__filters .home-search input { min-width:0; width:100%; font-size:15px; }
+.cbv1-route__filters .locate-btn {
+  position:static; flex:0 0 42px; min-width:42px; min-height:42px;
+  margin:0; border:0; border-radius:0; background:#e9eee9; color:#153e30;
+}
+.cbv1-route__filters .searchbar-results {
+  position:absolute; left:0; right:0; top:100%; z-index:35;
+  width:100%; min-width:0; max-width:100%; box-sizing:border-box;
+}
+.cbv1-route__filters .categories { display:flex; flex-wrap:wrap; gap:8px;
+  max-width:100%; width:100%; overflow:visible; padding:0; margin:0;
+  border:0; box-shadow:none; background:none; }
+.cbv1-route__filters .category {
+  min-height:40px; padding:8px 11px; border:0; border-radius:0;
+  background:#e8eee8; color:var(--cbv1-green);
+  font:750 12px/1.3 var(--cbv1-font-body); cursor:pointer;
+}
+.cbv1-route__filters .category.on { color:#fff; background:var(--cbv1-green); }
+.cbv1-route__filters .category svg { width:16px; height:16px; }
+.cbv1-route__filters .filter-open { min-height:42px; display:inline-flex; align-items:center;
+  gap:9px; width:max-content; max-width:100%; padding:8px 13px;
+  border:0; border-radius:0; background:#153e30; color:white; cursor:pointer; }
+.cbv1-route__filters :is(.category,.filter-open,.locate-btn,input,button):focus-visible {
+  outline:3px solid var(--cbv1-pink); outline-offset:3px;
+}
+.cbv1-route__filters .run-needs-bar { min-width:0; max-width:100%; }
+.cbv1-route__row { position:relative; min-width:0; }
+.cbv1-route__row .cbv1-row__media { overflow:hidden; }
+.cbv1-route__row .route-thumb { width:100%; height:100%; min-height:92px;
+  display:block; overflow:hidden; background:#d6e5d7; }
+.cbv1-route__row .route-thumb svg { display:block; width:100%; height:100%; min-height:92px; }
+.cbv1-route__row-tools { display:flex; align-items:center; justify-content:flex-end;
+  gap:10px; padding:0 0 13px; }
+.cbv1-route__download { border:0; min-height:38px; min-width:50px; padding:8px 12px;
+  background:#e7eee6; color:var(--cbv1-green); font:800 12px var(--cbv1-font-body);
+  cursor:pointer; }
+.cbv1-route__scope { padding:16px 0; font:500 13px/1.55 var(--cbv1-font-body); }
+.cbv1-route__scope button { display:inline; margin-left:6px; border:0; padding:0;
+  background:transparent; color:var(--cbv1-green); font:800 13px var(--cbv1-font-body);
+  text-decoration:underline; cursor:pointer; }
+html.cb-cimabecco-v1 .cbv1-route-shell.is-expanded {
+  grid-template-columns:0 minmax(0,100%);
+}
+html.cb-cimabecco-v1 .cbv1-route-shell.is-expanded .cbv1-rail {
+  visibility:hidden; pointer-events:none; overflow:hidden;
+}
+html.cb-cimabecco-v1 .cbv1-route-shell .maplibregl-ctrl-top-right {
+  top:80px; right:clamp(8px,1vw,17px);
+}
+@media(max-width:730px) {
+  .cbv1-route__filters .category { font-size:11px; }
+  .cbv1-route__filters .home-search input { font-size:14px; }
+  html.cb-cimabecco-v1 .cbv1-route-shell.is-expanded .cbv1-rail { display:none; }
+  html.cb-cimabecco-v1 .cbv1-route-shell.is-expanded .cbv1-stage { height:calc(100dvh - var(--cbv1-mobile-header) - env(safe-area-inset-top, 0px)); }
+  html.cb-cimabecco-v1 .cbv1-route-shell .maplibregl-ctrl-top-right { top:8px; right:9px; }
+  /* Routes use the existing MapView expansion control, not a second button. */
+  html.cb-cimabecco-v1 .cbv1-route-shell .maplibregl-ctrl-group.map-expand-ctrl {
+    display:block;
+  }
+}
+
+/* Planner 'vicino a me' resta un'azione del contenuto, non monopolizza i filtri sticky. */
+.cbv1-route-shell .cbv1-rail__body > .run-needs {
+  display:flex; flex-wrap:wrap; align-items:center; gap:9px;
+  min-height:42px; margin:0 0 23px; padding:0 0 15px;
+  border-bottom:1px solid var(--cbv1-line); background:none; box-shadow:none;
+}
+.cbv1-route-shell .run-needs .run-need { min-height:39px; border:0; border-radius:0;
+  background:#e9eee9; color:var(--cbv1-green); padding:8px 13px;
+  font:800 12px var(--cbv1-font-body); }
+.cbv1-route-shell .run-needs .run-needs-clear { color:var(--cbv1-green); font-weight:800; }
+
+/* FilterBar contiene correttamente etichette estese e brevi per il legacy.
+   Nell'indice V1 deve renderizzarne una sola alla volta, non due in sequenza. */
+html.cb-cimabecco-v1 .cbv1-route__filters .category {
+  display:inline-flex; align-items:center; justify-content:center;
+  gap:7px; max-width:100%; white-space:normal;
+}
+html.cb-cimabecco-v1 .cbv1-route__filters .category .category-label { display:inline; }
+html.cb-cimabecco-v1 .cbv1-route__filters .category .category-label-short { display:none; }
+@media(max-width:730px){
+  html.cb-cimabecco-v1 .cbv1-route__filters .category .category-label { display:none; }
+  html.cb-cimabecco-v1 .cbv1-route__filters .category .category-label-short { display:inline; }
+}
+
+/* Cime: stesso AtlasShell e stessa mappa dei sentieri; nessun sistema parallelo.
+   I filtri già esistenti sono solo ricollocati nel rail. */
+.cbv1-summit-shell .cbv1-rail__filters .cbv1-summits__filter-stack,
+.cbv1-summits__filter-bar { display:grid; gap:13px; min-width:0; }
+.cbv1-summits__filter-bar .header-search {
+  position:relative; display:flex; align-items:stretch; gap:4px;
+  min-width:0; width:100%; max-width:100%; margin:0; padding:0;
+}
+.cbv1-summits__filter-bar .home-search.map-search {
+  position:relative; flex:1 1 auto; min-width:0; width:100%;
+  max-width:100%; margin:0; border-radius:0; border:0;
+  border-bottom:2px solid var(--cbv1-green); background:#f6faf3; box-shadow:none;
+}
+.cbv1-summits__filter-bar .home-search-field,
+.cbv1-summits__filter-bar .home-search input { min-width:0; width:100%; }
+.cbv1-summits__filter-bar .locate-btn {
+  position:static; flex:0 0 42px; min-width:42px; min-height:42px;
+  margin:0; border:0; border-radius:0; background:#e9eee9; color:#153e30;
+}
+.cbv1-summits__filter-bar .searchbar-results {
+  position:absolute; top:100%; left:0; right:0; z-index:35;
+  width:100%; max-width:100%; min-width:0; box-sizing:border-box;
+}
+.cbv1-summits__filter-bar .categories {
+  display:flex; flex-wrap:wrap; gap:8px; width:100%; max-width:100%;
+  margin:0; padding:0; border:0; box-shadow:none; background:none;
+}
+html.cb-cimabecco-v1 .cbv1-summits__filter-bar .category {
+  display:inline-flex; align-items:center; justify-content:center;
+  gap:7px; min-height:40px; padding:8px 11px; border:0; border-radius:0;
+  background:#e8eee8; color:var(--cbv1-green);
+  font:750 12px/1.3 var(--cbv1-font-body);
+}
+html.cb-cimabecco-v1 .cbv1-summits__filter-bar .category.on {
+  color:#fff; background:var(--cbv1-green);
+}
+html.cb-cimabecco-v1 .cbv1-summits__filter-bar .category svg {
+  flex:none; width:16px; height:16px;
+}
+html.cb-cimabecco-v1 .cbv1-summits__filter-bar .category-label {
+  display:inline;
+}
+html.cb-cimabecco-v1 .cbv1-summits__filter-bar .category-label-short {
+  display:none;
+}
+.cbv1-summits__filter-bar .filter-open {
+  display:inline-flex; align-items:center; gap:9px; width:max-content;
+  max-width:100%; min-height:42px; padding:8px 13px;
+  border:0; border-radius:0; background:#153e30; color:#fff; cursor:pointer;
+}
+.cbv1-summits__filters { display:grid; gap:12px; min-width:0; }
+.cbv1-summits__filters label {
+  display:grid; gap:6px; min-width:0;
+  font:850 11px/1.3 var(--cbv1-font-body); letter-spacing:.02em;
+}
+.cbv1-summits__filters :is(input,select) {
+  display:block; min-height:41px; min-width:0; width:100%;
+  padding:7px 3px; border:0; border-bottom:2px solid var(--cbv1-green);
+  border-radius:0; background:transparent; color:var(--cbv1-green);
+  font:600 14px/1.4 var(--cbv1-font-body);
+}
+.cbv1-summits__filter-bar :is(button,input,select):focus-visible,
+.cbv1-summits__filters :is(input,select):focus-visible,
+.cbv1-summits__focus:focus-visible {
+  outline:3px solid var(--cbv1-pink); outline-offset:3px;
+}
+.cbv1-summits__counts { display:grid; gap:7px; }
+.cbv1-summits__counts span { font:850 11px/1.3 var(--cbv1-font-body); letter-spacing:.075em; }
+.cbv1-summits__counts p { margin:0; font:600 12px/1.45 var(--cbv1-font-body); }
+.cbv1-summits__row { min-width:0; }
+.cbv1-summits__focus {
+  display:block; width:max-content; max-width:100%;
+  margin:0 0 12px auto; border:0; border-bottom:2px solid var(--cbv1-green);
+  padding:7px 0; background:transparent; color:var(--cbv1-green);
+  font:850 12px/1.4 var(--cbv1-font-body); cursor:pointer;
+}
+html.cb-cimabecco-v1 .cbv1-summit-shell.is-expanded {
+  grid-template-columns:0 minmax(0,100%);
+}
+html.cb-cimabecco-v1 .cbv1-summit-shell.is-expanded .cbv1-rail {
+  visibility:hidden; pointer-events:none; overflow:hidden;
+}
+html.cb-cimabecco-v1 .cbv1-summit-shell .maplibregl-ctrl-top-right {
+  top:80px; right:clamp(8px,1vw,17px);
+}
+@media(max-width:730px){
+  html.cb-cimabecco-v1 .cbv1-summits__filter-bar .category-label { display:none; }
+  html.cb-cimabecco-v1 .cbv1-summits__filter-bar .category-label-short { display:inline; }
+  html.cb-cimabecco-v1 .cbv1-summit-shell .maplibregl-ctrl-top-right {
+    top:8px; right:9px;
+  }
+  html.cb-cimabecco-v1 .cbv1-summit-shell .maplibregl-ctrl-group.map-expand-ctrl {
+    display:block;
+  }
+  html.cb-cimabecco-v1 .cbv1-summit-shell.is-expanded .cbv1-rail { display:none; }
+  html.cb-cimabecco-v1 .cbv1-summit-shell.is-expanded .cbv1-stage { height:calc(100dvh - var(--cbv1-mobile-header) - env(safe-area-inset-top, 0px)); }
+}

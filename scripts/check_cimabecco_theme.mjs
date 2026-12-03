@@ -1,14 +1,26 @@
 /** Fail if an archived theme is reintroduced into the runtime. */
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 const path = name => new URL('../'+name,import.meta.url);
 const read = name => readFileSync(path(name),'utf8');
-const tokens = read('src/cimabecco-v1/tokens.css');
-const theme = read('src/cimabecco-v1/cimabecco-v1.css');
+const tokens = read('src/cimabecco-v1/theme/_tokens.scss');
+const theme = ['src/cimabecco-v1/theme/_shell.scss',
+  'src/cimabecco-v1/theme/_shared-components.scss',
+  'src/cimabecco-v1/theme/_catalogs.scss',
+  'src/cimabecco-v1/theme/_trail-and-summit.scss',
+  'src/cimabecco-v1/theme/_trekking.scss',
+  'src/cimabecco-v1/theme/_dossiers-and-profile.scss',
+  'src/cimabecco-v1/theme/_home-and-navigation.scss',
+  'src/cimabecco-v1/theme/_template-refinements.scss'].map(read).join('\n');
 const main = read('src/main.tsx');
 for(const forbidden of ['terraFormaOriginalScoped.css','terraFormaIntegration.css','cb-terra-forma','cimabecco:design']) {
   if(main.includes(forbidden)) throw Error('Legacy theme is active: '+forbidden);
 }
-for(const name of ['src/terraFormaOriginalScoped.css','src/terraFormaIntegration.css','src/components/TerraFormaLanding.tsx','src/cimaPolish.css','src/cimaSystem.css','src/cimaWorkspace.css','src/components/HomeEditorial.tsx','src/components/TrailHero.tsx','src/components/homeEditorial.css','src/homeHeroV2.css']) {
+for(const name of ['src/styles.css',
+  'src/design.css',
+  'src/cimabecco-v1/tokens.css',
+  'src/cimabecco-v1/base.css',
+  'src/cimabecco-v1/layout.css',
+  'src/cimabecco-v1/cimabecco-v1.css','src/terraFormaOriginalScoped.css','src/terraFormaIntegration.css','src/components/TerraFormaLanding.tsx','src/cimaPolish.css','src/cimaSystem.css','src/cimaWorkspace.css','src/components/HomeEditorial.tsx','src/components/TrailHero.tsx','src/components/homeEditorial.css','src/homeHeroV2.css']) {
   if(existsSync(path(name))) throw Error('Historical presentation must live in Git history: '+name);
 }
 for(const token of ['--cbv1-font-display:', '--cbv1-font-body:', '--cbv1-green:', '--cbv1-pink:']) {
@@ -20,3 +32,18 @@ for(const token of ['.cbv1-shell--balanced','.cbv1-dossier-shell','.cbv1-index__
 if(/html\.cb-cimabecco-v1\s*,\s*(?:\/\*[\s\S]*?\*\/\s*)?\.cbv1-shell\s*\{/.test(theme)) throw Error('Shell must never target the document root');
 if(theme.includes('cb-terra-forma')) throw Error('V1 depends on the historical root class');
 console.log('CimaBecco: one root, one theme, shared shell and real home.');
+
+// Reject every stale runtime import before the expensive browser build.
+const retiredImports = /(?:^|\/)(?:cimabecco-v1|tokens|layout|base|styles|design)\.css$/;
+function checkImports(folder) {
+  for (const entry of readdirSync(folder, {withFileTypes:true})) {
+    const child = new URL(entry.name+(entry.isDirectory()?'/':''),folder);
+    if(entry.isDirectory()) { checkImports(child); continue; }
+    if(!/\.[jt]sx?$/.test(entry.name)) continue;
+    const source=readFileSync(child,'utf8');
+    for(const match of source.matchAll(/\bimport\s+(?:[^;'"\n]*?\s+from\s+)?['"]([^'"]+)['"]/g)) {
+      if(match[1].startsWith('.') && retiredImports.test(match[1].split('?')[0])) throw Error('Retired CSS import: '+child.pathname+' → '+match[1]);
+    }
+  }
+}
+checkImports(path('src/'));

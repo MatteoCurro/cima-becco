@@ -1,0 +1,271 @@
+/* ─── Training panel ──────────────────────────────────────────────────── */
+
+.training-page {
+  min-height: 100dvh;
+  background: #fff;
+}
+.training-panel {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 8px 20px 40px;
+}
+
+.training-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.training-panel-head h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.training-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: var(--bg-raised);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.training-back:hover {
+  background: var(--border);
+}
+
+.training-card {
+  margin: 24px 16px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 6%);
+}
+
+.training-card h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.training-goal-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.training-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+  flex: none;
+}
+
+.training-goal-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.training-goal-fields label {
+  font-size: var(--t2);
+  font-weight: 600;
+}
+
+.training-goal-input {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.training-goal-input input {
+  width: 100px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.training-goal-input input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.training-goal-input span {
+  color: var(--muted);
+  font-size: var(--t2);
+}
+
+.training-progress-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--bg-raised);
+  overflow: hidden;
+}
+
+.training-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 0.4s ease;
+}
+
+.training-progress-label {
+  margin: 10px 0 0;
+  font-size: var(--t2);
+  color: var(--muted);
+}
+
+.training-progress-label strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.training-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  height: 140px;
+  padding-top: 8px;
+}
+
+.training-chart-col {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.training-chart-bar-wrap {
+  width: 100%;
+  height: 100px;
+  display: flex;
+  align-items: flex-end;
+  background: var(--bg-raised);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.training-chart-bar {
+  width: 100%;
+  background: var(--accent);
+  border-radius: 6px 6px 0 0;
+  transition: height 0.4s ease;
+  min-height: 0;
+}
+
+.training-chart-value {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  min-height: 14px;
+}
+
+.training-chart-label {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.training-empty {
+  text-align: center;
+  color: var(--muted);
+}
+
+.training-empty p {
+  margin: 0 0 6px;
+}
+
+.training-sessions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.training-session {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--bg-raised);
+}
+
+.training-session > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.training-session strong {
+  font-size: var(--t2);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.training-session span {
+  font-size: var(--t1);
+  color: var(--muted);
+}
+
+.training-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  flex: none;
+}
+
+.training-delete:hover {
+  background: var(--border);
+  color: var(--danger);
+}
+
+@media (min-width: 900px) {
+  .training-panel-head,
+  .training-card {
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .training-panel-head {
+    padding: 24px 0;
+  }
+}

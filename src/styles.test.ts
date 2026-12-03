@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import design from './design.css?raw';
-import styles from './styles.css?raw';
+const sheets = import.meta.glob<string>('./**/*.{css,scss}', { eager: true, query: '?raw', import: 'default' });
 
 /**
  * An unclosed rule makes a browser read every rule after it as nested inside it, so the styles
@@ -21,10 +20,7 @@ function unclosed(css: string): { depth: number; negativeAt: number | null } {
 }
 
 describe('stylesheets', () => {
-  it.each([
-    ['design.css', design],
-    ['styles.css', styles],
-  ])('%s closes every rule it opens', (_name, css) => {
+  it.each(Object.entries(sheets))('%s closes every rule it opens', (_name, css) => {
     expect(unclosed(css)).toEqual({ depth: 0, negativeAt: null });
   });
 });

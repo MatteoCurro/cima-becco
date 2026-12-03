@@ -1,0 +1,210 @@
+/* ─── Header controls: units and menu ─────────────────────────────────── */
+
+/* The pair of round buttons at the right of the map header, and the panels
+   they drop. Both panels share every rule here — they are the same object with
+   different contents, and letting them drift apart is how a header ends up
+   looking like two people built it. */
+
+.header-controls {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* The positioning parent for the panel. It has to be the individual button
+   rather than .header-controls, or right: 0 would anchor both panels to the
+   right edge of the pair and the units panel would hang off its neighbour. */
+.hdr-anchor {
+  position: relative;
+  display: flex;
+}
+
+.hdr-btn {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.hdr-btn:hover {
+  background: var(--bg-raised);
+}
+
+/* Raised while its panel is down, so the button reads as the thing the panel
+   belongs to rather than as a control the panel happens to sit under. */
+.hdr-btn.open {
+  box-shadow: var(--shadow-card);
+}
+
+.hdr-btn:focus-visible,
+.hdr-choice:focus-visible,
+.hdr-item:focus-visible,
+.hdr-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.hdr-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 10;
+  width: 304px;
+  /* Never wider than the screen it drops onto: at 375px a fixed 304 plus the
+     header's own padding would push the viewport sideways. */
+  max-width: calc(100vw - 24px);
+  background: var(--surface);
+  border: 1px solid rgb(0 0 0 / 6%);
+  border-radius: 14px;
+  box-shadow: 0 8px 28px rgb(0 0 0 / 18%);
+  /* The menu is taller than a short laptop window in landscape, so it scrolls
+     inside itself rather than running off the bottom of the page. */
+  max-height: calc(100dvh - 96px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.hdr-panel-units {
+  max-width: calc(100vw - 84px);
+}
+
+.hdr-panel-menu {
+  width: 320px;
+}
+
+.hdr-group {
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.hdr-group:last-child {
+  border-bottom: none;
+}
+
+.hdr-title {
+  margin: 4px 10px 6px;
+  font-size: var(--t2);
+  font-weight: 600;
+}
+
+.hdr-note {
+  margin: 0;
+  font-size: var(--t1);
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.hdr-group > .hdr-note {
+  padding: 2px 10px 4px;
+}
+
+.hdr-group > .hdr-note + .hdr-note {
+  padding-top: 8px;
+}
+
+.hdr-choices {
+  display: flex;
+  flex-direction: column;
+}
+
+.hdr-choice,
+.hdr-item {
+  display: flex;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  border-radius: 9px;
+  padding: 9px 10px;
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.hdr-choice {
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hdr-item {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.hdr-item-row {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.hdr-item-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--bg-raised);
+  color: var(--accent);
+  flex: none;
+  margin-top: 1px;
+}
+
+.hdr-item-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.hdr-choice:hover,
+.hdr-item:hover {
+  background: var(--bg-raised);
+}
+
+/* Selected state carries both a tint and a tick. The tick alone is easy to
+   miss in a two-row list, and the tint alone reads as hover. */
+.hdr-choice.selected {
+  background: var(--bg-raised);
+}
+
+.hdr-choice.selected .hdr-choice-label {
+  font-weight: 600;
+}
+
+.hdr-choice.selected svg {
+  color: var(--accent);
+  flex: none;
+}
+
+.hdr-choice-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.hdr-choice-label,
+.hdr-item-label {
+  font-size: var(--t2);
+}
+
+.hdr-link {
+  display: inline-block;
+  padding: 6px 10px 2px;
+  font-size: var(--t1);
+}
+
+.nowrap {
+  white-space: nowrap;
+}

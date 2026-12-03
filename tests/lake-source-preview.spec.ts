@@ -10,7 +10,7 @@ test('sourced lake previews open on direct URL without being a canonical G2 page
   expect(first).toBeTruthy();
   await page.goto('/laghi/censiti/'+first.previewSlug+'/');
   await expect(page.getByRole('heading',{name:first.name,exact:true})).toBeVisible();
-  await expect(page.getByText('SCHEDA DI CENSIMENTO', {exact:false}).first()).toBeVisible();
+  await expect(page.getByText('CENSIMENTO REGIONALE', {exact:false}).first()).toBeVisible();
   await expect(page.getByText('Quello che sappiamo.')).toBeVisible();
   await expect(page.locator('.cb-atlas-map')).toBeVisible();
   await expect(page.locator('h1')).toHaveCount(1);

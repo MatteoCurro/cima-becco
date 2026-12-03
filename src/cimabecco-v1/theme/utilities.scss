@@ -1,0 +1,29 @@
+@use "mixins" as m;
+/* Mobile-first composition primitives. */
+:root { @each $key, $value in m.$spaces { --cb-space-#{$key}: #{$value}; } }
+.cb-row { display: flex; flex-direction: row; min-width: 0; }
+.cb-column { display: flex; flex-direction: column; min-width: 0; }
+.cb-wrap { flex-wrap: wrap; }
+.cb-align-start { align-items: flex-start; }
+.cb-align-center { align-items: center; }
+.cb-align-end { align-items: flex-end; }
+.cb-justify-between { justify-content: space-between; }
+.cb-justify-center { justify-content: center; }
+.cb-grow { flex: 1 1 0; min-width: 0; }
+.cb-grid { display: grid; grid-template-columns: repeat(var(--cb-cols, 1), minmax(0, 1fr)); min-width: 0; }
+.cb-cols-2 { --cb-cols: 2; }
+.cb-cols-3 { --cb-cols: 3; }
+.cb-split { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+@include m.from(md) {
+  .cb-split { grid-template-columns: minmax(0, var(--cb-split-primary, 39fr)) minmax(0, var(--cb-split-secondary, 61fr)); }
+  .cb-md-cols-2 { --cb-cols: 2; }
+  .cb-md-cols-3 { --cb-cols: 3; }
+}
+@each $key, $value in m.$spaces {
+  .cb-gap-#{$key} { gap: var(--cb-space-#{$key}); }
+  .cb-p-#{$key} { padding: var(--cb-space-#{$key}); }
+  .cb-px-#{$key} { padding-inline: var(--cb-space-#{$key}); }
+  .cb-py-#{$key} { padding-block: var(--cb-space-#{$key}); }
+  .cb-mt-#{$key} { margin-block-start: var(--cb-space-#{$key}); }
+  .cb-mb-#{$key} { margin-block-end: var(--cb-space-#{$key}); }
+}
