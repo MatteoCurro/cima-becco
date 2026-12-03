@@ -37,6 +37,7 @@ import { renderCortinaSourceSeo } from './ferrata_cortina_source_seo_g0.mjs';
 import { refugeSchemaProperties } from '../src/lib/refugeStructuredData.js';
 
 import { buildAtlasSitemaps } from './build_atlas_sitemaps.mjs';
+import { communityRobotsDirective } from './community_robots.mjs';
 import { summarizeImportCatalog, importHistory } from './import_metrics_v1.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -1814,7 +1815,7 @@ const sitemapReport = buildAtlasSitemaps({dist:DIST,site:SITE,candidates:pages,t
 const AI_CRAWLERS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended', 'Bingbot'];
 writeFileSync(
   join(DIST, 'robots.txt'),
-  `User-agent: *\nAllow: /\n\n${AI_CRAWLERS.map((bot) => `User-agent: ${bot}\nAllow: /`).join('\n\n')}\n\nSitemap: ${SITE}/sitemap-index.xml\n`,
+  `User-agent: *\nAllow: /\n\n${AI_CRAWLERS.map((bot) => `User-agent: ${bot}\nAllow: /`).join('\n\n')}\n\nSitemap: ${SITE}/sitemap-index.xml\n${communityRobotsDirective(SITE,process.env.CIMABECCO_COMMUNITY_SEO_VERIFIED_ORIGIN)}`,
 );
 const topCountries = Object.entries(index.byCountry).sort((a, b) => b[1][0] - a[1][0]).slice(0, 12);
 writeFileSync(

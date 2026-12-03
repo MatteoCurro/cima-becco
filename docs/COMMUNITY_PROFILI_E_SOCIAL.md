@@ -1,6 +1,6 @@
 # Cima Becco — Bibbia operativa Community, Organizzazioni e Condivisione
 
-**Versione:** 1.1 · **Aggiornata:** 28/11/2026 · **Stato:** contratto di sviluppo, non inventario di funzionalità attive.  
+**Versione:** 1.2 · **Aggiornata:** 03/12/2026 · **Stato:** contratto di sviluppo, non inventario di funzionalità attive.  
 **Ambito:** utenti, profili, rivendicazioni, sezioni CAI, palestre, eventi, diario outdoor e arrampicata, GPX, Story, donazioni e integrazioni.  
 **Gerarchia:** [MODELLO_METADATI_E_LAYOUT.md](MODELLO_METADATI_E_LAYOUT.md) **prevale** per entità, fonti, fatti, qualità G0–G3, sicurezza e SEO; [ARCHITECTURE.md](ARCHITECTURE.md) prevale per UI 42/58, componenti condivisi e permalink; [PIANO_IMPORTATORI.md](PIANO_IMPORTATORI.md) disciplina i job.  
 **Stato integrazioni:** repository GitHub **pubblica** e GitHub Pages; pipeline Atlas/importatori **intoccabili mentre si completano**. Auth, GPX, analisi sovrapposizioni e parti del profilo sono **codice esistente da verificare**, non prova che il backend sia già attivo.
@@ -17,7 +17,7 @@
 
 **Riuso concreto già individuato:** \`src/lib/gpx.ts\`, \`src/components/GpxDropzone.tsx\`, \`src/lib/routeQuality.ts\`, \`src/lib/routeAnalysis.ts\`, \`src/lib/localRoutes.ts\`; \`src/lib/auth.ts\`, \`src/lib/api.ts\`, \`src/components/AuthModal.tsx\`, \`src/components/AccountPage.tsx\`, \`src/components/PublicProfileSettings.tsx\`; \`DetailLayout\`, \`RoutePanel\`, \`AlpineAtlasMap\`. In \`routeAnalysis.ts\` overlap e fingerprint sono indizi geometrici, **non identificatori universali**. Il parser GPX deve preservare \`null\` per quota non nota, non sostituirla semanticamente con zero.
 
-**Cosa non fare:** rifare router/mappe/AccountPage in parallelo, introdurre feed infinito o chat, generare nuove pagine SEO per GPX personali o blocchi indoor, pubblicare dati privati su GitHub Pages, usare una donazione come requisito di verifica, mescolare recensioni e fatti ufficiali, inferire sicurezza da chiusure mancanti, dichiarare test iOS effettuati senza dispositivo reale.
+**Cosa non fare:** rifare router/mappe/AccountPage in parallelo, introdurre feed infinito o chat, generare nuove pagine SEO per GPX privati, attività personali o blocchi indoor, pubblicare dati privati su GitHub Pages, usare una donazione come requisito di verifica, mescolare recensioni e fatti ufficiali, inferire sicurezza da chiusure mancanti, dichiarare test iOS effettuati senza dispositivo reale.
 
 ### Convenzioni contrattuali
 
@@ -163,7 +163,7 @@ La pipeline attuale usa **GitHub Actions pubbliche + GitHub Pages**. **Non spost
 - **Sicurezza:** endpoint backend non configurato → Atlas operativo; Auth e claim con RLS negative tests per scope; token/password/evidenze non nei log o GitHub; zero servizio a pagamento per pubblicare o rivendicare.
 - **Climbing:** tick \`attempt\` ≠ \`sent\`; scala originale conservata; stesso colore indoor in due cicli → due \`settingId\`; rimozione linea non elimina diario.
 - **Story:** metriche solo disponibili/derivate, export immagine reale + privacy, crop/EXIF verificati, download fallback, test browser e Safari dispositivo.
-- **SEO/UI:** quality gate e fonte per ogni fatto, noindex per contenuti community e indoor effimeri, nessuna nuova sitemap per tick, 42/58 desktop e responsive mobile, risorsa ufficiale sempre consultabile senza login.
+- **SEO/UI:** quality gate e fonte per ogni fatto, noindex per i contenuti Community diversi dai GPX approvati e resi esplicitamente pubblici (vedi §3), noindex per indoor effimeri, nessuna nuova sitemap per tick, 42/58 desktop e responsive mobile, risorsa ufficiale sempre consultabile senza login.
 
 **Stop e recupero:** se manca enumerazione CAI, continua FASI e batch CAI verificati senza fake coverage; se manca API Garmin, export GPX; se backend non è pronto, Story client-side; se mancano vie indoor, diario per via non censita senza creare facts Atlas. **Non aggiungere uno step di progetto per ciascun blocco: applicare il fallback dentro il pacchetto.**
 
