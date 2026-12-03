@@ -12400,6 +12400,223 @@
       "position": null,
       "media": [],
       "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0232",
+      "slug": "crazy-center-prato",
+      "name": "Crazy Center",
+      "city": "Prato",
+      "region": "Toscana",
+      "address": "Via del Bisenzio a San Martino 14, 59100 Prato",
+      "phone": "+393286089543",
+      "email": null,
+      "sources": [
+        "https://www.crazycenter.it/prato/contatti",
+        "https://www.crazycenter.it/prato",
+        "https://www.coni.it/it/registro-societa-sportive/home/registro-2-0/RegistroDettaglio.html?id_societa=127466"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Crazy Center è una palestra di boulder a Prato con lezioni di arrampicata per adulti e bambini. Organizza corsi introduttivi, lezioni individuali e sessioni di allenamento.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.crazycenter.it/prato/contatti",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "14:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "14:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "14:00",
+                "closes": "22:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0233",
+      "slug": "totem-climbing-family-carpi",
+      "name": "Totem Climbing Family",
+      "city": "Carpi",
+      "region": "Emilia-Romagna",
+      "address": "Via Cuneo 51, 41012 Carpi",
+      "phone": "+39059696808",
+      "email": "carpi@cai.it",
+      "sources": [
+        "https://www.lacarpiestatesport.it/it/arrampicata-in-parete-artificiale/156-arrampicata-open-day-2/",
+        "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/emilia-romagna/",
+        "https://www.caicarpi.it/wp/wp-content/uploads/2024/02/Notiziario-CAI-Carpi-2024-01-primavera.pdf#page=7",
+        "https://temponews.it/2024/05/02/vette-e-sentieri-esplora-la-bellezza-della-montagna-con-il-cai-di-carpi/",
+        "https://www.cylex-italia.it/carpi/totem-climbing-family-15635620.html"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "La palestra Totem si trova nella sede del CAI di Carpi. La sezione propone attività su parete artificiale, avviamento al boulder per ragazzi e giornate di prova anche per adulti.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0234",
+      "slug": "chiodofisso-siena",
+      "name": "Chiodofisso",
+      "city": "Siena",
+      "region": "Toscana",
+      "address": "Via Duccio di Boninsegna 76, 53100 Siena",
+      "phone": "+393388686118",
+      "email": "info@aschiodofisso.com",
+      "sources": [
+        "https://aschiodofisso.com/palestra/",
+        "https://aschiodofisso.com/wp-content/uploads/2012/02/regolamentousostruttura.pdf#page=1",
+        "https://aschiodofisso.com/corsi/corsi-adulti/",
+        "https://aschiodofisso.com/"
+      ],
+      "disciplines": [
+        "climbing",
+        "top-rope",
+        "lead"
+      ],
+      "description": "Chiodofisso gestisce la parete di arrampicata con corda nella palestra della scuola Mattioli a Siena. L'associazione organizza corsi base e avanzati; per frequentare la struttura serve il tesseramento.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://aschiodofisso.com/palestra/",
+        "week": [
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "20:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "22:30"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0235",
+      "slug": "palestra-cai-barbisano-pieve-di-soligo",
+      "name": "Palestra CAI di Barbisano",
+      "city": "Pieve di Soligo",
+      "region": "Veneto",
+      "address": "Via Cimitero, area sportiva di Barbisano, 31053 Pieve di Soligo",
+      "phone": "+393297041507",
+      "email": null,
+      "sources": [
+        "https://www.caipievedisoligo.it/index.php/palestra-arrampicata/",
+        "https://www.caipievedisoligo.it/wp-content/uploads/2024/02/CAI_Notiziario_2024_web.pdf#page=11",
+        "https://www.infoboulder.com/?area=94&map=1&mod=plastic"
+      ],
+      "disciplines": [
+        "boulder",
+        "climbing"
+      ],
+      "description": "A Barbisano, frazione di Pieve di Soligo, il CAI gestisce un unico impianto con la sala boulder coperta Tommaso Toffolin e la torre di arrampicata esterna Giovanni e Massimiliano. L'accesso ordinario è riservato ai soci; la sezione pubblica le date aperte a tutti e le chiusure stagionali.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0236",
+      "slug": "3d-climbing-castronno",
+      "name": "3D Climbing",
+      "city": "Castronno",
+      "region": "Lombardia",
+      "address": "Via Monte Grappa 9, 21040 Castronno",
+      "phone": "+393715113486",
+      "email": "info@3dclimbing.it",
+      "sources": [
+        "https://asd3dclimbing.altervista.org/palestra.php",
+        "https://fasi.web.coninet.it/societ%C3%A0.html",
+        "https://www.coni.it/it/registro-societa-sportive/home/registro-2-0/RegistroDettaglio.html?id_societa=105603",
+        "https://asd3dclimbing.altervista.org/bambini.php"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "3D Climbing si trova nella palestra comunale di Castronno. La sala boulder comprende muri verticali, strapiombi e tetti, oltre a un'area di allenamento con MoonBoard, campus board e anelli.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
     }
   ]
 }
