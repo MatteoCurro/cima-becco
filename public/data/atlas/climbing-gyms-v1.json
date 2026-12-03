@@ -13075,6 +13075,58 @@
       "position": null,
       "media": [],
       "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0248",
+      "slug": "jail-rock-aurora-team-fiuggi",
+      "name": "Jail Rock · Aurora Team",
+      "city": "Fiuggi",
+      "region": "Lazio",
+      "address": "Via Casavetere snc, 03014 Fiuggi",
+      "phone": "+393517903911",
+      "email": "info@aurorateam.org",
+      "sources": [
+        "https://www.findglocal.com/IT/Fiuggi/789856737780526/Aurora-Team-Fiuggi",
+        "https://fasi.web.coninet.it/societ%C3%A0.html?start=80",
+        "https://www.lazioverticale.joomlafree.it/palestrearrampicata.htm",
+        "https://anagnia.com/2022/10/29/successo-a-carpineto-romano-per-il-street-boulder-contest/"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Jail Rock è la palestra di arrampicata sportiva della polisportiva Aurora Team a Fiuggi. L'associazione organizza corsi indoor, lezioni di prova e uscite in falesia; per il calendario della palestra indica il proprio recapito.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0249",
+      "slug": "tito-tronconi-sora",
+      "name": "Tito Tronconi · CAI Sora",
+      "city": "Sora",
+      "region": "Lazio",
+      "address": "Via Valfrancesca 7, 03039 Sora",
+      "phone": null,
+      "email": "info@caisora.it",
+      "sources": [
+        "https://cailazio.org/wp-content/uploads/documenti/REGOLAMENTO%20PALESTRA%20caisora.pdf#page=1",
+        "https://www.caisora.it/sito/news/",
+        "https://www.loscarpone.cai.it/mondo-cai/dettaglio/sora-tutto-pronto-per-l%E2%80%99inaugurazione-della-palestra-indoor-%E2%80%9Ct-tronconi%E2%80%9D/",
+        "https://www.caisora.it/sito/la-segreteria/"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "La palestra Tito Tronconi del CAI Sora è una sala boulder con pannelli inclinati, un tetto e un traverso. La sezione organizza corsi e pubblica il calendario degli accessi alla struttura.",
+      "height": {
+        "metres": 4.2,
+        "kind": "boulder",
+        "source": "https://www.loscarpone.cai.it/mondo-cai/dettaglio/sora-tutto-pronto-per-l%E2%80%99inaugurazione-della-palestra-indoor-%E2%80%9Ct-tronconi%E2%80%9D/"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
     }
   ]
 }
