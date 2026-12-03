@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "CAI_SUBSECTION_MANUAL_EVIDENCE_STAGING_V1",
+  "checkedOn": "2026-12-03",
+  "eligibleForPublication": false,
+  "rows": [
+    {
+      "name": "Randazzo",
+      "region": "Sicilia",
+      "sourceType": "cai_subsection",
+      "status": "parent_verified_code_missing",
+      "parentName": "CATANIA",
+      "parentOrganizationId": "org:cai:sezione:9246001",
+      "officialSubsectionCode": null,
+      "eligibleForPublication": false,
+      "evidenceUrls": [
+        "https://organizzazione.cai.it/sez-catania/sottosezioni/s-sezione-c-a-i-di-randazzo/",
+        "https://organizzazione.cai.it/gr-sicilia/chi-siamo/sezioni-cai-della-sicilia/"
+      ],
+      "review": "La fonte diretta della sezione descrive la costituzione e indica il direttivo 2024–2027; il registro regionale conferma il tipo."
+    },
+    {
+      "name": "Alcara Li Fusi",
+      "region": "Sicilia",
+      "sourceType": "cai_subsection",
+      "status": "parent_verified_code_missing",
+      "parentName": "CEFALU'",
+      "parentOrganizationId": "org:cai:sezione:9246016",
+      "officialSubsectionCode": null,
+      "eligibleForPublication": false,
+      "evidenceUrls": [
+        "https://caicefalu.it/sottosezione-alcara-li-fusi/",
+        "https://organizzazione.cai.it/gr-sicilia/chi-siamo/sezioni-cai-della-sicilia/"
+      ],
+      "review": "La sezione madre documenta l’approvazione regionale nel 2026."
+    },
+    {
+      "name": "Taormina",
+      "region": "Sicilia",
+      "sourceType": "cai_subsection",
+      "status": "parent_verified_code_missing",
+      "parentName": "LINGUAGLOSSA",
+      "parentOrganizationId": "org:cai:sezione:9246004",
+      "officialSubsectionCode": null,
+      "eligibleForPublication": false,
+      "evidenceUrls": [
+        "https://www.cailinguaglossa.com/organigramma/",
+        "https://archivio.cai.it/sezione/linguaglossa/taormina/",
+        "https://organizzazione.cai.it/gr-sicilia/chi-siamo/sezioni-cai-della-sicilia/"
+      ],
+      "review": "La sezione madre corrente indica esplicitamente la sottosezione; archivio e fonte regionale confermano."
+    },
+    {
+      "name": "Castellammare del Golfo",
+      "region": "Sicilia",
+      "sourceType": "cai_subsection",
+      "status": "parent_unverified_code_missing",
+      "parentName": null,
+      "parentOrganizationId": null,
+      "officialSubsectionCode": null,
+      "eligibleForPublication": false,
+      "evidenceUrls": [
+        "https://www.prenotarifugi.cai.it/dettaglio/CAI%20del%20Golfo%2C%20Sottosezione%20di%20Castellammare%20del%20Golfo/?id=6314",
+        "https://organizzazione.cai.it/gr-sicilia/chi-siamo/sezioni-cai-della-sicilia/"
+      ],
+      "review": "Tipo esplicito, ma l’ordine nella tabella regionale non prova il parent; il numero nell’URL riguarda un portale diverso e non è un codice CAI."
+    },
+    {
+      "name": "Pantelleria",
+      "region": "Sicilia",
+      "sourceType": "cai_subsection",
+      "status": "parent_unverified_code_missing",
+      "parentName": null,
+      "parentOrganizationId": null,
+      "officialSubsectionCode": null,
+      "eligibleForPublication": false,
+      "evidenceUrls": [
+        "https://www.parconazionalepantelleria.it/news-dettaglio.php?id=63399",
+        "https://organizzazione.cai.it/gr-sicilia/chi-siamo/sezioni-cai-della-sicilia/"
+      ],
+      "review": "Parco nazionale e gruppo regionale confermano la sottosezione; parent non attestato esplicitamente."
+    },
+    {
+      "name": "Santo Stefano Quisquina dei Monti Sicani",
+      "region": "Sicilia",
+      "sourceType": "cai_subsection",
+      "status": "conflicting_current_type",
+      "parentName": "CATANIA",
+      "parentOrganizationId": "org:cai:sezione:9246001",
+      "officialSubsectionCode": null,
+      "eligibleForPublication": false,
+      "evidenceUrls": [
+        "https://organizzazione.cai.it/sez-catania/2026/07/comunicato-da-sottosezione-di-santo-stefano-quisquina/",
+        "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9246022",
+        "https://organizzazione.cai.it/gr-sicilia/chi-siamo/sezioni-cai-della-sicilia/"
+      ],
+      "review": "Sezione Catania identifica pubblicamente il soggetto come propria sottosezione a luglio 2026; snapshot centrale lo materializza come sezione. Verificare un atto di promozione con data prima di cambiare o creare scheda.",
+      "conflictingOrganizationId": "org:cai:sezione:9246022"
+    }
+  ]
+}
