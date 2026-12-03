@@ -1,12 +1,17 @@
-/* Shared MapLibre controls: basemap/provider selector and attribution. */
-.cb-basemap-control { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); overflow:hidden; width:min(216px,calc(100vw - 80px)); background:white; border:1px solid var(--line); margin-bottom:9px; }
-.cb-basemap-control button { min-width:44px; height:34px; background:white; color:var(--ink); border:0; padding:4px 10px; cursor:pointer; font:800 12px var(--body); }
+/* Shared MapLibre controls: only TOPO/SAT publicly; provider is configured centrally. */
+.cb-basemap-control { display:flex; overflow:hidden; width:max-content; background:white; border:1px solid var(--line); margin-bottom:var(--cb-space-2); }
+.cb-basemap-control button { min-width:48px; min-height:40px; background:white; color:var(--ink); border:0; padding:0 var(--cb-space-3); cursor:pointer; font:800 12px var(--body); }
 .cb-basemap-control button+button { border-left:1px solid var(--line); }
 .cb-basemap-control button.is-active { background:var(--ink); color:white; }
 .cb-basemap-control button:hover:not(.is-active) { background:var(--cbv1-lime); }
 .cb-basemap-control button:disabled { opacity:.42; cursor:not-allowed; }
-.cb-map-provider-switch { grid-column:1/-1; display:flex; align-items:stretch; width:100%; border-top:1px solid var(--line); }
-.cb-basemap-control .cb-map-provider-switch button { flex:1; min-width:0; padding-inline:8px; font-size:11px; }
-@media(min-width:731px) { .cb-basemap-control { display:flex; width:auto; } .cb-map-provider-switch { width:auto; border-top:0; border-left:1px solid var(--line); } }
+.cb-map-layer-switches { position:absolute; z-index:12; left:var(--cb-space-3); bottom:var(--cb-space-4); max-width:calc(100% - 72px); color:var(--ink); }
+.cb-map-layer-switches summary, .cb-map-layer-switches button { display:flex; align-items:center; gap:var(--cb-space-2); min-height:44px; border:1px solid var(--line); background:white; color:var(--ink); padding:var(--cb-space-2) var(--cb-space-3); font:800 12px/1.2 var(--body); cursor:pointer; }
+.cb-map-layer-switches summary { width:max-content; list-style:none; }
+.cb-map-layer-switches summary::-webkit-details-marker { display:none; }
+.cb-map-layer-switches[open] summary { background:var(--ink); color:white; }
+.cb-map-layer-options { display:grid; gap:var(--cb-space-1); padding:var(--cb-space-2); background:white; border:1px solid var(--line); margin-bottom:var(--cb-space-1); }
+.cb-map-layer-switches button { justify-content:space-between; width:100%; text-align:left; }
+.cb-map-layer-switches button[aria-pressed=true] { background:var(--ink); color:white; }
 .maplibregl-ctrl-attrib { font-size:10px; }
 .maplibregl-ctrl-attrib a { color:var(--ink); }

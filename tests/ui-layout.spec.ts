@@ -322,15 +322,15 @@ test('scheda luogo: gli strumenti dei livelli non si sovrappongono a note flotta
   await page.goto('/borghi/osm-n-240044790/');
   await expect(page.locator('.cbv1-dossier-shell h1')).toContainText('Abfaltersbach');
   const map=page.locator('.cbv1-stage__media');
-  await expect(map.locator('.cb-map-context')).toBeVisible();
-  await expect(map.locator('.cb-map-layer-switches button').first()).toBeVisible();
+  await expect(map.locator('.cb-map-context')).toHaveClass(/visually-hidden/);
+  const options=map.locator('.cb-map-layer-switches');
+  await expect(options.locator('summary')).toBeVisible();
+  await expect(options).not.toHaveAttribute('open','');
   await expect(map.locator('.cb-location-map-note')).toHaveCount(0);
-  const positions=await page.evaluate(()=>{
-    const h=document.querySelector('.cbv1-stage__media .cb-map-context')!.getBoundingClientRect();
-    const layers=document.querySelector('.cbv1-stage__media .cb-map-layer-switches')!.getBoundingClientRect();
-    return {headingBottom:h.bottom,layerTop:layers.top};
-  });
-  expect(positions.layerTop).toBeGreaterThan(positions.headingBottom+8);
+  await options.locator('summary').click();
+  await expect(options.locator('button').first()).toBeVisible();
+  await options.locator('summary').click();
+  await expect(options.locator('button').first()).not.toBeVisible();
 });
 
 test('permalink rifugio: shell comune, mappa flush e breadcrumb nel rail',async({page})=>{

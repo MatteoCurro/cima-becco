@@ -320,14 +320,6 @@ html.cb-cimabecco-v1 .maplibregl-popup:has(.cbv1-map-preview) .maplibregl-popup-
   outline:3px solid var(--cbv1-pink); outline-offset:3px;
 }
 .cbv1-ferrata__source-toggle p { padding:4px 0; margin:0; font:500 12px/1.4 var(--cbv1-font-body); }
-.cbv1-ferrata__stage-note { position:absolute; left:clamp(12px,2vw,25px);
-  bottom:clamp(12px,2vw,25px); width:min(340px,calc(100% - 24px));
-  margin:0; padding:13px 15px; color:#153e30; background:rgba(255,255,255,.92);
-  box-shadow:0 6px 24px #13312122; font:700 12px/1.45 var(--cbv1-font-body);
-  pointer-events:none; z-index:6;
-}
-@media(max-width:730px){.cbv1-ferrata__stage-note{font-size:11px;padding:9px 11px}}
-
 /* Navigazione desktop condivisa, sovrapposta allo stage. */
 html.cb-cimabecco-v1 .cbv1-floating-nav-root {
   width:max-content; max-width:calc(100vw - 24px);
@@ -894,7 +886,6 @@ html.cb-cimabecco-v1 .cbv1-home .focusPhotoCard {
 .cbv1-home .pillSwitch button:disabled{opacity:.25;cursor:not-allowed}
 .cbv1-home .mapEyebrow,.cbv1-home #weatherChip,.cbv1-home .focusPhotoCard{box-shadow:0 12px 42px #20352d14}
 .cbv1-home #mapBottom{position:absolute;bottom:38px;left:25px;right:25px;z-index:10;display:flex;align-items:end;justify-content:space-between;gap:14px;pointer-events:none}
-.cbv1-home .cameraHint{font-size:10px;letter-spacing:.06em;font-weight:850;color:var(--ink);background:#fffefeec;padding:12px 13px;pointer-events:auto}
 .cbv1-home .weatherCopy{min-width:0}
 .cbv1-home #weatherChip{display:flex;gap:10px;align-items:center;background:#fffffff5;padding:12px 15px;min-width:265px;max-width:360px;pointer-events:auto}
 .cbv1-home .weatherIcon{font-size:26px;line-height:1;width:30px;text-align:center}
@@ -902,8 +893,6 @@ html.cb-cimabecco-v1 .cbv1-home .focusPhotoCard {
 .cbv1-home .weatherSub{display:block;font-size:11px;color:#6f8377;margin-top:3px}
 .cbv1-home #weatherValue{display:block;font:900 18px var(--head);letter-spacing:-.045em}
 .cbv1-home .weatherRefresh{font-size:20px;background:none;padding:4px 8px;color:#618373;margin-left:auto}
-.cbv1-home .miniLegend{position:absolute;bottom:12px;left:26px;font-size:11px;color:#5a7a65;z-index:9;background:#ffffffa8;padding:2px 6px}
-.cbv1-home .legendSymbol{font-size:16px;color:var(--accent)}
 .cbv1-home .focusPhotoCard{position:absolute;z-index:11;bottom:127px;left:26px;max-width:min(330px,49%);min-height:108px;padding:18px 21px;color:white;background:#19392f;background-position:center;background-size:cover;overflow:hidden;pointer-events:auto;cursor:pointer}
 .cbv1-home .focusPhotoCard:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#112c2bd9,#173a344d)}
 .cbv1-home .focusPhotoCard>*{position:relative;z-index:1}
@@ -938,7 +927,8 @@ html.cb-cimabecco-v1 .overlayClose{background:#fff;color:#123b2d;padding:11px 18
 html.cb-cimabecco-v1 .exploreOverlay h2{font:900 clamp(64px,11vw,150px)/.91 var(--head);letter-spacing:-.1em;margin:32px 0 60px;color:#fff}
 html.cb-cimabecco-v1 .exploreOverlay h2 em{font-style:normal;color:var(--accent)}
 html.cb-cimabecco-v1 .megaGroups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:45px}
-html.cb-cimabecco-v1 .megaGroups a{display:block;background:transparent;color:#e2eee6;font:800 clamp(23px,3.8vw,47px)/1.25 var(--head);letter-spacing:-.06em;text-align:left;padding:9px 0;text-decoration:none}
+html.cb-cimabecco-v1 .megaGroups a{display:flex;align-items:baseline;justify-content:space-between;gap:var(--cb-space-3);background:transparent;color:#e2eee6;font:800 clamp(23px,3.8vw,47px)/1.25 var(--head);letter-spacing:-.06em;text-align:left;padding:9px 0;text-decoration:none}
+html.cb-cimabecco-v1 .megaGroups a svg{flex:none;align-self:center;color:var(--accent)}
 html.cb-cimabecco-v1 .megaGroups a:hover{color:#f65b9a}
 html.cb-cimabecco-v1 .megaHeading,html.cb-cimabecco-v1 .brandOverline{color:#afcbbb;font:850 11px/1.35 var(--body);letter-spacing:.11em}
 html.cb-cimabecco-v1 .cbv1-unavailable{display:block;color:#afcbbb;padding:9px 0}
@@ -958,7 +948,7 @@ html.cb-cimabecco-v1 .cbv1-unavailable{display:block;color:#afcbbb;padding:9px 0
  /* One persistent mobile bar. Account and other actions are inside Esplora. */
  html.cb-cimabecco-v1 .cbv1-floating-nav-root{top:0;left:0;right:0;width:100%;max-width:none;padding-top:env(safe-area-inset-top,0px);background:white;z-index:980}
  html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header.cbv1-header--floating{display:block;width:100%;max-width:none;min-height:var(--cbv1-mobile-header);background:white;color:var(--ink);border-bottom:1px solid var(--line);box-shadow:none}
- html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-row{display:flex;justify-content:space-between;width:100%;height:var(--cbv1-mobile-header);min-height:var(--cbv1-mobile-header);padding:0 12px;gap:8px}
+ html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-row{display:flex;justify-content:space-between;width:100%;height:var(--cbv1-mobile-header);min-height:var(--cbv1-mobile-header);padding:0 var(--cb-space-4);gap:var(--cb-space-3)}
  .cbv1-floating-nav-root .site-header .cbv1-mobile-brand{display:flex;min-width:0}
  html.cb-cimabecco-v1 .cbv1-mobile-brand .wordmark{gap:5px}
  html.cb-cimabecco-v1 .cbv1-mobile-brand .wordmark-text{font-size:clamp(18px,5.2vw,24px)}
@@ -966,11 +956,10 @@ html.cb-cimabecco-v1 .cbv1-unavailable{display:block;color:#afcbbb;padding:9px 0
  html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger{min-height:44px;font-size:12px;padding:0 12px;background:var(--cbv1-green);color:white}
  html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right>.account,html.cb-cimabecco-v1 .cbv1-floating-nav-root .cbv1-floating-divider{display:none}
  html.cb-cimabecco-v1 .megaGroups{grid-template-columns:1fr;gap:25px}
- .cbv1-home #mapTopBar{top:60px;left:14px;right:14px}
- .cbv1-home .mapEyebrow,.cbv1-home .cameraHint{display:none}
+ .cbv1-home #mapTopBar{top:60px;left:auto;right:10px}
+ .cbv1-home .mapEyebrow{display:none}
  .cbv1-home #mapBottom{bottom:28px;left:10px;right:10px;justify-content:flex-end}
  .cbv1-home #weatherChip{min-width:0;max-width:185px;padding:7px;gap:5px}
- .cbv1-home .miniLegend{bottom:8px;left:10px;font-size:9px}
 }
 
 /* Demo 00 — title, description, filters, results share the same scroller. */
@@ -1061,15 +1050,8 @@ html.cb-cimabecco-v1 .modal-root{z-index:1300}
 .cb-location-body { display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 58%); align-items: start; }
 .cb-location-content { min-width: 0; width: 100%; overflow-wrap: break-word; }
 .cb-location-sidebar { position: sticky; top: 0; height: 100dvh; min-width: 0; overflow: hidden; }
-.cb-map-layer-switches { position: absolute; z-index: 5; bottom: 18px; left: 12px; display: flex; flex-wrap: wrap; gap: 7px; max-width: calc(100% - 115px); }
-.cb-map-layer-switches button { background: white; color: var(--ink); border: 1px solid var(--line); padding: 8px 12px; font: 800 12px/1.2 var(--body); cursor: pointer; }
-.cb-map-layer-switches button[aria-pressed=true] { background: var(--ink); color: white; }
 .cb-atlas-map-wrap { position: relative; }
 .cb-atlas-map-caption { max-width: calc(100% - 24px); pointer-events: none; }
-.cb-map-context { position: absolute; z-index: 9; top: 14px; left: 14px; display: grid; gap: 4px; max-width: min(345px, calc(100% - 132px)); padding: 10px 13px; background: white; color: var(--ink); pointer-events: none; }
-.cb-map-context span, .cb-map-context small { font: 750 11px/1.3 var(--body); }
-.cb-map-context strong { font: 850 16px/1.2 var(--head); overflow-wrap: anywhere; }
-.cb-map-context span { color: var(--accent); }
 .cb-venue-map-pane, .cb-venue-map-pane .mini-map, .cb-venue-map-pane .mini-map > .cb-atlas-map-wrap { position: relative; width: 100%; height: 100%; min-height: 0; border: 0; border-radius: 0; }
 .cb-venue-map-pane .mini-map .cb-atlas-map { width: 100%; height: 100%; min-height: 0; }
 .cb-venue-map-open { position: absolute; bottom: 25px; left: 12px; z-index: 3; min-height: 44px; padding: 10px 14px; border: 0; background: var(--ink); color: white; cursor: pointer; font: 750 12px var(--body); }
@@ -1090,8 +1072,5 @@ html.cb-cimabecco-v1 .modal-root{z-index:1300}
   .cb-location-sidebar { position: relative; height: clamp(340px,62dvh,620px); }
   .cbv1-stage__expand { width: 44px; padding: 0; justify-content: center; }
   .cbv1-stage__expand-label { display: none; }
-  .cbv1-stage .cb-map-context { top: 108px; left: 10px; max-width: calc(100% - 20px); }
-  .cbv1-stage .cb-map-layer-switches { bottom: 40px; left: 10px; max-width: calc(100% - 64px); }
-  .cbv1-stage .cb-map-layer-switches button { min-height: 36px; padding: 6px 9px; }
   .cb-venue-hero-media :is(.venue-detail-hero,.venue-detail-empty-photo) { height: clamp(205px,53vw,315px); }
 }
