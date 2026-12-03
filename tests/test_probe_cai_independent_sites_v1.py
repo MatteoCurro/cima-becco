@@ -174,7 +174,8 @@ class IndependentSiteTests(unittest.TestCase):
         report=process([rec],0,1,
             fetcher=lambda url:("Club Alpino Italiano Sezione di Padova Via Gradenigo 10 Padova",
                                 "https://organizzazione.cai.it/sez-udine/",[]),delay=0)
-        # Mock fetcher is trusted in tests but enforce real fetcher redirect gate.
+        self.assertIsNone(report["records"][0]["evidence"])
+        # Enforce section scope even when a fetch adapter is replaced.
         self.assertFalse(same_section_scope(official_network_candidate(rec),
                                             "https://organizzazione.cai.it/sez-udine/"))
 
@@ -205,6 +206,17 @@ class IndependentSiteTests(unittest.TestCase):
             "S. DONA DI PIAVE","Club Alpino Italiano Sezione di Sanremo"))
         self.assertTrue(exact_cai_name_match(
             "VALDAGNO","CAI Sezione di Valdagno"))
+
+    def test_second_declared_site_can_supply_verified_evidence(self):
+        rec=record(0)
+        rec["websites"]=[{"url":"https://old.example.org/"},{"url":"https://www.caipadova.it/"}]
+        def fetch(url):
+            if url=="https://www.caipadova.it/":
+                return "CAI Padova Via Gradenigo 10 Padova",url,[]
+            return "Pagina senza contatti",url,[]
+        result=process([rec],0,1,fetcher=fetch,delay=0)
+        self.assertTrue(result["records"][0]["candidateG1Evidence"])
+        self.assertEqual(result["records"][0]["evidence"]["sourceUrl"],"https://www.caipadova.it/")
 
     def test_national_aggregation_gate(self):
         g0={"organizations":[record(i) for i in range(533)]}

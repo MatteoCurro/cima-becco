@@ -1,0 +1,68 @@
+name: CAI nationwide subsection source discovery
+on:
+  pull_request:
+    paths:
+      - 'scripts/discover_cai_subsections_v1.py'
+      - 'scripts/cai_subsection_official_sources_v1.json'
+      - 'scripts/cai_census_2025_regional_baseline_v1.json'
+      - 'scripts/report_cai_census_coverage_v1.py'
+      - 'tests/test_discover_cai_subsections_v1.py'
+      - 'tests/test_report_cai_census_coverage_v1.py'
+      - '.github/workflows/cai-national-subsection-discovery-v1.yml'
+  workflow_dispatch:
+    inputs:
+      g0_run_id:
+        description: 'Successful full national CAI G0 source run'
+        default: '46240238608'
+        required: true
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/discover_cai_subsections_v1.py'
+      - 'scripts/cai_subsection_official_sources_v1.json'
+      - '.github/workflows/cai-national-subsection-discovery-v1.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: cai-subsection-source-discovery-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify recovered official directory parser
+        run: |
+          python -m py_compile scripts/discover_cai_subsections_v1.py scripts/report_cai_census_coverage_v1.py
+          python -m unittest discover -s tests -p 'test_discover_cai_subsections_v1.py' -v
+          python -m unittest discover -s tests -p 'test_report_cai_census_coverage_v1.py' -v
+      - name: Restore verified national parent identities
+        uses: actions/download-artifact@v4
+        with:
+          name: cai-current-533-g0-national-qa-and-g2-gaps
+          run-id: ${{ inputs.g0_run_id || '46240238608' }}
+          repository: MatteoCurro/cima-becco
+          github-token: ${{ github.token }}
+          path: build/cai-national-g0
+      - name: Stage explicit official subsection and parent evidence
+        run: |
+          python scripts/discover_cai_subsections_v1.py \
+            --verified-parents build/cai-national-g0/normalized.json \
+            --output build/cai-subsections/candidates.json
+          python scripts/report_cai_census_coverage_v1.py \
+            --verified-sections build/cai-national-g0/normalized.json \
+            --subsections build/cai-subsections/candidates.json \
+            --output build/cai-subsections/coverage-audit.json
+      - name: Retain discovery evidence even if a source failed
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cai-national-subsections-source-review
+          path: build/cai-subsections/
+          retention-days: 30
+          if-no-files-found: warn

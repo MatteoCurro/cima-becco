@@ -269,7 +269,8 @@ def process(records, offset, limit, fetcher=fetch_page_with_links, delay=0.2, sk
         sites = [item.get("url") for item in rec.get("websites", [])
                  if isinstance(item, dict) and public_url(item.get("url"))]
         official = official_network_candidate(rec)
-        candidates = sites[:1] + ([official] if official and official not in sites[:1] else [])
+        declared = list(dict.fromkeys(sites))[:3]
+        candidates = declared + ([official] if official and official not in declared else [])
         base = {"organizationId": rec.get("organizationId"),
                 "checkedAt": now, "sourceWebsitesDeclaredByCAI": len(sites),
                 "additionalOfficialNetworkCandidate": official}
@@ -282,6 +283,8 @@ def process(records, offset, limit, fetcher=fetch_page_with_links, delay=0.2, sk
             fetched = fetcher(url)
             visible, final_url = fetched[:2]
             links = fetched[2] if len(fetched) >= 3 else []
+            if not same_section_scope(url, final_url):
+                raise ValueError("Website redirected outside the section scope")
             # CAI lists some HTTP domains. A source's existing HTTP redirect
             # or a separately fetched HTTPS homepage must confirm identity.
             # Do not publish mere HTTP content as independently corroborated G1.
@@ -290,7 +293,7 @@ def process(records, offset, limit, fetcher=fetch_page_with_links, delay=0.2, sk
                 secure_result = fetcher(secure)
                 visible, final_url = secure_result[:2]
                 links = secure_result[2] if len(secure_result) >= 3 else []
-                if urlparse(final_url).scheme != "https" or not same_site(url, final_url):
+                if urlparse(final_url).scheme != "https" or not same_section_scope(url, final_url):
                     raise ValueError("CAI official site did not verify over HTTPS")
             proof = assess(rec, visible, now, final_url)
             contact_proof_url = None

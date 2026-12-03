@@ -38,7 +38,6 @@ export function CaiIndexV1({
       <span className="cbv1-cai__stage-eyebrow">01 / CLUB ALPINO ITALIANO</span>
       <strong>LA MONTAGNA SI FA INSIEME.</strong>
       <p>{totalFiltered.toLocaleString('it-IT')} identità in repertorio · {totalVerified.toLocaleString('it-IT')} schede disponibili.</p>
-      <small>Le sedi non sono punti geografici: una mappa comparirà solo quando saranno disponibili coordinate verificabili.</small>
     </div>}
   >
     <IndexTemplate
@@ -59,7 +58,7 @@ export function CaiIndexV1({
         eyebrow={item.isSubsection ? 'SOTTOSEZIONE CAI' : 'SEZIONE CAI'}
         summary={item.external
           ? 'Consulta la directory ufficiale CAI.'
-          : 'Scheda verificata: apri il dossier istituzionale.'}
+          : 'Apri la scheda istituzionale.'}
         facts={item.region || undefined}
         media={item.emblem ? <img src={item.emblem.url} alt={'Stemma verificato: ' + item.name}
           loading="lazy" decoding="async" /> : undefined}
