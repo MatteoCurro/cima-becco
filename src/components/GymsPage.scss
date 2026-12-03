@@ -1,4 +1,7 @@
 .cbv1-gym-stage { position: relative; height: 100%; }
+.cbv1-gym-stage .cbv1-org__photo > img {
+  width: 100%; height: 100%; max-height: none; object-fit: cover; border-radius: 0;
+}
 .cbv1-gym-stage__controls {
   position: absolute; z-index: 18; inset-block-end: 92px; inset-inline-start: 16px;
   display: flex; padding: 4px; gap: 4px; background: var(--cbv1-green);
