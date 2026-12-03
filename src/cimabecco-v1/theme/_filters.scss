@@ -314,15 +314,16 @@
 .maplibregl-ctrl-zoom-in::after,
 .maplibregl-ctrl-zoom-out::after {
   position: absolute;
+  content: '';
   inset: 0;
-  display: grid;
-  place-items: center;
-  color: var(--ink);
-  font: 400 25px/1 var(--font-sans);
+  width: 20px;
+  height: 20px;
+  margin: auto;
+  background: var(--ink);
   pointer-events: none;
 }
-.maplibregl-ctrl-zoom-in::after { content: '+'; }
-.maplibregl-ctrl-zoom-out::after { content: '−'; }
+.maplibregl-ctrl-zoom-in::after { mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5v14M5 12h14' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat; }
+.maplibregl-ctrl-zoom-out::after { mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12h14' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat; }
 /* At the zoom limit MapLibre sets aria-disabled and keeps the button focusable. */
 .maplibregl-ctrl-zoom-in[aria-disabled='true'],
 .maplibregl-ctrl-zoom-out[aria-disabled='true'] {

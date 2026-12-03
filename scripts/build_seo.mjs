@@ -371,7 +371,7 @@ footer{max-width:880px;margin:0 auto;padding:20px;border-top:1px solid var(--lin
   padding:0;margin:12px 0 22px;list-style:none}
 .cima-seo-amenities li{position:relative;padding:9px 12px 9px 35px;
   border-bottom:1px solid #e0e9df;color:#28593d;font-size:13px;font-weight:700}
-.cima-seo-amenities li::before{content:'✓';position:absolute;top:9px;left:10px;color:#2c7b4d;font-weight:900}
+.cima-seo-amenities li::before{content:'';position:absolute;top:9px;left:10px;width:16px;height:16px;background:#2c7b4d;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m5 12 4 4L19 6' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
 .cima-seo-amenities li.is-unavailable{color:#916a6d}
 .cima-seo-amenities li.is-unavailable::before{content:'✕';color:#a14b60}
 .cima-seo-amenities li small{display:block;color:#8a6066}
@@ -405,6 +405,7 @@ const APP_ASSETS=[
 ].filter(tag=>/\b(?:src|href)=["']\/(?:[^"']*\/)?assets\//.test(tag)).join('\n');
 const MARK = '<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="25" fill="#143d2f"/><path d="M18 18 Q18 54 42 57 L51 31 L68 55 Q96 50 99 19" fill="none" stroke="#ff2677" stroke-width="13" stroke-linecap="square"/><path d="M30 66 L54 42 L78 62 L69 90 L39 90Z" fill="#e4ffbe"/><path d="M77 63 L108 73 L74 79Z" fill="#ff2677"/><circle cx="57" cy="65" r="3.7" fill="#143d2f"/></svg>';const pages = [];
 
+const SEO_ARROW='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-.16em"><path d="M5 19 19 5M8 5h11v11"/></svg>';
 function page({ path, title, description, image, jsonLd, body, noindex = false }) {
   path = path.replace(/^\/+|\/+$/g, '') + '/';
   const url = `${SITE}/${path}`;
@@ -448,7 +449,7 @@ ${body}
 }
 
 const crumbs = (items) =>
-  `<nav class="crumbs"><a href="${SITE}/">Cima Becco</a>${items.map(([label, href]) => ` › ${href ? `<a href="${href}">${escape(label)}</a>` : escape(label)}`).join('')}</nav>`;
+  `<nav class="crumbs"><a href="${SITE}/">Cima Becco</a>${items.map(([label, href]) => ` <span aria-hidden="true">/</span> ${href ? `<a href="${href}">${escape(label)}</a>` : escape(label)}`).join('')}</nav>`;
 const breadcrumbLd = (items) => ({
   '@type': 'BreadcrumbList',
   itemListElement: [['Cima Becco', `${SITE}/`], ...items].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, ...(item ? { item } : {}) })),
@@ -1122,7 +1123,7 @@ for (const route of routes) {
   <div class="cima-seo-tags"><span class="fun" title="Soprannome editoriale, non scala tecnica">${escape(quip)}</span><span>${escape(level)}</span>${route.trailRef ? `<span>Segnavia ${escape(route.trailRef)}</span>` : ''}</div>
   ${image ? `<figure class="cima-seo-photo"><img src="${escape(image.url)}" alt="${escape(image.caption || title)}" loading="lazy"><figcaption>Fotografia dell’itinerario</figcaption></figure>` : routeSketch(route)}
   <ul class="facts cima-seo-facts">${stats.map(([label,value]) => `<li><strong>${escape(value)}</strong>${escape(label)}</li>`).join('')}</ul>
-  <div class="cima-seo-actions"><a class="cta" href="${appLink(`#route/${route.slug}`)}">Apri sulla mappa · Scarica GPX</a>${original ? `<a class="cima-seo-secondary" href="${escape(original)}" target="_blank" rel="noopener noreferrer">Vedi tracciato OSM ↗</a>` : ''}</div>
+  <div class="cima-seo-actions"><a class="cta" href="${appLink(`#route/${route.slug}`)}">Apri sulla mappa · Scarica GPX</a>${original ? `<a class="cima-seo-secondary" href="${escape(original)}" target="_blank" rel="noopener noreferrer">Vedi tracciato OSM ${SEO_ARROW}</a>` : ''}</div>
   <section class="cima-seo-body"><h2>Il percorso</h2><p>${escape(description)}</p>
     <h2>Segnaletica e informazioni</h2><dl class="cima-seo-details">
       ${route.caiDifficulty ? `<div><dt>Classificazione CAI</dt><dd>${escape(route.caiDifficulty)}</dd></div>` : ''}
@@ -1132,7 +1133,7 @@ for (const route of routes) {
       ${route.operator ? `<div><dt>Gestore indicato</dt><dd>${escape(route.operator)}</dd></div>` : ''}
       ${route.network ? `<div><dt>Rete</dt><dd>${escape(route.network)}</dd></div>` : ''}
     </dl>
-    ${official ? `<p><a href="${escape(official)}" rel="noopener noreferrer" target="_blank">Consulta la scheda del gestore ↗</a></p>` : ''}
+    ${official ? `<p><a href="${escape(official)}" rel="noopener noreferrer" target="_blank">Consulta la scheda del gestore ${SEO_ARROW}</a></p>` : ''}
     ${passes.length ? `<h2>Cime e luoghi vicini</h2><ul class="list">${passes.map((v) => `<li><a href="${SITE}/place/${v.slug}/">${escape(v.name)}</a></li>`).join('')}</ul>` : ''}
     ${route.stops?.length ? `<h2>Rifugi, bivacchi e paesi lungo il percorso</h2><p>Luoghi geograficamente vicini al GPX, non accessi garantiti.</p><ul class="list">${route.stops.slice(0,12).map(s=>{
       const current=alpinePlaceBySlug.get(s.slug);
@@ -1283,7 +1284,7 @@ for (const place of alpinePlaces) {
 
       </section>`:''}
       <div class="cima-seo-actions">
-        <a class="cta" href="${escape(place.osmUrl)}" target="_blank" rel="noopener noreferrer">POSIZIONE SULLA MAPPA ↗</a>
+        <a class="cta" href="${escape(place.osmUrl)}" target="_blank" rel="noopener noreferrer">POSIZIONE SULLA MAPPA ${SEO_ARROW}</a>
         ${place.phone?`<a class="cima-seo-secondary" href="tel:${escape(place.phone.replace(/[^+\d]/g,''))}">Chiama la struttura</a>`:''}
         ${place.email?`<a class="cima-seo-secondary" href="mailto:${escape(place.email)}">Scrivi alla struttura</a>`:''}
       </div>
@@ -1380,7 +1381,7 @@ for (const [kind,segment,label,title,blurb] of [
       <div class="cima-seo-eyebrow">CIMA BECCO · ATLANTE DOLOMITI</div>
       <h1>${title}</h1>
       <p class="cima-seo-lead">${escape(blurb)}</p>
-      <div class="cima-seo-actions"><a class="cta" href="${appLink(`#${segment==='borghi'?'paesi':segment}`)}">ESPLORA LA MAPPA COMPLETA ↗</a></div>
+      <div class="cima-seo-actions"><a class="cta" href="${appLink(`#${segment==='borghi'?'paesi':segment}`)}">ESPLORA LA MAPPA COMPLETA ${SEO_ARROW}</a></div>
       <p class="sub">${list.length} luoghi con scheda · censiti in OpenStreetMap e/o nel catalogo Unico Rifugi CAI.</p>
       <ul class="list">${list.slice(0,120).map(place=>`<li><a href="${SITE+atlasCanonicalPath(place)}">${escape(place.name)}</a>${place.elevationM ? ' · '+metres(place.elevationM) : ''}${(byStop.get(place.slug)||[]).length?' · '+(byStop.get(place.slug)||[]).length+' sentieri':''}</li>`).join('')}</ul>
       <p class="sub">Per trovare anche i luoghi non ancora arricchiti usa la mappa interattiva. I dati OSM e le tracce non certificano condizioni, accessibilità o servizi.</p>`,
@@ -1530,7 +1531,7 @@ const trekStageList=(trek,rows,title)=>
   !rows.length?'':'<h2>'+escape(title)+'</h2><ol class="list">'+
   rows.map(stage=>'<li><a href="'+escape(trekStageUrl(trek,stage))+'">'+
     escape(stage.title)+'</a> · '+escape(stage.sourceStageId)+
-    (stage.from&&stage.to?' · '+escape(stage.from)+' → '+escape(stage.to):'')+
+    (stage.from&&stage.to?' · '+'da '+escape(stage.from)+' a '+escape(stage.to):'')+
     (typeof stage.reportedDurationMinutes==='number'?' · '+escape(trekStageMinutes(stage.reportedDurationMinutes)):'')+
     '</li>').join('')+'</ol>';
 const trekLodgingHtml=(items, empty=false)=>{
@@ -1600,7 +1601,7 @@ for (const trek of trekProjects) {
         '<p><strong>Da:</strong> '+escape(trek.metrics.publishedStart)+
         ' · <strong>A:</strong> '+escape(trek.metrics.publishedEnd)+'</p>':'')+
       (trek.stageScope?'<p class="sub">Ambito delle tappe censite: '+escape(trek.stageScope)+'</p>':'')+
-      '<p><a class="cta" href="'+escape(appLink('#atlante/trekking/'+trek.slug))+'">APRI L’ATLANTE INTERATTIVO ↗</a></p>'+
+      '<p><a class="cta" href="'+escape(appLink('#atlante/trekking/'+trek.slug))+'">APRI L’ATLANTE INTERATTIVO '+SEO_ARROW+'</a></p>'+
       officialStageHtml+officialVariantsHtml+
       '<section class="cima-seo-body"><h2>Dove dormire: rifugi, bivacchi e località</h2>'+
       '<p>I punti elencati sono citati dalla fonte del trekking. La presenza in elenco non certifica apertura, disponibilità di posti letto o prenotazione: verifica sempre direttamente con il gestore.</p>'+
@@ -1620,10 +1621,10 @@ for (const trek of trekProjects) {
     const relatedVariants=stage.type!=='documented_variant'
       ?variants.filter(v=>v.number===stage.number):[];
     const nav=[
-      ...(prev?[['← Tappa precedente: '+prev.title,trekStageUrl(trek,prev)]]:[]),
+      ...(prev?[['Tappa precedente: '+prev.title,trekStageUrl(trek,prev)]]:[]),
       ...(parent?[['Tappa principale: '+parent.title,trekStageUrl(trek,parent)]]:[]),
       ...relatedVariants.map(v=>['Variante: '+v.variantLabel,trekStageUrl(trek,v)]),
-      ...(next?[['Tappa successiva: '+next.title+' →',trekStageUrl(trek,next)]]:[]),
+      ...(next?[['Tappa successiva: '+next.title,trekStageUrl(trek,next)]]:[]),
     ];
     const kms=typeof stage.reportedDistanceKm==='number'
       ?'<div><dt>Distanza (fonte)</dt><dd>'+stage.reportedDistanceKm+' km</dd></div>':'';
@@ -1654,7 +1655,7 @@ for (const trek of trekProjects) {
         '<div class="cima-seo-eyebrow">CIMA BECCO · '+(stage.type==='documented_variant'?'VARIANTE':'TAPPA')+
         ' '+stage.number+' · '+escape(stage.sourceStageId)+'</div>'+
         '<h1>'+escape(stage.title)+'</h1>'+
-        (stage.from&&stage.to?'<p class="cima-seo-lead">'+escape(stage.from)+' → '+escape(stage.to)+'</p>':'')+
+        (stage.from&&stage.to?'<p class="cima-seo-lead">'+'da '+escape(stage.from)+' a '+escape(stage.to)+'</p>':'')+
         '<p class="cima-seo-lead">'+escape(editorial.description||'')+'</p>'+
         (metrics?'<dl class="cima-seo-details">'+metrics+'</dl>':'')+
         '<section class="cima-seo-body"><h2>Luoghi attraversati</h2>'+

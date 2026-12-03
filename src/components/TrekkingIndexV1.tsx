@@ -1,3 +1,4 @@
+import { AtlasIcon } from './AtlasIcon';
 import { useEffect, useMemo, useState } from 'react';
 import { AtlasShell, IndexResultRow, IndexTemplate, V1Brand, V1Categories, V1FloatingNavigation } from '../cimabecco-v1';
 import { loadTrekkingStageTrack } from '../lib/trekkingStageGeometry';
@@ -98,7 +99,7 @@ export function TrekkingIndexV1({
       className={'cbv1-trek__stage-choice'+(selected?' is-selected':'')}>
       <small>{stage.type==='documented_variant'?'VARIANTE DOCUMENTATA':'TAPPA DI FONTE'} {stage.number}</small>
       <strong>{stage.title}</strong>
-      {stage.from&&stage.to&&<span>{stage.from} → {stage.to}</span>}
+      {stage.from&&stage.to&&<span>{stage.from} <AtlasIcon name="arrow-right" size={14}/> {stage.to}</span>}
       {typeof stage.reportedDistanceKm==='number'&&
         <span>{stage.reportedDistanceKm.toLocaleString('it-IT',{maximumFractionDigits:1})} km · lunghezza dichiarata dalla fonte</span>}
       <div className="cbv1-trek__stage-actions">
@@ -136,13 +137,13 @@ export function TrekkingIndexV1({
               'Mostriamo soltanto la geometria associata a questa tappa; non colleghiamo arbitrariamente segmenti OSM.':
               'Non è possibile disegnare una linea verificata per questa tappa.'}</span>
             {preview.stage.slug&&<a className="cbv1-trek__detail-link"
-              href={stageHref(preview.project,preview.stage)}>Apri scheda tappa ↗</a>}
+              href={stageHref(preview.project,preview.stage)}>Apri scheda tappa <AtlasIcon name="arrow-up-right" size={14}/></a>}
             {(previousStage?.slug||nextStage?.slug)&&
               <nav className="cbv1-trek__stage-links" aria-label="Collegamenti verificati tra tappe">
                 {previousStage?.slug&&<a href={stageHref(preview.project,previousStage)}>
-                  ← Tappa precedente</a>}
+                  <AtlasIcon name="arrow-left" size={14}/> Tappa precedente</a>}
                 {nextStage?.slug&&<a href={stageHref(preview.project,nextStage)}>
-                  Tappa successiva →</a>}
+                  Tappa successiva <AtlasIcon name="arrow-right" size={14}/></a>}
               </nav>}
             <button type="button" onClick={()=>setPreview(null)}>Chiudi anteprima</button>
           </>:
@@ -196,7 +197,7 @@ export function TrekkingIndexV1({
             aria-controls={expandedProject===project.slug?'cbv1-trek-stages-'+project.slug:undefined}
             onClick={()=>setExpandedProject(current=>current===project.slug?null:project.slug)}>
             {expandedProject===project.slug?'Nascondi tappe e varianti':'Apri tappe documentate'}
-            <span aria-hidden="true">{expandedProject===project.slug?' −':' +'}</span>
+            <AtlasIcon name={expandedProject===project.slug?'minus':'plus'} size={16}/>
           </button>}
           {expandedProject===project.slug&&<section id={'cbv1-trek-stages-'+project.slug}
             className="cbv1-trek__stage-picker" aria-label={'Tappe e varianti di '+project.title}>
@@ -213,7 +214,7 @@ export function TrekkingIndexV1({
             </>}
             <a className="cbv1-trek__project-link"
               href={import.meta.env.BASE_URL+'trekking/'+encodeURIComponent(project.slug)+'/'}>
-              Vai al dossier completo del trekking ↗
+              Vai al dossier completo del trekking <AtlasIcon name="arrow-up-right" size={14}/>
             </a>
           </section>}
         </div>;

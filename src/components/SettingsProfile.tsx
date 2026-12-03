@@ -1,3 +1,4 @@
+import { AtlasIcon } from './AtlasIcon';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ApiError, errorText } from '../lib/api';
 import { changeUsername, removeAvatar, uploadAvatar, type AuthUser } from '../lib/auth';
@@ -163,7 +164,7 @@ export function SettingsProfile({ user, draft, onDraft }: Props) {
             setTouched(false);
             setServerError(null);
             setSavedAs(null);
-          }}>🎲 Fatti ribattezzare dal Becco</button>
+          }}><AtlasIcon name="dice" size={16}/> Fatti ribattezzare dal Becco</button>
         </div>
         <p className="ac-preview">
           Preview: <strong>{sample}</strong> · by @{trimmed || user.username}

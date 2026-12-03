@@ -1,3 +1,4 @@
+import { AtlasIcon } from './AtlasIcon';
 import type { AlpineWaterPoint } from '../lib/alpineWater';
 import { potabilityLabel } from '../lib/alpineWater';
 import { waterDisplayName, waterKindLabel } from '../lib/waterPresentation';
@@ -30,7 +31,7 @@ export function WaterNearbyList({points,onSelect,selectedSlug}:{
           <strong>{waterDisplayName(point,index+1)}</strong>
           <small>{waterKindLabel(point.kind)} · {potabilityLabel(point.potable)}{point.seasonal?' · stagionale':''}</small>
         </span>
-        <span className="cb-water-map-action" aria-hidden="true">Mappa ↗</span>
+        <span className="cb-water-map-action" aria-hidden="true">Mappa <AtlasIcon name="arrow-up-right" size={14}/></span>
       </button>)}
     </div>
     <p className="cb-water-caution">Posizione e presenza in OpenStreetMap non garantiscono che l'acqua sia accessibile, disponibile o potabile. Verifica sempre sul posto.</p>

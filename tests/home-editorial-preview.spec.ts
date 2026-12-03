@@ -48,3 +48,13 @@ for(const width of [320,390,1440]){
     expect(await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth)).toBeLessThanOrEqual(2);
   });
 }
+
+
+test('Public atlas links keep human labels while the back symbol is SVG',async({page})=>{
+  await page.goto('/comuni/montorso-vicentino/');
+  const header=page.locator('.cbv1-dossier-shell');
+  await expect(header.getByRole('heading',{name:'Montorso Vicentino',exact:true})).toBeVisible({timeout:30_000});
+  const back=header.getByRole('link',{name:'Esplora i paesi'});
+  await expect(back.locator('svg[data-atlas-icon="arrow-left"]')).toHaveAttribute('aria-hidden','true');
+  await expect(back).not.toContainText('←');
+});

@@ -1,3 +1,4 @@
+import { AtlasIcon } from './AtlasIcon';
 /** Shared M3 photo-space SVG surface used by both G1 editor and legacy draft
  * wrapper. No bitmap modification, no geocoordinates, no external editor code.
  */
@@ -141,9 +142,9 @@ export function ClimbingTopoCanvas({imageUrl,commonsFile,points,overlays=[],crop
   return <section className="cb-topo-v2-canvas" aria-label="Editor topo fotografico">
     <div className="cb-topo-v2-zoom-controls" role="group" aria-label="Zoom fotografia">
       <button type="button" onClick={()=>setZoom(v=>clamp(v*1.25,1,5))}
-        disabled={disabled} aria-label="Ingrandisci fotografia">+</button>
+        disabled={disabled} aria-label="Ingrandisci fotografia"><AtlasIcon name="plus" size={16}/></button>
       <button type="button" onClick={()=>setZoom(v=>clamp(v/1.25,1,5))}
-        disabled={disabled} aria-label="Riduci ingrandimento">−</button>
+        disabled={disabled} aria-label="Riduci ingrandimento"><AtlasIcon name="minus" size={16}/></button>
       <button type="button" onClick={()=>{setZoom(1);setPan({x:0,y:0});}}
         disabled={disabled} aria-label="Ripristina vista fotografia">100%</button>
       <span>{Math.round(zoom*100)}%</span>

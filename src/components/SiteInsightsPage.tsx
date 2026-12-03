@@ -1,3 +1,4 @@
+import { AtlasIcon } from './AtlasIcon';
 import { useEffect, useMemo, useState } from 'react';
 import { SiteFooter, SiteHeader } from './SiteChrome';
 import { localInsights, summarizeInsights } from '../lib/analytics';
@@ -244,7 +245,7 @@ export function SiteInsightsPage(){
               <span>Ritratti: {latestComuni.report?.profilesWithPortrait!=null?nf(Number(latestComuni.report.profilesWithPortrait)):'n.d.'} · Biografie: {latestComuni.report?.profilesWithBiography!=null?nf(Number(latestComuni.report.profilesWithBiography)):'n.d.'}</span>
               <span>Quote territoriali associate: {latestComuni.report?.sourceAltimetryMatched!=null?nf(Number(latestComuni.report.sourceAltimetryMatched)):'n.d.'}</span>
               <span>Fotografie d'epoca aggiunte: {latestComuni.report?.historicPhotosAdded!=null?nf(Number(latestComuni.report.historicPhotosAdded)):'n.d.'}</span>
-              <a href={'https://github.com/MatteoCurro/cima-becco/actions/runs/'+latestComuni.runId} target="_blank" rel="noopener noreferrer">Apri esecuzione GitHub Actions ↗</a>
+              <a href={'https://github.com/MatteoCurro/cima-becco/actions/runs/'+latestComuni.runId} target="_blank" rel="noopener noreferrer">Apri esecuzione GitHub Actions <AtlasIcon name="arrow-up-right" size={14}/></a>
             </div>:<p>Il primo registro degli importatori sarà alimentato dal prossimo rilascio verificato.</p>}
           </section>
         </div>
@@ -258,7 +259,7 @@ export function SiteInsightsPage(){
               return <tr key={e.pipeline+e.runId}>
                 <td>{fmtDate(e.recordedAt)}</td><td>{e.pipeline==='comuni'?'Comuni':'Rifugi / ricoveri'}</td>
                 <td>{source?nf(source.count):'—'}</td><td>{fmtDelta(e.delta?.[sourceId])}</td>
-                <td><a href={'https://github.com/MatteoCurro/cima-becco/actions/runs/'+e.runId} target="_blank" rel="noopener noreferrer">Verifica ↗</a></td>
+                <td><a href={'https://github.com/MatteoCurro/cima-becco/actions/runs/'+e.runId} target="_blank" rel="noopener noreferrer">Verifica <AtlasIcon name="arrow-up-right" size={14}/></a></td>
               </tr>;
             })}</tbody>
           </table></div>:<p>Lo storico degli import parte dal primo workflow instrumentato; nessun andamento precedente è inventato.</p>}

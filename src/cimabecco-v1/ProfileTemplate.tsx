@@ -1,3 +1,4 @@
+import { AtlasIcon } from '../components/AtlasIcon';
 import type { ReactNode } from 'react';
 import { DossierTemplate } from './DossierTemplate';
 import { DossierPageShell } from './DossierPageShell';
@@ -44,7 +45,7 @@ export function ProfileTemplate({
         <strong>{item.name}</strong>
         <small>{item.detail||'Percorso condiviso · dati cartografici non verificati'}</small>
       </a>
-      <span aria-hidden="true">↗</span>
+      <span aria-hidden="true"><AtlasIcon name="arrow-up-right" size={14}/></span>
     </div>)}
   </div>;
   return <DossierPageShell category="routes" stage={stage}

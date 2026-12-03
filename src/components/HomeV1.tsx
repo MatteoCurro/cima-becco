@@ -1,3 +1,4 @@
+import { AtlasIcon } from './AtlasIcon';
 /** Daily territorial editorial on the canonical shell. Real geographic data only. */
 import {useEffect,useMemo,useState} from 'react';
 import {AtlasShell, V1Brand, V1FloatingNavigation} from '../cimabecco-v1';
@@ -106,7 +107,7 @@ export function HomeV1({routes}:{routes:Route[]}){
        <a className="navBtn" href="/#routes">Sentieri</a>
        <span className="navSpacer"/>
        <a className="navIcon" href="/catalogo/" title="Catalogo completo" aria-label="Catalogo completo"><FaIcon name="book-open" size={17}/></a>
-       <a className="navIcon" href="/fonti-e-crediti/" title="Fonti dell'Atlante" aria-label="Fonti dell'Atlante"><FaIcon name="circle-question" size={17}/></a>
+       <a className="navIcon" href="/fonti-e-crediti/" title="Fonti dell'Atlante" aria-label="Fonti dell'Atlante"><AtlasIcon name="info" size={17}/></a>
      </nav>;
  const editorial=<section className="panelView" aria-label="Focus editoriale quotidiano">
          <div className="eyebrow">{date.label.toLocaleUpperCase('it-IT')} · OGNI GIORNO, UNA ZONA DIVERSA</div>
@@ -143,7 +144,7 @@ export function HomeV1({routes}:{routes:Route[]}){
          </div>
        </section>;
  const footer=<div className="sideFooter cb-row cb-align-center cb-justify-between"><span>Dati editoriali Cima Becco · fuso Europe/Rome</span>
-       <a className="footerAction" href="/#import">＋ Importa GPX</a></div>;
+       <a className="footerAction" href="/#import"><AtlasIcon name="plus" size={13}/> Importa GPX</a></div>;
  const stage=<div className="cbv1-home-map" aria-label="Territorio del giorno sulla mappa">
      <AlpineAtlasMap places={NO_PLACES} kind="borgo" presentation="home" naturalPoints={focusPoints}
        routes={focusRoutes} selectedPoint={null}
@@ -170,7 +171,7 @@ export function HomeV1({routes}:{routes:Route[]}){
        <p>Apri la scheda del luogo <FaIcon name="arrow-right" size={14}/></p></a>}
      <div id="mapBottom">
        <div id="weatherChip">
-         <span className="weatherIcon">{weather?.label==='Neve'?'❄':weather?.label==='Pioggia'?'☂':'☀'}</span>
+         <span className="weatherIcon"><AtlasIcon name={weather?.label==='Neve'?'snow':weather?.label==='Pioggia'?'rain':'sun'} size={24}/></span>
          <div className="weatherCopy"><span className="weatherLabel">METEO · CENTRO DELLA CAMERA</span>
            <strong id="weatherValue">{weather?Math.round(weather.temp)+'° · '+weather.label:
              weatherError?'Servizio non disponibile':'In aggiornamento'}</strong>
