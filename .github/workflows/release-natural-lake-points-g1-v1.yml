@@ -3,6 +3,8 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - data/snapshots/natural-lake-wikimedia-point-g1.json
+      - public/data/atlas/natural-lake-points-g1-v1.json
       - scripts/publish_natural_lake_points_g1_v1.py
       - tests/test_publish_natural_lake_points_g1_v1.py
       - src/lib/naturalLakePointsG1.ts
