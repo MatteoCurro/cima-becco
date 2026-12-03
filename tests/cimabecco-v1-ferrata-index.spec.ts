@@ -147,8 +147,7 @@ test.describe('CimaBecco V1 · un solo indice ferrate per G2 verificati e G0 Cor
       const detail=page.waitForNavigation();
       await link.click();
       expect((await detail)?.status()).toBe(200);
-      await expect(page).toHaveURL(new RegExp(canonical+'
-));
+      await expect(page).toHaveURL(canonical);
       await expect(page.locator('.cbv1-dossier-shell h1')).toBeVisible();
     });
   }

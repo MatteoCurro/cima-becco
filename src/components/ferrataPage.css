@@ -54,6 +54,10 @@
 .cb-ferrata-index-controls .cb-ferrata-filters--v1 label { min-width:0; overflow-wrap:anywhere; }
 .cb-ferrata-index-controls .cb-ferrata-osm-source-toggle {
   margin:0; width:100%; min-height:44px; border-radius:0;
+  border:1px solid var(--cbv1-green); background:transparent; color:var(--cbv1-green);
+}
+.cb-ferrata-index-controls .cb-ferrata-osm-source-toggle[aria-pressed="true"] {
+  background:var(--cbv1-green); color:#fff;
 }
 .cb-ferrata-map-preview { max-width:min(310px,calc(100% - 24px)); }
 .cb-ferrata-map-preview :is(strong,small) { display:block; overflow-wrap:anywhere; }
