@@ -88,14 +88,14 @@ function ClimbingRouteRow({row,links,focus,onFocus,done,busy,signedIn,onToggle,o
     onMouseEnter={()=>onFocus(row.id)} onMouseLeave={()=>onFocus(null)}
     onFocusCapture={()=>onFocus(row.id)} onBlurCapture={()=>onFocus(null)}>
     <a href={links.byRecord.get(row.id)?.path||'/falesie/'}>{row.name}</a>
-    <div className="cb-climb-route-row-meta">
+    <div className="cb-climb-route-row-meta cb-row cb-align-center cb-wrap">
       {row.lengthReportedM!=null&&<span title="Lunghezza dichiarata"><FaIcon name="route" size={13}/>{row.lengthReportedM} m</span>}
       {row.boltsCountReported!=null&&<span title="Spit dichiarati, non rinvii consigliati"><FaIcon name="bolt" size={13}/>{row.boltsCountReported}</span>}
       <Grade value={row.gradeReported} scale={row.gradeSystemReported} displayScale={displayScale}/>
       <CompletionPeople count={people}/>
-      <ClimbingTickButton routeName={row.name} done={done} busy={busy}
-        signedIn={signedIn} onToggle={onToggle} onSignIn={onSignIn}/>
     </div>
+    <ClimbingTickButton routeName={row.name} done={done} busy={busy}
+      signedIn={signedIn} onToggle={onToggle} onSignIn={onSignIn}/>
   </li>;
 }
 function Histogram({routes}:{routes:CuratedClimbingRow[]}){
@@ -436,8 +436,8 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
   // V1 e classic condividono esattamente lo stesso stage e corpo dati.
   // Cambia solo il contenitore: uno split responsive, nessun editor duplicato.
   const dossierStage=(
-    <div className="cb-climb-map-column" id="cb-climb-map" ref={sidebarRef}>
-        {photoTopos.length>0&&<div className="cb-climb-sidebar-header">
+    <div className={'cb-climb-map-column'+(showPhotoTopos?'':' cb-climb-map-column--map')} id="cb-climb-map" ref={sidebarRef}>
+        {showPhotoTopos&&<div className="cb-climb-sidebar-header">
           <span className="cb-climb-label">FALESIA / VIE SULLA ROCCIA</span>
           <strong>{fmt(photoRouteCount)} linee tracciate sulle fotografie</strong>
           <p>Esplora le fotografie della parete e seleziona un tracciato per vedere la via corrispondente. Ogni linea è abbinata alla sua immagine originale.</p>
@@ -452,8 +452,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
           </div>:
           <section id="cb-climb-map-panel" role={coordinatePicking?'status':undefined}
             className="cb-climb-map-frame" aria-label="Mappa satellitare della falesia">
-            <span className="cb-climb-label">{coordinatePicking?'SCEGLI UNA POSIZIONE':'ATLANTE / VISTA DAL SATELLITE'}</span>
-            <h2>La parete, dall'alto.</h2>
+            {coordinatePicking&&<span className="cb-climb-label">SCEGLI UNA POSIZIONE</span>}
             {mapSelection?<AlpineAtlasMap places={NO_DETAIL_PLACES} kind="borgo"
               selectedPoint={mapSelection} naturalPoints={mapped}
               contextualPoints={contextualPoints} illustrativeRegions={sectorZones}
@@ -473,20 +472,9 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
                 const url=links.byRecord.get(p.slug)?.path;if(url)window.location.assign(url);}}
               initialBasemap="satellite" highlightedNaturalSlug={mapHovered}
               onNaturalHover={slug=>setHovered(slug&&byId.has(slug)?slug:null)}
-              caption={'Punti documentati di '+selected.name} height="min(58vh, 630px)"/>:
+              caption={'Punti documentati di '+selected.name} height="100%"/>:
               <p>Posizione geografica non ancora verificata.</p>}
-            <p className="cb-climb-map-note">
-              {siteApproaches.length?
-                <>In turchese tratteggiato: {siteApproaches.length} accessi geometrici
-                  documentati da OSM, senza garanzia di percorribilità o apertura attuale. </>:
-                <>Nessuna geometria d'accesso espressamente verificata per questa falesia. </>}
-              {geoPoints.length>0?
-              <>Sono visibili {fmt(geoPoints.length)} punti di vie da nodi OSM riconciliati; le aree colorate dei settori sono indicative e non delimitano la parete. </>:
-              <>Non sono ancora disponibili coordinate individuali verificate per le vie di questa scheda. </>}
-              Le coordinate community revisionate sono distinte dai punti OSM accertati. Mostriamo solo coordinate con provenienza:
-              {selected.kind==='route'?' il segnaposto indica la falesia, non l’attacco della via.':
-                ' il punto del sito non equivale alla posizione di ogni via.'}
-              {' '}Settori e vie senza coordinate individuali si consultano attraverso elenco e topo fotografici.</p>
+
           </section>}
       </div>
   );
@@ -512,11 +500,9 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
           !heroImageBroken&&heroPhoto?'Foto-topo Commons · crediti nella galleria':
           'ILLUSTRAZIONE VETTORIALE · CIMA BECCO'}</small>
       </div>
-      <div className="cb-climb-dossier-hero">
-          <DossierTemplate eyebrow={dossierEyebrow} title={selected.name}
-            summary={editorial} metrics={dossierMetrics}
-            actions={dossierActions} sections={[]}/>
-        </div>
+      <DossierTemplate eyebrow={dossierEyebrow} title={selected.name}
+        summary={editorial} metrics={dossierMetrics}
+        actions={dossierActions} sections={[]}/>
       <DetailJumpNav items={[
         {id:'cb-climb-facts',label:'Dati'},
         ...(selected.kind!=='route'&&routes.length?[{id:'cb-climb-distribution',label:'Difficoltà'},
@@ -526,6 +512,21 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
       ]}/>
       <section className="cb-climb-detail-section" id="cb-climb-facts">
         <DetailSectionHeading kicker="INFORMAZIONI TECNICHE" title={selected.kind==='route'?'Scheda tecnica della via':'La parete, in breve'}/>
+        <details className="cb-climb-map-provenance">
+          <summary>Coordinate, accessi e fonti cartografiche</summary>
+          <p className="cb-climb-map-note">
+              {siteApproaches.length?
+                <>In turchese tratteggiato: {siteApproaches.length} accessi geometrici
+                  documentati da OSM, senza garanzia di percorribilità o apertura attuale. </>:
+                <>Nessuna geometria d'accesso espressamente verificata per questa falesia. </>}
+              {geoPoints.length>0?
+              <>Sono visibili {fmt(geoPoints.length)} punti di vie da nodi OSM riconciliati; le aree colorate dei settori sono indicative e non delimitano la parete. </>:
+              <>Non sono ancora disponibili coordinate individuali verificate per le vie di questa scheda. </>}
+              Le coordinate community revisionate sono distinte dai punti OSM accertati. Mostriamo solo coordinate con provenienza:
+              {selected.kind==='route'?' il segnaposto indica la falesia, non l’attacco della via.':
+                ' il punto del sito non equivale alla posizione di ogni via.'}
+              {' '}Settori e vie senza coordinate individuali si consultano attraverso elenco e topo fotografici.</p>
+        </details>
          <label className="cb-climb-route-search">Visualizza i gradi nella scala
            <select aria-label="Scala dei gradi da visualizzare" value={displayScale??'source'}
              onChange={event=>setDisplayScale(event.target.value==='source'?null:
@@ -699,7 +700,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
         {' '}<a href="/fonti-e-crediti/">Fonti e crediti</a>.</p>
   </>);
   return <div className="cb-climb-dossier-g1">
-    <DossierPageShell category="falesie" scrollStage backHref="/falesie/" backLabel="Tutte le falesie"
+    <DossierPageShell category="falesie" scrollStage={showPhotoTopos} backHref="/falesie/" backLabel="Tutte le falesie"
         stage={dossierStage} stageLabel={'Mappa e topo di '+selected.name}
         railLabel={'Dossier e vie di '+selected.name}>
         {dossierContent}

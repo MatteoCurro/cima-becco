@@ -93,14 +93,14 @@
 
 
 /* Moduli editoriali e bacheca, identici per ciascun verticale. */
-.cbv1-dossier__header { padding-bottom: 28px; }
+.cbv1-dossier__header { display: flex; flex-direction: column; align-items: stretch; width: 100%; min-width: 0; padding-bottom: var(--cb-space-6); }
 .cbv1-dossier__eyebrow { font: 850 11px/1.3 var(--cbv1-font-body); letter-spacing: .075em; text-transform: uppercase; color: var(--cbv1-green-soft); }
 .cbv1-dossier__identity { gap: var(--cb-space-3); }
 .cbv1-dossier__intro { min-width: 0; flex: 1 1 auto; }
 .cbv1-dossier__title { color:var(--cbv1-text); font:900 clamp(42px,12vw,66px)/.98 var(--cbv1-font-display); overflow-wrap: anywhere; letter-spacing:-.086em;margin:15px 0 21px; }
 /* Shared dossier typography also wins over the older category-specific hero styles. */
 .cbv1-dossier__identity-media { flex: 0 0 min(27%,130px); }
-.cbv1-dossier__metrics, .cbv1-dossier__actions { margin-top: 20px; }
+.cbv1-dossier__metrics, .cbv1-dossier__actions { width: 100%; min-width: 0; margin-top: var(--cb-space-4); }
 .cbv1-dossier__section { padding: 28px 0; border-top: 1px solid var(--cbv1-line); }
 .cbv1-dossier__section h2 { font: 900 clamp(27px,2.4vw,48px)/.99 var(--cbv1-font-display); margin: 12px 0 18px; letter-spacing: -.035em; overflow-wrap: anywhere; }
 .cbv1-dossier__section-body { min-width: 0; line-height: 1.5; overflow-wrap: break-word; }
@@ -985,14 +985,13 @@ html.cb-cimabecco-v1 .exploreOverlay .cbv1-global-search .searchbar{width:100%;m
 @media(max-width:375px){.cbv1-shell{--cbv1-gutter:17px}.cbv1-rail__body{padding-block:20px 42px}.cbv1-index__title{font-size:clamp(44px,11.2vw,58px)}}
 
 /* Demo 00 — one geographic/editorial hero and shared dossier primitives. */
-.cbv1-dossier__header{min-width:0}
 .cbv1-dossier__eyebrow > *{color:inherit;background:transparent;border:0;padding:0;box-shadow:none;font:inherit;letter-spacing:inherit}
 .cbv1-dossier__intro-content{min-width:0}
 .cbv1-dossier__media{margin:25px 0 0;min-width:0}
 .cbv1-dossier__media :is(.cb-location-hero-media,.cb-refuge-hero-media){margin:0;width:100%;min-width:0;order:0}
 .cbv1-dossier__media :is(.cb-location-hero-media,.cb-refuge-hero-media) figcaption{padding:0}
 .cbv1-dossier__media img{max-width:100%}
-html.cb-cimabecco-v1 .cbv1-metrics.cb-detail-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr));gap:15px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:21px 0;margin:20px 0;background:none;box-shadow:none;border-radius:0}
+html.cb-cimabecco-v1 .cbv1-metrics.cb-detail-metrics{display:grid;width:100%;min-width:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr));gap:15px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:21px 0;margin:20px 0;background:none;box-shadow:none;border-radius:0}
 html.cb-cimabecco-v1 .cbv1-metrics .cbv1-metric.cb-detail-metric{min-width:0;border:0;padding:0;margin:0;background:none;box-shadow:none;border-radius:0}
 html.cb-cimabecco-v1 .cbv1-metrics .cbv1-metric strong{display:block;color:var(--ink);font:900 clamp(21px,2.2vw,34px)/1.08 var(--head);letter-spacing:-.05em;overflow-wrap:anywhere}
 html.cb-cimabecco-v1 .cbv1-metrics .cbv1-metric span{display:block;font:750 11px/1.35 var(--body);color:var(--muted);margin-top:7px}
@@ -1089,6 +1088,10 @@ html.cb-cimabecco-v1 .modal-root{z-index:1300}
 @media (max-width: 730px) {
   .cb-location-body { display: block; }
   .cb-location-sidebar { position: relative; height: clamp(340px,62dvh,620px); }
-  .cbv1-stage:has(> .cbv1-stage__expand) .cb-map-context { top: 62px; }
+  .cbv1-stage__expand { width: 44px; padding: 0; justify-content: center; }
+  .cbv1-stage__expand-label { display: none; }
+  .cbv1-stage .cb-map-context { top: 108px; left: 10px; max-width: calc(100% - 20px); }
+  .cbv1-stage .cb-map-layer-switches { bottom: 40px; left: 10px; max-width: calc(100% - 64px); }
+  .cbv1-stage .cb-map-layer-switches button { min-height: 36px; padding: 6px 9px; }
   .cb-venue-hero-media :is(.venue-detail-hero,.venue-detail-empty-photo) { height: clamp(205px,53vw,315px); }
 }

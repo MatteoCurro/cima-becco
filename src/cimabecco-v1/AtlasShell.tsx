@@ -1,5 +1,6 @@
 import { useId, useState, type ReactNode } from 'react';
 import './cimabecco-v1.css';
+import { ExternalLinkIcon } from '../components/icons';
 
 /** Solo struttura visiva. URL, menu, mappe, ricerca e dati restano nei controller. */
 export type AtlasShellLayout = 'index' | 'balanced';
@@ -57,8 +58,8 @@ export function AtlasShell({
       <section className="cbv1-stage" aria-label={stageLabel}>
         <div id={stageId} className="cbv1-stage__media">{stage}</div>
         {expandStage && <button type="button" className="cbv1-stage__expand" aria-controls={stageId}
-          aria-expanded={stageExpanded} onClick={() => setStageExpanded(value => !value)}>
-          {stageExpanded ? 'Riduci vista' : 'Espandi vista'} <span aria-hidden="true">{stageExpanded ? '↙' : '↗'}</span>
+          aria-expanded={stageExpanded} aria-label={stageExpanded ? 'Riduci vista' : 'Espandi vista'} title={stageExpanded ? 'Riduci vista' : 'Espandi vista'} onClick={() => setStageExpanded(value => !value)}>
+          <span className="cbv1-stage__expand-label">{stageExpanded ? 'Riduci vista' : 'Espandi vista'}</span><span aria-hidden="true" style={stageExpanded?{transform:'rotate(180deg)'}:undefined}><ExternalLinkIcon size={20}/></span>
         </button>}
         <div className="cbv1-stage__navigation">{floatingNavigation}</div>
         {stageControls && <div className="cbv1-stage__controls">{stageControls}</div>}

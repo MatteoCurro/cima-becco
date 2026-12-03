@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { ExternalLinkIcon } from '../components/icons';
 import './cimabecco-v1.css';
 
 /** Le sezioni sono renderate dagli adapter di dominio; il tema non legge API. */
@@ -63,7 +64,7 @@ export function DossierTemplate({
           {related.map((link) => (
             <a key={link.id} href={link.href}>
               <span><strong>{link.label}</strong>{link.description && <small>{link.description}</small>}</span>
-              <span aria-hidden="true">↗</span>
+              <ExternalLinkIcon size={18}/>
             </a>
           ))}
         </nav>

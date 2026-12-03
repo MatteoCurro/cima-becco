@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { ExternalLinkIcon } from '../components/icons';
 
 /** Riga editoriale universale: falesie, sentieri, rifugi, CAI e futuri cataloghi. */
 export type IndexResultRowProps = {
@@ -36,7 +37,7 @@ export function IndexResultRow({
       </div>}
       {media && mediaCaption && <figcaption>{mediaCaption}</figcaption>}
     </figure>
-    <span className="cbv1-row__arrow" aria-hidden="true">{href ? '↗' : '◎'}</span>
+    <span className="cbv1-row__arrow" aria-hidden="true">{href ? <ExternalLinkIcon size={20}/> : '◎'}</span>
   </>;
   const className='cbv1-row cb-row cb-align-start'+(highlighted?' is-highlighted':'');
   const handlers={
