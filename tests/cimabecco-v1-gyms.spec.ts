@@ -1,0 +1,26 @@
+import { expect,test } from '@playwright/test';
+
+test('Palestre direct index lists real entries and filters consistently', async ({page}) => {
+  await page.setViewportSize({width:390,height:844});
+  const response = await page.goto('/palestre/');
+  expect(response?.ok()).toBe(true);
+  await expect(page.getByRole('heading',{name:'PALESTRE.'})).toBeVisible();
+  await page.getByLabel('Cerca palestra o città').fill('cagliari');
+  await expect(page.getByRole('link',{name:/Double Dyno/})).toBeVisible();
+  await expect(page.getByRole('link',{name:/Arena Boulder/})).toHaveCount(0);
+  await page.getByRole('link',{name:/Double Dyno/}).click();
+  await expect(page).toHaveURL(/\/palestre\/double-dyno-cagliari\/$/);
+  await expect(page.getByRole('heading',{name:'Double Dyno'})).toBeVisible();
+  await expect(page.getByText('Via del Timo 21, 09134 Cagliari')).toBeVisible();
+  await expect(page.getByText('La posizione sulla mappa non è ancora verificata.',{exact:false})).toBeVisible();
+  await expect(page.locator('meta[name=robots]')).toHaveAttribute('content','noindex,follow');
+});
+
+test('coordinate-bearing dossier has a cited pin, direct URL and no horizontal overflow', async ({page}) => {
+  await page.setViewportSize({width:1440,height:950});
+  const response = await page.goto('/palestre/arena-boulder-arco/');
+  expect(response?.ok()).toBe(true);
+  await expect(page.getByRole('heading',{name:'Arena Boulder'})).toBeVisible();
+  await expect(page.getByRole('link',{name:'Posizione su OpenStreetMap'})).toHaveAttribute('href','https://www.openstreetmap.org/node/14253640801');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(1440);
+});

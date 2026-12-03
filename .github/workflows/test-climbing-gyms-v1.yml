@@ -1,0 +1,30 @@
+name: Validate climbing gyms V1
+on:
+  pull_request:
+    paths:
+      - .github/workflows/test-climbing-gyms-v1.yml
+      - src/components/GymsPage.tsx
+      - public/data/atlas/climbing-gyms-v1.json
+      - scripts/climbing_gyms_v1.mjs
+      - scripts/test_climbing_gyms_v1.mjs
+      - tests/cimabecco-v1-gyms.spec.ts
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gyms:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: node --test scripts/test_climbing_gyms_v1.mjs
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npx playwright test tests/cimabecco-v1-gyms.spec.ts --project=chromium --project=webkit
+        env:
+          CB_HOME_PREVIEW: '1'
