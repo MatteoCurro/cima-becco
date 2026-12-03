@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AtlasShell, IndexResultRow, IndexTemplate, OrganizationTemplate, V1Brand, V1Categories, V1FloatingNavigation } from '../cimabecco-v1';
+import { CloseIcon, ExternalLinkIcon, LocationArrowIcon, MapIcon } from './icons';
+import './GymsPage.scss';
 import { AlpineAtlasMap, type NaturalMapPoint } from './AlpineAtlasMap';
 
 type Discipline = 'climbing' | 'boulder' | 'lead' | 'top-rope' | 'speed';
@@ -48,45 +50,67 @@ function gymMapPoint(gym: Gym): NaturalMapPoint[] {
 function GymDossier({ gym }: { gym: Gym }) {
   const photo = allowedMedia(gym, 'photo');
   const logo = allowedMedia(gym, 'logo');
+  const [photoFailed, setPhotoFailed] = useState(false);
+  const [stageView, setStageView] = useState<'photo' | 'map'>(photo ? 'photo' : 'map');
+  const official = [gym.website, gym.sources[0]].find(url => url?.startsWith('https://'));
+  const position = gym.position;
+  const mapLink = position?.source ?? 'https://www.openstreetmap.org/search?query=' + encodeURIComponent(gym.address);
+  const heightLabel = gym.height?.kind === 'tower' ? 'Altezza della torre' : gym.height?.kind === 'boulder' ? 'Altezza pareti boulder' : 'Altezza delle pareti';
   const facts = [
-    ['Indirizzo', gym.address], ['Regione', gym.region], ['Discipline', gym.disciplines.map(x => DISCIPLINES[x]).join(', ')],
-    ...(gym.height ? [[gym.height.kind === 'tower' ? 'Altezza della torre' : gym.height.kind === 'boulder' ? 'Altezza pareti boulder dichiarata' : 'Altezza delle pareti dichiarata', gym.height.metres.toLocaleString('it-IT') + ' m']] : []),
+    ['Indirizzo', gym.address], ['Discipline', gym.disciplines.map(x => DISCIPLINES[x]).join(', ')],
+    ...(gym.height ? [[heightLabel, gym.height.metres.toLocaleString('it-IT') + ' m']] : []),
   ];
-  const map = gym.position && <div className="cbv1-explore__map">
+  const map = position && <div className="cbv1-explore__map" aria-label="Mappa della palestra" role="region">
     <AlpineAtlasMap places={[]} kind="borgo" naturalPoints={gymMapPoint(gym)} fitNaturalPoints
       presentation="detail" initialBasemap="topo" pitch={0} height="100%" />
   </div>;
+  const stage = (photo || position) && <div className="cbv1-gym-stage">
+    {photo && stageView === 'photo' ? <figure className="cbv1-org__photo" aria-label={'Foto di ' + gym.name}>
+      {photoFailed ? <div className="cbv1-gym-stage__media-error">
+        <p>La foto non si è caricata.</p>
+        <a href={photo.source} rel="noopener noreferrer">Apri la foto d’archivio <ExternalLinkIcon size={16}/></a>
+      </div> : <img src={photo.url} alt={gym.name} decoding="async" onError={() => setPhotoFailed(true)} />}
+      <figcaption>{mediaCredit(photo)}</figcaption>
+    </figure> : map}
+    {photo && position && <div className="cbv1-gym-stage__controls" role="group" aria-label="Vista della palestra">
+      <button type="button" aria-pressed={stageView === 'photo'} onClick={() => setStageView('photo')}>Foto</button>
+      <button type="button" aria-pressed={stageView === 'map'} onClick={() => setStageView('map')}><MapIcon size={16}/> Mappa</button>
+    </div>}
+  </div>;
   return <OrganizationTemplate
-    kind="gym" title={gym.name} summary={gym.description}
+    kind="gym" title={gym.name} summary={<><span className="cbv1-gym__location">{gym.city}, {gym.region}</span><p>{gym.description}</p></>}
     logo={logo && mediaImage(logo, 'Logo di ' + gym.name)}
-    actions={<a href={gym.sources[0]} rel="noopener noreferrer">Sito ufficiale</a>}
-    mediaStage={photo ? <figure className="cbv1-org__photo">{mediaImage(photo, gym.name)}<figcaption>{mediaCredit(photo)}</figcaption></figure> : map || undefined}
-    indexHref={INDEX} indexLabel="Tutte le palestre" board={[]}
+    actions={<div className="cbv1-gym__actions">
+      {official && <a href={official} rel="noopener noreferrer">Sito ufficiale <ExternalLinkIcon size={16}/></a>}
+      <a href={mapLink} rel="noopener noreferrer" aria-label={position ? 'Apri sulla mappa (OpenStreetMap)' : 'Cerca indirizzo su OpenStreetMap'}>
+        <LocationArrowIcon size={16}/> {position ? 'Apri sulla mappa' : 'Cerca indirizzo'}
+      </a>
+    </div>}
+    mediaStage={stage || <div className="cbv1-org__stage-fallback cbv1-gym-stage--empty">
+      <span className="cbv1-org__stage-label">PALESTRE / {gym.region}</span>
+      <p>La posizione sulla mappa non è ancora verificata.</p>
+    </div>}
+    indexHref={INDEX} indexLabel="Tutte le palestre" board={[]} hideEmptyBoard
     sections={[
       { id: 'struttura', title: 'LA STRUTTURA.', content: <dl className="cbv1-org__facts">
-        {facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+        {facts.map(([label, value]) => <div className="cbv1-org__fact" key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
       </dl> },
       { id: 'orari', title: 'ORARI DI APERTURA.', content: gym.openingHours ? <>
-        <dl className="cbv1-org__facts">{gym.openingHours.week.map(row => <div key={row.day}>
+        <dl className="cbv1-org__facts">{gym.openingHours.week.map(row => <div className="cbv1-org__fact" key={row.day + (row.season?.join('-') ?? '')}>
           <dt>{DAY_LABELS[row.day]}{row.season ? ' (' + MONTH_LABELS[row.season[0]-1] + '–' + MONTH_LABELS[row.season[1]-1] + ')' : ''}</dt>
           <dd>{row.intervals.length ? row.intervals.map(period => period.opens + '–' + period.closes).join(' · ') : 'Chiuso'}</dd>
         </div>)}</dl>
-        <p>Orario locale, verificato il {gym.openingHours.checkedOn.split('-').reverse().join('/')}. Per festività, eccezioni, corsi e primo accesso verifica sul sito del gestore.</p>
-        <a href={gym.openingHours.source} rel="noopener noreferrer">Fonte ufficiale degli orari</a>
-      </> : <p>Orari non confermati. <a href={gym.sources[0]} rel="noopener noreferrer">Verifica sul sito del gestore</a>.</p> },
-      { id: 'contatti', title: 'CONTATTI.', content: <ul>
-        <li><a href={gym.sources[0]} rel="noopener noreferrer">Informazioni ufficiali</a></li>
-        {gym.phone && <li><a href={'tel:' + gym.phone}>{gym.phone}</a></li>}
-        {gym.email && <li><a href={'mailto:' + gym.email}>{gym.email}</a></li>}
-        <li>{gym.position ? <a href={gym.position.source} rel="noopener noreferrer">Posizione su OpenStreetMap</a> :
-          <a href={'https://www.openstreetmap.org/search?query=' + encodeURIComponent(gym.address)} rel="noopener noreferrer">Cerca l’indirizzo su OpenStreetMap</a>}</li>
-      </ul> },
+        <p>Orario locale. Per festività, corsi e primo accesso, consulta il gestore.</p>
+      </> : <p>Orari non disponibili. Consulta il gestore prima della visita.</p> },
+      ...(gym.phone || gym.email ? [{ id: 'contatti', title: 'CONTATTI.', content: <div className="cbv1-org__links cbv1-gym__contacts">
+        {gym.phone && <a href={'tel:' + gym.phone}>{gym.phone}</a>}
+        {gym.email && <a href={'mailto:' + gym.email}>{gym.email}</a>}
+      </div> }] : []),
     ]}
-    sourceLinks={<><p>Fonti della scheda · verificate il {gym.verifiedOn.split('-').reverse().join('/')}. Per orari e prezzi aggiornati consulta il gestore.</p>
-      <ul>{gym.sources.map((link, index) => <li key={link}><a href={link} rel="noopener noreferrer">Fonte ufficiale {index + 1}</a></li>)}</ul>
+    sourceLinks={(logo || position) && <>
       {logo && <p>Logo: {mediaCredit(logo)}</p>}
-      {photo && <p>Foto: {mediaCredit(photo)}</p>}
-      {gym.position && <p>Posizione: © <a href="https://www.openstreetmap.org/copyright">contributori OpenStreetMap</a> · {gym.position.license}</p>}</>}
+      {position && <p>Posizione: © <a href="https://www.openstreetmap.org/copyright">contributori OpenStreetMap</a> · {position.license}</p>}
+    </>}
   />;
 }
 
@@ -120,7 +144,7 @@ export function GymsPage() {
   const points = useMemo(() => filtered.flatMap(gymMapPoint), [filtered]);
   const selectedGym = filtered.find(x => x.slug === selected);
   const detail = gyms?.find(x => x.slug === slug);
-  if (detail) return <GymDossier gym={detail} />;
+  if (detail) return <GymDossier key={detail.id} gym={detail} />;
   if (slug) return <main className="cbv1-index">
     <p role="status">{loadError ? 'Impossibile caricare il catalogo.' : gyms ? 'Palestra non trovata.' : 'Caricamento della scheda…'}</p>
     <a href={INDEX}>Tutte le palestre</a>
@@ -130,7 +154,7 @@ export function GymsPage() {
     <AlpineAtlasMap places={[]} kind="borgo" naturalPoints={points} fitNaturalPoints presentation="index" height="100%"
       initialBasemap="topo" highlightedNaturalSlug={selectedGym?.slug} onNaturalSelect={p => setSelected(p.slug)} />
     {selectedGym && <aside className="cbv1-explore__preview" aria-label={'Palestra selezionata: ' + selectedGym.name}>
-      <button type="button" className="cbv1-explore__preview-close" aria-label="Chiudi anteprima" onClick={() => setSelected(null)}>×</button>
+      <button type="button" className="cbv1-explore__preview-close" aria-label="Chiudi anteprima" onClick={() => setSelected(null)}><CloseIcon size={18}/></button>
       <strong>{selectedGym.name}</strong><a href={href(selectedGym)}>Apri scheda</a>
     </aside>}
   </div> : <div className="cbv1-org__stage-fallback"><strong>POSIZIONI DOCUMENTATE.</strong><p>Nessun punto verificato per i risultati attuali.</p></div>;

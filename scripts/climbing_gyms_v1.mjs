@@ -80,7 +80,7 @@ export function writeClimbingGymPages({file,site,page,escape,crumbs}) {
     const openingHtml=hours?'<h2>Orari di apertura</h2><ul class="list">'+hours.week.map(row=>
       '<li>'+DAY_LABELS[row.day]+(row.season?' ('+MONTH_LABELS[row.season[0]-1]+'–'+MONTH_LABELS[row.season[1]-1]+')':'')+
       ': '+(row.intervals.length?row.intervals.map(period=>period.opens+'–'+period.closes).join(' · '):'Chiuso')+'</li>').join('')+
-      '</ul><p>Orario locale. <a href="'+escape(hours.source)+'">Fonte ufficiale degli orari e delle eccezioni</a>.</p>':'';
+      '</ul><p>Orario locale. Per festività, corsi e primo accesso, consulta il gestore.</p>':'';
 
     page({
       path:'palestre/'+e.slug+'/', title:e.name+' · '+e.city+' · Cima Becco',
@@ -96,7 +96,7 @@ export function writeClimbingGymPages({file,site,page,escape,crumbs}) {
           '</a> · <a href="'+escape(photo.licenseUrl)+'">'+escape(photo.license)+'</a></figcaption></figure>':'')+
         '<p>'+escape(e.description)+'</p><p>'+escape(e.address)+'</p><p>'+
         escape(e.disciplines.map(k => LABELS[k]).join(' · '))+'</p>'+
-        '<p><a href="'+escape(e.sources[0])+'" rel="noopener noreferrer">Fonte ufficiale</a></p>'+
+        '<p><a href="'+escape(e.sources[0])+'" rel="noopener noreferrer">Sito ufficiale</a></p>'+
         openingHtml+
         (e.position?'<p>Posizione: © <a href="https://www.openstreetmap.org/copyright">contributori OpenStreetMap</a>.</p>':''),
     });
