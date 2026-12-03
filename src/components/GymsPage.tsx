@@ -50,6 +50,7 @@ function gymMapPoint(gym: Gym): NaturalMapPoint[] {
 function GymDossier({ gym }: { gym: Gym }) {
   const photo = allowedMedia(gym, 'photo');
   const logo = allowedMedia(gym, 'logo');
+  const [photoFailed, setPhotoFailed] = useState(false);
   const [stageView, setStageView] = useState<'photo' | 'map'>(photo ? 'photo' : 'map');
   const official = [gym.website, gym.sources[0]].find(url => url?.startsWith('https://'));
   const position = gym.position;
@@ -65,7 +66,11 @@ function GymDossier({ gym }: { gym: Gym }) {
   </div>;
   const stage = (photo || position) && <div className="cbv1-gym-stage">
     {photo && stageView === 'photo' ? <figure className="cbv1-org__photo" aria-label={'Foto di ' + gym.name}>
-      {mediaImage(photo, gym.name)}<figcaption>{mediaCredit(photo)}</figcaption>
+      {photoFailed ? <div className="cbv1-gym-stage__media-error">
+        <p>La foto non si è caricata.</p>
+        <a href={photo.source} rel="noopener noreferrer">Apri la foto d’archivio <ExternalLinkIcon size={16}/></a>
+      </div> : <img src={photo.url} alt={gym.name} decoding="async" onError={() => setPhotoFailed(true)} />}
+      <figcaption>{mediaCredit(photo)}</figcaption>
     </figure> : map}
     {photo && position && <div className="cbv1-gym-stage__controls" role="group" aria-label="Vista della palestra">
       <button type="button" aria-pressed={stageView === 'photo'} onClick={() => setStageView('photo')}>Foto</button>
@@ -78,10 +83,13 @@ function GymDossier({ gym }: { gym: Gym }) {
     actions={<div className="cbv1-gym__actions">
       {official && <a href={official} rel="noopener noreferrer">Sito ufficiale <ExternalLinkIcon size={16}/></a>}
       <a href={mapLink} rel="noopener noreferrer" aria-label={position ? 'Posizione su OpenStreetMap' : 'Cerca l’indirizzo su OpenStreetMap'}>
-        <LocationArrowIcon size={16}/> {position ? 'Indicazioni' : 'Cerca indirizzo'}
+        <LocationArrowIcon size={16}/> {position ? 'Apri sulla mappa' : 'Cerca indirizzo'}
       </a>
     </div>}
-    mediaStage={stage || undefined}
+    mediaStage={stage || <div className="cbv1-org__stage-fallback cbv1-gym-stage--empty">
+      <span className="cbv1-org__stage-label">PALESTRE / {gym.region}</span>
+      <p>La posizione sulla mappa non è ancora verificata.</p>
+    </div>}
     indexHref={INDEX} indexLabel="Tutte le palestre" board={[]} hideEmptyBoard
     sections={[
       { id: 'struttura', title: 'LA STRUTTURA.', content: <dl className="cbv1-org__facts">

@@ -13,6 +13,7 @@ test('Palestre direct index lists real entries and filters consistently', async 
   await expect(page.getByRole('heading',{name:'Double Dyno'})).toBeVisible();
   await expect(page.getByText('Via del Timo 21, 09134 Cagliari')).toBeVisible();
   await expect(page.getByText('La posizione sulla mappa non è ancora verificata.',{exact:false})).toBeVisible();
+  expect((await page.locator('.cbv1-stage').boundingBox())?.height).toBeLessThan(200);
   await expect(page.getByRole('link',{name:'Cerca l’indirizzo su OpenStreetMap'})).toHaveAttribute('href',/openstreetmap\.org\/search\?query=Via%20del%20Timo/);
   await expect(page.getByRole('link',{name:'Sito ufficiale'})).toHaveCount(1);
   await expect(page.getByText('Fonti della scheda',{exact:false})).toHaveCount(0);
@@ -52,4 +53,12 @@ test('public gym opening hours identify closure and seasonal limits', async ({pa
   await expect(page.getByText('Chiuso',{exact:true})).toHaveCount(2);
   await page.goto('/palestre/b-side-torino/');
   await expect(page.getByText('Sabato (ottobre–maggio)',{exact:true})).toBeVisible();
+});
+
+test('blocked archival image gives a useful labelled fallback without losing credits', async ({page}) => {
+  await page.route(/thumb\.wikimedia\.org/, route => route.abort());
+  await page.goto('/palestre/salewa-cube-bolzano-sud/');
+  await expect(page.getByText('La foto non si è caricata.')).toBeVisible();
+  await expect(page.getByRole('link',{name:'Apri la foto d’archivio'})).toHaveAttribute('href',/commons\.wikimedia\.org\/wiki\/File:/);
+  await expect(page.getByRole('link',{name:'CC BY-SA 3.0'})).toBeVisible();
 });

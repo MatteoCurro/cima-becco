@@ -18,3 +18,20 @@
 .cbv1-gym__actions a:first-child { background: var(--cbv1-green); color: white; }
 .cbv1-gym__actions a:hover { outline: 1px solid currentColor; }
 .cbv1-gym__contacts a { overflow-wrap: anywhere; }
+
+.cbv1-gym-stage__media-error {
+  display: grid; align-content: center; justify-items: center;
+  height: 100%; padding: 20px; color: white; text-align: center;
+}
+.cbv1-gym-stage__media-error a,
+.cbv1-gym-stage .cbv1-org__photo figcaption a { color: white; }
+.cbv1-gym-stage__media-error a { display: inline-flex; gap: 8px; align-items: center; }
+.cbv1-gym-stage--empty .cbv1-org__stage-label { margin-bottom: 0; }
+.cbv1-gym-stage--empty p { margin-top: 8px; }
+.cbv1-dossier__header:has(.cbv1-gym__location) { align-items: stretch; }
+.cbv1-dossier__header:has(.cbv1-gym__location) > .cbv1-dossier__eyebrow { text-align: start; }
+.cbv1-dossier__header:has(.cbv1-gym__location) .cbv1-dossier__summary { margin-bottom: 8px; }
+@media (max-width: 730px) {
+  .cbv1-stage:has(.cbv1-gym-stage--empty) { height: 158px; }
+  .cbv1-stage:has(.cbv1-gym-stage--empty) .cbv1-stage__expand { display: none; }
+}
