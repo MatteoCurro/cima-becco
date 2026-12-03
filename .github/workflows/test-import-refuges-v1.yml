@@ -4,6 +4,10 @@ on:
   pull_request:
     paths:
       - scripts/import_refuges_v1.py
+      - scripts/audit_refuges_pilot_drift_v1.py
+      - tests/test_audit_refuges_pilot_drift_v1.py
+      - docs/RIFUGI_PILOTA_OSM_QA.md
+      - public/data/alpine-places.json
       - scripts/import_cai_refuges_v1.py
       - tests/test_import_cai_refuges_v1.py
       - scripts/publish_refuges_v1.py
@@ -68,6 +72,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_assemble_refuges_release_v1.py' -v
       - name: Test offline dei contratti
         run: python -m unittest discover -s tests -p 'test_import_refuges_v1.py' -v
+      - name: Regressioni su identità, nuove strutture, tipi e licenze OSM
+        run: python -m unittest discover -s tests -p 'test_audit_refuges_pilot_drift_v1.py' -v
       - name: Contratto metadati per tutte le tipologie
         run: |
           python -m unittest discover -s tests -p 'test_metadata_spec_coverage_v1.py' -v
@@ -94,28 +100,51 @@ jobs:
           python scripts/import_refuges_v1.py --strict
           find build/import-refuges-v1 -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/refuges-after.txt
           diff -u /tmp/refuges-before.txt /tmp/refuges-after.txt
-      - name: Smoke test snapshot OSM, quarantena e licenze (non una release)
+      - name: Materializza lo snapshot pilota storico immutabile
+        shell: bash
+        env:
+          REFUGE_PILOT_COMMIT: 2b414ce79535197f8b034d6a9a0f7ee28833b7c1
+          REFUGE_PILOT_BLOB: f7ae7a4aed32da4136b43b323723ff7689af0534
         run: |
-          # This offline pilot imports the 359 OSM shelters in the committed
-          # legacy alpine-places snapshot. Keep the *production publisher*
-          # default floor of 400 untouched: a staging-only smoke test cannot
-          # manufacture another 41 source records. Reject any regression from
-          # the established 359-record pilot baseline instead.
+          set -euo pipefail
+          # Fetch only the exact Git object from this repository, never a live OSM feed.
+          git fetch --depth=1 --no-tags --filter=blob:none origin "$REFUGE_PILOT_COMMIT"
+          test "$(git rev-parse "$REFUGE_PILOT_COMMIT:public/data/alpine-places.json")" = "$REFUGE_PILOT_BLOB"
+          pilot="$RUNNER_TEMP/refuges-pilot-source"
+          mkdir -p "$pilot/public/data"
+          # Keep current ancillary data available without copying or writing to the checkout.
+          cp -as "$PWD/public/data/." "$pilot/public/data/"
+          rm "$pilot/public/data/alpine-places.json"
+          git show "$REFUGE_PILOT_COMMIT:public/data/alpine-places.json" > "$pilot/public/data/alpine-places.json"
+          test "$(git hash-object "$pilot/public/data/alpine-places.json")" = "$REFUGE_PILOT_BLOB"
+      - name: Smoke test storico OSM, quarantena e licenze (non una release)
+        run: |
+          python scripts/import_refuges_v1.py --root "$RUNNER_TEMP/refuges-pilot-source" --out-dir build/import-refuges-pilot-v1 --strict
           python - <<'PY'
           import json
           from pathlib import Path
-          report = json.loads(Path('build/import-refuges-v1/report.json').read_text())
-          assert report['refuges'] >= 359, "Regressione del dataset OSM pilota"
+          report = json.loads(Path('build/import-refuges-pilot-v1/report.json').read_text())
+          assert report['refuges'] == 359, "Lo snapshot immutabile non riproduce i 359 rifugi pilota"
           PY
-          python scripts/publish_refuges_v1.py --source-dir build/import-refuges-v1 --dist-dir build/release-smoke --min-records 359
+          python scripts/publish_refuges_v1.py --source-dir build/import-refuges-pilot-v1 --dist-dir build/release-smoke --report-dir build/release-pilot-report --min-records 359
           python - <<'PY'
           import json
           from pathlib import Path
           data = json.loads(Path('build/release-smoke/data/atlas/refuges-v1.json').read_text())
           assert len(data['entities']) >= 359 - max(3, 359 // 20), "Quarantena OSM oltre il limite consentito"
           assert all(not entity['quality']['seoIndexable'] for entity in data['entities'])
+          assert "ODbL-1.0" in json.dumps(data), "Attribuzione ODbL assente"
           print('OSM staging publisher', len(data['entities']), 'records; production threshold remains 400')
           PY
+      - name: Controlla copertura, transizioni e qualità dello snapshot OSM corrente
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/audit_refuges_pilot_drift_v1.py \
+            --baseline "$RUNNER_TEMP/refuges-pilot-source/public/data/alpine-places.json" \
+            --current public/data/alpine-places.json \
+            --staging build/import-refuges-v1 \
+            | tee build/import-refuges-v1/source-drift-audit.json
       - name: Replay opzionale del campione CAI già esaminato nella PR 8
         shell: bash
         env:

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { writeClimbingGymPages } from './climbing_gyms_v1.mjs';
 /* global process, console */
 /**
  * Pages search engines and AI assistants can read.
@@ -53,7 +54,7 @@ if (!existsSync(DIST)) {
   process.exit(1);
 }
 // Start from the app alone, so a second run does not count its own pages.
-for (const dir of ['place', 'country', 'route', 'cime', 'passi', 'laghi', 'ferrate', 'falesie', 'sezioni-cai']) rmSync(join(DIST, dir), { recursive: true, force: true });
+for (const dir of ['place', 'country', 'route', 'cime', 'passi', 'laghi', 'ferrate', 'falesie', 'sezioni-cai', 'palestre']) rmSync(join(DIST, dir), { recursive: true, force: true });
 
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const venues = readJson(join(DATA, 'venues.json')).venues;
@@ -512,6 +513,9 @@ ${routesHere.length ? `<h2>GPX routes here</h2><ul class="list">${routesHere.map
 <p><a class="cta" href="${appLink(`#venue/${slug}`)}">Open ${escape(name)} on the map</a></p>`,
   });
 }
+
+// Gym pilots have working direct Pages routes, but stay out of sitemaps until editorial review.
+writeClimbingGymPages({file:join(DATA,'atlas','climbing-gyms-v1.json'),site:SITE,page,escape,crumbs});
 
 // Render CAI organizations after page() is defined.
 const caiG2=e=>e.quality?.gate==='G2'&&e.quality.seoIndexable===true&&
