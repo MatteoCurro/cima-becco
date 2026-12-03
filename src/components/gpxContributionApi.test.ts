@@ -5,6 +5,7 @@ const proposal:GpxProposal={
   title:'Escursione di prova',description:'Dalla partenza si segue la traccia esistente.',
   kind:'hike',allowDeviceElevation:false,sharePublicly:false,track:{
     points:[[11.90,46.50,100],[11.91,46.51,102],[11.92,46.52,110],[11.93,46.53,120]],
+    elevations:[100,102,null,120],
     times:[1700000000000,1700000002000,1700000012000,1700000022000],
     segments:[{startIndex:0,endIndexExclusive:2,trackIndex:0},{startIndex:2,endIndexExclusive:4,trackIndex:0}],
   },

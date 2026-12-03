@@ -33,8 +33,10 @@ export async function getGpxCapability(): Promise<GpxCapability> {
 export function prepareGpxProposal(proposal:GpxProposal, max: Pick<GpxCapability,'max_points'|'max_segments'|'max_payload_bytes'>) {
   const p_segments=proposal.track.segments.flatMap(seg=>{
     if(seg.endIndexExclusive-seg.startIndex<2)return [];
-    return [proposal.track.points.slice(seg.startIndex,seg.endIndexExclusive).map(([lng,lat,elevation])=>
-      proposal.allowDeviceElevation&&Number.isFinite(elevation)&&elevation!==0 ? [lng,lat,elevation] : [lng,lat])];
+    return [proposal.track.points.slice(seg.startIndex,seg.endIndexExclusive).map(([lng,lat],i)=>{
+      const elevation=proposal.track.elevations?.[seg.startIndex+i];
+      return proposal.allowDeviceElevation&&elevation!=null&&Number.isFinite(elevation) ? [lng,lat,elevation] : [lng,lat];
+    })];
   });
   const pointCount=p_segments.reduce((count,seg)=>count+seg.length,0);
   if(p_segments.length===0)throw Error('La traccia non contiene tratti continui da inviare.');

@@ -3,7 +3,7 @@ import { nearestPhotoTrackPoint, type PhotoTrackPoint } from '../lib/gpxPhoto';
 import type { ParsedGpx } from '../lib/gpx';
 import { CheckIcon, LocationArrowIcon } from './icons';
 
-export type PhotoTrack = Pick<ParsedGpx, 'points' | 'times' | 'segments'>;
+export type PhotoTrack = Pick<ParsedGpx, 'points' | 'times' | 'segments' | 'elevations' | 'sourceQuality'>;
 const W = 640, H = 260, INSET = 24;
 const n = Math.PI / 180;
 

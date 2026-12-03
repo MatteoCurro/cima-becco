@@ -1,4 +1,5 @@
 import { useId, useMemo, useRef, useState } from 'react';
+import { assessGpxReview } from '../lib/gpxReview';
 import { parseGpx } from '../lib/gpx';
 import { cumulativeDistances, computeGain, totalDistanceM } from '../lib/elevation';
 import type { LoadedGpx } from './GpxDropzone';
@@ -12,8 +13,8 @@ import type { GpxProposal, GpxReceipt } from './gpxContributionApi';
 export const GPX_ACTIVITIES = { hike: 'Escursionismo', trail: 'Trail running', ferrata: 'Via ferrata' } as const;
 
 export function retainedPhotoTrack(loaded: LoadedGpx, keep: [number, number] | null): PhotoTrack {
-  const { points, times, segments } = parseGpx(loaded.originalGpx);
-  if (!keep || points.length < 2) return { points, times, segments };
+  const { points, times, segments, elevations, sourceQuality } = parseGpx(loaded.originalGpx);
+  if (!keep || points.length < 2) return { points, times, segments, elevations, sourceQuality };
   const dist = cumulativeDistances(points);
   const end = dist.at(-1) || 1;
   const previewDistances = cumulativeDistances(loaded.points);
@@ -32,7 +33,7 @@ export function retainedPhotoTrack(loaded: LoadedGpx, keep: [number, number] | n
   }
   const startIndex=exactIndex(start,keep[0]), stopIndex=exactIndex(finish,keep[1])+1;
   if(startIndex<0||stopIndex<=startIndex)return {points:[],times:[],segments:[]};
-  return { points:points.slice(startIndex,stopIndex), times:times.slice(startIndex,stopIndex),
+  return { points:points.slice(startIndex,stopIndex), times:times.slice(startIndex,stopIndex), elevations:elevations?.slice(startIndex,stopIndex), sourceQuality,
     segments:segments.flatMap(segment=>{
       const first=Math.max(segment.startIndex,startIndex), last=Math.min(segment.endIndexExclusive,stopIndex);
       return last-first>=2 ? [{startIndex:first-startIndex,endIndexExclusive:last-startIndex,trackIndex:segment.trackIndex}] : [];
@@ -81,12 +82,14 @@ export function GpxContributionForm({loaded,keep,photoEnabled=false,draft,onDraf
     for(const segment of track.segments){
       const ps=track.points.slice(segment.startIndex,segment.endIndexExclusive);
       distance+=totalDistanceM(ps);
-      if(loaded.deviceElevation&&ps.every(p=>Number.isFinite(p[2])&&p[2]!==0))gain+=computeGain(ps).gainM;
+      const measured=track.elevations?.slice(segment.startIndex,segment.endIndexExclusive);
+      if(measured?.every(e=>e!=null))gain+=computeGain(ps).gainM;
     }
-    const showGain=loaded.deviceElevation&&track.segments.length>0&&track.segments.every(seg=>
-      track.points.slice(seg.startIndex,seg.endIndexExclusive).every(p=>Number.isFinite(p[2])&&p[2]!==0));
+    const showGain=track.segments.length>0&&track.segments.every(seg=>
+      track.elevations?.slice(seg.startIndex,seg.endIndexExclusive).every(e=>e!=null));
     return {distance,gain: showGain ? gain : null};
-  },[track,loaded.deviceElevation]);
+  },[track]);
+  const advisory=useMemo(()=>assessGpxReview(track.segments.map(seg=>track.points.slice(seg.startIndex,seg.endIndexExclusive)),kind,track.sourceQuality),[track,kind]);
   const validTrack=track.segments.some(seg=>seg.endIndexExclusive-seg.startIndex>=2)&&summary.distance>0;
   async function addPhoto(file:File){
     if(processing.current)return;
@@ -140,6 +143,8 @@ export function GpxContributionForm({loaded,keep,photoEnabled=false,draft,onDraf
       {validTrack ? <p className="cb-gpx-contribute__stats">Distanza {units.distance(summary.distance)}
         {summary.gain!=null ? <> · Dislivello positivo {units.height(summary.gain)}</> : null}
       </p> : <p role="alert">Conserva almeno due punti distinti dello stesso tratto prima di inviare.</p>}
+      {advisory.reasons.length>0 && <p>La geometria selezionata presenta possibili anomalie. Puoi tornare al ritaglio o inviarla per il controllo.</p>}
+      {advisory.discardedPointsWarning && <p>Il file contiene diversi punti non leggibili. Controlla che il tratto conservato sia quello voluto.</p>}
       {photoEnabled && <details>
         <summary>Aggiungi una foto (facoltativo)</summary>
         <label htmlFor={id+'-photo'}>Foto JPEG, PNG o WebP fino a 10 MB</label>

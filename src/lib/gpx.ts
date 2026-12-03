@@ -19,6 +19,10 @@ export interface ParsedGpx {
   /** Epoch ms per point (aligned with `points`), null where the file has no time. */
   times: (number | null)[];
   /** Contiguous ranges, never crossing another track, segment, or invalid point. */
+  /** Real elevation, or null when absent; the existing points tuple retains its display fallback. */
+  elevations?: (number | null)[];
+  /** Original track/route point counts, for local import-quality guidance only. */
+  sourceQuality?: { invalidTrackPoints: number; totalTrackPoints: number };
   segments: { startIndex: number; endIndexExclusive: number; trackIndex: number; isRecorded?: boolean }[];
 }
 
@@ -57,17 +61,19 @@ export function parseGpx(xml: string): ParsedGpx {
   const children = (parent: Element | undefined, name: string) =>
     Array.from(parent?.children ?? []).filter(e => e.localName === name && e.namespaceURI === ns);
   const read = (parent: Element | undefined, name: string) => children(parent, name)[0]?.textContent?.trim() || null;
-  const point = (node: Element): RoutePoint | null => {
+  const point = (node: Element): [number, number, number | null] | null => {
     const rawLat = node.getAttribute('lat')?.trim(), rawLng = node.getAttribute('lon')?.trim();
     if (!rawLat || !rawLng || !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(rawLat) || !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(rawLng)) return null;
     const lat = Number(rawLat), lng = Number(rawLng);
     if (!Number.isFinite(lat) || Math.abs(lat) > 90 || !Number.isFinite(lng) || Math.abs(lng) > 180) return null;
-    const ele = Number(read(node, 'ele'));
-    return [lng, lat, Number.isFinite(ele) ? ele : 0];
+    const rawEle = read(node, 'ele');
+    const ele = rawEle == null ? NaN : Number(rawEle);
+    return [lng, lat, Number.isFinite(ele) ? ele : null];
   };
 
   const points: RoutePoint[] = [], times: (number | null)[] = [], segments: ParsedGpx['segments'] = [];
-  let visited = 0;
+  const elevations: (number | null)[] = [];
+  let visited = 0, invalidTrackPoints = 0;
   function collect(nodes: Element[], trackIndex: number, recordedTrack: boolean) {
     let startIndex = points.length;
     const close = () => {
@@ -77,8 +83,10 @@ export function parseGpx(xml: string): ParsedGpx {
     for (const node of nodes) {
       if (++visited > MAX_POINTS) throw new GpxParseError('Troppi punti nel GPX.');
       const parsed = point(node);
-      if (!parsed) { close(); continue; }
-      points.push(parsed);
+      if (!parsed) { invalidTrackPoints++; close(); continue; }
+      const [lng, lat, elevation] = parsed;
+      points.push([lng, lat, elevation ?? 0]);
+      elevations.push(elevation);
       times.push(parseGpxInstant(read(node, 'time') ?? ''));
     }
     close();
@@ -88,6 +96,7 @@ export function parseGpx(xml: string): ParsedGpx {
   if (points.length === 0) routes.forEach((route, i) => collect(children(route, 'rtept'), i, false));
   if (points.length === 0) throw new GpxParseError('No track or route points found in that GPX.');
 
+  const sourceQuality = { invalidTrackPoints, totalTrackPoints: visited };
   const waypoints = children(root, 'wpt').flatMap(node => {
     if (++visited > MAX_POINTS) throw new GpxParseError('Troppi punti nel GPX.');
     const parsed = point(node);
@@ -97,7 +106,7 @@ export function parseGpx(xml: string): ParsedGpx {
   const name = read(tracks[0], 'name') ?? read(metadata, 'name') ?? read(routes[0], 'name') ?? read(root, 'name');
   const firstTime = times.find((t): t is number => t != null) ?? parseGpxInstant(read(metadata, 'time') ?? '');
   const startedAt = firstTime == null ? null : new Date(firstTime).toISOString();
-  return { name, points, waypoints, startedAt, times, segments };
+  return { name, points, waypoints, startedAt, times, segments, elevations, sourceQuality };
 }
 
 /**
