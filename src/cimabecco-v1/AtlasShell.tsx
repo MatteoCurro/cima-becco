@@ -40,8 +40,8 @@ export function AtlasShell({
   const stageId = useId();
   return (
     <div className={['cbv1-shell', `cbv1-shell--${layout}`, expandStage && stageExpanded ? 'cbv1-shell--stage-expanded' : '', className].filter(Boolean).join(' ')}>
-      <section className="cbv1-rail" aria-label={railLabel}>
-        <div className="cbv1-rail__brand">{brand}</div>
+      <section className="cbv1-rail cb-column" aria-label={railLabel}>
+        <div className="cbv1-rail__brand cb-row cb-align-center cb-justify-between cb-gap-3">{brand}</div>
         <div className="cbv1-rail__categories">{categories}</div>
         {/* Filters occupy real space ABOVE the list scroller. A sticky filter
             inside this scroller overlapped the first row when Playwright or
