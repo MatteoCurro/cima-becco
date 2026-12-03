@@ -11789,6 +11789,294 @@
       "position": null,
       "media": [],
       "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0215",
+      "slug": "spluga-climbing-campodolcino",
+      "name": "Spluga Climbing",
+      "city": "Campodolcino",
+      "region": "Lombardia",
+      "address": "Via Giavere 4",
+      "phone": "+393389283229",
+      "email": "splugaclimbing@gmail.com",
+      "sources": [
+        "https://www.splugaclimbing.it/hub-arrampicata/",
+        "https://www.splugaclimbing.it/aperture/"
+      ],
+      "disciplines": [
+        "lead"
+      ],
+      "description": "Parete da primo alta 18 metri nella palestra comunale di Campodolcino, con vie per più livelli. La palestra partecipa a un circuito di ingressi con Boulder Factory.",
+      "height": {
+        "metres": 18,
+        "kind": "wall",
+        "source": "https://www.splugaclimbing.it/hub-arrampicata/"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.splugaclimbing.it/hub-arrampicata/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "20:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "20:00",
+                "closes": "23:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0216",
+      "slug": "boulder-factory-prata-camportaccio",
+      "name": "Boulder Factory",
+      "city": "Prata Camportaccio",
+      "region": "Lombardia",
+      "address": "Via Sandro Pertini 9",
+      "phone": "+39034332789",
+      "email": null,
+      "sources": [
+        "https://www.splugaclimbing.it/hub-arrampicata/",
+        "https://www.boulderinglist.com/gyms/boulder-factory-prata-camportaccio"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Sala boulder a Prata Camportaccio con MoonBoard e blocchi ritracciati regolarmente. Condivide il circuito di ingressi con la palestra di arrampicata in corda di Campodolcino.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.splugaclimbing.it/hub-arrampicata/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "07:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "09:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "07:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "09:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "07:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "09:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "sun",
+            "intervals": [
+              {
+                "opens": "09:00",
+                "closes": "13:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0217",
+      "slug": "mad-factory-pellezzano",
+      "name": "MAD Factory · Boulder",
+      "city": "Pellezzano",
+      "region": "Campania",
+      "address": "Via Carlo De Iuliis 1",
+      "phone": "+393281578520",
+      "email": null,
+      "sources": [
+        "https://mad-factory.it/services/",
+        "https://mad-factory.it/",
+        "https://www.cylex-italia.it/pellezzano/mad-factory-15596512.html"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Sala boulder del centro multidisciplinare MAD Factory a Pellezzano, con parete attrezzata per l'arrampicata indoor senza corda. I corsi di arrampicata hanno disponibilità proprie.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0218",
+      "slug": "great-gym-climbing-marcianise",
+      "name": "Great Gym Active · Arrampicata",
+      "city": "Marcianise",
+      "region": "Campania",
+      "address": "Strada Provinciale 336 km 20,600",
+      "phone": "+390823581069",
+      "email": "info@greatgym.it",
+      "sources": [
+        "https://www.greatgym.it/corsi/discipline/?d=Arrampicata+Libera+Assistita",
+        "https://greatgym.it/chisiamo/",
+        "https://greatgym.it/images/MOG-e-codice-di-condotta-CNPI.pdf#page=2"
+      ],
+      "disciplines": [
+        "boulder",
+        "climbing"
+      ],
+      "description": "Struttura di arrampicata del Great Gym Active di Marcianise, con due torri in corda di 10 metri e una zona boulder di 4 metri. Il centro distingue i turni assistiti dai corsi.",
+      "height": {
+        "metres": 10,
+        "kind": "tower",
+        "source": "https://www.greatgym.it/corsi/discipline/?d=Arrampicata+Libera+Assistita"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.greatgym.it/corsi/discipline/?d=Arrampicata+Libera+Assistita",
+        "week": [
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "20:30",
+                "closes": "22:15"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "20:30",
+                "closes": "22:15"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0219",
+      "slug": "gradozero-castrovillari",
+      "name": "GradoZero",
+      "city": "Castrovillari",
+      "region": "Calabria",
+      "address": "Via degli Achei 17",
+      "phone": null,
+      "email": "gradozero2019@gmail.com",
+      "sources": [
+        "https://arciserviziocivile.it/spazi-attivi-2026-scopri-piu",
+        "https://csvcosenza.it/castrovillari-grado-zero-inaugura-spazio-arrampicata/",
+        "https://www.uisp.it/calabria/pagina/climbclean-arrampicare-pulendo-la-citt-gradozero-asd"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Sala boulder indoor a Castrovillari, sede operativa dell'associazione GradoZero. Ospita attività didattiche e allenamenti su blocchi, distinti dalle uscite in falesia.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0220",
+      "slug": "palabcc-arrampicata-carate-brianza",
+      "name": "PalaBCC · Palestra di arrampicata CAI",
+      "city": "Carate Brianza",
+      "region": "Lombardia",
+      "address": "Via Tommaso Grossi 12",
+      "phone": null,
+      "email": "palabcc-climb@caicaratebrianza.it",
+      "sources": [
+        "https://caicaratebrianza.it/palabcc-palestra-di-arrampicata",
+        "https://caicaratebrianza.it/attivita/parete-di-arrampicata-palbcc",
+        "https://www.comune.caratebrianza.mb.it/it/news/1933872"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Parete comunale di arrampicata sportiva al PalaBCC di Carate Brianza, gestita dal CAI. Il calendario distingue le aperture al pubblico dalle fasce riservate alle associazioni.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0221",
+      "slug": "chiodo-fisso-tolmezzo",
+      "name": "Chiodo Fisso Climbing",
+      "city": "Tolmezzo",
+      "region": "Friuli-Venezia Giulia",
+      "address": "Via Officina Elettrica 7",
+      "phone": "+393386768193",
+      "email": "associazionechiodofisso@gmail.com",
+      "sources": [
+        "https://golee.it/clubs/asd-chiodo-fisso",
+        "https://www.thetopo.com/teams/chiodo-fisso-team",
+        "https://www.coni.it/it/registro-societa-sportive/home/registro-2-0/registro_dettaglio.html?id_societa=85213"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Sala boulder al coperto di Tolmezzo, con blocchi rinnovati nel tempo. L'ASD Chiodo Fisso gestisce gli ingressi e mette a disposizione il tesseramento per la pratica indoor.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
     }
   ]
 }
