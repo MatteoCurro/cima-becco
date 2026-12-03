@@ -38,7 +38,7 @@ export function IndexResultRow({
       </div>}
       {media && mediaCaption && <figcaption>{mediaCaption}</figcaption>}
     </figure>
-    <span className="cbv1-row__arrow" aria-hidden="true">{href ? <ExternalLinkIcon size={20}/> : '◎'}</span>
+    <span className="cbv1-row__arrow" aria-hidden="true">{href ? <ExternalLinkIcon size={20}/> : <AtlasIcon name="target" size={20}/>}</span>
   </>;
   const className='cbv1-row cb-row cb-align-start'+(highlighted?' is-highlighted':'');
   const handlers={

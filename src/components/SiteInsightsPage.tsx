@@ -115,7 +115,7 @@ function LocalUsage(){
     </div>
     <p className="cb-insights-note">Lo storico locale è conservato nel browser (localStorage) e non identifica visitatori.</p>
     <button type="button" className="cb-atlas-more" onClick={()=>setSnapshot(summarizeInsights(localInsights()))}>
-      AGGIORNA I DATI LOCALI ↺
+      AGGIORNA I DATI LOCALI <AtlasIcon name="refresh" size={15}/>
     </button>
   </>;
 }
