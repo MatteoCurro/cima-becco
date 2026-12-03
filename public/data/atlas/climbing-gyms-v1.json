@@ -1269,6 +1269,860 @@
       "position": null,
       "media": [],
       "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0030",
+      "slug": "dolomyte-trieste",
+      "name": "Dolomyte Bouldering Gym",
+      "city": "Trieste",
+      "region": "Friuli-Venezia Giulia",
+      "address": "Via Giulia 75/3, 34126 Trieste",
+      "phone": "+393520649186",
+      "email": "info@dolomyteboulder.it",
+      "sources": [
+        "https://www.dolomyteboulder.it/"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Dolomyte è una sala boulder nella Galleria Il Giulia, a Trieste. Traccia nuovi blocchi ogni settimana, offre corsi per imparare la tecnica e noleggia le scarpette.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.dolomyteboulder.it/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "18:00"
+              }
+            ]
+          },
+          {
+            "day": "sun",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "18:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0031",
+      "slug": "vertikale-bressanone",
+      "name": "Vertikale",
+      "city": "Bressanone",
+      "region": "Trentino-Alto Adige",
+      "address": "Am Priel 9, 39042 Bressanone",
+      "phone": "+390472671066",
+      "email": "info@vertikale.it",
+      "sources": [
+        "https://www.vertikale.it/de",
+        "https://alpenverein.it/huetten-hallen-wege/kletterhallen/"
+      ],
+      "disciplines": [
+        "lead",
+        "boulder"
+      ],
+      "description": "Vertikale, a Bressanone, riunisce vie a corda e un settore boulder. Nel centro si possono noleggiare materiali e seguire corsi individuali o per gruppi, anche per bambini.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.vertikale.it/de",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "09:30",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "21:30"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "20:30"
+              }
+            ]
+          },
+          {
+            "day": "sun",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "20:30"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0032",
+      "slug": "gardenaclimb-roncadizza",
+      "name": "Gardenaclimb · Roncadizza",
+      "city": "Ortisei",
+      "region": "Trentino-Alto Adige",
+      "address": "Strada Arnaria 3, 39046 Ortisei",
+      "phone": "+390471797275",
+      "email": "office@gardenaclimb.it",
+      "sources": [
+        "https://www.gardenaclimb.it/",
+        "https://alpenverein.it/huetten-hallen-wege/kletterhallen/"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Le due sale boulder del centro tennis di Roncadizza, a Ortisei, sono collegate fra loro. Le pareti raggiungono 4 metri e i gruppi possono chiedere di riservare una sala.",
+      "height": {
+        "metres": 4,
+        "kind": "boulder",
+        "source": "https://www.gardenaclimb.it/"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0033",
+      "slug": "gardenaclimb-iman",
+      "name": "Gardenaclimb · Centro Iman",
+      "city": "Santa Cristina Valgardena",
+      "region": "Trentino-Alto Adige",
+      "address": "Sport Center Iman, Strada Dursan, 39047 Santa Cristina Valgardena",
+      "phone": "+390471797275",
+      "email": "office@gardenaclimb.it",
+      "sources": [
+        "https://www.gardenaclimb.it/",
+        "https://alpenverein.it/huetten-hallen-wege/kletterhallen/"
+      ],
+      "disciplines": [
+        "climbing",
+        "boulder"
+      ],
+      "description": "Al Centro Iman di Santa Cristina Valgardena si scala su una parete alta fino a 6,5 metri. C’è un’area boulder separata, con una delle pareti strapiombanti a inclinazione regolabile.",
+      "height": {
+        "metres": 6.5,
+        "kind": "wall",
+        "source": "https://www.gardenaclimb.it/"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.gardenaclimb.it/",
+        "week": [
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "20:00",
+                "closes": "22:00"
+              }
+            ],
+            "season": [
+              10,
+              4
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "20:00",
+                "closes": "22:00"
+              }
+            ],
+            "season": [
+              10,
+              4
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0034",
+      "slug": "kubus-sluderno",
+      "name": "Kubus Sluderno",
+      "city": "Sluderno",
+      "region": "Trentino-Alto Adige",
+      "address": "Auenweg 2, 39020 Sluderno",
+      "phone": null,
+      "email": "schluderns@alpenverein.it",
+      "sources": [
+        "https://schluderns.kletterhalle.it/",
+        "https://alpenverein.it/huetten-hallen-wege/kletterhallen/"
+      ],
+      "disciplines": [
+        "climbing",
+        "boulder"
+      ],
+      "description": "Al Kubus di Sluderno si arrampica nella torre indoor e si può fare boulder. La sezione locale dell’Alpenverein organizza corsi di tecnica e assicurazione per chi inizia.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://schluderns.kletterhalle.it/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "18:00",
+                "closes": "20:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "18:00",
+                "closes": "20:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "18:00",
+                "closes": "20:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "18:00",
+                "closes": "20:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": []
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "15:00",
+                "closes": "18:00"
+              }
+            ]
+          },
+          {
+            "day": "sun",
+            "intervals": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0035",
+      "slug": "kletterhalle-martello",
+      "name": "Palestra di arrampicata Val Martello",
+      "city": "Martello",
+      "region": "Trentino-Alto Adige",
+      "address": "Centro sportivo Trattla, 39020 Martello",
+      "phone": "+393357024655",
+      "email": "martell@kletterhalle.it",
+      "sources": [
+        "https://www.klettern-martell.com/",
+        "https://alpenverein.it/huetten-hallen-wege/kletterhallen/"
+      ],
+      "disciplines": [
+        "climbing",
+        "boulder"
+      ],
+      "description": "A Trattla, in Val Martello, la torre di arrampicata è alta circa 16 metri e dispone di due autoassicuratori. La sala boulder offre blocchi di più difficoltà.",
+      "height": {
+        "metres": 16,
+        "kind": "tower",
+        "source": "https://www.klettern-martell.com/"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0036",
+      "slug": "nordic-arena-dobbiaco",
+      "name": "Nordic Arena · Palestra di arrampicata",
+      "city": "Dobbiaco",
+      "region": "Trentino-Alto Adige",
+      "address": "Via Lago 16 (Seeweg), 39034 Dobbiaco",
+      "phone": "+390474972132",
+      "email": "toblach@alpenverein.it",
+      "sources": [
+        "https://www.nordicarena-toblach.it/kletterhalle/",
+        "https://alpenverein.it/huetten-hallen-wege/kletterhallen/"
+      ],
+      "disciplines": [
+        "climbing",
+        "boulder"
+      ],
+      "description": "La palestra indoor della Nordic Arena di Dobbiaco ha vie su pareti alte circa 20 metri, una sala boulder e una Tension Board con prese di legno. Per entrare bisogna registrarsi.",
+      "height": {
+        "metres": 20,
+        "kind": "wall",
+        "source": "https://www.nordicarena-toblach.it/kletterhalle/"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.nordicarena-toblach.it/kletterhalle/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "07:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "07:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "07:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "07:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "07:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "07:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "sun",
+            "intervals": [
+              {
+                "opens": "07:00",
+                "closes": "22:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0037",
+      "slug": "sportarena-san-leonardo",
+      "name": "SportArena Passeier · Arrampicata",
+      "city": "San Leonardo in Passiria",
+      "region": "Trentino-Alto Adige",
+      "address": "Gänsboden 14–16, 39015 San Leonardo in Passiria",
+      "phone": "+393884640596",
+      "email": "info@sportarena.it",
+      "sources": [
+        "https://www.sportarena.it/de/sportangebot/klettern",
+        "https://alpenverein.it/huetten-hallen-wege/kletterhallen/"
+      ],
+      "disciplines": [
+        "climbing",
+        "boulder"
+      ],
+      "description": "Allo SportArena di San Leonardo in Passiria la parete a corda è alta 16 metri e le vie arrivano a 19 metri di sviluppo. Il centro ha anche 130 metri quadrati dedicati al boulder.",
+      "height": {
+        "metres": 16,
+        "kind": "wall",
+        "source": "https://www.sportarena.it/de/sportangebot/klettern"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0038",
+      "slug": "kletterhalle-termeno",
+      "name": "Kletterhalle Tramin",
+      "city": "Termeno sulla Strada del Vino",
+      "region": "Trentino-Alto Adige",
+      "address": "Mindelheimer Straße 12, 39040 Termeno sulla Strada del Vino",
+      "phone": "+393336316483",
+      "email": "tramin@kletterhalle.it",
+      "sources": [
+        "https://tramin.kletterhalle.it/",
+        "https://alpenverein.it/huetten-hallen-wege/kletterhallen/"
+      ],
+      "disciplines": [
+        "lead",
+        "boulder"
+      ],
+      "description": "Nel palazzetto Raiffeisen di Termeno si può scalare da primi di cordata o allenarsi nella sala boulder. L’area a corda conta circa 65 vie e la sala boulder comprende una parete di allenamento.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://tramin.kletterhalle.it/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "18:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "18:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "18:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": []
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "18:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": []
+          },
+          {
+            "day": "sun",
+            "intervals": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0039",
+      "slug": "heliks-brunico",
+      "name": "Heliks",
+      "city": "Brunico",
+      "region": "Trentino-Alto Adige",
+      "address": "Via Josef Ferrari 36, 39031 Brunico",
+      "phone": "+390474055005",
+      "email": "info@heliks.it",
+      "sources": [
+        "https://heliks.it/it/indicazioni-e-orari-di-apertura/",
+        "https://heliks.it/it/la-heliks/",
+        "https://www.comune.brunico.bz.it/it/Vivere_a_Brunico/Luoghi/Tempo_libero_turismo/Palestra_di_arrampicata_e_bouldering_HELIKS",
+        "https://alpenverein.it/huetten-hallen-wege/kletterhallen/"
+      ],
+      "disciplines": [
+        "lead",
+        "boulder"
+      ],
+      "description": "Heliks è il centro di arrampicata della zona scolastica di Brunico. Offre un’area lead, blocchi boulder e lezioni individuali prenotabili con gli istruttori.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://heliks.it/it/indicazioni-e-orari-di-apertura/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "09:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "09:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "09:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "09:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "09:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "09:00",
+                "closes": "20:30"
+              }
+            ]
+          },
+          {
+            "day": "sun",
+            "intervals": [
+              {
+                "opens": "09:00",
+                "closes": "20:30"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0040",
+      "slug": "rockarena-merano",
+      "name": "Rockarena",
+      "city": "Merano",
+      "region": "Trentino-Alto Adige",
+      "address": "Via Palade 74, 39012 Merano",
+      "phone": "+390473234619",
+      "email": "rockarena@kletterhalle.it",
+      "sources": [
+        "https://www.merano-suedtirol.it/it/merano/attivita-relax/sport-tempo-libero/rid-c009cadd922c489eb4fa1738650cb1dd-p-.html",
+        "https://alpenverein.it/huetten-hallen-wege/kletterhallen/"
+      ],
+      "disciplines": [
+        "climbing",
+        "boulder"
+      ],
+      "description": "La Rockarena fa parte del complesso sportivo MeranArena. La palestra offre arrampicata e boulder, con noleggio attrezzatura e corsi AVS per principianti, bambini e adulti.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0041",
+      "slug": "climbing-zoo-longarone",
+      "name": "Climbing Zoo",
+      "city": "Longarone",
+      "region": "Veneto",
+      "address": "Viale Soccorritori del Vajont 8, 32013 Longarone",
+      "phone": "+390437771654",
+      "email": "longarone@sclessinia.it",
+      "sources": [
+        "https://palasportlongarone.it/sport/climbing-zoo-longarone/",
+        "https://www.comune.longarone.bl.it/it/vivere/747505"
+      ],
+      "disciplines": [
+        "lead",
+        "boulder"
+      ],
+      "description": "Al Palasport di Longarone, Climbing Zoo affianca una zona boulder a pareti lead alte fino a 14 metri. Nella sala con corda si trovano placche e un grande strapiombo centrale.",
+      "height": {
+        "metres": 14,
+        "kind": "wall",
+        "source": "https://palasportlongarone.it/sport/climbing-zoo-longarone/"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://palasportlongarone.it/sport/climbing-zoo-longarone/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "09:00",
+                "closes": "21:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "15:00",
+                "closes": "21:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "09:00",
+                "closes": "21:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "15:00",
+                "closes": "21:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "09:00",
+                "closes": "12:30"
+              },
+              {
+                "opens": "15:00",
+                "closes": "21:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "09:00",
+                "closes": "19:00"
+              }
+            ]
+          },
+          {
+            "day": "sun",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "19:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0042",
+      "slug": "vertik-area-dolomiti",
+      "name": "Vertik Area Dolomiti",
+      "city": "San Tomaso Agordino",
+      "region": "Veneto",
+      "address": "Località Al Pian 5, 32020 San Tomaso Agordino",
+      "phone": "+393792899511",
+      "email": "info@vertikareadolomiti.it",
+      "sources": [
+        "https://www.vertikareadolomiti.com/"
+      ],
+      "disciplines": [
+        "lead",
+        "speed"
+      ],
+      "description": "A San Tomaso Agordino, Vertik Area Dolomiti ha una parete speed da 16 metri e settori a corda con placche e strapiombi. Al piano della palestra c’è una sala di allenamento.",
+      "height": {
+        "metres": 16,
+        "kind": "wall",
+        "source": "https://www.vertikareadolomiti.com/"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0043",
+      "slug": "climbing-nives-selva",
+      "name": "Palestra Nives",
+      "city": "Selva di Val Gardena",
+      "region": "Trentino-Alto Adige",
+      "address": "Piazza Nives, 39048 Selva di Val Gardena",
+      "phone": "+390471794133",
+      "email": "info@gardenaguides.it",
+      "sources": [
+        "https://www.climbing-nives.it/index_it.htm",
+        "https://www.valgardena.it/it/indirizzi/dettaglio/base/poi/selva-di-val-gardena/palestra-di-arrampicata-nives/BAFBF9BEFDB5497B9A15A798107758F3/",
+        "https://alpenverein.it/huetten-hallen-wege/kletterhallen/"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "La palestra Nives si trova nell’omonima piazza, nel centro di Selva di Val Gardena. La parete indoor è alta 12 metri e dispone di 25 linee di salita.",
+      "height": {
+        "metres": 12,
+        "kind": "wall",
+        "source": "https://www.valgardena.it/it/indirizzi/dettaglio/base/poi/selva-di-val-gardena/palestra-di-arrampicata-nives/BAFBF9BEFDB5497B9A15A798107758F3/"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
     }
   ]
 }
