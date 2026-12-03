@@ -1,0 +1,78 @@
+name: Exercise Gym public board with Postgres and PostgREST
+on:
+  pull_request:
+    paths:
+      - 'src/components/GymPublicBoard*'
+      - 'src/lib/gymPublicBoard*'
+      - 'tests/sql/cima_org_board_http_fixture.sql'
+      - 'tests/helpers/gym-board-postgrest-proxy.mjs'
+      - '.github/workflows/test-gym-board-postgrest.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-http:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      db:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: local-ci-only
+        options: >-
+          --health-cmd pg_isready --health-interval 5s
+          --health-timeout 4s --health-retries 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 9f4ce6bdcd8b4bb9e7d080e08507dd33f8458955
+          path: .ci-org-board-schema
+          sparse-checkout: |
+            supabase/migrations
+            tests/sql
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Load the exact backend proposal and only ephemeral fixture rows
+        env:
+          DB_CONTAINER: ${{ job.services.db.id }}
+        run: |
+          set -euo pipefail
+          db() { docker exec -i "$DB_CONTAINER" psql -X -U postgres -v ON_ERROR_STOP=1; }
+          db < .ci-org-board-schema/tests/sql/cima_org_ci_bootstrap.sql
+          db < .ci-org-board-schema/supabase/migrations/20261203210600_cima_org_access_v1.sql
+          db < .ci-org-board-schema/supabase/migrations/20261203210601_cima_org_board_v1.sql
+          db < tests/sql/cima_org_board_http_fixture.sql
+          network=$(docker inspect --format '{{range $key, $_ := .NetworkSettings.Networks}}{{$key}}{{end}}' "$DB_CONTAINER")
+          docker run --detach --rm --name cb-test-postgrest --network "$network" --publish 127.0.0.1:39170:3000 \
+            -e PGRST_DB_URI=postgres://cb_test_authenticator:local-test-authenticator-only@db:5432/postgres \
+            -e PGRST_DB_SCHEMAS=public -e PGRST_DB_ANON_ROLE=anon -e PGRST_OPENAPI_MODE=disabled \
+            postgrest/postgrest:v12.2.11
+          for i in {1..30}; do
+            if curl --silent --fail http://127.0.0.1:39170/cima_org_posts?select=id > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          docker logs cb-test-postgrest
+          exit 1
+      - name: Render live published News and Courses and confirm negative cases
+        env:
+          VITE_GYM_BOARD_CI_INTEGRATION: 'true'
+          VITE_SUPABASE_URL: 'http://127.0.0.1:39171'
+          VITE_SUPABASE_KEY: 'test-public-role-only'
+        run: |
+          set -euo pipefail
+          node tests/helpers/gym-board-postgrest-proxy.mjs &
+          proxy=$!
+          trap 'kill "$proxy" 2>/dev/null || true' EXIT
+          for i in {1..20}; do
+            if curl --silent --fail 'http://127.0.0.1:39171/rest/v1/cima_org_posts?select=id' > /dev/null; then break; fi
+            sleep 0.3
+          done
+          curl --silent --fail 'http://127.0.0.1:39171/rest/v1/cima_org_posts?select=id' > /dev/null
+          npx vitest run src/components/GymPublicBoard.integration.test.tsx
+      - name: Stop isolated REST gateway
+        if: always()
+        run: docker stop cb-test-postgrest || true
