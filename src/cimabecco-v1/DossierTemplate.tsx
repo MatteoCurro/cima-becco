@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { ExternalLinkIcon } from '../components/icons';
-import './cimabecco-v1.css';
+import './theme/theme.scss';
 
 /** Le sezioni sono renderate dagli adapter di dominio; il tema non legge API. */
 export type DossierSection = {

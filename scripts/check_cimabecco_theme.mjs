@@ -1,5 +1,5 @@
 /** Fail if an archived theme is reintroduced into the runtime. */
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 const path = name => new URL('../'+name,import.meta.url);
 const read = name => readFileSync(path(name),'utf8');
 const tokens = read('src/cimabecco-v1/theme/_tokens.scss');
@@ -32,3 +32,18 @@ for(const token of ['.cbv1-shell--balanced','.cbv1-dossier-shell','.cbv1-index__
 if(/html\.cb-cimabecco-v1\s*,\s*(?:\/\*[\s\S]*?\*\/\s*)?\.cbv1-shell\s*\{/.test(theme)) throw Error('Shell must never target the document root');
 if(theme.includes('cb-terra-forma')) throw Error('V1 depends on the historical root class');
 console.log('CimaBecco: one root, one theme, shared shell and real home.');
+
+// Reject every stale runtime import before the expensive browser build.
+const retiredImports = /(?:^|\/)(?:cimabecco-v1|tokens|layout|base|styles|design)\.css$/;
+function checkImports(folder) {
+  for (const entry of readdirSync(folder, {withFileTypes:true})) {
+    const child = new URL(entry.name+(entry.isDirectory()?'/':''),folder);
+    if(entry.isDirectory()) { checkImports(child); continue; }
+    if(!/\.[jt]sx?$/.test(entry.name)) continue;
+    const source=readFileSync(child,'utf8');
+    for(const match of source.matchAll(/\bimport\s+(?:[^;'"\n]*?\s+from\s+)?['"]([^'"]+)['"]/g)) {
+      if(match[1].startsWith('.') && retiredImports.test(match[1])) throw Error('Retired CSS import: '+child.pathname+' → '+match[1]);
+    }
+  }
+}
+checkImports(path('src/'));
