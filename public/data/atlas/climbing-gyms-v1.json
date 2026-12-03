@@ -618,29 +618,6 @@
       "verifiedOn": "2026-12-03"
     },
     {
-      "id": "it-gym-0013",
-      "slug": "savanzada-cagliari",
-      "name": "S’Avanzada Climbing",
-      "city": "Cagliari",
-      "region": "Sardegna",
-      "address": "Largo Giuseppe Dessì 1, Cagliari",
-      "phone": null,
-      "email": "savanzadaclimbingcagliari@gmail.com",
-      "sources": [
-        "https://savanzadaclimbing.it/contatti/",
-        "https://savanzadaclimbing.it/"
-      ],
-      "disciplines": [
-        "boulder",
-        "climbing"
-      ],
-      "description": "S’Avanzada Climbing si trova ai Giardini Pubblici di Cagliari, in largo Giuseppe Dessì. La struttura comprende una parete di arrampicata, boulder e spazi per allenarsi.",
-      "height": null,
-      "position": null,
-      "media": [],
-      "verifiedOn": "2026-12-03"
-    },
-    {
       "id": "it-gym-0014",
       "slug": "palaroccia-quarto",
       "name": "Palaroccia Napoli",
@@ -11083,6 +11060,731 @@
         "climbing"
       ],
       "description": "Pareti artificiali al Yuki Club di Monticelli, ad Ascoli Piceno. La struttura ospita attività di arrampicata indoor e corsi; gli orari generali del centro sono distinti da quelli dell'arrampicata.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0197",
+      "slug": "smarano-climbing-predaia",
+      "name": "Smarano Climbing",
+      "city": "Predaia",
+      "region": "Trentino-Alto Adige",
+      "address": "Via Torre, Smarano",
+      "phone": null,
+      "email": "info@smaranoclimbing.it",
+      "sources": [
+        "https://www.smaranoclimbing.it/",
+        "https://www.smaranoclimbing.it/palestra-boulder-lead/"
+      ],
+      "disciplines": [
+        "boulder",
+        "lead"
+      ],
+      "description": "Palestra di Smarano, nel comune di Predaia, con 120 m² di boulder e un settore separato per le vie da primo. Il centro organizza attività per bambini e adulti.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0198",
+      "slug": "biagio-ferrari-castione-della-presolana",
+      "name": "Palestra Biagio Ferrari",
+      "city": "Castione della Presolana",
+      "region": "Lombardia",
+      "address": "Via Prato Loco",
+      "phone": null,
+      "email": null,
+      "sources": [
+        "https://www.visitbergamo.net/oggetto/palestra-di-arrampicata-biagio-ferrari/",
+        "https://www.comune.castione.bg.it/home/vivere/luoghi/Luogo-9.html",
+        "https://visitpresolana.it/attivit%C3%A0/attivita-per-la-famiglia/palestra-di-arrampicata-biagio-ferrari/"
+      ],
+      "disciplines": [
+        "boulder",
+        "climbing"
+      ],
+      "description": "Palestra comunale coperta nel Parco della Montagna di Castione della Presolana, con pareti in corda fino a 11 metri e una sala boulder.",
+      "height": {
+        "metres": 11,
+        "kind": "wall",
+        "source": "https://www.visitbergamo.net/oggetto/palestra-di-arrampicata-biagio-ferrari/"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0199",
+      "slug": "hangar-frascati-roma",
+      "name": "Hangar Frascati Climbing",
+      "city": "Roma",
+      "region": "Lazio",
+      "address": "Via Tuscolana km 15,700",
+      "phone": "+390672632200",
+      "email": null,
+      "sources": [
+        "https://www.hangarfrascati.com/contatti.html",
+        "https://www.hangarfrascati.com/"
+      ],
+      "disciplines": [
+        "boulder",
+        "climbing"
+      ],
+      "description": "Palestra di arrampicata sulla Tuscolana, tra Roma e Frascati, con pareti artificiali e una zona di allenamento. Propone corsi e prime prove su prenotazione.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.hangarfrascati.com/contatti.html",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "10:30",
+                "closes": "19:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0200",
+      "slug": "monkey-island-roma",
+      "name": "Monkey Island Roma",
+      "city": "Roma",
+      "region": "Lazio",
+      "address": "Via Cornelia 493",
+      "phone": "+390692939201",
+      "email": "info@monkeyislandroma.com",
+      "sources": [
+        "https://monkeyislandroma.com/site/"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Sala boulder a Roma nord-ovest con circa 500 m² di pareti, MoonBoard, System Wall e attrezzi per l'allenamento. Offre corsi per bambini e adulti.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://monkeyislandroma.com/site/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "08:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "08:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "08:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "08:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "08:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "09:00",
+                "closes": "20:00"
+              }
+            ]
+          },
+          {
+            "day": "sun",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "19:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0201",
+      "slug": "movimento-verticale-roma",
+      "name": "Movimento Verticale",
+      "city": "Roma",
+      "region": "Lazio",
+      "address": "Via Simone Martini 143",
+      "phone": null,
+      "email": null,
+      "sources": [
+        "https://movimentoverticale.it/instant-check/",
+        "https://movimentoverticale.it/contatti/",
+        "https://movimentoverticale.it/chi-siamo/"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Palestra di arrampicata sportiva a Roma zona EUR, con prove e corsi di più livelli. Le aperture del sabato sono comunicate a parte.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://movimentoverticale.it/instant-check/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "14:00"
+              },
+              {
+                "opens": "17:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "12:00"
+              },
+              {
+                "opens": "17:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "14:00"
+              },
+              {
+                "opens": "17:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "12:00"
+              },
+              {
+                "opens": "17:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "22:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0202",
+      "slug": "rock-dreams-lanciani-roma",
+      "name": "Rock Dreams · Lanciani Club",
+      "city": "Roma",
+      "region": "Lazio",
+      "address": "Via di Pietralata 135",
+      "phone": "+393664450179",
+      "email": "info@rockdreams.it",
+      "sources": [
+        "https://www.lancianiclub.com/wp-content/uploads/2026/03/Lanciani-Club-FAQ.pdf#page=9",
+        "https://www.lancianiclub.com/home-lanciani/",
+        "https://enteract.it/locations/categories/arrampicata-indoor",
+        "https://fasi.web.coninet.it/societ%C3%A0/societa.html?layout=elenco&start=220"
+      ],
+      "disciplines": [
+        "boulder",
+        "climbing"
+      ],
+      "description": "Struttura di arrampicata del Lanciani Club a Pietralata, Roma, con area boulder e corsi gestiti da Rock Dreams separatamente dall'offerta fitness del circolo.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0203",
+      "slug": "free-climbing-palermo",
+      "name": "Free Climbing Palermo",
+      "city": "Palermo",
+      "region": "Sicilia",
+      "address": "Via Andrea Cirrincione 63",
+      "phone": "+393284841629",
+      "email": null,
+      "sources": [
+        "https://activesicily.it/servizi/free-climbing-palermo/"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Palestra boulder dell'associazione Free Climbing Palermo. La sede al coperto è dedicata a blocchi e attività didattiche, distinte dalle uscite su roccia.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0204",
+      "slug": "redrock-ragusa",
+      "name": "REDROCK Climbing School",
+      "city": "Ragusa",
+      "region": "Sicilia",
+      "address": "Via Forlanini 32/36",
+      "phone": "+393518608118",
+      "email": "redrockclimbingschool@gmail.com",
+      "sources": [
+        "https://fasi.web.coninet.it/societ%C3%A0/societa.html?layout=elenco&start=220",
+        "https://bestclimbingwalls.com/climbing-walls/redrock-climbing-school"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Sala boulder a Ragusa per allenamento indoor e formazione dei giovani. La squadra della scuola partecipa a competizioni di arrampicata sportiva.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0205",
+      "slug": "crape-climbing-barcellona-pozzo-di-gotto",
+      "name": "Crape Climbing Gym",
+      "city": "Barcellona Pozzo di Gotto",
+      "region": "Sicilia",
+      "address": "Via Giuseppe Garibaldi 827",
+      "phone": "+393484518255",
+      "email": null,
+      "sources": [
+        "https://crapeclimbers.it/",
+        "https://www.coni.it/it/registro-societa-sportive/home/registro-2-0/RegistroDettaglio.html?id_societa=188370"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Palestra di arrampicata di Barcellona Pozzo di Gotto, con attività per adulti e turni dedicati a bambini fra 5 e 11 anni.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://crapeclimbers.it/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "18:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "18:30",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "18:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "18:30",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "18:00",
+                "closes": "22:30"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0206",
+      "slug": "palaenrosadira-dolo",
+      "name": "PalaEnrosadira",
+      "city": "Dolo",
+      "region": "Veneto",
+      "address": "Via 1° Maggio, Arino",
+      "phone": null,
+      "email": "info@palaenrosadira.it",
+      "sources": [
+        "https://palaenrosadira.altervista.org/",
+        "https://palaenrosadira.altervista.org/dove-siamo/"
+      ],
+      "disciplines": [
+        "boulder",
+        "climbing"
+      ],
+      "description": "Palestra coperta ad Arino di Dolo, con blocchi e vie in corda su pareti alte fino a 11 metri. Il centro organizza corsi e appuntamenti di boulder.",
+      "height": {
+        "metres": 11,
+        "kind": "wall",
+        "source": "https://palaenrosadira.altervista.org/"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0207",
+      "slug": "sala-boulder-camping-arco",
+      "name": "Sala Boulder · Camping Arco",
+      "city": "Arco",
+      "region": "Trentino-Alto Adige",
+      "address": "Località Prabi, Camping Arco",
+      "phone": "+390464515525",
+      "email": null,
+      "sources": [
+        "https://www.visittrentino.info/it/guida/attivita-outdoor/arrampicata/palestra-artificiale-camping-arco_md_352"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Sala boulder presso il Camping Arco, in località Prabi. I pannelli coperti propongono difficoltà diverse; per i bambini è richiesto un accompagnatore.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0208",
+      "slug": "climbing-side-roma",
+      "name": "Climbing Side Roma",
+      "city": "Roma",
+      "region": "Lazio",
+      "address": "Via Cristoforo Colombo 1800",
+      "phone": "+393356525473",
+      "email": "ciclope@ciclopeclimb.com",
+      "sources": [
+        "https://www.ciclopeclimb.com/index.php?lang=it",
+        "https://enteract.it/locations/categories/arrampicata-indoor",
+        "https://www.falesia.it/palestre.html",
+        "https://enjoysportingclub.it/orari/"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Palestra di arrampicata a Roma sud, nello stesso complesso dell'Enjoy Sporting Club ma con gestione separata. Propone boulder ed allenamento sportivo indoor.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0209",
+      "slug": "gam-climbing-mirano",
+      "name": "GAM Climbing",
+      "city": "Mirano",
+      "region": "Veneto",
+      "address": "Via Taglio Sinistro 65/I",
+      "phone": "+390415284024",
+      "email": null,
+      "sources": [
+        "https://www.caimirano.it/2021/12/28/convenzione-con-la-palestra-di-arrampicata-gam-climbing-di-mirano/",
+        "https://bestclimbingwalls.com/climbing-walls/gam-climbing",
+        "https://www.caimirano.it/wp-content/uploads/2022/02/Masegno-60-anno-28_web.pdf#page=85"
+      ],
+      "disciplines": [
+        "boulder",
+        "lead"
+      ],
+      "description": "Palestra al coperto a Mirano con boulder, vie da primo e pannelli d'allenamento. È la sede subentrata a quella storica GAM di Spinea.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0210",
+      "slug": "monky-project-palermo",
+      "name": "Monky Project",
+      "city": "Palermo",
+      "region": "Sicilia",
+      "address": "Via Marinai Alliata 2",
+      "phone": "+393715674059",
+      "email": "monkyprojectpalermo@gmail.com",
+      "sources": [
+        "https://www.monkyproject.it/terms",
+        "https://www.monkyproject.it/"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Centro multisportivo di Palermo con una parete indoor per arrampicare, oltre ad attività di allenamento funzionale. La palestra pubblica i contatti per informazioni sulle sessioni.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0211",
+      "slug": "pgs-welcome-bologna",
+      "name": "PGS Welcome · Palestra di arrampicata",
+      "city": "Bologna",
+      "region": "Emilia-Romagna",
+      "address": "Via Jacopo della Quercia 1",
+      "phone": "+390514151753",
+      "email": "info@pgswelcome.com",
+      "sources": [
+        "https://www.pgswelcome.com/attivit%C3%A0/arrampicata-sportiva/",
+        "https://www.fondazioneperlosport.com/io-arrampico"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Parete indoor della polisportiva PGS Welcome alla Bolognina. Ospita corsi dai quattro anni, preparazione agonistica e programmi di arrampicata inclusiva.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0212",
+      "slug": "palestra-stava-tesero",
+      "name": "Palestra di arrampicata di Stava",
+      "city": "Tesero",
+      "region": "Trentino-Alto Adige",
+      "address": "Località Stava, centro sportivo",
+      "phone": null,
+      "email": null,
+      "sources": [
+        "https://www.visitfiemme.it/it/info/arrampicata-sportiva-stava_5408",
+        "https://www.comunitavaldifiemme.tn.it/Il-Territorio/I-Comuni/Comune-di-Tesero/Centro-sportivo-Stava"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Palestra indoor al Centro Sportivo Stava di Tesero. Il centro offre assistenza delle guide alpine e la possibilità di noleggiare il materiale.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.visitfiemme.it/it/info/arrampicata-sportiva-stava_5408",
+        "week": [
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "18:30",
+                "closes": "22:00"
+              }
+            ],
+            "season": [
+              10,
+              5
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "18:30",
+                "closes": "22:00"
+              }
+            ],
+            "season": [
+              10,
+              5
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "18:30",
+                "closes": "22:00"
+              }
+            ],
+            "season": [
+              10,
+              5
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "18:30",
+                "closes": "22:00"
+              }
+            ],
+            "season": [
+              10,
+              5
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0213",
+      "slug": "gravity-noto",
+      "name": "Gravity Noto Climbing Gym",
+      "city": "Noto",
+      "region": "Sicilia",
+      "address": "Viale Principe di Piemonte 140",
+      "phone": "+393207037336",
+      "email": null,
+      "sources": [
+        "https://4uvideomaker.wixsite.com/gravity",
+        "https://bestclimbingwalls.com/climbing-walls/gravity-noto-climbing-gym"
+      ],
+      "disciplines": [
+        "boulder",
+        "lead"
+      ],
+      "description": "Palestra di arrampicata a Noto con una sala boulder su materassi e una parete in corda alta circa nove metri.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0214",
+      "slug": "over-climb-fonte-nuova",
+      "name": "Over Climb",
+      "city": "Fonte Nuova",
+      "region": "Lazio",
+      "address": "Via Molise 24",
+      "phone": "+390669427001",
+      "email": "overclimbf@gmail.com",
+      "sources": [
+        "https://over-climb.com/",
+        "https://fasi.web.coninet.it/societ%C3%A0/societa.html?layout=elenco&start=220"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Palestra di arrampicata a Fonte Nuova con lezioni tecniche individuali e attività per bambini, compreso l'avviamento alle gare promozionali.",
       "height": null,
       "position": null,
       "media": [],
