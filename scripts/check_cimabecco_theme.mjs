@@ -42,7 +42,7 @@ function checkImports(folder) {
     if(!/\.[jt]sx?$/.test(entry.name)) continue;
     const source=readFileSync(child,'utf8');
     for(const match of source.matchAll(/\bimport\s+(?:[^;'"\n]*?\s+from\s+)?['"]([^'"]+)['"]/g)) {
-      if(match[1].startsWith('.') && retiredImports.test(match[1])) throw Error('Retired CSS import: '+child.pathname+' → '+match[1]);
+      if(match[1].startsWith('.') && retiredImports.test(match[1].split('?')[0])) throw Error('Retired CSS import: '+child.pathname+' → '+match[1]);
     }
   }
 }
