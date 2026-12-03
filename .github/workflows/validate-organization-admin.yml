@@ -5,6 +5,7 @@ on:
       - 'src/components/Organization*.tsx'
       - 'src/components/organizationClaims.css'
       - 'src/lib/organizationClaims.ts'
+      - 'src/lib/editorialCms*.ts'
       - 'scripts/build_admin_shell.mjs'
       - 'tests/cimabecco-organization-admin.spec.ts'
       - '.github/workflows/validate-organization-admin.yml'
@@ -20,7 +21,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm test -- src/components/OrganizationAdminPage.test.tsx src/components/OrganizationClaimPanel.test.tsx
+      - run: npm test -- src/components/OrganizationAdminPage.test.tsx src/components/OrganizationClaimPanel.test.tsx src/components/OrganizationEditorialCms.test.tsx src/lib/editorialCms.test.ts
       - run: npm run build
       - run: npx playwright install --with-deps chromium webkit
       - run: npx playwright test tests/cimabecco-organization-admin.spec.ts --project=chromium --project=webkit
