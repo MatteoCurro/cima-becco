@@ -102,7 +102,7 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
             l'uscita o una linea di ferrata. Nessuna connessione pedonale è calcolata da questa posizione.
           </p>
         </section>}>
-        <DossierHero eyebrow={<><span className="cb-atlas-kind">VIA FERRATA · DOSSIER INFORMATIVO G2</span></>} title={entry.name}>
+        <DossierHero eyebrow={<><span className="cb-atlas-kind">VIA FERRATA</span></>} title={entry.name}>
         <p className="cbv1-dossier__lead">{entry.shortSummary}</p>
             <p className="cb-location-muted-note">{entry.locationLabel}</p>
             <DetailMetrics items={tours(entry)} label="Metriche e grado riportati dall'ente"/>
@@ -205,7 +205,7 @@ function ReviewedFerrataDetail({entry}:{entry:ReviewedVieferrate}){
           <p className="cb-location-muted-note cb-ferrata-map-warning">{positionDescription}.
             Un riferimento cartografico non è una traccia percorribile e non certifica l'integrità delle attrezzature.</p>
         </section>}>
-        <DossierHero eyebrow={<><span className="cb-atlas-kind">{entry.kind==='equipped_trail'?'SENTIERO ATTREZZATO':'VIA FERRATA'} · DOSSIER INFORMATIVO G2</span></>} title={entry.name}>
+        <DossierHero eyebrow={<><span className="cb-atlas-kind">{entry.kind==='equipped_trail'?'SENTIERO ATTREZZATO':'VIA FERRATA'}</span></>} title={entry.name}>
         <p className="cbv1-dossier__lead">{entry.editorial.summary}</p>
           <AtlasCompletionButton kind="ferrata" entityId={entry.slug} name={entry.name}/>
           <div className="cb-location-actions">
@@ -261,7 +261,7 @@ function CortinaSourceDetail({entry}:{entry:CortinaSourceDocument}){
           </div>
           <p><a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">Consulta l'articolo ufficiale Cortina ↗</a></p>
         </section>}>
-        <DossierHero eyebrow={<><span className="cb-atlas-kind">ARCHIVIO FONTI · G0 · NON INDICIZZATO</span></>} title={entry.name}>
+        <DossierHero eyebrow={<><span className="cb-atlas-kind">ARCHIVIO FONTI</span></>} title={entry.name}>
         <p className="cbv1-dossier__lead">Documento verificato nel catalogo Cortina Dolomiti. I dati indicati
             appartengono al giro pubblicato dalla fonte: non certificano il grado tecnico, lo sviluppo dei cavi
             né la percorribilità.</p>
@@ -305,7 +305,7 @@ function CortinaSourceDetail({entry}:{entry:CortinaSourceDocument}){
         <section className="cb-location-section">
           <DetailSectionHeading kicker="03 / QUALITÀ" title="Verifiche ancora necessarie"/>
           <p>Documento originale riconciliato con l'indice della fonte. Non è ancora un dossier
-            geografico G1 né una scheda tecnica G2: mancano posizione fisica del tracciato,
+            geografico verificato né una scheda tecnica completa: mancano posizione fisica del tracciato,
             verifica delle relazioni e, quando non presente, grado tecnico nella relativa scala.</p>
           <p className="cb-ferrata-critical">Le informazioni non certificano apertura, condizioni dei cavi,
             manutenzione, esposizione attuale, innevamento o sicurezza.
@@ -408,7 +408,7 @@ export function FerrataPage(){
   const sourceOverlayToggle=<div className="cbv1-ferrata__source-toggle">
     <button className="cb-ferrata-osm-source-toggle" type="button" aria-pressed={showOsmSource}
       onClick={()=>setShowOsmSource(value=>!value)}>
-      {showOsmSource?'Nascondi':'Mostra'} tratti attrezzati OSM · solo evidenza G0
+      {showOsmSource?'Nascondi':'Mostra'} tratti attrezzati OSM · fonte OSM
     </button>
     {osmLoading&&<p>Caricamento delle geometrie di fonte…</p>}
     {osmError&&<p role="alert">Il livello OSM non è disponibile. I dossier restano consultabili.</p>}
@@ -417,7 +417,7 @@ export function FerrataPage(){
   const indexItems:FerrataIndexV1Item[]=[
     ...matches.map(e=>({
       id:e.id,href:ferrataHref(e.slug),title:e.name,
-      eyebrow:'VIA FERRATA · G2 · '+e.technicalDifficulty.originalValue,
+      eyebrow:'VIA FERRATA · '+e.technicalDifficulty.originalValue,
       summary:e.locationLabel+' · '+e.shortSummary,
       facts:formatted(tourValue(e,'distanceKm'),1)+' km del giro completo · +'+
         formatted(tourValue(e,'gainM'))+' m del giro · '+Math.floor(tourValue(e,'durationMin')/60)+' h',
@@ -426,14 +426,14 @@ export function FerrataPage(){
     ...verifiedReviewMatches.map(e=>({
       id:e.canonicalId,href:ferrataHref(e.slug),title:e.name,
       eyebrow:(e.kind==='equipped_trail'?'SENTIERO ATTREZZATO':'VIA FERRATA')+
-        ' · G2 · '+(e.facts.originalGrade||'grado non pubblicato'),
+        ' · '+(e.facts.originalGrade||'grado non pubblicato'),
       summary:e.editorial.summary,
       facts:'Identità geografica verificata · VieFerrate.it',
       gate:'G2' as const,mapSlug:e.slug,
     })),
     ...(grade?[]:sourceMatches.map(e=>({
       id:e.id,href:cortinaSourceHref(e.slug),title:e.name,
-      eyebrow:'DOCUMENTO CORTINA · G0 · NON GEOREFERENZIATO',
+      eyebrow:'DOCUMENTO CORTINA',
       summary:e.sourceRegionalContext+' · '+e.sourceDifficulty+' (categoria documentale non convertita)',
       facts:'Giro descritto dalla fonte · nessuna posizione, via o attacco verificati',
       gate:'G0' as const,
@@ -449,7 +449,7 @@ export function FerrataPage(){
       filters={<div className="cbv1-filters">{ferrataFilters}{sourceOverlayToggle}</div>}
       status={<>
         {error&&<p role="alert">Il catalogo ufficiale non è disponibile; nessun record è stato ricostruito.</p>}
-        {reviewedError&&<p role="alert">I dossier G2 VieFerrate non sono temporaneamente disponibili.</p>}
+        {reviewedError&&<p role="alert">Le schede VieFerrate non sono temporaneamente disponibili.</p>}
       </>}
       mapPoints={points}
       osmSourceLines={showOsmSource?osmSourceLines:EMPTY_SOURCE_LINES}
@@ -485,7 +485,7 @@ export function FerrataPage(){
       {ferrataFilters}
       {error&&<p role="alert">L'archivio delle ferrate non è al momento disponibile. Nessuna scheda non verificata è stata sostituita con dati presunti.</p>}
       {reviewedError&&<p role="alert">I nuovi dossier VieFerrate verificati non sono al momento disponibili.</p>}
-      {pending?<p>Caricamento delle schede documentate…</p>:<p className="cb-location-muted-note">{matches.length+reviewedMatches.length} schede informative G2 · la scala tecnica resta quella della fonte, senza conversioni automatiche.</p>}
+      {pending?<p>Caricamento delle schede documentate…</p>:<p className="cb-location-muted-note">{matches.length+reviewedMatches.length} schede informative · la scala tecnica resta quella della fonte, senza conversioni automatiche.</p>}
       <div className="cb-ferrata-catalogue-body">
         <ul className="cb-ferrata-results">{matches.map(item=><li key={item.id}>
           <a href={ferrataHref(item.slug)}>
@@ -496,7 +496,7 @@ export function FerrataPage(){
           </a>
         </li>)}{reviewedMatches.filter(e=>!matches.some(m=>m.slug===e.slug)).map(item=><li key={item.sourceId}>
           <a href={ferrataHref(item.slug)}>
-            <span className="cb-ferrata-grade">{item.facts.originalGrade||'G2'}</span>
+            <span className="cb-ferrata-grade">{item.facts.originalGrade||'N.D.'}</span>
             <span><strong>{item.name}</strong><small>{item.kind==='equipped_trail'?'Sentiero attrezzato':'Via ferrata'} · VieFerrate.it · posizione verificata</small>
               <span>{item.editorial.summary}</span>
               <CompletionPeople count={people.get(item.slug)}/></span>
@@ -505,23 +505,23 @@ export function FerrataPage(){
         <section className="cb-location-section cb-ferrata-source-census" aria-label="Censimento documentale Cortina">
           <DetailSectionHeading kicker="FONTE UFFICIALE · CORTINA" title="26 documenti in verifica territoriale"/>
           <p>22 ferrate nominate nella fonte, 3 sentieri attrezzati e 1 itinerario composito.
-            Sono pagine documentali <strong>G0 non indicizzate</strong>: ognuna conserva il proprio
+            Sono pagine documentali <strong>di fonte</strong>: ognuna conserva il proprio
             articolo originale, le categorie e i dati del tour, senza simulare coordinate o gradi tecnici.</p>
           <ul className="cb-ferrata-results">{sourceMatches.map(item=>
             <li key={item.id}><a href={cortinaSourceHref(item.slug)}>
-              <span className="cb-ferrata-grade">{item.tourKind==='named_ferrata_tour_g0'?'G0':'DOC'}</span>
+              <span className="cb-ferrata-grade">{'DOC'}</span>
               <span><strong>{item.name}</strong><small>{item.sourceDifficulty} · fonte Cortina Marketing</small>
                 <span>{Math.floor(item.durationMin!/60)} h {String(item.durationMin!%60).padStart(2,'0')} min di giro
                   {item.gainM!==null?' · +'+formatted(item.gainM)+' m':''} · {item.startAsText||'Partenza non disponibile'}</span>
               </span>
             </a></li>)}</ul>
-          <p className="cb-location-muted-note">Le 26 pagine sono documenti della fonte, non 26 nuove identità geografiche di ferrate certificate G2. Nessuna scheda qui è aggiunta automaticamente alla sitemap.</p>
+          <p className="cb-location-muted-note">Documenti originali della fonte, non nuove ferrate geograficamente verificate.</p>
         </section>
         <section className="cb-ferrata-map" aria-label="Mappa dei riferimenti della fonte">
           <MapContextLabel kicker="CARTOGRAFIA · PUNTI DI FONTE" title="Ferrate documentate"/>
           <button className="cb-ferrata-osm-source-toggle" type="button"
             aria-pressed={showOsmSource} onClick={()=>setShowOsmSource(value=>!value)}>
-            {showOsmSource?'Nascondi':'Mostra'} tratti attrezzati mappati in OSM · G0 ({formatted(1243)})
+            {showOsmSource?'Nascondi':'Mostra'} tratti attrezzati mappati in OSM ({formatted(1243)})
           </button>
           {osmLoading&&<p className="cb-location-muted-note">Caricamento delle linee originali OSM…</p>}
           {osmError&&<p className="cb-location-muted-note" role="alert">L'overlay OSM non è disponibile; le schede ufficiali restano consultabili.</p>}
@@ -533,7 +533,7 @@ export function FerrataPage(){
                 '_blank','noopener,noreferrer');
             }}
             onNaturalSelect={p=>window.location.assign(ferrataHref(p.slug))}
-            height={430} caption="Punti delle schede ufficiali e tratti OSM G0 opzionali"/>
+            height={430} caption="Punti delle schede e tratti OSM opzionali"/>
           <p className="cb-location-muted-note">I marker sono riferimenti dei tour ufficiali, non attacchi. {showOsmSource
             ?'Le linee tratteggiate sono singole way OSM originali, talvolta disconnesse o non identificate: non sono ferrate complete, ingressi o percorsi da seguire. Clicca una linea per consultare il contributo OSM.':'Attiva l’overlay per consultare separatamente i tratti OSM sorgente.'} © OpenStreetMap contributors · ODbL.</p>
         </section>

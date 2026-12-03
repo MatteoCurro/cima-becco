@@ -50,9 +50,9 @@ export function NaturalLakeIndexV1({
     brand={<V1Brand />}
     categories={<V1Categories active="laghi"/>}
     floatingNavigation={<V1FloatingNavigation/>}
-    railLabel="Indice unico dei laghi: censimenti G0, identità G1 e dossier G2"
-    stageLabel="Cartografia reale dei laghi con perimetri distinti per gate"
-    railFooter={<p className="cbv1-rail__source">G0, G1 e G2 non vengono uniti per nome o vicinanza · <a href="/fonti-e-crediti/">Fonti e crediti</a></p>}
+    railLabel="Indice dei laghi"
+    stageLabel="Mappa dei laghi"
+    railFooter={<p className="cbv1-rail__source"><a href="/fonti-e-crediti/">Fonti e crediti</a></p>}
     stage={<div className="cbv1-explore__map cbv1-lakes__stage">
       <AlpineAtlasMap places={NO_PLACES} kind="borgo" naturalPolygons={polygons}
         naturalPoints={g1Points}
@@ -62,32 +62,32 @@ export function NaturalLakeIndexV1({
         onNaturalPolygonSelect={onSelectPolygon}
         onNaturalSelect={onSelectPoint}
         presentation="index" initialBasemap="topo" pitch={0} height="100%"
-        caption="G0: perimetri di fonte; G1: identità e punti; G2: dossier verificati"/>
-      <div className="cbv1-lakes__legend" aria-label="Legenda qualità geografica">
-        <span><i className="cb-lake-key-g0" aria-hidden="true"/> G0 · perimetro di fonte</span>
-        <span><i className="cb-lake-key-g1" aria-hidden="true"/> G1 · identificato</span>
-        <span><i className="cb-lake-key-g2" aria-hidden="true"/> G2 · dossier</span>
-      </div>
+        caption="Laghi e perimetri documentati"/>
       {selectedSource&&<aside className="cbv1-lakes__source-detail" aria-live="polite">
         <button type="button" className="cbv1-lakes__close" aria-label="Chiudi record di fonte"
           onClick={()=>onSelectSource(null)}>×</button>
-        <small>PERIMETRO DOCUMENTALE · G0</small>
+        <small>PERIMETRO DOCUMENTALE</small>
         <strong>{lakeSourceLabel(selectedSource)}</strong>
         <p>{lakeSourceProvider(selectedSource.provider)} · {selectedSource.sourceFeatureId}</p>
         <p>Identità fra archivi non verificata. Il contorno non identifica accessi, potabilità o balneabilità.</p>
         {lakeSourcePreviewHref(selectedSource)&&<a href={lakeSourcePreviewHref(selectedSource)!}>
-          Apri il censimento noindex ↗</a>}
+          Consulta la scheda di fonte</a>}
       </aside>}
     </div>}
   >
     {status}
+    <details className="cbv1-explore__source"><summary>Legenda cartografica</summary><div className="cbv1-lakes__legend-inline">
+        <span><i className="cb-lake-key-g0" aria-hidden="true"/> Perimetro di fonte</span>
+        <span><i className="cb-lake-key-g1" aria-hidden="true"/> Lago identificato</span>
+        <span><i className="cb-lake-key-g2" aria-hidden="true"/> Scheda completa</span>
+      </div></details>
     <IndexTemplate
       filters={filters}
       title="LAGHI."
-      description="Un solo indice, tre livelli di conoscenza: perimetri regionali G0, laghi identificati G1 e dossier G2. Nessuna sponda, identità o accessibilità viene inventata."
+      description="Laghi alpini, invasi e specchi d'acqua, da esplorare sulla mappa."
       headingSlot={<div className="cbv1-lakes__counts">
         <span>ATLANTE / GEOGRAFIA / ACQUA</span>
-        <p>{counts.g2.toLocaleString('it-IT')} G2 · {counts.g1.toLocaleString('it-IT')} G1 · {counts.g0.toLocaleString('it-IT')} G0 nei filtri</p>
+        <p>{counts.g2.toLocaleString('it-IT')} schede · {counts.g1.toLocaleString('it-IT')} laghi identificati · {counts.g0.toLocaleString('it-IT')} record di fonte</p>
       </div>}
       items={rows}
       getKey={row=>row.key}

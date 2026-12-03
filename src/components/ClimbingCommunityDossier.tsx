@@ -45,7 +45,7 @@ export function ClimbingCommunityDossier({state}:{state:ClimbingState}){
      <small>ILLUSTRAZIONE VETTORIALE · SCHEDA COMMUNITY</small></div>
    <DossierHero eyebrow={'FALESIA / COMMUNITY REVISIONATA · V'+state.version}
      title={selected.name}
-     summary="Questa falesia è stata proposta da un utente e revisionata: non fa ancora parte del catalogo ufficiale G1. Nomi, posizioni e caratteristiche sono registrati con storico delle modifiche."/>
+     summary="Questa falesia è stata proposta da un utente e revisionata: non fa ancora parte del catalogo ufficiale. Nomi, posizioni e caratteristiche sono registrati con storico delle modifiche."/>
    <section className="cb-climb-detail-section">
     <DetailSectionHeading kicker="INFORMAZIONI PROPOSTE" title="Dati della falesia"/>
     <DetailFacts rows={rows}/>

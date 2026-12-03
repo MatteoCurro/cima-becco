@@ -29,17 +29,17 @@ test.describe('CimaBecco V1 — un unico indice laghi senza inventare equivalenz
       const g2=shell.locator('a.cbv1-row').first();
       await expect(g2).toBeVisible({timeout:30_000});
       expect(await g2.getAttribute('href')).toMatch(/^\/laghi\/[a-z0-9-]+\/$/);
-      await expect(shell.locator('.cbv1-row__eyebrow',{hasText:'G0'})).toHaveCount(0);
+      await expect(shell.locator('a.cbv1-row[href*="/laghi/censiti/"],button.cbv1-row--button')).toHaveCount(0);
 
       await quality.selectOption('G1');
       const g1=shell.locator('a.cbv1-row').first();
       await expect(g1).toBeVisible({timeout:30_000});
       expect(await g1.getAttribute('href')).toMatch(/^\/laghi\/identificati\/[a-z0-9-]+\/$/);
-      await expect(shell.locator('.cbv1-row__eyebrow',{hasText:'G2'})).toHaveCount(0);
+      await expect(shell.locator('a.cbv1-row[href^="/laghi/"]:not([href*="/laghi/identificati/"]):not([href*="/laghi/censiti/"])')).toHaveCount(0);
 
       await quality.selectOption('G0');
-      await expect(shell.locator('.cbv1-row__eyebrow',{hasText:'G0'}).first()).toBeVisible({timeout:30_000});
-      await expect(shell.locator('.cbv1-row__eyebrow',{hasText:'G2'})).toHaveCount(0);
+      await expect(shell.locator('.cbv1-row__eyebrow',{hasText:'CENSIMENTO REGIONALE'}).first()).toBeVisible({timeout:30_000});
+      await expect(shell.locator('a.cbv1-row[href^="/laghi/"]:not([href*="/laghi/identificati/"]):not([href*="/laghi/censiti/"])')).toHaveCount(0);
       // Select a real anonymous source ID from the published census (G0):
       // sorting/pagination must not make a test depend on first-page accidents.
       const response=await page.request.get('/data/atlas/natural-lake-census-map-v1.json');
@@ -52,7 +52,7 @@ test.describe('CimaBecco V1 — un unico indice laghi senza inventare equivalenz
       await expect(sourceButton).toBeVisible({timeout:30_000});
       await sourceButton.click();
       await expect(shell.locator('.cbv1-lakes__source-detail')).toBeVisible();
-      await expect(shell.locator('.cbv1-lakes__source-detail')).toContainText('G0');
+      await expect(shell.locator('.cbv1-lakes__source-detail')).toContainText('PERIMETRO DOCUMENTALE');
       await expect(map).toHaveAttribute('data-lakes-map-instance','stable');
 
       await search.fill('nome-lago-impossibile-cbv1-123');
@@ -78,9 +78,10 @@ test.describe('CimaBecco V1 — un unico indice laghi senza inventare equivalenz
     const preview=page.locator('a.cbv1-row[href*="/laghi/censiti/"]').first();
     await expect(preview).toBeVisible({timeout:30_000});
     expect(await preview.getAttribute('href')).toMatch(/^\/laghi\/censiti\/[a-z0-9-]+\/$/);
-    await expect(page.locator('.cbv1-lakes__legend')).toContainText('G0');
-    await expect(page.locator('.cbv1-lakes__legend')).toContainText('G1');
-    await expect(page.locator('.cbv1-lakes__legend')).toContainText('G2');
+    await page.getByText('Legenda cartografica',{exact:true}).click();
+    await expect(page.locator('.cbv1-lakes__legend-inline')).toContainText('Perimetro di fonte');
+    await expect(page.locator('.cbv1-lakes__legend-inline')).toContainText('Lago identificato');
+    await expect(page.locator('.cbv1-lakes__legend-inline')).toContainText('Scheda completa');
   });
 
 
@@ -118,7 +119,8 @@ test.describe('CimaBecco V1 — un unico indice laghi senza inventare equivalenz
     await page.goto(href+'?design=cimabecco-v1');
     const shell=page.locator('.cbv1-dossier-shell');
     await expect(shell).toHaveCount(1);
-    await expect(shell).toContainText('G0 / NON INDICIZZATA');
+    await expect(shell).toContainText('CENSIMENTO REGIONALE');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content',/noindex/i);
     await expect(shell.locator('#cb-lake-source-map')).toBeVisible();
     await expect(shell.getByRole('link',{name:/Torna all’atlante dei laghi/})).toBeVisible();
     await expect(shell.locator('h1')).toHaveCount(1);

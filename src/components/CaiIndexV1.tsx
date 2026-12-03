@@ -37,8 +37,7 @@ export function CaiIndexV1({
     stage={<div className="cbv1-cai__stage">
       <span className="cbv1-cai__stage-eyebrow">01 / CLUB ALPINO ITALIANO</span>
       <strong>LA MONTAGNA SI FA INSIEME.</strong>
-      <p>{totalFiltered.toLocaleString('it-IT')} identità in repertorio · {totalVerified.toLocaleString('it-IT')} schede consultabili.</p>
-      <small>Le sedi non sono punti geografici: una mappa comparirà solo quando saranno disponibili coordinate verificabili.</small>
+      <p>{totalFiltered.toLocaleString('it-IT')} identità in repertorio · {totalVerified.toLocaleString('it-IT')} schede disponibili.</p>
     </div>}
   >
     <IndexTemplate

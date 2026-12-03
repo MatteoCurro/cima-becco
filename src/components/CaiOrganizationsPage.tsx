@@ -243,7 +243,7 @@ function Profile({ organization }: { organization: CaiOrganization }) {
         <DetailMetrics label="Dati della sezione" items={[
           ...(year ? [{ label: 'Anno di fondazione', value: String(year) }] : []),
           ...(region ? [{ label: 'Regione', value: String(region) }] : []),
-          { label: 'Identità', value: organization.quality.gate }
+          { label: 'Fonte', value: 'CAI' }
         ]}/>
       </div>
       {emblem && <figure className="cb-location-hero-media">
@@ -337,7 +337,7 @@ export function CaiOrganizationsPage() {
     const ids = new Set(verifiedEntities.map(e=>e.organizationId));
     return [...verifiedEntities, ...sourceProfiles.filter(e=>!ids.has(e.organizationId))];
   }, [verifiedEntities, sourceProfiles]);
-  const current = slug ? entities.find(e => e.slug === slug) : null;
+  const current = slug ? entities.find(e => e.slug === slug || (slug === 'cai-sezione-' + e.sourceIds.cai.codice && e.subtype === 'cai_section')) : null;
   const catalogue = useMemo<CaiListRow[]>(() => {
     const verified = new Map(entities.map(e => [e.organizationId, e]));
     const listed = new Set<string>();
@@ -381,7 +381,7 @@ export function CaiOrganizationsPage() {
             <input id="cai-search" type="search" value={query}
               onChange={e => { setQuery(e.target.value); setVisibleCount(60); }}
               placeholder="Nome della sezione o sottosezione…"/>
-            <span>{filtered.length} sezioni nel repertorio · {entities.length} schede consultabili</span>
+            <span>{filtered.length} sezioni nel repertorio · {entities.length} schede disponibili</span>
           </div>
     </div>
   );
@@ -439,8 +439,8 @@ export function CaiOrganizationsPage() {
           <div className="cb-atlas-intro">
             <div><span className="cb-atlas-eyebrow">SEZIONI E SOTTOSEZIONI</span>
               <h1>CHI FA VIVERE LA MONTAGNA.</h1>
-              <p>Repertorio nazionale delle sezioni del Club Alpino Italiano. Le sezioni G0 sono censite
-                nella fonte CAI, ma i loro dettagli rimangono in verifica; solo le G1/G2 hanno una scheda
+              <p>Repertorio nazionale delle sezioni del Club Alpino Italiano. Le sezioni del repertorio sono censite
+                nella fonte CAI, ma i loro dettagli rimangono in verifica; le sezioni documentate hanno una scheda
                 Cima Becco autonoma. Le sottosezioni non vengono associate per vicinanza geografica.</p>
             </div>
           </div>
@@ -459,7 +459,7 @@ export function CaiOrganizationsPage() {
                     alt="" loading="lazy"/>}
                 <h2>{o.displayName}</h2>
                 {o.region && <strong>{o.region}</strong>}
-                <span className="cb-atlas-card-go">APRI LA SCHEDA VERIFICATA ↗</span>
+                <span className="cb-atlas-card-go">APRI LA SCHEDA ↗</span>
               </a> :
               <div key={o.organizationId} className="cb-atlas-card">
                 <span className="cb-atlas-card-count">{String(i + 1).padStart(2, '0')}</span>
@@ -478,7 +478,7 @@ export function CaiOrganizationsPage() {
           </div>}
           {!filtered.length && <section className="cb-atlas-empty">
             <h2>{loaded ? 'Nessuna sezione corrisponde alla ricerca.' : 'Caricamento catalogo…'}</h2>
-            <p>Il censimento nazionale distingue G0 da G1/G2: non vengono create schede individuali senza una fonte indipendente.</p>
+            <p>Le schede individuali si basano su fonti documentate.</p>
           </section>}
         </>}
     </main>

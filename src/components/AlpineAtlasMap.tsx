@@ -183,7 +183,7 @@ function navigateToFrame(map:MapLibreMap,frame:AtlasCameraFrame,resetZoom=false)
 export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,contextualPoints=NO_NATURAL_POINTS,illustrativeRegions=NO_SECTOR_REGIONS,climbingApproaches=NO_CLIMBING_APPROACHES,naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,maxFitNaturalZoom=14,initialPointZoom=13,onNaturalSelect,onNaturalHover,onCoordinatePick,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,highlightedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=NO_WATER,selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap:requestedBasemap,pitch:requestedPitch,onCameraSettled,highlightedNaturalSlug=null,highlightedPlaceSlug=null,presentation='index',naturalPreviewHref,routePreviewHref}:Props) {
   const v1=typeof document!=='undefined'&&document.documentElement.classList.contains('cb-cimabecco-v1');
   const initialBasemap=requestedBasemap??(v1&&presentation==='index'?'topo':preferredBasemap());
-  const initialProvider=preferredTileProvider(v1?(presentation==='home'&&hasMapboxTiles?'mapbox':'openfreemap'):undefined);
+  const initialProvider=preferredTileProvider();
   const pitch=presentation==='index'||!hasMapboxTiles ? 0
     : requestedPitch??(presentation==='detail'?48:0);
   const [detail3d,setDetail3d]=useState(true);
@@ -820,23 +820,26 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
     bbox:fallbackBbox,layer:'mapnik',marker:fallbackLat+','+fallbackLng,
   }).toString();
   return <div className="cb-atlas-map-wrap" data-presentation={presentation} data-dem-eligible={hasMapboxTiles} data-coordinate-pick={Boolean(onCoordinatePick)} data-route-cursor={hoverPoint?hoverPoint.join(","):"none"} data-cursor-ready={ready&&onRouteHover?"true":"false"}>
-    <div className="cb-map-layer-switches" role="group" aria-label="Controlli della mappa">
+    <details className="cb-map-layer-switches">
+      <summary aria-label="Opzioni della mappa"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg> Opzioni</summary>
+      <div className="cb-map-layer-options" role="group" aria-label="Controlli della mappa">
       {presentation==='detail'&&hasMapboxTiles&&<button type="button"
         aria-label={detail3d?'Passa alla vista 2D zenitale':'Attiva rilievo 3D'}
         aria-pressed={detail3d} onClick={()=>setDetail3d(v=>!v)}>
-        {detail3d?'3D ✓':'2D · attiva 3D'}
+        {detail3d?'Rilievo 3D':'Vista 2D'}
       </button>}
       {frame&&<button type="button" aria-label="Inquadra elementi sulla mappa"
         onClick={()=>{const map=mapRef.current;const next=frameRef.current;
-          if(map&&next)navigateToFrame(map,next,true);}}>⊞ Inquadra</button>}
-      {(selected || routes.length>0)&&<button type="button" aria-pressed={showTrails} onClick={()=>setShowTrails(value=>!value)}>Sentieri {showTrails?'✓':'+'}</button>}
-      {water.length>0&&<button type="button" aria-pressed={showWater} onClick={()=>setShowWater(value=>!value)}>Punti acqua {showWater?'✓':'+'}</button>}
-    </div>
-    {water.length>0&&showWater&&<div className="cb-water-map-legend" aria-label="Legenda tipologie di acqua">
+          if(map&&next)navigateToFrame(map,next,true);}}>Inquadra</button>}
+      {(selected || routes.length>0)&&<button type="button" aria-pressed={showTrails} onClick={()=>setShowTrails(value=>!value)}>Sentieri</button>}
+      {water.length>0&&<button type="button" aria-pressed={showWater} onClick={()=>setShowWater(value=>!value)}>Punti acqua</button>}
+      {water.length>0&&showWater&&<div className="cb-water-map-legend" aria-label="Legenda tipologie di acqua">
       {(['fontanella','sorgente','rubinetto'] as const).map(waterKind=><span key={waterKind}>
         <WaterPointIcon kind={waterKind} size={16}/>{waterKindLabel(waterKind)}
       </span>)}
     </div>}
+      </div>
+    </details>
     {!webglFailed&&v1&&(mapRenderPhase==='slow'||mapRenderPhase==='degraded')&&
       <div className="cb-atlas-render-notice" role="status">
         <strong>{mapRenderPhase==='degraded'?'Carta topografica incompleta':'Caricamento cartografico lento'}</strong>

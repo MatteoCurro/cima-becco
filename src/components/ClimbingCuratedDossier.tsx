@@ -53,7 +53,7 @@ function ClimbingSourceFact({fact,communityValue,limit,unit=''}:{
   const provider=community?'Community':
     fact.source?.sourceProvider==='osm'?'OpenStreetMap':
     fact.source?.sourceProvider==='cragguide'?'CragGuide':
-    fact.source?.sourceProvider||'Fonte G1';
+    fact.source?.sourceProvider||'Fonte documentata';
   return <span className="cb-climb-fact-provenance">
     <strong>{String(value)}{unit}</strong>
     <small>{origin}{fact.source&&!community?' · '+provider:''}
@@ -414,8 +414,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
   const bolts=reviewedBolting!=null?String(reviewedBolting):boltingFact.value;
   useEffect(()=>{setGrade('all');setRangeScale('all');setRangeMin('');setRangeMax('');
     setSearch('');setLimit(150);setHovered(null);},[selected.id]);
-  const dossierEyebrow = kind+' / G1 VERIFICATO'+
-    (approvedState?' · REVISIONE COMMUNITY V'+approvedState.version:'');
+  const dossierEyebrow = kind;
   // Domain actions and metrics have one canonical presentation.
   const dossierActions=selected.kind==='route'?<>
     <ClimbingSetterAttribution routeId={selected.id}/>

@@ -136,6 +136,7 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
     const available = await map.getAttribute('data-dem-eligible');
     const cameraButton=map.getByRole('button',{name:'Passa alla vista 2D zenitale'});
     if (available === 'true') {
+      await map.locator('.cb-map-layer-switches summary').click();
       await expect(cameraButton).toBeVisible();
       await cameraButton.click();
       await expect(map.getByRole('button',{name:'Attiva rilievo 3D'})).toBeVisible();
