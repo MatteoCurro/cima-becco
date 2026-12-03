@@ -393,10 +393,13 @@ footer{max-width:880px;margin:0 auto;padding:20px;border-top:1px solid var(--lin
 // Le pagine SEO contengono HTML leggibile senza JS; con JS montano la stessa
 // SPA interattiva della home, senza un layout duplicato su permalink.
 const APP_SHELL=readFileSync(join(DIST,'index.html'),'utf8');
+// Reuse the exact font declarations of the home page: the V1 theme uses Archivo and DM Sans.
+const APP_FONTS=(APP_SHELL.match(/<link\b[^>]*>/gi)||[]).filter(tag=>/https:\/\/fonts\.(?:googleapis|gstatic)\.com\b/.test(tag)).join('\n');
 const APP_ASSETS=[
   ...(APP_SHELL.match(/<script\b[^>]*\btype=["']module["'][^>]*><\/script>/gi)||[]),
   ...(APP_SHELL.match(/<link\b[^>]*\brel=["']stylesheet["'][^>]*>/gi)||[])
 ].filter(tag=>/\b(?:src|href)=["']\/(?:[^"']*\/)?assets\//.test(tag)).join('\n');
+if(!APP_ASSETS.includes('type="module"')&&!APP_ASSETS.includes("type='module'"))throw Error('Missing SPA module in prerendered pages');
 const MARK = '<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="25" fill="#143d2f"/><path d="M18 18 Q18 54 42 57 L51 31 L68 55 Q96 50 99 19" fill="none" stroke="#ff2677" stroke-width="13" stroke-linecap="square"/><path d="M30 66 L54 42 L78 62 L69 90 L39 90Z" fill="#e4ffbe"/><path d="M77 63 L108 73 L74 79Z" fill="#ff2677"/><circle cx="57" cy="65" r="3.7" fill="#143d2f"/></svg>';const pages = [];
 
 function page({ path, title, description, image, jsonLd, body, noindex = false }) {
@@ -407,7 +410,7 @@ function page({ path, title, description, image, jsonLd, body, noindex = false }
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+${APP_FONTS}
 <title>${escape(title)}</title>
 <meta name="description" content="${escape(description)}">
 ${noindex ? '<meta name="robots" content="noindex,follow">' : ''}
@@ -421,7 +424,7 @@ ${noindex ? '<meta name="robots" content="noindex,follow">' : ''}
 <meta property="og:image" content="${escape(image || `${SITE}/og-image.png`)}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
-<style>${STYLE}</style>
+<style id="cb-seo-fallback-style">${STYLE}</style>
 ${APP_ASSETS}
 </head>
 <body>
