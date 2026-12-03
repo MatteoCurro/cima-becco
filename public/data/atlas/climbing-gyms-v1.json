@@ -12617,6 +12617,226 @@
       "position": null,
       "media": [],
       "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0237",
+      "slug": "ortoblock-nuoro",
+      "name": "Ortoblock",
+      "city": "Nuoro",
+      "region": "Sardegna",
+      "address": "Via Monsignor Giuseppe Cogoni 43/45, 08100 Nuoro",
+      "phone": "+393284867027",
+      "email": "ortoblockasd@gmail.com",
+      "sources": [
+        "https://fasi.web.coninet.it/societ%C3%A0/societa.html?layout=elenco&start=200",
+        "https://www.coni.it/it/registro-societa-sportive/home/registro-2-0/registro.html?id_societa=66864&start=56310",
+        "https://www.lanuovasardegna.it/nuoro/cronaca/2013/05/29/news/climber-in-azione-sulle-rocce-dell-ortobene-1.7160235",
+        "https://dovelotrovo.com/en/nuoro/attivita/a-s-d-ortoblock"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Ortoblock è una palestra di arrampicata sportiva a Nuoro, in via Monsignor Cogoni. L'associazione affiliata alla FASI dispone di una parete per allenarsi al coperto; si può usare il recapito del club per verificare le modalità di accesso.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0238",
+      "slug": "bgood-roma-trionfale",
+      "name": "BGOOD · Trionfale",
+      "city": "Roma",
+      "region": "Lazio",
+      "address": "Via Trionfale 11258, 00135 Roma",
+      "phone": "+393387763082",
+      "email": "asdbgood@gmail.com",
+      "sources": [
+        "https://www.asdbgood.it/",
+        "https://www.orangogo.it/corsi/corso-di-arrampicata-per-ragazzi-e-adulti-asd-bgood-roma-1"
+      ],
+      "disciplines": [
+        "boulder",
+        "climbing"
+      ],
+      "description": "BGOOD è una palestra associativa di Roma, in zona Trionfale. Ha settori per arrampicata con corda, blocchi boulder e pannelli di allenamento; propone corsi per adulti e ragazzi.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.asdbgood.it/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "22:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0239",
+      "slug": "goatzilla-berbenno-di-valtellina",
+      "name": "GoatZilla",
+      "city": "Berbenno di Valtellina",
+      "region": "Lombardia",
+      "address": "Via Europa 1428, 23010 Berbenno di Valtellina",
+      "phone": "+393520604700",
+      "email": "info@goatzilla.it",
+      "sources": [
+        "https://goatzilla.it/orari",
+        "https://goatzilla.it/",
+        "https://climbingbusinessjournal.com/italian-brand-evolves-from-climbing-holds-and-hangboards-to-gym/"
+      ],
+      "disciplines": [
+        "boulder",
+        "lead"
+      ],
+      "description": "GoatZilla è una palestra di boulder e arrampicata con corda a Berbenno di Valtellina. Comprende una sala MoonBoard per l'allenamento e organizza corsi dedicati al boulder.",
+      "height": {
+        "metres": 4.5,
+        "kind": "boulder",
+        "source": "https://climbingbusinessjournal.com/italian-brand-evolves-from-climbing-holds-and-hangboards-to-gym/"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://goatzilla.it/orari",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "16:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "11:30",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "11:30",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "11:30",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "16:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "18:00"
+              }
+            ]
+          },
+          {
+            "day": "sun",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "18:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0240",
+      "slug": "direzione-verticale-agerola",
+      "name": "Direzione Verticale · Agerola",
+      "city": "Agerola",
+      "region": "Campania",
+      "address": "Via delle Sorgenti, palazzetto dello sport, 80051 Agerola",
+      "phone": null,
+      "email": null,
+      "sources": [
+        "https://www.direzioneverticale.it/it/palestra-arrampicata",
+        "https://bbfit.it/napoli/agerola/climbing-wall-arrampicata-indoor-agerola-napoli/",
+        "https://www.direzioneverticale.it/it/stage-beginners-arrampicata-principianti-agerola-furore-alta-costiera-amalfitana.htm"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Nel palazzetto dello sport di Agerola, Direzione Verticale propone sessioni su parete indoor con imbrago e corda. Le attività si prenotano tramite il gestore, che comunica anche le modalità per usare la propria attrezzatura.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
     }
   ]
 }
