@@ -1,0 +1,7 @@
+# Palestre: candidato di rilascio operativo
+
+- Catalogo congelato: `f8924c88b3040be29e620361c4e6251bece18a49`. 230 strutture fisiche in 19 regioni; 117 schede con orari ufficiali, 53 con altezza documentata, 3 con foto riutilizzabili e attribuite. È un repertorio verificato in ampliamento, non un censimento esaustivo.
+- Posizioni: 4 punti OSM già verificati, conservati; 91 civici ANNCSU con confine comunale verificato (`f8839851b86a21cf2c56330b5ff3fd099046948c`), collegati solo per ID stabile e indirizzo identico quando mancava una posizione. Il civico non certifica l'ingresso di una struttura. Il sito rende il credito della fonte e il grado di precisione; in assenza di punto mostra l'indirizzo e la ricerca mappa, non un pin stimato.
+- Rilascio web: indice e URL dirette navigabili, ma `noindex,follow` e fuori dalla sitemap. Non cambiare questo stato con la scusa che il repertorio è più grande: indicizzabilità richiede una decisione separata basata sul valore delle schede, qualità delle relazioni e verifica della sitemap.
+- Fuori da questo rilascio: console CMS, login o gestione delle palestre, proposte, upload GPX/media; sito privato e workflow di packaging delle anteprime. La mappa usa le configurazioni già previste dal sito.
+- Prima della produzione: verifica dedicata Gym Chromium/WebKit, build completa e controllo Rifugi sulla base corretta, test delle URL pulite, mappa/crediti, ricerca e layout mobile. Dopo l'eventuale pubblicazione verificare indice e schede reali direttamente sul dominio, senza aggiungere le URL alla Search Console.
