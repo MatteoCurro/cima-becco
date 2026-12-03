@@ -7836,6 +7836,679 @@
       "position": null,
       "media": [],
       "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0127",
+      "slug": "orsi-codroipo",
+      "name": "Palestra Orsi · CAI Codroipo",
+      "city": "Codroipo",
+      "region": "Friuli-Venezia Giulia",
+      "address": "Via Circonvallazione Sud 25",
+      "phone": "+390432900355",
+      "email": "posta@caicodroipo.it",
+      "sources": [
+        "https://www.caicodroipo.it/it/home",
+        "https://www.grupporocciatoriorsi.org/regolamento/",
+        "https://www.caicodroipo.it/it/palestra-arrampicata-codroipo"
+      ],
+      "disciplines": [
+        "lead",
+        "boulder"
+      ],
+      "description": "Palestra del CAI di Codroipo con vie in corda da primo e una zona boulder. L'accesso è su prenotazione tramite il Gruppo Rocciatori Orsi.",
+      "height": {
+        "metres": 18.5,
+        "kind": "wall",
+        "source": "https://www.caicodroipo.it/it/palestra-arrampicata-codroipo"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.caicodroipo.it/it/home",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "19:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "19:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "19:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "19:00",
+                "closes": "23:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0128",
+      "slug": "energy-climbing-box-scandiano",
+      "name": "Energy Climbing Box",
+      "city": "Scandiano",
+      "region": "Emilia-Romagna",
+      "address": "Via Renato Guttuso 4",
+      "phone": "+3905221233194",
+      "email": "info@energyclimbingbox.it",
+      "sources": [
+        "https://www.energyscandiano.it/climbing_box_spazio_arrampicata_scandiano/",
+        "https://walltopia.com/projects/energy-climb/"
+      ],
+      "disciplines": [
+        "boulder",
+        "climbing"
+      ],
+      "description": "Palestra di Scandiano con blocchi, vie in corda e corsi. La sala di arrampicata ha un ingresso distinto dalle altre sedi Energy della città.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0129",
+      "slug": "urban-climb-savona",
+      "name": "Urban Climb Savona",
+      "city": "Savona",
+      "region": "Liguria",
+      "address": "Via Mentana 9",
+      "phone": "+393534677852",
+      "email": "urbanclimbsavona@gmail.com",
+      "sources": [
+        "https://www.urbanclimbsavona.it/contatti/",
+        "https://www.urbanclimbsavona.it/",
+        "https://rrocks.it/palestre/"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Palestra boulder a Savona con blocchi di difficoltà diverse, alcune prese in roccia naturale e noleggio di attrezzatura per chi prova la disciplina.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.urbanclimbsavona.it/contatti/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "18:30",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "18:30",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "18:30",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": []
+          },
+          {
+            "day": "sun",
+            "intervals": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0130",
+      "slug": "vertix-climbing-gym-calice-ligure",
+      "name": "Vertix Climbing Gym",
+      "city": "Calice Ligure",
+      "region": "Liguria",
+      "address": "Piazza Cesio 5",
+      "phone": "+393716254958",
+      "email": "vertixgym@gmail.com",
+      "sources": [
+        "https://rrocks.it/palestre/",
+        "https://fasi.web.coninet.it/societ%C3%A0.html?start=120"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Sala boulder a Calice Ligure dove si alternano blocchi su prese tradizionali e linee con appigli in granito o volumi in calcare.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0131",
+      "slug": "supergiu-orco-feglino",
+      "name": "Supergiù · SUXGIÙ",
+      "city": "Orco Feglino",
+      "region": "Liguria",
+      "address": "Via Condera 19",
+      "phone": "+393402394617",
+      "email": null,
+      "sources": [
+        "https://visitfinaleligure.it/cosa-fare-a-finale-ligure/arrampicata-indoor/",
+        "https://bestclimbingwalls.com/climbing-walls/supergiu"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Palestra boulder dell'entroterra di Finale Ligure, a Orco Feglino. Alla sala dei blocchi si affiancano spazi per il riscaldamento e gli esercizi di tecnica.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0132",
+      "slug": "asti-climbing-asti",
+      "name": "Asti Climbing · CAI Asti",
+      "city": "Asti",
+      "region": "Piemonte",
+      "address": "Corso Palestro 11",
+      "phone": "+390141593528",
+      "email": "asticlimbing@libero.it",
+      "sources": [
+        "https://www.caiasti.it/index.php/palestra",
+        "https://bestclimbingwalls.com/climbing-walls/asti-climbing"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Sala boulder ad Asti nata con il CAI, con pannelli meno inclinati per le prime prove e attività per ragazzi. I turni per i soci CAI sono separati da quelli dell'ASD.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.caiasti.it/index.php/palestra",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "16:30",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "16:30",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "16:30",
+                "closes": "22:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0133",
+      "slug": "rocabloc-sali-vercellese",
+      "name": "Roc@Bloc Boulder House",
+      "city": "Sali Vercellese",
+      "region": "Piemonte",
+      "address": "Via Vercelli 15",
+      "phone": null,
+      "email": "infoscuolacai@gmail.com",
+      "sources": [
+        "https://scuolacaivercelli.wordpress.com/rocbloc-boulder-house/",
+        "https://scuolacaivercelli.wordpress.com/corsi/arrampicata/",
+        "https://www.caivercelli.it/contatti.php"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Sala boulder nel municipio di Sali Vercellese. Offre circa 110 m² arrampicabili, trave e pan Güllich; è accessibile con tesseramento anche senza essere soci CAI.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://scuolacaivercelli.wordpress.com/rocbloc-boulder-house/",
+        "week": [
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "18:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "18:00",
+                "closes": "22:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0134",
+      "slug": "muroduro-trecate",
+      "name": "Muroduro · CAI Novara",
+      "city": "Trecate",
+      "region": "Piemonte",
+      "address": "Corso Roma 58/A",
+      "phone": null,
+      "email": "murodurotrecate@gmail.com",
+      "sources": [
+        "https://cainovara.it/palestra-arrampicata-muroduro/"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Palestra di arrampicata al coperto a Trecate, ampliata dal Gruppo Arrampicata Libera del CAI di Novara con il supporto del comune.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://cainovara.it/palestra-arrampicata-muroduro/",
+        "week": [
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "17:30",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "20:30",
+                "closes": "23:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0135",
+      "slug": "boulder-center-corvara",
+      "name": "Boulder Center Corvara",
+      "city": "Corvara in Badia",
+      "region": "Trentino-Alto Adige",
+      "address": "Strada Burjé 5",
+      "phone": "+390471836103",
+      "email": "ladinia@kletterhalle.it",
+      "sources": [
+        "https://www.altabadia.org/it/poi/cosa-fare-in-alta-badia/dettaglio/poi/boulder-center-corvara",
+        "https://alpenverein.it/huetten-hallen-wege/kletterhallen/"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Palestra boulder al coperto di Corvara in Badia, con ingresso giornaliero e una tariffa dedicata ai ragazzi dai 6 ai 18 anni.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0136",
+      "slug": "boulderhalle-salorno",
+      "name": "Boulderhalle Salurn",
+      "city": "Salorno sulla Strada del Vino",
+      "region": "Trentino-Alto Adige",
+      "address": "Via Aldo Moro 12",
+      "phone": "+393493831546",
+      "email": "salurn@alpenverein.it",
+      "sources": [
+        "https://www.gemeinde.salurn.bz.it/de/Dorfleben/Orte/Ort_fuer_Sport_und_Freizeit/Boulderhalle_Salurn",
+        "https://alpenverein.it/huetten-hallen-wege/kletterhallen/"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Sala boulder di Salorno gestita dalla sezione locale dell'Alpenverein Südtirol. Per le condizioni di accesso e l'allenamento libero si può fare riferimento alla sezione.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0137",
+      "slug": "boulder-telfen-castelrotto",
+      "name": "Sala Boulder Telfen",
+      "city": "Castelrotto",
+      "region": "Trentino-Alto Adige",
+      "address": "Via Telfen/Lanzin 7",
+      "phone": "+390471705090",
+      "email": "schlern@alpenverein.it",
+      "sources": [
+        "https://www.seiseralm.it/it/info-e-service/info-aggiornate/informazioni-a-z/E988A8ED777031D951BADB16B5F74B42-sala-boulder-telfen.html",
+        "https://alpenverein.it/huetten-hallen-wege/kletterhallen/"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Sala boulder del centro sportivo Telfen a Castelrotto, pensata per allenare la tecnica sui blocchi a pochi chilometri da Siusi.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0138",
+      "slug": "boulderraum-sand-campo-tures",
+      "name": "Boulderraum Sand",
+      "city": "Campo Tures",
+      "region": "Trentino-Alto Adige",
+      "address": "Via Hugo von Taufers",
+      "phone": null,
+      "email": "boulderraumsand@gmail.com",
+      "sources": [
+        "https://sandintaufers.alpenverein.it/",
+        "https://alpenverein.it/files/magazin/berge-erleben-05-2023.pdf#page=21"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Sala boulder dell'AVS al piano terra del padiglione musicale di Campo Tures, usata anche per l'avviamento di bambini e ragazzi.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0139",
+      "slug": "kletterhalle-jenesien-san-genesio-atesino",
+      "name": "Kletterhalle Jenesien",
+      "city": "San Genesio Atesino",
+      "region": "Trentino-Alto Adige",
+      "address": "Schrann 4",
+      "phone": "+393495902464",
+      "email": "jenesien@kletterhalle.it",
+      "sources": [
+        "https://gemeinde.jenesien.bz.it/de/Dorfleben/Orte/Ort_fuer_Sport_und_Freizeit/Kletterhalle_Jenesien",
+        "https://alpenverein.it/kletterhalle-jenesien/",
+        "https://alpenverein.it/huetten-hallen-wege/kletterhallen/"
+      ],
+      "disciplines": [
+        "boulder",
+        "climbing"
+      ],
+      "description": "Palestra di San Genesio Atesino con circa 60 vie in corda e una sala boulder separata. Nei mesi invernali sono previsti anche turni domenicali.",
+      "height": {
+        "metres": 12.5,
+        "kind": "wall",
+        "source": "https://gemeinde.jenesien.bz.it/de/Dorfleben/Orte/Ort_fuer_Sport_und_Freizeit/Kletterhalle_Jenesien"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://gemeinde.jenesien.bz.it/de/Dorfleben/Orte/Ort_fuer_Sport_und_Freizeit/Kletterhalle_Jenesien",
+        "week": [
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "18:00",
+                "closes": "22:30"
+              }
+            ],
+            "season": [
+              9,
+              4
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "18:00",
+                "closes": "22:30"
+              }
+            ],
+            "season": [
+              9,
+              4
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "18:00",
+                "closes": "22:30"
+              }
+            ],
+            "season": [
+              9,
+              4
+            ]
+          },
+          {
+            "day": "sun",
+            "intervals": [
+              {
+                "opens": "15:00",
+                "closes": "19:00"
+              }
+            ],
+            "season": [
+              11,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0140",
+      "slug": "kletterhalle-eppan-appiano",
+      "name": "Kletterhalle Eppan · Raiffeisenhalle",
+      "city": "Appiano sulla Strada del Vino",
+      "region": "Trentino-Alto Adige",
+      "address": "Via dei Cappuccini 25",
+      "phone": null,
+      "email": "st.pauls@alpenverein.it",
+      "sources": [
+        "https://www.eppan.eu/de/Kletterhalle_St_Michael_Eppan",
+        "https://alpenverein.it/huetten-hallen-wege/kletterhallen/",
+        "https://www.kalterersee.com/de/freizeit-aktiv/weitere-sportarten/bergsteigen-klettern/kletterhalle-eppan/"
+      ],
+      "disciplines": [
+        "boulder",
+        "climbing"
+      ],
+      "description": "Palestra di arrampicata nel complesso Raiffeisenhalle a San Michele, Appiano, con vie in corda, una zona boulder e un pannello a inclinazione variabile.",
+      "height": {
+        "metres": 8.5,
+        "kind": "wall",
+        "source": "https://www.kalterersee.com/de/freizeit-aktiv/weitere-sportarten/bergsteigen-klettern/kletterhalle-eppan/"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0141",
+      "slug": "kletterhalle-st-martin-san-martino-in-passiria",
+      "name": "Kletterhalle St. Martin",
+      "city": "San Martino in Passiria",
+      "region": "Trentino-Alto Adige",
+      "address": "Malerweg 1",
+      "phone": null,
+      "email": "avs.stmartinpass@rolmail.net",
+      "sources": [
+        "https://www.stmp.it/de/Dorfleben/Orte/Ort_fuer_Sport_und_Freizeit/Kletterhalle_St_Martin_in_Passeier",
+        "https://alpenverein.it/huetten-hallen-wege/kletterhallen/"
+      ],
+      "disciplines": [
+        "boulder",
+        "climbing"
+      ],
+      "description": "Palestra di San Martino in Passiria al piano interrato della scuola media, con circa 40 vie e una sala boulder. L'accesso si concorda con l'AVS.",
+      "height": {
+        "metres": 9.5,
+        "kind": "wall",
+        "source": "https://www.stmp.it/de/Dorfleben/Orte/Ort_fuer_Sport_und_Freizeit/Kletterhalle_St_Martin_in_Passeier"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0142",
+      "slug": "kletterhalle-sexten-sesto",
+      "name": "Kletterhalle Sexten · Sport Sexten",
+      "city": "Sesto",
+      "region": "Trentino-Alto Adige",
+      "address": "Via Waldheim 23",
+      "phone": "+390474862546",
+      "email": "sportsexten@gmail.com",
+      "sources": [
+        "https://www.sexten.eu/de/Kletterhalle_Sexten",
+        "https://www.dreizinnen.com/de/infos/kletterhalle_46853",
+        "https://alpenverein.it/huetten-hallen-wege/kletterhallen/"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Pareti indoor al centro sportivo di Sesto con due dispositivi di autoassicurazione. L'accesso digitale è disponibile previa registrazione, anche fuori dagli orari della reception.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0143",
+      "slug": "stickla-san-pancrazio",
+      "name": "Sticklä · Kletterhalle St. Pankraz",
+      "city": "San Pancrazio",
+      "region": "Trentino-Alto Adige",
+      "address": "Auf der Sand 6",
+      "phone": "+390473550245",
+      "email": "kletterhalle@avs-stpankraz.it",
+      "sources": [
+        "https://www.merano-suedtirol.it/de/ultental/aktivurlaub/sport-freizeit/klettern/rid-C34FEE3D28CDB8813E4DD078849627A4-p-kletterhalle-st-pankraz.html",
+        "https://alpenverein.it/huetten-hallen-wege/kletterhallen/"
+      ],
+      "disciplines": [
+        "boulder",
+        "climbing"
+      ],
+      "description": "Palestra AVS per arrampicata in corda e boulder a San Pancrazio, in Val d'Ultimo. Il centro pubblica separatamente orari e condizioni di accesso.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0144",
+      "slug": "palestra-mazzali-bolzano",
+      "name": "Palestra di arrampicata Paola Mazzali",
+      "city": "Bolzano",
+      "region": "Trentino-Alto Adige",
+      "address": "Viale Trieste, palasport Paola Mazzali",
+      "phone": "+390471283391",
+      "email": "bozen@alpenverein.it",
+      "sources": [
+        "https://www.gemeinde.bozen.bz.it/Stadtleben/Orte/Kletterhalle-Triester-Strasse",
+        "https://alpenverein.it/huetten-hallen-wege/kletterhallen/"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Parete comunale di 8 metri per l'arrampicata sportiva nel palasport Paola Mazzali di Bolzano, distinta dalle altre strutture cittadine di Salewa.",
+      "height": {
+        "metres": 8,
+        "kind": "wall",
+        "source": "https://www.gemeinde.bozen.bz.it/Stadtleben/Orte/Kletterhalle-Triester-Strasse"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
     }
   ]
 }
