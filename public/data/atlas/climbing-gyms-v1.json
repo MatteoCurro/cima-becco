@@ -373,6 +373,97 @@
       "position": null,
       "media": [],
       "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0016",
+      "height": {
+        "metres": 19,
+        "kind": "wall",
+        "source": "https://www.salewa-cube.com/it/headquarter/arrampicare"
+      },
+      "position": {
+        "lat": 46.4702,
+        "lng": 11.31477,
+        "source": "https://www.openstreetmap.org/node/1863341904",
+        "license": "ODbL"
+      },
+      "media": [
+        {
+          "kind": "photo",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Salewa_Climbing_Wall_1%2C_Bolzano_Bozen%2C_Italy.jpg/960px-Salewa_Climbing_Wall_1%2C_Bolzano_Bozen%2C_Italy.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Salewa_Climbing_Wall_1,_Bolzano_Bozen,_Italy.jpg",
+          "author": "Emilio2005",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "caption": "Foto d’archivio del 2012 · miniatura",
+          "subjectVerified": true,
+          "reuseAllowed": true
+        }
+      ],
+      "slug": "salewa-cube-bolzano-sud",
+      "name": "Salewa Cube · Bolzano Sud",
+      "city": "Bolzano",
+      "region": "Trentino-Alto Adige",
+      "address": "Via Waltraud Gebert Deeg 4, 39100 Bolzano",
+      "phone": "+3904711886867",
+      "email": "info@salewa-cube.com",
+      "sources": [
+        "https://www.salewa-cube.com/it/headquarter/arrampicare",
+        "https://www.salewa-cube.com/it/headquarter/come-arrivare",
+        "https://www.bolzano-bozen.it/it/bolzano-bozen-card/bonus-partner.html"
+      ],
+      "disciplines": [
+        "lead",
+        "boulder"
+      ],
+      "description": "Palestra della sede centrale Salewa: aree per il lead e il boulder, con vie al coperto e all’aperto.",
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0017",
+      "height": null,
+      "position": null,
+      "media": [],
+      "slug": "salewa-cube-waltherpark-bolzano",
+      "name": "Salewa Cube · WaltherPark",
+      "city": "Bolzano",
+      "region": "Trentino-Alto Adige",
+      "address": "Piazza Alto Adige 1, 39100 Bolzano",
+      "phone": "+3904711390529",
+      "email": "info@salewa-cube.com",
+      "sources": [
+        "https://www.salewa-cube.com/it/waltherpark/come-arrivare",
+        "https://www.salewa-cube.com/it/waltherpark/corsi"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Palestra boulder nel WaltherPark, di fronte alla stazione ferroviaria. È distinta dall’impianto Salewa di Bolzano Sud.",
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0018",
+      "height": null,
+      "position": null,
+      "media": [],
+      "slug": "salewa-cube-varese",
+      "name": "Salewa Cube · Varese",
+      "city": "Varese",
+      "region": "Lombardia",
+      "address": "Via Pergine 12, Varese",
+      "phone": "+393931859375",
+      "email": "info.varese@salewa-cube.com",
+      "sources": [
+        "https://www.salewa-cube.com/it/varese",
+        "https://www.salewa-cube.com/it/varese/corsi"
+      ],
+      "disciplines": [
+        "boulder",
+        "lead",
+        "speed"
+      ],
+      "description": "Centro nel quartiere San Fermo con lead e boulder al coperto e una parete speed all’esterno.",
+      "verifiedOn": "2026-12-03"
     }
   ]
 }

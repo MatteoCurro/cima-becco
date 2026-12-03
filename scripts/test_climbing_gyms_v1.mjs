@@ -15,6 +15,11 @@ test('public routes only for reviewed pilot, not for unverified candidates', () 
   assert.equal(pages.length,gyms.length+1);
   assert.ok(pages.every(p=>p.noindex));
   assert.equal(pages.filter(p=>p.jsonLd.geo).length,gyms.filter(g=>g.position).length);
+  const photoPages=pages.filter(p=>p.image);
+  assert.equal(photoPages.length,1);
+  assert.equal(photoPages[0].path,'palestre/salewa-cube-bolzano-sud/');
+  assert.match(photoPages[0].body,/Emilio2005/);
+  assert.match(photoPages[0].body,/creativecommons.org\/licenses\/by-sa\/3.0/);
   assert.match(pages.find(p=>p.path==='palestre/palaroccia-quarto/').body,/Via Viticella 98, Quarto/);
 });
 

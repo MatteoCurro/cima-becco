@@ -12,7 +12,7 @@ type Gym = {
   disciplines: Discipline[]; description: string; sources: string[]; verifiedOn: string;
   height: { metres: number; kind: 'wall' | 'tower' | 'boulder'; source: string } | null;
   position: { lat: number; lng: number; source: string; license: string } | null;
-  media: Array<{ kind: 'photo' | 'logo'; url: string; source: string; author: string; license: string; subjectVerified: boolean; reuseAllowed: boolean }>;
+  media: Array<{ kind: 'photo' | 'logo'; url: string; source: string; author: string; license: string; licenseUrl: string; caption?: string; subjectVerified: boolean; reuseAllowed: boolean }>;
 };
 
 const BASE = import.meta.env.BASE_URL;
@@ -26,10 +26,13 @@ const readSlug = () => {
 };
 function allowedMedia(gym: Gym, kind: 'photo' | 'logo') {
   return gym.media.find(x => x.kind === kind && x.subjectVerified && x.reuseAllowed && x.author && x.license &&
-    x.source.startsWith('https://') && x.url.startsWith('https://'));
+    x.source.startsWith('https://') && x.url.startsWith('https://') && x.licenseUrl?.startsWith('https://'));
 }
 function mediaImage(media: NonNullable<ReturnType<typeof allowedMedia>>, alt: string) {
   return <img src={media.url} alt={alt} loading="lazy" decoding="async" />;
+}
+function mediaCredit(media: NonNullable<ReturnType<typeof allowedMedia>>) {
+  return <>{media.caption && media.caption + ' · '}<a href={media.source} rel="noopener noreferrer">{media.author}</a> · <a href={media.licenseUrl} rel="noopener noreferrer">{media.license}</a></>;
 }
 function gymMapPoint(gym: Gym): NaturalMapPoint[] {
   return gym.position ? [{ lat: gym.position.lat, lng: gym.position.lng, slug: gym.slug, name: gym.name, subtype: 'gym' }] : [];
@@ -50,7 +53,7 @@ function GymDossier({ gym }: { gym: Gym }) {
     kind="gym" title={gym.name} summary={gym.description}
     logo={logo && mediaImage(logo, 'Logo di ' + gym.name)}
     actions={<a href={gym.sources[0]} rel="noopener noreferrer">Sito ufficiale</a>}
-    mediaStage={photo ? <figure>{mediaImage(photo, gym.name)}<figcaption>{photo.author} · {photo.license}</figcaption></figure> : map || undefined}
+    mediaStage={photo ? <figure className="cbv1-org__photo">{mediaImage(photo, gym.name)}<figcaption>{mediaCredit(photo)}</figcaption></figure> : map || undefined}
     indexHref={INDEX} indexLabel="Tutte le palestre" board={[]}
     sections={[
       { id: 'struttura', title: 'LA STRUTTURA.', content: <dl className="cbv1-org__facts">
@@ -66,8 +69,8 @@ function GymDossier({ gym }: { gym: Gym }) {
     ]}
     sourceLinks={<><p>Fonti della scheda · verificate il {gym.verifiedOn.split('-').reverse().join('/')}. Per orari e prezzi aggiornati consulta il gestore.</p>
       <ul>{gym.sources.map((link, index) => <li key={link}><a href={link} rel="noopener noreferrer">Fonte ufficiale {index + 1}</a></li>)}</ul>
-      {logo && <p><a href={logo.source} rel="noopener noreferrer">Logo: {logo.author} · {logo.license}</a></p>}
-      {photo && <p><a href={photo.source} rel="noopener noreferrer">Foto: {photo.author} · {photo.license}</a></p>}
+      {logo && <p>Logo: {mediaCredit(logo)}</p>}
+      {photo && <p>Foto: {mediaCredit(photo)}</p>}
       {gym.position && <p>Posizione: © <a href="https://www.openstreetmap.org/copyright">contributori OpenStreetMap</a> · {gym.position.license}</p>}</>}
   />;
 }
@@ -135,7 +138,7 @@ export function GymsPage() {
       emptyMessage={loadError ? 'Impossibile caricare il catalogo. Riprova più tardi.' : gyms ? 'Nessuna palestra corrisponde ai filtri.' : 'Caricamento del catalogo…'}
       renderRow={gym => { const photo = allowedMedia(gym, 'photo'); return <IndexResultRow href={href(gym)} title={gym.name}
         eyebrow={gym.city + ' · ' + gym.region} summary={gym.description} facts={gym.disciplines.map(x => DISCIPLINES[x]).join(' · ')}
-        media={photo && mediaImage(photo, gym.name)} mediaCaption={photo ? [photo.author,photo.license].join(' · ') : undefined}
+        media={photo && mediaImage(photo, gym.name)} mediaCaption={photo ? [photo.caption, photo.author,photo.license].filter(Boolean).join(' · ') : undefined}
         highlighted={selectedGym?.slug === gym.slug} />; }}
     />
   </AtlasShell>;

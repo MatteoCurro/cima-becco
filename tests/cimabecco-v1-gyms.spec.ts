@@ -25,3 +25,9 @@ test('coordinate-bearing dossier has a cited pin, direct URL and no horizontal o
   await expect(page.getByRole('link',{name:'Posizione su OpenStreetMap'})).toHaveAttribute('href','https://www.openstreetmap.org/node/14253640801');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(1440);
 });
+
+test('licensed archival photo appears on the correct physical branch with author and licence', async ({ page }) => {
+  await page.goto('/palestre/salewa-cube-bolzano-sud/');
+  await expect(page.getByRole('figure').filter({hasText:'Foto d’archivio del 2012'})).toBeVisible();
+  await expect(page.getByRole('link',{name:'CC BY-SA 3.0'}).first()).toHaveAttribute('href','https://creativecommons.org/licenses/by-sa/3.0/');
+});

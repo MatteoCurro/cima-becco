@@ -34,7 +34,7 @@ export function verifyClimbingGyms(value) {
       !['wall','tower','boulder'].includes(h.kind) || !e.sources.includes(h.source)))
       invalid('altezza senza unità, tipo o fonte');
     if (!Array.isArray(e.media) || e.media.some(m => !m || !['photo','logo'].includes(m.kind) ||
-      !m.subjectVerified || !m.reuseAllowed || !https(m.url) || !https(m.source) || !text(m.author) || !text(m.license)))
+      !m.subjectVerified || !m.reuseAllowed || !https(m.url) || !https(m.source) || !https(m.licenseUrl) || !text(m.author) || !text(m.license)))
       invalid('media senza prova di corrispondenza e riuso');
   }
   return value.gyms;
@@ -51,15 +51,19 @@ export function writeClimbingGymPages({file,site,page,escape,crumbs}) {
       '<ul class="list">'+gyms.map(e=>'<li><a href="'+index+e.slug+'/">'+escape(e.name)+'</a> · '+escape(e.city)+'</li>').join('')+'</ul>',
   });
   for (const e of gyms) {
+    const photo=e.media.find(m=>m.kind==='photo');
     page({
       path:'palestre/'+e.slug+'/', title:e.name+' · '+e.city+' · Cima Becco',
-      description:e.description, noindex:true,
+      description:e.description, noindex:true, image:photo?.url ?? null,
       jsonLd:{'@context':'https://schema.org','@type':'SportsActivityLocation',name:e.name,
         url:index+e.slug+'/',sameAs:e.sources[0],
         address:{'@type':'PostalAddress',streetAddress:e.address,addressLocality:e.city,addressRegion:e.region,addressCountry:'IT'},
         ...(e.phone?{telephone:e.phone}:{}),
         ...(e.position?{geo:{'@type':'GeoCoordinates',latitude:e.position.lat,longitude:e.position.lng}}:{})},
       body:crumbs([['Palestre',index],[e.name,null]])+'<h1>'+escape(e.name)+'</h1>'+
+        (photo?'<figure><img src="'+escape(photo.url)+'" alt="'+escape(e.name)+'" loading="lazy"><figcaption>'+
+          (photo.caption?escape(photo.caption)+' · ':'')+'<a href="'+escape(photo.source)+'">'+escape(photo.author)+
+          '</a> · <a href="'+escape(photo.licenseUrl)+'">'+escape(photo.license)+'</a></figcaption></figure>':'')+
         '<p>'+escape(e.description)+'</p><p>'+escape(e.address)+'</p><p>'+
         escape(e.disciplines.map(k => LABELS[k]).join(' · '))+'</p>'+
         '<p><a href="'+escape(e.sources[0])+'" rel="noopener noreferrer">Fonte ufficiale</a></p>'+
