@@ -1,5 +1,5 @@
 {
-  "status": "staging-only; do not auto-import",
+  "status": "verified civic evidence only; not imported into catalog",
   "inputCommit": "4928bc449ebb938f548dccb5d44f844a01a746e0",
   "checkedOn": "2026-12-03",
   "inputGyms": 55,
@@ -8,12 +8,17 @@
   "unmatched": 27,
   "source": {
     "producer": "Agenzia delle Entrate / Istat (ANNCSU)",
-    "publisher": "Cose&Robe (@gbvitrano), public derived API",
+    "publisher": "anncsu-open/anncsu-viewer original ZIP archive; CC BY 4.0; Cose&Robe API for candidate lookup and boundary check",
     "officialDataset": "https://www.anncsu.gov.it/it/consultazione-dellarchivio/open-data/",
     "mirrorDocs": "https://gbvitrano.github.io/ANNCSU/",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "release": "Exact upstream snapshot not declared by mirror API; composite civic locator and exact public API query provided for every row.",
-    "modified": "Selected matching business civics only, normalized aliases where documented, structured WGS84 coordinate evidence. Not verified business entrance."
+    "release": {
+      "date": "2026-11-02",
+      "metadata": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+      "zip": "https://pub-1e760dc850cb4a5aa5f8afb77713f8cd.r2.dev/rilasci/2026-11-02/indirizzarioItalia_20261102.zip",
+      "verifiedSha256": "d2220dc3d92af0c12b42e5d238a536253ab290cd6a4f5b5419ee125a745bb01a"
+    },
+    "modified": "Mirror candidates verified byte-for-byte against the checksummed original ANNCSU CSV civic row/coordinates, with canonical civic access and survey method retained. WGS84 map display uses source degree coordinates; this is the civic access, not a verified gym entrance."
   },
   "byId": {
     "it-gym-0001": {
@@ -31,10 +36,14 @@
         "lng": 11.0215392,
         "provider": "anncsu",
         "precision": "address",
-        "source": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.L781&ODONIMO=eq.VIA%20CA'%20DI%20MAZZE'&CIVICO=eq.21&ESPONENTE=is.null",
-        "license": "CC BY 4.0"
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "3297453",
+        "surveyMethod": 3
       },
-      "outsideMunicipality": false
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.L781&ODONIMO=eq.VIA%20CA'%20DI%20MAZZE'&CIVICO=eq.21&ESPONENTE=is.null"
     },
     "it-gym-0010": {
       "catalogAddress": "Via Biordo Michelotti 22, interni 14/17, 00176 Roma",
@@ -51,10 +60,14 @@
         "lng": 12.5380634,
         "provider": "anncsu",
         "precision": "address",
-        "source": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.H501&ODONIMO=eq.VIA%20BIORDO%20MICHELOTTI&CIVICO=eq.22&ESPONENTE=is.null",
-        "license": "CC BY 4.0"
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "5823846",
+        "surveyMethod": 3
       },
-      "outsideMunicipality": false
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.H501&ODONIMO=eq.VIA%20BIORDO%20MICHELOTTI&CIVICO=eq.22&ESPONENTE=is.null"
     },
     "it-gym-0011": {
       "catalogAddress": "Via Edoardo Maragliano 5, 00151 Roma",
@@ -71,10 +84,14 @@
         "lng": 12.4425841,
         "provider": "anncsu",
         "precision": "address",
-        "source": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.H501&ODONIMO=eq.VIA%20EDOARDO%20MARAGLIANO&CIVICO=eq.5&ESPONENTE=is.null",
-        "license": "CC BY 4.0"
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "5723818",
+        "surveyMethod": 3
       },
-      "outsideMunicipality": false
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.H501&ODONIMO=eq.VIA%20EDOARDO%20MARAGLIANO&CIVICO=eq.5&ESPONENTE=is.null"
     },
     "it-gym-0012": {
       "catalogAddress": "Via Sampolo 8, 90139 Palermo",
@@ -91,10 +108,14 @@
         "lng": 13.357045,
         "provider": "anncsu",
         "precision": "address",
-        "source": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.G273&ODONIMO=eq.VIA%20SAMPOLO&CIVICO=eq.8&ESPONENTE=is.null",
-        "license": "CC BY 4.0"
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "1343140",
+        "surveyMethod": 3
       },
-      "outsideMunicipality": false
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.G273&ODONIMO=eq.VIA%20SAMPOLO&CIVICO=eq.8&ESPONENTE=is.null"
     },
     "it-gym-0013": {
       "catalogAddress": "Largo Giuseppe Dessì 1, Cagliari",
@@ -111,10 +132,14 @@
         "lng": 9.1178,
         "provider": "anncsu",
         "precision": "address",
-        "source": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.B354&ODONIMO=eq.LARGO%20GIUSEPPE%20DESSI'&CIVICO=eq.1&ESPONENTE=is.null",
-        "license": "CC BY 4.0"
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "32555248",
+        "surveyMethod": 4
       },
-      "outsideMunicipality": false
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.B354&ODONIMO=eq.LARGO%20GIUSEPPE%20DESSI'&CIVICO=eq.1&ESPONENTE=is.null"
     },
     "it-gym-0014": {
       "catalogAddress": "Via Viticella 98, Quarto (NA)",
@@ -131,10 +156,14 @@
         "lng": 14.126313,
         "provider": "anncsu",
         "precision": "address",
-        "source": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.H114&ODONIMO=eq.VIA%20VITICELLA&CIVICO=eq.98&ESPONENTE=is.null",
-        "license": "CC BY 4.0"
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "24208016",
+        "surveyMethod": 4
       },
-      "outsideMunicipality": false
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.H114&ODONIMO=eq.VIA%20VITICELLA&CIVICO=eq.98&ESPONENTE=is.null"
     },
     "it-gym-0015": {
       "catalogAddress": "Via del Timo 21, 09134 Cagliari",
@@ -151,10 +180,14 @@
         "lng": 9.11379,
         "provider": "anncsu",
         "precision": "address",
-        "source": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.B354&ODONIMO=eq.VIA%20DEL%20TIMO&CIVICO=eq.21&ESPONENTE=is.null",
-        "license": "CC BY 4.0"
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "32537835",
+        "surveyMethod": 4
       },
-      "outsideMunicipality": false
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.B354&ODONIMO=eq.VIA%20DEL%20TIMO&CIVICO=eq.21&ESPONENTE=is.null"
     },
     "it-gym-0017": {
       "catalogAddress": "Piazza Alto Adige 1, 39100 Bolzano",
@@ -171,10 +204,14 @@
         "lng": 11.3555778,
         "provider": "anncsu",
         "precision": "address",
-        "source": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.A952&ODONIMO=eq.PIAZZA%20ALTO%20ADIGE&CIVICO=eq.1&ESPONENTE=is.null",
-        "license": "CC BY 4.0"
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "35255508",
+        "surveyMethod": 3
       },
-      "outsideMunicipality": false
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.A952&ODONIMO=eq.PIAZZA%20ALTO%20ADIGE&CIVICO=eq.1&ESPONENTE=is.null"
     },
     "it-gym-0018": {
       "catalogAddress": "Via Pergine 12, Varese",
@@ -191,10 +228,14 @@
         "lng": 8.8521133,
         "provider": "anncsu",
         "precision": "address",
-        "source": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.L682&ODONIMO=eq.VIA%20PERGINE&CIVICO=eq.12&ESPONENTE=is.null",
-        "license": "CC BY 4.0"
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "35777367",
+        "surveyMethod": 5
       },
-      "outsideMunicipality": false
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.L682&ODONIMO=eq.VIA%20PERGINE&CIVICO=eq.12&ESPONENTE=is.null"
     },
     "it-gym-0020": {
       "catalogAddress": "Via Albegna 15, Pescara",
@@ -211,10 +252,14 @@
         "lng": 14.197106,
         "provider": "anncsu",
         "precision": "address",
-        "source": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.G482&ODONIMO=eq.VIA%20ALBEGNA&CIVICO=eq.15&ESPONENTE=is.null",
-        "license": "CC BY 4.0"
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "1541076",
+        "surveyMethod": 4
       },
-      "outsideMunicipality": false
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.G482&ODONIMO=eq.VIA%20ALBEGNA&CIVICO=eq.15&ESPONENTE=is.null"
     },
     "it-gym-0021": {
       "catalogAddress": "Piazza Umbria Jazz 1/E, 06125 Perugia",
@@ -231,10 +276,14 @@
         "lng": 12.361104,
         "provider": "anncsu",
         "precision": "address",
-        "source": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.G478&ODONIMO=eq.PIAZZA%20UMBRIA%20JAZZ&CIVICO=eq.1&ESPONENTE=eq.E",
-        "license": "CC BY 4.0"
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "31990152",
+        "surveyMethod": 4
       },
-      "outsideMunicipality": false
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.G478&ODONIMO=eq.PIAZZA%20UMBRIA%20JAZZ&CIVICO=eq.1&ESPONENTE=eq.E"
     },
     "it-gym-0028": {
       "catalogAddress": "Contrada Fontezucca 30, 62100 Macerata",
@@ -251,10 +300,14 @@
         "lng": 13.4407602,
         "provider": "anncsu",
         "precision": "address",
-        "source": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.E783&ODONIMO=eq.CONTRADA%20FONTEZUCCA&CIVICO=eq.30&ESPONENTE=is.null",
-        "license": "CC BY 4.0"
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "33812993",
+        "surveyMethod": 4
       },
-      "outsideMunicipality": false
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.E783&ODONIMO=eq.CONTRADA%20FONTEZUCCA&CIVICO=eq.30&ESPONENTE=is.null"
     },
     "it-gym-0045": {
       "catalogAddress": "Via Trento 26, 24035 Curno",
@@ -271,10 +324,14 @@
         "lng": 9.61974,
         "provider": "anncsu",
         "precision": "address",
-        "source": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.D221&ODONIMO=eq.VIA%20TRENTO&CIVICO=eq.26&ESPONENTE=is.null",
-        "license": "CC BY 4.0"
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "8688373",
+        "surveyMethod": 3
       },
-      "outsideMunicipality": false
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.D221&ODONIMO=eq.VIA%20TRENTO&CIVICO=eq.26&ESPONENTE=is.null"
     },
     "it-gym-0047": {
       "catalogAddress": "Viale Lombardia 51, 20861 Brugherio",
@@ -291,10 +348,14 @@
         "lng": 9.2912185,
         "provider": "anncsu",
         "precision": "address",
-        "source": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.B212&ODONIMO=eq.VIALE%20LOMBARDIA&CIVICO=eq.51&ESPONENTE=is.null",
-        "license": "CC BY 4.0"
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "9861061",
+        "surveyMethod": 4
       },
-      "outsideMunicipality": false
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.B212&ODONIMO=eq.VIALE%20LOMBARDIA&CIVICO=eq.51&ESPONENTE=is.null"
     },
     "it-gym-0048": {
       "catalogAddress": "Via del Lavoro 45, 40033 Casalecchio di Reno",
@@ -311,10 +372,14 @@
         "lng": 11.2617588,
         "provider": "anncsu",
         "precision": "address",
-        "source": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.B880&ODONIMO=eq.VIA%20DEL%20LAVORO&CIVICO=eq.45&ESPONENTE=is.null",
-        "license": "CC BY 4.0"
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "18758289",
+        "surveyMethod": 3
       },
-      "outsideMunicipality": false
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.B880&ODONIMO=eq.VIA%20DEL%20LAVORO&CIVICO=eq.45&ESPONENTE=is.null"
     },
     "it-gym-0050": {
       "catalogAddress": "Via Ippolito Guidetti 32, 44124 Ferrara",
@@ -331,10 +396,14 @@
         "lng": 11.59755,
         "provider": "anncsu",
         "precision": "address",
-        "source": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.D548&ODONIMO=eq.VIA%20IPPOLITO%20GUIDETTI&CIVICO=eq.32&ESPONENTE=is.null",
-        "license": "CC BY 4.0"
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "22223541",
+        "surveyMethod": 4
       },
-      "outsideMunicipality": false
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.D548&ODONIMO=eq.VIA%20IPPOLITO%20GUIDETTI&CIVICO=eq.32&ESPONENTE=is.null"
     },
     "it-gym-0051": {
       "catalogAddress": "Via del Tirassegno 31/E, 41122 Modena",
@@ -351,10 +420,14 @@
         "lng": 10.91412,
         "provider": "anncsu",
         "precision": "address",
-        "source": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.F257&ODONIMO=eq.VIA%20DEL%20TIRASSEGNO&CIVICO=eq.31&ESPONENTE=eq.E",
-        "license": "CC BY 4.0"
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "35606774",
+        "surveyMethod": 4
       },
-      "outsideMunicipality": false
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.F257&ODONIMO=eq.VIA%20DEL%20TIRASSEGNO&CIVICO=eq.31&ESPONENTE=eq.E"
     },
     "it-gym-0052": {
       "catalogAddress": "Via Sassonegro 88, 00169 Roma",
@@ -371,10 +444,14 @@
         "lng": 12.5973254,
         "provider": "anncsu",
         "precision": "address",
-        "source": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.H501&ODONIMO=eq.VIA%20SASSONEGRO&CIVICO=eq.88&ESPONENTE=is.null",
-        "license": "CC BY 4.0"
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "33142245",
+        "surveyMethod": 3
       },
-      "outsideMunicipality": false
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.H501&ODONIMO=eq.VIA%20SASSONEGRO&CIVICO=eq.88&ESPONENTE=is.null"
     },
     "it-gym-0053": {
       "catalogAddress": "Via Torino 168, 10093 Collegno",
@@ -391,10 +468,14 @@
         "lng": 7.5706231,
         "provider": "anncsu",
         "precision": "address",
-        "source": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.C860&ODONIMO=eq.VIA%20TORINO&CIVICO=eq.168&ESPONENTE=is.null",
-        "license": "CC BY 4.0"
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "32429351",
+        "surveyMethod": 4
       },
-      "outsideMunicipality": false
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.C860&ODONIMO=eq.VIA%20TORINO&CIVICO=eq.168&ESPONENTE=is.null"
     },
     "it-gym-0007": {
       "catalogAddress": "Via Alessio Baldovinetti 1A, Firenze",
@@ -411,14 +492,18 @@
         "lng": 11.2234237,
         "provider": "anncsu",
         "precision": "address",
-        "source": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.D612&ODONIMO=eq.VIA%20ALESSO%20BALDOVINETTI&CIVICO=eq.1&ESPONENTE=eq.A",
-        "license": "CC BY 4.0"
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "32685457",
+        "surveyMethod": 4
       },
       "outsideMunicipality": false,
       "addressAliasEvidence": [
         "https://www.stonemonkey.it/index.php/it/la-palestra/dove-siamo",
         "https://sds.comune.fi.it/sites/sds.comune.fi.it/files/2022-10/stradario_del_Comune_di_Firenze.pdf#page=4"
-      ]
+      ],
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.D612&ODONIMO=eq.VIA%20ALESSO%20BALDOVINETTI&CIVICO=eq.1&ESPONENTE=eq.A"
     },
     "it-gym-0008": {
       "catalogAddress": "Corso Tre Venezie 20, interno 6, 35135 Padova",
@@ -435,14 +520,18 @@
         "lng": 11.8713501,
         "provider": "anncsu",
         "precision": "address",
-        "source": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.G224&ODONIMO=eq.CORSO%20DELLE%20TRE%20VENEZIE&CIVICO=eq.20&ESPONENTE=is.null",
-        "license": "CC BY 4.0"
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "33261210",
+        "surveyMethod": 4
       },
       "outsideMunicipality": false,
       "addressAliasEvidence": [
         "https://intellighenziaproject.it/contatti/",
         "https://www.comune.padova.it/sites/default/files/attachment/Viario%20con%20sezioni%20elettorali.pdf#page=128"
-      ]
+      ],
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.G224&ODONIMO=eq.CORSO%20DELLE%20TRE%20VENEZIE&CIVICO=eq.20&ESPONENTE=is.null"
     },
     "it-gym-0026": {
       "catalogAddress": "Corso Garibaldi 384, Siderno (RC)",
@@ -459,13 +548,17 @@
         "lng": 16.2884081,
         "provider": "anncsu",
         "precision": "address",
-        "source": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.I725&ODONIMO=eq.CORSO%20GIUSEPPE%20GARIBALDI&CIVICO=eq.384&ESPONENTE=is.null",
-        "license": "CC BY 4.0"
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "13645278",
+        "surveyMethod": 4
       },
       "outsideMunicipality": false,
       "addressAliasEvidence": [
         "https://www.lacruxssd.it/"
-      ]
+      ],
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.I725&ODONIMO=eq.CORSO%20GIUSEPPE%20GARIBALDI&CIVICO=eq.384&ESPONENTE=is.null"
     },
     "it-gym-0031": {
       "catalogAddress": "Am Priel 9, 39042 Bressanone",
@@ -482,13 +575,17 @@
         "lng": 11.6568076,
         "provider": "anncsu",
         "precision": "address",
-        "source": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.B160&ODONIMO=eq.PIAZZA%20PRIEL&CIVICO=eq.9&ESPONENTE=is.null",
-        "license": "CC BY 4.0"
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "34498022",
+        "surveyMethod": 3
       },
       "outsideMunicipality": false,
       "addressAliasEvidence": [
         "https://vertikale.it/it/indicazioni-e-orari-di-apertura/"
-      ]
+      ],
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.B160&ODONIMO=eq.PIAZZA%20PRIEL&CIVICO=eq.9&ESPONENTE=is.null"
     },
     "it-gym-0036": {
       "catalogAddress": "Via Lago 16 (Seeweg), 39034 Dobbiaco",
@@ -505,14 +602,18 @@
         "lng": 12.2232451,
         "provider": "anncsu",
         "precision": "address",
-        "source": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.D311&ODONIMO=eq.VIA%20AL%20LAGO&CIVICO=eq.16&ESPONENTE=is.null",
-        "license": "CC BY 4.0"
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "33339835",
+        "surveyMethod": 3
       },
       "outsideMunicipality": false,
       "addressAliasEvidence": [
         "https://www.worldcup-dobbiaco.it/it/impressum/",
         "https://www.dreizinnen.com/_default_upload_bucket/26-Sommerfahrplan_orario_estivo.pdf#page=40"
-      ]
+      ],
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.D311&ODONIMO=eq.VIA%20AL%20LAGO&CIVICO=eq.16&ESPONENTE=is.null"
     }
   },
   "missing": [
