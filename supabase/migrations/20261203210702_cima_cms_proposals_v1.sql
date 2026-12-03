@@ -51,7 +51,7 @@ begin
     raise exception 'proposal limit reached' using errcode='22023';
   end if;
   select e.revision_id into v_base from cima_cms_private.entries e where (e.kind,e.atlas_id)=(p_kind,p_atlas_id);
-  return query insert into cima_cms_private.proposals p(kind,atlas_id,requester_id,patch,note,base_revision_id)
+  return query insert into cima_cms_private.proposals as p(kind,atlas_id,requester_id,patch,note,base_revision_id)
     values(p_kind,p_atlas_id,v_actor,p_patch,btrim(p_note),v_base) returning p.id,p.kind,p.atlas_id,p.patch,p.note,p.status,p.base_revision_id,p.created_at,p.reviewed_at;
 end;
 $$;
