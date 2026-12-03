@@ -27,3 +27,24 @@ La Bibbia corrente prevede gratuità di rivendicazione e pubblicazione. Distingu
 ## Prime gallerie ufficiali e media utilizzabili
 
 Per offrire immagini senza copiare i file dove il riuso non è dichiarato, prevedere il link esterno «Foto della palestra» alla galleria della struttura. Prime fonti testuali verificate: [Bside Torino: pagina con foto delle sale e credito al fotografo](https://www.bsideclimbing.it/palestra/), [Stone Monkey Firenze: galleria ufficiale](https://www.stonemonkey.it/index.php/it/la-palestra/gallery), [King Rock Verona: sala boulder](https://www.kingrock.it/king-rock/sala-boulder/). Diverso da una copertina reospitata: il primo lotto contiene una [foto di archivio di Salewa Cube Bolzano Sud](https://commons.wikimedia.org/wiki/File:Salewa_Climbing_Wall_1,_Bolzano_Bozen,_Italy.jpg), Emilio2005, CC BY-SA 3.0, identificata per quella sede e non riusata su altre palestre della catena. Non copiare file dalle schede Google: [regole Google Maps Platform per lo SEE](https://cloud.google.com/terms/maps-platform/eea).
+
+## Dimensione attesa e regioni mancanti
+
+Per pianificare il censimento: **180–250 strutture fisiche attive**, obiettivo di lavoro intorno a **220**. Non è un conteggio nazionale accertato. [Planetmountain](https://www.planetmountain.com/it/palestre-di-arrampicata) mostra 217 schede in archivio; [Julz](https://www.julz.it/arrampicata/) riporta 245 indirizzi da una rilevazione di novembre 2026 ma comprende anche luoghi di arrampicata all’aperto. Sono fonti di confronto, non dati da copiare o sommare; alcuni impianti possono mancare da entrambe, altri risultare chiusi, duplicati o fuori perimetro. Il [portale Sport e Salute](https://dovefaresport.sportesalute.eu/) serve da riscontro. Cambiare l’intervallo quando c’è un inventario deduplicato con stato per regione, non quando cresce un singolo elenco.
+
+Il pilota contiene 18 palestre in 10 regioni. Il prossimo lotto attraversa prima le regioni a zero del pilota, senza soglia fittizia di una palestra per regione:
+
+| Regione ancora assente | Primo riscontro ufficiale o candidato da approfondire |
+| --- | --- |
+| Abruzzo | [Blockland](https://www.blockland.it/) e [Blockhaus](https://www.blockhausclimbing.it/) |
+| Basilicata | Incrocio FASI e Sport e Salute da completare; nessun indirizzo indoor validato in questa ricognizione |
+| Calabria | [LaCrux a Siderno](https://www.lacruxssd.it/) |
+| Emilia-Romagna | [UP Urban Climbing Bologna](https://www.upurbanclimbing.it/) e [Equilibrium Modena](https://equilibriumarrampicata.it/palestra-arrampicata/) |
+| Liguria | [Sisport, Genova](https://www.sisportgym.com/palestra-di-arrampicata/) |
+| Marche | [Ancona Rock Climb](https://www.anconarockclimb.it/palestra/) |
+| Molise | [Morgia Climbing](https://morgiaclimbing.it/) come pista; sede, apertura e natura dell’impianto ancora da convalidare |
+| Puglia | [Foxtail, Martina Franca](https://www.foxtail.it/la-palestra/) e [K2 Indoor, Putignano](https://www.k2indoor.it/dove.html) |
+| Umbria | [Metropolitan Boulder, Perugia](https://metropolitanboulder.it/informazioni/) |
+| Valle d’Aosta | [Climbing Center Courmayeur](https://climbingcentercourmayeur.com/); non dedurre che altre strutture regionali siano aperte |
+
+Per ogni regione: indicare fonti esplorate, numero di candidati unici, numero di palestre confermate, chiusure/duplicati e casi da verificare. Ricontrollare le sedi fisiche prima di promuovere i candidati dal piano al catalogo.
