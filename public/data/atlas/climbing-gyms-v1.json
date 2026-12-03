@@ -4395,7 +4395,17 @@
       ],
       "description": "Al complesso Sante Zennaro di Imola, Evoluzione Verticale gestisce una palestra indoor e una parete esterna. L’associazione propone boulder, arrampicata con corda e corsi per imparare.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 44.349547,
+        "lng": 11.700195,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "1708283",
+        "surveyMethod": 4
+      },
       "media": [],
       "verifiedOn": "2026-12-03",
       "openingHours": {
@@ -4452,7 +4462,17 @@
       ],
       "description": "Vertical Climb, in via Pandolfa a Forlì, ha un’area lead, una sala boulder e il noleggio dell’attrezzatura. Offre ingressi liberi e corsi; le aperture nel fine settimana seguono il calendario del centro.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 44.2259397,
+        "lng": 12.0567688,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "3156195",
+        "surveyMethod": 3
+      },
       "media": [],
       "verifiedOn": "2026-12-03",
       "openingHours": {
@@ -4527,7 +4547,17 @@
       ],
       "description": "La sala indoor di Ravenna Gravity Fighters, al numero 95 di via Vicoli, ha blocchi e vie lead su placche, verticali e strapiombi. La torre esterna si trova al civico 89; gli iscritti hanno orari di accesso separati.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 44.4118207,
+        "lng": 12.1657897,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "33665273",
+        "surveyMethod": 4
+      },
       "media": [],
       "verifiedOn": "2026-12-03",
       "openingHours": {
@@ -4673,7 +4703,17 @@
       ],
       "description": "Il Dado Boulder è una palestra indoor di Feltre dedicata all’arrampicata senza corda. Propone corsi per bambini e apre anche nel fine settimana.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 46.0148313,
+        "lng": 11.8756935,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "6421353",
+        "surveyMethod": 3
+      },
       "media": [],
       "verifiedOn": "2026-12-03",
       "openingHours": {
@@ -4759,7 +4799,17 @@
       ],
       "description": "Geko Wall gestisce la palestra comunale di arrampicata di Borso del Grappa. Oltre all’attività sportiva indoor, organizza corsi per bambini e ragazzi e collabora con scuole e associazioni locali.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 45.818732,
+        "lng": 11.799251,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "6613432",
+        "surveyMethod": 4
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -5191,7 +5241,17 @@
       ],
       "description": "Blocstation è una palestra boulder in via Monte Santo, a Forlì. Accanto ai blocchi su diverse inclinazioni ha una Kilter Board, una Japan Wall e un’area circuiti.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 44.2271958,
+        "lng": 12.0450075,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "3147930",
+        "surveyMethod": 3
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -5432,7 +5492,17 @@
       ],
       "description": "A Montale di Castelnuovo Rangone, Grip Climbing Gym ha una zona boulder e pareti per la corda. Le aree si possono usare per allenamento libero o tramite i corsi del centro.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 44.569673,
+        "lng": 10.912182,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "17628066",
+        "surveyMethod": 4
+      },
       "media": [],
       "verifiedOn": "2026-12-03",
       "openingHours": {
@@ -5879,7 +5949,17 @@
       ],
       "description": "Mad Climbers è una palestra boulder di Brescia, in via Triumplina. Il centro organizza attività di arrampicata e ospita uno spazio per articoli e abbigliamento dedicati ai climber.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 45.5796613,
+        "lng": 10.2286513,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "751188",
+        "surveyMethod": 1
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -5901,7 +5981,17 @@
       ],
       "description": "Megalab Climbing è una sala boulder in via Roma a Vallecrosia. Il club pubblica i dettagli dei pannelli e dei set di prese usati per gli allenamenti.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 43.7874963,
+        "lng": 7.6409199,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "18426101",
+        "surveyMethod": 3
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -5923,7 +6013,17 @@
       ],
       "description": "Macaco Climbing Gym, in via Villani a Piacenza, ha una sala boulder, pareti lead e una zona per preparazione e allenamento a secco. Organizza corsi per adulti e bambini.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 45.020882,
+        "lng": 9.744805,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "33862921",
+        "surveyMethod": 4
+      },
       "media": [],
       "verifiedOn": "2026-12-03",
       "openingHours": {
@@ -6298,7 +6398,17 @@
       ],
       "description": "Rockspot, in via Fantoli a Milano, offre pareti lead, boulder, linee speed e postazioni con autoassicuratore. Si può lavorare anche su circuiti, Tension Board e MoonBoard.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 45.4523682,
+        "lng": 9.2525335,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "32062116",
+        "surveyMethod": 3
+      },
       "media": [],
       "verifiedOn": "2026-12-03",
       "openingHours": {
@@ -6836,7 +6946,17 @@
       ],
       "description": "A Rimini, Waverock offre un settore lead e pareti di boulder nella sede di via Norvegia. Gli abbonati hanno fasce di accesso in autonomia separate dagli orari ordinari.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 44.0661963,
+        "lng": 12.5323308,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "1372797",
+        "surveyMethod": 4
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -7357,7 +7477,17 @@
       ],
       "description": "Palestra di boulder a Noventa Vicentina con circa 400 m² di spazi, pannelli con inclinazioni diverse e una parete Japan Wall per l'allenamento tecnico.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 45.2901583,
+        "lng": 11.5304939,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "33575434",
+        "surveyMethod": 4
+      },
       "media": [],
       "verifiedOn": "2026-12-03",
       "openingHours": {
@@ -7902,7 +8032,17 @@
       ],
       "description": "Centro di arrampicata indoor a Martinsicuro con attività didattiche per livelli diversi, dai primi passi all'allenamento di chi già arrampica.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 42.871796,
+        "lng": 13.9148854,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "26403528",
+        "surveyMethod": 3
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -8184,7 +8324,17 @@
       ],
       "description": "Palestra di Scandiano con blocchi, vie in corda e corsi. La sala di arrampicata ha un ingresso distinto dalle altre sedi Energy della città.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 44.600193,
+        "lng": 10.706913,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "17485404",
+        "surveyMethod": 4
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -8207,7 +8357,17 @@
       ],
       "description": "Palestra boulder a Savona con blocchi di difficoltà diverse, alcune prese in roccia naturale e noleggio di attrezzatura per chi prova la disciplina.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 44.313459,
+        "lng": 8.479017,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "420539",
+        "surveyMethod": 3
+      },
       "media": [],
       "verifiedOn": "2026-12-03",
       "openingHours": {
@@ -8289,7 +8449,17 @@
       ],
       "description": "Sala boulder a Calice Ligure dove si alternano blocchi su prese tradizionali e linee con appigli in granito o volumi in calcare.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 44.2056055,
+        "lng": 8.293402,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "32407467",
+        "surveyMethod": 3
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -8311,7 +8481,17 @@
       ],
       "description": "Palestra boulder dell'entroterra di Finale Ligure, a Orco Feglino. Alla sala dei blocchi si affiancano spazi per il riscaldamento e gli esercizi di tecnica.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 44.2231377,
+        "lng": 8.3526312,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "18163737",
+        "surveyMethod": 4
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -8918,7 +9098,17 @@
       ],
       "description": "Parete di arrampicata nel palazzetto di Volta Mantovana, gestita dal Gruppo Lemuri. Le serate sono riservate ai tesserati CAI che aderiscono al gruppo.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 45.3228375,
+        "lng": 10.6570388,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "29335337",
+        "surveyMethod": 1
+      },
       "media": [],
       "verifiedOn": "2026-12-03",
       "openingHours": {
@@ -9323,7 +9513,17 @@
       ],
       "description": "Sala boulder a Ferrara con una grotta artificiale, pannelli per vari livelli e accesso tramite badge per i tesserati. Il primo accesso richiede l'iscrizione negli orari di segreteria.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 44.8323,
+        "lng": 11.63596,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "22238116",
+        "surveyMethod": 4
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -9733,7 +9933,17 @@
       ],
       "description": "Sala di boulder al complesso Arly di La Thuile, con blocchi di difficoltà diverse, ingresso singolo e corsi per chi vuole imparare o progredire.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 45.71329,
+        "lng": 6.95089,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "11412339",
+        "surveyMethod": 5
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -9782,7 +9992,17 @@
       ],
       "description": "Palestra dell'associazione El Maneton a Schio, con corsi di arrampicata per adulti e incontri boulder organizzati nel corso della stagione.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 45.71859,
+        "lng": 11.33303,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "6087386",
+        "surveyMethod": 3
+      },
       "media": [],
       "verifiedOn": "2026-12-03",
       "openingHours": {
@@ -9864,7 +10084,17 @@
       ],
       "description": "Palestra e scuola di arrampicata a Milano, con corsi che affiancano la pratica in parete a esercizi di coordinazione e tecnica del movimento.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 45.4595619,
+        "lng": 9.1508036,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "32074893",
+        "surveyMethod": 3
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -10033,7 +10263,17 @@
         "kind": "wall",
         "source": "https://www.arakniclimbing.it/it/"
       },
-      "position": null,
+      "position": {
+        "lat": 43.3438786,
+        "lng": 12.8989469,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "27730347",
+        "surveyMethod": 3
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -10054,7 +10294,17 @@
       ],
       "description": "Palestra di arrampicata sportiva a Viterbo dove prenotare prove e lezioni. Il sabato mattina è riservato ai corsi dei più piccoli; l'accesso generale riprende nel pomeriggio.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 42.4476967,
+        "lng": 12.0915811,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "3243705",
+        "surveyMethod": 1
+      },
       "media": [],
       "verifiedOn": "2026-12-03",
       "openingHours": {
@@ -10296,7 +10546,17 @@
         "kind": "wall",
         "source": "https://just-climb.it/la-struttura/"
       },
-      "position": null,
+      "position": {
+        "lat": 44.70285,
+        "lng": 10.66538,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "35460362",
+        "surveyMethod": 4
+      },
       "media": [],
       "verifiedOn": "2026-12-03",
       "openingHours": {
@@ -10389,7 +10649,17 @@
       ],
       "description": "Palestra del CAI di Piacenza con blocchi, vie con corda dall'alto e alcune linee da primo sugli archi del soffitto. Gli ingressi sono riservati ai soci CAI.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 45.047319,
+        "lng": 9.694467,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "966100",
+        "surveyMethod": 4
+      },
       "media": [],
       "verifiedOn": "2026-12-03",
       "openingHours": {
@@ -10658,7 +10928,17 @@
       ],
       "description": "Parete al coperto nella sede CAI di Isola del Gran Sasso, dedicata a Paolo Verzilli. I soci possono accordarsi con i referenti per allenarsi o fare pratica.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 42.501576,
+        "lng": 13.66122,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "26559905",
+        "surveyMethod": 4
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -11111,7 +11391,17 @@
       ],
       "description": "Sala boulder del Centro DEA di Palestrina con due MoonBoard a inclinazioni diverse e un settore per allenamento a secco. I corsi sono organizzati per età e livello.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 41.83251,
+        "lng": 12.88429,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "28919639",
+        "surveyMethod": 3
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -11134,7 +11424,17 @@
       ],
       "description": "Accademia di arrampicata a Roma La Storta con pannelli boulder e percorsi didattici per l'uso della corda. La struttura propone programmi distinti per diverse fasce d'età.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 42.0024262,
+        "lng": 12.3839438,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "5937667",
+        "surveyMethod": 3
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -11341,7 +11641,17 @@
       ],
       "description": "Pareti artificiali al Yuki Club di Monticelli, ad Ascoli Piceno. La struttura ospita attività di arrampicata indoor e corsi; gli orari generali del centro sono distinti da quelli dell'arrampicata.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 42.85038,
+        "lng": 13.63124,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "2914969",
+        "surveyMethod": 4
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -11590,7 +11900,17 @@
       ],
       "description": "Palestra di arrampicata sportiva a Roma zona EUR, con prove e corsi di più livelli. Le aperture del sabato sono comunicate a parte.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 41.8262507,
+        "lng": 12.4874952,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "33151766",
+        "surveyMethod": 3
+      },
       "media": [],
       "verifiedOn": "2026-12-03",
       "openingHours": {
@@ -11683,7 +12003,17 @@
       ],
       "description": "Struttura di arrampicata del Lanciani Club a Pietralata, Roma, con area boulder e corsi gestiti da Rock Dreams separatamente dall'offerta fitness del circolo.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 41.9262235,
+        "lng": 12.5354532,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "5373839",
+        "surveyMethod": 3
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -11872,7 +12202,17 @@
       ],
       "description": "Palestra di arrampicata a Roma sud, nello stesso complesso dell'Enjoy Sporting Club ma con gestione separata. Propone boulder ed allenamento sportivo indoor.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 41.7925785,
+        "lng": 12.4300119,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "5863831",
+        "surveyMethod": 3
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -11940,7 +12280,17 @@
       ],
       "description": "Parete indoor della polisportiva PGS Welcome alla Bolognina. Ospita corsi dai quattro anni, preparazione agonistica e programmi di arrampicata inclusiva.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 44.50794,
+        "lng": 11.34748,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "2283130",
+        "surveyMethod": 4
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
