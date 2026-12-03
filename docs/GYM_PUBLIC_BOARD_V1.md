@@ -5,3 +5,5 @@ Componente frontend isolato `GymPublicBoard({gymId})`; non muta l'Atlante. Va mo
 - Senza Supabase configurato o con schema mancante non simula un feed vuoto: mostra «Bacheca non ancora attiva per questa scheda».
 - La visibilità dei soli pubblicati è garantita da RLS, non dai filtri frontend. Il browser non legge le tabelle private di accesso, moderazione o account. Non vengono caricati asset remoti.
 - Per vedere contenuti reali serve un ambiente di prova con #271/registro applicati, una palestra presente e contenuti approvati per quella sede da un gestore verificato. Il mock del componente non è una pubblicazione d'esempio. Non riutilizzare testi/foto da terzi senza permesso.
+
+Il workflow `test-gym-board-postgrest` fissa le migrazioni #271 a `9f4ce6b` e collauda il componente React non mockato, via client Supabase e PostgREST reale in CI. Il proxy locale riproduce solo il prefisso REST, non il gateway Auth Supabase. Fixture isolate: non applicarle a progetti veri.
