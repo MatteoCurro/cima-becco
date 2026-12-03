@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { createServer } from 'node:http';
 import assert from 'node:assert/strict';
 import { handleCommunityRequest } from '../community-edge/index.mjs';
 import { verifyCommunitySeo } from './verify_community_seo.mjs';
@@ -110,4 +111,31 @@ test('deployment verifier requires a live approved pilot and a live revoked pilo
   assert.equal(await verifyCommunitySeo(origin,publicId,privateId,edge),'CIMABECCO_COMMUNITY_SEO_VERIFIED_ORIGIN='+origin);
   h.revoke();
   await assert.rejects(verifyCommunitySeo(origin,publicId,privateId,edge),/not live/);
+});
+
+test('anonymous HTTP status and fresh sitemap change immediately after revocation',async()=>{
+  const h=harness();
+  const server=createServer(async (req,res)=>{
+    const reply=await h.req(req.url,{method:req.method});
+    res.writeHead(reply.status,Object.fromEntries(reply.headers));
+    res.end(await reply.text());
+  });
+  await new Promise((resolve,reject)=>server.once('error',reject).listen(0,'127.0.0.1',resolve));
+  const open=path=>fetch('http://127.0.0.1:'+server.address().port+path,{redirect:'manual'});
+  try {
+    let reply=await open(path(publicId));
+    assert.equal(reply.status,200);
+    assert.match(await reply.text(),/Traccia community, non itinerario ufficiale/);
+    reply=await open(path(privateId));
+    assert.equal(reply.status,404);
+    await reply.text();
+    h.revoke();
+    reply=await open(path(publicId));
+    assert.equal(reply.status,404);
+    assert.match(reply.headers.get('x-robots-tag'),/noindex/);
+    await reply.text();
+    reply=await open('/sitemap-community.xml');
+    assert.equal(reply.status,200);
+    assert.doesNotMatch(await reply.text(),new RegExp(publicId));
+  } finally { await new Promise(resolve=>server.close(resolve)); }
 });
