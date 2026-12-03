@@ -8965,6 +8965,697 @@
       "position": null,
       "media": [],
       "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0156",
+      "slug": "k3-climbing-gym-ivrea",
+      "name": "K3 Climbing Gym",
+      "city": "Ivrea",
+      "region": "Piemonte",
+      "address": "Via Torino 3",
+      "phone": "+3901251960267",
+      "email": "info@k3indoor.it",
+      "sources": [
+        "https://www.k3indoor.it/info-orari/",
+        "https://www.k3indoor.it/contatti/"
+      ],
+      "disciplines": [
+        "boulder",
+        "climbing"
+      ],
+      "description": "Palestra di Ivrea vicino alla stazione, nell'ex centro sportivo Olivetti. Offre vie in corda, un'area boulder e attrezzi per allenare la forza delle dita.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.k3indoor.it/info-orari/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": []
+          },
+          {
+            "day": "sun",
+            "intervals": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0157",
+      "slug": "il-monodito-ferrara",
+      "name": "Il Monodito",
+      "city": "Ferrara",
+      "region": "Emilia-Romagna",
+      "address": "Via Caldirolo 84",
+      "phone": "+393389775985",
+      "email": "info@ilmonodito.it",
+      "sources": [
+        "https://www.ilmonodito.it/chi-siamo/la-palestra"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Sala boulder a Ferrara con una grotta artificiale, pannelli per vari livelli e accesso tramite badge per i tesserati. Il primo accesso richiede l'iscrizione negli orari di segreteria.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0158",
+      "slug": "persiani-ancona-rock-climb",
+      "name": "Ancona Rock Climb · Palestra Persiani",
+      "city": "Ancona",
+      "region": "Marche",
+      "address": "Via Giuseppe Persiani, senza numero civico",
+      "phone": "+393391730074",
+      "email": "ancona.climbing@gmail.com",
+      "sources": [
+        "https://www.anconarockclimb.it/orari-prezzi/",
+        "https://www.cusancona.it/arrampicata/",
+        "https://www.comuneancona.it/ankonline/wp-content/uploads/2019/07/Capitolato-5-Palestra-Persiani-Pesi-e-Arrampicata-2019.pdf#page=1"
+      ],
+      "disciplines": [
+        "boulder",
+        "lead"
+      ],
+      "description": "Palestra indoor del CUS Ancona in Via Persiani, con zone boulder e vie da primo. La parete del CUS a Posatora è un impianto esterno distinto.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.anconarockclimb.it/orari-prezzi/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": []
+          },
+          {
+            "day": "sun",
+            "intervals": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0159",
+      "slug": "geam-climbing-cornaredo",
+      "name": "GEAM Climbing",
+      "city": "Cornaredo",
+      "region": "Lombardia",
+      "address": "Via IV Novembre 7",
+      "phone": null,
+      "email": "geamclimbing@gmail.com",
+      "sources": [
+        "https://www.geamclimbing.it/",
+        "https://comune.cornaredo.mi.it/vivere-lacitta/associazioni/sportive/geam-climbing/"
+      ],
+      "disciplines": [
+        "boulder",
+        "climbing"
+      ],
+      "description": "Palestra di Cornaredo che organizza serate di arrampicata in corda e boulder, con corsi anche per chi non ha ancora esperienza.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.geamclimbing.it/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "21:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "21:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "21:00",
+                "closes": "23:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0160",
+      "slug": "campfour-dro",
+      "name": "Campfour Boulder",
+      "city": "Dro",
+      "region": "Trentino-Alto Adige",
+      "address": "Viale Daino 74, Pietramurata",
+      "phone": null,
+      "email": "info@campfourboulder.it",
+      "sources": [
+        "https://campfourboulder.it/orari-prezzi/",
+        "https://campfourboulder.it/",
+        "https://campfourboulder.it/corsi-arrampicata/corso-adulti/"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Palestra boulder di Pietramurata, nel comune di Dro, con oltre 500 m² arrampicabili. I settori propongono blocchi di stili diversi e corsi per bambini e adulti.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://campfourboulder.it/orari-prezzi/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": []
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "15:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "13:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "13:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "13:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "10:30",
+                "closes": "20:00"
+              }
+            ]
+          },
+          {
+            "day": "sun",
+            "intervals": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0161",
+      "slug": "adel-campitello-di-fassa",
+      "name": "ADEL Climbing Wall",
+      "city": "Campitello di Fassa",
+      "region": "Trentino-Alto Adige",
+      "address": "Località Ischia",
+      "phone": "+393500490182",
+      "email": null,
+      "sources": [
+        "https://www.valdifassaclimbing.com/orari",
+        "https://www.fassa.com/it/servizi/adel-climbing-wall"
+      ],
+      "disciplines": [
+        "boulder",
+        "lead"
+      ],
+      "description": "Centro coperto di Campitello di Fassa con pareti da primo superiori a 15 metri e un settore boulder interno. Si trova vicino alla partenza della funivia del Col Rodella.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.valdifassaclimbing.com/orari",
+        "week": [
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "16:00",
+                "closes": "22:00"
+              }
+            ],
+            "season": [
+              10,
+              5
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "16:00",
+                "closes": "22:00"
+              }
+            ],
+            "season": [
+              10,
+              5
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "16:00",
+                "closes": "22:00"
+              }
+            ],
+            "season": [
+              10,
+              5
+            ]
+          },
+          {
+            "day": "sun",
+            "intervals": [
+              {
+                "opens": "16:00",
+                "closes": "22:00"
+              }
+            ],
+            "season": [
+              10,
+              5
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0162",
+      "slug": "sala-boulder-cai-colico",
+      "name": "Sala Boulder CAI Colico",
+      "city": "Colico",
+      "region": "Lombardia",
+      "address": "Piazza Giovanni Paolo II 1, Villatico",
+      "phone": "+393463660935",
+      "email": "info@caicolico.it",
+      "sources": [
+        "https://www.caicolico.it/arrampicata",
+        "https://visitcolico.it/eventi/sala-boulder-2026-2027/"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Sala boulder a Villatico di Colico, con affitto di scarpette e accesso da 6 anni. Il CAI propone ingressi singoli anche a chi non è tesserato.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.caicolico.it/arrampicata",
+        "week": [
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "17:30",
+                "closes": "21:30"
+              }
+            ],
+            "season": [
+              11,
+              4
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "17:30",
+                "closes": "21:30"
+              }
+            ],
+            "season": [
+              11,
+              4
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "17:30",
+                "closes": "21:30"
+              }
+            ],
+            "season": [
+              11,
+              4
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "17:30",
+                "closes": "21:30"
+              }
+            ],
+            "season": [
+              11,
+              4
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0163",
+      "slug": "up-and-down-la-thuile",
+      "name": "Up and Down Boulder Point",
+      "city": "La Thuile",
+      "region": "Valle d’Aosta",
+      "address": "Frazione Arly 52",
+      "phone": null,
+      "email": "upanddownboulder@gmail.com",
+      "sources": [
+        "https://www.lathuile.it/index.php/it/palestre-e-centri-sportivi",
+        "https://www.lathuile.it/it/arrampicata",
+        "https://www.infoboulder.com/?area=104&mod=plastic"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Sala di boulder al complesso Arly di La Thuile, con blocchi di difficoltà diverse, ingresso singolo e corsi per chi vuole imparare o progredire.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0164",
+      "slug": "sala-boulder-cembra",
+      "name": "Sala Boulder SAT Cembra",
+      "city": "Cembra Lisignago",
+      "region": "Trentino-Alto Adige",
+      "address": "Via Negritelle 1",
+      "phone": null,
+      "email": null,
+      "sources": [
+        "https://www.visittrentino.info/it/guida/attivita-outdoor/palestre-arrampicata-indoor/sala-boulder-di-cembra_md_84753404"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Sala boulder della SAT nel seminterrato del polo scolastico di Cembra, con pannelli alti tre metri e percorsi di più difficoltà.",
+      "height": {
+        "metres": 3,
+        "kind": "boulder",
+        "source": "https://www.visittrentino.info/it/guida/attivita-outdoor/palestre-arrampicata-indoor/sala-boulder-di-cembra_md_84753404"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0165",
+      "slug": "el-maneton-schio",
+      "name": "El Maneton",
+      "city": "Schio",
+      "region": "Veneto",
+      "address": "Via Lungo Gogna 45",
+      "phone": null,
+      "email": "info@elmaneton.com",
+      "sources": [
+        "https://www.elmaneton.com/orari/",
+        "https://www.elmaneton.com/contatti/",
+        "https://www.elmaneton.com/"
+      ],
+      "disciplines": [
+        "boulder",
+        "climbing"
+      ],
+      "description": "Palestra dell'associazione El Maneton a Schio, con corsi di arrampicata per adulti e incontri boulder organizzati nel corso della stagione.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.elmaneton.com/orari/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "16:30",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "16:30",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "16:30",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "16:30",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "16:30",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": []
+          },
+          {
+            "day": "sun",
+            "intervals": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0166",
+      "slug": "fantasyclimbing-milano",
+      "name": "Fantasyclimbing",
+      "city": "Milano",
+      "region": "Lombardia",
+      "address": "Via Luchino del Maino 7",
+      "phone": "+393488701626",
+      "email": "info@fantasyclimbing.com",
+      "sources": [
+        "https://www.fantasyclimbing.com/",
+        "https://vivimilano.corriere.it/benessere-e-fitness/palestre-e-piscine/fantasy-climbing/"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Palestra e scuola di arrampicata a Milano, con corsi che affiancano la pratica in parete a esercizi di coordinazione e tecnica del movimento.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0167",
+      "slug": "the-wall-boulder-industry-santo-stefano-di-magra",
+      "name": "The Wall · Boulder Industry",
+      "city": "Santo Stefano di Magra",
+      "region": "Liguria",
+      "address": "Via Carlo Vaccari 43",
+      "phone": "+393515715223",
+      "email": null,
+      "sources": [
+        "https://www.orangogo.it/sport/santo-stefano-di-magra/arrampicata",
+        "https://www.infoboulder.com/?area=119&mod=plastic",
+        "https://www.cylex-italia.it/santo-stefano-di-magra/the-wall-boulder-industry-15097377.html"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Sala boulder nell'area delle ex Ceramiche Vaccari a Santo Stefano di Magra. Organizza attività di arrampicata per bambini, ragazzi e adulti.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0168",
+      "slug": "il-fondino-grosseto",
+      "name": "Il Fondino 3.0 Climbing Farm",
+      "city": "Grosseto",
+      "region": "Toscana",
+      "address": "Via Davide Lazzeretti 16",
+      "phone": "+393280619540",
+      "email": "fondinoclimbing@gmail.com",
+      "sources": [
+        "https://fasi.web.coninet.it/societ%C3%A0/societa.html?layout=elenco&start=160",
+        "https://bestclimbingwalls.com/climbing-walls/il-fondino-30-climbing-farm",
+        "https://www.coni.it/it/registro-societa-sportive/home/registro-2-0/registro_dettaglio.html?id_societa=186084"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Palestra boulder di Grosseto con pannelli a pendenza diversa. La sede indicata dalla federazione è in Via Davide Lazzeretti, non al vecchio indirizzo di Via Birmania.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
     }
   ]
 }
