@@ -13264,6 +13264,57 @@
         }
       ],
       "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0256",
+      "slug": "giuriati-gym-milano-boulder",
+      "name": "Giuriati Gym · Boulder",
+      "city": "Milano",
+      "region": "Lombardia",
+      "address": "Via Pascal 6, 20133 Milano",
+      "phone": "+390223996427",
+      "email": "giuriati@polimi.it",
+      "sources": [
+        "https://www.sport.polimi.it/impianti/giuriati-sports-center/",
+        "https://www.sport.polimi.it/inaugurata-la-nuova-giuriati-gym/",
+        "https://www.sport.polimi.it/masterclass/boulder-indoor/",
+        "https://www.deib.polimi.it/ita/notizie/dettagli/1526"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "La Giuriati Gym del Politecnico di Milano ha una parete boulder indoor donata dal CAI. Il centro sportivo è aperto anche ai non iscritti all'università e organizza lezioni di boulder presso la parete.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0257",
+      "slug": "palestra-cai-villaggio-bellini-crema",
+      "name": "Palestra CAI Crema · Villaggio Bellini",
+      "city": "Crema",
+      "region": "Lombardia",
+      "address": "Via del Picco 7, 26013 Crema",
+      "phone": "+390373203463",
+      "email": null,
+      "sources": [
+        "https://caicrema.it/informazioni-palestra/",
+        "https://caicrema.it/palestra/",
+        "https://informagiovani.comune.cremona.it/content/crema-palestra-cai"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Nel Villaggio Sportivo Nino Bellini di Crema, il CAI gestisce una parete indoor di 10 metri con più di quaranta vie di difficoltà diverse. Accoglie anche non soci e offre assistenza a chi prova per la prima volta.",
+      "height": {
+        "metres": 10,
+        "kind": "wall",
+        "source": "https://caicrema.it/informazioni-palestra/"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
     }
   ]
 }
