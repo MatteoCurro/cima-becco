@@ -1,0 +1,59 @@
+[
+  {
+    "url": "https://www.sat.tn.it/sezioni/",
+    "mode": "sat_local_sections",
+    "region": "Trentino",
+    "parentName": "Società degli Alpinisti Tridentini",
+    "minimumCount": 80,
+    "authority": "https://www.sat.tn.it/sat/"
+  },
+  {
+    "url": "https://organizzazione.cai.it/sez-brescia/chi-siamo/le-sottosezioni/",
+    "mode": "parent_section_list",
+    "region": "Lombardia",
+    "parentName": "Brescia",
+    "minimumCount": 8,
+    "authority": "https://organizzazione.cai.it/sez-brescia/"
+  },
+  {
+    "url": "https://organizzazione.cai.it/gr-calabria/sezioni-e-sottosezioni/",
+    "mode": "regional_list",
+    "region": "Calabria",
+    "minimumCount": 4,
+    "authority": "https://organizzazione.cai.it/gr-calabria/",
+    "explicitLabelWitnesses": [
+      "SOTTOSEZIONE SERRE CALABRE (Sez. di Catanzaro)"
+    ]
+  },
+  {
+    "url": "https://www.caibergamo.it/sottosezioni",
+    "mode": "parent_section_list",
+    "region": "Lombardia",
+    "parentName": "Bergamo",
+    "minimumCount": 17,
+    "authority": "https://www.caibergamo.it/"
+  },
+  {
+    "url": "https://organizzazione.cai.it/sez-rieti/sottosezioni/",
+    "mode": "parent_section_list",
+    "region": "Lazio",
+    "parentName": "Rieti",
+    "minimumCount": 2,
+    "authority": "https://organizzazione.cai.it/sez-rieti/"
+  },
+  {
+    "url": "https://www.caicampania.it/chi-siamo/sottosezioni/",
+    "mode": "regional_heading_blocks",
+    "region": "Campania",
+    "minimumCount": 7,
+    "authority": "https://www.caicampania.it/"
+  },
+  {
+    "url": "https://www.caitorino.it/gruppi-sottosezioni/",
+    "mode": "parent_section_links",
+    "region": "Piemonte",
+    "parentName": "Torino",
+    "minimumCount": 5,
+    "authority": "https://www.caitorino.it/"
+  }
+]
