@@ -89,9 +89,10 @@ const FerrataPage = lazy(() => import('./components/FerrataPage').then(m => ({de
 const CaiOrganizationsPage = lazy(() => import('./components/CaiOrganizationsPage').then(m => ({ default: m.CaiOrganizationsPage })));
 const AlpineExplorePage = lazy(() => import('./components/AlpineExplorePage').then((m) => ({ default: m.AlpineExplorePage })));
 const SiteInsightsPage = lazy(() => import('./components/SiteInsightsPage').then((m) => ({ default: m.SiteInsightsPage })));
+const OrganizationAdminPage = lazy(() => import('./components/OrganizationAdminPage').then(m=>({default:m.OrganizationAdminPage})));
 const PublicProfilePage = lazy(() => import('./components/PublicProfilePage').then((m) => ({ default: m.PublicProfilePage })));
 
-type View = 'landing' | 'planner' | 'atlas' | 'explore' | 'passes' | 'lakes' | 'cai' | 'falesie' | 'ferrate' | 'insights' | 'public_profile' | 'map' | 'training' | 'account' | 'settings' | InfoPageId;
+type View = 'organization_admin' | 'landing' | 'planner' | 'atlas' | 'explore' | 'passes' | 'lakes' | 'cai' | 'falesie' | 'ferrate' | 'insights' | 'public_profile' | 'map' | 'training' | 'account' | 'settings' | InfoPageId;
 
 const INFO_PAGES: ReadonlySet<string> = new Set<InfoPageId>(['privacy', 'terms', 'community', 'data', 'contact']);
 
@@ -113,6 +114,7 @@ function viewFromHash(): View {
   const pathWithoutBase = window.location.pathname.startsWith(base)
     ? '/' + window.location.pathname.slice(base.length).replace(/^\/+/, '').replace(/\/+$/, '')
     : window.location.pathname.replace(/\/+$/, '');
+  if (pathWithoutBase === '/amministrazione') return 'organization_admin';
   if (pathWithoutBase === '/fonti-e-crediti' && (!hash || hash === '#data')) return 'data';
   if(pathWithoutBase==='/comuni' && !hash) return 'atlas';
   if(!hash && /^\/sezioni-cai(?:\/[a-z0-9-]+)?$/.test(pathWithoutBase)) return 'cai';
@@ -217,6 +219,8 @@ export default function App() {
         <Suspense fallback={<div className="map-skeleton" aria-busy="true" />}><PublicProfilePage /></Suspense>
       ) : view === 'training' ? (
         <TrainingPanel />
+      ) : view === 'organization_admin' ? (
+        <Suspense fallback={<p role="status">Caricamento…</p>}><OrganizationAdminPage /></Suspense>
       ) : view === 'account' ? (
         <AccountPage />
       ) : view === 'settings' ? (
