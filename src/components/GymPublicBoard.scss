@@ -1,0 +1,27 @@
+.gym-board {
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 2rem);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.gym-board__section h3 { margin: 0 0 .6rem; }
+.gym-board__section > p { margin: 0; }
+.gym-board__item {
+  border-block-start: 1px solid var(--v1-line, #deded8);
+  padding-block: .85rem;
+}
+.gym-board__item h4 { margin: .25rem 0 .45rem; }
+.gym-board__item p, .gym-board__item ul { margin-block: .4rem; }
+.gym-board__item time { font-variant-numeric: tabular-nums; }
+.gym-board__body { white-space: pre-line; }
+.gym-board__cancelled { display: block; margin-block: .35rem; }
+.gym-board__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem 1rem;
+  margin-block: .7rem;
+}
+.gym-board__facts:empty { display: none; }
+.gym-board__facts dt { font-weight: 650; }
+.gym-board__facts dd { margin: 0; }
+.gym-board__registration { display: inline-flex; margin-block-start: .4rem; }
