@@ -48,3 +48,13 @@ Il pilota contiene 18 palestre in 10 regioni. Il prossimo lotto attraversa prima
 | Valle d’Aosta | [Climbing Center Courmayeur](https://climbingcentercourmayeur.com/); non dedurre che altre strutture regionali siano aperte |
 
 Per ogni regione: indicare fonti esplorate, numero di candidati unici, numero di palestre confermate, chiusure/duplicati e casi da verificare. Ricontrollare le sedi fisiche prima di promuovere i candidati dal piano al catalogo.
+
+## Uso dell’archivio Planetmountain
+
+Usare [le palestre di Planetmountain](https://www.planetmountain.com/it/palestre-di-arrampicata) come lista di scoperta, navigando le pagine regionali e poi le singole sedi. Per ogni candidato conservare URL, denominazione e località di fonte, con stato da verificare. Nome, indirizzo, discipline e misure riportati dall’archivio sono indizi o fonti secondarie per singolo fatto: per pubblicare il record confermare almeno sede fisica, indirizzo e attività con il gestore o un’altra fonte primaria. Se due fonti divergono, registrare il conflitto; niente copia di descrizioni, foto o struttura integrale del repertorio. Un dato misurabile riportato solo da una fonte secondaria può restare come candidato con provenienza, non come fatto verificato della scheda.
+
+Prove di riconciliazione:
+- [Marche](https://www.planetmountain.com/it/palestre-di-arrampicata?regione=Marche): la voce della struttura comunale di via Persiani va confrontata con [la sede di Ancona Rock Climb](https://www.anconarockclimb.it/palestra/), non aggiunta come seconda palestra senza riscontro.
+- [Umbria](https://www.planetmountain.com/it/palestre-di-arrampicata?regione=Umbria): due voci a Terni rimandano allo stesso indirizzo di via la Romita 6 e allo stesso recapito. Trattarle come un candidato duplicato; verificare nome, gestore e stato attuali prima della scheda.
+- [Puglia](https://www.planetmountain.com/it/palestre-di-arrampicata?regione=Puglia): le due voci di Climber’s Club a Foggia condividono il recapito ma mostrano civici differenti. Verificare trasferimento o doppione. [Foxtail, Martina Franca](https://www.foxtail.it/la-palestra/) mostra perché va affiancata una ricerca sui siti ufficiali alle quattro voci di quel filtro: l’assenza dall’archivio non è prova di assenza di una palestra.
+- Il filtro regionale osservato nell’archivio non include tutte le 20 regioni. Continuare anche su OSM, FASI, sport e turismo locali, Comuni e siti delle palestre; non derivare la copertura nazionale dalla sola lista di un editore.
