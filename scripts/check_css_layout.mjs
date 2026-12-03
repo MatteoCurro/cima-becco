@@ -6,7 +6,7 @@ const files = [
   'src/locationProfile.css',
   'src/alpineMap.css','src/exploreNavigation.css',
   'src/routeDetail.css','src/alpineAtlas.css','src/cimabecco-v1/cimabecco-v1.css',
-  'src/cimabecco-v1/layout.css','src/components/elevationProfile.css',
+  'src/cimabecco-v1/layout.css','src/cimabecco-v1/tokens.css','src/components/elevationProfile.css',
 ];
 const cssByFile = new Map();
 for (const file of files) {

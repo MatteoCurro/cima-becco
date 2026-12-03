@@ -24,21 +24,21 @@ export function IndexResultRow({
   highlighted = false, onHighlight,
 }: IndexResultRowProps) {
   const body = <>
-    <div className="cbv1-row__copy">
+    <div className="cbv1-row__copy cb-grow">
       <small className="cbv1-row__eyebrow">{eyebrow}</small>
       <h2 className="cbv1-row__title">{title}</h2>
       {summary && <p className="cbv1-row__summary">{summary}</p>}
       {facts && <div className="cbv1-row__facts">{facts}</div>}
     </div>
     <figure className="cbv1-row__media">
-      {media || <div className="cbv1-row__media-placeholder" aria-label="Fotografia non disponibile">
+      {media || <div className="cbv1-row__media-placeholder cb-column cb-align-center cb-justify-center cb-gap-1" aria-label="Fotografia non disponibile">
         <span aria-hidden="true">△</span><small>FOTO NON DISPONIBILE</small>
       </div>}
       {media && mediaCaption && <figcaption>{mediaCaption}</figcaption>}
     </figure>
     <span className="cbv1-row__arrow" aria-hidden="true">{href ? '↗' : '◎'}</span>
   </>;
-  const className='cbv1-row'+(highlighted?' is-highlighted':'');
+  const className='cbv1-row cb-row cb-align-start'+(highlighted?' is-highlighted':'');
   const handlers={
     onMouseEnter:()=>onHighlight?.(true),
     onMouseLeave:()=>onHighlight?.(false),

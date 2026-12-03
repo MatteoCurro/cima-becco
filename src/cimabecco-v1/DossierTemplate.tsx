@@ -28,7 +28,7 @@ export function DossierHero({ eyebrow, title, summary, identityMedia, metrics, a
 }) {
   return <header className="cbv1-dossier__header">
     {eyebrow && <div className="cbv1-dossier__eyebrow">{eyebrow}</div>}
-    <div className="cbv1-dossier__identity">
+    <div className="cbv1-dossier__identity cb-row cb-align-start cb-justify-between">
       <div className="cbv1-dossier__intro">
         <h1 className="cbv1-dossier__title">{title}</h1>
         {summary && <div className="cbv1-dossier__summary">{summary}</div>}
