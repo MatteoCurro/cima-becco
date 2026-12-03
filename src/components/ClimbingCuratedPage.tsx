@@ -332,7 +332,7 @@ export function ClimbingCuratedPage(){
         {loading && <p role="status">Caricamento delle schede verificate…</p>}
         {error && <p role="status">{error}</p>}
         {(legacy || (requested && !selected)) && <p role="status">
-          La vecchia scheda non è ancora nel catalogo verificato. Nessun dato G0 viene promosso.
+          La scheda non è ancora disponibile nel catalogo.
         </p>}
       </>}
       afterList={<ClimbingContributionPanel selected={null} mapPicked={communityPick}
@@ -446,7 +446,7 @@ export function ClimbingCuratedPage(){
             })}
             {communityVisible.length>0&&<section aria-label="Falesie community revisionate" className="cb-curated-community-sites">
               <h2>Nuove falesie dalla community <span>{count(communityVisible.length)}</span></h2>
-              <p>Proposte già revisionate, distinte dal censimento ufficiale G1.</p>
+              <p>Proposte della community revisionate.</p>
               {communityVisible.map(site=><article key={site.entity_id}
                 className={'cb-curated-site'+(hoveredSiteId===site.entity_id?' is-map-focused':'')}
                 onMouseEnter={()=>setHoveredSiteId(site.entity_id)}

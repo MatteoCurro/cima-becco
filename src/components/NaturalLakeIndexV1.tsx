@@ -71,7 +71,7 @@ export function NaturalLakeIndexV1({
         <p>{lakeSourceProvider(selectedSource.provider)} · {selectedSource.sourceFeatureId}</p>
         <p>Identità fra archivi non verificata. Il contorno non identifica accessi, potabilità o balneabilità.</p>
         {lakeSourcePreviewHref(selectedSource)&&<a href={lakeSourcePreviewHref(selectedSource)!}>
-          Apri il censimento noindex ↗</a>}
+          Consulta la scheda di fonte</a>}
       </aside>}
     </div>}
   >

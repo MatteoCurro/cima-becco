@@ -37,14 +37,14 @@ export function CaiIndexV1({
     stage={<div className="cbv1-cai__stage">
       <span className="cbv1-cai__stage-eyebrow">01 / CLUB ALPINO ITALIANO</span>
       <strong>LA MONTAGNA SI FA INSIEME.</strong>
-      <p>{totalFiltered.toLocaleString('it-IT')} identità in repertorio · {totalVerified.toLocaleString('it-IT')} dossier verificati G1/G2.</p>
+      <p>{totalFiltered.toLocaleString('it-IT')} identità in repertorio · {totalVerified.toLocaleString('it-IT')} schede disponibili.</p>
       <small>Le sedi non sono punti geografici: una mappa comparirà solo quando saranno disponibili coordinate verificabili.</small>
     </div>}
   >
     <IndexTemplate
       filters={filters}
       title="SEZIONI CAI."
-      description="Repertorio nazionale delle sezioni e sottosezioni. Il censimento G0 rimanda alla fonte ufficiale; soltanto G1/G2 dispone di un dossier Cima Becco."
+      description="Repertorio nazionale delle sezioni e sottosezioni del Club Alpino Italiano."
       headingSlot={<span className="cbv1-index__eyebrow">ATLANTE / COMUNITÀ / CAI</span>}
       items={items}
       getKey={item => item.id}
@@ -56,9 +56,9 @@ export function CaiIndexV1({
         href={item.href}
         target={item.external ? '_blank' : undefined}
         title={item.name}
-        eyebrow={item.isSubsection ? `SOTTOSEZIONE CAI · ${item.gate}` : `SEZIONE CAI · ${item.gate}`}
+        eyebrow={item.isSubsection ? 'SOTTOSEZIONE CAI' : 'SEZIONE CAI'}
         summary={item.external
-          ? 'Solo censimento G0 — consulta la directory ufficiale CAI; nessun dossier geografico inventato.'
+          ? 'Consulta la directory ufficiale CAI.'
           : 'Scheda verificata: apri il dossier istituzionale.'}
         facts={item.region || undefined}
         media={item.emblem ? <img src={item.emblem.url} alt={'Stemma verificato: ' + item.name}

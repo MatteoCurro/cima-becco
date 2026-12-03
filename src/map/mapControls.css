@@ -13,5 +13,7 @@
 .cb-map-layer-options { display:grid; gap:var(--cb-space-1); padding:var(--cb-space-2); background:white; border:1px solid var(--line); margin-bottom:var(--cb-space-1); }
 .cb-map-layer-switches button { justify-content:space-between; width:100%; text-align:left; }
 .cb-map-layer-switches button[aria-pressed=true] { background:var(--ink); color:white; }
+.cbv1-lakes__legend-inline { display:grid; gap:var(--cb-space-2); margin:var(--cb-space-3) 0; }
+.cbv1-lakes__legend-inline span { display:flex; align-items:center; gap:var(--cb-space-2); }
 .maplibregl-ctrl-attrib { font-size:10px; }
 .maplibregl-ctrl-attrib a { color:var(--ink); }

@@ -203,7 +203,7 @@ export function ClimbingCensusPage(){
             </p>
           </div>
           <p className="cb-climbing-census-disclaimer">
-            <strong>Censimento G0.</strong> Una localizzazione sulla mappa non dimostra accessibilità,
+            <strong>Censimento delle fonti.</strong> Una localizzazione sulla mappa non dimostra accessibilità,
             condizioni della roccia o sicurezza delle vie. Record OpenStreetMap e OpenBeta
             possono descrivere lo stesso luogo: non sono sommati come siti fisici unici.
             Anche una via senza grado o senza nome rimane censita con il proprio ID OSM.
@@ -240,7 +240,7 @@ export function ClimbingCensusPage(){
                   ?window.location.assign(climbingDossierHref('luogo',r.id)):choose(r)}
                 aria-label={(hasDossier?'Apri scheda di ':'Localizza sulla mappa ')+r.name}>
                 <span className="cb-explore-card-body">
-                  <span className="cb-explore-card-kicker">{climbingSourceKindLabel(r.kind).toUpperCase()} · G0</span>
+                  <span className="cb-explore-card-kicker">{climbingSourceKindLabel(r.kind).toUpperCase()}</span>
                   <strong className="cb-explore-card-name">{r.name}</strong>
                   <span className="cb-explore-card-meta">Fonte: {climbingSourceProviderLabel(r.sourceProvider)}</span>
                   <span className="cb-explore-card-facts">
@@ -334,7 +334,7 @@ export function ClimbingCensusPage(){
                 onClick={()=>window.location.assign(climbingDossierHref('via',route.id))}
                 aria-label={'Apri scheda della via '+route.name}>
                 <span className="cb-explore-card-body">
-                  <span className="cb-explore-card-kicker">VIA · {route.provider.toUpperCase()} · G0</span>
+                  <span className="cb-explore-card-kicker">VIA · {route.provider.toUpperCase()}</span>
                   <strong className="cb-explore-card-name">{route.name}</strong>
                   <span className="cb-explore-card-meta">{route.grade}</span>
                   {(route.lengthM!=null||route.pitchesCount!=null||route.boltsCount!=null)&&
@@ -427,7 +427,7 @@ export function ClimbingCensusPage(){
           {selected&&browseMode==='places'&&<aside className="cb-climbing-map-preview" aria-label={'Selezionato: '+selected.name}>
             <button className="cb-explore-preview-close" type="button" onClick={()=>setSelectedId(null)} aria-label="Chiudi anteprima">×</button>
             <strong>{selected.name}</strong>
-            <span>{climbingSourceKindLabel(selected.kind)} · G0 · {climbingSourceProviderLabel(selected.sourceProvider)}</span>
+            <span>{climbingSourceKindLabel(selected.kind)} · {climbingSourceProviderLabel(selected.sourceProvider)}</span>
             {osmSourceById.has(selected.id)&&
               <a href={climbingDossierHref('luogo',selected.id)}>
                 Apri la scheda completa della falesia ↗
