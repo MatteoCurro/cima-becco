@@ -1,0 +1,142 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { gymPositionCredit, verifyClimbingGyms, writeClimbingGymPages } from './climbing_gyms_v1.mjs';
+
+const file = new URL('../public/data/atlas/climbing-gyms-v1.json',import.meta.url);
+const fixture = JSON.parse(readFileSync(file,'utf8'));
+
+test('public routes only for reviewed pilot, not for unverified candidates', () => {
+  const pages = [];
+  writeClimbingGymPages({ file, site:'https://example.com', page:x=>pages.push(x),
+    escape:s=>String(s), crumbs:()=>'' });
+  const gyms = verifyClimbingGyms(fixture);
+  assert.ok(gyms.length >= 10);
+  assert.equal(pages.length,gyms.length+1);
+  assert.ok(pages.every(p=>p.noindex));
+  assert.equal(pages.filter(p=>p.jsonLd.geo).length,gyms.filter(g=>g.position && g.position.provider !== 'anncsu').length);
+  const photoPages=pages.filter(p=>p.image);
+  assert.equal(photoPages.length,gyms.filter(g=>g.media.some(m=>m.kind==='photo')).length);
+  const salewa=photoPages.find(p=>p.path==='palestre/salewa-cube-bolzano-sud/');
+  assert.match(salewa.body,/Emilio2005/);
+  assert.match(salewa.body,/creativecommons.org\/licenses\/by-sa\/3.0/);
+  assert.match(pages.find(p=>p.path==='palestre/palaroccia-quarto/').body,/Via Viticella 98, Quarto/);
+});
+
+test('rejects duplicate IDs, unsafe URLs, unsupported media and guessed coordinates', () => {
+  const duplicate = structuredClone(fixture); duplicate.gyms[1].id = duplicate.gyms[0].id;
+  assert.throws(()=>verifyClimbingGyms(duplicate),/duplicato/);
+  const unsafe = structuredClone(fixture); unsafe.gyms[0].sources[0] = 'javascript:alert(1)';
+  assert.throws(()=>verifyClimbingGyms(unsafe),/fonti/);
+  const fake = structuredClone(fixture); fake.gyms[0].position = {lat:45,lng:11};
+  assert.throws(()=>verifyClimbingGyms(fake),/posizione/);
+  const media = structuredClone(fixture); media.gyms[0].media = [{kind:'logo',url:'https://example.com/logo.png'}];
+  assert.throws(()=>verifyClimbingGyms(media),/riuso/);
+});
+
+test('opening hours keep seasonal cases, split shifts, explicit closure and source', () => {
+  const pages=[];
+  writeClimbingGymPages({file,site:'https://example.com',page:x=>pages.push(x),escape:s=>String(s),crumbs:()=>''});
+  assert.match(pages.find(p=>p.path==='palestre/b-side-torino/').body,/Sabato \(ottobre–maggio\): 12:30–19:00/);
+  assert.match(pages.find(p=>p.path==='palestre/double-dyno-cagliari/').body,/Domenica: Chiuso/);
+  assert.doesNotMatch(pages.find(p=>p.path==='palestre/arena-boulder-arco/').body,/Orari di apertura/);
+  const copy=structuredClone(fixture);
+  const gym=copy.gyms.find(x=>x.slug==='double-dyno-cagliari');
+  gym.openingHours.week[0].intervals=[{opens:'09:00',closes:'12:00'},{opens:'14:00',closes:'19:00'}];
+  assert.doesNotThrow(()=>verifyClimbingGyms(copy));
+  gym.openingHours.week[0].intervals[1].opens='11:00';
+  assert.throws(()=>verifyClimbingGyms(copy),/orari/);
+  gym.openingHours.week[0].intervals[1].opens='14:00';
+  gym.openingHours.source='https://example.com/not-the-gym';
+  assert.throws(()=>verifyClimbingGyms(copy),/orari/);
+});
+
+test('explicit split shift is retained on a published draft dossier',()=>{
+  const pages=[];
+  writeClimbingGymPages({file,site:'https://example.com',page:x=>pages.push(x),escape:s=>String(s),crumbs:()=>''});
+  assert.match(pages.find(p=>p.path==='palestre/lacrux-climbing-siderno/').body,/Sabato: 10:00–13:00 · 17:00–20:00/);
+});
+
+test('position sources remain distinct; ANNCSU requires a dated original snapshot and civic ID', () => {
+  const copy = structuredClone(fixture);
+  const position = {
+    lat: 45.4056962, lng: 11.0215392, provider: 'anncsu', precision: 'address',
+    release: '2026-11-02', source: 'https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json',
+    accessId: '12345', surveyMethod: 4, license: 'CC BY 4.0',
+  };
+  copy.gyms[0].position = position;
+  assert.doesNotThrow(() => verifyClimbingGyms(copy));
+  assert.match(gymPositionCredit(position), /Posizione del civico/);
+  assert.match(gymPositionCredit(position), /ANNCSU/);
+  assert.match(gymPositionCredit(position), /creativecommons\.org\/licenses\/by\/4\.0/);
+  assert.doesNotMatch(gymPositionCredit(position), /OpenStreetMap/);
+  assert.match(gymPositionCredit(fixture.gyms.find(g => g.position && g.position.provider !== 'anncsu').position), /OpenStreetMap/);
+  for (const patch of [
+    {release: '2026-09-15'}, {provider:'google'}, {source:'https://example.com/any'},
+    {license:'ODbL'}, {precision:'entrance'}, {accessId:''}, {surveyMethod:6}, {lat:12,lng:43},
+  ]) {
+    copy.gyms[0].position = {...position,...patch};
+    assert.throws(() => verifyClimbingGyms(copy), /posizione/);
+  }
+});
+
+test('verified launch guarantees reviewed coverage and preserves distinct map attribution', () => {
+  const gyms=verifyClimbingGyms(fixture);
+  assert.ok(gyms.length>=255);
+  assert.ok(gyms.filter(g=>g.position?.provider==='anncsu').length>=91);
+  assert.ok(gyms.filter(g=>g.position&&g.position.provider!=='anncsu').length>=4);
+});
+
+test('admission prices are optional, source-checked, expressed in cents and rendered without inventing media', () => {
+  const copy = structuredClone(fixture);
+  const gym = copy.gyms.find(g => g.slug === 'salewa-cube-bolzano-sud');
+  const source = gym.sources[0];
+  gym.admissionPrices = {currency:'EUR',checkedOn:'2026-12-03',source,options:[
+    {type:'single',label:'Ingresso intero',amountCents:1250},
+    {type:'child',label:'Bambini',amountCents:0,notes:'Solo nella fascia dichiarata'},
+  ]};
+  gym.media.push({kind:'logo',url:'https://example.test/logo.png',source:'https://example.test/provenienza',author:'Logo test',
+    license:'CC BY 4.0',licenseUrl:'https://creativecommons.org/licenses/by/4.0/',subjectVerified:true,reuseAllowed:true});
+  assert.doesNotThrow(()=>verifyClimbingGyms(copy));
+  for (const patch of [
+    {source:'https://example.test/senza-fonte'}, {currency:'USD'}, {checkedOn:'2026-02-31'}, {options:[]},
+    {options:[{type:'single',label:'Ingresso',amountCents:12.5}]},
+    {options:[{type:'single',label:'Ingresso',amountCents:-10}]},
+    {options:[{type:'unknown',label:'Ingresso',amountCents:1250}]},
+  ]) {
+    const bad=structuredClone(copy);
+    const row=bad.gyms.find(g=>g.id===gym.id);
+    row.admissionPrices={...row.admissionPrices,...patch};
+    assert.throws(()=>verifyClimbingGyms(bad),/tariffe/);
+  }
+  const temp=mkdtempSync(join(tmpdir(),'cima-gym-admission-'));
+  try {
+    const path=join(temp,'data.json');
+    writeFileSync(path,JSON.stringify(copy));
+    const pages=[];
+    writeClimbingGymPages({file:path,site:'https://example.test',page:x=>pages.push(x),
+      escape:s=>String(s),crumbs:()=>''});
+    const result=pages.find(p=>p.path==='palestre/'+gym.slug+'/');
+    assert.match(result.body,/Logo di Salewa/);
+    assert.equal(result.image,gym.media.find(m=>m.kind==='photo').url);
+    assert.match(result.body,/Ingresso intero: 12,50\s*€/);
+    assert.match(result.body,/Bambini: 0,00\s*€/);
+    assert.match(result.body,/Tariffe ufficiali/);
+    const other=pages.find(p=>p.path==='palestre/arena-boulder-arco/');
+    if (!copy.gyms.find(g=>g.slug==='arena-boulder-arco').admissionPrices) assert.doesNotMatch(other.body,/Ingressi e prezzi/);
+    assert.ok(pages.every(p=>!p.body.includes('openstreetmap.org/search?')&&!p.body.includes('openstreetmap.org/?mlat=')));
+    assert.ok(pages.every(p=>p.noindex));
+  } finally { rmSync(temp,{recursive:true,force:true}); }
+});
+
+test('MoveLab retains old public permalink and typed official price data',()=>{
+  const moving=verifyClimbingGyms(fixture).find(g=>g.id==='it-gym-0075');
+  assert.equal(moving.slug,'sportler-climbing-center-silea');
+  assert.equal(moving.name,'MoveLab Climbing');
+  assert.equal(moving.position.license,'ODbL');
+  assert.deepEqual(moving.admissionPrices.options.find(o=>o.label==='Giornaliero adulti'),
+    {type:'single',label:'Giornaliero adulti',amountCents:1600});
+  assert.equal(moving.admissionPrices.source,'https://movelab-climbing.it/');
+});

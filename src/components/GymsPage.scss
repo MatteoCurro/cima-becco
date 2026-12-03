@@ -1,0 +1,44 @@
+.cbv1-gym-stage { position: relative; height: 100%; }
+.cbv1-gym-stage .cbv1-org__photo > img {
+  width: 100%; height: 100%; max-height: none; object-fit: cover; border-radius: 0;
+}
+.cbv1-gym-stage__controls {
+  position: absolute; z-index: 18; inset-block-end: 92px; inset-inline-start: 16px;
+  display: flex; padding: 4px; gap: 4px; background: var(--cbv1-green);
+}
+.cbv1-gym-stage__controls button {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
+  padding-inline: 12px; border: 0; color: white; background: transparent;
+  cursor: pointer; font: 800 13px var(--cbv1-font-body);
+}
+.cbv1-gym-stage__controls button[aria-pressed="true"] { background: white; color: var(--cbv1-green); }
+.cbv1-gym__location { font-weight: 800; }
+.cbv1-gym__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.cbv1-gym__actions a {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px;
+  border: 1px solid currentColor; color: var(--cbv1-green); font-weight: 800;
+}
+.cbv1-gym__actions a:first-child { background: var(--cbv1-green); color: white; }
+.cbv1-gym__actions a:hover { outline: 1px solid currentColor; }
+.cbv1-gym__contacts a { overflow-wrap: anywhere; }
+
+.cbv1-gym-stage__media-error {
+  display: grid; align-content: center; justify-items: center;
+  height: 100%; padding: 20px; color: white; text-align: center;
+}
+.cbv1-gym-stage__media-error a,
+.cbv1-gym-stage .cbv1-org__photo figcaption a { color: white; }
+.cbv1-gym-stage__media-error a { display: inline-flex; gap: 8px; align-items: center; }
+.cbv1-gym-stage--empty .cbv1-org__stage-label { margin-bottom: 0; }
+.cbv1-gym-stage--empty p { margin-top: 8px; }
+.cbv1-dossier__header:has(.cbv1-gym__location) { align-items: stretch; }
+.cbv1-dossier__header:has(.cbv1-gym__location) > .cbv1-dossier__eyebrow { text-align: start; }
+.cbv1-dossier__header:has(.cbv1-gym__location) .cbv1-dossier__summary { margin-bottom: 8px; }
+@media (max-width: 730px) {
+  .cbv1-stage:has(.cbv1-gym-stage--empty) { height: 158px; }
+  .cbv1-stage:has(.cbv1-gym-stage--empty) .cbv1-stage__expand { display: none; }
+}
+
+.cbv1-gym__prices dt { min-width: 0; overflow-wrap: anywhere; }
+.cbv1-gym__prices dt small { display: block; margin-top: 3px; font-size: .9em; font-weight: 400; }
+.cbv1-gym__prices dd { white-space: nowrap; }

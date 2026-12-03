@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { writeClimbingGymPages } from './climbing_gyms_v1.mjs';
 /* global process, console */
 /**
  * Pages search engines and AI assistants can read.
@@ -53,7 +54,7 @@ if (!existsSync(DIST)) {
   process.exit(1);
 }
 // Start from the app alone, so a second run does not count its own pages.
-for (const dir of ['place', 'country', 'route', 'cime', 'passi', 'laghi', 'ferrate', 'falesie', 'sezioni-cai']) rmSync(join(DIST, dir), { recursive: true, force: true });
+for (const dir of ['place', 'country', 'route', 'cime', 'passi', 'laghi', 'ferrate', 'falesie', 'sezioni-cai', 'palestre']) rmSync(join(DIST, dir), { recursive: true, force: true });
 
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const venues = readJson(join(DATA, 'venues.json')).venues;
@@ -373,7 +374,7 @@ footer{max-width:880px;margin:0 auto;padding:20px;border-top:1px solid var(--lin
   border-bottom:1px solid #e0e9df;color:#28593d;font-size:13px;font-weight:700}
 .cima-seo-amenities li::before{content:'';position:absolute;top:9px;left:10px;width:16px;height:16px;background:#2c7b4d;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m5 12 4 4L19 6' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
 .cima-seo-amenities li.is-unavailable{color:#916a6d}
-.cima-seo-amenities li.is-unavailable::before{content:'✕';color:#a14b60}
+.cima-seo-amenities li.is-unavailable::before{background:#a14b60;mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 6 12 12M18 6 6 18' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E")}
 .cima-seo-amenities li small{display:block;color:#8a6066}
 @media(max-width:580px){.cima-seo-amenities{grid-template-columns:1fr}}
 .cima-seo-warning{font-size:13px;color:#6b6249;background:#f6f0e3;padding:12px 16px;border-radius:10px;margin-top:24px}
@@ -513,6 +514,9 @@ ${routesHere.length ? `<h2>GPX routes here</h2><ul class="list">${routesHere.map
 <p><a class="cta" href="${appLink(`#venue/${slug}`)}">Open ${escape(name)} on the map</a></p>`,
   });
 }
+
+// Gym pilots have working direct Pages routes, but stay out of sitemaps until editorial review.
+writeClimbingGymPages({file:join(DATA,'atlas','climbing-gyms-v1.json'),site:SITE,page,escape,crumbs});
 
 // Render CAI organizations after page() is defined.
 const caiG2=e=>e.quality?.gate==='G2'&&e.quality.seoIndexable===true&&
