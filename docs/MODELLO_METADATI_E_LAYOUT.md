@@ -813,6 +813,7 @@ Un punteggio numerico è euristico: **non sostituisce la revisione della qualit�
 
 ## 32. Decisioni vincolanti per i layout
 
+- **Tema unico V1, mobile-first** (03/12/2026): le demo statiche approvate governano la presentazione; la base è mobile, le composizioni desktop si aggiungono con min-width/container queries. Classi semantiche riusabili, token condivisi, orientamenti row/column espliciti, separazione netta di controller/domain e presentazione. Il numero di righe CSS non costituisce un vincolo né un gate: conta la manutenzione manuale e la coerenza del sistema. Eliminare CSS storico senza ricostruire temi alternativi. La [specifica UI V1](design/cimabecco-v1/SPECIFICA_UI.md) prevale sui precedenti rapporti di colonna e prescrizioni grafiche non più attuali.
 - Non rifare hero, mapa, header, shell e filtri per ogni categoria: mantenere **un'unica piattaforma di componenti**.
 - **I campi determinano le sezioni**, non viceversa; nessuna card vuota o testo inventato per riempire spazio.
 - Componenti e spazi devono rispettare la UI full-width e la separazione 42/58 descritta in ARCHITECTURE.md.

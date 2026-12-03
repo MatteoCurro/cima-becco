@@ -3,11 +3,9 @@ import { createRoot } from 'react-dom/client';
 import App from './App';
 import './styles.css';
 import './design.css';
-import './cimaPolish.css';
-import './cimaSystem.css';
-import './cimaWorkspace.css';
 import './exploreNavigation.css';
 import './routeDetail.css';
+import './cimabecco-v1/layout.css';
 import './cimabecco-v1/cimabecco-v1.css';
 import { initAnalytics } from './lib/analytics';
 

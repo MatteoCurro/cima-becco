@@ -23,7 +23,9 @@ export function scrollToDetailSection(id:string,behavior?:ScrollBehavior):boolea
     element=element.parentElement;
   }
   const viewportTop=scroller?.getBoundingClientRect().top??0;
-  const stickySelector='.cbv1-rail__categories, .site-header.sticky, .map-top, .venue-detail > .site-header';
+  const stickySelector=window.innerWidth<=730
+    ? '.cbv1-floating-nav-root, .site-header.sticky, .map-top, .venue-detail > .site-header'
+    : '.site-header.sticky, .map-top, .venue-detail > .site-header';
   const sticky=(scroller??document).querySelector<HTMLElement>(stickySelector);
   const rect=sticky?.getBoundingClientRect();
   const stickyOffset=rect && rect.bottom>viewportTop && rect.top<=viewportTop+1

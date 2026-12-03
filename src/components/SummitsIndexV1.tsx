@@ -145,6 +145,7 @@ export function SummitsIndexV1({
   </div>;
   return <AtlasShell
     layout="index"
+    expandStage={false}
     className={expanded?'cbv1-summit-shell is-expanded':'cbv1-summit-shell'}
     brand={<V1Brand/>}
     categories={<V1Categories active="peaks"/>}

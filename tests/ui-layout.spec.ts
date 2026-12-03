@@ -119,7 +119,8 @@ test('navbar: comando flottante coerente in home, cataloghi e permalink',async({
       // the actual measured layout, retaining all original geometry limits.
       await expect.poll(async()=>{
         const bounds=await nav.boundingBox();
-        return !!bounds&&bounds.width<=230&&bounds.height<=65&&bounds.x+bounds.width<=width+2;
+        return !!bounds&&bounds.height<=65&&bounds.x>=-2&&bounds.x+bounds.width<=width+2&&
+          (width<=730 ? bounds.width>=width-2 : bounds.width<=230);
       },{timeout:15000,message:'Floating navbar bounds '+url+' at '+width+'px'}).toBe(true);
       expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+3);
     }

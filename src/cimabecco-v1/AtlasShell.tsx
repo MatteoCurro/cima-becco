@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import './cimabecco-v1.css';
 
 /** Solo struttura visiva. URL, menu, mappe, ricerca e dati restano nei controller. */
@@ -17,6 +17,8 @@ export type AtlasShellProps = {
   stageLabel?: string;
   railLabel?: string;
   className?: string;
+  /** False when the map already owns expansion or the stage is a scrollable topo. */
+  expandStage?: boolean;
 };
 
 /**
@@ -32,10 +34,12 @@ export function AtlasShell({
   layout, brand, categories, children, stage, floatingNavigation,
   filters, railHeading, railFooter, stageControls,
   stageLabel = 'Mappa o copertina', railLabel = 'Informazioni e filtri',
-  className = '',
+  className = '', expandStage = true,
 }: AtlasShellProps) {
+  const [stageExpanded, setStageExpanded] = useState(false);
+  const stageId = useId();
   return (
-    <div className={['cbv1-shell', `cbv1-shell--${layout}`, className].filter(Boolean).join(' ')}>
+    <div className={['cbv1-shell', `cbv1-shell--${layout}`, expandStage && stageExpanded ? 'cbv1-shell--stage-expanded' : '', className].filter(Boolean).join(' ')}>
       <section className="cbv1-rail" aria-label={railLabel}>
         <div className="cbv1-rail__brand">{brand}</div>
         <div className="cbv1-rail__categories">{categories}</div>
@@ -51,8 +55,11 @@ export function AtlasShell({
         {railFooter && <div className="cbv1-rail__footer">{railFooter}</div>}
       </section>
       <section className="cbv1-stage" aria-label={stageLabel}>
-        <div className="cbv1-stage__mobile-brand">{brand}</div>
-        <div className="cbv1-stage__media">{stage}</div>
+        <div id={stageId} className="cbv1-stage__media">{stage}</div>
+        {expandStage && <button type="button" className="cbv1-stage__expand" aria-controls={stageId}
+          aria-expanded={stageExpanded} onClick={() => setStageExpanded(value => !value)}>
+          {stageExpanded ? 'Riduci vista' : 'Espandi vista'} <span aria-hidden="true">{stageExpanded ? '↙' : '↗'}</span>
+        </button>}
         <div className="cbv1-stage__navigation">{floatingNavigation}</div>
         {stageControls && <div className="cbv1-stage__controls">{stageControls}</div>}
       </section>

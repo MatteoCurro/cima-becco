@@ -19,7 +19,16 @@ for(const width of [320,390,768,1024,1440]) {
       if(width>980)expect(Math.abs(left!.width/width-.39)).toBeLessThan(.02);
     }else{
       expect(right!.y+right!.height).toBeLessThanOrEqual(left!.y+3);
-      await expect(shell.locator('.cbv1-stage__mobile-brand')).toBeVisible();
+      const brand=page.locator('.cbv1-floating-nav-root .cbv1-mobile-brand');
+      await expect(brand).toBeVisible();
+      const expand=shell.locator('.cbv1-stage__expand');
+      await expand.click();
+      await expect(expand).toHaveAttribute('aria-expanded','true');
+      expect((await stage.boundingBox())!.height).toBeGreaterThan(800);
+      await expand.click();
+      await page.evaluate(()=>window.scrollTo(0,300));
+      await expect(brand).toBeInViewport();
+      await page.evaluate(()=>window.scrollTo(0,0));
     }
     await expect(page.locator('.cbv1-floating-nav-root .cb-explore-trigger')).toBeVisible();
     await page.locator('.cb-explore-trigger').click();
