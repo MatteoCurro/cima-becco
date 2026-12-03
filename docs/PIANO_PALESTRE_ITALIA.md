@@ -1,0 +1,25 @@
+# Palestre di arrampicata in Italia: piano operativo
+
+## Primo rilascio
+Mappa e indice ricercabile di impianti fisici per arrampicata artificiale e boulder in Italia, non elenco di società affiliate. Schede con URL stabile, nome, comune, posizione e indirizzo verificati, discipline documentate, contatti pubblici dell’impianto e una descrizione originale. Foto e logo solo se riutilizzabili; in assenza mantenere un segnaposto coerente e il link al sito ufficiale. Nessuna falesia naturale inclusa, nessuna sede legale scambiata per un muro, nessun centro fitness senza prova dell’arrampicata. Una società può gestire più palestre; conservare le singole sedi.
+
+Contratti: [Bibbia metadati §20 e §34](MODELLO_METADATI_E_LAYOUT.md), [Community §§5–6](COMMUNITY_PROFILI_E_SOCIAL.md), [piano importatori](PIANO_IMPORTATORI.md). Queste fonti restano canoniche.
+
+## Acquisizione nazionale e riconciliazione
+1. Estrarre candidati dalle 20 regioni, a partire dallo snapshot Italia OpenStreetMap già disponibile quando utilizzabile. Intersecare sport/climbing con evidenza di impianto e stato; distinguere pareti artificiali e falesie naturali; OSM non prova da solo che la struttura sia ancora operativa. Conservare attribution e tracciabilità ODbL. [Tag OSM](https://wiki.openstreetmap.org/wiki/Tag%3Asport%3Dclimbing) · [Attribuzione OSMF](https://osmfoundation.org/wiki/Attribution_Guidelines)
+2. [FASI: elenco società](https://fasi.web.coninet.it/societ%C3%A0.html) per scoprire organizzazioni e siti, non per assegnare indirizzi o coordinare impianti in automatico. Il [censimento di Sport e Salute](https://www.sportesalute.eu/impianti-sportivi/censimento.html) è un riferimento per cercare lacune; non assumere un export aperto o la facoltà di riuso massivo.
+3. Confermare le singole sedi sui siti ufficiali. Prima estrazione mirata di dati strutturati o pagine contatti/servizi/corsi pubbliche; solo dove consentito, parser specifico con cache, limite richieste e arresto su blocchi. Descrizioni scritte dai fatti, non copiate. Non acquisire telefoni o email privati, recensioni, immagini senza licenza, né loghi reospitati senza permesso.
+4. Riconciliare per identità impianto: ID fonte e nome normalizzato, comune e indirizzo, contatto o sito di quella sede, vicinanza geografica come indizio e non prova. Omonimi, trasferimenti e impianti condivisi restano in revisione se incerti. Non azzerare dati validi quando una fonte risponde con errore. Una sede amministrativa o un centroide comunale non diventano un marker.
+5. Schede: separare corda/lead, top rope, autobelay, speed e boulder; altezza per sala/disciplina in metri, superfici per tipo, noleggio, accessibilità, corsi, orari e prezzi solo se dichiarati; indicare fonte e data per campo. Non applicare l’altezza di una sala all’intero impianto. Link, coordinate e luogo fisico vanno confermati come appartenenti alla stessa sede.
+
+Campione utile per testare le regole: [King Rock Verona, contatti distinti tra impianto climbing, fitness e ASD](https://www.kingrock.it/orari-e-contatti/), [specifica della sala boulder King Rock](https://www.kingrock.it/king-rock/sala-boulder/), [Bside Torino, struttura boulder](https://www.bsideclimbing.it/). Sono esempi di prova, non dichiarazioni di copertura o autorizzazioni per i media.
+
+## Controlli di rilascio
+- Provenienza, data, validità, licenza e stato per record; tenere candidati, rifiuti e duplicati separati dalle schede pubbliche. G0 non in sitemap; G1 verificato/noindex secondo contratto; G2 candidabile SEO con contenuto specifico, attribuzione e relazioni reali.
+- Indice condiviso con filtri per regione/comune/disciplina, mappa e scheda diretta; mobile e desktop, ricerca e filtri, link esterni, segnaposto, marker e attribution. Niente conteggi “nazionali” senza esporre per regione candidati, unici, verificati, coperti dalle schede e campi mancanti.
+- Consegnare prima un lotto end-to-end verificato; estendere sui dataset e siti successivi senza sacrificare identità e qualità. Nessun blocco del sito esistente se una fonte rallenta.
+
+## Seconda fase: notizie, corsi e rivendicazioni
+Rivendicazione tramite verifica del gestore, ruolo delegato e revocabile, moderazione e storico. La scheda fattuale Atlas resta distinta da notizie e modifiche proposte. Una news ha titolo, testo originale, foto con riuso, autore, data e stato; un corso è un oggetto separato, con organizzatore e sede, indoor/outdoor, disciplina, livello, date e fuso orario, stato, iscrizione e prezzo esterno se pubblicato. Il calendario aggrega per zona, periodo e disciplina, non visualizza come attivi corsi annullati o scaduti. I corsi organizzati fuori dalla palestra mantengono sede o luogo di svolgimento separato.
+
+La Bibbia corrente prevede gratuità di rivendicazione e pubblicazione. Distinguere il prezzo del corso del gestore da eventuali tariffe della piattaforma: non abilitare queste ultime né contattare strutture nel primo rilascio. Una proposta di monetizzazione della piattaforma è una scelta successiva da esplicitare nella Bibbia prima di implementarla.
