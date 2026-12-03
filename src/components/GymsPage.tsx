@@ -8,6 +8,15 @@ type Discipline = 'climbing' | 'boulder' | 'lead' | 'top-rope' | 'speed';
 const DISCIPLINES: Record<Discipline, string> = {
   climbing: 'Arrampicata', boulder: 'Boulder', lead: 'Lead', 'top-rope': 'Top rope', speed: 'Speed',
 };
+type GymPosition = { lat: number; lng: number; source: string } & (
+  | { provider?: 'osm'; license: 'ODbL' }
+  | { provider: 'anncsu'; precision: 'address'; license: 'CC BY 4.0'; release: string; accessId: string; surveyMethod: number }
+);
+const ANNCSU_DATA = 'https://www.anncsu.gov.it/it/consultazione-dellarchivio/open-data/';
+const ANNCSU_LICENSE = 'https://creativecommons.org/licenses/by/4.0/';
+function AnncsuCredit() {
+  return <><a href={ANNCSU_DATA}>ANNCSU (Agenzia delle Entrate / Istat)</a> · <a href={ANNCSU_LICENSE}>CC BY 4.0</a></>;
+}
 type Gym = {
   id: string; slug: string; name: string; city: string; region: string; address: string;
   website?: string; phone: string | null; email: string | null;
@@ -17,7 +26,7 @@ type Gym = {
     week: Array<{ day: keyof typeof DAY_LABELS; season?: [number, number]; intervals: Array<{ opens: string; closes: string }> }>;
   };
   height: { metres: number; kind: 'wall' | 'tower' | 'boulder'; source: string } | null;
-  position: { lat: number; lng: number; source: string; license: string } | null;
+  position: GymPosition | null;
   media: Array<{ kind: 'photo' | 'logo'; url: string; source: string; author: string; license: string; licenseUrl: string; caption?: string; subjectVerified: boolean; reuseAllowed: boolean }>;
 };
 
@@ -54,10 +63,13 @@ function GymDossier({ gym }: { gym: Gym }) {
   const [stageView, setStageView] = useState<'photo' | 'map'>(photo ? 'photo' : 'map');
   const official = [gym.website, gym.sources[0]].find(url => url?.startsWith('https://'));
   const position = gym.position;
-  const mapLink = position?.source ?? 'https://www.openstreetmap.org/search?query=' + encodeURIComponent(gym.address);
+  const mapLink = position?.provider === 'anncsu'
+    ? 'https://www.openstreetmap.org/?mlat=' + position.lat + '&mlon=' + position.lng + '#map=18/' + position.lat + '/' + position.lng
+    : position?.source ?? 'https://www.openstreetmap.org/search?query=' + encodeURIComponent(gym.address);
   const heightLabel = gym.height?.kind === 'tower' ? 'Altezza della torre' : gym.height?.kind === 'boulder' ? 'Altezza pareti boulder' : 'Altezza delle pareti';
   const facts = [
     ['Indirizzo', gym.address], ['Discipline', gym.disciplines.map(x => DISCIPLINES[x]).join(', ')],
+    ...(position?.provider === 'anncsu' ? [['Punto sulla mappa', 'Civico, non ingresso della palestra']] : []),
     ...(gym.height ? [[heightLabel, gym.height.metres.toLocaleString('it-IT') + ' m']] : []),
   ];
   const map = position && <div className="cbv1-explore__map" aria-label="Mappa della palestra" role="region">
@@ -109,7 +121,9 @@ function GymDossier({ gym }: { gym: Gym }) {
     ]}
     sourceLinks={(logo || position) && <>
       {logo && <p>Logo: {mediaCredit(logo)}</p>}
-      {position && <p>Posizione: © <a href="https://www.openstreetmap.org/copyright">contributori OpenStreetMap</a> · {position.license}</p>}
+      {position?.provider === 'anncsu'
+        ? <p>Posizione del civico: <AnncsuCredit /></p>
+        : position && <p>Posizione: © <a href="https://www.openstreetmap.org/copyright">contributori OpenStreetMap</a> · {position.license}</p>}
     </>}
   />;
 }
@@ -143,6 +157,7 @@ export function GymsPage() {
   ).sort((a,b) => a.name.localeCompare(b.name,'it')), [gyms, region, discipline, query]);
   const points = useMemo(() => filtered.flatMap(gymMapPoint), [filtered]);
   const selectedGym = filtered.find(x => x.slug === selected);
+  const usesAnncsu = filtered.some(gym => gym.position?.provider === 'anncsu');
   const detail = gyms?.find(x => x.slug === slug);
   if (detail) return <GymDossier key={detail.id} gym={detail} />;
   if (slug) return <main className="cbv1-index">
@@ -155,12 +170,12 @@ export function GymsPage() {
       initialBasemap="topo" highlightedNaturalSlug={selectedGym?.slug} onNaturalSelect={p => setSelected(p.slug)} />
     {selectedGym && <aside className="cbv1-explore__preview" aria-label={'Palestra selezionata: ' + selectedGym.name}>
       <button type="button" className="cbv1-explore__preview-close" aria-label="Chiudi anteprima" onClick={() => setSelected(null)}><CloseIcon size={18}/></button>
-      <strong>{selectedGym.name}</strong><a href={href(selectedGym)}>Apri scheda</a>
+      <strong>{selectedGym.name}</strong>{selectedGym.position?.provider === 'anncsu' && <span>Posizione del civico</span>}<a href={href(selectedGym)}>Apri scheda</a>
     </aside>}
   </div> : <div className="cbv1-org__stage-fallback"><strong>POSIZIONI DOCUMENTATE.</strong><p>Nessun punto verificato per i risultati attuali.</p></div>;
   return <AtlasShell layout="index" brand={<V1Brand />} categories={<V1Categories active="palestre" />}
     floatingNavigation={<V1FloatingNavigation />} railLabel="Indice delle palestre di arrampicata" stageLabel="Mappa delle palestre"
-    stage={stage} railFooter={<p className="cbv1-rail__source">Repertorio in ampliamento · <a href="https://www.openstreetmap.org/copyright">© contributori OpenStreetMap</a></p>}>
+    stage={stage} railFooter={<p className="cbv1-rail__source">Repertorio in ampliamento · <a href="https://www.openstreetmap.org/copyright">© contributori OpenStreetMap</a>{usesAnncsu && <> · Posizioni dei civici: <AnncsuCredit /></>}</p>}>
     <IndexTemplate
       title="PALESTRE." description="Arrampicata e boulder in Italia. Il repertorio è in ampliamento."
       headingSlot={<span className="cbv1-index__eyebrow">ATLANTE / ARRAMPICATA</span>}
