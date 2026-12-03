@@ -12837,6 +12837,141 @@
       "position": null,
       "media": [],
       "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0241",
+      "slug": "bosco-dei-cigni-grumento-nova",
+      "name": "Bosco dei Cigni · Arrampicata indoor",
+      "city": "Grumento Nova",
+      "region": "Basilicata",
+      "address": "Località Bosco Maglie, 85050 Grumento Nova",
+      "phone": "+393473059720",
+      "email": "boscodeicigni@legambientebasilicata.it",
+      "sources": [
+        "https://www.appenninolucanoexperience.it/it/parco-appennino/outdoor-experience",
+        "https://www.parks.it/parco.nazionale.val.agri/cen_dettaglio.php?id=1234",
+        "https://www.parcoappenninolucano.it/cea.php",
+        "https://www.basilicataturistica.it/basilicata-en-plein-air/attivita-in-val-dagri/"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Il Centro di educazione ambientale Bosco dei Cigni di Grumento Nova offre arrampicata indoor a Bosco Maglie, nel Parco nazionale dell'Appennino Lucano. Il centro è gestito da Legambiente Val d'Agri; per sapere quando si può utilizzare la parete, si fa riferimento ai recapiti del centro.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0242",
+      "slug": "palasport-cai-alzano-lombardo",
+      "name": "Palasport · Parete CAI",
+      "city": "Alzano Lombardo",
+      "region": "Lombardia",
+      "address": "Piazza Papa Giovanni Paolo II 12, 24022 Alzano Lombardo",
+      "phone": "+390350111006",
+      "email": null,
+      "sources": [
+        "https://caialzano.it/attivita/palestra-di-arrampicata/dove-siamo",
+        "https://caialzano.it/attivita/palestra-di-arrampicata",
+        "https://www.liceoamaldi.edu.it/luogo/palasport/"
+      ],
+      "disciplines": [
+        "climbing",
+        "lead",
+        "top-rope"
+      ],
+      "description": "La parete indoor del Palasport di Alzano Lombardo è gestita dalla sottosezione CAI. Ci sono settori verticali e strapiombanti, con linee attrezzate anche per salire da primi di cordata.",
+      "height": {
+        "metres": 11,
+        "kind": "wall",
+        "source": "https://caialzano.it/attivita/palestra-di-arrampicata/dove-siamo"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0243",
+      "slug": "cai-chiari-climbing",
+      "name": "CAI Chiari Climbing",
+      "city": "Chiari",
+      "region": "Lombardia",
+      "address": "Via Roccafranca 7/B, palestra della scuola Toscanini, 25032 Chiari",
+      "phone": null,
+      "email": "posta@caichiari.it",
+      "sources": [
+        "https://www.caichiari.it/index.php/specialita/climbing",
+        "https://caichiari.it/images/documenti/2026/2026_libretto.pdf#page=30",
+        "https://caichiari.it/images/documenti/2025/2025_lib01.pdf#page=15"
+      ],
+      "disciplines": [
+        "climbing",
+        "lead",
+        "top-rope",
+        "boulder"
+      ],
+      "description": "Nella palestra della scuola Toscanini il CAI di Chiari offre vie da primo e da secondo di cordata, oltre a una zona boulder. Le sessioni libere e i corsi prevedono turni distinti per bambini e adulti.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0244",
+      "slug": "muretto-bellaria-pontedera",
+      "name": "Muretto Bellaria · CAI Pontedera",
+      "city": "Pontedera",
+      "region": "Toscana",
+      "address": "Viale Europa 4, Centro polisportivo Bellaria, 56025 Pontedera",
+      "phone": null,
+      "email": "info@caipontedera.it",
+      "sources": [
+        "https://caipontedera.it/muretto/",
+        "https://caipontedera.it/notizie/page/2/"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Il Muretto Bellaria è la parete artificiale nella palestra comunale del Centro polisportivo Bellaria di Pontedera. Il CAI gestisce gli accessi dei soci e indica le condizioni assicurative per una prima prova.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://caipontedera.it/muretto/",
+        "week": [
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "20:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "20:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "20:00",
+                "closes": "22:00"
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }
