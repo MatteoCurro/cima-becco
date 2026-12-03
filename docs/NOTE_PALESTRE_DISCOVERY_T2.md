@@ -1,0 +1,10 @@
+# Verifiche del secondo lotto Palestre
+
+Il nuovo lotto non importa il database Planetmountain. Le liste archivistiche sono un primo filtro, mentre le schede usano fatti dalle fonti ufficiali di ogni impianto. Un elenco non trovato o una scheda senza riscontri non significa che in quella regione non esistano strutture.
+
+- [Archivio Planetmountain, Marche](https://www.planetmountain.com/it/palestre-di-arrampicata?regione=Marche): mantenuti come candidati CUBO e Bunker Climb a Jesi fino a conferma da gestori/Comune. La pagina ufficiale Ancona Rock Climb descrive una parete estiva outdoor, mentre Via Persiani è riportato nei contatti: non deduciamo una sala indoor operativa da quell'indirizzo.
+- [Archivio Planetmountain, Puglia](https://www.planetmountain.com/it/palestre-di-arrampicata?regione=Puglia): le voci non ripetute con prova attuale restano candidate. A Putignano l'impianto K2 Indoor è stato confermato dal suo sito; versioni diverse del sito mostrano numeri telefonici discordanti, quindi niente telefono nel catalogo.
+- [Archivio Planetmountain, Umbria](https://www.planetmountain.com/it/palestre-di-arrampicata?regione=Umbria): Precipizi Relativi e Zavka sono candidati per riconciliazione, non due schede distinte dedotte dallo stesso indirizzo. Metropolitan Boulder e Tacche e Svasi hanno indirizzi distinti confermati dai rispettivi gestori.
+- [Archivio Planetmountain, Valle d'Aosta](https://www.planetmountain.com/it/palestre-di-arrampicata?regione=Valle+d%27Aosta): la riapertura del modulo arrampicata del Palaindoor di Aosta è confermata dall'UISP. Gli avvisi di vecchie chiusure non stabiliscono lo stato attuale; niente orari dall'archivio.
+
+Gli orari visualizzati sono per l'accesso ordinario quando identificabile, non orari di corsi o segreteria. In caso di fonti primarie incompatibili, non si pubblica un orario dedotto: per esempio Arena Boulder e King Rock. Gli intervalli stagionali fanno parte del dato e gli intervalli spezzati restano distinti. Festività ed eccezioni si verificano presso il gestore.

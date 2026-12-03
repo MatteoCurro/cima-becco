@@ -10,10 +10,17 @@ type Gym = {
   id: string; slug: string; name: string; city: string; region: string; address: string;
   website?: string; phone: string | null; email: string | null;
   disciplines: Discipline[]; description: string; sources: string[]; verifiedOn: string;
+  openingHours?: {
+    timezone: 'Europe/Rome'; checkedOn: string; source: string;
+    week: Array<{ day: keyof typeof DAY_LABELS; season?: [number, number]; intervals: Array<{ opens: string; closes: string }> }>;
+  };
   height: { metres: number; kind: 'wall' | 'tower' | 'boulder'; source: string } | null;
   position: { lat: number; lng: number; source: string; license: string } | null;
   media: Array<{ kind: 'photo' | 'logo'; url: string; source: string; author: string; license: string; licenseUrl: string; caption?: string; subjectVerified: boolean; reuseAllowed: boolean }>;
 };
+
+const DAY_LABELS = { mon:'Lunedì', tue:'Martedì', wed:'Mercoledì', thu:'Giovedì', fri:'Venerdì', sat:'Sabato', sun:'Domenica' };
+const MONTH_LABELS = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
 
 const BASE = import.meta.env.BASE_URL;
 const INDEX = BASE + 'palestre/';
@@ -59,6 +66,14 @@ function GymDossier({ gym }: { gym: Gym }) {
       { id: 'struttura', title: 'LA STRUTTURA.', content: <dl className="cbv1-org__facts">
         {facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
       </dl> },
+      { id: 'orari', title: 'ORARI DI APERTURA.', content: gym.openingHours ? <>
+        <dl className="cbv1-org__facts">{gym.openingHours.week.map(row => <div key={row.day}>
+          <dt>{DAY_LABELS[row.day]}{row.season ? ' (' + MONTH_LABELS[row.season[0]-1] + '–' + MONTH_LABELS[row.season[1]-1] + ')' : ''}</dt>
+          <dd>{row.intervals.length ? row.intervals.map(period => period.opens + '–' + period.closes).join(' · ') : 'Chiuso'}</dd>
+        </div>)}</dl>
+        <p>Orario locale, verificato il {gym.openingHours.checkedOn.split('-').reverse().join('/')}. Per festività, eccezioni, corsi e primo accesso verifica sul sito del gestore.</p>
+        <a href={gym.openingHours.source} rel="noopener noreferrer">Fonte ufficiale degli orari</a>
+      </> : <p>Orari non confermati. <a href={gym.sources[0]} rel="noopener noreferrer">Verifica sul sito del gestore</a>.</p> },
       { id: 'contatti', title: 'CONTATTI.', content: <ul>
         <li><a href={gym.sources[0]} rel="noopener noreferrer">Informazioni ufficiali</a></li>
         {gym.phone && <li><a href={'tel:' + gym.phone}>{gym.phone}</a></li>}
