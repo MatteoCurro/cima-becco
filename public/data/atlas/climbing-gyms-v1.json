@@ -13179,6 +13179,54 @@
       "position": null,
       "media": [],
       "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0253",
+      "slug": "ala-sanremo-pian-di-poma",
+      "name": "ALA Sanremo · Pian di Poma",
+      "city": "Sanremo",
+      "region": "Liguria",
+      "address": "Via Pian di Poma, pista comunale di atletica, 18038 Sanremo",
+      "phone": null,
+      "email": "ala.sanremo@gmail.com",
+      "sources": [
+        "https://www.uisp.it/nazionale/pagina/associazione-ligure-di-arrampicata-a-sanremo-da-33-anni",
+        "https://www.uisp.it/montagna/pagina/associazione-ligure-arrampicata-dal-1993",
+        "https://www.comune.sanremo.im.it/it/vivere/pista-di-atletica",
+        "https://festivalleargentina.com/attivita/arrampicata/",
+        "https://www.rivieratime.news/sanremo-pian-di-poma-nuova-palestra-arrampicata/"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "L'Associazione Ligure Arrampicata ha inaugurato la sua nuova palestra indoor a Pian di Poma, a Sanremo, nell'ottobre 2026. Organizza attività di arrampicata per bambini e ragazzi, con iniziative dedicate anche a chi ha esigenze di accessibilità.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0254",
+      "slug": "palaramini-empoli-parete-uisp",
+      "name": "PalAramini · Parete UISP",
+      "city": "Empoli",
+      "region": "Toscana",
+      "address": "Viale delle Olimpiadi, 50053 Empoli",
+      "phone": null,
+      "email": "empolivaldelsa@uisp.it",
+      "sources": [
+        "https://www.uisp.it/empoli/pagina/palaramini-empoli",
+        "https://www.uisp.it/empoli/files/principale/PALARAMINI/2025-2026/DISPOSIZIONI%20DUSO%20PALARAMINI%20%202025-26.pdf#page=1",
+        "https://www.varietyempoli.it/luoghi/pala-aramini-10/"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Il PalAramini di Empoli dispone di una parete di arrampicata sportiva nella palestra B del complesso comunale. Per modalità di utilizzo, attività e disponibilità della parete, il riferimento è il comitato UISP Empoli Valdelsa.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
     }
   ]
 }
