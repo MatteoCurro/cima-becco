@@ -19,7 +19,7 @@ jobs:
           POSTGRES_PASSWORD: local-ci-only
           POSTGRES_DB: cb_org_disposable_ci
         options: >-
-          --health-cmd 'pg_isready -d cb_org_disposable_ci' --health-interval 5s
+          --health-cmd pg_isready --health-interval 5s
           --health-timeout 4s --health-retries 8
     steps:
       - uses: actions/checkout@v4
