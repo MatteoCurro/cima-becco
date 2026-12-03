@@ -33,18 +33,68 @@ test.describe('CimaBecco V1 — un unico indice CAI, G0 separato dai dossier G1/
     });
   }
 
-  test('G0 resta link esterno alla directory ufficiale, senza finta scheda', async ({page}) => {
+  type CaiTestEntity={
+    organizationId:string; slug:string; displayName:string;
+    source?:{provider:string;url:string};
+    quality:{gate:string;publishable:boolean;seoIndexable:boolean};
+  };
+
+  async function getG0SourceFixture(request: import('@playwright/test').APIRequestContext) {
+    const [raw,release]=await Promise.all([
+      request.get('/data/atlas/cai-national-source-profiles-v1.json'),
+      request.get('/data/atlas/cai-organizations-v1.json'),
+    ]);
+    expect(raw.ok()).toBe(true);
+    expect(release.ok()).toBe(true);
+    const [sourceData,verified]=await Promise.all([raw.json(),release.json()]) as [
+      {schemaVersion:string;entities:CaiTestEntity[]},{entities:CaiTestEntity[]},
+    ];
+    const promoted=new Set(verified.entities.filter(entity=>
+      entity.quality?.publishable && ['G1','G2'].includes(entity.quality.gate)
+    ).map(entity=>entity.organizationId));
+    const source=sourceData.entities.find(entity=>
+      !promoted.has(entity.organizationId) && entity.quality?.gate==='G0' &&
+      entity.quality.publishable && !entity.quality.seoIndexable &&
+      /^cai-sezione-[0-9]+$/.test(entity.slug) && entity.source?.provider==='cai' &&
+      entity.source.url.startsWith('https://www.cai.it/')
+    );
+    expect(source,'Expected a genuine G0 source record not promoted to G1/G2').toBeTruthy();
+    return {source:source!,sourceData};
+  }
+
+  test('G0 documentato apre una scheda locale noindex con fonte CAI ufficiale', async ({page}) => {
+    const {source}=await getG0SourceFixture(page.request);
+    const href='/sezioni-cai/'+source.slug+'/';
     await page.goto('/sezioni-cai/?design=cimabecco-v1');
-    const g0=page.locator('a.cbv1-row').filter({hasText:'CENSIMENTO'}).first();
-    // G0 is labelled through the source-only eyebrow, not through fabricated dossiers.
-    const all=page.locator('a.cbv1-row');
-    await expect(all.first()).toBeVisible({timeout:30_000});
-    const source=page.locator('a.cbv1-row[href^="https://www.cai.it/"],a.cbv1-row[href^="https://cai.it/"]').first();
-    await expect(source).toBeVisible();
-    expect(await source.getAttribute('href')).toMatch(/^https:\/\/(?:www\.)?cai\.it\//);
-    await expect(source).toHaveAttribute('target','_blank');
-    await expect(source).toHaveAttribute('rel',/noopener noreferrer/);
-    void g0;
+    await page.locator('#cai-search').fill(source.displayName);
+    const row=page.locator('a.cbv1-row[href="'+href+'"]');
+    await expect(row).toBeVisible({timeout:30_000});
+
+    // Check the actual static document, not only what the SPA puts in the DOM.
+    const document=await page.request.get(href);
+    expect(document.ok()).toBe(true);
+    expect(await document.text()).toMatch(/<meta\s+name="robots"\s+content="noindex(?:,\s*follow)?"/i);
+    await row.click();
+    await expect(page.locator('.cbv1-dossier-shell')).toBeVisible({timeout:30_000});
+    const official=page.getByRole('link',{name:/Anagrafica ufficiale CAI/});
+    await expect(official).toHaveAttribute('href',source.source!.url);
+    await expect(official).toHaveAttribute('target','_blank');
+    await expect(official).toHaveAttribute('rel',/noopener noreferrer/);
+  });
+
+  test('un record censito senza profilo locale conserva il link ufficiale sicuro', async ({page}) => {
+    const {source,sourceData}=await getG0SourceFixture(page.request);
+    await page.route('**/cai-national-source-profiles-v1.json',route=>route.fulfill({
+      json:{...sourceData,entities:sourceData.entities.filter(e=>e.organizationId!==source.organizationId)},
+    }));
+    await page.goto('/sezioni-cai/?design=cimabecco-v1');
+    await page.locator('#cai-search').fill(source.displayName);
+    const official=page.locator('a.cbv1-row[href^="https://www.cai.it/"],a.cbv1-row[href^="https://cai.it/"]')
+      .filter({hasText:source.displayName});
+    await expect(official).toBeVisible({timeout:30_000});
+    await expect(official).toHaveAttribute('target','_blank');
+    await expect(official).toHaveAttribute('rel',/noopener noreferrer/);
+    await expect(page.locator('a.cbv1-row[href="/sezioni-cai/'+source.slug+'/"]')).toHaveCount(0);
   });
 
   test('G1/G2 apre dossier CimaBecco con il permalink canonico; il parametro storico non cambia tema', async ({page}) => {
