@@ -833,13 +833,13 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
           if(map&&next)navigateToFrame(map,next,true);}}>Inquadra</button>}
       {(selected || routes.length>0)&&<button type="button" aria-pressed={showTrails} onClick={()=>setShowTrails(value=>!value)}>Sentieri</button>}
       {water.length>0&&<button type="button" aria-pressed={showWater} onClick={()=>setShowWater(value=>!value)}>Punti acqua</button>}
-      </div>
-    </details>
-    {water.length>0&&showWater&&<div className="cb-water-map-legend" aria-label="Legenda tipologie di acqua">
+      {water.length>0&&showWater&&<div className="cb-water-map-legend" aria-label="Legenda tipologie di acqua">
       {(['fontanella','sorgente','rubinetto'] as const).map(waterKind=><span key={waterKind}>
         <WaterPointIcon kind={waterKind} size={16}/>{waterKindLabel(waterKind)}
       </span>)}
     </div>}
+      </div>
+    </details>
     {!webglFailed&&v1&&(mapRenderPhase==='slow'||mapRenderPhase==='degraded')&&
       <div className="cb-atlas-render-notice" role="status">
         <strong>{mapRenderPhase==='degraded'?'Carta topografica incompleta':'Caricamento cartografico lento'}</strong>

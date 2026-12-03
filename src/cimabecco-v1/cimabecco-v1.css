@@ -346,9 +346,6 @@ html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trig
   background:transparent; color:#fff; white-space:nowrap;
   font:800 15px/1 var(--cbv1-font-body,'DM Sans',Arial,sans-serif);
 }
-html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger::after {
-  content:'☰'; color:#eb2877; font-size:26px; font-weight:500;
-}
 html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger:hover {
   color:#e2f49b;
 }
@@ -357,7 +354,7 @@ html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trig
 }
 /* Non sovrapporre TOPO/SAT e selettore provider al comando Esplora. */
 html.cb-cimabecco-v1 .cbv1-stage .cb-atlas-map-wrap .maplibregl-ctrl-top-right {
-  top:calc(clamp(18px,2vw,29px) + 54px + 13px); right:clamp(8px,1vw,17px);
+  top:calc(clamp(22px,2.4vw,36px) + 54px + 16px); right:clamp(22px,2.4vw,36px);
 }
 @media(max-width:730px){
   html.cb-cimabecco-v1 .cbv1-stage .cb-atlas-map-wrap .maplibregl-ctrl-top-right {
@@ -381,13 +378,6 @@ html.cb-cimabecco-v1 .cbv1-stage .cb-atlas-map-wrap .maplibregl-ctrl-top-right {
 .cbv1-lakes__counts span { font:850 11px/1.3 var(--cbv1-font-body); letter-spacing:.075em; }
 .cbv1-lakes__counts p { margin:0; font:700 12px/1.5 var(--cbv1-font-body); }
 .cbv1-lakes__status { margin:8px 0 20px; font:600 12px/1.5 var(--cbv1-font-body); color:var(--cbv1-green-soft); }
-.cbv1-lakes__legend { position:absolute; z-index:9; top:15px; left:15px;
-  max-width:min(360px,calc(100% - 155px)); display:flex; flex-wrap:wrap; gap:8px 12px;
-  padding:12px; background:rgba(255,255,255,.95); color:#153e30;
-  box-shadow:0 6px 25px #0e292f22; }
-.cbv1-lakes__legend span { display:inline-flex; gap:5px; align-items:center;
-  font:750 11px/1.3 var(--cbv1-font-body); }
-.cbv1-lakes__legend i { width:13px; height:13px; border-radius:50%; flex:none; }
 .cbv1-lakes__source-detail { position:absolute; z-index:12; left:clamp(12px,2vw,24px);
   bottom:clamp(12px,2vw,24px); width:min(340px,calc(100% - 24px));
   display:flex; flex-direction:column; gap:9px; padding:20px 46px 20px 20px;
@@ -399,9 +389,6 @@ html.cb-cimabecco-v1 .cbv1-stage .cb-atlas-map-wrap .maplibregl-ctrl-top-right {
 .cbv1-lakes__close { position:absolute; right:8px; top:8px; border:0;
   min-height:36px; width:36px; background:transparent; font:700 26px/1 var(--cbv1-font-body); cursor:pointer; }
 @media(max-width:730px){
-  .cbv1-lakes__legend { top:10px; left:10px; max-width:calc(100% - 130px);
-    gap:5px 8px; padding:8px; }
-  .cbv1-lakes__legend span { font-size:9px; }
   .cbv1-lakes__source-detail { padding:13px 41px 14px 14px; }
   .cbv1-lakes__source-detail strong { font-size:19px; }
 }
@@ -878,14 +865,13 @@ html.cb-cimabecco-v1 .cbv1-home .focusPhotoCard {
 .cbv1-home .sideFooter #uiStatus{font-size:11px;color:#718676;line-height:1.25}
 .cbv1-home .footerAction{font-size:12px;font-weight:800;background:none;color:var(--accent);white-space:nowrap}
 .cbv1-home #mapTopBar{position:absolute;z-index:12;top:24px;right:27px;left:27px;display:flex;align-items:start;gap:15px;justify-content:space-between;pointer-events:none}
-.cbv1-home .mapEyebrow{font-size:12px;line-height:1.1;font-weight:850;letter-spacing:.1em;color:var(--ink);background:#fffffff4;padding:15px 17px;pointer-events:auto}
 .cbv1-home .mapTopActions{pointer-events:auto;display:flex;gap:5px;align-items:center;background:#fff;box-shadow:0 10px 30px #18342a15;padding:6px}
 .cbv1-home .pillSwitch{display:flex;align-items:center;gap:0}
 .cbv1-home .pillSwitch button{font-size:14px;font-weight:850;background:none;padding:8px 12px;border-radius:2px;color:#6a8170}
 .cbv1-home .pillSwitch button.active{background:var(--ink);color:#fff}
 .cbv1-home .pillSwitch button:disabled{opacity:.25;cursor:not-allowed}
-.cbv1-home .mapEyebrow,.cbv1-home #weatherChip,.cbv1-home .focusPhotoCard{box-shadow:0 12px 42px #20352d14}
-.cbv1-home #mapBottom{position:absolute;bottom:38px;left:25px;right:25px;z-index:10;display:flex;align-items:end;justify-content:space-between;gap:14px;pointer-events:none}
+.cbv1-home #weatherChip,.cbv1-home .focusPhotoCard{box-shadow:0 12px 42px #20352d14}
+.cbv1-home #mapBottom{position:absolute;bottom:38px;left:25px;right:58px;z-index:10;display:flex;align-items:end;justify-content:flex-end;gap:14px;pointer-events:none}
 .cbv1-home .weatherCopy{min-width:0}
 .cbv1-home #weatherChip{display:flex;gap:10px;align-items:center;background:#fffffff5;padding:12px 15px;min-width:265px;max-width:360px;pointer-events:auto}
 .cbv1-home .weatherIcon{font-size:26px;line-height:1;width:30px;text-align:center}
@@ -912,14 +898,13 @@ html.cb-cimabecco-v1 .wordmark-text em{font:inherit;color:var(--accent);font-sty
 .cbv1-rail__categories .cb-browse-tabs>a,.cbv1-rail__categories .cb-browse-tabs>.is-upcoming{background:transparent;color:#668072;font:800 12px var(--body);position:relative;white-space:nowrap;flex:none;padding:0;border:0;border-radius:0}
 .cbv1-rail__categories .cb-browse-tabs>a.is-active{color:var(--ink);background:transparent}
 .cbv1-rail__categories .cb-browse-tabs>a.is-active:after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:var(--accent)}
-html.cb-cimabecco-v1 .cbv1-floating-nav-root{top:clamp(18px,2vw,29px);right:clamp(17px,2vw,30px)}
+html.cb-cimabecco-v1 .cbv1-floating-nav-root{top:clamp(22px,2.4vw,36px);right:clamp(22px,2.4vw,36px)}
 html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-row{height:54px;min-height:54px;padding:0}
 html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right{gap:0}
 html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-cta{background:transparent;color:inherit;min-height:54px;padding:0 17px;border:0;border-radius:0;box-shadow:none;font:850 12px/1 var(--body);letter-spacing:.015em}
 html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger{min-height:54px;font:900 13px/1 var(--body);padding:0 19px}
-html.cb-cimabecco-v1 .cbv1-floating-nav-root .cb-explore-trigger svg{display:none}
+html.cb-cimabecco-v1 .cbv1-floating-nav-root .cb-explore-trigger svg{display:block;color:var(--accent);flex:none}
 html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-cta:hover{background:#315c45;color:#e5f49e}
-html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger:after{color:#f35c9f;font:900 20px/1 var(--head);margin-left:12px}
 html.cb-cimabecco-v1 .exploreOverlay{position:fixed;inset:0;z-index:1200;background:#143b2b;color:white;overflow-y:auto;padding:clamp(26px,5vw,75px);width:100%;height:100dvh}
 html.cb-cimabecco-v1 .exploreInner{max-width:none;padding:0;min-height:100%}
 html.cb-cimabecco-v1 .exploreTop{display:flex;justify-content:space-between;align-items:center;gap:20px}
@@ -940,7 +925,7 @@ html.cb-cimabecco-v1 .cbv1-unavailable{display:block;color:#afcbbb;padding:9px 0
 .cbv1-home .sideFooter{height:56px;border:0;font-size:11px;color:#718676}
 .cbv1-home-map{position:relative;width:100%;height:100%;overflow:hidden}
 .cbv1-home-map>.cb-atlas-map-wrap,.cbv1-home-map>.cb-atlas-map-wrap>.cb-atlas-map{height:100%;width:100%}
-.cbv1-home #mapTopBar{top:95px;left:25px;right:27px}
+.cbv1-home #mapTopBar{top:calc(clamp(22px,2.4vw,36px) + 54px + 16px);left:var(--cb-space-4);right:auto}
 .cbv1-home .featuredItem,.cbv1-home .editorialLink{color:var(--ink);text-decoration:none}
 .cbv1-home .focusPhotoCard{text-decoration:none}
 @media(max-width:730px){
@@ -956,9 +941,8 @@ html.cb-cimabecco-v1 .cbv1-unavailable{display:block;color:#afcbbb;padding:9px 0
  html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger{min-height:44px;font-size:12px;padding:0 12px;background:var(--cbv1-green);color:white}
  html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right>.account,html.cb-cimabecco-v1 .cbv1-floating-nav-root .cbv1-floating-divider{display:none}
  html.cb-cimabecco-v1 .megaGroups{grid-template-columns:1fr;gap:25px}
- .cbv1-home #mapTopBar{top:60px;left:auto;right:10px}
- .cbv1-home .mapEyebrow{display:none}
- .cbv1-home #mapBottom{bottom:28px;left:10px;right:10px;justify-content:flex-end}
+ .cbv1-home #mapTopBar{top:60px;left:10px;right:auto}
+ .cbv1-home #mapBottom{bottom:28px;left:10px;right:48px;justify-content:flex-end}
  .cbv1-home #weatherChip{min-width:0;max-width:185px;padding:7px;gap:5px}
 }
 
@@ -997,10 +981,8 @@ html.cb-cimabecco-v1 .cbv1-section-heading.cb-detail-section-heading>p{font:500 
 /* Demo 03: just account + divider + Explore on the map; utilities in the fullscreen menu. */
 .cbv1-floating-nav-root .cbv1-floating-divider{height:21px;width:1px;background:#60836d;flex:none}
 html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right{min-width:0;gap:0;flex-wrap:nowrap}
-html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger{white-space:nowrap;gap:0;text-transform:uppercase}
-html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger::after{content:'☰';margin-left:12px}
+html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger{white-space:nowrap;gap:var(--cb-space-2);text-transform:uppercase}
 .cbv1-floating-nav-root .account-btn{width:43px;max-width:43px;padding:0;min-width:0}
-@media(max-width:730px){html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger::after{margin-left:6px}}
 
 /* GPX and summit dossiers now mount the same canonical shell, not a second grid. */
 .cbv1-route-document{min-width:0;width:100%;height:auto}

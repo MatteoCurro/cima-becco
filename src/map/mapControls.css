@@ -10,10 +10,15 @@
 .cb-map-layer-switches summary { width:max-content; list-style:none; }
 .cb-map-layer-switches summary::-webkit-details-marker { display:none; }
 .cb-map-layer-switches[open] summary { background:var(--ink); color:white; }
-.cb-map-layer-options { display:grid; gap:var(--cb-space-1); padding:var(--cb-space-2); background:white; border:1px solid var(--line); margin-bottom:var(--cb-space-1); }
+.cb-map-layer-options { position:absolute; bottom:calc(100% + var(--cb-space-1)); left:0; display:grid; gap:var(--cb-space-1); width:max-content; max-width:min(240px,calc(100vw - 80px)); max-height: min(45dvh, 300px); overflow:auto; padding:var(--cb-space-2); background:white; border:1px solid var(--line); }
 .cb-map-layer-switches button { justify-content:space-between; width:100%; text-align:left; }
 .cb-map-layer-switches button[aria-pressed=true] { background:var(--ink); color:white; }
+.cb-map-layer-switches:not([open]) .cb-map-layer-options { display:none; }
 .cbv1-lakes__legend-inline { display:grid; gap:var(--cb-space-2); margin:var(--cb-space-3) 0; }
 .cbv1-lakes__legend-inline span { display:flex; align-items:center; gap:var(--cb-space-2); }
+.cbv1-lakes__legend-inline i { width:13px; height:13px; border-radius:50%; flex:none; }
+.cbv1-lakes__legend-inline .cb-lake-key-g0 { background:#aac7d1; }
+.cbv1-lakes__legend-inline .cb-lake-key-g1 { background:#82c8bd; }
+.cbv1-lakes__legend-inline .cb-lake-key-g2 { background:#57abb7; }
 .maplibregl-ctrl-attrib { font-size:10px; }
 .maplibregl-ctrl-attrib a { color:var(--ink); }

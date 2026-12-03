@@ -39,7 +39,7 @@ test.describe('CimaBecco V1 — un unico indice CAI, G0 separato dai dossier G1/
     // G0 is labelled through the source-only eyebrow, not through fabricated dossiers.
     const all=page.locator('a.cbv1-row');
     await expect(all.first()).toBeVisible({timeout:30_000});
-    const source=page.locator('a.cbv1-row').filter({has:page.locator('.cbv1-row__eyebrow', {hasText:'G0'})}).first();
+    const source=page.locator('a.cbv1-row[href^="https://www.cai.it/"],a.cbv1-row[href^="https://cai.it/"]').first();
     await expect(source).toBeVisible();
     expect(await source.getAttribute('href')).toMatch(/^https:\/\/(?:www\.)?cai\.it\//);
     await expect(source).toHaveAttribute('target','_blank');

@@ -24,7 +24,7 @@ test.describe('CimaBecco V1 · un solo indice ferrate per G2 verificati e G0 Cor
 
       // Documentary G0 rows never have fabricated coordinates or a G2 canonical href.
       const source=shell.locator('.cbv1-row').filter({
-        has:page.locator('.cbv1-row__eyebrow',{hasText:'DOCUMENTO CORTINA · G0'}),
+        has:page.locator('.cbv1-row__eyebrow',{hasText:'DOCUMENTO CORTINA'}),
       }).first();
       // The G0 documents may follow >40 verified G2 dossiers. Test the real
       // pagination instead of assuming they are visible in the first batch.
@@ -35,8 +35,10 @@ test.describe('CimaBecco V1 · un solo indice ferrate per G2 verificati e G0 Cor
       }
       await expect(source).toBeVisible({timeout:30_000});
       expect(await source.getAttribute('href')).toMatch(/^\/ferrate\/fonti\/cortina\/[a-z0-9-]+\/$/);
-      const note=shell.locator('.cbv1-ferrata__stage-note');
-      await expect(note).toContainText('non attacchi');
+      await expect(shell.locator('.cbv1-ferrata__stage-note')).toHaveCount(0);
+      const note=shell.getByText('Fonti e sicurezza',{exact:true});
+      await note.click();
+      await expect(shell.getByText(/non indicazioni di attacco/)).toBeVisible();
       const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);
       expect(overflow).toBeLessThanOrEqual(3);
     });
@@ -53,7 +55,7 @@ test.describe('CimaBecco V1 · un solo indice ferrate per G2 verificati e G0 Cor
     const value=await options.first().getAttribute('value');
     expect(value).toBeTruthy();
     await select.selectOption(value!);
-    await expect(page.locator('.cbv1-row__eyebrow',{hasText:'DOCUMENTO CORTINA · G0'})).toHaveCount(0);
+    await expect(page.locator('.cbv1-row__eyebrow',{hasText:'DOCUMENTO CORTINA'})).toHaveCount(0);
     await expect(page.locator('.cbv1-shell--index')).toBeVisible();
   });
 
@@ -63,7 +65,7 @@ test.describe('CimaBecco V1 · un solo indice ferrate per G2 verificati e G0 Cor
       test.setTimeout(110_000);
       await page.setViewportSize({width,height:900});
       await page.goto('/ferrate/?design=cimabecco-v1');
-      const official=page.locator('.cbv1-row').filter({has:page.locator('.cbv1-row__eyebrow',{hasText:'G2'})}).first();
+      const official=page.locator('a.cbv1-row[href^="/ferrate/"]:not([href*="/fonti/"])').first();
       await expect(official).toBeVisible({timeout:30_000});
       const href=await official.getAttribute('href');
       expect(href).toMatch(/^\/ferrate\/[a-z0-9-]+\/$/);
@@ -85,9 +87,7 @@ test.describe('CimaBecco V1 · un solo indice ferrate per G2 verificati e G0 Cor
 
   test('solo i G2 hanno link e preview geografica; il il parametro storico non cambia tema',async ({page})=>{
     await page.goto('/ferrate/?design=cimabecco-v1');
-    const official=page.locator('.cbv1-row').filter({
-      has:page.locator('.cbv1-row__eyebrow',{hasText:'G2'}),
-    }).first();
+    const official=page.locator('a.cbv1-row[href^="/ferrate/"]:not([href*="/fonti/"])').first();
     await expect(official).toBeVisible({timeout:30_000});
     const href=await official.getAttribute('href');
     expect(href).toMatch(/^\/ferrate\/[a-z0-9-]+\/$/);

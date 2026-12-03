@@ -8,7 +8,7 @@ import { AccountMenu } from './AccountMenu';
 import { COMMUNITY_ACCOUNTS_READY } from '../lib/communityAccess';
 import { HeaderControls } from './HeaderControls';
 import { CoverageModal, useCoverage } from './Coverage';
-import { Mark, ExternalLinkIcon } from './icons';
+import { Mark, ExternalLinkIcon, MenuIcon, CloseIcon } from './icons';
 import { exploreGroups } from '../lib/exploreNavigation';
 import { SiteSearch } from './SearchBar';
 
@@ -62,7 +62,7 @@ export function SiteHeader({ center = <SiteSearch />, sticky = false, floating =
         <div className="site-header-right">
           {floating&&COMMUNITY_ACCOUNTS_READY&&<AccountMenu labelled/>}
           {floating&&COMMUNITY_ACCOUNTS_READY&&<span className="cbv1-floating-divider" aria-hidden="true"/>}
-          <button type="button" className="site-header-cta cb-explore-trigger" ref={triggerRef} aria-controls="cb-explore-menu" aria-expanded={exploreOpen} onClick={() => setExploreOpen(v => !v)}><FaIcon name="compass" size={14}/> Esplora</button>
+          <button type="button" className="site-header-cta cb-explore-trigger" ref={triggerRef} aria-controls="cb-explore-menu" aria-expanded={exploreOpen} onClick={() => setExploreOpen(v => !v)}>Esplora <MenuIcon size={19}/></button>
           {!floating&&<><a className="site-header-cta cb-plan-link" href="/#pianifica" aria-label="Pianifica un percorso"><FaIcon name="route" size={14}/> Pianifica</a>
           <a className="site-header-cta" href="/#import" onClick={openImportHere} aria-label="Carica GPX" data-tip="Carica GPX">
             <FaIcon name="arrow-up-right-from-square" size={14}/>
@@ -78,7 +78,7 @@ export function SiteHeader({ center = <SiteSearch />, sticky = false, floating =
             <div className="exploreTop">
               <span className="brandOverline">CIMA BECCO / L'ATLANTE DELLA MONTAGNA</span>
               <button type="button" className="overlayClose" aria-label="Chiudi Esplora"
-                onClick={()=>{setExploreOpen(false);triggerRef.current?.focus();}}>Chiudi ×</button>
+                onClick={()=>{setExploreOpen(false);triggerRef.current?.focus();}}>Chiudi <CloseIcon size={16}/></button>
             </div>
             <h2>Fuori.<br/><em>Dentro.</em><br/>Ovunque.</h2>
             <p className="exploreIntro">Scegli una direzione. La mappa ti porta lì.</p>
