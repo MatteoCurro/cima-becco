@@ -1,11 +1,11 @@
 {
   "status": "verified civic evidence only; not imported into catalog",
-  "inputCommit": "8e9d926085cfe6115413e89d3eac3f7c9ecef54f",
+  "inputCommit": "d03477a17585d52ac65b48326e5bad9773769b52",
   "checkedOn": "2026-12-03",
-  "inputGyms": 64,
+  "inputGyms": 213,
   "existingPositionsPreserved": 4,
-  "matchedCivics": 29,
-  "unmatched": 31,
+  "matchedCivics": 63,
+  "unmatched": 146,
   "source": {
     "producer": "Agenzia delle Entrate / Istat (ANNCSU)",
     "publisher": "anncsu-open/anncsu-viewer original ZIP archive; CC BY 4.0; Cose&Robe API for candidate lookup and boundary check",
@@ -44,6 +44,62 @@
       },
       "outsideMunicipality": false,
       "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.L781&ODONIMO=eq.VIA%20CA'%20DI%20MAZZE'&CIVICO=eq.21&ESPONENTE=is.null"
+    },
+    "it-gym-0007": {
+      "catalogAddress": "Via Alessio Baldovinetti 1A, Firenze",
+      "civicAddress": {
+        "municipality": "Firenze",
+        "istat": "048017",
+        "cadastralCode": "D612",
+        "street": "VIA ALESSO BALDOVINETTI",
+        "houseNumber": 1,
+        "suffix": "A"
+      },
+      "position": {
+        "lat": 43.7682413,
+        "lng": 11.2234237,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "32685457",
+        "surveyMethod": 4
+      },
+      "outsideMunicipality": false,
+      "addressAliasEvidence": [
+        "https://www.stonemonkey.it/index.php/it/la-palestra/dove-siamo",
+        "https://sds.comune.fi.it/sites/sds.comune.fi.it/files/2022-10/stradario_del_Comune_di_Firenze.pdf#page=4"
+      ],
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.D612&ODONIMO=eq.VIA%20ALESSO%20BALDOVINETTI&CIVICO=eq.1&ESPONENTE=eq.A"
+    },
+    "it-gym-0008": {
+      "catalogAddress": "Corso Tre Venezie 20, interno 6, 35135 Padova",
+      "civicAddress": {
+        "municipality": "Padova",
+        "istat": "028060",
+        "cadastralCode": "G224",
+        "street": "CORSO DELLE TRE VENEZIE",
+        "houseNumber": 20,
+        "suffix": null
+      },
+      "position": {
+        "lat": 45.4222348,
+        "lng": 11.8713501,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "33261210",
+        "surveyMethod": 4
+      },
+      "outsideMunicipality": false,
+      "addressAliasEvidence": [
+        "https://intellighenziaproject.it/contatti/",
+        "https://www.comune.padova.it/sites/default/files/attachment/Viario%20con%20sezioni%20elettorali.pdf#page=128"
+      ],
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.G224&ODONIMO=eq.CORSO%20DELLE%20TRE%20VENEZIE&CIVICO=eq.20&ESPONENTE=is.null"
     },
     "it-gym-0010": {
       "catalogAddress": "Via Biordo Michelotti 22, interni 14/17, 00176 Roma",
@@ -116,30 +172,6 @@
       },
       "outsideMunicipality": false,
       "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.G273&ODONIMO=eq.VIA%20SAMPOLO&CIVICO=eq.8&ESPONENTE=is.null"
-    },
-    "it-gym-0013": {
-      "catalogAddress": "Largo Giuseppe Dessì 1, Cagliari",
-      "civicAddress": {
-        "municipality": "Cagliari",
-        "istat": "092009",
-        "cadastralCode": "B354",
-        "street": "LARGO GIUSEPPE DESSI'",
-        "houseNumber": 1,
-        "suffix": null
-      },
-      "position": {
-        "lat": 39.22343,
-        "lng": 9.1178,
-        "provider": "anncsu",
-        "precision": "address",
-        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
-        "license": "CC BY 4.0",
-        "release": "2026-11-02",
-        "accessId": "32555248",
-        "surveyMethod": 4
-      },
-      "outsideMunicipality": false,
-      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.B354&ODONIMO=eq.LARGO%20GIUSEPPE%20DESSI'&CIVICO=eq.1&ESPONENTE=is.null"
     },
     "it-gym-0014": {
       "catalogAddress": "Via Viticella 98, Quarto (NA)",
@@ -237,6 +269,34 @@
       "outsideMunicipality": false,
       "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.L682&ODONIMO=eq.VIA%20PERGINE&CIVICO=eq.12&ESPONENTE=is.null"
     },
+    "it-gym-0019": {
+      "catalogAddress": "Via del Fonditore 1/5, 40138 Bologna",
+      "civicAddress": {
+        "municipality": "Bologna",
+        "istat": "037006",
+        "cadastralCode": "A944",
+        "street": "VIA DEL FONDITORE",
+        "houseNumber": 1,
+        "suffix": "5"
+      },
+      "position": {
+        "lat": 44.50387,
+        "lng": 11.40409,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "2389020",
+        "surveyMethod": 4
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.A944&ODONIMO=eq.VIA%20DEL%20FONDITORE&CIVICO=eq.1&ESPONENTE=eq.5",
+      "officialIdentifiers": {
+        "nationalStreetId": "759207",
+        "specificity": null
+      }
+    },
     "it-gym-0020": {
       "catalogAddress": "Via Albegna 15, Pescara",
       "civicAddress": {
@@ -285,6 +345,33 @@
       "outsideMunicipality": false,
       "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.G478&ODONIMO=eq.PIAZZA%20UMBRIA%20JAZZ&CIVICO=eq.1&ESPONENTE=eq.E"
     },
+    "it-gym-0026": {
+      "catalogAddress": "Corso Garibaldi 384, Siderno (RC)",
+      "civicAddress": {
+        "municipality": "Siderno",
+        "istat": "080088",
+        "cadastralCode": "I725",
+        "street": "CORSO GIUSEPPE GARIBALDI",
+        "houseNumber": 384,
+        "suffix": null
+      },
+      "position": {
+        "lat": 38.2624795,
+        "lng": 16.2884081,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "13645278",
+        "surveyMethod": 4
+      },
+      "outsideMunicipality": false,
+      "addressAliasEvidence": [
+        "https://www.lacruxssd.it/"
+      ],
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.I725&ODONIMO=eq.CORSO%20GIUSEPPE%20GARIBALDI&CIVICO=eq.384&ESPONENTE=is.null"
+    },
     "it-gym-0028": {
       "catalogAddress": "Contrada Fontezucca 30, 62100 Macerata",
       "civicAddress": {
@@ -308,6 +395,92 @@
       },
       "outsideMunicipality": false,
       "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.E783&ODONIMO=eq.CONTRADA%20FONTEZUCCA&CIVICO=eq.30&ESPONENTE=is.null"
+    },
+    "it-gym-0031": {
+      "catalogAddress": "Am Priel 9, 39042 Bressanone",
+      "civicAddress": {
+        "municipality": "Bressanone",
+        "istat": "021011",
+        "cadastralCode": "B160",
+        "street": "PIAZZA PRIEL",
+        "houseNumber": 9,
+        "suffix": null
+      },
+      "position": {
+        "lat": 46.7201472,
+        "lng": 11.6568076,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "34498022",
+        "surveyMethod": 3
+      },
+      "outsideMunicipality": false,
+      "addressAliasEvidence": [
+        "https://vertikale.it/it/indicazioni-e-orari-di-apertura/"
+      ],
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.B160&ODONIMO=eq.PIAZZA%20PRIEL&CIVICO=eq.9&ESPONENTE=is.null"
+    },
+    "it-gym-0034": {
+      "catalogAddress": "Auenweg 2, 39020 Sluderno",
+      "civicAddress": {
+        "municipality": "Sluderno",
+        "istat": "021094",
+        "cadastralCode": "I771",
+        "street": "VIA AU",
+        "houseNumber": 2,
+        "suffix": null,
+        "bilingualStreet": [
+          "AUENWEG"
+        ]
+      },
+      "position": {
+        "lat": 46.6566223,
+        "lng": 10.5822794,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "33341905",
+        "surveyMethod": 3
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.I771&ODONIMO=eq.VIA%20AU&CIVICO=eq.2&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "1214910",
+        "specificity": null
+      }
+    },
+    "it-gym-0036": {
+      "catalogAddress": "Via Lago 16 (Seeweg), 39034 Dobbiaco",
+      "civicAddress": {
+        "municipality": "Dobbiaco",
+        "istat": "021028",
+        "cadastralCode": "D311",
+        "street": "VIA AL LAGO",
+        "houseNumber": 16,
+        "suffix": null
+      },
+      "position": {
+        "lat": 46.7185306,
+        "lng": 12.2232451,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "33339835",
+        "surveyMethod": 3
+      },
+      "outsideMunicipality": false,
+      "addressAliasEvidence": [
+        "https://www.worldcup-dobbiaco.it/it/impressum/",
+        "https://www.dreizinnen.com/_default_upload_bucket/26-Sommerfahrplan_orario_estivo.pdf#page=40"
+      ],
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.D311&ODONIMO=eq.VIA%20AL%20LAGO&CIVICO=eq.16&ESPONENTE=is.null"
     },
     "it-gym-0045": {
       "catalogAddress": "Via Trento 26, 24035 Curno",
@@ -477,200 +650,6 @@
       "outsideMunicipality": false,
       "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.C860&ODONIMO=eq.VIA%20TORINO&CIVICO=eq.168&ESPONENTE=is.null"
     },
-    "it-gym-0007": {
-      "catalogAddress": "Via Alessio Baldovinetti 1A, Firenze",
-      "civicAddress": {
-        "municipality": "Firenze",
-        "istat": "048017",
-        "cadastralCode": "D612",
-        "street": "VIA ALESSO BALDOVINETTI",
-        "houseNumber": 1,
-        "suffix": "A"
-      },
-      "position": {
-        "lat": 43.7682413,
-        "lng": 11.2234237,
-        "provider": "anncsu",
-        "precision": "address",
-        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
-        "license": "CC BY 4.0",
-        "release": "2026-11-02",
-        "accessId": "32685457",
-        "surveyMethod": 4
-      },
-      "outsideMunicipality": false,
-      "addressAliasEvidence": [
-        "https://www.stonemonkey.it/index.php/it/la-palestra/dove-siamo",
-        "https://sds.comune.fi.it/sites/sds.comune.fi.it/files/2022-10/stradario_del_Comune_di_Firenze.pdf#page=4"
-      ],
-      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.D612&ODONIMO=eq.VIA%20ALESSO%20BALDOVINETTI&CIVICO=eq.1&ESPONENTE=eq.A"
-    },
-    "it-gym-0008": {
-      "catalogAddress": "Corso Tre Venezie 20, interno 6, 35135 Padova",
-      "civicAddress": {
-        "municipality": "Padova",
-        "istat": "028060",
-        "cadastralCode": "G224",
-        "street": "CORSO DELLE TRE VENEZIE",
-        "houseNumber": 20,
-        "suffix": null
-      },
-      "position": {
-        "lat": 45.4222348,
-        "lng": 11.8713501,
-        "provider": "anncsu",
-        "precision": "address",
-        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
-        "license": "CC BY 4.0",
-        "release": "2026-11-02",
-        "accessId": "33261210",
-        "surveyMethod": 4
-      },
-      "outsideMunicipality": false,
-      "addressAliasEvidence": [
-        "https://intellighenziaproject.it/contatti/",
-        "https://www.comune.padova.it/sites/default/files/attachment/Viario%20con%20sezioni%20elettorali.pdf#page=128"
-      ],
-      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.G224&ODONIMO=eq.CORSO%20DELLE%20TRE%20VENEZIE&CIVICO=eq.20&ESPONENTE=is.null"
-    },
-    "it-gym-0026": {
-      "catalogAddress": "Corso Garibaldi 384, Siderno (RC)",
-      "civicAddress": {
-        "municipality": "Siderno",
-        "istat": "080088",
-        "cadastralCode": "I725",
-        "street": "CORSO GIUSEPPE GARIBALDI",
-        "houseNumber": 384,
-        "suffix": null
-      },
-      "position": {
-        "lat": 38.2624795,
-        "lng": 16.2884081,
-        "provider": "anncsu",
-        "precision": "address",
-        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
-        "license": "CC BY 4.0",
-        "release": "2026-11-02",
-        "accessId": "13645278",
-        "surveyMethod": 4
-      },
-      "outsideMunicipality": false,
-      "addressAliasEvidence": [
-        "https://www.lacruxssd.it/"
-      ],
-      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.I725&ODONIMO=eq.CORSO%20GIUSEPPE%20GARIBALDI&CIVICO=eq.384&ESPONENTE=is.null"
-    },
-    "it-gym-0031": {
-      "catalogAddress": "Am Priel 9, 39042 Bressanone",
-      "civicAddress": {
-        "municipality": "Bressanone",
-        "istat": "021011",
-        "cadastralCode": "B160",
-        "street": "PIAZZA PRIEL",
-        "houseNumber": 9,
-        "suffix": null
-      },
-      "position": {
-        "lat": 46.7201472,
-        "lng": 11.6568076,
-        "provider": "anncsu",
-        "precision": "address",
-        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
-        "license": "CC BY 4.0",
-        "release": "2026-11-02",
-        "accessId": "34498022",
-        "surveyMethod": 3
-      },
-      "outsideMunicipality": false,
-      "addressAliasEvidence": [
-        "https://vertikale.it/it/indicazioni-e-orari-di-apertura/"
-      ],
-      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.B160&ODONIMO=eq.PIAZZA%20PRIEL&CIVICO=eq.9&ESPONENTE=is.null"
-    },
-    "it-gym-0036": {
-      "catalogAddress": "Via Lago 16 (Seeweg), 39034 Dobbiaco",
-      "civicAddress": {
-        "municipality": "Dobbiaco",
-        "istat": "021028",
-        "cadastralCode": "D311",
-        "street": "VIA AL LAGO",
-        "houseNumber": 16,
-        "suffix": null
-      },
-      "position": {
-        "lat": 46.7185306,
-        "lng": 12.2232451,
-        "provider": "anncsu",
-        "precision": "address",
-        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
-        "license": "CC BY 4.0",
-        "release": "2026-11-02",
-        "accessId": "33339835",
-        "surveyMethod": 3
-      },
-      "outsideMunicipality": false,
-      "addressAliasEvidence": [
-        "https://www.worldcup-dobbiaco.it/it/impressum/",
-        "https://www.dreizinnen.com/_default_upload_bucket/26-Sommerfahrplan_orario_estivo.pdf#page=40"
-      ],
-      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.D311&ODONIMO=eq.VIA%20AL%20LAGO&CIVICO=eq.16&ESPONENTE=is.null"
-    },
-    "it-gym-0019": {
-      "catalogAddress": "Via del Fonditore 1/5, 40138 Bologna",
-      "civicAddress": {
-        "municipality": "Bologna",
-        "istat": "037006",
-        "cadastralCode": "A944",
-        "street": "VIA DEL FONDITORE",
-        "houseNumber": 1,
-        "suffix": "5"
-      },
-      "position": {
-        "lat": 44.50387,
-        "lng": 11.40409,
-        "provider": "anncsu",
-        "precision": "address",
-        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
-        "license": "CC BY 4.0",
-        "release": "2026-11-02",
-        "accessId": "2389020",
-        "surveyMethod": 4
-      },
-      "outsideMunicipality": false,
-      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.A944&ODONIMO=eq.VIA%20DEL%20FONDITORE&CIVICO=eq.1&ESPONENTE=eq.5",
-      "officialIdentifiers": {
-        "nationalStreetId": "759207",
-        "specificity": null
-      }
-    },
-    "it-gym-0064": {
-      "catalogAddress": "Via Boves 4, ex Officine Bertello, Borgo San Dalmazzo",
-      "civicAddress": {
-        "municipality": "Borgo San Dalmazzo",
-        "istat": "004025",
-        "cadastralCode": "B033",
-        "street": "VIA BOVES",
-        "houseNumber": 4,
-        "suffix": null
-      },
-      "position": {
-        "lat": 44.3315698,
-        "lng": 7.4905408,
-        "provider": "anncsu",
-        "precision": "address",
-        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
-        "license": "CC BY 4.0",
-        "release": "2026-11-02",
-        "accessId": "10602391",
-        "surveyMethod": 4
-      },
-      "outsideMunicipality": false,
-      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.B033&ODONIMO=eq.VIA%20BOVES&CIVICO=eq.4&ESPONENTE=is.null",
-      "officialIdentifiers": {
-        "nationalStreetId": "600475",
-        "specificity": null
-      }
-    },
     "it-gym-0061": {
       "catalogAddress": "Via Vecchia Frigole 36, Lecce",
       "civicAddress": {
@@ -727,34 +706,1011 @@
         "specificity": null
       }
     },
-    "it-gym-0034": {
-      "catalogAddress": "Auenweg 2, 39020 Sluderno",
+    "it-gym-0064": {
+      "catalogAddress": "Via Boves 4, ex Officine Bertello, Borgo San Dalmazzo",
       "civicAddress": {
-        "municipality": "Sluderno",
-        "istat": "021094",
-        "cadastralCode": "I771",
-        "street": "VIA AU",
-        "houseNumber": 2,
-        "suffix": null,
-        "bilingualStreet": [
-          "AUENWEG"
-        ]
+        "municipality": "Borgo San Dalmazzo",
+        "istat": "004025",
+        "cadastralCode": "B033",
+        "street": "VIA BOVES",
+        "houseNumber": 4,
+        "suffix": null
       },
       "position": {
-        "lat": 46.6566223,
-        "lng": 10.5822794,
+        "lat": 44.3315698,
+        "lng": 7.4905408,
         "provider": "anncsu",
         "precision": "address",
         "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
         "license": "CC BY 4.0",
         "release": "2026-11-02",
-        "accessId": "33341905",
+        "accessId": "10602391",
+        "surveyMethod": 4
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.B033&ODONIMO=eq.VIA%20BOVES&CIVICO=eq.4&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "600475",
+        "specificity": null
+      }
+    },
+    "it-gym-0066": {
+      "catalogAddress": "Via Luigi Pirandello 12, complesso Sante Zennaro, Imola",
+      "civicAddress": {
+        "municipality": "Imola",
+        "istat": "037032",
+        "cadastralCode": "E289",
+        "street": "VIA LUIGI PIRANDELLO",
+        "houseNumber": 12,
+        "suffix": null
+      },
+      "position": {
+        "lat": 44.349547,
+        "lng": 11.700195,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "1708283",
+        "surveyMethod": 4
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.E289&ODONIMO=eq.VIA%20LUIGI%20PIRANDELLO&CIVICO=eq.12&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "541784",
+        "specificity": null
+      }
+    },
+    "it-gym-0067": {
+      "catalogAddress": "Via Pandolfa 42, 47122 Forlì",
+      "civicAddress": {
+        "municipality": "Forlì",
+        "istat": "040012",
+        "cadastralCode": "D704",
+        "street": "VIA PANDOLFA",
+        "houseNumber": 42,
+        "suffix": null
+      },
+      "position": {
+        "lat": 44.2259397,
+        "lng": 12.0567688,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "3156195",
         "surveyMethod": 3
       },
       "outsideMunicipality": false,
-      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.I771&ODONIMO=eq.VIA%20AU&CIVICO=eq.2&ESPONENTE=is.null",
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.D704&ODONIMO=eq.VIA%20PANDOLFA&CIVICO=eq.42&ESPONENTE=is.null",
       "officialIdentifiers": {
-        "nationalStreetId": "1214910",
+        "nationalStreetId": "214798",
+        "specificity": null
+      }
+    },
+    "it-gym-0068": {
+      "catalogAddress": "Via Vicoli 95, 48121 Ravenna",
+      "civicAddress": {
+        "municipality": "Ravenna",
+        "istat": "039014",
+        "cadastralCode": "H199",
+        "street": "VIA VICOLI",
+        "houseNumber": 95,
+        "suffix": null
+      },
+      "position": {
+        "lat": 44.4118207,
+        "lng": 12.1657897,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "33665273",
+        "surveyMethod": 4
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.H199&ODONIMO=eq.VIA%20VICOLI&CIVICO=eq.95&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "895258",
+        "specificity": null
+      }
+    },
+    "it-gym-0072": {
+      "catalogAddress": "Via Culiada 82/B, 32032 Feltre",
+      "civicAddress": {
+        "municipality": "Feltre",
+        "istat": "025021",
+        "cadastralCode": "D530",
+        "street": "VIA CULIADA",
+        "houseNumber": 82,
+        "suffix": "B"
+      },
+      "position": {
+        "lat": 46.0148313,
+        "lng": 11.8756935,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "6421353",
+        "surveyMethod": 3
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.D530&ODONIMO=eq.VIA%20CULIADA&CIVICO=eq.82&ESPONENTE=eq.B",
+      "officialIdentifiers": {
+        "nationalStreetId": "222695",
+        "specificity": null
+      }
+    },
+    "it-gym-0073": {
+      "catalogAddress": "Via Martiri del Grappa 24, Borso del Grappa",
+      "civicAddress": {
+        "municipality": "Borso del Grappa",
+        "istat": "026004",
+        "cadastralCode": "B061",
+        "street": "VIA MARTIRI DEL GRAPPA",
+        "houseNumber": 24,
+        "suffix": null
+      },
+      "position": {
+        "lat": 45.818732,
+        "lng": 11.799251,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "6613432",
+        "surveyMethod": 4
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.B061&ODONIMO=eq.VIA%20MARTIRI%20DEL%20GRAPPA&CIVICO=eq.24&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "180125",
+        "specificity": null
+      }
+    },
+    "it-gym-0080": {
+      "catalogAddress": "Via Monte Santo 6, 47122 Forlì",
+      "civicAddress": {
+        "municipality": "Forlì",
+        "istat": "040012",
+        "cadastralCode": "D704",
+        "street": "VIA MONTE SANTO",
+        "houseNumber": 6,
+        "suffix": null
+      },
+      "position": {
+        "lat": 44.2271958,
+        "lng": 12.0450075,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "3147930",
+        "surveyMethod": 3
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.D704&ODONIMO=eq.VIA%20MONTE%20SANTO&CIVICO=eq.6&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "214743",
+        "specificity": null
+      }
+    },
+    "it-gym-0085": {
+      "catalogAddress": "Via Zenzalose 48, Montale, Castelnuovo Rangone",
+      "civicAddress": {
+        "municipality": "Castelnuovo Rangone",
+        "istat": "036007",
+        "cadastralCode": "C242",
+        "street": "VIA ZENZALOSE",
+        "houseNumber": 48,
+        "suffix": null
+      },
+      "position": {
+        "lat": 44.569673,
+        "lng": 10.912182,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "17628066",
+        "surveyMethod": 4
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.C242&ODONIMO=eq.VIA%20ZENZALOSE&CIVICO=eq.48&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "598607",
+        "specificity": null
+      }
+    },
+    "it-gym-0090": {
+      "catalogAddress": "Via Triumplina 251, 25136 Brescia",
+      "civicAddress": {
+        "municipality": "Brescia",
+        "istat": "017029",
+        "cadastralCode": "B157",
+        "street": "VIA TRIUMPLINA",
+        "houseNumber": 251,
+        "suffix": null
+      },
+      "position": {
+        "lat": 45.5796613,
+        "lng": 10.2286513,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "751188",
+        "surveyMethod": 1
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.B157&ODONIMO=eq.VIA%20TRIUMPLINA&CIVICO=eq.251&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "189936",
+        "specificity": null
+      }
+    },
+    "it-gym-0091": {
+      "catalogAddress": "Via Roma 55, 18019 Vallecrosia",
+      "civicAddress": {
+        "municipality": "Vallecrosia",
+        "istat": "008063",
+        "cadastralCode": "L599",
+        "street": "VIA ROMA",
+        "houseNumber": 55,
+        "suffix": null
+      },
+      "position": {
+        "lat": 43.7874963,
+        "lng": 7.6409199,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "18426101",
+        "surveyMethod": 3
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.L599&ODONIMO=eq.VIA%20ROMA&CIVICO=eq.55&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "355414",
+        "specificity": null
+      }
+    },
+    "it-gym-0092": {
+      "catalogAddress": "Via Gabriele Villani 14, Piacenza",
+      "civicAddress": {
+        "municipality": "Piacenza",
+        "istat": "033032",
+        "cadastralCode": "G535",
+        "street": "VIA GABRIELE VILLANI",
+        "houseNumber": 14,
+        "suffix": null
+      },
+      "position": {
+        "lat": 45.020882,
+        "lng": 9.744805,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "33862921",
+        "surveyMethod": 4
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.G535&ODONIMO=eq.VIA%20GABRIELE%20VILLANI&CIVICO=eq.14&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "133253",
+        "specificity": null
+      }
+    },
+    "it-gym-0096": {
+      "catalogAddress": "Via Gaudenzio Fantoli 11, Milano",
+      "civicAddress": {
+        "municipality": "Milano",
+        "istat": "015146",
+        "cadastralCode": "F205",
+        "street": "VIA GAUDENZIO FANTOLI",
+        "houseNumber": 11,
+        "suffix": null
+      },
+      "position": {
+        "lat": 45.4523682,
+        "lng": 9.2525335,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "32062116",
+        "surveyMethod": 3
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.F205&ODONIMO=eq.VIA%20GAUDENZIO%20FANTOLI&CIVICO=eq.11&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "1027959",
+        "specificity": null
+      }
+    },
+    "it-gym-0104": {
+      "catalogAddress": "Via Norvegia 11, 47921 Rimini",
+      "civicAddress": {
+        "municipality": "Rimini",
+        "istat": "099014",
+        "cadastralCode": "H294",
+        "street": "VIA NORVEGIA",
+        "houseNumber": 11,
+        "suffix": null
+      },
+      "position": {
+        "lat": 44.0661963,
+        "lng": 12.5323308,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "1372797",
+        "surveyMethod": 4
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.H294&ODONIMO=eq.VIA%20NORVEGIA&CIVICO=eq.11&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "592163",
+        "specificity": null
+      }
+    },
+    "it-gym-0112": {
+      "catalogAddress": "Via della Cooperazione 18",
+      "civicAddress": {
+        "municipality": "Noventa Vicentina",
+        "istat": "024074",
+        "cadastralCode": "F964",
+        "street": "VIA DELLA COOPERAZIONE",
+        "houseNumber": 18,
+        "suffix": null
+      },
+      "position": {
+        "lat": 45.2901583,
+        "lng": 11.5304939,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "33575434",
+        "surveyMethod": 4
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.F964&ODONIMO=eq.VIA%20DELLA%20COOPERAZIONE&CIVICO=eq.18&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "475165",
+        "specificity": null
+      }
+    },
+    "it-gym-0120": {
+      "catalogAddress": "Via del Lavoro 14",
+      "civicAddress": {
+        "municipality": "Martinsicuro",
+        "istat": "067047",
+        "cadastralCode": "E989",
+        "street": "VIA DEL LAVORO",
+        "houseNumber": 14,
+        "suffix": null
+      },
+      "position": {
+        "lat": 42.871796,
+        "lng": 13.9148854,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "26403528",
+        "surveyMethod": 3
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.E989&ODONIMO=eq.VIA%20DEL%20LAVORO&CIVICO=eq.14&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "637230",
+        "specificity": null
+      }
+    },
+    "it-gym-0128": {
+      "catalogAddress": "Via Renato Guttuso 4",
+      "civicAddress": {
+        "municipality": "Scandiano",
+        "istat": "035040",
+        "cadastralCode": "I496",
+        "street": "VIA RENATO GUTTUSO",
+        "houseNumber": 4,
+        "suffix": null
+      },
+      "position": {
+        "lat": 44.600193,
+        "lng": 10.706913,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "17485404",
+        "surveyMethod": 4
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.I496&ODONIMO=eq.VIA%20RENATO%20GUTTUSO&CIVICO=eq.4&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "422679",
+        "specificity": null
+      }
+    },
+    "it-gym-0129": {
+      "catalogAddress": "Via Mentana 9",
+      "civicAddress": {
+        "municipality": "Savona",
+        "istat": "009056",
+        "cadastralCode": "I480",
+        "street": "VIA MENTANA",
+        "houseNumber": 9,
+        "suffix": null
+      },
+      "position": {
+        "lat": 44.313459,
+        "lng": 8.479017,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "420539",
+        "surveyMethod": 3
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.I480&ODONIMO=eq.VIA%20MENTANA&CIVICO=eq.9&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "720629",
+        "specificity": null
+      }
+    },
+    "it-gym-0130": {
+      "catalogAddress": "Piazza Cesio 5",
+      "civicAddress": {
+        "municipality": "Calice Ligure",
+        "istat": "009016",
+        "cadastralCode": "B409",
+        "street": "PIAZZA CESIO",
+        "houseNumber": 5,
+        "suffix": null
+      },
+      "position": {
+        "lat": 44.2056055,
+        "lng": 8.293402,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "32407467",
+        "surveyMethod": 3
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.B409&ODONIMO=eq.PIAZZA%20CESIO&CIVICO=eq.5&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "478180",
+        "specificity": null
+      }
+    },
+    "it-gym-0131": {
+      "catalogAddress": "Via Condera 19",
+      "civicAddress": {
+        "municipality": "Orco Feglino",
+        "istat": "009044",
+        "cadastralCode": "D522",
+        "street": "VIA CONDERA",
+        "houseNumber": 19,
+        "suffix": null
+      },
+      "position": {
+        "lat": 44.2231377,
+        "lng": 8.3526312,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "18163737",
+        "surveyMethod": 4
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.D522&ODONIMO=eq.VIA%20CONDERA&CIVICO=eq.19&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "444021",
+        "specificity": null
+      }
+    },
+    "it-gym-0147": {
+      "catalogAddress": "Via Ivanoe Bonomi 35",
+      "civicAddress": {
+        "municipality": "Volta Mantovana",
+        "istat": "020070",
+        "cadastralCode": "M125",
+        "street": "VIA IVANOE BONOMI",
+        "houseNumber": 35,
+        "suffix": null
+      },
+      "position": {
+        "lat": 45.3228375,
+        "lng": 10.6570388,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "29335337",
+        "surveyMethod": 1
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.M125&ODONIMO=eq.VIA%20IVANOE%20BONOMI&CIVICO=eq.35&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "440610",
+        "specificity": null
+      }
+    },
+    "it-gym-0157": {
+      "catalogAddress": "Via Caldirolo 84",
+      "civicAddress": {
+        "municipality": "Ferrara",
+        "istat": "038008",
+        "cadastralCode": "D548",
+        "street": "VIA CALDIROLO",
+        "houseNumber": 84,
+        "suffix": null
+      },
+      "position": {
+        "lat": 44.8323,
+        "lng": 11.63596,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "22238116",
+        "surveyMethod": 4
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.D548&ODONIMO=eq.VIA%20CALDIROLO&CIVICO=eq.84&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "1083095",
+        "specificity": null
+      }
+    },
+    "it-gym-0163": {
+      "catalogAddress": "Frazione Arly 52",
+      "civicAddress": {
+        "municipality": "La Thuile",
+        "istat": "007041",
+        "cadastralCode": "E470",
+        "street": "FRAZIONE ARLY",
+        "houseNumber": 52,
+        "suffix": null
+      },
+      "position": {
+        "lat": 45.71329,
+        "lng": 6.95089,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "11412339",
+        "surveyMethod": 5
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.E470&ODONIMO=eq.FRAZIONE%20ARLY&CIVICO=eq.52&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "106088",
+        "specificity": null
+      }
+    },
+    "it-gym-0165": {
+      "catalogAddress": "Via Lungo Gogna 45",
+      "civicAddress": {
+        "municipality": "Schio",
+        "istat": "024100",
+        "cadastralCode": "I531",
+        "street": "VIA LUNGO GOGNA",
+        "houseNumber": 45,
+        "suffix": null
+      },
+      "position": {
+        "lat": 45.71859,
+        "lng": 11.33303,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "6087386",
+        "surveyMethod": 3
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.I531&ODONIMO=eq.VIA%20LUNGO%20GOGNA&CIVICO=eq.45&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "482313",
+        "specificity": null
+      }
+    },
+    "it-gym-0166": {
+      "catalogAddress": "Via Luchino del Maino 7",
+      "civicAddress": {
+        "municipality": "Milano",
+        "istat": "015146",
+        "cadastralCode": "F205",
+        "street": "VIA LUCHINO DEL MAINO",
+        "houseNumber": 7,
+        "suffix": null
+      },
+      "position": {
+        "lat": 45.4595619,
+        "lng": 9.1508036,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "32074893",
+        "surveyMethod": 3
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.F205&ODONIMO=eq.VIA%20LUCHINO%20DEL%20MAINO&CIVICO=eq.7&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "1028651",
+        "specificity": null
+      }
+    },
+    "it-gym-0171": {
+      "catalogAddress": "Via Giacomo Brodolini 77",
+      "civicAddress": {
+        "municipality": "Fabriano",
+        "istat": "042017",
+        "cadastralCode": "D451",
+        "street": "VIA GIACOMO BRODOLINI",
+        "houseNumber": 77,
+        "suffix": null
+      },
+      "position": {
+        "lat": 43.3438786,
+        "lng": 12.8989469,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "27730347",
+        "surveyMethod": 3
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.D451&ODONIMO=eq.VIA%20GIACOMO%20BRODOLINI&CIVICO=eq.77&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "542622",
+        "specificity": null
+      }
+    },
+    "it-gym-0172": {
+      "catalogAddress": "Via dei Sindacati 16",
+      "civicAddress": {
+        "municipality": "Viterbo",
+        "istat": "056059",
+        "cadastralCode": "M082",
+        "street": "VIA DEI SINDACATI",
+        "houseNumber": 16,
+        "suffix": null
+      },
+      "position": {
+        "lat": 42.4476967,
+        "lng": 12.0915811,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "3243705",
+        "surveyMethod": 1
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.M082&ODONIMO=eq.VIA%20DEI%20SINDACATI&CIVICO=eq.16&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "1032664",
+        "specificity": null
+      }
+    },
+    "it-gym-0175": {
+      "catalogAddress": "Via Caduti delle Reggiane 24/A",
+      "civicAddress": {
+        "municipality": "Reggio nell’Emilia",
+        "istat": "035033",
+        "cadastralCode": "H223",
+        "street": "VIA CADUTI DELLE REGGIANE",
+        "houseNumber": 24,
+        "suffix": "A"
+      },
+      "position": {
+        "lat": 44.70285,
+        "lng": 10.66538,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "35460362",
+        "surveyMethod": 4
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.H223&ODONIMO=eq.VIA%20CADUTI%20DELLE%20REGGIANE&CIVICO=eq.24&ESPONENTE=eq.A",
+      "officialIdentifiers": {
+        "nationalStreetId": "904906",
+        "specificity": null
+      }
+    },
+    "it-gym-0176": {
+      "catalogAddress": "Stradone Farnese 39",
+      "civicAddress": {
+        "municipality": "Piacenza",
+        "istat": "033032",
+        "cadastralCode": "G535",
+        "street": "STRADONE FARNESE",
+        "houseNumber": 39,
+        "suffix": null
+      },
+      "position": {
+        "lat": 45.047319,
+        "lng": 9.694467,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "966100",
+        "surveyMethod": 4
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.G535&ODONIMO=eq.STRADONE%20FARNESE&CIVICO=eq.39&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "133202",
+        "specificity": null
+      }
+    },
+    "it-gym-0181": {
+      "catalogAddress": "Salita del Torrione 8",
+      "civicAddress": {
+        "municipality": "Isola del Gran Sasso d’Italia",
+        "istat": "067026",
+        "cadastralCode": "E343",
+        "street": "SALITA DEL TORRIONE",
+        "houseNumber": 8,
+        "suffix": null
+      },
+      "position": {
+        "lat": 42.501576,
+        "lng": 13.66122,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "26559905",
+        "surveyMethod": 4
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.E343&ODONIMO=eq.SALITA%20DEL%20TORRIONE&CIVICO=eq.8&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "1217058",
+        "specificity": null
+      }
+    },
+    "it-gym-0190": {
+      "catalogAddress": "Via Prenestina Nuova 86",
+      "civicAddress": {
+        "municipality": "Palestrina",
+        "istat": "058074",
+        "cadastralCode": "G274",
+        "street": "VIA PRENESTINA NUOVA",
+        "houseNumber": 86,
+        "suffix": null
+      },
+      "position": {
+        "lat": 41.83251,
+        "lng": 12.88429,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "28919639",
+        "surveyMethod": 3
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.G274&ODONIMO=eq.VIA%20PRENESTINA%20NUOVA&CIVICO=eq.86&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "1034990",
+        "specificity": null
+      }
+    },
+    "it-gym-0191": {
+      "catalogAddress": "Via Cassia 1634, La Storta",
+      "civicAddress": {
+        "municipality": "Roma",
+        "istat": "058091",
+        "cadastralCode": "H501",
+        "street": "VIA CASSIA",
+        "houseNumber": 1634,
+        "suffix": null
+      },
+      "position": {
+        "lat": 42.0024262,
+        "lng": 12.3839438,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "5937667",
+        "surveyMethod": 3
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.H501&ODONIMO=eq.VIA%20CASSIA&CIVICO=eq.1634&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "909023",
+        "specificity": null
+      }
+    },
+    "it-gym-0196": {
+      "catalogAddress": "Via delle Azalee 5",
+      "civicAddress": {
+        "municipality": "Ascoli Piceno",
+        "istat": "044007",
+        "cadastralCode": "A462",
+        "street": "VIA DELLE AZALEE",
+        "houseNumber": 5,
+        "suffix": null
+      },
+      "position": {
+        "lat": 42.85038,
+        "lng": 13.63124,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "2914969",
+        "surveyMethod": 4
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.A462&ODONIMO=eq.VIA%20DELLE%20AZALEE&CIVICO=eq.5&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "445942",
+        "specificity": null
+      }
+    },
+    "it-gym-0201": {
+      "catalogAddress": "Via Simone Martini 143",
+      "civicAddress": {
+        "municipality": "Roma",
+        "istat": "058091",
+        "cadastralCode": "H501",
+        "street": "VIA SIMONE MARTINI",
+        "houseNumber": 143,
+        "suffix": null
+      },
+      "position": {
+        "lat": 41.8262507,
+        "lng": 12.4874952,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "33151766",
+        "surveyMethod": 3
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.H501&ODONIMO=eq.VIA%20SIMONE%20MARTINI&CIVICO=eq.143&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "920287",
+        "specificity": null
+      }
+    },
+    "it-gym-0202": {
+      "catalogAddress": "Via di Pietralata 135",
+      "civicAddress": {
+        "municipality": "Roma",
+        "istat": "058091",
+        "cadastralCode": "H501",
+        "street": "VIA DI PIETRALATA",
+        "houseNumber": 135,
+        "suffix": null
+      },
+      "position": {
+        "lat": 41.9262235,
+        "lng": 12.5354532,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "5373839",
+        "surveyMethod": 3
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.H501&ODONIMO=eq.VIA%20DI%20PIETRALATA&CIVICO=eq.135&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "912368",
+        "specificity": null
+      }
+    },
+    "it-gym-0208": {
+      "catalogAddress": "Via Cristoforo Colombo 1800",
+      "civicAddress": {
+        "municipality": "Roma",
+        "istat": "058091",
+        "cadastralCode": "H501",
+        "street": "VIA CRISTOFORO COLOMBO",
+        "houseNumber": 1800,
+        "suffix": null
+      },
+      "position": {
+        "lat": 41.7925785,
+        "lng": 12.4300119,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "5863831",
+        "surveyMethod": 3
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.H501&ODONIMO=eq.VIA%20CRISTOFORO%20COLOMBO&CIVICO=eq.1800&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "909794",
+        "specificity": null
+      }
+    },
+    "it-gym-0211": {
+      "catalogAddress": "Via Jacopo della Quercia 1",
+      "civicAddress": {
+        "municipality": "Bologna",
+        "istat": "037006",
+        "cadastralCode": "A944",
+        "street": "VIA JACOPO DELLA QUERCIA",
+        "houseNumber": 1,
+        "suffix": null
+      },
+      "position": {
+        "lat": 44.50794,
+        "lng": 11.34748,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "2283130",
+        "surveyMethod": 4
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.A944&ODONIMO=eq.VIA%20JACOPO%20DELLA%20QUERCIA&CIVICO=eq.1&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "759851",
         "specificity": null
       }
     }
@@ -762,127 +1718,587 @@
   "missing": [
     {
       "id": "it-gym-0003",
-      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
     },
     {
       "id": "it-gym-0004",
-      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
     },
     {
       "id": "it-gym-0009",
-      "reason": "official civic has no unique usable coordinates"
+      "reason": "official civic exists but has no usable coordinates"
     },
     {
       "id": "it-gym-0022",
-      "reason": "red and ordinary civic duplicates; resolve venue separately"
+      "reason": "multiple official civic rows including variants; verify the venue"
     },
     {
       "id": "it-gym-0023",
-      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
+      "reason": "no single parseable civic or unique municipality identifier"
     },
     {
       "id": "it-gym-0024",
-      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
+      "reason": "no single parseable civic or unique municipality identifier"
     },
     {
       "id": "it-gym-0025",
-      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
     },
     {
       "id": "it-gym-0027",
-      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
     },
     {
       "id": "it-gym-0029",
-      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
+      "reason": "no single parseable civic or unique municipality identifier"
     },
     {
       "id": "it-gym-0030",
-      "reason": "official civic has no unique usable coordinates"
+      "reason": "official civic exists but has no usable coordinates"
     },
     {
       "id": "it-gym-0032",
-      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
     },
     {
       "id": "it-gym-0033",
-      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
+      "reason": "no single parseable civic or unique municipality identifier"
     },
     {
       "id": "it-gym-0035",
-      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
+      "reason": "no single parseable civic or unique municipality identifier"
     },
     {
       "id": "it-gym-0037",
-      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
+      "reason": "no single parseable civic or unique municipality identifier"
     },
     {
       "id": "it-gym-0038",
-      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
     },
     {
       "id": "it-gym-0039",
-      "reason": "official civic has no unique usable coordinates"
+      "reason": "official civic exists but has no usable coordinates"
     },
     {
       "id": "it-gym-0040",
-      "reason": "74 versus 74B signal conflicts"
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
     },
     {
       "id": "it-gym-0041",
-      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
     },
     {
       "id": "it-gym-0042",
-      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
     },
     {
       "id": "it-gym-0043",
-      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
+      "reason": "no single parseable civic or unique municipality identifier"
     },
     {
       "id": "it-gym-0044",
-      "reason": "multiple official external access points"
+      "reason": "multiple official civic rows including variants; verify the venue"
     },
     {
       "id": "it-gym-0046",
-      "reason": "official civic has no unique usable coordinates"
+      "reason": "official civic exists but has no usable coordinates"
     },
     {
       "id": "it-gym-0049",
-      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
+      "reason": "no single parseable civic or unique municipality identifier"
     },
     {
       "id": "it-gym-0054",
-      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
+      "reason": "no single parseable civic or unique municipality identifier"
     },
     {
       "id": "it-gym-0055",
-      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
+      "reason": "no single parseable civic or unique municipality identifier"
     },
     {
       "id": "it-gym-0056",
-      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
     },
     {
       "id": "it-gym-0057",
-      "reason": "red and ordinary civic duplicates roughly 600m apart; resolve lot G separately"
+      "reason": "multiple official civic rows including variants; verify the venue"
     },
     {
       "id": "it-gym-0058",
-      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
     },
     {
       "id": "it-gym-0059",
-      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
+      "reason": "no single parseable civic or unique municipality identifier"
     },
     {
       "id": "it-gym-0060",
-      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
+      "reason": "no single parseable civic or unique municipality identifier"
     },
     {
       "id": "it-gym-0063",
-      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0065",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0069",
+      "reason": "official civic exists but has no usable coordinates"
+    },
+    {
+      "id": "it-gym-0070",
+      "reason": "unique original civic; independent municipal boundary verification currently unavailable"
+    },
+    {
+      "id": "it-gym-0071",
+      "reason": "no single parseable civic or unique municipality identifier"
+    },
+    {
+      "id": "it-gym-0074",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0075",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0076",
+      "reason": "no single parseable civic or unique municipality identifier"
+    },
+    {
+      "id": "it-gym-0077",
+      "reason": "unique original civic; independent municipal boundary verification currently unavailable"
+    },
+    {
+      "id": "it-gym-0078",
+      "reason": "unique original civic; independent municipal boundary verification currently unavailable"
+    },
+    {
+      "id": "it-gym-0079",
+      "reason": "official civic exists but has no usable coordinates"
+    },
+    {
+      "id": "it-gym-0081",
+      "reason": "no single parseable civic or unique municipality identifier"
+    },
+    {
+      "id": "it-gym-0082",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0083",
+      "reason": "unique original civic; independent municipal boundary verification currently unavailable"
+    },
+    {
+      "id": "it-gym-0084",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0086",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0087",
+      "reason": "unique original civic; independent municipal boundary verification currently unavailable"
+    },
+    {
+      "id": "it-gym-0088",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0089",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0093",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0094",
+      "reason": "no single parseable civic or unique municipality identifier"
+    },
+    {
+      "id": "it-gym-0095",
+      "reason": "no single parseable civic or unique municipality identifier"
+    },
+    {
+      "id": "it-gym-0097",
+      "reason": "no single parseable civic or unique municipality identifier"
+    },
+    {
+      "id": "it-gym-0098",
+      "reason": "official civic exists but has no usable coordinates"
+    },
+    {
+      "id": "it-gym-0099",
+      "reason": "unique original civic; independent municipal boundary verification currently unavailable"
+    },
+    {
+      "id": "it-gym-0100",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0101",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0102",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0103",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0105",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0106",
+      "reason": "official civic exists but has no usable coordinates"
+    },
+    {
+      "id": "it-gym-0107",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0108",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0109",
+      "reason": "unique original civic; independent municipal boundary verification currently unavailable"
+    },
+    {
+      "id": "it-gym-0110",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0111",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0113",
+      "reason": "no single parseable civic or unique municipality identifier"
+    },
+    {
+      "id": "it-gym-0114",
+      "reason": "multiple official civic rows including variants; verify the venue"
+    },
+    {
+      "id": "it-gym-0115",
+      "reason": "no single parseable civic or unique municipality identifier"
+    },
+    {
+      "id": "it-gym-0116",
+      "reason": "official civic exists but has no usable coordinates"
+    },
+    {
+      "id": "it-gym-0117",
+      "reason": "no single parseable civic or unique municipality identifier"
+    },
+    {
+      "id": "it-gym-0118",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0119",
+      "reason": "no single parseable civic or unique municipality identifier"
+    },
+    {
+      "id": "it-gym-0121",
+      "reason": "unique original civic; independent municipal boundary verification currently unavailable"
+    },
+    {
+      "id": "it-gym-0122",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0123",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0124",
+      "reason": "no single parseable civic or unique municipality identifier"
+    },
+    {
+      "id": "it-gym-0125",
+      "reason": "no single parseable civic or unique municipality identifier"
+    },
+    {
+      "id": "it-gym-0126",
+      "reason": "official civic exists but has no usable coordinates"
+    },
+    {
+      "id": "it-gym-0127",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0132",
+      "reason": "unique original civic; independent municipal boundary verification currently unavailable"
+    },
+    {
+      "id": "it-gym-0133",
+      "reason": "unique original civic; independent municipal boundary verification currently unavailable"
+    },
+    {
+      "id": "it-gym-0134",
+      "reason": "unique original civic; independent municipal boundary verification currently unavailable"
+    },
+    {
+      "id": "it-gym-0135",
+      "reason": "unique original civic; independent municipal boundary verification currently unavailable"
+    },
+    {
+      "id": "it-gym-0136",
+      "reason": "unique original civic; independent municipal boundary verification currently unavailable"
+    },
+    {
+      "id": "it-gym-0137",
+      "reason": "unique original civic; independent municipal boundary verification currently unavailable"
+    },
+    {
+      "id": "it-gym-0138",
+      "reason": "no single parseable civic or unique municipality identifier"
+    },
+    {
+      "id": "it-gym-0139",
+      "reason": "unique original civic; independent municipal boundary verification currently unavailable"
+    },
+    {
+      "id": "it-gym-0140",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0141",
+      "reason": "unique original civic; independent municipal boundary verification currently unavailable"
+    },
+    {
+      "id": "it-gym-0142",
+      "reason": "unique original civic; independent municipal boundary verification currently unavailable"
+    },
+    {
+      "id": "it-gym-0143",
+      "reason": "unique original civic; independent municipal boundary verification currently unavailable"
+    },
+    {
+      "id": "it-gym-0144",
+      "reason": "no single parseable civic or unique municipality identifier"
+    },
+    {
+      "id": "it-gym-0145",
+      "reason": "no single parseable civic or unique municipality identifier"
+    },
+    {
+      "id": "it-gym-0146",
+      "reason": "no single parseable civic or unique municipality identifier"
+    },
+    {
+      "id": "it-gym-0148",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0149",
+      "reason": "no single parseable civic or unique municipality identifier"
+    },
+    {
+      "id": "it-gym-0150",
+      "reason": "unique original civic; independent municipal boundary verification currently unavailable"
+    },
+    {
+      "id": "it-gym-0151",
+      "reason": "no single parseable civic or unique municipality identifier"
+    },
+    {
+      "id": "it-gym-0152",
+      "reason": "multiple official civic rows including variants; verify the venue"
+    },
+    {
+      "id": "it-gym-0153",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0154",
+      "reason": "unique original civic; independent municipal boundary verification currently unavailable"
+    },
+    {
+      "id": "it-gym-0155",
+      "reason": "no single parseable civic or unique municipality identifier"
+    },
+    {
+      "id": "it-gym-0156",
+      "reason": "multiple official civic rows including variants; verify the venue"
+    },
+    {
+      "id": "it-gym-0158",
+      "reason": "no single parseable civic or unique municipality identifier"
+    },
+    {
+      "id": "it-gym-0159",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0160",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0161",
+      "reason": "no single parseable civic or unique municipality identifier"
+    },
+    {
+      "id": "it-gym-0162",
+      "reason": "official civic exists but has no usable coordinates"
+    },
+    {
+      "id": "it-gym-0164",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0167",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0168",
+      "reason": "unique original civic; independent municipal boundary verification currently unavailable"
+    },
+    {
+      "id": "it-gym-0169",
+      "reason": "unique original civic; independent municipal boundary verification currently unavailable"
+    },
+    {
+      "id": "it-gym-0170",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0173",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0174",
+      "reason": "unique original civic; independent municipal boundary verification currently unavailable"
+    },
+    {
+      "id": "it-gym-0177",
+      "reason": "no single parseable civic or unique municipality identifier"
+    },
+    {
+      "id": "it-gym-0178",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0179",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0180",
+      "reason": "unique original civic; independent municipal boundary verification currently unavailable"
+    },
+    {
+      "id": "it-gym-0182",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0183",
+      "reason": "unique original civic; independent municipal boundary verification currently unavailable"
+    },
+    {
+      "id": "it-gym-0184",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0185",
+      "reason": "unique original civic; independent municipal boundary verification currently unavailable"
+    },
+    {
+      "id": "it-gym-0186",
+      "reason": "unique original civic; independent municipal boundary verification currently unavailable"
+    },
+    {
+      "id": "it-gym-0187",
+      "reason": "unique original civic; independent municipal boundary verification currently unavailable"
+    },
+    {
+      "id": "it-gym-0188",
+      "reason": "no single parseable civic or unique municipality identifier"
+    },
+    {
+      "id": "it-gym-0189",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0192",
+      "reason": "official civic exists but has no usable coordinates"
+    },
+    {
+      "id": "it-gym-0193",
+      "reason": "no single parseable civic or unique municipality identifier"
+    },
+    {
+      "id": "it-gym-0194",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0195",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0197",
+      "reason": "no single parseable civic or unique municipality identifier"
+    },
+    {
+      "id": "it-gym-0198",
+      "reason": "no single parseable civic or unique municipality identifier"
+    },
+    {
+      "id": "it-gym-0199",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0200",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0203",
+      "reason": "unique original civic; independent municipal boundary verification currently unavailable"
+    },
+    {
+      "id": "it-gym-0204",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0205",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0206",
+      "reason": "no single parseable civic or unique municipality identifier"
+    },
+    {
+      "id": "it-gym-0207",
+      "reason": "no single parseable civic or unique municipality identifier"
+    },
+    {
+      "id": "it-gym-0209",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0210",
+      "reason": "unique original civic; independent municipal boundary verification currently unavailable"
+    },
+    {
+      "id": "it-gym-0212",
+      "reason": "no single parseable civic or unique municipality identifier"
+    },
+    {
+      "id": "it-gym-0213",
+      "reason": "official civic exists but has no usable coordinates"
+    },
+    {
+      "id": "it-gym-0214",
+      "reason": "no unambiguous original civic coordinates; confirm venue separately"
     }
   ]
 }
