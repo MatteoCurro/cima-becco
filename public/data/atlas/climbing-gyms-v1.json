@@ -12077,6 +12077,329 @@
       "position": null,
       "media": [],
       "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0222",
+      "slug": "brazzcenter-montegiorgio",
+      "name": "BrazzCenter",
+      "city": "Montegiorgio",
+      "region": "Marche",
+      "address": "Via Ugolino 54",
+      "phone": null,
+      "email": null,
+      "sources": [
+        "https://brazzcenter.com/",
+        "https://brazzcenter.com/il-centro/"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Centro di Montegiorgio con due sale boulder e un'area di preparazione atletica. Offre ingressi a giornata e programmi per principianti, giovani e agonisti.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0223",
+      "slug": "mare-verticale-san-salvo",
+      "name": "Mare Verticale",
+      "city": "San Salvo",
+      "region": "Abruzzo",
+      "address": "Via Australia, senza numero civico",
+      "phone": "+393803212310",
+      "email": null,
+      "sources": [
+        "https://bestclimbingwalls.com/climbing-walls/mare-verticale",
+        "https://www.coni.it/it/registro-societa-sportive/home/registro-2-0/registro_dettaglio.html?id_societa=73731",
+        "https://it.localitybiz.com/35579617/mare-verticale-asd-abruzzo"
+      ],
+      "disciplines": [
+        "boulder",
+        "climbing"
+      ],
+      "description": "Palestra indoor di San Salvo con una zona boulder e un settore in corda. La scuola propone attività per bambini, ragazzi e adulti e un gruppo agonistico.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0224",
+      "slug": "palestra-cai-da-vinci-fermo",
+      "name": "Palestra CAI · Istituto Leonardo da Vinci",
+      "city": "Fermo",
+      "region": "Marche",
+      "address": "Via Alberto Mario 42",
+      "phone": "+393385464691",
+      "email": "segreteria@caifermo.it",
+      "sources": [
+        "https://www.caifermo.it/wp-content/uploads/2026/01/CAI-FERMO-PROGRAMMA-2026.pdf#page=4",
+        "https://comprensivoleonardo.edu.it/scuola/i-luoghi-della-scuola/sede-principale-da-vinci-ungaretti/",
+        "https://comprensivoleonardo.edu.it/servizi/formazione/"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Parete della scuola Leonardo da Vinci di Fermo, con appuntamenti serali del CAI riservati ai soci. Il programma indica l'inizio alle 21:15 del martedì.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0225",
+      "slug": "palestra-cai-vestone",
+      "name": "Palestra di arrampicata · CAI Vestone",
+      "city": "Vestone",
+      "region": "Lombardia",
+      "address": "Via IV Novembre, ex scuole elementari",
+      "phone": null,
+      "email": null,
+      "sources": [
+        "https://www.caivestone.it/it/palestra/",
+        "https://www.caivestone.it/it/contatti/"
+      ],
+      "disciplines": [
+        "top-rope",
+        "lead"
+      ],
+      "description": "Parete del CAI nelle ex scuole elementari di Vestone, con vie in corda dall'alto e accesso da primo per i soci già autonomi, secondo il regolamento della sezione.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0226",
+      "slug": "palestra-cai-portogruaro",
+      "name": "Palestra CAI · Leonardo da Vinci",
+      "city": "Portogruaro",
+      "region": "Veneto",
+      "address": "Via Galileo Galilei 1, accesso da Via Giuseppe Michielon",
+      "phone": "+393703465555",
+      "email": "gap@caiportogruaro.it",
+      "sources": [
+        "https://organizzazione.cai.it/sez-portogruaro/attivita/arrampicata/"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Parete d'arrampicata al complesso scolastico Leonardo da Vinci di Portogruaro, accessibile ai soci CAI. L'ingresso della sala è dal lato del campo da basket.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0227",
+      "slug": "overest-ariccia",
+      "name": "Overest Climbing Club",
+      "city": "Ariccia",
+      "region": "Lazio",
+      "address": "Via Quarto Negroni 24",
+      "phone": "+393791534835",
+      "email": "overestclimbingclub@gmail.com",
+      "sources": [
+        "https://overestclimbingclub.it/palestra-di-arrampicata-roma/",
+        "https://wellhub.com/it-it/search/partners/overest-climbing-club/"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Palestra boulder ad Ariccia, nei Castelli Romani, con ingressi liberi e corsi di arrampicata per principianti, adulti e bambini.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://overestclimbingclub.it/palestra-di-arrampicata-roma/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "20:00"
+              }
+            ]
+          },
+          {
+            "day": "sun",
+            "intervals": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0228",
+      "slug": "climbers-triuggio",
+      "name": "Climbers Triuggio",
+      "city": "Triuggio",
+      "region": "Lombardia",
+      "address": "Via Kennedy 9",
+      "phone": "+39330389050",
+      "email": "info@climberstriuggio.it",
+      "sources": [
+        "https://www.climberstriuggio.it/la-palestra/",
+        "https://www.climberstriuggio.it/contatti/"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Palestra indoor nel palazzetto di Triuggio, con pareti fino a 7,5 metri, pannelli verticali e strapiombanti e una struttura per l'allenamento tecnico.",
+      "height": {
+        "metres": 7.5,
+        "kind": "wall",
+        "source": "https://www.climberstriuggio.it/la-palestra/"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0229",
+      "slug": "6a9-climbing-nove",
+      "name": "6a9 Climbing",
+      "city": "Nove",
+      "region": "Veneto",
+      "address": "Viale Brenta 7",
+      "phone": "+393282022799",
+      "email": "info@6a9.it",
+      "sources": [
+        "https://www.6a9.it/orari-tariffe/",
+        "https://www.6a9.it/",
+        "https://bestclimbingwalls.com/climbing-walls/6a9-climbing",
+        "https://fasi.web.coninet.it/veneto/societa-veneto.html"
+      ],
+      "disciplines": [
+        "boulder",
+        "top-rope"
+      ],
+      "description": "Parete al palazzetto comunale di Nove con percorsi in moulinette e un pannello boulder. L'associazione gestisce ingressi singoli e corsi per ragazzi e adulti.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.6a9.it/orari-tariffe/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "19:30",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "19:30",
+                "closes": "22:30"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0230",
+      "slug": "palaguerci-valenza",
+      "name": "Palaguerci · CAI Valenza",
+      "city": "Valenza",
+      "region": "Piemonte",
+      "address": "Giardini Aldo Moro",
+      "phone": "+390131945633",
+      "email": "valenza@cai.it",
+      "sources": [
+        "https://organizzazione.cai.it/sez-valenza/",
+        "https://organizzazione.cai.it/sez-valenza/2025/09/palestra-arrampicata-riapertura-14-09-2025-dalle-ore-17-alle-ore-2230-da-lunedi-a-venerdi/",
+        "https://www.caisampierdarena.it/sabato-13-dicembre-gams-arrampicata-indoor-al-palaguerci-cai-valenza/",
+        "https://palestraarrampicatacaivalenza.blogspot.com/"
+      ],
+      "disciplines": [
+        "boulder",
+        "climbing"
+      ],
+      "description": "Palestra dei Giardini Aldo Moro a Valenza, con boulder e arrampicata su pareti artificiali. Il CAI locale organizza anche lezioni per bambini e adulti.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0231",
+      "slug": "opera-verticale-scorze",
+      "name": "Opera Verticale",
+      "city": "Scorzè",
+      "region": "Veneto",
+      "address": "Via Enrico Mattei 31",
+      "phone": "+393518902241",
+      "email": "operaverticaleasd@gmail.com",
+      "sources": [
+        "https://operaverticale.it/ingressi/",
+        "https://operaverticale.it/evento/dicembre/"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Sala boulder a Scorzè con pannelli per l'allenamento e blocchi ritracciati. La palestra offre ingressi singoli e abbonamenti con assicurazione specifica.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
     }
   ]
 }
