@@ -8,12 +8,14 @@ Questo file conserva le **decisioni tecniche e di prodotto vincolanti per chi sv
 3. [Fonti escursionistiche](docs/FONTI_ESCURSIONISTICHE.md) — provenienza, licenze, limiti tecnici dei sentieri.
 4. [Bibbia Community, Profili e Social](docs/COMMUNITY_PROFILI_E_SOCIAL.md) — **solo per account, activity/route utenti, rivendicazioni, social sharing, privacy e gamification**; non modifica la fonte canonica dell'Atlante.
 
+Per la chiusura del nucleo pubblico e le prove dopo la pubblicazione, leggere [Chiusura V1](docs/CHIUSURA_V1.md).
+
 ## Decisioni di prodotto da ricordare
 
 - Cima Becco è **atlante informativo della montagna**. Arricchimento massivo dei metadati e relazioni territoriali sono prioritari rispetto all'import di nuove tracce.
 - **Una ricerca, una navigazione, un motore geografico, un DetailLayout**, con adapter e filtri specifici per categoria; non creare layout paralleli.
 - Categorie: comuni, frazioni/borghi, cime/gruppi, passi/laghi/POI/acqua, rifugi/bivacchi, sentieri, escursioni, ferrate, grandi trekking/tappe, falesie/settori, vie mono-/multipitch/tiri/soste, boulder, palestre, alpinisti, parchi, trasporti, meteo, webcam e avvisi.
-- Desktop dettaglio **42% contenuti / 58% mappa**, full-width, mobile responsive: attenersi ad ARCHITECTURE.md, senza stratificazioni CSS.
+- Per proporzioni e responsività prevale la [specifica UI CimaBecco V1](docs/design/cimabecco-v1/SPECIFICA_UI.md): l’indice V1 usa 39/61, il dossier si adatta al contenuto. Non applicare il rapporto storico 42/58 come gate generale.
 - Ogni entità possiede **ID interno stabile** indipendente dal **permalink parlante**, con slug alias/redirect per vecchi URL. ID OSM/Wikidata/CAI restano nei dati; la loro attribuzione pubblica e quella dei media e' centralizzata in **/fonti-e-crediti/**, non ripetuta nei dossier (MODELLO_METADATI_E_LAYOUT.md sez. 1.5).
 - Dati per campo: fonte, URL, licenza, data, unità, metodo, validità e confidenza. **null** per dato sconosciuto; non inventare dati, storie, gradi, stato di apertura, collegamenti sentieristici e sicurezza.
 - **Rinvii consigliati ≠ numero spit**; gradi e scale originali non vanno convertiti arbitrariamente; singoli tiri non devono essere creati se assenti. Priorità a limitazioni e aggiornamenti verificati.
