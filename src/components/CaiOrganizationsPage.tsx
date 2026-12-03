@@ -37,6 +37,7 @@ type CaiOrganization = {
   contacts?: Array<{ type: string; value: string }>;
   websites?: Array<{ url: string }>;
   verifiedHomepage?: { url: string; checkedAt: string };
+  source?: {provider: string; url: string};
   boardLinks?: CaiBoardLink[]; boardItems?: CaiBoardItem[]; courseListings?: CaiCourseListing[];
   media?: CaiMedia[];
   relations?: Array<{ type: string; targetId?: string; fromId?: string; toId?: string }>;
@@ -163,7 +164,7 @@ function ProfileV1({ organization }: { organization: CaiOrganization }) {
           <dt>{contact.type === 'pec' ? 'PEC' : contact.type === 'email' ? 'Email' : 'Telefono'}</dt>
           <dd>{contact.value}</dd>
         </div>)}
-        <dt>Qualità scheda</dt><dd>{organization.quality.gate}</dd>
+        {organization.quality.gate === 'G0' && <><dt>Provenienza</dt><dd>Anagrafica ufficiale CAI</dd></>}
       </dl>,
     },
     ...(organization.relations?.length ? [{
@@ -174,6 +175,7 @@ function ProfileV1({ organization }: { organization: CaiOrganization }) {
     }] : []),
   ];
   const links = [
+    ...(organization.source?.url?.startsWith('https://www.cai.it/') ? [{url:organization.source.url,name:'Anagrafica ufficiale CAI'}] : []),
     ...(organization.verifiedHomepage ? [{ url: organization.verifiedHomepage.url, name: 'Sito ufficiale verificato' }] : []),
     ...(organization.websites ?? []).map(site => ({url: site.url, name: 'Sito dichiarato'})),
     ...(organization.boardLinks ?? []).map(link => ({url: link.url, name: link.name})),
@@ -181,13 +183,13 @@ function ProfileV1({ organization }: { organization: CaiOrganization }) {
   return <OrganizationTemplate
     kind="cai" title={organization.displayName}
     indexHref={SECTION_BASE} indexLabel="Tutte le sezioni CAI"
-    summary={organization.description || 'Sezione verificata nell’Atlante Cima Becco. I contenuti della bacheca provengono dalle fonti ufficiali.'}
+    summary={organization.description || 'Anagrafica istituzionale del Club Alpino Italiano. Le informazioni sono riportate con la relativa fonte.'}
     logo={logo && <img className="cbv1-org__logo" src={logo.url}
       alt={'Stemma documentato della ' + organization.displayName} />}
     metrics={<p className="cbv1-org__metrics">
       {foundation && <span>Fondata nel {foundation} · </span>}
       {region && <span>{region} · </span>}
-      <span>{organization.quality.gate} / dati verificati</span>
+      <span>Fonte CAI</span>
     </p>}
     mediaStage={cover ? <figure className="cbv1-org__photo">
       <img src={cover.url} alt={cover.caption || 'Foto documentata di ' + organization.displayName} />
@@ -281,6 +283,7 @@ function Profile({ organization }: { organization: CaiOrganization }) {
 }
 export function CaiOrganizationsPage() {
   const [release, setRelease] = useState<CaiRelease>(EMPTY);
+  const [sourceProfiles, setSourceProfiles] = useState<CaiOrganization[]>([]);
   const [census, setCensus] = useState<CaiG0Census | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [query, setQuery] = useState('');
@@ -312,10 +315,28 @@ export function CaiOrganizationsPage() {
       }).catch(() => {});
     return () => { active = false; };
   }, []);
-  const entities = useMemo(() => release.entities.filter(e =>
+  useEffect(() => {
+    let active = true;
+    fetch(BASE + 'data/atlas/cai-national-source-profiles-v1.json', {cache:'no-cache'})
+      .then(r => {if (!r.ok) throw new Error('Anagrafiche non disponibili'); return r.json();})
+      .then(v => {
+        if (active && v?.schemaVersion === 'CAI_NATIONAL_SOURCE_PROFILES_V1' && Array.isArray(v.entities)) {
+          setSourceProfiles(v.entities.filter((e: CaiOrganization) => e.kind === 'organization' &&
+            e.subtype === 'cai_section' && e.quality?.gate === 'G0' && e.quality.publishable &&
+            !e.quality.seoIndexable && /^org:cai:sezione:[0-9]{4,15}$/.test(e.organizationId) &&
+            /^cai-sezione-[0-9]{4,15}$/.test(e.slug) && e.source?.provider === 'cai'));
+        }
+      }).catch(() => {});
+    return () => {active = false;};
+  }, []);
+  const verifiedEntities = useMemo(() => release.entities.filter(e =>
     e.kind === 'organization' && e.quality?.publishable &&
     (e.quality.gate === 'G1' || e.quality.gate === 'G2') &&
     typeof e.slug === 'string' && /^[a-z0-9-]+$/.test(e.slug)), [release]);
+  const entities = useMemo(() => {
+    const ids = new Set(verifiedEntities.map(e=>e.organizationId));
+    return [...verifiedEntities, ...sourceProfiles.filter(e=>!ids.has(e.organizationId))];
+  }, [verifiedEntities, sourceProfiles]);
   const current = slug ? entities.find(e => e.slug === slug) : null;
   const catalogue = useMemo<CaiListRow[]>(() => {
     const verified = new Map(entities.map(e => [e.organizationId, e]));
@@ -360,7 +381,7 @@ export function CaiOrganizationsPage() {
             <input id="cai-search" type="search" value={query}
               onChange={e => { setQuery(e.target.value); setVisibleCount(60); }}
               placeholder="Nome della sezione o sottosezione…"/>
-            <span>{filtered.length} sezioni nel repertorio · {entities.length} schede G1/G2 verificate</span>
+            <span>{filtered.length} sezioni nel repertorio · {entities.length} schede consultabili</span>
           </div>
     </div>
   );
@@ -382,7 +403,7 @@ export function CaiOrganizationsPage() {
         name: o.displayName,
         region: o.region,
         isSubsection: o.subtype === 'cai_subsection',
-        gate: verified ? verified.quality.gate as 'G1' | 'G2' : 'G0' as const,
+        gate: verified ? verified.quality.gate as 'G0' | 'G1' | 'G2' : 'G0' as const,
         href: verified ? SECTION_BASE + verified.slug + '/' : validDirectory,
         external: !verified,
         emblem: emblem ? { url: emblem.url,
@@ -430,7 +451,7 @@ export function CaiOrganizationsPage() {
                 <span className="cb-atlas-card-count">{String(i + 1).padStart(2, '0')}</span>
                 <span className="cb-atlas-kind">
                   {o.subtype === 'cai_subsection' ? 'SOTTOSEZIONE CAI' : 'SEZIONE CAI'}
-                  {' · '}{o.verified.quality.gate}
+                  
                 </span>
                 {verifiedVisuals(o.verified.media).find(m => m.kind === 'institutional_logo')?.url &&
                   <img className="cb-atlas-card-photo"
@@ -442,7 +463,7 @@ export function CaiOrganizationsPage() {
               </a> :
               <div key={o.organizationId} className="cb-atlas-card">
                 <span className="cb-atlas-card-count">{String(i + 1).padStart(2, '0')}</span>
-                <span className="cb-atlas-kind">SEZIONE CAI · CENSIMENTO G0</span>
+                <span className="cb-atlas-kind">SEZIONE CAI</span>
                 <h2>{o.displayName}</h2>
                 {o.region && <strong>{o.region}</strong>}
                 <p className="cb-location-muted-note">Identità censita nella directory CAI. Sede, attività e

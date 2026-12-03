@@ -251,7 +251,7 @@ const people=peopleRelease?.releaseChannel==='ALPINE_PEOPLE_LINKS' &&
 // records can never leak into SEO or the generated sitemap.
 const caiOrganizationPath=join(DATA,'atlas','cai-organizations-v1.json');
 const caiOrganizationRelease=existsSync(caiOrganizationPath)?readJson(caiOrganizationPath):null;
-const caiOrganizations=caiOrganizationRelease?.releaseChannel==='CAI_ORGANIZATIONS_G1_G2'&&
+const caiVerifiedOrganizations=caiOrganizationRelease?.releaseChannel==='CAI_ORGANIZATIONS_G1_G2'&&
   caiOrganizationRelease.isPublished===true&&Array.isArray(caiOrganizationRelease.entities)
   ?caiOrganizationRelease.entities.filter(e=>
     e.kind==='organization' && ['cai_section','cai_subsection'].includes(e.subtype)&&
@@ -259,6 +259,12 @@ const caiOrganizations=caiOrganizationRelease?.releaseChannel==='CAI_ORGANIZATIO
     /^org:cai:(?:sezione|sottosezione):[0-9]{4,15}$/.test(e.organizationId)&&
     /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(e.slug||''))
   :[];
+const caiSourcePath=join(DATA,'atlas','cai-national-source-profiles-v1.json');
+const caiSourceRelease=existsSync(caiSourcePath)?readJson(caiSourcePath):null;
+const caiSourceProfiles=caiSourceRelease?.schemaVersion==='CAI_NATIONAL_SOURCE_PROFILES_V1'&&Array.isArray(caiSourceRelease.entities)
+  ?caiSourceRelease.entities.filter(e=>e.kind==='organization'&&e.subtype==='cai_section'&&e.quality?.gate==='G0'&&e.quality.seoIndexable===false&&e.quality.publishable===true&&/^org:cai:sezione:[0-9]{4,15}$/.test(e.organizationId)&&/^cai-sezione-[0-9]{4,15}$/.test(e.slug)&&e.source?.provider==='cai'): [];
+const caiVerifiedIds=new Set(caiVerifiedOrganizations.map(e=>e.organizationId));
+const caiOrganizations=[...caiVerifiedOrganizations,...caiSourceProfiles.filter(e=>!caiVerifiedIds.has(e.organizationId))];
 if(new Set(caiOrganizations.map(e=>e.slug)).size!==caiOrganizations.length||
    new Set(caiOrganizations.map(e=>e.organizationId)).size!==caiOrganizations.length)
   throw Error('CAI organization slug/source identity collision');
@@ -539,6 +545,7 @@ if(caiOrganizations.length>0){
     const address=(e.headOffice?.addressLines||[]).join(', ');
     const year=e.facts?.foundationYearReported?.value;
     const official=e.verifiedHomepage?.url?.startsWith('https://')?e.verifiedHomepage.url:null;
+    const sourceLink=e.source?.url?.startsWith('https://www.cai.it/')?e.source.url:null;
     const verifiedLinks=(e.boardLinks||[]).filter(v=>v.url?.startsWith('https://'));
     const boardHtml=verifiedLinks.length?'<h2>Notizie, corsi e attività</h2><ul class="list">'+
       verifiedLinks.map(x=>'<li><a href="'+escape(x.url)+'" rel="noopener noreferrer">'+
@@ -578,6 +585,7 @@ if(caiOrganizations.length>0){
        (year?'<p><strong>Fondata nel:</strong> '+escape(year)+'</p>':'')+
        (indexable?'<p>'+escape(e.description)+'</p>':'<p>Dati istituzionali in aggiornamento. Le informazioni non corroborate non sono pubblicate.</p>')+
        (official?'<p><a href="'+escape(official)+'" rel="noopener noreferrer">Sito ufficiale della sezione</a></p>':'')+
+       (sourceLink?'<p><a href="'+escape(sourceLink)+'" rel="noopener noreferrer">Anagrafica ufficiale CAI</a></p>':'')+
        boardHtml+coursesHtml+newsHtml+
        '<p class="cima-seo-warning">La pubblicazione di un corso non dimostra disponibilità di posti né data attuale. Verifica eventuali modifiche presso l’organizzazione.</p>'
     });

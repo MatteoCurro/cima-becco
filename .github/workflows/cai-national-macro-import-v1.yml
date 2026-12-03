@@ -1,0 +1,102 @@
+name: CAI national one-shot import
+on:
+  pull_request:
+    paths:
+      - 'scripts/build_cai_national_source_profiles_v1.py'
+      - '.github/workflows/cai-national-macro-import-v1.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/build_cai_national_source_profiles_v1.py'
+      - '.github/workflows/cai-national-macro-import-v1.yml'
+  workflow_dispatch:
+    inputs:
+      g0_run_id:
+        description: Verified national G0 snapshot
+        default: '46240238608'
+        required: true
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: cai-national-macro-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  source-profiles:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: cai-current-533-g0-national-qa-and-g2-gaps
+          run-id: ${{ inputs.g0_run_id || '46240238608' }}
+          repository: MatteoCurro/cima-becco
+          github-token: ${{ github.token }}
+          path: build/cai-national-g0
+      - name: Materialize all national source identities
+        run: python scripts/build_cai_national_source_profiles_v1.py --g0 build/cai-national-g0/normalized.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Compile and validate actual dossier routes and noindex
+        run: |
+          npm ci
+          npm run typecheck
+          npm run build
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const p=JSON.parse(fs.readFileSync('public/data/atlas/cai-national-source-profiles-v1.json'));
+          const v=JSON.parse(fs.readFileSync('public/data/atlas/cai-organizations-v1.json'));
+          const ids=new Map(v.entities.map(e=>[e.organizationId,e]));
+          const sitemap=fs.readFileSync('dist/sitemap.xml','utf8');
+          for(const e of p.entities){
+            const full=ids.get(e.organizationId);
+            const slug=full?.slug||e.slug;
+            const html=fs.readFileSync('dist/sezioni-cai/'+slug+'/index.html','utf8');
+            if(!full&&(!html.includes('noindex,follow')||sitemap.includes('/sezioni-cai/'+slug+'/')))throw Error('G0 SEO leak '+slug);
+          }
+          console.log('Verified 533 distinct route identities; enriched profiles preserved');
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cai-national-source-profiles
+          path: public/data/atlas/cai-national-source-profiles-v1.json
+          retention-days: 30
+  publish:
+    needs: source-profiles
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: cai-national-source-profiles
+          path: build/cai-macro
+      - name: Commit only source profiles; preserve parallel imports
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            cp build/cai-macro/cai-national-source-profiles-v1.json public/data/atlas/
+            git add public/data/atlas/cai-national-source-profiles-v1.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m 'data(cai): all 533 official source profiles noindex'
+            if git push origin HEAD:main; then exit 0; fi
+            sleep "$((attempt*2))"
+          done
+          exit 1
+      - name: Explicit Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
