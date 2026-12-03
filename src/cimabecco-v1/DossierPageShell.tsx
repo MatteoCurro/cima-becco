@@ -24,6 +24,7 @@ export function DossierPageShell({
 }) {
   return <AtlasShell
     layout="balanced"
+    expandStage={!scrollStage}
     className={scrollStage ? "cbv1-dossier-shell cbv1-dossier-shell--scroll-stage" : "cbv1-dossier-shell"}
     brand={<V1Brand />}
     categories={<V1Categories active={category} />}

@@ -8,6 +8,8 @@ html.cb-cimabecco-v1, .cbv1-shell {
   --cbv1-line: #c8d4cb;
   --cbv1-text: #153b2e;
   --cbv1-font-display: 'Archivo', 'Arial Black', Arial, sans-serif;
+  --cbv1-mobile-header: 58px;
+  --cbv1-gutter: clamp(26px,3vw,54px);
   --cbv1-font-body: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
 }
 .cbv1-shell {
@@ -26,14 +28,15 @@ html.cb-cimabecco-v1, .cbv1-shell {
 .cbv1-rail__categories { flex: 0 0 auto; padding: 0 clamp(22px,3vw,48px); min-width: 0; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--cbv1-line); }
 .cbv1-rail__categories::-webkit-scrollbar { display: none; }
 .cbv1-rail__scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
-.cbv1-rail__heading { padding: 20px clamp(22px,3vw,48px) 0; }
+.cbv1-rail__heading { padding: 20px var(--cbv1-gutter) 0; }
 .cbv1-rail__filters { position: relative; flex: 0 0 auto; z-index: 4; min-width: 0; background: var(--cbv1-surface); padding: 12px clamp(22px,3vw,48px); border-bottom: 1px solid var(--cbv1-line); }
-.cbv1-rail__body { padding: clamp(28px,3.3vw,52px) clamp(26px,3vw,54px) 38px; min-width: 0; }
+.cbv1-rail__body { padding: clamp(28px,3.3vw,52px) var(--cbv1-gutter) 38px; min-width: 0; }
 .cbv1-rail__footer { flex: 0 0 auto; padding: 8px clamp(22px,3vw,48px); border-top: 1px solid var(--cbv1-line); }
 .cbv1-stage { position: relative; isolation: isolate; min-height: 0; height: 100%; min-width: 0; overflow: hidden; background: #d1dfd2; }
 .cbv1-stage__media, .cbv1-stage__media > * { width: 100%; height: 100%; min-height: 0; }
 .cbv1-stage__navigation { position: absolute; z-index: 24; top: clamp(16px,2vw,30px); right: clamp(16px,2vw,30px); max-width: calc(100% - 32px); pointer-events: none; }
 .cbv1-stage__navigation > * { pointer-events: auto; }
+.cbv1-stage__expand, .cbv1-mobile-brand { display: none; }
 .cbv1-stage__controls { position: absolute; z-index: 20; top: 96px; right: clamp(16px,2vw,30px); max-width: calc(100% - 32px); }
 /* Un solo indice, qualunque sia la categoria. Le righe mantengono markup libero. */
 .cbv1-index__heading { margin: 0 0 20px; }
@@ -48,13 +51,15 @@ html.cb-cimabecco-v1, .cbv1-shell {
   .cbv1-shell--index { grid-template-columns: minmax(0,46%) minmax(0,54%); }
 }
 @media (max-width: 730px) {
-  .cbv1-shell, .cbv1-shell--balanced { display: flex; flex-direction: column; min-height: 100dvh; height: auto; overflow: visible; }
-  .cbv1-stage { order: 0; height: clamp(330px,49dvh,520px); flex: 0 0 auto; }
+  .cbv1-shell, .cbv1-shell--balanced { --cbv1-gutter: 21px; display: flex; flex-direction: column; min-height: 100dvh; height: auto; overflow: visible; padding-top: calc(var(--cbv1-mobile-header) + env(safe-area-inset-top, 0px)); }
+  .cbv1-stage { order: 0; height: clamp(340px,62dvh,620px); flex: 0 0 auto; }
+  .cbv1-shell--stage-expanded .cbv1-stage { height: calc(100dvh - var(--cbv1-mobile-header) - env(safe-area-inset-top, 0px)); }
+  .cbv1-stage__expand { display: inline-flex; align-items: center; gap: 8px; position: absolute; z-index: 19; top: 10px; left: 10px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 0; color: white; background: var(--cbv1-green); font: 800 12px var(--cbv1-font-body); cursor: pointer; }
   .cbv1-rail { order: 1; min-height: 0; overflow: visible; border-right: none; }
   .cbv1-rail__brand { display: none; }
-  .cbv1-rail__categories { position: sticky; top: 0; z-index: 15; background: var(--cbv1-surface); padding-inline: 18px; }
+  .cbv1-rail__categories { position: static; background: var(--cbv1-surface); padding-inline: var(--cbv1-gutter); }
   .cbv1-rail__scroll { overflow: visible; }
-  .cbv1-rail__filters { position: relative; padding-inline: 18px; }
+  .cbv1-rail__filters { position: relative; padding-inline: var(--cbv1-gutter); }
   .cbv1-rail__footer { display: none; }
   .cbv1-stage__navigation { top: 17px; right: 15px; }
   .cbv1-stage__controls { top: 74px; right: 15px; }
@@ -92,10 +97,7 @@ html.cb-cimabecco-v1, .cbv1-shell {
 .cbv1-floating-nav-root .site-header-center { display: none; }
 .cbv1-floating-nav-root .site-header-right { display: flex; align-items: center; gap: 5px; }
 .cbv1-floating-nav-root .exploreOverlay { position: fixed; inset: 0; z-index: 990; width: 100vw; height: 100dvh; overflow-y: auto; }
-@media (max-width:730px) {
-  .cbv1-floating-nav-root { top: 16px; right: 14px; max-width: calc(100vw - 28px); }
-  .cbv1-floating-nav-root .site-header-cta-label { display:none; }
-}
+
 
 /* Moduli editoriali e bacheca, identici per ciascun verticale. */
 .cbv1-dossier__header { padding-bottom: 28px; }
@@ -109,7 +111,9 @@ html.cb-cimabecco-v1, .cbv1-shell {
 .cbv1-dossier__metrics, .cbv1-dossier__actions { margin-top: 20px; }
 .cbv1-dossier__section { padding: 28px 0; border-top: 1px solid var(--cbv1-line); }
 .cbv1-dossier__section h2 { font: 900 clamp(27px,2.4vw,48px)/.99 var(--cbv1-font-display); margin: 12px 0 18px; letter-spacing: -.035em; overflow-wrap: anywhere; }
-.cbv1-dossier__section-body { line-height: 1.5; }
+.cbv1-dossier__section-body { min-width: 0; line-height: 1.5; overflow-wrap: break-word; }
+.cbv1-dossier__intro, .cbv1-index__heading { text-align: left; }
+.cbv1-dossier__intro-content > *, .cbv1-dossier__section-body > * { min-width: 0; max-width: 100%; }
 .cbv1-dossier__related { border-top: 1px solid var(--cbv1-line); padding-top: 22px; }
 .cbv1-dossier__related a { display: flex; align-items: center; justify-content: space-between; text-decoration: none; gap: 12px; color: var(--cbv1-green); padding: 17px 0; border-bottom: 1px solid var(--cbv1-line); }
 .cbv1-dossier__related a small { display: block; opacity: .7; margin-top: 3px; }
@@ -330,10 +334,7 @@ html.cb-cimabecco-v1 .maplibregl-popup:has(.cbv1-map-preview) .maplibregl-popup-
 }
 @media(max-width:730px){.cbv1-ferrata__stage-note{font-size:11px;padding:9px 11px}}
 
-/* Correzione del conflitto con Terra Forma legacy: il SiteHeader in portal
-   è un vero comando flottante compatto, mai una barra bianca da 89 px.
-   La specificità è deliberatamente superiore ai vecchi selettori globali,
-   senza !important e senza creare un secondo componente di navigazione. */
+/* Navigazione desktop condivisa, sovrapposta allo stage. */
 html.cb-cimabecco-v1 .cbv1-floating-nav-root {
   width:max-content; max-width:calc(100vw - 24px);
 }
@@ -373,17 +374,8 @@ html.cb-cimabecco-v1 .cbv1-stage .cb-atlas-map-wrap .maplibregl-ctrl-top-right {
   top:calc(clamp(18px,2vw,29px) + 54px + 13px); right:clamp(8px,1vw,17px);
 }
 @media(max-width:730px){
-  html.cb-cimabecco-v1 .cbv1-floating-nav-root {
-    top:12px; right:12px; max-width:calc(100vw - 24px);
-  }
-  html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-row {
-    height:46px; min-height:46px; padding:0 12px;
-  }
-  html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger {
-    font-size:13px; min-height:44px; gap:8px;
-  }
   html.cb-cimabecco-v1 .cbv1-stage .cb-atlas-map-wrap .maplibregl-ctrl-top-right {
-    top:77px; right:9px;
+    top:8px; right:9px;
   }
 }
 
@@ -504,12 +496,9 @@ html.cb-cimabecco-v1 .cbv1-route-shell .maplibregl-ctrl-top-right {
   .cbv1-route__filters .category { font-size:11px; }
   .cbv1-route__filters .home-search input { font-size:14px; }
   html.cb-cimabecco-v1 .cbv1-route-shell.is-expanded .cbv1-rail { display:none; }
-  html.cb-cimabecco-v1 .cbv1-route-shell.is-expanded .cbv1-stage { height:100dvh; }
-  html.cb-cimabecco-v1 .cbv1-route-shell .maplibregl-ctrl-top-right { top:64px; right:9px; }
-  /* The legacy map hides expand below 900px because classic owns a separate
-     Show map/list toggle. V1 needs the ORIGINAL MapView button here: it has a
-     map-first stage and its list beneath, with no classic toggle. Keep this
-     override strictly within V1 routes; never change classic behavior. */
+  html.cb-cimabecco-v1 .cbv1-route-shell.is-expanded .cbv1-stage { height:calc(100dvh - var(--cbv1-mobile-header) - env(safe-area-inset-top, 0px)); }
+  html.cb-cimabecco-v1 .cbv1-route-shell .maplibregl-ctrl-top-right { top:8px; right:9px; }
+  /* Routes use the existing MapView expansion control, not a second button. */
   html.cb-cimabecco-v1 .cbv1-route-shell .maplibregl-ctrl-group.map-expand-ctrl {
     display:block;
   }
@@ -628,13 +617,13 @@ html.cb-cimabecco-v1 .cbv1-summit-shell .maplibregl-ctrl-top-right {
   html.cb-cimabecco-v1 .cbv1-summits__filter-bar .category-label { display:none; }
   html.cb-cimabecco-v1 .cbv1-summits__filter-bar .category-label-short { display:inline; }
   html.cb-cimabecco-v1 .cbv1-summit-shell .maplibregl-ctrl-top-right {
-    top:64px; right:9px;
+    top:8px; right:9px;
   }
   html.cb-cimabecco-v1 .cbv1-summit-shell .maplibregl-ctrl-group.map-expand-ctrl {
     display:block;
   }
   html.cb-cimabecco-v1 .cbv1-summit-shell.is-expanded .cbv1-rail { display:none; }
-  html.cb-cimabecco-v1 .cbv1-summit-shell.is-expanded .cbv1-stage { height:100dvh; }
+  html.cb-cimabecco-v1 .cbv1-summit-shell.is-expanded .cbv1-stage { height:calc(100dvh - var(--cbv1-mobile-header) - env(safe-area-inset-top, 0px)); }
 }
 
 /* Trekking: stesso indice e stesso stage di tutti i verticali, con mappa
@@ -839,9 +828,7 @@ html.cb-cimabecco-v1 .cbv1-home .focusPhotoCard {
 }
 
 
-/* CimaBecco V1 · una grammatica tipografica su tutte le schede.
-   I CSS verticali legacy continuano a funzionare sotto ?design=classic;
-   qui cambiano soltanto i dossier dentro la shell condivisa. */
+/* CimaBecco V1 · grammatica tipografica condivisa dei dossier. */
 .cbv1-dossier-shell .cbv1-rail__body {
   font:500 clamp(15px,1.08vw,17px)/1.62 var(--cbv1-font-body);
   min-width:0;
@@ -947,7 +934,6 @@ html.cb-cimabecco-v1 .wordmark-text em{font:inherit;color:var(--accent);font-sty
 .cbv1-rail__categories .cb-browse-tabs>a,.cbv1-rail__categories .cb-browse-tabs>.is-upcoming{background:transparent;color:#668072;font:800 12px var(--body);position:relative;white-space:nowrap;flex:none;padding:0;border:0;border-radius:0}
 .cbv1-rail__categories .cb-browse-tabs>a.is-active{color:var(--ink);background:transparent}
 .cbv1-rail__categories .cb-browse-tabs>a.is-active:after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:var(--accent)}
-.cbv1-stage__mobile-brand{display:none}
 html.cb-cimabecco-v1 .cbv1-floating-nav-root{top:clamp(18px,2vw,29px);right:clamp(17px,2vw,30px)}
 html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-row{height:54px;min-height:54px;padding:0}
 html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right{gap:0}
@@ -980,27 +966,29 @@ html.cb-cimabecco-v1 .cbv1-unavailable{display:block;color:#afcbbb;padding:9px 0
 .cbv1-home .focusPhotoCard{text-decoration:none}
 @media(max-width:980px){.cbv1-rail__brand,.cbv1-rail__categories{padding-inline:23px}.cbv1-shell--balanced{grid-template-columns:minmax(0,46%) minmax(0,54%)}}
 @media(max-width:730px){
- .cbv1-stage__mobile-brand{position:absolute;display:block;z-index:25;top:23px;left:19px;background:#ffffffeb;padding:11px 9px;box-shadow:0 5px 16px #11372f2b}
- .cbv1-stage__mobile-brand .wordmark-text{font-size:23px}
- .cbv1-stage__mobile-brand .brandShape,.cbv1-stage__mobile-brand .brandShape svg{width:25px;height:25px}
- .cbv1-rail__categories{height:54px;padding-inline:19px;box-shadow:0 4px 14px #143d2b13}
- .cbv1-rail__body{padding:23px 21px 45px}
+ .cbv1-rail__categories{height:54px;padding-inline:var(--cbv1-gutter);box-shadow:none}
+ .cbv1-rail__body{padding:23px var(--cbv1-gutter) 45px}
  .cbv1-index__description{font-size:17px;margin-bottom:24px}
- html.cb-cimabecco-v1 .cbv1-floating-nav-root{top:23px;right:16px;max-width:calc(100% - 190px)}
- html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-row{height:43px;min-height:43px}
- html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger{min-height:43px;font-size:11px;padding-inline:12px}
- html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right>.site-header-cta:not(.cb-explore-trigger){display:none}
+ /* One persistent mobile bar. Account and other actions are inside Esplora. */
+ html.cb-cimabecco-v1 .cbv1-floating-nav-root{top:0;left:0;right:0;width:100%;max-width:none;padding-top:env(safe-area-inset-top,0px);background:white;z-index:980}
+ html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header.cbv1-header--floating{display:block;width:100%;max-width:none;min-height:var(--cbv1-mobile-header);background:white;color:var(--ink);border-bottom:1px solid var(--line);box-shadow:none}
+ html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-row{display:flex;justify-content:space-between;width:100%;height:var(--cbv1-mobile-header);min-height:var(--cbv1-mobile-header);padding:0 12px;gap:8px}
+ .cbv1-mobile-brand{display:flex;min-width:0}
+ .cbv1-mobile-brand .wordmark{gap:5px}
+ .cbv1-mobile-brand .wordmark-text{font-size:clamp(18px,5.2vw,24px)}
+ .cbv1-mobile-brand .brandShape,.cbv1-mobile-brand .brandShape svg{width:27px;height:27px}
+ html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger{min-height:44px;font-size:12px;padding:0 12px;background:var(--cbv1-green);color:white}
+ html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right>.account,html.cb-cimabecco-v1 .cbv1-floating-nav-root .cbv1-floating-divider{display:none}
  html.cb-cimabecco-v1 .megaGroups{grid-template-columns:1fr;gap:25px}
  .cbv1-home .sideNav{padding-inline:19px;height:54px;gap:14px}
  .cbv1-home .editorialHero{font-size:clamp(47px,12vw,70px);overflow-wrap:anywhere}
  .cbv1-home .lead{font-size:17px}
- .cbv1-home #mapTopBar{top:77px;left:14px;right:14px}
+ .cbv1-home #mapTopBar{top:60px;left:14px;right:14px}
  .cbv1-home .mapEyebrow,.cbv1-home .cameraHint{display:none}
  .cbv1-home #mapBottom{bottom:28px;left:10px;right:10px;justify-content:flex-end}
  .cbv1-home #weatherChip{min-width:0;max-width:185px;padding:7px;gap:5px}
  .cbv1-home .miniLegend{bottom:8px;left:10px;font-size:9px}
 }
-@media(max-width:390px){html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right>.account,html.cb-cimabecco-v1 .cbv1-floating-nav-root .cbv1-floating-divider{display:none}.cbv1-stage__mobile-brand{left:12px}}
 
 /* Demo 00 — title, description, filters, results share the same scroller. */
 .cbv1-index > .cbv1-rail__filters{padding:15px 0 19px;margin:0 0 24px;border-bottom:1px solid var(--cbv1-line);z-index:auto}
@@ -1011,8 +999,8 @@ html.cb-cimabecco-v1 .cbv1-unavailable{display:block;color:#afcbbb;padding:9px 0
 .cbv1-floating-nav-root .account-btn{border:0;border-radius:0;box-shadow:none;background:transparent;color:inherit;min-height:43px}
 html.cb-cimabecco-v1 .exploreOverlay .cbv1-global-search{position:relative;max-width:640px;margin:0 0 40px;color:var(--cbv1-green)}
 html.cb-cimabecco-v1 .exploreOverlay .cbv1-global-search .searchbar{width:100%;max-width:none}
-@media(max-width:730px){.cbv1-index > .cbv1-rail__filters{padding-inline:0}.cbv1-floating-nav-root .account-btn{min-height:43px}.cbv1-stage__mobile-brand .wordmark{gap:4px}}
-@media(max-width:375px){.cbv1-rail__body{padding:20px 17px 42px}.cbv1-index__title{font-size:clamp(44px,11.2vw,58px)}}
+@media(max-width:730px){.cbv1-index > .cbv1-rail__filters{padding-inline:0}}
+@media(max-width:375px){.cbv1-shell{--cbv1-gutter:17px}.cbv1-rail__body{padding-block:20px 42px}.cbv1-index__title{font-size:clamp(44px,11.2vw,58px)}}
 
 /* Demo 00 — one geographic/editorial hero and shared dossier primitives. */
 .cbv1-dossier__header{min-width:0}
@@ -1023,14 +1011,10 @@ html.cb-cimabecco-v1 .exploreOverlay .cbv1-global-search .searchbar{width:100%;m
 .cbv1-dossier__media :is(.cb-location-hero-media,.cb-refuge-hero-media){margin:0;width:100%;min-width:0;order:0}
 .cbv1-dossier__media :is(.cb-location-hero-media,.cb-refuge-hero-media) figcaption{padding:0}
 .cbv1-dossier__media img{max-width:100%}
-html.cb-cimabecco-v1 .cbv1-metrics.cb-detail-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:21px 0}
-html.cb-cimabecco-v1 .cbv1-metric.cb-detail-metric{min-width:0}
-html.cb-cimabecco-v1 .cbv1-metric.cb-detail-metric strong{font:900 clamp(21px,1.9vw,31px)/1.1 var(--head);letter-spacing:-.065em;display:block;overflow-wrap:anywhere}
-html.cb-cimabecco-v1 .cbv1-metric.cb-detail-metric span{display:block;font:600 12px/1.3 var(--body);margin-top:7px;color:#708879}
 html.cb-cimabecco-v1 .cbv1-metrics.cb-detail-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr));gap:15px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:21px 0;margin:20px 0;background:none;box-shadow:none;border-radius:0}
 html.cb-cimabecco-v1 .cbv1-metrics .cbv1-metric.cb-detail-metric{min-width:0;border:0;padding:0;margin:0;background:none;box-shadow:none;border-radius:0}
 html.cb-cimabecco-v1 .cbv1-metrics .cbv1-metric strong{display:block;color:var(--ink);font:900 clamp(21px,2.2vw,34px)/1.08 var(--head);letter-spacing:-.05em;overflow-wrap:anywhere}
-html.cb-cimabecco-v1 .cbv1-metrics .cbv1-metric span{display:block;font:750 11px/1.35 var(--body);color:var(--muted)}
+html.cb-cimabecco-v1 .cbv1-metrics .cbv1-metric span{display:block;font:750 11px/1.35 var(--body);color:var(--muted);margin-top:7px}
 html.cb-cimabecco-v1 .cbv1-facts.cb-detail-facts{display:block;margin:16px 0;background:none}
 html.cb-cimabecco-v1 .cbv1-facts.cb-detail-facts>div{display:flex;justify-content:space-between;align-items:start;gap:15px;padding:12px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none;font:500 14px/1.5 var(--body)}
 html.cb-cimabecco-v1 .cbv1-facts.cb-detail-facts dt{color:var(--muted);font:inherit}
@@ -1073,7 +1057,7 @@ html.cb-cimabecco-v1 .cbv1-venue-overlay .venue-detail-side{display:block;positi
 /* Dossier navigation: full-width search in the fullscreen overlay and one scroll. */
 .cbv1-global-search .home-search,.cbv1-global-search .header-search{width:100%;max-width:none;min-width:0}
 .cbv1-global-search .home-search-field{min-width:0}
-@media(max-width:730px){.cbv1-rail__categories{scroll-margin-top:0}.cbv1-dossier-shell [id]{scroll-margin-top:68px}}
+@media(max-width:730px){.cbv1-dossier-shell [id]{scroll-margin-top:calc(var(--cbv1-mobile-header) + env(safe-area-inset-top,0px) + 10px)}}
 
 /* One canonical account entry point, including the demo's compact mobile navigation.
    The original modal layer must remain above the portal-based floating menu. */

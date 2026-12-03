@@ -13,7 +13,7 @@
 | `OrganizationTemplate` | 50/50 | mappa sede/foto a tutta altezza | identità e feed prima dei dati operativi |
 | `ProfileTemplate` | 50/50 | copertina → GPX al hover/focus/tap → copertina all'uscita | avatar, attività, grafici, progressi, privacy |
 | `EditorWizard` | shell condivisa | foto-topo/map/selector coerente con scheda | cinque step con controllo bozza/versioni |
-- Stage desktop: `height:100dvh`; mobile prima dello scroll, altezza compatta, categorie/filtri sempre nel contenuto a sinistra/sotto; *non* scroll annidati su mobile.
+- Stage desktop: `height:100dvh`; mobile mappa prima dei contenuti, altezza iniziale 62dvh ed espansione fino alla viewport disponibile sotto la navbar. Una barra fissa con logo ed Esplora; categorie e filtri nel flusso naturale, senza secondo menu flottante. Gli indici sentieri/cime riusano il comando nativo MapView; le foto-topo scrollabili non vengono tagliate.
 - Floating navigation nell'angolo alto destro dello stage: **riuso dell'Esplora fullscreen esistente**, account quando disponibile. Non coprire tooltip, marker o layer interattivi; overlay con focus management.
 - Una singola origine `EXPLORE_CATEGORIES` e `homeHref`. La categoria non decide shell o stili. URL già pubblicate invarianti.
 

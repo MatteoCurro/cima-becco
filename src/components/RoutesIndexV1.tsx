@@ -46,6 +46,7 @@ export function RoutesIndexV1({
   useEffect(()=>setLimit(18),[bounds,ranking,savedOnly]);
   return <AtlasShell
     layout="index"
+    expandStage={false}
     className={expanded?'cbv1-route-shell is-expanded':'cbv1-route-shell'}
     brand={<V1Brand/>}
     categories={<V1Categories active="routes"/>}

@@ -57,7 +57,7 @@ export function SiteHeader({ center = <SiteSearch />, sticky = false, floating =
   return (
     <header ref={headerRef} className={`site-header${sticky ? ' sticky' : ''}${floating ? ' cbv1-header--floating' : ''}`}>
       <div className="site-header-row">
-        {!floating && <div className="site-header-left"><Wordmark /></div>}
+        <div className={`site-header-left${floating ? ' cbv1-mobile-brand' : ''}`}><Wordmark /></div>
         <div className="site-header-center">{center}</div>
         <div className="site-header-right">
           {floating&&COMMUNITY_ACCOUNTS_READY&&<AccountMenu labelled/>}

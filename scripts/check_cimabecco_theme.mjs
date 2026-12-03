@@ -13,7 +13,7 @@ for(const name of ['src/terraFormaOriginalScoped.css','src/terraFormaIntegration
 for(const token of ['--cbv1-font-display:', '--cbv1-font-body:', '--cbv1-green:', '--cbv1-pink:']) {
   if(theme.split(token).length!==2) throw Error('Token must be declared once: '+token);
 }
-for(const token of ['.cbv1-shell--balanced','.cbv1-dossier-shell','.cbv1-index__title','.cbv1-profile__stage','cbv1-home-text-in','prefers-reduced-motion','.cbv1-stage__mobile-brand','.cbv1-home-map']) {
+for(const token of ['.cbv1-shell--balanced','.cbv1-dossier-shell','.cbv1-index__title','.cbv1-profile__stage','cbv1-home-text-in','prefers-reduced-motion','.cbv1-mobile-brand','.cbv1-home-map']) {
   if(!theme.includes(token)) throw Error('Missing canonical rule: '+token);
 }
 if(theme.includes('cb-terra-forma')) throw Error('V1 depends on the historical root class');
