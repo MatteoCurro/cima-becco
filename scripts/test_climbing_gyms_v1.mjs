@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { gymPositionCredit, verifyClimbingGyms, writeClimbingGymPages } from './climbing_gyms_v1.mjs';
 
 const file = new URL('../public/data/atlas/climbing-gyms-v1.json',import.meta.url);
@@ -82,7 +84,59 @@ test('position sources remain distinct; ANNCSU requires a dated original snapsho
 
 test('verified launch guarantees reviewed coverage and preserves distinct map attribution', () => {
   const gyms=verifyClimbingGyms(fixture);
-  assert.ok(gyms.length>=230);
+  assert.ok(gyms.length>=255);
   assert.ok(gyms.filter(g=>g.position?.provider==='anncsu').length>=91);
   assert.ok(gyms.filter(g=>g.position&&g.position.provider!=='anncsu').length>=4);
+});
+
+test('admission prices are optional, source-checked, expressed in cents and rendered without inventing media', () => {
+  const copy = structuredClone(fixture);
+  const gym = copy.gyms.find(g => g.slug === 'salewa-cube-bolzano-sud');
+  const source = gym.sources[0];
+  gym.admissionPrices = {currency:'EUR',checkedOn:'2026-12-03',source,options:[
+    {type:'single',label:'Ingresso intero',amountCents:1250},
+    {type:'child',label:'Bambini',amountCents:0,notes:'Solo nella fascia dichiarata'},
+  ]};
+  gym.media.push({kind:'logo',url:'https://example.test/logo.png',source:'https://example.test/provenienza',author:'Logo test',
+    license:'CC BY 4.0',licenseUrl:'https://creativecommons.org/licenses/by/4.0/',subjectVerified:true,reuseAllowed:true});
+  assert.doesNotThrow(()=>verifyClimbingGyms(copy));
+  for (const patch of [
+    {source:'https://example.test/senza-fonte'}, {currency:'USD'}, {checkedOn:'2026-02-31'}, {options:[]},
+    {options:[{type:'single',label:'Ingresso',amountCents:12.5}]},
+    {options:[{type:'single',label:'Ingresso',amountCents:-10}]},
+    {options:[{type:'unknown',label:'Ingresso',amountCents:1250}]},
+  ]) {
+    const bad=structuredClone(copy);
+    const row=bad.gyms.find(g=>g.id===gym.id);
+    row.admissionPrices={...row.admissionPrices,...patch};
+    assert.throws(()=>verifyClimbingGyms(bad),/tariffe/);
+  }
+  const temp=mkdtempSync(join(tmpdir(),'cima-gym-admission-'));
+  try {
+    const path=join(temp,'data.json');
+    writeFileSync(path,JSON.stringify(copy));
+    const pages=[];
+    writeClimbingGymPages({file:path,site:'https://example.test',page:x=>pages.push(x),
+      escape:s=>String(s),crumbs:()=>''});
+    const result=pages.find(p=>p.path==='palestre/'+gym.slug+'/');
+    assert.match(result.body,/Logo di Salewa/);
+    assert.equal(result.image,gym.media.find(m=>m.kind==='photo').url);
+    assert.match(result.body,/Ingresso intero: 12,50\s*€/);
+    assert.match(result.body,/Bambini: 0,00\s*€/);
+    assert.match(result.body,/Tariffe ufficiali/);
+    const other=pages.find(p=>p.path==='palestre/arena-boulder-arco/');
+    if (!copy.gyms.find(g=>g.slug==='arena-boulder-arco').admissionPrices) assert.doesNotMatch(other.body,/Ingressi e prezzi/);
+    assert.ok(pages.every(p=>!p.body.includes('openstreetmap.org/search?')&&!p.body.includes('openstreetmap.org/?mlat=')));
+    assert.ok(pages.every(p=>p.noindex));
+  } finally { rmSync(temp,{recursive:true,force:true}); }
+});
+
+test('MoveLab retains old public permalink and typed official price data',()=>{
+  const moving=verifyClimbingGyms(fixture).find(g=>g.id==='it-gym-0075');
+  assert.equal(moving.slug,'sportler-climbing-center-silea');
+  assert.equal(moving.name,'MoveLab Climbing');
+  assert.equal(moving.position.license,'ODbL');
+  assert.deepEqual(moving.admissionPrices.options.find(o=>o.label==='Giornaliero adulti'),
+    {type:'single',label:'Giornaliero adulti',amountCents:1600});
+  assert.equal(moving.admissionPrices.source,'https://movelab-climbing.it/');
 });
