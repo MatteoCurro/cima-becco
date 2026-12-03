@@ -4,6 +4,7 @@ import { COMMUNITY_ACCOUNTS_READY } from '../lib/communityAccess';
 import { homeHref } from '../lib/navigation';
 import { adminQueues, assign, isOrganizationAdmin, lookupAccount, reviewClaim, revoke, roleLabel, targetKey, type AssignmentRole, type ExactAccount } from '../lib/organizationClaims';
 import { AuthModal } from './AuthModal';
+import { OrganizationEditorialCms } from './OrganizationEditorialCms';
 import './organizationClaims.css';
 
 type Queues = Awaited<ReturnType<typeof adminQueues>>;
@@ -28,8 +29,14 @@ function AdminSession() {
       .catch(()=>{if(current)setView('error');});
     return ()=>{current=false;};
   },[]);
-  if(view==='ready')return <AdminQueues />;
+  if(view==='ready')return <AdminWorkspace />;
   return <p role="status">{view==='loading'?'Verifica dei permessi…':view==='denied'?'Accesso riservato agli amministratori.':'Impossibile verificare i permessi. Nessun dato amministrativo è stato caricato.'}</p>;
+}
+
+function AdminWorkspace() {
+  const [section,setSection]=useState<'claims'|'editorial'>('claims');
+  return <><nav aria-label="Aree amministrative"><button type="button" aria-pressed={section==='claims'} onClick={()=>setSection('claims')}>Richieste di gestione</button> <button type="button" aria-pressed={section==='editorial'} onClick={()=>setSection('editorial')}>Editor dei contenuti</button></nav>
+    {section==='claims'?<AdminQueues />:<OrganizationEditorialCms />}</>;
 }
 
 function AdminQueues() {
