@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "source": "Provincia autonoma di Trento · Tracciati alpini",
+  "sourceDownloadUrl": "https://siatservices.provincia.tn.it/idt/vector/p_TN_f3547bc8-bf1e-4731-85d2-2084d1f4ba07.zip",
+  "sourceMetadataUrl": "https://geodati.gov.it/geoportale/visualizzazione-metadati/scheda-metadati?metadataid=p_TN%3Af3547bc8-bf1e-4731-85d2-2084d1f4ba07",
+  "archiveBytes": 22630310,
+  "archiveSha256": "cfc8534ec739371e4512d98bb3c9d82a9e98fbbab5ef0475399795d60e1698f8",
+  "revision": "2026-06-04",
+  "accuracyM": 50,
+  "crs": "EPSG:25832",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "records": [
+    {
+      "number": "O431B",
+      "objectId": 39372,
+      "classId": "tur006_O431B",
+      "sourceName": "Via ferrata dei Colodri",
+      "grade": "EEA-PD",
+      "sourceStartLabel": "Prabi di Arco",
+      "sourceEndLabel": "Pressi Cima Colodri",
+      "targetId": "cb-ferrata-0014",
+      "targetSlugOrCandidate": "colodri-colt",
+      "targetDossierUrl": "https://www.cimabecco.it/ferrate/colodri-colt/",
+      "identityEvidenceUrl": "https://www.sat.tn.it/wp-content/uploads/2024/03/Prot.-SAT-n.-I02_28-del-26_03_2024.pdf",
+      "identityStage": "existing_G2_subject",
+      "sourceReference": {
+        "lng": 10.891344,
+        "lat": 45.927265,
+        "role": "official_route_reference_not_ferrata_entry"
+      }
+    },
+    {
+      "number": "F02",
+      "objectId": 39111,
+      "classId": "tur006_F02",
+      "sourceName": "Via ferrata \"Rino Pisetta\"",
+      "grade": "EEA",
+      "sourceStartLabel": "Sarche",
+      "sourceEndLabel": "Dain Picol",
+      "targetId": "cb-ferrata-0013",
+      "targetSlugOrCandidate": "rino-pisetta-dain-piccolo",
+      "targetDossierUrl": "https://www.cimabecco.it/ferrate/rino-pisetta-dain-piccolo/",
+      "identityEvidenceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-rino-pisetta-dain-piccolo_tour_23666080",
+      "identityStage": "existing_G2_subject",
+      "sourceReference": {
+        "lng": 10.951193,
+        "lat": 46.047417,
+        "role": "official_route_reference_not_ferrata_entry"
+      }
+    },
+    {
+      "number": "D02",
+      "objectId": 39097,
+      "classId": "tur006_D02",
+      "sourceName": "Via ferrata \"Che Guevara\"",
+      "grade": "EEA",
+      "sourceStartLabel": "Collungo Quota 250",
+      "sourceEndLabel": "Monte Casale - quota 1.632 m",
+      "targetId": "cb-ferrata-0011",
+      "targetSlugOrCandidate": "che-guevara-monte-casale",
+      "targetDossierUrl": "https://www.cimabecco.it/ferrate/che-guevara-monte-casale/",
+      "identityEvidenceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-che-guevara-monte-casale_tour_10877562",
+      "identityStage": "existing_G2_subject",
+      "sourceReference": {
+        "lng": 10.94384,
+        "lat": 46.026603,
+        "role": "official_route_reference_not_ferrata_entry"
+      }
+    },
+    {
+      "number": "O675",
+      "objectId": 40488,
+      "classId": "tur006_O675",
+      "sourceName": "Via ferrata di Montalbano  \"Ottorino Marangoni\"",
+      "grade": "EEA-MD",
+      "sourceStartLabel": "Montalbano",
+      "sourceEndLabel": "Zole",
+      "targetId": "cb-ferrata-0012",
+      "targetSlugOrCandidate": "ottorino-marangoni-monte-albano",
+      "targetDossierUrl": "https://www.cimabecco.it/ferrate/ottorino-marangoni-monte-albano/",
+      "identityEvidenceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-ottorino-marangoni-monte-albano_tour_28480400",
+      "identityStage": "existing_G2_subject",
+      "sourceReference": {
+        "lng": 10.979439,
+        "lat": 45.853783,
+        "role": "official_route_reference_not_ferrata_entry"
+      }
+    },
+    {
+      "number": "O404B",
+      "objectId": 40461,
+      "classId": "tur006_O404B",
+      "sourceName": "Via ferrata dell'amicizia",
+      "grade": "EEA-D",
+      "sourceStartLabel": "Baita dei VVFF",
+      "sourceEndLabel": "Versante E di Cima Rocchetta",
+      "targetId": "cb-ferrata-0015",
+      "targetSlugOrCandidate": "amicizia-cima-sat",
+      "targetDossierUrl": "https://www.cimabecco.it/ferrate/amicizia-cima-sat/",
+      "identityEvidenceUrl": "https://www.visittrentino.info/it/guida/tour/via-ferrata-dell-amicizia-cima-sat_tour_7395911",
+      "identityStage": "existing_G2_subject",
+      "sourceReference": {
+        "lng": 10.83785,
+        "lat": 45.886118,
+        "role": "official_route_reference_not_ferrata_entry"
+      }
+    },
+    {
+      "number": "O305C",
+      "objectId": 39531,
+      "classId": "tur006_O305C",
+      "sourceName": "Via ferrata delle Bocchette centrali",
+      "grade": "EEA-D",
+      "sourceStartLabel": "Versante O di Cima Molveno",
+      "sourceEndLabel": "Pressi Bocca di Brenta",
+      "targetId": "vieferrate:article:7ebaf04c3ad464c54ce5",
+      "targetSlugOrCandidate": "bocchette-centrali",
+      "targetDossierUrl": null,
+      "identityEvidenceUrl": "https://www.sat.tn.it/bocchette-centrali-prudenza-vedretta-sfulmini/",
+      "identityStage": "G0_candidate_no_permalink"
+    }
+  ]
+}
