@@ -80,9 +80,9 @@ test('position sources remain distinct; ANNCSU requires a dated original snapsho
   }
 });
 
-test('preview integrates all 29 verified civic addresses without replacing venue pins', () => {
+test('preview integrates all 28 verified civic addresses without replacing venue pins', () => {
   const gyms=verifyClimbingGyms(fixture);
-  assert.equal(gyms.length,126);
-  assert.equal(gyms.filter(g=>g.position?.provider==='anncsu').length,29);
+  assert.equal(gyms.length,213);
+  assert.equal(gyms.filter(g=>g.position?.provider==='anncsu').length,28);
   assert.equal(gyms.filter(g=>g.position&&g.position.provider!=='anncsu').length,4);
 });

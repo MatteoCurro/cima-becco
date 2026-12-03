@@ -7,7 +7,7 @@ const out=process.argv[2]??'gym-preview';
 const localData='data/atlas/climbing-gyms-v1.json';
 const raw=readFileSync(join('dist',localData),'utf8');
 const gyms=verifyClimbingGyms(JSON.parse(raw));
-assert.equal(gyms.length,126);
+assert.equal(gyms.length,213);
 function item(path,body) {
   const dst=join(out,path);
   mkdirSync(dirname(dst),{recursive:true});
