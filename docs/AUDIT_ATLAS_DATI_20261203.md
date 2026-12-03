@@ -1,0 +1,31 @@
+# Audit operativo dei cataloghi Atlas (3 dicembre 2026)
+
+Campionamento dei JSON reali del sito attorno alle 23:10 UTC, confrontati con [main 5458193c](https://github.com/MatteoCurro/cima-becco/commit/5458193cfd5dbd97d715ecdd070d0a238d4f756d) e il [deploy riuscito 47224267170](https://github.com/MatteoCurro/cima-becco/actions/runs/47224267170). Un endpoint HTTP 200 prova che i byte sono serviti, non che tutte le schede corrispondenti siano pubblicate/indicizzate. Salvo le eccezioni esplicite sotto, SHA-256 live e main coincide per gli artefatti confrontati. Esclusi CAI sezioni e Palestre, coperti separatamente.
+
+## Copertura osservata
+
+| Catalogo | Dati presenti in produzione | Vuoti e priorità prudenti |
+|---|---|---|
+| Sentieri | Manifest OSM: **40.737** record in 44/107 tasselli. Overlay SAT: **26** riferimenti verificati per relazione già presente, 3 riferimenti verificati senza relazione live e 9 in revisione. | La quantità indica relazioni OSM, non sicurezza/difficoltà verificata o itinerari editoriali unici. I 3 senza relazione vanno in una coda di riconciliazione, non creano automaticamente URL o geometrie. |
+| Cime | **86** dossier G2 GeoNames/Wikidata, tutti con punto, descrizione e almeno un elemento media. | Ampliamento solo con riscontro identità/punto e foto del soggetto; altitudine con fonte, nessuna affermazione di accessibilità o sicurezza dal punto. |
+| Rifugi | **779** nel catalogo dedicato: 376 G1 e 403 G0, 355 con media e 262 con descrizione non vuota. Nessuna certificazione di apertura implicita. | Il pilota OSM separato in `alpine-places.json` ha 356 rifugi, non sommarli ai 779. Tenere il gate di baseline e la verifica tipo separati da qualunque proposta qui. |
+| Bivacchi e ricoveri | **389**: 268 bivacchi e 121 ricoveri; 367 G1 e 22 G0, 317 con media. | Nessun orario, occupazione, acqua potabile o accesso presunti dal tipo di struttura. Il pilota OSM separato ha 147 bivacchi. |
+| Ferrate | Lotto ufficiale **17** dossier informativi G2, **zero** geometrie tecniche o stati di apertura verificati. Lotto storico **86** dossier G2 su 249 fonti (74 ferrate, 12 sentieri attrezzati). | Non sommare i lotti in un totale di itinerari unici senza crosswalk. Tenere distinti approccio, sezione attrezzata e giro completo; documenti storici non certificano la percorribilità. |
+| Falesie e vie | Catalogo noindex servito: **505** siti, **2.549** settori e **19.834** vie. Nei record base: 0 punti individuali delle vie; overlay separato a 41 punti documentati e 4 foto-topo approvate da controllare come strato, non coordinate per l'intero catalogo. | Il censimento distinto a **58** record G0 compare in main ma l'URL raw live del JSON ha dato **404**. Non equipararlo al catalogo noindex già servito e non pubblicare l'asset alla cieca; accertare prima packaging/decisione editoriale. |
+| Laghi | **2** dossier canonici G2, **11** profili identificati G1 noindex (7 solo punto, 4 contorni verificati, 3 foto P18 e 10 testi verificati). Censimento separato: **396** poligoni G0 regionali, 42 geometrie in attesa, 331 anteprime fonte attivabili. | I poligoni non sono laghi canonici deduplicati, non attestano rive accessibili, balneabilità o potabilità. Questa bozza aggiunge una sola foto G1 da fonte verificata, senza promuovere il lago a G2. |
+| Alte Vie / trekking | **29** progetti con documenti di tappa, **968** righe e **52** varianti documentate; archivio separato **707** record traccia/provenienza su 28 progetti. Nessun progetto con polilinea completa o stato operativo corrente verificati. | Un record in archivio non equivale a una tappa percorribile né a un GPX ufficiale riutilizzabile; riempire il collegamento tappa↔traccia solo dove ID, licenza e geometria coincidono. |
+| Comuni | **628** dossier G2 su entrambi gli snapshot, tutti con foto/media, testo e punto. Hash live diverso da main; il file progress live riporta 5.520 tentativi, main 5.600; entrambi 2.361 comuni distinti elaborati e 1.733 da rivedere. | I tentativi non sono pubblicazioni. Non dedurre copertura nazionale; prossima tranche privilegia corrispondenze ISTAT/DAIT + QID e licenze esatte, non rigenerare slug. |
+
+## Un arricchimento verificabile: foto del Lago di Braies G1
+
+Il record `lago-di-braies` esiste già con GeoNames `3216501`, Wikidata `Q445369` e contorno OSM verificato `relation/14517899`; non aveva foto nel G1. [La voce Q445369](https://www.wikidata.org/w/index.php?title=Q445369&oldid=2564170099) indica esattamente il file P18 [Pragser Wildsee Seekofel von Bucht.jpg](https://commons.wikimedia.org/wiki/File:Pragser_Wildsee_Seekofel_von_Bucht.jpg), opera di **STirol**, luglio 2007, concessa anche in [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). La [miniatura 1280 px](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Pragser_Wildsee_Seekofel_von_Bucht.jpg/1280px-Pragser_Wildsee_Seekofel_von_Bucht.jpg) era raggiungibile (200, image/jpeg); resta indicata come fotografia d'archivio. Attribuzione autore, licenza, file originale e metodo P18 conservati nei metadati per il registro centrale crediti.
+
+Il cambiamento è nel cache versionato Wikimedia e nell'output G1 che ne deriva: foto ammesse **3→4**, con stessi 11 profili, geometrie, fact, URL e noindex. L'originale non viene scaricato o modificato nel repository. Verificato con il publisher esatto di main e gli input pin: riproduce il baseline e, aggiunta solo la voce P18, genera uguale output salvo foto, flag foto e contatore. Nessun deploy o cambio di schedule. Il controllo completo del build/crediti rimane quello della suite G1.
+
+## Prossimo ordine per rischio e utilità
+
+1. **Laghi:** stessa verifica P18 su Misurina, Caldaro e Dobbiaco; mantenere G1 per elementi mancanti.
+2. **Sentieri e trekking:** lavorare solo dai riferimenti SAT già classificati e sulle identità di tappa; non inventare geometrie o inferire transitabilità da una sovrapposizione.
+3. **Rifugi e bivacchi:** mettere in coda i profili con fonte certa e informazione mancante; stato attuale soltanto con evidenza operatore, altrimenti «non verificato».
+4. **Ferrate/falesie:** crosswalk puntuali, dati tecnici e posizione attacco solo se esatti; tenere separati i livelli e le attribuzioni.
+5. **Cime e comuni:** misurare nuovi dossier G2 dopo controllo di licenze/fonti, escludendo omonimi e titoli duplicati.

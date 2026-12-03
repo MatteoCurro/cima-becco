@@ -4,7 +4,7 @@
     "profiles": 11,
     "withOsmGeometry": 4,
     "withVerifiedItwiki": 10,
-    "withVerifiedP18": 3
+    "withVerifiedP18": 4
   },
   "crossSourceWfsMerges": 0,
   "entities": [
@@ -1225,13 +1225,30 @@
           "value": "lago di Braies"
         }
       ],
-      "media": [],
+      "media": [
+        {
+          "author": "STirol",
+          "caption": "Il Lago di Braies e la Croda del Becco, luglio 2007.",
+          "descriptionText": "Fotografia d’archivio del Lago di Braies, vista dalla baia.",
+          "id": "wikimedia:Q445369:P18:6d5ff0ca621d",
+          "kind": "photo",
+          "licence": "CC BY-SA 3.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "retrievedAt": "2026-12-03T23:10:18+00:00",
+          "reuseAllowed": true,
+          "sourceId": "wikidata:Q445369:P18",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pragser_Wildsee_Seekofel_von_Bucht.jpg",
+          "subjectMethod": "verified_GeoNames_P1566_Wikidata_P625_P18",
+          "subjectVerified": true,
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Pragser_Wildsee_Seekofel_von_Bucht.jpg/1280px-Pragser_Wildsee_Seekofel_von_Bucht.jpg"
+        }
+      ],
       "name": "Lago di Bràies",
       "quality": {
         "gate": "G1",
         "hasVerifiedShoreline": true,
         "needsAreaGeometryReview": false,
-        "photoSourceVerified": false,
+        "photoSourceVerified": true,
         "seoIndexable": false,
         "sourcePointVerified": true,
         "textLicenseVerified": true,
