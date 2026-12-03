@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
-import { verifyClimbingGyms, writeClimbingGymPages } from './climbing_gyms_v1.mjs';
+import { gymPositionCredit, verifyClimbingGyms, writeClimbingGymPages } from './climbing_gyms_v1.mjs';
 
 const file = new URL('../public/data/atlas/climbing-gyms-v1.json',import.meta.url);
 const fixture = JSON.parse(readFileSync(file,'utf8'));
@@ -14,7 +14,7 @@ test('public routes only for reviewed pilot, not for unverified candidates', () 
   assert.ok(gyms.length >= 10);
   assert.equal(pages.length,gyms.length+1);
   assert.ok(pages.every(p=>p.noindex));
-  assert.equal(pages.filter(p=>p.jsonLd.geo).length,gyms.filter(g=>g.position).length);
+  assert.equal(pages.filter(p=>p.jsonLd.geo).length,gyms.filter(g=>g.position && g.position.provider !== 'anncsu').length);
   const photoPages=pages.filter(p=>p.image);
   assert.equal(photoPages.length,1);
   assert.equal(photoPages[0].path,'palestre/salewa-cube-bolzano-sud/');
@@ -55,4 +55,27 @@ test('explicit split shift is retained on a published draft dossier',()=>{
   const pages=[];
   writeClimbingGymPages({file,site:'https://example.com',page:x=>pages.push(x),escape:s=>String(s),crumbs:()=>''});
   assert.match(pages.find(p=>p.path==='palestre/lacrux-climbing-siderno/').body,/Sabato: 10:00–13:00 · 17:00–20:00/);
+});
+
+test('position sources remain distinct; ANNCSU requires a dated original snapshot and civic ID', () => {
+  const copy = structuredClone(fixture);
+  const position = {
+    lat: 45.4056962, lng: 11.0215392, provider: 'anncsu', precision: 'address',
+    release: '2026-11-02', source: 'https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json',
+    accessId: '12345', surveyMethod: 4, license: 'CC BY 4.0',
+  };
+  copy.gyms[0].position = position;
+  assert.doesNotThrow(() => verifyClimbingGyms(copy));
+  assert.match(gymPositionCredit(position), /Posizione del civico/);
+  assert.match(gymPositionCredit(position), /ANNCSU/);
+  assert.match(gymPositionCredit(position), /creativecommons\.org\/licenses\/by\/4\.0/);
+  assert.doesNotMatch(gymPositionCredit(position), /OpenStreetMap/);
+  assert.match(gymPositionCredit(fixture.gyms.find(g => g.position).position), /OpenStreetMap/);
+  for (const patch of [
+    {release: '2026-09-15'}, {provider:'google'}, {source:'https://example.com/any'},
+    {license:'ODbL'}, {precision:'entrance'}, {accessId:''}, {surveyMethod:6}, {lat:12,lng:43},
+  ]) {
+    copy.gyms[0].position = {...position,...patch};
+    assert.throws(() => verifyClimbingGyms(copy), /posizione/);
+  }
 });

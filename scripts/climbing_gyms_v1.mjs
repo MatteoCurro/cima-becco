@@ -10,6 +10,32 @@ const https = (value) => {
   catch { return false; }
 };
 
+const ANNCSU_LICENSE = 'https://creativecommons.org/licenses/by/4.0/';
+const ANNCSU_OPEN_DATA = 'https://www.anncsu.gov.it/it/consultazione-dellarchivio/open-data/';
+const anncsuRelease = /^https:\/\/github\.com\/anncsu-open\/anncsu-viewer\/blob\/[a-f0-9]{40}\/data\/rilasci\/(\d{4}-\d{2}-\d{2})\/\1\.json$/;
+
+function validPosition(p) {
+  if (!p || !Number.isFinite(p.lat) || !Number.isFinite(p.lng) ||
+    p.lat < 35 || p.lat > 48 || p.lng < 6 || p.lng > 19) return false;
+  if (p.provider === 'anncsu') {
+    // Church/school/complex civic access can differ from the actual gym entrance.
+    return p.precision === 'address' && p.license === 'CC BY 4.0' &&
+      typeof p.release === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(p.release) &&
+      typeof p.source === 'string' && anncsuRelease.exec(p.source)?.[1] === p.release &&
+      typeof p.accessId === 'string' && /^[1-9]\d{0,14}$/.test(p.accessId) &&
+      Number.isInteger(p.surveyMethod) && p.surveyMethod >= 1 && p.surveyMethod <= 5;
+  }
+  return (p.provider === undefined || p.provider === 'osm') && p.license === 'ODbL' &&
+    /^https:\/\/www\.openstreetmap\.org\/(?:node|way|relation)\/\d+$/.test(p.source);
+}
+
+export function gymPositionCredit(p) {
+  if (!p) return '';
+  if (p.provider === 'anncsu') return '<p>Posizione del civico: <a href="' + ANNCSU_OPEN_DATA +
+    '">ANNCSU (Agenzia delle Entrate / Istat)</a> · <a href="' + ANNCSU_LICENSE + '">CC BY 4.0</a>.</p>';
+  return '<p>Posizione: © <a href="https://www.openstreetmap.org/copyright">contributori OpenStreetMap</a>.</p>';
+}
+
 function validOpeningHours(schedule, sources) {
   if (!schedule || schedule.timezone !== 'Europe/Rome' || !/^\d{4}-\d{2}-\d{2}$/.test(schedule.checkedOn) ||
     !https(schedule.source) || !sources.includes(schedule.source) || !Array.isArray(schedule.week) || !schedule.week.length)
@@ -49,10 +75,7 @@ export function verifyClimbingGyms(value) {
     if (e.openingHours !== undefined && !validOpeningHours(e.openingHours,e.sources))
       invalid('orari pubblici non validi o senza fonte');
     const p = e.position;
-    if (p !== null && (!p || !Number.isFinite(p.lat) || !Number.isFinite(p.lng) ||
-      p.lat < 35 || p.lat > 48 || p.lng < 6 || p.lng > 19 ||
-      !/^https:\/\/www\.openstreetmap\.org\/(?:node|way|relation)\/\d+$/.test(p.source) || p.license !== 'ODbL'))
-      invalid('posizione senza fonte cartografica verificabile');
+    if (p !== null && !validPosition(p)) invalid('posizione senza fonte cartografica verificabile');
     const h = e.height;
     if (h !== null && (!h || !Number.isFinite(h.metres) || h.metres <= 0 ||
       !['wall','tower','boulder'].includes(h.kind) || !e.sources.includes(h.source)))
@@ -89,7 +112,7 @@ export function writeClimbingGymPages({file,site,page,escape,crumbs}) {
         url:index+e.slug+'/',sameAs:e.sources[0],
         address:{'@type':'PostalAddress',streetAddress:e.address,addressLocality:e.city,addressRegion:e.region,addressCountry:'IT'},
         ...(e.phone?{telephone:e.phone}:{}),
-        ...(e.position?{geo:{'@type':'GeoCoordinates',latitude:e.position.lat,longitude:e.position.lng}}:{})},
+        ...(e.position && e.position.provider !== 'anncsu'?{geo:{'@type':'GeoCoordinates',latitude:e.position.lat,longitude:e.position.lng}}:{})},
       body:crumbs([['Palestre',index],[e.name,null]])+'<h1>'+escape(e.name)+'</h1>'+
         (photo?'<figure><img src="'+escape(photo.url)+'" alt="'+escape(e.name)+'" loading="lazy"><figcaption>'+
           (photo.caption?escape(photo.caption)+' · ':'')+'<a href="'+escape(photo.source)+'">'+escape(photo.author)+
@@ -98,7 +121,7 @@ export function writeClimbingGymPages({file,site,page,escape,crumbs}) {
         escape(e.disciplines.map(k => LABELS[k]).join(' · '))+'</p>'+
         '<p><a href="'+escape(e.sources[0])+'" rel="noopener noreferrer">Sito ufficiale</a></p>'+
         openingHtml+
-        (e.position?'<p>Posizione: © <a href="https://www.openstreetmap.org/copyright">contributori OpenStreetMap</a>.</p>':''),
+        gymPositionCredit(e.position),
     });
   }
 }
