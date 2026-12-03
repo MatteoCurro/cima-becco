@@ -1,0 +1,38 @@
+name: Validate CMS revisions and private media gate
+on:
+  pull_request:
+    paths:
+      - 'supabase/migrations/*_cima_cms_editorial_v1.sql'
+      - 'supabase/migrations/*_cima_cms_media_v1.sql'
+      - 'supabase/migrations/*_cima_cms_proposals_v1.sql'
+      - 'tests/sql/cima_cms_*'
+      - '.github/workflows/test-cms-rls.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-cms:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    services:
+      db:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: local-ci-only
+        options: >-
+          --health-cmd pg_isready --health-interval 5s
+          --health-timeout 4s --health-retries 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify append-only history, auth gate and safe projection in PostgreSQL
+        env:
+          DB_CONTAINER: ${{ job.services.db.id }}
+        run: |
+          set -euo pipefail
+          db() { docker exec -i "$DB_CONTAINER" psql -X -U postgres -v ON_ERROR_STOP=1; }
+          db < tests/sql/cima_org_ci_bootstrap.sql
+          db < supabase/migrations/20261203210600_cima_org_access_v1.sql
+          db < supabase/migrations/20261203210700_cima_cms_editorial_v1.sql
+          db < supabase/migrations/20261203210701_cima_cms_media_v1.sql
+          db < supabase/migrations/20261203210702_cima_cms_proposals_v1.sql
+          db < tests/sql/cima_cms_permissions_smoke.sql
