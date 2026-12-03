@@ -51,7 +51,12 @@
 .cbv1-filters.cb-ferrata-index-controls .cb-ferrata-filters--v1 {
   display:grid; grid-template-columns:minmax(0,1fr); gap:8px;
 }
-.cb-ferrata-index-controls .cb-ferrata-filters--v1 label { min-width:0; overflow-wrap:anywhere; }
+.cb-ferrata-index-controls .cb-ferrata-filters--v1 label {
+  min-width:0; overflow-wrap:anywhere; align-content:start;
+}
+.cb-ferrata-index-controls .cb-ferrata-filters--v1 :is(input,select) {
+  box-sizing:border-box; height:44px; margin:0;
+}
 .cb-ferrata-index-controls .cb-ferrata-osm-source-toggle {
   margin:0; width:100%; min-height:44px; border-radius:0;
   border:1px solid var(--cbv1-green); background:transparent; color:var(--cbv1-green);
