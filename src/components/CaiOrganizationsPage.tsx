@@ -1,3 +1,4 @@
+import { OrganizationProposalPanel } from './OrganizationProposalPanel';
 import { OrganizationClaimPanel } from './OrganizationClaimPanel';
 import { useEffect, useMemo, useState } from 'react';
 import { SiteFooter, SiteHeader } from './SiteChrome';
@@ -203,6 +204,7 @@ function ProfileV1({ organization }: { organization: CaiOrganization }) {
         <a key={link.url + link.name} href={link.url} rel="noopener noreferrer" target="_blank">{link.name} ↗</a>)}</div>
       <p>La data di una notizia non certifica l'apertura delle iscrizioni o lo svolgimento di un evento.</p>
       <OrganizationClaimPanel kind="cai" atlasId={organization.organizationId} />
+      <OrganizationProposalPanel kind="cai" atlasId={organization.organizationId} />
     </>}
   />;
 }
