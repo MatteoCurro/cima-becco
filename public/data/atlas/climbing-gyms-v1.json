@@ -24,7 +24,7 @@
         "top-rope",
         "speed"
       ],
-      "description": "Centro con pareti sportive per corda, autoassicuratori e tre spazi dedicati al boulder.",
+      "description": "King Rock è una palestra di arrampicata a Verona con vie a corda, autoassicuratori e tre sale boulder. In una delle sale i muri arrivano a 4,5 metri.",
       "height": {
         "metres": 4.5,
         "kind": "boulder",
@@ -50,7 +50,7 @@
       "disciplines": [
         "boulder"
       ],
-      "description": "Palestra con muri boulder, zone di allenamento e corsi per bambini e adulti.",
+      "description": "Al B-Side di Torino si pratica boulder in via Amedeo Ravina. Oltre ai muri per i blocchi ci sono una zona di allenamento e corsi per adulti e bambini.",
       "height": null,
       "position": {
         "lat": 45.07747,
@@ -77,7 +77,7 @@
         "lead",
         "speed"
       ],
-      "description": "Struttura indoor con pareti per lead e speed e corsi per bambini e adulti.",
+      "description": "Il Centro Arrampicata Torino, in via Paolo Braccini, ha pareti indoor fino a 18 metri per lead e speed. Organizza corsi per adulti e bambini.",
       "height": {
         "metres": 18,
         "kind": "wall",
@@ -104,7 +104,7 @@
       "disciplines": [
         "boulder"
       ],
-      "description": "Due piani dedicati al boulder con aree di allenamento e pareti di diverse inclinazioni.",
+      "description": "Il BoulderBar di Torino è una palestra su due piani dedicata al boulder. Le pareti, alte fino a 4,5 metri, offrono inclinazioni diverse e spazi per allenarsi.",
       "height": {
         "metres": 4.5,
         "kind": "boulder",
@@ -130,7 +130,7 @@
       "disciplines": [
         "boulder"
       ],
-      "description": "Sala boulder con un'area di allenamento, board e spazio dedicato ai più piccoli.",
+      "description": "Arena Boulder è una palestra di boulder ad Arco, in via Aldo Moro. La sala comprende una board per l’allenamento e uno spazio dedicato ai più piccoli.",
       "height": null,
       "position": {
         "lat": 45.90637,
@@ -157,7 +157,7 @@
       "disciplines": [
         "climbing"
       ],
-      "description": "Centro di arrampicata sportiva; il gestore propone anche attività introduttive per le scuole.",
+      "description": "Urban Wall è un centro di arrampicata sportiva a Pero, vicino a Milano. Nella sede di via Gramsci si svolgono anche attività introduttive per le scuole.",
       "height": null,
       "position": {
         "lat": 45.51125,
@@ -184,7 +184,7 @@
       "disciplines": [
         "lead"
       ],
-      "description": "Palestra di arrampicata sportiva in zona Soffiano, con corsi base e corsi lead.",
+      "description": "Stone Monkey è una palestra di arrampicata sportiva nel quartiere Soffiano, a Firenze. Propone corsi base e corsi di lead per imparare a scalare da primi.",
       "height": null,
       "position": null,
       "media": [],
@@ -206,7 +206,7 @@
       "disciplines": [
         "boulder"
       ],
-      "description": "Sala boulder su due piani, con blocchi di diverse difficoltà e stili.",
+      "description": "Intellighenzia Project è una palestra boulder a Padova, in corso Tre Venezie. La sala si sviluppa su due piani, con blocchi di stili diversi su muri alti fino a 4,5 metri.",
       "height": {
         "metres": 4.5,
         "kind": "boulder",
@@ -232,7 +232,7 @@
       "disciplines": [
         "boulder"
       ],
-      "description": "Palestra e scuola di arrampicata con una sala boulder e percorsi introduttivi.",
+      "description": "Gravità Zero è una palestra e scuola di arrampicata in via Alle Cave, a Trieste. Ha una sala boulder e propone percorsi introduttivi per chi comincia.",
       "height": null,
       "position": null,
       "media": [],
@@ -254,7 +254,7 @@
       "disciplines": [
         "climbing"
       ],
-      "description": "Struttura di arrampicata con corsi e attività dedicate anche ai bambini.",
+      "description": "Rock It Climbing è una palestra di arrampicata in via Biordo Michelotti, a Roma. Organizza corsi e propone attività di arrampicata anche per bambini.",
       "height": null,
       "position": null,
       "media": [],
@@ -277,7 +277,7 @@
         "boulder",
         "lead"
       ],
-      "description": "Area boulder, circuiti di allenamento e torre esterna con vie di arrampicata a corda.",
+      "description": "Star Wall Climbing Park, in via Edoardo Maragliano a Roma, abbina un’area boulder e circuiti di allenamento a una torre esterna di 12 metri per le vie a corda.",
       "height": {
         "metres": 12,
         "kind": "tower",
@@ -303,7 +303,7 @@
       "disciplines": [
         "boulder"
       ],
-      "description": "Sala boulder indoor con attività per chi vuole iniziare e per arrampicatori più esperti.",
+      "description": "ScalArt è una sala boulder indoor in via Sampolo, a Palermo. Propone corsi per adulti e formula Open per chi preferisce arrampicare in autonomia.",
       "height": null,
       "position": null,
       "media": [],
@@ -326,7 +326,7 @@
         "boulder",
         "climbing"
       ],
-      "description": "Struttura di arrampicata nel parco dei Giardini Pubblici, con boulder, parete e allenamento.",
+      "description": "S’Avanzada Climbing si trova ai Giardini Pubblici di Cagliari, in largo Giuseppe Dessì. La struttura comprende una parete di arrampicata, boulder e spazi per allenarsi.",
       "height": null,
       "position": null,
       "media": [],
@@ -347,7 +347,7 @@
       "disciplines": [
         "boulder"
       ],
-      "description": "A Quarto, la Demon Rock Wall del Palaroccia propone blocchi, campus board e allenamento. Il civico indica l’impianto sportivo, non la sede legale.",
+      "description": "Il Palaroccia Napoli ha la sua palestra boulder a Quarto, in via Viticella. La sala Demon Rock Wall offre blocchi e una campus board per l’allenamento.",
       "height": null,
       "position": null,
       "media": [],
@@ -368,7 +368,7 @@
       "disciplines": [
         "boulder"
       ],
-      "description": "Palestra e scuola di boulder a Pirri, con più zone di arrampicata, MoonBoard e allenamento a secco.",
+      "description": "Double Dyno è una palestra e scuola di boulder a Pirri, Cagliari. In via del Timo si trovano più aree di arrampicata, una MoonBoard e spazi per l’allenamento a secco.",
       "height": null,
       "position": null,
       "media": [],
@@ -416,7 +416,7 @@
         "lead",
         "boulder"
       ],
-      "description": "Palestra della sede centrale Salewa: aree per il lead e il boulder, con vie al coperto e all’aperto.",
+      "description": "Salewa Cube Bolzano Sud, in via Waltraud Gebert Deeg, ha pareti fino a 19 metri. In questa sede si praticano lead e boulder, con arrampicata al coperto e all’aperto.",
       "verifiedOn": "2026-12-03"
     },
     {
@@ -438,7 +438,7 @@
       "disciplines": [
         "boulder"
       ],
-      "description": "Palestra boulder nel WaltherPark, di fronte alla stazione ferroviaria. È distinta dall’impianto Salewa di Bolzano Sud.",
+      "description": "La sala Salewa Cube del WaltherPark è dedicata al boulder. Si trova in piazza Alto Adige, di fronte alla stazione di Bolzano, e propone anche corsi.",
       "verifiedOn": "2026-12-03"
     },
     {
@@ -462,7 +462,7 @@
         "lead",
         "speed"
       ],
-      "description": "Centro nel quartiere San Fermo con lead e boulder al coperto e una parete speed all’esterno.",
+      "description": "Salewa Cube Varese si trova in via Pergine, nel quartiere San Fermo. Offre lead e boulder al coperto e una parete speed all’esterno.",
       "verifiedOn": "2026-12-03"
     }
   ]
