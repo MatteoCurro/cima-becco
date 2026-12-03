@@ -71,17 +71,16 @@ test('blocked archival image gives a useful labelled fallback without losing cre
 });
 
 test('civic coordinates stay distinct from a venue entrance and their credit is correct', async ({page}) => {
-  await page.route('**/data/atlas/climbing-gyms-v1.json', async route => {
-    const response = await route.fetch();
-    const data = await response.json();
-    data.gyms.find((gym: { slug: string }) => gym.slug === 'double-dyno-cagliari').position =
-      {"lat":39.25323,"lng":9.11379,"provider":"anncsu","precision":"address","source":"https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json","license":"CC BY 4.0","release":"2026-11-02","accessId":"32537835","surveyMethod":4};
-    await route.fulfill({ response, json: data });
-  });
   await page.goto('/palestre/double-dyno-cagliari/');
   await expect(page.getByText('Civico, non ingresso della palestra',{exact:true})).toBeVisible();
   await expect(page.getByRole('link',{name:'CC BY 4.0',exact:true})).toHaveAttribute('href','https://creativecommons.org/licenses/by/4.0/');
   await expect(page.getByRole('link',{name:'Apri sulla mappa (OpenStreetMap)'})).toHaveAttribute('href',/openstreetmap\.org\/\?mlat=39\.25323&mlon=9\.11379/);
   await page.goto('/palestre/');
   await expect(page.getByRole('link',{name:'ANNCSU (Agenzia delle Entrate / Istat)'})).toBeVisible();
+});
+
+test('a dossier with no verified position keeps address directions without a pin', async ({page})=>{
+  await page.goto('/palestre/morgia-climbing-oratino/');
+  await expect(page.getByText('La posizione sulla mappa non è ancora verificata.',{exact:false})).toBeVisible();
+  await expect(page.getByRole('link',{name:'Cerca indirizzo su OpenStreetMap'})).toHaveAttribute('href',/openstreetmap\.org\/search\?query=/);
 });

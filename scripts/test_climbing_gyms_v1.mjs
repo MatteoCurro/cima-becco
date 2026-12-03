@@ -16,10 +16,10 @@ test('public routes only for reviewed pilot, not for unverified candidates', () 
   assert.ok(pages.every(p=>p.noindex));
   assert.equal(pages.filter(p=>p.jsonLd.geo).length,gyms.filter(g=>g.position && g.position.provider !== 'anncsu').length);
   const photoPages=pages.filter(p=>p.image);
-  assert.equal(photoPages.length,1);
-  assert.equal(photoPages[0].path,'palestre/salewa-cube-bolzano-sud/');
-  assert.match(photoPages[0].body,/Emilio2005/);
-  assert.match(photoPages[0].body,/creativecommons.org\/licenses\/by-sa\/3.0/);
+  assert.equal(photoPages.length,gyms.filter(g=>g.media.some(m=>m.kind==='photo')).length);
+  const salewa=photoPages.find(p=>p.path==='palestre/salewa-cube-bolzano-sud/');
+  assert.match(salewa.body,/Emilio2005/);
+  assert.match(salewa.body,/creativecommons.org\/licenses\/by-sa\/3.0/);
   assert.match(pages.find(p=>p.path==='palestre/palaroccia-quarto/').body,/Via Viticella 98, Quarto/);
 });
 
@@ -70,7 +70,7 @@ test('position sources remain distinct; ANNCSU requires a dated original snapsho
   assert.match(gymPositionCredit(position), /ANNCSU/);
   assert.match(gymPositionCredit(position), /creativecommons\.org\/licenses\/by\/4\.0/);
   assert.doesNotMatch(gymPositionCredit(position), /OpenStreetMap/);
-  assert.match(gymPositionCredit(fixture.gyms.find(g => g.position).position), /OpenStreetMap/);
+  assert.match(gymPositionCredit(fixture.gyms.find(g => g.position && g.position.provider !== 'anncsu').position), /OpenStreetMap/);
   for (const patch of [
     {release: '2026-09-15'}, {provider:'google'}, {source:'https://example.com/any'},
     {license:'ODbL'}, {precision:'entrance'}, {accessId:''}, {surveyMethod:6}, {lat:12,lng:43},
@@ -78,4 +78,11 @@ test('position sources remain distinct; ANNCSU requires a dated original snapsho
     copy.gyms[0].position = {...position,...patch};
     assert.throws(() => verifyClimbingGyms(copy), /posizione/);
   }
+});
+
+test('preview integrates all 29 verified civic addresses without replacing venue pins', () => {
+  const gyms=verifyClimbingGyms(fixture);
+  assert.equal(gyms.length,126);
+  assert.equal(gyms.filter(g=>g.position?.provider==='anncsu').length,29);
+  assert.equal(gyms.filter(g=>g.position&&g.position.provider!=='anncsu').length,4);
 });
