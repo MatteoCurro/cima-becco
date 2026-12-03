@@ -1,0 +1,78 @@
+/* CimaBecco layout primitives. Mobile-first; no global overrides or external framework.
+   Use semantic component classes for appearance and these utilities for composition. */
+:root {
+  --cb-space-0: 0;
+  --cb-space-1: .25rem;
+  --cb-space-2: .5rem;
+  --cb-space-3: .75rem;
+  --cb-space-4: 1rem;
+  --cb-space-5: 1.5rem;
+  --cb-space-6: 2rem;
+  --cb-space-7: 3rem;
+}
+.cb-row { display: flex; flex-direction: row; min-width: 0; }
+.cb-column { display: flex; flex-direction: column; min-width: 0; }
+.cb-wrap { flex-wrap: wrap; }
+.cb-align-start { align-items: flex-start; }
+.cb-align-center { align-items: center; }
+.cb-align-end { align-items: flex-end; }
+.cb-justify-between { justify-content: space-between; }
+.cb-justify-center { justify-content: center; }
+.cb-grow { flex: 1 1 0; min-width: 0; }
+.cb-grid { display: grid; grid-template-columns: repeat(var(--cb-cols, 1), minmax(0, 1fr)); min-width: 0; }
+.cb-cols-2 { --cb-cols: 2; }
+.cb-cols-3 { --cb-cols: 3; }
+.cb-split { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+@media (min-width: 731px) {
+  .cb-split { grid-template-columns: minmax(0, var(--cb-split-primary, 39fr)) minmax(0, var(--cb-split-secondary, 61fr)); }
+  .cb-md-cols-2 { --cb-cols: 2; }
+  .cb-md-cols-3 { --cb-cols: 3; }
+}
+.cb-gap-0 { gap: var(--cb-space-0); }
+.cb-p-0 { padding: var(--cb-space-0); }
+.cb-px-0 { padding-inline: var(--cb-space-0); }
+.cb-py-0 { padding-block: var(--cb-space-0); }
+.cb-mt-0 { margin-block-start: var(--cb-space-0); }
+.cb-mb-0 { margin-block-end: var(--cb-space-0); }
+.cb-gap-1 { gap: var(--cb-space-1); }
+.cb-p-1 { padding: var(--cb-space-1); }
+.cb-px-1 { padding-inline: var(--cb-space-1); }
+.cb-py-1 { padding-block: var(--cb-space-1); }
+.cb-mt-1 { margin-block-start: var(--cb-space-1); }
+.cb-mb-1 { margin-block-end: var(--cb-space-1); }
+.cb-gap-2 { gap: var(--cb-space-2); }
+.cb-p-2 { padding: var(--cb-space-2); }
+.cb-px-2 { padding-inline: var(--cb-space-2); }
+.cb-py-2 { padding-block: var(--cb-space-2); }
+.cb-mt-2 { margin-block-start: var(--cb-space-2); }
+.cb-mb-2 { margin-block-end: var(--cb-space-2); }
+.cb-gap-3 { gap: var(--cb-space-3); }
+.cb-p-3 { padding: var(--cb-space-3); }
+.cb-px-3 { padding-inline: var(--cb-space-3); }
+.cb-py-3 { padding-block: var(--cb-space-3); }
+.cb-mt-3 { margin-block-start: var(--cb-space-3); }
+.cb-mb-3 { margin-block-end: var(--cb-space-3); }
+.cb-gap-4 { gap: var(--cb-space-4); }
+.cb-p-4 { padding: var(--cb-space-4); }
+.cb-px-4 { padding-inline: var(--cb-space-4); }
+.cb-py-4 { padding-block: var(--cb-space-4); }
+.cb-mt-4 { margin-block-start: var(--cb-space-4); }
+.cb-mb-4 { margin-block-end: var(--cb-space-4); }
+.cb-gap-5 { gap: var(--cb-space-5); }
+.cb-p-5 { padding: var(--cb-space-5); }
+.cb-px-5 { padding-inline: var(--cb-space-5); }
+.cb-py-5 { padding-block: var(--cb-space-5); }
+.cb-mt-5 { margin-block-start: var(--cb-space-5); }
+.cb-mb-5 { margin-block-end: var(--cb-space-5); }
+.cb-gap-6 { gap: var(--cb-space-6); }
+.cb-p-6 { padding: var(--cb-space-6); }
+.cb-px-6 { padding-inline: var(--cb-space-6); }
+.cb-py-6 { padding-block: var(--cb-space-6); }
+.cb-mt-6 { margin-block-start: var(--cb-space-6); }
+.cb-mb-6 { margin-block-end: var(--cb-space-6); }
+.cb-gap-7 { gap: var(--cb-space-7); }
+.cb-p-7 { padding: var(--cb-space-7); }
+.cb-px-7 { padding-inline: var(--cb-space-7); }
+.cb-py-7 { padding-block: var(--cb-space-7); }
+.cb-mt-7 { margin-block-start: var(--cb-space-7); }
+.cb-mb-7 { margin-block-end: var(--cb-space-7); }

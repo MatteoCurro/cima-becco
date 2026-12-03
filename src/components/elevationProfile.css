@@ -1,0 +1,74 @@
+/* ElevationProfile: chart geometry, touch interaction, guides, axis and trim overlays.
+   These rules belong to the component, not to the page theme. Colors come from theme tokens. */
+.profile {
+  position: relative;
+}
+.profile-chart {
+  position: relative;
+  margin-left: 34px;
+}
+/* Horizontal inspection of the altitude chart must keep pointer events on touch.
+   Vertical page scrolling is still available on phones. */
+.profile-chart svg {
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+.profile-guide {
+  stroke: var(--ink);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.profile-dot-html {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 30%);
+  pointer-events: none;
+}
+.profile-tooltip {
+  position: absolute;
+  top: 2px;
+  padding: 4px 7px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.profile-y-labels {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -34px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.profile-axis {
+  margin: 2px 0 8px 34px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* The part of the profile being trimmed off: whitened out, with the cut line
+   marked in accent — the same "kept in colour, dropped in grey" the map draws. */
+.profile-trim-shade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgb(255 255 255 / 74%);
+  pointer-events: none;
+}
+.profile-trim-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--accent);
+  pointer-events: none;
+}

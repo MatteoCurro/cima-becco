@@ -2169,24 +2169,6 @@
   font-size: 13px;
 }
 
-/* The part of the profile being trimmed off: whitened out, with the cut line
-   marked in accent — the same "kept in colour, dropped in grey" the map draws. */
-.profile-trim-shade {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  background: rgb(255 255 255 / 74%);
-  pointer-events: none;
-}
-.profile-trim-edge {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  margin-left: -1px;
-  background: var(--accent);
-  pointer-events: none;
-}
 .gpx-panel {
   max-height: min(70dvh, 640px);
   overflow-x: hidden;

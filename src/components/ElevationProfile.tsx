@@ -3,6 +3,7 @@ import type { PointerEvent as ReactPointerEvent } from 'react';
 import type { RoutePoint } from '../types';
 import { cumulativeDistances } from '../lib/elevation';
 import { useUnits } from './UnitsContext';
+import './elevationProfile.css';
 
 interface ElevationProfileProps {
   points: RoutePoint[];
@@ -127,7 +128,7 @@ export function ElevationProfile({
             <span className="profile-trim-edge" style={{ left: `${keepRange[1] * 100}%` }} />
           </>
         )}
-        <div className="profile-y-labels" aria-hidden="true">
+        <div className="profile-y-labels cb-column cb-justify-between" aria-hidden="true">
           <span>{units.height(maxEle)}</span>
           <span>{units.height(minEle)}</span>
         </div>
@@ -149,7 +150,7 @@ export function ElevationProfile({
           </>
         )}
       </div>
-      <div className="profile-axis" aria-hidden="true">
+      <div className="profile-axis cb-row cb-justify-between" aria-hidden="true">
         {Array.from({ length: 5 }, (_, index) => (
           <span key={index}>{units.distance((total * index) / 4)}</span>
         ))}

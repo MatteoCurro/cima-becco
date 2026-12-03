@@ -5,6 +5,7 @@ import './styles.css';
 import './design.css';
 import './exploreNavigation.css';
 import './routeDetail.css';
+import './cimabecco-v1/layout.css';
 import './cimabecco-v1/cimabecco-v1.css';
 import { initAnalytics } from './lib/analytics';
 
