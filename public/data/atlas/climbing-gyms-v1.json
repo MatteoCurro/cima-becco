@@ -1,0 +1,469 @@
+{
+  "name": "Palestre di arrampicata italiane",
+  "coverage": "pilot_incomplete",
+  "datasetLicense": "Facts curated from cited official sources; OSM position fields ODbL.",
+  "gyms": [
+    {
+      "id": "it-gym-0001",
+      "slug": "king-rock-verona",
+      "name": "King Rock",
+      "city": "Verona",
+      "region": "Veneto",
+      "address": "Via Ca’ di Mazzè 21, 37134 Verona",
+      "phone": "+39045582569",
+      "email": "info@kingrock.it",
+      "sources": [
+        "https://www.kingrock.it/orari-e-contatti/",
+        "https://www.kingrock.it/king-rock/sala-vertical/",
+        "https://www.kingrock.it/",
+        "https://www.kingrock.it/king-rock/sala-boulder/"
+      ],
+      "disciplines": [
+        "boulder",
+        "lead",
+        "top-rope",
+        "speed"
+      ],
+      "description": "King Rock è una palestra di arrampicata a Verona con vie a corda, autoassicuratori e tre sale boulder. In una delle sale i muri arrivano a 4,5 metri.",
+      "height": {
+        "metres": 4.5,
+        "kind": "boulder",
+        "source": "https://www.kingrock.it/king-rock/sala-boulder/"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0002",
+      "slug": "b-side-torino",
+      "name": "B-Side",
+      "city": "Torino",
+      "region": "Piemonte",
+      "address": "Via Amedeo Ravina 28, 10152 Torino",
+      "phone": "+390112487352",
+      "email": "info@bsideclimbing.it",
+      "sources": [
+        "https://www.bsideclimbing.it/",
+        "https://www.bsideclimbing.it/palestra/"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Al B-Side di Torino si pratica boulder in via Amedeo Ravina. Oltre ai muri per i blocchi ci sono una zona di allenamento e corsi per adulti e bambini.",
+      "height": null,
+      "position": {
+        "lat": 45.07747,
+        "lng": 7.71375,
+        "source": "https://www.openstreetmap.org/way/141412774",
+        "license": "ODbL"
+      },
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0003",
+      "slug": "centro-arrampicata-torino",
+      "name": "Centro Arrampicata Torino",
+      "city": "Torino",
+      "region": "Piemonte",
+      "address": "Via Paolo Braccini 18, 10141 Torino",
+      "phone": "+390110360098",
+      "email": "info@centroarrampicatatorino.org",
+      "sources": [
+        "https://centroarrampicatatorino.org/"
+      ],
+      "disciplines": [
+        "lead",
+        "speed"
+      ],
+      "description": "Il Centro Arrampicata Torino, in via Paolo Braccini, ha pareti indoor fino a 18 metri per lead e speed. Organizza corsi per adulti e bambini.",
+      "height": {
+        "metres": 18,
+        "kind": "wall",
+        "source": "https://centroarrampicatatorino.org/"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0004",
+      "slug": "boulderbar-torino",
+      "name": "BoulderBar",
+      "city": "Torino",
+      "region": "Piemonte",
+      "address": "Via Reiss Romoli 122/10, Torino",
+      "phone": "+393517506460",
+      "email": null,
+      "sources": [
+        "https://www.boulderbar.it/index.php/dove-siamo",
+        "https://www.boulderbar.it/index.php/chi-siamo/palestra",
+        "https://www.boulderbar.it/index.php/news"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Il BoulderBar di Torino è una palestra su due piani dedicata al boulder. Le pareti, alte fino a 4,5 metri, offrono inclinazioni diverse e spazi per allenarsi.",
+      "height": {
+        "metres": 4.5,
+        "kind": "boulder",
+        "source": "https://www.boulderbar.it/index.php/chi-siamo/palestra"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0005",
+      "slug": "arena-boulder-arco",
+      "name": "Arena Boulder",
+      "city": "Arco",
+      "region": "Trentino-Alto Adige",
+      "address": "Via Aldo Moro 9/A, Arco (TN)",
+      "phone": "+393887351749",
+      "email": "info@arenaboulder.it",
+      "sources": [
+        "https://www.arenaboulder.it/contatti/",
+        "https://www.arenaboulder.it/"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Arena Boulder è una palestra di boulder ad Arco, in via Aldo Moro. La sala comprende una board per l’allenamento e uno spazio dedicato ai più piccoli.",
+      "height": null,
+      "position": {
+        "lat": 45.90637,
+        "lng": 10.87675,
+        "source": "https://www.openstreetmap.org/node/14253640801",
+        "license": "ODbL"
+      },
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0006",
+      "slug": "urban-wall-pero",
+      "name": "Urban Wall",
+      "city": "Pero",
+      "region": "Lombardia",
+      "address": "Via Gramsci 29, Pero (MI)",
+      "phone": "+390293549162",
+      "email": null,
+      "sources": [
+        "https://www.urbanwall.it/palestra-arrampicata/urban-wall/",
+        "https://www.urbanwall.it/conttaci/"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Urban Wall è un centro di arrampicata sportiva a Pero, vicino a Milano. Nella sede di via Gramsci si svolgono anche attività introduttive per le scuole.",
+      "height": null,
+      "position": {
+        "lat": 45.51125,
+        "lng": 9.09144,
+        "source": "https://www.openstreetmap.org/way/244964783",
+        "license": "ODbL"
+      },
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0007",
+      "slug": "stone-monkey-firenze",
+      "name": "Stone Monkey",
+      "city": "Firenze",
+      "region": "Toscana",
+      "address": "Via Alessio Baldovinetti 1A, Firenze",
+      "phone": null,
+      "email": null,
+      "sources": [
+        "https://www.stonemonkey.it/index.php/it/la-palestra/dove-siamo",
+        "https://www.stonemonkey.it/index.php/it/"
+      ],
+      "disciplines": [
+        "lead"
+      ],
+      "description": "Stone Monkey è una palestra di arrampicata sportiva nel quartiere Soffiano, a Firenze. Propone corsi base e corsi di lead per imparare a scalare da primi.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0008",
+      "slug": "intellighenzia-project-padova",
+      "name": "Intellighenzia Project",
+      "city": "Padova",
+      "region": "Veneto",
+      "address": "Corso Tre Venezie 20, interno 6, 35135 Padova",
+      "phone": null,
+      "email": null,
+      "sources": [
+        "https://intellighenziaproject.it/contatti/",
+        "https://intellighenziaproject.it/intellighenzia-project-la-palestra/"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Intellighenzia Project è una palestra boulder a Padova, in corso Tre Venezie. La sala si sviluppa su due piani, con blocchi di stili diversi su muri alti fino a 4,5 metri.",
+      "height": {
+        "metres": 4.5,
+        "kind": "boulder",
+        "source": "https://intellighenziaproject.it/intellighenzia-project-la-palestra/"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0009",
+      "slug": "gravita-zero-trieste",
+      "name": "Gravità Zero",
+      "city": "Trieste",
+      "region": "Friuli-Venezia Giulia",
+      "address": "Via Alle Cave 55, 34128 Trieste",
+      "phone": "+390400640283",
+      "email": null,
+      "sources": [
+        "https://www.gravitazerotrieste.it/",
+        "https://www.gravitazerotrieste.it/wp-content/uploads/2025/01/regolamento-aggiornato-2023-nuovo-logo.pdf"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Gravità Zero è una palestra e scuola di arrampicata in via Alle Cave, a Trieste. Ha una sala boulder e propone percorsi introduttivi per chi comincia.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0010",
+      "slug": "rock-it-roma",
+      "name": "Rock It Climbing Roma",
+      "city": "Roma",
+      "region": "Lazio",
+      "address": "Via Biordo Michelotti 22, interni 14/17, 00176 Roma",
+      "phone": "+393805869948",
+      "email": "info@rockit-arrampicataroma.it",
+      "sources": [
+        "https://www.rockit-arrampicataroma.it/contatti/",
+        "https://www.rockit-arrampicataroma.it/la-struttura/"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Rock It Climbing è una palestra di arrampicata in via Biordo Michelotti, a Roma. Organizza corsi e propone attività di arrampicata anche per bambini.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0011",
+      "slug": "star-wall-roma",
+      "name": "Star Wall Climbing Park",
+      "city": "Roma",
+      "region": "Lazio",
+      "address": "Via Edoardo Maragliano 5, 00151 Roma",
+      "phone": "+390665740786",
+      "email": "info@starwall.it",
+      "sources": [
+        "https://www.starwall.it/contatti/",
+        "https://www.starwall.it/climbingpark/"
+      ],
+      "disciplines": [
+        "boulder",
+        "lead"
+      ],
+      "description": "Star Wall Climbing Park, in via Edoardo Maragliano a Roma, abbina un’area boulder e circuiti di allenamento a una torre esterna di 12 metri per le vie a corda.",
+      "height": {
+        "metres": 12,
+        "kind": "tower",
+        "source": "https://www.starwall.it/climbingpark/"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0012",
+      "slug": "scalart-palermo",
+      "name": "ScalArt",
+      "city": "Palermo",
+      "region": "Sicilia",
+      "address": "Via Sampolo 8, 90139 Palermo",
+      "phone": "+393762013688",
+      "email": "info@scalart.it",
+      "sources": [
+        "https://www.scalart.it/contatti/",
+        "https://www.scalart.it/activities/corso-adulti-ingressi-e-open/"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "ScalArt è una sala boulder indoor in via Sampolo, a Palermo. Propone corsi per adulti e formula Open per chi preferisce arrampicare in autonomia.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0013",
+      "slug": "savanzada-cagliari",
+      "name": "S’Avanzada Climbing",
+      "city": "Cagliari",
+      "region": "Sardegna",
+      "address": "Largo Giuseppe Dessì 1, Cagliari",
+      "phone": null,
+      "email": "savanzadaclimbingcagliari@gmail.com",
+      "sources": [
+        "https://savanzadaclimbing.it/contatti/",
+        "https://savanzadaclimbing.it/"
+      ],
+      "disciplines": [
+        "boulder",
+        "climbing"
+      ],
+      "description": "S’Avanzada Climbing si trova ai Giardini Pubblici di Cagliari, in largo Giuseppe Dessì. La struttura comprende una parete di arrampicata, boulder e spazi per allenarsi.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0014",
+      "slug": "palaroccia-quarto",
+      "name": "Palaroccia Napoli",
+      "city": "Quarto",
+      "region": "Campania",
+      "address": "Via Viticella 98, Quarto (NA)",
+      "phone": "+393882574789",
+      "email": "info@palaroccianapoli.it",
+      "sources": [
+        "https://www.freeclimbingnapoli.it/"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Il Palaroccia Napoli ha la sua palestra boulder a Quarto, in via Viticella. La sala Demon Rock Wall offre blocchi e una campus board per l’allenamento.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0015",
+      "slug": "double-dyno-cagliari",
+      "name": "Double Dyno",
+      "city": "Cagliari",
+      "region": "Sardegna",
+      "address": "Via del Timo 21, 09134 Cagliari",
+      "phone": "+393513345422",
+      "email": "info@doubledyno.it",
+      "sources": [
+        "https://doubledyno.it/"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Double Dyno è una palestra e scuola di boulder a Pirri, Cagliari. In via del Timo si trovano più aree di arrampicata, una MoonBoard e spazi per l’allenamento a secco.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0016",
+      "height": {
+        "metres": 19,
+        "kind": "wall",
+        "source": "https://www.salewa-cube.com/it/headquarter/arrampicare"
+      },
+      "position": {
+        "lat": 46.4702,
+        "lng": 11.31477,
+        "source": "https://www.openstreetmap.org/node/1863341904",
+        "license": "ODbL"
+      },
+      "media": [
+        {
+          "kind": "photo",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Salewa_Climbing_Wall_1%2C_Bolzano_Bozen%2C_Italy.jpg/960px-Salewa_Climbing_Wall_1%2C_Bolzano_Bozen%2C_Italy.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Salewa_Climbing_Wall_1,_Bolzano_Bozen,_Italy.jpg",
+          "author": "Emilio2005",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "caption": "Foto d’archivio del 2012 · miniatura",
+          "subjectVerified": true,
+          "reuseAllowed": true
+        }
+      ],
+      "slug": "salewa-cube-bolzano-sud",
+      "name": "Salewa Cube · Bolzano Sud",
+      "city": "Bolzano",
+      "region": "Trentino-Alto Adige",
+      "address": "Via Waltraud Gebert Deeg 4, 39100 Bolzano",
+      "phone": "+3904711886867",
+      "email": "info@salewa-cube.com",
+      "sources": [
+        "https://www.salewa-cube.com/it/headquarter/arrampicare",
+        "https://www.salewa-cube.com/it/headquarter/come-arrivare",
+        "https://www.bolzano-bozen.it/it/bolzano-bozen-card/bonus-partner.html"
+      ],
+      "disciplines": [
+        "lead",
+        "boulder"
+      ],
+      "description": "Salewa Cube Bolzano Sud, in via Waltraud Gebert Deeg, ha pareti fino a 19 metri. In questa sede si praticano lead e boulder, con arrampicata al coperto e all’aperto.",
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0017",
+      "height": null,
+      "position": null,
+      "media": [],
+      "slug": "salewa-cube-waltherpark-bolzano",
+      "name": "Salewa Cube · WaltherPark",
+      "city": "Bolzano",
+      "region": "Trentino-Alto Adige",
+      "address": "Piazza Alto Adige 1, 39100 Bolzano",
+      "phone": "+3904711390529",
+      "email": "info@salewa-cube.com",
+      "sources": [
+        "https://www.salewa-cube.com/it/waltherpark/come-arrivare",
+        "https://www.salewa-cube.com/it/waltherpark/corsi"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "La sala Salewa Cube del WaltherPark è dedicata al boulder. Si trova in piazza Alto Adige, di fronte alla stazione di Bolzano, e propone anche corsi.",
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0018",
+      "height": null,
+      "position": null,
+      "media": [],
+      "slug": "salewa-cube-varese",
+      "name": "Salewa Cube · Varese",
+      "city": "Varese",
+      "region": "Lombardia",
+      "address": "Via Pergine 12, Varese",
+      "phone": "+393931859375",
+      "email": "info.varese@salewa-cube.com",
+      "sources": [
+        "https://www.salewa-cube.com/it/varese",
+        "https://www.salewa-cube.com/it/varese/corsi"
+      ],
+      "disciplines": [
+        "boulder",
+        "lead",
+        "speed"
+      ],
+      "description": "Salewa Cube Varese si trova in via Pergine, nel quartiere San Fermo. Offre lead e boulder al coperto e una parete speed all’esterno.",
+      "verifiedOn": "2026-12-03"
+    }
+  ]
+}
