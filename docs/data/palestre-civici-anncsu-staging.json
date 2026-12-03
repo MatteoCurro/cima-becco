@@ -1,11 +1,11 @@
 {
   "status": "verified civic evidence only; not imported into catalog",
-  "inputCommit": "4928bc449ebb938f548dccb5d44f844a01a746e0",
+  "inputCommit": "8e9d926085cfe6115413e89d3eac3f7c9ecef54f",
   "checkedOn": "2026-12-03",
-  "inputGyms": 55,
+  "inputGyms": 64,
   "existingPositionsPreserved": 4,
-  "matchedCivics": 24,
-  "unmatched": 27,
+  "matchedCivics": 29,
+  "unmatched": 31,
   "source": {
     "producer": "Agenzia delle Entrate / Istat (ANNCSU)",
     "publisher": "anncsu-open/anncsu-viewer original ZIP archive; CC BY 4.0; Cose&Robe API for candidate lookup and boundary check",
@@ -614,116 +614,275 @@
         "https://www.dreizinnen.com/_default_upload_bucket/26-Sommerfahrplan_orario_estivo.pdf#page=40"
       ],
       "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.D311&ODONIMO=eq.VIA%20AL%20LAGO&CIVICO=eq.16&ESPONENTE=is.null"
+    },
+    "it-gym-0019": {
+      "catalogAddress": "Via del Fonditore 1/5, 40138 Bologna",
+      "civicAddress": {
+        "municipality": "Bologna",
+        "istat": "037006",
+        "cadastralCode": "A944",
+        "street": "VIA DEL FONDITORE",
+        "houseNumber": 1,
+        "suffix": "5"
+      },
+      "position": {
+        "lat": 44.50387,
+        "lng": 11.40409,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "2389020",
+        "surveyMethod": 4
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.A944&ODONIMO=eq.VIA%20DEL%20FONDITORE&CIVICO=eq.1&ESPONENTE=eq.5",
+      "officialIdentifiers": {
+        "nationalStreetId": "759207",
+        "specificity": null
+      }
+    },
+    "it-gym-0064": {
+      "catalogAddress": "Via Boves 4, ex Officine Bertello, Borgo San Dalmazzo",
+      "civicAddress": {
+        "municipality": "Borgo San Dalmazzo",
+        "istat": "004025",
+        "cadastralCode": "B033",
+        "street": "VIA BOVES",
+        "houseNumber": 4,
+        "suffix": null
+      },
+      "position": {
+        "lat": 44.3315698,
+        "lng": 7.4905408,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "10602391",
+        "surveyMethod": 4
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.B033&ODONIMO=eq.VIA%20BOVES&CIVICO=eq.4&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "600475",
+        "specificity": null
+      }
+    },
+    "it-gym-0061": {
+      "catalogAddress": "Via Vecchia Frigole 36, Lecce",
+      "civicAddress": {
+        "municipality": "Lecce",
+        "istat": "075035",
+        "cadastralCode": "E506",
+        "street": "VIA VECCHIA FRIGOLE",
+        "houseNumber": 36,
+        "suffix": null
+      },
+      "position": {
+        "lat": 40.365596,
+        "lng": 18.1809144,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "3203031",
+        "surveyMethod": 4
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.E506&ODONIMO=eq.VIA%20VECCHIA%20FRIGOLE&CIVICO=eq.36&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "1170080",
+        "specificity": null
+      }
+    },
+    "it-gym-0062": {
+      "catalogAddress": "Via della Sanità 34, c/o TimeFit, 74015 Martina Franca",
+      "civicAddress": {
+        "municipality": "Martina Franca",
+        "istat": "073013",
+        "cadastralCode": "E986",
+        "street": "VIA DELLA SANITA`",
+        "houseNumber": 34,
+        "suffix": null
+      },
+      "position": {
+        "lat": 40.697362,
+        "lng": 17.34289,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "25199112",
+        "surveyMethod": 3
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.E986&ODONIMO=eq.VIA%20DELLA%20SANITA%60&CIVICO=eq.34&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "700508",
+        "specificity": null
+      }
+    },
+    "it-gym-0034": {
+      "catalogAddress": "Auenweg 2, 39020 Sluderno",
+      "civicAddress": {
+        "municipality": "Sluderno",
+        "istat": "021094",
+        "cadastralCode": "I771",
+        "street": "VIA AU",
+        "houseNumber": 2,
+        "suffix": null,
+        "bilingualStreet": [
+          "AUENWEG"
+        ]
+      },
+      "position": {
+        "lat": 46.6566223,
+        "lng": 10.5822794,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "33341905",
+        "surveyMethod": 3
+      },
+      "outsideMunicipality": false,
+      "mirrorEvidence": "https://developers.coseerobe.it/api/v1/anncsu-indirizzi-slim?CODICE_COMUNE=eq.I771&ODONIMO=eq.VIA%20AU&CIVICO=eq.2&ESPONENTE=is.null",
+      "officialIdentifiers": {
+        "nationalStreetId": "1214910",
+        "specificity": null
+      }
     }
   },
   "missing": [
     {
       "id": "it-gym-0003",
-      "reason": "no single exact civic match in mirror"
+      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
     },
     {
       "id": "it-gym-0004",
-      "reason": "no unambiguous single civic parsed; verify venue position separately"
+      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
     },
     {
       "id": "it-gym-0009",
-      "reason": "no single exact civic match in mirror"
-    },
-    {
-      "id": "it-gym-0019",
-      "reason": "no unambiguous single civic parsed; verify venue position separately"
+      "reason": "official civic has no unique usable coordinates"
     },
     {
       "id": "it-gym-0022",
-      "reason": "multiple coordinate matches"
+      "reason": "red and ordinary civic duplicates; resolve venue separately"
     },
     {
       "id": "it-gym-0023",
-      "reason": "no unambiguous single civic parsed; verify venue position separately"
+      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
     },
     {
       "id": "it-gym-0024",
-      "reason": "no unambiguous single civic parsed; verify venue position separately"
+      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
     },
     {
       "id": "it-gym-0025",
-      "reason": "no single exact civic match in mirror"
+      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
     },
     {
       "id": "it-gym-0027",
-      "reason": "no single exact civic match in mirror"
+      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
     },
     {
       "id": "it-gym-0029",
-      "reason": "no unambiguous single civic parsed; verify venue position separately"
+      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
     },
     {
       "id": "it-gym-0030",
-      "reason": "no unambiguous single civic parsed; verify venue position separately"
+      "reason": "official civic has no unique usable coordinates"
     },
     {
       "id": "it-gym-0032",
-      "reason": "no single exact civic match in mirror"
+      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
     },
     {
       "id": "it-gym-0033",
-      "reason": "no unambiguous single civic parsed; verify venue position separately"
-    },
-    {
-      "id": "it-gym-0034",
-      "reason": "no single exact civic match in mirror"
+      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
     },
     {
       "id": "it-gym-0035",
-      "reason": "no unambiguous single civic parsed; verify venue position separately"
+      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
     },
     {
       "id": "it-gym-0037",
-      "reason": "no unambiguous single civic parsed; verify venue position separately"
+      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
     },
     {
       "id": "it-gym-0038",
-      "reason": "no single exact civic match in mirror"
+      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
     },
     {
       "id": "it-gym-0039",
-      "reason": "no single exact civic match in mirror"
+      "reason": "official civic has no unique usable coordinates"
     },
     {
       "id": "it-gym-0040",
-      "reason": "venue at 74 or 74B signal conflicts: do not use 74 coordinate"
+      "reason": "74 versus 74B signal conflicts"
     },
     {
       "id": "it-gym-0041",
-      "reason": "no single exact civic match in mirror"
+      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
     },
     {
       "id": "it-gym-0042",
-      "reason": "no single exact civic match in mirror"
+      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
     },
     {
       "id": "it-gym-0043",
-      "reason": "no unambiguous single civic parsed; verify venue position separately"
+      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
     },
     {
       "id": "it-gym-0044",
-      "reason": "multiple coordinate matches"
+      "reason": "multiple official external access points"
     },
     {
       "id": "it-gym-0046",
-      "reason": "no single exact civic match in mirror"
+      "reason": "official civic has no unique usable coordinates"
     },
     {
       "id": "it-gym-0049",
-      "reason": "no unambiguous single civic parsed; verify venue position separately"
+      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
     },
     {
       "id": "it-gym-0054",
-      "reason": "no unambiguous single civic parsed; verify venue position separately"
+      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
     },
     {
       "id": "it-gym-0055",
-      "reason": "no unambiguous single civic parsed; verify venue position separately"
+      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0056",
+      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0057",
+      "reason": "red and ordinary civic duplicates roughly 600m apart; resolve lot G separately"
+    },
+    {
+      "id": "it-gym-0058",
+      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0059",
+      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0060",
+      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
+    },
+    {
+      "id": "it-gym-0063",
+      "reason": "no unambiguous exact civic coordinates; confirm venue separately"
     }
   ]
 }
