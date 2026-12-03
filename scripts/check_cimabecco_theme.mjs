@@ -2,13 +2,25 @@
 import { readFileSync, existsSync } from 'node:fs';
 const path = name => new URL('../'+name,import.meta.url);
 const read = name => readFileSync(path(name),'utf8');
-const tokens = read('src/cimabecco-v1/tokens.css');
-const theme = read('src/cimabecco-v1/cimabecco-v1.css');
+const tokens = read('src/cimabecco-v1/theme/_tokens.scss');
+const theme = ['src/cimabecco-v1/theme/_shell.scss',
+  'src/cimabecco-v1/theme/_shared-components.scss',
+  'src/cimabecco-v1/theme/_catalogs.scss',
+  'src/cimabecco-v1/theme/_trail-and-summit.scss',
+  'src/cimabecco-v1/theme/_trekking.scss',
+  'src/cimabecco-v1/theme/_dossiers-and-profile.scss',
+  'src/cimabecco-v1/theme/_home-and-navigation.scss',
+  'src/cimabecco-v1/theme/_template-refinements.scss'].map(read).join('\n');
 const main = read('src/main.tsx');
 for(const forbidden of ['terraFormaOriginalScoped.css','terraFormaIntegration.css','cb-terra-forma','cimabecco:design']) {
   if(main.includes(forbidden)) throw Error('Legacy theme is active: '+forbidden);
 }
-for(const name of ['src/terraFormaOriginalScoped.css','src/terraFormaIntegration.css','src/components/TerraFormaLanding.tsx','src/cimaPolish.css','src/cimaSystem.css','src/cimaWorkspace.css','src/components/HomeEditorial.tsx','src/components/TrailHero.tsx','src/components/homeEditorial.css','src/homeHeroV2.css']) {
+for(const name of ['src/styles.css',
+  'src/design.css',
+  'src/cimabecco-v1/tokens.css',
+  'src/cimabecco-v1/base.css',
+  'src/cimabecco-v1/layout.css',
+  'src/cimabecco-v1/cimabecco-v1.css','src/terraFormaOriginalScoped.css','src/terraFormaIntegration.css','src/components/TerraFormaLanding.tsx','src/cimaPolish.css','src/cimaSystem.css','src/cimaWorkspace.css','src/components/HomeEditorial.tsx','src/components/TrailHero.tsx','src/components/homeEditorial.css','src/homeHeroV2.css']) {
   if(existsSync(path(name))) throw Error('Historical presentation must live in Git history: '+name);
 }
 for(const token of ['--cbv1-font-display:', '--cbv1-font-body:', '--cbv1-green:', '--cbv1-pink:']) {

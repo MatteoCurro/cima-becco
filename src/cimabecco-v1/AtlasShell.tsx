@@ -1,5 +1,5 @@
 import { useId, useState, type ReactNode } from 'react';
-import './cimabecco-v1.css';
+import './theme/theme.scss';
 import { ExternalLinkIcon } from '../components/icons';
 
 /** Solo struttura visiva. URL, menu, mappe, ricerca e dati restano nei controller. */

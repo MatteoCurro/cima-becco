@@ -1,0 +1,53 @@
+/* Dossier geografici: una sola shell con stage scrollabile desktop.
+   Sul telefono le foto complete scorrono nel documento, senza tagli. */
+.cbv1-dossier-shell--scroll-stage .cbv1-stage__media { overflow-y: auto; overscroll-behavior: contain; }
+.cbv1-dossier-shell--scroll-stage .cbv1-stage__media > * { height: auto; min-height: 100%; }
+.cbv1-dossier-shell--scroll-stage .cb-climb-dossier-cover { max-width: 100%; }
+@media (max-width: 730px) {
+  .cbv1-dossier-shell--scroll-stage .cbv1-stage { height: auto; min-height: 330px; overflow: visible; }
+  .cbv1-dossier-shell--scroll-stage .cbv1-stage__media { overflow: visible; height: auto; }
+  .cbv1-dossier-shell--scroll-stage .cbv1-stage__media > * { min-height: 0; }
+}
+
+/* V1 standalone dossiers own the viewport; legacy atlas-page gutters must not nest a second rail. */
+.cb-atlas-shell--v1-detail { padding: 0; width: 100%; max-width: none; margin: 0; min-width: 0; }
+
+
+/* CimaBecco V1 · profilo pubblico: stesso 50/50 dei dossier, niente dati finti. */
+.cbv1-profile__stage {
+  display:flex;flex-direction:column;justify-content:flex-end;
+  min-height:100%;width:100%;padding:clamp(28px,5vw,86px);
+  color:#f8fff8;
+  background:radial-gradient(ellipse at 70% 22%,#73936f 0%,transparent 55%),
+    linear-gradient(145deg,#254f39,#102f24 80%);
+}
+.cbv1-profile__stage-kicker {
+  font:800 12px/1.3 var(--cbv1-font-body);letter-spacing:.13em;
+  margin-bottom:22px;
+}
+.cbv1-profile__stage>strong {
+  font:900 clamp(42px,5vw,90px)/.96 var(--cbv1-font-display);
+  letter-spacing:-.06em;max-width:16ch;overflow-wrap:anywhere;
+}
+.cbv1-profile__stage>p {
+  max-width:32ch;font:500 clamp(15px,1.3vw,18px)/1.5 var(--cbv1-font-body);
+  margin:20px 0 0;
+}
+.cbv1-profile__reset {align-self:flex-start;border:0;border-bottom:2px solid currentColor;
+  margin-top:22px;background:transparent;color:inherit;padding:9px 0;cursor:pointer;font:800 13px var(--cbv1-font-body);}
+.cbv1-profile__activities {border-top:1px solid var(--cbv1-line);}
+.cbv1-profile__activity {display:grid;align-items:center;
+  grid-template-columns:45px minmax(0,1fr) 22px;gap:12px;
+  padding:15px 0;border-bottom:1px solid var(--cbv1-line);}
+.cbv1-profile__activity>button {width:44px;height:44px;cursor:pointer;border:0;
+  background:#e9eee9;color:var(--cbv1-green);font-size:24px;}
+.cbv1-profile__activity>button[aria-pressed=true]{background:var(--cbv1-green);color:#fff;}
+.cbv1-profile__activity>a {display:grid;gap:5px;color:inherit;text-decoration:none;}
+.cbv1-profile__activity>a strong {font:850 clamp(18px,1.7vw,23px)/1.15 var(--cbv1-font-display);overflow-wrap:anywhere;}
+.cbv1-profile__activity>a small {font:500 13px/1.4 var(--cbv1-font-body);color:var(--cbv1-green-soft);}
+.cbv1-profile__activity :is(a,button):focus-visible,.cbv1-profile__reset:focus-visible {
+  outline:3px solid var(--cbv1-pink);outline-offset:3px;
+}
+@media(max-width:730px){.cbv1-profile__stage{min-height:300px;padding:24px}
+  .cbv1-profile__stage>strong{font-size:clamp(35px,10vw,62px)}
+}

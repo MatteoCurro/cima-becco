@@ -1,0 +1,601 @@
+/* ─── Venue detail extras ─────────────────────────────────────────────── */
+
+/* No entrance animation on the place page: it covers the map page, and
+   fading it in showed the map underneath for a moment. Only its contents
+   rise in (useReveal). */
+.venue-detail-loading .venue-detail-content {
+  padding-top: 24px;
+}
+.venue-detail-loading .sk-line {
+  height: 14px;
+  margin: 0 0 14px;
+  border-radius: 6px;
+}
+.venue-detail-loading .sk-title {
+  width: min(420px, 70%);
+  height: 30px;
+}
+.venue-detail-loading .sk-sub {
+  width: 240px;
+  margin-bottom: 24px;
+}
+.venue-detail-loading .sk-photo {
+  height: clamp(260px, 40vw, 460px);
+  margin-bottom: 32px;
+  border-radius: 16px;
+  background: linear-gradient(90deg, #efefef 0%, #f7f7f7 40%, #efefef 80%) 0 0 / 200% 100%;
+  animation: shimmer 1.3s linear infinite;
+}
+.venue-detail-loading .sk-short {
+  width: 40%;
+}
+.venue-detail-notfound {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+.venue-notfound {
+  flex: 1;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 72px 20px 96px;
+  text-align: center;
+}
+.venue-notfound h1 {
+  margin: 0 0 12px;
+  font-size: 28px;
+}
+.venue-notfound p {
+  margin: 0 0 28px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.venue-detail-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 6px 0 0;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+.venue-detail-sub .rating {
+  font-weight: 600;
+}
+.venue-detail-empty-photo .btn {
+  margin-top: 10px;
+  height: 40px;
+  font-size: 14px;
+}
+/* Venue page route cards: the map is the card. The name sits on it over a
+   soft shade, Show on map and Download are round icons at the top right, and
+   hovering (or focusing, or tapping) lifts the numbers and profile up over
+   the map. */
+.venue-route-card {
+  position: relative;
+  min-width: 0;
+  padding: 0 !important;
+  overflow: hidden;
+  border: none !important;
+  border-radius: 16px !important;
+  aspect-ratio: 4 / 3;
+  background: var(--bg-raised);
+  cursor: default;
+  outline: none;
+}
+.venue-route-card:focus-visible {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ink);
+}
+.venue-route-card .route-thumb {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border-radius: 0;
+  aspect-ratio: auto;
+  height: 100%;
+}
+.venue-route-caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 36px 16px 14px;
+  background: linear-gradient(to top, rgb(0 0 0 / 62%), rgb(0 0 0 / 0%));
+  color: #fff;
+  transition: opacity 0.25s ease;
+}
+.venue-route-caption h3 {
+  margin: 0 0 2px !important;
+  overflow: hidden;
+  color: #fff;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 35%);
+}
+.venue-route-caption p {
+  margin: 0;
+  color: rgb(255 255 255 / 85%);
+  font-size: 13px;
+}
+.venue-route-tools {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  display: flex;
+  gap: 6px;
+}
+.venue-route-tool {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 94%);
+  color: var(--ink);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 18%);
+  cursor: pointer;
+  transition: transform 0.15s var(--ease-out), background 0.15s ease;
+}
+.venue-route-tool:hover {
+  background: #fff;
+  transform: scale(1.06);
+}
+.venue-route-tool[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font: 600 12px/1 var(--font-sans);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.15s ease, transform 0.15s var(--ease-out);
+  pointer-events: none;
+}
+.venue-route-tool:hover::after,
+.venue-route-tool:focus-visible::after {
+  opacity: 1;
+  transform: none;
+}
+.venue-route-details {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  left: 10px;
+  z-index: 2;
+  padding: 12px 14px 10px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 96%);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 18%);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.25s ease, transform 0.3s var(--ease-out);
+  pointer-events: none;
+}
+.venue-route-details dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 6px;
+}
+.venue-route-details dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+.venue-route-details dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.venue-route-details p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.venue-route-card:hover .venue-route-details,
+.venue-route-card:focus-within .venue-route-details {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.venue-route-card:hover .venue-route-caption,
+.venue-route-card:focus-within .venue-route-caption {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .venue-route-details,
+  .venue-route-caption {
+    transition: none;
+  }
+}
+
+.rate-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.rate-section .muted {
+  max-width: 56ch;
+  font-size: 15px;
+}
+.rate-stars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 16px 0 18px;
+}
+.rate-star {
+  display: inline-flex;
+  padding: 4px;
+  border: none;
+  background: none;
+  color: #cfcfcf;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-spring), color 0.15s ease;
+}
+.rate-star.on {
+  color: var(--ink);
+}
+.rate-star:hover {
+  transform: scale(1.15);
+}
+.rate-star:active {
+  transform: scale(0.9);
+}
+.rate-word {
+  margin-left: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  animation: fade-in 0.2s ease;
+}
+.rate-publish {
+  animation: rise-in 0.35s var(--ease-out);
+}
+
+.venue-primary-action {
+  background: var(--accent-grad);
+  background-size: 200% 100%;
+  transition: background-position 0.3s ease, transform 0.12s ease;
+}
+.venue-primary-action:hover {
+  background: var(--accent-grad);
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  transform: none;
+}
+
+/* ─── Loading ─────────────────────────────────────────────────────────── */
+
+.sk-thumb,
+.sk-line {
+  background: linear-gradient(90deg, #efefef 0%, #f7f7f7 40%, #efefef 80%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s linear infinite;
+}
+.sk-heading {
+  width: 180px;
+  height: 16px;
+  margin-bottom: 24px;
+}
+
+/* ─── Keyframes ───────────────────────────────────────────────────────── */
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-4px);
+  }
+}
+@keyframes pin-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes heart-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.3);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes draw-route {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes trail-march {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─── Reviews & photos on venue detail ──────────────────────────────────── */
+
+.review-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.review-comment {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  font: inherit;
+  background: #fff;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.review-comment:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgb(201 80 46 / 10%);
+}
+.review-comment::placeholder {
+  color: var(--muted);
+}
+.review-comment {
+  min-height: 88px;
+  resize: vertical;
+}
+
+.local-reviews {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.local-review {
+  padding: 14px;
+  background: #f7f7f7;
+  border-radius: 12px;
+}
+
+.local-review-stars {
+  display: flex;
+  gap: 2px;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.local-review-comment {
+  margin: 0 0 8px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.local-review-meta {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pending-badge,
+.synced-badge {
+  display: inline-flex;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.pending-badge {
+  background: #fff6d6;
+  color: #8a6d0b;
+}
+.synced-badge {
+  background: #e6f7ee;
+  color: #1e6f4c;
+}
+
+.review-thanks {
+  margin-top: 14px;
+  color: var(--muted);
+}
+
+.review-error {
+  margin: 0;
+  color: #b00020;
+  font-size: 14px;
+}
+
+.rate-publish:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ─── Photos ────────────────────────────────────────────────────────────── */
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 743px) {
+  .photo-grid {
+    display: flex;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+  }
+
+  .photo-grid .photo-item {
+    flex: 0 0 85%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+}
+
+.photo-item {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f4f4f4;
+}
+
+.photo-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-item .photo-credit {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  color: #fff;
+  font-size: 11px;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 60%);
+}
+
+.photo-meta {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  margin: 0;
+  color: #fff;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 60%);
+}
+
+.photo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.photo-url-row {
+  display: flex;
+  gap: 8px;
+}
+.photo-url-row input {
+  flex: 1;
+  min-width: 0;
+}
+.photo-url-row button {
+  flex: none;
+  height: 40px;
+  padding: 0 14px;
+  align-self: flex-end;
+}
+
+.photo-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  aspect-ratio: 16 / 10;
+  border: 2px dashed var(--hairline);
+  border-radius: 14px;
+  color: var(--muted);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.photo-upload:hover {
+  border-color: var(--accent);
+  background-color: #fff8f5;
+}
+.photo-upload input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.photo-upload img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.photo-upload svg {
+  color: var(--accent);
+}

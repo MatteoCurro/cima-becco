@@ -1,0 +1,190 @@
+/* Unico indice dei luoghi: rifugi, bivacchi e paesi. Solo adattamenti a slot. */
+.cbv1-explore__map { position:relative; isolation:isolate; width:100%; height:100%; min-height:0; overflow:hidden; }
+.cbv1-explore__map > .cb-atlas-map-wrap { width:100%; height:100%; min-height:0; }
+.cbv1-explore__map .cb-atlas-map { max-width:none; }
+.cbv1-explore__filters { display:grid; gap:12px; }
+.cbv1-explore__filters .cb-explore-list-head { display:block; padding:0; border:0; background:transparent; min-width:0; }
+.cbv1-explore__filters .cb-explore-search { display:grid; gap:6px; min-width:0; font:750 12px/1.35 var(--cbv1-font-body); }
+.cbv1-explore__filters .cb-explore-search input { display:block; width:100%; min-width:0; min-height:44px;
+  padding:7px 3px; border:0; border-bottom:2px solid var(--cbv1-green); border-radius:0;
+  background:transparent; font:500 16px var(--cbv1-font-body); }
+.cbv1-explore__filters .filterTop { display:flex; justify-content:space-between; align-items:center;
+  gap:15px; padding:0; margin:0; font:800 12px/1.2 var(--cbv1-font-body); }
+.cbv1-explore__filters .filterTop .textBtn { font:750 11px/1.2 var(--cbv1-font-body);
+  border:0; background:transparent; color:var(--cbv1-green-soft); cursor:pointer; padding:4px 0; }
+.cbv1-explore__filters .cb-browse-facets.filterPanel { display:flex; flex-wrap:wrap; align-items:flex-end; gap:9px;
+  padding:0; margin:0; border:0; box-shadow:none; background:none; width:100%; max-width:100%;
+  min-width:0; max-height:220px; overflow:auto; }
+.cbv1-explore__filters .cb-browse-facets button { cursor:pointer; flex:none; min-height:38px; border:0; border-radius:0;
+  background:#e9eee9; padding:8px 11px; color:var(--cbv1-green); font:800 12px var(--cbv1-font-body); }
+.cbv1-explore__filters .cb-browse-facets button[aria-pressed=true],
+.cbv1-explore__filters .cb-browse-facets button.cb-facet-active { background:var(--cbv1-green); color:#fff; }
+.cbv1-explore__filters .cb-browse-sort { display:grid; flex:1 1 118px; min-width:0; gap:4px;
+  font:750 12px var(--cbv1-font-body); background:transparent; border:0; padding:0; }
+.cbv1-explore__filters .cb-browse-sort select { display:block; min-height:38px; max-width:100%;
+  padding:6px 3px; background:transparent; border:0; border-bottom:2px solid var(--cbv1-green);
+  border-radius:0; font:500 13px var(--cbv1-font-body); }
+.cbv1-explore__filters .cb-browse-count { flex:1 0 100%; margin-left:0; }
+.cbv1-row__media .cb-place-visual, .cbv1-row__media .cb-place-visual img { width:100%; height:100%; min-height:92px; }
+.cbv1-row__media .cb-place-visual img { object-fit:cover; }
+.cbv1-row__media .cb-place-visual-art { min-height:92px; }
+.cbv1-explore__preview { position:absolute; z-index:12; left:clamp(16px,2vw,32px); bottom:clamp(16px,2vw,32px);
+  display:flex; flex-direction:column; gap:7px; padding:22px 47px 24px 23px;
+  background:#fcfff9; color:var(--cbv1-green); width:min(340px,calc(100% - 32px)); max-width:100%;
+  box-shadow:0 10px 35px #0e292f36; }
+.cbv1-explore__preview-eyebrow { font:850 10px/1.1 var(--cbv1-font-body); letter-spacing:.09em; }
+.cbv1-explore__preview strong { font:900 26px/1.05 var(--cbv1-font-display); letter-spacing:-.03em; overflow-wrap:anywhere; }
+.cbv1-explore__preview a { display:inline-block; color:var(--cbv1-green); font-weight:800; font-size:12px; text-decoration:underline; }
+.cbv1-explore__preview-close { position:absolute; top:10px; right:12px; width:35px; height:35px;
+  background:transparent; border:0; color:var(--cbv1-green); font:700 29px/1 var(--cbv1-font-body); cursor:pointer; }
+.cbv1-explore__source { margin:25px 0 0; max-width:55ch; color:#4c6154; font:500 12px/1.5 var(--cbv1-font-body); }
+@media(max-width:730px) {
+  .cbv1-explore__preview { left:12px; bottom:12px; padding:12px 40px 13px 15px; width:min(280px,calc(100% - 24px)); }
+  .cbv1-explore__preview strong { font-size:21px; }
+  .cbv1-explore__filters .cb-browse-facets.filterPanel { max-height:unset; overflow:visible; }
+}
+
+/* Sezioni CAI: medesimo indice, non una griglia di card. G0 solo fonte CAI. */
+.cbv1-cai__stage { width:100%; height:100%; min-height:0; display:flex; flex-direction:column;
+  justify-content:flex-end; padding:clamp(25px,5.4vw,85px); color:#fafff1;
+  background:radial-gradient(ellipse at 63% 22%,#64926d 0%,transparent 56%),linear-gradient(150deg,#1d4e39,#123a2d 80%); }
+.cbv1-cai__stage-eyebrow { font:850 12px/1.1 var(--cbv1-font-body); letter-spacing:.11em; }
+.cbv1-cai__stage strong { max-width:12ch; font:900 clamp(42px,5.8vw,95px)/.93 var(--cbv1-font-display);
+  letter-spacing:-.055em; margin:clamp(18px,3vw,42px) 0; overflow-wrap:anywhere; }
+.cbv1-cai__stage p { max-width:48ch; font:600 clamp(14px,1.3vw,19px)/1.4 var(--cbv1-font-body); }
+.cbv1-cai__stage small { max-width:45ch; opacity:.72; font:500 12px/1.5 var(--cbv1-font-body); }
+.cbv1-cai__filters .cb-atlas-toolbar { display:grid; gap:7px; padding:0; margin:0; background:transparent;
+  box-shadow:none; border:0; max-width:100%; min-width:0; }
+.cbv1-cai__filters .cb-atlas-toolbar label { font:850 12px var(--cbv1-font-body); }
+.cbv1-cai__filters .cb-atlas-toolbar input { display:block; min-width:0; width:100%; min-height:44px;
+  padding:7px 3px; border:0; border-bottom:2px solid var(--cbv1-green); border-radius:0;
+  background:transparent; color:var(--cbv1-green); font:500 16px var(--cbv1-font-body); }
+.cbv1-cai__filters .cb-atlas-toolbar span { font:650 12px/1.4 var(--cbv1-font-body); }
+@media(max-width:730px){.cbv1-cai__stage{padding:26px}.cbv1-cai__stage strong{font-size:clamp(37px,10vw,61px);max-width:14ch}}
+
+/* Mappa CimaBecco V1 · anteprima documentata con link canonico verificato.
+   La stessa classe serve sia GPX sia punti reali: nessun layout verticale. */
+html.cb-cimabecco-v1 .cbv1-map-preview {
+  /* All tokens resolve from the canonical html.cb-cimabecco-v1 root.
+     A second local definition caused drift between map popup and dossier. */
+  display:flex; flex-direction:column; gap:7px; color:var(--cbv1-green);
+  max-width:min(310px,78vw); padding:4px 2px 6px;
+  font:500 13px/1.45 var(--cbv1-font-body);
+}
+html.cb-cimabecco-v1 .cbv1-map-preview small {
+  font:850 10px/1.2 var(--cbv1-font-body); letter-spacing:.075em; color:var(--cbv1-green-soft);
+}
+html.cb-cimabecco-v1 .cbv1-map-preview strong {
+  font:900 23px/1.07 var(--cbv1-font-display); letter-spacing:-.03em;
+  overflow-wrap:anywhere;
+}
+html.cb-cimabecco-v1 .cbv1-map-preview p { margin:2px 0; font-size:12px; }
+html.cb-cimabecco-v1 .cbv1-map-preview a {
+  color:var(--cbv1-green); font-weight:800; text-decoration:underline;
+  text-underline-offset:3px; min-height:30px;
+}
+html.cb-cimabecco-v1 .cbv1-map-preview a:focus-visible {
+  outline:3px solid var(--cbv1-pink); outline-offset:3px;
+}
+html.cb-cimabecco-v1 .maplibregl-popup:has(.cbv1-map-preview) .maplibregl-popup-content {
+  border-radius:0; padding:16px 21px; box-shadow:0 12px 40px #0e292f33;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.cb-cimabecco-v1 .cbv1-map-preview * {
+    animation-duration:.01ms !important; transition-duration:.01ms !important;
+  }
+}
+
+/* Toolbar semantica condivisa: i controller forniscono i filtri reali. */
+.cbv1-filters { display:grid; gap:14px; min-width:0; }
+.cbv1-filters :is(.cb-ferrata-filters, .cb-atlas-toolbar) {
+  display:flex; flex-direction:column; gap:12px; min-width:0;
+  background:transparent; padding:0; margin:0; box-shadow:none; border:none;
+}
+.cbv1-filters label { display:grid; gap:6px; min-width:0;
+  color:var(--cbv1-green); font:800 12px/1.35 var(--cbv1-font-body);
+}
+.cbv1-filters :is(input, select) { display:block; width:100%; min-width:0;
+  min-height:44px; padding:8px 3px; border:0; border-bottom:2px solid var(--cbv1-green);
+  border-radius:0; background:transparent; color:var(--cbv1-green);
+  font:500 15px/1.4 var(--cbv1-font-body);
+}
+.cbv1-filters button { min-height:42px; border:0; padding:10px 12px;
+  background:var(--cbv1-green); color:#fff; font:800 12px/1.35 var(--cbv1-font-body); cursor:pointer;
+}
+.cbv1-filters :is(input, select, button):focus-visible {
+  outline:3px solid var(--cbv1-pink); outline-offset:3px;
+}
+.cbv1-ferrata__source-toggle p { padding:4px 0; margin:0; font:500 12px/1.4 var(--cbv1-font-body); }
+/* Navigazione desktop condivisa, sovrapposta allo stage. */
+html.cb-cimabecco-v1 .cbv1-floating-nav-root {
+  width:max-content; max-width:calc(100vw - 24px);
+}
+html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header.cbv1-header--floating {
+  position:static; top:auto; inset:auto; display:inline-flex; align-items:center;
+  width:max-content; max-width:100%; min-width:0;
+  height:auto; min-height:0; padding:0; margin:0;
+  background:#153e30; color:#fff; border:0;
+  box-shadow:0 12px 35px #0e2b1f38;
+}
+html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-row {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:auto; max-width:100%; min-width:0;
+  height:50px; min-height:50px; padding:0 14px;
+  margin:0; gap:0; background:transparent; border:0; box-shadow:none;
+}
+html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right {
+  display:inline-flex; width:auto; min-width:0; margin:0; padding:0;
+}
+html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger {
+  display:inline-flex; align-items:center; gap:12px;
+  min-height:48px; margin:0; padding:0 3px; border:0;
+  background:transparent; color:#fff; white-space:nowrap;
+  font:800 15px/1 var(--cbv1-font-body,'DM Sans',Arial,sans-serif);
+}
+html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger:hover {
+  color:#e2f49b;
+}
+html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger:focus-visible {
+  outline:3px solid #e92a79; outline-offset:3px;
+}
+/* Non sovrapporre TOPO/SAT e selettore provider al comando Esplora. */
+html.cb-cimabecco-v1 .cbv1-stage .cb-atlas-map-wrap .maplibregl-ctrl-top-right {
+  top:calc(clamp(22px,2.4vw,36px) + 54px + 16px); right:clamp(22px,2.4vw,36px);
+}
+@media(max-width:730px){
+  html.cb-cimabecco-v1 .cbv1-stage .cb-atlas-map-wrap .maplibregl-ctrl-top-right {
+    top:8px; right:9px;
+  }
+}
+
+/* Indicizzazione unificata delle acque: G0 non deve fingere un permalink.
+   Le righe di fonte senza pagina attivano un vero pulsante per il perimetro. */
+.cbv1-row--source { cursor:pointer; }
+.cbv1-row--source .cbv1-row__arrow { color:var(--cbv1-green); }
+.cbv1-row--button { position:absolute; inset:0; z-index:2; width:100%; height:100%;
+  background:transparent; border:0; border-radius:0; padding:0; cursor:pointer; }
+.cbv1-row--button:focus-visible { outline:3px solid var(--cbv1-pink); outline-offset:-3px; }
+.cbv1-lakes__quality-filter { display:grid; gap:5px; padding:10px 0 0; min-width:0; }
+.cbv1-lakes__quality-filter label { font:850 12px/1.35 var(--cbv1-font-body); }
+.cbv1-lakes__quality-filter select { display:block; min-height:44px; width:100%;
+  border:0; border-bottom:2px solid var(--cbv1-green); border-radius:0;
+  background:transparent; color:var(--cbv1-green); font:700 14px var(--cbv1-font-body); }
+.cbv1-lakes__counts { display:grid; gap:9px; }
+.cbv1-lakes__counts span { font:850 11px/1.3 var(--cbv1-font-body); letter-spacing:.075em; }
+.cbv1-lakes__counts p { margin:0; font:700 12px/1.5 var(--cbv1-font-body); }
+.cbv1-lakes__status { margin:8px 0 20px; font:600 12px/1.5 var(--cbv1-font-body); color:var(--cbv1-green-soft); }
+.cbv1-lakes__source-detail { position:absolute; z-index:12; left:clamp(12px,2vw,24px);
+  bottom:clamp(12px,2vw,24px); width:min(340px,calc(100% - 24px));
+  display:flex; flex-direction:column; gap:9px; padding:20px 46px 20px 20px;
+  background:#fcfff8; color:#153e30; box-shadow:0 10px 35px #0e292f33; }
+.cbv1-lakes__source-detail small { font:850 10px/1.3 var(--cbv1-font-body); letter-spacing:.07em; }
+.cbv1-lakes__source-detail strong { font:900 23px/1.1 var(--cbv1-font-display); overflow-wrap:anywhere; }
+.cbv1-lakes__source-detail p { margin:0; font:500 12px/1.4 var(--cbv1-font-body); }
+.cbv1-lakes__source-detail a { color:inherit; font-weight:800; text-underline-offset:3px; }
+.cbv1-lakes__close { position:absolute; right:8px; top:8px; border:0;
+  min-height:36px; width:36px; background:transparent; font:700 26px/1 var(--cbv1-font-body); cursor:pointer; }
+@media(max-width:730px){
+  .cbv1-lakes__source-detail { padding:13px 41px 14px 14px; }
+  .cbv1-lakes__source-detail strong { font-size:19px; }
+}

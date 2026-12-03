@@ -1,15 +1,12 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
-import './cimabecco-v1/tokens.css';
-import './cimabecco-v1/base.css';
-import './styles.css';
-import './design.css';
+import './cimabecco-v1/theme/foundation.scss';
 import './map/mapControls.css';
 import './exploreNavigation.css';
 import './routeDetail.css';
-import './cimabecco-v1/layout.css';
-import './cimabecco-v1/cimabecco-v1.css';
+import './cimabecco-v1/theme/utilities.scss';
+import './cimabecco-v1/theme/theme.scss';
 import { initAnalytics } from './lib/analytics';
 
 // The only supported presentation, independent of URL and saved preview choices.

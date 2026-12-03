@@ -1,0 +1,118 @@
+/* ─── Map overlays ────────────────────────────────────────────────────── */
+
+.map-error {
+  position: absolute;
+  top: 62px;
+  left: 10px;
+  right: 58px;
+  z-index: 3;
+  background: var(--danger);
+  color: #fff;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.locate-hint {
+  position: absolute;
+  bottom: 92px;
+  left: 50%;
+  transform: translateX(-50%);
+  /* Above an open place card (a map popup, z-index 10): the note says why the
+     map shows what it shows, and the card must not hide it. */
+  z-index: 11;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: min(420px, calc(100% - var(--s3) * 2));
+  padding: 14px 16px;
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow:
+    0 8px 30px rgb(0 0 0 / 22%),
+    0 0 0 1px rgb(0 0 0 / 5%);
+}
+
+/* Only a location problem is tappable (it asks again); a note just informs. */
+.locate-hint.retry {
+  cursor: pointer;
+}
+.locate-hint.retry:hover {
+  background: var(--bg-raised);
+}
+
+.locate-hint.leaving {
+  animation: locate-hint-out 200ms ease-in forwards;
+}
+
+@keyframes locate-hint-out {
+  to {
+    opacity: 0;
+    transform: translateX(-50%) translateY(8px);
+  }
+}
+
+.locate-hint-icon {
+  display: inline-flex;
+  flex: none;
+  margin-top: 2px;
+  color: var(--accent);
+}
+
+.locate-hint-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.locate-hint-title {
+  margin: 0 0 2px;
+  font-weight: 600;
+  font-size: var(--t2);
+  color: var(--ink);
+}
+
+.locate-hint-text {
+  margin: 0;
+  font-size: var(--t1);
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.locate-hint-close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.locate-hint-close:hover {
+  background: var(--bg-raised);
+  color: var(--ink);
+}
+
+.empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+}
+
+.empty pre {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 13px;
+}

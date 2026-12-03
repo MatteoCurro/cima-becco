@@ -9,7 +9,7 @@ import {validHomeEditorialFeed,homeTerritoryForDay,romeDay,
   type HomeEditorialFeed,type HomeEditorialPlace} from '../lib/homeEditorial';
 import type {Route} from '../types';
 // Shared V1 map popup CSS is loaded even when home has no AtlasShell instance.
-import '../cimabecco-v1/cimabecco-v1.css';
+import '../cimabecco-v1/theme/theme.scss';
 
 const NO_PLACES:never[]=[];
 const fmt=(n:number)=>n.toLocaleString('it-IT',{maximumFractionDigits:1});
