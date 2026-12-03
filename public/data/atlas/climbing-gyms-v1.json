@@ -15,7 +15,8 @@
       "sources": [
         "https://www.kingrock.it/orari-e-contatti/",
         "https://www.kingrock.it/king-rock/sala-vertical/",
-        "https://www.kingrock.it/"
+        "https://www.kingrock.it/",
+        "https://www.kingrock.it/king-rock/sala-boulder/"
       ],
       "disciplines": [
         "boulder",
@@ -23,8 +24,12 @@
         "top-rope",
         "speed"
       ],
-      "description": "Pareti per chi scala da primo o da secondo, autoassicuratori e una sala dedicata al boulder.",
-      "height": null,
+      "description": "Centro con pareti sportive per corda, autoassicuratori e tre spazi dedicati al boulder.",
+      "height": {
+        "metres": 4.5,
+        "kind": "boulder",
+        "source": "https://www.kingrock.it/king-rock/sala-boulder/"
+      },
       "position": null,
       "media": [],
       "verifiedOn": "2026-12-03"
@@ -47,7 +52,12 @@
       ],
       "description": "Palestra con muri boulder, zone di allenamento e corsi per bambini e adulti.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 45.07747,
+        "lng": 7.71375,
+        "source": "https://www.openstreetmap.org/way/141412774",
+        "license": "ODbL"
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -97,7 +107,7 @@
       "description": "Due piani dedicati al boulder con aree di allenamento e pareti di diverse inclinazioni.",
       "height": {
         "metres": 4.5,
-        "kind": "wall",
+        "kind": "boulder",
         "source": "https://www.boulderbar.it/index.php/chi-siamo/palestra"
       },
       "position": null,
@@ -199,7 +209,7 @@
       "description": "Sala boulder su due piani, con blocchi di diverse difficoltà e stili.",
       "height": {
         "metres": 4.5,
-        "kind": "wall",
+        "kind": "boulder",
         "source": "https://intellighenziaproject.it/intellighenzia-project-la-palestra/"
       },
       "position": null,

@@ -10,7 +10,7 @@ type Gym = {
   id: string; slug: string; name: string; city: string; region: string; address: string;
   website?: string; phone: string | null; email: string | null;
   disciplines: Discipline[]; description: string; sources: string[]; verifiedOn: string;
-  height: { metres: number; kind: 'wall' | 'tower'; source: string } | null;
+  height: { metres: number; kind: 'wall' | 'tower' | 'boulder'; source: string } | null;
   position: { lat: number; lng: number; source: string; license: string } | null;
   media: Array<{ kind: 'photo' | 'logo'; url: string; source: string; author: string; license: string; subjectVerified: boolean; reuseAllowed: boolean }>;
 };
@@ -40,7 +40,7 @@ function GymDossier({ gym }: { gym: Gym }) {
   const logo = allowedMedia(gym, 'logo');
   const facts = [
     ['Indirizzo', gym.address], ['Regione', gym.region], ['Discipline', gym.disciplines.map(x => DISCIPLINES[x]).join(', ')],
-    ...(gym.height ? [[gym.height.kind === 'tower' ? 'Altezza della torre' : 'Altezza delle pareti dichiarata', gym.height.metres.toLocaleString('it-IT') + ' m']] : []),
+    ...(gym.height ? [[gym.height.kind === 'tower' ? 'Altezza della torre' : gym.height.kind === 'boulder' ? 'Altezza pareti boulder dichiarata' : 'Altezza delle pareti dichiarata', gym.height.metres.toLocaleString('it-IT') + ' m']] : []),
   ];
   const map = gym.position && <div className="cbv1-explore__map">
     <AlpineAtlasMap places={[]} kind="borgo" naturalPoints={gymMapPoint(gym)} fitNaturalPoints
@@ -60,7 +60,8 @@ function GymDossier({ gym }: { gym: Gym }) {
         <li><a href={gym.sources[0]} rel="noopener noreferrer">Informazioni ufficiali</a></li>
         {gym.phone && <li><a href={'tel:' + gym.phone}>{gym.phone}</a></li>}
         {gym.email && <li><a href={'mailto:' + gym.email}>{gym.email}</a></li>}
-        {gym.position && <li><a href={gym.position.source} rel="noopener noreferrer">Posizione su OpenStreetMap</a></li>}
+        <li>{gym.position ? <a href={gym.position.source} rel="noopener noreferrer">Posizione su OpenStreetMap</a> :
+          <a href={'https://www.openstreetmap.org/search?query=' + encodeURIComponent(gym.address)} rel="noopener noreferrer">Cerca l’indirizzo su OpenStreetMap</a>}</li>
       </ul> },
     ]}
     sourceLinks={<><p>Fonti della scheda · verificate il {gym.verifiedOn.split('-').reverse().join('/')}. Per orari e prezzi aggiornati consulta il gestore.</p>

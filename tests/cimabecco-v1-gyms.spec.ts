@@ -13,6 +13,7 @@ test('Palestre direct index lists real entries and filters consistently', async 
   await expect(page.getByRole('heading',{name:'Double Dyno'})).toBeVisible();
   await expect(page.getByText('Via del Timo 21, 09134 Cagliari')).toBeVisible();
   await expect(page.getByText('La posizione sulla mappa non è ancora verificata.',{exact:false})).toBeVisible();
+  await expect(page.getByRole('link',{name:'Cerca l’indirizzo su OpenStreetMap'})).toHaveAttribute('href',/openstreetmap\.org\/search\?query=Via%20del%20Timo/);
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content','noindex,follow');
 });
 

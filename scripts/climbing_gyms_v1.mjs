@@ -31,7 +31,7 @@ export function verifyClimbingGyms(value) {
       invalid('posizione senza fonte cartografica verificabile');
     const h = e.height;
     if (h !== null && (!h || !Number.isFinite(h.metres) || h.metres <= 0 ||
-      !['wall','tower'].includes(h.kind) || !e.sources.includes(h.source)))
+      !['wall','tower','boulder'].includes(h.kind) || !e.sources.includes(h.source)))
       invalid('altezza senza unità, tipo o fonte');
     if (!Array.isArray(e.media) || e.media.some(m => !m || !['photo','logo'].includes(m.kind) ||
       !m.subjectVerified || !m.reuseAllowed || !https(m.url) || !https(m.source) || !text(m.author) || !text(m.license)))

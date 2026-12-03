@@ -7,6 +7,8 @@ on:
       - public/data/atlas/climbing-gyms-v1.json
       - scripts/climbing_gyms_v1.mjs
       - scripts/test_climbing_gyms_v1.mjs
+      - scripts/discover_climbing_gyms_osm_v1.mjs
+      - scripts/test_discover_climbing_gyms_osm_v1.mjs
       - tests/cimabecco-v1-gyms.spec.ts
   workflow_dispatch:
 permissions:
@@ -21,7 +23,7 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-      - run: node --test scripts/test_climbing_gyms_v1.mjs
+      - run: node --test scripts/test_climbing_gyms_v1.mjs scripts/test_discover_climbing_gyms_osm_v1.mjs
       - run: npm ci
       - run: npm run build
       - run: npx playwright install --with-deps chromium webkit
