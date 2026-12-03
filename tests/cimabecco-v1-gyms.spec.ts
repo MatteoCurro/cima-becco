@@ -14,7 +14,7 @@ test('Palestre direct index lists real entries and filters consistently', async 
   await expect(page.getByText('Via del Timo 21, 09134 Cagliari')).toBeVisible();
   await expect(page.getByText('La posizione sulla mappa non è ancora verificata.',{exact:false})).toBeVisible();
   expect((await page.locator('.cbv1-stage').boundingBox())?.height).toBeLessThan(200);
-  await expect(page.getByRole('link',{name:'Cerca l’indirizzo su OpenStreetMap'})).toHaveAttribute('href',/openstreetmap\.org\/search\?query=Via%20del%20Timo/);
+  await expect(page.getByRole('link',{name:'Cerca indirizzo su OpenStreetMap'})).toHaveAttribute('href',/openstreetmap\.org\/search\?query=Via%20del%20Timo/);
   await expect(page.getByRole('link',{name:'Sito ufficiale'})).toHaveCount(1);
   await expect(page.getByText('Fonti della scheda',{exact:false})).toHaveCount(0);
   await expect(page.getByRole('heading',{name:'ULTIME NOVITÀ.'})).toHaveCount(0);
@@ -29,7 +29,7 @@ test('coordinate-bearing dossier has a cited pin, direct URL and no horizontal o
   await expect(page.getByRole('heading',{name:'Arena Boulder'})).toBeVisible();
   await expect(page.getByRole('region',{name:'Mappa della palestra'})).toBeVisible();
   await expect(page.getByText('contributori OpenStreetMap',{exact:true})).toBeVisible();
-  await expect(page.getByRole('link',{name:'Posizione su OpenStreetMap'})).toHaveAttribute('href','https://www.openstreetmap.org/node/14253640801');
+  await expect(page.getByRole('link',{name:'Apri sulla mappa (OpenStreetMap)'})).toHaveAttribute('href','https://www.openstreetmap.org/node/14253640801');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(1440);
 });
 

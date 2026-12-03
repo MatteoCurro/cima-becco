@@ -82,7 +82,7 @@ function GymDossier({ gym }: { gym: Gym }) {
     logo={logo && mediaImage(logo, 'Logo di ' + gym.name)}
     actions={<div className="cbv1-gym__actions">
       {official && <a href={official} rel="noopener noreferrer">Sito ufficiale <ExternalLinkIcon size={16}/></a>}
-      <a href={mapLink} rel="noopener noreferrer" aria-label={position ? 'Posizione su OpenStreetMap' : 'Cerca l’indirizzo su OpenStreetMap'}>
+      <a href={mapLink} rel="noopener noreferrer" aria-label={position ? 'Apri sulla mappa (OpenStreetMap)' : 'Cerca indirizzo su OpenStreetMap'}>
         <LocationArrowIcon size={16}/> {position ? 'Apri sulla mappa' : 'Cerca indirizzo'}
       </a>
     </div>}
