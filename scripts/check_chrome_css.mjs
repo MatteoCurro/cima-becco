@@ -16,8 +16,7 @@ const stripComments=(css)=>css.replace(/\/\*[\s\S]*?\*\//g,'');
 const owner='src/components/siteChrome.css';
 const detailOwner='src/components/detailSections.css';
 const cssFiles=[
-  'src/styles.css','src/design.css','src/cimaPolish.css','src/cimaSystem.css',
-  'src/cimaWorkspace.css','src/exploreNavigation.css','src/alpineExplore.css',
+  'src/styles.css','src/design.css','src/exploreNavigation.css','src/alpineExplore.css',
   'src/alpineAtlas.css','src/locationProfile.css','src/routeDetail.css',
   'src/components/atlasDossier.css','src/components/atlasNearby.css',
   owner,detailOwner,'src/components/fontAwesome.css',

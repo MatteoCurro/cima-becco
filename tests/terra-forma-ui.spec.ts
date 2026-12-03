@@ -21,7 +21,7 @@ for(const width of [320,390,768,1024,1440]) {
       expect(right!.y+right!.height).toBeLessThanOrEqual(left!.y+3);
       const brand=page.locator('.cbv1-floating-nav-root .cbv1-mobile-brand');
       await expect(brand).toBeVisible();
-      const expand=shell.getByRole('button',{name:'Espandi vista'});
+      const expand=shell.locator('.cbv1-stage__expand');
       await expand.click();
       await expect(expand).toHaveAttribute('aria-expanded','true');
       expect((await stage.boundingBox())!.height).toBeGreaterThan(800);

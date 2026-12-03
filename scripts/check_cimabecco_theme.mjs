@@ -7,7 +7,7 @@ const main = read('src/main.tsx');
 for(const forbidden of ['terraFormaOriginalScoped.css','terraFormaIntegration.css','cb-terra-forma','cimabecco:design']) {
   if(main.includes(forbidden)) throw Error('Legacy theme is active: '+forbidden);
 }
-for(const name of ['src/terraFormaOriginalScoped.css','src/terraFormaIntegration.css','src/components/TerraFormaLanding.tsx']) {
+for(const name of ['src/terraFormaOriginalScoped.css','src/terraFormaIntegration.css','src/components/TerraFormaLanding.tsx','src/cimaPolish.css','src/cimaSystem.css','src/cimaWorkspace.css']) {
   if(existsSync(path(name))) throw Error('Historical presentation must live in Git history: '+name);
 }
 for(const token of ['--cbv1-font-display:', '--cbv1-font-body:', '--cbv1-green:', '--cbv1-pink:']) {

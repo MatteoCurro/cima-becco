@@ -61,3 +61,6 @@
 
 ## Decisione di sostituzione integrale (1/12/2026)
 La specifica runtime precedente è superata. Le cinque demo sono la fonte grafica vincolante. Il ramo di lavoro #255 è draft fino al confronto browser e alla chiusura dell'issue #254. Nessun recupero di CSS Terra Forma; classic soltanto nello storico Git.
+
+## Bonifica delle stratificazioni grafiche (03/12/2026)
+Rimossi dal repository e dagli import runtime i fogli `cimaPolish.css`, `cimaSystem.css`, `cimaWorkspace.css`. Le poche regole necessarie al posizionamento di controlli, mappe, gallerie e dati acqua sono ricostruite nel CSS V1, con gli stessi token; le regole del precedente landing layout sono rimosse da `design.css`. Il CSS condiviso residuo per form, dialog, ricerca, GPX, account e altri componenti funzionali rimane: non costituisce un tema alternativo. Vietato reintrodurre i tre strati eliminati. La verifica della navbar distingue la barra mobile a tutta larghezza dal comando desktop compatto, mantenendo il controllo di non sovrapposizione ai comandi della mappa.

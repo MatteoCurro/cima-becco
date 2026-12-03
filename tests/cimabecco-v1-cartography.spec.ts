@@ -47,7 +47,8 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
         if(!nav||!controls)return false;
         const intersectionX=Math.min(nav.right,controls.right)-Math.max(nav.left,controls.left);
         const intersectionY=Math.min(nav.bottom,controls.bottom)-Math.max(nav.top,controls.top);
-        return nav.height<=65 && nav.width<=230 && nav.right<=innerWidth+2 &&
+        return nav.height<=65 && nav.left>=-2 && nav.right<=innerWidth+2 &&
+          (innerWidth<=730 ? nav.width>=innerWidth-2 : nav.width<=230) &&
           (intersectionX<=1 || intersectionY<=1);
       }),{timeout:15000,message:'Il menu Esplora deve restare compatto e non coprire i comandi cartografici'}).toBe(true);
       await canvas.evaluate(el => el.setAttribute('data-camera-qa', 'preserved'));
