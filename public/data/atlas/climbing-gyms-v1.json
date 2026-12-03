@@ -12972,6 +12972,109 @@
           }
         ]
       }
+    },
+    {
+      "id": "it-gym-0245",
+      "slug": "palestra-cai-treviglio-rossini",
+      "name": "Palestra Rossini · CAI Treviglio",
+      "city": "Treviglio",
+      "region": "Lombardia",
+      "address": "Via Amerigo Vespucci 2, 24047 Treviglio",
+      "phone": "+39036347645",
+      "email": null,
+      "sources": [
+        "https://www.caitreviglio.it/attivita/palestra-arrampicata",
+        "https://it.readkong.com/page/club-alpino-italiano-sezione-di-treviglio-cai-treviglio-7501395"
+      ],
+      "disciplines": [
+        "climbing",
+        "boulder"
+      ],
+      "description": "Nella palestra comunale Francesco Rossini di Treviglio il CAI gestisce una parete con vie di diversi livelli e tre pannelli boulder inclinati. L'accesso negli orari di apertura è riservato ai soci CAI.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.caitreviglio.it/attivita/palestra-arrampicata",
+        "week": [
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "20:30",
+                "closes": "22:30"
+              }
+            ],
+            "season": [
+              10,
+              4
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "20:30",
+                "closes": "22:30"
+              }
+            ],
+            "season": [
+              10,
+              4
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0246",
+      "slug": "muzzerone-palasport-la-spezia",
+      "name": "Palasport Mariotti · Scuola Muzzerone",
+      "city": "La Spezia",
+      "region": "Liguria",
+      "address": "Via della Pianta, Palasport Gianfranco Mariotti, 19126 La Spezia",
+      "phone": "+390187564238",
+      "email": "scuolacaimuzzerone@gmail.com",
+      "sources": [
+        "https://www.scuoladiarrampicatamuzzerone.it/?p=75",
+        "https://www.scuoladiarrampicatamuzzerone.it/",
+        "https://www.cailaspezia.it/images/PDF/Libretto_2026.pdf#page=10"
+      ],
+      "disciplines": [
+        "climbing",
+        "boulder"
+      ],
+      "description": "La Scuola di arrampicata Muzzerone gestisce la parete indoor del Palasport Mariotti alla Spezia. Alla struttura per l'arrampicata si affianca un'area per la preparazione atletica, con MoonBoard e pannelli di allenamento.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0247",
+      "slug": "vivere-l-aniene-subiaco",
+      "name": "Vivere l’Aniene · Sala boulder",
+      "city": "Subiaco",
+      "region": "Lazio",
+      "address": "Largo Martiri di Cicchetti 1, 00028 Subiaco",
+      "phone": "+393209681006",
+      "email": null,
+      "sources": [
+        "https://www.viverelaniene.com/arrampicata-indoor-scuole",
+        "https://www.viverelaniene.com/contact",
+        "https://www.viverelaniene.com/scuole"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Il centro Vivere l’Aniene a Subiaco dispone di una sala boulder indoor e di una parete artificiale all'esterno. Propone lezioni di arrampicata per gruppi scolastici, da prenotare con il centro.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
     }
   ]
 }
