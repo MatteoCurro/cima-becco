@@ -29,3 +29,11 @@ Le regole di modello e qualità restano nella [Bibbia](MODELLO_METADATI_E_LAYOUT
 ## Protocollo di consegna
 
 Riunire lavoro, controlli e pubblicazione in blocchi completi. Ogni blocco chiude con PR, commit, esiti, URL provate ed eventuale prossimo passo. Se serve un test sul telefono, inviare un solo collaudo con link e casi precisi. Se il problema è un check tecnico, identificarlo e correggerlo senza passaggi di routine a Matteo. Niente nuove spese, variazioni del perimetro o esposizione di dati non verificati a nome della V1.
+
+## Controllo trasversale delle icone
+
+I simboli grafici dell’interfaccia sono SVG del set condiviso, non emoji o frecce ottenute da caratteri del font. Vale per menu, overlay mappa, filtri, indici, schede, metadati e azioni. Parole, unità, simboli tecnici come ° e punteggiatura non sono icone e non si rimuovono. Non riscrivere i contenuti editoriali o le etichette delle fonti per far passare l’audit.
+
+Usare lo stesso significato ovunque: freccia obliqua per apertura esterna, chevron per espansione, icone di categoria distinte per rifugio, bivacco, sentiero e palestra. Per i metadati dell’arrampicata, lunghezza con una misura lineare e rinvii con un rinvio riconoscibile; non confondere rinvii consigliati e numero di spit. Se manca un’icona convincente, privilegiare un’etichetta leggibile rispetto a un disegno ambiguo. Nuovi SVG: stesso viewBox e spessore del set attivo, colore ereditato, nessun bordo tagliato a dimensioni reali, leggibili anche non colorati. Le icone con un testo accanto non devono duplicarne il nome accessibile; sui soli pulsanti a icona tenere un nome accessibile esplicito.
+
+Verifica per superficie: desktop e mobile, elenco e permalink diretto, titoli lunghi, righe con dati mancanti, frecce senza sovrapposizioni e controlli distinguibili da tastiera. Mantenere attribuzioni cartografiche. Una scansione del markup è un aiuto, non sostituisce il controllo visuale.
