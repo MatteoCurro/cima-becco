@@ -12816,29 +12816,6 @@
       }
     },
     {
-      "id": "it-gym-0240",
-      "slug": "direzione-verticale-agerola",
-      "name": "Direzione Verticale · Agerola",
-      "city": "Agerola",
-      "region": "Campania",
-      "address": "Via delle Sorgenti, palazzetto dello sport, 80051 Agerola",
-      "phone": null,
-      "email": null,
-      "sources": [
-        "https://www.direzioneverticale.it/it/palestra-arrampicata",
-        "https://bbfit.it/napoli/agerola/climbing-wall-arrampicata-indoor-agerola-napoli/",
-        "https://www.direzioneverticale.it/it/stage-beginners-arrampicata-principianti-agerola-furore-alta-costiera-amalfitana.htm"
-      ],
-      "disciplines": [
-        "climbing"
-      ],
-      "description": "Nel palazzetto dello sport di Agerola, Direzione Verticale propone sessioni su parete indoor con imbrago e corda. Le attività si prenotano tramite il gestore, che comunica anche le modalità per usare la propria attrezzatura.",
-      "height": null,
-      "position": null,
-      "media": [],
-      "verifiedOn": "2026-12-03"
-    },
-    {
       "id": "it-gym-0241",
       "slug": "bosco-dei-cigni-grumento-nova",
       "name": "Bosco dei Cigni · Arrampicata indoor",
@@ -13147,6 +13124,57 @@
         "climbing"
       ],
       "description": "La palestra scolastica Don Milani, nel quartiere San Teodoro di Lamezia Terme, ospita una parete artificiale al coperto utilizzata dalla UISP per la formazione di arrampicata sportiva. Non è documentato un ingresso libero: il contatto riportato è quello del comitato organizzatore delle attività.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0251",
+      "slug": "cubo-bardonecchia",
+      "name": "Il Cubo · Bardonecchia",
+      "city": "Bardonecchia",
+      "region": "Piemonte",
+      "address": "Viale della Vittoria 56, 10052 Bardonecchia",
+      "phone": "+393515117644",
+      "email": "info@polisportivabardonecchia.it",
+      "sources": [
+        "https://bardonecchia.it/strutture/torre-di-arrampicata/",
+        "https://bardonecchia.it/attivita-sportive/arrampicata-e-via-ferrata/",
+        "https://bardonecchia.it/wp-content/uploads/2026/06/Bardonecchia-Welcome-News-15-21-giugno-2026_compressed.pdf#page=8",
+        "https://turismotorino.org/it/visita/eventi/sport-roccia-estate-2026/"
+      ],
+      "disciplines": [
+        "climbing",
+        "boulder"
+      ],
+      "description": "Il Cubo è la palestra di arrampicata indoor presso il palazzetto dello sport di Bardonecchia. Le pareti hanno settori con corda e per boulder, con percorsi per chi comincia e per chi si allena con regolarità.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0252",
+      "slug": "cubo-jesi",
+      "name": "Cubo · Jesi",
+      "city": "Jesi",
+      "region": "Marche",
+      "address": "Via Mazzangrugno 11, 60035 Jesi",
+      "phone": "+393331245466",
+      "email": null,
+      "sources": [
+        "https://www.planetmountain.com/it/palestre-di-arrampicata?provincia=AN",
+        "https://www.agriturismo-ilgirasole.it/Arrampicata.html",
+        "https://www.tuttojesi.it/palestre.asp",
+        "https://trova-aperto.it/jesi/cubo-struttura-di-arrampicata-2661247",
+        "https://www.waze.com/live-map/directions/cubo-struttura-di-arrampicata-via-mazzangrugno-jesi?to=place.w.8716723.86970623.7535798",
+        "https://www.julz.it/arrampicata/"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Il Cubo è una piccola struttura per l'arrampicata indoor in via Mazzangrugno, vicino alla Country House MyNonna a Jesi. Per verificare l'accesso e gli orari della sala è indicato il recapito della struttura.",
       "height": null,
       "position": null,
       "media": [],
