@@ -16,7 +16,8 @@
         "https://www.kingrock.it/orari-e-contatti/",
         "https://www.kingrock.it/king-rock/sala-vertical/",
         "https://www.kingrock.it/",
-        "https://www.kingrock.it/king-rock/sala-boulder/"
+        "https://www.kingrock.it/king-rock/sala-boulder/",
+        "https://www.kingrock.it/ingressi-e-abbonamenti/ingressi-ed-abbonamenti/"
       ],
       "disciplines": [
         "boulder",
@@ -42,7 +43,47 @@
         "surveyMethod": 3
       },
       "media": [],
-      "verifiedOn": "2026-12-03"
+      "verifiedOn": "2026-12-03",
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.kingrock.it/ingressi-e-abbonamenti/ingressi-ed-abbonamenti/",
+        "options": [
+          {
+            "type": "single",
+            "label": "Singolo intero",
+            "amountCents": 1600
+          },
+          {
+            "type": "single",
+            "label": "Mattutino intero",
+            "amountCents": 1300,
+            "notes": "Lun–ven, 09:00–15:00."
+          },
+          {
+            "type": "reduced",
+            "label": "Singolo Under 25, Over 65 e guide alpine",
+            "amountCents": 1300
+          },
+          {
+            "type": "reduced",
+            "label": "Singolo Under 14 e agonisti",
+            "amountCents": 1100
+          },
+          {
+            "type": "child",
+            "label": "Fino a 8 anni accompagnati",
+            "amountCents": 0,
+            "notes": "Un ingresso omaggio per ogni accompagnatore pagante."
+          },
+          {
+            "type": "multi-entry",
+            "label": "10 ingressi interi",
+            "amountCents": 14500,
+            "notes": "Validi 6 mesi. Tessera King Rock obbligatoria per il carnet (€5)."
+          }
+        ]
+      }
     },
     {
       "id": "it-gym-0002",
@@ -55,7 +96,8 @@
       "email": "info@bsideclimbing.it",
       "sources": [
         "https://www.bsideclimbing.it/",
-        "https://www.bsideclimbing.it/palestra/"
+        "https://www.bsideclimbing.it/palestra/",
+        "https://www.bsideclimbing.it/orari-e-tariffe/"
       ],
       "disciplines": [
         "boulder"
@@ -147,6 +189,50 @@
             ]
           }
         ]
+      },
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.bsideclimbing.it/orari-e-tariffe/",
+        "options": [
+          {
+            "type": "single",
+            "label": "Ingresso non socio",
+            "amountCents": 1800,
+            "notes": "Per chi non ha la tessera FASI."
+          },
+          {
+            "type": "first-visit",
+            "label": "Prima prova intera",
+            "amountCents": 1000
+          },
+          {
+            "type": "first-visit",
+            "label": "Prima prova studenti",
+            "amountCents": 800
+          },
+          {
+            "type": "single",
+            "label": "Singolo intero",
+            "amountCents": 1000
+          },
+          {
+            "type": "reduced",
+            "label": "Studenti Under 26 e categorie agevolate",
+            "amountCents": 800,
+            "notes": "Anche pensionati, guide alpine e istruttori CAI."
+          },
+          {
+            "type": "child",
+            "label": "Under 14",
+            "amountCents": 500
+          },
+          {
+            "type": "multi-entry",
+            "label": "10 ingressi interi",
+            "amountCents": 9000
+          }
+        ]
       }
     },
     {
@@ -183,11 +269,12 @@
       "region": "Piemonte",
       "address": "Via Reiss Romoli 122/10, Torino",
       "phone": "+393517506460",
-      "email": null,
+      "email": "boulderbar@gmail.com",
       "sources": [
         "https://www.boulderbar.it/index.php/dove-siamo",
         "https://www.boulderbar.it/index.php/chi-siamo/palestra",
-        "https://www.boulderbar.it/index.php/news"
+        "https://www.boulderbar.it/index.php/news",
+        "https://www.boulderbar.it/index.php/orari-e-tariffe"
       ],
       "disciplines": [
         "boulder"
@@ -200,7 +287,44 @@
       },
       "position": null,
       "media": [],
-      "verifiedOn": "2026-12-03"
+      "verifiedOn": "2026-12-03",
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.boulderbar.it/index.php/orari-e-tariffe",
+        "options": [
+          {
+            "type": "first-visit",
+            "label": "Primo ingresso con nuovo tesseramento",
+            "amountCents": 500,
+            "notes": "Scarpette incluse. Aggiungere la tessera secondo il periodo e la categoria; certificato medico richiesto."
+          },
+          {
+            "type": "single",
+            "label": "Singolo intero",
+            "amountCents": 1000,
+            "notes": "Richiesti tessera UISP o FASI valida e certificato medico sportivo."
+          },
+          {
+            "type": "student",
+            "label": "Studenti Under 25",
+            "amountCents": 800,
+            "notes": "Richiesti tessera UISP o FASI valida e certificato medico sportivo."
+          },
+          {
+            "type": "child",
+            "label": "Under 14",
+            "amountCents": 600,
+            "notes": "Richiesti tessera UISP o FASI valida e certificato medico sportivo."
+          },
+          {
+            "type": "multi-entry",
+            "label": "10 ingressi interi",
+            "amountCents": 9000,
+            "notes": "Richiesti tessera UISP o FASI valida e certificato medico sportivo. Carnet senza scadenza."
+          }
+        ]
+      }
     },
     {
       "id": "it-gym-0005",
@@ -213,7 +337,8 @@
       "email": "info@arenaboulder.it",
       "sources": [
         "https://www.arenaboulder.it/contatti/",
-        "https://www.arenaboulder.it/"
+        "https://www.arenaboulder.it/",
+        "https://www.arenaboulder.it/ingressi/"
       ],
       "disciplines": [
         "boulder"
@@ -227,7 +352,43 @@
         "license": "ODbL"
       },
       "media": [],
-      "verifiedOn": "2026-12-03"
+      "verifiedOn": "2026-12-03",
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.arenaboulder.it/ingressi/",
+        "options": [
+          {
+            "type": "single",
+            "label": "Giornaliero intero",
+            "amountCents": 1100
+          },
+          {
+            "type": "reduced",
+            "label": "Giornaliero ridotto",
+            "amountCents": 950,
+            "notes": "Per le categorie ammesse indicate dal gestore."
+          },
+          {
+            "type": "child",
+            "label": "Sotto i 6 anni",
+            "amountCents": 500,
+            "notes": "È necessario un accompagnatore responsabile."
+          },
+          {
+            "type": "subscription",
+            "label": "Mensile intero",
+            "amountCents": 7000,
+            "notes": "Per gli associati; quota associativa €12 a parte."
+          },
+          {
+            "type": "multi-entry",
+            "label": "11 ingressi interi",
+            "amountCents": 10400,
+            "notes": "Per gli associati; quota associativa €12 a parte."
+          }
+        ]
+      }
     },
     {
       "id": "it-gym-0006",
@@ -446,6 +607,37 @@
             ]
           }
         ]
+      },
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.stonemonkey.it/index.php/it/orari-e-tariffe",
+        "options": [
+          {
+            "type": "single",
+            "label": "Ingresso singolo",
+            "amountCents": 1000,
+            "notes": "Iscrizione annuale e tessera FASI obbligatorie; quote a parte."
+          },
+          {
+            "type": "child",
+            "label": "Under 16 accompagnati",
+            "amountCents": 500,
+            "notes": "Iscrizione annuale e tessera FASI obbligatorie; quote a parte."
+          },
+          {
+            "type": "multi-entry",
+            "label": "10 ingressi",
+            "amountCents": 7000,
+            "notes": "Carnet nominale valido 6 mesi. Iscrizione annuale e tessera FASI obbligatorie; quote a parte."
+          },
+          {
+            "type": "subscription",
+            "label": "Mensile",
+            "amountCents": 6000,
+            "notes": "Durata 30 giorni. Iscrizione annuale e tessera FASI obbligatorie; quote a parte."
+          }
+        ]
       }
     },
     {
@@ -517,7 +709,8 @@
       "email": "info@rockit-arrampicataroma.it",
       "sources": [
         "https://www.rockit-arrampicataroma.it/contatti/",
-        "https://www.rockit-arrampicataroma.it/la-struttura/"
+        "https://www.rockit-arrampicataroma.it/la-struttura/",
+        "https://www.rockit-arrampicataroma.it/abbonamenti/"
       ],
       "disciplines": [
         "climbing"
@@ -606,6 +799,45 @@
             ]
           }
         ]
+      },
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.rockit-arrampicataroma.it/abbonamenti/",
+        "options": [
+          {
+            "type": "first-visit",
+            "label": "Primo ingresso",
+            "amountCents": 1200
+          },
+          {
+            "type": "single",
+            "label": "Senza tesseramento dalla seconda visita",
+            "amountCents": 1800
+          },
+          {
+            "type": "single",
+            "label": "Singolo intero",
+            "amountCents": 1200,
+            "notes": "Il gestore pubblica separatamente la quota di iscrizione (€40 per 365 giorni)."
+          },
+          {
+            "type": "multi-entry",
+            "label": "12 ingressi interi",
+            "amountCents": 12000,
+            "notes": "Valido 12 mesi."
+          },
+          {
+            "type": "subscription",
+            "label": "Mensile intero",
+            "amountCents": 7500
+          },
+          {
+            "type": "subscription",
+            "label": "Trimestrale intero",
+            "amountCents": 19500
+          }
+        ]
       }
     },
     {
@@ -675,7 +907,67 @@
         "surveyMethod": 3
       },
       "media": [],
-      "verifiedOn": "2026-12-03"
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.scalart.it/contatti/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "14:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "09:00",
+                "closes": "12:00"
+              },
+              {
+                "opens": "14:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "14:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "09:00",
+                "closes": "12:00"
+              },
+              {
+                "opens": "14:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "14:00",
+                "closes": "22:00"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "it-gym-0014",
@@ -706,7 +998,50 @@
         "surveyMethod": 4
       },
       "media": [],
-      "verifiedOn": "2026-12-03"
+      "verifiedOn": "2026-12-03",
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.freeclimbingnapoli.it/",
+        "options": [
+          {
+            "type": "single",
+            "label": "Singolo open non soci",
+            "amountCents": 1700,
+            "notes": "Per chi ha meno di 14 anni occorre prenotare una lezione con istruttore."
+          },
+          {
+            "type": "single",
+            "label": "Singolo open soci",
+            "amountCents": 1200,
+            "notes": "Quota associativa annuale distinta (€30). Per chi ha meno di 14 anni serve prenotare una lezione con istruttore."
+          },
+          {
+            "type": "multi-entry",
+            "label": "3 ingressi open non soci",
+            "amountCents": 4700,
+            "notes": "Valido 2 mesi."
+          },
+          {
+            "type": "multi-entry",
+            "label": "5 ingressi open non soci",
+            "amountCents": 7000,
+            "notes": "Valido 4 mesi."
+          },
+          {
+            "type": "multi-entry",
+            "label": "5 ingressi open soci",
+            "amountCents": 5000,
+            "notes": "Valido 1 mese."
+          },
+          {
+            "type": "multi-entry",
+            "label": "11 ingressi open soci",
+            "amountCents": 9500,
+            "notes": "Valido 4 mesi."
+          }
+        ]
+      }
     },
     {
       "id": "it-gym-0015",
@@ -795,6 +1130,25 @@
           {
             "day": "sun",
             "intervals": []
+          }
+        ]
+      },
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-03",
+        "source": "https://doubledyno.it/",
+        "options": [
+          {
+            "type": "subscription",
+            "label": "Open mensile",
+            "amountCents": 4500,
+            "notes": "Accesso libero alla palestra; quota associativa annuale a parte."
+          },
+          {
+            "type": "subscription",
+            "label": "Open mensile con un corso",
+            "amountCents": 5500,
+            "notes": "Include un corso; quota associativa annuale a parte."
           }
         ]
       }
@@ -1329,7 +1683,8 @@
       "phone": "+393780679980",
       "email": "info@lacruxssd.it",
       "sources": [
-        "https://www.lacruxssd.it/"
+        "https://www.lacruxssd.it/",
+        "https://www.lacruxssd.it/negozio/"
       ],
       "disciplines": [
         "climbing"
@@ -1415,6 +1770,23 @@
           {
             "day": "sun",
             "intervals": []
+          }
+        ]
+      },
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.lacruxssd.it/negozio/",
+        "options": [
+          {
+            "type": "subscription",
+            "label": "Mensile adulti",
+            "amountCents": 4500
+          },
+          {
+            "type": "multi-entry",
+            "label": "10 ingressi",
+            "amountCents": 7000
           }
         ]
       }
@@ -1517,7 +1889,7 @@
         "climbing",
         "boulder"
       ],
-      "description": "Impianto indoor di Macerata con una zona boulder e corsi di arrampicata per adulti e bambini.",
+      "description": "Impianto indoor di Macerata con zona boulder e corsi per adulti e bambini. La scheda riporta gli orari invernali certi: per gli orari estivi e le aperture domenicali condizionate consulta il gestore.",
       "height": null,
       "position": {
         "lat": 43.305407,
@@ -1531,7 +1903,92 @@
         "surveyMethod": 4
       },
       "media": [],
-      "verifiedOn": "2026-12-03"
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.comune.macerata.it/vivere-il-comune/luoghi/arterisko-climbing/",
+        "week": [
+          {
+            "day": "mon",
+            "season": [
+              10,
+              5
+            ],
+            "intervals": [
+              {
+                "opens": "16:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "season": [
+              10,
+              5
+            ],
+            "intervals": [
+              {
+                "opens": "13:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "season": [
+              10,
+              5
+            ],
+            "intervals": [
+              {
+                "opens": "16:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "season": [
+              10,
+              5
+            ],
+            "intervals": [
+              {
+                "opens": "13:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "season": [
+              10,
+              5
+            ],
+            "intervals": [
+              {
+                "opens": "16:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "season": [
+              10,
+              4
+            ],
+            "intervals": [
+              {
+                "opens": "13:00",
+                "closes": "20:00"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "it-gym-0029",
@@ -4631,7 +5088,7 @@
         "boulder",
         "top-rope"
       ],
-      "description": "Nello Sport Center di Courmayeur si arrampica su pareti a corda alte fino a 12 metri. Ci sono anche un’area boulder, una MoonBoard e uno spazio di allenamento con travi. Gli orari cambiano con la stagione.",
+      "description": "Allo Sport Center di Courmayeur ci sono pareti a corda fino a 12 metri, una zona boulder con muri fino a 4,5 metri e una MoonBoard. La scheda riporta gli orari invernali: per periodo estivo, festività e aperture straordinarie consulta il gestore.",
       "height": {
         "metres": 12,
         "kind": "wall",
@@ -4639,7 +5096,147 @@
       },
       "position": null,
       "media": [],
-      "verifiedOn": "2026-12-03"
+      "verifiedOn": "2026-12-03",
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-03",
+        "source": "https://climbingcentercourmayeur.com/",
+        "options": [
+          {
+            "type": "single",
+            "label": "Singolo intero senza materiale",
+            "amountCents": 1600
+          },
+          {
+            "type": "single",
+            "label": "Singolo intero con materiale",
+            "amountCents": 2100
+          },
+          {
+            "type": "reduced",
+            "label": "Singolo ridotto senza materiale",
+            "amountCents": 1300,
+            "notes": "Per le categorie agevolate elencate dal gestore."
+          },
+          {
+            "type": "reduced",
+            "label": "Singolo ridotto con materiale",
+            "amountCents": 1800,
+            "notes": "Per le categorie agevolate elencate dal gestore."
+          },
+          {
+            "type": "multi-entry",
+            "label": "5 ingressi tesserati",
+            "amountCents": 5500,
+            "notes": "Tessera FASI in corso di validità."
+          },
+          {
+            "type": "multi-entry",
+            "label": "10 ingressi tesserati",
+            "amountCents": 9500,
+            "notes": "Tessera FASI in corso di validità."
+          },
+          {
+            "type": "subscription",
+            "label": "Mensile tesserati",
+            "amountCents": 8500,
+            "notes": "Tessera FASI in corso di validità."
+          }
+        ]
+      },
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://climbingcentercourmayeur.com/",
+        "week": [
+          {
+            "day": "mon",
+            "season": [
+              10,
+              4
+            ],
+            "intervals": []
+          },
+          {
+            "day": "tue",
+            "season": [
+              10,
+              4
+            ],
+            "intervals": [
+              {
+                "opens": "13:00",
+                "closes": "21:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "season": [
+              10,
+              4
+            ],
+            "intervals": [
+              {
+                "opens": "15:00",
+                "closes": "21:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "season": [
+              10,
+              4
+            ],
+            "intervals": [
+              {
+                "opens": "13:00",
+                "closes": "21:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "season": [
+              10,
+              4
+            ],
+            "intervals": [
+              {
+                "opens": "15:30",
+                "closes": "21:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "season": [
+              10,
+              4
+            ],
+            "intervals": [
+              {
+                "opens": "13:00",
+                "closes": "21:00"
+              }
+            ]
+          },
+          {
+            "day": "sun",
+            "season": [
+              10,
+              4
+            ],
+            "intervals": [
+              {
+                "opens": "10:30",
+                "closes": "21:00"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "it-gym-0070",
@@ -6111,7 +6708,7 @@
       "disciplines": [
         "boulder"
       ],
-      "description": "Megalab Climbing è una sala boulder in via Roma a Vallecrosia. Il club pubblica i dettagli dei pannelli e dei set di prese usati per gli allenamenti.",
+      "description": "Sala boulder in via Roma a Vallecrosia. Per l’allenamento dispone di due configurazioni MoonBoard, a 25° e 40°; sul sito il club indica i set di prese e i dettagli di configurazione.",
       "height": null,
       "position": {
         "lat": 43.7874963,
@@ -6798,7 +7395,7 @@
         "boulder",
         "climbing"
       ],
-      "description": "Il Vertical Climbing Center di Siracusa dispone di due sale boulder e di una parete didattica per i corsi a corda. Nell’area di allenamento ci sono MoonBoard, Campus Board e trave.",
+      "description": "Palestra di Siracusa con circa 300 m² arrampicabili, due sale boulder e pareti didattiche, anche per corsi con corda. Per l’allenamento sono disponibili una MoonBoard e pannelli Campus.",
       "height": null,
       "position": {
         "lat": 37.0765871,
@@ -12622,7 +13219,32 @@
         "surveyMethod": 3
       },
       "media": [],
-      "verifiedOn": "2026-12-03"
+      "verifiedOn": "2026-12-03",
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.monkyproject.it/terms",
+        "options": [
+          {
+            "type": "subscription",
+            "label": "Mensile multisport",
+            "amountCents": 8000,
+            "notes": "30 giorni. L’abbonamento comprende l’accesso alla struttura; i corsi seguono il calendario del gestore."
+          },
+          {
+            "type": "subscription",
+            "label": "Trimestrale multisport",
+            "amountCents": 20000,
+            "notes": "90 giorni; vale per le attività della palestra, non per il solo climbing."
+          },
+          {
+            "type": "subscription",
+            "label": "Annuale multisport",
+            "amountCents": 50000,
+            "notes": "365 giorni; vale per le attività della palestra, non per il solo climbing."
+          }
+        ]
+      }
     },
     {
       "id": "it-gym-0211",
