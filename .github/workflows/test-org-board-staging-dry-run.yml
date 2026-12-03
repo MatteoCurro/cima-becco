@@ -1,0 +1,68 @@
+name: Rehearse gym and CAI board against release snapshot
+on:
+  pull_request:
+    paths:
+      - 'scripts/qa-org-board-*'
+      - 'tests/sql/cima_org_disposable_*'
+      - '.github/workflows/test-org-board-staging-dry-run.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dry-run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      db:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: local-ci-only
+          POSTGRES_DB: cb_org_disposable_ci
+        options: >-
+          --health-cmd 'pg_isready -d cb_org_disposable_ci' --health-interval 5s
+          --health-timeout 4s --health-retries 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 9f4ce6bdcd8b4bb9e7d080e08507dd33f8458955
+          path: .ci-org-backend
+          sparse-checkout: |
+            supabase/migrations
+            tests/sql
+      - uses: actions/checkout@v4
+        with:
+          ref: 74145319021aa8dc08ea1617224b842cb1baf275
+          path: .ci-org-ui
+          sparse-checkout: |
+            src/components
+            src/lib
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Validate scoped registry and schema without provisioning accounts
+        env:
+          DB_CONTAINER: ${{ job.services.db.id }}
+        run: |
+          set -euo pipefail
+          db() { docker exec -i "$DB_CONTAINER" psql -X -U postgres -d cb_org_disposable_ci -v ON_ERROR_STOP=1; }
+          node scripts/qa-org-board-registry.mjs --report
+          sed '/^create table public.cima_admins/,$d' .ci-org-backend/tests/sql/cima_org_ci_bootstrap.sql | db
+          db < tests/sql/cima_org_disposable_admin_bootstrap.sql
+          db < .ci-org-backend/supabase/migrations/20261203210600_cima_org_access_v1.sql
+          db < .ci-org-backend/supabase/migrations/20261203210601_cima_org_board_v1.sql
+          node scripts/qa-org-board-registry.mjs --local-sql | db
+          db < tests/sql/cima_org_disposable_registry_smoke.sql
+          db < .ci-org-backend/tests/sql/cima_org_scoped_rls_smoke.sql
+          db < tests/sql/cima_org_disposable_registry_smoke.sql
+      - name: Typecheck the exact News and Courses component mounted in current dossier
+        run: |
+          set -euo pipefail
+          cp .ci-org-ui/src/components/GymPublicBoard.tsx .ci-org-ui/src/components/GymPublicBoard.scss \
+            .ci-org-ui/src/components/GymPublicBoard.test.tsx src/components/
+          cp .ci-org-ui/src/lib/gymPublicBoard.ts src/lib/
+          node scripts/qa-org-board-mount-ci.mjs
+          npm ci
+          npm run typecheck
+          npx vitest run src/components/GymPublicBoard.test.tsx
