@@ -1,12 +1,34 @@
 import { readFileSync } from 'node:fs';
 
 const LABELS = { climbing: 'Arrampicata', boulder: 'Boulder', lead: 'Lead', 'top-rope': 'Top rope', speed: 'Speed' };
+const DAY_LABELS = { mon:'Lunedì', tue:'Martedì', wed:'Mercoledì', thu:'Giovedì', fri:'Venerdì', sat:'Sabato', sun:'Domenica' };
+const MONTH_LABELS = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
 const text = (value) => typeof value === 'string' && value.trim().length > 0;
 const https = (value) => {
   if (typeof value !== 'string') return false;
   try { const url = new URL(value); return url.protocol === 'https:' && !!url.hostname && !url.username && !url.password; }
   catch { return false; }
 };
+
+function validOpeningHours(schedule, sources) {
+  if (!schedule || schedule.timezone !== 'Europe/Rome' || !/^\d{4}-\d{2}-\d{2}$/.test(schedule.checkedOn) ||
+    !https(schedule.source) || !sources.includes(schedule.source) || !Array.isArray(schedule.week) || !schedule.week.length)
+    return false;
+  const clock = value => typeof value === 'string' && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value);
+  const seen = new Set();
+  for (const row of schedule.week) {
+    if (!row || !Object.hasOwn(DAY_LABELS,row.day) || seen.has(row.day) || !Array.isArray(row.intervals)) return false;
+    seen.add(row.day);
+    if (row.season !== undefined && (!Array.isArray(row.season) || row.season.length !== 2 ||
+      !row.season.every(m=>Number.isInteger(m)&&m>=1&&m<=12))) return false;
+    let lastClose = '';
+    for (const period of row.intervals) {
+      if (!period || !clock(period.opens) || !clock(period.closes) || period.opens >= period.closes || period.opens < lastClose) return false;
+      lastClose = period.closes;
+    }
+  }
+  return true;
+}
 
 export function verifyClimbingGyms(value) {
   if (value?.coverage !== 'pilot_incomplete' || !Array.isArray(value.gyms) || value.gyms.length === 0)
@@ -24,6 +46,8 @@ export function verifyClimbingGyms(value) {
     if ((e.phone !== null && !/^\+\d{7,15}$/.test(e.phone)) ||
       (e.email !== null && !/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(e.email)))
       invalid('recapito non valido');
+    if (e.openingHours !== undefined && !validOpeningHours(e.openingHours,e.sources))
+      invalid('orari pubblici non validi o senza fonte');
     const p = e.position;
     if (p !== null && (!p || !Number.isFinite(p.lat) || !Number.isFinite(p.lng) ||
       p.lat < 35 || p.lat > 48 || p.lng < 6 || p.lng > 19 ||
@@ -52,6 +76,12 @@ export function writeClimbingGymPages({file,site,page,escape,crumbs}) {
   });
   for (const e of gyms) {
     const photo=e.media.find(m=>m.kind==='photo');
+    const hours=e.openingHours;
+    const openingHtml=hours?'<h2>Orari di apertura</h2><ul class="list">'+hours.week.map(row=>
+      '<li>'+DAY_LABELS[row.day]+(row.season?' ('+MONTH_LABELS[row.season[0]-1]+'–'+MONTH_LABELS[row.season[1]-1]+')':'')+
+      ': '+(row.intervals.length?row.intervals.map(period=>period.opens+'–'+period.closes).join(' · '):'Chiuso')+'</li>').join('')+
+      '</ul><p>Orario locale. <a href="'+escape(hours.source)+'">Fonte ufficiale degli orari e delle eccezioni</a>.</p>':'';
+
     page({
       path:'palestre/'+e.slug+'/', title:e.name+' · '+e.city+' · Cima Becco',
       description:e.description, noindex:true, image:photo?.url ?? null,
@@ -67,6 +97,7 @@ export function writeClimbingGymPages({file,site,page,escape,crumbs}) {
         '<p>'+escape(e.description)+'</p><p>'+escape(e.address)+'</p><p>'+
         escape(e.disciplines.map(k => LABELS[k]).join(' · '))+'</p>'+
         '<p><a href="'+escape(e.sources[0])+'" rel="noopener noreferrer">Fonte ufficiale</a></p>'+
+        openingHtml+
         (e.position?'<p>Posizione: © <a href="https://www.openstreetmap.org/copyright">contributori OpenStreetMap</a>.</p>':''),
     });
   }

@@ -33,3 +33,26 @@ test('rejects duplicate IDs, unsafe URLs, unsupported media and guessed coordina
   const media = structuredClone(fixture); media.gyms[0].media = [{kind:'logo',url:'https://example.com/logo.png'}];
   assert.throws(()=>verifyClimbingGyms(media),/riuso/);
 });
+
+test('opening hours keep seasonal cases, split shifts, explicit closure and source', () => {
+  const pages=[];
+  writeClimbingGymPages({file,site:'https://example.com',page:x=>pages.push(x),escape:s=>String(s),crumbs:()=>''});
+  assert.match(pages.find(p=>p.path==='palestre/b-side-torino/').body,/Sabato \(ottobre–maggio\): 12:30–19:00/);
+  assert.match(pages.find(p=>p.path==='palestre/double-dyno-cagliari/').body,/Domenica: Chiuso/);
+  assert.doesNotMatch(pages.find(p=>p.path==='palestre/arena-boulder-arco/').body,/Orari di apertura/);
+  const copy=structuredClone(fixture);
+  const gym=copy.gyms.find(x=>x.slug==='double-dyno-cagliari');
+  gym.openingHours.week[0].intervals=[{opens:'09:00',closes:'12:00'},{opens:'14:00',closes:'19:00'}];
+  assert.doesNotThrow(()=>verifyClimbingGyms(copy));
+  gym.openingHours.week[0].intervals[1].opens='11:00';
+  assert.throws(()=>verifyClimbingGyms(copy),/orari/);
+  gym.openingHours.week[0].intervals[1].opens='14:00';
+  gym.openingHours.source='https://example.com/not-the-gym';
+  assert.throws(()=>verifyClimbingGyms(copy),/orari/);
+});
+
+test('explicit split shift is retained on a published draft dossier',()=>{
+  const pages=[];
+  writeClimbingGymPages({file,site:'https://example.com',page:x=>pages.push(x),escape:s=>String(s),crumbs:()=>''});
+  assert.match(pages.find(p=>p.path==='palestre/lacrux-climbing-siderno/').body,/Sabato: 10:00–13:00 · 17:00–20:00/);
+});

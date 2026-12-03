@@ -31,3 +31,12 @@ test('licensed archival photo appears on the correct physical branch with author
   await expect(page.getByRole('figure').filter({hasText:'Foto d’archivio del 2012'})).toBeVisible();
   await expect(page.getByRole('link',{name:'CC BY-SA 3.0'}).first()).toHaveAttribute('href','https://creativecommons.org/licenses/by-sa/3.0/');
 });
+
+test('public gym opening hours identify closure and seasonal limits', async ({page})=>{
+  await page.goto('/palestre/double-dyno-cagliari/');
+  await expect(page.getByRole('heading',{name:'ORARI DI APERTURA.'})).toBeVisible();
+  await expect(page.getByRole('link',{name:'Fonte ufficiale degli orari'})).toHaveAttribute('href','https://doubledyno.it/');
+  await expect(page.getByText('Chiuso',{exact:true})).toHaveCount(2);
+  await page.goto('/palestre/b-side-torino/');
+  await expect(page.getByText('Sabato (ottobre–maggio)',{exact:true})).toBeVisible();
+});
