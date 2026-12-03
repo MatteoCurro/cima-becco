@@ -64,68 +64,6 @@
   background: var(--bg-raised);
 }
 
-.home-tabs {
-  display: flex;
-  gap: 8px;
-}
-
-.home-tab {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 56px;
-  padding: 0 14px;
-  border: none;
-  background: none;
-  color: var(--muted);
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
-.home-tab:hover {
-  color: var(--ink);
-}
-.home-tab.on {
-  color: var(--ink);
-}
-.home-tab::after {
-  content: '';
-  position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 2px;
-  height: 3px;
-  border-radius: 3px;
-  background: var(--ink);
-  transform: scaleX(0);
-  transition: transform 0.3s var(--ease-out);
-}
-.home-tab.on::after {
-  transform: scaleX(1);
-}
-.home-tab-icon {
-  display: inline-flex;
-  transition: transform 0.35s var(--ease-spring);
-}
-.home-tab:hover .home-tab-icon,
-.home-tab.on .home-tab-icon {
-  transform: scale(1.08) rotate(-3deg);
-}
-
-@media (max-width: 743px) {
-  .home-tabs {
-    grid-row: 2;
-    grid-column: 1 / -1;
-    justify-content: center;
-  }
-  .home-tab-icon svg {
-    width: 30px;
-    height: 30px;
-  }
-}
-
 /* The search pill */
 
 .home-search {
@@ -353,66 +291,11 @@
     padding-right: 72px;
   }
 }
-.home-load-error {
-  max-width: 620px;
-  margin: 24px auto 48px;
-  padding: 28px;
-  border: 1px solid var(--hairline);
-  border-radius: 18px;
-  text-align: center;
-}
-.home-load-error h2 { margin: 0 0 8px; }
-.home-load-error p { margin: 0 0 20px; color: var(--muted); }
 .home-row-nav button:hover:not(:disabled) {
   transform: scale(1.06);
   box-shadow: var(--shadow-pill-hover);
 }
 
-.tile {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-  padding: 0;
-  border: none;
-  background: none;
-  color: var(--ink);
-  font: inherit;
-  text-align: left;
-  text-decoration: none;
-  cursor: pointer;
-  scroll-snap-align: start;
-  animation: rise-in 0.5s var(--ease-out) both;
-  animation-delay: calc(min(var(--i, 0), 10) * 45ms);
-}
-
-.tile-media {
-  position: relative;
-  display: block;
-  aspect-ratio: 1;
-  margin-bottom: 8px;
-  overflow: hidden;
-  border-radius: 14px;
-  background: var(--bg-raised);
-}
-.tile-media .card-thumb,
-.tile-media .route-thumb {
-  width: 100%;
-  height: 100%;
-  border-radius: 0;
-}
-.tile-media .card-thumb img {
-  width: 100%;
-  height: 100%;
-  aspect-ratio: auto;
-  object-fit: cover;
-  transition: transform 0.6s var(--ease-out);
-}
-.tile:hover .tile-media .card-thumb img {
-  transform: scale(1.05);
-}
-
-.tile-badge,
 .result-badge {
   position: absolute;
   top: 12px;
@@ -429,70 +312,12 @@
   height: auto;
 }
 
-.tile-top,
 .result-card-top {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
   min-width: 0;
-}
-.tile-name {
-  overflow: hidden;
-  font-size: 14px;
-  font-weight: 600;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.tile-meta {
-  overflow: hidden;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.35;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.tile-meta strong {
-  color: var(--ink);
-  font-weight: 600;
-}
-@media (max-width: 743px) {
-  .tile-name,
-  .tile-meta {
-    font-size: 13px;
-  }
-}
-
-/* The "See all" card closing each landing row (Airbnb): same square as the
-   cards, soft grey, a small fan of the row's photos (or an arrow) and the words. */
-.see-all-card {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  padding: 16px;
-}
-.see-all-stack {
-  position: relative;
-  width: 78%;
-  aspect-ratio: 1.45;
-}
-.see-all-stack img {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 56%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border: 3px solid #fff;
-  border-radius: 12px;
-  background: var(--hairline);
-  box-shadow: 0 2px 8px rgb(0 0 0 / 16%);
-  transform: translateX(-50%) rotate(0deg);
-  transition: transform 0.35s var(--ease-out);
 }
 .see-all-stack.n2 img:nth-child(1),
 .see-all-stack.n3 img:nth-child(1) {
@@ -513,33 +338,6 @@
 .tile-see-all:hover .see-all-stack.n3 img:nth-child(3) {
   transform: translateX(-4%) translateY(8%) rotate(11deg);
 }
-.see-all-arrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  background: #fff;
-  color: var(--ink);
-  transition: transform 0.2s var(--ease-out);
-}
-.tile-see-all:hover .see-all-arrow {
-  transform: translateX(3px);
-}
-.see-all-label {
-  color: var(--ink);
-  font-size: 15px;
-  font-weight: 600;
-}
-.tile-see-all:focus-visible {
-  outline: none;
-}
-.tile-see-all:focus-visible .tile-media {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
-}
 
 .home-search-status {
   padding: 8px 16px;
@@ -559,57 +357,6 @@
 }
 .rating-count {
   color: var(--muted);
-}
-
-/* Contribute banner */
-
-.home-contribute {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  align-items: stretch;
-  margin-top: 56px;
-  overflow: hidden;
-  border-radius: 24px;
-  background: #fbf3ef;
-}
-.home-contribute-copy {
-  padding: 48px;
-}
-.home-contribute h2 {
-  margin: 0 0 12px;
-  font-size: clamp(26px, 3vw, 36px);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-}
-.home-contribute p {
-  max-width: 48ch;
-  margin: 0 0 28px;
-  color: var(--ink-2);
-  font-size: 16px;
-  line-height: 1.55;
-}
-.home-contribute-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.home-contribute-art svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-height: 220px;
-}
-.home-contribute-trail {
-  animation: trail-march 1.6s linear infinite;
-}
-@media (max-width: 743px) {
-  .home-contribute {
-    grid-template-columns: 1fr;
-  }
-  .home-contribute-copy {
-    padding: 32px 24px;
-  }
 }
 
 /* ─── Map page header ─────────────────────────────────────────────────── */
@@ -770,9 +517,6 @@
     linear-gradient(160deg, #f6efe9 0%, #efe6df 100%);
   color: var(--ink);
 }
-.tile-media .route-thumb {
-  aspect-ratio: auto;
-}
 .route-thumb svg {
   display: block;
   width: 100%;
@@ -815,7 +559,6 @@
   animation: fade-in 0.3s ease both;
   animation-delay: 1.3s;
 }
-.tile:hover .route-thumb .route-thumb-line,
 .result-item:hover .route-thumb .route-thumb-line {
   animation: draw-route 1.1s var(--ease-out) both;
 }
@@ -824,12 +567,6 @@
 
 .pin {
   animation: pin-in 0.3s var(--ease-spring) both;
-}
-.route-pin .pin-glyph {
-  color: var(--accent);
-}
-.route-pin.is-selected .pin-glyph {
-  color: #fff;
 }
 
 .maplibregl-popup.venue-popup .venue-card {
@@ -1179,10 +916,6 @@
   background: linear-gradient(90deg, #efefef 0%, #f7f7f7 40%, #efefef 80%);
   background-size: 200% 100%;
   animation: shimmer 1.3s linear infinite;
-}
-.tile.skeleton-card .sk-thumb {
-  aspect-ratio: 1;
-  border-radius: 16px;
 }
 .sk-heading {
   width: 180px;
@@ -2197,10 +1930,6 @@
   .saved-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-}
-.saved-grid .tile {
-  position: relative;
-  animation: none;
 }
 .saved-grid a {
   color: inherit;
@@ -3897,7 +3626,6 @@
 .place-art svg .near {
   fill: hsl(var(--hue) 28% 26%);
 }
-.tile:hover .place-art svg,
 .result-card:hover .place-art svg {
   transform: scale(1.04);
 }
@@ -3961,7 +3689,6 @@
    activity colour, because it holds a mix. */
 .route-pin.route-cluster .route-pin-badge { background: var(--ink); }
 
-.tile-top .activity-tag,
 .result-card-top .activity-tag {
   margin-left: auto;
 }
@@ -6270,19 +5997,6 @@
   font-size: 14px;
   white-space: nowrap;
 }
-
-/* ─── Route bookmarks (hearts on route cards, landing tiles and the panel) ── */
-
-/* The landing tile is a button, so its heart sits beside it in a wrapper. */
-.tile-wrap {
-  position: relative;
-  display: flex;
-  min-width: 0;
-  scroll-snap-align: start;
-}
-.tile-wrap > .tile {
-  flex: 1;
-}
 .route-bookmark {
   top: 10px;
   right: 10px;
@@ -8115,17 +7829,6 @@ html:has(.ac) {
 .cb-route-destination-list a small { color:var(--accent); }
 .cb-route-destinations h3 { margin:0 0 var(--cb-space-2); font:900 23px/1.1 var(--head); }
 .cb-route-destinations > p { font-size:12px; color:var(--muted); }
-.cb-basemap-control { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); overflow:hidden; width:min(216px,calc(100vw - 80px)); background:white; border:1px solid var(--line); margin-bottom:9px; }
-.cb-basemap-control button { min-width:44px; height:34px; background:white; color:var(--ink); border:0; padding:4px 10px; cursor:pointer; font:800 12px var(--body); }
-.cb-basemap-control button+button { border-left:1px solid var(--line); }
-.cb-basemap-control button.is-active { background:var(--ink); color:white; }
-.cb-basemap-control button:hover:not(.is-active) { background:var(--cbv1-lime); }
-.cb-basemap-control button:disabled { opacity:.42; cursor:not-allowed; }
-.cb-map-provider-switch { grid-column:1/-1; display:flex; align-items:stretch; width:100%; border-top:1px solid var(--line); }
-.cb-basemap-control .cb-map-provider-switch button { flex:1; min-width:0; padding-inline:8px; font-size:11px; }
-@media(min-width:731px) { .cb-basemap-control { display:flex; width:auto; } .cb-map-provider-switch { width:auto; border-top:0; border-left:1px solid var(--line); } }
-.maplibregl-ctrl-attrib { font-size:10px; }
-.maplibregl-ctrl-attrib a { color:var(--ink); }
 .route-pin.hike .route-pin-badge { background:#527a61; }
 .route-pin.trail .route-pin-badge { background:#73945f; }
 .route-pin.ferrata .route-pin-badge { background:#a98051; }

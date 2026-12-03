@@ -23,4 +23,20 @@
   --font-sans: var(--body); --font-display: var(--head); --font-impact: var(--head);
   --cima-hot: var(--accent); --cima-hot-dark: #db0056; --cima-neon: var(--cbv1-lime); --cima-forest: var(--ink); --cima-ink: var(--ink);
   --cima-sage: #b9cab9; --cima-pine: var(--cbv1-green-soft); --cima-paper: var(--paper); --cima-stone: var(--soft); --cima-ochre: #d8ae75;
+  /* Compatibility dimensions for the still-active GPX and search controls. */
+  --danger: #c13515;
+  --shadow-card: 0 6px 16px rgb(0 0 0 / 12%);
+  --radius: 12px;
+  --topbar-h: 64px;
+  --t1: 13px;
+  --t2: 15px;
+  --t3: 17px;
+  --t4: 20px;
+  --t5: 26px;
+  --s1: 8px;
+  --s2: 16px;
+  --s3: 24px;
+  --s4: 40px;
+  --s5: 64px;
+  color-scheme: light;
 }

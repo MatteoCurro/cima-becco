@@ -27,7 +27,7 @@ export function DossierHero({ eyebrow, title, summary, identityMedia, metrics, a
   eyebrow?: ReactNode; title: ReactNode; summary?: ReactNode; identityMedia?: ReactNode;
   metrics?: ReactNode; actions?: ReactNode; children?: ReactNode; media?: ReactNode;
 }) {
-  return <header className="cbv1-dossier__header">
+  return <header className="cbv1-dossier__header cb-column">
     {eyebrow && <div className="cbv1-dossier__eyebrow">{eyebrow}</div>}
     <div className="cbv1-dossier__identity cb-row cb-align-start cb-justify-between">
       <div className="cbv1-dossier__intro">
@@ -48,7 +48,7 @@ export function DossierTemplate({
   actions, sections, related = [],
 }: DossierTemplateProps) {
   return (
-    <article className="cbv1-dossier">
+    <article className="cbv1-dossier cb-column">
       <DossierHero eyebrow={eyebrow} title={title} summary={summary}
         identityMedia={identityMedia} metrics={metrics} actions={actions}/>
       {sections.map((section) => (

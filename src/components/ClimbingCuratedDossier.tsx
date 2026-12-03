@@ -435,7 +435,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
     ]}/>:null;
   // Stesso template e stessi dati per stage mappa e foto-topo.
   const dossierStage=(
-    <div className={'cb-climb-map-column'+(showPhotoTopos?'':' cb-climb-map-column--map')} id="cb-climb-map" ref={sidebarRef}>
+    <div className={'cb-climb-map-column cb-column'+(showPhotoTopos?'':' cb-climb-map-column--map')} id="cb-climb-map" ref={sidebarRef}>
         {showPhotoTopos&&<div className="cb-climb-sidebar-header">
           <span className="cb-climb-label">FALESIA / VIE SULLA ROCCIA</span>
           <strong>{fmt(photoRouteCount)} linee tracciate sulle fotografie</strong>

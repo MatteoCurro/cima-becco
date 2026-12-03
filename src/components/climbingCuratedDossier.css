@@ -47,7 +47,7 @@
 .cb-climb-route-row>.cb-climb-tick{justify-self:end}
 @media(min-width:981px){.cb-climb-route-row{grid-template-columns:minmax(0,1fr) auto auto}.cb-climb-route-row>a{grid-column:auto}}
 .cb-climb-route-row-meta>span:not(.cb-climb-grade){display:inline-flex;gap:4px;align-items:center;font-size:11px;color:#67806c;white-space:nowrap}
-.cb-climb-map-column{display:flex;flex-direction:column;gap:12px;min-width:0;padding:0 0 26px}
+.cb-climb-map-column{gap:var(--cb-space-3);padding:0 0 var(--cb-space-5)}
 .cb-climb-map-frame{border:0;border-radius:0;overflow:hidden;background:#fff;padding:0;scroll-margin-top:80px}
 .cb-climb-map-note{font-size:13px;line-height:1.55;color:var(--muted);margin:var(--cb-space-2) 0 0}
 .cb-climb-map-provenance{border-block:1px solid var(--line);padding:var(--cb-space-3) 0;margin:var(--cb-space-3) 0}
