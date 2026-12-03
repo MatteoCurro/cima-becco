@@ -1,0 +1,46 @@
+name: Private gym preview candidate
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/package-palestre-preview.yml'
+      - 'scripts/package-climbing-gym-preview.mjs'
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    env:
+      VITE_BUILD_SOURCEMAP: 'false'
+      VITE_COMMUNITY_ACCOUNTS_ENABLED: 'false'
+      VITE_COMMUNITY_ARCHIVE_ENABLED: 'false'
+      VITE_SUPABASE_URL: ''
+      VITE_SUPABASE_KEY: ''
+      VITE_GOOGLE_CLIENT_ID: ''
+      VITE_MAPBOX_TOKEN: ''
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: node --test scripts/test_climbing_gyms_v1.mjs scripts/test_discover_climbing_gyms_osm_v1.mjs
+      - run: npm ci
+      - run: npm run build
+      - run: node scripts/package-climbing-gym-preview.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: palestre-owner-preview-candidate
+          path: gym-preview/
+          retention-days: 7
+          if-no-files-found: error
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Smoke-test only the asset allowlist
+        shell: bash
+        run: |
+          mv dist full-site-not-uploaded
+          mv gym-preview dist
+          npx playwright test tests/cimabecco-v1-gyms.spec.ts --project=chromium --project=webkit
+        env:
+          CB_HOME_PREVIEW: '1'
