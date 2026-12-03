@@ -1,0 +1,28 @@
+name: Validate organization admin
+on:
+  pull_request:
+    paths:
+      - 'src/components/Organization*.tsx'
+      - 'src/components/organizationClaims.css'
+      - 'src/lib/organizationClaims.ts'
+      - 'scripts/build_admin_shell.mjs'
+      - 'tests/cimabecco-organization-admin.spec.ts'
+      - '.github/workflows/validate-organization-admin.yml'
+permissions:
+  contents: read
+jobs:
+  admin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test -- src/components/OrganizationAdminPage.test.tsx src/components/OrganizationClaimPanel.test.tsx
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npx playwright test tests/cimabecco-organization-admin.spec.ts --project=chromium --project=webkit
+        env:
+          CB_HOME_PREVIEW: '1'
