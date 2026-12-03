@@ -5,6 +5,7 @@ on:
       - 'src/components/GymPublicBoard*'
       - 'src/lib/gymPublicBoard*'
       - 'tests/sql/cima_org_board_http_fixture.sql'
+      - 'tests/helpers/gym-board-postgrest-proxy.mjs'
       - '.github/workflows/test-gym-board-postgrest.yml'
   workflow_dispatch:
 permissions:
@@ -61,7 +62,17 @@ jobs:
           VITE_GYM_BOARD_CI_INTEGRATION: 'true'
           VITE_SUPABASE_URL: 'http://127.0.0.1:39171'
           VITE_SUPABASE_KEY: 'test-public-role-only'
-        run: npx vitest run src/components/GymPublicBoard.integration.test.tsx
+        run: |
+          set -euo pipefail
+          node tests/helpers/gym-board-postgrest-proxy.mjs &
+          proxy=$!
+          trap 'kill "$proxy" 2>/dev/null || true' EXIT
+          for i in {1..20}; do
+            if curl --silent --fail 'http://127.0.0.1:39171/rest/v1/cima_org_posts?select=id' > /dev/null; then break; fi
+            sleep 0.3
+          done
+          curl --silent --fail 'http://127.0.0.1:39171/rest/v1/cima_org_posts?select=id' > /dev/null
+          npx vitest run src/components/GymPublicBoard.integration.test.tsx
       - name: Stop isolated REST gateway
         if: always()
         run: docker stop cb-test-postgrest || true
