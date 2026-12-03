@@ -1,0 +1,6 @@
+[
+  { "kind": "gym", "atlasId": "it-gym-0001", "expectedSlug": "king-rock-verona" },
+  { "kind": "gym", "atlasId": "it-gym-0075", "expectedSlug": "sportler-climbing-center-silea" },
+  { "kind": "cai", "atlasId": "org:cai:sezione:9210003", "expectedSlug": "cai-savona" },
+  { "kind": "cai", "atlasId": "org:cai:sezione:9220008", "expectedSlug": "cai-padova" }
+]
