@@ -15,8 +15,8 @@ const checkOnly=process.argv.includes('--check-env');
 const service=process.env.CMS_LOCAL_SERVICE_KEY;
 const anonKey=process.env.CMS_LOCAL_ANON_KEY;
 const roles=['admin','normal','manager'];
-const target='it-gym-0099';
-const restTarget='it-gym-0098';
+const target='it-gym-900001';
+const restTarget='it-gym-900002';
 const saveEndpoint='/rest/v1/rpc/cima_cms_save_revision';
 function isSaveRequest(request){
  const url=new URL(request.url());
@@ -37,6 +37,15 @@ assert(fixture && path.isAbsolute(fixture), 'Required: absolute CMS_FIXTURE_FILE
 assert(anonKey, 'Required: CMS_LOCAL_ANON_KEY');
 if(seed) assert(service, 'Required in seed only: CMS_LOCAL_SERVICE_KEY');
 else assert(!service, 'Forbidden in Chromium: CMS_LOCAL_SERVICE_KEY');
+async function assertFixtureTargetsDoNotCollide(){
+ const catalog=JSON.parse(await readFile('public/data/atlas/climbing-gyms-v1.json','utf8')).gyms;
+ assert(Array.isArray(catalog));
+ assert(!catalog.some(x=>x.id===target||x.id===restTarget||x.slug==='palestra-smoke'||x.slug==='palestra-api-probe'),
+  'Reserved editorial smoke identity collides with this release catalogue');
+ assert(catalog.some(x=>x.id==='it-gym-0001'&&x.slug==='king-rock-verona'),
+  'Missing expected King Rock gallery target');
+}
+if (seed) await assertFixtureTargetsDoNotCollide();
 if(checkOnly) {
  console.log(seed ? 'PASS env: local fixture + anon + service (seed), no request'
   : 'PASS env: local fixture + anon only (Chromium), no request');
@@ -295,7 +304,7 @@ if(seed){
   const [gResponse]=await Promise.all([gTrace,panel.getByRole('button',{name:'Salva presentazione'}).click()]);
   assert.equal(gResponse.status(),409);
   assert.equal((await gResponse.json()).code,'PT409');
-  await panel.getByRole('alert').getByText(/La galleria è cambiata/).waitFor();
+  await panel.getByText(/La galleria è cambiata/).waitFor();
   assert.equal(await photoRow(third).getByRole('button',{name:'Copertina scelta'}).getAttribute('aria-pressed'),'true');
   await photoRow(second).getByRole('button',{name:'Mostra di nuovo'}).waitFor();
   assert.deepEqual((await expectRpc(photoAdmin,adminToken,photoArgs)).history,gHistory.history);

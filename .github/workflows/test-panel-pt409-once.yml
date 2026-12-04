@@ -24,6 +24,7 @@ jobs:
           node --check "$fixture"
           node "$fixture" --check-matcher
           export CMS_FIXTURE_FILE=/tmp/editorial-check-only.json CMS_LOCAL_ANON_KEY=local-anon-placeholder
+          # Seed preflight also rejects synthetic IDs that collide with the shipped catalogue.
           CMS_LOCAL_SERVICE_KEY=local-service-placeholder node "$fixture" --seed --check-env
           env -u CMS_LOCAL_SERVICE_KEY node "$fixture" --check-env
           VITE_SUPABASE_KEY="$CMS_LOCAL_ANON_KEY" node -e 'if(process.env.VITE_SUPABASE_KEY!==process.env.CMS_LOCAL_ANON_KEY) process.exit(1)'
