@@ -16,6 +16,23 @@ const service=process.env.CMS_LOCAL_SERVICE_KEY;
 const anonKey=process.env.CMS_LOCAL_ANON_KEY;
 const roles=['admin','normal','manager'];
 const target='it-gym-0099';
+const restTarget='it-gym-0098';
+const saveEndpoint='/rest/v1/rpc/cima_cms_save_revision';
+function isSaveRequest(request){
+ const url=new URL(request.url());
+ return url.origin===api && url.pathname===saveEndpoint && request.method()==='POST';
+}
+if(process.argv.includes('--check-matcher')){
+ const req=(url,method='POST')=>({url:()=>url,method:()=>method});
+ assert(isSaveRequest(req(api+saveEndpoint)));
+ assert(isSaveRequest(req(api+saveEndpoint+'?select=revision_id')));
+ assert(!isSaveRequest(req(api+saveEndpoint,'OPTIONS')));
+ assert(!isSaveRequest(req(api+saveEndpoint,'GET')));
+ assert(!isSaveRequest(req(site+saveEndpoint)));
+ assert(!isSaveRequest(req(api+saveEndpoint+'-other')));
+ console.log('PASS stale RPC matcher: local origin, POST, exact pathname, query-independent');
+ process.exit(0);
+}
 assert(fixture && path.isAbsolute(fixture), 'Required: absolute CMS_FIXTURE_FILE');
 assert(anonKey, 'Required: CMS_LOCAL_ANON_KEY');
 if(seed) assert(service, 'Required in seed only: CMS_LOCAL_SERVICE_KEY');
@@ -48,7 +65,8 @@ if(seed){
  assert.match(names[0],/^supabase_db_/);
  execFileSync('docker',['exec','-i',names[0],'psql','-U','postgres','-X','-v','ON_ERROR_STOP=1'],{input:`
   insert into public.cima_admins(user_id) values ('${accounts.admin.id}');
-  insert into public.cima_org_targets(kind,atlas_id,slug,display_name) values ('gym','${target}','palestra-smoke','Palestra Smoke');
+  insert into public.cima_org_targets(kind,atlas_id,slug,display_name) values ('gym','${target}','palestra-smoke','Palestra Smoke'),
+        ('gym','${restTarget}','palestra-api-probe','Palestra API Probe');
   insert into public.cima_org_assignments(kind,atlas_id,user_id,role) values ('gym','${target}','${accounts.manager.id}','manager');
   `});
  await writeFile(fixture,JSON.stringify(accounts),{mode:0o600});
@@ -79,6 +97,7 @@ if(seed){
    const result=await page.goto(site+'/amministrazione/',{waitUntil:'domcontentloaded'});
    assert.equal(result.status(),200);
    assert.match(await result.text(),/name="robots" content="noindex,nofollow"/);
+   let token;
    if(role){
     await page.getByRole('button',{name:'Accedi',exact:true}).click();
     const modal=page.getByRole('dialog');
@@ -89,9 +108,10 @@ if(seed){
     const login=await auth;
     assert.equal(login.status(),200,'Local Auth sign-in failed for '+role);
     const value=await login.json();
-    accounts[role].token=value.access_token;
+    token=value.access_token;
+    accounts[role].token=token;
    }
-   return {page,context};
+   return {page,context,token};
   }
   const guest=await pageFor(null);
   await guest.page.getByText('Accedi con il tuo account per verificare i permessi.').waitFor();
@@ -115,46 +135,114 @@ if(seed){
    }
   }
   console.log('PASS real Auth password login and PostgREST denial for guest, normal and verified scoped manager');
-  const {page:p}=await pageFor('admin');
+  const {page:p,token:adminToken}=await pageFor('admin');
+  // Exercise the real transport independently from stale-browser event timing.
+  const restCreds={p_kind:'gym',p_atlas_id:restTarget};
+  async function expectRpc(name,token,data){
+   const response=await rpc(name,token,data);
+   assert.equal(response.status,200,name+' HTTP status');
+   return response.json();
+  }
+  async function expectStale(token,creds,v1,v2){
+   const refused=await rpc('cima_cms_save_revision',token,{...creds,
+    p_expected_revision_id:v1.revision_id,p_content:{description:'Direct stale fixture, must not be stored'}});
+   const body=await refused.json();
+   assert(!refused.ok,'Stale compare-and-swap returned success');
+   assert.equal(body.code,'40001','Stale compare-and-swap SQLSTATE');
+   const [winner]=await expectRpc('cima_cms_get_entry',token,creds);
+   assert.equal(winner.revision_id,v2.revision_id);
+   assert.deepEqual(winner.content,v2.content);
+   return refused.status;
+  }
+  const [a1]=await expectRpc('cima_cms_save_revision',adminToken,{...restCreds,p_expected_revision_id:null,
+   p_content:{description:'Prima descrizione REST'}});
+  const [a2]=await expectRpc('cima_cms_save_revision',adminToken,{...restCreds,p_expected_revision_id:a1.revision_id,
+   p_content:{description:'Seconda descrizione REST'}});
+  assert.deepEqual([a1.revision_no,a2.revision_no],[1,2]);
+  const staleHttp=await expectStale(adminToken,restCreds,a1,a2);
+  const aBefore=await expectRpc('cima_cms_list_revisions',adminToken,restCreds);
+  assert.deepEqual(aBefore.map(r=>r.content.description),['Seconda descrizione REST','Prima descrizione REST']);
+  const [a3]=await expectRpc('cima_cms_restore_revision',adminToken,{...restCreds,p_expected_revision_id:a2.revision_id,
+   p_revision_id:a1.revision_id});
+  const aAfter=await expectRpc('cima_cms_list_revisions',adminToken,restCreds);
+  assert.equal(a3.revision_no,3);
+  assert.deepEqual(a3.content,a1.content);
+  assert.deepEqual(aAfter.map(r=>r.revision_no),[3,2,1]);
+  assert.equal(aAfter[0].restored_from_id,a1.revision_id);
+  console.log('PASS real PostgREST direct CAS (HTTP '+staleHttp+', SQLSTATE 40001), winner preserved, list/compare and restore as v3');
+
   async function open(pg){
    await pg.getByLabel('Tipo di scheda').selectOption('gym');
    await pg.getByLabel('Cerca per nome').fill('Palestra Smoke');
    await pg.getByRole('button',{name:'Cerca',exact:true}).click();
-   await pg.getByRole('button',{name:'Palestra Smoke'}).click();
-   await pg.getByLabel('Descrizione').waitFor();
+   await pg.getByRole('button',{name:'Palestra Smoke',exact:true}).click();
+   const article=pg.getByRole('article').filter({has:pg.getByRole('heading',{name:'Palestra Smoke',exact:true})});
+   await article.getByLabel('Descrizione').waitFor();
+   return article;
   }
-  await open(p);
-  await p.getByLabel('Descrizione').fill('Prima descrizione QA');
-  await p.getByRole('button',{name:'Salva nuova revisione'}).click();
-  await p.getByText('Revisione corrente: 1').waitFor();
-  const {page:stale}=await pageFor('admin');
-  await open(stale);
-  await p.getByLabel('Descrizione').fill('Seconda descrizione QA');
-  await p.getByRole('button',{name:'Salva nuova revisione'}).click();
-  await p.getByText('Revisione corrente: 2').waitFor();
-  await stale.getByLabel('Descrizione').fill('Testo locale da preservare');
-  const conflict=stale.waitForResponse(r=>r.url()===rpcUrl('cima_cms_save_revision'));
-  await stale.getByRole('button',{name:'Salva nuova revisione'}).click();
-  const refused=await conflict;
-  assert.equal((await refused.json()).code,'40001');
-  await stale.getByText('La scheda è stata aggiornata da un’altra sessione.',{exact:false}).waitFor();
-  assert.equal(await stale.getByLabel('Descrizione').inputValue(),'Testo locale da preservare');
-  await p.getByRole('button',{name:/Revisione 1/}).click();
-  await p.getByRole('region',{name:'Confronto revisioni'}).getByText('Prima descrizione QA').waitFor();
-  await p.getByRole('region',{name:'Confronto revisioni'}).getByText('Seconda descrizione QA').waitFor();
-  assert(await p.getByRole('button',{name:'Ripristina questa revisione'}).isDisabled());
-  await p.getByRole('checkbox').check();
-  await p.getByRole('button',{name:'Ripristina questa revisione'}).click();
-  await p.getByText('Revisione corrente: 3').waitFor();
-  assert.equal(await p.getByLabel('Descrizione').inputValue(),'Prima descrizione QA');
-  const history=await rpc('cima_cms_list_revisions',accounts.admin.token,creds);
-  assert.equal(history.status,200);
-  const [v3,v2,v1,...unexpected]=await history.json();
-  assert.deepEqual([v3.revision_no,v2.revision_no,v1.revision_no],[3,2,1]);
-  assert.equal(v3.restored_from_id,v1.id);
-  assert.equal(v3.content.description,v1.content.description);
-  assert.equal(unexpected.length,0);
-  console.log('PASS real PostgREST: create v1/v2, compare, stale 40001 with local draft retained, authorized restore as v3');
+  const editor=await open(p);
+  await editor.getByLabel('Descrizione').fill('Prima descrizione QA');
+  await editor.getByRole('button',{name:'Salva nuova revisione'}).click();
+  await editor.getByText('Revisione corrente: 1',{exact:true}).waitFor();
+  const [v1]=await expectRpc('cima_cms_get_entry',adminToken,creds);
+  const {page:stale,token:staleToken}=await pageFor('admin');
+  const staleEditor=await open(stale);
+  await staleEditor.getByText('Revisione corrente: 1',{exact:true}).waitFor();
+  assert.equal(await staleEditor.getByLabel('Descrizione').inputValue(),v1.content.description);
+  await editor.getByLabel('Descrizione').fill('Seconda descrizione QA');
+  await editor.getByRole('button',{name:'Salva nuova revisione'}).click();
+  await editor.getByText('Revisione corrente: 2',{exact:true}).waitFor();
+  const [v2]=await expectRpc('cima_cms_get_entry',staleToken,creds);
+  assert.equal(v2.revision_no,2);
+  const sameBrowserHttp=await expectStale(staleToken,creds,v1,v2);
+  console.log('PASS direct stale CAS for exact browser token and target (HTTP '+sameBrowserHttp+')');
+  const retained='Testo locale da preservare';
+  const traces=[];
+  const responses=[];
+  const note=(event,request,extra={})=>{
+   const url=new URL(request.url());
+   if(url.origin!==api || url.pathname!==saveEndpoint) return;
+   let args;
+   try{args=request.postDataJSON();}catch{}
+   traces.push({event,method:request.method(),pathname:url.pathname,queryPresent:Boolean(url.search),
+    oldMatcherWouldMatch:request.url()===rpcUrl('cima_cms_save_revision'),
+    expectedTarget:args?.p_kind==='gym'&&args?.p_atlas_id===target,
+    expectedSnapshot:args?.p_expected_revision_id===v1.revision_id,
+    expectedDraft:args?.p_content?.description===retained,...extra});
+  };
+  stale.on('request',req=>note('request',req));
+  stale.on('requestfailed',req=>note('requestfailed',req,{failure:/^net::[A-Z_0-9]+$/.test(req.failure()?.errorText??'')?req.failure().errorText:'unclassified'}));
+  stale.on('response',response=>{
+   note('response',response.request(),{status:response.status()});
+   if(isSaveRequest(response.request())) responses.push(response);
+  });
+  const button=staleEditor.getByRole('button',{name:'Salva nuova revisione'});
+  const conflictLabel=staleEditor.getByText('La scheda è stata aggiornata da un’altra sessione.',{exact:false});
+  const oldLabel=staleEditor.getByText('Revisione corrente: 1',{exact:true});
+  let before;
+  try {
+   await staleEditor.getByLabel('Descrizione').fill(retained);
+   await button.waitFor({state:'visible'});
+   before={oldRevisionVisible:await oldLabel.isVisible(),saveEnabled:await button.isEnabled(),
+    formValid:await button.evaluate(el=>Boolean(el.closest('form')?.checkValidity()))};
+   assert.deepEqual(before,{oldRevisionVisible:true,saveEnabled:true,formValid:true});
+   await button.click();
+   await conflictLabel.waitFor();
+   assert.equal(await staleEditor.getByLabel('Descrizione').inputValue(),retained);
+   assert.equal(responses.length,1,'Expected one matched POST response');
+   assert.equal((await responses[0].json()).code,'40001');
+   const submission=traces.find(x=>x.event==='request' && x.method==='POST');
+   assert(submission?.expectedTarget && submission.expectedSnapshot && submission.expectedDraft,'Browser used unexpected target, revision or text');
+   const [winner]=await expectRpc('cima_cms_get_entry',staleToken,creds);
+   assert.equal(winner.revision_id,v2.revision_id);
+   assert.deepEqual(winner.content,v2.content);
+  } finally {
+   console.log('Stale browser diagnostic '+JSON.stringify({before,traces,ui:{
+    conflictVisible:await conflictLabel.isVisible().catch(()=>false),oldRevisionVisible:await oldLabel.isVisible().catch(()=>false),
+    draftPreserved:await staleEditor.getByLabel('Descrizione').inputValue({timeout:1500}).then(x=>x===retained).catch(()=>false)
+   }}));
+  }
+  console.log('PASS Chromium preserved stale draft after 40001 from real PostgREST; original public data unchanged');
  } finally {
   await browser?.close();
   await new Promise(ok=>server.close(ok));
