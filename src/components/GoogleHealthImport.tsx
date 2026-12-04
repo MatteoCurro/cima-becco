@@ -142,7 +142,7 @@ export function GoogleHealthImport({ elevationModel, venues, existingRoutes, onL
           <p>
             Link Google Health to pull GPS workouts from Fitbit, Pixel Watch and synced watches.
             <span className="ghealth-disclosure">
-              Cima Becco reads your workout list and GPS tracks to turn them into routes — nothing is stored until you
+              hillGPX reads your workout list and GPS tracks to turn them into routes — nothing is stored until you
               choose to publish.
             </span>
           </p>

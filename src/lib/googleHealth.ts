@@ -164,7 +164,7 @@ async function revokeGrant(value: string): Promise<void> {
     }
   });
   if (result.error && result.error !== 'invalid_token') {
-    throw new ApiError('Google could not unlink right now — try again, or remove the connected app under your Google account permissions.', 502, result.error);
+    throw new ApiError('Google could not unlink right now — try again, or remove hillGPX under your Google account permissions.', 502, result.error);
   }
 }
 
