@@ -1,0 +1,4 @@
+.news-editor { display:grid; gap:.65rem; max-inline-size:48rem; }
+.news-editor [role=group] { display:flex; flex-wrap:wrap; gap:.5rem; }
+.news-editor-body { min-block-size:12rem; padding:.7rem; border:1px solid currentColor; overflow-wrap:anywhere; }
+.news-editor [aria-pressed=true] { outline:2px solid currentColor; }
