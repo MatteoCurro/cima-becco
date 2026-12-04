@@ -24,3 +24,7 @@ La fixture usa Chromium reale, client Supabase del sito, un adapter HTTP **solo 
 ## Dopo il pilota
 
 Per vedere revisioni sul sito pubblico occorrono una pubblicazione esplicita, proiezione separata con whitelist, eventuale precedenza dei dati verificati rispetto al gestore, revoca/rollback e controllo delle pagine statiche. Per le foto serve un flusso distinto e completo: quarantena privata, ricodifica, anteprima, approvazione, derivato controllato, revoca e cronologia della copertina. Questa bozza non implementa nessuna di queste pubblicazioni.
+
+### Conflitto tra due sessioni
+
+Una revisione basata su una versione superata riceve HTTP 409, codice `PT409`. Non è il SQLSTATE `40001`, riservato ai fallimenti di serializzazione transitori e soggetto ai retry di PostgREST. Il server mantiene lock e confronto esatto della versione; non riscrive il vincitore e non aggiunge una versione per chi perde. L'interfaccia conserva la bozza finché l'operatore sceglie di ricaricare. Nessuna migrazione di produzione è stata applicata da questa preparazione.

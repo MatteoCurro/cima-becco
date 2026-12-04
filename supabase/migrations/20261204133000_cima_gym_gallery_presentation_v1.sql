@@ -78,7 +78,8 @@ begin
   if not found then raise exception 'active gym not found' using errcode='22023'; end if;
   select max(r.revision) into v_current from cima_gallery_private.revisions r where r.atlas_id=p_atlas_id;
   if v_current::text is distinct from p_expected_revision then
-    raise exception 'gallery revision conflict' using errcode='40001';
+    -- Stale input is permanent until reloaded, not a serialization failure that PostgREST retries.
+    raise exception 'gallery revision conflict' using errcode='PT409';
   end if;
   if p_restore_revision is not null then
     select r.* into v_restore from cima_gallery_private.revisions r

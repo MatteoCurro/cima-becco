@@ -33,7 +33,7 @@ export function normalizeContent(_kind:OrganizationKind, draft:EditorialContent)
   return { ...draft, description: description || null };
 }
 function take<T>(result:{data:unknown;error:{code?:string}|null}):T {
-  if(result.error?.code==='40001')throw new Error('La scheda è stata aggiornata da un’altra sessione. Riaprila prima di riprovare.');
+  if(result.error?.code==='PT409')throw new Error('La scheda è stata aggiornata da un’altra sessione. Riaprila prima di riprovare.');
   if(result.error)throw new Error('Operazione non disponibile. Verifica accesso e configurazione del CMS.');
   return result.data as T;
 }

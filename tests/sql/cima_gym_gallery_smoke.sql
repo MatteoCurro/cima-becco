@@ -42,7 +42,13 @@ begin
   begin
    perform public.cima_gym_gallery_admin_save('it-gym-0001',null,null,'{}','{}');
    raise exception 'Stale write accepted';
-  exception when serialization_failure then null; end;
+  exception when sqlstate 'PT409' then null; end;
+  history := public.cima_gym_gallery_admin_get('it-gym-0001');
+  if jsonb_array_length(history->'history') <> 1
+     or history->'history'->0->>'revision' <> rev1
+     or history->'history'->0->>'cover_id' <> second_photo then
+    raise exception 'Stale submission modified the winner or appended history';
+  end if;
   begin
    perform public.cima_gym_gallery_admin_save('it-gym-0001',rev1,'logo.webp','{}','{}');
    raise exception 'Logo accepted';

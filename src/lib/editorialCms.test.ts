@@ -17,7 +17,7 @@ it('compares edited and historical values including clearing a field',()=>{
   ]);
 });
 it('sends expected revision on writes and reports a stale edit without retrying',async()=>{
-  f.rpc.mockResolvedValueOnce({data:null,error:{code:'40001'}});
+  f.rpc.mockResolvedValueOnce({data:null,error:{code:'PT409'}});
   await expect(saveRevision(target,'revision-current',{description:'Modificata'})).rejects.toThrow('altra sessione');
   expect(f.rpc).toHaveBeenLastCalledWith('cima_cms_save_revision',expect.objectContaining({p_expected_revision_id:'revision-current',p_atlas_id:target.atlas_id}));
 });

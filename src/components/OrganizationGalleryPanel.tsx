@@ -73,7 +73,7 @@ export function OrganizationGalleryPanel({ atlasId }: { atlasId: string }) {
         p_ordered_ids: reset ? [] : order, p_hidden_ids: reset ? [] : hidden, p_restore_revision: restore ?? null,
       });
       if (result.error) {
-        setError(result.error.code === '40001' ? 'La galleria è cambiata. Ricarica prima di salvare.'
+        setError(result.error.code === 'PT409' ? 'La galleria è cambiata. Ricarica prima di salvare.'
           : 'Non è stato possibile salvare la galleria.');
         return;
       }

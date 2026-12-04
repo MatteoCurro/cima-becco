@@ -106,7 +106,7 @@ const server=createServer(async(req,res)=>{
    return name==='cima_org_is_admin'?rows[0].allowed:rows;
   });
   return respond(res,200,data);
- }catch(e){return respond(res,e.code==='42501'?403:e.code==='40001'?409:400,{message:e.message,code:e.code});}
+ }catch(e){return respond(res,e.code==='42501'?403:e.code==='PT409'?409:400,{message:e.message,code:e.code});}
 });
 await new Promise((ok,fail)=>{server.once('error',fail);server.listen(38007,'127.0.0.1',ok);});
 let browser;
