@@ -4,6 +4,7 @@ export type HomeMapWeather={
   mode:'clear'|'rain'|'snow'|'fog';
   light:'neutral'|'day'|'dawn'|'dusk'|'night';
   localTime:string|null;
+  lightMix?:{dawn:number;dusk:number;night:number};
 };
 
 const rainCodes=new Set([51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,99]);
@@ -49,13 +50,20 @@ export function parseHomeMapWeather(raw:unknown):HomeMapWeather|null{
     rain&&(weatherCode===null||!rainCodes.has(weatherCode))?'Precipitazioni':knownLabel??fallbackLabel;
   const now=clock(current.time),isDay=numeric(current.is_day);
   let light:HomeMapWeather['light']=isDay===0?'night':isDay===1?'day':'neutral';
+  let lightMix:HomeMapWeather['lightMix'];
   if(now){
     const sunrise=sameDay(daily.sunrise,now),sunset=sameDay(daily.sunset,now);
     if(sunrise&&sunset&&sunrise.minutes<sunset.minutes){
       const afterRise=now.minutes-sunrise.minutes,beforeSet=sunset.minutes-now.minutes;
+      // Ramp between the night, golden hour and clear basemap using the
+      // provider's local clock and that cell's own solar event timestamps.
+      const unit=(x:number)=>Math.max(0,Math.min(1,x));
+      const night=1-unit((Math.min(afterRise,beforeSet)+35)/35);
+      lightMix={night,dawn:afterRise<beforeSet?(1-night)*(1-unit(afterRise/42)):0,
+        dusk:beforeSet<afterRise?(1-night)*(1-unit(beforeSet/42)):0};
       light=afterRise < -30 || beforeSet < -30?'night':
         afterRise<38?'dawn':beforeSet<38?'dusk':'day';
     }
   }
-  return {temp,label,mode,light,localTime:now?.hhmm??null};
+  return {temp,label,mode,light,localTime:now?.hhmm??null,...(lightMix?{lightMix}:{})};
 }

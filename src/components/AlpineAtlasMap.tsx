@@ -1,3 +1,5 @@
+import { HomeSatelliteAtmosphere } from '../map/homeSatelliteAtmosphere';
+import type { HomeMapWeather } from '../lib/homeMapWeather';
 import { createAtlasIcon, isAtlasIconName } from './AtlasIcon';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import '../alpineMap.css';
@@ -6,7 +8,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import '../map/worker';
 import type { Route } from '../types';
 import { MAP_STYLE_URL, MAP_LIGHT_STYLE_URL } from '../map/constants';
-import { installMountainBasemap, setMountainTerrain, MountainBasemapControl, preferredBasemap, preferredTileProvider, hasMapboxTiles, type MountainBasemap } from '../map/mountainBasemap';
+import { installMountainBasemap, setMountainBasemap, setMountainTerrain, MountainBasemapControl, preferredBasemap, preferredTileProvider, hasMapboxTiles, type MountainBasemap } from '../map/mountainBasemap';
 import { addRouteHoverLayer, setRouteHover } from '../map/layers';
 import { nearestRoutePointIndex } from '../lib/routeHover';
 import { atlasCameraFrame, type AtlasCameraFrame } from '../map/atlasCamera';
@@ -126,6 +128,10 @@ interface Props {
   initialPointZoom?:number;
   /** Override only this map's initial base style; other Atlas maps keep user preference. */
   initialBasemap?:MountainBasemap;
+  onHomeBasemapChange?:(mode:MountainBasemap)=>void;
+  onHomeProjectionChange?:(perspective:boolean)=>void;
+  controlledHomeBasemap?:MountainBasemap;
+  homeAtmosphere?:HomeMapWeather|null;
   /** Explicit camera contract: index is always 2D, home/dossier can opt into DEM. */
   presentation?:'index'|'detail'|'home';
   pitch?:number;
@@ -182,13 +188,16 @@ function navigateToFrame(map:MapLibreMap,frame:AtlasCameraFrame,resetZoom=false)
     map.fitBounds(frame.bounds,{padding:frame.padding,maxZoom:frame.maxZoom,duration:400});
   }
 }
-export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,contextualPoints=NO_NATURAL_POINTS,illustrativeRegions=NO_SECTOR_REGIONS,climbingApproaches=NO_CLIMBING_APPROACHES,naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,maxFitNaturalZoom=14,initialPointZoom=13,onNaturalSelect,onNaturalHover,onCoordinatePick,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,highlightedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=NO_WATER,selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap:requestedBasemap,pitch:requestedPitch,onCameraSettled,onWebglUnavailable,highlightedNaturalSlug=null,highlightedPlaceSlug=null,presentation='index',naturalPreviewHref,routePreviewHref}:Props) {
+export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,contextualPoints=NO_NATURAL_POINTS,illustrativeRegions=NO_SECTOR_REGIONS,climbingApproaches=NO_CLIMBING_APPROACHES,naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,maxFitNaturalZoom=14,initialPointZoom=13,onNaturalSelect,onNaturalHover,onCoordinatePick,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,highlightedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=NO_WATER,selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap:requestedBasemap,controlledHomeBasemap,onHomeBasemapChange,onHomeProjectionChange,homeAtmosphere,pitch:requestedPitch,onCameraSettled,onWebglUnavailable,highlightedNaturalSlug=null,highlightedPlaceSlug=null,presentation='index',naturalPreviewHref,routePreviewHref}:Props) {
   const v1=typeof document!=='undefined'&&document.documentElement.classList.contains('cb-cimabecco-v1');
   const initialBasemap=requestedBasemap??(v1&&presentation==='index'?'topo':preferredBasemap());
   const initialProvider=preferredTileProvider();
   const pitch=presentation==='index' ? 0
     : requestedPitch??(presentation==='detail'?48:0);
   const [detail3d,setDetail3d]=useState(true);
+  const [detailBasemap,setDetailBasemap]=useState(initialBasemap);
+  const usesDetailOptions=presentation==='detail'&&pitch>0;
+  const menuBasemap=controlledHomeBasemap??detailBasemap;
   const activePitch=presentation==='detail'&&!detail3d?0:pitch;
   const container=useRef<HTMLDivElement>(null);
   const mapRef=useRef<MapLibreMap | null>(null);
@@ -237,6 +246,8 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
   const onWaterSelectRef=useRef(onWaterSelect);onWaterSelectRef.current=onWaterSelect;
   const initialized=useRef(false);
   const [ready,setReady]=useState(false);
+  const atmosphereRef=useRef<HomeSatelliteAtmosphere|null>(null);
+  const usesHomeOptions=presentation==='home'&&controlledHomeBasemap!==undefined;
   const [webglFailed,setWebglFailed]=useState(false);
   const [mapRenderPhase,setMapRenderPhase]=useState<MapRenderPhase>('loading');
   const [showTrails,setShowTrails]=useState(Boolean(selected || routes.length));
@@ -290,7 +301,6 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
       const reason=String(event.error||'');
       if(/GPUInitializationError|WebGL/i.test(reason))rasterFallback();
     });
-    map.addControl(new MountainBasemapControl(initialBasemap,initialProvider),'top-right');
     map.addControl(new NavigationControl({showCompass:v1&&presentation!=='index'}),'bottom-right');
     if(v1&&presentation==='index'){
       map.dragRotate.disable();
@@ -332,6 +342,12 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
         map.getContainer().dataset.cbv1Contours=
           map.getLayer('cbv1-contours')?'installed':'unavailable';
         map.getContainer().dataset.cbv1MapboxPublicToken=hasMapboxTiles?'configured':'missing';
+      }
+      // Before all editorial layers: terrain raster underneath, route, points
+      // and geographic labels above, no extra canvas and no pointer overlay.
+      if(usesHomeOptions){
+        atmosphereRef.current=new HomeSatelliteAtmosphere();
+        map.addLayer(atmosphereRef.current);
       }
       addAlpinePlaceLayers(map,places,{kind,onSelect:(place)=>onSelectRef.current?.(place),getPlace:(slug)=>placesRef.current.find(p=>p.slug===slug)});
       // V1 only: separate unclustered halo; the classic map has no extra layers.
@@ -530,9 +546,9 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
       }
       map.addSource('cb-atlas-nearby-routes',{type:'geojson',data:EMPTY_LINE});
       map.addLayer({id:'cb-atlas-nearby-route-outline',type:'line',source:'cb-atlas-nearby-routes',
-        paint:{'line-color':'#fff','line-width':6,'line-opacity':.92}});
+        paint:{'line-color':'#fff','line-width':6,'line-opacity':presentation==='home'?1:.92}});
       map.addLayer({id:'cb-atlas-nearby-route-line',type:'line',source:'cb-atlas-nearby-routes',
-        paint:{'line-color':'#f71970','line-width':3.2,'line-opacity':.9}});
+        paint:{'line-color':'#f71970','line-width':3.2,'line-opacity':presentation==='home'?1:.9}});
       // Click on a documented original GPX opens a factual preview only when
       // its identifier has an independently linked canonical dossier URL.
       map.on('click','cb-atlas-nearby-route-line',event=>{
@@ -796,6 +812,27 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
   },[ready,showWater]);
 
   useEffect(()=>{
+    const map=mapRef.current;
+    if(!map||!ready||webglFailed||usesHomeOptions||usesDetailOptions)return;
+    const control=new MountainBasemapControl(initialBasemap,initialProvider);
+    map.addControl(control,'top-right');
+    return()=>{if(map.hasControl(control))map.removeControl(control);};
+  },[initialBasemap,initialProvider,ready,usesDetailOptions,usesHomeOptions,webglFailed]);
+  useEffect(()=>{
+    const map=mapRef.current;
+    if(!map||!ready||webglFailed||(!usesHomeOptions&&!usesDetailOptions))return;
+    const update=()=>{
+      setMountainBasemap(map,menuBasemap,initialProvider);
+    };
+    update();
+    map.on('style.load',update);
+    return()=>{map.off('style.load',update);};
+  },[menuBasemap,initialProvider,ready,usesDetailOptions,usesHomeOptions,webglFailed]);
+  useEffect(()=>{
+    if(ready&&usesHomeOptions)atmosphereRef.current?.setObservation(homeAtmosphere??null,
+      !webglFailed&&activePitch>0&&controlledHomeBasemap==='satellite');
+  },[activePitch,controlledHomeBasemap,homeAtmosphere,ready,usesHomeOptions,webglFailed]);
+  useEffect(()=>{
     const map=mapRef.current;if(!map||!ready||webglFailed)return;
     const applyTerrain=()=>{
       // Keep late DEM tile arrivals and end-of-pan snapping out of the
@@ -942,9 +979,25 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
     bbox:fallbackBbox,layer:'mapnik',marker:fallbackLat+','+fallbackLng,
   }).toString();
   return <div className="cb-atlas-map-wrap" data-presentation={presentation} data-dem-eligible={!webglFailed&&(presentation==='home'||pitch>0)} data-coordinate-pick={Boolean(onCoordinatePick)} data-route-cursor={hoverPoint?hoverPoint.join(","):"none"} data-cursor-ready={ready&&onRouteHover?"true":"false"}>
-    <details className="cb-map-layer-switches">
+    <details className={'cb-map-layer-switches'+(usesHomeOptions?' cbv1-home-map-options':'')} onKeyDown={event=>{
+      if(event.key!=='Escape'||!event.currentTarget.open)return;
+      event.currentTarget.open=false;
+      event.currentTarget.querySelector('summary')?.focus();
+    }}>
       <summary aria-label="Opzioni della mappa"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg> Opzioni</summary>
       <div className="cb-map-layer-options" role="group" aria-label="Controlli della mappa">
+      {(usesHomeOptions||usesDetailOptions)&&<div className="cb-map-option-pair" role="group" aria-label="Tipo di carta">
+        <button type="button" aria-label="Carta topografica con sentieri e isoipse" aria-pressed={menuBasemap==='topo'}
+          disabled={webglFailed} onClick={()=>usesHomeOptions?onHomeBasemapChange?.('topo'):setDetailBasemap('topo')}>TOPO</button>
+        <button type="button" aria-label="Vista satellitare" aria-pressed={menuBasemap==='satellite'}
+          disabled={webglFailed} onClick={()=>usesHomeOptions?onHomeBasemapChange?.('satellite'):setDetailBasemap('satellite')}>SAT</button>
+      </div>}
+      {usesHomeOptions&&<div className="cb-map-option-pair" role="group" aria-label="Proiezione">
+        <button type="button" aria-pressed={!webglFailed&&activePitch>0} disabled={webglFailed}
+          onClick={()=>onHomeProjectionChange?.(true)}>3D</button>
+        <button type="button" aria-pressed={webglFailed||activePitch===0}
+          onClick={()=>onHomeProjectionChange?.(false)}>2D</button>
+      </div>}
       {presentation==='detail'&&pitch>0&&!webglFailed&&<button type="button"
         aria-label={detail3d?'Passa alla vista 2D zenitale':'Attiva rilievo 3D'}
         aria-pressed={detail3d} onClick={()=>setDetail3d(v=>!v)}>
@@ -965,7 +1018,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
     {!webglFailed&&v1&&(mapRenderPhase==='slow'||mapRenderPhase==='degraded')&&
       <div className="cb-atlas-render-notice" role="status">
         <strong>{mapRenderPhase==='degraded'?'Carta topografica incompleta':'Caricamento cartografico lento'}</strong>
-        <span>La mappa resta navigabile. Puoi provare SAT dai controlli in alto a destra.</span>
+        <span>La mappa resta navigabile. Puoi provare SAT {usesHomeOptions||usesDetailOptions?'nelle opzioni della mappa':'dai controlli in alto a destra'}.</span>
       </div>}
     {webglFailed
       ? <div className="cb-atlas-map cb-atlas-raster-fallback" style={{height}}>

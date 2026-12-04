@@ -22,3 +22,7 @@
 .cbv1-lakes__legend-inline .cb-lake-key-g2 { background:#57abb7; }
 .maplibregl-ctrl-attrib { font-size:10px; }
 .maplibregl-ctrl-attrib a { color:var(--ink); }
+
+.cb-map-option-pair { display:grid; grid-template-columns:repeat(2,minmax(45px,1fr)); gap:var(--cb-space-1); }
+.cb-map-option-pair button { justify-content:center; }
+.cb-map-option-pair button:disabled { opacity:.4; cursor:not-allowed; }

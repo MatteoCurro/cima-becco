@@ -25,5 +25,11 @@ describe('Meteo attuale al centro della mappa',()=>{
     expect(at('2030-01-01T16:47')?.light).toBe('dusk');
     expect(at('2030-01-01T23:15')?.light).toBe('night');
     expect(at('2030-01-02T23:15')?.light).toBe('neutral');
+    expect(at('2030-01-01T07:07')?.lightMix).toEqual({night:1,dawn:0,dusk:0});
+    expect(at('2030-01-01T07:33')?.lightMix?.dawn).toBeGreaterThan(.6);
+    expect(at('2030-01-01T07:42')?.lightMix).toEqual({night:0,dawn:1,dusk:0});
+    expect(at('2030-01-01T07:59')?.lightMix?.dawn).toBeLessThan(.65);
+    expect(at('2030-01-01T12:10')?.lightMix).toEqual({night:0,dawn:0,dusk:0});
+    expect(at('2030-01-01T16:38')?.lightMix).toEqual({night:0,dawn:0,dusk:1});
   });
 });

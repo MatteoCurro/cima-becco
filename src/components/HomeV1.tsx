@@ -3,10 +3,9 @@ import { AtlasIcon } from './AtlasIcon';
 import {useEffect,useMemo,useState} from 'react';
 import {AtlasShell, V1Brand, V1FloatingNavigation} from '../cimabecco-v1';
 import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
-import {HomeMapAtmosphere} from './HomeMapAtmosphere';
 import {loadRouteBySlug} from '../lib/routeTiles';
 import {FaIcon, type FaIconName} from './FaIcon';
-import {hasMapboxTiles} from '../map/mountainBasemap';
+import {hasMapboxTiles,type MountainBasemap} from '../map/mountainBasemap';
 import {parseHomeMapWeather,type HomeMapWeather} from '../lib/homeMapWeather';
 import {DATA_BASE} from '../lib/venues';
 import {validHomeEditorialFeed,homeTerritoryForDay,romeDay,
@@ -52,10 +51,12 @@ export function HomeV1({routes}:{routes:Route[]}){
  const [loaded,setLoaded]=useState(false);
  const [focusRoute,setFocusRoute]=useState<Route|null>(null);
  const [pitch3d,setPitch3d]=useState(true);
+ const [basemap,setBasemap]=useState<MountainBasemap>(hasMapboxTiles?'satellite':'topo');
  const [terrainAvailable,setTerrainAvailable]=useState(true);
  const [hovered,setHovered]=useState<string|null>(null);
  const [camera,setCamera]=useState<{lat:number;lng:number}|null>(null);
  const [weatherState,setWeatherState]=useState<{key:string;data:HomeMapWeather|null;error?:boolean}|null>(null);
+ const [lastGoodAtmosphere,setLastGoodAtmosphere]=useState<HomeMapWeather|null>(null);
  const now=useMemo(()=>new Date(),[]);
  const date=romeDay(now);
  useEffect(()=>{
@@ -98,15 +99,21 @@ export function HomeV1({routes}:{routes:Route[]}){
    if(!weatherKey||cameraLat===null||cameraLng===null)return;
    let stopped=false,controller:AbortController|null=null;
    let timer:number;
+   let deadline:number|undefined;
+   let failures=0;
    const refresh=async()=>{
      const hit=weatherCache.get(weatherKey);
      const age=hit?Date.now()-hit.stored:Infinity;
      if(hit&&age<WEATHER_CACHE_MS){
        setWeatherState({key:weatherKey,data:hit.data});
+       setLastGoodAtmosphere(hit.data);
        timer=window.setTimeout(refresh,WEATHER_CACHE_MS-age);
        return;
      }
+     setWeatherState({key:weatherKey,data:null});
      controller=new AbortController();
+     const request=controller;
+     deadline=window.setTimeout(()=>request.abort(),failures?4500:4000);
      const url='https://api.open-meteo.com/v1/forecast?'+new URLSearchParams({
        latitude:String(cameraLat),longitude:String(cameraLng),
        current:'temperature_2m,weather_code,precipitation,snowfall,is_day',
@@ -123,15 +130,22 @@ export function HomeV1({routes}:{routes:Route[]}){
          if(oldest!==undefined)weatherCache.delete(oldest);
        }
        weatherCache.set(weatherKey,{data,stored:Date.now()});
+       failures=0;
        setWeatherState({key:weatherKey,data});
+       setLastGoodAtmosphere(data);
      }catch{
        if(stopped)return;
+       if(++failures<2){
+         timer=window.setTimeout(refresh,1800);
+         return;
+       }
        setWeatherState({key:weatherKey,data:null,error:true});
-     }
-     timer=window.setTimeout(refresh,WEATHER_CACHE_MS);
+       setLastGoodAtmosphere(null);
+     }finally{clearTimeout(deadline);}
+     timer=window.setTimeout(refresh,failures?60_000:WEATHER_CACHE_MS);
    };
    timer=window.setTimeout(refresh,1600);
-   return()=>{stopped=true;clearTimeout(timer);controller?.abort();};
+   return()=>{stopped=true;clearTimeout(timer);clearTimeout(deadline);controller?.abort();};
  },[cameraLat,cameraLng,weatherKey]);
  const categories=<nav className="sideNav cb-row cb-align-center" aria-label="Navigazione rapida">
        <a className="navBtn active" href="/">Il territorio di oggi</a>
@@ -184,20 +198,12 @@ export function HomeV1({routes}:{routes:Route[]}){
        routePreviewHref={route=>focusItems.find(item=>item.slug==='route:'+route.slug)?.href??null}
        fitNaturalPoints maxFitNaturalZoom={13} initialPointZoom={11.5}
        highlightedNaturalSlug={hovered}
-       initialBasemap={hasMapboxTiles?'satellite':'topo'}
+       initialBasemap={hasMapboxTiles?'satellite':'topo'} controlledHomeBasemap={basemap}
+       onHomeBasemapChange={setBasemap} onHomeProjectionChange={setPitch3d}
+       homeAtmosphere={lastGoodAtmosphere}
        pitch={pitch3d&&terrainAvailable?61:0} onCameraSettled={setCamera}
        onWebglUnavailable={()=>setTerrainAvailable(false)}
        height="100%" caption={territory?.title||'Atlante delle Dolomiti'}/>
-     {pitch3d&&terrainAvailable&&<HomeMapAtmosphere center={weatherKey} data={weather??null}/>}
-     <div id="mapTopBar">
-       <div className="mapTopActions"><div className="pillSwitch" role="group" aria-label="Proiezione">
-         <button type="button" className={pitch3d&&terrainAvailable?'active':''} aria-pressed={pitch3d&&terrainAvailable}
-           disabled={!terrainAvailable} title={terrainAvailable?'Attiva il terreno 3D':'Rilievo 3D non disponibile su questo dispositivo'}
-           onClick={()=>setPitch3d(true)}>3D</button>
-         <button type="button" className={!pitch3d||!terrainAvailable?'active':''} aria-pressed={!pitch3d||!terrainAvailable}
-           onClick={()=>setPitch3d(false)}>2D</button>
-       </div></div>
-     </div>
      {portrait?.cover&&<a href={portrait.href} className="focusPhotoCard"
        style={{backgroundImage:'url('+JSON.stringify(portrait.cover.url)+')'}}>
        <small>{portrait.label} · FOTO VERIFICATA</small>
@@ -207,7 +213,7 @@ export function HomeV1({routes}:{routes:Route[]}){
        <div id="weatherChip" title="Condizioni attuali stimate da Open-Meteo al centro della mappa, non una previsione sul percorso.">
          <span className="weatherIcon"><AtlasIcon name={weather?.mode==='snow'?'snow':weather?.mode==='rain'?'rain':weather?'sun':'info'} size={24}/></span>
          <div className="weatherCopy"><span className="weatherLabel">METEO · CENTRO DELLA CAMERA</span>
-           <strong id="weatherValue">{weather?Math.round(weather.temp)+'° · '+weather.label:
+           <strong id="weatherValue" aria-live="polite">{weather?Math.round(weather.temp)+'° · '+weather.label:
              activeObservation?.error?'Servizio non disponibile':'In aggiornamento'}</strong>
            <span className="weatherSub">
              {cameraLat!==null&&cameraLng!==null
