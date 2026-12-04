@@ -80,6 +80,8 @@ jobs:
           # backup site too; its JavaScript origins must include the
           # github.io domain in Google Cloud for the button to work there.
           VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
+          # Statistics are disabled until the published GTM container has passed privacy QA.
+          VITE_CIMABECCO_GTM_ENABLED: ${{ vars.CIMABECCO_GTM_ENABLED == 'true' && 'true' || 'false' }}
           # Shared MapLibre renderer: public Mapbox tile token, optional.
           VITE_MAPBOX_ACCESS_TOKEN: ${{ vars.CIMABECCO_MAPBOX_ACCESS_TOKEN }}
           # Rollout switch: default classic until Terra Forma is accepted.

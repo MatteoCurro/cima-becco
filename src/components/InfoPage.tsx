@@ -1,3 +1,4 @@
+import { StatisticsPreferencesButton } from './StatisticsConsent';
 import { useEffect, useMemo, useState } from 'react';
 import { SiteFooter, SiteHeader } from './SiteChrome';
 import { SiteSearch } from './SearchBar';
@@ -113,6 +114,10 @@ function Privacy() {
     <p className="info-lead">Il catalogo di Cima Becco è consultabile anche senza account.</p>
     <p>Il sito statico è distribuito attraverso GitHub Pages. Il browser contatta anche fornitori esterni per mappe, quote, immagini, previsioni Open-Meteo e caratteri, che ricevono i dati tecnici necessari alla connessione. I preferiti possono essere salvati nel browser.</p>
     <p>La pagina Statistiche del laboratorio mostra eventi di uso conservati soltanto nel browser tramite localStorage. Non è un conteggio dei visitatori complessivi e non comunica al sito uno storico dei tuoi spostamenti.</p>
+    <h2>Cookie e statistiche facoltative</h2>
+    <p>Se il servizio è abilitato e acconsenti, Google Tag Manager carica Google Analytics per misurare le visite alle pagine pubbliche dell’Atlante. La scelta è salvata nel browser. Prima di accettare, e se rifiuti, il sito non carica questi tag di misurazione. Non attiviamo tag pubblicitari né inviamo ricerche, dati dell’account o eventi della community a Google Analytics.</p>
+    <p>Google può ricevere dati tecnici legati alla connessione e al dispositivo e usare identificatori statistici di prima parte, come i cookie <code>_ga</code> e <code>_ga_*</code>. Puoi rifiutare o revocare il consenso senza limitazioni alla navigazione: il sito interrompe questa misurazione e rimuove i cookie Google Analytics del sito accessibili al browser. La revoca non annulla i dati già inviati.</p>
+    <p><StatisticsPreferencesButton /> <a href="https://policies.google.com/technologies/partner-sites?hl=it" target="_blank" rel="noopener noreferrer">Come Google tratta i dati dei siti partner</a>.</p>
     <h2>Account Cima Becco</h2>
     <p>Gli account facoltativi sono gestiti dal progetto Supabase dedicato a Cima Becco (infrastruttura in regione UE, Parigi). Quando abiliteremo le iscrizioni, Supabase tratterà l'indirizzo email e le credenziali di autenticazione; Cima Becco conserverà un identificativo tecnico, un nickname e le preferenze del profilo. Le password non vengono conservate in chiaro dal sito.</p>
     <p>Il nickname, la biografia, l'immagine profilo e i preferiti non diventano pubblici automaticamente: il profilo e l'elenco dei percorsi condivisi richiedono scelte esplicite e indipendenti. Le preferenze personali e i percorsi salvati nell'account restano protetti da regole di accesso per proprietario. Il file GPX importato localmente non viene pubblicato dal semplice fatto di possedere un account.</p>

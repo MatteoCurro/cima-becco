@@ -1,0 +1,41 @@
+name: Validate consent-gated basic page views
+on:
+  pull_request:
+    paths:
+      - 'src/lib/statisticsConsent.ts'
+      - 'src/components/StatisticsConsent*'
+      - 'src/main.tsx'
+      - 'src/components/SiteChrome.tsx'
+      - 'src/components/InfoPage.tsx'
+      - '.github/workflows/deploy.yml'
+      - '.github/workflows/test-statistics-consent.yml'
+      - 'tests/statistics-consent.spec.ts'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-statistics:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
+      options: --ipc=host
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: node scripts/check_playwright_container.mjs
+      - name: Build a test-only artifact with the dormant switch enabled
+        env:
+          VITE_CIMABECCO_GTM_ENABLED: 'true'
+          VITE_SITE_URL: https://www.cimabecco.it
+          SITE_URL: https://www.cimabecco.it
+          VITE_BASE: /
+        run: npm run build
+      - name: Verify the basic consent flow against the real frontend with intercepted Google endpoints
+        env:
+          CB_HOME_PREVIEW: '1'
+        run: npx playwright test tests/statistics-consent.spec.ts --project=chromium --project=webkit

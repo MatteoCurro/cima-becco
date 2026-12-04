@@ -1,0 +1,115 @@
+import { expect, test, type BrowserContext } from '@playwright/test';
+
+const KEY = 'cimabecco:statistics-consent:v1';
+const LIVE = 'https://www.cimabecco.it';
+const ROOT = 'https://cimabecco.it';
+const PREVIEW = 'https://preview-cima-becco.chatgpt.site';
+
+async function isolate(context: BrowserContext) {
+  const requests: string[] = [];
+  for (const site of [LIVE, ROOT, PREVIEW]) {
+    await context.route(`${site}/**`, async route => {
+      const url = new URL(route.request().url());
+      await route.fulfill({ response: await route.fetch({
+        url: `http://127.0.0.1:5180${url.pathname}${url.search}`,
+      }) });
+    });
+  }
+  await context.route(/https:\/\/[^/]*(?:googletagmanager\.com|google-analytics\.com|doubleclick\.net)\//, async route => {
+    requests.push(route.request().url());
+    await route.fulfill({ contentType: 'application/javascript', body: 'window.cbTestContainerLoaded=true;' });
+  });
+  return requests;
+}
+
+async function consentOrder(page: import('@playwright/test').Page) {
+  return page.evaluate(() => (window.dataLayer ?? []).map(item =>
+    item && typeof item === 'object' && '0' in item ? Array.from(item as ArrayLike<unknown>) : item));
+}
+const views = (rows: unknown[]) => rows.filter(item => item && typeof item === 'object' && 'event' in item && item.event === 'cb_page_view');
+
+test('no Google analytics request or consent command before consent or after reject', async ({ context, page }) => {
+  const requests = await isolate(context);
+  await page.goto(LIVE + '/', { waitUntil: 'domcontentloaded' });
+  const panel = page.getByRole('complementary', { name: 'Statistiche facoltative' });
+  await expect(panel).toBeVisible();
+  expect(requests).toEqual([]);
+  expect(await consentOrder(page)).toEqual([]);
+  await expect(panel.getByRole('button', { name: 'Rifiuta' })).toBeVisible();
+  await panel.getByRole('button', { name: 'Rifiuta' }).click();
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await expect(panel).toHaveCount(0);
+  expect(await page.evaluate(k => window.localStorage.getItem(k), KEY)).toBe('declined');
+  expect(requests).toEqual([]);
+});
+
+test('accepts one exact GTM with denied ads and sends only unique safe page views', async ({ context, page }) => {
+  const requests = await isolate(context);
+  await page.goto(LIVE + '/', { waitUntil: 'domcontentloaded' });
+  await page.getByRole('button', { name: 'Accetta statistiche' }).click();
+  await expect.poll(() => requests.length).toBe(1);
+  expect(requests).toEqual(['https://www.googletagmanager.com/gtm.js?id=GTM-5C2F7XKR']);
+  const rows = await consentOrder(page);
+  expect(rows[0]).toMatchObject(['consent', 'default', {
+    analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+  }]);
+  expect(rows[1]).toMatchObject(['consent', 'update', {
+    analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+  }]);
+  expect(rows[2]).toMatchObject({ event: 'gtm.js' });
+  expect(views(rows)).toEqual([{ event: 'cb_page_view', cb_page_location: LIVE + '/', cb_page_path: '/' }]);
+  await page.evaluate(() => {
+    history.pushState({}, '', '/palestre/');
+    history.replaceState({}, '', '/palestre/');
+  });
+  await expect.poll(async () => views(await consentOrder(page)).length).toBe(2);
+  await page.evaluate(() => {
+    history.pushState({}, '', '/palestre/?token=should_never_ship#subject');
+    history.pushState({}, '', '/community/tracce/fixture-person/');
+  });
+  expect(views(await consentOrder(page))).toEqual([
+    { event: 'cb_page_view', cb_page_location: LIVE + '/', cb_page_path: '/' },
+    { event: 'cb_page_view', cb_page_location: LIVE + '/palestre/', cb_page_path: '/palestre/' },
+  ]);
+  expect(requests).toHaveLength(1);
+});
+
+test('privacy controls revoke consent, reload without GTM and keep login cookie', async ({ context, page }) => {
+  const requests = await isolate(context);
+  await page.goto(LIVE + '/', { waitUntil: 'domcontentloaded' });
+  await page.getByRole('button', { name: 'Accetta statistiche' }).click();
+  await expect.poll(() => requests.length).toBe(1);
+  await context.addCookies([
+    { name: '_ga', value: 'sample-analytics', url: LIVE + '/' },
+    { name: '_ga_MEASURE', value: 'sample-analytics', url: LIVE + '/' },
+    { name: 'sb-cb-auth-token', value: 'sample-account', url: LIVE + '/' },
+  ]);
+  await page.getByRole('button', { name: 'Preferenze statistiche' }).first().click();
+  await page.getByRole('complementary', { name: 'Preferenze statistiche' }).getByRole('button', { name: 'Rifiuta' }).click();
+  await expect.poll(() => page.evaluate(k => localStorage.getItem(k), KEY)).toBe('declined');
+  const names = (await context.cookies(LIVE)).map(cookie => cookie.name);
+  expect(names).toContain('sb-cb-auth-token');
+  expect(names).not.toContain('_ga');
+  expect(names).not.toContain('_ga_MEASURE');
+  await expect(page.locator('script[src*="googletagmanager.com/"]')).toHaveCount(0);
+  expect(requests).toHaveLength(1);
+});
+
+for (const unsupported of [PREVIEW + '/', LIVE + '/#account', LIVE + '/?token=fixture', LIVE + '/community/tracce/fixture/']) {
+  test(`never loads analytics for excluded document ${unsupported}`, async ({ context, page }) => {
+    const requests = await isolate(context);
+    await context.addInitScript(k => localStorage.setItem(k, 'accepted'), KEY);
+    await page.goto(unsupported, { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('script[src*="googletagmanager.com/"]')).toHaveCount(0);
+    expect(await consentOrder(page)).toEqual([]);
+    expect(requests).toEqual([]);
+  });
+}
+
+test('also allows apex public origin after saved consent', async ({ context, page }) => {
+  const requests = await isolate(context);
+  await context.addInitScript(k => localStorage.setItem(k, 'accepted'), KEY);
+  await page.goto(ROOT + '/', { waitUntil: 'domcontentloaded' });
+  await expect.poll(() => requests.length).toBe(1);
+  expect(views(await consentOrder(page))).toEqual([{ event: 'cb_page_view', cb_page_location: ROOT + '/', cb_page_path: '/' }]);
+});

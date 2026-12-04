@@ -1,3 +1,4 @@
+import { StatisticsPreferencesButton } from './StatisticsConsent';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import './siteChrome.css';
 import './brandMark.css';
@@ -144,6 +145,7 @@ export function SiteFooter({ openSourcePill = false }: { openSourcePill?: boolea
             <a href="/catalogo/">Catalogo completo</a>
             <a href="/fonti-e-crediti/">Fonti e crediti</a>
             <a href="/#privacy">Privacy</a>
+            <StatisticsPreferencesButton className="site-footer-link" />
             <a href="/#contact">Contatti</a>
           </div>
           <div>
