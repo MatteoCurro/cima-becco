@@ -70,6 +70,8 @@ jobs:
           CIMABECCO_EDITORIAL_REPOSITORY_FLAG: ${{ vars.CIMABECCO_EDITORIAL_ADMIN_ENABLED }}
           CIMABECCO_EDITORIAL_MEDIA_REPOSITORY_FLAG: ${{ vars.CIMABECCO_EDITORIAL_MEDIA_ENABLED }}
           CIMABECCO_ORG_DOSSIER_MANAGEMENT_REPOSITORY_FLAG: ${{ vars.CIMABECCO_ORG_DOSSIER_MANAGEMENT_ENABLED }}
+          CIMABECCO_ORG_PRIVATE_BOARD_REPOSITORY_FLAG: ${{ vars.CIMABECCO_ORG_PRIVATE_BOARD_ENABLED }}
+          CIMABECCO_ORG_BOARD_PUBLICATION_REPOSITORY_FLAG: ${{ vars.CIMABECCO_ORG_BOARD_PUBLICATION_ENABLED }}
         shell: bash
         run: |
           set -euo pipefail
@@ -82,6 +84,13 @@ jobs:
           printf 'dossier_management_enabled=%s\n' "$dossier_management_enabled" >> "$GITHUB_OUTPUT"
           printf 'Editorial Media build gate: %s\n' "$media_enabled"
           printf 'Dossier management build gate: %s\n' "$dossier_management_enabled"
+          private_board_enabled="$(node scripts/resolve_org_board_rollout.mjs private)"
+          public_board_enabled="$(node scripts/resolve_org_board_rollout.mjs public)"
+          printf 'private_board_enabled=%s\n' "$private_board_enabled" >> "$GITHUB_OUTPUT"
+          printf 'public_board_enabled=%s\n' "$public_board_enabled" >> "$GITHUB_OUTPUT"
+          printf 'Organization Board build gates: private=%s public=%s\n' "$private_board_enabled" "$public_board_enabled"
+      - name: Verify Board build flag isolation
+        run: node --test scripts/test_org_board_rollout.mjs
       - run: npm run build
         env:
           # GitHub Pages serves a project site under /<repo>/, so asset URLs
@@ -117,6 +126,8 @@ jobs:
           VITE_EDITORIAL_ADMIN_ENABLED: ${{ steps.editorial.outputs.enabled }}
           VITE_EDITORIAL_MEDIA_ENABLED: ${{ steps.editorial.outputs.media_enabled }}
           VITE_ORG_DOSSIER_MANAGEMENT_ENABLED: ${{ steps.editorial.outputs.dossier_management_enabled }}
+          VITE_ORG_PRIVATE_BOARD_ENABLED: ${{ steps.editorial.outputs.private_board_enabled }}
+          VITE_ORG_BOARD_PUBLICATION_ENABLED: ${{ steps.editorial.outputs.public_board_enabled }}
           # Iscrizioni ancora non pubbliche: QA signup/reset/delete e antispam da finire.
           # Solo UI: Supabase Auth API va gestita separatamente con policy server.
           VITE_COMMUNITY_PUBLIC_SIGNUP_ENABLED: 'false'
