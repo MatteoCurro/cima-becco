@@ -1,4 +1,6 @@
 import { useMemo, useState } from 'react';
+import type {EditorialCoverAdapter} from '../lib/editorialMediaCover';
+import {EditorialMediaCoverReview} from './EditorialMediaCoverReview';
 import { buildEditorialMediaLibrary, editorialMediaPlacementFilter, editorialMediaPlacementId, EDITORIAL_MEDIA_PAGE_SIZE,
   type EditorialMediaAsset, type EditorialMediaFilters, type EditorialMediaGym, type EditorialMediaPlacement,
   type EditorialMediaPresentation } from '../lib/editorialMedia';
@@ -14,6 +16,9 @@ type Props = {
   // Supply the same local BASE_URL and canonical detail links as the site when mounting behind the existing admin gate.
   localMediaBase: string;
   gymHref: (gym: EditorialMediaGym) => string;
+  // Production may pass this only from the verified site-admin route, never from a public dossier.
+  coverAdapter?: EditorialCoverAdapter;
+  onCoverSaved?: (atlasId: string, revision: string) => void;
 };
 
 function Preview({ asset, placement, localMediaBase }: {
@@ -36,12 +41,14 @@ function Preview({ asset, placement, localMediaBase }: {
   </article>;
 }
 
-export function EditorialMediaLibrary({catalogue, presentation, initialGymId = '', localMediaBase, gymHref}: Props) {
+export function EditorialMediaLibrary({catalogue, presentation, initialGymId = '', localMediaBase, gymHref, coverAdapter, onCoverSaved}: Props) {
   const library = useMemo(() => buildEditorialMediaLibrary(catalogue, presentation), [catalogue, presentation]);
   const [filters, setFilters] = useState<EditorialMediaFilters>({
     gymId: initialGymId, kind: '', coverOnly: false, query: '',
   });
   const [page, setPage] = useState(0);
+  const [editingCover, setEditingCover] = useState(false);
+  const [coverNotice, setCoverNotice] = useState('');
   const update = (patch: Partial<EditorialMediaFilters>) => {
     setFilters(current => ({...current, ...patch})); setPage(0);
   };
@@ -75,7 +82,7 @@ export function EditorialMediaLibrary({catalogue, presentation, initialGymId = '
       <h2>Media delle palestre</h2>
       <p>Foto e loghi con permessi verificati. Vista di consultazione, nessuna modifica alle schede.</p>
     </header>
-    <div className="cb-editorial-media__filters" role="group" aria-label="Filtri media">
+    <fieldset className="cb-editorial-media__filters" disabled={editingCover} aria-label="Filtri media">
       <label>Palestra <select value={gym?.id ?? ''} onChange={event => update({gymId: event.target.value})}>
         <option value="">Tutte le palestre</option>
         {library.gyms.map(item => <option key={item.id} value={item.id}>{item.name} · {item.city}</option>)}
@@ -90,16 +97,28 @@ export function EditorialMediaLibrary({catalogue, presentation, initialGymId = '
       <label className="cb-editorial-media__checkbox"><input type="checkbox" checked={known && filters.coverOnly}
         disabled={!known || filters.kind === 'logo'} onChange={event => update({coverOnly: event.target.checked})} />
         Solo copertine effettive</label>
-    </div>
+    </fieldset>
     {!known && <p role="status">{presentation.status === 'loading' ? 'Verifica delle copertine in corso…'
       : 'Copertine non verificabili ora. Le associazioni al catalogo restano visibili.'}</p>}
     {gym && <nav className="cb-editorial-media__sequence" aria-label="Sfoglia le palestre">
-      <button type="button" disabled={!previous} onClick={() => previous && update({gymId: previous.id})}>
+      <button type="button" disabled={editingCover || !previous} onClick={() => previous && update({gymId: previous.id})}>
         {previous ? 'Precedente: ' + previous.name : 'Palestra precedente'}</button>
       <strong>{gym.name}</strong>
-      <button type="button" disabled={!next} onClick={() => next && update({gymId: next.id})}>
+      <button type="button" disabled={editingCover || !next} onClick={() => next && update({gymId: next.id})}>
         {next ? 'Successiva: ' + next.name : 'Palestra successiva'}</button>
     </nav>}
+    {coverNotice && <p role="status">{coverNotice}</p>}
+    {gym && coverAdapter && filters.kind !== 'logo' && gymHasApprovedMedia && !editingCover && <button type="button" onClick={()=>{
+      setCoverNotice('');setEditingCover(true);
+    }}>Cambia copertina</button>}
+    {gym && coverAdapter && editingCover && <EditorialMediaCoverReview key={gym.id}
+      gym={gym} adapter={coverAdapter} localMediaBase={localMediaBase} hasNext={!!next}
+      onCancel={()=>setEditingCover(false)} onSaved={revision=>{
+        setEditingCover(false);
+        setCoverNotice('Copertina salvata: ' + gym.name + '.');
+        if (next) update({gymId:next.id});
+        onCoverSaved?.(gym.id,revision);
+      }} />}
     <p role="status">{filtered.length} {filtered.length === 1 ? 'immagine' : 'immagini'}</p>
     {visible.length ? <ul className="cb-editorial-media__grid">
       {visible.map(({asset, placement}) => {
@@ -117,9 +136,9 @@ export function EditorialMediaLibrary({catalogue, presentation, initialGymId = '
     </ul> : <p>{gym && !gymHasApprovedMedia && !filters.query && !filters.kind && !filters.coverOnly
       ? 'Nessuna foto o logo approvato per questa palestra.' : 'Nessuna immagine corrisponde ai filtri.'}</p>}
     {pageCount > 1 && <nav className="cb-editorial-media__sequence" aria-label="Pagine media">
-      <button type="button" disabled={!currentPage} onClick={() => setPage(currentPage - 1)}>Pagina precedente</button>
+      <button type="button" disabled={editingCover || !currentPage} onClick={() => setPage(currentPage - 1)}>Pagina precedente</button>
       <span>Pagina {currentPage + 1} di {pageCount}</span>
-      <button type="button" disabled={currentPage + 1 >= pageCount} onClick={() => setPage(currentPage + 1)}>Pagina successiva</button>
+      <button type="button" disabled={editingCover || currentPage + 1 >= pageCount} onClick={() => setPage(currentPage + 1)}>Pagina successiva</button>
     </nav>}
   </section>;
 }
