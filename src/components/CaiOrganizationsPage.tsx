@@ -1,3 +1,4 @@
+import { OrganizationPublishedBoardSlot } from './OrganizationPublishedBoardSlot';
 import { OrganizationBoardDossierSlot } from './OrganizationBoardDossierSlot';
 import { lazy, Suspense } from 'react';
 import { usePublishedDescription } from '../lib/descriptionPublication';
@@ -206,6 +207,8 @@ function ProfileV1({ organization }: { organization: CaiOrganization }) {
       <figcaption>{cover.caption || organization.displayName} · {cover.author} · {cover.licence}</figcaption>
     </figure> : undefined}
     board={caiBoardToFeed(organization)}
+    publishedBoard={(organization.quality.gate==='G1'||organization.quality.gate==='G2') &&
+      <OrganizationPublishedBoardSlot kind="cai" atlasId={organization.organizationId}/>}
     sections={sections}
     sourceLinks={<><h3>Canali ufficiali</h3>
       <div className="cbv1-org__links">{links.map(link =>

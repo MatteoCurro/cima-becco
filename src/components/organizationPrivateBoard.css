@@ -12,3 +12,6 @@
 .cb-private-board__list { list-style: none; margin: .5rem 0; padding: 0; display: grid; gap: .75rem; }
 .cb-private-board__list li { display: grid; gap: .25rem; justify-items: start; min-width: 0; }
 .cb-private-board__list .btn { max-width: 100%; overflow-wrap: anywhere; text-align: start; }
+.cb-private-board__publication { display: grid; gap: .5rem; border-top: 1px solid currentColor; padding-top: .75rem; }
+.cb-private-board__publication [role="group"] { display: flex; flex-wrap: wrap; gap: .5rem; }
+.cb-private-board__publication [role="group"] p { flex: 1 0 100%; }

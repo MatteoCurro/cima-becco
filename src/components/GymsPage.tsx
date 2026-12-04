@@ -1,3 +1,4 @@
+import { OrganizationPublishedBoardSlot } from './OrganizationPublishedBoardSlot';
 import { OrganizationBoardDossierSlot } from './OrganizationBoardDossierSlot';
 import { lazy, Suspense } from 'react';
 import { usePublishedDescription } from '../lib/descriptionPublication';
@@ -5,7 +6,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { AtlasShell, IndexResultRow, IndexTemplate, OrganizationTemplate, V1Brand, V1Categories, V1FloatingNavigation } from '../cimabecco-v1';
 import { CloseIcon, ExternalLinkIcon, MapIcon } from './icons';
 import { useGymGalleryPresentation } from '../lib/gymGalleryPresentation';
-import { selectGymMedia, selectPresentedGymPhotos, type GymMedia, type GymPhotoPresentation } from '../lib/gymMedia.mjs';
+import { gymPhotoId, selectGymMedia, selectPresentedGymPhotos, type GymMedia, type GymPhotoPresentation } from '../lib/gymMedia.mjs';
 import './GymsPage.scss';
 import { AlpineAtlasMap, type NaturalMapPoint } from './AlpineAtlasMap';
 
@@ -130,6 +131,11 @@ function GymDossier({ gym, presentation, galleryLoading, galleryUnavailable }: {
       <p>La posizione sulla mappa non è ancora verificata.</p>
     </div>}
     indexHref={INDEX} indexLabel="Tutte le palestre" board={[]} hideEmptyBoard
+    publishedBoard={<OrganizationPublishedBoardSlot kind="gym" atlasId={gym.id} renderHero={id => {
+      const present = photo ? [photo, ...gallery] : gallery;
+      const index = present.findIndex(item => gymPhotoId(item, gym.slug) === id);
+      return index < 0 ? null : <GymGalleryPhoto key={id} media={present[index]} gymName={gym.name} number={index + 1}/>;
+    }}/>}
     sections={[
       { id: 'struttura', title: 'LA STRUTTURA.', content: <dl className="cbv1-org__facts">
         {facts.map(([label, value]) => <div className="cbv1-org__fact" key={label}><dt>{label}</dt><dd>{value}</dd></div>)}

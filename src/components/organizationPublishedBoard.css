@@ -1,0 +1,6 @@
+.cbv1-organization-published__body { white-space: pre-wrap; overflow-wrap: anywhere; }
+.cbv1-organization-published__facts { margin: 0; }
+.cbv1-organization-published__facts > div { display: flex; flex-wrap: wrap; gap: .2rem .5rem; }
+.cbv1-organization-published__facts dt { font-weight: 700; }
+.cbv1-organization-published__facts dd { margin: 0; overflow-wrap: anywhere; }
+.cbv1-organization-published__sessions { margin-block: 0; padding-inline-start: 1.25rem; }

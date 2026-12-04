@@ -3,6 +3,7 @@ import { useAuthUser } from '../lib/auth';
 import { boardDraftAssignment, EMPTY_BOARD_FORM, prepareBoardDraft, PRIVATE_ORG_BOARD_READY,
   getBoardDraft, listBoardDrafts, saveBoardDraft, updateBoardDraft,
   type BoardDraftDetail, type BoardDraftRow, type BoardForm, type BoardScope } from '../lib/privateOrganizationBoard';
+import { OrganizationBoardPublicationControls } from './OrganizationBoardPublicationControls';
 import './organizationClaimRequest.css';
 import './organizationPrivateBoard.css';
 
@@ -24,6 +25,7 @@ function BoardEditor({kind,atlasId}:BoardScope) {
   const [editing,setEditing]=useState<BoardDraftDetail|null>(null);
   const [form,setForm]=useState(EMPTY_BOARD_FORM);
   const [busy,setBusy]=useState(false);
+  const [publicationPending,setPublicationPending]=useState(false);
   const [retry,setRetry]=useState(false);
   const [stale,setStale]=useState(false);
   const [notice,setNotice]=useState<{type:'status'|'alert';value:string}|null>(null);
@@ -89,7 +91,7 @@ function BoardEditor({kind,atlasId}:BoardScope) {
   async function submit(event:FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const active=controller.current;
-    if(!assignment||!active||inFlight.current||stale)return;
+    if(!assignment||!active||inFlight.current||stale||publicationPending)return;
     try{
       const button=(event.nativeEvent as SubmitEvent).submitter;
       const forReview=Boolean(editing&&button instanceof HTMLButtonElement&&button.value==='review');
@@ -159,7 +161,7 @@ function BoardEditor({kind,atlasId}:BoardScope) {
       </div>
     </div>:<form onSubmit={submit} aria-busy={busy}>
       {editing&&<p>Versione {editing.revision}{editing.reviewReady?' · Pronta per verifica interna':''}</p>}
-      <fieldset disabled={busy||retry}>
+      <fieldset disabled={busy||retry||publicationPending}>
         <label>Contenuto<select disabled={!!editing} value={form.postType} onChange={event=>change('postType',event.target.value as BoardForm['postType'])}>
           <option value="news">Notizia</option><option value="course">Corso</option>
         </select></label>
@@ -199,14 +201,17 @@ function BoardEditor({kind,atlasId}:BoardScope) {
         </>}
       </fieldset>
       <div className="cb-private-board__actions">
-        {!stale&&<button className="btn btn-accent" type="submit" disabled={busy}>{busy?'Salvataggio in corso…':retry?'Riprova il salvataggio':editing?'Salva modifiche':'Salva bozza privata'}</button>}
-        {editing&&!retry&&!stale&&<button className="btn btn-light" type="submit" value="review" disabled={busy}>Salva e segna pronta</button>}
+        {!stale&&<button className="btn btn-accent" type="submit" disabled={busy||publicationPending}>{busy?'Salvataggio in corso…':retry?'Riprova il salvataggio':editing?'Salva modifiche':'Salva bozza privata'}</button>}
+        {editing&&!retry&&!stale&&<button className="btn btn-light" type="submit" value="review" disabled={busy||publicationPending}>Salva e segna pronta</button>}
         {editing&&stale&&<button className="btn btn-light" type="button" disabled={busy} onClick={()=>void openExisting(editing.id)}>Carica la versione corrente</button>}
-        <button className="btn btn-light" type="button" disabled={busy||retry} onClick={()=>{
+        <button className="btn btn-light" type="button" disabled={busy||retry||publicationPending} onClick={()=>{
           setOpened(false);setEditing(null);setForm(EMPTY_BOARD_FORM);setNotice(null);setStale(false);setRetry(false);attempt.current=null;
         }}>Torna alle bozze senza salvare</button>
       </div>
-      {editing&&!stale&&!retry&&<small>Segnare pronta la versione la identifica per una futura verifica interna; non invia nulla.</small>}
+      {editing&&!stale&&!retry&&<small>Segnare pronta la versione non invia né pubblica nulla.</small>}
     </form>}
+    {opened&&editing&&!stale&&!retry&&<OrganizationBoardPublicationControls kind={kind} atlasId={atlasId}
+      assignment={assignment} id={editing.id} revision={editing.revision}
+      disabled={busy||JSON.stringify(form)!==JSON.stringify(editing.form)} onPending={setPublicationPending}/>}
   </section>;
 }

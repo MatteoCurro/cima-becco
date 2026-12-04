@@ -1,0 +1,17 @@
+# Bacheca: Pubblica e Ritira espliciti
+
+Questa bozza si basa sul ramo revisioni private `4e914dec9e1592379fe22010fbcfc660e304775d` dopo [#350](https://github.com/MatteoCurro/cima-becco/pull/350). Resta spenta in due posti: build `VITE_ORG_BOARD_PUBLICATION_ENABLED` non configurata e impostazione DB privata `org_board_publication_settings.enabled=false`. La migrazione non abilita nessuno e non aggiunge una RPC per cambiare l'impostazione. Nessuna modifica a flag GitHub, pannello base, import CAI, indici, SEO/sitemap o Storage.
+
+## Contratto
+
+- Solo il **gestore verificato attivo**, sul proprio incarico per quel target, può pubblicare la sua revisione corrente segnata pronta, oppure ritirare quella già pubblicata. Pronta non è un invio o un'approvazione; il redattore rimane nelle sue bozze private. Nessun nuovo diritto per admin o successori.
+- Pubblica e Ritira ricontrollano sotto lock target, incarico e ruolo, e confrontano versione della bozza e dell'istantanea; conflitto `PT409` senza scrittura. La pagina non dichiara successo su un errore ambiguo, a meno che una lettura successiva confermi lo stato richiesto.
+- La pubblicazione è un'istantanea esplicita: modifiche private non cambiano quello che si vede prima del prossimo Pubblica. Ritira toglie l'istantanea dalla prossima lettura API, senza eliminare la bozza. A **revoca o scadenza** dell'incarico originale, l'istantanea rimane nel database ma sparisce dalla lettura e l'ex gestore non può modificarla: una nuova assegnazione non la fa ricomparire. Continuità dei post istituzionali o ritiro da parte del successore sono fuori da questo pilota.
+- L'API restituisce al massimo 12 istantanee per un target attivo, senza cache e senza autori, incarichi, ID privati, indirizzo/ritrovo, note o prove. Nessun archivio o accesso alle tabelle. L'eventuale foto è solo un ID attivo già approvato della stessa palestra: il dossier cerca quell'ID nella galleria già autorizzata, con credito, e non inventa un URL. Se l'ID non è più attivo viene omesso alla lettura. Nessuna foto nuova per CAI.
+- Nei dossier canonici CAI G1/G2 e palestre, il blocco separato «Bacheca dell’organizzazione» mostra notizia e/o corso in testo semplice, sessioni Europe/Rome e disponibilità ignota distinta da zero. Nessun blocco negli indici o in G0; il feed CAI importato resta separato. Una pagina già aperta rilegge al ritorno in primo piano e dopo un'operazione locale confermata, non usa cron o polling. Il ritiro non può cancellare copie già viste o scaricate da terzi.
+
+## Una prova locale
+
+Build completa OFF e Vite ON **solo in locale** con gli stessi parametri di [#350](ORG_BOARD_INTEGRATED_PRIVATE_PILOT.md): localhost 5496 build e 5495 dev, account e pannello base guardati come nella prova precedente, Supabase soltanto `http://fixture.localhost:5412` con chiave sintetica. Su 5495 attivare per il test `VITE_ORG_PRIVATE_BOARD_ENABLED=true` e `VITE_ORG_BOARD_PUBLICATION_ENABLED=true`. In un altro processo con PGlite 0.3.15 in cartella temporanea: `BOARD_QA_PGLITE=/percorso/assoluto/pglite/dist/index.js node tests/fixtures/organization-board-publication.mjs`; facoltativo `BOARD_QA_CHROMIUM`. Il gate DB resta false finché la fixture isolata non lo accende deliberatamente.
+
+Browser reale sui due dossier, Auth/REST simulati, SQL effettivo in memoria. Nessuna configurazione di produzione, collaudo GoTrue/PostgREST nativo, revisione legale di immagini o approvazione al rilascio. Il collaudo nativo farà parte del ciclo unico finale, non di questa bozza.
