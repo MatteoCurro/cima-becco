@@ -6,7 +6,8 @@ export const STATISTICS_CHANGED_EVENT = 'cb:statistics-changed';
 const SCRIPT_ID = 'cb-statistics-tag-manager';
 // Default GA names scoped to Cima Becco's verified stream; not configuration credentials.
 const OWN_GA_COOKIES = new Set(['_ga', '_ga_LHCCP439WP']);
-const GA_DISABLE = 'ga-disable-G-LHCCP439WP';
+const GA_ID = 'G-LHCCP439WP';
+const GA_DISABLE = 'ga-disable-' + GA_ID as 'ga-disable-G-LHCCP439WP';
 const LIVE_HOSTS = new Set(['www.cimabecco.it', 'cimabecco.it']);
 const PUBLIC_ATLAS = new Set([
   'catalogo','cai','palestre','ferrate','falesie','sentieri','rifugi','bivacchi',
@@ -40,6 +41,7 @@ let mounted = false;
 let choice: Choice | null = null;
 let layer: unknown[] | null = null;
 let started = false;
+let ready = false;
 let lastLocation: string | null = null;
 
 function readStoredChoice(): Choice | null {
@@ -96,16 +98,16 @@ export function updateStatisticsChoice(next: Choice) {
   }
 }
 
+// Google’s supported gtag shim passes an Arguments object through dataLayer.
+function googleCommand(..._args: readonly unknown[]) {
+  layer?.push(arguments);
+}
 function loadOwnedTag() {
   // Do not piggy-back on an externally initialized container.
   if (document.querySelector('script[src*="googletagmanager.com/"]') || window.dataLayer?.length) return false;
   layer = window.dataLayer ??= [];
-  // Google’s data layer consent API takes an array-like command, not a bespoke event.
-  function consent(_command: 'consent', _action: 'default' | 'update', _settings: Record<string, string>) {
-    layer?.push(arguments);
-  }
-  consent('consent', 'default', DENIED);
-  consent('consent', 'update', { ...DENIED, analytics_storage: 'granted' });
+  googleCommand('consent', 'default', DENIED);
+  googleCommand('consent', 'update', { ...DENIED, analytics_storage: 'granted' });
   layer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
   const script = document.createElement('script');
   script.id = SCRIPT_ID;
@@ -113,6 +115,11 @@ function loadOwnedTag() {
   script.referrerPolicy = 'no-referrer';
   script.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
   started = true;
+  script.addEventListener('load', () => {
+    if (!layer) return;
+    ready = true;
+    trackPublicPage(); // re-read the current URL after the async script load
+  }, { once: true });
   document.head.appendChild(script);
   return true;
 }
@@ -130,11 +137,16 @@ function trackPublicPage() {
     window[GA_DISABLE] = true;
     return;
   }
-  if (lastLocation === location.url) return;
+  if (!ready || lastLocation === location.url) return;
   lastLocation = location.url;
-  // Exact contract: sole approved trigger -> GA4 page_view, with automatic
-  // history/initial pageviews and non-pageview features disabled in the container.
-  layer.push({ event: 'cb_page_view', cb_page_location: location.url, cb_page_path: location.path });
+  // The GTM Google Tag itself must have send_page_view=false. No custom
+  // trigger, secondary loader, auto-value referrer, or dynamic page title.
+  googleCommand('event', 'page_view', {
+    send_to: GA_ID,
+    page_location: location.url,
+    page_referrer: '',
+    page_title: 'Cima Becco',
+  });
 }
 
 export function initStatisticsConsent() {

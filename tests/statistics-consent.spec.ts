@@ -32,7 +32,10 @@ async function consentOrder(page: import('@playwright/test').Page) {
   return page.evaluate(() => (window.dataLayer ?? []).map(item =>
     item && typeof item === 'object' && '0' in item ? Array.from(item as ArrayLike<unknown>) : item));
 }
-const views = (rows: unknown[]) => rows.filter(item => item && typeof item === 'object' && 'event' in item && item.event === 'cb_page_view');
+const views = (rows: unknown[]) => rows.filter(item => Array.isArray(item) && item[0] === 'event');
+const view = (location: string) => ['event', 'page_view', {
+  send_to: 'G-LHCCP439WP', page_location: location, page_referrer: '', page_title: 'Cima Becco',
+}];
 
 test('no Google analytics request or consent command before consent or after reject', async ({ context, page }) => {
   const requests = await isolate(context);
@@ -65,7 +68,10 @@ test('accepts one exact GTM with denied ads and sends only unique safe page view
     analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
   }]);
   expect(rows[2]).toMatchObject({ event: 'gtm.js' });
-  expect(views(rows)).toEqual([{ event: 'cb_page_view', cb_page_location: LIVE + '/', cb_page_path: '/' }]);
+  await expect.poll(async () => views(await consentOrder(page))).toEqual([view(LIVE + '/')]);
+  const commandTypes = await page.evaluate(() => (window.dataLayer ?? []).map(item =>
+    Object.prototype.toString.call(item)));
+  expect(commandTypes).toEqual(['[object Arguments]', '[object Arguments]', '[object Object]', '[object Arguments]']);
   await page.evaluate(() => {
     history.pushState({}, '', '/palestre/');
     history.replaceState({}, '', '/palestre/');
@@ -77,8 +83,8 @@ test('accepts one exact GTM with denied ads and sends only unique safe page view
   });
   await expect.poll(() => page.evaluate(() => window['ga-disable-G-LHCCP439WP'])).toBe(true);
   expect(views(await consentOrder(page))).toEqual([
-    { event: 'cb_page_view', cb_page_location: LIVE + '/', cb_page_path: '/' },
-    { event: 'cb_page_view', cb_page_location: LIVE + '/palestre/', cb_page_path: '/palestre/' },
+    view(LIVE + '/'),
+    view(LIVE + '/palestre/'),
   ]);
   expect(requests).toHaveLength(1);
 });
@@ -124,7 +130,7 @@ test('also allows apex public origin after saved consent', async ({ context, pag
   await context.addInitScript(k => localStorage.setItem(k, 'accepted'), KEY);
   await page.goto(ROOT + '/', { waitUntil: 'domcontentloaded' });
   await expect.poll(() => requests.length).toBe(1);
-  expect(views(await consentOrder(page))).toEqual([{ event: 'cb_page_view', cb_page_location: ROOT + '/', cb_page_path: '/' }]);
+  await expect.poll(async () => views(await consentOrder(page))).toEqual([view(ROOT + '/')]);
 });
 
 
