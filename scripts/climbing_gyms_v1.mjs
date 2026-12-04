@@ -129,10 +129,7 @@ export function writeClimbingGymPages({file,site,page,escape,crumbs}) {
       '<ul class="list">'+gyms.map(e=>'<li><a href="'+index+e.slug+'/">'+escape(e.name)+'</a> · '+escape(e.city)+'</li>').join('')+'</ul>',
   });
   for (const e of gyms) {
-    const [photo, ...gallery] = selectGymMedia(e.media, e.slug, 'photo');
     const [logo] = selectGymMedia(e.media, e.slug, 'logo');
-    const galleryHtml = gallery.length ? '<h2>Galleria fotografica</h2>' + gallery.map((item, index) =>
-      gymMediaHtml(item, item.caption || ('Foto '+(index+2)+' di '+e.name), '', escape)).join('') : '';
     const hours=e.openingHours;
     const prices=e.admissionPrices;
     const priceHtml=prices ? '<h2>Ingressi e prezzi</h2><ul class="list">'+prices.options.map(option =>
@@ -145,7 +142,7 @@ export function writeClimbingGymPages({file,site,page,escape,crumbs}) {
 
     page({
       path:'palestre/'+e.slug+'/', title:e.name+' · '+e.city+' · Cima Becco',
-      description:e.description, seo:{kind:'gym',name:e.name,city:e.city,disciplines:e.disciplines}, noindex:true, image:photo ? new URL(photo.url,site).href : null,
+      description:e.description, seo:{kind:'gym',name:e.name,city:e.city,disciplines:e.disciplines}, noindex:true, image:null, // OG uses the site default; gallery order and visibility are runtime-only.
       jsonLd:{'@context':'https://schema.org','@type':'SportsActivityLocation',name:e.name,
         url:index+e.slug+'/',sameAs:e.sources[0],
         address:{'@type':'PostalAddress',streetAddress:e.address,addressLocality:e.city,addressRegion:e.region,addressCountry:'IT'},
@@ -153,11 +150,10 @@ export function writeClimbingGymPages({file,site,page,escape,crumbs}) {
         ...(e.position && e.position.provider !== 'anncsu'?{geo:{'@type':'GeoCoordinates',latitude:e.position.lat,longitude:e.position.lng}}:{})},
       body:crumbs([['Palestre',index],[e.name,null]])+'<h1>'+escape(e.name)+'</h1>'+
         gymMediaHtml(logo,'Logo di '+e.name,'Logo',escape)+
-        gymMediaHtml(photo,e.name,'',escape)+
         '<p>'+escape(e.description)+'</p><p>'+escape(e.address)+'</p><p>'+
         escape(e.disciplines.map(k => LABELS[k]).join(' · '))+'</p>'+
         '<p><a href="'+escape(e.sources[0])+'" rel="noopener noreferrer">Sito ufficiale</a></p>'+
-        openingHtml+priceHtml+galleryHtml+
+        openingHtml+priceHtml+
         gymPositionCredit(e.position),
     });
   }
