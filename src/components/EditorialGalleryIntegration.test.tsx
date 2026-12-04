@@ -1,10 +1,9 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { cleanup, render,screen,fireEvent,within,waitFor } from '@testing-library/react';
-import { GymsPage } from './GymsPage';
 
-const f = vi.hoisted(() => ({ rpc:vi.fn(), admin:vi.fn(), targets:vi.fn() }));
+const f = vi.hoisted(() => ({ rpc:vi.fn(), admin:vi.fn(), targets:vi.fn(), user:vi.fn() }));
 vi.mock('../lib/api', () => ({ SUPABASE_CONFIGURED:true, COMMUNITY_ARCHIVE_ENABLED:false, supabase:{ rpc:f.rpc } }));
-vi.mock('../lib/auth', () => ({ useAuthUser:()=>({id:'fixture-admin'}) }));
+vi.mock('../lib/auth', () => ({ useAuthUser:f.user }));
 vi.mock('../lib/communityAccess', () => ({ COMMUNITY_ACCOUNTS_READY:true }));
 vi.mock('./AuthModal', () => ({ AuthModal:()=>null }));
 vi.mock('./AlpineAtlasMap', () => ({ AlpineAtlasMap:()=>null }));
@@ -24,6 +23,7 @@ const caiTarget = {kind:'cai',atlas_id:'org:cai:sezione:1234',slug:'cai-prova',d
 beforeEach(()=>{
   vi.stubEnv('VITE_EDITORIAL_ADMIN_ENABLED','true');
   vi.stubGlobal('fetch',vi.fn().mockResolvedValue({ok:true,json:async()=>({gyms:[gym]})}));
+  f.user.mockReturnValue({id:'fixture-admin'});
   f.admin.mockResolvedValue(true);
   f.targets.mockImplementation(async (kind: string)=>[kind==='gym' ? gymTarget : caiTarget]);
   f.rpc.mockImplementation((name: string)=>{
@@ -42,7 +42,10 @@ it('mounts real photo controls only for the selected gym inside the authorized a
   fireEvent.click(await screen.findByRole('button',{name:'CAI prova'}));
   await screen.findByLabelText('Descrizione');
   expect(screen.queryByRole('region',{name:'Presentazione foto'})).toBeNull();
-  expect(f.rpc).not.toHaveBeenCalled();
+  await waitFor(()=>expect(f.rpc.mock.calls.map(([name,args])=>[name,args]).sort()).toEqual([
+    ['cima_admin_description_proposals',{p_kind:'cai',p_atlas_id:caiTarget.atlas_id}],
+    ['cima_cms_description_publication_get',{p_kind:'cai',p_atlas_id:caiTarget.atlas_id}],
+  ]));
   fireEvent.click(screen.getByRole('button',{name:'Torna all’elenco'}));
   fireEvent.change(screen.getByLabelText('Tipo di scheda'),{target:{value:'gym'}});
   fireEvent.click(await screen.findByRole('button',{name:'Palestra prova'}));
@@ -69,9 +72,26 @@ it('does not fetch an admin gallery if the admin permission check denies the sig
 
 it('keeps the public gym dossier free of authoring UI or admin reads',async()=>{
   window.history.replaceState(null,'','/palestre/gallery-gym/');
+  f.user.mockReturnValue(null);
+  const { GymsPage } = await import('./GymsPage');
   render(<GymsPage />);
   await screen.findByRole('heading',{name:'Palestra prova'});
   await waitFor(()=>expect(screen.getByRole('figure',{name:'Foto di Palestra prova'})).toBeTruthy());
   expect(screen.queryByRole('region',{name:'Presentazione foto'})).toBeNull();
-  expect(f.rpc.mock.calls.map(([name])=>name)).toEqual(['cima_gym_gallery_public']);
+  await waitFor(()=>expect(f.rpc.mock.calls.map(([name,args])=>[name,args]).sort()).toEqual([
+    ['cima_cms_description_public',{p_kind:'gym',p_atlas_id:id}],
+    ['cima_gym_gallery_public',{p_atlas_id:id}],
+  ]));
+});
+
+it('keeps the existing gym photo and makes no panel reads when the release flag is OFF',async()=>{
+  vi.resetModules();
+  vi.stubEnv('VITE_EDITORIAL_ADMIN_ENABLED','false');
+  window.history.replaceState(null,'','/palestre/gallery-gym/');
+  const { GymsPage } = await import('./GymsPage');
+  render(<GymsPage />);
+  const fig=await screen.findByRole('figure',{name:'Foto di Palestra prova'});
+  expect(within(fig).getByRole('img').getAttribute('src')).toContain('parete.webp');
+  expect(screen.queryByRole('button',{name:'Chiedi la gestione'})).toBeNull();
+  expect(f.rpc).not.toHaveBeenCalled();
 });
