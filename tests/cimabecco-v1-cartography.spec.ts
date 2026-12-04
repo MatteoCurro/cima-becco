@@ -382,7 +382,12 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
       await expect(effect).toHaveAttribute('data-climate',mode);
       await expect(effect).toHaveAttribute('data-light',light);
       await expect(effect).toHaveAttribute('aria-hidden','true');
-      expect(await effect.evaluate(e=>getComputedStyle(e,'::before').animationName)).toBe('none');
+      const layers=effect.locator('.cbv1-home-atmosphere-layer');
+      await expect(layers).toHaveCount(1);
+      await expect(layers).toHaveAttribute('data-phase','static');
+      if(mode==='rain'||mode==='snow')expect(await layers.locator('.cbv1-home-weather-mask')
+        .evaluate(e=>getComputedStyle(e,'::before').animationName)).toBe('none');
+      expect(await layers.evaluate(e=>getComputedStyle(e).transitionDuration)).toBe('0s');
       await home.getByRole('button',{name:'2D',exact:true}).click();
       await expect(effect).toHaveCount(0);
       await expect(home.locator('#weatherValue')).toContainText(label);
@@ -436,7 +441,111 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
     });
   }
 
+  test('meteo 3D: crossfade misurabile, pulizia e ritorno 2D immediato',async({page})=>{
+    test.setTimeout(60_000);
+    await page.setViewportSize({width:390,height:900});
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    await page.addInitScript(()=>{
+      // Advance the observation/cache age and only shorten its nine-minute
+      // refresh timer. CSS and requestAnimationFrame use the real browser clock.
+      const nativeTimeout=window.setTimeout.bind(window),nativeNow=Date.now.bind(Date);
+      window.setTimeout=((handler:TimerHandler,delay?:number,...args:unknown[])=>nativeTimeout(
+        handler,delay&&delay>8*60_000&&delay<=9*60_000?4200:delay,...args,
+      )) as typeof window.setTimeout;
+      Date.now=()=>nativeNow()+Number(document.documentElement?.dataset.testWeatherAge??0);
+    });
+    await page.route(/tiles\.openfreemap\.org\/styles\/(positron|liberty)/,
+      route=>route.fulfill({json:{version:8,sources:{},layers:[{
+        id:'background',type:'background',paint:{'background-color':'#e4ede3'},
+      }]}}));
+    const dem=demTile();
+    await page.route('https://s3.amazonaws.com/elevation-tiles-prod/terrarium/**',
+      route=>route.fulfill({body:dem,headers:{'access-control-allow-origin':'*'},contentType:'image/png'}));
+    let wet=true,unavailable=false;
+    const weatherKeys:string[]=[];
+    await page.route('https://api.open-meteo.com/v1/forecast?*',route=>{
+      const url=new URL(route.request().url());
+      weatherKeys.push(url.searchParams.get('latitude')+':'+url.searchParams.get('longitude'));
+      if(unavailable)return route.fulfill({status:503,body:'Unavailable'});
+      return route.fulfill({json:{current:{temperature_2m:wet?3:-4,weather_code:wet?80:75,
+        time:wet?'2026-12-04T17:55':'2026-12-04T07:20'},
+        daily:{sunrise:['2026-12-04T07:40'],sunset:['2026-12-04T17:45']}}});
+    });
+    await page.goto('/');
+    const home=page.locator('.cbv1-home-map'),effect=home.locator('.cbv1-home-atmosphere');
+    await expect(home.locator('.cb-atlas-map')).toBeVisible();
+    test.skip(await home.locator('.cb-atlas-raster-fallback').isVisible(),'Browser senza WebGL');
+    const original=effect.locator('[data-climate="rain"]');
+    await expect(original).toHaveAttribute('data-light','dusk',{timeout:22_000});
+    await expect(original).toHaveCSS('opacity','1');
+    const previousKey=weatherKeys.at(-1);
+    // Observe the actual CSS transitions. Probe their interpolation at two
+    // timeline points so unrelated renderer load cannot miss a 550ms frame.
+    await page.evaluate(()=>{
+      const stats={samples:[] as {out:number;enter:number}[],stop:false};
+      (window as unknown as {__weatherFade:typeof stats}).__weatherFade=stats;
+      const observer=new MutationObserver(()=>{
+        if(stats.stop){observer.disconnect();return;}
+        const leaving=document.querySelector('.cbv1-home-atmosphere-layer[data-phase="leaving"]');
+        const entering=document.querySelector('.cbv1-home-atmosphere-layer[data-phase="visible"][data-climate="snow"]');
+        if(!leaving||!entering)return;
+        // Flush the changed paint styles before enumerating native transitions.
+        getComputedStyle(leaving).opacity;getComputedStyle(entering).opacity;
+        const transition=(el:Element)=>el.getAnimations().find(animation=>
+          (animation as Animation&{transitionProperty?:string}).transitionProperty==='opacity');
+        const out=transition(leaving),fadeIn=transition(entering);
+        if(!out||!fadeIn)return;
+        out.pause();fadeIn.pause();
+        for(const ms of [125,400]){
+          out.currentTime=ms;fadeIn.currentTime=ms;
+          stats.samples.push({out:Number(getComputedStyle(leaving).opacity),
+            enter:Number(getComputedStyle(entering).opacity)});
+        }
+        out.play();fadeIn.play();observer.disconnect();
+      });
+      const root=document.querySelector('.cbv1-home-atmosphere');
+      if(root)observer.observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['data-phase']});
+    });
+    wet=false;
+    // Force the real recurring refresh at the SAME camera cell, not a pan.
+    const advanceObservationAge=(step:number)=>page.evaluate(n=>{
+      document.documentElement.dataset.testWeatherAge=String(n*(9*60_000+100));
+    },step);
+    await advanceObservationAge(1);
+    await expect(effect).toHaveAttribute('data-climate','snow');
+    await expect(effect.locator('[data-climate="snow"]')).toHaveAttribute('data-light','dawn');
+    expect(weatherKeys.at(-1)).toBe(previousKey);
+    const samples=()=>page.evaluate(()=>(window as unknown as {__weatherFade:{samples:{out:number;enter:number}[]}}).__weatherFade.samples);
+    await expect.poll(async()=> (await samples()).filter(v=>v.out>0&&v.out<1&&v.enter>0&&v.enter<1).length)
+      .toBeGreaterThan(1);
+    const intermediate=(await samples()).filter(v=>v.out>0&&v.out<1&&v.enter>0&&v.enter<1);
+    expect(intermediate[0].out).toBeGreaterThan(intermediate.at(-1)!.out);
+    expect(intermediate[0].enter).toBeLessThan(intermediate.at(-1)!.enter);
+    expect(weatherKeys.at(-1)).toBe(previousKey);
+    await expect(effect.locator('.cbv1-home-atmosphere-layer')).toHaveCount(1);
+    await expect(effect.locator('[data-climate="snow"]')).toHaveCSS('opacity','1');
+    await page.evaluate(()=>{(window as unknown as {__weatherFade:{stop:boolean}}).__weatherFade.stop=true;});
+    // A provider failure must not revive old rain nor leave snow permanently.
+    unavailable=true;
+    await advanceObservationAge(2);
+    await expect(home.locator('#weatherValue')).toContainText('Servizio non disponibile');
+    await expect(effect.locator('[data-phase="resetting"]')).toHaveCount(0,{timeout:1500});
+    await expect(effect).toHaveCount(0);
+    unavailable=false;
+    await advanceObservationAge(3);
+    await expect(effect).toHaveAttribute('data-climate','snow');
+    await home.getByRole('button',{name:'2D',exact:true}).click();
+    expect(await effect.count()).toBe(0);
+    await expect(home.locator('#weatherValue')).toContainText('Neve');
+  });
+
   test('home espone solo 2D quando WebGL è realmente indisponibile', async ({page})=>{
+    let requestedCenter='';
+    await page.route('https://api.open-meteo.com/v1/forecast?*',route=>{
+      const url=new URL(route.request().url());
+      requestedCenter=url.searchParams.get('latitude')+','+url.searchParams.get('longitude');
+      return route.fulfill({json:{current:{temperature_2m:4,weather_code:0,time:'2026-12-04T09:00',is_day:1}}});
+    });
     await page.addInitScript(()=>{
       const getContext=HTMLCanvasElement.prototype.getContext;
       HTMLCanvasElement.prototype.getContext=function(type:string,...options:unknown[]){
@@ -450,6 +559,16 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
     await expect(home.getByRole('button',{name:'3D',exact:true})).toBeDisabled();
     await expect(home.getByRole('button',{name:'3D',exact:true})).toHaveAttribute('aria-pressed','false');
     await expect(home.getByRole('button',{name:'2D',exact:true})).toHaveAttribute('aria-pressed','true');
+    await expect(home.locator('.cbv1-home-atmosphere')).toHaveCount(0);
+    await expect(home.locator('#weatherValue')).toContainText('4° · Sereno',{timeout:22_000});
+    const iframe=home.locator('.cb-atlas-raster-fallback iframe');
+    const fallbackCenter=()=>{
+      const src=iframe.getAttribute('src');
+      return src.then(value=>new URL(value!).searchParams.get('marker')!.split(',')
+        .map(n=>Math.round(Number(n)*20)/20).join(','));
+    };
+    await expect.poll(async()=>requestedCenter===await fallbackCenter()).toBe(true);
+    await expect(home.locator('.weatherLocalTime')).toHaveText('09:00 locale');
   });
 
   test('URL storico mantiene V1 e il fallback cartografico', async ({page}) => {

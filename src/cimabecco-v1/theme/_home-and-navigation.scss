@@ -201,41 +201,54 @@ html.cb-cimabecco-v1 .cbv1-unavailable{display:block;color:#afcbbb;padding:9px 0
    source styles, labels and pointers remain genuine and unmodified. */
 .cbv1-home-atmosphere{
  position:absolute;inset:0;pointer-events:none;overflow:hidden;
+}
+.cbv1-home-atmosphere-layer{
+ position:absolute;inset:0;opacity:0;transition:opacity 550ms ease-in-out;
  background:var(--cb-atmosphere,transparent);
 }
-.cbv1-home-atmosphere[data-light="night"]{
+.cbv1-home-atmosphere-layer[data-phase="holding"],
+.cbv1-home-atmosphere-layer[data-phase="visible"],
+.cbv1-home-atmosphere-layer[data-phase="static"]{opacity:1}
+.cbv1-home-atmosphere-layer[data-phase="resetting"]{transition-duration:200ms}
+.cbv1-home-atmosphere-layer[data-light="night"]{
  --cb-atmosphere:linear-gradient(180deg,rgba(13,32,55,.34),rgba(17,34,54,.05) 70%,transparent);
 }
-.cbv1-home-atmosphere[data-light="dawn"]{
+.cbv1-home-atmosphere-layer[data-light="dawn"]{
  --cb-atmosphere:linear-gradient(178deg,rgba(244,181,144,.29),transparent 56%);
 }
-.cbv1-home-atmosphere[data-light="dusk"]{
+.cbv1-home-atmosphere-layer[data-light="dusk"]{
  --cb-atmosphere:linear-gradient(178deg,rgba(238,129,83,.26),rgba(72,40,67,.08) 57%,transparent);
 }
-.cbv1-home-atmosphere[data-climate="fog"]::before{
+.cbv1-home-atmosphere-layer[data-climate="fog"]::before{
  content:"";position:absolute;inset:0;
  background:linear-gradient(180deg,rgba(241,246,244,.52),rgba(233,242,242,.18) 49%,transparent 86%);
 }
-.cbv1-home-atmosphere[data-climate="snow"]::before,
-.cbv1-home-atmosphere[data-climate="rain"]::before{
- content:"";position:absolute;inset:0;
+/* Only the bounded tile pattern moves: the static gradient/mask and the
+   actual 3D map are not repainted by changing background-position per frame. */
+.cbv1-home-weather-mask{
+ position:absolute;inset:0;overflow:hidden;
  mask-image:linear-gradient(180deg,#000 6%,rgba(0,0,0,.7) 59%,transparent);
 }
-.cbv1-home-atmosphere[data-climate="snow"]::before{
+.cbv1-home-weather-mask::before{
+ content:"";position:absolute;inset:-305px 0 0 -138px;
+}
+.cbv1-home-atmosphere-layer[data-climate="snow"] .cbv1-home-weather-mask::before{
+ inset:-211px 0 0;
  background-image:radial-gradient(circle at 23px 34px,rgba(255,255,255,.86) 1.4px,transparent 2.4px),
-  radial-gradient(circle at 71px 105px,rgba(255,255,255,.56) 1.2px,transparent 2px),
-  radial-gradient(circle at 39px 71px,rgba(255,255,255,.72) 1.8px,transparent 3px);
- background-size:107px 127px,149px 181px,187px 211px;
- animation:cb-home-snow 14s linear infinite;
+  radial-gradient(circle at 121px 155px,rgba(255,255,255,.56) 1.2px,transparent 2px),
+  radial-gradient(circle at 63px 99px,rgba(255,255,255,.72) 1.8px,transparent 3px);
+ background-size:187px 211px;
+ animation:cb-home-snow 14s linear infinite paused;
 }
-.cbv1-home-atmosphere[data-climate="rain"]::before{
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='137' height='151' viewBox='0 0 137 151'%3E%3Cpath d='M13 16l-3 13m26 17-3 14m35-43-3 14m40 13-3 14m27 20-3 12m-48 18-3 15m-48-27-3 14m26 11-2 12m49 4-2 10m40-12-3 13' fill='none' stroke='%23e3f4fc' stroke-width='1.1' stroke-linecap='round' opacity='.43'/%3E%3C/svg%3E"),
-  linear-gradient(180deg,rgba(22,39,48,.20),transparent 74%);
- background-size:137px 151px,100% 100%;
- animation:cb-home-rain 1.25s linear infinite;
+.cbv1-home-atmosphere-layer[data-climate="rain"] .cbv1-home-weather-mask::before{
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='137' height='151' viewBox='0 0 137 151'%3E%3Cpath d='M13 16l-3 13m26 17-3 14m35-43-3 14m40 13-3 14m27 20-3 12m-48 18-3 15m-48-27-3 14m26 11-2 12m49 4-2 10m40-12-3 13' fill='none' stroke='%23e3f4fc' stroke-width='1.1' stroke-linecap='round' opacity='.43'/%3E%3C/svg%3E");
+ background-size:137px 151px;
+ animation:cb-home-rain 1.25s linear infinite paused;
 }
-@keyframes cb-home-snow{to{background-position:107px 127px,149px 181px,187px 211px}}
-@keyframes cb-home-rain{to{background-position:-137px 302px,0 0}}
+.cbv1-home-atmosphere[data-animate="true"] .cbv1-home-weather-mask::before{animation-play-state:running}
+@keyframes cb-home-snow{to{transform:translate3d(0,211px,0)}}
+@keyframes cb-home-rain{to{transform:translate3d(137px,302px,0)}}
 @media(prefers-reduced-motion:reduce){
- .cbv1-home-atmosphere::before{animation:none!important}
+ .cbv1-home-atmosphere-layer{transition:none!important}
+ .cbv1-home-weather-mask::before{animation:none!important}
 }

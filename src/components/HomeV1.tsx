@@ -3,6 +3,7 @@ import { AtlasIcon } from './AtlasIcon';
 import {useEffect,useMemo,useState} from 'react';
 import {AtlasShell, V1Brand, V1FloatingNavigation} from '../cimabecco-v1';
 import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
+import {HomeMapAtmosphere} from './HomeMapAtmosphere';
 import {loadRouteBySlug} from '../lib/routeTiles';
 import {FaIcon, type FaIconName} from './FaIcon';
 import {hasMapboxTiles} from '../map/mountainBasemap';
@@ -84,8 +85,12 @@ export function HomeV1({routes}:{routes:Route[]}){
  },[territory?.route.slug,selectedRoute]);
  const focusRoutes=useMemo<Route[]>(()=>focusRoute && (focusRoute.coordinates?.length??0)>1?[focusRoute]:[],[focusRoute]);
  const portrait=focusItems.find(item=>item.cover?.url&&item.lat!=null&&item.lng!=null);
- const cameraLat=camera?Math.round(camera.lat*20)/20:null;
- const cameraLng=camera?Math.round(camera.lng*20)/20:null;
+ // Match AlpineAtlasMap's simplified raster center when WebGL is unavailable.
+ const fallbackRoutePoint=focusRoutes.find(route=>route.coordinates.length)?.coordinates[0];
+ const weatherCenter=terrainAvailable?camera:focusPoints[0]??(fallbackRoutePoint
+   ?{lat:fallbackRoutePoint[1],lng:fallbackRoutePoint[0]}:{lat:46.62,lng:12.05});
+ const cameraLat=weatherCenter?Math.round(weatherCenter.lat*20)/20:null;
+ const cameraLng=weatherCenter?Math.round(weatherCenter.lng*20)/20:null;
  const weatherKey=cameraLat!==null&&cameraLng!==null?cameraLat.toFixed(2)+':'+cameraLng.toFixed(2):null;
  const activeObservation=weatherState?.key===weatherKey?weatherState:null;
  const weather=activeObservation?.data;
@@ -183,8 +188,7 @@ export function HomeV1({routes}:{routes:Route[]}){
        pitch={pitch3d&&terrainAvailable?61:0} onCameraSettled={setCamera}
        onWebglUnavailable={()=>setTerrainAvailable(false)}
        height="100%" caption={territory?.title||'Atlante delle Dolomiti'}/>
-     {pitch3d&&terrainAvailable&&weather&&<div className="cbv1-home-atmosphere"
-       data-climate={weather.mode} data-light={weather.light} aria-hidden="true"/>}
+     {pitch3d&&terrainAvailable&&<HomeMapAtmosphere center={weatherKey} data={weather??null}/>}
      <div id="mapTopBar">
        <div className="mapTopActions"><div className="pillSwitch" role="group" aria-label="Proiezione">
          <button type="button" className={pitch3d&&terrainAvailable?'active':''} aria-pressed={pitch3d&&terrainAvailable}
