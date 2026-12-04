@@ -1,0 +1,9 @@
+# Relazioni ferrate: lotto pilota
+
+Audit iniziale: release VieFerrate 86 dossier; 85 sotto le tre soglie congiunte (40 parole avvicinamento, 80 parte attrezzata, 40 rientro). La lunghezza è solo una priorità di rilettura. Il dataset istituzionale dei 17 dossier costituisce una corsia separata; nessun record o metrica geografica viene modificato qui.
+
+Pilota (ID e permalink invariati): [Camoglieres – Consorzio Valle Maira](https://www.vallemaira.org/esperienze/via-ferrata-di-camoglieres/) più [Andrea Nevache, VieFerrate, 2010](https://www.vieferrate.it/pag-relazioni/piemonte/45-valle-maira/50-camoglieres.html); [Ra Bujela – Impianti Cortina](https://www.impianticortina.it/ferrata-ra-bujela/) più [VieFerrate](https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/61-tofane/379-maria-andrea-ferrari.html). Indirizzo di accesso e attacco distinti, successione dei passaggi, punto d’uscita, rientro e aspetti da valutare. Tempi descritti con perimetro e attribuzione; nessuna correzione di coordinate o GPX. A Camoglieres evitata la quota del borgo discordante; a Ra Bujela non equiparati sviluppo, dislivello e stime orarie dei due documenti.
+
+Il sito VieFerrate indica Creative Commons senza variante nello snapshot della relazione; il permesso è una dichiarazione dell’utente registrata nel runbook, non un’autorizzazione verificata per asset di terzi. Solo riscrittura originale di dati tecnici; nessuna foto, traccia, articolo, recensione o descrizione di altri siti importata. Nessun bollettino, rassicurazione sulle attrezzature o affermazione di apertura.
+
+Per i prossimi lotti, selezionare in ordine di priorità le relazioni brevi con fonti primarie; verificare discrepanze e lasciare non determinati i dati privi di riscontro. Aggiornare sempre il ledger e rigenerare la release con il gate esistente. Nessun workflow o componente UI variato.
