@@ -1,3 +1,4 @@
+import { AtlasIcon } from './AtlasIcon';
 import {useEffect,useMemo,useState} from 'react';
 import {useAuthUser} from '../lib/auth';
 import type {CuratedClimbingKind} from '../lib/climbingCurated';
@@ -225,7 +226,7 @@ export function ClimbingContributionPanel({selected,sitePoint=null,mapPicked=nul
                  ?.scrollIntoView({behavior:'smooth',block:'nearest'});
              });
            }}>
-           {picking?'Annulla selezione':'📍 '+(draft.latitude&&draft.longitude?'Cambia punto sulla mappa':'Seleziona un punto sulla mappa')}
+           {picking?'Annulla selezione':<><AtlasIcon name="map-pin" size={16}/> {draft.latitude&&draft.longitude?'Cambia punto sulla mappa':'Seleziona un punto sulla mappa'}</>}
          </button>}
          {picking&&<span>Clicca sulla mappa per indicare {kind==='route'?'il punto noto della via':'la posizione di '+(kind==='site'?'questa falesia':'questo settore')}. Non è necessario conoscere le coordinate.</span>}
          {(draft.latitude&&draft.longitude)&&<small>

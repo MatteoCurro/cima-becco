@@ -1,3 +1,4 @@
+import { AtlasIcon } from './AtlasIcon';
 import { useEffect, useState } from 'react';
 import { SUPABASE_CONFIGURED, supabase, fetchCommunityRoutes } from '../lib/api';
 import { SiteFooter, SiteHeader } from './SiteChrome';
@@ -131,7 +132,7 @@ export function PublicProfilePage() {
                     return (
                       <a key={slug} href={route ? '#route/' + encodeURIComponent(slug) : '#routes'}>
                         <strong>{route?.name || 'Percorso condiviso'}</strong>
-                        <span>{route ? (route.distanceM / 1000).toFixed(1) + ' km · VEDI GPX ↗' : 'ESPLORA ↗'}</span>
+                        <span>{route ? (route.distanceM / 1000).toFixed(1) + ' km · VEDI GPX' : 'ESPLORA'} <AtlasIcon name="arrow-up-right" size={14}/></span>
                       </a>
                     );
                   })}
@@ -145,7 +146,7 @@ export function PublicProfilePage() {
             <p>{SUPABASE_CONFIGURED
               ? 'Il profilo non esiste o è stato impostato come privato dal proprietario.'
               : 'I profili sono in preparazione. Nessun dato personale è pubblicato senza consenso.'}</p>
-            <a href="#routes">Esplora i sentieri ↗</a>
+            <a href="#routes">Esplora i sentieri <AtlasIcon name="arrow-up-right" size={14}/></a>
           </div>
         )}
         {missing && SUPABASE_CONFIGURED && (

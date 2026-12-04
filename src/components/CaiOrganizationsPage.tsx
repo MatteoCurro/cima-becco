@@ -1,3 +1,4 @@
+import { AtlasIcon } from './AtlasIcon';
 import { useEffect, useMemo, useState } from 'react';
 import { SiteFooter, SiteHeader } from './SiteChrome';
 import { DetailLayout, DetailFacts, DetailMetrics, DetailSectionHeading } from './DetailPrimitives';
@@ -79,7 +80,7 @@ function sectionSlug(): string | null {
   return match?.[1] ?? null;
 }
 function officialLink(url: string, label: string) {
-  return <a href={url} target="_blank" rel="noopener noreferrer">{label} ↗</a>;
+  return <a href={url} target="_blank" rel="noopener noreferrer">{label} <AtlasIcon name="arrow-up-right" size={14}/></a>;
 }
 function boardType(item: CaiBoardItem) {
   return item.category === 'course_announcement' ? 'CORSI' :
@@ -111,7 +112,7 @@ function Board({ organization }: { organization: CaiOrganization }) {
           stamp(item.startsOn + 'T12:00:00Z') ?? item.startsOn
         }</p>
         <p className="cb-location-muted-note">Iscrizioni e programma da riconfermare</p>
-        <span className="cb-atlas-card-go">LEGGI LA SCHEDA UFFICIALE ↗</span>
+        <span className="cb-atlas-card-go">LEGGI LA SCHEDA UFFICIALE <AtlasIcon name="arrow-up-right" size={14}/></span>
       </a>)}</div>
     </>}
     {articles.length > 0 && <div className="cb-atlas-grid">
@@ -122,13 +123,13 @@ function Board({ organization }: { organization: CaiOrganization }) {
         <p className="cb-location-muted-note">Pubblicato il {item.publishedAt ? stamp(item.publishedAt) : (item.publishedOn ? stamp(item.publishedOn + 'T12:00:00Z') : null)}</p>
         {item.startsAt && <p className="cb-location-muted-note">
           Inizio previsto: {stamp(item.startsAt) ?? 'da verificare'}</p>}
-        <span className="cb-atlas-card-go">APRI LA FONTE ↗</span>
+        <span className="cb-atlas-card-go">APRI LA FONTE <AtlasIcon name="arrow-up-right" size={14}/></span>
       </a>)}
     </div>}
     <div className="cb-location-actions">
       {sources.map(link => <a key={link.kind + link.url} className="cb-location-action-primary"
         href={link.url} target="_blank" rel="noopener noreferrer">
-        {link.name} ↗
+        {link.name} <AtlasIcon name="arrow-up-right" size={14}/>
       </a>)}
     </div>
     <p className="cb-location-muted-note">Programmi, iscrizioni, modifiche e cancellazioni vanno confermati direttamente dalla sezione.</p>
@@ -199,7 +200,7 @@ function ProfileV1({ organization }: { organization: CaiOrganization }) {
     sections={sections}
     sourceLinks={<><h3>Canali ufficiali</h3>
       <div className="cbv1-org__links">{links.map(link =>
-        <a key={link.url + link.name} href={link.url} rel="noopener noreferrer" target="_blank">{link.name} ↗</a>)}</div>
+        <a key={link.url + link.name} href={link.url} rel="noopener noreferrer" target="_blank">{link.name} <AtlasIcon name="arrow-up-right" size={14}/></a>)}</div>
       <p>La data di una notizia non certifica l'apertura delle iscrizioni o lo svolgimento di un evento.</p>
     </>}
   />;
@@ -459,7 +460,7 @@ export function CaiOrganizationsPage() {
                     alt="" loading="lazy"/>}
                 <h2>{o.displayName}</h2>
                 {o.region && <strong>{o.region}</strong>}
-                <span className="cb-atlas-card-go">APRI LA SCHEDA ↗</span>
+                <span className="cb-atlas-card-go">APRI LA SCHEDA <AtlasIcon name="arrow-up-right" size={14}/></span>
               </a> :
               <div key={o.organizationId} className="cb-atlas-card">
                 <span className="cb-atlas-card-count">{String(i + 1).padStart(2, '0')}</span>
@@ -469,7 +470,7 @@ export function CaiOrganizationsPage() {
                 <p className="cb-location-muted-note">Identità censita nella directory CAI. Sede, attività e
                   collegamenti in attesa di verifica indipendente: nessuna scheda dettagliata ancora pubblicata.</p>
                 <a className="cb-atlas-card-go" href={o.directoryUrl} target="_blank"
-                  rel="noopener noreferrer">CONSULTA IL REPERTORIO CAI ↗</a>
+                  rel="noopener noreferrer">CONSULTA IL REPERTORIO CAI <AtlasIcon name="arrow-up-right" size={14}/></a>
               </div>)}</div>
           {filtered.length > visibleCount && <div className="cb-atlas-toolbar">
             <button type="button" onClick={() => setVisibleCount(n => n + 60)}>

@@ -1,3 +1,4 @@
+import { AtlasIcon } from '../components/AtlasIcon';
 /** Bacheca unificata CAI / palestre: presentazione, non importatore. */
 export type OrganizationFeedKind = 'news' | 'course' | 'event' | 'activity';
 export type OrganizationFeedItem = {
@@ -34,7 +35,7 @@ export function OrganizationFeed({
           <article key={item.id} className="cbv1-feed__item">
             <span className="cbv1-dossier__eyebrow">{kindLabel[item.kind]}</span>
             <h3>{safeSource ? (
-              <a href={safeSource} rel="noopener noreferrer" target="_blank">{item.title} ↗</a>
+              <a href={safeSource} rel="noopener noreferrer" target="_blank">{item.title} <AtlasIcon name="arrow-up-right" size={14}/></a>
             ) : item.title}</h3>
             {item.excerpt && <p>{item.excerpt}</p>}
             {item.publishedAt && (
