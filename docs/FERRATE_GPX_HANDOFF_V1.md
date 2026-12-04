@@ -1,0 +1,41 @@
+# GPX ferrate: fonti, stato live, primo lotto e passaggio manuale
+
+**3 dicembre 2026 UTC. Dati di prova, niente pubblicazione.** Non aggiungere pulsanti che sostituiscano il GPX locale con un link esterno. Le pagine sorgenti qui sotto vengono fornite per acquisire i file o verificare attribuzione e licenza, non come esperienza finale sul sito.
+
+## Audit live
+
+- `/ferrate/`, [Colodri](https://www.cimabecco.it/ferrate/colodri-colt/) e [Centenario CAO](https://www.cimabecco.it/ferrate/ferrata-centenario-cao-monte-grona/): HTTP 200; nessun link GPX nel documento statico campionato. Il loader `src/lib/ferrataRelease.ts` rifiuta geometria ferrata, attacco e uscita non null nel canale informativo G2 originario; `FerrataPage.tsx` non aggancia questi file GPX. Non usare il campione come affermazione su eventuali esportazioni del visualizzatore di sentieri o vecchi permalink.
+- [Dossier ufficiali](https://www.cimabecco.it/data/atlas/ferrata-dossiers-v1.json): 17 G2 informativi, zero geometrie tecniche validate e due alternative full-tour documentali. [Dossier VieFerrate](https://www.cimabecco.it/data/atlas/ferrata-vieferrate-reviewed-v1.json): 86 G2 (74 ferrate, 12 sentieri attrezzati), zero geometrie tecniche validate. I conteggi non sono sommabili senza deduplica fra canali.
+- [Overlay Geofabrik OSM](https://www.cimabecco.it/data/atlas/ferrata-osm-geofabrik-italy-source-g0-v1.geojson): 1.243 LineString di componenti/membri, G0 dichiarato nel singolo record; non 1.243 ferrate complete o GPX. OpenClimbing G0: 1.295 righe, delle quali 1.157 con linee di way, 110 candidate relation e 26 punti/candidati; stessi ID OSM possono ricomparire tra fonti. I layer non legano automaticamente il grafo a un dossier. VieFerrate storico: 249 documenti G0 e 30 punti Google Maps distinti dalle linee; sezioni testuali di avvicinamento/discesa non sono geometria.
+- Esempi di ruoli da non confondere: **giro intero del provider**, **allineamento registrato come “via ferrata” da un ente cartografico**, **solo tratto attrezzato** con attacco e uscita provati, **avvicinamento**, **rientro**. Il file di un ruolo non deve riempire un altro ruolo; una way con il nome uguale, un punto o una linea dritta non costituiscono percorso. Le geometrie G0 possono essere mappe documentali, non routing o guida di sicurezza.
+
+## Reperiti senza login e convertiti da una fonte riutilizzabile
+
+[Tracciati alpini RNDT](https://geodati.gov.it/geoportale/visualizzazione-metadati/scheda-metadati?metadataid=p_TN%3Af3547bc8-bf1e-4731-85d2-2084d1f4ba07), Provincia autonoma di Trento: **CC0 1.0**, revisione dichiarata 2026-06-04, accuratezza posizionale dichiarata **50 m**, 3.879 righe incluso storico e altre categorie. [Distribuzione ESRI ZIP](https://siatservices.provincia.tn.it/idt/vector/p_TN_f3547bc8-bf1e-4731-85d2-2084d1f4ba07.zip), HTTP 200, 22.630.310 byte, SHA256 `cfc8534ec739371e4512d98bb3c9d82a9e98fbbab5ef0475399795d60e1698f8`. Fonte mista ortofoto, carta tecnica, LiDAR, talvolta GPS: i file di questo lotto sono **conversioni del dataset**, non registrazioni GPS, anche se hanno estensione `.gpx`.
+
+| Allineamento | ID PAT | Destinazione | Punti | Lunghezza planimetrica derivata, non dei cavi |
+|---|---|---|---:|---:|
+| Via ferrata dei Colodri | O431B / 39372 | `cb-ferrata-0014` | 207 | 999 m |
+| Rino Pisetta | F02 / 39111 | `cb-ferrata-0013` | 65 | 1.462 m |
+| Che Guevara | D02 / 39097 | `cb-ferrata-0011` | 59 | 1.798 m |
+| Ottorino Marangoni | O675 / 40488 | `cb-ferrata-0012` | 100 | 748 m |
+| Via ferrata dell'Amicizia | O404B / 40461 | `cb-ferrata-0015` | 150 | 1.202 m |
+| Bocchette Centrali | O305C / 39531 | `vieferrate:article:7ebaf04c3ad464c54ce5`, G0 senza permalink | 180 | 2.433 m |
+
+Primo lotto: 5 destinazioni già G2 e 1 riferimento G0. Copia di collaudo con registro e GPX sotto [dati di controllo](../data/snapshots/ferrata-trentino-cc0-gpx-v1/), non in `public/` né in `dist/`. Il ruolo è `provincial_named_ferrata_alignment`; in nessun caso mostrare il dato come “lunghezza cavi”, traccia del giro completo, posizione precisa dell'attacco/uscita, prova di apertura o instradamento. Nessuna quota o data GPS inferita. Le label di inizio/fine e classi EEA sono dell'ente per l'allineamento; non attestano un verso obbligato.
+
+Crosswalk: codice provinciale storiato (escludere data di fine valorizzata), ID, denominazione e località esatte, riscontro sul dossier e sul punto turistico solo come controllo geografico. Per Colodri anche [provvedimento Arco n. 4/2024 con codice SAT O431B](https://www.sat.tn.it/wp-content/uploads/2024/03/Prot.-SAT-n.-I02_28-del-26_03_2024.pdf), usato per l'identità storica, non per lo stato operativo corrente. Per Bocchette Centrali [SAT 305C](https://www.sat.tn.it/bocchette-centrali-prudenza-vedretta-sfulmini/) e catasto confermano il codice distinto da O305A. Non abbiamo promosso la linea provinciale Fausto Susatti O405: 5.977 m con collegamenti e nessun match uno-a-uno alle due varianti APT. Nessun join per vicinanza degli estremi.
+
+Riprodurre: ottenere lo ZIP già linkato, installare GDAL con `ogr2ogr`, poi eseguire `python scripts/stage_ferrata_trentino_cc0_gpx_v1.py --archive /percorso/tracciati-alpini.zip`. Dry run di default: report JSON e niente output pubblico; `--out build/ferrata-pat-review` produce i GPX. Lo script verifica hash e dimensione del contenitore, CRS EPSG:25832→4326, un solo record corrente EEA per classe, una sola LineString continua, bounds regionali e salto massimo 100 m; non ricuce multipart o estremi lontani. QA sui file effettivi: 761 punti totali, 6 linee singole e salti 20–74 m; cinque mutazioni respinte (titolo, salto, storico, duplicato e multipart). Il limite numerico non certifica continuità sul terreno o andamento verticale: resta necessaria la revisione del ruolo/del tracciato prima di agganciarlo al sito.
+
+## Download da rivedere / eventuale passaggio manuale
+
+Il [CSV](../data/snapshots/ferrata-gpx-handoff-v1.csv) contiene 11 righe per 10 identità. Mantiene separati disponibilità tecnica, riuso, scope e variante, con titolo/target stabile e nome del file quando riportato. Per i due casi in cui il nostro accesso è bloccato non inventa un URL file.
+
+| Caso | Esito | Azione utile |
+|---|---|---|
+| Tridentina al Pisciadù, `cb-ferrata-0007` | [Pagina Val Gardena](https://www.valgardena.it/it/outdoor/base/outdoor/pisciadu-tridentina-al-pisciadu/803161871/): interfaccia indicizzata con controllo GPX, tour dichiarato 6,9 km; 403 dall'ambiente di acquisizione, nessun GPX verificato. | Se disponibile dal browser personale, usare il pulsante GPX e conservare la pagina/autorizzazione del file; non serve aggirare il blocco. |
+| Gran Cir, `cb-ferrata-0002` | [Pagina Val Gardena](https://www.valgardena.it/it/outdoor/base/outdoor/gran-cir-cima-del-gran-cir/810054754/): interfaccia indicizzata con controllo GPX, tour dichiarato 2,8 km; stesso 403. | Stessa prova facoltativa, separando file e permesso di pubblicazione. |
+| Otto dossier Garda Trentino, nove file | Il catalogo interno già documentava 9 *Download GPX*. Riprovati gli endpoint pubblici il 03/12: **9/9 HEAD 200 application/gpx+xml**, nomi effettivi nel CSV. Le prove precedenti sono campioni privati G0 per giri APT, non file live; nessun trasferimento oggi di geometria o terze parti nel repository. | Non occorre riscaricarli per noi. Serve prova della licenza del singolo GPX o un permesso del titolare per la ripubblicazione. Ledro e Riva sono già due tour distinti, non un doppione o una prova della via cavi. |
+
+[VieFerrate.it](https://www.vieferrate.it/) dichiara genericamente una licenza Creative Commons; il footer e la [relazione delle Bocchette Centrali](https://www.vieferrate.it/pag-relazioni/trentino-alto-adige/58-brenta/65-bocchette-centrali.html) non hanno mostrato variante licenza, link GPX/KML o titolarità di eventuali tracce altrui nella prova HTTP. La disponibilità dichiarata dal titolare per testo non dà automaticamente una licenza GPX di fornitori o contributori. Un file passato a mano non risolve da solo i diritti: associazione di identità, ruolo e licenza devono essere conservati. Il dataset PAT è indipendente dai file APT/VieFerrate, quindi il primo lotto CC0 non deve aspettare quelle prove per il collaudo.

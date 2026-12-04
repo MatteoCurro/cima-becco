@@ -94,7 +94,7 @@ jobs:
       - name: Validate optional public Mapbox configuration
         env:
           # Only an explicitly dispatched QA run consumes Mapbox API traffic.
-          MAPBOX_PUBLIC_TOKEN: ${{ inputs.mapbox_qa && vars.CIMABECCO_MAPBOX_ACCESS_TOKEN || '' }}
+          MAPBOX_PUBLIC_TOKEN: ${{ github.event_name == 'workflow_dispatch' && inputs.mapbox_qa && vars.CIMABECCO_MAPBOX_ACCESS_TOKEN || '' }}
         run: |
           node --input-type=module <<'NODE'
           const token = (process.env.MAPBOX_PUBLIC_TOKEN || '').trim();
@@ -109,7 +109,7 @@ jobs:
           VITE_SITE_URL: https://www.cimabecco.it
           SITE_URL: https://www.cimabecco.it
           # Identico al deploy Pages; non memorizzare mai il token nel repository.
-          VITE_MAPBOX_ACCESS_TOKEN: ${{ inputs.mapbox_qa && vars.CIMABECCO_MAPBOX_ACCESS_TOKEN || '' }}
+          VITE_MAPBOX_ACCESS_TOKEN: ${{ github.event_name == 'workflow_dispatch' && inputs.mapbox_qa && vars.CIMABECCO_MAPBOX_ACCESS_TOKEN || '' }}
         run: npm run build
 
       - name: Check territorial home snapshot
@@ -375,8 +375,10 @@ jobs:
           MAPS: ${{ needs.browser-v1-cartography.result }}
           DOSSIERS: ${{ needs.browser-v1-dossiers.result }}
           CLASSIC: ${{ needs.browser-classic.result }}
+          ANCESTOR_FAILED: ${{ failure() || cancelled() }}
         run: |
           echo "Core: $CORE | Build: $BUILD | V1: $V1 | Cartography: $MAPS | Dossiers: $DOSSIERS | Classic: $CLASSIC"
+          test "$ANCESTOR_FAILED" = false
           test "$CORE" = success
           test "$BUILD" = success
           test "$V1" = success

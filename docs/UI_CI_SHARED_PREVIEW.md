@@ -11,8 +11,15 @@ Nel [run di riferimento precedente](https://github.com/MatteoCurro/cima-becco/ac
 ## Cadenza consigliata
 
 - **PR con impatto UI o condiviso:** esegui le suite richieste sugli effettivi file condivisi (app, configurazione, runtime, browser e lockfile). Le PR superate da un nuovo commit vengono cancellate come prima.
-- **Importatori e dati di una sola famiglia:** preferisci i test di quella famiglia e verifica build/preview solo se cambia l'output pubblico o una dipendenza condivisa. Non ridurre automaticamente le coperture richiesta oggi.
+- **Importatori e dati di una sola famiglia:** preferisci i test di quella famiglia e verifica build/preview solo se cambia l'output pubblico o una dipendenza condivisa. Non ridurre automaticamente le coperture richieste oggi.
 - **Verifica ampia:** utile come sweep notturno separato, includendo combinazioni multigenere e rete autorizzata. Questa PR non configura nuove pianificazioni, non cambia workflow degli importatori o deploy, e non modifica il criterio di merge.
 
 
 Prima variante [47262584540](https://github.com/MatteoCurro/cima-becco/actions/runs/47262584540) con la classica in container: tutti i gate verdi, 8m05s complessivi, 17m44s somma dei job. Il precedente run aveva 6m31s e 17m49s. La classica è salita da 114 a 116 test su snapshot diversi e da 1 a 4 retry WebKit; i tempi non isolano la causa. Questa variante mantiene lo stesso snapshot applicativo e la stessa immagine della prima, ma divide la suite classica in due frazioni. Non reintroduce l'installazione host dei browser, soggetta ai ritardi del mirror. Confrontare tempi, conteggio complessivo dei test, retry e artefatti effettivi prima di decidere se adottare lo sharding.
+
+
+## Sync con il rilascio Ferrate
+
+Ramo allineato alla base `2a7322dbed6fceb1779a63ecdc6c9fe2fae6c3a9`, merge Ferrate #307 già su main. I test nuovi, le prove dedicate Ferrate e il workflow PAT GPX restano intatti. Non si aggiungono trigger al workflow GPX, non si spostano i suoi controlli nell’UI e non si dichiarano eseguiti per sola corrispondenza del file. La verifica UI non modifica deploy, importatori o schedule.
+
+Il checksum dell’archivio rileva una copia danneggiata, non firma il codice della PR. Il download è limitato allo stesso run e attende il job build; solo `dist` viene impacchettata. Il token pubblico Mapbox `pk.` è acquisito solo da un dispatch manuale con opt-in; nei run normali non si incorpora alcuna chiave di produzione. Non mettere segreti o credenziali private nelle variabili Vite. L’aggregazione verifica anche fallimento/cancellazione a monte, oltre a tutti i risultati richiesti.

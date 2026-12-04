@@ -26903,6 +26903,13 @@
           "sourceId": "cai:sezione:9246001",
           "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9246001&tipo=sezione",
           "checkedAt": "2026-11-29T08:24:07+00:00"
+        },
+        {
+          "type": "email",
+          "value": "segreteria@caicatania.it",
+          "sourceId": "cai:sezione:9246001",
+          "sourceUrl": "https://organizzazione.cai.it/sez-catania/tesseramento-2/la-segreteria-contatti/",
+          "checkedAt": "2026-12-04T00:07:00+00:00"
         }
       ],
       "websites": [
@@ -27002,8 +27009,8 @@
         {
           "kind": "activities",
           "name": "Attività e programmi sezionali",
-          "url": "https://organizzazione.cai.it/sez-catania/chi-siamo/la-storia/lattivita-sociale-degli-anni-30/",
-          "checkedAt": "2026-11-29T12:50:02+00:00",
+          "url": "https://organizzazione.cai.it/sez-catania/2025/12/calendari-attivita/",
+          "checkedAt": "2026-12-04T00:07:00+00:00",
           "type": "official_section_board",
           "itemsImported": false
         },
@@ -27018,8 +27025,8 @@
         {
           "kind": "news",
           "name": "Notizie della sezione",
-          "url": "https://organizzazione.cai.it/sez-catania/tesseramento-2/newsletter/",
-          "checkedAt": "2026-11-29T12:50:02+00:00",
+          "url": "https://organizzazione.cai.it/sez-catania/category/news/",
+          "checkedAt": "2026-12-04T00:07:00+00:00",
           "type": "official_section_board",
           "itemsImported": false
         }

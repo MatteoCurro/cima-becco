@@ -257,7 +257,12 @@
         "kind": "wall",
         "source": "https://centroarrampicatatorino.org/"
       },
-      "position": null,
+      "position": {
+        "lat": 45.0598852,
+        "lng": 7.654151,
+        "source": "https://www.openstreetmap.org/way/165613095",
+        "license": "ODbL"
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -2750,7 +2755,12 @@
       ],
       "description": "La Rockarena fa parte del complesso sportivo MeranArena. La palestra offre arrampicata e boulder, con noleggio attrezzatura e corsi AVS per principianti, bambini e adulti.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 46.6604545,
+        "lng": 11.1552815,
+        "source": "https://www.openstreetmap.org/node/6386760674",
+        "license": "ODbL"
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -2925,7 +2935,12 @@
       ],
       "description": "Manga Climbing è una palestra indoor nel quartiere Precotto di Milano. L’associazione Adrenaline organizza corsi e propone ingressi per l’allenamento in autonomia.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 45.5162183,
+        "lng": 9.2225754,
+        "source": "https://www.openstreetmap.org/node/5961900633",
+        "license": "ODbL"
+      },
       "media": [],
       "verifiedOn": "2026-12-03",
       "openingHours": {
@@ -4779,7 +4794,12 @@
       ],
       "description": "A Uboldo, Stone Age Climbing Park divide la superficie arrampicabile fra vie lead, blocchi boulder e area didattica. La palestra ha anche una Kilter Board e pareti più semplici per i corsi base.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 45.6147308,
+        "lng": 8.9904086,
+        "source": "https://www.openstreetmap.org/way/418070443",
+        "license": "ODbL"
+      },
       "media": [],
       "verifiedOn": "2026-12-03",
       "openingHours": {
@@ -5464,7 +5484,12 @@
         "kind": "wall",
         "source": "https://cortina360.it/palestra-di-arrampicata/"
       },
-      "position": null,
+      "position": {
+        "lat": 46.543717,
+        "lng": 12.1298153,
+        "source": "https://www.openstreetmap.org/way/597672672",
+        "license": "ODbL"
+      },
       "media": [],
       "verifiedOn": "2026-12-03",
       "openingHours": {
