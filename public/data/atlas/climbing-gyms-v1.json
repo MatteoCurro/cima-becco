@@ -25,7 +25,7 @@
         "top-rope",
         "speed"
       ],
-      "description": "King Rock è una palestra di arrampicata a Verona con vie a corda, autoassicuratori e tre sale boulder. In una delle sale i muri arrivano a 4,5 metri.",
+      "description": "King Rock, a Verona, ha tre sale dedicate al boulder e un settore per la corda con placche, muri verticali e strapiombi. Sulle vie si può arrampicare da primi, da secondi o con gli autoassicuratori dove presenti; la palestra dispone anche di una parete speed.",
       "height": {
         "metres": 4.5,
         "kind": "boulder",
@@ -102,7 +102,7 @@
       "disciplines": [
         "boulder"
       ],
-      "description": "Al B-Side di Torino si pratica boulder in via Amedeo Ravina. Oltre ai muri per i blocchi ci sono una zona di allenamento e corsi per adulti e bambini.",
+      "description": "Il B-Side di via Amedeo Ravina, a Torino, è dedicato ai blocchi. Accanto alle diverse zone boulder ci sono una MoonBoard e spazi per l’allenamento specifico. L’offerta comprende anche corsi per adulti e bambini.",
       "height": null,
       "position": {
         "lat": 45.07747,
@@ -412,9 +412,10 @@
         "https://www.urbanwall.it/conttaci/"
       ],
       "disciplines": [
-        "climbing"
+        "lead",
+        "boulder"
       ],
-      "description": "Urban Wall è un centro di arrampicata sportiva a Pero, vicino a Milano. Nella sede di via Gramsci si svolgono anche attività introduttive per le scuole.",
+      "description": "A Pero si può alternare il lavoro di resistenza sulle oltre 200 vie da primo a sessioni sui blocchi, in un’area boulder di circa 1.000 m². L’Urban Wall di Climbing District dispone anche di postazioni con autoassicuratore e di uno spazio per l’allenamento a secco.",
       "height": null,
       "position": {
         "lat": 45.51125,
@@ -710,12 +711,14 @@
       "email": null,
       "sources": [
         "https://www.gravitazerotrieste.it/",
-        "https://www.gravitazerotrieste.it/wp-content/uploads/2025/01/regolamento-aggiornato-2023-nuovo-logo.pdf"
+        "https://www.gravitazerotrieste.it/wp-content/uploads/2025/01/regolamento-aggiornato-2023-nuovo-logo.pdf",
+        "https://www.gravitazerotrieste.it/sala-boulder/",
+        "https://www.gravitazerotrieste.it/corsi/"
       ],
       "disciplines": [
         "boulder"
       ],
-      "description": "Gravità Zero è una palestra e scuola di arrampicata in via Alle Cave, a Trieste. Ha una sala boulder e propone percorsi introduttivi per chi comincia.",
+      "description": "Alla Gravità Zero di Trieste la sala boulder si affianca alla zona di allenamento con MoonBoard, Kilter Board e uno spray wall a 30°. Il centro di via Alle Cave propone sia un corso per adulti al primo approccio al boulder, sia un percorso che prepara al passaggio dalla palestra alla roccia.",
       "height": null,
       "position": null,
       "media": [],
@@ -733,12 +736,16 @@
       "sources": [
         "https://www.rockit-arrampicataroma.it/contatti/",
         "https://www.rockit-arrampicataroma.it/la-struttura/",
-        "https://www.rockit-arrampicataroma.it/abbonamenti/"
+        "https://www.rockit-arrampicataroma.it/abbonamenti/",
+        "https://www.rockit-arrampicataroma.it/",
+        "https://www.rockit-arrampicataroma.it/sicurezza-su-corda/"
       ],
       "disciplines": [
-        "climbing"
+        "boulder",
+        "lead",
+        "top-rope"
       ],
-      "description": "Rock It Climbing è una palestra di arrampicata in via Biordo Michelotti, a Roma. Organizza corsi e propone attività di arrampicata anche per bambini.",
+      "description": "Al Rock It Climbing di Roma, in via Biordo Michelotti, le pareti occupano più di 500 m² di superficie arrampicabile. Ai blocchi e alla parete per la corda si affiancano percorsi di continuità, una MoonBoard e uno spray wall. La palestra organizza corsi di boulder e percorsi per imparare le manovre di corda.",
       "height": null,
       "position": {
         "lat": 41.8935843,
@@ -880,7 +887,7 @@
         "boulder",
         "lead"
       ],
-      "description": "Star Wall Climbing Park, in via Edoardo Maragliano a Roma, abbina un’area boulder e circuiti di allenamento a una torre esterna di 12 metri per le vie a corda.",
+      "description": "Per allenarsi sui blocchi, lo Star Wall di Roma mette a disposizione pareti con inclinazioni diverse e una sala dedicata alla resistenza con System Wall e MoonBoard. Chi cerca le vie a corda trova invece una torre all’aperto di 12 metri. Il centro propone anche corsi di arrampicata.",
       "height": {
         "metres": 12,
         "kind": "tower",
@@ -1076,12 +1083,14 @@
       "phone": "+393513345422",
       "email": "info@doubledyno.it",
       "sources": [
-        "https://doubledyno.it/"
+        "https://doubledyno.it/",
+        "https://doubledyno.it/palestra",
+        "https://doubledyno.it/offerte-servizi"
       ],
       "disciplines": [
         "boulder"
       ],
-      "description": "Double Dyno è una palestra e scuola di boulder a Pirri, Cagliari. In via del Timo si trovano più aree di arrampicata, una MoonBoard e spazi per l’allenamento a secco.",
+      "description": "Double Dyno è una scuola di boulder a Pirri, nel comune di Cagliari. In via del Timo si può scalare su blocchi e spray wall, lavorare sui movimenti alla MoonBoard oppure usare l’area per la preparazione fisica. La scuola propone corsi introduttivi e percorsi per chi ha già esperienza.",
       "height": null,
       "position": {
         "lat": 39.25323,
@@ -1541,7 +1550,7 @@
         "climbing",
         "speed"
       ],
-      "description": "Palestra in zona Roveri con vie di corda, un’area boulder e una torre esterna per l’arrampicata di velocità.",
+      "description": "Alle Roveri, a Bologna, UP Urban Climbing affianca circa 80 vie a corda a 350 m² dedicati al boulder. Fuori, la torre di 16 metri ospita una parete omologata per le gare di velocità, separata dai settori indoor.",
       "height": {
         "metres": 16,
         "kind": "tower",
@@ -2072,12 +2081,13 @@
       "phone": "+393520649186",
       "email": "info@dolomyteboulder.it",
       "sources": [
-        "https://www.dolomyteboulder.it/"
+        "https://www.dolomyteboulder.it/",
+        "https://www.dolomyteboulder.it/corsi-di-arrampicata"
       ],
       "disciplines": [
         "boulder"
       ],
-      "description": "Dolomyte è una sala boulder nella Galleria Il Giulia, a Trieste. Traccia nuovi blocchi ogni settimana, offre corsi per imparare la tecnica e noleggia le scarpette.",
+      "description": "Nella galleria Il Giulia, a Trieste, Dolomyte dedica al boulder circa 500 m². I blocchi vengono rinnovati ogni settimana e le scarpette si possono noleggiare sul posto. L’offerta didattica comprende corsi introduttivi per adulti e percorsi differenziati per ragazzi.",
       "height": null,
       "position": null,
       "media": [],
@@ -2971,12 +2981,16 @@
       "phone": "+390227080665",
       "email": "info@mangaclimbing.it",
       "sources": [
-        "https://mangaclimbing.it/"
+        "https://mangaclimbing.it/",
+        "https://mangaclimbing.it/corsi-adulti/",
+        "https://mangaclimbing.it/regolamento/"
       ],
       "disciplines": [
-        "climbing"
+        "boulder",
+        "lead",
+        "top-rope"
       ],
-      "description": "Manga Climbing è una palestra indoor nel quartiere Precotto di Milano. L’associazione Adrenaline organizza corsi e propone ingressi per l’allenamento in autonomia.",
+      "description": "Al Manga Climbing, nel quartiere Precotto di Milano, si può scegliere tra blocchi senza corda e vie in cordata. L’associazione Adrenaline propone un corso introduttivo dedicato al boulder, distinto dal corso base con corda, e organizza anche uscite in falesia per chi ha seguito i corsi.",
       "height": null,
       "position": {
         "lat": 45.5162183,
@@ -3606,7 +3620,7 @@
       "disciplines": [
         "boulder"
       ],
-      "description": "Deva Wall è una palestra boulder in via Guidetti, a Ferrara. La sala offre 500 metri quadrati di superficie arrampicabile e pareti alte fino a 4,5 metri.",
+      "description": "Il Deva Wall di Ferrara mette a disposizione 500 m² di pareti boulder fino a 4,5 metri, in via Ippolito Guidetti. Per lavorare sulla resistenza e sulla forza specifica c’è una sala separata con un pannello per circuiti, MoonBoard a 40° e campus board.",
       "height": {
         "metres": 4.5,
         "kind": "boulder",
@@ -3697,12 +3711,17 @@
       "email": "info@equilibriumarrampicata.it",
       "sources": [
         "https://equilibriumarrampicata.it/orari/",
-        "https://equilibriumarrampicata.it/"
+        "https://equilibriumarrampicata.it/",
+        "https://equilibriumarrampicata.it/palestra-arrampicata/",
+        "https://equilibriumarrampicata.it/corsi-di-arrampicata/"
       ],
       "disciplines": [
-        "climbing"
+        "lead",
+        "top-rope",
+        "boulder",
+        "speed"
       ],
-      "description": "All’Equilibrium di Modena si scala indoor su pareti da 10 metri. La scuola segue bambini e ragazzi in gruppi per età, dai primi esercizi fino all’allenamento per le competizioni.",
+      "description": "All’Equilibrium di Modena si scala da primi, con corda dall’alto o con autoassicuratore. Oltre ai blocchi e alla MoonBoard, la palestra ha una parete speed da 10 metri e un tunnel per lavorare sulla continuità. I corsi seguono livelli diversi, dall’avviamento ai gruppi giovanili per le competizioni.",
       "height": {
         "metres": 10,
         "kind": "wall",
@@ -6124,7 +6143,7 @@
       "disciplines": [
         "boulder"
       ],
-      "description": "A Perugia, Dreamtime ha una parete boulder lunga 50 metri, con inclinazioni da placca a forte strapiombo. Una parte è dedicata ai circuiti e agli esercizi al campus board.",
+      "description": "A Perugia, Dreamtime ha 50 metri lineari di parete boulder, con sezioni dalla placca allo strapiombo. Parte del muro è destinata ai circuiti e al campus board; in un’area distinta ci si può allenare con bilancieri e altri attrezzi per la preparazione fisica.",
       "height": null,
       "position": {
         "lat": 43.1083188,
@@ -7045,13 +7064,19 @@
       "phone": "+390514982156",
       "email": "presabpiu@gmail.com",
       "sources": [
-        "https://www.presabpiu.it/"
+        "https://www.presabpiu.it/",
+        "https://presabpiu.it/",
+        "https://presabpiu.it/chi-siamo/"
       ],
       "disciplines": [
         "boulder"
       ],
-      "description": "Presa B+, in via Zago a Bologna, è una sala boulder con una Quantum Board e un’area per incontri ed eventi. La zona arrampicata chiude prima del bar.",
-      "height": null,
+      "description": "Presa B+ è una sala boulder in via Emilio Zago, a Bologna. Le pareti raggiungono 4,5 metri e per l’allenamento specifico ci sono una Quantum Board, un campus board e attrezzi per la forza. La sala di arrampicata chiude prima del bar.",
+      "height": {
+        "metres": 4.5,
+        "kind": "boulder",
+        "source": "https://presabpiu.it/"
+      },
       "position": null,
       "media": [],
       "verifiedOn": "2026-12-03",
@@ -7228,14 +7253,16 @@
       "email": "info@rockspot.it",
       "sources": [
         "https://www.rockspot.it/palestra_orari_lu_ve.html",
-        "https://www.rockspot.it/"
+        "https://www.rockspot.it/",
+        "https://www.rockspot.it/palestra_struttura_14.html",
+        "https://www.rockspot.it/corsi_adulti_boulder.html"
       ],
       "disciplines": [
         "lead",
         "boulder",
         "speed"
       ],
-      "description": "Rockspot, in via Fantoli a Milano, offre pareti lead, boulder, linee speed e postazioni con autoassicuratore. Si può lavorare anche su circuiti, Tension Board e MoonBoard.",
+      "description": "A Milano Mecenate, Rockspot riunisce in via Fantoli vie da primo, blocchi e linee speed. Gli autoassicuratori offrono un’opzione per allenarsi sulla corda anche quando non si è in due. Per il lavoro specifico ci sono circuiti, Tension Board e MoonBoard; si tengono anche corsi di boulder per adulti.",
       "height": null,
       "position": {
         "lat": 45.4523682,
@@ -8586,9 +8613,10 @@
         "https://www.visittrentino.info/it/guida/attivita-outdoor/palestre-arrampicata-indoor/arco-climbing_md_84752090"
       ],
       "disciplines": [
-        "boulder"
+        "boulder",
+        "climbing"
       ],
-      "description": "Sala boulder ad Arco sulla laterale di Via Capitelli, per arrampicare al coperto e allenarsi sui blocchi senza corda.",
+      "description": "L’ASD Arco Climbing gestisce una palestra accanto alle scuole Segantini, in via Donatori di Sangue ad Arco. La struttura ha spazi per boulder e arrampicata con la corda; il gestore distingue gli orari di accesso al pubblico dai corsi per adulti e ragazzi.",
       "height": null,
       "position": null,
       "media": [],
@@ -11587,9 +11615,10 @@
       ],
       "disciplines": [
         "boulder",
-        "lead"
+        "lead",
+        "speed"
       ],
-      "description": "Palestra di Reggio Emilia con pareti da primo fino a 17 metri, un settore boulder e una zona di allenamento attrezzata con MoonBoard.",
+      "description": "Al Just Climb! di Reggio Emilia si può arrampicare su vie a corda fino a 17 metri, provare le due corsie speed o allenarsi nell’area boulder. Oltre alla parete didattica per imparare le manovre di corda, la palestra dispone di una MoonBoard inclinabile e di uno spazio per l’allenamento a secco.",
       "height": {
         "metres": 17,
         "kind": "wall",
@@ -12077,12 +12106,16 @@
       "email": "info@betahouseclimbing.it",
       "sources": [
         "https://www.betahouseclimbing.it/contatti",
-        "https://www.betahouseclimbing.it/"
+        "https://www.betahouseclimbing.it/",
+        "https://www.betahouseclimbing.it/corsi-adulti",
+        "https://www.betahouseclimbing.it/chi-siamo"
       ],
       "disciplines": [
-        "boulder"
+        "boulder",
+        "lead",
+        "top-rope"
       ],
-      "description": "Palestra e scuola di arrampicata a Sesto Fiorentino, con oltre 500 m² arrampicabili e spazi dedicati all'allenamento, alle prime prove e ai corsi.",
+      "description": "Beta House mette a disposizione più di 500 m² di pareti a Sesto Fiorentino, con boulder, vie a corda e spazi per allenarsi. La scuola propone corsi per adulti e bambini; per chi scala già a moulinette c’è anche un percorso per imparare ad arrampicare da primo.",
       "height": null,
       "position": null,
       "media": [],
@@ -13347,13 +13380,15 @@
       "sources": [
         "https://www.caimirano.it/2021/12/28/convenzione-con-la-palestra-di-arrampicata-gam-climbing-di-mirano/",
         "https://bestclimbingwalls.com/climbing-walls/gam-climbing",
-        "https://www.caimirano.it/wp-content/uploads/2022/02/Masegno-60-anno-28_web.pdf#page=85"
+        "https://www.caimirano.it/wp-content/uploads/2022/02/Masegno-60-anno-28_web.pdf#page=85",
+        "https://gamclimbing.eu/",
+        "https://gamclimbing.eu/corsi-quote-adulti/"
       ],
       "disciplines": [
         "boulder",
         "lead"
       ],
-      "description": "Palestra al coperto a Mirano con boulder, vie da primo e pannelli d'allenamento. È la sede subentrata a quella storica GAM di Spinea.",
+      "description": "GAM Climbing, in via Taglio Sinistro a Mirano, ha spazi dedicati a boulder, vie con la corda e allenamento. Ai corsi per adulti e minori si aggiungono programmi per agonisti e attività di paraclimbing. È la sede che ha sostituito quella storica di Spinea.",
       "height": null,
       "position": null,
       "media": [],
@@ -15269,7 +15304,7 @@
       "disciplines": [
         "boulder"
       ],
-      "description": "Sala boulder nel circolo bocciofilo Valco San Paolo, nel quartiere San Paolo. La palestra offre allenamento libero e corsi; la zona di arrampicata è di circa 300 m².",
+      "description": "La Rambla Vertical è una sala boulder di circa 300 m² nel circolo Valco San Paolo, a Roma. Le pareti in legno a vista ospitano i blocchi per l’allenamento libero; chi preferisce imparare con un istruttore trova corsi base e intermedi per adulti.",
       "height": {
         "metres": 5,
         "kind": "boulder",
@@ -15552,7 +15587,7 @@
         "lead",
         "speed"
       ],
-      "description": "Centro di Buccinasco con boulder a 4,5 m, parete interna di lead oltre i 16 m e due corsie speed. Ha anche pareti artificiali all’aperto.",
+      "description": "A Buccinasco, il Solid Climbing Club separa il boulder dalle vie lunghe: sui blocchi si scala su pareti fino a 4,5 metri, mentre la sala per il lead supera i 16. Ci sono inoltre due corsie speed, due MoonBoard e un settore per arrampicare con la corda all’aperto.",
       "height": {
         "metres": 4.5,
         "kind": "boulder",
