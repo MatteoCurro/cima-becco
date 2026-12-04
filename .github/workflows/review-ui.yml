@@ -183,6 +183,9 @@ jobs:
   browser-v1-cartography:
     name: V1 summits, trekking and terrain browser QA
     runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
+      options: --ipc=host
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
@@ -199,8 +202,8 @@ jobs:
           SITE_URL: https://www.cimabecco.it
           VITE_MAPBOX_ACCESS_TOKEN: ${{ inputs.mapbox_qa && vars.CIMABECCO_MAPBOX_ACCESS_TOKEN || '' }}
         run: npm run build
-      - name: Install Chromium and WebKit
-        run: npx playwright install --with-deps chromium webkit
+      - name: Verify the bundled Playwright version and browser executables
+        run: node scripts/check_playwright_container.mjs
       - name: Terrain, summit and trekking responsive browser QA
         env:
           CB_HOME_PREVIEW: '1'
