@@ -116,7 +116,8 @@ begin
     join cima_cms_private.revisions r on (r.kind,r.atlas_id,r.id)=(e.kind,e.atlas_id,e.revision_id)
     where (e.kind,e.atlas_id)=(p_kind,p_atlas_id);
   if p_expected_revision_id is distinct from v_current_id then
-    raise exception 'stale editorial revision; reload before saving' using errcode='40001';
+    -- Stale input is permanent until reloaded, not a serialization failure that PostgREST retries.
+    raise exception 'stale editorial revision; reload before saving' using errcode='PT409';
   end if;
   if p_restore_id is not null then
     select r.content into v_payload from cima_cms_private.revisions r

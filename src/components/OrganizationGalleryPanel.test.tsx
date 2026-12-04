@@ -39,7 +39,7 @@ it('saves chosen order, hidden and cover IDs against the exact private revision'
 it('confirms restore separately and never claims success when another editor saved first', async () => {
   rpc.mockImplementation((name: string) => name.endsWith('_get') ? { abortSignal:async()=>({
     error:null,data:{inventory:[first,second],history:[revision,previous]},
-  }) } : Promise.resolve({error:{code:'40001'}}));
+  }) } : Promise.resolve({error:{code:'PT409'}}));
   render(<OrganizationGalleryPanel atlasId={gym.id}/>);
   fireEvent.click(await screen.findByText('Versioni precedenti'));
   fireEvent.click(screen.getByRole('button',{name:'Seleziona questa versione'}));
@@ -48,4 +48,24 @@ it('confirms restore separately and never claims success when another editor sav
   await waitFor(()=>expect(screen.getByRole('alert').textContent).toContain('La galleria è cambiata'));
   expect(rpc.mock.calls.at(-1)?.[1]).toMatchObject({p_expected_revision:'2',p_restore_revision:'1'});
   expect(screen.queryByText('Versione ripristinata.')).toBeNull();
+});
+
+
+it('retains the losing cover, order and hidden selection after HTTP conflict', async () => {
+  rpc.mockImplementation((name: string) => name.endsWith('_get') ? { abortSignal:async()=>({
+    error:null,data:{inventory:[first,second],history:[revision,previous]},
+  }) } : Promise.resolve({error:{code:'PT409'}}));
+  render(<OrganizationGalleryPanel atlasId={gym.id}/>);
+  const secondPhoto=(await screen.findAllByRole('listitem'))[1];
+  fireEvent.click(within(secondPhoto).getByRole('button',{name:'Sposta prima: Seconda'}));
+  fireEvent.click(within(secondPhoto).getByRole('button',{name:'Usa come copertina'}));
+  const firstPhoto=screen.getAllByRole('listitem')[1];
+  fireEvent.click(within(firstPhoto).getByRole('button',{name:'Nascondi dalla galleria'}));
+  fireEvent.click(screen.getByRole('button',{name:'Salva presentazione'}));
+  await screen.findByText(/La galleria è cambiata/);
+  const items=screen.getAllByRole('listitem');
+  expect(within(items[0]).getByRole('img',{name:'Seconda'})).toBeTruthy();
+  expect(within(items[0]).getByRole('button',{name:'Copertina scelta'}).getAttribute('aria-pressed')).toBe('true');
+  expect(within(items[1]).getByRole('button',{name:'Mostra di nuovo'})).toBeTruthy();
+  expect(screen.queryByText('Presentazione salvata.')).toBeNull();
 });
