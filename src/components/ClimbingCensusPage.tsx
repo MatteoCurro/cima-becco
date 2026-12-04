@@ -1,3 +1,4 @@
+import { AtlasIcon } from './AtlasIcon';
 import {useEffect,useMemo,useState} from 'react';
 import type {AlpinePlace} from '../lib/alpinePlaces';
 import {loadClimbingSourceCensus,climbingSourceKindLabel,climbingSourceProviderLabel,
@@ -149,9 +150,9 @@ export function ClimbingCensusPage(){
     [browseMode,visible,visibleRoutes]);
   const selected=visible.find(r=>r.id===selectedId)||null;
   const selectedRoute=browseMode==='routes'?visibleRoutes.find(r=>r.id===selectedId):undefined;
-  const selectedPoint=selected?{lat:selected.lat,lng:selected.lng,name:selected.name,icon:'△'}
+  const selectedPoint=selected?{lat:selected.lat,lng:selected.lng,name:selected.name,icon:'mountain'}
     :selectedRoute?.lat!=null&&selectedRoute.lng!=null
-      ? {lat:selectedRoute.lat,lng:selectedRoute.lng,name:selectedRoute.name,icon:'△'}:null;
+      ? {lat:selectedRoute.lat,lng:selectedRoute.lng,name:selectedRoute.name,icon:'mountain'}:null;
   useEffect(()=>{setLimit(browseMode==='routes'?96:32);setUnresolvedLimit(40);setSelectedId(null);},
     [query,kind,provider,browseMode]);
   const choose=(r:ClimbingSourcePoint)=>{setSelectedId(r.id);setMobileTab('map');};
@@ -323,7 +324,7 @@ export function ClimbingCensusPage(){
               </div>
               <a className="cb-explore-card-detail cb-climbing-source-link"
                 href={r.sourceUrl} target="_blank" rel="noreferrer">
-                Consulta la fonte OSM <span aria-hidden="true">↗</span>
+                Consulta la fonte OSM <span aria-hidden="true"><AtlasIcon name="arrow-up-right" size={14}/></span>
               </a>
             </li>;
             })}
@@ -367,7 +368,7 @@ export function ClimbingCensusPage(){
               {route.parent&&<a className="cb-explore-card-detail"
                 href={climbingDossierHref('luogo',route.parent.id)}>
                 Apri {route.parent.kind==='crag'?'falesia':'area'} collegata dalla fonte
-                <span aria-hidden="true">↗</span></a>}
+                <span aria-hidden="true"><AtlasIcon name="arrow-up-right" size={14}/></span></a>}
             </li>)}
           </ul>
           {browseCount>limit&&<button className="cb-explore-more" type="button"
@@ -417,22 +418,22 @@ export function ClimbingCensusPage(){
             onNaturalSelect={point=>{setSelectedId(point.slug);}}
             selectedPoint={selectedPoint} height="100%" caption={browseMode==='routes'?'Posizioni delle vie censite · non attacchi verificati':'falesie e aree di arrampicata censite'}/>
           {selectedRoute&&<aside className="cb-climbing-map-preview" aria-label={'Selezionato: '+selectedRoute.name}>
-            <button className="cb-explore-preview-close" type="button" onClick={()=>setSelectedId(null)} aria-label="Chiudi anteprima">×</button>
+            <button className="cb-explore-preview-close" type="button" onClick={()=>setSelectedId(null)} aria-label="Chiudi anteprima"><AtlasIcon name="close" size={16}/></button>
             <strong>{selectedRoute.name}</strong>
             <span>Via {selectedRoute.provider} · {selectedRoute.grade}</span>
-            <a href={climbingDossierHref('via',selectedRoute.id)}>Apri scheda della via ↗</a>
+            <a href={climbingDossierHref('via',selectedRoute.id)}>Apri scheda della via <AtlasIcon name="arrow-up-right" size={14}/></a>
             {selectedRoute.parent&&<a href={climbingDossierHref('luogo',selectedRoute.parent.id)}>
-              Apri {selectedRoute.parent.kind==='crag'?'falesia':'area'} OSM ↗</a>}
+              Apri {selectedRoute.parent.kind==='crag'?'falesia':'area'} OSM <AtlasIcon name="arrow-up-right" size={14}/></a>}
           </aside>}
           {selected&&browseMode==='places'&&<aside className="cb-climbing-map-preview" aria-label={'Selezionato: '+selected.name}>
-            <button className="cb-explore-preview-close" type="button" onClick={()=>setSelectedId(null)} aria-label="Chiudi anteprima">×</button>
+            <button className="cb-explore-preview-close" type="button" onClick={()=>setSelectedId(null)} aria-label="Chiudi anteprima"><AtlasIcon name="close" size={16}/></button>
             <strong>{selected.name}</strong>
             <span>{climbingSourceKindLabel(selected.kind)} · {climbingSourceProviderLabel(selected.sourceProvider)}</span>
             {osmSourceById.has(selected.id)&&
               <a href={climbingDossierHref('luogo',selected.id)}>
-                Apri la scheda completa della falesia ↗
+                Apri la scheda completa della falesia <AtlasIcon name="arrow-up-right" size={14}/>
               </a>}
-            <a href={selected.sourceUrl} target="_blank" rel="noreferrer">Apri la fonte originale ↗</a>
+            <a href={selected.sourceUrl} target="_blank" rel="noreferrer">Apri la fonte originale <AtlasIcon name="arrow-up-right" size={14}/></a>
           </aside>}
         </section>
         <div className="cb-explore-mobile-switch" role="group" aria-label="Visualizzazione">

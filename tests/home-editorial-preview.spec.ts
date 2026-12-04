@@ -25,3 +25,36 @@ test('Home: focus editoriale stabile nel giorno e senza vette GeoNames legacy',a
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(2);
 });
+
+for(const width of [320,390,1440]){
+  test(`Home: symbols are SVG and the arrow never covers editorial copy at ${width}px`,async({page})=>{
+    await page.setViewportSize({width,height:900});
+    await page.goto('/');
+    const home=page.locator('.cbv1-home');
+    const row=home.locator('.featuredItem').first();
+    await expect(row).toBeVisible({timeout:30_000});
+    await expect(row.locator('svg.featuredArrow')).toHaveAttribute('aria-hidden','true');
+    await expect(row.locator('svg.featuredGlyph')).toHaveAttribute('aria-hidden','true');
+    await expect(row).not.toContainText('↗');
+    const ctas=home.locator('.homeSecondary a');
+    await expect(ctas.locator('svg')).toHaveCount(2);
+    await expect(home.getByRole('link',{name:"Fonti dell'Atlante"}).locator('svg')).toHaveCount(1);
+    const overlaps=await home.locator('.featuredItem').evaluateAll(rows=>rows.some(item=>{
+      const copy=item.querySelector('.featuredCopy')?.getBoundingClientRect();
+      const arrow=item.querySelector('.featuredArrow')?.getBoundingClientRect();
+      return !copy||!arrow||copy.width<=0||copy.right>arrow.left;
+    }));
+    expect(overlaps).toBe(false);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth)).toBeLessThanOrEqual(2);
+  });
+}
+
+
+test('Public atlas links keep human labels while the back symbol is SVG',async({page})=>{
+  await page.goto('/comuni/montorso-vicentino/');
+  const header=page.locator('.cbv1-dossier-shell');
+  await expect(header.getByRole('heading',{name:'Montorso Vicentino',exact:true})).toBeVisible({timeout:30_000});
+  const back=header.getByRole('link',{name:'Esplora i paesi'});
+  await expect(back.locator('svg[data-atlas-icon="arrow-left"]')).toHaveAttribute('aria-hidden','true');
+  await expect(back).not.toContainText('←');
+});

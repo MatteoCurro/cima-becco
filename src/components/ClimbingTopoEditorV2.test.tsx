@@ -87,9 +87,13 @@ describe('M3 photographic authoring integration and isolation',()=>{
     await screen.findByTestId('point-count');
     expect((screen.getByLabelText('Curve morbide') as HTMLInputElement).checked).toBe(true);
     fireEvent.click(screen.getByRole('button',{name:'Simula tap sulla foto'}));
-    fireEvent.click(screen.getByRole('button',{name:/Annulla/}));
+    const undo=screen.getByRole('button',{name:/^Annulla$/});
+    const redo=screen.getByRole('button',{name:/^Ripristina$/});
+    expect(undo.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
+    expect(redo.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
+    fireEvent.click(undo);
     expect(screen.getByTestId('point-count').textContent).toBe('2');
-    fireEvent.click(screen.getByRole('button',{name:'↷ Ripristina'}));
+    fireEvent.click(redo);
     expect(screen.getByTestId('point-count').textContent).toBe('3');
     fireEvent.click(screen.getByRole('button',{name:'Salva nuova revisione privata'}));
     await waitFor(()=>expect(calls.save).toHaveBeenCalledTimes(1));

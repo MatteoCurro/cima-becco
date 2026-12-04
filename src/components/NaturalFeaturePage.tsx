@@ -1,3 +1,4 @@
+import { AtlasIcon } from './AtlasIcon';
 import { DossierHero } from '../cimabecco-v1/DossierTemplate';
 import { useEffect, useMemo, useState } from 'react';
 import type { Route } from '../types';
@@ -103,7 +104,7 @@ function PassDetail({feature}: {feature:NaturalPass}){
       <MapContextLabel kicker="CARTOGRAFIA ALPINA" title={feature.name}/>
       <AlpineAtlasMap places={NO_ALPINE_PLACES} kind="borgo"
         presentation={document.documentElement.classList.contains('cb-cimabecco-v1')?'detail':'index'}
-        selectedPoint={{...point,name:feature.name,icon:'◇'}}
+        selectedPoint={{...point,name:feature.name,icon:'map-pin'}}
         water={water} selectedWaterSlug={waterSlug} onWaterSelect={setWaterSlug}
         routes={routes} height="100%" caption={feature.name}/>
     </section>}
@@ -245,7 +246,7 @@ export function NaturalFeaturePage(){
              <h1>DA UN VERSANTE ALL'ALTRO.</h1>
              <p>Passi documentati, quote confrontate e luoghi connessi. La mappa non sostituisce informazioni aggiornate su viabilità, sentieri e divieti.</p>
            </div>
-           <div className="cb-atlas-intro-symbol" aria-hidden="true">◇</div>
+           <div className="cb-atlas-intro-symbol" aria-hidden="true"><AtlasIcon name="mountain" size={56}/></div>
          </div>
          {features.length>0&&<section className="cb-atlas-list-map">
            <div className="cb-atlas-section-top"><span>VALICHI DOCUMENTATI</span>
@@ -265,7 +266,7 @@ export function NaturalFeaturePage(){
                src={feature.media[0].url} alt="" loading="lazy"/>}
              <h2>{feature.name}</h2>
              <strong>{alt(Number(feature.facts.elevationM.value))}</strong>
-             <span className="cb-atlas-card-go">SCOPRI IL VALICO ↗</span>
+             <span className="cb-atlas-card-go">SCOPRI IL VALICO <AtlasIcon name="arrow-up-right" size={14}/></span>
            </a>)}
          </div>:<div className="cb-atlas-empty">
            <h2>{!loaded?'Caricamento dei passi…':query?'Nessun passo con questo nome.':'L’archivio dei passi è in fase di verifica.'}</h2>

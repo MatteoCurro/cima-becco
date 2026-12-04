@@ -1,6 +1,11 @@
 import { createHash } from 'node:crypto';
 import { expect, test } from '@playwright/test';
-import atlas from '../src/data/ferrataPatMappedGpxV1.json';
+import { readFileSync } from 'node:fs';
+
+// Playwright runs the spec as Node ESM; the app's Vite JSON loader is absent.
+const atlas = JSON.parse(readFileSync(new URL('../src/data/ferrataPatMappedGpxV1.json', import.meta.url), 'utf8')) as {
+  entries: { slug: string; filename: string; number: string; sha256: string; pointCount: number }[];
+};
 
 for (const entry of atlas.entries) {
   test('GPX cartografico locale legato unicamente a ' + entry.slug, async ({ page }) => {

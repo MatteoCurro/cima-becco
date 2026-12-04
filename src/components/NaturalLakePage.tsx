@@ -1,3 +1,4 @@
+import { AtlasIcon } from './AtlasIcon';
 import { DossierHero } from '../cimabecco-v1/DossierTemplate';
 import {useEffect,useMemo,useState} from 'react';
 import type {Route} from '../types';
@@ -272,7 +273,7 @@ function SourceRow({row,active,onLocate}:{row:LakeSourceCensusRecord;active:bool
     <span className="cb-lake-source-kind">{row.rawClass||'Classe non attestata'}</span>
     <span className="cb-lake-source-place">{lakeSourceProvider(row.provider)}</span>
     <span className="cb-lake-source-surface">{viewSurface(row)}</span>
-    <span className="cb-lake-source-action" aria-hidden="true">↗</span>
+    <span className="cb-lake-source-action" aria-hidden="true"><AtlasIcon name="arrow-up-right" size={14}/></span>
   </>;
   const className='cb-lake-source-row'+(active?' is-active':'');
   const href=lakeSourcePreviewHref(row);
@@ -699,7 +700,7 @@ export function NaturalLakePage(){
                <p>{lakeSourceProvider(selectedSource.provider)} · {lakeSourceClass(selectedSource)}</p>
                <p>{viewSurface(selectedSource)}
                  {selectedSource.agencyReportedElevationM!==null?' · Quota ente '+meters(selectedSource.agencyReportedElevationM):''}</p>
-               {lakeSourcePreviewHref(selectedSource)&&<p><a className="cb-lake-profile-link" href={lakeSourcePreviewHref(selectedSource)!}>APRI LA SCHEDA DI CENSIMENTO ↗</a></p>}
+               {lakeSourcePreviewHref(selectedSource)&&<p><a className="cb-lake-profile-link" href={lakeSourcePreviewHref(selectedSource)!}>APRI LA SCHEDA DI CENSIMENTO <AtlasIcon name="arrow-up-right" size={14}/></a></p>}
                <small>ID della fonte: {selectedSource.sourceFeatureId}. Identità fra archivi non ancora accertata; nessuna indicazione di accessibilità o balneabilità.</small>
              </div>
              <button type="button" onClick={()=>setSelectedSourceKey(null)}>Chiudi dettagli</button>
@@ -721,7 +722,7 @@ export function NaturalLakePage(){
                <h2>{lake.name}</h2>
                <strong>{meters(Number(lake.facts.elevationM.value))}</strong>
                <span>{mappedSurface(Number(lake.facts.osmMappedWaterSurfaceKm2.value))}</span>
-               <span className="cb-atlas-card-go">SCOPRI IL LAGO ↗</span>
+               <span className="cb-atlas-card-go">SCOPRI IL LAGO <AtlasIcon name="arrow-up-right" size={14}/></span>
              </a>)}
            </div>:<p className="cb-atlas-loading">{loading?'Caricamento delle schede…':'Nessun dossier con questo nome.'}</p>}
          </section>
@@ -742,7 +743,7 @@ export function NaturalLakePage(){
                {typeof x.facts.elevationM?.value==='number'&&
                  <strong>{meters(x.facts.elevationM.value)}</strong>}
                <span>{x.geo.area?'Perimetro OSM verificato':'Posizione GeoNames · contorno assente'}</span>
-               <span className="cb-atlas-card-go">APRI LA SCHEDA ↗</span>
+               <span className="cb-atlas-card-go">APRI LA SCHEDA <AtlasIcon name="arrow-up-right" size={14}/></span>
              </a>)}
            </div>:<p className="cb-atlas-loading">
              {loadingIdentified?'Caricamento dei laghi identificati…':
