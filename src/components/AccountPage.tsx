@@ -1,8 +1,7 @@
 import { AtlasIcon } from './AtlasIcon';
 import { useState } from 'react';
 import { COMMUNITY_ARCHIVE_ENABLED, errorText } from '../lib/api';
-import { accountHref } from '../lib/accountRoute';
-import { useAccountRoute } from '../lib/accountRoute';
+import { accountHref, useAccountRoute, useHash } from '../lib/accountRoute';
 import { acceptSuggestedUsername, useAuthUser } from '../lib/auth';
 import { useMyRoutes } from '../lib/myRoutes';
 import { AccountIdentity } from './AccountIdentity';
@@ -16,6 +15,8 @@ import {ClimbingModerationPanel} from './ClimbingModerationPanel';
 import { AuthModal } from './AuthModal';
 import { DossierPageShell } from '../cimabecco-v1/DossierPageShell';
 import { PublicProfileSettings } from './PublicProfileSettings';
+
+import {MyContentAccountNav,MyContentAssignments,myContentView} from './MyContentAccount';
 
 const VIEW_LABEL = { routes: 'Your routes', stats: 'Stats', saved: 'Saved' } as const;
 
@@ -32,6 +33,10 @@ export function AccountPage() {
   const [nameError, setNameError] = useState<string | null>(null);
   const view = route.page === 'account' ? route.view : 'routes';
 
+  const content = myContentView(useHash());
+  const overview = view==='routes' && content==='overview';
+  const label = content==='assignments'?'Schede assegnate':content==='contributions'?'Proposte e contributi':VIEW_LABEL[view];
+
   return (
     <div className="cbv1-account-page">
       <DossierPageShell category="routes" backHref="/#routes" backLabel="Esplora Cima Becco"
@@ -46,11 +51,15 @@ export function AccountPage() {
       <div className="ac cbv1-account-content">
         {user ? (
           <>
-            <Breadcrumb trail={[{ label: 'Map', href: '#map' }, { label: user.username, href: '#account' }, { label: VIEW_LABEL[view] }]} />
+            <Breadcrumb trail={[{ label: 'Map', href: '#map' }, { label: user.username, href: '#account' }, { label }]} />
             <div className="cbv1-account-flow">
               <AccountIdentity user={user} routes={routes} view={view} />
               <div className="ac-content">
-                {view === 'routes' && user.usernameSuggested && (
+                <MyContentAccountNav />
+                {content==='assignments'&&<section className="ac-card cb-my-content__body">
+                  <MyContentAssignments key={user.id} accountId={user.id} />
+                </section>}
+                {overview && user.usernameSuggested && (
                   <section className="ac-card" aria-label="Scegli il tuo nome da battaglia">
                     <h2 className="ac-h2">Il Becco ti ha battezzato. Purtroppo.</h2>
                     <p>Ti abbiamo assegnato <strong>@{user.username}</strong> come nome provvisorio. Puoi inventarne uno tuo, sfidare il generatore oppure tenere questo. Non cambierà da solo.</p>
@@ -69,17 +78,17 @@ export function AccountPage() {
                     {nameError && <p className="review-error" role="alert">{nameError}</p>}
                   </section>
                 )}
-                {view === 'routes' && <PublicProfileSettings />}
-                {view === 'routes' && (COMMUNITY_ARCHIVE_ENABLED
+                {overview && <PublicProfileSettings />}
+                {overview && (COMMUNITY_ARCHIVE_ENABLED
                   ? <AccountRoutes user={user} routes={routes} error={error} onRetry={reload} />
                   : <section className="ac-card">
                       <h2 className="ac-h2">Il tuo spazio su Cima Becco</h2>
                       <p>Puoi già gestire la tua identità, i luoghi salvati e la visibilità del profilo. Il diario dei percorsi e la pubblicazione dei GPX arriveranno in seguito: nessuna traccia viene condivisa automaticamente.</p>
                     </section>
                 )}
-                {view === 'routes' && <AccountCompleted userId={user.id} />}
-                {view === 'routes' && <ClimbingContributionHistory userId={user.id}/>}
-                {view === 'routes' && user.isAdmin && <ClimbingModerationPanel enabled={true}/>}
+                {overview && <AccountCompleted userId={user.id} />}
+                {(overview || content==='contributions') && <ClimbingContributionHistory key={user.id} userId={user.id}/>}
+                {overview && user.isAdmin && <ClimbingModerationPanel enabled={true}/>}
                 {view === 'stats' && route.page === 'account' && (
                   <AccountStats routes={routes} error={error} onRetry={reload} tab={route.statsTab} />
                 )}
