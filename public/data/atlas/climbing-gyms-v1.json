@@ -506,6 +506,24 @@
             ]
           }
         ]
+      },
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-04",
+        "source": "https://climbingdistrict.it/palestra-arrampicata/urban-wall/",
+        "options": [
+          {
+            "type": "single",
+            "label": "Ingresso giornaliero",
+            "amountCents": 1500,
+            "notes": "Include il coworking; da utilizzare entro 30 giorni."
+          },
+          {
+            "type": "reduced",
+            "label": "Ingresso feriale con uscita entro le 15:00",
+            "amountCents": 1100
+          }
+        ]
       }
     },
     {
@@ -15134,6 +15152,770 @@
       },
       "media": [],
       "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0258",
+      "slug": "rambla-vertical-roma",
+      "name": "Rambla Vertical",
+      "city": "Roma",
+      "region": "Lazio",
+      "address": "Via Cesarea 17bis, 00146 Roma",
+      "phone": "+390659647071",
+      "email": "info@ramblavertical.it",
+      "sources": [
+        "https://www.ramblavertical.it/wp/",
+        "https://www.ramblavertical.it/wp/?page_id=34",
+        "https://www.ramblavertical.it/wp/?page_id=10",
+        "https://www.ramblavertical.it/wp/?page_id=89"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Sala boulder nel circolo bocciofilo Valco San Paolo, nel quartiere San Paolo. La palestra offre allenamento libero e corsi; la zona di arrampicata è di circa 300 m².",
+      "height": {
+        "metres": 5,
+        "kind": "boulder",
+        "source": "https://www.ramblavertical.it/wp/?page_id=10"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-04",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-04",
+        "source": "https://www.ramblavertical.it/wp/?page_id=34",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "13:00"
+              },
+              {
+                "opens": "17:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "13:00"
+              },
+              {
+                "opens": "17:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "13:00"
+              },
+              {
+                "opens": "17:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "13:00"
+              },
+              {
+                "opens": "17:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "22:00"
+              }
+            ]
+          }
+        ]
+      },
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-04",
+        "source": "https://www.ramblavertical.it/wp/?page_id=89",
+        "options": [
+          {
+            "type": "subscription",
+            "label": "Mensile",
+            "amountCents": 5500,
+            "notes": "Per allenamento libero. Quota annuale separata; richiesto certificato medico."
+          },
+          {
+            "type": "reduced",
+            "label": "Mensile soci CAI",
+            "amountCents": 5000,
+            "notes": "Quota annuale separata."
+          },
+          {
+            "type": "multi-entry",
+            "label": "10 ingressi",
+            "amountCents": 8000,
+            "notes": "Quota annuale separata."
+          },
+          {
+            "type": "multi-entry",
+            "label": "10 ingressi soci CAI",
+            "amountCents": 7000,
+            "notes": "Quota annuale separata."
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0259",
+      "slug": "new-life-fitness-factory-milano",
+      "name": "New Life Fitness Factory · arrampicata",
+      "city": "Milano",
+      "region": "Lombardia",
+      "address": "Via Ripamonti 110, 20141 Milano",
+      "phone": "+39025693002",
+      "email": "newlifefitnessfactory@gmail.com",
+      "sources": [
+        "https://newlifefitnessfactory.com/arrampicata",
+        "https://newlifefitnessfactory.com/struttura",
+        "https://newlifefitnessfactory.com/corsi-orari"
+      ],
+      "disciplines": [
+        "climbing",
+        "boulder"
+      ],
+      "description": "Il centro di via Ripamonti ha una sala boulder e una parete con corda. L’allenamento libero in sala boulder dipende dagli orari delle lezioni; la parete con corda è riservata ai corsi.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-04"
+    },
+    {
+      "id": "it-gym-0260",
+      "slug": "sasp-arrampicata-torino",
+      "name": "SASP Arrampicata",
+      "city": "Torino",
+      "region": "Piemonte",
+      "address": "Corso Tazzoli 78/bis, Torino",
+      "phone": "+390115683154",
+      "email": "sasptorino@gmail.com",
+      "sources": [
+        "https://www.arrampicata.com/",
+        "https://www.arrampicata.com/contatti",
+        "https://turismotorino.org/it/visita/cosa-fare-e-vedere/outdoor/sasp"
+      ],
+      "disciplines": [
+        "climbing",
+        "boulder"
+      ],
+      "description": "Palestra con sale boulder e spazi per arrampicare con la corda nel quartiere Mirafiori. Organizza corsi e propone ingressi singoli e abbonamenti.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-04",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-04",
+        "source": "https://www.arrampicata.com/contatti",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "11:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "11:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "11:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "11:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "11:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "11:00",
+                "closes": "19:00"
+              }
+            ]
+          },
+          {
+            "day": "sun",
+            "intervals": [
+              {
+                "opens": "11:00",
+                "closes": "19:00"
+              }
+            ]
+          }
+        ]
+      },
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-04",
+        "source": "https://www.arrampicata.com/",
+        "options": [
+          {
+            "type": "single",
+            "label": "Ingresso over 26",
+            "amountCents": 1000
+          },
+          {
+            "type": "reduced",
+            "label": "Ingresso under 26",
+            "amountCents": 900
+          },
+          {
+            "type": "multi-entry",
+            "label": "10 ingressi over 26",
+            "amountCents": 9000
+          },
+          {
+            "type": "multi-entry",
+            "label": "10 ingressi under 26",
+            "amountCents": 8000
+          },
+          {
+            "type": "subscription",
+            "label": "Mensile over 26",
+            "amountCents": 6500
+          },
+          {
+            "type": "subscription",
+            "label": "Mensile under 26",
+            "amountCents": 6000
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0261",
+      "slug": "solid-climbing-club-buccinasco",
+      "name": "Solid Climbing Club",
+      "city": "Buccinasco",
+      "region": "Lombardia",
+      "address": "Via del Commercio 49, 20090 Buccinasco",
+      "phone": "+390250063005",
+      "email": "info@solidclimbingclub.com",
+      "sources": [
+        "https://solidclimbingclub.com/",
+        "https://solidclimbingclub.com/contattaci/",
+        "https://solidclimbingclub.com/la-palestra/"
+      ],
+      "disciplines": [
+        "boulder",
+        "lead",
+        "speed"
+      ],
+      "description": "Centro di Buccinasco con boulder a 4,5 m, parete interna di lead oltre i 16 m e due corsie speed. Ha anche pareti artificiali all’aperto.",
+      "height": {
+        "metres": 4.5,
+        "kind": "boulder",
+        "source": "https://solidclimbingclub.com/la-palestra/"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-04",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-04",
+        "source": "https://solidclimbingclub.com/contattaci/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "19:00"
+              }
+            ]
+          },
+          {
+            "day": "sun",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "19:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0262",
+      "slug": "palestra-cai-corsico",
+      "name": "Palestra CAI Corsico",
+      "city": "Corsico",
+      "region": "Lombardia",
+      "address": "Via Dante, angolo Via Parini, 20094 Corsico",
+      "phone": "+390282326592",
+      "email": "scuolacaicorsico@gmail.com",
+      "sources": [
+        "https://www.scuolacaicorsico.it/la-palestra/",
+        "https://www.scuolacaicorsico.it/wp-content/uploads/2025/12/Regolamento_generale-palestra-arrampicata-corsico-nov2013.pdf"
+      ],
+      "disciplines": [
+        "boulder",
+        "lead",
+        "top-rope"
+      ],
+      "description": "Palestra del CAI Corsico con boulder e vie da primo o con corda dall’alto. Per chiusure estive e festive, consultare il sito della scuola.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-04",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-04",
+        "source": "https://www.scuolacaicorsico.it/la-palestra/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "21:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "21:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "21:00",
+                "closes": "23:00"
+              }
+            ]
+          }
+        ]
+      },
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-04",
+        "source": "https://www.scuolacaicorsico.it/la-palestra/",
+        "options": [
+          {
+            "type": "first-visit",
+            "label": "Primo ingresso",
+            "amountCents": 0
+          },
+          {
+            "type": "single",
+            "label": "Ingresso adulti",
+            "amountCents": 600
+          },
+          {
+            "type": "child",
+            "label": "Ingresso minorenni",
+            "amountCents": 500
+          },
+          {
+            "type": "multi-entry",
+            "label": "10 ingressi adulti",
+            "amountCents": 5000,
+            "notes": "Validità di 365 giorni dal primo utilizzo."
+          },
+          {
+            "type": "multi-entry",
+            "label": "10 ingressi minorenni",
+            "amountCents": 4000,
+            "notes": "Validità di 365 giorni dal primo utilizzo."
+          },
+          {
+            "type": "multi-entry",
+            "label": "20 ingressi adulti",
+            "amountCents": 8000,
+            "notes": "Validità di 365 giorni dal primo utilizzo."
+          },
+          {
+            "type": "multi-entry",
+            "label": "20 ingressi minorenni",
+            "amountCents": 7000,
+            "notes": "Validità di 365 giorni dal primo utilizzo."
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0263",
+      "slug": "wesport-arrampicata-catania",
+      "name": "WeSport Catania · arrampicata",
+      "city": "Catania",
+      "region": "Sicilia",
+      "address": "Largo Francesco Ventorino 2, Catania",
+      "phone": "+393297778604",
+      "email": "segreteria@wesportcatania.it",
+      "sources": [
+        "https://wesportcatania.it/arrampicata",
+        "https://www.wesportcatania.it/contatti",
+        "https://wesportcatania.it/"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Il centro sportivo ha una parete interna dedicata all’arrampicata e propone attività guidate per bambini dai sei ai dieci anni. L’accesso libero non è confermato.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-04"
+    },
+    {
+      "id": "it-gym-0264",
+      "slug": "lago-figoi-arrampicata-genova",
+      "name": "Lago Figoi · Arrampicata",
+      "city": "Genova",
+      "region": "Liguria",
+      "address": "Via Lago Figoi 15, 16161 Genova",
+      "phone": "+390106517496",
+      "email": "info@lagofigoi.com",
+      "sources": [
+        "https://www.lagofigoi.com/contatti/",
+        "https://www.lagofigoi.com/chi-siamo/",
+        "https://www.lagofigoi.com/orari-lago-figoi/"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Nel complesso sportivo Lago Figoi c’è una parete coperta di 10 m e ci sono due pareti artificiali all’aperto. Il centro pubblica fasce riservate all’arrampicata libera separate da quelle della piscina.",
+      "height": {
+        "metres": 10,
+        "kind": "wall",
+        "source": "https://www.lagofigoi.com/chi-siamo/"
+      },
+      "position": {
+        "lat": 44.4395255,
+        "lng": 8.8766488,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "35026655",
+        "surveyMethod": 4
+      },
+      "media": [],
+      "verifiedOn": "2026-12-04",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-04",
+        "source": "https://www.lagofigoi.com/orari-lago-figoi/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "19:00"
+              },
+              {
+                "opens": "19:00",
+                "closes": "21:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "19:00"
+              },
+              {
+                "opens": "19:00",
+                "closes": "21:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "19:00"
+              },
+              {
+                "opens": "19:00",
+                "closes": "21:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "19:00"
+              },
+              {
+                "opens": "19:00",
+                "closes": "21:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "19:00"
+              },
+              {
+                "opens": "19:00",
+                "closes": "21:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "09:00",
+                "closes": "11:00"
+              },
+              {
+                "opens": "11:00",
+                "closes": "13:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0265",
+      "slug": "fulvio-bernardini-uisp-roma",
+      "name": "Fulvio Bernardini UISP · Arrampicata",
+      "city": "Roma",
+      "region": "Lazio",
+      "address": "Via dell’Acqua Marcia 51, Roma",
+      "phone": "+39064182111",
+      "email": "segreteriaimpianto.roma@uisp.it",
+      "sources": [
+        "https://www.uisp.it/roma/pagina/impianto-sportivo-fulvio-bernardini",
+        "https://www.uisp.it/roma/pagina/arrampicata",
+        "https://www.turismoroma.it/it/node/173117",
+        "https://www.uisp.it/progetti/files/principale/Servizi/Sportpertutti/guida%20bernardini_INTEGRALE.pdf"
+      ],
+      "disciplines": [
+        "climbing",
+        "boulder"
+      ],
+      "description": "Il centro sportivo UISP nel quartiere Pietralata dispone di una sala boulder e di una parete artificiale esterna per l’arrampicata con la corda. Per disponibilità e accesso chiedere all’impianto.",
+      "height": null,
+      "position": {
+        "lat": 41.9195293,
+        "lng": 12.5579956,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "5497401",
+        "surveyMethod": 3
+      },
+      "media": [],
+      "verifiedOn": "2026-12-04"
+    },
+    {
+      "id": "it-gym-0266",
+      "slug": "palamonti-top-tribe-bergamo",
+      "name": "Palamonti · Top Tribe",
+      "city": "Bergamo",
+      "region": "Lombardia",
+      "address": "Via Pizzo della Presolana 15, 24125 Bergamo",
+      "phone": "+393472351001",
+      "email": "palamonti@toptribe.it",
+      "sources": [
+        "https://www.caibergamo.it/palestra-arrampicata",
+        "https://www.climberg.it/dove-siamo/"
+      ],
+      "disciplines": [
+        "boulder",
+        "lead",
+        "top-rope"
+      ],
+      "description": "La palestra nella sede CAI di Bergamo ha vie attrezzate per la salita da primo e con corda dall’alto, oltre a un pannello boulder con circuiti.",
+      "height": null,
+      "position": {
+        "lat": 45.697417,
+        "lng": 9.698623,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "217862",
+        "surveyMethod": 4
+      },
+      "media": [],
+      "verifiedOn": "2026-12-04",
+      "aliases": [
+        "Palestra CAI Bergamo",
+        "ClimBerg Palamonti"
+      ],
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-04",
+        "source": "https://www.caibergamo.it/palestra-arrampicata",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "16:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "16:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "16:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "16:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "16:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "18:00"
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }
