@@ -20,6 +20,7 @@ export function validGymMedia(item, slug) {
     item.subjectVerified === true && item.reuseAllowed === true &&
     [item.author, item.license].every(s => typeof s === 'string' && s.trim().length > 0) &&
     (gymMediaHttps(item.url) || (item.kind === 'photo' && isGymLocalMedia(item.url, slug))) &&
+    (item.changes === undefined || (typeof item.changes === 'string' && item.changes.trim().length > 0 && item.changes.length <= 400)) &&
     gymMediaHttps(item.source) && gymMediaHttps(item.licenseUrl);
 }
 

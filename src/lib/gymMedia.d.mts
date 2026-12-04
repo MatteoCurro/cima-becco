@@ -1,6 +1,6 @@
 export type GymMedia = {
   kind: 'photo' | 'logo'; url: string; source: string; author: string; license: string;
-  licenseUrl: string; caption?: string; subjectVerified: boolean; reuseAllowed: boolean;
+  licenseUrl: string; caption?: string; changes?: string; subjectVerified: boolean; reuseAllowed: boolean;
 };
 export function gymMediaHttps(value: unknown): boolean;
 export function isGymLocalMedia(value: unknown, slug: string): boolean;

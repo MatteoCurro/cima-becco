@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import test from 'node:test';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -177,4 +178,28 @@ test('verified self-hosted gym photos stay in their own folder and share the cov
       assert.throws(()=>verifyClimbingGyms(copy), /riuso/);
     }
   } finally { rmSync(dir,{recursive:true,force:true}); }
+});
+
+test('approved self-hosted gym files exist, are WebP, and preserve the photo credit', () => {
+  const sourceProof=JSON.parse(readFileSync(new URL('../docs/data/palestre-media-locali-commons.json',import.meta.url), 'utf8'));
+  const localPhotos=fixture.gyms.flatMap(gym => gym.media.filter(item => item.url.startsWith('/media/gyms/')));
+  assert.ok(localPhotos.length>=6);
+  assert.ok(fixture.gyms.find(g=>g.slug==='salewa-cube-bolzano-sud').media.filter(item=>item.kind==='photo'&&item.url.startsWith('/media/gyms/')).length>=3);
+  assert.equal(new Set(localPhotos.map(item=>item.url)).size,localPhotos.length);
+  for (const expected of sourceProof.records) {
+    const item=localPhotos.find(photo=>photo.url===expected.url);
+    assert.ok(item,expected.url);
+    for(const field of ['source','author','license','licenseUrl','changes','subjectVerified','reuseAllowed']) {
+      assert.equal(item[field],expected[field],expected.url);
+    }
+    const bytes=readFileSync(new URL('../public'+item.url,import.meta.url));
+    assert.equal(bytes.length,expected.bytes);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),expected.sha256);
+  }
+  for (const item of localPhotos) {
+    const bytes=readFileSync(new URL('../public'+item.url,import.meta.url));
+    assert.equal(bytes.toString('ascii',0,4),'RIFF',item.url);
+    assert.equal(bytes.toString('ascii',8,12),'WEBP',item.url);
+    assert.ok(item.author.trim().length && item.license.trim().length && item.licenseUrl.startsWith('https://'),item.url);
+  }
 });

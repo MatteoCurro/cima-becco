@@ -60,7 +60,7 @@ function mediaImage(media: GymMedia, alt: string) {
   return <img src={mediaUrl(media)} alt={alt} loading="lazy" decoding="async" />;
 }
 function mediaCredit(media: GymMedia) {
-  return <>{media.caption && media.caption + ' · '}<a href={media.source} rel="noopener noreferrer">{media.author}</a> · <a href={media.licenseUrl} rel="noopener noreferrer">{media.license}</a></>;
+  return <>{media.caption && media.caption + ' · '}<a href={media.source} rel="noopener noreferrer">{media.author}</a> · <a href={media.licenseUrl} rel="noopener noreferrer">{media.license}</a>{media.changes && <small className="cbv1-gym-photo-change"> · {media.changes}</small>}</>;
 }
 function GymGalleryPhoto({ media, gymName, number }: { media: GymMedia; gymName: string; number: number }) {
   const [failed, setFailed] = useState(false);

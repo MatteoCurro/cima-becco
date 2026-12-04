@@ -61,7 +61,7 @@ function gymMediaHtml(media, alt, label, escape) {
     (label ? escape(label)+' · ' : '')+
     (media.caption ? escape(media.caption)+' · ' : '')+
     '<a href="'+escape(media.source)+'">'+escape(media.author)+'</a> · <a href="'+escape(media.licenseUrl)+'">'+
-    escape(media.license)+'</a></figcaption></figure>';
+    escape(media.license)+'</a>'+(media.changes ? ' · '+escape(media.changes) : '')+'</figcaption></figure>';
 }
 
 function validOpeningHours(schedule, sources) {
