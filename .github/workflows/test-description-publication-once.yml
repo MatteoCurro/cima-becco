@@ -1,0 +1,84 @@
+name: One-shot explicit description publication on local Supabase
+on:
+  push:
+    branches: ['test/cima-description-publication-once']
+    paths: ['.github/workflows/test-description-publication-once.yml']
+permissions:
+  contents: read
+jobs:
+  verify-private-editor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 17
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Check seed, build and Chromium environments offline before pulling Supabase
+        shell: bash
+        run: |
+          set -euo pipefail
+          fixture=tests/fixtures/description-publication-ci.mjs
+          node --check "$fixture"
+          export CMS_FIXTURE_FILE=/tmp/editorial-check-only.json CMS_LOCAL_ANON_KEY=local-anon-placeholder
+          # Seed preflight verifies the exact two static dossiers before requiring Docker.
+          CMS_LOCAL_SERVICE_KEY=local-service-placeholder node "$fixture" --seed --check-env
+          env -u CMS_LOCAL_SERVICE_KEY node "$fixture" --check-env
+          VITE_SUPABASE_KEY="$CMS_LOCAL_ANON_KEY" node -e 'if(process.env.VITE_SUPABASE_KEY!==process.env.CMS_LOCAL_ANON_KEY) process.exit(1)'
+      - name: Start only local Auth and REST using the six candidate migrations and versioned registries
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/editorial-supabase"
+          mkdir -p "$stage"
+          npx --yes supabase@2.98.2 init --workdir "$stage"
+          mkdir -p "$stage/supabase/migrations"
+          for file in 20261203210559_cima_admin_directory_v1 20261203210600_cima_org_access_v1 20261203210700_cima_cms_editorial_v1 20261204133000_cima_gym_gallery_presentation_v1 20261204150000_cima_org_claim_review_no_replacement_v1 20261204152000_cima_cms_description_publication_v1; do
+            cp "supabase/migrations/$file.sql" "$stage/supabase/migrations/"
+          done
+          npx --yes supabase@2.98.2 start --workdir "$stage" -x realtime,storage-api,imgproxy,studio,mailpit,postgres-meta,edge-runtime,logflare,vector,supavisor > "$RUNNER_TEMP/editorial-start.log" 2>&1 || { tail -n 35 "$RUNNER_TEMP/editorial-start.log"; exit 1; }
+          npx --yes supabase@2.98.2 status --workdir "$stage" -o env > "$RUNNER_TEMP/editorial-local.env"
+          # The CLI produced these local loopback keys on this runner. Never read remote credentials.
+          . "$RUNNER_TEMP/editorial-local.env"
+          test "$API_URL" = 'http://127.0.0.1:54321'
+          test -n "${ANON_KEY:-}"
+          test -n "${SERVICE_ROLE_KEY:-}"
+          export CMS_LOCAL_ANON_KEY="$ANON_KEY"
+          export CMS_LOCAL_SERVICE_KEY="$SERVICE_ROLE_KEY"
+          export CMS_FIXTURE_FILE="$RUNNER_TEMP/editorial-fixture.json"
+          db_id="$(docker ps --filter name=supabase_db_ --format '{{.ID}}')"
+          test "$(printf '%s\n' "$db_id" | wc -l)" = 1
+          test -n "$db_id"
+          node scripts/prepare_org_registry_v1.mjs | docker exec -i "$db_id" psql -U postgres -X -v ON_ERROR_STOP=1
+          node scripts/prepare_gym_gallery_registry_v1.mjs | docker exec -i "$db_id" psql -U postgres -X -v ON_ERROR_STOP=1
+          node tests/fixtures/description-publication-ci.mjs --seed --check-env
+          node tests/fixtures/description-publication-ci.mjs --seed
+          echo "CMS_LOCAL_ANON_KEY=$ANON_KEY" >> "$GITHUB_ENV"
+      - name: Build exact app with local-only Auth (production switches untouched)
+        env:
+          SITE_URL: 'https://www.cimabecco.it'
+          VITE_SITE_URL: 'https://www.cimabecco.it'
+          VITE_EDITORIAL_ADMIN_ENABLED: 'true'
+          VITE_COMMUNITY_ACCOUNTS_ENABLED: 'true'
+          VITE_SUPABASE_URL: 'http://127.0.0.1:54321'
+        run: VITE_SUPABASE_KEY="$CMS_LOCAL_ANON_KEY" npm run build
+      - name: Verify scoped publication and anonymous dossiers in Chromium
+        shell: bash
+        run: |
+          set -euo pipefail
+          CMS_FIXTURE_FILE="$RUNNER_TEMP/editorial-fixture.json" node tests/fixtures/description-publication-ci.mjs --check-env
+          docker run --rm --network host --ipc=host \
+            -v "$GITHUB_WORKSPACE:/repo:ro" -w /repo \
+            -v "$RUNNER_TEMP/editorial-fixture.json:/tmp/editorial-fixture.json:ro" \
+            -e CMS_FIXTURE_FILE=/tmp/editorial-fixture.json \
+            -e CMS_LOCAL_ANON_KEY="$CMS_LOCAL_ANON_KEY" \
+            mcr.microsoft.com/playwright:v1.63.0-noble \
+            node tests/fixtures/description-publication-ci.mjs
+      - name: Remove disposable database and fixtures
+        if: always()
+        shell: bash
+        run: |
+          npx --yes supabase@2.98.2 stop --no-backup --workdir "$RUNNER_TEMP/editorial-supabase" || true
+          rm -f "$RUNNER_TEMP/editorial-fixture.json" "$RUNNER_TEMP/editorial-local.env" "$RUNNER_TEMP/editorial-start.log"
