@@ -58,3 +58,11 @@ test('near-identical compositions do not multiply under alternate anchors',()=>{
   assert.equal(audit.rejected.duplicate_exact_members,4);
 });
 
+test('a region is never borrowed from other members to label the anchor',()=>{
+  const base=triangle().map((e,i)=>i===1?{...e,region:'explicit-source-region'}:e);
+  const byId=new Map(base.map(e=>[e.id,e]));
+  for(const s of compose(base)){
+    assert.equal(s.region,byId.get(s.anchorId).region??null);
+    assert.equal(s.regionBasis,s.region?'anchor_source':null);
+  }
+});

@@ -129,10 +129,9 @@ export function compose(input, audit={}) {
     }
     const frame=bounds(vertices);
     const groupKeys=chosen.filter(e=>!EXTRA.has(e.kind)).map(rootKey).sort(cmp);
-    const localRegion=[...new Set(chosen.map(e=>e.region).filter(Boolean))].sort(cmp);
     candidates.push({id:'territory-v2-'+createHash('sha256').update(anchor.id).digest('hex').slice(0,16),
-      anchorId:anchor.id,title:anchor.name,region:anchor.region??(localRegion.length===1?localRegion[0]:null),
-      regionBasis:anchor.region?'anchor_source':localRegion.length===1?'unique_region_among_members':null,
+      anchorId:anchor.id,title:anchor.name,region:anchor.region??null,
+      regionBasis:anchor.region?'anchor_source':null,
       type:typeFor(chosen),score:score(chosen,frame.diameterKm,pairs),
       bbox:frame.bbox,diameterKm:frame.diameterKm,footprintLimitKm:best.limit,
       extensionReason:best.limit<=8?null:best.linked?'documented_link':'mixed_mountain_scene',
@@ -218,10 +217,14 @@ export async function collect(root,dist,read=readFile) {
   for(const e of lakesG1?.entities||[])if(e.quality?.gate==='G1'&&e.quality?.sourcePointVerified&&lakesG1.noindexFollow)
     keep('lake',e,{tier:'G1',href:path('laghi',e)});
   const huts=atlas('refuges'),bivs=atlas('shelters'),old=base('alpine-places.json')?.places||[];
+  // Primary CAI FVG places the Costa Baton shelter in Forni di Sotto. The CAI
+  // snapshot point instead falls by Catinaccio. Keep it out until reconciled.
+  const heldGeographicConflict=new Set(['cai:922202102']);
   const byHut=new Map([...(huts?.entities||[]),...(bivs?.entities||[])].map(e=>[e.id,e]));
   for(const e of mergeSheltersForSeo(mergeRefugesForSeo(old,huts),bivs)){
     if(!['rifugio','bivacco'].includes(e.kind)||!e.id||!e.sourceIds?.cai&&!e.sourceIds?.osm)continue;
     const full=byHut.get(e.id),kind=e.kind==='rifugio'?'refuge':'bivacco';
+    if(heldGeographicConflict.has(e.id)){skip(kind,'documented_point_region_conflict');continue;}
     if(full?.quality?.gate==='G0'){skip(kind,'held_G0');continue;}
     keep(kind,{...e,quality:full?.quality,relations:full?.relations},{
       tier:full?.quality?.gate||'public_catalogue',href:atlasCanonicalPath(e),p:placePoint(e),
