@@ -22,6 +22,7 @@ jobs:
           set -euo pipefail
           fixture=tests/fixtures/editorial-admin-supabase-ci.mjs
           node --check "$fixture"
+          node "$fixture" --check-matcher
           export CMS_FIXTURE_FILE=/tmp/editorial-check-only.json CMS_LOCAL_ANON_KEY=local-anon-placeholder
           CMS_LOCAL_SERVICE_KEY=local-service-placeholder node "$fixture" --seed --check-env
           env -u CMS_LOCAL_SERVICE_KEY node "$fixture" --check-env
