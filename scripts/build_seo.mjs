@@ -1,3 +1,4 @@
+import { buildPageMetadata } from './page_metadata_v1.mjs';
 #!/usr/bin/env node
 import { writeClimbingGymPages } from './climbing_gyms_v1.mjs';
 /* global process, console */
@@ -407,9 +408,11 @@ const APP_ASSETS=[
 const MARK = '<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="25" fill="#143d2f"/><path d="M18 18 Q18 54 42 57 L51 31 L68 55 Q96 50 99 19" fill="none" stroke="#ff2677" stroke-width="13" stroke-linecap="square"/><path d="M30 66 L54 42 L78 62 L69 90 L39 90Z" fill="#e4ffbe"/><path d="M77 63 L108 73 L74 79Z" fill="#ff2677"/><circle cx="57" cy="65" r="3.7" fill="#143d2f"/></svg>';const pages = [];
 
 const SEO_ARROW='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-.16em"><path d="M5 19 19 5M8 5h11v11"/></svg>';
-function page({ path, title, description, image, jsonLd, body, noindex = false }) {
+function page({ path, title, description, image, jsonLd, body, noindex = false, seo }) {
   path = path.replace(/^\/+|\/+$/g, '') + '/';
   const url = `${SITE}/${path}`;
+  ({title,description}=buildPageMetadata({path,title,description,jsonLd,seo}));
+  const previewImage=image || `${SITE}/og-image.png`;
   const html = `<!doctype html>
 <html lang="it">
 <head>
@@ -426,8 +429,11 @@ ${noindex ? '<meta name="robots" content="noindex,follow">' : ''}
 <meta property="og:title" content="${escape(title)}">
 <meta property="og:description" content="${escape(description)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${escape(image || `${SITE}/og-image.png`)}">
+<meta property="og:image" content="${escape(previewImage)}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${escape(title)}">
+<meta name="twitter:description" content="${escape(description)}">
+<meta name="twitter:image" content="${escape(previewImage)}">
 <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
 <style>${STYLE}</style>
 ${APP_ASSETS}
@@ -1111,6 +1117,8 @@ for (const route of routes) {
     noindex: !(route.coordinates?.length>=2 && Number.isFinite(route.distanceM) && route.distanceM>0),
     title: `${title} · GPX e informazioni | Cima Becco`,
     description: mountainSeoDescription(description),
+    seo:{kind:'route',name:title,ferrata:route.activity==='ferrata',hasGeometry:route.coordinates?.length>=2,
+      distanceM:route.distanceM,gainM:route.elevationAvailable!==false?route.gainM:null},
     image: image?.url || null,
     jsonLd: {
       '@context': 'https://schema.org',
@@ -1239,7 +1247,9 @@ for (const place of alpinePlaces) {
       (place.kind==='borgo' && !related.length && !place.website && !place.description && !place.photo) ||
       (isCaiOnly && knownCaiFacts<5 && (!place.description || place.description.length < 100) && !photo),
     title:`${place.name} · ${place.subtype==='rural_type_unverified'?'Malga o casera':place.subtype==='support_point'?'Malga e ristoro':place.kind==='rifugio'?'Rifugio':place.kind==='bivacco'?'Bivacco':'Paese'}, altitudine, sentieri e meteo | Cima Becco`,
-    description:description.slice(0,285),
+    description:(isHut?description:place.description||place.name+' è una località nell’Atlante Cima Becco. Consulta la posizione e le informazioni documentate.').slice(0,285),
+    seo:isHut?{kind:'hut',name:place.name,label:place.subtype==='rural_type_unverified'?'Malga o casera':
+      place.subtype==='support_point'?'Malga e ristoro':place.kind==='rifugio'?'Rifugio':'Bivacco'}:undefined,
     image:photo?.url||null,
     jsonLd:{'@context':'https://schema.org','@graph':[
       {'@type':'WebPage','@id':SITE+canonicalPath+'#webpage',
@@ -1453,6 +1463,7 @@ for(const e of municipalities) {
     path:'comuni/'+slug+'/',
     title:e.name+' ('+province+') · Storia, foto e luoghi nei dintorni | Cima Becco',
     description:(lead+' '+wikiText).slice(0,275),
+    seo:{kind:'municipality',name:e.name,province},
     image:photo.url,
     jsonLd:{'@context':'https://schema.org','@graph':[
       {'@type':'WebPage','@id':url+'#webpage',url,name:e.name+' | Cima Becco',
@@ -1776,6 +1787,8 @@ if(existsSync(climbingCuratedPath)){
       path:entry.path.replace(/^\//,''),
       title:record.name+' · '+lead+' | Cima Becco',
       description:summary,
+      seo:{kind:'climbing',name:record.name,recordKind:record.kind,site:site?.name,
+        parent:parentRecord&&parentRecord.kind!=='site'?parentRecord.name:undefined},
       noindex:true,
       jsonLd:{'@context':'https://schema.org','@type':'WebPage',name:record.name,
         url:SITE+entry.path,isAccessibleForFree:true},
@@ -1848,7 +1861,7 @@ ${routes.map((route) => `- [${route.name}](${SITE}/route/${route.slug}/): ${km(r
 // duplicate pages.
 writeFileSync(
   join(DIST, '404.html'),
-  `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Not found · Cima Becco</title><meta name="robots" content="noindex"><style>${STYLE}</style></head><body><header><a class="brand" href="${SITE}/">${MARK}Cima Becco</a></header><main><h1>That page is not here</h1><p class="sub">It may have moved, or the address has a typo.</p><p><a class="cta" href="${SITE}/">Go to Cima Becco</a></p></main></body></html>\n`,
+  `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pagina non trovata · Cima Becco</title><meta name="description" content="Questa pagina non è disponibile. Torna a Cima Becco per esplorare l’atlante della montagna."><meta name="robots" content="noindex"><style>${STYLE}</style></head><body><header><a class="brand" href="${SITE}/">${MARK}Cima Becco</a></header><main><h1>Pagina non trovata</h1><p class="sub">L’indirizzo potrebbe essere cambiato o non essere corretto.</p><p><a class="cta" href="${SITE}/">Torna a Cima Becco</a></p></main></body></html>\n`,
 );
 
 console.log(`SEO: ${pages.length.toLocaleString('en')} pages, sitemap with ${sitemapReport.totalUrls.toLocaleString('en')} URLs, robots.txt, llms.txt for ${SITE}`);
