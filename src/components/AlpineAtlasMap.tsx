@@ -286,7 +286,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
     mapRef.current=map;
     const stopRenderHealth=observeMapRenderHealth(map,setMapRenderPhase);
     map.on('error',event=>{
-      const reason=String((event.error as {name?:string}|undefined)?.name||event.error||'');
+      const reason=String(event.error||'');
       if(/GPUInitializationError|WebGL/i.test(reason))rasterFallback();
     });
     map.addControl(new MountainBasemapControl(initialBasemap,initialProvider),'top-right');
@@ -295,7 +295,10 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
       map.dragRotate.disable();
       map.touchZoomRotate.disableRotation();
     }
-    map.on('moveend',()=>{const center=map.getCenter();cameraSettledRef.current?.({lat:center.lat,lng:center.lng});});
+    map.on('moveend',event=>{
+      if((event as unknown as {terrainReanchor?:boolean}).terrainReanchor)return;
+      const center=map.getCenter();cameraSettledRef.current?.({lat:center.lat,lng:center.lng});
+    });
     map.on('click',(event)=>{
       // Only the active editor provides this callback. Regular maps never edit GPS.
       coordinatePickRef.current?.({lat:event.lngLat.lat,lng:event.lngLat.lng});
@@ -773,8 +776,12 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
   },[ready,showWater]);
 
   useEffect(()=>{
-    const map=mapRef.current;if(!map||!ready)return;
+    const map=mapRef.current;if(!map||!ready||webglFailed)return;
     const applyTerrain=()=>{
+      // Keep late DEM tile arrivals and end-of-pan snapping out of the
+      // native automatic ground clamp. The measured target is re-anchored
+      // gradually after interaction, through MapLibre's collision-aware API.
+      map.setCenterClampedToGround(activePitch===0);
       setMountainTerrain(map,activePitch>0);
       if(v1)map.getContainer().dataset.cbv1Terrain=
         activePitch>0&&Boolean(map.getTerrain())?'enabled':'off';
@@ -784,20 +791,57 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
     // renderer/style reload does occur independently.
     map.on('style.load',applyTerrain);
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let anchorFrame=0,previousAnchorTime=0,gestureHeld=false;
+    const canvas=map.getCanvasContainer();
+    const cancelAnchor=()=>{
+      if(anchorFrame){window.cancelAnimationFrame(anchorFrame);anchorFrame=0;}
+      previousAnchorTime=0;
+    };
+    const reanchor=(now:number)=>{
+      anchorFrame=0;
+      if(gestureHeld||map.isMoving()||!map.getTerrain())return;
+      const desired=map.queryTerrainElevation(map.getCenter());
+      // MapLibre reports zero-until-loaded for the alpine DEM. Do not
+      // interpret that as a sea-level change at our mountain camera.
+      if(desired===null||!Number.isFinite(desired)||desired<=0)return;
+      const current=map.getCenterElevation(),delta=desired-current;
+      if(Math.abs(delta)<.5)return;
+      const dt=previousAnchorTime?Math.min(50,now-previousAnchorTime):16;
+      previousAnchorTime=now;
+      const maxStep=Math.max(1,1.6*dt);
+      const step=Math.sign(delta)*Math.min(Math.abs(delta),maxStep,Math.max(1,Math.abs(delta)*dt/200));
+      map.setCenterElevation(reduced?desired:current+step,{terrainReanchor:true});
+      if(!reduced&&Math.abs(delta-step)>.5)anchorFrame=window.requestAnimationFrame(reanchor);
+    };
+    const queueAnchor=(event?:unknown)=>{
+      if((event as {terrainReanchor?:boolean}|undefined)?.terrainReanchor)return;
+      if(gestureHeld||anchorFrame||map.isMoving()||!map.getTerrain())return;
+      previousAnchorTime=0;
+      anchorFrame=window.requestAnimationFrame(reanchor);
+    };
+    const startGesture=()=>{gestureHeld=true;cancelAnchor();};
+    const endGesture=()=>{gestureHeld=false;queueAnchor();};
+    if(activePitch>0){
+      map.on('sourcedata',queueAnchor);
+      map.on('moveend',queueAnchor);
+      canvas.addEventListener('pointerdown',startGesture);
+      window.addEventListener('pointerup',endGesture);
+      window.addEventListener('pointercancel',endGesture);
+      queueAnchor();
+    }
     const ease=(bearing:number,duration:number,freezeElevation=false)=>map.easeTo({
       pitch:activePitch,bearing,duration,freezeElevation,easing:t=>t*t*(3-2*t),
     });
     let disposeIntro=()=>{};
     if(v1&&presentation==='home'&&activePitch>0&&!reduced&&!homeIntroRef.current){
       homeIntroRef.current=true;
-      const canvas=map.getCanvasContainer();
       let pending=true,moving=false;
       const begin=()=>{
         if(!pending||!frameRef.current||map.isMoving()||!map.getTerrain())return;
         // An installed source can still return a zero placeholder while its
         // tiles arrive (or fail). The editorial territories are alpine.
         const elevation=map.queryTerrainElevation(map.getCenter());
-        if(elevation===null||elevation<=0)return;
+        if(elevation===null||elevation<=0||Math.abs(map.getCenterElevation()-elevation)>3)return;
         pending=false;
         moving=true;
         map.once('moveend',onEnd);
@@ -812,6 +856,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
       // Bound the wait, so a slow remote tile never keeps the camera idle.
       const timeout=window.setTimeout(begin,2600);
       map.on('idle',begin);
+      map.on('moveend',begin);
       canvas.addEventListener('pointerdown',stop);
       canvas.addEventListener('wheel',stop,{passive:true});
       canvas.addEventListener('keydown',stop);
@@ -819,6 +864,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
         pending=false;
         window.clearTimeout(timeout);
         map.off('idle',begin);
+        map.off('moveend',begin);
         map.off('moveend',onEnd);
         canvas.removeEventListener('pointerdown',stop);
         canvas.removeEventListener('wheel',stop);
@@ -827,8 +873,14 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
     }else if(Math.abs(map.getPitch()-activePitch)>=.25){
       ease(presentation==='index'||activePitch===0?0:map.getBearing(),reduced?0:1000);
     }
-    return()=>{disposeIntro();map.off('style.load',applyTerrain);};
-  },[activePitch,presentation,ready,v1]);
+    return()=>{
+      disposeIntro();cancelAnchor();map.off('style.load',applyTerrain);
+      map.off('sourcedata',queueAnchor);map.off('moveend',queueAnchor);
+      canvas.removeEventListener('pointerdown',startGesture);
+      window.removeEventListener('pointerup',endGesture);
+      window.removeEventListener('pointercancel',endGesture);
+    };
+  },[activePitch,presentation,ready,v1,webglFailed]);
 
   // A single, DEM-backed orientation choice per verified dossier. Hover and
   // index selection never invoke it; unknown DEM preserves the current camera.

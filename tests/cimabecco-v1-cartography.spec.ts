@@ -186,7 +186,7 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
     test.skip(await home.locator('.cb-atlas-raster-fallback').isVisible(),'Browser senza WebGL: coperto dal test fallback');
     const pose=()=>container.evaluate(node=>{
       type Camera = { getCenter:()=>{lng:number;lat:number}; getPitch:()=>number; getBearing:()=>number;
-        queryTerrainElevation:(point:number[])=>number|null; getTerrain:()=>unknown; };
+        queryTerrainElevation:(point:number[])=>number|null; getTerrain:()=>unknown; getCenterElevation:()=>number; };
       // Test-only read of the real renderer owned by the React map ref.
       type Hook={memoizedState?:{current?:Camera};next?:Hook};
       type Fiber={memoizedState?:Hook;return?:Fiber};
@@ -199,7 +199,7 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
           if(typeof map?.queryTerrainElevation!=='function')continue;
           const c=map.getCenter(),a=map.queryTerrainElevation([c.lng,c.lat]),
             b=map.queryTerrainElevation([c.lng+.01,c.lat+.006]);
-          return {pitch:map.getPitch(),bearing:map.getBearing(),
+          return {pitch:map.getPitch(),bearing:map.getBearing(),center:c,elevation:map.getCenterElevation(),
             relief:a!==null&&b!==null&&a>500&&b>500&&Math.abs(a-b)>2, terrain:Boolean(map.getTerrain())};
         }
         fiber=fiber.return;
@@ -207,12 +207,17 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
       return null;
     });
     await expect.poll(async()=> (await pose())?.relief,{timeout:22_000}).toBe(true);
-    expect(await pose()).toMatchObject({pitch:60,bearing:0,terrain:true});
+    const original=await pose();
+    expect(original).toMatchObject({pitch:60,bearing:0,terrain:true});
+    await expect.poll(async()=> (await pose())?.elevation).toBeGreaterThan(500);
     await home.getByRole('button',{name:'2D',exact:true}).click();
     await expect.poll(pose).toMatchObject({pitch:0,bearing:0,terrain:false});
     await home.getByRole('button',{name:'3D',exact:true}).click();
     await expect.poll(async()=> (await pose())?.relief,{timeout:22_000}).toBe(true);
-    expect(await pose()).toMatchObject({pitch:60,bearing:0,terrain:true});
+    const restored=await pose();
+    expect(restored).toMatchObject({pitch:60,bearing:0,terrain:true});
+    expect(restored!.center.lng).toBeCloseTo(original!.center.lng,4);
+    expect(restored!.center.lat).toBeCloseTo(original!.center.lat,4);
   });
 
   test('home espone solo 2D quando WebGL è realmente indisponibile', async ({page})=>{
