@@ -60,3 +60,13 @@ export async function submitGpxProposal(proposal:GpxProposal, cap:GpxCapability)
     throw Error('Non è arrivata una ricevuta valida. L’invio non è confermato.');
   return {id:row.id,status:row.status,reasons:Array.isArray(row.review_reasons)?row.review_reasons.filter((x):x is string=>typeof x==='string'):[],publicId:typeof row.public_id==='string'?row.public_id:null};
 }
+
+export async function withdrawPrivateGpxProposal(id:string):Promise<void> {
+  const recover='Ritiro non confermato. Il file e il ritaglio sono ancora aperti: riprova.';
+  if(!GPX_CONTRIBUTION_ENABLED||!(/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id)))throw Error(recover);
+  const {data,error}=await supabase.rpc('cima_gpx_withdraw_pending_private',{p_submission_id:id});
+  const row=firstRow(data);
+  if(error?.code==='42501')throw Error('Questo account non può ritirare la proposta. Il file resta aperto.');
+  if(error?.code==='PT409')throw Error('La proposta non è più privata e in attesa di controllo. Non è stata ritirata. Chiudi il modulo per tornare al file locale.');
+  if(error||!row||row.id!==id||row.status!=='withdrawn'||row.public_id!==null)throw Error(recover);
+}

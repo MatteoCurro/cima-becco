@@ -58,8 +58,9 @@ async function sanitizePhoto(file: File): Promise<Blob> {
 
 type Photo = { blob:Blob; suggestion:PhotoTrackPoint|null };
 export type GpxFormDraft={title:string;kind:keyof typeof GPX_ACTIVITIES;description:string;license:boolean;sharePublicly:boolean};
-export function GpxContributionForm({loaded,keep,photoEnabled=false,draft,onDraftChange,onSubmit}:{loaded:LoadedGpx;keep:[number,number]|null;
+export function GpxContributionForm({loaded,keep,photoEnabled=false,draft,onDraftChange,onSubmit,receipt,onReceipt,onWithdraw}:{loaded:LoadedGpx;keep:[number,number]|null;
   photoEnabled?:boolean;draft:GpxFormDraft;onDraftChange:(draft:GpxFormDraft)=>void;onSubmit:(value:GpxProposal)=>Promise<GpxReceipt>;
+  receipt:GpxReceipt|null; onReceipt:(receipt:GpxReceipt, isPrivate:boolean)=>void; onWithdraw?:(receipt:GpxReceipt)=>Promise<void>;
 }) {
   const id=useId();
   const units=useUnits();
@@ -75,7 +76,18 @@ export function GpxContributionForm({loaded,keep,photoEnabled=false,draft,onDraf
   const [busy,setBusy]=useState(false);
   const processing=useRef(false), sending=useRef(false);
   const [error,setError]=useState('');
-  const [receipt,setReceipt]=useState<GpxReceipt|null>(null);
+  const [confirmWithdraw,setConfirmWithdraw]=useState(false);
+  const [withdrawing,setWithdrawing]=useState(false);
+  const withdrawingRef=useRef(false);
+  const canWithdraw=Boolean(onWithdraw&&receipt?.status==='pending'&&!receipt.publicId);
+  const locked=receipt?.status==='approved'||canWithdraw;
+  async function withdraw(){
+    if(!onWithdraw||!receipt||!canWithdraw||!confirmWithdraw||withdrawingRef.current)return;
+    withdrawingRef.current=true;setWithdrawing(true);setError('');
+    try { await onWithdraw(receipt); }
+    catch (e) {setError(e instanceof Error?e.message:'Ritiro non confermato. Riprova.');}
+    finally {withdrawingRef.current=false;setWithdrawing(false);}
+  }
   const track=useMemo(()=>retainedPhotoTrack(loaded,keep),[loaded,keep]);
   const summary=useMemo(()=>{
     let distance=0,gain=0;
@@ -103,7 +115,7 @@ export function GpxContributionForm({loaded,keep,photoEnabled=false,draft,onDraf
     finally {processing.current=false;setPhotoBusy(false);}
   }
   async function submit(){
-    if(sending.current||processing.current||!validTrack||!license)return;
+    if(sending.current||processing.current||!validTrack||!license||locked||withdrawingRef.current)return;
     if(title.trim().length<3||description.trim().length<20){setError('Indica un titolo e una descrizione di almeno 20 caratteri.');return;}
     sending.current=true;setBusy(true);setError('');
     try {
@@ -111,7 +123,7 @@ export function GpxContributionForm({loaded,keep,photoEnabled=false,draft,onDraf
       const result=await onSubmit({title:title.trim(),kind,description:description.trim(),
         track,allowDeviceElevation:loaded.deviceElevation,sharePublicly, ...(photo?{photo:{blob:photo.blob,position:confirmed}}:{})});
       if(!result)throw Error('Non è arrivata una ricevuta. La proposta non risulta confermata.');
-      setReceipt(result);
+      onReceipt(result,!sharePublicly);
     } catch(e) {setError(e instanceof Error?e.message:'Invio non riuscito. Riprova.');}
     finally {sending.current=false;setBusy(false);}
   }
@@ -123,16 +135,26 @@ export function GpxContributionForm({loaded,keep,photoEnabled=false,draft,onDraf
   };
   return <form className="cb-gpx-contribute" onSubmit={event=>{event.preventDefault();void submit();}}>
     <p>Invia soltanto il tratto conservato. Il file originale, gli orari e i metadati della foto rimangono nel browser. Una traccia senza anomalie può essere approvata automaticamente.</p>
-    {receipt && <div className="cb-gpx-contribute__receipt" role="status">
+    {receipt && <div className="cb-gpx-contribute__receipt">
+      <div role="status">
       <strong>{receipt.status==='pending'?'Proposta ricevuta, in attesa di controllo.':'Traccia approvata.'}</strong>
       {receipt.status==='pending' ? <>
-        <p>La traccia non è pubblica. Se vuoi correggerla, conserva il file, torna al ritaglio o modifica i campi e invia una nuova versione.</p>
+        <p>La traccia è privata durante il controllo. {canWithdraw ? 'Puoi ritirare la proposta e correggere il ritaglio.' : 'Puoi tornare al ritaglio o modificare i campi.'}</p>
         {receipt.reasons.some(reason=>reasons[reason])&&<ul>{receipt.reasons.filter(reason=>reasons[reason]).map(reason=><li key={reason}>{reasons[reason]}</li>)}</ul>}
       </> : receipt.publicId ? <p>Condivisione autorizzata nella community. Traccia community, non itinerario ufficiale.</p> :
         <p>La traccia rimane privata.</p>}
       <p>Ricevuta: <span>{receipt.id}</span></p>
+      </div>
+      {canWithdraw && (confirmWithdraw ? <div role="group" aria-label="Conferma ritiro" aria-busy={withdrawing}>
+        <p>La proposta privata uscirà dalla revisione. Il file e il ritaglio resteranno aperti in questa scheda.</p>
+        <button className="btn btn-accent" type="button" disabled={withdrawing} onClick={()=>void withdraw()}>
+          {withdrawing && <span className="cb-gpx-withdraw-spinner" aria-hidden="true" />}
+          {withdrawing?'Ritiro in corso…':'Conferma ritiro'}
+        </button>
+        <button className="btn btn-light" type="button" disabled={withdrawing} onClick={()=>{setConfirmWithdraw(false);setError('');}}>Annulla</button>
+      </div> : <button className="btn btn-light" type="button" onClick={()=>setConfirmWithdraw(true)}>Ritira e correggi</button>)}
     </div>}
-    <fieldset disabled={busy||receipt?.status==='approved'}>
+    <fieldset disabled={busy||withdrawing||locked}>
       <label>Titolo<input value={title} onChange={event=>change('title',event.target.value)} minLength={3} maxLength={120} required /></label>
       <label>Tipo di percorso<select value={kind} onChange={event=>change('kind',event.target.value as keyof typeof GPX_ACTIVITIES)}>
         {Object.entries(GPX_ACTIVITIES).map(([v,label])=><option key={v} value={v}>{label}</option>)}
@@ -169,7 +191,7 @@ export function GpxContributionForm({loaded,keep,photoEnabled=false,draft,onDraf
       </label>
     </fieldset>
     {error&&<p role="alert">{error}</p>}
-    <button className="btn btn-accent" type="submit" disabled={busy||photoBusy||!validTrack||receipt?.status==='approved'}>
+    <button className="btn btn-accent" type="submit" disabled={busy||photoBusy||!validTrack||withdrawing||locked}>
       {busy?'Invio in corso…':'Invia proposta'}
     </button>
   </form>;
