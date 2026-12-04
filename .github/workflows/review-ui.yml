@@ -367,7 +367,11 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     steps:
+      - name: Fail closed if any dependency failed or was cancelled
+        if: failure() || cancelled()
+        run: exit 1
       - name: Require all parallel gates and both classic shards to pass
+        if: always()
         env:
           CORE: ${{ needs.verify-core.result }}
           BUILD: ${{ needs.preview-build.result }}
@@ -375,10 +379,8 @@ jobs:
           MAPS: ${{ needs.browser-v1-cartography.result }}
           DOSSIERS: ${{ needs.browser-v1-dossiers.result }}
           CLASSIC: ${{ needs.browser-classic.result }}
-          ANCESTOR_FAILED: ${{ failure() || cancelled() }}
         run: |
           echo "Core: $CORE | Build: $BUILD | V1: $V1 | Cartography: $MAPS | Dossiers: $DOSSIERS | Classic: $CLASSIC"
-          test "$ANCESTOR_FAILED" = false
           test "$CORE" = success
           test "$BUILD" = success
           test "$V1" = success
