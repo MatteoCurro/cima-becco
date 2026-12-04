@@ -14,9 +14,9 @@ const initial:GpxFormDraft={title:loaded.name,kind:'hike',description:'Dalla par
   license:false,sharePublicly:false};
 afterEach(cleanup);
 const id='7cad1689-22b2-4179-9f06-3fb08585eaed';
-function ui(gateway:Parameters<typeof GpxContributionForm>[0]['onSubmit']){
-  function Form(){const [draft,setDraft]=useState(initial);return <GpxContributionForm loaded={loaded} keep={null}
-    draft={draft} onDraftChange={setDraft} onSubmit={gateway}/>;}
+function ui(gateway:Parameters<typeof GpxContributionForm>[0]['onSubmit'], onWithdraw?:Parameters<typeof GpxContributionForm>[0]['onWithdraw']){
+  function Form(){const [draft,setDraft]=useState(initial); const [receipt,onReceipt]=useState<GpxReceipt|null>(null);return <GpxContributionForm loaded={loaded} keep={null}
+    draft={draft} onDraftChange={setDraft} onSubmit={gateway} receipt={receipt} onReceipt={onReceipt} onWithdraw={onWithdraw}/>;}
   return render(<Form/>);
 }
 describe('GPX contribution form',()=>{
@@ -36,6 +36,7 @@ describe('GPX contribution form',()=>{
     fireEvent.click(consent);
     fireEvent.submit(form.container.querySelector('form')!);
     await waitFor(()=>expect(screen.getByText('Traccia approvata.')).toBeTruthy());
+    expect(screen.queryByRole('button',{name:'Ritira e correggi'})).toBeNull();
     expect(send.mock.calls[0]).toEqual([expect.objectContaining({sharePublicly:false})]);
   });
   it('shows pending reason, controlled public opt-in and keeps edits visible',async()=>{
@@ -48,5 +49,22 @@ describe('GPX contribution form',()=>{
     expect(send.mock.calls[0]).toEqual([expect.objectContaining({sharePublicly:true})]);
     expect((screen.getByLabelText('Descrizione') as HTMLTextAreaElement).value).toBe(initial.description);
     expect(screen.queryByText('Traccia approvata.')).toBeNull();
+  });
+  it('requires confirmation, holds the private receipt on failure and keeps the local draft',async()=>{
+    const send=vi.fn(async ():Promise<GpxReceipt>=>({id,status:'pending',reasons:['large_point_jump'],publicId:null}));
+    const withdraw=vi.fn().mockRejectedValueOnce(Error('Ritiro non confermato.')).mockResolvedValueOnce(undefined);
+    const form=ui(send,withdraw);
+    fireEvent.click(screen.getByRole('checkbox',{name:/Ho il diritto/}));
+    fireEvent.submit(form.container.querySelector('form')!);
+    const action=await screen.findByRole('button',{name:'Ritira e correggi'});
+    expect(screen.getByRole('button',{name:'Invia proposta'})).toHaveProperty('disabled',true);
+    fireEvent.click(action);
+    expect(withdraw).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button',{name:'Conferma ritiro'}));
+    expect((await screen.findByRole('alert')).textContent).toBe('Ritiro non confermato.');
+    expect(screen.getByText('Proposta ricevuta, in attesa di controllo.')).toBeTruthy();
+    expect((screen.getByLabelText('Descrizione') as HTMLTextAreaElement).value).toBe(initial.description);
+    fireEvent.click(screen.getByRole('button',{name:'Conferma ritiro'}));
+    await waitFor(()=>expect(withdraw).toHaveBeenCalledTimes(2));
   });
 });

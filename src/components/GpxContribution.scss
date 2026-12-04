@@ -19,3 +19,10 @@
 .cb-gpx-photo-position__track { width:100%; height:auto; color:var(--cbv1-green,#204738); background:#eef4ed; cursor:crosshair; }
 .cb-gpx-photo-position input[type=range] { width:100%; min-height:40px; }
 .cb-gpx-contribute__receipt span { overflow-wrap:anywhere; }
+.cb-gpx-withdraw-spinner {
+  display:inline-block; width:.9em; height:.9em; margin-inline-end:.4em;
+  border:.12em solid currentColor; border-inline-end-color:transparent; border-radius:50%;
+  animation:cb-gpx-withdrawing .75s linear infinite;
+}
+@keyframes cb-gpx-withdrawing { to { transform:rotate(1turn); } }
+@media (prefers-reduced-motion:reduce) { .cb-gpx-withdraw-spinner { animation:none; } }

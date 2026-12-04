@@ -1,0 +1,117 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { join } from 'node:path';
+import { chromium } from 'playwright';
+const qa=process.env.GPX_QA_DIR;
+if(!qa)throw Error('Set GPX_QA_DIR to the temporary fixture/migration directory (see README).');
+const require=createRequire(join(qa,'package.json'));
+const {PGlite}=require('@electric-sql/pglite');
+const headless=require('@sparticuz/chromium');
+const origin='http://127.0.0.1:5187';
+const owner='00000000-0000-4000-8000-0000000000a1',other='00000000-0000-4000-8000-0000000000b2';
+const db=new PGlite();
+const sql=['cima_org_ci_bootstrap.sql','20261203210600_cima_org_access_v1.sql','20261203210700_cima_cms_editorial_v1.sql','20261203210701_cima_cms_media_v1.sql','20261203210800_cima_gpx_private_intake_v1.sql'];
+const q=async(s,b)=>(await db.query(s,b)).rows;
+let b;
+try{
+ for(const f of sql)await db.exec((await readFile(join(qa,f),'utf8')).split('\n').filter(l=>!l.startsWith(String.fromCharCode(92))).join('\n'));
+ for(const id of [owner,other])await q('insert into auth.users(id,email,email_confirmed_at,is_anonymous) values ($1,$2,now(),false)',[id,id+'@example.test']);
+ await db.exec(await readFile(new URL('../../../supabase/migrations/20261204153400_cima_gpx_withdraw_pending_private_v1.sql',import.meta.url),'utf8'));
+ const fixture=await readFile(new URL('./synthetic.gpx',import.meta.url));
+ const expires_at=Math.floor(Date.now()/1000)+3600;
+ const jwt=Buffer.from('{}').toString('base64url')+'.'+Buffer.from(JSON.stringify({sub:owner,exp:expires_at})).toString('base64url')+'.qa';
+ b=await chromium.launch({executablePath:await headless.executablePath(),args:[...headless.args,'--no-sandbox','--disable-webgl']});
+ const p=await b.newPage({viewport:{width:390,height:844},serviceWorkers:'block'});
+ await p.addInitScript(({jwt,expires_at,owner})=>localStorage.setItem('sb-fixture-auth-token',JSON.stringify({access_token:jwt,refresh_token:'synthetic',expires_at,user:{id:owner,email:'trial@example.test',created_at:'2026-01-01T00:00:00Z',app_metadata:{},user_metadata:{}}})),{jwt,expires_at,owner});
+ const changes=[],blocked=[],analytics=[],withdraw=[];
+ let rejectFirst=true;
+ await p.route('**/*',async r=>{
+  const u=new URL(r.request().url()), method=r.request().method();
+  if(u.origin!==origin&&/analytics|clarity|posthog|gtag/i.test(u.href))analytics.push(u.href);
+  if(u.origin===origin){if(method!=='GET')blocked.push(method+' '+u.pathname);return method==='GET'?r.continue():r.abort();}
+  if(u.hostname!=='fixture.localhost'){if(method!=='GET')blocked.push(method+' '+u.pathname);return r.abort();}
+  const headers={'access-control-allow-origin':'*','access-control-allow-methods':'GET,POST,OPTIONS','access-control-allow-headers':'*'};
+  const respond=(status,json)=>r.fulfill({status,headers,json});
+  if(method==='OPTIONS')return r.fulfill({status:204,headers});
+  if(method==='GET'&&['/rest/v1/profiles','/rest/v1/saved_items'].includes(u.pathname))return respond(200,[]);
+  const name=u.pathname.split('/').pop();
+  if(method!=='POST'||!['cima_gpx_submit','cima_gpx_withdraw_pending_private','cima_gpx_contribution_capability'].includes(name)){blocked.push(method+' '+u.pathname);return respond(404,{});}
+  const data=r.request().postDataJSON(); const who=name==='cima_gpx_withdraw_pending_private'&&rejectFirst?(rejectFirst=false,other):owner;
+  assert.equal(r.request().headers().authorization,'Bearer '+jwt);
+  await db.exec('reset role; set role authenticated');
+  await q("select set_config('request.jwt.claim.sub',$1,false)",[who]);
+  try {
+   if(name==='cima_gpx_contribution_capability')return respond(200,await q('select * from public.cima_gpx_contribution_capability()'));
+   if(name==='cima_gpx_submit'){
+    changes.push(data);
+    return respond(200,await q('select * from public.cima_gpx_submit($1::jsonb,$2::jsonb)',[JSON.stringify(data.p_metadata),JSON.stringify(data.p_segments)]));
+   }
+   withdraw.push({who,data});
+   await new Promise(resolve=>setTimeout(resolve,300));
+   return respond(200,await q('select * from public.cima_gpx_withdraw_pending_private($1)',[data.p_submission_id]));
+  }catch(e){return respond(e.code==='42501'?403:e.code==='PT409'?409:400,{code:e.code,message:e.message});}
+ });
+ await p.goto(origin+'/#import',{waitUntil:'domcontentloaded',timeout:45000});
+ await p.locator('input[accept*="gpx"]').setInputFiles({name:'synthetic.gpx',mimeType:'application/gpx+xml',buffer:fixture});
+ const localAnalytics=await p.evaluate(()=>localStorage.getItem('cimabecco:insights:v1'));
+ const start=()=>p.getByRole('button',{name:'Proponi alla redazione'}).click();
+ const send=()=>p.getByRole('button',{name:'Invia proposta'}).click();
+ const ask=()=>p.getByRole('button',{name:'Ritira e correggi'}).click();
+ const confirm=()=>p.getByRole('button',{name:'Conferma ritiro'}).click();
+ await start();
+ const plain='Bozza sintetica conservata anche dopo il ritiro.';
+ await p.getByLabel('Descrizione').fill(plain,{timeout:20000});
+ await p.getByRole('checkbox',{name:/Ho il diritto/}).check();
+ await send();
+ await p.getByText('Proposta ricevuta, in attesa di controllo.').waitFor();
+ await ask();
+ await p.getByRole('button',{name:'Annulla',exact:true}).click();
+ assert.equal(withdraw.length,0);
+ await ask(); await confirm();
+ await p.getByRole('button',{name:'Ritiro in corso…'}).waitFor();
+ await p.getByText('Questo account non può ritirare la proposta. Il file resta aperto.').waitFor();
+ await confirm();
+ await p.getByText(/Proposta ritirata\. Correggi il ritaglio/).waitFor();
+ await p.getByRole('slider',{name:'Trim the end'}).press('ArrowLeft');
+ await start();
+ assert.equal(await p.getByLabel('Descrizione').inputValue(),plain);
+ await send();
+ await p.getByText('La traccia rimane privata.').waitFor();
+ assert.equal(await p.getByRole('button',{name:'Ritira e correggi'}).count(),0);
+ assert.deepEqual(changes.map(payload=>payload.p_segments.map(s=>s.length)),[[3,4],[3,3]]);
+ assert.deepEqual(changes[1].p_segments,[changes[0].p_segments[0],changes[0].p_segments[1].slice(0,-1)]);
+ for(const data of changes){
+  assert.deepEqual(Object.keys(data).sort(),['p_metadata','p_segments']);
+  assert.equal(data.p_metadata.share_publicly,false);
+  assert(data.p_segments.flat().every(p=>p.length===2));
+ }
+ assert.deepEqual(withdraw.map(a=>a.who),[other,owner]);
+ assert.deepEqual(withdraw[0].data,withdraw[1].data);
+ await db.exec('reset role');
+ assert.deepEqual((await q('select status from cima_cms_private.gpx_contributions order by created_at')).map(r=>r.status),['withdrawn','approved']);
+ assert.deepEqual(await q('select * from public.cima_community_tracks'),[]);
+ // Simulate an actual reviewer approval committed after an old pending receipt was issued.
+ const administrator='00000000-0000-4000-8000-0000000000ad';
+ await q('insert into auth.users(id,email,email_confirmed_at,is_anonymous) values ($1,$2,now(),false)',[administrator,'qa-admin@example.test']);
+ await q('insert into public.cima_admins(user_id) values($1)',[administrator]);
+ const role=async(id)=>{await db.exec('reset role; set role authenticated');await q("select set_config('request.jwt.claim.sub',$1,false)",[id]);};
+ await role(owner);
+ const moved=changes[0].p_segments.map(s=>s.map(([x,y])=>[x+0.1,y]));
+ const [stale]=await q('select * from public.cima_gpx_submit($1::jsonb,$2::jsonb)',[JSON.stringify(changes[0].p_metadata),JSON.stringify(moved)]);
+ assert.equal(stale.status,'pending');
+ await role(administrator);
+ const [reviewed]=await q("select * from public.cima_gpx_review($1,'approved','Synthetic review wins the race')",[stale.id]);
+ assert.equal(reviewed.status,'approved');
+ await role(owner);
+ await assert.rejects(q('select * from public.cima_gpx_withdraw_pending_private($1)',[stale.id]),e=>e.code==='PT409');
+ assert.equal((await q('select status from public.cima_gpx_list_my_submissions() where id=$1',[stale.id]))[0].status,'approved');
+ await db.exec("reset role; set role anon");
+ await assert.rejects(q('select * from public.cima_gpx_withdraw_pending_private($1)',[stale.id]),e=>e.code==='42501');
+ assert.deepEqual(await q('select * from public.cima_community_tracks'),[]);
+ assert.deepEqual(blocked,[]); assert.deepEqual(analytics,[]);
+ assert.equal(await p.evaluate(()=>localStorage.getItem('cimabecco:insights:v1')),localAnalytics);
+ assert(!p.url().includes('/community/tracce/'));
+ assert.equal(await p.locator('.gpx-panel a[href*="/community/tracce/"]').count(),0);
+ console.log('PASS mobile /#import → pending private → cancel/no write → foreign-owner SQL denial/retry and stale-receipt SQL denial → own withdrawal → keyboard trim → approved private; no analytics or public projection.');
+}finally{await b?.close();await db.close();}
