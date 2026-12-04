@@ -4,6 +4,7 @@ import { supabase } from '../lib/api';
 import { COMMUNITY_ACCOUNTS_READY } from '../lib/communityAccess';
 import { editorialDossierHref, readEditorialDestination } from '../lib/editorialNavigation';
 import { verifiedSession, type ClaimScope } from '../lib/organizationClaimRequest';
+import { OrganizationBoardWorkspaceSlot } from './OrganizationBoardWorkspaceSlot';
 import { OrganizationDescriptionProposal } from './OrganizationDescriptionProposal';
 import './organizationClaimRequest.css';
 
@@ -45,5 +46,6 @@ function DossierForAccount({kind,atlasId,accountId}:ClaimScope&{accountId:string
   if(!context)return <p role="status">{context===null?'Scheda non disponibile.':'Verifica della scheda in corso…'}</p>;
   return <><a href={context.href}>Visualizza scheda</a><h2>{context.name}</h2>
     <OrganizationDescriptionProposal kind={kind} atlasId={atlasId} accountId={accountId} view="workspace" />
+    <OrganizationBoardWorkspaceSlot kind={kind} atlasId={atlasId} />
   </>;
 }
