@@ -1,0 +1,217 @@
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useAuthUser } from '../lib/auth';
+import { boardDraftAssignment, EMPTY_BOARD_FORM, prepareBoardDraft, PRIVATE_ORG_BOARD_READY,
+  getBoardDraft, listBoardDrafts, saveBoardDraft, updateBoardDraft,
+  type BoardDraftDetail, type BoardDraftRow, type BoardForm, type BoardScope } from '../lib/privateOrganizationBoard';
+import { OrganizationBoardPublicationControls } from './OrganizationBoardPublicationControls';
+import './organizationClaimRequest.css';
+import './organizationPrivateBoard.css';
+
+export function OrganizationPrivateBoard({enabled=false,...scope}:BoardScope&{enabled?:boolean}) {
+  if(!enabled||!PRIVATE_ORG_BOARD_READY)return null;
+  return <ScopedAccount {...scope}/>;
+}
+function ScopedAccount(scope:BoardScope) {
+  const account=useAuthUser();
+  if(!account)return null;
+  return <BoardEditor {...scope} key={`${account.id}:${scope.kind}:${scope.atlasId}`}/>;
+}
+function BoardEditor({kind,atlasId}:BoardScope) {
+  const [assignment,setAssignment]=useState<string|null>(null);
+  const [rows,setRows]=useState<BoardDraftRow[]>([]);
+  const [next,setNext]=useState<string|null>(null);
+  const [page,setPage]=useState(0);
+  const [opened,setOpened]=useState(false);
+  const [editing,setEditing]=useState<BoardDraftDetail|null>(null);
+  const [form,setForm]=useState(EMPTY_BOARD_FORM);
+  const [busy,setBusy]=useState(false);
+  const [publicationPending,setPublicationPending]=useState(false);
+  const [retry,setRetry]=useState(false);
+  const [stale,setStale]=useState(false);
+  const [notice,setNotice]=useState<{type:'status'|'alert';value:string}|null>(null);
+  const controller=useRef<AbortController|null>(null);
+  const inFlight=useRef(false);
+  const attempt=useRef<{id:string;draft:ReturnType<typeof prepareBoardDraft>;forReview:boolean}|null>(null);
+
+  function showRows(value:BoardDraftRow[],pageIndex:number) {
+    setRows(value);
+    setNext(value.length===10 ? value.at(-1)?.id??null : null);
+    setPage(pageIndex);
+  }
+  useEffect(()=>{
+    const nextController=new AbortController();
+    controller.current=nextController;
+    void (async()=>{
+      const granted=await boardDraftAssignment({kind,atlasId},nextController.signal);
+      if(!granted||nextController.signal.aborted)return;
+      const first=await listBoardDrafts({kind,atlasId},granted,null,nextController.signal);
+      if(nextController.signal.aborted||first.status!=='ok')return;
+      showRows(first.value,0);setAssignment(granted);
+    })().catch(()=>{ /* Unknown or unavailable stays closed. */ });
+    return ()=>{nextController.abort();controller.current=null;};
+  },[kind,atlasId]);
+
+  function deny() {
+    setAssignment(null);setForm(EMPTY_BOARD_FORM);setEditing(null);setRows([]);
+    attempt.current=null;setRetry(false);setStale(false);
+    setNotice({type:'alert',value:'L’incarico non è più confermato per questa scheda.'});
+  }
+  function change<K extends keyof BoardForm>(key:K,value:BoardForm[K]){
+    setForm(prev=>({...prev,[key]:value}));
+  }
+
+  async function loadPage(cursor:string|null,targetPage:number,keepNotice=false) {
+    const active=controller.current;
+    if(!assignment||!active||inFlight.current)return;
+    inFlight.current=true;setBusy(true);
+    if(!keepNotice)setNotice(null);
+    try{
+      const answer=await listBoardDrafts({kind,atlasId},assignment,cursor,active.signal);
+      if(active.signal.aborted)return;
+      if(answer.status==='ok')showRows(answer.value,targetPage);
+      else if(answer.status==='denied')deny();
+      else setNotice({type:'alert',value:'Non è stato possibile ricaricare le bozze.'});
+    }catch{if(!active.signal.aborted)setNotice({type:'alert',value:'Non è stato possibile ricaricare le bozze.'});}
+    finally{inFlight.current=false;if(!active.signal.aborted)setBusy(false);}
+  }
+  async function openExisting(id:string) {
+    const active=controller.current;
+    if(!assignment||!active||inFlight.current)return;
+    inFlight.current=true;setBusy(true);setNotice(null);
+    try{
+      const answer=await getBoardDraft({kind,atlasId},assignment,id,active.signal);
+      if(active.signal.aborted)return;
+      if(answer.status==='ok'){
+        setEditing(answer.value);setForm(answer.value.form);setOpened(true);setStale(false);setRetry(false);attempt.current=null;
+      }else if(answer.status==='denied')deny();
+      else setNotice({type:'alert',value:'Bozza non disponibile per questo incarico.'});
+    }catch{if(!active.signal.aborted)setNotice({type:'alert',value:'Bozza non disponibile per questo incarico.'});}
+    finally{inFlight.current=false;if(!active.signal.aborted)setBusy(false);}
+  }
+  async function submit(event:FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const active=controller.current;
+    if(!assignment||!active||inFlight.current||stale||publicationPending)return;
+    try{
+      const button=(event.nativeEvent as SubmitEvent).submitter;
+      const forReview=Boolean(editing&&button instanceof HTMLButtonElement&&button.value==='review');
+      if(!attempt.current)attempt.current={id:crypto.randomUUID(),draft:prepareBoardDraft(form),forReview};
+    }catch(error){setNotice({type:'alert',value:error instanceof Error?error.message:'Controlla i dati.'});return;}
+    const current=attempt.current;
+    inFlight.current=true;setBusy(true);setNotice(null);
+    let reload=false;
+    try{
+      const answer=editing ? await updateBoardDraft({kind,atlasId},assignment,editing,current.draft,current.id,current.forReview,active.signal)
+        : await saveBoardDraft({kind,atlasId},assignment,current.draft,current.id,active.signal);
+      if(active.signal.aborted)return;
+      if(answer.status==='saved') {
+        setNotice({type:'status',value:current.forReview
+          ? 'Pronta per verifica interna. Nessun invio o pubblicazione.'
+          : 'Bozza privata salvata. Nulla è stato pubblicato.'});
+        attempt.current=null;setRetry(false);
+        if(editing&&'revision' in answer&&typeof answer.revision==='number') {
+          const updated={...editing,form,revision:answer.revision,reviewReady:current.forReview};
+          setEditing(updated);
+          setRows(previous=>previous.map(row=>row.id===updated.id
+            ? {...row,title:form.title.trim(),revision:updated.revision,reviewReady:updated.reviewReady}:row));
+        }else{
+          setForm(EMPTY_BOARD_FORM);setOpened(false);reload=true;
+        }
+      }else if(answer.status==='denied')deny();
+      else if(answer.status==='stale'){
+        setStale(true);setRetry(false);
+        setNotice({type:'alert',value:editing
+          ? 'La versione è cambiata. Il tuo testo resta nel modulo finché non scegli di caricare la versione corrente.'
+          : 'L’incarico è cambiato. Riapri la bacheca per verificare l’accesso.'});
+        if(!editing)setAssignment(null);
+      }else if(answer.status==='invalid'){
+        attempt.current=null;setRetry(false);
+        setNotice({type:'alert',value:'Bozza rifiutata. Verifica i dati e le sessioni; il testo resta nel modulo.'});
+      }else{
+        setRetry(true);
+        setNotice({type:'alert',value:'Salvataggio non confermato. Riprova sullo stesso tentativo per verificare la bozza, senza duplicarla.'});
+      }
+    }catch{
+      if(!active.signal.aborted){
+        setRetry(true);setNotice({type:'alert',value:'Salvataggio non confermato. Riprova sullo stesso tentativo, senza duplicarla.'});
+      }
+    }finally{
+      inFlight.current=false;
+      if(!active.signal.aborted)setBusy(false);
+    }
+    if(reload&&!active.signal.aborted)await loadPage(null,0,true);
+  }
+
+  if(!assignment)return notice?<p role={notice.type}>{notice.value}</p>:null;
+  return <section className="cb-organization-claim cb-private-board" aria-label="Bozze private della bacheca">
+    <h3>Bozze della bacheca</h3>
+    <p>Prepara una notizia o un corso per questa organizzazione. Le bozze non compaiono sul sito.</p>
+    {notice&&<p role={notice.type}>{notice.value}</p>}
+    {!opened?<div>
+      <h4>Le mie bozze</h4>
+      {!rows.length&&<p>{page?'Nessun’altra bozza.':'Non ci sono ancora bozze per questo incarico.'}</p>}
+      {rows.length>0&&<ul className="cb-private-board__list">{rows.map(row=><li key={row.id}>
+        <button className="btn btn-light" type="button" disabled={busy} onClick={()=>void openExisting(row.id)}>Continua {row.title}</button>
+        <small>{row.postType==='course'?'Corso':'Notizia'} · Versione {row.revision}{row.reviewReady?' · Pronta per verifica interna':''}</small>
+      </li>)}</ul>}
+      <div className="cb-private-board__actions">
+        {page>0&&<button className="btn btn-light" type="button" disabled={busy} onClick={()=>void loadPage(null,0)}>Torna alla prima pagina</button>}
+        {next&&<button className="btn btn-light" type="button" disabled={busy} onClick={()=>void loadPage(next,page+1)}>Bozze successive</button>}
+        <button className="btn btn-light" type="button" disabled={busy} onClick={()=>{setForm(EMPTY_BOARD_FORM);setEditing(null);setOpened(true);setNotice(null);}}>Nuova bozza</button>
+      </div>
+    </div>:<form onSubmit={submit} aria-busy={busy}>
+      {editing&&<p>Versione {editing.revision}{editing.reviewReady?' · Pronta per verifica interna':''}</p>}
+      <fieldset disabled={busy||retry||publicationPending}>
+        <label>Contenuto<select disabled={!!editing} value={form.postType} onChange={event=>change('postType',event.target.value as BoardForm['postType'])}>
+          <option value="news">Notizia</option><option value="course">Corso</option>
+        </select></label>
+        <label>Titolo<input value={form.title} maxLength={180} required onChange={event=>change('title',event.target.value)}/></label>
+        <label>Testo della bozza<textarea value={form.body} maxLength={20000} required rows={5} onChange={event=>change('body',event.target.value)}/></label>
+        {form.postType==='course'&&<>
+          <label>Tipo di corso<select value={form.environment} required onChange={event=>change('environment',event.target.value)}>
+            <option value="">Scegli il tipo</option><option value="indoor">Indoor</option><option value="ambiente">In ambiente</option>
+          </select></label>
+          <label>Modalità del luogo<select value={form.locationMode} onChange={event=>change('locationMode',event.target.value)}>
+            <option value="">Non dichiarata</option><option value="on_site">Presso la sede</option><option value="outdoors">All’aperto</option>
+          </select></label>
+          <label>Nome del luogo<input value={form.place} maxLength={250} required onChange={event=>change('place',event.target.value)}/></label>
+          <div className="cb-private-board__pair">
+            <label>Codice paese (es. IT)<input value={form.country} maxLength={2} onChange={event=>change('country',event.target.value)}/></label>
+            <label>Comune<input value={form.town} maxLength={150} onChange={event=>change('town',event.target.value)}/></label>
+          </div>
+          <label>Area amministrativa<input value={form.area} maxLength={100} onChange={event=>change('area',event.target.value)}/></label>
+          <label>Indirizzo<input value={form.address} maxLength={300} onChange={event=>change('address',event.target.value)}/></label>
+          <label>Punto di ritrovo<input value={form.meeting} maxLength={400} onChange={event=>change('meeting',event.target.value)}/></label>
+          <p>Prezzo e posti si possono lasciare vuoti se non dichiarati. Il valore 0 è esplicito.</p>
+          <div className="cb-private-board__pair">
+            <label>Prezzo in EUR<input value={form.price} maxLength={10} inputMode="decimal" onChange={event=>change('price',event.target.value)}/></label>
+            <label>Capienza<input value={form.capacity} maxLength={6} inputMode="numeric" onChange={event=>change('capacity',event.target.value)}/></label>
+            <label>Posti disponibili<input value={form.places} maxLength={6} inputMode="numeric" onChange={event=>change('places',event.target.value)}/></label>
+          </div>
+          <p>Orari locali in Europe/Rome.</p>
+          {form.sessions.map((session,index)=><fieldset key={index} className="cb-private-board__session">
+            <legend>Sessione {index+1}</legend>
+            <label>Inizio<input type="datetime-local" step={1} required value={session.start}
+              onChange={event=>change('sessions',form.sessions.map((x,i)=>i===index?{...x,start:event.target.value}:x))}/></label>
+            <label>Fine<input type="datetime-local" step={1} required value={session.end}
+              onChange={event=>change('sessions',form.sessions.map((x,i)=>i===index?{...x,end:event.target.value}:x))}/></label>
+            {form.sessions.length>1&&<button className="btn btn-light" type="button" onClick={()=>change('sessions',form.sessions.filter((_,i)=>i!==index))}>Rimuovi sessione {index+1}</button>}
+          </fieldset>)}
+          {form.sessions.length<6&&<button className="btn btn-light" type="button" onClick={()=>change('sessions',[...form.sessions,{start:'',end:''}])}>Aggiungi sessione</button>}
+        </>}
+      </fieldset>
+      <div className="cb-private-board__actions">
+        {!stale&&<button className="btn btn-accent" type="submit" disabled={busy||publicationPending}>{busy?'Salvataggio in corso…':retry?'Riprova il salvataggio':editing?'Salva modifiche':'Salva bozza privata'}</button>}
+        {editing&&!retry&&!stale&&<button className="btn btn-light" type="submit" value="review" disabled={busy||publicationPending}>Salva e segna pronta</button>}
+        {editing&&stale&&<button className="btn btn-light" type="button" disabled={busy} onClick={()=>void openExisting(editing.id)}>Carica la versione corrente</button>}
+        <button className="btn btn-light" type="button" disabled={busy||retry||publicationPending} onClick={()=>{
+          setOpened(false);setEditing(null);setForm(EMPTY_BOARD_FORM);setNotice(null);setStale(false);setRetry(false);attempt.current=null;
+        }}>Torna alle bozze senza salvare</button>
+      </div>
+      {editing&&!stale&&!retry&&<small>Segnare pronta la versione non invia né pubblica nulla.</small>}
+    </form>}
+    {opened&&editing&&!stale&&!retry&&<OrganizationBoardPublicationControls kind={kind} atlasId={atlasId}
+      assignment={assignment} id={editing.id} revision={editing.revision}
+      disabled={busy||JSON.stringify(form)!==JSON.stringify(editing.form)} onPending={setPublicationPending}/>}
+  </section>;
+}

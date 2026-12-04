@@ -18,6 +18,7 @@ export type OrganizationTemplateProps = {
   mediaStage?: ReactNode;
   board: readonly OrganizationFeedItem[];
   hideEmptyBoard?: boolean;
+  publishedBoard?: ReactNode;
   sections?: readonly DossierSection[];
   related?: readonly DossierLink[];
   sourceLinks?: ReactNode;
@@ -27,7 +28,7 @@ export type OrganizationTemplateProps = {
 
 export function OrganizationTemplate({
   kind, title, summary, logo, metrics, actions, mediaStage,
-  board, hideEmptyBoard = false, sections = [], related = [], sourceLinks, indexHref, indexLabel,
+  board, hideEmptyBoard = false, publishedBoard, sections = [], related = [], sourceLinks, indexHref, indexLabel,
 }: OrganizationTemplateProps) {
   const sectionName = kind === 'cai' ? 'SEZIONE CAI' : 'PALESTRA DI ARRAMPICATA';
   return (
@@ -61,6 +62,7 @@ export function OrganizationTemplate({
         ]}
         related={related}
       />
+      {publishedBoard}
       {sourceLinks && <div className="cbv1-org__sources">{sourceLinks}</div>}
     </DossierPageShell>
   );
