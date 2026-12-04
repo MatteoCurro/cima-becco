@@ -1,4 +1,4 @@
-import { HOME_ATMOSPHERE, HomeSatelliteAtmosphere } from '../map/homeSatelliteAtmosphere';
+import { HomeSatelliteAtmosphere } from '../map/homeSatelliteAtmosphere';
 import type { HomeMapWeather } from '../lib/homeMapWeather';
 import { createAtlasIcon, isAtlasIconName } from './AtlasIcon';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -301,7 +301,6 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
       const reason=String(event.error||'');
       if(/GPUInitializationError|WebGL/i.test(reason))rasterFallback();
     });
-    if(!usesHomeOptions&&!usesDetailOptions)map.addControl(new MountainBasemapControl(initialBasemap,initialProvider),'top-right');
     map.addControl(new NavigationControl({showCompass:v1&&presentation!=='index'}),'bottom-right');
     if(v1&&presentation==='index'){
       map.dragRotate.disable();
@@ -547,9 +546,9 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
       }
       map.addSource('cb-atlas-nearby-routes',{type:'geojson',data:EMPTY_LINE});
       map.addLayer({id:'cb-atlas-nearby-route-outline',type:'line',source:'cb-atlas-nearby-routes',
-        paint:{'line-color':'#fff','line-width':6,'line-opacity':.92}});
+        paint:{'line-color':'#fff','line-width':6,'line-opacity':presentation==='home'?1:.92}});
       map.addLayer({id:'cb-atlas-nearby-route-line',type:'line',source:'cb-atlas-nearby-routes',
-        paint:{'line-color':'#f71970','line-width':3.2,'line-opacity':.9}});
+        paint:{'line-color':'#f71970','line-width':3.2,'line-opacity':presentation==='home'?1:.9}});
       // Click on a documented original GPX opens a factual preview only when
       // its identifier has an independently linked canonical dossier URL.
       map.on('click','cb-atlas-nearby-route-line',event=>{
@@ -812,6 +811,13 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
       if(map.getLayer(id))map.setLayoutProperty(id,'visibility',showWater?'visible':'none');
   },[ready,showWater]);
 
+  useEffect(()=>{
+    const map=mapRef.current;
+    if(!map||!ready||webglFailed||usesHomeOptions||usesDetailOptions)return;
+    const control=new MountainBasemapControl(initialBasemap,initialProvider);
+    map.addControl(control,'top-right');
+    return()=>{if(map.hasControl(control))map.removeControl(control);};
+  },[initialBasemap,initialProvider,ready,usesDetailOptions,usesHomeOptions,webglFailed]);
   useEffect(()=>{
     const map=mapRef.current;
     if(!map||!ready||webglFailed||(!usesHomeOptions&&!usesDetailOptions))return;

@@ -21,6 +21,8 @@ function tween(a:Mix,b:Mix,f:number):Mix{
 }
 
 const vertex=`#version 300 es
+precision highp float;
+precision highp int;
 uniform vec2 size;
 uniform float time;
 uniform int drawMode;
@@ -42,7 +44,8 @@ void main(){
  gl_PointSize=mix(mix(12.,23.,depth),mix(2.5,6.6,depth),snow)*clamp(size.x/565.,.8,1.65);
 }`;
 const fragment=`#version 300 es
-precision mediump float;
+precision highp float;
+precision highp int;
 uniform vec4 tone;
 uniform vec3 weather;
 uniform int drawMode;
@@ -104,6 +107,8 @@ export class HomeSatelliteAtmosphere implements CustomLayerInterface{
  private motion=window.matchMedia('(prefers-reduced-motion: reduce)');
  private stateKey='';
  private inView=true;
+ private cssWidth=390;
+ private measure=()=>{this.cssWidth=this.map?.getCanvas().clientWidth||390;};
  private wake=()=>{
    this.previous=0;
    if(this.timer!==undefined){clearTimeout(this.timer);this.timer=undefined;}
@@ -131,6 +136,8 @@ export class HomeSatelliteAtmosphere implements CustomLayerInterface{
  }
  onAdd(map:MlMap,gl:WebGLRenderingContext|WebGL2RenderingContext){
    this.map=map;
+   this.measure();
+   map.on('resize',this.measure);
    if(!('createVertexArray' in gl))return;
    this.program=programFor(gl);this.vao=gl.createVertexArray();
    if(this.program)for(const key of ['size','time','drawMode','tone','weather'])this.uniforms[key]=gl.getUniformLocation(this.program,key);
@@ -141,11 +148,12 @@ export class HomeSatelliteAtmosphere implements CustomLayerInterface{
      this.observer.observe(map.getContainer());
    }
  }
- onRemove(_map:MlMap,gl:WebGLRenderingContext|WebGL2RenderingContext){
+ onRemove(map:MlMap,gl:WebGLRenderingContext|WebGL2RenderingContext){
    if(this.timer!==undefined)clearTimeout(this.timer);
    document.removeEventListener('visibilitychange',this.wake);
    this.motion.removeEventListener('change',this.wake);
    this.observer?.disconnect();
+   map.off('resize',this.measure);
    this.map?.getContainer().removeAttribute('data-home-atmosphere');
    if(this.program)gl.deleteProgram(this.program);
    if(this.vao&&'deleteVertexArray' in gl)gl.deleteVertexArray(this.vao);
@@ -169,7 +177,7 @@ export class HomeSatelliteAtmosphere implements CustomLayerInterface{
    gl.uniform1f(this.uniforms.time,this.motion.matches?0:this.animationTime);
    gl.uniform4fv(this.uniforms.tone,w.tone);gl.uniform3f(this.uniforms.weather,w.rain,w.snow,w.fog);
    if(w.tone[3]>.001||w.fog>.001){gl.uniform1i(this.uniforms.drawMode,0);gl.drawArrays(gl.TRIANGLES,0,3);}
-   const count=gl.drawingBufferWidth<900?74:125;
+   const count=this.cssWidth<700?74:125;
    if(w.rain>.001){gl.uniform1i(this.uniforms.drawMode,1);gl.drawArrays(gl.POINTS,0,count);}
    if(w.snow>.001){gl.uniform1i(this.uniforms.drawMode,2);gl.drawArrays(gl.POINTS,0,Math.round(count*.72));}
    gl.bindVertexArray(previousVao);

@@ -452,11 +452,6 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
     await page.addInitScript(()=>{
       const stats={samples:[] as {rain:number;snow:number;fog:number;light:number}[]};
       Object.assign(window,{__testWeather:stats});
-      const native=window.setTimeout.bind(window);
-      window.setTimeout=((fn:TimerHandler,ms?:number,...args:unknown[])=>native(
-        fn,ms&&ms>8*60_000&&ms<=9*60_000?6300:ms,...args)) as typeof window.setTimeout;
-      const nativeNow=Date.now.bind(Date);
-      Date.now=()=>nativeNow()+Number(document.documentElement?.dataset.testWeatherAge??0);
       if(!window.WebGL2RenderingContext)return;
       const ctx=WebGL2RenderingContext.prototype, locate=ctx.getUniformLocation, write=ctx.uniform3f,writeTone=ctx.uniform4fv;
       const weather=new WeakSet<WebGLUniformLocation>(),tone=new WeakSet<WebGLUniformLocation>();
@@ -509,12 +504,29 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
     const samples=()=>page.evaluate(()=>((window as unknown as {__testWeather:{
       samples:{rain:number;snow:number;light:number}[]}}).__testWeather.samples));
     await expect.poll(async()=> (await samples()).some(v=>v.rain===1&&v.snow===0)).toBe(true);
+    await expect(page.locator('.featuredItem').first()).toBeVisible();
+    const move=()=>effect.evaluate(node=>{
+      type Camera={getCenter:()=>{lat:number;lng:number};jumpTo:(options:{center:[number,number]})=>void};
+      type Hook={memoizedState?:{current?:Camera};next?:Hook};
+      type Fiber={memoizedState?:Hook;return?:Fiber};
+      const host=node as unknown as Record<string,Fiber>;
+      const key=Object.keys(host).find(k=>k.startsWith('__reactFiber$'));
+      let fiber=key?host[key]:undefined;
+      while(fiber){
+        for(let hook=fiber.memoizedState;hook;hook=hook.next){
+          const map=hook.memoizedState?.current;
+          if(typeof map?.jumpTo!=='function')continue;
+          const {lat,lng}=map.getCenter();
+          map.jumpTo({center:[lng+.45,lat]});
+          return Math.round(lat*20)/20+':'+Math.round((lng+.45)*20)/20;
+        }
+        fiber=fiber.return;
+      }
+      throw new Error('Renderer non montato');
+    });
     const previousKey=weatherKeys.at(-1);
-    const advanceObservationAge=(step:number)=>page.evaluate(n=>{
-      document.documentElement.dataset.testWeatherAge=String(n*(9*60_000+100));
-    },step);
     wet=false;
-    await advanceObservationAge(1);
+    const targetKey=await move();
     try{
       await expect.poll(()=>held,{timeout:10_000}).toBe(true);
       await expect(home.locator('#weatherValue')).toContainText('In aggiornamento');
@@ -523,7 +535,8 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
     await expect(effect).toHaveAttribute('data-home-atmosphere','dawn:snow');
     const intermediate=async()=> (await samples()).filter(v=>v.rain>.01&&v.rain<.99&&v.snow>.01&&v.snow<.99);
     await expect.poll(async()=> (await intermediate()).length).toBeGreaterThan(0);
-    expect(weatherKeys.at(-1)).toBe(previousKey);
+    expect(weatherKeys.at(-1)).toBe(targetKey);
+    expect(targetKey).not.toBe(previousKey);
     await expect.poll(async()=> (await samples()).some(v=>v.rain===0&&v.snow===1)).toBe(true);
     const all=await samples(),oldLight=all.find(v=>v.rain===1&&v.snow===0)!.light,
       newLight=all.find(v=>v.rain===0&&v.snow===1)!.light;
@@ -531,9 +544,10 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
     expect((await intermediate()).some(v=>v.light>Math.min(oldLight,newLight)&&v.light<Math.max(oldLight,newLight))).toBe(true);
 
     unavailable=true;
-    await advanceObservationAge(2);
+    const failedKey=await move();
     await expect(home.locator('#weatherValue')).toContainText('Servizio non disponibile',{timeout:13_000});
     await expect(effect).toHaveAttribute('data-home-atmosphere','neutral');
+    expect(weatherKeys.filter(key=>key===failedKey)).toHaveLength(2);
     await home.getByRole('button',{name:'2D',exact:true}).click();
     await expect(effect).toHaveAttribute('data-home-atmosphere','off');
     await home.getByRole('button',{name:'2D',exact:true}).press('Escape');
