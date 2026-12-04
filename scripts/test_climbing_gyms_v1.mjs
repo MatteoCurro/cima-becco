@@ -1,3 +1,4 @@
+import './test_gym_gallery_presentation_v1.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import test from 'node:test';
@@ -11,18 +12,16 @@ const fixture = JSON.parse(readFileSync(file,'utf8'));
 
 test('public routes only for reviewed pilot, not for unverified candidates', () => {
   const pages = [];
-  writeClimbingGymPages({ file, site:'https://example.com', page:x=>pages.push(x),
+  writeClimbingGymPages({dynamicGallery:true, file, site:'https://example.com', page:x=>pages.push(x),
     escape:s=>String(s), crumbs:()=>'' });
   const gyms = verifyClimbingGyms(fixture);
   assert.ok(gyms.length >= 10);
   assert.equal(pages.length,gyms.length+1);
   assert.ok(pages.every(p=>p.noindex));
   assert.equal(pages.filter(p=>p.jsonLd.geo).length,gyms.filter(g=>g.position && g.position.provider !== 'anncsu').length);
-  const photoPages=pages.filter(p=>p.image);
-  assert.equal(photoPages.length,gyms.filter(g=>g.media.some(m=>m.kind==='photo')).length);
-  const salewa=photoPages.find(p=>p.path==='palestre/salewa-cube-bolzano-sud/');
-  assert.match(salewa.body,/Emilio2005/);
-  assert.match(salewa.body,/creativecommons.org\/licenses\/by-sa\/3.0/);
+  assert.ok(pages.every(p=>!p.image), 'Use the neutral site image in social cards');
+  const salewa=pages.find(p=>p.path==='palestre/salewa-cube-bolzano-sud/');
+  assert.doesNotMatch(salewa.body,/parete-archivio-2012-01|Emilio2005/);
   assert.match(pages.find(p=>p.path==='palestre/palaroccia-quarto/').body,/Via Viticella 98, Quarto/);
 });
 
@@ -39,7 +38,7 @@ test('rejects duplicate IDs, unsafe URLs, unsupported media and guessed coordina
 
 test('opening hours keep seasonal cases, split shifts, explicit closure and source', () => {
   const pages=[];
-  writeClimbingGymPages({file,site:'https://example.com',page:x=>pages.push(x),escape:s=>String(s),crumbs:()=>''});
+  writeClimbingGymPages({dynamicGallery:true,file,site:'https://example.com',page:x=>pages.push(x),escape:s=>String(s),crumbs:()=>''});
   assert.match(pages.find(p=>p.path==='palestre/b-side-torino/').body,/Sabato \(ottobre–maggio\): 12:30–19:00/);
   assert.match(pages.find(p=>p.path==='palestre/double-dyno-cagliari/').body,/Domenica: Chiuso/);
   assert.doesNotMatch(pages.find(p=>p.path==='palestre/arena-boulder-arco/').body,/Orari di apertura/);
@@ -56,7 +55,7 @@ test('opening hours keep seasonal cases, split shifts, explicit closure and sour
 
 test('explicit split shift is retained on a published draft dossier',()=>{
   const pages=[];
-  writeClimbingGymPages({file,site:'https://example.com',page:x=>pages.push(x),escape:s=>String(s),crumbs:()=>''});
+  writeClimbingGymPages({dynamicGallery:true,file,site:'https://example.com',page:x=>pages.push(x),escape:s=>String(s),crumbs:()=>''});
   assert.match(pages.find(p=>p.path==='palestre/lacrux-climbing-siderno/').body,/Sabato: 10:00–13:00 · 17:00–20:00/);
 });
 
@@ -117,11 +116,11 @@ test('admission prices are optional, source-checked, expressed in cents and rend
     const path=join(temp,'data.json');
     writeFileSync(path,JSON.stringify(copy));
     const pages=[];
-    writeClimbingGymPages({file:path,site:'https://example.test',page:x=>pages.push(x),
+    writeClimbingGymPages({dynamicGallery:true,file:path,site:'https://example.test',page:x=>pages.push(x),
       escape:s=>String(s),crumbs:()=>''});
     const result=pages.find(p=>p.path==='palestre/'+gym.slug+'/');
     assert.match(result.body,/Logo di Salewa/);
-    assert.equal(result.image,new URL(gym.media.find(m=>m.kind==='photo').url,'https://example.test').href);
+    assert.equal(result.image, null);
     assert.match(result.body,/Ingresso intero: 12,50\s*€/);
     assert.match(result.body,/Bambini: 0,00\s*€/);
     assert.match(result.body,/Tariffe ufficiali/);
@@ -155,19 +154,17 @@ test('verified self-hosted gym photos stay in their own folder and share the cov
     const dataFile = join(dir,'catalog.json');
     writeFileSync(dataFile, JSON.stringify(copy));
     const pages = [];
-    writeClimbingGymPages({file:dataFile, site:'https://example.com', page:x=>pages.push(x), escape:String, crumbs:()=>''});
+    writeClimbingGymPages({dynamicGallery:true,file:dataFile, site:'https://example.com', page:x=>pages.push(x), escape:String, crumbs:()=>''});
     const dossier = pages.find(x=>x.path==='palestre/'+gym.slug+'/');
-    assert.equal(dossier.image, new URL(cover.url,'https://example.com').href);
-    assert.equal(dossier.body.split(cover.url).length, 2);
-    assert.match(dossier.body, /Galleria fotografica/);
-    assert.match(dossier.body, /parete-nord\.webp/);
-    assert.match(dossier.body, /Credito seconda foto/);
+    assert.equal(dossier.image, null);
+    assert.ok(!dossier.body.includes(cover.url));
+    assert.doesNotMatch(dossier.body, /Galleria fotografica|parete-nord\.webp|Credito seconda foto/);
     assert.doesNotMatch(pages.find(x=>x.path==='palestre/double-dyno-cagliari/').body, /Galleria fotografica/);
     gym.media = [venuePhoto];
     writeFileSync(dataFile, JSON.stringify(copy));
     const localPages = [];
-    writeClimbingGymPages({file:dataFile, site:'https://example.com', page:x=>localPages.push(x), escape:String, crumbs:()=>''});
-    assert.equal(localPages.find(x=>x.path===dossier.path).image, 'https://example.com'+venuePhoto.url);
+    writeClimbingGymPages({dynamicGallery:true,file:dataFile, site:'https://example.com', page:x=>localPages.push(x), escape:String, crumbs:()=>''});
+    assert.equal(localPages.find(x=>x.path===dossier.path).image, null);
     for (const patch of [
       {url:'/media/gyms/another-gym/parete.webp'}, {url:'/media/gyms/'+gym.slug+'/../parete.webp'},
       {url:'/media/gyms/'+gym.slug+'/%2E%2E.webp'}, {url:'/media/gyms/'+gym.slug+'/parete.webp?x=1'},
@@ -195,9 +192,9 @@ test('local brand assets use only the logo slot and cannot become the cover', ()
     const dataFile = join(dir,'catalog.json');
     writeFileSync(dataFile, JSON.stringify(copy));
     const pages = [];
-    writeClimbingGymPages({file:dataFile, site:'https://example.com', page:x=>pages.push(x), escape:String, crumbs:()=>''});
+    writeClimbingGymPages({dynamicGallery:true,file:dataFile, site:'https://example.com', page:x=>pages.push(x), escape:String, crumbs:()=>''});
     const dossier = pages.find(x=>x.path==='palestre/'+gym.slug+'/');
-    assert.equal(dossier.image,new URL(cover.url,'https://example.com').href);
+    assert.equal(dossier.image, null);
     assert.ok(dossier.body.includes(logo.url));
     assert.match(dossier.body, /Credito del marchio/);
     gym.media[0]={...logo,kind:'photo'};
@@ -229,4 +226,14 @@ test('approved self-hosted gym files exist, are WebP, and preserve the photo cre
     assert.equal(bytes.toString('ascii',8,12),'WEBP',item.url);
     assert.ok(item.author.trim().length && item.license.trim().length && item.licenseUrl.startsWith('https://'),item.url);
   }
+});
+
+test('editorial OFF preserves catalog gym cover, static photos and their credit (default)',()=>{
+  const pages=[];
+  writeClimbingGymPages({file: new URL('../public/data/atlas/climbing-gyms-v1.json',import.meta.url),
+    site:'https://example.test',page:x=>pages.push(x),escape:String,crumbs:()=>''});
+  const king=pages.find(p=>p.path==='palestre/king-rock-verona/');
+  assert.match(king.image,/^https:\/\/example\.test\/media\/gyms\/king-rock-verona\//);
+  assert.match(king.body,/Galleria fotografica/);
+  assert.match(king.body,/Uso su Cima Becco autorizzato/);
 });
