@@ -19,7 +19,7 @@ test('public static titles and share cards survive React hydration', async ({ pa
       const rep = await page.goto(path, { waitUntil: 'domcontentloaded' });
       expect(rep?.ok()).toBe(true);
       await expect(page.locator('html')).toHaveAttribute('data-cb-design', 'cimabecco-v1');
-      await expect(page.locator('.cb-explore-trigger')).toBeAttached();
+      await expect(page.locator('#root > main')).toHaveCount(0); // Generated shell replaced by React.
       await expect(page).toHaveTitle(title);
       const current = await page.title();
       expect(current).toMatch(/Cima Becco/);
@@ -36,9 +36,16 @@ test('public static titles and share cards survive React hydration', async ({ pa
   }
 });
 test('SPA-only route navigation keeps the public site brand instead of HillGPX', async ({ page }) => {
+  await page.addInitScript(()=>Object.defineProperty(navigator,'share',{
+    configurable:true,value:async (item:ShareData)=>{ sessionStorage.setItem('test:share-payload',JSON.stringify(item)); },
+  }));
   await page.goto('/');
   await expect(page.locator('.cb-explore-trigger')).toBeAttached();
   await page.goto('/#route/osm-hiking-1115956');
   await expect(page).toHaveTitle(/Sentiero 624.*Cima Becco/i);
   await expect(page).not.toHaveTitle(/Hill\s*GPX/i);
+  await page.getByRole('button',{name:'Share this route',exact:true}).click();
+  await page.getByRole('dialog',{name:'Share this route'}).getByRole('button',{name:'Share',exact:true}).click();
+  const payload=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('test:share-payload')||'null') as ShareData | null);
+  expect(payload?.text).toMatch(/Sentiero 624.*su Cima Becco/i);
 });

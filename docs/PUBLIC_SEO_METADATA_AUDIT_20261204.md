@@ -1,0 +1,15 @@
+# Metadati pubblici: verifica del 4 dicembre 2026
+
+Il marchio precedente non era nei titoli HTML statici del build di partenza: il problema riproducibile era il titolo che la SPA assegnava al documento dopo l’avvio e la condivisione del tracciato. Il marchio pubblico in titoli, condivisione e testo esposto è Cima Becco. Rimangono invariati i crediti del software originario, i nomi delle chiavi di storage, gli identificatori di evento, i permalink e i contratti dati.
+
+I metadati usano le informazioni già pubblicate. Un sentiero omonimo riceve una lunghezza reale (solo con traccia) o “anello” quando attestato, non ID opachi o località inferite. Gli altri nominano tipo, disciplina, città, comune/provincia o falesia di appartenenza solo quando il catalogo li fornisce. Tecnica, accessi, prezzi, orari e sicurezza non sono inventati. Titolo e descrizione statici si riflettono su Open Graph/Twitter, senza riscrivere il corpo o scegliere nuove immagini. Nessuna aggiunta di meta keywords: riferimenti ufficiali [snippet Google](https://developers.google.com/search/docs/appearance/snippet), [tag meta supportati](https://developers.google.com/search/docs/crawling-indexing/special-tags) e [title link](https://developers.google.com/search/docs/appearance/title-link).
+
+## Confronto di release
+
+- 72.045 percorsi HTML prima e dopo, 45.872 URL nei sitemap: tutti uguali. Nessuna differenza di canonical o istruzione robots/noindex.
+- Titoli duplicati fra le schede canoniche indicizzabili: 8.422 → 593; descrizioni duplicate: 432 → 335. Questi sono conteggi di righe duplicate oltre la prima, non gruppi; nessun tentativo di ottenere l’unicità artificiale dei dati veramente identici.
+- 69.853 titoli e 46.292 descrizioni cambiano; 70.401 shell complete hanno le nuove informazioni social. Redirect/alias e preesistenti shell speciali non sono promossi. Nessun titolo HTML pubblico con il marchio precedente e nessuna nuova meta keywords.
+- Controllo manuale su build isolata in **Chromium headless**, con vera idratazione React: home, sentiero 624, Amicizia–Cima SAT, MoveLab, Col Rodella, Moena, rifugio Taramelli e CAI Catania. Verificato `document.title` dopo la sostituzione del markup iniziale, pari a Open Graph e Twitter. MoveLab/falesia restano noindex. Navigazione reale `/#route/...` → “Sentiero 624 · Cima Becco”; condivisione nativa simulata nella UI → “Sentiero 624: 8.5 km su Cima Becco”. Risposta 404 effettiva del server locale, con titolo italiano.
+- Prove locali: 7 test del motore, 2 di comportamento title, controllo prerender dei 22.888 permalink di arrampicata, XML e confronto intero. I nuovi test Playwright girano nel job preview già esistente, senza aggiungere una schedulazione o toccare il generatore del focus. Nessun deploy o stato SERP verificato: Google può scegliere snippet e titoli diversi dagli elementi proposti.
+
+Ripetizione della verifica: con build iniziale, `python3 scripts/audit_page_metadata_v1.py dist --snapshot-out /tmp/cima-before.json`; poi ricostruire la candidata e lanciare `python3 scripts/audit_page_metadata_v1.py dist --baseline /tmp/cima-before.json`.

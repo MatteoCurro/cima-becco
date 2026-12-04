@@ -66,6 +66,7 @@ def compare(before,after):
         'before':metrics(before),'after':metrics(after),'same_html_paths':same_paths,
         'same_sitemap_location_sets':before['sitemaps']==after['sitemaps'],
         'canonical_or_robots_delta':sorted(control_delta),
+        'changed_open_graph_images':sum(a[k].get('og:image')!=b[k].get('og:image') for k in a.keys() & b.keys()),
         'changed_titles':sum(a[k].get('title')!=b[k].get('title') for k in a.keys() & b.keys()),
         'changed_descriptions':sum(a[k].get('description')!=b[k].get('description') for k in a.keys() & b.keys()),
     }
