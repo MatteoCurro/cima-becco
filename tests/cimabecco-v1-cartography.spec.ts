@@ -452,6 +452,11 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
     await page.addInitScript(()=>{
       const stats={samples:[] as {rain:number;snow:number;fog:number;light:number}[]};
       Object.assign(window,{__testWeather:stats});
+      const native=window.setTimeout.bind(window);
+      window.setTimeout=((fn:TimerHandler,ms?:number,...args:unknown[])=>native(fn,
+        document.documentElement?.dataset.testSlowRenderer&&(ms===42||ms===85)?ms+185:ms,
+        ...args,
+      )) as typeof window.setTimeout;
       if(!window.WebGL2RenderingContext)return;
       const ctx=WebGL2RenderingContext.prototype, locate=ctx.getUniformLocation, write=ctx.uniform3f,writeTone=ctx.uniform4fv;
       const weather=new WeakSet<WebGLUniformLocation>(),tone=new WeakSet<WebGLUniformLocation>();
@@ -547,6 +552,13 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
     expect(oldLight).not.toBe(newLight);
     expect((await intermediate()).some(v=>v.light>Math.min(oldLight,newLight)&&v.light<Math.max(oldLight,newLight))).toBe(true);
 
+    // Slow the renderer's existing repaint requests, not the API or UI.
+    // The accessible map state stays SAT/3D, but the texture stops moving.
+    await page.evaluate(()=>{document.documentElement.dataset.testSlowRenderer='true';});
+    await expect(effect).toHaveAttribute('data-home-atmosphere-quality','static',{timeout:10_000});
+    await expect(effect).toHaveAttribute('data-home-atmosphere','dawn:snow');
+    await expect(home.getByRole('button',{name:'3D',exact:true})).toHaveAttribute('aria-pressed','true');
+
     unavailable=true;
     const failedKey=await move();
     await expect(home.locator('#weatherValue')).toContainText('Servizio non disponibile',{timeout:13_000});
@@ -554,6 +566,7 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
     expect(weatherKeys.filter(key=>key===failedKey)).toHaveLength(2);
     await home.getByRole('button',{name:'2D',exact:true}).click();
     await expect(effect).toHaveAttribute('data-home-atmosphere','off');
+    await expect(effect).toHaveAttribute('data-home-atmosphere-quality','off');
     await home.getByRole('button',{name:'2D',exact:true}).press('Escape');
     await expect(options.locator('summary')).toBeFocused();
   });

@@ -108,14 +108,21 @@ export class HomeSatelliteAtmosphere implements CustomLayerInterface{
  private observer:IntersectionObserver|null=null;
  private motion=window.matchMedia('(prefers-reduced-motion: reduce)');
  private stateKey='';
+ private requestedAt=0;
+ private slowFrames=0;
+ private quality:'full'|'limited'|'static'='full';
+ private coolUntil=0;
+ private retryFrame=false;
  private inView=true;
  private cssWidth=390;
  private measure=()=>{this.cssWidth=this.map?.getCanvas().clientWidth||390;};
  private wake=()=>{
    this.previous=0;
+   this.requestedAt=0;
    if(this.timer!==undefined){clearTimeout(this.timer);this.timer=undefined;}
    if(this.active&&this.inView&&!document.hidden)this.map?.triggerRepaint();
  };
+ private motionWake=()=>{this.publishQuality();this.wake();};
  setObservation(data:HomeMapWeather|null,active:boolean){
    const key=active?(data?data.light+':'+data.mode:'neutral'):'off';
    const target=active?visual(data):clear;
@@ -130,8 +137,39 @@ export class HomeSatelliteAtmosphere implements CustomLayerInterface{
    this.fadeFrames=0;
    this.duration=active?(data?650:420):0;
    this.map?.getContainer().setAttribute('data-home-atmosphere',key);
+   this.publishQuality();
    this.wake();
    if(!active)this.map?.triggerRepaint(); // Remove the previous frame immediately.
+ }
+ private publishQuality(){
+   this.map?.getContainer().setAttribute('data-home-atmosphere-quality',
+     !this.active?'off':this.motion.matches?'reduced':this.quality);
+ }
+ private recordLatency(now:number){
+   const start=this.requestedAt;
+   this.requestedAt=0;
+   if(!start||this.map?.isMoving()||this.elapsed<this.duration)return;
+   const late=now-start>90;
+   if(this.quality==='static'){
+     if(now<this.coolUntil)return;
+     // Keep the static frame on slow hardware; only a deliberately
+     // infrequent repaint can re-enable the lower animation budget.
+     this.coolUntil=now+28_000;
+     if(!late&&this.retryFrame){
+       this.quality='limited';
+       this.slowFrames=0;
+       this.publishQuality();
+     }
+     this.retryFrame=!late;
+     return;
+   }
+   this.slowFrames=late?this.slowFrames+1:Math.max(0,this.slowFrames-1);
+   if(this.slowFrames<3)return;
+   this.slowFrames=0;
+   this.quality=this.quality==='full'?'limited':'static';
+   this.coolUntil=now+22_000;
+   this.retryFrame=false;
+   this.publishQuality();
  }
  private current(){
    const t=this.duration?Math.min(1,this.elapsed/this.duration):1;
@@ -145,7 +183,7 @@ export class HomeSatelliteAtmosphere implements CustomLayerInterface{
    this.program=programFor(gl);this.vao=gl.createVertexArray();
    if(this.program)for(const key of ['size','time','drawMode','tone','weather'])this.uniforms[key]=gl.getUniformLocation(this.program,key);
    document.addEventListener('visibilitychange',this.wake);
-   this.motion.addEventListener('change',this.wake);
+   this.motion.addEventListener('change',this.motionWake);
    if(typeof IntersectionObserver!=='undefined'){
      this.observer=new IntersectionObserver(rows=>{this.inView=rows.some(row=>row.isIntersecting);this.wake();});
      this.observer.observe(map.getContainer());
@@ -154,17 +192,20 @@ export class HomeSatelliteAtmosphere implements CustomLayerInterface{
  onRemove(map:MlMap,gl:WebGLRenderingContext|WebGL2RenderingContext){
    if(this.timer!==undefined)clearTimeout(this.timer);
    document.removeEventListener('visibilitychange',this.wake);
-   this.motion.removeEventListener('change',this.wake);
+   this.motion.removeEventListener('change',this.motionWake);
    this.observer?.disconnect();
    map.off('resize',this.measure);
    this.map?.getContainer().removeAttribute('data-home-atmosphere');
+   this.map?.getContainer().removeAttribute('data-home-atmosphere-quality');
    if(this.program)gl.deleteProgram(this.program);
    if(this.vao&&'deleteVertexArray' in gl)gl.deleteVertexArray(this.vao);
    this.map=null;this.program=null;this.vao=null;this.timer=undefined;
  }
  render(gl:WebGLRenderingContext|WebGL2RenderingContext){
    if(!this.active||!this.program||!this.vao||!('bindVertexArray' in gl))return;
-   const now=performance.now(),moving=!this.motion.matches&&this.inView&&!document.hidden;
+   const now=performance.now();
+   this.recordLatency(now);
+   const moving=!this.motion.matches&&this.inView&&!document.hidden;
    if(moving&&this.previous){
      // Count only frames the renderer can actually show. A slow terrain
      // paint or background tab must not skip the entire transition.
@@ -177,12 +218,21 @@ export class HomeSatelliteAtmosphere implements CustomLayerInterface{
        this.elapsed=this.fadeFrames>1&&now-this.firstFrame>1150
          ?this.duration:Math.min(this.duration,this.elapsed+step);
      }
-     this.animationTime=(this.animationTime+step/1000)%3600;
+     if(this.quality!=='static')this.animationTime=(this.animationTime+step/1000)%3600;
    }else if(this.motion.matches)this.elapsed=this.duration;
    this.previous=now;
    const w=this.current(),precip=w.rain>.001||w.snow>.001;
    if(moving&&!this.map?.isMoving()&&(precip||this.elapsed<this.duration)&&this.timer===undefined){
-     this.timer=window.setTimeout(()=>{this.timer=undefined;this.map?.triggerRepaint();},42);
+     const blending=this.elapsed<this.duration;
+     const delay=blending?42:this.quality==='static'?Math.max(42,this.coolUntil-now):
+       this.quality==='limited'?85:42;
+     const expectedAt=now+delay;
+     this.timer=window.setTimeout(()=>{
+       this.timer=undefined;
+       if(!this.active||!this.inView||document.hidden||this.motion.matches||this.map?.isMoving())return;
+       this.requestedAt=expectedAt;
+       this.map?.triggerRepaint();
+     },delay);
    }
    if(!precip&&w.tone[3]<.001&&w.fog<.001)return;
    const previousVao=gl.getParameter(gl.VERTEX_ARRAY_BINDING) as WebGLVertexArrayObject|null;
