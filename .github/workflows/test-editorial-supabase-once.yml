@@ -34,6 +34,7 @@ jobs:
           test "$API_URL" = 'http://127.0.0.1:54321'
           test -n "${ANON_KEY:-}"
           test -n "${SERVICE_ROLE_KEY:-}"
+          export CMS_PUBLIC_KEY="$ANON_KEY"
           export CMS_LOCAL_SERVICE_KEY="$SERVICE_ROLE_KEY"
           export CMS_FIXTURE_FILE="$RUNNER_TEMP/editorial-fixture.json"
           node tests/fixtures/editorial-admin-supabase-ci.mjs --seed
