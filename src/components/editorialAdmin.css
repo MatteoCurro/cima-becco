@@ -1,0 +1,11 @@
+.cb-org-claims{min-width:0;overflow-wrap:anywhere}
+.cb-org-claims form,.cb-org-admin__cards{display:grid;gap:.8rem}
+.cb-org-claims label{display:grid;gap:.35rem}
+.cb-org-claims input,.cb-org-claims textarea,.cb-org-claims select,.cb-org-claims button{font:inherit;max-width:100%;padding:.55rem .7rem;box-sizing:border-box}
+.cb-org-claims textarea{resize:vertical;width:100%}
+.cb-org-claims button{width:fit-content;cursor:pointer}
+.cb-org-claims button:disabled{cursor:default}
+.cb-org-admin{box-sizing:border-box;max-width:68rem;margin:0 auto;padding:clamp(1rem, 3vw, 2rem)}
+.cb-org-admin article{border:1px solid currentColor;border-radius:.5rem;padding:1rem}
+.cb-org-admin pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+.cb-org-admin__cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:1.5rem;align-items:start}

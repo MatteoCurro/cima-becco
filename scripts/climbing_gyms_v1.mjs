@@ -118,7 +118,7 @@ export function verifyClimbingGyms(value) {
   return value.gyms;
 }
 
-export function writeClimbingGymPages({file,site,page,escape,crumbs}) {
+export function writeClimbingGymPages({file,site,page,escape,crumbs,dynamicGallery=false}) {
   const gyms = verifyClimbingGyms(JSON.parse(readFileSync(file,'utf8'))).sort((a,b) => a.name.localeCompare(b.name,'it'));
   const index = site + '/palestre/';
   page({
@@ -129,9 +129,9 @@ export function writeClimbingGymPages({file,site,page,escape,crumbs}) {
       '<ul class="list">'+gyms.map(e=>'<li><a href="'+index+e.slug+'/">'+escape(e.name)+'</a> · '+escape(e.city)+'</li>').join('')+'</ul>',
   });
   for (const e of gyms) {
-    const [photo, ...gallery] = selectGymMedia(e.media, e.slug, 'photo');
+    const [photo,...gallery] = dynamicGallery ? [] : selectGymMedia(e.media, e.slug, 'photo');
     const [logo] = selectGymMedia(e.media, e.slug, 'logo');
-    const galleryHtml = gallery.length ? '<h2>Galleria fotografica</h2>' + gallery.map((item, index) =>
+    const galleryHtml=gallery.length ? '<h2>Galleria fotografica</h2>' + gallery.map((item, index)=>
       gymMediaHtml(item, item.caption || ('Foto '+(index+2)+' di '+e.name), '', escape)).join('') : '';
     const hours=e.openingHours;
     const prices=e.admissionPrices;
@@ -145,7 +145,7 @@ export function writeClimbingGymPages({file,site,page,escape,crumbs}) {
 
     page({
       path:'palestre/'+e.slug+'/', title:e.name+' · '+e.city+' · Cima Becco',
-      description:e.description, seo:{kind:'gym',name:e.name,city:e.city,disciplines:e.disciplines}, noindex:true, image:photo ? new URL(photo.url,site).href : null,
+      description:e.description, seo:{kind:'gym',name:e.name,city:e.city,disciplines:e.disciplines}, noindex:true, image:photo ? new URL(photo.url,site).href : null, // On promotion only, OG is neutral and gallery is runtime-controlled.
       jsonLd:{'@context':'https://schema.org','@type':'SportsActivityLocation',name:e.name,
         url:index+e.slug+'/',sameAs:e.sources[0],
         address:{'@type':'PostalAddress',streetAddress:e.address,addressLocality:e.city,addressRegion:e.region,addressCountry:'IT'},

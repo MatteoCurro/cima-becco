@@ -522,7 +522,8 @@ ${routesHere.length ? `<h2>GPX routes here</h2><ul class="list">${routesHere.map
 }
 
 // Gym pilots have working direct Pages routes, but stay out of sitemaps until editorial review.
-writeClimbingGymPages({file:join(DATA,'atlas','climbing-gyms-v1.json'),site:SITE,page,escape,crumbs});
+const editorialAdminEnabled=process.env.VITE_EDITORIAL_ADMIN_ENABLED==='true';
+writeClimbingGymPages({file:join(DATA,'atlas','climbing-gyms-v1.json'),site:SITE,page,escape,crumbs,dynamicGallery:editorialAdminEnabled});
 
 // Render CAI organizations after page() is defined.
 const caiG2=e=>e.quality?.gate==='G2'&&e.quality.seoIndexable===true&&
@@ -663,7 +664,13 @@ for (const venue of venues) {
 // description first, then the tallest.
 const countFiles = (dir) => readdirSync(dir, { withFileTypes: true }).reduce((n, entry) => n + (entry.isDirectory() ? countFiles(join(dir, entry.name)) : 1), 0);
 const refugeAliases = alpinePlaces.filter(p=>(p.kind==='rifugio'||p.kind==='bivacco') && canonicalAtlasSlug(p)!==p.slug).length;
-const reserved = countFiles(DIST) + Object.keys(index.byCountry).length + routes.length +
+// Unlisted admin entry for GitHub Pages; no private data is baked into the shell.
+const adminDir=join(DIST,'amministrazione');
+rmSync(adminDir,{recursive:true,force:true});
+// These isolated, opt-in admin chunks must not displace any public place.
+const privateAdminAssets=editorialAdminEnabled&&existsSync(join(DIST,'assets'))
+  ? readdirSync(join(DIST,'assets')).filter(f=>/^EditorialAdminPage-[\w-]+\.(?:js|css)$/.test(f)).length : 0;
+const reserved = countFiles(DIST) - privateAdminAssets + Object.keys(index.byCountry).length + routes.length +
   alpinePlaces.length + refugeAliases + trekProjects.length + summits.length * 2 + naturalPasses.length + naturalLakes.length + 17;
 const room = Math.max(0, MAX_FILES - reserved);
 const score = (spec) => (spec.routesHere.length ? 4 : 0) + (spec.photo ? 2 : 0) + (spec.text ? 1 : 0);
@@ -1869,5 +1876,12 @@ writeFileSync(
   join(DIST, '404.html'),
   `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pagina non trovata · Cima Becco</title><meta name="description" content="Questa pagina non è disponibile. Torna a Cima Becco per esplorare l’atlante della montagna."><meta name="robots" content="noindex"><style>${STYLE}</style></head><body><header><a class="brand" href="${SITE}/">${MARK}Cima Becco</a></header><main><h1>Pagina non trovata</h1><p class="sub">L’indirizzo potrebbe essere cambiato o non essere corretto.</p><p><a class="cta" href="${SITE}/">Torna a Cima Becco</a></p></main></body></html>\n`,
 );
+
+if(editorialAdminEnabled){
+  if(!APP_ASSETS.includes('type="module"')) throw new Error('Missing built editorial app entry');
+  mkdirSync(adminDir,{recursive:true});
+  writeFileSync(join(adminDir,'index.html'),'<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Amministrazione editoriale · Cima Becco</title>'+APP_ASSETS+'</head><body><div id="root"></div></body></html>\n');
+}
+
 
 console.log(`SEO: ${pages.length.toLocaleString('en')} pages, sitemap with ${sitemapReport.totalUrls.toLocaleString('en')} URLs, robots.txt, llms.txt for ${SITE}`);

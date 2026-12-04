@@ -1,9 +1,17 @@
+import { lazy, Suspense } from 'react';
+import { usePublishedDescription } from '../lib/descriptionPublication';
 import { useEffect, useMemo, useState } from 'react';
 import { AtlasShell, IndexResultRow, IndexTemplate, OrganizationTemplate, V1Brand, V1Categories, V1FloatingNavigation } from '../cimabecco-v1';
 import { CloseIcon, ExternalLinkIcon, MapIcon } from './icons';
-import { selectGymMedia, type GymMedia } from '../lib/gymMedia.mjs';
+import { useGymGalleryPresentation } from '../lib/gymGalleryPresentation';
+import { selectGymMedia, selectPresentedGymPhotos, type GymMedia, type GymPhotoPresentation } from '../lib/gymMedia.mjs';
 import './GymsPage.scss';
 import { AlpineAtlasMap, type NaturalMapPoint } from './AlpineAtlasMap';
+
+const PANEL_ENABLED=import.meta.env.VITE_EDITORIAL_ADMIN_ENABLED==='true';
+const OrganizationClaimRequest=PANEL_ENABLED
+  ? lazy(()=>import('./OrganizationClaimRequest').then(m=>({default:m.OrganizationClaimRequest})))
+  : null;
 
 type Discipline = 'climbing' | 'boulder' | 'lead' | 'top-rope' | 'speed';
 const DISCIPLINES: Record<Discipline, string> = {
@@ -75,12 +83,15 @@ function gymMapPoint(gym: Gym): NaturalMapPoint[] {
   return gym.position ? [{ lat: gym.position.lat, lng: gym.position.lng, slug: gym.slug, name: gym.name, subtype: 'gym' }] : [];
 }
 
-function GymDossier({ gym }: { gym: Gym }) {
-  const [photo, ...gallery] = selectGymMedia(gym.media, gym.slug, 'photo');
+function GymDossier({ gym, presentation, galleryLoading, galleryUnavailable }: {
+  gym: Gym; presentation?: GymPhotoPresentation; galleryLoading: boolean; galleryUnavailable: boolean;
+}) {
+  const publishedDescription = usePublishedDescription('gym', gym.id);
+  const [photo, ...gallery] = galleryLoading || galleryUnavailable ? [] : selectPresentedGymPhotos(gym.media, gym.slug, presentation);
   const [logo] = selectGymMedia(gym.media, gym.slug, 'logo');
-  const [photoFailed, setPhotoFailed] = useState(false);
+  const [failedPhotoUrl, setFailedPhotoUrl] = useState<string>();
   const [logoFailed, setLogoFailed] = useState(false);
-  const [stageView, setStageView] = useState<'photo' | 'map'>(photo ? 'photo' : 'map');
+  const [stageView, setStageView] = useState<'photo' | 'map'>(PANEL_ENABLED || photo ? 'photo' : 'map');
   const official = [gym.website, gym.sources[0]].find(url => url?.startsWith('https://'));
   const position = gym.position;
   const prices = gym.admissionPrices;
@@ -94,12 +105,14 @@ function GymDossier({ gym }: { gym: Gym }) {
     <AlpineAtlasMap places={[]} kind="borgo" naturalPoints={gymMapPoint(gym)} fitNaturalPoints
       presentation="detail" initialBasemap="topo" pitch={0} height="100%" />
   </div>;
-  const stage = (photo || position) && <div className="cbv1-gym-stage">
+  const stage = galleryLoading && gym.media.some(item => item.kind === 'photo')
+    ? <div className="cbv1-org__stage-fallback cbv1-gym-stage--empty"><p role="status">Caricamento delle foto…</p></div>
+    : (photo || position) && <div className="cbv1-gym-stage">
     {photo && stageView === 'photo' ? <figure className="cbv1-org__photo" aria-label={'Foto di ' + gym.name}>
-      {photoFailed ? <div className="cbv1-gym-stage__media-error">
+      {failedPhotoUrl === photo.url ? <div className="cbv1-gym-stage__media-error">
         <p>La foto non si è caricata.</p>
         <a href={photo.source} rel="noopener noreferrer">Apri la foto d’archivio <ExternalLinkIcon size={16}/></a>
-      </div> : <img src={mediaUrl(photo)} alt={gym.name} decoding="async" onError={() => setPhotoFailed(true)} />}
+      </div> : <img src={mediaUrl(photo)} alt={gym.name} decoding="async" onError={() => setFailedPhotoUrl(photo.url)} />}
       <figcaption>{mediaCredit(photo)}</figcaption>
     </figure> : map}
     {photo && position && <div className="cbv1-gym-stage__controls" role="group" aria-label="Vista della palestra">
@@ -108,7 +121,7 @@ function GymDossier({ gym }: { gym: Gym }) {
     </div>}
   </div>;
   return <OrganizationTemplate
-    kind="gym" title={gym.name} summary={<><span className="cbv1-gym__location">{gym.city}, {gym.region}</span><p>{gym.description}</p></>}
+    kind="gym" title={gym.name} summary={<><span className="cbv1-gym__location">{gym.city}, {gym.region}</span><p>{publishedDescription ?? gym.description}</p>{OrganizationClaimRequest && <Suspense fallback={null}><OrganizationClaimRequest kind="gym" atlasId={gym.id}/></Suspense>}</>}
     logo={logo && !logoFailed && <img className="cbv1-org__logo" src={mediaUrl(logo)} alt={'Logo di ' + gym.name} decoding="async" onError={() => setLogoFailed(true)} />}
     actions={official && <div className="cbv1-gym__actions"><a href={official} rel="noopener noreferrer">Sito ufficiale <ExternalLinkIcon size={16}/></a></div>}
     mediaStage={stage || <div className="cbv1-org__stage-fallback cbv1-gym-stage--empty">
@@ -182,7 +195,9 @@ export function GymsPage() {
   const selectedGym = filtered.find(x => x.slug === selected);
   const usesAnncsu = filtered.some(gym => gym.position?.provider === 'anncsu');
   const detail = gyms?.find(x => x.slug === slug);
-  if (detail) return <GymDossier key={detail.id} gym={detail} />;
+  const galleryPresentation = useGymGalleryPresentation(PANEL_ENABLED ? (slug ? detail?.id : '*') : undefined);
+  if (detail) return <GymDossier key={detail.id} gym={detail}
+    presentation={galleryPresentation.rows.get(detail.id)} galleryLoading={galleryPresentation.loading} galleryUnavailable={galleryPresentation.unavailable} />;
   if (slug) return <main className="cbv1-index">
     <p role="status">{loadError ? 'Impossibile caricare il catalogo.' : gyms ? 'Palestra non trovata.' : 'Caricamento della scheda…'}</p>
     <a href={INDEX}>Tutte le palestre</a>
@@ -213,7 +228,7 @@ export function GymsPage() {
       </div>}
       items={filtered} getKey={gym => gym.id} resultLabel={() => gyms ? filtered.length + ' palestre' : 'Catalogo palestre'}
       emptyMessage={loadError ? 'Impossibile caricare il catalogo. Riprova più tardi.' : gyms ? 'Nessuna palestra corrisponde ai filtri.' : 'Caricamento del catalogo…'}
-      renderRow={gym => { const [photo] = selectGymMedia(gym.media, gym.slug, 'photo'); return <IndexResultRow href={href(gym)} title={gym.name}
+      renderRow={gym => { const [photo] = (galleryPresentation.loading || galleryPresentation.unavailable) ? [] : selectPresentedGymPhotos(gym.media, gym.slug, galleryPresentation.rows.get(gym.id)); return <IndexResultRow href={href(gym)} title={gym.name}
         eyebrow={gym.city + ' · ' + gym.region} summary={gym.description} facts={gym.disciplines.map(x => DISCIPLINES[x]).join(' · ')}
         media={photo && mediaImage(photo, gym.name)} mediaCaption={photo ? [photo.caption, photo.author,photo.license].filter(Boolean).join(' · ') : undefined}
         highlighted={selectedGym?.slug === gym.slug} />; }}
