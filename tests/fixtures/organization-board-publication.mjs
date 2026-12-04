@@ -67,9 +67,10 @@ async function pageFor(user){
    const target=[gym,cai].find(x=>'eq.'+x.id===url.searchParams.get('atlas_id')&&'eq.'+x.kind===url.searchParams.get('kind'));
    return respond(200,target?{kind:target.kind,atlas_id:target.id,slug:target.path.split('/')[2],display_name:target===gym?'Boulder Center Corvara':'CAI Cuneo',active:true}:null);
   }
+  if(method==='GET'&&name==='cima_org_claims')return respond(200,null);
   if(method==='POST'&&name==='cima_org_own_description_proposal'){
    const p=req.postDataJSON();
-   try{return respond(200,(await runAs(user,q=>q('select public.cima_org_own_description_proposal($1,$2) as result',[p.p_kind,p.p_atlas_id])))[0].result);}catch(e){return respond(403,{code:e.code});}
+   try{return respond(200,(await runAs(user,q=>q('select * from public.cima_org_own_description_proposal($1,$2)',[p.p_kind,p.p_atlas_id]))));}catch(e){return respond(403,{code:e.code});}
   }
   if(method==='GET'&&['profiles','saved_items'].includes(name))return respond(200,[]);
   if(method==='POST'&&[boardCapability,boardSave,boardList,boardGet,boardUpdate,boardState,boardChange,boardPublic].includes(name)){
