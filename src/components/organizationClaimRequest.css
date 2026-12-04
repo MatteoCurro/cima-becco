@@ -1,0 +1,4 @@
+.cb-organization-claim { margin-block: 1.25rem; max-width: 42rem; }
+.cb-organization-claim label { display: block; margin-block: .6rem; }
+.cb-organization-claim textarea { display: block; width: 100%; max-width: 100%; resize: vertical; font: inherit; margin-block-start: .35rem; }
+.cb-organization-claim button { font: inherit; margin-block-start: .35rem; }
