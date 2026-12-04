@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { OrganizationGalleryPanel } from './OrganizationGalleryPanel';
 import { OrganizationClaimReview } from './OrganizationClaimReview';
+import { DescriptionPublicationControls } from './DescriptionPublicationControls';
 import { adapters, differences, fieldDefinitions, getEntry, listRevisions, pageTargets, restoreRevision, saveRevision, type EditorialContent, type Entry, type Revision, targetKey, type OrganizationKind, type Target } from '../lib/editorialCms';
 
 export function OrganizationEditorialCms() {
@@ -110,6 +111,7 @@ function Editor({target,close}:{target:Target;close:()=>void}) {
         </form>}
       </section>}
     </>}
+    {entry !== undefined && <DescriptionPublicationControls target={target} entry={entry} dirty={dirty} />}
     {target.kind === 'gym' && <OrganizationGalleryPanel key={target.atlas_id} atlasId={target.atlas_id} />}
     <OrganizationClaimReview target={target} />
   </article>;

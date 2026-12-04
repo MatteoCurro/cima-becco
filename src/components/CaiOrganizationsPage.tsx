@@ -1,3 +1,4 @@
+import { usePublishedDescription } from '../lib/descriptionPublication';
 import { AtlasIcon } from './AtlasIcon';
 import { useEffect, useMemo, useState } from 'react';
 import { SiteFooter, SiteHeader } from './SiteChrome';
@@ -139,6 +140,7 @@ function Board({ organization }: { organization: CaiOrganization }) {
  * Un indirizzo istituzionale NON diventa una coordinata sullo stage.
  */
 function ProfileV1({ organization }: { organization: CaiOrganization }) {
+  const publishedDescription = usePublishedDescription('cai', organization.organizationId);
   const visuals = verifiedVisuals(organization.media);
   const logo = visuals.find(media => media.kind === 'institutional_logo' || media.kind === 'coat_of_arms');
   const cover = visuals.find(media => media.kind === 'photo');
@@ -184,7 +186,7 @@ function ProfileV1({ organization }: { organization: CaiOrganization }) {
   return <OrganizationTemplate
     kind="cai" title={organization.displayName}
     indexHref={SECTION_BASE} indexLabel="Tutte le sezioni CAI"
-    summary={organization.description || 'Anagrafica istituzionale del Club Alpino Italiano. Le informazioni sono riportate con la relativa fonte.'}
+    summary={publishedDescription ?? (organization.description || 'Anagrafica istituzionale del Club Alpino Italiano. Le informazioni sono riportate con la relativa fonte.')}
     logo={logo && <img className="cbv1-org__logo" src={logo.url}
       alt={'Stemma documentato della ' + organization.displayName} />}
     metrics={<p className="cbv1-org__metrics">
@@ -207,6 +209,7 @@ function ProfileV1({ organization }: { organization: CaiOrganization }) {
 }
 
 function Profile({ organization }: { organization: CaiOrganization }) {
+  const publishedDescription = usePublishedDescription('cai', organization.organizationId);
   const visuals = verifiedVisuals(organization.media);
   const emblem = visuals.find(m => m.kind === 'institutional_logo' || m.kind === 'coat_of_arms');
   const photographs = visuals.filter(m => m.kind === 'photo');
@@ -239,8 +242,8 @@ function Profile({ organization }: { organization: CaiOrganization }) {
           {organization.subtype === 'cai_subsection' ? 'SOTTOSEZIONE CAI' : 'SEZIONE CAI'}
         </span>
         <h1>{organization.displayName}</h1>
-        <p className="cb-location-lead">{organization.description ||
-          'Anagrafica istituzionale verificata. Ulteriori approfondimenti sono in revisione.'}</p>
+        <p className="cb-location-lead">{publishedDescription ?? (organization.description ||
+          'Anagrafica istituzionale verificata. Ulteriori approfondimenti sono in revisione.')}</p>
         <DetailMetrics label="Dati della sezione" items={[
           ...(year ? [{ label: 'Anno di fondazione', value: String(year) }] : []),
           ...(region ? [{ label: 'Regione', value: String(region) }] : []),
@@ -425,12 +428,12 @@ export function CaiOrganizationsPage() {
 
   // Solo dossier G1/G2 effettivamente pubblicati; l'indice G0 resta source-only.
   if (current && v1Enabled) {
-    return <ProfileV1 organization={current}/>;
+    return <ProfileV1 key={current.organizationId} organization={current}/>;
   }
   return <div className="cb-atlas-page">
     <SiteHeader sticky/>
     <main className={slug ? 'cb-atlas-shell cb-atlas-shell--detail' : 'cb-atlas-shell'}>
-      {current ? <Profile organization={current}/> : slug ?
+      {current ? <Profile key={current.organizationId} organization={current}/> : slug ?
         <section className="cb-atlas-empty">
           <h1>Scheda non disponibile</h1>
           <p>La sezione non ha ancora superato i controlli d'identità e qualità, oppure l'URL non è valido.</p>
