@@ -13382,7 +13382,9 @@
         "https://bestclimbingwalls.com/climbing-walls/gam-climbing",
         "https://www.caimirano.it/wp-content/uploads/2022/02/Masegno-60-anno-28_web.pdf#page=85",
         "https://gamclimbing.eu/",
-        "https://gamclimbing.eu/corsi-quote-adulti/"
+        "https://gamclimbing.eu/corsi-quote-adulti/",
+        "https://gamclimbing.eu/la-nostra-storia/",
+        "https://6sport.cittametropolitana.ve.it/vetrina/90103200276/sedi"
       ],
       "disciplines": [
         "boulder",
@@ -13392,7 +13394,10 @@
       "height": null,
       "position": null,
       "media": [],
-      "verifiedOn": "2026-12-03"
+      "verifiedOn": "2026-12-04",
+      "aliases": [
+        "GAM Climbing Center"
+      ]
     },
     {
       "id": "it-gym-0210",
