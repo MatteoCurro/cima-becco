@@ -1,0 +1,45 @@
+name: One-shot Board flag and Pages guard verification
+on:
+  push:
+    branches: ['test/cima-board-wiring-once']
+    paths: ['.github/workflows/test-cima-board-wiring-once.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Confirm tested candidate and gate regressions
+        run: |
+          test "$(git rev-parse HEAD^)" = 63f0a7cd6dd8e2925699324eb0af4447c3baf1b1
+          node --test scripts/test_org_board_rollout.mjs scripts/test_org_panel_rollout.mjs scripts/test_pages_artifact_budget.mjs
+          test "$(node scripts/resolve_org_board_rollout.mjs private)" = false
+          test "$(node scripts/resolve_org_board_rollout.mjs public)" = false
+      - run: npm ci
+      - name: Build dark candidate and verify Pages limits
+        env:
+          VITE_SITE_URL: 'https://www.cimabecco.it'
+          SITE_URL: 'https://www.cimabecco.it'
+          VITE_SUPABASE_URL: 'http://fixture.localhost:5412'
+          VITE_SUPABASE_KEY: 'local-fixture-public'
+          VITE_COMMUNITY_ACCOUNTS_ENABLED: 'true'
+        run: |
+          export VITE_EDITORIAL_ADMIN_ENABLED="$(node scripts/resolve_org_panel_rollout.mjs)"
+          export VITE_EDITORIAL_MEDIA_ENABLED="$(node scripts/resolve_org_panel_rollout.mjs --media)"
+          export VITE_ORG_DOSSIER_MANAGEMENT_ENABLED="$(node scripts/resolve_org_panel_rollout.mjs --dossier-management)"
+          export VITE_ORG_PRIVATE_BOARD_ENABLED="$(node scripts/resolve_org_board_rollout.mjs private)"
+          export VITE_ORG_BOARD_PUBLICATION_ENABLED="$(node scripts/resolve_org_board_rollout.mjs public)"
+          npm run build
+          node scripts/check_pages_artifact_budget.mjs dist
+          test -s dist/amministrazione/index.html
+          test -s dist/gestione/index.html
+          if find dist/assets -type f -name 'Organization*Board-*.js' | grep .; then exit 1; fi
