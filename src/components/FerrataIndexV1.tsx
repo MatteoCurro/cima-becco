@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { AtlasShell, IndexResultRow, IndexTemplate, V1Brand, V1Categories, V1FloatingNavigation } from '../cimabecco-v1';
 import { AlpineAtlasMap, type NaturalMapPoint } from './AlpineAtlasMap';
-import { ferrataHref } from '../lib/ferrataRelease';
+import { ChevronRightIcon, CloseIcon } from './icons';
 import type { FerrataOsmSourceLine } from '../lib/ferrataOsmSource';
 
 export type FerrataIndexV1Item = {
@@ -22,6 +22,7 @@ export type FerrataIndexV1Props = {
   filters: ReactNode;
   status?: ReactNode;
   mapPoints: NaturalMapPoint[];
+  mapLinks: ReadonlyMap<string, string>;
   osmSourceLines: FerrataOsmSourceLine[];
   onOsmSourceLineSelect: (line: FerrataOsmSourceLine) => void;
   onLoadMore?: () => void;
@@ -35,11 +36,12 @@ export type FerrataIndexV1Props = {
  * OSM source ways are evidence layers, NOT a navigable complete ferrata GPX.
  */
 export function FerrataIndexV1({
-  items, total, filters, status, mapPoints, osmSourceLines,
+  items, total, filters, status, mapPoints, mapLinks, osmSourceLines,
   onOsmSourceLineSelect, onLoadMore, remaining, pending,
 }: FerrataIndexV1Props) {
   const [hovered, setHovered] = useState<string | null>(null);
-  const known = new Set(mapPoints.map(point => point.slug));
+  const [picked, setPicked] = useState<NaturalMapPoint | null>(null);
+  const pickedHref = picked ? mapLinks.get(picked.slug) : undefined;
   return <AtlasShell
     layout="index"
     brand={<V1Brand />}
@@ -52,10 +54,17 @@ export function FerrataIndexV1({
       <AlpineAtlasMap places={[]} kind="borgo" naturalPoints={mapPoints}
         naturalSourceLines={osmSourceLines}
         onNaturalSourceLineSelect={onOsmSourceLineSelect}
-        highlightedNaturalSlug={hovered}
-        naturalPreviewHref={point => known.has(point.slug) ? ferrataHref(point.slug) : null}
+        highlightedNaturalSlug={hovered ?? (pickedHref && picked ? picked.slug : null)}
+        fitNaturalPoints maxFitNaturalZoom={11}
+        onNaturalSelect={point => setPicked(mapLinks.has(point.slug) ? point : null)}
         presentation="index" initialBasemap="topo" pitch={0} height="100%"
         caption="Riferimenti geografici delle ferrate" />
+      {picked && pickedHref && <aside className="cbv1-explore__preview cb-ferrata-map-preview" aria-label="Ferrata selezionata sulla mappa">
+        <button type="button" className="cbv1-explore__preview-close" aria-label="Chiudi anteprima" onClick={()=>setPicked(null)}><CloseIcon size={18}/></button>
+        <small>Riferimento geografico</small>
+        <strong>{picked.name}</strong>
+        <a href={pickedHref}>Apri scheda documentata <ChevronRightIcon size={16}/></a>
+      </aside>}
     </div>}
   >
     {status}
