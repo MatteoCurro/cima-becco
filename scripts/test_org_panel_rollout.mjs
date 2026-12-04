@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
-import { resolveOrgPanelRollout as decide } from './resolve_org_panel_rollout.mjs';
+import { resolveOrgPanelRollout as decide, resolveOrgMediaRollout as decideMedia } from './resolve_org_panel_rollout.mjs';
 
 test('a dark release remains OFF even with a legacy variable set true',()=>{
   for (const setting of [undefined,'','true','false','unexpected','TRUE'])
@@ -22,4 +22,28 @@ test('the Pages job passes the one resolved result into the shared Vite and stat
   assert.match(workflow,/id: editorial\b[\s\S]*CIMABECCO_EDITORIAL_REPOSITORY_FLAG: \$\{\{ vars\.CIMABECCO_EDITORIAL_ADMIN_ENABLED \}\}/);
   assert.match(workflow,/npm run build[\s\S]*VITE_EDITORIAL_ADMIN_ENABLED: \$\{\{ steps\.editorial\.outputs\.enabled \}\}/);
   assert.equal(workflow.match(/^ *VITE_EDITORIAL_ADMIN_ENABLED:/gm)?.length,1);
+});
+
+test('Media file OFF always wins, even with both repository variables true',()=>{
+  assert.equal(decideMedia({enabled:true},'true',{enabled:false},'true'),false);
+});
+test('Media can only be ON if its own setting and the existing panel gate permit it',()=>{
+  assert.equal(decideMedia({enabled:true},undefined,{enabled:true},'true'),true);
+  assert.equal(decideMedia({enabled:false},'true',{enabled:true},'true'),false);
+  assert.equal(decideMedia({enabled:true},'false',{enabled:true},'true'),false);
+});
+test('Media false or malformed repository variable vetoes its own ON config',()=>{
+  for (const setting of ['false','unexpected','TRUE','false ',' true'])
+    assert.equal(decideMedia({enabled:true},undefined,{enabled:true},setting),false);
+  assert.throws(()=>decideMedia({enabled:true},undefined,{enabled:'true'},undefined),/Invalid organization panel release configuration/);
+});
+test('Pages passes a separate versioned Media resolution to Vite',()=>{
+  const workflow=readFileSync(new URL('../.github/workflows/deploy.yml',import.meta.url),'utf8');
+  assert.match(workflow,/CIMABECCO_EDITORIAL_MEDIA_REPOSITORY_FLAG: \$\{\{ vars\.CIMABECCO_EDITORIAL_MEDIA_ENABLED \}\}/);
+  assert.match(workflow,/resolve_org_panel_rollout\.mjs --media/);
+  assert.match(workflow,/npm run build[\s\S]*VITE_EDITORIAL_MEDIA_ENABLED: \$\{\{ steps\.editorial\.outputs\.media_enabled \}\}/);
+  assert.equal(workflow.match(/^ *VITE_EDITORIAL_MEDIA_ENABLED:/gm)?.length,1);
+  const config=JSON.parse(readFileSync(new URL('../config/organization-media-release.json',import.meta.url),'utf8'));
+  assert.equal(decideMedia({enabled:true},'true',config,'true'),config.enabled);
+  assert.ok(typeof config.enabled==='boolean');
 });

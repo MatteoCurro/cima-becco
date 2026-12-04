@@ -12,7 +12,21 @@ export function resolveOrgPanelRollout(config, repositoryFlag = '') {
   return config.enabled && (repositoryFlag === '' || repositoryFlag === 'true');
 }
 
+export function resolveOrgMediaRollout(panelConfig, panelFlag, mediaConfig, mediaFlag) {
+  const panel = resolveOrgPanelRollout(panelConfig, panelFlag);
+  const media = resolveOrgPanelRollout(mediaConfig, mediaFlag);
+  return panel && media;
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const config=JSON.parse(readFileSync(new URL('../config/organization-panel-release.json',import.meta.url),'utf8'));
-  process.stdout.write(resolveOrgPanelRollout(config,process.env.CIMABECCO_EDITORIAL_REPOSITORY_FLAG) ? 'true\n':'false\n');
+  const [mode, ...extra] = process.argv.slice(2);
+  if (extra.length || (mode !== undefined && mode !== '--media')) throw new Error('Invalid rollout selector');
+  const read = name => JSON.parse(readFileSync(new URL('../config/'+name,import.meta.url),'utf8'));
+  const config = read('organization-panel-release.json');
+  const panelFlag = process.env.CIMABECCO_EDITORIAL_REPOSITORY_FLAG;
+  const enabled = mode === '--media'
+    ? resolveOrgMediaRollout(config,panelFlag,read('organization-media-release.json'),
+      process.env.CIMABECCO_EDITORIAL_MEDIA_REPOSITORY_FLAG)
+    : resolveOrgPanelRollout(config,panelFlag);
+  process.stdout.write(enabled ? 'true\n':'false\n');
 }
