@@ -1,3 +1,4 @@
+import { StatisticsPreferencesButton } from './StatisticsConsent';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import './siteChrome.css';
 import './brandMark.css';
@@ -99,6 +100,7 @@ export function SiteHeader({ center = <SiteSearch />, sticky = false, floating =
                 <a href="/#import" onClick={event=>{setExploreOpen(false);openImportHere(event);}}>Carica GPX <ExternalLinkIcon size={20}/></a>
                 {COMMUNITY_ACCOUNTS_READY&&<a href="/#account" onClick={()=>setExploreOpen(false)}>Il mio Becco <ExternalLinkIcon size={20}/></a>}
                 <a href="/fonti-e-crediti/" onClick={()=>setExploreOpen(false)}>Fonti e crediti <ExternalLinkIcon size={20}/></a>
+                <StatisticsPreferencesButton className="cb-statistics-menu-link" onOpen={() => setExploreOpen(false)} />
               </section>
             </div>
           </div>
@@ -144,6 +146,7 @@ export function SiteFooter({ openSourcePill = false }: { openSourcePill?: boolea
             <a href="/catalogo/">Catalogo completo</a>
             <a href="/fonti-e-crediti/">Fonti e crediti</a>
             <a href="/#privacy">Privacy</a>
+            <StatisticsPreferencesButton className="site-footer-link" />
             <a href="/#contact">Contatti</a>
           </div>
           <div>
