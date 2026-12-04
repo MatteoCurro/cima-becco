@@ -171,7 +171,7 @@ if(seed){
    await admin.page.getByLabel('Cerca per nome').fill(label);
    await admin.page.getByRole('button',{name:'Cerca',exact:true}).click();
    await admin.page.getByRole('button',{name:label,exact:true}).click();
-   await admin.page.getByLabel('Descrizione').waitFor();
+   await admin.page.getByRole('textbox',{name:'Descrizione',exact:true}).waitFor();
    return admin.page.getByRole('region',{name:'Pubblicazione descrizione'});
   }
   async function decide(panel,action,scope,before){
@@ -185,7 +185,7 @@ if(seed){
   await decide(panel,'publish',gym,[]);
   assert.deepEqual(await check(pub,null,gym),[{description:v1}]);
   await publicDossier(gymPath,gym,v1,dataGym.description);
-  await admin.page.getByLabel('Descrizione').fill(v2);
+  await admin.page.getByRole('textbox',{name:'Descrizione',exact:true}).fill(v2);
   await admin.page.getByRole('button',{name:'Salva nuova revisione'}).click();
   await admin.page.getByText('Revisione corrente: 2',{exact:true}).waitFor();
   assert.deepEqual(await check(pub,null,gym),[{description:v1}]);
@@ -209,7 +209,7 @@ if(seed){
 
   await admin.page.getByRole('button',{name:'Torna all’elenco',exact:true}).click();
   const cPanel=await open('cai',dataCai.displayName);
-  await admin.page.getByLabel('Descrizione').fill(caiText);
+  await admin.page.getByRole('textbox',{name:'Descrizione',exact:true}).fill(caiText);
   await admin.page.getByRole('button',{name:'Salva nuova revisione'}).click();
   await admin.page.getByText('Revisione corrente: 1',{exact:true}).waitFor();
   await decide(cPanel,'publish',cai,[]);
