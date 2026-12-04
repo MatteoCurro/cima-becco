@@ -43,3 +43,10 @@ test('snippets are clean and bounded, with intentional truncation',()=>{
   assert(r.endsWith('…'));
   assert.doesNotMatch(r,/\s…/);
 });
+
+test('conflicting route names can be distinguished by true mapped length',()=>{
+  const base={path:'route/example/',title:'Sentiero Italia',description:'Dati della fonte.',seo:{
+    kind:'route',name:'Sentiero Italia',hasGeometry:true,duplicateName:true,distanceM:12540,loop:true}};
+  assert.match(buildPageMetadata(base).title,/anello di 12,5 km/);
+  assert.doesNotMatch(buildPageMetadata({...base,seo:{...base.seo,duplicateName:false}}).title,/12,5 km/);
+});

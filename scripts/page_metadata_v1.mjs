@@ -27,7 +27,12 @@ export function snippet(value,max=162){
   const space=first.lastIndexOf(' ',max-1);
   return trimEnding(text.slice(0,space>=55?space:max-1))+'…';
 }
-const descriptor=(name,type)=>!type||has(name,type)||type==='Via ferrata'&&/\bferrata\b/iu.test(name)?name:type+' '+name;
+const descriptor=(name,type)=>{
+  const existing={Cima:/\b(?:monte|pizzo|punta|vetta|piz|croda|corno|dente|sass)\b/iu,
+    Passo:/\b(?:valico|forcella|colle|sella)\b/iu,'Via ferrata':/\bferrata\b/iu}[type];
+  if(!type||has(name,type)||existing?.test(name))return name;
+  return (type==='Comune'?'Comune di':type)+' '+name;
+};
 const intentNames={
   climbing:'arrampicata', lead:'arrampicata con la corda', boulder:'boulder', 'top-rope':'top rope',
   speed:'speed climbing', autobelay:'autoassicurazione', training:'allenamento',
@@ -53,9 +58,11 @@ export function buildPageMetadata({path,title,description,jsonLd,seo}){
     const type=seo.ferrata?'Via ferrata':'Sentiero';
     const subjectLine=descriptor(subject,type);
     const gps=seo.hasGeometry?'GPX':'';
-    name=[subjectLine,gps].filter(Boolean).join(' · ');
+    const dkm=seo.hasGeometry&&positive(seo.distanceM)?numberIt.format(seo.distanceM/1000)+' km':'';
+    const qualifier=seo.duplicateName&&dkm?(seo.loop?'anello di ':'')+dkm:'';
+    name=[subjectLine,qualifier,gps].filter(Boolean).join(' · ');
     const facts=[];
-    if(seo.hasGeometry&&positive(seo.distanceM))facts.push(numberIt.format(seo.distanceM/1000)+' km');
+    if(dkm)facts.push(dkm);
     if(seo.hasGeometry&&positive(seo.gainM))facts.push(numberIt.format(Math.round(seo.gainM))+' m di dislivello positivo stimato');
     if(gps)facts.push('mappa e traccia GPX');
     if(facts.length)summary=prose(sentence(subjectLine+': '+naturalList(facts)),summary);

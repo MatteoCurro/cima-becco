@@ -8,6 +8,7 @@ const INITIAL_PATH = typeof document === 'undefined' ? '' :
 const ATLAS_SECTIONS = new Set(['', '#', '#map', '#routes', '#rifugi', '#bivacchi', '#browse']);
 
 export function pageTitle(label: string): string {
+  if (/^(?:cima becco|hill\s*gpx)$/iu.test(label.trim())) return 'Cima Becco';
   const subject = label.trim().replace(/\s*(?:[·|–—-]\s*)?(?:hill\s*gpx|cima\s+becco)$/iu, '').trim();
   return subject ? subject + ' · Cima Becco' : 'Cima Becco';
 }

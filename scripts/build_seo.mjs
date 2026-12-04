@@ -1096,9 +1096,14 @@ function routeSketch(route) {
   const path=pts.filter((_,i)=>i%Math.max(1,Math.ceil(pts.length/240))===0||i===pts.length-1).map((p,i)=>(i?'L':'M')+(ox+(p[0]-minx)*scale).toFixed(1)+' '+(230-oy-(p[1]-miny)*scale).toFixed(1)).join(' ');
   return '<div class="route-sketch"><div class="route-sketch-caption">IL TRACCIATO · '+escape(trailArea(route))+'</div><svg viewBox="0 0 560 230" role="img" aria-label="Anteprima schematica del tracciato"><path d="'+path+'" fill="none" stroke="#355d47" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" /></svg><small>Rappresentazione schematica. Apri la mappa per il dettaglio.</small></div>';
 }
+// Count names as rendered, not raw OSM spellings or slugs. Only actual duplicate names
+// get an extra factual qualifier; preserve the permalink and the dossier heading.
+const routeTitles=new Map(routes.map(route=>[route.slug,trailName(route)]));
+const routeTitleFrequency=new Map();
+for(const name of routeTitles.values())routeTitleFrequency.set(name,(routeTitleFrequency.get(name)||0)+1);
 // Pagine statiche dei sentieri: testo comprensibile, grafico originale della traccia, dati tecnici.
 for (const route of routes) {
-  const title = trailName(route);
+  const title = routeTitles.get(route.slug);
   const [level, quip] = trailMood(route);
   const area = trailArea(route);
   const description = trailText(route);
@@ -1118,7 +1123,8 @@ for (const route of routes) {
     title: `${title} · GPX e informazioni | Cima Becco`,
     description: mountainSeoDescription(description),
     seo:{kind:'route',name:title,ferrata:route.activity==='ferrata',hasGeometry:route.coordinates?.length>=2,
-      distanceM:route.distanceM,gainM:route.elevationAvailable!==false?route.gainM:null},
+      distanceM:route.distanceM,gainM:route.elevationAvailable!==false?route.gainM:null,
+      duplicateName:routeTitleFrequency.get(title)>1,loop:route.loop===true},
     image: image?.url || null,
     jsonLd: {
       '@context': 'https://schema.org',
