@@ -1899,7 +1899,7 @@
           "reuseAllowed": true
         }
       ],
-      "verifiedOn": "2026-12-03",
+      "verifiedOn": "2026-12-04",
       "admissionPrices": {
         "currency": "EUR",
         "checkedOn": "2026-12-03",
@@ -1940,6 +1940,67 @@
             "label": "11 ingressi open soci",
             "amountCents": 9500,
             "notes": "Valido 4 mesi."
+          }
+        ]
+      },
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-04",
+        "source": "https://www.freeclimbingnapoli.it/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "15:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "15:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "15:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "20:00"
+              }
+            ]
           }
         ]
       }
@@ -2728,9 +2789,10 @@
       "region": "Abruzzo",
       "address": "Via Albegna 15, Pescara",
       "phone": null,
-      "email": null,
+      "email": "blockhaus.climbing@gmail.com",
       "sources": [
-        "https://www.blockhausclimbing.it/"
+        "https://www.blockhausclimbing.it/",
+        "https://www.blockhausclimbing.it/prove/"
       ],
       "disciplines": [
         "boulder"
@@ -2753,7 +2815,7 @@
         "surveyMethod": 4
       },
       "media": [],
-      "verifiedOn": "2026-12-03"
+      "verifiedOn": "2026-12-04"
     },
     {
       "id": "it-gym-0021",
@@ -2765,7 +2827,8 @@
       "phone": null,
       "email": null,
       "sources": [
-        "https://metropolitanboulder.it/"
+        "https://metropolitanboulder.it/",
+        "https://metropolitanboulder.it/prezzi-e-abbonamenti/"
       ],
       "disciplines": [
         "boulder"
@@ -2840,7 +2903,45 @@
           "reuseAllowed": true
         }
       ],
-      "verifiedOn": "2026-12-03"
+      "verifiedOn": "2026-12-04",
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-04",
+        "source": "https://metropolitanboulder.it/prezzi-e-abbonamenti/",
+        "options": [
+          {
+            "type": "single",
+            "label": "Ingresso singolo",
+            "amountCents": 1000
+          },
+          {
+            "type": "first-visit",
+            "label": "Primo ingresso con istruttore",
+            "amountCents": 1500,
+            "notes": "Include mezz’ora con istruttore FASI, scarpette e magnesite."
+          },
+          {
+            "type": "multi-entry",
+            "label": "10 ingressi adulti",
+            "amountCents": 8000
+          },
+          {
+            "type": "multi-entry",
+            "label": "10 ingressi studenti",
+            "amountCents": 7000
+          },
+          {
+            "type": "subscription",
+            "label": "Mensile adulti",
+            "amountCents": 6000
+          },
+          {
+            "type": "student",
+            "label": "Mensile studenti",
+            "amountCents": 5500
+          }
+        ]
+      }
     },
     {
       "id": "it-gym-0022",
@@ -2954,7 +3055,8 @@
       "email": "info@k2indoor.it",
       "sources": [
         "https://www.k2indoor.it/dove.html",
-        "https://www.k2indoor.it/palestra.html"
+        "https://www.k2indoor.it/palestra.html",
+        "https://www.k2indoor.it/orario/orario.htm"
       ],
       "disciplines": [
         "boulder"
@@ -2967,7 +3069,63 @@
       },
       "position": null,
       "media": [],
-      "verifiedOn": "2026-12-03"
+      "verifiedOn": "2026-12-04",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-04",
+        "source": "https://www.k2indoor.it/orario/orario.htm",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "18:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "18:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "18:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "18:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "18:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": []
+          }
+        ]
+      }
     },
     {
       "id": "it-gym-0025",
@@ -3563,8 +3721,8 @@
       "city": "Oratino",
       "region": "Molise",
       "address": "Contrada Fonte Nuova, Oratino (CB)",
-      "phone": null,
-      "email": null,
+      "phone": "+393917514288",
+      "email": "morgiaclimbing@gmail.com",
       "sources": [
         "https://morgiaclimbing.it/",
         "https://bandi.sportesalute.eu/api/static/notices/692eae41e9a2875bcd41f251/attachments/Voucher%20sportivi%20-%20Regione%20Molise_Elenco%20corsi.pdf",
@@ -3578,7 +3736,67 @@
       "height": null,
       "position": null,
       "media": [],
-      "verifiedOn": "2026-12-03"
+      "verifiedOn": "2026-12-04",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-04",
+        "source": "https://morgiaclimbing.it/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": []
+          },
+          {
+            "day": "sun",
+            "intervals": []
+          }
+        ]
+      }
     },
     {
       "id": "it-gym-0030",
@@ -9331,10 +9549,11 @@
       "city": "Sassari",
       "region": "Sardegna",
       "address": "Predda Niedda, Strada 6 n. 13, 07100 Sassari",
-      "phone": null,
+      "phone": "+393396330515",
       "email": null,
       "sources": [
-        "https://www.rockmadness.it/"
+        "https://www.rockmadness.it/",
+        "https://www.rockmadness.it/dove.html"
       ],
       "disciplines": [
         "lead",
@@ -9348,7 +9567,7 @@
       },
       "position": null,
       "media": [],
-      "verifiedOn": "2026-12-03"
+      "verifiedOn": "2026-12-04"
     },
     {
       "id": "it-gym-0077",
@@ -11862,7 +12081,7 @@
       "name": "Vertical Climbing Center",
       "city": "Siracusa",
       "region": "Sicilia",
-      "address": "Via Padova 22, Siracusa",
+      "address": "Via Padova 22, 96100 Siracusa (SR)",
       "phone": "+393407308976",
       "email": "info@verticalclimbingcenter.it",
       "sources": [
@@ -11898,7 +12117,7 @@
           "reuseAllowed": true
         }
       ],
-      "verifiedOn": "2026-12-03"
+      "verifiedOn": "2026-12-04"
     },
     {
       "id": "it-gym-0100",
@@ -18500,7 +18719,32 @@
           "reuseAllowed": true
         }
       ],
-      "verifiedOn": "2026-12-03"
+      "verifiedOn": "2026-12-04",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-04",
+        "source": "https://www.orizzontiverticali.it/modulistica/",
+        "week": [
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "20:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "20:00",
+                "closes": "22:00"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "it-gym-0178",
@@ -20042,13 +20286,14 @@
       "name": "We Climb · Yuki Club",
       "city": "Ascoli Piceno",
       "region": "Marche",
-      "address": "Via delle Azalee 5",
+      "address": "Via delle Azalee 5, 63100 Ascoli Piceno (AP)",
       "phone": "+390736341341",
-      "email": null,
+      "email": "palestrayukiclub@gmail.com",
       "sources": [
         "https://palestrayukiclub.com/sfida-la-gravita-arrampicata-alla-palestra-yuki-club/",
         "https://palestrayukiclub.com/raggiungici/",
-        "https://www.cronachepicene.it/2018/10/31/arrampicata-per-tutti-con-lassociazione-we-climb/74423/"
+        "https://www.cronachepicene.it/2018/10/31/arrampicata-per-tutti-con-lassociazione-we-climb/74423/",
+        "https://palestrayukiclub.com/pilates-power-yoga-e-ginnastica-posturale-alla-palestra-yuki-club/"
       ],
       "disciplines": [
         "climbing"
@@ -20101,7 +20346,7 @@
           "reuseAllowed": true
         }
       ],
-      "verifiedOn": "2026-12-03"
+      "verifiedOn": "2026-12-04"
     },
     {
       "id": "it-gym-0197",
@@ -21092,7 +21337,7 @@
       "name": "Monky Project",
       "city": "Palermo",
       "region": "Sicilia",
-      "address": "Via Marinai Alliata 2",
+      "address": "Via Marinai Alliata 2, 90140 Palermo",
       "phone": "+393715674059",
       "email": "monkyprojectpalermo@gmail.com",
       "sources": [
@@ -21139,7 +21384,7 @@
           "reuseAllowed": true
         }
       ],
-      "verifiedOn": "2026-12-03",
+      "verifiedOn": "2026-12-04",
       "admissionPrices": {
         "currency": "EUR",
         "checkedOn": "2026-12-03",
@@ -21620,9 +21865,9 @@
       "name": "MAD Factory · Boulder",
       "city": "Pellezzano",
       "region": "Campania",
-      "address": "Via Carlo De Iuliis 1",
+      "address": "Via Carlo De Iuliis 1, 84080 Pellezzano (SA)",
       "phone": "+393281578520",
-      "email": null,
+      "email": "info@mad-factory.it",
       "sources": [
         "https://mad-factory.it/services/",
         "https://mad-factory.it/",
@@ -21657,7 +21902,84 @@
           "reuseAllowed": true
         }
       ],
-      "verifiedOn": "2026-12-03"
+      "verifiedOn": "2026-12-04",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-04",
+        "source": "https://mad-factory.it/services/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "09:30",
+                "closes": "13:30"
+              },
+              {
+                "opens": "16:00",
+                "closes": "21:30"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "09:30",
+                "closes": "21:30"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "09:30",
+                "closes": "13:30"
+              },
+              {
+                "opens": "16:00",
+                "closes": "21:30"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "09:30",
+                "closes": "21:30"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "09:30",
+                "closes": "13:30"
+              },
+              {
+                "opens": "16:00",
+                "closes": "21:30"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "09:30",
+                "closes": "13:30"
+              },
+              {
+                "opens": "15:30",
+                "closes": "19:30"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "it-gym-0218",
@@ -21844,7 +22166,7 @@
       "name": "BrazzCenter",
       "city": "Montegiorgio",
       "region": "Marche",
-      "address": "Via Ugolino 54",
+      "address": "Via Ugolino 54, 63833 Montegiorgio (FM)",
       "phone": null,
       "email": null,
       "sources": [
@@ -21925,7 +22247,42 @@
           "reuseAllowed": true
         }
       ],
-      "verifiedOn": "2026-12-03"
+      "verifiedOn": "2026-12-04",
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-04",
+        "source": "https://brazzcenter.com/",
+        "options": [
+          {
+            "type": "single",
+            "label": "Ingresso giornaliero boulder",
+            "amountCents": 1200
+          },
+          {
+            "type": "reduced",
+            "label": "Ingresso giornaliero ridotto",
+            "amountCents": 1000,
+            "notes": "Under 20 e studenti under 25."
+          },
+          {
+            "type": "multi-entry",
+            "label": "Carnet 10 ingressi",
+            "amountCents": 10000,
+            "notes": "Validità: un anno."
+          },
+          {
+            "type": "subscription",
+            "label": "Abbonamento annuale",
+            "amountCents": 62000
+          },
+          {
+            "type": "subscription",
+            "label": "Abbonamento annuale ridotto",
+            "amountCents": 55000,
+            "notes": "Under 20 e studenti under 25."
+          }
+        ]
+      }
     },
     {
       "id": "it-gym-0223",
