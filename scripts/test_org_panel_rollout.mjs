@@ -47,3 +47,16 @@ test('Pages passes a separate versioned Media resolution to Vite',()=>{
   assert.equal(decideMedia({enabled:true},'true',config,'true'),config.enabled);
   assert.ok(typeof config.enabled==='boolean');
 });
+
+test('dossier workspace keeps a separate versioned setting, alongside the budget and Media gates',()=>{
+  const workflow=readFileSync(new URL('../.github/workflows/deploy.yml',import.meta.url),'utf8');
+  assert.match(workflow,/CIMABECCO_ORG_DOSSIER_MANAGEMENT_REPOSITORY_FLAG: \$\{\{ vars\.CIMABECCO_ORG_DOSSIER_MANAGEMENT_ENABLED \}\}/);
+  assert.match(workflow,/resolve_org_panel_rollout\.mjs --dossier-management/);
+  assert.match(workflow,/npm run build[\s\S]*VITE_ORG_DOSSIER_MANAGEMENT_ENABLED: \$\{\{ steps\.editorial\.outputs\.dossier_management_enabled \}\}/);
+  assert.equal(workflow.match(/^ *VITE_ORG_DOSSIER_MANAGEMENT_ENABLED:/gm)?.length,1);
+  assert.match(workflow,/check_pages_artifact_budget\.mjs dist[\s\S]*actions\/upload-pages-artifact/);
+  const config=JSON.parse(readFileSync(new URL('../config/organization-dossier-management-release.json',import.meta.url),'utf8'));
+  assert.equal(decide(config, 'true'), config.enabled);
+  assert.equal(decide(config, 'false'), false);
+  assert.equal(decide({enabled:false}, 'true'),false);
+});

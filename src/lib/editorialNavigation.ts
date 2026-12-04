@@ -26,3 +26,8 @@ export function editorialDossierHref(target:Target):string|null {
      !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(target.slug)||target.slug.length>160) return null;
   return BASE+(target.kind==='gym'?'palestre/':'sezioni-cai/')+target.slug+'/';
 }
+
+export const DOSSIER_MANAGEMENT_ENABLED=import.meta.env.VITE_ORG_DOSSIER_MANAGEMENT_ENABLED==='true';
+export function dossierManagementHref(scope:ClaimScope):string {
+  return BASE+'gestione/?'+new URLSearchParams({tipo:scope.kind,scheda:scope.atlasId});
+}
