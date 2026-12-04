@@ -316,8 +316,11 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
 
     // Same controller on a direct dossier and on the north-up public index.
     await page.goto('/rifugi/abate-carestia-antonio-cai-921200206/');
-    await expect(page.locator('.cb-atlas-map-wrap[data-presentation="detail"]')).toBeVisible();
-    await sat.click();
+    const dossierMap=page.locator('.cb-atlas-map-wrap[data-presentation="detail"]');
+    await expect(dossierMap).toBeVisible();
+    const dossierOptions=dossierMap.locator('.cb-map-layer-switches');
+    await dossierOptions.getByText('Opzioni',{exact:true}).click();
+    await dossierOptions.getByRole('button',{name:'Vista satellitare',exact:true}).click();
     await expect.poll(snapshot,{timeout:22_000}).toMatchObject({terrain:true,layers:{
       'context-city':'none','context-roads':'none','cb-satellite-base':'visible',
       'cb-atlas-natural-pins':'visible',
