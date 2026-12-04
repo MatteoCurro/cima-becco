@@ -1,0 +1,109 @@
+name: One-shot organization board on isolated GoTrue/PostgREST
+on:
+  push:
+    branches: ['test/cima-board-native-once']
+    paths: ['.github/workflows/test-cima-board-native-once.yml']
+permissions:
+  contents: read
+jobs:
+  verify-board:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 17
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Static preflight and pinned input validation
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 7c29e0680da169b76c75edf3964ab75d9d670978
+          node --check tests/fixtures/organization-board-native-once.mjs
+      - name: Start isolated Auth and REST and seed synthetic users
+        run: |
+          set -euo pipefail
+          umask 077
+          stage="$RUNNER_TEMP/cima-board-native-once"
+          mkdir -p "$stage"
+          npx --yes supabase@2.98.2 init --workdir "$stage"
+          python - "$stage/supabase/config.toml" <<'PY'
+          import sys
+          import tomllib
+          from pathlib import Path
+
+          file = Path(sys.argv[1])
+          lines = file.read_text().splitlines()
+          assert sum(line.startswith('project_id = ') for line in lines) == 1
+          configured = '\n'.join('project_id = "cima-board-native-once"' if line.startswith('project_id = ') else line for line in lines) + '\n'
+          before, email = configured.split('[auth.email]', 1)
+          section, after = email.split('\n[', 1)
+          configured = before + '[auth.email]' + section.replace('enable_confirmations = false', 'enable_confirmations = true') + '\n[' + after
+          for port in (54320, 54321, 54322):
+              configured = configured.replace(f' = {port}\n', f' = {port + 1010}\n')
+          checked = tomllib.loads(configured)
+          assert checked['project_id'] == 'cima-board-native-once'
+          assert checked['api']['port'] == 55331
+          assert checked['db']['port'] == 55332 and checked['db']['shadow_port'] == 55330
+          assert checked['auth']['email']['enable_confirmations'] is True
+          file.write_text(configured)
+          PY
+          dest="$stage/supabase/migrations"
+          mkdir -p "$dest"
+          for name in \
+            20261203210559_cima_admin_directory_v1 \
+            20261203210600_cima_org_access_v1 \
+            20261203210700_cima_cms_editorial_v1 \
+            20261204133000_cima_gym_gallery_presentation_v1 \
+            20261204154000_cima_org_description_proposals_v1 \
+            20261204172000_cima_org_private_board_v1 \
+            20261204174500_cima_org_private_board_revisions_v1 \
+            20261204181000_cima_org_board_publication_v1; do
+            cp "supabase/migrations/$name.sql" "$dest/"
+          done
+          npx --yes supabase@2.98.2 start --workdir "$stage" -x realtime,storage-api,imgproxy,studio,mailpit,postgres-meta,edge-runtime,logflare,vector,supavisor >"$stage/start.log" 2>&1 || { tail -n 25 "$stage/start.log"; exit 1; }
+          npx --yes supabase@2.98.2 status --workdir "$stage" -o env >"$stage/local.env"
+          . "$stage/local.env"
+          test "$API_URL" = 'http://127.0.0.1:55331'
+          test -n "$ANON_KEY" && test -n "$SERVICE_ROLE_KEY"
+          echo "::add-mask::$ANON_KEY"
+          echo "::add-mask::$SERVICE_ROLE_KEY"
+          export BOARD_NATIVE_FIXTURE="$stage/identities.json" BOARD_NATIVE_ANON_KEY="$ANON_KEY"
+          export BOARD_NATIVE_SERVICE_KEY="$SERVICE_ROLE_KEY" BOARD_NATIVE_DB=supabase_db_cima-board-native-once
+          node tests/fixtures/organization-board-native-once.mjs --seed
+          echo "BOARD_NATIVE_ANON_KEY=$ANON_KEY" >> "$GITHUB_ENV"
+      - name: Build exact board candidate with loopback URL
+        env:
+          VITE_SITE_URL: 'http://127.0.0.1:5488'
+          VITE_SUPABASE_URL: 'http://127.0.0.1:55331'
+          VITE_COMMUNITY_ACCOUNTS_ENABLED: 'true'
+          VITE_EDITORIAL_ADMIN_ENABLED: 'true'
+          VITE_ORG_PRIVATE_BOARD_ENABLED: 'true'
+          VITE_ORG_BOARD_PUBLICATION_ENABLED: 'true'
+        run: VITE_SUPABASE_KEY="$BOARD_NATIVE_ANON_KEY" node_modules/.bin/vite build
+      - name: Verify native GoTrue and PostgREST from Chromium
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/cima-board-native-once"
+          node_modules/.bin/vite preview --host 127.0.0.1 --port 5488 --strictPort >"$stage/preview.log" 2>&1 &
+          preview=$!
+          trap 'kill "$preview" 2>/dev/null || true' EXIT
+          for n in {1..20}; do curl -fsS http://127.0.0.1:5488/ >/dev/null 2>&1 && break; sleep .4; done
+          curl -fsS http://127.0.0.1:5488/ >/dev/null
+          docker run --rm --network host --ipc=host -v "$GITHUB_WORKSPACE:/repo:ro" -w /repo \
+            -v "$stage/identities.json:/tmp/board-identities.json:ro" \
+            -e BOARD_NATIVE_FIXTURE=/tmp/board-identities.json -e BOARD_NATIVE_ANON_KEY \
+            mcr.microsoft.com/playwright:v1.63.0-noble node tests/fixtures/organization-board-native-once.mjs
+      - name: Remove disposable database and synthetic credentials
+        if: always()
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/cima-board-native-once"
+          trap 'rm -rf -- "$stage"' EXIT
+          if [ -f "$stage/supabase/config.toml" ]; then
+            npx --yes supabase@2.98.2 stop --no-backup --workdir "$stage"
+          fi
