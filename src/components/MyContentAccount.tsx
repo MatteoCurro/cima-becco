@@ -1,0 +1,65 @@
+import {useEffect,useState} from 'react';
+import {accountHref,useHash} from '../lib/accountRoute';
+import {dossierManagementHref,DOSSIER_MANAGEMENT_ENABLED} from '../lib/editorialNavigation';
+import {readMyAssignments,type MyAssignmentsLoad,type MyAssignmentsPage} from '../lib/myContentAssignments';
+import './MyContentAccount.css';
+
+const BASE=import.meta.env.BASE_URL;
+const ASSIGNMENTS='#account/assegnazioni';
+const CONTRIBUTIONS='#account/contributi';
+
+export function myContentView(hash:string) {
+  return hash===ASSIGNMENTS?'assignments':hash===CONTRIBUTIONS?'contributions':'overview';
+}
+
+export function MyContentAccountNav(){
+  const hash=useHash();
+  const links=[
+    [accountHref.routes,'Panoramica'],[ASSIGNMENTS,'Schede assegnate'],[CONTRIBUTIONS,'Proposte e contributi'],
+    [accountHref.saved('places'),'Luoghi salvati'],[accountHref.stats(),'Statistiche'],
+  ] as const;
+  return <nav className="cb-my-content__nav" aria-label="I miei contenuti">
+    {links.map(([href,label])=><a key={href} href={href}
+      aria-current={(hash===href || (href===accountHref.routes && hash==='#uploads') ||
+        (href===accountHref.saved('places') && hash===accountHref.saved()) ||
+        (href===accountHref.stats() && hash==='#account/stats/routes'))?'page':undefined}>{label}</a>)}
+  </nav>;
+}
+
+type ReadState={status:'loading'|'unavailable'}|{status:'ready';value:MyAssignmentsPage};
+export function MyContentAssignments({accountId,load=readMyAssignments,managementEnabled=DOSSIER_MANAGEMENT_ENABLED}:{accountId:string;load?:MyAssignmentsLoad;managementEnabled?:boolean}) {
+  const [page,setPage]=useState(0);
+  const [retry,setRetry]=useState(0);
+  const [result,setResult]=useState<ReadState>({status:'loading'});
+  useEffect(()=>{
+    const c=new AbortController();
+    void load(accountId,page,c.signal).then(value=>{
+      if(!c.signal.aborted)setResult({status:'ready',value});
+    }).catch(()=>{
+      if(!c.signal.aborted)setResult({status:'unavailable'});
+    });
+    return()=>c.abort();
+  },[accountId,load,page,retry]);
+  const changePage=(next:number)=>{setResult({status:'loading'});setPage(next);};
+  if(result.status==='loading')return <p role="status">Verifica delle schede assegnate…</p>;
+  if(result.status==='unavailable')return <p role="alert">Schede assegnate non disponibili.{' '}
+    <button type="button" onClick={()=>{setResult({status:'loading'});setRetry(v=>v+1);}}>Riprova</button></p>;
+  if(result.status!=='ready')return null;
+  const {items,hasNext}=result.value;
+  return <>
+    <h2 className="ac-h2">Schede assegnate</h2>
+    <p>Queste schede sono affidate al tuo account. Le proposte e le bozze della singola scheda si gestiscono dal relativo editor, se disponibile.</p>
+    {!items.length&&<p>Nessun incarico attivo in questa pagina.</p>}
+    <ul className="cb-my-content__assignments">{items.map(row=><li key={row.id}>
+      <a href={BASE+(row.kind==='gym'?'palestre/':'sezioni-cai/')+row.slug+'/'}>{row.displayName}</a>{' '}
+      <small>{row.role==='manager'?'Gestore':'Redattore'} · {row.kind==='gym'?'Palestra':'CAI'}</small>
+      {managementEnabled&&<a className="ac-btn soft" href={dossierManagementHref(row)}
+        aria-label={'Gestisci scheda: '+row.displayName}>Gestisci scheda</a>}
+    </li>)}</ul>
+    {(page>0||hasNext)&&<nav aria-label="Pagine delle schede assegnate">
+      <button type="button" disabled={!page} onClick={()=>changePage(page-1)}>Precedente</button>
+      <span>Pagina {page+1}</span>
+      <button type="button" disabled={!hasNext} onClick={()=>changePage(page+1)}>Successiva</button>
+    </nav>}
+  </>;
+}
