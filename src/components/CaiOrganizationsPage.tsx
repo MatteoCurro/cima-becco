@@ -1,3 +1,4 @@
+import { OrganizationBoardDossierSlot } from './OrganizationBoardDossierSlot';
 import { lazy, Suspense } from 'react';
 import { usePublishedDescription } from '../lib/descriptionPublication';
 import { AtlasIcon } from './AtlasIcon';
@@ -211,6 +212,7 @@ function ProfileV1({ organization }: { organization: CaiOrganization }) {
         <a key={link.url + link.name} href={link.url} rel="noopener noreferrer" target="_blank">{link.name} <AtlasIcon name="arrow-up-right" size={14}/></a>)}</div>
       <p>La data di una notizia non certifica l'apertura delle iscrizioni o lo svolgimento di un evento.</p>
       {OrganizationClaimRequest && <Suspense fallback={null}><OrganizationClaimRequest kind="cai" atlasId={organization.organizationId}/></Suspense>}
+      {(organization.quality.gate==='G1'||organization.quality.gate==='G2') && <OrganizationBoardDossierSlot kind="cai" atlasId={organization.organizationId}/>}
     </>}
   />;
 }
@@ -274,6 +276,7 @@ function Profile({ organization }: { organization: CaiOrganization }) {
       {organization.history && <p>{organization.history}</p>}
     </section>}
     {OrganizationClaimRequest && <Suspense fallback={null}><OrganizationClaimRequest kind="cai" atlasId={organization.organizationId}/></Suspense>}
+      {(organization.quality.gate==='G1'||organization.quality.gate==='G2') && <OrganizationBoardDossierSlot kind="cai" atlasId={organization.organizationId}/>}
     <Board organization={organization}/>
     {photographs.length > 0 && <section className="cb-detail-group cb-location-section">
       <DetailSectionHeading kicker="ARCHIVIO VISIVO" title="FOTOGRAFIE DOCUMENTATE."/>

@@ -1,0 +1,18 @@
+# Prima integrazione privata della bacheca, spenta per default
+
+Base `bf5c964a4b784a1c4f3f761252b6f053fad990fe` include il pannello #346 (`4fc9d64`). Questo ramo non cambia il pannello o i suoi flag. Il form riprende [#345](https://github.com/MatteoCurro/cima-becco/pull/345) e i campi di [#343](https://github.com/MatteoCurro/cima-becco/pull/343), con slot lazy nei dossier canonici palestra e CAI G1/G2. Non compare negli indici, nei G0 o nel feed ufficiale CAI. Il flag separato `VITE_ORG_PRIVATE_BOARD_ENABLED` **non è configurato** e, anche in locale, richiede account abilitati e assegnazione verificata dal server. Se schema/permessi non rispondono, il form non si apre.
+
+## Unica migrazione, nessun accesso generalizzato
+
+La migrazione `20261204172000_cima_org_private_board_v1.sql` estrae solo post e sessioni dal concetto [#271](https://github.com/MatteoCurro/cima-becco/pull/271), non da applicare in parallelo. Nessun profilo, feed, URL foto, indice pubblico, grant in lettura o RPC di pubblicazione legacy. Le tabelle stanno nello schema non esposto `cima_cms_private` con RLS attiva e senza lettura/scrittura diretta per account applicativi. L'unico stato ora ammesso è `draft`; eventuale pubblicazione dovrà avere una proiezione separata e una transizione editoriale esplicita, non un flag su questo modulo.
+
+Una capacità restituisce solo l'incarico attivo del chiamante sul target esatto, usando la verifica esistente `description_assignment` (manager/editor, email confermata, non anonimo, target attivo, incarico valido; nessun bypass amministratore). La RPC atomica blocca il target, ricontrolla l'incarico atteso e scrive post e sessioni insieme. Lo stesso tentativo nello stesso incarico, target e con identico payload restituisce il medesimo ID anche dopo una risposta persa. Payload diverso o incarico sostituito: `PT409`, senza nuova scrittura; incarico revocato: accesso negato anche per il replay. Il tentativo vive nella scheda del form, non è un archivio di bozze o tentativi. Una sessione invalida non lascia un post orfano.
+
+Testi semplici; luogo e corso strutturati, prezzo EUR e posti facoltativi (`null` ≠ `0`), da una a sei sessioni Europe/Rome per corso. Niente selezione foto nella UI pilota, storage o upload. Un'eventuale immagine accettata dalla RPC è soltanto un ID attivo dell'inventario già approvato **della propria palestra**, con controllo dopo l'ACL; nessun ID foto CAI, URL, o diritto implicito di riuso futuro.
+
+## Unica prova locale mirata
+
+- Build completa con pannello esistente attivo e **solo** il nuovo flag off; aprire i due dossier reali da `vite preview --port 5496`.
+- Stesso checkout con il nuovo flag acceso nel solo server Vite locale (`--port 5495`), Supabase impostato in entrambi su `http://fixture.localhost:5412` con chiave sintetica, `VITE_COMMUNITY_ACCOUNTS_ENABLED=true` e `VITE_EDITORIAL_ADMIN_ENABLED=true`. Nessun SDK puntato al servizio reale.
+- Con dipendenze di progetto, Chromium già disponibile e PGlite 0.3.15 in una cartella temporanea: `BOARD_QA_PGLITE=/percorso/assoluto/pglite/dist/index.js node tests/fixtures/organization-board-integrated.mjs`. `BOARD_QA_CHROMIUM` può indicare il Chromium locale.
+- Il test verifica i veri permalink CAI/palestre, gate OFF/ignoto, altro target, indice e G0, scrittura privata, retry su risposta persa, rifiuto cross-scope e dopo revoca, rollback della sessione non valida, assenza di accesso diretto e di pubblicazione. Browser reale; Auth/trasporto simulati, SQL effettivo in memoria. Non è GoTrue/PostgREST reale, non è convalida di una proiezione pubblica. Prima di attivare serve il collaudo con quelle interfacce e la decisione separata su media e pubblicazione.
