@@ -7,3 +7,7 @@ Il link porta allo stesso editor separato di prima, ad esempio `/amministrazione
 Il link non è una barriera di sicurezza: il pannello rivalida il ruolo e le RPC mantengono le protezioni server già esistenti. Nessuna UI di editor inline; «Gestisci scheda» per assegnatario, proposte e altro lavoro sulla bacheca sono tranche distinte. Nessun aggiornamento SQL, permessi, flag o rilascio.
 
 Test integrati locali con dataset reali e API isolate: King Rock + CAI Cuneo, navigazione indietro/avanti, anon/index senza gate, admin negato senza caricamento di target o editor, deep link malformati e target assenti. Riproduzione: `npx vitest run src/components/ContextualEditorialAdminLink.test.tsx src/components/EditorialGalleryIntegration.test.tsx src/components/OrganizationEditorialCms.test.tsx`.
+
+## Collaudo di rilascio
+
+Da ospite, aprire `/palestre/king-rock-verona/` e `/sezioni-cai/cai-cuneo/`: i canonical restano invariati e nessuna delle due schede deve mostrare il comando. Un operatore già autorizzato può invece aprire «Modifica in amministrazione», confrontare il nome della scheda e tornare con «Visualizza scheda». Non serve modificare o pubblicare una descrizione per provare la navigazione. Il collaudo con identità sintetica è quello locale sopra; non usare un account reale per il collaudo automatizzato.
