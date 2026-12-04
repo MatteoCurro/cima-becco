@@ -1,6 +1,6 @@
 {
   "schemaVersion": "cai-organizations-g1-g2-v1",
-  "generatedAt": "2026-12-03T16:54:19+00:00",
+  "generatedAt": "2026-12-04T15:08:51+00:00",
   "releaseChannel": "CAI_ORGANIZATIONS_G1_G2",
   "isPublished": true,
   "releaseAudit": {
@@ -14,7 +14,11 @@
     "officeMapPointsApproved": 0,
     "existingG2ContentPreserved": true,
     "unverifiedFacilityRelationsExcluded": true,
-    "nationalDirectoryIsNotFullyPublished": true
+    "nationalDirectoryIsNotFullyPublished": true,
+    "sourceVerifiedFeedsIncluded": 28,
+    "newOfficialFeedArticlesAdded": 3,
+    "officialFeedArticlesEverAdded": 3,
+    "feedItemsRemainAnnouncementsNotCalendarEvents": true
   },
   "entities": [
     {
@@ -12209,6 +12213,23 @@
       ],
       "boardItems": [
         {
+          "id": "board:org:cai:sezione:9220004:e0120df6d57087d871049eef",
+          "organizerOrganizationId": "org:cai:sezione:9220004",
+          "category": "news",
+          "title": "Domenica 13 dicembre: 82° anniversario di Antonio Giuriolo sull’Appennino bolognese",
+          "sourceUrl": "https://organizzazione.cai.it/sez-vicenza/2026/12/82-anniversario-di-antonio-giuriolo-a-lizzano/",
+          "publishedAt": "2026-12-03T23:44:01+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-12-04T15:06:15+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null,
+          "sourceMethod": "official_feed_metadata"
+        },
+        {
           "id": "board:org:cai:sezione:9220004:2ffa2f94e6715c301b60994b",
           "organizerOrganizationId": "org:cai:sezione:9220004",
           "category": "news",
@@ -17034,6 +17055,23 @@
         }
       ],
       "boardItems": [
+        {
+          "id": "board:org:cai:sezione:9222006:1f4d69407bdc6853ca68822a",
+          "organizerOrganizationId": "org:cai:sezione:9222006",
+          "category": "news",
+          "title": "Campagna Tesseramento 2027",
+          "sourceUrl": "https://caipordenone.it/2026/12/03/campagna-tesseramento-2027-2/",
+          "publishedAt": "2026-12-03T16:52:16+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-12-04T15:05:49+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null,
+          "sourceMethod": "official_feed_metadata"
+        },
         {
           "id": "board:org:cai:sezione:9222006:0517c9c4fc9a4c9cbec870e3",
           "organizerOrganizationId": "org:cai:sezione:9222006",
@@ -22450,6 +22488,23 @@
           "startsAt": null,
           "endsAt": null,
           "checkedAt": "2026-11-29T11:11:54+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null,
+          "sourceMethod": "official_feed_metadata"
+        },
+        {
+          "id": "board:org:cai:sezione:9230003:e93bbd126b163e24c8c7d8ad",
+          "organizerOrganizationId": "org:cai:sezione:9230003",
+          "category": "news",
+          "title": "ESCURSIONE TRA VECCHI E NUOVI SENTIERI CAI-Monti Martani-Gruppo Terre Alte",
+          "sourceUrl": "https://organizzazione.cai.it/sez-terni/2026/11/escursione-tra-vecchi-e-nuovi-sentieri-cai-monti-martani-gruppo-terre-alte/",
+          "publishedAt": "2026-11-15T13:51:40+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-12-04T15:06:28+00:00",
           "status": "source_reported_unverified_current",
           "shortSummary": null,
           "heroMedia": null,
