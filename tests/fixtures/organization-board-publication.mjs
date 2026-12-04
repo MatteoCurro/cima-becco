@@ -115,6 +115,11 @@ try{
    '20261204154000_cima_org_description_proposals_v1','20261204172000_cima_org_private_board_v1','20261204174500_cima_org_private_board_revisions_v1',
    '20261204181000_cima_org_board_publication_v1'])
   await db.exec(await readFile('supabase/migrations/'+m+'.sql','utf8'));
+ const operations=name=>readFile('supabase/operations/org_board_'+name+'.sql','utf8').then(sql=>db.exec(sql));
+ const boardPermit=async()=>(await q("select has_function_privilege('authenticated','public.cima_org_board_draft_assignment(text,text)','execute') as allowed"))[0].allowed;
+ assert.equal(await boardPermit(),false);
+ await operations('private_open');
+ assert.equal(await boardPermit(),true);
  for(const id of [gym.owner,cai.owner,editor,admin])await q('insert into auth.users(id,email,email_confirmed_at) values($1,$2,now())',[id,id+'@example.test']);
  await q('insert into public.cima_admins(user_id) values($1)',[admin]);
  for(const x of [gym,cai,{kind:'cai',id:g0.organizationId,owner:cai.owner}]){
@@ -210,7 +215,7 @@ try{
  assert.equal((await state(gym.owner,gymDraft)).enabled,false);
  assert.equal(await p.getByRole('button',{name:'Pubblica',exact:true}).count(),0);
  await unauthorized(change(gym.owner,publishArgs));
- await q('update cima_cms_private.org_board_publication_settings set enabled=true');
+ await operations('public_open');
  await p.reload();
  await resume(p,'Corso privato atomico');
  assert.deepEqual(await readPublic(gym),[]);  // Ready remains private.
@@ -317,6 +322,9 @@ try{
  assert.deepEqual(await readPublic(cai),[]);
  assert.equal((await q("select count(*)::int as n from cima_cms_private.org_board_publications where kind='cai'"))[0].n,1);
 
+ await operations('close');
+ assert.equal(await boardPermit(),false);
+ assert.deepEqual(await readPublic(gym),[]);
  assert.deepEqual(unexpected,[]);
  console.log('PASS gym and CAI real routes: double OFF, private ready, explicit snapshot/republication/withdrawal, hidden upon revocation; editor/admin/cross-target denied.');
 }finally{await browser?.close();await db.close();}

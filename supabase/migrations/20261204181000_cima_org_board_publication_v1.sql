@@ -189,7 +189,6 @@ $$;
 revoke all on function public.cima_org_board_publication_state(text,text,uuid,uuid),
   public.cima_org_set_board_publication(text,text,uuid,uuid,integer,integer,integer,text),
   public.cima_org_read_published_board(text,text) from public,anon,authenticated;
-grant execute on function public.cima_org_board_publication_state(text,text,uuid,uuid),
-  public.cima_org_set_board_publication(text,text,uuid,uuid,integer,integer,integer,text) to authenticated;
+-- Keep these Board RPCs sealed on installation. Open only through the reviewed rollout operation.
 grant execute on function public.cima_org_read_published_board(text,text) to anon,authenticated;
 commit;

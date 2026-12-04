@@ -257,8 +257,5 @@ revoke all on function public.cima_org_list_board_drafts(text,text,uuid,uuid),
   public.cima_org_get_board_draft(text,text,uuid,uuid),
   public.cima_org_update_board_draft(text,text,uuid,uuid,integer,uuid,jsonb,jsonb,boolean)
   from public,anon,authenticated;
-grant execute on function public.cima_org_list_board_drafts(text,text,uuid,uuid),
-  public.cima_org_get_board_draft(text,text,uuid,uuid),
-  public.cima_org_update_board_draft(text,text,uuid,uuid,integer,uuid,jsonb,jsonb,boolean)
-  to authenticated;
+-- Keep these Board RPCs sealed on installation. Open only through the reviewed rollout operation.
 commit;

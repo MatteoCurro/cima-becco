@@ -150,6 +150,5 @@ $$;
 
 revoke all on function public.cima_org_board_draft_assignment(text,text),
   public.cima_org_save_board_draft(text,text,uuid,uuid,jsonb,jsonb) from public,anon,authenticated;
-grant execute on function public.cima_org_board_draft_assignment(text,text),
-  public.cima_org_save_board_draft(text,text,uuid,uuid,jsonb,jsonb) to authenticated;
+-- Keep these Board RPCs sealed on installation. Open only through the reviewed rollout operation.
 commit;
