@@ -36,6 +36,20 @@ const MAPBOX_SAT_LAYER = 'cb-mapbox-satellite-base';
 const CONTOUR_SOURCE='cbv1-elevation-contours';
 const CONTOUR_LAYER='cbv1-contours';
 const CONTOUR_LABELS='cbv1-contour-labels';
+type Visibility='visible'|'none';
+type MountainBaseState={
+  mode:MountainBasemap;provider:MapTileProvider;
+  contextualLayers:Map<string,Visibility>;
+};
+const mountainBaseState=new WeakMap<MlMap,MountainBaseState>();
+function baseVisibility(map:MlMap,id:string,target:Visibility):void{
+  if(map.getLayer(id)&&(map.getLayoutProperty(id,'visibility')??'visible')!==target)
+    map.setLayoutProperty(id,'visibility',target);
+}
+function naturalBaseLayer(layer:ReturnType<MlMap['getStyle']>['layers'][number]):boolean {
+  return layer.type==='background'||(layer.type==='fill'&&
+    /^(landcover|water)$/.test(layer['source-layer']??''));
+}
 /** Mapbox Terrain v2: index contours appear at z9+, full detail at z12+. */
 
 export function preferredBasemap(): MountainBasemap {
@@ -48,6 +62,16 @@ export function preferredBasemap(): MountainBasemap {
 
 export function installMountainBasemap(map: MlMap, preferred: MountainBasemap = preferredBasemap(),
   provider:MapTileProvider=preferredTileProvider()): void {
+  // Capture before adding any Cima Becco layer. Editorial POIs, GPX, labels
+  // and controls are created later and must never be treated as basemap data.
+  if(!mountainBaseState.has(map)){
+    const contextualLayers=new Map<string,Visibility>();
+    for(const layer of map.getStyle().layers){
+      if(!naturalBaseLayer(layer))
+        contextualLayers.set(layer.id,layer.layout?.visibility==='none'?'none':'visible');
+    }
+    mountainBaseState.set(map,{mode:preferred,provider,contextualLayers});
+  }
   if (!map.getSource(TOPO_SOURCE)) {
     map.addSource(TOPO_SOURCE, {
       type: 'raster',
@@ -166,8 +190,8 @@ export function setMountainTerrain(map:MlMap,enabled:boolean):void {
     if(map.getTerrain())map.setTerrain(null);
     if(map.getSource(MOUNTAIN_DEM))map.removeSource(MOUNTAIN_DEM);
   };
-  if(!enabled){removeTerrain();return;}
-  if(map.getTerrain()?.source===MOUNTAIN_DEM)return;
+  if(!enabled){removeTerrain();applyMountainPresentation(map);return;}
+  if(map.getTerrain()?.source===MOUNTAIN_DEM){applyMountainPresentation(map);return;}
   try{
     if(!map.getSource(MOUNTAIN_DEM))map.addSource(MOUNTAIN_DEM,{
       type:'raster-dem',
@@ -180,35 +204,39 @@ export function setMountainTerrain(map:MlMap,enabled:boolean):void {
     console.warn('[terrain] DEM unavailable; continuing with 2D basemap',error);
     removeTerrain();
   }
+  applyMountainPresentation(map);
 }
 
 export function setMountainBasemap(map: MlMap, mode: MountainBasemap,
   provider: MapTileProvider = preferredTileProvider()): void {
-  if (!map.getLayer(TOPO_LAYER) || !map.getLayer(SAT_LAYER)) return;
-  const useMapbox = provider === 'mapbox' && hasMapboxTiles;
-  // CimaBecco V1: OpenFreeMap Positron (vector roads/labels)
-  // plus actual Terrain v2 contour lines; OpenTopoMap raster remains as the
-  // fallback when a public Terrain token is unavailable.
+  const state=mountainBaseState.get(map);
+  if(!state)return;
+  state.mode=mode;state.provider=provider;
+  applyMountainPresentation(map);
+  try { localStorage.setItem(STORAGE_KEY, mode); } catch { /* Preferenza facoltativa */ }
+}
+
+function applyMountainPresentation(map:MlMap):void{
+  const state=mountainBaseState.get(map);
+  if(!state||!map.getLayer(TOPO_LAYER)||!map.getLayer(SAT_LAYER))return;
+  const {mode,provider,contextualLayers}=state;
+  const topo=mode==='topo',useMapbox=provider==='mapbox'&&hasMapboxTiles;
+  const cleanSatellite=!topo&&Boolean(map.getTerrain());
   const v1=typeof document!=='undefined'&&
     document.documentElement.classList.contains('cb-cimabecco-v1');
   const lightTopo=v1&&hasMapboxTiles&&!useMapbox;
-  map.setLayoutProperty(TOPO_LAYER,'visibility',!useMapbox && mode==='topo'&&!lightTopo?'visible':'none');
-  map.setLayoutProperty(SAT_LAYER,'visibility',!useMapbox && mode==='satellite'?'visible':'none');
-  for (const reference of [ROADS_LAYER,LABELS_LAYER]) {
-    if(map.getLayer(reference))
-      map.setLayoutProperty(reference,'visibility',!useMapbox && mode==='satellite'?'visible':'none');
-  }
-  if(map.getLayer(MAPBOX_TOPO_LAYER))
-    map.setLayoutProperty(MAPBOX_TOPO_LAYER,'visibility',useMapbox && mode==='topo'?'visible':'none');
-  if(map.getLayer(MAPBOX_SAT_LAYER))
-    map.setLayoutProperty(MAPBOX_SAT_LAYER,'visibility',useMapbox && mode==='satellite'?'visible':'none');
-  // Contour elevations come only from the licensed Terrain v2 vector source.
-  // The new presentation stays opt-in; classic remains unchanged.
-  if(map.getLayer(CONTOUR_LAYER))
-    map.setLayoutProperty(CONTOUR_LAYER,'visibility',v1&&mode==='topo'?'visible':'none');
-  if(map.getLayer(CONTOUR_LABELS))
-    map.setLayoutProperty(CONTOUR_LABELS,'visibility',v1&&mode==='topo'?'visible':'none');
-  try { localStorage.setItem(STORAGE_KEY, mode); } catch { /* Preferenza facoltativa */ }
+  for(const [id,visibility] of contextualLayers)baseVisibility(map,id,cleanSatellite?'none':visibility);
+  // The text/roads in Satellite Streets are baked into the raster. 3D SAT
+  // uses the existing raw Esri imagery; Topo and 2D SAT retain their labels.
+  baseVisibility(map,TOPO_LAYER,!useMapbox&&topo&&!lightTopo?'visible':'none');
+  baseVisibility(map,SAT_LAYER,!topo&&(cleanSatellite||!useMapbox)?'visible':'none');
+  for(const id of [ROADS_LAYER,LABELS_LAYER])
+    baseVisibility(map,id,!cleanSatellite&&!useMapbox&&!topo?'visible':'none');
+  baseVisibility(map,MAPBOX_TOPO_LAYER,useMapbox&&topo?'visible':'none');
+  baseVisibility(map,MAPBOX_SAT_LAYER,!cleanSatellite&&useMapbox&&!topo?'visible':'none');
+  // Text and contour geometry are identical in 2D and 3D Topo.
+  baseVisibility(map,CONTOUR_LAYER,v1&&topo?'visible':'none');
+  baseVisibility(map,CONTOUR_LABELS,v1&&topo?'visible':'none');
 }
 
 /** Un unico selettore per atlante e planner: non ricarica MapLibre o i marker. */

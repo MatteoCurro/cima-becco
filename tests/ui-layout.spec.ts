@@ -93,18 +93,20 @@ test('trekking: scheda condivisa senza overflow',async({page})=>{
   }
 });
 
-test('permalink percorso: mappa e stage occupano la larghezza mobile', async ({page}) => {
-  await page.setViewportSize({width:390,height:844});
-  await page.goto('/route/osm-hiking-13956722/');
-  await expect(page.locator('.cbv1-dossier-shell')).toBeVisible();
-  for(const width of [320,375,390,430,730]) {
+// Keep independent mobile widths isolated: the heavy map can consume the
+// shared test budget on a slow browser shard before later widths are exercised.
+for(const width of [320,375,390,430,730]) {
+  test(`permalink percorso: mappa e stage occupano la larghezza mobile a ${width}px`, async ({page}) => {
+    await page.setViewportSize({width:390,height:844});
+    await page.goto('/route/osm-hiking-13956722/');
+    await expect(page.locator('.cbv1-dossier-shell')).toBeVisible();
     await page.setViewportSize({width,height:844});
     for(const selector of ['.cbv1-dossier-shell','#cb-route-map']) {
       const box=await page.locator(selector).boundingBox();
       expect(box?.width ?? 0).toBeGreaterThanOrEqual(width-2);
     }
-  }
-});
+  });
+}
 
 test('navbar: comando flottante coerente in home, cataloghi e permalink',async({page})=>{
   test.setTimeout(120000);
