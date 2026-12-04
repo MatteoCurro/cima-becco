@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useAuthUser } from '../lib/auth';
 import { boardDraftAssignment, EMPTY_BOARD_FORM, prepareBoardDraft, PRIVATE_ORG_BOARD_READY,
-  saveBoardDraft, type BoardForm, type BoardScope } from '../lib/privateOrganizationBoard';
+  getBoardDraft, listBoardDrafts, saveBoardDraft, updateBoardDraft,
+  type BoardDraftDetail, type BoardDraftRow, type BoardForm, type BoardScope } from '../lib/privateOrganizationBoard';
 import './organizationClaimRequest.css';
 import './organizationPrivateBoard.css';
 
@@ -16,45 +17,111 @@ function ScopedAccount(scope:BoardScope) {
 }
 function BoardEditor({kind,atlasId}:BoardScope) {
   const [assignment,setAssignment]=useState<string|null>(null);
+  const [rows,setRows]=useState<BoardDraftRow[]>([]);
+  const [next,setNext]=useState<string|null>(null);
+  const [page,setPage]=useState(0);
   const [opened,setOpened]=useState(false);
+  const [editing,setEditing]=useState<BoardDraftDetail|null>(null);
   const [form,setForm]=useState(EMPTY_BOARD_FORM);
   const [busy,setBusy]=useState(false);
   const [retry,setRetry]=useState(false);
+  const [stale,setStale]=useState(false);
   const [notice,setNotice]=useState<{type:'status'|'alert';value:string}|null>(null);
   const controller=useRef<AbortController|null>(null);
   const inFlight=useRef(false);
-  const attempt=useRef<{id:string;draft:ReturnType<typeof prepareBoardDraft>}|null>(null);
+  const attempt=useRef<{id:string;draft:ReturnType<typeof prepareBoardDraft>;forReview:boolean}|null>(null);
+
+  function showRows(value:BoardDraftRow[],pageIndex:number) {
+    setRows(value);
+    setNext(value.length===10 ? value.at(-1)?.id??null : null);
+    setPage(pageIndex);
+  }
   useEffect(()=>{
-    const next=new AbortController();
-    controller.current=next;
-    void boardDraftAssignment({kind,atlasId},next.signal).then(result=>{
-      if(!next.signal.aborted)setAssignment(result);
-    }).catch(()=>{ /* Unknown or unavailable stays closed. */ });
-    return ()=>{next.abort();controller.current=null;};
+    const nextController=new AbortController();
+    controller.current=nextController;
+    void (async()=>{
+      const granted=await boardDraftAssignment({kind,atlasId},nextController.signal);
+      if(!granted||nextController.signal.aborted)return;
+      const first=await listBoardDrafts({kind,atlasId},granted,null,nextController.signal);
+      if(nextController.signal.aborted||first.status!=='ok')return;
+      showRows(first.value,0);setAssignment(granted);
+    })().catch(()=>{ /* Unknown or unavailable stays closed. */ });
+    return ()=>{nextController.abort();controller.current=null;};
   },[kind,atlasId]);
 
+  function deny() {
+    setAssignment(null);setForm(EMPTY_BOARD_FORM);setEditing(null);setRows([]);
+    attempt.current=null;setRetry(false);setStale(false);
+    setNotice({type:'alert',value:'L’incarico non è più confermato per questa scheda.'});
+  }
   function change<K extends keyof BoardForm>(key:K,value:BoardForm[K]){
     setForm(prev=>({...prev,[key]:value}));
   }
 
+  async function loadPage(cursor:string|null,targetPage:number,keepNotice=false) {
+    const active=controller.current;
+    if(!assignment||!active||inFlight.current)return;
+    inFlight.current=true;setBusy(true);
+    if(!keepNotice)setNotice(null);
+    try{
+      const answer=await listBoardDrafts({kind,atlasId},assignment,cursor,active.signal);
+      if(active.signal.aborted)return;
+      if(answer.status==='ok')showRows(answer.value,targetPage);
+      else if(answer.status==='denied')deny();
+      else setNotice({type:'alert',value:'Non è stato possibile ricaricare le bozze.'});
+    }catch{if(!active.signal.aborted)setNotice({type:'alert',value:'Non è stato possibile ricaricare le bozze.'});}
+    finally{inFlight.current=false;if(!active.signal.aborted)setBusy(false);}
+  }
+  async function openExisting(id:string) {
+    const active=controller.current;
+    if(!assignment||!active||inFlight.current)return;
+    inFlight.current=true;setBusy(true);setNotice(null);
+    try{
+      const answer=await getBoardDraft({kind,atlasId},assignment,id,active.signal);
+      if(active.signal.aborted)return;
+      if(answer.status==='ok'){
+        setEditing(answer.value);setForm(answer.value.form);setOpened(true);setStale(false);setRetry(false);attempt.current=null;
+      }else if(answer.status==='denied')deny();
+      else setNotice({type:'alert',value:'Bozza non disponibile per questo incarico.'});
+    }catch{if(!active.signal.aborted)setNotice({type:'alert',value:'Bozza non disponibile per questo incarico.'});}
+    finally{inFlight.current=false;if(!active.signal.aborted)setBusy(false);}
+  }
   async function submit(event:FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const active=controller.current;
-    if(!assignment||!active||inFlight.current)return;
+    if(!assignment||!active||inFlight.current||stale)return;
     try{
-      if(!attempt.current)attempt.current={id:crypto.randomUUID(),draft:prepareBoardDraft(form)};
+      const button=(event.nativeEvent as SubmitEvent).submitter;
+      const forReview=Boolean(editing&&button instanceof HTMLButtonElement&&button.value==='review');
+      if(!attempt.current)attempt.current={id:crypto.randomUUID(),draft:prepareBoardDraft(form),forReview};
     }catch(error){setNotice({type:'alert',value:error instanceof Error?error.message:'Controlla i dati.'});return;}
     const current=attempt.current;
     inFlight.current=true;setBusy(true);setNotice(null);
+    let reload=false;
     try{
-      const answer=await saveBoardDraft({kind,atlasId},assignment,current.draft,current.id,active.signal);
+      const answer=editing ? await updateBoardDraft({kind,atlasId},assignment,editing,current.draft,current.id,current.forReview,active.signal)
+        : await saveBoardDraft({kind,atlasId},assignment,current.draft,current.id,active.signal);
       if(active.signal.aborted)return;
       if(answer.status==='saved') {
-        setNotice({type:'status',value:'Bozza privata salvata. Nulla è stato pubblicato.'});
-        setForm(EMPTY_BOARD_FORM);attempt.current=null;setRetry(false);setOpened(false);
-      }else if(answer.status==='denied'||answer.status==='stale'){
-        setAssignment(null);
-        setNotice({type:'alert',value:'L’incarico non è più confermato per questa scheda. Nessun nuovo salvataggio.'});
+        setNotice({type:'status',value:current.forReview
+          ? 'Pronta per verifica interna. Nessun invio o pubblicazione.'
+          : 'Bozza privata salvata. Nulla è stato pubblicato.'});
+        attempt.current=null;setRetry(false);
+        if(editing&&'revision' in answer&&typeof answer.revision==='number') {
+          const updated={...editing,form,revision:answer.revision,reviewReady:current.forReview};
+          setEditing(updated);
+          setRows(previous=>previous.map(row=>row.id===updated.id
+            ? {...row,title:form.title.trim(),revision:updated.revision,reviewReady:updated.reviewReady}:row));
+        }else{
+          setForm(EMPTY_BOARD_FORM);setOpened(false);reload=true;
+        }
+      }else if(answer.status==='denied')deny();
+      else if(answer.status==='stale'){
+        setStale(true);setRetry(false);
+        setNotice({type:'alert',value:editing
+          ? 'La versione è cambiata. Il tuo testo resta nel modulo finché non scegli di caricare la versione corrente.'
+          : 'L’incarico è cambiato. Riapri la bacheca per verificare l’accesso.'});
+        if(!editing)setAssignment(null);
       }else if(answer.status==='invalid'){
         attempt.current=null;setRetry(false);
         setNotice({type:'alert',value:'Bozza rifiutata. Verifica i dati e le sessioni; il testo resta nel modulo.'});
@@ -64,12 +131,13 @@ function BoardEditor({kind,atlasId}:BoardScope) {
       }
     }catch{
       if(!active.signal.aborted){
-        setRetry(true);setNotice({type:'alert',value:'Salvataggio non confermato. Riprova: useremo lo stesso tentativo senza duplicarla.'});
+        setRetry(true);setNotice({type:'alert',value:'Salvataggio non confermato. Riprova sullo stesso tentativo, senza duplicarla.'});
       }
     }finally{
       inFlight.current=false;
       if(!active.signal.aborted)setBusy(false);
     }
+    if(reload&&!active.signal.aborted)await loadPage(null,0,true);
   }
 
   if(!assignment)return notice?<p role={notice.type}>{notice.value}</p>:null;
@@ -77,9 +145,22 @@ function BoardEditor({kind,atlasId}:BoardScope) {
     <h3>Bozze della bacheca</h3>
     <p>Prepara una notizia o un corso per questa organizzazione. Le bozze non compaiono sul sito.</p>
     {notice&&<p role={notice.type}>{notice.value}</p>}
-    {!opened?<button className="btn btn-light" type="button" onClick={()=>{setOpened(true);setNotice(null);}}>Nuova bozza</button>:<form onSubmit={submit} aria-busy={busy}>
+    {!opened?<div>
+      <h4>Le mie bozze</h4>
+      {!rows.length&&<p>{page?'Nessun’altra bozza.':'Non ci sono ancora bozze per questo incarico.'}</p>}
+      {rows.length>0&&<ul className="cb-private-board__list">{rows.map(row=><li key={row.id}>
+        <button className="btn btn-light" type="button" disabled={busy} onClick={()=>void openExisting(row.id)}>Continua {row.title}</button>
+        <small>{row.postType==='course'?'Corso':'Notizia'} · Versione {row.revision}{row.reviewReady?' · Pronta per verifica interna':''}</small>
+      </li>)}</ul>}
+      <div className="cb-private-board__actions">
+        {page>0&&<button className="btn btn-light" type="button" disabled={busy} onClick={()=>void loadPage(null,0)}>Torna alla prima pagina</button>}
+        {next&&<button className="btn btn-light" type="button" disabled={busy} onClick={()=>void loadPage(next,page+1)}>Bozze successive</button>}
+        <button className="btn btn-light" type="button" disabled={busy} onClick={()=>{setForm(EMPTY_BOARD_FORM);setEditing(null);setOpened(true);setNotice(null);}}>Nuova bozza</button>
+      </div>
+    </div>:<form onSubmit={submit} aria-busy={busy}>
+      {editing&&<p>Versione {editing.revision}{editing.reviewReady?' · Pronta per verifica interna':''}</p>}
       <fieldset disabled={busy||retry}>
-        <label>Contenuto<select value={form.postType} onChange={event=>change('postType',event.target.value as BoardForm['postType'])}>
+        <label>Contenuto<select disabled={!!editing} value={form.postType} onChange={event=>change('postType',event.target.value as BoardForm['postType'])}>
           <option value="news">Notizia</option><option value="course">Corso</option>
         </select></label>
         <label>Titolo<input value={form.title} maxLength={180} required onChange={event=>change('title',event.target.value)}/></label>
@@ -108,16 +189,24 @@ function BoardEditor({kind,atlasId}:BoardScope) {
           <p>Orari locali in Europe/Rome.</p>
           {form.sessions.map((session,index)=><fieldset key={index} className="cb-private-board__session">
             <legend>Sessione {index+1}</legend>
-            <label>Inizio<input type="datetime-local" required value={session.start}
+            <label>Inizio<input type="datetime-local" step={1} required value={session.start}
               onChange={event=>change('sessions',form.sessions.map((x,i)=>i===index?{...x,start:event.target.value}:x))}/></label>
-            <label>Fine<input type="datetime-local" required value={session.end}
+            <label>Fine<input type="datetime-local" step={1} required value={session.end}
               onChange={event=>change('sessions',form.sessions.map((x,i)=>i===index?{...x,end:event.target.value}:x))}/></label>
             {form.sessions.length>1&&<button className="btn btn-light" type="button" onClick={()=>change('sessions',form.sessions.filter((_,i)=>i!==index))}>Rimuovi sessione {index+1}</button>}
           </fieldset>)}
           {form.sessions.length<6&&<button className="btn btn-light" type="button" onClick={()=>change('sessions',[...form.sessions,{start:'',end:''}])}>Aggiungi sessione</button>}
         </>}
       </fieldset>
-      <button className="btn btn-accent" type="submit" disabled={busy}>{busy?'Salvataggio in corso…':retry?'Riprova il salvataggio':'Salva bozza privata'}</button>
+      <div className="cb-private-board__actions">
+        {!stale&&<button className="btn btn-accent" type="submit" disabled={busy}>{busy?'Salvataggio in corso…':retry?'Riprova il salvataggio':editing?'Salva modifiche':'Salva bozza privata'}</button>}
+        {editing&&!retry&&!stale&&<button className="btn btn-light" type="submit" value="review" disabled={busy}>Salva e segna pronta</button>}
+        {editing&&stale&&<button className="btn btn-light" type="button" disabled={busy} onClick={()=>void openExisting(editing.id)}>Carica la versione corrente</button>}
+        <button className="btn btn-light" type="button" disabled={busy||retry} onClick={()=>{
+          setOpened(false);setEditing(null);setForm(EMPTY_BOARD_FORM);setNotice(null);setStale(false);setRetry(false);attempt.current=null;
+        }}>Torna alle bozze senza salvare</button>
+      </div>
+      {editing&&!stale&&!retry&&<small>Segnare pronta la versione la identifica per una futura verifica interna; non invia nulla.</small>}
     </form>}
   </section>;
 }

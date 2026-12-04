@@ -8,3 +8,7 @@
 .cb-private-board input, .cb-private-board select, .cb-private-board textarea { width: 100%; min-width: 0; font: inherit; }
 .cb-private-board__pair { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(11rem,100%),1fr)); gap: .75rem; }
 .cb-private-board .btn { min-height: 44px; justify-self: start; }
+.cb-private-board__actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.cb-private-board__list { list-style: none; margin: .5rem 0; padding: 0; display: grid; gap: .75rem; }
+.cb-private-board__list li { display: grid; gap: .25rem; justify-items: start; min-width: 0; }
+.cb-private-board__list .btn { max-width: 100%; overflow-wrap: anywhere; text-align: start; }

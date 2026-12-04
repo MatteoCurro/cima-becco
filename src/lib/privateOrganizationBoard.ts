@@ -30,11 +30,12 @@ const rome=new Intl.DateTimeFormat('sv-SE',{
   timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23',
 });
 function romeInstant(input:string):string {
-  if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(input))throw Error('Indica data e ora locali per ogni sessione.');
+  if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::[0-5]\d)?$/.test(input))throw Error('Indica data e ora locali per ogni sessione.');
+  const normalized=input.length===16?input+':00':input;
   // Resolve the local time, not the browser timezone. Reject repeated/skipped
   // times at a daylight-saving transition rather than silently picking one.
-  const matches=['+01:00','+02:00'].map(offset=>new Date(input+':00'+offset))
-    .filter(date=>!Number.isNaN(date.getTime())&&rome.format(date).replace(' ','T')===input);
+  const matches=['+01:00','+02:00'].map(offset=>new Date(normalized+offset))
+    .filter(date=>!Number.isNaN(date.getTime())&&rome.format(date).replace(' ','T')+':'+String(date.getUTCSeconds()).padStart(2,'0')===normalized);
   if(matches.length!==1)throw Error('L’orario è ambiguo o non esiste nel fuso Europe/Rome. Scegline un altro.');
   return matches[0].toISOString();
 }
@@ -103,4 +104,90 @@ export async function saveBoardDraft(scope:BoardScope,assignment:string,draft:Dr
   if(/^(22|23)/.test(error?.code??''))return {status:'invalid'};
   if(error||!isUuid(data))return {status:'unknown'};
   return {status:'saved'};
+}
+
+export type BoardDraftRow={id:string;title:string;postType:'news'|'course';revision:number;reviewReady:boolean};
+export type BoardDraftDetail={id:string;revision:number;reviewReady:boolean;form:BoardForm};
+type DraftRead<T>={status:'ok';value:T}|{status:'denied'|'missing'|'unknown'};
+type DraftUpdate={status:'saved';revision:number}|{status:'denied'|'stale'|'invalid'|'unknown'};
+
+const record=(value:unknown):value is Record<string,unknown>=>Boolean(value&&typeof value==='object'&&!Array.isArray(value));
+const revisionValue=(value:unknown):value is number=>typeof value==='number'&&Number.isSafeInteger(value)&&value>=1;
+function readError(code:string|undefined):'denied'|'missing'|'unknown'{
+  if(code==='42501'||code==='PT409')return 'denied';
+  if(code==='PT404')return 'missing';
+  return 'unknown';
+}
+
+export async function listBoardDrafts(scope:BoardScope,assignment:string,beforeId:string|null,signal:AbortSignal):Promise<DraftRead<BoardDraftRow[]>>{
+  if(!PRIVATE_ORG_BOARD_READY||!scopeIsCanonical(scope)||!isUuid(assignment)||(beforeId!==null&&!isUuid(beforeId)))return {status:'denied'};
+  const {data,error}=await supabase.rpc('cima_org_list_board_drafts',{
+    p_kind:scope.kind,p_atlas_id:scope.atlasId,p_expected_assignment:assignment,p_before_id:beforeId,
+  }).abortSignal(signal);
+  if(error)return {status:readError(error.code)};
+  if(!Array.isArray(data)||data.length>10)return {status:'unknown'};
+  const rows:BoardDraftRow[]=[];
+  for(const row of data){
+    if(!record(row)||!isUuid(row.id)||typeof row.title!=='string'||(row.post_type!=='news'&&row.post_type!=='course')||
+      !revisionValue(row.revision)||typeof row.review_ready!=='boolean')return {status:'unknown'};
+    rows.push({id:row.id,title:row.title,postType:row.post_type,revision:row.revision,reviewReady:row.review_ready});
+  }
+  return {status:'ok',value:rows};
+}
+
+function readBoardForm(post:unknown,sessions:unknown):BoardForm|null{
+  if(!record(post)||(post.post_type!=='news'&&post.post_type!=='course')||typeof post.title!=='string'||
+    typeof post.body!=='string'||!Array.isArray(sessions)||sessions.length>6)return null;
+  const txt=(value:unknown)=>typeof value==='string'?value:'';
+  const int=(value:unknown)=>typeof value==='number'&&Number.isSafeInteger(value)?String(value):'';
+  const local=(value:unknown)=>{
+    if(typeof value!=='string'||!/(?:Z|[+-]\d{2}:\d{2})$/i.test(value))return null;
+    if(/[.]\d*[1-9]\d*(?:Z|[+-]\d{2}:\d{2})$/i.test(value))return null;
+    const at=new Date(value);
+    if(Number.isNaN(at.getTime()))return null;
+    const stamp=rome.format(at).replace(' ','T');
+    return at.getUTCSeconds()===0?stamp:stamp+':'+String(at.getUTCSeconds()).padStart(2,'0');
+  };
+  const time:FormSession[]=[];
+  for(const row of sessions){
+    if(!record(row)||row.timezone!=='Europe/Rome')return null;
+    const start=local(row.starts_at),end=local(row.ends_at);
+    if(!start||!end)return null;
+    time.push({start,end});
+  }
+  if((post.post_type==='news'&&time.length)||(post.post_type==='course'&&!time.length))return null;
+  return {...EMPTY_BOARD_FORM,postType:post.post_type,title:post.title,body:post.body,
+    environment:txt(post.course_environment),locationMode:txt(post.location_kind),
+    place:txt(post.location_name),country:txt(post.location_country_code),town:txt(post.location_municipality),
+    area:txt(post.location_admin_area),address:txt(post.location_street_address),meeting:txt(post.meeting_point),
+    price:int(post.fee_minor)!==''?String(Number(post.fee_minor)/100):'',
+    capacity:int(post.capacity),places:int(post.places_available),
+    ...(time.length?{sessions:time}:{})};
+}
+
+export async function getBoardDraft(scope:BoardScope,assignment:string,id:string,signal:AbortSignal):Promise<DraftRead<BoardDraftDetail>>{
+  if(!PRIVATE_ORG_BOARD_READY||!scopeIsCanonical(scope)||!isUuid(assignment)||!isUuid(id))return {status:'denied'};
+  const {data,error}=await supabase.rpc('cima_org_get_board_draft',{
+    p_kind:scope.kind,p_atlas_id:scope.atlasId,p_expected_assignment:assignment,p_draft_id:id,
+  }).abortSignal(signal);
+  if(error)return {status:readError(error.code)};
+  if(!record(data)||data.id!==id||!revisionValue(data.revision)||typeof data.review_ready!=='boolean')return {status:'unknown'};
+  const form=readBoardForm(data.post,data.sessions);
+  if(!form)return {status:'unknown'};
+  return {status:'ok',value:{id,revision:data.revision,reviewReady:data.review_ready,form}};
+}
+
+export async function updateBoardDraft(scope:BoardScope,assignment:string,prior:Pick<BoardDraftDetail,'id'|'revision'>,
+  draft:Draft,attemptId:string,forReview:boolean,signal:AbortSignal):Promise<DraftUpdate>{
+  if(!PRIVATE_ORG_BOARD_READY||!scopeIsCanonical(scope)||!isUuid(assignment)||!isUuid(attemptId)||
+    !isUuid(prior.id)||!revisionValue(prior.revision))return {status:'denied'};
+  const {data,error}=await supabase.rpc('cima_org_update_board_draft',{
+    p_kind:scope.kind,p_atlas_id:scope.atlasId,p_expected_assignment:assignment,p_draft_id:prior.id,
+    p_expected_revision:prior.revision,p_attempt_id:attemptId,p_post:draft.post,p_sessions:draft.sessions,p_for_review:forReview,
+  }).abortSignal(signal);
+  if(error?.code==='42501'||error?.code==='PT404')return {status:'denied'};
+  if(error?.code==='PT409')return {status:'stale'};
+  if(/^(22|23)/.test(error?.code??''))return {status:'invalid'};
+  if(error||!revisionValue(data)||data!==prior.revision+1)return {status:'unknown'};
+  return {status:'saved',revision:data};
 }
