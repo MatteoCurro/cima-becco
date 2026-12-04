@@ -143,6 +143,7 @@ test.describe('CimaBecco V1 · un solo indice ferrate per G2 verificati e G0 Cor
       },{timeout:20_000,intervals:[400,800,1200]}).toBe(true);
       const link=preview.getByRole('link',{name:'Apri scheda documentata'});
       await expect(link).toHaveAttribute('href',canonical);
+      await expect(link.locator('svg[aria-hidden="true"]')).toHaveCount(1);
       await expect(search).toHaveValue(query);
       const detail=page.waitForNavigation();
       await link.click();
