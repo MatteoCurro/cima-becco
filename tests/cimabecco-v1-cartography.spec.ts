@@ -256,31 +256,7 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
       type Hook={memoizedState?:{current?:Camera};next?:Hook};
       type Fiber={memoizedState?:Hook;return?:Fiber};
       const host=node as unknown as Record<string,Fiber>;
-      const key=Object.keys(host).find(k=>k.startsWith('__reactFiber, async ({page})=>{
-    await page.addInitScript(()=>{
-      const getContext=HTMLCanvasElement.prototype.getContext;
-      HTMLCanvasElement.prototype.getContext=function(type:string,...options:unknown[]){
-        if(type==='webgl'||type==='webgl2'||type==='experimental-webgl')return null;
-        return Reflect.apply(getContext,this,[type,...options]);
-      } as typeof getContext;
-    });
-    await page.goto('/');
-    const home=page.locator('.cbv1-home-map');
-    await expect(home.locator('.cb-atlas-raster-fallback')).toBeVisible({timeout:30_000});
-    await expect(home.getByRole('button',{name:'3D',exact:true})).toBeDisabled();
-    await expect(home.getByRole('button',{name:'3D',exact:true})).toHaveAttribute('aria-pressed','false');
-    await expect(home.getByRole('button',{name:'2D',exact:true})).toHaveAttribute('aria-pressed','true');
-  });
-
-  test('URL storico mantiene V1 e il fallback cartografico', async ({page}) => {
-    await page.goto('/?design=classic#rifugi');
-    await expect(page.locator('html')).toHaveAttribute('data-cb-design','cimabecco-v1');
-    await expect(page.locator('html')).not.toHaveClass(/cb-terra-forma/);
-    await expect(page.locator('.cbv1-shell--index')).toBeVisible({timeout:40_000});
-    await expect(page.locator('.cbv1-stage__media .cb-atlas-map-wrap')).toHaveAttribute('data-presentation','index');
-  });
-});
-));
+      const key=Object.keys(host).find(k=>k.startsWith('__reactFiber$'));
       let fiber=key?host[key]:undefined;
       while(fiber){
         for(let hook=fiber.memoizedState;hook;hook=hook.next){
