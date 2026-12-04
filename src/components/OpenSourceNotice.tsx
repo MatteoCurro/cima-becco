@@ -92,7 +92,7 @@ function CreatorNote() {
       <span className="oss-creator-photo initial" aria-hidden="true">{CREATOR.initial}</span>
       <div className="oss-creator-body">
         <blockquote>
-          GPX files for good climbs are scattered across watches, forums and paywalls. hillGPX puts them on one open map, free to
+          GPX files for good climbs are scattered across watches, forums and paywalls. Cima Becco puts them on one open map, free to
           download. I hope every runner adds theirs.
         </blockquote>
         <figcaption>{CREATOR.name}</figcaption>
@@ -105,7 +105,7 @@ function CreatorNote() {
 export function OpenSourceDialog({ onClose }: { onClose: () => void }) {
   return (
     <Modal
-      title="How hillGPX works"
+      title="How Cima Becco works"
       onClose={onClose}
     >
       <div className="oss-dialog">
@@ -207,7 +207,7 @@ export function OpenSourceNotice() {
                 <Mark size={64} />
               </span>
               <p id={titleId} className="oss-intro-text">
-                hillGPX is <em>free to use</em> and <em>open source</em>.
+                Cima Becco is <em>free to use</em> and <em>open source</em>.
               </p>
               <button ref={okRef} type="button" className="btn btn-dark oss-intro-ok" onClick={dismiss}>
                 Got it
