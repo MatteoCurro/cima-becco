@@ -324,6 +324,59 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
     }});
   });
 
+  for(const [code,mode,label,time,sun,light] of [
+    [80,'rain','Rovesci di pioggia','17:55','17:45','dusk'],
+    [75,'snow','Neve','07:21','17:45','dawn'],
+    [45,'fog','Nebbia','23:14','17:45','night'],
+    [null,null,'Servizio non disponibile',null,null,null],
+  ] as const){
+    test('meteo home al centro: '+label,async({page})=>{
+      test.setTimeout(55_000);
+      await page.setViewportSize({width:390,height:900});
+      await page.emulateMedia({reducedMotion:'reduce'});
+      await page.route(/tiles\.openfreemap\.org\/styles\/(positron|liberty)/,
+        route=>route.fulfill({json:{version:8,sources:{},layers:[{
+          id:'background',type:'background',paint:{'background-color':'#e4ede3'},
+        }]}}));
+      const dem=demTile();
+      await page.route('https://s3.amazonaws.com/elevation-tiles-prod/terrarium/**',
+        route=>route.fulfill({body:dem,headers:{'access-control-allow-origin':'*'},contentType:'image/png'}));
+      const requests:string[]=[];
+      await page.route('https://api.open-meteo.com/v1/forecast?*',route=>{
+        const url=new URL(route.request().url());
+        requests.push(url.searchParams.get('latitude')+':'+url.searchParams.get('longitude'));
+        expect(url.searchParams.get('daily')).toBe('sunrise,sunset');
+        expect(url.searchParams.get('timezone')).toBe('auto');
+        if(code===null)return route.fulfill({status:503,body:'Unavailable'});
+        return route.fulfill({json:{current:{temperature_2m:code===75?-4:7,
+          weather_code:code,time:'2026-12-04T'+time},
+          daily:{sunrise:['2026-12-04T07:40'],sunset:['2026-12-04T'+sun]}}});
+      });
+      await page.goto('/');
+      const home=page.locator('.cbv1-home-map');
+      await expect(home.locator('.cb-atlas-map')).toBeVisible();
+      test.skip(await home.locator('.cb-atlas-raster-fallback').isVisible(),'Browser senza WebGL');
+      await expect(home.locator('#weatherValue')).toContainText(label,{timeout:22_000});
+      const effect=home.locator('.cbv1-home-atmosphere');
+      if(!mode){
+        await expect(effect).toHaveCount(0);
+        return;
+      }
+      await expect(home.locator('.weatherSub')).toContainText(time+' locale');
+      await expect(effect).toHaveAttribute('data-climate',mode);
+      await expect(effect).toHaveAttribute('data-light',light);
+      await expect(effect).toHaveAttribute('aria-hidden','true');
+      expect(await effect.evaluate(e=>getComputedStyle(e,'::before').animationName)).toBe('none');
+      await home.getByRole('button',{name:'2D',exact:true}).click();
+      await expect(effect).toHaveCount(0);
+      await expect(home.locator('#weatherValue')).toContainText(label);
+      await home.getByRole('button',{name:'3D',exact:true}).click();
+      await expect(effect).toHaveAttribute('data-climate',mode);
+      expect(requests.length).toBeGreaterThan(0);
+      expect(new Set(requests).size).toBe(requests.length);
+    });
+  }
+
   test('home espone solo 2D quando WebGL è realmente indisponibile', async ({page})=>{
     await page.addInitScript(()=>{
       const getContext=HTMLCanvasElement.prototype.getContext;

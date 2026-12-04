@@ -1,0 +1,29 @@
+import {describe,it,expect} from 'vitest';
+import {parseHomeMapWeather} from './homeMapWeather';
+const parse=(code:number,options:Record<string,unknown>={})=>parseHomeMapWeather({current:{
+  temperature_2m:-3,weather_code:code,...options,
+}});
+describe('Meteo attuale al centro della mappa',()=>{
+  it('distinguishes snow, rain showers, fog and thunderstorms by explicit WMO code',()=>{
+    for(const id of [71,73,75,77,85,86]) expect(parse(id)?.mode).toBe('snow');
+    for(const id of [80,81,82,95,96,99]) expect(parse(id)?.mode).toBe('rain');
+    for(const id of [45,48]) expect(parse(id)?.mode).toBe('fog');
+    expect(parse(92)?.mode).toBe('clear');
+    expect(parse(92)?.label).toBe('Condizioni non disponibili');
+    expect(parse(3,{relative_humidity_2m:100,cloud_cover:100})?.mode).toBe('clear');
+  });
+  it('never promotes stale or malformed input to a valid observation',()=>{
+    expect(parseHomeMapWeather(null)).toBeNull();
+    expect(parseHomeMapWeather({current:{temperature_2m:null}})).toBeNull();
+    expect(parse(0,{time:'2030-01-01T90:90',is_day:null})).toMatchObject({light:'neutral',localTime:null});
+  });
+  it('uses the local observation clock and sunrise and sunset for that same date',()=>{
+    const daily={sunrise:['2030-01-01T07:42'],sunset:['2030-01-01T16:38']};
+    const at=(time:string)=>parseHomeMapWeather({daily,current:{temperature_2m:0,weather_code:0,time}});
+    expect(at('2030-01-01T07:33')).toMatchObject({light:'dawn',localTime:'07:33'});
+    expect(at('2030-01-01T12:10')?.light).toBe('day');
+    expect(at('2030-01-01T16:47')?.light).toBe('dusk');
+    expect(at('2030-01-01T23:15')?.light).toBe('night');
+    expect(at('2030-01-02T23:15')?.light).toBe('neutral');
+  });
+});
