@@ -1,3 +1,4 @@
+import { AtlasIcon } from './AtlasIcon';
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import type { Venue } from '../types';
 import { HEIGHT_LABEL, inBounds, nearest, photoSrc, rankingHeight, venueHeight, venuePhotos, venuesInBounds, venueKindLabel, type Bounds } from '../lib/venues';
@@ -159,7 +160,7 @@ function Pagination({
         disabled={current === 1}
         aria-label="Previous page"
       >
-        {'‹'}
+        <AtlasIcon name="chevron-left" size={16}/>
       </button>
       {items.map((item, i) =>
         item === 'ellipsis' ? (
@@ -186,7 +187,7 @@ function Pagination({
         disabled={current === total}
         aria-label="Next page"
       >
-        {'›'}
+        <AtlasIcon name="chevron-right" size={16}/>
       </button>
     </nav>
   );

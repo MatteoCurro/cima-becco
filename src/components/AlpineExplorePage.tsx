@@ -1,3 +1,4 @@
+import { AtlasIcon } from './AtlasIcon';
 import { useEffect, useMemo, useState } from 'react';
 import { AlpineAtlasMap } from './AlpineAtlasMap';
 import { AlpinePlaceVisual } from './AlpinePlaceVisual';
@@ -102,7 +103,7 @@ export function AlpineExplorePage(){
                   </label>
                 </div>
                 <div className="filterTop"><strong>Filtra</strong>
-                  <button type="button" className="textBtn" onClick={()=>{resetFacets();setQuery('');}}>Rimuovi filtri ↗</button>
+                  <button type="button" className="textBtn" onClick={()=>{resetFacets();setQuery('');}}>Rimuovi filtri <AtlasIcon name="arrow-up-right" size={14}/></button>
                 </div>
                 <div className="cb-browse-facets filterPanel">
                   {hasPhotoData&&<button type="button" className={onlyPhoto?'cb-facet-active':''} aria-pressed={onlyPhoto} onClick={()=>setOnlyPhoto(v=>!v)}>Con foto</button>}
@@ -182,21 +183,21 @@ export function AlpineExplorePage(){
                   </span>
                 </span>
               </button>
-              <a className="cb-explore-card-detail" href={detailHref(place)}>Apri scheda <span aria-hidden="true">↗</span></a>
+              <a className="cb-explore-card-detail" href={detailHref(place)}>Apri scheda <span aria-hidden="true"><AtlasIcon name="arrow-up-right" size={14}/></span></a>
             </li>)}
           </ul>
-          {filtered.length>limit&&<button type="button" className="cb-explore-more" onClick={()=>setLimit(v=>v+24)}>Mostra altri {Math.min(24,filtered.length-limit)} luoghi ↓</button>}
+          {filtered.length>limit&&<button type="button" className="cb-explore-more" onClick={()=>setLimit(v=>v+24)}>Mostra altri {Math.min(24,filtered.length-limit)} luoghi <AtlasIcon name="arrow-down" size={14}/></button>}
           <p className="cb-explore-source">Schede basate su dati OpenStreetMap e fonti dichiarate. Le foto vengono mostrate solo se attribuite al luogo e riutilizzabili.</p>
         </section>
         <section className="cb-explore-map-panel" aria-label="Mappa della categoria selezionata">
           <MapContextLabel kicker="ESPLORA SULLA MAPPA" title={config.title.replace(".","")} detail={count+" risultati"}/>
           <AlpineAtlasMap places={mapPlaces} kind={config.kind} selected={selectedPlace} height="100%" onSelect={onSelect}/>
           {selectedPlace&&<aside className="cb-explore-map-preview" aria-label={'Selezionato: '+selectedPlace.name}>
-            <button type="button" className="cb-explore-preview-close" onClick={()=>setSelected(null)} aria-label="Chiudi anteprima">×</button>
+            <button type="button" className="cb-explore-preview-close" onClick={()=>setSelected(null)} aria-label="Chiudi anteprima"><AtlasIcon name="close" size={16}/></button>
             <AlpinePlaceVisual key={selectedPlace.slug} place={selectedPlace} compact/>
             <div><small>{config.singular.toUpperCase()} · {selectedPlace.elevationM!=null?selectedPlace.elevationM.toLocaleString('it-IT')+' m':'QUOTA N.D.'}</small>
               <strong>{selectedPlace.name}</strong>
-              <a href={detailHref(selectedPlace)}>Apri scheda completa ↗</a>
+              <a href={detailHref(selectedPlace)}>Apri scheda completa <AtlasIcon name="arrow-up-right" size={14}/></a>
             </div>
           </aside>}
         </section>

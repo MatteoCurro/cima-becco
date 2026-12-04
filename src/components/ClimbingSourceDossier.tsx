@@ -1,3 +1,4 @@
+import { AtlasIcon } from './AtlasIcon';
 /** Reusable source-document dossier: one page for each OSM route, crag, area,
  * and OpenBeta climb. No G1/G2 or indexed page is implied.
  * Bibbia §§13–18,30–32; no inferred access, safe anchors or quickdraws.
@@ -235,7 +236,7 @@ function OsmBody({r,data,scene,places,onMapFocus}:{
           ? ' Punto centrale indicativo della geometria OSM, non accesso tecnico.'
           : ' Punto sorgente OSM, non ingresso o attacco verificato.'}
         {r.sourceCheckedAt&&' · Rilevazione sorgente: '+r.sourceCheckedAt.slice(0,10)+'.'}</p>
-      <a href={r.sourceUrl} target="_blank" rel="noreferrer">Apri record OSM originale ↗</a>
+      <a href={r.sourceUrl} target="_blank" rel="noreferrer">Apri record OSM originale <AtlasIcon name="arrow-up-right" size={14}/></a>
       {Object.keys(r.sourceGradeVariants??{}).length>0&&<p>
         Gradi di fonte: {Object.entries(r.sourceGradeVariants||{})
           .map(([k,v])=>k.replace('climbing:grade:','')+' '+v).join(' · ')}
@@ -281,7 +282,7 @@ function OpenBetaBody({r,places}:{r:ClimbingOpenBetaRoute;places:readonly Alpine
     {r.point&&<NearPlaces lat={r.point.lat} lng={r.point.lng} places={places}/>}
     <ClimbingSection id="cb-climb-source" kicker="PROVENIENZA"
       title="Fonte e identificativo" icon="globe"><p>UUID: <code>{r.id}</code>. Dati OpenBeta CC0.</p>
-      <a href={r.sourceUrl} target="_blank" rel="noreferrer">Apri fonte originale ↗</a>
+      <a href={r.sourceUrl} target="_blank" rel="noreferrer">Apri fonte originale <AtlasIcon name="arrow-up-right" size={14}/></a>
     </ClimbingSection>
   </>;
 }
@@ -308,7 +309,7 @@ export function ClimbingSourceDossier({data,kind,id,loading}:{
     point?[{slug:id,name,lat:point.lat,lng:point.lng,subtype:'route'}]:[],
     [source,scene.mapPoints,point?.lat,point?.lng,id,name]);
   const focused=mapPoints.find(p=>p.slug===focusedSourceId);
-  const selectedPoint=focused??(point?{lat:point.lat,lng:point.lng,name,icon:'△'}:null);
+  const selectedPoint=focused??(point?{lat:point.lat,lng:point.lng,name,icon:'mountain'}:null);
   const refuges=useMemo(()=>point?places
     .filter(p=>p.kind==='rifugio'&&
       Number.isFinite(p.lat)&&Number.isFinite(p.lng)&&
@@ -351,7 +352,7 @@ export function ClimbingSourceDossier({data,kind,id,loading}:{
             focusedSourceId===id&&mapPoints.length>1)}
           onNaturalSelect={item=>setFocusedSourceId(item.slug)}
           selectedPoint={selectedPoint?{lat:selectedPoint.lat,lng:selectedPoint.lng,
-            name:selectedPoint.name,icon:'△'}:null}
+            name:selectedPoint.name,icon:'mountain'}:null}
           height="100%" caption="Punti OSM delle vie, parete e rifugi vicini; non attacchi né soste verificate"/>:
           <p className="cb-climb-warning">La fonte non contiene coordinate valide.</p>}
         {point&&<div className="cb-climb-map-key" aria-label="Legenda dei punti sulla mappa">

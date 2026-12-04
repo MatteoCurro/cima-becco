@@ -1,3 +1,4 @@
+import { AtlasIcon } from './AtlasIcon';
 import { useState, type ReactNode } from 'react';
 import { AtlasShell, IndexResultRow, IndexTemplate, V1Brand, V1Categories, V1FloatingNavigation } from '../cimabecco-v1';
 import { AlpineAtlasMap, type NaturalMapPoint, type NaturalWaterPolygon } from './AlpineAtlasMap';
@@ -65,7 +66,7 @@ export function NaturalLakeIndexV1({
         caption="Laghi e perimetri documentati"/>
       {selectedSource&&<aside className="cbv1-lakes__source-detail" aria-live="polite">
         <button type="button" className="cbv1-lakes__close" aria-label="Chiudi record di fonte"
-          onClick={()=>onSelectSource(null)}>×</button>
+          onClick={()=>onSelectSource(null)}><AtlasIcon name="close" size={16}/></button>
         <small>PERIMETRO DOCUMENTALE</small>
         <strong>{lakeSourceLabel(selectedSource)}</strong>
         <p>{lakeSourceProvider(selectedSource.provider)} · {selectedSource.sourceFeatureId}</p>

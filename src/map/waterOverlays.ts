@@ -1,3 +1,4 @@
+import { createAtlasIcon } from '../components/AtlasIcon';
 import { Popup,type Map as MlMap } from 'maplibre-gl';
 import type { AlpineWaterPoint } from '../lib/alpineWater';
 import { potabilityLabel } from '../lib/alpineWater';
@@ -63,7 +64,7 @@ export function addAlpineWaterLayers(map:MlMap,water:AlpineWaterPoint[]):void{
    if(typeof url==='string'&&url.startsWith('https://www.openstreetmap.org/')){
      const link=document.createElement('a');
      link.href=url;link.target='_blank';link.rel='noopener noreferrer';
-     link.textContent='Apri su OpenStreetMap ↗';
+     link.textContent='Apri su OpenStreetMap ';link.append(createAtlasIcon('arrow-up-right',14));
      node.append(link);
    }
    new Popup({closeButton:true,maxWidth:'280px'}).setLngLat(event.lngLat).setDOMContent(node).addTo(map);
