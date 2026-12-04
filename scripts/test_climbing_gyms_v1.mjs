@@ -146,6 +146,7 @@ test('verified self-hosted gym photos stay in their own folder and share the cov
   const copy = structuredClone(fixture);
   const gym = copy.gyms.find(g => g.slug === 'salewa-cube-bolzano-sud');
   const cover = gym.media.find(m => m.kind === 'photo');
+  copy.gyms.find(g => g.slug === 'double-dyno-cagliari').media = [];
   const venuePhoto = { ...cover, url: '/media/gyms/' + gym.slug + '/parete-nord.webp',
     author: 'Credito seconda foto', caption: 'Parete nord' };
   gym.media = [cover, { ...cover }, venuePhoto];
@@ -177,6 +178,32 @@ test('verified self-hosted gym photos stay in their own folder and share the cov
       gym.media = [{...venuePhoto, ...patch}];
       assert.throws(()=>verifyClimbingGyms(copy), /riuso/);
     }
+  } finally { rmSync(dir,{recursive:true,force:true}); }
+});
+
+test('local brand assets use only the logo slot and cannot become the cover', () => {
+  const copy = structuredClone(fixture);
+  const gym = copy.gyms.find(g => g.slug === 'salewa-cube-bolzano-sud');
+  const cover = gym.media.find(m => m.kind === 'photo');
+  const logo = {...cover, kind:'logo', url:'/media/gyms/'+gym.slug+'/logo.webp',
+    license:'Uso su Cima Becco autorizzato', licenseUrl:'https://www.cimabecco.it/media/gyms/diritti.html',
+    author:'Credito del marchio', caption:'Logo ufficiale'};
+  gym.media.unshift(logo);
+  assert.equal(verifyClimbingGyms(copy).length, copy.gyms.length);
+  const dir = mkdtempSync(join(tmpdir(), 'gym-local-logo-'));
+  try {
+    const dataFile = join(dir,'catalog.json');
+    writeFileSync(dataFile, JSON.stringify(copy));
+    const pages = [];
+    writeClimbingGymPages({file:dataFile, site:'https://example.com', page:x=>pages.push(x), escape:String, crumbs:()=>''});
+    const dossier = pages.find(x=>x.path==='palestre/'+gym.slug+'/');
+    assert.equal(dossier.image,new URL(cover.url,'https://example.com').href);
+    assert.ok(dossier.body.includes(logo.url));
+    assert.match(dossier.body, /Credito del marchio/);
+    gym.media[0]={...logo,kind:'photo'};
+    assert.throws(()=>verifyClimbingGyms(copy), /riuso/);
+    gym.media[0]={...logo,url:'/media/gyms/altro/logo.webp'};
+    assert.throws(()=>verifyClimbingGyms(copy), /riuso/);
   } finally { rmSync(dir,{recursive:true,force:true}); }
 });
 
