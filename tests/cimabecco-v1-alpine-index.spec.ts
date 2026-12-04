@@ -21,6 +21,7 @@ test('Comune diretto: lo stato di caricamento non mostra un falso dossier mancan
   } finally { release(); }
   await expect(page.locator('.cbv1-dossier-shell').getByRole('heading',{name:'Cassago Brianza',exact:true}))
     .toBeVisible({timeout:40_000});
+  await expect(page).toHaveURL('/comuni/cassago-brianza/');
   await expect(page.getByRole('status').filter({hasText:'Caricamento della scheda'})).toHaveCount(0);
 });
 
