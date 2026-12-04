@@ -21,6 +21,7 @@ jobs:
         run: |
           set -euo pipefail
           fixture=tests/fixtures/description-publication-ci.mjs
+          # Exact textbox and publish/withdraw confirmation selectors validated in the built Chromium DOM.
           node --check "$fixture"
           export CMS_FIXTURE_FILE=/tmp/editorial-check-only.json CMS_LOCAL_ANON_KEY=local-anon-placeholder
           # Seed preflight verifies the exact two static dossiers before requiring Docker.
