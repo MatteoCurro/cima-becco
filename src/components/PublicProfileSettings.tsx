@@ -1,3 +1,4 @@
+import { AtlasIcon } from './AtlasIcon';
 import {useEffect,useState} from 'react';
 import {SUPABASE_CONFIGURED,supabase} from '../lib/api';
 import {useAuthUser} from '../lib/auth';
@@ -63,7 +64,7 @@ export function PublicProfileSettings(){
     <label className="cb-profile-check"><input type="checkbox" checked={visible} onChange={e=>setVisible(e.target.checked)}/> Profilo visibile a tutti (disattiva per renderlo privato)</label>
     <label className="cb-profile-check"><input type="checkbox" checked={showSaved} onChange={e=>setShowSaved(e.target.checked)} disabled={!visible}/> Rendi pubblici anche i miei {saved.size} percorsi salvati</label>
     <div className="cb-profile-actions"><button type="button" disabled={!ready||busy} onClick={()=>void save()}>{busy?'SALVATAGGIO…':'SALVA LE PREFERENZE'}</button>
-      {visible&&<a href={`#profilo/${encodeURIComponent(user.username)}`}>APRI IL MIO PROFILO ↗</a>}</div>
+      {visible&&<a href={`#profilo/${encodeURIComponent(user.username)}`}>APRI IL MIO PROFILO <AtlasIcon name="arrow-up-right" size={14}/></a>}</div>
     {message&&<p role="status">{message}</p>}
   </section>;
 }

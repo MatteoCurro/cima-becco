@@ -1,3 +1,4 @@
+import { AtlasIcon } from '../components/AtlasIcon';
 import type { ReactNode } from 'react';
 import { ExternalLinkIcon } from '../components/icons';
 
@@ -33,11 +34,11 @@ export function IndexResultRow({
     </div>
     <figure className="cbv1-row__media">
       {media || <div className="cbv1-row__media-placeholder cb-column cb-align-center cb-justify-center cb-gap-1" aria-label="Fotografia non disponibile">
-        <span aria-hidden="true">△</span><small>FOTO NON DISPONIBILE</small>
+        <AtlasIcon name="camera" size={23}/><small>FOTO NON DISPONIBILE</small>
       </div>}
       {media && mediaCaption && <figcaption>{mediaCaption}</figcaption>}
     </figure>
-    <span className="cbv1-row__arrow" aria-hidden="true">{href ? <ExternalLinkIcon size={20}/> : '◎'}</span>
+    <span className="cbv1-row__arrow" aria-hidden="true">{href ? <ExternalLinkIcon size={20}/> : <AtlasIcon name="target" size={20}/>}</span>
   </>;
   const className='cbv1-row cb-row cb-align-start'+(highlighted?' is-highlighted':'');
   const handlers={

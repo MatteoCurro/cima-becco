@@ -1,3 +1,4 @@
+import { createAtlasIcon, isAtlasIconName } from './AtlasIcon';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import '../alpineMap.css';
 import { Map as MapLibreMap, Marker, NavigationControl, Popup, type GeoJSONSource } from 'maplibre-gl';
@@ -249,8 +250,8 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
   frameRef.current=frame;
   const target=selected??selectedPoint;
   const targetLat=target?.lat,targetLng=target?.lng,targetName=target?.name;
-  const targetIcon=selectedPoint?(selectedPoint.icon||'◇'):
-    kind==='rifugio'?'⌂':kind==='bivacco'?'△':'◆';
+  const targetIcon=selectedPoint?(isAtlasIconName(selectedPoint.icon)?selectedPoint.icon:'map-pin'):
+    kind==='rifugio'?'hut':kind==='bivacco'?'shelter':'map-pin';
   useEffect(()=>{if(routes.length && !places.length) setShowTrails(true);},[routes.length,places.length]);
   const [showWater,setShowWater]=useState(true);
 
@@ -461,7 +462,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
           const name=document.createElement('strong');name.textContent=item.name;
           const details=document.createElement('p');
           details.textContent=[item.gradeReported,item.sectorName].filter(Boolean).join(' · ');
-          const link=document.createElement('a');link.href=preview;link.textContent='Apri scheda documentata ↗';
+          const link=document.createElement('a');link.href=preview;link.textContent='Apri scheda documentata ';link.append(createAtlasIcon('arrow-up-right',14));
           root.append(category,name);
           if(details.textContent)root.append(details);
           root.append(link);
@@ -519,7 +520,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
         const metrics=document.createElement('p');
         metrics.textContent=(route.distanceM/1000).toLocaleString('it-IT',{maximumFractionDigits:1})+
           ' km · +'+Math.round(route.gainM).toLocaleString('it-IT')+' m';
-        const link=document.createElement('a');link.href=preview;link.textContent='Apri il percorso ↗';
+        const link=document.createElement('a');link.href=preview;link.textContent='Apri il percorso ';link.append(createAtlasIcon('arrow-up-right',14));
         root.append(kind,title,metrics,link);
         routeClickPopupRef.current=new Popup({closeButton:true,closeOnClick:false,maxWidth:'295px'})
           .setLngLat(event.lngLat).setDOMContent(root).addTo(map);
@@ -587,7 +588,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
       if(point.osmUrl?.startsWith('https://www.openstreetmap.org/')){
         const link=document.createElement('a');
         link.href=point.osmUrl;link.target='_blank';link.rel='noopener noreferrer';
-        link.textContent='Verifica la scheda OpenStreetMap ↗';
+        link.textContent='Verifica la scheda OpenStreetMap ';link.append(createAtlasIcon('arrow-up-right',14));
         node.append(link);
       }
       popupRef.current=new Popup({closeButton:true,maxWidth:'280px'})
@@ -720,7 +721,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
     }
     const pin=markerRef.current.getElement();
     pin.setAttribute('aria-label',targetName||'Punto selezionato');
-    pin.textContent=targetIcon;
+    pin.replaceChildren(createAtlasIcon(targetIcon,19));
   },[targetLat,targetLng,targetName,targetIcon,ready]);
 
   // A semantic, value-based key, not prop/array identity. In particular:

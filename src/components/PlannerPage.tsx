@@ -1,3 +1,4 @@
+import { AtlasIcon } from './AtlasIcon';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Map as MapLibreMap, Marker, NavigationControl, type GeoJSONSource } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
@@ -197,14 +198,14 @@ export function PlannerPage() {
                 <small>{point.name ? `${point.name} · ` : ''}{point.lat.toFixed(5)}, {point.lng.toFixed(5)}</small>
                 <button type="button" aria-label={'Rimuovi punto ' + (index + 1)} onClick={() => {
                   setWaypoints((old) => old.filter((_, i) => i !== index)); setTrack(null);
-                }}>×</button>
+                }}><AtlasIcon name="close" size={16}/></button>
               </li>
             ))}
           </ol>
           {waypoints.length === 0 && <div className="cb-empty">Tocca la mappa per scegliere il punto di partenza.</div>}
           <div className="cb-buttons">
-            <button className="cb-action" type="button" disabled={!waypoints.length||busy} onClick={()=>{setWaypoints(old=>old.slice(0,-1));setTrack(null);}}>↶ Annulla ultimo</button>
-            <button className="cb-action" type="button" disabled={waypoints.length<2||busy} onClick={()=>{setWaypoints(old=>[...old].reverse());setTrack(null);}}>⇄ Inverti</button>
+            <button className="cb-action" type="button" disabled={!waypoints.length||busy} onClick={()=>{setWaypoints(old=>old.slice(0,-1));setTrack(null);}}><AtlasIcon name="undo" size={16}/> Annulla ultimo</button>
+            <button className="cb-action" type="button" disabled={waypoints.length<2||busy} onClick={()=>{setWaypoints(old=>[...old].reverse());setTrack(null);}}><AtlasIcon name="swap" size={16}/> Inverti</button>
             <button className="cb-action primary" type="button" disabled={waypoints.length < 2 || busy} onClick={() => void calculate()}>
               {busy ? 'Calcolo in corso…' : 'Calcola itinerario'}
             </button>

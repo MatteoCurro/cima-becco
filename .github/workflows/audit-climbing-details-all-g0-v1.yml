@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - scripts/import_openclimbing_inventory_g0_v1.py
+      - public/data/atlas/climbing-openclimbing-all-inventory-source-g0-v1.json
+      - public/data/atlas/climbing-openbeta-routes-source-g0-v1.json
       - scripts/audit_climbing_details_all_inventory_v1.py
       - src/components/ClimbingSourceDossier.tsx
       - src/components/ClimbingCensusPage.tsx
@@ -28,6 +30,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Pin the audited Civate source snapshot (not the branch data)
+        shell: bash
+        env:
+          FIXTURE_COMMIT: afeacebccbb924db7dee8e8a72b1eae59ca77269
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 --no-tags --filter=blob:none origin "$FIXTURE_COMMIT"
+          fixture="$RUNNER_TEMP/climbing-source-audit"
+          mkdir -p "$fixture"
+          for name in climbing-openclimbing-all-inventory-source-g0-v1.json climbing-openbeta-routes-source-g0-v1.json; do
+            git show "$FIXTURE_COMMIT:public/data/atlas/$name" > "$fixture/$name"
+          done
+          test "$(git hash-object "$fixture/climbing-openclimbing-all-inventory-source-g0-v1.json")" = 9275e0c6091b7c4ffc82a567c2486478f6fcbe81
+          test "$(git hash-object "$fixture/climbing-openbeta-routes-source-g0-v1.json")" = 1933b43c6ee3238b59265b0ed35c38323b8cdbfa
+          echo "CLIMBING_AUDIT_SNAPSHOT_ROOT=$fixture" >> "$GITHUB_ENV"
       - name: Verify every Italian route and crag; validate safe importer metadata additions
         run: |
           python -m py_compile scripts/import_openclimbing_inventory_g0_v1.py scripts/audit_climbing_details_all_inventory_v1.py

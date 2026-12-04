@@ -1,3 +1,4 @@
+import { AtlasIcon } from './AtlasIcon';
 import { DossierHero } from '../cimabecco-v1/DossierTemplate';
 import type { Route } from '../types';
 import type { AlpinePlace } from '../lib/alpinePlaces';
@@ -51,7 +52,7 @@ function PersonCards({people,title}:{people:AtlasPersonConnection[];title:string
           </p>}
           {(person.biography||person.description)&&<p>{(person.biography||person.description)?.slice(0,320)}</p>}
           {person.wikipediaUrl?.startsWith('https://')&&<a href={person.wikipediaUrl}
-            target="_blank" rel="noopener noreferrer">Leggi la biografia ↗</a>}
+            target="_blank" rel="noopener noreferrer">Leggi la biografia <AtlasIcon name="arrow-up-right" size={14}/></a>}
         </div>
       </article>;
     })}</div>

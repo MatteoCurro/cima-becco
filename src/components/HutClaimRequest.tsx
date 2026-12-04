@@ -1,3 +1,4 @@
+import { AtlasIcon } from './AtlasIcon';
 import { useState } from 'react';
 import { useAuthUser } from '../lib/auth';
 import { SUPABASE_CONFIGURED, supabase } from '../lib/api';
@@ -33,7 +34,7 @@ export function HutClaimRequest({place}:{place:AlpinePlace}) {
   return <section className="cb-hut-claim">
     <div><small>RIFUGISTA? TOCCA A TE.</small><h2>GESTISCI TU QUESTA SCHEDA.</h2>
       <p>Se rappresenti questo rifugio, puoi chiedere la gestione di informazioni, fotografie e aggiornamenti. L’accesso non è automatico: approvazione manuale dell’amministratore.</p></div>
-    {!open ? <button type="button" onClick={()=>setOpen(true)}>CHIEDI L’ACCESSO ↗</button>
+    {!open ? <button type="button" onClick={()=>setOpen(true)}>CHIEDI L’ACCESSO <AtlasIcon name="arrow-up-right" size={14}/></button>
       : done ? <p role="status">Richiesta registrata. La gestione resta bloccata fino alla verifica dell’amministratore.</p>
       : <div className="cb-hut-claim-form">
           {SUPABASE_CONFIGURED && user ? <>
@@ -45,7 +46,7 @@ export function HutClaimRequest({place}:{place:AlpinePlace}) {
             <button type="button" onClick={()=>setAuthOpen(true)}>ACCEDI / REGISTRATI</button>
           </> : <>
             <p>Le richieste online saranno disponibili quando attiveremo il database. Per ora puoi contattare direttamente l’amministratore.</p>
-            {email ? <a href={email}>SCRIVI PER CHIEDERE LA GESTIONE ↗</a> : <span>Canale richieste non ancora configurato.</span>}
+            {email ? <a href={email}>SCRIVI PER CHIEDERE LA GESTIONE <AtlasIcon name="arrow-up-right" size={14}/></a> : <span>Canale richieste non ancora configurato.</span>}
           </>}
           {error&&<p role="alert">{error} {email&&<a href={email}>Contatta l’amministratore</a>}</p>}
           <button type="button" className="cb-hut-claim-cancel" onClick={()=>setOpen(false)}>Chiudi</button>

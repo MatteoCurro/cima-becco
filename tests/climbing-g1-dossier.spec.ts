@@ -336,3 +336,17 @@ test('index shows reviewed photo previews and loads falesie progressively',async
   if(await button.count()){await button.click();
     await expect.poll(()=>curated.count()).toBeGreaterThan(n);}
 });
+
+
+test('Climbing metadata uses accessible SVG for length and bolts, not printed glyphs',async({page})=>{
+  const sample=release.records.find((record:{kind:string;lengthReportedM?:number;boltsCountReported?:number})=>
+    record.kind==='route' && Number.isFinite(record.lengthReportedM) && Number.isFinite(record.boltsCountReported));
+  expect(sample).toBeTruthy();
+  await page.goto(get(sample.id)!);
+  const facts=page.locator('.cb-detail-facts');
+  const length=facts.locator('dt').filter({hasText:'Lunghezza'}).locator('svg[data-atlas-icon="ruler"]');
+  const bolts=facts.locator('dt').filter({hasText:'Spit riportati'}).locator('svg[data-atlas-icon="anchor"]');
+  await expect(length).toHaveAttribute('aria-hidden','true');
+  await expect(bolts).toHaveAttribute('aria-hidden','true');
+  await expect(facts.getByText('Non equivale ai rinvii consigliati',{exact:false})).toBeVisible();
+});
