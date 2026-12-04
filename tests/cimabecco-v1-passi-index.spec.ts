@@ -39,6 +39,7 @@ test.describe('CimaBecco V1 · valichi G2 sul template unico',()=>{
     await expect(page.locator('.cb-atlas-map-wrap[data-presentation="detail"]')).toBeVisible({timeout:30_000});
     const map=page.locator('.cb-atlas-map-wrap[data-presentation="detail"]');
     if((await map.getAttribute('data-dem-eligible'))==='true'){
+      await map.locator('.cb-map-layer-switches summary').click();
       await expect(map.getByRole('button',{name:'Passa alla vista 2D zenitale'})).toBeVisible();
     }
     await page.goto('/passi/?design=classic');

@@ -2,8 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { initialAtlasPitch } from './initialAtlasPitch';
 
 describe('V1 home 3D camera reveal', () => {
-  it('starts level, then real terrain camera eases to its requested 3D pose', () => {
-    expect(initialAtlasPitch(61,'home',true,false)).toBe(0);
+  it('starts partly pitched, then the real terrain camera eases to its requested pose', () => {
+    expect(initialAtlasPitch(61,'home',true,false)).toBe(42);
   });
   it('does not tilt the camera on behalf of reduced-motion users', () => {
     expect(initialAtlasPitch(61,'home',true,true)).toBe(61);

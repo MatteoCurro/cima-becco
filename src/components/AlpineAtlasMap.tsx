@@ -129,6 +129,7 @@ interface Props {
   /** Explicit camera contract: index is always 2D, home/dossier can opt into DEM. */
   presentation?:'index'|'detail'|'home';
   pitch?:number;
+  onWebglUnavailable?:()=>void;
   /** Home verified points show a preview on click; never link to an inferred dossier. */
   naturalPreviewHref?:(place:NaturalMapPoint)=>string|null;
   routePreviewHref?:(route:Route)=>string|null;
@@ -181,17 +182,20 @@ function navigateToFrame(map:MapLibreMap,frame:AtlasCameraFrame,resetZoom=false)
     map.fitBounds(frame.bounds,{padding:frame.padding,maxZoom:frame.maxZoom,duration:400});
   }
 }
-export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,contextualPoints=NO_NATURAL_POINTS,illustrativeRegions=NO_SECTOR_REGIONS,climbingApproaches=NO_CLIMBING_APPROACHES,naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,maxFitNaturalZoom=14,initialPointZoom=13,onNaturalSelect,onNaturalHover,onCoordinatePick,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,highlightedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=NO_WATER,selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap:requestedBasemap,pitch:requestedPitch,onCameraSettled,highlightedNaturalSlug=null,highlightedPlaceSlug=null,presentation='index',naturalPreviewHref,routePreviewHref}:Props) {
+export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,contextualPoints=NO_NATURAL_POINTS,illustrativeRegions=NO_SECTOR_REGIONS,climbingApproaches=NO_CLIMBING_APPROACHES,naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,maxFitNaturalZoom=14,initialPointZoom=13,onNaturalSelect,onNaturalHover,onCoordinatePick,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,highlightedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=NO_WATER,selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap:requestedBasemap,pitch:requestedPitch,onCameraSettled,onWebglUnavailable,highlightedNaturalSlug=null,highlightedPlaceSlug=null,presentation='index',naturalPreviewHref,routePreviewHref}:Props) {
   const v1=typeof document!=='undefined'&&document.documentElement.classList.contains('cb-cimabecco-v1');
   const initialBasemap=requestedBasemap??(v1&&presentation==='index'?'topo':preferredBasemap());
   const initialProvider=preferredTileProvider();
-  const pitch=presentation==='index'||!hasMapboxTiles ? 0
+  const pitch=presentation==='index' ? 0
     : requestedPitch??(presentation==='detail'?48:0);
   const [detail3d,setDetail3d]=useState(true);
   const activePitch=presentation==='detail'&&!detail3d?0:pitch;
   const container=useRef<HTMLDivElement>(null);
   const mapRef=useRef<MapLibreMap | null>(null);
   const cameraSettledRef=useRef(onCameraSettled);
+  const webglUnavailableRef=useRef(onWebglUnavailable);
+  webglUnavailableRef.current=onWebglUnavailable;
+  const homeIntroRef=useRef(false);
   cameraSettledRef.current=onCameraSettled;
   const previewHrefRef=useRef(naturalPreviewHref);
   previewHrefRef.current=naturalPreviewHref;
@@ -257,6 +261,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
 
   useEffect(()=>{
     if(!container.current||mapRef.current)return;
+    const rasterFallback=()=>{setWebglFailed(true);webglUnavailableRef.current?.();};
     let hoverFrame=0;
     let lastNaturalHoverSlug:string|null=null;
     let map:MapLibreMap;
@@ -265,7 +270,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
         container:container.current,style:v1?MAP_LIGHT_STYLE_URL:MAP_STYLE_URL,
         center:selected?[selected.lng,selected.lat]:selectedPoint?[selectedPoint.lng,selectedPoint.lat]:[12.05,46.62],
         zoom:selected||selectedPoint?initialPointZoom:8.6,minZoom:4,attributionControl:{compact:true},
-        // V1 home: real camera fly-in from zenith to the DEM-backed pitch.
+        // V1 home: start oblique, then make one gentle DEM-backed movement.
         // Classic and prefers-reduced-motion render their final pose directly.
         pitch:initialAtlasPitch(activePitch,presentation,v1,
           window.matchMedia('(prefers-reduced-motion: reduce)').matches),
@@ -275,14 +280,14 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
       // MapLibre throws on unavailable WebGL. The fallback below uses raster
       // OpenStreetMap (iframe), without a second map library or fake geometry.
       console.warn('[atlas] WebGL unavailable, using raster fallback',error);
-      setWebglFailed(true);
+      rasterFallback();
       return;
     }
     mapRef.current=map;
     const stopRenderHealth=observeMapRenderHealth(map,setMapRenderPhase);
     map.on('error',event=>{
       const reason=String((event.error as {name?:string}|undefined)?.name||event.error||'');
-      if(/GPUInitializationError|WebGL/i.test(reason))setWebglFailed(true);
+      if(/GPUInitializationError|WebGL/i.test(reason))rasterFallback();
     });
     map.addControl(new MountainBasemapControl(initialBasemap,initialProvider),'top-right');
     map.addControl(new NavigationControl({showCompass:v1&&presentation!=='index'}),'bottom-right');
@@ -769,17 +774,61 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
 
   useEffect(()=>{
     const map=mapRef.current;if(!map||!ready)return;
-    setMountainTerrain(map,activePitch>0);
-    if(v1){
-      map.getContainer().dataset.cbv1Terrain=
+    const applyTerrain=()=>{
+      setMountainTerrain(map,activePitch>0);
+      if(v1)map.getContainer().dataset.cbv1Terrain=
         activePitch>0&&Boolean(map.getTerrain())?'enabled':'off';
-    }
-    if(Math.abs(map.getPitch()-activePitch)<.25)return;
+    };
+    applyTerrain();
+    // Basemap layer controls do not replace the style. Keep DEM safe if a
+    // renderer/style reload does occur independently.
+    map.on('style.load',applyTerrain);
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    map.easeTo({pitch:activePitch,bearing:presentation==='index'?0:map.getBearing(),
-      duration:reduced?0:1100,
-      easing:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2});
-  },[activePitch,presentation,ready]);
+    const ease=(bearing:number,duration:number,freezeElevation=false)=>map.easeTo({
+      pitch:activePitch,bearing,duration,freezeElevation,easing:t=>t*t*(3-2*t),
+    });
+    let disposeIntro=()=>{};
+    if(v1&&presentation==='home'&&activePitch>0&&!reduced&&!homeIntroRef.current){
+      homeIntroRef.current=true;
+      const canvas=map.getCanvasContainer();
+      let pending=true,moving=false;
+      const begin=()=>{
+        if(!pending||!frameRef.current||map.isMoving()||!map.getTerrain())return;
+        // An installed source can still return a zero placeholder while its
+        // tiles arrive (or fail). The editorial territories are alpine.
+        const elevation=map.queryTerrainElevation(map.getCenter());
+        if(elevation===null||elevation<=0)return;
+        pending=false;
+        moving=true;
+        map.once('moveend',onEnd);
+        ease(map.getBearing()+16,6200,true);
+      };
+      const onEnd=()=>{moving=false;};
+      const stop=()=>{
+        pending=false;
+        if(moving){moving=false;map.stop();}
+      };
+      // Wait until the initial editorial bounds and visible DEM tiles settle.
+      // Bound the wait, so a slow remote tile never keeps the camera idle.
+      const timeout=window.setTimeout(begin,2600);
+      map.on('idle',begin);
+      canvas.addEventListener('pointerdown',stop);
+      canvas.addEventListener('wheel',stop,{passive:true});
+      canvas.addEventListener('keydown',stop);
+      disposeIntro=()=>{
+        pending=false;
+        window.clearTimeout(timeout);
+        map.off('idle',begin);
+        map.off('moveend',onEnd);
+        canvas.removeEventListener('pointerdown',stop);
+        canvas.removeEventListener('wheel',stop);
+        canvas.removeEventListener('keydown',stop);
+      };
+    }else if(Math.abs(map.getPitch()-activePitch)>=.25){
+      ease(presentation==='index'||activePitch===0?0:map.getBearing(),reduced?0:1000);
+    }
+    return()=>{disposeIntro();map.off('style.load',applyTerrain);};
+  },[activePitch,presentation,ready,v1]);
 
   // A single, DEM-backed orientation choice per verified dossier. Hover and
   // index selection never invoke it; unknown DEM preserves the current camera.
@@ -820,11 +869,11 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
   const fallbackUrl='https://www.openstreetmap.org/export/embed.html?'+new URLSearchParams({
     bbox:fallbackBbox,layer:'mapnik',marker:fallbackLat+','+fallbackLng,
   }).toString();
-  return <div className="cb-atlas-map-wrap" data-presentation={presentation} data-dem-eligible={hasMapboxTiles} data-coordinate-pick={Boolean(onCoordinatePick)} data-route-cursor={hoverPoint?hoverPoint.join(","):"none"} data-cursor-ready={ready&&onRouteHover?"true":"false"}>
+  return <div className="cb-atlas-map-wrap" data-presentation={presentation} data-dem-eligible={!webglFailed&&(presentation==='home'||pitch>0)} data-coordinate-pick={Boolean(onCoordinatePick)} data-route-cursor={hoverPoint?hoverPoint.join(","):"none"} data-cursor-ready={ready&&onRouteHover?"true":"false"}>
     <details className="cb-map-layer-switches">
       <summary aria-label="Opzioni della mappa"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg> Opzioni</summary>
       <div className="cb-map-layer-options" role="group" aria-label="Controlli della mappa">
-      {presentation==='detail'&&hasMapboxTiles&&<button type="button"
+      {presentation==='detail'&&pitch>0&&!webglFailed&&<button type="button"
         aria-label={detail3d?'Passa alla vista 2D zenitale':'Attiva rilievo 3D'}
         aria-pressed={detail3d} onClick={()=>setDetail3d(v=>!v)}>
         {detail3d?'Rilievo 3D':'Vista 2D'}

@@ -1,5 +1,26 @@
 import { expect, test } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
+import { crc32, deflateSync } from 'node:zlib';
+
+// A small deterministic Terrarium slope; remote-provider QA is separate.
+// Inspect the actual MapLibre DEM queries, not just its installed source id.
+function demTile():Buffer {
+  const part=(name:string,body:Buffer)=>{
+    const data=Buffer.concat([Buffer.from(name),body]);
+    const length=Buffer.alloc(4),crc=Buffer.alloc(4);
+    length.writeUInt32BE(body.length);crc.writeUInt32BE(crc32(data));
+    return Buffer.concat([length,data,crc]);
+  };
+  const ihdr=Buffer.alloc(13);
+  ihdr.writeUInt32BE(256,0);ihdr.writeUInt32BE(256,4);ihdr[8]=8;ihdr[9]=2;
+  const pixels=Buffer.alloc(256*769);
+  for(let y=0;y<256;y++)for(let x=0;x<256;x++){
+    const i=y*769+1+x*3,metres=32768+950+x*3+y*2;
+    pixels[i]=metres>>8;pixels[i+1]=metres&255;
+  }
+  return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),part('IHDR',ihdr),
+    part('IDAT',deflateSync(pixels)),part('IEND',Buffer.alloc(0))]);
+}
 
 /**
  * CimaBecco V1 MapLibre contract. Real source coordinates, no synthetic elevation
@@ -16,7 +37,7 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
       const track=(url:string,status:number|string)=>{
         try{
           const parsed=new URL(url);
-          if(!/(?:openfreemap\.org|openmaps\.fr|arcgisonline\.com|mapbox\.com|openstreetmap\.org)$/.test(parsed.hostname))return;
+          if(!/(?:openfreemap\.org|openmaps\.fr|arcgisonline\.com|mapbox\.com|s3\.amazonaws\.com|openstreetmap\.org)$/.test(parsed.hostname))return;
           if(tileReport.length<100)tileReport.push({status,host:parsed.hostname,path:parsed.pathname.slice(0,130)});
         }catch{/* ignore opaque/internal requests */}
       };
@@ -146,6 +167,68 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
     }
     const overflow = await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);
     expect(overflow).toBeLessThanOrEqual(3);
+  });
+
+  test('home mobile: decodifica il rilievo senza token, col controllo 2D reversibile',async({page})=>{
+    test.setTimeout(60_000);
+    await page.setViewportSize({width:390,height:900});
+    await page.emulateMedia({reducedMotion:'reduce'});
+    const png=demTile();
+    await page.route('https://s3.amazonaws.com/elevation-tiles-prod/terrarium/**',
+      route=>route.fulfill({body:png,headers:{'access-control-allow-origin':'*'},contentType:'image/png'}));
+    await page.route(/tiles\.openfreemap\.org\/styles\/(positron|liberty)/,
+      route=>route.fulfill({json:{version:8,sources:{},layers:[{
+        id:'background',type:'background',paint:{'background-color':'#e4ede3'},
+      }]}}));
+    await page.goto('/');
+    const home=page.locator('.cbv1-home-map'),container=home.locator('.cb-atlas-map');
+    await expect(container).toBeVisible({timeout:25_000});
+    test.skip(await home.locator('.cb-atlas-raster-fallback').isVisible(),'Browser senza WebGL: coperto dal test fallback');
+    const pose=()=>container.evaluate(node=>{
+      type Camera = { getCenter:()=>{lng:number;lat:number}; getPitch:()=>number; getBearing:()=>number;
+        queryTerrainElevation:(point:number[])=>number|null; getTerrain:()=>unknown; };
+      // Test-only read of the real renderer owned by the React map ref.
+      type Hook={memoizedState?:{current?:Camera};next?:Hook};
+      type Fiber={memoizedState?:Hook;return?:Fiber};
+      const host=node as unknown as Record<string,Fiber>;
+      const key=Object.keys(host).find(k=>k.startsWith('__reactFiber$'));
+      let fiber=key?host[key]:undefined;
+      while(fiber){
+        for(let hook=fiber.memoizedState;hook;hook=hook.next){
+          const map=hook.memoizedState?.current;
+          if(typeof map?.queryTerrainElevation!=='function')continue;
+          const c=map.getCenter(),a=map.queryTerrainElevation([c.lng,c.lat]),
+            b=map.queryTerrainElevation([c.lng+.01,c.lat+.006]);
+          return {pitch:map.getPitch(),bearing:map.getBearing(),
+            relief:a!==null&&b!==null&&a>500&&b>500&&Math.abs(a-b)>2, terrain:Boolean(map.getTerrain())};
+        }
+        fiber=fiber.return;
+      }
+      return null;
+    });
+    await expect.poll(async()=> (await pose())?.relief,{timeout:22_000}).toBe(true);
+    expect(await pose()).toMatchObject({pitch:60,bearing:0,terrain:true});
+    await home.getByRole('button',{name:'2D',exact:true}).click();
+    await expect.poll(pose).toMatchObject({pitch:0,bearing:0,terrain:false});
+    await home.getByRole('button',{name:'3D',exact:true}).click();
+    await expect.poll(async()=> (await pose())?.relief,{timeout:22_000}).toBe(true);
+    expect(await pose()).toMatchObject({pitch:60,bearing:0,terrain:true});
+  });
+
+  test('home espone solo 2D quando WebGL è realmente indisponibile', async ({page})=>{
+    await page.addInitScript(()=>{
+      const getContext=HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext=function(type:string,...options:unknown[]){
+        if(type==='webgl'||type==='webgl2'||type==='experimental-webgl')return null;
+        return Reflect.apply(getContext,this,[type,...options]);
+      } as typeof getContext;
+    });
+    await page.goto('/');
+    const home=page.locator('.cbv1-home-map');
+    await expect(home.locator('.cb-atlas-raster-fallback')).toBeVisible({timeout:30_000});
+    await expect(home.getByRole('button',{name:'3D',exact:true})).toBeDisabled();
+    await expect(home.getByRole('button',{name:'3D',exact:true})).toHaveAttribute('aria-pressed','false');
+    await expect(home.getByRole('button',{name:'2D',exact:true})).toHaveAttribute('aria-pressed','true');
   });
 
   test('URL storico mantiene V1 e il fallback cartografico', async ({page}) => {
