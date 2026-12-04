@@ -6,6 +6,8 @@ import { DescriptionPublicationControls } from './DescriptionPublicationControls
 import { adapters, differences, fieldDefinitions, getEditorialTarget, getEntry, listRevisions, pageTargets, restoreRevision, saveRevision, type EditorialContent, type Entry, type Revision, targetKey, type OrganizationKind, type Target } from '../lib/editorialCms';
 import { editorialAdminHref, editorialDossierHref, readEditorialDestination, type EditorialDestination } from '../lib/editorialNavigation';
 
+import {EDITORIAL_MEDIA_ENABLED,editorialMediaHref} from '../lib/editorialMediaNavigation';
+
 type RequestedView = { destination: EditorialDestination; selectedFromList?:Target };
 type TargetLookup = { request:RequestedView; target:Target|null };
 
@@ -55,6 +57,7 @@ export function OrganizationEditorialCms() {
   function browse(next:number,query=filter){setTargets(null);setError(false);setPage(next);setFilter(query);}
   return <section aria-labelledby="editorial-cms-title">
     <h2 id="editorial-cms-title">Contenuti dell’Atlante</h2>
+    {inCatalog&&EDITORIAL_MEDIA_ENABLED&&<p><a href={editorialMediaHref()}>Apri Libreria Media</a></p>}
     <p>Le revisioni dei testi restano nel CMS. Le modifiche salvate alle foto delle palestre cambiano invece la presentazione pubblica.</p>
     {selected
     ? <Editor key={targetKey(selected.kind,selected.atlas_id)} target={selected} close={()=>navigate()} />

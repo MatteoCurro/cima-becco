@@ -68,12 +68,16 @@ jobs:
         id: editorial
         env:
           CIMABECCO_EDITORIAL_REPOSITORY_FLAG: ${{ vars.CIMABECCO_EDITORIAL_ADMIN_ENABLED }}
+          CIMABECCO_EDITORIAL_MEDIA_REPOSITORY_FLAG: ${{ vars.CIMABECCO_EDITORIAL_MEDIA_ENABLED }}
         shell: bash
         run: |
           set -euo pipefail
           enabled="$(node scripts/resolve_org_panel_rollout.mjs)"
           printf 'enabled=%s\n' "$enabled" >> "$GITHUB_OUTPUT"
           printf 'Editorial panel build gate: %s\n' "$enabled"
+          media_enabled="$(node scripts/resolve_org_panel_rollout.mjs --media)"
+          printf 'media_enabled=%s\n' "$media_enabled" >> "$GITHUB_OUTPUT"
+          printf 'Editorial Media build gate: %s\n' "$media_enabled"
       - run: npm run build
         env:
           # GitHub Pages serves a project site under /<repo>/, so asset URLs
@@ -107,6 +111,7 @@ jobs:
           VITE_COMMUNITY_ACCOUNTS_ENABLED: ${{ vars.CIMABECCO_ACCOUNTS_ENABLED == 'false' && 'false' || 'true' }}
           # Pannello editoriale, richieste e proiezioni CAI/palestre: attivazione separata e deliberata.
           VITE_EDITORIAL_ADMIN_ENABLED: ${{ steps.editorial.outputs.enabled }}
+          VITE_EDITORIAL_MEDIA_ENABLED: ${{ steps.editorial.outputs.media_enabled }}
           # Iscrizioni ancora non pubbliche: QA signup/reset/delete e antispam da finire.
           # Solo UI: Supabase Auth API va gestita separatamente con policy server.
           VITE_COMMUNITY_PUBLIC_SIGNUP_ENABLED: 'false'
