@@ -10,7 +10,7 @@ export function gymMediaHttps(value) {
 }
 
 export function isGymLocalMedia(value, slug) {
-  if (typeof value !== 'string' || !slugPattern.test(slug)) return false;
+  if (typeof value !== 'string' || typeof slug !== 'string' || !slugPattern.test(slug) || /[\s\\]/.test(value)) return false;
   const prefix = '/media/gyms/' + slug + '/';
   return value.startsWith(prefix) && assetName.test(value.slice(prefix.length));
 }
@@ -27,7 +27,9 @@ export function selectGymMedia(items, slug, kind) {
   const seen = new Set();
   return (Array.isArray(items) ? items : []).filter(item => {
     if (item?.kind !== kind || !validGymMedia(item, slug)) return false;
-    const url = item.url.startsWith('/') ? item.url : new URL(item.url).href;
+    const remote = item.url.startsWith('/') ? null : new URL(item.url);
+    if (remote) remote.hash = '';
+    const url = remote?.href ?? item.url;
     if (seen.has(url)) return false;
     seen.add(url);
     return true;

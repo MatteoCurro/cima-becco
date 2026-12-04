@@ -169,7 +169,7 @@ test('verified self-hosted gym photos stay in their own folder and share the cov
     for (const patch of [
       {url:'/media/gyms/another-gym/parete.webp'}, {url:'/media/gyms/'+gym.slug+'/../parete.webp'},
       {url:'/media/gyms/'+gym.slug+'/%2E%2E.webp'}, {url:'/media/gyms/'+gym.slug+'/parete.webp?x=1'},
-      {url:'/media/gyms/'+gym.slug+'/parete.svg'}, {url:'//external.invalid/photo.webp'},
+      {url:'/media/gyms/'+gym.slug+'/parete.webp\n'}, {url:'/media/gyms/'+gym.slug+'/parete.svg'}, {url:'//external.invalid/photo.webp'},
       {url:'https://user:pass@example.com/parete.webp'}, {kind:'logo'}, {source:'javascript:alert(1)'},
       {licenseUrl:'http://example.com'}, {reuseAllowed:false}, {subjectVerified:false},
     ]) {
