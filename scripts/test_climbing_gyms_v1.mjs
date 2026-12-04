@@ -1,3 +1,4 @@
+import './test_gym_gallery_presentation_v1.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import test from 'node:test';
@@ -18,11 +19,9 @@ test('public routes only for reviewed pilot, not for unverified candidates', () 
   assert.equal(pages.length,gyms.length+1);
   assert.ok(pages.every(p=>p.noindex));
   assert.equal(pages.filter(p=>p.jsonLd.geo).length,gyms.filter(g=>g.position && g.position.provider !== 'anncsu').length);
-  const photoPages=pages.filter(p=>p.image);
-  assert.equal(photoPages.length,gyms.filter(g=>g.media.some(m=>m.kind==='photo')).length);
-  const salewa=photoPages.find(p=>p.path==='palestre/salewa-cube-bolzano-sud/');
-  assert.match(salewa.body,/Emilio2005/);
-  assert.match(salewa.body,/creativecommons.org\/licenses\/by-sa\/3.0/);
+  assert.ok(pages.every(p=>!p.image), 'Use the neutral site image in social cards');
+  const salewa=pages.find(p=>p.path==='palestre/salewa-cube-bolzano-sud/');
+  assert.doesNotMatch(salewa.body,/parete-archivio-2012-01|Emilio2005/);
   assert.match(pages.find(p=>p.path==='palestre/palaroccia-quarto/').body,/Via Viticella 98, Quarto/);
 });
 
@@ -121,7 +120,7 @@ test('admission prices are optional, source-checked, expressed in cents and rend
       escape:s=>String(s),crumbs:()=>''});
     const result=pages.find(p=>p.path==='palestre/'+gym.slug+'/');
     assert.match(result.body,/Logo di Salewa/);
-    assert.equal(result.image,new URL(gym.media.find(m=>m.kind==='photo').url,'https://example.test').href);
+    assert.equal(result.image, null);
     assert.match(result.body,/Ingresso intero: 12,50\s*€/);
     assert.match(result.body,/Bambini: 0,00\s*€/);
     assert.match(result.body,/Tariffe ufficiali/);
@@ -157,17 +156,15 @@ test('verified self-hosted gym photos stay in their own folder and share the cov
     const pages = [];
     writeClimbingGymPages({file:dataFile, site:'https://example.com', page:x=>pages.push(x), escape:String, crumbs:()=>''});
     const dossier = pages.find(x=>x.path==='palestre/'+gym.slug+'/');
-    assert.equal(dossier.image, new URL(cover.url,'https://example.com').href);
-    assert.equal(dossier.body.split(cover.url).length, 2);
-    assert.match(dossier.body, /Galleria fotografica/);
-    assert.match(dossier.body, /parete-nord\.webp/);
-    assert.match(dossier.body, /Credito seconda foto/);
+    assert.equal(dossier.image, null);
+    assert.ok(!dossier.body.includes(cover.url));
+    assert.doesNotMatch(dossier.body, /Galleria fotografica|parete-nord\.webp|Credito seconda foto/);
     assert.doesNotMatch(pages.find(x=>x.path==='palestre/double-dyno-cagliari/').body, /Galleria fotografica/);
     gym.media = [venuePhoto];
     writeFileSync(dataFile, JSON.stringify(copy));
     const localPages = [];
     writeClimbingGymPages({file:dataFile, site:'https://example.com', page:x=>localPages.push(x), escape:String, crumbs:()=>''});
-    assert.equal(localPages.find(x=>x.path===dossier.path).image, 'https://example.com'+venuePhoto.url);
+    assert.equal(localPages.find(x=>x.path===dossier.path).image, null);
     for (const patch of [
       {url:'/media/gyms/another-gym/parete.webp'}, {url:'/media/gyms/'+gym.slug+'/../parete.webp'},
       {url:'/media/gyms/'+gym.slug+'/%2E%2E.webp'}, {url:'/media/gyms/'+gym.slug+'/parete.webp?x=1'},
@@ -197,7 +194,7 @@ test('local brand assets use only the logo slot and cannot become the cover', ()
     const pages = [];
     writeClimbingGymPages({file:dataFile, site:'https://example.com', page:x=>pages.push(x), escape:String, crumbs:()=>''});
     const dossier = pages.find(x=>x.path==='palestre/'+gym.slug+'/');
-    assert.equal(dossier.image,new URL(cover.url,'https://example.com').href);
+    assert.equal(dossier.image, null);
     assert.ok(dossier.body.includes(logo.url));
     assert.match(dossier.body, /Credito del marchio/);
     gym.media[0]={...logo,kind:'photo'};

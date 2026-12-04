@@ -37,3 +37,23 @@ export function selectGymMedia(items, slug, kind) {
     return true;
   });
 }
+
+export function gymPhotoId(item, slug) {
+  return item?.kind === 'photo' && validGymMedia(item, slug) && isGymLocalMedia(item.url, slug)
+    ? item.url.slice(item.url.lastIndexOf('/') + 1) : null;
+}
+
+export function selectPresentedGymPhotos(items, slug, presentation) {
+  const photos = selectGymMedia(items, slug, 'photo');
+  if (!presentation) return photos;
+  const ordered = new Map(presentation.ordered_ids.map((id, index) => [id, index]));
+  const hidden = new Set(presentation.hidden_ids);
+  const key = item => gymPhotoId(item, slug);
+  return photos.filter(item => !hidden.has(key(item))).sort((a, b) => {
+    const rank = item => {
+      const id = key(item);
+      return id && id === presentation.cover_id ? -1 : (ordered.get(id) ?? Infinity);
+    };
+    return rank(a) - rank(b);
+  });
+}

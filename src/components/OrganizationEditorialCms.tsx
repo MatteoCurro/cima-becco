@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { OrganizationGalleryPanel } from './OrganizationGalleryPanel';
 import { adapters, differences, fieldDefinitions, getEntry, listRevisions, pageTargets, restoreRevision, saveRevision, type EditorialContent, type Entry, type Revision, targetKey, type OrganizationKind, type Target } from '../lib/editorialCms';
 
 export function OrganizationEditorialCms() {
@@ -18,7 +19,7 @@ export function OrganizationEditorialCms() {
   function browse(next:number,query=filter){setTargets(null);setError(false);setPage(next);setFilter(query);}
   return <section aria-labelledby="editorial-cms-title">
     <h2 id="editorial-cms-title">Contenuti dell’Atlante</h2>
-    <p>Le revisioni salvate qui restano nel CMS e non cambiano la scheda pubblica.</p>
+    <p>Le revisioni dei testi restano nel CMS. Le modifiche salvate alle foto delle palestre cambiano invece la presentazione pubblica.</p>
     {selected
     ? <Editor key={targetKey(selected.kind,selected.atlas_id)} target={selected} close={()=>setSelected(null)} />
     : <>
@@ -108,5 +109,6 @@ function Editor({target,close}:{target:Target;close:()=>void}) {
         </form>}
       </section>}
     </>}
+    {target.kind === 'gym' && <OrganizationGalleryPanel key={target.atlas_id} atlasId={target.atlas_id} />}
   </article>;
 }
