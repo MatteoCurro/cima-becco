@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import test from 'node:test';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -120,7 +121,7 @@ test('admission prices are optional, source-checked, expressed in cents and rend
       escape:s=>String(s),crumbs:()=>''});
     const result=pages.find(p=>p.path==='palestre/'+gym.slug+'/');
     assert.match(result.body,/Logo di Salewa/);
-    assert.equal(result.image,gym.media.find(m=>m.kind==='photo').url);
+    assert.equal(result.image,new URL(gym.media.find(m=>m.kind==='photo').url,'https://example.test').href);
     assert.match(result.body,/Ingresso intero: 12,50\s*€/);
     assert.match(result.body,/Bambini: 0,00\s*€/);
     assert.match(result.body,/Tariffe ufficiali/);
@@ -139,4 +140,66 @@ test('MoveLab retains old public permalink and typed official price data',()=>{
   assert.deepEqual(moving.admissionPrices.options.find(o=>o.label==='Giornaliero adulti'),
     {type:'single',label:'Giornaliero adulti',amountCents:1600});
   assert.equal(moving.admissionPrices.source,'https://movelab-climbing.it/');
+});
+
+test('verified self-hosted gym photos stay in their own folder and share the cover/gallery ordering', () => {
+  const copy = structuredClone(fixture);
+  const gym = copy.gyms.find(g => g.slug === 'salewa-cube-bolzano-sud');
+  const cover = gym.media.find(m => m.kind === 'photo');
+  const venuePhoto = { ...cover, url: '/media/gyms/' + gym.slug + '/parete-nord.webp',
+    author: 'Credito seconda foto', caption: 'Parete nord' };
+  gym.media = [cover, { ...cover }, venuePhoto];
+  const dir = mkdtempSync(join(tmpdir(), 'gym-gallery-'));
+  try {
+    const dataFile = join(dir,'catalog.json');
+    writeFileSync(dataFile, JSON.stringify(copy));
+    const pages = [];
+    writeClimbingGymPages({file:dataFile, site:'https://example.com', page:x=>pages.push(x), escape:String, crumbs:()=>''});
+    const dossier = pages.find(x=>x.path==='palestre/'+gym.slug+'/');
+    assert.equal(dossier.image, new URL(cover.url,'https://example.com').href);
+    assert.equal(dossier.body.split(cover.url).length, 2);
+    assert.match(dossier.body, /Galleria fotografica/);
+    assert.match(dossier.body, /parete-nord\.webp/);
+    assert.match(dossier.body, /Credito seconda foto/);
+    assert.doesNotMatch(pages.find(x=>x.path==='palestre/double-dyno-cagliari/').body, /Galleria fotografica/);
+    gym.media = [venuePhoto];
+    writeFileSync(dataFile, JSON.stringify(copy));
+    const localPages = [];
+    writeClimbingGymPages({file:dataFile, site:'https://example.com', page:x=>localPages.push(x), escape:String, crumbs:()=>''});
+    assert.equal(localPages.find(x=>x.path===dossier.path).image, 'https://example.com'+venuePhoto.url);
+    for (const patch of [
+      {url:'/media/gyms/another-gym/parete.webp'}, {url:'/media/gyms/'+gym.slug+'/../parete.webp'},
+      {url:'/media/gyms/'+gym.slug+'/%2E%2E.webp'}, {url:'/media/gyms/'+gym.slug+'/parete.webp?x=1'},
+      {url:'/media/gyms/'+gym.slug+'/parete.webp\n'}, {url:'/media/gyms/'+gym.slug+'/parete.svg'}, {url:'//external.invalid/photo.webp'},
+      {url:'https://user:pass@example.com/parete.webp'}, {kind:'logo'}, {source:'javascript:alert(1)'},
+      {licenseUrl:'http://example.com'}, {reuseAllowed:false}, {subjectVerified:false},
+    ]) {
+      gym.media = [{...venuePhoto, ...patch}];
+      assert.throws(()=>verifyClimbingGyms(copy), /riuso/);
+    }
+  } finally { rmSync(dir,{recursive:true,force:true}); }
+});
+
+test('approved self-hosted gym files exist, are WebP, and preserve the photo credit', () => {
+  const sourceProof=JSON.parse(readFileSync(new URL('../docs/data/palestre-media-locali-commons.json',import.meta.url), 'utf8'));
+  const localPhotos=fixture.gyms.flatMap(gym => gym.media.filter(item => item.url.startsWith('/media/gyms/')));
+  assert.ok(localPhotos.length>=6);
+  assert.ok(fixture.gyms.find(g=>g.slug==='salewa-cube-bolzano-sud').media.filter(item=>item.kind==='photo'&&item.url.startsWith('/media/gyms/')).length>=3);
+  assert.equal(new Set(localPhotos.map(item=>item.url)).size,localPhotos.length);
+  for (const expected of sourceProof.records) {
+    const item=localPhotos.find(photo=>photo.url===expected.url);
+    assert.ok(item,expected.url);
+    for(const field of ['source','author','license','licenseUrl','changes','subjectVerified','reuseAllowed']) {
+      assert.equal(item[field],expected[field],expected.url);
+    }
+    const bytes=readFileSync(new URL('../public'+item.url,import.meta.url));
+    assert.equal(bytes.length,expected.bytes);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),expected.sha256);
+  }
+  for (const item of localPhotos) {
+    const bytes=readFileSync(new URL('../public'+item.url,import.meta.url));
+    assert.equal(bytes.toString('ascii',0,4),'RIFF',item.url);
+    assert.equal(bytes.toString('ascii',8,12),'WEBP',item.url);
+    assert.ok(item.author.trim().length && item.license.trim().length && item.licenseUrl.startsWith('https://'),item.url);
+  }
 });

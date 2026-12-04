@@ -1192,12 +1192,37 @@
       "media": [
         {
           "kind": "photo",
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Salewa_Climbing_Wall_1%2C_Bolzano_Bozen%2C_Italy.jpg/960px-Salewa_Climbing_Wall_1%2C_Bolzano_Bozen%2C_Italy.jpg",
+          "url": "/media/gyms/salewa-cube-bolzano-sud/parete-archivio-2012-01.webp",
           "source": "https://commons.wikimedia.org/wiki/File:Salewa_Climbing_Wall_1,_Bolzano_Bozen,_Italy.jpg",
           "author": "Emilio2005",
           "license": "CC BY-SA 3.0",
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-          "caption": "Foto d’archivio del 2012 · miniatura",
+          "caption": "Foto d’archivio del 2012 · parete di arrampicata",
+          "changes": "Ridimensionata senza ritaglio intenzionale; ricodificata in WebP; metadati incorporati rimossi.",
+          "subjectVerified": true,
+          "reuseAllowed": true
+        },
+        {
+          "kind": "photo",
+          "url": "/media/gyms/salewa-cube-bolzano-sud/salewa-cube-2016.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Salewa_Cube.jpg",
+          "author": "OberalpHR",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "caption": "Facciata della palestra Salewa Cube · archivio 2016",
+          "changes": "Ridimensionata senza ritaglio intenzionale; ricodificata in WebP; metadati incorporati rimossi.",
+          "subjectVerified": true,
+          "reuseAllowed": true
+        },
+        {
+          "kind": "photo",
+          "url": "/media/gyms/salewa-cube-bolzano-sud/parete-archivio-2012-04.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Salewa_Climbing_Wall_4,_Bolzano_Bozen,_Italy.jpg",
+          "author": "Emilio2005",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "caption": "Dettaglio della parete strapiombante · archivio 2012",
+          "changes": "Ridimensionata senza ritaglio intenzionale; ricodificata in WebP; metadati incorporati rimossi.",
           "subjectVerified": true,
           "reuseAllowed": true
         }
@@ -4726,12 +4751,13 @@
       "media": [
         {
           "kind": "photo",
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Global_Wall.jpg/960px-Global_Wall.jpg",
+          "url": "/media/gyms/global-wall-borgo-san-dalmazzo/parete-global-wall.webp",
           "source": "https://commons.wikimedia.org/wiki/File:Global_Wall.jpg",
           "author": "Paolitosss",
           "license": "CC BY 4.0",
           "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-          "caption": "Foto di ottobre 2026 · miniatura",
+          "caption": "Parete di arrampicata Global Wall",
+          "changes": "Ridimensionata senza ritaglio intenzionale; ricodificata in WebP; metadati incorporati rimossi.",
           "subjectVerified": true,
           "reuseAllowed": true
         }
@@ -5815,12 +5841,13 @@
       "media": [
         {
           "kind": "photo",
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Big_Up_Empty.jpg/960px-Big_Up_Empty.jpg",
+          "url": "/media/gyms/bigup-climbing-cuneo/sala-bigup.webp",
           "source": "https://commons.wikimedia.org/wiki/File:Big_Up_Empty.jpg",
           "author": "Paolitosss",
           "license": "CC BY 4.0",
           "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-          "caption": "Foto di ottobre 2026 · miniatura",
+          "caption": "Sala di arrampicata BigUp",
+          "changes": "Ridimensionata senza ritaglio intenzionale; ricodificata in WebP; metadati incorporati rimossi.",
           "subjectVerified": true,
           "reuseAllowed": true
         }
@@ -15150,12 +15177,13 @@
       "media": [
         {
           "kind": "photo",
-          "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Vertical_Rock_Vernante.jpg",
+          "url": "/media/gyms/vertical-rock-vernante/parete-vertical-rock.webp",
           "source": "https://commons.wikimedia.org/wiki/File:Vertical_Rock_Vernante.jpg",
           "author": "Paolitosss",
           "license": "CC BY 4.0",
           "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-          "caption": "Parete della palestra Vertical Rock · novembre 2026",
+          "caption": "Parete della palestra Vertical Rock",
+          "changes": "Ridimensionata senza ritaglio intenzionale; ricodificata in WebP; metadati incorporati rimossi.",
           "subjectVerified": true,
           "reuseAllowed": true
         }
