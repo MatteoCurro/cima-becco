@@ -208,9 +208,13 @@ test('Salewa serves its real gallery from this host with distinct physical photo
     expect(body.toString('ascii', 0, 4)).toBe('RIFF');
     expect(body.toString('ascii', 8, 12)).toBe('WEBP');
     paths.add(url);
-    await expect(figure.locator('figcaption a[href^="https://commons.wikimedia.org/wiki/File:"]')).toBeVisible();
-    await expect(figure.locator('figcaption a[href^="https://creativecommons.org/licenses/"]')).toBeVisible();
-    await expect(figure.getByText('ricodificata in WebP',{exact:false})).toBeVisible();
+    if (url.includes('/foto-')) {
+      await expect(figure.getByRole('link',{name:'Uso su Cima Becco autorizzato',exact:true})).toBeVisible();
+    } else {
+      await expect(figure.locator('figcaption a[href^="https://commons.wikimedia.org/wiki/File:"]')).toBeVisible();
+      await expect(figure.locator('figcaption a[href^="https://creativecommons.org/licenses/"]')).toBeVisible();
+      await expect(figure.getByText('ricodificata in WebP',{exact:false})).toBeVisible();
+    }
   }
   expect(paths.size).toBe(pictures.length);
   const staticHtml=await (await request.get(dossier)).text();
