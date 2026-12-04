@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { OrganizationGalleryPanel } from './OrganizationGalleryPanel';
+import { OrganizationDescriptionReview } from './OrganizationDescriptionReview';
 import { OrganizationClaimReview } from './OrganizationClaimReview';
 import { DescriptionPublicationControls } from './DescriptionPublicationControls';
 import { adapters, differences, fieldDefinitions, getEntry, listRevisions, pageTargets, restoreRevision, saveRevision, type EditorialContent, type Entry, type Revision, targetKey, type OrganizationKind, type Target } from '../lib/editorialCms';
@@ -111,7 +112,12 @@ function Editor({target,close}:{target:Target;close:()=>void}) {
         </form>}
       </section>}
     </>}
-    {entry !== undefined && <DescriptionPublicationControls target={target} entry={entry} dirty={dirty} />}
+    {entry !== undefined && <OrganizationDescriptionReview key={targetKey(target.kind,target.atlas_id)}
+      target={target} entry={entry} busy={pending||dirty} onBusy={setPending} onAdopt={row=>{
+        setEntry(row);setDraft(row.content);setChosen(null);setConfirm(false);
+        void listRevisions(target).then(setRevisions).catch(()=>setMessage('Riapri la scheda per aggiornare la cronologia.'));
+      }} />}
+    {entry !== undefined && <DescriptionPublicationControls target={target} entry={entry} dirty={dirty||pending} />}
     {target.kind === 'gym' && <OrganizationGalleryPanel key={target.atlas_id} atlasId={target.atlas_id} />}
     <OrganizationClaimReview target={target} />
   </article>;
