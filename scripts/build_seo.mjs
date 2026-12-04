@@ -1,5 +1,5 @@
-import { buildPageMetadata } from './page_metadata_v1.mjs';
 #!/usr/bin/env node
+import { buildPageMetadata } from './page_metadata_v1.mjs';
 import { writeClimbingGymPages } from './climbing_gyms_v1.mjs';
 /* global process, console */
 /**
