@@ -1,0 +1,15 @@
+# Focus V2: estensione geografica, senza montaggio
+
+Questo helper separato risolve il limite geografico descritto in #349, non il layout dell'anteprima privata. Non cambia `atlasCameraFrame`, non è importato da home o renderer e non introduce zoom, padding, transizioni, filtri o dati nuovi. Canonical e calendari di #348 invariati.
+
+- **Siusi allo Sciliar**: 5 POI e tutte le coordinate delle tracce pubbliche curate Sentiero 15A e Schnürlsteig (14 + 60), corrispondenti agli SHA-256 già fissati in #348. L'unione contiene **74/74 vertici**, con bounds `[[11.552004,46.5356],[11.635903,46.57144]]`. I bounds V1 rimangono invariati e prima non contenevano 14 + 36 vertici. Non si tagliano linee, non si usano solo estremi iniziale/finale e non si convertono vertici in POI.
+- **Rifugio Puez**: senza linee, il risultato coincide con i bounds esatti dei POI. Senza estensione reale ma con un solo punto si restituisce un punto, e con scena vuota si usa soltanto un eventuale centro editoriale valido. Una linea con un punto solo o con un vertice non valido non produce un frame parziale; il chiamante futuro dovrà tenere il fallback V1. Coppie non finite, fuori dominio Web Mercator o da avvolgere sull'antimeridiano sono esplicitamente indisponibili; nessun reperimento di nuovi punti e nessuna espansione in gradi arbitrarie. Un'estensione su un solo asse rimane tale.
+- Riproduzione: `node --test tests/focus-v2-camera-parity-checkpoint.test.mjs tests/focus-v2-geographic-frame.test.mjs`: tre prove Focus nuove e il test diagnostico V1 invariato. Si usano soltanto calendario e catalogo già nel repo, non fonti private.
+
+## Verifiche misurabili ancora necessarie prima di montare
+
+1. **Area utile effettiva**, a larghezze 390, 1440 e 2048 px, annotando altezza e DPR: misurare canvas ed esclusioni DOM per menu, pannelli, controlli, crediti e safe-area. Le esclusioni non sono padding geografico. Calcolare margini in pixel dalle dimensioni dei marker, della linea e delle etichette, non stimarli dai gradi.
+2. **Fit e hit target**: con l'effettiva proiezione/relief dello stato di arrivo, registrare quanti marker e quanti vertici sono dentro l'area utile e la minima distanza in pixel dal bordo/overlay. Per Siusi richiedere 5/5 POI e 74/74 vertici più glyph, etichette e tratti tra vertici visibili; verificare i tap ai margini e nessun elemento interattivo coperto. Ripetere sullo stesso schema per una scena con soli POI.
+3. **Movimento**: misurare agli estremi e negli stati intermedi in cui si presume che tutto sia visibile; ripetere con `prefers-reduced-motion` e con cancellazione del movimento da interazione. Conservare frame, dimensioni, numero elementi esclusi, distanza minima e click target per poter confrontare una futura anteprima autorizzata. Se la safe-area non è sufficiente con quei contenuti, non allargare a gradi arbitrari e non attivare Focus: affrontare il layout/renderer separatamente.
+
+Queste verifiche non sono state eseguite qui: bounds geografici inclusivi non garantiscono visibilità in pixel, assenza di collisioni o parità con un renderer non disponibile.
