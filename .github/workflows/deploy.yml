@@ -121,6 +121,9 @@ jobs:
         run: |
           node -e "require('node:fs').writeFileSync('dist/terra-forma-v1/config.js','window.CB_TERRA_MAPBOX_TOKEN='+JSON.stringify(process.env.TERRA_MAPBOX_TOKEN||'')+';\\n')"
 
+      - name: Check uncompressed Pages artifact budget
+        run: node scripts/check_pages_artifact_budget.mjs dist
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

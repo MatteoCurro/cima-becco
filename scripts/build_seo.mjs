@@ -18,6 +18,7 @@ import { writeClimbingGymPages } from './climbing_gyms_v1.mjs';
  *
  * Usage: node scripts/build_seo.mjs   (run by `npm run build`)
  */
+import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -398,6 +399,11 @@ footer{max-width:880px;margin:0 auto;padding:20px;border-top:1px solid var(--lin
 @media(max-width:660px){.cima-seo-facts,.cima-seo-details{grid-template-columns:repeat(2,minmax(0,1fr))}header{flex-wrap:wrap}main{padding-top:18px}}
 
 `;
+// Identical prerender rules, shared instead of duplicated in each dossier.
+// Use the same root/subpath as the Vite build and keep this link before APP_ASSETS.
+const SEO_STATIC_CSS_NAME = 'seo-prerender-' + createHash('sha256').update(STYLE).digest('hex').slice(0,16) + '.css';
+const SEO_STATIC_CSS_BASE = (process.env.VITE_BASE || '/').replace(/\/+$/, '');
+const SEO_STATIC_CSS_LINK = `<link rel="stylesheet" href="${escape(SEO_STATIC_CSS_BASE + '/assets/' + SEO_STATIC_CSS_NAME)}">`;
 // Le pagine SEO contengono HTML leggibile senza JS; con JS montano la stessa
 // SPA interattiva della home, senza un layout duplicato su permalink.
 const APP_SHELL=readFileSync(join(DIST,'index.html'),'utf8');
@@ -435,7 +441,7 @@ ${noindex ? '<meta name="robots" content="noindex,follow">' : ''}
 <meta name="twitter:description" content="${escape(description)}">
 <meta name="twitter:image" content="${escape(previewImage)}">
 <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
-<style>${STYLE}</style>
+${SEO_STATIC_CSS_LINK}
 ${APP_ASSETS}
 </head>
 <body>
@@ -1874,7 +1880,7 @@ ${routes.map((route) => `- [${route.name}](${SITE}/route/${route.slug}/): ${km(r
 // duplicate pages.
 writeFileSync(
   join(DIST, '404.html'),
-  `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pagina non trovata · Cima Becco</title><meta name="description" content="Questa pagina non è disponibile. Torna a Cima Becco per esplorare l’atlante della montagna."><meta name="robots" content="noindex"><style>${STYLE}</style></head><body><header><a class="brand" href="${SITE}/">${MARK}Cima Becco</a></header><main><h1>Pagina non trovata</h1><p class="sub">L’indirizzo potrebbe essere cambiato o non essere corretto.</p><p><a class="cta" href="${SITE}/">Torna a Cima Becco</a></p></main></body></html>\n`,
+  `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pagina non trovata · Cima Becco</title><meta name="description" content="Questa pagina non è disponibile. Torna a Cima Becco per esplorare l’atlante della montagna."><meta name="robots" content="noindex">${SEO_STATIC_CSS_LINK}</head><body><header><a class="brand" href="${SITE}/">${MARK}Cima Becco</a></header><main><h1>Pagina non trovata</h1><p class="sub">L’indirizzo potrebbe essere cambiato o non essere corretto.</p><p><a class="cta" href="${SITE}/">Torna a Cima Becco</a></p></main></body></html>\n`,
 );
 
 if(editorialAdminEnabled){
@@ -1883,5 +1889,10 @@ if(editorialAdminEnabled){
   writeFileSync(join(adminDir,'index.html'),'<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Amministrazione editoriale · Cima Becco</title>'+APP_ASSETS+'</head><body><div id="root"></div></body></html>\n');
 }
 
+
+// Write after the existing SEO file-budget calculation: the shared asset must
+// not displace any public place or change the sitemap/permalink set.
+mkdirSync(join(DIST,'assets'),{recursive:true});
+writeFileSync(join(DIST,'assets',SEO_STATIC_CSS_NAME),STYLE);
 
 console.log(`SEO: ${pages.length.toLocaleString('en')} pages, sitemap with ${sitemapReport.totalUrls.toLocaleString('en')} URLs, robots.txt, llms.txt for ${SITE}`);
