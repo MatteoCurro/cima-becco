@@ -91,6 +91,8 @@ async function pageFor(user){
     return respond(200,receipt);
    }catch(e){return respond(e.code==='42501'?403:e.code==='PT409'?409:e.code==='PT404'?404:400,{code:e.code});}
   }
+  if(method==='POST'&&name==='cima_org_is_admin')return respond(200,user===admin);
+  if(method==='POST'&&name==='cima_org_description_submission_status')return respond(200,[]);
   // Existing guarded independent UI can fetch state but never starts a write by itself.
   if(method==='POST'&&!['cima_gym_gallery_public','cima_cms_description_public',
        'cima_org_own_description_proposal','cima_org_own_claim_state','cima_org_get_own_claim'].includes(name))
