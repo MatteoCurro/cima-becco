@@ -120,6 +120,31 @@ try{
    actor:owner,jsonScalar:true,inner:listInner,innerArgs:['gym',gym,assign[0],cursor,when],
    validate:r=>{assert.equal(r.length,10);assert(r.every(x=>!first.some(y=>y.id===x.id)));}},scenario);
   if(scenario.endsWith('grants_and_drafts')){
+   const snapshot=async()=>{
+    const result=[];
+    for(const mode of ['force_generic_plan','force_custom_plan'])await roleQ('authenticated',owner,async()=>{
+     await db.exec('set local plan_cache_mode='+mode);
+     const args=['gym',gym,assign[0],cursor];
+     await explain(listSql,args);
+     const p=await explain(listSql,args);
+     result.push([mode,p.Plan['Shared Hit Blocks']]);
+    });
+    return Object.fromEntries(result);
+   };
+   const list=async(at)=> (await roleQ('authenticated',owner,()=>q(listSql,['gym',gym,assign[0],at])))[0].result;
+   const chain=async()=>{let all=[], last=null,sizes=[];for(let i=0;i<20;i++){const rows=await list(last);sizes.push(rows.length);all.push(...rows);if(!rows.length)break;last=rows.at(-1).id;}return {all,sizes};};
+   const denial=async()=>{for(const forbidden of [cursor,'ffffffff-ffff-4fff-8fff-ffffffffffff']){
+    await assert.rejects(roleQ('authenticated',other,()=>q(listSql,['gym',gym,assign[1],forbidden])),e=>e.code==='PT404'&&e.message==='draft not found');
+   }};
+   // Time ties spanning a page boundary. Keep this data identical across both function versions.
+   await q("update cima_cms_private.org_board_posts set created_at='2026-01-01 02:10:00Z' where assignment_id=$1 and split_part(title,' ',3)::int between 105 and 116",[assign[0]]);
+   const before=await chain(), oldBuffers=await snapshot();await denial();
+   assert.equal(new Set(before.all.map(x=>x.id)).size,125);
+   await use('20261204181500_cima_org_board_draft_keyset_plan_v1');
+   const after=await chain(), newBuffers=await snapshot();await denial();
+   assert.deepEqual(after,before);
+   assert(after.sizes.every(n=>n<=10)&&after.sizes.at(-1)===0);
+   console.log(JSON.stringify({comparison:{oldBuffers,newBuffers,sizes:after.sizes,total:after.all.length}}));
    for(const mode of ['force_generic_plan','force_custom_plan'])await roleQ('authenticated',owner,async()=>{
     await db.exec('set local plan_cache_mode='+mode);
     const p=await explain(listSql,['gym',gym,assign[0],cursor]);
