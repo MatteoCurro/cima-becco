@@ -36,6 +36,33 @@ export function gymPositionCredit(p) {
   return '<p>Posizione: © <a href="https://www.openstreetmap.org/copyright">contributori OpenStreetMap</a>.</p>';
 }
 
+const PRICE_TYPES = new Set(['single','reduced','student','child','family','multi-entry','subscription','first-visit']);
+const eur = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' });
+function validAdmissionPrices(prices, sources) {
+  if (!prices || prices.currency !== 'EUR' || !/^\d{4}-\d{2}-\d{2}$/.test(prices.checkedOn) ||
+      !https(prices.source) || !sources.includes(prices.source) || !Array.isArray(prices.options) || !prices.options.length) return false;
+  const checked = new Date(prices.checkedOn);
+  if (!Number.isFinite(checked.valueOf()) || checked.toISOString().slice(0,10) !== prices.checkedOn) return false;
+  const seen = new Set();
+  return prices.options.every(option => {
+    if (!option || !PRICE_TYPES.has(option.type) || !text(option.label) || option.label.length > 120 ||
+        !Number.isSafeInteger(option.amountCents) || option.amountCents < 0 ||
+        (option.notes !== undefined && (!text(option.notes) || option.notes.length > 400))) return false;
+    const label = option.label.trim().toLocaleLowerCase('it-IT');
+    if (seen.has(label)) return false;
+    seen.add(label);
+    return true;
+  });
+}
+function gymMediaHtml(media, alt, label, escape) {
+  if (!media) return '';
+  return '<figure><img src="'+escape(media.url)+'" alt="'+escape(alt)+'" loading="lazy"><figcaption>'+
+    (label ? escape(label)+' · ' : '')+
+    (media.caption ? escape(media.caption)+' · ' : '')+
+    '<a href="'+escape(media.source)+'">'+escape(media.author)+'</a> · <a href="'+escape(media.licenseUrl)+'">'+
+    escape(media.license)+'</a></figcaption></figure>';
+}
+
 function validOpeningHours(schedule, sources) {
   if (!schedule || schedule.timezone !== 'Europe/Rome' || !/^\d{4}-\d{2}-\d{2}$/.test(schedule.checkedOn) ||
     !https(schedule.source) || !sources.includes(schedule.source) || !Array.isArray(schedule.week) || !schedule.week.length)
@@ -69,11 +96,15 @@ export function verifyClimbingGyms(value) {
       !Array.isArray(e.sources) || !e.sources.length || !e.sources.every(https) ||
       !Array.isArray(e.disciplines) || !e.disciplines.length || !e.disciplines.every(k => Object.hasOwn(LABELS,k)))
       invalid('identità, discipline o fonti non valide');
+    if (e.aliases !== undefined && (!Array.isArray(e.aliases) || !e.aliases.length || !e.aliases.every(a=>text(a)&&a.length<=160)))
+      invalid('alias non valido');
     if ((e.phone !== null && !/^\+\d{7,15}$/.test(e.phone)) ||
       (e.email !== null && !/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(e.email)))
       invalid('recapito non valido');
     if (e.openingHours !== undefined && !validOpeningHours(e.openingHours,e.sources))
       invalid('orari pubblici non validi o senza fonte');
+    if (e.admissionPrices !== undefined && !validAdmissionPrices(e.admissionPrices,e.sources))
+      invalid('tariffe non valide o senza fonte ufficiale');
     const p = e.position;
     if (p !== null && !validPosition(p)) invalid('posizione senza fonte cartografica verificabile');
     const h = e.height;
@@ -99,7 +130,12 @@ export function writeClimbingGymPages({file,site,page,escape,crumbs}) {
   });
   for (const e of gyms) {
     const photo=e.media.find(m=>m.kind==='photo');
+    const logo=e.media.find(m=>m.kind==='logo');
     const hours=e.openingHours;
+    const prices=e.admissionPrices;
+    const priceHtml=prices ? '<h2>Ingressi e prezzi</h2><ul class="list">'+prices.options.map(option =>
+      '<li>'+escape(option.label)+': '+escape(eur.format(option.amountCents/100))+(option.notes?' · '+escape(option.notes):'')+'</li>').join('')+
+      '</ul><p>Verificati il <time datetime="'+escape(prices.checkedOn)+'">'+escape(prices.checkedOn.split('-').reverse().join('/'))+'</time> · <a href="'+escape(prices.source)+'">Tariffe ufficiali</a></p>' : '';
     const openingHtml=hours?'<h2>Orari di apertura</h2><ul class="list">'+hours.week.map(row=>
       '<li>'+DAY_LABELS[row.day]+(row.season?' ('+MONTH_LABELS[row.season[0]-1]+'–'+MONTH_LABELS[row.season[1]-1]+')':'')+
       ': '+(row.intervals.length?row.intervals.map(period=>period.opens+'–'+period.closes).join(' · '):'Chiuso')+'</li>').join('')+
@@ -114,13 +150,12 @@ export function writeClimbingGymPages({file,site,page,escape,crumbs}) {
         ...(e.phone?{telephone:e.phone}:{}),
         ...(e.position && e.position.provider !== 'anncsu'?{geo:{'@type':'GeoCoordinates',latitude:e.position.lat,longitude:e.position.lng}}:{})},
       body:crumbs([['Palestre',index],[e.name,null]])+'<h1>'+escape(e.name)+'</h1>'+
-        (photo?'<figure><img src="'+escape(photo.url)+'" alt="'+escape(e.name)+'" loading="lazy"><figcaption>'+
-          (photo.caption?escape(photo.caption)+' · ':'')+'<a href="'+escape(photo.source)+'">'+escape(photo.author)+
-          '</a> · <a href="'+escape(photo.licenseUrl)+'">'+escape(photo.license)+'</a></figcaption></figure>':'')+
+        gymMediaHtml(logo,'Logo di '+e.name,'Logo',escape)+
+        gymMediaHtml(photo,e.name,'',escape)+
         '<p>'+escape(e.description)+'</p><p>'+escape(e.address)+'</p><p>'+
         escape(e.disciplines.map(k => LABELS[k]).join(' · '))+'</p>'+
         '<p><a href="'+escape(e.sources[0])+'" rel="noopener noreferrer">Sito ufficiale</a></p>'+
-        openingHtml+
+        openingHtml+priceHtml+
         gymPositionCredit(e.position),
     });
   }

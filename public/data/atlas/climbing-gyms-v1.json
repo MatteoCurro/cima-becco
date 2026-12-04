@@ -16,7 +16,8 @@
         "https://www.kingrock.it/orari-e-contatti/",
         "https://www.kingrock.it/king-rock/sala-vertical/",
         "https://www.kingrock.it/",
-        "https://www.kingrock.it/king-rock/sala-boulder/"
+        "https://www.kingrock.it/king-rock/sala-boulder/",
+        "https://www.kingrock.it/ingressi-e-abbonamenti/ingressi-ed-abbonamenti/"
       ],
       "disciplines": [
         "boulder",
@@ -42,7 +43,47 @@
         "surveyMethod": 3
       },
       "media": [],
-      "verifiedOn": "2026-12-03"
+      "verifiedOn": "2026-12-03",
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.kingrock.it/ingressi-e-abbonamenti/ingressi-ed-abbonamenti/",
+        "options": [
+          {
+            "type": "single",
+            "label": "Singolo intero",
+            "amountCents": 1600
+          },
+          {
+            "type": "single",
+            "label": "Mattutino intero",
+            "amountCents": 1300,
+            "notes": "Lun–ven, 09:00–15:00."
+          },
+          {
+            "type": "reduced",
+            "label": "Singolo Under 25, Over 65 e guide alpine",
+            "amountCents": 1300
+          },
+          {
+            "type": "reduced",
+            "label": "Singolo Under 14 e agonisti",
+            "amountCents": 1100
+          },
+          {
+            "type": "child",
+            "label": "Fino a 8 anni accompagnati",
+            "amountCents": 0,
+            "notes": "Un ingresso omaggio per ogni accompagnatore pagante."
+          },
+          {
+            "type": "multi-entry",
+            "label": "10 ingressi interi",
+            "amountCents": 14500,
+            "notes": "Validi 6 mesi. Tessera King Rock obbligatoria per il carnet (€5)."
+          }
+        ]
+      }
     },
     {
       "id": "it-gym-0002",
@@ -55,7 +96,8 @@
       "email": "info@bsideclimbing.it",
       "sources": [
         "https://www.bsideclimbing.it/",
-        "https://www.bsideclimbing.it/palestra/"
+        "https://www.bsideclimbing.it/palestra/",
+        "https://www.bsideclimbing.it/orari-e-tariffe/"
       ],
       "disciplines": [
         "boulder"
@@ -147,6 +189,50 @@
             ]
           }
         ]
+      },
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.bsideclimbing.it/orari-e-tariffe/",
+        "options": [
+          {
+            "type": "single",
+            "label": "Ingresso non socio",
+            "amountCents": 1800,
+            "notes": "Per chi non ha la tessera FASI."
+          },
+          {
+            "type": "first-visit",
+            "label": "Prima prova intera",
+            "amountCents": 1000
+          },
+          {
+            "type": "first-visit",
+            "label": "Prima prova studenti",
+            "amountCents": 800
+          },
+          {
+            "type": "single",
+            "label": "Singolo intero",
+            "amountCents": 1000
+          },
+          {
+            "type": "reduced",
+            "label": "Studenti Under 26 e categorie agevolate",
+            "amountCents": 800,
+            "notes": "Anche pensionati, guide alpine e istruttori CAI."
+          },
+          {
+            "type": "child",
+            "label": "Under 14",
+            "amountCents": 500
+          },
+          {
+            "type": "multi-entry",
+            "label": "10 ingressi interi",
+            "amountCents": 9000
+          }
+        ]
       }
     },
     {
@@ -183,11 +269,12 @@
       "region": "Piemonte",
       "address": "Via Reiss Romoli 122/10, Torino",
       "phone": "+393517506460",
-      "email": null,
+      "email": "boulderbar@gmail.com",
       "sources": [
         "https://www.boulderbar.it/index.php/dove-siamo",
         "https://www.boulderbar.it/index.php/chi-siamo/palestra",
-        "https://www.boulderbar.it/index.php/news"
+        "https://www.boulderbar.it/index.php/news",
+        "https://www.boulderbar.it/index.php/orari-e-tariffe"
       ],
       "disciplines": [
         "boulder"
@@ -200,7 +287,44 @@
       },
       "position": null,
       "media": [],
-      "verifiedOn": "2026-12-03"
+      "verifiedOn": "2026-12-03",
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.boulderbar.it/index.php/orari-e-tariffe",
+        "options": [
+          {
+            "type": "first-visit",
+            "label": "Primo ingresso con nuovo tesseramento",
+            "amountCents": 500,
+            "notes": "Scarpette incluse. Aggiungere la tessera secondo il periodo e la categoria; certificato medico richiesto."
+          },
+          {
+            "type": "single",
+            "label": "Singolo intero",
+            "amountCents": 1000,
+            "notes": "Richiesti tessera UISP o FASI valida e certificato medico sportivo."
+          },
+          {
+            "type": "student",
+            "label": "Studenti Under 25",
+            "amountCents": 800,
+            "notes": "Richiesti tessera UISP o FASI valida e certificato medico sportivo."
+          },
+          {
+            "type": "child",
+            "label": "Under 14",
+            "amountCents": 600,
+            "notes": "Richiesti tessera UISP o FASI valida e certificato medico sportivo."
+          },
+          {
+            "type": "multi-entry",
+            "label": "10 ingressi interi",
+            "amountCents": 9000,
+            "notes": "Richiesti tessera UISP o FASI valida e certificato medico sportivo. Carnet senza scadenza."
+          }
+        ]
+      }
     },
     {
       "id": "it-gym-0005",
@@ -213,7 +337,8 @@
       "email": "info@arenaboulder.it",
       "sources": [
         "https://www.arenaboulder.it/contatti/",
-        "https://www.arenaboulder.it/"
+        "https://www.arenaboulder.it/",
+        "https://www.arenaboulder.it/ingressi/"
       ],
       "disciplines": [
         "boulder"
@@ -227,7 +352,43 @@
         "license": "ODbL"
       },
       "media": [],
-      "verifiedOn": "2026-12-03"
+      "verifiedOn": "2026-12-03",
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.arenaboulder.it/ingressi/",
+        "options": [
+          {
+            "type": "single",
+            "label": "Giornaliero intero",
+            "amountCents": 1100
+          },
+          {
+            "type": "reduced",
+            "label": "Giornaliero ridotto",
+            "amountCents": 950,
+            "notes": "Per le categorie ammesse indicate dal gestore."
+          },
+          {
+            "type": "child",
+            "label": "Sotto i 6 anni",
+            "amountCents": 500,
+            "notes": "È necessario un accompagnatore responsabile."
+          },
+          {
+            "type": "subscription",
+            "label": "Mensile intero",
+            "amountCents": 7000,
+            "notes": "Per gli associati; quota associativa €12 a parte."
+          },
+          {
+            "type": "multi-entry",
+            "label": "11 ingressi interi",
+            "amountCents": 10400,
+            "notes": "Per gli associati; quota associativa €12 a parte."
+          }
+        ]
+      }
     },
     {
       "id": "it-gym-0006",
@@ -446,6 +607,37 @@
             ]
           }
         ]
+      },
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.stonemonkey.it/index.php/it/orari-e-tariffe",
+        "options": [
+          {
+            "type": "single",
+            "label": "Ingresso singolo",
+            "amountCents": 1000,
+            "notes": "Iscrizione annuale e tessera FASI obbligatorie; quote a parte."
+          },
+          {
+            "type": "child",
+            "label": "Under 16 accompagnati",
+            "amountCents": 500,
+            "notes": "Iscrizione annuale e tessera FASI obbligatorie; quote a parte."
+          },
+          {
+            "type": "multi-entry",
+            "label": "10 ingressi",
+            "amountCents": 7000,
+            "notes": "Carnet nominale valido 6 mesi. Iscrizione annuale e tessera FASI obbligatorie; quote a parte."
+          },
+          {
+            "type": "subscription",
+            "label": "Mensile",
+            "amountCents": 6000,
+            "notes": "Durata 30 giorni. Iscrizione annuale e tessera FASI obbligatorie; quote a parte."
+          }
+        ]
       }
     },
     {
@@ -517,7 +709,8 @@
       "email": "info@rockit-arrampicataroma.it",
       "sources": [
         "https://www.rockit-arrampicataroma.it/contatti/",
-        "https://www.rockit-arrampicataroma.it/la-struttura/"
+        "https://www.rockit-arrampicataroma.it/la-struttura/",
+        "https://www.rockit-arrampicataroma.it/abbonamenti/"
       ],
       "disciplines": [
         "climbing"
@@ -606,6 +799,45 @@
             ]
           }
         ]
+      },
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.rockit-arrampicataroma.it/abbonamenti/",
+        "options": [
+          {
+            "type": "first-visit",
+            "label": "Primo ingresso",
+            "amountCents": 1200
+          },
+          {
+            "type": "single",
+            "label": "Senza tesseramento dalla seconda visita",
+            "amountCents": 1800
+          },
+          {
+            "type": "single",
+            "label": "Singolo intero",
+            "amountCents": 1200,
+            "notes": "Il gestore pubblica separatamente la quota di iscrizione (€40 per 365 giorni)."
+          },
+          {
+            "type": "multi-entry",
+            "label": "12 ingressi interi",
+            "amountCents": 12000,
+            "notes": "Valido 12 mesi."
+          },
+          {
+            "type": "subscription",
+            "label": "Mensile intero",
+            "amountCents": 7500
+          },
+          {
+            "type": "subscription",
+            "label": "Trimestrale intero",
+            "amountCents": 19500
+          }
+        ]
       }
     },
     {
@@ -675,7 +907,67 @@
         "surveyMethod": 3
       },
       "media": [],
-      "verifiedOn": "2026-12-03"
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.scalart.it/contatti/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "14:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "09:00",
+                "closes": "12:00"
+              },
+              {
+                "opens": "14:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "14:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "09:00",
+                "closes": "12:00"
+              },
+              {
+                "opens": "14:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "14:00",
+                "closes": "22:00"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "it-gym-0014",
@@ -706,7 +998,50 @@
         "surveyMethod": 4
       },
       "media": [],
-      "verifiedOn": "2026-12-03"
+      "verifiedOn": "2026-12-03",
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.freeclimbingnapoli.it/",
+        "options": [
+          {
+            "type": "single",
+            "label": "Singolo open non soci",
+            "amountCents": 1700,
+            "notes": "Per chi ha meno di 14 anni occorre prenotare una lezione con istruttore."
+          },
+          {
+            "type": "single",
+            "label": "Singolo open soci",
+            "amountCents": 1200,
+            "notes": "Quota associativa annuale distinta (€30). Per chi ha meno di 14 anni serve prenotare una lezione con istruttore."
+          },
+          {
+            "type": "multi-entry",
+            "label": "3 ingressi open non soci",
+            "amountCents": 4700,
+            "notes": "Valido 2 mesi."
+          },
+          {
+            "type": "multi-entry",
+            "label": "5 ingressi open non soci",
+            "amountCents": 7000,
+            "notes": "Valido 4 mesi."
+          },
+          {
+            "type": "multi-entry",
+            "label": "5 ingressi open soci",
+            "amountCents": 5000,
+            "notes": "Valido 1 mese."
+          },
+          {
+            "type": "multi-entry",
+            "label": "11 ingressi open soci",
+            "amountCents": 9500,
+            "notes": "Valido 4 mesi."
+          }
+        ]
+      }
     },
     {
       "id": "it-gym-0015",
@@ -795,6 +1130,25 @@
           {
             "day": "sun",
             "intervals": []
+          }
+        ]
+      },
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-03",
+        "source": "https://doubledyno.it/",
+        "options": [
+          {
+            "type": "subscription",
+            "label": "Open mensile",
+            "amountCents": 4500,
+            "notes": "Accesso libero alla palestra; quota associativa annuale a parte."
+          },
+          {
+            "type": "subscription",
+            "label": "Open mensile con un corso",
+            "amountCents": 5500,
+            "notes": "Include un corso; quota associativa annuale a parte."
           }
         ]
       }
@@ -1329,7 +1683,8 @@
       "phone": "+393780679980",
       "email": "info@lacruxssd.it",
       "sources": [
-        "https://www.lacruxssd.it/"
+        "https://www.lacruxssd.it/",
+        "https://www.lacruxssd.it/negozio/"
       ],
       "disciplines": [
         "climbing"
@@ -1415,6 +1770,23 @@
           {
             "day": "sun",
             "intervals": []
+          }
+        ]
+      },
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.lacruxssd.it/negozio/",
+        "options": [
+          {
+            "type": "subscription",
+            "label": "Mensile adulti",
+            "amountCents": 4500
+          },
+          {
+            "type": "multi-entry",
+            "label": "10 ingressi",
+            "amountCents": 7000
           }
         ]
       }
@@ -1517,7 +1889,7 @@
         "climbing",
         "boulder"
       ],
-      "description": "Impianto indoor di Macerata con una zona boulder e corsi di arrampicata per adulti e bambini.",
+      "description": "Impianto indoor di Macerata con zona boulder e corsi per adulti e bambini. La scheda riporta gli orari invernali certi: per gli orari estivi e le aperture domenicali condizionate consulta il gestore.",
       "height": null,
       "position": {
         "lat": 43.305407,
@@ -1531,7 +1903,92 @@
         "surveyMethod": 4
       },
       "media": [],
-      "verifiedOn": "2026-12-03"
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.comune.macerata.it/vivere-il-comune/luoghi/arterisko-climbing/",
+        "week": [
+          {
+            "day": "mon",
+            "season": [
+              10,
+              5
+            ],
+            "intervals": [
+              {
+                "opens": "16:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "season": [
+              10,
+              5
+            ],
+            "intervals": [
+              {
+                "opens": "13:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "season": [
+              10,
+              5
+            ],
+            "intervals": [
+              {
+                "opens": "16:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "season": [
+              10,
+              5
+            ],
+            "intervals": [
+              {
+                "opens": "13:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "season": [
+              10,
+              5
+            ],
+            "intervals": [
+              {
+                "opens": "16:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "season": [
+              10,
+              4
+            ],
+            "intervals": [
+              {
+                "opens": "13:00",
+                "closes": "20:00"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "it-gym-0029",
@@ -2110,7 +2567,17 @@
       ],
       "description": "Nel palazzetto Raiffeisen di Termeno si può scalare da primi di cordata o allenarsi nella sala boulder. L’area a corda conta circa 65 vie e la sala boulder comprende una parete di allenamento.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 46.3402649,
+        "lng": 11.240175,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "33318984",
+        "surveyMethod": 3
+      },
       "media": [],
       "verifiedOn": "2026-12-03",
       "openingHours": {
@@ -3846,7 +4313,17 @@
         "kind": "boulder",
         "source": "https://www.stonetempleclimbing.com/arrampicata-3/"
       },
-      "position": null,
+      "position": {
+        "lat": 44.7641525,
+        "lng": 10.3268538,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "30793046",
+        "surveyMethod": 3
+      },
       "media": [],
       "verifiedOn": "2026-12-03",
       "openingHours": {
@@ -4631,7 +5108,7 @@
         "boulder",
         "top-rope"
       ],
-      "description": "Nello Sport Center di Courmayeur si arrampica su pareti a corda alte fino a 12 metri. Ci sono anche un’area boulder, una MoonBoard e uno spazio di allenamento con travi. Gli orari cambiano con la stagione.",
+      "description": "Allo Sport Center di Courmayeur ci sono pareti a corda fino a 12 metri, una zona boulder con muri fino a 4,5 metri e una MoonBoard. La scheda riporta gli orari invernali: per periodo estivo, festività e aperture straordinarie consulta il gestore.",
       "height": {
         "metres": 12,
         "kind": "wall",
@@ -4639,7 +5116,147 @@
       },
       "position": null,
       "media": [],
-      "verifiedOn": "2026-12-03"
+      "verifiedOn": "2026-12-03",
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-03",
+        "source": "https://climbingcentercourmayeur.com/",
+        "options": [
+          {
+            "type": "single",
+            "label": "Singolo intero senza materiale",
+            "amountCents": 1600
+          },
+          {
+            "type": "single",
+            "label": "Singolo intero con materiale",
+            "amountCents": 2100
+          },
+          {
+            "type": "reduced",
+            "label": "Singolo ridotto senza materiale",
+            "amountCents": 1300,
+            "notes": "Per le categorie agevolate elencate dal gestore."
+          },
+          {
+            "type": "reduced",
+            "label": "Singolo ridotto con materiale",
+            "amountCents": 1800,
+            "notes": "Per le categorie agevolate elencate dal gestore."
+          },
+          {
+            "type": "multi-entry",
+            "label": "5 ingressi tesserati",
+            "amountCents": 5500,
+            "notes": "Tessera FASI in corso di validità."
+          },
+          {
+            "type": "multi-entry",
+            "label": "10 ingressi tesserati",
+            "amountCents": 9500,
+            "notes": "Tessera FASI in corso di validità."
+          },
+          {
+            "type": "subscription",
+            "label": "Mensile tesserati",
+            "amountCents": 8500,
+            "notes": "Tessera FASI in corso di validità."
+          }
+        ]
+      },
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://climbingcentercourmayeur.com/",
+        "week": [
+          {
+            "day": "mon",
+            "season": [
+              10,
+              4
+            ],
+            "intervals": []
+          },
+          {
+            "day": "tue",
+            "season": [
+              10,
+              4
+            ],
+            "intervals": [
+              {
+                "opens": "13:00",
+                "closes": "21:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "season": [
+              10,
+              4
+            ],
+            "intervals": [
+              {
+                "opens": "15:00",
+                "closes": "21:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "season": [
+              10,
+              4
+            ],
+            "intervals": [
+              {
+                "opens": "13:00",
+                "closes": "21:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "season": [
+              10,
+              4
+            ],
+            "intervals": [
+              {
+                "opens": "15:30",
+                "closes": "21:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "season": [
+              10,
+              4
+            ],
+            "intervals": [
+              {
+                "opens": "13:00",
+                "closes": "21:00"
+              }
+            ]
+          },
+          {
+            "day": "sun",
+            "season": [
+              10,
+              4
+            ],
+            "intervals": [
+              {
+                "opens": "10:30",
+                "closes": "21:00"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "it-gym-0070",
@@ -4919,36 +5536,55 @@
     {
       "id": "it-gym-0075",
       "slug": "sportler-climbing-center-silea",
-      "name": "Sportler Climbing Center",
+      "name": "MoveLab Climbing",
       "city": "Silea",
       "region": "Veneto",
-      "address": "Via Combattenti Alleati 1, Silea",
-      "phone": "+393459248671",
-      "email": "info@sportlerclimbingcenter.it",
+      "address": "Via Combattenti Alleati 1, 31057 Silea",
+      "phone": "+393762961193",
+      "email": "info@movelab-climbing.it",
       "sources": [
-        "https://sportlerclimbingcenter.it/contatti-contatti",
-        "https://sportlerclimbingcenter.it/home1"
+        "https://movelab-climbing.it/",
+        "https://form.jotform.com/261032074940045"
       ],
       "disciplines": [
         "lead",
+        "top-rope",
         "boulder"
       ],
-      "description": "A Silea, Sportler Climbing Center offre vie a corda su diverse inclinazioni e una zona boulder. Le aperture domenicali estive dipendono dal meteo; sono disponibili ingressi singoli.",
-      "height": null,
-      "position": null,
+      "description": "MoveLab Climbing, già Sportler Climbing Center, è una palestra di arrampicata indoor a Silea con pareti a corda fino a 17 metri e un'area boulder. Propone lezioni di prova, corsi per bambini, ragazzi e adulti, lezioni individuali e attività per le scuole.",
+      "height": {
+        "metres": 17,
+        "kind": "wall",
+        "source": "https://movelab-climbing.it/"
+      },
+      "position": {
+        "lat": 45.6512638,
+        "lng": 12.3062094,
+        "source": "https://www.openstreetmap.org/way/246536232",
+        "license": "ODbL"
+      },
       "media": [],
       "verifiedOn": "2026-12-03",
       "openingHours": {
         "timezone": "Europe/Rome",
         "checkedOn": "2026-12-03",
-        "source": "https://sportlerclimbingcenter.it/contatti-contatti",
+        "source": "https://movelab-climbing.it/",
         "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "22:30"
+              }
+            ]
+          },
           {
             "day": "tue",
             "intervals": [
               {
                 "opens": "09:00",
-                "closes": "23:00"
+                "closes": "22:30"
               }
             ]
           },
@@ -4957,7 +5593,7 @@
             "intervals": [
               {
                 "opens": "09:00",
-                "closes": "23:00"
+                "closes": "22:30"
               }
             ]
           },
@@ -4966,7 +5602,7 @@
             "intervals": [
               {
                 "opens": "09:00",
-                "closes": "23:00"
+                "closes": "22:30"
               }
             ]
           },
@@ -4975,7 +5611,7 @@
             "intervals": [
               {
                 "opens": "09:00",
-                "closes": "23:00"
+                "closes": "22:30"
               }
             ]
           },
@@ -4984,7 +5620,7 @@
             "intervals": [
               {
                 "opens": "09:00",
-                "closes": "20:00"
+                "closes": "19:30"
               }
             ]
           },
@@ -4993,13 +5629,76 @@
             "intervals": [
               {
                 "opens": "09:00",
-                "closes": "20:00"
+                "closes": "19:30"
               }
-            ],
-            "season": [
-              10,
-              5
             ]
+          }
+        ]
+      },
+      "aliases": [
+        "Sportler Climbing Center"
+      ],
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-03",
+        "source": "https://movelab-climbing.it/",
+        "options": [
+          {
+            "type": "single",
+            "label": "Giornaliero adulti",
+            "amountCents": 1600
+          },
+          {
+            "type": "reduced",
+            "label": "Giornaliero under 25 / over 65",
+            "amountCents": 1300
+          },
+          {
+            "type": "child",
+            "label": "Giornaliero fino a 14 anni",
+            "amountCents": 1050
+          },
+          {
+            "type": "reduced",
+            "label": "Daytime adulti",
+            "amountCents": 1250,
+            "notes": "Valida mar–ven con acquisto entro le 15:00, solo alla cassa."
+          },
+          {
+            "type": "reduced",
+            "label": "Daytime under 25 / over 65",
+            "amountCents": 1000,
+            "notes": "Valida mar–ven con acquisto entro le 15:00, solo alla cassa."
+          },
+          {
+            "type": "child",
+            "label": "Daytime fino a 14 anni",
+            "amountCents": 800,
+            "notes": "Valida mar–ven con acquisto entro le 15:00, solo alla cassa."
+          },
+          {
+            "type": "multi-entry",
+            "label": "10 ingressi adulti",
+            "amountCents": 12600,
+            "notes": "10 ingressi, 6 mesi, acquisto online con tessera attiva e certificato medico approvato."
+          },
+          {
+            "type": "multi-entry",
+            "label": "10 ingressi under 25",
+            "amountCents": 9900,
+            "notes": "10 ingressi, 6 mesi, acquisto online con tessera attiva e certificato medico approvato."
+          },
+          {
+            "type": "multi-entry",
+            "label": "10 ingressi dai 65 anni",
+            "amountCents": 9900,
+            "notes": "10 ingressi, 6 mesi, acquisto online con tessera attiva e certificato medico approvato."
+          },
+          {
+            "type": "multi-entry",
+            "label": "10 ingressi fino a 14 anni",
+            "amountCents": 8100,
+            "notes": "10 ingressi, 6 mesi, acquisto online con tessera attiva e certificato medico approvato. Serve la tessera Under 16."
           }
         ]
       }
@@ -6029,7 +6728,7 @@
       "disciplines": [
         "boulder"
       ],
-      "description": "Megalab Climbing è una sala boulder in via Roma a Vallecrosia. Il club pubblica i dettagli dei pannelli e dei set di prese usati per gli allenamenti.",
+      "description": "Sala boulder in via Roma a Vallecrosia. Per l’allenamento dispone di due configurazioni MoonBoard, a 25° e 40°; sul sito il club indica i set di prese e i dettagli di configurazione.",
       "height": null,
       "position": {
         "lat": 43.7874963,
@@ -6716,7 +7415,7 @@
         "boulder",
         "climbing"
       ],
-      "description": "Il Vertical Climbing Center di Siracusa dispone di due sale boulder e di una parete didattica per i corsi a corda. Nell’area di allenamento ci sono MoonBoard, Campus Board e trave.",
+      "description": "Palestra di Siracusa con circa 300 m² arrampicabili, due sale boulder e pareti didattiche, anche per corsi con corda. Per l’allenamento sono disponibili una MoonBoard e pannelli Campus.",
       "height": null,
       "position": {
         "lat": 37.0765871,
@@ -7342,7 +8041,17 @@
         "kind": "boulder",
         "source": "https://www.v10climbing.it/palestra/"
       },
-      "position": null,
+      "position": {
+        "lat": 39.2631239,
+        "lng": 9.1775916,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "12677674",
+        "surveyMethod": 4
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -9541,7 +10250,17 @@
         "kind": "wall",
         "source": "https://www.caisassari.it/gruppo-palestra/"
       },
-      "position": null,
+      "position": {
+        "lat": 40.716014,
+        "lng": 8.5766463,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "3268599",
+        "surveyMethod": 3
+      },
       "media": [],
       "verifiedOn": "2026-12-03",
       "openingHours": {
@@ -12540,7 +13259,32 @@
         "surveyMethod": 3
       },
       "media": [],
-      "verifiedOn": "2026-12-03"
+      "verifiedOn": "2026-12-03",
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.monkyproject.it/terms",
+        "options": [
+          {
+            "type": "subscription",
+            "label": "Mensile multisport",
+            "amountCents": 8000,
+            "notes": "30 giorni. L’abbonamento comprende l’accesso alla struttura; i corsi seguono il calendario del gestore."
+          },
+          {
+            "type": "subscription",
+            "label": "Trimestrale multisport",
+            "amountCents": 20000,
+            "notes": "90 giorni; vale per le attività della palestra, non per il solo climbing."
+          },
+          {
+            "type": "subscription",
+            "label": "Annuale multisport",
+            "amountCents": 50000,
+            "notes": "365 giorni; vale per le attività della palestra, non per il solo climbing."
+          }
+        ]
+      }
     },
     {
       "id": "it-gym-0211",
@@ -12862,7 +13606,17 @@
       ],
       "description": "Sala boulder del centro multidisciplinare MAD Factory a Pellezzano, con parete attrezzata per l'arrampicata indoor senza corda. I corsi di arrampicata hanno disponibilità proprie.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 40.718167,
+        "lng": 14.7735897,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "31602789",
+        "surveyMethod": 4
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -12984,7 +13738,17 @@
       ],
       "description": "Sala boulder al coperto di Tolmezzo, con blocchi rinnovati nel tempo. L'ASD Chiodo Fisso gestisce gli ingressi e mette a disposizione il tesseramento per la pratica indoor.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 46.409285,
+        "lng": 13.014648,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "20414419",
+        "surveyMethod": 3
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -13053,7 +13817,17 @@
       ],
       "description": "Parete della scuola Leonardo da Vinci di Fermo, con appuntamenti serali del CAI riservati ai soci. Il programma indica l'inizio alle 21:15 del martedì.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 43.1558614,
+        "lng": 13.7312367,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "20215406",
+        "surveyMethod": 4
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -13097,7 +13871,17 @@
       ],
       "description": "Parete d'arrampicata al complesso scolastico Leonardo da Vinci di Portogruaro, accessibile ai soci CAI. L'ingresso della sala è dal lato del campo da basket.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 45.780363,
+        "lng": 12.844842,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "6979449",
+        "surveyMethod": 4
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -13119,7 +13903,17 @@
       ],
       "description": "Palestra boulder ad Ariccia, nei Castelli Romani, con ingressi liberi e corsi di arrampicata per principianti, adulti e bambini.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 41.7113579,
+        "lng": 12.6301794,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "28142503",
+        "surveyMethod": 4
+      },
       "media": [],
       "verifiedOn": "2026-12-03",
       "openingHours": {
@@ -13307,7 +14101,1012 @@
       ],
       "description": "Sala boulder a Scorzè con pannelli per l'allenamento e blocchi ritracciati. La palestra offre ingressi singoli e abbonamenti con assicurazione specifica.",
       "height": null,
+      "position": {
+        "lat": 45.5612589,
+        "lng": 12.1221071,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "13740343",
+        "surveyMethod": 4
+      },
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0232",
+      "slug": "crazy-center-prato",
+      "name": "Crazy Center",
+      "city": "Prato",
+      "region": "Toscana",
+      "address": "Via del Bisenzio a San Martino 14, 59100 Prato",
+      "phone": "+393286089543",
+      "email": null,
+      "sources": [
+        "https://www.crazycenter.it/prato/contatti",
+        "https://www.crazycenter.it/prato",
+        "https://www.coni.it/it/registro-societa-sportive/home/registro-2-0/RegistroDettaglio.html?id_societa=127466"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Crazy Center è una palestra di boulder a Prato con lezioni di arrampicata per adulti e bambini. Organizza corsi introduttivi, lezioni individuali e sessioni di allenamento.",
+      "height": null,
       "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.crazycenter.it/prato/contatti",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "14:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "14:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "14:00",
+                "closes": "22:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0233",
+      "slug": "totem-climbing-family-carpi",
+      "name": "Totem Climbing Family",
+      "city": "Carpi",
+      "region": "Emilia-Romagna",
+      "address": "Via Cuneo 51, 41012 Carpi",
+      "phone": "+39059696808",
+      "email": "carpi@cai.it",
+      "sources": [
+        "https://www.lacarpiestatesport.it/it/arrampicata-in-parete-artificiale/156-arrampicata-open-day-2/",
+        "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/emilia-romagna/",
+        "https://www.caicarpi.it/wp/wp-content/uploads/2024/02/Notiziario-CAI-Carpi-2024-01-primavera.pdf#page=7",
+        "https://temponews.it/2024/05/02/vette-e-sentieri-esplora-la-bellezza-della-montagna-con-il-cai-di-carpi/",
+        "https://www.cylex-italia.it/carpi/totem-climbing-family-15635620.html"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "La palestra Totem si trova nella sede del CAI di Carpi. La sezione propone attività su parete artificiale, avviamento al boulder per ragazzi e giornate di prova anche per adulti.",
+      "height": null,
+      "position": {
+        "lat": 44.767487,
+        "lng": 10.867552,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "3424419",
+        "surveyMethod": 4
+      },
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0234",
+      "slug": "chiodofisso-siena",
+      "name": "Chiodofisso",
+      "city": "Siena",
+      "region": "Toscana",
+      "address": "Via Duccio di Boninsegna 76, 53100 Siena",
+      "phone": "+393388686118",
+      "email": "info@aschiodofisso.com",
+      "sources": [
+        "https://aschiodofisso.com/palestra/",
+        "https://aschiodofisso.com/wp-content/uploads/2012/02/regolamentousostruttura.pdf#page=1",
+        "https://aschiodofisso.com/corsi/corsi-adulti/",
+        "https://aschiodofisso.com/"
+      ],
+      "disciplines": [
+        "climbing",
+        "top-rope",
+        "lead"
+      ],
+      "description": "Chiodofisso gestisce la parete di arrampicata con corda nella palestra della scuola Mattioli a Siena. L'associazione organizza corsi base e avanzati; per frequentare la struttura serve il tesseramento.",
+      "height": null,
+      "position": {
+        "lat": 43.3220265,
+        "lng": 11.3437421,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "509889",
+        "surveyMethod": 1
+      },
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://aschiodofisso.com/palestra/",
+        "week": [
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "20:00",
+                "closes": "22:30"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "22:30"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0235",
+      "slug": "palestra-cai-barbisano-pieve-di-soligo",
+      "name": "Palestra CAI di Barbisano",
+      "city": "Pieve di Soligo",
+      "region": "Veneto",
+      "address": "Via Cimitero, area sportiva di Barbisano, 31053 Pieve di Soligo",
+      "phone": "+393297041507",
+      "email": null,
+      "sources": [
+        "https://www.caipievedisoligo.it/index.php/palestra-arrampicata/",
+        "https://www.caipievedisoligo.it/wp-content/uploads/2024/02/CAI_Notiziario_2024_web.pdf#page=11",
+        "https://www.infoboulder.com/?area=94&map=1&mod=plastic"
+      ],
+      "disciplines": [
+        "boulder",
+        "climbing"
+      ],
+      "description": "A Barbisano, frazione di Pieve di Soligo, il CAI gestisce un unico impianto con la sala boulder coperta Tommaso Toffolin e la torre di arrampicata esterna Giovanni e Massimiliano. L'accesso ordinario è riservato ai soci; la sezione pubblica le date aperte a tutti e le chiusure stagionali.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0236",
+      "slug": "3d-climbing-castronno",
+      "name": "3D Climbing",
+      "city": "Castronno",
+      "region": "Lombardia",
+      "address": "Via Monte Grappa 9, 21040 Castronno",
+      "phone": "+393715113486",
+      "email": "info@3dclimbing.it",
+      "sources": [
+        "https://asd3dclimbing.altervista.org/palestra.php",
+        "https://fasi.web.coninet.it/societ%C3%A0.html",
+        "https://www.coni.it/it/registro-societa-sportive/home/registro-2-0/RegistroDettaglio.html?id_societa=105603",
+        "https://asd3dclimbing.altervista.org/bambini.php"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "3D Climbing si trova nella palestra comunale di Castronno. La sala boulder comprende muri verticali, strapiombi e tetti, oltre a un'area di allenamento con MoonBoard, campus board e anelli.",
+      "height": null,
+      "position": {
+        "lat": 45.7517428,
+        "lng": 8.8114647,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "7395578",
+        "surveyMethod": 3
+      },
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0237",
+      "slug": "ortoblock-nuoro",
+      "name": "Ortoblock",
+      "city": "Nuoro",
+      "region": "Sardegna",
+      "address": "Via Monsignor Giuseppe Cogoni 43/45, 08100 Nuoro",
+      "phone": "+393284867027",
+      "email": "ortoblockasd@gmail.com",
+      "sources": [
+        "https://fasi.web.coninet.it/societ%C3%A0/societa.html?layout=elenco&start=200",
+        "https://www.coni.it/it/registro-societa-sportive/home/registro-2-0/registro.html?id_societa=66864&start=56310",
+        "https://www.lanuovasardegna.it/nuoro/cronaca/2013/05/29/news/climber-in-azione-sulle-rocce-dell-ortobene-1.7160235",
+        "https://dovelotrovo.com/en/nuoro/attivita/a-s-d-ortoblock"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Ortoblock è una palestra di arrampicata sportiva a Nuoro, in via Monsignor Cogoni. L'associazione affiliata alla FASI dispone di una parete per allenarsi al coperto; si può usare il recapito del club per verificare le modalità di accesso.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0238",
+      "slug": "bgood-roma-trionfale",
+      "name": "BGOOD · Trionfale",
+      "city": "Roma",
+      "region": "Lazio",
+      "address": "Via Trionfale 11258, 00135 Roma",
+      "phone": "+393387763082",
+      "email": "asdbgood@gmail.com",
+      "sources": [
+        "https://www.asdbgood.it/",
+        "https://www.orangogo.it/corsi/corso-di-arrampicata-per-ragazzi-e-adulti-asd-bgood-roma-1"
+      ],
+      "disciplines": [
+        "boulder",
+        "climbing"
+      ],
+      "description": "BGOOD è una palestra associativa di Roma, in zona Trionfale. Ha settori per arrampicata con corda, blocchi boulder e pannelli di allenamento; propone corsi per adulti e ragazzi.",
+      "height": null,
+      "position": {
+        "lat": 41.9602695,
+        "lng": 12.4112547,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "33173551",
+        "surveyMethod": 3
+      },
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.asdbgood.it/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "22:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0239",
+      "slug": "goatzilla-berbenno-di-valtellina",
+      "name": "GoatZilla",
+      "city": "Berbenno di Valtellina",
+      "region": "Lombardia",
+      "address": "Via Europa 1428, 23010 Berbenno di Valtellina",
+      "phone": "+393520604700",
+      "email": "info@goatzilla.it",
+      "sources": [
+        "https://goatzilla.it/orari",
+        "https://goatzilla.it/",
+        "https://climbingbusinessjournal.com/italian-brand-evolves-from-climbing-holds-and-hangboards-to-gym/"
+      ],
+      "disciplines": [
+        "boulder",
+        "lead"
+      ],
+      "description": "GoatZilla è una palestra di boulder e arrampicata con corda a Berbenno di Valtellina. Comprende una sala MoonBoard per l'allenamento e organizza corsi dedicati al boulder.",
+      "height": {
+        "metres": 4.5,
+        "kind": "boulder",
+        "source": "https://climbingbusinessjournal.com/italian-brand-evolves-from-climbing-holds-and-hangboards-to-gym/"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://goatzilla.it/orari",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "16:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "11:30",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "11:30",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "11:30",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "16:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "18:00"
+              }
+            ]
+          },
+          {
+            "day": "sun",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "18:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0241",
+      "slug": "bosco-dei-cigni-grumento-nova",
+      "name": "Bosco dei Cigni · Arrampicata indoor",
+      "city": "Grumento Nova",
+      "region": "Basilicata",
+      "address": "Località Bosco Maglie, 85050 Grumento Nova",
+      "phone": "+393473059720",
+      "email": "boscodeicigni@legambientebasilicata.it",
+      "sources": [
+        "https://www.appenninolucanoexperience.it/it/parco-appennino/outdoor-experience",
+        "https://www.parks.it/parco.nazionale.val.agri/cen_dettaglio.php?id=1234",
+        "https://www.parcoappenninolucano.it/cea.php",
+        "https://www.basilicataturistica.it/basilicata-en-plein-air/attivita-in-val-dagri/"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Il Centro di educazione ambientale Bosco dei Cigni di Grumento Nova offre arrampicata indoor a Bosco Maglie, nel Parco nazionale dell'Appennino Lucano. Il centro è gestito da Legambiente Val d'Agri; per sapere quando si può utilizzare la parete, si fa riferimento ai recapiti del centro.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0242",
+      "slug": "palasport-cai-alzano-lombardo",
+      "name": "Palasport · Parete CAI",
+      "city": "Alzano Lombardo",
+      "region": "Lombardia",
+      "address": "Piazza Papa Giovanni Paolo II 12, 24022 Alzano Lombardo",
+      "phone": "+390350111006",
+      "email": null,
+      "sources": [
+        "https://caialzano.it/attivita/palestra-di-arrampicata/dove-siamo",
+        "https://caialzano.it/attivita/palestra-di-arrampicata",
+        "https://www.liceoamaldi.edu.it/luogo/palasport/"
+      ],
+      "disciplines": [
+        "climbing",
+        "lead",
+        "top-rope"
+      ],
+      "description": "La parete indoor del Palasport di Alzano Lombardo è gestita dalla sottosezione CAI. Ci sono settori verticali e strapiombanti, con linee attrezzate anche per salire da primi di cordata.",
+      "height": {
+        "metres": 11,
+        "kind": "wall",
+        "source": "https://caialzano.it/attivita/palestra-di-arrampicata/dove-siamo"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0243",
+      "slug": "cai-chiari-climbing",
+      "name": "CAI Chiari Climbing",
+      "city": "Chiari",
+      "region": "Lombardia",
+      "address": "Via Roccafranca 7/B, palestra della scuola Toscanini, 25032 Chiari",
+      "phone": null,
+      "email": "posta@caichiari.it",
+      "sources": [
+        "https://www.caichiari.it/index.php/specialita/climbing",
+        "https://caichiari.it/images/documenti/2026/2026_libretto.pdf#page=30",
+        "https://caichiari.it/images/documenti/2025/2025_lib01.pdf#page=15"
+      ],
+      "disciplines": [
+        "climbing",
+        "lead",
+        "top-rope",
+        "boulder"
+      ],
+      "description": "Nella palestra della scuola Toscanini il CAI di Chiari offre vie da primo e da secondo di cordata, oltre a una zona boulder. Le sessioni libere e i corsi prevedono turni distinti per bambini e adulti.",
+      "height": null,
+      "position": {
+        "lat": 45.5304597,
+        "lng": 9.9255026,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "9020644",
+        "surveyMethod": 4
+      },
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0244",
+      "slug": "muretto-bellaria-pontedera",
+      "name": "Muretto Bellaria · CAI Pontedera",
+      "city": "Pontedera",
+      "region": "Toscana",
+      "address": "Viale Europa 4, Centro polisportivo Bellaria, 56025 Pontedera",
+      "phone": null,
+      "email": "info@caipontedera.it",
+      "sources": [
+        "https://caipontedera.it/muretto/",
+        "https://caipontedera.it/notizie/page/2/"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Il Muretto Bellaria è la parete artificiale nella palestra comunale del Centro polisportivo Bellaria di Pontedera. Il CAI gestisce gli accessi dei soci e indica le condizioni assicurative per una prima prova.",
+      "height": null,
+      "position": {
+        "lat": 43.6539719,
+        "lng": 10.6331914,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "21613413",
+        "surveyMethod": 3
+      },
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://caipontedera.it/muretto/",
+        "week": [
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "20:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "20:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "20:00",
+                "closes": "22:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0245",
+      "slug": "palestra-cai-treviglio-rossini",
+      "name": "Palestra Rossini · CAI Treviglio",
+      "city": "Treviglio",
+      "region": "Lombardia",
+      "address": "Via Amerigo Vespucci 2, 24047 Treviglio",
+      "phone": "+39036347645",
+      "email": null,
+      "sources": [
+        "https://www.caitreviglio.it/attivita/palestra-arrampicata",
+        "https://it.readkong.com/page/club-alpino-italiano-sezione-di-treviglio-cai-treviglio-7501395"
+      ],
+      "disciplines": [
+        "climbing",
+        "boulder"
+      ],
+      "description": "Nella palestra comunale Francesco Rossini di Treviglio il CAI gestisce una parete con vie di diversi livelli e tre pannelli boulder inclinati. L'accesso negli orari di apertura è riservato ai soci CAI.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-03",
+        "source": "https://www.caitreviglio.it/attivita/palestra-arrampicata",
+        "week": [
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "20:30",
+                "closes": "22:30"
+              }
+            ],
+            "season": [
+              10,
+              4
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "20:30",
+                "closes": "22:30"
+              }
+            ],
+            "season": [
+              10,
+              4
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0246",
+      "slug": "muzzerone-palasport-la-spezia",
+      "name": "Palasport Mariotti · Scuola Muzzerone",
+      "city": "La Spezia",
+      "region": "Liguria",
+      "address": "Via della Pianta, Palasport Gianfranco Mariotti, 19126 La Spezia",
+      "phone": "+390187564238",
+      "email": "scuolacaimuzzerone@gmail.com",
+      "sources": [
+        "https://www.scuoladiarrampicatamuzzerone.it/?p=75",
+        "https://www.scuoladiarrampicatamuzzerone.it/",
+        "https://www.cailaspezia.it/images/PDF/Libretto_2026.pdf#page=10"
+      ],
+      "disciplines": [
+        "climbing",
+        "boulder"
+      ],
+      "description": "La Scuola di arrampicata Muzzerone gestisce la parete indoor del Palasport Mariotti alla Spezia. Alla struttura per l'arrampicata si affianca un'area per la preparazione atletica, con MoonBoard e pannelli di allenamento.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0247",
+      "slug": "vivere-l-aniene-subiaco",
+      "name": "Vivere l’Aniene · Sala boulder",
+      "city": "Subiaco",
+      "region": "Lazio",
+      "address": "Largo Martiri di Cicchetti 1, 00028 Subiaco",
+      "phone": "+393209681006",
+      "email": null,
+      "sources": [
+        "https://www.viverelaniene.com/arrampicata-indoor-scuole",
+        "https://www.viverelaniene.com/contact",
+        "https://www.viverelaniene.com/scuole"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "Il centro Vivere l’Aniene a Subiaco dispone di una sala boulder indoor e di una parete artificiale all'esterno. Propone lezioni di arrampicata per gruppi scolastici, da prenotare con il centro.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0248",
+      "slug": "jail-rock-aurora-team-fiuggi",
+      "name": "Jail Rock · Aurora Team",
+      "city": "Fiuggi",
+      "region": "Lazio",
+      "address": "Via Casavetere snc, 03014 Fiuggi",
+      "phone": "+393517903911",
+      "email": "info@aurorateam.org",
+      "sources": [
+        "https://www.findglocal.com/IT/Fiuggi/789856737780526/Aurora-Team-Fiuggi",
+        "https://fasi.web.coninet.it/societ%C3%A0.html?start=80",
+        "https://www.lazioverticale.joomlafree.it/palestrearrampicata.htm",
+        "https://anagnia.com/2022/10/29/successo-a-carpineto-romano-per-il-street-boulder-contest/"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Jail Rock è la palestra di arrampicata sportiva della polisportiva Aurora Team a Fiuggi. L'associazione organizza corsi indoor, lezioni di prova e uscite in falesia; per il calendario della palestra indica il proprio recapito.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0249",
+      "slug": "tito-tronconi-sora",
+      "name": "Tito Tronconi · CAI Sora",
+      "city": "Sora",
+      "region": "Lazio",
+      "address": "Via Valfrancesca 7, 03039 Sora",
+      "phone": null,
+      "email": "info@caisora.it",
+      "sources": [
+        "https://cailazio.org/wp-content/uploads/documenti/REGOLAMENTO%20PALESTRA%20caisora.pdf#page=1",
+        "https://www.caisora.it/sito/news/",
+        "https://www.loscarpone.cai.it/mondo-cai/dettaglio/sora-tutto-pronto-per-l%E2%80%99inaugurazione-della-palestra-indoor-%E2%80%9Ct-tronconi%E2%80%9D/",
+        "https://www.caisora.it/sito/la-segreteria/"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "La palestra Tito Tronconi del CAI Sora è una sala boulder con pannelli inclinati, un tetto e un traverso. La sezione organizza corsi e pubblica il calendario degli accessi alla struttura.",
+      "height": {
+        "metres": 4.2,
+        "kind": "boulder",
+        "source": "https://www.loscarpone.cai.it/mondo-cai/dettaglio/sora-tutto-pronto-per-l%E2%80%99inaugurazione-della-palestra-indoor-%E2%80%9Ct-tronconi%E2%80%9D/"
+      },
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0250",
+      "slug": "don-milani-san-teodoro-lamezia-terme",
+      "name": "Don Milani · Parete indoor San Teodoro",
+      "city": "Lamezia Terme",
+      "region": "Calabria",
+      "address": "Via Maggiordomo, plesso San Teodoro, 88046 Lamezia Terme",
+      "phone": "+393389539783",
+      "email": "catanzaro@uisp.it",
+      "sources": [
+        "https://www.uisp.it/catanzaro/pagina/corso-nazionale-di-formazione-per-istruttori-di-arrampicata-a-lamezia-terme",
+        "https://icperripitagoradonmilani.edu.it/wp-content/uploads/2025/03/1-DVR_IC_PERRI-PITAGORA_2024-25-AGGIORNAMENTO-4-GENNAIO.pdf#page=5",
+        "https://www.lametino.it/sport/lamezia-lassociazione-gaiarrampicata-si-e-distinta-a-sport-days-rimini.html",
+        "https://marcorossidoria.blogspot.com/2012/"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "La palestra scolastica Don Milani, nel quartiere San Teodoro di Lamezia Terme, ospita una parete artificiale al coperto utilizzata dalla UISP per la formazione di arrampicata sportiva. Non è documentato un ingresso libero: il contatto riportato è quello del comitato organizzatore delle attività.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0251",
+      "slug": "cubo-bardonecchia",
+      "name": "Il Cubo · Bardonecchia",
+      "city": "Bardonecchia",
+      "region": "Piemonte",
+      "address": "Viale della Vittoria 56, 10052 Bardonecchia",
+      "phone": "+393515117644",
+      "email": "info@polisportivabardonecchia.it",
+      "sources": [
+        "https://bardonecchia.it/strutture/torre-di-arrampicata/",
+        "https://bardonecchia.it/attivita-sportive/arrampicata-e-via-ferrata/",
+        "https://bardonecchia.it/wp-content/uploads/2026/06/Bardonecchia-Welcome-News-15-21-giugno-2026_compressed.pdf#page=8",
+        "https://turismotorino.org/it/visita/eventi/sport-roccia-estate-2026/"
+      ],
+      "disciplines": [
+        "climbing",
+        "boulder"
+      ],
+      "description": "Il Cubo è la palestra di arrampicata indoor presso il palazzetto dello sport di Bardonecchia. Le pareti hanno settori con corda e per boulder, con percorsi per chi comincia e per chi si allena con regolarità.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0252",
+      "slug": "cubo-jesi",
+      "name": "Cubo · Jesi",
+      "city": "Jesi",
+      "region": "Marche",
+      "address": "Via Mazzangrugno 11, 60035 Jesi",
+      "phone": "+393331245466",
+      "email": null,
+      "sources": [
+        "https://www.planetmountain.com/it/palestre-di-arrampicata?provincia=AN",
+        "https://www.agriturismo-ilgirasole.it/Arrampicata.html",
+        "https://www.tuttojesi.it/palestre.asp",
+        "https://trova-aperto.it/jesi/cubo-struttura-di-arrampicata-2661247",
+        "https://www.waze.com/live-map/directions/cubo-struttura-di-arrampicata-via-mazzangrugno-jesi?to=place.w.8716723.86970623.7535798",
+        "https://www.julz.it/arrampicata/"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Il Cubo è una piccola struttura per l'arrampicata indoor in via Mazzangrugno, vicino alla Country House MyNonna a Jesi. Per verificare l'accesso e gli orari della sala è indicato il recapito della struttura.",
+      "height": null,
+      "position": {
+        "lat": 43.511423,
+        "lng": 13.266024,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "27722749",
+        "surveyMethod": 4
+      },
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0253",
+      "slug": "ala-sanremo-pian-di-poma",
+      "name": "ALA Sanremo · Pian di Poma",
+      "city": "Sanremo",
+      "region": "Liguria",
+      "address": "Via Pian di Poma, pista comunale di atletica, 18038 Sanremo",
+      "phone": null,
+      "email": "ala.sanremo@gmail.com",
+      "sources": [
+        "https://www.uisp.it/nazionale/pagina/associazione-ligure-di-arrampicata-a-sanremo-da-33-anni",
+        "https://www.uisp.it/montagna/pagina/associazione-ligure-arrampicata-dal-1993",
+        "https://www.comune.sanremo.im.it/it/vivere/pista-di-atletica",
+        "https://festivalleargentina.com/attivita/arrampicata/",
+        "https://www.rivieratime.news/sanremo-pian-di-poma-nuova-palestra-arrampicata/"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "L'Associazione Ligure Arrampicata ha inaugurato la sua nuova palestra indoor a Pian di Poma, a Sanremo, nell'ottobre 2026. Organizza attività di arrampicata per bambini e ragazzi, con iniziative dedicate anche a chi ha esigenze di accessibilità.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0254",
+      "slug": "palaramini-empoli-parete-uisp",
+      "name": "PalAramini · Parete UISP",
+      "city": "Empoli",
+      "region": "Toscana",
+      "address": "Viale delle Olimpiadi, 50053 Empoli",
+      "phone": null,
+      "email": "empolivaldelsa@uisp.it",
+      "sources": [
+        "https://www.uisp.it/empoli/pagina/palaramini-empoli",
+        "https://www.uisp.it/empoli/files/principale/PALARAMINI/2025-2026/DISPOSIZIONI%20DUSO%20PALARAMINI%20%202025-26.pdf#page=1",
+        "https://www.varietyempoli.it/luoghi/pala-aramini-10/"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Il PalAramini di Empoli dispone di una parete di arrampicata sportiva nella palestra B del complesso comunale. Per modalità di utilizzo, attività e disponibilità della parete, il riferimento è il comitato UISP Empoli Valdelsa.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0255",
+      "slug": "vertical-rock-vernante",
+      "name": "Vertical Rock · Vernante",
+      "city": "Vernante",
+      "region": "Piemonte",
+      "address": "Strada Provinciale Valle Grande 10, 12019 Vernante",
+      "phone": "+390171713275",
+      "email": null,
+      "sources": [
+        "https://www.cuneoclimbing.it/new/2015/02/02/nuova-palestra-di-arrampicata-a-vernante/",
+        "https://palestre.fitness/it/i/24402-palestra-di-arrampicata-vertical-rock-vernante/",
+        "https://www.albergodellavalle.com/site/privacy-cookie-policy",
+        "https://www.oraridiapertura24.it/filiale/Vernante-Vertical%2520Rock%2520S.r.l.%2520-%2520Societ%25E0%2520sportiva%2520dilettantistica-775900T.html",
+        "https://commons.wikimedia.org/wiki/File:Vertical_Rock_Vernante.jpg"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Vertical Rock è la palestra di arrampicata con corda a Vernante, sulla strada per Palanfré. L'edificio, costruito per ospitare la parete, si trova presso l'Albergo della Valle in Strada Provinciale Valle Grande.",
+      "height": null,
+      "position": null,
+      "media": [
+        {
+          "kind": "photo",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Vertical_Rock_Vernante.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Vertical_Rock_Vernante.jpg",
+          "author": "Paolitosss",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "caption": "Parete della palestra Vertical Rock · novembre 2026",
+          "subjectVerified": true,
+          "reuseAllowed": true
+        }
+      ],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0256",
+      "slug": "giuriati-gym-milano-boulder",
+      "name": "Giuriati Gym · Boulder",
+      "city": "Milano",
+      "region": "Lombardia",
+      "address": "Via Pascal 6, 20133 Milano",
+      "phone": "+390223996427",
+      "email": "giuriati@polimi.it",
+      "sources": [
+        "https://www.sport.polimi.it/impianti/giuriati-sports-center/",
+        "https://www.sport.polimi.it/inaugurata-la-nuova-giuriati-gym/",
+        "https://www.sport.polimi.it/masterclass/boulder-indoor/",
+        "https://www.deib.polimi.it/ita/notizie/dettagli/1526"
+      ],
+      "disciplines": [
+        "boulder"
+      ],
+      "description": "La Giuriati Gym del Politecnico di Milano ha una parete boulder indoor donata dal CAI. Il centro sportivo è aperto anche ai non iscritti all'università e organizza lezioni di boulder presso la parete.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "it-gym-0257",
+      "slug": "palestra-cai-villaggio-bellini-crema",
+      "name": "Palestra CAI Crema · Villaggio Bellini",
+      "city": "Crema",
+      "region": "Lombardia",
+      "address": "Via del Picco 7, 26013 Crema",
+      "phone": "+390373203463",
+      "email": null,
+      "sources": [
+        "https://caicrema.it/informazioni-palestra/",
+        "https://caicrema.it/palestra/",
+        "https://informagiovani.comune.cremona.it/content/crema-palestra-cai"
+      ],
+      "disciplines": [
+        "climbing"
+      ],
+      "description": "Nel Villaggio Sportivo Nino Bellini di Crema, il CAI gestisce una parete indoor di 10 metri con più di quaranta vie di difficoltà diverse. Accoglie anche non soci e offre assistenza a chi prova per la prima volta.",
+      "height": {
+        "metres": 10,
+        "kind": "wall",
+        "source": "https://caicrema.it/informazioni-palestra/"
+      },
+      "position": {
+        "lat": 45.3684863,
+        "lng": 9.676573,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "29522229",
+        "surveyMethod": 3
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     }

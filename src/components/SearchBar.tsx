@@ -1,3 +1,4 @@
+import { AtlasIcon } from './AtlasIcon';
 import { navigateHome } from '../lib/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Route, Venue } from '../types';
@@ -509,7 +510,7 @@ export function SearchBar({ venues, routes = [], onPick, onPickRoute = openRoute
             {alpineMatches.map((place) => (
               <button type="button" key={place.slug} className="result-row area-row" onClick={() => pickAlpine(place)}>
                 <span className="result-name">{place.name}</span>
-                <span className="result-meta small muted">{place.kind === 'rifugio' ? 'RIFUGIO' : 'BORGO'}{place.elevationM ? ` · ${place.elevationM} m` : ''} · ESPLORA ↗</span>
+                <span className="result-meta small muted">{place.kind === 'rifugio' ? 'RIFUGIO' : 'BORGO'}{place.elevationM ? ` · ${place.elevationM} m` : ''} · ESPLORA <AtlasIcon name="arrow-up-right" size={14}/></span>
               </button>
             ))}
             {routeRows.map((route) => (

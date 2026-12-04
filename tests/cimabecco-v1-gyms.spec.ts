@@ -21,7 +21,7 @@ test('Palestre direct index lists real entries and filters consistently', async 
   await expect(page.getByText('Via del Timo 21, 09134 Cagliari')).toBeVisible();
   await expect(page.getByText('La posizione sulla mappa non è ancora verificata.',{exact:false})).toBeVisible();
   expect((await page.locator('.cbv1-stage').boundingBox())?.height).toBeLessThan(200);
-  await expect(page.getByRole('link',{name:'Cerca indirizzo su OpenStreetMap'})).toHaveAttribute('href',/openstreetmap\.org\/search\?query=Via%20del%20Timo/);
+  await expect(page.locator('a[href*="openstreetmap.org/search"],a[href*="openstreetmap.org/?mlat="],a[href*="openstreetmap.org/node/"]')).toHaveCount(0);
   await expect(page.getByRole('link',{name:'Sito ufficiale'})).toHaveCount(1);
   await expect(page.getByText('Fonti della scheda',{exact:false})).toHaveCount(0);
   await expect(page.getByRole('heading',{name:'ULTIME NOVITÀ.'})).toHaveCount(0);
@@ -36,7 +36,7 @@ test('coordinate-bearing dossier has a cited pin, direct URL and no horizontal o
   await expect(page.getByRole('heading',{name:'Arena Boulder'})).toBeVisible();
   await expect(page.getByRole('region',{name:'Mappa della palestra'})).toBeVisible();
   await expect(page.getByText('contributori OpenStreetMap',{exact:true})).toBeVisible();
-  await expect(page.getByRole('link',{name:'Apri sulla mappa (OpenStreetMap)'})).toHaveAttribute('href','https://www.openstreetmap.org/node/14253640801');
+  await expect(page.locator('a[href*="openstreetmap.org/search"],a[href*="openstreetmap.org/?mlat="],a[href*="openstreetmap.org/node/"]')).toHaveCount(0);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(1440);
 });
 
@@ -74,13 +74,64 @@ test('civic coordinates stay distinct from a venue entrance and their credit is 
   await page.goto('/palestre/double-dyno-cagliari/');
   await expect(page.getByText('Civico, non ingresso della palestra',{exact:true})).toBeVisible();
   await expect(page.getByRole('link',{name:'CC BY 4.0',exact:true})).toHaveAttribute('href','https://creativecommons.org/licenses/by/4.0/');
-  await expect(page.getByRole('link',{name:'Apri sulla mappa (OpenStreetMap)'})).toHaveAttribute('href',/openstreetmap\.org\/\?mlat=39\.25323&mlon=9\.11379/);
+  await expect(page.locator('a[href*="openstreetmap.org/search"],a[href*="openstreetmap.org/?mlat="],a[href*="openstreetmap.org/node/"]')).toHaveCount(0);
   await page.goto('/palestre/');
   await expect(page.getByRole('link',{name:'ANNCSU (Agenzia delle Entrate / Istat)'})).toBeVisible();
 });
 
-test('a dossier with no verified position keeps address directions without a pin', async ({page})=>{
+test('a dossier with no verified position keeps its address without a pin or an external directions link', async ({page})=>{
   await page.goto('/palestre/morgia-climbing-oratino/');
   await expect(page.getByText('La posizione sulla mappa non è ancora verificata.',{exact:false})).toBeVisible();
-  await expect(page.getByRole('link',{name:'Cerca indirizzo su OpenStreetMap'})).toHaveAttribute('href',/openstreetmap\.org\/search\?query=/);
+  await expect(page.locator('a[href*="openstreetmap.org/search"],a[href*="openstreetmap.org/?mlat="],a[href*="openstreetmap.org/node/"]')).toHaveCount(0);
+});
+
+test('independent logo and cover do not hide official prices or introduce horizontal scrolling',async ({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.route('https://example.test/verified-logo.svg',route=>route.fulfill({
+    contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="#222"/></svg>',
+  }));
+  await page.route('**/data/atlas/climbing-gyms-v1.json',async route=>{
+    const response=await route.fetch();
+    const data=await response.json();
+    const row=data.gyms.find((g:{slug:string})=>g.slug==='salewa-cube-bolzano-sud');
+    row.admissionPrices={currency:'EUR',checkedOn:'2026-12-03',source:row.sources[0],options:[
+      {type:'single',label:'Ingresso intero',amountCents:1250,notes:'Accesso giornaliero'},
+    ]};
+    row.media.push({kind:'logo',url:'https://example.test/verified-logo.svg',source:'https://example.test/logo-credit',author:'Autore logo',license:'CC BY 4.0',
+      licenseUrl:'https://creativecommons.org/licenses/by/4.0/',reuseAllowed:true,subjectVerified:true});
+    const bare=data.gyms.find((g:{slug:string})=>g.slug==='morgia-climbing-oratino');
+    delete bare.admissionPrices;
+    await route.fulfill({response,json:data});
+  });
+  await page.goto('/palestre/salewa-cube-bolzano-sud/');
+  await expect(page.getByRole('img',{name:/Logo di Salewa/})).toBeVisible();
+  await expect(page.getByRole('figure').filter({hasText:'Foto d’archivio del 2012'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'INGRESSI E PREZZI.'})).toBeVisible();
+  await expect(page.getByText('Ingresso intero',{exact:false})).toBeVisible();
+  await expect(page.getByText(/12,50\s*€/)).toBeVisible();
+  await expect(page.getByRole('link',{name:'Tariffe ufficiali'})).toHaveCount(1);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await page.goto('/palestre/morgia-climbing-oratino/');
+  await expect(page.getByRole('heading',{name:'LA STRUTTURA.'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'INGRESSI E PREZZI.'})).toHaveCount(0);
+});
+
+test('live MoveLab catalog record keeps its old permalink, aliases, official prices and internal map',async ({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  const response=await page.goto('/palestre/');
+  expect(response?.ok()).toBe(true);
+  await page.getByLabel('Cerca palestra o città').fill('Sportler Climbing Center');
+  await page.getByRole('link',{name:/MoveLab Climbing/}).click();
+  await expect(page).toHaveURL(/\/palestre\/sportler-climbing-center-silea\/$/);
+  await expect(page.getByRole('heading',{name:'MoveLab Climbing'})).toBeVisible();
+  await expect(page.getByText('Via Combattenti Alleati 1, 31057 Silea',{exact:true})).toBeVisible();
+  await expect(page.getByRole('region',{name:'Mappa della palestra'})).toBeVisible();
+  await expect(page.getByText('contributori OpenStreetMap',{exact:true})).toBeVisible();
+  await expect(page.getByText(/ODbL/)).toBeVisible();
+  await expect(page.locator('a[href*="openstreetmap.org/search"],a[href*="openstreetmap.org/?mlat="],a[href*="openstreetmap.org/way/"]')).toHaveCount(0);
+  await expect(page.getByRole('heading',{name:'INGRESSI E PREZZI.'})).toBeVisible();
+  await expect(page.getByText('Giornaliero adulti',{exact:true})).toBeVisible();
+  await expect(page.getByText(/16,00\s*€/)).toBeVisible();
+  await expect(page.getByRole('link',{name:'Tariffe ufficiali'})).toHaveAttribute('href','https://movelab-climbing.it/');
+  await expect(page.locator('meta[name=robots]')).toHaveAttribute('content','noindex,follow');
 });

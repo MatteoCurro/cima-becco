@@ -1,3 +1,4 @@
+import { AtlasIcon } from './AtlasIcon';
 import { useState } from 'react';
 import { COMMUNITY_ARCHIVE_ENABLED, errorText } from '../lib/api';
 import { accountHref } from '../lib/accountRoute';
@@ -39,8 +40,8 @@ export function AccountPage() {
           <span className="cbv1-profile__stage-kicker">COMMUNITY / IL MIO BECCO</span>
           <strong>{user?'@'+user.username:'Il mio Becco.'}</strong>
           <p>Identità, attività e contributi. Le informazioni non vengono condivise automaticamente.</p>
-          {user?<a href="/#settings/profile" className="cbv1-profile__reset">Impostazioni del profilo ↗</a>:
-            <button type="button" className="cbv1-profile__reset" onClick={()=>setAuthOpen(true)}>Accedi ↗</button>}
+          {user?<a href="/#settings/profile" className="cbv1-profile__reset">Impostazioni del profilo <AtlasIcon name="arrow-up-right" size={14}/></a>:
+            <button type="button" className="cbv1-profile__reset" onClick={()=>setAuthOpen(true)}>Accedi <AtlasIcon name="arrow-up-right" size={14}/></button>}
         </div>}>
       <div className="ac cbv1-account-content">
         {user ? (
