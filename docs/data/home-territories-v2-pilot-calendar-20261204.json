@@ -1,0 +1,1093 @@
+{
+  "schemaVersion": "home-territory-pilot-calendar-v2",
+  "policy": "offline-preview-only-not-approved-for-publication",
+  "timezone": "Europe/Rome",
+  "source": {
+    "auditSha": "714c37e15dd94a931af777404d27e4db79ff8aea",
+    "reviewPath": "docs/data/home-territories-v2-visual-sample-20261204.json",
+    "reviewSha256": "d95223672bfb76e4b21c1d849ac8e02ae17dcbbd645686da4a4900f9dbcf378d"
+  },
+  "checkedCandidates": 12,
+  "days": [
+    {
+      "date": "2026-12-05",
+      "scene": {
+        "id": "territory-v2-02fa4200a5239042",
+        "anchorId": "cb-6d95ce13-2c96-5ce3-95e8-272c1160ed34",
+        "title": "Rifugio Puez",
+        "type": "urbano_e_montano",
+        "region": "Trentino-Alto Adige",
+        "point": [
+          11.829237,
+          46.590112
+        ],
+        "bbox": [
+          11.8133,
+          46.5427,
+          11.874034,
+          46.590112
+        ],
+        "diameterKm": 7.026383895918035,
+        "independentEntities": 5,
+        "entities": [
+          {
+            "id": "cb-6d95ce13-2c96-5ce3-95e8-272c1160ed34",
+            "name": "Rifugio Puez",
+            "kind": "refuge",
+            "href": "/rifugi/rifugio-puez-cai-921900203/",
+            "point": [
+              11.829237,
+              46.590112
+            ],
+            "tier": "G1"
+          },
+          {
+            "id": "75e9089a-7df5-5a73-b2a7-e3c374091148",
+            "name": "Sassongher",
+            "kind": "summit",
+            "href": "/cime/sassongher/",
+            "point": [
+              11.86422,
+              46.56818
+            ],
+            "tier": "G2"
+          },
+          {
+            "id": "a6b3ddfd-a1cb-559c-85d7-db1fff5fb3c6",
+            "name": "Colfosco",
+            "kind": "town",
+            "href": "/borghi/colfosco-corvara-in-badia/",
+            "point": [
+              11.852808,
+              46.550794
+            ],
+            "tier": "G2"
+          },
+          {
+            "id": "municipality:5f23ee7d-79d2-52dd-ba5a-b3501ab91175",
+            "name": "Corvara in Badia",
+            "kind": "town",
+            "href": "/comuni/corvara-in-badia/",
+            "point": [
+              11.874034,
+              46.549574
+            ],
+            "tier": "G2"
+          },
+          {
+            "id": "cragguide:/crags/murfreit-meisules",
+            "name": "Murfrëit - Mëisules",
+            "kind": "crag",
+            "href": "/falesie/murfreit-meisules/",
+            "point": [
+              11.8133,
+              46.5427
+            ],
+            "tier": "G1"
+          },
+          {
+            "id": "it-gym-0135",
+            "name": "Boulder Center Corvara",
+            "kind": "gym",
+            "href": "/palestre/boulder-center-corvara/",
+            "point": [
+              11.8721058,
+              46.5496067
+            ],
+            "tier": "public_catalogue"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "scene": {
+        "id": "territory-v2-4812f1c855383b40",
+        "anchorId": "cai:923401803",
+        "title": "SAN NICOLA",
+        "type": "territorio",
+        "region": "Abruzzo",
+        "point": [
+          13.3426,
+          42.2903
+        ],
+        "bbox": [
+          13.3426,
+          42.2826,
+          13.35,
+          42.3
+        ],
+        "diameterKm": 2.0283068990398734,
+        "independentEntities": 3,
+        "entities": [
+          {
+            "id": "cai:923401803",
+            "name": "SAN NICOLA",
+            "kind": "refuge",
+            "href": "/rifugi/san-nicola-cai-923401803/",
+            "point": [
+              13.3426,
+              42.2903
+            ],
+            "tier": "G1"
+          },
+          {
+            "id": "cai:923401802",
+            "name": "DELFICO ORAZIO",
+            "kind": "bivacco",
+            "href": "/bivacchi/delfico-orazio-cai-923401802/",
+            "point": [
+              13.35,
+              42.3
+            ],
+            "tier": "G1"
+          },
+          {
+            "id": "cragguide:/crags/sasso-di-lucoli",
+            "name": "Sasso di Lucoli",
+            "kind": "crag",
+            "href": "/falesie/sasso-di-lucoli/",
+            "point": [
+              13.3485,
+              42.2826
+            ],
+            "tier": "G1"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "scene": {
+        "id": "territory-v2-3b7732e0c2ad5286",
+        "anchorId": "a11ac030-1502-5d4a-848f-341dd103fef3",
+        "title": "Siusi allo Sciliar",
+        "type": "vallata",
+        "region": "Trentino-Alto Adige",
+        "point": [
+          11.563032,
+          46.543728
+        ],
+        "bbox": [
+          11.552004,
+          46.5356,
+          11.635903,
+          46.57144
+        ],
+        "diameterKm": 7.554281236802387,
+        "independentEntities": 7,
+        "entities": [
+          {
+            "id": "a11ac030-1502-5d4a-848f-341dd103fef3",
+            "name": "Siusi allo Sciliar",
+            "kind": "town",
+            "href": "/borghi/siusi-allo-sciliar/",
+            "point": [
+              11.563032,
+              46.543728
+            ],
+            "tier": "G2"
+          },
+          {
+            "id": "municipality:747c3665-0b33-524a-be56-946e1cd384b2",
+            "name": "Castelrotto",
+            "kind": "town",
+            "href": "/comuni/castelrotto/",
+            "point": [
+              11.559685,
+              46.567843
+            ],
+            "tier": "G2"
+          },
+          {
+            "id": "8dee7280-1f62-52a9-8079-576305c811b6",
+            "name": "Compatsch",
+            "kind": "town",
+            "href": "/borghi/compatsch-castelrotto/",
+            "point": [
+              11.618859,
+              46.54031
+            ],
+            "tier": "G2"
+          },
+          {
+            "id": "cragguide:/crags/siusi-allo-sciliar",
+            "name": "Siusi allo Sciliar",
+            "kind": "crag",
+            "href": "/falesie/siusi-allo-sciliar/",
+            "point": [
+              11.5678,
+              46.5356
+            ],
+            "tier": "G1"
+          },
+          {
+            "id": "cai:921900208",
+            "name": "MALGA BOCCIA",
+            "kind": "bivacco",
+            "href": "/bivacchi/malga-boccia-cai-921900208/",
+            "point": [
+              11.627083,
+              46.5479
+            ],
+            "tier": "G1"
+          },
+          {
+            "id": "route:osm-hiking-10556383",
+            "name": "Sentiero 15A",
+            "kind": "route",
+            "href": "/route/osm-hiking-10556383/",
+            "point": [
+              11.554424,
+              46.568833,
+              0
+            ],
+            "tier": "public_curated",
+            "geometryVertices": 14,
+            "geometrySha256": "68bd762d56c7e39702a1612aed0e55ab21e7909dde59afc8a00f9a933d5fa0c5",
+            "geometryRef": {
+              "kind": "published_route_coordinates",
+              "slug": "osm-hiking-10556383"
+            }
+          },
+          {
+            "id": "route:osm-hiking-11340957",
+            "name": "Schnürlsteig",
+            "kind": "route",
+            "href": "/route/osm-hiking-11340957/",
+            "point": [
+              11.627804,
+              46.565613,
+              0
+            ],
+            "tier": "public_curated",
+            "geometryVertices": 60,
+            "geometrySha256": "b7641e36502a61280a805429030cab4e9fe4849d501eebc5966bd69196490f0b",
+            "geometryRef": {
+              "kind": "published_route_coordinates",
+              "slug": "osm-hiking-11340957"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "scene": {
+        "id": "territory-v2-07ff03e47d7f53f8",
+        "anchorId": "cragguide:/crags/castelletta",
+        "title": "Castelletta",
+        "type": "arrampicata",
+        "region": "Marche",
+        "point": [
+          13.0053,
+          43.4096
+        ],
+        "bbox": [
+          12.9545,
+          43.4025,
+          13.0053,
+          43.4164
+        ],
+        "diameterKm": 4.385437510582157,
+        "independentEntities": 6,
+        "entities": [
+          {
+            "id": "cragguide:/crags/castelletta",
+            "name": "Castelletta",
+            "kind": "crag",
+            "href": "/falesie/castelletta/",
+            "point": [
+              13.0053,
+              43.4096
+            ],
+            "tier": "G1"
+          },
+          {
+            "id": "cai:922800301",
+            "name": "CITTA' DI JESI",
+            "kind": "bivacco",
+            "href": "/bivacchi/citta-di-jesi-cai-922800301/",
+            "point": [
+              12.972022,
+              43.405905
+            ],
+            "tier": "G1"
+          },
+          {
+            "id": "cragguide:/crags/valgiubola",
+            "name": "Valgiubola",
+            "kind": "crag",
+            "href": "/falesie/valgiubola/",
+            "point": [
+              13,
+              43.413
+            ],
+            "tier": "G1"
+          },
+          {
+            "id": "cragguide:/crags/falcioni",
+            "name": "Falcioni",
+            "kind": "crag",
+            "href": "/falesie/falcioni/",
+            "point": [
+              12.9935,
+              43.4164
+            ],
+            "tier": "G1"
+          },
+          {
+            "id": "cragguide:/crags/sulfuria",
+            "name": "Sulfuria",
+            "kind": "crag",
+            "href": "/falesie/sulfuria/",
+            "point": [
+              12.9605,
+              43.4025
+            ],
+            "tier": "G1"
+          },
+          {
+            "id": "cragguide:/crags/falesia-del-tempietto",
+            "name": "Falesia del Tempietto",
+            "kind": "crag",
+            "href": "/falesie/falesia-del-tempietto/",
+            "point": [
+              12.9545,
+              43.403
+            ],
+            "tier": "G1"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "scene": {
+        "id": "territory-v2-0ae43b57db30fbd8",
+        "anchorId": "cai:921200112",
+        "title": "BOBBA GIOVANNI",
+        "type": "territorio",
+        "region": "Valle d'Aosta",
+        "point": [
+          7.598963,
+          45.933811
+        ],
+        "bbox": [
+          7.561438,
+          45.933811,
+          7.609674,
+          45.969558
+        ],
+        "diameterKm": 5.451156245359424,
+        "independentEntities": 4,
+        "entities": [
+          {
+            "id": "cai:921200112",
+            "name": "BOBBA GIOVANNI",
+            "kind": "bivacco",
+            "href": "/bivacchi/bobba-giovanni-cai-921200112/",
+            "point": [
+              7.598963,
+              45.933811
+            ],
+            "tier": "G1"
+          },
+          {
+            "id": "cai:921400102",
+            "name": "CAPANNA AOSTA",
+            "kind": "refuge",
+            "href": "/rifugi/capanna-aosta-cai-921400102/",
+            "point": [
+              7.561438,
+              45.969558
+            ],
+            "tier": "G1"
+          },
+          {
+            "id": "cai:920000106",
+            "name": "BALESTRERI UMBERTO",
+            "kind": "bivacco",
+            "href": "/bivacchi/balestreri-umberto-cai-920000106/",
+            "point": [
+              7.609674,
+              45.947658
+            ],
+            "tier": "G1"
+          },
+          {
+            "id": "cai:920000105",
+            "name": "TETE DES ROESES",
+            "kind": "bivacco",
+            "href": "/bivacchi/tete-des-roeses-cai-920000105/",
+            "point": [
+              7.57626,
+              45.94937
+            ],
+            "tier": "G1"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "scene": {
+        "id": "territory-v2-adb99994f90830a4",
+        "anchorId": "route:osm-hiking-1116675",
+        "title": "Familienrundweg",
+        "type": "alta_montagna",
+        "region": "Veneto",
+        "point": [
+          12.37486,
+          46.660031,
+          0
+        ],
+        "bbox": [
+          12.353745,
+          46.616845,
+          12.405811,
+          46.666211
+        ],
+        "diameterKm": 6.778321137197691,
+        "independentEntities": 7,
+        "entities": [
+          {
+            "id": "route:osm-hiking-1116675",
+            "name": "Familienrundweg",
+            "kind": "route",
+            "href": "/route/osm-hiking-1116675/",
+            "point": [
+              12.37486,
+              46.660031,
+              0
+            ],
+            "tier": "public_curated",
+            "geometryVertices": 40,
+            "geometrySha256": "68a4b2ab6331d5ab8e5af7ba0f83ca901b32ef9a90c77a48533e9bd95b183645",
+            "geometryRef": {
+              "kind": "published_route_coordinates",
+              "slug": "osm-hiking-1116675"
+            }
+          },
+          {
+            "id": "49aa6b44-9571-5bfb-9c16-20fbc25c523e",
+            "name": "Val Fiscalina",
+            "kind": "town",
+            "href": "/borghi/val-fiscalina/",
+            "point": [
+              12.353745,
+              46.666211
+            ],
+            "tier": "G2"
+          },
+          {
+            "id": "3f01ec6e-da81-55b0-aeed-f44acfc171ed",
+            "name": "Monte Popera",
+            "kind": "summit",
+            "href": "/cime/monte-popera/",
+            "point": [
+              12.38955,
+              46.62732
+            ],
+            "tier": "G2"
+          },
+          {
+            "id": "cb-f4942474-55b0-5f93-aa2a-face0324815c",
+            "name": "Rifugio Antonio Berti",
+            "kind": "refuge",
+            "href": "/rifugi/rifugio-antonio-berti-cai-922000808/",
+            "point": [
+              12.405811,
+              46.630973
+            ],
+            "tier": "G1"
+          },
+          {
+            "id": "cai:922000804",
+            "name": "BATTAGLIONE CADORE",
+            "kind": "bivacco",
+            "href": "/bivacchi/battaglione-cadore-cai-922000804/",
+            "point": [
+              12.398832,
+              46.616845
+            ],
+            "tier": "G1"
+          },
+          {
+            "id": "route:osm-hiking-1116667",
+            "name": "Sentiero 100",
+            "kind": "route",
+            "href": "/route/osm-hiking-1116667/",
+            "point": [
+              12.369277,
+              46.660695,
+              0
+            ],
+            "tier": "public_curated",
+            "geometryVertices": 51,
+            "geometrySha256": "90a63c77a0f7fc3f64f998709b4b6aaf68bac34135809324cc41f27df234b0ff",
+            "geometryRef": {
+              "kind": "published_route_coordinates",
+              "slug": "osm-hiking-1116667"
+            }
+          },
+          {
+            "id": "398eeb7a-a1e3-57db-b93c-9ab3c780c5c6",
+            "name": "Croda Dei Toni",
+            "kind": "summit",
+            "href": "/cime/croda-dei-toni/",
+            "point": [
+              12.35972,
+              46.61917
+            ],
+            "tier": "G2"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "scene": {
+        "id": "territory-v2-2a8dbcc291c116ac",
+        "anchorId": "cai:924600402",
+        "title": "CASTROGIOVANNI ATTILIO",
+        "type": "territorio",
+        "region": "Sicilia",
+        "point": [
+          15.0991,
+          37.7793
+        ],
+        "bbox": [
+          15.02148919735,
+          37.762804813904,
+          15.1012,
+          37.7969
+        ],
+        "diameterKm": 7.96691344769448,
+        "independentEntities": 4,
+        "entities": [
+          {
+            "id": "cai:924600402",
+            "name": "CASTROGIOVANNI ATTILIO",
+            "kind": "refuge",
+            "href": "/rifugi/castrogiovanni-attilio-cai-924600402/",
+            "point": [
+              15.0991,
+              37.7793
+            ],
+            "tier": "G1"
+          },
+          {
+            "id": "cai:924600401",
+            "name": "CASAROTTO RENATO",
+            "kind": "bivacco",
+            "href": "/bivacchi/casarotto-renato-cai-924600401/",
+            "point": [
+              15.1012,
+              37.7969
+            ],
+            "tier": "G1"
+          },
+          {
+            "id": "cai:924600102",
+            "name": "CITELLI SALVATORE",
+            "kind": "refuge",
+            "href": "/rifugi/citelli-salvatore-cai-924600102/",
+            "point": [
+              15.0596722,
+              37.7651639
+            ],
+            "tier": "G1"
+          },
+          {
+            "id": "cai:924600403",
+            "name": "OSSERVATORIO PIZZI DENERI",
+            "kind": "bivacco",
+            "href": "/bivacchi/osservatorio-pizzi-deneri-cai-924600403/",
+            "point": [
+              15.02148919735,
+              37.762804813904
+            ],
+            "tier": "G1"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-12",
+      "scene": {
+        "id": "territory-v2-40e07a5bfc735f80",
+        "anchorId": "cai:922601303",
+        "title": "PIAN DELLA FIOBA",
+        "type": "arrampicata",
+        "region": "Toscana",
+        "point": [
+          10.205638,
+          44.058607
+        ],
+        "bbox": [
+          10.205638,
+          44.051,
+          10.24663,
+          44.112519
+        ],
+        "diameterKm": 7.584601779694044,
+        "independentEntities": 6,
+        "entities": [
+          {
+            "id": "cai:922601303",
+            "name": "PIAN DELLA FIOBA",
+            "kind": "bivacco",
+            "href": "/bivacchi/pian-della-fioba-cai-922601303/",
+            "point": [
+              10.205638,
+              44.058607
+            ],
+            "tier": "G1"
+          },
+          {
+            "id": "cai:922601601",
+            "name": "PULITI ADELMO",
+            "kind": "refuge",
+            "href": "/rifugi/puliti-adelmo-cai-922601601/",
+            "point": [
+              10.24663,
+              44.06471
+            ],
+            "tier": "G1"
+          },
+          {
+            "id": "cragguide:/crags/laguna",
+            "name": "Laguna",
+            "kind": "crag",
+            "href": "/falesie/laguna/",
+            "point": [
+              10.2077,
+              44.051
+            ],
+            "tier": "G1"
+          },
+          {
+            "id": "cragguide:/crags/gronda",
+            "name": "Gronda",
+            "kind": "crag",
+            "href": "/falesie/gronda/",
+            "point": [
+              10.2067,
+              44.0738
+            ],
+            "tier": "G1"
+          },
+          {
+            "id": "cai:922601302",
+            "name": "CONTI NELLO",
+            "kind": "refuge",
+            "href": "/rifugi/conti-nello-cai-922601302/",
+            "point": [
+              10.23216,
+              44.097631
+            ],
+            "tier": "G1"
+          },
+          {
+            "id": "cai:922601301",
+            "name": "ARONTE",
+            "kind": "bivacco",
+            "href": "/bivacchi/aronte-cai-922601301/",
+            "point": [
+              10.220174,
+              44.112519
+            ],
+            "tier": "G1"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "scene": {
+        "id": "territory-v2-dc21ca64cdcac37e",
+        "anchorId": "cai:923401801",
+        "title": "D'ARCANGELO NICOLA",
+        "type": "territorio",
+        "region": "Abruzzo",
+        "point": [
+          13.5923,
+          42.4595
+        ],
+        "bbox": [
+          13.55037,
+          42.4595,
+          13.5923,
+          42.5172
+        ],
+        "diameterKm": 7.279844099151505,
+        "independentEntities": 5,
+        "entities": [
+          {
+            "id": "cai:923401801",
+            "name": "D'ARCANGELO NICOLA",
+            "kind": "refuge",
+            "href": "/rifugi/d-arcangelo-nicola-cai-923401801/",
+            "point": [
+              13.5923,
+              42.4595
+            ],
+            "tier": "G1"
+          },
+          {
+            "id": "cai:923400201",
+            "name": "BAFILE ANDREA M.O.",
+            "kind": "bivacco",
+            "href": "/bivacchi/bafile-andrea-m-o-cai-923400201/",
+            "point": [
+              13.57186,
+              42.46861
+            ],
+            "tier": "G1"
+          },
+          {
+            "id": "cragguide:/crags/pietracamela",
+            "name": "Pietracamela",
+            "kind": "crag",
+            "href": "/falesie/pietracamela/",
+            "point": [
+              13.5516,
+              42.5172
+            ],
+            "tier": "G1"
+          },
+          {
+            "id": "cai:923200101",
+            "name": "FRANCHETTI CARLO",
+            "kind": "refuge",
+            "href": "/rifugi/franchetti-carlo-cai-923200101/",
+            "point": [
+              13.565406,
+              42.477101
+            ],
+            "tier": "G1"
+          },
+          {
+            "id": "cai:923400202",
+            "name": "GIUSEPPE GARIBALDI",
+            "kind": "refuge",
+            "href": "/rifugi/giuseppe-garibaldi-cai-923400202/",
+            "point": [
+              13.55037,
+              42.46074
+            ],
+            "tier": "G1"
+          }
+        ]
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "id": "territory-v2-03f1b48b1d461f8d",
+      "title": "MONTE CALINO/SAN PIETRO",
+      "status": "hold_preview",
+      "reason": "Due allineamenti tecnici PAT interi; il renderer approvato non ne conserva ancora tipo e semantica. Non sostituire con pin o sentieri.",
+      "diameterKm": 7.713943956401356,
+      "entities": [
+        {
+          "id": "cai:921800164",
+          "name": "MONTE CALINO/SAN PIETRO",
+          "kind": "refuge",
+          "href": "/rifugi/monte-calino-san-pietro-cai-921800164/",
+          "point": [
+            10.83865,
+            45.932746
+          ],
+          "tier": "G1"
+        },
+        {
+          "id": "municipality:1a042ba7-ab44-5b83-a8ba-99dcacb630a8",
+          "name": "Tenno",
+          "kind": "town",
+          "href": "/comuni/tenno/",
+          "point": [
+            10.832222,
+            45.919444
+          ],
+          "tier": "G2"
+        },
+        {
+          "id": "cragguide:/crags/volta-di-no",
+          "name": "Volta di No",
+          "kind": "crag",
+          "href": "/falesie/volta-di-no/",
+          "point": [
+            10.8492,
+            45.9302
+          ],
+          "tier": "G1"
+        },
+        {
+          "id": "cb-ferrata-0014",
+          "name": "Via ferrata Colodri – Colt",
+          "kind": "ferrata",
+          "href": "/ferrate/colodri-colt/",
+          "point": [
+            10.8913925,
+            45.9272553
+          ],
+          "tier": "G2",
+          "geometryVertices": 207,
+          "geometrySha256": "1c6b51f4a1b0539278f4cd8bd3d57f3dd46c75476bcf3ba210dc6e76d02e5326",
+          "geometryRef": {
+            "kind": "technical_alignment_only",
+            "localPath": "/data/ferrata-gpx/pat-trentino-v1/colodri-colt-o431b.gpx"
+          }
+        },
+        {
+          "id": "cai:921800166",
+          "name": "SANTA BARBARA",
+          "kind": "bivacco",
+          "href": "/bivacchi/santa-barbara-cai-921800166/",
+          "point": [
+            10.8300046,
+            45.8839389
+          ],
+          "tier": "G1"
+        },
+        {
+          "id": "municipality:58fb833a-0d6d-556b-ac0b-1c99866801bf",
+          "name": "Riva del Garda",
+          "kind": "town",
+          "href": "/comuni/riva-del-garda/",
+          "point": [
+            10.85,
+            45.883333
+          ],
+          "tier": "G2"
+        },
+        {
+          "id": "cb-ferrata-0015",
+          "name": "Via ferrata dell’Amicizia – Cima SAT",
+          "kind": "ferrata",
+          "href": "/ferrate/amicizia-cima-sat/",
+          "point": [
+            10.829258,
+            45.8829171
+          ],
+          "tier": "G2",
+          "geometryVertices": 150,
+          "geometrySha256": "37d2ad65cf7d80f7c16413bcba720249feb937387cefbbf044be12c852072f9e",
+          "geometryRef": {
+            "kind": "technical_alignment_only",
+            "localPath": "/data/ferrata-gpx/pat-trentino-v1/amicizia-cima-sat-o404b.gpx"
+          }
+        }
+      ]
+    },
+    {
+      "id": "territory-v2-e4fce6e7edfa7014",
+      "title": "Sentiero SI",
+      "status": "review",
+      "reason": "Sentiero SI è un titolo generico. Non stringere il frame sul solo gruppo di marker: traccia intera e 8 entità."
+    },
+    {
+      "id": "territory-v2-f8e078db580b7519",
+      "title": "Sentiero SI",
+      "status": "review",
+      "reason": "Sentiero SI è un riferimento troppo generico per il titolo; proporre un nome territoriale solo dopo prova."
+    },
+    {
+      "id": "territory-v2-163590557adf029c",
+      "title": "Gruppo del Cristallo",
+      "status": "hold_preview",
+      "reason": "Il poligono originale del Lago di Landro non è supportato dalla preview congelata. Non sostituire con un pin.",
+      "diameterKm": 6.966280386966735,
+      "entities": [
+        {
+          "id": "cragguide:/crags/gruppo-del-cristallo",
+          "name": "Gruppo del Cristallo",
+          "kind": "crag",
+          "href": "/falesie/gruppo-del-cristallo/",
+          "point": [
+            12.1999,
+            46.588
+          ],
+          "tier": "G1"
+        },
+        {
+          "id": "97634715-f7d6-51f1-a8b6-d8631d5d57fd",
+          "name": "Monte Cristallo",
+          "kind": "summit",
+          "href": "/cime/monte-cristallo/",
+          "point": [
+            12.19972,
+            46.57597
+          ],
+          "tier": "G2"
+        },
+        {
+          "id": "route:osm-hiking-11280743",
+          "name": "Sentiero 222A",
+          "kind": "route",
+          "href": "/route/osm-hiking-11280743/",
+          "point": [
+            12.222842,
+            46.584934,
+            0
+          ],
+          "tier": "public_curated",
+          "geometryVertices": 62,
+          "geometrySha256": "8f069fc0512434831abd7f1f660c8b20878e5ed7bc28d64e9e915437398900a2",
+          "geometryRef": {
+            "kind": "published_route_coordinates",
+            "slug": "osm-hiking-11280743"
+          }
+        },
+        {
+          "id": "4bf384e8-574c-5bd3-b40e-bf4667ff0e39",
+          "name": "Lago di Landro",
+          "kind": "lake",
+          "href": "/laghi/lago-di-landro/",
+          "point": [
+            12.23056,
+            46.63139
+          ],
+          "tier": "G2",
+          "geometryVertices": 50,
+          "geometrySha256": "b1e707191547ea3c30ece46d84e670c2b685558ade312b2fe57d3092648c9123"
+        },
+        {
+          "id": "cragguide:/crags/landro",
+          "name": "Landro",
+          "kind": "crag",
+          "href": "/falesie/landro/",
+          "point": [
+            12.2249,
+            46.6255
+          ],
+          "tier": "G1"
+        }
+      ]
+    },
+    {
+      "id": "territory-v2-19bff7aedb2750cb",
+      "title": "Col Rodella",
+      "status": "review",
+      "reason": "Cima e falesia Col Rodella sono tipi diversi con etichetta identica; disambiguare label/scelta editoriale."
+    },
+    {
+      "id": "territory-v2-4b202732a1cc5df3",
+      "title": "GHISLANDI GIACOMO",
+      "status": "hold_preview",
+      "reason": "Nella prova Chromium 390 px precedente il pin Brumano cadeva sotto i controlli zoom. Manca una nuova prova sulla camera ravvicinata approvata.",
+      "diameterKm": 5.698511573166927,
+      "entities": [
+        {
+          "id": "cai:921603501",
+          "name": "GHISLANDI GIACOMO",
+          "kind": "bivacco",
+          "href": "/bivacchi/ghislandi-giacomo-cai-921603501/",
+          "point": [
+            9.460555,
+            45.850277
+          ],
+          "tier": "G1"
+        },
+        {
+          "id": "cai:921600806",
+          "name": "ALPINISTI MONZESI",
+          "kind": "refuge",
+          "href": "/rifugi/alpinisti-monzesi-cai-921600806/",
+          "point": [
+            9.4649385,
+            45.8489821
+          ],
+          "tier": "G1"
+        },
+        {
+          "id": "municipality:3b3e19d6-8252-5d93-bb98-b0728747d6de",
+          "name": "Brumano",
+          "kind": "town",
+          "href": "/comuni/brumano/",
+          "point": [
+            9.5,
+            45.85
+          ],
+          "tier": "G2"
+        },
+        {
+          "id": "cragguide:/crags/falesia-del-butch",
+          "name": "Falesia del Butch",
+          "kind": "crag",
+          "href": "/falesie/falesia-del-butch/",
+          "point": [
+            9.4357,
+            45.869
+          ],
+          "tier": "G1"
+        },
+        {
+          "id": "municipality:594f93e8-4cc7-5329-b0bd-d3dd38982652",
+          "name": "Morterone",
+          "kind": "town",
+          "href": "/comuni/morterone/",
+          "point": [
+            9.482778,
+            45.873889
+          ],
+          "tier": "G2"
+        },
+        {
+          "id": "cai:921600215",
+          "name": "RESEGONE",
+          "kind": "refuge",
+          "href": "/rifugi/resegone-cai-921600215/",
+          "point": [
+            9.4890605,
+            45.8559417
+          ],
+          "tier": "G1"
+        },
+        {
+          "id": "cai:921600403",
+          "name": "STOPPANI ANTONIO",
+          "kind": "refuge",
+          "href": "/rifugi/stoppani-antonio-cai-921600403/",
+          "point": [
+            9.445277,
+            45.856666
+          ],
+          "tier": "G1"
+        }
+      ]
+    },
+    {
+      "id": "territory-v2-343ba3ffbe8d694e",
+      "title": "SOARDI NINO",
+      "status": "hold",
+      "reason": "Due ID per il bivacco Soardi–Fassero; differenza fra i punti circa 14 m. Verificare crosswalk prima di contare."
+    },
+    {
+      "id": "territory-v2-2269788d5bfc52a8",
+      "title": "Rifugio Vajolet",
+      "status": "hold",
+      "reason": "Costa Baton: regione FVG attestata, coordinate nel Catinaccio contraddette. Vajolet in Val di Fassa."
+    },
+    {
+      "id": "territory-v2-a360f1fef8319fba",
+      "title": "PIERO VACCA",
+      "status": "hold",
+      "reason": "CAI Susa documenta la dismissione del Bivacco Piero Vacca; resta un record storico, non un focus."
+    },
+    {
+      "id": "territory-v2-1f4c250e716f2854",
+      "title": "MUSSO BIAGIO",
+      "status": "review",
+      "reason": "Non estendere la regione del solo bivacco a una composizione transfrontaliera. Verificare l'identità di scena."
+    },
+    {
+      "id": "territory-v2-66387f47ddf6bff7",
+      "title": "Monte Duranno",
+      "status": "review",
+      "reason": "Nessuna collocazione amministrativa dimostrabile dai dati selezionati; mantenere regione nulla."
+    }
+  ]
+}
