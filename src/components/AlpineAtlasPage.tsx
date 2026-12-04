@@ -667,6 +667,7 @@ function TrekDetail({ trek, onBack }: { trek: TrekProject; onBack: string }) {
 export function AlpineAtlasPage() {
   const [hash,setHash] = useState(() => window.location.hash);
   const [data,setData] = useState<AlpinePlacesDataset>(EMPTY);
+  const [placesLoaded,setPlacesLoaded] = useState(false);
   const [treks,setTreks] = useState<TreksDataset>(EMPTY_TREKS);
   const [treksLoaded,setTreksLoaded]=useState(false);
   const [query,setQuery] = useState('');
@@ -686,7 +687,7 @@ export function AlpineAtlasPage() {
     return ()=>window.removeEventListener('hashchange',change);
   },[]);
   useEffect(() => {
-    void loadAlpinePlaces().then(setData);
+    void loadAlpinePlaces().then(setData).catch(()=>undefined).finally(()=>setPlacesLoaded(true));
     void fetch(`${import.meta.env.BASE_URL}data/trekking-projects.json`)
       .then(r=>r.ok?r.json():EMPTY_TREKS).then((result:TreksDataset)=>{if(Array.isArray(result.projects))setTreks(result);})
       .catch(()=>undefined)
@@ -707,6 +708,13 @@ export function AlpineAtlasPage() {
     typeof document!=='undefined'&&
     document.documentElement.classList.contains('cb-cimabecco-v1')){
     return <TrekkingIndexV1 projects={treks.projects} loaded={treksLoaded}/>;
+  }
+  // A direct permalink mounts before the atlas data is available. Do not flash
+  // the missing-dossier layout for a valid municipality or trek.
+  if(slug&&!(section==='trekking'?treksLoaded:placesLoaded)){
+    return <main className="cb-atlas-page">
+      <p className="cb-atlas-empty" role="status" aria-busy="true">Caricamento della scheda…</p>
+    </main>;
   }
   const v1Detail=typeof document!=='undefined'&&
     document.documentElement.classList.contains('cb-cimabecco-v1')&&
