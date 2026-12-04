@@ -1,3 +1,4 @@
+import { AtlasIcon } from './AtlasIcon';
 import { useState, type ReactNode } from 'react';
 import { AtlasShell, IndexResultRow, IndexTemplate, V1Brand, V1Categories, V1FloatingNavigation } from '../cimabecco-v1';
 import { AlpineAtlasMap } from './AlpineAtlasMap';
@@ -61,10 +62,10 @@ export function AlpineExploreIndexV1({
         highlightedPlaceSlug={hoveredSlug} onSelect={onSelect} initialBasemap="topo" pitch={0}/>
       {selectedPlace && <aside className="cbv1-explore__preview" aria-label={'Selezionato: ' + selectedPlace.name}>
         <button type="button" className="cbv1-explore__preview-close" aria-label="Chiudi anteprima"
-          onClick={onClearSelected}>×</button>
+          onClick={onClearSelected}><AtlasIcon name="close" size={16}/></button>
         <span className="cbv1-explore__preview-eyebrow">{categoryLabel(selectedPlace)}</span>
         <strong>{selectedPlace.name}</strong>
-        <a href={alpinePlaceLink(selectedPlace)}>Apri scheda completa ↗</a>
+        <a href={alpinePlaceLink(selectedPlace)}>Apri scheda completa <AtlasIcon name="arrow-up-right" size={14}/></a>
       </aside>}
     </div>}
   >

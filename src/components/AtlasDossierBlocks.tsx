@@ -1,3 +1,4 @@
+import { AtlasIcon } from './AtlasIcon';
 import type { ReactNode } from 'react';
 import {
   ATLAS_RELATION_LABELS, activeAtlasAlerts, authorizedAtlasMedia, formatAtlasFact,
@@ -14,7 +15,7 @@ function Section({ kicker, title, children }: { kicker: string; title: string; c
 }
 function Source({ url, label = 'Fonte' }: { url?: string; label?: string }) {
   return url && /^https:\/\//.test(url) ?
-    <a href={url} rel="noopener noreferrer" target="_blank">{label} ↗</a> : null;
+    <a href={url} rel="noopener noreferrer" target="_blank">{label} <AtlasIcon name="arrow-up-right" size={14}/></a> : null;
 }
 function FactTile({ name, fact }: { name: string; fact: AtlasFact }) {
   const label = fact.label || name.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/_/g, ' ');
@@ -160,7 +161,7 @@ export function AtlasDossierBlocks({ record, placement, excludeImages=false }: {
     return media.length || webcams.length ? <div className="cb-dossier-modules">
       {media.length > 0 && <Section kicker="FOTOGRAFIE / ARCHIVIO" title="Immagini documentate">
         <div className="cb-dossier-gallery">{media.map(item => <figure key={item.id}>
-          {item.kind === 'video' ? <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">Apri il video originale ↗</a> :
+          {item.kind === 'video' ? <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">Apri il video originale <AtlasIcon name="arrow-up-right" size={14}/></a> :
             <img src={item.url} alt={item.caption || 'Immagine documentata'} loading="lazy"/>}
           <figcaption>{item.caption || 'Immagine del luogo'}{item.capturedAt ? ' · scatto ' + item.capturedAt : ''}
             {item.caption && <small>{item.caption}</small>}

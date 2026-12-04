@@ -1,3 +1,4 @@
+import { AtlasIcon } from './AtlasIcon';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { openImportHere } from '../lib/contribute';
@@ -73,7 +74,7 @@ function Points({ onClose }: { onClose: () => void }) {
           >
             <span className="oss-point-icon" aria-hidden="true">{point.icon}</span>
             <strong>{point.title}</strong>
-            <span className="oss-point-arrow" aria-hidden="true">→</span>
+            <span className="oss-point-arrow" aria-hidden="true"><AtlasIcon name="arrow-right" size={14}/></span>
           </a>
         ))}
       </nav>

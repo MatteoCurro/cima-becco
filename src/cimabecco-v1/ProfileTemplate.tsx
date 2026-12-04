@@ -1,3 +1,4 @@
+import { AtlasIcon } from '../components/AtlasIcon';
 import type { ReactNode } from 'react';
 import { DossierTemplate } from './DossierTemplate';
 import { DossierPageShell } from './DossierPageShell';
@@ -39,12 +40,12 @@ export function ProfileTemplate({
       onFocus={()=>spotlight.select(item.id)}>
       <button type="button" aria-pressed={spotlight.activeId===item.id}
         onClick={()=>spotlight.select(item.id)}
-        aria-label={'Mostra anteprima di '+item.name}>◌</button>
+        aria-label={'Mostra anteprima di '+item.name}><AtlasIcon name="eye" size={16}/></button>
       <a href={item.href}>
         <strong>{item.name}</strong>
         <small>{item.detail||'Percorso condiviso · dati cartografici non verificati'}</small>
       </a>
-      <span aria-hidden="true">↗</span>
+      <span aria-hidden="true"><AtlasIcon name="arrow-up-right" size={14}/></span>
     </div>)}
   </div>;
   return <DossierPageShell category="routes" stage={stage}

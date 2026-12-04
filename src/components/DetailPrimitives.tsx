@@ -1,22 +1,23 @@
+import { AtlasIcon, type AtlasIconName } from './AtlasIcon';
 import type { ReactNode } from 'react';
 // Shared location dossier spacing is owned here, never duplicated in page CSS.
 import '../locationProfile.css';
 
-export type DetailMetric = { label: string; value: ReactNode; title?: string };
-export type DetailFact = { label: string; value: ReactNode };
+export type DetailMetric = { label: string; value: ReactNode; title?: string; icon?:AtlasIconName };
+export type DetailFact = { label: string; value: ReactNode; icon?:AtlasIconName };
 
 /** Gli stessi elementi informativi per rifugi, bivacchi, paesi, trekking e percorsi. */
 export function DetailMetrics({ items, label }: { items: readonly DetailMetric[]; label?: string }) {
   return <div className="cbv1-metrics cb-detail-metrics" aria-label={label}>
     {items.map(item => <div className="cbv1-metric cb-detail-metric" key={item.label} title={item.title}>
-      <strong>{item.value}</strong><span>{item.label}</span>
+      <strong>{item.value}</strong><span>{item.icon&&<AtlasIcon name={item.icon} size={14}/>} {item.label}</span>
     </div>)}
   </div>;
 }
 
 export function DetailFacts({ rows }: { rows: readonly DetailFact[] }) {
   return <dl className="cbv1-facts cb-detail-facts">{rows.map(row =>
-    <div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd></div>
+    <div key={row.label}><dt>{row.icon&&<AtlasIcon name={row.icon} size={14}/>} {row.label}</dt><dd>{row.value}</dd></div>
   )}</dl>;
 }
 
@@ -40,7 +41,7 @@ export function DetailLayout({
   return <article className={`cb-location-profile cb-document-page${className ? ' ' + className : ''}`}>
     <div className="cb-location-body">
       <div className="cb-location-content">
-        <a className="cb-location-back" href={backHref}>← {backLabel}</a>
+        <a className="cb-location-back" href={backHref}><AtlasIcon name="arrow-left" size={14}/> {backLabel}</a>
         {children}
       </div>
       <aside className="cb-location-sidebar" aria-label={sidebarLabel}>{sidebar}</aside>

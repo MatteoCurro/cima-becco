@@ -1,3 +1,4 @@
+import { AtlasIcon } from './AtlasIcon';
 import './atlasNearby.css';
 import { alpinePlaceLink } from '../lib/alpinePlaces';
 import type { NearbyAtlasPlace } from '../lib/nearbyAtlas';
@@ -21,7 +22,7 @@ export function NearbyAtlasPlaces({ items, embedded=false }: { items: readonly N
           <strong>{place.name}</strong>
           <span>{place.elevationM != null ? place.elevationM.toLocaleString('it-IT') + ' m di quota' : 'Quota non indicata'}</span>
         </span>
-        <span className="cb-nearby-entity-open" aria-hidden="true">↗</span>
+        <span className="cb-nearby-entity-open" aria-hidden="true"><AtlasIcon name="arrow-up-right" size={14}/></span>
       </a>)}
     </div>
   </section>;
