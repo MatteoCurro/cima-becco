@@ -152,7 +152,7 @@ test('mobile gym gallery preserves cover and credits, suppresses duplicates and 
     ];
     await route.fulfill({response,json:data});
   });
-  const image=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jf2kAAAAASUVORK5CYII=', 'base64');
+  const image=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAAEElEQVR4nGMQs9aDIwacHABzHQX1uPxzLAAAAABJRU5ErkJggg==', 'base64');
   await page.route('**'+base+'parete.png', route=>route.fulfill({contentType:'image/png',body:image}));
   await page.route('**'+base+'sala.png', route=>route.fulfill({status:404}));
   await page.goto('/palestre/'+slug+'/');
@@ -163,6 +163,7 @@ test('mobile gym gallery preserves cover and credits, suppresses duplicates and 
   await expect(gallery.getByRole('link',{name:'Autore parete'})).toBeVisible();
   await expect(gallery.getByRole('link',{name:'CC BY-SA 3.0'})).toHaveCount(2);
   await gallery.scrollIntoViewIfNeeded();
+  await expect.poll(() => gallery.getByRole('img',{name:'Parete del centro'}).evaluate((element: HTMLImageElement) => element.naturalWidth)).toBe(4);
   await expect(gallery.getByText('Foto non disponibile.',{exact:false})).toBeVisible();
   await expect(gallery.getByRole('link',{name:'Autore sala'})).toBeVisible();
   await expect(page.getByText('Non mostrare')).toHaveCount(0);
