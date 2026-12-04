@@ -11,3 +11,5 @@ Test integrati locali con dataset reali e API isolate: King Rock + CAI Cuneo, na
 ## Collaudo di rilascio
 
 Da ospite, aprire `/palestre/king-rock-verona/` e `/sezioni-cai/cai-cuneo/`: i canonical restano invariati e nessuna delle due schede deve mostrare il comando. Un operatore già autorizzato può invece aprire «Modifica in amministrazione», confrontare il nome della scheda e tornare con «Visualizza scheda». Non serve modificare o pubblicare una descrizione per provare la navigazione. Il collaudo con identità sintetica è quello locale sopra; non usare un account reale per il collaudo automatizzato.
+
+Su mobile (circa 390 px), verificare che «Modifica in amministrazione» resti leggibile e raggiungibile da tastiera dopo il caricamento della scheda e che «Visualizza scheda» torni al dossier senza editor inline. Se il comando non compare con un account autorizzato, verificare prima sessione e ruolo senza cambiare assegnazioni di prova.
