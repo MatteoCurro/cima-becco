@@ -697,7 +697,30 @@
         "accessId": "33261210",
         "surveyMethod": 4
       },
-      "media": [],
+      "media": [
+        {
+          "kind": "photo",
+          "url": "/media/gyms/intellighenzia-project-padova/foto-a60a839e06299a8d.webp",
+          "source": "https://intellighenziaproject.it/intellighenzia-project-la-palestra/",
+          "author": "Autore non indicato",
+          "license": "Uso su Cima Becco autorizzato",
+          "licenseUrl": "https://www.cimabecco.it/media/gyms/diritti.html",
+          "changes": "Ridimensionata ove necessario e convertita in WebP; metadati rimossi.",
+          "subjectVerified": true,
+          "reuseAllowed": true
+        },
+        {
+          "kind": "logo",
+          "url": "/media/gyms/intellighenzia-project-padova/logo.webp",
+          "source": "https://intellighenziaproject.it/intellighenzia-project-la-palestra/",
+          "author": "Autore non indicato",
+          "license": "Uso su Cima Becco autorizzato",
+          "licenseUrl": "https://www.cimabecco.it/media/gyms/diritti.html",
+          "changes": "Ridimensionata ove necessario e convertita in WebP; metadati rimossi.",
+          "subjectVerified": true,
+          "reuseAllowed": true
+        }
+      ],
       "verifiedOn": "2026-12-03"
     },
     {
@@ -936,7 +959,52 @@
         "accessId": "1343140",
         "surveyMethod": 3
       },
-      "media": [],
+      "media": [
+        {
+          "kind": "photo",
+          "url": "/media/gyms/scalart-palermo/foto-a6985a3eb8126632.webp",
+          "source": "https://www.scalart.it/corsi-arrampicata/",
+          "author": "Autore non indicato",
+          "license": "Uso su Cima Becco autorizzato",
+          "licenseUrl": "https://www.cimabecco.it/media/gyms/diritti.html",
+          "changes": "Ridimensionata ove necessario e convertita in WebP; metadati rimossi.",
+          "subjectVerified": true,
+          "reuseAllowed": true
+        },
+        {
+          "kind": "photo",
+          "url": "/media/gyms/scalart-palermo/foto-ecc86e2ff3631b7a.webp",
+          "source": "https://www.scalart.it/corsi-arrampicata/",
+          "author": "Autore non indicato",
+          "license": "Uso su Cima Becco autorizzato",
+          "licenseUrl": "https://www.cimabecco.it/media/gyms/diritti.html",
+          "changes": "Ridimensionata ove necessario e convertita in WebP; metadati rimossi.",
+          "subjectVerified": true,
+          "reuseAllowed": true
+        },
+        {
+          "kind": "photo",
+          "url": "/media/gyms/scalart-palermo/foto-c4894243da48e564.webp",
+          "source": "https://www.scalart.it/activities/corso-adulti-ingressi-e-open/",
+          "author": "Autore non indicato",
+          "license": "Uso su Cima Becco autorizzato",
+          "licenseUrl": "https://www.cimabecco.it/media/gyms/diritti.html",
+          "changes": "Ridimensionata ove necessario e convertita in WebP; metadati rimossi.",
+          "subjectVerified": true,
+          "reuseAllowed": true
+        },
+        {
+          "kind": "logo",
+          "url": "/media/gyms/scalart-palermo/logo.webp",
+          "source": "https://www.scalart.it/activities/corso-adulti-ingressi-e-open/",
+          "author": "Autore non indicato",
+          "license": "Uso su Cima Becco autorizzato",
+          "licenseUrl": "https://www.cimabecco.it/media/gyms/diritti.html",
+          "changes": "Ridimensionata ove necessario e convertita in WebP; metadati rimossi.",
+          "subjectVerified": true,
+          "reuseAllowed": true
+        }
+      ],
       "verifiedOn": "2026-12-03",
       "openingHours": {
         "timezone": "Europe/Rome",
@@ -1103,7 +1171,74 @@
         "accessId": "32537835",
         "surveyMethod": 4
       },
-      "media": [],
+      "media": [
+        {
+          "kind": "photo",
+          "url": "/media/gyms/double-dyno-cagliari/foto-ec175f9cd055110d.webp",
+          "source": "https://doubledyno.it/",
+          "author": "Autore non indicato",
+          "license": "Uso su Cima Becco autorizzato",
+          "licenseUrl": "https://www.cimabecco.it/media/gyms/diritti.html",
+          "changes": "Ridimensionata ove necessario e convertita in WebP; metadati rimossi.",
+          "subjectVerified": true,
+          "reuseAllowed": true
+        },
+        {
+          "kind": "photo",
+          "url": "/media/gyms/double-dyno-cagliari/foto-75bb7b20209fe946.webp",
+          "source": "https://doubledyno.it/",
+          "author": "Autore non indicato",
+          "license": "Uso su Cima Becco autorizzato",
+          "licenseUrl": "https://www.cimabecco.it/media/gyms/diritti.html",
+          "changes": "Ridimensionata ove necessario e convertita in WebP; metadati rimossi.",
+          "subjectVerified": true,
+          "reuseAllowed": true
+        },
+        {
+          "kind": "photo",
+          "url": "/media/gyms/double-dyno-cagliari/foto-c67a6b41353d2213.webp",
+          "source": "https://doubledyno.it/",
+          "author": "Autore non indicato",
+          "license": "Uso su Cima Becco autorizzato",
+          "licenseUrl": "https://www.cimabecco.it/media/gyms/diritti.html",
+          "changes": "Ridimensionata ove necessario e convertita in WebP; metadati rimossi.",
+          "subjectVerified": true,
+          "reuseAllowed": true
+        },
+        {
+          "kind": "photo",
+          "url": "/media/gyms/double-dyno-cagliari/foto-ae90ea78b3557701.webp",
+          "source": "https://doubledyno.it/",
+          "author": "Autore non indicato",
+          "license": "Uso su Cima Becco autorizzato",
+          "licenseUrl": "https://www.cimabecco.it/media/gyms/diritti.html",
+          "changes": "Ridimensionata ove necessario e convertita in WebP; metadati rimossi.",
+          "subjectVerified": true,
+          "reuseAllowed": true
+        },
+        {
+          "kind": "photo",
+          "url": "/media/gyms/double-dyno-cagliari/foto-a50c66f6dca4f32f.webp",
+          "source": "https://doubledyno.it/",
+          "author": "Autore non indicato",
+          "license": "Uso su Cima Becco autorizzato",
+          "licenseUrl": "https://www.cimabecco.it/media/gyms/diritti.html",
+          "changes": "Ridimensionata ove necessario e convertita in WebP; metadati rimossi.",
+          "subjectVerified": true,
+          "reuseAllowed": true
+        },
+        {
+          "kind": "logo",
+          "url": "/media/gyms/double-dyno-cagliari/logo.webp",
+          "source": "https://doubledyno.it/",
+          "author": "Autore non indicato",
+          "license": "Uso su Cima Becco autorizzato",
+          "licenseUrl": "https://www.cimabecco.it/media/gyms/diritti.html",
+          "changes": "Ridimensionata ove necessario e convertita in WebP; metadati rimossi.",
+          "subjectVerified": true,
+          "reuseAllowed": true
+        }
+      ],
       "verifiedOn": "2026-12-03",
       "openingHours": {
         "timezone": "Europe/Rome",

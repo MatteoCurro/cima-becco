@@ -19,7 +19,8 @@ export function validGymMedia(item, slug) {
   return !!item && ['photo', 'logo'].includes(item.kind) &&
     item.subjectVerified === true && item.reuseAllowed === true &&
     [item.author, item.license].every(s => typeof s === 'string' && s.trim().length > 0) &&
-    (gymMediaHttps(item.url) || (item.kind === 'photo' && isGymLocalMedia(item.url, slug))) &&
+    (gymMediaHttps(item.url) || (isGymLocalMedia(item.url, slug) &&
+      (item.kind === 'logo' ? item.url.endsWith('/logo.webp') : !item.url.endsWith('/logo.webp')))) &&
     (item.changes === undefined || (typeof item.changes === 'string' && item.changes.trim().length > 0 && item.changes.length <= 400)) &&
     gymMediaHttps(item.source) && gymMediaHttps(item.licenseUrl);
 }

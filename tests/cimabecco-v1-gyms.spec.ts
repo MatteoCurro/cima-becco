@@ -6,7 +6,9 @@ test('Palestre direct index lists real entries and filters consistently', async 
   await page.route('**/data/atlas/climbing-gyms-v1.json', async route => {
     const response = await route.fetch();
     const data = await response.json();
-    data.gyms.find((gym: { slug: string }) => gym.slug === 'double-dyno-cagliari').position = null;
+    const gym = data.gyms.find((gym: { slug: string }) => gym.slug === 'double-dyno-cagliari');
+    gym.position = null;
+    gym.media = [];
     await route.fulfill({ response, json: data });
   });
   const response = await page.goto('/palestre/');
@@ -73,6 +75,10 @@ test('blocked archival image gives a useful labelled fallback without losing cre
 
 test('civic coordinates stay distinct from a venue entrance and their credit is correct', async ({page}) => {
   await page.goto('/palestre/double-dyno-cagliari/');
+  const map = page.getByRole('group',{name:'Vista della palestra'}).getByRole('button',{name:'Mappa'});
+  const heading = page.getByRole('heading',{name:'Double Dyno'});
+  await expect(heading).toBeVisible();
+  if(await map.count()) await map.click();
   await expect(page.getByText('Civico, non ingresso della palestra',{exact:true})).toBeVisible();
   await expect(page.getByRole('link',{name:'CC BY 4.0',exact:true})).toHaveAttribute('href','https://creativecommons.org/licenses/by/4.0/');
   await expect(page.locator('a[href*="openstreetmap.org/search"],a[href*="openstreetmap.org/?mlat="],a[href*="openstreetmap.org/node/"]')).toHaveCount(0);
@@ -146,6 +152,7 @@ test('mobile gym gallery preserves cover and credits, suppresses duplicates and 
     const data=await response.json();
     const gym=data.gyms.find((entry:{slug:string})=>entry.slug===slug);
     const cover=gym.media.find((item:{kind:string})=>item.kind==='photo');
+    data.gyms.find((entry:{slug:string})=>entry.slug==='double-dyno-cagliari').media=[];
     gym.media=[cover, {...cover},
       {...cover, url:base+'parete.png', author:'Autore parete', caption:'Parete del centro'},
       {...cover, url:base+'sala.png', author:'Autore sala', caption:'Sala del centro'},
@@ -213,7 +220,36 @@ test('Salewa serves its real gallery from this host with distinct physical photo
   await expect(gallery.getByRole('link',{name:'OberalpHR'})).toBeVisible();
   await expect(gallery.getByRole('link',{name:'CC BY-SA 4.0'})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-  await page.goto('/palestre/double-dyno-cagliari/');
-  await expect(page.getByRole('heading',{name:'Double Dyno'})).toBeVisible();
-  await expect(page.locator('.cbv1-gym-gallery')).toHaveCount(0);
+});
+
+test('Double Dyno serves the authorized gallery and a distinct local logo', async ({page,request}) => {
+  await page.setViewportSize({width:390,height:844});
+  const dossier='/palestre/double-dyno-cagliari/';
+  await page.goto(dossier);
+  const logo=page.getByRole('img',{name:'Logo di Double Dyno',exact:true});
+  await expect(logo).toBeVisible();
+  await expect(logo).toHaveAttribute('src','/media/gyms/double-dyno-cagliari/logo.webp');
+  const cover=page.locator('.cbv1-gym-stage figure img');
+  await expect(cover).toHaveAttribute('src',/\/media\/gyms\/double-dyno-cagliari\/foto-/);
+  const gallery=page.locator('.cbv1-gym-gallery');
+  expect(await gallery.getByRole('figure').count()).toBeGreaterThanOrEqual(4);
+  const photos=await gallery.getByRole('img').all();
+  const urls=new Set<string>();
+  for(const image of photos) {
+    await expect(image).toHaveAttribute('loading','lazy');
+    const src=(await image.getAttribute('src'))!;
+    const asset=await request.get(src);
+    expect(asset.status()).toBe(200);
+    expect(asset.headers()['content-type']).toMatch(/image\/webp/);
+    urls.add(src);
+  }
+  expect(urls.size).toBe(photos.length);
+  const rights=page.getByRole('link',{name:'Uso su Cima Becco autorizzato',exact:true}).first();
+  await expect(rights).toHaveAttribute('href','https://www.cimabecco.it/media/gyms/diritti.html');
+  const notice=await request.get('/media/gyms/diritti.html');
+  expect(notice.status()).toBe(200);
+  expect(await notice.text()).toContain('Non è una licenza aperta');
+  const html=await (await request.get(dossier)).text();
+  expect(html).toMatch(/<meta[^>]+property="og:image"[^>]+content="https:\/\/[^"]+\/media\/gyms\/double-dyno-cagliari\/foto-/);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
