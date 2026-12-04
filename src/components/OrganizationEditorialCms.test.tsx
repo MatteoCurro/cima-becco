@@ -7,7 +7,7 @@ vi.mock('../lib/editorialCms',async importOriginal=>{
   const actual=await importOriginal<typeof import('../lib/editorialCms')>();
   return {...actual,pageTargets:f.targets,getEntry:f.entry,listRevisions:f.history,saveRevision:f.save,restoreRevision:f.restore};
 });
-afterEach(()=>{cleanup();vi.resetAllMocks();});
+afterEach(()=>{window.history.replaceState(null,'','/');cleanup();vi.resetAllMocks();});
 const target={kind:'cai',atlas_id:'org:cai:sezione:1234',display_name:'CAI esempio',slug:'cai-esempio',active:true};
 const recent={kind:'cai',atlas_id:target.atlas_id,revision_id:'v2',revision_no:2,content:{description:'Nuova descrizione'},updated_at:'2026-01-03T11:00:00Z'};
 const past={id:'v1',revision_no:1,parent_revision_id:null,restored_from_id:null,content:{description:'Prima descrizione'},created_at:'2026-01-02T11:00:00Z'};
