@@ -55,6 +55,7 @@ test('accepts one exact GTM with denied ads and sends only unique safe page view
   await page.getByRole('button', { name: 'Accetta statistiche' }).click();
   await expect.poll(() => requests.length).toBe(1);
   expect(requests).toEqual(['https://www.googletagmanager.com/gtm.js?id=GTM-5C2F7XKR']);
+  await expect(page.locator('#cb-statistics-tag-manager')).toHaveAttribute('referrerpolicy', 'no-referrer');
   const rows = await consentOrder(page);
   expect(rows[0]).toMatchObject(['consent', 'default', {
     analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
@@ -122,4 +123,22 @@ test('also allows apex public origin after saved consent', async ({ context, pag
   await page.goto(ROOT + '/', { waitUntil: 'domcontentloaded' });
   await expect.poll(() => requests.length).toBe(1);
   expect(views(await consentOrder(page))).toEqual([{ event: 'cb_page_view', cb_page_location: ROOT + '/', cb_page_path: '/' }]);
+});
+
+
+test('a restored page rechecks revocation missed while frozen', async ({ context, page }) => {
+  const requests = await isolate(context);
+  await page.goto(LIVE + '/', { waitUntil: 'domcontentloaded' });
+  await page.getByRole('button', { name: 'Accetta statistiche' }).click();
+  await expect.poll(() => requests.length).toBe(1);
+  await context.addCookies([{ name: '_ga', value: 'sample-analytics', url: LIVE + '/' }]);
+  const reloaded = page.waitForEvent('domcontentloaded');
+  await page.evaluate(k => {
+    localStorage.setItem(k, 'declined');
+    window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+  }, KEY);
+  await reloaded;
+  await expect.poll(async () => (await context.cookies(LIVE)).some(c => c.name === '_ga')).toBe(false);
+  await expect(page.locator('script[src*="googletagmanager.com/"]')).toHaveCount(0);
+  expect(requests).toHaveLength(1);
 });

@@ -136,15 +136,23 @@ export function initStatisticsConsent() {
   const notifyNavigation = () => queueMicrotask(trackPublicPage);
   window.addEventListener('popstate', notifyNavigation);
   window.addEventListener('hashchange', notifyNavigation);
-  window.addEventListener('storage', (event) => {
-    if (event.key !== STATISTICS_STORAGE_KEY && event.key !== null) return;
-    choice = readStoredChoice();
+  const syncSavedChoice = () => {
+    const savedChoice = readStoredChoice();
+    if (savedChoice === choice) return;
+    choice = savedChoice;
     if (choice !== 'accepted') {
       clearOwnAnalyticsCookies();
       stopOwnedTag();
     }
     window.dispatchEvent(new Event(STATISTICS_CHANGED_EVENT));
     if (choice === 'accepted') trackPublicPage();
+  };
+  window.addEventListener('storage', (event) => {
+    if (event.key === STATISTICS_STORAGE_KEY || event.key === null) syncSavedChoice();
+  });
+  // A page in the back/forward cache may have missed revocation in another tab.
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) syncSavedChoice();
   });
   for (const name of ['pushState','replaceState'] as const) {
     const original = window.history[name];
