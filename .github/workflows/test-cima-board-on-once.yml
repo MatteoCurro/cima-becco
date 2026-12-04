@@ -1,0 +1,62 @@
+name: One-shot Board release candidate build and Chromium
+on:
+  push:
+    branches: ['test/cima-board-on-once']
+    paths: ['.github/workflows/test-cima-board-on-once.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      VITE_SITE_URL: 'https://www.cimabecco.it'
+      SITE_URL: 'https://www.cimabecco.it'
+      VITE_SUPABASE_URL: 'http://fixture.localhost:5412'
+      VITE_SUPABASE_KEY: 'local-fixture-public'
+      VITE_COMMUNITY_ACCOUNTS_ENABLED: 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Confirm exact candidate, private and public gates and vetoes
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = de4c47247a2aab8214e9cf833ebd2e0671f1edc3
+          node --test scripts/test_org_board_rollout.mjs scripts/test_org_panel_rollout.mjs scripts/test_pages_artifact_budget.mjs
+          test "$(node scripts/resolve_org_board_rollout.mjs private)" = true
+          test "$(node scripts/resolve_org_board_rollout.mjs public)" = true
+          test "$(CIMABECCO_ORG_PRIVATE_BOARD_REPOSITORY_FLAG=false node scripts/resolve_org_board_rollout.mjs private)" = false
+          test "$(CIMABECCO_ORG_BOARD_PUBLICATION_REPOSITORY_FLAG=invalid node scripts/resolve_org_board_rollout.mjs public)" = false
+      - run: npm ci
+      - name: Build exact ON candidate, check artifacts and isolated Chromium
+        run: |
+          set -euo pipefail
+          export VITE_EDITORIAL_ADMIN_ENABLED="$(node scripts/resolve_org_panel_rollout.mjs)"
+          export VITE_EDITORIAL_MEDIA_ENABLED="$(node scripts/resolve_org_panel_rollout.mjs --media)"
+          export VITE_ORG_DOSSIER_MANAGEMENT_ENABLED="$(node scripts/resolve_org_panel_rollout.mjs --dossier-management)"
+          export VITE_ORG_PRIVATE_BOARD_ENABLED="$(node scripts/resolve_org_board_rollout.mjs private)"
+          export VITE_ORG_BOARD_PUBLICATION_ENABLED="$(node scripts/resolve_org_board_rollout.mjs public)"
+          npm run build
+          node scripts/check_pages_artifact_budget.mjs dist
+          test -s dist/amministrazione/index.html && test -s dist/gestione/index.html
+          stage="$RUNNER_TEMP/board-browser"
+          mkdir -p "$stage"
+          npm pack @electric-sql/pglite@0.3.15 --pack-destination "$stage" --silent
+          tar -xzf "$stage/electric-sql-pglite-0.3.15.tgz" -C "$stage"
+          node_modules/.bin/vite preview --host 127.0.0.1 --port 5495 --strictPort >"$stage/on.log" 2>&1 &
+          on=$!
+          VITE_ORG_PRIVATE_BOARD_ENABLED=false VITE_ORG_BOARD_PUBLICATION_ENABLED=false node_modules/.bin/vite --host 127.0.0.1 --port 5496 --strictPort >"$stage/off.log" 2>&1 &
+          off=$!
+          trap 'kill "$on" "$off" 2>/dev/null || true' EXIT
+          for n in {1..20}; do curl -fsS http://127.0.0.1:5495/gestione/ >/dev/null 2>&1 && curl -fsS http://127.0.0.1:5496/ >/dev/null 2>&1 && break; sleep .4; done
+          curl -fsS http://127.0.0.1:5495/gestione/ >/dev/null
+          curl -fsS http://127.0.0.1:5496/ >/dev/null
+          docker run --rm --network host --ipc=host -v "$GITHUB_WORKSPACE:/repo" -w /repo \
+            -v "$stage/package:/tmp/board-pglite:ro" -e BOARD_QA_PGLITE=/tmp/board-pglite/dist/index.js \
+            mcr.microsoft.com/playwright:v1.63.0-noble node tests/fixtures/organization-board-publication.mjs
