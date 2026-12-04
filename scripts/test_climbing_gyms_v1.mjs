@@ -121,7 +121,7 @@ test('admission prices are optional, source-checked, expressed in cents and rend
       escape:s=>String(s),crumbs:()=>''});
     const result=pages.find(p=>p.path==='palestre/'+gym.slug+'/');
     assert.match(result.body,/Logo di Salewa/);
-    assert.equal(result.image,gym.media.find(m=>m.kind==='photo').url);
+    assert.equal(result.image,new URL(gym.media.find(m=>m.kind==='photo').url,'https://example.test').href);
     assert.match(result.body,/Ingresso intero: 12,50\s*€/);
     assert.match(result.body,/Bambini: 0,00\s*€/);
     assert.match(result.body,/Tariffe ufficiali/);
@@ -156,7 +156,7 @@ test('verified self-hosted gym photos stay in their own folder and share the cov
     const pages = [];
     writeClimbingGymPages({file:dataFile, site:'https://example.com', page:x=>pages.push(x), escape:String, crumbs:()=>''});
     const dossier = pages.find(x=>x.path==='palestre/'+gym.slug+'/');
-    assert.equal(dossier.image, cover.url);
+    assert.equal(dossier.image, new URL(cover.url,'https://example.com').href);
     assert.equal(dossier.body.split(cover.url).length, 2);
     assert.match(dossier.body, /Galleria fotografica/);
     assert.match(dossier.body, /parete-nord\.webp/);
