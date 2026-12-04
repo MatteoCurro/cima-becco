@@ -1,0 +1,38 @@
+name: Validate PAT ferrata GPX local downloads
+on:
+  pull_request:
+    paths:
+      - 'src/components/FerrataMappedGpx.tsx'
+      - 'src/components/FerrataPage.tsx'
+      - 'src/data/ferrataPatMappedGpxV1.json'
+      - 'public/data/ferrata-gpx/pat-trentino-v1/**'
+      - 'tests/cimabecco-v1-ferrata-pat-gpx.spec.ts'
+      - '.github/workflows/test-ferrata-pat-gpx-v1.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
+      options: --ipc=host
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - name: Build exact public-asset candidate without deployment
+        env:
+          VITE_BASE: /
+          VITE_SITE_URL: https://www.cimabecco.it
+          SITE_URL: https://www.cimabecco.it
+        run: npm run build
+      - run: node scripts/check_playwright_container.mjs
+      - name: Verify five real GPX downloads and missing-data behavior in both browsers
+        env:
+          CB_HOME_PREVIEW: '1'
+        run: npx playwright test tests/cimabecco-v1-ferrata-pat-gpx.spec.ts --project=chromium --project=webkit

@@ -1,0 +1,57 @@
+{
+  "sourceProvider": "Provincia autonoma di Trento · Tracciati alpini",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "sourceMetadataUrl": "https://geodati.gov.it/geoportale/visualizzazione-metadati/scheda-metadati?metadataid=p_TN%3Af3547bc8-bf1e-4731-85d2-2084d1f4ba07",
+  "sourceRevision": "2026-06-04",
+  "sourceAccuracyM": 50,
+  "sourceArchiveSha256": "cfc8534ec739371e4512d98bb3c9d82a9e98fbbab5ef0475399795d60e1698f8",
+  "sourceRole": "provincial_named_ferrata_alignment",
+  "entries": [
+    {
+      "id": "cb-ferrata-0014",
+      "slug": "colodri-colt",
+      "number": "O431B",
+      "objectId": 39372,
+      "filename": "colodri-colt-o431b.gpx",
+      "sha256": "ad0196d9dc79653b2b3822bc518016f93092e6532c057b74831ea53e4acb8967",
+      "pointCount": 207
+    },
+    {
+      "id": "cb-ferrata-0013",
+      "slug": "rino-pisetta-dain-piccolo",
+      "number": "F02",
+      "objectId": 39111,
+      "filename": "rino-pisetta-dain-piccolo-f02.gpx",
+      "sha256": "b28738122088376981a77fe1a973145495e1ddb4ae0419ce83c22022b4da381f",
+      "pointCount": 65
+    },
+    {
+      "id": "cb-ferrata-0011",
+      "slug": "che-guevara-monte-casale",
+      "number": "D02",
+      "objectId": 39097,
+      "filename": "che-guevara-monte-casale-d02.gpx",
+      "sha256": "808b300b001c06d4fd260bfb206d32334cb45adfac836356e6a570e5b707e623",
+      "pointCount": 59
+    },
+    {
+      "id": "cb-ferrata-0012",
+      "slug": "ottorino-marangoni-monte-albano",
+      "number": "O675",
+      "objectId": 40488,
+      "filename": "ottorino-marangoni-monte-albano-o675.gpx",
+      "sha256": "ad57477dd2db24bf89362eb6a077d9cdfdfd107c0d6a44b2e9c0c51ab3a6cbfa",
+      "pointCount": 100
+    },
+    {
+      "id": "cb-ferrata-0015",
+      "slug": "amicizia-cima-sat",
+      "number": "O404B",
+      "objectId": 40461,
+      "filename": "amicizia-cima-sat-o404b.gpx",
+      "sha256": "ec8d53eff3492fb34169a75d33879b08f7000c1763b89594a71f5d8a0ef312fe",
+      "pointCount": 150
+    }
+  ]
+}
