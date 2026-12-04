@@ -4288,7 +4288,7 @@
       "name": "Sciorba · Sala di arrampicata",
       "city": "Genova",
       "region": "Liguria",
-      "address": "Via Gilberto Adamoli 57, Genova",
+      "address": "Via Gelasio Adamoli 57, Genova",
       "phone": "+390108380764",
       "email": "arrampicata@sciorba.it",
       "sources": [
@@ -4301,7 +4301,17 @@
       ],
       "description": "Nel complesso Sciorba di Genova, la sala di arrampicata si trova sotto la tribuna. Dispone di circuiti boulder, due strutture per la corda e attrezzi per l’allenamento.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 44.4454924,
+        "lng": 8.9698105,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "2177661",
+        "surveyMethod": 4
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -6173,7 +6183,17 @@
       ],
       "description": "Gekoclimb è la palestra di arrampicata del centro Sport Village di Modena. Offre blocchi, vie e corsi, con accesso serale nei giorni feriali.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 44.66579,
+        "lng": 10.924,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "35562093",
+        "surveyMethod": 4
+      },
       "media": [],
       "verifiedOn": "2026-12-03",
       "openingHours": {
@@ -8181,7 +8201,17 @@
       ],
       "description": "A San Nicolò a Tordino, Mondi Verticali è una sala boulder che ospita corsi per bambini e adulti, oltre a gare FASI. Il martedì e il giovedì apre anche a metà giornata.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 42.6918231,
+        "lng": 13.781276,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "2159063",
+        "surveyMethod": 3
+      },
       "media": [],
       "verifiedOn": "2026-12-03",
       "openingHours": {
@@ -8917,7 +8947,17 @@
         "kind": "wall",
         "source": "https://caipordenone.it/strutture/boulder-2/"
       },
-      "position": null,
+      "position": {
+        "lat": 45.96477,
+        "lng": 12.65802,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "3003647",
+        "surveyMethod": 4
+      },
       "media": [],
       "verifiedOn": "2026-12-03",
       "openingHours": {
@@ -10250,7 +10290,17 @@
       ],
       "description": "Sala boulder coperta di Verbania Pallanza con materassi e blocchi per varie età. Richiede tesseramento CAI, anche presso una sezione diversa da Pallanza.",
       "height": null,
-      "position": null,
+      "position": {
+        "lat": 45.9221201,
+        "lng": 8.5501592,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "11739958",
+        "surveyMethod": 4
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -11721,7 +11771,17 @@
         "kind": "boulder",
         "source": "https://orizzontiverticali.tv.it/palestra-arrampicata/"
       },
-      "position": null,
+      "position": {
+        "lat": 45.769103,
+        "lng": 12.046685,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "6326690",
+        "surveyMethod": 1
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
@@ -14029,7 +14089,17 @@
         "kind": "wall",
         "source": "https://www.climberstriuggio.it/la-palestra/"
       },
-      "position": null,
+      "position": {
+        "lat": 45.6553541,
+        "lng": 9.2711832,
+        "provider": "anncsu",
+        "precision": "address",
+        "source": "https://github.com/anncsu-open/anncsu-viewer/blob/14e687c730a63139dc7edd7a0af7c4daa8876511/data/rilasci/2026-11-02/2026-11-02.json",
+        "license": "CC BY 4.0",
+        "release": "2026-11-02",
+        "accessId": "28705983",
+        "surveyMethod": 4
+      },
       "media": [],
       "verifiedOn": "2026-12-03"
     },
