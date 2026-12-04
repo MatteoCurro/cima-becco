@@ -100,6 +100,7 @@ export function SiteHeader({ center = <SiteSearch />, sticky = false, floating =
                 <a href="/#import" onClick={event=>{setExploreOpen(false);openImportHere(event);}}>Carica GPX <ExternalLinkIcon size={20}/></a>
                 {COMMUNITY_ACCOUNTS_READY&&<a href="/#account" onClick={()=>setExploreOpen(false)}>Il mio Becco <ExternalLinkIcon size={20}/></a>}
                 <a href="/fonti-e-crediti/" onClick={()=>setExploreOpen(false)}>Fonti e crediti <ExternalLinkIcon size={20}/></a>
+                <StatisticsPreferencesButton className="cb-statistics-menu-link" onOpen={() => setExploreOpen(false)} />
               </section>
             </div>
           </div>

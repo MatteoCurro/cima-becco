@@ -4,6 +4,8 @@ export const STATISTICS_STORAGE_KEY = 'cimabecco:statistics-consent:v1';
 export const STATISTICS_OPEN_EVENT = 'cb:statistics-open';
 export const STATISTICS_CHANGED_EVENT = 'cb:statistics-changed';
 const SCRIPT_ID = 'cb-statistics-tag-manager';
+// Default GA names scoped to Cima Becco's verified stream; not configuration credentials.
+const OWN_GA_COOKIES = new Set(['_ga', '_ga_LHCCP439WP']);
 const LIVE_HOSTS = new Set(['www.cimabecco.it', 'cimabecco.it']);
 const PUBLIC_ATLAS = new Set([
   'catalogo','cai','palestre','ferrate','falesie','sentieri','rifugi','bivacchi',
@@ -58,7 +60,7 @@ function clearOwnAnalyticsCookies() {
   const scopes = ['', '; Domain=cimabecco.it', `; Domain=${window.location.hostname}`];
   try {
     const names = document.cookie.split(';').map(part => part.trim().split('=')[0])
-      .filter(name => /^_ga(?:_[A-Za-z0-9]+)?$/.test(name) || /^_gat(?:_[A-Za-z0-9_]+)?$/.test(name) || name === '_gid');
+      .filter(name => OWN_GA_COOKIES.has(name));
     for (const name of names) {
       for (const domain of scopes) {
         document.cookie = `${name}=; Path=/; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Secure${domain}`;
@@ -97,11 +99,11 @@ function loadOwnedTag() {
   if (document.querySelector('script[src*="googletagmanager.com/"]') || window.dataLayer?.length) return false;
   layer = window.dataLayer ??= [];
   // Google’s data layer consent API takes an array-like command, not a bespoke event.
-  function consent(_action: 'default' | 'update', _settings: Record<string, string>) {
+  function consent(_command: 'consent', _action: 'default' | 'update', _settings: Record<string, string>) {
     layer?.push(arguments);
   }
-  consent('default', DENIED);
-  consent('update', { ...DENIED, analytics_storage: 'granted' });
+  consent('consent', 'default', DENIED);
+  consent('consent', 'update', { ...DENIED, analytics_storage: 'granted' });
   layer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
   const script = document.createElement('script');
   script.id = SCRIPT_ID;

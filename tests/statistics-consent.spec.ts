@@ -7,12 +7,18 @@ const PREVIEW = 'https://preview-cima-becco.chatgpt.site';
 
 async function isolate(context: BrowserContext) {
   const requests: string[] = [];
+  // The consent test owns its network; fonts and map providers are unrelated.
+  await context.route('**/*', route => route.abort());
   for (const site of [LIVE, ROOT, PREVIEW]) {
     await context.route(`${site}/**`, async route => {
       const url = new URL(route.request().url());
-      await route.fulfill({ response: await route.fetch({
-        url: `http://127.0.0.1:5180${url.pathname}${url.search}`,
-      }) });
+      const response = await fetch(`http://127.0.0.1:5180${url.pathname}${url.search}`);
+      const body = Buffer.from(await response.arrayBuffer());
+      try {
+        await route.fulfill({ status: response.status, contentType: response.headers.get('content-type') ?? undefined, body });
+      } catch (error) {
+        if (!/closed|ended/i.test(String(error))) throw error;
+      }
     });
   }
   await context.route(/https:\/\/[^/]*(?:googletagmanager\.com|google-analytics\.com|doubleclick\.net)\//, async route => {
@@ -81,16 +87,19 @@ test('privacy controls revoke consent, reload without GTM and keep login cookie'
   await expect.poll(() => requests.length).toBe(1);
   await context.addCookies([
     { name: '_ga', value: 'sample-analytics', url: LIVE + '/' },
-    { name: '_ga_MEASURE', value: 'sample-analytics', url: LIVE + '/' },
+    { name: '_ga_LHCCP439WP', value: 'sample-analytics', url: LIVE + '/' },
+    { name: '_ga_OTHERPROPERTY', value: 'other-property', url: LIVE + '/' },
     { name: 'sb-cb-auth-token', value: 'sample-account', url: LIVE + '/' },
   ]);
+  await page.getByRole('button', { name: 'Esplora' }).first().click();
   await page.getByRole('button', { name: 'Preferenze statistiche' }).first().click();
   await page.getByRole('complementary', { name: 'Preferenze statistiche' }).getByRole('button', { name: 'Rifiuta' }).click();
   await expect.poll(() => page.evaluate(k => localStorage.getItem(k), KEY)).toBe('declined');
   const names = (await context.cookies(LIVE)).map(cookie => cookie.name);
   expect(names).toContain('sb-cb-auth-token');
   expect(names).not.toContain('_ga');
-  expect(names).not.toContain('_ga_MEASURE');
+  expect(names).not.toContain('_ga_LHCCP439WP');
+  expect(names).toContain('_ga_OTHERPROPERTY');
   await expect(page.locator('script[src*="googletagmanager.com/"]')).toHaveCount(0);
   expect(requests).toHaveLength(1);
 });
@@ -100,6 +109,7 @@ for (const unsupported of [PREVIEW + '/', LIVE + '/#account', LIVE + '/?token=fi
     const requests = await isolate(context);
     await context.addInitScript(k => localStorage.setItem(k, 'accepted'), KEY);
     await page.goto(unsupported, { waitUntil: 'domcontentloaded' });
+    await expect.poll(() => page.evaluate(() => document.documentElement.dataset.cbDesign)).toBe('cimabecco-v1');
     await expect(page.locator('script[src*="googletagmanager.com/"]')).toHaveCount(0);
     expect(await consentOrder(page)).toEqual([]);
     expect(requests).toEqual([]);
