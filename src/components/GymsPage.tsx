@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AtlasShell, IndexResultRow, IndexTemplate, OrganizationTemplate, V1Brand, V1Categories, V1FloatingNavigation } from '../cimabecco-v1';
 import { CloseIcon, ExternalLinkIcon, MapIcon } from './icons';
+import { selectGymMedia, type GymMedia } from '../lib/gymMedia.mjs';
 import './GymsPage.scss';
 import { AlpineAtlasMap, type NaturalMapPoint } from './AlpineAtlasMap';
 
@@ -37,7 +38,7 @@ type Gym = {
   };
   height: { metres: number; kind: 'wall' | 'tower' | 'boulder'; source: string } | null;
   position: GymPosition | null;
-  media: Array<{ kind: 'photo' | 'logo'; url: string; source: string; author: string; license: string; licenseUrl: string; caption?: string; subjectVerified: boolean; reuseAllowed: boolean }>;
+  media: GymMedia[];
 };
 
 const DAY_LABELS = { mon:'Lunedì', tue:'Martedì', wed:'Mercoledì', thu:'Giovedì', fri:'Venerdì', sat:'Sabato', sun:'Domenica' };
@@ -52,23 +53,31 @@ const readSlug = () => {
   return (window.location.hash.match(/^#palestre\/([a-z0-9-]+)$/) ??
     cleanPath.match(/^palestre\/([a-z0-9-]+)\/?$/))?.[1] ?? null;
 };
-function allowedMedia(gym: Gym, kind: 'photo' | 'logo') {
-  return gym.media.find(x => x.kind === kind && x.subjectVerified && x.reuseAllowed && x.author && x.license &&
-    x.source.startsWith('https://') && x.url.startsWith('https://') && x.licenseUrl?.startsWith('https://'));
+function mediaUrl(media: GymMedia) {
+  return media.url.startsWith('/') ? BASE + media.url.slice(1) : media.url;
 }
-function mediaImage(media: NonNullable<ReturnType<typeof allowedMedia>>, alt: string) {
-  return <img src={media.url} alt={alt} loading="lazy" decoding="async" />;
+function mediaImage(media: GymMedia, alt: string) {
+  return <img src={mediaUrl(media)} alt={alt} loading="lazy" decoding="async" />;
 }
-function mediaCredit(media: NonNullable<ReturnType<typeof allowedMedia>>) {
+function mediaCredit(media: GymMedia) {
   return <>{media.caption && media.caption + ' · '}<a href={media.source} rel="noopener noreferrer">{media.author}</a> · <a href={media.licenseUrl} rel="noopener noreferrer">{media.license}</a></>;
+}
+function GymGalleryPhoto({ media, gymName, number }: { media: GymMedia; gymName: string; number: number }) {
+  const [failed, setFailed] = useState(false);
+  return <figure className="cbv1-gym-gallery__item">
+    {failed ? <p className="cbv1-gym-gallery__unavailable">Foto non disponibile. <a href={media.source} rel="noopener noreferrer">Apri l’originale</a></p> :
+      <a href={mediaUrl(media)} className="cbv1-gym-gallery__photo"><img src={mediaUrl(media)} alt={media.caption || ('Foto ' + number + ' di ' + gymName)}
+        loading="lazy" decoding="async" onError={() => setFailed(true)} /></a>}
+    <figcaption>{mediaCredit(media)}</figcaption>
+  </figure>;
 }
 function gymMapPoint(gym: Gym): NaturalMapPoint[] {
   return gym.position ? [{ lat: gym.position.lat, lng: gym.position.lng, slug: gym.slug, name: gym.name, subtype: 'gym' }] : [];
 }
 
 function GymDossier({ gym }: { gym: Gym }) {
-  const photo = allowedMedia(gym, 'photo');
-  const logo = allowedMedia(gym, 'logo');
+  const [photo, ...gallery] = selectGymMedia(gym.media, gym.slug, 'photo');
+  const [logo] = selectGymMedia(gym.media, gym.slug, 'logo');
   const [photoFailed, setPhotoFailed] = useState(false);
   const [logoFailed, setLogoFailed] = useState(false);
   const [stageView, setStageView] = useState<'photo' | 'map'>(photo ? 'photo' : 'map');
@@ -90,7 +99,7 @@ function GymDossier({ gym }: { gym: Gym }) {
       {photoFailed ? <div className="cbv1-gym-stage__media-error">
         <p>La foto non si è caricata.</p>
         <a href={photo.source} rel="noopener noreferrer">Apri la foto d’archivio <ExternalLinkIcon size={16}/></a>
-      </div> : <img src={photo.url} alt={gym.name} decoding="async" onError={() => setPhotoFailed(true)} />}
+      </div> : <img src={mediaUrl(photo)} alt={gym.name} decoding="async" onError={() => setPhotoFailed(true)} />}
       <figcaption>{mediaCredit(photo)}</figcaption>
     </figure> : map}
     {photo && position && <div className="cbv1-gym-stage__controls" role="group" aria-label="Vista della palestra">
@@ -100,7 +109,7 @@ function GymDossier({ gym }: { gym: Gym }) {
   </div>;
   return <OrganizationTemplate
     kind="gym" title={gym.name} summary={<><span className="cbv1-gym__location">{gym.city}, {gym.region}</span><p>{gym.description}</p></>}
-    logo={logo && !logoFailed && <img className="cbv1-org__logo" src={logo.url} alt={'Logo di ' + gym.name} decoding="async" onError={() => setLogoFailed(true)} />}
+    logo={logo && !logoFailed && <img className="cbv1-org__logo" src={mediaUrl(logo)} alt={'Logo di ' + gym.name} decoding="async" onError={() => setLogoFailed(true)} />}
     actions={official && <div className="cbv1-gym__actions"><a href={official} rel="noopener noreferrer">Sito ufficiale <ExternalLinkIcon size={16}/></a></div>}
     mediaStage={stage || <div className="cbv1-org__stage-fallback cbv1-gym-stage--empty">
       <span className="cbv1-org__stage-label">PALESTRE / {gym.region}</span>
@@ -125,6 +134,9 @@ function GymDossier({ gym }: { gym: Gym }) {
         </div>)}</dl>
         <p>Verificati il <time dateTime={prices.checkedOn}>{pricesDate(prices.checkedOn)}</time> · <a href={prices.source} rel="noopener noreferrer">Tariffe ufficiali</a></p>
       </> }] : []),
+      ...(gallery.length ? [{ id: 'foto', title: 'GALLERIA FOTOGRAFICA.', content: <div className="cbv1-gym-gallery">
+        {gallery.map((item, index) => <GymGalleryPhoto key={item.url} media={item} gymName={gym.name} number={index + 2} />)}
+      </div> }] : []),
       ...(gym.phone || gym.email ? [{ id: 'contatti', title: 'CONTATTI.', content: <div className="cbv1-org__links cbv1-gym__contacts">
         {gym.phone && <a href={'tel:' + gym.phone}>{gym.phone}</a>}
         {gym.email && <a href={'mailto:' + gym.email}>{gym.email}</a>}
@@ -201,7 +213,7 @@ export function GymsPage() {
       </div>}
       items={filtered} getKey={gym => gym.id} resultLabel={() => gyms ? filtered.length + ' palestre' : 'Catalogo palestre'}
       emptyMessage={loadError ? 'Impossibile caricare il catalogo. Riprova più tardi.' : gyms ? 'Nessuna palestra corrisponde ai filtri.' : 'Caricamento del catalogo…'}
-      renderRow={gym => { const photo = allowedMedia(gym, 'photo'); return <IndexResultRow href={href(gym)} title={gym.name}
+      renderRow={gym => { const [photo] = selectGymMedia(gym.media, gym.slug, 'photo'); return <IndexResultRow href={href(gym)} title={gym.name}
         eyebrow={gym.city + ' · ' + gym.region} summary={gym.description} facts={gym.disciplines.map(x => DISCIPLINES[x]).join(' · ')}
         media={photo && mediaImage(photo, gym.name)} mediaCaption={photo ? [photo.caption, photo.author,photo.license].filter(Boolean).join(' · ') : undefined}
         highlighted={selectedGym?.slug === gym.slug} />; }}

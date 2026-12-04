@@ -135,3 +135,40 @@ test('live MoveLab catalog record keeps its old permalink, aliases, official pri
   await expect(page.getByRole('link',{name:'Tariffe ufficiali'})).toHaveAttribute('href','https://movelab-climbing.it/');
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content','noindex,follow');
 });
+
+test('mobile gym gallery preserves cover and credits, suppresses duplicates and handles a missing asset', async ({page}) => {
+  await page.setViewportSize({width:390,height:844});
+  const slug='salewa-cube-bolzano-sud';
+  const base='/media/gyms/'+slug+'/';
+  await page.route('**/data/atlas/climbing-gyms-v1.json', async route => {
+    const response=await route.fetch();
+    const data=await response.json();
+    const gym=data.gyms.find((entry:{slug:string})=>entry.slug===slug);
+    const cover=gym.media.find((item:{kind:string})=>item.kind==='photo');
+    gym.media=[cover, {...cover},
+      {...cover, url:base+'parete.png', author:'Autore parete', caption:'Parete del centro'},
+      {...cover, url:base+'sala.png', author:'Autore sala', caption:'Sala del centro'},
+      {...cover, url:'/media/gyms/altra-palestra/foto.png', author:'Non mostrare'}
+    ];
+    await route.fulfill({response,json:data});
+  });
+  const image=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jf2kAAAAASUVORK5CYII=', 'base64');
+  await page.route('**'+base+'parete.png', route=>route.fulfill({contentType:'image/png',body:image}));
+  await page.route('**'+base+'sala.png', route=>route.fulfill({status:404}));
+  await page.goto('/palestre/'+slug+'/');
+  await expect(page.getByRole('heading',{name:'GALLERIA FOTOGRAFICA.'})).toBeVisible();
+  const gallery=page.locator('.cbv1-gym-gallery');
+  await expect(gallery.getByRole('figure')).toHaveCount(2);
+  await expect(gallery.getByRole('link',{name:'Parete del centro'})).toHaveAttribute('href',base+'parete.png');
+  await expect(gallery.getByRole('link',{name:'Autore parete'})).toBeVisible();
+  await expect(gallery.getByRole('link',{name:'CC BY-SA 3.0'})).toHaveCount(2);
+  await gallery.scrollIntoViewIfNeeded();
+  await expect(gallery.getByText('Foto non disponibile.',{exact:false})).toBeVisible();
+  await expect(gallery.getByRole('link',{name:'Autore sala'})).toBeVisible();
+  await expect(page.getByText('Non mostrare')).toHaveCount(0);
+  await expect(page.locator('.cbv1-gym-stage figure')).toHaveCount(1);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await page.goto('/palestre/double-dyno-cagliari/');
+  await expect(page.getByRole('heading',{name:'Double Dyno'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'GALLERIA FOTOGRAFICA.'})).toHaveCount(0);
+});

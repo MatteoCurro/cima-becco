@@ -140,3 +140,41 @@ test('MoveLab retains old public permalink and typed official price data',()=>{
     {type:'single',label:'Giornaliero adulti',amountCents:1600});
   assert.equal(moving.admissionPrices.source,'https://movelab-climbing.it/');
 });
+
+test('verified self-hosted gym photos stay in their own folder and share the cover/gallery ordering', () => {
+  const copy = structuredClone(fixture);
+  const gym = copy.gyms.find(g => g.slug === 'salewa-cube-bolzano-sud');
+  const cover = gym.media.find(m => m.kind === 'photo');
+  const venuePhoto = { ...cover, url: '/media/gyms/' + gym.slug + '/parete-nord.webp',
+    author: 'Credito seconda foto', caption: 'Parete nord' };
+  gym.media = [cover, { ...cover }, venuePhoto];
+  const dir = mkdtempSync(join(tmpdir(), 'gym-gallery-'));
+  try {
+    const dataFile = join(dir,'catalog.json');
+    writeFileSync(dataFile, JSON.stringify(copy));
+    const pages = [];
+    writeClimbingGymPages({file:dataFile, site:'https://example.com', page:x=>pages.push(x), escape:String, crumbs:()=>''});
+    const dossier = pages.find(x=>x.path==='palestre/'+gym.slug+'/');
+    assert.equal(dossier.image, cover.url);
+    assert.equal(dossier.body.split(cover.url).length, 2);
+    assert.match(dossier.body, /Galleria fotografica/);
+    assert.match(dossier.body, /parete-nord\.webp/);
+    assert.match(dossier.body, /Credito seconda foto/);
+    assert.doesNotMatch(pages.find(x=>x.path==='palestre/double-dyno-cagliari/').body, /Galleria fotografica/);
+    gym.media = [venuePhoto];
+    writeFileSync(dataFile, JSON.stringify(copy));
+    const localPages = [];
+    writeClimbingGymPages({file:dataFile, site:'https://example.com', page:x=>localPages.push(x), escape:String, crumbs:()=>''});
+    assert.equal(localPages.find(x=>x.path===dossier.path).image, 'https://example.com'+venuePhoto.url);
+    for (const patch of [
+      {url:'/media/gyms/another-gym/parete.webp'}, {url:'/media/gyms/'+gym.slug+'/../parete.webp'},
+      {url:'/media/gyms/'+gym.slug+'/%2E%2E.webp'}, {url:'/media/gyms/'+gym.slug+'/parete.webp?x=1'},
+      {url:'/media/gyms/'+gym.slug+'/parete.svg'}, {url:'//external.invalid/photo.webp'},
+      {url:'https://user:pass@example.com/parete.webp'}, {kind:'logo'}, {source:'javascript:alert(1)'},
+      {licenseUrl:'http://example.com'}, {reuseAllowed:false}, {subjectVerified:false},
+    ]) {
+      gym.media = [{...venuePhoto, ...patch}];
+      assert.throws(()=>verifyClimbingGyms(copy), /riuso/);
+    }
+  } finally { rmSync(dir,{recursive:true,force:true}); }
+});

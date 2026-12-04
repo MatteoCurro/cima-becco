@@ -42,3 +42,17 @@
 .cbv1-gym__prices dt { min-width: 0; overflow-wrap: anywhere; }
 .cbv1-gym__prices dt small { display: block; margin-top: 3px; font-size: .9em; font-weight: 400; }
 .cbv1-gym__prices dd { white-space: nowrap; }
+
+.cbv1-gym-gallery {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 16px;
+}
+.cbv1-gym-gallery__item { min-width: 0; margin: 0; }
+.cbv1-gym-gallery__item figcaption {
+  margin-block-start: 6px; font-size: .875rem; line-height: 1.4; overflow-wrap: anywhere;
+}
+.cbv1-gym-gallery__photo, .cbv1-gym-gallery__unavailable {
+  display: block; min-width: 0; background: var(--cbv1-paper);
+}
+.cbv1-gym-gallery__photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.cbv1-gym-gallery__photo:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.cbv1-gym-gallery__unavailable { margin: 0; padding: 12px; }

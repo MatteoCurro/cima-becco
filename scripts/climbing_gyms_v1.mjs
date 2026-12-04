@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { selectGymMedia, validGymMedia } from '../src/lib/gymMedia.mjs';
 
 const LABELS = { climbing: 'Arrampicata', boulder: 'Boulder', lead: 'Lead', 'top-rope': 'Top rope', speed: 'Speed' };
 const DAY_LABELS = { mon:'Lunedì', tue:'Martedì', wed:'Mercoledì', thu:'Giovedì', fri:'Venerdì', sat:'Sabato', sun:'Domenica' };
@@ -111,8 +112,7 @@ export function verifyClimbingGyms(value) {
     if (h !== null && (!h || !Number.isFinite(h.metres) || h.metres <= 0 ||
       !['wall','tower','boulder'].includes(h.kind) || !e.sources.includes(h.source)))
       invalid('altezza senza unità, tipo o fonte');
-    if (!Array.isArray(e.media) || e.media.some(m => !m || !['photo','logo'].includes(m.kind) ||
-      !m.subjectVerified || !m.reuseAllowed || !https(m.url) || !https(m.source) || !https(m.licenseUrl) || !text(m.author) || !text(m.license)))
+    if (!Array.isArray(e.media) || e.media.some(m => !validGymMedia(m, e.slug)))
       invalid('media senza prova di corrispondenza e riuso');
   }
   return value.gyms;
@@ -129,8 +129,10 @@ export function writeClimbingGymPages({file,site,page,escape,crumbs}) {
       '<ul class="list">'+gyms.map(e=>'<li><a href="'+index+e.slug+'/">'+escape(e.name)+'</a> · '+escape(e.city)+'</li>').join('')+'</ul>',
   });
   for (const e of gyms) {
-    const photo=e.media.find(m=>m.kind==='photo');
-    const logo=e.media.find(m=>m.kind==='logo');
+    const [photo, ...gallery] = selectGymMedia(e.media, e.slug, 'photo');
+    const [logo] = selectGymMedia(e.media, e.slug, 'logo');
+    const galleryHtml = gallery.length ? '<h2>Galleria fotografica</h2>' + gallery.map((item, index) =>
+      gymMediaHtml(item, item.caption || ('Foto '+(index+2)+' di '+e.name), '', escape)).join('') : '';
     const hours=e.openingHours;
     const prices=e.admissionPrices;
     const priceHtml=prices ? '<h2>Ingressi e prezzi</h2><ul class="list">'+prices.options.map(option =>
@@ -143,7 +145,7 @@ export function writeClimbingGymPages({file,site,page,escape,crumbs}) {
 
     page({
       path:'palestre/'+e.slug+'/', title:e.name+' · '+e.city+' · Cima Becco',
-      description:e.description, noindex:true, image:photo?.url ?? null,
+      description:e.description, noindex:true, image:photo ? new URL(photo.url,site).href : null,
       jsonLd:{'@context':'https://schema.org','@type':'SportsActivityLocation',name:e.name,
         url:index+e.slug+'/',sameAs:e.sources[0],
         address:{'@type':'PostalAddress',streetAddress:e.address,addressLocality:e.city,addressRegion:e.region,addressCountry:'IT'},
@@ -155,7 +157,7 @@ export function writeClimbingGymPages({file,site,page,escape,crumbs}) {
         '<p>'+escape(e.description)+'</p><p>'+escape(e.address)+'</p><p>'+
         escape(e.disciplines.map(k => LABELS[k]).join(' · '))+'</p>'+
         '<p><a href="'+escape(e.sources[0])+'" rel="noopener noreferrer">Sito ufficiale</a></p>'+
-        openingHtml+priceHtml+
+        openingHtml+priceHtml+galleryHtml+
         gymPositionCredit(e.position),
     });
   }
