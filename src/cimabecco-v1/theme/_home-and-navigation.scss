@@ -107,12 +107,6 @@ html.cb-cimabecco-v1 .cbv1-home .focusPhotoCard {
  .cbv1-home .sideFooter{height:56px;gap:14px;padding:0 clamp(26px,3vw,54px);border-top:1px solid var(--line);flex:none}
 .cbv1-home .sideFooter #uiStatus{font-size:11px;color:#718676;line-height:1.25}
 .cbv1-home .footerAction{font-size:12px;font-weight:800;background:none;color:var(--accent);white-space:nowrap}
-.cbv1-home #mapTopBar{position:absolute;z-index:12;top:24px;right:27px;left:27px;display:flex;align-items:start;gap:15px;justify-content:space-between;pointer-events:none}
-.cbv1-home .mapTopActions{pointer-events:auto;display:flex;gap:5px;align-items:center;background:#fff;box-shadow:0 10px 30px #18342a15;padding:6px}
-.cbv1-home .pillSwitch{display:flex;align-items:center;gap:0}
-.cbv1-home .pillSwitch button{font-size:14px;font-weight:850;background:none;padding:8px 12px;border-radius:2px;color:#6a8170}
-.cbv1-home .pillSwitch button.active{background:var(--ink);color:#fff}
-.cbv1-home .pillSwitch button:disabled{opacity:.25;cursor:not-allowed}
 .cbv1-home #weatherChip,.cbv1-home .focusPhotoCard{box-shadow:0 12px 42px #20352d14}
 .cbv1-home #mapBottom{position:absolute;bottom:38px;left:25px;right:58px;z-index:10;display:flex;align-items:end;justify-content:flex-end;gap:14px;pointer-events:none}
 .cbv1-home .weatherCopy{min-width:0}
@@ -174,7 +168,6 @@ html.cb-cimabecco-v1 .cbv1-unavailable{display:block;color:#afcbbb;padding:9px 0
 .cbv1-home .sideFooter{height:56px;border:0;font-size:11px;color:#718676}
 .cbv1-home-map{position:relative;width:100%;height:100%;overflow:hidden}
 .cbv1-home-map>.cb-atlas-map-wrap,.cbv1-home-map>.cb-atlas-map-wrap>.cb-atlas-map{height:100%;width:100%}
-.cbv1-home #mapTopBar{top:calc(clamp(22px,2.4vw,36px) + 54px + 16px);left:var(--cb-space-4);right:auto}
 .cbv1-home .featuredItem,.cbv1-home .editorialLink{color:var(--ink);text-decoration:none}
 .cbv1-home .focusPhotoCard{text-decoration:none}
 @media(max-width:730px){
@@ -192,63 +185,13 @@ html.cb-cimabecco-v1 .cbv1-unavailable{display:block;color:#afcbbb;padding:9px 0
  html.cb-cimabecco-v1 .megaGroups{grid-template-columns:1fr;gap:25px}
  /* Leave more of the mobile rail to names, without shrinking their type. */
  .cbv1-home .featuredItem{grid-template-columns:20px minmax(0,1fr) 18px;gap:8px}
- .cbv1-home #mapTopBar{top:60px;left:10px;right:auto}
  .cbv1-home #mapBottom{bottom:28px;left:10px;right:48px;justify-content:flex-end}
  .cbv1-home #weatherChip{min-width:0;max-width:185px;padding:7px;gap:5px}
 }
 
-/* A restrained atmosphere over the map, never over the site UI. Geometry,
-   source styles, labels and pointers remain genuine and unmodified. */
-.cbv1-home-atmosphere{
- position:absolute;inset:0;pointer-events:none;overflow:hidden;
+/* Keep the one shared disclosure clear of the weather chip and photo. */
+.cbv1-home .cbv1-home-map-options{
+ top:calc(clamp(22px,2.4vw,36px) + 54px + 16px);left:var(--cb-space-4);bottom:auto;
 }
-.cbv1-home-atmosphere-layer{
- position:absolute;inset:0;opacity:0;transition:opacity 550ms ease-in-out;
- background:var(--cb-atmosphere,transparent);
-}
-.cbv1-home-atmosphere-layer[data-phase="holding"],
-.cbv1-home-atmosphere-layer[data-phase="visible"],
-.cbv1-home-atmosphere-layer[data-phase="static"]{opacity:1}
-.cbv1-home-atmosphere-layer[data-phase="resetting"]{transition-duration:200ms}
-.cbv1-home-atmosphere-layer[data-light="night"]{
- --cb-atmosphere:linear-gradient(180deg,rgba(13,32,55,.34),rgba(17,34,54,.05) 70%,transparent);
-}
-.cbv1-home-atmosphere-layer[data-light="dawn"]{
- --cb-atmosphere:linear-gradient(178deg,rgba(244,181,144,.29),transparent 56%);
-}
-.cbv1-home-atmosphere-layer[data-light="dusk"]{
- --cb-atmosphere:linear-gradient(178deg,rgba(238,129,83,.26),rgba(72,40,67,.08) 57%,transparent);
-}
-.cbv1-home-atmosphere-layer[data-climate="fog"]::before{
- content:"";position:absolute;inset:0;
- background:linear-gradient(180deg,rgba(241,246,244,.52),rgba(233,242,242,.18) 49%,transparent 86%);
-}
-/* Only the bounded tile pattern moves: the static gradient/mask and the
-   actual 3D map are not repainted by changing background-position per frame. */
-.cbv1-home-weather-mask{
- position:absolute;inset:0;overflow:hidden;
- mask-image:linear-gradient(180deg,#000 6%,rgba(0,0,0,.7) 59%,transparent);
-}
-.cbv1-home-weather-mask::before{
- content:"";position:absolute;inset:-305px 0 0 -138px;
-}
-.cbv1-home-atmosphere-layer[data-climate="snow"] .cbv1-home-weather-mask::before{
- inset:-211px 0 0;
- background-image:radial-gradient(circle at 23px 34px,rgba(255,255,255,.86) 1.4px,transparent 2.4px),
-  radial-gradient(circle at 121px 155px,rgba(255,255,255,.56) 1.2px,transparent 2px),
-  radial-gradient(circle at 63px 99px,rgba(255,255,255,.72) 1.8px,transparent 3px);
- background-size:187px 211px;
- animation:cb-home-snow 14s linear infinite paused;
-}
-.cbv1-home-atmosphere-layer[data-climate="rain"] .cbv1-home-weather-mask::before{
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='137' height='151' viewBox='0 0 137 151'%3E%3Cpath d='M13 16l-3 13m26 17-3 14m35-43-3 14m40 13-3 14m27 20-3 12m-48 18-3 15m-48-27-3 14m26 11-2 12m49 4-2 10m40-12-3 13' fill='none' stroke='%23e3f4fc' stroke-width='1.1' stroke-linecap='round' opacity='.43'/%3E%3C/svg%3E");
- background-size:137px 151px;
- animation:cb-home-rain 1.25s linear infinite paused;
-}
-.cbv1-home-atmosphere[data-animate="true"] .cbv1-home-weather-mask::before{animation-play-state:running}
-@keyframes cb-home-snow{to{transform:translate3d(0,211px,0)}}
-@keyframes cb-home-rain{to{transform:translate3d(137px,302px,0)}}
-@media(prefers-reduced-motion:reduce){
- .cbv1-home-atmosphere-layer{transition:none!important}
- .cbv1-home-weather-mask::before{animation:none!important}
-}
+.cbv1-home .cbv1-home-map-options .cb-map-layer-options{bottom:auto;top:calc(100% + var(--cb-space-1))}
+@media(max-width:700px){.cbv1-home .cbv1-home-map-options{top:60px;left:10px}}
