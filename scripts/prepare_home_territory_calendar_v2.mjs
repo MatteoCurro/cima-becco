@@ -8,7 +8,7 @@ import { romeDay } from '../src/lib/homeEditorial.ts';
 
 const samplePath='docs/data/home-territories-v2-visual-sample-20261204.json';
 const sourceSha='714c37e15dd94a931af777404d27e4db79ff8aea';
-const startDate='2026-12-05'; // Rehearsal slot, not a launch date.
+const rehearsalStart='2026-12-05'; // Rehearsal slot, not a launch date.
 const sequence=[
   'territory-v2-02fa4200a5239042', // first three match the private preview
   'territory-v2-4812f1c855383b40',
@@ -87,8 +87,27 @@ export function reconcile(review,rows,canonical) {
   return {ordered:sequence.map(id=>verified.get(id)),hold};
 }
 
+function civilDayNumber(day) {
+  if(typeof day!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(day))return null;
+  const value=Date.parse(day+'T00:00:00Z');
+  if(!Number.isFinite(value)||new Date(value).toISOString().slice(0,10)!==day)return null;
+  return value/86400000;
+}
+
+/** Pure planning selector. Null means use the existing V1 home, never cycle. */
+export function pilotSceneForInstant(calendar,instant,startDate=null) {
+  const start=civilDayNumber(startDate);
+  if(start===null||!(instant instanceof Date)||!Number.isFinite(instant.getTime())||
+      calendar?.timezone!=='Europe/Rome'||calendar.days?.length!==sequence.length)return null;
+  // Convert the Rome local date to a day number, not elapsed 24h windows.
+  const day=civilDayNumber(romeDay(instant).key);
+  if(day===null)return null;
+  const index=day-start;
+  return index>=0&&index<calendar.days.length?calendar.days[index]?.scene??null:null;
+}
+
 export function previewSceneForInstant(calendar,instant) {
-  return calendar.days.find(slot=>slot.date===romeDay(instant).key)?.scene??null;
+  return pilotSceneForInstant(calendar,instant,calendar?.days?.[0]?.date);
 }
 
 export async function makeCalendar(root,dist) {
@@ -96,7 +115,7 @@ export async function makeCalendar(root,dist) {
   const sample=JSON.parse(raw);
   const {rows}=await collect(root,dist);
   const {ordered,hold}=reconcile(sample.review,rows,href=>proveCanonical(dist,href));
-  const start=Date.parse(startDate+'T12:00:00Z');
+  const start=Date.parse(rehearsalStart+'T12:00:00Z');
   return {
     schemaVersion:'home-territory-pilot-calendar-v2',
     policy:'offline-preview-only-not-approved-for-publication',
@@ -108,9 +127,16 @@ export async function makeCalendar(root,dist) {
   };
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
-  const [root,dist,mode,instant]=process.argv.slice(2);
-  if(!root || !dist || (mode && (mode!=='--at'||!instant || Number.isNaN(Date.parse(instant)))))
-    throw new Error('Uso: node scripts/prepare_home_territory_calendar_v2.mjs <checkout> <dist completo> [--at <ISO instant>]');
+  const [root,dist,mode,instant,option,explicitStart,...extra]=process.argv.slice(2);
+  const isPilot=mode==='--pilot-at';
+  if(!root||!dist||extra.length||
+      (mode&&(!['--at','--pilot-at'].includes(mode)||!Number.isFinite(Date.parse(instant))))||
+      (isPilot&&!/(?:Z|[+-]\d{2}:\d{2})$/.test(instant??''))||
+      (option&&(option!=='--start-date'||!isPilot||!explicitStart)))
+    throw new Error('Uso: node scripts/prepare_home_territory_calendar_v2.mjs <checkout> <dist completo> '
+      +'[--at <ISO instant> | --pilot-at <ISO instant con fuso> [--start-date YYYY-MM-DD]]');
   const calendar=await makeCalendar(resolve(root),resolve(dist));
-  console.log(JSON.stringify(mode?previewSceneForInstant(calendar,new Date(instant)):calendar,null,2));
+  const result=isPilot?pilotSceneForInstant(calendar,new Date(instant),explicitStart)
+    :mode?previewSceneForInstant(calendar,new Date(instant)):calendar;
+  console.log(JSON.stringify(result,null,2));
 }

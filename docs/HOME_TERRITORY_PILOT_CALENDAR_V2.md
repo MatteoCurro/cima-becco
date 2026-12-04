@@ -26,3 +26,16 @@ node scripts/prepare_home_territory_calendar_v2.mjs . dist --at 2026-12-04T23:00
 ```
 
 La selezione usa la stessa funzione data/ora di Roma di Cima Becco. Nella verifica HTTP locale 67 permalink dei 12 candidati rispondono 200 con canonical corrispondente; / continua a servire l’app e /data/home-editorial-v1.json i suoi 11 territori. Il JSON di prova è in docs/data, non in public o dist. L’entry point di rehearsal non è una mappa visuale: conserva riferimenti, inquadratura e impronte per il renderer approvato ma non crea un secondo renderer né lo monta in home.
+
+## Data d'avvio esplicita, solo simulazione offline
+
+Le date 5–13 dicembre rimangono nel JSON come prove storiche. Il comando esistente `--at` conserva la rehearsal originale. Per preparare un futuro pilota senza rifare il calendario, il selettore nello stesso script può usare una data civile esplicita `YYYY-MM-DD` di Europe/Rome. Calcola i giorni di calendario a Roma (non blocchi di 24 ore), mantiene ordine e oggetti esatti delle nove scene, finisce dopo il nono giorno e non ruota di nuovo. Senza data, con data non valida, prima dell'avvio o dopo la fine restituisce `null`: il consumatore futuro deve mantenere la home V1. Nessuna lettura da env, cron o collegamento alla home/preview visuale.
+
+```sh
+# Spento: null, anche se la data simulata cade nei vecchi 5–13 dicembre.
+node scripts/prepare_home_territory_calendar_v2.mjs . dist --pilot-at 2026-12-05T12:00:00Z
+# Solo simulazione di avvio in ritardo: mezzanotte di Roma del primo giorno.
+node scripts/prepare_home_territory_calendar_v2.mjs . dist --pilot-at 2027-03-26T23:00:00Z --start-date 2027-03-27
+```
+
+La data d'esempio non è una proposta di rilascio. Una futura attivazione richiede la data scelta e la nuova conferma dell'anteprima da parte di chi pubblica.
