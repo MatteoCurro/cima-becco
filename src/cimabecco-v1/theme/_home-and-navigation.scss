@@ -120,6 +120,12 @@ html.cb-cimabecco-v1 .cbv1-home .focusPhotoCard {
 .cbv1-home .weatherIcon{font-size:26px;line-height:1;width:30px;text-align:center}
 .cbv1-home .weatherLabel{display:block;font-size:10px;letter-spacing:.07em;font-weight:850;color:#6d8576}
 .cbv1-home .weatherSub{display:block;font-size:11px;color:#6f8377;margin-top:3px}
+.cbv1-home .weatherLocalTime{white-space:nowrap;display:inline-block}
+.cbv1-home .weatherLocalTime::before{content:"·";margin:0 .36em}
+@media(max-width:730px){
+ .cbv1-home .weatherLocalTime{display:block}
+ .cbv1-home .weatherLocalTime::before{content:none}
+}
 .cbv1-home #weatherValue{display:block;font:900 18px var(--head);letter-spacing:-.045em}
 .cbv1-home .weatherRefresh{font-size:20px;background:none;padding:4px 8px;color:#618373;margin-left:auto}
 .cbv1-home .focusPhotoCard{position:absolute;z-index:11;bottom:127px;left:26px;max-width:min(330px,49%);min-height:108px;padding:18px 21px;color:white;background:#19392f;background-position:center;background-size:cover;overflow:hidden;pointer-events:auto;cursor:pointer}
@@ -208,7 +214,7 @@ html.cb-cimabecco-v1 .cbv1-unavailable{display:block;color:#afcbbb;padding:9px 0
 }
 .cbv1-home-atmosphere[data-climate="fog"]::before{
  content:"";position:absolute;inset:0;
- background:linear-gradient(180deg,rgba(241,246,244,.66),rgba(233,242,242,.23) 53%,transparent 86%);
+ background:linear-gradient(180deg,rgba(241,246,244,.52),rgba(233,242,242,.18) 49%,transparent 86%);
 }
 .cbv1-home-atmosphere[data-climate="snow"]::before,
 .cbv1-home-atmosphere[data-climate="rain"]::before{

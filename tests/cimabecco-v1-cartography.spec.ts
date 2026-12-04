@@ -342,15 +342,31 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
       await page.route('https://s3.amazonaws.com/elevation-tiles-prod/terrarium/**',
         route=>route.fulfill({body:dem,headers:{'access-control-allow-origin':'*'},contentType:'image/png'}));
       const requests:string[]=[];
-      await page.route('https://api.open-meteo.com/v1/forecast?*',route=>{
+      let heldKey:string|undefined,newKey:string|undefined,heldStarted=false,releaseHeld:()=>void=()=>{};
+      const held=new Promise<void>(resolve=>{releaseHeld=resolve;});
+      if(mode==='rain')await page.addInitScript(()=>{
+        const realFetch=window.fetch;
+        window.fetch=(input,init)=>{
+          const url=typeof input==='string'?input:input instanceof URL?input.href:input.url;
+          if(url.startsWith('https://api.open-meteo.com/v1/forecast?'))
+            init?.signal?.addEventListener('abort',()=>{document.documentElement.dataset.abortedWeather=url;});
+          return realFetch(input,init);
+        };
+      });
+      await page.route('https://api.open-meteo.com/v1/forecast?*',async route=>{
         const url=new URL(route.request().url());
-        requests.push(url.searchParams.get('latitude')+':'+url.searchParams.get('longitude'));
+        const key=url.searchParams.get('latitude')+':'+url.searchParams.get('longitude');
+        requests.push(key);
         expect(url.searchParams.get('daily')).toBe('sunrise,sunset');
         expect(url.searchParams.get('timezone')).toBe('auto');
         if(code===null)return route.fulfill({status:503,body:'Unavailable'});
-        return route.fulfill({json:{current:{temperature_2m:code===75?-4:7,
-          weather_code:code,time:'2026-12-04T'+time},
-          daily:{sunrise:['2026-12-04T07:40'],sunset:['2026-12-04T'+sun]}}});
+        if(key===heldKey){heldStarted=true;await held;}
+        const response=key===newKey?{temperature_2m:-5,weather_code:75,time:'2026-12-04T08:13'}:
+          {temperature_2m:code===75?-4:7,weather_code:code,time:'2026-12-04T'+time};
+        try{
+          await route.fulfill({json:{current:response,
+            daily:{sunrise:['2026-12-04T07:40'],sunset:['2026-12-04T'+sun]}}});
+        }catch(error){if(key!==heldKey)throw error;}
       });
       await page.goto('/');
       const home=page.locator('.cbv1-home-map');
@@ -374,6 +390,49 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
       await expect(effect).toHaveAttribute('data-climate',mode);
       expect(requests.length).toBeGreaterThan(0);
       expect(new Set(requests).size).toBe(requests.length);
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(3);
+      if(mode==='rain'){
+        const shift=async(offset:number|null,point?:{lat:number;lng:number})=>
+          home.locator('.cb-atlas-map[role="application"]').evaluate((node,{offset,point})=>{
+            type Camera={getCenter:()=>{lat:number;lng:number};jumpTo:(options:{center:[number,number]})=>void};
+            type Hook={memoizedState?:{current?:Camera};next?:Hook};
+            type Fiber={memoizedState?:Hook;return?:Fiber};
+            const host=node as unknown as Record<string,Fiber>;
+            const key=Object.keys(host).find(k=>k.startsWith('__reactFiber$'));
+            let fiber=key?host[key]:undefined;
+            while(fiber){
+              for(let hook=fiber.memoizedState;hook;hook=hook.next){
+                const map=hook.memoizedState?.current;
+                if(typeof map?.jumpTo!=='function')continue;
+                const current=map.getCenter();
+                if(offset!==null&&point)map.jumpTo({center:[point.lng+offset,point.lat]});
+                return {lat:current.lat,lng:current.lng};
+              }
+              fiber=fiber.return;
+            }
+            throw new Error('Renderer non montato');
+          },{offset,point});
+        const start=await shift(null);
+        const key=(offset:number)=>Math.round(start.lat*20)/20+':'+Math.round((start.lng+offset)*20)/20;
+        heldKey=key(.4);newKey=key(.8);
+        try{
+          await shift(.4,start);
+          await expect.poll(()=>heldStarted).toBe(true);
+          await expect(effect).toHaveCount(0);
+          await shift(.8,start);
+          await expect(home.locator('#weatherValue')).toContainText('Neve');
+          await expect(home.locator('.weatherSub')).toContainText('08:13 locale');
+          await expect(effect).toHaveAttribute('data-climate','snow');
+          const aborted=await page.locator('html').getAttribute('data-aborted-weather');
+          const abortedUrl=new URL(aborted??'https://example.invalid');
+          expect(abortedUrl.searchParams.get('latitude')+':'+abortedUrl.searchParams.get('longitude')).toBe(heldKey);
+        }finally{releaseHeld();}
+        await expect(effect).toHaveAttribute('data-climate','snow');
+        const count=requests.length;
+        await shift(0,start);
+        await expect(effect).toHaveAttribute('data-climate','rain');
+        expect(requests.length).toBe(count);
+      }
     });
   }
 

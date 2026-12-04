@@ -111,7 +111,7 @@ export function HomeV1({routes}:{routes:Route[]}){
        const response=await fetch(url,{signal:controller.signal});
        if(!response.ok)throw new Error('Dati meteo non raggiungibili');
        const data=parseHomeMapWeather(await response.json());
-       if(!data)throw new Error('Osservazione non disponibile');
+       if(!data)throw new Error('Condizioni attuali non disponibili');
        if(stopped)return;
        if(weatherCache.size>=24&&!weatherCache.has(weatherKey)){
          const oldest=weatherCache.keys().next().value;
@@ -200,15 +200,17 @@ export function HomeV1({routes}:{routes:Route[]}){
        <strong>{portrait.name}</strong>
        <p>Apri la scheda del luogo <FaIcon name="arrow-right" size={14}/></p></a>}
      <div id="mapBottom">
-       <div id="weatherChip">
+       <div id="weatherChip" title="Condizioni attuali stimate da Open-Meteo al centro della mappa, non una previsione sul percorso.">
          <span className="weatherIcon"><AtlasIcon name={weather?.mode==='snow'?'snow':weather?.mode==='rain'?'rain':weather?'sun':'info'} size={24}/></span>
          <div className="weatherCopy"><span className="weatherLabel">METEO · CENTRO DELLA CAMERA</span>
            <strong id="weatherValue">{weather?Math.round(weather.temp)+'° · '+weather.label:
              activeObservation?.error?'Servizio non disponibile':'In aggiornamento'}</strong>
-           <span className="weatherSub">{cameraLat!==null&&cameraLng!==null
-             ?cameraLat.toFixed(2)+'° N, '+cameraLng.toFixed(2)+'° E'+
-               (weather?.localTime?' · '+weather.localTime+' locale':'')
-             :'Il meteo segue il centro della mappa'}</span>
+           <span className="weatherSub">
+             {cameraLat!==null&&cameraLng!==null
+               ?cameraLat.toFixed(2)+'° N, '+cameraLng.toFixed(2)+'° E'
+               :'Il meteo segue il centro della mappa'}
+             {weather?.localTime&&<span className="weatherLocalTime">{weather.localTime} locale</span>}
+           </span>
          </div>
        </div>
      </div>

@@ -1,4 +1,4 @@
-/** Current observation for the rounded map center, not a forecast on a trail. */
+/** Current modeled conditions at the map center, not a trail forecast. */
 export type HomeMapWeather={
   temp:number;label:string;
   mode:'clear'|'rain'|'snow'|'fog';
