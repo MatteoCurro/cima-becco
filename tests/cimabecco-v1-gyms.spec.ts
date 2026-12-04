@@ -1,4 +1,23 @@
 import { expect,test } from '@playwright/test';
+import type { Page } from '@playwright/test';
+
+async function openGymMap(page: Page) {
+  const stage = page.locator('.cbv1-gym-stage');
+  const map = page.getByRole('region',{name:'Mappa della palestra'});
+  if (await stage.getByRole('figure').isVisible()) {
+    const view = stage.getByRole('group',{name:'Vista della palestra'});
+    const mapButton = view.getByRole('button',{name:'Mappa',exact:true});
+    await expect(view.getByRole('button',{name:'Foto',exact:true})).toHaveAttribute('aria-pressed','true');
+    await expect(mapButton).toBeVisible();
+    await expect(mapButton).toHaveAttribute('aria-pressed','false');
+    await expect(map).toHaveCount(0);
+    await mapButton.focus();
+    await expect(mapButton).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(mapButton).toHaveAttribute('aria-pressed','true');
+  }
+  await expect(map).toBeVisible();
+}
 
 test('Palestre direct index lists real entries and filters consistently', async ({page}) => {
   await page.setViewportSize({width:390,height:844});
@@ -36,7 +55,7 @@ test('coordinate-bearing dossier has a cited pin, direct URL and no horizontal o
   const response = await page.goto('/palestre/arena-boulder-arco/');
   expect(response?.ok()).toBe(true);
   await expect(page.getByRole('heading',{name:'Arena Boulder'})).toBeVisible();
-  await expect(page.getByRole('region',{name:'Mappa della palestra'})).toBeVisible();
+  await openGymMap(page);
   await expect(page.getByText('contributori OpenStreetMap',{exact:true})).toBeVisible();
   await expect(page.locator('a[href*="openstreetmap.org/search"],a[href*="openstreetmap.org/?mlat="],a[href*="openstreetmap.org/node/"]')).toHaveCount(0);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(1440);
@@ -132,7 +151,7 @@ test('live MoveLab catalog record keeps its old permalink, aliases, official pri
   await expect(page).toHaveURL(/\/palestre\/sportler-climbing-center-silea\/$/);
   await expect(page.getByRole('heading',{name:'MoveLab Climbing'})).toBeVisible();
   await expect(page.getByText('Via Combattenti Alleati 1, 31057 Silea',{exact:true})).toBeVisible();
-  await expect(page.getByRole('region',{name:'Mappa della palestra'})).toBeVisible();
+  await openGymMap(page);
   await expect(page.getByText('contributori OpenStreetMap',{exact:true})).toBeVisible();
   await expect(page.getByText(/ODbL/)).toBeVisible();
   await expect(page.locator('a[href*="openstreetmap.org/search"],a[href*="openstreetmap.org/?mlat="],a[href*="openstreetmap.org/way/"]')).toHaveCount(0);
