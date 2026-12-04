@@ -3,8 +3,13 @@ import { useEffect } from 'react';
 // Keep the richer title of a server-rendered canonical page after hydration.
 // On SPA-only details (hash navigation), use the currently selected subject.
 const DEFAULT_TITLE = typeof document === 'undefined' ? '' : document.title;
-const INITIAL_PATH = typeof document === 'undefined' ? '' :
-  document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.pathname || '';
+function initialCanonicalPath(): string {
+  if (typeof document === 'undefined') return '';
+  const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href;
+  if (!canonical) return '';
+  try { return new URL(canonical).pathname; } catch { return ''; }
+}
+const INITIAL_PATH = initialCanonicalPath();
 const ATLAS_SECTIONS = new Set(['', '#', '#map', '#routes', '#rifugi', '#bivacchi', '#browse']);
 
 export function pageTitle(label: string): string {
