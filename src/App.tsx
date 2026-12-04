@@ -89,10 +89,13 @@ const FerrataPage = lazy(() => import('./components/FerrataPage').then(m => ({de
 const GymsPage = lazy(() => import('./components/GymsPage').then(m => ({ default: m.GymsPage })));
 const CaiOrganizationsPage = lazy(() => import('./components/CaiOrganizationsPage').then(m => ({ default: m.CaiOrganizationsPage })));
 const AlpineExplorePage = lazy(() => import('./components/AlpineExplorePage').then((m) => ({ default: m.AlpineExplorePage })));
+const EditorialAdminPage = import.meta.env.VITE_EDITORIAL_ADMIN_ENABLED === 'true'
+  ? lazy(() => import('./components/EditorialAdminPage').then(m => ({ default: m.EditorialAdminPage })))
+  : null;
 const SiteInsightsPage = lazy(() => import('./components/SiteInsightsPage').then((m) => ({ default: m.SiteInsightsPage })));
 const PublicProfilePage = lazy(() => import('./components/PublicProfilePage').then((m) => ({ default: m.PublicProfilePage })));
 
-type View = 'landing' | 'planner' | 'atlas' | 'explore' | 'passes' | 'lakes' | 'cai' | 'palestre' | 'falesie' | 'ferrate' | 'insights' | 'public_profile' | 'map' | 'training' | 'account' | 'settings' | InfoPageId;
+type View = 'landing' | 'planner' | 'atlas' | 'explore' | 'passes' | 'lakes' | 'cai' | 'palestre' | 'falesie' | 'ferrate' | 'insights' | 'editorial_admin' | 'public_profile' | 'map' | 'training' | 'account' | 'settings' | InfoPageId;
 
 const INFO_PAGES: ReadonlySet<string> = new Set<InfoPageId>(['privacy', 'terms', 'community', 'data', 'contact']);
 
@@ -114,6 +117,7 @@ function viewFromHash(): View {
   const pathWithoutBase = window.location.pathname.startsWith(base)
     ? '/' + window.location.pathname.slice(base.length).replace(/^\/+/, '').replace(/\/+$/, '')
     : window.location.pathname.replace(/\/+$/, '');
+  if (pathWithoutBase === '/amministrazione') return 'editorial_admin';
   if (pathWithoutBase === '/fonti-e-crediti' && (!hash || hash === '#data')) return 'data';
   if(pathWithoutBase==='/comuni' && !hash) return 'atlas';
   if(!hash && /^\/palestre(?:\/[a-z0-9-]+)?$/.test(pathWithoutBase)) return 'palestre';
@@ -216,6 +220,10 @@ export default function App() {
         <Suspense fallback={<div className="map-skeleton" aria-busy="true" />}><GymsPage /></Suspense>
       ) : view === 'cai' ? (
         <Suspense fallback={<div className="map-skeleton" aria-busy="true" />}><CaiOrganizationsPage /></Suspense>
+      ) : view === 'editorial_admin' ? (
+        EditorialAdminPage ?
+          <Suspense fallback={<p role="status">Caricamento…</p>}><EditorialAdminPage /></Suspense> :
+          <main><h1>Amministrazione editoriale</h1><p>Accesso amministrativo non disponibile.</p></main>
       ) : view === 'insights' ? (
         <Suspense fallback={<div className="map-skeleton" aria-busy="true" />}><SiteInsightsPage /></Suspense>
       ) : view === 'public_profile' ? (
