@@ -2,19 +2,24 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { type ClaimScope } from '../lib/organizationClaimRequest';
 import { getProposal, saveProposal, type Proposal } from '../lib/organizationDescriptionProposal';
 
-import {readOwnDescriptionSubmission,sendDescriptionSubmission,type Submission} from '../lib/organizationDescriptionReview';
+import {DescriptionSubmissionAccessError,readOwnDescriptionSubmission,sendDescriptionSubmission,type Submission} from '../lib/organizationDescriptionReview';
+
+import { dossierManagementHref } from '../lib/editorialNavigation';
 
 const LABELS:Record<Submission['status'],string>={
   submitted:'In revisione',adopted:'Adottata nel CMS, non pubblicata automaticamente',
   rejected:'Respinta',superseded:'Sostituita da un invio più recente',
 };
 
-export function OrganizationDescriptionProposal({kind,atlasId,accountId}: ClaimScope & {accountId:string}) {
+export function OrganizationDescriptionProposal({kind,atlasId,accountId,view='inline'}:
+    ClaimScope & {accountId:string;view?:'inline'|'launcher'|'workspace'}) {
+  const workspace=view==='workspace';
+  const [loaded,setLoaded]=useState(false);
   const [proposal,setProposal]=useState<Proposal|null>(null);
   const [submission,setSubmission]=useState<Submission|null>(null);
   const [confirmSend,setConfirmSend]=useState(false);
   const [draft,setDraft]=useState('');
-  const [opened,setOpened]=useState(false);
+  const [opened,setOpened]=useState(workspace);
   const [message,setMessage]=useState('');
   const [stale,setStale]=useState(false);
   const [pending,setPending]=useState(false);
@@ -24,17 +29,26 @@ export function OrganizationDescriptionProposal({kind,atlasId,accountId}: ClaimS
     const controller=new AbortController();
     active.current=controller;
     void getProposal({kind,atlasId},accountId,controller.signal).then(result=>{
-      if(!controller.signal.aborted) {setProposal(result);setDraft(result?.description ?? '');}
-    }).catch(()=>{ /* No edit controls if the scoped service is unavailable. */ });
-    void readOwnDescriptionSubmission({kind,atlasId},accountId,controller.signal).then(result=>{
-      if(!controller.signal.aborted)setSubmission(result);
-    }).catch(()=>{});
+      if(!controller.signal.aborted) {
+        setProposal(result);setDraft(result?.description ?? '');
+        if(workspace && result) readSubmission();
+      }
+    }).catch(()=>{ /* No edit controls if the scoped service is unavailable. */ })
+      .finally(()=>{if(!controller.signal.aborted)setLoaded(true);});
+    function readSubmission(){
+      void readOwnDescriptionSubmission({kind,atlasId},accountId,controller.signal).then(result=>{
+        if(!controller.signal.aborted)setSubmission(result);
+      }).catch(()=>{});
+    }
+    if(view==='inline') readSubmission();
     return ()=>{controller.abort();active.current=null;};
-  },[kind,atlasId,accountId]);
+  },[kind,atlasId,accountId,view,workspace]);
 
-  function deny() {
-    setProposal(null);setDraft('');setOpened(false);setStale(false);
-    setMessage('L’incarico non è più attivo. Nessuna modifica salvata.');
+  function deny(notice='L’incarico non è più attivo. Nessuna modifica salvata.') {
+    setProposal(null);setDraft('');setStale(false);
+    if(workspace){setSubmission(null);setConfirmSend(false);}
+    else setOpened(false);
+    setMessage(notice);
   }
 
   async function submit(event:FormEvent) {
@@ -77,10 +91,21 @@ export function OrganizationDescriptionProposal({kind,atlasId,accountId}: ClaimS
     try {
       const result=await sendDescriptionSubmission({kind,atlasId},accountId,proposal,controller.signal);
       if(!controller.signal.aborted){setSubmission(result);setConfirmSend(false);}
-    }catch(error){if(!controller.signal.aborted)setMessage(error instanceof Error?error.message:'Invio non confermato.');}
+    }catch(error){if(!controller.signal.aborted){
+      const notice=error instanceof Error?error.message:'Invio non confermato.';
+      if(workspace && error instanceof DescriptionSubmissionAccessError) deny(notice);
+      else setMessage(notice);
+    }}
     finally{inFlight.current=false;if(!controller.signal.aborted)setPending(false);}
   }
-  if(!proposal && !submission) return message?<p role="status">{message}</p>:null;
+  if(view==='launcher')return proposal
+    ? <a className="cb-dossier-manage-trigger" href={dossierManagementHref({kind,atlasId})}>Gestisci scheda</a>
+    : null;
+  if(!proposal&&!submission){
+    if(message)return <p role="status">{message}</p>;
+    if(!workspace)return null;
+    return <p role="status">{loaded?'Non risulta un incarico attivo per questa scheda.':'Verifica dell’incarico in corso…'}</p>;
+  }
   return <section className="cb-organization-claim" aria-label="Bozza di descrizione della scheda">
     <h3>Bozza di descrizione</h3>
     <p>Salva una bozza privata o inviala alla redazione. Nessuna di queste azioni modifica il sito.</p>

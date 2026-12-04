@@ -2,3 +2,17 @@
 .cb-organization-claim label { display: block; margin-block: .6rem; }
 .cb-organization-claim textarea { display: block; width: 100%; max-width: 100%; resize: vertical; font: inherit; margin-block-start: .35rem; }
 .cb-organization-claim button { font: inherit; margin-block-start: .35rem; }
+
+
+.cb-dossier-manage-trigger { display: inline-block; margin-block: .6rem; }
+.cb-dossier-workspace {
+  box-sizing: border-box;
+  width: min(44rem, calc(100% - 2rem));
+  margin: clamp(1.25rem, 5vw, 4rem) auto;
+  color: #24231f;
+  font: normal 1rem/1.45 system-ui, sans-serif;
+}
+.cb-dossier-workspace h1 { margin-block: .75rem; font: inherit; font-size: clamp(2rem, 5vw, 3rem); font-weight: 750; }
+.cb-dossier-workspace .cb-organization-claim { border-top: 1px solid currentColor; padding-block-start: .5rem; }
+.cb-dossier-workspace button { min-height: 2rem; }
+.cb-dossier-workspace textarea { box-sizing: border-box; }
