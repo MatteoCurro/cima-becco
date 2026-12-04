@@ -1,0 +1,16 @@
+# Foto Community: preflight JPEG, soltanto offline
+
+Segue l'audit #274/#275 e la [Bibbia Community](COMMUNITY_PROFILI_E_SOCIAL.md). Nuovo filtro prima della decodifica, **non** decoder, test integrato di sanificazione o attestazione `sanitized`. Nessun collegamento a UI, Auth, SQL, RLS, Storage, proposte, pubblicazione o flag. MIME e nome file dichiarati non entrano nella decisione.
+
+- Profilo esplicito: **JPEG soltanto**, baseline o progressivo Huffman 8-bit, una immagine, 1 o 3 componenti. PNG, WebP, SVG, CMYK, JPEG estesi/aritmetici o con trailing/concatenazione non fanno parte del pilota. Verifica intestazioni e lunghezze, frame/dimensioni, struttura minima delle scansioni e fine EOI senza decodifica. Preferisce rifiutare JPEG meno comuni fuori da questo profilo. I segmenti applicativi sono opachi: il filtro non certifica l'integrità dei pixel né rileva tutti i contenuti ibridi.
+- **Unica proposta di budget condivisa:** 10.000.000 byte di input (uguale al selettore), lato ≤8192 e area ≤24.000.000 pixel prima di decodificare. L'area limita un singolo buffer RGBA a 96 MB; non è il limite totale del processo. Il tetto per lato limita immagini molto sbilanciate. Il lettore conta davvero i byte e legge al più il tetto più un byte. I limiti valgono anche per il derivato, dopo orientamento. I vecchi 15 MB dichiarati in #274 e i 48 MP controllati dal browser dopo il decode **non vengono cambiati**; prima di una futura attivazione occorre adottare la stessa policy in cliente, riserva e verificatore.
+- Il passo successivo è un decoder/encoder affidabile in un processo limitato a memoria e tempo, con lettura del solo formato permesso, decode completo e orientamento EXIF applicato ai pixel; il derivato va ricreato da pixel senza EXIF/GPS/IPTC/XMP/ICC dell'utente, poi ricontrollato. La fixture usa l'encoder JPEG Pillow già disponibile nell'ambiente, non introduce una dipendenza né un worker. Specifiche di riferimento: [ITU-T T.81](https://www.itu.int/ITU-T/recommendations/rec.aspx?id=14693), [JPEG in Pillow](https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html#jpeg), [orientamento EXIF in Pillow](https://pillow.readthedocs.io/en/stable/reference/ImageOps.html#PIL.ImageOps.exif_transpose).
+- Prima di qualunque apertura: legare il derivato verificato alla riserva privata e non esporre gli originali; separare approvazione da decodifica. In #274 mancano revoca/pulizia della proiezione e del derivato, anche quando si elimina l'account. Non attivare il flag e non montare il CLI come servizio.
+
+## Prova locale
+
+`python -m unittest discover -s tests -p test_community_photo_preflight.py -v`
+
+Una matrice con pixel inventati: JPEG baseline/progressivo/grayscale, intestazioni al limite e oltre, file troncato e dati in coda, tipo non supportato, limite esatto dei byte e +1 generati in RAM. La sola fixture separata di ricodifica ha verificato orientamento 72×36→36×72 e pixel ruotati, senza EXIF/GPS, IPTC, XMP, ICC o commenti copiati. Non prova Safari, le prestazioni telefoniche, un decodificatore di produzione o la fine del flusso di upload.
+
+Per un file locale sintetico: `python scripts/community_photo_preflight.py sample.jpg`. Esito `0` se la struttura rientra nel preflight, `2` per rifiuto. Non modifica il file.
