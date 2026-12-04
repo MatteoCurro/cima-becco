@@ -47,8 +47,8 @@ const readPublic=async(p,user=null)=>(await runAs(user,q=>q('select public.cima_
  [p.p_kind??p.kind,p.p_atlas_id??p.id])))[0].result;
 const state=async(user,p)=>(await runAs(user,q=>q('select public.cima_org_board_publication_state($1,$2,$3,$4) as result',
  [...args(p),p.p_draft_id])))[0].result;
-const change=async(user,p)=>(await runAs(user,q=>q('select public.cima_org_set_board_publication($1,$2,$3,$4,$5,$6,$7) as result',
- [...args(p),p.p_draft_id,p.p_expected_revision,p.p_expected_published_revision,p.p_action])))[0].result;
+const change=async(user,p)=>(await runAs(user,q=>q('select public.cima_org_set_board_publication($1,$2,$3,$4,$5,$6,$7,$8) as result',
+ [...args(p),p.p_draft_id,p.p_expected_revision,p.p_expected_published_revision,p.p_expected_publication_generation,p.p_action])))[0].result;
 async function pageFor(user){
  const c=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
  if(user)await c.addInitScript(id=>localStorage.setItem('sb-fixture-auth-token',JSON.stringify({
@@ -175,7 +175,7 @@ try{
  await resume(p,'Corso privato atomico');await ready(p);
  await p.getByText(/Versione 2/).first().waitFor();
  const gymDraft=boardCalls.findLast(call=>call.name===boardUpdate&&call.user===gym.owner).payload;
- const publishArgs={...gymDraft,p_expected_revision:2,p_expected_published_revision:null,p_action:'publish'};
+ const publishArgs={...gymDraft,p_expected_revision:2,p_expected_published_revision:null,p_expected_publication_generation:0,p_action:'publish'};
  assert.equal((await state(gym.owner,gymDraft)).enabled,false);
  assert.equal(await p.getByRole('button',{name:'Pubblica',exact:true}).count(),0);
  await unauthorized(change(gym.owner,publishArgs));
@@ -199,6 +199,16 @@ try{
  for(const hidden of ['author','user_id','assignment_id','draft_id','attempt_id','meeting_point','location_street_address']){
   assert(!Object.hasOwn(old,hidden),hidden);
  }
+
+ await withdraw(p);
+ const withdrawn=await state(gym.owner,gymDraft);
+ assert.equal(withdrawn.draft_revision,2);
+ assert.equal(withdrawn.publication_generation,2);
+ assert.equal(withdrawn.published_revision,null);
+ await assert.rejects(change(gym.owner,publishArgs),e=>e.code==='PT409');
+ assert.deepEqual(await readPublic(gym),[]);
+ await publish(p);
+ assert.equal((await readPublic(gym))[0].id,old.id);
 
  await body(p).fill('Seconda versione resta privata finché non pubblicata.');
  await ready(p);await p.getByText(/Versione 3/).first().waitFor();
@@ -235,7 +245,7 @@ try{
  const editorArgs={p_kind:cai.kind,p_atlas_id:cai.id,p_expected_assignment:editorAssignment,p_attempt_id:attempt(7100),
   p_post:{post_type:'news',title:'Solo redattore',body:'Bozza del redattore.'},p_sessions:[]};
  const editorDraft=await execute(editor,editorArgs);
- const editorPublish={...editorArgs,p_draft_id:editorDraft,p_expected_revision:2,p_expected_published_revision:null,p_action:'publish'};
+ const editorPublish={...editorArgs,p_draft_id:editorDraft,p_expected_revision:2,p_expected_published_revision:null,p_expected_publication_generation:0,p_action:'publish'};
  await update(editor,{...editorPublish,p_attempt_id:attempt(7101),p_expected_revision:1,p_for_review:true});
  assert.equal((await state(editor,editorPublish)).can_publish,false);
  await unauthorized(change(editor,editorPublish));
@@ -248,13 +258,13 @@ try{
   p_attempt_id:attempt(7102),p_post:{post_type:'news',title:'Asset sintetico',body:'Prova locale.',hero_media_id:'cover-qa.webp'},p_sessions:[]};
  const heroDraft=await execute(gym.owner,heroDraftArgs);
  const {hero_media_id:unused,...heroEdit}=heroDraftArgs.p_post;
- const heroCommand={...heroDraftArgs,p_draft_id:heroDraft,p_expected_revision:2,p_expected_published_revision:null,p_action:'publish'};
+ const heroCommand={...heroDraftArgs,p_draft_id:heroDraft,p_expected_revision:2,p_expected_published_revision:null,p_expected_publication_generation:0,p_action:'publish'};
  await update(gym.owner,{...heroCommand,p_attempt_id:attempt(7103),p_post:heroEdit,p_expected_revision:1,p_for_review:true});
  await change(gym.owner,heroCommand);
  assert.equal((await readPublic(gym))[0].hero_media_id,'cover-qa.webp');
  await q("update cima_gallery_private.inventory set active=false where (atlas_id,media_id)=($1,'cover-qa.webp')",[gym.id]);
  assert.equal((await readPublic(gym))[0].hero_media_id,null);
- await change(gym.owner,{...heroCommand,p_action:'withdraw',p_expected_published_revision:2});
+ await change(gym.owner,{...heroCommand,p_action:'withdraw',p_expected_published_revision:2,p_expected_publication_generation:1});
  assert.deepEqual(await readPublic(gym),[]);
 
  await publish(p);  // Explicit republish, enough to observe assignment revocation.
@@ -262,7 +272,7 @@ try{
  await q('update public.cima_org_assignments set revoked_at=now() where user_id=$1',[gym.owner]);
  assert.deepEqual(await readPublic(gym),[]);
  await unauthorized(change(gym.owner,{...lastGymChange,p_action:'withdraw',p_expected_published_revision:3}));
- assert.equal((await q('select count(*)::int as n from cima_cms_private.org_board_publications where draft_id=$1',[gymDraft.p_draft_id]))[0].n,1);
+ assert.equal((await q('select count(*)::int as n from cima_cms_private.org_board_publications where draft_id=$1',[gymDraft.p_draft_id]))[0].n,6);
  await q("insert into public.cima_org_assignments(kind,atlas_id,user_id,role) values ('gym',$1,$2,'manager')",[gym.id,gym.owner]);
  assert.deepEqual(await readPublic(gym),[]);
  await assert.rejects(change(gym.owner,lastGymChange),e=>e.code==='PT409');

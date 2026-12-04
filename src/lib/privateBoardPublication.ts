@@ -5,7 +5,7 @@ export const PRIVATE_BOARD_PUBLICATION_READY=PRIVATE_ORG_BOARD_READY &&
   import.meta.env.VITE_ORG_BOARD_PUBLICATION_ENABLED==='true';
 
 export type BoardPublicationState={
-  enabled:boolean; draftRevision:number; publishedRevision:number|null; canPublish:boolean; canWithdraw:boolean;
+  enabled:boolean; draftRevision:number; publishedRevision:number|null; publicationGeneration:number; canPublish:boolean; canWithdraw:boolean;
 };
 export type BoardPublicationAction='publish'|'withdraw';
 type QueryResult={status:'ok';state:BoardPublicationState}|{status:'denied'|'stale'|'unknown'};
@@ -17,9 +17,10 @@ function parseState(data:unknown):BoardPublicationState|null{
   const row=data as Record<string,unknown>;
   if(typeof row.enabled!=='boolean'||!revision(row.draft_revision)||
     (row.published_revision!==null&&!revision(row.published_revision))||
+    (typeof row.publication_generation!=='number'||!Number.isSafeInteger(row.publication_generation)||row.publication_generation<0)||
     typeof row.can_publish!=='boolean'||typeof row.can_withdraw!=='boolean')return null;
   return {enabled:row.enabled,draftRevision:row.draft_revision,publishedRevision:row.published_revision,
-    canPublish:row.can_publish,canWithdraw:row.can_withdraw};
+    publicationGeneration:row.publication_generation,canPublish:row.can_publish,canWithdraw:row.can_withdraw};
 }
 function outcome(data:unknown,code?:string):QueryResult{
   if(code==='42501'||code==='PT404')return {status:'denied'};
@@ -41,7 +42,8 @@ export async function changeBoardPublication(key:DraftKey,seen:BoardPublicationS
   if(!PRIVATE_BOARD_PUBLICATION_READY||!seen.enabled||!(action==='publish'?seen.canPublish:seen.canWithdraw))return {status:'denied'};
   const {data,error}=await supabase.rpc('cima_org_set_board_publication',{
     p_kind:key.kind,p_atlas_id:key.atlasId,p_expected_assignment:key.assignment,p_draft_id:key.id,
-    p_expected_revision:seen.draftRevision,p_expected_published_revision:seen.publishedRevision,p_action:action,
+    p_expected_revision:seen.draftRevision,p_expected_published_revision:seen.publishedRevision,
+    p_expected_publication_generation:seen.publicationGeneration,p_action:action,
   }).abortSignal(signal);
   return outcome(data,error?error.code||'unknown':undefined);
 }

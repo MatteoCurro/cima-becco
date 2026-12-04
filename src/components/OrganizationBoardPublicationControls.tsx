@@ -57,7 +57,8 @@ function ScopedPublication({kind,atlasId,assignment,id,revision,disabled,onPendi
       }
       if(active.signal.aborted)return;
       setState(answer.status==='ok'?answer.state:null);
-      const synced=answer.status==='ok'&&answer.state.enabled&&answer.state.publishedRevision===(action==='publish'?seen.draftRevision:null);
+      const synced=answer.status==='ok'&&answer.state.enabled&&
+        answer.state.publicationGeneration===seen.publicationGeneration+1&&answer.state.publishedRevision===(action==='publish'?seen.draftRevision:null);
       if(!conflicted&&synced){
         setMessage({status:'status',text:action==='publish'?'Versione pubblicata nel dossier.':'Pubblicazione ritirata dal dossier.'});
         window.dispatchEvent(new CustomEvent('cb-organization-board-public-changed',{detail:{kind,atlasId}}));
