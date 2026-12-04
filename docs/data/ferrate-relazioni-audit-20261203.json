@@ -1,0 +1,1039 @@
+{
+  "checkedOn": "2026-12-03",
+  "scope": "86 relazioni G2 VieFerrate prima del pilota; conteggio parole di triage, non giudizio di sicurezza o completezza",
+  "base": "9fb9b130cfb8568c8a532fa47ce469db5b945bf1",
+  "rows": [
+    {
+      "id": "cb-ferrata-vf-0074",
+      "name": "Via ferrata del Centenario C.A.O. al Monte Grona",
+      "url": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/63-centenatio-cao-como.html",
+      "counts": {
+        "summary": 20,
+        "approach": 23,
+        "ferrata": 48,
+        "return": 19
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0075",
+      "name": "Via ferrata del Centenario al Pian Serrada del Resegone",
+      "url": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/64-centenario-resegone.html",
+      "counts": {
+        "summary": 23,
+        "approach": 25,
+        "ferrata": 51,
+        "return": 24
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0077",
+      "name": "Via ferrata Silvano de Franco al Resegone",
+      "url": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/87-defranco-silvano.html",
+      "counts": {
+        "summary": 19,
+        "approach": 28,
+        "ferrata": 45,
+        "return": 26
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0067",
+      "name": "Via ferrata del Venticinquennale al Corno Occidentale di Canzo",
+      "url": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/228-venticinquennale.html",
+      "counts": {
+        "summary": 20,
+        "approach": 30,
+        "ferrata": 46,
+        "return": 24
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0094",
+      "name": "Sentiero attrezzato degli Alpini all'Oronaye",
+      "url": "https://www.vieferrate.it/pag-relazioni/piemonte/45-valle-maira/158-alpini.html",
+      "counts": {
+        "summary": 19,
+        "approach": 28,
+        "ferrata": 44,
+        "return": 20
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0119",
+      "name": "Sentiero attrezzato Astaldi alle Tofane",
+      "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/61-tofane/24-astaldi.html",
+      "counts": {
+        "summary": 21,
+        "approach": 21,
+        "ferrata": 44,
+        "return": 20
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0015",
+      "name": "Sentiero attrezzato Augusto ed Elenita Leva",
+      "url": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/87-alpi-giulie/130-leva.html",
+      "counts": {
+        "summary": 19,
+        "approach": 26,
+        "ferrata": 42,
+        "return": 24
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0033",
+      "name": "Sentiero attrezzato dei Fiori al Tonale",
+      "url": "https://www.vieferrate.it/pag-relazioni/lombardia/53-gruppo-adamello/102-fiori.html",
+      "counts": {
+        "summary": 20,
+        "approach": 25,
+        "ferrata": 47,
+        "return": 23
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0060",
+      "name": "Sentiero attrezzato dei Pizzetti al San Martino",
+      "url": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/174-pizzetti.html",
+      "counts": {
+        "summary": 22,
+        "approach": 36,
+        "ferrata": 48,
+        "return": 28
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0114",
+      "name": "Sentiero attrezzato Dino Buzzati al Cimerlo",
+      "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/59-pale-san-martino/45-buzzati.html",
+      "counts": {
+        "summary": 20,
+        "approach": 25,
+        "ferrata": 47,
+        "return": 21
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0053",
+      "name": "Sentiero attrezzato della Direttissima alla Grignetta",
+      "url": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/119-direttissima.html",
+      "counts": {
+        "summary": 19,
+        "approach": 35,
+        "ferrata": 56,
+        "return": 29
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0037",
+      "name": "Sentiero attrezzato Filippo Benedetti a Punta Almana",
+      "url": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/16-punta-almana.html",
+      "counts": {
+        "summary": 22,
+        "approach": 31,
+        "ferrata": 44,
+        "return": 22
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0118",
+      "name": "Sentiero attrezzato Formenton alle Tofane",
+      "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/61-tofane/216-formenton.html",
+      "counts": {
+        "summary": 21,
+        "approach": 21,
+        "ferrata": 43,
+        "return": 26
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0041",
+      "name": "Sentiero attrezzato Sasse al Lago d'Idro",
+      "url": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/324-sasse.html",
+      "counts": {
+        "summary": 22,
+        "approach": 29,
+        "ferrata": 42,
+        "return": 24
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0001",
+      "name": "Sentiero attrezzato Pier Paolo Ventricini",
+      "url": "https://www.vieferrate.it/pag-relazioni/abruzzo/106-gran-sasso/229-ventricini.html",
+      "counts": {
+        "summary": 19,
+        "approach": 30,
+        "ferrata": 43,
+        "return": 30
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0011",
+      "name": "Via ferrata Adventure Climb Varmost",
+      "url": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/77-alpi-carniche/225-adventure-climb-varmost.html",
+      "counts": {
+        "summary": 20,
+        "approach": 30,
+        "ferrata": 37,
+        "return": 23
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0106",
+      "name": "Via ferrata degli Alleghesi al Civetta",
+      "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/56-gruppo-civetta/256-alleghesi.html",
+      "counts": {
+        "summary": 15,
+        "approach": 23,
+        "ferrata": 49,
+        "return": 24
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0055",
+      "name": "Via ferrata degli Alpini al Corno Medale",
+      "url": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/143-gruppo-alpini.html",
+      "counts": {
+        "summary": 23,
+        "approach": 37,
+        "ferrata": 50,
+        "return": 31
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0018",
+      "name": "Via ferrata Amalia al Montasio",
+      "url": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/87-alpi-giulie/322-amalia.html",
+      "counts": {
+        "summary": 17,
+        "approach": 22,
+        "ferrata": 46,
+        "return": 24
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0048",
+      "name": "Via ferrata Angelino al Monte Generoso",
+      "url": "https://www.vieferrate.it/pag-relazioni/lombardia/55-prealpi-luganesi/20-angelino.html",
+      "counts": {
+        "summary": 24,
+        "approach": 36,
+        "ferrata": 50,
+        "return": 30
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0014",
+      "name": "Via ferrata Anita Goitan allo Jôf Fuart",
+      "url": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/87-alpi-giulie/115-anita-goitan.html",
+      "counts": {
+        "summary": 20,
+        "approach": 24,
+        "ferrata": 44,
+        "return": 26
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0019",
+      "name": "Via ferrata degli Artisti al Bric dell’Agnellino",
+      "url": "https://www.vieferrate.it/pag-relazioni/liguria/47-alpi-liguri/319-artisti.html",
+      "counts": {
+        "summary": 22,
+        "approach": 26,
+        "ferrata": 48,
+        "return": 26
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0105",
+      "name": "Via ferrata Attilio Tissi al Civetta",
+      "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/56-gruppo-civetta/214-tissi.html",
+      "counts": {
+        "summary": 18,
+        "approach": 27,
+        "ferrata": 45,
+        "return": 23
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0006",
+      "name": "Via ferrata Balze del Malpasso",
+      "url": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/69-appennino-reggiano/134-balze-di-malpasso.html",
+      "counts": {
+        "summary": 17,
+        "approach": 28,
+        "ferrata": 36,
+        "return": 21
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0072",
+      "name": "Via ferrata CAI Mandello al Sasso dei Carbonari",
+      "url": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/54-cai-mandello.html",
+      "counts": {
+        "summary": 20,
+        "approach": 26,
+        "ferrata": 41,
+        "return": 25
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0095",
+      "name": "Via ferrata di Camoglieres in Valle Maira",
+      "url": "https://www.vieferrate.it/pag-relazioni/piemonte/45-valle-maira/50-camoglieres.html",
+      "counts": {
+        "summary": 20,
+        "approach": 17,
+        "ferrata": 39,
+        "return": 19
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0090",
+      "name": "Via ferrata Carlo Giorda alla Sacra di San Michele",
+      "url": "https://www.vieferrate.it/pag-relazioni/piemonte/44-valle-di-susa/185-carlo-giorda.html",
+      "counts": {
+        "summary": 22,
+        "approach": 22,
+        "ferrata": 43,
+        "return": 24
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0012",
+      "name": "Via ferrata Cassiopea al Torrione Comici",
+      "url": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/77-alpi-carniche/59-cassiopea.html",
+      "counts": {
+        "summary": 21,
+        "approach": 29,
+        "ferrata": 34,
+        "return": 24
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0039",
+      "name": "Via ferrata alla Corna Caspai",
+      "url": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/257-corna-caspai.html",
+      "counts": {
+        "summary": 21,
+        "approach": 26,
+        "ferrata": 48,
+        "return": 23
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0045",
+      "name": "Via ferrata Corna delle Capre",
+      "url": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/425-corna-delle-capre.html",
+      "counts": {
+        "summary": 21,
+        "approach": 27,
+        "ferrata": 41,
+        "return": 20
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0038",
+      "name": "Via ferrata della Corna Trentapassi",
+      "url": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/218-trentapassi.html",
+      "counts": {
+        "summary": 20,
+        "approach": 29,
+        "ferrata": 41,
+        "return": 20
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0044",
+      "name": "Via ferrata Corno del Bene",
+      "url": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/404-corno-del-bene.html",
+      "counts": {
+        "summary": 21,
+        "approach": 31,
+        "ferrata": 38,
+        "return": 16
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0047",
+      "name": "Via ferrata Crench sopra il Lago d'Idro",
+      "url": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/82-crench.html",
+      "counts": {
+        "summary": 19,
+        "approach": 37,
+        "ferrata": 57,
+        "return": 25
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0022",
+      "name": "Via ferrata del Cuore alla Croce al Palabione",
+      "url": "https://www.vieferrate.it/pag-relazioni/lombardia/50-orobie-valtellinesi/162-cuore-alla-croce.html",
+      "counts": {
+        "summary": 21,
+        "approach": 29,
+        "ferrata": 41,
+        "return": 26
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0009",
+      "name": "Via ferrata degli Alpini alla Pietra di Bismantova",
+      "url": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/69-appennino-reggiano/39-alpini-bismantova.html",
+      "counts": {
+        "summary": 19,
+        "approach": 26,
+        "ferrata": 40,
+        "return": 26
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0115",
+      "name": "Via ferrata del Canalone al Rifugio Treviso",
+      "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/59-pale-san-martino/52-canalone.html",
+      "counts": {
+        "summary": 20,
+        "approach": 23,
+        "ferrata": 44,
+        "return": 18
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0101",
+      "name": "Via ferrata della Memoria al Vajont",
+      "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/118-prealpi-bellunesi/396-vajont.html",
+      "counts": {
+        "summary": 18,
+        "approach": 28,
+        "ferrata": 51,
+        "return": 26
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0017",
+      "name": "Via ferrata della Vita alla Veunza",
+      "url": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/87-alpi-giulie/234-vita.html",
+      "counts": {
+        "summary": 16,
+        "approach": 22,
+        "ferrata": 50,
+        "return": 21
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0097",
+      "name": "Via ferrata delle Taccole al Monte Baldo",
+      "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/102-monti-garda/211-taccole.html",
+      "counts": {
+        "summary": 20,
+        "approach": 25,
+        "ferrata": 43,
+        "return": 22
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0008",
+      "name": "Via ferrata El Barranco del Dolo",
+      "url": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/69-appennino-reggiano/373-dolo-barranco.html",
+      "counts": {
+        "summary": 20,
+        "approach": 30,
+        "ferrata": 38,
+        "return": 27
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0086",
+      "name": "Via ferrata Emilio Detomasi a Cimalegna",
+      "url": "https://www.vieferrate.it/pag-relazioni/piemonte/42-monte-rosa/70-emilio-detomasi.html",
+      "counts": {
+        "summary": 21,
+        "approach": 23,
+        "ferrata": 44,
+        "return": 21
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0034",
+      "name": "Via ferrata Erminio Arosio al Corno di Grevo",
+      "url": "https://www.vieferrate.it/pag-relazioni/lombardia/53-gruppo-adamello/118-erminio-arosio.html",
+      "counts": {
+        "summary": 20,
+        "approach": 32,
+        "ferrata": 44,
+        "return": 25
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0002",
+      "name": "Via ferrata Ernesto Ricci al Corno Grande",
+      "url": "https://www.vieferrate.it/pag-relazioni/abruzzo/106-gran-sasso/345-ricci.html",
+      "counts": {
+        "summary": 19,
+        "approach": 26,
+        "ferrata": 40,
+        "return": 28
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0122",
+      "name": "Via ferrata Ettore Bovero al Col Rosà",
+      "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/61-tofane/42-ettore-bovero.html",
+      "counts": {
+        "summary": 16,
+        "approach": 25,
+        "ferrata": 43,
+        "return": 18
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0078",
+      "name": "Via ferrata Falconera a Varallo",
+      "url": "https://www.vieferrate.it/pag-relazioni/piemonte/120-alpi-pennine/408-falconera.html",
+      "counts": {
+        "summary": 18,
+        "approach": 22,
+        "ferrata": 46,
+        "return": 18
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0120",
+      "name": "Via ferrata Maria e Andrea Ferrari a Ra Bujela",
+      "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/61-tofane/379-maria-andrea-ferrari.html",
+      "counts": {
+        "summary": 17,
+        "approach": 23,
+        "ferrata": 36,
+        "return": 19
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0104",
+      "name": "Via ferrata Fiamme Gialle alla Palazza Alta",
+      "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/56-gruppo-civetta/100-fiamme-gialle-civetta.html",
+      "counts": {
+        "summary": 18,
+        "approach": 21,
+        "ferrata": 46,
+        "return": 19
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0110",
+      "name": "Via ferrata Fiamme Gialle ai Vani Alti",
+      "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/59-pale-san-martino/11-fiamme.html",
+      "counts": {
+        "summary": 20,
+        "approach": 24,
+        "ferrata": 45,
+        "return": 20
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0087",
+      "name": "Via ferrata Gabi Simplon",
+      "url": "https://www.vieferrate.it/pag-relazioni/piemonte/43-valle-di-gondo-svizzera/107-gabi-simplon.html",
+      "counts": {
+        "summary": 22,
+        "approach": 27,
+        "ferrata": 42,
+        "return": 19
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0059",
+      "name": "Via ferrata Gamma 1 al Pizzo d'Erna",
+      "url": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/167-gamma-1.html",
+      "counts": {
+        "summary": 17,
+        "approach": 23,
+        "ferrata": 52,
+        "return": 17
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0061",
+      "name": "Via ferrata Gamma 2 al Dente del Resegone",
+      "url": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/180-gamma-due-2.html",
+      "counts": {
+        "summary": 20,
+        "approach": 31,
+        "ferrata": 51,
+        "return": 28
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0107",
+      "name": "Via ferrata Gianni Costantini alla Moiazza",
+      "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/56-gruppo-civetta/80-costantini.html",
+      "counts": {
+        "summary": 15,
+        "approach": 23,
+        "ferrata": 46,
+        "return": 25
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0020",
+      "name": "Via ferrata Gianni Succetti alle Placche di Mese",
+      "url": "https://www.vieferrate.it/pag-relazioni/lombardia/125-valchiavenna/423-gianni-succetti.html",
+      "counts": {
+        "summary": 17,
+        "approach": 30,
+        "ferrata": 44,
+        "return": 23
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0003",
+      "name": "Via ferrata dei Ginepri (già Brizio) al Gran Sasso",
+      "url": "https://www.vieferrate.it/pag-relazioni/abruzzo/106-gran-sasso/430-brizio.html",
+      "counts": {
+        "summary": 16,
+        "approach": 22,
+        "ferrata": 46,
+        "return": 21
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0116",
+      "name": "Via ferrata Giovanni Lipella alla Tofana di Rozes",
+      "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/61-tofane/132-lipella.html",
+      "counts": {
+        "summary": 18,
+        "approach": 22,
+        "ferrata": 43,
+        "return": 23
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0117",
+      "name": "Via ferrata Giuseppe Olivieri alla Punta Anna",
+      "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/61-tofane/156-olivieri.html",
+      "counts": {
+        "summary": 17,
+        "approach": 23,
+        "ferrata": 41,
+        "return": 23
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0091",
+      "name": "Via ferrata Guido Rossa alla Rocca Bianca di Caprie",
+      "url": "https://www.vieferrate.it/pag-relazioni/piemonte/44-valle-di-susa/397-rocca-bianca.html",
+      "counts": {
+        "summary": 21,
+        "approach": 22,
+        "ferrata": 48,
+        "return": 18
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0016",
+      "name": "Via ferrata Italiana al Mangart",
+      "url": "https://www.vieferrate.it/pag-relazioni/friuli-venezia-giulia/87-alpi-giulie/135-mangart.html",
+      "counts": {
+        "summary": 22,
+        "approach": 27,
+        "ferrata": 51,
+        "return": 29
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0125",
+      "name": "Via ferrata Ivano Dibona al Cristallo",
+      "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/67-cristallo/90-dibona.html",
+      "counts": {
+        "summary": 14,
+        "approach": 22,
+        "ferrata": 41,
+        "return": 24
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0123",
+      "name": "Via ferrata Marino Bianchi alla Cima di Mezzo del Cristallo",
+      "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/67-cristallo/36-bianchi.html",
+      "counts": {
+        "summary": 19,
+        "approach": 24,
+        "ferrata": 42,
+        "return": 19
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0054",
+      "name": "Via ferrata Mario Minonzio allo Zuccone Campelli",
+      "url": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/137-mario-minonzio.html",
+      "counts": {
+        "summary": 23,
+        "approach": 31,
+        "ferrata": 53,
+        "return": 35
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0030",
+      "name": "Via ferrata Maurizio alla Cima Croce del Monte Alben",
+      "url": "https://www.vieferrate.it/pag-relazioni/lombardia/52-alpi-orobie/339-anticima-alben.html",
+      "counts": {
+        "summary": 22,
+        "approach": 32,
+        "ferrata": 43,
+        "return": 24
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0031",
+      "name": "Via ferrata del Monte Ocone",
+      "url": "https://www.vieferrate.it/pag-relazioni/lombardia/52-alpi-orobie/422-monte-ocone.html",
+      "counts": {
+        "summary": 20,
+        "approach": 27,
+        "ferrata": 37,
+        "return": 27
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0007",
+      "name": "Via ferrata Monte Penna di Civago",
+      "url": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/69-appennino-reggiano/347-penna-civago.html",
+      "counts": {
+        "summary": 17,
+        "approach": 29,
+        "ferrata": 40,
+        "return": 28
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0036",
+      "name": "Via ferrata Nasego alla Corna di Savallo",
+      "url": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/153-nasego.html",
+      "counts": {
+        "summary": 22,
+        "approach": 30,
+        "ferrata": 37,
+        "return": 26
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0081",
+      "name": "Via ferrata Nicola Ciardelli nel Vallone di Bourcet",
+      "url": "https://www.vieferrate.it/pag-relazioni/piemonte/40-alpi-cozie/69-ciardelli.html",
+      "counts": {
+        "summary": 20,
+        "approach": 27,
+        "ferrata": 45,
+        "return": 22
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0085",
+      "name": "Via ferrata Nito Staich al Monte Tovo",
+      "url": "https://www.vieferrate.it/pag-relazioni/piemonte/41-alpi-biellesi/154-nito-staich.html",
+      "counts": {
+        "summary": 22,
+        "approach": 24,
+        "ferrata": 42,
+        "return": 21
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0092",
+      "name": "Via ferrata dell'Orrido di Chianocco",
+      "url": "https://www.vieferrate.it/pag-relazioni/piemonte/44-valle-di-susa/67-orrido-chianocco.html",
+      "counts": {
+        "summary": 20,
+        "approach": 24,
+        "ferrata": 38,
+        "return": 18
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0088",
+      "name": "Via ferrata dell'Orrido di Foresto",
+      "url": "https://www.vieferrate.it/pag-relazioni/piemonte/44-valle-di-susa/106-orrido-foresto.html",
+      "counts": {
+        "summary": 18,
+        "approach": 23,
+        "ferrata": 41,
+        "return": 15
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0111",
+      "name": "Via ferrata dell'Orsa al Sentiero del Dottore",
+      "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/59-pale-san-martino/159-orsa.html",
+      "counts": {
+        "summary": 19,
+        "approach": 24,
+        "ferrata": 46,
+        "return": 25
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0079",
+      "name": "Via ferrata Partusacc sopra Varallo",
+      "url": "https://www.vieferrate.it/pag-relazioni/piemonte/120-alpi-pennine/409-partusac.html",
+      "counts": {
+        "summary": 22,
+        "approach": 25,
+        "ferrata": 42,
+        "return": 19
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0027",
+      "name": "Via ferrata del Passo della Porta alla Presolana",
+      "url": "https://www.vieferrate.it/pag-relazioni/lombardia/52-alpi-orobie/177-passo-porta.html",
+      "counts": {
+        "summary": 26,
+        "approach": 40,
+        "ferrata": 59,
+        "return": 39
+      },
+      "reviewPriority": "read_manually"
+    },
+    {
+      "id": "cb-ferrata-vf-0093",
+      "name": "Via ferrata Perona-Saglia alla Rocca Clarì",
+      "url": "https://www.vieferrate.it/pag-relazioni/piemonte/44-valle-di-susa/73-perogna-saglia.html",
+      "counts": {
+        "summary": 21,
+        "approach": 22,
+        "ferrata": 47,
+        "return": 22
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0080",
+      "name": "Via ferrata dei Picasass al Monte Camoscio",
+      "url": "https://www.vieferrate.it/pag-relazioni/piemonte/122-lago-maggiore/413-picasass.html",
+      "counts": {
+        "summary": 21,
+        "approach": 24,
+        "ferrata": 46,
+        "return": 21
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0040",
+      "name": "Via ferrata del Pizzo Badile Camuno",
+      "url": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/26-pizzo-badile.html",
+      "counts": {
+        "summary": 24,
+        "approach": 33,
+        "ferrata": 43,
+        "return": 24
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0029",
+      "name": "Via ferrata del Pizzo del Becco",
+      "url": "https://www.vieferrate.it/pag-relazioni/lombardia/52-alpi-orobie/30-pizzo-del-becco.html",
+      "counts": {
+        "summary": 22,
+        "approach": 32,
+        "ferrata": 44,
+        "return": 22
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0124",
+      "name": "Via ferrata René de Pol nel gruppo del Cristallo",
+      "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/67-cristallo/88-depol.html",
+      "counts": {
+        "summary": 17,
+        "approach": 23,
+        "ferrata": 42,
+        "return": 16
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0005",
+      "name": "Via ferrata Rocca di Badolo",
+      "url": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/62-appennini-bolognesi/27-rocca-di-badolo.html",
+      "counts": {
+        "summary": 16,
+        "approach": 33,
+        "ferrata": 39,
+        "return": 28
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0065",
+      "name": "Via ferrata Sass del Tavarac sopra Erba",
+      "url": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/212-sass-tavarac.html",
+      "counts": {
+        "summary": 18,
+        "approach": 36,
+        "ferrata": 53,
+        "return": 25
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0096",
+      "name": "Via ferrata Sci Club 18 al Faloria",
+      "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/100-faloria/195-sci-club-18.html",
+      "counts": {
+        "summary": 23,
+        "approach": 27,
+        "ferrata": 48,
+        "return": 25
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0056",
+      "name": "Via ferrata Simone Contessi al Monte Due Mani",
+      "url": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/148-simone-contessi.html",
+      "counts": {
+        "summary": 16,
+        "approach": 19,
+        "ferrata": 47,
+        "return": 21
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0024",
+      "name": "Via ferrata Spigolo della Bandiera",
+      "url": "https://www.vieferrate.it/pag-relazioni/lombardia/51-monti-del-garda/29-spigolo-bandiera.html",
+      "counts": {
+        "summary": 22,
+        "approach": 33,
+        "ferrata": 41,
+        "return": 26
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0112",
+      "name": "Via ferrata Stella Alpina al Monte Agner",
+      "url": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/59-pale-san-martino/205-stella-alpina.html",
+      "counts": {
+        "summary": 20,
+        "approach": 22,
+        "ferrata": 38,
+        "return": 23
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0076",
+      "name": "Via ferrata del Trentennale OSA al Corno Rat",
+      "url": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/79-30-osa.html",
+      "counts": {
+        "summary": 23,
+        "approach": 30,
+        "ferrata": 60,
+        "return": 27
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0058",
+      "name": "Via ferrata allo Zucco di Pesciola",
+      "url": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/166-pesciola.html",
+      "counts": {
+        "summary": 24,
+        "approach": 31,
+        "ferrata": 52,
+        "return": 33
+      },
+      "reviewPriority": "thin_by_screen"
+    },
+    {
+      "id": "cb-ferrata-vf-0062",
+      "name": "Via ferrata allo Zucco di Sileggio",
+      "url": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/200-sileggio.html",
+      "counts": {
+        "summary": 22,
+        "approach": 33,
+        "ferrata": 54,
+        "return": 35
+      },
+      "reviewPriority": "thin_by_screen"
+    }
+  ]
+}
