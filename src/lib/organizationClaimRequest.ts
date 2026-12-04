@@ -14,7 +14,7 @@ export function canonicalClaimScope({kind, atlasId}: ClaimScope): boolean {
       : kind === 'cai' && /^org:cai:(sezione|sottosezione):[a-zA-Z0-9-]+$/.test(atlasId));
 }
 
-async function verifiedSession(accountId: string, signal: AbortSignal) {
+export async function verifiedSession(accountId: string, signal: AbortSignal) {
   const { data: { session }, error } = await supabase.auth.getSession();
   if (signal.aborted || error || !session || session.user.id !== accountId) return null;
   // Validate this exact credential through GoTrue; do not treat any metadata as evidence of delegation.

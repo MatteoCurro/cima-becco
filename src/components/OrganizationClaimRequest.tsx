@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useAuthUser } from '../lib/auth';
 import { COMMUNITY_ACCOUNTS_READY } from '../lib/communityAccess';
 import { canonicalClaimScope, readOwnClaim, sendOwnClaim, type ClaimAccess, type ClaimScope, type ClaimStatus } from '../lib/organizationClaimRequest';
+import { OrganizationDescriptionProposal } from './OrganizationDescriptionProposal';
 import './organizationClaimRequest.css';
 
 const STATUS: Record<ClaimStatus, string> = {
@@ -14,7 +15,9 @@ const STATUS: Record<ClaimStatus, string> = {
 export function OrganizationClaimRequest({kind, atlasId}: ClaimScope) {
   const user = useAuthUser();
   if (!COMMUNITY_ACCOUNTS_READY || !user || !canonicalClaimScope({kind,atlasId})) return null;
-  return <ClaimForAccount key={user.id + ':' + kind + ':' + atlasId} accountId={user.id} kind={kind} atlasId={atlasId} />;
+  const key=user.id + ':' + kind + ':' + atlasId;
+  return <><ClaimForAccount key={'claim:'+key} accountId={user.id} kind={kind} atlasId={atlasId} />
+    <OrganizationDescriptionProposal key={'proposal:'+key} accountId={user.id} kind={kind} atlasId={atlasId} /></>;
 }
 
 function ClaimForAccount({kind, atlasId, accountId}: ClaimScope & {accountId: string}) {
