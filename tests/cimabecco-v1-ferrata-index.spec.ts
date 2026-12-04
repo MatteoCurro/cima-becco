@@ -96,4 +96,61 @@ test.describe('CimaBecco V1 · un solo indice ferrate per G2 verificati e G0 Cor
     await expect(page.locator('html')).not.toHaveClass(/cb-terra-forma/);
     await expect(page.locator('.cbv1-shell--index')).toBeVisible({timeout:40_000});
   });
+  for (const [width,query,slug] of [
+    [390,'Via ferrata Colodri – Colt','colodri-colt'],
+    [1440,'Centenario al Pian Serrada','ferrata-centenario-pian-serrada-resegone'],
+  ] as const) {
+    test(`Ferrate: filtri allineati e click del pin apre il permalink pubblicato a ${width}px`,async({page})=>{
+      test.setTimeout(60_000);
+      await page.emulateMedia({reducedMotion:'reduce'});
+      await page.setViewportSize({width,height:900});
+      // Render real MapLibre geometry and actual pointer clicks without making
+      // this regression depend on third-party tiles. The catalog is not mocked.
+      await page.route(/tiles\.openfreemap\.org\/styles\/(positron|liberty)/,
+        route=>route.fulfill({json:{version:8,sources:{},layers:[{
+          id:'background',type:'background',paint:{'background-color':'#e4ede3'},
+        }]}}));
+      const index=await page.goto('/ferrate/');
+      expect(index?.status()).toBe(200);
+      const shell=page.locator('.cbv1-shell--index');
+      const filters=shell.locator('.cb-ferrata-index-controls');
+      const search=filters.getByRole('searchbox',{name:'Cerca ferrata'});
+      const grade=filters.getByRole('combobox',{name:'Grado nella scala della fonte'});
+      await expect(search).toBeVisible();
+      await expect(grade).toBeVisible();
+      const bounds=await filters.boundingBox();
+      expect(bounds!.height).toBeLessThan(235);
+      const a=await search.boundingBox(),b=await grade.boundingBox();
+      if(width>=1100) expect(Math.abs(a!.y-b!.y)).toBeLessThanOrEqual(3);
+      else expect(b!.y-(a!.y+a!.height)).toBeGreaterThanOrEqual(0);
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(3);
+
+      await search.fill(query);
+      const canonical='/ferrate/'+slug+'/';
+      const row=shell.locator('a.cbv1-row[href="'+canonical+'"]');
+      await expect(row).toBeVisible();
+      await expect(shell.locator('a.cbv1-row:not([href*="/fonti/"])')).toHaveCount(1);
+      const canvas=shell.locator('.cb-atlas-map canvas.maplibregl-canvas');
+      await expect(canvas).toBeVisible();
+      const preview=shell.getByRole('complementary',{name:'Ferrata selezionata sulla mappa'});
+      await expect.poll(async()=>{
+        if(await preview.isVisible())return true;
+        await canvas.scrollIntoViewIfNeeded();
+        const box=await canvas.boundingBox();
+        if(!box)return false;
+        await canvas.click({position:{x:box.width/2,y:box.height/2},force:true,timeout:4000});
+        return await preview.isVisible();
+      },{timeout:20_000,intervals:[400,800,1200]}).toBe(true);
+      const link=preview.getByRole('link',{name:'Apri scheda documentata'});
+      await expect(link).toHaveAttribute('href',canonical);
+      await expect(link.locator('svg[aria-hidden="true"]')).toHaveCount(1);
+      await expect(search).toHaveValue(query);
+      const detail=page.waitForNavigation();
+      await link.click();
+      expect((await detail)?.status()).toBe(200);
+      await expect(page).toHaveURL(canonical);
+      await expect(page.locator('.cbv1-dossier-shell h1')).toBeVisible();
+    });
+  }
+
 });

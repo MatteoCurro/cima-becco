@@ -1,0 +1,7 @@
+# GPX ferrate: candidato all'aggancio in scheda (PAT V1)
+
+Stack sopra [#300](https://github.com/MatteoCurro/cima-becco/pull/300). Solo cinque dossier G2 con doppia corrispondenza `id` + `slug`; una riga di fonte G0 (Bocchette Centrali) resta fuori dagli asset pubblici. I byte dei cinque GPX sono quelli riprodotti dall'import precedente, con hash e numero di punti in `src/data/ferrataPatMappedGpxV1.json`. Nessun file APT/Outdooractive/Val Gardena è copiato. La licenza è CC0 1.0; fonte e revisione mantenute.
+
+La sezione «Allineamento cartografico» nella pagina descrive il ruolo prima del pulsante di download locale. Mostra codice, revisione e accuratezza 50 m. Il download non si propone come GPS originale, giro, traccia completa di avvicinamento/rientro, direzione consigliata né linea certificata dei cavi. La mappa dei riferimenti, il catalogo ferrate, lo stato operativo, i livelli e le sitemap restano invariati. I metadati di licenza sono un link separato di attribuzione, non il download del file.
+
+In GitHub Actions il job dedicato apre ciascuna delle cinque schede e legge il file collegato come un utente anonimo, verifica URL locale, risposta 200, XML GPX, hash e punti; uno verifica anche il click Download. Riscontro negativo: Rio Sallagoni non ha il bottone e Bocchette Centrali non è disponibile come GPX pubblico. Nessuno schedule o deploy in questa bozza. Dopo un merge autorizzato ripetere sul dominio reale senza dichiarare in anticipo verificato un deploy.

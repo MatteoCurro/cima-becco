@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Cima Becco · conversione PAT" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>Via ferrata "Che Guevara" · PAT D02</name><desc>Allineamento cartografico provinciale, fonte Provincia autonoma di Trento · Tracciati alpini, revisione 2026-06-04, CC0 1.0, accuratezza dichiarata 50 m. Conversione del tracciato vettoriale, non registrazione GPS. Non prova apertura, sicurezza, continuità sul terreno o lunghezza dei cavi; non include avvicinamento/rientro separati né indicazioni di percorrenza.</desc><link href="https://geodati.gov.it/geoportale/visualizzazione-metadati/scheda-metadati?metadataid=p_TN%3Af3547bc8-bf1e-4731-85d2-2084d1f4ba07"><text>Fonte e licenza</text></link></metadata>
+  <trk><name>Via ferrata "Che Guevara" · PAT D02</name><type>provincial_named_ferrata_alignment</type><trkseg>
+      <trkpt lat="46.0273731" lon="10.9427959"/>
+      <trkpt lat="46.0272051" lon="10.9426643"/>
+      <trkpt lat="46.0269451" lon="10.9425255"/>
+      <trkpt lat="46.0267840" lon="10.9424291"/>
+      <trkpt lat="46.0268178" lon="10.9420536"/>
+      <trkpt lat="46.0268603" lon="10.9417044"/>
+      <trkpt lat="46.0269285" lon="10.9414341"/>
+      <trkpt lat="46.0268794" lon="10.9411466"/>
+      <trkpt lat="46.0268302" lon="10.9408592"/>
+      <trkpt lat="46.0267811" lon="10.9405717"/>
+      <trkpt lat="46.0267411" lon="10.9402845"/>
+      <trkpt lat="46.0268183" lon="10.9400144"/>
+      <trkpt lat="46.0268354" lon="10.9397167"/>
+      <trkpt lat="46.0268381" lon="10.9395782"/>
+      <trkpt lat="46.0268919" lon="10.9394084"/>
+      <trkpt lat="46.0269831" lon="10.9392069"/>
+      <trkpt lat="46.0270698" lon="10.9390052"/>
+      <trkpt lat="46.0271697" lon="10.9388371"/>
+      <trkpt lat="46.0273015" lon="10.9386832"/>
+      <trkpt lat="46.0274415" lon="10.9385892"/>
+      <trkpt lat="46.0275838" lon="10.9386274"/>
+      <trkpt lat="46.0277098" lon="10.9385461"/>
+      <trkpt lat="46.0278141" lon="10.9383914"/>
+      <trkpt lat="46.0279139" lon="10.9382297"/>
+      <trkpt lat="46.0280089" lon="10.9380680"/>
+      <trkpt lat="46.0280993" lon="10.9379127"/>
+      <trkpt lat="46.0282684" lon="10.9379982"/>
+      <trkpt lat="46.0284530" lon="10.9379982"/>
+      <trkpt lat="46.0286379" lon="10.9379785"/>
+      <trkpt lat="46.0288196" lon="10.9378727"/>
+      <trkpt lat="46.0289707" lon="10.9376732"/>
+      <trkpt lat="46.0291222" lon="10.9374472"/>
+      <trkpt lat="46.0292737" lon="10.9372212"/>
+      <trkpt lat="46.0294253" lon="10.9369887"/>
+      <trkpt lat="46.0296090" lon="10.9367574"/>
+      <trkpt lat="46.0298204" lon="10.9365269"/>
+      <trkpt lat="46.0300318" lon="10.9362964"/>
+      <trkpt lat="46.0302568" lon="10.9360796"/>
+      <trkpt lat="46.0304817" lon="10.9358629"/>
+      <trkpt lat="46.0301924" lon="10.9358265"/>
+      <trkpt lat="46.0299471" lon="10.9356330"/>
+      <trkpt lat="46.0296984" lon="10.9353799"/>
+      <trkpt lat="46.0294276" lon="10.9350666"/>
+      <trkpt lat="46.0299178" lon="10.9346487"/>
+      <trkpt lat="46.0299178" lon="10.9346487"/>
+      <trkpt lat="46.0299178" lon="10.9346487"/>
+      <trkpt lat="46.0301406" lon="10.9342993"/>
+      <trkpt lat="46.0301384" lon="10.9337917"/>
+      <trkpt lat="46.0300836" lon="10.9331235"/>
+      <trkpt lat="46.0298960" lon="10.9324665"/>
+      <trkpt lat="46.0295096" lon="10.9318027"/>
+      <trkpt lat="46.0290121" lon="10.9311667"/>
+      <trkpt lat="46.0285145" lon="10.9305306"/>
+      <trkpt lat="46.0281060" lon="10.9298659"/>
+      <trkpt lat="46.0284233" lon="10.9294170"/>
+      <trkpt lat="46.0288729" lon="10.9289885"/>
+      <trkpt lat="46.0293447" lon="10.9285609"/>
+      <trkpt lat="46.0298298" lon="10.9279907"/>
+      <trkpt lat="46.0301304" lon="10.9272238"/>
+    </trkseg></trk>
+</gpx>
