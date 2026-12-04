@@ -227,6 +227,127 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
     expect(restored!.center.lat).toBeCloseTo(original!.center.lat,4);
   });
 
+  test('SAT 3D senza annotazioni, Topo invariato, POI e tracce presenti',async({page})=>{
+    test.setTimeout(75_000);
+    await page.setViewportSize({width:390,height:900});
+    await page.emulateMedia({reducedMotion:'reduce'});
+    const png=demTile();
+    await page.route('https://s3.amazonaws.com/elevation-tiles-prod/terrarium/**',
+      route=>route.fulfill({body:png,headers:{'access-control-allow-origin':'*'},contentType:'image/png'}));
+    await page.route(/tiles\.openfreemap\.org\/styles\/(positron|liberty)/,
+      route=>route.fulfill({json:{version:8,
+        glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+        sources:{context:{type:'geojson',data:{type:'FeatureCollection',features:[]}}},
+        layers:[
+          {id:'background',type:'background',paint:{'background-color':'#e4ede3'}},
+          {id:'context-city',type:'symbol',source:'context',layout:{'text-field':'Test'}},
+          {id:'context-disabled',type:'symbol',source:'context',layout:{visibility:'none','text-field':'Test'}},
+          {id:'context-roads',type:'line',source:'context'},
+        ]}}));
+    const layers=[
+      'background','context-city','context-disabled','context-roads',
+      'cb-topographic-base','cb-satellite-base','cb-satellite-transport','cb-satellite-places',
+      'cb-mapbox-outdoors-base','cb-mapbox-satellite-base','cbv1-contour-labels',
+      'cb-atlas-natural-label','cb-atlas-natural-pins','cb-atlas-nearby-route-line',
+    ];
+    const snapshot=()=>page.locator('.cb-atlas-map[role="application"]').first().evaluate((node,layerIds)=>{
+      type Camera = { getLayer:(id:string)=>unknown;getLayoutProperty:(id:string,key:string)=>string|undefined;
+        getTerrain:()=>unknown;getPitch:()=>number;getStyle:()=>{sources:Record<string,{attribution?:string}>}; };
+      type Hook={memoizedState?:{current?:Camera};next?:Hook};
+      type Fiber={memoizedState?:Hook;return?:Fiber};
+      const host=node as unknown as Record<string,Fiber>;
+      const key=Object.keys(host).find(k=>k.startsWith('__reactFiber, async ({page})=>{
+    await page.addInitScript(()=>{
+      const getContext=HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext=function(type:string,...options:unknown[]){
+        if(type==='webgl'||type==='webgl2'||type==='experimental-webgl')return null;
+        return Reflect.apply(getContext,this,[type,...options]);
+      } as typeof getContext;
+    });
+    await page.goto('/');
+    const home=page.locator('.cbv1-home-map');
+    await expect(home.locator('.cb-atlas-raster-fallback')).toBeVisible({timeout:30_000});
+    await expect(home.getByRole('button',{name:'3D',exact:true})).toBeDisabled();
+    await expect(home.getByRole('button',{name:'3D',exact:true})).toHaveAttribute('aria-pressed','false');
+    await expect(home.getByRole('button',{name:'2D',exact:true})).toHaveAttribute('aria-pressed','true');
+  });
+
+  test('URL storico mantiene V1 e il fallback cartografico', async ({page}) => {
+    await page.goto('/?design=classic#rifugi');
+    await expect(page.locator('html')).toHaveAttribute('data-cb-design','cimabecco-v1');
+    await expect(page.locator('html')).not.toHaveClass(/cb-terra-forma/);
+    await expect(page.locator('.cbv1-shell--index')).toBeVisible({timeout:40_000});
+    await expect(page.locator('.cbv1-stage__media .cb-atlas-map-wrap')).toHaveAttribute('data-presentation','index');
+  });
+});
+));
+      let fiber=key?host[key]:undefined;
+      while(fiber){
+        for(let hook=fiber.memoizedState;hook;hook=hook.next){
+          const map=hook.memoizedState?.current;
+          if(typeof map?.getTerrain!=='function')continue;
+          const layers=Object.fromEntries(layerIds.map(id=>[id,map.getLayer(id)?map.getLayoutProperty(id,'visibility')??'visible':null]));
+          return {layers,terrain:Boolean(map.getTerrain()),pitch:map.getPitch(),
+            imageryCredit:map.getStyle().sources['cb-satellite-tiles']?.attribution??null};
+        }
+        fiber=fiber.return;
+      }
+      return null;
+    },layers);
+    await page.goto('/');
+    const home=page.locator('.cbv1-home-map');
+    await expect(home.locator('.cb-atlas-map')).toBeVisible();
+    test.skip(await home.locator('.cb-atlas-raster-fallback').isVisible(),'Browser senza WebGL: coperto dal test fallback');
+    const sat=page.getByRole('button',{name:'Vista satellitare',exact:true});
+    const topo=page.getByRole('button',{name:'Carta topografica con sentieri e isoipse',exact:true});
+    await expect.poll(snapshot,{timeout:22_000}).toMatchObject({terrain:true});
+    const routeLayer=(await snapshot())!.layers['cb-atlas-nearby-route-line'];
+    expect(routeLayer).not.toBeNull();
+    const editorial={'cb-atlas-natural-label':'visible','cb-atlas-natural-pins':'visible',
+      'cb-atlas-nearby-route-line':routeLayer};
+    await sat.click();
+    await expect.poll(snapshot).toMatchObject({terrain:true,layers:{
+      ...editorial,'context-city':'none','context-disabled':'none','context-roads':'none',
+      'cb-satellite-base':'visible','cb-satellite-places':'none','cb-satellite-transport':'none',
+    }});
+    const clean=(await snapshot())!;
+    expect(clean.imageryCredit).toMatch(/Esri World Imagery/);
+    expect(clean.layers['cb-mapbox-satellite-base']).not.toBe('visible');
+    await home.getByRole('button',{name:'2D',exact:true}).click();
+    await expect.poll(snapshot).toMatchObject({terrain:false,pitch:0,layers:{
+      ...editorial,'context-city':'visible','context-disabled':'none','context-roads':'visible',
+    }});
+    const sat2d=(await snapshot())!.layers;
+    if(sat2d['cb-mapbox-satellite-base']!==null&&sat2d['cb-mapbox-satellite-base']==='visible'){
+      expect(sat2d['cb-satellite-base']).toBe('none');
+    }else{
+      expect(sat2d['cb-satellite-places']).toBe('visible');
+      expect(sat2d['cb-satellite-transport']).toBe('visible');
+    }
+    await topo.click();
+    await expect.poll(snapshot).toMatchObject({terrain:false,layers:{...editorial,
+      'context-city':'visible','context-roads':'visible','cb-satellite-base':'none'}});
+    const topo2d=(await snapshot())!.layers;
+    await home.getByRole('button',{name:'3D',exact:true}).click();
+    await expect.poll(snapshot).toMatchObject({terrain:true,layers:topo2d});
+    await sat.click();
+    await expect.poll(snapshot).toMatchObject({terrain:true,layers:clean.layers});
+
+    // Same controller on a direct dossier and on the north-up public index.
+    await page.goto('/rifugi/abate-carestia-antonio-cai-921200206/');
+    await expect(page.locator('.cb-atlas-map-wrap[data-presentation="detail"]')).toBeVisible();
+    await sat.click();
+    await expect.poll(snapshot,{timeout:22_000}).toMatchObject({terrain:true,layers:{
+      'context-city':'none','context-roads':'none','cb-satellite-base':'visible',
+      'cb-atlas-natural-pins':'visible',
+    }});
+    await page.goto('/#rifugi');
+    await expect(page.locator('.cb-atlas-map-wrap[data-presentation="index"]')).toBeVisible();
+    await expect.poll(snapshot,{timeout:22_000}).toMatchObject({terrain:false,pitch:0,layers:{
+      'context-city':'visible','context-roads':'visible',
+    }});
+  });
+
   test('home espone solo 2D quando WebGL è realmente indisponibile', async ({page})=>{
     await page.addInitScript(()=>{
       const getContext=HTMLCanvasElement.prototype.getContext;
