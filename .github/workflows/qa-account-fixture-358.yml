@@ -1,0 +1,31 @@
+name: Account fixture browser (one-shot)
+on:
+  push:
+    branches: ['qa/my-content-account-358']
+permissions:
+  contents: read
+jobs:
+  account-fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      VITE_SUPABASE_URL: http://fixture.localhost:5412
+      VITE_SUPABASE_KEY: local-fixture-public
+      VITE_COMMUNITY_ACCOUNTS_ENABLED: 'true'
+      VITE_ORG_DOSSIER_MANAGEMENT_ENABLED: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npx vitest run src/components/MyContentAccount.test.tsx
+      - run: npx playwright install --with-deps chromium
+      - name: Chromium account fixture on mobile and desktop
+        run: |
+          npm run dev -- --host 127.0.0.1 --port 5510 --strictPort > /tmp/account-fixture-vite.log 2>&1 &
+          vite_pid=$!
+          trap 'kill "$vite_pid" || true; cat /tmp/account-fixture-vite.log' EXIT
+          for i in {1..25}; do curl -fsS 'http://127.0.0.1:5510/' > /dev/null && break; sleep 1; done
+          node tests/fixtures/my-content-account-chromium.mjs
