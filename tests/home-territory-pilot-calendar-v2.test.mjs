@@ -1,8 +1,9 @@
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { makeCalendar, previewSceneForInstant, reconcile } from '../scripts/prepare_home_territory_calendar_v2.mjs';
+import { makeCalendar, pilotSceneForInstant, previewSceneForInstant, reconcile } from '../scripts/prepare_home_territory_calendar_v2.mjs';
 import { collect } from '../scripts/audit_home_territories_v2.mjs';
 
 const root=resolve(import.meta.dirname,'..');
@@ -33,6 +34,35 @@ test('date selection uses Rome calendar boundaries and never wraps or invents a 
   assert.equal(pick('2026-12-04T23:00:00Z'),'Rifugio Puez');
   assert.equal(pick('2026-12-05T23:00:00Z'),'SAN NICOLA');
   assert.equal(pick('2026-12-13T23:00:00Z'),null);
+});
+test('a late explicit start preserves all nine scenes; off, invalid, before and after return V1 sentinel',()=>{
+  const start='2027-03-27'; // Cross the last Sunday in March (Rome switches to summer time).
+  const pick=(at,date=start)=>pilotSceneForInstant(output,new Date(at),date);
+  assert.equal(pilotSceneForInstant(output,new Date('2027-03-27T12:00:00Z')),null);
+  for(const date of [null,'','2027-2-03','2027-02-29','2027-03-27T00:00:00Z']) {
+    assert.equal(pick('2027-03-27T12:00:00Z',date),null);
+  }
+  assert.equal(pick('invalid'),null);
+  assert.equal(pick('2027-03-26T22:59:59.999Z'),null);
+  assert.strictEqual(pick('2027-03-26T23:00:00Z'),output.days[0].scene);
+  assert.strictEqual(pick('2027-03-27T23:00:00Z'),output.days[1].scene);
+  assert.strictEqual(pick('2027-03-28T21:59:59.999Z'),output.days[1].scene);
+  assert.strictEqual(pick('2027-03-28T22:00:00Z'),output.days[2].scene);
+  const actual=output.days.map((_,i)=>pick(new Date(Date.UTC(2027,2,27+i,12)).toISOString()));
+  assert.deepEqual(actual,output.days.map(x=>x.scene));
+  assert.strictEqual(pick('2027-04-04T21:59:59.999Z'),output.days[8].scene);
+  assert.equal(pick('2027-04-04T22:00:00Z'),null);
+  assert.equal(pick('2028-03-27T12:00:00Z'),null);
+});
+
+test('same offline entry: original rehearsal unchanged and pilot off unless date is explicit',{skip:!dist},()=>{
+  const cli=(...flags)=>JSON.parse(execFileSync(process.execPath,[
+    'scripts/prepare_home_territory_calendar_v2.mjs',root,dist,...flags
+  ],{cwd:root,encoding:'utf8'}));
+  assert.deepEqual(cli('--at','2026-12-04T23:00:00Z'),output.days[0].scene);
+  assert.equal(cli('--pilot-at','2026-12-04T23:00:00Z'),null);
+  assert.equal(cli('--pilot-at','2027-03-26T23:00:00Z'),null);
+  assert.deepEqual(cli('--pilot-at','2027-03-26T23:00:00Z','--start-date','2027-03-27'),output.days[0].scene);
 });
 test('repeat the exact calendar using admitted rows and canonical HTML in an existing build',{skip:!dist},async()=>{
   assert.deepEqual(await makeCalendar(root,dist),output);
