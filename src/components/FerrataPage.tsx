@@ -1,3 +1,4 @@
+import { AtlasIcon } from './AtlasIcon';
 import { DossierHero } from '../cimabecco-v1/DossierTemplate';
 import { useEffect, useMemo, useState } from 'react';
 import type { AlpinePlace } from '../lib/alpinePlaces';
@@ -112,7 +113,7 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
             <AtlasCompletionButton kind="ferrata" entityId={entry.slug} name={entry.name}/>
             <div className="cb-location-actions">
               <a className="cb-location-action-primary" href={source.url} target="_blank"
-                rel="noopener noreferrer">CONSULTA LA SCHEDA UFFICIALE ↗</a>
+                rel="noopener noreferrer">CONSULTA LA SCHEDA UFFICIALE <AtlasIcon name="arrow-up-right" size={14}/></a>
             </div>
       </DossierHero>
         <section className="cb-location-section">
@@ -152,7 +153,7 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
               <p>Le schede qui riportate descrivono <strong>percorsi di accesso differenti alla stessa via</strong>, non altre ferrate o tracce automaticamente equivalenti.</p>
               {entry.documentedAlternativeTours.map(t=>
                 <p key={t.sourceTourId}><a href={t.sourceUrl} target="_blank" rel="noopener noreferrer">
-                  Consulta il giro alternativo ufficiale {t.sourceTourId} ↗</a></p>)}
+                  Consulta il giro alternativo ufficiale {t.sourceTourId} <AtlasIcon name="arrow-up-right" size={14}/></a></p>)}
             </div>}
         </section>
         <section className="cb-location-section">
@@ -210,7 +211,7 @@ function ReviewedFerrataDetail({entry}:{entry:ReviewedVieferrate}){
           <AtlasCompletionButton kind="ferrata" entityId={entry.slug} name={entry.name}/>
           <div className="cb-location-actions">
             <a className="cb-location-action-primary" href={entry.sourceUrl}
-              target="_blank" rel="noopener noreferrer">CONSULTA LA RELAZIONE ORIGINALE ↗</a>
+              target="_blank" rel="noopener noreferrer">CONSULTA LA RELAZIONE ORIGINALE <AtlasIcon name="arrow-up-right" size={14}/></a>
           </div>
       </DossierHero>
         <section className="cb-location-section">
@@ -259,7 +260,7 @@ function CortinaSourceDetail({entry}:{entry:CortinaSourceDocument}){
             coordinate riconciliate dell'attacco della ferrata. Non posizioniamo marker arbitrari
             e non generiamo percorsi o collegamenti a sentieri e rifugi.
           </div>
-          <p><a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">Consulta l'articolo ufficiale Cortina ↗</a></p>
+          <p><a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">Consulta l'articolo ufficiale Cortina <AtlasIcon name="arrow-up-right" size={14}/></a></p>
         </section>}>
         <DossierHero eyebrow={<><span className="cb-atlas-kind">ARCHIVIO FONTI</span></>} title={entry.name}>
         <p className="cbv1-dossier__lead">Documento verificato nel catalogo Cortina Dolomiti. I dati indicati
@@ -274,7 +275,7 @@ function CortinaSourceDetail({entry}:{entry:CortinaSourceDocument}){
           ]}/>
           <div className="cb-location-actions"><a className="cb-location-action-primary"
             href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">
-            LEGGI LA FONTE UFFICIALE ↗</a></div>
+            LEGGI LA FONTE UFFICIALE <AtlasIcon name="arrow-up-right" size={14}/></a></div>
       </DossierHero>
         <section className="cb-location-section">
           <DetailSectionHeading kicker="01 / FONTE" title="Dati dichiarati per il tour"/>

@@ -1,3 +1,4 @@
+import { AtlasIcon } from './AtlasIcon';
 import { useEffect, useRef, useState } from 'react';
 import { GOOGLE_CLIENT_ID, finishPasswordReset, logIn, logInWithGoogle, resendConfirmation, resetPasswordForEmail, signUp } from '../lib/auth';
 import { ApiError, errorText } from '../lib/api';
@@ -309,7 +310,7 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
             <button type="button" className="profile-link" onClick={() => {
               setUsername(generateBattleName(username));
               setUsernameSuggested(true);
-            }}>🎲 Fatti dare un altro nome dal Becco</button>
+            }}><AtlasIcon name="dice" size={16}/> Fatti dare un altro nome dal Becco</button>
             <p className="profile-note">Il nome è solo una proposta: puoi scriverne uno tuo ora o dal profilo. Dopo la conferma email, nickname e biografia del profilo sono pubblici per impostazione iniziale; potrai renderlo privato nelle impostazioni. Email, preferiti, attività e GPX restano privati. Se è già utilizzato, ne riceverai uno provvisorio modificabile dalle impostazioni. Leggi l’<a href="/#privacy">informativa privacy</a>.</p>
             <label className="field">
               Email

@@ -1,3 +1,4 @@
+import { AtlasIcon } from './AtlasIcon';
 import {useEffect,useMemo,useState,type KeyboardEvent} from 'react';
 import {ClimbingTopoCanvas,type TopoCanvasMode,type TopoCanvasOverlay} from './ClimbingTopoCanvas';
 import {commonsPhotoSrc,type ApprovedTopoPhoto,type TopoMarker} from '../lib/climbingPhotoTopos';
@@ -271,9 +272,9 @@ export function ClimbingTopoEditorV2({photo,routes,userId,onDone}:{
       <label><input type="checkbox" checked={insertAfter} disabled={saving||locked}
         onChange={e=>setInsertAfter(e.target.checked)}/> Dopo selezionato</label>
       <button type="button" disabled={!active.history.past.length||saving||locked}
-        onClick={()=>historyMove('undo')}>↶ Annulla</button>
+        onClick={()=>historyMove('undo')}><AtlasIcon name="undo" size={16}/> Annulla</button>
       <button type="button" disabled={!active.history.future.length||saving||locked}
-        onClick={()=>historyMove('redo')}>↷ Ripristina</button>
+        onClick={()=>historyMove('redo')}><AtlasIcon name="redo" size={16}/> Ripristina</button>
     </div>
     <ClimbingTopoCanvas imageUrl={commonsPhotoSrc(photo.commonsFile,1440)}
       commonsFile={photo.commonsFile} points={points} overlays={overlays}

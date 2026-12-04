@@ -1,3 +1,4 @@
+import { AtlasIcon } from './AtlasIcon';
 import { routeDetailHref } from '../lib/navigation';
 import { alpinePlaceLink } from '../lib/alpinePlaces';
 import { DetailMetrics, DetailSectionHeading } from './DetailPrimitives';
@@ -596,8 +597,8 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
       </div>}
       <DetailMetrics label="Dati principali del percorso" items={[
         { label: 'Distanza', value: units.distance(route.distanceM) },
-        { label: 'Dislivello positivo', value: hasElevation ? units.height(elevation.gainM) : unavailable },
-        { label: 'Dislivello negativo', value: hasElevation ? units.height(elevation.lossM) : unavailable },
+        { label: 'Dislivello positivo', icon: 'elevation-up', value: hasElevation ? units.height(elevation.gainM) : unavailable },
+        { label: 'Dislivello negativo', icon: 'elevation-down', value: hasElevation ? units.height(elevation.lossM) : unavailable },
         { label: 'Tempo stimato', value: formatEstimate(estimate.minutes * 60), title: estimate.caption },
         ...(route.downloads !== undefined ? [{ label: 'Download', value: String(route.downloads) }] : []),
       ]}/>
@@ -622,7 +623,7 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
             {route.stops.slice(0, 7).map((stop) => (
               <a key={stop.slug} href={alpinePlaceLink({kind:stop.kind,slug:stop.slug})}>
                 <strong>{stop.name}</strong>
-                <small>{stop.kind === 'rifugio' ? 'RIFUGIO' : stop.kind === 'bivacco' ? 'BIVACCO' : 'PAESE'} · {stop.relation === 'arrivo' ? 'ZONA ARRIVO' : stop.relation === 'partenza' ? 'ZONA PARTENZA' : 'LUNGO IL TRACCIATO'} ↗</small>
+                <small>{stop.kind === 'rifugio' ? 'RIFUGIO' : stop.kind === 'bivacco' ? 'BIVACCO' : 'PAESE'} · {stop.relation === 'arrivo' ? 'ZONA ARRIVO' : stop.relation === 'partenza' ? 'ZONA PARTENZA' : 'LUNGO IL TRACCIATO'} <AtlasIcon name="arrow-up-right" size={14}/></small>
               </a>
             ))}
           </div>

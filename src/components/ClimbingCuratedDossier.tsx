@@ -1,3 +1,4 @@
+import { AtlasIcon } from './AtlasIcon';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {DetailMetrics,DetailFacts,DetailSectionHeading} from './DetailPrimitives';
 import {DossierTemplate} from '../cimabecco-v1/DossierTemplate';
@@ -89,8 +90,8 @@ function ClimbingRouteRow({row,links,focus,onFocus,done,busy,signedIn,onToggle,o
     onFocusCapture={()=>onFocus(row.id)} onBlurCapture={()=>onFocus(null)}>
     <a href={links.byRecord.get(row.id)?.path||'/falesie/'}>{row.name}</a>
     <div className="cb-climb-route-row-meta cb-row cb-align-center cb-wrap">
-      {row.lengthReportedM!=null&&<span title="Lunghezza dichiarata"><FaIcon name="route" size={13}/>{row.lengthReportedM} m</span>}
-      {row.boltsCountReported!=null&&<span title="Spit dichiarati, non rinvii consigliati"><FaIcon name="bolt" size={13}/>{row.boltsCountReported}</span>}
+      {row.lengthReportedM!=null&&<span title="Lunghezza dichiarata"><AtlasIcon name="ruler" size={13}/>{row.lengthReportedM} m</span>}
+      {row.boltsCountReported!=null&&<span title="Spit dichiarati, non rinvii consigliati"><AtlasIcon name="anchor" size={13}/>{row.boltsCountReported}</span>}
       <Grade value={row.gradeReported} scale={row.gradeSystemReported} displayScale={displayScale}/>
       <CompletionPeople count={people}/>
     </div>
@@ -380,7 +381,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
     :sitePoint??(geoPoints[0]?{lat:geoPoints[0].lat,lng:geoPoints[0].lng}:null);
   const focusedLat=mappedFocus?.lat,focusedLng=mappedFocus?.lng;
   const mapSelection=useMemo(()=>focusedLat!==undefined&&focusedLng!==undefined
-    ?{lat:focusedLat,lng:focusedLng,name:site?.name||selected.name,icon:'△'}:null,
+    ?{lat:focusedLat,lng:focusedLng,name:site?.name||selected.name,icon:'mountain'}:null,
     [focusedLat,focusedLng,site?.name,selected.name]);
   const parent=selected.parentId?byId.get(selected.parentId):null;
   const length=routeLengthSummary(routes);
@@ -544,7 +545,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
               communityValue={reviewedRock!=null?String(reviewedRock):null}/> }]:[]),
           ...(selected.kind==='route'&&selected.gradeReported?[{label:'Grado',value:<Grade value={selected.gradeReported} scale={selected.gradeSystemReported} displayScale={displayScale}/>}]:[]),
           ...(selected.kind==='route'&&selected.lengthReportedM!=null?[{
-            label:'Lunghezza',value:<ClimbingSourceFact fact={lengthFact} unit=" m"
+            label:'Lunghezza',icon:'ruler' as const,value:<ClimbingSourceFact fact={lengthFact} unit=" m"
               communityValue={approvedState?.facts.lengthReportedM!=null?
                 String(approvedState.facts.lengthReportedM):null}/>,
           }]:[]),
@@ -554,7 +555,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
                 String(approvedState.facts.pitchesReported):null}/>,
           }]:[]),
           ...(selected.kind==='route'&&selected.boltsCountReported!=null?[{
-            label:'Spit riportati',value:<ClimbingSourceFact fact={boltCountFact}
+            label:'Spit riportati',icon:'anchor' as const,value:<ClimbingSourceFact fact={boltCountFact}
               communityValue={approvedState?.facts.boltsCountReported!=null?
                 String(approvedState.facts.boltsCountReported):null}
               limit="Non equivale ai rinvii consigliati"/>,
@@ -576,7 +577,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
             value:<ClimbingSourceFact fact={accessFact}
               communityValue={reviewedAccess!=null?String(reviewedAccess):null}
               limit="Non garantisce accesso consentito o percorribile"/> }]:[]),
-          ...(selected.kind!=='route'&&length?[{label:'Lunghezza media',value:length.average+' m ('+length.measured+' vie misurate)'}]:[]),
+          ...(selected.kind!=='route'&&length?[{label:'Lunghezza media',icon:'ruler' as const,value:length.average+' m ('+length.measured+' vie misurate)'}]:[]),
           ...(site&&site.id!==selected.id?[{label:'Falesia',value:<a href={links.byRecord.get(site.id)?.path}>{site.name}</a>}]:[]),
           ...(parent&&parent.id!==site?.id?[{label:'Settore',value:<a href={links.byRecord.get(parent.id)?.path}>{parent.name}</a>}]:[]),
         ]}/>
@@ -592,7 +593,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
         <p>Le informazioni indicate sono state revisionate. Il catalogo sorgente e le versioni precedenti rimangono conservati.</p>
         <dl>{Object.entries(approvedState.facts).filter(([key])=>!['parentId'].includes(key))
           .slice(0,22).map(([key,value])=><div key={key}>
-            <dt>{({'name':'Nome','gradeReported':'Grado','boltsCountReported':'Spit / rinvii',
+            <dt>{({'name':'Nome','gradeReported':'Grado','boltsCountReported':'Spit riportati',
               'latitude':'Latitudine proposta','longitude':'Longitudine proposta',
               'orientation':'Orientamento','rockTypeReported':'Roccia','routeDescription':'Descrizione',
               'routeHeightM':'Altezza (m)','boltingTypeReported':'Chiodatura','exposure':'Sole e ombra',

@@ -1,3 +1,4 @@
+import { AtlasIcon } from '../components/AtlasIcon';
 import type { ReactNode } from 'react';
 import type { ExploreKind } from '../lib/exploreNavigation';
 import { AtlasShell } from './AtlasShell';
@@ -30,7 +31,7 @@ export function DossierPageShell({
     categories={<V1Categories active={category} />}
     floatingNavigation={<V1FloatingNavigation search={search}/>}
     railHeading={backHref ? <a className="cbv1-dossier__back" href={backHref}>
-      <span aria-hidden="true">←</span> {backLabel ?? 'Torna all’indice'}
+      <span aria-hidden="true"><AtlasIcon name="arrow-left" size={14}/></span> {backLabel ?? 'Torna all’indice'}
     </a> : undefined}
     stage={stage}
     stageLabel={stageLabel ?? 'Foto, topo o posizione verificata'}

@@ -91,16 +91,18 @@ html.cb-cimabecco-v1 .cbv1-home .focusPhotoCard {
 .cbv1-home .featuredList{display:grid}
 .cbv1-home .featuredItem{display:grid;grid-template-columns:38px minmax(0,1fr) 22px;gap:11px;align-items:center;text-align:left;padding:17px 0;background:transparent;border-bottom:1px solid #dfe7df;min-width:0}
 .cbv1-home .featuredItem:hover .featuredName{color:var(--accent)}
-.cbv1-home .featuredGlyph{font-size:23px;color:var(--accent);font-weight:600;line-height:1}
+.cbv1-home .featuredGlyph{color:var(--accent)}
+.cbv1-home .featuredCopy{min-width:0}
 .cbv1-home .featuredName{display:block;font:800 clamp(17px,1.28vw,21px)/1.23 var(--head);letter-spacing:-.045em;overflow-wrap:anywhere}
 .cbv1-home .featuredMeta{display:block;margin-top:3px;color:var(--muted);font-size:13px;font-weight:500}
-.cbv1-home .featuredArrow{font-size:20px;align-self:start;padding-top:1px}
+.cbv1-home .featuredArrow{align-self:start;margin-top:3px;justify-self:end}
 .cbv1-home .homeFoot{font-size:14px;line-height:1.65;color:#60796b;margin-top:22px}
 .cbv1-home .homeFoot strong{color:var(--ink)}
 .cbv1-home .homeFoot button{font-size:14px;color:var(--accent);background:none;font-weight:800;padding:0 0 0 5px}
 .cbv1-home .homeSecondary{display:grid;gap:13px;margin:31px 0 0}
  .cbv1-home .editorialLink{background:none;border:0;border-bottom:2px solid var(--ink);font-size:16px;font-weight:830;letter-spacing:-.025em;padding:11px 0 12px;text-align:left}
-.cbv1-home .editorialLink span{font-size:19px}
+.cbv1-home :is(.editorialLink,.focusPhotoCard p) .cb-fa-icon{flex:none}
+.cbv1-home .focusPhotoCard p .cb-fa-icon{vertical-align:-.15em;margin-inline-start:.3em}
 .cbv1-home .editorialLink.muted{color:var(--muted);border-bottom:1px solid var(--line)}
  .cbv1-home .sideFooter{height:56px;gap:14px;padding:0 clamp(26px,3vw,54px);border-top:1px solid var(--line);flex:none}
 .cbv1-home .sideFooter #uiStatus{font-size:11px;color:#718676;line-height:1.25}
@@ -182,6 +184,8 @@ html.cb-cimabecco-v1 .cbv1-unavailable{display:block;color:#afcbbb;padding:9px 0
  html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger{min-height:44px;font-size:12px;padding:0 12px;background:var(--cbv1-green);color:white}
  html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right>.account,html.cb-cimabecco-v1 .cbv1-floating-nav-root .cbv1-floating-divider{display:none}
  html.cb-cimabecco-v1 .megaGroups{grid-template-columns:1fr;gap:25px}
+ /* Leave more of the mobile rail to names, without shrinking their type. */
+ .cbv1-home .featuredItem{grid-template-columns:20px minmax(0,1fr) 18px;gap:8px}
  .cbv1-home #mapTopBar{top:60px;left:10px;right:auto}
  .cbv1-home #mapBottom{bottom:28px;left:10px;right:48px;justify-content:flex-end}
  .cbv1-home #weatherChip{min-width:0;max-width:185px;padding:7px;gap:5px}
