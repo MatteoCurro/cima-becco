@@ -92,10 +92,12 @@ const AlpineExplorePage = lazy(() => import('./components/AlpineExplorePage').th
 const EditorialAdminPage = import.meta.env.VITE_EDITORIAL_ADMIN_ENABLED === 'true'
   ? lazy(() => import('./components/EditorialAdminPage').then(m => ({ default: m.EditorialAdminPage })))
   : null;
+const DossierManagementPage = import.meta.env.VITE_ORG_DOSSIER_MANAGEMENT_ENABLED === 'true'
+  ? lazy(() => import('./components/DossierManagementPage').then(m=>({default:m.DossierManagementPage}))) : null;
 const SiteInsightsPage = lazy(() => import('./components/SiteInsightsPage').then((m) => ({ default: m.SiteInsightsPage })));
 const PublicProfilePage = lazy(() => import('./components/PublicProfilePage').then((m) => ({ default: m.PublicProfilePage })));
 
-type View = 'landing' | 'planner' | 'atlas' | 'explore' | 'passes' | 'lakes' | 'cai' | 'palestre' | 'falesie' | 'ferrate' | 'insights' | 'editorial_admin' | 'public_profile' | 'map' | 'training' | 'account' | 'settings' | InfoPageId;
+type View = 'landing' | 'planner' | 'atlas' | 'explore' | 'passes' | 'lakes' | 'cai' | 'palestre' | 'falesie' | 'ferrate' | 'insights' | 'editorial_admin' | 'dossier_management' | 'public_profile' | 'map' | 'training' | 'account' | 'settings' | InfoPageId;
 
 const INFO_PAGES: ReadonlySet<string> = new Set<InfoPageId>(['privacy', 'terms', 'community', 'data', 'contact']);
 
@@ -117,6 +119,7 @@ function viewFromHash(): View {
   const pathWithoutBase = window.location.pathname.startsWith(base)
     ? '/' + window.location.pathname.slice(base.length).replace(/^\/+/, '').replace(/\/+$/, '')
     : window.location.pathname.replace(/\/+$/, '');
+  if (DossierManagementPage && pathWithoutBase === '/gestione') return 'dossier_management';
   if (EditorialAdminPage && pathWithoutBase === '/amministrazione') return 'editorial_admin';
   if (pathWithoutBase === '/fonti-e-crediti' && (!hash || hash === '#data')) return 'data';
   if(pathWithoutBase==='/comuni' && !hash) return 'atlas';
@@ -220,6 +223,8 @@ export default function App() {
         <Suspense fallback={<div className="map-skeleton" aria-busy="true" />}><GymsPage /></Suspense>
       ) : view === 'cai' ? (
         <Suspense fallback={<div className="map-skeleton" aria-busy="true" />}><CaiOrganizationsPage /></Suspense>
+      ) : view === 'dossier_management' ? (
+        DossierManagementPage && <Suspense fallback={<p role="status">Caricamento…</p>}><DossierManagementPage /></Suspense>
       ) : view === 'editorial_admin' ? (
         EditorialAdminPage ?
           <Suspense fallback={<p role="status">Caricamento…</p>}><EditorialAdminPage /></Suspense> :

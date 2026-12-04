@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useAuthUser } from '../lib/auth';
 import { COMMUNITY_ACCOUNTS_READY } from '../lib/communityAccess';
 import { canonicalClaimScope, readOwnClaim, sendOwnClaim, type ClaimAccess, type ClaimScope, type ClaimStatus } from '../lib/organizationClaimRequest';
+import { DOSSIER_MANAGEMENT_ENABLED } from '../lib/editorialNavigation';
 import { OrganizationDescriptionProposal } from './OrganizationDescriptionProposal';
 import './organizationClaimRequest.css';
 
@@ -17,7 +18,8 @@ export function OrganizationClaimRequest({kind, atlasId}: ClaimScope) {
   if (!COMMUNITY_ACCOUNTS_READY || !user || !canonicalClaimScope({kind,atlasId})) return null;
   const key=user.id + ':' + kind + ':' + atlasId;
   return <><ClaimForAccount key={'claim:'+key} accountId={user.id} kind={kind} atlasId={atlasId} />
-    <OrganizationDescriptionProposal key={'proposal:'+key} accountId={user.id} kind={kind} atlasId={atlasId} /></>;
+    <OrganizationDescriptionProposal key={'proposal:'+key} accountId={user.id} kind={kind} atlasId={atlasId}
+      view={DOSSIER_MANAGEMENT_ENABLED?'launcher':'inline'} /></>;
 }
 
 function ClaimForAccount({kind, atlasId, accountId}: ClaimScope & {accountId: string}) {
