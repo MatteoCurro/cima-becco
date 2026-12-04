@@ -55,6 +55,7 @@ test('accepts one exact GTM with denied ads and sends only unique safe page view
   await page.getByRole('button', { name: 'Accetta statistiche' }).click();
   await expect.poll(() => requests.length).toBe(1);
   expect(requests).toEqual(['https://www.googletagmanager.com/gtm.js?id=GTM-5C2F7XKR']);
+  expect(await page.evaluate(() => window['ga-disable-G-LHCCP439WP'])).toBe(false);
   await expect(page.locator('#cb-statistics-tag-manager')).toHaveAttribute('referrerpolicy', 'no-referrer');
   const rows = await consentOrder(page);
   expect(rows[0]).toMatchObject(['consent', 'default', {
@@ -74,6 +75,7 @@ test('accepts one exact GTM with denied ads and sends only unique safe page view
     history.pushState({}, '', '/palestre/?token=should_never_ship#subject');
     history.pushState({}, '', '/community/tracce/fixture-person/');
   });
+  await expect.poll(() => page.evaluate(() => window['ga-disable-G-LHCCP439WP'])).toBe(true);
   expect(views(await consentOrder(page))).toEqual([
     { event: 'cb_page_view', cb_page_location: LIVE + '/', cb_page_path: '/' },
     { event: 'cb_page_view', cb_page_location: LIVE + '/palestre/', cb_page_path: '/palestre/' },

@@ -6,6 +6,7 @@ export const STATISTICS_CHANGED_EVENT = 'cb:statistics-changed';
 const SCRIPT_ID = 'cb-statistics-tag-manager';
 // Default GA names scoped to Cima Becco's verified stream; not configuration credentials.
 const OWN_GA_COOKIES = new Set(['_ga', '_ga_LHCCP439WP']);
+const GA_DISABLE = 'ga-disable-G-LHCCP439WP';
 const LIVE_HOSTS = new Set(['www.cimabecco.it', 'cimabecco.it']);
 const PUBLIC_ATLAS = new Set([
   'catalogo','cai','palestre','ferrate','falesie','sentieri','rifugi','bivacchi',
@@ -15,7 +16,7 @@ type Choice = 'accepted' | 'declined';
 const buildEnabled = import.meta.env.PROD && import.meta.env.VITE_CIMABECCO_GTM_ENABLED === 'true';
 
 declare global {
-  interface Window { dataLayer?: unknown[] }
+  interface Window { dataLayer?: unknown[]; 'ga-disable-G-LHCCP439WP'?: boolean }
 }
 
 export function statisticsEnabled(location: Pick<Location,'hostname'|'protocol'|'port'> = window.location): boolean {
@@ -70,6 +71,7 @@ function clearOwnAnalyticsCookies() {
 }
 
 function stopOwnedTag() {
+  window[GA_DISABLE] = true;
   lastLocation = null;
   document.getElementById(SCRIPT_ID)?.remove();
   layer = null;
@@ -119,10 +121,16 @@ function trackPublicPage() {
   if (choice !== 'accepted') return;
   const location = publicStatisticsLocation(window.location);
   if (!location) {
+    window[GA_DISABLE] = true;
     lastLocation = null;
     return;
   }
-  if (lastLocation === location.url || (!started && !loadOwnedTag()) || !layer) return;
+  window[GA_DISABLE] = false;
+  if ((!started && !loadOwnedTag()) || !layer) {
+    window[GA_DISABLE] = true;
+    return;
+  }
+  if (lastLocation === location.url) return;
   lastLocation = location.url;
   // Exact contract: sole approved trigger -> GA4 page_view, with automatic
   // history/initial pageviews and non-pageview features disabled in the container.
@@ -132,6 +140,7 @@ function trackPublicPage() {
 export function initStatisticsConsent() {
   if (mounted || !statisticsEnabled()) return;
   mounted = true;
+  window[GA_DISABLE] = true;
   choice = readStoredChoice();
   const notifyNavigation = () => queueMicrotask(trackPublicPage);
   window.addEventListener('popstate', notifyNavigation);
