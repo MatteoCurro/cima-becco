@@ -1,0 +1,326 @@
+{
+  "schemaVersion": "cai-subsection-verification-next-v1",
+  "checkedOn": "2026-12-04",
+  "eligibleForPublication": false,
+  "previousAudit": {
+    "commit": "dc27ce8b88a10dad66b8d1c3d7c514958093a9eb",
+    "path": "docs/data/cai-subsections-brescia-evidence-20261203.json"
+  },
+  "coverage": {
+    "publishedG1": 122,
+    "publishedG2": 38,
+    "subsectionsPublished": 0,
+    "childCodesVerifiedInLot": 0
+  },
+  "rows": [
+    {
+      "name": "Bagolino",
+      "region": "Lombardia",
+      "sourceType": "cai_subsection",
+      "status": "parent_verified_code_missing",
+      "parentName": "BRESCIA",
+      "parentOrganizationId": "org:cai:sezione:9216005",
+      "officialSubsectionCode": null,
+      "eligibleForPublication": false,
+      "evidenceUrls": [
+        "https://organizzazione.cai.it/sez-brescia/chi-siamo/le-sottosezioni/",
+        "https://organizzazione.cai.it/sez-brescia/wp-content/uploads/sites/7/2026/03/Convocazione-Assemblea-Soci-CAIBS-2026_signed.pdf#page=1",
+        "https://organizzazione.cai.it/gr-lombardia/wp-content/uploads/sites/63/2025/11/Bilancio-sociale-2024_REVE.pdf#page=15"
+      ],
+      "review": "La pagina sezionale nomina la sottosezione; la convocazione 2026 conferma l'ordinamento complessivo, non l'identificativo individuale.",
+      "origin": "reconfirmed_from_292"
+    },
+    {
+      "name": "Collebeato",
+      "region": "Lombardia",
+      "sourceType": "cai_subsection",
+      "status": "parent_verified_code_missing",
+      "parentName": "BRESCIA",
+      "parentOrganizationId": "org:cai:sezione:9216005",
+      "officialSubsectionCode": null,
+      "eligibleForPublication": false,
+      "evidenceUrls": [
+        "https://organizzazione.cai.it/sez-brescia/chi-siamo/le-sottosezioni/",
+        "https://organizzazione.cai.it/sez-brescia/wp-content/uploads/sites/7/2026/03/Convocazione-Assemblea-Soci-CAIBS-2026_signed.pdf#page=1",
+        "https://organizzazione.cai.it/gr-lombardia/wp-content/uploads/sites/63/2025/11/Bilancio-sociale-2024_REVE.pdf#page=15"
+      ],
+      "review": "La pagina sezionale nomina la sottosezione; la convocazione 2026 conferma l'ordinamento complessivo, non l'identificativo individuale.",
+      "origin": "reconfirmed_from_292"
+    },
+    {
+      "name": "Manerbio",
+      "region": "Lombardia",
+      "sourceType": "cai_subsection",
+      "status": "parent_verified_code_missing",
+      "parentName": "BRESCIA",
+      "parentOrganizationId": "org:cai:sezione:9216005",
+      "officialSubsectionCode": null,
+      "eligibleForPublication": false,
+      "evidenceUrls": [
+        "https://organizzazione.cai.it/sez-brescia/chi-siamo/le-sottosezioni/",
+        "https://organizzazione.cai.it/sez-brescia/wp-content/uploads/sites/7/2026/03/Convocazione-Assemblea-Soci-CAIBS-2026_signed.pdf#page=1",
+        "https://organizzazione.cai.it/gr-lombardia/wp-content/uploads/sites/63/2025/11/Bilancio-sociale-2024_REVE.pdf#page=15"
+      ],
+      "review": "La pagina sezionale nomina la sottosezione; la convocazione 2026 conferma l'ordinamento complessivo, non l'identificativo individuale.",
+      "origin": "reconfirmed_from_292"
+    },
+    {
+      "name": "Marone",
+      "region": "Lombardia",
+      "sourceType": "cai_subsection",
+      "status": "parent_verified_code_missing",
+      "parentName": "BRESCIA",
+      "parentOrganizationId": "org:cai:sezione:9216005",
+      "officialSubsectionCode": null,
+      "eligibleForPublication": false,
+      "evidenceUrls": [
+        "https://organizzazione.cai.it/sez-brescia/chi-siamo/le-sottosezioni/",
+        "https://organizzazione.cai.it/sez-brescia/wp-content/uploads/sites/7/2026/03/Convocazione-Assemblea-Soci-CAIBS-2026_signed.pdf#page=1",
+        "https://organizzazione.cai.it/gr-lombardia/wp-content/uploads/sites/63/2025/11/Bilancio-sociale-2024_REVE.pdf#page=15"
+      ],
+      "review": "La pagina sezionale nomina la sottosezione; la convocazione 2026 conferma l'ordinamento complessivo, non l'identificativo individuale.",
+      "origin": "reconfirmed_from_292"
+    },
+    {
+      "name": "Nave",
+      "region": "Lombardia",
+      "sourceType": "cai_subsection",
+      "status": "parent_verified_code_missing",
+      "parentName": "BRESCIA",
+      "parentOrganizationId": "org:cai:sezione:9216005",
+      "officialSubsectionCode": null,
+      "eligibleForPublication": false,
+      "evidenceUrls": [
+        "https://organizzazione.cai.it/sez-brescia/chi-siamo/le-sottosezioni/",
+        "https://organizzazione.cai.it/sez-brescia/wp-content/uploads/sites/7/2026/03/Convocazione-Assemblea-Soci-CAIBS-2026_signed.pdf#page=1",
+        "https://organizzazione.cai.it/gr-lombardia/wp-content/uploads/sites/63/2025/11/Bilancio-sociale-2024_REVE.pdf#page=15"
+      ],
+      "review": "La pagina sezionale nomina la sottosezione; la convocazione 2026 conferma l'ordinamento complessivo, non l'identificativo individuale.",
+      "origin": "reconfirmed_from_292"
+    },
+    {
+      "name": "Odolo",
+      "region": "Lombardia",
+      "sourceType": "cai_subsection",
+      "status": "parent_verified_code_missing",
+      "parentName": "BRESCIA",
+      "parentOrganizationId": "org:cai:sezione:9216005",
+      "officialSubsectionCode": null,
+      "eligibleForPublication": false,
+      "evidenceUrls": [
+        "https://organizzazione.cai.it/sez-brescia/chi-siamo/le-sottosezioni/",
+        "https://organizzazione.cai.it/sez-brescia/wp-content/uploads/sites/7/2026/03/Convocazione-Assemblea-Soci-CAIBS-2026_signed.pdf#page=1",
+        "https://organizzazione.cai.it/gr-lombardia/wp-content/uploads/sites/63/2025/11/Bilancio-sociale-2024_REVE.pdf#page=15"
+      ],
+      "review": "La pagina sezionale nomina la sottosezione; la convocazione 2026 conferma l'ordinamento complessivo, non l'identificativo individuale.",
+      "origin": "reconfirmed_from_292"
+    },
+    {
+      "name": "Provaglio d’Iseo",
+      "region": "Lombardia",
+      "sourceType": "cai_subsection",
+      "status": "parent_verified_code_missing",
+      "parentName": "BRESCIA",
+      "parentOrganizationId": "org:cai:sezione:9216005",
+      "officialSubsectionCode": null,
+      "eligibleForPublication": false,
+      "evidenceUrls": [
+        "https://organizzazione.cai.it/sez-brescia/chi-siamo/le-sottosezioni/",
+        "https://organizzazione.cai.it/sez-brescia/wp-content/uploads/sites/7/2026/03/Convocazione-Assemblea-Soci-CAIBS-2026_signed.pdf#page=1",
+        "https://organizzazione.cai.it/gr-lombardia/wp-content/uploads/sites/63/2025/11/Bilancio-sociale-2024_REVE.pdf#page=15"
+      ],
+      "review": "La pagina sezionale nomina la sottosezione; la convocazione 2026 conferma l'ordinamento complessivo, non l'identificativo individuale.",
+      "origin": "reconfirmed_from_292"
+    },
+    {
+      "name": "Santicolo",
+      "region": "Lombardia",
+      "sourceType": "cai_subsection",
+      "status": "parent_verified_code_missing",
+      "parentName": "BRESCIA",
+      "parentOrganizationId": "org:cai:sezione:9216005",
+      "officialSubsectionCode": null,
+      "eligibleForPublication": false,
+      "evidenceUrls": [
+        "https://organizzazione.cai.it/sez-brescia/chi-siamo/le-sottosezioni/",
+        "https://organizzazione.cai.it/sez-brescia/wp-content/uploads/sites/7/2026/03/Convocazione-Assemblea-Soci-CAIBS-2026_signed.pdf#page=1",
+        "https://organizzazione.cai.it/gr-lombardia/wp-content/uploads/sites/63/2025/11/Bilancio-sociale-2024_REVE.pdf#page=15"
+      ],
+      "review": "La pagina sezionale nomina la sottosezione; la convocazione 2026 conferma l'ordinamento complessivo, non l'identificativo individuale.",
+      "origin": "reconfirmed_from_292"
+    },
+    {
+      "name": "Valle Gemini",
+      "region": "Lazio",
+      "sourceType": "cai_subsection",
+      "status": "parent_verified_code_missing",
+      "parentName": "RIETI",
+      "parentOrganizationId": "org:cai:sezione:9232004",
+      "officialSubsectionCode": null,
+      "eligibleForPublication": false,
+      "evidenceUrls": [
+        "https://organizzazione.cai.it/sez-rieti/sottosezioni/",
+        "https://organizzazione.cai.it/sez-rieti/sottosezioni/sottosezione-valle-gemini/",
+        "https://organizzazione.cai.it/sez-rieti/wp-content/uploads/sites/45/2026/01/CAI_RI_programma_attivita_2026_completo.pdf#page=9"
+      ],
+      "review": "Poggio Mirteto è il riferimento territoriale del nome ufficiale; la sede in fondo al sito è della madre.",
+      "origin": "new_explicit_parent_crosscheck"
+    },
+    {
+      "name": "Cima d’Arme",
+      "region": "Lazio",
+      "sourceType": "cai_subsection",
+      "status": "parent_verified_code_missing",
+      "parentName": "RIETI",
+      "parentOrganizationId": "org:cai:sezione:9232004",
+      "officialSubsectionCode": null,
+      "eligibleForPublication": false,
+      "evidenceUrls": [
+        "https://organizzazione.cai.it/sez-rieti/sottosezioni/",
+        "https://organizzazione.cai.it/sez-rieti/sottosezioni/sottosezione-cima-darme-2/",
+        "https://organizzazione.cai.it/sez-rieti/evento/pb-pizzo-camarda-domenica-19-luglio/"
+      ],
+      "review": "Poggio Bustone; il sito della madre distingue la costituzione della sottosezione dalle origini come gruppo.",
+      "origin": "new_explicit_parent_crosscheck"
+    },
+    {
+      "name": "Serre Calabre",
+      "region": "Calabria",
+      "sourceType": "cai_subsection",
+      "status": "parent_verified_code_missing",
+      "parentName": "CATANZARO",
+      "parentOrganizationId": "org:cai:sezione:9244004",
+      "officialSubsectionCode": null,
+      "eligibleForPublication": false,
+      "evidenceUrls": [
+        "https://organizzazione.cai.it/gr-calabria/sezioni-e-sottosezioni/",
+        "https://organizzazione.cai.it/sez-catanzaro/sottosezione-serre-calabre/",
+        "https://organizzazione.cai.it/sez-catanzaro/wp-content/uploads/sites/116/2026/05/Calendario-2026-Sootsezione-Serre-Calabre.pdf#page=1"
+      ],
+      "review": "Serra San Bruno; costituzione attestata il 3 agosto 2024. Il calendario 2026 mostra la stessa madre; non attribuisce rifugi o sentieri.",
+      "origin": "new_explicit_parent_crosscheck"
+    },
+    {
+      "name": "Giffoni Valle Piana",
+      "region": "Campania",
+      "sourceType": "cai_subsection",
+      "status": "parent_verified_code_missing",
+      "parentName": "SALERNO",
+      "parentOrganizationId": "org:cai:sezione:9238003",
+      "officialSubsectionCode": null,
+      "eligibleForPublication": false,
+      "evidenceUrls": [
+        "https://www.caicampania.it/chi-siamo/sottosezioni/",
+        "https://caisalerno.it/blog/page/2/",
+        "https://caisalerno.it/2026/10/04/bando-per-la-mostra-fotografica-la-montagna-educa-a-se-stesso-luomo-40-anni-cai-salerno/"
+      ],
+      "review": "La convocazione 2026 della madre e il gruppo regionale attestano la sottosezione già costituita; non usare la festa 2025 della costituenda come prova unica.",
+      "origin": "new_explicit_parent_crosscheck"
+    }
+  ],
+  "existingSectionReconciliation": [
+    {
+      "name": "ISEO",
+      "organizationId": "org:cai:sezione:9216157",
+      "decision": "retain_current_section_id",
+      "evidenceUrl": "https://organizzazione.cai.it/sez-iseo/",
+      "review": "La homepage istituzionale si definisce sezione, fondazione indicata 2025; esclusa dalle sottosezioni di Brescia nonostante l’elenco non aggiornato."
+    },
+    {
+      "name": "GAVARDO",
+      "organizationId": "org:cai:sezione:9216154",
+      "decision": "retain_current_section_id",
+      "evidenceUrl": "https://organizzazione.cai.it/sez-brescia/wp-content/uploads/sites/7/2025/04/Relazione-di-missione_2023.docx.pdf#page=28",
+      "review": "La relazione della sezione madre documenta l’autonomia da 1 gennaio 2024."
+    },
+    {
+      "name": "VESTONE",
+      "organizationId": "org:cai:sezione:9216155",
+      "decision": "retain_current_section_id",
+      "evidenceUrl": "https://organizzazione.cai.it/sez-brescia/wp-content/uploads/sites/7/2025/04/Relazione-di-missione_2023.docx.pdf#page=28",
+      "review": "La relazione della sezione madre documenta l’autonomia da 1 gennaio 2024."
+    }
+  ],
+  "existingG1InstitutionalContacts": [
+    {
+      "slug": "cai-ovada",
+      "id": "org:cai:sezione:9212068",
+      "role": "office_telephone",
+      "type": "telefono",
+      "value": "0143822578",
+      "sourceId": "cai:sezione:9212068",
+      "sourceUrl": "https://www.caiovada.it/wp-content/uploads/2026/03/REGOLAMENTO-GITE-def-marzo-2026.pdf#page=1",
+      "checkedAt": "2026-12-04"
+    },
+    {
+      "slug": "cai-ovada",
+      "id": "org:cai:sezione:9212068",
+      "role": "institutional_mailbox",
+      "type": "email",
+      "value": "info@caiovada.it",
+      "sourceId": "cai:sezione:9212068",
+      "sourceUrl": "https://www.caiovada.it/wp-content/uploads/2026/03/REGOLAMENTO-GITE-def-marzo-2026.pdf#page=1",
+      "checkedAt": "2026-12-04"
+    },
+    {
+      "slug": "cai-cameri",
+      "id": "org:cai:sezione:9212083",
+      "role": "institutional_mailbox",
+      "type": "email",
+      "value": "info@caicameri.it",
+      "sourceId": "cai:sezione:9212083",
+      "sourceUrl": "https://www.caicameri.it/iscrizioni-2/",
+      "checkedAt": "2026-12-04"
+    },
+    {
+      "slug": "cai-crema",
+      "id": "org:cai:sezione:9216027",
+      "role": "office_telephone",
+      "type": "telefono",
+      "value": "0373203463",
+      "sourceId": "cai:sezione:9216027",
+      "sourceUrl": "https://caicrema.it/contatti-sentieri/",
+      "checkedAt": "2026-12-04"
+    },
+    {
+      "slug": "cai-brescia",
+      "id": "org:cai:sezione:9216005",
+      "role": "institutional_mailbox",
+      "type": "email",
+      "value": "segreteria@caibrescia.it",
+      "sourceId": "cai:sezione:9216005",
+      "sourceUrl": "https://organizzazione.cai.it/sez-brescia/chi-siamo/info-e-contatti/",
+      "checkedAt": "2026-12-04"
+    },
+    {
+      "slug": "cai-bergamo",
+      "id": "org:cai:sezione:9216002",
+      "role": "institutional_mailbox",
+      "type": "email",
+      "value": "segreteria@caibergamo.it",
+      "sourceId": "cai:sezione:9216002",
+      "sourceUrl": "https://www.caibergamo.it/node/159",
+      "checkedAt": "2026-12-04"
+    },
+    {
+      "slug": "cai-vestone",
+      "id": "org:cai:sezione:9216155",
+      "role": "institutional_mailbox",
+      "type": "email",
+      "value": "info@caivestone.it",
+      "sourceId": "cai:sezione:9216155",
+      "sourceUrl": "https://www.caivestone.it/it/contatti/",
+      "checkedAt": "2026-12-04"
+    },
+    {
+      "slug": "cai-catanzaro",
+      "id": "org:cai:sezione:9244004",
+      "role": "institutional_mailbox",
+      "type": "email",
+      "value": "info@caicatanzaro.it",
+      "sourceId": "cai:sezione:9244004",
+      "sourceUrl": "https://organizzazione.cai.it/sez-catanzaro/iscrizioni/",
+      "checkedAt": "2026-12-04"
+    }
+  ]
+}
