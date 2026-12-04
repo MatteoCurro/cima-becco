@@ -1,0 +1,7 @@
+.cb-claim-review { display: grid; gap: .75rem; margin-block: 1.5rem; }
+.cb-claim-review section { min-width: 0; }
+.cb-claim-review article { border-bottom: 1px solid currentColor; padding-block: .6rem; }
+.cb-claim-review form { display: grid; gap: .5rem; justify-items: start; margin-block: .6rem; }
+.cb-claim-review input:not([type=checkbox]), .cb-claim-review select, .cb-claim-review textarea { max-width: 100%; }
+.cb-claim-review button { min-height: 2.75rem; }
+.cb-claim-review__note { white-space: pre-wrap; overflow-wrap: anywhere; }
