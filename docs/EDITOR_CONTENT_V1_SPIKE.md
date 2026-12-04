@@ -1,0 +1,19 @@
+# Nucleo editoriale ricco: prova isolata, non release
+
+## Scelta
+
+[Tiptap OSS](https://www.npmjs.com/package/@tiptap/react) è un candidato per il solo editor: sorgente MIT e [peer dependencies](https://github.com/ueberdosis/tiptap/blob/main/packages/react/package.json) dichiarano React e React DOM ^18. Il repository usa 18.3.1. La [guida React](https://tiptap.dev/docs/editor/getting-started/install/react) documenta Vite, useEditor e immediatelyRender:false. Non servono servizi cloud o collaborazione a pagamento. L'installazione di Tiptap non è stata effettuata: workspace di questo spike in sola lettura. Quindi è compatibilità **dichiarata**, non prova di installazione, bundle o comportamento dell'editor vero.
+
+Valutazione successiva in workspace scrivibile separato: pin allineato tra core/pm/react/estensioni, usare [schema](https://tiptap.dev/docs/editor/core-concepts/schema) ristretto a Document/Text/Paragraph, Heading livelli 2–3, BulletList/OrderedList/ListItem, Bold/Italic, Link e nodo custom mediaRef. Mantenere annulla/ripeti e toolbar semplice; niente immagini da URL o HTML arbitrario. In [Link](https://tiptap.dev/docs/editor/extensions/marks/link), configurare isAllowedUri con lo stesso controllo V1, openOnClick:false e niente autolink non voluto. enableContentCheck aiuta il client, non è autorizzazione né validazione server. Simulare incolla WordPress e media autorizzati; misurare il chunk effettivo lazy dell'editor e verificare che non arrivi al lettore pubblico. Nessuna dipendenza aggiunta nel repository ora.
+
+## Contratto
+
+- Solo nuovi documenti rich text: envelope version:1 e body strutturato. Limiti di 20.000 caratteri in tutto, 800 nodi, gerarchia di liste e limiti per elemento. Unico tipo immagine: mediaRef con mediaId. Non contiene HTML, URL di file utente o permessi. Gli URL di link ammessi sono HTTPS senza credenziali o percorsi root-relative non ambigui (mai //, javascript o data).
+- fromTiptapEditorContent normalizza soltanto le decorazioni note del JSON dell'editor (es. attributi link null/default), poi il documento salvato usa parseEditorContent rigoroso; attributi arbitrari, nodi, liste annidate o versioni diverse sono rifiutati esplicitamente. Compongono testo + formattazione, non programma eseguibile.
+- La vista React pubblica / statica dipende solo dal parser e da React; nessun editor, HTML iniettato o richiesta automatica per risolvere immagini. Un resolver lato sito riconosce l'asset approvato **della scheda corrente**, e l'asset ignoto/inattivo viene omesso. Il renderer rifiuta input non valido. La sua logica controlla forma e link in profondità ma non concede accesso agli asset.
+- La bozza con campi tipizzati rimane distinta dal corpo ricco: es. posti disponibili del corso 0 e ignoti sono diversi; in produzione restano nei campi già tipizzati di bacheca, non nella formattazione del documento. Le revisioni attive a testo semplice non si riscrivono: conservare adattatore e percorso di lettura esistenti, e abilitare V1 solo per nuovi contenuti o upgrade esplicito versionato.
+- Precondizione di rilascio: validazione equivalente sul percorso **di scrittura server**, inclusi limiti di richiesta, tipo/revisione, ambito e media approvato in transazione; nessuna scorciatoia client come sostituto. Questo spike non contiene SQL, RPC, migrazioni, pubblicazione o archiviazione persistente.
+
+## Prova locale
+
+TypeScript strict sui quattro file e una prova React/JSDOM (dati sintetici, nessuna rete): notizia → salva in memoria → preview; corso con posti separati, ignoto ≠ 0; serializza il body, rileggi V1 e renderizza con React statico; evidenza su titolo, lista, link, escape del testo e immagine autorizzata. Respinge HTML come input, nodi con URL o attributi extra, link non ammessi. Il componente EditorContentSpike è il banco di prova del contratto, **non** un WYSIWYG Tiptap attivo e non viene montato. Niente prova Chromium/Tiptap, server, lockfile, CI o deploy.
