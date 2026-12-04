@@ -3,9 +3,11 @@ import { AtlasIcon } from './AtlasIcon';
 import {useEffect,useMemo,useState} from 'react';
 import {AtlasShell, V1Brand, V1FloatingNavigation} from '../cimabecco-v1';
 import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
+import {HomeMapAtmosphere} from './HomeMapAtmosphere';
 import {loadRouteBySlug} from '../lib/routeTiles';
 import {FaIcon, type FaIconName} from './FaIcon';
 import {hasMapboxTiles} from '../map/mountainBasemap';
+import {parseHomeMapWeather,type HomeMapWeather} from '../lib/homeMapWeather';
 import {DATA_BASE} from '../lib/venues';
 import {validHomeEditorialFeed,homeTerritoryForDay,romeDay,
   type HomeEditorialFeed,type HomeEditorialPlace} from '../lib/homeEditorial';
@@ -14,6 +16,8 @@ import type {Route} from '../types';
 import '../cimabecco-v1/theme/theme.scss';
 
 const NO_PLACES:never[]=[];
+const WEATHER_CACHE_MS=9*60_000;
+const weatherCache=new Map<string,{data:HomeMapWeather;stored:number}>();
 const fmt=(n:number)=>n.toLocaleString('it-IT',{maximumFractionDigits:1});
 const href=(raw:string)=>raw.startsWith('http')?raw:'/'+raw.replace(/^\//,'');
 const kinds:{field:'town'|'refuge'|'bivacco'|'summit';label:string;icon:FaIconName}[]=[
@@ -51,8 +55,7 @@ export function HomeV1({routes}:{routes:Route[]}){
  const [terrainAvailable,setTerrainAvailable]=useState(true);
  const [hovered,setHovered]=useState<string|null>(null);
  const [camera,setCamera]=useState<{lat:number;lng:number}|null>(null);
- const [weather,setWeather]=useState<{temp:number;label:string}|null>(null);
- const [weatherError,setWeatherError]=useState(false);
+ const [weatherState,setWeatherState]=useState<{key:string;data:HomeMapWeather|null;error?:boolean}|null>(null);
  const now=useMemo(()=>new Date(),[]);
  const date=romeDay(now);
  useEffect(()=>{
@@ -82,26 +85,54 @@ export function HomeV1({routes}:{routes:Route[]}){
  },[territory?.route.slug,selectedRoute]);
  const focusRoutes=useMemo<Route[]>(()=>focusRoute && (focusRoute.coordinates?.length??0)>1?[focusRoute]:[],[focusRoute]);
  const portrait=focusItems.find(item=>item.cover?.url&&item.lat!=null&&item.lng!=null);
- const roundedCamera=camera?{lat:Math.round(camera.lat*20)/20,lng:Math.round(camera.lng*20)/20}:null;
+ // Match AlpineAtlasMap's simplified raster center when WebGL is unavailable.
+ const fallbackRoutePoint=focusRoutes.find(route=>route.coordinates.length)?.coordinates[0];
+ const weatherCenter=terrainAvailable?camera:focusPoints[0]??(fallbackRoutePoint
+   ?{lat:fallbackRoutePoint[1],lng:fallbackRoutePoint[0]}:{lat:46.62,lng:12.05});
+ const cameraLat=weatherCenter?Math.round(weatherCenter.lat*20)/20:null;
+ const cameraLng=weatherCenter?Math.round(weatherCenter.lng*20)/20:null;
+ const weatherKey=cameraLat!==null&&cameraLng!==null?cameraLat.toFixed(2)+':'+cameraLng.toFixed(2):null;
+ const activeObservation=weatherState?.key===weatherKey?weatherState:null;
+ const weather=activeObservation?.data;
  useEffect(()=>{
-   if(!roundedCamera)return;
-   let active=true;const controller=new AbortController();
-   const timer=setTimeout(()=>{
+   if(!weatherKey||cameraLat===null||cameraLng===null)return;
+   let stopped=false,controller:AbortController|null=null;
+   let timer:number;
+   const refresh=async()=>{
+     const hit=weatherCache.get(weatherKey);
+     const age=hit?Date.now()-hit.stored:Infinity;
+     if(hit&&age<WEATHER_CACHE_MS){
+       setWeatherState({key:weatherKey,data:hit.data});
+       timer=window.setTimeout(refresh,WEATHER_CACHE_MS-age);
+       return;
+     }
+     controller=new AbortController();
      const url='https://api.open-meteo.com/v1/forecast?'+new URLSearchParams({
-       latitude:String(roundedCamera.lat),longitude:String(roundedCamera.lng),
-       current:'temperature_2m,weather_code',timezone:'auto',
+       latitude:String(cameraLat),longitude:String(cameraLng),
+       current:'temperature_2m,weather_code,precipitation,snowfall,is_day',
+       daily:'sunrise,sunset',forecast_days:'1',timezone:'auto',
      });
-     void fetch(url,{signal:controller.signal}).then(response=>response.ok?response.json():null)
-       .then(raw=>{
-         if(!active)return;
-         const temp=Number(raw?.current?.temperature_2m),code=Number(raw?.current?.weather_code);
-         if(!Number.isFinite(temp)){setWeatherError(true);return;}
-         setWeatherError(false);
-         setWeather({temp,label:code>=71?'Neve':code>=51?'Pioggia':code>=45?'Nebbia':code<=3?'Sereno / variabile':'Variabile'});
-       }).catch(()=>{if(active)setWeatherError(true);});
-   },1600);
-   return()=>{active=false;clearTimeout(timer);controller.abort();};
- },[roundedCamera?.lat,roundedCamera?.lng]);
+     try{
+       const response=await fetch(url,{signal:controller.signal});
+       if(!response.ok)throw new Error('Dati meteo non raggiungibili');
+       const data=parseHomeMapWeather(await response.json());
+       if(!data)throw new Error('Condizioni attuali non disponibili');
+       if(stopped)return;
+       if(weatherCache.size>=24&&!weatherCache.has(weatherKey)){
+         const oldest=weatherCache.keys().next().value;
+         if(oldest!==undefined)weatherCache.delete(oldest);
+       }
+       weatherCache.set(weatherKey,{data,stored:Date.now()});
+       setWeatherState({key:weatherKey,data});
+     }catch{
+       if(stopped)return;
+       setWeatherState({key:weatherKey,data:null,error:true});
+     }
+     timer=window.setTimeout(refresh,WEATHER_CACHE_MS);
+   };
+   timer=window.setTimeout(refresh,1600);
+   return()=>{stopped=true;clearTimeout(timer);controller?.abort();};
+ },[cameraLat,cameraLng,weatherKey]);
  const categories=<nav className="sideNav cb-row cb-align-center" aria-label="Navigazione rapida">
        <a className="navBtn active" href="/">Il territorio di oggi</a>
        <a className="navBtn" href="/#rifugi">Atlante</a>
@@ -157,6 +188,7 @@ export function HomeV1({routes}:{routes:Route[]}){
        pitch={pitch3d&&terrainAvailable?61:0} onCameraSettled={setCamera}
        onWebglUnavailable={()=>setTerrainAvailable(false)}
        height="100%" caption={territory?.title||'Atlante delle Dolomiti'}/>
+     {pitch3d&&terrainAvailable&&<HomeMapAtmosphere center={weatherKey} data={weather??null}/>}
      <div id="mapTopBar">
        <div className="mapTopActions"><div className="pillSwitch" role="group" aria-label="Proiezione">
          <button type="button" className={pitch3d&&terrainAvailable?'active':''} aria-pressed={pitch3d&&terrainAvailable}
@@ -172,14 +204,17 @@ export function HomeV1({routes}:{routes:Route[]}){
        <strong>{portrait.name}</strong>
        <p>Apri la scheda del luogo <FaIcon name="arrow-right" size={14}/></p></a>}
      <div id="mapBottom">
-       <div id="weatherChip">
-         <span className="weatherIcon"><AtlasIcon name={weather?.label==='Neve'?'snow':weather?.label==='Pioggia'?'rain':'sun'} size={24}/></span>
+       <div id="weatherChip" title="Condizioni attuali stimate da Open-Meteo al centro della mappa, non una previsione sul percorso.">
+         <span className="weatherIcon"><AtlasIcon name={weather?.mode==='snow'?'snow':weather?.mode==='rain'?'rain':weather?'sun':'info'} size={24}/></span>
          <div className="weatherCopy"><span className="weatherLabel">METEO · CENTRO DELLA CAMERA</span>
            <strong id="weatherValue">{weather?Math.round(weather.temp)+'° · '+weather.label:
-             weatherError?'Servizio non disponibile':'In aggiornamento'}</strong>
-           <span className="weatherSub">{roundedCamera
-             ?roundedCamera.lat.toFixed(2)+'° N, '+roundedCamera.lng.toFixed(2)+'° E'
-             :'Il meteo segue il centro della mappa'}</span>
+             activeObservation?.error?'Servizio non disponibile':'In aggiornamento'}</strong>
+           <span className="weatherSub">
+             {cameraLat!==null&&cameraLng!==null
+               ?cameraLat.toFixed(2)+'° N, '+cameraLng.toFixed(2)+'° E'
+               :'Il meteo segue il centro della mappa'}
+             {weather?.localTime&&<span className="weatherLocalTime">{weather.localTime} locale</span>}
+           </span>
          </div>
        </div>
      </div>
