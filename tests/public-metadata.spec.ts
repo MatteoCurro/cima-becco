@@ -1,0 +1,51 @@
+import { expect, test } from '@playwright/test';
+
+test.skip(process.env.CB_HOME_PREVIEW !== '1', 'uses exact built canonical HTML and the SPA asset bundle');
+
+const examples: Array<[string, RegExp, boolean?]> = [
+  ['/', /Sentieri, trekking e arrampicata/i],
+  ['/route/osm-hiking-1115956/', /Sentiero 624.*GPX/i],
+  ['/ferrate/amicizia-cima-sat/', /Ferrata.*Amicizia/i],
+  ['/palestre/sportler-climbing-center-silea/', /MoveLab.*Silea/i, true],
+  ['/falesie/col-rodella/', /Falesia.*Col Rodella/i, true],
+  ['/comuni/moena/', /Comune.*Moena/i],
+  ['/rifugi/monzoni-taramelli-torquato-cai-921800135/', /Rifugio.*Taramelli/i],
+  ['/sezioni-cai/cai-catania/', /CAI Catania/i],
+];
+
+test('public static titles and share cards survive React hydration', async ({ page }) => {
+  for (const [path, title, noindex] of examples) {
+    await test.step(path, async () => {
+      const rep = await page.goto(path, { waitUntil: 'domcontentloaded' });
+      expect(rep?.ok()).toBe(true);
+      await expect(page.locator('html')).toHaveAttribute('data-cb-design', 'cimabecco-v1');
+      await expect(page.locator('#root > main')).toHaveCount(0); // Generated shell replaced by React.
+      await expect(page).toHaveTitle(title);
+      const current = await page.title();
+      expect(current).toMatch(/Cima Becco/);
+      expect(current).not.toMatch(/Hill\s*GPX/i);
+      await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://www.cimabecco.it'+path);
+      await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', current);
+      await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', current);
+      const description = await page.locator('meta[name=description]').getAttribute('content');
+      expect(description?.length).toBeGreaterThan(15);
+      await expect(page.locator('meta[name="twitter:description"]')).toHaveAttribute('content', description!);
+      if (noindex) await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);
+      else await expect(page.locator('meta[name=robots]')).toHaveCount(0);
+    });
+  }
+});
+test('SPA-only route navigation keeps the public site brand instead of HillGPX', async ({ page }) => {
+  await page.addInitScript(()=>Object.defineProperty(navigator,'share',{
+    configurable:true,value:async (item:ShareData)=>{ sessionStorage.setItem('test:share-payload',JSON.stringify(item)); },
+  }));
+  await page.goto('/');
+  await expect(page.locator('.cb-explore-trigger')).toBeAttached();
+  await page.goto('/#route/osm-hiking-1115956');
+  await expect(page).toHaveTitle(/Sentiero 624.*Cima Becco/i);
+  await expect(page).not.toHaveTitle(/Hill\s*GPX/i);
+  await page.getByRole('button',{name:'Share this route',exact:true}).click();
+  await page.getByRole('dialog',{name:'Share this route'}).getByRole('button',{name:'Share',exact:true}).click();
+  const payload=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('test:share-payload')||'null') as ShareData | null);
+  expect(payload?.text).toMatch(/Sentiero 624.*su Cima Becco/i);
+});

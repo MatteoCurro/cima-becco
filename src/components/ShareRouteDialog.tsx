@@ -28,7 +28,7 @@ export function ShareRouteDialog({ route, gainM, onClose }: ShareRouteDialogProp
       title="Share this route"
       name={route.name}
       stats={`${units.distance(route.distanceM)}${gainM != null ? ` · ${units.height(gainM)} EG` : ''}`}
-      text={`${route.name}: ${units.distance(route.distanceM)}${gainM != null ? `, ${units.height(gainM)} elevation gain` : ''} on HillGPX`}
+      text={`${route.name}: ${units.distance(route.distanceM)}${gainM != null ? `, ${units.height(gainM)} di dislivello` : ''} su Cima Becco`}
       url={routeLink(route.slug, route.source !== 'community')}
       onClose={onClose}
     />

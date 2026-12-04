@@ -123,7 +123,7 @@ export function writeClimbingGymPages({file,site,page,escape,crumbs}) {
   const index = site + '/palestre/';
   page({
     path:'palestre/', title:'Palestre di arrampicata e boulder · Cima Becco',
-    description:'Repertorio in ampliamento delle palestre italiane di arrampicata e boulder.',
+    description:'Cerca le palestre di arrampicata indoor e boulder in Italia per città e disciplina. Le schede raccolgono indirizzi, contatti e orari quando disponibili.',
     noindex:true, jsonLd:{'@context':'https://schema.org','@type':'CollectionPage',name:'Palestre di arrampicata e boulder',url:index},
     body:crumbs([['Palestre',null]]) + '<h1>Palestre di arrampicata e boulder</h1><p>Repertorio in ampliamento.</p>' +
       '<ul class="list">'+gyms.map(e=>'<li><a href="'+index+e.slug+'/">'+escape(e.name)+'</a> · '+escape(e.city)+'</li>').join('')+'</ul>',
@@ -145,7 +145,7 @@ export function writeClimbingGymPages({file,site,page,escape,crumbs}) {
 
     page({
       path:'palestre/'+e.slug+'/', title:e.name+' · '+e.city+' · Cima Becco',
-      description:e.description, noindex:true, image:photo ? new URL(photo.url,site).href : null,
+      description:e.description, seo:{kind:'gym',name:e.name,city:e.city,disciplines:e.disciplines}, noindex:true, image:photo ? new URL(photo.url,site).href : null,
       jsonLd:{'@context':'https://schema.org','@type':'SportsActivityLocation',name:e.name,
         url:index+e.slug+'/',sameAs:e.sources[0],
         address:{'@type':'PostalAddress',streetAddress:e.address,addressLocality:e.city,addressRegion:e.region,addressCountry:'IT'},
