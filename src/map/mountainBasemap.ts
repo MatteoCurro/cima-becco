@@ -157,24 +157,28 @@ export function installMountainBasemap(map: MlMap, preferred: MountainBasemap = 
   setMountainBasemap(map,preferred,provider);
 }
 
-/** Optional Mapbox RGB DEM: only the home opts in. 2D indexes and geo overlays
- * remain available with either tile provider and on unsupported devices. */
+const MOUNTAIN_DEM='cbv1-terrain-dem';
+
+/** Open bare-earth DEM; independent of the selected visual basemap or Mapbox
+ * token. The MapLibre raster-dem decoder must match Terrarium, not RGB Mapbox. */
 export function setMountainTerrain(map:MlMap,enabled:boolean):void {
-  const DEM='cbv1-mapbox-terrain-dem';
-  if(!enabled || !hasMapboxTiles){
+  const removeTerrain=()=>{
     if(map.getTerrain())map.setTerrain(null);
-    return;
-  }
+    if(map.getSource(MOUNTAIN_DEM))map.removeSource(MOUNTAIN_DEM);
+  };
+  if(!enabled){removeTerrain();return;}
+  if(map.getTerrain()?.source===MOUNTAIN_DEM)return;
   try{
-    if(!map.getSource(DEM))map.addSource(DEM,{
+    if(!map.getSource(MOUNTAIN_DEM))map.addSource(MOUNTAIN_DEM,{
       type:'raster-dem',
-      url:'https://api.mapbox.com/v4/mapbox.mapbox-terrain-dem-v1.json?access_token='+encodeURIComponent(MAPBOX_TOKEN),
-      tileSize:512,maxzoom:14,
+      tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
+      encoding:'terrarium',tileSize:256,maxzoom:14,
+      attribution:'Rilievo: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener noreferrer">Mapzen Terrain Tiles / AWS</a> · EU-DEM (UE / Copernicus), SRTM (USGS) · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener noreferrer">Tutti i crediti del rilievo</a>',
     });
-    map.setTerrain({source:DEM,exaggeration:1.17});
+    map.setTerrain({source:MOUNTAIN_DEM,exaggeration:1.32});
   }catch(error){
     console.warn('[terrain] DEM unavailable; continuing with 2D basemap',error);
-    if(map.getTerrain())map.setTerrain(null);
+    removeTerrain();
   }
 }
 

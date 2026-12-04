@@ -47,7 +47,8 @@ export function HomeV1({routes}:{routes:Route[]}){
  const [feed,setFeed]=useState<HomeEditorialFeed|null>(null);
  const [loaded,setLoaded]=useState(false);
  const [focusRoute,setFocusRoute]=useState<Route|null>(null);
- const [pitch3d,setPitch3d]=useState(hasMapboxTiles);
+ const [pitch3d,setPitch3d]=useState(true);
+ const [terrainAvailable,setTerrainAvailable]=useState(true);
  const [hovered,setHovered]=useState<string|null>(null);
  const [camera,setCamera]=useState<{lat:number;lng:number}|null>(null);
  const [weather,setWeather]=useState<{temp:number;label:string}|null>(null);
@@ -153,14 +154,15 @@ export function HomeV1({routes}:{routes:Route[]}){
        fitNaturalPoints maxFitNaturalZoom={13} initialPointZoom={11.5}
        highlightedNaturalSlug={hovered}
        initialBasemap={hasMapboxTiles?'satellite':'topo'}
-       pitch={pitch3d?61:0} onCameraSettled={setCamera}
+       pitch={pitch3d&&terrainAvailable?61:0} onCameraSettled={setCamera}
+       onWebglUnavailable={()=>setTerrainAvailable(false)}
        height="100%" caption={territory?.title||'Atlante delle Dolomiti'}/>
      <div id="mapTopBar">
        <div className="mapTopActions"><div className="pillSwitch" role="group" aria-label="Proiezione">
-         <button type="button" className={pitch3d?'active':''} aria-pressed={pitch3d}
-           disabled={!hasMapboxTiles} title={!hasMapboxTiles?'Configura il token pubblico Mapbox per il rilievo DEM 3D':'Attiva il terreno 3D'}
+         <button type="button" className={pitch3d&&terrainAvailable?'active':''} aria-pressed={pitch3d&&terrainAvailable}
+           disabled={!terrainAvailable} title={terrainAvailable?'Attiva il terreno 3D':'Rilievo 3D non disponibile su questo dispositivo'}
            onClick={()=>setPitch3d(true)}>3D</button>
-         <button type="button" className={!pitch3d?'active':''} aria-pressed={!pitch3d}
+         <button type="button" className={!pitch3d||!terrainAvailable?'active':''} aria-pressed={!pitch3d||!terrainAvailable}
            onClick={()=>setPitch3d(false)}>2D</button>
        </div></div>
      </div>

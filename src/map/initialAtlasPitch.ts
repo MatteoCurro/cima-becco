@@ -4,5 +4,5 @@
 export function initialAtlasPitch(activePitch:number,presentation:'home'|'index'|'detail',
   v1:boolean,reducedMotion:boolean):number {
   return v1 && presentation==='home' && activePitch>0 && !reducedMotion
-    ? 0 : activePitch;
+    ? Math.max(0, activePitch-19) : activePitch;
 }
