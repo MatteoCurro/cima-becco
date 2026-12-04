@@ -1,0 +1,58 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { readFileSync } from 'node:fs';
+import { verifyClimbingGyms, writeClimbingGymPages } from './climbing_gyms_v1.mjs';
+
+const file = new URL('../public/data/atlas/climbing-gyms-v1.json',import.meta.url);
+const fixture = JSON.parse(readFileSync(file,'utf8'));
+
+test('public routes only for reviewed pilot, not for unverified candidates', () => {
+  const pages = [];
+  writeClimbingGymPages({ file, site:'https://example.com', page:x=>pages.push(x),
+    escape:s=>String(s), crumbs:()=>'' });
+  const gyms = verifyClimbingGyms(fixture);
+  assert.ok(gyms.length >= 10);
+  assert.equal(pages.length,gyms.length+1);
+  assert.ok(pages.every(p=>p.noindex));
+  assert.equal(pages.filter(p=>p.jsonLd.geo).length,gyms.filter(g=>g.position).length);
+  const photoPages=pages.filter(p=>p.image);
+  assert.equal(photoPages.length,1);
+  assert.equal(photoPages[0].path,'palestre/salewa-cube-bolzano-sud/');
+  assert.match(photoPages[0].body,/Emilio2005/);
+  assert.match(photoPages[0].body,/creativecommons.org\/licenses\/by-sa\/3.0/);
+  assert.match(pages.find(p=>p.path==='palestre/palaroccia-quarto/').body,/Via Viticella 98, Quarto/);
+});
+
+test('rejects duplicate IDs, unsafe URLs, unsupported media and guessed coordinates', () => {
+  const duplicate = structuredClone(fixture); duplicate.gyms[1].id = duplicate.gyms[0].id;
+  assert.throws(()=>verifyClimbingGyms(duplicate),/duplicato/);
+  const unsafe = structuredClone(fixture); unsafe.gyms[0].sources[0] = 'javascript:alert(1)';
+  assert.throws(()=>verifyClimbingGyms(unsafe),/fonti/);
+  const fake = structuredClone(fixture); fake.gyms[0].position = {lat:45,lng:11};
+  assert.throws(()=>verifyClimbingGyms(fake),/posizione/);
+  const media = structuredClone(fixture); media.gyms[0].media = [{kind:'logo',url:'https://example.com/logo.png'}];
+  assert.throws(()=>verifyClimbingGyms(media),/riuso/);
+});
+
+test('opening hours keep seasonal cases, split shifts, explicit closure and source', () => {
+  const pages=[];
+  writeClimbingGymPages({file,site:'https://example.com',page:x=>pages.push(x),escape:s=>String(s),crumbs:()=>''});
+  assert.match(pages.find(p=>p.path==='palestre/b-side-torino/').body,/Sabato \(ottobre–maggio\): 12:30–19:00/);
+  assert.match(pages.find(p=>p.path==='palestre/double-dyno-cagliari/').body,/Domenica: Chiuso/);
+  assert.doesNotMatch(pages.find(p=>p.path==='palestre/arena-boulder-arco/').body,/Orari di apertura/);
+  const copy=structuredClone(fixture);
+  const gym=copy.gyms.find(x=>x.slug==='double-dyno-cagliari');
+  gym.openingHours.week[0].intervals=[{opens:'09:00',closes:'12:00'},{opens:'14:00',closes:'19:00'}];
+  assert.doesNotThrow(()=>verifyClimbingGyms(copy));
+  gym.openingHours.week[0].intervals[1].opens='11:00';
+  assert.throws(()=>verifyClimbingGyms(copy),/orari/);
+  gym.openingHours.week[0].intervals[1].opens='14:00';
+  gym.openingHours.source='https://example.com/not-the-gym';
+  assert.throws(()=>verifyClimbingGyms(copy),/orari/);
+});
+
+test('explicit split shift is retained on a published draft dossier',()=>{
+  const pages=[];
+  writeClimbingGymPages({file,site:'https://example.com',page:x=>pages.push(x),escape:s=>String(s),crumbs:()=>''});
+  assert.match(pages.find(p=>p.path==='palestre/lacrux-climbing-siderno/').body,/Sabato: 10:00–13:00 · 17:00–20:00/);
+});

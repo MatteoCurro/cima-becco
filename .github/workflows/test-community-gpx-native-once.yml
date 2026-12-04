@@ -1,0 +1,89 @@
+name: One-shot private GPX on isolated GoTrue/PostgREST
+on:
+  push:
+    branches: ['test/community-gpx-postgrest-once']
+    paths: ['.github/workflows/test-community-gpx-native-once.yml']
+permissions:
+  contents: read
+jobs:
+  verify-private-gpx:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 17
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Static preflight and pinned input validation
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 6b1c9f65c7844392da618e601b6c8b58b924cf55
+          test "$(git rev-parse HEAD^2)" = 75c2513a37a6cb4d2bfb0a81196a30ad8874ec33
+          node --check tests/fixtures/community-gpx/native-ci.mjs
+      - name: Start isolated Auth/REST; seed synthetic users
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/cima-gpx-native-once"
+          mkdir -p "$stage"
+          npx --yes supabase@2.98.2 init --workdir "$stage"
+          python - "$stage/supabase/config.toml" <<'PY'
+          import sys
+          from pathlib import Path
+          file=Path(sys.argv[1])
+          original=file.read_text()
+          lines=original.splitlines()
+          assert lines[0:20] and sum(line.startswith('project_id = ') for line in lines)==1
+          original='\n'.join('project_id = "cima-gpx-native-once"' if line.startswith('project_id = ') else line for line in lines)+'\n'
+          before,email=original.split('[auth.email]',1)
+          section,after=email.split('\n[',1)
+          assert 'enable_confirmations = ' in section
+          value=before+'[auth.email]'+section.replace('enable_confirmations = false','enable_confirmations = true')+'\n['+after
+          for n in (54320,54321,54322):
+              value=value.replace(f' = {n}\n',f' = {n+1000}\n')
+          assert 'port = 55321' in value
+          file.write_text(value)
+          PY
+          dest="$stage/supabase/migrations"
+          mkdir -p "$dest"
+          cp tests/fixtures/community-gpx/native-admin-bootstrap.sql "$dest/20261203210559_cima_admin_directory_ci.sql"
+          for name in 20261203210600_cima_org_access_v1 20261203210700_cima_cms_editorial_v1 20261203210701_cima_cms_media_v1 20261203210800_cima_gpx_private_intake_v1 20261204153400_cima_gpx_withdraw_pending_private_v1; do
+            cp "supabase/migrations/$name.sql" "$dest/"
+          done
+          npx --yes supabase@2.98.2 start --workdir "$stage" -x realtime,storage-api,imgproxy,studio,mailpit,postgres-meta,edge-runtime,logflare,vector,supavisor >"$RUNNER_TEMP/gpx-start.log" 2>&1 || { tail -n 25 "$RUNNER_TEMP/gpx-start.log"; exit 1; }
+          chmod 700 "$stage"
+          npx --yes supabase@2.98.2 status --workdir "$stage" -o env > "$stage/local.env"
+          . "$stage/local.env"
+          test "$API_URL" = 'http://127.0.0.1:55321'
+          export GPX_NATIVE_FIXTURE="$RUNNER_TEMP/cima-gpx-identities.json" GPX_NATIVE_ANON_KEY="$ANON_KEY" GPX_NATIVE_SERVICE_KEY="$SERVICE_ROLE_KEY" GPX_NATIVE_DB=supabase_db_cima-gpx-native-once
+          echo "::add-mask::$ANON_KEY"
+          echo "::add-mask::$SERVICE_ROLE_KEY"
+          node tests/fixtures/community-gpx/native-ci.mjs --seed
+          echo "GPX_NATIVE_ANON_KEY=$ANON_KEY" >> "$GITHUB_ENV"
+      - name: Build exact GPX candidate with loopback URL
+        env:
+          VITE_SITE_URL: 'http://127.0.0.1:5487'
+          VITE_SUPABASE_URL: 'http://127.0.0.1:55321'
+          VITE_COMMUNITY_ACCOUNTS_ENABLED: 'true'
+          VITE_COMMUNITY_GPX_ENABLED: 'true'
+          VITE_COMMUNITY_ARCHIVE_ENABLED: 'false'
+        run: VITE_SUPABASE_KEY="$GPX_NATIVE_ANON_KEY" node_modules/.bin/vite build
+      - name: Verify native GoTrue and PostgREST from Chromium
+        run: |
+          set -euo pipefail
+          node_modules/.bin/vite preview --host 127.0.0.1 --port 5487 --strictPort > "$RUNNER_TEMP/gpx-preview.log" 2>&1 &
+          preview=$!
+          trap 'kill "$preview" 2>/dev/null || true' EXIT
+          for n in {1..20}; do curl -fsS http://127.0.0.1:5487/ >/dev/null 2>&1 && break; sleep .4; done
+          curl -fsS http://127.0.0.1:5487/ >/dev/null
+          docker run --rm --network host --ipc=host -v "$GITHUB_WORKSPACE:/repo:ro" -w /repo             -v "$RUNNER_TEMP/cima-gpx-identities.json:/tmp/gpx-identities.json:ro"             -e GPX_NATIVE_FIXTURE=/tmp/gpx-identities.json -e GPX_NATIVE_ANON_KEY             mcr.microsoft.com/playwright:v1.63.0-noble node tests/fixtures/community-gpx/native-ci.mjs
+      - name: Remove disposable database and synthetic credentials
+        if: always()
+        run: |
+          trap 'rm -f "$RUNNER_TEMP/cima-gpx-identities.json" "$RUNNER_TEMP/cima-gpx-native-once/local.env"' EXIT
+          if [ -f "$RUNNER_TEMP/cima-gpx-native-once/supabase/config.toml" ]; then
+            npx --yes supabase@2.98.2 stop --no-backup --workdir "$RUNNER_TEMP/cima-gpx-native-once"
+          fi
