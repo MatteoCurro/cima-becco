@@ -10,18 +10,27 @@ import { chromium } from 'playwright';
 const api='http://127.0.0.1:54321';
 const site='http://127.0.0.1:38007';
 const fixture=process.env.CMS_FIXTURE_FILE;
+const seed=process.argv.includes('--seed');
+const checkOnly=process.argv.includes('--check-env');
+const service=process.env.CMS_LOCAL_SERVICE_KEY;
 const anonKey=process.env.CMS_LOCAL_ANON_KEY;
 const roles=['admin','normal','manager'];
 const target='it-gym-0099';
-assert(fixture && anonKey, 'Local fixture path and local public key required');
+assert(fixture && path.isAbsolute(fixture), 'Required: absolute CMS_FIXTURE_FILE');
+assert(anonKey, 'Required: CMS_LOCAL_ANON_KEY');
+if(seed) assert(service, 'Required in seed only: CMS_LOCAL_SERVICE_KEY');
+else assert(!service, 'Forbidden in Chromium: CMS_LOCAL_SERVICE_KEY');
+if(checkOnly) {
+ console.log(seed ? 'PASS env: local fixture + anon + service (seed), no request'
+  : 'PASS env: local fixture + anon only (Chromium), no request');
+ process.exit(0);
+}
 const rpcUrl=name=>api+'/rest/v1/rpc/'+name;
 const rpc=(name,key,data)=>fetch(rpcUrl(name),{method:'POST',
   headers:{apikey:anonKey,authorization:'Bearer '+(key??anonKey),'content-type':'application/json'},
   body:JSON.stringify(data)});
 
-if(process.argv[2]==='--seed'){
- const service=process.env.CMS_LOCAL_SERVICE_KEY;
- assert(service,'Local service role key required for disposable fixtures');
+if(seed){
  const accounts={};
  for(const role of roles){
   const email=role+'-editorial@example.test';
@@ -29,7 +38,7 @@ if(process.argv[2]==='--seed'){
   const res=await fetch(api+'/auth/v1/admin/users',{method:'POST',
     headers:{apikey:service,authorization:'Bearer '+service,'content-type':'application/json'},
     body:JSON.stringify({email,password,email_confirm:true,user_metadata:{username:role+'-editorial'}})});
-  assert.equal(res.status,200,'Local GoTrue seed failed for '+role);
+  assert([200,201].includes(res.status),'Local GoTrue seed failed for '+role+' ('+res.status+')');
   const {id}=await res.json();
   assert.match(id,/^[a-f0-9-]{36}$/);
   accounts[role]={id,email,password};
@@ -45,7 +54,6 @@ if(process.argv[2]==='--seed'){
  await writeFile(fixture,JSON.stringify(accounts),{mode:0o600});
  console.log('PASS GoTrue created and verified disposable users; scoped manager distinct from site admin');
 } else {
- assert(!process.env.CMS_LOCAL_SERVICE_KEY,'Privileged key may not be supplied to Chromium test');
  const accounts=JSON.parse(await readFile(fixture,'utf8'));
  const base=path.resolve('dist');
  const server=createServer(async(req,res)=>{

@@ -16,6 +16,16 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - name: Check seed, build and Chromium environments offline before pulling Supabase
+        shell: bash
+        run: |
+          set -euo pipefail
+          fixture=tests/fixtures/editorial-admin-supabase-ci.mjs
+          node --check "$fixture"
+          export CMS_FIXTURE_FILE=/tmp/editorial-check-only.json CMS_LOCAL_ANON_KEY=local-anon-placeholder
+          CMS_LOCAL_SERVICE_KEY=local-service-placeholder node "$fixture" --seed --check-env
+          env -u CMS_LOCAL_SERVICE_KEY node "$fixture" --check-env
+          VITE_SUPABASE_KEY="$CMS_LOCAL_ANON_KEY" node -e 'if(process.env.VITE_SUPABASE_KEY!==process.env.CMS_LOCAL_ANON_KEY) process.exit(1)'
       - name: Start only local Auth and REST using the three candidate migrations
         shell: bash
         run: |
@@ -34,11 +44,12 @@ jobs:
           test "$API_URL" = 'http://127.0.0.1:54321'
           test -n "${ANON_KEY:-}"
           test -n "${SERVICE_ROLE_KEY:-}"
-          export CMS_PUBLIC_KEY="$ANON_KEY"
+          export CMS_LOCAL_ANON_KEY="$ANON_KEY"
           export CMS_LOCAL_SERVICE_KEY="$SERVICE_ROLE_KEY"
           export CMS_FIXTURE_FILE="$RUNNER_TEMP/editorial-fixture.json"
+          node tests/fixtures/editorial-admin-supabase-ci.mjs --seed --check-env
           node tests/fixtures/editorial-admin-supabase-ci.mjs --seed
-          echo "CMS_PUBLIC_KEY=$ANON_KEY" >> "$GITHUB_ENV"
+          echo "CMS_LOCAL_ANON_KEY=$ANON_KEY" >> "$GITHUB_ENV"
       - name: Build exact app with local-only Auth (production switches untouched)
         env:
           SITE_URL: 'https://www.cimabecco.it'
@@ -46,16 +57,17 @@ jobs:
           VITE_EDITORIAL_ADMIN_ENABLED: 'true'
           VITE_COMMUNITY_ACCOUNTS_ENABLED: 'true'
           VITE_SUPABASE_URL: 'http://127.0.0.1:54321'
-        run: VITE_SUPABASE_KEY="$CMS_PUBLIC_KEY" npm run build
+        run: VITE_SUPABASE_KEY="$CMS_LOCAL_ANON_KEY" npm run build
       - name: Verify genuine password login, RPC privileges and revision lifecycle in Chromium
         shell: bash
         run: |
           set -euo pipefail
+          CMS_FIXTURE_FILE="$RUNNER_TEMP/editorial-fixture.json" node tests/fixtures/editorial-admin-supabase-ci.mjs --check-env
           docker run --rm --network host --ipc=host \
             -v "$GITHUB_WORKSPACE:/repo:ro" -w /repo \
             -v "$RUNNER_TEMP/editorial-fixture.json:/tmp/editorial-fixture.json:ro" \
             -e CMS_FIXTURE_FILE=/tmp/editorial-fixture.json \
-            -e CMS_PUBLIC_KEY="$CMS_PUBLIC_KEY" \
+            -e CMS_LOCAL_ANON_KEY="$CMS_LOCAL_ANON_KEY" \
             mcr.microsoft.com/playwright:v1.63.0-noble \
             node tests/fixtures/editorial-admin-supabase-ci.mjs
       - name: Remove disposable database and fixtures
