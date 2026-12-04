@@ -17010,9 +17010,9 @@
       "boardLinks": [
         {
           "kind": "activities",
-          "name": "Attività e programmi sezionali",
-          "url": "https://caipordenone.it/centenario-cai-pordenone/attivita-escursionistica-ed-alpinistica/",
-          "checkedAt": "2026-11-29T10:58:34+00:00",
+          "name": "Programma escursioni sezionali",
+          "url": "https://caipordenone.it/attivita/escursionismo/programma-escursioni-sezionali-2026/",
+          "checkedAt": "2026-12-04T04:21:00+00:00",
           "type": "official_section_board",
           "itemsImported": false
         },
@@ -21709,17 +21709,17 @@
       "boardLinks": [
         {
           "kind": "activities",
-          "name": "Attività e programmi sezionali",
-          "url": "https://www.caiascoli.it/commissione-escursionismo/",
-          "checkedAt": "2026-11-29T23:22:55+00:00",
+          "name": "Programma delle attività sezionali",
+          "url": "https://www.caiascoli.it/programma-2026/",
+          "checkedAt": "2026-12-04T04:21:00+00:00",
           "type": "official_section_board",
           "itemsImported": false
         },
         {
           "kind": "news",
           "name": "Notizie della sezione",
-          "url": "https://www.caiascoli.it/notizie-sul-rifugio/",
-          "checkedAt": "2026-11-29T23:22:55+00:00",
+          "url": "https://www.caiascoli.it/category/la-sezione/",
+          "checkedAt": "2026-12-04T04:21:00+00:00",
           "type": "official_section_board",
           "itemsImported": false
         }
@@ -24138,9 +24138,9 @@
       "boardLinks": [
         {
           "kind": "activities",
-          "name": "Attività e programmi sezionali",
-          "url": "https://www.caiteramo.it/le-nostre-attivita/escursionismo/",
-          "checkedAt": "2026-11-29T10:57:45+00:00",
+          "name": "Calendario attività ed escursioni",
+          "url": "https://www.caiteramo.it/calendario-attivita/",
+          "checkedAt": "2026-12-04T04:21:00+00:00",
           "type": "official_section_board",
           "itemsImported": false
         },
@@ -24154,9 +24154,9 @@
         },
         {
           "kind": "news",
-          "name": "Notizie della sezione",
-          "url": "https://www.caiteramo.it/tutte-le-attivita/",
-          "checkedAt": "2026-11-29T10:57:45+00:00",
+          "name": "Comunicati della sezione",
+          "url": "https://www.caiteramo.it/category/comunicati-stampa/",
+          "checkedAt": "2026-12-04T04:21:00+00:00",
           "type": "official_section_board",
           "itemsImported": false
         }
