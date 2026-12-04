@@ -45,6 +45,12 @@ export async function pageTargets(kind:OrganizationKind, term:string, page:numbe
   if(term.trim())query=query.ilike('display_name','%'+term.trim().replace(/[\\%_]/g,'\\$&')+'%');
   return take<Target[]>(await query.order('display_name').order('atlas_id').range(page*30,page*30+29));
 }
+export async function getEditorialTarget(kind:OrganizationKind,atlasId:string,signal:AbortSignal) {
+  const result=await supabase.from('cima_org_targets').select('kind,atlas_id,display_name,slug,active')
+    .eq('kind',kind).eq('atlas_id',atlasId).eq('active',true).abortSignal(signal).maybeSingle();
+  const target=take<Target|null>(result);
+  return target?.active===true&&target.kind===kind&&target.atlas_id===atlasId ? target : null;
+}
 export async function getEntry(target:Target) {
   return take<Entry[]>(await supabase.rpc('cima_cms_get_entry',{p_kind:target.kind,p_atlas_id:target.atlas_id}))[0]??null;
 }

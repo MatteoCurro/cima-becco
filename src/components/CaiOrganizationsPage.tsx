@@ -1,3 +1,4 @@
+import { ContextualEditorialAdminLink } from './ContextualEditorialAdminLink';
 import { lazy, Suspense } from 'react';
 import { usePublishedDescription } from '../lib/descriptionPublication';
 import { AtlasIcon } from './AtlasIcon';
@@ -210,6 +211,7 @@ function ProfileV1({ organization }: { organization: CaiOrganization }) {
       <div className="cbv1-org__links">{links.map(link =>
         <a key={link.url + link.name} href={link.url} rel="noopener noreferrer" target="_blank">{link.name} <AtlasIcon name="arrow-up-right" size={14}/></a>)}</div>
       <p>La data di una notizia non certifica l'apertura delle iscrizioni o lo svolgimento di un evento.</p>
+      {PANEL_ENABLED && <ContextualEditorialAdminLink kind="cai" atlasId={organization.organizationId} />}
       {OrganizationClaimRequest && <Suspense fallback={null}><OrganizationClaimRequest kind="cai" atlasId={organization.organizationId}/></Suspense>}
     </>}
   />;
@@ -273,7 +275,8 @@ function Profile({ organization }: { organization: CaiOrganization }) {
       <p>{organization.description}</p>
       {organization.history && <p>{organization.history}</p>}
     </section>}
-    {OrganizationClaimRequest && <Suspense fallback={null}><OrganizationClaimRequest kind="cai" atlasId={organization.organizationId}/></Suspense>}
+    {PANEL_ENABLED && <ContextualEditorialAdminLink kind="cai" atlasId={organization.organizationId} />}
+      {OrganizationClaimRequest && <Suspense fallback={null}><OrganizationClaimRequest kind="cai" atlasId={organization.organizationId}/></Suspense>}
     <Board organization={organization}/>
     {photographs.length > 0 && <section className="cb-detail-group cb-location-section">
       <DetailSectionHeading kicker="ARCHIVIO VISIVO" title="FOTOGRAFIE DOCUMENTATE."/>

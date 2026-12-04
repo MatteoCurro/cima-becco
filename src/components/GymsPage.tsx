@@ -1,3 +1,4 @@
+import { ContextualEditorialAdminLink } from './ContextualEditorialAdminLink';
 import { lazy, Suspense } from 'react';
 import { usePublishedDescription } from '../lib/descriptionPublication';
 import { useEffect, useMemo, useState } from 'react';
@@ -121,7 +122,7 @@ function GymDossier({ gym, presentation, galleryLoading, galleryUnavailable }: {
     </div>}
   </div>;
   return <OrganizationTemplate
-    kind="gym" title={gym.name} summary={<><span className="cbv1-gym__location">{gym.city}, {gym.region}</span><p>{publishedDescription ?? gym.description}</p>{OrganizationClaimRequest && <Suspense fallback={null}><OrganizationClaimRequest kind="gym" atlasId={gym.id}/></Suspense>}</>}
+    kind="gym" title={gym.name} summary={<><span className="cbv1-gym__location">{gym.city}, {gym.region}</span><p>{publishedDescription ?? gym.description}</p>{PANEL_ENABLED && <ContextualEditorialAdminLink kind="gym" atlasId={gym.id} />}{OrganizationClaimRequest && <Suspense fallback={null}><OrganizationClaimRequest kind="gym" atlasId={gym.id}/></Suspense>}</>}
     logo={logo && !logoFailed && <img className="cbv1-org__logo" src={mediaUrl(logo)} alt={'Logo di ' + gym.name} decoding="async" onError={() => setLogoFailed(true)} />}
     actions={official && <div className="cbv1-gym__actions"><a href={official} rel="noopener noreferrer">Sito ufficiale <ExternalLinkIcon size={16}/></a></div>}
     mediaStage={stage || <div className="cbv1-org__stage-fallback cbv1-gym-stage--empty">

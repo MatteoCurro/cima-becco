@@ -3,28 +3,67 @@ import { OrganizationGalleryPanel } from './OrganizationGalleryPanel';
 import { OrganizationDescriptionReview } from './OrganizationDescriptionReview';
 import { OrganizationClaimReview } from './OrganizationClaimReview';
 import { DescriptionPublicationControls } from './DescriptionPublicationControls';
-import { adapters, differences, fieldDefinitions, getEntry, listRevisions, pageTargets, restoreRevision, saveRevision, type EditorialContent, type Entry, type Revision, targetKey, type OrganizationKind, type Target } from '../lib/editorialCms';
+import { adapters, differences, fieldDefinitions, getEditorialTarget, getEntry, listRevisions, pageTargets, restoreRevision, saveRevision, type EditorialContent, type Entry, type Revision, targetKey, type OrganizationKind, type Target } from '../lib/editorialCms';
+import { editorialAdminHref, editorialDossierHref, readEditorialDestination, type EditorialDestination } from '../lib/editorialNavigation';
+
+type RequestedView = { destination: EditorialDestination; selectedFromList?:Target };
+type TargetLookup = { request:RequestedView; target:Target|null };
 
 export function OrganizationEditorialCms() {
-  const [kind,setKind]=useState<OrganizationKind>('cai');
+  // This component only mounts after EditorialAdminPage has verified the server gate.
+  const [requested,setRequested]=useState<RequestedView>(()=>({destination:readEditorialDestination(window.location.search)}));
+  const [kind,setKind]=useState<OrganizationKind>(()=>requested.destination.mode==='target'?requested.destination.scope.kind:'cai');
   const [text,setText]=useState('');
   const [filter,setFilter]=useState('');
   const [page,setPage]=useState(0);
   const [targets,setTargets]=useState<Target[]|null>(null);
-  const [selected,setSelected]=useState<Target|null>(null);
+  const [lookup,setLookup]=useState<TargetLookup|null>(null);
+  const destination=requested.destination;
+  const inCatalog=destination.mode==='catalog';
+  const selected=requested.selectedFromList??(lookup?.request===requested?lookup.target:null);
+  useEffect(()=>{
+    const onPopState=()=>setRequested({destination:readEditorialDestination(window.location.search)});
+    window.addEventListener('popstate',onPopState);
+    return()=>window.removeEventListener('popstate',onPopState);
+  },[]);
+  useEffect(()=>{
+    if(destination.mode!=='target'||requested.selectedFromList)return;
+    const c=new AbortController();
+    const {kind,atlasId}=destination.scope;
+    void getEditorialTarget(kind,atlasId,c.signal).then(target=>{
+      if(!c.signal.aborted)setLookup({request:requested,target});
+    }).catch(()=>{if(!c.signal.aborted)setLookup({request:requested,target:null});});
+    return()=>c.abort();
+  },[destination,requested]);
+  function navigate(target?:Target) {
+    const scope=target?{kind:target.kind,atlasId:target.atlas_id}:undefined;
+    const href=editorialAdminHref(scope);
+    const url=new URL(href,window.location.origin);
+    if(url.pathname!==window.location.pathname||url.search!==window.location.search)
+      window.history.pushState(null,'',href);
+    const next=readEditorialDestination(url.search);
+    setRequested({destination:next,selectedFromList:next.mode==='target'&&target?.active?target:undefined});
+  }
   const [error,setError]=useState(false);
   const [retry,setRetry]=useState(0);
   useEffect(()=>{
+    if(!inCatalog)return;
     let current=true;
     pageTargets(kind,filter,page).then(data=>{if(current)setTargets(data);}).catch(()=>{if(current)setError(true);});
     return()=>{current=false;};
-  },[kind,filter,page,retry]);
+  },[kind,filter,page,retry,inCatalog]);
   function browse(next:number,query=filter){setTargets(null);setError(false);setPage(next);setFilter(query);}
   return <section aria-labelledby="editorial-cms-title">
     <h2 id="editorial-cms-title">Contenuti dell’Atlante</h2>
     <p>Le revisioni dei testi restano nel CMS. Le modifiche salvate alle foto delle palestre cambiano invece la presentazione pubblica.</p>
     {selected
-    ? <Editor key={targetKey(selected.kind,selected.atlas_id)} target={selected} close={()=>setSelected(null)} />
+    ? <Editor key={targetKey(selected.kind,selected.atlas_id)} target={selected} close={()=>navigate()} />
+    : !inCatalog ? <div>
+      {destination.mode==='target'&&lookup?.request!==requested
+        ? <p role="status">Apertura della scheda…</p>
+        : <p role="status">Questa scheda non è disponibile nell’anagrafica editoriale.</p>}
+      <button type="button" onClick={()=>navigate()}>Torna all’elenco</button>
+    </div>
     : <>
       <form onSubmit={e=>{e.preventDefault();browse(0,text.trim());setRetry(n=>n+1);}}>
         <label>Tipo di scheda <select value={kind} onChange={e=>{setKind(e.target.value==='gym'?'gym':'cai');setText('');browse(0,'');}}>
@@ -36,7 +75,7 @@ export function OrganizationEditorialCms() {
       {error ? <p role="alert">Anagrafica editoriale non disponibile.</p> : targets===null ? <p role="status">Caricamento…</p> : <>
         {!targets.length && <p>Nessuna scheda trovata.</p>}
         <ul className="cb-org-admin__cards">{targets.map(target=><li key={targetKey(target.kind,target.atlas_id)}>
-          <button onClick={()=>setSelected(target)}>{target.display_name}</button>
+          <button onClick={()=>navigate(target)}>{target.display_name}</button>
         </li>)}</ul>
         <nav aria-label="Pagine del catalogo editoriale">
           {page>0 && <button onClick={()=>browse(page-1)}>Pagina precedente</button>}
@@ -79,10 +118,12 @@ function Editor({target,close}:{target:Target;close:()=>void}) {
     } catch (error) {setMessage(error instanceof Error ? error.message : 'Operazione non riuscita.');}
     finally {setPending(false);}
   }
+  const publicHref=editorialDossierHref(target);
   const diff=chosen?differences(target.kind,entry?.content??{},chosen.content):[];
   return <article>
     <button type="button" disabled={pending} onClick={close}>{dirty?'Torna all’elenco senza salvare l’ultima modifica':'Torna all’elenco'}</button>
     <h3>{target.display_name}</h3>
+    {publicHref&&!dirty&&!pending&&<a href={publicHref}>Visualizza scheda</a>}
     {message && <p role="status">{message}</p>}
     {entry!==undefined && <>
       <p>{entry ? 'Revisione corrente: '+entry.revision_no : 'Nessuna revisione editoriale. I campi vuoti non rappresentano la scheda pubblica.'}</p>
