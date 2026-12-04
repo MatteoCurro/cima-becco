@@ -210,6 +210,13 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
     const original=await pose();
     expect(original).toMatchObject({pitch:60,bearing:0,terrain:true});
     await expect.poll(async()=> (await pose())?.elevation).toBeGreaterThan(500);
+    const credits=home.locator('.maplibregl-ctrl-attrib');
+    const info=credits.locator('summary');
+    await expect(info).toBeVisible();
+    await expect(credits).not.toHaveAttribute('open','');
+    await info.click();
+    await expect(credits.getByRole('link',{name:'Mapzen Terrain Tiles / AWS'})).toBeVisible();
+    await info.click();
     await home.getByRole('button',{name:'2D',exact:true}).click();
     await expect.poll(pose).toMatchObject({pitch:0,bearing:0,terrain:false});
     await home.getByRole('button',{name:'3D',exact:true}).click();

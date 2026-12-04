@@ -263,6 +263,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
     if(!container.current||mapRef.current)return;
     const rasterFallback=()=>{setWebglFailed(true);webglUnavailableRef.current?.();};
     let hoverFrame=0;
+    let compactCreditsObserver:MutationObserver|undefined;
     let lastNaturalHoverSlug:string|null=null;
     let map:MapLibreMap;
     try {
@@ -306,6 +307,25 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
     map.on('load',()=>{
       if(mapRef.current!==map)return;
       installMountainBasemap(map,initialBasemap,initialProvider);
+      // Keep native MapLibre attribution fully available without covering the
+      // weather and editorial card on the narrow home map. Only set the
+      // initial state; after this the visible info control is user-controlled.
+      if(presentation==='home'&&window.matchMedia('(max-width: 700px)').matches){
+        const collapseInitialCredits=()=>{
+          const toggle=map.getContainer().querySelector<HTMLElement>(
+            '.maplibregl-ctrl-attrib.maplibregl-compact-show > summary',
+          );
+          if(!toggle)return false;
+          compactCreditsObserver?.disconnect();
+          toggle.click();
+          return true;
+        };
+        const credits=map.getContainer().querySelector('.maplibregl-ctrl-attrib');
+        if(credits&&!collapseInitialCredits()){
+          compactCreditsObserver=new MutationObserver(collapseInitialCredits);
+          compactCreditsObserver.observe(credits,{attributes:true,attributeFilter:['class']});
+        }
+      }
       // Read-only QA metadata: whether real Terrain v2 contour source exists.
       // Presence is NOT proof that the remote tiles were downloaded successfully.
       if(v1){
@@ -622,7 +642,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
     }
     const observer=new ResizeObserver(()=>map.resize());
     if(container.current)observer.observe(container.current);
-    return ()=>{stopRenderHealth();cancelAnimationFrame(hoverFrame);observer.disconnect();initialized.current=false;markerRef.current?.remove();markerRef.current=null;popupRef.current?.remove();popupRef.current=null;naturalPopupRef.current?.remove();naturalPopupRef.current=null;naturalClickPopupRef.current?.remove();naturalClickPopupRef.current=null;routeClickPopupRef.current?.remove();routeClickPopupRef.current=null;map.remove();mapRef.current=null;};
+    return ()=>{compactCreditsObserver?.disconnect();stopRenderHealth();cancelAnimationFrame(hoverFrame);observer.disconnect();initialized.current=false;markerRef.current?.remove();markerRef.current=null;popupRef.current?.remove();popupRef.current=null;naturalPopupRef.current?.remove();naturalPopupRef.current=null;naturalClickPopupRef.current?.remove();naturalClickPopupRef.current=null;routeClickPopupRef.current?.remove();routeClickPopupRef.current=null;map.remove();mapRef.current=null;};
     // Map init is deliberate: props are updated by separate effects, never re-create the map.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   },[]);
