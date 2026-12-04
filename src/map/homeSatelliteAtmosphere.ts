@@ -97,7 +97,9 @@ export class HomeSatelliteAtmosphere implements CustomLayerInterface{
  private uniforms:Record<string,WebGLUniformLocation|null>={};
  private from:Mix=clear;
  private target:Mix=clear;
- private started=0;
+ private elapsed=0;
+ private firstFrame=0;
+ private fadeFrames=0;
  private duration=0;
  private animationTime=0;
  private previous=0;
@@ -121,17 +123,18 @@ export class HomeSatelliteAtmosphere implements CustomLayerInterface{
    if(identity===this.stateKey)return;
    this.stateKey=identity;
    this.active=active;
-   const now=performance.now();
-   this.from=active?this.current(now):clear;
+   this.from=active?this.current():clear;
    this.target=target;
-   this.started=now;
+   this.elapsed=0;
+   this.firstFrame=0;
+   this.fadeFrames=0;
    this.duration=active?(data?650:420):0;
    this.map?.getContainer().setAttribute('data-home-atmosphere',key);
    this.wake();
    if(!active)this.map?.triggerRepaint(); // Remove the previous frame immediately.
  }
- private current(now:number){
-   const t=this.duration?Math.min(1,Math.max(0,(now-this.started)/this.duration)):1;
+ private current(){
+   const t=this.duration?Math.min(1,this.elapsed/this.duration):1;
    return this.motion.matches||t>=1?this.target:tween(this.from,this.target,t*t*(3-2*t));
  }
  onAdd(map:MlMap,gl:WebGLRenderingContext|WebGL2RenderingContext){
@@ -161,11 +164,24 @@ export class HomeSatelliteAtmosphere implements CustomLayerInterface{
  }
  render(gl:WebGLRenderingContext|WebGL2RenderingContext){
    if(!this.active||!this.program||!this.vao||!('bindVertexArray' in gl))return;
-   const now=performance.now(),w=this.current(now),precip=w.rain>.001||w.snow>.001;
-   const moving=!this.motion.matches&&this.inView&&!document.hidden;
-   if(moving&&this.previous)this.animationTime=(this.animationTime+Math.min(.06,(now-this.previous)/1000))%3600;
+   const now=performance.now(),moving=!this.motion.matches&&this.inView&&!document.hidden;
+   if(moving&&this.previous){
+     // Count only frames the renderer can actually show. A slow terrain
+     // paint or background tab must not skip the entire transition.
+     const step=Math.min(65,Math.max(0,now-this.previous));
+     if(this.elapsed<this.duration){
+       if(!this.firstFrame)this.firstFrame=now;
+       this.fadeFrames++;
+       // Give at least one intermediate presentation to a throttled renderer,
+       // then catch up after a long frame instead of keeping a stale scene.
+       this.elapsed=this.fadeFrames>1&&now-this.firstFrame>1150
+         ?this.duration:Math.min(this.duration,this.elapsed+step);
+     }
+     this.animationTime=(this.animationTime+step/1000)%3600;
+   }else if(this.motion.matches)this.elapsed=this.duration;
    this.previous=now;
-   if(moving&&(precip||now<this.started+this.duration)&&this.timer===undefined){
+   const w=this.current(),precip=w.rain>.001||w.snow>.001;
+   if(moving&&!this.map?.isMoving()&&(precip||this.elapsed<this.duration)&&this.timer===undefined){
      this.timer=window.setTimeout(()=>{this.timer=undefined;this.map?.triggerRepaint();},42);
    }
    if(!precip&&w.tone[3]<.001&&w.fog<.001)return;

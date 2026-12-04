@@ -478,6 +478,10 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
     const dem=demTile();
     await page.route('https://s3.amazonaws.com/elevation-tiles-prod/terrarium/**',
       route=>route.fulfill({body:dem,headers:{'access-control-allow-origin':'*'},contentType:'image/png'}));
+    // Independent of the imagery provider's network delay: coverage of
+    // real imagery bytes and native layer visibility is in the SAT probe.
+    await page.route(/World_Imagery\/MapServer\/tile\//,
+      route=>route.fulfill({body:dem,headers:{'access-control-allow-origin':'*'},contentType:'image/png'}));
     let wet=true,unavailable=false,held=false;
     let release:()=>void=()=>{};
     const pending=new Promise<void>(resolve=>{release=resolve;});
