@@ -82,21 +82,23 @@ export function EditorialMediaLibrary({catalogue, presentation, initialGymId = '
       <h2>Media delle palestre</h2>
       <p>Foto e loghi con permessi verificati. Vista di consultazione, nessuna modifica alle schede.</p>
     </header>
-    <fieldset className="cb-editorial-media__filters" disabled={editingCover} aria-label="Filtri media">
-      <label>Palestra <select value={gym?.id ?? ''} onChange={event => update({gymId: event.target.value})}>
-        <option value="">Tutte le palestre</option>
-        {library.gyms.map(item => <option key={item.id} value={item.id}>{item.name} · {item.city}</option>)}
-      </select></label>
-      <label>Tipo <select value={filters.kind} onChange={event =>
-        update({kind: event.target.value as EditorialMediaFilters['kind'],
-          ...(event.target.value === 'logo' ? {coverOnly: false} : {})})}>
-        <option value="">Foto e loghi</option><option value="photo">Solo foto</option><option value="logo">Solo loghi</option>
-      </select></label>
-      <label>Cerca <input type="search" value={filters.query} onChange={event => update({query: event.target.value})}
-        placeholder="Nome, città o didascalia" /></label>
-      <label className="cb-editorial-media__checkbox"><input type="checkbox" checked={known && filters.coverOnly}
-        disabled={!known || filters.kind === 'logo'} onChange={event => update({coverOnly: event.target.checked})} />
-        Solo copertine effettive</label>
+    <fieldset className="cb-editorial-media__filter-group" disabled={editingCover} aria-label="Filtri media">
+      <div className="cb-editorial-media__filters">
+        <label>Palestra <select value={gym?.id ?? ''} onChange={event => update({gymId: event.target.value})}>
+          <option value="">Tutte le palestre</option>
+          {library.gyms.map(item => <option key={item.id} value={item.id}>{item.name} · {item.city}</option>)}
+        </select></label>
+        <label>Tipo <select value={filters.kind} onChange={event =>
+          update({kind: event.target.value as EditorialMediaFilters['kind'],
+            ...(event.target.value === 'logo' ? {coverOnly: false} : {})})}>
+          <option value="">Foto e loghi</option><option value="photo">Solo foto</option><option value="logo">Solo loghi</option>
+        </select></label>
+        <label>Cerca <input type="search" value={filters.query} onChange={event => update({query: event.target.value})}
+          placeholder="Nome, città o didascalia" /></label>
+        <label className="cb-editorial-media__checkbox"><input type="checkbox" checked={known && filters.coverOnly}
+          disabled={!known || filters.kind === 'logo'} onChange={event => update({coverOnly: event.target.checked})} />
+          Solo copertine effettive</label>
+      </div>
     </fieldset>
     {!known && <p role="status">{presentation.status === 'loading' ? 'Verifica delle copertine in corso…'
       : 'Copertine non verificabili ora. Le associazioni al catalogo restano visibili.'}</p>}

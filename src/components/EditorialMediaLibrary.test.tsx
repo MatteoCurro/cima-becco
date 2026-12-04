@@ -18,6 +18,9 @@ test('reviewing the actual King Rock album reaches the next gym and does not inv
   const props = {catalogue: gyms, initialGymId: king.id, localMediaBase: '/', gymHref};
   const view = render(<EditorialMediaLibrary {...props} presentation={known} />);
   const coverFilter = screen.getByRole<HTMLInputElement>('checkbox', {name: 'Solo copertine effettive'});
+  const selector = screen.getByRole('combobox', {name:'Palestra'});
+  expect(selector.closest('fieldset')?.getAttribute('aria-label')).toBe('Filtri media');
+  expect(selector.closest('.cb-editorial-media__filters')?.parentElement?.tagName).toBe('FIELDSET');
   expect(screen.getAllByRole('img').every(img => img.getAttribute('loading') === 'lazy')).toBe(true);
   expect(screen.getByText('Nascosta dalla galleria', {selector: 'article span'})).toBeTruthy();
   fireEvent.click(coverFilter);
