@@ -217,3 +217,26 @@ export async function publishNewBoardCourse(scope:BoardScope,assignment:string,d
   if(error||!record(data)||!isUuid(data.id)||!revisionValue(data.revision)||data.publication_generation!==1)return {status:'unknown'};
   return {status:'published',id:data.id,revision:data.revision,generation:data.publication_generation};
 }
+
+/** The formatted News command has an independent launch and never uses the Course RPC. */
+export const DIRECT_RICH_NEWS_READY=PRIVATE_ORG_BOARD_READY &&
+  import.meta.env.VITE_ORG_BOARD_PUBLICATION_ENABLED==='true' &&
+  import.meta.env.VITE_ORG_NEWS_RICH_EDITOR_ENABLED==='true' &&
+  import.meta.env.VITE_ORG_DIRECT_RICH_NEWS_ENABLED==='true';
+
+export async function publishNewBoardNews(scope:BoardScope,assignment:string,
+  draft:{post:TextPost&{body_v1?:unknown};sessions:readonly unknown[]},attemptId:string,
+  signal:AbortSignal):Promise<DirectCourseResult>{
+  if(!DIRECT_RICH_NEWS_READY||!scopeIsCanonical(scope)||!isUuid(assignment)||!isUuid(attemptId))return {status:'denied'};
+  if(draft.post.post_type!=='news'||draft.sessions.length!==0||!record(draft.post.body_v1)||
+     draft.post.body_v1.version!==1||!record(draft.post.body_v1.body))return {status:'invalid'};
+  const {data,error}=await supabase.rpc('cima_org_publish_news_direct',{
+    p_kind:scope.kind,p_atlas_id:scope.atlasId,p_expected_assignment:assignment,
+    p_attempt_id:attemptId,p_post:draft.post,
+  }).abortSignal(signal);
+  if(error?.code==='42501'||error?.code==='PT404')return {status:'denied'};
+  if(error?.code==='PT409')return {status:'stale'};
+  if(/^(22|23)/.test(error?.code??''))return {status:'invalid'};
+  if(error||!record(data)||!isUuid(data.id)||!revisionValue(data.revision)||data.publication_generation!==1)return {status:'unknown'};
+  return {status:'published',id:data.id,revision:data.revision,generation:data.publication_generation};
+}
