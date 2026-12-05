@@ -11,6 +11,8 @@ import {DATA_BASE} from '../lib/venues';
 import {validHomeEditorialFeed,homeTerritoryForDay,romeDay,
   type HomeEditorialFeed,type HomeEditorialPlace} from '../lib/homeEditorial';
 import type {Route} from '../types';
+import type {FocusPilotAtlasScene} from '../map/focusPilotAtlasScene';
+import type {FocusPixelRect} from '../map/homeFocusViewport';
 // Shared V1 map popup CSS is loaded even when home has no AtlasShell instance.
 import '../cimabecco-v1/theme/theme.scss';
 
@@ -46,7 +48,29 @@ function itemsFor(feed:HomeEditorialFeed|null,now:Date):FocusItem[]{
  }
  return items;
 }
-export function HomeV1({routes}:{routes:Route[]}){
+const PILOT_ICONS:Readonly<Record<string,FaIconName>>={
+ rifugio:'house',bivacco:'tent',cima:'mountain',paese:'location-dot',falesia:'mountain',palestra:'location-dot',
+};
+function pilotItems(scene:FocusPilotAtlasScene):FocusItem[]{
+ const places=scene.points.flatMap(point=>{
+   const href=scene.pointLinks.get(point.slug);
+   if(!href)return [];
+   return [{...point,href,label:point.subtype.toLocaleUpperCase('it-IT'),
+     icon:PILOT_ICONS[point.subtype]??'location-dot',meta:''}];
+ });
+ return [...places,...scene.routes.flatMap(route=>{
+   const href=scene.routeLinks.get(route.slug);
+   if(!href)return [];
+   return [{slug:'route:'+route.slug,name:route.name,label:'SENTIERO',icon:'route' as const,href,
+     meta:Number.isFinite(route.distanceM)&&route.distanceM>0?fmt(route.distanceM/1000)+' km':''}];
+ })];
+}
+function pilotSafeArea(r:FocusPixelRect):FocusPixelRect{
+ return {left:r.left+16,top:r.top+16,right:r.right-16,bottom:r.bottom-16};
+}
+/** A resolved pilot scene is passed explicitly by a rehearsal. No date or fetch
+ * is configured here; normal mounts keep the published V1 feed and appearance. */
+export function HomeV1({routes,pilotScene=null}:{routes:Route[];pilotScene?:FocusPilotAtlasScene|null}){
  const [feed,setFeed]=useState<HomeEditorialFeed|null>(null);
  const [loaded,setLoaded]=useState(false);
  const [focusRoute,setFocusRoute]=useState<Route|null>(null);
@@ -59,7 +83,9 @@ export function HomeV1({routes}:{routes:Route[]}){
  const [lastGoodAtmosphere,setLastGoodAtmosphere]=useState<HomeMapWeather|null>(null);
  const now=useMemo(()=>new Date(),[]);
  const date=romeDay(now);
+ const hasPilot=pilotScene!==null;
  useEffect(()=>{
+   if(hasPilot)return;
    let active=true;
    fetch(DATA_BASE+'/home-editorial-v1.json')
      .then(response=>response.ok?response.json() as Promise<unknown>:null)
@@ -67,13 +93,13 @@ export function HomeV1({routes}:{routes:Route[]}){
      .catch(()=>{if(active)setFeed(null);})
      .finally(()=>{if(active)setLoaded(true);});
    return()=>{active=false;};
- },[]);
- const territory=feed?homeTerritoryForDay(feed,now):null;
- const focusItems=useMemo(()=>itemsFor(feed,now),[feed,now]);
- const focusPoints=useMemo<NaturalMapPoint[]>(()=>focusItems.flatMap(item=>
+ },[hasPilot]);
+ const territory=!hasPilot&&feed?homeTerritoryForDay(feed,now):null;
+ const focusItems=useMemo(()=>pilotScene?pilotItems(pilotScene):itemsFor(feed,now),[pilotScene,feed,now]);
+ const focusPoints=useMemo<NaturalMapPoint[]>(()=>pilotScene?.points??focusItems.flatMap(item=>
    item.lat!=null&&item.lng!=null
      ?[{slug:item.slug,name:item.name,lat:item.lat,lng:item.lng,subtype:item.label.toLowerCase()}]
-     :[]),[focusItems]);
+     :[]),[pilotScene,focusItems]);
  const selectedRoute=routes.find(route=>route.slug===territory?.route.slug);
  useEffect(()=>{
    let active=true;
@@ -84,7 +110,7 @@ export function HomeV1({routes}:{routes:Route[]}){
      .catch(()=>{if(active)setFocusRoute(null);});
    return()=>{active=false;};
  },[territory?.route.slug,selectedRoute]);
- const focusRoutes=useMemo<Route[]>(()=>focusRoute && (focusRoute.coordinates?.length??0)>1?[focusRoute]:[],[focusRoute]);
+ const focusRoutes=useMemo<Route[]>(()=>pilotScene?.routes??(focusRoute && (focusRoute.coordinates?.length??0)>1?[focusRoute]:[]),[pilotScene,focusRoute]);
  const portrait=focusItems.find(item=>item.cover?.url&&item.lat!=null&&item.lng!=null);
  // Match AlpineAtlasMap's simplified raster center when WebGL is unavailable.
  const fallbackRoutePoint=focusRoutes.find(route=>route.coordinates.length)?.coordinates[0];
@@ -157,12 +183,12 @@ export function HomeV1({routes}:{routes:Route[]}){
      </nav>;
  const editorial=<section className="panelView" aria-label="Focus editoriale quotidiano">
          <div className="eyebrow">{date.label.toLocaleUpperCase('it-IT')} · OGNI GIORNO, UNA ZONA DIVERSA</div>
-         <h1 className="editorialHero">{territory?territory.title:<>La montagna,<em> in primo piano.</em></>}</h1>
-         <p className="lead">{territory
+         <h1 className="editorialHero">{pilotScene?.title??territory?.title??<>La montagna,<em> in primo piano.</em></>}</h1>
+         <p className="lead">{hasPilot?'Una selezione di luoghi e itinerari documentati.':territory
            ?'Una traccia, un paese e i luoghi documentati del territorio di '+territory.location+'.'
            :'Un territorio alla volta. Un percorso, un rifugio, una cima e i loro legami verificati.'}</p>
          <div className="introNote cb-row cb-align-center cb-gap-3 cb-wrap"><span className="tiltTag">NON SPIANA</span>
-           <span>{territory?'Il focus reale del giorno · relazioni editoriali verificate':
+           <span>{hasPilot?'Focus in prova · relazioni editoriali verificate':territory?'Il focus reale del giorno · relazioni editoriali verificate':
              loaded?'Focus momentaneamente non disponibile':'Caricamento delle relazioni editoriali…'}</span>
          </div>
          <div className="sectionHead cb-row cb-align-center cb-justify-between cb-gap-2"><span className="eyebrow">
@@ -175,7 +201,7 @@ export function HomeV1({routes}:{routes:Route[]}){
              onFocus={()=>setHovered(item.slug)} onBlur={()=>setHovered(null)}>
              <FaIcon name={item.icon} size={19} className="featuredGlyph"/>
              <span className="featuredCopy"><strong className="featuredName">{item.name}</strong>
-               <small className="featuredMeta">{item.label} · {item.meta}</small></span>
+               <small className="featuredMeta">{item.label}{item.meta?' · '+item.meta:''}</small></span>
              <FaIcon name="arrow-right" size={17} className="featuredArrow"/>
            </a>)}
            {loaded&&!focusItems.length&&<p className="homeFoot">
@@ -191,9 +217,10 @@ export function HomeV1({routes}:{routes:Route[]}){
        </section>;
  const footer=<div className="sideFooter cb-row cb-align-center cb-justify-between"><span>Dati editoriali Cima Becco · fuso Europe/Rome</span>
        <a className="footerAction" href="/#import"><AtlasIcon name="plus" size={13}/> Importa GPX</a></div>;
- const stage=<div className="cbv1-home-map" aria-label="Territorio del giorno sulla mappa">
+ const stage=<div className={'cbv1-home-map'+(hasPilot?' cbv1-home-map--focus-weather-band':'')} aria-label="Territorio del giorno sulla mappa">
      <AlpineAtlasMap places={NO_PLACES} kind="borgo" presentation="home" naturalPoints={focusPoints}
        routes={focusRoutes} selectedPoint={null}
+       focusCameraProfile={pilotScene?.request} focusPixelSafeArea={hasPilot?pilotSafeArea:undefined}
        naturalPreviewHref={point=>focusItems.find(item=>item.slug===point.slug)?.href??null}
        routePreviewHref={route=>focusItems.find(item=>item.slug==='route:'+route.slug)?.href??null}
        fitNaturalPoints maxFitNaturalZoom={13} initialPointZoom={11.5}
@@ -203,7 +230,7 @@ export function HomeV1({routes}:{routes:Route[]}){
        homeAtmosphere={lastGoodAtmosphere}
        pitch={pitch3d&&terrainAvailable?61:0} onCameraSettled={setCamera}
        onWebglUnavailable={()=>setTerrainAvailable(false)}
-       height="100%" caption={territory?.title||'Atlante delle Dolomiti'}/>
+       height="100%" caption={pilotScene?.title??territory?.title??'Atlante delle Dolomiti'}/>
      {portrait?.cover&&<a href={portrait.href} className="focusPhotoCard"
        style={{backgroundImage:'url('+JSON.stringify(portrait.cover.url)+')'}}>
        <small>{portrait.label} · FOTO VERIFICATA</small>
