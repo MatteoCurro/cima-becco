@@ -1,3 +1,4 @@
+import { canonicalMapPopupPath } from '../map/canonicalMapPopupPath';
 import { HomeSatelliteAtmosphere } from '../map/homeSatelliteAtmosphere';
 import type { HomeMapWeather } from '../lib/homeMapWeather';
 import { createAtlasIcon, isAtlasIconName } from './AtlasIcon';
@@ -215,10 +216,6 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
   onSelectRef.current=onSelect;
   const placesRef=useRef(places);
   placesRef.current=places;
-  const internalLink = (href:string|null|undefined):string|null => {
-    if(!href||!href.startsWith('/')||href.startsWith('//')||/[\\u0000-\\u001f]/.test(href))return null;
-    return href;
-  };
   const renderedPoints=useMemo(()=>[...naturalPoints,...contextualPoints],[naturalPoints,contextualPoints]);
   const naturalRef=useRef(renderedPoints);naturalRef.current=renderedPoints;
   const regionsRef=useRef(illustrativeRegions);regionsRef.current=illustrativeRegions;
@@ -496,7 +493,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
         if(typeof slug!=='string')return;
         const item=naturalRef.current.find(p=>p.slug===slug);
         if(!item)return;
-        const preview=internalLink(previewHrefRef.current?.(item));
+        const preview=canonicalMapPopupPath(previewHrefRef.current?.(item));
         if(preview){
           naturalClickPopupRef.current?.remove();
           naturalPopupRef.current?.remove();naturalPopupRef.current=null;
@@ -555,7 +552,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
         const slug=event.features?.[0]?.properties?.slug;
         if(typeof slug!=='string')return;
         const route=routesRef.current.find(item=>item.slug===slug);
-        const preview=route?internalLink(routePreviewHrefRef.current?.(route)):null;
+        const preview=route?canonicalMapPopupPath(routePreviewHrefRef.current?.(route)):null;
         if(!route||!preview)return;
         routeClickPopupRef.current?.remove();
         const root=document.createElement('div');root.className='cbv1-map-preview';
