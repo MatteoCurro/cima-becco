@@ -1,0 +1,30 @@
+name: Editorial course HTTP contract (isolated)
+on:
+  push:
+    branches: [qa/editorial-course-postgrest]
+    paths:
+      - '.github/workflows/qa-editorial-course-postgrest.yml'
+      - 'tests/fixtures/editorial-course-postgrest.*'
+permissions:
+  contents: read
+jobs:
+  http-contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    services:
+      db:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: local-ci-only
+        options: >-
+          --health-cmd pg_isready --health-interval 2s
+          --health-timeout 4s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Apply exact candidate migrations to isolated PostgreSQL and test direct PostgREST HTTP
+        shell: bash
+        env:
+          DB_CONTAINER: ${{ job.services.db.id }}
+        run: bash tests/fixtures/editorial-course-postgrest.sh
