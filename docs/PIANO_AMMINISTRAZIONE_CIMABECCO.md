@@ -82,6 +82,11 @@ La bacheca, Media, «Gestisci scheda» e «I miei contenuti» sono già online, 
 - Tutti e quattro i controlli di `e6a242f` Media #363 sono verdi, [incluso WebKit e cartografia](https://github.com/MatteoCurro/cima-becco/actions/runs/47524509281). Il nuovo `main` `f04201c` ha aggiunto quattro file di soli dati dell’Atlante, nessuno toccato da Media. Conservare quei dati nel rilascio, non riportare il repository allo snapshot precedente. Nessuna pubblicazione da questo controllo.
 - Account #364: il delta `4ea71f8..c63f414` contiene solo il test di fallback dell’account. I test account rimangono verdi. La suite generale [si è fermata in WebKit sulla mappa home](https://github.com/MatteoCurro/cima-becco/actions/runs/47524536566/job/145688463077): dopo la nuova posizione, lo stato ha mostrato ancora pioggia invece della neve attesa. Il codice di mappa e i controlli non sono stati toccati. Avviato il retry dei soli job falliti; non segnare l’account pronto finché il controllo generale non passa o la causa non è risolta.
 
+### Checkpoint ore 15:22: WebKit verde, News separata
+
+- La [ripetizione WebKit della suite Account](https://github.com/MatteoCurro/cima-becco/actions/runs/47524536566/job/145696297184) è passata senza cambiare codice di mappa o criteri del test. Non è un fix meteo. Media #363 rimane il prossimo rilascio, poi Account #364 e suo cablaggio separato; nessun deploy programmato da questi controlli.
+- News: [ramo separato `60c182b`](https://github.com/MatteoCurro/cima-becco/commit/60c182b9c9c6db2dbcc798480156be6a4029aca1) con nuovo comando solo per prime pubblicazioni di notizie formattate e una prova SQL isolata da eseguire. Verifica esplicita del prerequisito formato, invoker, nessun grant all’installazione. Non sostituisce né amplia la funzione dei corsi. Usare il prerequisito esatto #359 solo in isolamento; non portare in produzione né applicare migrazioni da questo checkpoint. Prossimo passo: prova richiesta/ruoli/retry/snapshot e compatibilità di entrambe le versioni prima dell’aggancio alla UI.
+
 ## 1. Tre spazi distinti, un solo sistema di permessi
 
 | Spazio | Chi lo usa | Cosa deve poter fare |
