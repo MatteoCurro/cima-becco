@@ -1,0 +1,34 @@
+name: Native editorial News QA
+on:
+  push:
+    branches: [qa/editorial-news-native-release]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      db:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: local-qa-postgres
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx --no-install playwright install --with-deps chromium --only-shell
+      - name: Isolated Postgres, PostgREST and Chromium flow
+        env:
+          DB_CONTAINER: ${{ job.services.db.id }}
+        run: bash tests/fixtures/editorial-news-postgrest.sh
