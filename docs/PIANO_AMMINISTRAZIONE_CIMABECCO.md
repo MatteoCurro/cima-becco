@@ -103,6 +103,10 @@ La bacheca, Media, «Gestisci scheda» e «I miei contenuti» sono già online, 
 - News [prova nativa verde](https://github.com/MatteoCurro/cima-becco/actions/runs/47535713163/job/145722518509): Chromium → PostgREST 14.8 → PostgreSQL 16, un corso e una notizia formattata, anonimo legge il risultato e redattore non pubblica. Installazione chiusa per entrambi i ruoli API; in QA lo stop News non spegne i corsi. GoTrue e una risposta persa sono simulati. Non fondere il ramo QA nel prodotto.
 - Per la verifica Media dopo il rilascio, usare un album già presente come Vertik Area Dolomiti in sola lettura. Non mescolare cambi di foto, import di Rock Dreams o orari GAM con i rilasci Editoriale. Outreach sospeso.
 
+### Checkpoint ore 16:52: candidato News in bozza
+
+- [#365](https://github.com/MatteoCurro/cima-becco/pull/365) `fc5a40a`: aggiunge il prerequisito formato con blob esatto `2f561583` già provato in QA, prima del comando separato chiuso per default. Le operazioni di apertura/stop riguardano soltanto la firma News; non sono migrazioni da applicare insieme in automatico. Il file di rollout resta false, non richiede una variabile da Matteo; veto facoltativo per disabilitare editor e comando UI senza toccare Courses. Prove verdi sul candidato: isolamento del cablaggio, default off/on/veto, PGlite sul prerequisito ora incluso; l’integrazione simulata con #364 conserva entrambi i flag e quello corsi. Attivazione solo in sessione di rilascio, dopo Media e account, con CI del candidato e preflight in sola lettura. Non è stato fatto merge o deploy.
+
 ## 1. Tre spazi distinti, un solo sistema di permessi
 
 | Spazio | Chi lo usa | Cosa deve poter fare |
