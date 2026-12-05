@@ -14,6 +14,11 @@ declare
   v_generation integer;
   v_attempt uuid;
 begin
+  -- The first public pilot is limited server-side too. Do not let a caller
+  -- expand it by bypassing the UI. Existing mutations use the existing RPCs.
+  if p_post->>'post_type' is distinct from 'course' or p_draft_id is not null then
+    raise exception 'only new courses may be published through this pilot' using errcode='22023';
+  end if;
   if p_attempt_id is null or p_expected_publication_generation is null
      or p_expected_publication_generation not between 0 and 2147483646
      or (p_expected_published_revision is not null and p_expected_published_revision < 1)

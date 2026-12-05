@@ -74,25 +74,26 @@ try {
   assert.deepEqual(await total(),{p:1,s:1,n:1});
   await op('direct_open');
   const edit={id:a.id,revision:2,published:2,generation:1,attempt:randomUUID(),post:{...course,title:'Corso aggiornato'}};
-  await assert.rejects(direct(user,assignment,{...edit,generation:0}),stale);
-  assert.equal((await feed())[0].title,course.title);
+  const news={post:{post_type:'news',title:'News sintetica',body:'Testo della notizia'},time:[]};
+  // This pilot must not expand API access beyond the new-course interface.
+  await assert.rejects(direct(user,assignment,edit),e=>e.code==='22023');
+  await assert.rejects(direct(user,assignment,news),e=>e.code==='22023');
   assert.deepEqual(await total(),{p:1,s:1,n:1});
-  const b=await direct(user,assignment,edit);
-  assert.equal(b.revision,3);assert.equal(b.publication_generation,2);
-  assert.deepEqual(await direct(user,assignment,edit),b);
-  await assert.rejects(direct(user,assignment,{...edit,published:null}),stale);
-  await assert.rejects(direct(user,assignment,{...edit,attempt:randomUUID()}),stale);
+  assert.deepEqual(await feed(),items);
+  // Existing authorized editing and withdrawal still work independently.
+  const revision=await request(user,'select public.cima_org_update_board_draft($1,$2,$3,$4,$5,$6,$7::jsonb,$8::jsonb,$9) as result',
+    [kind,gym,assignment,a.id,2,edit.attempt,encode(edit.post),encode(sessions),true]);
+  assert.equal(revision,3);
+  assert.deepEqual(await feed(),items);
+  await request(user,'select public.cima_org_set_board_publication($1,$2,$3,$4,$5,$6,$7,$8) as result',[kind,gym,assignment,a.id,3,2,1,'publish']);
   assert.equal((await feed())[0].title,edit.post.title);
   await request(user,'select public.cima_org_set_board_publication($1,$2,$3,$4,$5,$6,$7,$8) as result',[kind,gym,assignment,a.id,3,3,2,'withdraw']);
   assert.deepEqual(await feed(),[]);
-  await assert.rejects(direct(user,assignment,edit),stale);
-  const news={post:{post_type:'news',title:'News sintetica',body:'Testo della notizia'},time:[]};
-  const n=await direct(user,assignment,news);assert.equal(n.revision,2);assert.equal((await feed())[0].post_type,'news');
   await q("update public.cima_org_assignments set revoked_at=now() where id=$1",[assignment]);
   await assert.rejects(direct(user,assignment),denied);
   assert.deepEqual(await feed(),[]);
   await op('close');
   await assert.rejects(direct(editor,editAssignment),denied);
-  assert.deepEqual(await total(),{p:2,s:1,n:4});
-  console.log('PASS direct Board: sealed/open/close without disturbing the live Board, Course/News, gate and scoped roles, no partial write, same receipt, edit CAS, withdrawal and revocation.');
+  assert.deepEqual(await total(),{p:1,s:1,n:3});
+  console.log('PASS direct Board: sealed/open/close without disturbing the live Board, course-only server boundary, gate and scoped roles, no partial write, same receipt, legacy edit, withdrawal and revocation.');
 } finally { await db.close(); }
