@@ -1,0 +1,29 @@
+name: One-shot Board News V1 isolated SQL
+on:
+  push:
+    branches: ['test/cima-board-news-v1-final']
+    paths: ['.github/workflows/test-cima-board-news-v1-final.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify the exact candidate and disposable PostgreSQL fixture
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 35dbba8ff48fa1361e6ee0a3071c8f5f89f6b1f6
+          node --check tests/fixtures/organization-board-news-body-v1.mjs
+          stage="$RUNNER_TEMP/board-news-v1"
+          mkdir -p "$stage"
+          npm pack @electric-sql/pglite@0.3.15 --pack-destination "$stage" --silent
+          tar -xzf "$stage/electric-sql-pglite-0.3.15.tgz" -C "$stage"
+          BOARD_QA_PGLITE="$stage/package/dist/index.js" node tests/fixtures/organization-board-news-body-v1.mjs
