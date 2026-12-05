@@ -67,6 +67,11 @@ La bacheca, Media, «Gestisci scheda» e «I miei contenuti» sono già online, 
 - 15 test di configurazione e quattro prove mirate passati; in Chromium il pannello precedente rimane disponibile col nuovo flag spento, a 390 px la sequenza salta senza scrivere, a 1440 px salva copertina e visibilità con una sola revisione. Utente non admin negato; produzione controllata soltanto per presenza e permessi già esistenti, nessuna modifica.
 - Come rilasciare: dopo verifiche del candidato esatto, impostare `config/organization-media-workspace-release.json` a true nell’unico ramo di rilascio, senza passaggio a mano in GitHub Settings. L’eventuale variabile workspace false può fermare la nuova UI senza spegnere Media e senza toccare dati o corsi. Usare messaggio squash esplicito, poi verificare il dominio. Non mescolare News, profilo o Focus. Nessun deploy da questo controllo.
 
+### Checkpoint Media e account ore 13:53
+
+- Media #363, commit `e52a19c`: [UI e dati](https://github.com/MatteoCurro/cima-becco/actions/runs/47519357587), [identità](https://github.com/MatteoCurro/cima-becco/actions/runs/47519357656), audit e consenso verdi. Pronto per il prossimo rilascio singolo, ancora spento; non richiede una variabile da Matteo.
+- [I miei contenuti #364](https://github.com/MatteoCurro/cima-becco/pull/364), commit `4ea71f8`: isolati i quattro file dell’account sulla base dei corsi online, senza sovrapposizione con Media. Superati il test mirato e Chromium a 390/1440 px con identità simulate: nessuna lettura degli incarichi per anonimo/email non confermata, 20 → 1 per il titolare, collegamento corretto all’editor, proposte e impostazioni raggiungibili senza scritture. Ciò non rilascia né copertina profilo né nuove statistiche. Prima di pubblicare: attendere Media, completare i controlli in GitHub e cablare il flag separatamente.
+
 ## 1. Tre spazi distinti, un solo sistema di permessi
 
 | Spazio | Chi lo usa | Cosa deve poter fare |
