@@ -12,7 +12,7 @@ import {EDITORIAL_MEDIA_ENABLED,editorialMediaHref} from '../lib/editorialMediaN
 type RequestedView = { destination: EditorialDestination; selectedFromList?:Target };
 type TargetLookup = { request:RequestedView; target:Target|null };
 
-export function OrganizationEditorialCms({workspaceNav=false}:{workspaceNav?:boolean}={}) {
+export function OrganizationEditorialCms({workspaceNav=false,onSelectedName}:{workspaceNav?:boolean;onSelectedName?:(value:string|null)=>void}={}) {
   // This component only mounts after EditorialAdminPage has verified the server gate.
   const [requested,setRequested]=useState<RequestedView>(()=>({destination:readEditorialDestination(window.location.search)}));
   const [kind,setKind]=useState<OrganizationKind>(()=>requested.destination.mode==='target'?requested.destination.scope.kind:'cai');
@@ -24,6 +24,7 @@ export function OrganizationEditorialCms({workspaceNav=false}:{workspaceNav?:boo
   const destination=requested.destination;
   const inCatalog=destination.mode==='catalog';
   const selected=requested.selectedFromList??(lookup?.request===requested?lookup.target:null);
+  useEffect(()=>{onSelectedName?.(selected?.display_name??null);},[onSelectedName,selected?.display_name]);
   useEffect(()=>{
     const onPopState=()=>setRequested({destination:readEditorialDestination(window.location.search)});
     window.addEventListener('popstate',onPopState);
@@ -56,12 +57,11 @@ export function OrganizationEditorialCms({workspaceNav=false}:{workspaceNav?:boo
     return()=>{current=false;};
   },[kind,filter,page,retry,inCatalog]);
   function browse(next:number,query=filter){setTargets(null);setError(false);setPage(next);setFilter(query);}
-  return <section aria-labelledby="editorial-cms-title">
-    <h2 id="editorial-cms-title">{inCatalog?'Schede':'Gestione scheda'}</h2>
+  return <section aria-label={inCatalog?'Catalogo delle schede':'Editor della scheda'}>
     {!workspaceNav&&inCatalog&&EDITORIAL_MEDIA_ENABLED&&<p><a href={editorialMediaHref()}>Apri Libreria Media</a></p>}
     {inCatalog&&<p>Scegli una scheda da gestire. Le modifiche alla descrizione diventano visibili solo quando le pubblichi.</p>}
     {selected
-    ? <Editor key={targetKey(selected.kind,selected.atlas_id)} target={selected} close={()=>navigate()} />
+    ? <Editor key={targetKey(selected.kind,selected.atlas_id)} target={selected} titleInShell={Boolean(onSelectedName)} close={()=>navigate()} />
     : !inCatalog ? <div>
       {destination.mode==='target'&&lookup?.request!==requested
         ? <p role="status">Apertura della scheda…</p>
@@ -91,12 +91,13 @@ export function OrganizationEditorialCms({workspaceNav=false}:{workspaceNav?:boo
   </section>;
 }
 
-function Editor({target,close}:{target:Target;close:()=>void}) {
+function Editor({target,close,titleInShell}:{target:Target;close:()=>void;titleInShell:boolean}) {
   const [entry,setEntry]=useState<Entry|null|undefined>(undefined);
   const [draft,setDraft]=useState<EditorialContent>({});
   const [revisions,setRevisions]=useState<Revision[]>([]);
   const [chosen,setChosen]=useState<Revision|null>(null);
   const [confirm,setConfirm]=useState(false);
+  const [confirmLeave,setConfirmLeave]=useState(false);
   const [pending,setPending]=useState(false);
   const [message,setMessage]=useState('');
   useEffect(()=>{
@@ -108,6 +109,13 @@ function Editor({target,close}:{target:Target;close:()=>void}) {
     return()=>{current=false;};
   },[target]);
   const dirty=differences(target.kind,entry?.content??{},draft).length>0;
+  useEffect(()=>{
+    if(!dirty&&!pending)return;
+    const warn=(event:BeforeUnloadEvent)=>{event.preventDefault();event.returnValue='';};
+    window.addEventListener('beforeunload',warn);
+    return()=>window.removeEventListener('beforeunload',warn);
+  },[dirty,pending]);
+
   async function commit(e:FormEvent,restore=false) {
     e.preventDefault();
     if(pending||entry===undefined||(!restore&&!dirty)|| (restore&&(!entry||!chosen||!confirm)))return;
@@ -168,19 +176,24 @@ function Editor({target,close}:{target:Target;close:()=>void}) {
         void listRevisions(target).then(setRevisions).catch(()=>setMessage('Riapri la scheda per aggiornare la cronologia.'));
       }}/>:<p role="status">Attendi l’apertura della scheda.</p>},
     ...(target.kind==='gym'?[{id:'foto',label:'Foto',content:<>
-      {EDITORIAL_MEDIA_ENABLED&&<a className="btn btn-light" href={editorialMediaHref(target.atlas_id)}>Apri foto in Libreria Media</a>}
+      {EDITORIAL_MEDIA_ENABLED&&(dirty||pending?<p>Salva o scarta la descrizione prima di aprire la Libreria Media.</p>:<a className="btn btn-light" href={editorialMediaHref(target.atlas_id)}>Apri foto in Libreria Media</a>)}
       <OrganizationGalleryPanel atlasId={target.atlas_id}/>
     </>}]:[]),
     {id:'incarichi',label:'Riscatti e incarichi',content:<OrganizationClaimReview target={target}/>},
   ];
   return <div className="cb-editorial-workspace__panel">
-    <h3>{target.display_name}</h3>
+    {!titleInShell&&<h3>{target.display_name}</h3>}
     <div className="cb-editorial-workspace__bar">
-      <button className="btn btn-light" type="button" disabled={pending} onClick={close}>
-        {dirty?'Torna all’elenco senza salvare l’ultima modifica':'Torna all’elenco'}
+      <button className="btn btn-light" type="button" disabled={pending} onClick={()=>dirty?setConfirmLeave(true):close()}>
+        Torna all’elenco
       </button>
       {publicHref&&!dirty&&!pending&&<a className="btn btn-light" href={publicHref}>Visualizza scheda</a>}
     </div>
+    {confirmLeave&&dirty&&<div className="cb-editorial-workspace__bar" role="group" aria-label="Modifiche non salvate">
+      <p>La descrizione è cambiata. Se esci, perdi le modifiche locali.</p>
+      <button className="btn btn-light" type="button" onClick={()=>setConfirmLeave(false)}>Continua a modificare</button>
+      <button className="btn btn-light" type="button" disabled={pending} onClick={close}>Esci senza salvare</button>
+    </div>}
     {message&&<p role="status">{message}</p>}
     <EditorialWorkspacePanels label="Strumenti della scheda" initial="scheda" panels={panels}/>
   </div>;

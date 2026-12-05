@@ -41,6 +41,7 @@ function AdminFrame({children}:{children:ReactNode}) {
 }
 
 function AdminSession() {
+  const [selectedName,setSelectedName]=useState<string|null>(null);
   const [view, setView] = useState<'loading' | 'denied' | 'ready' | 'error'>('loading');
   useEffect(() => {
     let current = true;
@@ -57,10 +58,10 @@ function AdminSession() {
   const media=mediaView!==null;
   const content = media && LazyMedia ? <Suspense fallback={<p role="status">Apertura libreria media…</p>}>
     <LazyMedia workspaceNav={unifiedWorkspace} gymId={mediaView?.gymId}/>
-  </Suspense> : <OrganizationEditorialCms workspaceNav />;
+  </Suspense> : <OrganizationEditorialCms workspaceNav onSelectedName={setSelectedName}/>;
   // The navigation and the private media/editor components stay behind the existing account check.
   return <><SiteHeader center={null}/>
-    <EditorialWorkspaceShell context="Amministrazione" title={media?'Libreria Media':'Contenuti dell’Atlante'}
+    <EditorialWorkspaceShell context="Amministrazione" title={media?'Libreria Media':selectedName??'Contenuti dell’Atlante'}
       returnLink={mediaView?.gymId?{href:editorialAdminHref({kind:'gym',atlasId:mediaView.gymId}),label:'Torna alla gestione della scheda'}:undefined}
       navigation={[
         {href:editorialAdminHref(),label:'Contenuti',current:!media},
