@@ -97,6 +97,12 @@ La bacheca, Media, «Gestisci scheda» e «I miei contenuti» sono già online, 
 - [Prova su GitHub Actions](https://github.com/MatteoCurro/cima-becco/actions/runs/47535713163) preparata su un ramo solo QA. Pila isolata PostgreSQL 16 → PostgREST 14.8 → Chromium, prerequisito #359 identico al blob verificato. GoTrue e perdita della prima risposta del corso sono sintetici; il resto transita dall’API HTTP nativa. Questo ramo non va unito a main: contiene le fixture e la configurazione dei servizi usa-e-getta. Nessuna modifica di produzione.
 - Rilascio invariato: Media #363, poi Account #364, poi News. Dopo il responso nativo bisogna preparare il vero candidato con prerequisito additivo e interruttori separati; non riusare i grant del runner e non riaprire o sostituire il comando corso già installato.
 
+### Checkpoint ore 16:47: ingresso account verificato dal menu e News native verdi
+
+- Account [#364](https://github.com/MatteoCurro/cima-becco/pull/364) `a97f33c`: «Esplora → Il mio Becco» lascia il profilo attuale ma mostra una sezione «I miei contenuti» esplicita, con ingressi a schede assegnate e contributi; né la copertina profilo né le statistiche vengono ridisegnate. Il workflow Pages ora legge una configurazione versionata, off nella bozza; il veto facoltativo spegne soltanto la nuova UI. TypeScript e Chromium sulla build Vite: percorso da menu a 390 e 1440 px, 20 → 1 incarichi, link all’editor e contributi/impostazioni, nessuna scrittura; a 390 px con interruttore spento percorso precedente disponibile. Integrazione simulata con #363 senza conflitti: entrambi gli interruttori restano nel workflow. Controllare CI del commit e, dopo Media, usare la configurazione spiegata sopra nel rilascio Account. Nessun deploy.
+- News [prova nativa verde](https://github.com/MatteoCurro/cima-becco/actions/runs/47535713163/job/145722518509): Chromium → PostgREST 14.8 → PostgreSQL 16, un corso e una notizia formattata, anonimo legge il risultato e redattore non pubblica. Installazione chiusa per entrambi i ruoli API; in QA lo stop News non spegne i corsi. GoTrue e una risposta persa sono simulati. Non fondere il ramo QA nel prodotto.
+- Per la verifica Media dopo il rilascio, usare un album già presente come Vertik Area Dolomiti in sola lettura. Non mescolare cambi di foto, import di Rock Dreams o orari GAM con i rilasci Editoriale. Outreach sospeso.
+
 ## 1. Tre spazi distinti, un solo sistema di permessi
 
 | Spazio | Chi lo usa | Cosa deve poter fare |
