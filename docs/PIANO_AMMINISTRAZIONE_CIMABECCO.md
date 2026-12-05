@@ -61,6 +61,12 @@ La bacheca, Media, «Gestisci scheda» e «I miei contenuti» sono già online, 
 - Il collaudo del sito non ha usato credenziali reali per pubblicare un corso. Matteo può provare su una scheda in cui ha incarico di gestore, con «Salva bozza» se non vuole rendere visibile il contenuto. Solo «Pubblica» va in bacheca.
 - Prossimo blocco editoriale da chiudere: revisione Media, con rilascio separato e verifica sul vero pannello; poi I miei contenuti. News richiedono un comando server separato prima di integrare il ramo UX. Focus resta separato; [adattatore geografico](https://github.com/MatteoCurro/cima-becco/commit/8c5ca2dd95b04a02ffb3a2ae5cdc87450b9aee5e) e riferimento DEM verificati, non montati.
 
+### Checkpoint Media ore 13:24
+
+- [#363](https://github.com/MatteoCurro/cima-becco/pull/363) `e52a19c` riparte dalla produzione dei corsi e non reintroduce né il codice né le migrazioni obsolete del vecchio ramo Media. Rilevata e corretta la differenza nella modalità manuale: il nuovo pannello resta sulla palestra selezionata; quello precedente mantiene «Salva copertina e continua». In sequenza il nuovo pannello avanza soltanto quando il server conferma il salvataggio, oppure se l’amministratore salta esplicitamente.
+- 15 test di configurazione e quattro prove mirate passati; in Chromium il pannello precedente rimane disponibile col nuovo flag spento, a 390 px la sequenza salta senza scrivere, a 1440 px salva copertina e visibilità con una sola revisione. Utente non admin negato; produzione controllata soltanto per presenza e permessi già esistenti, nessuna modifica.
+- Come rilasciare: dopo verifiche del candidato esatto, impostare `config/organization-media-workspace-release.json` a true nell’unico ramo di rilascio, senza passaggio a mano in GitHub Settings. L’eventuale variabile workspace false può fermare la nuova UI senza spegnere Media e senza toccare dati o corsi. Usare messaggio squash esplicito, poi verificare il dominio. Non mescolare News, profilo o Focus. Nessun deploy da questo controllo.
+
 ## 1. Tre spazi distinti, un solo sistema di permessi
 
 | Spazio | Chi lo usa | Cosa deve poter fare |
