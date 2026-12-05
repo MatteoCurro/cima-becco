@@ -46,6 +46,8 @@ La bacheca, Media, «Gestisci scheda» e «I miei contenuti» sono già online, 
 
 - **10:53, editor notizie nel flusso reale:** [ramo News unificato](https://github.com/MatteoCurro/cima-becco/commit/a2f3006545d9a85971902879f8b8d2eca61bb298) separato da #362. Chromium 390 px dalla scheda, nuovo corso con risposta persa e senza duplicati, nuova notizia con Tiptap e pubblicazione, testo in grassetto visibile al visitatore anonimo a 1440 px, redattore senza il comando. Database locale PGlite e Auth di prova; non è una pubblicazione reale. La pubblicazione delle notizie richiede un ulteriore flag esplicito, non collegato al rilascio del corso. Prossimo: verificare flag News spento e mantenere il rilascio del corso indipendente.
 
+- **11:21, News in mobile e modalità spenta:** [4db16e0](https://github.com/MatteoCurro/cima-becco/commit/4db16e081c283f89f4ebc4181bbc617d2a165077) raccoglie anteprima e inserimento link in pannelli a richiesta. Una prova browser integrata per configurazione: spenta non carica Tiptap, non offre pubblicazione diretta News, lascia leggibili le notizie ricche già pubblicate e il corso continua a funzionare; accesa mostra l’anteprima a richiesta senza overflow e pubblica il testo formattato sul dossier anonimo. Auth sintetica e PGlite 0.4.6 in isolamento. Nessun passaggio in produzione; #362 resta il primo rilascio, indipendente. Fermare le ripetizioni sul candidato corso invariato.
+
 ## 1. Tre spazi distinti, un solo sistema di permessi
 
 | Spazio | Chi lo usa | Cosa deve poter fare |
