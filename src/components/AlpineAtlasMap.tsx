@@ -283,10 +283,19 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
         host.dataset.focusPixelFit=checkHomeFocusViewport(focusCameraProfile,bounds,p=>map.project(p),8);
       } catch {host.dataset.focusPixelFit='unavailable';}
     };
-    map.on('idle',measure);
-    map.on('resize',measure);
-    measure();
-    return()=>{map.off('idle',measure);map.off('resize',measure);delete host.dataset.focusPixelFit;};
+    let timer:number|undefined;
+    // The DEM reanchors the camera after tiles arrive. Wait for the settled
+    // pose, including reanchors that do not produce another idle event.
+    const queue=()=>{window.clearTimeout(timer);timer=window.setTimeout(measure,180);};
+    map.on('idle',queue);
+    map.on('resize',queue);
+    map.on('moveend',queue);
+    queue();
+    return()=>{
+      window.clearTimeout(timer);
+      map.off('idle',queue);map.off('resize',queue);map.off('moveend',queue);
+      delete host.dataset.focusPixelFit;
+    };
   },[presentation,focusCameraProfile,focusPixelSafeArea,ready]);
   const target=selected??selectedPoint;
   const targetLat=target?.lat,targetLng=target?.lng,targetName=target?.name;
