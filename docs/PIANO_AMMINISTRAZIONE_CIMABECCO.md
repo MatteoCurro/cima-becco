@@ -48,6 +48,13 @@ La bacheca, Media, «Gestisci scheda» e «I miei contenuti» sono già online, 
 
 - **11:21, News in mobile e modalità spenta:** [4db16e0](https://github.com/MatteoCurro/cima-becco/commit/4db16e081c283f89f4ebc4181bbc617d2a165077) raccoglie anteprima e inserimento link in pannelli a richiesta. Una prova browser integrata per configurazione: spenta non carica Tiptap, non offre pubblicazione diretta News, lascia leggibili le notizie ricche già pubblicate e il corso continua a funzionare; accesa mostra l’anteprima a richiesta senza overflow e pubblica il testo formattato sul dossier anonimo. Auth sintetica e PGlite 0.4.6 in isolamento. Nessun passaggio in produzione; #362 resta il primo rilascio, indipendente. Fermare le ripetizioni sul candidato corso invariato.
 
+### Sessione di rilascio del 5 dicembre, ore 12:56
+
+- [#362](https://github.com/MatteoCurro/cima-becco/pull/362) candidato `997079f`. Nel controllo pre-rilascio il comando originario poteva essere chiamato direttamente anche per una news o un aggiornamento. Il server ora consente **solo nuovi corsi**: news e aggiornamenti restano sul percorso precedente, con storico e ritiro. Passano la prova SQL con limite esplicito, generazione, retry e conservazione della bacheca, e il [collaudo reale Chromium/PostgREST/PostgreSQL isolato](https://github.com/MatteoCurro/cima-becco/actions/runs/47516785560).
+- In produzione è stata installata **spenta** solo la migrazione esatta (registro Supabase `20261205115615`). Verificato: esiste, è invoker, include il limite sui corsi, anon/authenticated non possono eseguirla. Bacheca esistente attiva e leggibile. Nessuna riga di contenuto o assegnazione modificata.
+- [Verifica Actions](https://github.com/MatteoCurro/cima-becco/actions/runs/47516870693): la variabile necessaria non è attualmente `true`. Matteo ha ricevuto il percorso «Settings → Secrets and variables → Actions → Variables» e il nome `CIMABECCO_ORG_DIRECT_COURSE_ENABLED`. Anche se la imposta, senza config versionata e grant specifico il corso resta spento. Non ritentare DDL che è già registrato; non applicare #361.
+- Il ramo News prova la UX ma **non** è un candidato di rilascio sopra questa revisione: la sua prova precedente riguardava il comando generico. Serve un opt-in server separato prima di rendere pubblicabile una news così; non allargare implicitamente il comando del corso.
+
 ## 1. Tre spazi distinti, un solo sistema di permessi
 
 | Spazio | Chi lo usa | Cosa deve poter fare |
