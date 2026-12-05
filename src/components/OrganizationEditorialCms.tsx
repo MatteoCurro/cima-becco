@@ -11,7 +11,7 @@ import {EDITORIAL_MEDIA_ENABLED,editorialMediaHref} from '../lib/editorialMediaN
 type RequestedView = { destination: EditorialDestination; selectedFromList?:Target };
 type TargetLookup = { request:RequestedView; target:Target|null };
 
-export function OrganizationEditorialCms() {
+export function OrganizationEditorialCms({workspaceNav=false}:{workspaceNav?:boolean}={}) {
   // This component only mounts after EditorialAdminPage has verified the server gate.
   const [requested,setRequested]=useState<RequestedView>(()=>({destination:readEditorialDestination(window.location.search)}));
   const [kind,setKind]=useState<OrganizationKind>(()=>requested.destination.mode==='target'?requested.destination.scope.kind:'cai');
@@ -56,8 +56,8 @@ export function OrganizationEditorialCms() {
   },[kind,filter,page,retry,inCatalog]);
   function browse(next:number,query=filter){setTargets(null);setError(false);setPage(next);setFilter(query);}
   return <section aria-labelledby="editorial-cms-title">
-    <h2 id="editorial-cms-title">Contenuti dell’Atlante</h2>
-    {inCatalog&&EDITORIAL_MEDIA_ENABLED&&<p><a href={editorialMediaHref()}>Apri Libreria Media</a></p>}
+    <h2 id="editorial-cms-title">{workspaceNav?'Schede':'Contenuti dell’Atlante'}</h2>
+    {!workspaceNav&&inCatalog&&EDITORIAL_MEDIA_ENABLED&&<p><a href={editorialMediaHref()}>Apri Libreria Media</a></p>}
     <p>Le revisioni dei testi restano nel CMS. Le modifiche salvate alle foto delle palestre cambiano invece la presentazione pubblica.</p>
     {selected
     ? <Editor key={targetKey(selected.kind,selected.atlas_id)} target={selected} close={()=>navigate()} />

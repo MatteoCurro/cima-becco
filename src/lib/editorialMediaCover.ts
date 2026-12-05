@@ -48,14 +48,19 @@ export function makeEditorialCoverReview(gym: EditorialMediaGym, snapshot: Edito
   const eligible = (id: string) => choices.some(([candidate]) => candidate === id);
   const primary = current?.cover_id && eligible(current.cover_id) ? current.cover_id
     : order.find(eligible) ?? choices[0]?.[0];
-  return {choices, primary, request(coverId: string): EditorialCoverSave | null {
-    if (!eligible(coverId) || coverId === primary) return null;
+  return {choices, photos: [...photos], hidden, primary,
+    request(coverId: string, visibility?: ReadonlySet<string>): EditorialCoverSave | null {
+    if (visibility && [...visibility].some(id => !inventory.has(id))) return null;
+    const requestedHidden = visibility ? [...photos.keys()].filter(id => visibility.has(id)) : hidden;
+    const hiddenChanged = requestedHidden.length !== hidden.length || requestedHidden.some(id => !hidden.includes(id));
+    if (!inventory.has(coverId) || requestedHidden.includes(coverId) ||
+        (coverId === primary && !hiddenChanged)) return null;
     return {
       p_atlas_id: gym.id,
       p_expected_revision: current?.revision ?? null,
       p_cover_id: coverId,
       p_ordered_ids: [...order],
-      p_hidden_ids: [...hidden],
+      p_hidden_ids: [...requestedHidden],
       p_restore_revision: null,
     };
   }};

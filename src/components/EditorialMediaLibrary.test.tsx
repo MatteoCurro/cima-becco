@@ -63,7 +63,7 @@ test('reviewing the actual King Rock album reaches the next gym and does not inv
   expect(sharedAssets.map(asset => asset.placements.length).sort()).toEqual([1, 2]);
 });
 
-test('cover review saves only an approved choice with exact CAS, then advances only on a confirmed revision', async () => {
+test('single cover edit retries with exact CAS without changing the selected gym', async () => {
   const gyms = catalogue.gyms as EditorialMediaGym[];
   const king = gyms.find(gym => gym.slug === 'king-rock-verona')!;
   const photos = selectGymMedia(king.media,king.slug,'photo');
@@ -86,7 +86,7 @@ test('cover review saves only an approved choice with exact CAS, then advances o
     },
   };
   render(<EditorialMediaLibrary catalogue={gyms} presentation={{status:'ready',rows:new Map()}}
-    initialGymId={king.id} localMediaBase="/" gymHref={gym=>'/palestre/'+gym.slug+'/'}
+    initialGymId={king.id} reviewShortcut localMediaBase="/" gymHref={gym=>'/palestre/'+gym.slug+'/'}
     coverAdapter={adapter} onCoverSaved={(id,revision)=>callbacks.push(id+':'+revision)} />);
   expect(loaded).toEqual([]);
   const next = screen.getByRole('button',{name:/Successiva: Kletterhalle Sexten/});
@@ -99,7 +99,7 @@ test('cover review saves only an approved choice with exact CAS, then advances o
   fireEvent.click(selected);
   expect(within(choice).getByText('Anteprima, non ancora salvata')).toBeTruthy();
   expect(calls).toEqual([]);
-  const save = within(choice).getByRole('button',{name:'Salva copertina e continua'});
+  const save = within(choice).getByRole('button',{name:'Salva copertina'});
   fireEvent.click(save);
   await within(choice).findByRole('alert');
   expect(screen.queryByText('Copertina salvata: King Rock.')).toBeNull();
@@ -123,5 +123,33 @@ test('cover review saves only an approved choice with exact CAS, then advances o
   expect(loaded).toEqual([king.id,king.id,king.id]);
   expect(calls.map(call=>call.p_expected_revision)).toEqual(['7','8','9']);
   expect(callbacks).toEqual([king.id+':10']);
-  expect(screen.getByRole<HTMLOptionElement>('option',{name:/Kletterhalle Sexten/}).selected).toBe(true);
+  expect(screen.getByRole<HTMLOptionElement>('option',{name:/King Rock/}).selected).toBe(true);
+});
+
+test('cover sequence opens the next album without requiring another edit click or saving a skipped choice', async () => {
+  const full = catalogue.gyms as EditorialMediaGym[];
+  const gym = full.find(item => item.slug === 'king-rock-verona')!;
+  const selectedGyms = [gym,...full.filter(item => item.slug === 'kletterhalle-sexten-sesto')];
+  expect(selectedGyms.length).toBe(2);
+  const loaded:string[]=[];
+  const save = async (_: EditorialCoverSave) => { throw Error('A skip must not save'); };
+  const adapter:EditorialCoverAdapter={
+    load:async id=>{
+      loaded.push(id);
+      const current=selectedGyms.find(item=>item.id===id)!;
+      const inventory=selectGymMedia(current.media,current.slug,'photo').map(item=>gymPhotoId(item,current.slug)!);
+      return {inventory,history:[]};
+    },
+    save,
+  };
+  render(<EditorialMediaLibrary catalogue={selectedGyms} reviewShortcut presentation={{status:'ready',rows:new Map()}}
+    localMediaBase="/" gymHref={gym=>'/palestre/'+gym.slug+'/'} coverAdapter={adapter}/>);
+  expect(loaded).toEqual([]);
+  fireEvent.click(screen.getByRole('button',{name:'Inizia revisione foto'}));
+  await screen.findByRole('heading',{name:'Copertina: King Rock'});
+  await waitFor(()=>expect(loaded).toEqual([gym.id]));
+  fireEvent.click(screen.getByRole('button',{name:'Salta e continua'}));
+  await screen.findByRole('heading',{name:'Copertina: Kletterhalle Sexten · Sport Sexten'});
+  await waitFor(()=>expect(loaded).toEqual(selectedGyms.map(item=>item.id)));
+  expect(screen.queryByRole('button',{name:'Salta e continua'})).toBeNull();
 });

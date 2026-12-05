@@ -24,7 +24,7 @@ function validatedCatalogue(data: unknown): EditorialMediaGym[] {
   return gyms as EditorialMediaGym[];
 }
 
-export function EditorialAdminMedia() {
+export function EditorialAdminMedia({workspaceNav=false}:{workspaceNav?:boolean}={}) {
   const [catalogue,setCatalogue] = useState<Catalogue>({status:'loading'});
   const [retry,setRetry] = useState(0);
   useEffect(()=>{
@@ -44,12 +44,12 @@ export function EditorialAdminMedia() {
     : gallery.unavailable?{status:'unavailable'}:{status:'ready',rows:gallery.rows},
   [gallery.loading,gallery.unavailable,gallery.rows]);
   return <section aria-label="Libreria Media">
-    <a href={editorialAdminHref()}>Torna a Contenuti</a>
+    {!workspaceNav&&<a href={editorialAdminHref()}>Torna a Contenuti</a>}
     {catalogue.status==='loading'&&<p role="status">Caricamento del catalogo media…</p>}
     {catalogue.status==='unavailable'&&<p role="alert">Catalogo media non disponibile.{' '}
       <button type="button" onClick={()=>{setCatalogue({status:'loading'});setRetry(n=>n+1);}}>Riprova</button></p>}
     {catalogue.status==='ready'&&<EditorialMediaLibrary catalogue={catalogue.gyms} presentation={presentation}
       localMediaBase={BASE} gymHref={gym=>BASE+'palestre/'+gym.slug+'/'}
-      coverAdapter={editorialCoverAdapter} onCoverSaved={editorialCoverCommitted} />}
+      reviewShortcut={workspaceNav} coverAdapter={editorialCoverAdapter} onCoverSaved={editorialCoverCommitted} />}
   </section>;
 }

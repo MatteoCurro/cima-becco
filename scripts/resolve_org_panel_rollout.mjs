@@ -18,15 +18,24 @@ export function resolveOrgMediaRollout(panelConfig, panelFlag, mediaConfig, medi
   return panel && media;
 }
 
+export function resolveOrgMediaWorkspaceRollout(mediaEnabled, workspaceConfig, workspaceFlag) {
+  const workspace = resolveOrgPanelRollout(workspaceConfig, workspaceFlag);
+  return mediaEnabled && workspace;
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [mode, ...extra] = process.argv.slice(2);
-  if (extra.length || (mode !== undefined && !['--media','--dossier-management'].includes(mode))) throw new Error('Invalid rollout selector');
+  if (extra.length || (mode !== undefined && !['--media','--media-workspace','--dossier-management'].includes(mode))) throw new Error('Invalid rollout selector');
   const read = name => JSON.parse(readFileSync(new URL('../config/'+name,import.meta.url),'utf8'));
   const config = read('organization-panel-release.json');
   const panelFlag = process.env.CIMABECCO_EDITORIAL_REPOSITORY_FLAG;
+  const mediaEnabled = () => resolveOrgMediaRollout(config,panelFlag,
+    read('organization-media-release.json'),process.env.CIMABECCO_EDITORIAL_MEDIA_REPOSITORY_FLAG);
   const enabled = mode === '--media'
-    ? resolveOrgMediaRollout(config,panelFlag,read('organization-media-release.json'),
-      process.env.CIMABECCO_EDITORIAL_MEDIA_REPOSITORY_FLAG)
+    ? mediaEnabled()
+    : mode === '--media-workspace'
+      ? resolveOrgMediaWorkspaceRollout(mediaEnabled(),read('organization-media-workspace-release.json'),
+        process.env.CIMABECCO_EDITORIAL_MEDIA_WORKSPACE_REPOSITORY_FLAG)
     : mode === '--dossier-management'
       ? resolveOrgPanelRollout(read('organization-dossier-management-release.json'),
         process.env.CIMABECCO_ORG_DOSSIER_MANAGEMENT_REPOSITORY_FLAG)

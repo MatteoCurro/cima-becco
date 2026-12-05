@@ -9,6 +9,7 @@ const f = vi.hoisted(()=>({
   response: (_name:string,_args:Record<string,unknown>)=>({data:null as unknown,error:null}),
 }));
 vi.mock('../lib/auth',()=>({useAuthUser:()=>f.user}));
+vi.mock('./SiteChrome',()=>({SiteHeader:()=> <header>Testata Cima Becco</header>}));
 vi.mock('../lib/communityAccess',()=>({COMMUNITY_ACCOUNTS_READY:true}));
 vi.mock('../lib/editorialCms',()=>({
   isEditorialAdmin:async()=>f.allowed,
@@ -33,9 +34,10 @@ afterEach(()=>{
   window.history.replaceState(null,'','/');
 });
 
-test('Media is lazy and denied until admin, then saves only the chosen album and advances',async()=>{
+test('Media is lazy and denied until admin, then saves just the manually chosen album and stays there',async()=>{
   vi.stubEnv('VITE_EDITORIAL_ADMIN_ENABLED','true');
   vi.stubEnv('VITE_EDITORIAL_MEDIA_ENABLED','true');
+  vi.stubEnv('VITE_EDITORIAL_ADMIN_WORKSPACE_ENABLED','true');
   f.user=null;f.allowed=false;f.imports=0;f.rpc.length=0;f.fetches.length=0;
   vi.stubGlobal('fetch',async(url:string)=>{
     f.fetches.push(url);
@@ -58,24 +60,29 @@ test('Media is lazy and denied until admin, then saves only the chosen album and
   render(<EditorialAdminPage />);
   expect(screen.getByText('Accedi con il tuo account per verificare i permessi.')).toBeTruthy();
   expect(f.fetches).toEqual([]);expect(f.rpc).toEqual([]);expect(f.imports).toBe(0);
+  expect(screen.queryByRole('link',{name:'Libreria Media'})).toBeNull();
   cleanup();
 
   f.user={id:'fixture-editor'};
   render(<EditorialAdminPage />);
   await screen.findByText('Accesso riservato agli amministratori.');
   expect(f.fetches).toEqual([]);expect(f.rpc).toEqual([]);expect(f.imports).toBe(0);
+  expect(screen.queryByRole('link',{name:'Libreria Media'})).toBeNull();
   cleanup();
 
   f.user={id:'fixture-admin'};f.allowed=true;
   window.history.replaceState(null,'','/amministrazione/');
   render(<EditorialAdminPage />);
-  const link=await screen.findByRole('link',{name:'Apri Libreria Media'});
+  const link=await screen.findByRole('link',{name:'Libreria Media'});
+  expect(screen.getByRole('link',{name:'Contenuti'}).getAttribute('aria-current')).toBe('page');
   expect(link.getAttribute('href')).toBe('/amministrazione/?vista=media');
   expect(f.fetches).toEqual([]);expect(f.rpc).toEqual([]);expect(f.imports).toBe(0);
   cleanup(); // Model native same-origin anchor navigation in JSDOM.
   window.history.replaceState(null,'',link.getAttribute('href')!);
   render(<EditorialAdminPage />);
   await screen.findByRole('heading',{name:'Media delle palestre'});
+  expect(screen.getByRole('link',{name:'Libreria Media'}).getAttribute('aria-current')).toBe('page');
+  expect(screen.getAllByRole('link',{name:'Contenuti'})).toHaveLength(1);
   await waitFor(()=>expect(f.rpc.map(call=>call.name)).toEqual(['cima_gym_gallery_public']));
   expect(f.fetches).toEqual(['/data/atlas/climbing-gyms-v1.json']);expect(f.imports).toBe(1);
   expect(screen.getAllByRole('img')).toHaveLength(24);
@@ -86,7 +93,7 @@ test('Media is lazy and denied until admin, then saves only the chosen album and
   fireEvent.click(review.querySelector<HTMLInputElement>('input[value="'+ids[1]+'"]')!);
   expect(within(review).getByText('Anteprima, non ancora salvata')).toBeTruthy();
   expect(f.rpc.filter(call=>call.name==='cima_gym_gallery_admin_save')).toHaveLength(0);
-  fireEvent.click(within(review).getByRole('button',{name:'Salva copertina e continua'}));
+  fireEvent.click(within(review).getByRole('button',{name:'Salva copertina'}));
   await screen.findByText('Copertina salvata: King Rock.');
   await waitFor(()=>expect(f.rpc.map(call=>call.name)).toEqual([
     'cima_gym_gallery_public','cima_gym_gallery_admin_get','cima_gym_gallery_admin_save','cima_gym_gallery_public',
@@ -95,6 +102,6 @@ test('Media is lazy and denied until admin, then saves only the chosen album and
     p_atlas_id:king.id,p_expected_revision:'7',p_cover_id:ids[1],p_ordered_ids:album.ordered_ids,
     p_hidden_ids:album.hidden_ids,p_restore_revision:null,
   });
-  expect(screen.getByRole<HTMLOptionElement>('option',{name:/Kletterhalle Sexten/}).selected).toBe(true);
+  expect(screen.getByRole<HTMLOptionElement>('option',{name:/King Rock/}).selected).toBe(true);
   expect(f.fetches).toHaveLength(1);
 });
