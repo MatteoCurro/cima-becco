@@ -18,6 +18,12 @@ La bacheca, Media, «Gestisci scheda» e «I miei contenuti» sono già online, 
 3. Dall’account, un utente trova profilo/avatar, incarichi, contributi e attività senza link generici all’Atlante. Un utente senza incarico può fare proposte dalle schede ma non entra nell’editor riservato. Non inventare contenuti o statistiche non ancora supportati.
 4. Primo link utilizzabile su iPhone e desktop: anteprima privata navigabile con tutti e tre gli spazi e almeno il flusso corso realmente azionabile con dati dimostrativi, non schermate o pagina separata per il solo editor. Nessuna scrittura sul sito o modifica reale di ruolo nel collaudo. Il rilascio del primo flusso è sequenziale e usa la stessa struttura pensata per gli altri.
 
+### Punto di ripresa operativo, 5 dicembre
+
+- **Verificato:** [anteprima privata dei tre spazi](https://cima-becco-area-editoriale-prova.curromatteo.chatgpt.site) con flusso di prova dalla scheda al corso pubblicato, testato in Chromium desktop e in un riquadro largo 390 px, nessuno scroll orizzontale. In desktop provate anche associazione/copertina e palestra successiva, e ritorno alle schede assegnate. È una prova locale nel browser con dati dimostrativi, non produzione; la formattazione avanzata, l’editor reale e le autorizzazioni non sono cablati in questa anteprima.
+- **Prossima azione:** aprire il ramo d’integrazione sul main corrente. Collegare UI del corso e navigazione reale al comando atomico [#361](https://github.com/MatteoCurro/cima-becco/pull/361); mantenere viste Media e profilo già online, separare storico e moderazione dalle azioni ordinarie. Non promuovere in produzione il prototipo e non attendere una recensione per integrare o collaudare in isolamento.
+- **Regola di ripresa:** aggiornare riferimento verificabile, prossima azione e vero blocco al termine del lavoro. Se il lavoro non è attivo, riprenderlo o usare una strada alternativa; aggiornamenti, PR in bozza o una delega non verificata non costituiscono rilascio. Fermarsi per domanda all’utente solo se accesso o scelta non sono ottenibili in autonomia.
+
 ## 1. Tre spazi distinti, un solo sistema di permessi
 
 | Spazio | Chi lo usa | Cosa deve poter fare |
