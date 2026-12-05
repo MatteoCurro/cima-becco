@@ -9,7 +9,7 @@ const {PGlite}=await import(pathToFileURL(fixture).href);
 const db=new PGlite(),q=async(s,b)=>(await db.query(s,b)).rows;
 const user=randomUUID(), outsider=randomUUID(), gym='it-gym-0135', kind='gym';
 const body=(text,marks)=>({version:1,body:{type:'doc',content:[{type:'paragraph',content:[{type:'text',text,...(marks?{marks}:{})}]}]}});
-const initial=body('Notizia con testo <em>letterale</em>',[{type:'bold'},{type:'link',attrs:{href:'https://example.test/notizia'}}]);
+const initial=body('Notizia: 1 < 2 (testo letterale)',[{type:'bold'},{type:'link',attrs:{href:'https://example.test/notizia'}}]);
 const future=body('Nuova bozza, non ancora pubblica');
 const valid=(extra={})=>({post_type:'news',title:'Notizia sintetica',body:'Mirror ignorato dal server',...extra});
 const encode=JSON.stringify;
@@ -60,6 +60,7 @@ try {
     {version:1,body:{type:'doc',content:[{type:'rawHtml',html:'<b>bad</b>'}]}},
     {...initial,hide:false},
     body(' '.repeat(5)),
+    body('Testo simile a markup <em>vietato</em>'),
     body('x'.repeat(20001)),
     null,
   ];
@@ -70,7 +71,7 @@ try {
   assert.equal(await save(post,user,attempt),id);
   await assert.rejects(save(valid({body_v1:future}),user,attempt),e=>e.code==='PT409');
   await assert.rejects(get(id,outsider),e=>e.code==='42501');
-  assert.equal((await get(id)).post.body,'Notizia con testo <em>letterale</em>');
+  assert.equal((await get(id)).post.body,'Notizia: 1 < 2 (testo letterale)');
   assert.deepEqual((await get(id)).post.body_v1,initial);
   await assert.rejects(update(id,1,valid()),e=>e.code==='PT409');
   const editAttempt=randomUUID();
@@ -81,7 +82,7 @@ try {
   await publish(id,2,null,0);
   const current=(await feed()).find(x=>x.title===post.title);
   assert.deepEqual(current.body_v1,initial);
-  assert.equal(current.body,'Notizia con testo <em>letterale</em>');
+  assert.equal(current.body,'Notizia: 1 < 2 (testo letterale)');
   assert(!('draft_id' in current)&&!('assignment_id' in current));
   await update(id,2,valid({body_v1:future}));
   assert.deepEqual((await feed()).find(x=>x.title===post.title).body_v1,initial);

@@ -120,7 +120,7 @@ begin
     cross join lateral jsonb_array_elements(coalesce(d.n->'content',d.n->'marks','[]'::jsonb)) child
   )
   select count(*) - 1 into v_count from descendant;
-  if v_count > 800 or length(v_text) not between 1 and 20000 then
+  if v_count > 800 or length(v_text) not between 1 and 20000 or v_text ~* '</?[a-z][^>]*>' then
     raise exception 'invalid news body V1 size' using errcode='22023';
   end if;
   return v_text;
