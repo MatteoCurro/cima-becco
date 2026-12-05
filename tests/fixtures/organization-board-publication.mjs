@@ -9,13 +9,15 @@ assert(module?.startsWith('/'));
 const {PGlite}=await import(pathToFileURL(module).href);
 const db=new PGlite(), q=async(s,b)=>(await db.query(s,b)).rows;
 const on='http://127.0.0.1:5495',off='http://127.0.0.1:5496', api='http://fixture.localhost:5412';
+const richQa=process.env.BOARD_QA_RICH==='1';
+const richOff='http://127.0.0.1:5497';
 const gym={kind:'gym',id:'it-gym-0135',path:'/palestre/boulder-center-corvara/',owner:'00000000-0000-4000-8000-0000000000a1'};
 const cai={kind:'cai',id:'org:cai:sezione:9212006',path:'/sezioni-cai/cai-cuneo/',owner:'00000000-0000-4000-8000-0000000000b2'};
 const admin='00000000-0000-4000-8000-0000000000ad', editor='00000000-0000-4000-8000-0000000000e1';
 const boardCapability='cima_org_board_draft_assignment', boardSave='cima_org_save_board_draft';
 const boardList='cima_org_list_board_drafts', boardGet='cima_org_get_board_draft', boardUpdate='cima_org_update_board_draft';
 const boardCalls=[], unexpected=[];
-let lost=false,browser;
+let lost=false,browser,testedRichDraftId=null;
 const boardState='cima_org_board_publication_state', boardChange='cima_org_set_board_publication', boardPublic='cima_org_read_published_board';
 const tabName='Bozze private della bacheca';
 const title=p=>p.getByRole('textbox',{name:'Titolo',exact:true});
@@ -56,7 +58,7 @@ async function pageFor(user){
   user:{id,email:'fake@example.test',created_at:'2026-01-01T00:00:00Z',app_metadata:{},user_metadata:{}}})),user);
  await c.route('**/*',async r=>{
   const req=r.request(),url=new URL(req.url()), method=req.method();
-  if([on,off].includes(url.origin))return method==='GET'?r.continue():r.abort();
+  if([on,off,...(richQa?[richOff]:[])].includes(url.origin))return method==='GET'?r.continue():r.abort();
   if(url.origin!==api)return r.abort();
   const headers={'access-control-allow-origin':'*','access-control-allow-methods':'GET,POST,OPTIONS','access-control-allow-headers':'*'};
   const respond=(status,json)=>r.fulfill({status,headers,json});
@@ -113,7 +115,7 @@ try{
  for(const m of ['20261203210559_cima_admin_directory_v1','20261203210600_cima_org_access_v1',
    '20261203210700_cima_cms_editorial_v1','20261204133000_cima_gym_gallery_presentation_v1',
    '20261204154000_cima_org_description_proposals_v1','20261204172000_cima_org_private_board_v1','20261204174500_cima_org_private_board_revisions_v1',
-   '20261204181000_cima_org_board_publication_v1'])
+   '20261204181000_cima_org_board_publication_v1',...(richQa?['20261205004000_cima_org_board_news_body_v1']:[])])
   await db.exec(await readFile('supabase/migrations/'+m+'.sql','utf8'));
  const operations=name=>readFile('supabase/operations/org_board_'+name+'.sql','utf8').then(sql=>db.exec(sql));
  const boardPermit=async()=>(await q("select has_function_privilege('authenticated','public.cima_org_board_draft_assignment(text,text)','execute') as allowed"))[0].allowed;
@@ -275,6 +277,51 @@ try{
  await publicRegion(anonCai.p).getByRole('heading',{name:'Notizia privata CAI',exact:true}).waitFor();
  const [news]=await readPublic(cai);
  assert.equal(news.post_type,'news');assert.equal(news.hero_media_id,null);assert.deepEqual(news.sessions,[]);
+ if(richQa){
+  const button=(p,name)=>p.getByRole('button',{name,exact:true});
+  const noChunk=new Set();
+  cp.on('request',r=>{if(/OrganizationNewsBodyEditor/.test(new URL(r.url()).pathname))noChunk.add(r.url());});
+  assert.equal(await button(cp,'Inizia con il testo formattato').count(),0,'legacy news must not be converted');
+  await button(cp,'Torna alle bozze senza salvare').click();
+  await open(cp);
+  await title(cp).fill('Notizia formattata fixture');
+  await button(cp,'Inizia con il testo formattato').click();
+  const rich=cp.getByRole('textbox',{name:'Testo della notizia',exact:true});await rich.waitFor();
+  assert(noChunk.size>0,'rich editor not loaded on demand');
+  await button(cp,'Titolo').click();await button(cp,'Grassetto').click();
+  const copy='Apertura serale di prova';
+  await rich.pressSequentially(copy);
+  await rich.locator('h2 strong').waitFor();
+  await send(cp);await saved(cp).waitFor();
+  const submitted=boardCalls.findLast(call=>call.name===boardSave&&call.user===cai.owner).payload;
+  assert.equal(submitted.p_post.body_v1.version,1);assert.equal(submitted.p_post.body_v1.body.content[0].type,'heading');
+  assert.equal(submitted.p_post.body_v1.body.content[0].content[0].marks[0].type,'bold');
+  await resume(cp,'Notizia formattata fixture');
+  await cp.getByRole('region',{name:'Anteprima del testo'}).locator('h2 strong').waitFor();
+  assert.equal((await readPublic(cai)).length,1,'draft is not public');
+  await ready(cp);await cp.getByText(/Versione 2/).first().waitFor();
+  const richUpdate=boardCalls.findLast(call=>call.name===boardUpdate&&call.user===cai.owner).payload;
+  testedRichDraftId=richUpdate.p_draft_id;
+  assert.deepEqual((await get(cai.owner,richUpdate)).post.body_v1,richUpdate.p_post.body_v1);
+  assert.equal((await get(cai.owner,richUpdate)).post.body,copy);
+  await publish(cp);
+  await anonCai.p.reload();
+  await publicRegion(anonCai.p).locator('h2 strong').first().waitFor();
+  assert.equal(await publicRegion(anonCai.p).locator('h2 strong').first().textContent(),copy);
+  const configOff=await dossier(cai.owner,richOff,managePath(cai),/Gestisci scheda/i);
+  await canSee(configOff.p).waitFor();await resume(configOff.p,'Notizia formattata fixture');
+  assert.equal(await button(configOff.p,'Salva modifiche').isDisabled(),true);
+  assert.equal(await body(configOff.p).count(),0);
+  assert.equal(await configOff.p.getByRole('textbox',{name:'Testo della notizia'}).count(),0);
+  await configOff.p.getByText(/L’editor non è attivo/).waitFor();
+  await configOff.p.getByRole('region',{name:'Anteprima del testo'}).locator('h2 strong').waitFor();
+  await configOff.c.close();
+  await button(cp,'Modifica testo formattato').click();
+  await rich.locator('h2 strong').waitFor();
+  assert.equal(await rich.locator('h2 strong').textContent(),copy);
+  await withdraw(cp);
+  console.log('PASS real rich news UI → SQL → CAS revision 2 → public and reopened formatting; OFF read-only and old format unmodified');
+ }
  await anonCai.c.close();
  await caiPage.c.close();
 
@@ -320,7 +367,7 @@ try{
  await gymPage.c.close();
  await q("update public.cima_org_assignments set valid_from=now()-interval '2 days',valid_until=now()-interval '1 day' where user_id=$1",[cai.owner]);
  assert.deepEqual(await readPublic(cai),[]);
- assert.equal((await q("select count(*)::int as n from cima_cms_private.org_board_publications where kind='cai'"))[0].n,1);
+ assert.equal((await q("select count(*)::int as n from cima_cms_private.org_board_publications where kind='cai' and ($1::uuid is null or draft_id<>$1)",[testedRichDraftId]))[0].n,1);
 
  await operations('close');
  assert.equal(await boardPermit(),false);
