@@ -23,7 +23,7 @@ const caiTarget = {kind:'cai',atlas_id:'org:cai:sezione:1234',slug:'cai-prova',d
 beforeEach(()=>{
   vi.stubEnv('VITE_EDITORIAL_ADMIN_ENABLED','true');
   vi.stubGlobal('fetch',vi.fn().mockResolvedValue({ok:true,json:async()=>({gyms:[gym]})}));
-  f.user.mockReturnValue({id:'fixture-admin'});
+  f.user.mockReturnValue({id:'fixture-admin',username:'Admin di prova'});
   f.admin.mockResolvedValue(true);
   f.targets.mockImplementation(async (kind: string)=>[kind==='gym' ? gymTarget : caiTarget]);
   f.rpc.mockImplementation((name: string)=>{
@@ -42,6 +42,9 @@ it('mounts real photo controls only for the selected gym inside the authorized a
   fireEvent.click(await screen.findByRole('button',{name:'CAI prova'}));
   await screen.findByLabelText('Descrizione');
   expect(screen.queryByRole('region',{name:'Presentazione foto'})).toBeNull();
+  await waitFor(()=>expect(f.rpc).toHaveBeenCalledWith('cima_cms_description_publication_get',{p_kind:'cai',p_atlas_id:caiTarget.atlas_id}));
+  expect(f.rpc.mock.calls.some(([name])=>name==='cima_admin_description_proposals')).toBe(false);
+  fireEvent.click(screen.getByRole('button',{name:'Proposte'}));
   await waitFor(()=>expect(f.rpc.mock.calls.map(([name,args])=>[name,args]).sort()).toEqual([
     ['cima_admin_description_proposals',{p_kind:'cai',p_atlas_id:caiTarget.atlas_id}],
     ['cima_cms_description_publication_get',{p_kind:'cai',p_atlas_id:caiTarget.atlas_id}],
@@ -49,6 +52,8 @@ it('mounts real photo controls only for the selected gym inside the authorized a
   fireEvent.click(screen.getByRole('button',{name:'Torna all’elenco'}));
   fireEvent.change(screen.getByLabelText('Tipo di scheda'),{target:{value:'gym'}});
   fireEvent.click(await screen.findByRole('button',{name:'Palestra prova'}));
+  expect(screen.queryByRole('region',{name:'Presentazione foto'})).toBeNull();
+  fireEvent.click(screen.getByRole('button',{name:'Foto'}));
   const gallery = await screen.findByRole('region',{name:'Presentazione foto'});
   fireEvent.click(await within(gallery).findByRole('button',{name:'Usa come copertina'}));
   fireEvent.click(within(gallery).getByRole('button',{name:'Salva presentazione'}));
@@ -57,6 +62,7 @@ it('mounts real photo controls only for the selected gym inside the authorized a
   expect(f.rpc).toHaveBeenCalledWith('cima_gym_gallery_admin_save',{
     p_atlas_id:id,p_expected_revision:null,p_cover_id:'parete.webp',p_ordered_ids:['parete.webp'],p_hidden_ids:[],p_restore_revision:null,
   });
+  fireEvent.click(screen.getByRole('button',{name:'Descrizione'}));
   const button = screen.getByRole('button',{name:'Salva nuova revisione'}) as HTMLButtonElement;
   expect(button.disabled).toBe(true);
 });
