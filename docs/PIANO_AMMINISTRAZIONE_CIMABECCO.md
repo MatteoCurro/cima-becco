@@ -72,6 +72,11 @@ La bacheca, Media, «Gestisci scheda» e «I miei contenuti» sono già online, 
 - Media #363, commit `e52a19c`: [UI e dati](https://github.com/MatteoCurro/cima-becco/actions/runs/47519357587), [identità](https://github.com/MatteoCurro/cima-becco/actions/runs/47519357656), audit e consenso verdi. Pronto per il prossimo rilascio singolo, ancora spento; non richiede una variabile da Matteo.
 - [I miei contenuti #364](https://github.com/MatteoCurro/cima-becco/pull/364), commit `4ea71f8`: isolati i quattro file dell’account sulla base dei corsi online, senza sovrapposizione con Media. Superati il test mirato e Chromium a 390/1440 px con identità simulate: nessuna lettura degli incarichi per anonimo/email non confermata, 20 → 1 per il titolare, collegamento corretto all’editor, proposte e impostazioni raggiungibili senza scritture. Ciò non rilascia né copertina profilo né nuove statistiche. Prima di pubblicare: attendere Media, completare i controlli in GitHub e cablare il flag separatamente.
 
+### Checkpoint ore 14:22: candidati isolati, nessun rilascio
+
+- Media #363: [`e6a242f`](https://github.com/MatteoCurro/cima-becco/commit/e6a242ffb9fcee0da47f7d86c663d9262ebe69d6) attiva la configurazione solo in bozza (unico cambiamento da `e52a19c`). 15 test verdi e controllo diretto delle uscite workflow: workspace attivo senza variabili aggiuntive, veto disattiva solo workspace, Media precedente resta attivo. Attendere i controlli del commit esatto: nella normale sessione di rilascio usare squash esplicito, verifica Pages e bundle sul dominio; non occorre ripetere il cambio del file, né toccare Supabase.
+- Account #364: [`c63f414`](https://github.com/MatteoCurro/cima-becco/commit/c63f41436b11d97a0b2dcb115e1867e8956b649d) aggiunge solo il test di ritorno alla vista precedente. Chromium verde a 390 px con flag spento (incarichi e contributi disponibili, nessuna scrittura), a 390 e 1440 accesi. Restano controllo del commit su GitHub e cablaggio separato dopo Media. Nessuna produzione modificata.
+
 ## 1. Tre spazi distinti, un solo sistema di permessi
 
 | Spazio | Chi lo usa | Cosa deve poter fare |
