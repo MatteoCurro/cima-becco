@@ -1,12 +1,17 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { useAuthUser } from '../lib/auth';
 import { boardDraftAssignment, EMPTY_BOARD_FORM, prepareBoardDraft, PRIVATE_ORG_BOARD_READY,
   getBoardDraft, listBoardDrafts, saveBoardDraft, updateBoardDraft,
-  DIRECT_COURSE_PUBLICATION_READY, publishNewBoardCourse,
+  DIRECT_COURSE_PUBLICATION_READY, DIRECT_RICH_NEWS_READY, publishNewBoardItem,
   type BoardDraftDetail, type BoardDraftRow, type BoardForm, type BoardScope } from '../lib/privateOrganizationBoard';
 import { OrganizationBoardPublicationControls } from './OrganizationBoardPublicationControls';
 import './organizationClaimRequest.css';
 import './organizationPrivateBoard.css';
+import './organizationRichNews.css';
+import {EditorContentView} from '../lib/editorContentRender';
+import {emptyNewsBodyV1,fromNewsEditor} from '../lib/newsBodyV1';
+const RichNewsEditor=import.meta.env.VITE_ORG_NEWS_RICH_EDITOR_ENABLED==='true'
+  ? lazy(()=>import('./OrganizationNewsBodyEditor')):null;
 
 export type OrganizationBoardWorkspaceProps=BoardScope&{
   enabled?:boolean;managerAssignment?:string;venueName?:string;publicHref?:string;
@@ -34,6 +39,9 @@ function BoardEditor({kind,atlasId,managerAssignment,venueName,publicHref}:Works
   const [opened,setOpened]=useState(false);
   const [editing,setEditing]=useState<BoardDraftDetail|null>(null);
   const [form,setForm]=useState(EMPTY_BOARD_FORM);
+  const [editingRich,setEditingRich]=useState(false);
+  const [richProblem,setRichProblem]=useState<string|null>(null);
+  const readOnlyRich=Boolean(form.bodyV1&&!RichNewsEditor);
   const [busy,setBusy]=useState(false);
   const [publicationPending,setPublicationPending]=useState(false);
   const [retry,setRetry]=useState(false);
@@ -45,6 +53,8 @@ function BoardEditor({kind,atlasId,managerAssignment,venueName,publicHref}:Works
 
   const coursePilot=DIRECT_COURSE_PUBLICATION_READY&&Boolean(assignment&&assignment===managerAssignment&&publicHref);
   const directCourse=coursePilot&&!editing&&form.postType==='course';
+  const directNews=coursePilot&&DIRECT_RICH_NEWS_READY&&!editing&&form.postType==='news'&&!!form.bodyV1;
+  const direct=directCourse||directNews;
 
   function showRows(value:BoardDraftRow[],pageIndex:number) {
     setRows(value);
@@ -65,7 +75,7 @@ function BoardEditor({kind,atlasId,managerAssignment,venueName,publicHref}:Works
   },[kind,atlasId]);
 
   function deny() {
-    setAssignment(null);setForm(EMPTY_BOARD_FORM);setEditing(null);setRows([]);
+    setAssignment(null);setForm(EMPTY_BOARD_FORM);setEditingRich(false);setRichProblem(null);setEditing(null);setRows([]);
     attempt.current=null;setRetry(false);setStale(false);
     setNotice({type:'alert',value:'L’incarico non è più confermato per questa scheda.'});
   }
@@ -95,7 +105,7 @@ function BoardEditor({kind,atlasId,managerAssignment,venueName,publicHref}:Works
       const answer=await getBoardDraft({kind,atlasId},assignment,id,active.signal);
       if(active.signal.aborted)return;
       if(answer.status==='ok'){
-        setEditing(answer.value);setForm(answer.value.form);setOpened(true);setStale(false);setRetry(false);attempt.current=null;
+        setEditing(answer.value);setForm(answer.value.form);setEditingRich(false);setRichProblem(null);setOpened(true);setStale(false);setRetry(false);attempt.current=null;
       }else if(answer.status==='denied')deny();
       else setNotice({type:'alert',value:'Bozza non disponibile per questo incarico.'});
     }catch{if(!active.signal.aborted)setNotice({type:'alert',value:'Bozza non disponibile per questo incarico.'});}
@@ -104,14 +114,14 @@ function BoardEditor({kind,atlasId,managerAssignment,venueName,publicHref}:Works
   async function submit(event:FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const active=controller.current;
-    if(!assignment||!active||inFlight.current||stale||publicationPending)return;
+    if(!assignment||!active||inFlight.current||stale||publicationPending||richProblem||readOnlyRich)return;
     try{
       const button=(event.nativeEvent as SubmitEvent).submitter;
       const forReview=Boolean(editing&&button instanceof HTMLButtonElement&&button.value==='review');
-      const publish=directCourse&&button instanceof HTMLButtonElement&&button.value==='publish';
+      const publish=direct&&button instanceof HTMLButtonElement&&button.value==='publish';
       if(!attempt.current){
         const draft=prepareBoardDraft(form);
-        if(publish&&!draft.sessions.some(session=>Date.parse(session.ends_at)>Date.now())){
+        if(publish&&directCourse&&!draft.sessions.some(session=>Date.parse(session.ends_at)>Date.now())){
           throw Error('Indica almeno una sessione non ancora conclusa.');
         }
         attempt.current={id:crypto.randomUUID(),draft,forReview,publish};
@@ -122,13 +132,13 @@ function BoardEditor({kind,atlasId,managerAssignment,venueName,publicHref}:Works
     let reload=false;
     try{
       const answer=current.publish
-        ? await publishNewBoardCourse({kind,atlasId},assignment,current.draft,current.id,active.signal)
+        ? await publishNewBoardItem({kind,atlasId},assignment,current.draft,current.id,active.signal)
         : editing ? await updateBoardDraft({kind,atlasId},assignment,editing,current.draft,current.id,current.forReview,active.signal)
         : await saveBoardDraft({kind,atlasId},assignment,current.draft,current.id,active.signal);
       if(active.signal.aborted)return;
       if(answer.status==='published'){
-        attempt.current=null;setRetry(false);setForm(EMPTY_BOARD_FORM);setOpened(false);reload=true;
-        setNotice({type:'status',value:'Corso pubblicato sulla scheda.',published:true});
+        attempt.current=null;setRetry(false);setForm(EMPTY_BOARD_FORM);setEditingRich(false);setRichProblem(null);setOpened(false);reload=true;
+        setNotice({type:'status',value:current.draft.post.post_type==='news'?'Notizia pubblicata sulla scheda.':'Corso pubblicato sulla scheda.',published:true});
         window.dispatchEvent(new CustomEvent('cb-organization-board-public-changed',{detail:{kind,atlasId}}));
       }else if(answer.status==='saved') {
         setNotice({type:'status',value:current.forReview
@@ -136,12 +146,23 @@ function BoardEditor({kind,atlasId,managerAssignment,venueName,publicHref}:Works
           : 'Bozza privata salvata. Nulla è stato pubblicato.'});
         attempt.current=null;setRetry(false);
         if(editing&&'revision' in answer&&typeof answer.revision==='number') {
-          const updated={...editing,form,revision:answer.revision,reviewReady:current.forReview};
+          let updated={...editing,form,revision:answer.revision,reviewReady:current.forReview};
+          if(current.draft.post.body_v1){
+            // Do not preview or publish potentially different optimistic content.
+            const actual=await getBoardDraft({kind,atlasId},assignment,editing.id,active.signal)
+              .catch(()=>({status:'unknown'} as const));
+            if(active.signal.aborted)return;
+            if(actual.status==='denied'){deny();return;}
+            if(actual.status!=='ok'||actual.value.revision!==answer.revision||!actual.value.form.bodyV1){
+              setStale(true);setNotice({type:'alert',value:'Salvataggio confermato. Ricarica la revisione per verificare il testo effettivo.'});return;
+            }
+            updated=actual.value;setForm(updated.form);setEditingRich(false);setRichProblem(null);
+          }
           setEditing(updated);
           setRows(previous=>previous.map(row=>row.id===updated.id
             ? {...row,title:form.title.trim(),revision:updated.revision,reviewReady:updated.reviewReady}:row));
         }else{
-          setForm(EMPTY_BOARD_FORM);setOpened(false);reload=true;
+          setForm(EMPTY_BOARD_FORM);setEditingRich(false);setRichProblem(null);setOpened(false);reload=true;
         }
       }else if(answer.status==='denied')deny();
       else if(answer.status==='stale'){
@@ -152,14 +173,14 @@ function BoardEditor({kind,atlasId,managerAssignment,venueName,publicHref}:Works
         if(!editing)setAssignment(null);
       }else if(answer.status==='invalid'){
         attempt.current=null;setRetry(false);
-        setNotice({type:'alert',value:current.publish?'Impossibile pubblicare. Controlla i dati e gli orari del corso.':'Bozza rifiutata. Verifica i dati e le sessioni; il testo resta nel modulo.'});
+        setNotice({type:'alert',value:current.publish?'Impossibile pubblicare. Controlla il contenuto e, per i corsi, gli orari.':'Bozza rifiutata. Verifica i dati e le sessioni; il testo resta nel modulo.'});
       }else{
         setRetry(true);
-        setNotice({type:'alert',value:current.publish?'Pubblicazione non confermata. Riprova senza duplicare il corso.':'Salvataggio non confermato. Riprova senza duplicare la bozza.'});
+        setNotice({type:'alert',value:current.publish?(current.draft.post.post_type==='news'?'Pubblicazione non confermata. Riprova senza duplicare la notizia.':'Pubblicazione non confermata. Riprova senza duplicare il corso.'):'Salvataggio non confermato. Riprova senza duplicare la bozza.'});
       }
     }catch{
       if(!active.signal.aborted){
-        setRetry(true);setNotice({type:'alert',value:current.publish?'Pubblicazione non confermata. Riprova senza duplicare il corso.':'Salvataggio non confermato. Riprova senza duplicare la bozza.'});
+        setRetry(true);setNotice({type:'alert',value:current.publish?(current.draft.post.post_type==='news'?'Pubblicazione non confermata. Riprova senza duplicare la notizia.':'Pubblicazione non confermata. Riprova senza duplicare il corso.'):'Salvataggio non confermato. Riprova senza duplicare la bozza.'});
       }
     }finally{
       inFlight.current=false;
@@ -171,7 +192,7 @@ function BoardEditor({kind,atlasId,managerAssignment,venueName,publicHref}:Works
   if(!assignment)return notice?<p role={notice.type}>{notice.value}</p>:null;
   return <section className="cb-organization-claim cb-private-board" aria-label={coursePilot?'Gestione di notizie e corsi':'Bozze private della bacheca'}>
     <h3>{coursePilot?'Notizie e corsi':'Bozze della bacheca'}</h3>
-    <p>{coursePilot?'Pubblica un nuovo corso o riprendi un contenuto salvato.':'Prepara una notizia o un corso per questa organizzazione. Le bozze non compaiono sul sito.'}</p>
+    <p>{coursePilot?(DIRECT_RICH_NEWS_READY?'Pubblica una notizia o un corso, oppure riprendi un contenuto salvato.':'Pubblica un nuovo corso o riprendi un contenuto salvato.'):'Prepara una notizia o un corso per questa organizzazione. Le bozze non compaiono sul sito.'}</p>
     {notice&&<p role={notice.type}>{notice.value}{notice.published&&publicHref&&<> <a href={publicHref}>Visualizza scheda</a></>}</p>}
     {!opened?<div>
       <h4>{coursePilot?'Contenuti salvati':'Le mie bozze'}</h4>
@@ -184,18 +205,42 @@ function BoardEditor({kind,atlasId,managerAssignment,venueName,publicHref}:Works
         {page>0&&<button className="btn btn-light" type="button" disabled={busy} onClick={()=>void loadPage(null,0)}>Torna alla prima pagina</button>}
         {next&&<button className="btn btn-light" type="button" disabled={busy} onClick={()=>void loadPage(next,page+1)}>Bozze successive</button>}
         {coursePilot&&<button className="btn btn-accent" type="button" disabled={busy}
-          onClick={()=>{setForm({...EMPTY_BOARD_FORM,postType:'course'});setEditing(null);setOpened(true);setNotice(null);}}>Nuovo corso</button>}
-        <button className="btn btn-light" type="button" disabled={busy} onClick={()=>{setForm(EMPTY_BOARD_FORM);setEditing(null);setOpened(true);setNotice(null);}}>{coursePilot?'Nuova notizia':'Nuova bozza'}</button>
+          onClick={()=>{setForm({...EMPTY_BOARD_FORM,postType:'course'});setEditingRich(false);setRichProblem(null);setEditing(null);setOpened(true);setNotice(null);}}>Nuovo corso</button>}
+        <button className="btn btn-light" type="button" disabled={busy} onClick={()=>{const useRich=coursePilot&&DIRECT_RICH_NEWS_READY;
+          setForm(useRich?{...EMPTY_BOARD_FORM,bodyV1:emptyNewsBodyV1()}:EMPTY_BOARD_FORM);
+          setEditingRich(useRich);setRichProblem(null);setEditing(null);setOpened(true);setNotice(null);}}>{coursePilot?'Nuova notizia':'Nuova bozza'}</button>
       </div>
     </div>:<form onSubmit={submit} aria-busy={busy}>
       {editing&&<p>Versione {editing.revision}{editing.reviewReady?' · Pronta per verifica interna':''}</p>}
       {directCourse&&<h4>Nuovo corso</h4>}
+      {directNews&&<h4>Nuova notizia</h4>}
       <fieldset disabled={busy||retry||publicationPending}>
-        {!directCourse&&<label>Contenuto<select disabled={!!editing} value={form.postType} onChange={event=>change('postType',event.target.value as BoardForm['postType'])}>
+        {!direct&&<label>Contenuto<select disabled={!!editing||!!form.bodyV1} value={form.postType} onChange={event=>change('postType',event.target.value as BoardForm['postType'])}>
           <option value="news">Notizia</option><option value="course">Corso</option>
         </select></label>}
         <label>Titolo<input value={form.title} maxLength={180} required onChange={event=>change('title',event.target.value)}/></label>
-        <label>{directCourse?'Descrizione del corso':'Testo della bozza'}<textarea value={form.body} maxLength={20000} required rows={5} onChange={event=>change('body',event.target.value)}/></label>
+        {form.bodyV1
+          ? <>
+            {RichNewsEditor&&editingRich?<Suspense fallback={<p role="status">Apertura editor…</p>}>
+              <RichNewsEditor body={form.bodyV1.body} disabled={busy||retry||publicationPending} onChange={body=>{
+                try{change('bodyV1',fromNewsEditor(body));setRichProblem(null);}
+                catch(error){setRichProblem(error instanceof Error?error.message:'Testo non valido.');}
+              }}/>
+            </Suspense>:RichNewsEditor
+              ? <button className="btn btn-light" type="button" onClick={()=>setEditingRich(true)}>Modifica testo formattato</button>
+              : <p>Questa notizia contiene formattazione. L’editor non è attivo: il testo resta in sola lettura.</p>}
+            {richProblem?<p role="alert">{richProblem}</p>:<section className="cb-news-rich-body" aria-label="Anteprima del testo">
+              <h4>Anteprima del testo</h4>
+              <EditorContentView value={form.bodyV1}/>
+            </section>}
+          </>
+          : <>
+            <label>{directCourse?'Descrizione del corso':'Testo della bozza'}<textarea value={form.body} maxLength={20000} required rows={5} onChange={event=>change('body',event.target.value)}/></label>
+            {RichNewsEditor&&form.postType==='news'&&!editing&&!form.body&&
+              <button className="btn btn-light" type="button" onClick={()=>{change('bodyV1',emptyNewsBodyV1());setEditingRich(true);}}>
+                Inizia con il testo formattato
+              </button>}
+          </>}
         {form.postType==='course'&&<>
           <label>Tipo di corso<select value={form.environment} required onChange={event=>{
             const environment=event.target.value;
@@ -241,20 +286,20 @@ function BoardEditor({kind,atlasId,managerAssignment,venueName,publicHref}:Works
         </>}
       </fieldset>
       <div className="cb-private-board__actions">
-        {!stale&&(!retry||!attempt.current?.publish)&&<button className={directCourse?'btn btn-light':'btn btn-accent'}
-          type="submit" disabled={busy||publicationPending}>{busy?'Salvataggio in corso…':retry?'Riprova il salvataggio':editing?'Salva modifiche':directCourse?'Salva bozza':'Salva bozza privata'}</button>}
-        {!stale&&directCourse&&(!retry||attempt.current?.publish)&&<button className="btn btn-accent" type="submit" value="publish"
-          disabled={busy||publicationPending}>{busy?'Pubblicazione in corso…':retry?'Riprova la pubblicazione':'Pubblica'}</button>}
-        {editing&&!retry&&!stale&&<button className="btn btn-light" type="submit" value="review" disabled={busy||publicationPending}>Salva e segna pronta</button>}
+        {!stale&&(!retry||!attempt.current?.publish)&&<button className={direct?'btn btn-light':'btn btn-accent'}
+          type="submit" disabled={busy||publicationPending||readOnlyRich||!!richProblem}>{busy?'Salvataggio in corso…':retry?'Riprova il salvataggio':editing?'Salva modifiche':direct?'Salva bozza':'Salva bozza privata'}</button>}
+        {!stale&&direct&&(!retry||attempt.current?.publish)&&<button className="btn btn-accent" type="submit" value="publish"
+          disabled={busy||publicationPending||readOnlyRich||!!richProblem}>{busy?'Pubblicazione in corso…':retry?'Riprova la pubblicazione':'Pubblica'}</button>}
+        {editing&&!retry&&!stale&&<button className="btn btn-light" type="submit" value="review" disabled={busy||publicationPending||readOnlyRich||!!richProblem}>Salva e segna pronta</button>}
         {editing&&stale&&<button className="btn btn-light" type="button" disabled={busy} onClick={()=>void openExisting(editing.id)}>Carica la versione corrente</button>}
         <button className="btn btn-light" type="button" disabled={busy||retry||publicationPending} onClick={()=>{
-          setOpened(false);setEditing(null);setForm(EMPTY_BOARD_FORM);setNotice(null);setStale(false);setRetry(false);attempt.current=null;
+          setOpened(false);setEditing(null);setForm(EMPTY_BOARD_FORM);setEditingRich(false);setRichProblem(null);setNotice(null);setStale(false);setRetry(false);attempt.current=null;
         }}>{coursePilot?'Annulla':'Torna alle bozze senza salvare'}</button>
       </div>
       {editing&&!stale&&!retry&&<small>Segnare pronta la versione non invia né pubblica nulla.</small>}
     </form>}
     {opened&&editing&&!stale&&!retry&&<OrganizationBoardPublicationControls kind={kind} atlasId={atlasId}
       assignment={assignment} id={editing.id} revision={editing.revision}
-      disabled={busy||JSON.stringify(form)!==JSON.stringify(editing.form)} onPending={setPublicationPending}/>}
+      disabled={busy||!!richProblem||JSON.stringify(form)!==JSON.stringify(editing.form)} onPending={setPublicationPending}/>}
   </section>;
 }
