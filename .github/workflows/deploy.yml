@@ -69,6 +69,7 @@ jobs:
         env:
           CIMABECCO_EDITORIAL_REPOSITORY_FLAG: ${{ vars.CIMABECCO_EDITORIAL_ADMIN_ENABLED }}
           CIMABECCO_EDITORIAL_MEDIA_REPOSITORY_FLAG: ${{ vars.CIMABECCO_EDITORIAL_MEDIA_ENABLED }}
+          CIMABECCO_EDITORIAL_MEDIA_WORKSPACE_REPOSITORY_FLAG: ${{ vars.CIMABECCO_EDITORIAL_MEDIA_WORKSPACE_ENABLED }}
           CIMABECCO_ORG_DOSSIER_MANAGEMENT_REPOSITORY_FLAG: ${{ vars.CIMABECCO_ORG_DOSSIER_MANAGEMENT_ENABLED }}
           CIMABECCO_ORG_PRIVATE_BOARD_REPOSITORY_FLAG: ${{ vars.CIMABECCO_ORG_PRIVATE_BOARD_ENABLED }}
           CIMABECCO_ORG_BOARD_PUBLICATION_REPOSITORY_FLAG: ${{ vars.CIMABECCO_ORG_BOARD_PUBLICATION_ENABLED }}
@@ -80,10 +81,13 @@ jobs:
           printf 'enabled=%s\n' "$enabled" >> "$GITHUB_OUTPUT"
           printf 'Editorial panel build gate: %s\n' "$enabled"
           media_enabled="$(node scripts/resolve_org_panel_rollout.mjs --media)"
+          media_workspace_enabled="$(node scripts/resolve_org_panel_rollout.mjs --media-workspace)"
           dossier_management_enabled="$(node scripts/resolve_org_panel_rollout.mjs --dossier-management)"
           printf 'media_enabled=%s\n' "$media_enabled" >> "$GITHUB_OUTPUT"
+          printf 'media_workspace_enabled=%s\n' "$media_workspace_enabled" >> "$GITHUB_OUTPUT"
           printf 'dossier_management_enabled=%s\n' "$dossier_management_enabled" >> "$GITHUB_OUTPUT"
           printf 'Editorial Media build gate: %s\n' "$media_enabled"
+          printf 'Editorial Media workspace build gate: %s\n' "$media_workspace_enabled"
           printf 'Dossier management build gate: %s\n' "$dossier_management_enabled"
           private_board_enabled="$(node scripts/resolve_org_board_rollout.mjs private)"
           public_board_enabled="$(node scripts/resolve_org_board_rollout.mjs public)"
@@ -128,6 +132,7 @@ jobs:
           # Pannello editoriale, richieste e proiezioni CAI/palestre: attivazione separata e deliberata.
           VITE_EDITORIAL_ADMIN_ENABLED: ${{ steps.editorial.outputs.enabled }}
           VITE_EDITORIAL_MEDIA_ENABLED: ${{ steps.editorial.outputs.media_enabled }}
+          VITE_EDITORIAL_ADMIN_WORKSPACE_ENABLED: ${{ steps.editorial.outputs.media_workspace_enabled }}
           VITE_ORG_DOSSIER_MANAGEMENT_ENABLED: ${{ steps.editorial.outputs.dossier_management_enabled }}
           VITE_ORG_PRIVATE_BOARD_ENABLED: ${{ steps.editorial.outputs.private_board_enabled }}
           VITE_ORG_BOARD_PUBLICATION_ENABLED: ${{ steps.editorial.outputs.public_board_enabled }}

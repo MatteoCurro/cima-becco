@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
-import { resolveOrgPanelRollout as decide, resolveOrgMediaRollout as decideMedia } from './resolve_org_panel_rollout.mjs';
+import { resolveOrgPanelRollout as decide, resolveOrgMediaRollout as decideMedia, resolveOrgMediaWorkspaceRollout as workspace } from './resolve_org_panel_rollout.mjs';
 
 test('a dark release remains OFF even with a legacy variable set true',()=>{
   for (const setting of [undefined,'','true','false','unexpected','TRUE'])
@@ -59,4 +59,22 @@ test('dossier workspace keeps a separate versioned setting, alongside the budget
   assert.equal(decide(config, 'true'), config.enabled);
   assert.equal(decide(config, 'false'), false);
   assert.equal(decide({enabled:false}, 'true'),false);
+});
+
+test('unified Media is separately reversible and never enables a disabled panel',()=>{
+  assert.equal(workspace(true,{enabled:false},'true'),false);
+  assert.equal(workspace(false,{enabled:true},'true'),false);
+  assert.equal(workspace(true,{enabled:true},undefined),true);
+  assert.equal(workspace(true,{enabled:true},'false'),false);
+  assert.equal(workspace(true,{enabled:true},'TRUE'),false);
+});
+
+test('Pages wires the unified workspace flag without changing the existing Media switch',()=>{
+  const yaml=readFileSync(new URL('../.github/workflows/deploy.yml',import.meta.url),'utf8');
+  assert.match(yaml,/resolve_org_panel_rollout\.mjs --media-workspace/);
+  const expr=(value)=>'$'+'{{ '+value+' }}';
+  assert.ok(yaml.includes('VITE_EDITORIAL_ADMIN_WORKSPACE_ENABLED: '+expr('steps.editorial.outputs.media_workspace_enabled')));
+  const config=JSON.parse(readFileSync(new URL('../config/organization-media-workspace-release.json',import.meta.url),'utf8'));
+  assert.equal(typeof config.enabled,'boolean');
+  assert.match(yaml,/check_pages_artifact_budget\.mjs dist/);
 });
