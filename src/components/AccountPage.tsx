@@ -16,7 +16,9 @@ import { AuthModal } from './AuthModal';
 import { DossierPageShell } from '../cimabecco-v1/DossierPageShell';
 import { PublicProfileSettings } from './PublicProfileSettings';
 
-import {MyContentAccountNav,MyContentAssignments,myContentView} from './MyContentAccount';
+import {MyContentAccountNav,MyContentAssignments,MyContentDesk,myContentView} from './MyContentAccount';
+
+const contentDeskEnabled = import.meta.env.VITE_EDITORIAL_ACCOUNT_WORKSPACE_ENABLED === 'true';
 
 const VIEW_LABEL = { routes: 'Your routes', stats: 'Stats', saved: 'Saved' } as const;
 
@@ -37,6 +39,10 @@ export function AccountPage() {
   const overview = view==='routes' && content==='overview';
   const label = content==='assignments'?'Schede assegnate':content==='contributions'?'Proposte e contributi':VIEW_LABEL[view];
 
+  // Avoid a second navigation and the Atlas cover when managing account content.
+  if(contentDeskEnabled&&user&&content!=='overview')
+    return <MyContentDesk key={user.id+':'+content} accountId={user.id} view={content}/>;
+
   return (
     <div className="cbv1-account-page">
       <DossierPageShell category="routes" backHref="/#routes" backLabel="Esplora Cima Becco"
@@ -55,7 +61,11 @@ export function AccountPage() {
             <div className="cbv1-account-flow">
               <AccountIdentity user={user} routes={routes} view={view} />
               <div className="ac-content">
-                <MyContentAccountNav />
+                {contentDeskEnabled&&overview ? <section className="ac-card cb-my-content__body" aria-labelledby="account-content-start">
+                  <h2 className="ac-h2" id="account-content-start">I miei contenuti</h2>
+                  <p>Apri le schede che gestisci o controlla le proposte che hai inviato.</p>
+                  <MyContentAccountNav />
+                </section> : <MyContentAccountNav />}
                 {content==='assignments'&&<section className="ac-card cb-my-content__body">
                   <MyContentAssignments key={user.id} accountId={user.id} />
                 </section>}

@@ -96,6 +96,15 @@ jobs:
           printf 'public_board_enabled=%s\n' "$public_board_enabled" >> "$GITHUB_OUTPUT"
           printf 'direct_course_enabled=%s\n' "$direct_course_enabled" >> "$GITHUB_OUTPUT"
           printf 'Organization Board build gates: private=%s public=%s\n' "$private_board_enabled" "$public_board_enabled"
+      - name: Resolve versioned account workspace rollout
+        id: editorial_account
+        env:
+          CIMABECCO_ACCOUNT_WORKSPACE_REPOSITORY_FLAG: ${{ vars.CIMABECCO_EDITORIAL_ACCOUNT_WORKSPACE_ENABLED }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          account_enabled="$(node scripts/resolve_org_account_workspace.mjs)"
+          printf 'enabled=%s\n' "$account_enabled" >> "$GITHUB_OUTPUT"
       - name: Verify Board build flag isolation
         run: node --test scripts/test_org_board_rollout.mjs
       - run: npm run build
@@ -139,6 +148,7 @@ jobs:
           VITE_ORG_DIRECT_COURSE_ENABLED: ${{ steps.editorial.outputs.direct_course_enabled }}
           # Iscrizioni ancora non pubbliche: QA signup/reset/delete e antispam da finire.
           # Solo UI: Supabase Auth API va gestita separatamente con policy server.
+          VITE_EDITORIAL_ACCOUNT_WORKSPACE_ENABLED: ${{ steps.editorial_account.outputs.enabled }}
           VITE_COMMUNITY_PUBLIC_SIGNUP_ENABLED: 'false'
           # Hard off: routes/reviews/photos/report legacy NON hanno schema né QA.
           VITE_COMMUNITY_ARCHIVE_ENABLED: 'false'
