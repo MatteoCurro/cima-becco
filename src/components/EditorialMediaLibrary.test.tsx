@@ -63,7 +63,7 @@ test('reviewing the actual King Rock album reaches the next gym and does not inv
   expect(sharedAssets.map(asset => asset.placements.length).sort()).toEqual([1, 2]);
 });
 
-test('cover review saves only an approved choice with exact CAS, then advances only on a confirmed revision', async () => {
+test('single cover edit retries with exact CAS without changing the selected gym', async () => {
   const gyms = catalogue.gyms as EditorialMediaGym[];
   const king = gyms.find(gym => gym.slug === 'king-rock-verona')!;
   const photos = selectGymMedia(king.media,king.slug,'photo');
@@ -99,7 +99,7 @@ test('cover review saves only an approved choice with exact CAS, then advances o
   fireEvent.click(selected);
   expect(within(choice).getByText('Anteprima, non ancora salvata')).toBeTruthy();
   expect(calls).toEqual([]);
-  const save = within(choice).getByRole('button',{name:'Salva copertina e continua'});
+  const save = within(choice).getByRole('button',{name:'Salva copertina'});
   fireEvent.click(save);
   await within(choice).findByRole('alert');
   expect(screen.queryByText('Copertina salvata: King Rock.')).toBeNull();
@@ -123,7 +123,7 @@ test('cover review saves only an approved choice with exact CAS, then advances o
   expect(loaded).toEqual([king.id,king.id,king.id]);
   expect(calls.map(call=>call.p_expected_revision)).toEqual(['7','8','9']);
   expect(callbacks).toEqual([king.id+':10']);
-  expect(screen.getByRole<HTMLOptionElement>('option',{name:/Kletterhalle Sexten/}).selected).toBe(true);
+  expect(screen.getByRole<HTMLOptionElement>('option',{name:/King Rock/}).selected).toBe(true);
 });
 
 test('cover sequence opens the next album without requiring another edit click or saving a skipped choice', async () => {
@@ -145,7 +145,7 @@ test('cover sequence opens the next album without requiring another edit click o
   render(<EditorialMediaLibrary catalogue={selectedGyms} reviewShortcut presentation={{status:'ready',rows:new Map()}}
     localMediaBase="/" gymHref={gym=>'/palestre/'+gym.slug+'/'} coverAdapter={adapter}/>);
   expect(loaded).toEqual([]);
-  fireEvent.click(screen.getByRole('button',{name:'Inizia revisione copertine'}));
+  fireEvent.click(screen.getByRole('button',{name:'Inizia revisione foto'}));
   await screen.findByRole('heading',{name:'Copertina: King Rock'});
   await waitFor(()=>expect(loaded).toEqual([gym.id]));
   fireEvent.click(screen.getByRole('button',{name:'Salta e continua'}));
