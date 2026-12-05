@@ -106,7 +106,16 @@ jobs:
           account_enabled="$(node scripts/resolve_org_account_workspace.mjs)"
           printf 'enabled=%s\n' "$account_enabled" >> "$GITHUB_OUTPUT"
       - name: Verify Board build flag isolation
-        run: node --test scripts/test_org_board_rollout.mjs
+        run: node --test scripts/test_org_board_rollout.mjs scripts/test_org_news_rollout.mjs
+      - name: Resolve versioned formatted News rollout
+        id: editorial_news
+        env:
+          CIMABECCO_NEWS_REPOSITORY_FLAG: ${{ vars.CIMABECCO_EDITORIAL_RICH_NEWS_ENABLED }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          enabled="$(node scripts/resolve_org_news_rollout.mjs)"
+          printf 'enabled=%s\n' "$enabled" >> "$GITHUB_OUTPUT"
       - run: npm run build
         env:
           # GitHub Pages serves a project site under /<repo>/, so asset URLs
@@ -146,6 +155,8 @@ jobs:
           VITE_ORG_PRIVATE_BOARD_ENABLED: ${{ steps.editorial.outputs.private_board_enabled }}
           VITE_ORG_BOARD_PUBLICATION_ENABLED: ${{ steps.editorial.outputs.public_board_enabled }}
           VITE_ORG_DIRECT_COURSE_ENABLED: ${{ steps.editorial.outputs.direct_course_enabled }}
+          VITE_ORG_NEWS_RICH_EDITOR_ENABLED: ${{ steps.editorial_news.outputs.enabled }}
+          VITE_ORG_DIRECT_RICH_NEWS_ENABLED: ${{ steps.editorial_news.outputs.enabled }}
           # Iscrizioni ancora non pubbliche: QA signup/reset/delete e antispam da finire.
           # Solo UI: Supabase Auth API va gestita separatamente con policy server.
           VITE_EDITORIAL_ACCOUNT_WORKSPACE_ENABLED: ${{ steps.editorial_account.outputs.enabled }}

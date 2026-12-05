@@ -1,6 +1,9 @@
 import { useEffect, useId, useState } from 'react';
 import { SUPABASE_CONFIGURED, supabase } from '../lib/api';
 import type { PublishedBoardScope } from './OrganizationPublishedBoardSlot';
+import {EditorContentView} from '../lib/editorContentRender';
+import {readNewsBodyV1} from '../lib/newsBodyV1';
+import './organizationRichNews.css';
 import './organizationPublishedBoard.css';
 
 const BOARD_CHANGED = 'cb-organization-board-public-changed';
@@ -15,6 +18,7 @@ type BoardItem = {
   post_type: 'news' | 'course';
   title: string;
   body: string;
+  body_v1?: unknown;
   published_at: string;
   hero_media_id: string | null;
   course_environment: string | null;
@@ -51,6 +55,18 @@ function isBoardItem(value: unknown): value is BoardItem {
     count(value.fee_minor, 100000000) && (value.fee_minor === null ? value.fee_currency === null : value.fee_currency === 'EUR') &&
     count(value.places_available, 100000) && Array.isArray(value.sessions) && value.sessions.every(isSession) &&
     (value.post_type === 'news' ? value.sessions.length === 0 : value.sessions.length >= 1 && value.sessions.length <= 6);
+}
+
+function PublishedBody({item}:{item:BoardItem}) {
+  if(item.post_type==='news'&&item.body_v1!=null){
+    try{
+      const body=readNewsBodyV1(item.body_v1);
+      return <div className="cb-news-rich-body"><EditorContentView value={body}/></div>;
+    }catch{
+      return <p className="cbv1-org__text cbv1-organization-published__body">Formato del testo non disponibile.</p>;
+    }
+  }
+  return <p className="cbv1-org__text cbv1-organization-published__body">{item.body}</p>;
 }
 
 function CourseDetails({ item }: { item: BoardItem }) {
@@ -119,7 +135,7 @@ export function OrganizationPublishedBoard({ kind, atlasId, renderHero }: Publis
         <h3>{item.title}</h3>
         <p className="cbv1-feed__date">Pubblicato il <time dateTime={item.published_at}>{dayFormat.format(new Date(item.published_at))}</time></p>
         {kind === 'gym' && item.hero_media_id && renderHero?.(item.hero_media_id)}
-        <p className="cbv1-org__text cbv1-organization-published__body">{item.body}</p>
+        <PublishedBody item={item}/>
         {item.post_type === 'course' && <CourseDetails item={item}/>}
       </article>)}
     </div>
