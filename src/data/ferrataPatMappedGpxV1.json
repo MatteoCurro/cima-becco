@@ -52,6 +52,26 @@
       "filename": "amicizia-cima-sat-o404b.gpx",
       "sha256": "ec8d53eff3492fb34169a75d33879b08f7000c1763b89594a71f5d8a0ef312fe",
       "pointCount": 150
+    },
+    {
+      "id": "cb-ferrata-vf-0115",
+      "slug": "via-ferrata-del-canalone-rifugio-treviso",
+      "number": "E01",
+      "objectId": 39079,
+      "filename": "via-ferrata-del-canalone-rifugio-treviso-e01.gpx",
+      "sha256": "fe77d31177d3b3d1c68f27dafbc81022ad7eca76ce3fee335bd5a07f6db2e9da",
+      "pointCount": 24,
+      "channel": "reviewed-vieferrate"
+    },
+    {
+      "id": "cb-ferrata-vf-0114",
+      "slug": "sentiero-attrezzato-dino-buzzati-cimerlo",
+      "number": "E747",
+      "objectId": 39721,
+      "filename": "sentiero-attrezzato-dino-buzzati-cimerlo-e747.gpx",
+      "sha256": "a6ed2f5071db326556c17ba9d4dc2c007aa7e4b75c8c17cfb1a87c7297c2fc7e",
+      "pointCount": 241,
+      "channel": "reviewed-vieferrate"
     }
   ]
 }
