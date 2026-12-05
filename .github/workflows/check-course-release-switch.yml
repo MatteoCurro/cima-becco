@@ -1,0 +1,20 @@
+name: Check course release switch (read only)
+on:
+  push:
+    branches: [qa/editorial-course-vars-check]
+    paths: ['.github/workflows/check-course-release-switch.yml']
+permissions: {}
+jobs:
+  switch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Report only whether the non-secret course switch is on
+        env:
+          COURSE_SWITCH_ON: ${{ vars.CIMABECCO_ORG_DIRECT_COURSE_ENABLED == 'true' }}
+        run: |
+          if [ "$COURSE_SWITCH_ON" = true ]; then
+            echo "Course release switch: configured true"
+          else
+            echo "Course release switch: not configured true"
+          fi
