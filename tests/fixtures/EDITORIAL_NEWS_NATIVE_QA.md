@@ -1,0 +1,3 @@
+# Isolated News publication QA
+
+This branch is only a disposable GitHub Actions test. Do not merge it into the product or deploy it. It runs the editorial flow in Chromium through loopback PostgREST 14.8 and PostgreSQL 16 seeded with fictional accounts. The versioned prerequisite is an exact test copy of the #359 migration, not an instruction to apply it to a hosted database. The test generates its own signing key on the runner. GoTrue and a lost course response are simulated; no site URL, project credentials, or production rows are used. A successful run demonstrates two published snapshots, a single rich News document, initial denial for both API roles, and that stopping direct News leaves direct Course enabled.
