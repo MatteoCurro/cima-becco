@@ -1,10 +1,16 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type FormEvent } from 'react';
 import { useAuthUser } from '../lib/auth';
 import { boardDraftAssignment, EMPTY_BOARD_FORM, prepareBoardDraft, PRIVATE_ORG_BOARD_READY,
   getBoardDraft, listBoardDrafts, saveBoardDraft, updateBoardDraft,
   type BoardDraftDetail, type BoardDraftRow, type BoardForm, type BoardScope } from '../lib/privateOrganizationBoard';
 import { OrganizationBoardPublicationControls } from './OrganizationBoardPublicationControls';
+import {EditorContentView} from '../lib/editorContentRender';
+import {emptyNewsBodyV1,fromNewsEditor} from '../lib/newsBodyV1';
+import './organizationRichNews.css';
 import './organizationClaimRequest.css';
+
+const RichNewsEditor=import.meta.env.VITE_ORG_NEWS_RICH_EDITOR_ENABLED==='true'
+  ? lazy(()=>import('./OrganizationNewsBodyEditor')):null;
 import './organizationPrivateBoard.css';
 
 export function OrganizationPrivateBoard({enabled=false,...scope}:BoardScope&{enabled?:boolean}) {
@@ -24,6 +30,9 @@ function BoardEditor({kind,atlasId}:BoardScope) {
   const [opened,setOpened]=useState(false);
   const [editing,setEditing]=useState<BoardDraftDetail|null>(null);
   const [form,setForm]=useState(EMPTY_BOARD_FORM);
+  const [editingRich,setEditingRich]=useState(false);
+  const [richProblem,setRichProblem]=useState<string|null>(null);
+  const readOnlyRich=Boolean(form.bodyV1&&!RichNewsEditor);
   const [busy,setBusy]=useState(false);
   const [publicationPending,setPublicationPending]=useState(false);
   const [retry,setRetry]=useState(false);
@@ -52,7 +61,7 @@ function BoardEditor({kind,atlasId}:BoardScope) {
   },[kind,atlasId]);
 
   function deny() {
-    setAssignment(null);setForm(EMPTY_BOARD_FORM);setEditing(null);setRows([]);
+    setAssignment(null);setForm(EMPTY_BOARD_FORM);setEditingRich(false);setRichProblem(null);setEditing(null);setRows([]);
     attempt.current=null;setRetry(false);setStale(false);
     setNotice({type:'alert',value:'L’incarico non è più confermato per questa scheda.'});
   }
@@ -82,7 +91,7 @@ function BoardEditor({kind,atlasId}:BoardScope) {
       const answer=await getBoardDraft({kind,atlasId},assignment,id,active.signal);
       if(active.signal.aborted)return;
       if(answer.status==='ok'){
-        setEditing(answer.value);setForm(answer.value.form);setOpened(true);setStale(false);setRetry(false);attempt.current=null;
+        setEditing(answer.value);setForm(answer.value.form);setEditingRich(false);setRichProblem(null);setOpened(true);setStale(false);setRetry(false);attempt.current=null;
       }else if(answer.status==='denied')deny();
       else setNotice({type:'alert',value:'Bozza non disponibile per questo incarico.'});
     }catch{if(!active.signal.aborted)setNotice({type:'alert',value:'Bozza non disponibile per questo incarico.'});}
@@ -91,7 +100,7 @@ function BoardEditor({kind,atlasId}:BoardScope) {
   async function submit(event:FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const active=controller.current;
-    if(!assignment||!active||inFlight.current||stale||publicationPending)return;
+    if(!assignment||!active||inFlight.current||stale||publicationPending||richProblem||readOnlyRich)return;
     try{
       const button=(event.nativeEvent as SubmitEvent).submitter;
       const forReview=Boolean(editing&&button instanceof HTMLButtonElement&&button.value==='review');
@@ -110,12 +119,23 @@ function BoardEditor({kind,atlasId}:BoardScope) {
           : 'Bozza privata salvata. Nulla è stato pubblicato.'});
         attempt.current=null;setRetry(false);
         if(editing&&'revision' in answer&&typeof answer.revision==='number') {
-          const updated={...editing,form,revision:answer.revision,reviewReady:current.forReview};
+          let updated={...editing,form,revision:answer.revision,reviewReady:current.forReview};
+          if(current.draft.post.body_v1){
+            // Do not preview or publish potentially different optimistic content.
+            const actual=await getBoardDraft({kind,atlasId},assignment,editing.id,active.signal)
+              .catch(()=>({status:'unknown'} as const));
+            if(active.signal.aborted)return;
+            if(actual.status==='denied'){deny();return;}
+            if(actual.status!=='ok'||actual.value.revision!==answer.revision||!actual.value.form.bodyV1){
+              setStale(true);setNotice({type:'alert',value:'Salvataggio confermato. Ricarica la revisione per verificare il testo effettivo.'});return;
+            }
+            updated=actual.value;setForm(updated.form);setEditingRich(false);setRichProblem(null);
+          }
           setEditing(updated);
           setRows(previous=>previous.map(row=>row.id===updated.id
             ? {...row,title:form.title.trim(),revision:updated.revision,reviewReady:updated.reviewReady}:row));
         }else{
-          setForm(EMPTY_BOARD_FORM);setOpened(false);reload=true;
+          setForm(EMPTY_BOARD_FORM);setEditingRich(false);setRichProblem(null);setOpened(false);reload=true;
         }
       }else if(answer.status==='denied')deny();
       else if(answer.status==='stale'){
@@ -157,16 +177,37 @@ function BoardEditor({kind,atlasId}:BoardScope) {
       <div className="cb-private-board__actions">
         {page>0&&<button className="btn btn-light" type="button" disabled={busy} onClick={()=>void loadPage(null,0)}>Torna alla prima pagina</button>}
         {next&&<button className="btn btn-light" type="button" disabled={busy} onClick={()=>void loadPage(next,page+1)}>Bozze successive</button>}
-        <button className="btn btn-light" type="button" disabled={busy} onClick={()=>{setForm(EMPTY_BOARD_FORM);setEditing(null);setOpened(true);setNotice(null);}}>Nuova bozza</button>
+        <button className="btn btn-light" type="button" disabled={busy} onClick={()=>{setForm(EMPTY_BOARD_FORM);setEditingRich(false);setRichProblem(null);setEditing(null);setOpened(true);setNotice(null);}}>Nuova bozza</button>
       </div>
     </div>:<form onSubmit={submit} aria-busy={busy}>
       {editing&&<p>Versione {editing.revision}{editing.reviewReady?' · Pronta per verifica interna':''}</p>}
       <fieldset disabled={busy||retry||publicationPending}>
-        <label>Contenuto<select disabled={!!editing} value={form.postType} onChange={event=>change('postType',event.target.value as BoardForm['postType'])}>
+        <label>Contenuto<select disabled={!!editing||!!form.bodyV1} value={form.postType} onChange={event=>change('postType',event.target.value as BoardForm['postType'])}>
           <option value="news">Notizia</option><option value="course">Corso</option>
         </select></label>
-        <label>Titolo<input value={form.title} maxLength={180} required onChange={event=>change('title',event.target.value)}/></label>
-        <label>Testo della bozza<textarea value={form.body} maxLength={20000} required rows={5} onChange={event=>change('body',event.target.value)}/></label>
+        <label>Titolo<input value={form.title} maxLength={180} required readOnly={readOnlyRich} onChange={event=>change('title',event.target.value)}/></label>
+        {form.bodyV1
+          ? <>
+            {RichNewsEditor&&editingRich?<Suspense fallback={<p role="status">Apertura editor…</p>}>
+              <RichNewsEditor body={form.bodyV1.body} disabled={busy||retry||publicationPending} onChange={body=>{
+                try{change('bodyV1',fromNewsEditor(body));setRichProblem(null);}
+                catch(error){setRichProblem(error instanceof Error?error.message:'Testo non valido.');}
+              }}/>
+            </Suspense>:RichNewsEditor
+              ? <button className="btn btn-light" type="button" onClick={()=>setEditingRich(true)}>Modifica testo formattato</button>
+              : <p>Questa notizia contiene formattazione. L’editor non è attivo: il testo resta in sola lettura.</p>}
+            {richProblem?<p role="alert">{richProblem}</p>:<section className="cb-news-rich-body" aria-label="Anteprima del testo">
+              <h4>Anteprima del testo</h4>
+              <EditorContentView value={form.bodyV1}/>
+            </section>}
+          </>
+          : <>
+            <label>Testo della bozza<textarea value={form.body} maxLength={20000} required rows={5} onChange={event=>change('body',event.target.value)}/></label>
+            {RichNewsEditor&&form.postType==='news'&&!editing&&!form.body&&
+              <button className="btn btn-light" type="button" onClick={()=>{change('bodyV1',emptyNewsBodyV1());setEditingRich(true);}}>
+                Inizia con il testo formattato
+              </button>}
+          </>}
         {form.postType==='course'&&<>
           <label>Tipo di corso<select value={form.environment} required onChange={event=>change('environment',event.target.value)}>
             <option value="">Scegli il tipo</option><option value="indoor">Indoor</option><option value="ambiente">In ambiente</option>
@@ -201,17 +242,17 @@ function BoardEditor({kind,atlasId}:BoardScope) {
         </>}
       </fieldset>
       <div className="cb-private-board__actions">
-        {!stale&&<button className="btn btn-accent" type="submit" disabled={busy||publicationPending}>{busy?'Salvataggio in corso…':retry?'Riprova il salvataggio':editing?'Salva modifiche':'Salva bozza privata'}</button>}
-        {editing&&!retry&&!stale&&<button className="btn btn-light" type="submit" value="review" disabled={busy||publicationPending}>Salva e segna pronta</button>}
+        {!stale&&<button className="btn btn-accent" type="submit" disabled={busy||publicationPending||readOnlyRich||!!richProblem}>{busy?'Salvataggio in corso…':retry?'Riprova il salvataggio':editing?'Salva modifiche':'Salva bozza privata'}</button>}
+        {editing&&!retry&&!stale&&<button className="btn btn-light" type="submit" value="review" disabled={busy||publicationPending||readOnlyRich||!!richProblem}>Salva e segna pronta</button>}
         {editing&&stale&&<button className="btn btn-light" type="button" disabled={busy} onClick={()=>void openExisting(editing.id)}>Carica la versione corrente</button>}
         <button className="btn btn-light" type="button" disabled={busy||retry||publicationPending} onClick={()=>{
-          setOpened(false);setEditing(null);setForm(EMPTY_BOARD_FORM);setNotice(null);setStale(false);setRetry(false);attempt.current=null;
+          setOpened(false);setEditing(null);setForm(EMPTY_BOARD_FORM);setEditingRich(false);setRichProblem(null);setNotice(null);setStale(false);setRetry(false);attempt.current=null;
         }}>Torna alle bozze senza salvare</button>
       </div>
       {editing&&!stale&&!retry&&<small>Segnare pronta la versione non invia né pubblica nulla.</small>}
     </form>}
     {opened&&editing&&!stale&&!retry&&<OrganizationBoardPublicationControls kind={kind} atlasId={atlasId}
       assignment={assignment} id={editing.id} revision={editing.revision}
-      disabled={busy||JSON.stringify(form)!==JSON.stringify(editing.form)} onPending={setPublicationPending}/>}
+      disabled={busy||!!richProblem||JSON.stringify(form)!==JSON.stringify(editing.form)} onPending={setPublicationPending}/>}
   </section>;
 }
