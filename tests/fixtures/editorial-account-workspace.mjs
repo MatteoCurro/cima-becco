@@ -1,5 +1,6 @@
 // Run against Vite :5499 with fixture.localhost:5412 as the Supabase URL,
 // and VITE_EDITORIAL_ACCOUNT_WORKSPACE_ENABLED=true, VITE_ORG_DOSSIER_MANAGEMENT_ENABLED=true.
+// For rollback parity set VITE_EDITORIAL_ACCOUNT_WORKSPACE_ENABLED=false and BOARD_QA_ACCOUNT_WORKSPACE_OFF=true.
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 const origin='http://127.0.0.1:5499', api='http://fixture.localhost:5412';
@@ -47,6 +48,21 @@ async function open(width,mode){
 }
 const path='/#account/assegnazioni';
 try{
+  if(process.env.BOARD_QA_ACCOUNT_WORKSPACE_OFF==='true'){
+    const {c,page,reads,writes}=await open(390,'confirmed');
+    await page.goto(origin+path);
+    await page.getByRole('heading',{name:'Schede assegnate',exact:true}).first().waitFor();
+    await page.getByRole('link',{name:'Palestra prova 20',exact:true}).waitFor();
+    assert.equal(await page.locator('.cb-editorial-workspace').count(),0);
+    assert.deepEqual(reads,['0']);
+    await page.goto(origin+'/#account/contributi');
+    await page.getByRole('heading',{name:'Le mie modifiche alle falesie'}).waitFor();
+    assert.equal(await page.locator('.cb-editorial-workspace').count(),0);
+    assert.deepEqual(reads,['0']);
+    assert.deepEqual(writes,[]);
+    await c.close();
+    console.log('PASS 390px: flag off preserves legacy assignments and contributions without writes');
+  }else{
   const {c,page,reads}=await open(390,'anon');
   await page.goto(origin+path);
   await page.getByRole('button',{name:'Accedi',exact:true}).first().waitFor();
@@ -75,5 +91,6 @@ try{
     assert.deepEqual(writes,[]);
     await c.close();
     console.log('PASS '+width+'px: assigned only, pagination 20→1, correct editor link, contributions and settings');
+  }
   }
 }finally{await browser.close();}
