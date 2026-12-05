@@ -37,6 +37,11 @@ La bacheca, Media, «Gestisci scheda» e «I miei contenuti» sono già online, 
 - Preflight del progetto live in sola lettura: cinque operazioni richieste presenti e abilitate ai ruoli previsti; i quattro metodi di scrittura/stato non sono anonimi, la lettura pubblica sì. Bacheca accesa, tre migrazioni pregresse registrate, nuovo comando e relativa migrazione assenti come previsto. Il candidato ha il flag versionato spento. Nessuna modifica al sito o ai dati.
 - Da fare solo nella sessione di rilascio: verificare di nuovo commit/base e preflight, installare **il solo candidato #362** con comando chiuso, controllare che non sia eseguibile da anon/authenticated, verificare l’artefatto con le quattro opzioni esistenti, e solo allora coordinare l’apertura del comando con il rilascio dell’interfaccia. Mai installare il precedente #361 separatamente. Se il rilascio si interrompe o il controllo fallisce, chiudere per prima la sola operazione diretta; tenere attiva la bacheca e preservare corsi e storico. Verificare ingresso da una scheda e accesso per ruolo sul dominio; nessun contenuto finto in produzione. Il blocco si chiude con il flusso fruibile, non con il preflight verde.
 
+### Preparazione in parallelo, 5 dicembre ore 09:52
+
+- [Schede e contributi](https://github.com/MatteoCurro/cima-becco/commit/42832b31093f36b036ba76aa02bd0aefbbc6a35e): prova Chromium a 390/1440 px, 20 → 1 schede, collegamento all’editor, contributi e impostazioni. Nessuna lettura degli incarichi da anonimo o senza email confermata.
+- [Revisione foto](https://github.com/MatteoCurro/cima-becco/commit/f1a69a3c60b5e9a44b86b25098ee87e4849d4f24): mostra/nascondi più foto e scegli copertina con lo stesso salvataggio versionato. Nascondere non elimina file; non si può usare come copertina una foto nascosta. Confermato nel browser con API di prova: salta senza modificare a 390 px, cambia copertina e visibilità con una sola revisione e avanza a 1440 px. Nessun dato di produzione cambiato. Tre prove mirate coprono inoltre conflitti e salvataggi non confermati. I due rami non entrano nel primo rilascio del corso.
+
 ## 1. Tre spazi distinti, un solo sistema di permessi
 
 | Spazio | Chi lo usa | Cosa deve poter fare |
