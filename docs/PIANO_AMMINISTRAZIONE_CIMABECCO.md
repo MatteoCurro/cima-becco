@@ -31,6 +31,12 @@ La bacheca, Media, «Gestisci scheda» e «I miei contenuti» sono già online, 
 - **Prossima azione:** leggere l’[esito nativo del candidato aggiornato](https://github.com/MatteoCurro/cima-becco/actions/runs/47496129868), poi verificare in sola lettura firma e prerequisiti del progetto effettivo e aggiornare lo stato di rilascio. Nessun merge, variabile, migrazione o deploy da una verifica automatica. Il passaggio operativo va eseguito nella sessione di rilascio, non simulato con dati in produzione. Media e profilo rimangono in ramo separato e News ricche distinte (#359/#360).
 - **Regola di ripresa:** aggiornare riferimento verificabile, prossima azione e vero blocco al termine del lavoro. Se il lavoro non è attivo, riprenderlo o usare una strada alternativa; aggiornamenti, PR in bozza o una delega non verificata non costituiscono rilascio. Fermarsi per domanda all’utente solo se accesso o scelta non sono ottenibili in autonomia.
 
+### Controllo di rilascio del 5 dicembre, 09:20
+
+- [#362](https://github.com/MatteoCurro/cima-becco/pull/362) ancora in bozza, candidato `3fd0921`: quattro workflow standard verdi. Collaudo integrato con Chromium 390 px, PostgREST e PostgreSQL, compresi installazione chiusa e spegnimento che lascia leggibile la bacheca, [run 47496129868](https://github.com/MatteoCurro/cima-becco/actions/runs/47496129868).
+- Preflight del progetto live in sola lettura: cinque operazioni richieste presenti e abilitate ai ruoli previsti; i quattro metodi di scrittura/stato non sono anonimi, la lettura pubblica sì. Bacheca accesa, tre migrazioni pregresse registrate, nuovo comando e relativa migrazione assenti come previsto. Il candidato ha il flag versionato spento. Nessuna modifica al sito o ai dati.
+- Da fare solo nella sessione di rilascio: verificare di nuovo commit/base e preflight, installare **il solo candidato #362** con comando chiuso, controllare che non sia eseguibile da anon/authenticated, verificare l’artefatto con le quattro opzioni esistenti, e solo allora coordinare l’apertura del comando con il rilascio dell’interfaccia. Mai installare il precedente #361 separatamente. Se il rilascio si interrompe o il controllo fallisce, chiudere per prima la sola operazione diretta; tenere attiva la bacheca e preservare corsi e storico. Verificare ingresso da una scheda e accesso per ruolo sul dominio; nessun contenuto finto in produzione. Il blocco si chiude con il flusso fruibile, non con il preflight verde.
+
 ## 1. Tre spazi distinti, un solo sistema di permessi
 
 | Spazio | Chi lo usa | Cosa deve poter fare |
