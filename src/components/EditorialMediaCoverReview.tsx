@@ -2,12 +2,13 @@ import {useEffect,useRef,useState} from 'react';
 import {isEditorialCoverRevision,makeEditorialCoverReview,type EditorialCoverAdapter} from '../lib/editorialMediaCover';
 import type {EditorialMediaGym} from '../lib/editorialMedia';
 
-export function EditorialMediaCoverReview({gym,adapter,localMediaBase,onCancel,onSaved,hasNext}: {
+export function EditorialMediaCoverReview({gym,adapter,localMediaBase,onCancel,onSaved,hasNext,onNext}: {
   gym: EditorialMediaGym;
   adapter: EditorialCoverAdapter;
   localMediaBase: string;
   hasNext: boolean;
   onCancel: () => void;
+  onNext?: () => void;
   onSaved: (revision: string) => void;
 }) {
   const [album,setAlbum] = useState<ReturnType<typeof makeEditorialCoverReview>>();
@@ -87,6 +88,7 @@ export function EditorialMediaCoverReview({gym,adapter,localMediaBase,onCancel,o
     <button type="button" disabled={pending || issued || !request} onClick={() => void save()}>
       {hasNext ? 'Salva copertina e continua' : 'Salva copertina'}
     </button>{' '}
-    <button type="button" disabled={pending} onClick={onCancel}>Annulla modifica</button>
+    {onNext&&<><button type="button" disabled={pending||issued} onClick={onNext}>Salta e continua</button>{' '}</>}
+    <button type="button" disabled={pending} onClick={onCancel}>{onNext?'Esci dalla revisione':'Annulla modifica'}</button>
   </section>;
 }

@@ -125,3 +125,31 @@ test('cover review saves only an approved choice with exact CAS, then advances o
   expect(callbacks).toEqual([king.id+':10']);
   expect(screen.getByRole<HTMLOptionElement>('option',{name:/Kletterhalle Sexten/}).selected).toBe(true);
 });
+
+test('cover sequence opens the next album without requiring another edit click or saving a skipped choice', async () => {
+  const full = catalogue.gyms as EditorialMediaGym[];
+  const gym = full.find(item => item.slug === 'king-rock-verona')!;
+  const selectedGyms = [gym,...full.filter(item => item.slug === 'kletterhalle-sexten-sesto')];
+  expect(selectedGyms.length).toBe(2);
+  const loaded:string[]=[];
+  const save = async (_: EditorialCoverSave) => { throw Error('A skip must not save'); };
+  const adapter:EditorialCoverAdapter={
+    load:async id=>{
+      loaded.push(id);
+      const current=selectedGyms.find(item=>item.id===id)!;
+      const inventory=selectGymMedia(current.media,current.slug,'photo').map(item=>gymPhotoId(item,current.slug)!);
+      return {inventory,history:[]};
+    },
+    save,
+  };
+  render(<EditorialMediaLibrary catalogue={selectedGyms} reviewShortcut presentation={{status:'ready',rows:new Map()}}
+    localMediaBase="/" gymHref={gym=>'/palestre/'+gym.slug+'/'} coverAdapter={adapter}/>);
+  expect(loaded).toEqual([]);
+  fireEvent.click(screen.getByRole('button',{name:'Inizia revisione copertine'}));
+  await screen.findByRole('heading',{name:'Copertina: King Rock'});
+  await waitFor(()=>expect(loaded).toEqual([gym.id]));
+  fireEvent.click(screen.getByRole('button',{name:'Salta e continua'}));
+  await screen.findByRole('heading',{name:'Copertina: Kletterhalle Sexten · Sport Sexten'});
+  await waitFor(()=>expect(loaded).toEqual(selectedGyms.map(item=>item.id)));
+  expect(screen.queryByRole('button',{name:'Salta e continua'})).toBeNull();
+});
