@@ -1,0 +1,40 @@
+name: News editor real Chromium (one-shot)
+on:
+  push:
+    branches: ['qa/news-wysiwyg-browser']
+permissions:
+  contents: read
+jobs:
+  editor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --no-audit --no-fund
+      - run: npm install --prefix prototypes/news-editor --no-audit --no-fund --package-lock=false
+      - run: npm run build --prefix prototypes/news-editor
+      - name: Measure standalone initial and lazy chunk sizes
+        run: |
+          mkdir -p news-editor-evidence
+          for f in prototypes/news-editor/dist/assets/*.js; do
+            printf '%s: %s bytes raw, %s bytes gzip\n' "$(basename "$f")" "$(wc -c < "$f")" "$(gzip -cn "$f" | wc -c)"
+          done | tee news-editor-evidence/bundle-sizes.txt
+          cat news-editor-evidence/bundle-sizes.txt >> "$GITHUB_STEP_SUMMARY"
+      - run: npx playwright install --with-deps chromium
+      - name: Real editor and legacy fixture at 390 and 1440
+        run: |
+          python -m http.server 5511 --bind 127.0.0.1 --directory prototypes/news-editor/dist > /tmp/news-editor-preview.log 2>&1 &
+          fixture_pid=$!
+          trap 'kill "$fixture_pid" || true; cat /tmp/news-editor-preview.log' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:5511/ >/dev/null && break; sleep 1; done
+          node tests/fixtures/news-editor-real-chromium.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: news-editor-fixture-browser-evidence
+          path: news-editor-evidence/
+          retention-days: 7
+          if-no-files-found: ignore
