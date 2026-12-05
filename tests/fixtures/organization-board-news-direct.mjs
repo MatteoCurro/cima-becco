@@ -20,10 +20,6 @@ const request=(as,sql,args)=>db.transaction(async t=>{
   await t.query("select set_config('request.jwt.claim.sub',$1,true)",[as??'']);
   return (await t.query(sql,args)).rows[0].result;
 });
-const save=(maker,as=user,id=randomUUID())=>request(as,'select public.cima_org_save_board_draft($1,$2,$3,$4,$5::jsonb,$6::jsonb) as result',[...scope,id,encode(maker),'[]']);
-const get=(id,as=user)=>request(as,'select public.cima_org_get_board_draft($1,$2,$3,$4) as result',[...scope,id]);
-const update=(id,revision,post,attempt=randomUUID())=>request(user,'select public.cima_org_update_board_draft($1,$2,$3,$4,$5,$6,$7::jsonb,$8::jsonb,$9) as result',[...scope,id,revision,attempt,encode(post),'[]',true]);
-const publish=(id,revision,previous,generation,action='publish')=>request(user,'select public.cima_org_set_board_publication($1,$2,$3,$4,$5,$6,$7,$8) as result',[...scope,id,revision,previous,generation,action]);
 const feed=()=>request(null,'select public.cima_org_read_published_board($1,$2) as result',[kind,gym]);
 try {
   await db.exec(`create role anon nologin; create role authenticated nologin; create schema auth;
@@ -76,5 +72,13 @@ try {
   await db.exec('revoke execute on function '+fn+' from authenticated');
   await assert.rejects(rpc(valid({body_v1:future})),e=>e.code==='42501');
   assert.deepEqual((await feed())[0].body_v1,initial);
+  const course={post_type:'course',title:'Corso sintetico',body:'Lezione di prova',course_environment:'indoor',location_name:'Palestra test',places_available:0};
+  const sessions=[{starts_at:'2027-01-21T18:00:00Z',ends_at:'2027-01-21T19:00:00Z',timezone:'Europe/Rome'}];
+  await request(user,'select public.cima_org_publish_board_direct($1,$2,$3,null,null,null,0,$4,$5::jsonb,$6::jsonb) as result',
+    [...scope,randomUUID(),encode(course),encode(sessions)]);
+  const coursePublic=(await feed()).find(row=>row.post_type==='course');
+  assert.equal(coursePublic.places_available,0);
+  assert.equal(coursePublic.sessions[0].timezone,'Europe/Rome');
+  assert(!('body_v1' in coursePublic));
   console.log('PASS new rich News, Course unchanged, retry, ACL, atomic editor denial, public formatting and independent stop');
 }finally{await db.close();}
