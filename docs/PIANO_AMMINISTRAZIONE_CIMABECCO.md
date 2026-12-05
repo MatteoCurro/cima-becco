@@ -77,6 +77,11 @@ La bacheca, Media, «Gestisci scheda» e «I miei contenuti» sono già online, 
 - Media #363: [`e6a242f`](https://github.com/MatteoCurro/cima-becco/commit/e6a242ffb9fcee0da47f7d86c663d9262ebe69d6) attiva la configurazione solo in bozza (unico cambiamento da `e52a19c`). 15 test verdi e controllo diretto delle uscite workflow: workspace attivo senza variabili aggiuntive, veto disattiva solo workspace, Media precedente resta attivo. Attendere i controlli del commit esatto: nella normale sessione di rilascio usare squash esplicito, verifica Pages e bundle sul dominio; non occorre ripetere il cambio del file, né toccare Supabase.
 - Account #364: [`c63f414`](https://github.com/MatteoCurro/cima-becco/commit/c63f41436b11d97a0b2dcb115e1867e8956b649d) aggiunge solo il test di ritorno alla vista precedente. Chromium verde a 390 px con flag spento (incarichi e contributi disponibili, nessuna scrittura), a 390 e 1440 accesi. Restano controllo del commit su GitHub e cablaggio separato dopo Media. Nessuna produzione modificata.
 
+### Checkpoint ore 14:51: Media collaudato, account con un controllo esterno da ripetere
+
+- Tutti e quattro i controlli di `e6a242f` Media #363 sono verdi, [incluso WebKit e cartografia](https://github.com/MatteoCurro/cima-becco/actions/runs/47524509281). Il nuovo `main` `f04201c` ha aggiunto quattro file di soli dati dell’Atlante, nessuno toccato da Media. Conservare quei dati nel rilascio, non riportare il repository allo snapshot precedente. Nessuna pubblicazione da questo controllo.
+- Account #364: il delta `4ea71f8..c63f414` contiene solo il test di fallback dell’account. I test account rimangono verdi. La suite generale [si è fermata in WebKit sulla mappa home](https://github.com/MatteoCurro/cima-becco/actions/runs/47524536566/job/145688463077): dopo la nuova posizione, lo stato ha mostrato ancora pioggia invece della neve attesa. Il codice di mappa e i controlli non sono stati toccati. Avviato il retry dei soli job falliti; non segnare l’account pronto finché il controllo generale non passa o la causa non è risolta.
+
 ## 1. Tre spazi distinti, un solo sistema di permessi
 
 | Spazio | Chi lo usa | Cosa deve poter fare |
