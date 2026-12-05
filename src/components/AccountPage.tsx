@@ -16,7 +16,9 @@ import { AuthModal } from './AuthModal';
 import { DossierPageShell } from '../cimabecco-v1/DossierPageShell';
 import { PublicProfileSettings } from './PublicProfileSettings';
 
-import {MyContentAccountNav,MyContentAssignments,myContentView} from './MyContentAccount';
+import {MyContentAccountNav,MyContentAssignments,MyContentDesk,myContentView} from './MyContentAccount';
+
+const contentDeskEnabled = import.meta.env.VITE_EDITORIAL_ACCOUNT_WORKSPACE_ENABLED === 'true';
 
 const VIEW_LABEL = { routes: 'Your routes', stats: 'Stats', saved: 'Saved' } as const;
 
@@ -36,6 +38,10 @@ export function AccountPage() {
   const content = myContentView(useHash());
   const overview = view==='routes' && content==='overview';
   const label = content==='assignments'?'Schede assegnate':content==='contributions'?'Proposte e contributi':VIEW_LABEL[view];
+
+  // Avoid a second navigation and the Atlas cover when managing account content.
+  if(contentDeskEnabled&&user&&content!=='overview')
+    return <MyContentDesk key={user.id+':'+content} accountId={user.id} view={content}/>;
 
   return (
     <div className="cbv1-account-page">

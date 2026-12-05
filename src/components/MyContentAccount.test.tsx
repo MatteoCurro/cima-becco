@@ -7,6 +7,7 @@ const f=vi.hoisted(()=>({user:null as AuthUser|null,confirmed:false,management:t
 vi.mock('../lib/auth',()=>({useAuthUser:()=>f.user,acceptSuggestedUsername:async()=>{throw Error('No writes in fixture');}}));
 vi.mock('../lib/myRoutes',()=>({useMyRoutes:()=>({routes:[],error:null,reload:()=>{}})}));
 vi.mock('./AtlasIcon',()=>({AtlasIcon:()=>null}));
+vi.mock('./SiteChrome',()=>({SiteHeader:()=> <header>Testata Cima Becco</header>}));
 vi.mock('./AccountIdentity',()=>({AccountIdentity:()=>null}));
 vi.mock('./AccountParts',()=>({Breadcrumb:()=>null}));
 vi.mock('./AccountRoutes',()=>({AccountRoutes:()=>null}));
@@ -50,9 +51,10 @@ vi.mock('../lib/api',()=>({
   }},
 }));
 
-afterEach(()=>{cleanup();window.history.replaceState(null,'','/');});
+afterEach(()=>{cleanup();vi.unstubAllEnvs();window.history.replaceState(null,'','/');});
 
 test('private account links reach real sections; only an authorized paged list offers management',async()=>{
+  vi.stubEnv('VITE_EDITORIAL_ACCOUNT_WORKSPACE_ENABLED','true');
   f.user=null;f.confirmed=false;f.management=true;f.reads.length=0;
   window.history.replaceState(null,'','/#account/assegnazioni');
   expect(parseAccountHash(window.location.hash)?.page).toBe('account');
@@ -65,6 +67,8 @@ test('private account links reach real sections; only an authorized paged list o
     providers:[],avatarUrl:null,createdAt:''};
   f.user=user;view.rerender(<AccountPage />);
   expect(screen.getByRole('link',{name:'Schede assegnate'}).getAttribute('aria-current')).toBe('page');
+  expect(screen.getByRole('heading',{name:'Schede assegnate',level:1})).toBeTruthy();
+  expect(screen.queryByText('COMMUNITY / IL MIO BECCO')).toBeNull();
   await screen.findByText('Schede assegnate non disponibili.');
   expect(f.reads).toEqual([]);
 
