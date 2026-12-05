@@ -6,6 +6,8 @@
  * reset a person's zoom or pan. Changed filters, a different selected point
  * and an explicitly requested frame do remain navigational intents.
  */
+import {prepareHomeFocusFrame,type HomeFocusFrameRequest} from './homeFocusFrame';
+
 type Position={lat:number;lng:number};
 type Bounds=[[number,number],[number,number]];
 type Line={coordinates:readonly (readonly number[])[]};
@@ -27,6 +29,8 @@ export interface AtlasCameraInputs {
   fitNaturalPoints:boolean;
   maxFitNaturalZoom:number;
   initialPointZoom:number;
+  /** Not populated by V1. Draft adapter used only when an editorial scene opts in. */
+  focusProfile?:HomeFocusFrameRequest|null;
 }
 
 function valid(lng:number,lat:number):boolean{
@@ -74,6 +78,15 @@ export function atlasCameraFrame(input:AtlasCameraInputs):AtlasCameraFrame|null{
     const zoom=input.initialPointZoom;
     return {type:'point',center:[focus.lng,focus.lat],zoom,
       key:['point',focus.lng,focus.lat,zoom].join(':')};
+  }
+  if(input.focusProfile){
+    const focus=prepareHomeFocusFrame(input.focusProfile);
+    if(focus.status==='ready'){
+      const {frame}=focus;
+      if(frame.type==='point')return {type:'point',center:frame.center,zoom:input.initialPointZoom,key:frame.key};
+      return {type:'bounds',bounds:frame.bounds,padding:45,maxZoom:Math.max(8,Math.min(18,input.maxFitNaturalZoom)),key:frame.key};
+    }
+    // A caller without a complete Focus profile keeps the established frame.
   }
   if(input.fitNaturalSourceLines&&input.naturalSourceLines.length){
     const frame=boundsFrame(extent(lines(input.naturalSourceLines)),44,9);

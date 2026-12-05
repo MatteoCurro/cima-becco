@@ -73,3 +73,28 @@ describe('Shared Atlas map framing — hover is not navigation',()=>{
     expect(atlasCameraFrame(inputs({naturalPoints:[{lat:NaN,lng:11}]}))).toBeNull();
   });
 });
+
+describe('Opt-in Focus framing',()=>{
+  const trail={slug:'a',coordinates:[[11,45,300],[12,46,600]]};
+  const other={slug:'b',coordinates:[[12.5,46],[13,47]]};
+  const fallback=inputs({naturalPoints:[a,b]});
+  const profile={sceneId:'scene-fixture',points:[[a.lng,a.lat],[b.lng,b.lat]],routeSlugs:['a','b'],routes:[trail,other]};
+  it('keeps V1 until all selected tracks are ready',()=>{
+    const v1=atlasCameraFrame(fallback);
+    expect(atlasCameraFrame({...fallback,focusProfile:{...profile,routes:[trail]}})).toEqual(v1);
+    expect(atlasCameraFrame({...fallback,focusProfile:{...profile,routes:[trail,{...other,slug:'old'}]}})).toEqual(v1);
+    expect(atlasCameraFrame({...fallback,focusProfile:{...profile,routes:[trail,{...other,coordinates:[[12,46]]}]}})).toEqual(v1);
+  });
+  it('fits all points and complete tracks with a stable key',()=>{
+    const one=atlasCameraFrame({...fallback,focusProfile:profile});
+    const same=atlasCameraFrame({...fallback,focusProfile:{...structuredClone(profile),routes:[other,trail]}});
+    expect(one).toEqual(same);
+    expect(one).toMatchObject({type:'bounds',bounds:[[11,45],[13,47]]});
+    expect(atlasCameraFrame({...fallback,focusProfile:{...profile,sceneId:'different-scene'}})?.key).not.toBe(one?.key);
+  });
+  it('does not reframe an explicitly selected point or invent a trail in a pin-only focus',()=>{
+    const pinOnly={...profile,routeSlugs:[],routes:[]};
+    expect(atlasCameraFrame({...fallback,focusProfile:pinOnly})).toMatchObject({type:'bounds',bounds:[[a.lng,a.lat],[b.lng,b.lat]]});
+    expect(atlasCameraFrame({...fallback,selectedPoint:a,focusProfile:profile})).toEqual(atlasCameraFrame({...fallback,selectedPoint:a}));
+  });
+});
