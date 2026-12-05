@@ -107,7 +107,7 @@ export function EditorialMediaLibrary({catalogue, presentation, initialGymId = '
     </fieldset>}
     {firstReview&&<button type="button" className="btn btn-accent" onClick={()=>{
       update({gymId:firstReview.id});setCoverNotice('');setReviewingSequence(true);setEditingCover(true);
-    }}>Inizia revisione copertine</button>}
+    }}>Inizia revisione foto</button>}
     {!known && <p role="status">{presentation.status === 'loading' ? 'Verifica delle copertine in corso…'
       : 'Copertine non verificabili ora. Le associazioni al catalogo restano visibili.'}</p>}
     {gym && !reviewingSequence && <nav className="cb-editorial-media__sequence" aria-label="Sfoglia le palestre">
@@ -122,14 +122,14 @@ export function EditorialMediaLibrary({catalogue, presentation, initialGymId = '
       setCoverNotice('');setEditingCover(true);
     }}>Cambia copertina</button>}
     {gym && coverAdapter && editingCover && <EditorialMediaCoverReview key={gym.id}
-      gym={gym} adapter={coverAdapter} localMediaBase={localMediaBase} hasNext={!!next} visualChoices={reviewingSequence}
+      gym={gym} adapter={coverAdapter} localMediaBase={localMediaBase} hasNext={reviewingSequence&&!!next} visualChoices={reviewingSequence}
       onNext={reviewingSequence&&next?()=>{
         setCoverNotice('');update({gymId:next.id});
       }:undefined}
       onCancel={()=>{setEditingCover(false);setReviewingSequence(false);}} onSaved={revision=>{
         if(!reviewingSequence||!next){setEditingCover(false);setReviewingSequence(false);}
-        setCoverNotice('Copertina salvata: ' + gym.name + '.');
-        if (next) update({gymId:next.id});
+        setCoverNotice((reviewingSequence?'Foto salvate: ':'Copertina salvata: ') + gym.name + '.');
+        if (reviewingSequence&&next) update({gymId:next.id});
         onCoverSaved?.(gym.id,revision);
       }} />}
     <p role="status">{filtered.length} {filtered.length === 1 ? 'immagine' : 'immagini'}</p>
