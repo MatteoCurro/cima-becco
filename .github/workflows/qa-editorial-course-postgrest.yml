@@ -1,0 +1,39 @@
+name: Editorial course rollout and browser QA (isolated)
+on:
+  push:
+    branches: [qa/editorial-course-rollout]
+    paths:
+      - '.github/workflows/qa-editorial-course-postgrest.yml'
+      - 'tests/fixtures/editorial-course-postgrest.*'
+      - 'tests/fixtures/editorial-course-workspace.mjs'
+permissions:
+  contents: read
+jobs:
+  http-contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      db:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: local-ci-only
+        options: >-
+          --health-cmd pg_isready --health-interval 2s
+          --health-timeout 4s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: node --test scripts/test_org_board_rollout.mjs
+      - run: npm ci
+      - run: npx --no-install playwright install --with-deps chromium --only-shell
+      - name: Publish one course from Chromium through isolated PostgREST
+        shell: bash
+        env:
+          DB_CONTAINER: ${{ job.services.db.id }}
+          QA_COURSE_BROWSER: 'true'
+        run: bash tests/fixtures/editorial-course-postgrest.sh
