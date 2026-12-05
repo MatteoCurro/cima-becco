@@ -42,6 +42,8 @@ La bacheca, Media, «Gestisci scheda» e «I miei contenuti» sono già online, 
 - [Schede e contributi](https://github.com/MatteoCurro/cima-becco/commit/42832b31093f36b036ba76aa02bd0aefbbc6a35e): prova Chromium a 390/1440 px, 20 → 1 schede, collegamento all’editor, contributi e impostazioni. Nessuna lettura degli incarichi da anonimo o senza email confermata.
 - [Revisione foto](https://github.com/MatteoCurro/cima-becco/commit/f1a69a3c60b5e9a44b86b25098ee87e4849d4f24): mostra/nascondi più foto e scegli copertina con lo stesso salvataggio versionato. Nascondere non elimina file; non si può usare come copertina una foto nascosta. Confermato nel browser con API di prova: salta senza modificare a 390 px, cambia copertina e visibilità con una sola revisione e avanza a 1440 px. Nessun dato di produzione cambiato. Tre prove mirate coprono inoltre conflitti e salvataggi non confermati. I due rami non entrano nel primo rilascio del corso.
 
+- **10:22, notizie formattate:** [prova di coesistenza](https://github.com/MatteoCurro/cima-becco/commit/8428555aaca66c5b91c4af175b91cb1d96bd2238) verde con le due migrazioni esatte #359 e #362 in entrambi gli ordini su PGlite 0.4.6 in isolamento. Formattazione solo News, corso senza campi estranei, replica senza duplicati, feed preesistente invariato dopo lo stop. Prossimo lavoro: integrare Tiptap nel flusso unitario, non rendere pubblica la vecchia demo. Nessun cambiamento al primo rilascio, a dati o permessi reali.
+
 ## 1. Tre spazi distinti, un solo sistema di permessi
 
 | Spazio | Chi lo usa | Cosa deve poter fare |
