@@ -21071,20 +21071,193 @@
         "https://gamclimbing.eu/",
         "https://gamclimbing.eu/corsi-quote-adulti/",
         "https://gamclimbing.eu/la-nostra-storia/",
-        "https://6sport.cittametropolitana.ve.it/vetrina/90103200276/sedi"
+        "https://6sport.cittametropolitana.ve.it/vetrina/90103200276/sedi",
+        "https://gamclimbing.eu/orari/",
+        "https://gamclimbing.eu/ingressi-abbonamenti/",
+        "https://gamclimbing.eu/struttura/"
       ],
       "disciplines": [
         "boulder",
         "lead"
       ],
-      "description": "GAM Climbing, in via Taglio Sinistro a Mirano, ha spazi dedicati a boulder, vie con la corda e allenamento. Ai corsi per adulti e minori si aggiungono programmi per agonisti e attività di paraclimbing. È la sede che ha sostituito quella storica di Spinea.",
+      "description": "A Mirano, GAM Climbing ha 100 m² di parete boulder e una zona per l’arrampicata con la corda divisa in tre moduli di diversa inclinazione. Per l’allenamento ci sono un MoonBoard, un pannello di 5 × 4 m inclinato a 30° e un’area per la preparazione a secco. Organizza corsi per adulti e minori, attività agonistica e paraclimbing.",
       "height": null,
       "position": null,
       "media": [],
-      "verifiedOn": "2026-12-04",
+      "verifiedOn": "2026-12-05",
       "aliases": [
         "GAM Climbing Center"
-      ]
+      ],
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-05",
+        "source": "https://gamclimbing.eu/orari/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "14:00"
+              },
+              {
+                "opens": "16:30",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "14:00"
+              },
+              {
+                "opens": "16:30",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "14:00"
+              },
+              {
+                "opens": "16:30",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "14:00"
+              },
+              {
+                "opens": "16:30",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "14:00"
+              },
+              {
+                "opens": "16:30",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "11:00",
+                "closes": "19:00"
+              }
+            ]
+          },
+          {
+            "day": "sun",
+            "intervals": []
+          }
+        ]
+      },
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-05",
+        "source": "https://gamclimbing.eu/ingressi-abbonamenti/",
+        "options": [
+          {
+            "type": "single",
+            "label": "Giornaliero adulti",
+            "amountCents": 1000,
+            "notes": "Per chi ha un’assicurazione US ACLI o FASI valida."
+          },
+          {
+            "type": "child",
+            "label": "Giornaliero minorenni",
+            "amountCents": 800,
+            "notes": "Per chi ha un’assicurazione US ACLI o FASI valida."
+          },
+          {
+            "type": "first-visit",
+            "label": "Primo ingresso con assicurazione",
+            "amountCents": 1500,
+            "notes": "Per chi non ha un’assicurazione valida; include l’assicurazione US ACLI annuale."
+          },
+          {
+            "type": "reduced",
+            "label": "Giornaliero ridotto",
+            "amountCents": 500,
+            "notes": "Per agonisti esterni, corsisti adulti GAM e titolari di abbonamento mattutino in fascia pomeridiana."
+          },
+          {
+            "type": "multi-entry",
+            "label": "10 ingressi adulti",
+            "amountCents": 8500,
+            "notes": "Riservato ai soci GAM. Validità annuale."
+          },
+          {
+            "type": "multi-entry",
+            "label": "10 ingressi minorenni",
+            "amountCents": 6800,
+            "notes": "Riservato ai soci GAM. Validità annuale."
+          },
+          {
+            "type": "subscription",
+            "label": "1 mese",
+            "amountCents": 5500,
+            "notes": "Riservato ai soci GAM."
+          },
+          {
+            "type": "subscription",
+            "label": "1 mese, solo mattina",
+            "amountCents": 3500,
+            "notes": "Riservato ai soci GAM. Fino alle 15:00; accesso pomeridiano a 5 € per ingresso."
+          },
+          {
+            "type": "subscription",
+            "label": "3 mesi",
+            "amountCents": 14500,
+            "notes": "Riservato ai soci GAM."
+          },
+          {
+            "type": "subscription",
+            "label": "3 mesi, solo mattina",
+            "amountCents": 9000,
+            "notes": "Riservato ai soci GAM. Fino alle 15:00; accesso pomeridiano a 5 € per ingresso."
+          },
+          {
+            "type": "subscription",
+            "label": "6 mesi",
+            "amountCents": 26500,
+            "notes": "Riservato ai soci GAM."
+          },
+          {
+            "type": "subscription",
+            "label": "1 anno",
+            "amountCents": 46000,
+            "notes": "Riservato ai soci GAM."
+          },
+          {
+            "type": "subscription",
+            "label": "1 anno, solo mattina",
+            "amountCents": 29000,
+            "notes": "Riservato ai soci GAM."
+          }
+        ]
+      }
     },
     {
       "id": "it-gym-0210",
