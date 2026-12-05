@@ -44,6 +44,8 @@ La bacheca, Media, «Gestisci scheda» e «I miei contenuti» sono già online, 
 
 - **10:22, notizie formattate:** [prova di coesistenza](https://github.com/MatteoCurro/cima-becco/commit/8428555aaca66c5b91c4af175b91cb1d96bd2238) verde con le due migrazioni esatte #359 e #362 in entrambi gli ordini su PGlite 0.4.6 in isolamento. Formattazione solo News, corso senza campi estranei, replica senza duplicati, feed preesistente invariato dopo lo stop. Prossimo lavoro: integrare Tiptap nel flusso unitario, non rendere pubblica la vecchia demo. Nessun cambiamento al primo rilascio, a dati o permessi reali.
 
+- **10:53, editor notizie nel flusso reale:** [ramo News unificato](https://github.com/MatteoCurro/cima-becco/commit/a2f3006545d9a85971902879f8b8d2eca61bb298) separato da #362. Chromium 390 px dalla scheda, nuovo corso con risposta persa e senza duplicati, nuova notizia con Tiptap e pubblicazione, testo in grassetto visibile al visitatore anonimo a 1440 px, redattore senza il comando. Database locale PGlite e Auth di prova; non è una pubblicazione reale. La pubblicazione delle notizie richiede un ulteriore flag esplicito, non collegato al rilascio del corso. Prossimo: verificare flag News spento e mantenere il rilascio del corso indipendente.
+
 ## 1. Tre spazi distinti, un solo sistema di permessi
 
 | Spazio | Chi lo usa | Cosa deve poter fare |
