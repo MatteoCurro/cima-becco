@@ -41,6 +41,7 @@ test('Pages passes each flag once and keeps its existing upload guard', () => {
   for (const [prefix,selector,output] of [
     ['ORG_PRIVATE_BOARD','private','private_board_enabled'],
     ['ORG_BOARD_PUBLICATION','public','public_board_enabled'],
+    ['ORG_DIRECT_COURSE','direct','direct_course_enabled'],
   ]) {
     assert.ok(y.includes('CIMABECCO_'+prefix+'_REPOSITORY_FLAG: '+expr('vars.CIMABECCO_'+prefix+'_ENABLED')));
     assert.ok(y.includes('resolve_org_board_rollout.mjs '+selector));
@@ -54,4 +55,27 @@ test('Pages passes each flag once and keeps its existing upload guard', () => {
     assert.match(code,/<OrganizationPublishedBoardSlot /);
     assert.doesNotMatch(code,/OrganizationBoardWorkspaceSlot|OrganizationPrivateBoard/);
   }
+});
+
+test('direct course is independently dark by default and respects each prerequisite', () => {
+  const panel='organization-panel-release.json';
+  const dossier='organization-dossier-management-release.json';
+  const values=Object.fromEntries([...Object.values(BOARD_GATES).map(([file])=>file),panel,dossier].map(file=>[file,{enabled:true}]));
+  const env={[BOARD_GATES.direct[1]]:'true'};
+  const read=file=>values[file];
+  assert.equal(decide('direct',read,env),true);
+  for(const key of ['',undefined,'false','TRUE','invalid']){
+    assert.equal(decide('direct',read,{[BOARD_GATES.direct[1]]:key}),false);
+  }
+  for(const file of Object.keys(values)){
+    values[file].enabled=false;
+    assert.equal(decide('direct',read,env),false,file);
+    values[file].enabled=true;
+  }
+  for(const flag of [BOARD_GATES.private[1],BOARD_GATES.public[1],'CIMABECCO_EDITORIAL_REPOSITORY_FLAG','CIMABECCO_ORG_DOSSIER_MANAGEMENT_REPOSITORY_FLAG']){
+    assert.equal(decide('direct',read,{...env,[flag]:'false'}),false,flag);
+  }
+  assert.equal(decide('direct',read,{[BOARD_GATES.direct[1]]:'false'}),false);
+  assert.equal(decide('private',read,{[BOARD_GATES.direct[1]]:'false'}),true);
+  assert.equal(decide('public',read,{[BOARD_GATES.direct[1]]:'false'}),true);
 });

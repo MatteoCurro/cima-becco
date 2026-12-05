@@ -191,3 +191,29 @@ export async function updateBoardDraft(scope:BoardScope,assignment:string,prior:
   if(error||!revisionValue(data)||data!==prior.revision+1)return {status:'unknown'};
   return {status:'saved',revision:data};
 }
+
+/** Pilot flags both the new UI and its RPC, independently from the existing release. */
+export const DIRECT_COURSE_PUBLICATION_READY=PRIVATE_ORG_BOARD_READY &&
+  import.meta.env.VITE_ORG_BOARD_PUBLICATION_ENABLED==='true' &&
+  import.meta.env.VITE_ORG_DIRECT_COURSE_ENABLED==='true';
+
+export type DirectCourseResult=
+  | {status:'published';id:string;revision:number;generation:number}
+  | {status:'denied'|'stale'|'invalid'|'unknown'};
+
+/** Only for new courses in the first vertical pilot. Existing edit/withdraw is unchanged. */
+export async function publishNewBoardCourse(scope:BoardScope,assignment:string,draft:Draft,attemptId:string,
+  signal:AbortSignal):Promise<DirectCourseResult>{
+  if(!DIRECT_COURSE_PUBLICATION_READY||!scopeIsCanonical(scope)||!isUuid(assignment)||!isUuid(attemptId))return {status:'denied'};
+  if(draft.post.post_type!=='course')return {status:'invalid'};
+  const {data,error}=await supabase.rpc('cima_org_publish_board_direct',{
+    p_kind:scope.kind,p_atlas_id:scope.atlasId,p_expected_assignment:assignment,
+    p_draft_id:null,p_expected_revision:null,p_expected_published_revision:null,p_expected_publication_generation:0,
+    p_attempt_id:attemptId,p_post:draft.post,p_sessions:draft.sessions,
+  }).abortSignal(signal);
+  if(error?.code==='42501'||error?.code==='PT404')return {status:'denied'};
+  if(error?.code==='PT409')return {status:'stale'};
+  if(/^(22|23)/.test(error?.code??''))return {status:'invalid'};
+  if(error||!record(data)||!isUuid(data.id)||!revisionValue(data.revision)||data.publication_generation!==1)return {status:'unknown'};
+  return {status:'published',id:data.id,revision:data.revision,generation:data.publication_generation};
+}
