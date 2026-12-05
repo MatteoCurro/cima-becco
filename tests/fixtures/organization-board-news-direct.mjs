@@ -39,8 +39,7 @@ try {
   await db.exec(await readFile('supabase/operations/org_board_private_open.sql','utf8'));
   await db.exec(await readFile('supabase/operations/org_board_public_open.sql','utf8'));
   const coursePath='supabase/migrations/20261205031000_cima_org_board_direct_publish_v1.sql';
-  const prerequisite=process.env.BOARD_QA_NEWS_BODY_SQL;
-  assert(prerequisite?.startsWith('/'));
+  const prerequisite=process.env.BOARD_QA_NEWS_BODY_SQL||'supabase/migrations/20261205141500_cima_org_board_news_body_v1.sql';
   await db.exec(await readFile(coursePath,'utf8'));
   await db.exec(await readFile('supabase/operations/org_board_direct_open.sql','utf8'));
   await db.exec(await readFile(prerequisite,'utf8'));

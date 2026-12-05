@@ -120,8 +120,7 @@ try{
       select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $f$;
     grant usage on schema auth to anon,authenticated;`);
   for(const name of migrations)await db.exec(await readFile('supabase/migrations/'+name+'.sql','utf8'));
-  const prerequisite=process.env.BOARD_QA_NEWS_BODY_SQL;
-  assert(prerequisite?.startsWith('/'));
+  const prerequisite=process.env.BOARD_QA_NEWS_BODY_SQL||'supabase/migrations/20261205141500_cima_org_board_news_body_v1.sql';
   await db.exec(await readFile(prerequisite,'utf8'));
   await db.exec(await readFile('supabase/migrations/20261205142000_cima_org_publish_news_direct.sql','utf8'));
   await db.exec('grant execute on function public.cima_org_publish_news_direct(text,text,uuid,uuid,jsonb) to authenticated');
