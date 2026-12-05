@@ -1,6 +1,6 @@
 {
   "schemaVersion": "cai-organizations-g1-g2-v1",
-  "generatedAt": "2026-12-04T15:08:51+00:00",
+  "generatedAt": "2026-12-05T15:52:02+00:00",
   "releaseChannel": "CAI_ORGANIZATIONS_G1_G2",
   "isPublished": true,
   "releaseAudit": {
@@ -15,9 +15,9 @@
     "existingG2ContentPreserved": true,
     "unverifiedFacilityRelationsExcluded": true,
     "nationalDirectoryIsNotFullyPublished": true,
-    "sourceVerifiedFeedsIncluded": 28,
-    "newOfficialFeedArticlesAdded": 3,
-    "officialFeedArticlesEverAdded": 3,
+    "sourceVerifiedFeedsIncluded": 27,
+    "newOfficialFeedArticlesAdded": 1,
+    "officialFeedArticlesEverAdded": 4,
     "feedItemsRemainAnnouncementsNotCalendarEvents": true
   },
   "entities": [
@@ -27694,6 +27694,23 @@
         }
       ],
       "boardItems": [
+        {
+          "id": "board:org:cai:sezione:9248001:687a99b527a923ff3f17bcda",
+          "organizerOrganizationId": "org:cai:sezione:9248001",
+          "category": "news",
+          "title": "Cascata del Muru Mannu e del Riu Linas",
+          "sourceUrl": "https://www.caicagliari.it/cascata-rio-linas/",
+          "publishedAt": "2026-12-04T17:47:37+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-12-05T15:49:22+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null,
+          "sourceMethod": "official_feed_metadata"
+        },
         {
           "id": "board:org:cai:sezione:9248001:bd8a9bd8236c6a5c8818701d",
           "organizerOrganizationId": "org:cai:sezione:9248001",
