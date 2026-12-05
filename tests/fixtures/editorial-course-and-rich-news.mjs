@@ -40,6 +40,10 @@ const migrations=['20261203210559_cima_admin_directory_v1','20261203210600_cima_
   '20261204174500_cima_org_private_board_revisions_v1','20261204181000_cima_org_board_publication_v1',
   '20261205031000_cima_org_board_direct_publish_v1','20261205004000_cima_org_board_news_body_v1'];
 const submissions=[];
+const richOff=process.env.QA_RICH_NEWS_OFF==='true';
+assert(!(native&&richOff),'The flag-off run seeds only its own isolated database');
+const seededTitle='Notizia già formattata prima dello spegnimento';
+const seededBody='La formattazione pubblicata rimane leggibile';
 let lost=false,browser;
 async function context(user,width){
   const c=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});
@@ -86,6 +90,8 @@ async function context(user,width){
       if(name==='cima_org_board_draft_assignment')return reply(200,await rpc(id,'public.cima_org_board_draft_assignment($1,$2)',scope));
       if(name==='cima_org_list_board_drafts')return reply(200,await rpc(id,'public.cima_org_list_board_drafts($1,$2,$3,$4)',
         [...scope,b.p_expected_assignment,b.p_before_id]));
+      if(name==='cima_org_get_board_draft')return reply(200,await rpc(id,'public.cima_org_get_board_draft($1,$2,$3,$4)',
+        [...scope,b.p_expected_assignment,b.p_draft_id]));
       if(name==='cima_org_read_published_board')return reply(200,await rpc(null,'public.cima_org_read_published_board($1,$2)',scope));
       if(name==='cima_org_publish_board_direct'){
         submissions.push(b);
@@ -114,8 +120,19 @@ try{
     'insert into public.cima_org_assignments(kind,atlas_id,user_id,role) values ($1,$2,$3,$4)',['gym',atlas,id,role]);
   for(const action of ['private_open','public_open','direct_open'])await db.exec(await readFile('supabase/operations/org_board_'+action+'.sql','utf8'));
   }
+  if(richOff){
+    const assigned=(await q('select id from public.cima_org_assignments where user_id=$1',[manager]))[0].id;
+    const body_v1={version:1,body:{type:'doc',content:[{type:'paragraph',content:[
+      {type:'text',text:seededBody,marks:[{type:'bold'}]}
+    ]}]}};
+    const post={post_type:'news',title:seededTitle,body:seededBody,body_v1};
+    await rpc(manager,'public.cima_org_publish_board_direct($1,$2,$3,null,null,null,0,$4,$5::jsonb,$6::jsonb)',
+      ['gym',atlas,assigned,'00000000-0000-4000-8000-0000000000c3',JSON.stringify(post),'[]']);
+  }
   browser=await chromium.launch({executablePath:process.env.BOARD_QA_CHROMIUM||undefined,args:['--no-sandbox']});
   const c=await context(manager,390), page=await c.newPage();
+  const richEditorRequests=[];
+  page.on('request',req=>{if(req.url().includes('OrganizationNewsBodyEditor'))richEditorRequests.push(req.url());});
   await page.goto(origin+path);
   await page.getByRole('link',{name:'Gestisci scheda',exact:true}).click();
   assert.match(page.url(),/\/gestione\/\?tipo=gym&scheda=it-gym-0135$/);
@@ -141,6 +158,24 @@ try{
   await page.getByRole('heading',{name:courseTitle,exact:true}).waitFor();
   await page.getByRole('link',{name:'Gestisci scheda',exact:true}).click();
   await page.getByRole('link',{name:'Notizie e corsi',exact:true}).click();
+  if(richOff){
+    await page.getByRole('button',{name:'Apri '+seededTitle,exact:true}).click();
+    await page.getByText('Questa notizia contiene formattazione.').waitFor();
+    assert.equal(await page.getByRole('button',{name:'Salva modifiche',exact:true}).isEnabled(),false);
+    assert.equal(await page.getByRole('textbox',{name:'Testo della notizia'}).count(),0);
+    await page.getByRole('button',{name:'Annulla',exact:true}).click();
+    await page.getByRole('button',{name:'Nuova notizia',exact:true}).click();
+    await page.getByLabel('Testo della bozza',{exact:true}).waitFor();
+    assert.equal(await page.getByRole('button',{name:'Pubblica',exact:true}).count(),0);
+    assert.deepEqual(richEditorRequests,[]);
+    const visitor=await (await context(null,1440)).newPage();
+    await visitor.goto(origin+path);
+    await visitor.getByRole('heading',{name:seededTitle,exact:true}).waitFor();
+    await visitor.locator('strong').getByText(seededBody,{exact:true}).waitFor();
+    await visitor.getByRole('heading',{name:courseTitle,exact:true}).waitFor();
+    assert.equal(submissions.length,2,'Only the course and its identical retry crossed the browser API');
+    console.log('PASS flags off: no rich editor load or direct news action, existing formatted news remains public, new course still works');
+  }else{
   await page.getByRole('button',{name:'Nuova notizia',exact:true}).click();
   const newsTitle='Chiusura serale di prova';
   const newsBody='Orario speciale in bacheca';
@@ -149,6 +184,11 @@ try{
   await editorBox.fill(newsBody);
   await editorBox.press('Control+a');
   await page.getByRole('button',{name:'Grassetto',exact:true}).click();
+  const preview=page.locator('.cb-news-preview');
+  assert.equal(await preview.locator('strong').isVisible(),false);
+  await preview.getByText('Anteprima del testo',{exact:true}).click();
+  await preview.locator('strong').getByText(newsBody,{exact:true}).waitFor();
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth));
   await page.getByRole('button',{name:'Pubblica',exact:true}).click();
   await page.getByText('Notizia pubblicata sulla scheda.',{exact:false}).waitFor();
   assert.equal(submissions.length,3);
@@ -171,6 +211,7 @@ try{
   if(!native)assert.equal((await q('select count(*)::int as count from cima_cms_private.org_board_publications'))[0].count,2);
   if(native)console.log('PASS: existing Vite workspace used actual PostgREST HTTP with only GoTrue and a lost response simulated');
   console.log('PASS: public dossier → real workspace 390px → direct course and formatted news publish → public and anonymous dossier; editor cannot publish');
+  }
 }finally{
   await browser?.close();
   await db?.close();

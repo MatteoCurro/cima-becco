@@ -229,10 +229,13 @@ function BoardEditor({kind,atlasId,managerAssignment,venueName,publicHref}:Works
             </Suspense>:RichNewsEditor
               ? <button className="btn btn-light" type="button" onClick={()=>setEditingRich(true)}>Modifica testo formattato</button>
               : <p>Questa notizia contiene formattazione. L’editor non è attivo: il testo resta in sola lettura.</p>}
-            {richProblem?<p role="alert">{richProblem}</p>:<section className="cb-news-rich-body" aria-label="Anteprima del testo">
-              <h4>Anteprima del testo</h4>
-              <EditorContentView value={form.bodyV1}/>
-            </section>}
+            {richProblem?<p role="alert">{richProblem}</p>: editingRich
+              ? <details className="cb-news-preview"><summary>Anteprima del testo</summary>
+                <div className="cb-news-rich-body"><EditorContentView value={form.bodyV1}/></div>
+              </details>
+              : <section className="cb-news-rich-body" aria-label="Testo salvato">
+                <EditorContentView value={form.bodyV1}/>
+              </section>}
           </>
           : <>
             <label>{directCourse?'Descrizione del corso':'Testo della bozza'}<textarea value={form.body} maxLength={20000} required rows={5} onChange={event=>change('body',event.target.value)}/></label>

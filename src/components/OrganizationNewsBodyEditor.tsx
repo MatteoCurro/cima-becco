@@ -33,12 +33,15 @@ export default function NewsBodyEditor({body,onChange,disabled}:{body:EditorCont
    <button type="button" disabled={!marks?.redo} onClick={()=>editor.chain().focus().redo().run()}>Ripeti</button>
   </div>
   <EditorContent editor={editor}/>
-  <div role="group" aria-label="Collegamenti">
+  <details className="news-editor__links">
+   <summary>Inserisci o modifica un link</summary>
+   <div role="group" aria-label="Collegamenti">
    <label>Indirizzo del link<input value={address} onChange={e=>setAddress(e.target.value)} placeholder="https://… oppure /scheda/"/></label>
    <button type="button" disabled={!isEditorContentLink(address)} onClick={()=>{
      if(editor.chain().focus().setLink({href:address}).run())setAddress('');
    }}>Applica link</button>
    <button type="button" disabled={!marks?.link} onClick={()=>editor.chain().focus().extendMarkRange('link').unsetLink().run()}>Rimuovi link</button>
-  </div>
+   </div>
+  </details>
  </div>;
 }
