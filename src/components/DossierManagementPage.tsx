@@ -4,7 +4,7 @@ import { supabase } from '../lib/api';
 import { COMMUNITY_ACCOUNTS_READY } from '../lib/communityAccess';
 import { editorialDossierHref, readEditorialDestination } from '../lib/editorialNavigation';
 import { verifiedSession, type ClaimScope } from '../lib/organizationClaimRequest';
-import { DIRECT_COURSE_PUBLICATION_READY } from '../lib/privateOrganizationBoard';
+import { DIRECT_COURSE_PUBLICATION_READY, DIRECT_RICH_NEWS_READY } from '../lib/privateOrganizationBoard';
 import { EditorialWorkspaceShell } from './EditorialWorkspaceShell';
 import { SiteHeader } from './SiteChrome';
 import { OrganizationBoardWorkspaceSlot } from './OrganizationBoardWorkspaceSlot';
@@ -17,7 +17,7 @@ type Context={href:string;name:string;managerAssignment?:string};
 export function DossierManagementPage(){
   const user=useAuthUser();
   const destination=readEditorialDestination(window.location.search);
-  if(DIRECT_COURSE_PUBLICATION_READY&&COMMUNITY_ACCOUNTS_READY&&user&&destination.mode==='target') {
+  if((DIRECT_COURSE_PUBLICATION_READY||DIRECT_RICH_NEWS_READY)&&COMMUNITY_ACCOUNTS_READY&&user&&destination.mode==='target') {
     return <DossierForAccount key={user.id+':'+destination.scope.kind+':'+destination.scope.atlasId}
       accountId={user.id} pilot {...destination.scope}/>;
   }
