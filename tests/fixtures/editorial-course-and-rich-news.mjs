@@ -83,7 +83,7 @@ async function context(user,width){
         'select kind,atlas_id,slug,display_name,active from public.cima_org_targets where kind=$1 and atlas_id=$2',
         [url.searchParams.get('kind')?.slice(3),url.searchParams.get('atlas_id')?.slice(3)]));
       if(name==='cima_org_assignments'&&method==='GET')return id?reply(200,await runAs(id,
-        "select id from public.cima_org_assignments where kind=$1 and atlas_id=$2 and user_id=$3 and role='manager' and revoked_at is null and valid_from<=now() and (valid_until is null or valid_until>now())",
+        "select id,role from public.cima_org_assignments where kind=$1 and atlas_id=$2 and user_id=$3 and role in ('manager','editor') and revoked_at is null and valid_from<=now() and (valid_until is null or valid_until>now())",
         [url.searchParams.get('kind')?.slice(3),url.searchParams.get('atlas_id')?.slice(3),url.searchParams.get('user_id')?.slice(3)])):reply(403,{code:'42501'});
       if(method==='GET')return reply(200,[]);
       const b=req.postDataJSON()??{}, scope=[b.p_kind,b.p_atlas_id];
@@ -147,7 +147,7 @@ try{
   await page.getByRole('link',{name:'Gestisci scheda',exact:true}).click();
   assert.match(page.url(),/\/gestione\/\?tipo=gym&scheda=it-gym-0135$/);
   await page.getByRole('heading',{name:venue,exact:true}).waitFor();
-  await page.getByRole('link',{name:'Notizie e corsi',exact:true}).click();
+  await page.getByRole('button',{name:'Notizie e corsi',exact:true}).click();
   await page.getByRole('button',{name:'Nuovo corso',exact:true}).click();
   await page.getByLabel('Titolo',{exact:true}).fill(courseTitle);
   await page.getByLabel('Descrizione del corso').fill('Corso base con istruttore.');
@@ -167,7 +167,7 @@ try{
   assert.equal(new URL(page.url()).pathname,path);
   await page.getByRole('heading',{name:courseTitle,exact:true}).waitFor();
   await page.getByRole('link',{name:'Gestisci scheda',exact:true}).click();
-  await page.getByRole('link',{name:'Notizie e corsi',exact:true}).click();
+  await page.getByRole('button',{name:'Notizie e corsi',exact:true}).click();
   if(richOff){
     await page.getByRole('button',{name:'Apri '+seededTitle,exact:true}).click();
     await page.getByText('Questa notizia contiene formattazione.').waitFor();

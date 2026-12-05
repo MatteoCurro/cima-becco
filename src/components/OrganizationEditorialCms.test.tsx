@@ -17,6 +17,8 @@ it('requires explicit restore confirmation from a real catalog row and retains h
   render(<OrganizationEditorialCms />);
   fireEvent.click(await screen.findByRole('button',{name:'CAI esempio'}));
   await screen.findByDisplayValue('Nuova descrizione');
+  expect(screen.queryByRole('button',{name:/Revisione 1/})).toBeNull();
+  fireEvent.click(screen.getByRole('button',{name:'Cronologia'}));
   fireEvent.click(await screen.findByRole('button',{name:/Revisione 1/}));
   await screen.findByText('Prima descrizione');
   const restore=screen.getByRole('button',{name:'Ripristina questa revisione'}) as HTMLButtonElement;
@@ -34,4 +36,18 @@ it('does not expose editor controls if CMS refuses access',async()=>{
   await screen.findByText(/Impossibile aprire l’editor/);
   expect(screen.queryByRole('button',{name:'Salva nuova revisione'})).toBeNull();
   await waitFor(()=>expect(f.save).not.toHaveBeenCalled());
+});
+
+it('preserves an unsaved description when changing sections and keeps CAI away from gym photo controls',async()=>{
+  f.targets.mockResolvedValue([target]);f.entry.mockResolvedValue(recent);f.history.mockResolvedValue([past]);
+  render(<OrganizationEditorialCms workspaceNav/>);
+  fireEvent.click(await screen.findByRole('button',{name:'CAI esempio'}));
+  const description=await screen.findByRole('textbox',{name:'Descrizione'});
+  fireEvent.change(description,{target:{value:'Da salvare'}});
+  fireEvent.click(screen.getByRole('button',{name:'Cronologia'}));
+  expect(screen.queryByRole('textbox',{name:'Descrizione'})).toBeNull();
+  expect(screen.queryByRole('button',{name:'Foto'})).toBeNull();
+  fireEvent.click(screen.getByRole('button',{name:'Descrizione'}));
+  expect((screen.getByRole('textbox',{name:'Descrizione'}) as HTMLTextAreaElement).value).toBe('Da salvare');
+  expect(f.save).not.toHaveBeenCalled();
 });

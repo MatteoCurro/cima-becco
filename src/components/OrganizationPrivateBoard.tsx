@@ -58,6 +58,8 @@ function BoardEditor({kind,atlasId,managerAssignment,venueName,publicHref}:Works
   const directCourse=coursePilot&&!editing&&form.postType==='course';
   const directNews=newsPilot&&!editing&&form.postType==='news'&&!!form.bodyV1;
   const direct=directCourse||directNews;
+  const simpleCourse=coursePilot&&form.postType==='course';
+  const simpleNews=newsPilot&&form.postType==='news';
 
   function showRows(value:BoardDraftRow[],pageIndex:number) {
     setRows(value);
@@ -108,7 +110,7 @@ function BoardEditor({kind,atlasId,managerAssignment,venueName,publicHref}:Works
       const answer=await getBoardDraft({kind,atlasId},assignment,id,active.signal);
       if(active.signal.aborted)return;
       if(answer.status==='ok'){
-        setEditing(answer.value);setForm(answer.value.form);setEditingRich(false);setRichProblem(null);setOpened(true);setStale(false);setRetry(false);attempt.current=null;
+        setEditing(answer.value);setForm(answer.value.form);setEditingRich(Boolean(newsPilot&&answer.value.form.bodyV1));setRichProblem(null);setOpened(true);setStale(false);setRetry(false);attempt.current=null;
       }else if(answer.status==='denied')deny();
       else setNotice({type:'alert',value:'Bozza non disponibile per questo incarico.'});
     }catch{if(!active.signal.aborted)setNotice({type:'alert',value:'Bozza non disponibile per questo incarico.'});}
@@ -120,7 +122,7 @@ function BoardEditor({kind,atlasId,managerAssignment,venueName,publicHref}:Works
     if(!assignment||!active||inFlight.current||stale||publicationPending||richProblem||readOnlyRich)return;
     try{
       const button=(event.nativeEvent as SubmitEvent).submitter;
-      const forReview=Boolean(editing&&button instanceof HTMLButtonElement&&button.value==='review');
+      const forReview=Boolean(editing&&(directPilot||button instanceof HTMLButtonElement&&button.value==='review'));
       const publish=direct&&button instanceof HTMLButtonElement&&button.value==='publish';
       if(!attempt.current){
         const draft=prepareBoardDraft(form);
@@ -145,7 +147,7 @@ function BoardEditor({kind,atlasId,managerAssignment,venueName,publicHref}:Works
         window.dispatchEvent(new CustomEvent('cb-organization-board-public-changed',{detail:{kind,atlasId}}));
       }else if(answer.status==='saved') {
         setNotice({type:'status',value:current.forReview
-          ? 'Pronta per verifica interna. Nessun invio o pubblicazione.'
+          ? directPilot?'Modifiche salvate. La versione pubblica non è cambiata.':'Pronta per verifica interna. Nessun invio o pubblicazione.'
           : 'Bozza privata salvata. Nulla è stato pubblicato.'});
         attempt.current=null;setRetry(false);
         if(editing&&'revision' in answer&&typeof answer.revision==='number') {
@@ -198,27 +200,29 @@ function BoardEditor({kind,atlasId,managerAssignment,venueName,publicHref}:Works
     <p>{(coursePilot&&newsPilot)?'Pubblica una notizia o un corso, oppure riprendi un contenuto salvato.':coursePilot?'Pubblica un nuovo corso o riprendi un contenuto salvato.':newsPilot?'Pubblica una nuova notizia o riprendi un contenuto salvato.':'Prepara una notizia o un corso per questa organizzazione. Le bozze non compaiono sul sito.'}</p>
     {notice&&<p role={notice.type}>{notice.value}{notice.published&&publicHref&&<> <a href={publicHref}>Visualizza scheda</a></>}</p>}
     {!opened?<div>
-      <h4>{directPilot?'Contenuti salvati':'Le mie bozze'}</h4>
-      {!rows.length&&<p>{directPilot?'Nessun contenuto da mostrare.':page?'Nessun’altra bozza.':'Non ci sono ancora bozze per questo incarico.'}</p>}
-      {rows.length>0&&<ul className="cb-private-board__list">{rows.map(row=><li key={row.id}>
-        <button className="btn btn-light" type="button" disabled={busy} onClick={()=>void openExisting(row.id)}>{directPilot?'Apri':'Continua'} {row.title}</button>
-        <small>{row.postType==='course'?'Corso':'Notizia'}{!directPilot&&<> · Versione {row.revision}{row.reviewReady?' · Pronta per verifica interna':''}</>}</small>
-      </li>)}</ul>}
-      <div className="cb-private-board__actions">
-        {page>0&&<button className="btn btn-light" type="button" disabled={busy} onClick={()=>void loadPage(null,0)}>Torna alla prima pagina</button>}
-        {next&&<button className="btn btn-light" type="button" disabled={busy} onClick={()=>void loadPage(next,page+1)}>Bozze successive</button>}
+      <div className="cb-private-board__actions cb-private-board__actions--create">
         {coursePilot&&<button className="btn btn-accent" type="button" disabled={busy}
           onClick={()=>{setForm({...EMPTY_BOARD_FORM,postType:'course'});setEditingRich(false);setRichProblem(null);setEditing(null);setOpened(true);setNotice(null);}}>Nuovo corso</button>}
         <button className="btn btn-light" type="button" disabled={busy} onClick={()=>{const useRich=newsPilot;
           setForm(useRich?{...EMPTY_BOARD_FORM,bodyV1:emptyNewsBodyV1()}:EMPTY_BOARD_FORM);
           setEditingRich(useRich);setRichProblem(null);setEditing(null);setOpened(true);setNotice(null);}}>{directPilot?'Nuova notizia':'Nuova bozza'}</button>
       </div>
+      <h4>{directPilot?'Contenuti salvati':'Le mie bozze'}</h4>
+      {!rows.length&&<p>{directPilot?'Nessun contenuto da mostrare.':page?'Nessun’altra bozza.':'Non ci sono ancora bozze per questo incarico.'}</p>}
+      {rows.length>0&&<ul className="cb-private-board__list">{rows.map(row=><li key={row.id}>
+        <button className="btn btn-light" type="button" disabled={busy} onClick={()=>void openExisting(row.id)}>{directPilot?'Apri':'Continua'} {row.title}</button>
+        <small>{row.postType==='course'?'Corso':'Notizia'}{!directPilot&&<> · Versione {row.revision}{row.reviewReady?' · Pronta per verifica interna':''}</>}</small>
+      </li>)}</ul>}
+      {(page>0||next)&&<div className="cb-private-board__actions">
+        {page>0&&<button className="btn btn-light" type="button" disabled={busy} onClick={()=>void loadPage(null,0)}>Torna alla prima pagina</button>}
+        {next&&<button className="btn btn-light" type="button" disabled={busy} onClick={()=>void loadPage(next,page+1)}>Bozze successive</button>}
+      </div>}
     </div>:<form onSubmit={submit} aria-busy={busy}>
-      {editing&&<p>Versione {editing.revision}{editing.reviewReady?' · Pronta per verifica interna':''}</p>}
+      {editing&&<h4>{form.postType==='course'?'Modifica corso':'Modifica notizia'}</h4>}
       {directCourse&&<h4>Nuovo corso</h4>}
       {directNews&&<h4>Nuova notizia</h4>}
       <fieldset disabled={busy||retry||publicationPending}>
-        {!direct&&<label>Contenuto<select disabled={!!editing||!!form.bodyV1} value={form.postType} onChange={event=>change('postType',event.target.value as BoardForm['postType'])}>
+        {!direct&&!editing&&<label>Contenuto<select disabled={!!editing||!!form.bodyV1} value={form.postType} onChange={event=>change('postType',event.target.value as BoardForm['postType'])}>
           <option value="news">Notizia</option><option value="course">Corso</option>
         </select></label>}
         <label>Titolo<input value={form.title} maxLength={180} required onChange={event=>change('title',event.target.value)}/></label>
@@ -241,7 +245,7 @@ function BoardEditor({kind,atlasId,managerAssignment,venueName,publicHref}:Works
               </section>}
           </>
           : <>
-            <label>{directCourse?'Descrizione del corso':'Testo della bozza'}<textarea value={form.body} maxLength={20000} required rows={5} onChange={event=>change('body',event.target.value)}/></label>
+            <label>{simpleCourse?'Descrizione del corso':simpleNews?'Testo della notizia':'Testo della bozza'}<textarea value={form.body} maxLength={20000} required rows={5} onChange={event=>change('body',event.target.value)}/></label>
             {RichNewsEditor&&form.postType==='news'&&!editing&&!form.body&&
               <button className="btn btn-light" type="button" onClick={()=>{change('bodyV1',emptyNewsBodyV1());setEditingRich(true);}}>
                 Inizia con il testo formattato
@@ -259,7 +263,7 @@ function BoardEditor({kind,atlasId,managerAssignment,venueName,publicHref}:Works
             <option value="">Scegli il tipo</option><option value="indoor">Indoor</option><option value="ambiente">In ambiente</option>
           </select></label>
           <label>{directCourse?'Dove si svolge':'Nome del luogo'}<input value={form.place} maxLength={250} required onChange={event=>change('place',event.target.value)}/></label>
-          <OptionalGroup collapsed={directCourse} label="Dettagli del luogo (facoltativi)">
+          <OptionalGroup collapsed={simpleCourse} label="Dettagli del luogo (facoltativi)">
           <label>Modalità del luogo<select value={form.locationMode} onChange={event=>change('locationMode',event.target.value)}>
             <option value="">Non dichiarata</option><option value="on_site">Presso la sede</option><option value="outdoors">All’aperto</option>
           </select></label>
@@ -272,19 +276,19 @@ function BoardEditor({kind,atlasId,managerAssignment,venueName,publicHref}:Works
           <label>Punto di ritrovo<input value={form.meeting} maxLength={400} onChange={event=>change('meeting',event.target.value)}/></label>
           </OptionalGroup>
           {!directCourse&&<p>Prezzo e posti si possono lasciare vuoti se non dichiarati. Il valore 0 è esplicito.</p>}
-          <OptionalGroup collapsed={directCourse} label="Costo e posti (facoltativi)">
+          <OptionalGroup collapsed={simpleCourse} label="Costo e posti (facoltativi)">
           <div className="cb-private-board__pair">
             <label>{directCourse?'Prezzo (€)':'Prezzo in EUR'}<input value={form.price} maxLength={10} inputMode="decimal" onChange={event=>change('price',event.target.value)}/></label>
             <label>{directCourse?'Posti totali':'Capienza'}<input value={form.capacity} maxLength={6} inputMode="numeric" onChange={event=>change('capacity',event.target.value)}/></label>
             <label>Posti disponibili<input value={form.places} maxLength={6} inputMode="numeric" onChange={event=>change('places',event.target.value)}/></label>
           </div>
           </OptionalGroup>
-          <p>{directCourse?'Indica date e orari locali del corso.':'Orari locali in Europe/Rome.'}</p>
+          <p>{simpleCourse?'Indica date e orari locali del corso.':'Orari locali in Europe/Rome.'}</p>
           {form.sessions.map((session,index)=><fieldset key={index} className="cb-private-board__session">
             <legend>Sessione {index+1}</legend>
-            <label>Inizio<input type="datetime-local" step={directCourse?60:1} required value={session.start}
+            <label>Inizio<input type="datetime-local" step={simpleCourse?60:1} required value={session.start}
               onChange={event=>change('sessions',form.sessions.map((x,i)=>i===index?{...x,start:event.target.value}:x))}/></label>
-            <label>Fine<input type="datetime-local" step={directCourse?60:1} required value={session.end}
+            <label>Fine<input type="datetime-local" step={simpleCourse?60:1} required value={session.end}
               onChange={event=>change('sessions',form.sessions.map((x,i)=>i===index?{...x,end:event.target.value}:x))}/></label>
             {form.sessions.length>1&&<button className="btn btn-light" type="button" onClick={()=>change('sessions',form.sessions.filter((_,i)=>i!==index))}>Rimuovi sessione {index+1}</button>}
           </fieldset>)}
@@ -296,13 +300,13 @@ function BoardEditor({kind,atlasId,managerAssignment,venueName,publicHref}:Works
           type="submit" disabled={busy||publicationPending||readOnlyRich||!!richProblem}>{busy?'Salvataggio in corso…':retry?'Riprova il salvataggio':editing?'Salva modifiche':direct?'Salva bozza':'Salva bozza privata'}</button>}
         {!stale&&direct&&(!retry||attempt.current?.publish)&&<button className="btn btn-accent" type="submit" value="publish"
           disabled={busy||publicationPending||readOnlyRich||!!richProblem}>{busy?'Pubblicazione in corso…':retry?'Riprova la pubblicazione':'Pubblica'}</button>}
-        {editing&&!retry&&!stale&&<button className="btn btn-light" type="submit" value="review" disabled={busy||publicationPending||readOnlyRich||!!richProblem}>Salva e segna pronta</button>}
+        {editing&&!directPilot&&!retry&&!stale&&<button className="btn btn-light" type="submit" value="review" disabled={busy||publicationPending||readOnlyRich||!!richProblem}>Salva e segna pronta</button>}
         {editing&&stale&&<button className="btn btn-light" type="button" disabled={busy} onClick={()=>void openExisting(editing.id)}>Carica la versione corrente</button>}
         <button className="btn btn-light" type="button" disabled={busy||retry||publicationPending} onClick={()=>{
           setOpened(false);setEditing(null);setForm(EMPTY_BOARD_FORM);setEditingRich(false);setRichProblem(null);setNotice(null);setStale(false);setRetry(false);attempt.current=null;
         }}>{directPilot?'Annulla':'Torna alle bozze senza salvare'}</button>
       </div>
-      {editing&&!stale&&!retry&&<small>Segnare pronta la versione non invia né pubblica nulla.</small>}
+      {editing&&!directPilot&&!stale&&!retry&&<small>Segnare pronta la versione non invia né pubblica nulla.</small>}
     </form>}
     {opened&&editing&&!stale&&!retry&&<OrganizationBoardPublicationControls kind={kind} atlasId={atlasId}
       assignment={assignment} id={editing.id} revision={editing.revision}

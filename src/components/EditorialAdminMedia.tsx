@@ -24,7 +24,7 @@ function validatedCatalogue(data: unknown): EditorialMediaGym[] {
   return gyms as EditorialMediaGym[];
 }
 
-export function EditorialAdminMedia({workspaceNav=false}:{workspaceNav?:boolean}={}) {
+export function EditorialAdminMedia({workspaceNav=false,gymId}:{workspaceNav?:boolean;gymId?:string}={}) {
   const [catalogue,setCatalogue] = useState<Catalogue>({status:'loading'});
   const [retry,setRetry] = useState(0);
   useEffect(()=>{
@@ -50,6 +50,6 @@ export function EditorialAdminMedia({workspaceNav=false}:{workspaceNav?:boolean}
       <button type="button" onClick={()=>{setCatalogue({status:'loading'});setRetry(n=>n+1);}}>Riprova</button></p>}
     {catalogue.status==='ready'&&<EditorialMediaLibrary catalogue={catalogue.gyms} presentation={presentation}
       localMediaBase={BASE} gymHref={gym=>BASE+'palestre/'+gym.slug+'/'}
-      reviewShortcut={workspaceNav} coverAdapter={editorialCoverAdapter} onCoverSaved={editorialCoverCommitted} />}
+      initialGymId={gymId&&catalogue.gyms.some(gym=>gym.id===gymId)?gymId:undefined} reviewShortcut={workspaceNav} coverAdapter={editorialCoverAdapter} onCoverSaved={editorialCoverCommitted} />}
   </section>;
 }

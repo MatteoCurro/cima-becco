@@ -105,3 +105,11 @@ test('Media is lazy and denied until admin, then saves just the manually chosen 
   expect(screen.getByRole<HTMLOptionElement>('option',{name:/King Rock/}).selected).toBe(true);
   expect(f.fetches).toHaveLength(1);
 });
+
+test('accepts a single canonical gym in the Media deep link and rejects ambiguous filters',async()=>{
+  const {editorialMediaHref,readEditorialMediaView}=await import('../lib/editorialMediaNavigation');
+  expect(editorialMediaHref('it-gym-0001')).toBe('/amministrazione/?vista=media&palestra=it-gym-0001');
+  expect(readEditorialMediaView('?vista=media&palestra=it-gym-0001')).toEqual({gymId:'it-gym-0001'});
+  expect(readEditorialMediaView('?vista=media&palestra=it-gym-0001&palestra=it-gym-0002')).toBeNull();
+  expect(readEditorialMediaView('?vista=media&palestra=org%3Acai%3Asezione%3A1234')).toBeNull();
+});
