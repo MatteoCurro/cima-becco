@@ -6,6 +6,6 @@
 .cb-org-claims button{width:fit-content;cursor:pointer}
 .cb-org-claims button:disabled{cursor:default}
 .cb-org-admin{box-sizing:border-box;max-width:68rem;margin:0 auto;padding:clamp(1rem, 3vw, 2rem)}
-.cb-org-admin article{border:1px solid currentColor;border-radius:.5rem;padding:1rem}
-.cb-org-admin pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+.cb-org-admin article,.cb-org-admin--workspace article{border:1px solid currentColor;border-radius:.5rem;padding:1rem}
+.cb-org-admin pre,.cb-org-admin--workspace pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
 .cb-org-admin__cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:1.5rem;align-items:start}
