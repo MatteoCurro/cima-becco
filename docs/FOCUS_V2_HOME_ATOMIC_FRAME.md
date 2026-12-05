@@ -31,3 +31,10 @@ Spostare solo il meteo in una riga sotto la mappa non basta: nella prova esplora
 
 
 La variante con foto e meteo affiancati fuori dal canvas, a 390 px, non copre nessuno dei quattro punti o dei 206 segmenti a fine rotazione (16°, terreno attivo). I 207 vertici sono invariati. In compenso la mappa utile è scesa da 558 a 443 px e lo zoom da 11,20 a 10,88: questa è una base reversibile, **non** una proposta pronta da attivare. La classe è inattiva fuori dal fixture. Prima di attivarla, contenere la perdita di dimensione/zoom e ricontrollare almeno una seconda scena e la rotazione. Il fixture non usa una risposta meteo reale: non dimostra l'equilibrio delle righe con ogni condizione o il comportamento delle transizioni.
+
+
+## Altezza originale recuperata, variante mobile
+
+La fascia di foto e meteo resta in coda alla mappa, nello scorrimento normale. L'altezza viene dalla stessa variabile della shell, non da una seconda misura della home. Le regole si attivano solo sul candidato; la home di produzione e le condizioni del meteo non cambiano.
+
+In Chromium, 390 × 900, con DEM Terrarium reale e sfondo neutro: Sesto torna a 558 px di canvas e zoom 11,20, con quattro punti e 207 vertici in quadro a fine rotazione (16°); Moena a movimento ridotto ha 558 px, zoom 11,14, quattro punti e 158 vertici in quadro. In entrambe le scene nessun punto o segmento è coperto; i riquadri iniziano 4 px sotto la mappa. «Espandi vista» porta il canvas a 842 px conservando i riquadri sotto. Resta da agganciare questa composizione al candidato completo del calendario e verificare il flusso reale in SAT, senza stili e dati meteo simulati. La verifica di bordi e riquadri non certifica l'occlusione del terreno o tutti i fotogrammi intermedi.
