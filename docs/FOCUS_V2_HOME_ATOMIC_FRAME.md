@@ -9,4 +9,8 @@ Bozza isolata, non montata nella home. L'adattatore del renderer condiviso accet
 
 ## Prova del 5 dicembre ore 12:51
 
-14 controlli verdi: gli 11 controlli del ramo sul renderer geograficamente invariato e plus Focus, più tre letture dal checkout esatto della prova pubblicata. Puez e San Nicola non hanno tracciati; Siusi mantiene entrambe le tracce (74 vertici); con una sola si attende senza accorciare l'inquadratura. Bounds di Siusi: [11.552004,46.5356]–[11.635903,46.57144]. Le scene private non sono state copiate nel repository. La prova non misura il 3D.
+14 controlli verdi: gli 11 controlli del ramo sul renderer con Focus attivo e inattivo, più tre letture dal checkout esatto della prova pubblicata. Puez e San Nicola non hanno tracciati; Siusi mantiene entrambe le tracce (74 vertici); con una sola si attende senza accorciare l'inquadratura. Bounds di Siusi: [11.552004,46.5356]–[11.635903,46.57144]. Le scene private non sono state copiate nel repository. La prova non misura il 3D.
+
+## Baseline della camera dell'anteprima
+
+Collaudato in Chromium 158 il bundle esatto dell'anteprima con dati Siusi e immagini di elevazione Terrarium effettive del fornitore (fondo cartografico neutro nel test, niente meteo). A 390 px con movimento ridotto seleziona la posa statica (`reduced`); a 390 px un click durante il movimento lo interrompe (`cancelled`); a 1440 px completa (`done`). Il terreno era attivo. Questo misura il riferimento da riprodurre, non dimostra l'integrazione di questo ramo o la resa delle tile satellitari.
