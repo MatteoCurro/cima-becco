@@ -14,3 +14,10 @@ Bozza isolata, non montata nella home. L'adattatore del renderer condiviso accet
 ## Baseline della camera dell'anteprima
 
 Collaudato in Chromium 158 il bundle esatto dell'anteprima con dati Siusi e immagini di elevazione Terrarium effettive del fornitore (fondo cartografico neutro nel test, niente meteo). A 390 px con movimento ridotto seleziona la posa statica (`reduced`); a 390 px un click durante il movimento lo interrompe (`cancelled`); a 1440 px completa (`done`). Il terreno era attivo. Questo misura il riferimento da riprodurre, non dimostra l'integrazione di questo ramo o la resa delle tile satellitari.
+
+
+## Prima prova sul renderer integrato
+
+Collaudo locale di sola osservazione, non attivo nella home pubblica. Il fixture della home riusa il primo territorio del feed V1 («Intorno a Sesto») e carica il suo tracciato dal catalogo, senza duplicare il renderer. Chromium con movimento ridotto, stile base neutro e tile di elevazione Terrarium effettive: a 390 px (mappa 390 × 558) e 1440 px (mappa 878 × 900), la camera a 60° ha misurato `fit` con 16 px di margine dai bordi e 8 px in più per il simbolo dei punti. Quota del centro misurata dal renderer: circa 2902 m; zoom circa 11,20 e 11,99. La sonda chiama l'API di proiezione del renderer con il terreno attivo, soltanto dopo l'arresto della camera.
+
+Questo verifica il perimetro di una posa statica, non ancora gli ingombri delle schede sovrapposte, l'occlusione del terreno o tutta la rotazione. Prima di attivare Focus 2.0 misurare gli ingombri reali della UI e ripetere sul fotogramma finale dell'intro e su una seconda scena. Nessun cambio al meteo, alle opzioni cartografiche, alla home pubblica o ai dati dell'Atlante.
