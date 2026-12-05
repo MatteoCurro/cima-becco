@@ -47,10 +47,20 @@ async function open(width,mode){
   return {c,page,reads,writes};
 }
 const path='/#account/assegnazioni';
+async function enterAssignments(page,workspace){
+  await page.goto(origin+'/');
+  await page.getByRole('button',{name:'Esplora',exact:true}).first().click();
+  await page.getByRole('dialog',{name:'Esplora Cima Becco'}).getByRole('link',{name:'Il mio Becco',exact:true}).click();
+  await page.waitForURL('**/#account');
+  if(workspace)await page.getByRole('heading',{name:'I miei contenuti',exact:true}).waitFor();
+  else assert.equal(await page.getByRole('heading',{name:'I miei contenuti',exact:true}).count(),0);
+  await page.getByRole('navigation',{name:'I miei contenuti'}).getByRole('link',{name:'Schede assegnate',exact:true}).click();
+  await page.waitForURL('**/#account/assegnazioni');
+}
 try{
   if(process.env.BOARD_QA_ACCOUNT_WORKSPACE_OFF==='true'){
     const {c,page,reads,writes}=await open(390,'confirmed');
-    await page.goto(origin+path);
+    await enterAssignments(page,false);
     await page.getByRole('heading',{name:'Schede assegnate',exact:true}).first().waitFor();
     await page.getByRole('link',{name:'Palestra prova 20',exact:true}).waitFor();
     assert.equal(await page.locator('.cb-editorial-workspace').count(),0);
@@ -72,7 +82,7 @@ try{
   await locked.page.getByText('Schede assegnate non disponibili.').waitFor();
   assert.deepEqual(locked.reads,[]);await locked.c.close();
   for(const width of [390,1440]){
-    const {c,page,reads,writes}=await open(width,'confirmed');await page.goto(origin+path);
+    const {c,page,reads,writes}=await open(width,'confirmed');await enterAssignments(page,true);
     const desk=page.locator('.cb-editorial-workspace');
     await desk.getByRole('heading',{name:'Schede assegnate'}).waitFor();
     await desk.getByRole('link',{name:'Palestra prova 20',exact:true}).waitFor();

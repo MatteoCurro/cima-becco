@@ -61,7 +61,11 @@ export function AccountPage() {
             <div className="cbv1-account-flow">
               <AccountIdentity user={user} routes={routes} view={view} />
               <div className="ac-content">
-                <MyContentAccountNav />
+                {contentDeskEnabled&&overview ? <section className="ac-card cb-my-content__body" aria-labelledby="account-content-start">
+                  <h2 className="ac-h2" id="account-content-start">I miei contenuti</h2>
+                  <p>Apri le schede che gestisci o controlla le proposte che hai inviato.</p>
+                  <MyContentAccountNav />
+                </section> : <MyContentAccountNav />}
                 {content==='assignments'&&<section className="ac-card cb-my-content__body">
                   <MyContentAssignments key={user.id} accountId={user.id} />
                 </section>}
