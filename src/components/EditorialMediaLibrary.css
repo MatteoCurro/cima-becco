@@ -32,3 +32,20 @@
 .cb-editorial-media__cover-preview {margin:.75rem 0;}
 .cb-editorial-media__cover-preview img {display:block;width:min(100%,24rem);height:auto;max-height:18rem;object-fit:contain;}
 .cb-editorial-media__cover-preview figcaption {padding:.25rem 0;}
+
+/* A cover review is a visual task; preserve native inputs and shared theme. */
+.cb-editorial-media__cover .cb-editorial-media__cover-options {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));
+  gap:.65rem;padding:0;border:0;
+}
+.cb-editorial-media__cover-options legend {margin-block-end:.6rem;font-weight:700}
+.cb-editorial-media__cover .cb-editorial-media__cover-options label {
+  display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;align-items:start;gap:.45rem;
+  padding:.45rem;border:1px solid var(--cbv1-line);background:var(--cbv1-surface);cursor:pointer;
+}
+.cb-editorial-media__cover-options label:has(input:checked) {outline:2px solid var(--cbv1-green);outline-offset:-2px;}
+.cb-editorial-media__cover-options label:focus-within {box-shadow:0 0 0 2px var(--cbv1-pink);}
+.cb-editorial-media__cover-options label img {grid-column:1/-1;width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--soft);order:-1;}
+.cb-editorial-media__cover-actions {display:flex;flex-wrap:wrap;gap:.5rem;margin-block-start:.75rem;
+  position:sticky;inset-block-end:0;padding-block:.5rem;background:var(--cbv1-surface);}
+.cb-editorial-media__cover-actions button {max-width:100%;min-block-size:44px;}

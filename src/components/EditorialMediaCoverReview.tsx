@@ -2,13 +2,14 @@ import {useEffect,useRef,useState} from 'react';
 import {isEditorialCoverRevision,makeEditorialCoverReview,type EditorialCoverAdapter} from '../lib/editorialMediaCover';
 import type {EditorialMediaGym} from '../lib/editorialMedia';
 
-export function EditorialMediaCoverReview({gym,adapter,localMediaBase,onCancel,onSaved,hasNext,onNext}: {
+export function EditorialMediaCoverReview({gym,adapter,localMediaBase,onCancel,onSaved,hasNext,onNext,visualChoices=false}: {
   gym: EditorialMediaGym;
   adapter: EditorialCoverAdapter;
   localMediaBase: string;
   hasNext: boolean;
   onCancel: () => void;
   onNext?: () => void;
+  visualChoices?: boolean;
   onSaved: (revision: string) => void;
 }) {
   const [album,setAlbum] = useState<ReturnType<typeof makeEditorialCoverReview>>();
@@ -19,6 +20,10 @@ export function EditorialMediaCoverReview({gym,adapter,localMediaBase,onCancel,o
   const [problem,setProblem] = useState('');
   const saving = useRef(false);
   const stable = useRef(false);
+  const title = useRef<HTMLHeadingElement>(null);
+  useEffect(()=>{
+    if(visualChoices){title.current?.focus({preventScroll:true});title.current?.scrollIntoView?.({block:'start'});}
+  },[gym.id,visualChoices]);
   useEffect(() => {
     stable.current = true;
     return () => {stable.current=false;};
@@ -60,7 +65,7 @@ export function EditorialMediaCoverReview({gym,adapter,localMediaBase,onCancel,o
   }
   const base = localMediaBase.replace(/\/?$/,'/');
   return <section className="cb-editorial-media__cover" aria-label="Modifica copertina dell’album">
-    <h3>Copertina: {gym.name}</h3>
+    <h3 ref={title} tabIndex={visualChoices?-1:undefined}>Copertina: {gym.name}</h3>
     {!album && !problem && <p role="status">Verifica delle foto approvate…</p>}
     {problem && <p role="alert">{problem}{' '}
       <button type="button" disabled={pending} onClick={() => {
@@ -69,12 +74,13 @@ export function EditorialMediaCoverReview({gym,adapter,localMediaBase,onCancel,o
     </p>}
     {album && <>
       {!album.choices.length && <p>Nessuna foto approvata e visibile disponibile per la copertina.</p>}
-      {!!album.choices.length && <fieldset disabled={pending}>
+      {!!album.choices.length && <fieldset disabled={pending} className={visualChoices?'cb-editorial-media__cover-options':undefined}>
         <legend>Scegli una foto approvata e visibile</legend>
         {album.choices.map(([id,media],index) => <label key={id}>
           <input type="radio" name="editorial-media-cover" value={id}
             checked={(selection || album.primary)===id} onChange={()=>setSelection(id)} />
-          {media.caption || 'Foto ' + (index + 1)}{album.primary===id && ' (attuale)'}
+          {visualChoices&&<img src={base+media.url.slice(1)} alt="" loading="lazy" decoding="async" />}
+          <span>{media.caption || 'Foto ' + (index + 1)}{album.primary===id && ' (attuale)'}</span>
         </label>)}
       </fieldset>}
       {selection && !picked && <p role="status">La foto scelta non è più disponibile; selezionane un’altra.</p>}
@@ -85,10 +91,12 @@ export function EditorialMediaCoverReview({gym,adapter,localMediaBase,onCancel,o
       </figure>}
     </>}
     {pending && <p role="status">Salvataggio della copertina…</p>}
-    <button type="button" disabled={pending || issued || !request} onClick={() => void save()}>
+    <div className={visualChoices?'cb-editorial-media__cover-actions':undefined}>
+    <button className={visualChoices?'btn btn-accent':undefined} type="button" disabled={pending || issued || !request} onClick={() => void save()}>
       {hasNext ? 'Salva copertina e continua' : 'Salva copertina'}
     </button>{' '}
-    {onNext&&<><button type="button" disabled={pending||issued} onClick={onNext}>Salta e continua</button>{' '}</>}
-    <button type="button" disabled={pending} onClick={onCancel}>{onNext?'Esci dalla revisione':'Annulla modifica'}</button>
+    {onNext&&<><button className={visualChoices?'btn btn-light':undefined} type="button" disabled={pending||issued} onClick={onNext}>Salta e continua</button>{' '}</>}
+    <button className={visualChoices?'btn btn-light':undefined} type="button" disabled={pending} onClick={onCancel}>{visualChoices?'Esci dalla revisione':'Annulla modifica'}</button>
+    </div>
   </section>;
 }

@@ -82,12 +82,12 @@ export function EditorialMediaLibrary({catalogue, presentation, initialGymId = '
   const gymHasApprovedMedia = gym && library.assets.some(asset => asset.placements.some(placement => placement.gym.id === gym.id));
   const visible = filtered.slice(currentPage * EDITORIAL_MEDIA_PAGE_SIZE, (currentPage + 1) * EDITORIAL_MEDIA_PAGE_SIZE);
   return <section className="cb-editorial-media" aria-label="Libreria media delle palestre">
-    <header>
+    {!reviewingSequence&&<header>
       <h2>Media delle palestre</h2>
       <p>{reviewShortcut?'Consulta foto e loghi, associazioni e copertine. Le modifiche richiedono un salvataggio esplicito.'
         :'Foto e loghi con permessi verificati. Vista di consultazione, nessuna modifica alle schede.'}</p>
-    </header>
-    <fieldset className="cb-editorial-media__filter-group" disabled={editingCover} aria-label="Filtri media">
+    </header>}
+    {!reviewingSequence&&<fieldset className="cb-editorial-media__filter-group" disabled={editingCover} aria-label="Filtri media">
       <div className="cb-editorial-media__filters">
         <label>Palestra <select value={gym?.id ?? ''} onChange={event => update({gymId: event.target.value})}>
           <option value="">Tutte le palestre</option>
@@ -104,13 +104,13 @@ export function EditorialMediaLibrary({catalogue, presentation, initialGymId = '
           disabled={!known || filters.kind === 'logo'} onChange={event => update({coverOnly: event.target.checked})} />
           Solo copertine effettive</label>
       </div>
-    </fieldset>
+    </fieldset>}
     {firstReview&&<button type="button" className="btn btn-accent" onClick={()=>{
       update({gymId:firstReview.id});setCoverNotice('');setReviewingSequence(true);setEditingCover(true);
     }}>Inizia revisione copertine</button>}
     {!known && <p role="status">{presentation.status === 'loading' ? 'Verifica delle copertine in corso…'
       : 'Copertine non verificabili ora. Le associazioni al catalogo restano visibili.'}</p>}
-    {gym && <nav className="cb-editorial-media__sequence" aria-label="Sfoglia le palestre">
+    {gym && !reviewingSequence && <nav className="cb-editorial-media__sequence" aria-label="Sfoglia le palestre">
       <button type="button" disabled={editingCover || !previous} onClick={() => previous && update({gymId: previous.id})}>
         {previous ? 'Precedente: ' + previous.name : 'Palestra precedente'}</button>
       <strong>{gym.name}</strong>
@@ -122,7 +122,7 @@ export function EditorialMediaLibrary({catalogue, presentation, initialGymId = '
       setCoverNotice('');setEditingCover(true);
     }}>Cambia copertina</button>}
     {gym && coverAdapter && editingCover && <EditorialMediaCoverReview key={gym.id}
-      gym={gym} adapter={coverAdapter} localMediaBase={localMediaBase} hasNext={!!next}
+      gym={gym} adapter={coverAdapter} localMediaBase={localMediaBase} hasNext={!!next} visualChoices={reviewingSequence}
       onNext={reviewingSequence&&next?()=>{
         setCoverNotice('');update({gymId:next.id});
       }:undefined}
