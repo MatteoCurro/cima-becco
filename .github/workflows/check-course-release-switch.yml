@@ -18,3 +18,5 @@ jobs:
           else
             echo "Course release switch: not configured true"
           fi
+
+# Recheck after the repository owner saved the setting.
