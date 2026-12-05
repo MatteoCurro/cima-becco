@@ -24,6 +24,14 @@ const save=(maker,as=user,id=randomUUID())=>request(as,'select public.cima_org_s
 const get=(id,as=user)=>request(as,'select public.cima_org_get_board_draft($1,$2,$3,$4) as result',[...scope,id]);
 const update=(id,revision,post,attempt=randomUUID())=>request(user,'select public.cima_org_update_board_draft($1,$2,$3,$4,$5,$6,$7::jsonb,$8::jsonb,$9) as result',[...scope,id,revision,attempt,encode(post),'[]',true]);
 const publish=(id,revision,previous,generation,action='publish')=>request(user,'select public.cima_org_set_board_publication($1,$2,$3,$4,$5,$6,$7,$8) as result',[...scope,id,revision,previous,generation,action]);
+const directRoot=process.env.BOARD_QA_DIRECT_ROOT;
+const directOrder=process.env.BOARD_QA_DIRECT_ORDER;
+if(directRoot)assert(directRoot.startsWith('/')&&['first','last'].includes(directOrder));
+const directMigration=()=>readFile(directRoot+'/supabase/migrations/20261205031000_cima_org_board_direct_publish_v1.sql','utf8');
+const directOperation=action=>readFile(directRoot+'/supabase/operations/org_board_direct_'+action+'.sql','utf8');
+const direct=(maker,sessions,attempt=randomUUID(),as=user)=>request(as,
+  'select public.cima_org_publish_board_direct($1,$2,$3,null,null,null,0,$4,$5::jsonb,$6::jsonb) as result',
+  [...scope,attempt,encode(maker),encode(sessions)]);
 const feed=()=>request(null,'select public.cima_org_read_published_board($1,$2) as result',[kind,gym]);
 try {
   await db.exec(`create role anon nologin; create role authenticated nologin; create schema auth;
@@ -45,7 +53,9 @@ try {
   const legacyId=await save(legacy);
   await update(legacyId,1,legacy); await publish(legacyId,2,null,0);
   const oldKeys=Object.keys((await feed())[0]).sort();
+  if(directRoot&&directOrder==='first')await db.exec(await directMigration());
   await db.exec(await readFile('supabase/migrations/20261205004000_cima_org_board_news_body_v1.sql','utf8'));
+  if(directRoot&&directOrder==='last')await db.exec(await directMigration());
   assert.equal((await get(legacyId)).post.body,legacy.body);
   assert(!('body_v1' in (await get(legacyId)).post));
   assert.deepEqual(Object.keys((await feed())[0]).sort(),oldKeys);
@@ -90,6 +100,33 @@ try {
   assert.equal((await feed()).length,1);
   await publish(id,3,null,2);
   assert.deepEqual((await feed()).find(x=>x.title===post.title).body_v1,future);
+  if(directRoot){
+    const news={...post,title:'Formato ricco con pubblicazione diretta'};
+    const starts=new Date(Date.now()+86400000),ends=new Date(starts.getTime()+3600000);
+    const iso=date=>date.toISOString().replace(/\.\d{3}Z$/,'Z');
+    const sessions=[{starts_at:iso(starts),ends_at:iso(ends),timezone:'Europe/Rome'}];
+    const course={post_type:'course',title:'Corso senza formattazione',body:'Soltanto testo.',course_environment:'indoor',
+      location_name:'Palestra test',meeting_point:'Punto privato',places_available:0};
+    await assert.rejects(direct(course,sessions),e=>e.code==='42501');
+    await db.exec(await directOperation('open'));
+    await assert.rejects(direct(course,sessions,randomUUID(),null),e=>e.code==='42501');
+    await assert.rejects(direct(course,sessions,randomUUID(),outsider),e=>e.code==='42501');
+    await assert.rejects(direct({...course,body_v1:initial},sessions),e=>e.code==='22023');
+    const cid=await direct(course,sessions);
+    assert(cid.id);
+    const unique=randomUUID(), published=await direct(news,[],unique);
+    assert.equal(published.revision,2);
+    assert.deepEqual(await direct(news,[],unique),published);
+    const publicFeed=await feed();
+    assert.equal(publicFeed.filter(x=>x.title===news.title).length,1);
+    assert.deepEqual(publicFeed.find(x=>x.title===news.title).body_v1,initial);
+    assert(!('body_v1' in publicFeed.find(x=>x.title===course.title)));
+    assert.equal(publicFeed.find(x=>x.title===course.title).sessions.length,1);
+    await db.exec(await directOperation('close'));
+    await assert.rejects(direct(course,sessions),e=>e.code==='42501');
+    assert.deepEqual(await feed(),publicFeed);
+    console.log('PASS '+directOrder+': same course and rich news contracts, one publication per retry, unchanged feed after stop.');
+  }
   await q("update public.cima_org_assignments set valid_from=now()-interval '2 days',valid_until=now()-interval '1 day' where id=$1",[assignment]);
   assert.deepEqual(await feed(),[]);
   await assert.rejects(get(id),e=>e.code==='42501');
