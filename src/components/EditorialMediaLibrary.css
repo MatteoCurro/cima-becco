@@ -49,3 +49,9 @@
 .cb-editorial-media__cover-actions {display:flex;flex-wrap:wrap;gap:.5rem;margin-block-start:.75rem;
   position:sticky;inset-block-end:0;padding-block:.5rem;background:var(--cbv1-surface);}
 .cb-editorial-media__cover-actions button {max-width:100%;min-block-size:44px;}
+
+.cb-editorial-media__cover-options > div {min-width:0;}
+.cb-editorial-media__cover .cb-editorial-media__cover-options .cb-editorial-media__visibility {
+  margin-block-start:.25rem;padding-block:.3rem;min-block-size:44px;
+  align-content:center;border-color:transparent;background:transparent;
+}
