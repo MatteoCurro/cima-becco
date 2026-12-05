@@ -1,0 +1,25 @@
+name: Rich news lock generation (one shot)
+on:
+  push:
+    branches: ['qa/rich-news-lock-359']
+permissions:
+  contents: read
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --package-lock-only --no-audit --no-fund
+      - name: Output non-secret npm lock delta
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          const a=JSON.parse(execFileSync('git',['show','HEAD:package-lock.json']));
+          const b=JSON.parse(fs.readFileSync('package-lock.json'));
+          const delta=Object.fromEntries(Object.entries(b.packages).filter(([k,v])=>JSON.stringify(a.packages[k])!==JSON.stringify(v)));
+          console.log('LOCKDELTA:'+JSON.stringify({delta,del:Object.keys(a.packages).filter(k=>!(k in b.packages))}));
+          JS
