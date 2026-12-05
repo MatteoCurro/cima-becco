@@ -3,11 +3,25 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
+import { createHmac } from 'node:crypto';
+
+const native=process.env.QA_COURSE_BROWSER==='true';
+const secret=process.env.QA_JWT_SECRET;
+if(native)assert.match(secret??'',/^[a-f0-9]{64}$/);
+const nativeOrigin='http://127.0.0.1:4306';
+const b64=x=>Buffer.from(JSON.stringify(x)).toString('base64url');
+function credentials(id){
+  if(!native)return 'test-'+id;
+  const claims={role:'authenticated',sub:id,exp:Math.floor(Date.now()/1000)+600};
+  const unsigned=b64({alg:'HS256',typ:'JWT'})+'.'+b64(claims);
+  return unsigned+'.'+createHmac('sha256',secret).update(unsigned).digest('base64url');
+}
+
 
 const engine=process.env.BOARD_QA_PGLITE;
-assert(engine?.startsWith('/'));
-const {PGlite}=await import(pathToFileURL(engine).href);
-const db=new PGlite(), q=async(sql,args)=>(await db.query(sql,args)).rows;
+if(!native)assert(engine?.startsWith('/'));
+const pg=native?null:await import(pathToFileURL(engine).href);
+const db=pg?new pg.PGlite():null,q=async(sql,args)=>(await db.query(sql,args)).rows;
 const origin='http://127.0.0.1:5497', api='http://fixture.localhost:5412';
 const atlas='it-gym-0135', slug='boulder-center-corvara', path='/palestre/'+slug+'/';
 const venue='Palestra test', courseTitle='Corso di arrampicata prova';
@@ -29,9 +43,10 @@ const submissions=[];
 let lost=false,browser;
 async function context(user,width){
   const c=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});
+  const bearer=user?credentials(user):null;
   if(user)await c.addInitScript(({token,profile})=>localStorage.setItem('sb-fixture-auth-token',JSON.stringify({
     access_token:token,refresh_token:'synthetic',expires_at:Math.floor(Date.now()/1000)+3600,user:profile,
-  })),{token:'test-'+user,profile:authUser(user)});
+  })),{token:bearer,profile:authUser(user)});
   await c.route('**/*',async r=>{
     const req=r.request(),url=new URL(req.url()), method=req.method();
     if(url.origin===origin)return method==='GET'?r.continue():r.abort();
@@ -39,10 +54,26 @@ async function context(user,width){
     const headers={'access-control-allow-origin':'*','access-control-allow-methods':'GET,POST,OPTIONS','access-control-allow-headers':'*'};
     const reply=(status,json)=>r.fulfill({status,headers,json});
     if(method==='OPTIONS')return r.fulfill({status:204,headers});
-    const id=req.headers().authorization==='Bearer test-'+user?user:null;
+    const id=bearer&&req.headers().authorization==='Bearer '+bearer?user:null;
     const name=url.pathname.split('/').pop();
     try{
       if(name==='user')return id?reply(200,authUser(id)):reply(401,{code:'invalid_token'});
+      if(native&&url.pathname.startsWith('/rest/v1/')){
+        const h={};
+        for(const key of ['accept','content-type','accept-profile','content-profile','prefer']){
+          if(req.headers()[key])h[key]=req.headers()[key];
+        }
+        if(id)h.authorization='Bearer '+bearer;
+        const body=method==='GET'||method==='HEAD'?undefined:req.postData();
+        const response=await fetch(nativeOrigin+url.pathname.slice(8)+url.search,{method,headers:h,body,
+          redirect:'error',signal:AbortSignal.timeout(10000)});
+        if(name==='cima_org_publish_board_direct'){
+          submissions.push(req.postDataJSON());
+          if(!lost&&response.ok){lost=true;return reply(503,{code:'synthetic_response_lost'});}
+        }
+        const content=await response.text();
+        return r.fulfill({status:response.status,headers:{...headers,'content-type':response.headers.get('content-type')??'application/json'},body:content});
+      }
       if(name==='cima_org_targets'&&method==='GET')return reply(200,await runAs(id,
         'select kind,atlas_id,slug,display_name,active from public.cima_org_targets where kind=$1 and atlas_id=$2',
         [url.searchParams.get('kind')?.slice(3),url.searchParams.get('atlas_id')?.slice(3)]));
@@ -70,6 +101,7 @@ async function context(user,width){
   return c;
 }
 try{
+  if(!native){
   await db.exec(`create role anon nologin; create role authenticated nologin; create schema auth;
     create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz,is_anonymous boolean default false);
     create function auth.uid() returns uuid language sql stable set search_path='' as $f$
@@ -81,6 +113,7 @@ try{
   for(const [id,role] of [[manager,'manager'],[editor,'editor']])await q(
     'insert into public.cima_org_assignments(kind,atlas_id,user_id,role) values ($1,$2,$3,$4)',['gym',atlas,id,role]);
   for(const action of ['private_open','public_open'])await db.exec(await readFile('supabase/operations/org_board_'+action+'.sql','utf8'));
+  }
   browser=await chromium.launch({executablePath:process.env.BOARD_QA_CHROMIUM||undefined,args:['--no-sandbox']});
   const c=await context(manager,390), page=await c.newPage();
   await page.goto(origin+path);
@@ -115,9 +148,11 @@ try{
   await redattore.getByRole('button',{name:'Nuova bozza',exact:true}).waitFor();
   assert.equal(await redattore.getByRole('button',{name:'Pubblica',exact:true}).count(),0);
   assert.equal(await redattore.getByRole('button',{name:'Nuovo corso',exact:true}).count(),0);
-  assert.equal((await q('select count(*)::int as count from cima_cms_private.org_board_publications'))[0].count,1);
+  assert.equal(await visitor.getByRole('heading',{name:courseTitle,exact:true}).count(),1);
+  if(!native)assert.equal((await q('select count(*)::int as count from cima_cms_private.org_board_publications'))[0].count,1);
+  if(native)console.log('PASS: existing Vite workspace used actual PostgREST HTTP with only GoTrue and a lost response simulated');
   console.log('PASS: public dossier → real workspace 390px → direct publish → identical retry → public and anonymous dossier; editor cannot publish');
 }finally{
   await browser?.close();
-  await db.close();
+  await db?.close();
 }

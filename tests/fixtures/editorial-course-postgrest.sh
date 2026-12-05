@@ -38,7 +38,7 @@ insert into auth.users(id,email,email_confirmed_at) values
  ('00000000-0000-4000-8000-0000000000b2','editor@example.test',now()),
  ('00000000-0000-4000-8000-0000000000c3','admin@example.test',now());
 insert into public.cima_admins(user_id) values ('00000000-0000-4000-8000-0000000000c3');
-insert into public.cima_org_targets(kind,atlas_id,slug,display_name) values ('gym','it-gym-0135','isolated-gym','Palestra test');
+insert into public.cima_org_targets(kind,atlas_id,slug,display_name) values ('gym','it-gym-0135','boulder-center-corvara','Palestra test');
 insert into public.cima_org_assignments(id,kind,atlas_id,user_id,role) values
  ('00000000-0000-4000-8000-0000000000d1','gym','it-gym-0135','00000000-0000-4000-8000-0000000000a1','manager'),
  ('00000000-0000-4000-8000-0000000000d2','gym','it-gym-0135','00000000-0000-4000-8000-0000000000b2','editor');
@@ -54,12 +54,31 @@ api="$(docker run -d --network "$network" -p 127.0.0.1:4306:3000 \
   -e PGRST_DB_URI=postgres://authenticator:local-qa-authenticator@db:5432/postgres \
   -e PGRST_DB_ANON_ROLE=anon -e PGRST_DB_SCHEMAS=public \
   -e PGRST_JWT_SECRET="$QA_JWT_SECRET" postgrest/postgrest:v14.8)"
-trap 'docker rm -f "$api" >/dev/null' EXIT
+server=
+cleanup(){
+  if [[ -n "$server" ]]; then kill "$server" 2>/dev/null || true; fi
+  docker rm -f "$api" >/dev/null
+}
+trap cleanup EXIT
 if ! curl --noproxy '*' -fsS --retry 20 --retry-delay 1 --retry-connrefused http://127.0.0.1:4306/ >/dev/null; then
   docker logs "$api" 2>&1 | tail -40
   exit 1
 fi
-node tests/fixtures/editorial-course-postgrest.mjs
+if [[ "${QA_COURSE_BROWSER:-}" = true ]]; then
+  VITE_SUPABASE_URL=http://fixture.localhost:5412 VITE_SUPABASE_KEY=synthetic-key \
+    VITE_COMMUNITY_ACCOUNTS_ENABLED=true VITE_EDITORIAL_ADMIN_ENABLED=true \
+    VITE_ORG_DOSSIER_MANAGEMENT_ENABLED=true VITE_ORG_PRIVATE_BOARD_ENABLED=true \
+    VITE_ORG_BOARD_PUBLICATION_ENABLED=true VITE_ORG_DIRECT_COURSE_ENABLED=true \
+    ./node_modules/.bin/vite --host 127.0.0.1 --port 5497 --strictPort >/tmp/cb-course-vite.log 2>&1 &
+  server=$!
+  if ! curl --noproxy '*' -fsS --retry 20 --retry-delay 1 --retry-connrefused http://127.0.0.1:5497/ >/dev/null; then
+    tail -40 /tmp/cb-course-vite.log
+    exit 1
+  fi
+  node tests/fixtures/editorial-course-workspace.mjs
+else
+  node tests/fixtures/editorial-course-postgrest.mjs
+fi
 [[ "$(db -Atc 'select count(*) from cima_cms_private.org_board_publications')" = 1 ]]
 db -c "update public.cima_org_assignments set revoked_at=now() where id='00000000-0000-4000-8000-0000000000d1'"
 node tests/fixtures/editorial-course-postgrest.mjs revoked

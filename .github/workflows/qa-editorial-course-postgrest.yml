@@ -1,16 +1,17 @@
-name: Editorial course HTTP contract (isolated)
+name: Editorial course browser and HTTP contract (isolated)
 on:
   push:
     branches: [qa/editorial-course-postgrest]
     paths:
       - '.github/workflows/qa-editorial-course-postgrest.yml'
       - 'tests/fixtures/editorial-course-postgrest.*'
+      - 'tests/fixtures/editorial-course-workspace.mjs'
 permissions:
   contents: read
 jobs:
   http-contract:
     runs-on: ubuntu-24.04
-    timeout-minutes: 7
+    timeout-minutes: 10
     services:
       db:
         image: postgres:16
@@ -23,8 +24,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Apply exact candidate migrations to isolated PostgreSQL and test direct PostgREST HTTP
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx --no-install playwright install --with-deps chromium --only-shell
+      - name: Publish one course from Chromium through isolated PostgREST
         shell: bash
         env:
           DB_CONTAINER: ${{ job.services.db.id }}
+          QA_COURSE_BROWSER: 'true'
         run: bash tests/fixtures/editorial-course-postgrest.sh
