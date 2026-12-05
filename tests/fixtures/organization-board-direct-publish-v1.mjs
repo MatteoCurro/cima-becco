@@ -47,6 +47,9 @@ try {
   await assert.rejects(direct(user,assignment),denied); // Public gate still off: no orphan draft.
   assert.deepEqual(await total(),{p:0,s:0,n:0});
   await op('public_open');
+  await assert.rejects(direct(user,assignment),denied); // Dedicated grant is sealed even with live Board.
+  assert.deepEqual(await total(),{p:0,s:0,n:0});
+  await op('direct_open');
   await assert.rejects(direct(null,assignment),denied);
   await assert.rejects(direct(outsider,assignment),denied);
   await assert.rejects(direct(editor,editAssignment),denied);
@@ -63,6 +66,13 @@ try {
   const items=await feed();assert.equal(items.length,1);assert.equal(items[0].post_type,'course');
   assert.equal(items[0].places_available,0);assert.equal(items[0].sessions[0].timezone,'Europe/Rome');
   assert(!('meeting_point' in items[0]));assert.notEqual(items[0].id,a.id);
+  await op('direct_close');
+  await assert.rejects(direct(user,assignment),denied);
+  assert.deepEqual(await feed(),items);
+  const oldDrafts=await request(user,'select public.cima_org_list_board_drafts($1,$2,$3,$4) as result',[kind,gym,assignment,null]);
+  assert.equal(oldDrafts.length,1);
+  assert.deepEqual(await total(),{p:1,s:1,n:1});
+  await op('direct_open');
   const edit={id:a.id,revision:2,published:2,generation:1,attempt:randomUUID(),post:{...course,title:'Corso aggiornato'}};
   await assert.rejects(direct(user,assignment,{...edit,generation:0}),stale);
   assert.equal((await feed())[0].title,course.title);
@@ -84,5 +94,5 @@ try {
   await op('close');
   await assert.rejects(direct(editor,editAssignment),denied);
   assert.deepEqual(await total(),{p:2,s:1,n:4});
-  console.log('PASS direct Board: Course/News, gate and scoped roles, no partial write, same receipt, edit CAS, withdrawal and revocation.');
+  console.log('PASS direct Board: sealed/open/close without disturbing the live Board, Course/News, gate and scoped roles, no partial write, same receipt, edit CAS, withdrawal and revocation.');
 } finally { await db.close(); }

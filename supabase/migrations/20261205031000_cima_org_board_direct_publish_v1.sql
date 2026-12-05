@@ -61,6 +61,6 @@ end;
 $$;
 revoke all on function public.cima_org_publish_board_direct(text,text,uuid,uuid,integer,integer,integer,uuid,jsonb,jsonb)
   from public,anon,authenticated;
-grant execute on function public.cima_org_publish_board_direct(text,text,uuid,uuid,integer,integer,integer,uuid,jsonb,jsonb)
-  to authenticated;
+-- Do not enable the new command merely by installing its definition.
+-- See the separately reviewed org_board_direct_open operation.
 commit;

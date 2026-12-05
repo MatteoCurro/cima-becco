@@ -80,7 +80,7 @@ try{
   await q('insert into public.cima_org_targets(kind,atlas_id,slug,display_name) values ($1,$2,$3,$4)',['gym',atlas,slug,venue]);
   for(const [id,role] of [[manager,'manager'],[editor,'editor']])await q(
     'insert into public.cima_org_assignments(kind,atlas_id,user_id,role) values ($1,$2,$3,$4)',['gym',atlas,id,role]);
-  for(const action of ['private_open','public_open'])await db.exec(await readFile('supabase/operations/org_board_'+action+'.sql','utf8'));
+  for(const action of ['private_open','public_open','direct_open'])await db.exec(await readFile('supabase/operations/org_board_'+action+'.sql','utf8'));
   browser=await chromium.launch({executablePath:process.env.BOARD_QA_CHROMIUM||undefined,args:['--no-sandbox']});
   const c=await context(manager,390), page=await c.newPage();
   await page.goto(origin+path);
