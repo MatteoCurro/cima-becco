@@ -63,7 +63,15 @@ try{
   await blocked.getByText('Accesso riservato agli amministratori.').waitFor();
   assert.equal(await blocked.getByRole('link',{name:'Libreria Media',exact:true}).count(),0);
   assert.deepEqual(albums,[]);
-  for(const width of [390,1440]){
+  if(process.env.BOARD_QA_MEDIA_WORKSPACE_OFF==='true'){
+    const page=await open(true,390);
+    await page.goto(origin+path);
+    await page.getByRole('heading',{name:'Amministrazione editoriale',exact:true}).waitFor();
+    await page.getByRole('heading',{name:'Media delle palestre',exact:true}).waitFor();
+    assert.equal(await page.getByRole('button',{name:'Inizia revisione foto'}).count(),0);
+    assert.deepEqual(writes,[]);
+    console.log('PASS fallback: legacy Media remains readable without the unified workspace');
+  }else for(const width of [390,1440]){
     const page=await open(true,width);
     await page.goto(origin+'/amministrazione/');
     const media=page.getByRole('link',{name:'Libreria Media',exact:true});
