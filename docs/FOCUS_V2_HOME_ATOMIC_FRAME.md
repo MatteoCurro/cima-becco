@@ -1,0 +1,12 @@
+# Focus 2.0: inquadratura geografica senza tracciati parziali
+
+Bozza isolata, non montata nella home. L'adattatore del renderer condiviso accetta un profilo Focus esplicito, non impostato da Home V1, e lascia invariati i comportamenti di selezione e filtro dell'Atlante.
+
+- Il profilo dichiara gli ID dei tracciati previsti. Un ID duplicato/non previsto, una geometria non valida o un set incompleto non attiva la nuova inquadratura; l'app può continuare a mostrare V1.
+- Quando anche l'ultima traccia è disponibile, l'inquadratura include tutti i vertici e i POI originali, senza tagliare GPX o aggiungere pin. Una scena soltanto a punti non aggiunge una traccia.
+- La chiave geografica è stabile per uno stesso riquadro nella stessa scena, anche con oggetti nuovi. Una scena differente produce una nuova chiave. Il successivo controllo di sicurezza visiva dovrà invece invalidare le proprie misure quando cambiano geometria, viewport, ingombri o terreno, non soltanto il riquadro.
+- Il risultato è un'intenzione geografica, non una garanzia sull'area visiva a inclinazione elevata. Il passo successivo è collegare l'adattatore al renderer e verificare margini in pixel e interruzione, con il riferimento reale dell'anteprima e terreno; nessuna attivazione, pubblicazione o variazione meteo in questa bozza.
+
+## Prova del 5 dicembre ore 12:51
+
+14 controlli verdi: gli 11 controlli del ramo sul renderer geograficamente invariato e plus Focus, più tre letture dal checkout esatto della prova pubblicata. Puez e San Nicola non hanno tracciati; Siusi mantiene entrambe le tracce (74 vertici); con una sola si attende senza accorciare l'inquadratura. Bounds di Siusi: [11.552004,46.5356]–[11.635903,46.57144]. Le scene private non sono state copiate nel repository. La prova non misura il 3D.
