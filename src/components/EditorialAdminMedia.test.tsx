@@ -34,7 +34,7 @@ afterEach(()=>{
   window.history.replaceState(null,'','/');
 });
 
-test('Media is lazy and denied until admin, then saves only the chosen album and advances',async()=>{
+test('Media is lazy and denied until admin, then saves just the manually chosen album and stays there',async()=>{
   vi.stubEnv('VITE_EDITORIAL_ADMIN_ENABLED','true');
   vi.stubEnv('VITE_EDITORIAL_MEDIA_ENABLED','true');
   vi.stubEnv('VITE_EDITORIAL_ADMIN_WORKSPACE_ENABLED','true');
@@ -93,7 +93,7 @@ test('Media is lazy and denied until admin, then saves only the chosen album and
   fireEvent.click(review.querySelector<HTMLInputElement>('input[value="'+ids[1]+'"]')!);
   expect(within(review).getByText('Anteprima, non ancora salvata')).toBeTruthy();
   expect(f.rpc.filter(call=>call.name==='cima_gym_gallery_admin_save')).toHaveLength(0);
-  fireEvent.click(within(review).getByRole('button',{name:'Salva copertina e continua'}));
+  fireEvent.click(within(review).getByRole('button',{name:'Salva copertina'}));
   await screen.findByText('Copertina salvata: King Rock.');
   await waitFor(()=>expect(f.rpc.map(call=>call.name)).toEqual([
     'cima_gym_gallery_public','cima_gym_gallery_admin_get','cima_gym_gallery_admin_save','cima_gym_gallery_public',
@@ -102,6 +102,6 @@ test('Media is lazy and denied until admin, then saves only the chosen album and
     p_atlas_id:king.id,p_expected_revision:'7',p_cover_id:ids[1],p_ordered_ids:album.ordered_ids,
     p_hidden_ids:album.hidden_ids,p_restore_revision:null,
   });
-  expect(screen.getByRole<HTMLOptionElement>('option',{name:/Kletterhalle Sexten/}).selected).toBe(true);
+  expect(screen.getByRole<HTMLOptionElement>('option',{name:/King Rock/}).selected).toBe(true);
   expect(f.fetches).toHaveLength(1);
 });
