@@ -92,6 +92,11 @@ La bacheca, Media, «Gestisci scheda» e «I miei contenuti» sono già online, 
 - Media #363: simulazione dell’integrazione sul `main` `c941581` senza conflitti; differenza esatta solo sui 15 file Media, nessun file dati. Non è stato fatto merge o deploy. #364 segue separatamente.
 - News [`b6ed329`](https://github.com/MatteoCurro/cima-becco/commit/b6ed329d26020075f9c0929793298677a95a8687): ripreso Tiptap già provato e collegato il pulsante Pubblica al nuovo comando News, non a quello dei corsi. TypeScript e 6 prove del collegamento verdi. Chromium 390 px: dossier → Gestisci scheda → corso (ritentato dopo risposta persa, senza duplicato) e notizia formattata; verifica pubblica a 1440 px; redattore senza il comando. Flag spento: nessun caricamento dell’editor, notizia ricca preesistente leggibile, nuovo corso ancora pubblicabile. Auth/HTTP simulati, SQL reale in PGlite isolato. Il ramo non contiene ancora il prerequisito #359 e non si rilascia così com’è. Prossimo passo distintivo: prova HTTP su PostgreSQL/PostgREST, poi preflight e cablaggio separato dei flag prima di qualunque rilascio, dopo Media e account.
 
+### Checkpoint ore 16:22: prova HTTP nativa News
+
+- [Prova su GitHub Actions](https://github.com/MatteoCurro/cima-becco/actions/runs/47535713163) preparata su un ramo solo QA. Pila isolata PostgreSQL 16 → PostgREST 14.8 → Chromium, prerequisito #359 identico al blob verificato. GoTrue e perdita della prima risposta del corso sono sintetici; il resto transita dall’API HTTP nativa. Questo ramo non va unito a main: contiene le fixture e la configurazione dei servizi usa-e-getta. Nessuna modifica di produzione.
+- Rilascio invariato: Media #363, poi Account #364, poi News. Dopo il responso nativo bisogna preparare il vero candidato con prerequisito additivo e interruttori separati; non riusare i grant del runner e non riaprire o sostituire il comando corso già installato.
+
 ## 1. Tre spazi distinti, un solo sistema di permessi
 
 | Spazio | Chi lo usa | Cosa deve poter fare |
