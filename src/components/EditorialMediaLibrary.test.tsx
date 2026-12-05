@@ -86,7 +86,7 @@ test('single cover edit retries with exact CAS without changing the selected gym
     },
   };
   render(<EditorialMediaLibrary catalogue={gyms} presentation={{status:'ready',rows:new Map()}}
-    initialGymId={king.id} localMediaBase="/" gymHref={gym=>'/palestre/'+gym.slug+'/'}
+    initialGymId={king.id} reviewShortcut localMediaBase="/" gymHref={gym=>'/palestre/'+gym.slug+'/'}
     coverAdapter={adapter} onCoverSaved={(id,revision)=>callbacks.push(id+':'+revision)} />);
   expect(loaded).toEqual([]);
   const next = screen.getByRole('button',{name:/Successiva: Kletterhalle Sexten/});

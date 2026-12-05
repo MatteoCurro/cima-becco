@@ -68,6 +68,7 @@ export function EditorialMediaLibrary({catalogue, presentation, initialGymId = '
     ? library.gyms.find(item => reviewIds.has(item.id)) : undefined;
   const previous = gymIndex > 0 ? library.gyms.slice(0, gymIndex).reverse().find(item => reviewIds.has(item.id)) : undefined;
   const next = gymIndex >= 0 ? library.gyms.slice(gymIndex + 1).find(item => reviewIds.has(item.id)) : undefined;
+  const advanceAfterSave=!!next&&(!reviewShortcut||reviewingSequence);
   const filtered = useMemo(() => {
     const matches = editorialMediaPlacementFilter({
       ...filters, gymId: gym?.id ?? '', coverOnly: known && filters.coverOnly,
@@ -122,14 +123,14 @@ export function EditorialMediaLibrary({catalogue, presentation, initialGymId = '
       setCoverNotice('');setEditingCover(true);
     }}>Cambia copertina</button>}
     {gym && coverAdapter && editingCover && <EditorialMediaCoverReview key={gym.id}
-      gym={gym} adapter={coverAdapter} localMediaBase={localMediaBase} hasNext={reviewingSequence&&!!next} visualChoices={reviewingSequence}
+      gym={gym} adapter={coverAdapter} localMediaBase={localMediaBase} hasNext={advanceAfterSave} visualChoices={reviewingSequence}
       onNext={reviewingSequence&&next?()=>{
         setCoverNotice('');update({gymId:next.id});
       }:undefined}
       onCancel={()=>{setEditingCover(false);setReviewingSequence(false);}} onSaved={revision=>{
         if(!reviewingSequence||!next){setEditingCover(false);setReviewingSequence(false);}
         setCoverNotice((reviewingSequence?'Foto salvate: ':'Copertina salvata: ') + gym.name + '.');
-        if (reviewingSequence&&next) update({gymId:next.id});
+        if (advanceAfterSave&&next) update({gymId:next.id});
         onCoverSaved?.(gym.id,revision);
       }} />}
     <p role="status">{filtered.length} {filtered.length === 1 ? 'immagine' : 'immagini'}</p>
