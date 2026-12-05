@@ -15,3 +15,5 @@
 .cb-private-board__publication { display: grid; gap: .5rem; border-top: 1px solid currentColor; padding-top: .75rem; }
 .cb-private-board__publication [role="group"] { display: flex; flex-wrap: wrap; gap: .5rem; }
 .cb-private-board__publication [role="group"] p { flex: 1 0 100%; }
+
+.cb-private-board__actions--create{margin-block:1rem}

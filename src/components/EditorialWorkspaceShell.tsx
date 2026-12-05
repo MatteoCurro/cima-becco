@@ -22,8 +22,8 @@ export function EditorialWorkspaceShell({
   context, title, description, returnLink, navigation, actions, children,
 }: EditorialWorkspaceShellProps) {
   return (
-    <main className="cb-editorial-workspace">
-      <aside className="cb-editorial-workspace__rail">
+    <main className={navigation.length?"cb-editorial-workspace":"cb-editorial-workspace cb-editorial-workspace--no-rail"}>
+      {navigation.length>0&&<aside className="cb-editorial-workspace__rail">
         <p className="cbv1-dossier__eyebrow">{context}</p>
         <nav aria-label="Sezioni dell’area di gestione">
           {navigation.map(({ href, label, current }) => (
@@ -32,9 +32,10 @@ export function EditorialWorkspaceShell({
             </a>
           ))}
         </nav>
-      </aside>
+      </aside>}
       <section className="cb-editorial-workspace__stage" aria-label={title}>
         <header className="cb-editorial-workspace__heading">
+          {!navigation.length&&<p className="cbv1-dossier__eyebrow">{context}</p>}
           {returnLink && <a className="cb-editorial-workspace__return" href={returnLink.href}>{returnLink.label}</a>}
           <h1 className="cb-editorial-workspace__title">{title}</h1>
           {description && <p className="cbv1-dossier__lead">{description}</p>}

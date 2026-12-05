@@ -106,7 +106,7 @@ export function OrganizationDescriptionProposal({kind,atlasId,accountId,view='in
     if(!workspace)return null;
     return <p role="status">{loaded?'Non risulta un incarico attivo per questa scheda.':'Verifica dell’incarico in corso…'}</p>;
   }
-  return <section className="cb-organization-claim" aria-label="Bozza di descrizione della scheda">
+  return <section className={workspace?"cb-organization-claim cb-private-board":"cb-organization-claim"} aria-label="Bozza di descrizione della scheda">
     <h3>Bozza di descrizione</h3>
     <p>Salva una bozza privata o inviala alla redazione. Nessuna di queste azioni modifica il sito.</p>
     {submission && <p role="status">Ultimo invio, versione {submission.revision}: {LABELS[submission.status]}.</p>}
@@ -116,9 +116,9 @@ export function OrganizationDescriptionProposal({kind,atlasId,accountId,view='in
         <textarea required maxLength={2000} rows={5} value={draft} disabled={pending}
           onChange={event=>{setDraft(event.target.value);setConfirmSend(false);}} />
       </label>
-      {stale ? <button type="button" disabled={pending} onClick={()=>void reload()}>Carica la versione salvata</button>
-        : <button type="submit" disabled={pending || !draft.trim() || draft.trim()===proposal.description}>Salva la bozza</button>}
-      {proposal.revision>0 && <details open={stale?undefined:true}>
+      {stale ? <button className="btn btn-light" type="button" disabled={pending} onClick={()=>void reload()}>Carica la versione salvata</button>
+        : <button className="btn btn-accent" type="submit" disabled={pending || !draft.trim() || draft.trim()===proposal.description}>Salva la bozza</button>}
+      {proposal.revision>0 && <details open={stale}>
         <summary>Versione salvata {proposal.revision}</summary><p>{proposal.description}</p>
       </details>}
     </form>)}
@@ -126,8 +126,8 @@ export function OrganizationDescriptionProposal({kind,atlasId,accountId,view='in
      !(submission?.current_assignment && submission.revision===proposal.revision) && !stale &&
       (confirmSend ? <div>
         <p>Invii alla redazione la versione salvata {proposal.revision} per questa scheda?</p>
-        <button type="button" disabled={pending} onClick={()=>void send()}>Conferma invio alla redazione</button>{' '}
-        <button type="button" disabled={pending} onClick={()=>setConfirmSend(false)}>Annulla invio</button>
-      </div> : <button type="button" disabled={pending} onClick={()=>setConfirmSend(true)}>Invia la proposta alla redazione</button>)}
+        <button className="btn btn-accent" type="button" disabled={pending} onClick={()=>void send()}>Conferma invio alla redazione</button>{' '}
+        <button className="btn btn-light" type="button" disabled={pending} onClick={()=>setConfirmSend(false)}>Annulla invio</button>
+      </div> : <button className="btn btn-light" type="button" disabled={pending} onClick={()=>setConfirmSend(true)}>Invia la proposta alla redazione</button>)}
   </section>;
 }

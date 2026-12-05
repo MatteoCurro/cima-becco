@@ -47,7 +47,7 @@ export function DescriptionPublicationControls({target, entry, dirty}: {target: 
     } finally { inFlight.current = false; setPending(false); setOperation(undefined); }
   }
 
-  return <section aria-label="Pubblicazione descrizione">
+  return <section className="cb-editorial-publication" aria-label="Pubblicazione descrizione">
     <h4>Pubblicazione descrizione</h4>
     <p>{!state ? (notice ? 'Stato pubblico non confermato.' : 'Verifica dello stato pubblico…') : state.published_revision_no === null
       ? 'Nessuna descrizione editoriale pubblicata. Il sito usa il testo originale dell’Atlante.'
@@ -55,16 +55,16 @@ export function DescriptionPublicationControls({target, entry, dirty}: {target: 
     {notice && <p role="status">{notice}</p>}
     {dirty && <p>Salva la bozza prima di pubblicarla.</p>}
     {!operation && <>
-      <button type="button" disabled={!canPublish} onClick={() => choose('publish')}>Pubblica</button>{' '}
-      <button type="button" disabled={!canWithdraw} onClick={() => choose('withdraw')}>Ritira</button>
+      <button className="btn btn-accent" type="button" disabled={!canPublish} onClick={() => choose('publish')}>Pubblica</button>{' '}
+      <button className="btn btn-light" type="button" disabled={!canWithdraw} onClick={() => choose('withdraw')}>Ritira</button>
     </>}
     {operation && <div role="group" aria-label="Conferma pubblicazione descrizione">
       <p>{operation.action === 'publish' ? 'Conferma: rendere pubblica solo la descrizione della revisione ' + operation.revisionNo + '? Non inserire dati personali o note riservate.'
         : 'Conferma: rimuovere la descrizione editoriale dal sito? La cronologia resta intatta.'}</p>
       {!confirmedTarget && !pending && <p>La revisione è cambiata. Annulla e controlla la nuova versione prima di confermare.</p>}
-      <button type="button" disabled={!confirmedTarget}
+      <button className="btn btn-accent" type="button" disabled={!confirmedTarget}
         onClick={() => void commit()}>{operation.action === 'publish' ? 'Conferma pubblicazione' : 'Conferma ritiro'}</button>{' '}
-      <button type="button" disabled={pending} onClick={() => setOperation(undefined)}>Annulla</button>
+      <button className="btn btn-light" type="button" disabled={pending} onClick={() => setOperation(undefined)}>Annulla</button>
     </div>}
   </section>;
 }

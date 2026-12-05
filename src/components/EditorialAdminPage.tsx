@@ -9,7 +9,7 @@ import { EditorialWorkspaceShell } from './EditorialWorkspaceShell';
 import { SiteHeader } from './SiteChrome';
 import {editorialAdminHref} from '../lib/editorialNavigation';
 import type {ReactNode} from 'react';
-import {EDITORIAL_MEDIA_ENABLED,editorialMediaHref,isEditorialMediaView} from '../lib/editorialMediaNavigation';
+import {EDITORIAL_MEDIA_ENABLED,editorialMediaHref,readEditorialMediaView} from '../lib/editorialMediaNavigation';
 import './editorialAdmin.css';
 
 const editorEnabled = import.meta.env.VITE_EDITORIAL_ADMIN_ENABLED === 'true';
@@ -27,17 +27,17 @@ export function EditorialAdminPage() {
   if (user) return <AdminSession key={user.id} />;
   return <AdminFrame>
     <p>Accedi con il tuo account per verificare i permessi.</p>
-    <button type="button" onClick={() => setLogin(true)}>Accedi</button>
+    <button className="btn btn-accent" type="button" onClick={() => setLogin(true)}>Accedi</button>
     {login && <AuthModal onClose={() => setLogin(false)} />}
   </AdminFrame>;
 }
 
 function AdminFrame({children}:{children:ReactNode}) {
-  return <main className="cb-org-admin">
-    <a href={homeHref()}>Cima Becco</a>
-    <h1>Amministrazione editoriale</h1>
-    {children}
-  </main>;
+  return <><SiteHeader center={null}/>
+    <EditorialWorkspaceShell context="Amministrazione" title="Amministrazione editoriale"
+      returnLink={{href:homeHref(),label:"Cima Becco"}} navigation={[]}>
+      <div className="cb-editorial-workspace__panel">{children}</div>
+    </EditorialWorkspaceShell></>;
 }
 
 function AdminSession() {
@@ -53,14 +53,15 @@ function AdminSession() {
     : view === 'denied' ? 'Accesso riservato agli amministratori.'
     : 'Impossibile verificare i permessi. Nessun dato amministrativo è stato caricato.'}</p></AdminFrame>;
 
-  const media=Boolean(LazyMedia && isEditorialMediaView(window.location.search));
+  const mediaView=LazyMedia?readEditorialMediaView(window.location.search):null;
+  const media=mediaView!==null;
   const content = media && LazyMedia ? <Suspense fallback={<p role="status">Apertura libreria media…</p>}>
-    <LazyMedia workspaceNav={unifiedWorkspace} />
-  </Suspense> : <OrganizationEditorialCms workspaceNav={unifiedWorkspace} />;
-  if (!unifiedWorkspace) return <AdminFrame>{content}</AdminFrame>;
+    <LazyMedia workspaceNav={unifiedWorkspace} gymId={mediaView?.gymId}/>
+  </Suspense> : <OrganizationEditorialCms workspaceNav />;
   // The navigation and the private media/editor components stay behind the existing account check.
   return <><SiteHeader center={null}/>
     <EditorialWorkspaceShell context="Amministrazione" title={media?'Libreria Media':'Contenuti dell’Atlante'}
+      returnLink={mediaView?.gymId?{href:editorialAdminHref({kind:'gym',atlasId:mediaView.gymId}),label:'Torna alla gestione della scheda'}:undefined}
       navigation={[
         {href:editorialAdminHref(),label:'Contenuti',current:!media},
         ...(LazyMedia?[{href:editorialMediaHref(),label:'Libreria Media',current:media}]:[]),
