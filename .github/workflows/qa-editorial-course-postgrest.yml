@@ -1,4 +1,4 @@
-name: Editorial course rollout and browser QA (isolated)
+name: New-course-only rollout and browser QA (isolated)
 on:
   push:
     branches: [qa/editorial-course-rollout-scoped]
