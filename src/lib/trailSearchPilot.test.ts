@@ -45,3 +45,19 @@ describe('compact trail pilot',()=>{
     expect(fetcher).toHaveBeenCalledTimes(1);
   });
 });
+
+it('shrinks both cell selection and membership when the visible circle covers fewer metres',async()=>{
+  const one=pilotCellKeys(center,800);
+  expect(one.length).toBeLessThan(keys.length);
+  const [key]=one;
+  const name='cell-'+key.replace(':','_')+'-123456abcdef.json';
+  const fetcher=mock({...Object.fromEntries(keys.map(k=>[k,null])),[key]:name},{
+    [name]:[row('near',[[[12.98,43.316],[12.988,43.316]]]),row('far',[[[12.99,43.331],[13.001,43.331]]])],
+  });
+  const signal=new AbortController().signal;
+  expect((await searchTrailPilot(center,signal,fetcher,2500)).results.map(r=>r.key)).toEqual(['near','far']);
+  expect((await searchTrailPilot(center,signal,fetcher,800)).results.map(r=>r.key)).toEqual(['near']);
+  const before=fetcher.mock.calls.length;
+  expect((await searchTrailPilot(center,signal,fetcher,6500)).coverage).toBe('zoom-in');
+  expect(fetcher.mock.calls).toHaveLength(before);
+});

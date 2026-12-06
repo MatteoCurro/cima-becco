@@ -1,5 +1,5 @@
 import { DATA_BASE } from './venues';
-import { matchTrailSearchArea, type TrailSearchCenter, type TrailSearchPoint } from './trailAreaSearch';
+import { matchTrailSearchArea, TRAIL_SEARCH_PILOT_MAX_RADIUS_M, type TrailSearchCenter, type TrailSearchPoint } from './trailAreaSearch';
 
 const DEGREES=.125;
 const ROOT=DATA_BASE+'/trail-search-pilot-v1/';
@@ -8,10 +8,10 @@ type Row=[key:string,slug:string,title:string,discipline:'trail'|'ferrata',parts
 type Manifest={version:1;dataset:'italy-legacy-pilot-not-complete';degrees:number;cells:Record<string,string|null>};
 export type TrailSearchPilotCandidate={key:string;slug:string;title:string;discipline:'trail'|'ferrata';parts:Part[]};
 
-export function pilotCellKeys({lng,lat}:TrailSearchCenter):string[] {
-  if(!Number.isFinite(lng)||!Number.isFinite(lat)||lng<5||lng>20||lat<35||lat>48) return [];
+export function pilotCellKeys({lng,lat}:TrailSearchCenter,radiusM=TRAIL_SEARCH_PILOT_MAX_RADIUS_M):string[] {
+  if(!Number.isFinite(lng)||!Number.isFinite(lat)||lng<5||lng>20||lat<35||lat>48||!Number.isFinite(radiusM)||radiusM<=0||radiusM>TRAIL_SEARCH_PILOT_MAX_RADIUS_M) return [];
   // Slightly wider than the exact distance predicate and widest at the north edge.
-  const dy=.0451;
+  const dy=.0451*radiusM/TRAIL_SEARCH_PILOT_MAX_RADIUS_M;
   const dx=dy/Math.cos((lat+dy)*Math.PI/180);
   const keys=[];
   for(let x=Math.floor((lng-dx)/DEGREES);x<=Math.floor((lng+dx)/DEGREES);x++)
@@ -31,8 +31,9 @@ function isRow(value:unknown):value is Row {
       p.every(point=>Array.isArray(point)&&point.length===2&&Number.isFinite(point[0])&&Number.isFinite(point[1])));
 }
 /** One manifest and only cells intersecting the search envelope. No full-tile or country-wide fallback. */
-export async function searchTrailPilot(center:TrailSearchCenter,signal:AbortSignal,fetcher:typeof fetch=fetch){
-  const wanted=pilotCellKeys(center);
+export async function searchTrailPilot(center:TrailSearchCenter,signal:AbortSignal,fetcher:typeof fetch=fetch,radiusM=TRAIL_SEARCH_PILOT_MAX_RADIUS_M){
+  if(radiusM>TRAIL_SEARCH_PILOT_MAX_RADIUS_M)return {coverage:'zoom-in' as const,results:[] as TrailSearchPilotCandidate[]};
+  const wanted=pilotCellKeys(center,radiusM);
   if(!wanted.length) return {coverage:'outside-pilot' as const,results:[] as TrailSearchPilotCandidate[]};
   const get=async (name:string)=>{
     const response=await fetcher(ROOT+name,{signal});
@@ -61,7 +62,7 @@ export async function searchTrailPilot(center:TrailSearchCenter,signal:AbortSign
     }
   }
   signal.throwIfAborted();
-  const results=[...result.values()].filter(item=>matchTrailSearchArea(center,{kind:'network',parts:item.parts})==='network');
+  const results=[...result.values()].filter(item=>matchTrailSearchArea(center,{kind:'network',parts:item.parts},radiusM)==='network');
   // No archived endpoint becomes a verified start; equality is only geometric.
   const coverage=indexed===0?'outside-pilot':indexed<wanted.length?'partial-pilot':'pilot-cells';
   return {coverage,results};

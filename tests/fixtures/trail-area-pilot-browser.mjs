@@ -31,21 +31,34 @@ try {
   const routes=await page.getByRole('link',{name:'Apri traccia'}).count();
   assert(routes>0);
   const prior=await page.evaluate(async()=>{
-    const map=window.map,shape=(await map.getSource('trail-area-pilot').getData()).features[0].geometry.coordinates[0];
-    const px=Math.abs(map.project(shape[16]).x-map.project(shape[48]).x);
-    return {shape,px};
+    const map=window.map,point=(await map.getSource('trail-area-pilot').getData()).features[0].geometry.coordinates;
+    return {point,pixels:map.getPaintProperty('trail-area-pilot-ring','circle-radius'),
+      metres:Number(document.querySelector('[data-radius-metres]')?.getAttribute('data-radius-metres'))};
   });
-  const count=hits.filter(p=>p.includes('/trail-search-pilot-v1/')).length;
+  assert.equal(prior.pixels,56);
+  assert(prior.metres>1500);
+  const oldHits=hits.filter(p=>p.includes('/trail-search-pilot-v1/')).length;
   await page.evaluate(()=>window.map.jumpTo({zoom:11}));
+  await page.waitForFunction(old=>Number(document.querySelector('[data-radius-metres]')?.getAttribute('data-radius-metres'))<old*.6,prior.metres);
+  await page.getByRole('link',{name:'Apri traccia'}).first().waitFor();
   const after=await page.evaluate(async()=>{
-    const map=window.map,shape=(await map.getSource('trail-area-pilot').getData()).features[0].geometry.coordinates[0];
-    const px=Math.abs(map.project(shape[16]).x-map.project(shape[48]).x);
-    return {shape,px};
+    const map=window.map,point=(await map.getSource('trail-area-pilot').getData()).features[0].geometry.coordinates;
+    return {point,pixels:map.getPaintProperty('trail-area-pilot-ring','circle-radius'),
+      metres:Number(document.querySelector('[data-radius-metres]')?.getAttribute('data-radius-metres'))};
   });
-  assert.equal(JSON.stringify(prior.shape),JSON.stringify(after.shape));
-  assert(after.px>prior.px*1.95);
-  assert.equal(hits.filter(p=>p.includes('/trail-search-pilot-v1/')).length,count);
+  assert.deepEqual(prior.point,after.point);
+  assert.equal(prior.pixels,after.pixels);
+  assert(Math.abs(after.metres/prior.metres-.5)<.004);
+  assert(hits.filter(p=>p.includes('/trail-search-pilot-v1/')).length>oldHits);
   assert.equal(hits.filter(p=>p.includes('/routes-tiles/')).length,0);
-  console.log('PASS browser: map starts empty; click Cortina finds '+routes+' visible links; '+count+' bounded asset requests; zoom scales only pixels; no legacy tiles.');
+  const hitsBeforePan=hits.length;
+  await page.evaluate(()=>window.map.panBy([100,0],{duration:0}));
+  await page.waitForTimeout(170);
+  assert(!hits.slice(hitsBeforePan).some(p=>p.includes('/trail-search-pilot-v1/')));
+  const beforeLowZoom=hits.length;
+  await page.evaluate(()=>window.map.jumpTo({zoom:8}));
+  await page.getByText('Avvicina lo zoom per scegliere un’area più piccola.',{exact:true}).first().waitFor();
+  assert(!hits.slice(beforeLowZoom).some(p=>p.includes('/trail-search-pilot-v1/')));
+  console.log('PASS browser: radius '+prior.pixels+' CSS pixels fixed, '+Math.round(prior.metres)+'m → '+Math.round(after.metres)+'m on zoom; no legacy tiles.');
 } catch(e){ console.log(errors); throw e; }
 finally {await browser.close();}

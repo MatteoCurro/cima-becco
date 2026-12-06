@@ -1,19 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { haversineM } from './elevation';
-import { TRAIL_SEARCH_RADIUS_M, matchTrailSearchArea, trailSearchRing } from './trailAreaSearch';
+import { matchTrailSearchArea } from './trailAreaSearch';
 import type { RoutePoint } from '../types';
 
 const center = { lng: 12, lat: 46 };
 const vertex = (lng: number, lat = 46): RoutePoint => [lng, lat, 2_500];
 
-describe('fixed-radius trail search', () => {
-  it('draws a closed 5 km geodesic ring centred at the picked point', () => {
-    const ring = trailSearchRing(center);
-    expect(ring).toHaveLength(65);
-    expect(ring[0]).toEqual(ring[64]);
-    for (const [lng, lat] of ring) {
-      expect(haversineM(center.lng, center.lat, lng, lat)).toBeCloseTo(TRAIL_SEARCH_RADIUS_M, 3);
-    }
+describe('trail search geographic membership', () => {
+  it('narrows starts and crossings to the displayed search radius', () => {
+    const parts = [[vertex(12.02), vertex(12.03)]];
+    const candidate={kind:'itinerary' as const, parts, documentedStart:{lng:12.03,lat:46}};
+    expect(matchTrailSearchArea(center,candidate,3000)).toBe('starts');
+    expect(matchTrailSearchArea(center,candidate,2000)).toBe('passes');
+    expect(matchTrailSearchArea(center,candidate,1000)).toBeNull();
   });
   it('finds a crossing for a sparse line whose two vertices are outside the circle', () => {
     const parts = [[vertex(11.9), vertex(12.1)]];

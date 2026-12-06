@@ -22,7 +22,8 @@ import type { Route, RoutePoint, Venue } from '../types';
 import type { RoutePhoto } from '../lib/api';
 import { rankingHeight, type Bounds } from '../lib/venues';
 import type { FeatureCollection } from 'geojson';
-import { trailSearchRing, type TrailSearchCenter, type TrailSearchPoint } from '../lib/trailAreaSearch';
+import { TRAIL_SEARCH_RADIUS_PX, type TrailSearchCenter, type TrailSearchPoint, type TrailSearchSelection } from '../lib/trailAreaSearch';
+import { haversineM } from '../lib/elevation';
 import { nearestRoutePointIndex } from '../lib/routeHover';
 import { useUnits } from '../components/UnitsContext';
 import { VenueCard } from '../components/VenueCard';
@@ -106,7 +107,8 @@ function userLocationFeature(lng: number, lat: number) {
 interface MapViewProps {
   areaCenter?: TrailSearchCenter | null;
   areaPreview?: ReadonlyArray<ReadonlyArray<TrailSearchPoint>>;
-  onAreaPick?: (center: TrailSearchCenter) => void;
+  areaCenterRequest?: number;
+  onAreaPick?: (selection: TrailSearchSelection) => void;
   venues: Venue[];
   selectedSlug: string | null;
   selectedVenue: Venue | null;
@@ -420,8 +422,16 @@ function keepControlsAbovePanel(map: MlMap): () => void {
   };
 }
 
+/** Fixed CSS pixels on the north-up 2D map, converted to metres at the selected point. */
+function areaSelectionAt(map: MlMap, center: TrailSearchCenter): TrailSearchSelection {
+  const {lng,lat}=center;
+  const pixel=map.project({lng,lat});
+  const edge=map.unproject([pixel.x+TRAIL_SEARCH_RADIUS_PX,pixel.y]);
+  return {lng,lat,radiusM:haversineM(lng,lat,edge.lng,edge.lat)};
+}
+
 export function MapView({
-  areaCenter, areaPreview, onAreaPick,
+  areaCenter, areaPreview, areaCenterRequest, onAreaPick,
   venues,
   selectedSlug,
   selectedVenue,
@@ -460,6 +470,9 @@ export function MapView({
 }: MapViewProps) {
   const areaPickRef=useRef(onAreaPick);
   areaPickRef.current=onAreaPick;
+  const areaCenterRef=useRef(areaCenter);
+  areaCenterRef.current=areaCenter;
+  const sentCenterRequest=useRef(areaCenterRequest);
   const allRoutesRef = useRef(allRoutes);
   allRoutesRef.current = allRoutes;
   const onSelectRouteRef = useRef(onSelectRoute);
@@ -664,7 +677,7 @@ export function MapView({
       // Route lines are drawn only for a hovered or open route (its pin or its row in the
       // list), so there is nothing on the map to hover or tap: a click is on empty ground.
       map.on('click', (event: MapMouseEvent) => {
-        if(areaPickRef.current){areaPickRef.current({lng:event.lngLat.lng,lat:event.lngLat.lat});return;}
+        if(areaPickRef.current){areaPickRef.current(areaSelectionAt(map,event.lngLat));return;}
         onSelectRef.current(null);
       });
       map.on('mousemove', (event: MapMouseEvent) => {
@@ -686,6 +699,9 @@ export function MapView({
         });
       });
       map.on('mouseout', () => onRouteHoverRef.current(null));
+      map.on('zoomend',()=>{
+        if(areaCenterRef.current)areaPickRef.current?.(areaSelectionAt(map,areaCenterRef.current));
+      });
     });
 
     const reportViewport = (event?: MapMovementEvent) => {
@@ -957,10 +973,17 @@ export function MapView({
 
   useEffect(()=>{
     const map=mapRef.current;
+    if(!map||!ready||!onAreaPick||!areaCenterRequest||areaCenterRequest===sentCenterRequest.current)return;
+    sentCenterRequest.current=areaCenterRequest;
+    onAreaPick(areaSelectionAt(map,map.getCenter()));
+  },[ready,onAreaPick,areaCenterRequest]);
+
+  useEffect(()=>{
+    const map=mapRef.current;
     if(!map||!ready||(!areaCenter&&!map.getSource('trail-area-pilot')))return;
     const data:FeatureCollection={
       type:'FeatureCollection',features:areaCenter?[
-        {type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[[...trailSearchRing(areaCenter)]]}},
+        {type:'Feature',properties:{},geometry:{type:'Point',coordinates:[areaCenter.lng,areaCenter.lat]}},
         ...(areaPreview?.length?[{type:'Feature' as const,properties:{},geometry:{
           type:'MultiLineString' as const,coordinates:areaPreview.map(part=>part.map(([x,y])=>[x,y])),
         }}]:[]),
@@ -969,10 +992,9 @@ export function MapView({
     const source=map.getSource('trail-area-pilot') as GeoJSONSource|undefined;
     if(source){source.setData(data);return;}
     map.addSource('trail-area-pilot',{type:'geojson',data});
-    map.addLayer({id:'trail-area-pilot-fill',type:'fill',source:'trail-area-pilot',filter:['==','$type','Polygon'],
-      paint:{'fill-color':'#23604b','fill-opacity':.14}});
-    map.addLayer({id:'trail-area-pilot-ring',type:'line',source:'trail-area-pilot',filter:['==','$type','Polygon'],
-      paint:{'line-color':'#23604b','line-width':2}});
+    map.addLayer({id:'trail-area-pilot-ring',type:'circle',source:'trail-area-pilot',filter:['==','$type','Point'],
+      paint:{'circle-radius':TRAIL_SEARCH_RADIUS_PX,'circle-color':'#23604b','circle-opacity':.16,
+        'circle-stroke-color':'#23604b','circle-stroke-width':2,'circle-pitch-alignment':'viewport'}});
     map.addLayer({id:'trail-area-pilot-preview',type:'line',source:'trail-area-pilot',filter:['==','$type','LineString'],
       paint:{'line-color':'#a3215a','line-width':4}});
   },[ready,areaCenter,areaPreview]);

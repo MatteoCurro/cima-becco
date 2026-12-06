@@ -47,7 +47,7 @@ import { ListIcon, MapIcon } from './components/icons';
 import { LocateNote } from './components/LocateNote';
 import { loadLocalRoutes, saveLocalRoutes } from './lib/localRoutes';
 import { searchTrailPilot, type TrailSearchPilotCandidate } from './lib/trailSearchPilot';
-import type { TrailSearchCenter } from './lib/trailAreaSearch';
+import type { TrailSearchSelection } from './lib/trailAreaSearch';
 import { TrailAreaPilotPanel } from './components/TrailAreaPilotPanel';
 import { loadRouteBySlug, loadRoutesInBounds } from './lib/routeTiles';
 import { logSession } from './lib/training';
@@ -355,18 +355,19 @@ function MapApp() {
       'climbs':initialMapMode(window.location.hash,lastMapMode(),isRouteDetail),
   );
   const [pilotOn,setPilotOn]=useState(()=>TRAIL_PILOT&&new URLSearchParams(location.search).get('zona')==='1');
-  const [pilotCenter,setPilotCenter]=useState<TrailSearchCenter|null>(null);
+  const [pilotCenter,setPilotCenter]=useState<TrailSearchSelection|null>(null);
+  const [pilotCenterRequest,setPilotCenterRequest]=useState(0);
   const [pilotPreview,setPilotPreview]=useState<TrailSearchPilotCandidate|null>(null);
   const [pilotResult,setPilotResult]=useState<Awaited<ReturnType<typeof searchTrailPilot>>>();
   const [pilotError,setPilotError]=useState(false);
   const pilotActive=TRAIL_PILOT&&pilotOn&&mode==='routes'&&!isRouteDetail&&!detailSlug&&!droppedGpx&&!gpxOpen;
-  const choosePilotCenter=useCallback((center:TrailSearchCenter)=>{
+  const choosePilotCenter=useCallback((center:TrailSearchSelection)=>{
     setPilotCenter({...center});setPilotPreview(null);setPilotResult(undefined);setPilotError(false);
   },[]);
   useEffect(()=>{
     if(!pilotActive||!pilotCenter)return;
     const controller=new AbortController();
-    void searchTrailPilot(pilotCenter,controller.signal).then(result=>{
+    void searchTrailPilot(pilotCenter,controller.signal,fetch,pilotCenter.radiusM).then(result=>{
       if(!controller.signal.aborted)setPilotResult(result);
     }).catch(()=>{
       if(!controller.signal.aborted)setPilotError(true);
@@ -1263,6 +1264,7 @@ function MapApp() {
     <MapView
                     allRoutes={pilotActive?NO_AREA_ROUTES:mode === 'routes' ? planner.listedRoutes : allRoutes}
                     areaCenter={pilotActive?pilotCenter:null}
+                    areaCenterRequest={pilotActive?pilotCenterRequest:undefined}
                     areaPreview={pilotActive?pilotPreview?.parts:undefined}
                     onAreaPick={pilotActive?choosePilotCenter:undefined}
                     mode={mode}
@@ -1424,7 +1426,7 @@ function MapApp() {
       </>}
       areaPanel={pilotActive?<TrailAreaPilotPanel center={pilotCenter} result={pilotResult} error={pilotError}
         preview={pilotPreview?.key} onPreview={setPilotPreview}
-        onUseCenter={viewport?()=>choosePilotCenter({lng:(viewport.west+viewport.east)/2,lat:(viewport.south+viewport.north)/2}):undefined}/>:undefined}
+        onUseCenter={viewport?()=>setPilotCenterRequest(n=>n+1):undefined}/>:undefined}
       onSelect={openRoute} onHover={setHoveredRouteSlug} onImport={openImport}
       onShowAll={frameRoutes} pending={!routesReady}
       expanded={mapExpanded}
