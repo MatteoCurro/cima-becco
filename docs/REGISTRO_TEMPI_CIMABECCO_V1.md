@@ -22,8 +22,8 @@ Quando un lotto è in attesa legittima o non in lavorazione, indicare **pausa/at
 ## Registro corrente
 | Avvio del conteggio | Lotto | Lavorazioni dopo baseline | Ore attive misurate dopo baseline | Ultima prova disponibile / passo successivo |
 | --- | --- | ---: | --- | --- |
-| 06/12 06:42 | 03 · Pannello / area utente | 3/4 | <25 min attivi osservati; attese escluse | 08:53: verifica CI sospesa su altimetro WebKit, ripetuto solo il job fallito. |
-| 06/12 06:42 | 01 · Ricerca mappa | 1/3 | Tempo separato non misurato | 08:53: [#374](https://github.com/MatteoCurro/cima-becco/pull/374), pilota cliccabile e collaudato su desktop; non online. |
+| 06/12 06:42 | 03 · Pannello / area utente | 3/4 | Tempo attivo specifico del checkpoint non separato | 09:23: CI verde dopo ripetizione del singolo job. Rimane il rilascio, non eseguito. |
+| 06/12 06:42 | 01 · Ricerca mappa | 1/3 | Tempo separato non misurato | 09:23: raggio visivamente fisso anche in test touch a 390 px; 4 partenze candidate riscontrate, non ancora indicizzate. |
 
 Al checkpoint scrivere: `ora | lotto | trascorso dal via / dall’ultima prova | ore attive | iterazioni x/N | evidenza | livello + motivo | correzione e nuovo residuo`. Aggiornare le righe correnti e aggiungere uno storico sintetico quando cambia prova, livello, budget o scelta. Se invariato, aggiornare solo l'ultimo check. Nei messaggi dei 30 minuti incorporare i numeri nella riga **Risultato** e la correzione nella riga **Priorità**, senza messaggi aggiuntivi.
 
@@ -46,4 +46,9 @@ Mappa **0/3**: stessa preselezione di 178 candidati a Cortina, locale 82.501 B g
 ### 06/12 · 08:53
 Circa 131 min trascorsi dal via, circa 31 min dall'ultimo checkpoint. Pannello **3/4**, meno di 25 min attivi osservati cumulativi, attese escluse. [CI #377](https://github.com/MatteoCurro/cima-becco/actions/runs/47622446090): unitari e build verdi, un test WebKit dell'altimetro del permalink fallisce nel job browser classico. Non attribuito ancora a una regressione del candidato né a instabilità. Ripetizione limitata al singolo job, in corso al checkpoint. Non toccato il test e nessun rilascio. Giallo finché manca l'esito; se si ripete, confronto esatto col base invece di rilanciare tutta la suite.
 
-Mappa **1/3**: pilota locale con il renderer esistente, cerchio fisso, click a Cortina con 39 passaggi; 5 richieste, zero shard legacy. Zoom +1 raddoppia i pixel, non cambia il cerchio geografico né le richieste. Stessi risultati geometrici degli originali su sei centri; dati pilota e browser desktop, non copertura nazionale o produzione. Prossimi gate: mobile, partenze documentate e copertura. 
+Mappa **1/3**: pilota locale con il renderer esistente, cerchio fisso, click a Cortina con 39 passaggi; 5 richieste, zero shard legacy. Zoom +1 raddoppia i pixel, non cambia il cerchio geografico né le richieste. Stessi risultati geometrici degli originali su sei centri; dati pilota e browser desktop, non copertura nazionale o produzione. Prossimi gate: mobile, partenze documentate e copertura.
+
+### 06/12 · 09:23
+Circa 161 min trascorsi dal via, 30 min dal checkpoint precedente. Tempo attivo cumulativo osservato nelle finestre del lavoro: meno di 35 min, esclusa attesa; non attribuito due volte a lotti paralleli. Pannello **3/4**, [CI #377 verde](https://github.com/MatteoCurro/cima-becco/actions/runs/47622446090): singolo job WebKit ripetuto e passato, senza cambiare il test. Il blocco QA è rientrato, non resta una ragione per altre ripetizioni. CSS #376 separato, non richiede SQL. Nessun rilascio eseguito dal checkpoint.
+
+Mappa **1/3**: aggiornato il piano su correzione di Matteo: **dimensione fissa sullo schermo**, area geografica che si restringe con lo zoom. [#374](https://github.com/MatteoCurro/cima-becco/pull/374) verificata anche su Chromium emulato touch a 390px, scelta del punto e pulsante via tastiera. Confrontati con luoghi e geometrie quattro riferimenti Sentiero Italia CAI: candidati per partenze esplicite di tappa, non accessi da valle; non ancora presenti nei risultati. Il prossimo adapter va provato senza estendere automaticamente la classificazione alle altre tracce.
