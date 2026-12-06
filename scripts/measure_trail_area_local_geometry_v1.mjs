@@ -2,7 +2,7 @@
 import { readFileSync as read } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
-import { searchEnvelopeCells, TRAIL_CELL_DEGREES as CELL } from './trail_area_cells_v1.mjs';
+import { cellsAround, localParts, samples } from './trail_area_local_geometry_v1.mjs';
 
 const [root, pack]=process.argv.slice(2);
 if(!root||!pack) throw new Error('usage: node scripts/measure_trail_area_local_geometry_v1.mjs <routes-data-dir> <existing-index-dir>');
@@ -28,26 +28,8 @@ function getCell(key) {
   }
   return index.get(zone)[key]??[];
 }
-function localParts(route,x,y) {
-  const out=[];
-  const w=x*CELL,s=y*CELL,e=(x+1)*CELL,n=(y+1)*CELL;
-  for(const part of route.segments??[route.coordinates]) {
-    let count=0,current;
-    for(let i=1;i<part.length;i++){
-      const a=part[i-1],b=part[i];
-      if(!a||!b || ![a[0],a[1],b[0],b[1]].every(Number.isFinite) ||
-        Math.min(a[0],b[0])>e || Math.max(a[0],b[0])<w ||
-        Math.min(a[1],b[1])>n || Math.max(a[1],b[1])<s) {count=0;continue;}
-      if(count===0) {current=[[a[0],a[1]]];out.push(current);}
-      current.push([b[0],b[1]]);count++;
-    }
-  }
-  return out;
-}
-const sample={Cortina:[12.1357,46.5405],Grappa:[11.800,45.870],Courmayeur:[6.969,45.794],Ascoli:[13.577,42.853],Etna:[15.005,37.751],CrossZone:[12.986219,43.316065]};
-for(const [label,[lng,lat]] of Object.entries(sample)) {
-  const dy=.0451,dx=dy/Math.cos((lat+dy)*Math.PI/180);
-  const wanted=searchEnvelopeCells({west:lng-dx,south:lat-dy,east:lng+dx,north:lat+dy});
+for(const [label,[lng,lat]] of Object.entries(samples)) {
+  const wanted=cellsAround(lng,lat);
   const candidates=new Set(), sources=new Set();
   let localBytes=0,cellCount=0,fragments=0;
   for(const key of wanted){

@@ -81,3 +81,14 @@ Solo misurazione offline su archivio, nessuna nuova risorsa sul sito. `node scri
 | Attraversamento tra due zone | 2 | 85 | 529.372 B | 25.412 B |
 
 Si può proseguire con il caricamento per celle; next gate: limite effettivo di richieste e byte con manifest, equivalenza del filtro su geometrie intere/frammenti vicino al bordo, prove su punti/accessi distinti e stato copertura incompleta. Nessun risultato ad Ascoli/Etna nei campioni è una lacuna del dataset; non si tratta di assenza documentata di sentieri.
+
+### Pilota in browser · 6 dicembre, bozza senza deploy
+La schermata riusa l'indice Sentieri, la mappa 2D esistente e la lista del tema. L'opzione locale apre una mappa senza tracce; clic o centro mappa da tastiera fissano un cerchio di diametro 10 km. Il clic carica manifest e celle locali, zoom e pan successivi non cambiano la selezione. Mostrare un tratto è esplicito, la traccia intera si apre da link, nessun accesso in quota dedotto. Il pilota mostra passaggi su geometrie d'archivio, non partenze verificate o copertura nazionale.
+
+Preparazione locale, non aggiungere i JSON generati al commit:
+1. `node scripts/stage_trail_search_index_v1.mjs public/data package-index`
+2. `node scripts/stage_trail_search_pilot_v1.mjs public/data package-index package-pilot`
+3. Solo su checkout di prova, copiare il contenuto in `public/data/trail-search-pilot-v1/`, avviare Vite con `VITE_TRAIL_AREA_PILOT=true`, e aprire `/?zona=1#routes`. Il pilota non si attiva nelle build di produzione.
+4. `CB_TRAIL_PILOT_PROOF=true npx vitest run src/lib/trailSearchPilotProof.test.mjs`; browser su porta 5497: `CHROME=<browser locale> node tests/fixtures/trail-area-pilot-browser.mjs`.
+
+Prova: 22 celle delimitate, 14 con geometria; due generazioni identiche, parità esatta dei risultati con le geometrie intere su sei centri. Chromium desktop ha verificato mappa iniziale senza tracce e senza fetch legacy, clic a Cortina con 39 passaggi (18 mostrati nella prima pagina) in 5 richieste, geometria del cerchio invariata a zoom +1 e diametro in pixel raddoppiato. MapLibre reale in browser con sfondo di test, non un test su iPhone o dati di basemap live. Mancano collaudo mobile/accessibilità, separazione UI delle partenze documentate e copertura affidabile nazionale prima del rilascio. Il censimento dei segmenti tecnici ferrate resta distinto.

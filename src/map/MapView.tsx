@@ -21,6 +21,8 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import type { Route, RoutePoint, Venue } from '../types';
 import type { RoutePhoto } from '../lib/api';
 import { rankingHeight, type Bounds } from '../lib/venues';
+import type { FeatureCollection } from 'geojson';
+import { trailSearchRing, type TrailSearchCenter, type TrailSearchPoint } from '../lib/trailAreaSearch';
 import { nearestRoutePointIndex } from '../lib/routeHover';
 import { useUnits } from '../components/UnitsContext';
 import { VenueCard } from '../components/VenueCard';
@@ -102,6 +104,9 @@ function userLocationFeature(lng: number, lat: number) {
 }
 
 interface MapViewProps {
+  areaCenter?: TrailSearchCenter | null;
+  areaPreview?: ReadonlyArray<ReadonlyArray<TrailSearchPoint>>;
+  onAreaPick?: (center: TrailSearchCenter) => void;
   venues: Venue[];
   selectedSlug: string | null;
   selectedVenue: Venue | null;
@@ -416,6 +421,7 @@ function keepControlsAbovePanel(map: MlMap): () => void {
 }
 
 export function MapView({
+  areaCenter, areaPreview, onAreaPick,
   venues,
   selectedSlug,
   selectedVenue,
@@ -452,6 +458,8 @@ export function MapView({
   onSelectRoute,
   onHoverRoute,
 }: MapViewProps) {
+  const areaPickRef=useRef(onAreaPick);
+  areaPickRef.current=onAreaPick;
   const allRoutesRef = useRef(allRoutes);
   allRoutesRef.current = allRoutes;
   const onSelectRouteRef = useRef(onSelectRoute);
@@ -655,7 +663,8 @@ export function MapView({
 
       // Route lines are drawn only for a hovered or open route (its pin or its row in the
       // list), so there is nothing on the map to hover or tap: a click is on empty ground.
-      map.on('click', () => {
+      map.on('click', (event: MapMouseEvent) => {
+        if(areaPickRef.current){areaPickRef.current({lng:event.lngLat.lng,lat:event.lngLat.lat});return;}
         onSelectRef.current(null);
       });
       map.on('mousemove', (event: MapMouseEvent) => {
@@ -945,6 +954,28 @@ export function MapView({
     prevHoveredRouteRef.current = hoveredRouteSlug;
     routeMarkersRef.current?.setState(selectedRouteSlug, hoveredRouteSlug);
   }, [selectedRouteSlug, hoveredRouteSlug, allRoutes, mode, ready]);
+
+  useEffect(()=>{
+    const map=mapRef.current;
+    if(!map||!ready||(!areaCenter&&!map.getSource('trail-area-pilot')))return;
+    const data:FeatureCollection={
+      type:'FeatureCollection',features:areaCenter?[
+        {type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[[...trailSearchRing(areaCenter)]]}},
+        ...(areaPreview?.length?[{type:'Feature' as const,properties:{},geometry:{
+          type:'MultiLineString' as const,coordinates:areaPreview.map(part=>part.map(([x,y])=>[x,y])),
+        }}]:[]),
+      ]:[],
+    };
+    const source=map.getSource('trail-area-pilot') as GeoJSONSource|undefined;
+    if(source){source.setData(data);return;}
+    map.addSource('trail-area-pilot',{type:'geojson',data});
+    map.addLayer({id:'trail-area-pilot-fill',type:'fill',source:'trail-area-pilot',filter:['==','$type','Polygon'],
+      paint:{'fill-color':'#23604b','fill-opacity':.14}});
+    map.addLayer({id:'trail-area-pilot-ring',type:'line',source:'trail-area-pilot',filter:['==','$type','Polygon'],
+      paint:{'line-color':'#23604b','line-width':2}});
+    map.addLayer({id:'trail-area-pilot-preview',type:'line',source:'trail-area-pilot',filter:['==','$type','LineString'],
+      paint:{'line-color':'#a3215a','line-width':4}});
+  },[ready,areaCenter,areaPreview]);
 
   const lastDrawnRouteRef = useRef<RoutePoint[] | null>(null);
   useEffect(() => {

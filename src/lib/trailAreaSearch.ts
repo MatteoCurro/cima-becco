@@ -1,17 +1,17 @@
 import { haversineM } from './elevation';
 import { nearestPointOnRoute } from './routes';
-import type { RoutePoint } from '../types';
 
 export const TRAIL_SEARCH_RADIUS_M = 5_000;
 const EARTH_RADIUS_M = 6_371_008.8;
 const TO_RAD = Math.PI / 180;
 
+export type TrailSearchPoint = readonly [number, number, ...unknown[]];
 export type TrailSearchCenter = { lng: number; lat: number };
 export type TrailSearchMatch = 'starts' | 'passes' | 'network';
 export type TrailSearchCandidate = {
   kind: 'itinerary' | 'network';
   /** Preserve explicit breaks. Never bridge the end of one part to the next. */
-  parts: ReadonlyArray<ReadonlyArray<RoutePoint>>;
+  parts: ReadonlyArray<ReadonlyArray<TrailSearchPoint>>;
   /** Only a source-verified access/start; not an arbitrary GPX endpoint. */
   documentedStart?: TrailSearchCenter;
 };
