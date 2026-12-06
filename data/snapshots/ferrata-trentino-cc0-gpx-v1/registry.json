@@ -119,6 +119,36 @@
       "targetDossierUrl": null,
       "identityEvidenceUrl": "https://www.sat.tn.it/bocchette-centrali-prudenza-vedretta-sfulmini/",
       "identityStage": "G0_candidate_no_permalink"
+    },
+    {
+      "number": "E01",
+      "objectId": 39079,
+      "classId": "tur006_E01",
+      "sourceName": "Via ferrata del Canalone",
+      "grade": "EEA",
+      "sourceStartLabel": "Rifugio Treviso - bivio E718",
+      "sourceEndLabel": "Quota 1.820 m - bivio E720",
+      "targetId": "cb-ferrata-vf-0115",
+      "targetSlugOrCandidate": "via-ferrata-del-canalone-rifugio-treviso",
+      "targetDossierUrl": "https://www.cimabecco.it/ferrate/via-ferrata-del-canalone-rifugio-treviso/",
+      "identityEvidenceUrl": "https://www.sanmartino.com/it/strutture-ricettive/rifugio-alpino-treviso",
+      "identityStage": "existing_G2_reviewed_subject",
+      "municipality": "Primiero San Martino di Castrozza"
+    },
+    {
+      "number": "E747",
+      "objectId": 39721,
+      "classId": "tur006_E747",
+      "sourceName": "Via ferrata \"Dino Buzzati\"",
+      "grade": "EEA-D",
+      "sourceStartLabel": "Rodena",
+      "sourceEndLabel": "Quota 2.419 m",
+      "targetId": "cb-ferrata-vf-0114",
+      "targetSlugOrCandidate": "sentiero-attrezzato-dino-buzzati-cimerlo",
+      "targetDossierUrl": "https://www.cimabecco.it/ferrate/sentiero-attrezzato-dino-buzzati-cimerlo/",
+      "identityEvidenceUrl": "https://www.sat.tn.it/sat/evoluzione-e-storia/150sat/sentieri-150-anni/sentiero-13-vie-ferrate-nelle-pale-di-san-martino-al-cospetto-dello-sentiero-12-spigolo-del-velo-della-madonna/",
+      "identityStage": "existing_G2_reviewed_subject",
+      "municipality": "Primiero San Martino di Castrozza"
     }
   ]
 }
