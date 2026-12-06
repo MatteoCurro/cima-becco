@@ -32,8 +32,7 @@ export function EditorialAdminOverview({accountId,view}:{accountId:string;view:A
     <p>Situazione di palestre e sezioni CAI nell’anagrafica editoriale. Non sono statistiche di traffico del sito.</p>
     <dl className="cb-admin-overview__stats">
       <div><dt>Richieste di riscatto da esaminare</dt><dd>{number.format(result.claims)}</dd></div>
-      <div><dt>Incarichi attivi</dt><dd>{number.format(result.managers+result.editors)}</dd>
-        <small>Gestori: {number.format(result.managers)} · Redattori: {number.format(result.editors)}</small></div>
+      <div><dt>Incarichi attivi</dt><dd>{number.format(result.assignments)}</dd></div>
       <div><dt>Schede in anagrafica</dt><dd>{number.format(result.targets)}</dd></div>
     </dl>
     <div className="cb-editorial-workspace__bar">
@@ -44,14 +43,14 @@ export function EditorialAdminOverview({accountId,view}:{accountId:string;view:A
   const isClaims=result.view==='claims';
   return <section className="cb-editorial-workspace__panel" aria-label={isClaims?'Richieste da esaminare':'Incarichi attivi'}>
     <p>{isClaims?'Richieste in attesa, dalla più vecchia. Per leggere la richiesta e decidere, apri la scheda.'
-      :'Gestori e redattori assegnati alle schede attive. Il profilo privato non viene mostrato: per distinguerlo è indicato il codice dell’account.'}</p>
+      :'Persone incaricate di gestire le schede attive. Il profilo privato non viene mostrato: per distinguerlo è indicato il codice dell’account.'}</p>
     {result.count===0?<p>{isClaims?'Non ci sono richieste da esaminare.':'Non ci sono incarichi attivi.'}</p>:<>
       <p>{number.format(result.count)} {isClaims?'richieste':'incarichi'}</p>
       <ul className="cb-admin-overview__list">{result.rows.map(row=><li key={row.id}>
         <strong>{row.name}</strong>
         <small>{row.kind==='gym'?'Palestra':'CAI'} · {isClaims?'Richiesta del':'Incarico dal'} <time dateTime={row.date}>{date.format(new Date(row.date))}</time></small>
-        {'role' in row&&<>
-          <span>{row.role==='manager'?'Gestore':'Redattore'} · {row.publicName??'Account privato o senza profilo pubblico'}</span>
+        {'userId' in row&&<>
+          <span>Assegnata a: {row.publicName??'Account privato o senza profilo pubblico'}</span>
           {!row.publicName&&<code className="cb-admin-overview__account">{row.userId}</code>}
           {row.endsAt&&<small>Scade il <time dateTime={row.endsAt}>{date.format(new Date(row.endsAt))}</time></small>}
         </>}

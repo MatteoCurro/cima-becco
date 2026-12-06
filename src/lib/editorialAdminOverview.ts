@@ -2,12 +2,11 @@ import {supabase} from './api';
 import {canonicalClaimScope,verifiedSession,type ClaimScope} from './organizationClaimRequest';
 
 export type AdminView = 'overview'|'claims'|'assignments';
-type Role = 'manager'|'editor';
 type Row = ClaimScope & {id:string; name:string; date:string};
 export type AdminClaim = Row;
-export type AdminAssignment = Row & {role:Role; userId:string; publicName:string|null; endsAt:string|null};
+export type AdminAssignment = Row & {userId:string; publicName:string|null; endsAt:string|null};
 export type AdminResult =
-  | {view:'overview'; claims:number; managers:number; editors:number; targets:number}
+  | {view:'overview'; claims:number; assignments:number; targets:number}
   | {view:'claims'; rows:AdminClaim[]; count:number}
   | {view:'assignments'; rows:AdminAssignment[]; count:number};
 export const ADMIN_PAGE_SIZE=20;
@@ -56,17 +55,17 @@ export async function readAdminOverview(accountId:string,view:AdminView,page:num
     .select('id,kind,atlas_id,created_at,target:cima_org_targets!inner(display_name)',{count:'exact',head})
     .eq('status','requested').setHeader('Authorization',header).abortSignal(signal);
   const assignments=(head=false)=>supabase.from('cima_org_assignments')
-    .select('id,kind,atlas_id,user_id,role,valid_from,valid_until,target:cima_org_targets!inner(display_name)',{count:'exact',head})
+    .select('id,kind,atlas_id,user_id,valid_from,valid_until,target:cima_org_targets!inner(display_name)',{count:'exact',head})
     .is('revoked_at',null).lte('valid_from',edge).or('valid_until.is.null,valid_until.gt.'+edge)
     .setHeader('Authorization',header).abortSignal(signal);
   let result:AdminResult;
   if(view==='overview'){
-    const [claimsCount,managers,editors,targets]=await Promise.all([
-      claims(true),assignments(true).eq('role','manager'),assignments(true).eq('role','editor'),
+    const [claimsCount,activeAssignments,targets]=await Promise.all([
+      claims(true),assignments(true),
       supabase.from('cima_org_targets').select('atlas_id',{count:'exact',head:true}).eq('active',true)
         .setHeader('Authorization',header).abortSignal(signal),
     ]);
-    result={view,claims:countOf(claimsCount),managers:countOf(managers),editors:countOf(editors),targets:countOf(targets)};
+    result={view,claims:countOf(claimsCount),assignments:countOf(activeAssignments),targets:countOf(targets)};
   }else if(view==='claims'){
     const rows=await claims().order('created_at',{ascending:true}).order('id').range(start,end);
     if(!Array.isArray(rows.data))throw Error(unavailable);
@@ -86,9 +85,8 @@ export async function readAdminOverview(accountId:string,view:AdminView,page:num
       }
     }
     result={view,count,rows:rows.data.map(row=>{
-      if((row.role!=='manager'&&row.role!=='editor')||
-        (row.valid_until!==null&&!Number.isFinite(Date.parse(row.valid_until))))throw Error(unavailable);
-      return {...scope(row,row.valid_from),role:row.role,userId:row.user_id,publicName:names.get(row.user_id)??null,endsAt:row.valid_until};
+      if(row.valid_until!==null&&!Number.isFinite(Date.parse(row.valid_until)))throw Error(unavailable);
+      return {...scope(row,row.valid_from),userId:row.user_id,publicName:names.get(row.user_id)??null,endsAt:row.valid_until};
     })};
   }
   // An owner can still read their own rows after losing admin rights. Do not present

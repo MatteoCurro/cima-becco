@@ -45,9 +45,9 @@ describe('global editorial console',()=>{
     let n=1;
     h.from.mockImplementation(table=>builder(table,{count:n++,error:null}));
     await expect(readAdminOverview(uid,'overview',0,signal())).resolves.toEqual({
-      view:'overview',claims:1,managers:2,editors:3,targets:4,
+      view:'overview',claims:1,assignments:2,targets:3,
     });
-    expect(h.calls.filter(c=>c.includes('select')&&c.includes('"head":true'))).toHaveLength(4);
+    expect(h.calls.filter(c=>c.includes('select')&&c.includes('"head":true'))).toHaveLength(3);
     expect(h.calls).toContain('cima_org_assignments is ["revoked_at",null]');
     expect(h.calls.some(c=>c.includes('valid_until.is.null,valid_until.gt.'))).toBe(true);
     expect(h.role).toHaveBeenCalledTimes(2);
@@ -64,12 +64,12 @@ describe('global editorial console',()=>{
   it('only looks up public nicknames of accounts on the displayed assignment page',async()=>{
     h.from.mockImplementation(table=>builder(table,table==='cima_public_profiles'
       ? {data:[{user_id:uid,display_name:'Daino'}],error:null}
-      : {count:1,error:null,data:[{...gym,user_id:uid,role:'editor',valid_from:at,valid_until:null}]}));
+      : {count:1,error:null,data:[{...gym,user_id:uid,valid_from:at,valid_until:null}]}));
     const r=await readAdminOverview(uid,'assignments',0,signal());
-    expect(r).toMatchObject({view:'assignments',rows:[{role:'editor',publicName:'Daino'}]});
+    expect(r).toMatchObject({view:'assignments',rows:[{publicName:'Daino'}]});
     expect(h.calls).toContain('cima_public_profiles eq ["is_public",true]');
     expect(h.calls).toContain('cima_public_profiles in ["user_id",["'+uid+'"]]');
-    expect(h.calls.some(c=>c.includes('email'))).toBe(false);
+    expect(h.calls.some(c=>c.includes('email')||c.includes('role'))).toBe(false);
   });
   it('does not present an owner subset as global if admin permission changes during loading',async()=>{
     h.from.mockImplementation(table=>builder(table,{count:0,error:null,data:[]}));

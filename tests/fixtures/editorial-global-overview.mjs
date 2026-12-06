@@ -30,8 +30,7 @@ async function open(allowed,width){
     calls.push({allowed,method,endpoint,params:url.searchParams});
     if(!allowed)return reply(403,{code:'42501'});
     if(method==='HEAD'){
-      const count=endpoint==='cima_org_claims'?2:endpoint==='cima_org_targets'?8:
-       url.searchParams.get('role')==='eq.manager'?3:1;
+      const count=endpoint==='cima_org_claims'?2:endpoint==='cima_org_targets'?8:4;
       return r.fulfill({status:200,headers:{...headers,'content-range':'*/'+count}});
     }
     if(endpoint==='cima_org_claims'){
@@ -49,7 +48,7 @@ async function open(allowed,width){
     if(endpoint==='cima_org_assignments'){
       assert.equal(url.searchParams.get('revoked_at'),'is.null');
       return r.fulfill({status:200,headers:{...headers,'content-range':'0-0/1'},json:[{
-        id:claimId,kind:target.kind,atlas_id:targetId,user_id:userId,role:'editor',
+        id:claimId,kind:target.kind,atlas_id:targetId,user_id:userId,
         valid_from:date,valid_until:null,target:{display_name:target.display_name}}]});
     }
     if(endpoint==='cima_public_profiles'){
@@ -72,14 +71,15 @@ try{
     const p=await open(true,width);
     await p.goto(site+source+'?vista=panoramica');
     const counts=p.getByRole('region',{name:'Contatori operativi'});
-    await counts.getByText('Gestori: 3 · Redattori: 1').waitFor();
+    await counts.getByText('4',{exact:true}).waitFor();
     assert.equal(await counts.getByText('2',{exact:true}).count(),1);
     assert.equal(await counts.getByText('4',{exact:true}).count(),1);
     assert.equal(await counts.getByText('8',{exact:true}).count(),1);
     await counts.getByRole('link',{name:'Vedi incarichi attivi'}).click();
     const assignments=p.getByRole('region',{name:'Incarichi attivi'});
-    await assignments.getByText('Redattore · Camoscio').waitFor();
+    await assignments.getByText('Assegnata a: Camoscio').waitFor();
     assert.equal(await assignments.getByText(userId).count(),0);
+    assert.equal(await assignments.getByText(/Redattore|Gestore/).count(),0);
     await p.getByRole('link',{name:'Riscatti',exact:true}).click();
     const claims=p.getByRole('region',{name:'Richieste da esaminare'});
     await claims.getByText(target.display_name).waitFor();
