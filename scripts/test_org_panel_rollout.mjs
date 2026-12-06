@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { resolveOrgPanelRollout as decide, resolveOrgMediaRollout as decideMedia, resolveOrgMediaWorkspaceRollout as workspace } from './resolve_org_panel_rollout.mjs';
 
@@ -24,6 +25,20 @@ test('the Pages job passes the one resolved result into the shared Vite and stat
   assert.equal(workflow.match(/^ *VITE_EDITORIAL_ADMIN_ENABLED:/gm)?.length,1);
 });
 
+test('contacts use a versioned switch and remain OFF if the panel is disabled', () => {
+  const script=new URL('./resolve_org_panel_rollout.mjs',import.meta.url);
+  const config=JSON.parse(readFileSync(new URL('../config/organization-contacts-release.json',import.meta.url),'utf8'));
+  const panel=JSON.parse(readFileSync(new URL('../config/organization-panel-release.json',import.meta.url),'utf8'));
+  const run=flag=>execFileSync(process.execPath,[decodeURIComponent(script.pathname),'--contacts'],{
+    encoding:'utf8',env:{...process.env,CIMABECCO_EDITORIAL_REPOSITORY_FLAG:flag},
+  }).trim();
+  assert.equal(run('true'), String(panel.enabled && config.enabled));
+  assert.equal(run('false'),'false');
+  assert.equal(run('unexpected'),'false');
+  const yaml=readFileSync(new URL('../.github/workflows/deploy.yml',import.meta.url),'utf8');
+  assert.match(yaml,/resolve_org_panel_rollout\.mjs --contacts/);
+  assert.match(yaml,/npm run build[\s\S]*VITE_EDITORIAL_ORG_CONTACTS_ENABLED: \$\{\{ steps\.editorial\.outputs\.contacts_enabled \}\}/);
+});
 test('Media file OFF always wins, even with both repository variables true',()=>{
   assert.equal(decideMedia({enabled:true},'true',{enabled:false},'true'),false);
 });
