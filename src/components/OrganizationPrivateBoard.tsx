@@ -1,9 +1,10 @@
 import { lazy, Suspense, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { useAuthUser } from '../lib/auth';
 import { boardDraftAssignment, EMPTY_BOARD_FORM, prepareBoardDraft, PRIVATE_ORG_BOARD_READY,
-  getBoardDraft, listBoardDrafts, saveBoardDraft, updateBoardDraft, canPublishForEditorAssignment,
+  getBoardDraft, listBoardDrafts, saveBoardDraft, updateBoardDraft, canUseUnifiedBoardPublication, publishSavedBoard,
   DIRECT_COURSE_PUBLICATION_READY, DIRECT_RICH_NEWS_READY, publishNewBoardCourse, publishNewBoardNews,
   type BoardDraftDetail, type BoardDraftRow, type BoardForm, type BoardScope } from '../lib/privateOrganizationBoard';
+import { readBoardPublication, type BoardPublicationState } from '../lib/privateBoardPublication';
 import { OrganizationBoardPublicationControls } from './OrganizationBoardPublicationControls';
 import './organizationClaimRequest.css';
 import './organizationPrivateBoard.css';
@@ -33,7 +34,7 @@ function ScopedAccount(scope:WorkspaceContext) {
 }
 function BoardEditor({kind,atlasId,managerAssignment,venueName,publicHref}:WorkspaceContext) {
   const [assignment,setAssignment]=useState<string|null>(null);
-  const [editorPublisher,setEditorPublisher]=useState(false);
+  const [unifiedPublication,setUnifiedPublication]=useState(false);
   const [rows,setRows]=useState<BoardDraftRow[]>([]);
   const [next,setNext]=useState<string|null>(null);
   const [page,setPage]=useState(0);
@@ -50,16 +51,17 @@ function BoardEditor({kind,atlasId,managerAssignment,venueName,publicHref}:Works
   const [notice,setNotice]=useState<{type:'status'|'alert';value:string;published?:boolean}|null>(null);
   const controller=useRef<AbortController|null>(null);
   const inFlight=useRef(false);
-  const attempt=useRef<{id:string;draft:ReturnType<typeof prepareBoardDraft>;forReview:boolean;publish:boolean}|null>(null);
+  const attempt=useRef<{id:string;draft:ReturnType<typeof prepareBoardDraft>;forReview:boolean;publish:boolean;savedState?:BoardPublicationState}|null>(null);
 
   const manager=Boolean(assignment&&assignment===managerAssignment&&publicHref);
-  const canPublish=manager||editorPublisher;
+  const canPublish=manager||unifiedPublication;
   const coursePilot=DIRECT_COURSE_PUBLICATION_READY&&canPublish;
   const newsPilot=DIRECT_RICH_NEWS_READY&&canPublish;
   const directPilot=coursePilot||newsPilot;
   const directCourse=coursePilot&&!editing&&form.postType==='course';
   const directNews=newsPilot&&!editing&&form.postType==='news'&&!!form.bodyV1;
-  const direct=directCourse||directNews;
+  const directSaved=Boolean(editing&&unifiedPublication);
+  const direct=directCourse||directNews||directSaved;
   const simpleCourse=coursePilot&&form.postType==='course';
   const simpleNews=newsPilot&&form.postType==='news';
 
@@ -77,16 +79,14 @@ function BoardEditor({kind,atlasId,managerAssignment,venueName,publicHref}:Works
       const first=await listBoardDrafts({kind,atlasId},granted,null,nextController.signal);
       if(nextController.signal.aborted||first.status!=='ok')return;
       showRows(first.value,0);setAssignment(granted);
-      if(granted!==managerAssignment){
-        const allowed=await canPublishForEditorAssignment({kind,atlasId},granted,nextController.signal);
-        if(!nextController.signal.aborted)setEditorPublisher(allowed);
-      }
+      const allowed=await canUseUnifiedBoardPublication({kind,atlasId},granted,nextController.signal);
+      if(!nextController.signal.aborted)setUnifiedPublication(allowed);
     })().catch(()=>{ /* Unknown or unavailable stays closed. */ });
     return ()=>{nextController.abort();controller.current=null;};
   },[kind,atlasId,managerAssignment]);
 
   function deny() {
-    setAssignment(null);setEditorPublisher(false);setForm(EMPTY_BOARD_FORM);setEditingRich(false);setRichProblem(null);setEditing(null);setRows([]);
+    setAssignment(null);setUnifiedPublication(false);setForm(EMPTY_BOARD_FORM);setEditingRich(false);setRichProblem(null);setEditing(null);setRows([]);
     attempt.current=null;setRetry(false);setStale(false);
     setNotice({type:'alert',value:'L’incarico non è più confermato per questa scheda.'});
   }
@@ -132,7 +132,7 @@ function BoardEditor({kind,atlasId,managerAssignment,venueName,publicHref}:Works
       const publish=direct&&button instanceof HTMLButtonElement&&button.value==='publish';
       if(!attempt.current){
         const draft=prepareBoardDraft(form);
-        if(publish&&directCourse&&!draft.sessions.some(session=>Date.parse(session.ends_at)>Date.now())){
+        if(publish&&draft.post.post_type==='course'&&!draft.sessions.some(session=>Date.parse(session.ends_at)>Date.now())){
           throw Error('Indica almeno una sessione non ancora conclusa.');
         }
         attempt.current={id:crypto.randomUUID(),draft,forReview,publish};
@@ -142,7 +142,19 @@ function BoardEditor({kind,atlasId,managerAssignment,venueName,publicHref}:Works
     inFlight.current=true;setBusy(true);setNotice(null);
     let reload=false;
     try{
-      const answer=current.publish
+      if(current.publish&&editing&&!current.savedState){
+        const checked=await readBoardPublication({kind,atlasId,assignment,id:editing.id},active.signal);
+        if(active.signal.aborted)return;
+        if(checked.status==='denied'){deny();return;}
+        if(checked.status!=='ok')throw Error('Stato del contenuto non disponibile');
+        if(!checked.state.enabled||checked.state.draftRevision!==editing.revision){
+          setStale(true);setRetry(false);setNotice({type:'alert',value:'Il contenuto è cambiato. Riaprilo prima di pubblicare.'});return;
+        }
+        current.savedState=checked.state;
+      }
+      const answer=current.publish&&editing&&current.savedState
+        ? await publishSavedBoard({kind,atlasId},assignment,editing,current.savedState,current.draft,current.id,active.signal)
+        : current.publish
         ? await (current.draft.post.post_type==='news'?publishNewBoardNews:publishNewBoardCourse)({kind,atlasId},assignment,current.draft,current.id,active.signal)
         : editing ? await updateBoardDraft({kind,atlasId},assignment,editing,current.draft,current.id,current.forReview,active.signal)
         : await saveBoardDraft({kind,atlasId},assignment,current.draft,current.id,active.signal);
@@ -228,8 +240,19 @@ function BoardEditor({kind,atlasId,managerAssignment,venueName,publicHref}:Works
       {directCourse&&<h4>Nuovo corso</h4>}
       {directNews&&<h4>Nuova notizia</h4>}
       {editing&&!stale&&!retry&&<OrganizationBoardPublicationControls kind={kind} atlasId={atlasId}
-        assignment={assignment} id={editing.id} revision={editing.revision}
+        assignment={assignment} id={editing.id} revision={editing.revision} hidePublish={directSaved}
         disabled={busy||!!richProblem||JSON.stringify(form)!==JSON.stringify(editing.form)} onPending={setPublicationPending}/>}
+      <div className="cb-private-board__actions cb-private-board__actions--editor">
+        {!stale&&(!retry||!attempt.current?.publish)&&<button className={direct?'btn btn-light':'btn btn-accent'}
+          type="submit" disabled={busy||publicationPending||readOnlyRich||!!richProblem}>{busy?'Salvataggio in corso…':retry?'Riprova il salvataggio':'Salva bozza'}</button>}
+        {!stale&&direct&&(!retry||attempt.current?.publish)&&<button className="btn btn-accent" type="submit" value="publish"
+          disabled={busy||publicationPending||readOnlyRich||!!richProblem}>{busy?'Pubblicazione in corso…':retry?'Riprova la pubblicazione':'Pubblica'}</button>}
+        
+        {editing&&stale&&<button className="btn btn-light" type="button" disabled={busy} onClick={()=>void openExisting(editing.id)}>Carica la versione corrente</button>}
+        <button className="btn btn-light" type="button" disabled={busy||retry||publicationPending} onClick={()=>{
+          setOpened(false);setEditing(null);setForm(EMPTY_BOARD_FORM);setEditingRich(false);setRichProblem(null);setNotice(null);setStale(false);setRetry(false);attempt.current=null;
+        }}>{directPilot?'Annulla':'Torna alle bozze senza salvare'}</button>
+      </div>
       <fieldset disabled={busy||retry||publicationPending}>
         {!direct&&!editing&&<label>Contenuto<select disabled={!!editing||!!form.bodyV1} value={form.postType} onChange={event=>change('postType',event.target.value as BoardForm['postType'])}>
           <option value="news">Notizia</option><option value="course">Corso</option>
@@ -304,17 +327,6 @@ function BoardEditor({kind,atlasId,managerAssignment,venueName,publicHref}:Works
           {form.sessions.length<6&&<button className="btn btn-light" type="button" onClick={()=>change('sessions',[...form.sessions,{start:'',end:''}])}>Aggiungi sessione</button>}
         </>}
       </fieldset>
-      <div className="cb-private-board__actions">
-        {!stale&&(!retry||!attempt.current?.publish)&&<button className={direct?'btn btn-light':'btn btn-accent'}
-          type="submit" disabled={busy||publicationPending||readOnlyRich||!!richProblem}>{busy?'Salvataggio in corso…':retry?'Riprova il salvataggio':'Salva bozza'}</button>}
-        {!stale&&direct&&(!retry||attempt.current?.publish)&&<button className="btn btn-accent" type="submit" value="publish"
-          disabled={busy||publicationPending||readOnlyRich||!!richProblem}>{busy?'Pubblicazione in corso…':retry?'Riprova la pubblicazione':'Pubblica'}</button>}
-        
-        {editing&&stale&&<button className="btn btn-light" type="button" disabled={busy} onClick={()=>void openExisting(editing.id)}>Carica la versione corrente</button>}
-        <button className="btn btn-light" type="button" disabled={busy||retry||publicationPending} onClick={()=>{
-          setOpened(false);setEditing(null);setForm(EMPTY_BOARD_FORM);setEditingRich(false);setRichProblem(null);setNotice(null);setStale(false);setRetry(false);attempt.current=null;
-        }}>{directPilot?'Annulla':'Torna alle bozze senza salvare'}</button>
-      </div>
     </form>}
   </section>;
 }
