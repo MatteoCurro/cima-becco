@@ -20,3 +20,9 @@ Ordine per una sessione di rilascio dedicata:
 4. Solo dopo questi controlli attivare la variabile nel repository, pubblicare con il workflow esistente e controllare il build pubblico e gli accessi per ruolo. Nessuna riscrittura dell'Atlante.
 
 Per spegnere l'interfaccia, rimuovere o impostare a `false` la variabile e ricostruire il sito. Il flag regola **solo** il build: non chiude RPC e non rimuove proiezioni esistenti. Se occorre fermare nuovi invii lato Supabase, prevedere un'operazione autorizzata mirata a `public.cima_gpx_submit(jsonb,jsonb,uuid)`, senza revocare la facoltà del proprietario di ritirare o rendere privata una traccia. Non cancellare tabelle o contributi per un rollback.
+
+## Rendere privata una traccia già condivisa
+
+Apri **Il mio Becco → Proposte e contributi → Le mie tracce GPX**. Una traccia approvata con condivisione attiva mostra **Rendi privata** accanto alla propria ricevuta. La scheda non simula l'esito: prima verifica la sessione, poi invoca il comando esistente con l'ID privato e il consenso impostato a falso. Solo una risposta coerente fa apparire «Non condivisa». Un rifiuto lascia lo stato invariato e consente di riprovare. L'azione non ritira o cancella la traccia approvata; non invia geometria o analytics e non introduce una nuova forma di pubblicazione.
+
+Modello per singola traccia: [Wikiloc](https://help.wikiloc.com/article/938-mark-trail-as-private) e [Strava](https://support.strava.com/it/articles/15401987-come-funzionano-i-controlli-per-la-privacy-delle-mie-attivita-su-strava). In questo candidato, senza editor per tracce già salvate, il comando è direttamente nello storico. Il collaudo sintetico verifica una nuova sessione, la negazione per l'altro account, zero proiezioni pubbliche dopo la revoca e la ricevuta ancora presente dopo il ricaricamento. Nessun aggiornamento dello schema o delle autorizzazioni; il flag di produzione resta fuori da questo cambiamento.
