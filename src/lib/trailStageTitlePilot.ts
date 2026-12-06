@@ -2,27 +2,36 @@ import type { Route } from '../types';
 import type { TrekSourceStage } from '../components/AlpineAtlasPage';
 import { suggestTrailTitle } from './trailTitleEvidence';
 
-const official='https://sentieroitalia.cai.it/track/si-p11/';
-const track='/data/trekking-tracks/sentiero-italia/tappa-si-p11.json';
-const start='Rifugio Duca degli Abruzzi',end='Pietracamela';
+const firstBatch=[
+  {slug:'tappa-si-p11',code:'P11',points:818,start:'Rifugio Duca degli Abruzzi',end:'Pietracamela',endLabel:'general-area'},
+  {slug:'tappa-si-b04',code:'B04',points:742,start:'Rifugio Lagazuoi',end:'Albergo Rifugio Ospitale',endLabel:'public-poi'},
+] as const;
+const official=(code:string)=>'https://sentieroitalia.cai.it/track/si-'+code.toLowerCase()+'/';
+const track=(slug:string)=>'/data/trekking-tracks/sentiero-italia/'+slug+'.json';
 const enabled=()=>import.meta.env.DEV&&import.meta.env.VITE_TRAIL_TITLE_PILOT==='true';
 const fold=(text:string)=>text.normalize('NFD').replace(/\p{Diacritic}/gu,'')
   .toLocaleLowerCase('it-IT').trim().replace(/\s+/gu,' ');
 
+function entry(trekSlug:string,stage:TrekSourceStage){
+  if(trekSlug!=='sentiero-italia'||stage.type!=='source_published_stage')return undefined;
+  return firstBatch.find(row=>stage.slug===row.slug&&stage.sourceStageId==='SI '+row.code&&
+    stage.sourceUrl===official(row.code)&&stage.geometryPath===track(row.slug));
+}
+
 export function isDocumentedTitlePilot(trekSlug:string,stage:TrekSourceStage){
-  return trekSlug==='sentiero-italia'&&stage.slug==='tappa-si-p11'&&
-    stage.type==='source_published_stage'&&stage.sourceUrl===official&&stage.geometryPath===track;
+  return Boolean(entry(trekSlug,stage));
 }
 
 export function previewStageTitle(trekSlug:string,stage:TrekSourceStage,routes:readonly Route[]){
-  if(!enabled()||!isDocumentedTitlePilot(trekSlug,stage)||routes.length!==1||
-    routes[0].coordinates.length!==818)return null;
+  const row=entry(trekSlug,stage);
+  if(!enabled()||!row||routes.length!==1||routes[0].coordinates.length!==row.points)return null;
+  const source=official(row.code);
   const suggestion=suggestTrailTitle({
     audience:'atlas',geometry:{scope:'complete',parts:[routes[0].coordinates]},
-    documentedShape:{value:'line',sourceId:official},
+    documentedShape:{value:'line',sourceId:source},
     places:[
-      {sourceId:official+'#from',name:start,role:'start',publicLabel:'public-poi',witness:'reconciled'},
-      {sourceId:official+'#to',name:end,role:'end',publicLabel:'general-area',witness:'reconciled'},
+      {sourceId:source+'#from',name:row.start,role:'start',publicLabel:'public-poi',witness:'reconciled'},
+      {sourceId:source+'#to',name:row.end,role:'end',publicLabel:row.endLabel,witness:'reconciled'},
     ],
   });
   return suggestion.kind==='linear'?suggestion.title:null;
@@ -33,6 +42,11 @@ export function findTitlePilotStage(
 ){
   const q=fold(query);
   if(!enabled()||trekSlug!=='sentiero-italia'||q.length<3)return undefined;
-  return stages?.find(stage=>isDocumentedTitlePilot(trekSlug,stage)&&
-    [stage.title,stage.sourceStageId,'P11',start,end].some(term=>fold(term).includes(q)));
+  const hits=stages?.filter(stage=>{
+    const row=entry(trekSlug,stage);
+    return row&&([stage.sourceStageId,row.code].some(term=>fold(term)===q)||
+      [stage.title,row.start,row.end].some(term=>fold(term).includes(q)));
+  });
+  // A generic shared query must not pick a stage arbitrarily.
+  return hits?.length===1?hits[0]:undefined;
 }
