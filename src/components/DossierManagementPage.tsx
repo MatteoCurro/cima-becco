@@ -84,7 +84,7 @@ function DossierForAccount({kind,atlasId,accountId}:ClaimScope&{accountId:string
       atlasId={atlasId} accountId={accountId} view="workspace"/>},
   ];
   return <DossierFrame title={context.name} href={context.href} label="Visualizza scheda"
-    description={context.role==='manager'?'Gestisci i contenuti della tua scheda.':'Prepara bozze e proposte per questa scheda.'}>
+    description="Gestisci i contenuti della tua scheda.">
     <EditorialWorkspacePanels label="Contenuti della scheda" panels={panels}
       initial={window.location.hash==='#descrizione'?'descrizione':'bacheca'}/>
   </DossierFrame>;
