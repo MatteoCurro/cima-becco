@@ -66,7 +66,7 @@ describe('Revisione GPX nel pannello Amministrazione',()=>{
     expect(shape.querySelectorAll('path')).toHaveLength(2);
     expect(await screen.findByText('Tratti troppo distanti tra loro')).toBeTruthy();
     expect(screen.queryByText(/Salita:/)).toBeNull();
-    fireEvent.click(screen.getByRole('button',{name:'Approva',exact:true}));
+    fireEvent.click(screen.getByRole('button',{name:'Approva'}));
     const confirm=screen.getByRole('button',{name:'Conferma approvazione'});
     expect(confirm).toHaveProperty('disabled',true);
     fireEvent.change(screen.getByLabelText('Motivazione della decisione'),{target:{value:'   Tratti verificati.  '}});
