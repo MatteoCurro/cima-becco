@@ -157,6 +157,8 @@ jobs:
           VITE_ORG_DIRECT_COURSE_ENABLED: ${{ steps.editorial.outputs.direct_course_enabled }}
           VITE_ORG_NEWS_RICH_EDITOR_ENABLED: ${{ steps.editorial_news.outputs.enabled }}
           VITE_ORG_DIRECT_RICH_NEWS_ENABLED: ${{ steps.editorial_news.outputs.enabled }}
+          # GPX V1: opt-in on main only, and only with accounts and moderation available.
+          VITE_COMMUNITY_GPX_ENABLED: ${{ github.ref == 'refs/heads/main' && vars.CIMABECCO_COMMUNITY_GPX_ENABLED == 'true' && vars.CIMABECCO_ACCOUNTS_ENABLED != 'false' && steps.editorial.outputs.enabled == 'true' && 'true' || 'false' }}
           # Iscrizioni ancora non pubbliche: QA signup/reset/delete e antispam da finire.
           # Solo UI: Supabase Auth API va gestita separatamente con policy server.
           VITE_EDITORIAL_ACCOUNT_WORKSPACE_ENABLED: ${{ steps.editorial_account.outputs.enabled }}

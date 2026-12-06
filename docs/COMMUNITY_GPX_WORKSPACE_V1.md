@@ -8,4 +8,15 @@ Candidato consolidato per il flusso Importa → Ritaglia → Salva la traccia �
 
 **Amministrazione.** La sezione «Tracce da controllare» usa il pannello editoriale esistente. Per un GPX anomalo mostra tipologia, misura, cause del controllo e uno schema dei segmenti senza mappe esterne. Il dettaglio si legge solo su richiesta. L’admin sceglie se approvare e conferma con una motivazione; il server verifica ancora ruolo, stato e consenso. Se la decisione non è confermata, si ricarica la coda anziché ripetere una scrittura alla cieca.
 
-**Prima della produzione.** Nessun cambio al workflow Pages o alle variabili esistenti: `VITE_COMMUNITY_GPX_ENABLED` rimane spento nei build pubblici attuali. Provare le due migrazioni sullo schema di staging effettivo, verificare gli endpoint autenticati e anonimi via PostgREST e controllare il flusso di revisione/revoca prima di un rilascio separato. Non riapplicare contemporaneamente #278 o #340. Foto su Storage, correlati editoriali completi e permalink/sitemap delle tracce pubbliche non fanno parte di questo candidato.
+## Rilascio e ripristino
+
+Il workflow Pages esistente esporta `VITE_COMMUNITY_GPX_ENABLED` soltanto da `main` e solo con `CIMABECCO_COMMUNITY_GPX_ENABLED=true`, account non disattivati e pannello di moderazione disponibile. Variabile assente o disattivata: visualizzatore e download invariati, nessun accesso al salvataggio, storico o coda nel sito. La vecchia community rimane spenta. Non cambiano trigger, permessi del workflow o importatori.
+
+Ordine per una sessione di rilascio dedicata:
+
+1. Verificare che il build resti spento e identificare il progetto Supabase Cima Becco. Confrontare lo storico e le firme RPC con il ramo approvato. Le due migrazioni additive sono `20261203210800_cima_gpx_private_intake_v1.sql` e `20261204153400_cima_gpx_withdraw_pending_private_v1.sql`, nell'ordine. Non riapplicare #278 o #340 né importare il vecchio pacchetto Media.
+2. Lo smoke test PostgreSQL/PostgREST isolato copre account con email confermata, isolamento per proprietario, geometria privata, coda admin, consenso esplicito, ritiro e revoca. Riutilizzare l'evidenza del candidato; nell'ambiente effettivo verificare prima le versioni, i permessi e la disponibilità PostgREST senza scrivere contributi fittizi in produzione.
+3. Prima di aprire l'accesso, verificare che una traccia eventualmente condivisa si possa rendere privata o ritirare anche dallo storico dopo un nuovo accesso. Il comando nella ricevuta appena salvata e la prova backend, da soli, non bastano. Le foto su Storage, i correlati editoriali completi e i permalink/sitemap delle tracce pubbliche non fanno parte di questo candidato.
+4. Solo dopo questi controlli attivare la variabile nel repository, pubblicare con il workflow esistente e controllare il build pubblico e gli accessi per ruolo. Nessuna riscrittura dell'Atlante.
+
+Per spegnere l'interfaccia, rimuovere o impostare a `false` la variabile e ricostruire il sito. Il flag regola **solo** il build: non chiude RPC e non rimuove proiezioni esistenti. Se occorre fermare nuovi invii lato Supabase, prevedere un'operazione autorizzata mirata a `public.cima_gpx_submit(jsonb,jsonb,uuid)`, senza revocare la facoltà del proprietario di ritirare o rendere privata una traccia. Non cancellare tabelle o contributi per un rollback.
