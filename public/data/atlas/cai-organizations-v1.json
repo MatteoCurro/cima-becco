@@ -28308,7 +28308,8 @@
         "crosscheck": "same_CAI_code+same_subtype+exact_name",
         "localOfficeSourceUrl": "https://caibelluno.it/sezione/contattaci/",
         "localOfficeCorroborationUrl": "https://organizzazione.cai.it/gr-veneto/2026/01/appuntamento-piattaforma-cai-prenotazione-rifugi/",
-        "localOfficeCheckedAt": "2026-12-06T02:49:15+00:00"
+        "localOfficeCheckedAt": "2026-12-06T02:49:15+00:00",
+        "foundationYearLocalSourceUrl": "https://caibelluno.it/sezione/storia/"
       },
       "directoryOfficeObservation": {
         "addressReported": "PIAZZA SAN GIOVANNI BOSCO 11",
@@ -28395,17 +28396,6 @@
           "sourceUpdatedAt": null,
           "method": "reported",
           "confidence": "official_record_unreconciled"
-        },
-        "foundationYearReported": {
-          "value": 1929,
-          "unit": "year",
-          "sourceId": "cai:sezione:9220022",
-          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220022&tipo=sezione",
-          "licence": null,
-          "retrievedAt": "2026-11-29T08:13:09+00:00",
-          "sourceUpdatedAt": null,
-          "method": "reported",
-          "confidence": "official_record_unreconciled"
         }
       },
       "quality": {
@@ -28453,7 +28443,10 @@
         "crosscheck": "same_CAI_code+same_subtype+exact_name",
         "localOfficeSourceUrl": "https://caipievedicadore.it/contatti/",
         "localOfficeCorroborationUrl": "https://www.ilcai.it/sezioni/9220022",
-        "localOfficeCheckedAt": "2026-12-06T02:49:15+00:00"
+        "localOfficeCheckedAt": "2026-12-06T02:49:15+00:00",
+        "foundationYearStatus": "held_local_founding_1925_national_section_since_1929",
+        "foundationYearLocalSourceUrl": "https://www.caipievedicadore.it/la-sezione/",
+        "foundationYearNationalSourceUrl": "https://www.ilcai.it/sezioni/9220022"
       },
       "directoryOfficeObservation": {
         "addressReported": "MUNICIPIO 13 C.P.",
