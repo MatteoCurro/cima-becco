@@ -6008,7 +6008,7 @@
         },
         {
           "url": "https://alpinverse.com/en/ferrata/Via_ferrata_Fiamme_Gialle_-_Sentiero_Vani_Alti",
-          "note": "Punto di inizio ferrata identificato dalla fonte cartografica"
+          "note": "Riferimento geografico del giro; non conferma l'attacco della R31."
         },
         {
           "url": "https://www.ferrate365.it/itinerari/ferrate-pale-san-martino/",
@@ -6018,17 +6018,17 @@
       "geo": {
         "lat": 46.2518,
         "lng": 11.9085,
-        "role": "ferrata_entry",
+        "role": "ferrata_reference",
         "method": "reported",
         "sourceUrl": "https://alpinverse.com/en/ferrata/Via_ferrata_Fiamme_Gialle_-_Sentiero_Vani_Alti",
-        "precisionNote": "Punto etichettato inizio ferrata dalla fonte, non una traccia e non verifica della percorribilità"
+        "precisionNote": "Riferimento del giro storico; non identifica l'attacco della R31."
       },
       "editorial": {
-        "summary": "Ferrata in ambiente selvaggio delle Pale di San Martino, verso il Bivacco Renato Reali e il settore dei Vani Alti.",
-        "ferrata": "La Fiamme Gialle dei Vani Alti risale una fascia di pareti con brevi passaggi esposti e salti attrezzati. La difficoltà non deriva soltanto dalla parte tecnica: l'avvicinamento e il rientro attraversano un ambiente isolato, con un lungo sviluppo su sentieri e ghiaioni delle Pale meridionali.",
-        "approach": "Dalla Val Canali si sale al Rifugio Treviso e si prosegue per i collegamenti in direzione dei Vani Alti e del Bivacco Renato Reali.",
-        "return": "L'uscita si collega al Bivacco Reali e ai sentieri di rientro della Val Canali, con varianti dalla lunghezza molto diversa.",
-        "planning": "Il punto cartografico è un riferimento della via, non una traccia GPS continua. L'impegno dell'escursione include anche avvicinamento e rientro."
+        "summary": "La R31 esce alla Forcella del Marmor, nei pressi del Bivacco Renato Reali, dopo un lungo avvicinamento in Val Canali.",
+        "approach": "Si sale al Rifugio Treviso e si prosegue sul 707 verso il Passo Canali. Sotto la Cima del Coro si lascia il 707 per il Vallon del Coro, che si risale fino al ripiano sottostante la parete. I Vani Alti non sono l'accesso diretto alla R31.",
+        "ferrata": "Dal Vallon del Coro il cavo protegge la risalita delle pareti verso la Forcella del Marmor. Il tratto attrezzato è più raccolto del lungo accesso dal rifugio. Nei pressi dell'uscita, sull'altopiano dei Foch, il Bivacco Renato Reali è stato ricollocato nel 2025, a breve distanza dalla sede storica.",
+        "return": "La relazione territoriale distingue il rientro per lo stesso itinerario dall'anello per i Vani Alti. Quest'ultimo prolunga il giro e comprende passaggi alpinistici non attrezzati; l'eventuale salita alla Croda Granda è un'ulteriore deviazione, non parte della ferrata.",
+        "planning": "Valutare l'impegno sull'intera uscita, non solo sulla salita attrezzata. Il punto in mappa orienta nel settore della via e non identifica l'attacco."
       },
       "facts": {
         "originalGrade": "difficile",
@@ -6048,7 +6048,27 @@
           },
           "geo": {
             "sourceUrl": "https://alpinverse.com/en/ferrata/Via_ferrata_Fiamme_Gialle_-_Sentiero_Vani_Alti",
-            "role": "ferrata_entry"
+            "role": "ferrata_reference"
+          },
+          "editorialReview": {
+            "reviewedAt": "2026-12-06",
+            "method": "original_paraphrase_of_documented_route",
+            "sourceUrlsBySection": {
+              "approach": [
+                "https://www.caitreviso.it/rifugi/rifugio-treviso/escursioni/"
+              ],
+              "ferrata": [
+                "https://www.caitreviso.it/rifugi/rifugio-treviso/escursioni/",
+                "https://www.ufficiostampa.provincia.tn.it/Comunicati/Pale-di-San-Martino-il-bivacco-Renato-Reali-si-sposta-di-65-metri"
+              ],
+              "return": [
+                "https://www.caitreviso.it/rifugi/rifugio-treviso/escursioni/",
+                "https://www.sanmartino.com/upload/files/Vie_ferrate_Pale_di_san_martino.pdf#page=19"
+              ],
+              "planning": [
+                "https://www.caitreviso.it/rifugi/rifugio-treviso/escursioni/"
+              ]
+            }
           }
         }
       },
@@ -6244,11 +6264,11 @@
         "precisionNote": "Punto geografico riferito all'itinerario, non un attacco tecnico certificato"
       },
       "editorial": {
-        "summary": "Salita attrezzata sul Cimerlo nelle Pale meridionali di San Martino, tra paretine e tratti di cresta sopra la Val Canali.",
-        "ferrata": "Il percorso dedicato a Dino Buzzati risale le propaggini del Cimerlo attraverso paretine e gradoni di roccia, con passaggi protetti che si alternano a tratti di sentiero alpino. Alcuni raccordi richiedono passo sicuro e orientamento. Non coincide con il vicino Sentiero del Cacciatore, spesso usato come discesa.",
-        "approach": "Dalla Val Canali si raggiunge il settore di Malga Civertaghe e si seguono i sentieri diretti alle pendici del Cimerlo e all'inizio del percorso Buzzati.",
-        "return": "Dalla zona sommitale si può rientrare mediante il Sentiero del Cacciatore oppure utilizzando altri raccordi della Val Canali, con tempi differenti.",
-        "planning": "Il punto cartografico è un riferimento della via, non una traccia GPS continua. L'impegno dell'escursione include anche avvicinamento e rientro."
+        "summary": "Da Prati Fosne al Cimerlo per il sentiero 747, sul versante meridionale delle Pale di San Martino.",
+        "approach": "Dalla Val Canali si raggiungono i Prati Fosne. Il segnavia 747 sale con pendenza sostenuta verso il Cimerlo fino a raggiungere la base delle pareti, dove inizia la parte attrezzata.",
+        "ferrata": "La salita alterna paretine, gradoni e raccordi a piedi. In alto si attraversa una stretta fenditura e si prosegue tra prati e altri passaggi protetti fino alla cresta sotto la cima del Cimerlo. Sul versante opposto la via scende per due canalini e continua fino all'innesto con il Sentiero del Cacciatore. Il 747 e il Cacciatore sono itinerari distinti.",
+        "return": "All'innesto con il 742, la prosecuzione verso il Rifugio Velo della Madonna risale alla Cima della Stanga e scende al rifugio. Il rientro ai Prati Fosne è una tappa distinta: il collegamento per il sentiero Camillo De Paoli comprende a sua volta passaggi attrezzati.",
+        "planning": "È un'escursione lunga per escursionisti esperti. Considerare la salita d'accesso, la perdita di quota dopo la cresta del Cimerlo e la successiva risalita alla Stanga, senza confondere le durate dell'intero giro con quelle del tratto attrezzato."
       },
       "facts": {
         "originalGrade": null,
@@ -6269,6 +6289,28 @@
           "geo": {
             "sourceUrl": "https://alpinverse.com/en/ferrata/Sentiero_del_Cacciatore_-_Sentiero_Dino_Buzzati",
             "role": "ferrata_reference"
+          },
+          "editorialReview": {
+            "reviewedAt": "2026-12-06",
+            "method": "original_paraphrase_of_documented_route",
+            "sourceUrlsBySection": {
+              "approach": [
+                "https://www.sat.tn.it/rifugio-velo-della-madonna/",
+                "https://www.rifugiovelodellamadonna.it/portfolio/sentiero-attrezzato-dino-buzzati/"
+              ],
+              "ferrata": [
+                "https://www.rifugiovelodellamadonna.it/portfolio/sentiero-attrezzato-dino-buzzati/",
+                "https://www.sat.tn.it/rifugio-velo-della-madonna/"
+              ],
+              "return": [
+                "https://www.sat.tn.it/rifugio-velo-della-madonna/",
+                "https://www.rifugiovelodellamadonna.it/portfolio/sentiero-attrezzato-dino-buzzati/"
+              ],
+              "planning": [
+                "https://www.sat.tn.it/rifugio-velo-della-madonna/",
+                "https://www.rifugiovelodellamadonna.it/portfolio/sentiero-attrezzato-dino-buzzati/"
+              ]
+            }
           }
         }
       },
@@ -6315,11 +6357,11 @@
         "precisionNote": "Punto etichettato inizio ferrata dalla fonte, non una traccia e non verifica della percorribilità"
       },
       "editorial": {
-        "summary": "Breve ferrata su una parete della Val Canali nei pressi del Rifugio Treviso, con canali rocciosi e varianti di difficoltà.",
-        "ferrata": "La ferrata del Canalone affronta un settore ripido in cui i cavi accompagnano la salita su roccia compatta. La via presenta una variante più impegnativa e un ramo meno tecnico, entrambi relativamente brevi rispetto all'escursione dal fondovalle. L'uscita conduce ai sentieri soprastanti il rifugio.",
-        "approach": "Dal fondovalle della Val Canali si raggiunge il Rifugio Treviso, da cui un sentiero breve risale verso la parete e l'inizio della ferrata.",
-        "return": "Dopo il tratto attrezzato si rientra sui sentieri che riconducono al Rifugio Treviso e quindi lungo la valle.",
-        "planning": "Il punto cartografico è un riferimento della via, non una traccia GPS continua. L'impegno dell'escursione include anche avvicinamento e rientro."
+        "summary": "Ferrata breve e verticale sotto la Punta della Disperazione, con base al Rifugio Treviso in Val Canali.",
+        "approach": "Da Malga Canali si percorre la pista del fondovalle, poi si attraversa il torrente e si sale al Rifugio Treviso sul sentiero 707. L'accesso alla ferrata continua per un breve raccordo dal rifugio verso il costone della Punta della Disperazione.",
+        "ferrata": "Il ramo diretto risale un costone ripido sul versante occidentale della Punta della Disperazione. L'esposizione è marcata fin dai passaggi verticali; cavo e staffe accompagnano la progressione, ma non eliminano la necessità di appoggiarsi alla roccia. La via diretta non va confusa con il raccordo attrezzato del canalone, descritto anche come opzione di discesa.",
+        "return": "La relazione distingue due rientri: uno scende per il raccordo attrezzato e ripassa nei pressi dell'attacco; l'altro continua più in alto fino al sentiero 720, che riporta al Rifugio Treviso. Dal rifugio il rientro al fondovalle è separato dall'anello.",
+        "planning": "La breve distanza dal rifugio non rende facile il ramo diretto. Valutare l'esposizione e la presenza di pietre mobili nei passaggi centrali; il rientro nel canalone include cavi e non è un semplice sentiero."
       },
       "facts": {
         "originalGrade": "molto difficile",
@@ -6344,6 +6386,26 @@
           "geo": {
             "sourceUrl": "https://alpinverse.com/en/ferrata/Via_Ferrata_del_Canalone",
             "role": "ferrata_entry"
+          },
+          "editorialReview": {
+            "reviewedAt": "2026-12-06",
+            "method": "original_paraphrase_of_documented_route",
+            "sourceUrlsBySection": {
+              "approach": [
+                "https://www.sanmartino.com/upload/files/Vie_ferrate_Pale_di_san_martino.pdf#page=16",
+                "https://www.caitreviso.it/rifugi/rifugio-treviso/escursioni/"
+              ],
+              "ferrata": [
+                "https://www.sanmartino.com/upload/files/Vie_ferrate_Pale_di_san_martino.pdf#page=16"
+              ],
+              "return": [
+                "https://www.sanmartino.com/upload/files/Vie_ferrate_Pale_di_san_martino.pdf#page=16",
+                "https://www.caitreviso.it/rifugi/rifugio-treviso/escursioni/"
+              ],
+              "planning": [
+                "https://www.sanmartino.com/upload/files/Vie_ferrate_Pale_di_san_martino.pdf#page=16"
+              ]
+            }
           }
         }
       },
