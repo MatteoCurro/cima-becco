@@ -1,3 +1,4 @@
+import { effortPreviewEnabled, RoutePhysicalEffortNote } from './RoutePhysicalEffortNote';
 import { AtlasIcon } from './AtlasIcon';
 import { DossierHero } from '../cimabecco-v1/DossierTemplate';
 import { useEffect, useMemo, useState } from 'react';
@@ -432,6 +433,9 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
       .then(routes=>{if(alive)setStageRoutes(routes);});
     return ()=>{alive=false;};
   },[stage.geometryPath,stage.title,stage.gpxUrl,stage.sourceUrl]);
+  const effortBasis=stage.sourceUrl;
+  const effortPreview=effortPreviewEnabled()&&trek.slug==='sentiero-italia'&&stage.slug==='tappa-si-p11'&&
+    stage.type==='source_published_stage'&&effortBasis==='https://sentieroitalia.cai.it/track/si-p11/';
   const lengthUnknown=typeof stage.reportedDistanceKm!=='number' && typeof stage.distanceKmDerived!=='number';
   return <ThemedDetailLayout category="trekking"
     backHref={parentHref}
@@ -478,6 +482,11 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
           ...(stage.reportedDifficulty?[{label:'Difficoltà originale',value:stage.reportedDifficulty}]:[]),
           {label:'Identificativo fonte',value:stage.sourceStageId},
         ]}/>
+        {effortPreview&&<RoutePhysicalEffortNote evidence={{
+          scope:'stage',
+          distanceM:typeof stage.reportedDistanceKm==='number'?{value:stage.reportedDistanceKm*1000,basis:effortBasis}:undefined,
+          gainM:typeof stage.reportedGainM==='number'?{value:stage.reportedGainM,basis:effortBasis}:undefined,
+        }}/>}
         {lengthUnknown&&<p className="cb-location-muted-note">La lunghezza della singola tappa non è stata calcolata: il link GPX rimanda alla traccia ufficiale, senza inventare chilometri.</p>}
         {stage.editorial?.sourceDiscrepancy&&<p className="cb-location-alert">Indicazione della fonte: {stage.editorial.sourceDiscrepancy}</p>}
         <p className="cb-location-alert">Tempi e difficoltà appartengono alla fonte indicata e non attestano condizioni attuali. Verifica chiusure, meteo, acqua e appoggi prima di partire.</p>
