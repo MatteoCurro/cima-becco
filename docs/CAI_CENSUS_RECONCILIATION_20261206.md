@@ -42,3 +42,42 @@ La [directory regionale](https://organizzazione.cai.it/gr-sicilia/chi-siamo/sezi
 | Pantelleria | Petralia Sottana `9246003`, [CAI Scuola 2026](https://caiscuola.cai.it/news/parco-nazionale-isola-di-pantelleria-2016-2026-cai-scuola/). |
 
 Quattro madri corroborate, una da confermare; zero codici figlia certificati. I cinque nomi fanno parte dell’audit delle sottosezioni, non sono nuove schede né sezioni. Nessuna modifica in `public/`.
+
+## Verifica di parità degli export, 6 dicembre
+
+Sui blob del commit `e8f851de9e0f51be078132fb123397e44ccfacd0`:
+- Censimento: **533 ID e codici CAI distinti**, tutti `cai_section`. Dossier editoriali: **160 ID e slug distinti**, ciascuno collega esattamente lo stesso codice nel censimento, divisi in **122 G1 noindex e 38 G2 indicizzabili**. I restanti **373** non compaiono nell’export editoriale. Non sommare 533 e 160.
+- Monte Bulgheria compare una volta nel censimento e una nell’editoriale con lo stesso ID; Troina e Santo Stefano Quisquina compaiono una volta ciascuno nel censimento e non nell’editoriale. Riconosciuti gli otto ID di sezione madre nominati dall’audit. Questo non assegna alcun codice nazionale alle figlie né conferma il legame ipotizzato di Castellammare.
+- Verificati i valori `identityVerified=true`, `publishable=true` e la coerenza di `seoIndexable` per tutti i dossier editoriali. Nessuna sottosezione è entrata nei due file. Blob: censimento `efb375cb54b3d99e3ab116b3bd7cc9e9a9357e6f`, editoriale `18893cd79668f96a347f4fd03d528bd7145961e9`.
+
+Riproduzione in sola lettura (dalla root del repository al commit sopra):
+```sh
+python3 - <<'PY'
+import json
+from pathlib import Path
+root = Path("public/data/atlas")
+g0 = json.loads((root / "cai-organizations-g0-census-v1.json").read_text())
+editor = json.loads((root / "cai-organizations-v1.json").read_text())
+base = {r["organizationId"]: r["sourceCode"] for r in g0["rows"]}
+assert len(base) == len(set(base.values())) == len(g0["rows"]) == 533
+assert g0["subsectionsIncluded"] is False
+assert all(r["subtype"] == "cai_section" and r["qualityGate"] == "G0"
+           and r["seoIndexable"] is False and
+           r["organizationId"] == f'org:cai:sezione:{r["sourceCode"]}'
+           for r in g0["rows"])
+ids, slugs, gates = set(), set(), {"G1": 0, "G2": 0}
+for e in editor["entities"]:
+    key, q, src = e["organizationId"], e["quality"], e["sourceIds"]["cai"]
+    assert key == e["id"] and base[key] == src["codice"]
+    assert src["tipo"] == "sezione" and e["subtype"] == "cai_section"
+    assert key not in ids and e["slug"] and e["slug"] not in slugs
+    assert q["identityVerified"] is True and q["publishable"] is True
+    assert q["seoIndexable"] is (q["gate"] == "G2")
+    ids.add(key); slugs.add(e["slug"]); gates[q["gate"]] += 1
+assert len(ids) == 160 and len(base.keys() - ids) == 373
+assert gates == {"G1": 122, "G2": 38}
+print("533 censite, 160 dossier (122 G1, 38 G2), 373 fuori dall’editoriale")
+PY
+```
+
+**Check prima dell’ultima lavorazione:** la parità è provata sullo snapshot, non la completezza del censimento attuale. L’audit può essere chiuso senza riaprire l’intero import se il passaggio finale consegna una lista deduplicata dei casi sospesi, con criterio esplicito di promozione (codice CAI proprio + tipo e madre verificati); non pubblicare candidature senza quel riscontro e non usare il benchmark 2025 come elenco mancante.
