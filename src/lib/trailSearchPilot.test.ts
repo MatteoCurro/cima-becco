@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { pilotCellKeys, searchTrailPilot } from './trailSearchPilot';
+import { pilotCellKeys, searchTrailPilot, trailStageHref } from './trailSearchPilot';
 import { matchTrailSearchArea } from './trailAreaSearch';
 
 const center={lng:12.986219,lat:43.316065};
@@ -12,10 +12,10 @@ const oldParts=[
   [[13.4,43.32],[13.5,43.32]],
 ] as const;
 const source=(value:unknown)=>new Response(JSON.stringify(value));
-function mock(cells:Record<string,string|null>,data:Record<string,unknown>) {
+function mock(cells:Record<string,string|null>,data:Record<string,unknown>,starts?:unknown[]) {
   return vi.fn(async (path:RequestInfo|URL)=>{
     const name=String(path).split('/').pop()!;
-    return source(name==='manifest.json'?{version:1,dataset:'italy-legacy-pilot-not-complete',degrees:.125,cells}:data[name]);
+    return source(name==='manifest.json'?{version:1,dataset:'italy-legacy-pilot-not-complete',degrees:.125,cells,starts}:data[name]);
   });
 }
 describe('compact trail pilot',()=>{
@@ -33,13 +33,13 @@ describe('compact trail pilot',()=>{
   });
   it('distinguishes no pilot coverage from covered but empty index cells',async()=>{
     const absent=mock({},{}), empty=mock(Object.fromEntries(keys.map(k=>[k,null])),{});
-    expect(await searchTrailPilot(center,new AbortController().signal,absent)).toEqual({coverage:'outside-pilot',results:[]});
-    expect(await searchTrailPilot(center,new AbortController().signal,empty)).toEqual({coverage:'pilot-cells',results:[]});
+    expect(await searchTrailPilot(center,new AbortController().signal,absent)).toEqual({coverage:'outside-pilot',results:[],starts:[]});
+    expect(await searchTrailPilot(center,new AbortController().signal,empty)).toEqual({coverage:'pilot-cells',results:[],starts:[]});
     expect(absent).toHaveBeenCalledTimes(1);expect(empty).toHaveBeenCalledTimes(1);
   });
   it('does not load outside endpoints or unsafe filenames',async()=>{
     const fetcher=mock({[a]:'../routes-tiles/x.json'},{});
-    expect(await searchTrailPilot({lng:0,lat:0},new AbortController().signal,fetcher)).toEqual({coverage:'outside-pilot',results:[]});
+    expect(await searchTrailPilot({lng:0,lat:0},new AbortController().signal,fetcher)).toEqual({coverage:'outside-pilot',results:[],starts:[]});
     expect(fetcher).not.toHaveBeenCalled();
     await expect(searchTrailPilot(center,new AbortController().signal,fetcher)).rejects.toThrow('Cella pilota non valida');
     expect(fetcher).toHaveBeenCalledTimes(1);
@@ -60,4 +60,18 @@ it('shrinks both cell selection and membership when the visible circle covers fe
   const before=fetcher.mock.calls.length;
   expect((await searchTrailPilot(center,signal,fetcher,6500)).coverage).toBe('zoom-in');
   expect(fetcher.mock.calls).toHaveLength(before);
+});
+
+it('keeps documented stages separate from network coverage and obeys the current radius', async()=>{
+  const stage={slug:'tappa-si-b04',label:'Rifugio Lagazuoi',code:'SI B04',
+    source:'https://sentieroitalia.cai.it/track/si-b04/',lng:12.008133,lat:46.527734};
+  const fetcher=mock({}, {}, [stage]);
+  const fix={lng:12.035,lat:46.527734}, signal=new AbortController().signal;
+  const found=await searchTrailPilot(fix,signal,fetcher,2940);
+  expect(found).toEqual({coverage:'outside-pilot',results:[],starts:[stage]});
+  expect(trailStageHref(found.starts[0])).toBe('/trekking/sentiero-italia/tappa-si-b04/');
+  expect((await searchTrailPilot(fix,signal,fetcher,1470)).starts).toEqual([]);
+  expect(fetcher).toHaveBeenCalledTimes(2);
+  await expect(searchTrailPilot(fix,signal,mock({}, {}, [{...stage,source:'https://example.com/'}])))
+    .rejects.toThrow('Partenze pilota non valide');
 });

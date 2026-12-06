@@ -67,6 +67,29 @@ try {
   await page.evaluate(()=>window.map.jumpTo({zoom:8}));
   await page.getByText('Avvicina lo zoom per scegliere un’area più piccola.',{exact:true}).first().waitFor();
   assert(!hits.slice(beforeLowZoom).some(p=>p.includes('/trail-search-pilot-v1/')));
+  // At z10 this point includes Lagazuoi; at z11 the same center excludes it.
+  await page.evaluate(()=>window.map.jumpTo({center:[12.035,46.527734],zoom:10}));
+  await page.getByLabel('Nell’area').selectOption('starts');
+  await centerAction.press('Enter');
+  const stage=page.getByRole('link',{name:/SI B04.*Rifugio Lagazuoi/});
+  await stage.waitFor();
+  assert.equal(await stage.getAttribute('href'),'/trekking/sentiero-italia/tappa-si-b04/');
+  assert.equal(await page.getByRole('link',{name:'Apri traccia'}).count(),0);
+  await page.getByLabel('Tipo di traccia').selectOption('ferrata');
+  await stage.waitFor({state:'hidden'});
+  await page.getByLabel('Tipo di traccia').selectOption('trail');
+  await stage.waitFor();
+  await page.evaluate(()=>window.map.jumpTo({zoom:11}));
+  await page.getByText('Nessuna partenza documentata in questo campione. La copertura non è completa.',{exact:true}).first().waitFor();
+  await stage.waitFor({state:'hidden'});
+  await page.evaluate(()=>window.map.jumpTo({center:[12.008133,46.527734]}));
+  await centerAction.press('Enter');
+  await stage.waitFor();
+  await stage.click();
+  await page.waitForURL('**/trekking/sentiero-italia/tappa-si-b04/');
+  await page.getByRole('heading',{name:/Rifugio Lagazuoi/}).first().waitFor();
+  assert.equal(hits.filter(p=>p.includes('/routes-tiles/')).length,0);
+  console.log('PASS Partono qui: tappa Lagazuoi trovata, esclusa come ferrata e fuori raggio dopo zoom, poi aperta al permalink.');
   console.log('PASS '+(mobile?'390px touch':'1440px')+': radius '+prior.pixels+' CSS pixels fixed, '+Math.round(prior.metres)+'m → '+Math.round(after.metres)+'m on zoom; no legacy tiles.');
 } catch(e){ console.log(errors); throw e; }
 finally {await browser.close();}

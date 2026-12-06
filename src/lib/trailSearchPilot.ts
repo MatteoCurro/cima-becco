@@ -1,3 +1,4 @@
+import { haversineM } from './elevation';
 import { DATA_BASE } from './venues';
 import { matchTrailSearchArea, TRAIL_SEARCH_PILOT_MAX_RADIUS_M, type TrailSearchCenter, type TrailSearchPoint } from './trailAreaSearch';
 
@@ -5,7 +6,20 @@ const DEGREES=.125;
 const ROOT=DATA_BASE+'/trail-search-pilot-v1/';
 type Part=TrailSearchPoint[];
 type Row=[key:string,slug:string,title:string,discipline:'trail'|'ferrata',parts:Part[]];
-type Manifest={version:1;dataset:'italy-legacy-pilot-not-complete';degrees:number;cells:Record<string,string|null>};
+export type TrailStageStart={slug:string;label:string;code:string;source:string;lng:number;lat:number};
+type Manifest={version:1;dataset:'italy-legacy-pilot-not-complete';degrees:number;cells:Record<string,string|null>;starts?:TrailStageStart[]};
+function isStageStart(value:unknown):value is TrailStageStart {
+  if(!value||typeof value!=='object')return false;
+  const s=value as Record<string,unknown>;
+  return typeof s.slug==='string' && /^tappa-si-[a-z][0-9]{2}[a-z]?$/.test(s.slug) &&
+    typeof s.code==='string' && /^SI [A-Z][0-9]{2}[A-Z]?$/.test(s.code) &&
+    typeof s.label==='string' && s.label.length>0 && s.label.length<=160 &&
+    s.source==='https://sentieroitalia.cai.it/track/'+s.slug.slice(6)+'/' &&
+    typeof s.lng==='number' && s.lng>=5 && s.lng<=20 && typeof s.lat==='number' && s.lat>=35 && s.lat<=48;
+}
+export function trailStageHref(stage:TrailStageStart){
+  return import.meta.env.BASE_URL+'trekking/sentiero-italia/'+encodeURIComponent(stage.slug)+'/';
+}
 export type TrailSearchPilotCandidate={key:string;slug:string;title:string;discipline:'trail'|'ferrata';parts:Part[]};
 
 export function pilotCellKeys({lng,lat}:TrailSearchCenter,radiusM=TRAIL_SEARCH_PILOT_MAX_RADIUS_M):string[] {
@@ -22,6 +36,8 @@ function readManifest(value:unknown):Manifest{
   const v=value as Partial<Manifest>|null;
   if(!v||v.version!==1||v.degrees!==DEGREES||v.dataset!=='italy-legacy-pilot-not-complete'||
     !v.cells||typeof v.cells!=='object'||Array.isArray(v.cells)) throw new Error('Indice pilota non disponibile');
+  if(v.starts!==undefined && (!Array.isArray(v.starts)||!v.starts.every(isStageStart)||
+      new Set(v.starts.map(s=>s.slug)).size!==v.starts.length)) throw new Error('Partenze pilota non valide');
   return v as Manifest;
 }
 function isRow(value:unknown):value is Row {
@@ -32,9 +48,9 @@ function isRow(value:unknown):value is Row {
 }
 /** One manifest and only cells intersecting the search envelope. No full-tile or country-wide fallback. */
 export async function searchTrailPilot(center:TrailSearchCenter,signal:AbortSignal,fetcher:typeof fetch=fetch,radiusM=TRAIL_SEARCH_PILOT_MAX_RADIUS_M){
-  if(radiusM>TRAIL_SEARCH_PILOT_MAX_RADIUS_M)return {coverage:'zoom-in' as const,results:[] as TrailSearchPilotCandidate[]};
+  if(radiusM>TRAIL_SEARCH_PILOT_MAX_RADIUS_M)return {coverage:'zoom-in' as const,results:[] as TrailSearchPilotCandidate[],starts:[] as TrailStageStart[]};
   const wanted=pilotCellKeys(center,radiusM);
-  if(!wanted.length) return {coverage:'outside-pilot' as const,results:[] as TrailSearchPilotCandidate[]};
+  if(!wanted.length) return {coverage:'outside-pilot' as const,results:[] as TrailSearchPilotCandidate[],starts:[] as TrailStageStart[]};
   const get=async (name:string)=>{
     const response=await fetcher(ROOT+name,{signal});
     if(!response.ok)throw new Error('Indice pilota: HTTP '+response.status);
@@ -65,5 +81,7 @@ export async function searchTrailPilot(center:TrailSearchCenter,signal:AbortSign
   const results=[...result.values()].filter(item=>matchTrailSearchArea(center,{kind:'network',parts:item.parts},radiusM)==='network');
   // No archived endpoint becomes a verified start; equality is only geometric.
   const coverage=indexed===0?'outside-pilot':indexed<wanted.length?'partial-pilot':'pilot-cells';
-  return {coverage,results};
+  const starts=(manifest.starts??[]).map(start=>({start,metres:haversineM(center.lng,center.lat,start.lng,start.lat)}))
+    .filter(({metres})=>metres<=radiusM).sort((a,b)=>a.metres-b.metres).map(({start})=>start);
+  return {coverage,results,starts};
 }

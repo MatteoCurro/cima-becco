@@ -2,6 +2,7 @@
 import { readFileSync as read, mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
+import { readDocumentedStageStarts } from './trail_area_documented_starts_v1.mjs';
 import { TRAIL_CELL_DEGREES } from './trail_area_cells_v1.mjs';
 import { cellsAround, localParts, samples } from './trail_area_local_geometry_v1.mjs';
 
@@ -23,6 +24,7 @@ function members(x,y,key) {
   if(!index.has(zone))index.set(zone,parse(join(pack,name)));
   return index.get(zone)[key]??[];
 }
+const starts=readDocumentedStageStarts(root);
 mkdirSync(output);
 let fragments=0;
 for(const key of sampleCells){
@@ -50,6 +52,6 @@ for(const key of sampleCells){
 }
 const nonempty=Object.values(result).filter(Boolean).length;
 writeFileSync(join(output,'manifest.json'),JSON.stringify({
-  version:1, dataset:'italy-legacy-pilot-not-complete',degrees:TRAIL_CELL_DEGREES,cells:result,
+  version:1, dataset:'italy-legacy-pilot-not-complete',degrees:TRAIL_CELL_DEGREES,cells:result,starts,
 }),{flag:'wx'});
-console.log(JSON.stringify({scopedCells:sampleCells.length,nonempty,fragments}));
+console.log(JSON.stringify({scopedCells:sampleCells.length,nonempty,fragments,documentedStarts:starts.length}));
