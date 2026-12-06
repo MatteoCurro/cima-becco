@@ -86,6 +86,8 @@ jobs:
           printf 'media_enabled=%s\n' "$media_enabled" >> "$GITHUB_OUTPUT"
           printf 'media_workspace_enabled=%s\n' "$media_workspace_enabled" >> "$GITHUB_OUTPUT"
           printf 'dossier_management_enabled=%s\n' "$dossier_management_enabled" >> "$GITHUB_OUTPUT"
+          contacts_enabled="$(node scripts/resolve_org_panel_rollout.mjs --contacts)"
+          printf 'contacts_enabled=%s\n' "$contacts_enabled" >> "$GITHUB_OUTPUT"
           printf 'Editorial Media build gate: %s\n' "$media_enabled"
           printf 'Editorial Media workspace build gate: %s\n' "$media_workspace_enabled"
           printf 'Dossier management build gate: %s\n' "$dossier_management_enabled"
@@ -149,6 +151,7 @@ jobs:
           VITE_COMMUNITY_ACCOUNTS_ENABLED: ${{ vars.CIMABECCO_ACCOUNTS_ENABLED == 'false' && 'false' || 'true' }}
           # Pannello editoriale, richieste e proiezioni CAI/palestre: attivazione separata e deliberata.
           VITE_EDITORIAL_ADMIN_ENABLED: ${{ steps.editorial.outputs.enabled }}
+          VITE_EDITORIAL_ORG_CONTACTS_ENABLED: ${{ steps.editorial.outputs.contacts_enabled }}
           VITE_EDITORIAL_MEDIA_ENABLED: ${{ steps.editorial.outputs.media_enabled }}
           VITE_EDITORIAL_ADMIN_WORKSPACE_ENABLED: ${{ steps.editorial.outputs.media_workspace_enabled }}
           VITE_ORG_DOSSIER_MANAGEMENT_ENABLED: ${{ steps.editorial.outputs.dossier_management_enabled }}

@@ -2,8 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import type { Entry, Target } from '../lib/editorialCms';
 import { changeDescriptionPublication, getDescriptionPublication, type PublicationAction, type PublicationState } from '../lib/descriptionPublication';
 
-export function DescriptionPublicationControls({target, entry, dirty}: {target: Target; entry: Entry | null; dirty: boolean}) {
-  const [state, setState] = useState<PublicationState>();
+import { changeContactsPublication, getContactsPublication, readContacts, type ContactsPublication } from '../lib/orgContactsPublication';
+
+export function DescriptionPublicationControls({target, entry, dirty, contacts=false}: {target: Target; entry: Entry | null; dirty: boolean; contacts?: boolean}) {
+  const heading = contacts ? 'Pubblicazione recapiti' : 'Pubblicazione descrizione';
+  const [state, setState] = useState<PublicationState | ContactsPublication>();
   const [operation, setOperation] = useState<{action: PublicationAction; draft: string; version: number; revisionNo: number}>();
   const [pending, setPending] = useState(false);
   const inFlight = useRef(false);
@@ -11,17 +14,20 @@ export function DescriptionPublicationControls({target, entry, dirty}: {target: 
   const [notice, setNotice] = useState('');
   useEffect(() => {
     const controller = new AbortController();
-    void getDescriptionPublication(target, controller.signal).then(result => {
+    void (contacts ? getContactsPublication : getDescriptionPublication)(target, controller.signal).then(result => {
       if (!controller.signal.aborted) setState(result);
     }).catch(() => {
       if (!controller.signal.aborted) setNotice('Gestione della pubblicazione non disponibile.');
     });
     return () => controller.abort();
-  }, [target]);
+  }, [target, contacts]);
 
-  const hasText = Boolean(entry?.content.description?.trim());
+  const values = contacts ? readContacts({website_url: entry?.content.website_url ?? null, contact_phone: entry?.content.contact_phone ?? null}) : null;
+  const hasText = contacts ? Boolean(values?.website_url || values?.contact_phone) : Boolean(entry?.content.description?.trim());
+  const sameContacts = Boolean(contacts && state && 'contact_phone' in state && values &&
+    values.website_url === state.website_url && values.contact_phone === state.contact_phone);
   const canPublish = Boolean(state && entry && hasText && !dirty && !blocked && !pending &&
-    state.published_revision_id !== entry.revision_id);
+    !sameContacts && state.published_revision_id !== entry.revision_id);
   const canWithdraw = Boolean(state?.published_revision_id && entry && !blocked && !pending);
 
   const confirmedTarget = Boolean(operation && operation.draft === entry?.revision_id &&
@@ -38,28 +44,32 @@ export function DescriptionPublicationControls({target, entry, dirty}: {target: 
     setPending(true);
     setNotice('');
     try {
-      const confirmed = await changeDescriptionPublication(target, operation.action, operation.draft, operation.version);
+      const confirmed = await (contacts ? changeContactsPublication : changeDescriptionPublication)(target, operation.action, operation.draft, operation.version);
       setState(confirmed);
-      setNotice(operation.action === 'publish' ? 'Descrizione pubblicata.' : 'Descrizione ritirata. Ai nuovi caricamenti torna quella dell’Atlante.');
+      setNotice(contacts ? (operation.action === 'publish' ? 'Recapiti pubblicati.' : 'Recapiti ritirati. Il sito torna a mostrare quelli dell’Atlante.') : operation.action === 'publish' ? 'Descrizione pubblicata.' : 'Descrizione ritirata. Ai nuovi caricamenti torna quella dell’Atlante.');
     } catch (error) {
       setBlocked(true);
       setNotice(error instanceof Error ? error.message : 'Operazione non confermata. Riapri la scheda prima di riprovare.');
     } finally { inFlight.current = false; setPending(false); setOperation(undefined); }
   }
 
-  return <section className="cb-editorial-publication" aria-label="Pubblicazione descrizione">
-    <h4>Pubblicazione descrizione</h4>
-    <p>{!state ? (notice ? 'Stato pubblico non confermato.' : 'Verifica dello stato pubblico…') : state.published_revision_no === null
-      ? 'Nessuna descrizione editoriale pubblicata. Il sito usa il testo originale dell’Atlante.'
-      : 'Il sito mostra la revisione ' + state.published_revision_no + '. Le altre revisioni restano private.'}</p>
+  return <section className="cb-editorial-publication" aria-label={heading}>
+    <h4>{heading}</h4>
+    <p>{!state ? (notice ? 'Stato pubblico non confermato.' : 'Verifica dello stato pubblico…') : 'contact_phone' in state
+      ? (state.published_revision_id ? 'Il sito mostra i recapiti pubblicati. Gli altri dati restano invariati.' : 'Nessun recapito editoriale pubblicato. Il sito usa quelli dell’Atlante.')
+      : state.published_revision_no === null
+        ? 'Nessuna descrizione editoriale pubblicata. Il sito usa il testo originale dell’Atlante.'
+        : 'Il sito mostra la revisione ' + state.published_revision_no + '. Le altre revisioni restano private.'}</p>
+    {contacts && state && 'contact_phone' in state && state.published_revision_id && <p>Online: {[state.website_url, state.contact_phone].filter(Boolean).join(' · ')}</p>}
     {notice && <p role="status">{notice}</p>}
+    {contacts && entry && !values && <p>Correggi il sito o il telefono prima di pubblicare.</p>}
     {dirty && <p>Salva la bozza prima di pubblicarla.</p>}
     {!operation && <>
-      <button className="btn btn-accent" type="button" disabled={!canPublish} onClick={() => choose('publish')}>Pubblica</button>{' '}
-      <button className="btn btn-light" type="button" disabled={!canWithdraw} onClick={() => choose('withdraw')}>Ritira</button>
+      <button className="btn btn-accent" type="button" disabled={!canPublish} onClick={() => choose('publish')}>{contacts ? 'Pubblica recapiti' : 'Pubblica'}</button>{' '}
+      <button className="btn btn-light" type="button" disabled={!canWithdraw} onClick={() => choose('withdraw')}>{contacts ? 'Ritira recapiti' : 'Ritira'}</button>
     </>}
-    {operation && <div role="group" aria-label="Conferma pubblicazione descrizione">
-      <p>{operation.action === 'publish' ? 'Conferma: rendere pubblica solo la descrizione della revisione ' + operation.revisionNo + '? Non inserire dati personali o note riservate.'
+    {operation && <div role="group" aria-label={contacts ? 'Conferma pubblicazione recapiti' : 'Conferma pubblicazione descrizione'}>
+      <p>{contacts ? (operation.action === 'publish' ? 'Pubblicare solo il sito e il telefono istituzionali di questa revisione?' : 'Ritirare i recapiti editoriali? La cronologia resta intatta.') : operation.action === 'publish' ? 'Conferma: rendere pubblica solo la descrizione della revisione ' + operation.revisionNo + '? Non inserire dati personali o note riservate.'
         : 'Conferma: rimuovere la descrizione editoriale dal sito? La cronologia resta intatta.'}</p>
       {!confirmedTarget && !pending && <p>La revisione è cambiata. Annulla e controlla la nuova versione prima di confermare.</p>}
       <button className="btn btn-accent" type="button" disabled={!confirmedTarget}

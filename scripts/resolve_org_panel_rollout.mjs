@@ -25,13 +25,15 @@ export function resolveOrgMediaWorkspaceRollout(mediaEnabled, workspaceConfig, w
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [mode, ...extra] = process.argv.slice(2);
-  if (extra.length || (mode !== undefined && !['--media','--media-workspace','--dossier-management'].includes(mode))) throw new Error('Invalid rollout selector');
+  if (extra.length || (mode !== undefined && !['--media','--media-workspace','--dossier-management','--contacts'].includes(mode))) throw new Error('Invalid rollout selector');
   const read = name => JSON.parse(readFileSync(new URL('../config/'+name,import.meta.url),'utf8'));
   const config = read('organization-panel-release.json');
   const panelFlag = process.env.CIMABECCO_EDITORIAL_REPOSITORY_FLAG;
   const mediaEnabled = () => resolveOrgMediaRollout(config,panelFlag,
     read('organization-media-release.json'),process.env.CIMABECCO_EDITORIAL_MEDIA_REPOSITORY_FLAG);
-  const enabled = mode === '--media'
+  const enabled = mode === '--contacts'
+    ? resolveOrgPanelRollout(read('organization-contacts-release.json')) && resolveOrgPanelRollout(config,panelFlag)
+    : mode === '--media'
     ? mediaEnabled()
     : mode === '--media-workspace'
       ? resolveOrgMediaWorkspaceRollout(mediaEnabled(),read('organization-media-workspace-release.json'),
