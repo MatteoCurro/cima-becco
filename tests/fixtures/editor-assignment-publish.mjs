@@ -96,13 +96,13 @@ try {
   assert.deepEqual(await feed(),[]);
   assert.deepEqual(await total(),{p:1,s:1,n:3});
   await assert.rejects(direct(editor,editAssignment),denied);
-  const cap=actor=>request(actor,'select public.cima_org_board_editor_publish_capability($1,$2,$3) as result',[kind,gym,editAssignment]);
+  const cap=actor=>request(actor,'select public.cima_org_board_unified_capability($1,$2,$3) as result',[kind,gym,editAssignment]);
   assert.equal(await cap(editor),false);
   await assert.rejects(cap(null),denied);
   await assert.rejects(cap(outsider),denied);
   await q('update cima_cms_private.org_board_publication_settings set editor_enabled=true where singleton');
   assert.equal(await cap(editor),true);
-  await assert.rejects(request(editor,'select public.cima_org_board_editor_publish_capability($1,$2,$3) as result',[kind,'it-gym-0236',editAssignment]),denied);
+  await assert.rejects(request(editor,'select public.cima_org_board_unified_capability($1,$2,$3) as result',[kind,'it-gym-0236',editAssignment]),denied);
   const attempt={attempt:randomUUID(),post:{...course,title:'Corso del redattore'}};
   const pub=await direct(editor,editAssignment,attempt);
   assert.deepEqual(await direct(editor,editAssignment,attempt),pub);
@@ -122,6 +122,15 @@ try {
   assert.equal((await feed())[0].title,'Bozza senza stato tecnico');
   await request(editor,'select public.cima_org_set_board_publication($1,$2,$3,$4,$5,$6,$7,$8) as result',
     [kind,gym,editAssignment,bareId,bare.draft_revision,bare.draft_revision,1,'withdraw']);
+  const change={...course,title:'Aggiornato in un click'};
+  const changeId=randomUUID();
+  const savedCall=(actor,version=pub.revision)=>request(actor,'select public.cima_org_publish_saved_board_direct($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10::jsonb) as result',
+    [kind,gym,editAssignment,pub.id,version,pub.revision,pub.publication_generation,changeId,encode(change),encode(sessions)]);
+  await assert.rejects(savedCall(outsider),denied);
+  await assert.rejects(savedCall(editor,1),stale);
+  const updated=await savedCall(editor);
+  assert.deepEqual(await savedCall(editor),updated);
+  assert.equal((await feed())[0].title,change.title);
   await op('news_direct_open');
   const rich={post_type:'news',title:'Notizia del redattore',body:'Una notizia formattata',body_v1:{version:1,body:{type:'doc',content:[{type:'paragraph',content:[{type:'text',text:'Una notizia formattata',marks:[{type:'bold'}]}]}]}}};
   const n=await request(editor,'select public.cima_org_publish_news_direct($1,$2,$3,$4,$5::jsonb) as result',[kind,gym,editAssignment,randomUUID(),encode(rich)]);
@@ -131,7 +140,7 @@ try {
   assert.deepEqual(await feed(),[]);
   await assert.rejects(direct(editor,editAssignment),denied);
   const close=await request(editor,'select public.cima_org_set_board_publication($1,$2,$3,$4,$5,$6,$7,$8) as result',
-    [kind,gym,editAssignment,pub.id,pub.revision,pub.revision,pub.publication_generation,'withdraw']);
+    [kind,gym,editAssignment,pub.id,updated.revision,updated.revision,updated.publication_generation,'withdraw']);
   assert.equal(close.published_revision,null);
   await q('update cima_cms_private.org_board_publication_settings set editor_enabled=true where singleton');
   assert.deepEqual((await feed()).map(x=>x.title),[rich.title]);
@@ -140,6 +149,6 @@ try {
   await assert.rejects(direct(editor,editAssignment),denied);
   await op('close');
   await assert.rejects(direct(editor,editAssignment),denied);
-  assert.deepEqual(await total(),{p:4,s:3,n:8});
+  assert.deepEqual(await total(),{p:4,s:3,n:9});
   console.log('PASS scoped board publication: existing manager flow, editor OFF rollback, course/news publish on own assignment, private projection, replay, withdrawal and revoked assignment.');
 } finally { await db.close(); }
