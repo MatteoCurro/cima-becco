@@ -3,6 +3,7 @@ import { EditorialWorkspacePanels } from './EditorialWorkspacePanels';
 import { OrganizationGalleryPanel } from './OrganizationGalleryPanel';
 import { OrganizationDescriptionReview } from './OrganizationDescriptionReview';
 import { OrganizationClaimReview } from './OrganizationClaimReview';
+import { ORG_CONTACTS_ENABLED, readContacts } from '../lib/orgContactsPublication';
 import { DescriptionPublicationControls } from './DescriptionPublicationControls';
 import { adapters, differences, fieldDefinitions, getEditorialTarget, getEntry, listRevisions, pageTargets, restoreRevision, saveRevision, type EditorialContent, type Entry, type Revision, targetKey, type OrganizationKind, type Target } from '../lib/editorialCms';
 import { editorialAdminHref, editorialDossierHref, readEditorialDestination, type EditorialDestination } from '../lib/editorialNavigation';
@@ -121,7 +122,14 @@ function Editor({target,close,titleInShell}:{target:Target;close:()=>void;titleI
     if(pending||entry===undefined||(!restore&&!dirty)|| (restore&&(!entry||!chosen||!confirm)))return;
     setPending(true);setMessage('');
     try {
-      const row=restore&&chosen&&entry ? await restoreRevision(target,entry.revision_id,chosen.id) : await saveRevision(target,entry?.revision_id??null,draft);
+      const candidate={...draft};
+      if (!restore && ORG_CONTACTS_ENABLED && (['website_url','contact_phone'] as const)
+          .some(key=>(draft[key]??'')!==(entry?.content[key]??''))) {
+        const contacts=readContacts({website_url:draft.website_url?.trim()||null,contact_phone:draft.contact_phone?.trim()||null});
+        if (!contacts) throw new Error('Usa un indirizzo HTTPS valido e un telefono istituzionale con almeno 5 cifre.');
+        Object.assign(candidate,contacts);
+      }
+      const row=restore&&chosen&&entry ? await restoreRevision(target,entry.revision_id,chosen.id) : await saveRevision(target,entry?.revision_id??null,candidate);
       setEntry(row);setDraft(row.content);setChosen(null);setConfirm(false);
       const success=restore?'Ripristinata come nuova revisione.':'Revisione salvata nel CMS.';
       setMessage(success);
@@ -146,6 +154,18 @@ function Editor({target,close,titleInShell}:{target:Target;close:()=>void;titleI
       </form>
       <DescriptionPublicationControls target={target} entry={entry} dirty={dirty||pending}/>
     </>;
+  const contacts=entry===undefined ? <p role="status">Attendi l’apertura della scheda.</p> : <>
+    <p>Inserisci solo il sito e il telefono istituzionali. I campi vuoti usano i dati già presenti nell’Atlante.</p>
+    <form className="cb-editorial-catalog__form" onSubmit={event=>void commit(event)}>
+      {(['website_url','contact_phone'] as const).map(key=>{
+        const field=fieldDefinitions[key];
+        return <label key={key}>{field.label}<input type={field.control} maxLength={field.max} value={draft[key]??''}
+          disabled={pending} onChange={event=>setDraft(current=>({...current,[key]:event.target.value}))}/></label>;
+      })}
+      <button className="btn btn-accent" disabled={pending||!dirty}>Salva nuova revisione</button>
+    </form>
+    <DescriptionPublicationControls target={target} entry={entry} dirty={dirty||pending} contacts/>
+  </>;
   const history=<>
     <h4>Cronologia</h4>
     {!revisions.length&&<p>Nessuna revisione disponibile.</p>}
@@ -169,6 +189,7 @@ function Editor({target,close,titleInShell}:{target:Target;close:()=>void;titleI
   </>;
   const panels=[
     {id:'scheda',label:'Descrizione',content:details},
+    ...(ORG_CONTACTS_ENABLED?[{id:'recapiti',label:'Recapiti',content:contacts}]:[]),
     {id:'cronologia',label:'Cronologia',content:history},
     {id:'proposte',label:'Proposte',content:entry!==undefined?<OrganizationDescriptionReview
       target={target} entry={entry} busy={pending||dirty} onBusy={setPending} onAdopt={row=>{
@@ -176,7 +197,7 @@ function Editor({target,close,titleInShell}:{target:Target;close:()=>void;titleI
         void listRevisions(target).then(setRevisions).catch(()=>setMessage('Riapri la scheda per aggiornare la cronologia.'));
       }}/>:<p role="status">Attendi l’apertura della scheda.</p>},
     ...(target.kind==='gym'?[{id:'foto',label:'Foto',content:<>
-      {EDITORIAL_MEDIA_ENABLED&&(dirty||pending?<p>Salva o scarta la descrizione prima di aprire la Libreria Media.</p>:<a className="btn btn-light" href={editorialMediaHref(target.atlas_id)}>Apri foto in Libreria Media</a>)}
+      {EDITORIAL_MEDIA_ENABLED&&(dirty||pending?<p>Salva o scarta le modifiche prima di aprire la Libreria Media.</p>:<a className="btn btn-light" href={editorialMediaHref(target.atlas_id)}>Apri foto in Libreria Media</a>)}
       <OrganizationGalleryPanel atlasId={target.atlas_id}/>
     </>}]:[]),
     {id:'incarichi',label:'Riscatti e incarichi',content:<OrganizationClaimReview target={target}/>},
@@ -190,7 +211,7 @@ function Editor({target,close,titleInShell}:{target:Target;close:()=>void;titleI
       {publicHref&&!dirty&&!pending&&<a className="btn btn-light" href={publicHref}>Visualizza scheda</a>}
     </div>
     {confirmLeave&&dirty&&<div className="cb-editorial-workspace__bar" role="group" aria-label="Modifiche non salvate">
-      <p>La descrizione è cambiata. Se esci, perdi le modifiche locali.</p>
+      <p>La scheda contiene modifiche non salvate. Se esci, le perdi.</p>
       <button className="btn btn-light" type="button" onClick={()=>setConfirmLeave(false)}>Continua a modificare</button>
       <button className="btn btn-light" type="button" disabled={pending} onClick={close}>Esci senza salvare</button>
     </div>}
