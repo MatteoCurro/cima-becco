@@ -4,7 +4,7 @@ import { suggestTrailTitle } from './trailTitleEvidence';
 
 const firstBatch=[
   {slug:'tappa-si-p11',code:'P11',points:818,start:'Rifugio Duca degli Abruzzi',end:'Pietracamela',endLabel:'general-area'},
-  {slug:'tappa-si-b04',code:'B04',points:742,start:'Rifugio Lagazuoi',end:'Albergo Rifugio Ospitale',endLabel:'public-poi'},
+  {slug:'tappa-si-b04',code:'B04',points:742,start:'Rifugio Lagazuoi',end:'Rifugio Ospitale',endLabel:'public-poi'},
 ] as const;
 const official=(code:string)=>'https://sentieroitalia.cai.it/track/si-'+code.toLowerCase()+'/';
 const track=(slug:string)=>'/data/trekking-tracks/sentiero-italia/'+slug+'.json';
