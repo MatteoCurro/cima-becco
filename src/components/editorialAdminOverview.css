@@ -1,0 +1,7 @@
+.cb-admin-overview__stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:var(--cb-space-3,12px);margin-block:1rem}
+.cb-admin-overview__stats>div,.cb-admin-overview__list>li{min-width:0;padding:var(--cb-space-3,12px);border:1px solid var(--cbv1-line);background:var(--soft)}
+.cb-admin-overview__stats dt{font-weight:750}
+.cb-admin-overview__stats dd{font:800 clamp(1.7rem,5vw,2.4rem)/1.15 var(--cbv1-font-display);margin:.35rem 0}
+.cb-admin-overview__list{display:grid;gap:var(--cb-space-3,12px);margin-block:1rem;padding:0;list-style:none}
+.cb-admin-overview__list>li{display:grid;gap:.45rem;justify-items:start;overflow-wrap:anywhere}
+.cb-admin-overview__account{font-size:.77rem;word-break:break-all}
