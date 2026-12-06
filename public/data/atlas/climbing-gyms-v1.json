@@ -2273,13 +2273,17 @@
         "https://www.salewa-cube.com/it/headquarter/arrampicare",
         "https://www.salewa-cube.com/it/headquarter/come-arrivare",
         "https://www.bolzano-bozen.it/it/bolzano-bozen-card/bonus-partner.html",
-        "https://www.salewa-cube.com/it/headquarter"
+        "https://www.salewa-cube.com/it/headquarter",
+        "https://www.salewa-cube.com/it/headquarter/tickets",
+        "https://www.salewa-cube.com/it/headquarter/arrampicare/challenge-area",
+        "https://www.salewa-cube.com/it/headquarter/arrampicare/boulder-area",
+        "https://www.salewa-cube.com/it/headquarter/corsi"
       ],
       "disciplines": [
         "lead",
         "boulder"
       ],
-      "description": "Salewa Cube Bolzano Sud, in via Waltraud Gebert Deeg, ha pareti fino a 19 metri. In questa sede si praticano lead e boulder, con arrampicata al coperto e all’aperto.",
+      "description": "A Bolzano Sud, in via Waltraud Gebert Deeg, il Salewa Cube ha aree lead e boulder al coperto e una parete esterna. Nella Challenge Area le pareti arrivano a 19 metri; la zona boulder indoor ha pareti di 3,5 metri su 200 m² di superficie arrampicabile. La struttura propone corsi di arrampicata sportiva e tecniche di assicurazione.",
       "verifiedOn": "2026-12-03",
       "openingHours": {
         "timezone": "Europe/Rome",
@@ -2350,6 +2354,144 @@
             ]
           }
         ]
+      },
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-06",
+        "source": "https://www.salewa-cube.com/it/headquarter/tickets",
+        "options": [
+          {
+            "type": "single",
+            "label": "Giornaliero adulti",
+            "amountCents": 1500
+          },
+          {
+            "type": "reduced",
+            "label": "Giornaliero adulti soci",
+            "amountCents": 1200,
+            "notes": "Tariffa per soci AVS, CAI o FASI."
+          },
+          {
+            "type": "student",
+            "label": "Giornaliero alunni e studenti",
+            "amountCents": 1000
+          },
+          {
+            "type": "child",
+            "label": "Giornaliero under 14",
+            "amountCents": 900
+          },
+          {
+            "type": "child",
+            "label": "Fino a 5 anni",
+            "amountCents": 0
+          },
+          {
+            "type": "family",
+            "label": "Biglietto famiglia",
+            "amountCents": 4200
+          },
+          {
+            "type": "family",
+            "label": "Biglietto famiglia soci",
+            "amountCents": 3800,
+            "notes": "Tariffa per soci AVS, CAI o FASI."
+          },
+          {
+            "type": "multi-entry",
+            "label": "11 ingressi adulti",
+            "amountCents": 15000
+          },
+          {
+            "type": "multi-entry",
+            "label": "11 ingressi adulti soci",
+            "amountCents": 12000,
+            "notes": "Tariffa per soci AVS, CAI o FASI."
+          },
+          {
+            "type": "multi-entry",
+            "label": "11 ingressi under 18 o studenti",
+            "amountCents": 10000
+          },
+          {
+            "type": "multi-entry",
+            "label": "11 ingressi under 14",
+            "amountCents": 9000
+          },
+          {
+            "type": "multi-entry",
+            "label": "Carnet da 20 ore",
+            "amountCents": 10000
+          },
+          {
+            "type": "subscription",
+            "label": "3 mesi adulti",
+            "amountCents": 20000
+          },
+          {
+            "type": "subscription",
+            "label": "3 mesi adulti soci",
+            "amountCents": 18000,
+            "notes": "Tariffa per soci AVS, CAI o FASI."
+          },
+          {
+            "type": "subscription",
+            "label": "3 mesi under 14",
+            "amountCents": 15000
+          },
+          {
+            "type": "subscription",
+            "label": "3 mesi combinato adulti",
+            "amountCents": 24000,
+            "notes": "Valido per le sedi Bolzano Sud e WaltherPark."
+          },
+          {
+            "type": "subscription",
+            "label": "3 mesi combinato adulti soci",
+            "amountCents": 21000,
+            "notes": "Valido per le sedi Bolzano Sud e WaltherPark. Tariffa per soci AVS, CAI o FASI."
+          },
+          {
+            "type": "subscription",
+            "label": "3 mesi combinato under 14",
+            "amountCents": 19000,
+            "notes": "Valido per le sedi Bolzano Sud e WaltherPark."
+          },
+          {
+            "type": "subscription",
+            "label": "6 mesi adulti",
+            "amountCents": 38000
+          },
+          {
+            "type": "subscription",
+            "label": "6 mesi adulti soci",
+            "amountCents": 34000,
+            "notes": "Tariffa per soci AVS, CAI o FASI."
+          },
+          {
+            "type": "subscription",
+            "label": "6 mesi under 14",
+            "amountCents": 28000
+          },
+          {
+            "type": "subscription",
+            "label": "6 mesi combinato adulti",
+            "amountCents": 44000,
+            "notes": "Valido per le sedi Bolzano Sud e WaltherPark."
+          },
+          {
+            "type": "subscription",
+            "label": "6 mesi combinato adulti soci",
+            "amountCents": 38000,
+            "notes": "Valido per le sedi Bolzano Sud e WaltherPark. Tariffa per soci AVS, CAI o FASI."
+          },
+          {
+            "type": "subscription",
+            "label": "6 mesi combinato under 14",
+            "amountCents": 35000,
+            "notes": "Valido per le sedi Bolzano Sud e WaltherPark."
+          }
+        ]
       }
     },
     {
@@ -2411,12 +2553,13 @@
       "sources": [
         "https://www.salewa-cube.com/it/waltherpark/come-arrivare",
         "https://www.salewa-cube.com/it/waltherpark/corsi",
-        "https://www.salewa-cube.com/it/waltherpark"
+        "https://www.salewa-cube.com/it/waltherpark",
+        "https://www.salewa-cube.com/it/waltherpark/tickets"
       ],
       "disciplines": [
         "boulder"
       ],
-      "description": "La sala Salewa Cube del WaltherPark è dedicata al boulder. Si trova in piazza Alto Adige, di fronte alla stazione di Bolzano, e propone anche corsi.",
+      "description": "La sede Salewa Cube del WaltherPark, in piazza Alto Adige davanti alla stazione di Bolzano, è dedicata al boulder indoor. La sala è climatizzata e propone corsi; gli abbonamenti combinati danno accesso anche alla sede di Bolzano Sud.",
       "verifiedOn": "2026-12-03",
       "openingHours": {
         "timezone": "Europe/Rome",
@@ -2487,6 +2630,144 @@
             ]
           }
         ]
+      },
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-06",
+        "source": "https://www.salewa-cube.com/it/waltherpark/tickets",
+        "options": [
+          {
+            "type": "single",
+            "label": "Giornaliero adulti",
+            "amountCents": 1600
+          },
+          {
+            "type": "reduced",
+            "label": "Giornaliero adulti soci",
+            "amountCents": 1400,
+            "notes": "Tariffa per soci AVS, CAI o FASI."
+          },
+          {
+            "type": "student",
+            "label": "Giornaliero alunni e studenti",
+            "amountCents": 1000
+          },
+          {
+            "type": "child",
+            "label": "Giornaliero under 14",
+            "amountCents": 900
+          },
+          {
+            "type": "child",
+            "label": "Fino a 5 anni",
+            "amountCents": 0
+          },
+          {
+            "type": "family",
+            "label": "Biglietto famiglia",
+            "amountCents": 4200
+          },
+          {
+            "type": "family",
+            "label": "Biglietto famiglia soci",
+            "amountCents": 3500,
+            "notes": "Tariffa per soci AVS, CAI o FASI."
+          },
+          {
+            "type": "multi-entry",
+            "label": "11 ingressi adulti",
+            "amountCents": 16000
+          },
+          {
+            "type": "multi-entry",
+            "label": "11 ingressi adulti soci",
+            "amountCents": 14000,
+            "notes": "Tariffa per soci AVS, CAI o FASI."
+          },
+          {
+            "type": "multi-entry",
+            "label": "11 ingressi under 18 o studenti",
+            "amountCents": 10000
+          },
+          {
+            "type": "multi-entry",
+            "label": "11 ingressi under 14",
+            "amountCents": 9000
+          },
+          {
+            "type": "multi-entry",
+            "label": "Carnet da 20 ore",
+            "amountCents": 11000
+          },
+          {
+            "type": "subscription",
+            "label": "3 mesi adulti",
+            "amountCents": 20000
+          },
+          {
+            "type": "subscription",
+            "label": "3 mesi adulti soci",
+            "amountCents": 18000,
+            "notes": "Tariffa per soci AVS, CAI o FASI."
+          },
+          {
+            "type": "subscription",
+            "label": "3 mesi under 14",
+            "amountCents": 15000
+          },
+          {
+            "type": "subscription",
+            "label": "3 mesi combinato adulti",
+            "amountCents": 24000,
+            "notes": "Valido per le sedi Bolzano Sud e WaltherPark."
+          },
+          {
+            "type": "subscription",
+            "label": "3 mesi combinato adulti soci",
+            "amountCents": 21000,
+            "notes": "Valido per le sedi Bolzano Sud e WaltherPark. Tariffa per soci AVS, CAI o FASI."
+          },
+          {
+            "type": "subscription",
+            "label": "3 mesi combinato under 14",
+            "amountCents": 19000,
+            "notes": "Valido per le sedi Bolzano Sud e WaltherPark."
+          },
+          {
+            "type": "subscription",
+            "label": "6 mesi adulti",
+            "amountCents": 38000
+          },
+          {
+            "type": "subscription",
+            "label": "6 mesi adulti soci",
+            "amountCents": 34000,
+            "notes": "Tariffa per soci AVS, CAI o FASI."
+          },
+          {
+            "type": "subscription",
+            "label": "6 mesi under 14",
+            "amountCents": 28000
+          },
+          {
+            "type": "subscription",
+            "label": "6 mesi combinato adulti",
+            "amountCents": 44000,
+            "notes": "Valido per le sedi Bolzano Sud e WaltherPark."
+          },
+          {
+            "type": "subscription",
+            "label": "6 mesi combinato adulti soci",
+            "amountCents": 38000,
+            "notes": "Valido per le sedi Bolzano Sud e WaltherPark. Tariffa per soci AVS, CAI o FASI."
+          },
+          {
+            "type": "subscription",
+            "label": "6 mesi combinato under 14",
+            "amountCents": 35000,
+            "notes": "Valido per le sedi Bolzano Sud e WaltherPark."
+          }
+        ]
       }
     },
     {
@@ -2547,14 +2828,15 @@
       "email": "info.varese@salewa-cube.com",
       "sources": [
         "https://www.salewa-cube.com/it/varese",
-        "https://www.salewa-cube.com/it/varese/corsi"
+        "https://www.salewa-cube.com/it/varese/corsi",
+        "https://www.salewa-cube.com/it/varese/tickets"
       ],
       "disciplines": [
         "boulder",
         "lead",
         "speed"
       ],
-      "description": "Salewa Cube Varese si trova in via Pergine, nel quartiere San Fermo. Offre lead e boulder al coperto e una parete speed all’esterno.",
+      "description": "Nel quartiere San Fermo di Varese, il Salewa Cube ha zone lead e boulder al coperto e una parete speed all’esterno. Il centro indica 132 linee, dal 3a all’8a, e offre corsi di gruppo e lezioni individuali, sia per chi inizia sia per chi già arrampica.",
       "verifiedOn": "2026-12-03",
       "openingHours": {
         "timezone": "Europe/Rome",
@@ -2623,6 +2905,81 @@
                 "closes": "19:00"
               }
             ]
+          }
+        ]
+      },
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-06",
+        "source": "https://www.salewa-cube.com/it/varese/tickets",
+        "options": [
+          {
+            "type": "single",
+            "label": "Ingresso singolo",
+            "amountCents": 1400
+          },
+          {
+            "type": "reduced",
+            "label": "Ingresso ridotto",
+            "amountCents": 1200
+          },
+          {
+            "type": "multi-entry",
+            "label": "10 ingressi",
+            "amountCents": 12000
+          },
+          {
+            "type": "multi-entry",
+            "label": "10 ingressi ridotti",
+            "amountCents": 10000,
+            "notes": "Validità: un anno."
+          },
+          {
+            "type": "subscription",
+            "label": "Mensile intero",
+            "amountCents": 9000
+          },
+          {
+            "type": "subscription",
+            "label": "Mensile ridotto",
+            "amountCents": 7000
+          },
+          {
+            "type": "subscription",
+            "label": "Trimestrale intero",
+            "amountCents": 24000
+          },
+          {
+            "type": "subscription",
+            "label": "Trimestrale ridotto",
+            "amountCents": 18000
+          },
+          {
+            "type": "subscription",
+            "label": "Annuale ridotto",
+            "amountCents": 53000
+          },
+          {
+            "type": "subscription",
+            "label": "Trimestrale soci CAI",
+            "amountCents": 21000
+          },
+          {
+            "type": "subscription",
+            "label": "Annuale soci CAI",
+            "amountCents": 58000
+          },
+          {
+            "type": "first-visit",
+            "label": "Prova bambini del sabato",
+            "amountCents": 0,
+            "notes": "Promozione del sabato, non un ingresso ordinario."
+          },
+          {
+            "type": "family",
+            "label": "Pacchetto famiglia del sabato",
+            "amountCents": 2000,
+            "notes": "Per uno o due genitori con bambini."
           }
         ]
       }
