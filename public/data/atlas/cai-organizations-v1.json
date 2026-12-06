@@ -1,6 +1,6 @@
 {
   "schemaVersion": "cai-organizations-g1-g2-v1",
-  "generatedAt": "2026-12-05T15:52:02+00:00",
+  "generatedAt": "2026-12-06T15:53:30+00:00",
   "releaseChannel": "CAI_ORGANIZATIONS_G1_G2",
   "isPublished": true,
   "releaseAudit": {
@@ -15,9 +15,9 @@
     "existingG2ContentPreserved": true,
     "unverifiedFacilityRelationsExcluded": true,
     "nationalDirectoryIsNotFullyPublished": true,
-    "sourceVerifiedFeedsIncluded": 27,
-    "newOfficialFeedArticlesAdded": 1,
-    "officialFeedArticlesEverAdded": 4,
+    "sourceVerifiedFeedsIncluded": 28,
+    "newOfficialFeedArticlesAdded": 2,
+    "officialFeedArticlesEverAdded": 6,
     "feedItemsRemainAnnouncementsNotCalendarEvents": true
   },
   "entities": [
@@ -12829,6 +12829,23 @@
       ],
       "boardItems": [
         {
+          "id": "board:org:cai:sezione:9220010:68641ddb9534d98f3a39dce0",
+          "organizerOrganizationId": "org:cai:sezione:9220010",
+          "category": "news",
+          "title": "GLI AUGURI DEL CAI – Concerto e voce recitante di Natalia Ratti – ingresso libero",
+          "sourceUrl": "https://organizzazione.cai.it/sez-bassano-del-grappa/2026/12/gli-auguri-del-cai/",
+          "publishedAt": "2026-12-05T20:37:10+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-12-06T15:50:54+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null,
+          "sourceMethod": "official_feed_metadata"
+        },
+        {
           "id": "board:org:cai:sezione:9220010:b61bacae3aa99991418a301e",
           "organizerOrganizationId": "org:cai:sezione:9220010",
           "category": "news",
@@ -13632,6 +13649,23 @@
         }
       ],
       "boardItems": [
+        {
+          "id": "board:org:cai:sezione:9220021:163da35376332938a7367f96",
+          "organizerOrganizationId": "org:cai:sezione:9220021",
+          "category": "news",
+          "title": "Rassegna Corale “I Suoni del Natale”",
+          "sourceUrl": "https://www.caimestre.it/rassegna-corale-i-suoni-del-natale/",
+          "publishedAt": "2026-12-05T18:50:12+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-12-06T15:51:01+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null,
+          "sourceMethod": "official_feed_metadata"
+        },
         {
           "id": "board:org:cai:sezione:9220021:d0f2b4c1b444cd156eaa7c40",
           "organizerOrganizationId": "org:cai:sezione:9220021",
