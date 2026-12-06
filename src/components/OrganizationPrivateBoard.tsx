@@ -221,6 +221,9 @@ function BoardEditor({kind,atlasId,managerAssignment,venueName,publicHref}:Works
       {editing&&<h4>{form.postType==='course'?'Modifica corso':'Modifica notizia'}</h4>}
       {directCourse&&<h4>Nuovo corso</h4>}
       {directNews&&<h4>Nuova notizia</h4>}
+      {editing&&!stale&&!retry&&<OrganizationBoardPublicationControls kind={kind} atlasId={atlasId}
+        assignment={assignment} id={editing.id} revision={editing.revision}
+        disabled={busy||!!richProblem||JSON.stringify(form)!==JSON.stringify(editing.form)} onPending={setPublicationPending}/>}
       <fieldset disabled={busy||retry||publicationPending}>
         {!direct&&!editing&&<label>Contenuto<select disabled={!!editing||!!form.bodyV1} value={form.postType} onChange={event=>change('postType',event.target.value as BoardForm['postType'])}>
           <option value="news">Notizia</option><option value="course">Corso</option>
@@ -308,8 +311,5 @@ function BoardEditor({kind,atlasId,managerAssignment,venueName,publicHref}:Works
       </div>
       {editing&&!directPilot&&!stale&&!retry&&<small>Segnare pronta la versione non invia né pubblica nulla.</small>}
     </form>}
-    {opened&&editing&&!stale&&!retry&&<OrganizationBoardPublicationControls kind={kind} atlasId={atlasId}
-      assignment={assignment} id={editing.id} revision={editing.revision}
-      disabled={busy||!!richProblem||JSON.stringify(form)!==JSON.stringify(editing.form)} onPending={setPublicationPending}/>}
   </section>;
 }
