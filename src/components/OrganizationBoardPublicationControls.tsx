@@ -76,7 +76,10 @@ function ScopedPublication({kind,atlasId,assignment,id,revision,disabled,onPendi
   if(!state?.enabled&&!message&&!busy)return null;
   const canAct=!disabled&&!busy&&state?.draftRevision===revision;
   return <section className="cb-private-board__publication" aria-label="Pubblicazione della bacheca" aria-busy={busy}>
-    {state?.enabled&&state.publishedRevision!==null&&<p>Nel dossier è pubblicata la versione {state.publishedRevision}. Le modifiche private non la cambiano.</p>}
+    <h4>Pubblicazione</h4>
+    {state?.enabled&&(state.publishedRevision===null
+      ? <p>Questo contenuto non è ancora visibile sulla scheda.</p>
+      : <p>La versione pubblicata è visibile sulla scheda. Salvare una bozza non aggiorna la versione pubblica.</p>)}
     {busy&&<p role="status">Controllo della pubblicazione…</p>}
     {message&&<p role={message.status}>{message.text}</p>}
     {confirmation&&state?.enabled ? <div role="group" aria-label={confirmation==='publish'?'Conferma pubblicazione':'Conferma ritiro'}>
