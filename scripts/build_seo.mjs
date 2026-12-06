@@ -1354,11 +1354,12 @@ for (const place of alpinePlaces) {
       <p class="sub">Dati e immagini con provenienza conservata nel <a href="${SITE}/fonti-e-crediti/">registro centralizzato delle fonti e dei crediti</a>.</p>`,
   });
   if(isHut)writePlaceAlias(place);
-  // A documented casera was previously published as an alpine hut on OSM.
-  // Preserve BOTH old /rifugi/ URLs as noindex, canonical redirect aliases.
-  if(place.kind==='bivacco' && place.classificationEvidence?.previousKind==='rifugio') {
+  // Keep the old category's human-readable and OSM URLs for audited moves.
+  const previousKind=place.classificationEvidence?.previousKind;
+  if((place.kind==='bivacco' && previousKind==='rifugio') ||
+    (place.kind==='rifugio' && previousKind==='bivacco' && place.slug==='osm-w-199506056')) {
     const target=SITE+canonicalPath;
-    const former={...place,kind:'rifugio'};
+    const former={...place,kind:previousKind};
     const oldPaths=new Set([atlasLegacyPath(former),atlasCanonicalPath(former)]);
     for(const oldPath of oldPaths) {
       const file=join(DIST,oldPath.slice(1),'index.html');
