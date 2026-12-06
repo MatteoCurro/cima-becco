@@ -8,6 +8,8 @@ export type TrailTitleEvidence={
   audience:'atlas'|'community';
   original?:{value:string;kind:'official'|'manual'|'imported'};
   geometry?:TitleGeometry;
+  /** Optional independently documented shape. It can stop a proposal, never create one. */
+  documentedShape?:{value:'line'|'loop'|'return';sourceId:string};
   /** Caller passes only final, privacy-trimmed geometry for a Community suggestion. */
   shareableGeometry?:boolean;
   places?:ReadonlyArray<Place>;
@@ -82,7 +84,9 @@ export function suggestTrailTitle(evidence:TrailTitleEvidence) {
   const ref=audience==='atlas'?simpleRef(evidence.ref):null;
   const aliases=[...new Map([...names,ref].filter((s):s is string=>Boolean(s)).map(s=>[folded(s),s])).values()];
   if(title&&(original?.kind==='manual'||original?.kind==='official'||!generic.test(title)))return {title:original!.value,kind:'preserved' as const,aliases};
-  const shape=usable?trailTitleShape(evidence.geometry):'uncertain';
+  const inferred=usable?trailTitleShape(evidence.geometry):'uncertain';
+  const declared=audience==='atlas'&&evidence.documentedShape?.sourceId.trim()?evidence.documentedShape.value:undefined;
+  const shape=declared&&declared!==inferred?'uncertain':inferred;
   const [start,end,via,turnaround,area]=names;
   const distinct=(a:string,b:string)=>folded(a)!==folded(b);
   // Only accept the trusted role supplied by the catalogue or a user-selected

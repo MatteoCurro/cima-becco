@@ -7,3 +7,19 @@ Nessuna rinomina o modifica a URL, sitemap o dati live. Il fallback editoriale o
 - Da/a, anello e ritorno sono emessi solo con i toponimi necessari del ruolo esplicito, non con un rifugio vicino. Se due identità competono, resta il segnavia o una dicitura neutra con zona documentata; alias non duplicati per accenti. Non si aggiunge «facile» dalla forma o dal tag di impegno.
 - Per Community, solo geometria finale esplicitamente ammessa a condivisione e toponimi generali o luoghi pubblici scelti dall'utente. Nessun geocoder, dato privato o coordinata nel titolo. Il helper non autorizza la pubblicazione.
 - Il calcolo riusa il matcher geometrico esistente, con la stessa firma compatibile già provata in #374. In test: P11 reale dal catalogo CAI con proposta «Da Rifugio Duca degli Abruzzi a Pietracamela» soltanto a titolo di verifica; anello/A–R/lollipop su fixture sintetiche, nomi preservati, gap, omonimia e privacy. Nessuna promozione dei segmenti in quota. Prossimo gate: confrontare più geometrie reali di anello e ritorno prima di collegare titoli o filtri pubblici.
+
+## Audit su 8 GPX pubblicati dalle rispettive fonti · 6 dicembre
+
+Tracce lette in locale solo per misurare, senza commettere file, coordinate o testi. La fonte di forma è indipendente dal calcolo. Quando contraddice la geometria, il nuovo veto restituisce un titolo neutro: non usa la dichiarazione per far diventare una traccia incompleta un anello.
+
+| Formato dichiarato / campione | Esito geometrico | Suggerimento dopo il controllo |
+| --- | --- | --- |
+| [Giro del Lago di Ledro](https://www.gardatrentino.it/it/activity/giro-del-lago-di-ledro_8175), anello | Anello, 9.467 m; chiusura 25 m, salto massimo 48 m | Anello |
+| [Rifugio San Pietro](https://www.gardatrentino.it/it/activity/trekking-al-rifugio-san-pietro_8482), andata e ritorno | Andata e ritorno, 7.542 m; chiusura 0 m, salto massimo 44 m | Andata e ritorno |
+| Corno Grande, anello secondo l’autore della traccia | Ritorno prevalente sulla stessa geometria | Neutro: discordanza, non promozione |
+| Fonte Vetica, andata e ritorno secondo l’autore | Estremi distanti 82 m, rilevato aperto | Neutro: discordanza, non promozione |
+| Cento Cascate, Madonna Fore in anello, Pietracamela e San Giuliano diretto | Neutro per sospetti salti di 2.233 m, 256 m, 308 m e 346 m rispettivamente | Neutro: nessun raccordo inventato |
+
+I sei casi abruzzesi sono [GPX di AbruzzoParchi](https://www.abruzzoparchi.it/gpxsentieri/?lang=it), letti come esempi pubblicati dai loro registratori, non come prova di apertura o difficoltà attuale. Soltanto due su otto superano il controllo: è una selezione deliberata di casi difficili, non stima della copertura italiana. A metà lotto si mantiene la soglia conservativa: meglio un suggerimento neutro che battezzare falsi anelli.
+
+Prova ripetibile: scaricare dai rispettivi riferimenti pubblici, denominare i GPX come nella fixture e impostare `CB_TRAIL_SHAPE_SAMPLES=/percorso/isolato npx vitest run src/lib/trailTitleRealProof.test.ts`; nessuna chiamata di rete nel test. 8 prove sui dati reali, 25 prove di regressione mirate includendo la nuova discordanza. Digest dei GPX Garda al controllo: Ledro `faa4aa0a07368fe76cc498238d3103c0cc5b0259fc7d58ab97710d4931cab41e`; San Pietro `f770b800e6ed593f3e753bda13fc891a5974844314be8f8cec6245dec7971eea`. La prova con nomi generici di fixture isola la forma, non riconcilia né pubblica accessi. Prossimo gate: connettere i ruoli documentati al suggerimento nelle schede, poi controllare ricerca con vecchi nomi e segnavia senza cambiare URL.

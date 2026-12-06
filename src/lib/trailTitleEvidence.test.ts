@@ -39,6 +39,16 @@ describe('suggestions do not promote inferred starts, geometry or private points
     expect(suggestTrailTitle({...sample,geometry:shape(A,B,C,B,A)}).kind).toBe('neutral');
   });
 
+  it('uses the documented shape as a veto, never to promote incomplete geometry',()=>{
+    const choices=[place('Passo Giau','start'),place('Rifugio Averau','turnaround')];
+    const loop={value:'loop' as const,sourceId:'official:loop'};
+    const ar={value:'return' as const,sourceId:'official:return'};
+    const closed=shape(A,B,C,B,A);
+    expect(suggestTrailTitle({...sample,places:choices,geometry:closed,documentedShape:loop}).kind).toBe('neutral');
+    expect(suggestTrailTitle({...sample,places:choices,geometry:closed,documentedShape:ar}).kind).toBe('return');
+    expect(suggestTrailTitle({...sample,geometry:{...closed,scope:'partial'},documentedShape:loop}).kind).toBe('neutral');
+  });
+
   it('does not call ambiguous loops, gaps, low accuracy or cropped parts complete',()=>{
     const e:P=[13.564,42.442],f:P=[13.559,42.445],g:P=[13.564,42.445];
     const raw=shape(A,B,e,g,f,B,A);
