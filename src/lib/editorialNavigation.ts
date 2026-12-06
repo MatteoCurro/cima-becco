@@ -1,6 +1,13 @@
 import { canonicalClaimScope, type ClaimScope } from './organizationClaimRequest';
 import { type Target } from './editorialCms';
 
+import {canonicalShelterEditorialScope,isShelterEditorialKind,type ShelterEditorialScope} from './shelterEditorial';
+
+export type EditorialScope=ClaimScope|ShelterEditorialScope;
+export function canonicalEditorialScope(scope:EditorialScope){
+  return isShelterEditorialKind(scope.kind)?canonicalShelterEditorialScope(scope.kind,scope.atlasId):canonicalClaimScope(scope as ClaimScope);
+}
+
 const BASE = import.meta.env.BASE_URL;
 export type EditorialDestination =
   | {mode:'catalog'} | {mode:'invalid'}
@@ -15,16 +22,24 @@ export function readEditorialDestination(search: string): EditorialDestination {
   return canonicalClaimScope(scope) ? {mode:'target',scope} : {mode:'invalid'};
 }
 
-export function editorialAdminHref(scope?:ClaimScope):string {
+export type AtlasEditorialDestination = EditorialDestination | {mode:'target';scope:ShelterEditorialScope};
+export function readAtlasEditorialDestination(search:string):AtlasEditorialDestination {
+  const params=new URLSearchParams(search), kinds=params.getAll('tipo'),ids=params.getAll('scheda');
+  if(kinds.length===1&&ids.length===1&&canonicalShelterEditorialScope(kinds[0],ids[0]))
+    return {mode:'target',scope:{kind:kinds[0],atlasId:ids[0]}};
+  return readEditorialDestination(search);
+}
+
+export function editorialAdminHref(scope?:EditorialScope):string {
   const path=BASE+'amministrazione/';
   return scope ? path+'?'+new URLSearchParams({tipo:scope.kind,scheda:scope.atlasId}) : path;
 }
 
 /** Only an active canonical registry row may supply the public slug, never the URL input. */
 export function editorialDossierHref(target:Target):string|null {
-  if(!target.active||!canonicalClaimScope({kind:target.kind,atlasId:target.atlas_id})||
+  if(!target.active||!canonicalEditorialScope({kind:target.kind,atlasId:target.atlas_id})||
      !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(target.slug)||target.slug.length>160) return null;
-  return BASE+(target.kind==='gym'?'palestre/':'sezioni-cai/')+target.slug+'/';
+  return BASE+(target.kind==='gym'?'palestre/':target.kind==='cai'?'sezioni-cai/':target.kind==='refuge'?'rifugi/':'bivacchi/')+target.slug+'/';
 }
 
 export const DOSSIER_MANAGEMENT_ENABLED=import.meta.env.VITE_ORG_DOSSIER_MANAGEMENT_ENABLED==='true';
