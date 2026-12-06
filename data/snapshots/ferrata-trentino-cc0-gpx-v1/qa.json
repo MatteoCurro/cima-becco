@@ -106,5 +106,41 @@
     "thirdPartyApproachOrReturnInferred": false,
     "sourceDateIsNotCurrentOpenStatus": true,
     "gpxSha256": "97fc6e2d68831cb7ce04ccae1cb5562062b673326f5a0842fc7952fb087920d6"
+  },
+  {
+    "asset": "via-ferrata-del-canalone-rifugio-treviso-e01.gpx",
+    "targetId": "cb-ferrata-vf-0115",
+    "registryCode": "E01",
+    "pointCount": 24,
+    "segmentCount": 1,
+    "mapped2dM": 436,
+    "largestVertexStepM": 32,
+    "tourPointToNearestVertexM": null,
+    "geometryRole": "provincial_named_ferrata_alignment",
+    "sourceAccuracyM": 50,
+    "isGpsRecording": false,
+    "isPublished": false,
+    "routingAllowed": false,
+    "thirdPartyApproachOrReturnInferred": false,
+    "sourceDateIsNotCurrentOpenStatus": true,
+    "gpxSha256": "fe77d31177d3b3d1c68f27dafbc81022ad7eca76ce3fee335bd5a07f6db2e9da"
+  },
+  {
+    "asset": "sentiero-attrezzato-dino-buzzati-cimerlo-e747.gpx",
+    "targetId": "cb-ferrata-vf-0114",
+    "registryCode": "E747",
+    "pointCount": 241,
+    "segmentCount": 1,
+    "mapped2dM": 2417,
+    "largestVertexStepM": 40,
+    "tourPointToNearestVertexM": null,
+    "geometryRole": "provincial_named_ferrata_alignment",
+    "sourceAccuracyM": 50,
+    "isGpsRecording": false,
+    "isPublished": false,
+    "routingAllowed": false,
+    "thirdPartyApproachOrReturnInferred": false,
+    "sourceDateIsNotCurrentOpenStatus": true,
+    "gpxSha256": "a6ed2f5071db326556c17ba9d4dc2c007aa7e4b75c8c17cfb1a87c7297c2fc7e"
   }
 ]

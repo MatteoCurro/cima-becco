@@ -3,7 +3,11 @@ import {loadAlpinePlaces,type AlpinePlace} from './alpinePlaces';
 import {supabase,SUPABASE_CONFIGURED} from './api';
 import {canonicalAtlasSlug} from './placePermalinks';
 
-export const SHELTER_EDITORIAL = import.meta.env.VITE_ATLAS_SHELTER_EDITORIAL_ENABLED==='true';
+import pilotRelease from '../data/atlasShelterEditorialPilotRelease.json';
+
+export const SHELTER_EDITORIAL = import.meta.env.DEV
+  ? import.meta.env.VITE_ATLAS_SHELTER_EDITORIAL_ENABLED==='true'
+  : pilotRelease.version===1&&pilotRelease.enabled===true;
 export type ShelterEditorialKind='refuge'|'bivouac';
 export type ShelterEditorialScope={kind:ShelterEditorialKind;atlasId:string};
 const pilot=[{kind:'refuge',atlasId:'osm:way:200336118'},{kind:'bivouac',atlasId:'osm:way:199054410'}] as const;

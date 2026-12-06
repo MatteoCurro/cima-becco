@@ -17,3 +17,13 @@
 .cb-private-board__publication [role="group"] p { flex: 1 0 100%; }
 
 .cb-private-board__actions--create{margin-block:1rem}
+
+/* On a phone, the saved content is the first thing after the compact action row. */
+.cb-private-board form { scroll-margin-block-start: 1rem; }
+.cb-private-board form:focus { outline: none; }
+.cb-private-board form > h4 { margin: 0; }
+.cb-private-board__status { margin: 0; font-size: .9rem; }
+.cb-private-board .cb-private-board__actions--editor { margin: 0; gap: .4rem; }
+@media (max-width: 640px) {
+  .cb-private-board .cb-private-board__actions--editor .btn { padding-inline: .65rem; }
+}
