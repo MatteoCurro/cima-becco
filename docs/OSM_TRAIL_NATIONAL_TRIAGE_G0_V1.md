@@ -40,3 +40,38 @@ Snapshot effettivamente servito dal dominio: `2026-12-06T12:02:54Z` (SHA-256 del
 | Assenti dallo snapshot G0 del 29/11 usato per l’audit | **18.750** |
 
 Gli assenti **non sono tracce sbagliate né da eliminare**: indicano solo un limite del confronto fra i due snapshot e vanno riconciliati con una fonte più adatta prima di agire. I 20.657 non autorizzano una promozione in massa: la continuità del grafo non certifica origine, destinazione, percorso ufficiale o stato sul terreno. Prossimo passo: tabella territoriale e selezione del primo lotto con fonte indipendente, titoli e URL preservati. Nessun aggiornamento al dominio.
+
+## Risultato per regione: topologia dei membri, non copertura editoriale
+
+Eseguito sull’archivio G0 del 29/11 e sui confini ISTAT 2026 generalizzati. Stessi due SHA-256 già documentati e verificati; [metodo e fonte dei confini](OSM_TRAIL_REGIONAL_COVERAGE_G0_V1.md). Sono stati riusati l’intersezione a lunghezza positiva e l’ID di relazione; né centro dello shard né contatto puntuale bastano. La colonna «candidate continue» riguarda lo stato della relazione **intera**, non implica che tutti i suoi membri siano nella regione.
+
+| Regione | Relazioni intersecanti | Candidate continue | Altri esiti |
+| --- | ---: | ---: | ---: |
+| Piemonte | 6021 | 5648 | 373 |
+| Valle d'Aosta/Vallée d'Aoste | 1210 | 1073 | 137 |
+| Lombardia | 4876 | 3797 | 1079 |
+| Trentino-Alto Adige/Südtirol | 5779 | 4431 | 1348 |
+| Veneto | 1945 | 1446 | 499 |
+| Friuli-Venezia Giulia | 1252 | 1052 | 200 |
+| Liguria | 1905 | 1616 | 289 |
+| Emilia-Romagna | 2620 | 2142 | 478 |
+| Toscana | 3548 | 2762 | 786 |
+| Umbria | 750 | 646 | 104 |
+| Marche | 915 | 784 | 131 |
+| Lazio | 1302 | 1097 | 205 |
+| Abruzzo | 1057 | 900 | 157 |
+| Molise | 124 | 90 | 34 |
+| Campania | 712 | 543 | 169 |
+| Puglia | 239 | 180 | 59 |
+| Basilicata | 211 | 183 | 28 |
+| Calabria | 358 | 317 | 41 |
+| Sicilia | 857 | 736 | 121 |
+| Sardegna | 616 | 528 | 88 |
+
+**34.884** ID distinti intersecano almeno una delle 20 regioni, **1.362** ne intersecano più di una. **849** restano fuori dai confini o non assegnabili con geometria utile: non attribuire loro una regione per inferenza. Non sommare le righe come totale Italia. Questa tabella usa la fonte nazionale; non è il sottoinsieme dei 22.968 riscontri live ripartito per regione.
+
+```sh
+python3 scripts/audit_trail_region_topology_triage_v1.py italy.sqlite build/triage.json Reg01012026_g/Reg01012026_g_WGS84.shp build/region-triage.json
+```
+
+Per il primo lotto di produzione confrontare i titoli esistenti prima di ogni sostituzione. Scegliere poche identità documentate, almeno una fuori dal pilota Abruzzo, e provare lo stesso URL dalla ricerca e dalla scheda. I casi a geometria utile ma senza prova di partenza non diventano accessi.
