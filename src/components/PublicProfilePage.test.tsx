@@ -140,4 +140,26 @@ describe('public profile privacy', () => {
     expect(mock.fetchCommunityRoutes).not.toHaveBeenCalled();
   });
 
+  it('non presenta i preferiti condivisi come attività svolte o come link generici', async () => {
+    document.documentElement.classList.add('cb-cimabecco-v1');
+    window.location.hash = '#profilo/rocky';
+    mock.from.mockImplementation((table: string) => {
+      if (table === 'climbing_approved_credits') return approvedCreditsQuery();
+      if (table === 'cima_public_saved_routes') return {select:()=>({eq:()=>({limit:async()=>({
+        data:[{route_slug:'fixture-unavailable'}],error:null
+      })})})};
+      if (table === 'cima_public_profiles') return {select:()=>({eq:()=>({eq:()=>({maybeSingle:async()=>({
+        data:{display_name:'rocky',user_id:'00000000-0000-0000-0000-000000000001',bio:'Arrampico.',show_saved_routes:true},
+        error:null,
+      })})})})};
+      throw new Error('Unexpected read: '+table);
+    });
+    render(<PublicProfilePage />);
+    await screen.findByRole('heading', {name:'PERCORSI SALVATI E CONDIVISI.'});
+    expect(screen.getByText('Percorso salvato · scheda non disponibile')).toBeTruthy();
+    expect(screen.queryByRole('link',{name:/Percorso non disponibile/})).toBeNull();
+    expect(mock.from).not.toHaveBeenCalledWith('saved_items');
+    expect(mock.from).not.toHaveBeenCalledWith('atlas_completed_ticks');
+  });
+
 });

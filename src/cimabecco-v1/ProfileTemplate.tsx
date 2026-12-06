@@ -9,7 +9,7 @@ import { useActivitySpotlight } from './ActivitySpotlight';
 export type PublicProfileActivity = {
   id:string;
   name:string;
-  href:string;
+  href?:string;
   detail?:string;
 };
 export function ProfileTemplate({
@@ -24,11 +24,11 @@ export function ProfileTemplate({
   const selected=spotlight.activeItem;
   const stage=<div className="cbv1-profile__stage" aria-live="polite">
     <span className="cbv1-profile__stage-kicker">
-      {selected?'ATTIVITÀ CONDIVISA':'PROFILO PUBBLICO / CIMA BECCO'}
+      {selected?'PERCORSO SALVATO':'PROFILO PUBBLICO / CIMA BECCO'}
     </span>
     <strong>{selected?selected.name:title}</strong>
     <p>{selected
-      ?selected.detail||'Attività condivisa; nessuna geometria pubblica verificata in questa anteprima.'
+      ?selected.detail||'Salvato dall’utente; non indica una percorrenza.'
       :'Le attività restano private salvo una scelta esplicita di condivisione.'}</p>
     {selected&&<button type="button" className="cbv1-profile__reset"
       onClick={spotlight.showCover}>Mostra copertina</button>}
@@ -41,15 +41,13 @@ export function ProfileTemplate({
       <button type="button" aria-pressed={spotlight.activeId===item.id}
         onClick={()=>spotlight.select(item.id)}
         aria-label={'Mostra anteprima di '+item.name}><AtlasIcon name="eye" size={16}/></button>
-      <a href={item.href}>
-        <strong>{item.name}</strong>
-        <small>{item.detail||'Percorso condiviso · dati cartografici non verificati'}</small>
-      </a>
-      <span aria-hidden="true"><AtlasIcon name="arrow-up-right" size={14}/></span>
+      {item.href ? <a href={item.href}><strong>{item.name}</strong><small>{item.detail}</small></a>
+        : <div><strong>{item.name}</strong><small>{item.detail}</small></div>}
+      {item.href&&<span aria-hidden="true"><AtlasIcon name="arrow-up-right" size={14}/></span>}
     </div>)}
   </div>;
   return <DossierPageShell category="routes" stage={stage}
-    stageLabel={selected?'Anteprima attività condivisa':'Copertina del profilo pubblico'}
+    stageLabel={selected?'Anteprima percorso salvato':'Copertina del profilo pubblico'}
     railLabel={'Profilo pubblico di '+title}
     backHref="/#routes" backLabel="Esplora Cima Becco">
     <DossierTemplate eyebrow="COMMUNITY / PROFILO PUBBLICO"
@@ -57,8 +55,8 @@ export function ProfileTemplate({
       sections={[
         ...(history?[{id:'cbv1-profile-contributions',eyebrow:'CONTRIBUTI VISIBILI',
           title:'CONTRIBUTI PUBBLICATI.',content:history}]:[]),
-        ...(activities.length?[{id:'cbv1-profile-activities',eyebrow:'ATTIVITÀ CONDIVISE',
-          title:'ITINERARI PUBBLICI.',content:activityContent}]:[]),
+        ...(activities.length?[{id:'cbv1-profile-activities',eyebrow:'PREFERITI RESI PUBBLICI',
+          title:'PERCORSI SALVATI E CONDIVISI.',content:activityContent}]:[]),
       ]}/>
   </DossierPageShell>;
 }
