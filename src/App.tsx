@@ -46,6 +46,9 @@ import type { Route, RoutePoint, Venue } from './types';
 import { ListIcon, MapIcon } from './components/icons';
 import { LocateNote } from './components/LocateNote';
 import { loadLocalRoutes, saveLocalRoutes } from './lib/localRoutes';
+import { searchTrailPilot, type TrailSearchPilotCandidate } from './lib/trailSearchPilot';
+import type { TrailSearchSelection } from './lib/trailAreaSearch';
+import { TrailAreaPilotPanel } from './components/TrailAreaPilotPanel';
 import { loadRouteBySlug, loadRoutesInBounds } from './lib/routeTiles';
 import { logSession } from './lib/training';
 import { TrainingPanel } from './components/TrainingPanel';
@@ -72,6 +75,8 @@ import { isWorldPeakSlug, peaksInView, worldPeakBySlug, worldPeakByCanonicalSlug
 
 /** One shared empty list, so "no dataset yet" is a stable reference to memo on. */
 const NO_VENUES: Venue[] = [];
+const NO_AREA_ROUTES: Route[] = [];
+const TRAIL_PILOT = import.meta.env.DEV && import.meta.env.VITE_TRAIL_AREA_PILOT === 'true';
 const NO_PHOTOS: RoutePhoto[] = [];
 
 // MapLibre is by far the largest dependency here. Code-splitting it keeps the
@@ -349,6 +354,26 @@ function MapApp() {
       window.location.pathname.replace(/\/$/,'').endsWith('/cime') ?
       'climbs':initialMapMode(window.location.hash,lastMapMode(),isRouteDetail),
   );
+  const [pilotOn,setPilotOn]=useState(()=>TRAIL_PILOT&&new URLSearchParams(location.search).get('zona')==='1');
+  const [pilotCenter,setPilotCenter]=useState<TrailSearchSelection|null>(null);
+  const [pilotCenterRequest,setPilotCenterRequest]=useState(0);
+  const [pilotPreview,setPilotPreview]=useState<TrailSearchPilotCandidate|null>(null);
+  const [pilotResult,setPilotResult]=useState<Awaited<ReturnType<typeof searchTrailPilot>>>();
+  const [pilotError,setPilotError]=useState(false);
+  const pilotActive=TRAIL_PILOT&&pilotOn&&mode==='routes'&&!isRouteDetail&&!detailSlug&&!droppedGpx&&!gpxOpen;
+  const choosePilotCenter=useCallback((center:TrailSearchSelection)=>{
+    setPilotCenter({...center});setPilotPreview(null);setPilotResult(undefined);setPilotError(false);
+  },[]);
+  useEffect(()=>{
+    if(!pilotActive||!pilotCenter)return;
+    const controller=new AbortController();
+    void searchTrailPilot(pilotCenter,controller.signal,fetch,pilotCenter.radiusM).then(result=>{
+      if(!controller.signal.aborted)setPilotResult(result);
+    }).catch(()=>{
+      if(!controller.signal.aborted)setPilotError(true);
+    });
+    return()=>controller.abort();
+  },[pilotActive,pilotCenter]);
   const [routeFilters, setRouteFilters] = useState<RouteFilters>(NO_ROUTE_FILTERS);
   const [summitProfiles,setSummitProfiles]=useState<PublishedSummit[]>([]);
   const [summitSourceReady,setSummitSourceReady]=useState(false);
@@ -610,7 +635,7 @@ function MapApp() {
     [dataset, tiledRoutes, communityRoutes, localRoutes],
   );
   useEffect(() => {
-    if (!viewport || mode !== 'routes') return;
+    if (!viewport || mode !== 'routes' || pilotActive) return;
     let active = true;
     void loadRoutesInBounds(viewport)
       .then((loaded) => {
@@ -624,7 +649,7 @@ function MapApp() {
       })
       .catch((error: unknown) => console.warn('Catalogo itinerari non disponibile:', error));
     return () => { active = false; };
-  }, [viewport, mode]);
+  }, [viewport, mode, pilotActive]);
   const routeBookmarks = useRouteBookmarks();
   const filteredRoutes = useMemo(() => filterRoutes(allRoutes, routeFilters, routeBookmarks), [allRoutes, routeFilters, routeBookmarks]);
   const selectedRoute = selectedRouteSlug ? allRoutes.find((route) => route.slug === selectedRouteSlug) ?? null : null;
@@ -1237,7 +1262,11 @@ function MapApp() {
   // same selection/hover/fit callbacks. Never mount two map engines at once.
   const browseMap=!isRouteDetail&&mapNeeded?(
     <MapView
-                    allRoutes={mode === 'routes' ? planner.listedRoutes : allRoutes}
+                    allRoutes={pilotActive?NO_AREA_ROUTES:mode === 'routes' ? planner.listedRoutes : allRoutes}
+                    areaCenter={pilotActive?pilotCenter:null}
+                    areaCenterRequest={pilotActive?pilotCenterRequest:undefined}
+                    areaPreview={pilotActive?pilotPreview?.parts:undefined}
+                    onAreaPick={pilotActive?choosePilotCenter:undefined}
                     mode={mode}
                     selectedRouteSlug={selectedRouteSlug}
                     hoveredRouteSlug={hoveredRouteSlug}
@@ -1247,7 +1276,7 @@ function MapApp() {
                     selectedSlug={selectedSlug}
                     selectedVenue={selectedVenue}
                     routes={venueRoutes}
-                    activeRoute={activeRoutePoints}
+                    activeRoute={pilotActive?null:activeRoutePoints}
                     onSelectVenue={(slug) => selectVenue(slug)}
                     hoveredSlug={hoveredSlug}
                     onHover={setHoveredSlug}
@@ -1380,7 +1409,7 @@ function MapApp() {
         <Suspense fallback={<div className="map-skeleton"><div className="map-skeleton-pulse"/></div>}>
           {browseMap}
         </Suspense>
-        {!sidebarRoute&&routePanel}
+        {!pilotActive&&!sidebarRoute&&routePanel}
       </>}
       mapStatus={<>
         {mapError&&<p role="alert" className="cbv1-route__map-status">Errore cartografico: {mapError}</p>}
@@ -1388,9 +1417,16 @@ function MapApp() {
           onRetry={locateHint.retry==='plan'?planner.plan:locateHint.retry==='near-me'?handleLocate:undefined}
           onDismiss={()=>setLocateHint(null)}/>}
       </>}
-      sidebarPanel={sidebarRoute?routePanel:null}
-      headingActions={<RunNeedsBar whereLabel={planner.whereLabel} busy={planner.busy}
-        onPlan={planner.plan} onClear={planner.clear}/>}
+      sidebarPanel={!pilotActive&&sidebarRoute?routePanel:null}
+      headingActions={<>
+        {TRAIL_PILOT&&<button type="button" className="btn btn-light" aria-pressed={pilotActive} onClick={()=>{
+          setPilotOn(!pilotOn);setPilotCenter(null);setPilotPreview(null);setPilotResult(undefined);setPilotError(false);
+        }}>{pilotActive?'Torna all’elenco':'Cerca in una zona'}</button>}
+        {!pilotActive&&<RunNeedsBar whereLabel={planner.whereLabel} busy={planner.busy} onPlan={planner.plan} onClear={planner.clear}/>}
+      </>}
+      areaPanel={pilotActive?<TrailAreaPilotPanel center={pilotCenter} result={pilotResult} error={pilotError}
+        preview={pilotPreview?.key} onPreview={setPilotPreview}
+        onUseCenter={viewport?()=>setPilotCenterRequest(n=>n+1):undefined}/>:undefined}
       onSelect={openRoute} onHover={setHoveredRouteSlug} onImport={openImport}
       onShowAll={frameRoutes} pending={!routesReady}
       expanded={mapExpanded}
