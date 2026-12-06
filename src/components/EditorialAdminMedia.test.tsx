@@ -9,7 +9,7 @@ const f = vi.hoisted(()=>({
   response: (_name:string,_args:Record<string,unknown>)=>({data:null as unknown,error:null}),
 }));
 vi.mock('../lib/auth',()=>({useAuthUser:()=>f.user}));
-vi.mock('./SiteChrome',()=>({SiteHeader:()=> <header>Testata Cima Becco</header>}));
+vi.mock('./SiteChrome',()=>({SiteHeader:()=> <header>Testata Cima Becco</header>,Wordmark:()=> <span>Cima Becco</span>}));
 vi.mock('../lib/communityAccess',()=>({COMMUNITY_ACCOUNTS_READY:true}));
 vi.mock('../lib/editorialCms',()=>({
   isEditorialAdmin:async()=>f.allowed,
