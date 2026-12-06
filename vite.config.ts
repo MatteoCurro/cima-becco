@@ -1,4 +1,5 @@
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
+import { trailPilotAssets } from './scripts/vite_trail_pilot_assets.mjs';
 import react from '@vitejs/plugin-react';
 
 // The public address, for link previews and canonical links in index.html
@@ -22,8 +23,8 @@ if (isPrivateSupabaseKey(browserKey)) {
   throw new Error('Refusing to bundle a Supabase service-role/secret key. Use a publishable key.');
 }
 
-export default defineConfig({
-  plugins: [react()],
+export default defineConfig(({mode})=>({
+  plugins: [react(), trailPilotAssets({...loadEnv(mode, process.cwd(), ''), ...process.env})],
   // Set to '/<repo-name>/' if deploying to GitHub Pages under a project path.
   base: process.env.VITE_BASE ?? '/',
   // Not Vite's default 5173 — that collides with other local servers and you end
@@ -39,4 +40,4 @@ export default defineConfig({
     // build output clean while we still report genuinely oversized app chunks.
     chunkSizeWarningLimit: 1500,
   },
-});
+}));

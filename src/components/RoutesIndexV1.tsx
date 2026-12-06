@@ -26,6 +26,7 @@ export type RoutesIndexV1Props={
   mapStatus?:ReactNode;
   sidebarPanel?:ReactNode;
   headingActions?:ReactNode;
+  areaPanel?:ReactNode;
   onSelect:(slug:string)=>void;
   onHover:(slug:string|null)=>void;
   onImport:()=>void;
@@ -36,7 +37,7 @@ export type RoutesIndexV1Props={
 
 export function RoutesIndexV1({
   routes,bounds,ranking=null,savedOnly=false,selectedSlug,
-  filters,map,mapStatus,sidebarPanel,headingActions,onSelect,onHover,onImport,onShowAll,pending,expanded,
+  filters,map,mapStatus,sidebarPanel,headingActions,areaPanel,onSelect,onHover,onImport,onShowAll,pending,expanded,
 }:RoutesIndexV1Props) {
   const [limit,setLimit]=useState(18);
   const local=useMemo(()=>bounds&&!ranking?routes.filter(route=>routeIntersects(route,bounds)):routes,
@@ -63,6 +64,7 @@ export function RoutesIndexV1({
   >
     {sidebarPanel}
     {headingActions}
+    {areaPanel??<>
     <IndexTemplate
       filters={filters}
       title="SENTIERI."
@@ -119,6 +121,7 @@ export function RoutesIndexV1({
       onClick={()=>setLimit(n=>n+18)}>Mostra altri percorsi ({rows.length-limit} rimanenti)</button>}
     {rows.length===0&&!pending&&!savedOnly&&<button type="button"
       className="cbv1-index__more" onClick={onImport}>Importa GPX</button>}
+    </>}
     <p className="cbv1-explore__source">Le tracce degli utenti e i GPX pubblicati sono distinti dai censimenti fisici G0 OSM/SAT/PAT. Un way G0 non viene trasformato in itinerario o reso navigabile senza verifiche.</p>
   </AtlasShell>;
 }
