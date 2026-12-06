@@ -22,8 +22,8 @@ Quando un lotto è in attesa legittima o non in lavorazione, indicare **pausa/at
 ## Registro corrente
 | Avvio del conteggio | Lotto | Lavorazioni dopo baseline | Ore attive misurate dopo baseline | Ultima prova disponibile / passo successivo |
 | --- | --- | ---: | --- | --- |
-| 06/12 06:42 | 03 · Pannello / area utente | 3/4 | <15 min attivi osservati; attese escluse | 07:52: [#377](https://github.com/MatteoCurro/cima-becco/pull/377), prova completa in browser e SQL isolato; resta verifica di rilascio. |
-| 06/12 06:42 | 01 · Ricerca mappa | 0/3 | Tempo separato non misurato | 07:52: [#374](https://github.com/MatteoCurro/cima-becco/pull/374), fino a 1,71 MB gzip di geometrie legacy nei campioni. Prossimo: geometrie locali. |
+| 06/12 06:42 | 03 · Pannello / area utente | 3/4 | <20 min attivi osservati; attese escluse | 08:22: [#377](https://github.com/MatteoCurro/cima-becco/pull/377), acceso/spento collaudati; CI finale in corso. Resta produzione. |
+| 06/12 06:42 | 01 · Ricerca mappa | 0/3 | Tempo separato non misurato | 08:22: [#374](https://github.com/MatteoCurro/cima-becco/pull/374), geometrie locali a Cortina 82,5 kB gzip contro 1,71 MB; manca il collegamento alla mappa. |
 
 Al checkpoint scrivere: `ora | lotto | trascorso dal via / dall’ultima prova | ore attive | iterazioni x/N | evidenza | livello + motivo | correzione e nuovo residuo`. Aggiornare le righe correnti e aggiungere uno storico sintetico quando cambia prova, livello, budget o scelta. Se invariato, aggiornare solo l'ultimo check. Nei messaggi dei 30 minuti incorporare i numeri nella riga **Risultato** e la correzione nella riga **Priorità**, senza messaggi aggiuntivi.
 
@@ -37,3 +37,8 @@ Circa 39 minuti trascorsi dall'avvio. CSS #376 supera anche la pipeline PR; non 
 70 min trascorsi dal via, circa 31 minuti dal precedente checkpoint. Pannello **3/4**, meno di 15 min attivi osservati cumulativi, attese escluse. [#377](https://github.com/MatteoCurro/cima-becco/pull/377): scheda → pannello → salva → pubblica → visualizza → ritira e ripristina dati Atlante verificati. Chromium: palestra a 390 px, CAI a 1440 px, HTTP/auth simulati; SQL reale in database isolato nel checkpoint precedente; TypeScript e regressione navigazione/Media OK. Riutilizzati i controlli in un unico pannello. Esce dal giallo del flusso incompleto; resta la verifica del candidato di rilascio e del gate spento. Nessuna produzione o SQL live toccati.
 
 Mappa **0/3**: [#374](https://github.com/MatteoCurro/cima-becco/pull/374) ha misurato 1.714.142 byte gzip di geometrie legacy al primo clic a Cortina. Correzione: non trasferire interi shard per cercare; geometria locale per il filtro, completa quando richiesta. Non cambiano priorità e budget senza una misura sul pacchetto alternativo.
+
+### 06/12 · 08:22
+Circa 100 min trascorsi dal via, 30 min dal checkpoint precedente. Pannello **3/4**, meno di 20 min attivi osservati cumulativi, attese escluse. [#377](https://github.com/MatteoCurro/cima-becco/pull/377): TypeScript, 12 test gate e Chromium. OFF non mostra il tab né legge/scrive recapiti; ON pubblica e ritira per palestra e CAI. Nessuna nuova variabile GitHub. Compatibilità con CSS #376 verificata con composizione senza conflitti; base main invariata. In attesa della [CI esatta](https://github.com/MatteoCurro/cima-becco/actions/runs/47622446090); non confondere col rilascio, che non è stato eseguito. Il CSS non deve aspettare migrazione né recapiti.
+
+Mappa **0/3**: stessa preselezione di 178 candidati a Cortina, locale 82.501 B gzip contro 1.714.142 B da shard legacy; prova riproducibile nel candidato, non è ancora traffico browser. Metodo: misurare e collegare il renderer ai frammenti, poi verificare la parità del filtro nel browser, prima di contare una lavorazione. Non ci sono dati o SQL modificati in produzione.
