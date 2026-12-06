@@ -22,7 +22,10 @@ Quando un lotto è in attesa legittima o non in lavorazione, indicare **pausa/at
 ## Registro corrente
 | Avvio del conteggio | Lotto | Lavorazioni dopo baseline | Ore attive misurate dopo baseline | Ultima prova disponibile / passo successivo |
 | --- | --- | ---: | --- | --- |
-| 06/12 06:42 | 03 · Pannello / area utente | 0/4 | Nessun intervallo ancora registrato | #367 online; prima prova da `Il mio Becco`: riprodurre colori/stati. Flusso contatti separato dal fix se serve. |
-| 06/12 06:42 | 01 · Ricerca mappa | 0/3 | Nessun intervallo ancora registrato | #374: indice e 41.460 record verificati prima della baseline; prossima prova dal punto sulla topo ai risultati. |
+| 06/12 06:42 | 03 · Pannello / area utente | 1/4 | <5 min osservati nella finestra 06:49–06:51; non sovrapposti al totale | 06:51: [#376](https://github.com/MatteoCurro/cima-becco/pull/376) fix contrasto in bozza, Chromium 390 e 1440 prima/dopo. Verde; mantenere separato il rilascio del CSS da eventuali attese dei contatti. |
+| 06/12 06:42 | 01 · Ricerca mappa | 0/3 | Tempo separato non misurato; prova in parallelo | 06:51: indice completo simulato in 57 pacchetti, 232 kB gzip totali, massimo 15,2 kB ciascuno, più dizionario <1 kB. Non è flusso UI chiuso. Verde; prossimo passo collegare la mappa alla ricerca locale. |
 
 Al checkpoint scrivere: `ora | lotto | trascorso dal via / dall’ultima prova | ore attive | iterazioni x/N | evidenza | livello + motivo | correzione e nuovo residuo`. Aggiornare le righe correnti e aggiungere uno storico sintetico quando cambia prova, livello, budget o scelta. Se invariato, aggiornare solo l'ultimo check. Nei messaggi dei 30 minuti incorporare i numeri nella riga **Risultato** e la correzione nella riga **Priorità**, senza messaggi aggiuntivi.
+
+### 06/12 · 06:51
+Circa 9 minuti trascorsi dall'avvio dei contatori; prima prova utile ora. Pannello 1/4, prossimo collaudo di rilascio nel turno dedicato e consegna contatti a parte. Restano 3 lavorazioni del lotto (forchetta 3–5 ore come budget attivo, ancora su fascia iniziale; senza nuova precisione non accorciare la stima). Mappa 0/3 perché il budget del payload non è ancora una ricerca che l'utente può effettuare. Nessuna produzione o SQL toccati.
