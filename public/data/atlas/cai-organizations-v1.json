@@ -3845,6 +3845,20 @@
           "sourceId": "cai:sezione:9212068",
           "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9212068&tipo=sezione",
           "checkedAt": "2026-11-29T08:02:23+00:00"
+        },
+        {
+          "type": "telefono",
+          "value": "0143822578",
+          "sourceId": "cai:sezione:9212068",
+          "sourceUrl": "https://www.caiovada.it/wp-content/uploads/2026/03/REGOLAMENTO-GITE-def-marzo-2026.pdf#page=1",
+          "checkedAt": "2026-12-04"
+        },
+        {
+          "type": "email",
+          "value": "info@caiovada.it",
+          "sourceId": "cai:sezione:9212068",
+          "sourceUrl": "https://www.caiovada.it/wp-content/uploads/2026/03/REGOLAMENTO-GITE-def-marzo-2026.pdf#page=1",
+          "checkedAt": "2026-12-04"
         }
       ],
       "websites": [
@@ -4117,6 +4131,13 @@
           "sourceId": "cai:sezione:9212083",
           "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9212083&tipo=sezione",
           "checkedAt": "2026-11-29T08:03:27+00:00"
+        },
+        {
+          "type": "email",
+          "value": "info@caicameri.it",
+          "sourceId": "cai:sezione:9212083",
+          "sourceUrl": "https://www.caicameri.it/iscrizioni-2/",
+          "checkedAt": "2026-12-04"
         }
       ],
       "websites": [
@@ -4403,6 +4424,13 @@
           "sourceId": "cai:sezione:9216002",
           "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216002&tipo=sezione",
           "checkedAt": "2026-11-29T08:03:46+00:00"
+        },
+        {
+          "type": "email",
+          "value": "segreteria@caibergamo.it",
+          "sourceId": "cai:sezione:9216002",
+          "sourceUrl": "https://www.caibergamo.it/node/159",
+          "checkedAt": "2026-12-04"
         }
       ],
       "websites": [
@@ -4546,6 +4574,13 @@
           "sourceId": "cai:sezione:9216005",
           "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216005&tipo=sezione",
           "checkedAt": "2026-11-29T08:03:54+00:00"
+        },
+        {
+          "type": "email",
+          "value": "segreteria@caibrescia.it",
+          "sourceId": "cai:sezione:9216005",
+          "sourceUrl": "https://organizzazione.cai.it/sez-brescia/chi-siamo/info-e-contatti/",
+          "checkedAt": "2026-12-04"
         }
       ],
       "websites": [
@@ -5643,6 +5678,13 @@
           "sourceId": "cai:sezione:9216027",
           "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216027&tipo=sezione",
           "checkedAt": "2026-11-29T08:04:50+00:00"
+        },
+        {
+          "type": "telefono",
+          "value": "0373203463",
+          "sourceId": "cai:sezione:9216027",
+          "sourceUrl": "https://caicrema.it/contatti-sentieri/",
+          "checkedAt": "2026-12-04"
         }
       ],
       "websites": [],
@@ -11396,6 +11438,13 @@
           "sourceId": "cai:sezione:9216155",
           "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9216155&tipo=sezione",
           "checkedAt": "2026-11-29T08:11:15+00:00"
+        },
+        {
+          "type": "email",
+          "value": "info@caivestone.it",
+          "sourceId": "cai:sezione:9216155",
+          "sourceUrl": "https://www.caivestone.it/it/contatti/",
+          "checkedAt": "2026-12-04"
         }
       ],
       "websites": [
@@ -26815,6 +26864,13 @@
           "sourceId": "cai:sezione:9244004",
           "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9244004&tipo=sezione",
           "checkedAt": "2026-11-29T08:23:59+00:00"
+        },
+        {
+          "type": "email",
+          "value": "info@caicatanzaro.it",
+          "sourceId": "cai:sezione:9244004",
+          "sourceUrl": "https://organizzazione.cai.it/sez-catanzaro/iscrizioni/",
+          "checkedAt": "2026-12-04"
         }
       ],
       "websites": [
