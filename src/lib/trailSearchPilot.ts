@@ -5,7 +5,8 @@ import { matchTrailSearchArea, TRAIL_SEARCH_PILOT_MAX_RADIUS_M, type TrailSearch
 const DEGREES=.125;
 const ROOT=DATA_BASE+'/trail-search-pilot-v1/';
 type Part=TrailSearchPoint[];
-type Row=[key:string,slug:string,title:string,discipline:'trail'|'ferrata',parts:Part[]];
+const PAT_ROLE='provincial_named_ferrata_alignment' as const;
+type Row=[key:string,slug:string,title:string,discipline:'trail'|'ferrata',parts:Part[],role?:typeof PAT_ROLE];
 export type TrailStageStart={slug:string;label:string;code:string;source:string;lng:number;lat:number};
 type Manifest={version:1;dataset:'italy-legacy-pilot-not-complete';degrees:number;cells:Record<string,string|null>;starts?:TrailStageStart[]};
 function isStageStart(value:unknown):value is TrailStageStart {
@@ -20,7 +21,7 @@ function isStageStart(value:unknown):value is TrailStageStart {
 export function trailStageHref(stage:TrailStageStart){
   return import.meta.env.BASE_URL+'trekking/sentiero-italia/'+encodeURIComponent(stage.slug)+'/';
 }
-export type TrailSearchPilotCandidate={key:string;slug:string;title:string;discipline:'trail'|'ferrata';parts:Part[]};
+export type TrailSearchPilotCandidate={key:string;slug:string;title:string;discipline:'trail'|'ferrata';parts:Part[];role?:typeof PAT_ROLE};
 
 export function pilotCellKeys({lng,lat}:TrailSearchCenter,radiusM=TRAIL_SEARCH_PILOT_MAX_RADIUS_M):string[] {
   if(!Number.isFinite(lng)||!Number.isFinite(lat)||lng<5||lng>20||lat<35||lat>48||!Number.isFinite(radiusM)||radiusM<=0||radiusM>TRAIL_SEARCH_PILOT_MAX_RADIUS_M) return [];
@@ -32,6 +33,9 @@ export function pilotCellKeys({lng,lat}:TrailSearchCenter,radiusM=TRAIL_SEARCH_P
     for(let y=Math.floor((lat-dy)/DEGREES);y<=Math.floor((lat+dy)/DEGREES);y++) keys.push(x+':'+y);
   return keys;
 }
+export function pilotResultHref(row:TrailSearchPilotCandidate){
+  return row.role===PAT_ROLE ? import.meta.env.BASE_URL+'ferrate/'+encodeURIComponent(row.slug)+'/' : null;
+}
 function readManifest(value:unknown):Manifest{
   const v=value as Partial<Manifest>|null;
   if(!v||v.version!==1||v.degrees!==DEGREES||v.dataset!=='italy-legacy-pilot-not-complete'||
@@ -41,7 +45,8 @@ function readManifest(value:unknown):Manifest{
   return v as Manifest;
 }
 function isRow(value:unknown):value is Row {
-  return Array.isArray(value)&&value.length===5&&typeof value[0]==='string'&&
+  return Array.isArray(value)&&(value.length===5||(value.length===6&&
+    value[5]===PAT_ROLE&&value[0]==='cb-ferrata-0014'&&value[1]==='colodri-colt'&&value[3]==='ferrata'))&&typeof value[0]==='string'&&
     typeof value[1]==='string'&&typeof value[2]==='string'&&['trail','ferrata'].includes(value[3])&&
     Array.isArray(value[4])&&value[4].length>0&&value[4].every(p=>Array.isArray(p)&&p.length>=2&&
       p.every(point=>Array.isArray(point)&&point.length===2&&Number.isFinite(point[0])&&Number.isFinite(point[1])));
@@ -71,10 +76,10 @@ export async function searchTrailPilot(center:TrailSearchCenter,signal:AbortSign
   const result=new Map<string,TrailSearchPilotCandidate>();
   for(const rows of await Promise.all(wantedFiles.map(get))){
     if(!Array.isArray(rows)||!rows.every(isRow))throw new Error('Geometrie pilota non valide');
-    for(const [key,slug,title,discipline,parts] of rows){
+    for(const [key,slug,title,discipline,parts,role] of rows){
       const current=result.get(key);
       if(current)current.parts.push(...parts);
-      else result.set(key,{key,slug,title,discipline,parts:[...parts]});
+      else result.set(key,{key,slug,title,discipline,parts:[...parts],...(role?{role}:{})});
     }
   }
   signal.throwIfAborted();

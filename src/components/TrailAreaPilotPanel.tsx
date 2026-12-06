@@ -1,22 +1,22 @@
 import { useState } from 'react';
 import { routeLink } from '../lib/routes';
 import type { TrailSearchSelection } from '../lib/trailAreaSearch';
-import { trailStageHref, type searchTrailPilot, type TrailSearchPilotCandidate, type TrailStageStart } from '../lib/trailSearchPilot';
+import { pilotResultHref, trailStageHref, type searchTrailPilot, type TrailSearchPilotCandidate, type TrailStageStart } from '../lib/trailSearchPilot';
 import { IndexTemplate, IndexResultRow } from '../cimabecco-v1';
 
 type Props={center:TrailSearchSelection|null;result?:Awaited<ReturnType<typeof searchTrailPilot>>;error:boolean;
   preview?:string;onPreview:(candidate:TrailSearchPilotCandidate|null)=>void;onUseCenter?:()=>void};
 export function TrailAreaPilotPanel({center,result,error,preview,onPreview,onUseCenter}:Props){
   const [discipline,setDiscipline]=useState<'all'|'trail'|'ferrata'>('all');
-  const [mode,setMode]=useState<'passes'|'starts'>('passes');
+  const [mode,setMode]=useState<'passes'|'starts'|'network'>('passes');
   const [limit,setLimit]=useState(18);
-  const found=(result?.results??[]).filter(r=>discipline==='all'||r.discipline===discipline);
+  const found=(result?.results??[]).filter(r=>(discipline==='all'||r.discipline===discipline)&&Boolean(r.role)===(mode==='passes'));
   const starts=discipline==='ferrata'?[]:result?.starts??[];
   const filters=<div className="cbv1-route__filters">
     <button type="button" className="btn btn-light" disabled={!onUseCenter} onClick={onUseCenter}>Usa il centro della mappa</button>
     <label>Nell’area <select value={mode} onChange={event=>{
       setMode(event.target.value as typeof mode);setLimit(18);onPreview(null);
-    }}><option value="passes">Passano qui</option><option value="starts">Partono qui</option></select></label>
+    }}><option value="passes">Passano qui</option><option value="starts">Partono qui</option><option value="network">Tratti di rete</option></select></label>
     <label>Tipo di traccia <select value={discipline} onChange={event=>{
       setDiscipline(event.target.value as typeof discipline);setLimit(18);onPreview(null);
     }}><option value="all">Tutte</option><option value="trail">Sentieri</option><option value="ferrata">Ferrate</option></select></label>
@@ -29,20 +29,21 @@ export function TrailAreaPilotPanel({center,result,error,preview,onPreview,onUse
       'Nessuna partenza documentata in questo campione. La copertura non è completa.')
     :result.coverage==='outside-pilot'?'Questa zona non è nel campione della ricerca.'
     :!found.length?'Nessuna traccia nel campione per questi filtri. La copertura non è completa.'
-    :result.coverage==='partial-pilot'?'Una parte del cerchio è fuori dal campione.':'Risultati limitati alle geometrie del campione.';
+    :result.coverage==='partial-pilot'?'Una parte del cerchio è fuori dal campione.':mode==='network'?'Tratti della rete: non sono itinerari verificati.':'Allineamento cartografico: non include avvicinamento o rientro.';
   return <section aria-label="Ricerca territoriale">
     <IndexTemplate<TrailSearchPilotCandidate|TrailStageStart> title="CERCA IN UNA ZONA." description={message}
       headingSlot={center?<span className="cbv1-index__eyebrow" data-testid="trail-search-radius" data-radius-metres={center.radiusM}>Raggio: {center.radiusM>=1000?(center.radiusM/1000).toLocaleString('it-IT',{maximumFractionDigits:2})+' km':Math.round(center.radiusM)+' m'}</span>:undefined}
       filters={filters}
       emptyMessage={message} items={mode==='starts'?starts:found.slice(0,limit)}
       getKey={row=>'parts' in row?row.key:row.slug}
-      resultLabel={()=>mode==='starts'?starts.length+' partenze documentate':found.length+' tracce che passano nell’area'}
+      resultLabel={()=>mode==='starts'?starts.length+' partenze documentate':found.length+(mode==='network'?' tratti della rete nell’area':' tracce che passano nell’area')}
       renderRow={row=>!('parts' in row)?<IndexResultRow title={row.label} eyebrow={row.code+' · PARTENZA DI TAPPA'}
         href={trailStageHref(row)}/>:<div>
-        <IndexResultRow title={row.title} eyebrow={row.discipline==='ferrata'?'FERRATA · TRACCIA DA VERIFICARE':'RETE ESCURSIONISTICA'}
+        <IndexResultRow title={row.title} eyebrow={row.role?'FERRATA · ALLINEAMENTO GPX PAT':row.discipline==='ferrata'?'FERRATA · TRACCIA DA VERIFICARE':'RETE ESCURSIONISTICA'}
           actionLabel={'Mostra tratto: '+row.title} onActivate={()=>onPreview(row.key===preview?null:row)} highlighted={row.key===preview}/>
-        {/^[a-z0-9-]{1,160}$/.test(row.slug)&&<a className="btn btn-light" href={routeLink(row.slug,false)}>Apri traccia</a>}
+        {row.role?<a className="btn btn-light" href={pilotResultHref(row)!}>Apri scheda ferrata</a>:
+          /^[a-z0-9-]{1,160}$/.test(row.slug)&&<a className="btn btn-light" href={routeLink(row.slug,false)}>Apri traccia</a>}
       </div>}/>
-    {mode==='passes'&&found.length>limit&&<button className="cbv1-index__more" type="button" onClick={()=>setLimit(n=>n+18)}>Mostra altri risultati</button>}
+    {mode!=='starts'&&found.length>limit&&<button className="cbv1-index__more" type="button" onClick={()=>setLimit(n=>n+18)}>Mostra altri risultati</button>}
   </section>;
 }

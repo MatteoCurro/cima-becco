@@ -2,6 +2,7 @@
 import { readFileSync as read, mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
+import { colodriCenter, ferrataPilotRow, readPilotFerrata } from './trail_area_pat_gpx_v1.mjs';
 import { readDocumentedStageStarts } from './trail_area_documented_starts_v1.mjs';
 import { TRAIL_CELL_DEGREES } from './trail_area_cells_v1.mjs';
 import { cellsAround, localParts, samples } from './trail_area_local_geometry_v1.mjs';
@@ -13,7 +14,7 @@ const parse=path=>JSON.parse(read(path,'utf8'));
 const manifest=parse(join(pack,'manifest.json'));
 if (manifest.version!==1 || manifest.cellDegrees!==TRAIL_CELL_DEGREES ||
    !manifest.files.every(name=>/^routes-tiles\/[a-z\d_]+\.json$/.test(name))) throw new Error('unexpected source index format');
-const sampleCells=[...new Set(Object.values(samples).flatMap(([lng,lat])=>[...cellsAround(lng,lat)]))].sort();
+const sampleCells=[...new Set([...Object.values(samples),colodriCenter].flatMap(([lng,lat])=>[...cellsAround(lng,lat)]))].sort();
 const zoneFile=new Map(manifest.zones.map(r=>[r.zone,r.file]));
 const index=new Map(), archive=new Map(), result={};
 function members(x,y,key) {
@@ -25,6 +26,7 @@ function members(x,y,key) {
   return index.get(zone)[key]??[];
 }
 const starts=readDocumentedStageStarts(root);
+const ferrata=readPilotFerrata(root);
 mkdirSync(output);
 let fragments=0;
 for(const key of sampleCells){
@@ -44,6 +46,8 @@ for(const key of sampleCells){
       rows.push([id+':'+slug,slug,String(route.name||slug).slice(0,160),route.activity==='ferrata'?'ferrata':'trail',parts]);
     }
   }
+  const documented=ferrataPilotRow(ferrata,x,y);
+  if(documented)rows.push(documented);
   if (!rows.length){result[key]=null;continue;}
   const bytes=JSON.stringify(rows), sha=createHash('sha256').update(bytes).digest('hex');
   const name='cell-'+x+'_'+y+'-'+sha.slice(0,12)+'.json';

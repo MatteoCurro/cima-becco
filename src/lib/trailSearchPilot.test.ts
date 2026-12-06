@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { pilotCellKeys, searchTrailPilot, trailStageHref } from './trailSearchPilot';
+import { pilotCellKeys, pilotResultHref, searchTrailPilot, trailStageHref } from './trailSearchPilot';
 import { matchTrailSearchArea } from './trailAreaSearch';
 
 const center={lng:12.986219,lat:43.316065};
@@ -74,4 +74,18 @@ it('keeps documented stages separate from network coverage and obeys the current
   expect(fetcher).toHaveBeenCalledTimes(2);
   await expect(searchTrailPilot(fix,signal,mock({}, {}, [{...stage,source:'https://example.com/'}])))
     .rejects.toThrow('Partenze pilota non valide');
+});
+
+it('matches a published GPX as a ferrata alignment, never as a documented start',async()=>{
+  const colodri={lng:10.8913925,lat:45.9272553}, signal=new AbortController().signal;
+  const [key]=pilotCellKeys(colodri,200);
+  const name='cell-'+key.replace(':','_')+'-123456abcdef.json';
+  const geometry=[[[10.8913925,45.9272553],[10.8913445,45.927265]]];
+  const entry=['cb-ferrata-0014','colodri-colt','Via ferrata dei Colodri','ferrata',geometry,'provincial_named_ferrata_alignment'];
+  const hit=await searchTrailPilot(colodri,signal,mock({[key]:name},{[name]:[entry]}),200);
+  expect(hit.results[0].role).toBe('provincial_named_ferrata_alignment');
+  expect(pilotResultHref(hit.results[0])).toBe('/ferrate/colodri-colt/');
+  expect(hit.starts).toEqual([]);
+  await expect(searchTrailPilot(colodri,signal,mock({[key]:name},{[name]:[[...entry.slice(0,5),'unknown']]}),200))
+    .rejects.toThrow('Geometrie pilota non valide');
 });
