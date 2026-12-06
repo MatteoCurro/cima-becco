@@ -53,3 +53,25 @@ del controllo operativo.
 [winter]: https://api.openstreetmap.org/api/0.6/node/8735866880/history.json
 [mintl]: https://api.openstreetmap.org/api/0.6/way/43330269/history.json
 [avs]: https://alpenverein.it/huette/sterzinger-huette/
+
+## Dato osservato il 6 dicembre 2026
+
+Il blob corrente `443945632fa9313e5747cf0011c4e18ce7eafad7`, identico su
+main e sul merge virtuale del candidato titoli, conserva tutti i 502 ID
+del pilota e ne aggiunge 6. Contiene 352 rifugi e 156 bivacchi; oltre alle
+cinque transizioni già registrate, le quattro qui sotto mantengono lo
+stesso ID e slug e passano tutte da rifugio a bivacco. A spiegare il cambio
+nello snapshot è il mapping dell'importatore per `tourism=wilderness_hut`,
+non un nuovo provvedimento del gestore né una modifica OSM del 6 dicembre.
+
+| Identità | Cronologia primaria OSM, ricontrollata il 6 dicembre |
+|---|---|
+| Wildbachhütte | [node/6524253891](https://api.openstreetmap.org/api/0.6/node/6524253891/history.json), v2 del 25/07/2019, `tourism=wilderness_hut` già in v1 |
+| Taistner Hinteralm | [way/366431762](https://api.openstreetmap.org/api/0.6/way/366431762/history.json), v2 del 22/05/2025, `tourism=wilderness_hut` da v2 |
+| Oberseite Alm | [way/59411694](https://api.openstreetmap.org/api/0.6/way/59411694/history.json), v10 del 19/08/2024: `tourism=wilderness_hut`, `access=private`, `shelter=no`. Non è un riparo pubblico; la prova documenta il dato OSM, non lo qualifica come bivacco utilizzabile |
+| Ragötzlalm | [way/67535840](https://api.openstreetmap.org/api/0.6/way/67535840/history.json), v5 del 04/07/2024: `tourism=wilderness_hut`; v4 riportava `amenity=restaurant`, non prova di un servizio attivo |
+
+Non si modificano i record, le soglie o le classificazioni in produzione.
+Il controllo offline sui due snapshot esatti conferma zero perdite di
+identità, esattamente 352 rifugi in staging, zero indicizzabili e fonti ODbL.
+Gli altri cambi di tipo restano bloccati se non documentati.
