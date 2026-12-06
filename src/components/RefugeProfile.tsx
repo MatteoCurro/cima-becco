@@ -1,3 +1,5 @@
+import {ContextualEditorialAdminLink} from './ContextualEditorialAdminLink';
+import {shelterEditorialScope,usePublishedShelterEditorial} from '../lib/shelterEditorial';
 import { DossierHero } from '../cimabecco-v1/DossierTemplate';
 import type { ReactNode } from 'react';
 import type { Route } from '../types';
@@ -133,6 +135,9 @@ function RouteLine({route}:{route:Route}){
   </a>;
 }
 export function RefugeProfile({place,routes,loadingRoutes,nearbyPlaces,allPlaces,water,onWaterSelect}:RefugeProfileProps){
+  const editorialScope=shelterEditorialScope(place);
+  const editorial=usePublishedShelterEditorial(editorialScope);
+  const officialWebsite=editorial?.website??place.website;
   const isShelter=place.kind==='bivacco';
   const isRuralSupportPoint=isShelter&&place.subtype==='support_point';
   const isRuralUnverified=isShelter&&place.subtype==='rural_type_unverified';
@@ -140,7 +145,7 @@ export function RefugeProfile({place,routes,loadingRoutes,nearbyPlaces,allPlaces
   const knownServices=hutServiceFacts(place);
   const territoryLinks=resolveRefugeTerritory(place,allPlaces);
   const aliases=hutAliases(place);
-  const fullDescription=place.description?.trim();
+  const fullDescription=(editorial?.description??place.description)?.trim();
   const displayKind=isShelter?(place.shelterTypeLabel||'Bivacco alpino'):'Rifugio alpino';
   const arrival=routes.filter(route=>(route.stops??[]).some(stop=>
     stop.slug===place.slug && ['arrivo','partenza'].includes(stop.relation)));
@@ -156,7 +161,7 @@ export function RefugeProfile({place,routes,loadingRoutes,nearbyPlaces,allPlaces
   const hasAccessDetails=isShelter&&['accessTrailRef','accessDifficultyOfficial','accessDurationOfficial'].some(key=>value(place,key)!==null);
   const hasTerritory=TERRITORY.some(key=>value(place,key)!==null);
   const hasHistory=HISTORY.some(key=>value(place,key)!==null)||Boolean(place.history&&place.historySourceUrl);
-  const hasContact=Boolean(place.phone||place.email||place.website||bookingHref);
+  const hasContact=Boolean(place.phone||place.email||officialWebsite||bookingHref);
   const hasSpecial=SPECIAL.some(key=>value(place,key)!==null);
   const others=Object.fromEntries(Object.entries(facts)
     .filter(([key,entry])=>!COVERED.has(key)&&!/^iso\d+/i.test(key)&&entry?.value!==null&&entry?.value!==undefined)
@@ -212,7 +217,8 @@ export function RefugeProfile({place,routes,loadingRoutes,nearbyPlaces,allPlaces
         <div className="cb-refuge-actions">
           {place.phone&&<a href={'tel:'+place.phone.replace(/[^+\d]/g,'')} className="cb-refuge-action-primary"><FaIcon name="phone" size={15}/> Chiama</a>}
           {!isShelter&&bookingHref&&<a href={bookingHref} target="_blank" rel="noopener noreferrer" className="cb-refuge-action-primary"><FaIcon name="calendar-days" size={15}/> Prenota</a>}
-          {place.website&&/^https:\/\//.test(place.website)&&<a href={place.website} target="_blank" rel="noopener noreferrer"><FaIcon name="globe" size={15}/> Sito ufficiale</a>}
+          {officialWebsite&&/^https:\/\//.test(officialWebsite)&&<a href={officialWebsite} target="_blank" rel="noopener noreferrer"><FaIcon name="globe" size={15}/> Sito ufficiale</a>}
+          {editorialScope&&<ContextualEditorialAdminLink {...editorialScope}/>}
           <button type="button" onClick={()=>scrollToDetailSection('cb-place-map')}><FaIcon name="map" size={15}/> Mappa</button>
         </div>
       </DossierHero>
@@ -235,7 +241,7 @@ export function RefugeProfile({place,routes,loadingRoutes,nearbyPlaces,allPlaces
         {hasContact&&<div className="cb-refuge-contact-links">
           {place.phone&&<a href={'tel:'+place.phone.replace(/[^+\d]/g,'')}><FaIcon name="phone" size={13}/>{place.phone}</a>}
           {place.email&&<a href={'mailto:'+place.email}><FaIcon name="envelope" size={13}/>{place.email}</a>}
-          {place.website&&/^https:\/\//.test(place.website)&&<a href={place.website} target="_blank" rel="noopener noreferrer"><FaIcon name="globe" size={13}/>Sito web</a>}
+          {officialWebsite&&/^https:\/\//.test(officialWebsite)&&<a href={officialWebsite} target="_blank" rel="noopener noreferrer"><FaIcon name="globe" size={13}/>Sito web</a>}
           {!isShelter&&bookingHref&&<a href={bookingHref} target="_blank" rel="noopener noreferrer"><FaIcon name="calendar-days" size={13}/>Prenotazione ufficiale</a>}
         </div>}
         {hasManager&&<FactLines place={place} keys={isShelter?SHELTER_MANAGER:MANAGEMENT}/>}</div>}

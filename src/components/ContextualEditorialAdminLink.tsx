@@ -2,17 +2,16 @@ import { useEffect, useState } from 'react';
 import { useAuthUser } from '../lib/auth';
 import { COMMUNITY_ACCOUNTS_READY } from '../lib/communityAccess';
 import { isEditorialAdmin } from '../lib/editorialCms';
-import { editorialAdminHref } from '../lib/editorialNavigation';
-import { canonicalClaimScope, type ClaimScope } from '../lib/organizationClaimRequest';
+import {canonicalEditorialScope,editorialAdminHref,type EditorialScope} from '../lib/editorialNavigation';
 
-export function ContextualEditorialAdminLink(scope:ClaimScope) {
+export function ContextualEditorialAdminLink(scope:EditorialScope) {
   const user=useAuthUser();
   if(import.meta.env.VITE_EDITORIAL_ADMIN_ENABLED!=='true'||!COMMUNITY_ACCOUNTS_READY||!user||
-     !canonicalClaimScope(scope)) return null;
+     !canonicalEditorialScope(scope)) return null;
   return <VerifiedLink key={user.id} {...scope} />;
 }
 
-function VerifiedLink(scope:ClaimScope) {
+function VerifiedLink(scope:EditorialScope) {
   const [allowed,setAllowed]=useState(false);
   useEffect(()=>{
     let current=true;
