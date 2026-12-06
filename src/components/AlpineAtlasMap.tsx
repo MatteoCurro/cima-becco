@@ -1,4 +1,5 @@
 import { HomeSatelliteAtmosphere } from '../map/homeSatelliteAtmosphere';
+import type {HomeFocusFrameRequest} from '../map/homeFocusFrame';
 import type { HomeMapWeather } from '../lib/homeMapWeather';
 import { createAtlasIcon, isAtlasIconName } from './AtlasIcon';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -12,6 +13,7 @@ import { installMountainBasemap, setMountainBasemap, setMountainTerrain, Mountai
 import { addRouteHoverLayer, setRouteHover } from '../map/layers';
 import { nearestRoutePointIndex } from '../lib/routeHover';
 import { atlasCameraFrame, type AtlasCameraFrame } from '../map/atlasCamera';
+import { checkHomeFocusViewport, type FocusPixelRect } from '../map/homeFocusViewport';
 import { addAlpinePlaceLayers, alpinePlacesGeoJSON } from '../map/alpineOverlays';
 import { chooseClearTerrainBearing } from '../map/terrainCamera';
 import { initialAtlasPitch } from '../map/initialAtlasPitch';
@@ -124,6 +126,10 @@ interface Props {
   fitNaturalPoints?:boolean;
   /** Opt-in zoom for dense route node groups; standard atlas remains max 14. */
   maxFitNaturalZoom?:number;
+  /** Optional, complete and explicitly selected editorial Focus. V1 never supplies it. */
+  focusCameraProfile?:HomeFocusFrameRequest|null;
+  /** Optional candidate-only visual envelope in canvas CSS pixels, after overlay space is reserved. */
+  focusPixelSafeArea?:(bounds:FocusPixelRect)=>FocusPixelRect;
   /** Opt-in closer camera for individual locations; shared atlas remains unchanged. */
   initialPointZoom?:number;
   /** Override only this map's initial base style; other Atlas maps keep user preference. */
@@ -188,7 +194,7 @@ function navigateToFrame(map:MapLibreMap,frame:AtlasCameraFrame,resetZoom=false)
     map.fitBounds(frame.bounds,{padding:frame.padding,maxZoom:frame.maxZoom,duration:400});
   }
 }
-export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,contextualPoints=NO_NATURAL_POINTS,illustrativeRegions=NO_SECTOR_REGIONS,climbingApproaches=NO_CLIMBING_APPROACHES,naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,maxFitNaturalZoom=14,initialPointZoom=13,onNaturalSelect,onNaturalHover,onCoordinatePick,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,highlightedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=NO_WATER,selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap:requestedBasemap,controlledHomeBasemap,onHomeBasemapChange,onHomeProjectionChange,homeAtmosphere,pitch:requestedPitch,onCameraSettled,onWebglUnavailable,highlightedNaturalSlug=null,highlightedPlaceSlug=null,presentation='index',naturalPreviewHref,routePreviewHref}:Props) {
+export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,contextualPoints=NO_NATURAL_POINTS,illustrativeRegions=NO_SECTOR_REGIONS,climbingApproaches=NO_CLIMBING_APPROACHES,naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,maxFitNaturalZoom=14,focusCameraProfile=null,focusPixelSafeArea,initialPointZoom=13,onNaturalSelect,onNaturalHover,onCoordinatePick,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,highlightedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=NO_WATER,selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap:requestedBasemap,controlledHomeBasemap,onHomeBasemapChange,onHomeProjectionChange,homeAtmosphere,pitch:requestedPitch,onCameraSettled,onWebglUnavailable,highlightedNaturalSlug=null,highlightedPlaceSlug=null,presentation='index',naturalPreviewHref,routePreviewHref}:Props) {
   const v1=typeof document!=='undefined'&&document.documentElement.classList.contains('cb-cimabecco-v1');
   const initialBasemap=requestedBasemap??(v1&&presentation==='index'?'topo':preferredBasemap());
   const initialProvider=preferredTileProvider();
@@ -257,12 +263,40 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
     selected,selectedPoint,places,kind,naturalPoints,naturalSourceLines,
     naturalPolygons,selectedPolygonSlug,routes,fitNaturalSourceLines,
     fitNaturalPoints,maxFitNaturalZoom,initialPointZoom,
+    focusProfile:presentation==='home'?focusCameraProfile:null,
   }),[selected,selectedPoint,places,kind,naturalPoints,naturalSourceLines,
     naturalPolygons,selectedPolygonSlug,routes,fitNaturalSourceLines,
-    fitNaturalPoints,maxFitNaturalZoom,initialPointZoom]);
+    fitNaturalPoints,maxFitNaturalZoom,initialPointZoom,presentation,focusCameraProfile]);
   const frameKey=frame?.key??'';
   const frameRef=useRef(frame);
   frameRef.current=frame;
+  useEffect(()=>{
+    const map=mapRef.current;
+    const host=container.current;
+    if(presentation!=='home'||!focusCameraProfile||!focusPixelSafeArea||!ready||!map||!host)return;
+    const measure=()=>{
+      if(mapRef.current!==map||map.isMoving())return;
+      const canvas=map.getCanvas();
+      // This is a measurement only. It never writes to the camera or restarts its animation.
+      try {
+        const bounds=focusPixelSafeArea({left:0,top:0,right:canvas.clientWidth,bottom:canvas.clientHeight});
+        host.dataset.focusPixelFit=checkHomeFocusViewport(focusCameraProfile,bounds,p=>map.project(p),8);
+      } catch {host.dataset.focusPixelFit='unavailable';}
+    };
+    let timer:number|undefined;
+    // The DEM reanchors the camera after tiles arrive. Wait for the settled
+    // pose, including reanchors that do not produce another idle event.
+    const queue=()=>{window.clearTimeout(timer);timer=window.setTimeout(measure,180);};
+    map.on('idle',queue);
+    map.on('resize',queue);
+    map.on('moveend',queue);
+    queue();
+    return()=>{
+      window.clearTimeout(timer);
+      map.off('idle',queue);map.off('resize',queue);map.off('moveend',queue);
+      delete host.dataset.focusPixelFit;
+    };
+  },[presentation,focusCameraProfile,focusPixelSafeArea,ready]);
   const target=selected??selectedPoint;
   const targetLat=target?.lat,targetLng=target?.lng,targetName=target?.name;
   const targetIcon=selectedPoint?(isAtlasIconName(selectedPoint.icon)?selectedPoint.icon:'map-pin'):

@@ -195,3 +195,40 @@ html.cb-cimabecco-v1 .cbv1-unavailable{display:block;color:#afcbbb;padding:9px 0
 }
 .cbv1-home .cbv1-home-map-options .cb-map-layer-options{bottom:auto;top:calc(100% + var(--cb-space-1))}
 @media(max-width:700px){.cbv1-home .cbv1-home-map-options{top:60px;left:10px}}
+
+/* Opt-in Focus: keep the original canvas height and let the page scroll to the cards. */
+@media(max-width:730px){
+ .cbv1-home .cbv1-stage:has(> .cbv1-stage__media > .cbv1-home-map--focus-weather-band),
+ .cbv1-home .cbv1-stage__media:has(> .cbv1-home-map--focus-weather-band),
+ .cbv1-home .cbv1-home-map--focus-weather-band{height:auto}
+ .cbv1-home .cbv1-home-map--focus-weather-band{
+   display:grid;
+   grid-template: var(--cbv1-stage-view-height) auto / minmax(0,1fr) minmax(0,1fr);
+   background:var(--cbv1-paper,#f5f4ed);
+ }
+ .cbv1-home .cbv1-home-map--focus-weather-band > .cb-atlas-map-wrap{
+   grid-column:1/-1;
+   min-height:0;
+ }
+ html.cb-cimabecco-v1 .cbv1-home .cbv1-home-map--focus-weather-band > .focusPhotoCard{
+   grid-area:2/1;
+   position:static;
+   max-width:none;
+   margin:4px;
+   box-shadow:none;
+   animation:none;
+ }
+ .cbv1-home .cbv1-home-map--focus-weather-band > #mapBottom{
+   grid-row:2;grid-column:1/-1;
+   position:static;
+   min-width:0;
+   padding:4px;
+   align-items:stretch;
+ }
+ .cbv1-home .cbv1-home-map--focus-weather-band > .focusPhotoCard + #mapBottom{grid-column:2}
+ .cbv1-home .cbv1-home-map--focus-weather-band #weatherChip{
+   width:100%;
+   max-width:none;
+   box-shadow:none;
+ }
+}
