@@ -26,3 +26,6 @@
 }
 @keyframes cb-gpx-withdrawing { to { transform:rotate(1turn); } }
 @media (prefers-reduced-motion:reduce) { .cb-gpx-withdraw-spinner { animation:none; } }
+
+.cb-gpx-review-sketch { cursor:default; }
+.cb-gpx-review-description { white-space:pre-wrap; overflow-wrap:anywhere; }

@@ -1,11 +1,10 @@
 import { useMemo, useState } from 'react';
 import { nearestPhotoTrackPoint, type PhotoTrackPoint } from '../lib/gpxPhoto';
 import type { ParsedGpx } from '../lib/gpx';
+import {fitGpxSketch,GPX_SKETCH_HEIGHT as H,GPX_SKETCH_WIDTH as W} from '../lib/gpxSketch';
 import { CheckIcon, LocationArrowIcon } from './icons';
 
 export type PhotoTrack = Pick<ParsedGpx, 'points' | 'times' | 'segments' | 'elevations' | 'sourceQuality'>;
-const W = 640, H = 260, INSET = 24;
-const n = Math.PI / 180;
 
 export function GpxPhotoPosition({track, value, suggested, onChange}: {
   track: PhotoTrack; value: PhotoTrackPoint | null;
@@ -16,18 +15,8 @@ export function GpxPhotoPosition({track, value, suggested, onChange}: {
   const { project, unproject, lines, samples } = useMemo(() => {
     const samples = track.segments.flatMap((s, i) => s.endIndexExclusive - s.startIndex < 2 ? [] :
       track.points.slice(s.startIndex, s.endIndexExclusive).map(([lng,lat]) => ({lng,lat,segmentIndex:i,method:'manual'} as const)));
-    let west = Infinity, east = -Infinity, south = Infinity, north = -Infinity;
-    for (const {lng,lat} of samples) {
-      west=Math.min(west,lng); east=Math.max(east,lng); south=Math.min(south,lat); north=Math.max(north,lat);
-    }
-    const midX = samples.length ? (west+east)/2 : 0, midY = samples.length ? (south+north)/2 : 0;
-    const cos = Math.max(.01, Math.cos(midY*n));
-    const scale = Math.min((W-2*INSET)/Math.max((east-west)*cos,1e-6),(H-2*INSET)/Math.max(north-south,1e-6));
-    const project = (lng:number,lat:number):[number,number] => [W/2+(lng-midX)*cos*scale,H/2-(lat-midY)*scale];
-    const unproject = (x:number,y:number):[number,number] => [midX+(x-W/2)/(cos*scale),midY-(y-H/2)/scale];
-    const lines = track.segments.map((seg) => track.points.slice(seg.startIndex, seg.endIndexExclusive)
-      .map(([lng,lat],i)=> (i?'L':'M') + project(lng,lat).map(x=>x.toFixed(2)).join(',')).join(' '));
-    return {project,unproject,lines,samples};
+    const segments=track.segments.map(seg=>track.points.slice(seg.startIndex,seg.endIndexExclusive));
+    return {...fitGpxSketch(segments),samples};
   }, [track]);
   const shown = candidate ?? value;
   const marker = shown ? project(shown.lng,shown.lat) : null;
