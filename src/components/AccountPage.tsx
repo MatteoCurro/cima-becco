@@ -15,6 +15,7 @@ import {ClimbingModerationPanel} from './ClimbingModerationPanel';
 import { AuthModal } from './AuthModal';
 import { DossierPageShell } from '../cimabecco-v1/DossierPageShell';
 import { PublicProfileSettings } from './PublicProfileSettings';
+import { GPX_CONTRIBUTION_ENABLED } from './gpxContributionApi';
 
 import {MyContentAccountNav,MyContentAssignments,MyContentDesk,myContentView} from './MyContentAccount';
 
@@ -93,7 +94,8 @@ export function AccountPage() {
                   ? <AccountRoutes user={user} routes={routes} error={error} onRetry={reload} />
                   : <section className="ac-card">
                       <h2 className="ac-h2">Il tuo spazio su Cima Becco</h2>
-                      <p>Puoi già gestire la tua identità, i luoghi salvati e la visibilità del profilo. Il diario dei percorsi e la pubblicazione dei GPX arriveranno in seguito: nessuna traccia viene condivisa automaticamente.</p>
+                      <p>Puoi gestire la tua identità, i luoghi salvati e la visibilità del profilo. Nessuna traccia viene condivisa automaticamente.</p>
+                      {GPX_CONTRIBUTION_ENABLED&&<a className="ac-btn soft" href={import.meta.env.BASE_URL+'#import'}>Importa un GPX</a>}
                     </section>
                 )}
                 {overview && <AccountCompleted userId={user.id} />}

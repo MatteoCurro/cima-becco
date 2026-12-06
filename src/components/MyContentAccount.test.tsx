@@ -30,6 +30,7 @@ vi.mock('../lib/editorialNavigation',async loadActual=>({
   get DOSSIER_MANAGEMENT_ENABLED(){return f.management;},
 }));
 vi.mock('../lib/api',()=>({
+  SUPABASE_CONFIGURED:false,
   COMMUNITY_ARCHIVE_ENABLED:false,errorText:()=> 'Errore',
   supabase:{from:(name:string)=>{
     const calls:unknown[][]=[];

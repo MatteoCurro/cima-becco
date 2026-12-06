@@ -1,0 +1,9 @@
+# Tracce GPX nel pannello Community
+
+Candidato consolidato per il flusso Importa → Ritaglia → Salva la traccia → Il mio Becco → Proposte e contributi → Le mie tracce GPX. Il visualizzatore e il download restano disponibili senza account. A funzione spenta il comando di salvataggio e lo storico non vengono mostrati.
+
+**Confini.** Si salva solo la geometria finale normalizzata, non il GPX originale, gli orari o altri metadati del dispositivo. Per salvare occorre un account con email confermata. La traccia resta privata per impostazione iniziale; l’approvazione automatica delle geometrie coerenti è indipendente dal consenso esplicito alla condivisione. Lo storico mostra le ultime 100 ricevute del solo account autenticato, senza geometria, senza caricare la mappa, senza dedurre itinerari o statistiche e senza collegamenti a permalink non ancora disponibili. Una proposta privata ancora in revisione può essere ritirata e corretta; nessuna modifica alle schede ufficiali dell’Atlante.
+
+**Integrazione.** Le due migrazioni GPX sono additive. L’abilitazione dell’account è ora verificata nella migrazione GPX stessa: il vecchio ramo dipendeva da un helper del pacchetto Media/Storage che non è in main. Non va importato né riapplicato il vecchio pacchetto Media per usare questo flusso. Il database continua ad applicare i controlli di proprietà e stato; il browser non decide l’approvazione.
+
+**Prima della produzione.** Nessun cambio al workflow Pages o alle variabili esistenti: `VITE_COMMUNITY_GPX_ENABLED` rimane spento nei build pubblici attuali. Provare le due migrazioni sullo schema di staging effettivo, verificare gli endpoint autenticati e anonimi via PostgREST e controllare il flusso di revisione/revoca prima di un rilascio separato. Non riapplicare contemporaneamente #278 o #340. Foto su Storage, correlati editoriali completi e permalink/sitemap delle tracce pubbliche non fanno parte di questo candidato.

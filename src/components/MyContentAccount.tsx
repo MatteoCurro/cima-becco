@@ -1,11 +1,14 @@
-import {useEffect,useState} from 'react';
+import {lazy,Suspense,useEffect,useState} from 'react';
 import {accountHref,useHash} from '../lib/accountRoute';
 import {dossierManagementHref,DOSSIER_MANAGEMENT_ENABLED} from '../lib/editorialNavigation';
 import {readMyAssignments,type MyAssignmentsLoad,type MyAssignmentsPage} from '../lib/myContentAssignments';
 import {ClimbingContributionHistory} from './ClimbingContributionHistory';
 import {EditorialWorkspaceShell} from './EditorialWorkspaceShell';
 import {SiteHeader} from './SiteChrome';
+import {GPX_CONTRIBUTION_ENABLED} from './gpxContributionApi';
 import './MyContentAccount.css';
+
+const AccountGpxSubmissions=lazy(()=>import('./AccountGpxSubmissions').then(m=>({default:m.AccountGpxSubmissions})));
 
 const BASE=import.meta.env.BASE_URL;
 const ASSIGNMENTS='#account/assegnazioni';
@@ -43,7 +46,12 @@ export function MyContentDesk({accountId,view}:{accountId:string;view:'assignmen
       <section className="ac cb-my-content__body" aria-label="Contenuti del tuo account">
         {view==='assignments'
           ? <MyContentAssignments accountId={accountId} heading={false}/>
-          : <ClimbingContributionHistory userId={accountId}/>}
+          : <>
+              {GPX_CONTRIBUTION_ENABLED&&<Suspense fallback={<p role="status">Caricamento delle tue tracce…</p>}>
+                <AccountGpxSubmissions key={accountId} accountId={accountId}/>
+              </Suspense>}
+              <ClimbingContributionHistory userId={accountId}/>
+            </>}
       </section>
     </EditorialWorkspaceShell>
   </>;
