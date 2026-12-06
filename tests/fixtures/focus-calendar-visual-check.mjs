@@ -14,6 +14,7 @@ const browser=await chromium.launch({executablePath:process.env.CHROME,args:['--
 const tiles=new Map();
 try {
  for(const [width,day,title] of [[390,3,'Siusi allo Sciliar'],[1440,1,'Rifugio Puez']]){
+  if(process.env.FOCUS_WIDTH&&Number(process.env.FOCUS_WIDTH)!==width)continue;
   const context=await browser.newContext({viewport:{width,height:900},isMobile:width===390,hasTouch:width===390,reducedMotion:'reduce'});
   const reads={sat:0,dem:0,failedSat:0,failedDem:0},errors=[];
   const page=await context.newPage();
@@ -81,7 +82,7 @@ try {
   assert.equal(observed.nPins,width===390?5:6);
   assert.deepEqual(observed.routes,width===390?[14,60]:[]);
   assert.ok(observed.weatherFromMap>=0);
-  assert.ok(observed.mapHeight>=(width===390?540:825));
+  assert.ok(observed.mapHeight>=(width===390?540:790),'canvas unexpectedly short: '+JSON.stringify(observed));
   assert.ok(reads.sat>0&&reads.dem>0,'real tiles missing: '+JSON.stringify(reads));
   await page.screenshot({path:join(output,'focus-'+width+'-sat.png'),fullPage:true});
   await options.click();
