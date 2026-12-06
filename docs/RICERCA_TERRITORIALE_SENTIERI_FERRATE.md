@@ -146,3 +146,9 @@ VITE_TRAIL_AREA_PILOT=true CB_TRAIL_PILOT_PACK="$staging/pilot" npm run dev -- -
 ```
 
 Per l'opzionale regione, aggiungere `VITE_TRAIL_REGION_NETWORK_PILOT=true` e `CB_TRAIL_REGIONAL_PACK=/percorso/abr13` puntando al pacchetto regionale originale di [#378](https://github.com/MatteoCurro/cima-becco/pull/378). Il build con funzione attiva si ferma se manca un pacchetto configurato o se le celle non corrispondono al manifest; il build normale non include i pacchetti. Prima di un'eventuale attivazione regionale rivedere la licenza e mantenere il credito all'origine del dato, come da Bibbia.
+
+### Attivazione Pages (solo campione principale)
+
+`config/trail-area-pilot.json` è il solo interruttore di Pages. Con `enabled: true`, la build rigenera il campione dai dati già versionati nel checkout, senza scaricare dati: stage in una directory temporanea, poi Vite controlla digest e presenza degli asset. Con `enabled: false`, non genera né copia il pacchetto e scompare il comando nell'indice. Nessun aggiornamento alle sitemap e nessuna attivazione del pacchetto Abruzzo.
+
+Entrata unica da **Sentieri → Cerca in una zona**. Link diretto sul dominio: `/?zona=1#routes`. Il percorso diretto rispetta lo stesso interruttore e la stessa indicazione «Ricerca sperimentale: copre solo zone campione, non tutta Italia.»
