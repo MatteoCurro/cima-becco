@@ -44,6 +44,12 @@ RURAL_CANDIDATES = DATA / "atlas" / "rural-classification-candidates-v1.json"
 RURAL_NAME = re.compile(r"^(?:malga|casera|casere|baita|alpeggio)\b", re.I)
 
 
+# A staffed, bookable seasonal refuge is not an unmanned bivouac. Keep
+# this correction scoped to the verified OSM identity, not to names or tags.
+MANAGED_REFUGE_EVIDENCE = {
+    "way/199506056": {"sourceUrl":"https://www.rifugiomarmolada.it/capanna/index.php","note":"Rifugio stagionale gestito con ristoro, pernottamento e prenotazione; riscontro: https://www.fassa.com/it/dove-dormire/capanna-punta-penia","recordedAt":"2026-12-06","previousKind":"bivacco"},
+}
+
 @lru_cache(maxsize=1)
 def official_rural_osm_types():
     """Only exact OSM IDs supported by an explicit territorial source."""
@@ -142,6 +148,9 @@ def parse_item(row):
     # reinstate the old classification after the next data refresh.
     if verified:
         kind = verified["kind"]
+    managed_refuge = MANAGED_REFUGE_EVIDENCE.get(osm_key)
+    if managed_refuge:
+        kind = "rifugio"
     if not kind:
         return None
     ident = f"osm-{row.get('type','node')[0]}-{row['id']}"
@@ -159,6 +168,7 @@ def parse_item(row):
               "note":verified.get("classificationNote",""),
               "previousKind":"rifugio" if tags.get("tourism") == "alpine_hut" else kind}}
            if verified else {}),
+        **({"classificationEvidence": managed_refuge} if managed_refuge else {}),
         **({"elevationM": round(ele)} if ele is not None and 0 < ele < 4800 else {}),
         **({"elevationSource": "osm"} if ele is not None and 0 < ele < 4800 else {}),
         **({"wikidata": tags["wikidata"]} if re.fullmatch(r"Q\d+", tags.get("wikidata","")) else {}),
