@@ -9,7 +9,11 @@ const firstBatch=[
 ] as const;
 const official=(code:string)=>'https://sentieroitalia.cai.it/track/si-'+code.toLowerCase()+'/';
 const track=(slug:string)=>'/data/trekking-tracks/sentiero-italia/'+slug+'.json';
-// The production build ignores the development environment variable. The\n// committed flag is activated only by a separate release decision.\nconst enabled=()=>import.meta.env.DEV\n  ? import.meta.env.VITE_TRAIL_TITLE_PILOT==='true'\n  : release.version===1&&release.enabled===true;
+// The production build ignores the development environment variable. The
+// committed flag is activated only by a separate release decision.
+const enabled=()=>import.meta.env.DEV
+  ? import.meta.env.VITE_TRAIL_TITLE_PILOT==='true'
+  : release.version===1&&release.enabled===true;
 const fold=(text:string)=>text.normalize('NFD').replace(/\p{Diacritic}/gu,'')
   .toLocaleLowerCase('it-IT').trim().replace(/\s+/gu,' ');
 
