@@ -18,7 +18,7 @@ try {
     if(u.pathname.startsWith('/styles/'))return r.fulfill({json:style,headers:{'access-control-allow-origin':'*'}});
     return r.abort();
   });
-  await page.goto(origin+'/trekking/');
+  await page.goto(origin+'/#atlante/trekking');
   const search=page.locator('#cbv1-trek-search');
   const hit=page.locator('[data-trail-title-result]');
   const names=['P11','Pietracamela','Duca degli Abruzzi'];
