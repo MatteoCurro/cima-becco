@@ -7,9 +7,7 @@ const f=vi.hoisted(()=>({user:null as AuthUser|null,confirmed:false,management:t
 vi.mock('../lib/auth',()=>({useAuthUser:()=>f.user,acceptSuggestedUsername:async()=>{throw Error('No writes in fixture');}}));
 vi.mock('../lib/myRoutes',()=>({useMyRoutes:()=>({routes:[],error:null,reload:()=>{}})}));
 vi.mock('./AtlasIcon',()=>({AtlasIcon:()=>null}));
-vi.mock('./SiteChrome',()=>({SiteHeader:()=> <header>Testata Cima Becco</header>}));
-vi.mock('./AccountIdentity',()=>({AccountIdentity:()=>null}));
-vi.mock('./AccountParts',()=>({Breadcrumb:()=>null}));
+vi.mock('./SiteChrome',()=>({SiteFooter:()=>null,SiteHeader:()=> <header>Testata Cima Becco</header>}));
 vi.mock('./AccountRoutes',()=>({AccountRoutes:()=>null}));
 vi.mock('./AccountSaved',()=>({AccountSaved:()=>null}));
 vi.mock('./AccountStats',()=>({AccountStats:()=>null}));
@@ -17,7 +15,6 @@ vi.mock('./AccountCompleted',()=>({AccountCompleted:()=> <p>Imprese esistenti</p
 vi.mock('./ClimbingModerationPanel',()=>({ClimbingModerationPanel:()=>null}));
 vi.mock('./AuthModal',()=>({AuthModal:()=>null}));
 vi.mock('./PublicProfileSettings',()=>({PublicProfileSettings:()=> <p>Impostazioni reali del profilo</p>}));
-vi.mock('../cimabecco-v1/DossierPageShell',()=>({DossierPageShell:({children,stage}:{children:React.ReactNode;stage:React.ReactNode})=><>{stage}{children}</>}));
 vi.mock('./ClimbingContributionHistory',()=>({
   ClimbingContributionHistory:({userId}:{userId:string})=><p>Le mie modifiche alle falesie: {userId}</p>,
 }));
@@ -99,7 +96,7 @@ test('private account links reach real sections; only an authorized paged list o
   go('#account');
   expect(screen.getByText('Impostazioni reali del profilo')).toBeTruthy();
   expect(screen.getByText('Imprese esistenti')).toBeTruthy();
-  expect(screen.getByRole('link',{name:'Impostazioni del profilo'}).getAttribute('href')).toBe('/#settings/profile');
+  expect(screen.getByRole('link',{name:'Impostazioni del profilo'}).getAttribute('href')).toBe('#settings/profile');
 
   f.user={...user,id:'other-test'};
   view.rerender(<AccountPage />);go('#account/assegnazioni');
