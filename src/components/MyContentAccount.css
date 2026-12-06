@@ -1,6 +1,6 @@
 .cb-my-content__nav {display:flex;flex-wrap:wrap;gap:.35rem .5rem;margin-block-end:1rem;min-inline-size:0;}
-.cb-my-content__nav a {min-inline-size:0;padding:.45rem .6rem;overflow-wrap:anywhere;}
-.cb-my-content__nav [aria-current=page] {font-weight:700;outline:1px solid currentColor;outline-offset:-2px;}
+.cb-my-content__nav a {min-inline-size:0;padding:.45rem .6rem;overflow-wrap:anywhere;color:var(--cbv1-text);}
+.cb-my-content__nav [aria-current=page] {font-weight:700;outline:1px solid currentColor;outline-offset:-2px;background:var(--cbv1-lime);}
 .cb-my-content__body {min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere;}
 .cb-my-content__assignments li {display:flex;align-items:center;flex-wrap:wrap;gap:.4rem .6rem;}
 .cb-my-content__assignments li+li {margin-block-start:.65rem;}
