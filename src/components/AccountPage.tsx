@@ -13,9 +13,7 @@ import { AccountCompleted } from './AccountCompleted';
 import {ClimbingContributionHistory} from './ClimbingContributionHistory';
 import {ClimbingModerationPanel} from './ClimbingModerationPanel';
 import { AuthModal } from './AuthModal';
-import { SiteFooter, SiteHeader } from './SiteChrome';
-import './accountDiary.css';
-import { PublicProfileSettings } from './PublicProfileSettings';
+import { PrivateAccountFrame } from './PrivateAccountFrame';
 
 import {MyContentAccountNav,MyContentAssignments,MyContentDesk,myContentView} from './MyContentAccount';
 
@@ -39,9 +37,7 @@ export function AccountPage() {
     return <MyContentDesk key={user.id+':'+content} accountId={user.id} view={content}/>;
 
   return (
-    <div className="cbv1-account-page">
-      <SiteHeader center={null} />
-      <main className="ac cb-personal-shell">
+    <PrivateAccountFrame overlays={authOpen && <AuthModal onClose={() => setAuthOpen(false)} />}>
         {user ? (
           <>
             <AccountIdentity user={user} view={view} />
@@ -88,7 +84,6 @@ export function AccountPage() {
                 {overview && <a className="ac-btn soft cb-personal-import" href="#import" onClick={openImportHere}>
                   <UploadIcon size={18} /> Analizza GPX
                 </a>}
-                {overview && <PublicProfileSettings />}
                 {(overview || content==='contributions') && <ClimbingContributionHistory key={user.id} userId={user.id}/>}
                 {overview && user.isAdmin && <ClimbingModerationPanel enabled={true}/>}
               </aside>
@@ -103,9 +98,6 @@ export function AccountPage() {
             </button>
           </div>
         )}
-      </main>
-      <SiteFooter />
-      {authOpen && <AuthModal onClose={() => setAuthOpen(false)} />}
-    </div>
+    </PrivateAccountFrame>
   );
 }

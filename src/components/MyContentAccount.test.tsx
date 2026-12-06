@@ -94,7 +94,7 @@ test('private account links reach real sections; only an authorized paged list o
   expect(screen.getByText('Le mie modifiche alle falesie: owner-test')).toBeTruthy();
   expect(screen.queryByText('Imprese esistenti')).toBeNull();
   go('#account');
-  expect(screen.getByText('Impostazioni reali del profilo')).toBeTruthy();
+  expect(screen.queryByText('Impostazioni reali del profilo')).toBeNull();
   expect(screen.getByText('Imprese esistenti')).toBeTruthy();
   expect(screen.getByRole('link',{name:'Impostazioni del profilo'}).getAttribute('href')).toBe('#settings/profile');
 
