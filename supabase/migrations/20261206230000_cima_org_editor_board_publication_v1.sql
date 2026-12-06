@@ -152,4 +152,23 @@ begin
   );
 end;
 $$;
+
+-- Read only one's active scoped assignment. Do not expose roles or other drafts.
+create function public.cima_org_board_editor_publish_capability(
+  p_kind text,p_atlas_id text,p_expected_assignment uuid
+) returns boolean language plpgsql security definer set search_path='' as $$
+declare v_assignment uuid;
+begin
+  v_assignment := cima_cms_private.require_board_draft_assignment(p_kind,p_atlas_id,p_expected_assignment,false);
+  return exists (
+    select 1 from cima_cms_private.org_board_publication_settings s
+    join public.cima_org_assignments a on a.id=v_assignment and a.role='editor'
+    where s.singleton and s.enabled and s.editor_enabled
+  );
+end;
+$$;
+revoke all on function public.cima_org_board_editor_publish_capability(text,text,uuid)
+  from public,anon,authenticated;
+grant execute on function public.cima_org_board_editor_publish_capability(text,text,uuid)
+  to authenticated;
 commit;
