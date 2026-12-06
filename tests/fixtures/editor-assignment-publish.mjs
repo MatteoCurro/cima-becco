@@ -112,6 +112,16 @@ try {
   assert.equal((await state(editor,editAssignment,pub.id)).can_withdraw,true);
   await assert.rejects(state(outsider,editAssignment,pub.id),denied);
   await assert.rejects(state(editor,assignment,pub.id),stale);
+  const bareId=await request(editor,'select public.cima_org_save_board_draft($1,$2,$3,$4,$5::jsonb,$6::jsonb) as result',
+    [kind,gym,editAssignment,randomUUID(),encode({...course,title:'Bozza senza stato tecnico'}),encode(sessions)]);
+  const bare=(await state(editor,editAssignment,bareId));
+  assert.equal(bare.can_publish,true);
+  assert.equal((await feed()).length,1); // saving a draft is never publication
+  await request(editor,'select public.cima_org_set_board_publication($1,$2,$3,$4,$5,$6,$7,$8) as result',
+    [kind,gym,editAssignment,bareId,bare.draft_revision,null,0,'publish']);
+  assert.equal((await feed())[0].title,'Bozza senza stato tecnico');
+  await request(editor,'select public.cima_org_set_board_publication($1,$2,$3,$4,$5,$6,$7,$8) as result',
+    [kind,gym,editAssignment,bareId,bare.draft_revision,bare.draft_revision,1,'withdraw']);
   await op('news_direct_open');
   const rich={post_type:'news',title:'Notizia del redattore',body:'Una notizia formattata',body_v1:{version:1,body:{type:'doc',content:[{type:'paragraph',content:[{type:'text',text:'Una notizia formattata',marks:[{type:'bold'}]}]}]}}};
   const n=await request(editor,'select public.cima_org_publish_news_direct($1,$2,$3,$4,$5::jsonb) as result',[kind,gym,editAssignment,randomUUID(),encode(rich)]);
@@ -130,6 +140,6 @@ try {
   await assert.rejects(direct(editor,editAssignment),denied);
   await op('close');
   await assert.rejects(direct(editor,editAssignment),denied);
-  assert.deepEqual(await total(),{p:3,s:2,n:6});
+  assert.deepEqual(await total(),{p:4,s:3,n:8});
   console.log('PASS scoped board publication: existing manager flow, editor OFF rollback, course/news publish on own assignment, private projection, replay, withdrawal and revoked assignment.');
 } finally { await db.close(); }
