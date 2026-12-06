@@ -19,6 +19,14 @@
 
 **Desktop:** shell V1 esistente, feed leggibile a sinistra e copertina/anteprima selezionata a destra, senza nascondere le statistiche dietro hover. Focus e pulsante riproducono l'anteprima; abbandonata l'anteprima, ritorno alla copertina. **Mobile:** header e filtri in colonna, KPI leggibili senza scorrimento orizzontale, tap esplicito per mappa/foto, ritorno alla stessa posizione del feed. Segnaposto sobrio, niente mappe vuote; separare dati mancanti, caricamento ed errore. Verifiche tastiera, rotazione, focus, contrasto e reduced motion.
 
+### Riferimenti di prodotto: Wikiloc, Strava e la voce di Cima Becco
+
+- **[Wikiloc](https://help.wikiloc.com/article/806-search-trails-by-profiles):** uscite facili da ritrovare per disciplina e periodo, con foto, mini-mappa del GPX e dati leggibili (km, D+, durata solo quando misurata). L'anteprima non è una mappa interattiva per ogni riga: caricare la mappa solo aprendo o selezionando l'uscita. Tenere [le raccolte](https://help.wikiloc.com/article/677-your-trail-lists) separate da ciò che si è fatto.
+- **[Strava](https://support.strava.com/en-us/articles/15402175-your-strava-profile-page):** profilo con identità riconoscibile e diario cronologico, riepilogo per periodo e progressi per disciplina. In «Il mio Becco» mettere in alto avatar, nickname, bio breve e copertina facoltativa; sotto, un riepilogo del periodo e le ultime uscite. Nel diario lasciare data, titolo, disciplina e dati tecnici nella stessa posizione su ogni scheda.
+- **Cima Becco:** collegare l'uscita alla scheda dell'Atlante solo quando la relazione è confermata; nessuna scorciatoia generica che interrompa il diario. Tenere distinti sentieri, ferrate, falesia, boulder e indoor; per la roccia usare il libretto salite, con i gradi nella scala originale. Usare l'irriverenza negli stati vuoti e nei futuri traguardi, per esempio «La vetta non viene da te» accanto a «Aggiungi un’uscita», non in difficoltà, avvisi, privacy, numeri o pulsanti. Niente classifiche o social globale in V1.
+
+**Primo taglio navigabile:** riusare l'attuale percorso «Il mio Becco» e la grafica interna del sito; mettere in ordine intestazione, Diario, Statistiche, Salvati e Contributi senza nuovi dati pubblici. Non scambiare una spunta o un GPX importato per un'uscita. Copertina, foto e statistiche si collegano soltanto quando il dato è disponibile e con i rispettivi controlli di visibilità; nel frattempo non inventare valori o riempitivi. Sul pubblico mostrare solo elementi condivisi singolarmente; una revoca deve far sparire anche anteprima e mappa.
+
 ## Cosa calcolare e attribuire
 
 | Dato | Regola V1 |
