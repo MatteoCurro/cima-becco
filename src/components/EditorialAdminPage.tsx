@@ -6,6 +6,7 @@ import { isEditorialAdmin } from '../lib/editorialCms';
 import { AuthModal } from './AuthModal';
 import { OrganizationEditorialCms } from './OrganizationEditorialCms';
 import { EditorialWorkspaceShell } from './EditorialWorkspaceShell';
+import { EditorialAdminConsole } from './EditorialAdminConsole';
 import { SiteHeader } from './SiteChrome';
 import {editorialAdminHref} from '../lib/editorialNavigation';
 import {adminOverviewHref,readAdminOverviewView} from '../lib/editorialAdminOverview';
@@ -18,7 +19,11 @@ const editorEnabled = import.meta.env.VITE_EDITORIAL_ADMIN_ENABLED === 'true';
 const unifiedWorkspace = import.meta.env.VITE_EDITORIAL_ADMIN_WORKSPACE_ENABLED === 'true';
 
 const LazyOverview=lazy(()=>import('./EditorialAdminOverview').then(module=>({default:module.EditorialAdminOverview})));
-const titles={overview:'Panoramica',claims:'Riscatti',assignments:'Incarichi'} as const;
+const pages={
+  overview:{title:'Panoramica',description:'Rivedi le richieste in attesa e lo stato delle schede che gestisci.'},
+  claims:{title:'Richieste di riscatto',description:'Esamina le richieste di accesso delle palestre e delle sezioni CAI.'},
+  assignments:{title:'Incarichi',description:'Controlla chi può gestire una scheda e quando scade l’incarico.'},
+} as const;
 
 const LazyMedia = EDITORIAL_MEDIA_ENABLED
   ? lazy(()=>import('./EditorialAdminMedia').then(module=>({default:module.EditorialAdminMedia}))) : null;
@@ -66,18 +71,19 @@ function AdminSession({accountId}:{accountId:string}) {
   </Suspense> : overview ? <Suspense fallback={<p role="status">Apertura della console…</p>}>
     <LazyOverview key={overview} view={overview} accountId={accountId}/>
   </Suspense> : <OrganizationEditorialCms workspaceNav onSelectedName={setSelectedName}/>;
-  // The navigation and the private media/editor components stay behind the existing account check.
-  return <><SiteHeader center={null}/>
-    <EditorialWorkspaceShell context="Amministrazione" title={media?'Libreria Media':overview?titles[overview]:selectedName??'Contenuti dell’Atlante'}
-      returnLink={mediaView?.gymId?{href:editorialAdminHref({kind:'gym',atlasId:mediaView.gymId}),label:'Torna alla gestione della scheda'}:undefined}
-      navigation={[
-        {href:adminOverviewHref('overview'),label:'Panoramica',current:overview==='overview'},
-        {href:adminOverviewHref('claims'),label:'Riscatti',current:overview==='claims'},
-        {href:adminOverviewHref('assignments'),label:'Incarichi',current:overview==='assignments'},
-        {href:editorialAdminHref(),label:'Contenuti',current:!media&&!overview},
-        ...(LazyMedia?[{href:editorialMediaHref(),label:'Libreria Media',current:media}]:[]),
-      ]}>
-      <div className="cb-org-admin--workspace">{content}</div>
-    </EditorialWorkspaceShell>
-  </>;
+  // The console and private components stay behind the existing account check.
+  const title=media?'Libreria Media':overview?pages[overview].title:selectedName??'Contenuti dell’Atlante';
+  return <EditorialAdminConsole home={homeHref()} title={title}
+    sectionTitle={!media&&!overview&&selectedName?'Contenuti':undefined}
+    description={overview?pages[overview].description:!media&&!selectedName?'Cerca una scheda e aprila per modificarla.':undefined}
+    returnLink={mediaView?.gymId?{href:editorialAdminHref({kind:'gym',atlasId:mediaView.gymId}),label:'Torna alla gestione della scheda'}:undefined}
+    navigation={[
+      {id:'overview',href:adminOverviewHref('overview'),label:'Panoramica',current:overview==='overview'},
+      {id:'claims',href:adminOverviewHref('claims'),label:'Riscatti',current:overview==='claims'},
+      {id:'assignments',href:adminOverviewHref('assignments'),label:'Incarichi',current:overview==='assignments'},
+      {id:'content',href:editorialAdminHref(),label:'Contenuti',current:!media&&!overview},
+      ...(LazyMedia?[{id:'media' as const,href:editorialMediaHref(),label:'Libreria Media',current:media}]:[]),
+    ]}>
+    {content}
+  </EditorialAdminConsole>;
 }
