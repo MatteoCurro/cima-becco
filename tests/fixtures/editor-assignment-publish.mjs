@@ -96,7 +96,13 @@ try {
   assert.deepEqual(await feed(),[]);
   assert.deepEqual(await total(),{p:1,s:1,n:3});
   await assert.rejects(direct(editor,editAssignment),denied);
+  const cap=actor=>request(actor,'select public.cima_org_board_editor_publish_capability($1,$2,$3) as result',[kind,gym,editAssignment]);
+  assert.equal(await cap(editor),false);
+  await assert.rejects(cap(null),denied);
+  await assert.rejects(cap(outsider),denied);
   await q('update cima_cms_private.org_board_publication_settings set editor_enabled=true where singleton');
+  assert.equal(await cap(editor),true);
+  await assert.rejects(request(editor,'select public.cima_org_board_editor_publish_capability($1,$2,$3) as result',[kind,'it-gym-0236',editAssignment]),denied);
   const attempt={attempt:randomUUID(),post:{...course,title:'Corso del redattore'}};
   const pub=await direct(editor,editAssignment,attempt);
   assert.deepEqual(await direct(editor,editAssignment,attempt),pub);
