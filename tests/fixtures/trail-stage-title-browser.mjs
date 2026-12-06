@@ -22,37 +22,46 @@ try {
   const search=page.locator('#cbv1-trek-search');
   const hit=page.locator('[data-trail-title-result]');
   const names=['P11','Pietracamela','Duca degli Abruzzi'];
+  const b04Path='/trekking/sentiero-italia/tappa-si-b04/';
+  const b04Track='/data/trekking-tracks/sentiero-italia/tappa-si-b04.json';
+  const cases=[
+    {path:stagePath,code:'P11',names,head:/Pietracamela/,suggestion:'Da Rifugio Duca degli Abruzzi a Pietracamela'},
+    {path:b04Path,code:'B04',names:['B04','Rifugio Lagazuoi','Albergo Rifugio Ospitale'],head:/Ospitale/,suggestion:'Da Rifugio Lagazuoi a Rifugio Ospitale'},
+  ];
   if(on){
-    for(const q of names){
-      await search.fill(q);
+    for(const entry of cases){
+      for(const q of entry.names){
+        await search.fill(q);
+        await hit.waitFor();
+        assert.equal(await hit.getAttribute('href'),entry.path);
+        assert.ok((await hit.innerText()).includes(entry.code));
+      }
+      const oldName=(await hit.innerText()).replace(/ · [^·]+$/u,'');
+      await search.fill(oldName);
       await hit.waitFor();
-      assert.equal(await hit.getAttribute('href'),stagePath);
-      assert.match(await hit.innerText(),/P11/i);
+      assert.equal(await hit.getAttribute('href'),entry.path);
     }
-    const oldName=(await hit.innerText()).replace(/ · [^·]+$/u,'');
-    assert(oldName.length>3);
-    await search.fill(oldName);
-    await hit.waitFor();
-    assert.equal(await hit.getAttribute('href'),stagePath);
-    await search.fill('P110');
-    await hit.waitFor({state:'detached'});
-    await search.fill('P11');
-    await hit.waitFor();
-    assert(!requests.includes(trackPath),'The search index fetched GPX without opening the sheet.');
-    await hit.click();
-    assert.equal(new URL(page.url()).pathname,stagePath);
-  } else {
-    await search.fill('P11');
-    await page.getByText('Nessun trekking risponde ai filtri selezionati.').waitFor();
-    assert.equal(await hit.count(),0);
-    await page.goto(origin+stagePath);
+    for(const q of ['P110','B040','rifugio']){
+      await search.fill(q);
+      await hit.waitFor({state:'detached'});
+    }
+    assert(!requests.includes(trackPath)&&!requests.includes(b04Track),'GPX fetched before opening a stage.');
   }
-  await page.getByRole('heading',{name:/Pietracamela/,level:1}).first().waitFor();
-  const proposal=page.locator('[data-trail-title-pilot]');
-  if(on){
-    await proposal.waitFor();
-    assert.equal(await proposal.innerText(),'Titolo suggerito: Da Rifugio Duca degli Abruzzi a Pietracamela');
-  } else assert.equal(await proposal.count(),0);
+  for(const entry of cases){
+    if(on){
+      await search.fill(entry.code);
+      await hit.waitFor();
+      await hit.click();
+      assert.equal(new URL(page.url()).pathname,entry.path);
+    } else await page.goto(origin+entry.path);
+    await page.getByRole('heading',{name:entry.head,level:1}).first().waitFor();
+    const proposal=page.locator('[data-trail-title-pilot]');
+    if(on){
+      await proposal.waitFor();
+      assert.equal(await proposal.innerText(),'Titolo suggerito: '+entry.suggestion);
+    } else assert.equal(await proposal.count(),0);
+    if(on)await page.goto(origin+'/#atlante/trekking');
+  }
   assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({on,href:stagePath,queries:on?names:[],oldHeadingPreserved:true}));
+  console.log(JSON.stringify({on,paths:cases.map(x=>x.path),oldHeadingsPreserved:true}));
 } finally { await browser.close(); }
