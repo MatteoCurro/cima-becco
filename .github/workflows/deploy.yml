@@ -51,6 +51,16 @@ jobs:
           }
           NODE
       - run: npm run typecheck
+      # The daily Atlas deploys use the same release artifact. Without both
+      # deliberate inputs, the pilot stays off and the existing Focus is built.
+      - name: Validate optional Focus pilot
+        id: focus_pilot
+        env:
+          CIMABECCO_FOCUS_PILOT_START: ${{ vars.CIMABECCO_FOCUS_PILOT_START }}
+        run: |
+          start="$(node scripts/stage_focus_pilot.mjs prepare)"
+          echo "start=$start" >> "$GITHUB_OUTPUT"
+
       - name: Site address
         id: site
         run: |
@@ -93,6 +103,7 @@ jobs:
         run: node --test scripts/test_org_board_rollout.mjs
       - run: npm run build
         env:
+          VITE_CIMABECCO_FOCUS_PILOT_START: ${{ steps.focus_pilot.outputs.start }}
           # GitHub Pages serves a project site under /<repo>/, so asset URLs
           # need that prefix. With a custom domain (public/CNAME present) the
           # site lives at the root, so the prefix is dropped automatically.
@@ -141,6 +152,11 @@ jobs:
           TERRA_MAPBOX_TOKEN: ${{ vars.CIMABECCO_MAPBOX_ACCESS_TOKEN }}
         run: |
           node -e "require('node:fs').writeFileSync('dist/terra-forma-v1/config.js','window.CB_TERRA_MAPBOX_TOKEN='+JSON.stringify(process.env.TERRA_MAPBOX_TOKEN||'')+';\\n')"
+
+      - name: Include verified Focus pilot in the existing Pages artifact
+        env:
+          CIMABECCO_FOCUS_PILOT_START: ${{ steps.focus_pilot.outputs.start }}
+        run: node scripts/stage_focus_pilot.mjs stage dist
 
       - name: Check uncompressed Pages artifact budget
         run: node scripts/check_pages_artifact_budget.mjs dist
