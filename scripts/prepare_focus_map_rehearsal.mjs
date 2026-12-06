@@ -24,9 +24,21 @@ export function prepareFocusMapRehearsal(calendar,sourceRoutes){
   })}}))};
 }
 
-if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
-  const [calendar,routes,...extra]=process.argv.slice(2);
-  if(!calendar||!routes||extra.length)throw Error('Uso: node scripts/prepare_focus_map_rehearsal.mjs <calendario> <routes.json>');
-  const read=p=>JSON.parse(readFileSync(p,'utf8'));
-  console.log(JSON.stringify(prepareFocusMapRehearsal(read(calendar),read(routes)),null,2));
+export function focusRehearsalBrowserPayload(rehearsal){
+  const scenes=rehearsal.days.map(day=>day.scene);
+  if(rehearsal.timezone!=='Europe/Rome'||scenes.length!==9||
+    new Set(scenes.map(scene=>scene?.id)).size!==9||
+    !scenes.every(scene=>typeof scene?.id==='string'))
+    throw Error('Il pacchetto Focus richiede nove scene distinte in Europe/Rome.');
+  return {schemaVersion:'home-focus-pilot-map-v2',timezone:'Europe/Rome',scenes};
 }
+
+if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
+  const [calendar,routes,option,...extra]=process.argv.slice(2);
+  if(!calendar||!routes||extra.length||(option&&option!=='--browser'))
+    throw Error('Uso: node scripts/prepare_focus_map_rehearsal.mjs <calendario> <routes.json> [--browser]');
+  const read=p=>JSON.parse(readFileSync(p,'utf8'));
+  const prepared=prepareFocusMapRehearsal(read(calendar),read(routes));
+  console.log(JSON.stringify(option==='--browser'?focusRehearsalBrowserPayload(prepared):prepared,null,2));
+}
+

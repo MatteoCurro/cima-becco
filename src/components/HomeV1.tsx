@@ -81,7 +81,7 @@ export function HomeV1({routes,pilotScene=null}:{routes:Route[];pilotScene?:Focu
  const [camera,setCamera]=useState<{lat:number;lng:number}|null>(null);
  const [weatherState,setWeatherState]=useState<{key:string;data:HomeMapWeather|null;error?:boolean}|null>(null);
  const [lastGoodAtmosphere,setLastGoodAtmosphere]=useState<HomeMapWeather|null>(null);
- const now=useMemo(()=>new Date(),[]);
+ const now=useMemo(()=>new Date(),[pilotScene?.id]);
  const date=romeDay(now);
  const hasPilot=pilotScene!==null;
  useEffect(()=>{
@@ -257,3 +257,4 @@ export function HomeV1({routes,pilotScene=null}:{routes:Route[];pilotScene?:Focu
    stage={stage} stageLabel="Territorio del giorno sulla mappa" railLabel="Territorio del giorno"
    railFooter={footer}>{editorial}</AtlasShell>;
 }
+
