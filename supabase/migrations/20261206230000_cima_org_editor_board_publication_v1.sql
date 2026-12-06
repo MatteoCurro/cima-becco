@@ -17,6 +17,7 @@ declare
   v_can_publish_role boolean;
   v_can_withdraw_role boolean;
   v_editor_enabled boolean;
+  v_is_editor boolean;
 begin
   v_assignment := cima_cms_private.require_board_draft_assignment(p_kind,p_atlas_id,p_expected_assignment,false);
   select * into v_post from cima_cms_private.org_board_posts b
@@ -27,12 +28,12 @@ begin
     where s.draft_id=v_post.id and s.assignment_id=v_assignment order by s.publication_generation desc limit 1;
   select s.enabled,s.editor_enabled into v_enabled,v_editor_enabled from cima_cms_private.org_board_publication_settings s where s.singleton;
   select (a.role='manager' or (a.role='editor' and coalesce(v_editor_enabled,false))),
-    (a.role in ('manager','editor')) into v_can_publish_role,v_can_withdraw_role
+    (a.role in ('manager','editor')), (a.role='editor') into v_can_publish_role,v_can_withdraw_role,v_is_editor
   from public.cima_org_assignments a where a.id=v_assignment;
   return jsonb_build_object('enabled',coalesce(v_enabled,false),'draft_revision',v_post.revision,'published_revision',v_published,
     'publication_generation',coalesce(v_generation,0),
-    'can_publish',coalesce(v_enabled,false) and v_can_publish_role and v_post.review_revision is not null
-      and v_post.review_revision=v_post.revision and v_published is distinct from v_post.revision,
+    'can_publish',coalesce(v_enabled,false) and v_can_publish_role
+      and (v_post.review_revision=v_post.revision or (v_is_editor and coalesce(v_editor_enabled,false))) and v_published is distinct from v_post.revision,
     'can_withdraw',v_can_withdraw_role and v_published is not null);
 end;
 $$;
@@ -49,6 +50,7 @@ declare
   v_public_id uuid;
   v_enabled boolean;
   v_sessions jsonb;
+  v_editor_without_marker boolean;
 begin
   if p_action is null or p_action not in ('publish','withdraw') then
     raise exception 'invalid publication action' using errcode='22023';
@@ -78,11 +80,13 @@ begin
         values (v_post.id,v_public_id,v_generation+1,v_post.kind,v_post.atlas_id,v_assignment);
     end if;
   else
-    select s.enabled and (s.editor_enabled or exists (
-      select 1 from public.cima_org_assignments a where a.id=v_assignment and a.role='manager'
-    )) into v_enabled from cima_cms_private.org_board_publication_settings s where s.singleton for share;
+    select s.enabled and (s.editor_enabled or a.role='manager'), s.editor_enabled and a.role='editor'
+      into v_enabled,v_editor_without_marker
+    from cima_cms_private.org_board_publication_settings s
+    join public.cima_org_assignments a on a.id=v_assignment
+    where s.singleton for share of s;
     if v_enabled is distinct from true then raise exception 'board publication disabled' using errcode='42501'; end if;
-    if v_post.review_revision is distinct from v_post.revision then
+    if not coalesce(v_editor_without_marker,false) and v_post.review_revision is distinct from v_post.revision then
       raise exception 'current draft revision is not ready' using errcode='PT409';
     end if;
     if v_published is distinct from v_post.revision then
