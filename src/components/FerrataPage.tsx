@@ -220,6 +220,7 @@ function ReviewedFerrataDetail({entry}:{entry:ReviewedVieferrate}){
           <DetailSectionHeading kicker="01 / PERCORSO" title="Caratteristiche della ferrata"/>
           <p>{entry.editorial.ferrata}</p><DetailFacts rows={facts}/>
         </section>
+        <FerrataMappedGpx entry={{id:entry.canonicalId,slug:entry.slug}}/>
         <section className="cb-location-section">
           <DetailSectionHeading kicker="02 / AVVICINAMENTO" title="Accesso e avvicinamento"/>
           <p>{entry.editorial.approach}</p>

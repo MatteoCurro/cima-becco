@@ -1,5 +1,7 @@
 """Offline gates for mapped GPX, without any service calls."""
 import copy
+import hashlib
+import json
 import importlib.util
 import unittest
 from pathlib import Path
@@ -62,6 +64,54 @@ class TestPatGpxStage(unittest.TestCase):
         self.reg["crs"] = "EPSG:3857"
         with self.assertRaisesRegex(ValueError, "CRS"):
             module.stage(self.reg, self.doc)
+
+    def test_reviewed_dossier_downloads_have_exact_immutable_source_bytes(self):
+        def read(path):
+            return json.loads((PATH.parents[1] / path).read_text(encoding="utf-8"))
+
+        root = PATH.parents[1]
+        snapshot = root / "data/snapshots/ferrata-trentino-cc0-gpx-v1"
+        manifest = read("src/data/ferrataPatMappedGpxV1.json")
+        dossiers = read("public/data/atlas/ferrata-vieferrate-reviewed-v1.json")
+        published = {(d["canonicalId"], d["slug"]): d for d in dossiers["entities"]
+                     if d["status"] == "published" and d["qualityGate"] == "G2"}
+        seen_ids = set()
+        seen_hashes = set()
+        for row in manifest["entries"]:
+            self.assertNotIn(row["id"], seen_ids)
+            seen_ids.add(row["id"])
+            self.assertNotIn(row["sha256"], seen_hashes)
+            seen_hashes.add(row["sha256"])
+            asset = root / "public/data/ferrata-gpx/pat-trentino-v1" / row["filename"]
+            data = asset.read_bytes()
+            self.assertEqual(data, (snapshot / row["filename"]).read_bytes())
+            self.assertEqual(row["sha256"], hashlib.sha256(data).hexdigest())
+            if row.get("channel") != "reviewed-vieferrate":
+                continue
+            dossier = published[(row["id"], row["slug"])]
+            tree = ET.fromstring(data)
+            self.assertEqual(len(tree.findall(".//g:trkseg", g)), 1)
+            pts = tree.findall(".//g:trkpt", g)
+            self.assertEqual(row["pointCount"], len(pts))
+            self.assertFalse(tree.findall(".//g:time", g) or tree.findall(".//g:ele", g))
+            ref = dossier["geo"]
+            if row["number"] == "E01":
+                self.assertEqual(ref["role"], "ferrata_entry")
+                self.assertEqual(row["pointCount"], 24)
+                offsets = (0, 50)
+            elif row["number"] == "E747":
+                self.assertEqual(ref["role"], "ferrata_reference")
+                self.assertEqual(row["pointCount"], 241)
+                offsets = (700, 800)  # Known non-technical reference, not a cable location.
+            else:
+                self.fail("A new reviewed mapping needs its own role/offset review")
+            closest = min(module.distance((float(p.get("lon")), float(p.get("lat"))),
+                                          (ref["lng"], ref["lat"])) for p in pts)
+            self.assertTrue(offsets[0] <= closest <= offsets[1])
+        self.assertIn("cb-ferrata-vf-0115", seen_ids)
+        self.assertIn("cb-ferrata-vf-0114", seen_ids)
+        self.assertNotIn("cb-ferrata-vf-0110", seen_ids)  # R31 entry-point conflict.
+        self.assertNotIn("vieferrate:article:7ebaf04c3ad464c54ce5", seen_ids)
 
     def test_source_reference_not_treated_as_ferrata_entry(self):
         self.reg["records"][0]["sourceReference"] = {"lat":45.93, "lng":10.8914, "role":"ferrata_entry"}
