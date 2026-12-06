@@ -35,10 +35,10 @@ it('reports refusal without a replacement RPC if the CAI target already has a ma
   f.rpc.mockResolvedValue({error:{code:'22023',message:'active manager; use explicit reassignment'},data:null});
   render(<OrganizationClaimReview target={cai}/>);
   fireEvent.click(await screen.findByRole('button',{name:'Esamina richiesta'}));
-  fireEvent.change(screen.getByLabelText('Ruolo da assegnare'),{target:{value:'manager'}});
+  expect(screen.queryByLabelText('Ruolo da assegnare')).toBeNull();
   fireEvent.change(screen.getByLabelText('Motivo della decisione'),{target:{value:'Revisione della richiesta.'}});
   fireEvent.click(screen.getByRole('button',{name:'Conferma esito'}));
-  await screen.findByText('Questa scheda ha già un responsabile. L’approvazione non lo ha sostituito.');
+  await screen.findByText('Questa scheda ha già un incarico incompatibile. Nessun incarico è stato sostituito.');
   expect(f.eq).toHaveBeenCalledWith('atlas_id',cai.atlas_id);
   expect(f.rpc.mock.calls.map(([name])=>name)).toEqual(['cima_org_review_claim']);
 });
@@ -54,13 +54,13 @@ it('verifies exactly one explicit address and assigns only editor after confirma
   fireEvent.click(assignment.getByRole('button',{name:'Verifica account'}));
   await screen.findByText('Account verificato.');
   fireEvent.change(assignment.getByLabelText('Motivo dell’assegnazione'),{target:{value:'Supporto editoriale.'}});
-  const button=assignment.getByRole('button',{name:'Assegna come redattore'}) as HTMLButtonElement;
+  const button=assignment.getByRole('button',{name:'Assegna gestione scheda'}) as HTMLButtonElement;
   expect(button.disabled).toBe(true);
   expect(screen.queryByText(address)).toBeNull();
   expect(screen.queryByText('fixture-user')).toBeNull();
   fireEvent.click(assignment.getByRole('checkbox'));
   fireEvent.click(button);
-  await screen.findByText('Ruolo di redattore assegnato.');
+  await screen.findByText('Gestione della scheda assegnata.');
   expect(f.rpc.mock.calls).toEqual([
     ['cima_org_lookup_account',{p_email:address}],
     ['cima_org_assign',{p_kind:'gym',p_atlas_id:gym.atlas_id,p_user_id:'fixture-user',p_role:'editor',p_reason:'Supporto editoriale.'}],
@@ -76,6 +76,6 @@ it('rejects ambiguous matches, does not render returned identities, and does not
   fireEvent.change(screen.getByRole('textbox',{name:'Email esatta di un account già verificato'}),{target:{value:'utente@example.test'}});
   fireEvent.click(screen.getByRole('button',{name:'Verifica account'}));
   await screen.findByText('Nessuna corrispondenza univoca con un account verificato.');
-  expect(screen.queryByRole('button',{name:'Assegna come redattore'})).toBeNull();
+  expect(screen.queryByRole('button',{name:'Assegna gestione scheda'})).toBeNull();
   await waitFor(()=>expect(f.rpc).toHaveBeenCalledTimes(1));
 });

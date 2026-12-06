@@ -4,18 +4,19 @@ import { OrganizationGalleryPanel } from './OrganizationGalleryPanel';
 import { OrganizationDescriptionReview } from './OrganizationDescriptionReview';
 import { OrganizationClaimReview } from './OrganizationClaimReview';
 import { DescriptionPublicationControls } from './DescriptionPublicationControls';
-import { adapters, differences, fieldDefinitions, getEditorialTarget, getEntry, listRevisions, pageTargets, restoreRevision, saveRevision, type EditorialContent, type Entry, type Revision, targetKey, type OrganizationKind, type Target } from '../lib/editorialCms';
-import { editorialAdminHref, editorialDossierHref, readEditorialDestination, type EditorialDestination } from '../lib/editorialNavigation';
+import { adapters, differences, fieldDefinitions, getEditorialTarget, getEntry, listRevisions, pageTargets, restoreRevision, saveRevision, type EditorialContent, type Entry, type Revision, targetKey, type EditorialKind, type Target } from '../lib/editorialCms';
+import { editorialAdminHref, editorialDossierHref, readAtlasEditorialDestination, type AtlasEditorialDestination } from '../lib/editorialNavigation';
 
+import {isShelterEditorialKind,SHELTER_EDITORIAL} from '../lib/shelterEditorial';
 import {EDITORIAL_MEDIA_ENABLED,editorialMediaHref} from '../lib/editorialMediaNavigation';
 
-type RequestedView = { destination: EditorialDestination; selectedFromList?:Target };
+type RequestedView = { destination: AtlasEditorialDestination; selectedFromList?:Target };
 type TargetLookup = { request:RequestedView; target:Target|null };
 
 export function OrganizationEditorialCms({workspaceNav=false,onSelectedName}:{workspaceNav?:boolean;onSelectedName?:(value:string|null)=>void}={}) {
   // This component only mounts after EditorialAdminPage has verified the server gate.
-  const [requested,setRequested]=useState<RequestedView>(()=>({destination:readEditorialDestination(window.location.search)}));
-  const [kind,setKind]=useState<OrganizationKind>(()=>requested.destination.mode==='target'?requested.destination.scope.kind:'cai');
+  const [requested,setRequested]=useState<RequestedView>(()=>({destination:readAtlasEditorialDestination(window.location.search)}));
+  const [kind,setKind]=useState<EditorialKind>(()=>requested.destination.mode==='target'?requested.destination.scope.kind:'cai');
   const [text,setText]=useState('');
   const [filter,setFilter]=useState('');
   const [page,setPage]=useState(0);
@@ -26,7 +27,7 @@ export function OrganizationEditorialCms({workspaceNav=false,onSelectedName}:{wo
   const selected=requested.selectedFromList??(lookup?.request===requested?lookup.target:null);
   useEffect(()=>{onSelectedName?.(selected?.display_name??null);},[onSelectedName,selected?.display_name]);
   useEffect(()=>{
-    const onPopState=()=>setRequested({destination:readEditorialDestination(window.location.search)});
+    const onPopState=()=>setRequested({destination:readAtlasEditorialDestination(window.location.search)});
     window.addEventListener('popstate',onPopState);
     return()=>window.removeEventListener('popstate',onPopState);
   },[]);
@@ -45,7 +46,7 @@ export function OrganizationEditorialCms({workspaceNav=false,onSelectedName}:{wo
     const url=new URL(href,window.location.origin);
     if(url.pathname!==window.location.pathname||url.search!==window.location.search)
       window.history.pushState(null,'',href);
-    const next=readEditorialDestination(url.search);
+    const next=readAtlasEditorialDestination(url.search);
     setRequested({destination:next,selectedFromList:next.mode==='target'&&target?.active?target:undefined});
   }
   const [error,setError]=useState(false);
@@ -70,8 +71,8 @@ export function OrganizationEditorialCms({workspaceNav=false,onSelectedName}:{wo
     </div>
     : <>
       <form className="cb-editorial-catalog__filters" onSubmit={e=>{e.preventDefault();browse(0,text.trim());setRetry(n=>n+1);}}>
-        <label>Tipo di scheda <select value={kind} onChange={e=>{setKind(e.target.value==='gym'?'gym':'cai');setText('');browse(0,'');}}>
-          {Object.entries(adapters).map(([id,a])=><option key={id} value={id}>{a.label}</option>)}
+        <label>Tipo di scheda <select value={kind} onChange={e=>{setKind(e.target.value as EditorialKind);setText('');browse(0,'');}}>
+          {Object.entries(adapters).filter(([id])=>SHELTER_EDITORIAL||!isShelterEditorialKind(id)).map(([id,a])=><option key={id} value={id}>{a.label}</option>)}
         </select></label>
         <label>Cerca per nome <input value={text} onChange={e=>setText(e.target.value)} maxLength={100} /></label>
         <button className="btn btn-accent">Cerca</button>
@@ -131,18 +132,21 @@ function Editor({target,close,titleInShell}:{target:Target;close:()=>void;titleI
     finally {setPending(false);}
   }
   const publicHref=editorialDossierHref(target);
+  const organization=target.kind==='gym'||target.kind==='cai'?{...target,kind:target.kind}:null;
+  const isAtlasShelter=isShelterEditorialKind(target.kind);
   const diff=chosen?differences(target.kind,entry?.content??{},chosen.content):[];
   const details=entry===undefined
     ? <p role="status">{message?'Editor non disponibile.':'Apertura dell’editor…'}</p>
     : <>
-      <p>Il salvataggio crea una versione privata. Da qui puoi poi pubblicare la descrizione.</p>
+      {isAtlasShelter?<p>La bozza è privata. Pubblica la descrizione e il sito ufficiale dopo aver verificato la fonte.</p>:
+        <p>Il salvataggio crea una versione privata. Da qui puoi poi pubblicare la descrizione.</p>}
       <form className="cb-editorial-catalog__form" onSubmit={e=>void commit(e)}>
         {adapters[target.kind].fields.map(key=>{
           const f=fieldDefinitions[key];
           const props={value:draft[key]??'',maxLength:f.max,disabled:pending,onChange:(e:React.ChangeEvent<HTMLInputElement|HTMLTextAreaElement>)=>setDraft(d=>({...d,[key]:e.target.value}))};
           return <label key={key}>{f.label}{f.control==='textarea'?<textarea {...props} rows={6}/>:<input type={f.control} {...props}/>}</label>;
         })}
-        <button className="btn btn-accent" disabled={pending||!dirty}>Salva nuova revisione</button>
+        <button className="btn btn-accent" disabled={pending||!dirty}>{isAtlasShelter?'Salva bozza':'Salva nuova revisione'}</button>
       </form>
       <DescriptionPublicationControls target={target} entry={entry} dirty={dirty||pending}/>
     </>;
@@ -168,18 +172,18 @@ function Editor({target,close,titleInShell}:{target:Target;close:()=>void;titleI
     </section>}
   </>;
   const panels=[
-    {id:'scheda',label:'Descrizione',content:details},
+    {id:'scheda',label:isAtlasShelter?'Contenuto':'Descrizione',content:details},
     {id:'cronologia',label:'Cronologia',content:history},
-    {id:'proposte',label:'Proposte',content:entry!==undefined?<OrganizationDescriptionReview
-      target={target} entry={entry} busy={pending||dirty} onBusy={setPending} onAdopt={row=>{
+    ...(organization?[{id:'proposte',label:'Proposte',content:entry!==undefined?<OrganizationDescriptionReview
+      target={organization} entry={entry} busy={pending||dirty} onBusy={setPending} onAdopt={row=>{
         setEntry(row);setDraft(row.content);setChosen(null);setConfirm(false);
         void listRevisions(target).then(setRevisions).catch(()=>setMessage('Riapri la scheda per aggiornare la cronologia.'));
-      }}/>:<p role="status">Attendi l’apertura della scheda.</p>},
+      }}/>:<p role="status">Attendi l’apertura della scheda.</p>}]:[]),
     ...(target.kind==='gym'?[{id:'foto',label:'Foto',content:<>
       {EDITORIAL_MEDIA_ENABLED&&(dirty||pending?<p>Salva o scarta la descrizione prima di aprire la Libreria Media.</p>:<a className="btn btn-light" href={editorialMediaHref(target.atlas_id)}>Apri foto in Libreria Media</a>)}
       <OrganizationGalleryPanel atlasId={target.atlas_id}/>
     </>}]:[]),
-    {id:'incarichi',label:'Riscatti e incarichi',content:<OrganizationClaimReview target={target}/>},
+    ...(organization?[{id:'incarichi',label:'Riscatti e incarichi',content:<OrganizationClaimReview target={organization}/>}]:[]),
   ];
   return <div className="cb-editorial-workspace__panel">
     {!titleInShell&&<h3>{target.display_name}</h3>}
@@ -195,6 +199,6 @@ function Editor({target,close,titleInShell}:{target:Target;close:()=>void;titleI
       <button className="btn btn-light" type="button" disabled={pending} onClick={close}>Esci senza salvare</button>
     </div>}
     {message&&<p role="status">{message}</p>}
-    <EditorialWorkspacePanels label="Strumenti della scheda" initial="scheda" panels={panels}/>
+    <EditorialWorkspacePanels label="Strumenti della scheda" initial={organization&&window.location.hash==='#incarichi'?'incarichi':'scheda'} panels={panels}/>
   </div>;
 }

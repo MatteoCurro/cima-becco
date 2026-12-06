@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Entry, Target } from '../lib/editorialCms';
+import {isShelterEditorialKind} from '../lib/shelterEditorial';
 import { changeDescriptionPublication, getDescriptionPublication, type PublicationAction, type PublicationState } from '../lib/descriptionPublication';
 
 export function DescriptionPublicationControls({target, entry, dirty}: {target: Target; entry: Entry | null; dirty: boolean}) {
@@ -19,7 +20,9 @@ export function DescriptionPublicationControls({target, entry, dirty}: {target: 
     return () => controller.abort();
   }, [target]);
 
-  const hasText = Boolean(entry?.content.description?.trim());
+  const shelter=isShelterEditorialKind(target.kind);
+  const noun=shelter?'Contenuto':'Descrizione';
+  const hasText = Boolean(entry?.content.description?.trim()||(shelter&&entry?.content.website_url?.trim()));
   const canPublish = Boolean(state && entry && hasText && !dirty && !blocked && !pending &&
     state.published_revision_id !== entry.revision_id);
   const canWithdraw = Boolean(state?.published_revision_id && entry && !blocked && !pending);
@@ -40,18 +43,19 @@ export function DescriptionPublicationControls({target, entry, dirty}: {target: 
     try {
       const confirmed = await changeDescriptionPublication(target, operation.action, operation.draft, operation.version);
       setState(confirmed);
-      setNotice(operation.action === 'publish' ? 'Descrizione pubblicata.' : 'Descrizione ritirata. Ai nuovi caricamenti torna quella dell’Atlante.');
+      setNotice(operation.action === 'publish' ? (shelter?'Contenuto pubblicato.':'Descrizione pubblicata.')
+        : shelter?'Contenuto ritirato. La scheda torna ai dati dell’Atlante.':'Descrizione ritirata. Ai nuovi caricamenti torna quella dell’Atlante.');
     } catch (error) {
       setBlocked(true);
       setNotice(error instanceof Error ? error.message : 'Operazione non confermata. Riapri la scheda prima di riprovare.');
     } finally { inFlight.current = false; setPending(false); setOperation(undefined); }
   }
 
-  return <section className="cb-editorial-publication" aria-label="Pubblicazione descrizione">
-    <h4>Pubblicazione descrizione</h4>
+  return <section className="cb-editorial-publication" aria-label={'Pubblicazione '+noun.toLowerCase()}>
+    <h4>Pubblicazione {noun.toLowerCase()}</h4>
     <p>{!state ? (notice ? 'Stato pubblico non confermato.' : 'Verifica dello stato pubblico…') : state.published_revision_no === null
-      ? 'Nessuna descrizione editoriale pubblicata. Il sito usa il testo originale dell’Atlante.'
-      : 'Il sito mostra la revisione ' + state.published_revision_no + '. Le altre revisioni restano private.'}</p>
+      ? shelter?'La scheda usa i dati originali dell’Atlante.':'Nessuna descrizione editoriale pubblicata. Il sito usa il testo originale dell’Atlante.'
+      : shelter?'Il contenuto è visibile sulla scheda.':'Il sito mostra la revisione ' + state.published_revision_no + '. Le altre revisioni restano private.'}</p>
     {notice && <p role="status">{notice}</p>}
     {dirty && <p>Salva la bozza prima di pubblicarla.</p>}
     {!operation && <>
@@ -59,8 +63,8 @@ export function DescriptionPublicationControls({target, entry, dirty}: {target: 
       <button className="btn btn-light" type="button" disabled={!canWithdraw} onClick={() => choose('withdraw')}>Ritira</button>
     </>}
     {operation && <div role="group" aria-label="Conferma pubblicazione descrizione">
-      <p>{operation.action === 'publish' ? 'Conferma: rendere pubblica solo la descrizione della revisione ' + operation.revisionNo + '? Non inserire dati personali o note riservate.'
-        : 'Conferma: rimuovere la descrizione editoriale dal sito? La cronologia resta intatta.'}</p>
+      <p>{operation.action === 'publish' ? shelter?'Conferma: pubblicare la descrizione e il sito ufficiale salvati?':'Conferma: rendere pubblica solo la descrizione della revisione ' + operation.revisionNo + '? Non inserire dati personali o note riservate.'
+        : shelter?'Conferma: tornare ai dati originali dell’Atlante? La cronologia resta intatta.':'Conferma: rimuovere la descrizione editoriale dal sito? La cronologia resta intatta.'}</p>
       {!confirmedTarget && !pending && <p>La revisione è cambiata. Annulla e controlla la nuova versione prima di confermare.</p>}
       <button className="btn btn-accent" type="button" disabled={!confirmedTarget}
         onClick={() => void commit()}>{operation.action === 'publish' ? 'Conferma pubblicazione' : 'Conferma ritiro'}</button>{' '}

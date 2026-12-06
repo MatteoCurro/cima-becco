@@ -74,10 +74,13 @@ try{
   }else for(const width of [390,1440]){
     const page=await open(true,width);
     await page.goto(origin+'/amministrazione/');
+    if(width===390)await page.locator('.cb-admin-console__mobile summary').click();
     const media=page.getByRole('link',{name:'Libreria Media',exact:true});
     await media.click();
     assert.equal(new URL(page.url()).pathname+new URL(page.url()).search,path);
+    if(width===390)await page.locator('.cb-admin-console__mobile summary').click();
     assert.equal(await media.getAttribute('aria-current'),'page');
+    if(width===390)await page.locator('.cb-admin-console__mobile summary').press('Escape');
     const start=page.getByRole('button',{name:'Inizia revisione foto'});
     await start.click();
     const region=page.getByRole('region',{name:'Modifica copertina dell’album'});
