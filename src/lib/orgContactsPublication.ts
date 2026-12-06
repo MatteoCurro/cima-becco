@@ -3,7 +3,8 @@ import { SUPABASE_CONFIGURED, supabase } from './api';
 import type { OrganizationKind, Target } from './editorialCms';
 import type { PublicationAction } from './descriptionPublication';
 
-export const ORG_CONTACTS_ENABLED = import.meta.env.VITE_EDITORIAL_ORG_CONTACTS_ENABLED === 'true';
+export const ORG_CONTACTS_ENABLED = import.meta.env.VITE_EDITORIAL_ORG_CONTACTS_ENABLED === 'true' &&
+  import.meta.env.VITE_EDITORIAL_ADMIN_ENABLED === 'true';
 export type Contacts = {website_url: string | null; contact_phone: string | null};
 export type ContactsPublication = Contacts & {publication_version: number; published_revision_id: string | null};
 const argsFor = (target: Pick<Target, 'kind' | 'atlas_id'>) => ({p_kind: target.kind, p_atlas_id: target.atlas_id});

@@ -19,7 +19,8 @@ try {
     })),profile);
     let revision={...target,revision_id:'v2',revision_no:2,content:{description:'Descrizione da preservare.',contact_email:privateEmail}};
     let state={publication_version:0,published_revision_id:null,website_url:null,contact_phone:null};
-    const mutations=[];
+    const mutations=[], contactReads=[];
+    const expectOff=process.env.CB_CONTACTS_EXPECT_OFF==='true';
     await context.route('**/*',async r=>{
       const req=r.request(),url=new URL(req.url()),method=req.method();
       if (url.origin===origin) return method==='GET'?r.continue():r.abort();
@@ -35,6 +36,7 @@ try {
       if (endpoint==='cima_cms_list_revisions' || endpoint==='cima_gym_gallery_public') return reply([]);
       if (endpoint==='cima_cms_description_publication_get') return reply([{publication_version:1,published_revision_id:'other',published_revision_no:1}]);
       if (endpoint==='cima_cms_description_public') return reply([{description:'Testo già in pubblico.'}]);
+      if (endpoint?.startsWith('cima_cms_org_contacts_')) contactReads.push(endpoint);
       if (endpoint==='cima_cms_org_contacts_publication_get') return reply([state]);
       if (endpoint==='cima_cms_org_contacts_public') return reply(state.published_revision_id
         ? [{website_url:state.website_url,contact_phone:state.contact_phone}] : []);
@@ -81,6 +83,16 @@ try {
       await page.getByRole('button',{name:'Recapiti',exact:true}).click();
     };
     await checkDossier();
+    if (expectOff) {
+      await page.getByRole('link',{name:'Modifica in amministrazione',exact:true}).click();
+      await page.getByRole('textbox',{name:'Descrizione',exact:true}).waitFor();
+      assert.equal(await page.getByRole('button',{name:'Recapiti',exact:true}).count(),0);
+      assert.deepEqual(contactReads,[]);
+      assert.deepEqual(mutations,[]);
+      console.log('PASS '+target.kind+' '+width+'px gate OFF: no contacts tab, reads or writes.');
+      await context.close();
+      continue;
+    }
     await open();
     await page.getByLabel('Sito ufficiale',{exact:true}).fill(editedSite);
     await page.getByLabel('Telefono pubblico',{exact:true}).fill(editedPhone);
