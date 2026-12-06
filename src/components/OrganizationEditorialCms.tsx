@@ -195,6 +195,6 @@ function Editor({target,close,titleInShell}:{target:Target;close:()=>void;titleI
       <button className="btn btn-light" type="button" disabled={pending} onClick={close}>Esci senza salvare</button>
     </div>}
     {message&&<p role="status">{message}</p>}
-    <EditorialWorkspacePanels label="Strumenti della scheda" initial="scheda" panels={panels}/>
+    <EditorialWorkspacePanels label="Strumenti della scheda" initial={window.location.hash==='#incarichi'?'incarichi':'scheda'} panels={panels}/>
   </div>;
 }

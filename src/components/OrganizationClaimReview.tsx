@@ -6,8 +6,8 @@ import './organizationClaimReview.css';
 const LIMIT = 20;
 type Claim = { id: string; created_at: string; evidence_note: string };
 type AccountMatch = { user_id: string; email: string };
-type Review = { id: string; decision: 'approved'|'rejected'; role: 'manager'|'editor'; note: string };
-const EMPTY_REVIEW: Review = {id:'',decision:'approved',role:'editor',note:''};
+type Review = { id: string; decision: 'approved'|'rejected'; note: string };
+const EMPTY_REVIEW: Review = {id:'',decision:'approved',note:''};
 
 /** Mount only after the parent site-admin check; remount on each active registry target. */
 export function OrganizationClaimReview({target}:{target:Target}) {
@@ -54,10 +54,10 @@ function TargetClaimReview({target}:{target:Target}) {
     setBusy(true);setError('');setMessage('');
     try {
       const result = await supabase.rpc('cima_org_review_claim',{
-        p_claim_id:review.id,p_decision:review.decision,p_review_note:review.note.trim(),p_role:review.role,
+        p_claim_id:review.id,p_decision:review.decision,p_review_note:review.note.trim(),p_role:'editor',
       });
       if (result.error?.code==='22023' && result.error.message==='active manager; use explicit reassignment') {
-        setError('Questa scheda ha già un responsabile. L’approvazione non lo ha sostituito.');
+        setError('Questa scheda ha già un incarico incompatibile. Nessun incarico è stato sostituito.');
       } else if (result.error || !result.data) {
         setError('Revisione non confermata. Ricarica la coda prima di riprovare.');
         reload();
@@ -91,7 +91,7 @@ function TargetClaimReview({target}:{target:Target}) {
     finally { setBusy(false); }
   }
 
-  async function assignEditor(event:FormEvent) {
+  async function assignProfile(event:FormEvent) {
     event.preventDefault();
     if (busy || !account || !confirmed || !reason.trim()) return;
     setBusy(true);setError('');setMessage('');
@@ -101,7 +101,7 @@ function TargetClaimReview({target}:{target:Target}) {
       });
       if (result.error || !result.data) throw new Error();
       setAccount(undefined);setEmail('');setReason('');setConfirmed(false);
-      setMessage('Ruolo di redattore assegnato.');
+      setMessage('Gestione della scheda assegnata.');
     } catch {
       setAccount(undefined);setConfirmed(false);
       setError('Assegnazione non confermata. Verifica di nuovo l’account prima di riprovare.');
@@ -128,9 +128,7 @@ function TargetClaimReview({target}:{target:Target}) {
                 <label>Esito<select disabled={busy} value={review.decision} onChange={event=>setReview({...review,decision:event.target.value==='approved'?'approved':'rejected'})}>
                   <option value="approved">Approva</option><option value="rejected">Respingi</option>
                 </select></label>
-                {review.decision==='approved' && <label>Ruolo da assegnare<select disabled={busy} value={review.role} onChange={event=>setReview({...review,role:event.target.value==='manager'?'manager':'editor'})}>
-                  <option value="editor">Redattore</option><option value="manager">Responsabile</option>
-                </select></label>}
+                {review.decision==='approved' && <p>L’approvazione assegna la gestione di questa scheda.</p>}
                 <label>Motivo della decisione<textarea disabled={busy} required maxLength={1000} value={review.note} onChange={event=>setReview({...review,note:event.target.value})}/></label>
                 <button disabled={busy || !review.note.trim()}>Conferma esito</button>
                 <button type="button" disabled={busy} onClick={()=>setReview(EMPTY_REVIEW)}>Annulla</button>
@@ -139,17 +137,17 @@ function TargetClaimReview({target}:{target:Target}) {
         </>}
     </section>
     <section aria-label="Assegnazione diretta">
-      <h4>Assegnazione diretta di un redattore</h4>
-      <p>Non sostituisce il responsabile della scheda.</p>
+      <h4>Assegnazione diretta della gestione</h4>
+      <p>Gli incarichi già assegnati non cambiano.</p>
       <form onSubmit={findAccount}>
         <label>Email esatta di un account già verificato<input type="email" autoComplete="off" required maxLength={254} disabled={busy} value={email}
           onChange={event=>{setEmail(event.target.value);setAccount(undefined);setReason('');setConfirmed(false);setMessage('');setError('');}}/></label>
         <button disabled={busy}>Verifica account</button>
       </form>
-      {account && <form onSubmit={assignEditor}>
+      {account && <form onSubmit={assignProfile}>
         <label>Motivo dell’assegnazione<textarea required maxLength={1000} disabled={busy} value={reason} onChange={event=>setReason(event.target.value)}/></label>
-        <label><input type="checkbox" required disabled={busy} checked={confirmed} onChange={event=>setConfirmed(event.target.checked)}/> Confermo che questo account deve diventare redattore di {target.display_name}.</label>
-        <button disabled={busy || !confirmed || !reason.trim()}>Assegna come redattore</button>
+        <label><input type="checkbox" required disabled={busy} checked={confirmed} onChange={event=>setConfirmed(event.target.checked)}/> Confermo che questo account deve poter gestire la scheda di {target.display_name}.</label>
+        <button disabled={busy || !confirmed || !reason.trim()}>Assegna gestione scheda</button>
       </form>}
     </section>
   </section>;
