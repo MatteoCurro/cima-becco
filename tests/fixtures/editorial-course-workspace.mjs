@@ -152,6 +152,9 @@ try{
       await ship.waitFor();
       const p=await ship.boundingBox(), t=await browserPage.getByLabel('Titolo',{exact:true}).boundingBox();
       assert(p&&t&&p.y<t.y,'Saved-course publishing should appear above the editor fields');
+      assert(t.y>=0&&t.y+Math.min(t.height,30)<420, 'The saved course title must be visible in the upper half');
+      const description=await browserPage.getByLabel('Descrizione del corso').boundingBox();
+      assert(description&&description.y<720, 'Description starts inside one mobile screen');
       await browserPage.getByLabel('Descrizione del corso').fill(title+' aggiornato in un passo.');
       await ship.click();
       await browserPage.getByText('Corso pubblicato sulla scheda.',{exact:false}).waitFor();
