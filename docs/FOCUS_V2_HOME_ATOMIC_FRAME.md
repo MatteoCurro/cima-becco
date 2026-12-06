@@ -74,3 +74,15 @@ TypeScript e 9 test mirati verdi. Chromium a 390 px con l'ingresso reale della h
 I deploy automatici dell'Atlante possono sovrascrivere l'artefatto durante la finestra: per questo lo stesso workflow prepara l'asset a ogni build, senza creare un altro flusso di pubblicazione. Il pilota resta spento senza entrambi gli ingressi deliberati: la data civile nella repository variable `CIMABECCO_FOCUS_PILOT_START` e la copia del calendario revisionato nel percorso versionato non pubblico `docs/data/home-focus-pilot-approved.json`. Né data né calendario sono impostati da questa bozza.
 
 Prima di Vite lo script controlla data, nove scene e impronte delle tracce. Dopo la build pubblica solo la proiezione ripulita e solo se tutti i permalink hanno la scheda nell'artefatto. Un controllo non superato lascia l'asset assente, mantiene la home V1 e non blocca un aggiornamento dell'Atlante. Il controllo del peso di Pages continua dopo l'eventuale aggiunta. Per disattivare anticipatamente, svuotare la variabile e usare il deploy ordinario; dopo il nono giorno la home smette comunque di richiedere l'asset, che le build successive non includono. Non impostare la variabile per ottenere una semplice anteprima.
+
+## Verifica visuale su main `800157b76`, prima di ogni attivazione
+
+Ripresa la bozza #368 esatta (`d3c3665d51`) sulla main corrente. Il layout mobile è rimasto invariato: nella scena revisionata di Siusi (390 px) la mappa è ancora alta 558 px e il riquadro meteo comincia 4 px sotto il canvas. Nessun punto del catalogo risulta coperto; i due tracciati conservano 14 e 60 vertici. Nella stessa mappa i layer geometria e punti sono sopra il layer atmosferico; Topo passa ad atmosfera disattivata. Il pilota usa le scene revisionate, non una carta o tracce inventate.
+
+La prova desktop di Puez, a tasselli assestati, ha trovato un punto sotto la scheda meteo. Il candidato usa la stessa fascia esterna al canvas già adottata su mobile, senza spostare i pin, introdurre nuovi layer o cambiare il meteo. Su desktop la fascia occupa solo la propria altezza e la mappa prende lo spazio restante; mobile mantiene il canvas originale.
+
+La prova si ripete con `tests/fixtures/focus-calendar-visual-check.mjs`: avviare Vite in locale su porta 5488 con `VITE_CIMABECCO_FOCUS_PILOT_START=2026-12-01`, preparare il calendario revisionato con `scripts/prepare_focus_map_rehearsal.mjs … --browser`, passare il percorso in `FOCUS_REHEARSAL_PAYLOAD` e l'eseguibile Chromium in `CHROME`. Le date e la pioggia sono controllate in prova; DEM e tessere satellitari sono quelli effettivi. Gli screenshot restano fuori dal repository. La prova non cambia flag o asset pubblici.
+
+La build completa ha generato le pagine di tutte le 48 voci linkate dalle nove scene e il gate ha accettato il pacchetto in prova. Nessuna scena o fotografia di terzi è inclusa in questa revisione.
+
+Rollback invariato: svuotare la data opzionale prima del deploy ordinario elimina il calendario dall'artefatto e ripristina V1; anche un calendario mancante o fuori finestra mantiene V1. La data test non va impostata su Pages.
