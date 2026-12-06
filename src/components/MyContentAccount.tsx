@@ -26,8 +26,8 @@ function myContentNavigation(hash:string) {
     (href===accountHref.stats()&&hash==='#account/stats/routes')}));
 }
 
-export function MyContentAccountNav(){
-  const links=myContentNavigation(useHash());
+export function MyContentAccountNav({managementOnly=false}:{managementOnly?:boolean}={}){
+  const links=myContentNavigation(useHash()).filter(({href})=>!managementOnly||href===ASSIGNMENTS||href===CONTRIBUTIONS);
   return <nav className="cb-my-content__nav" aria-label="I miei contenuti">
     {links.map(({href,label,current})=><a key={href} href={href} aria-current={current?'page':undefined}>{label}</a>)}
   </nav>;

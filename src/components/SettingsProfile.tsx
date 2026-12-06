@@ -2,8 +2,7 @@ import { AtlasIcon } from './AtlasIcon';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ApiError, errorText } from '../lib/api';
 import { changeUsername, removeAvatar, uploadAvatar, type AuthUser } from '../lib/auth';
-import { useMyRoutes } from '../lib/myRoutes';
-import { takenMessage, USERNAME_MAX, usernameProblem } from '../lib/username';
+import { USERNAME_MAX, USERNAME_MIN, usernameProblem } from '../lib/username';
 import { generateBattleName } from '../lib/nicknameGenerator';
 import { Avatar, prepareAvatar } from './Avatar';
 import { CheckIcon } from './icons';
@@ -18,7 +17,6 @@ interface Props {
 /** Settings › Profile: photo and public username. */
 export function SettingsProfile({ user, draft, onDraft }: Props) {
   const fileRef = useRef<HTMLInputElement>(null);
-  const { routes } = useMyRoutes();
   const value = draft ?? user.username;
   const trimmed = value.trim();
   const dirty = trimmed !== user.username;
@@ -33,9 +31,11 @@ export function SettingsProfile({ user, draft, onDraft }: Props) {
   const [photoBusy, setPhotoBusy] = useState(false);
   const [photoMessage, setPhotoMessage] = useState<{ ok: boolean; text: string } | null>(null);
 
-  const rule = usernameProblem(value);
+  const rule = !usernameProblem(value) ? null
+    : trimmed.length < USERNAME_MIN ? 'Inserisci almeno 3 caratteri.'
+    : trimmed.length > USERNAME_MAX ? 'Non superare i 24 caratteri.'
+    : 'Usa solo lettere senza accenti, numeri, punti, trattini o underscore.';
   const problem = serverError ?? (touched ? rule : null);
-  const sample = routes && routes.length > 0 ? routes[0].name : 'Your route';
 
   useEffect(() => {
     if (!toast) return;
@@ -56,9 +56,9 @@ export function SettingsProfile({ user, draft, onDraft }: Props) {
       onDraft(null);
       setTouched(false);
       setSavedAs(trimmed);
-      setToast('Username updated');
+      setToast('Nickname aggiornato');
     } catch (err) {
-      setServerError(err instanceof ApiError && err.status === 409 ? takenMessage(trimmed) : errorText(err));
+      setServerError(err instanceof ApiError && err.status === 409 ? `@${trimmed} è già in uso. Scegline un altro.` : errorText(err));
     } finally {
       setSaving(false);
     }
@@ -73,10 +73,10 @@ export function SettingsProfile({ user, draft, onDraft }: Props) {
   const pickPhoto = async (file: File | undefined) => {
     if (!file) return;
     if (!file.type.startsWith('image/')) {
-      setPhotoMessage({ ok: false, text: 'That file is not an image.' });
+      setPhotoMessage({ ok: false, text: 'Il file scelto non è un’immagine.' });
       return;
     }
-    await runPhoto(async () => uploadAvatar(await prepareAvatar(file)), 'Photo updated.');
+    await runPhoto(async () => uploadAvatar(await prepareAvatar(file)), 'Foto del profilo aggiornata.');
   };
 
   const runPhoto = async (work: () => Promise<void>, done: string) => {
@@ -94,16 +94,17 @@ export function SettingsProfile({ user, draft, onDraft }: Props) {
 
   return (
     <>
-      <form className="ac-card" onSubmit={(event) => void submit(event)} noValidate>
+      <section className="ac-card" aria-labelledby="account-photo">
+        <h3 id="account-photo">Foto del profilo</h3>
         <div className="ac-photo">
           <Avatar url={user.avatarUrl} username={user.username} size={72} />
           <div>
             <button type="button" className="ac-btn soft" disabled={photoBusy} onClick={() => fileRef.current?.click()}>
-              {photoBusy ? 'Uploading…' : 'Upload new photo'}
+              {photoBusy ? 'Caricamento…' : 'Carica foto'}
             </button>
             {user.avatarUrl && (
-              <button type="button" className="ac-link" disabled={photoBusy} onClick={() => void runPhoto(removeAvatar, 'Photo removed.')}>
-                Remove
+              <button type="button" className="ac-link" disabled={photoBusy} onClick={() => void runPhoto(removeAvatar, 'Foto del profilo rimossa.')}>
+                Rimuovi foto
               </button>
             )}
           </div>
@@ -124,8 +125,11 @@ export function SettingsProfile({ user, draft, onDraft }: Props) {
           </p>
         )}
 
+      </section>
+      <form className="ac-card" onSubmit={(event) => void submit(event)} noValidate aria-labelledby="account-nickname">
+        <h3 id="account-nickname">Come ti chiami sul Becco?</h3>
         <label className="ac-label" htmlFor="ac-username">
-          Username
+          Nickname
         </label>
         <div className={`ac-field${problem ? ' bad' : ''}`}>
           <span className="ac-at" aria-hidden="true">
@@ -155,10 +159,10 @@ export function SettingsProfile({ user, draft, onDraft }: Props) {
           {problem}
         </p>
         <p id="ac-username-help" className="ac-help">
-          3–24 letters, numbers, dots, dashes or underscores. It's the credit on every route you publish, so changing it updates them all.
+          Da 3 a 24 caratteri: lettere senza accenti, numeri, punti, trattini o underscore.
         </p>
         <div className="ac-nickname-generator">
-          <p className="ac-help">Il Becco ti trova un nome da battaglia. Puoi rigenerarlo quanto vuoi o inventarne uno tuo: finché non premi «Save changes», il nome attuale non cambia.</p>
+          <p className="ac-help">Il Becco ti trova un nome da battaglia. Puoi rigenerarlo quanto vuoi o inventarne uno tuo: finché non premi «Salva nickname», il nome attuale non cambia.</p>
           <button type="button" className="ac-btn soft" disabled={saving} onClick={() => {
             onDraft(generateBattleName(value));
             setTouched(false);
@@ -167,11 +171,11 @@ export function SettingsProfile({ user, draft, onDraft }: Props) {
           }}><AtlasIcon name="dice" size={16}/> Fatti ribattezzare dal Becco</button>
         </div>
         <p className="ac-preview">
-          Preview: <strong>{sample}</strong> · by @{trimmed || user.username}
+          Anteprima del nome: <strong>@{trimmed || user.username}</strong>
         </p>
         {savedAs && !dirty && (
           <p className="ac-ok" role="status">
-            <CheckIcon size={12} /> Saved. Your routes now credit @{savedAs}.
+            <CheckIcon size={12} /> Nickname salvato: @{savedAs}.
           </p>
         )}
 
@@ -179,17 +183,17 @@ export function SettingsProfile({ user, draft, onDraft }: Props) {
           <span className="ac-savebar-state" aria-live="polite">
             {saving ? (
               <>
-                <span className="ac-spin" aria-hidden="true" /> Saving…
+                <span className="ac-spin" aria-hidden="true" /> Salvataggio…
               </>
             ) : dirty ? (
-              'Unsaved changes'
+              'Modifiche non salvate'
             ) : null}
           </span>
           <button type="button" className="ac-btn soft" disabled={!dirty || saving} onClick={cancel}>
-            Cancel
+            Annulla
           </button>
           <button type="submit" className="ac-btn ink" disabled={!dirty || saving}>
-            Save changes
+            Salva nickname
           </button>
         </div>
       </form>

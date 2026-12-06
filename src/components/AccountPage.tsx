@@ -1,11 +1,11 @@
-import { AtlasIcon } from './AtlasIcon';
 import { useState } from 'react';
 import { COMMUNITY_ARCHIVE_ENABLED, errorText } from '../lib/api';
 import { accountHref, useAccountRoute, useHash } from '../lib/accountRoute';
 import { acceptSuggestedUsername, useAuthUser } from '../lib/auth';
 import { useMyRoutes } from '../lib/myRoutes';
+import { openImportHere } from '../lib/contribute';
+import { UploadIcon } from './icons';
 import { AccountIdentity } from './AccountIdentity';
-import { Breadcrumb } from './AccountParts';
 import { AccountRoutes } from './AccountRoutes';
 import { AccountSaved } from './AccountSaved';
 import { AccountStats } from './AccountStats';
@@ -13,19 +13,13 @@ import { AccountCompleted } from './AccountCompleted';
 import {ClimbingContributionHistory} from './ClimbingContributionHistory';
 import {ClimbingModerationPanel} from './ClimbingModerationPanel';
 import { AuthModal } from './AuthModal';
-import { DossierPageShell } from '../cimabecco-v1/DossierPageShell';
-import { PublicProfileSettings } from './PublicProfileSettings';
+import { PrivateAccountFrame } from './PrivateAccountFrame';
 
 import {MyContentAccountNav,MyContentAssignments,MyContentDesk,myContentView} from './MyContentAccount';
 
 const contentDeskEnabled = import.meta.env.VITE_EDITORIAL_ACCOUNT_WORKSPACE_ENABLED === 'true';
 
-const VIEW_LABEL = { routes: 'Your routes', stats: 'Stats', saved: 'Saved' } as const;
 
-/**
- * The profile (#account…): an identity card on the left and one panel on the
- * right (your routes, stats or saved), each with its own address.
- */
 export function AccountPage() {
   const user = useAuthUser();
   const route = useAccountRoute();
@@ -37,35 +31,34 @@ export function AccountPage() {
 
   const content = myContentView(useHash());
   const overview = view==='routes' && content==='overview';
-  const label = content==='assignments'?'Schede assegnate':content==='contributions'?'Proposte e contributi':VIEW_LABEL[view];
 
   // Avoid a second navigation and the Atlas cover when managing account content.
   if(contentDeskEnabled&&user&&content!=='overview')
     return <MyContentDesk key={user.id+':'+content} accountId={user.id} view={content}/>;
 
   return (
-    <div className="cbv1-account-page">
-      <DossierPageShell category="routes" backHref="/#routes" backLabel="Esplora Cima Becco"
-        railLabel="Il mio Becco" stageLabel="Copertina del profilo privato"
-        stage={<div className="cbv1-profile__stage">
-          <span className="cbv1-profile__stage-kicker">COMMUNITY / IL MIO BECCO</span>
-          <strong>{user?'@'+user.username:'Il mio Becco.'}</strong>
-          <p>Identità, attività e contributi. Le informazioni non vengono condivise automaticamente.</p>
-          {user?<a href="/#settings/profile" className="cbv1-profile__reset">Impostazioni del profilo <AtlasIcon name="arrow-up-right" size={14}/></a>:
-            <button type="button" className="cbv1-profile__reset" onClick={()=>setAuthOpen(true)}>Accedi <AtlasIcon name="arrow-up-right" size={14}/></button>}
-        </div>}>
-      <div className="ac cbv1-account-content">
+    <PrivateAccountFrame overlays={authOpen && <AuthModal onClose={() => setAuthOpen(false)} />}>
         {user ? (
           <>
-            <Breadcrumb trail={[{ label: 'Map', href: '#map' }, { label: user.username, href: '#account' }, { label }]} />
-            <div className="cbv1-account-flow">
-              <AccountIdentity user={user} routes={routes} view={view} />
-              <div className="ac-content">
+            <AccountIdentity user={user} view={view} />
+            <div className="cb-personal-grid">
+              <div className="cb-personal-main">
+                {(overview || view === 'stats') && <AccountCompleted key={user.id} userId={user.id} summaryOnly={view === 'stats'} />}
+                {view === 'saved' && route.page === 'account' && <AccountSaved tab={route.savedTab} />}
+                {overview && COMMUNITY_ARCHIVE_ENABLED &&
+                  <AccountRoutes user={user} routes={routes} error={error} onRetry={reload} />}
+                {view === 'stats' && route.page === 'account' && COMMUNITY_ARCHIVE_ENABLED &&
+                  <details className="ac-card">
+                    <summary>Statistiche delle tracce archiviate (non attività svolte)</summary>
+                    <AccountStats routes={routes} error={error} onRetry={reload} tab={route.statsTab} />
+                  </details>}
+              </div>
+              <aside className="cb-personal-tools" aria-label="Gestione account">
                 {contentDeskEnabled&&overview ? <section className="ac-card cb-my-content__body" aria-labelledby="account-content-start">
                   <h2 className="ac-h2" id="account-content-start">I miei contenuti</h2>
                   <p>Apri le schede che gestisci o controlla le proposte che hai inviato.</p>
-                  <MyContentAccountNav />
-                </section> : <MyContentAccountNav />}
+                  <MyContentAccountNav managementOnly />
+                </section> : <MyContentAccountNav managementOnly />}
                 {content==='assignments'&&<section className="ac-card cb-my-content__body">
                   <MyContentAssignments key={user.id} accountId={user.id} />
                 </section>}
@@ -88,22 +81,12 @@ export function AccountPage() {
                     {nameError && <p className="review-error" role="alert">{nameError}</p>}
                   </section>
                 )}
-                {overview && <PublicProfileSettings />}
-                {overview && (COMMUNITY_ARCHIVE_ENABLED
-                  ? <AccountRoutes user={user} routes={routes} error={error} onRetry={reload} />
-                  : <section className="ac-card">
-                      <h2 className="ac-h2">Il tuo spazio su Cima Becco</h2>
-                      <p>Puoi già gestire la tua identità, i luoghi salvati e la visibilità del profilo. Il diario dei percorsi e la pubblicazione dei GPX arriveranno in seguito: nessuna traccia viene condivisa automaticamente.</p>
-                    </section>
-                )}
-                {overview && <AccountCompleted userId={user.id} />}
+                {overview && <a className="ac-btn soft cb-personal-import" href="#import" onClick={openImportHere}>
+                  <UploadIcon size={18} /> Analizza GPX
+                </a>}
                 {(overview || content==='contributions') && <ClimbingContributionHistory key={user.id} userId={user.id}/>}
                 {overview && user.isAdmin && <ClimbingModerationPanel enabled={true}/>}
-                {view === 'stats' && route.page === 'account' && (
-                  <AccountStats routes={routes} error={error} onRetry={reload} tab={route.statsTab} />
-                )}
-                {view === 'saved' && route.page === 'account' && <AccountSaved tab={route.savedTab} />}
-              </div>
+              </aside>
             </div>
           </>
         ) : (
@@ -115,9 +98,6 @@ export function AccountPage() {
             </button>
           </div>
         )}
-      </div>
-      </DossierPageShell>
-      {authOpen && <AuthModal onClose={() => setAuthOpen(false)} />}
-    </div>
+    </PrivateAccountFrame>
   );
 }

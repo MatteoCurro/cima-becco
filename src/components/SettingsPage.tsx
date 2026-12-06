@@ -1,19 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
 import { accountHref, SETTINGS_SECTIONS, useAccountRoute, type SettingsSection } from '../lib/accountRoute';
 import { useAuthUser, type AuthUser } from '../lib/auth';
-import { Breadcrumb } from './AccountParts';
+import { PrivateAccountHeading } from './AccountIdentity';
+import { PrivateAccountFrame } from './PrivateAccountFrame';
+import { PublicProfileSettings } from './PublicProfileSettings';
 import { AuthModal } from './AuthModal';
 import { DeleteAccountDialog } from './DeleteAccountDialog';
 import { SettingsAccount } from './SettingsAccount';
 import { SettingsData } from './SettingsData';
 import { SettingsProfile } from './SettingsProfile';
-import { SiteFooter, SiteHeader } from './SiteChrome';
-import { ArchiveIcon, ShieldIcon, UserIcon } from './icons';
+import { ArchiveIcon, ArrowLeftIcon, ShieldIcon, UserIcon } from './icons';
 
 const SECTION_LABEL: Record<SettingsSection, string> = {
-  profile: 'Profile',
-  account: 'Account',
-  data: 'Your data',
+  profile: 'Profilo',
+  account: 'Accesso',
+  data: 'Dati',
 };
 
 const SECTION_ICON: Record<SettingsSection, JSX.Element> = {
@@ -29,7 +30,7 @@ const SECTION_ICON: Record<SettingsSection, JSX.Element> = {
  */
 let restoredDraft: string | null = null;
 
-const LEAVE_PROMPT = 'You have unsaved changes on this page. Leave without saving?';
+const LEAVE_PROMPT = 'Hai modifiche non salvate. Vuoi uscire senza salvarle?';
 
 /**
  * Settings (#settings/<section>): a nav card on the left, one section on the
@@ -75,54 +76,38 @@ export function SettingsPage() {
   }, [dirty]);
 
   return (
-    <div className="info-page ac">
-      <SiteHeader sticky />
-      <main className="ac-main">
-        {user ? (
-          <>
-            <Breadcrumb
-              trail={[
-                { label: 'Map', href: '#map' },
-                { label: user.username, href: accountHref.routes },
-                { label: 'Settings', href: accountHref.settings() },
-                { label: SECTION_LABEL[section] },
-              ]}
-            />
-            <div className="ac-settings-grid">
-              <div className="ac-settings-side">
-                <h1 className="ac-h1">Settings</h1>
-                <nav className="ac-nav card" aria-label="Settings sections">
-                  {SETTINGS_SECTIONS.map((id) => (
-                    <a key={id} href={accountHref.settings(id)} aria-current={id === section ? 'page' : undefined}>
-                      {SECTION_ICON[id]}
-                      <span className="ac-nav-label">{SECTION_LABEL[id]}</span>
-                    </a>
-                  ))}
-                </nav>
-              </div>
-              <div className="ac-settings-body">
-                <h2 className="ac-h2">{SECTION_LABEL[section]}</h2>
-                {section === 'profile' && <SettingsProfile user={user} draft={draft} onDraft={setDraft} />}
-                {section === 'account' && <SettingsAccount user={user} onDelete={() => setDeleting(user)} />}
-                {section === 'data' && <SettingsData />}
-              </div>
-            </div>
-          </>
-        ) : (
-          !deleting && (
-            <div className="ac-signed-out">
-              <h1 className="ac-h2">Settings</h1>
-              <p>Log in to manage your profile and account.</p>
-              <button type="button" className="ac-btn primary" onClick={() => setAuthOpen(true)}>
-                Log in
-              </button>
-            </div>
-          )
-        )}
-      </main>
-      <SiteFooter openSourcePill />
+    <PrivateAccountFrame overlays={<>
       {authOpen && <AuthModal onClose={() => setAuthOpen(false)} />}
       {deleting && <DeleteAccountDialog user={deleting} onClose={() => setDeleting(null)} />}
-    </div>
+    </>}>
+      {user ? (
+        <>
+          <PrivateAccountHeading user={user} action={<a className="ac-btn soft" href={accountHref.routes}>
+            <ArrowLeftIcon size={18} /> Torna al diario
+          </a>} />
+          <nav className="cb-personal-tabs" aria-label="Sezioni delle impostazioni">
+            {SETTINGS_SECTIONS.map(id => <a key={id} href={accountHref.settings(id)}
+              aria-current={id === section ? 'page' : undefined}>
+              {SECTION_ICON[id]}{SECTION_LABEL[id]}
+            </a>)}
+          </nav>
+          <div className="cb-personal-settings">
+            <h2>Impostazioni {section === 'profile' ? 'del profilo' : section === 'account' ? 'di accesso' : 'dei dati'}</h2>
+            {section === 'profile' && <>
+              <SettingsProfile user={user} draft={draft} onDraft={setDraft} />
+              <PublicProfileSettings />
+            </>}
+            {section === 'account' && <SettingsAccount user={user} onDelete={() => setDeleting(user)} />}
+            {section === 'data' && <SettingsData />}
+          </div>
+        </>
+      ) : !deleting && (
+        <div className="ac-signed-out">
+          <h1 className="ac-h2">Impostazioni del profilo</h1>
+          <p>Accedi per gestire il tuo profilo e il tuo account.</p>
+          <button type="button" className="ac-btn primary" onClick={() => setAuthOpen(true)}>Accedi</button>
+        </div>
+      )}
+    </PrivateAccountFrame>
   );
 }

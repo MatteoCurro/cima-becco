@@ -22,12 +22,12 @@ export function SettingsData() {
   return (
     <>
       <section className="ac-card" aria-labelledby="ac-saved-export">
-        <h3 id="ac-saved-export">Your saved list</h3>
+        <h3 id="ac-saved-export">I tuoi salvati</h3>
         <p className="ac-help">
-          {empty ? 'Nothing saved yet.' : `${routes.size} saved ${routes.size === 1 ? 'route' : 'routes'} and ${places.size} saved ${places.size === 1 ? 'place' : 'places'}, as a JSON file.`}
+          {empty ? 'Non hai ancora salvato percorsi o luoghi.' : `Esporta ${routes.size} ${routes.size === 1 ? 'percorso' : 'percorsi'} e ${places.size} ${places.size === 1 ? 'luogo' : 'luoghi'} in formato JSON.`}
         </p>
         <button type="button" className="ac-btn soft" disabled={empty || !details.ready} onClick={download}>
-          <DownloadIcon size={16} /> Download your saved list
+          <DownloadIcon size={16} /> Scarica i tuoi salvati
         </button>
       </section>
       <section className="ac-note-card">

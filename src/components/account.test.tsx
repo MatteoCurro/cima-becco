@@ -127,9 +127,9 @@ function ProfileHarness() {
   return <SettingsProfile user={USER} draft={draft} onDraft={setDraft} />;
 }
 
-describe('username validation', () => {
-  const field = () => screen.getByLabelText('Username') as HTMLInputElement;
-  const save = () => screen.getByRole('button', { name: 'Save changes' }) as HTMLButtonElement;
+describe('validazione del nickname', () => {
+  const field = () => screen.getByLabelText('Nickname') as HTMLInputElement;
+  const save = () => screen.getByRole('button', { name: 'Salva nickname' }) as HTMLButtonElement;
 
   it('propone un nickname ironico senza salvare automaticamente', () => {
     render(<ProfileHarness />);
@@ -144,18 +144,18 @@ describe('username validation', () => {
   it('stays quiet while typing, shows the rule on blur, clears once valid', () => {
     render(<ProfileHarness />);
     expect(save().disabled).toBe(true);
-    expect((screen.getByRole('button', { name: 'Cancel' }) as HTMLButtonElement).disabled).toBe(true);
+    expect((screen.getByRole('button', { name: 'Annulla' }) as HTMLButtonElement).disabled).toBe(true);
 
     fireEvent.change(field(), { target: { value: 'ab' } });
-    expect(screen.queryByText('Use at least 3 characters.')).toBeNull();
-    expect(screen.getByText('Unsaved changes')).toBeTruthy();
+    expect(screen.queryByText('Inserisci almeno 3 caratteri.')).toBeNull();
+    expect(screen.getByText('Modifiche non salvate')).toBeTruthy();
 
     fireEvent.blur(field());
-    expect(screen.getByText('Use at least 3 characters.')).toBeTruthy();
+    expect(screen.getByText('Inserisci almeno 3 caratteri.')).toBeTruthy();
     expect(field().getAttribute('aria-invalid')).toBe('true');
 
     fireEvent.change(field(), { target: { value: 'abc' } });
-    expect(screen.queryByText('Use at least 3 characters.')).toBeNull();
+    expect(screen.queryByText('Inserisci almeno 3 caratteri.')).toBeNull();
     expect(field().getAttribute('aria-invalid')).toBeNull();
   });
 
@@ -163,16 +163,16 @@ describe('username validation', () => {
     render(<ProfileHarness />);
     fireEvent.change(field(), { target: { value: 'x'.repeat(25) } });
     fireEvent.blur(field());
-    expect(screen.getByText('Use 24 characters or fewer.')).toBeTruthy();
+    expect(screen.getByText('Non superare i 24 caratteri.')).toBeTruthy();
     fireEvent.change(field(), { target: { value: 'no spaces' } });
-    expect(screen.getByText('Use only letters, numbers, dots, dashes or underscores.')).toBeTruthy();
+    expect(screen.getByText('Usa solo lettere senza accenti, numeri, punti, trattini o underscore.')).toBeTruthy();
   });
 
   it('shows the counter and the live preview', () => {
     render(<ProfileHarness />);
     fireEvent.change(field(), { target: { value: 'new_name' } });
     expect(screen.getByText('8/24')).toBeTruthy();
-    expect(screen.getByText(/by @new_name/)).toBeTruthy();
+    expect(screen.getByText('Anteprima del nome:').textContent).toBe('Anteprima del nome: @new_name');
   });
 
   it('reports a taken name from the server', async () => {
@@ -180,7 +180,7 @@ describe('username validation', () => {
     render(<ProfileHarness />);
     fireEvent.change(field(), { target: { value: 'taken_one' } });
     fireEvent.click(save());
-    expect(await screen.findByText('@taken_one is already taken. Try another.')).toBeTruthy();
+    expect(await screen.findByText('@taken_one è già in uso. Scegline un altro.')).toBeTruthy();
   });
 
   it('confirms a successful rename inline and with a toast', async () => {
@@ -189,8 +189,8 @@ describe('username validation', () => {
     fireEvent.change(field(), { target: { value: 'fresh_name' } });
     fireEvent.click(save());
     await waitFor(() => expect(auth.changeUsername).toHaveBeenCalledWith('fresh_name'));
-    expect(await screen.findByText('Username updated')).toBeTruthy();
-    expect(screen.getByText(/Saved\. Your routes now credit @fresh_name\./)).toBeTruthy();
+    expect(await screen.findByText('Nickname aggiornato')).toBeTruthy();
+    expect(screen.getByText('Nickname salvato: @fresh_name.')).toBeTruthy();
   });
 });
 

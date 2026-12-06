@@ -57,14 +57,14 @@ export function PublicProfileSettings(){
     }finally{setBusy(false);}
   }
 
-  return <section className="cb-public-profile-controls">
-    <span>LA TUA IDENTITÀ SUL SENTIERO</span><h2>FATTI VEDERE. O NO.</h2>
+  return <section className="ac-card cb-personal-visibility" aria-labelledby="account-visibility">
+    <h3 id="account-visibility">Visibilità del profilo</h3>
     <p>Il profilo nasce pubblico dopo la conferma email: sono visibili soltanto nickname e biografia. Puoi renderlo privato qui sotto in qualsiasi momento. Preferiti, spunte, diario e GPX restano privati, salvo condivisioni separate.</p>
-    <label>Due parole su di te<textarea rows={3} maxLength={600} value={bio} onChange={e=>setBio(e.target.value)} placeholder="Cime, rifugi, gambe in sciopero…"/></label>
+    <label className="ac-label">Due parole su di te<textarea className="ac-input" rows={3} maxLength={600} value={bio} onChange={e=>setBio(e.target.value)} placeholder="Cime, rifugi, gambe in sciopero…"/></label>
     <label className="cb-profile-check"><input type="checkbox" checked={visible} onChange={e=>setVisible(e.target.checked)}/> Profilo visibile a tutti (disattiva per renderlo privato)</label>
     <label className="cb-profile-check"><input type="checkbox" checked={showSaved} onChange={e=>setShowSaved(e.target.checked)} disabled={!visible}/> Rendi pubblici anche i miei {saved.size} percorsi salvati</label>
-    <div className="cb-profile-actions"><button type="button" disabled={!ready||busy} onClick={()=>void save()}>{busy?'SALVATAGGIO…':'SALVA LE PREFERENZE'}</button>
-      {visible&&<a href={`#profilo/${encodeURIComponent(user.username)}`}>APRI IL MIO PROFILO <AtlasIcon name="arrow-up-right" size={14}/></a>}</div>
+    <div className="ac-actions"><button className="ac-btn ink" type="button" disabled={!ready||busy} onClick={()=>void save()}>{busy?'Salvataggio…':'Salva visibilità e biografia'}</button>
+      {visible&&<a className="ac-btn soft" href={`#profilo/${encodeURIComponent(user.username)}`}>Apri il profilo pubblico <AtlasIcon name="arrow-up-right" size={14}/></a>}</div>
     {message&&<p role="status">{message}</p>}
   </section>;
 }

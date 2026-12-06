@@ -11,13 +11,13 @@ export function SettingsAccount({ user, onDelete }: { user: AuthUser; onDelete: 
   return (
     <>
       <section className="ac-card" aria-labelledby="ac-signin-title">
-        <h3 id="ac-signin-title">Sign-in</h3>
+        <h3 id="ac-signin-title">Accesso all’account</h3>
         <dl className="ac-kv">
           <div>
             <dt>Email</dt>
             <dd>
               {user.email}
-              <small>Never shown publicly.</small>
+              <small>Non viene mostrato pubblicamente.</small>
             </dd>
           </div>
           {hasGoogle && (
@@ -25,10 +25,10 @@ export function SettingsAccount({ user, onDelete }: { user: AuthUser; onDelete: 
               <dt>Google</dt>
               <dd>
                 <span className="ac-badge ok">
-                  <CheckIcon size={12} /> Connected
+                  <CheckIcon size={12} /> Collegato
                 </span>
                 <a className="ac-link" href="https://myaccount.google.com/" target="_blank" rel="noreferrer">
-                  Manage Google Account <ExternalLinkIcon size={14} />
+                  Gestisci account Google <ExternalLinkIcon size={14} />
                 </a>
               </dd>
             </div>
@@ -36,38 +36,38 @@ export function SettingsAccount({ user, onDelete }: { user: AuthUser; onDelete: 
           {hasPassword && (
             <div>
               <dt>Password</dt>
-              <dd>Email and password</dd>
+              <dd>Email e password</dd>
             </div>
           )}
         </dl>
-        {hasGoogle && !hasPassword && <p className="ac-help">Google is your only sign-in method, so it can't be disconnected.</p>}
+        {hasGoogle && !hasPassword && <p className="ac-help">Google è il tuo unico metodo di accesso e non può essere scollegato.</p>}
         {hasPassword && <PasswordForm />}
         <button type="button" className="ac-btn soft" onClick={() => void logOut()}>
-          Log out of this device
+          Esci da questo dispositivo
         </button>
       </section>
 
 
       <section className="ac-card" aria-labelledby="ac-delete-title">
-        <h3 id="ac-delete-title">Delete account</h3>
+        <h3 id="ac-delete-title">Elimina account</h3>
         <div className="ac-delete-grid">
           <div className="ac-delete-panel">
-            <h4>Removed for good</h4>
+            <h4>Cosa viene eliminato</h4>
             <ul>
-              <li>Your profile, photo and username</li>
-              <li>Saved routes and places</li>
-              {hasGoogle && <li>The link to your Google sign-in</li>}
+              <li>Profilo, foto e nickname</li>
+              <li>Percorsi e luoghi salvati</li>
+              {hasGoogle && <li>Il collegamento all’accesso con Google</li>}
             </ul>
           </div>
           <div className="ac-delete-panel stays">
             <h4>Attenzione ai contenuti condivisi</h4>
             <ul>
-              <li>Il diario pubblico e l’archivio delle attività non sono ancora attivi. Le copie di foto o tracce che hai scaricato o condiviso esternamente non possono essere richiamate.</li>
+              <li>Le copie di foto o tracce scaricate o condivise fuori dal sito non possono essere ritirate.</li>
             </ul>
           </div>
         </div>
         <button type="button" className="ac-btn danger-soft" aria-haspopup="dialog" onClick={onDelete}>
-          Delete account…
+          Elimina account…
         </button>
       </section>
     </>
@@ -104,11 +104,11 @@ function PasswordForm() {
   return (
     <form className="ac-subform" onSubmit={(event) => void submit(event)} noValidate>
       <label className="ac-label" htmlFor="ac-current-pw">
-        Current password
+        Password attuale
       </label>
       <input id="ac-current-pw" className="ac-input" type="password" autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} />
       <label className="ac-label" htmlFor="ac-new-pw">
-        New password
+        Nuova password
       </label>
       <input
         id="ac-new-pw"
@@ -121,15 +121,15 @@ function PasswordForm() {
         onChange={(e) => setNext(e.target.value)}
       />
       <p id="ac-new-pw-help" className={short ? 'ac-field-error' : 'ac-help'}>
-        {short ? 'Use 8 characters or more.' : '8 characters or more. Other devices are signed out when it changes.'}
+        {short ? 'Usa almeno 8 caratteri.' : 'Almeno 8 caratteri. Cambiarla disconnette gli altri dispositivi.'}
       </p>
       <div className="ac-actions">
         <button type="submit" className="ac-btn ink" disabled={!current || next.length < 8 || busy}>
-          {busy ? 'Changing…' : 'Change password'}
+          {busy ? 'Aggiornamento…' : 'Cambia password'}
         </button>
         {done && (
           <span className="ac-ok" role="status">
-            <CheckIcon size={12} /> Password changed.
+            <CheckIcon size={12} /> Password aggiornata.
           </span>
         )}
       </div>
