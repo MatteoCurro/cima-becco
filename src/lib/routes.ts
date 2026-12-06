@@ -139,7 +139,7 @@ export interface NearestPoint {
  * still on it; the index is whichever end of that stretch is closer, so it
  * can drive a slider over the route's points.
  */
-export function nearestPointOnRoute(route: Route, lng: number, lat: number): NearestPoint {
+export function nearestPointOnRoute(route: { coordinates: ReadonlyArray<readonly [number, number, ...unknown[]]> }, lng: number, lat: number): NearestPoint {
   const pts = route.coordinates;
   // Local flat projection in metres around the position: fine at trail scale.
   const mPerLat = 111_320;

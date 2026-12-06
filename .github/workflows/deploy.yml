@@ -116,6 +116,9 @@ jobs:
           set -euo pipefail
           enabled="$(node scripts/resolve_org_news_rollout.mjs)"
           printf 'enabled=%s\n' "$enabled" >> "$GITHUB_OUTPUT"
+      - name: Prepara il campione della ricerca per zona solo se attivo
+        shell: bash
+        run: bash scripts/stage_trail_area_pages_v1.sh
       - run: npm run build
         env:
           # GitHub Pages serves a project site under /<repo>/, so asset URLs
