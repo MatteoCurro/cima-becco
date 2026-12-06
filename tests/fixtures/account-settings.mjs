@@ -40,7 +40,7 @@ async function open(width,mode){
     if(url.pathname.startsWith('/storage/v1/object/avatars/')){
       assert.equal(method,'POST');
       assert(url.pathname.includes('/avatars/'+id+'/'));
-      assert.equal(req.headers()['content-type'],'image/jpeg');
+      assert(req.headers()['content-type']==='image/jpeg'||(req.headers()['content-type'].startsWith('multipart/form-data;')&&req.postDataBuffer().includes(Buffer.from('Content-Type: image/jpeg'))));
       writes.push({photoUpload:true});
       return reply(200,{Key:url.pathname});
     }

@@ -33,8 +33,9 @@
 .cb-personal-settings .ac-photo{border:0;padding:0;margin:0}
 .cb-personal-settings .ac-photo button{min-height:44px}
 .cb-personal-settings .ac-kv dd{overflow-wrap:anywhere}
-.cb-personal-settings .ac-savebar{display:flex;flex-wrap:wrap}
+.cb-personal-settings .ac-savebar{position:static;z-index:auto;display:flex;flex-wrap:wrap}
 .cb-personal-visibility>label{display:grid;gap:6px;margin-block:12px}
 .cb-personal-visibility>label.cb-profile-check{display:flex;align-items:center;min-height:44px}
-.cb-personal-visibility textarea.ac-input{height:auto;min-height:90px;max-width:100%;resize:vertical}
+.cb-personal-visibility textarea.ac-input{height:auto;min-height:90px;max-width:100%;padding:10px 12px;border-radius:12px;resize:vertical}
 .cb-personal-settings .ac-actions{flex-wrap:wrap}
+.cb-personal-visibility input[type=checkbox]{accent-color:var(--ink,#234b37)}
