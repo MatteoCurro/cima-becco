@@ -3,14 +3,14 @@ import { changeBoardPublication, PRIVATE_BOARD_PUBLICATION_READY, readBoardPubli
   type BoardPublicationAction,type BoardPublicationState } from '../lib/privateBoardPublication';
 import type { BoardScope } from '../lib/privateOrganizationBoard';
 
-type Props=BoardScope&{assignment:string;id:string;revision:number;disabled:boolean;onPending?:(pending:boolean)=>void};
+type Props=BoardScope&{assignment:string;id:string;revision:number;disabled:boolean;hidePublish?:boolean;onPending?:(pending:boolean)=>void};
 
 export function OrganizationBoardPublicationControls(props:Props){
   if(!PRIVATE_BOARD_PUBLICATION_READY)return null;
   return <ScopedPublication key={`${props.assignment}:${props.id}:${props.revision}`} {...props}/>;
 }
 
-function ScopedPublication({kind,atlasId,assignment,id,revision,disabled,onPending}:Props){
+function ScopedPublication({kind,atlasId,assignment,id,revision,disabled,hidePublish,onPending}:Props){
   const [state,setState]=useState<BoardPublicationState|null>(null);
   const [confirmation,setConfirmation]=useState<BoardPublicationAction|null>(null);
   const [busy,setBusy]=useState(false);
@@ -76,7 +76,10 @@ function ScopedPublication({kind,atlasId,assignment,id,revision,disabled,onPendi
   if(!state?.enabled&&!message&&!busy)return null;
   const canAct=!disabled&&!busy&&state?.draftRevision===revision;
   return <section className="cb-private-board__publication" aria-label="Pubblicazione della bacheca" aria-busy={busy}>
-    {state?.enabled&&state.publishedRevision!==null&&<p>Nel dossier è pubblicata la versione {state.publishedRevision}. Le modifiche private non la cambiano.</p>}
+    <h4>Pubblicazione</h4>
+    {state?.enabled&&(state.publishedRevision===null
+      ? <p>Questo contenuto non è ancora visibile sulla scheda.</p>
+      : <p>La versione pubblicata è visibile sulla scheda. Salvare una bozza non aggiorna la versione pubblica.</p>)}
     {busy&&<p role="status">Controllo della pubblicazione…</p>}
     {message&&<p role={message.status}>{message.text}</p>}
     {confirmation&&state?.enabled ? <div role="group" aria-label={confirmation==='publish'?'Conferma pubblicazione':'Conferma ritiro'}>
@@ -87,7 +90,7 @@ function ScopedPublication({kind,atlasId,assignment,id,revision,disabled,onPendi
       </button>
       <button className="btn btn-light" type="button" onClick={()=>setConfirmation(null)}>Annulla</button>
     </div>:<div className="cb-private-board__actions">
-      {state?.enabled&&state.canPublish&&<button className="btn btn-accent" type="button" disabled={!canAct} onClick={()=>setConfirmation('publish')}>Pubblica</button>}
+      {state?.enabled&&state.canPublish&&!hidePublish&&<button className="btn btn-accent" type="button" disabled={!canAct} onClick={()=>setConfirmation('publish')}>Pubblica</button>}
       {state?.enabled&&state.canWithdraw&&<button className="btn btn-light" type="button" disabled={!canAct} onClick={()=>setConfirmation('withdraw')}>Ritira</button>}
       {message?.status==='alert'&&<button className="btn btn-light" type="button" disabled={busy} onClick={()=>void checkAgain()}>Controlla pubblicazione</button>}
     </div>}

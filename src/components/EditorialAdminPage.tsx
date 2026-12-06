@@ -6,8 +6,10 @@ import { isEditorialAdmin } from '../lib/editorialCms';
 import { AuthModal } from './AuthModal';
 import { OrganizationEditorialCms } from './OrganizationEditorialCms';
 import { EditorialWorkspaceShell } from './EditorialWorkspaceShell';
+import { EditorialAdminConsole } from './EditorialAdminConsole';
 import { SiteHeader } from './SiteChrome';
 import {editorialAdminHref} from '../lib/editorialNavigation';
+import {adminOverviewHref,readAdminOverviewView} from '../lib/editorialAdminOverview';
 import type {ReactNode} from 'react';
 import {EDITORIAL_MEDIA_ENABLED,editorialMediaHref,readEditorialMediaView} from '../lib/editorialMediaNavigation';
 import './editorialAdmin.css';
@@ -15,6 +17,13 @@ import './editorialAdmin.css';
 const editorEnabled = import.meta.env.VITE_EDITORIAL_ADMIN_ENABLED === 'true';
 
 const unifiedWorkspace = import.meta.env.VITE_EDITORIAL_ADMIN_WORKSPACE_ENABLED === 'true';
+
+const LazyOverview=lazy(()=>import('./EditorialAdminOverview').then(module=>({default:module.EditorialAdminOverview})));
+const pages={
+  overview:{title:'Panoramica',description:'Rivedi le richieste in attesa e lo stato delle schede che gestisci.'},
+  claims:{title:'Richieste di riscatto',description:'Esamina le richieste di accesso delle palestre e delle sezioni CAI.'},
+  assignments:{title:'Incarichi',description:'Controlla chi può gestire una scheda e quando scade l’incarico.'},
+} as const;
 
 const LazyMedia = EDITORIAL_MEDIA_ENABLED
   ? lazy(()=>import('./EditorialAdminMedia').then(module=>({default:module.EditorialAdminMedia}))) : null;
@@ -24,7 +33,7 @@ export function EditorialAdminPage() {
   const [login, setLogin] = useState(false);
   if (!editorEnabled || !COMMUNITY_ACCOUNTS_READY)
     return <AdminFrame><p>Accesso amministrativo non disponibile.</p></AdminFrame>;
-  if (user) return <AdminSession key={user.id} />;
+  if (user) return <AdminSession key={user.id} accountId={user.id} />;
   return <AdminFrame>
     <p>Accedi con il tuo account per verificare i permessi.</p>
     <button className="btn btn-accent" type="button" onClick={() => setLogin(true)}>Accedi</button>
@@ -40,7 +49,7 @@ function AdminFrame({children}:{children:ReactNode}) {
     </EditorialWorkspaceShell></>;
 }
 
-function AdminSession() {
+function AdminSession({accountId}:{accountId:string}) {
   const [selectedName,setSelectedName]=useState<string|null>(null);
   const [view, setView] = useState<'loading' | 'denied' | 'ready' | 'error'>('loading');
   useEffect(() => {
@@ -56,18 +65,25 @@ function AdminSession() {
 
   const mediaView=LazyMedia?readEditorialMediaView(window.location.search):null;
   const media=mediaView!==null;
+  const overview=media?null:readAdminOverviewView(window.location.search);
   const content = media && LazyMedia ? <Suspense fallback={<p role="status">Apertura libreria media…</p>}>
     <LazyMedia workspaceNav={unifiedWorkspace} gymId={mediaView?.gymId}/>
+  </Suspense> : overview ? <Suspense fallback={<p role="status">Apertura della console…</p>}>
+    <LazyOverview key={overview} view={overview} accountId={accountId}/>
   </Suspense> : <OrganizationEditorialCms workspaceNav onSelectedName={setSelectedName}/>;
-  // The navigation and the private media/editor components stay behind the existing account check.
-  return <><SiteHeader center={null}/>
-    <EditorialWorkspaceShell context="Amministrazione" title={media?'Libreria Media':selectedName??'Contenuti dell’Atlante'}
-      returnLink={mediaView?.gymId?{href:editorialAdminHref({kind:'gym',atlasId:mediaView.gymId}),label:'Torna alla gestione della scheda'}:undefined}
-      navigation={[
-        {href:editorialAdminHref(),label:'Contenuti',current:!media},
-        ...(LazyMedia?[{href:editorialMediaHref(),label:'Libreria Media',current:media}]:[]),
-      ]}>
-      <div className="cb-org-admin--workspace">{content}</div>
-    </EditorialWorkspaceShell>
-  </>;
+  // The console and private components stay behind the existing account check.
+  const title=media?'Libreria Media':overview?pages[overview].title:selectedName??'Contenuti dell’Atlante';
+  return <EditorialAdminConsole home={homeHref()} title={title}
+    sectionTitle={!media&&!overview&&selectedName?'Contenuti':undefined}
+    description={overview?pages[overview].description:!media&&!selectedName?'Cerca una scheda e aprila per modificarla.':undefined}
+    returnLink={mediaView?.gymId?{href:editorialAdminHref({kind:'gym',atlasId:mediaView.gymId}),label:'Torna alla gestione della scheda'}:undefined}
+    navigation={[
+      {id:'overview',href:adminOverviewHref('overview'),label:'Panoramica',current:overview==='overview'},
+      {id:'claims',href:adminOverviewHref('claims'),label:'Riscatti',current:overview==='claims'},
+      {id:'assignments',href:adminOverviewHref('assignments'),label:'Incarichi',current:overview==='assignments'},
+      {id:'content',href:editorialAdminHref(),label:'Contenuti',current:!media&&!overview},
+      ...(LazyMedia?[{id:'media' as const,href:editorialMediaHref(),label:'Libreria Media',current:media}]:[]),
+    ]}>
+    {content}
+  </EditorialAdminConsole>;
 }

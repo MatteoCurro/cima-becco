@@ -1,0 +1,11 @@
+# Atlante: prima gestione di rifugio e bivacco
+
+**Candidato spento.** Rifugio Lagazuoi e Bivacco Margherita Bedin già presenti nell’Atlante: il collegamento parte dalla scheda pubblica, raggiunge lo stesso pannello amministrativo e usa l’identità OSM esatta (tipo + numero della fonte), non il nome o il permalink. L’elenco «Contenuti» consente anche il filtro Rifugi/Bivacchi. Nessuna nuova scheda, nessuna modifica al catalogo statico, ai GPX, agli incarichi, ai riscatti o ai diritti di utenza.
+
+Campi del pilota: **Descrizione** e **Sito ufficiale HTTPS**, registrati nello storico CMS esistente. Prima di pubblicare il sito ufficiale si verifica la fonte primaria e la corrispondenza con la struttura. Nessun dato su apertura, accesso o sicurezza viene dedotto dal sito o dal testo. Il salvataggio è privato; Pubblica proietta solo i due campi. Un campo vuoto usa il valore originale; il ritiro torna alla fonte dell’Atlante senza cancellare lo storico.
+
+Come in [WordPress](https://wordpress.org/documentation/article/wordpress-block-editor/), salva bozza non pubblica e la cronologia non è una fase di approvazione. Come nella [gestione record di TYPO3](https://docs.typo3.org/c/typo3/cms-workspaces/main/en-us/UsersGuide/Index.html), l’azione riguarda il record esistente e la sua identità. Non si aggiungono editor duplicati, cambi di stato tecnici visibili o nuovi tipi di account.
+
+Prova: avviare Vite su 5496 con VITE_ATLAS_SHELTER_EDITORIAL_ENABLED=true, VITE_EDITORIAL_ADMIN_ENABLED=true e VITE_COMMUNITY_ACCOUNTS_ENABLED=true, Supabase sintetico `VITE_SUPABASE_URL=http://fixture.localhost:5412` e `VITE_SUPABASE_KEY=synthetic-key`. Con `BOARD_QA_PGLITE` e `BOARD_QA_CHROMIUM` impostati ai binari di prova, lanciare `node tests/fixtures/atlas-shelter-editorial-pilot.mjs`. Tutti i comandi SQL vanno al database temporaneo.
+
+Non coperti: formattazione Atlas, media, campi di ricettività e apertura, altre tipologie, gestione del sito e attivazione sul database reale. Prima di allargare: verificare le sorgenti per campo e usare gli stessi adapter e flusso di revisione. Il flag frontend non è una protezione server; i controlli amministrativi/ID sono applicati dalle funzioni già protette.
