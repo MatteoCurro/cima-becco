@@ -158,7 +158,7 @@ end;
 $$;
 
 -- Read only one's active scoped assignment. Do not expose roles or other drafts.
-create function public.cima_org_board_editor_publish_capability(
+create function public.cima_org_board_unified_capability(
   p_kind text,p_atlas_id text,p_expected_assignment uuid
 ) returns boolean language plpgsql security definer set search_path='' as $$
 declare v_assignment uuid;
@@ -166,13 +166,76 @@ begin
   v_assignment := cima_cms_private.require_board_draft_assignment(p_kind,p_atlas_id,p_expected_assignment,false);
   return exists (
     select 1 from cima_cms_private.org_board_publication_settings s
-    join public.cima_org_assignments a on a.id=v_assignment and a.role='editor'
+    join public.cima_org_assignments a on a.id=v_assignment and a.role in ('manager','editor')
     where s.singleton and s.enabled and s.editor_enabled
   );
 end;
 $$;
-revoke all on function public.cima_org_board_editor_publish_capability(text,text,uuid)
+revoke all on function public.cima_org_board_unified_capability(text,text,uuid)
   from public,anon,authenticated;
-grant execute on function public.cima_org_board_editor_publish_capability(text,text,uuid)
+grant execute on function public.cima_org_board_unified_capability(text,text,uuid)
+  to authenticated;
+
+create function public.cima_org_publish_saved_board_direct(
+  p_kind text,p_atlas_id text,p_expected_assignment uuid,
+  p_draft_id uuid,p_expected_revision integer,p_expected_published_revision integer,
+  p_expected_publication_generation integer,p_attempt_id uuid,p_post jsonb,p_sessions jsonb
+) returns jsonb language plpgsql volatile security invoker set search_path='' as $$
+declare
+  v_id uuid := p_draft_id;
+  v_prior integer := p_expected_revision;
+  v_revision integer;
+  v_state jsonb;
+  v_generation integer;
+  v_attempt uuid;
+begin
+  if p_draft_id is null or p_post->>'post_type' not in ('course','news') then
+    raise exception 'a saved course or news draft is required' using errcode='22023';
+  end if;
+  if public.cima_org_board_unified_capability(p_kind,p_atlas_id,p_expected_assignment) is distinct from true then
+    raise exception 'unified publication disabled' using errcode='42501';
+  end if;
+  if p_attempt_id is null or p_expected_publication_generation is null
+     or p_expected_publication_generation not between 0 and 2147483646
+     or (p_expected_published_revision is not null and p_expected_published_revision < 1)
+     or v_prior is null or v_prior not between 1 and 2147483646 then
+    raise exception 'invalid direct publication request' using errcode='22023';
+  end if;
+  -- Bind the underlying receipt to the complete caller CAS, not merely the
+  -- draft revision; a replay with a different previous public revision is stale.
+  v_attempt := substr(encode(sha256(convert_to(jsonb_build_array(
+    'publish_saved_board_v1',p_attempt_id,p_kind,p_atlas_id,p_expected_assignment,p_draft_id,p_expected_revision,
+    p_expected_published_revision,p_expected_publication_generation
+  )::text,'UTF8')),'hex'),1,32)::uuid;
+  -- Set the existing technical marker inside this transaction. It is not a review
+  -- or authorization. The existing update takes the shared target/revocation lock.
+  v_revision := public.cima_org_update_board_draft(p_kind,p_atlas_id,p_expected_assignment,v_id,
+    v_prior,v_attempt,p_post,p_sessions,true);
+  v_state := public.cima_org_board_publication_state(p_kind,p_atlas_id,p_expected_assignment,v_id);
+  v_generation := (v_state->>'publication_generation')::integer;
+  -- Only an identical saved attempt can reach this branch without creating a newer
+  -- revision. A later edit/withdraw/reassignment does not replay a successful result.
+  if (v_state->>'enabled')::boolean is true and (v_state->>'can_withdraw')::boolean is true
+     and (v_state->>'published_revision')::integer = v_revision
+     and v_generation = p_expected_publication_generation+1 then
+    return jsonb_build_object('id',v_id,'revision',v_revision,'publication_generation',v_generation);
+  end if;
+  -- Any exception (including gate off, editor, stale generation, changed assignment,
+  -- revoked asset or invalid sessions) rolls back BOTH the preceding save/update and
+  -- its technical marker. CAS and published snapshot stay in the existing command.
+  v_state := public.cima_org_set_board_publication(p_kind,p_atlas_id,p_expected_assignment,v_id,v_revision,
+    p_expected_published_revision,p_expected_publication_generation,'publish');
+  v_generation := (v_state->>'publication_generation')::integer;
+  if (v_state->>'enabled')::boolean is distinct from true
+     or (v_state->>'published_revision')::integer is distinct from v_revision
+     or v_generation is distinct from p_expected_publication_generation+1 then
+    raise exception 'publication could not be confirmed' using errcode='PT409';
+  end if;
+  return jsonb_build_object('id',v_id,'revision',v_revision,'publication_generation',v_generation);
+end;
+$$;
+revoke all on function public.cima_org_publish_saved_board_direct(text,text,uuid,uuid,integer,integer,integer,uuid,jsonb,jsonb)
+  from public,anon,authenticated;
+grant execute on function public.cima_org_publish_saved_board_direct(text,text,uuid,uuid,integer,integer,integer,uuid,jsonb,jsonb)
   to authenticated;
 commit;
