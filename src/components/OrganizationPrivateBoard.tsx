@@ -39,6 +39,13 @@ function BoardEditor({kind,atlasId,managerAssignment,venueName,publicHref}:Works
   const [next,setNext]=useState<string|null>(null);
   const [page,setPage]=useState(0);
   const [opened,setOpened]=useState(false);
+  const editorForm=useRef<HTMLFormElement>(null);
+  useEffect(()=>{
+    if(!opened||!editorForm.current)return;
+    const form=editorForm.current;
+    form.focus({preventScroll:true});
+    form.scrollIntoView({block:'start',behavior:'instant'});
+  },[opened]);
   const [editing,setEditing]=useState<BoardDraftDetail|null>(null);
   const [form,setForm]=useState(EMPTY_BOARD_FORM);
   const [editingRich,setEditingRich]=useState(false);
@@ -214,8 +221,8 @@ function BoardEditor({kind,atlasId,managerAssignment,venueName,publicHref}:Works
 
   if(!assignment)return notice?<p role={notice.type}>{notice.value}</p>:null;
   return <section className="cb-organization-claim cb-private-board" aria-label={directPilot?'Gestione di notizie e corsi':'Bozze private della bacheca'}>
-    <h3>{directPilot?'Notizie e corsi':'Bozze della bacheca'}</h3>
-    <p>{(coursePilot&&newsPilot)?'Pubblica una notizia o un corso, oppure riprendi un contenuto salvato.':coursePilot?'Pubblica un nuovo corso o riprendi un contenuto salvato.':newsPilot?'Pubblica una nuova notizia o riprendi un contenuto salvato.':'Prepara una notizia o un corso per questa organizzazione. Le bozze non compaiono sul sito.'}</p>
+    {!opened&&<><h3>{directPilot?'Notizie e corsi':'Bozze della bacheca'}</h3>
+    <p>{(coursePilot&&newsPilot)?'Pubblica una notizia o un corso, oppure riprendi un contenuto salvato.':coursePilot?'Pubblica un nuovo corso o riprendi un contenuto salvato.':newsPilot?'Pubblica una nuova notizia o riprendi un contenuto salvato.':'Prepara una notizia o un corso per questa organizzazione. Le bozze non compaiono sul sito.'}</p></>}
     {notice&&<p role={notice.type}>{notice.value}{notice.published&&publicHref&&<> <a href={publicHref}>Visualizza scheda</a></>}</p>}
     {!opened?<div>
       <div className="cb-private-board__actions cb-private-board__actions--create">
@@ -235,7 +242,7 @@ function BoardEditor({kind,atlasId,managerAssignment,venueName,publicHref}:Works
         {page>0&&<button className="btn btn-light" type="button" disabled={busy} onClick={()=>void loadPage(null,0)}>Torna alla prima pagina</button>}
         {next&&<button className="btn btn-light" type="button" disabled={busy} onClick={()=>void loadPage(next,page+1)}>Bozze successive</button>}
       </div>}
-    </div>:<form onSubmit={submit} aria-busy={busy}>
+    </div>:<form ref={editorForm} tabIndex={-1} aria-label="Editor notizie e corsi" onSubmit={submit} aria-busy={busy}>
       {editing&&<h4>{form.postType==='course'?'Modifica corso':'Modifica notizia'}</h4>}
       {directCourse&&<h4>Nuovo corso</h4>}
       {directNews&&<h4>Nuova notizia</h4>}

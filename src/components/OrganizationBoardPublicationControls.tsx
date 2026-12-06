@@ -74,6 +74,9 @@ function ScopedPublication({kind,atlasId,assignment,id,revision,disabled,hidePub
   }
 
   if(!state?.enabled&&!message&&!busy)return null;
+  if(hidePublish&&state?.publishedRevision===null&&!message&&!busy){
+    return <p className="cb-private-board__status">Bozza privata</p>;
+  }
   const canAct=!disabled&&!busy&&state?.draftRevision===revision;
   return <section className="cb-private-board__publication" aria-label="Pubblicazione della bacheca" aria-busy={busy}>
     <h4>Pubblicazione</h4>
