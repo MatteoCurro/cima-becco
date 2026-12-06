@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { routeLink } from '../lib/routes';
 import type { TrailSearchSelection } from '../lib/trailAreaSearch';
 import { pilotResultHref, trailStageHref, type searchTrailPilot, type TrailSearchPilotCandidate, type TrailStageStart } from '../lib/trailSearchPilot';
+import { abruzzoPilotCells, searchAbruzzoNetwork, type RegionalNetworkResult } from '../lib/trailRegionNetworkPilot';
 import { IndexTemplate, IndexResultRow } from '../cimabecco-v1';
 
 type Props={center:TrailSearchSelection|null;result?:Awaited<ReturnType<typeof searchTrailPilot>>;error:boolean;
@@ -10,7 +11,22 @@ export function TrailAreaPilotPanel({center,result,error,preview,onPreview,onUse
   const [discipline,setDiscipline]=useState<'all'|'trail'|'ferrata'>('all');
   const [mode,setMode]=useState<'passes'|'starts'|'network'>('passes');
   const [limit,setLimit]=useState(18);
-  const found=(result?.results??[]).filter(r=>(discipline==='all'||r.discipline===discipline)&&Boolean(r.role)===(mode==='passes'));
+  const wantsRegional=import.meta.env.DEV&&import.meta.env.VITE_TRAIL_REGION_NETWORK_PILOT==='true'&&
+    mode==='network'&&discipline!=='ferrata'&&center!==null&&abruzzoPilotCells(center).length>0;
+  const [regional,setRegional]=useState<{center:TrailSearchSelection;value?:RegionalNetworkResult;error?:true}>();
+  useEffect(()=>{
+    if(!wantsRegional||!center){setRegional(undefined);return}
+    const controller=new AbortController();
+    void searchAbruzzoNetwork(center,controller.signal).then(value=>{
+      if(!controller.signal.aborted)setRegional({center,value});
+    }).catch(()=>{
+      if(!controller.signal.aborted)setRegional({center,error:true});
+    });
+    return()=>controller.abort();
+  },[wantsRegional,center]);
+  const regionalCurrent=wantsRegional&&regional?.center===center?regional:undefined;
+  const regionalActive=Boolean(wantsRegional&&regionalCurrent?.value?.coverage!=='outside');
+  const found=regionalActive?regionalCurrent?.value?.results??[]:(result?.results??[]).filter(r=>(discipline==='all'||r.discipline===discipline)&&Boolean(r.role)===(mode==='passes'));
   const starts=discipline==='ferrata'?[]:result?.starts??[];
   const filters=<div className="cbv1-route__filters">
     <button type="button" className="btn btn-light" disabled={!onUseCenter} onClick={onUseCenter}>Usa il centro della mappa</button>
@@ -22,6 +38,11 @@ export function TrailAreaPilotPanel({center,result,error,preview,onPreview,onUse
     }}><option value="all">Tutte</option><option value="trail">Sentieri</option><option value="ferrata">Ferrate</option></select></label>
   </div>;
   const message=!center?'Scegli un punto sulla mappa. Avvicina lo zoom per cercare in un’area più piccola.'
+    :regionalActive?(regionalCurrent?.error?'Rete cartografica dell’Abruzzo non disponibile. Riprova scegliendo di nuovo il punto.'
+      :!regionalCurrent?.value?'Ricerca nella rete cartografica…'
+      :regionalCurrent.value.coverage==='partial'?'Copertura regionale parziale vicino al confine. Sono tratti cartografici, non itinerari verificati.'
+      :!found.length?'Nessun tratto nel campione cartografico per questo cerchio.'
+      :'Tratti cartografici dell’Abruzzo. Non sono itinerari verificati né partenze.')
     :error?'Non è stato possibile cercare in questa zona. Seleziona di nuovo il punto.'
     :!result?'Ricerca nell’area selezionata…'
     :result.coverage==='zoom-in'?'Avvicina lo zoom per scegliere un’area più piccola.'
@@ -39,11 +60,12 @@ export function TrailAreaPilotPanel({center,result,error,preview,onPreview,onUse
       resultLabel={()=>mode==='starts'?starts.length+' partenze documentate':found.length+(mode==='network'?' tratti della rete nell’area':' tracce che passano nell’area')}
       renderRow={row=>!('parts' in row)?<IndexResultRow title={row.label} eyebrow={row.code+' · PARTENZA DI TAPPA'}
         href={trailStageHref(row)}/>:<div>
-        <IndexResultRow title={row.title} eyebrow={row.role?'FERRATA · ALLINEAMENTO GPX PAT':row.discipline==='ferrata'?'FERRATA · TRACCIA DA VERIFICARE':'RETE ESCURSIONISTICA'}
+        <IndexResultRow title={row.title} eyebrow={row.networkSource?'RETE ESCURSIONISTICA · OPENSTREETMAP':row.role?'FERRATA · ALLINEAMENTO GPX PAT':row.discipline==='ferrata'?'FERRATA · TRACCIA DA VERIFICARE':'RETE ESCURSIONISTICA'}
           actionLabel={'Mostra tratto: '+row.title} onActivate={()=>onPreview(row.key===preview?null:row)} highlighted={row.key===preview}/>
-        {row.role?<a className="btn btn-light" href={pilotResultHref(row)!}>Apri scheda ferrata</a>:
+        {row.networkSource?null:row.role?<a className="btn btn-light" href={pilotResultHref(row)!}>Apri scheda ferrata</a>:
           /^[a-z0-9-]{1,160}$/.test(row.slug)&&<a className="btn btn-light" href={routeLink(row.slug,false)}>Apri traccia</a>}
       </div>}/>
+    {regionalActive&&regionalCurrent?.value&&<small>Fonte: <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> (ODbL)</small>}
     {mode!=='starts'&&found.length>limit&&<button className="cbv1-index__more" type="button" onClick={()=>setLimit(n=>n+18)}>Mostra altri risultati</button>}
   </section>;
 }

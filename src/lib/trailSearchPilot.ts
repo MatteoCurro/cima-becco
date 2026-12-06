@@ -21,7 +21,7 @@ function isStageStart(value:unknown):value is TrailStageStart {
 export function trailStageHref(stage:TrailStageStart){
   return import.meta.env.BASE_URL+'trekking/sentiero-italia/'+encodeURIComponent(stage.slug)+'/';
 }
-export type TrailSearchPilotCandidate={key:string;slug:string;title:string;discipline:'trail'|'ferrata';parts:Part[];role?:typeof PAT_ROLE};
+export type TrailSearchPilotCandidate={key:string;slug:string;title:string;discipline:'trail'|'ferrata';parts:Part[];role?:typeof PAT_ROLE;networkSource?:'abruzzo-g0'};
 
 export function pilotCellKeys({lng,lat}:TrailSearchCenter,radiusM=TRAIL_SEARCH_PILOT_MAX_RADIUS_M):string[] {
   if(!Number.isFinite(lng)||!Number.isFinite(lat)||lng<5||lng>20||lat<35||lat>48||!Number.isFinite(radiusM)||radiusM<=0||radiusM>TRAIL_SEARCH_PILOT_MAX_RADIUS_M) return [];

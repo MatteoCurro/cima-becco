@@ -1,0 +1,9 @@
+# Anteprima privata · Tratti di rete Abruzzo
+
+Esperimento solo in modalità DEV, con `VITE_TRAIL_AREA_PILOT=true` e `VITE_TRAIL_REGION_NETWORK_PILOT=true`. Riusa ricerca per cerchio, zoom, annullamento delle richieste, elenco e anteprima MapLibre esistenti. Non cambia ricerca live, GPX, partenze di tappa o passaggi documentati.
+
+Il campione di lavoro è il pacchetto regionale del lotto archivio [#378](https://github.com/MatteoCurro/cima-becco/pull/378), commit `db15eb36`. Le 1.057 relazioni e gli 11.551 elementi OSM non sono itinerari verificati. L'app legge solo manifest e celle entro il cerchio, soltanto dopo la scelta di un punto in modalità «Tratti di rete» (non per sole ferrate). Usa i segmenti intersecanti e conserva le interruzioni; non genera slug, link a schede o accessi. «Copertura regionale parziale» indica celle a confine; una cella elaborata ma vuota non è equivalente a una zona non indicizzata.
+
+Riferimenti di UI: [Wikiloc](https://help.wikiloc.com/article/688-passing-area-web) per distinguere ricerca, visualizzazione e apertura del percorso; [OsmAnd](https://osmand.net/docs/user/map/routes/) per distinguere lo strato cartografico. Non copiati la navigazione o lo scaricamento dal tratto, né attribuita percorribilità. Credito OpenStreetMap ODbL nell’anteprima; il pacchetto resta fuori dal deploy e dalle sitemap.
+
+Prova: `tests/fixtures/trail-region-abruzzo-browser.mjs`, con `CHROME` e `CB_REGIONAL_PACK` impostati e Vite alla porta 5497. Il browser legge i byte originali del pacchetto tramite intercettazione di prova, da directory privata (non in public). Chromium desktop 1440 e touch emulato 390: nessuna lettura regionale prima di scegliere rete, Gran Sasso carica manifest e una sola cella, anteprima di una linea con clic, cerchio 56 CSS px e raggio che si restringe, Pescasseroli confine, Roma fuori campione, nessun link fittizio né fetch di shard legacy. Otto test mirati e TypeScript passati. Nessun aggiornamento di produzione.
