@@ -249,3 +249,13 @@ export async function publishNewBoardNews(scope:BoardScope,assignment:string,
   if(error||!record(data)||!isUuid(data.id)||!revisionValue(data.revision)||data.publication_generation!==1)return {status:'unknown'};
   return {status:'published',id:data.id,revision:data.revision,generation:data.publication_generation};
 }
+
+export async function canPublishForEditorAssignment(scope:BoardScope,assignment:string,signal:AbortSignal):Promise<boolean>{
+  if(!PRIVATE_ORG_BOARD_READY||signal.aborted||!isUuid(assignment))return false;
+  try {
+    const {data,error}=await supabase.rpc('cima_org_board_editor_publish_capability',{
+      p_kind:scope.kind,p_atlas_id:scope.atlasId,p_expected_assignment:assignment,
+    }).abortSignal(signal);
+    return !signal.aborted&&!error&&data===true;
+  }catch{return false;}
+}
