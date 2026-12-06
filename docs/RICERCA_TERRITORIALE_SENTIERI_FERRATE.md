@@ -54,3 +54,18 @@ Non confondere il **grado tecnico di fonte** (CAI, SAC o scala originale ferrata
 **Titoli, SEO e filtro.** Usare «anello breve» se è comprovata la distanza, oppure il tag nel riquadro di scheda o in una meta description coerente. Non usare «facile» nel titolo basandosi sul solo tag. Filtri di impegno fisico e difficoltà tecnica distinti; testo sintetico identico negli elementi che descrivono lo stesso perimetro. Raccogliere nei test: giro lungo quasi piatto, traccia corta con molta salita, ferrata corta ma tecnica, metriche parziali e quota sconosciuta, stesso GPX con CAI differente, tag stabile con diversa precisione di arrotondamento.
 
 **Stato:** audit e primo nucleo geometrico su ramo isolato; non è ancora una schermata utilizzabile né copertura nazionale pubblicata.
+
+## Misura del primo clic · 6 dicembre, candidato
+Misura offline sull'archivio esatto di 41.460 record e sui 57 pacchetti, cerchio di raggio 5 km, primo clic e cache fredda. I candidati sono la preselezione delle celle nel rettangolo che contiene il cerchio, non i risultati esatti. Dimensioni gzip locali: non sono tempi di rete né l'intero costo di pagina.
+
+| Centro | Pacchetti indice gzip | Shard legacy da leggere | Geometrie legacy gzip | Candidati preliminari |
+| --- | ---: | ---: | ---: | ---: |
+| Cortina (12.1357, 46.5405) | 7.975 B | 12 | 1.714.142 B | 178 |
+| Courmayeur (6.969, 45.794) | 16.160 B | 12 | 1.405.999 B | 156 |
+| Monte Grappa (11.8, 45.87) | 3.682 B | 5 | 605.452 B | 110 |
+| Ascoli (13.577, 42.853) | 92 B | 0 | 0 B | 0 |
+| Etna (15.005, 37.751) | 0 B | 0 | 0 B | 0 |
+
+Il costo è nelle geometrie degli shard legacy, non nell'indice. Non collegare la schermata al caricamento passivo di tutti gli shard. Primo candidato: pacchetti geografici con geometria locale per la verifica del cerchio e metadati minimi, senza unire parti interrotte né semplificare in modo da alterare il filtro; traccia completa solo su apertura/anteprima. Misurare i tre casi densi prima di integrare e recuperare copertura distinta da «nessun risultato»: i due test meridionali senza record non certificano assenza di itinerari.
+
+[Wikiloc](https://help.wikiloc.com/article/688-passing-area-web) separa partenza e passaggio e permette di mostrare le tracce su richiesta. [Komoot](https://support.komoot.com/hc/en-us/articles/10207999797530-Find-routes-and-inspiration-on-komoot) usa la mappa come accesso diretto alla scoperta. Adottiamo la distinzione di Wikiloc e l'accesso diretto dalla mappa di Komoot, ma non aggiungiamo aree multiple, suggerimenti al primo caricamento o ricerca automatica al pan. Il cerchio resta ancorato al punto manuale e mantiene 10 km di diametro.
