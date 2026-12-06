@@ -1,6 +1,7 @@
 import { OrganizationPublishedBoardSlot } from './OrganizationPublishedBoardSlot';
 import { ContextualEditorialAdminLink } from './ContextualEditorialAdminLink';
 import { lazy, Suspense } from 'react';
+import { usePublishedContacts } from '../lib/orgContactsPublication';
 import { usePublishedDescription } from '../lib/descriptionPublication';
 import { useEffect, useMemo, useState } from 'react';
 import { AtlasShell, IndexResultRow, IndexTemplate, OrganizationTemplate, V1Brand, V1Categories, V1FloatingNavigation } from '../cimabecco-v1';
@@ -89,12 +90,14 @@ function GymDossier({ gym, presentation, galleryLoading, galleryUnavailable }: {
   gym: Gym; presentation?: GymPhotoPresentation; galleryLoading: boolean; galleryUnavailable: boolean;
 }) {
   const publishedDescription = usePublishedDescription('gym', gym.id);
+  const contacts = usePublishedContacts('gym', gym.id);
+  const phone = contacts?.contact_phone ?? gym.phone;
   const [photo, ...gallery] = galleryLoading || galleryUnavailable ? [] : selectPresentedGymPhotos(gym.media, gym.slug, presentation);
   const [logo] = selectGymMedia(gym.media, gym.slug, 'logo');
   const [failedPhotoUrl, setFailedPhotoUrl] = useState<string>();
   const [logoFailed, setLogoFailed] = useState(false);
   const [stageView, setStageView] = useState<'photo' | 'map'>(PANEL_ENABLED || photo ? 'photo' : 'map');
-  const official = [gym.website, gym.sources[0]].find(url => url?.startsWith('https://'));
+  const official = [contacts?.website_url, gym.website, gym.sources[0]].find(url => url?.startsWith('https://'));
   const position = gym.position;
   const prices = gym.admissionPrices;
   const heightLabel = gym.height?.kind === 'tower' ? 'Altezza della torre' : gym.height?.kind === 'boulder' ? 'Altezza pareti boulder' : 'Altezza delle pareti';
@@ -157,8 +160,8 @@ function GymDossier({ gym, presentation, galleryLoading, galleryUnavailable }: {
       ...(gallery.length ? [{ id: 'foto', title: 'GALLERIA FOTOGRAFICA.', content: <div className="cbv1-gym-gallery">
         {gallery.map((item, index) => <GymGalleryPhoto key={item.url} media={item} gymName={gym.name} number={index + 2} />)}
       </div> }] : []),
-      ...(gym.phone || gym.email ? [{ id: 'contatti', title: 'CONTATTI.', content: <div className="cbv1-org__links cbv1-gym__contacts">
-        {gym.phone && <a href={'tel:' + gym.phone}>{gym.phone}</a>}
+      ...(phone || gym.email ? [{ id: 'contatti', title: 'CONTATTI.', content: <div className="cbv1-org__links cbv1-gym__contacts">
+        {phone && <a href={'tel:' + phone}>{phone}</a>}
         {gym.email && <a href={'mailto:' + gym.email}>{gym.email}</a>}
       </div> }] : []),
     ]}

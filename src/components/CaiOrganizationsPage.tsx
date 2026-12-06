@@ -1,6 +1,7 @@
 import { OrganizationPublishedBoardSlot } from './OrganizationPublishedBoardSlot';
 import { ContextualEditorialAdminLink } from './ContextualEditorialAdminLink';
 import { lazy, Suspense } from 'react';
+import { usePublishedContacts, type Contacts } from '../lib/orgContactsPublication';
 import { usePublishedDescription } from '../lib/descriptionPublication';
 import { AtlasIcon } from './AtlasIcon';
 import { useEffect, useMemo, useState } from 'react';
@@ -147,14 +148,19 @@ function Board({ organization }: { organization: CaiOrganization }) {
 /** V1: lo stesso dossier viene usato anche per le palestre, senza nuovi fetch.
  * Un indirizzo istituzionale NON diventa una coordinata sullo stage.
  */
+function caiContacts(organization: CaiOrganization, published: Contacts | null) {
+  const contacts = organization.contacts ?? [];
+  return published?.contact_phone ? [...contacts.filter(contact => contact.type !== 'telefono'), {type:'telefono', value:published.contact_phone}] : contacts;
+}
 function ProfileV1({ organization }: { organization: CaiOrganization }) {
   const publishedDescription = usePublishedDescription('cai', organization.organizationId);
+  const publishedContacts = usePublishedContacts('cai', organization.organizationId);
   const visuals = verifiedVisuals(organization.media);
   const logo = visuals.find(media => media.kind === 'institutional_logo' || media.kind === 'coat_of_arms');
   const cover = visuals.find(media => media.kind === 'photo');
   const region = organization.facts?.regionalNameReported?.value;
   const foundation = organization.facts?.foundationYearReported?.value;
-  const contacts = (organization.contacts ?? []).filter(contact =>
+  const contacts = caiContacts(organization, publishedContacts).filter(contact =>
     ['email','pec','telefono'].includes(contact.type));
   const office = organization.headOffice?.addressLines?.join(', ');
   const sections = [
@@ -187,8 +193,10 @@ function ProfileV1({ organization }: { organization: CaiOrganization }) {
   ];
   const links = [
     ...(organization.source?.url?.startsWith('https://www.cai.it/') ? [{url:organization.source.url,name:'Anagrafica ufficiale CAI'}] : []),
-    ...(organization.verifiedHomepage ? [{ url: organization.verifiedHomepage.url, name: 'Sito ufficiale verificato' }] : []),
-    ...(organization.websites ?? []).map(site => ({url: site.url, name: 'Sito dichiarato'})),
+    ...(publishedContacts?.website_url ? [{url:publishedContacts.website_url,name:'Sito della sezione'}] : [
+      ...(organization.verifiedHomepage ? [{ url: organization.verifiedHomepage.url, name: 'Sito ufficiale verificato' }] : []),
+      ...(organization.websites ?? []).map(site => ({url: site.url, name: 'Sito dichiarato'})),
+    ]),
     ...(organization.boardLinks ?? []).map(link => ({url: link.url, name: link.name})),
   ].filter(link => /^https:\/\//.test(link.url));
   return <OrganizationTemplate
@@ -221,13 +229,14 @@ function ProfileV1({ organization }: { organization: CaiOrganization }) {
 }
 
 function Profile({ organization }: { organization: CaiOrganization }) {
+  const publishedContacts = usePublishedContacts('cai', organization.organizationId);
   const publishedDescription = usePublishedDescription('cai', organization.organizationId);
   const visuals = verifiedVisuals(organization.media);
   const emblem = visuals.find(m => m.kind === 'institutional_logo' || m.kind === 'coat_of_arms');
   const photographs = visuals.filter(m => m.kind === 'photo');
   const year = organization.facts?.foundationYearReported?.value;
   const region = organization.facts?.regionalNameReported?.value;
-  const contacts = organization.contacts ?? [];
+  const contacts = caiContacts(organization, publishedContacts);
   const websites = organization.websites ?? [];
   const locations = organization.headOffice?.addressLines ?? [];
   const rows = [
@@ -243,8 +252,10 @@ function Profile({ organization }: { organization: CaiOrganization }) {
       <div className="cb-detail-group" style={{ padding: '1.5rem' }}>
         <DetailSectionHeading kicker="SEDI E CONTATTI" title="RIFERIMENTI UFFICIALI."/>
         {locations.length > 0 && <p>{locations.join(', ')}</p>}
-        {organization.verifiedHomepage && <p>{officialLink(organization.verifiedHomepage.url, 'Sito della sezione')}</p>}
-        {websites.map(w => <p key={w.url}>{officialLink(w.url, 'Sito dichiarato dal CAI')}</p>)}
+        {publishedContacts?.website_url ? <p>{officialLink(publishedContacts.website_url, 'Sito della sezione')}</p> : <>
+          {organization.verifiedHomepage && <p>{officialLink(organization.verifiedHomepage.url, 'Sito della sezione')}</p>}
+          {websites.map(w => <p key={w.url}>{officialLink(w.url, 'Sito dichiarato dal CAI')}</p>)}
+        </>}
         <p className="cb-location-muted-note">Questa è la sede istituzionale indicata dalla fonte, non una geolocalizzazione verificata. Non sono indicate strutture o sentieri gestiti senza prova specifica.</p>
       </div>
     </div>}>
