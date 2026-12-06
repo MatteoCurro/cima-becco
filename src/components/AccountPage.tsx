@@ -40,7 +40,7 @@ export function AccountPage() {
 
   return (
     <div className="cbv1-account-page">
-      <SiteHeader />
+      <SiteHeader center={null} />
       <main className="ac cb-personal-shell">
         {user ? (
           <>
@@ -61,8 +61,8 @@ export function AccountPage() {
                 {contentDeskEnabled&&overview ? <section className="ac-card cb-my-content__body" aria-labelledby="account-content-start">
                   <h2 className="ac-h2" id="account-content-start">I miei contenuti</h2>
                   <p>Apri le schede che gestisci o controlla le proposte che hai inviato.</p>
-                  <MyContentAccountNav />
-                </section> : <MyContentAccountNav />}
+                  <MyContentAccountNav managementOnly />
+                </section> : <MyContentAccountNav managementOnly />}
                 {content==='assignments'&&<section className="ac-card cb-my-content__body">
                   <MyContentAssignments key={user.id} accountId={user.id} />
                 </section>}
