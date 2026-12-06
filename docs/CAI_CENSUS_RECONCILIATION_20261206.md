@@ -81,3 +81,21 @@ PY
 ```
 
 **Check prima dell’ultima lavorazione:** la parità è provata sullo snapshot, non la completezza del censimento attuale. L’audit può essere chiuso senza riaprire l’intero import se il passaggio finale consegna una lista deduplicata dei casi sospesi, con criterio esplicito di promozione (codice CAI proprio + tipo e madre verificati); non pubblicare candidature senza quel riscontro e non usare il benchmark 2025 come elenco mancante.
+
+## Consegna dell’audit: coda dei casi sospesi
+
+Queste **sette candidate nominali** appartengono a due regioni non configurate nel [manifest delle fonti del run storico](../scripts/cai_subsection_official_sources_v1.json). Varianti nello stesso rigo non sono nuove entità. Sei hanno una madre corroborata; per Castellammare il CAI collega esplicitamente Palermo al corso **del 2016** (ripreso nell’[archivio della commissione](https://organizzazione.cai.it/commissione-centrale-tutela-ambiente-montano/2020/01/28-ottobre-al-1-novembre-2016-cai-aperte-le-iscrizioni-per-il-corso-nazionale-per-insegnanti-le-coste-del-trapanese/)), non dimostra l’affiliazione attuale. Nessuna ha un codice nazionale proprio documentato.
+
+| Regione | Candidata | Madre / evidenza | Manca |
+| --- | --- | --- | --- |
+| Molise | Bojano (Boiano) | [9236001 · Campobasso](https://caicampobasso.it/) | codice figlia |
+| Molise | Montaquila (Valle del Volturno) | [9236002 · Isernia](https://organizzazione.cai.it/commissione-centrale-tutela-ambiente-montano-campania/evento/promozione-del-patrimonio-dellambiente-e-della-ruralita-dellalto-fiume-volturno/) | codice figlia |
+| Sicilia | Randazzo | [9246001 · Catania](https://organizzazione.cai.it/sez-catania/wp-content/uploads/sites/16/2025/04/CAI-Catania-libretto-attivita-2025.pdf#page=134) | codice figlia |
+| Sicilia | Alcara Li Fusi | [9246016 · Cefalù](https://caicefalu.it/sottosezione-alcara-li-fusi/) | codice figlia |
+| Sicilia | Taormina | [9246004 · Linguaglossa](https://www.cailinguaglossa.com/organigramma/) | codice figlia |
+| Sicilia | Castellammare del Golfo (Castellamare nella directory) | [9246002 · Palermo (storico)](https://organizzazione.cai.it/commissione-centrale-tutela-ambiente-montano/2020/01/28-ottobre-al-1-novembre-2016-cai-aperte-le-iscrizioni-per-il-corso-nazionale-per-insegnanti-le-coste-del-trapanese/) | codice figlia e conferma della madre attuale |
+| Sicilia | Pantelleria | [9246003 · Petralia Sottana](https://caiscuola.cai.it/news/parco-nazionale-isola-di-pantelleria-2016-2026-cai-scuola/) | codice figlia |
+
+**SAT:** per le 85 unità locali, usare i nomi e URL della [directory SAT](https://www.sat.tn.it/sezioni/) e l’adattatore già configurato; mantenere il blocco separato, senza duplicarlo nella somma ai 131 candidati storici (Trentino è già fonte di quel run). Non usare il codice della SAT `9218001` per identificare una figlia. **Esclusi dalle nuove candidature:** Monte Bulgheria, Troina, Santo Stefano Quisquina (identità censite già esistenti, vedi sopra); per Santo Stefano manca l’atto che chiarisca il cambio, non un secondo ID. Gli scarti del 2025 non spiegati restano aggregati, senza segnaposto.
+
+**Regola di promozione:** solo dopo avere il codice proprio da anagrafica o atto istituzionale, confermare tipo e nome (o alias documentato), madre attuale, unicità del codice e assenza di conflitti con lo snapshot. Un codice PIÙ una prova di identità non sostituiscono il gate editoriale. Se manca qualunque elemento, lasciare `sourceIds.cai:null`, `quality.gate:discovery_only`, `publishable:false` e `seoIndexable:false` nell’output di revisione del parser esistente, fuori da `public/` e sitemap. Non dedurre codici da sequenze, ID di prenotazione o dati associativi. L’audit del lotto si chiude qui; la copertura nazionale delle sottosezioni resta non dimostrata.
