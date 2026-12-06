@@ -7,7 +7,7 @@ const f=vi.hoisted(()=>({user:null as AuthUser|null,confirmed:false,management:t
 vi.mock('../lib/auth',()=>({useAuthUser:()=>f.user,acceptSuggestedUsername:async()=>{throw Error('No writes in fixture');}}));
 vi.mock('../lib/myRoutes',()=>({useMyRoutes:()=>({routes:[],error:null,reload:()=>{}})}));
 vi.mock('./AtlasIcon',()=>({AtlasIcon:()=>null}));
-vi.mock('./SiteChrome',()=>({SiteHeader:()=> <header>Testata Cima Becco</header>}));
+vi.mock('./SiteChrome',()=>({SiteFooter:()=>null,SiteHeader:()=> <header>Testata Cima Becco</header>}));
 vi.mock('./AccountIdentity',()=>({AccountIdentity:()=>null}));
 vi.mock('./AccountParts',()=>({Breadcrumb:()=>null}));
 vi.mock('./AccountRoutes',()=>({AccountRoutes:()=>null}));

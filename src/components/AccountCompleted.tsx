@@ -11,11 +11,14 @@ import './atlasCompletion.css';
 const fmt=(n:number)=>n.toLocaleString('it-IT');
 function readable(id:string):string{return id.replace(/^cragguide:/,'').replace(/[-_]/g,' ');}
 type MyTick={kind:'climbing_route'|'trail'|'ferrata';id:string;date:string;public:boolean};
-export function AccountCompleted({userId}:{userId:string}){
+export function AccountCompleted({userId,summaryOnly=false}:{userId:string;summaryOnly?:boolean}){
   const [ticks,setTicks]=useState<MyTick[]>([]);
   const [catalog,setCatalog]=useState<CuratedClimbingRow[]>([]);
   const [loading,setLoading]=useState(true);
   const [error,setError]=useState<string|null>(null);
+  const [expanded,setExpanded]=useState(false);
+  const [request,setRequest]=useState(0);
+  const [privacyError,setPrivacyError]=useState<string|null>(null);
   const [busy,setBusy]=useState<string|null>(null);
   useEffect(()=>{
     let active=true;setLoading(true);setError(null);
@@ -26,14 +29,14 @@ export function AccountCompleted({userId}:{userId:string}){
           ...climbs.map(r=>({kind:'climbing_route' as const,id:r.route_id,date:r.climbed_at,public:r.count_public})),
           ...atlas.map(r=>({kind:r.entity_kind,id:r.entity_id,date:r.completed_at,public:r.count_public})),
         ].sort((a,b)=>b.date.localeCompare(a.date)));
-        if(climbs.length){
+        if(climbs.length&&!summaryOnly){
           const data=await loadCuratedClimbing().catch(()=>null);
           if(active&&data)setCatalog(data.records);
         }
       }).catch(()=>{if(active)setError('Impossibile caricare il diario dei completamenti.');})
       .finally(()=>{if(active)setLoading(false);});
     return()=>{active=false;};
-  },[userId]);
+  },[userId,request,summaryOnly]);
   const names=useMemo(()=>new Map(catalog.map(r=>[r.id,r.name])),[catalog]);
   const links=useMemo(()=>buildClimbingPermalinks(catalog),[catalog]);
   const summaries=useMemo(()=>({
@@ -45,36 +48,48 @@ export function AccountCompleted({userId}:{userId:string}){
     ?links.byRecord.get(r.id)?.path||'/falesie/'
     :r.kind==='ferrata'?ferrataHref(r.id):routeDetailHref(r.id,'curated');
   const privacy=async(row:MyTick,enabled:boolean)=>{
-    const key=row.kind+':'+row.id;setBusy(key);setError(null);
+    const key=row.kind+':'+row.id;setBusy(key);setPrivacyError(null);
     try{
       if(row.kind==='climbing_route')await setClimbingCountConsent(userId,row.id,enabled);
       else await setAtlasCountConsent(userId,row.kind,row.id,enabled);
       setTicks(old=>old.map(r=>r.kind===row.kind&&r.id===row.id?{...r,public:enabled}:r));
-    }catch{setError('Non è stato possibile aggiornare la preferenza di condivisione.');}
+    }catch{setPrivacyError('Non è stato possibile aggiornare la preferenza di condivisione.');}
     finally{setBusy(null);}
   };
+  const kindLabel={climbing_route:'Via',trail:'Sentiero',ferrata:'Ferrata'} as const;
+  const visibleTicks=expanded?ticks:ticks.slice(0,5);
   return <section className="cb-account-completed" aria-labelledby="cb-account-completed-title">
-    <h2 id="cb-account-completed-title">Le mie imprese</h2>
-    <p>Qui ritrovi vie salite, sentieri e ferrate completati. La lista è privata:
-      solo se lo scegli, la tua spunta contribuisce al conteggio anonimo sulle schede pubbliche.</p>
-    <div className="cb-account-completed-summary">
-      <span><strong>{fmt(summaries.climbing_route)}</strong> vie</span>
-      <span><strong>{fmt(summaries.trail)}</strong> sentieri</span>
-      <span><strong>{fmt(summaries.ferrata)}</strong> ferrate</span>
-    </div>
+    <span className="cb-personal-kicker">Attività private</span>
+    <h2 id="cb-account-completed-title">{summaryOnly?'Statistiche delle attività':'Il tuo diario'}</h2>
+    <p>Qui contano solo le attività che hai segnato con “L’ho fatto”, non i preferiti o i GPX caricati.</p>
     {loading&&<p role="status">Caricamento delle tue attività…</p>}
     {error&&<p role="alert">{error}</p>}
-    {!loading&&!ticks.length&&!error&&<p>Ancora nessuna attività spuntata. Apri una scheda e usa “L’ho fatto” per iniziare.</p>}
-    {ticks.length>0&&<ul>{ticks.map(row=><li key={row.kind+':'+row.id}>
-      <div>
-        <a href={url(row)}>{row.kind==='climbing_route'
-          ?names.get(row.id)||readable(row.id):readable(row.id)}</a>
-        <small style={{display:'block'}}>{row.kind==='climbing_route'?'Via':row.kind==='trail'?'Sentiero':'Ferrata'}
-          {' '}· {new Date(row.date).toLocaleDateString('it-IT')}</small>
-      </div>
-      <label><input type="checkbox" checked={row.public} disabled={busy===row.kind+':'+row.id}
-        onChange={event=>{void privacy(row,event.target.checked);}}/>
-        Conta anonimamente</label>
-    </li>)}</ul>}
+    {privacyError&&<p role="alert">{privacyError}</p>}
+    {error&&!ticks.length&&<button type="button" className="ac-btn soft" onClick={()=>setRequest(n=>n+1)}>Riprova</button>}
+    {!loading&&!error&&<div className="cb-account-completed-summary" aria-label="Completamenti registrati">
+      <span><strong>{fmt(summaries.trail)}</strong> Sentieri</span>
+      <span><strong>{fmt(summaries.ferrata)}</strong> Ferrate</span>
+      <span><strong>{fmt(summaries.climbing_route)}</strong> Vie</span>
+    </div>}
+    {!loading&&!ticks.length&&!error&&<p>Ancora niente da raccontare al Becco. Apri una scheda e usa “L’ho fatto” per iniziare.</p>}
+    {summaryOnly&&<p>Chilometri, dislivello e riepiloghi per grado non sono ancora disponibili per le tue uscite.</p>}
+    {!summaryOnly&&ticks.length>0&&<>
+      <h3>Attività registrate</h3>
+      <p>La data indica quando hai spuntato l’attività. La lista rimane privata. Se scegli “Conta anonimamente”, contribuisci solo al conteggio sulla scheda.</p>
+      <ul id="account-diary-list">{visibleTicks.map(row=><li key={row.kind+':'+row.id}>
+        <div>
+          <a href={url(row)}>{row.kind==='climbing_route'
+            ?names.get(row.id)||readable(row.id):readable(row.id)}</a>
+          <small>{kindLabel[row.kind]} · <time dateTime={row.date}>{new Date(row.date).toLocaleDateString('it-IT')}</time></small>
+        </div>
+        <label><input type="checkbox" checked={row.public} disabled={busy===row.kind+':'+row.id}
+          onChange={event=>{void privacy(row,event.target.checked);}}/>
+          Conta anonimamente</label>
+      </li>)}</ul>
+      {ticks.length>5&&<button type="button" className="ac-btn soft" aria-controls="account-diary-list"
+        aria-expanded={expanded} onClick={()=>setExpanded(old=>!old)}>
+        {expanded?'Mostra meno':'Mostra tutte le attività'}
+      </button>}
+    </>}
   </section>;
 }
