@@ -69,3 +69,15 @@ Misura offline sull'archivio esatto di 41.460 record e sui 57 pacchetti, cerchio
 Il costo è nelle geometrie degli shard legacy, non nell'indice. Non collegare la schermata al caricamento passivo di tutti gli shard. Primo candidato: pacchetti geografici con geometria locale per la verifica del cerchio e metadati minimi, senza unire parti interrotte né semplificare in modo da alterare il filtro; traccia completa solo su apertura/anteprima. Misurare i tre casi densi prima di integrare e recuperare copertura distinta da «nessun risultato»: i due test meridionali senza record non certificano assenza di itinerari.
 
 [Wikiloc](https://help.wikiloc.com/article/688-passing-area-web) separa partenza e passaggio e permette di mostrare le tracce su richiesta. [Komoot](https://support.komoot.com/hc/en-us/articles/10207999797530-Find-routes-and-inspiration-on-komoot) usa la mappa come accesso diretto alla scoperta. Adottiamo la distinzione di Wikiloc e l'accesso diretto dalla mappa di Komoot, ma non aggiungiamo aree multiple, suggerimenti al primo caricamento o ricerca automatica al pan. Il cerchio resta ancorato al punto manuale e mantiene 10 km di diametro.
+
+### Prova geometrie locali
+Solo misurazione offline su archivio, nessuna nuova risorsa sul sito. `node scripts/measure_trail_area_local_geometry_v1.mjs public/data <indice-generato>` confronta il trasferimento di interi shard con la serializzazione minima delle sole celle consultate. I frammenti contengono coppie originali lon/lat e non raccordano segmenti; nessun arrotondamento o semplificazione aggiuntiva nella prova. Il formato non comprende il manifest, HTTP o la traccia completa, e non prova ancora la parità del filtro finale sul browser.
+
+| Centro | Celle con dati | Candidati | Geometria legacy gzip | Geometria locale gzip |
+| --- | ---: | ---: | ---: | ---: |
+| Cortina | 4 | 178 | 1.714.142 B | 82.501 B |
+| Monte Grappa | 4 | 110 | 605.452 B | 65.318 B |
+| Courmayeur | 4 | 156 | 1.405.999 B | 68.600 B |
+| Attraversamento tra due zone | 2 | 85 | 529.372 B | 25.412 B |
+
+Si può proseguire con il caricamento per celle; next gate: limite effettivo di richieste e byte con manifest, equivalenza del filtro su geometrie intere/frammenti vicino al bordo, prove su punti/accessi distinti e stato copertura incompleta. Nessun risultato ad Ascoli/Etna nei campioni è una lacuna del dataset; non si tratta di assenza documentata di sentieri.
