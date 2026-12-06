@@ -28,12 +28,13 @@ try{
  const expires_at=Math.floor(Date.now()/1000)+3600;
  const jwt=Buffer.from('{}').toString('base64url')+'.'+Buffer.from(JSON.stringify({sub:owner,exp:expires_at})).toString('base64url')+'.qa';
  b=await chromium.launch({executablePath:await headless.executablePath(),args:[...headless.args,'--no-sandbox','--disable-webgl']});
- const p=await b.newPage({viewport:{width:390,height:844},serviceWorkers:'block'});
+ const context=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
+ const p=await context.newPage();
  p.setDefaultTimeout(7500);
- await p.addInitScript(({jwt,expires_at,owner})=>localStorage.setItem('sb-fixture-auth-token',JSON.stringify({access_token:jwt,refresh_token:'synthetic',expires_at,user:{id:owner,email:'trial@example.test',created_at:'2026-01-01T00:00:00Z',app_metadata:{},user_metadata:{}}})),{jwt,expires_at,owner});
- const changes=[],blocked=[],analytics=[],withdraw=[],accountReads=[];
- let rejectFirst=true;
- await p.route('**/*',async r=>{
+ await p.context().addInitScript(({jwt,expires_at,owner})=>localStorage.setItem('sb-fixture-auth-token',JSON.stringify({access_token:jwt,refresh_token:'synthetic',expires_at,user:{id:owner,email:'trial@example.test',created_at:'2026-01-01T00:00:00Z',app_metadata:{},user_metadata:{}}})),{jwt,expires_at,owner});
+ const changes=[],blocked=[],analytics=[],withdraw=[],accountReads=[],revoke=[];
+ let rejectFirst=true,rejectFirstRevoke=true;
+ await p.context().route('**/*',async r=>{
   const u=new URL(r.request().url()), method=r.request().method();
   if(u.origin!==origin&&/analytics|clarity|posthog|gtag/i.test(u.href))analytics.push(u.href);
   if(u.origin===origin&&method==='GET'&&u.pathname==='/data/venues.json')return r.fulfill({json:{venues:[]}});
@@ -49,8 +50,8 @@ try{
   }
   if(method==='GET'&&['/rest/v1/profiles','/rest/v1/saved_items','/rest/v1/climbing_contributions','/rest/v1/climbing_approved_credits'].includes(u.pathname))return respond(200,[]);
   const name=u.pathname.split('/').pop();
-  if(method!=='POST'||!['cima_gpx_submit','cima_gpx_withdraw_pending_private','cima_gpx_contribution_capability','cima_gpx_list_my_submissions'].includes(name)){blocked.push(method+' '+u.pathname);return respond(404,{});}
-  const data=r.request().postDataJSON(); const who=name==='cima_gpx_withdraw_pending_private'&&rejectFirst?(rejectFirst=false,other):owner;
+  if(method!=='POST'||!['cima_gpx_submit','cima_gpx_withdraw_pending_private','cima_gpx_set_visibility','cima_gpx_contribution_capability','cima_gpx_list_my_submissions'].includes(name)){blocked.push(method+' '+u.pathname);return respond(404,{});}
+  const data=r.request().postDataJSON(); const who=name==='cima_gpx_withdraw_pending_private'&&rejectFirst?(rejectFirst=false,other):name==='cima_gpx_set_visibility'&&rejectFirstRevoke?(rejectFirstRevoke=false,other):owner;
   assert.equal(r.request().headers().authorization,'Bearer '+jwt);
   await db.exec('reset role; set role authenticated');
   await q("select set_config('request.jwt.claim.sub',$1,false)",[who]);
@@ -63,6 +64,11 @@ try{
    if(name==='cima_gpx_submit'){
     changes.push(data);
     return respond(200,await q('select * from public.cima_gpx_submit($1::jsonb,$2::jsonb)',[JSON.stringify(data.p_metadata),JSON.stringify(data.p_segments)]));
+   }
+   if(name==='cima_gpx_set_visibility'){
+    revoke.push({who,data});
+    assert.equal(data.p_share_publicly,false);
+    return respond(200,await q('select * from public.cima_gpx_set_visibility($1,$2)',[data.p_submission_id,data.p_share_publicly]));
    }
    withdraw.push({who,data});
    await new Promise(resolve=>setTimeout(resolve,300));
@@ -141,9 +147,40 @@ try{
  await assert.rejects(q('select * from public.cima_gpx_list_my_submissions()'),e=>e.code==='42501');
  await assert.rejects(q('select * from public.cima_gpx_withdraw_pending_private($1)',[stale.id]),e=>e.code==='42501');
  assert.deepEqual(await q('select * from public.cima_community_tracks'),[]);
+ // Publish only the synthetic approved row, then reopen history in a fresh document/session.
+ await role(owner);
+ const approved=await q("select id from public.cima_gpx_list_my_submissions() where status='approved' and id<>$1",[stale.id]);
+ assert.equal(approved.length,1);
+ const id=approved[0].id;
+ const [shared]=await q('select * from public.cima_gpx_set_visibility($1,true)',[id]);
+ assert(shared.public_id);
+ await db.exec("reset role; set role anon");
+ assert.equal((await q('select count(*)::int as n from public.cima_community_tracks where id=$1',[shared.public_id]))[0].n,1);
+ await p.evaluate(()=>localStorage.removeItem('sb-fixture-auth-token'));
+ const again=await p.context().newPage();
+ await again.setViewportSize({width:390,height:844});
+ await again.goto(origin+'/#account/contributi',{waitUntil:'domcontentloaded'});
+ const hist=again.getByRole('region',{name:'Le mie tracce GPX'});
+ const privateButton=hist.getByRole('button',{name:'Rendi privata'});
+ await privateButton.click();
+ await hist.getByText(/Non riesco a confermare/).waitFor();
+ assert.equal((await q('select count(*)::int as n from public.cima_community_tracks where id=$1',[shared.public_id]))[0].n,1);
+ await privateButton.click();
+ await hist.getByText('La traccia ora è privata. Resta nel tuo storico.').waitFor();
+ assert.equal(await privateButton.count(),0);
+ assert.deepEqual(revoke.map(e=>e.who),[other,owner]);
+ assert(Object.keys(revoke[1].data).length===2&&revoke[1].data.p_submission_id===id);
+ await db.exec("reset role; set role anon");
+ assert.deepEqual(await q('select * from public.cima_community_tracks'),[]);
+ await role(owner);
+ const kept=await q('select status,public_id from public.cima_gpx_list_my_submissions() where id=$1',[id]);
+ assert.deepEqual(kept,[{status:'approved',public_id:null}]);
+ await again.reload({waitUntil:'domcontentloaded'});
+ await hist.getByText(/Non condivisa/).first().waitFor();
+ assert.equal(await privateButton.count(),0);
  assert.deepEqual(blocked,[]); assert.deepEqual(analytics,[]);
  assert.equal(await p.evaluate(()=>localStorage.getItem('cimabecco:insights:v1')),localAnalytics);
  assert(!p.url().includes('/community/tracce/'));
  assert.equal(await p.locator('.gpx-panel a[href*="/community/tracce/"]').count(),0);
- console.log('PASS mobile /#import → pending private → cancel/no write → foreign-owner SQL denial/retry and stale-receipt SQL denial → own withdrawal → keyboard trim → approved private → own account history; no foreign history, analytics or public projection.');
+ console.log('PASS mobile import/withdraw/trim and owner history; new session opens an approved shared trace, foreign revoke denied, owner makes private, anonymous projection removed and approved receipt preserved after reload.');
 }finally{await b?.close();await db.close();}
