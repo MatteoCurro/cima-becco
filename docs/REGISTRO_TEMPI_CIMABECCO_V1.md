@@ -22,8 +22,8 @@ Quando un lotto è in attesa legittima o non in lavorazione, indicare **pausa/at
 ## Registro corrente
 | Avvio del conteggio | Lotto | Lavorazioni dopo baseline | Ore attive misurate dopo baseline | Ultima prova disponibile / passo successivo |
 | --- | --- | ---: | --- | --- |
-| 06/12 06:42 | 03 · Pannello / area utente | 3/4 | <20 min attivi osservati; attese escluse | 08:22: [#377](https://github.com/MatteoCurro/cima-becco/pull/377), acceso/spento collaudati; CI finale in corso. Resta produzione. |
-| 06/12 06:42 | 01 · Ricerca mappa | 0/3 | Tempo separato non misurato | 08:22: [#374](https://github.com/MatteoCurro/cima-becco/pull/374), geometrie locali a Cortina 82,5 kB gzip contro 1,71 MB; manca il collegamento alla mappa. |
+| 06/12 06:42 | 03 · Pannello / area utente | 3/4 | <25 min attivi osservati; attese escluse | 08:53: verifica CI sospesa su altimetro WebKit, ripetuto solo il job fallito. |
+| 06/12 06:42 | 01 · Ricerca mappa | 1/3 | Tempo separato non misurato | 08:53: [#374](https://github.com/MatteoCurro/cima-becco/pull/374), pilota cliccabile e collaudato su desktop; non online. |
 
 Al checkpoint scrivere: `ora | lotto | trascorso dal via / dall’ultima prova | ore attive | iterazioni x/N | evidenza | livello + motivo | correzione e nuovo residuo`. Aggiornare le righe correnti e aggiungere uno storico sintetico quando cambia prova, livello, budget o scelta. Se invariato, aggiornare solo l'ultimo check. Nei messaggi dei 30 minuti incorporare i numeri nella riga **Risultato** e la correzione nella riga **Priorità**, senza messaggi aggiuntivi.
 
@@ -42,3 +42,8 @@ Mappa **0/3**: [#374](https://github.com/MatteoCurro/cima-becco/pull/374) ha mis
 Circa 100 min trascorsi dal via, 30 min dal checkpoint precedente. Pannello **3/4**, meno di 20 min attivi osservati cumulativi, attese escluse. [#377](https://github.com/MatteoCurro/cima-becco/pull/377): TypeScript, 12 test gate e Chromium. OFF non mostra il tab né legge/scrive recapiti; ON pubblica e ritira per palestra e CAI. Nessuna nuova variabile GitHub. Compatibilità con CSS #376 verificata con composizione senza conflitti; base main invariata. In attesa della [CI esatta](https://github.com/MatteoCurro/cima-becco/actions/runs/47622446090); non confondere col rilascio, che non è stato eseguito. Il CSS non deve aspettare migrazione né recapiti.
 
 Mappa **0/3**: stessa preselezione di 178 candidati a Cortina, locale 82.501 B gzip contro 1.714.142 B da shard legacy; prova riproducibile nel candidato, non è ancora traffico browser. Metodo: misurare e collegare il renderer ai frammenti, poi verificare la parità del filtro nel browser, prima di contare una lavorazione. Non ci sono dati o SQL modificati in produzione.
+
+### 06/12 · 08:53
+Circa 131 min trascorsi dal via, circa 31 min dall'ultimo checkpoint. Pannello **3/4**, meno di 25 min attivi osservati cumulativi, attese escluse. [CI #377](https://github.com/MatteoCurro/cima-becco/actions/runs/47622446090): unitari e build verdi, un test WebKit dell'altimetro del permalink fallisce nel job browser classico. Non attribuito ancora a una regressione del candidato né a instabilità. Ripetizione limitata al singolo job, in corso al checkpoint. Non toccato il test e nessun rilascio. Giallo finché manca l'esito; se si ripete, confronto esatto col base invece di rilanciare tutta la suite.
+
+Mappa **1/3**: pilota locale con il renderer esistente, cerchio fisso, click a Cortina con 39 passaggi; 5 richieste, zero shard legacy. Zoom +1 raddoppia i pixel, non cambia il cerchio geografico né le richieste. Stessi risultati geometrici degli originali su sei centri; dati pilota e browser desktop, non copertura nazionale o produzione. Prossimi gate: mobile, partenze documentate e copertura. 
