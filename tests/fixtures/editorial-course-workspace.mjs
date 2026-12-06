@@ -61,8 +61,11 @@ async function context(user,width){
         [...scope,b.p_expected_assignment,b.p_draft_id]));
       if(name==='cima_org_set_board_publication')return reply(200,await rpc(id,'public.cima_org_set_board_publication($1,$2,$3,$4,$5,$6,$7,$8)',
         [...scope,b.p_expected_assignment,b.p_draft_id,b.p_expected_revision,b.p_expected_published_revision,b.p_expected_publication_generation,b.p_action]));
-      if(name==='cima_org_board_editor_publish_capability')return reply(200,await rpc(id,'public.cima_org_board_editor_publish_capability($1,$2,$3)',[...scope,b.p_expected_assignment]));
+      if(name==='cima_org_board_unified_capability')return reply(200,await rpc(id,'public.cima_org_board_unified_capability($1,$2,$3)',[...scope,b.p_expected_assignment]));
       if(name==='cima_org_read_published_board')return reply(200,await rpc(null,'public.cima_org_read_published_board($1,$2)',scope));
+      if(name==='cima_org_publish_saved_board_direct')return reply(200,await rpc(id,'public.cima_org_publish_saved_board_direct($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10::jsonb)',
+        [...scope,b.p_expected_assignment,b.p_draft_id,b.p_expected_revision,b.p_expected_published_revision,
+          b.p_expected_publication_generation,b.p_attempt_id,JSON.stringify(b.p_post),JSON.stringify(b.p_sessions)]));
       if(name==='cima_org_publish_board_direct'){
         submissions.push(b);
         const receipt=await rpc(id,'public.cima_org_publish_board_direct($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10::jsonb)',
@@ -149,9 +152,9 @@ try{
       await ship.waitFor();
       const p=await ship.boundingBox(), t=await browserPage.getByLabel('Titolo',{exact:true}).boundingBox();
       assert(p&&t&&p.y<t.y,'Saved-course publishing should appear above the editor fields');
+      await browserPage.getByLabel('Descrizione del corso').fill(title+' aggiornato in un passo.');
       await ship.click();
-      await browserPage.getByRole('button',{name:'Conferma pubblicazione'}).click();
-      await browserPage.getByText('Versione pubblicata nel dossier.').waitFor();
+      await browserPage.getByText('Corso pubblicato sulla scheda.',{exact:false}).waitFor();
     }else{
       await browserPage.getByRole('button',{name:'Salva e segna pronta'}).waitFor();
       assert.equal(await ship.count(),0);
@@ -160,8 +163,10 @@ try{
   await visitor.reload();
   await visitor.getByRole('heading',{name:saved,exact:true}).waitFor();
   await visitor.getByRole('heading',{name:draft,exact:true}).waitFor();
+  await visitor.getByText(draft+' aggiornato in un passo.',{exact:true}).waitFor();
   console.log('PASS: manager preserves direct publication/retry; editor off has no publish; editor on can publish an existing course from the same screen without readiness action; both content entries public');
 }finally{
   await browser?.close();
   await db.close();
 }
+
