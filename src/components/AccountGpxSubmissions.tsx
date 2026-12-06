@@ -1,5 +1,5 @@
-import {useEffect,useState} from 'react';
-import {listMyGpxSubmissions,type GpxSubmissionSummary} from './gpxContributionApi';
+import {useEffect,useRef,useState} from 'react';
+import {listMyGpxSubmissions,makeMyGpxPrivate,type GpxSubmissionSummary} from './gpxContributionApi';
 
 const STATUS = {
   pending:'Da controllare', approved:'Approvata', rejected:'Non approvata', withdrawn:'Ritirata',
@@ -12,6 +12,9 @@ type State = {kind:'loading'|'unavailable'} | {kind:'ready';items:GpxSubmissionS
 export function AccountGpxSubmissions({accountId}:{accountId:string}) {
   const [state,setState]=useState<State>({kind:'loading'});
   const [attempt,setAttempt]=useState(0);
+  const [change,setChange]=useState<{id:string;kind:'working'|'done'|'error'}|null>(null);
+  const mutation=useRef<AbortController|null>(null);
+  useEffect(()=>()=>{mutation.current?.abort();mutation.current=null;},[accountId]);
   useEffect(()=>{
     const controller=new AbortController();
     void listMyGpxSubmissions(accountId,controller.signal).then(items=>{
@@ -21,6 +24,25 @@ export function AccountGpxSubmissions({accountId}:{accountId:string}) {
     });
     return()=>controller.abort();
   },[accountId,attempt]);
+
+  async function makePrivate(item:GpxSubmissionSummary) {
+    if(item.status!=='approved'||!item.publicId||mutation.current)return;
+    const controller=new AbortController();
+    mutation.current=controller;
+    setChange({id:item.id,kind:'working'});
+    try {
+      await makeMyGpxPrivate(accountId,item.id,controller.signal);
+      if(controller.signal.aborted)return;
+      setState(current=>current.kind!=='ready'?current:{
+        kind:'ready',items:current.items.map(row=>row.id===item.id?{...row,publicId:null}:row),
+      });
+      setChange({id:item.id,kind:'done'});
+    } catch {
+      if(!controller.signal.aborted)setChange({id:item.id,kind:'error'});
+    } finally {
+      if(mutation.current===controller)mutation.current=null;
+    }
+  }
 
   return <section className="ac-card" aria-label="Le mie tracce GPX">
     <h2 className="ac-h2">Le mie tracce GPX</h2>
@@ -37,6 +59,12 @@ export function AccountGpxSubmissions({accountId}:{accountId:string}) {
           <time dateTime={item.createdAt}>{formatDate.format(new Date(item.createdAt))}</time>
           {' · '}{item.publicId?'Condivisione community attiva':'Non condivisa'}
         </small>
+        {item.status==='approved'&&item.publicId&&<button type="button" className="ac-btn soft"
+          disabled={change?.kind==='working'} onClick={()=>void makePrivate(item)}>
+          {change?.id===item.id&&change.kind==='working'?'Cambio in corso…':'Rendi privata'}
+        </button>}
+        {change?.id===item.id&&change.kind==='done'&&<small role="status">La traccia ora è privata. Resta nel tuo storico.</small>}
+        {change?.id===item.id&&change.kind==='error'&&<small role="alert">Non riesco a confermare il cambio. Aggiorna lo storico o riprova.</small>}
       </li>)}</ul>)}
   </section>;
 }
