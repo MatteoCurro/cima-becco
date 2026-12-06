@@ -16,6 +16,10 @@ const editorEnabled = import.meta.env.VITE_EDITORIAL_ADMIN_ENABLED === 'true';
 
 const unifiedWorkspace = import.meta.env.VITE_EDITORIAL_ADMIN_WORKSPACE_ENABLED === 'true';
 
+const LazyGpxReview = import.meta.env.VITE_COMMUNITY_GPX_ENABLED === 'true'
+  ? lazy(()=>import('./EditorialGpxReview').then(module=>({default:module.EditorialGpxReview}))) : null;
+const gpxReviewHref=()=>editorialAdminHref()+'?vista=gpx';
+
 const LazyMedia = EDITORIAL_MEDIA_ENABLED
   ? lazy(()=>import('./EditorialAdminMedia').then(module=>({default:module.EditorialAdminMedia}))) : null;
 
@@ -24,7 +28,7 @@ export function EditorialAdminPage() {
   const [login, setLogin] = useState(false);
   if (!editorEnabled || !COMMUNITY_ACCOUNTS_READY)
     return <AdminFrame><p>Accesso amministrativo non disponibile.</p></AdminFrame>;
-  if (user) return <AdminSession key={user.id} />;
+  if (user) return <AdminSession key={user.id} accountId={user.id} />;
   return <AdminFrame>
     <p>Accedi con il tuo account per verificare i permessi.</p>
     <button className="btn btn-accent" type="button" onClick={() => setLogin(true)}>Accedi</button>
@@ -40,7 +44,7 @@ function AdminFrame({children}:{children:ReactNode}) {
     </EditorialWorkspaceShell></>;
 }
 
-function AdminSession() {
+function AdminSession({accountId}:{accountId:string}) {
   const [selectedName,setSelectedName]=useState<string|null>(null);
   const [view, setView] = useState<'loading' | 'denied' | 'ready' | 'error'>('loading');
   useEffect(() => {
@@ -56,16 +60,21 @@ function AdminSession() {
 
   const mediaView=LazyMedia?readEditorialMediaView(window.location.search):null;
   const media=mediaView!==null;
-  const content = media && LazyMedia ? <Suspense fallback={<p role="status">Apertura libreria media…</p>}>
+  const params=new URLSearchParams(window.location.search);
+  const review=Boolean(LazyGpxReview&&params.getAll('vista').length===1&&params.get('vista')==='gpx');
+  const content = review && LazyGpxReview ? <Suspense fallback={<p role="status">Apertura revisione tracce…</p>}>
+    <LazyGpxReview accountId={accountId}/>
+  </Suspense> : media && LazyMedia ? <Suspense fallback={<p role="status">Apertura libreria media…</p>}>
     <LazyMedia workspaceNav={unifiedWorkspace} gymId={mediaView?.gymId}/>
   </Suspense> : <OrganizationEditorialCms workspaceNav onSelectedName={setSelectedName}/>;
   // The navigation and the private media/editor components stay behind the existing account check.
   return <><SiteHeader center={null}/>
-    <EditorialWorkspaceShell context="Amministrazione" title={media?'Libreria Media':selectedName??'Contenuti dell’Atlante'}
+    <EditorialWorkspaceShell context="Amministrazione" title={review?'Tracce da controllare':media?'Libreria Media':selectedName??'Contenuti dell’Atlante'}
       returnLink={mediaView?.gymId?{href:editorialAdminHref({kind:'gym',atlasId:mediaView.gymId}),label:'Torna alla gestione della scheda'}:undefined}
       navigation={[
-        {href:editorialAdminHref(),label:'Contenuti',current:!media},
+        {href:editorialAdminHref(),label:'Contenuti',current:!media&&!review},
         ...(LazyMedia?[{href:editorialMediaHref(),label:'Libreria Media',current:media}]:[]),
+        ...(LazyGpxReview?[{href:gpxReviewHref(),label:'Tracce da controllare',current:review}]:[]),
       ]}>
       <div className="cb-org-admin--workspace">{content}</div>
     </EditorialWorkspaceShell>
