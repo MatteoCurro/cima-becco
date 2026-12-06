@@ -24,7 +24,7 @@ const migrations=['20261203210559_cima_admin_directory_v1','20261203210600_cima_
   '20261203210700_cima_cms_editorial_v1','20261204133000_cima_gym_gallery_presentation_v1',
   '20261204154000_cima_org_description_proposals_v1','20261204172000_cima_org_private_board_v1',
   '20261204174500_cima_org_private_board_revisions_v1','20261204181000_cima_org_board_publication_v1',
-  '20261205031000_cima_org_board_direct_publish_v1'];
+  '20261205031000_cima_org_board_direct_publish_v1','20261205141500_cima_org_board_news_body_v1','20261205142000_cima_org_publish_news_direct','20261206230000_cima_org_editor_board_publication_v1'];
 const submissions=[];
 let lost=false,browser;
 async function context(user,width){
@@ -55,7 +55,17 @@ async function context(user,width){
       if(name==='cima_org_board_draft_assignment')return reply(200,await rpc(id,'public.cima_org_board_draft_assignment($1,$2)',scope));
       if(name==='cima_org_list_board_drafts')return reply(200,await rpc(id,'public.cima_org_list_board_drafts($1,$2,$3,$4)',
         [...scope,b.p_expected_assignment,b.p_before_id]));
+      if(name==='cima_org_get_board_draft')return reply(200,await rpc(id,'public.cima_org_get_board_draft($1,$2,$3,$4)',
+        [...scope,b.p_expected_assignment,b.p_draft_id]));
+      if(name==='cima_org_board_publication_state')return reply(200,await rpc(id,'public.cima_org_board_publication_state($1,$2,$3,$4)',
+        [...scope,b.p_expected_assignment,b.p_draft_id]));
+      if(name==='cima_org_set_board_publication')return reply(200,await rpc(id,'public.cima_org_set_board_publication($1,$2,$3,$4,$5,$6,$7,$8)',
+        [...scope,b.p_expected_assignment,b.p_draft_id,b.p_expected_revision,b.p_expected_published_revision,b.p_expected_publication_generation,b.p_action]));
+      if(name==='cima_org_board_unified_capability')return reply(200,await rpc(id,'public.cima_org_board_unified_capability($1,$2,$3)',[...scope,b.p_expected_assignment]));
       if(name==='cima_org_read_published_board')return reply(200,await rpc(null,'public.cima_org_read_published_board($1,$2)',scope));
+      if(name==='cima_org_publish_saved_board_direct')return reply(200,await rpc(id,'public.cima_org_publish_saved_board_direct($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10::jsonb)',
+        [...scope,b.p_expected_assignment,b.p_draft_id,b.p_expected_revision,b.p_expected_published_revision,
+          b.p_expected_publication_generation,b.p_attempt_id,JSON.stringify(b.p_post),JSON.stringify(b.p_sessions)]));
       if(name==='cima_org_publish_board_direct'){
         submissions.push(b);
         const receipt=await rpc(id,'public.cima_org_publish_board_direct($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10::jsonb)',
@@ -116,8 +126,47 @@ try{
   assert.equal(await redattore.getByRole('button',{name:'Pubblica',exact:true}).count(),0);
   assert.equal(await redattore.getByRole('button',{name:'Nuovo corso',exact:true}).count(),0);
   assert.equal((await q('select count(*)::int as count from cima_cms_private.org_board_publications'))[0].count,1);
-  console.log('PASS: public dossier → real workspace 390px → direct publish → identical retry → public and anonymous dossier; editor cannot publish');
+  async function seedSaved(actor,title,markReady=true){
+    const key=await rpc(actor,'public.cima_org_board_draft_assignment($1,$2)',['gym',atlas]);
+    const data={...submissions[0].p_post,title};
+    const save=await rpc(actor,'public.cima_org_save_board_draft($1,$2,$3,$4,$5::jsonb,$6::jsonb)',
+      ['gym',atlas,key,crypto.randomUUID(),JSON.stringify(data),JSON.stringify(submissions[0].p_sessions)]);
+    assert.equal(typeof save,'string');
+    if(markReady)await rpc(actor,'public.cima_org_update_board_draft($1,$2,$3,$4,$5,$6,$7::jsonb,$8::jsonb,$9)',
+      ['gym',atlas,key,save,1,crypto.randomUUID(),JSON.stringify(data),JSON.stringify(submissions[0].p_sessions),true]);
+  }
+  const saved='Corso già salvato del gestore', draft='Corso già salvato del redattore';
+  await seedSaved(manager,saved);await seedSaved(editor,draft,false);
+  await q('update cima_cms_private.org_board_publication_settings set editor_enabled=true where singleton');
+  await redattore.setViewportSize({width:390,height:900});
+  for(const [browserPage,title,canPublish] of [[page,saved,true],[redattore,draft,true]]){
+    await browserPage.goto(origin+'/gestione/?tipo=gym&scheda='+atlas);
+    const tab=browserPage.getByRole('button',{name:'Notizie e corsi',exact:true});
+    await tab.waitFor();
+    await tab.click();
+    await browserPage.getByRole('button',{name:new RegExp(title)}).click();
+    assert.equal(await browserPage.getByRole('button',{name:'Salva e segna pronta'}).count(),0);
+    const ship=browserPage.getByRole('button',{name:'Pubblica',exact:true});
+    await browserPage.getByLabel('Titolo',{exact:true}).waitFor();
+    if(canPublish){
+      await ship.waitFor();
+      const p=await ship.boundingBox(), t=await browserPage.getByLabel('Titolo',{exact:true}).boundingBox();
+      assert(p&&t&&p.y<t.y,'Saved-course publishing should appear above the editor fields');
+      await browserPage.getByLabel('Descrizione del corso').fill(title+' aggiornato in un passo.');
+      await ship.click();
+      await browserPage.getByText('Corso pubblicato sulla scheda.',{exact:false}).waitFor();
+    }else{
+      await browserPage.getByRole('button',{name:'Salva e segna pronta'}).waitFor();
+      assert.equal(await ship.count(),0);
+    }
+  }
+  await visitor.reload();
+  await visitor.getByRole('heading',{name:saved,exact:true}).waitFor();
+  await visitor.getByRole('heading',{name:draft,exact:true}).waitFor();
+  await visitor.getByText(draft+' aggiornato in un passo.',{exact:true}).waitFor();
+  console.log('PASS: manager preserves direct publication/retry; editor off has no publish; editor on can publish an existing course from the same screen without readiness action; both content entries public');
 }finally{
   await browser?.close();
   await db.close();
 }
+

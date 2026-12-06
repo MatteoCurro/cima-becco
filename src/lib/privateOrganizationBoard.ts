@@ -249,3 +249,33 @@ export async function publishNewBoardNews(scope:BoardScope,assignment:string,
   if(error||!record(data)||!isUuid(data.id)||!revisionValue(data.revision)||data.publication_generation!==1)return {status:'unknown'};
   return {status:'published',id:data.id,revision:data.revision,generation:data.publication_generation};
 }
+
+export async function canUseUnifiedBoardPublication(scope:BoardScope,assignment:string,signal:AbortSignal):Promise<boolean>{
+  if(!PRIVATE_ORG_BOARD_READY||signal.aborted||!isUuid(assignment))return false;
+  try {
+    const {data,error}=await supabase.rpc('cima_org_board_unified_capability',{
+      p_kind:scope.kind,p_atlas_id:scope.atlasId,p_expected_assignment:assignment,
+    }).abortSignal(signal);
+    return !signal.aborted&&!error&&data===true;
+  }catch{return false;}
+}
+
+/** Save and publish the exact editor state atomically, on the same assigned draft. */
+export async function publishSavedBoard(scope:BoardScope,assignment:string,
+  prior:Pick<BoardDraftDetail,'id'|'revision'>,seen:{publishedRevision:number|null;publicationGeneration:number},
+  draft:Draft,attemptId:string,signal:AbortSignal):Promise<DirectCourseResult>{
+  if(!PRIVATE_ORG_BOARD_READY||!scopeIsCanonical(scope)||!isUuid(assignment)||!isUuid(attemptId)||
+     !isUuid(prior.id)||!revisionValue(prior.revision))return {status:'denied'};
+  const {data,error}=await supabase.rpc('cima_org_publish_saved_board_direct',{
+    p_kind:scope.kind,p_atlas_id:scope.atlasId,p_expected_assignment:assignment,p_draft_id:prior.id,
+    p_expected_revision:prior.revision,p_expected_published_revision:seen.publishedRevision,
+    p_expected_publication_generation:seen.publicationGeneration,p_attempt_id:attemptId,
+    p_post:draft.post,p_sessions:draft.sessions,
+  }).abortSignal(signal);
+  if(error?.code==='42501'||error?.code==='PT404')return {status:'denied'};
+  if(error?.code==='PT409')return {status:'stale'};
+  if(/^(22|23)/.test(error?.code??''))return {status:'invalid'};
+  if(error||!record(data)||data.id!==prior.id||data.revision!==prior.revision+1||
+    data.publication_generation!==seen.publicationGeneration+1)return {status:'unknown'};
+  return {status:'published',id:prior.id,revision:data.revision,generation:data.publication_generation};
+}

@@ -75,7 +75,7 @@ export function MyContentAssignments({accountId,load=readMyAssignments,managemen
     {!items.length&&<p>Nessun incarico attivo in questa pagina.</p>}
     <ul className="cb-my-content__assignments">{items.map(row=><li key={row.id}>
       <a href={BASE+(row.kind==='gym'?'palestre/':'sezioni-cai/')+row.slug+'/'}>{row.displayName}</a>{' '}
-      <small>{row.role==='manager'?'Gestore':'Redattore'} · {row.kind==='gym'?'Palestra':'CAI'}</small>
+      <small>{row.kind==='gym'?'Palestra':'CAI'} · Gestione scheda</small>
       {managementEnabled&&<a className="ac-btn soft" href={dossierManagementHref(row)}
         aria-label={'Gestisci scheda: '+row.displayName}>Gestisci scheda</a>}
     </li>)}</ul>
