@@ -96,3 +96,15 @@ export async function withdrawPrivateGpxProposal(id:string):Promise<void> {
   if(error?.code==='PT409')throw Error('La proposta non è più privata e in attesa di controllo. Non è stata ritirata. Chiudi il modulo per tornare al file locale.');
   if(error||!row||row.id!==id||row.status!=='withdrawn'||row.public_id!==null)throw Error(recover);
 }
+
+/** Revoke sharing for the signed-in owner. No frontend-only state is trusted. */
+export async function makeMyGpxPrivate(accountId:string,id:string,signal:AbortSignal):Promise<void> {
+  const recover='Non riesco a confermare il cambio di visibilità. Aggiorna lo storico o riprova.';
+  if(!GPX_CONTRIBUTION_ENABLED||!uuid.test(id)||signal.aborted)throw Error(recover);
+  const identity=await verifiedSession(accountId,signal);
+  if(!identity?.confirmed||signal.aborted)throw Error(recover);
+  const {data,error}=await supabase.rpc('cima_gpx_set_visibility',{p_submission_id:id,p_share_publicly:false})
+    .setHeader('Authorization','Bearer '+identity.token).abortSignal(signal);
+  const row=firstRow(data);
+  if(error||signal.aborted||!row||row.id!==id||row.status!=='approved'||row.public_id!==null)throw Error(recover);
+}
