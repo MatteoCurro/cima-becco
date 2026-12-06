@@ -1,3 +1,4 @@
+import { effortPreviewEnabled, RoutePhysicalEffortNote } from './RoutePhysicalEffortNote';
 import { AtlasIcon } from './AtlasIcon';
 import { DossierHero } from '../cimabecco-v1/DossierTemplate';
 import { useEffect, useMemo, useState } from 'react';
@@ -84,6 +85,10 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
   const point=entry.geo.point;
   const mood=ironico(entry);
   const source=ferrataSource(entry);
+  const effortPreview=effortPreviewEnabled()&&entry.id==='cb-ferrata-0014'&&entry.slug==='colodri-colt';
+  const tour=entry.reportedWholeTour;
+  const distanceFromTour=tour.distanceKm.unit==='km'&&tour.distanceKm.method==='reported';
+  const riseFromTour=tour.gainM.unit==='m'&&tour.gainM.method==='reported';
   const v1Design=typeof document!=='undefined'&&
     document.documentElement.classList.contains('cb-cimabecco-v1');
   return <div className="cb-explore-page">
@@ -108,9 +113,13 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
         <p className="cbv1-dossier__lead">{entry.shortSummary}</p>
             <p className="cb-location-muted-note">{entry.locationLabel}</p>
             <DetailMetrics items={tours(entry)} label="Metriche e grado riportati dall'ente"/>
-            <div className="cb-ferrata-ironic" aria-label="Soprannome ironico, non difficoltà ufficiale">
+            {effortPreview?<RoutePhysicalEffortNote evidence={{
+              scope:'outing',
+              distanceM:distanceFromTour?{value:tourValue(entry,'distanceKm')*1000,basis:tour.distanceKm.sourceUrl}:undefined,
+              gainM:riseFromTour?{value:tourValue(entry,'gainM'),basis:tour.gainM.sourceUrl}:undefined,
+            }}/>:<div className="cb-ferrata-ironic" aria-label="Soprannome ironico, non difficoltà ufficiale">
               <strong>{mood.label}</strong><p>{mood.reason}</p>
-            </div>
+            </div>}
             <AtlasCompletionButton kind="ferrata" entityId={entry.slug} name={entry.name}/>
             <div className="cb-location-actions">
               <a className="cb-location-action-primary" href={source.url} target="_blank"

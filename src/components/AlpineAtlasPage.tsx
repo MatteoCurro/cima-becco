@@ -1,3 +1,5 @@
+import { effortPreviewEnabled, RoutePhysicalEffortNote } from './RoutePhysicalEffortNote';
+import { previewStageTitle } from '../lib/trailStageTitlePilot';
 import { AtlasIcon } from './AtlasIcon';
 import { DossierHero } from '../cimabecco-v1/DossierTemplate';
 import { useEffect, useMemo, useState } from 'react';
@@ -432,6 +434,10 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
       .then(routes=>{if(alive)setStageRoutes(routes);});
     return ()=>{alive=false;};
   },[stage.geometryPath,stage.title,stage.gpxUrl,stage.sourceUrl]);
+  const suggestedTitle=useMemo(()=>previewStageTitle(trek.slug,stage,stageRoutes),[trek.slug,stage,stageRoutes]);
+  const effortBasis=stage.sourceUrl;
+  const effortPreview=effortPreviewEnabled()&&trek.slug==='sentiero-italia'&&stage.slug==='tappa-si-p11'&&
+    stage.type==='source_published_stage'&&effortBasis==='https://sentieroitalia.cai.it/track/si-p11/';
   const lengthUnknown=typeof stage.reportedDistanceKm!=='number' && typeof stage.distanceKmDerived!=='number';
   return <ThemedDetailLayout category="trekking"
     backHref={parentHref}
@@ -466,6 +472,7 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
   >
     <DossierHero eyebrow={<><span className="cb-atlas-kind cb-atlas-kind--trek">{isVariant?'VARIANTE DOCUMENTATA':'TAPPA DOCUMENTATA'} · {stage.sourceStageId}</span></>} title={stage.title}
         media={<><figure className="cb-trek-hero-art" aria-label="Illustrazione topografica, non fotografia della tappa"><span>{isVariant?'VARIANTE':'TAPPA'} {ordinal}</span></figure></>}>
+        {suggestedTitle&&<p className="cb-location-muted-note" data-trail-title-pilot="true">Titolo suggerito: {suggestedTitle}</p>}
         <p className="cbv1-dossier__lead">{stage.from&&stage.to?'Da '+stage.from+' a '+stage.to:trek.title}</p>
         <p className="cb-location-story">{stage.editorial?.description??'Dati in aggiornamento: consulta la fonte originale.'}</p>
         <DetailMetrics label="Dati della tappa" items={[
@@ -478,6 +485,11 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
           ...(stage.reportedDifficulty?[{label:'Difficoltà originale',value:stage.reportedDifficulty}]:[]),
           {label:'Identificativo fonte',value:stage.sourceStageId},
         ]}/>
+        {effortPreview&&<RoutePhysicalEffortNote evidence={{
+          scope:'stage',
+          distanceM:typeof stage.reportedDistanceKm==='number'?{value:stage.reportedDistanceKm*1000,basis:effortBasis}:undefined,
+          gainM:typeof stage.reportedGainM==='number'?{value:stage.reportedGainM,basis:effortBasis}:undefined,
+        }}/>}
         {lengthUnknown&&<p className="cb-location-muted-note">La lunghezza della singola tappa non è stata calcolata: il link GPX rimanda alla traccia ufficiale, senza inventare chilometri.</p>}
         {stage.editorial?.sourceDiscrepancy&&<p className="cb-location-alert">Indicazione della fonte: {stage.editorial.sourceDiscrepancy}</p>}
         <p className="cb-location-alert">Tempi e difficoltà appartengono alla fonte indicata e non attestano condizioni attuali. Verifica chiusure, meteo, acqua e appoggi prima di partire.</p>
