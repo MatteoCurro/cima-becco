@@ -98,3 +98,17 @@ La decisione attuale sostituisce il primo esperimento a diametro fisso in km. Il
 L'[aiuto Wikiloc web](https://help.wikiloc.com/article/688-passing-area-web) e [per app](https://help.wikiloc.com/article/685-passing-area-app) documenta lo zoom prima della selezione nelle zone troppo ampie, la scelta dell'area e la distinzione tra partenza e passaggio. La misura in pixel è la decisione di Cima Becco, non un valore attribuito a Wikiloc.
 
 Verifica desktop Chromium a Cortina: raggio visivo 56 px a entrambi gli zoom; raggio al suolo 2.941 m → 1.470 m. Nessuna richiesta al solo pan o a zoom troppo ampio; confermati esclusione dei segmenti più distanti e 26 casi mirati verdi. Bozza, nessuna pubblicazione.
+
+### Verifica mobile e primi candidati per «Partono qui»
+Chromium touch a 390 px: tap sulla mappa, raggio visivo 56 px invariato, raggio in metri da 2.941 a 1.471 allo zoom successivo, aggiornamento della ricerca, selezione anche via pulsante e tastiera, nessun overflow orizzontale né richieste a shard legacy. Ricetta uguale al desktop con `CB_PILOT_MOBILE=true`. Emulazione, non prova su iPhone fisico.
+
+Censimento mirato, senza integrazione in mappa: nel catalogo Trekking ci sono 980 record distinti per progetto+slug, 660 con nome di partenza, geometria e identità di tappa marcate come validate. Solo quattro di questi presentano anche luogo di partenza riconciliato all'Atlante nel ruolo esplicito `stage_start`. Per tutti e quattro il primo punto del tracciato risulta vicino al luogo dichiarato e l'ultimo è a chilometri di distanza:
+
+| Tappa Sentiero Italia | Partenza citata dalla fonte | Distanza tra primo punto della traccia e rifugio |
+| --- | --- | ---: |
+| SI C18N | Rifugio Alpe di Tires | 30 m |
+| SI C19N | Rifugio Sasso Piatto | 33 m |
+| SI C21N | Rifugio Puez | 71 m |
+| SI B04 | Rifugio Lagazuoi | 57 m |
+
+Controllo su dati già adottati: `trekking-projects.json`, quattro file di tappa sotto `trekking-tracks/sentiero-italia` e punti dell'Atlante in `alpine-places.json`. Queste sono partenze **di tappa**, non accessi da valle, parcheggi, attacchi ferrata o garanzia di percorribilità. Non classificare le altre 656 per il solo primo vertice; non contare queste quattro come già ricercabili. Il prossimo adapter dovrà preservare il tipo tappa, la fonte e il permalink e tenerlo distinto dal semplice passaggio di una linea legacy.
