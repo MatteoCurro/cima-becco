@@ -16,6 +16,10 @@ KNOWN_OSM_TRANSITIONS = {
     "node/2397050017": ("rifugio", "bivacco"),
     "node/8735866880": ("rifugio", "bivacco"),
     "way/43330269": ("bivacco", "rifugio"),
+    "node/6524253891": ("rifugio", "bivacco"),
+    "way/366431762": ("rifugio", "bivacco"),
+    "way/59411694": ("rifugio", "bivacco"),
+    "way/67535840": ("rifugio", "bivacco"),
 }
 
 
