@@ -48,6 +48,8 @@ Prima di progettare un nuovo flusso importante, e di nuovo se due lavorazioni no
 - **Ricerca:** partire dal concetto mappa + filtri che gli escursionisti già conoscono. Il vantaggio specifico di Cima Becco è distinguere una partenza documentata, una linea che passa e un semplice frammento. Non imitare una scorciatoia se rende una traccia poco verificata più convincente di quanto sia.
 
 ### Registro da aggiornare a ogni consegna o cambio
+
+Il [registro tempi e allerte](REGISTRO_TEMPI_CIMABECCO_V1.md) misura ore trascorse, ore attive, iterazioni e segnala quando correggere o ripianificare. Non sostituisce le prove e i criteri di chiusura del piano.
 `Data/ora | Lotto · consumate/budget · ore attive residue | Evidenza | Rischio o deviazione | Decisione e prossima prova | Stato (bozza/testato/live/bloccato)`. Se un controllo non cambia nulla, aggiornare solo data e motivo nel checkpoint già aperto. Conservare qui variazioni significative, non duplicare ogni aggiornamento chat.
 
 | Checkpoint iniziale | Evidenza | Decisione successiva |
