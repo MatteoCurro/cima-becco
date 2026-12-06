@@ -1,6 +1,9 @@
 import { defineConfig } from 'vitest/config';
 
-// Local, opt-in proof. Node filesystem access and third-party GPX inputs stay out of public CI.
+// Local, opt-in proofs. Keep Node files and third-party GPX inputs out of browser CI.
 export default defineConfig({
-  test: { environment: 'jsdom', include: ['tests/fixtures/trailTitleRealProof.test.ts'] },
+  test: { environment: 'jsdom', include: [
+    'tests/fixtures/trailTitleCatalogProof.test.ts',
+    'tests/fixtures/trailTitleRealProof.test.ts',
+  ] },
 });
