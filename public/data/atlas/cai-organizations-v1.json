@@ -1,15 +1,15 @@
 {
   "schemaVersion": "cai-organizations-g1-g2-v1",
-  "generatedAt": "2026-12-05T15:52:02+00:00",
+  "generatedAt": "2026-12-06T02:49:15+00:00",
   "releaseChannel": "CAI_ORGANIZATIONS_G1_G2",
   "isPublished": true,
   "releaseAudit": {
     "scope": "verified_G1_noindex_plus_prior_G2",
     "publicationApproval": "national_533_G0_G1_independent_sources_v1",
     "sourceG0Count": 533,
-    "g1Noindex": 122,
+    "g1Noindex": 124,
     "g2Indexable": 38,
-    "g0HeldOutsidePublic": 373,
+    "g0HeldOutsidePublic": 371,
     "publishedOnlyVerifiedIdentity": true,
     "officeMapPointsApproved": 0,
     "existingG2ContentPreserved": true,
@@ -28166,6 +28166,296 @@
       "relationsReview": [],
       "boardReview": [],
       "description": null
+    },
+    {
+      "id": "org:cai:sezione:9220006",
+      "organizationId": "org:cai:sezione:9220006",
+      "kind": "organization",
+      "subtype": "cai_section",
+      "name": "BELLUNO",
+      "displayName": "CAI BELLUNO",
+      "slug": "cai-sezione-9220006",
+      "sourceIds": {
+        "cai": {
+          "tipo": "sezione",
+          "codice": "9220006"
+        }
+      },
+      "source": {
+        "provider": "cai",
+        "sourceId": "cai:sezione:9220006",
+        "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220006&tipo=sezione",
+        "evidenceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9220006",
+        "licence": null,
+        "retrievedAt": "2026-11-29T08:12:25+00:00",
+        "officialSiteUrl": "https://caibelluno.it/"
+      },
+      "headOffice": {
+        "officeType": "legal_office_reported",
+        "addressLines": [
+          "PIAZZA SAN GIOVANNI BOSCO 11",
+          "BELLUNO - 32100 (BL) - Italia"
+        ],
+        "geo": null,
+        "sourceId": "cai:sezione:9220006",
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220006&tipo=sezione",
+        "checkedAt": "2026-11-29T08:12:25+00:00"
+      },
+      "contacts": [
+        {
+          "type": "email",
+          "value": "belluno@cai.it",
+          "sourceId": "cai:sezione:9220006",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220006&tipo=sezione",
+          "checkedAt": "2026-11-29T08:12:25+00:00"
+        },
+        {
+          "type": "pec",
+          "value": "belluno@pec.cai.it",
+          "sourceId": "cai:sezione:9220006",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220006&tipo=sezione",
+          "checkedAt": "2026-11-29T08:12:25+00:00"
+        },
+        {
+          "type": "telefono",
+          "value": "0437931655",
+          "sourceId": "cai:sezione:9220006",
+          "sourceUrl": "https://caibelluno.it/sezione/contattaci/",
+          "checkedAt": "2026-12-06T02:49:15+00:00"
+        },
+        {
+          "type": "email",
+          "value": "info@caibelluno.it",
+          "sourceId": "cai:sezione:9220006",
+          "sourceUrl": "https://caibelluno.it/sezione/contattaci/",
+          "checkedAt": "2026-12-06T02:49:15+00:00"
+        }
+      ],
+      "websites": [
+        {
+          "url": "https://caibelluno.it/",
+          "sourceId": "cai:sezione:9220006",
+          "sourceUrl": "https://caibelluno.it/sezione/contattaci/",
+          "checkedAt": "2026-12-06T02:49:15+00:00"
+        }
+      ],
+      "facts": {
+        "regionalNameReported": {
+          "value": "Veneto",
+          "unit": null,
+          "sourceId": "cai:sezione:9220006",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220006&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:12:25+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        },
+        "foundationYearReported": {
+          "value": 1891,
+          "unit": "year",
+          "sourceId": "cai:sezione:9220006",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220006&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:12:25+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        }
+      },
+      "quality": {
+        "gate": "G1",
+        "identityVerified": true,
+        "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
+        "headOfficeVerified": true,
+        "seoIndexable": false,
+        "publishable": true,
+        "reviewRequired": false
+      },
+      "description": null,
+      "media": [],
+      "relations": [],
+      "boardLinks": [],
+      "aliases": [],
+      "slugAliases": [],
+      "physicalOffices": [],
+      "parentOrganizationId": null,
+      "regionalGroupId": null,
+      "affiliatedOrganizations": [],
+      "ownedFacilities": [],
+      "operatedFacilities": [],
+      "managedTrails": [],
+      "activities": [],
+      "courses": [],
+      "events": [],
+      "institutionalMedia": [],
+      "textSources": [],
+      "factsAlternatives": [],
+      "history": null,
+      "boardItems": [],
+      "courseListings": [],
+      "mediaReview": [],
+      "relationsReview": [],
+      "boardReview": [],
+      "verifiedHomepage": {
+        "url": "https://caibelluno.it/",
+        "checkedAt": "2026-12-06T02:49:15+00:00"
+      },
+      "identityEvidence": {
+        "sourceCodeFrom": "current_CAI_public_directory",
+        "directorySourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9220006",
+        "verifiedAgainstCurrentKeyedApiAt": "2026-11-29T08:12:25+00:00",
+        "crosscheck": "same_CAI_code+same_subtype+exact_name",
+        "localOfficeSourceUrl": "https://caibelluno.it/sezione/contattaci/",
+        "localOfficeCorroborationUrl": "https://organizzazione.cai.it/gr-veneto/2026/01/appuntamento-piattaforma-cai-prenotazione-rifugi/",
+        "localOfficeCheckedAt": "2026-12-06T02:49:15+00:00",
+        "foundationYearLocalSourceUrl": "https://caibelluno.it/sezione/storia/"
+      },
+      "directoryOfficeObservation": {
+        "addressReported": "PIAZZA SAN GIOVANNI BOSCO 11",
+        "geo": null,
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220006&tipo=sezione",
+        "checkedAt": "2026-11-29T08:12:25+00:00",
+        "status": "corroborated_with_institutional_site"
+      },
+      "editorialStatus": "linked"
+    },
+    {
+      "id": "org:cai:sezione:9220022",
+      "organizationId": "org:cai:sezione:9220022",
+      "kind": "organization",
+      "subtype": "cai_section",
+      "name": "PIEVE DI CADORE",
+      "displayName": "CAI PIEVE DI CADORE",
+      "slug": "cai-sezione-9220022",
+      "sourceIds": {
+        "cai": {
+          "tipo": "sezione",
+          "codice": "9220022"
+        }
+      },
+      "source": {
+        "provider": "cai",
+        "sourceId": "cai:sezione:9220022",
+        "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220022&tipo=sezione",
+        "evidenceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9220022",
+        "licence": null,
+        "retrievedAt": "2026-11-29T08:13:09+00:00",
+        "officialSiteUrl": "https://caipievedicadore.it/"
+      },
+      "headOffice": {
+        "officeType": "legal_office_reported",
+        "addressLines": [
+          "PIAZZA MUNICIPIO 13",
+          "PIEVE DI CADORE - 32044 (BL)"
+        ],
+        "geo": null,
+        "sourceId": "cai:sezione:9220022",
+        "sourceUrl": "https://www.ilcai.it/sezioni/9220022",
+        "checkedAt": "2026-12-06T02:49:15+00:00"
+      },
+      "contacts": [
+        {
+          "type": "email",
+          "value": "pievedicadore@cai.it",
+          "sourceId": "cai:sezione:9220022",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220022&tipo=sezione",
+          "checkedAt": "2026-11-29T08:13:09+00:00"
+        },
+        {
+          "type": "pec",
+          "value": "pievedicadore@pec.cai.it",
+          "sourceId": "cai:sezione:9220022",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220022&tipo=sezione",
+          "checkedAt": "2026-11-29T08:13:09+00:00"
+        },
+        {
+          "type": "telefono",
+          "value": "+393385415964",
+          "sourceId": "cai:sezione:9220022",
+          "sourceUrl": "https://caipievedicadore.it/contatti/",
+          "checkedAt": "2026-12-06T02:49:15+00:00"
+        }
+      ],
+      "websites": [
+        {
+          "url": "https://caipievedicadore.it/",
+          "sourceId": "cai:sezione:9220022",
+          "sourceUrl": "https://caipievedicadore.it/contatti/",
+          "checkedAt": "2026-12-06T02:49:15+00:00"
+        }
+      ],
+      "facts": {
+        "regionalNameReported": {
+          "value": "Veneto",
+          "unit": null,
+          "sourceId": "cai:sezione:9220022",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220022&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-11-29T08:13:09+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        }
+      },
+      "quality": {
+        "gate": "G1",
+        "identityVerified": true,
+        "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
+        "headOfficeVerified": true,
+        "seoIndexable": false,
+        "publishable": true,
+        "reviewRequired": false
+      },
+      "description": null,
+      "media": [],
+      "relations": [],
+      "boardLinks": [],
+      "aliases": [],
+      "slugAliases": [],
+      "physicalOffices": [],
+      "parentOrganizationId": null,
+      "regionalGroupId": null,
+      "affiliatedOrganizations": [],
+      "ownedFacilities": [],
+      "operatedFacilities": [],
+      "managedTrails": [],
+      "activities": [],
+      "courses": [],
+      "events": [],
+      "institutionalMedia": [],
+      "textSources": [],
+      "factsAlternatives": [],
+      "history": null,
+      "boardItems": [],
+      "courseListings": [],
+      "mediaReview": [],
+      "relationsReview": [],
+      "boardReview": [],
+      "verifiedHomepage": {
+        "url": "https://caipievedicadore.it/",
+        "checkedAt": "2026-12-06T02:49:15+00:00"
+      },
+      "identityEvidence": {
+        "sourceCodeFrom": "current_CAI_public_directory",
+        "directorySourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9220022",
+        "verifiedAgainstCurrentKeyedApiAt": "2026-11-29T08:13:09+00:00",
+        "crosscheck": "same_CAI_code+same_subtype+exact_name",
+        "localOfficeSourceUrl": "https://caipievedicadore.it/contatti/",
+        "localOfficeCorroborationUrl": "https://www.ilcai.it/sezioni/9220022",
+        "localOfficeCheckedAt": "2026-12-06T02:49:15+00:00",
+        "foundationYearStatus": "held_local_founding_1925_national_section_since_1929",
+        "foundationYearLocalSourceUrl": "https://www.caipievedicadore.it/la-sezione/",
+        "foundationYearNationalSourceUrl": "https://www.ilcai.it/sezioni/9220022"
+      },
+      "directoryOfficeObservation": {
+        "addressReported": "MUNICIPIO 13 C.P.",
+        "geo": null,
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9220022&tipo=sezione",
+        "checkedAt": "2026-11-29T08:13:09+00:00",
+        "status": "corroborated_with_institutional_site"
+      },
+      "editorialStatus": "linked"
     }
   ]
 }
