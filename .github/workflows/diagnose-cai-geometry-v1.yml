@@ -1,0 +1,45 @@
+name: Diagnose CAI geometry rejections (no deployment)
+on:
+  push:
+    branches: ['draft/cai-national-topology-audit-v1']
+    paths: ['scripts/diagnose_cai_geometry_rejections_v1.mjs']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data/osm2cai/audit
+            scripts
+          persist-credentials: false
+      - run: |
+          gh run watch 47851233637 --repo "$GITHUB_REPOSITORY" --exit-status --interval 20 || :
+          mkdir -p diagnosis raw
+          gh run download 47851233637 --repo "$GITHUB_REPOSITORY" --pattern 'cai-evidence-*' -D raw
+          for folder in raw/cai-evidence-*; do
+            node scripts/diagnose_cai_geometry_rejections_v1.mjs data/osm2cai/audit "$folder/snapshot.jsonl.gz" > "diagnosis/${folder##*/}.json"
+          done
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          unique=set()
+          per={}
+          for path in sorted(Path('diagnosis').glob('*.json')):
+              d=json.loads(path.read_text())
+              unique.update(r['osmId'] for r in d.pop('matches'))
+              per[path.stem]=d
+          assert per
+          print(json.dumps({'uniqueGeometryPass':len(unique),'perExtract':per},indent=2))
+          PY
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cai-geometry-diagnostic
+          path: diagnosis
+          retention-days: 1
