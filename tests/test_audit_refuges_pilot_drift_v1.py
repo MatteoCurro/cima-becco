@@ -30,6 +30,15 @@ class RefugePilotDriftTest(unittest.TestCase):
         self.assertEqual(result["baselineShelters"], result["currentShelters"])
         self.assertEqual(result["documentedOsmTransitions"], {"way/148898617": ("rifugio", "bivacco")})
 
+    def test_replayed_wilderness_hut_exception_is_directional(self):
+        before = snapshot(("way/199054410", "rifugio"), ("node/43", "rifugio"))
+        after = snapshot(("way/199054410", "bivacco"), ("node/43", "rifugio"))
+        staged, report = staging("node/43")
+        reviewed = audit(before, after, staged, report)
+        self.assertEqual(reviewed["documentedOsmTransitions"]["way/199054410"], ("rifugio", "bivacco"))
+        with self.assertRaisesRegex(ValueError, "Riclassificazione OSM non documentata.*way/199054410"):
+            audit(after, before, staged, report)
+
     def test_equal_counts_cannot_hide_a_lost_osm_identity(self):
         different = snapshot(("way/148898617", "bivacco"), ("node/44", "bivacco"), ("node/43", "rifugio"))
         with self.assertRaisesRegex(ValueError, "node/42"):
