@@ -39,6 +39,7 @@ export function renderReviewedVieFerrateSeo({release,knownSlugs,page,escape,crum
     seen.add(x.slug);ids.add(x.canonicalId);
     const url=site+'/ferrate/'+x.slug+'/';
     const graded=x.facts.originalGrade?('Grado originale '+x.facts.originalGrade+(x.facts.gradeScale?' ('+x.facts.gradeScale+')':'')):'Grado non documentato';
+    const planning=x.editorial.planning?.replace('Il punto cartografico è un riferimento della via, non una traccia GPS continua.','').trim();
     const role=geo.role==='ferrata_entry'?'attacco documentato':geo.role==='ferrata_exit'?'uscita documentata':
       geo.role==='technical_waypoint'?'punto tecnico documentato':'riferimento geografico (non attacco)';
     page({
@@ -58,8 +59,7 @@ export function renderReviewedVieFerrateSeo({release,knownSlugs,page,escape,crum
         '<h2>La ferrata</h2><p>'+escape(x.editorial.ferrata)+'</p>'+
         '<h2>Avvicinamento</h2><p>'+escape(x.editorial.approach)+'</p>'+
         '<h2>Discesa e rientro</h2><p>'+escape(x.editorial.return)+'</p>'+
-        (x.editorial.planning?'<h2>Preparazione</h2><p>'+escape(x.editorial.planning)+'</p>':'')+
-        '<p class="cima-seo-warning">Condizioni, attrezzature e percorribilità da verificare sul posto e presso fonti locali aggiornate. Il punto cartografico non costituisce un percorso sicuro.</p>'+
+        (planning?'<h2>Preparazione</h2><p>'+escape(planning)+'</p>':'')+
         '<p><a href="'+escape(src)+'">Relazione originale VieFerrate.it</a> · <a href="'+site+'/fonti-e-crediti/">Fonti e licenze</a></p></article>',
     });
   }

@@ -14,7 +14,7 @@ import { ThemedDetailLayout } from '../cimabecco-v1/ThemedDetailLayout';
 import { AlpineAtlasMap } from './AlpineAtlasMap';
 import { FerrataIndexV1, type FerrataIndexV1Item } from './FerrataIndexV1';
 import { MapContextLabel } from './MapContextLabel';
-import { FerrataMappedGpx } from './FerrataMappedGpx';
+import { FerrataGpxAction, FerrataTrackCredit, useFerrataMappedGpx, type MappedFerrata } from './FerrataMappedGpx';
 import { AtlasCompletionButton,usePublicCompletionCounts,CompletionPeople } from './AtlasCompletion';
 import { usePageTitle } from '../lib/pageTitle';
 import '../alpineAtlas.css';
@@ -62,7 +62,7 @@ function ironico(f:FerrataDossier){
   };
   if(maxGrade==='B')return {
     label:'NON FARE IL FENOMENO',
-    reason:'Grado tecnico originale '+original+': non significa ferrata priva di esposizione o rischi.',
+    reason:'Grado tecnico originale: '+original+'.',
   };
   return {
     label:'MUOVI QUELLE GAMBE',
@@ -80,8 +80,21 @@ function nameOfRole(role:string){
     return_area:'Area di rientro',
   } as Record<string,string>)[role]||'Luogo citato dalla fonte';
 }
+function FerrataDossierMap({point,name,caption,track}: {
+  point:{lat:number;lng:number}; name:string; caption:string; track:MappedFerrata|null;
+}){
+  const label=track?'Traccia cartografica · '+name:caption;
+  return <section className="cb-location-side-map" aria-label={label}>
+    <MapContextLabel kicker={track?'TRACCIA CARTOGRAFICA':'RIFERIMENTO GEOGRAFICO'} title={name}/>
+    <AlpineAtlasMap places={EMPTY_PLACES} kind="borgo"
+      presentation={document.documentElement.classList.contains('cb-cimabecco-v1')?'detail':'index'}
+      selectedPoint={track?null:{lat:point.lat,lng:point.lng,name,icon:'map-pin'}}
+      routes={track?.routes} ferrataTrack={Boolean(track)} height="100%" caption={label}/>
+  </section>;
+}
 function FerrataDetail({entry}:{entry:FerrataDossier}){
   const point=entry.geo.point;
+  const track=useFerrataMappedGpx(entry);
   const mood=ironico(entry);
   const source=ferrataSource(entry);
   const v1Design=typeof document!=='undefined'&&
@@ -91,19 +104,10 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
     <main className="cb-explore-detail-shell">
       <ThemedDetailLayout category="ferrate" backHref={import.meta.env.BASE_URL+'ferrate/'}
         backLabel="Tutte le ferrate"
-        sidebarLabel={'Riferimento geografico ufficiale · '+entry.name}
+        sidebarLabel={(track?'Traccia cartografica · ':'Riferimento geografico · ')+entry.name}
         className="cb-ferrata-profile"
-        sidebar={<section className="cb-location-side-map" aria-label="Mappa del riferimento della scheda ufficiale">
-          <MapContextLabel kicker="PUNTO DI FONTE · NON ATTACCO" title={entry.name}/>
-          <AlpineAtlasMap places={EMPTY_PLACES} kind="borgo"
-            presentation={document.documentElement.classList.contains('cb-cimabecco-v1')?'detail':'index'}
-            selectedPoint={{lat:point.lat,lng:point.lng,name:entry.name,icon:'⚑'}}
-            height="100%" caption={'Riferimento geografico della scheda '+entry.name}/>
-          <p className="cb-location-muted-note cb-ferrata-map-warning">
-            Questo punto proviene dalla scheda dell'intero itinerario: non identifica l'attacco,
-            l'uscita o una linea di ferrata. Nessuna connessione pedonale è calcolata da questa posizione.
-          </p>
-        </section>}>
+        sidebar={<FerrataDossierMap point={point} name={entry.name}
+          caption="Punto di riferimento della guida, non attacco" track={track}/>}>
         <DossierHero eyebrow={<><span className="cb-atlas-kind">VIA FERRATA</span></>} title={entry.name}>
         <p className="cbv1-dossier__lead">{entry.shortSummary}</p>
             <p className="cb-location-muted-note">{entry.locationLabel}</p>
@@ -113,6 +117,7 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
             </div>
             <AtlasCompletionButton kind="ferrata" entityId={entry.slug} name={entry.name}/>
             <div className="cb-location-actions">
+              <FerrataGpxAction track={track}/>
               <a className="cb-location-action-primary" href={source.url} target="_blank"
                 rel="noopener noreferrer">CONSULTA LA SCHEDA UFFICIALE <AtlasIcon name="arrow-up-right" size={14}/></a>
             </div>
@@ -133,22 +138,19 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
             {label:'Controllo dei dati descrittivi',value:entry.checkedAt},
           ]}/>
         </section>
-        <FerrataMappedGpx entry={entry}/>
+        <FerrataTrackCredit track={track}/>
         <section className="cb-location-section">
           <DetailSectionHeading kicker="02 / AVVICINAMENTO" title="Come si raggiunge la zona della ferrata"/>
           <p>{entry.approachDescription}</p>
-          <p className="cb-location-muted-note">Descrizione editoriale verificata nella fonte; non è un percorso di routing né sostituisce la cartografia escursionistica aggiornata.</p>
         </section>
         <section className="cb-location-section">
           <DetailSectionHeading kicker="03 / RIENTRO" title="Discesa e alternative documentate"/>
           <p>{entry.returnDescription}</p>
-          <p className="cb-location-muted-note">Non è disponibile una geometria autonoma verificata per concatenare avvicinamento, ferrata e rientro.</p>
         </section>
         <section className="cb-location-section">
           <DetailSectionHeading kicker="04 / TERRITORIO" title="Rifugi e luoghi citati nella guida"/>
           <ul className="cb-ferrata-places">{entry.sourceNamedPlaces.map(place=>
             <li key={place.name}><strong>{place.name}</strong><span>{nameOfRole(place.role)}</span></li>)}</ul>
-          <p className="cb-location-muted-note">Luoghi nominati dalla fonte del percorso: non sono collegamenti verificati alle schede dell'Atlante, né garanzie di accessibilità, apertura o pernottamento.</p>
           {entry.documentedAlternativeTours.length>0&&
             <div className="cb-ferrata-alternative-tours">
               <h3>Altri giri documentati della stessa ferrata</h3>
@@ -161,7 +163,6 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
         <section className="cb-location-section">
           <DetailSectionHeading kicker="05 / SICUREZZA" title="Prima di metterti in marcia"/>
           <p>{entry.planning}</p>
-          <p className="cb-ferrata-critical"><strong>CONDIZIONI DA VERIFICARE.</strong> Il dossier non certifica apertura, integrità di cavi e ancoraggi, presenza di neve, percorribilità o disponibilità degli impianti. Consulta la fonte e le comunicazioni locali aggiornate, usa equipaggiamento da ferrata adeguato alle competenze e valuta l'aiuto di una guida alpina.</p>
           <p>Fonte descrittiva e metrica: <a href={source.url} target="_blank" rel="noopener noreferrer">{source.provider}</a>. Per attribuzioni e provenienza consulta <a href={import.meta.env.BASE_URL+'fonti-e-crediti/'}>Fonti e crediti</a>.</p>
         </section>
       </ThemedDetailLayout>
@@ -173,6 +174,8 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
 /** Reviewed VieFerrate dossier: original editorial narrative, exact geographic role. */
 function ReviewedFerrataDetail({entry}:{entry:ReviewedVieferrate}){
   const geo=entry.geo;
+  const track=useFerrataMappedGpx({id:entry.canonicalId,slug:entry.slug,name:entry.name});
+  const planning=entry.editorial.planning?.replace('Il punto cartografico è un riferimento della via, non una traccia GPS continua.','').trim();
   const positionDescription=geo.role==='ferrata_entry'?'Attacco della ferrata documentato dalla fonte':
     geo.role==='ferrata_exit'?'Uscita documentata dalla fonte':
     geo.role==='technical_waypoint'?'Punto tecnico documentato dalla fonte':
@@ -198,20 +201,14 @@ function ReviewedFerrataDetail({entry}:{entry:ReviewedVieferrate}){
     <main className="cb-explore-detail-shell">
       <ThemedDetailLayout category="ferrate" backHref={import.meta.env.BASE_URL+'ferrate/'}
         backLabel="Tutte le ferrate" className="cb-ferrata-profile"
-        sidebarLabel={'Riferimento verificato · '+entry.name}
-        sidebar={<section className="cb-location-side-map" aria-label="Mappa del luogo documentato">
-          <MapContextLabel kicker="COORDINATA DOCUMENTATA" title={entry.name}/>
-          <AlpineAtlasMap places={EMPTY_PLACES} kind="borgo"
-            presentation={document.documentElement.classList.contains('cb-cimabecco-v1')?'detail':'index'}
-            selectedPoint={{lat:geo.lat,lng:geo.lng,name:entry.name,icon:'⚑'}}
-            height="100%" caption={positionDescription}/>
-          <p className="cb-location-muted-note cb-ferrata-map-warning">{positionDescription}.
-            Un riferimento cartografico non è una traccia percorribile e non certifica l'integrità delle attrezzature.</p>
-        </section>}>
+        sidebarLabel={(track?'Traccia cartografica · ':'Riferimento geografico · ')+entry.name}
+        sidebar={<FerrataDossierMap point={geo} name={entry.name}
+          caption={positionDescription} track={track}/>}>
         <DossierHero eyebrow={<><span className="cb-atlas-kind">{entry.kind==='equipped_trail'?'SENTIERO ATTREZZATO':'VIA FERRATA'}</span></>} title={entry.name}>
         <p className="cbv1-dossier__lead">{entry.editorial.summary}</p>
           <AtlasCompletionButton kind="ferrata" entityId={entry.slug} name={entry.name}/>
           <div className="cb-location-actions">
+            <FerrataGpxAction track={track}/>
             <a className="cb-location-action-primary" href={entry.sourceUrl}
               target="_blank" rel="noopener noreferrer">CONSULTA LA RELAZIONE ORIGINALE <AtlasIcon name="arrow-up-right" size={14}/></a>
           </div>
@@ -220,7 +217,7 @@ function ReviewedFerrataDetail({entry}:{entry:ReviewedVieferrate}){
           <DetailSectionHeading kicker="01 / PERCORSO" title="Caratteristiche della ferrata"/>
           <p>{entry.editorial.ferrata}</p><DetailFacts rows={facts}/>
         </section>
-        <FerrataMappedGpx entry={{id:entry.canonicalId,slug:entry.slug}}/>
+        <FerrataTrackCredit track={track}/>
         <section className="cb-location-section">
           <DetailSectionHeading kicker="02 / AVVICINAMENTO" title="Accesso e avvicinamento"/>
           <p>{entry.editorial.approach}</p>
@@ -231,10 +228,7 @@ function ReviewedFerrataDetail({entry}:{entry:ReviewedVieferrate}){
         </section>
         <section className="cb-location-section">
           <DetailSectionHeading kicker="04 / PREPARAZIONE" title="Informazioni per pianificare"/>
-          {entry.editorial.planning&&<p>{entry.editorial.planning}</p>}
-          <p className="cb-ferrata-critical"><strong>CONDIZIONI DA VERIFICARE.</strong>
-            Queste informazioni non garantiscono apertura, sicurezza, percorribilità o stato
-            attuale di cavi, staffe e ancoraggi. Controlla avvisi locali e attrezzatura necessaria.</p>
+          {planning&&<p>{planning}</p>}
           <p>Fonte storica: <a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">VieFerrate.it</a>.
             Per attribuzioni e licenze consulta <a href={import.meta.env.BASE_URL+'fonti-e-crediti/'}>Fonti e crediti</a>.</p>
         </section>
@@ -259,16 +253,12 @@ function CortinaSourceDetail({entry}:{entry:CortinaSourceDocument}){
         sidebar={<section className="cb-location-side-map" aria-label="Localizzazione non ancora verificata">
           <MapContextLabel kicker="CENSIMENTO DELLA FONTE · NON TRACCIA" title="Geografia in verifica"/>
           <div className="cb-location-muted-note cb-ferrata-map-warning">
-            La fonte indica il luogo di partenza del <strong>tour completo</strong>, ma non fornisce
-            coordinate riconciliate dell'attacco della ferrata. Non posizioniamo marker arbitrari
-            e non generiamo percorsi o collegamenti a sentieri e rifugi.
+            La fonte indica la partenza del giro, ma non localizza l’attacco della ferrata.
           </div>
           <p><a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">Consulta l'articolo ufficiale Cortina <AtlasIcon name="arrow-up-right" size={14}/></a></p>
         </section>}>
         <DossierHero eyebrow={<><span className="cb-atlas-kind">ARCHIVIO FONTI</span></>} title={entry.name}>
-        <p className="cbv1-dossier__lead">Documento verificato nel catalogo Cortina Dolomiti. I dati indicati
-            appartengono al giro pubblicato dalla fonte: non certificano il grado tecnico, lo sviluppo dei cavi
-            né la percorribilità.</p>
+        <p className="cbv1-dossier__lead">Documento del catalogo Cortina Dolomiti, con i dati del giro completo.</p>
           <p className="cb-location-muted-note">{entry.sourceRegionalContext}</p>
           <DetailMetrics label="Metriche dichiarate dalla fonte" items={[
             {label:'Difficoltà · categoria Cortina',value:entry.sourceDifficulty},
@@ -303,17 +293,12 @@ function CortinaSourceDetail({entry}:{entry:CortinaSourceDocument}){
             <ul className="cb-ferrata-places">{entry.namedPlaceMentions
               .filter(p=>p.role==='source_named_support_place').map((p,i)=>
                 <li key={p.name+i}><strong>{p.name}</strong><span>Luogo d'appoggio citato</span></li>)}</ul>}
-          <p className="cb-location-muted-note">Nessun collegamento percorribile o identità di rifugio è
-            desunto dal solo nome. Partenza/arrivo descrivono il giro turistico, non l'attacco tecnico.</p>
         </section>
         <section className="cb-location-section">
           <DetailSectionHeading kicker="03 / QUALITÀ" title="Verifiche ancora necessarie"/>
           <p>Documento originale riconciliato con l'indice della fonte. Non è ancora un dossier
             geografico verificato né una scheda tecnica completa: mancano posizione fisica del tracciato,
             verifica delle relazioni e, quando non presente, grado tecnico nella relativa scala.</p>
-          <p className="cb-ferrata-critical">Le informazioni non certificano apertura, condizioni dei cavi,
-            manutenzione, esposizione attuale, innevamento o sicurezza.
-            Prima di andare consulta sempre le indicazioni locali aggiornate.</p>
           <p>Fonte: <a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">
             Cortina Marketing · articolo originale</a>. <a href={import.meta.env.BASE_URL+'fonti-e-crediti/'}>
             Fonti e crediti</a>.</p>

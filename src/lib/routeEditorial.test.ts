@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Route } from '../types';
+import { findTrailLandmark, indexTrailLandmarks } from './trailNumberTitle.js';
 import { trailTitle, trailDescription, trailMood, trailSources, trailArea } from './routeEditorial';
 
 const route = (over: Partial<Route> = {}): Route => ({
@@ -17,6 +18,29 @@ describe('editoriale Cima Becco', () => {
     expect(trailArea(found)).toBe('Dolomiti orientali');
     expect(trailTitle(found)).toBe('Sentiero 479 · Dolomiti orientali');
     expect(trailTitle(route({ name: 'Sentiero Italia delle Alpi' }))).toBe('Sentiero Italia delle Alpi');
+  });
+  it('aggiunge al solo segnavia il riferimento fisico più vicino, senza definire arrivo', () => {
+    const path = route({name:'Sentiero CAI 479B',coordinates:[[12.270,46.51,0],[12.275,46.51,0]]});
+    const index=indexTrailLandmarks([
+      {id:'poi:1',name:'Monte Test',kind:'summit',lng:12.2725,lat:46.5102},
+      {id:'poi:2',name:'Test',kind:'bivacco',lng:12.2700,lat:46.5107},
+      {id:'poi:3',name:'Lontano',kind:'borgo',lng:12.2725,lat:46.515},
+    ]);
+    const titleLandmark=findTrailLandmark(path,index);
+    expect(titleLandmark).toEqual({name:'Monte Test',kind:'summit',distanceM:22,sourceId:'poi:1'});
+    const enriched={...path,...(titleLandmark?{titleLandmark}:{})};
+    expect(trailTitle(enriched)).toBe('Sentiero 479B · Monte Test');
+    expect(enriched.name).toBe('Sentiero CAI 479B');
+    expect(enriched.slug).toBe('osm-hiking-123');
+    expect(trailTitle({...enriched,name:'Traversata delle Tre Cime'})).toBe('Traversata delle Tre Cime');
+    expect(findTrailLandmark({...path,activity:'ferrata'},index)).toBeNull();
+    expect(findTrailLandmark({...path,source:'community'},index)).toBeNull();
+  });
+  it('non usa la linea retta di una possibile lacuna nel GPX', () => {
+    const path=route({name:'38',coordinates:[[12.270,46.51,0],[12.284,46.51,0]]});
+    const points=indexTrailLandmarks([{id:'poi:1',name:'Cima Test',kind:'summit',lng:12.277,lat:46.51}]);
+    expect(findTrailLandmark(path,points)).toBeNull();
+    expect(trailTitle(path)).toBe('Sentiero 38 · Dolomiti orientali');
   });
   it('non inventa quota e panorami quando il DEM manca', () => {
     const description = trailDescription(route());

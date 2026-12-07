@@ -2,6 +2,7 @@ import type { Route } from '../types';
 import { routeActivity } from './routeAnalysis';
 import { routePhysicalEffort, routePresentationCategory } from './routeClassification';
 import { trailNarrative } from './mountainEditorial.js';
+import { numberedTrailTitle, trailGeographicalArea } from './trailNumberTitle.js';
 
 export type EffortLevel = 'gentle' | 'regular' | 'demanding' | 'technical' | 'unknown';
 export interface TrailMood {
@@ -14,21 +15,7 @@ export interface TrailMood {
 }
 
 /** Macroarea indicativa ricavata dal punto medio, non un comune di partenza inventato. */
-export function trailArea(route: Route): string {
-  const pts = route.coordinates;
-  const p = pts[Math.floor(pts.length / 2)] ?? [0, 0, 0];
-  const [lng, lat] = p;
-  if (lat > 46.1 && lat < 47.2 && lng >= 10.8 && lng < 12) return 'Dolomiti occidentali';
-  if (lat > 46.1 && lat < 47.2 && lng >= 12 && lng < 13.5) return 'Dolomiti orientali';
-  if (lat > 45 && lat < 47.8 && lng >= 6 && lng < 11) return 'Alpi occidentali e centrali';
-  if (lat > 45 && lat < 47.8 && lng >= 11 && lng < 17) return 'Alpi orientali';
-  if (lat > 43.3 && lat <= 45.5 && lng >= 8 && lng <= 15) return 'Appennino settentrionale';
-  if (lat > 40.5 && lat <= 43.5 && lng >= 10 && lng <= 17) return 'Appennino centrale';
-  if (lat > 37 && lat <= 41 && lng >= 13 && lng <= 19) return 'Appennino meridionale';
-  if (lat > 36 && lat <= 39 && lng >= 12 && lng <= 16) return 'Sicilia';
-  if (lat > 38 && lat <= 42 && lng >= 8 && lng <= 10) return 'Sardegna';
-  return route.country === 'Italy' ? 'Italia' : (route.country || 'Area alpina');
-}
+export const trailArea = trailGeographicalArea;
 
 const generic = /^(?:sentiero(?:\s+(?:cai|sat|si))?(?:\s+[\w\-/]+)?|percorso(?:\s+[\w\-/]+)?|route\s*\d+|hiking route)$/i;
 
@@ -71,6 +58,8 @@ export function trailTitle(route: Route): string {
   const area = trailArea(route);
   const poi = trailDestinations(route);
   const destination = poi.length > 0 ? poi.join(' · ') : area;
+  const numbered = numberedTrailTitle(route);
+  if (numbered) return numbered;
   if (/^sentiero si$/i.test(raw)) return `Sentiero Italia · ${destination}`;
   if (/^sentiero\s+(\d+[a-z]?)$/i.test(raw)) {
     const number = raw.match(/\d+[a-z]?/i)?.[0] ?? route.trailRef ?? '';

@@ -74,14 +74,14 @@ export function renderFerrataSeo({release,page,escape,crumbs,breadcrumbLd,site})
   page({
     path:'ferrate/',
     title:'Vie ferrate documentate: difficoltà, accessi e percorsi | Cima Becco',
-    description:'Vie ferrate nelle Dolomiti e nel Trentino con schede documentate, grado originale, avvicinamento e rientro da fonti locali. Condizioni da verificare.',
+    description:'Vie ferrate nelle Dolomiti e nel Trentino con schede documentate, grado originale, avvicinamento e rientro da fonti locali.',
     jsonLd:{'@context':'https://schema.org','@graph':[
       {'@type':'CollectionPage',name:'Vie ferrate documentate · Cima Becco',url:listUrl},
       breadcrumbLd([['Ferrate',listUrl]]),
     ]},
     body:crumbs([['Ferrate']])+
       '<h1>Vie ferrate documentate</h1>'+
-      '<p class="cima-seo-lead">Dossier informativi fondati su schede ufficiali identificabili, con difficoltà tecnica nella scala della fonte e metriche riferite al giro completo, mai al solo cavo. La percorribilità va sempre verificata.</p>'+
+      '<p class="cima-seo-lead">Dossier informativi fondati su schede ufficiali identificabili, con difficoltà tecnica nella scala della fonte e metriche riferite al giro completo, mai al solo cavo.</p>'+
       '<ul class="list">'+valid.map(e=>
         '<li><a href="'+site+'/ferrate/'+e.slug+'/">'+escape(e.name)+'</a> · grado '+escape(grade(e))+
         ' · giro completo '+escape(fmt(numeric(e,'distanceKm'),1))+' km, +'+escape(fmt(numeric(e,'gainM')))+' m</li>'
@@ -90,7 +90,6 @@ export function renderFerrataSeo({release,page,escape,crumbs,breadcrumbLd,site})
   for(const e of valid){
     const url=site+'/ferrate/'+e.slug+'/';
     const official=sourceUrl(e);
-    const explanation='Dati del giro completo, non della sola via ferrata.';
     page({
       path:'ferrate/'+e.slug+'/',
       title:e.name+' · Grado, accesso e rientro | Cima Becco',
@@ -121,7 +120,6 @@ export function renderFerrataSeo({release,page,escape,crumbs,breadcrumbLd,site})
             ['Sviluppo tecnico', 'Non acquisito separatamente'],
             ['Punto geografico','Riferimento della scheda ufficiale, non attacco tecnico'],
           ].map(([label,val])=>'<div><dt>'+escape(label)+'</dt><dd>'+escape(val)+'</dd></div>').join('')+'</dl>'+
-          '<p class="cima-seo-warning">'+escape(explanation)+'</p>'+
           '<section class="cima-seo-body">'+
             '<h2>Avvicinamento documentato</h2><p>'+escape(e.approachDescription)+'</p>'+
             '<h2>Discesa e rientro</h2><p>'+escape(e.returnDescription)+'</p>'+
@@ -131,14 +129,12 @@ export function renderFerrataSeo({release,page,escape,crumbs,breadcrumbLd,site})
           '</section>'+
           ((e.documentedAlternativeTours||[]).length?
            '<section class="cima-seo-body"><h2>Altri giri ufficiali per la stessa ferrata</h2>'+
-             '<p>Queste schede descrivono un giro alternativo, non una seconda ferrata e non un GPX connesso o verificato.</p>'+
              '<ul class="list">'+e.documentedAlternativeTours.map(t=>
                 '<li><a href="'+escape(t.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+
                 'Fonte del giro alternativo '+escape(t.sourceTourId)+'</a></li>').join('')+'</ul>'+
             '</section>':'')+
           '<div class="cima-seo-actions"><a class="cta" href="'+escape(official)+'" rel="noopener noreferrer" target="_blank">Vedi la scheda ufficiale</a>'+
             '<a class="cima-seo-secondary" href="'+listUrl+'">Altre ferrate</a></div>'+
-          '<p class="cima-seo-warning"><strong>Prima di partire:</strong> la fonte non è una verifica live di apertura, attrezzature o condizioni. Nessun GPX o punto di attacco è stato ricostruito per prossimità; verificare comunicazioni e meteo locali.</p>'+
         '</article>',
     });
   }

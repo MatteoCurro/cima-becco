@@ -23,6 +23,7 @@ export interface AtlasCameraInputs {
   naturalPolygons:readonly Polygon[];
   selectedPolygonSlug?:string|null;
   routes:readonly Line[];
+  routeMaxZoom?:number;
   fitNaturalSourceLines:boolean;
   fitNaturalPoints:boolean;
   maxFitNaturalZoom:number;
@@ -83,6 +84,6 @@ export function atlasCameraFrame(input:AtlasCameraInputs):AtlasCameraFrame|null{
   if(placePositions.length)return boundsFrame(extent(points(placePositions)),45,11);
   if(input.naturalPoints.length)return boundsFrame(extent(points(input.naturalPoints)),45,11);
   if(input.naturalPolygons.length)return boundsFrame(extent(polygons(input.naturalPolygons)),45,11);
-  if(input.routes.length)return boundsFrame(extent(lines(input.routes)),45,11);
+  if(input.routes.length)return boundsFrame(extent(lines(input.routes)),45,input.routeMaxZoom??11);
   return null;
 }
