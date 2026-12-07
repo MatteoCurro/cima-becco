@@ -42,6 +42,7 @@ import { refugeSchemaProperties } from '../src/lib/refugeStructuredData.js';
 import { buildAtlasSitemaps } from './build_atlas_sitemaps.mjs';
 import {stageCaiPublicCatalog} from './stage_cai_public_catalog_v1.mjs';
 import {stageExternalExcursions} from './stage_external_excursions_v1.mjs';
+import {stageProposedLoops} from './stage_proposed_loops_v1.mjs';
 import {includeCaiOverlayInTrailPilot} from './trail_area_cai_overlay_v1.mjs';
 import { summarizeImportCatalog, importHistory } from './import_metrics_v1.mjs';
 import { findTrailLandmark, indexTrailLandmarks, numberedTrailTitle } from '../src/lib/trailNumberTitle.js';
@@ -66,7 +67,8 @@ const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const caiPublic=stageCaiPublicCatalog({source:DATA,dist:DIST,
   release:join(ROOT,'data/osm2cai/public-release-v1.json'),idsPath:join(ROOT,'data/osm2cai/confirmed-ids-v1.json')});
 const externalExcursionCount=stageExternalExcursions({root:join(DIST,'data'),release:join(ROOT,'data/escursioni/external-release-v1.json')});
-const routeDataPath=caiPublic||externalExcursionCount?join(DIST,'data'):DATA;
+const proposedLoopCount=stageProposedLoops({root:join(DIST,'data'),release:join(ROOT,'data/escursioni/anelli-proposti/release.v1.json')});
+const routeDataPath=caiPublic||externalExcursionCount||proposedLoopCount?join(DIST,'data'):DATA;
 if(externalExcursionCount)console.log('Escursioni da fonti aperte importate:',externalExcursionCount);
 if(caiPublic)console.log('Catalogo CAI:',caiPublic.visible,'visibili;',caiPublic.archive.length,'archiviati;',caiPublic.pilot);
 if(caiPublic){
@@ -1186,7 +1188,7 @@ for (const route of routes) {
   ];
   page({
     path: `route/${route.slug}/`,
-    noindex: !(route.coordinates?.length>=2 && Number.isFinite(route.distanceM) && route.distanceM>0),
+    noindex: route.seoIndexable===false || !(route.coordinates?.length>=2 && Number.isFinite(route.distanceM) && route.distanceM>0),
     title: `${title} · GPX e informazioni | Cima Becco`,
     description: mountainSeoDescription(description),
     seo:{kind:'route',name:title,ferrata:route.activity==='ferrata',hasGeometry:route.coordinates?.length>=2,
@@ -1202,7 +1204,7 @@ for (const route of routes) {
     },
     body: `${crumbs([['Percorsi', `${SITE}/#routes`], [title]])}
 <article class="cima-seo-trail">
-  <div class="cima-seo-eyebrow">${route.activity === 'ferrata' ? 'VIA FERRATA' : 'ESCURSIONE'} · ${escape(area)}</div>
+  <div class="cima-seo-eyebrow">${route.activity === 'ferrata' ? 'VIA FERRATA' : route.proposalKind === 'closed-loop' ? 'ANELLO PROPOSTO' : 'ESCURSIONE'} · ${escape(area)}</div>
   <h1>${escape(title)}</h1>
   <p class="cima-seo-lead">${escape(description)}</p>
   <div class="cima-seo-tags"><span class="fun" title="Soprannome editoriale, non scala tecnica">${escape(quip)}</span><span>${escape(level)}</span>${route.trailRef ? `<span>Segnavia ${escape(route.trailRef)}</span>` : ''}</div>

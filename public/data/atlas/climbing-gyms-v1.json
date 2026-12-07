@@ -4025,9 +4025,9 @@
       "name": "Morgia · Climbing Experience",
       "city": "Oratino",
       "region": "Molise",
-      "address": "Contrada Fonte Nuova, Oratino (CB)",
-      "phone": null,
-      "email": null,
+      "address": "Strada Provinciale 48, 86010 Oratino (CB)",
+      "phone": "+393917514288",
+      "email": "morgiaclimbing@gmail.com",
       "sources": [
         "https://morgiaclimbing.it/",
         "https://bandi.sportesalute.eu/api/static/notices/692eae41e9a2875bcd41f251/attachments/Voucher%20sportivi%20-%20Regione%20Molise_Elenco%20corsi.pdf",
@@ -4037,11 +4037,71 @@
         "climbing",
         "boulder"
       ],
-      "description": "Palestra di arrampicata su strutture artificiali nell’area di Oratino; è distinta dalla falesia della Morgia Quadra.",
+      "description": "Palestra indoor di arrampicata e boulder a Oratino, distinta dalla falesia della Morgia Quadra. Il lunedì e il mercoledì dalle 18:00 alle 19:30 il piano terra è riservato ai corsi per bambini, salvo indicazioni dell’istruttore. Gli altri piani restano accessibili.",
       "height": null,
       "position": null,
       "media": [],
-      "verifiedOn": "2026-12-03"
+      "verifiedOn": "2026-12-07",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-07",
+        "source": "https://morgiaclimbing.it/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "17:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": []
+          },
+          {
+            "day": "sun",
+            "intervals": []
+          }
+        ]
+      }
     },
     {
       "id": "it-gym-0030",
@@ -10038,7 +10098,8 @@
       "phone": "+393925206158",
       "email": "info@airclimbing.it",
       "sources": [
-        "https://airclimbing.it/"
+        "https://airclimbing.it/",
+        "https://airclimbing.it/tariffe/"
       ],
       "disciplines": [
         "boulder"
@@ -10173,6 +10234,90 @@
                 "closes": "23:00"
               }
             ]
+          }
+        ]
+      },
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-07",
+        "source": "https://airclimbing.it/tariffe/",
+        "options": [
+          {
+            "type": "first-visit",
+            "label": "Prima prova",
+            "amountCents": 0
+          },
+          {
+            "type": "single",
+            "label": "Ingresso singolo intero",
+            "amountCents": 1000,
+            "notes": "Accesso riservato ai tesserati; tesseramento separato."
+          },
+          {
+            "type": "reduced",
+            "label": "Ingresso singolo ridotto",
+            "amountCents": 800,
+            "notes": "Accesso riservato ai tesserati; tesseramento separato."
+          },
+          {
+            "type": "multi-entry",
+            "label": "10 ingressi intero",
+            "amountCents": 8000,
+            "notes": "Accesso riservato ai tesserati; tesseramento separato."
+          },
+          {
+            "type": "multi-entry",
+            "label": "10 ingressi ridotto",
+            "amountCents": 6500,
+            "notes": "Accesso riservato ai tesserati; tesseramento separato."
+          },
+          {
+            "type": "subscription",
+            "label": "Mensile intero",
+            "amountCents": 6000,
+            "notes": "Accesso riservato ai tesserati; tesseramento separato. Aperture straordinarie escluse."
+          },
+          {
+            "type": "subscription",
+            "label": "Mensile ridotto",
+            "amountCents": 5000,
+            "notes": "Accesso riservato ai tesserati; tesseramento separato. Aperture straordinarie escluse."
+          },
+          {
+            "type": "subscription",
+            "label": "Trimestrale intero",
+            "amountCents": 16000,
+            "notes": "Accesso riservato ai tesserati; tesseramento separato. Aperture straordinarie escluse."
+          },
+          {
+            "type": "subscription",
+            "label": "Trimestrale ridotto",
+            "amountCents": 13500,
+            "notes": "Accesso riservato ai tesserati; tesseramento separato. Aperture straordinarie escluse."
+          },
+          {
+            "type": "subscription",
+            "label": "Semestrale intero",
+            "amountCents": 30000,
+            "notes": "Accesso riservato ai tesserati; tesseramento separato. Aperture straordinarie escluse."
+          },
+          {
+            "type": "subscription",
+            "label": "Semestrale ridotto",
+            "amountCents": 25000,
+            "notes": "Accesso riservato ai tesserati; tesseramento separato. Aperture straordinarie escluse."
+          },
+          {
+            "type": "subscription",
+            "label": "Annuale intero",
+            "amountCents": 50000,
+            "notes": "Accesso riservato ai tesserati; tesseramento separato. Aperture straordinarie escluse."
+          },
+          {
+            "type": "subscription",
+            "label": "Annuale ridotto",
+            "amountCents": 40000,
+            "notes": "Accesso riservato ai tesserati; tesseramento separato. Aperture straordinarie escluse."
           }
         ]
       }
@@ -18419,7 +18564,8 @@
       "phone": null,
       "email": null,
       "sources": [
-        "https://www.tusciaverticale.it/"
+        "https://www.tusciaverticale.it/",
+        "https://www.tusciaverticale.it/arrampicata/"
       ],
       "disciplines": [
         "climbing"
@@ -18542,6 +18688,93 @@
                 "closes": "19:00"
               }
             ]
+          }
+        ]
+      },
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-07",
+        "source": "https://www.tusciaverticale.it/arrampicata/",
+        "options": [
+          {
+            "type": "single",
+            "label": "Singolo intero",
+            "amountCents": 1300
+          },
+          {
+            "type": "reduced",
+            "label": "Singolo under 25",
+            "amountCents": 900
+          },
+          {
+            "type": "reduced",
+            "label": "Singolo mattina",
+            "amountCents": 900,
+            "notes": "Tariffa mattina: accesso dalle 10:00 alle 14:00, secondo il listino."
+          },
+          {
+            "type": "multi-entry",
+            "label": "10 ingressi intero",
+            "amountCents": 11000
+          },
+          {
+            "type": "multi-entry",
+            "label": "10 ingressi under 25",
+            "amountCents": 8500
+          },
+          {
+            "type": "multi-entry",
+            "label": "10 ingressi mattina",
+            "amountCents": 8500,
+            "notes": "Tariffa mattina: accesso dalle 10:00 alle 14:00, secondo il listino."
+          },
+          {
+            "type": "subscription",
+            "label": "Mensile intero",
+            "amountCents": 7500
+          },
+          {
+            "type": "subscription",
+            "label": "Mensile under 25",
+            "amountCents": 6000
+          },
+          {
+            "type": "subscription",
+            "label": "Mensile mattina",
+            "amountCents": 6000,
+            "notes": "Tariffa mattina: accesso dalle 10:00 alle 14:00, secondo il listino."
+          },
+          {
+            "type": "subscription",
+            "label": "Trimestrale intero",
+            "amountCents": 20000
+          },
+          {
+            "type": "subscription",
+            "label": "Trimestrale under 25",
+            "amountCents": 16000
+          },
+          {
+            "type": "subscription",
+            "label": "Trimestrale mattina",
+            "amountCents": 16000,
+            "notes": "Tariffa mattina: accesso dalle 10:00 alle 14:00, secondo il listino."
+          },
+          {
+            "type": "subscription",
+            "label": "Annuale intero",
+            "amountCents": 60000
+          },
+          {
+            "type": "subscription",
+            "label": "Annuale under 25",
+            "amountCents": 55000
+          },
+          {
+            "type": "subscription",
+            "label": "Annuale mattina",
+            "amountCents": 55000,
+            "notes": "Tariffa mattina: accesso dalle 10:00 alle 14:00, secondo il listino."
           }
         ]
       }
@@ -20248,6 +20481,61 @@
                 "closes": "22:00"
               }
             ]
+          }
+        ]
+      },
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-07",
+        "source": "https://palestrathecave.it/",
+        "options": [
+          {
+            "type": "single",
+            "label": "Ingresso socio",
+            "amountCents": 1000,
+            "notes": "Accesso Open: per chi è già autonomo; i neofiti devono prima svolgere almeno quattro lezioni private. Certificato medico non agonistico richiesto."
+          },
+          {
+            "type": "first-visit",
+            "label": "Ingresso non socio",
+            "amountCents": 1300,
+            "notes": "Accesso Open: per chi è già autonomo; i neofiti devono prima svolgere almeno quattro lezioni private. Certificato medico non agonistico richiesto. Solo una volta, senza iscrizione."
+          },
+          {
+            "type": "multi-entry",
+            "label": "10 ingressi",
+            "amountCents": 8500,
+            "notes": "Accesso Open: per chi è già autonomo; i neofiti devono prima svolgere almeno quattro lezioni private. Certificato medico non agonistico richiesto. Validità 3 mesi."
+          },
+          {
+            "type": "multi-entry",
+            "label": "20 ingressi",
+            "amountCents": 15000,
+            "notes": "Accesso Open: per chi è già autonomo; i neofiti devono prima svolgere almeno quattro lezioni private. Certificato medico non agonistico richiesto. Validità 5 mesi."
+          },
+          {
+            "type": "subscription",
+            "label": "Open mensile",
+            "amountCents": 6000,
+            "notes": "Accesso Open: per chi è già autonomo; i neofiti devono prima svolgere almeno quattro lezioni private. Certificato medico non agonistico richiesto."
+          },
+          {
+            "type": "subscription",
+            "label": "Open trimestrale",
+            "amountCents": 16000,
+            "notes": "Accesso Open: per chi è già autonomo; i neofiti devono prima svolgere almeno quattro lezioni private. Certificato medico non agonistico richiesto."
+          },
+          {
+            "type": "subscription",
+            "label": "Open semestrale",
+            "amountCents": 30000,
+            "notes": "Accesso Open: per chi è già autonomo; i neofiti devono prima svolgere almeno quattro lezioni private. Certificato medico non agonistico richiesto."
+          },
+          {
+            "type": "subscription",
+            "label": "Open annuale",
+            "amountCents": 52000,
+            "notes": "Accesso Open: per chi è già autonomo; i neofiti devono prima svolgere almeno quattro lezioni private. Certificato medico non agonistico richiesto. Include la quota associativa."
           }
         ]
       }
@@ -23467,7 +23755,8 @@
       "sources": [
         "https://www.crazycenter.it/prato/contatti",
         "https://www.crazycenter.it/prato",
-        "https://www.coni.it/it/registro-societa-sportive/home/registro-2-0/RegistroDettaglio.html?id_societa=127466"
+        "https://www.coni.it/it/registro-societa-sportive/home/registro-2-0/RegistroDettaglio.html?id_societa=127466",
+        "https://www.crazycenter.it/prato/listini"
       ],
       "disciplines": [
         "boulder"
@@ -23547,6 +23836,97 @@
                 "closes": "22:00"
               }
             ]
+          }
+        ]
+      },
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-07",
+        "source": "https://www.crazycenter.it/prato/listini",
+        "options": [
+          {
+            "type": "single",
+            "label": "Ingresso singolo intero",
+            "amountCents": 1300,
+            "notes": "Tesseramento e certificato medico validi richiesti."
+          },
+          {
+            "type": "reduced",
+            "label": "Ingresso singolo ridotto",
+            "amountCents": 1000,
+            "notes": "Tesseramento e certificato medico validi richiesti. Ridotto per under 20, universitari under 25 con tessera, over 60, ingressi entro le 14:00 e squadre agonistiche, secondo listino."
+          },
+          {
+            "type": "multi-entry",
+            "label": "6 ingressi intero",
+            "amountCents": 6500,
+            "notes": "Validità 6 mesi. Tesseramento e certificato medico validi richiesti."
+          },
+          {
+            "type": "multi-entry",
+            "label": "6 ingressi ridotto",
+            "amountCents": 5500,
+            "notes": "Validità 6 mesi. Tesseramento e certificato medico validi richiesti. Ridotto per under 20, universitari under 25 con tessera, over 60, ingressi entro le 14:00 e squadre agonistiche, secondo listino."
+          },
+          {
+            "type": "multi-entry",
+            "label": "12 ingressi intero",
+            "amountCents": 12000,
+            "notes": "Validità 6 mesi. Tesseramento e certificato medico validi richiesti."
+          },
+          {
+            "type": "multi-entry",
+            "label": "12 ingressi ridotto",
+            "amountCents": 10200,
+            "notes": "Validità 6 mesi. Tesseramento e certificato medico validi richiesti. Ridotto per under 20, universitari under 25 con tessera, over 60, ingressi entro le 14:00 e squadre agonistiche, secondo listino."
+          },
+          {
+            "type": "subscription",
+            "label": "1 mese intero",
+            "amountCents": 7500,
+            "notes": "Tesseramento e certificato medico validi richiesti."
+          },
+          {
+            "type": "subscription",
+            "label": "1 mese ridotto",
+            "amountCents": 6400,
+            "notes": "Tesseramento e certificato medico validi richiesti. Ridotto per under 20, universitari under 25 con tessera, over 60, ingressi entro le 14:00 e squadre agonistiche, secondo listino."
+          },
+          {
+            "type": "subscription",
+            "label": "3 mesi intero",
+            "amountCents": 20000,
+            "notes": "Tesseramento e certificato medico validi richiesti."
+          },
+          {
+            "type": "subscription",
+            "label": "3 mesi ridotto",
+            "amountCents": 17000,
+            "notes": "Tesseramento e certificato medico validi richiesti. Ridotto per under 20, universitari under 25 con tessera, over 60, ingressi entro le 14:00 e squadre agonistiche, secondo listino."
+          },
+          {
+            "type": "subscription",
+            "label": "6 mesi intero",
+            "amountCents": 36500,
+            "notes": "Tesseramento e certificato medico validi richiesti."
+          },
+          {
+            "type": "subscription",
+            "label": "6 mesi ridotto",
+            "amountCents": 31000,
+            "notes": "Tesseramento e certificato medico validi richiesti. Ridotto per under 20, universitari under 25 con tessera, over 60, ingressi entro le 14:00 e squadre agonistiche, secondo listino."
+          },
+          {
+            "type": "subscription",
+            "label": "1 anno intero",
+            "amountCents": 65000,
+            "notes": "Tesseramento e certificato medico validi richiesti."
+          },
+          {
+            "type": "subscription",
+            "label": "1 anno ridotto",
+            "amountCents": 55000,
+            "notes": "Tesseramento e certificato medico validi richiesti. Ridotto per under 20, universitari under 25 con tessera, over 60, ingressi entro le 14:00 e squadre agonistiche, secondo listino."
           }
         ]
       }
@@ -25922,6 +26302,187 @@
                 "closes": "18:00"
               }
             ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "it-gym-0267",
+      "slug": "crazy-center-firenze-sud-vallina",
+      "name": "Crazy Center · Firenze Sud",
+      "city": "Bagno a Ripoli",
+      "region": "Toscana",
+      "address": "Via di Compiobbi 2D, Vallina, Bagno a Ripoli (FI)",
+      "phone": "+393517108044",
+      "email": null,
+      "sources": [
+        "https://www.crazycenter.it/firenze/contatti",
+        "https://www.crazycenter.it/firenze",
+        "https://www.arcifirenze.it/diventa-socio/sconti-per-i-soci/",
+        "https://www.crazycenter.it/firenze/listini"
+      ],
+      "disciplines": [
+        "climbing",
+        "boulder"
+      ],
+      "description": "Sede di Vallina del Crazy Center, distinta da quella di Prato. Propone arrampicata indoor, corsi per adulti e bambini e allenamento. Il gestore pubblica un listino utilizzabile in entrambe le sedi.",
+      "height": null,
+      "position": null,
+      "media": [],
+      "verifiedOn": "2026-12-07",
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-07",
+        "source": "https://www.crazycenter.it/firenze/contatti",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "14:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "14:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "14:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "sun",
+            "intervals": []
+          }
+        ]
+      },
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-07",
+        "source": "https://www.crazycenter.it/firenze/listini",
+        "options": [
+          {
+            "type": "single",
+            "label": "Ingresso singolo intero",
+            "amountCents": 1300,
+            "notes": "Tesseramento e certificato medico validi richiesti."
+          },
+          {
+            "type": "reduced",
+            "label": "Ingresso singolo ridotto",
+            "amountCents": 1000,
+            "notes": "Tesseramento e certificato medico validi richiesti. Ridotto per under 20, universitari under 25 con tessera, over 60, ingressi entro le 14:00 e squadre agonistiche, secondo listino."
+          },
+          {
+            "type": "multi-entry",
+            "label": "6 ingressi intero",
+            "amountCents": 6500,
+            "notes": "Validità 6 mesi. Tesseramento e certificato medico validi richiesti."
+          },
+          {
+            "type": "multi-entry",
+            "label": "6 ingressi ridotto",
+            "amountCents": 5500,
+            "notes": "Validità 6 mesi. Tesseramento e certificato medico validi richiesti. Ridotto per under 20, universitari under 25 con tessera, over 60, ingressi entro le 14:00 e squadre agonistiche, secondo listino."
+          },
+          {
+            "type": "multi-entry",
+            "label": "12 ingressi intero",
+            "amountCents": 12000,
+            "notes": "Validità 6 mesi. Tesseramento e certificato medico validi richiesti."
+          },
+          {
+            "type": "multi-entry",
+            "label": "12 ingressi ridotto",
+            "amountCents": 10200,
+            "notes": "Validità 6 mesi. Tesseramento e certificato medico validi richiesti. Ridotto per under 20, universitari under 25 con tessera, over 60, ingressi entro le 14:00 e squadre agonistiche, secondo listino."
+          },
+          {
+            "type": "subscription",
+            "label": "1 mese intero",
+            "amountCents": 7500,
+            "notes": "Tesseramento e certificato medico validi richiesti."
+          },
+          {
+            "type": "subscription",
+            "label": "1 mese ridotto",
+            "amountCents": 6400,
+            "notes": "Tesseramento e certificato medico validi richiesti. Ridotto per under 20, universitari under 25 con tessera, over 60, ingressi entro le 14:00 e squadre agonistiche, secondo listino."
+          },
+          {
+            "type": "subscription",
+            "label": "3 mesi intero",
+            "amountCents": 20000,
+            "notes": "Tesseramento e certificato medico validi richiesti."
+          },
+          {
+            "type": "subscription",
+            "label": "3 mesi ridotto",
+            "amountCents": 17000,
+            "notes": "Tesseramento e certificato medico validi richiesti. Ridotto per under 20, universitari under 25 con tessera, over 60, ingressi entro le 14:00 e squadre agonistiche, secondo listino."
+          },
+          {
+            "type": "subscription",
+            "label": "6 mesi intero",
+            "amountCents": 36500,
+            "notes": "Tesseramento e certificato medico validi richiesti."
+          },
+          {
+            "type": "subscription",
+            "label": "6 mesi ridotto",
+            "amountCents": 31000,
+            "notes": "Tesseramento e certificato medico validi richiesti. Ridotto per under 20, universitari under 25 con tessera, over 60, ingressi entro le 14:00 e squadre agonistiche, secondo listino."
+          },
+          {
+            "type": "subscription",
+            "label": "1 anno intero",
+            "amountCents": 65000,
+            "notes": "Tesseramento e certificato medico validi richiesti."
+          },
+          {
+            "type": "subscription",
+            "label": "1 anno ridotto",
+            "amountCents": 55000,
+            "notes": "Tesseramento e certificato medico validi richiesti. Ridotto per under 20, universitari under 25 con tessera, over 60, ingressi entro le 14:00 e squadre agonistiche, secondo listino."
           }
         ]
       }

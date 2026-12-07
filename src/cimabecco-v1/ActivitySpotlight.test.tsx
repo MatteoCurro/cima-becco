@@ -30,4 +30,14 @@ describe('CimaBecco V1 activity spotlight', () => {
     act(() => result.current.showCover());
     expect(result.current.activeItem).toBeNull();
   });
+  it('pins a clicked map so it remains accessible when the pointer leaves the list', () => {
+    const { result } = renderHook(() => useActivitySpotlight(activities, x => x.id));
+    act(() => result.current.select('a'));
+    act(() => result.current.onRowPointerEnter(mouse, 'b'));
+    expect(result.current.activeItem?.id).toBe('b');
+    act(() => result.current.onListPointerLeave(mouse));
+    expect(result.current.activeItem?.id).toBe('a');
+    act(() => result.current.showCover());
+    expect(result.current.activeItem).toBeNull();
+  });
 });

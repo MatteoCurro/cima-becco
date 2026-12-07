@@ -1,10 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { PublicProfilePage } from './PublicProfilePage';
 
 const mock = vi.hoisted(() => ({
   from: vi.fn(),
   fetchCommunityRoutes: vi.fn(async () => []),
+  manifest: vi.fn(async () => ({ lookup: { 'fixture-atlas-route': 'tile-one' } })),
 }));
 
 
@@ -26,6 +27,8 @@ vi.mock('../lib/api', () => ({
   fetchCommunityRoutes: mock.fetchCommunityRoutes,
 }));
 vi.mock('../lib/pageTitle', () => ({ usePageTitle: vi.fn() }));
+vi.mock('../lib/routeTiles', () => ({ loadRouteManifest: mock.manifest }));
+vi.mock('./AtlasRoutePreview', () => ({ default: ({slug}:{slug:string}) => <div data-testid="atlas-preview">{slug}</div> }));
 vi.mock('./SiteChrome', () => ({
   SiteHeader: () => <header>Header</header>,
   Wordmark: () => <span>Marchio CimaBecco</span>,
@@ -140,4 +143,29 @@ describe('public profile privacy', () => {
     expect(mock.fetchCommunityRoutes).not.toHaveBeenCalled();
   });
 
+  it('loads the map only for a publicly shared Atlas favorite, never for a private GPS activity', async () => {
+    document.documentElement.classList.add('cb-cimabecco-v1');
+    window.location.hash = '#profilo/rocky';
+    mock.from.mockImplementation((table:string) => {
+      if (table === 'climbing_approved_credits') return approvedCreditsQuery();
+      if (table === 'cima_public_saved_routes') return {select:()=>({eq:()=>({limit:async()=>({
+        data:[{route_slug:'fixture-atlas-route'}],error:null
+      })})})};
+      if (table === 'cima_public_profiles') return {select:()=>({eq:()=>({eq:()=>({maybeSingle:async()=>({
+        data:{display_name:'rocky',user_id:'00000000-0000-0000-0000-000000000001',bio:'Arrampico.',show_saved_routes:true},
+        error:null,
+      })})})})};
+      throw new Error('Unexpected read: '+table);
+    });
+    render(<PublicProfilePage />);
+    const button=await screen.findByRole('button',{name:/Mostra anteprima di/});
+    expect(screen.queryByTestId('atlas-preview')).toBeNull();
+    fireEvent.click(button);
+    expect((await screen.findByTestId('atlas-preview')).textContent).toBe('fixture-atlas-route');
+    fireEvent.click(screen.getByRole('button',{name:'Mostra copertina'}));
+    expect(screen.queryByTestId('atlas-preview')).toBeNull();
+    expect(mock.from).not.toHaveBeenCalledWith('saved_items');
+    expect(mock.from).not.toHaveBeenCalledWith('atlas_completed_ticks');
+    expect(mock.fetchCommunityRoutes).not.toHaveBeenCalled();
+  });
 });
