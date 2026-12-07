@@ -267,8 +267,10 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
           const map=hook.memoizedState?.current;
           if(typeof map?.getTerrain!=='function')continue;
           const layers=Object.fromEntries(layerIds.map(id=>[id,map.getLayer(id)?map.getLayoutProperty(id,'visibility')??'visible':null]));
+          const sources=map.getStyle()?.sources;
+          if(!sources)return null;
           return {layers,terrain:Boolean(map.getTerrain()),pitch:map.getPitch(),
-            imageryCredit:map.getStyle().sources['cb-satellite-tiles']?.attribution??null};
+            imageryCredit:sources['cb-satellite-tiles']?.attribution??null};
         }
         fiber=fiber.return;
       }
@@ -380,13 +382,19 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
       const home=page.locator('.cbv1-home-map');
       await expect(home.locator('.cb-atlas-map')).toBeVisible();
       test.skip(await home.locator('.cb-atlas-raster-fallback').isVisible(),'Browser senza WebGL');
-      await expect(home.locator('#weatherValue')).toContainText(label,{timeout:22_000});
       const effect=home.locator('.cb-atlas-map');
+      if(mode)await expect(home.locator('#weatherValue')).toContainText(label,{timeout:22_000});
       await home.locator('.cbv1-home-map-options summary').click();
       await home.getByRole('button',{name:'Vista satellitare',exact:true}).click();
       if(!mode){
+        // The focus route may load after the initial camera, aborting its request.
+        // Match retries for the final cell rather than counting a superseded location.
+        await expect(home.locator('#weatherValue')).toContainText(label,{timeout:22_000});
         await expect(effect).toHaveAttribute('data-home-atmosphere','neutral');
-        expect(requests).toHaveLength(2);
+        const last=requests.at(-1);
+        let attempts=0;
+        for(let i=requests.length-1;i>=0&&requests[i]===last;i--)attempts++;
+        expect(attempts).toBe(2);
         return;
       }
       await expect(home.locator('.weatherSub')).toContainText(time+' locale');
