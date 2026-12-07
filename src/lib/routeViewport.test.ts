@@ -4,8 +4,8 @@ import { limitMapRouteGeometry, routesInVisibleArea } from './routeViewport';
 import { routeViewportNeedsZoom } from './routeTiles';
 
 const view = { west: 0, east: 1, south: 0, north: 1 };
-const trail = (slug: string, coordinates: Route['coordinates']): Route =>
-  ({ slug, name: slug, source: 'curated', coordinates, venueSlugs: [], distanceM: 2000, gainM: 0, lossM: 0, loop: false });
+const trail = (slug: string, xy: [number, number][]): Route =>
+  ({ slug, name: slug, source: 'curated', coordinates: xy.map(([x,y])=>[x,y,0]), venueSlugs: [], distanceM: 2000, gainM: 0, lossM: 0, loop: false });
 
 describe('viewport dei sentieri', () => {
   it('trova la linea che attraversa la vista ma non il solo rettangolo sovrapposto', () => {
