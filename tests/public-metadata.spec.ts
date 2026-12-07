@@ -55,7 +55,7 @@ test('a published terrain route visibly marks the gain and loss as estimates', a
   const reply = await page.goto('/route/osm-hiking-12208412/', { waitUntil: 'domcontentloaded' });
   expect(reply?.ok()).toBe(true);
   await expect(page.getByRole('heading', { level: 1, name: /Sentiero delle Formichelle/i })).toBeVisible();
-  const metrics = page.getByRole('region', { name: 'Dati principali del percorso' });
+  const metrics = page.locator('.cb-detail-metrics[aria-label="Dati principali del percorso"]');
   await expect(metrics.getByText('Dislivello positivo stimato', { exact: true })).toBeVisible();
   await expect(metrics.getByText('Dislivello negativo stimato', { exact: true })).toBeVisible();
 });
