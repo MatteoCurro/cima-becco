@@ -73,3 +73,8 @@
   }
   .cb-ferrata-index-controls .cb-ferrata-osm-source-toggle { width:auto; }
 }
+
+.cb-ferrata-profile .cb-location-actions .cb-ferrata-gpx-action{
+  width:42px;height:42px;min-height:42px;padding:0;border-radius:50%;flex:none;
+}
+.cb-ferrata-track-credit{margin:0 0 16px}

@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import '../alpineMap.css';
 import { Map as MapLibreMap, Marker, NavigationControl, Popup, type GeoJSONSource } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
+import type { FeatureCollection, LineString, MultiLineString } from 'geojson';
 import '../map/worker';
 import type { Route } from '../types';
 import { MAP_STYLE_URL, MAP_LIGHT_STYLE_URL } from '../map/constants';
@@ -154,6 +155,8 @@ interface Props {
   /** Punto geografico generico: per cime, falesie e future risorse senza anagrafica AlpinePlace. */
   selectedPoint?: {lat:number;lng:number;name:string;icon?:string} | null;
   routes?: Route[];
+  /** Open a ferrata alignment close up and label the shared line toggle accordingly. */
+  ferrataTrack?:boolean;
   height?: number | string;
   onSelect?: (place: AlpinePlace) => void;
   water?: AlpineWaterPoint[];
@@ -165,10 +168,18 @@ interface Props {
 }
 const EMPTY_LINE = {type:'FeatureCollection' as const,features:[]};
 
-function routeGeometry(routes: Route[]) {
+function routeGeometry(routes: Route[], ferrataTrack=false):FeatureCollection<LineString|MultiLineString> {
+  const valid=routes.filter(r=>r.coordinates.length>1).slice(0,22);
+  if(ferrataTrack&&valid.length){
+    const first=valid[0];
+    return {type:'FeatureCollection',features:[{
+      type:'Feature',properties:{slug:first.slug,name:first.name},
+      geometry:{type:'MultiLineString',coordinates:valid.map(r=>r.coordinates.map(p=>[p[0],p[1]]))},
+    }]};
+  }
   return {
     type:'FeatureCollection' as const,
-    features:routes.filter(r=>r.coordinates.length>1).slice(0,22).map(r=>({
+    features:valid.map(r=>({
       type:'Feature' as const,properties:{slug:r.slug,name:r.name},
       geometry:{type:'LineString' as const,coordinates:r.coordinates.map(p=>[p[0],p[1]])},
     })),
@@ -188,7 +199,7 @@ function navigateToFrame(map:MapLibreMap,frame:AtlasCameraFrame,resetZoom=false)
     map.fitBounds(frame.bounds,{padding:frame.padding,maxZoom:frame.maxZoom,duration:400});
   }
 }
-export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,contextualPoints=NO_NATURAL_POINTS,illustrativeRegions=NO_SECTOR_REGIONS,climbingApproaches=NO_CLIMBING_APPROACHES,naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,maxFitNaturalZoom=14,initialPointZoom=13,onNaturalSelect,onNaturalHover,onCoordinatePick,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,highlightedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,height=380,water=NO_WATER,selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap:requestedBasemap,controlledHomeBasemap,onHomeBasemapChange,onHomeProjectionChange,homeAtmosphere,pitch:requestedPitch,onCameraSettled,onWebglUnavailable,highlightedNaturalSlug=null,highlightedPlaceSlug=null,presentation='index',naturalPreviewHref,routePreviewHref}:Props) {
+export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,contextualPoints=NO_NATURAL_POINTS,illustrativeRegions=NO_SECTOR_REGIONS,climbingApproaches=NO_CLIMBING_APPROACHES,naturalSourceLines=NO_NATURAL_LINES,onNaturalSourceLineSelect,fitNaturalSourceLines=false,fitNaturalPoints=false,maxFitNaturalZoom=14,initialPointZoom=13,onNaturalSelect,onNaturalHover,onCoordinatePick,naturalPolygons=NO_NATURAL_POLYGONS,onNaturalPolygonSelect,selectedPolygonSlug=null,highlightedPolygonSlug=null,selected=null,selectedPoint=null,routes=NO_ROUTES,ferrataTrack=false,height=380,water=NO_WATER,selectedWaterSlug=null,onWaterSelect,onSelect,caption,hoverPoint=null,onRouteHover,initialBasemap:requestedBasemap,controlledHomeBasemap,onHomeBasemapChange,onHomeProjectionChange,homeAtmosphere,pitch:requestedPitch,onCameraSettled,onWebglUnavailable,highlightedNaturalSlug=null,highlightedPlaceSlug=null,presentation='index',naturalPreviewHref,routePreviewHref}:Props) {
   const v1=typeof document!=='undefined'&&document.documentElement.classList.contains('cb-cimabecco-v1');
   const initialBasemap=requestedBasemap??(v1&&presentation==='index'?'topo':preferredBasemap());
   const initialProvider=preferredTileProvider();
@@ -235,6 +246,8 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
   const polygonSelectRef=useRef(onNaturalPolygonSelect);polygonSelectRef.current=onNaturalPolygonSelect;
   const routesRef=useRef(routes);
   routesRef.current=routes;
+  const ferrataTrackRef=useRef(ferrataTrack);
+  ferrataTrackRef.current=ferrataTrack;
   const onRouteHoverRef=useRef(onRouteHover);
   onRouteHoverRef.current=onRouteHover;
   const markerRef=useRef<Marker | null>(null);
@@ -256,10 +269,10 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
   const frame=useMemo(()=>atlasCameraFrame({
     selected,selectedPoint,places,kind,naturalPoints,naturalSourceLines,
     naturalPolygons,selectedPolygonSlug,routes,fitNaturalSourceLines,
-    fitNaturalPoints,maxFitNaturalZoom,initialPointZoom,
+    fitNaturalPoints,maxFitNaturalZoom,initialPointZoom,routeMaxZoom:ferrataTrack?16:undefined,
   }),[selected,selectedPoint,places,kind,naturalPoints,naturalSourceLines,
     naturalPolygons,selectedPolygonSlug,routes,fitNaturalSourceLines,
-    fitNaturalPoints,maxFitNaturalZoom,initialPointZoom]);
+    fitNaturalPoints,maxFitNaturalZoom,initialPointZoom,ferrataTrack]);
   const frameKey=frame?.key??'';
   const frameRef=useRef(frame);
   frameRef.current=frame;
@@ -268,6 +281,8 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
   const targetIcon=selectedPoint?(isAtlasIconName(selectedPoint.icon)?selectedPoint.icon:'map-pin'):
     kind==='rifugio'?'hut':kind==='bivacco'?'shelter':'map-pin';
   useEffect(()=>{if(routes.length && !places.length) setShowTrails(true);},[routes.length,places.length]);
+  // GPX is loaded asynchronously; this only resets visibility on entry into track mode.
+  useEffect(()=>{if(ferrataTrack)setShowTrails(true);},[ferrataTrack]);
   const [showWater,setShowWater]=useState(true);
 
   useEffect(()=>{
@@ -648,7 +663,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
         .setData(approvedClimbingApproachesGeoJSON(climbingApproachesRef.current));
       (map.getSource('cb-atlas-original-climbing-lines') as GeoJSONSource)
         .setData(naturalSourceLinesGeoJSON(naturalSourceLinesRef.current));
-      (map.getSource('cb-atlas-nearby-routes') as GeoJSONSource).setData(routeGeometry(routes));
+      (map.getSource('cb-atlas-nearby-routes') as GeoJSONSource).setData(routeGeometry(routesRef.current,ferrataTrackRef.current));
       (map.getSource('cb-atlas-water') as GeoJSONSource).setData({
         type:'FeatureCollection',features:water.map((p,index)=>({
           type:'Feature' as const,properties:{potable:p.potable,name:p.name,kind:p.kind,slug:p.slug,index:index+1,osmUrl:p.osmUrl},
@@ -732,8 +747,8 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
 
   useEffect(()=>{
     const map=mapRef.current;if(!map||!initialized.current)return;
-    (map.getSource('cb-atlas-nearby-routes') as GeoJSONSource | undefined)?.setData(routeGeometry(routes));
-  },[routes,ready]);
+    (map.getSource('cb-atlas-nearby-routes') as GeoJSONSource | undefined)?.setData(routeGeometry(routes,ferrataTrack));
+  },[routes,ferrataTrack,ready]);
 
   useEffect(()=>{
     const map=mapRef.current;if(!map||!initialized.current)return;
@@ -976,7 +991,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
     fallbackLng+fallbackSpan,fallbackLat+fallbackSpan,
   ].join(',');
   const fallbackUrl='https://www.openstreetmap.org/export/embed.html?'+new URLSearchParams({
-    bbox:fallbackBbox,layer:'mapnik',marker:fallbackLat+','+fallbackLng,
+    bbox:fallbackBbox,layer:'mapnik',...(!ferrataTrack?{marker:fallbackLat+','+fallbackLng}:{}),
   }).toString();
   return <div className="cb-atlas-map-wrap" data-presentation={presentation} data-dem-eligible={!webglFailed&&(presentation==='home'||pitch>0)} data-coordinate-pick={Boolean(onCoordinatePick)} data-route-cursor={hoverPoint?hoverPoint.join(","):"none"} data-cursor-ready={ready&&onRouteHover?"true":"false"}>
     <details className={'cb-map-layer-switches'+(usesHomeOptions?' cbv1-home-map-options':'')} onKeyDown={event=>{
@@ -1006,7 +1021,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
       {frame&&<button type="button" aria-label="Inquadra elementi sulla mappa"
         onClick={()=>{const map=mapRef.current;const next=frameRef.current;
           if(map&&next)navigateToFrame(map,next,true);}}>Inquadra</button>}
-      {(selected || routes.length>0)&&<button type="button" aria-pressed={showTrails} onClick={()=>setShowTrails(value=>!value)}>Sentieri</button>}
+      {(selected || routes.length>0)&&<button type="button" aria-pressed={showTrails} onClick={()=>setShowTrails(value=>!value)}>{ferrataTrack?'Traccia GPX':'Sentieri'}</button>}
       {water.length>0&&<button type="button" aria-pressed={showWater} onClick={()=>setShowWater(value=>!value)}>Punti acqua</button>}
       {water.length>0&&showWater&&<div className="cb-water-map-legend" aria-label="Legenda tipologie di acqua">
       {(['fontanella','sorgente','rubinetto'] as const).map(waterKind=><span key={waterKind}>

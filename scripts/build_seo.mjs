@@ -42,6 +42,7 @@ import { refugeSchemaProperties } from '../src/lib/refugeStructuredData.js';
 import { buildAtlasSitemaps } from './build_atlas_sitemaps.mjs';
 import {stageCaiPublicCatalog} from './stage_cai_public_catalog_v1.mjs';
 import { summarizeImportCatalog, importHistory } from './import_metrics_v1.mjs';
+import { findTrailLandmark, indexTrailLandmarks, numberedTrailTitle } from '../src/lib/trailNumberTitle.js';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
 const DATA = join(ROOT, 'public', 'data');
@@ -66,49 +67,6 @@ const routeDataPath=caiPublic?join(DIST,'data'):DATA;
 if(caiPublic)console.log('Catalogo CAI:',caiPublic.visible,'visibili;',caiPublic.archive.length,'archiviati;',caiPublic.pilot);
 
 const venues = readJson(join(DATA, 'venues.json')).venues;
-const routesFile = readJson(join(routeDataPath, 'routes.json'));
-const featured = Array.isArray(routesFile) ? routesFile : routesFile.routes;
-// Il generatore SEO legge gli shard solo in build: nessun download aggiuntivo sul telefono.
-const routeIndex = new Map(featured.map((route) => [route.slug, route]));
-const manifestPath = join(routeDataPath, 'routes-manifest.json');
-if (existsSync(manifestPath)) {
-  const manifest = readJson(manifestPath);
-  for (const tile of manifest.tiles ?? []) {
-    for (const file of tile.files ?? []) {
-      if (!/^routes-tiles\/it_\d+_\d+_\d+\.json$/.test(file)) continue;
-      const shardPath = join(routeDataPath, file);
-      if (!existsSync(shardPath)) continue;
-      for (const route of readJson(shardPath).routes ?? []) routeIndex.set(route.slug, route);
-    }
-  }
-}
-const routes = [...routeIndex.values()].filter((route) => !['cycle', 'run'].includes(route.activity));
-
-// Selezione home già pronta nel pacchetto: niente 4.000 GPX scaricati all'apertura.
-// Preferire sentieri con rifugi realmente identificati, quote e segnavia.
-const picks = routes.filter((r) => r.coordinates?.length >= 2 && r.distanceM >= 1200 && r.distanceM <= 32000)
-  .sort((a,b) => {
-    const score = r => (r.stops?.filter(s=>s.kind==='rifugio').length || 0)*18
-      + (r.stops?.filter(s=>s.kind==='borgo').length || 0)*5
-      + (r.elevationAvailable!==false ? 5 : 0)
-      + (r.caiDifficulty ? 6 : 0)
-      + (r.trailRef ? 3 : 0)
-      + (r.photos?.length ? 3 : 0);
-    return score(b)-score(a) || a.slug.localeCompare(b.slug);
-  });
-const featuredRoutes = [];
-const gridCells = new Set();
-for (const r of picks) {
-  if (featuredRoutes.length >= 20) break;
-  const mid = r.coordinates[Math.floor(r.coordinates.length/2)];
-  const cell = Math.floor(mid[0]*5) + ':' + Math.floor(mid[1]*5);
-  if (gridCells.has(cell) && featuredRoutes.length < 10) continue;
-  gridCells.add(cell);
-  featuredRoutes.push(r);
-}
-mkdirSync(join(DIST,'data'),{recursive:true});
-writeFileSync(join(DIST,'data','featured-routes.json'),JSON.stringify({generatedAt:TODAY,routes:featuredRoutes}));
-
 const descriptions = existsSync(join(DATA, 'descriptions.json')) ? readJson(join(DATA, 'descriptions.json')).descriptions ?? {} : {};
 const index = readJson(join(DATA, 'peaks', 'index.json'));
 const peakPhotos = existsSync(join(DATA, 'peaks', 'photos.json')) ? readJson(join(DATA, 'peaks', 'photos.json')).photos ?? {} : {};
@@ -242,6 +200,81 @@ const ruralEvidencePath=join(DATA,'atlas','alpine-structure-evidence-v1.json');
 const alpinePlaces=applyRuralStructureEvidence(alpinePlacesBeforeRural,
   existsSync(ruralEvidencePath)?readJson(ruralEvidencePath):null);
 const alpinePlaceBySlug=new Map(alpinePlaces.map(p=>[p.slug,p]));
+// Nearby landmarks supply optional context for numbered routes in both the
+// static dossier and the app. Keep the raw name, ID, coordinates and catalog intact.
+const peakLandmarks = Object.keys(index.cells).filter(key=>/^(35|40|45)_(0|5|10|15)$/.test(key))
+  .flatMap(key=>readJson(join(DATA,'peaks',key+'.json')))
+  .filter(([id,,lat,lng,,,country,feature])=>Number.isSafeInteger(id) && Number.isFinite(lat) &&
+    Number.isFinite(lng) && country==='IT' && ['MT','PK'].includes(feature))
+  .map(([id,name,lat,lng])=>({id:'geonames:'+id,name,lat,lng,kind:'summit'}));
+const trailLandmarkIndex=indexTrailLandmarks([
+  ...alpinePlaces.filter(p=>p.osmUrl?.startsWith('https://www.openstreetmap.org/')||p.id)
+    .map(({id,slug,name,lat,lng,kind,osmUrl})=>({id:id||osmUrl||slug,name,lat,lng,kind})),
+  ...summits.map(e=>({id:'geonames:'+e.sourceIds.geonames,name:e.name,...e.geo.point,kind:'summit'})),
+  ...peakLandmarks,
+]);
+let trailLandmarkCount=0;
+function applyTrailLandmarks(rows) {
+  let changed=false;
+  for (const route of rows) {
+    // When CAI release isn't staged, leave the original public source strictly read-only.
+    if (!caiPublic) break;
+    const landmark=findTrailLandmark(route,trailLandmarkIndex);
+    if(!landmark) continue;
+    route.titleLandmark = landmark;
+    trailLandmarkCount++;
+    changed=true;
+  }
+  return changed;
+}
+const routesFile = readJson(join(routeDataPath, 'routes.json'));
+const featured = Array.isArray(routesFile) ? routesFile : routesFile.routes;
+if(applyTrailLandmarks(featured))writeFileSync(join(routeDataPath,'routes.json'),JSON.stringify(routesFile)+'\n');
+// Il generatore SEO legge gli shard solo in build: nessun download aggiuntivo sul telefono.
+const routeIndex = new Map(featured.map((route) => [route.slug, route]));
+const manifestPath = join(routeDataPath, 'routes-manifest.json');
+if (existsSync(manifestPath)) {
+  const manifest = readJson(manifestPath);
+  for (const tile of manifest.tiles ?? []) {
+    for (const file of tile.files ?? []) {
+      if (!/^routes-tiles\/it_\d+_\d+_\d+\.json$/.test(file)) continue;
+      const shardPath = join(routeDataPath, file);
+      if (!existsSync(shardPath)) continue;
+      const shard=readJson(shardPath);
+      if(applyTrailLandmarks(shard.routes??[]))writeFileSync(shardPath,JSON.stringify(shard)+'\n');
+      for (const route of shard.routes ?? []) routeIndex.set(route.slug, route);
+    }
+  }
+}
+if(caiPublic)console.log('Riferimenti geografici per titoli numerici:',trailLandmarkCount);
+const routes = [...routeIndex.values()].filter((route) => !['cycle', 'run'].includes(route.activity));
+
+// Selezione home già pronta nel pacchetto: niente 4.000 GPX scaricati all'apertura.
+// Preferire sentieri con rifugi realmente identificati, quote e segnavia.
+const picks = routes.filter((r) => r.coordinates?.length >= 2 && r.distanceM >= 1200 && r.distanceM <= 32000)
+  .sort((a,b) => {
+    const score = r => (r.stops?.filter(s=>s.kind==='rifugio').length || 0)*18
+      + (r.stops?.filter(s=>s.kind==='borgo').length || 0)*5
+      + (r.elevationAvailable!==false ? 5 : 0)
+      + (r.caiDifficulty ? 6 : 0)
+      + (r.trailRef ? 3 : 0)
+      + (r.photos?.length ? 3 : 0);
+    return score(b)-score(a) || a.slug.localeCompare(b.slug);
+  });
+const featuredRoutes = [];
+const gridCells = new Set();
+for (const r of picks) {
+  if (featuredRoutes.length >= 20) break;
+  const mid = r.coordinates[Math.floor(r.coordinates.length/2)];
+  const cell = Math.floor(mid[0]*5) + ':' + Math.floor(mid[1]*5);
+  if (gridCells.has(cell) && featuredRoutes.length < 10) continue;
+  gridCells.add(cell);
+  featuredRoutes.push(r);
+}
+mkdirSync(join(DIST,'data'),{recursive:true});
+writeFileSync(join(DIST,'data','featured-routes.json'),JSON.stringify({generatedAt:TODAY,routes:featuredRoutes}));
+
+
 // Comuni G2, dataset semantico distinto dagli OSM borghi.
 const municipalityReleasePath=join(DATA,'atlas','municipalities-v1.json');
 const municipalityRelease=existsSync(municipalityReleasePath)?readJson(municipalityReleasePath):null;
@@ -1073,6 +1106,8 @@ function trailName(route) {
   const area=trailArea(route);
   const stops=routeDestinationNames(route);
   const destination=stops.length?stops.join(' · '):area;
+  const numbered=numberedTrailTitle(route);
+  if(numbered)return numbered;
   if(/^sentiero si$/i.test(s))return 'Sentiero Italia · '+destination;
   if(/^sentiero\s+\d+[a-z]?$/i.test(s))return s+' · '+destination;
   if(!s||/^route\s*\d+$/i.test(s))return (route.activity==='ferrata'?'Via ferrata':'Escursione')+' · '+destination;

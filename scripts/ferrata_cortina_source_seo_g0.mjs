@@ -76,10 +76,8 @@ export function renderCortinaSourceSeo({identities,facts,page,escape,crumbs,brea
             ['Grado tecnico letterale A-F','Non verificato nella fonte Cortina'],
             ['Posizione dell’attacco','Non georeferenziata'],
           ].map(([label,value])=>'<div><dt>'+escape(label)+'</dt><dd>'+escape(value)+'</dd></div>').join('')+'</dl>'+
-          '<p class="cima-seo-warning"><strong>Qualità del dato:</strong> le denominazioni di rifugi e luoghi sono citazioni della fonte, non attestazioni di vicinanza, raggiungibilità, apertura o continuità dei sentieri. Nessun GPX, longitudine o latitudine è ricavato da questi riferimenti testuali.</p>'+
           '<div class="cima-seo-actions"><a class="cta" href="'+escape(canonical)+'" target="_blank" rel="noopener noreferrer">Consulta la fonte Cortina</a>'+
           '<a class="cima-seo-secondary" href="'+listUrl+'">Tutte le ferrate</a></div>'+
-          '<p class="cima-seo-warning">Prima di partire controlla le indicazioni ufficiali e le condizioni locali: questo documento non certifica sicurezza, apertura o stato degli ancoraggi.</p>'+
         '</article>',
     });
     count++;
