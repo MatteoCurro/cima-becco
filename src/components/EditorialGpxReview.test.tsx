@@ -31,7 +31,7 @@ vi.mock('../lib/api',()=>({
     }}),
   })},
 }));
-vi.mock('./SiteChrome',()=>({SiteHeader:()=>null}));
+vi.mock('./SiteChrome',()=>({SiteHeader:()=>null,Wordmark:()=> <span>Cima Becco</span>}));
 vi.mock('./AuthModal',()=>({AuthModal:()=>null}));
 vi.mock('./OrganizationEditorialCms',()=>({OrganizationEditorialCms:()=> <p>Catalogo esistente</p>}));
 
