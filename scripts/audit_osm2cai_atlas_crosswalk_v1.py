@@ -58,12 +58,18 @@ def title(properties):
     code=plain(properties.get("ref"))
     code=code if code and re.fullmatch(REF,code,re.I) else None
     if name and not is_generic(name) and not re.match(r"SIM_",name,re.I):
-        if not re.match(r"^"+REF+r"\s*[-–·:]",name,re.I):
+        prefixed=re.match(r"^"+REF+r"\s*[-–·:]\s*(.+)$",name,re.I)
+        if not prefixed:
             return name,"nome CAI"
-        if not start or not end:
-            return None,None
+        # Preserve a real title imported with a code prefix, not a join of raw endpoint strings.
+        clean=prefixed[1].strip()
+        if clean and re.match(r"^(?:sentiero|via|cammino|anello|traversata|alta via)\s+\D",clean,re.I):
+            return clean,"nome CAI"
     if start and end and start.casefold()!=end.casefold():
         return f"Da {start} a {end}"+(f" · {code}" if code else ""),"estremi CAI"
+    if code and bool(start)!=bool(end):
+        # A known waypoint is useful; do not make a journey or inferred access out of one label.
+        return f"{start or end} · Sentiero {code}","toponimo CAI"
     return None,None
 
 def match_source(route):
