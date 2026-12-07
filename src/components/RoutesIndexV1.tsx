@@ -35,6 +35,7 @@ export type RoutesIndexV1Props={
   viewStatus:RouteViewportResult['status']|'loading'|'moved'|'map-unavailable';
   onSearchView:()=>void;
   mapDense:boolean;
+  showingPreviousSearch:boolean;
   pending:boolean;
   expanded:boolean;
 };
@@ -96,14 +97,14 @@ function NationalCaiDirectory() {
 
 export function RoutesIndexV1({
   routes,bounds,ranking=null,savedOnly=false,selectedSlug,
-  filters,map,mapStatus,sidebarPanel,headingActions,areaPanel,onSelect,onHover,onImport,viewStatus,mapDense,onSearchView,pending,expanded,
+  filters,map,mapStatus,sidebarPanel,headingActions,areaPanel,onSelect,onHover,onImport,viewStatus,mapDense,showingPreviousSearch,onSearchView,pending,expanded,
 }:RoutesIndexV1Props) {
   const [limit,setLimit]=useState(18);
   const rows=routes;
   const mapNotice = viewStatus==='map-unavailable' ? 'La ricerca sulla mappa non è disponibile in questo browser. Puoi usare il catalogo CAI e le raccolte dell’elenco.'
-    : viewStatus==='zoom' || mapDense ? 'Ingrandisci la mappa per vedere i sentieri di questa zona.'
-    : viewStatus==='moved' ? 'La mappa si è spostata. Cerca di nuovo in questa zona.'
-    : viewStatus==='loading' ? 'Aggiorno i sentieri di questa zona…'
+    : viewStatus==='zoom' || (mapDense&&!showingPreviousSearch) ? 'Ingrandisci la mappa per vedere i sentieri di questa zona.'
+    : viewStatus==='moved' ? 'La mappa si è spostata. Premi «Ripeti la ricerca qui» per aggiornare i risultati.'
+    : viewStatus==='loading' ? (showingPreviousSearch ? 'Cerco nella nuova zona. Intanto restano visibili i risultati precedenti.' : 'Aggiorno i sentieri di questa zona…')
     : viewStatus==='not-covered' ? 'La copertura della mappa per questa zona non è completa.'
     : viewStatus==='partial' || viewStatus==='unavailable' ? 'Alcuni dati della zona non sono disponibili. Riprova tra poco.' : null;
   useEffect(()=>setLimit(18),[bounds,ranking,savedOnly]);
@@ -123,7 +124,7 @@ export function RoutesIndexV1({
         {mapStatus}
         {!areaPanel&&(viewStatus==='moved'||viewStatus==='partial'||viewStatus==='unavailable')&&<button type="button"
           className="cbv1-route__map-search btn btn-light" onClick={onSearchView}>Ripeti la ricerca qui</button>}
-        {!areaPanel&&(viewStatus==='zoom'||mapDense)&&<p className="cbv1-route__map-search cbv1-route__map-zoom" role="status">
+        {!areaPanel&&(viewStatus==='zoom'||(mapDense&&!showingPreviousSearch))&&<p className="cbv1-route__map-search cbv1-route__map-zoom" role="status">
           Ingrandisci la mappa per vedere i sentieri.</p>}
       </div>
     </div>}
@@ -144,20 +145,22 @@ export function RoutesIndexV1({
       emptyMessage={viewStatus==='map-unavailable' ? '' : mapNotice ? (viewStatus==='zoom' ? 'Scegli una zona più piccola.' : 'Nessun altro risultato da mostrare per ora.') : pending ? 'Caricamento dei percorsi documentati…' :
         savedOnly?'Nessun percorso salvato. Usa il segnalibro di una scheda per ritrovarla.':
         'Nessun percorso visibile corrisponde ai filtri in questa zona.'}
-      resultLabel={()=>viewStatus==='zoom'||viewStatus==='loading'||viewStatus==='moved'||viewStatus==='map-unavailable' ? '' : `${rows.length.toLocaleString('it-IT')} ${rows.length===1?'percorso':'percorsi'}${ranking?' selezionati':savedOnly?' salvati':' nell’inquadratura'}`}
+      resultLabel={()=>!rows.length&&(viewStatus==='zoom'||viewStatus==='loading'||viewStatus==='moved'||viewStatus==='map-unavailable') ? '' : `${rows.length.toLocaleString('it-IT')} ${rows.length===1?'percorso':'percorsi'}${ranking?' selezionati':savedOnly?' salvati':showingPreviousSearch?' dell’ultima ricerca':' nella zona cercata'}`}
       renderRow={route=>{
         const category=routePresentationCategory(route);
         const area=trailArea(route);
-        const facts=[
-          Number.isFinite(route.distanceM)&&route.distanceM>0?
-            (route.distanceM/1000).toLocaleString('it-IT',{maximumFractionDigits:1})+' km':null,
-          route.elevationAvailable!==false&&Number.isFinite(route.gainM)?
-            '+'+Math.round(route.gainM).toLocaleString('it-IT')+' m':null,
-          route.distanceM>0?formatEstimate(routeEstimateS(route))+' indicativi':null,
-          route.caiDifficulty?'CAI '+route.caiDifficulty+' (fonte)':null,
-          route.trailRef?'Segnavia '+route.trailRef:null,
-          route.caiTrailNumber&&!route.trailRef?'CAI '+route.caiTrailNumber:null,
-        ].filter(Boolean).join(' · ');
+        const metrics: {label:string;value:string}[]=[];
+        const hasDistance=Number.isFinite(route.distanceM)&&route.distanceM>0;
+        if(hasDistance) metrics.push({ label:'Distanza',value:(route.distanceM/1000).toLocaleString('it-IT',{maximumFractionDigits:1})+' km' });
+        if(route.elevationAvailable!==false&&Number.isFinite(route.gainM)) metrics.push({
+          label:route.elevationSource==='dem'||route.elevationSource==='terrain'?'Dislivello + stimato':'Dislivello +',
+          value:Math.round(route.gainM).toLocaleString('it-IT')+' m',
+        });
+        if(hasDistance) metrics.push({ label:'Tempo indicativo',value:formatEstimate(routeEstimateS(route)).replace(/^~/,'') });
+        if(route.caiDifficulty) metrics.push({ label:'Grado CAI',value:route.caiDifficulty });
+        const signpost=route.trailRef||route.caiTrailNumber;
+        if(signpost) metrics.push({ label:'Segnavia',value:signpost });
+        if(route.loop) metrics.push({label:'Tipo di percorso',value:'Anello'});
         const canLink=route.source==='curated';
         return <div className="cbv1-route__row">
           <IndexResultRow
@@ -168,15 +171,14 @@ export function RoutesIndexV1({
             eyebrow={category.label.toLocaleUpperCase('it-IT')+
               (category.evidence==='inferred'?' · CLASSIFICAZIONE DA VERIFICARE':'')+
               (route.source==='community'?' · COMMUNITY':route.source==='local'?' · SUL DISPOSITIVO':' · GPX')}
-            summary={[area,route.loop?'Anello':'Andata',
-              category.evidence==='unverified'&&!route.caiDifficulty?'Grado tecnico non attribuito':null].filter(Boolean).join(' · ')}
-            facts={facts}
+            summary={area}
+            metrics={metrics}
             media={route.coordinates.length>1?<RouteThumb route={route} animate={false} indexPreview/>:undefined}
             highlighted={route.slug===selectedSlug}
             onHighlight={active=>onHover(active?route.slug:null)}
           />
           <div className="cbv1-route__row-tools">
-            <RouteBookmarkButton route={route} variant="card"/>
+            <RouteBookmarkButton route={route} variant="index"/>
             {route.coordinates.length>1&&<button type="button" className="cbv1-route__download"
               aria-label={'Scarica GPX: '+trailTitle(route)} onClick={()=>downloadRoute(route)}>GPX</button>}
           </div>

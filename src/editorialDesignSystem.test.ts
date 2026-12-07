@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { compileString } from 'sass';
-import theme from './cimabecco-v1/theme/theme.scss?raw';
-import account from './cimabecco-v1/theme/_catalog-presentation.scss?raw';
-import workspace from './cimabecco-v1/theme/_editorial-workspace.scss?raw';
-import tokens from './cimabecco-v1/theme/_tokens.scss?raw';
+import { readFileSync, existsSync } from 'node:fs';
+
+const source = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
+const theme = source('./cimabecco-v1/theme/theme.scss');
+const account = source('./cimabecco-v1/theme/_catalog-presentation.scss');
+const workspace = source('./cimabecco-v1/theme/_editorial-workspace.scss');
+const tokens = source('./cimabecco-v1/theme/_tokens.scss');
 
 function color(name: string) {
   const match = tokens.match(new RegExp('--' + name + ':\\s*#([0-9a-f]{3}|[0-9a-f]{6});', 'i'));
@@ -31,9 +34,9 @@ describe('editorial design system ownership', () => {
   });
   it('loads one workspace stylesheet from the shared theme', () => {
     expect(theme.match(/@use "editorial-workspace";/g)).toHaveLength(1);
-    const files = Object.keys(import.meta.glob('./components/*.css'));
+    
     for (const name of ['editorialAdmin', 'editorialAdminConsole', 'editorialAdminOverview', 'editorialWorkspaceShell', 'MyContentAccount']) {
-      expect(files).not.toContain('./components/' + name + '.css');
+      expect(existsSync(new URL('./components/' + name + '.css', import.meta.url))).toBe(false);
     }
     const result = compileString(workspace);
     expect(result.css).toContain('.cb-admin-dashboard');
