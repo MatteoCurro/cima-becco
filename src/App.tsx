@@ -650,7 +650,7 @@ function MapApp() {
     [dataset, currentTiles, communityRoutes, localRoutes, pinnedRoute],
   );
   useEffect(() => {
-    if (!routeSearchBounds || routeSearchBounds !== viewport || mode !== 'routes' || pilotActive || isRouteDetail) return;
+    if (routeMapUnavailable || !routeSearchBounds || routeSearchBounds !== viewport || mode !== 'routes' || pilotActive || isRouteDetail) return;
     const view = routeSearchBounds;
     const request = new AbortController();
     const timer = window.setTimeout(() => {
@@ -661,7 +661,7 @@ function MapApp() {
       });
     }, 140);
     return () => { window.clearTimeout(timer); request.abort(); };
-  }, [viewport, routeSearchBounds, routeSearchAttempt, mode, pilotActive, isRouteDetail]);
+  }, [viewport, routeSearchBounds, routeSearchAttempt, mode, pilotActive, isRouteDetail, routeMapUnavailable]);
   const routeBookmarks = useRouteBookmarks();
   const filteredRoutes = useMemo(() => filterRoutes(allRoutes, routeFilters, routeBookmarks), [allRoutes, routeFilters, routeBookmarks]);
   const selectedRoute = selectedRouteSlug ? allRoutes.find((route) => route.slug === selectedRouteSlug) ?? null : null;
@@ -1153,7 +1153,7 @@ function MapApp() {
     setRouteSearchBounds(viewport);
     setRouteSearchAttempt(n => n + 1);
   };
-  const localCatalogue = useMemo(() => viewStatus !== 'zoom' && scopedView && viewport
+  const localCatalogue = useMemo(() => viewStatus !== 'zoom' && viewStatus !== 'map-unavailable' && scopedView && viewport
     ? routesInVisibleArea(allRoutes, viewport) : NO_AREA_ROUTES,
   [allRoutes, viewStatus, scopedView, viewport]);
   const localBrowseRoutes = useMemo(() => {
