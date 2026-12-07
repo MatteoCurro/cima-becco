@@ -2568,24 +2568,7 @@
 /* ===== Account area v2: avatar menu, profile, settings ===================
    Account aliases (--ac-*) resolve to the canonical Cima Becco tokens;
    only semantic error/success states retain distinct colors. */
-:root {
-  --ac-brand: var(--cbv1-green);
-  --ac-brand-ink: var(--cbv1-green-soft);
-  --ac-brand-tint: var(--soft);
-  --ac-ink: var(--cbv1-text);
-  --ac-ink-2: var(--cbv1-green-soft);
-  --ac-ink-3: var(--cbv1-green-soft);
-  --ac-page: var(--paper);
-  --ac-surface: var(--cbv1-surface);
-  --ac-row: var(--cbv1-surface);
-  --ac-row-hover: var(--soft);
-  --ac-soft: var(--soft);
-  --ac-line: var(--cbv1-line);
-  --ac-danger: #a3242f;
-  --ac-danger-bg: #fbeaea;
-  --ac-success: #2f6b47;
-  --ac-shadow: 0 4px 18px rgb(31 26 23 / 6%);
-}
+/* Account colors are declared in _tokens.scss. */
 
 html:has(.ac) {
   scroll-padding-top: 88px;
