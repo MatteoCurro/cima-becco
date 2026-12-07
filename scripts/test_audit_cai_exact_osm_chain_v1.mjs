@@ -1,7 +1,7 @@
 
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {proveCaiOsmChain as prove} from './audit_cai_exact_osm_chain_v1.mjs';
+import {proveCaiOsmChain as prove,sameCaiAndOsmEdges} from './audit_cai_exact_osm_chain_v1.mjs';
 const n=(id,x=id,y=0)=>({id,type:'node',lon:x,lat:y});
 const w=(id,nodes)=>({id,type:'way',nodes});
 const rel=(...refs)=>({id:42,type:'relation',tags:{type:'route',route:'hiking'},members:refs.map(ref=>({type:'way',ref,role:''}))});
@@ -16,4 +16,11 @@ test('repeated or branched members are held',()=>{
 test('unknown side itinerary role is not silently discarded',()=>{
   const r=rel(1,2,3);r.members[1].role='alternative';
   assert.equal(prove([...e,r],42).reason,'unhandled-member-role');
+});
+
+test('proves complete CAI equivalence edge-for-edge, ignoring only direction and elevation',()=>{
+  const a=[0,0],b=[1,1],c=[2,2];
+  assert.equal(sameCaiAndOsmEdges([[b,[0,0,180]],[c,b]],[a,b,c]),true);
+  assert.equal(sameCaiAndOsmEdges([[a,c],[c,b]],[a,b,c]),false);
+  assert.equal(sameCaiAndOsmEdges([[a,b],[a,b],[b,c]],[a,b,c]),false);
 });
