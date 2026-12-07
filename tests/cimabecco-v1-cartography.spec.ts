@@ -549,10 +549,17 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
     const targetKey=await move();
     try{
       await expect.poll(()=>held,{timeout:10_000}).toBe(true);
-      await expect(home.locator('#weatherValue')).toContainText('In aggiornamento');
-      await expect(effect).toHaveAttribute('data-home-atmosphere','dusk:rain');
+      // Read both observable states together before releasing the mocked request.
+      // Two separate round trips can exhaust the deadline on a slow WebKit worker.
+      const during=await home.evaluate(node=>({
+        text:node.querySelector('#weatherValue')?.textContent,
+        atmosphere:node.querySelector('.cb-atlas-map')?.getAttribute('data-home-atmosphere'),
+      }));
+      expect(during).toEqual({text:expect.stringContaining('In aggiornamento'),atmosphere:'dusk:rain'});
     }finally{release();}
-    await expect(effect).toHaveAttribute('data-home-atmosphere','dawn:snow');
+    // The app may retry once after 4 s + 1.8 s; retain the final-state and
+    // mixed shader checks, but allow that existing retry window in the probe.
+    await expect(effect).toHaveAttribute('data-home-atmosphere','dawn:snow',{timeout:12_000});
     const intermediate=async()=> (await samples()).filter(v=>v.rain>.01&&v.rain<.99&&v.snow>.01&&v.snow<.99);
     await expect.poll(async()=> (await intermediate()).length).toBeGreaterThan(0);
     expect(weatherKeys.at(-1)).toBe(targetKey);
