@@ -11,7 +11,7 @@ const intId=v=>typeof v==='string'&&POS.test(v);
 const reverse=a=>a.slice().reverse();
 const xy=p=>p.join(',');
 function eligible(r){
- if(!r||!intId(r.relationId)||!SLUG.test(r.slug)||!['hike','foot'].includes(r.discipline)||
+ if(!r||!intId(r.relationId)||typeof r.slug!=='string'||!SLUG.test(r.slug)||!['hike','foot'].includes(r.discipline)||
    r.source!==root('relation',r.relationId)||r.licence!==TAG||
    r.status!=='candidate-permitted'||r.topologyProof!=='osm-node-chain-verified'||
    !['forward','both'].includes(r.allowedDirection)||!Array.isArray(r.points)||r.points.length<2)return false;
@@ -21,7 +21,7 @@ function eligible(r){
 }
 function startOk(s,p){
  if(!s||s.nodeId!==p.nodeId||s.kind!=='documented-trailhead'||
-   !Array.isArray(s.xy)||xy(s.xy)!==xy(p.xy)||typeof s.label!=='string'||
+   !Array.isArray(s.xy)||s.xy.length!==2||!s.xy.every(Number.isFinite)||xy(s.xy)!==xy(p.xy)||typeof s.label!=='string'||
    !s.label.trim()||s.label.length>120||/[<>\r\n]/.test(s.label))return false;
  try{const u=new URL(s.source);return u.protocol==='https:'&&Boolean(u.hostname)&&!u.username&&!u.password;}catch{return false;}
 }
@@ -31,7 +31,14 @@ function compose(a,b,start){
  // Reject a repeated intermediate junction, duplicate geometric vertex or any common path.
  // This also catches the same route imported twice under different relation IDs.
  const ids=all.slice(0,-1).map(p=>p.nodeId), coords=all.slice(0,-1).map(p=>xy(p.xy));
- return all.length>=4&&new Set(ids).size===ids.length&&new Set(coords).size===coords.length&&startOk(start,all[0])?all:null;
+ const [lng,lat]=all[0].xy;
+ let area2=0;
+ for(let i=1;i<all.length;i++){
+  const [x,y]=all[i-1].xy,[u,v]=all[i].xy;
+  area2+=(x-lng)*(v-lat)-(u-lng)*(y-lat);
+ }
+ // Reject a subdivided return along the identical straight line even when IDs differ.
+ return Math.abs(area2)>1e-12&&all.length>=4&&new Set(ids).size===ids.length&&new Set(coords).size===coords.length&&startOk(start,all[0])?all:null;
 }
 export function generateProposedLoops(data){
  if(!data||data.version!==1||typeof data.snapshot!=='string'||!data.snapshot.trim()||
