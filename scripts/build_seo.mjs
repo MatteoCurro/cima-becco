@@ -462,6 +462,7 @@ const APP_ASSETS=[
   ...(APP_SHELL.match(/<link\b[^>]*\brel=["']stylesheet["'][^>]*>/gi)||[])
 ].filter(tag=>/\b(?:src|href)=["']\/(?:[^"']*\/)?assets\//.test(tag)).join('\n');
 const MARK = '<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="25" fill="#143d2f"/><path d="M18 18 Q18 54 42 57 L51 31 L68 55 Q96 50 99 19" fill="none" stroke="#ff2677" stroke-width="13" stroke-linecap="square"/><path d="M30 66 L54 42 L78 62 L69 90 L39 90Z" fill="#e4ffbe"/><path d="M77 63 L108 73 L74 79Z" fill="#ff2677"/><circle cx="57" cy="65" r="3.7" fill="#143d2f"/></svg>';const pages = [];
+const editorialAdminEnabled=process.env.VITE_EDITORIAL_ADMIN_ENABLED==='true';
 const editorialCatalog=new Map();
 
 const SEO_ARROW='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-.16em"><path d="M5 19 19 5M8 5h11v11"/></svg>';
@@ -583,7 +584,6 @@ ${routesHere.length ? `<h2>GPX routes here</h2><ul class="list">${routesHere.map
 }
 
 // Gym pilots have working direct Pages routes, but stay out of sitemaps until editorial review.
-const editorialAdminEnabled=process.env.VITE_EDITORIAL_ADMIN_ENABLED==='true';
 writeClimbingGymPages({file:join(DATA,'atlas','climbing-gyms-v1.json'),site:SITE,page,escape,crumbs,dynamicGallery:editorialAdminEnabled});
 
 // Render CAI organizations after page() is defined.
@@ -737,7 +737,7 @@ const privateAdminAssets=editorialAdminEnabled&&existsSync(join(DIST,'assets'))
 const privateManageAssets=dossierManagementEnabled&&existsSync(join(DIST,'assets'))
   ? readdirSync(join(DIST,'assets')).filter(f=>/^DossierManagementPage-[\w-]+\.(?:js|css)$/.test(f)).length : 0;
 const reserved = countFiles(DIST) - privateAdminAssets - privateManageAssets + Object.keys(index.byCountry).length + routes.length +
-  alpinePlaces.length + refugeAliases + trekProjects.length + summits.length * 2 + naturalPasses.length + naturalLakes.length + 17 + (editorialAdminEnabled?1:0);
+  alpinePlaces.length + refugeAliases + trekProjects.length + summits.length * 2 + naturalPasses.length + naturalLakes.length + 17;
 const room = Math.max(0, MAX_FILES - reserved);
 const score = (spec) => (spec.routesHere.length ? 4 : 0) + (spec.photo ? 2 : 0) + (spec.text ? 1 : 0);
 placeSpecs.sort((a, b) => score(b) - score(a) || (b.heightM ?? 0) - (a.heightM ?? 0));

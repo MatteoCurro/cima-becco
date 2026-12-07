@@ -47,7 +47,8 @@ export function AccountPage() {
                   </details>}
               </div>}
               {content==='assignments'&&<section className="ac-card cb-my-content__body">
-                  <MyContentAssignments key={user.id} accountId={user.id} />
+                  <h2 className="ac-h2">Schede assegnate</h2>
+                  <MyContentAssignments key={user.id} accountId={user.id} heading={false} />
                 </section>}
               {content==='contributions'&&<section className="cb-personal-main">
                 <ClimbingContributionHistory key={user.id} userId={user.id}/>

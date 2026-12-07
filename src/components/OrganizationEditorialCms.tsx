@@ -47,7 +47,7 @@ export function OrganizationEditorialCms({workspaceNav=false,catalogKind,onSelec
   function navigate(target?:Target) {
     const scope=target?{kind:target.kind,atlasId:target.atlas_id}:undefined;
     const previous=readPublicCatalogQuery(window.location.search);
-    if(!scope&&catalogKind){window.location.assign(publicCatalogHref(kind,previous.term,previous.page));return;}
+    if(!scope&&new URLSearchParams(window.location.search).has('pagina')){window.location.assign(publicCatalogHref(kind,previous.term,previous.page));return;}
     const href=editorialAdminHref(scope);
     const url=new URL(href,window.location.origin);
     if(url.pathname!==window.location.pathname||url.search!==window.location.search)
