@@ -1,3 +1,4 @@
+import { findTitlePilotStage } from '../lib/trailStageTitlePilot';
 import { AtlasIcon } from './AtlasIcon';
 import { useEffect, useMemo, useState } from 'react';
 import { AtlasShell, IndexResultRow, IndexTemplate, V1Brand, V1Categories, V1FloatingNavigation } from '../cimabecco-v1';
@@ -30,20 +31,24 @@ export function TrekkingIndexV1({
   const [preview,setPreview]=useState<{project:TrekProject;stage:TrekSourceStage}|null>(null);
   const [previewRoutes,setPreviewRoutes]=useState<Route[]>([]);
   const [loadingPreview,setLoadingPreview]=useState(false);
+  const stageHit=useMemo(()=>{
+    const project=projects.find(item=>item.slug==='sentiero-italia');
+    return project?findTitlePilotStage(project.slug,project.documentedStages,query):undefined;
+  },[projects,query]);
   const rows=useMemo(()=>{
     const q=query.trim().toLocaleLowerCase('it-IT');
     return projects.filter(project=>{
       if(filter==='source-stages'&&!(project.documentedStages?.length))return false;
       if(filter==='with-gpx'&&!stageOptions(project)
         .some(stage=>Boolean(stage.geometryPath)))return false;
-      return !q||[project.title,project.region,project.slogan,
+      return !q||(stageHit&&project.slug==='sentiero-italia')||[project.title,project.region,project.slogan,
         project.description,project.source?.provider].filter(Boolean)
         .join(' ').toLocaleLowerCase('it-IT').includes(q);
     }).sort((a,b)=>sort==='stages'?
       (b.documentedStages?.length||0)-(a.documentedStages?.length||0)||
         a.title.localeCompare(b.title,'it'):
       a.title.localeCompare(b.title,'it'));
-  },[projects,query,filter,sort]);
+  },[projects,query,filter,sort,stageHit]);
 
   // Load ONE documented stage at a time; the cached source loader validates
   // its JSON path and never creates inferred lines across missing stages.
@@ -187,6 +192,8 @@ export function TrekkingIndexV1({
             summary={project.editorial?.overview||project.description}
             facts={facts}
           />
+          {stageHit&&project.slug==='sentiero-italia'&&<a className="cbv1-trek__detail-link"
+            href={stageHref(project,stageHit)} data-trail-title-result="true">{stageHit.title} · {stageHit.sourceStageId}</a>}
           {gpx&&<button type="button" className="cbv1-trek__preview"
             onClick={()=>setPreview({project,stage:gpx})}
             aria-label={'Mostra sulla mappa la traccia documentata della tappa '+gpx.number+' di '+project.title}>
