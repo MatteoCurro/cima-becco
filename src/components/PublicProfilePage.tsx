@@ -94,7 +94,7 @@ function PublicProfileView({username}: {username: string | null}) {
           saved=slugs.map((slug, index)=>{
             const route=communityBySlug.get(slug);
             if (isAtlas(slug)) return {
-              id:slug, name:caiNames?.get(slug) ?? ('Percorso salvato '+(index+1)), href:routeLink(slug),
+              id:slug, name:publicTitles.get(slug) ?? ('Percorso salvato '+(index+1)), href:routeLink(slug),
               detail:'Apri la scheda del sentiero',
             };
             if (route) return {
