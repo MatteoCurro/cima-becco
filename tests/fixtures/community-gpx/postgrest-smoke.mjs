@@ -80,4 +80,18 @@ const [revoked]=ok(await rpc('cima_gpx_set_visibility','owner',{...detail,p_shar
 assert.equal(revoked.public_id,null);
 assert.deepEqual(ok(await visible(),'Projection after revocation'),[]);
 assert.equal(ok(await read('owner'),'Private history after revocation').length,2);
-console.log('PASS PostgREST HTTP: confirmed-only submit, owner-only history, private approval, moderator review, explicit projection, stale conflict and immediate revocation.');
+
+// A clean track with explicit consent must not require a reviewer.
+const ordinary=[[[11.45,46.45],[11.451,46.451],[11.452,46.452],[11.453,46.453]]];
+const [automatic]=ok(await submit('owner','Ordinary shared GPX',ordinary,true),'Ordinary consensual submit');
+assert.equal(automatic.status,'approved');
+assert.deepEqual(automatic.review_reasons,[]);
+assert.ok(automatic.public_id);
+assert.deepEqual(ok(await visible(),'Immediate community-only publication'),[
+  {id:automatic.public_id,label:'Traccia community, non itinerario ufficiale',is_indexable:false}
+]);
+assert.ok(!ok(await read('other'),'Ordinary submission remains owner scoped').some(row=>row.id===automatic.id));
+await rpc('cima_gpx_set_visibility','owner',{p_submission_id:automatic.id,p_share_publicly:false}).then(r=>ok(r,'Revoke ordinary public copy'));
+assert.deepEqual(ok(await visible(),'Ordinary public copy revoked'),[]);
+assert.ok(ok(await read('owner'),'Private copy retained').some(row=>row.id===automatic.id&&row.public_id===null));
+console.log('PASS PostgREST HTTP: confirmed accounts, isolation, normal automatic approval, explicit projection, anomaly review and immediate revocation.');
