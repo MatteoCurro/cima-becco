@@ -3,7 +3,6 @@ import {AtlasIcon} from './AtlasIcon';
 import {MenuIcon} from './icons';
 import {Wordmark} from './SiteChrome';
 import type {EditorialWorkspaceNav} from './EditorialWorkspaceShell';
-import './editorialAdminConsole.css';
 
 export type ConsoleLink=EditorialWorkspaceNav&{id:'overview'|'claims'|'assignments'|'content'|'media'};
 const icons={overview:'target',claims:'anchor',assignments:'quickdraw',content:'mountain',media:'camera'} as const;

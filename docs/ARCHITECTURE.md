@@ -181,3 +181,11 @@ o regressioni: vanno sempre corretti prima di importare nuovi contenuti.
 Proprieta esclusiva: design.css non puo piu definire site-header,
 site-footer, wordmark o cb-explore-menu; la griglia 42/58 resta
 in cimaWorkspace.css. Le sezioni non modificano la larghezza dei main/aside.
+
+## Workspace editoriale V1 — iterazione 1/4
+
+`src/cimabecco-v1/theme/_editorial-workspace.scss`, caricato una sola volta da `theme.scss`, è il proprietario della presentazione della console, panoramica, catalogo, shell condivisa e navigazione I miei contenuti. Le palette account sono alias dei token esistenti in `_tokens.scss`, non una seconda palette. Rosa: accento per selezione/identità, non superficie o CTA ordinaria. Verde scuro per azioni primarie, superfici chiare, stati di errore semantici distinti.
+
+I componenti React restano view; route e funzioni di lettura/scrittura restano in `src/lib`, le autorizzazioni server-side sono invarianti. Nessuna nuova voce di navigazione senza funzionalità reale, nessun contatore inventato. I componenti specifici di media, bacheche e moduli account mantengono le proprie responsabilità di layout: il loro consolidamento funzionale appartiene alle iterazioni successive. Non reintrodurre i cinque CSS sostituiti.
+
+Accettazione: apertura della console come anonimo e come admin autorizzato, Panoramica → Riscatti/Incarichi/Contenuti/Media, gestione assegnata e Il mio Becco; controllare desktop/mobile, focus tastiera, contrasto di CTA e campi, nessuna perdita di stato o modifica di permessi. I test su account reale e il deploy sono distinti dal commit.

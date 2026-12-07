@@ -5,7 +5,6 @@ import {readMyAssignments,type MyAssignmentsLoad,type MyAssignmentsPage} from '.
 import {ClimbingContributionHistory} from './ClimbingContributionHistory';
 import {EditorialWorkspaceShell} from './EditorialWorkspaceShell';
 import {SiteHeader} from './SiteChrome';
-import './MyContentAccount.css';
 
 const BASE=import.meta.env.BASE_URL;
 const ASSIGNMENTS='#account/assegnazioni';
