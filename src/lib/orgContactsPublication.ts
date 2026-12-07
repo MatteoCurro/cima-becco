@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { SUPABASE_CONFIGURED, supabase } from './api';
-import type { OrganizationKind, Target } from './editorialCms';
+import type { EditorialContent, OrganizationKind, Target } from './editorialCms';
 import type { PublicationAction } from './descriptionPublication';
 
 export const ORG_CONTACTS_ENABLED = import.meta.env.VITE_EDITORIAL_ORG_CONTACTS_ENABLED === 'true' &&
@@ -17,6 +17,12 @@ export function readContacts(value: unknown): Contacts | null {
   if (contact_phone !== null && (typeof contact_phone !== 'string' || contact_phone.length > 40 ||
       !/^\+?[\d ().-]+$/.test(contact_phone) || !/^\d{5,20}$/.test(contact_phone.replace(/\D/g, '')))) return null;
   return {website_url, contact_phone};
+}
+export function prepareOrgContactDraft(draft: EditorialContent, saved: EditorialContent): EditorialContent {
+  if (!(['website_url', 'contact_phone'] as const).some(key => (draft[key] ?? '') !== (saved[key] ?? ''))) return draft;
+  const valid = readContacts({website_url: draft.website_url?.trim() || null, contact_phone: draft.contact_phone?.trim() || null});
+  if (!valid) throw new Error('Usa un indirizzo HTTPS valido e un telefono istituzionale con almeno 5 cifre.');
+  return {...draft, ...valid};
 }
 function readState(result: {data: unknown; error: {code?: string} | null}): ContactsPublication {
   if (result.error?.code === 'PT409') throw new Error('La pubblicazione o la revisione è cambiata. Riapri la scheda prima di riprovare.');

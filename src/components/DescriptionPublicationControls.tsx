@@ -5,7 +5,9 @@ import { changeDescriptionPublication, getDescriptionPublication, type Publicati
 
 import { changeContactsPublication, getContactsPublication, readContacts, type ContactsPublication } from '../lib/orgContactsPublication';
 
-export function DescriptionPublicationControls({target, entry, dirty, contacts=false}: {target: Target; entry: Entry | null; dirty: boolean; contacts?: boolean}) {
+export function DescriptionPublicationControls({target, entry, dirty, contacts=false, busy = false, onBusyChange}: {
+  target: Target; entry: Entry | null; dirty: boolean; contacts?: boolean; busy?: boolean; onBusyChange?: (busy: boolean) => void;
+}) {
   const shelter = !contacts && isShelterEditorialKind(target.kind);
   const heading = contacts ? 'Pubblicazione recapiti' : shelter ? 'Pubblicazione contenuto' : 'Pubblicazione descrizione';
   const [state, setState] = useState<PublicationState | ContactsPublication>();
@@ -28,9 +30,9 @@ export function DescriptionPublicationControls({target, entry, dirty, contacts=f
   const hasText = contacts ? Boolean(values?.website_url || values?.contact_phone) : Boolean(entry?.content.description?.trim() || (shelter && entry?.content.website_url?.trim()));
   const sameContacts = Boolean(contacts && state && 'contact_phone' in state && values &&
     values.website_url === state.website_url && values.contact_phone === state.contact_phone);
-  const canPublish = Boolean(state && entry && hasText && !dirty && !blocked && !pending &&
+  const canPublish = Boolean(state && entry && hasText && !dirty && !busy && !blocked && !pending &&
     !sameContacts && state.published_revision_id !== entry.revision_id);
-  const canWithdraw = Boolean(state?.published_revision_id && entry && !blocked && !pending);
+  const canWithdraw = Boolean(state?.published_revision_id && entry && !busy && !blocked && !pending);
 
   const confirmedTarget = Boolean(operation && operation.draft === entry?.revision_id &&
     operation.version === state?.publication_version &&
@@ -44,6 +46,7 @@ export function DescriptionPublicationControls({target, entry, dirty, contacts=f
     if (!operation || !confirmedTarget || inFlight.current) return;
     inFlight.current = true;
     setPending(true);
+    onBusyChange?.(true);
     setNotice('');
     try {
       const confirmed = await (contacts ? changeContactsPublication : changeDescriptionPublication)(target, operation.action, operation.draft, operation.version);
@@ -52,7 +55,7 @@ export function DescriptionPublicationControls({target, entry, dirty, contacts=f
     } catch (error) {
       setBlocked(true);
       setNotice(error instanceof Error ? error.message : 'Operazione non confermata. Riapri la scheda prima di riprovare.');
-    } finally { inFlight.current = false; setPending(false); setOperation(undefined); }
+    } finally { inFlight.current = false; setPending(false); setOperation(undefined); onBusyChange?.(false); }
   }
 
   return <section className="cb-editorial-publication" aria-label={heading}>

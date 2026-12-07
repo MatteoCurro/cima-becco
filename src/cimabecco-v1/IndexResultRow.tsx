@@ -1,6 +1,6 @@
 import { AtlasIcon } from '../components/AtlasIcon';
 import type { ReactNode } from 'react';
-import { ExternalLinkIcon } from '../components/icons';
+import { ChevronRightIcon, ExternalLinkIcon } from '../components/icons';
 
 /** Riga editoriale universale: falesie, sentieri, rifugi, CAI e futuri cataloghi. */
 export type IndexResultRowProps = {
@@ -15,32 +15,37 @@ export type IndexResultRowProps = {
   eyebrow: string;
   summary?: ReactNode;
   facts?: ReactNode;
+  metrics?: readonly {label:string;value:ReactNode}[];
   media?: ReactNode;
   mediaCaption?: string;
+  missingMediaLabel?: string;
   highlighted?: boolean;
   onHighlight?: (highlight: boolean) => void;
 };
 
 export function IndexResultRow({
-  href, onActivate, actionLabel, target, title, eyebrow, summary, facts, media, mediaCaption,
+  href, onActivate, actionLabel, target, title, eyebrow, summary, facts, metrics, media, mediaCaption, missingMediaLabel='Foto non disponibile',
   highlighted = false, onHighlight,
 }: IndexResultRowProps) {
   const body = <>
     <div className="cbv1-row__copy cb-grow">
       <small className="cbv1-row__eyebrow">{eyebrow}</small>
       <h2 className="cbv1-row__title">{title}</h2>
-      {summary && <p className="cbv1-row__summary">{summary}</p>}
+      {!!metrics?.length && <dl className="cbv1-row__metrics" aria-label="Dati principali">{metrics.map(({label,value})=><div key={label}>
+        <dt>{label}</dt><dd>{value}</dd>
+      </div>)}</dl>}
       {facts && <div className="cbv1-row__facts">{facts}</div>}
+      {summary && <p className="cbv1-row__summary">{summary}</p>}
     </div>
     <figure className="cbv1-row__media">
-      {media || <div className="cbv1-row__media-placeholder cb-column cb-align-center cb-justify-center cb-gap-1" aria-label="Fotografia non disponibile">
-        <AtlasIcon name="camera" size={23}/><small>FOTO NON DISPONIBILE</small>
-      </div>}
+      <div className="cbv1-row__visual">{media || <div className="cbv1-row__media-placeholder cb-column cb-align-center cb-justify-center cb-gap-1" aria-label={missingMediaLabel}>
+        <AtlasIcon name="camera" size={23}/><small>{missingMediaLabel}</small>
+      </div>}</div>
       {media && mediaCaption && <figcaption>{mediaCaption}</figcaption>}
     </figure>
-    <span className="cbv1-row__arrow" aria-hidden="true">{href ? <ExternalLinkIcon size={20}/> : <AtlasIcon name="target" size={20}/>}</span>
+    {(href||onActivate)&&<span className="cbv1-row__arrow" aria-hidden="true">{href ? (target==='_blank' ? <ExternalLinkIcon size={18}/> : <ChevronRightIcon size={20}/>) : onActivate ? <AtlasIcon name="target" size={18}/> : null}</span>}
   </>;
-  const className='cbv1-row cb-row cb-align-start'+(highlighted?' is-highlighted':'');
+  const className='cbv1-row cb-column cb-align-start'+(highlighted?' is-highlighted':'');
   const handlers={
     onMouseEnter:()=>onHighlight?.(true),
     onMouseLeave:()=>onHighlight?.(false),

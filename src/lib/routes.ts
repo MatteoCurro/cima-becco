@@ -382,7 +382,7 @@ export function hasLegacyHikingEndpoints(route:Pick<Route,'slug'>):boolean {
 }
 
 export function publicRouteDirectionsHref(route:Pick<Route,'slug'|'coordinates'>):string|null {
-  return hasLegacyHikingEndpoints(route)?null:routeDirectionsUrl(route.coordinates);
+  return hasLegacyHikingEndpoints(route)||/^anello-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(route.slug)||/^(?:memo-anpi-[1-9]\d*|rpe-piemonte-[a-z0-9]{2,13})$/.test(route.slug)?null:routeDirectionsUrl(route.coordinates);
 }
 
 export function routeDirectionsUrl(coordinates: readonly RoutePoint[] | null | undefined): string | null {

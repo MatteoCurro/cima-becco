@@ -35,3 +35,20 @@ it('does not repoint a prepared confirmation when the draft changes', async()=>{
   expect((screen.getByRole('button',{name:'Conferma pubblicazione'}) as HTMLButtonElement).disabled).toBe(true);
   await waitFor(()=>expect(f.set).not.toHaveBeenCalled());
 });
+
+it('blocks competing editor operations during a publication and releases the shared busy state', async () => {
+  f.get.mockResolvedValue({publication_version:0,published_revision_id:null,published_revision_no:null});
+  let finish: (value: {publication_version:number;published_revision_id:string;published_revision_no:number})=>void = () => {};
+  f.set.mockImplementation(()=>new Promise(resolve=>{finish=resolve;}));
+  const onBusyChange=vi.fn();
+  const view=render(<DescriptionPublicationControls target={target} entry={entry} dirty={false} busy onBusyChange={onBusyChange}/>);
+  await screen.findByText(/Nessuna descrizione editoriale/);
+  expect((screen.getByRole('button',{name:'Pubblica'}) as HTMLButtonElement).disabled).toBe(true);
+  view.rerender(<DescriptionPublicationControls target={target} entry={entry} dirty={false} onBusyChange={onBusyChange}/>);
+  fireEvent.click(screen.getByRole('button',{name:'Pubblica'}));
+  fireEvent.click(screen.getByRole('button',{name:'Conferma pubblicazione'}));
+  expect(onBusyChange).toHaveBeenCalledWith(true);
+  finish({publication_version:1,published_revision_id:'v1',published_revision_no:1});
+  await screen.findByText('Descrizione pubblicata.');
+  expect(onBusyChange).toHaveBeenLastCalledWith(false);
+});

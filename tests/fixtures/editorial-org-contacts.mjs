@@ -101,7 +101,7 @@ try {
     await page.getByRole('button',{name:'Recapiti',exact:true}).click();
     assert.equal(await page.getByLabel('Sito ufficiale',{exact:true}).inputValue(),editedSite);
     assert(await page.getByRole('button',{name:'Pubblica recapiti'}).isDisabled());
-    await page.getByRole('button',{name:'Salva nuova revisione'}).click();
+    await page.getByRole('button',{name:'Salva bozza',exact:true}).click();
     await page.getByText('Revisione salvata nel CMS.',{exact:true}).waitFor();
     assert.deepEqual(mutations,['draft']);
     assert(!state.published_revision_id);

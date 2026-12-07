@@ -41,6 +41,9 @@ import { refugeSchemaProperties } from '../src/lib/refugeStructuredData.js';
 
 import { buildAtlasSitemaps } from './build_atlas_sitemaps.mjs';
 import {stageCaiPublicCatalog} from './stage_cai_public_catalog_v1.mjs';
+import {stageExternalExcursions} from './stage_external_excursions_v1.mjs';
+import {stageProposedLoops} from './stage_proposed_loops_v1.mjs';
+import {includeCaiOverlayInTrailPilot} from './trail_area_cai_overlay_v1.mjs';
 import { summarizeImportCatalog, importHistory } from './import_metrics_v1.mjs';
 import { findTrailLandmark, indexTrailLandmarks, numberedTrailTitle } from '../src/lib/trailNumberTitle.js';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -63,8 +66,15 @@ for (const dir of ['place', 'country', 'route', 'cime', 'passi', 'laghi', 'ferra
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const caiPublic=stageCaiPublicCatalog({source:DATA,dist:DIST,
   release:join(ROOT,'data/osm2cai/public-release-v1.json'),idsPath:join(ROOT,'data/osm2cai/confirmed-ids-v1.json')});
-const routeDataPath=caiPublic?join(DIST,'data'):DATA;
+const externalExcursionCount=stageExternalExcursions({root:join(DIST,'data'),release:join(ROOT,'data/escursioni/external-release-v1.json')});
+const proposedLoopCount=stageProposedLoops({root:join(DIST,'data'),release:join(ROOT,'data/escursioni/anelli-proposti/release.v1.json')});
+const routeDataPath=caiPublic||externalExcursionCount||proposedLoopCount?join(DIST,'data'):DATA;
+if(externalExcursionCount)console.log('Escursioni da fonti aperte importate:',externalExcursionCount);
 if(caiPublic)console.log('Catalogo CAI:',caiPublic.visible,'visibili;',caiPublic.archive.length,'archiviati;',caiPublic.pilot);
+if(caiPublic){
+  const area=includeCaiOverlayInTrailPilot(routeDataPath);
+  if(area.candidates) console.log('Campione territoriale CAI:', area);
+}
 
 const venues = readJson(join(DATA, 'venues.json')).venues;
 const descriptions = existsSync(join(DATA, 'descriptions.json')) ? readJson(join(DATA, 'descriptions.json')).descriptions ?? {} : {};
@@ -1178,7 +1188,7 @@ for (const route of routes) {
   ];
   page({
     path: `route/${route.slug}/`,
-    noindex: !(route.coordinates?.length>=2 && Number.isFinite(route.distanceM) && route.distanceM>0),
+    noindex: route.seoIndexable===false || !(route.coordinates?.length>=2 && Number.isFinite(route.distanceM) && route.distanceM>0),
     title: `${title} · GPX e informazioni | Cima Becco`,
     description: mountainSeoDescription(description),
     seo:{kind:'route',name:title,ferrata:route.activity==='ferrata',hasGeometry:route.coordinates?.length>=2,
@@ -1194,7 +1204,7 @@ for (const route of routes) {
     },
     body: `${crumbs([['Percorsi', `${SITE}/#routes`], [title]])}
 <article class="cima-seo-trail">
-  <div class="cima-seo-eyebrow">${route.activity === 'ferrata' ? 'VIA FERRATA' : 'ESCURSIONE'} · ${escape(area)}</div>
+  <div class="cima-seo-eyebrow">${route.activity === 'ferrata' ? 'VIA FERRATA' : route.proposalKind === 'closed-loop' ? 'ANELLO PROPOSTO' : 'ESCURSIONE'} · ${escape(area)}</div>
   <h1>${escape(title)}</h1>
   <p class="cima-seo-lead">${escape(description)}</p>
   <div class="cima-seo-tags"><span class="fun" title="Soprannome editoriale, non scala tecnica">${escape(quip)}</span><span>${escape(level)}</span>${route.trailRef ? `<span>Segnavia ${escape(route.trailRef)}</span>` : ''}</div>
@@ -1888,6 +1898,7 @@ page({
     <h1>Fonti e crediti</h1>
     <p class="cima-seo-lead">L’atlante conserva autore, licenza e fonte per ogni fatto o media documentato. Consulta qui le attribuzioni dei dati ISTAT, DAIT, CAI, OSM, Wikipedia, Commons, GeoNames e SAT.</p>
     ${caiPublic?'<p>Repertorio Sentieri: <a href="https://infomont.cai.it/">© Club Alpino Italiano / INFOMONT</a> e <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. <a href="'+SITE+'/data/cai-trail-scope-v1.json">Elenco delle identità confrontate</a>.</p>':''}
+    ${externalExcursionCount?'<p>Escursioni da fonti aperte: <a href="https://memo.anpi.it/documentazione/opendata/">MEMO – ANPI</a> e <a href="https://www.geoportale.piemonte.it/geonetwork/geonetwork/api/records/r_piemon:5202db04-0c5f-4417-b9af-de3949066860">Regione Piemonte · RPE</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Dati e geometrie adattati da Cima Becco.</p>':''}
     <h2>Fotografie, testi e archivio</h2>
     <p>${centralCredits.counts.total.toLocaleString('it-IT')} attribuzioni fotografiche e ${centralCredits.counts.textTotal.toLocaleString('it-IT')} attribuzioni testuali registrate; la versione interattiva permette di cercare per luogo, autore e licenza.</p>
     <p><a class="cta" href="${SITE}/fonti-e-crediti/">ESPLORA I CREDITI</a></p>`,

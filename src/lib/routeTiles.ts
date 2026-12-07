@@ -73,24 +73,44 @@ async function loadTile(tile: RouteTile): Promise<Route[]> {
   return chunks.flat();
 }
 
-/** Scarica soltanto le celle attorno alla zona effettivamente esplorata. */
-export async function loadRoutesInBounds(view: Bounds): Promise<Route[]> {
-  if (view.east - view.west > 5 || view.north - view.south > 4) return [];
+export type RouteViewportResult = {
+  status: 'ready' | 'zoom' | 'not-covered' | 'partial' | 'unavailable';
+  routes: Route[];
+};
+
+export function routeViewportNeedsZoom(view: Bounds): boolean {
+  return view.east - view.west > 5 || view.north - view.south > 4;
+}
+
+/** One result per settled viewport. A zoom/partial response is never an empty exhaustive search. */
+export async function loadRouteViewport(view: Bounds, signal?: AbortSignal): Promise<RouteViewportResult> {
+  if (routeViewportNeedsZoom(view)) return { status: 'zoom', routes: [] };
   const manifest = await loadRouteManifest();
-  if (!manifest) return [];
-  const center = { lat: (view.north + view.south) / 2, lng: (view.west + view.east) / 2 };
-  const near = manifest.tiles.filter((tile) => intersects(tile, view))
-    .sort((a, b) => {
-      const am = Math.abs((a.bbox[0] + a.bbox[2]) / 2 - center.lat) + Math.abs((a.bbox[1] + a.bbox[3]) / 2 - center.lng);
-      const bm = Math.abs((b.bbox[0] + b.bbox[2]) / 2 - center.lat) + Math.abs((b.bbox[1] + b.bbox[3]) / 2 - center.lng);
-      return am - bm;
-    }).slice(0, 9);
-  const loaded = await Promise.allSettled(near.map(loadTile));
+  if (!manifest || signal?.aborted) return { status: 'unavailable', routes: [] };
+  const near = manifest.tiles.filter((tile) => intersects(tile, view) && tile.files.length);
+  if (!near.length) return { status: 'not-covered', routes: [] };
+  if (near.length > 9) return { status: 'zoom', routes: [] };
+
   const unique = new Map<string, Route>();
-  for (const result of loaded) {
-    if (result.status === 'fulfilled') for (const route of result.value) unique.set(route.slug, route);
+  let failed = 0;
+  // Bound requests over the complete viewport, not over each tile in parallel.
+  // Already in-flight shared cache entries may finish, but moving stops the old queue.
+  for (let i = 0; i < near.length; i += 2) {
+    if (signal?.aborted) break;
+    for (const result of await Promise.allSettled(near.slice(i, i + 2).map(loadTile))) {
+      if (result.status === 'fulfilled') for (const route of result.value) unique.set(route.slug, route);
+      else failed++;
+    }
   }
-  return [...unique.values()];
+  return {
+    routes: [...unique.values()],
+    status: failed === near.length ? 'unavailable' : failed ? 'partial' : 'ready',
+  };
+}
+
+/** Dossiers request a small nearby geometry list; their existing API stays unchanged. */
+export async function loadRoutesInBounds(view: Bounds): Promise<Route[]> {
+  return (await loadRouteViewport(view)).routes;
 }
 
 /** Apre un percorso condiviso senza conoscere in anticipo la sua cella. */

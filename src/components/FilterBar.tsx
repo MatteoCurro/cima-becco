@@ -128,10 +128,11 @@ export function CategoryIcon({ id }: { id: string }) {
 export type RouteFilterControlsProps={
   viewport:Bounds|null;
   routes:Route[];
+  visibleRoutes?:Route[];
   routeFilters:RouteFilters;
   onRouteFiltersChange:(filters:RouteFilters)=>void;
 };
-export function RouteFilterControls({viewport,routes,routeFilters,onRouteFiltersChange}:RouteFilterControlsProps){
+export function RouteFilterControls({viewport,routes,visibleRoutes,routeFilters,onRouteFiltersChange}:RouteFilterControlsProps){
   const [routeModalOpen,setRouteModalOpen]=useState(false);
   const routeOpenerRef=useRef<HTMLButtonElement>(null);
   const routeFilterCount=
@@ -139,9 +140,10 @@ export function RouteFilterControls({viewport,routes,routeFilters,onRouteFilters
     (routeFilters.minDistanceM!=null?1:0)+(routeFilters.maxDistanceM!=null?1:0)+
     (routeFilters.minDurationS!=null?1:0)+(routeFilters.maxDurationS!=null?1:0);
   const routePool=useMemo(()=>{
+    if(visibleRoutes!==undefined)return visibleRoutes;
     const inView=viewport?routes.filter(route=>routeIntersects(route,viewport)):routes;
     return inView.length>0?inView:routes;
-  },[routes,viewport]);
+  },[routes,viewport,visibleRoutes]);
   const bookmarks=useRouteBookmarks();
   const hiddenRouteCategory=(id:RouteCategory)=>
     id==='device'&&routeFilters.category!==id&&
@@ -155,7 +157,7 @@ export function RouteFilterControls({viewport,routes,routeFilters,onRouteFilters
         const count=filterRoutes(pool,{...NO_ROUTE_FILTERS,category:category.id},bookmarks).length;
         return <CategoryButton key={category.id} id={category.id} label={category.label}
           shortLabel={category.shortLabel} active={active}
-          unavailable={!active&&count===0&&category.id!=='saved'}
+          unavailable={visibleRoutes===undefined&&!active&&count===0&&category.id!=='saved'}
           onClick={()=>onRouteFiltersChange({...routeFilters,category:category.id as RouteCategory})}/>;
       })}
     </div>
@@ -167,7 +169,7 @@ export function RouteFilterControls({viewport,routes,routeFilters,onRouteFilters
       {routeFilterCount>0&&<span className="filter-badge">{routeFilterCount}</span>}
     </button>
     {routeModalOpen&&<RouteFilterModal routes={routePool}
-      scope={routePool===routes?'everywhere':'in this area'}
+      scope={visibleRoutes!==undefined||routePool!==routes?'in this area':'everywhere'}
       filters={routeFilters} onChange={onRouteFiltersChange}
       onClose={()=>setRouteModalOpen(false)} returnFocusTo={routeOpenerRef}/>}
   </>;
@@ -297,48 +299,48 @@ function RouteFilterModal({
       >
         <header className="filter-modal-head">
           <h2 id="route-filter-title">Filtri percorsi</h2>
-          <p className="filter-modal-scope">Routes {scope}</p>
-          <button type="button" className="filter-modal-close" aria-label="Close filters" onClick={close}>
+          <p className="filter-modal-scope">{scope==='in this area'?'Percorsi in questa zona':'Percorsi disponibili'}</p>
+          <button type="button" className="filter-modal-close" aria-label="Chiudi filtri" onClick={close}>
             <CloseIcon />
           </button>
         </header>
         <div className="filter-modal-body">
           <section className="filter-group">
-            <h3>Distance</h3>
+            <h3>Distanza</h3>
             <ValueRange
               values={distances}
               matching={matchDistances}
               min={filters.minDistanceM}
               max={filters.maxDistanceM}
               kind={distanceK}
-              minLabel="Minimum distance"
-              maxLabel="Maximum distance"
+              minLabel="Distanza minima"
+              maxLabel="Distanza massima"
               onChange={(minDistanceM, maxDistanceM) => onChange({ ...filters, minDistanceM, maxDistanceM })}
             />
           </section>
           <section className="filter-group">
-            <h3>Elevation gain</h3>
+            <h3>Dislivello positivo</h3>
             <ValueRange
               values={gains}
               matching={matchGains}
               min={filters.minGainM}
               max={filters.maxGainM}
               kind={gainK}
-              minLabel="Minimum elevation gain"
-              maxLabel="Maximum elevation gain"
+              minLabel="Dislivello minimo"
+              maxLabel="Dislivello massimo"
               onChange={(minGainM, maxGainM) => onChange({ ...filters, minGainM, maxGainM })}
             />
           </section>
           <section className="filter-group">
-            <h3>Estimated time</h3>
+            <h3>Tempo stimato</h3>
             <ValueRange
               values={durationUnits}
               matching={matchDurations}
               min={filters.minDurationS == null ? null : filters.minDurationS / DURATION_UNIT_S}
               max={filters.maxDurationS == null ? null : filters.maxDurationS / DURATION_UNIT_S}
               kind={durationKind}
-              minLabel="Minimum estimated time"
-              maxLabel="Maximum estimated time"
+              minLabel="Tempo minimo"
+              maxLabel="Tempo massimo"
               onChange={(min, max) =>
                 onChange({
                   ...filters,
@@ -351,14 +353,14 @@ function RouteFilterModal({
         </div>
         <footer className="filter-modal-foot">
           <button type="button" className="linkish" onClick={() => onChange({ ...NO_ROUTE_FILTERS, category: filters.category })}>
-            Clear all
+            Azzera filtri
           </button>
           <button
             type="button"
             className="filter-apply"
             onClick={close}
           >
-            <span aria-live="polite">{count === 0 ? 'Nessun risultato' : `Show ${count} route${count === 1 ? '' : 's'}`}</span>
+            <span aria-live="polite">{count === 0 ? 'Nessun risultato' : `Mostra ${count} ${count === 1 ? 'percorso' : 'percorsi'}`}</span>
           </button>
         </footer>
       </div>
