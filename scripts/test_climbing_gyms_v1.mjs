@@ -41,7 +41,8 @@ test('opening hours keep seasonal cases, split shifts, explicit closure and sour
   writeClimbingGymPages({dynamicGallery:true,file,site:'https://example.com',page:x=>pages.push(x),escape:s=>String(s),crumbs:()=>''});
   assert.match(pages.find(p=>p.path==='palestre/b-side-torino/').body,/Sabato \(ottobre–maggio\): 12:30–19:00/);
   assert.match(pages.find(p=>p.path==='palestre/double-dyno-cagliari/').body,/Domenica: Chiuso/);
-  assert.doesNotMatch(pages.find(p=>p.path==='palestre/arena-boulder-arco/').body,/Orari di apertura/);
+  assert.doesNotMatch(pages.find(p=>p.path==='palestre/block3-rovereto/').body,/Orari di apertura/);
+  assert.match(pages.find(p=>p.path==='palestre/arena-boulder-arco/').body,/Domenica: 10:30–19:30/);
   const copy=structuredClone(fixture);
   const gym=copy.gyms.find(x=>x.slug==='double-dyno-cagliari');
   gym.openingHours.week[0].intervals=[{opens:'09:00',closes:'12:00'},{opens:'14:00',closes:'19:00'}];
