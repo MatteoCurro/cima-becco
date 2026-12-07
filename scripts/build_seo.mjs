@@ -40,6 +40,7 @@ import { renderCortinaSourceSeo } from './ferrata_cortina_source_seo_g0.mjs';
 import { refugeSchemaProperties } from '../src/lib/refugeStructuredData.js';
 
 import { buildAtlasSitemaps } from './build_atlas_sitemaps.mjs';
+import {stageCaiPublicCatalog} from './stage_cai_public_catalog_v1.mjs';
 import { summarizeImportCatalog, importHistory } from './import_metrics_v1.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -59,18 +60,23 @@ if (!existsSync(DIST)) {
 for (const dir of ['place', 'country', 'route', 'cime', 'passi', 'laghi', 'ferrate', 'falesie', 'sezioni-cai', 'palestre']) rmSync(join(DIST, dir), { recursive: true, force: true });
 
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
+const caiPublic=stageCaiPublicCatalog({source:DATA,dist:DIST,
+  release:join(ROOT,'data/osm2cai/public-release-v1.json'),idsPath:join(ROOT,'data/osm2cai/confirmed-ids-v1.json')});
+const routeDataPath=caiPublic?join(DIST,'data'):DATA;
+if(caiPublic)console.log('Catalogo CAI:',caiPublic.visible,'visibili;',caiPublic.archive.length,'archiviati;',caiPublic.pilot);
+
 const venues = readJson(join(DATA, 'venues.json')).venues;
-const routesFile = readJson(join(DATA, 'routes.json'));
+const routesFile = readJson(join(routeDataPath, 'routes.json'));
 const featured = Array.isArray(routesFile) ? routesFile : routesFile.routes;
 // Il generatore SEO legge gli shard solo in build: nessun download aggiuntivo sul telefono.
 const routeIndex = new Map(featured.map((route) => [route.slug, route]));
-const manifestPath = join(DATA, 'routes-manifest.json');
+const manifestPath = join(routeDataPath, 'routes-manifest.json');
 if (existsSync(manifestPath)) {
   const manifest = readJson(manifestPath);
   for (const tile of manifest.tiles ?? []) {
     for (const file of tile.files ?? []) {
       if (!/^routes-tiles\/it_\d+_\d+_\d+\.json$/.test(file)) continue;
-      const shardPath = join(DATA, file);
+      const shardPath = join(routeDataPath, file);
       if (!existsSync(shardPath)) continue;
       for (const route of readJson(shardPath).routes ?? []) routeIndex.set(route.slug, route);
     }
@@ -414,7 +420,7 @@ const APP_ASSETS=[
 const MARK = '<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="25" fill="#143d2f"/><path d="M18 18 Q18 54 42 57 L51 31 L68 55 Q96 50 99 19" fill="none" stroke="#ff2677" stroke-width="13" stroke-linecap="square"/><path d="M30 66 L54 42 L78 62 L69 90 L39 90Z" fill="#e4ffbe"/><path d="M77 63 L108 73 L74 79Z" fill="#ff2677"/><circle cx="57" cy="65" r="3.7" fill="#143d2f"/></svg>';const pages = [];
 
 const SEO_ARROW='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-.16em"><path d="M5 19 19 5M8 5h11v11"/></svg>';
-function page({ path, title, description, image, jsonLd, body, noindex = false, seo }) {
+function page({ path, title, description, image, jsonLd, body, noindex = false, seo, staticOnly = false }) {
   path = path.replace(/^\/+|\/+$/g, '') + '/';
   const url = `${SITE}/${path}`;
   ({title,description}=buildPageMetadata({path,title,description,jsonLd,seo}));
@@ -442,7 +448,7 @@ ${noindex ? '<meta name="robots" content="noindex,follow">' : ''}
 <meta name="twitter:image" content="${escape(previewImage)}">
 <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
 ${SEO_STATIC_CSS_LINK}
-${APP_ASSETS}
+${staticOnly?'':APP_ASSETS}
 </head>
 <body>
 <div id="root">
@@ -1188,6 +1194,16 @@ for (const route of routes) {
   });
 }
 
+// Preserve old direct links without publishing unconfirmed network segments or a GPX here.
+for(const route of caiPublic?.archive??[]) {
+  const name=route.name||'Tratto archiviato';
+  page({path:'route/'+route.slug+'/',noindex:true,staticOnly:true,title:name+' · Tratto archiviato | Cima Becco',
+    description:'Questo tratto non compare nel catalogo escursionistico perché non ha ancora un riscontro nel catasto CAI.',
+    jsonLd:{'@context':'https://schema.org','@type':'WebPage',name},
+    body:'<article class="cima-seo-trail"><div class="cima-seo-eyebrow">TRATTO ARCHIVIATO</div><h1>'+escape(name)+
+      '</h1><p>Non compare nei Sentieri: il tratto non ha ancora un riscontro nel catasto CAI.</p><p><a class="cta" href="'+SITE+'/#routes">Esplora i Sentieri</a></p></article>'});
+}
+
 // I vecchi URL continuano a funzionare anche su hosting statico GitHub Pages.
 function writePlaceAlias(place){
   const old=atlasLegacyPath(place),canonical=atlasCanonicalPath(place);
@@ -1836,6 +1852,7 @@ page({
   body:`${crumbs([['Fonti e crediti']])}
     <h1>Fonti e crediti</h1>
     <p class="cima-seo-lead">L’atlante conserva autore, licenza e fonte per ogni fatto o media documentato. Consulta qui le attribuzioni dei dati ISTAT, DAIT, CAI, OSM, Wikipedia, Commons, GeoNames e SAT.</p>
+    ${caiPublic?'<p>Repertorio Sentieri: <a href="https://infomont.cai.it/">© Club Alpino Italiano / INFOMONT</a> e <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. <a href="'+SITE+'/data/cai-trail-scope-v1.json">Elenco delle identità confrontate</a>.</p>':''}
     <h2>Fotografie, testi e archivio</h2>
     <p>${centralCredits.counts.total.toLocaleString('it-IT')} attribuzioni fotografiche e ${centralCredits.counts.textTotal.toLocaleString('it-IT')} attribuzioni testuali registrate; la versione interattiva permette di cercare per luogo, autore e licenza.</p>
     <p><a class="cta" href="${SITE}/fonti-e-crediti/">ESPLORA I CREDITI</a></p>`,

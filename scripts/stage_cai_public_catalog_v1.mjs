@@ -1,0 +1,107 @@
+/** Build-only CAI visibility: original route shards stay untouched. */
+import {createHash} from 'node:crypto';
+import {existsSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {join, resolve} from 'node:path';
+
+const legacyHiking=/^osm-hiking-([1-9]\d*)$/;
+const read=(path)=>JSON.parse(readFileSync(path,'utf8'));
+const put=(path,data)=>writeFileSync(path,JSON.stringify(data)+'\n');
+const digest=(bytes)=>createHash('sha256').update(bytes).digest('hex');
+
+export function publicTrail(route,confirmed) {
+  const match=legacyHiking.exec(route.slug);
+  if(!match) return true; // Other content lives under its existing editorial/dataset rules.
+  return confirmed.has(Number(match[1])) &&
+    route.sourceUrl==='https://www.openstreetmap.org/relation/'+match[1];
+}
+
+export function publicPilotRow(row,confirmed) {
+  const match=legacyHiking.exec(row?.[1]);
+  return !match || confirmed.has(Number(match[1]));
+}
+
+function filterAreaPilot(dist,confirmed) {
+  const root=join(dist,'data','trail-search-pilot-v1');
+  const path=join(root,'manifest.json');
+  if(!existsSync(path))return {hiddenRows:0,changedCells:0};
+  const m=read(path);
+  const updated={...m,cells:{...m.cells}};
+  let hiddenRows=0,changedCells=0;
+  for(const [key,file] of Object.entries(m.cells??{})) {
+    if(file===null)continue;
+    if(!/^cell-\d+_\d+-[a-f0-9]{12}\.json$/.test(file))throw Error('Cella topografica non valida');
+    const before=read(join(root,file));
+    const rows=before.filter(row=>publicPilotRow(row,confirmed));
+    if(rows.length===before.length)continue;
+    hiddenRows+=before.length-rows.length;
+    changedCells++;
+    rmSync(join(root,file));
+    if(!rows.length)updated.cells[key]=null;
+    else {
+      const bytes=JSON.stringify(rows)+'\n';
+      const next='cell-'+key.replace(':','_')+'-'+digest(bytes).slice(0,12)+'.json';
+      updated.cells[key]=next;writeFileSync(join(root,next),bytes);
+    }
+  }
+  if(changedCells)put(path,updated); // Keep the existing documented trail starts and coverage cells.
+  return {hiddenRows,changedCells};
+}
+
+export function stageCaiPublicCatalog({source,dist,release,idsPath}) {
+  if(!existsSync(release)||read(release).enabled!==true)return null;
+  if(resolve(source)===resolve(join(dist,'data')))throw Error('La sorgente e il sito stagionato devono essere distinti');
+  const conf=read(release);
+  const dataBytes=readFileSync(idsPath);
+  const ids=JSON.parse(dataBytes);
+  if (conf.idsSha256!==digest(dataBytes)||!Array.isArray(ids)||ids.length<15000||
+      ids.some((id,i)=>!Number.isSafeInteger(id)||id<=0||i>0&&id<=ids[i-1])) {
+    throw Error('Archivio CAI mancante, incompleto o modificato; non pubblicare');
+  }
+  const confirmed=new Set(ids);
+  const root=join(dist,'data');
+  const m=read(join(source,'routes-manifest.json'));
+  const archive=new Map(),outputFiles=[],seen=new Set(),tiles=[],lookup={};
+  let checked=0;
+  for(const tile of m.tiles) {
+    let count=0;
+    const files=[];
+    for(const file of tile.files) {
+      if(!/^routes-tiles\/it_\d+_\d+_\d+\.json$/.test(file))throw Error('Shard non valido');
+      const old=read(join(source,file));
+      const rows=old.routes.filter(route=>{
+        if(seen.has(route.slug)||m.lookup[route.slug]!==tile.id)throw Error('Lookup incoerente');
+        seen.add(route.slug);checked++;
+        if(publicTrail(route,confirmed)){lookup[route.slug]=tile.id;return true;}
+        archive.set(route.slug,{slug:route.slug,name:route.name});
+        return false;
+      });
+      if(rows.length){files.push(file);count+=rows.length;}
+      if(rows.length!==old.routes.length)outputFiles.push({file,data:rows.length?{...old,routes:rows}:null});
+    }
+    if(files.length)tiles.push({...tile,files,count});
+  }
+  if(checked!==m.routeCount||seen.size!==Object.keys(m.lookup).length||archive.size===0||
+     Object.keys(lookup).length<5000)throw Error('Contatori Atlante incoerenti; non pubblicare');
+  const routeList=read(join(source,'routes.json'));
+  const isBare=Array.isArray(routeList);
+  const previous=isBare?routeList:routeList.routes;
+  const filtered=previous.filter(route=>{
+    if(publicTrail(route,confirmed))return true;
+    archive.set(route.slug,{slug:route.slug,name:route.name});
+    return false;
+  });
+  for(const edit of outputFiles) {
+    if(edit.data)put(join(root,edit.file),edit.data);
+    else rmSync(join(root,edit.file),{force:true});
+  }
+  put(join(root,'routes.json'),isBare?filtered:{...routeList,routes:filtered});
+  put(join(root,'routes-manifest.json'),{...m,tiles,lookup,routeCount:Object.keys(lookup).length});
+  const pilot=filterAreaPilot(dist,confirmed);
+  put(join(root,'cai-trail-scope-v1.json'),{source:conf.source,
+    publishers:['© Club Alpino Italiano / INFOMONT','© OpenStreetMap contributors'],
+    licence:'https://opendatacommons.org/licenses/odbl/1-0/',
+    sourceUrls:['https://infomont.cai.it/','https://www.openstreetmap.org/copyright'],
+    osmRelationIds:ids});
+
+  return {archive:[...archive.values()],checked,visible:Object.keys(lookup).length,pilot,source:conf.source};
+}
