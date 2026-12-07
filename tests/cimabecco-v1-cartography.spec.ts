@@ -267,8 +267,10 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
           const map=hook.memoizedState?.current;
           if(typeof map?.getTerrain!=='function')continue;
           const layers=Object.fromEntries(layerIds.map(id=>[id,map.getLayer(id)?map.getLayoutProperty(id,'visibility')??'visible':null]));
+          const sources=map.getStyle()?.sources;
+          if(!sources)return null; // During setStyle, WebKit can see the live map before the next style is ready.
           return {layers,terrain:Boolean(map.getTerrain()),pitch:map.getPitch(),
-            imageryCredit:map.getStyle().sources['cb-satellite-tiles']?.attribution??null};
+            imageryCredit:sources['cb-satellite-tiles']?.attribution??null};
         }
         fiber=fiber.return;
       }
