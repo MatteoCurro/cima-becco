@@ -1,0 +1,14 @@
+# Anelli proposti da sentieri esistenti (V1, staging)
+
+Il generatore non scrive nel catalogo CAI o nel sito. Legge un singolo snapshot provato, emette JSON con stato draft e pubblicazione disabilitata. Per ora combina **due** percorsi lineari interi distinti, senza tagliare tratte o aggiungere raccordi. Pubblicazione futura in **Escursioni → Anelli proposti**, non in «Nuovi dal catasto CAI», con link alle due fonti e lo stesso layout dell’Atlante. Nessuna indicazione stradale automatica e nessuno stato di apertura dedotto.
+
+## Contratto del grafo di ingresso
+
+- Oggetto con version: 1, snapshot (identificatore immutabile), routes e trailheads. Riusare il verificatore dei membri e nodi OSM dell'audit CAI per ottenere una sequenza lineare; non basta fornire uno shard GPX o coordinate vicine. Un futuro adattatore deve assegnare i marcatori soltanto dopo le verifiche di fonte sotto indicate.
+- Ogni route include relationId e slug unici, source (URL relazione OSM), licence (URL ODbL 1.0), discipline hike/foot, topologyProof = osm-node-chain-verified e points ordinati come {nodeId, xy:[longitudine,latitudine]}. Solo status = candidate-permitted, da evidenza su accesso, limitazioni e disciplina; in mancanza di evidenza resta esclusa. allowedDirection = forward/both è l'orientamento consentito e documentato, non quello dedotto dalla digitazione della traccia.
+- Ogni trailhead include nodeId, xy, kind = documented-trailhead, label e source HTTPS. Un nome di zona senza associazione esatta al nodo non è sufficiente; una discrepanza resta in revisione. Il titolo identifica il punto di partenza, non promette accesso stradale o percorribilità corrente.
+- Le due tratte si toccano a entrambi gli estremi per ID OSM identico, senza vertici intermedi condivisi, perdita di geometria o valori discordanti. Esclusi A/R e duplicati collineari. La scelta del verso e il titolo sono deterministici; l'identità dell'anello non cambia con il titolo o con l'ordine d'ingresso. Il record conserva fonti, licenza, nodo di partenza, raccordi e le due relazioni.
+
+Esecuzione locale: `node scripts/stage_proposed_hiking_loops_v1.mjs grafo-provato.json`. Test: `node --test scripts/test_stage_proposed_hiking_loops_v1.mjs` (7 casi sintetici, inclusi nodi coincidenti solo in coordinate, A/R, verso e incertezza della partenza).
+
+Controllo sul campione reale dagli estratti conservati Centro/Sud/Isole: **1.197** catene aperte OSM non ambigue, **2** coppie con stessi nodi terminali e nodi interni distinti (15526844 + 15527011; 15887556 + 17626081). È solo una prova di fattibilità topologica: non dimostra luogo di partenza, versi consentiti, stato di apertura o identità ufficiale dell'anello. Zero proposte reali pubblicate. Prima della prima pubblicazione serve un controllo mirato di fonte su partenza, verso e accesso per ciascun candidato.
