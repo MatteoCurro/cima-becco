@@ -1,0 +1,229 @@
+{
+  "publicMapTotal": 19160,
+  "uniqueMissingInScope": 7065,
+  "decisions": {
+    "short_or_unknown_length": 1238,
+    "unvalidated_status": 4472,
+    "qualified": 1077,
+    "source_conflict": 1,
+    "fragment_name": 50,
+    "discipline_or_grade": 41,
+    "endpoints": 145,
+    "closure": 39,
+    "geometry": 2
+  },
+  "perRegion": {
+    "Puglia": {
+      "sourceId": "2",
+      "catalogue": 117,
+      "online": 2,
+      "qualified": 22,
+      "unvalidated_status": 86,
+      "discipline_or_grade": 7
+    },
+    "Campania": {
+      "sourceId": "3",
+      "catalogue": 632,
+      "online": 354,
+      "unvalidated_status": 239,
+      "qualified": 20,
+      "short_or_unknown_length": 18,
+      "discipline_or_grade": 1
+    },
+    "Friuli-Venezia Giulia": {
+      "sourceId": "5",
+      "catalogue": 767,
+      "online": 693,
+      "short_or_unknown_length": 17,
+      "qualified": 11,
+      "unvalidated_status": 41,
+      "closure": 2,
+      "discipline_or_grade": 3
+    },
+    "Veneto": {
+      "sourceId": "6",
+      "catalogue": 1204,
+      "online": 1055,
+      "unvalidated_status": 120,
+      "short_or_unknown_length": 11,
+      "qualified": 14,
+      "closure": 1,
+      "fragment_name": 1,
+      "discipline_or_grade": 2
+    },
+    "Sardegna": {
+      "sourceId": "7",
+      "catalogue": 438,
+      "online": 101,
+      "short_or_unknown_length": 10,
+      "qualified": 62,
+      "unvalidated_status": 261,
+      "endpoints": 3,
+      "discipline_or_grade": 1
+    },
+    "Toscana": {
+      "sourceId": "9",
+      "catalogue": 2537,
+      "online": 1906,
+      "unvalidated_status": 343,
+      "qualified": 66,
+      "short_or_unknown_length": 144,
+      "closure": 3,
+      "endpoints": 68,
+      "fragment_name": 4,
+      "discipline_or_grade": 2,
+      "geometry": 1
+    },
+    "Emilia-Romagna": {
+      "sourceId": "10",
+      "catalogue": 2294,
+      "online": 1821,
+      "short_or_unknown_length": 178,
+      "unvalidated_status": 227,
+      "qualified": 53,
+      "fragment_name": 4,
+      "discipline_or_grade": 1,
+      "endpoints": 1,
+      "closure": 8
+    },
+    "Marche": {
+      "sourceId": "12",
+      "catalogue": 827,
+      "online": 613,
+      "unvalidated_status": 116,
+      "short_or_unknown_length": 68,
+      "qualified": 26,
+      "endpoints": 2,
+      "closure": 1,
+      "fragment_name": 1
+    },
+    "Calabria": {
+      "sourceId": "13",
+      "catalogue": 308,
+      "online": 116,
+      "qualified": 102,
+      "short_or_unknown_length": 36,
+      "endpoints": 8,
+      "unvalidated_status": 42,
+      "closure": 4
+    },
+    "Lazio": {
+      "sourceId": "14",
+      "catalogue": 1208,
+      "online": 412,
+      "qualified": 338,
+      "unvalidated_status": 375,
+      "fragment_name": 9,
+      "short_or_unknown_length": 60,
+      "closure": 9,
+      "discipline_or_grade": 2,
+      "endpoints": 3
+    },
+    "Valle d’Aosta": {
+      "sourceId": "16",
+      "catalogue": 1062,
+      "online": 951,
+      "unvalidated_status": 107,
+      "short_or_unknown_length": 4
+    },
+    "Piemonte": {
+      "sourceId": "17",
+      "catalogue": 5533,
+      "online": 4942,
+      "short_or_unknown_length": 420,
+      "unvalidated_status": 155,
+      "qualified": 6,
+      "discipline_or_grade": 7,
+      "fragment_name": 2
+    },
+    "Liguria": {
+      "sourceId": "18",
+      "catalogue": 1782,
+      "online": 1418,
+      "qualified": 46,
+      "unvalidated_status": 232,
+      "short_or_unknown_length": 57,
+      "endpoints": 16,
+      "fragment_name": 10,
+      "closure": 2
+    },
+    "Lombardia": {
+      "sourceId": "20",
+      "catalogue": 4175,
+      "online": 3204,
+      "unvalidated_status": 777,
+      "short_or_unknown_length": 102,
+      "qualified": 75,
+      "closure": 2,
+      "endpoints": 2,
+      "fragment_name": 11,
+      "discipline_or_grade": 2
+    },
+    "Basilicata": {
+      "sourceId": "22",
+      "catalogue": 154,
+      "online": 81,
+      "qualified": 20,
+      "closure": 3,
+      "unvalidated_status": 32,
+      "discipline_or_grade": 2,
+      "endpoints": 14,
+      "short_or_unknown_length": 2
+    },
+    "Molise": {
+      "sourceId": "23",
+      "catalogue": 93,
+      "online": 12,
+      "unvalidated_status": 58,
+      "qualified": 20,
+      "endpoints": 1,
+      "short_or_unknown_length": 1,
+      "discipline_or_grade": 1
+    },
+    "Sicilia": {
+      "sourceId": "24",
+      "catalogue": 616,
+      "online": 159,
+      "qualified": 92,
+      "closure": 3,
+      "fragment_name": 5,
+      "short_or_unknown_length": 20,
+      "discipline_or_grade": 3,
+      "unvalidated_status": 330,
+      "endpoints": 4
+    },
+    "Abruzzo": {
+      "sourceId": "25",
+      "catalogue": 1003,
+      "online": 104,
+      "unvalidated_status": 794,
+      "qualified": 79,
+      "short_or_unknown_length": 18,
+      "endpoints": 7,
+      "geometry": 1
+    },
+    "Umbria": {
+      "sourceId": "26",
+      "catalogue": 697,
+      "online": 416,
+      "qualified": 77,
+      "short_or_unknown_length": 32,
+      "unvalidated_status": 149,
+      "fragment_name": 1,
+      "closure": 5,
+      "endpoints": 16,
+      "discipline_or_grade": 1
+    },
+    "Trentino-Alto Adige": {
+      "sourceId": "28",
+      "catalogue": 1670,
+      "online": 1431,
+      "unvalidated_status": 162,
+      "short_or_unknown_length": 61,
+      "discipline_or_grade": 8,
+      "qualified": 6,
+      "fragment_name": 2
+    }
+  },
+  "notes": "Conteggi per appartenenza nell’export regionale CAI; un tragitto interregionale può comparire più volte. Qualified è solo prefiltrato, non validato per pubblicazione. manifest live letto 7 dicembre 2026, 15:41 CET."
+}
