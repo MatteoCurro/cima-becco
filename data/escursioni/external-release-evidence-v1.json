@@ -1,0 +1,812 @@
+{
+  "initial": 162,
+  "fetched": 88,
+  "qualified": 79,
+  "held": {
+    "similar_to_existing_or_batch": 10,
+    "length_or_gap_review": 2,
+    "rpe_identity_or_geometry": 8
+  },
+  "regions": {
+    "Piemonte": 14,
+    "Toscana": 12,
+    "Lazio": 4,
+    "Liguria": 9,
+    "Veneto": 7,
+    "Emilia-Romagna": 9,
+    "Trentino-Alto Adige/Südtirol": 2,
+    "Valle d'Aosta/Vallée d'Aoste": 3,
+    "Marche": 7,
+    "Friuli-Venezia Giulia": 1,
+    "Lombardia": 10,
+    "Umbria": 1
+  },
+  "evidence": [
+    {
+      "slug": "memo-anpi-9",
+      "name": "La vetta del Montoso",
+      "region": "Piemonte",
+      "originalGpxSha256": "dc0c802693ef8d967cb9959da9d8416ef094cac7de8088c0e98f4ec3dfaca470",
+      "origin": "Pressi Pra d'Mill",
+      "destination": "vetta del Montoso",
+      "reportedYear": 2012,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/9/la-vetta-del-montoso/"
+    },
+    {
+      "slug": "memo-anpi-13",
+      "name": "La battaglia dell'Alpe di Balmafol",
+      "region": "Piemonte",
+      "originalGpxSha256": "dd709699c1a8f268493438081100d297907dc815480284152ba2604242e5dc37",
+      "origin": "Alpe Le Combe",
+      "destination": "Alpe di Balmafol",
+      "reportedYear": 2012,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/13/la-battaglia-dellalpe-di-balmafol/"
+    },
+    {
+      "slug": "memo-anpi-16",
+      "name": "Il passo della Galisia",
+      "region": "Piemonte",
+      "originalGpxSha256": "c2f02001051e5173804f15e4db16f48de7cc3771defc29d85ef168b2db58f828",
+      "origin": "Diga del Serrù",
+      "destination": "passo della Galisia",
+      "reportedYear": 2012,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/16/il-passo-della-galisia/"
+    },
+    {
+      "slug": "memo-anpi-21",
+      "name": "I luoghi di Sant'Anna di Stazzema",
+      "region": "Toscana",
+      "originalGpxSha256": "95010122f9d7153dbf4af30a702d49b3f1282a5e292991842ff136c1f4f46bb5",
+      "origin": "Capriglia",
+      "destination": "Monumento ai Martiri",
+      "reportedYear": 2019,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/21/i-luoghi-di-santanna-di-stazzema/"
+    },
+    {
+      "slug": "memo-anpi-23",
+      "name": "Da Colle Magno all'Abbazia di Montecassino",
+      "region": "Lazio",
+      "originalGpxSha256": "842f775fb3332cfd36343b104b0eec73068ea7836a6914f9612f36b0a64376a5",
+      "origin": "Colle Magno",
+      "destination": "Abbazia di Montecassino",
+      "reportedYear": 2019,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/23/da-colle-magno-allabbazia-di-montecassino/"
+    },
+    {
+      "slug": "memo-anpi-32",
+      "name": "Casa Foresta",
+      "region": "Toscana",
+      "originalGpxSha256": "b3f944e6c171619fc95c71d8c8ac4cb628f6639a8ffb2fdc1906f49b251bb071",
+      "origin": "Croce a Mori",
+      "destination": "Casa Foresta",
+      "reportedYear": 2021,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/32/casa-foresta/"
+    },
+    {
+      "slug": "memo-anpi-36",
+      "name": "Porta Sestrera e la Battaglia di Pasqua del 1944",
+      "region": "Piemonte",
+      "originalGpxSha256": "a2caadf3b29545dc35b9299bd47db93a132efd0226f99c8085a05ef65ad4096c",
+      "origin": "Pian delle Gorre",
+      "destination": "Passo Sestrera",
+      "reportedYear": 2019,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/36/porta-sestrera-e-la-battaglia-di-pasqua-del-1944/"
+    },
+    {
+      "slug": "memo-anpi-39",
+      "name": "Il gruppo del Monte Antola",
+      "region": "Liguria",
+      "originalGpxSha256": "16529a87f0963979270a392fad5760fa57923706d98cd137ca41d9b793b55764",
+      "origin": "Torriglia",
+      "destination": "Propata",
+      "reportedYear": 2019,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/39/il-gruppo-del-monte-antola/"
+    },
+    {
+      "slug": "memo-anpi-47",
+      "name": "Verso Cima Grappa",
+      "region": "Veneto",
+      "originalGpxSha256": "c85b865638f99249c42f06f70e586a7caf3fd08db8fdf6b7223148c6c5736750",
+      "origin": "Albergo Forcelletto",
+      "destination": "Rifugio Scarpon",
+      "reportedYear": 2019,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/47/verso-cima-grappa/"
+    },
+    {
+      "slug": "memo-anpi-50",
+      "name": "Sentiero Corbari",
+      "region": "Emilia-Romagna",
+      "originalGpxSha256": "eaa43da730f2c8460d98d2b3183cbe5271083b94d52408f01458bc5d23f965b8",
+      "origin": "Depuratore comunale di Tredozio",
+      "destination": "Ca' Cornio",
+      "reportedYear": null,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/50/sentiero-corbari/"
+    },
+    {
+      "slug": "memo-anpi-52",
+      "name": "Sentiero della memoria di Monte Faeta",
+      "region": "Toscana",
+      "originalGpxSha256": "61403fe8af8ec1ef33fb7adb8d26d123b2f941bd8375fbaddc27d0907ca5b869",
+      "origin": "Coselli, ristorante La Cecca",
+      "destination": "Chiesa di San Pantaleone",
+      "reportedYear": 2021,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/52/sentiero-della-memoria-di-monte-faeta/"
+    },
+    {
+      "slug": "memo-anpi-53",
+      "name": "Camminata della memoria nell'Oltreserchio lucchese",
+      "region": "Toscana",
+      "originalGpxSha256": "f5b80f9d68f05a2a8c19d2958f17c4af6ee4cb672a0b53d3c30a614bc4ae4f49",
+      "origin": "Stazione di Nozzano",
+      "destination": "Nozzano Castello",
+      "reportedYear": 2023,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/53/camminata-della-memoria-nelloltreserchio-lucchese/"
+    },
+    {
+      "slug": "memo-anpi-55",
+      "name": "Sentiero Piccoli Maestri",
+      "region": "Trentino-Alto Adige/Südtirol",
+      "originalGpxSha256": "6a2972d08ec8f125b39406cb7aced22401de7823c3c5979c997a428ae9d90c75",
+      "origin": "Malga Fossetta",
+      "destination": "Selletta tra Cima Incudine e Cima Isidoro",
+      "reportedYear": 2024,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/55/sentiero-piccoli-maestri/"
+    },
+    {
+      "slug": "memo-anpi-71",
+      "name": "CORSA R-ESISTENTE sui sentieri della libertà",
+      "region": "Valle d'Aosta/Vallée d'Aoste",
+      "originalGpxSha256": "f52d89864a87500a82456a4cf047707b6de1ce85101a880f5ab4a71b1852cb58",
+      "origin": "Piazza Martiri della Libertà, Pont Saint-Martin",
+      "destination": "Perloz",
+      "reportedYear": 2015,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/71/corsa-r-esistente-sui-sentieri-della-liberta/"
+    },
+    {
+      "slug": "memo-anpi-73",
+      "name": "Sentieri partigiani della Val Pellice - Bobbio Pellice 1",
+      "region": "Piemonte",
+      "originalGpxSha256": "9a96efca29ca04449bbd7b42c617163b6809ddab736562a0a8b58b90e8620e0b",
+      "origin": "Bobbio Pellice",
+      "destination": "Col Barant",
+      "reportedYear": null,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/73/sentieri-partigiani-della-val-pellice-bobbio-pellice-1/"
+    },
+    {
+      "slug": "memo-anpi-111",
+      "name": "Sentiero della memoria del partigiano Magnino Magni",
+      "region": "Emilia-Romagna",
+      "originalGpxSha256": "0428f9e95dd6351dd75f63779047f4dce7f177fca0acef7a34c72c40d71b6f93",
+      "origin": "Taviano",
+      "destination": "Pavana",
+      "reportedYear": 2022,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/111/sentiero-della-memoria-del-partigiano-magnino-magni/"
+    },
+    {
+      "slug": "memo-anpi-134",
+      "name": "Percorso rosa: Piazza Isodoro Pestarini - Via Marzabotto (GE)",
+      "region": "Liguria",
+      "originalGpxSha256": "f0c567f7c946ccfc71592debe9734834a1955c7bc84fa6663f308f0d32b36db1",
+      "origin": "Piazzale Isidoro Pestarino, 3",
+      "destination": "Via Marzabotto",
+      "reportedYear": null,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/134/percorso-rosa-piazza-isodoro-pestarini-via-marzabotto-ge/"
+    },
+    {
+      "slug": "memo-anpi-135",
+      "name": "Percorso viola: Piazza Nicolò Montano - Via Bartolomeo Bianco (GE)",
+      "region": "Liguria",
+      "originalGpxSha256": "40be386a36ab210c14eb7579ee8382d343b44207bfffb049407d0651a7365e53",
+      "origin": "PIazza NIcolò Montano",
+      "destination": "Via Bartolomeo Bianco",
+      "reportedYear": null,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/135/percorso-viola-piazza-nicolo-montano-via-bartolomeo-bianco-ge/"
+    },
+    {
+      "slug": "memo-anpi-136",
+      "name": "Percorso arancione: Piazza Riccardo Masnata - Casa e Parco della Nora (GE)",
+      "region": "Liguria",
+      "originalGpxSha256": "c221990020edff36260e48737e68cac801a6d61997d8feec95a66941acee819e",
+      "origin": "Piazza Riccardo Masnata",
+      "destination": "Casa e Parco della Nora",
+      "reportedYear": null,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/136/percorso-arancione-piazza-riccardo-masnata-casa-e-parco-della-nora-ge/"
+    },
+    {
+      "slug": "memo-anpi-137",
+      "name": "Percorso verde: Via Walter Fillak - Forte Tenaglia (GE)",
+      "region": "Liguria",
+      "originalGpxSha256": "9b5a439f75a30c4520a7e91b7c0b17c9ebd53f719902e364da9a62f458f78612",
+      "origin": "Via Walter Fillak",
+      "destination": "Forte Tenaglia",
+      "reportedYear": null,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/137/percorso-verde-via-walter-fillak-forte-tenaglia-ge/"
+    },
+    {
+      "slug": "memo-anpi-138",
+      "name": "Percorso azzurro: Via Digione - Ponte Umberto Pini (GE)",
+      "region": "Liguria",
+      "originalGpxSha256": "69121a3db70d83a4dc1f4b95973c1130171b861e5ac79ee172a6c786aac33ff2",
+      "origin": "Via Digione",
+      "destination": "Lapide Umberto Pini",
+      "reportedYear": null,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/138/percorso-azzurro-via-digione-ponte-umberto-pini-ge/"
+    },
+    {
+      "slug": "memo-anpi-139",
+      "name": "Percorso urbano della Memoria ad Ancona",
+      "region": "Marche",
+      "originalGpxSha256": "5ae80f148f8023b3fc3383ebe40c3b7b1b4cbafac60f8715438373ec6ede9fa1",
+      "origin": "Archi",
+      "destination": "Monumento alla Resistenza di Borgo Rodi",
+      "reportedYear": 2023,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/139/percorso-urbano-della-memoria-ad-ancona/"
+    },
+    {
+      "slug": "memo-anpi-140",
+      "name": "Sentiero della Liberazione di Firenze",
+      "region": "Toscana",
+      "originalGpxSha256": "19d4c77ff9e94d06515b39f21b1074fd0323a6a6ceaad7a54d6491a6d0e45f7f",
+      "origin": "Monte Giovi",
+      "destination": "Parco del Mensola",
+      "reportedYear": 2024,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/140/sentiero-della-liberazione-di-firenze/"
+    },
+    {
+      "slug": "memo-anpi-149",
+      "name": "L'alta via di Emilio Canzi",
+      "region": "Emilia-Romagna",
+      "originalGpxSha256": "fa3b7419ddbd55cd5df463a0c1f5f24033e96e5fc6f85af56fe0b32215755e8f",
+      "origin": "Perino di Coli (PC)",
+      "destination": "Peli di Coli (PC)",
+      "reportedYear": 2024,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/149/lalta-via-di-emilio-canzi/"
+    },
+    {
+      "slug": "memo-anpi-158",
+      "name": "Marcia sui Sentieri della Memoria - da Valdiola",
+      "region": "Marche",
+      "originalGpxSha256": "d7e9ef19ca6f11aa2cf2ba113471d6edfccd827ced45b518ed310f0eb34aa3c8",
+      "origin": "Valdiola alta",
+      "destination": "Monumento del Capitano",
+      "reportedYear": 2023,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/158/marcia-sui-sentieri-della-memoria-da-valdiola/"
+    },
+    {
+      "slug": "memo-anpi-160",
+      "name": "Passeggiata della memoria di Montecelio",
+      "region": "Lazio",
+      "originalGpxSha256": "146986af6c581d295deb5e6fe0b41cf92e12327f92aff3b7365ef90db021f9d6",
+      "origin": "Belvedere Riccardo Franceschelli",
+      "destination": "Villa Comunale di Montecelio",
+      "reportedYear": 2024,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/160/passeggiata-della-memoria-di-montecelio/"
+    },
+    {
+      "slug": "memo-anpi-172",
+      "name": "Sentiero della Memoria - Pievecchia, Berceto e Podernuovo",
+      "region": "Toscana",
+      "originalGpxSha256": "8ecf25e1b2bcd9d07f9f58d7a79758206a5d64b03f7537579f264487b33e7891",
+      "origin": "Pontassieve",
+      "destination": "Consuma",
+      "reportedYear": 2009,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/172/sentiero-della-memoria-pievecchia-berceto-e-podernuovo/"
+    },
+    {
+      "slug": "memo-anpi-175",
+      "name": "Sentiero della scelta",
+      "region": "Emilia-Romagna",
+      "originalGpxSha256": "e250bf55e69ab6604a499db648d3f909a9fe82169cdb8a5b305d6616b2f11d4f",
+      "origin": "Quattro Castella (RE)",
+      "destination": "Ciano d'Enza",
+      "reportedYear": 2021,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/175/sentiero-della-scelta/"
+    },
+    {
+      "slug": "memo-anpi-187",
+      "name": "Sentiero della Resistenza civile",
+      "region": "Emilia-Romagna",
+      "originalGpxSha256": "aa54490715364275fd5b0ee99bdb237a35f74abaea175b069d01ac77be5abd48",
+      "origin": "Casina",
+      "destination": "Felina",
+      "reportedYear": 2021,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/187/sentiero-della-resistenza-civile/"
+    },
+    {
+      "slug": "memo-anpi-190",
+      "name": "Sentiero della Liberazione",
+      "region": "Emilia-Romagna",
+      "originalGpxSha256": "2c385706f9339903233d5f2b396605c8cb98cea3bc4ec44b9b16f25ed9a81a40",
+      "origin": "Vezzano",
+      "destination": "Reggio Emilia",
+      "reportedYear": 2021,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/190/sentiero-della-liberazione/"
+    },
+    {
+      "slug": "memo-anpi-191",
+      "name": "Sentiero \"Andiamo sul Lama!\"",
+      "region": "Emilia-Romagna",
+      "originalGpxSha256": "1da10828e423442e070adcbaf6e55c9cbe27b70ccd15a939c6fce1f25bbd3727",
+      "origin": "Gariboia di Morfasso",
+      "destination": "Monte di Lama",
+      "reportedYear": 2024,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/191/sentiero-andiamo-sul-lama/"
+    },
+    {
+      "slug": "memo-anpi-205",
+      "name": "Sentiero del 7° battaglione \"Ovidio Sabatini\"",
+      "region": "Toscana",
+      "originalGpxSha256": "7f93f098fe829de7e06bd6051dede8367ee62b98fcfc98661021bfdf032252be",
+      "origin": "Prato della Contessa",
+      "destination": "Campo dei partigiani",
+      "reportedYear": 2024,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/205/sentiero-del-7-battaglione-ovidio-sabatini/"
+    },
+    {
+      "slug": "memo-anpi-206",
+      "name": "Marcia Marco Redelonghi",
+      "region": "Friuli-Venezia Giulia",
+      "originalGpxSha256": "91e1816cd73047eee0ed68ff66769f52666979bf08c8a0f3e83f6ff8fe17234e",
+      "origin": "Stupizza/Štupca",
+      "destination": "Monumento a Redelonghi",
+      "reportedYear": 2024,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/206/marcia-marco-redelonghi/"
+    },
+    {
+      "slug": "memo-anpi-209",
+      "name": "Sentiero della Libertà di Vallucciole",
+      "region": "Toscana",
+      "originalGpxSha256": "d3d6284d2c2597c3f2e5cd4e44fcebce10a05de8911e098b67373e2f516959fb",
+      "origin": "Vallucciole",
+      "destination": "Giuncheto",
+      "reportedYear": 2024,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/209/sentiero-della-liberta-di-vallucciole/"
+    },
+    {
+      "slug": "memo-anpi-212",
+      "name": "Itinerario Memoriale di Monte Sole",
+      "region": "Emilia-Romagna",
+      "originalGpxSha256": "bff6cbb9fdc12fd8db5f639b82d89a867fddb38dd869df3d62d371a710929f35",
+      "origin": "Pioppe di Salvaro",
+      "destination": "Pian di Venola",
+      "reportedYear": 2024,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/212/itinerario-memoriale-di-monte-sole/"
+    },
+    {
+      "slug": "memo-anpi-235",
+      "name": "La Benedicta - Cascina Poggio e Cascina Menta",
+      "region": "Piemonte",
+      "originalGpxSha256": "f2faa1e4fab2e7dcc8d0ec4611346d94823c26535014aa325f5926f0a8b2c7d1",
+      "origin": "Cappella dell'Assunta",
+      "destination": "Cascina Menta",
+      "reportedYear": 2012,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/235/la-benedicta-cascina-poggio-e-cascina-menta/"
+    },
+    {
+      "slug": "memo-anpi-237",
+      "name": "La Benedicta - Cascina Grilla",
+      "region": "Liguria",
+      "originalGpxSha256": "13f7981c4e4bad7be01face615704593cbef759bdf1637aaaaa9d80ec44fbbad",
+      "origin": "Capanne di Marcarolo",
+      "destination": "Cascina Grilla",
+      "reportedYear": 2012,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/237/la-benedicta-cascina-grilla/"
+    },
+    {
+      "slug": "memo-anpi-239",
+      "name": "La Benedicta - Cascina Nespolo e Monte Tobbio",
+      "region": "Piemonte",
+      "originalGpxSha256": "c0186ddd18ca31cea9f474a27f849d0356229272e3bc4457e4b0d2a9e4d64f64",
+      "origin": "Guado Gorzente",
+      "destination": "Monte Tobbio",
+      "reportedYear": 2012,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/239/la-benedicta-cascina-nespolo-e-monte-tobbio/"
+    },
+    {
+      "slug": "memo-anpi-240",
+      "name": "La Benedicta - Cascina Cornagetta e Cascina Lombardo",
+      "region": "Piemonte",
+      "originalGpxSha256": "d05c09318c190f8fb57c56bc3a5f1c45a7144e847fdf11852bc847c11367b61f",
+      "origin": "I Foi",
+      "destination": "Cascina Lombardo",
+      "reportedYear": 2012,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/240/la-benedicta-cascina-cornagetta-e-cascina-lombardo/"
+    },
+    {
+      "slug": "memo-anpi-243",
+      "name": "In vetta alla Fontanabuona",
+      "region": "Liguria",
+      "originalGpxSha256": "aa3029c703e95a89e323354050084cb0b70d1379c886247b785d18d24cc720ef",
+      "origin": "Sella della Giassina",
+      "destination": "Barbagelata",
+      "reportedYear": 1997,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/243/in-vetta-alla-fontanabuona/"
+    },
+    {
+      "slug": "memo-anpi-250",
+      "name": "Sentiero della Pace",
+      "region": "Toscana",
+      "originalGpxSha256": "046a6b55ee54fd85de56b7b5b278cf443ec74c5fcccc7fa995ba11d1bb8c666f",
+      "origin": "Travalle",
+      "destination": "Valibona",
+      "reportedYear": 2005,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/250/sentiero-della-pace/"
+    },
+    {
+      "slug": "memo-anpi-258",
+      "name": "Sentiero dei partigiani",
+      "region": "Piemonte",
+      "originalGpxSha256": "94f63737aad068c11a04fe579332ce75ea7f32e638180ab646ff00460b26c17b",
+      "origin": "Raina",
+      "destination": "Pian dei lupi",
+      "reportedYear": null,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/258/sentiero-dei-partigiani/"
+    },
+    {
+      "slug": "memo-anpi-261",
+      "name": "Sentiero del partigiano - Angelo Gotti",
+      "region": "Lombardia",
+      "originalGpxSha256": "b8e9124361d8db861be3a331776d9150054448f1e46b6375fc7009430e1fa3ef",
+      "origin": "Clanezzo",
+      "destination": "Cascina Como",
+      "reportedYear": null,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/261/sentiero-del-partigiano-angelo-gotti/"
+    },
+    {
+      "slug": "memo-anpi-264",
+      "name": "Sentiero della Resistenza",
+      "region": "Piemonte",
+      "originalGpxSha256": "f11388083ccb9a6ebd4437e1e296e668fffb2136f6d21181d5583c2ef25f3ccd",
+      "origin": "Isoardi",
+      "destination": "Colle della Vaccera",
+      "reportedYear": null,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/264/sentiero-della-resistenza/"
+    },
+    {
+      "slug": "memo-anpi-265",
+      "name": "Sentiero della Memoria",
+      "region": "Marche",
+      "originalGpxSha256": "93c5bea760655a9b031d774735c85ecde6039b3309a9371f75e2ebee9c12f8d6",
+      "origin": "Colle San Marco",
+      "destination": "Strada provinciale 76",
+      "reportedYear": 2008,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/265/sentiero-della-memoria/"
+    },
+    {
+      "slug": "memo-anpi-271",
+      "name": "Itinerario dei luoghi della memoria a Prato",
+      "region": "Toscana",
+      "originalGpxSha256": "d829b6b8bd1e2397058c54d7e326430b729869b6e58702c044293d7c70576704",
+      "origin": "Piazza Santa Maria delle Carceri",
+      "destination": "Museo della Deportazione e Resistenza",
+      "reportedYear": 2024,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/271/itinerario-dei-luoghi-della-memoria-a-prato/"
+    },
+    {
+      "slug": "memo-anpi-274",
+      "name": "Scolpiti nella memoria",
+      "region": "Toscana",
+      "originalGpxSha256": "362f849bf8ddf9b0a7d4d9dbf7e63ccd04449a95b72d014646923345b63b1d6b",
+      "origin": "piazza Poggio del Sole",
+      "destination": "piazzetta San Niccolò",
+      "reportedYear": 2024,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/274/scolpiti-nella-memoria/"
+    },
+    {
+      "slug": "memo-anpi-276",
+      "name": "Itinerario della memoria di San Polo",
+      "region": "Toscana",
+      "originalGpxSha256": "ca86d0f10374909163c0d571269e10335026efa0deadf6fa8f90b76ac2aa5ae2",
+      "origin": "Mulin dei Falchi - Pietramal",
+      "destination": "San Polo",
+      "reportedYear": 2024,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/276/itinerario-della-memoria-di-san-polo/"
+    },
+    {
+      "slug": "memo-anpi-298",
+      "name": "I Sentieri della Libertà. Valli Borbera e Spinti #7",
+      "region": "Liguria",
+      "originalGpxSha256": "7f31fb04761f3bb30ce745c1ecfcf3b95f43c7af02d635e14cef3cc525790131",
+      "origin": "Capanne di Carrega",
+      "destination": "San Fermo",
+      "reportedYear": null,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/298/i-sentieri-della-liberta-valli-borbera-e-spinti-7/"
+    },
+    {
+      "slug": "memo-anpi-299",
+      "name": "I Sentieri della Libertà. Valli Borbera e Spinti #2",
+      "region": "Piemonte",
+      "originalGpxSha256": "df00563f88a190e05c9eee57e1964422f83475de47d12ba9b9f50613adeb6722",
+      "origin": "Stazzano",
+      "destination": "Pertuso",
+      "reportedYear": null,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/299/i-sentieri-della-liberta-valli-borbera-e-spinti-2/"
+    },
+    {
+      "slug": "memo-anpi-308",
+      "name": "Sentiero della Libertà",
+      "region": "Emilia-Romagna",
+      "originalGpxSha256": "a8a41dbe048feaaeb2597785e0839bf24847e4412205005a46ab740312c1bf2a",
+      "origin": "Croce del Biserno",
+      "destination": "Pian del Grado",
+      "reportedYear": null,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/308/sentiero-della-liberta/"
+    },
+    {
+      "slug": "memo-anpi-309",
+      "name": "Il sentiero della memoria di Ascoli Piceno",
+      "region": "Marche",
+      "originalGpxSha256": "1b2142b9e54147f7f4543ae27810c1e938ca0b401a4a258ce7b970f23ec5a2f2",
+      "origin": "Colle di san Marco",
+      "destination": "SP76, pressi Monte Giammatura",
+      "reportedYear": 2025,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/309/il-sentiero-della-memoria-di-ascoli-piceno/"
+    },
+    {
+      "slug": "memo-anpi-310",
+      "name": "Percorso della memoria di Canoscio",
+      "region": "Umbria",
+      "originalGpxSha256": "3772a15e30cb377dd2c464c3f54b518b6e21805f5731470e3e309c8e9aee094b",
+      "origin": "San Secondo",
+      "destination": "Pampanano",
+      "reportedYear": null,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/310/percorso-della-memoria-di-canoscio/"
+    },
+    {
+      "slug": "memo-anpi-312",
+      "name": "Cammino della Memoria",
+      "region": "Marche",
+      "originalGpxSha256": "7237d14c9fc6b8fbc92837acc63f86dc29a23a00e45e0cd1d2a2f0b80530ca0a",
+      "origin": "Macereto",
+      "destination": "Vena d'oro",
+      "reportedYear": 2024,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/312/cammino-della-memoria/"
+    },
+    {
+      "slug": "memo-anpi-359",
+      "name": "Marcia sui Sentieri della Memoria - da Braccano",
+      "region": "Marche",
+      "originalGpxSha256": "7e6c8fb77148995453fef01d1bb8b9dce8e506983d9ca261080e258dc925c7d1",
+      "origin": "Braccano",
+      "destination": "Monumento del Capitano",
+      "reportedYear": 2024,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/359/marcia-sui-sentieri-della-memoria-da-braccano/"
+    },
+    {
+      "slug": "memo-anpi-363",
+      "name": "Marcia sui Sentieri della Memoria - da Prati di Gagliole",
+      "region": "Marche",
+      "originalGpxSha256": "e4bc97d5e0c89062868e4d4319d6325e7fb82bb97eda7a4cd6e00ff332a0f262",
+      "origin": "Prati di Gagliole",
+      "destination": "Monumento del Capitano",
+      "reportedYear": 2024,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/363/marcia-sui-sentieri-della-memoria-da-prati-di-gagliole/"
+    },
+    {
+      "slug": "memo-anpi-367",
+      "name": "Camminata Mario Zeduri \"Tormenta\"",
+      "region": "Lombardia",
+      "originalGpxSha256": "f5ffc3317a80dbaf4f8473ff6f60624553302e39953caa60df79c5b0fca49f88",
+      "origin": "Fanovo",
+      "destination": "Malga Lunga",
+      "reportedYear": 2023,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/367/camminata-mario-zeduri-tormenta/"
+    },
+    {
+      "slug": "memo-anpi-375",
+      "name": "Sentiero del partigiano e della Resistenza",
+      "region": "Veneto",
+      "originalGpxSha256": "eb70b6de8c5393738df79f76605716c1fe22fe660c124d516e8bd97124f5145c",
+      "origin": "Fonte Abelina",
+      "destination": "Malga Campodavanti",
+      "reportedYear": null,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/375/sentiero-del-partigiano-e-della-resistenza/"
+    },
+    {
+      "slug": "memo-anpi-382",
+      "name": "Venezia, i luoghi della deportazione - Cannaregio",
+      "region": "Veneto",
+      "originalGpxSha256": "707b3c1d87f971a7d1350a59225bd9534dccead93cea7b1a5598c96cd1e1a312",
+      "origin": "Campiello S. Maria Nova",
+      "destination": "Campo del Ghetto Novo",
+      "reportedYear": null,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/382/venezia-i-luoghi-della-deportazione-cannaregio/"
+    },
+    {
+      "slug": "memo-anpi-383",
+      "name": "Venezia, i luoghi della Resistenza - dall’Ospedale civile ai giardini di Castello",
+      "region": "Veneto",
+      "originalGpxSha256": "8e5e0ca01cc00beb428ab393adfdddefee6dbabaea6e601cf3a25222d9d5a79d",
+      "origin": "Ospedale civile",
+      "destination": "Giardini di Castello",
+      "reportedYear": null,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/383/venezia-i-luoghi-della-resistenza-dallospedale-civile-ai-giardini-di-castello/"
+    },
+    {
+      "slug": "memo-anpi-384",
+      "name": "Venezia, i luoghi della Resistenza - dalla stazione di S. Lucia ai Gesuiti",
+      "region": "Veneto",
+      "originalGpxSha256": "aa41834777593e9b5feb95196f4a9738591a90c4a02a56406ad136e915c7127a",
+      "origin": "Stazione di S. Lucia",
+      "destination": "I Gesuiti",
+      "reportedYear": null,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/384/venezia-i-luoghi-della-resistenza-dalla-stazione-di-s-lucia-ai-gesuiti/"
+    },
+    {
+      "slug": "memo-anpi-385",
+      "name": "Venezia, i luoghi della Resistenza - da Piazzale Roma al teatro Goldoni",
+      "region": "Veneto",
+      "originalGpxSha256": "eb7fcef7cb7ecf5274cf4b79b88454a0eda732fd80afd1dbffca8cf1e0572bea",
+      "origin": "Piazzale Roma",
+      "destination": "Teatro Goldoni",
+      "reportedYear": null,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/385/venezia-i-luoghi-della-resistenza-da-piazzale-roma-al-teatro-goldoni/"
+    },
+    {
+      "slug": "memo-anpi-386",
+      "name": "Venezia, i luoghi della deportazione - San Marco e San Polo",
+      "region": "Veneto",
+      "originalGpxSha256": "9212b8d0fb1256addcba2848d6f4e1fb46d1fa134cd21a09aba61dd1ecccfedb",
+      "origin": "Calle Larga XX Marzo",
+      "destination": "Campo Sant’Aponal",
+      "reportedYear": null,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/386/venezia-i-luoghi-della-deportazione-san-marco-e-san-polo/"
+    },
+    {
+      "slug": "memo-anpi-387",
+      "name": "Sentieri Todeschini - da Pezzapraa al Pizzo Cavallo",
+      "region": "Lombardia",
+      "originalGpxSha256": "932f431c34306a3411254821ffc3a7b6be4859978430099d97da6386162fb661",
+      "origin": "Pezzapraa",
+      "destination": "Pizzo Cavallo",
+      "reportedYear": 2025,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/387/sentieri-todeschini-da-pezzapraa-al-pizzo-cavallo/"
+    },
+    {
+      "slug": "memo-anpi-389",
+      "name": "Sentieri Todeschini - da Casarsa al Lago dell'Inferno",
+      "region": "Lombardia",
+      "originalGpxSha256": "73fc111bf66ee62bedb7f3e4592a37da1a9115555408ad4de7b1b3b7036d60fe",
+      "origin": "Alpe Casarsa",
+      "destination": "Lago dell'Inferno",
+      "reportedYear": 2025,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/389/sentieri-todeschini-da-casarsa-al-lago-dellinferno/"
+    },
+    {
+      "slug": "memo-anpi-392",
+      "name": "La lotta di Liberazione del Pigneto",
+      "region": "Lazio",
+      "originalGpxSha256": "6bd6de7782b144c95905690bbd2240f8e80a2ba06a19c834a62c547572e55887",
+      "origin": "via Ascoli Piceno 18",
+      "destination": "Parco delle energie",
+      "reportedYear": 2021,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/392/la-lotta-di-liberazione-del-pigneto/"
+    },
+    {
+      "slug": "memo-anpi-393",
+      "name": "Sentieri Todeschini - da Casarsa ad Agrogno",
+      "region": "Lombardia",
+      "originalGpxSha256": "88ad038119394ef55eaf8a0490fd2c2d20c3262189c9250d5390f6c9f97843a1",
+      "origin": "Alpe Casarsa",
+      "destination": "Alpe di Agrogno",
+      "reportedYear": 2025,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/393/sentieri-todeschini-da-casarsa-ad-agrogno/"
+    },
+    {
+      "slug": "memo-anpi-394",
+      "name": "Sentieri Todeschini - da Casarsa a Pio X",
+      "region": "Lombardia",
+      "originalGpxSha256": "24a48ea7840abcdf5a17e54afb25eecb2d864c8d6e475f8bc8e44fc0539cf6e6",
+      "origin": "Alpe Casarsa",
+      "destination": "Casa Alpina Pio X",
+      "reportedYear": 2025,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/394/sentieri-todeschini-da-casarsa-a-pio-x/"
+    },
+    {
+      "slug": "memo-anpi-395",
+      "name": "Dalla Villa Masnada a Petosino",
+      "region": "Lombardia",
+      "originalGpxSha256": "8225b354c92810e893eac0e8aa00bad9a65f8fa9421463a6ed92d3ab679dcc9d",
+      "origin": "Villa Masnada",
+      "destination": "Madonna della Castagna",
+      "reportedYear": null,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/395/dalla-villa-masnada-a-petosino/"
+    },
+    {
+      "slug": "memo-anpi-398",
+      "name": "Da Foppolo al lago Venina",
+      "region": "Lombardia",
+      "originalGpxSha256": "462ce076cd1aaeb55365ddb14802a7c64ce837b2467c390ec93a536ee3329f26",
+      "origin": "Foppolo",
+      "destination": "lago di Venina",
+      "reportedYear": null,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/398/da-foppolo-al-lago-venina/"
+    },
+    {
+      "slug": "memo-anpi-399",
+      "name": "Dai Laghi Gemelli a Rovetta",
+      "region": "Lombardia",
+      "originalGpxSha256": "9d172e6068c6a4b4b27017f8d662ede7d589b0adb67991f554ff58ff9a1adae2",
+      "origin": "Rifugio dei Laghi Gemelli",
+      "destination": "Rovetta",
+      "reportedYear": null,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/399/dai-laghi-gemelli-a-rovetta/"
+    },
+    {
+      "slug": "memo-anpi-403",
+      "name": "Da Catremerio a Sant’Antonio Abbandonato",
+      "region": "Lombardia",
+      "originalGpxSha256": "f87a97d1034c20ae5d751f37f1a421b7ab8b749e14c81dc534781ab6fc664f99",
+      "origin": "Catremerio",
+      "destination": "Sant’Antonio Abbandonato",
+      "reportedYear": null,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/403/da-catremerio-a-santantonio-abbandonato/"
+    },
+    {
+      "slug": "memo-anpi-456",
+      "name": "Sentiero della Resistenza - Lago di Costa Brunella",
+      "region": "Trentino-Alto Adige/Südtirol",
+      "originalGpxSha256": "e367d6c16264fb53f6be5aa9f00f318aa86d99ac9806b66816c8884ed2dfb68a",
+      "origin": "Malga Sorgazza",
+      "destination": "Lago di Costa Brunella",
+      "reportedYear": 2025,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/456/sentiero-della-resistenza-lago-di-costa-brunella/"
+    },
+    {
+      "slug": "memo-anpi-497",
+      "name": "Itinerario didattico sui luoghi della Resistenza a Tivoli",
+      "region": "Lazio",
+      "originalGpxSha256": "f6de6188c948faca465c187bd86639b98685fc96602ff2423c6aed3231c5fdef",
+      "origin": "Anfiteatro",
+      "destination": "piazza Rivarola",
+      "reportedYear": 2026,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/497/itinerario-didattico-sui-luoghi-della-resistenza-a-tivoli/"
+    },
+    {
+      "slug": "memo-anpi-509",
+      "name": "Percorso della Brigata Lys Perloz",
+      "region": "Valle d'Aosta/Vallée d'Aoste",
+      "originalGpxSha256": "ddbe1f7a60b55625e4eacea321949cccc3ac81a1e0f41cc01453e4872ae3f74a",
+      "origin": "Tour d'Hérères",
+      "destination": "Mont Rot",
+      "reportedYear": null,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/509/percorso-della-brigata-lys-perloz/"
+    },
+    {
+      "slug": "memo-anpi-510",
+      "name": "Percorso Banda 183° Lexert",
+      "region": "Valle d'Aosta/Vallée d'Aoste",
+      "originalGpxSha256": "377b2eaa64dcf96a460a9d70a7d91dd88caffb7a1911679e8d03f25ce93ef5e2",
+      "origin": "Thuy Dessus",
+      "destination": "Morgnetta",
+      "reportedYear": null,
+      "trackUrl": "https://memo.anpi.it/percorsi/gpx/510/percorso-banda-183-lexert/"
+    },
+    {
+      "slug": "rpe-piemonte-abb",
+      "name": "Anello big bench",
+      "region": "Piemonte",
+      "rpeId": "ABB",
+      "sourceUrl": "https://www.geoportale.piemonte.it/geonetwork/geonetwork/api/records/r_piemon:5202db04-0c5f-4417-b9af-de3949066860",
+      "sourceGeometry": "EPSG:32632 converted to WGS84"
+    },
+    {
+      "slug": "rpe-piemonte-acc",
+      "name": "Anello castellazzo b.da - castelspina",
+      "region": "Piemonte",
+      "rpeId": "ACC",
+      "sourceUrl": "https://www.geoportale.piemonte.it/geonetwork/geonetwork/api/records/r_piemon:5202db04-0c5f-4417-b9af-de3949066860",
+      "sourceGeometry": "EPSG:32632 converted to WGS84"
+    },
+    {
+      "slug": "rpe-piemonte-amc",
+      "name": "Anello di Montecastello",
+      "region": "Piemonte",
+      "rpeId": "AMC",
+      "sourceUrl": "https://www.geoportale.piemonte.it/geonetwork/geonetwork/api/records/r_piemon:5202db04-0c5f-4417-b9af-de3949066860",
+      "sourceGeometry": "EPSG:32632 converted to WGS84"
+    }
+  ],
+  "memoCount": 76,
+  "piemonteCount": 3
+}
