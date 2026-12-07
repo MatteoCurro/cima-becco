@@ -10,6 +10,15 @@
   margin:0; padding:12px 15px; background:#fff; color:#153e30;
   box-shadow:0 6px 25px #0e292f22; font:700 12px/1.5 var(--cbv1-font-body);
 }
+.cbv1-route__map-search {
+  position:absolute; z-index:11; top:14px; left:14px;
+  max-width:min(290px,calc(100% - 104px)); margin:0;
+  box-shadow:0 4px 16px #0e292f22;
+}
+.cbv1-route__map-zoom {
+  background:#fff; color:var(--cbv1-green); padding:10px 12px;
+  font:750 13px/1.35 var(--cbv1-font-body); pointer-events:none;
+}
 .cbv1-route-shell .cbv1-rail__filters .cbv1-route__filters { display:grid; gap:13px; min-width:0; }
 .cbv1-route__filters .header-search {
   position:relative; width:100%; max-width:100%; display:flex;

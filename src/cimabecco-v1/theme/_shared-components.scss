@@ -35,13 +35,17 @@
 
 /* La stessa riga editoriale viene istanziata da ogni adapter dell'indice. */
 .cbv1-row { position: relative; gap: clamp(12px,1.4vw,25px);
-  padding: clamp(17px,2vw,28px) 25px clamp(17px,2vw,28px) 0;
+  padding: clamp(17px,2vw,28px) 0;
+  min-width: 0;
   color: inherit; text-decoration: none; min-height: 120px; }
+.cbv1-row__copy { width: 100%; min-width: 0; padding-right: 28px; box-sizing: border-box; }
 .cbv1-row__eyebrow, .cbv1-index__eyebrow { font-size: 11px; font-weight: 850; letter-spacing: .075em; color: var(--cbv1-green-soft); }
 .cbv1-row__title { font: 850 clamp(20px,2vw,32px)/1.08 var(--cbv1-font-display); letter-spacing: -.035em; margin: 8px 0; overflow-wrap: anywhere; }
 .cbv1-row__summary { font-size: 13px; line-height: 1.4; margin: 10px 0 0; }
 .cbv1-row__facts { font-size: 12px; font-weight: 750; line-height: 1.4; margin: 9px 0 0; }
-.cbv1-row__media { margin: 0; flex: 0 0 clamp(80px,11vw,145px); align-self: stretch; min-height: 92px; background: #d7e5d7; }
+.cbv1-row__media { margin: 0; align-self: stretch; min-width: 0; background: #d7e5d7; }
+.cbv1-row__visual { height: clamp(98px, 30vw, 155px); overflow: hidden; }
+.cbv1-row__visual > * { width: 100%; height: 100%; }
 .cbv1-row__media img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 92px; }
 .cbv1-row__media-placeholder { min-height: 92px; height: 100%; background: #e4ece4; color: var(--cbv1-green-soft); text-align: center; }
 .cbv1-row__media-placeholder span { font: 900 39px/1 var(--cbv1-font-display); }
@@ -65,8 +69,6 @@
 .cbv1-shell .cbv1-stage__media > .cb-alpine-map,
 .cbv1-shell .cbv1-stage__media > .cb-alpine-map-wrapper { height: 100%; }
 @media (max-width:730px) {
-  .cbv1-row { padding-right: 22px; }
-  .cbv1-row__media { flex-basis: 94px; min-height: 87px; }
   .cbv1-rail__source { display: none; }
 }
 

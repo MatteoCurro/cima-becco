@@ -92,3 +92,21 @@ test('Sentieri distinguishes national CAI count and makes the latest official tr
   await trail.click();
   await expect(page.getByRole('heading',{level:1,name:/Forca di Presta.*Monte Vettore/i})).toBeVisible();
 });
+
+test('shared index cards keep details above their preview on mobile', async ({ page }) => {
+  await page.setViewportSize({ width:390, height:844 });
+  await page.goto('/palestre/', { waitUntil:'domcontentloaded' });
+  const row=page.locator('.cbv1-index__results .cbv1-row').first();
+  const copy=row.locator('.cbv1-row__copy');
+  const media=row.locator('.cbv1-row__visual');
+  await expect(copy.getByRole('heading', { level:2 })).toBeVisible();
+  await expect(media).toBeVisible();
+  const layout=await row.evaluate(el=>{
+    const details=el.querySelector('.cbv1-row__copy')!.getBoundingClientRect();
+    const media=el.querySelector('.cbv1-row__visual')!.getBoundingClientRect();
+    return { gap:media.top-details.bottom, sameStart:Math.abs(details.left-media.left) };
+  });
+  expect(layout.gap).toBeGreaterThanOrEqual(0);
+  expect(layout.sameStart).toBeLessThan(2);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(3);
+});

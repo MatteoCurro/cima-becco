@@ -180,10 +180,11 @@ interface MapViewProps {
 function boundsMeaningfullyChanged(
   prev: { west: number; south: number; east: number; north: number } | null,
   next: { west: number; south: number; east: number; north: number },
+  tolerance = 0.1,
 ): boolean {
   if (!prev) return true;
-  const tolX = Math.abs(next.east - next.west) * 0.1;
-  const tolY = Math.abs(next.north - next.south) * 0.1;
+  const tolX = Math.abs(next.east - next.west) * tolerance;
+  const tolY = Math.abs(next.north - next.south) * tolerance;
   return (
     Math.abs(prev.west - next.west) > tolX ||
     Math.abs(prev.east - next.east) > tolX ||
@@ -712,7 +713,7 @@ export function MapView({
         east: b.getEast(),
         north: b.getNorth(),
       };
-      if (!boundsMeaningfullyChanged(viewportBoundsRef.current, next)) return;
+      if (!boundsMeaningfullyChanged(viewportBoundsRef.current, next, 0.02)) return;
       viewportBoundsRef.current = next;
       onViewportRef.current?.(next, Boolean(event?.originalEvent));
     };
@@ -805,7 +806,7 @@ export function MapView({
     map.on('load', () => {
       if (lastFrameRef.current) frameTo(map, lastFrameRef.current, 0);
     });
-    map.on('moveend', () => reportViewport());
+    map.on('moveend', event => reportViewport(event));
     map.on('moveend', () => refreshMarkers());
     map.on('moveend', () => layoutMarkers());
     map.on('zoomend', () => layoutMarkers());
