@@ -66,6 +66,11 @@ def build(plan, public, output):
         "stats": {"checked": len(seen), "derivatives": len(variants),
                   "originalBytes": original_total, "indexBytes": optimized_total}
     }, sort_keys=True) + "\n", encoding="utf-8")
+    index = output / "data" / "atlas" / "gym-index-thumbs-v1.json"
+    index.parent.mkdir(parents=True, exist_ok=True)
+    index.write_text(json.dumps({"version": 1, "entries": {
+        url: variant["url"] for url, variant in variants.items()
+    }}, sort_keys=True, separators=(",", ":")) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
