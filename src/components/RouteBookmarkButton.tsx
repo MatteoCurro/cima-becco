@@ -7,15 +7,15 @@ import { HeartIcon } from './icons';
  * `aria-pressed` carrying the on/off state; the tooltip says what a tap does.
  * `variant` picks the look: over a card photo, or a round panel button.
  */
-export function RouteBookmarkButton({ route, variant }: { route: Route; variant: 'card' | 'panel' }) {
+export function RouteBookmarkButton({ route, variant }: { route: Route; variant: 'card' | 'panel' | 'index' }) {
   const bookmarks = useRouteBookmarks();
   const on = bookmarks.has(route.slug);
   const tip = on ? 'Remove from Saved' : 'Save route';
   return (
     <button
       type="button"
-      className={`${variant === 'card' ? 'card-favorite route-bookmark' : 'gpx-icon-btn route-bookmark-panel'}${on ? ' on' : ''}`}
-      aria-label={`Save ${route.name}`}
+      className={`${variant === 'index' ? 'cbv1-route__save' : variant === 'card' ? 'card-favorite route-bookmark' : 'gpx-icon-btn route-bookmark-panel'}${on ? ' on' : ''}`}
+      aria-label={variant === 'index' ? `${on?'Rimuovi dai salvati':'Salva'}: ${route.name}` : `Save ${route.name}`}
       aria-pressed={on}
       title={variant === 'card' ? tip : undefined}
       data-tip={variant === 'panel' ? tip : undefined}
@@ -24,7 +24,8 @@ export function RouteBookmarkButton({ route, variant }: { route: Route; variant:
         toggleBookmark(route.slug);
       }}
     >
-      <HeartIcon size={variant === 'card' ? 24 : 15} filled={on} />
+      <HeartIcon size={variant === 'card' ? 24 : 18} filled={on} />
+      {variant==='index'&&<span>{on?'Salvato':'Salva'}</span>}
     </button>
   );
 }

@@ -60,6 +60,11 @@ export function invalidateGymGallery(atlasId: string) {
 
 export function useGymGalleryPresentation(key: string | undefined) {
   const [state, setState] = useState<{ key: string; rows: AlbumMap; loading: boolean; unavailable?: boolean }>();
+  const [retryAttempt, setRetryAttempt] = useState(0);
+  const retry = () => {
+    setState(previous=>previous?.unavailable ? {...previous,loading:true} : previous);
+    setRetryAttempt(attempt=>attempt+1);
+  };
   useEffect(() => {
     if (!key || !SUPABASE_CONFIGURED) return;
     let open = true;
@@ -79,8 +84,8 @@ export function useGymGalleryPresentation(key: string | undefined) {
     window.addEventListener('focus', load);
     load();
     return () => { open = false; listeners.delete(invalidate); window.removeEventListener('focus', load); };
-  }, [key]);
+  }, [key,retryAttempt]);
   const cached = key ? current(key) : undefined;
-  if (state && state.key === key) return { rows: state.rows, loading: state.loading, unavailable: !!state.unavailable };
-  return { rows: cached?.rows ?? empty, loading: !!(key && SUPABASE_CONFIGURED && !cached), unavailable: false };
+  if (state && state.key === key) return { rows: state.rows, loading: state.loading, unavailable: !!state.unavailable, retry };
+  return { rows: cached?.rows ?? empty, loading: !!(key && SUPABASE_CONFIGURED && !cached), unavailable: false, retry };
 }

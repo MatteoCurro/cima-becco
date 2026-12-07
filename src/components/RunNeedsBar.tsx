@@ -15,22 +15,23 @@ interface RunNeedsBarProps {
  */
 export function RunNeedsBar({ whereLabel, busy, onPlan, onClear }: RunNeedsBarProps) {
   const planned = whereLabel != null;
+  const place = whereLabel === 'Near you' || whereLabel === 'near you' ? 'Vicino a te' : whereLabel;
 
   return (
-    <section className={`run-needs${planned ? ' planned' : ''}`} aria-label="Routes near me">
+    <section className={`run-needs${planned ? ' planned' : ''}`} aria-label="Sentieri vicino a me">
       <button
         type="button"
         className={`chip run-need${planned ? ' on' : ''}`}
         onClick={onPlan}
         disabled={busy}
-        aria-label={planned ? `Where: ${whereLabel}. Locate again` : 'Where: near me'}
+        aria-label={planned ? `Zona: ${place}. Aggiorna posizione` : 'Vicino a me'}
       >
         <LocationArrowIcon size={14} />
-        {busy ? 'Locating…' : whereLabel ?? 'Near me'}
+        {busy ? 'Cerco la posizione…' : place ?? 'Vicino a me'}
       </button>
       {planned && (
         <button type="button" className="linkish run-needs-clear" onClick={onClear}>
-          Clear
+          Azzera
         </button>
       )}
     </section>
