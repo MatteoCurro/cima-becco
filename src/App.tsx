@@ -49,7 +49,8 @@ import { loadLocalRoutes, saveLocalRoutes } from './lib/localRoutes';
 import { searchTrailPilot, type TrailSearchPilotCandidate } from './lib/trailSearchPilot';
 import type { TrailSearchSelection } from './lib/trailAreaSearch';
 import { TrailAreaPilotPanel } from './components/TrailAreaPilotPanel';
-import { loadRouteBySlug, loadRoutesInBounds } from './lib/routeTiles';
+import { loadRouteBySlug, loadRouteViewport, routeViewportNeedsZoom, type RouteViewportResult } from './lib/routeTiles';
+import { limitMapRouteGeometry, routesInVisibleArea } from './lib/routeViewport';
 import { logSession } from './lib/training';
 import { TrainingPanel } from './components/TrainingPanel';
 import { AccountPage } from './components/AccountPage';
@@ -282,10 +283,11 @@ function ListSkeleton() {
 function boundsChangedMeaningfully(
   prev: { west: number; south: number; east: number; north: number } | null,
   next: { west: number; south: number; east: number; north: number },
+  tolerance: number,
 ): boolean {
   if (!prev) return true;
-  const tolX = Math.abs(next.east - next.west) * 0.1;
-  const tolY = Math.abs(next.north - next.south) * 0.1;
+  const tolX = Math.abs(next.east - next.west) * tolerance;
+  const tolY = Math.abs(next.north - next.south) * tolerance;
   return (
     Math.abs(prev.west - next.west) > tolX ||
     Math.abs(prev.east - next.east) > tolX ||
@@ -339,7 +341,10 @@ function MapApp() {
   const [listOpen, setListOpen] = useState(true);
   const [gpxOpen, setGpxOpen] = useState(() => window.location.hash === '#import');
   const [communityRoutes, setCommunityRoutes] = useState<Route[]>([]);
-  const [tiledRoutes, setTiledRoutes] = useState<Route[]>([]);
+  const [routeSearchBounds, setRouteSearchBounds] = useState<Bounds | null>(null);
+  const [routeSearchAttempt, setRouteSearchAttempt] = useState(0);
+  const [routeViewport, setRouteViewport] = useState<{ bounds: Bounds; result: RouteViewportResult } | null>(null);
+  const [retainedRoute, setRetainedRoute] = useState<Route | null>(null);
   // Settled (loaded or failed): a search can now tell whether a place has routes.
   const [routesReady, setRoutesReady] = useState(false);
   const [publishedRoute, setPublishedRoute] = useState<Route | null>(null);
@@ -414,6 +419,7 @@ function MapApp() {
   const [viewport, setViewport] = useState<
     { west: number; south: number; east: number; north: number } | null
   >(null);
+  // The visible viewport is distinct from the area explicitly submitted for a trail search.
   // The box last searched or opened from a link (showArea). It ranks the list
   // only while the map's centre is still inside it, so panning away by hand
   // goes back to plain ranking without anything having to clear it.
@@ -626,30 +632,35 @@ function MapApp() {
     return counts;
   }, [localRoutes, communityRoutes]);
 
+  const scopedView = routeViewport?.bounds === viewport ? routeViewport?.result : undefined;
+  useEffect(() => {
+    if (viewport && !routeViewportNeedsZoom(viewport) && mode === 'routes' && !pilotActive && !isRouteDetail) {
+      setRouteSearchBounds(current => current ?? viewport);
+    }
+  }, [viewport, mode, pilotActive, isRouteDetail]);
+  const currentTiles = scopedView?.routes ?? NO_AREA_ROUTES;
+  const pinnedRoute = retainedRoute?.slug === selectedRouteSlug ? retainedRoute : null;
   // Gli shard possono includere i percorsi pilota: deduplica per slug conservando la fonte più recente.
   const allRoutes = useMemo(
     () => [...new Map(
-      [...(dataset?.routes ?? []), ...tiledRoutes, ...communityRoutes, ...localRoutes]
+      [...(dataset?.routes ?? []), ...currentTiles, ...communityRoutes, ...localRoutes, ...(pinnedRoute ? [pinnedRoute] : [])]
         .map((route) => [route.slug, route] as const),
     ).values()],
-    [dataset, tiledRoutes, communityRoutes, localRoutes],
+    [dataset, currentTiles, communityRoutes, localRoutes, pinnedRoute],
   );
   useEffect(() => {
-    if (!viewport || mode !== 'routes' || pilotActive) return;
-    let active = true;
-    void loadRoutesInBounds(viewport)
-      .then((loaded) => {
-        if (!active || loaded.length === 0) return;
-        setTiledRoutes((previous) => {
-          const collection = new Map(previous.map((route) => [route.slug, route]));
-          for (const route of loaded) collection.set(route.slug, route);
-          // Evita accumulo indefinito su browser mobile durante l'esplorazione.
-          return [...collection.values()].slice(-6000);
-        });
-      })
-      .catch((error: unknown) => console.warn('Catalogo itinerari non disponibile:', error));
-    return () => { active = false; };
-  }, [viewport, mode, pilotActive]);
+    if (!routeSearchBounds || routeSearchBounds !== viewport || mode !== 'routes' || pilotActive || isRouteDetail) return;
+    const view = routeSearchBounds;
+    const request = new AbortController();
+    const timer = window.setTimeout(() => {
+      void loadRouteViewport(view, request.signal).then(result => {
+        if (!request.signal.aborted) setRouteViewport({ bounds: view, result });
+      }).catch(() => {
+        if (!request.signal.aborted) setRouteViewport({ bounds: view, result: { status: 'unavailable', routes: [] } });
+      });
+    }, 140);
+    return () => { window.clearTimeout(timer); request.abort(); };
+  }, [viewport, routeSearchBounds, routeSearchAttempt, mode, pilotActive, isRouteDetail]);
   const routeBookmarks = useRouteBookmarks();
   const filteredRoutes = useMemo(() => filterRoutes(allRoutes, routeFilters, routeBookmarks), [allRoutes, routeFilters, routeBookmarks]);
   const selectedRoute = selectedRouteSlug ? allRoutes.find((route) => route.slug === selectedRouteSlug) ?? null : null;
@@ -658,7 +669,7 @@ function MapApp() {
   // What the map is showing, named by the country at its centre (the coarse
   // boxes in regions.ts); where there is none it says "on the map".
   const areaName = viewport ? regionOf((viewport.west + viewport.east) / 2, (viewport.south + viewport.north) / 2) : null;
-  const mapHeading = `${mode === 'routes' ? 'Routes' : 'Climbs'} ${areaName ? `in ${areaName}` : 'on the map'}`;
+  const mapHeading = `${mode === 'routes' ? 'Sentieri' : 'Cime'} ${areaName ? `in ${areaName}` : 'sulla mappa'}`;
   // The tab names the place, the open route, or else the map; while a place
   // link is still loading it keeps the default.
   usePageTitle(
@@ -691,8 +702,11 @@ function MapApp() {
   // closing any route clears it, so every route starts as the compact card.
   const [dockedSlug, setDockedSlug] = useState<string | null>(null);
 
+  const routesForSelection = useRef(allRoutes);
+  routesForSelection.current = allRoutes;
   const selectRoute = useCallback(
-    (slug: string | null) => {
+    (slug: string | null, resolved?: Route) => {
+      setRetainedRoute(slug ? resolved ?? routesForSelection.current.find(route => route.slug === slug) ?? null : null);
       setSelectedRouteSlug(slug);
       setDockedSlug(null);
       setRouteHoverIndex(null);
@@ -723,8 +737,8 @@ function MapApp() {
     const pilot = dataset.routes.filter((route) => !['cycle', 'run'].includes(String(route.activity)));
     if (!pilot.length) return;
     initialRoutesFramed.current = true;
-    frameRoutes(pilot);
-  }, [dataset, mode, frameRoutes]);
+    if (!pilotActive) frameRoutes(pilot);
+  }, [dataset, mode, frameRoutes, pilotActive]);
 
   // A route card on the landing page hands its slug over to open straight onto it.
   useEffect(() => {
@@ -760,8 +774,7 @@ function MapApp() {
       void loadRouteBySlug(linkedRoute).then((found) => {
         if (found) {
           if (!cleanEntity() && found.source === 'curated') history.replaceState(null, '', routeHref(found.slug));
-          setTiledRoutes((previous) => [...previous.filter((route) => route.slug !== found.slug), found]);
-          selectRoute(found.slug);
+          selectRoute(found.slug, found);
           setDockedSlug(found.slug);
         } else {
           setLocateHint({ title: 'Percorso non disponibile', text: 'La traccia potrebbe essere stata rimossa. Esplora gli itinerari sulla mappa.', retry: null });
@@ -940,10 +953,10 @@ function MapApp() {
   const searchArea = useCallback(
     (bounds: Bounds, showMap = true) => {
       if (isRouteDetail) { openMapWith({ kind: 'area', bounds }); return; }
-      setMode(filteredRoutes.some((route) => routeIntersects(route, bounds)) ? 'routes' : 'climbs');
+      if (mode!=='routes') setMode(filteredRoutes.some((route) => routeIntersects(route, bounds)) ? 'routes' : 'climbs');
       showArea(bounds, showMap);
     },
-    [isRouteDetail, filteredRoutes, showArea],
+    [isRouteDetail, mode, filteredRoutes, showArea],
   );
 
   const routeOpen = Boolean(droppedGpx || selectedRoute);
@@ -1129,6 +1142,27 @@ function MapApp() {
     openRoutes: openRoutesMode,
   });
   const { noteOpened } = planner;
+  const usesViewport = !planner.ranking && routeFilters.category !== 'saved' && routeFilters.category !== 'device';
+  const needsCloserView = viewport !== null && routeViewportNeedsZoom(viewport);
+  const unsearched = viewport && routeSearchBounds && routeSearchBounds !== viewport;
+  const viewStatus = usesViewport ? needsCloserView ? 'zoom' : unsearched ? 'moved' : scopedView?.status ?? 'loading' : 'ready';
+  const searchVisibleTrails = () => {
+    if (!viewport || needsCloserView) return;
+    setRouteViewport(null);
+    setRouteSearchBounds(viewport);
+    setRouteSearchAttempt(n => n + 1);
+  };
+  const localCatalogue = useMemo(() => viewStatus !== 'zoom' && scopedView && viewport
+    ? routesInVisibleArea(allRoutes, viewport) : NO_AREA_ROUTES,
+  [allRoutes, viewStatus, scopedView, viewport]);
+  const localBrowseRoutes = useMemo(() => {
+    if (!usesViewport) return planner.listedRoutes;
+    const visible = new Set(localCatalogue.map(route => route.slug));
+    return planner.listedRoutes.filter(route => visible.has(route.slug));
+  }, [usesViewport, localCatalogue, planner.listedRoutes]);
+  const mapGeometry = useMemo(() => limitMapRouteGeometry(localBrowseRoutes), [localBrowseRoutes]);
+  const routeMapRows = useMemo(() => selectedRoute && !mapGeometry.routes.includes(selectedRoute)
+    ? [...mapGeometry.routes, selectedRoute] : mapGeometry.routes, [mapGeometry, selectedRoute]);
   /** Uno stesso contratto anche per mappa, correlati e risultati di ricerca.
    * La scheda non deve cambiare risorsa conservando l'URL di quella precedente. */
   const openRoute = useCallback(
@@ -1262,7 +1296,7 @@ function MapApp() {
   // same selection/hover/fit callbacks. Never mount two map engines at once.
   const browseMap=!isRouteDetail&&mapNeeded?(
     <MapView
-                    allRoutes={pilotActive?NO_AREA_ROUTES:mode === 'routes' ? planner.listedRoutes : allRoutes}
+                    allRoutes={pilotActive?NO_AREA_ROUTES:mode === 'routes' ? routeMapRows : allRoutes}
                     areaCenter={pilotActive?pilotCenter:null}
                     areaCenterRequest={pilotActive?pilotCenterRequest:undefined}
                     areaPreview={pilotActive?pilotPreview?.parts:undefined}
@@ -1317,7 +1351,7 @@ function MapApp() {
                       // re-runs the list's filter over ~12k venues and re-renders
                       // forty image cards. Most gestures barely change what is on
                       // screen, so ignore movements too small to alter the results.
-                      setViewport((prev) => (boundsChangedMeaningfully(prev, b) ? b : prev));
+                      setViewport((prev) => (boundsChangedMeaningfully(prev, b, mode === 'routes' ? 0.02 : 0.1) ? b : prev));
                       // A card left pinned over a map you have panned away from is
                       // describing somewhere no longer on screen. Only a real pan
                       // counts — a flyTo from search must not undo its own pick.
@@ -1387,8 +1421,10 @@ function MapApp() {
   />;
   if(v1RouteIndex)return (
     <RoutesIndexV1
-      routes={planner.listedRoutes}
+      routes={localBrowseRoutes}
       bounds={viewport} ranking={planner.ranking}
+      viewStatus={viewStatus} mapDense={mapGeometry.dense}
+      onSearchView={searchVisibleTrails}
       savedOnly={routeFilters.category==='saved'}
       selectedSlug={selectedRouteSlug}
       filters={!pilotActive&&<div className="cbv1-route__filters">
@@ -1396,6 +1432,7 @@ function MapApp() {
           onPick={pickFromSearch} onPickRoute={pickRouteFromSearch}
           onFitBounds={searchArea} onLocate={handleLocate}/>
         <RouteFilterControls viewport={viewport} routes={allRoutes}
+          visibleRoutes={usesViewport ? localCatalogue : undefined}
           routeFilters={routeFilters}
           onRouteFiltersChange={next=>{
             if(next.category==='saved'&&routeFilters.category!=='saved'){
@@ -1429,7 +1466,7 @@ function MapApp() {
         onRetry={pilotCenter?()=>choosePilotCenter(pilotCenter):undefined}
         onUseCenter={viewport?()=>setPilotCenterRequest(n=>n+1):undefined}/>:undefined}
       onSelect={openRoute} onHover={setHoveredRouteSlug} onImport={openImport}
-      onShowAll={frameRoutes} pending={!routesReady}
+      pending={!routesReady}
       expanded={mapExpanded}
     />
   );
