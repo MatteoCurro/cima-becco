@@ -311,6 +311,7 @@ function MapApp() {
   const [elevationModel, setElevationModel] = useState<ElevationModel | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [mapError, setMapError] = useState<string | null>(null);
+  const [routeMapUnavailable, setRouteMapUnavailable] = useState(false);
 
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
   const [activeRouteSlug, setActiveRouteSlug] = useState<string | null>(null);
@@ -365,7 +366,7 @@ function MapApp() {
   const [pilotPreview,setPilotPreview]=useState<TrailSearchPilotCandidate|null>(null);
   const [pilotResult,setPilotResult]=useState<Awaited<ReturnType<typeof searchTrailPilot>>>();
   const [pilotError,setPilotError]=useState(false);
-  const pilotActive=TRAIL_PILOT&&pilotOn&&mode==='routes'&&!isRouteDetail&&!detailSlug&&!droppedGpx&&!gpxOpen;
+  const pilotActive=TRAIL_PILOT&&pilotOn&&!routeMapUnavailable&&mode==='routes'&&!isRouteDetail&&!detailSlug&&!droppedGpx&&!gpxOpen;
   const choosePilotCenter=useCallback((center:TrailSearchSelection)=>{
     setPilotCenter({...center});setPilotPreview(null);setPilotResult(undefined);setPilotError(false);
   },[]);
@@ -1145,7 +1146,7 @@ function MapApp() {
   const usesViewport = !planner.ranking && routeFilters.category !== 'saved' && routeFilters.category !== 'device';
   const needsCloserView = viewport !== null && routeViewportNeedsZoom(viewport);
   const unsearched = viewport && routeSearchBounds && routeSearchBounds !== viewport;
-  const viewStatus = usesViewport ? needsCloserView ? 'zoom' : unsearched ? 'moved' : scopedView?.status ?? 'loading' : 'ready';
+  const viewStatus = usesViewport ? routeMapUnavailable ? 'map-unavailable' : needsCloserView ? 'zoom' : unsearched ? 'moved' : scopedView?.status ?? 'loading' : 'ready';
   const searchVisibleTrails = () => {
     if (!viewport || needsCloserView) return;
     setRouteViewport(null);
@@ -1339,6 +1340,7 @@ function MapApp() {
                     onLocateHint={(text) => setLocateHint(text ? askAgain(text) : null)}
                     userLocation={userLocation}
                     onMapError={setMapError}
+                    onMapUnavailable={setRouteMapUnavailable}
                     // The first pan or zoom by hand closes a note that only informs.
                     // and folds the route panel out of the way until the map rests.
                     onUserMove={() => {
@@ -1456,7 +1458,7 @@ function MapApp() {
       </>}
       sidebarPanel={!pilotActive&&sidebarRoute?routePanel:null}
       headingActions={<>
-        {TRAIL_PILOT&&<button type="button" className="btn btn-light" aria-pressed={pilotActive} onClick={()=>{
+        {TRAIL_PILOT&&!routeMapUnavailable&&<button type="button" className="btn btn-light" aria-pressed={pilotActive} onClick={()=>{
           setPilotOn(!pilotOn);setPilotCenter(null);setPilotPreview(null);setPilotResult(undefined);setPilotError(false);
         }}>{pilotActive?'Torna all’elenco':'Cerca in una zona'}</button>}
         {!pilotActive&&<RunNeedsBar whereLabel={planner.whereLabel} busy={planner.busy} onPlan={planner.plan} onClear={planner.clear}/>}

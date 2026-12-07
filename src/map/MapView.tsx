@@ -155,6 +155,7 @@ interface MapViewProps {
   onUserMoveEnd?: () => void;
   /** Raised when the basemap itself fails, so the failure is never silent. */
   onMapError?: (message: string) => void;
+  onMapUnavailable?: (unavailable: boolean) => void;
   /** The area currently on screen, so the list can show what is actually in view. */
   onViewportChange?: (
     bounds: { west: number; south: number; east: number; north: number },
@@ -460,6 +461,7 @@ export function MapView({
   onUserMove,
   onUserMoveEnd,
   onMapError,
+  onMapUnavailable,
   onViewportChange,
   userLocation,
   allRoutes,
@@ -488,6 +490,7 @@ export function MapView({
   const mapRef = useRef<MlMap | null>(null);
   const [ready, setReady] = useState(false);
   const [webglFailed, setWebglFailed] = useState(false);
+  useEffect(() => onMapUnavailable?.(webglFailed), [onMapUnavailable, webglFailed]);
   const { units } = useUnits();
 
   const [busy, setBusy] = useState(false);

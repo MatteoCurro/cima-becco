@@ -32,7 +32,7 @@ export type RoutesIndexV1Props={
   onSelect:(slug:string)=>void;
   onHover:(slug:string|null)=>void;
   onImport:()=>void;
-  viewStatus:RouteViewportResult['status']|'loading'|'moved';
+  viewStatus:RouteViewportResult['status']|'loading'|'moved'|'map-unavailable';
   onSearchView:()=>void;
   mapDense:boolean;
   pending:boolean;
@@ -100,7 +100,8 @@ export function RoutesIndexV1({
 }:RoutesIndexV1Props) {
   const [limit,setLimit]=useState(18);
   const rows=routes;
-  const mapNotice = viewStatus==='zoom' || mapDense ? 'Ingrandisci la mappa per vedere i sentieri di questa zona.'
+  const mapNotice = viewStatus==='map-unavailable' ? 'La ricerca sulla mappa non è disponibile in questo browser. Puoi usare il catalogo CAI e le raccolte dell’elenco.'
+    : viewStatus==='zoom' || mapDense ? 'Ingrandisci la mappa per vedere i sentieri di questa zona.'
     : viewStatus==='moved' ? 'La mappa si è spostata. Cerca di nuovo in questa zona.'
     : viewStatus==='loading' ? 'Aggiorno i sentieri di questa zona…'
     : viewStatus==='not-covered' ? 'La copertura della mappa per questa zona non è completa.'
@@ -140,10 +141,10 @@ export function RoutesIndexV1({
       headingSlot={<span className="cbv1-index__eyebrow">ATLANTE / RETE ESCURSIONISTICA</span>}
       items={rows.slice(0,limit)}
       getKey={route=>route.source+':'+route.slug}
-      emptyMessage={mapNotice ? (viewStatus==='zoom' ? 'Scegli una zona più piccola.' : 'Nessun altro risultato da mostrare per ora.') : pending ? 'Caricamento dei percorsi documentati…' :
+      emptyMessage={viewStatus==='map-unavailable' ? '' : mapNotice ? (viewStatus==='zoom' ? 'Scegli una zona più piccola.' : 'Nessun altro risultato da mostrare per ora.') : pending ? 'Caricamento dei percorsi documentati…' :
         savedOnly?'Nessun percorso salvato. Usa il segnalibro di una scheda per ritrovarla.':
         'Nessun percorso visibile corrisponde ai filtri in questa zona.'}
-      resultLabel={()=>viewStatus==='zoom'||viewStatus==='loading'||viewStatus==='moved' ? '' : `${rows.length.toLocaleString('it-IT')} ${rows.length===1?'percorso':'percorsi'}${ranking?' selezionati':savedOnly?' salvati':' nell’inquadratura'}`}
+      resultLabel={()=>viewStatus==='zoom'||viewStatus==='loading'||viewStatus==='moved'||viewStatus==='map-unavailable' ? '' : `${rows.length.toLocaleString('it-IT')} ${rows.length===1?'percorso':'percorsi'}${ranking?' selezionati':savedOnly?' salvati':' nell’inquadratura'}`}
       renderRow={route=>{
         const category=routePresentationCategory(route);
         const area=trailArea(route);
