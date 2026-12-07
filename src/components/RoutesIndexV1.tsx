@@ -35,6 +35,27 @@ export type RoutesIndexV1Props={
   expanded:boolean;
 };
 
+function CaiNewTrails() {
+  const [updates,setUpdates]=useState<{slug:string;name:string}[]>([]);
+  useEffect(()=>{
+    const abort=new AbortController();
+    void fetch(import.meta.env.BASE_URL+'data/cai-new-trails-v1.json',{signal:abort.signal})
+      .then(resp=>resp.ok?resp.json():[])
+      .then((rows:unknown)=>{
+        if(abort.signal.aborted||!Array.isArray(rows))return;
+        setUpdates(rows.filter(row=>/^osm-hiking-[1-9]\d*$/.test(row?.slug??'')&&typeof row.name==='string'));
+      }).catch(()=>{});
+    return ()=>abort.abort();
+  },[]);
+  if(!updates.length)return null;
+  return <details className="cbv1-route__scope">
+    <summary>Nuovi dal catasto CAI ({updates.length})</summary>
+    <ul>{updates.map(({slug,name})=><li key={slug}>
+      <a href={routeDetailHref(slug,'curated')}>{name}</a>
+    </li>)}</ul>
+  </details>;
+}
+
 export function RoutesIndexV1({
   routes,bounds,ranking=null,savedOnly=false,selectedSlug,
   filters,map,mapStatus,sidebarPanel,headingActions,areaPanel,onSelect,onHover,onImport,onShowAll,pending,expanded,
@@ -66,7 +87,7 @@ export function RoutesIndexV1({
     {headingActions}
     {areaPanel??<>
     <IndexTemplate
-      filters={filters}
+      filters={<>{!savedOnly&&!ranking&&<CaiNewTrails/>}{filters}</>}
       title="SENTIERI."
       description="Percorsi a piedi e tracce georeferenziate. Distanza, dislivello e segnavia sono presentati con il loro livello di evidenza: una linea GPX non certifica la manutenzione o la difficoltà tecnica."
       headingSlot={<span className="cbv1-index__eyebrow">ATLANTE / RETE ESCURSIONISTICA</span>}

@@ -40,6 +40,51 @@ function readCaiTitles(release) {
   return titles;
 }
 
+// Separate build overlay: incoming CAI routes are never written back into the legacy shards.
+function addCaiRoutes({release,root,confirmed,seen,tiles,lookup,generatedAt}) {
+  const file=join(dirname(release),'new-routes-v1.json');
+  if(!existsSync(file))return 0;
+  const incoming=read(file);
+  if(!Array.isArray(incoming)||incoming.length>250)throw Error('Nuovo lotto CAI non valido');
+  const batches=new Map(), imported=new Set();
+  for(const route of incoming) {
+    const id=legacyHiking.exec(route.slug)?.[1];
+    if(!id||!publicTrail(route,confirmed)||imported.has(id)||route.activity!=='hike'||
+       route.officialDescriptionUrl!=='https://osm2cai.cai.it/api/v2/hiking-route-osm/'+id||
+       typeof route.name!=='string'||route.name.length>100||!route.name.trim()||/[<>]/.test(route.name)||
+       !['T','E','EE'].includes(route.caiDifficulty)||route.distanceM<1000||
+       !Array.isArray(route.coordinates)||route.coordinates.length<10||
+       route.coordinates.some(p=>!Array.isArray(p)||p.length!==3||!p.every(Number.isFinite)||
+         p[0]<6.5||p[0]>18.6||p[1]<35.4||p[1]>47.2))throw Error('Nuovo sentiero CAI non valido: '+route.slug);
+    imported.add(id);
+    // If the rolling legacy source later discovers this identity, keep the already-visible route.
+    if(seen.has(route.slug)||seen.has('osm-ferrata-'+id))continue;
+    const [lon,lat]=route.coordinates[Math.floor(route.coordinates.length/2)];
+    const y=Math.floor(lat), x=Math.floor(lon), key='it_'+y+'_'+x;
+    const bucket=batches.get(key)??{bbox:[y,x,y+1,x+1],routes:[]};
+    for(const [lng,la] of route.coordinates) {
+      bucket.bbox[0]=Math.min(la,bucket.bbox[0]);bucket.bbox[1]=Math.min(lng,bucket.bbox[1]);
+      bucket.bbox[2]=Math.max(la,bucket.bbox[2]);bucket.bbox[3]=Math.max(lng,bucket.bbox[3]);
+    }
+    bucket.routes.push(route);lookup[route.slug]=key;batches.set(key,bucket);
+  }
+  const updates=[];
+  for(const [key,bucket] of batches) {
+    const file='routes-tiles/'+key+'_900.json';
+    const existing=tiles.find(item=>item.id===key);
+    if(existing?.files.includes(file))throw Error('Indice sentieri CAI riservato già in uso');
+    put(join(root,file),{generatedAt,source:'CAI/INFOMONT · OpenStreetMap',
+      licence:'ODbL 1.0',routes:bucket.routes});
+    if(existing){
+      existing.bbox=existing.bbox.map((n,i)=>i<2?Math.min(n,bucket.bbox[i]):Math.max(n,bucket.bbox[i]));
+      existing.files.push(file);existing.count+=bucket.routes.length;
+    }else tiles.push({id:key,bbox:bucket.bbox,files:[file],count:bucket.routes.length,updatedAt:generatedAt});
+    updates.push(...bucket.routes.map(({slug,name})=>({slug,name})));
+  }
+  put(join(root,'cai-new-trails-v1.json'),updates);
+  return updates.length;
+}
+
 function filterAreaPilot(dist,confirmed,names) {
   const root=join(dist,'data','trail-search-pilot-v1');
   const path=join(root,'manifest.json');
@@ -122,6 +167,7 @@ export function stageCaiPublicCatalog({source,dist,release,idsPath}) {
     if(edit.data)put(join(root,edit.file),edit.data);
     else rmSync(join(root,edit.file),{force:true});
   }
+  const added=addCaiRoutes({release,root,confirmed,seen,tiles,lookup,generatedAt:m.generatedAt});
   put(join(root,'routes.json'),isBare?filtered:{...routeList,routes:filtered});
   put(join(root,'routes-manifest.json'),{...m,tiles,lookup,routeCount:Object.keys(lookup).length});
   const pilot=filterAreaPilot(dist,confirmed,names);
@@ -131,5 +177,5 @@ export function stageCaiPublicCatalog({source,dist,release,idsPath}) {
     sourceUrls:['https://infomont.cai.it/','https://www.openstreetmap.org/copyright'],
     osmRelationIds:ids});
 
-  return {archive:[...archive.values()],checked,visible:Object.keys(lookup).length,renamed,pilot,source:conf.source};
+  return {archive:[...archive.values()],checked,visible:Object.keys(lookup).length,renamed,added,pilot,source:conf.source};
 }

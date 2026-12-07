@@ -21,3 +21,17 @@ test('topographic pilot keeps the same CAI decision, with ferrata data untouched
 test('no change when no release is configured',()=>{
   assert.equal(stageCaiPublicCatalog({release:'/tmp/__no_cai_release__.json'}),null);
 });
+test('new catalog overlay has independent, positively confirmed trail identities', async()=>{
+  const {readFile}=await import('node:fs/promises');
+  const data=(name)=>readFile(new URL('../data/osm2cai/'+name,import.meta.url),'utf8').then(JSON.parse);
+  const scope=new Set(await data('confirmed-ids-v1.json'));
+  const added=await data('new-routes-v1.json');
+  assert.equal(added.length,19);
+  assert.equal(new Set(added.map(r=>r.slug)).size,added.length);
+  for(const route of added){
+    assert.ok(publicTrail(route,scope));
+    assert.equal(route.activity,'hike');
+    assert.match(route.licence,/INFOMONT.*OpenStreetMap/);
+    assert.ok(route.distanceM>=1000);
+  }
+});
