@@ -1,3 +1,4 @@
+import {publicRouteDirectionsHref} from './routes';
 import { describe, expect, it } from 'vitest';
 import type { Route, RouteActivity, RoutePoint } from '../types';
 import {
@@ -132,4 +133,10 @@ describe('struttura, geometria e link', () => {
     expect(mixed).toHaveLength(3);
     expect(new Set(mixed.map(x => x.slug))).toEqual(new Set(['t1', 't2', 't3']));
   });
+});
+
+it('OSM hiking start coordinates do not create a road access link',()=>{
+  const coordinates=cadore.coordinates;
+  expect(publicRouteDirectionsHref({slug:'osm-hiking-7064261',coordinates})).toBeNull();
+  expect(publicRouteDirectionsHref({slug:cadore.slug,coordinates})).toContain('google.com/maps/dir');
 });
