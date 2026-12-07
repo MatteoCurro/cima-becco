@@ -86,7 +86,8 @@ test('Sentieri distinguishes national CAI count and makes the latest official tr
   await directory.locator('summary').filter({hasText:/^Nuovi dal catasto CAI/}).click();
   const search=directory.getByRole('searchbox',{name:'Cerca tra i nuovi sentieri CAI'});
   await search.fill('forca di presta');
-  const trail=directory.getByRole('link',{name:/Da Forca di Presta a Monte Vettore/});
+  const trail=directory.locator('a[href="/route/osm-hiking-10579820/"]');
+  await expect(trail).toContainText('Da Forca di Presta a Monte Vettore');
   await expect(trail).toHaveAttribute('href','/route/osm-hiking-10579820/');
   await trail.click();
   await expect(page.getByRole('heading',{level:1,name:/Forca di Presta.*Monte Vettore/i})).toBeVisible();
