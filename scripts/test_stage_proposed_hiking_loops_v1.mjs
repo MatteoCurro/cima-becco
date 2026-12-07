@@ -1,4 +1,5 @@
 import {test} from 'node:test';
+import {readFileSync as readFixture} from 'node:fs';
 import assert from 'node:assert/strict';
 import {generateProposedLoops} from './stage_proposed_hiking_loops_v1.mjs';
 
@@ -65,4 +66,28 @@ test('editorial title uses only documented places attached to the exact turn nod
  assert.equal(fallback.via,undefined);
  assert.equal(make([turn,{...turn,label:'Luogo in conflitto'}])[0].via,undefined);
  assert.deepEqual(make([turn],[{...there,originalTitle:named.title},back]),[]);
+});
+
+test('Monte Ferru candidate keeps every OSM point, documented direction and separate status',()=>{
+ const candidate=JSON.parse(readFixture(new URL('../data/escursioni/anelli-proposti/anello-baccu-e-praidas-monte-ferru.v1.json',import.meta.url),'utf8'));
+ assert.equal(candidate.slug,'anello-baccu-e-praidas-monte-ferru');
+ assert.equal(candidate.title,'Anello da Baccu ’e Praidas per Monte Ferru e Coccorrocci');
+ assert.equal(candidate.distanceM,25592);
+ const {coordinates}=candidate.geometry,{nodeIds}=candidate;
+ assert.equal(coordinates.length,1390);
+ assert.equal(nodeIds.length,1390);
+ assert.equal(nodeIds[0],'609794938');
+ assert.equal(nodeIds[1215],'1495831291');
+ assert.equal(nodeIds.at(-1),nodeIds[0]);
+ assert.deepEqual(coordinates.at(-1),coordinates[0]);
+ assert.equal(new Set(nodeIds.slice(0,-1)).size,1389);
+ assert.deepEqual(candidate.legs.map(l=>[l.relationId,l.osmVersion,l.code,l.orientation]),[
+  ['17626081',7,'C-103','source-forward'],['15887556',5,'C-101','source-reverse'],
+ ]);
+ assert.equal(candidate.status,'draft');
+ assert.equal(candidate.publication,false);
+ assert.equal(candidate.isOfficialCai,false);
+ assert.equal(candidate.passability,'not-verified');
+ assert.equal(candidate.documentedVariant.forestaSGeometryReused,false);
+ assert.equal(candidate.documentedVariant.forestaSTextReused,false);
 });
