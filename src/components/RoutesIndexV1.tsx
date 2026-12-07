@@ -153,7 +153,7 @@ export function RoutesIndexV1({
         const hasDistance=Number.isFinite(route.distanceM)&&route.distanceM>0;
         if(hasDistance) metrics.push({ label:'Distanza',value:(route.distanceM/1000).toLocaleString('it-IT',{maximumFractionDigits:1})+' km' });
         if(route.elevationAvailable!==false&&Number.isFinite(route.gainM)) metrics.push({
-          label:routeElevationIsEstimated(route.elevationSource)?'Dislivello + stimato':'Dislivello +',
+          label:route.elevationSource==='dem'||route.elevationSource==='terrain'?'Dislivello + stimato':'Dislivello +',
           value:Math.round(route.gainM).toLocaleString('it-IT')+' m',
         });
         if(hasDistance) metrics.push({ label:'Tempo indicativo',value:formatEstimate(routeEstimateS(route)).replace(/^~/,'') });
