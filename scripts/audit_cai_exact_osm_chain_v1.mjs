@@ -29,3 +29,23 @@ export function proveCaiOsmChain(elements, relationId) {
   const nodeIds=sequences[0], coordinates=nodeIds.map(id=>nodes.get(id));
   return {ok:true,relationId,nodeIds,coordinates,loop:nodeIds[0]===nodeIds.at(-1)};
 }
+
+/** Compare the official parts and proved OSM chain edge-for-edge, not just endpoint or length. */
+export function sameCaiAndOsmEdges(parts, chain) {
+  function count(lines) {
+    if(!Array.isArray(lines)||lines.length===0)return null;
+    const bag=new Map();
+    for(const line of lines){
+      if(!Array.isArray(line)||line.length<2||line.some(p=>!Array.isArray(p)||p.length<2||!p.slice(0,2).every(Number.isFinite)))return null;
+      for(let i=1;i<line.length;i++){
+        const a=line[i-1].slice(0,2).join(','),b=line[i].slice(0,2).join(',');
+        if(a===b)continue;
+        const key=a<b?a+';'+b:b+';'+a;
+        bag.set(key,(bag.get(key)??0)+1);
+      }
+    }
+    return bag;
+  }
+  const a=count(parts), b=count([chain]);
+  return Boolean(a?.size&&b?.size===a.size&&[...a.entries()].every(([edge,n])=>b.get(edge)===n));
+}
