@@ -144,3 +144,14 @@
   .cb-personal-identity__actions { grid-column: 1 / -1; justify-content: flex-start; }
   .cbv1-profile__map-preview { min-height: 340px; }
 }
+
+.cb-personal-diary-map {
+  display: grid;
+  grid-template-rows: minmax(240px, 320px) auto;
+  border: 1px solid var(--cbv1-line);
+  min-width: 0;
+  overflow: hidden;
+  margin-block: 1rem;
+}
+.cb-personal-diary-map > :first-child { min-height: 0; min-width: 0; }
+.cb-personal-shell .cb-account-completed .ac-link { min-height: 44px; padding-inline: 0; }

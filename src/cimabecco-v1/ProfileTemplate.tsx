@@ -49,7 +49,7 @@ export function ProfileTemplate({
     onPointerLeave={spotlight.onListPointerLeave} onBlur={spotlight.onListBlur}>
     {activities.map(item=><div key={item.id} className="cbv1-profile__activity"
       onPointerEnter={event=>spotlight.onRowPointerEnter(event,item.id)}
-      onFocus={()=>spotlight.select(item.id)}>
+      onFocus={()=>spotlight.preview(item.id)}>
       <button type="button" aria-pressed={spotlight.activeId===item.id}
         onClick={()=>spotlight.select(item.id)}
         aria-label={'Mostra anteprima di '+item.name}><AtlasIcon name="eye" size={16}/></button>

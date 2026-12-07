@@ -10,7 +10,7 @@ import type { Route } from '../types';
 import '../alpineAtlas.css';
 import {ClimbingContributionHistory} from './ClimbingContributionHistory';
 import {ProfileTemplate, type PublicProfileActivity} from '../cimabecco-v1/ProfileTemplate';
-const PublicFavoriteMap = lazy(() => import('./PublicFavoriteMap'));
+const AtlasRoutePreview = lazy(() => import('./AtlasRoutePreview'));
 
 /** Public nickname and bio projection; privacy opt-out remains authoritative.
  * Never query the private profiles or private completion tables.
@@ -128,7 +128,7 @@ function PublicProfileView({username}: {username: string | null}) {
         history={<ClimbingContributionHistory userId={profile.userId} publicOnly/>}
         activities={profile.saved}
         renderPreview={item => item.atlasSlug ? <Suspense fallback={<div className="cbv1-profile__map-state" role="status">Caricamento della mappa…</div>}>
-          <PublicFavoriteMap key={item.atlasSlug} slug={item.atlasSlug} />
+          <AtlasRoutePreview key={item.atlasSlug} slug={item.atlasSlug} />
         </Suspense> : null}/>
     </div>;
   }
