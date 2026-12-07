@@ -40,6 +40,7 @@ import { renderCortinaSourceSeo } from './ferrata_cortina_source_seo_g0.mjs';
 import { refugeSchemaProperties } from '../src/lib/refugeStructuredData.js';
 
 import { buildAtlasSitemaps } from './build_atlas_sitemaps.mjs';
+import {stageCaiPublicCatalog} from './stage_cai_public_catalog_v1.mjs';
 import { summarizeImportCatalog, importHistory } from './import_metrics_v1.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -59,18 +60,23 @@ if (!existsSync(DIST)) {
 for (const dir of ['place', 'country', 'route', 'cime', 'passi', 'laghi', 'ferrate', 'falesie', 'sezioni-cai', 'palestre']) rmSync(join(DIST, dir), { recursive: true, force: true });
 
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
+const caiPublic=stageCaiPublicCatalog({source:DATA,dist:DIST,
+  release:join(ROOT,'data/osm2cai/public-release-v1.json'),idsPath:join(ROOT,'data/osm2cai/confirmed-ids-v1.json')});
+const routeDataPath=caiPublic?join(DIST,'data'):DATA;
+if(caiPublic)console.log('Catalogo CAI:',caiPublic.visible,'visibili;',caiPublic.archive.length,'archiviati;',caiPublic.pilot);
+
 const venues = readJson(join(DATA, 'venues.json')).venues;
-const routesFile = readJson(join(DATA, 'routes.json'));
+const routesFile = readJson(join(routeDataPath, 'routes.json'));
 const featured = Array.isArray(routesFile) ? routesFile : routesFile.routes;
 // Il generatore SEO legge gli shard solo in build: nessun download aggiuntivo sul telefono.
 const routeIndex = new Map(featured.map((route) => [route.slug, route]));
-const manifestPath = join(DATA, 'routes-manifest.json');
+const manifestPath = join(routeDataPath, 'routes-manifest.json');
 if (existsSync(manifestPath)) {
   const manifest = readJson(manifestPath);
   for (const tile of manifest.tiles ?? []) {
     for (const file of tile.files ?? []) {
       if (!/^routes-tiles\/it_\d+_\d+_\d+\.json$/.test(file)) continue;
-      const shardPath = join(DATA, file);
+      const shardPath = join(routeDataPath, file);
       if (!existsSync(shardPath)) continue;
       for (const route of readJson(shardPath).routes ?? []) routeIndex.set(route.slug, route);
     }
@@ -1186,6 +1192,15 @@ for (const route of routes) {
   </section>
 </article>`,
   });
+}
+
+// Preserve old direct links without publishing unconfirmed network segments or a GPX here.
+for(const route of caiPublic?.archive??[]) {
+  const name=route.name||'Tratto archiviato';
+  page({path:'route/'+route.slug+'/',noindex:true,title:name+' · Tratto archiviato | Cima Becco',
+    description:'Questo tratto non compare nel catalogo escursionistico perché non ha ancora un riscontro nel catasto CAI.',
+    body:'<article class="cima-seo-trail"><div class="cima-seo-eyebrow">TRATTO ARCHIVIATO</div><h1>'+escape(name)+
+      '</h1><p>Non compare nei Sentieri: il tratto non ha ancora un riscontro nel catasto CAI.</p><p><a class="cta" href="'+SITE+'/#routes">Esplora i Sentieri</a></p></article>'});
 }
 
 // I vecchi URL continuano a funzionare anche su hosting statico GitHub Pages.
