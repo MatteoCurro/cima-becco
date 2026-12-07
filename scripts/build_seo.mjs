@@ -1896,6 +1896,7 @@ page({
     <h1>Fonti e crediti</h1>
     <p class="cima-seo-lead">L’atlante conserva autore, licenza e fonte per ogni fatto o media documentato. Consulta qui le attribuzioni dei dati ISTAT, DAIT, CAI, OSM, Wikipedia, Commons, GeoNames e SAT.</p>
     ${caiPublic?'<p>Repertorio Sentieri: <a href="https://infomont.cai.it/">© Club Alpino Italiano / INFOMONT</a> e <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. <a href="'+SITE+'/data/cai-trail-scope-v1.json">Elenco delle identità confrontate</a>.</p>':''}
+    ${externalExcursionCount?'<p>Escursioni da fonti aperte: <a href="https://memo.anpi.it/documentazione/opendata/">MEMO – ANPI</a> e <a href="https://www.geoportale.piemonte.it/geonetwork/geonetwork/api/records/r_piemon:5202db04-0c5f-4417-b9af-de3949066860">Regione Piemonte · RPE</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Dati e geometrie adattati da Cima Becco.</p>':''}
     <h2>Fotografie, testi e archivio</h2>
     <p>${centralCredits.counts.total.toLocaleString('it-IT')} attribuzioni fotografiche e ${centralCredits.counts.textTotal.toLocaleString('it-IT')} attribuzioni testuali registrate; la versione interattiva permette di cercare per luogo, autore e licenza.</p>
     <p><a class="cta" href="${SITE}/fonti-e-crediti/">ESPLORA I CREDITI</a></p>`,

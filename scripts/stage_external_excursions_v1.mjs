@@ -57,7 +57,7 @@ export function stageExternalExcursions({root,release}){
     else target.bbox=target.bbox.map((n,i)=>i<2?Math.min(n,b.bbox[i]):Math.max(n,b.bbox[i]));
     for(let i=0;i<b.routes.length;i+=75){
       const file='routes-tiles/'+id+'_'+(850+Math.floor(i/75))+'.json';
-      if(target.files.includes(file)||existsSync(join(root,file)))throw Error('Shard MEMO già presente');
+      if(target.files.includes(file)||(existsSync(join(root,file))&&read(join(root,file)).source!=='MEMO – ANPI e Regione Piemonte'))throw Error('Shard escursioni già riservato');
       const chunk=b.routes.slice(i,i+75);
       outputs.push([file,{source:'MEMO – ANPI e Regione Piemonte',licence:'CC BY 4.0',generatedAt:cfg.checkedAt,routes:chunk}]);
       target.files.push(file);target.count+=chunk.length;
