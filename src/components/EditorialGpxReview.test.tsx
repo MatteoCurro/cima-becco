@@ -31,7 +31,7 @@ vi.mock('../lib/api',()=>({
     }}),
   })},
 }));
-vi.mock('./SiteChrome',()=>({SiteHeader:()=>null}));
+vi.mock('./SiteChrome',()=>({SiteHeader:()=>null,Wordmark:()=>null}));
 vi.mock('./AuthModal',()=>({AuthModal:()=>null}));
 vi.mock('./OrganizationEditorialCms',()=>({OrganizationEditorialCms:()=> <p>Catalogo esistente</p>}));
 
@@ -58,7 +58,7 @@ describe('Revisione GPX nel pannello Amministrazione',()=>{
     f.account='admin';f.allowed=true;
     const {EditorialAdminPage}=await import('./EditorialAdminPage');
     render(<EditorialAdminPage/>);
-    expect(await screen.findByRole('heading',{name:'Tracce da controllare'})).toBeTruthy();
+    expect(await screen.findByRole('heading',{name:'Tracce da controllare',level:1})).toBeTruthy();
     const item=await screen.findByRole('button',{name:/Sentiero di collaudo/});
     expect(f.rpc.map(r=>r.name)).toEqual(['cima_gpx_list_review_queue']);
     fireEvent.click(item);
