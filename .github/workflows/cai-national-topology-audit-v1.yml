@@ -16,14 +16,28 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
-            data/osm2cai/audit
+            data/osm2cai
             scripts
           persist-credentials: false
       - run: |
           python -m pip install --disable-pip-version-check osmium
           curl -fsSL --retry 2 --max-time 1000 https://download.geofabrik.de/europe/italy/italy-261206.osm.pbf -o italy-261206.osm.pbf
           echo 'c900003aa391d11e998fc4b724287558  italy-261206.osm.pbf' | md5sum -c
-          gzip -c data/osm2cai/audit/remaining-relation-ids.json > selection.json.gz
+          curl -fsSL --retry 2 --max-time 60 'https://www.cimabecco.it/data/routes-manifest.json' -o live.json
+          python - <<'PY'
+          import json, gzip, re
+          from pathlib import Path
+          config=json.loads(Path('data/osm2cai/audit/remaining-relation-ids.json').read_text())
+          assert config == {'version': 1, 'source': 'published-cai-scope-minus-live'}
+          scope=set(json.loads(Path('data/osm2cai/confirmed-ids-v1.json').read_text()))
+          live=json.loads(Path('live.json').read_text())
+          assert live['routeCount'] == len(live['lookup']) and live['routeCount'] >= 18000
+          published={int(s.rsplit('-',1)[1]) for s in live['lookup'] if re.fullmatch(r'osm-(?:hiking|ferrata)-\d+',s)}
+          remaining=sorted(scope-published)
+          assert 400 <= len(remaining) <= 12000
+          print('Remaining allowed-but-not-live relation IDs:',len(remaining))
+          with gzip.open('selection.json.gz','wt') as f:json.dump({'rows':[{'osm':i} for i in remaining]},f)
+          PY
           python scripts/extract_cai_match_relations_v1.py selection.json.gz italy-261206.osm.pbf snapshot.jsonl.gz | tee snapshot-report.json
       - uses: actions/upload-artifact@v4
         with:
