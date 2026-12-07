@@ -344,7 +344,8 @@ function MapApp() {
   const [communityRoutes, setCommunityRoutes] = useState<Route[]>([]);
   const [routeSearchBounds, setRouteSearchBounds] = useState<Bounds | null>(null);
   const [routeSearchAttempt, setRouteSearchAttempt] = useState(0);
-  const [routeViewport, setRouteViewport] = useState<{ bounds: Bounds; result: RouteViewportResult } | null>(null);
+  const [routeViewport, setRouteViewport] = useState<{ bounds: Bounds; attempt: number; result: RouteViewportResult } | null>(null);
+  const [routeSearchIssue, setRouteSearchIssue] = useState<{ attempt:number; status:'zoom'|'unavailable' } | null>(null);
   const [retainedRoute, setRetainedRoute] = useState<Route | null>(null);
   // Settled (loaded or failed): a search can now tell whether a place has routes.
   const [routesReady, setRoutesReady] = useState(false);
@@ -633,7 +634,8 @@ function MapApp() {
     return counts;
   }, [localRoutes, communityRoutes]);
 
-  const scopedView = routeViewport?.bounds === viewport ? routeViewport?.result : undefined;
+  // Keep the last accepted search until a replacement is actually received.
+  const scopedView = routeViewport?.result;
   useEffect(() => {
     if (viewport && !routeViewportNeedsZoom(viewport) && mode === 'routes' && !pilotActive && !isRouteDetail) {
       setRouteSearchBounds(current => current ?? viewport);
@@ -650,18 +652,24 @@ function MapApp() {
     [dataset, currentTiles, communityRoutes, localRoutes, pinnedRoute],
   );
   useEffect(() => {
-    if (routeMapUnavailable || !routeSearchBounds || routeSearchBounds !== viewport || mode !== 'routes' || pilotActive || isRouteDetail) return;
+    if (routeMapUnavailable || !routeSearchBounds || mode !== 'routes' || pilotActive || isRouteDetail) return;
     const view = routeSearchBounds;
     const request = new AbortController();
     const timer = window.setTimeout(() => {
       void loadRouteViewport(view, request.signal).then(result => {
-        if (!request.signal.aborted) setRouteViewport({ bounds: view, result });
+        if (request.signal.aborted) return;
+        if (result.status==='unavailable'||result.status==='zoom') {
+          setRouteSearchIssue({ attempt:routeSearchAttempt, status:result.status });
+        } else {
+          setRouteSearchIssue(null);
+          setRouteViewport({ bounds:view, attempt:routeSearchAttempt, result });
+        }
       }).catch(() => {
-        if (!request.signal.aborted) setRouteViewport({ bounds: view, result: { status: 'unavailable', routes: [] } });
+        if (!request.signal.aborted) setRouteSearchIssue({ attempt:routeSearchAttempt, status:'unavailable' });
       });
     }, 140);
     return () => { window.clearTimeout(timer); request.abort(); };
-  }, [viewport, routeSearchBounds, routeSearchAttempt, mode, pilotActive, isRouteDetail, routeMapUnavailable]);
+  }, [routeSearchBounds, routeSearchAttempt, mode, pilotActive, isRouteDetail, routeMapUnavailable]);
   const routeBookmarks = useRouteBookmarks();
   const filteredRoutes = useMemo(() => filterRoutes(allRoutes, routeFilters, routeBookmarks), [allRoutes, routeFilters, routeBookmarks]);
   const selectedRoute = selectedRouteSlug ? allRoutes.find((route) => route.slug === selectedRouteSlug) ?? null : null;
@@ -1146,16 +1154,21 @@ function MapApp() {
   const usesViewport = !planner.ranking && routeFilters.category !== 'saved' && routeFilters.category !== 'device';
   const needsCloserView = viewport !== null && routeViewportNeedsZoom(viewport);
   const unsearched = viewport && routeSearchBounds && routeSearchBounds !== viewport;
-  const viewStatus = usesViewport ? routeMapUnavailable ? 'map-unavailable' : needsCloserView ? 'zoom' : unsearched ? 'moved' : scopedView?.status ?? 'loading' : 'ready';
+  const activeSearchIssue=routeSearchIssue?.attempt===routeSearchAttempt ? routeSearchIssue.status : null;
+  const viewStatus = usesViewport ? routeMapUnavailable ? 'map-unavailable' : needsCloserView ? 'zoom' : unsearched ? 'moved'
+    : activeSearchIssue ?? (routeViewport?.attempt===routeSearchAttempt ? scopedView?.status ?? 'loading' : 'loading') : 'ready';
+  const showingPreviousSearch = usesViewport && routeViewport!==null &&
+    (routeViewport.bounds!==viewport || routeViewport.attempt!==routeSearchAttempt);
   const searchVisibleTrails = () => {
     if (!viewport || needsCloserView) return;
-    setRouteViewport(null);
+    setRouteSearchIssue(null);
     setRouteSearchBounds(viewport);
     setRouteSearchAttempt(n => n + 1);
   };
-  const localCatalogue = useMemo(() => viewStatus !== 'zoom' && viewStatus !== 'map-unavailable' && scopedView && viewport
-    ? routesInVisibleArea(allRoutes, viewport) : NO_AREA_ROUTES,
-  [allRoutes, viewStatus, scopedView, viewport]);
+  const surveyedBounds=routeViewport?.bounds;
+  const localCatalogue = useMemo(() => !routeMapUnavailable && surveyedBounds
+    ? routesInVisibleArea(allRoutes, surveyedBounds) : NO_AREA_ROUTES,
+  [allRoutes, routeMapUnavailable, surveyedBounds]);
   const localBrowseRoutes = useMemo(() => {
     if (!usesViewport) return planner.listedRoutes;
     const visible = new Set(localCatalogue.map(route => route.slug));
@@ -1424,8 +1437,8 @@ function MapApp() {
   if(v1RouteIndex)return (
     <RoutesIndexV1
       routes={localBrowseRoutes}
-      bounds={viewport} ranking={planner.ranking}
-      viewStatus={viewStatus} mapDense={mapGeometry.dense}
+      bounds={usesViewport ? surveyedBounds ?? null : viewport} ranking={planner.ranking}
+      viewStatus={viewStatus} mapDense={mapGeometry.dense} showingPreviousSearch={showingPreviousSearch}
       onSearchView={searchVisibleTrails}
       savedOnly={routeFilters.category==='saved'}
       selectedSlug={selectedRouteSlug}

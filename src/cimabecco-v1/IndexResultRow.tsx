@@ -1,6 +1,6 @@
 import { AtlasIcon } from '../components/AtlasIcon';
 import type { ReactNode } from 'react';
-import { ExternalLinkIcon } from '../components/icons';
+import { ChevronRightIcon, ExternalLinkIcon } from '../components/icons';
 
 /** Riga editoriale universale: falesie, sentieri, rifugi, CAI e futuri cataloghi. */
 export type IndexResultRowProps = {
@@ -15,6 +15,7 @@ export type IndexResultRowProps = {
   eyebrow: string;
   summary?: ReactNode;
   facts?: ReactNode;
+  metrics?: readonly {label:string;value:ReactNode}[];
   media?: ReactNode;
   mediaCaption?: string;
   highlighted?: boolean;
@@ -22,13 +23,16 @@ export type IndexResultRowProps = {
 };
 
 export function IndexResultRow({
-  href, onActivate, actionLabel, target, title, eyebrow, summary, facts, media, mediaCaption,
+  href, onActivate, actionLabel, target, title, eyebrow, summary, facts, metrics, media, mediaCaption,
   highlighted = false, onHighlight,
 }: IndexResultRowProps) {
   const body = <>
     <div className="cbv1-row__copy cb-grow">
       <small className="cbv1-row__eyebrow">{eyebrow}</small>
       <h2 className="cbv1-row__title">{title}</h2>
+      {!!metrics?.length && <dl className="cbv1-row__metrics" aria-label="Dati principali">{metrics.map(({label,value})=><div key={label}>
+        <dt>{label}</dt><dd>{value}</dd>
+      </div>)}</dl>}
       {facts && <div className="cbv1-row__facts">{facts}</div>}
       {summary && <p className="cbv1-row__summary">{summary}</p>}
     </div>
@@ -38,7 +42,7 @@ export function IndexResultRow({
       </div>}</div>
       {media && mediaCaption && <figcaption>{mediaCaption}</figcaption>}
     </figure>
-    <span className="cbv1-row__arrow" aria-hidden="true">{href ? <ExternalLinkIcon size={20}/> : <AtlasIcon name="target" size={20}/>}</span>
+    {(href||onActivate)&&<span className="cbv1-row__arrow" aria-hidden="true">{href ? (target==='_blank' ? <ExternalLinkIcon size={18}/> : <ChevronRightIcon size={20}/>) : onActivate ? <AtlasIcon name="target" size={18}/> : null}</span>}
   </>;
   const className='cbv1-row cb-column cb-align-start'+(highlighted?' is-highlighted':'');
   const handlers={

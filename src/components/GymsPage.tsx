@@ -235,8 +235,16 @@ export function GymsPage() {
       </div>}
       items={filtered} getKey={gym => gym.id} resultLabel={() => gyms ? filtered.length + ' palestre' : 'Catalogo palestre'}
       emptyMessage={loadError ? 'Impossibile caricare il catalogo. Riprova più tardi.' : gyms ? 'Nessuna palestra corrisponde ai filtri.' : 'Caricamento del catalogo…'}
-      renderRow={gym => { const [photo] = (galleryPresentation.loading || galleryPresentation.unavailable) ? [] : selectPresentedGymPhotos(gym.media, gym.slug, galleryPresentation.rows.get(gym.id)); return <IndexResultRow href={href(gym)} title={gym.name}
-        eyebrow={gym.city + ' · ' + gym.region} summary={gym.description} facts={gym.disciplines.map(x => DISCIPLINES[x]).join(' · ')}
+      renderRow={gym => {
+        const [photo] = (galleryPresentation.loading || galleryPresentation.unavailable) ? [] : selectPresentedGymPhotos(gym.media, gym.slug, galleryPresentation.rows.get(gym.id));
+        const metrics: {label:string;value:string}[]=[];
+        if(gym.disciplines.length) metrics.push({ label:'Attività',value:gym.disciplines.map(x=>DISCIPLINES[x]).join(' · ') });
+        if(gym.height) metrics.push({
+          label:gym.height.kind==='boulder'?'Altezza boulder':'Altezza parete',
+          value:gym.height.metres.toLocaleString('it-IT',{maximumFractionDigits:1})+' m',
+        });
+        return <IndexResultRow href={href(gym)} title={gym.name}
+        eyebrow={gym.city + ' · ' + gym.region} summary={gym.description} metrics={metrics}
         media={photo && mediaImage(photo, gym.name)} mediaCaption={photo ? [photo.caption, photo.author,photo.license].filter(Boolean).join(' · ') : undefined}
         highlighted={selectedGym?.slug === gym.slug} />; }}
     />

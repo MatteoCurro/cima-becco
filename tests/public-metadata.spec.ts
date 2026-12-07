@@ -131,3 +131,12 @@ test('Sentieri keeps the national catalogue usable when the browser has no WebGL
   await directory.getByRole('searchbox',{name:'Cerca tra i nuovi sentieri CAI'}).fill('Forca di Presta');
   await expect(directory.locator('a[href="/route/osm-hiking-10579820/"]')).toBeVisible();
 });
+
+test('gym index puts labelled facts before the preview and leaves room to open the card', async ({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/palestre/',{waitUntil:'domcontentloaded'});
+  const row=page.locator('.cbv1-index__results .cbv1-row').first();
+  await expect(row.locator('.cbv1-row__metrics dt').getByText('Attività',{exact:true})).toBeVisible();
+  await expect(row.locator('.cbv1-row__arrow')).toBeVisible();
+  expect(await row.locator('.cbv1-row__visual').evaluate(e=>e.getBoundingClientRect().height)).toBeGreaterThan(125);
+});
