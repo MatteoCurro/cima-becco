@@ -1,0 +1,67 @@
+name: Check GPX private save and review over HTTP
+on:
+  pull_request:
+    paths:
+      - 'supabase/migrations/*_cima_gpx_*.sql'
+      - 'tests/fixtures/community-gpx/*'
+      - '.github/workflows/test-gpx-intake-rls.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: community-gpx-fixture-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  gpx-http:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    services:
+      db:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: local-ci-only
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd pg_isready --health-interval 5s
+          --health-timeout 4s --health-retries 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Apply exact candidate migrations to job-local PostgreSQL
+        env:
+          DB_CONTAINER: ${{ job.services.db.id }}
+        run: |
+          set -euo pipefail
+          db() { docker exec -i "$DB_CONTAINER" psql -X -U postgres -v ON_ERROR_STOP=1; }
+          db < tests/fixtures/community-gpx/auth-bootstrap.sql
+          db < supabase/migrations/20261203210559_cima_admin_directory_v1.sql
+          db < supabase/migrations/20261203210600_cima_org_access_v1.sql
+          db < supabase/migrations/20261203210700_cima_cms_editorial_v1.sql
+          db < supabase/migrations/20261203210800_cima_gpx_private_intake_v1.sql
+          db < supabase/migrations/20261204153400_cima_gpx_withdraw_pending_private_v1.sql
+          db < tests/fixtures/community-gpx/postgrest-fixture.sql
+      - name: Verify own-account history, review and revocation via real PostgREST
+        env:
+          DB_PORT: ${{ job.services.db.ports[5432] }}
+        run: |
+          set -euo pipefail
+          export GPX_FIXTURE_JWT_SECRET="$(openssl rand -hex 32)"
+          fixture_runner="cima-gpx-http-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          cleanup() {
+            if [ "$?" -ne 0 ]; then docker logs "$fixture_runner" 2>/dev/null || true; fi
+            docker rm -f "$fixture_runner" >/dev/null 2>&1 || true
+          }
+          trap cleanup EXIT
+          docker run -d --name "$fixture_runner" --network host \
+            -e PGRST_DB_URI="postgres://gpx_fixture_http:local-ci-only@127.0.0.1:$DB_PORT/postgres" \
+            -e PGRST_DB_SCHEMAS=public -e PGRST_DB_ANON_ROLE=anon \
+            -e PGRST_SERVER_HOST=127.0.0.1 -e PGRST_SERVER_PORT=5312 \
+            -e PGRST_JWT_SECRET="$GPX_FIXTURE_JWT_SECRET" postgrest/postgrest:v12.2.12
+          curl --retry 20 --retry-delay 1 --retry-connrefused --connect-timeout 2 --max-time 5 \
+            -fsS 'http://127.0.0.1:5312/cima_community_tracks?select=id&limit=1' -o /dev/null
+          node tests/fixtures/community-gpx/postgrest-smoke.mjs
