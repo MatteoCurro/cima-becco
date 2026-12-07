@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { Route } from '../types';
-import { routeIntersects } from '../lib/routes';
+import { routeElevationIsEstimated, routeIntersects } from '../lib/routes';
 import type { Bounds } from '../lib/venues';
 import { routeDetailHref } from '../lib/navigation';
 import { routePresentationCategory } from '../lib/routeClassification';
@@ -105,7 +105,7 @@ export function RoutesIndexV1({
           Number.isFinite(route.distanceM)&&route.distanceM>0?
             (route.distanceM/1000).toLocaleString('it-IT',{maximumFractionDigits:1})+' km':null,
           route.elevationAvailable!==false&&Number.isFinite(route.gainM)?
-            '+'+Math.round(route.gainM).toLocaleString('it-IT')+' m':null,
+            '+'+Math.round(route.gainM).toLocaleString('it-IT')+' m'+(routeElevationIsEstimated(route.elevationSource)?' (stima)':''):null,
           route.caiDifficulty?'CAI '+route.caiDifficulty+' (fonte)':null,
           route.trailRef?'Segnavia '+route.trailRef:null,
           route.caiTrailNumber&&!route.trailRef?'CAI '+route.caiTrailNumber:null,
