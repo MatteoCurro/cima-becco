@@ -2,6 +2,7 @@ import { AtlasIcon } from './AtlasIcon';
 import { useEffect, useState } from 'react';
 import { SUPABASE_CONFIGURED, supabase, fetchCommunityRoutes } from '../lib/api';
 import { SiteFooter, SiteHeader } from './SiteChrome';
+import {useHash} from '../lib/accountRoute';
 import { usePageTitle } from '../lib/pageTitle';
 import type { Route } from '../types';
 import '../alpineAtlas.css';
@@ -38,7 +39,9 @@ export function PublicProfilePage() {
   const [routes, setRoutes] = useState<Route[]>([]);
   const [loading, setLoading] = useState(true);
   const [missing, setMissing] = useState(false);
-  const username = handleFromHash(window.location.hash);
+  const hash=useHash();
+  const username = hash.startsWith('#profilo/')?handleFromHash(hash):null;
+  const shown=profile?.username===username?profile:null;
   usePageTitle(username ? 'Profilo di ' + username : 'Profili Cima Becco');
 
   useEffect(() => {
@@ -72,8 +75,7 @@ export function PublicProfilePage() {
           .select('route_slug')
           .eq('user_id', data.user_id)
           .limit(200);
-        if (savedError) throw savedError;
-        saved = (rows ?? []).map((row) => row.route_slug);
+        if (!savedError) saved = (rows ?? []).map((row) => row.route_slug);
       }
       // Existing community route archive is optional and unrelated to Atlas.
       const community = saved.length ? await fetchCommunityRoutes().catch(() => []) : [];
@@ -96,20 +98,20 @@ export function PublicProfilePage() {
   // nuovo tema: non richiedere nuove tabelle o GPS dei visitatori.
   const v1Design=typeof document!=='undefined'&&
     document.documentElement.classList.contains('cb-cimabecco-v1');
-  if(v1Design&&profile){
-    const publicActivities:PublicProfileActivity[]=profile.saved.map(slug=>{
+  if(v1Design&&shown){
+    const publicActivities:PublicProfileActivity[]=shown.saved.map(slug=>{
       const route=routes.find(item=>item.slug===slug);
       return {
-        id:slug, name:route?.name||'Percorso condiviso',
-        href:route?'#route/'+encodeURIComponent(slug):'#routes',
-        detail:route?(route.distanceM/1000).toFixed(1)+' km · dati del percorso condiviso':
-          'Attività condivisa · geometria non disponibile',
+        id:slug, name:route?.name||'Percorso non disponibile',
+        href:route?'#route/'+encodeURIComponent(slug):undefined,
+        detail:route?(route.distanceM/1000).toFixed(1)+' km · lunghezza del percorso':
+          'Percorso salvato · scheda non disponibile',
       };
     });
     return <div className="cbv1-public-profile-page">
-      <ProfileTemplate title={profile.username}
-        summary={profile.bio||'Il diario rimane privato, salvo scelta esplicita.'}
-        history={<ClimbingContributionHistory userId={profile.userId} publicOnly/>}
+      <ProfileTemplate title={shown.username}
+        summary={shown.bio||'Il diario rimane privato, salvo scelta esplicita.'}
+        history={<ClimbingContributionHistory userId={shown.userId} publicOnly/>}
         activities={publicActivities}/>
     </div>;
   }
@@ -118,22 +120,22 @@ export function PublicProfilePage() {
       <SiteHeader sticky />
       <main className="cb-atlas-shell cb-public-profile-page">
         <div className="cb-atlas-overline">CIMA BECCO / PROFILI PUBBLICI</div>
-        {loading ? <p>Carico il profilo pubblico…</p> : profile ? (
+        {loading ? <p>Carico il profilo pubblico…</p> : shown ? (
           <>
-            <h1>{profile.username}</h1>
-            <p className="cb-atlas-lead">{profile.bio || 'Il profilo è pubblico; il diario e le attività restano privati salvo scelta dell’utente.'}</p>
-            {profile.userId&&<ClimbingContributionHistory userId={profile.userId!} publicOnly/>}
-            {profile.saved.length > 0 && (
+            <h1>{shown.username}</h1>
+            <p className="cb-atlas-lead">{shown.bio || 'Il profilo è pubblico; il diario e le attività restano privati salvo scelta dell’utente.'}</p>
+            {shown.userId&&<ClimbingContributionHistory userId={shown.userId!} publicOnly/>}
+            {shown.saved.length > 0 && (
               <section className="cb-atlas-nearby">
-                <h2>PERCORSI SALVATI E CONDIVISI <span>{profile.saved.length}</span></h2>
+                <h2>PERCORSI SALVATI E CONDIVISI <span>{shown.saved.length}</span></h2>
                 <div className="cb-atlas-routes">
-                  {profile.saved.map((slug) => {
+                  {shown.saved.map((slug) => {
                     const route = routes.find((r) => r.slug === slug);
                     return (
-                      <a key={slug} href={route ? '#route/' + encodeURIComponent(slug) : '#routes'}>
-                        <strong>{route?.name || 'Percorso condiviso'}</strong>
-                        <span>{route ? (route.distanceM / 1000).toFixed(1) + ' km · VEDI GPX' : 'ESPLORA'} <AtlasIcon name="arrow-up-right" size={14}/></span>
-                      </a>
+                      route ? <a key={slug} href={'#route/' + encodeURIComponent(slug)}>
+                        <strong>{route.name}</strong>
+                        <span>{(route.distanceM / 1000).toFixed(1)} km <AtlasIcon name="arrow-up-right" size={14}/></span>
+                      </a> : <p key={slug}>Percorso salvato · scheda non disponibile</p>
                     );
                   })}
                 </div>
