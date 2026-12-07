@@ -717,7 +717,7 @@
       "verifiedOn": "2026-12-03",
       "admissionPrices": {
         "currency": "EUR",
-        "checkedOn": "2026-12-03",
+        "checkedOn": "2026-12-07",
         "source": "https://www.arenaboulder.it/ingressi/",
         "options": [
           {
@@ -748,6 +748,112 @@
             "label": "11 ingressi interi",
             "amountCents": 10400,
             "notes": "Per gli associati; quota associativa €12 a parte."
+          },
+          {
+            "type": "subscription",
+            "label": "Mensile ridotto",
+            "amountCents": 6500,
+            "notes": "Per gli associati; quota associativa €12 a parte. Per le categorie ammesse indicate dal gestore."
+          },
+          {
+            "type": "multi-entry",
+            "label": "11 ingressi ridotti",
+            "amountCents": 9000,
+            "notes": "Per gli associati; quota associativa €12 a parte. Per le categorie ammesse indicate dal gestore."
+          },
+          {
+            "type": "subscription",
+            "label": "Trimestrale intero",
+            "amountCents": 18500,
+            "notes": "Per gli associati; quota associativa €12 a parte."
+          },
+          {
+            "type": "subscription",
+            "label": "Trimestrale ridotto",
+            "amountCents": 15500,
+            "notes": "Per gli associati; quota associativa €12 a parte. Per le categorie ammesse indicate dal gestore."
+          },
+          {
+            "type": "subscription",
+            "label": "Annuale intero",
+            "amountCents": 52000,
+            "notes": "Per gli associati; quota associativa €12 a parte."
+          },
+          {
+            "type": "subscription",
+            "label": "Annuale ridotto",
+            "amountCents": 44500,
+            "notes": "Per gli associati; quota associativa €12 a parte. Per le categorie ammesse indicate dal gestore."
+          }
+        ]
+      },
+      "openingHours": {
+        "timezone": "Europe/Rome",
+        "checkedOn": "2026-12-07",
+        "source": "https://www.arenaboulder.it/contatti/",
+        "week": [
+          {
+            "day": "mon",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "tue",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "wed",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "thu",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "fri",
+            "intervals": [
+              {
+                "opens": "10:00",
+                "closes": "22:00"
+              }
+            ]
+          },
+          {
+            "day": "sat",
+            "intervals": [
+              {
+                "opens": "10:30",
+                "closes": "19:30"
+              }
+            ]
+          },
+          {
+            "day": "sun",
+            "intervals": [
+              {
+                "opens": "10:30",
+                "closes": "19:30"
+              }
+            ]
           }
         ]
       }
@@ -6840,7 +6946,8 @@
       "phone": null,
       "email": "info@blocktorock.it",
       "sources": [
-        "https://www.blocktorock.it/"
+        "https://www.blocktorock.it/",
+        "https://www.blocktorock.it/listino-prezzi/"
       ],
       "disciplines": [
         "boulder",
@@ -6998,6 +7105,59 @@
                 "closes": "19:30"
               }
             ]
+          }
+        ]
+      },
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-07",
+        "source": "https://www.blocktorock.it/listino-prezzi/",
+        "options": [
+          {
+            "type": "single",
+            "label": "Giornaliero adulti",
+            "amountCents": 1200
+          },
+          {
+            "type": "child",
+            "label": "Giornaliero under 16",
+            "amountCents": 1100
+          },
+          {
+            "type": "subscription",
+            "label": "Mensile intero",
+            "amountCents": 6500
+          },
+          {
+            "type": "subscription",
+            "label": "Mensile under 16",
+            "amountCents": 6000
+          },
+          {
+            "type": "subscription",
+            "label": "Trimestrale intero",
+            "amountCents": 17800
+          },
+          {
+            "type": "subscription",
+            "label": "Trimestrale under 16",
+            "amountCents": 16500
+          },
+          {
+            "type": "subscription",
+            "label": "Semestrale intero",
+            "amountCents": 31800
+          },
+          {
+            "type": "subscription",
+            "label": "Semestrale under 16",
+            "amountCents": 29500
+          },
+          {
+            "type": "multi-entry",
+            "label": "10 ingressi",
+            "amountCents": 10500,
+            "notes": "Validità 4 mesi."
           }
         ]
       }
@@ -9300,6 +9460,88 @@
                 "closes": "21:00"
               }
             ]
+          }
+        ]
+      },
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-07",
+        "source": "https://www.ildadoboulder.it/",
+        "options": [
+          {
+            "type": "single",
+            "label": "Giornaliero adulti",
+            "amountCents": 1000
+          },
+          {
+            "type": "child",
+            "label": "Giornaliero under 16",
+            "amountCents": 800
+          },
+          {
+            "type": "child",
+            "label": "Giornaliero under 10",
+            "amountCents": 500
+          },
+          {
+            "type": "free",
+            "label": "Giornaliero under 5",
+            "amountCents": 0
+          },
+          {
+            "type": "subscription",
+            "label": "Mensile adulti",
+            "amountCents": 7000
+          },
+          {
+            "type": "subscription",
+            "label": "Mensile under 16",
+            "amountCents": 6500
+          },
+          {
+            "type": "subscription",
+            "label": "3 mesi adulti",
+            "amountCents": 18000
+          },
+          {
+            "type": "subscription",
+            "label": "3 mesi under 16",
+            "amountCents": 13000
+          },
+          {
+            "type": "subscription",
+            "label": "6 mesi adulti",
+            "amountCents": 35000
+          },
+          {
+            "type": "subscription",
+            "label": "6 mesi under 16",
+            "amountCents": 24000
+          },
+          {
+            "type": "subscription",
+            "label": "Annuale adulti",
+            "amountCents": 55000
+          },
+          {
+            "type": "subscription",
+            "label": "Annuale under 16",
+            "amountCents": 45000
+          },
+          {
+            "type": "multi-entry",
+            "label": "11 ingressi adulti",
+            "amountCents": 10000
+          },
+          {
+            "type": "multi-entry",
+            "label": "11 ingressi under 16",
+            "amountCents": 8000
+          },
+          {
+            "type": "multi-entry",
+            "label": "11 ingressi under 10",
+            "amountCents": 5000
           }
         ]
       }
@@ -13786,7 +14028,8 @@
       "phone": "+393889772120",
       "email": "info@block3.it",
       "sources": [
-        "https://www.block3.it/"
+        "https://www.block3.it/",
+        "https://www.block3.it/prezzi/"
       ],
       "disciplines": [
         "boulder"
@@ -13818,7 +14061,86 @@
           "reuseAllowed": true
         }
       ],
-      "verifiedOn": "2026-12-03"
+      "verifiedOn": "2026-12-03",
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-07",
+        "source": "https://www.block3.it/prezzi/",
+        "options": [
+          {
+            "type": "single",
+            "label": "Giornaliero intero",
+            "amountCents": 1000,
+            "notes": "Tesseramento FASI obbligatorio (a parte)."
+          },
+          {
+            "type": "reduced",
+            "label": "Giornaliero ridotto",
+            "amountCents": 950,
+            "notes": "Tesseramento FASI obbligatorio (a parte). Ridotto per studenti, persone disoccupate o in mobilità, donne, pensionati, atleti FASI e Soccorso Alpino."
+          },
+          {
+            "type": "subscription",
+            "label": "1 mese intero",
+            "amountCents": 6500,
+            "notes": "Tesseramento FASI obbligatorio (a parte). Tessera magnetica con cauzione di €5."
+          },
+          {
+            "type": "subscription",
+            "label": "1 mese ridotto",
+            "amountCents": 6000,
+            "notes": "Tesseramento FASI obbligatorio (a parte). Tessera magnetica con cauzione di €5. Ridotto per studenti, persone disoccupate o in mobilità, donne, pensionati, atleti FASI e Soccorso Alpino."
+          },
+          {
+            "type": "subscription",
+            "label": "3 mesi intero",
+            "amountCents": 16500,
+            "notes": "Tesseramento FASI obbligatorio (a parte). Tessera magnetica con cauzione di €5."
+          },
+          {
+            "type": "subscription",
+            "label": "3 mesi ridotto",
+            "amountCents": 15200,
+            "notes": "Tesseramento FASI obbligatorio (a parte). Tessera magnetica con cauzione di €5. Ridotto per studenti, persone disoccupate o in mobilità, donne, pensionati, atleti FASI e Soccorso Alpino."
+          },
+          {
+            "type": "subscription",
+            "label": "7 mesi intero",
+            "amountCents": 35500,
+            "notes": "Tesseramento FASI obbligatorio (a parte). Tessera magnetica con cauzione di €5."
+          },
+          {
+            "type": "subscription",
+            "label": "7 mesi ridotto",
+            "amountCents": 33000,
+            "notes": "Tesseramento FASI obbligatorio (a parte). Tessera magnetica con cauzione di €5. Ridotto per studenti, persone disoccupate o in mobilità, donne, pensionati, atleti FASI e Soccorso Alpino."
+          },
+          {
+            "type": "subscription",
+            "label": "11 mesi intero",
+            "amountCents": 49000,
+            "notes": "Tesseramento FASI obbligatorio (a parte). Tessera magnetica con cauzione di €5."
+          },
+          {
+            "type": "subscription",
+            "label": "11 mesi ridotto",
+            "amountCents": 45500,
+            "notes": "Tesseramento FASI obbligatorio (a parte). Tessera magnetica con cauzione di €5. Ridotto per studenti, persone disoccupate o in mobilità, donne, pensionati, atleti FASI e Soccorso Alpino."
+          },
+          {
+            "type": "multi-entry",
+            "label": "11 ingressi interi",
+            "amountCents": 10000,
+            "notes": "Tesseramento FASI obbligatorio (a parte). Tessera magnetica con cauzione di €5."
+          },
+          {
+            "type": "multi-entry",
+            "label": "11 ingressi ridotti",
+            "amountCents": 9500,
+            "notes": "Tesseramento FASI obbligatorio (a parte). Tessera magnetica con cauzione di €5. Ridotto per studenti, persone disoccupate o in mobilità, donne, pensionati, atleti FASI e Soccorso Alpino."
+          }
+        ]
+      }
     },
     {
       "id": "it-gym-0114",
@@ -19256,7 +19578,8 @@
         "https://www.betahouseclimbing.it/contatti",
         "https://www.betahouseclimbing.it/",
         "https://www.betahouseclimbing.it/corsi-adulti",
-        "https://www.betahouseclimbing.it/chi-siamo"
+        "https://www.betahouseclimbing.it/chi-siamo",
+        "https://www.betahouseclimbing.it/listino-abbonamenti"
       ],
       "disciplines": [
         "boulder",
@@ -19408,6 +19731,49 @@
           {
             "day": "sun",
             "intervals": []
+          }
+        ]
+      },
+      "admissionPrices": {
+        "currency": "EUR",
+        "checkedOn": "2026-12-07",
+        "source": "https://www.betahouseclimbing.it/listino-abbonamenti",
+        "options": [
+          {
+            "type": "first-visit",
+            "label": "Prima prova con istruttore",
+            "amountCents": 0,
+            "notes": "Un’ora, scarpette incluse; prenotazione obbligatoria."
+          },
+          {
+            "type": "single",
+            "label": "Giornaliero intero",
+            "amountCents": 1200,
+            "notes": "Tessera FASI richiesta dal gestore."
+          },
+          {
+            "type": "child",
+            "label": "Giornaliero under 14",
+            "amountCents": 1000,
+            "notes": "Tessera FASI richiesta dal gestore."
+          },
+          {
+            "type": "multi-entry",
+            "label": "10 ingressi",
+            "amountCents": 9500,
+            "notes": "Validità 12 mesi. Tessera FASI richiesta dal gestore."
+          },
+          {
+            "type": "subscription",
+            "label": "Mensile",
+            "amountCents": 6500,
+            "notes": "Validità 30 giorni. Tessera FASI richiesta dal gestore."
+          },
+          {
+            "type": "subscription",
+            "label": "Trimestrale",
+            "amountCents": 17500,
+            "notes": "Validità 90 giorni. Tessera FASI richiesta dal gestore."
           }
         ]
       }
