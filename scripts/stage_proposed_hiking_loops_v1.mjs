@@ -19,8 +19,8 @@ function eligible(r){
   p.xy.every(Number.isFinite)&&Math.abs(p.xy[0])<=180&&Math.abs(p.xy[1])<=90)&&
   new Set(r.points.map(p=>p.nodeId)).size===r.points.length&&new Set(r.points.map(p=>xy(p.xy))).size===r.points.length;
 }
-function startOk(s,p){
- if(!s||s.nodeId!==p.nodeId||s.kind!=='documented-trailhead'||
+function namedPlaceOk(s,p,kind){
+ if(!s||s.nodeId!==p.nodeId||s.kind!==kind||
    !Array.isArray(s.xy)||s.xy.length!==2||!s.xy.every(Number.isFinite)||xy(s.xy)!==xy(p.xy)||typeof s.label!=='string'||
    !s.label.trim()||s.label.length>120||/[<>\r\n]/.test(s.label))return false;
  try{const u=new URL(s.source);return u.protocol==='https:'&&Boolean(u.hostname)&&!u.username&&!u.password;}catch{return false;}
@@ -38,12 +38,19 @@ function compose(a,b,start){
   area2+=(x-lng)*(v-lat)-(u-lng)*(y-lat);
  }
  // Reject a subdivided return along the identical straight line even when IDs differ.
- return Math.abs(area2)>1e-12&&all.length>=4&&new Set(ids).size===ids.length&&new Set(coords).size===coords.length&&startOk(start,all[0])?all:null;
+ return Math.abs(area2)>1e-12&&all.length>=4&&new Set(ids).size===ids.length&&new Set(coords).size===coords.length&&namedPlaceOk(start,all[0],'documented-trailhead')?all:null;
 }
 export function generateProposedLoops(data){
  if(!data||data.version!==1||typeof data.snapshot!=='string'||!data.snapshot.trim()||
-   !Array.isArray(data.routes)||!Array.isArray(data.trailheads))throw Error('Missing graph snapshot or dataset');
+   !Array.isArray(data.routes)||!Array.isArray(data.trailheads)||(data.waypoints!==undefined&&!Array.isArray(data.waypoints)))throw Error('Missing graph snapshot or dataset');
  const starts=new Map(), disputed=new Set();
+ const waypoints=new Map(), disputedWaypoints=new Set();
+ for(const spot of data.waypoints??[])if(spot&&intId(spot.nodeId)){
+  const old=waypoints.get(spot.nodeId);
+  if(old&&JSON.stringify(old)!==JSON.stringify(spot))disputedWaypoints.add(spot.nodeId);
+  else waypoints.set(spot.nodeId,spot);
+ }
+ for(const id of disputedWaypoints)waypoints.delete(id);
  for(const start of data.trailheads)if(start&&intId(start.nodeId)){
   const old=starts.get(start.nodeId);
   if(old&&JSON.stringify(old)!==JSON.stringify(start))disputed.add(start.nodeId);
@@ -76,17 +83,25 @@ export function generateProposedLoops(data){
      const start=starts.get(a[0].nodeId);
      if(!start||a.at(-1).nodeId!==b[0].nodeId||b.at(-1).nodeId!==a[0].nodeId)continue;
      const geometry=compose(a,b,start);
-     if(geometry)choices.push({start,geometry,first,second});
+     if(geometry)choices.push({start,geometry,first,second,turn:a.at(-1)});
     }
    }
    if(!choices.length)continue;
    choices.sort((a,b)=>a.start.nodeId.localeCompare(b.start.nodeId)||a.first.relationId.localeCompare(b.first.relationId));
-   const {start,geometry,first,second}=choices[0];
+   const {start,geometry,first,second,turn}=choices[0];
+   const otherStart=starts.get(turn.nodeId), waypoint=waypoints.get(turn.nodeId);
+   const via=namedPlaceOk(waypoint,turn,'documented-junction')?waypoint:
+    namedPlaceOk(otherStart,turn,'documented-trailhead')?otherStart:null;
+   const normalized=s=>s.trim().replace(/\s+/gu,' ').toLocaleLowerCase('it-IT');
+   const usefulVia=via&&normalized(via.label)!==normalized(start.label)?via:null;
+   const title='Anello da '+start.label.trim()+(usefulVia?' passando per '+usefulVia.label.trim():'');
+   if([first.originalTitle,second.originalTitle].some(t=>typeof t==='string'&&normalized(t)===normalized(title)))continue;
    const id='proposed-loop-'+createHash('sha256').update('osm:'+bucket[i].relationId+'+osm:'+bucket[j].relationId).digest('hex').slice(0,20);
-   entries.push({id,title:'Anello da '+start.label.trim(),catalogue:'anelli-proposti',kind:'loop',
+   entries.push({id,title,catalogue:'anelli-proposti',kind:'loop',
     status:'draft',isOfficialCai:false,routingAllowed:false,seoIndexable:false,
     passability:'not-verified',licence:TAG,attribution:'© OpenStreetMap contributors',
     start:{nodeId:start.nodeId,label:start.label.trim(),source:start.source},
+    ...(usefulVia?{via:{nodeId:usefulVia.nodeId,label:usefulVia.label.trim(),source:usefulVia.source}}:{}),
     joins:[first.points[0].nodeId,first.points.at(-1).nodeId].sort(),
     legs:[first,second].map(r=>({relationId:r.relationId,slug:r.slug,source:r.source})),
     geometry:{type:'LineString',coordinates:geometry.map(p=>p.xy)},nodeIds:geometry.map(p=>p.nodeId)});
