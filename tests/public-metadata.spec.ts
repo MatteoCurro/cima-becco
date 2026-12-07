@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
 test.skip(process.env.CB_HOME_PREVIEW !== '1', 'uses exact built canonical HTML and the SPA asset bundle');
@@ -48,4 +49,46 @@ test('SPA-only route navigation keeps the public site brand instead of HillGPX',
   await page.getByRole('dialog',{name:'Share this route'}).getByRole('button',{name:'Share',exact:true}).click();
   const payload=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('test:share-payload')||'null') as ShareData | null);
   expect(payload?.text).toMatch(/Da Pian di Munciogn.*624.*su Cima Becco/i);
+});
+
+
+test('Monte Ferru is a separate loop with sourced legs and no guessed road access or GPX elevation', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#routes');
+  await page.locator('summary').filter({ hasText: /^Anelli proposti \(1\)$/ }).click();
+  const link = page.getByRole('link', { name: 'Anello da Baccu ’e Praidas per Monte Ferru e Coccorrocci', exact: true });
+  await expect(link).toHaveAttribute('href', '/route/anello-baccu-e-praidas-monte-ferru/');
+  await link.click();
+  const details = page.getByRole('region', { name: 'Composizione dell’anello' });
+  await expect(details.getByRole('link', {name:'Andata · C-103'})).toHaveAttribute('href','/route/osm-hiking-17626081/');
+  await expect(details.getByRole('link', {name:'Ritorno · C-101'})).toHaveAttribute('href','/route/osm-hiking-15887556/');
+  await expect(details.getByRole('link', {name:/Partenza documentata/})).toHaveAttribute('href',/sardegnasentieri\.it\/da-vedere\//);
+  await expect(page.getByRole('link', {name:'Get directions to the start (opens in maps)'})).toHaveCount(0);
+  await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);
+  const event = page.waitForEvent('download');
+  await page.getByRole('button', {name:'Download GPX',exact:true}).click();
+  const download = await event;
+  const output = await download.path();
+  expect(output).not.toBeNull();
+  const xml = readFileSync(output!, 'utf8');
+  expect(xml.match(/<trkpt\b/g)).toHaveLength(1390);
+  expect(xml).not.toMatch(/<ele\b/i);
+});
+
+test('Sentieri distinguishes national CAI count and makes the latest official trails findable', async ({ page }) => {
+  await page.setViewportSize({ width:390, height:844 });
+  await page.goto('/?zona=1#routes', { waitUntil:'domcontentloaded' });
+  const directory=page.getByRole('region',{name:'Catalogo nazionale dei sentieri CAI'});
+  const data = await (await page.request.get('/data/routes-manifest.json')).json();
+  const total = Object.keys(data.lookup).filter(slug=>/^osm-hiking-[1-9]\d*$/.test(slug)).length;
+  expect(total).toBeGreaterThanOrEqual(19497);
+  await expect(directory.getByText(total.toLocaleString('it-IT')+' sentieri CAI nel catalogo nazionale')).toBeVisible();
+  await directory.locator('summary').filter({hasText:/^Nuovi dal catasto CAI/}).click();
+  const search=directory.getByRole('searchbox',{name:'Cerca tra i nuovi sentieri CAI'});
+  await search.fill('forca di presta');
+  const trail=directory.locator('a[href="/route/osm-hiking-10579820/"]');
+  await expect(trail).toContainText('Da Forca di Presta a Monte Vettore');
+  await expect(trail).toHaveAttribute('href','/route/osm-hiking-10579820/');
+  await trail.click();
+  await expect(page.getByRole('heading',{level:1,name:/Forca di Presta.*Monte Vettore/i})).toBeVisible();
 });

@@ -9,6 +9,7 @@ import { AtlasShell, IndexResultRow, IndexTemplate, V1Brand, V1Categories, V1Flo
 import { RouteThumb } from './RouteThumb';
 import { RouteBookmarkButton } from './RouteBookmarkButton';
 import { downloadRoute } from './VenueCard';
+import { loadRouteManifest } from '../lib/routeTiles';
 
 /**
  * Adapter for the EXISTING route controller (MapApp) and its single MapView.
@@ -35,26 +36,59 @@ export type RoutesIndexV1Props={
   expanded:boolean;
 };
 
-function PublishedTrailBatch({kind}:{kind:'cai'|'memo'}) {
-  const isMemo=kind==='memo';
+const publishedTrailBatches={
+  memo:{file:'data/external-excursions-v1.json',label:'Escursioni da fonti aperte',slug:/^(?:memo-anpi-[1-9]\d*|rpe-piemonte-[a-z0-9]{2,13})$/},
+  cai:{file:'data/cai-new-trails-v1.json',label:'Nuovi dal catasto CAI',slug:/^osm-hiking-[1-9]\d*$/},
+  loops:{file:'data/proposed-loops-v1.json',label:'Anelli proposti',slug:/^anello-[a-z0-9]+(?:-[a-z0-9]+)*$/},
+} as const;
+function PublishedTrailBatch({kind}:{kind:keyof typeof publishedTrailBatches}) {
+  const scope=publishedTrailBatches[kind];
   const [updates,setUpdates]=useState<{slug:string;name:string}[]>([]);
+  const [query,setQuery]=useState('');
+  const [limit,setLimit]=useState(18);
+  const isCai=kind==='cai';
+  const normal=(s:string)=>s.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLocaleLowerCase('it-IT').trim();
   useEffect(()=>{
     const abort=new AbortController();
-    void fetch(import.meta.env.BASE_URL+(isMemo?'data/external-excursions-v1.json':'data/cai-new-trails-v1.json'),{signal:abort.signal})
+    void fetch(import.meta.env.BASE_URL+scope.file,{signal:abort.signal})
       .then(resp=>resp.ok?resp.json():[])
       .then((rows:unknown)=>{
         if(abort.signal.aborted||!Array.isArray(rows))return;
-        setUpdates(rows.filter(row=>(isMemo?/^(?:memo-anpi-[1-9]\d*|rpe-piemonte-[a-z0-9]{2,13})$/:/^osm-hiking-[1-9]\d*$/).test(row?.slug??'')&&typeof row.name==='string'));
+        const valid=rows.filter(row=>scope.slug.test(row?.slug??'')&&typeof row.name==='string');
+        setUpdates(isCai?valid.reverse():valid);
       }).catch(()=>{});
     return ()=>abort.abort();
-  },[isMemo]);
+  },[scope,isCai]);
+  const visible=isCai&&query ? updates.filter(r=>normal(r.name).includes(normal(query))) : updates;
   if(!updates.length)return null;
   return <details className="cbv1-route__scope">
-    <summary>{isMemo?'Escursioni da fonti aperte':'Nuovi dal catasto CAI'} ({updates.length})</summary>
-    <ul>{updates.map(({slug,name})=><li key={slug}>
+    <summary>{scope.label} ({updates.length})</summary>
+    {isCai&&<label>Cerca tra i nuovi sentieri CAI
+      <input type="search" value={query} onChange={event=>{setQuery(event.target.value);setLimit(18);}}/>
+    </label>}
+    {isCai&&!visible.length&&<p>Nessun nuovo sentiero corrisponde alla ricerca.</p>}
+    <ul>{(isCai?visible.slice(0,limit):visible).map(({slug,name})=><li key={slug}>
       <a href={routeDetailHref(slug,'curated')}>{name}</a>
     </li>)}</ul>
+    {isCai&&limit<visible.length&&<button type="button" onClick={()=>setLimit(n=>n+18)}>Mostra altri sentieri CAI</button>}
   </details>;
+}
+
+function NationalCaiDirectory() {
+  const [count,setCount]=useState<number|null>(null);
+  useEffect(()=>{
+    let active=true;
+    void loadRouteManifest().then(manifest=>{
+      if(!active||!manifest?.lookup)return;
+      const cai=Object.keys(manifest.lookup).filter(slug=>/^osm-hiking-[1-9]\d*$/.test(slug)).length;
+      if(cai>0)setCount(cai);
+    }).catch(()=>{});
+    return ()=>{active=false;};
+  },[]);
+  return <section aria-label="Catalogo nazionale dei sentieri CAI">
+    {count!==null&&<p className="cbv1-cai-directory__count"><strong>{count.toLocaleString('it-IT')} sentieri CAI nel catalogo nazionale</strong>. La mappa mostra i risultati della zona consultata.</p>}
+    <PublishedTrailBatch kind="cai"/>
+  </section>;
 }
 
 export function RoutesIndexV1({
@@ -86,9 +120,11 @@ export function RoutesIndexV1({
   >
     {sidebarPanel}
     {headingActions}
+    {!savedOnly&&!ranking&&<NationalCaiDirectory/>}
+    {areaPanel&&!savedOnly&&!ranking&&<PublishedTrailBatch kind="loops"/>}
     {areaPanel??<>
     <IndexTemplate
-      filters={<>{!savedOnly&&!ranking&&<><PublishedTrailBatch kind="memo"/><PublishedTrailBatch kind="cai"/></>}{filters}</>}
+      filters={<>{!savedOnly&&!ranking&&<><PublishedTrailBatch kind="loops"/><PublishedTrailBatch kind="memo"/></>}{filters}</>}
       title="SENTIERI."
       description="Percorsi a piedi e tracce georeferenziate. Distanza, dislivello e segnavia sono presentati con il loro livello di evidenza: una linea GPX non certifica la manutenzione o la difficoltà tecnica."
       headingSlot={<span className="cbv1-index__eyebrow">ATLANTE / RETE ESCURSIONISTICA</span>}
@@ -97,7 +133,7 @@ export function RoutesIndexV1({
       emptyMessage={pending?'Caricamento dei percorsi documentati…':
         savedOnly?'Nessun percorso salvato. Usa il segnalibro di una scheda per ritrovarla.':
         'Nessun percorso corrisponde ai filtri. Prova un’altra categoria o importa una traccia GPX.'}
-      resultLabel={()=>`${Math.min(limit,rows.length).toLocaleString('it-IT')} di ${rows.length.toLocaleString('it-IT')} tracce disponibili${ranking?' · '+ranking.title:''}`}
+      resultLabel={()=>`${Math.min(limit,rows.length).toLocaleString('it-IT')} di ${rows.length.toLocaleString('it-IT')} tracce ${ranking?' · '+ranking.title:showingAll?'caricate':'nella zona'}`}
       renderRow={route=>{
         const category=routePresentationCategory(route);
         const area=trailArea(route);
