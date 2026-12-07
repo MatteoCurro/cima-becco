@@ -2,7 +2,6 @@ import {useEffect,useState} from 'react';
 import {ADMIN_PAGE_SIZE,adminOverviewHref,readAdminOverview,type AdminResult,type AdminView} from '../lib/editorialAdminOverview';
 import {editorialAdminHref} from '../lib/editorialNavigation';
 import {AtlasIcon} from './AtlasIcon';
-import './editorialAdminOverview.css';
 
 const date=new Intl.DateTimeFormat('it-IT',{dateStyle:'medium',timeZone:'Europe/Rome'});
 const number=new Intl.NumberFormat('it-IT');

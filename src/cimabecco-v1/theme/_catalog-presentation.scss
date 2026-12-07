@@ -2566,27 +2566,9 @@
 }
 
 /* ===== Account area v2: avatar menu, profile, settings ===================
-   Palette is namespaced (--ac-*) and used only by the account pages, the
-   avatar menu and their dialogs; type, spacing and the Figtree face are the
-   site's own. */
-:root {
-  --ac-brand: #b5553a;
-  --ac-brand-ink: #9a4530;
-  --ac-brand-tint: #f7e6de;
-  --ac-ink: #1f1a17;
-  --ac-ink-2: #5b524c;
-  --ac-ink-3: #6b615a;
-  --ac-page: #f5efe8;
-  --ac-surface: #ffffff;
-  --ac-row: #f8f3ed;
-  --ac-row-hover: #f1e8de;
-  --ac-soft: #f1e8de;
-  --ac-line: #ede5dc;
-  --ac-danger: #a3242f;
-  --ac-danger-bg: #fbeaea;
-  --ac-success: #2f6b47;
-  --ac-shadow: 0 4px 18px rgb(31 26 23 / 6%);
-}
+   Account aliases (--ac-*) resolve to the canonical Cima Becco tokens;
+   only semantic error/success states retain distinct colors. */
+/* Account colors are declared in _tokens.scss. */
 
 html:has(.ac) {
   scroll-padding-top: 88px;
@@ -2719,14 +2701,14 @@ html:has(.ac) {
   color: #fff;
 }
 .ac-btn.ink:hover:not(:disabled) {
-  background: #3a322e;
+  background: var(--ac-brand-ink);
 }
 .ac-btn.soft {
   background: var(--ac-soft);
   color: var(--ac-ink);
 }
 .ac-btn.soft:hover:not(:disabled) {
-  background: #e8dccd;
+  background: var(--ac-row-hover);
 }
 .ac-btn.danger {
   background: var(--ac-danger);

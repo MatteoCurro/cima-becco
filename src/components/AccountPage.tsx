@@ -40,7 +40,7 @@ export function AccountPage() {
     <PrivateAccountFrame overlays={authOpen && <AuthModal onClose={() => setAuthOpen(false)} />}>
         {user ? (
           <>
-            <AccountIdentity user={user} view={view} />
+            <AccountIdentity user={user} view={view} contentEnabled={contentDeskEnabled} />
             <div className="cb-personal-grid">
               <div className="cb-personal-main">
                 {(overview || view === 'stats') && <AccountCompleted key={user.id} userId={user.id} summaryOnly={view === 'stats'} />}
@@ -54,11 +54,7 @@ export function AccountPage() {
                   </details>}
               </div>
               <aside className="cb-personal-tools" aria-label="Gestione account">
-                {contentDeskEnabled&&overview ? <section className="ac-card cb-my-content__body" aria-labelledby="account-content-start">
-                  <h2 className="ac-h2" id="account-content-start">I miei contenuti</h2>
-                  <p>Apri le schede che gestisci o controlla le proposte che hai inviato.</p>
-                  <MyContentAccountNav managementOnly />
-                </section> : <MyContentAccountNav managementOnly />}
+                {!contentDeskEnabled && <MyContentAccountNav managementOnly />}
                 {content==='assignments'&&<section className="ac-card cb-my-content__body">
                   <MyContentAssignments key={user.id} accountId={user.id} />
                 </section>}
@@ -85,7 +81,10 @@ export function AccountPage() {
                   <UploadIcon size={18} /> Analizza GPX
                 </a>}
                 {(overview || content==='contributions') && <ClimbingContributionHistory key={user.id} userId={user.id}/>}
-                {overview && user.isAdmin && <ClimbingModerationPanel enabled={true}/>}
+                {overview && user.isAdmin && <details className="ac-card">
+                  <summary>Strumenti amministrativi · revisione falesie</summary>
+                  <ClimbingModerationPanel enabled={true}/>
+                </details>}
               </aside>
             </div>
           </>

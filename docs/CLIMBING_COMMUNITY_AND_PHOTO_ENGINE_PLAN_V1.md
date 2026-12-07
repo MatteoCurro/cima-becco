@@ -90,3 +90,6 @@ promozione automatica di bozze utente a verità editoriale.
 - Sessione autenticata: una spunta salvata è visibile al successivo accesso;
   bozza riaperta identica; dati altrui inaccessibili via RLS.
 - La pubblicazione non deve dipendere dagli importatori di rifugi/ferrate.
+
+## Estensione trasversale delle foto community (iterazione 3)
+La sezione D.6 vale per tutte le entità Atlas. Seguire [COMMUNITY_PHOTO_CONTRIBUTIONS.md](COMMUNITY_PHOTO_CONTRIBUTIONS.md) per preparazione, staging privato, moderazione nella Libreria Media e galleria approvata. Non creare un secondo motore per rifugi o bivacchi.

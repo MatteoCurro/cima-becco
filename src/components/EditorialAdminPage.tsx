@@ -12,7 +12,6 @@ import {editorialAdminHref} from '../lib/editorialNavigation';
 import {adminOverviewHref,readAdminOverviewView} from '../lib/editorialAdminOverview';
 import type {ReactNode} from 'react';
 import {EDITORIAL_MEDIA_ENABLED,editorialMediaHref,readEditorialMediaView} from '../lib/editorialMediaNavigation';
-import './editorialAdmin.css';
 
 const editorEnabled = import.meta.env.VITE_EDITORIAL_ADMIN_ENABLED === 'true';
 
