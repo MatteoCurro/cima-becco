@@ -11,18 +11,30 @@ export type PublicProfileActivity = {
   name:string;
   href?:string;
   detail?:string;
+  /** Only a slug already present in the public Atlas manifest. Never a private GPX. */
+  atlasSlug?:string;
 };
 export function ProfileTemplate({
-  title, summary, activities, history,
+  title, summary, activities, history, renderPreview,
 }:{
   title:string;
   summary:ReactNode;
   activities:readonly PublicProfileActivity[];
   history?:ReactNode;
+  renderPreview?:(activity:PublicProfileActivity)=>ReactNode;
 }){
   const spotlight=useActivitySpotlight(activities,item=>item.id);
   const selected=spotlight.activeItem;
-  const stage=<div className="cbv1-profile__stage" aria-live="polite">
+  const preview=selected?renderPreview?.(selected):null;
+  const stage=selected&&preview?<div className="cbv1-profile__map-preview">
+    {preview}
+    <div className="cbv1-profile__map-caption">
+      <strong>Preferito condiviso</strong>
+      <p>Tracciato pubblico dell’Atlante, non posizione o attività svolta dall’utente.</p>
+      {selected.href&&<a href={selected.href}>Apri scheda</a>}
+      <div><button type="button" className="cbv1-profile__reset" onClick={spotlight.showCover}>Mostra copertina</button></div>
+    </div>
+  </div>:<div className="cbv1-profile__stage" aria-live="polite">
     <span className="cbv1-profile__stage-kicker">
       {selected?'PREFERITO CONDIVISO':'PROFILO PUBBLICO / CIMA BECCO'}
     </span>
@@ -37,7 +49,7 @@ export function ProfileTemplate({
     onPointerLeave={spotlight.onListPointerLeave} onBlur={spotlight.onListBlur}>
     {activities.map(item=><div key={item.id} className="cbv1-profile__activity"
       onPointerEnter={event=>spotlight.onRowPointerEnter(event,item.id)}
-      onFocus={()=>spotlight.select(item.id)}>
+      onFocus={()=>spotlight.preview(item.id)}>
       <button type="button" aria-pressed={spotlight.activeId===item.id}
         onClick={()=>spotlight.select(item.id)}
         aria-label={'Mostra anteprima di '+item.name}><AtlasIcon name="eye" size={16}/></button>
@@ -57,11 +69,12 @@ export function ProfileTemplate({
     backHref="/#routes" backLabel="Esplora Cima Becco">
     <DossierTemplate eyebrow="COMMUNITY / PROFILO PUBBLICO"
       title={title} summary={summary}
+      identityMedia={<span className="profile-avatar placeholder" aria-hidden="true" style={{width:64,height:64}}>{title.slice(0,1).toUpperCase()}</span>}
       sections={[
         ...(history?[{id:'cbv1-profile-contributions',eyebrow:'CONTRIBUTI VISIBILI',
           title:'CONTRIBUTI PUBBLICATI.',content:history}]:[]),
         ...(activities.length?[{id:'cbv1-profile-activities',eyebrow:'PREFERITI CONDIVISI',
-          title:'PERCORSI SALVATI.',content:activityContent}]:[]),
+          title:'PERCORSI SALVATI.',content:<><p>{activities.length} preferiti condivisi mostrati. Non sono attività registrate.</p>{activityContent}</>}]:[]),
       ]}/>
   </DossierPageShell>;
 }

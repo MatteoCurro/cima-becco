@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import './editorialWorkspaceShell.css';
 
 export type EditorialWorkspaceNav = {
   href: string;

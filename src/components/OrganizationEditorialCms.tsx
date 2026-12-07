@@ -1,10 +1,13 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { EditorialWorkspacePanels } from './EditorialWorkspacePanels';
 import { OrganizationGalleryPanel } from './OrganizationGalleryPanel';
 import { OrganizationDescriptionReview } from './OrganizationDescriptionReview';
 import { OrganizationClaimReview } from './OrganizationClaimReview';
 import { DescriptionPublicationControls } from './DescriptionPublicationControls';
-import { adapters, differences, fieldDefinitions, getEditorialTarget, getEntry, listRevisions, pageTargets, restoreRevision, saveRevision, type EditorialContent, type Entry, type Revision, targetKey, type EditorialKind, type Target } from '../lib/editorialCms';
+import { adapters, getEditorialTarget, pageTargets, targetKey, type EditorialKind, type EditorialPanelId, type Target } from '../lib/editorialCms';
+import { useEditorialRevision } from '../lib/useEditorialRevision';
+import { EditorialRevisionForm } from './EditorialFields';
+import { EditorialRevisionHistory } from './EditorialRevisionHistory';
 import { editorialAdminHref, editorialDossierHref, readAtlasEditorialDestination, type AtlasEditorialDestination } from '../lib/editorialNavigation';
 
 import {isShelterEditorialKind,SHELTER_EDITORIAL} from '../lib/shelterEditorial';
@@ -92,113 +95,68 @@ export function OrganizationEditorialCms({workspaceNav=false,onSelectedName}:{wo
   </section>;
 }
 
-function Editor({target,close,titleInShell}:{target:Target;close:()=>void;titleInShell:boolean}) {
-  const [entry,setEntry]=useState<Entry|null|undefined>(undefined);
-  const [draft,setDraft]=useState<EditorialContent>({});
-  const [revisions,setRevisions]=useState<Revision[]>([]);
-  const [chosen,setChosen]=useState<Revision|null>(null);
-  const [confirm,setConfirm]=useState(false);
-  const [confirmLeave,setConfirmLeave]=useState(false);
-  const [pending,setPending]=useState(false);
-  const [message,setMessage]=useState('');
-  useEffect(()=>{
-    let current=true;
-    Promise.all([getEntry(target),listRevisions(target)]).then(([row,history])=>{
-      if(!current)return;
-      setEntry(row);setDraft(row?.content??{});setRevisions(history);
-    }).catch(()=>{if(current)setMessage('Impossibile aprire l’editor. Il CMS potrebbe non essere ancora abilitato.');});
-    return()=>{current=false;};
-  },[target]);
-  const dirty=differences(target.kind,entry?.content??{},draft).length>0;
-  useEffect(()=>{
-    if(!dirty&&!pending)return;
-    const warn=(event:BeforeUnloadEvent)=>{event.preventDefault();event.returnValue='';};
-    window.addEventListener('beforeunload',warn);
-    return()=>window.removeEventListener('beforeunload',warn);
-  },[dirty,pending]);
+function Editor({ target, close, titleInShell }: { target: Target; close: () => void; titleInShell: boolean }) {
+  const controller = useEditorialRevision(target);
+  const { entry, draft, revisions, dirty, pending, message } = controller;
+  const [confirmLeave, setConfirmLeave] = useState(false);
+  const publicHref = editorialDossierHref(target);
+  // Stable identity: child review components use this target as an effect dependency.
+  const organization = useMemo(() => target.kind === 'gym' || target.kind === 'cai'
+    ? { ...target, kind: target.kind } : null, [target]);
+  const isAtlasShelter = isShelterEditorialKind(target.kind);
 
-  async function commit(e:FormEvent,restore=false) {
-    e.preventDefault();
-    if(pending||entry===undefined||(!restore&&!dirty)|| (restore&&(!entry||!chosen||!confirm)))return;
-    setPending(true);setMessage('');
-    try {
-      const row=restore&&chosen&&entry ? await restoreRevision(target,entry.revision_id,chosen.id) : await saveRevision(target,entry?.revision_id??null,draft);
-      setEntry(row);setDraft(row.content);setChosen(null);setConfirm(false);
-      const success=restore?'Ripristinata come nuova revisione.':'Revisione salvata nel CMS.';
-      setMessage(success);
-      try {setRevisions(await listRevisions(target));}
-      catch {setMessage(success+' Riapri la scheda per aggiornare la cronologia.');}
-    } catch (error) {setMessage(error instanceof Error ? error.message : 'Operazione non riuscita.');}
-    finally {setPending(false);}
-  }
-  const publicHref=editorialDossierHref(target);
-  const organization=target.kind==='gym'||target.kind==='cai'?{...target,kind:target.kind}:null;
-  const isAtlasShelter=isShelterEditorialKind(target.kind);
-  const diff=chosen?differences(target.kind,entry?.content??{},chosen.content):[];
-  const details=entry===undefined
-    ? <p role="status">{message?'Editor non disponibile.':'Apertura dell’editor…'}</p>
-    : <>
-      {isAtlasShelter?<p>La bozza è privata. Pubblica la descrizione e il sito ufficiale dopo aver verificato la fonte.</p>:
-        <p>Il salvataggio crea una versione privata. Da qui puoi poi pubblicare la descrizione.</p>}
-      <form className="cb-editorial-catalog__form" onSubmit={e=>void commit(e)}>
-        {adapters[target.kind].fields.map(key=>{
-          const f=fieldDefinitions[key];
-          const props={value:draft[key]??'',maxLength:f.max,disabled:pending,onChange:(e:React.ChangeEvent<HTMLInputElement|HTMLTextAreaElement>)=>setDraft(d=>({...d,[key]:e.target.value}))};
-          return <label key={key}>{f.label}{f.control==='textarea'?<textarea {...props} rows={6}/>:<input type={f.control} {...props}/>}</label>;
-        })}
-        <button className="btn btn-accent" disabled={pending||!dirty}>{isAtlasShelter?'Salva bozza':'Salva nuova revisione'}</button>
-      </form>
-      <DescriptionPublicationControls target={target} entry={entry} dirty={dirty||pending}/>
-    </>;
-  const history=<>
-    <h4>Cronologia</h4>
-    {!revisions.length&&<p>Nessuna revisione disponibile.</p>}
-    <ol className="cb-editorial-catalog__list">{revisions.map(r=><li key={r.id}>
-      <button className="btn btn-light" type="button" disabled={pending||r.id===entry?.revision_id}
-        onClick={()=>{setChosen(r);setConfirm(false);}}>Revisione {r.revision_no} · {new Date(r.created_at).toLocaleString('it-IT')}</button>
-      {r.id===entry?.revision_id&&<span> Corrente</span>}
-      {r.restored_from_id&&<span> Ripristino</span>}
-    </li>)}</ol>
-    {chosen&&<section aria-label="Confronto revisioni">
-      <h4>Confronto: corrente e revisione {chosen.revision_no}</h4>
-      {!diff.length&&<p>Nessuna differenza nei campi di questa scheda.</p>}
-      {diff.map(d=><div key={d.key}><h5>{d.label}</h5>
-        <div className="cb-org-admin__cols"><div><strong>Corrente</strong><pre>{d.before||'Non compilato'}</pre></div><div><strong>Revisione {chosen.revision_no}</strong><pre>{d.after||'Non compilato'}</pre></div></div>
-      </div>)}
-      {dirty?<p>Salva o scarta le modifiche locali prima di ripristinare.</p>:<form onSubmit={e=>void commit(e,true)}>
-        <label><span><input type="checkbox" required checked={confirm} onChange={e=>setConfirm(e.target.checked)}/> Confermo. Il ripristino crea una nuova revisione, senza cancellare la cronologia.</span></label>
-        <div className="cb-editorial-workspace__bar"><button className="btn btn-accent" disabled={pending||!confirm||!diff.length}>Ripristina questa revisione</button></div>
-      </form>}
-    </section>}
+  const unavailable = entry === undefined ? (
+    controller.loadError ? <div role="alert">
+      <p>Impossibile aprire l’editor. Il CMS potrebbe non essere ancora abilitato.</p>
+      <button className="btn btn-light" type="button" onClick={controller.retryLoad}>Riprova</button>
+    </div> : <p role="status">Apertura dell’editor…</p>
+  ) : null;
+  const details = entry === undefined ? unavailable : <>
+    <p>{isAtlasShelter
+      ? 'La bozza è privata. Pubblica la descrizione e il sito ufficiale dopo aver verificato la fonte.'
+      : 'Il salvataggio crea una versione privata. Da qui puoi poi pubblicare la descrizione.'}</p>
+    <EditorialRevisionForm fields={adapters[target.kind].fields} draft={draft}
+      onChange={controller.changeField} onSave={() => { void controller.save().then(saved => { if (saved) setConfirmLeave(false); }); }}
+      onDiscard={() => { controller.discard(); setConfirmLeave(false); }} dirty={dirty} pending={pending}
+      saveLabel={isAtlasShelter ? 'Salva bozza' : 'Salva nuova revisione'} />
+    <DescriptionPublicationControls target={target} entry={entry} dirty={dirty}
+      busy={pending} onBusyChange={controller.setExternalBusy} />
   </>;
-  const panels=[
-    {id:'scheda',label:isAtlasShelter?'Contenuto':'Descrizione',content:details},
-    {id:'cronologia',label:'Cronologia',content:history},
-    ...(organization?[{id:'proposte',label:'Proposte',content:entry!==undefined?<OrganizationDescriptionReview
-      target={organization} entry={entry} busy={pending||dirty} onBusy={setPending} onAdopt={row=>{
-        setEntry(row);setDraft(row.content);setChosen(null);setConfirm(false);
-        void listRevisions(target).then(setRevisions).catch(()=>setMessage('Riapri la scheda per aggiornare la cronologia.'));
-      }}/>:<p role="status">Attendi l’apertura della scheda.</p>}]:[]),
-    ...(target.kind==='gym'?[{id:'foto',label:'Foto',content:<>
-      {EDITORIAL_MEDIA_ENABLED&&(dirty||pending?<p>Salva o scarta la descrizione prima di aprire la Libreria Media.</p>:<a className="btn btn-light" href={editorialMediaHref(target.atlas_id)}>Apri foto in Libreria Media</a>)}
-      <OrganizationGalleryPanel atlasId={target.atlas_id}/>
-    </>}]:[]),
-    ...(organization?[{id:'incarichi',label:'Riscatti e incarichi',content:<OrganizationClaimReview target={organization}/>}]:[]),
-  ];
+  const history = entry === undefined ? unavailable : <EditorialRevisionHistory
+    key={entry?.revision_id ?? 'empty'} target={target} entry={entry} revisions={revisions}
+    dirty={dirty} pending={pending} onRestore={controller.restore} />;
+
+  const contentByPanel: Record<EditorialPanelId, ReactNode> = {
+    scheda: details,
+    cronologia: history,
+    proposte: organization && (entry !== undefined
+      ? <OrganizationDescriptionReview target={organization} entry={entry} busy={pending || dirty}
+          onBusy={controller.setExternalBusy} onAdopt={controller.adopt} />
+      : unavailable),
+    foto: target.kind === 'gym' && <>
+      {EDITORIAL_MEDIA_ENABLED && (dirty || pending
+        ? <p>Salva o scarta le modifiche prima di aprire la Libreria Media.</p>
+        : <a className="btn btn-light" href={editorialMediaHref(target.atlas_id)}>Apri foto in Libreria Media</a>)}
+      <OrganizationGalleryPanel atlasId={target.atlas_id} />
+    </>,
+    incarichi: organization && <OrganizationClaimReview target={organization} />,
+  };
+  const panels = adapters[target.kind].panels.map(panel => ({ ...panel, content: contentByPanel[panel.id] }));
   return <div className="cb-editorial-workspace__panel">
-    {!titleInShell&&<h3>{target.display_name}</h3>}
+    {!titleInShell && <h3>{target.display_name}</h3>}
     <div className="cb-editorial-workspace__bar">
-      <button className="btn btn-light" type="button" disabled={pending} onClick={()=>dirty?setConfirmLeave(true):close()}>
-        Torna all’elenco
-      </button>
-      {publicHref&&!dirty&&!pending&&<a className="btn btn-light" href={publicHref}>Visualizza scheda</a>}
+      <button className="btn btn-light" type="button" disabled={pending}
+        onClick={() => dirty ? setConfirmLeave(true) : close()}>Torna all’elenco</button>
+      {publicHref && !dirty && !pending && <a className="btn btn-light" href={publicHref}>Visualizza scheda</a>}
+      {entry && <span>Revisione salvata {entry.revision_no}</span>}
     </div>
-    {confirmLeave&&dirty&&<div className="cb-editorial-workspace__bar" role="group" aria-label="Modifiche non salvate">
-      <p>La descrizione è cambiata. Se esci, perdi le modifiche locali.</p>
-      <button className="btn btn-light" type="button" onClick={()=>setConfirmLeave(false)}>Continua a modificare</button>
+    {confirmLeave && dirty && <div className="cb-editorial-workspace__bar" role="group" aria-label="Modifiche non salvate">
+      <p>La scheda contiene modifiche non salvate. Se esci, le perdi.</p>
+      <button className="btn btn-light" type="button" onClick={() => setConfirmLeave(false)}>Continua a modificare</button>
       <button className="btn btn-light" type="button" disabled={pending} onClick={close}>Esci senza salvare</button>
     </div>}
-    {message&&<p role="status">{message}</p>}
-    <EditorialWorkspacePanels label="Strumenti della scheda" initial={organization&&window.location.hash==='#incarichi'?'incarichi':'scheda'} panels={panels}/>
+    {message && <p role="status">{message}</p>}
+    <EditorialWorkspacePanels label="Strumenti della scheda"
+      initial={organization && window.location.hash === '#incarichi' ? 'incarichi' : 'scheda'} panels={panels} />
   </div>;
 }
