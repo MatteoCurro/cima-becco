@@ -4,7 +4,7 @@ test.skip(process.env.CB_HOME_PREVIEW !== '1', 'uses exact built canonical HTML 
 
 const examples: Array<[string, RegExp, boolean?]> = [
   ['/', /Sentieri, trekking e arrampicata/i],
-  ['/route/osm-hiking-1115956/', /Sentiero 624.*GPX/i],
+  ['/route/osm-hiking-1115956/', /Da Pian di Munciogn.*624.*GPX/i],
   ['/ferrate/amicizia-cima-sat/', /Ferrata.*Amicizia/i],
   ['/palestre/sportler-climbing-center-silea/', /MoveLab.*Silea/i, true],
   ['/falesie/col-rodella/', /Falesia.*Col Rodella/i, true],
@@ -42,10 +42,10 @@ test('SPA-only route navigation keeps the public site brand instead of HillGPX',
   await page.goto('/');
   await expect(page.locator('.cb-explore-trigger')).toBeAttached();
   await page.goto('/#route/osm-hiking-1115956');
-  await expect(page).toHaveTitle(/Sentiero 624.*Cima Becco/i);
+  await expect(page).toHaveTitle(/Da Pian di Munciogn.*624.*Cima Becco/i);
   await expect(page).not.toHaveTitle(/Hill\s*GPX/i);
   await page.getByRole('button',{name:'Share this route',exact:true}).click();
   await page.getByRole('dialog',{name:'Share this route'}).getByRole('button',{name:'Share',exact:true}).click();
   const payload=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('test:share-payload')||'null') as ShareData | null);
-  expect(payload?.text).toMatch(/Sentiero 624.*su Cima Becco/i);
+  expect(payload?.text).toMatch(/Da Pian di Munciogn.*624.*su Cima Becco/i);
 });
