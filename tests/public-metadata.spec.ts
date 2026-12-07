@@ -74,3 +74,20 @@ test('Monte Ferru is a separate loop with sourced legs and no guessed road acces
   expect(xml.match(/<trkpt\b/g)).toHaveLength(1390);
   expect(xml).not.toMatch(/<ele\b/i);
 });
+
+test('Sentieri distinguishes national CAI count and makes the latest official trails findable', async ({ page }) => {
+  await page.setViewportSize({ width:390, height:844 });
+  await page.goto('/?zona=1#routes', { waitUntil:'domcontentloaded' });
+  const directory=page.getByRole('region',{name:'Catalogo nazionale dei sentieri CAI'});
+  const data = await (await page.request.get('/data/routes-manifest.json')).json();
+  const total = Object.keys(data.lookup).filter(slug=>/^osm-hiking-[1-9]\d*$/.test(slug)).length;
+  expect(total).toBeGreaterThanOrEqual(19497);
+  await expect(directory.getByText(total.toLocaleString('it-IT')+' sentieri CAI nel catalogo nazionale')).toBeVisible();
+  await directory.locator('summary').filter({hasText:/^Nuovi dal catasto CAI/}).click();
+  const search=directory.getByRole('searchbox',{name:'Cerca tra i nuovi sentieri CAI'});
+  await search.fill('forca di presta');
+  const trail=directory.getByRole('link',{name:/Da Forca di Presta a Monte Vettore/});
+  await expect(trail).toHaveAttribute('href','/route/osm-hiking-10579820/');
+  await trail.click();
+  await expect(page.getByRole('heading',{level:1,name:/Forca di Presta.*Monte Vettore/i})).toBeVisible();
+});
