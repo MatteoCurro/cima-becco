@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {publicTrail,publicPilotRow,stageCaiPublicCatalog} from './stage_cai_public_catalog_v1.mjs';
+import {publicTrail,publicPilotRow,stageCaiPublicCatalog,validCaiBatchCount} from './stage_cai_public_catalog_v1.mjs';
 
 const route=(id)=>({slug:'osm-hiking-'+id,sourceUrl:'https://www.openstreetmap.org/relation/'+id});
 const confirmed=new Set([7064261]);
@@ -38,4 +38,9 @@ test('new catalog overlay has independent, positively confirmed trail identities
     assert.match(route.licence,/INFOMONT.*OpenStreetMap/);
     assert.ok(route.distanceM>=1000);
   }
+});
+
+test('bulk CAI publication accepts 400+ but refuses mini batches',()=>{
+  for(const n of [0,19,111,250,399,400.5,'400',1201])assert.equal(validCaiBatchCount(n),false);
+  for(const n of [400,499,500,700])assert.equal(validCaiBatchCount(n),true);
 });

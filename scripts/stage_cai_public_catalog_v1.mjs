@@ -42,6 +42,8 @@ function readCaiTitles(release) {
 }
 
 // Separate build overlay: incoming CAI routes are never written back into the legacy shards.
+export function validCaiBatchCount(count) {return Number.isSafeInteger(count)&&count>=400&&count<=1200;}
+
 function addCaiRoutes({release,root,confirmed,seen,tiles,lookup,generatedAt}) {
   const file=join(dirname(release),'new-routes-v1.json');
   if(!existsSync(file))return 0;
@@ -51,8 +53,35 @@ function addCaiRoutes({release,root,confirmed,seen,tiles,lookup,generatedAt}) {
   if(digest(second)!=='16b8f616ce973f8eaf80927bcac564a23e56635f4213df56ac1d92d88574411a')throw Error('Secondo lotto CAI non verificato');
   const followup=JSON.parse(gunzipSync(second,{maxOutputLength:2_000_000}));
   if(!Array.isArray(followup)||followup.length!==111)throw Error('Secondo lotto CAI non valido');
-  const incoming=[...first,...followup];
-  if(incoming.length>250)throw Error('Nuovi lotti CAI oltre il limite');
+  const nextPath=join(dirname(release),'bulk-release-v1.json');
+  const next=existsSync(nextPath)?read(nextPath):null;
+  const bulk=[];
+  if(next?.enabled===true){
+    const files=next.batches;
+    if(!Array.isArray(files)||files.length===0||files.length>30)throw Error('Manifest dei lotti CAI non valido');
+    const used=new Set(), ids=new Set();
+    for(const entry of files){
+      if(!/^[0-9]{3}$/.test(entry.id)||ids.has(entry.id)||!validCaiBatchCount(entry.count)||
+        !Array.isArray(entry.parts)||entry.parts.length===0||entry.parts.length>40)
+        throw Error('Lotto CAI non valido: almeno 400 tracce verificate');
+      ids.add(entry.id);
+      let count=0;
+      for(const part of entry.parts){
+        if(!/^new-routes-bulk-[0-9]{3}-part-[0-9]{2}\.json\.gz$/.test(part.file)||
+          !part.file.startsWith('new-routes-bulk-'+entry.id+'-part-')||used.has(part.file)||
+          !Number.isSafeInteger(part.count)||part.count<1||part.count>100)
+          throw Error('Parte del lotto CAI non valida');
+        const data=readFileSync(join(dirname(release),part.file));
+        if(digest(data)!==part.sha256)throw Error('Archivio del lotto CAI modificato');
+        const payload=JSON.parse(gunzipSync(data,{maxOutputLength:12_000_000}));
+        if(!Array.isArray(payload)||payload.length!==part.count)throw Error('Cardinalità parte CAI non corrispondente');
+        used.add(part.file);bulk.push(...payload);count+=payload.length;
+      }
+      if(count!==entry.count)throw Error('Cardinalità lotto CAI non corrispondente');
+    }
+  }
+  const incoming=[...first,...followup,...bulk];
+  if(incoming.length>20000)throw Error('Nuovi lotti CAI oltre il limite');
   const batches=new Map(), imported=new Set();
   for(const route of incoming) {
     const id=legacyHiking.exec(route.slug)?.[1];
@@ -77,15 +106,21 @@ function addCaiRoutes({release,root,confirmed,seen,tiles,lookup,generatedAt}) {
   }
   const updates=[];
   for(const [key,bucket] of batches) {
-    const file='routes-tiles/'+key+'_900.json';
     const existing=tiles.find(item=>item.id===key);
-    if(existing?.files.includes(file))throw Error('Indice sentieri CAI riservato già in uso');
-    put(join(root,file),{generatedAt,source:'CAI/INFOMONT · OpenStreetMap',
-      licence:'ODbL 1.0',routes:bucket.routes});
+    const files=[];
+    for (let from=0;from<bucket.routes.length;from+=100){
+      const offset=900+Math.floor(from/100);
+      if(offset>999)throw Error('Numero di shard CAI oltre il limite');
+      const file='routes-tiles/'+key+'_'+offset+'.json';
+      if(existing?.files.includes(file))throw Error('Indice sentieri CAI riservato già in uso');
+      put(join(root,file),{generatedAt,source:'CAI/INFOMONT · OpenStreetMap',
+        licence:'ODbL 1.0',routes:bucket.routes.slice(from,from+100)});
+      files.push(file);
+    }
     if(existing){
       existing.bbox=existing.bbox.map((n,i)=>i<2?Math.min(n,bucket.bbox[i]):Math.max(n,bucket.bbox[i]));
-      existing.files.push(file);existing.count+=bucket.routes.length;
-    }else tiles.push({id:key,bbox:bucket.bbox,files:[file],count:bucket.routes.length,updatedAt:generatedAt});
+      existing.files.push(...files);existing.count+=bucket.routes.length;
+    }else tiles.push({id:key,bbox:bucket.bbox,files,count:bucket.routes.length,updatedAt:generatedAt});
     updates.push(...bucket.routes.map(({slug,name})=>({slug,name})));
   }
   put(join(root,'cai-new-trails-v1.json'),updates);
