@@ -3,8 +3,9 @@ import { EditorialWorkspacePanels } from './EditorialWorkspacePanels';
 import { OrganizationGalleryPanel } from './OrganizationGalleryPanel';
 import { OrganizationDescriptionReview } from './OrganizationDescriptionReview';
 import { OrganizationClaimReview } from './OrganizationClaimReview';
+import { ORG_CONTACTS_ENABLED, prepareOrgContactDraft } from '../lib/orgContactsPublication';
 import { DescriptionPublicationControls } from './DescriptionPublicationControls';
-import { adapters, getEditorialTarget, pageTargets, targetKey, type EditorialKind, type EditorialPanelId, type Target } from '../lib/editorialCms';
+import { adapters, editorialPanels, getEditorialTarget, pageTargets, targetKey, type EditorialKind, type EditorialPanelId, type Target } from '../lib/editorialCms';
 import { useEditorialRevision } from '../lib/useEditorialRevision';
 import { EditorialRevisionForm } from './EditorialFields';
 import { EditorialRevisionHistory } from './EditorialRevisionHistory';
@@ -96,7 +97,8 @@ export function OrganizationEditorialCms({workspaceNav=false,onSelectedName}:{wo
 }
 
 function Editor({ target, close, titleInShell }: { target: Target; close: () => void; titleInShell: boolean }) {
-  const controller = useEditorialRevision(target);
+  const contactsEnabled = ORG_CONTACTS_ENABLED && (target.kind === 'gym' || target.kind === 'cai');
+  const controller = useEditorialRevision(target, contactsEnabled ? prepareOrgContactDraft : undefined);
   const { entry, draft, revisions, dirty, pending, message } = controller;
   const [confirmLeave, setConfirmLeave] = useState(false);
   const publicHref = editorialDossierHref(target);
@@ -122,12 +124,21 @@ function Editor({ target, close, titleInShell }: { target: Target; close: () => 
     <DescriptionPublicationControls target={target} entry={entry} dirty={dirty}
       busy={pending} onBusyChange={controller.setExternalBusy} />
   </>;
+  const contacts = !contactsEnabled ? null : entry === undefined ? unavailable : <>
+    <p>Inserisci solo sito e telefono istituzionali. I campi vuoti usano i dati dell’Atlante.</p>
+    <EditorialRevisionForm fields={['website_url', 'contact_phone']} draft={draft}
+      onChange={controller.changeField} onSave={() => { void controller.save().then(saved => { if (saved) setConfirmLeave(false); }); }}
+      onDiscard={() => { controller.discard(); setConfirmLeave(false); }} dirty={dirty} pending={pending} />
+    <DescriptionPublicationControls target={target} entry={entry} dirty={dirty}
+      busy={pending} onBusyChange={controller.setExternalBusy} contacts />
+  </>;
   const history = entry === undefined ? unavailable : <EditorialRevisionHistory
     key={entry?.revision_id ?? 'empty'} target={target} entry={entry} revisions={revisions}
     dirty={dirty} pending={pending} onRestore={controller.restore} />;
 
   const contentByPanel: Record<EditorialPanelId, ReactNode> = {
     scheda: details,
+    recapiti: contacts,
     cronologia: history,
     proposte: organization && (entry !== undefined
       ? <OrganizationDescriptionReview target={organization} entry={entry} busy={pending || dirty}
@@ -141,7 +152,8 @@ function Editor({ target, close, titleInShell }: { target: Target; close: () => 
     </>,
     incarichi: organization && <OrganizationClaimReview target={organization} />,
   };
-  const panels = adapters[target.kind].panels.map(panel => ({ ...panel, content: contentByPanel[panel.id] }));
+  const panels = editorialPanels(target.kind, contactsEnabled)
+    .map(panel => ({ ...panel, content: contentByPanel[panel.id] }));
   return <div className="cb-editorial-workspace__panel">
     {!titleInShell && <h3>{target.display_name}</h3>}
     <div className="cb-editorial-workspace__bar">

@@ -4,7 +4,7 @@ import { differences, getEntry, listRevisions, restoreRevision, saveRevision,
 
 /** One revision controller per selected, authorized target. UI panels do not
  * own separate drafts. The expected revision is always enforced by the RPC. */
-export function useEditorialRevision(target: Target) {
+export function useEditorialRevision(target: Target, prepareDraft?: (draft: EditorialContent, saved: EditorialContent) => EditorialContent) {
   const [entry, setEntry] = useState<Entry | null | undefined>(undefined);
   const [draft, setDraft] = useState<EditorialContent>({});
   const [revisions, setRevisions] = useState<Revision[]>([]);
@@ -79,7 +79,7 @@ export function useEditorialRevision(target: Target) {
     try {
       const row = revision && entry
         ? await restoreRevision(target, entry.revision_id, revision.id)
-        : await saveRevision(target, entry?.revision_id ?? null, draft);
+        : await saveRevision(target, entry?.revision_id ?? null, prepareDraft?.(draft, entry?.content ?? {}) ?? draft);
       await acceptEntry(row, revision ? 'Ripristinata come nuova revisione.' : 'Revisione salvata nel CMS.');
       return true;
     } catch (error) {

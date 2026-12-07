@@ -19,11 +19,12 @@ export const fieldDefinitions: Record<FieldKey, Field> = {
 };
 const common: FieldKey[] = ['description'];
 const revisionFields: FieldKey[] = ['description','website_url','contact_email','contact_phone'];
-export type EditorialPanelId = 'scheda' | 'cronologia' | 'proposte' | 'foto' | 'incarichi';
+export type EditorialPanelId = 'scheda' | 'recapiti' | 'cronologia' | 'proposte' | 'foto' | 'incarichi';
 export type EditorialPanel = { id: EditorialPanelId; label: string };
 type EditorialAdapter = { label: string; fields: FieldKey[]; panels: readonly EditorialPanel[] };
 const descriptionPanel: EditorialPanel = { id: 'scheda', label: 'Descrizione' };
 const contentPanel: EditorialPanel = { id: 'scheda', label: 'Contenuto' };
+const contactsPanel: EditorialPanel = { id: 'recapiti', label: 'Recapiti' };
 const historyPanel: EditorialPanel = { id: 'cronologia', label: 'Cronologia' };
 const proposalPanel: EditorialPanel = { id: 'proposte', label: 'Proposte' };
 const photoPanel: EditorialPanel = { id: 'foto', label: 'Foto' };
@@ -38,6 +39,12 @@ export const adapters: Record<EditorialKind, EditorialAdapter> = {
   refuge:{label:'Rifugi',fields:['description','website_url'],panels:shelterPanels},
   bivouac:{label:'Bivacchi',fields:['description','website_url'],panels:shelterPanels},
 };
+export function editorialPanels(kind: EditorialKind, organizationContacts = false): readonly EditorialPanel[] {
+  const panels = adapters[kind].panels;
+  return organizationContacts && (kind === 'gym' || kind === 'cai')
+    ? panels.flatMap(panel => panel.id === 'scheda' ? [panel, contactsPanel] : [panel])
+    : panels;
+}
 export function differences(kind:EditorialKind, current:EditorialContent, past:EditorialContent) {
   return (kind === 'gym' ? [...revisionFields, 'opening_hours_note' as const] : revisionFields).flatMap(key=>{
     const before=current[key]??'', after=past[key]??'';
