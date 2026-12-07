@@ -2,6 +2,7 @@
 import {createHash} from 'node:crypto';
 import {existsSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {dirname, join, resolve} from 'node:path';
+import {gunzipSync} from 'node:zlib';
 
 const legacyHiking=/^osm-hiking-([1-9]\d*)$/;
 const read=(path)=>JSON.parse(readFileSync(path,'utf8'));
@@ -44,8 +45,14 @@ function readCaiTitles(release) {
 function addCaiRoutes({release,root,confirmed,seen,tiles,lookup,generatedAt}) {
   const file=join(dirname(release),'new-routes-v1.json');
   if(!existsSync(file))return 0;
-  const incoming=read(file);
-  if(!Array.isArray(incoming)||incoming.length>250)throw Error('Nuovo lotto CAI non valido');
+  const first=read(file);
+  if(!Array.isArray(first))throw Error('Primo lotto CAI non valido');
+  const second=readFileSync(join(dirname(release),'new-routes-v2.json.gz'));
+  if(digest(second)!=='16b8f616ce973f8eaf80927bcac564a23e56635f4213df56ac1d92d88574411a')throw Error('Secondo lotto CAI non verificato');
+  const followup=JSON.parse(gunzipSync(second,{maxOutputLength:2_000_000}));
+  if(!Array.isArray(followup)||followup.length!==111)throw Error('Secondo lotto CAI non valido');
+  const incoming=[...first,...followup];
+  if(incoming.length>250)throw Error('Nuovi lotti CAI oltre il limite');
   const batches=new Map(), imported=new Set();
   for(const route of incoming) {
     const id=legacyHiking.exec(route.slug)?.[1];
