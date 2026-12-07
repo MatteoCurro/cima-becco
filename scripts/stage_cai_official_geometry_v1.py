@@ -3,7 +3,7 @@
 OSM geometry agreement is not a veto. Retain every original XY edge and
 reject ambiguous or disconnected exports instead of creating connectors.
 """
-import collections, gzip, json, math, sys
+import collections, gzip, json, math, re, sys
 
 def orient(parts):
     if not parts:return None
@@ -65,6 +65,8 @@ def main():
             a=(r.get('startLabel') or '').strip();b=(r.get('endLabel') or '').strip()
             if not a or not b or (a.casefold()==b.casefold() and not loop):
                 report['ambiguous-names']+=1;continue
+            if re.match(r"^(?:(?:in |sulla |sul )?(?:vetta|cresta|crinale|anticima)\b|cima\s+(?:del|della|di|d')\b|quota\s+[2-9]\d{3}\b)",a,re.I):
+                report['exposed-start-label']+=1;continue
             # Not road access and not a certification of today's passability.
             row=dict(id=r['osmId'],caiId=r['caiId'],sourceGeometry='INFOMONT',
                 region=r['region'],grade=r['technicalCAI'],caiRef=r['ref'],caiName=r['name'],
@@ -76,3 +78,4 @@ def main():
     print(json.dumps(dict(preDedup=sum(by.values()),regions=by,counts=report)),file=sys.stderr)
 
 if __name__=='__main__':main()
+
