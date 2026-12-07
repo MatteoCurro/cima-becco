@@ -1,0 +1,46 @@
+name: Alpinismo historical archive — macro enrichment (staging only)
+
+on:
+  push:
+    branches: [archive/alpinismo-macro-20261207]
+    paths:
+      - archive/alpinismo/**
+      - .github/workflows/alpinismo-archive-macro-v1.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: alpinismo-archive-macro-v1
+  cancel-in-progress: false
+
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate seed and importer
+        run: |
+          python3 -m py_compile archive/alpinismo/macro_import.py
+          python3 archive/alpinismo/macro_import.py --self-test --out build/alpinismo-archive
+      - name: Fetch and reconcile historical data
+        run: python3 -u archive/alpinismo/macro_import.py --out build/alpinismo-archive
+      - name: Report
+        if: always()
+        run: |
+          if [ -f build/alpinismo-archive/report.json ]; then
+            echo '## Historical archive — staging only' >> "$GITHUB_STEP_SUMMARY"
+            echo '~~~json' >> "$GITHUB_STEP_SUMMARY"
+            cat build/alpinismo-archive/report.json >> "$GITHUB_STEP_SUMMARY"
+            echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cimabecco-alpinismo-macro-staging
+          path: build/alpinismo-archive/
+          if-no-files-found: warn
+          retention-days: 30
