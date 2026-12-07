@@ -224,6 +224,7 @@ export class RouteMarkers {
   private hovered: string | null = null;
   // Once the map has settled: mid-zoom, the tiles on screen can mix two zoom
   // levels, and a route would show as both a pin and part of a count.
+  private routeGeneration = 0;
   private readonly onIdle = () => this.sync();
   // Zoom changes which pills touch; panning moves them all together, so it
   // never needs a pass.
@@ -237,6 +238,10 @@ export class RouteMarkers {
   }
 
   setRoutes(routes: Route[], units: Units): void {
+    this.routeGeneration++;
+    this.clearClusters();
+    // Until this generation is tiled, show only an explicitly selected or hovered pin.
+    this.singles = new Set();
     setRouteStarts(this.map, routes);
     const wanted = new Set(routes.map((route) => route.slug));
     for (const [slug, entry] of this.entries) {
@@ -314,7 +319,7 @@ export class RouteMarkers {
    * zoom levels, which put a stale "4 routes" under a fresh "3 routes".
    */
   private sync(): void {
-    if (!this.map.getLayer('route-starts-probe')) return;
+    if (!this.entries.size || !this.map.getLayer('route-starts-probe') || !this.map.isSourceLoaded('route-starts')) return;
     const singles = new Set<string>();
     const found = new Map<number, { lngLat: [number, number]; count: number }>();
     // A point near a tile edge comes back once per tile; keying by id dedupes it.
@@ -352,8 +357,15 @@ export class RouteMarkers {
         element.addEventListener('click', (event) => {
           event.stopPropagation();
           const source = this.map.getSource('route-starts') as GeoJSONSource | undefined;
+          const generation = this.routeGeneration;
+          const current = this.clusters.get(id);
+          if (!current) return;
           source?.getClusterExpansionZoom(id).then(
-            (zoom) => this.handlers.onCluster(lngLat, zoom),
+            (zoom) => {
+              if (generation === this.routeGeneration && this.clusters.get(id) === current) {
+                this.handlers.onCluster(current.lngLat, zoom);
+              }
+            },
             // The data changed under the tap and the cluster is gone: nothing to zoom to.
             () => {},
           );
@@ -366,10 +378,12 @@ export class RouteMarkers {
       cluster.marker.setLngLat(lngLat);
       cluster.lngLat = lngLat;
       cluster.count = count;
-      const text = `${count} routes`;
+      const text = count.toLocaleString('it-IT');
       if (cluster.label.textContent !== text) cluster.width = null;
       cluster.label.textContent = text;
-      cluster.element.setAttribute('aria-label', `${count} routes here, zoom in`);
+      const label = `${text} ${count === 1 ? 'sentiero' : 'sentieri'}, ingrandisci la mappa`;
+      cluster.element.setAttribute('aria-label', label);
+      cluster.element.title = label;
     }
     this.applyVisibility();
   }

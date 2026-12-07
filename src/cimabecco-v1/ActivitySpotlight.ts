@@ -14,25 +14,28 @@ export function useActivitySpotlight<T>(
   items: readonly T[],
   getId: (item: T) => string,
 ) {
-  const [activeId, setActiveId] = useState<string | null>(null);
+  const [pinnedId, setPinnedId] = useState<string | null>(null);
+  const [previewId, setPreviewId] = useState<string | null>(null);
+  const activeId = previewId ?? pinnedId;
   const activeItem = useMemo(
     () => items.find((item) => getId(item) === activeId) ?? null,
     [activeId, getId, items],
   );
-  const showCover = useCallback(() => setActiveId(null), []);
-  const select = useCallback((id: string) => setActiveId(id), []);
+  const showCover = useCallback(() => { setPinnedId(null); setPreviewId(null); }, []);
+  const select = useCallback((id: string) => { setPinnedId(id); setPreviewId(null); }, []);
+  const preview = useCallback((id: string) => setPreviewId(id), []);
 
   const onRowPointerEnter = useCallback(
     (event: PointerEvent<HTMLElement>, id: string) => {
-      if (event.pointerType === 'mouse') setActiveId(id);
+      if (event.pointerType === 'mouse') setPreviewId(id);
     }, [],
   );
   const onListPointerLeave = useCallback((event: PointerEvent<HTMLElement>) => {
-    if (event.pointerType === 'mouse') setActiveId(null);
+    if (event.pointerType === 'mouse') setPreviewId(null);
   }, []);
   const onListBlur = useCallback((event: FocusEvent<HTMLElement>) => {
     const next = event.relatedTarget;
-    if (!next || !event.currentTarget.contains(next as Node)) setActiveId(null);
+    if (!next || !event.currentTarget.contains(next as Node)) setPreviewId(null);
   }, []);
 
   return {
@@ -40,6 +43,8 @@ export function useActivitySpotlight<T>(
     activeItem,
     showingCover: activeItem === null,
     select,
+    preview,
+    pinnedId,
     showCover,
     onRowPointerEnter,
     onListPointerLeave,

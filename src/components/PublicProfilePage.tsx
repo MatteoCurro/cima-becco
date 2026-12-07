@@ -1,7 +1,8 @@
 import { AtlasIcon } from './AtlasIcon';
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { SUPABASE_CONFIGURED, supabase, fetchCommunityRoutes } from '../lib/api';
 import { loadRouteManifest } from '../lib/routeTiles';
+import { loadPublicFavoriteTitles } from '../lib/publicFavoriteTitles';
 import { routeLink } from '../lib/routes';
 import { useHash } from '../lib/accountRoute';
 import { SiteFooter, SiteHeader } from './SiteChrome';
@@ -10,6 +11,7 @@ import type { Route } from '../types';
 import '../alpineAtlas.css';
 import {ClimbingContributionHistory} from './ClimbingContributionHistory';
 import {ProfileTemplate, type PublicProfileActivity} from '../cimabecco-v1/ProfileTemplate';
+const AtlasRoutePreview = lazy(() => import('./AtlasRoutePreview'));
 
 /** Public nickname and bio projection; privacy opt-out remains authoritative.
  * Never query the private profiles or private completion tables.
@@ -29,7 +31,8 @@ interface PublicProfile {
 
 function handleFromHash(hash: string): string | null {
   try {
-    const handle = decodeURIComponent(hash.replace(/^#profilo\//, '')).slice(0, 80);
+    if (!hash.startsWith('#profilo/')) return null;
+    const handle = decodeURIComponent(hash.slice('#profilo/'.length));
     return /^[A-Za-z0-9_.-]{3,24}$/.test(handle) ? handle : null;
   } catch {
     return null;
@@ -81,16 +84,18 @@ function PublicProfileView({username}: {username: string | null}) {
         const slugs = savedError ? [] : [...new Set((rows ?? []).map(row=>row.route_slug)
           .filter(slug=>typeof slug==='string' && /^[a-z0-9-]{1,160}$/.test(slug)))];
         if (slugs.length) {
-          const manifest = await loadRouteManifest().catch(()=>null);
+          const [manifest, publicTitles] = await Promise.all([
+            loadRouteManifest().catch(()=>null), loadPublicFavoriteTitles(slugs),
+          ]);
           const isAtlas = (slug: string) => Boolean(manifest && Object.prototype.hasOwnProperty.call(manifest.lookup,slug));
           // Reuse the optional legacy public archive only for non-Atlas favorites.
           const community = slugs.some(slug=>!isAtlas(slug))
             ? await fetchCommunityRoutes().catch(()=>[] as Route[]) : [];
-          const communityBySlug = new Map(community.map(route=>[route.slug,route]));
+          const communityBySlug = new Map(community.filter(route => route.source === 'community' && !route.held && !route.rejected).map(route=>[route.slug,route]));
           saved=slugs.map((slug, index)=>{
             const route=communityBySlug.get(slug);
             if (isAtlas(slug)) return {
-              id:slug, name:'Percorso salvato '+(index+1), href:routeLink(slug),
+              id:slug, name:publicTitles.get(slug) ?? ('Percorso salvato '+(index+1)), href:routeLink(slug), atlasSlug:slug,
               detail:'Apri la scheda del sentiero',
             };
             if (route) return {
@@ -124,7 +129,10 @@ function PublicProfileView({username}: {username: string | null}) {
       <ProfileTemplate title={profile.username}
         summary={profile.bio||'Il diario rimane privato, salvo scelta esplicita.'}
         history={<ClimbingContributionHistory userId={profile.userId} publicOnly/>}
-        activities={profile.saved}/>
+        activities={profile.saved}
+        renderPreview={item => item.atlasSlug ? <Suspense fallback={<div className="cbv1-profile__map-state" role="status">Caricamento della mappa…</div>}>
+          <AtlasRoutePreview key={item.atlasSlug} slug={item.atlasSlug} />
+        </Suspense> : null}/>
     </div>;
   }
   return (

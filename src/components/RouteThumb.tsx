@@ -46,7 +46,7 @@ function liveThumb(route: Route, key: string): Promise<string | null> {
   return pending;
 }
 
-export function RouteThumb({ route, animate = true }: { route: Route; animate?: boolean }) {
+export function RouteThumb({ route, animate = true, indexPreview = false }: { route: Route; animate?: boolean; indexPreview?: boolean }) {
   const id = useId();
   const [imageFailed, setImageFailed] = useState(false);
   const [live, setLive] = useState<{ id: string; url: string } | null>(null);
@@ -80,7 +80,8 @@ export function RouteThumb({ route, animate = true }: { route: Route; animate?: 
 
   // No stored image to show: render one here.
   const verifiedPhoto = !imageFailed ? route.photos?.[0]?.url : null;
-  const needsLive = Boolean(shape) && !verifiedPhoto && (route.source === 'local' || imageFailed);
+  // A result list must never start a second WebGL map per missing thumbnail.
+  const needsLive = !indexPreview && Boolean(shape) && !verifiedPhoto && (route.source === 'local' || imageFailed);
   useEffect(() => {
     if (!needsLive || !shape) return;
     let cancelled = false;
@@ -99,7 +100,7 @@ export function RouteThumb({ route, animate = true }: { route: Route; animate?: 
 
   return (
     <span className={`route-thumb${animate ? ' animate' : ''}${showImage ? ' has-map' : ''}`}>
-      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" role="img" aria-label={`Map trace of ${route.name}`}>
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio={indexPreview ? 'xMidYMid meet' : 'xMidYMid slice'} role="img" aria-label={`Anteprima della traccia: ${route.name}`}>
         <defs>
           <pattern id={`${id}-grid`} width="24" height="24" patternUnits="userSpaceOnUse">
             <path d="M24 0H0V24" fill="none" stroke="currentColor" strokeOpacity="0.06" />
@@ -124,7 +125,7 @@ export function RouteThumb({ route, animate = true }: { route: Route; animate?: 
         ) : (
           <rect width={W} height={H} fill={`url(#${id}-grid)`} />
         )}
-        <path d={shape.profile} fill={`url(#${id}-fade)`} />
+        {route.elevationAvailable !== false && <path d={shape.profile} fill={`url(#${id}-fade)`} />}
         <path className="route-thumb-casing" d={shape.line} pathLength={1} />
         <path className="route-thumb-line" d={shape.line} pathLength={1} />
         <circle className="route-thumb-end" cx={shape.end[0]} cy={shape.end[1]} r="6" />

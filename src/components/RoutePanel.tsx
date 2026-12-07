@@ -664,6 +664,16 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
       )}
 
       {rawHikingEndpoints&&endpoints&&<p className="route-legend">L’inizio della traccia non indica un accesso stradale verificato.</p>}
+      {route.proposalKind==='closed-loop'&&route.proposalStart&&route.proposalLegs?.length===2&&(
+        <section className="cb-detail-group route-official-data" aria-label="Composizione dell’anello">
+          <DetailSectionHeading kicker="ANELLO PROPOSTO" title="Partenza e due tratti"/>
+          <p>Un anello proposto da Cima Becco, non un singolo sentiero CAI. <a href={route.proposalStart.source}>Partenza documentata: {route.proposalStart.label}</a>.</p>
+          <ol>{route.proposalLegs.map((leg,i)=><li key={leg.slug}>
+            <a href={routeDetailHref(leg.slug,'curated')}>{i===0?'Andata':'Ritorno'} · {leg.code}</a>{leg.orientation==='source-reverse'?' (in verso inverso)':''}
+          </li>)}</ol>
+          {route.officialDescriptionUrl&&<a href={route.officialDescriptionUrl}>Condizioni e informazioni del gestore</a>}
+        </section>
+      )}
       {directionsHref && (
         <a className="venue-primary-action route-directions" href={directionsHref} target="_blank" rel="noreferrer" aria-label="Get directions to the start (opens in maps)">
           <MapIcon size={16} />
