@@ -1,0 +1,65 @@
+import { DATA_BASE } from './venues';
+import { editorialCatalogCategory,EDITORIAL_CATALOG_CATEGORIES,type EditorialCatalogCategory } from './editorialCatalogRegistry.mjs';
+import {editorialAdminHref,editorialDossierHref} from './editorialNavigation';
+import {listShelterEditorialTargets} from './shelterEditorial';
+import {supabase} from './api';
+import {canonicalClaimScope} from './organizationClaimRequest';
+import type {Target} from './editorialCms';
+
+export type PublicEditorialRow={category:EditorialCatalogCategory;name:string;path:string;archive:boolean};
+export function readCatalogCategory(search:string):EditorialCatalogCategory|null {
+  const keys=new URLSearchParams(search).getAll('categoria');
+  return keys.length===1&&Object.prototype.hasOwnProperty.call(EDITORIAL_CATALOG_CATEGORIES,keys[0])
+    ?keys[0] as EditorialCatalogCategory:null;
+}
+export function publicCatalogHref(category:EditorialCatalogCategory,term='',page=0):string {
+  const params=new URLSearchParams({categoria:category});
+  if(term.trim())params.set('q',term.trim().slice(0,100));
+  if(page>0&&Number.isSafeInteger(page))params.set('pagina',String(page+1));
+  return import.meta.env.BASE_URL+'amministrazione/?'+params;
+}
+export function readPublicCatalogQuery(search:string) {
+  const p=new URLSearchParams(search),page=Number(p.get('pagina')??1);
+  return {term:(p.get('q')??'').slice(0,100),page:Number.isSafeInteger(page)&&page>=1&&page<=100000?page-1:0};
+}
+export function parsePublicEditorialCatalog(raw:unknown):PublicEditorialRow[] {
+  const doc=raw as {version?:unknown;rows?:unknown};
+  if(doc?.version!==1||!Array.isArray(doc.rows))throw Error('Catalogo non disponibile');
+  const seen=new Set<string>();
+  return doc.rows.map((item:PublicEditorialRow)=>{
+    if(!item||typeof item.name!=='string'||!item.name.trim()||item.name.length>280||
+      typeof item.archive!=='boolean'||editorialCatalogCategory(item.path)!==item.category||!item.category||
+      seen.has(item.path))throw Error('Catalogo non valido');
+    seen.add(item.path);return item;
+  });
+}
+export async function readPublicEditorialCatalog(signal:AbortSignal){
+  const res=await fetch(DATA_BASE+'/atlas/editorial-catalog-v1.json',{signal});
+  if(!res.ok)throw Error('Catalogo non disponibile');
+  return parsePublicEditorialCatalog(await res.json());
+}
+/** A public permalink is not an edit capability. Resolve only existing, active
+ * targets for the current page; server RPCs remain authoritative for writes. */
+export async function readVisibleEditorialTargets(category:EditorialCatalogCategory,rows:readonly PublicEditorialRow[],signal:AbortSignal) {
+  const map=new Map<string,string>();
+  const paths=new Set(rows.filter(row=>!row.archive).map(row=>row.path));
+  let targets:Target[]=[];
+  if(category==='refuge'||category==='bivouac')targets=await listShelterEditorialTargets(category);
+  else if(category==='cai'||category==='gym'){
+    const slugs=rows.filter(row=>!row.archive).map(row=>row.path.split('/')[2]);
+    if(slugs.length){
+      const result=await supabase.from('cima_org_targets').select('kind,atlas_id,display_name,slug,active')
+        .eq('kind',category).eq('active',true).in('slug',slugs).abortSignal(signal);
+      if(result.error||!Array.isArray(result.data))throw Error('Anagrafica editoriale non disponibile');
+      targets=(result.data as Target[]).filter(row=>row.kind===category&&row.active&&canonicalClaimScope({kind:category,atlasId:row.atlas_id}));
+    }
+  }
+  if(signal.aborted)return map;
+  for(const row of targets){
+    if(row.kind!==category||row.active!==true)continue;
+    const url=editorialDossierHref(row);
+    const path=url?'/'+url.slice(import.meta.env.BASE_URL.length):null;
+    if(path&&paths.has(path))map.set(path,editorialAdminHref({kind:row.kind,atlasId:row.atlas_id}));
+  }
+  return map;
+}

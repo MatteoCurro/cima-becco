@@ -3,9 +3,13 @@ import {AtlasIcon} from './AtlasIcon';
 import {MenuIcon} from './icons';
 import {Wordmark} from './SiteChrome';
 import type {EditorialWorkspaceNav} from './EditorialWorkspaceShell';
+import {EDITORIAL_CATALOG_CATEGORIES,type EditorialCatalogCategory} from '../lib/editorialCatalogRegistry.mjs';
 
-export type ConsoleLink=EditorialWorkspaceNav&{id:'overview'|'claims'|'assignments'|'content'|'media'|'cai'|'gym'|'refuge'|'bivouac'|'moderation'};
-const icons={overview:'target',claims:'anchor',assignments:'quickdraw',content:'mountain',media:'camera',cai:'target',gym:'quickdraw',refuge:'hut',bivouac:'shelter',moderation:'anchor'} as const;
+export type ConsoleLink=EditorialWorkspaceNav&{id:'overview'|'claims'|'assignments'|'content'|'media'|'moderation'|EditorialCatalogCategory};
+const icons={overview:'target',claims:'anchor',assignments:'quickdraw',content:'mountain',media:'camera',moderation:'anchor'} as const;
+function isCategory(id:string):id is EditorialCatalogCategory {
+  return Object.prototype.hasOwnProperty.call(EDITORIAL_CATALOG_CATEGORIES,id);
+}
 
 export function EditorialAdminConsole({title,sectionTitle,description,home,returnLink,navigation,children}:{
   title:string;sectionTitle?:string;description?:string;home:string;returnLink?:EditorialWorkspaceNav;
@@ -15,11 +19,11 @@ export function EditorialAdminConsole({title,sectionTitle,description,home,retur
   const [mobileOpen,setMobileOpen]=useState(false);
   const links=(items:readonly ConsoleLink[])=>items.map(({id,href,label,current})=>
     <a key={id} href={href} aria-current={current?'page':undefined}>
-      <AtlasIcon name={icons[id]} size={18}/><span>{label}</span>
+      <AtlasIcon name={isCategory(id)?EDITORIAL_CATALOG_CATEGORIES[id].icon:icons[id]} size={18}/><span>{label}</span>
     </a>);
   const nav=<>
     <div>{links(navigation.filter(item=>item.id==='overview'))}</div>
-    <div><p>ATLANTE</p>{links(navigation.filter(item=>['content','cai','gym','refuge','bivouac'].includes(item.id)))}</div>
+    <div><p>ATLANTE</p>{links(navigation.filter(item=>item.id==='content'||isCategory(item.id)))}</div>
     <div><p>GESTIONE</p>{links(navigation.filter(item=>['claims','assignments','moderation','media'].includes(item.id)))}</div>
   </>;
   return <div className="cb-admin-console">

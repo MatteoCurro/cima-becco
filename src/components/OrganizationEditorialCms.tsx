@@ -8,8 +8,9 @@ import { adapters, getEditorialTarget, pageTargets, targetKey, type EditorialKin
 import { useEditorialRevision } from '../lib/useEditorialRevision';
 import { EditorialRevisionForm } from './EditorialFields';
 import { EditorialRevisionHistory } from './EditorialRevisionHistory';
-import { editorialAdminHref, editorialCatalogHref, editorialDossierHref, readAtlasEditorialDestination, type AtlasEditorialDestination } from '../lib/editorialNavigation';
+import { editorialAdminHref, editorialDossierHref, readAtlasEditorialDestination, type AtlasEditorialDestination } from '../lib/editorialNavigation';
 
+import {publicCatalogHref,readPublicCatalogQuery} from '../lib/editorialPublicCatalog';
 import {isShelterEditorialKind,SHELTER_EDITORIAL} from '../lib/shelterEditorial';
 import {EDITORIAL_MEDIA_ENABLED,editorialMediaHref} from '../lib/editorialMediaNavigation';
 
@@ -45,7 +46,9 @@ export function OrganizationEditorialCms({workspaceNav=false,catalogKind,onSelec
   },[destination,requested]);
   function navigate(target?:Target) {
     const scope=target?{kind:target.kind,atlasId:target.atlas_id}:undefined;
-    const href=scope?editorialAdminHref(scope):catalogKind?editorialCatalogHref(kind):editorialAdminHref();
+    const previous=readPublicCatalogQuery(window.location.search);
+    if(!scope&&catalogKind){window.location.assign(publicCatalogHref(kind,previous.term,previous.page));return;}
+    const href=editorialAdminHref(scope);
     const url=new URL(href,window.location.origin);
     if(url.pathname!==window.location.pathname||url.search!==window.location.search)
       window.history.pushState(null,'',href);

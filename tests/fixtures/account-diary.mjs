@@ -57,7 +57,8 @@ try {
     if(process.env.CB_PROFILE_SHOTS)await page.screenshot({path:process.env.CB_PROFILE_SHOTS+'/diario-'+width+'.png'});
     await page.getByRole('button',{name:'Mostra tutte le attività'}).click();
     assert.equal(await page.locator('#account-diary-list li').count(),6);
-    await page.getByRole('navigation',{name:'Il mio Becco'}).getByRole('link',{name:'Statistiche'}).click();
+    assert.deepEqual(await page.getByRole('navigation',{name:'Il mio Becco'}).getByRole('link').allTextContents(),['Attività','Salvati','Contributi']);
+    await page.getByRole('link',{name:'Statistiche',exact:true}).click();
     await page.getByText('Chilometri, dislivello e riepiloghi per grado non sono ancora disponibili per le tue uscite.').waitFor();
     assert.equal(await page.locator('#account-diary-list').count(),0);
     assert.equal(await page.locator('a').filter({hasText:'Esplora Cima Becco'}).count(),0);

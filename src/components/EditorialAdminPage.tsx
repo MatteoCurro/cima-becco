@@ -2,15 +2,17 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { useAuthUser } from '../lib/auth';
 import { COMMUNITY_ACCOUNTS_READY } from '../lib/communityAccess';
 import { homeHref } from '../lib/navigation';
-import { isEditorialAdmin, adapters, type EditorialKind } from '../lib/editorialCms';
-import {SHELTER_EDITORIAL} from '../lib/shelterEditorial';
+import { isEditorialAdmin } from '../lib/editorialCms';
+import {EDITORIAL_CATALOG_CATEGORIES,type EditorialCatalogCategory} from '../lib/editorialCatalogRegistry.mjs';
+import {readCatalogCategory,publicCatalogHref} from '../lib/editorialPublicCatalog';
+import {PublicEditorialCatalog} from './PublicEditorialCatalog';
 import {ClimbingModerationPanel} from './ClimbingModerationPanel';
 import { AuthModal } from './AuthModal';
 import { OrganizationEditorialCms } from './OrganizationEditorialCms';
 import { EditorialWorkspaceShell } from './EditorialWorkspaceShell';
 import { EditorialAdminConsole } from './EditorialAdminConsole';
 import { SiteHeader } from './SiteChrome';
-import {editorialAdminHref,editorialCatalogHref,readEditorialCatalogKind,readAtlasEditorialDestination} from '../lib/editorialNavigation';
+import {editorialAdminHref,readAtlasEditorialDestination} from '../lib/editorialNavigation';
 import {adminOverviewHref,readAdminOverviewView} from '../lib/editorialAdminOverview';
 import type {ReactNode} from 'react';
 import {EDITORIAL_MEDIA_ENABLED,editorialMediaHref,readEditorialMediaView} from '../lib/editorialMediaNavigation';
@@ -66,10 +68,11 @@ function AdminSession({accountId}:{accountId:string}) {
 
   const search=window.location.search;
   const destination=readAtlasEditorialDestination(search);
-  const catalogKind=destination.mode==='target'?destination.scope.kind:readEditorialCatalogKind(search)??'cai';
+  const requestedCategory=readCatalogCategory(search);
+  const catalogKind=destination.mode==='target'?destination.scope.kind:requestedCategory??'cai';
   const moderation=new URLSearchParams(search).get('vista')==='moderazione'&&destination.mode==='catalog';
   const moderationHref=editorialAdminHref()+'?vista=moderazione';
-  const categories:EditorialKind[]=SHELTER_EDITORIAL?['refuge','bivouac','gym','cai']:['gym','cai'];
+  const categories=Object.keys(EDITORIAL_CATALOG_CATEGORIES) as EditorialCatalogCategory[];
   const mediaView=LazyMedia?readEditorialMediaView(search):null;
   const media=mediaView!==null;
   const overview=media||moderation?null:readAdminOverviewView(search);
@@ -78,18 +81,20 @@ function AdminSession({accountId}:{accountId:string}) {
   </Suspense> : overview ? <Suspense fallback={<p role="status">Apertura della console…</p>}>
     <LazyOverview key={overview} view={overview} accountId={accountId}/>
   </Suspense> : moderation?<ClimbingModerationPanel enabled={true}/>:
-    <OrganizationEditorialCms workspaceNav catalogKind={catalogKind} onSelectedName={setSelectedName}/>;
+    destination.mode==='catalog'&&requestedCategory?
+      <PublicEditorialCatalog key={requestedCategory} category={requestedCategory}/>:
+      <OrganizationEditorialCms workspaceNav catalogKind={destination.mode==='target'?destination.scope.kind:'cai'} onSelectedName={setSelectedName}/>;
   // The console and private components stay behind the existing account check.
-  const title=media?'Libreria Media':moderation?'Moderazione falesie':overview?pages[overview].title:selectedName??adapters[catalogKind].label;
+  const title=media?'Libreria Media':moderation?'Moderazione falesie':overview?pages[overview].title:selectedName??EDITORIAL_CATALOG_CATEGORIES[catalogKind].label;
   return <EditorialAdminConsole home={homeHref()} title={title}
-    sectionTitle={!media&&!overview&&!moderation&&selectedName?adapters[catalogKind].label:undefined}
+    sectionTitle={!media&&!overview&&!moderation&&selectedName?EDITORIAL_CATALOG_CATEGORIES[catalogKind].label:undefined}
     description={overview?pages[overview].description:undefined}
     returnLink={mediaView?.gymId?{href:editorialAdminHref({kind:'gym',atlasId:mediaView.gymId}),label:'Torna alla gestione della scheda'}:undefined}
     navigation={[
       {id:'overview',href:adminOverviewHref('overview'),label:'Panoramica',current:overview==='overview'},
       {id:'claims',href:adminOverviewHref('claims'),label:'Riscatti',current:overview==='claims'},
       {id:'assignments',href:adminOverviewHref('assignments'),label:'Incarichi',current:overview==='assignments'},
-      ...categories.map(kind=>({id:kind,href:editorialCatalogHref(kind),label:adapters[kind].label,current:!media&&!overview&&!moderation&&catalogKind===kind})),
+      ...categories.map(kind=>({id:kind,href:publicCatalogHref(kind),label:EDITORIAL_CATALOG_CATEGORIES[kind].label,current:!media&&!overview&&!moderation&&catalogKind===kind})),
       {id:'moderation',href:moderationHref,label:'Moderazione',current:moderation},
       ...(LazyMedia?[{id:'media' as const,href:editorialMediaHref(),label:'Libreria Media',current:media}]:[]),
     ]}>
