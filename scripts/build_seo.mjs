@@ -41,6 +41,7 @@ import { refugeSchemaProperties } from '../src/lib/refugeStructuredData.js';
 
 import { buildAtlasSitemaps } from './build_atlas_sitemaps.mjs';
 import {stageCaiPublicCatalog} from './stage_cai_public_catalog_v1.mjs';
+import {stageExternalExcursions} from './stage_external_excursions_v1.mjs';
 import {includeCaiOverlayInTrailPilot} from './trail_area_cai_overlay_v1.mjs';
 import { summarizeImportCatalog, importHistory } from './import_metrics_v1.mjs';
 import { findTrailLandmark, indexTrailLandmarks, numberedTrailTitle } from '../src/lib/trailNumberTitle.js';
@@ -64,7 +65,9 @@ for (const dir of ['place', 'country', 'route', 'cime', 'passi', 'laghi', 'ferra
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const caiPublic=stageCaiPublicCatalog({source:DATA,dist:DIST,
   release:join(ROOT,'data/osm2cai/public-release-v1.json'),idsPath:join(ROOT,'data/osm2cai/confirmed-ids-v1.json')});
-const routeDataPath=caiPublic?join(DIST,'data'):DATA;
+const externalExcursionCount=stageExternalExcursions({root:join(DIST,'data'),release:join(ROOT,'data/escursioni/external-release-v1.json')});
+const routeDataPath=caiPublic||externalExcursionCount?join(DIST,'data'):DATA;
+if(externalExcursionCount)console.log('Escursioni da fonti aperte importate:',externalExcursionCount);
 if(caiPublic)console.log('Catalogo CAI:',caiPublic.visible,'visibili;',caiPublic.archive.length,'archiviati;',caiPublic.pilot);
 if(caiPublic){
   const area=includeCaiOverlayInTrailPilot(routeDataPath);

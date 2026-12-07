@@ -35,21 +35,22 @@ export type RoutesIndexV1Props={
   expanded:boolean;
 };
 
-function CaiNewTrails() {
+function PublishedTrailBatch({kind}:{kind:'cai'|'memo'}) {
+  const isMemo=kind==='memo';
   const [updates,setUpdates]=useState<{slug:string;name:string}[]>([]);
   useEffect(()=>{
     const abort=new AbortController();
-    void fetch(import.meta.env.BASE_URL+'data/cai-new-trails-v1.json',{signal:abort.signal})
+    void fetch(import.meta.env.BASE_URL+(isMemo?'data/external-excursions-v1.json':'data/cai-new-trails-v1.json'),{signal:abort.signal})
       .then(resp=>resp.ok?resp.json():[])
       .then((rows:unknown)=>{
         if(abort.signal.aborted||!Array.isArray(rows))return;
-        setUpdates(rows.filter(row=>/^osm-hiking-[1-9]\d*$/.test(row?.slug??'')&&typeof row.name==='string'));
+        setUpdates(rows.filter(row=>(isMemo?/^(?:memo-anpi-[1-9]\d*|rpe-piemonte-[a-z0-9]{2,13})$/:/^osm-hiking-[1-9]\d*$/).test(row?.slug??'')&&typeof row.name==='string'));
       }).catch(()=>{});
     return ()=>abort.abort();
-  },[]);
+  },[isMemo]);
   if(!updates.length)return null;
   return <details className="cbv1-route__scope">
-    <summary>Nuovi dal catasto CAI ({updates.length})</summary>
+    <summary>{isMemo?'Escursioni da fonti aperte':'Nuovi dal catasto CAI'} ({updates.length})</summary>
     <ul>{updates.map(({slug,name})=><li key={slug}>
       <a href={routeDetailHref(slug,'curated')}>{name}</a>
     </li>)}</ul>
@@ -87,7 +88,7 @@ export function RoutesIndexV1({
     {headingActions}
     {areaPanel??<>
     <IndexTemplate
-      filters={<>{!savedOnly&&!ranking&&<CaiNewTrails/>}{filters}</>}
+      filters={<>{!savedOnly&&!ranking&&<><PublishedTrailBatch kind="memo"/><PublishedTrailBatch kind="cai"/></>}{filters}</>}
       title="SENTIERI."
       description="Percorsi a piedi e tracce georeferenziate. Distanza, dislivello e segnavia sono presentati con il loro livello di evidenza: una linea GPX non certifica la manutenzione o la difficoltà tecnica."
       headingSlot={<span className="cbv1-index__eyebrow">ATLANTE / RETE ESCURSIONISTICA</span>}
