@@ -49,3 +49,13 @@ test('SPA-only route navigation keeps the public site brand instead of HillGPX',
   const payload=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('test:share-payload')||'null') as ShareData | null);
   expect(payload?.text).toMatch(/Da Pian di Munciogn.*624.*su Cima Becco/i);
 });
+
+test('a published terrain route visibly marks the gain and loss as estimates', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const reply = await page.goto('/route/osm-hiking-12208412/', { waitUntil: 'domcontentloaded' });
+  expect(reply?.ok()).toBe(true);
+  await expect(page.getByRole('heading', { level: 1, name: /Sentiero delle Formichelle/i })).toBeVisible();
+  const metrics = page.getByRole('region', { name: 'Dati principali del percorso' });
+  await expect(metrics.getByText('Dislivello positivo stimato', { exact: true })).toBeVisible();
+  await expect(metrics.getByText('Dislivello negativo stimato', { exact: true })).toBeVisible();
+});
