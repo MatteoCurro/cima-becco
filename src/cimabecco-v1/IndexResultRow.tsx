@@ -18,12 +18,13 @@ export type IndexResultRowProps = {
   metrics?: readonly {label:string;value:ReactNode}[];
   media?: ReactNode;
   mediaCaption?: string;
+  missingMediaLabel?: string;
   highlighted?: boolean;
   onHighlight?: (highlight: boolean) => void;
 };
 
 export function IndexResultRow({
-  href, onActivate, actionLabel, target, title, eyebrow, summary, facts, metrics, media, mediaCaption,
+  href, onActivate, actionLabel, target, title, eyebrow, summary, facts, metrics, media, mediaCaption, missingMediaLabel='Foto non disponibile',
   highlighted = false, onHighlight,
 }: IndexResultRowProps) {
   const body = <>
@@ -37,8 +38,8 @@ export function IndexResultRow({
       {summary && <p className="cbv1-row__summary">{summary}</p>}
     </div>
     <figure className="cbv1-row__media">
-      <div className="cbv1-row__visual">{media || <div className="cbv1-row__media-placeholder cb-column cb-align-center cb-justify-center cb-gap-1" aria-label="Fotografia non disponibile">
-        <AtlasIcon name="camera" size={23}/><small>FOTO NON DISPONIBILE</small>
+      <div className="cbv1-row__visual">{media || <div className="cbv1-row__media-placeholder cb-column cb-align-center cb-justify-center cb-gap-1" aria-label={missingMediaLabel}>
+        <AtlasIcon name="camera" size={23}/><small>{missingMediaLabel}</small>
       </div>}</div>
       {media && mediaCaption && <figcaption>{mediaCaption}</figcaption>}
     </figure>
