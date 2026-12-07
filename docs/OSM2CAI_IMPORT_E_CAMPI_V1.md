@@ -53,3 +53,10 @@ Rimandare foto, audio, loghi, descrizioni, segnalazioni libere e campi interni f
 ### Prova multipart riproducibile, 07/12 ore 06:51
 
 Audit di sola lettura su OSM `relation/{id}/full.json` e sulle parti INFOMONT dallo staging. Il controllo richiede stesso nodo OSM e stessa successione del rapporto; confronta poi le molteplicità degli archi XY esatti, indifferentemente dal verso. Nessun connettore sintetico. Sample: E242 7064261 (13 parti, 565 archi), Monte Nieddu–Is Allineddus 8820587 (7/283), Faggio del Re–Cerasera-Speranza 12613535 (4/387), Cantoniera Postoleoni–Piano Margi 8433860 (4/2.430). Quattro multinsiemi perfettamente uguali. Campione non rappresentativo, non prova accessi e non pubblica tracce. Per il batch usare snapshot locale, non 1.916 richieste all’API condivisa.
+
+
+## Regola di rilascio dopo il 7 dicembre
+
+I lotti nuovi devono aggiungere almeno 400 sentieri verificati, con 500 come obiettivo. Un archivio tecnico diviso in più parti resta un solo lotto. Non pubblicare sotto soglia: accumulare i casi con prova disponibile, lasciare fuori i frammenti dubbi, poi ripetere confronto degli ID sul manifesto pubblico. Il vincolo non trasforma gli archi della rete in un itinerario e non rende percorribili tracce non documentate.
+
+Il lotto #413 usa gli [estratti Geofabrik](https://download.geofabrik.de/europe/italy.html) Centro, Sud e Isole verificati MD5 e la fonte CAI/INFOMONT. Estrazione locale selettiva dei membri OSM e verifica degli archi esatti prima di costruire le geometrie lineari, senza interrogazioni massive all’API. 846 riscontri geometrici, 827 dopo il filtro di identità e nomi, 500 selezionati su 12 regioni. Il manifesto del lotto obbliga checksum e conteggi per parte e rifiuta lotti da meno di 400. La prossima coda va aggiornata sottraendo gli ID entrati nella release e riesaminando i conflitti allo snapshot più recente; non sommare automaticamente segmenti brevi o alternative.
