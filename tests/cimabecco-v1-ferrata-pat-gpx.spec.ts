@@ -52,7 +52,15 @@ async function routeLayerState(map: Locator) {
 
 for (const entry of atlas.entries) {
   test('GPX cartografico locale legato unicamente a ' + entry.slug, async ({ page, browserName }, info) => {
-    if (testedNew.has(entry.slug)) test.setTimeout(55_000);
+    if (testedNew.has(entry.slug)) {
+      test.setTimeout(55_000);
+      // Keep the real WebGL route, source data and GPX download; isolate pixels
+      // from live basemap availability, remote style refreshes and raster fade.
+      await page.route('https://tiles.openfreemap.org/styles/**', route => route.fulfill({
+        json:{version:8,sources:{},layers:[{id:'neutral',type:'background',paint:{'background-color':'#e5e9d8'}}]},
+      }));
+      await page.route('https://tile.openmaps.fr/opentopomap/**', route => route.abort());
+    }
     await page.setViewportSize({ width: 390, height: 850 });
     const dossier = await page.goto('/ferrate/' + entry.slug + '/?design=cimabecco-v1');
     expect(dossier?.status()).toBe(200);
@@ -90,10 +98,9 @@ for (const entry of atlas.entries) {
       if (browserName === 'chromium') {
         const canvas = map.locator('.maplibregl-canvas');
         await expect(canvas).toBeVisible({ timeout: 15_000 });
-        await expect.poll(() => routePixels(page, canvas), { timeout: 15_000 }).toBeGreaterThan(20);
-        await expect.poll(() => routeLayerState(map)).toEqual(['visible','visible']);
-        const shown = await routePixels(page, canvas);
-        expect(shown).toBeGreaterThan(20);
+        await expect.poll(() => routeLayerState(map), { timeout: 15_000 }).toEqual(['visible','visible']);
+        let shown = 0;
+        await expect.poll(async () => (shown = await routePixels(page, canvas)), { timeout: 15_000 }).toBeGreaterThan(20);
         await info.attach(entry.slug + '-390px', { body: await canvas.screenshot({scale:'css'}), contentType:'image/png' });
         await switchLine.click();
         await expect(switchLine).toHaveAttribute('aria-pressed', 'false');
