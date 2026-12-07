@@ -4,8 +4,8 @@ import {MenuIcon} from './icons';
 import {Wordmark} from './SiteChrome';
 import type {EditorialWorkspaceNav} from './EditorialWorkspaceShell';
 
-export type ConsoleLink=EditorialWorkspaceNav&{id:'overview'|'claims'|'assignments'|'content'|'media'};
-const icons={overview:'target',claims:'anchor',assignments:'quickdraw',content:'mountain',media:'camera'} as const;
+export type ConsoleLink=EditorialWorkspaceNav&{id:'overview'|'claims'|'assignments'|'content'|'media'|'cai'|'gym'|'refuge'|'bivouac'|'moderation'};
+const icons={overview:'target',claims:'anchor',assignments:'quickdraw',content:'mountain',media:'camera',cai:'target',gym:'quickdraw',refuge:'hut',bivouac:'shelter',moderation:'anchor'} as const;
 
 export function EditorialAdminConsole({title,sectionTitle,description,home,returnLink,navigation,children}:{
   title:string;sectionTitle?:string;description?:string;home:string;returnLink?:EditorialWorkspaceNav;
@@ -18,8 +18,9 @@ export function EditorialAdminConsole({title,sectionTitle,description,home,retur
       <AtlasIcon name={icons[id]} size={18}/><span>{label}</span>
     </a>);
   const nav=<>
-    <div><p>GESTIONE</p>{links(navigation.filter(item=>item.id!=='content'&&item.id!=='media'))}</div>
-    <div><p>ATLANTE</p>{links(navigation.filter(item=>item.id==='content'||item.id==='media'))}</div>
+    <div>{links(navigation.filter(item=>item.id==='overview'))}</div>
+    <div><p>ATLANTE</p>{links(navigation.filter(item=>['content','cai','gym','refuge','bivouac'].includes(item.id)))}</div>
+    <div><p>GESTIONE</p>{links(navigation.filter(item=>['claims','assignments','moderation','media'].includes(item.id)))}</div>
   </>;
   return <div className="cb-admin-console">
     <a className="cb-admin-console__skip" href="#cb-admin-main">Vai al contenuto</a>

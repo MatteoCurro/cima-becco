@@ -8,7 +8,7 @@ import { adapters, getEditorialTarget, pageTargets, targetKey, type EditorialKin
 import { useEditorialRevision } from '../lib/useEditorialRevision';
 import { EditorialRevisionForm } from './EditorialFields';
 import { EditorialRevisionHistory } from './EditorialRevisionHistory';
-import { editorialAdminHref, editorialDossierHref, readAtlasEditorialDestination, type AtlasEditorialDestination } from '../lib/editorialNavigation';
+import { editorialAdminHref, editorialCatalogHref, editorialDossierHref, readAtlasEditorialDestination, type AtlasEditorialDestination } from '../lib/editorialNavigation';
 
 import {isShelterEditorialKind,SHELTER_EDITORIAL} from '../lib/shelterEditorial';
 import {EDITORIAL_MEDIA_ENABLED,editorialMediaHref} from '../lib/editorialMediaNavigation';
@@ -16,10 +16,10 @@ import {EDITORIAL_MEDIA_ENABLED,editorialMediaHref} from '../lib/editorialMediaN
 type RequestedView = { destination: AtlasEditorialDestination; selectedFromList?:Target };
 type TargetLookup = { request:RequestedView; target:Target|null };
 
-export function OrganizationEditorialCms({workspaceNav=false,onSelectedName}:{workspaceNav?:boolean;onSelectedName?:(value:string|null)=>void}={}) {
+export function OrganizationEditorialCms({workspaceNav=false,catalogKind,onSelectedName}:{workspaceNav?:boolean;catalogKind?:EditorialKind;onSelectedName?:(value:string|null)=>void}={}) {
   // This component only mounts after EditorialAdminPage has verified the server gate.
   const [requested,setRequested]=useState<RequestedView>(()=>({destination:readAtlasEditorialDestination(window.location.search)}));
-  const [kind,setKind]=useState<EditorialKind>(()=>requested.destination.mode==='target'?requested.destination.scope.kind:'cai');
+  const [kind,setKind]=useState<EditorialKind>(()=>requested.destination.mode==='target'?requested.destination.scope.kind:catalogKind??'cai');
   const [text,setText]=useState('');
   const [filter,setFilter]=useState('');
   const [page,setPage]=useState(0);
@@ -45,7 +45,7 @@ export function OrganizationEditorialCms({workspaceNav=false,onSelectedName}:{wo
   },[destination,requested]);
   function navigate(target?:Target) {
     const scope=target?{kind:target.kind,atlasId:target.atlas_id}:undefined;
-    const href=editorialAdminHref(scope);
+    const href=scope?editorialAdminHref(scope):catalogKind?editorialCatalogHref(kind):editorialAdminHref();
     const url=new URL(href,window.location.origin);
     if(url.pathname!==window.location.pathname||url.search!==window.location.search)
       window.history.pushState(null,'',href);
@@ -63,7 +63,7 @@ export function OrganizationEditorialCms({workspaceNav=false,onSelectedName}:{wo
   function browse(next:number,query=filter){setTargets(null);setError(false);setPage(next);setFilter(query);}
   return <section aria-label={inCatalog?'Catalogo delle schede':'Editor della scheda'}>
     {!workspaceNav&&inCatalog&&EDITORIAL_MEDIA_ENABLED&&<p><a href={editorialMediaHref()}>Apri Libreria Media</a></p>}
-    {inCatalog&&<p>Scegli una scheda da gestire. Le modifiche alla descrizione diventano visibili solo quando le pubblichi.</p>}
+    {inCatalog&&!catalogKind&&<p>Scegli una scheda da gestire. Le modifiche alla descrizione diventano visibili solo quando le pubblichi.</p>}
     {selected
     ? <Editor key={targetKey(selected.kind,selected.atlas_id)} target={selected} titleInShell={Boolean(onSelectedName)} close={()=>navigate()} />
     : !inCatalog ? <div>
@@ -74,9 +74,9 @@ export function OrganizationEditorialCms({workspaceNav=false,onSelectedName}:{wo
     </div>
     : <>
       <form className="cb-editorial-catalog__filters" onSubmit={e=>{e.preventDefault();browse(0,text.trim());setRetry(n=>n+1);}}>
-        <label>Tipo di scheda <select value={kind} onChange={e=>{setKind(e.target.value as EditorialKind);setText('');browse(0,'');}}>
+        {!catalogKind&&<label>Tipo di scheda <select value={kind} onChange={e=>{setKind(e.target.value as EditorialKind);setText('');browse(0,'');}}>
           {Object.entries(adapters).filter(([id])=>SHELTER_EDITORIAL||!isShelterEditorialKind(id)).map(([id,a])=><option key={id} value={id}>{a.label}</option>)}
-        </select></label>
+        </select></label>}
         <label>Cerca per nome <input value={text} onChange={e=>setText(e.target.value)} maxLength={100} /></label>
         <button className="btn btn-accent">Cerca</button>
       </form>
@@ -84,6 +84,7 @@ export function OrganizationEditorialCms({workspaceNav=false,onSelectedName}:{wo
         {!targets.length && <p>Nessuna scheda trovata.</p>}
         <ul className="cb-editorial-catalog__list">{targets.map(target=><li key={targetKey(target.kind,target.atlas_id)}>
           <button className="btn btn-light" type="button" onClick={()=>navigate(target)}>{target.display_name}</button>
+          {editorialDossierHref(target)&&<a href={editorialDossierHref(target)!} target="_blank" rel="noopener noreferrer">Visualizza</a>}
         </li>)}</ul>
         <nav className="cb-editorial-workspace__bar" aria-label="Pagine del catalogo editoriale">
           {page>0 && <button className="btn btn-light" type="button" onClick={()=>browse(page-1)}>Pagina precedente</button>}

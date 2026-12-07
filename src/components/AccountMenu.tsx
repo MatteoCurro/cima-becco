@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { accountHref } from '../lib/accountRoute';
+import { accountContentHref } from '../lib/accountNavigation';
 import { COMMUNITY_ARCHIVE_ENABLED } from '../lib/api';
 import { logOut, useAuthUser } from '../lib/auth';
 import { useMyRoutes } from '../lib/myRoutes';
@@ -144,6 +145,12 @@ export function AccountMenu({labelled=false}:{labelled?:boolean}={}) {
             </a>
           </div>
           <div className="am-group muted">
+            <a className="am-item" role="menuitem" tabIndex={-1} href={'/'+accountContentHref.assignments} onClick={()=>close(false)}>
+              <RouteLineIcon/><span>Schede assegnate</span>
+            </a>
+            {user.isAdmin && <a className="am-item" role="menuitem" tabIndex={-1} href="/amministrazione/" onClick={()=>close(false)}>
+              <GearIcon/><span>Amministrazione</span>
+            </a>}
             {COMMUNITY_ARCHIVE_ENABLED && <button
               type="button"
               className="am-item"

@@ -61,7 +61,14 @@
 .cb-personal-tabs{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:24px;border-bottom:1px solid var(--cbv1-line)}
 .cb-personal-tabs a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 6px;border-bottom:3px solid transparent;text-decoration:none;color:inherit;font-weight:750}
 .cb-personal-tabs a[aria-current=page]{border-color:var(--cbv1-pink)}
-.cb-personal-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start;gap:clamp(18px,3vw,34px)}
+.cb-personal-grid{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:clamp(18px,3vw,34px)}
+.cb-personal-grid[data-view=activities]{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.cb-personal-activity-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cb-personal-discipline{display:flex;gap:6px;flex-wrap:wrap;margin-block:12px}
+.cb-personal-discipline button[aria-pressed=true]{background:var(--cbv1-green);color:var(--cbv1-surface)}
+.cb-personal-activity-options{font-size:.85rem;color:var(--cbv1-green-soft);max-width:16rem}
+.cb-personal-activity-options summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.cb-personal-activity-options[open] label{white-space:normal}
 .cb-personal-main,.cb-personal-tools{display:grid;align-content:start;min-width:0;gap:20px}
 .cb-personal-tools .ac-card{margin:0}
 .cb-personal-shell .cb-account-completed{margin:0;min-width:0}
@@ -74,7 +81,7 @@
 .cb-personal-shell .cb-account-completed li label{flex-shrink:0}
 .cb-personal-shell .cb-account-completed small{display:block}
 @media(max-width:720px){
- .cb-personal-grid{grid-template-columns:minmax(0,1fr)}
+ .cb-personal-grid[data-view=activities]{grid-template-columns:minmax(0,1fr)}
  .cb-personal-identity{grid-template-columns:auto minmax(0,1fr)}
  .cb-personal-identity .ac-btn{grid-column:1/-1;justify-self:start}
 }
@@ -112,10 +119,6 @@
 }
 .cb-personal-shell .cb-personal-tabs a:hover {
   background: var(--soft);
-}
-.cb-personal-tools > details > summary {
-  cursor: pointer;
-  font-weight: 700;
 }
 .cbv1-profile__map-preview {
   display: grid;

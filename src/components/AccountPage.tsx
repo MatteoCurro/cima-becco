@@ -11,14 +11,11 @@ import { AccountSaved } from './AccountSaved';
 import { AccountStats } from './AccountStats';
 import { AccountCompleted } from './AccountCompleted';
 import {ClimbingContributionHistory} from './ClimbingContributionHistory';
-import {ClimbingModerationPanel} from './ClimbingModerationPanel';
 import { AuthModal } from './AuthModal';
 import { PrivateAccountFrame } from './PrivateAccountFrame';
 
-import {MyContentAccountNav,MyContentAssignments,MyContentDesk,myContentView} from './MyContentAccount';
-
-const contentDeskEnabled = import.meta.env.VITE_EDITORIAL_ACCOUNT_WORKSPACE_ENABLED === 'true';
-
+import {MyContentAssignments,myContentView} from './MyContentAccount';
+import {accountContentHref} from '../lib/accountNavigation';
 
 export function AccountPage() {
   const user = useAuthUser();
@@ -32,17 +29,13 @@ export function AccountPage() {
   const content = myContentView(useHash());
   const overview = view==='routes' && content==='overview';
 
-  // Avoid a second navigation and the Atlas cover when managing account content.
-  if(contentDeskEnabled&&user&&content!=='overview')
-    return <MyContentDesk key={user.id+':'+content} accountId={user.id} view={content}/>;
-
   return (
     <PrivateAccountFrame overlays={authOpen && <AuthModal onClose={() => setAuthOpen(false)} />}>
         {user ? (
           <>
-            <AccountIdentity user={user} view={view} contentEnabled={contentDeskEnabled} />
-            <div className="cb-personal-grid">
-              <div className="cb-personal-main">
+            <AccountIdentity user={user} view={view} />
+            <div className="cb-personal-grid" data-view={overview?'activities':content!=='overview'?content:view}>
+              {(overview||view==='stats'||view==='saved')&&<div className="cb-personal-main">
                 {(overview || view === 'stats') && <AccountCompleted key={user.id} userId={user.id} summaryOnly={view === 'stats'} />}
                 {view === 'saved' && route.page === 'account' && <AccountSaved tab={route.savedTab} />}
                 {overview && COMMUNITY_ARCHIVE_ENABLED &&
@@ -52,13 +45,16 @@ export function AccountPage() {
                     <summary>Statistiche delle tracce archiviate (non attività svolte)</summary>
                     <AccountStats routes={routes} error={error} onRetry={reload} tab={route.statsTab} />
                   </details>}
-              </div>
-              <aside className="cb-personal-tools" aria-label="Gestione account">
-                {!contentDeskEnabled && <MyContentAccountNav managementOnly />}
-                {content==='assignments'&&<section className="ac-card cb-my-content__body">
+              </div>}
+              {content==='assignments'&&<section className="ac-card cb-my-content__body">
                   <MyContentAssignments key={user.id} accountId={user.id} />
                 </section>}
-                {overview && user.usernameSuggested && (
+              {content==='contributions'&&<section className="cb-personal-main">
+                <ClimbingContributionHistory key={user.id} userId={user.id}/>
+                <a className="ac-btn soft" href={accountContentHref.assignments}>Schede assegnate</a>
+              </section>}
+              {overview&&<aside className="cb-personal-tools" aria-label="Azioni del diario">
+                {user.usernameSuggested && (
                   <section className="ac-card" aria-label="Scegli il tuo nome da battaglia">
                     <h2 className="ac-h2">Il Becco ti ha battezzato. Purtroppo.</h2>
                     <p>Ti abbiamo assegnato <strong>@{user.username}</strong> come nome provvisorio. Puoi inventarne uno tuo, sfidare il generatore oppure tenere questo. Non cambierà da solo.</p>
@@ -77,15 +73,11 @@ export function AccountPage() {
                     {nameError && <p className="review-error" role="alert">{nameError}</p>}
                   </section>
                 )}
-                {overview && <a className="ac-btn soft cb-personal-import" href="#import" onClick={openImportHere}>
+                <a className="ac-btn primary cb-personal-import" href="#routes">Esplora sentieri</a>
+                <a className="ac-btn soft cb-personal-import" href="#import" onClick={openImportHere}>
                   <UploadIcon size={18} /> Analizza GPX
-                </a>}
-                {(overview || content==='contributions') && <ClimbingContributionHistory key={user.id} userId={user.id}/>}
-                {overview && user.isAdmin && <details className="ac-card">
-                  <summary>Strumenti amministrativi · revisione falesie</summary>
-                  <ClimbingModerationPanel enabled={true}/>
-                </details>}
-              </aside>
+                </a>
+              </aside>}
             </div>
           </>
         ) : (

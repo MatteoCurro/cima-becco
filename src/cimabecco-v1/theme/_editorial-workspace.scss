@@ -517,7 +517,7 @@
   @include panel;
 }
 
-.cb-admin-console__stage .cb-editorial-catalog__filters label:nth-child(2) {
+.cb-admin-console__stage .cb-editorial-catalog__filters label:has(input) {
   flex:1 1 11rem;
 }
 
@@ -531,12 +531,27 @@
   display:none;
 }
 
+.cb-admin-console__stage .cb-editorial-catalog__list li {
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+  padding-inline-end:1rem;
+}
+.cb-admin-console__stage .cb-editorial-catalog__list li>a {
+  min-height:44px;
+  display:inline-flex;
+  align-items:center;
+  font-size:.85rem;
+  white-space:nowrap;
+}
 .cb-admin-console__stage .cb-editorial-catalog__list li+li {
   border-top:1px solid var(--cbv1-line);
 }
 
 .cb-admin-console__stage .cb-editorial-catalog__list button.btn {
-  width:100%;
+  flex:1;
+  width:auto;
+  min-width:0;
   min-height:52px;
   padding:.65rem 1rem;
   border:0;

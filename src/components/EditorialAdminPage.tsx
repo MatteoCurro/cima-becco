@@ -2,13 +2,15 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { useAuthUser } from '../lib/auth';
 import { COMMUNITY_ACCOUNTS_READY } from '../lib/communityAccess';
 import { homeHref } from '../lib/navigation';
-import { isEditorialAdmin } from '../lib/editorialCms';
+import { isEditorialAdmin, adapters, type EditorialKind } from '../lib/editorialCms';
+import {SHELTER_EDITORIAL} from '../lib/shelterEditorial';
+import {ClimbingModerationPanel} from './ClimbingModerationPanel';
 import { AuthModal } from './AuthModal';
 import { OrganizationEditorialCms } from './OrganizationEditorialCms';
 import { EditorialWorkspaceShell } from './EditorialWorkspaceShell';
 import { EditorialAdminConsole } from './EditorialAdminConsole';
 import { SiteHeader } from './SiteChrome';
-import {editorialAdminHref} from '../lib/editorialNavigation';
+import {editorialAdminHref,editorialCatalogHref,readEditorialCatalogKind,readAtlasEditorialDestination} from '../lib/editorialNavigation';
 import {adminOverviewHref,readAdminOverviewView} from '../lib/editorialAdminOverview';
 import type {ReactNode} from 'react';
 import {EDITORIAL_MEDIA_ENABLED,editorialMediaHref,readEditorialMediaView} from '../lib/editorialMediaNavigation';
@@ -62,25 +64,33 @@ function AdminSession({accountId}:{accountId:string}) {
     : view === 'denied' ? 'Accesso riservato agli amministratori.'
     : 'Impossibile verificare i permessi. Nessun dato amministrativo è stato caricato.'}</p></AdminFrame>;
 
-  const mediaView=LazyMedia?readEditorialMediaView(window.location.search):null;
+  const search=window.location.search;
+  const destination=readAtlasEditorialDestination(search);
+  const catalogKind=destination.mode==='target'?destination.scope.kind:readEditorialCatalogKind(search)??'cai';
+  const moderation=new URLSearchParams(search).get('vista')==='moderazione'&&destination.mode==='catalog';
+  const moderationHref=editorialAdminHref()+'?vista=moderazione';
+  const categories:EditorialKind[]=SHELTER_EDITORIAL?['refuge','bivouac','gym','cai']:['gym','cai'];
+  const mediaView=LazyMedia?readEditorialMediaView(search):null;
   const media=mediaView!==null;
-  const overview=media?null:readAdminOverviewView(window.location.search);
+  const overview=media||moderation?null:readAdminOverviewView(search);
   const content = media && LazyMedia ? <Suspense fallback={<p role="status">Apertura libreria media…</p>}>
     <LazyMedia workspaceNav={unifiedWorkspace} gymId={mediaView?.gymId}/>
   </Suspense> : overview ? <Suspense fallback={<p role="status">Apertura della console…</p>}>
     <LazyOverview key={overview} view={overview} accountId={accountId}/>
-  </Suspense> : <OrganizationEditorialCms workspaceNav onSelectedName={setSelectedName}/>;
+  </Suspense> : moderation?<ClimbingModerationPanel enabled={true}/>:
+    <OrganizationEditorialCms workspaceNav catalogKind={catalogKind} onSelectedName={setSelectedName}/>;
   // The console and private components stay behind the existing account check.
-  const title=media?'Libreria Media':overview?pages[overview].title:selectedName??'Contenuti dell’Atlante';
+  const title=media?'Libreria Media':moderation?'Moderazione falesie':overview?pages[overview].title:selectedName??adapters[catalogKind].label;
   return <EditorialAdminConsole home={homeHref()} title={title}
-    sectionTitle={!media&&!overview&&selectedName?'Contenuti':undefined}
-    description={overview?pages[overview].description:!media&&!selectedName?'Cerca una scheda e aprila per modificarla.':undefined}
+    sectionTitle={!media&&!overview&&!moderation&&selectedName?adapters[catalogKind].label:undefined}
+    description={overview?pages[overview].description:undefined}
     returnLink={mediaView?.gymId?{href:editorialAdminHref({kind:'gym',atlasId:mediaView.gymId}),label:'Torna alla gestione della scheda'}:undefined}
     navigation={[
       {id:'overview',href:adminOverviewHref('overview'),label:'Panoramica',current:overview==='overview'},
       {id:'claims',href:adminOverviewHref('claims'),label:'Riscatti',current:overview==='claims'},
       {id:'assignments',href:adminOverviewHref('assignments'),label:'Incarichi',current:overview==='assignments'},
-      {id:'content',href:editorialAdminHref(),label:'Contenuti',current:!media&&!overview},
+      ...categories.map(kind=>({id:kind,href:editorialCatalogHref(kind),label:adapters[kind].label,current:!media&&!overview&&!moderation&&catalogKind===kind})),
+      {id:'moderation',href:moderationHref,label:'Moderazione',current:moderation},
       ...(LazyMedia?[{id:'media' as const,href:editorialMediaHref(),label:'Libreria Media',current:media}]:[]),
     ]}>
     {content}

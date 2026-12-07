@@ -1,24 +1,24 @@
 import type {ReactNode} from 'react';
 import { accountHref, useHash, type AccountView } from '../lib/accountRoute';
-import { accountNavigation, publicProfileHref } from '../lib/accountNavigation';
+import { personalProfileNavigation, publicProfileHref } from '../lib/accountNavigation';
 import type { AuthUser } from '../lib/auth';
 import { Avatar } from './Avatar';
-import { ChartIcon, GearIcon, HeartIcon, RouteLineIcon } from './icons';
+import { GearIcon, HeartIcon, RouteLineIcon } from './icons';
 import { AtlasIcon } from './AtlasIcon';
 
-export function AccountIdentity({ user, view, contentEnabled = false }: { user: AuthUser; view: AccountView; contentEnabled?: boolean }) {
+export function AccountIdentity({ user, view }: { user: AuthUser; view: AccountView; contentEnabled?: boolean }) {
   const hash = useHash();
-  const links = accountNavigation(hash, contentEnabled);
+  const links = personalProfileNavigation(hash);
   const icons: Record<string, ReactNode> = {
-    routes: <RouteLineIcon size={18} />, stats: <ChartIcon size={18} />, saved: <HeartIcon size={18} />,
-    contributions: <AtlasIcon name="camera" size={18} />, assignments: <AtlasIcon name="quickdraw" size={18} />,
+    routes: <RouteLineIcon size={18} />, saved: <HeartIcon size={18} />,
+    contributions: <AtlasIcon name="camera" size={18} />,
   };
   const publicHref = publicProfileHref(user.username);
   return <>
     <PrivateAccountHeading user={user} action={<div className="cb-personal-identity__actions">
       {publicHref && <a className="ac-btn soft" href={publicHref}>Anteprima profilo pubblico</a>}
-      <a className="ac-btn soft" href={accountHref.settings('profile')}>
-        <GearIcon size={18} /> Impostazioni del profilo
+      <a className="ac-btn soft" href={accountHref.settings('profile')} aria-label="Impostazioni del profilo">
+        <GearIcon size={18} /> <span>Impostazioni</span>
       </a>
     </div>} />
     <nav className="cb-personal-tabs" aria-label="Il mio Becco">

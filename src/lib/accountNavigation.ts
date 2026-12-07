@@ -24,6 +24,15 @@ export function accountNavigation(hash: string, contentEnabled = true) {
   return links;
 }
 
+/** The private profile has exactly three primary destinations. Old deep links remain valid. */
+export function personalProfileNavigation(hash: string) {
+  const links=accountNavigation(hash);
+  return links.filter(link=>link.id==='routes'||link.id==='saved'||link.id==='contributions')
+    .map(link=>({...link,label:link.id==='routes'?'Attività':link.id==='contributions'?'Contributi':link.label,
+      current:link.current||(link.id==='routes'&&hash.startsWith('#account/stats'))||
+        (link.id==='contributions'&&hash===accountContentHref.assignments)}));
+}
+
 export function publicProfileHref(handle: string) {
   return /^[A-Za-z0-9_.-]{3,24}$/.test(handle)
     ? import.meta.env.BASE_URL + '#profilo/' + encodeURIComponent(handle) : null;

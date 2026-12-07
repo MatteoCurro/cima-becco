@@ -21,6 +21,7 @@ export function AccountCompleted({userId,summaryOnly=false}:{userId:string;summa
   const [loading,setLoading]=useState(true);
   const [error,setError]=useState<string|null>(null);
   const [expanded,setExpanded]=useState(false);
+  const [discipline,setDiscipline]=useState<'all'|MyTick['kind']>('all');
   const [request,setRequest]=useState(0);
   const [privacyError,setPrivacyError]=useState<string|null>(null);
   const [busy,setBusy]=useState<string|null>(null);
@@ -64,13 +65,16 @@ export function AccountCompleted({userId,summaryOnly=false}:{userId:string;summa
     finally{setBusy(null);}
   };
   const kindLabel={climbing_route:'Via',trail:'Sentiero',ferrata:'Ferrata'} as const;
-  const visibleTicks=expanded?ticks:ticks.slice(0,5);
+  const filteredTicks=useMemo(()=>discipline==='all'?ticks:ticks.filter(row=>row.kind===discipline),[ticks,discipline]);
+  const visibleTicks=useMemo(()=>expanded?filteredTicks:filteredTicks.slice(0,5),[expanded,filteredTicks]);
   const previewTicks=useMemo(()=>visibleTicks.filter(row=>row.kind==='trail'),[visibleTicks]);
   const spotlight=useActivitySpotlight(previewTicks,row=>row.id);
   return <section className="cb-account-completed" aria-labelledby="cb-account-completed-title">
-    <span className="cb-personal-kicker">Attività private</span>
-    <h2 id="cb-account-completed-title">{summaryOnly?'Statistiche delle attività':'Il tuo diario'}</h2>
-    <p>Qui contano solo le attività che hai segnato con “L’ho fatto”, non i preferiti o i GPX caricati.</p>
+    <div className="cb-personal-activity-heading">
+      <h2 id="cb-account-completed-title">{summaryOnly?'Statistiche delle attività':'Il tuo diario'}</h2>
+      <a className="ac-btn soft" href={summaryOnly?'#account':'#account/stats'}>{summaryOnly?'Attività':'Statistiche'}</a>
+    </div>
+    <p>Attività che hai segnato come fatte. Il diario è privato.</p>
     {loading&&<p role="status">Caricamento delle tue attività…</p>}
     {error&&<p role="alert">{error}</p>}
     {privacyError&&<p role="alert">{privacyError}</p>}
@@ -84,7 +88,12 @@ export function AccountCompleted({userId,summaryOnly=false}:{userId:string;summa
     {summaryOnly&&<p>Chilometri, dislivello e riepiloghi per grado non sono ancora disponibili per le tue uscite.</p>}
     {!summaryOnly&&ticks.length>0&&<>
       <h3>Attività registrate</h3>
-      <p>La data indica quando hai spuntato l’attività. La lista rimane privata. Se scegli “Conta anonimamente”, contribuisci solo al conteggio sulla scheda.</p>
+      <div className="cb-personal-discipline" role="group" aria-label="Filtra attività">
+        {([['all','Tutte'],['trail','Sentieri'],['ferrata','Ferrate'],['climbing_route','Arrampicata']] as const).map(([id,label])=>
+          <button key={id} type="button" className="ac-btn soft" aria-pressed={discipline===id}
+            onClick={()=>{setDiscipline(id);setExpanded(false);spotlight.showCover();}}>{label}</button>)}
+      </div>
+      {!filteredTicks.length&&<p>Nessuna attività di questa disciplina.</p>}
       <ul id="account-diary-list" onPointerLeave={spotlight.onListPointerLeave} onBlur={spotlight.onListBlur}>
         {visibleTicks.map(row=><li key={row.kind+':'+row.id}
           onPointerEnter={event=>row.kind==='trail'&&spotlight.onRowPointerEnter(event,row.id)}>
@@ -95,9 +104,13 @@ export function AccountCompleted({userId,summaryOnly=false}:{userId:string;summa
           {row.kind==='trail'&&<button type="button" className="ac-link" aria-pressed={spotlight.activeId===row.id}
             onClick={()=>spotlight.select(row.id)}>Anteprima mappa</button>}
         </div>
-        <label><input type="checkbox" checked={row.public} disabled={busy===row.kind+':'+row.id}
-          onChange={event=>{void privacy(row,event.target.checked);}}/>
-          Conta anonimamente</label>
+        <details className="cb-personal-activity-options">
+          <summary aria-label={'Opzioni attività: '+readable(row.id)}>Opzioni</summary>
+          <label><input type="checkbox" checked={row.public} disabled={busy===row.kind+':'+row.id}
+            onChange={event=>{void privacy(row,event.target.checked);}}/>
+            Conta anonimamente</label>
+          <small>La data è quella della spunta, non di una registrazione GPS.</small>
+        </details>
       </li>)}</ul>
       {spotlight.activeItem&&<section className="cb-personal-diary-map" aria-label="Anteprima sentiero del diario">
         <Suspense fallback={<div className="cbv1-profile__map-state" role="status">Caricamento della mappa…</div>}>
@@ -107,7 +120,7 @@ export function AccountCompleted({userId,summaryOnly=false}:{userId:string;summa
           <button type="button" className="ac-btn soft" onClick={spotlight.showCover}>Chiudi mappa</button>
         </div>
       </section>}
-      {ticks.length>5&&<button type="button" className="ac-btn soft" aria-controls="account-diary-list"
+      {filteredTicks.length>5&&<button type="button" className="ac-btn soft" aria-controls="account-diary-list"
         aria-expanded={expanded} onClick={()=>setExpanded(old=>!old)}>
         {expanded?'Mostra meno':'Mostra tutte le attività'}
       </button>}
