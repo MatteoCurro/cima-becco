@@ -13,7 +13,7 @@ import { RouteBookmarkButton } from './RouteBookmarkButton';
 import { AtlasCompletionButton } from './AtlasCompletion';
 import type { Route, RoutePoint, Venue } from '../types';
 import { computeGain, cumulativeDistances, totalDistanceM } from '../lib/elevation';
-import { linkVenues, routeDirectionsUrl, routeEndpoints, routeHasElevation } from '../lib/routes';
+import { hasLegacyHikingEndpoints, linkVenues, publicRouteDirectionsHref, routeEndpoints, routeHasElevation } from '../lib/routes';
 import { trailArea, trailDescription, trailMood, trailTitle } from '../lib/routeEditorial';
 import { routePresentationCategory } from '../lib/routeClassification';
 import { hasRealElevation, terrainElevations } from '../lib/terrain';
@@ -445,7 +445,8 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
   const units = useUnits();
   // Only a route anyone can open has a link worth sharing: not one held, rejected or kept on this device.
   const shareable = reviewable;
-  const directionsHref = routeDirectionsUrl(route.coordinates);
+  const directionsHref = publicRouteDirectionsHref(route);
+  const rawHikingEndpoints=hasLegacyHikingEndpoints(route);
   const [sharing, setSharing] = useState(false);
   const elevation = useTerrainFill(route);
   const hasElevation = routeHasElevation(route) || elevation.fromTerrain;
@@ -651,16 +652,17 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
       {endpoints && (
         <p className="route-legend">
           {endpoints.isLoop ? (
-            <span><span aria-hidden="true" dangerouslySetInnerHTML={{ __html: endpointIconMarkup('loop', 18) }} />Partenza e arrivo</span>
+            <span><span aria-hidden="true" dangerouslySetInnerHTML={{ __html: endpointIconMarkup('loop', 18) }} />{rawHikingEndpoints?'Estremi della traccia vicini':'Partenza e arrivo'}</span>
           ) : (
             <>
-              <span><span aria-hidden="true" dangerouslySetInnerHTML={{ __html: endpointIconMarkup('start', 18) }} />Partenza</span>
-              <span><span aria-hidden="true" dangerouslySetInnerHTML={{ __html: endpointIconMarkup('finish', 18) }} />Arrivo</span>
+              <span><span aria-hidden="true" dangerouslySetInnerHTML={{ __html: endpointIconMarkup('start', 18) }} />{rawHikingEndpoints?'Inizio traccia':'Partenza'}</span>
+              <span><span aria-hidden="true" dangerouslySetInnerHTML={{ __html: endpointIconMarkup('finish', 18) }} />{rawHikingEndpoints?'Fine traccia':'Arrivo'}</span>
             </>
           )}
         </p>
       )}
 
+      {rawHikingEndpoints&&endpoints&&<p className="route-legend">L’inizio della traccia non indica un accesso stradale verificato.</p>}
       {directionsHref && (
         <a className="venue-primary-action route-directions" href={directionsHref} target="_blank" rel="noreferrer" aria-label="Get directions to the start (opens in maps)">
           <MapIcon size={16} />

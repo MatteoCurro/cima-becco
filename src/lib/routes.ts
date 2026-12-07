@@ -376,6 +376,15 @@ export function routeEndpoints(coordinates: readonly RoutePoint[] | null | undef
  * phone prefers (the same link the climbs use for a place). Null when the route
  * has no usable first point.
  */
+/** An OSM hiking relation's first vertex is not proof of a road-access point. */
+export function hasLegacyHikingEndpoints(route:Pick<Route,'slug'>):boolean {
+  return /^osm-hiking-[1-9]\d*$/.test(route.slug);
+}
+
+export function publicRouteDirectionsHref(route:Pick<Route,'slug'|'coordinates'>):string|null {
+  return hasLegacyHikingEndpoints(route)?null:routeDirectionsUrl(route.coordinates);
+}
+
 export function routeDirectionsUrl(coordinates: readonly RoutePoint[] | null | undefined): string | null {
   const ends = routeEndpoints(coordinates);
   if (!ends) return null;
