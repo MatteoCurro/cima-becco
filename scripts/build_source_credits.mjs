@@ -2,6 +2,10 @@
 export const SOURCE_PROVIDERS = Object.freeze([
   {id:'osm',name:'OpenStreetMap contributors',category:'Geografia, sentieri e punti d’interesse',
    url:'https://www.openstreetmap.org/copyright',licence:'ODbL 1.0'},
+  {id:'memo-anpi',name:'MEMO – ANPI',category:'Escursioni della memoria, dati e geometrie adattati da Cima Becco',
+   url:'https://memo.anpi.it/documentazione/opendata/',licence:'CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/'},
+  {id:'rpe-piemonte',name:'Regione Piemonte · RPE',category:'Itinerari escursionistici, geometrie convertite da Cima Becco',
+   url:'https://www.geoportale.piemonte.it/geonetwork/geonetwork/api/records/r_piemon:5202db04-0c5f-4417-b9af-de3949066860',licence:'CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/'},
   {id:'openbeta',name:'OpenBeta',category:'Aree e siti di arrampicata · dati catalogo source-only G0',
    url:'https://openbeta.io/',licence:'CC0 1.0 (dati, non fotografie)'},
   {id:'istat',name:'ISTAT',category:'Comuni, codici territoriali e statistiche amministrative',url:'https://www.istat.it/',licence:'Licenza della risorsa originale'},

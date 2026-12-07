@@ -1,0 +1,32 @@
+{
+  "enabled": true,
+  "checkedAt": "2026-12-07",
+  "count": 149,
+  "parts": [
+    {
+      "file": "external-excursions-v1-part-01.json.gz",
+      "count": 29,
+      "sha256": "7a9f25d0ff3388cd1dd9b031cb14bbe928b59a57a4d30f22038a07acafd368cd"
+    },
+    {
+      "file": "external-excursions-v1-part-02.json.gz",
+      "count": 37,
+      "sha256": "895e95699114a606e521a77f2ec6abda08fd71bd9b162c3537757e013f0a6e9a"
+    },
+    {
+      "file": "external-excursions-v1-part-03.json.gz",
+      "count": 13,
+      "sha256": "2312ab3ee7422dacd242a190cb6a5029b1d25ada02cc9039ee56caf5b67ff2a4"
+    },
+    {
+      "file": "external-excursions-v1-part-04.json.gz",
+      "count": 37,
+      "sha256": "4a1380bf0be9e998e2a1c47352e1988ce23e4a34dac2d8daeaa159e2426a5722"
+    },
+    {
+      "file": "external-excursions-v1-part-05.json.gz",
+      "count": 33,
+      "sha256": "dc72acf0222d7a148554832076559290e4236b41ab7451a5a0ace2144b607f1b"
+    }
+  ]
+}
