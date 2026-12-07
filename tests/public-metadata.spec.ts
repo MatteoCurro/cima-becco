@@ -51,16 +51,6 @@ test('SPA-only route navigation keeps the public site brand instead of HillGPX',
   expect(payload?.text).toMatch(/Da Pian di Munciogn.*624.*su Cima Becco/i);
 });
 
-test('a published terrain route visibly marks the gain and loss as estimates', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  const reply = await page.goto('/route/osm-hiking-12208412/', { waitUntil: 'domcontentloaded' });
-  expect(reply?.ok()).toBe(true);
-  await expect(page.getByRole('heading', { level: 1, name: /Sentiero delle Formichelle/i })).toBeVisible();
-  const metrics = page.locator('.cb-detail-metrics[aria-label="Dati principali del percorso"]');
-  await expect(metrics.getByText('Dislivello positivo stimato', { exact: true })).toBeVisible();
-  await expect(metrics.getByText('Dislivello negativo stimato', { exact: true })).toBeVisible();
-});
-
 
 test('Monte Ferru is a separate loop with sourced legs and no guessed road access or GPX elevation', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -101,4 +91,62 @@ test('Sentieri distinguishes national CAI count and makes the latest official tr
   await expect(trail).toHaveAttribute('href','/route/osm-hiking-10579820/');
   await trail.click();
   await expect(page.getByRole('heading',{level:1,name:/Forca di Presta.*Monte Vettore/i})).toBeVisible();
+});
+
+test('shared index cards keep details above their preview on mobile', async ({ page }) => {
+  await page.setViewportSize({ width:390, height:844 });
+  await page.goto('/palestre/', { waitUntil:'domcontentloaded' });
+  const row=page.locator('.cbv1-index__results .cbv1-row').first();
+  const copy=row.locator('.cbv1-row__copy');
+  const media=row.locator('.cbv1-row__visual');
+  await expect(copy.getByRole('heading', { level:2 })).toBeVisible();
+  await expect(media).toBeVisible();
+  const layout=await row.evaluate(el=>{
+    const details=el.querySelector('.cbv1-row__copy')!.getBoundingClientRect();
+    const media=el.querySelector('.cbv1-row__visual')!.getBoundingClientRect();
+    return { gap:media.top-details.bottom, sameStart:Math.abs(details.left-media.left) };
+  });
+  expect(layout.gap).toBeGreaterThanOrEqual(0);
+  expect(layout.sameStart).toBeLessThan(2);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(3);
+});
+
+test('Sentieri keeps the national catalogue usable when the browser has no WebGL', async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
+      configurable:true,
+      value:function(this:HTMLCanvasElement, type:string, ...options:unknown[]) {
+        return /webgl/i.test(type) ? null : Reflect.apply(original,this,[type,...options]);
+      },
+    });
+  });
+  await page.setViewportSize({ width:390, height:844 });
+  await page.goto('/?zona=1#routes', { waitUntil:'domcontentloaded' });
+  await expect(page.getByText('La ricerca sulla mappa non è disponibile in questo browser.',{exact:false})).toBeVisible();
+  await expect(page.getByText('Aggiorno i sentieri di questa zona…',{exact:true})).toHaveCount(0);
+  const directory=page.getByRole('region',{name:'Catalogo nazionale dei sentieri CAI'});
+  await expect(directory.getByText(/sentieri CAI nel catalogo nazionale/)).toBeVisible();
+  await directory.locator('summary').filter({hasText:/^Nuovi dal catasto CAI/}).click();
+  await directory.getByRole('searchbox',{name:'Cerca tra i nuovi sentieri CAI'}).fill('Forca di Presta');
+  await expect(directory.locator('a[href="/route/osm-hiking-10579820/"]')).toBeVisible();
+});
+
+test('gym index puts labelled facts before the preview and leaves room to open the card', async ({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/palestre/',{waitUntil:'domcontentloaded'});
+  const row=page.locator('.cbv1-index__results .cbv1-row').first();
+  await expect(row.locator('.cbv1-row__metrics dt').getByText('Attività',{exact:true})).toBeVisible();
+  await expect(row.locator('.cbv1-row__arrow')).toBeVisible();
+  expect(await row.locator('.cbv1-row__visual').evaluate(e=>e.getBoundingClientRect().height)).toBeGreaterThan(125);
+});
+
+test('a published terrain route visibly marks the gain and loss as estimates', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const reply = await page.goto('/route/osm-hiking-12208412/', { waitUntil: 'domcontentloaded' });
+  expect(reply?.ok()).toBe(true);
+  await expect(page.getByRole('heading', { level: 1, name: /Sentiero delle Formichelle/i })).toBeVisible();
+  const metrics = page.locator('.cb-detail-metrics[aria-label="Dati principali del percorso"]');
+  await expect(metrics.getByText('Dislivello positivo stimato', { exact: true })).toBeVisible();
+  await expect(metrics.getByText('Dislivello negativo stimato', { exact: true })).toBeVisible();
 });
