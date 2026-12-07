@@ -40,7 +40,7 @@ export function stageProposedLoops({root,release}){
        ids[0]!==ids.at(-1)||new Set(ids.slice(0,-1)).size!==ids.length-1||ids[0]!==r.start.nodeId||
        xy[0][0]!==xy.at(-1)[0]||xy[0][1]!==xy.at(-1)[1]||
        !Array.isArray(r.legs)||r.legs.length!==2||new Set(r.legs.map(l=>l.relationId)).size!==2||
-       !r.legs.every(l=>/^[1-9]\d*$/.test(l.relationId)&&l.slug==='osm-hiking-'+l.relationId&&l.source==='https://www.openstreetmap.org/relation/'+l.relationId&&
+       !r.legs.every(l=>/^C-[0-9]+[A-Z]?$/.test(l.code)&&/^[1-9]\d*$/.test(l.relationId)&&l.slug==='osm-hiking-'+l.relationId&&l.source==='https://www.openstreetmap.org/relation/'+l.relationId&&
          /^(source-forward|source-reverse)$/.test(l.orientation)&&official(l.orientationSource)&&Object.hasOwn(m.lookup,l.slug)))
       throw Error('Anello non conforme: '+entry.slug);
     const spans=xy.slice(1).map((p,i)=>dist(xy[i],p)),length=Math.round(spans.reduce((a,b)=>a+b,0));
@@ -49,7 +49,8 @@ export function stageProposedLoops({root,release}){
     const desc='Anello proposto da Cima Becco, non un singolo sentiero CAI. Partenza: '+r.start.label+'. '+r.documentedVariant.direction+'. Percorribilità attuale non verificata: controlla le condizioni dei guadi con il gestore.';
     const row={slug:r.slug,name:r.title,venueSlugs:[],distanceM:length,gainM:0,lossM:0,elevationAvailable:false,
       loop:true,activity:'hike',source:'curated',surface:'trail',country:'Italy',description:desc,coordinates:xy.map(p=>[...p,0]),
-      officialDescriptionUrl:r.documentedVariant.reference,licence:odbl,sourceUpdatedAt:r.reviewedOn,proposalKind:'closed-loop',seoIndexable:false};
+      officialDescriptionUrl:r.documentedVariant.reference,licence:odbl,sourceUpdatedAt:r.reviewedOn,proposalKind:'closed-loop',proposalStart:{label:r.start.label,source:r.start.source},
+      proposalLegs:r.legs.map(({slug,code,orientation})=>({slug,code,orientation})),seoIndexable:false};
     const [lon,lat]=xy[Math.floor(xy.length/2)],y=Math.floor(lat),x=Math.floor(lon),key='it_'+y+'_'+x;
     const b=pending.get(key)??{bbox:[y,x,y+1,x+1],routes:[]};
     for(const [a,o] of xy){b.bbox[0]=Math.min(b.bbox[0],o);b.bbox[1]=Math.min(b.bbox[1],a);b.bbox[2]=Math.max(b.bbox[2],o);b.bbox[3]=Math.max(b.bbox[3],a);}
