@@ -110,3 +110,24 @@ test('shared index cards keep details above their preview on mobile', async ({ p
   expect(layout.sameStart).toBeLessThan(2);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(3);
 });
+
+test('Sentieri keeps the national catalogue usable when the browser has no WebGL', async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
+      configurable:true,
+      value:function(this:HTMLCanvasElement, type:string, ...options:unknown[]) {
+        return /webgl/i.test(type) ? null : Reflect.apply(original,this,[type,...options]);
+      },
+    });
+  });
+  await page.setViewportSize({ width:390, height:844 });
+  await page.goto('/?zona=1#routes', { waitUntil:'domcontentloaded' });
+  await expect(page.getByText('La ricerca sulla mappa non è disponibile in questo browser.',{exact:false})).toBeVisible();
+  await expect(page.getByText('Aggiorno i sentieri di questa zona…',{exact:true})).toHaveCount(0);
+  const directory=page.getByRole('region',{name:'Catalogo nazionale dei sentieri CAI'});
+  await expect(directory.getByText(/sentieri CAI nel catalogo nazionale/)).toBeVisible();
+  await directory.locator('summary').filter({hasText:/^Nuovi dal catasto CAI/}).click();
+  await directory.getByRole('searchbox',{name:'Cerca tra i nuovi sentieri CAI'}).fill('Forca di Presta');
+  await expect(directory.locator('a[href="/route/osm-hiking-10579820/"]')).toBeVisible();
+});
