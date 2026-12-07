@@ -16,7 +16,7 @@ export function AccountIdentity({ user, view, contentEnabled = false }: { user: 
   const publicHref = publicProfileHref(user.username);
   return <>
     <PrivateAccountHeading user={user} action={<div className="cb-personal-identity__actions">
-      {publicHref && <a className="ac-btn soft" href={publicHref}>Apri profilo pubblico</a>}
+      {publicHref && <a className="ac-btn soft" href={publicHref}>Anteprima profilo pubblico</a>}
       <a className="ac-btn soft" href={accountHref.settings('profile')}>
         <GearIcon size={18} /> Impostazioni del profilo
       </a>

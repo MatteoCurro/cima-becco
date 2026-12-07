@@ -2,6 +2,7 @@ import { AtlasIcon } from './AtlasIcon';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { SUPABASE_CONFIGURED, supabase, fetchCommunityRoutes } from '../lib/api';
 import { loadRouteManifest } from '../lib/routeTiles';
+import { loadPublicFavoriteTitles } from '../lib/publicFavoriteTitles';
 import { routeLink } from '../lib/routes';
 import { useHash } from '../lib/accountRoute';
 import { SiteFooter, SiteHeader } from './SiteChrome';
@@ -83,7 +84,9 @@ function PublicProfileView({username}: {username: string | null}) {
         const slugs = savedError ? [] : [...new Set((rows ?? []).map(row=>row.route_slug)
           .filter(slug=>typeof slug==='string' && /^[a-z0-9-]{1,160}$/.test(slug)))];
         if (slugs.length) {
-          const manifest = await loadRouteManifest().catch(()=>null);
+          const [manifest, publicTitles] = await Promise.all([
+            loadRouteManifest().catch(()=>null), loadPublicFavoriteTitles(slugs),
+          ]);
           const isAtlas = (slug: string) => Boolean(manifest && Object.prototype.hasOwnProperty.call(manifest.lookup,slug));
           // Reuse the optional legacy public archive only for non-Atlas favorites.
           const community = slugs.some(slug=>!isAtlas(slug))
@@ -92,7 +95,7 @@ function PublicProfileView({username}: {username: string | null}) {
           saved=slugs.map((slug, index)=>{
             const route=communityBySlug.get(slug);
             if (isAtlas(slug)) return {
-              id:slug, name:'Percorso salvato '+(index+1), href:routeLink(slug), atlasSlug:slug,
+              id:slug, name:publicTitles.get(slug) ?? ('Percorso salvato '+(index+1)), href:routeLink(slug), atlasSlug:slug,
               detail:'Apri la scheda del sentiero',
             };
             if (route) return {

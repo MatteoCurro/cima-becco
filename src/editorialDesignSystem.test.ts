@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { compileString } from 'sass';
 import { readFileSync, existsSync } from 'node:fs';
@@ -34,8 +35,7 @@ describe('editorial design system ownership', () => {
   });
   it('loads one workspace stylesheet from the shared theme', () => {
     expect(theme.match(/@use "editorial-workspace";/g)).toHaveLength(1);
-    
-    for (const name of ['editorialAdmin', 'editorialAdminConsole', 'editorialAdminOverview', 'editorialWorkspaceShell', 'MyContentAccount']) {
+    for (const name of ['editorialAdmin', 'editorialAdminConsole', 'editorialAdminOverview', 'editorialWorkspaceShell', 'MyContentAccount', 'accountDiary']) {
       expect(existsSync(new URL('./components/' + name + '.css', import.meta.url))).toBe(false);
     }
     const result = compileString(workspace);

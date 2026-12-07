@@ -6,6 +6,7 @@ import {loadCuratedClimbing,type CuratedClimbingRow} from '../lib/climbingCurate
 import {buildClimbingPermalinks} from '../lib/climbingPermalinks.mjs';
 import {routeDetailHref} from '../lib/navigation';
 import {ferrataHref} from '../lib/ferrataRelease';
+import {loadPublicFavoriteTitles} from '../lib/publicFavoriteTitles';
 import './atlasCompletion.css';
 import {useActivitySpotlight} from '../cimabecco-v1/ActivitySpotlight';
 const AtlasRoutePreview=lazy(()=>import('./AtlasRoutePreview'));
@@ -16,6 +17,7 @@ type MyTick={kind:'climbing_route'|'trail'|'ferrata';id:string;date:string;publi
 export function AccountCompleted({userId,summaryOnly=false}:{userId:string;summaryOnly?:boolean}){
   const [ticks,setTicks]=useState<MyTick[]>([]);
   const [catalog,setCatalog]=useState<CuratedClimbingRow[]>([]);
+  const [trailNames,setTrailNames]=useState<ReadonlyMap<string,string>>(new Map());
   const [loading,setLoading]=useState(true);
   const [error,setError]=useState<string|null>(null);
   const [expanded,setExpanded]=useState(false);
@@ -31,9 +33,12 @@ export function AccountCompleted({userId,summaryOnly=false}:{userId:string;summa
           ...climbs.map(r=>({kind:'climbing_route' as const,id:r.route_id,date:r.climbed_at,public:r.count_public})),
           ...atlas.map(r=>({kind:r.entity_kind,id:r.entity_id,date:r.completed_at,public:r.count_public})),
         ].sort((a,b)=>b.date.localeCompare(a.date)));
-        if(climbs.length&&!summaryOnly){
-          const data=await loadCuratedClimbing().catch(()=>null);
-          if(active&&data)setCatalog(data.records);
+        if(!summaryOnly){
+          const [data,titles]=await Promise.all([
+            climbs.length?loadCuratedClimbing().catch(()=>null):Promise.resolve(null),
+            loadPublicFavoriteTitles(atlas.filter(row=>row.entity_kind==='trail').map(row=>row.entity_id)),
+          ]);
+          if(active){if(data)setCatalog(data.records);setTrailNames(titles);}
         }
       }).catch(()=>{if(active)setError('Impossibile caricare il diario dei completamenti.');})
       .finally(()=>{if(active)setLoading(false);});
@@ -85,7 +90,7 @@ export function AccountCompleted({userId,summaryOnly=false}:{userId:string;summa
           onPointerEnter={event=>row.kind==='trail'&&spotlight.onRowPointerEnter(event,row.id)}>
         <div>
           <a href={url(row)}>{row.kind==='climbing_route'
-            ?names.get(row.id)||readable(row.id):readable(row.id)}</a>
+            ?names.get(row.id)||readable(row.id):row.kind==='trail'?trailNames.get(row.id)||readable(row.id):readable(row.id)}</a>
           <small>{kindLabel[row.kind]} · <time dateTime={row.date}>{new Date(row.date).toLocaleDateString('it-IT')}</time></small>
           {row.kind==='trail'&&<button type="button" className="ac-link" aria-pressed={spotlight.activeId===row.id}
             onClick={()=>spotlight.select(row.id)}>Anteprima mappa</button>}
