@@ -119,6 +119,12 @@ jobs:
       - name: Prepara il campione della ricerca per zona solo se attivo
         shell: bash
         run: bash scripts/stage_trail_area_pages_v1.sh
+      - name: Leggi il gate delle miniature Palestre
+        id: gym_thumbs
+        run: |
+          enabled="$(node -e 'const {enabled} = require("./config/gym-index-thumbs.json"); if (typeof enabled !== "boolean") process.exit(1); console.log(enabled)')"
+          echo "enabled=$enabled" >> "$GITHUB_OUTPUT"
+
       - run: npm run build
         env:
           # GitHub Pages serves a project site under /<repo>/, so asset URLs
@@ -127,6 +133,7 @@ jobs:
           VITE_BASE: ${{ hashFiles('public/CNAME') != '' && '/' || format('/{0}/', github.event.repository.name) }}
           # The public address for link previews, canonical links and the
           # sitemap (scripts/build_seo.mjs). Set by the "Site address" step.
+          VITE_GYM_INDEX_THUMBS: ${{ steps.gym_thumbs.outputs.enabled }}
           VITE_SITE_URL: ${{ steps.site.outputs.url }}
           SITE_URL: ${{ steps.site.outputs.url }}
           # Google sign-in button: the OAuth client ID is public by design —
@@ -174,6 +181,19 @@ jobs:
           TERRA_MAPBOX_TOKEN: ${{ vars.CIMABECCO_MAPBOX_ACCESS_TOKEN }}
         run: |
           node -e "require('node:fs').writeFileSync('dist/terra-forma-v1/config.js','window.CB_TERRA_MAPBOX_TOKEN='+JSON.stringify(process.env.TERRA_MAPBOX_TOKEN||'')+';\\n')"
+
+      - uses: actions/setup-python@v5
+        if: steps.gym_thumbs.outputs.enabled == 'true'
+        with:
+          python-version: '3.12'
+
+      - name: Genera le miniature Palestre nell’artefatto Pages
+        if: steps.gym_thumbs.outputs.enabled == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --only-binary=:all: Pillow==13.0.0
+          bash scripts/stage_gym_index_thumbs_pages_v1.sh dist
 
       - name: Check uncompressed Pages artifact budget
         run: node scripts/check_pages_artifact_budget.mjs dist
