@@ -182,5 +182,67 @@ try{
  assert.equal(await p.evaluate(()=>localStorage.getItem('cimabecco:insights:v1')),localAnalytics);
  assert(!p.url().includes('/community/tracce/'));
  assert.equal(await p.locator('.gpx-panel a[href*="/community/tracce/"]').count(),0);
+ // Exercise the new console link with synthetic sessions only, and use the real local SQL.
+ const queuedTitle='GPX privato per la console di prova';
+ const novel=moved.map(segment=>segment.map(([x,y])=>[x+0.2,y]));
+ const [queued]=await q('select * from public.cima_gpx_submit($1::jsonb,$2::jsonb)',
+   [JSON.stringify({...changes[0].p_metadata,title:queuedTitle}),JSON.stringify(novel)]);
+ assert.equal(queued.status,'pending');
+ await b.close();
+ async function consoleSession(who){
+  b=await chromium.launch({executablePath:await headless.executablePath(),args:[...headless.args,'--no-sandbox','--disable-webgl']});
+  const c=await b.newContext({viewport:{width:1440,height:900},serviceWorkers:'block'});
+  const reads=[];
+  const ticket=Buffer.from('{}').toString('base64url')+'.'+Buffer.from(JSON.stringify({sub:who,exp:expires_at})).toString('base64url')+'.qa';
+  const user={id:who,email:who+'@example.test',email_confirmed_at:'2026-01-01T00:00:00Z',app_metadata:{},user_metadata:{}};
+  await c.addInitScript(({ticket,expires_at,user})=>localStorage.setItem('sb-fixture-auth-token',
+    JSON.stringify({access_token:ticket,refresh_token:'synthetic',expires_at,user})),{ticket,expires_at,user});
+  await c.route('**/*',async r=>{
+    const url=new URL(r.request().url()), method=r.request().method();
+    if(url.origin===origin)return method==='GET'?r.continue():r.abort();
+    if(url.hostname!=='fixture.localhost')return r.abort();
+    const headers={'access-control-allow-origin':'*','access-control-allow-methods':'GET,POST,OPTIONS','access-control-allow-headers':'*'};
+    const reply=(status,json)=>r.fulfill({status,headers,json});
+    if(method==='OPTIONS')return r.fulfill({status:204,headers});
+    assert.equal(r.request().headers().authorization,'Bearer '+ticket);
+    if(url.pathname==='/auth/v1/user')return reply(200,user);
+    const name=url.pathname.split('/').pop();
+    if(!['cima_org_is_admin','cima_gpx_list_review_queue','cima_gpx_review_detail','cima_gpx_review'].includes(name)||method!=='POST')return reply(404,{});
+    reads.push(name);
+    await role(who);
+    try {
+      if(name==='cima_org_is_admin')return reply(200,(await q('select public.cima_org_is_admin() as value'))[0].value);
+      if(name==='cima_gpx_list_review_queue')return reply(200,await q('select * from public.cima_gpx_list_review_queue()'));
+      const args=r.request().postDataJSON();
+      if(name==='cima_gpx_review_detail')return reply(200,await q('select * from public.cima_gpx_review_detail($1)',[args.p_submission_id]));
+      return reply(200,await q('select * from public.cima_gpx_review($1,$2,$3)',[args.p_submission_id,args.p_decision,args.p_reason]));
+    }catch(error){return reply(error.code==='42501'?403:400,{code:error.code,message:error.message});}
+  });
+  const page=await c.newPage();page.setDefaultTimeout(12000);
+  await page.goto(origin+'/amministrazione/?vista=gpx',{waitUntil:'domcontentloaded'});
+  return {c,page,reads};
+ }
+ const denied=await consoleSession(owner);
+ await denied.page.getByText('Accesso riservato agli amministratori.').waitFor();
+ assert(denied.reads.length>0&&denied.reads.every(name=>name==='cima_org_is_admin'));
+ await b.close();
+ const moderation=await consoleSession(administrator);
+ const nav=moderation.page.getByRole('link',{name:'Tracce da controllare',exact:true});
+ await nav.waitFor();
+ assert.equal(await nav.getAttribute('aria-current'),'page');
+ const queuedButton=moderation.page.getByRole('button',{name:new RegExp(queuedTitle)});
+ await queuedButton.waitFor();
+ assert(!moderation.reads.includes('cima_gpx_review_detail'));
+ await queuedButton.click();
+ await moderation.page.getByRole('img',{name:'Schema della traccia, senza mappa di sfondo'}).waitFor();
+ await moderation.page.getByRole('button',{name:'Approva',exact:true}).click();
+ await moderation.page.getByLabel('Motivazione della decisione').fill('Controllo sintetico della console');
+ await moderation.page.getByRole('button',{name:'Conferma approvazione',exact:true}).click();
+ await moderation.page.getByText('Traccia approvata. Rimane privata.').waitFor();
+ assert.equal(await queuedButton.count(),0);
+ assert.equal(moderation.reads.filter(name=>name==='cima_gpx_review').length,1);
+ await role(owner);
+ assert.deepEqual(await q('select status,public_id from public.cima_gpx_list_my_submissions() where id=$1',[queued.id]),[{status:'approved',public_id:null}]);
+ console.log('PASS shared console denies the non-admin before reading the queue; approved privately with real fixture SQL.');
  console.log('PASS mobile import/withdraw/trim and owner history; new session opens an approved shared trace, foreign revoke denied, owner makes private, anonymous projection removed and approved receipt preserved after reload.');
 }finally{await b?.close();await db.close();}
