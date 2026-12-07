@@ -42,9 +42,9 @@
 .cbv1-profile__activity>button {width:44px;height:44px;cursor:pointer;border:0;
   background:#e9eee9;color:var(--cbv1-green);font-size:24px;}
 .cbv1-profile__activity>button[aria-pressed=true]{background:var(--cbv1-green);color:#fff;}
-.cbv1-profile__activity>a {display:grid;gap:5px;color:inherit;text-decoration:none;}
-.cbv1-profile__activity>a strong {font:850 clamp(18px,1.7vw,23px)/1.15 var(--cbv1-font-display);overflow-wrap:anywhere;}
-.cbv1-profile__activity>a small {font:500 13px/1.4 var(--cbv1-font-body);color:var(--cbv1-green-soft);}
+.cbv1-profile__activity>:is(a,.cbv1-profile__activity-info) {display:grid;gap:5px;color:inherit;text-decoration:none;}
+.cbv1-profile__activity>:is(a,.cbv1-profile__activity-info) strong {font:850 clamp(18px,1.7vw,23px)/1.15 var(--cbv1-font-display);overflow-wrap:anywhere;}
+.cbv1-profile__activity>:is(a,.cbv1-profile__activity-info) small {font:500 13px/1.4 var(--cbv1-font-body);color:var(--cbv1-green-soft);}
 .cbv1-profile__activity :is(a,button):focus-visible,.cbv1-profile__reset:focus-visible {
   outline:3px solid var(--cbv1-pink);outline-offset:3px;
 }
