@@ -16,7 +16,9 @@ export function localParts(route,x,y) {
   }
   return out;
 }
-export const samples={Cortina:[12.1357,46.5405],Grappa:[11.800,45.870],Courmayeur:[6.969,45.794],Ascoli:[13.577,42.853],Etna:[15.005,37.751],CrossZone:[12.986219,43.316065]};
+// Map-search test centres only; they are not documented trail starts or access points.
+export const coverageBatchDec07={"MontiLepini":[13.021,41.585],"MontiLattari":[14.5,40.65],"Sila":[16.491,39.341],"Supramonte":[9.48,40.215],"ValVaraita":[7.073,44.618]};
+export const samples={Cortina:[12.1357,46.5405],Grappa:[11.800,45.870],Courmayeur:[6.969,45.794],Ascoli:[13.577,42.853],Etna:[15.005,37.751],CrossZone:[12.986219,43.316065],...coverageBatchDec07};
 
 export function cellsAround(lng,lat) {
   const dy=.0451,dx=dy/Math.cos((lat+dy)*Math.PI/180);
