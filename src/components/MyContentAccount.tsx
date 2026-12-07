@@ -1,5 +1,6 @@
 import {useEffect,useState} from 'react';
 import {accountHref,useHash} from '../lib/accountRoute';
+import {accountNavigation, accountContentView, accountContentHref} from '../lib/accountNavigation';
 import {dossierManagementHref,DOSSIER_MANAGEMENT_ENABLED} from '../lib/editorialNavigation';
 import {readMyAssignments,type MyAssignmentsLoad,type MyAssignmentsPage} from '../lib/myContentAssignments';
 import {ClimbingContributionHistory} from './ClimbingContributionHistory';
@@ -7,23 +8,11 @@ import {EditorialWorkspaceShell} from './EditorialWorkspaceShell';
 import {SiteHeader} from './SiteChrome';
 
 const BASE=import.meta.env.BASE_URL;
-const ASSIGNMENTS='#account/assegnazioni';
-const CONTRIBUTIONS='#account/contributi';
+const ASSIGNMENTS=accountContentHref.assignments;
+const CONTRIBUTIONS=accountContentHref.contributions;
 
-export function myContentView(hash:string) {
-  return hash===ASSIGNMENTS?'assignments':hash===CONTRIBUTIONS?'contributions':'overview';
-}
-
-function myContentNavigation(hash:string) {
-  const links=[
-    [accountHref.routes,'Panoramica'],[ASSIGNMENTS,'Schede assegnate'],[CONTRIBUTIONS,'Proposte e contributi'],
-    [accountHref.saved('places'),'Luoghi salvati'],[accountHref.stats(),'Statistiche'],
-  ] as const;
-  return links.map(([href,label])=>({href,label,current:hash===href ||
-    (href===accountHref.routes&&hash==='#uploads') ||
-    (href===accountHref.saved('places')&&hash===accountHref.saved()) ||
-    (href===accountHref.stats()&&hash==='#account/stats/routes')}));
-}
+export const myContentView=accountContentView;
+const myContentNavigation=(hash:string)=>accountNavigation(hash);
 
 export function MyContentAccountNav({managementOnly=false}:{managementOnly?:boolean}={}){
   const links=myContentNavigation(useHash()).filter(({href})=>!managementOnly||href===ASSIGNMENTS||href===CONTRIBUTIONS);
