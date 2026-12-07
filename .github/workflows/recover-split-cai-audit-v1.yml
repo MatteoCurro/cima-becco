@@ -1,0 +1,48 @@
+name: CAI split snapshot recovery (staging only)
+on:
+  push:
+    branches: ['draft/cai-national-topology-audit-v1']
+    paths: ['data/osm2cai/audit/run-regional-recovery.json']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        section: [nord-ovest, nord-est, centro, sud, isole]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data/osm2cai/audit
+            scripts
+          persist-credentials: false
+      - run: |
+          python -m pip install --disable-pip-version-check osmium
+          python - <<'PY'
+          import json, gzip
+          from pathlib import Path
+          ids = sorted({int(k) for path in Path('data/osm2cai/audit').glob('signatures-*.json') for k in json.loads(path.read_text())})
+          assert len(ids) == 1077
+          with gzip.open('selection.json.gz','wt') as f: json.dump({'rows':[{'osm':i} for i in ids]},f)
+          PY
+      - run: |
+          file="$SECTION-261206.osm.pbf"
+          base="https://download.geofabrik.de/europe/italy/$SECTION"
+          curl -fsSL --retry 1 --max-time 40 "$base/$file.md5" -o source.md5
+          curl -fsSL --retry 1 --max-time 650 "$base/$file" -o "$file"
+          md5sum --status -c source.md5
+          python scripts/extract_cai_match_relations_v1.py selection.json.gz "$file" snapshot.jsonl.gz
+          node scripts/compare_cai_official_signatures_v1.mjs data/osm2cai/audit snapshot.jsonl.gz | tee compare-report.json
+        env:
+          SECTION: ${{ matrix.section }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cai-evidence-${{ matrix.section }}
+          path: |
+            snapshot.jsonl.gz
+            compare-report.json
+          retention-days: 1
