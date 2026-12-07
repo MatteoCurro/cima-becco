@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { useAuthUser } from '../lib/auth';
 import { COMMUNITY_ACCOUNTS_READY } from '../lib/communityAccess';
+import { GPX_WORKSPACE_ENABLED } from '../lib/gpxRelease';
 import { homeHref } from '../lib/navigation';
 import { isEditorialAdmin } from '../lib/editorialCms';
 import { AuthModal } from './AuthModal';
@@ -18,6 +19,9 @@ const editorEnabled = import.meta.env.VITE_EDITORIAL_ADMIN_ENABLED === 'true';
 
 const unifiedWorkspace = import.meta.env.VITE_EDITORIAL_ADMIN_WORKSPACE_ENABLED === 'true';
 
+const LazyGpxReview = GPX_WORKSPACE_ENABLED
+  ? lazy(()=>import('./EditorialGpxReview').then(module=>({default:module.EditorialGpxReview}))) : null;
+const gpxReviewHref=()=>editorialAdminHref()+'?vista=gpx';
 const LazyOverview=lazy(()=>import('./EditorialAdminOverview').then(module=>({default:module.EditorialAdminOverview})));
 const pages={
   overview:{title:'Panoramica',description:'Rivedi le richieste in attesa e lo stato delle schede che gestisci.'},
@@ -63,25 +67,30 @@ function AdminSession({accountId}:{accountId:string}) {
     : view === 'denied' ? 'Accesso riservato agli amministratori.'
     : 'Impossibile verificare i permessi. Nessun dato amministrativo è stato caricato.'}</p></AdminFrame>;
 
-  const mediaView=LazyMedia?readEditorialMediaView(window.location.search):null;
+  const params=new URLSearchParams(window.location.search);
+  const review=Boolean(LazyGpxReview&&params.getAll('vista').length===1&&params.get('vista')==='gpx');
+  const mediaView=!review&&LazyMedia?readEditorialMediaView(window.location.search):null;
   const media=mediaView!==null;
-  const overview=media?null:readAdminOverviewView(window.location.search);
-  const content = media && LazyMedia ? <Suspense fallback={<p role="status">Apertura libreria media…</p>}>
+  const overview=review||media?null:readAdminOverviewView(window.location.search);
+  const content = review && LazyGpxReview ? <Suspense fallback={<p role="status">Apertura revisione tracce…</p>}>
+    <LazyGpxReview accountId={accountId}/>
+  </Suspense> : media && LazyMedia ? <Suspense fallback={<p role="status">Apertura libreria media…</p>}>
     <LazyMedia workspaceNav={unifiedWorkspace} gymId={mediaView?.gymId}/>
   </Suspense> : overview ? <Suspense fallback={<p role="status">Apertura della console…</p>}>
     <LazyOverview key={overview} view={overview} accountId={accountId}/>
   </Suspense> : <OrganizationEditorialCms workspaceNav onSelectedName={setSelectedName}/>;
   // The console and private components stay behind the existing account check.
-  const title=media?'Libreria Media':overview?pages[overview].title:selectedName??'Contenuti dell’Atlante';
+  const title=review?'Tracce da controllare':media?'Libreria Media':overview?pages[overview].title:selectedName??'Contenuti dell’Atlante';
   return <EditorialAdminConsole home={homeHref()} title={title}
-    sectionTitle={!media&&!overview&&selectedName?'Contenuti':undefined}
-    description={overview?pages[overview].description:!media&&!selectedName?'Cerca una scheda e aprila per modificarla.':undefined}
+    sectionTitle={!review&&!media&&!overview&&selectedName?'Contenuti':undefined}
+    description={overview?pages[overview].description:!review&&!media&&!selectedName?'Cerca una scheda e aprila per modificarla.':undefined}
     returnLink={mediaView?.gymId?{href:editorialAdminHref({kind:'gym',atlasId:mediaView.gymId}),label:'Torna alla gestione della scheda'}:undefined}
     navigation={[
       {id:'overview',href:adminOverviewHref('overview'),label:'Panoramica',current:overview==='overview'},
       {id:'claims',href:adminOverviewHref('claims'),label:'Riscatti',current:overview==='claims'},
       {id:'assignments',href:adminOverviewHref('assignments'),label:'Incarichi',current:overview==='assignments'},
-      {id:'content',href:editorialAdminHref(),label:'Contenuti',current:!media&&!overview},
+      {id:'content',href:editorialAdminHref(),label:'Contenuti',current:!review&&!media&&!overview},
+      ...(LazyGpxReview?[{id:'gpx' as const,href:gpxReviewHref(),label:'Tracce da controllare',current:review}]:[]),
       ...(LazyMedia?[{id:'media' as const,href:editorialMediaHref(),label:'Libreria Media',current:media}]:[]),
     ]}>
     {content}

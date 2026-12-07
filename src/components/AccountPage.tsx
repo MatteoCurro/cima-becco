@@ -5,6 +5,7 @@ import { acceptSuggestedUsername, useAuthUser } from '../lib/auth';
 import { useMyRoutes } from '../lib/myRoutes';
 import { openImportHere } from '../lib/contribute';
 import { UploadIcon } from './icons';
+import { GPX_CONTRIBUTION_ENABLED } from './gpxContributionApi';
 import { AccountIdentity } from './AccountIdentity';
 import { AccountRoutes } from './AccountRoutes';
 import { AccountSaved } from './AccountSaved';
@@ -82,7 +83,7 @@ export function AccountPage() {
                   </section>
                 )}
                 {overview && <a className="ac-btn soft cb-personal-import" href="#import" onClick={openImportHere}>
-                  <UploadIcon size={18} /> Analizza GPX
+                  <UploadIcon size={18} /> {GPX_CONTRIBUTION_ENABLED?'Importa un GPX':'Analizza GPX'}
                 </a>}
                 {(overview || content==='contributions') && <ClimbingContributionHistory key={user.id} userId={user.id}/>}
                 {overview && user.isAdmin && <ClimbingModerationPanel enabled={true}/>}
