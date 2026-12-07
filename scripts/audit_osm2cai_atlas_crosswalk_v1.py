@@ -41,7 +41,8 @@ def is_generic(name):
 
 def title(properties):
     name,start,end=[plain(properties.get(k)) for k in ("name","from","to")]
-    code = plain(properties.get("ref_REI")) or plain(properties.get("ref"))
+    code = plain(properties.get("ref"))
+    code = code if code and re.fullmatch(REF,code,re.I) else None
     if name and not is_generic(name) and not re.match(r"SIM_",name,re.I):
         return name,"nome CAI"
     if all(v and LAND.search(v) and not is_generic(v) for v in (start,end)) and start.casefold()!=end.casefold():
@@ -96,7 +97,11 @@ def main():
         raw+=len(data["features"])
         size_stats=Counter()
         for f in data["features"]:
-            p=f.get("properties") or {}; ik,ok=osm_id(p.get("id")),osm_id(p.get("osm_id"))
+            p=f.get("properties") or {}; ik=osm_id(p.get("id")); primary=osm_id(p.get("relation_id")); secondary=osm_id(p.get("osm_id"))
+            if primary is not None and secondary is not None and primary!=secondary:
+                size_stats["conflicting_relation_ids"]+=1
+                continue
+            ok=primary or secondary
             geometry=(f.get("geometry") or {})
             if ik:
                 unique_internal.add(ik)
@@ -108,6 +113,7 @@ def main():
                 continue
             size_stats["with_identity_and_geometry"]+=1
             keep={k:p.get(k) for k in properties}
+            keep["osm_id"]=ok
             grouped[ok].append((keep,region_id))
         header=opt.regions/f"{region_id}.headers"
         raw_headers=header.read_text(errors="replace") if header.exists() else ""
