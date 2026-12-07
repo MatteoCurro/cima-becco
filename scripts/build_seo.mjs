@@ -420,7 +420,7 @@ const APP_ASSETS=[
 const MARK = '<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="25" fill="#143d2f"/><path d="M18 18 Q18 54 42 57 L51 31 L68 55 Q96 50 99 19" fill="none" stroke="#ff2677" stroke-width="13" stroke-linecap="square"/><path d="M30 66 L54 42 L78 62 L69 90 L39 90Z" fill="#e4ffbe"/><path d="M77 63 L108 73 L74 79Z" fill="#ff2677"/><circle cx="57" cy="65" r="3.7" fill="#143d2f"/></svg>';const pages = [];
 
 const SEO_ARROW='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-.16em"><path d="M5 19 19 5M8 5h11v11"/></svg>';
-function page({ path, title, description, image, jsonLd, body, noindex = false, seo }) {
+function page({ path, title, description, image, jsonLd, body, noindex = false, seo, staticOnly = false }) {
   path = path.replace(/^\/+|\/+$/g, '') + '/';
   const url = `${SITE}/${path}`;
   ({title,description}=buildPageMetadata({path,title,description,jsonLd,seo}));
@@ -448,7 +448,7 @@ ${noindex ? '<meta name="robots" content="noindex,follow">' : ''}
 <meta name="twitter:image" content="${escape(previewImage)}">
 <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
 ${SEO_STATIC_CSS_LINK}
-${APP_ASSETS}
+${staticOnly?'':APP_ASSETS}
 </head>
 <body>
 <div id="root">
@@ -1197,8 +1197,9 @@ for (const route of routes) {
 // Preserve old direct links without publishing unconfirmed network segments or a GPX here.
 for(const route of caiPublic?.archive??[]) {
   const name=route.name||'Tratto archiviato';
-  page({path:'route/'+route.slug+'/',noindex:true,title:name+' · Tratto archiviato | Cima Becco',
+  page({path:'route/'+route.slug+'/',noindex:true,staticOnly:true,title:name+' · Tratto archiviato | Cima Becco',
     description:'Questo tratto non compare nel catalogo escursionistico perché non ha ancora un riscontro nel catasto CAI.',
+    jsonLd:{'@context':'https://schema.org','@type':'WebPage',name},
     body:'<article class="cima-seo-trail"><div class="cima-seo-eyebrow">TRATTO ARCHIVIATO</div><h1>'+escape(name)+
       '</h1><p>Non compare nei Sentieri: il tratto non ha ancora un riscontro nel catasto CAI.</p><p><a class="cta" href="'+SITE+'/#routes">Esplora i Sentieri</a></p></article>'});
 }
