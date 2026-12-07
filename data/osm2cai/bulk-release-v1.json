@@ -61,6 +61,52 @@
           "count": 34
         }
       ]
+    },
+    {
+      "id": "002",
+      "count": 426,
+      "parts": [
+        {
+          "file": "new-routes-bulk-002-part-01.json.gz",
+          "sha256": "321f7cde409e9dfe76ef3c0e9c4bff0df61bc004c0ec97c6378b4fd3aa5711ef",
+          "count": 35
+        },
+        {
+          "file": "new-routes-bulk-002-part-02.json.gz",
+          "sha256": "9a5c19bcac9929fb67d14262b6e53660295362f22d6039a1f5d9a0654658cce6",
+          "count": 53
+        },
+        {
+          "file": "new-routes-bulk-002-part-03.json.gz",
+          "sha256": "e9f6a9d8021a1e679e7ca799c94eb2e8f06168858f2e965ac05c11fc23ee43c0",
+          "count": 56
+        },
+        {
+          "file": "new-routes-bulk-002-part-04.json.gz",
+          "sha256": "0d5691d505b80535cc67360e945468ae5b42756a76aef9fd59ec5caab6c8e29a",
+          "count": 61
+        },
+        {
+          "file": "new-routes-bulk-002-part-05.json.gz",
+          "sha256": "829a48011a3d2bf8a12e84f26a7f076b96ac324ede6752d818952c387872e9a8",
+          "count": 67
+        },
+        {
+          "file": "new-routes-bulk-002-part-06.json.gz",
+          "sha256": "2d74e40b9836f965381919de40e052535b6360eb66016e60f342c30c74321636",
+          "count": 76
+        },
+        {
+          "file": "new-routes-bulk-002-part-07.json.gz",
+          "sha256": "628b7dd51d9999780ddec92a03e3358a9b8dbeb08e8628ae05b72451ff4628db",
+          "count": 54
+        },
+        {
+          "file": "new-routes-bulk-002-part-08.json.gz",
+          "sha256": "cd33022259210e00b448eafaf8498dab500cd07d3f69d96033281d7974a6951d",
+          "count": 24
+        }
+      ]
     }
   ]
 }
