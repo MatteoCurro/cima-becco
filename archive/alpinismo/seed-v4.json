@@ -1,0 +1,2435 @@
+{
+  "version": 4,
+  "people": [
+    {
+      "name": "Jacques Balmat",
+      "first": 1786,
+      "last": 1786,
+      "qid": null
+    },
+    {
+      "name": "Michel-Gabriel Paccard",
+      "first": 1786,
+      "last": 1786,
+      "qid": null
+    },
+    {
+      "name": "Edward N. Buxton",
+      "first": 1861,
+      "last": 1865,
+      "qid": null
+    },
+    {
+      "name": "T. F. Buxton",
+      "first": 1861,
+      "last": 1861,
+      "qid": null
+    },
+    {
+      "name": "John J. Cowell",
+      "first": 1860,
+      "last": 1861,
+      "qid": null
+    },
+    {
+      "name": "Michel-Clément Payot",
+      "first": 1860,
+      "last": 1861,
+      "qid": null
+    },
+    {
+      "name": "Joseph Zumstein",
+      "first": 1820,
+      "last": 1820,
+      "qid": null
+    },
+    {
+      "name": "Joseph Vincent",
+      "first": 1820,
+      "last": 1820,
+      "qid": null
+    },
+    {
+      "name": "Johann Nikolaus Vincent",
+      "first": 1819,
+      "last": 1820,
+      "qid": null
+    },
+    {
+      "name": "Giovanni Gnifetti",
+      "first": 1842,
+      "last": 1842,
+      "qid": null
+    },
+    {
+      "name": "John Llewelyn Davies",
+      "first": 1858,
+      "last": 1862,
+      "qid": null
+    },
+    {
+      "name": "Johann Zumtaugwald",
+      "first": 1858,
+      "last": 1862,
+      "qid": null
+    },
+    {
+      "name": "Johann Kronig",
+      "first": 1858,
+      "last": 1862,
+      "qid": null
+    },
+    {
+      "name": "Hieronymous Brantschen",
+      "first": 1858,
+      "last": 1858,
+      "qid": null
+    },
+    {
+      "name": "John Tyndall",
+      "first": 1861,
+      "last": 1861,
+      "qid": null
+    },
+    {
+      "name": "Johann Joseph Bennen",
+      "first": 1859,
+      "last": 1861,
+      "qid": null
+    },
+    {
+      "name": "Ulrich Wenger",
+      "first": 1861,
+      "last": 1861,
+      "qid": null
+    },
+    {
+      "name": "J. W. Hayward",
+      "first": 1862,
+      "last": 1862,
+      "qid": null
+    },
+    {
+      "name": "Peter-Josef Summermatter",
+      "first": 1862,
+      "last": 1862,
+      "qid": null
+    },
+    {
+      "name": "G. B. Gugliermina",
+      "first": 1901,
+      "last": 1901,
+      "qid": null
+    },
+    {
+      "name": "G. F. Gugliermina",
+      "first": 1901,
+      "last": 1901,
+      "qid": null
+    },
+    {
+      "name": "Joseph Brocherel",
+      "first": 1901,
+      "last": 1901,
+      "qid": null
+    },
+    {
+      "name": "Henry S. King",
+      "first": 1878,
+      "last": 1885,
+      "qid": null
+    },
+    {
+      "name": "William E. Davidson",
+      "first": 1878,
+      "last": 1878,
+      "qid": null
+    },
+    {
+      "name": "Johann Jaun",
+      "first": 1876,
+      "last": 1878,
+      "qid": null
+    },
+    {
+      "name": "Johann von Bergen",
+      "first": 1878,
+      "last": 1878,
+      "qid": null
+    },
+    {
+      "name": "Florence Crauford Grove",
+      "first": 1863,
+      "last": 1865,
+      "qid": null
+    },
+    {
+      "name": "Melchior Anderegg",
+      "first": 1859,
+      "last": 1868,
+      "qid": "Q492620"
+    },
+    {
+      "name": "Thomas S. Kennedy",
+      "first": 1862,
+      "last": 1862,
+      "qid": null
+    },
+    {
+      "name": "William Wigram",
+      "first": 1862,
+      "last": 1862,
+      "qid": null
+    },
+    {
+      "name": "C. Wigram",
+      "first": 1862,
+      "last": 1862,
+      "qid": null
+    },
+    {
+      "name": "Jean-Baptiste Croz",
+      "first": 1862,
+      "last": 1862,
+      "qid": null
+    },
+    {
+      "name": "Ludwig von Welden",
+      "first": 1822,
+      "last": 1822,
+      "qid": null
+    },
+    {
+      "name": "Franz Andenmatten",
+      "first": 1858,
+      "last": 1858,
+      "qid": null
+    },
+    {
+      "name": "Baptiste Epiney",
+      "first": 1858,
+      "last": 1858,
+      "qid": null
+    },
+    {
+      "name": "Aloys Supersaxo",
+      "first": 1858,
+      "last": 1858,
+      "qid": null
+    },
+    {
+      "name": "Joseph Zimmermann",
+      "first": 1858,
+      "last": 1858,
+      "qid": null
+    },
+    {
+      "name": "Marco Maglionini",
+      "first": 1873,
+      "last": 1873,
+      "qid": null
+    },
+    {
+      "name": "Albert de Rothschild",
+      "first": 1873,
+      "last": 1873,
+      "qid": null
+    },
+    {
+      "name": "Eduard Cupelin",
+      "first": 1873,
+      "last": 1873,
+      "qid": null
+    },
+    {
+      "name": "Peter Knubel",
+      "first": 1873,
+      "last": 1873,
+      "qid": null
+    },
+    {
+      "name": "Nikolaus Knubel",
+      "first": 1873,
+      "last": 1873,
+      "qid": null
+    },
+    {
+      "name": "Jean-Marie Couttet",
+      "first": 1784,
+      "last": 1784,
+      "qid": null
+    },
+    {
+      "name": "François Cuidet",
+      "first": 1784,
+      "last": 1784,
+      "qid": null
+    },
+    {
+      "name": "Clinton Thomas Dent",
+      "first": 1870,
+      "last": 1870,
+      "qid": null
+    },
+    {
+      "name": "Alexander Burgener",
+      "first": 1870,
+      "last": 1879,
+      "qid": null
+    },
+    {
+      "name": "Franz Burgener",
+      "first": 1870,
+      "last": 1870,
+      "qid": null
+    },
+    {
+      "name": "Arnold Abbühl",
+      "first": 1812,
+      "last": 1812,
+      "qid": null
+    },
+    {
+      "name": "Joseph Bortis",
+      "first": 1811,
+      "last": 1812,
+      "qid": null
+    },
+    {
+      "name": "Alois Volker",
+      "first": 1811,
+      "last": 1812,
+      "qid": null
+    },
+    {
+      "name": "J-M Chabot",
+      "first": 1855,
+      "last": 1855,
+      "qid": null
+    },
+    {
+      "name": "P-J Mochet",
+      "first": 1855,
+      "last": 1855,
+      "qid": null
+    },
+    {
+      "name": "J-M Perrod",
+      "first": 1855,
+      "last": 1855,
+      "qid": null
+    },
+    {
+      "name": "James H. Ramsay",
+      "first": 1855,
+      "last": 1855,
+      "qid": null
+    },
+    {
+      "name": "Walter Bonatti",
+      "first": 1957,
+      "last": 1965,
+      "qid": null
+    },
+    {
+      "name": "Toni Gobbi",
+      "first": 1957,
+      "last": 1957,
+      "qid": null
+    },
+    {
+      "name": "Oscar Eckenstein",
+      "first": 1887,
+      "last": 1906,
+      "qid": null
+    },
+    {
+      "name": "Matthias Zurbriggen",
+      "first": 1887,
+      "last": 1887,
+      "qid": null
+    },
+    {
+      "name": "William Mathews",
+      "first": 1861,
+      "last": 1861,
+      "qid": null
+    },
+    {
+      "name": "F. W. Jacomb",
+      "first": 1861,
+      "last": 1861,
+      "qid": null
+    },
+    {
+      "name": "Michel Croz",
+      "first": 1861,
+      "last": 1865,
+      "qid": null
+    },
+    {
+      "name": "Leslie Stephen",
+      "first": 1859,
+      "last": 1864,
+      "qid": null
+    },
+    {
+      "name": "Jakob Anderegg",
+      "first": 1864,
+      "last": 1865,
+      "qid": null
+    },
+    {
+      "name": "R. B. Heathcote",
+      "first": 1869,
+      "last": 1869,
+      "qid": null
+    },
+    {
+      "name": "Franz Biner",
+      "first": 1865,
+      "last": 1869,
+      "qid": null
+    },
+    {
+      "name": "Peter Perren",
+      "first": 1860,
+      "last": 1869,
+      "qid": null
+    },
+    {
+      "name": "Peter Taugwalder",
+      "first": 1869,
+      "last": 1869,
+      "qid": null
+    },
+    {
+      "name": "Horace Walker",
+      "first": 1864,
+      "last": 1868,
+      "qid": null
+    },
+    {
+      "name": "J. Jaun",
+      "first": 1868,
+      "last": 1868,
+      "qid": null
+    },
+    {
+      "name": "J. Grange",
+      "first": 1868,
+      "last": 1868,
+      "qid": null
+    },
+    {
+      "name": "T. W. Hinchliff",
+      "first": 1860,
+      "last": 1860,
+      "qid": null
+    },
+    {
+      "name": "Robert Liveing",
+      "first": 1859,
+      "last": 1859,
+      "qid": null
+    },
+    {
+      "name": "Francis F. Tuckett",
+      "first": 1859,
+      "last": 1859,
+      "qid": null
+    },
+    {
+      "name": "Peter Bohren",
+      "first": 1858,
+      "last": 1859,
+      "qid": null
+    },
+    {
+      "name": "V. Tairraz",
+      "first": 1859,
+      "last": 1859,
+      "qid": null
+    },
+    {
+      "name": "Edmund J. Grenville",
+      "first": 1854,
+      "last": 1854,
+      "qid": null
+    },
+    {
+      "name": "Christopher Smyth",
+      "first": 1854,
+      "last": 1854,
+      "qid": null
+    },
+    {
+      "name": "Franz-Josef Andenmatten",
+      "first": 1854,
+      "last": 1856,
+      "qid": null
+    },
+    {
+      "name": "Ulrich Lauener",
+      "first": 1854,
+      "last": 1854,
+      "qid": null
+    },
+    {
+      "name": "Edward Whymper",
+      "first": 1864,
+      "last": 1865,
+      "qid": null
+    },
+    {
+      "name": "Christian Almer",
+      "first": 1857,
+      "last": 1885,
+      "qid": null
+    },
+    {
+      "name": "Johann Rudolf Meyer",
+      "first": 1811,
+      "last": 1811,
+      "qid": null
+    },
+    {
+      "name": "Hieronymus Meyer",
+      "first": 1811,
+      "last": 1811,
+      "qid": null
+    },
+    {
+      "name": "G. S. Barnes",
+      "first": 1884,
+      "last": 1884,
+      "qid": null
+    },
+    {
+      "name": "R. Chessyre-Walker",
+      "first": 1884,
+      "last": 1884,
+      "qid": null
+    },
+    {
+      "name": "Joseph Imboden",
+      "first": 1884,
+      "last": 1884,
+      "qid": null
+    },
+    {
+      "name": "J. M. Chanton",
+      "first": 1884,
+      "last": 1884,
+      "qid": null
+    },
+    {
+      "name": "Emile Rey",
+      "first": 1885,
+      "last": 1885,
+      "qid": null
+    },
+    {
+      "name": "Ambros Supersaxo",
+      "first": 1885,
+      "last": 1885,
+      "qid": null
+    },
+    {
+      "name": "Aloys Anthamatten",
+      "first": 1885,
+      "last": 1885,
+      "qid": null
+    },
+    {
+      "name": "Sigismund Porges",
+      "first": 1857,
+      "last": 1857,
+      "qid": null
+    },
+    {
+      "name": "Christian Kaufmann",
+      "first": 1857,
+      "last": 1857,
+      "qid": null
+    },
+    {
+      "name": "Ulrich Kaufmann",
+      "first": 1857,
+      "last": 1862,
+      "qid": null
+    },
+    {
+      "name": "Robert Fowler",
+      "first": 1865,
+      "last": 1865,
+      "qid": null
+    },
+    {
+      "name": "Michel Ducroz",
+      "first": 1865,
+      "last": 1865,
+      "qid": null
+    },
+    {
+      "name": "Michel Balmat",
+      "first": 1865,
+      "last": 1865,
+      "qid": null
+    },
+    {
+      "name": "Adolphus Warburton Moore",
+      "first": 1862,
+      "last": 1865,
+      "qid": null
+    },
+    {
+      "name": "Jules Jacot",
+      "first": 1864,
+      "last": 1864,
+      "qid": null
+    },
+    {
+      "name": "Josef-Marie Perren",
+      "first": 1864,
+      "last": 1864,
+      "qid": null
+    },
+    {
+      "name": "Peter Taugwalder padre",
+      "first": 1864,
+      "last": 1865,
+      "qid": null
+    },
+    {
+      "name": "Karl Blodig",
+      "first": 1906,
+      "last": 1906,
+      "qid": null
+    },
+    {
+      "name": "Alessio Brocherel",
+      "first": 1906,
+      "last": 1906,
+      "qid": null
+    },
+    {
+      "name": "W. Dundas",
+      "first": 1860,
+      "last": 1860,
+      "qid": null
+    },
+    {
+      "name": "Jean Tairraz",
+      "first": 1860,
+      "last": 1860,
+      "qid": null
+    },
+    {
+      "name": "R. J. S. Macdonald",
+      "first": 1865,
+      "last": 1865,
+      "qid": null
+    },
+    {
+      "name": "Michel Payot",
+      "first": 1865,
+      "last": 1865,
+      "qid": null
+    },
+    {
+      "name": "Jean-Pierre Cachat",
+      "first": 1865,
+      "last": 1865,
+      "qid": null
+    },
+    {
+      "name": "H. B. George",
+      "first": 1862,
+      "last": 1862,
+      "qid": null
+    },
+    {
+      "name": "Johann Coaz",
+      "first": 1850,
+      "last": 1850,
+      "qid": null
+    },
+    {
+      "name": "Jon Ragut Tscharner",
+      "first": 1850,
+      "last": 1850,
+      "qid": null
+    },
+    {
+      "name": "Lorenz Ragut Tscharner",
+      "first": 1850,
+      "last": 1850,
+      "qid": null
+    },
+    {
+      "name": "Pietro Giordani",
+      "first": 1801,
+      "last": 1801,
+      "qid": null
+    },
+    {
+      "name": "Edmund von Fellenberg",
+      "first": 1865,
+      "last": 1865,
+      "qid": null
+    },
+    {
+      "name": "Peter Michel",
+      "first": 1865,
+      "last": 1873,
+      "qid": null
+    },
+    {
+      "name": "Peter Egger",
+      "first": 1865,
+      "last": 1865,
+      "qid": null
+    },
+    {
+      "name": "Peter Inäbnit",
+      "first": 1865,
+      "last": 1865,
+      "qid": null
+    },
+    {
+      "name": "E. Fontaine",
+      "first": 1904,
+      "last": 1904,
+      "qid": null
+    },
+    {
+      "name": "Jean Ravanel",
+      "first": 1904,
+      "last": 1904,
+      "qid": null
+    },
+    {
+      "name": "Léon Tournier",
+      "first": 1904,
+      "last": 1904,
+      "qid": null
+    },
+    {
+      "name": "Albert F. Mummery",
+      "first": 1879,
+      "last": 1879,
+      "qid": null
+    },
+    {
+      "name": "William Penhall",
+      "first": 1879,
+      "last": 1879,
+      "qid": null
+    },
+    {
+      "name": "Ferdinand Imseng",
+      "first": 1879,
+      "last": 1879,
+      "qid": null
+    },
+    {
+      "name": "Edward L. Ames",
+      "first": 1856,
+      "last": 1856,
+      "qid": null
+    },
+    {
+      "name": "Johann Josef Imseng",
+      "first": 1856,
+      "last": 1856,
+      "qid": null
+    },
+    {
+      "name": "Eugen Guido Lammer",
+      "first": 1885,
+      "last": 1885,
+      "qid": null
+    },
+    {
+      "name": "August Lorria",
+      "first": 1885,
+      "last": 1885,
+      "qid": null
+    },
+    {
+      "name": "Martino Baretti",
+      "first": 1880,
+      "last": 1880,
+      "qid": null
+    },
+    {
+      "name": "Jean-Joseph Maquignaz",
+      "first": 1880,
+      "last": 1880,
+      "qid": null
+    },
+    {
+      "name": "Thomas Middlemore",
+      "first": 1876,
+      "last": 1876,
+      "qid": null
+    },
+    {
+      "name": "John Oakley Maund",
+      "first": 1876,
+      "last": 1876,
+      "qid": null
+    },
+    {
+      "name": "Henri Cordier",
+      "first": 1876,
+      "last": 1876,
+      "qid": null
+    },
+    {
+      "name": "Andreas Maurer",
+      "first": 1867,
+      "last": 1876,
+      "qid": null
+    },
+    {
+      "name": "Franz Schmid",
+      "first": 1931,
+      "last": 1931,
+      "qid": null
+    },
+    {
+      "name": "Toni Schmid",
+      "first": 1931,
+      "last": 1931,
+      "qid": null
+    },
+    {
+      "name": "Emilio Comici",
+      "first": 1927,
+      "last": 1940,
+      "qid": "Q1337465"
+    },
+    {
+      "name": "Giovanni Dimai",
+      "first": 1933,
+      "last": 1933,
+      "qid": null
+    },
+    {
+      "name": "Angelo Dimai",
+      "first": 1933,
+      "last": 1933,
+      "qid": null
+    },
+    {
+      "name": "Martin Meier",
+      "first": 1935,
+      "last": 1935,
+      "qid": null
+    },
+    {
+      "name": "Rudolf Peters",
+      "first": 1935,
+      "last": 1935,
+      "qid": null
+    },
+    {
+      "name": "Pierre Allain",
+      "first": 1935,
+      "last": 1935,
+      "qid": null
+    },
+    {
+      "name": "Raymond Leininger",
+      "first": 1935,
+      "last": 1935,
+      "qid": null
+    },
+    {
+      "name": "Riccardo Cassin",
+      "first": 1931,
+      "last": 1947,
+      "qid": null
+    },
+    {
+      "name": "Gino Esposito",
+      "first": 1937,
+      "last": 1938,
+      "qid": null
+    },
+    {
+      "name": "Vittorio Ratti",
+      "first": 1935,
+      "last": 1937,
+      "qid": null
+    },
+    {
+      "name": "Mario Molteni",
+      "first": 1937,
+      "last": 1937,
+      "qid": null
+    },
+    {
+      "name": "Giuseppe Valsecchi",
+      "first": 1937,
+      "last": 1937,
+      "qid": null
+    },
+    {
+      "name": "Andreas Heckmair",
+      "first": 1938,
+      "last": 1938,
+      "qid": null
+    },
+    {
+      "name": "Ludwig Vörg",
+      "first": 1938,
+      "last": 1938,
+      "qid": null
+    },
+    {
+      "name": "Fritz Kasparek",
+      "first": 1938,
+      "last": 1938,
+      "qid": null
+    },
+    {
+      "name": "Heinrich Harrer",
+      "first": 1938,
+      "last": 1938,
+      "qid": null
+    },
+    {
+      "name": "Charles Barrington",
+      "first": 1858,
+      "last": 1858,
+      "qid": null
+    },
+    {
+      "name": "C. E. Mathews",
+      "first": 1867,
+      "last": 1867,
+      "qid": null
+    },
+    {
+      "name": "F. Morshead",
+      "first": 1867,
+      "last": 1867,
+      "qid": null
+    },
+    {
+      "name": "William Auguste Coolidge",
+      "first": 1870,
+      "last": 1885,
+      "qid": null
+    },
+    {
+      "name": "Ulrich Almer",
+      "first": 1870,
+      "last": 1881,
+      "qid": "Q3547955"
+    },
+    {
+      "name": "Christian Roth",
+      "first": 1873,
+      "last": 1873,
+      "qid": null
+    },
+    {
+      "name": "Meta Brevoort",
+      "first": 1873,
+      "last": 1874,
+      "qid": null
+    },
+    {
+      "name": "Peter Bleuer",
+      "first": 1873,
+      "last": 1873,
+      "qid": null
+    },
+    {
+      "name": "B. George",
+      "first": 1875,
+      "last": 1875,
+      "qid": null
+    },
+    {
+      "name": "H. Mortimer",
+      "first": 1875,
+      "last": 1875,
+      "qid": null
+    },
+    {
+      "name": "G. Yeld",
+      "first": 1885,
+      "last": 1885,
+      "qid": null
+    },
+    {
+      "name": "S. Henry",
+      "first": 1885,
+      "last": 1885,
+      "qid": null
+    },
+    {
+      "name": "J. Jeantet",
+      "first": 1885,
+      "last": 1885,
+      "qid": null
+    },
+    {
+      "name": "Christian Gertsch",
+      "first": 1870,
+      "last": 1870,
+      "qid": null
+    },
+    {
+      "name": "Giordano Bruno Fabjan",
+      "first": 1927,
+      "last": 1934,
+      "qid": null
+    },
+    {
+      "name": "Mario Salvadori",
+      "first": 1930,
+      "last": 1930,
+      "qid": null
+    },
+    {
+      "name": "Giulio Benedetti",
+      "first": 1931,
+      "last": 1931,
+      "qid": null
+    },
+    {
+      "name": "Mary Varale",
+      "first": 1930,
+      "last": 1934,
+      "qid": null
+    },
+    {
+      "name": "Renato Zanutti",
+      "first": 1933,
+      "last": 1936,
+      "qid": null
+    },
+    {
+      "name": "Vittorio Cottafavi",
+      "first": 1934,
+      "last": 1934,
+      "qid": null
+    },
+    {
+      "name": "Gianfranco Pompei",
+      "first": 1934,
+      "last": 1934,
+      "qid": null
+    },
+    {
+      "name": "Sandro Del Torso",
+      "first": 1934,
+      "last": 1936,
+      "qid": null
+    },
+    {
+      "name": "Piero Mazzorana",
+      "first": 1936,
+      "last": 1936,
+      "qid": null
+    },
+    {
+      "name": "Severino Casara",
+      "first": 1940,
+      "last": 1940,
+      "qid": null
+    },
+    {
+      "name": "Paul Grohmann",
+      "first": 1869,
+      "last": 1869,
+      "qid": null
+    },
+    {
+      "name": "Franz Innerkofler",
+      "first": 1869,
+      "last": 1869,
+      "qid": null
+    },
+    {
+      "name": "Peter Salcher",
+      "first": 1869,
+      "last": 1869,
+      "qid": null
+    },
+    {
+      "name": "Eduard Pichl",
+      "first": 1918,
+      "last": 1918,
+      "qid": null
+    },
+    {
+      "name": "Rolf Waizer",
+      "first": 1918,
+      "last": 1918,
+      "qid": null
+    },
+    {
+      "name": "Angelo Dibona",
+      "first": 1908,
+      "last": 1944,
+      "qid": "Q535859"
+    },
+    {
+      "name": "Luigi Rizzi",
+      "first": 1911,
+      "last": 1911,
+      "qid": null
+    },
+    {
+      "name": "Dieter Hasse",
+      "first": 1959,
+      "last": 1959,
+      "qid": null
+    },
+    {
+      "name": "Sepp Schrott",
+      "first": 1959,
+      "last": 1959,
+      "qid": null
+    },
+    {
+      "name": "Reinhold Messner",
+      "first": 1969,
+      "last": 1969,
+      "qid": null
+    },
+    {
+      "name": "Sepp Mayerl",
+      "first": 1969,
+      "last": 1969,
+      "qid": null
+    },
+    {
+      "name": "Ludwig Moroder",
+      "first": 1960,
+      "last": 1960,
+      "qid": null
+    },
+    {
+      "name": "Vinzenz Malsiner",
+      "first": 1960,
+      "last": 1960,
+      "qid": null
+    },
+    {
+      "name": "Mario Dell’Oro",
+      "first": 1932,
+      "last": 1933,
+      "qid": null
+    },
+    {
+      "name": "Mario Spreafico",
+      "first": 1933,
+      "last": 1933,
+      "qid": null
+    },
+    {
+      "name": "Ugo Tizzoni",
+      "first": 1938,
+      "last": 1939,
+      "qid": null
+    },
+    {
+      "name": "Carlo Mauri",
+      "first": 1947,
+      "last": 1947,
+      "qid": null
+    },
+    {
+      "name": "Cosimo Zappelli",
+      "first": 1963,
+      "last": 1963,
+      "qid": null
+    },
+    {
+      "name": "Michel Vaucher",
+      "first": 1964,
+      "last": 1964,
+      "qid": null
+    },
+    {
+      "name": "Cesare Maestri",
+      "first": 1952,
+      "last": 1976,
+      "qid": null
+    },
+    {
+      "name": "Luciano Eccher",
+      "first": 1956,
+      "last": 1956,
+      "qid": null
+    },
+    {
+      "name": "Carlo Claus",
+      "first": 1965,
+      "last": 1965,
+      "qid": null
+    },
+    {
+      "name": "Tullio Celva",
+      "first": 1969,
+      "last": 1969,
+      "qid": null
+    },
+    {
+      "name": "Ezio Alimonta",
+      "first": 1969,
+      "last": 1976,
+      "qid": null
+    },
+    {
+      "name": "Bruna Bettoni",
+      "first": 1970,
+      "last": 1970,
+      "qid": null
+    },
+    {
+      "name": "Carlo Marchiodi",
+      "first": 1971,
+      "last": 1971,
+      "qid": null
+    },
+    {
+      "name": "Ugo Lorenzi",
+      "first": 1976,
+      "last": 1976,
+      "qid": null
+    },
+    {
+      "name": "Bruno Detassis",
+      "first": 1932,
+      "last": 1976,
+      "qid": null
+    },
+    {
+      "name": "Aldo Pedrotti",
+      "first": 1932,
+      "last": 1932,
+      "qid": null
+    },
+    {
+      "name": "Gino Corrà",
+      "first": 1932,
+      "last": 1932,
+      "qid": null
+    },
+    {
+      "name": "Nello Bianchini",
+      "first": 1932,
+      "last": 1932,
+      "qid": null
+    },
+    {
+      "name": "Nello Mantovani",
+      "first": 1933,
+      "last": 1933,
+      "qid": null
+    },
+    {
+      "name": "Ettore Castiglioni",
+      "first": 1934,
+      "last": 1937,
+      "qid": null
+    },
+    {
+      "name": "Ulisse Battistata",
+      "first": 1934,
+      "last": 1934,
+      "qid": null
+    },
+    {
+      "name": "Enrico Giordani",
+      "first": 1934,
+      "last": 1936,
+      "qid": null
+    },
+    {
+      "name": "Rizieri Costazza",
+      "first": 1935,
+      "last": 1938,
+      "qid": null
+    },
+    {
+      "name": "Marino Stenico",
+      "first": 1935,
+      "last": 1952,
+      "qid": null
+    },
+    {
+      "name": "Giorgio Graffer",
+      "first": 1937,
+      "last": 1937,
+      "qid": null
+    },
+    {
+      "name": "Marco Franceschini",
+      "first": 1947,
+      "last": 1947,
+      "qid": null
+    },
+    {
+      "name": "Carlo Sebastiani",
+      "first": 1947,
+      "last": 1947,
+      "qid": null
+    },
+    {
+      "name": "Serafino Serafini",
+      "first": 1949,
+      "last": 1949,
+      "qid": null
+    },
+    {
+      "name": "Catullo Detassis",
+      "first": 1952,
+      "last": 1976,
+      "qid": null
+    },
+    {
+      "name": "Giordano Detassis",
+      "first": 1962,
+      "last": 1962,
+      "qid": null
+    },
+    {
+      "name": "Claudio Detassis",
+      "first": 1976,
+      "last": 1976,
+      "qid": null
+    },
+    {
+      "name": "Peter Taugwalder figlio",
+      "first": 1865,
+      "last": 1865,
+      "qid": null
+    },
+    {
+      "name": "Francis Douglas",
+      "first": 1865,
+      "last": 1865,
+      "qid": null
+    },
+    {
+      "name": "Douglas Robert Hadow",
+      "first": 1865,
+      "last": 1865,
+      "qid": null
+    },
+    {
+      "name": "Charles Hudson",
+      "first": 1865,
+      "last": 1865,
+      "qid": null
+    },
+    {
+      "name": "Pino Comi",
+      "first": 1932,
+      "last": 1932,
+      "qid": null
+    },
+    {
+      "name": "Aldo Bonacossa",
+      "first": 1933,
+      "last": 1934,
+      "qid": null
+    },
+    {
+      "name": "Alvise Andrich",
+      "first": 1934,
+      "last": 1934,
+      "qid": null
+    },
+    {
+      "name": "Furio Bianchet",
+      "first": 1934,
+      "last": 1934,
+      "qid": null
+    },
+    {
+      "name": "Raffaele Carlesso",
+      "first": 1929,
+      "last": 1961,
+      "qid": null
+    },
+    {
+      "name": "T. Casetta",
+      "first": 1933,
+      "last": 1935,
+      "qid": null
+    },
+    {
+      "name": "A. Colbertaldo",
+      "first": 1933,
+      "last": 1933,
+      "qid": null
+    },
+    {
+      "name": "M. Menti",
+      "first": 1933,
+      "last": 1936,
+      "qid": null
+    },
+    {
+      "name": "B. Sandri",
+      "first": 1934,
+      "last": 1934,
+      "qid": null
+    },
+    {
+      "name": "Gino Soldà",
+      "first": 1928,
+      "last": 1959,
+      "qid": "Q3764736"
+    },
+    {
+      "name": "Aldo Soldà",
+      "first": 1928,
+      "last": 1928,
+      "qid": null
+    },
+    {
+      "name": "Franco Bertoldi",
+      "first": 1928,
+      "last": 1936,
+      "qid": null
+    },
+    {
+      "name": "Maria Luisa Orsini",
+      "first": 1933,
+      "last": 1933,
+      "qid": null
+    },
+    {
+      "name": "Giuseppe Pirovano",
+      "first": 1934,
+      "last": 1934,
+      "qid": null
+    },
+    {
+      "name": "Umberto Conforto",
+      "first": 1936,
+      "last": 1936,
+      "qid": null
+    },
+    {
+      "name": "Italo Soldà",
+      "first": 1937,
+      "last": 1937,
+      "qid": null
+    },
+    {
+      "name": "Guido Pagani",
+      "first": 1947,
+      "last": 1947,
+      "qid": null
+    },
+    {
+      "name": "Hans Kraus",
+      "first": 1959,
+      "last": 1959,
+      "qid": null
+    },
+    {
+      "name": "Batista Vinatzer",
+      "first": 1931,
+      "last": 1936,
+      "qid": null
+    },
+    {
+      "name": "Vinzenz Peristi",
+      "first": 1931,
+      "last": 1935,
+      "qid": null
+    },
+    {
+      "name": "Giuani Rifesser",
+      "first": 1932,
+      "last": 1932,
+      "qid": null
+    },
+    {
+      "name": "Luis Rifesser",
+      "first": 1933,
+      "last": 1934,
+      "qid": null
+    },
+    {
+      "name": "Luis Piazza",
+      "first": 1934,
+      "last": 1934,
+      "qid": null
+    },
+    {
+      "name": "Ruggero Bonatta",
+      "first": 1936,
+      "last": 1936,
+      "qid": null
+    },
+    {
+      "name": "Gabriele Boccalatte",
+      "first": 1929,
+      "last": 1938,
+      "qid": null
+    },
+    {
+      "name": "Renato Chabod",
+      "first": 1929,
+      "last": 1935,
+      "qid": null
+    },
+    {
+      "name": "Luigi Bon",
+      "first": 1930,
+      "last": 1930,
+      "qid": null
+    },
+    {
+      "name": "Piero Ghiglione",
+      "first": 1930,
+      "last": 1933,
+      "qid": null
+    },
+    {
+      "name": "Ninì Pietrasanta",
+      "first": 1929,
+      "last": 1936,
+      "qid": null
+    },
+    {
+      "name": "Piero Zanetti",
+      "first": 1931,
+      "last": 1933,
+      "qid": null
+    },
+    {
+      "name": "Mario Piolti",
+      "first": 1933,
+      "last": 1933,
+      "qid": null
+    },
+    {
+      "name": "Lino Binel",
+      "first": 1929,
+      "last": 1929,
+      "qid": null
+    },
+    {
+      "name": "Amilcar Crétier",
+      "first": 1929,
+      "last": 1929,
+      "qid": null
+    },
+    {
+      "name": "Guido Antoldi",
+      "first": 1930,
+      "last": 1930,
+      "qid": null
+    },
+    {
+      "name": "Matteo Gallo",
+      "first": 1930,
+      "last": 1930,
+      "qid": null
+    },
+    {
+      "name": "Guido De Rege",
+      "first": 1931,
+      "last": 1931,
+      "qid": null
+    },
+    {
+      "name": "Aimé Grivel",
+      "first": 1933,
+      "last": 1933,
+      "qid": null
+    },
+    {
+      "name": "Giusto Gervasutti",
+      "first": 1933,
+      "last": 1946,
+      "qid": null
+    },
+    {
+      "name": "Alfredo Corti",
+      "first": 1933,
+      "last": 1933,
+      "qid": null
+    },
+    {
+      "name": "Lucien Devies",
+      "first": 1934,
+      "last": 1936,
+      "qid": null
+    },
+    {
+      "name": "Carlo Negri",
+      "first": 1934,
+      "last": 1934,
+      "qid": null
+    },
+    {
+      "name": "Paolo Bollini della Predosa",
+      "first": 1940,
+      "last": 1940,
+      "qid": null
+    },
+    {
+      "name": "Giuseppe Gagliardone",
+      "first": 1942,
+      "last": 1946,
+      "qid": null
+    },
+    {
+      "name": "Gigi Panei",
+      "first": 1944,
+      "last": 1944,
+      "qid": null
+    },
+    {
+      "name": "Carlo Arnoldi",
+      "first": 1946,
+      "last": 1946,
+      "qid": null
+    },
+    {
+      "name": "Tita Piaz",
+      "first": 1897,
+      "last": 1935,
+      "qid": null
+    },
+    {
+      "name": "Hans Dülfer",
+      "first": 1912,
+      "last": 1912,
+      "qid": null
+    },
+    {
+      "name": "Fosco Maraini",
+      "first": 1935,
+      "last": 1935,
+      "qid": null
+    },
+    {
+      "name": "Giuseppe Chiara",
+      "first": 1929,
+      "last": 1929,
+      "qid": null
+    },
+    {
+      "name": "Paul Preuss",
+      "first": null,
+      "last": null,
+      "qid": null
+    }
+  ],
+  "peaks": [
+    {
+      "name": "Monte Bianco",
+      "qid": "Q583"
+    },
+    {
+      "name": "Nordend",
+      "qid": null
+    },
+    {
+      "name": "Punta Zumstein",
+      "qid": null
+    },
+    {
+      "name": "Punta Gnifetti",
+      "qid": null
+    },
+    {
+      "name": "Dom",
+      "qid": null
+    },
+    {
+      "name": "Weisshorn",
+      "qid": null
+    },
+    {
+      "name": "Täschhorn",
+      "qid": null
+    },
+    {
+      "name": "Picco Luigi Amedeo",
+      "qid": null
+    },
+    {
+      "name": "Mont Maudit",
+      "qid": null
+    },
+    {
+      "name": "Punta Parrot",
+      "qid": null
+    },
+    {
+      "name": "Dent Blanche",
+      "qid": null
+    },
+    {
+      "name": "Ludwigshöhe",
+      "qid": null
+    },
+    {
+      "name": "Nadelhorn",
+      "qid": null
+    },
+    {
+      "name": "Corno Nero",
+      "qid": null
+    },
+    {
+      "name": "Dôme du Goûter",
+      "qid": null
+    },
+    {
+      "name": "Lenzspitze",
+      "qid": null
+    },
+    {
+      "name": "Finsteraarhorn",
+      "qid": null
+    },
+    {
+      "name": "Mont Blanc du Tacul",
+      "qid": null
+    },
+    {
+      "name": "Grand Pilier d’Angle",
+      "qid": null
+    },
+    {
+      "name": "Stecknadelhorn",
+      "qid": null
+    },
+    {
+      "name": "Castore",
+      "qid": null
+    },
+    {
+      "name": "Zinalrothorn",
+      "qid": null
+    },
+    {
+      "name": "Hohberghorn",
+      "qid": null
+    },
+    {
+      "name": "Piramide Vincent",
+      "qid": null
+    },
+    {
+      "name": "Grandes Jorasses – Punta Walker",
+      "qid": null
+    },
+    {
+      "name": "Alphubel",
+      "qid": null
+    },
+    {
+      "name": "Rimpfischhorn",
+      "qid": null
+    },
+    {
+      "name": "Aletschhorn",
+      "qid": null
+    },
+    {
+      "name": "Strahlhorn",
+      "qid": null
+    },
+    {
+      "name": "Grandes Jorasses – Punta Whymper",
+      "qid": null
+    },
+    {
+      "name": "Dent d’Hérens",
+      "qid": null
+    },
+    {
+      "name": "Jungfrau",
+      "qid": null
+    },
+    {
+      "name": "Bishorn",
+      "qid": null
+    },
+    {
+      "name": "Aiguille Verte",
+      "qid": null
+    },
+    {
+      "name": "Aiguille Blanche de Peuterey",
+      "qid": null
+    },
+    {
+      "name": "Mönch",
+      "qid": null
+    },
+    {
+      "name": "Grande Rocheuse",
+      "qid": null
+    },
+    {
+      "name": "Barre des Écrins",
+      "qid": null
+    },
+    {
+      "name": "Polluce",
+      "qid": null
+    },
+    {
+      "name": "Mont Brouillard",
+      "qid": null
+    },
+    {
+      "name": "Ober Gabelhorn",
+      "qid": null
+    },
+    {
+      "name": "Gran Paradiso",
+      "qid": null
+    },
+    {
+      "name": "Aiguille de Bionnassay",
+      "qid": null
+    },
+    {
+      "name": "Gross Fiescherhorn",
+      "qid": null
+    },
+    {
+      "name": "Piz Bernina",
+      "qid": null
+    },
+    {
+      "name": "Punta Giordani",
+      "qid": null
+    },
+    {
+      "name": "Grünhorn",
+      "qid": null
+    },
+    {
+      "name": "Aiguille du Jardin",
+      "qid": null
+    },
+    {
+      "name": "Dürrenhorn",
+      "qid": null
+    },
+    {
+      "name": "Allalinhorn",
+      "qid": null
+    },
+    {
+      "name": "Hinter Fiescherhorn",
+      "qid": null
+    },
+    {
+      "name": "Punta Baretti",
+      "qid": null
+    },
+    {
+      "name": "Lagginhorn",
+      "qid": null
+    },
+    {
+      "name": "Les Droites",
+      "qid": null
+    },
+    {
+      "name": "Cervino",
+      "qid": null
+    },
+    {
+      "name": "Cima Grande di Lavaredo",
+      "qid": null
+    },
+    {
+      "name": "Grandes Jorasses – Punta Croz",
+      "qid": null
+    },
+    {
+      "name": "Petit Dru",
+      "qid": null
+    },
+    {
+      "name": "Pizzo Badile",
+      "qid": null
+    },
+    {
+      "name": "Eiger",
+      "qid": null
+    },
+    {
+      "name": "Grand Cornier",
+      "qid": null
+    },
+    {
+      "name": "Jägerhorn",
+      "qid": null
+    },
+    {
+      "name": "Ailefroide",
+      "qid": null
+    },
+    {
+      "name": "Montagne des Agneaux",
+      "qid": null
+    },
+    {
+      "name": "Grande Ruine",
+      "qid": null
+    },
+    {
+      "name": "Monte Turia",
+      "qid": null
+    },
+    {
+      "name": "Roche de la Muzelle",
+      "qid": null
+    },
+    {
+      "name": "Nesthorn",
+      "qid": null
+    },
+    {
+      "name": "Aiguille des Arias",
+      "qid": null
+    },
+    {
+      "name": "Pic Coolidge",
+      "qid": null
+    },
+    {
+      "name": "Les Bans",
+      "qid": null
+    },
+    {
+      "name": "Aiguille de Chambeyron",
+      "qid": null
+    },
+    {
+      "name": "Monte Matto",
+      "qid": null
+    },
+    {
+      "name": "Monte Argentera",
+      "qid": null
+    },
+    {
+      "name": "Punta Gastaldi",
+      "qid": null
+    },
+    {
+      "name": "Testa della Tribolazione",
+      "qid": null
+    },
+    {
+      "name": "Monte Pelvoux",
+      "qid": null
+    },
+    {
+      "name": "Monviso",
+      "qid": null
+    },
+    {
+      "name": "Torre Innominata",
+      "qid": null
+    },
+    {
+      "name": "Cima di Riofreddo",
+      "qid": null
+    },
+    {
+      "name": "Monte Cimone del Montasio",
+      "qid": null
+    },
+    {
+      "name": "Tre Sorelle del Sorapis",
+      "qid": null
+    },
+    {
+      "name": "Dito di Dio",
+      "qid": null
+    },
+    {
+      "name": "Torre del Diavolo",
+      "qid": null
+    },
+    {
+      "name": "Monte Civetta",
+      "qid": "Q1094438"
+    },
+    {
+      "name": "Spiz di Lagunaz",
+      "qid": null
+    },
+    {
+      "name": "Cima Piccola di Lavaredo",
+      "qid": null
+    },
+    {
+      "name": "Punta Frida",
+      "qid": null
+    },
+    {
+      "name": "Torre Piccola di Falzarego",
+      "qid": null
+    },
+    {
+      "name": "Torre Comici",
+      "qid": null
+    },
+    {
+      "name": "Salame del Sassolungo",
+      "qid": null
+    },
+    {
+      "name": "Sassolungo",
+      "qid": null
+    },
+    {
+      "name": "Torre Innerkofler",
+      "qid": null
+    },
+    {
+      "name": "Dente del Sassolungo",
+      "qid": null
+    },
+    {
+      "name": "Zuccone dei Campelli",
+      "qid": null
+    },
+    {
+      "name": "Cima Ovest di Lavaredo",
+      "qid": null
+    },
+    {
+      "name": "Aiguille de Leschaux",
+      "qid": null
+    },
+    {
+      "name": "Croz dell’Altissimo",
+      "qid": null
+    },
+    {
+      "name": "Marmolada",
+      "qid": null
+    },
+    {
+      "name": "Crozzon di Brenta",
+      "qid": null
+    },
+    {
+      "name": "Brenta Alta",
+      "qid": null
+    },
+    {
+      "name": "Castel Alto dei Massodi",
+      "qid": null
+    },
+    {
+      "name": "Spallone del Croz dell’Altissimo",
+      "qid": null
+    },
+    {
+      "name": "Corna Rossa",
+      "qid": null
+    },
+    {
+      "name": "Campanile Basso",
+      "qid": null
+    },
+    {
+      "name": "Punta Massari",
+      "qid": null
+    },
+    {
+      "name": "VI Torrione della Corna Rossa",
+      "qid": null
+    },
+    {
+      "name": "Spallone del Campanile Basso",
+      "qid": null
+    },
+    {
+      "name": "Castello di Vallesinella",
+      "qid": null
+    },
+    {
+      "name": "Torre Bepi Loss",
+      "qid": null
+    },
+    {
+      "name": "Torre Lancieri della Corna Rossa",
+      "qid": null
+    },
+    {
+      "name": "Cima Tosa",
+      "qid": null
+    },
+    {
+      "name": "Cima del Grostè",
+      "qid": null
+    },
+    {
+      "name": "Paganella",
+      "qid": null
+    },
+    {
+      "name": "Pala del Rifugio",
+      "qid": null
+    },
+    {
+      "name": "Sass Maor",
+      "qid": null
+    },
+    {
+      "name": "Spiz della Lastia",
+      "qid": null
+    },
+    {
+      "name": "Monte Casale",
+      "qid": null
+    },
+    {
+      "name": "Piccolo Dain",
+      "qid": null
+    },
+    {
+      "name": "Cima Brenta",
+      "qid": null
+    },
+    {
+      "name": "Punta Occidentale di Campiglio",
+      "qid": null
+    },
+    {
+      "name": "Guglia Angelina",
+      "qid": null
+    },
+    {
+      "name": "Il Fungo (Grignetta)",
+      "qid": null
+    },
+    {
+      "name": "Torre Costanza",
+      "qid": null
+    },
+    {
+      "name": "Monte Conco",
+      "qid": null
+    },
+    {
+      "name": "Cimon della Pala",
+      "qid": null
+    },
+    {
+      "name": "Torre Grande di Averau",
+      "qid": null
+    },
+    {
+      "name": "Corno del Nibbio",
+      "qid": null
+    },
+    {
+      "name": "Cima Tre Scarperi",
+      "qid": null
+    },
+    {
+      "name": "Duranno",
+      "qid": null
+    },
+    {
+      "name": "Soglio d’Uderle",
+      "qid": null
+    },
+    {
+      "name": "Sengio della Sisilla",
+      "qid": null
+    },
+    {
+      "name": "Soglio Rosso",
+      "qid": null
+    },
+    {
+      "name": "Torre Trieste",
+      "qid": null
+    },
+    {
+      "name": "Baffelan",
+      "qid": null
+    },
+    {
+      "name": "Torre di Valgrande",
+      "qid": null
+    },
+    {
+      "name": "Campanile di Val Montanaia",
+      "qid": null
+    },
+    {
+      "name": "Guglia Negrin",
+      "qid": null
+    },
+    {
+      "name": "Punta Sibele",
+      "qid": null
+    },
+    {
+      "name": "Ortles",
+      "qid": null
+    },
+    {
+      "name": "Campanile Wessely",
+      "qid": null
+    },
+    {
+      "name": "Punta Penia",
+      "qid": null
+    },
+    {
+      "name": "Torre di Babele",
+      "qid": null
+    },
+    {
+      "name": "Piz Ciavazes",
+      "qid": null
+    },
+    {
+      "name": "Pala delle Masenade",
+      "qid": null
+    },
+    {
+      "name": "Roda di Vaèl",
+      "qid": null
+    },
+    {
+      "name": "Sass Pordoi",
+      "qid": null
+    },
+    {
+      "name": "Cima Una",
+      "qid": null
+    },
+    {
+      "name": "Cima Sud della Croda dei Toni",
+      "qid": null
+    },
+    {
+      "name": "Monte Popera",
+      "qid": null
+    },
+    {
+      "name": "Cima Popera",
+      "qid": null
+    },
+    {
+      "name": "Croda Rossa di Sesto",
+      "qid": null
+    },
+    {
+      "name": "Lalidererwand",
+      "qid": null
+    },
+    {
+      "name": "La Meije",
+      "qid": null
+    },
+    {
+      "name": "Aiguille Dibona",
+      "qid": null
+    },
+    {
+      "name": "Dôme de Neige",
+      "qid": null
+    },
+    {
+      "name": "Dent du Requin",
+      "qid": null
+    },
+    {
+      "name": "Aiguille du Plan",
+      "qid": null
+    },
+    {
+      "name": "Torre Leo",
+      "qid": null
+    },
+    {
+      "name": "Tofana di Rozes",
+      "qid": null
+    },
+    {
+      "name": "Punta di Michele",
+      "qid": null
+    },
+    {
+      "name": "Steviola",
+      "qid": null
+    },
+    {
+      "name": "Furchetta",
+      "qid": null
+    },
+    {
+      "name": "Sas dla Luesa",
+      "qid": null
+    },
+    {
+      "name": "Sass Fosch",
+      "qid": null
+    },
+    {
+      "name": "Stevia",
+      "qid": null
+    },
+    {
+      "name": "Sas de Mesdì",
+      "qid": null
+    },
+    {
+      "name": "Terza Torre del Sella",
+      "qid": null
+    },
+    {
+      "name": "Torre Stabeler",
+      "qid": null
+    },
+    {
+      "name": "Catinaccio",
+      "qid": null
+    },
+    {
+      "name": "Cima Mugoni",
+      "qid": null
+    },
+    {
+      "name": "Punta Rocca",
+      "qid": null
+    },
+    {
+      "name": "Petit Capucin",
+      "qid": null
+    },
+    {
+      "name": "Trident du Mont Blanc du Tacul",
+      "qid": null
+    },
+    {
+      "name": "Pointe Ninì",
+      "qid": null
+    },
+    {
+      "name": "Aiguille des Glaciers",
+      "qid": null
+    },
+    {
+      "name": "Aiguille de la Brenva",
+      "qid": null
+    },
+    {
+      "name": "Punta Bich dell’Aiguille Noire de Peutérey",
+      "qid": null
+    },
+    {
+      "name": "Aiguille Blanche de Peutérey",
+      "qid": null
+    },
+    {
+      "name": "Monte Greuvetta",
+      "qid": null
+    },
+    {
+      "name": "Tour des Jorasses",
+      "qid": null
+    },
+    {
+      "name": "Tour Ronde",
+      "qid": null
+    },
+    {
+      "name": "Pic Adolphe",
+      "qid": null
+    },
+    {
+      "name": "Cima di Valbona",
+      "qid": null
+    },
+    {
+      "name": "Aiguille Noire de Peutérey",
+      "qid": null
+    },
+    {
+      "name": "Torre Re Alberto",
+      "qid": null
+    },
+    {
+      "name": "Pic d’Olan",
+      "qid": null
+    },
+    {
+      "name": "Punta Allievi",
+      "qid": null
+    },
+    {
+      "name": "Pic Gaspard",
+      "qid": null
+    },
+    {
+      "name": "Ailefroide Occidentale",
+      "qid": null
+    },
+    {
+      "name": "Punta Gugliermina",
+      "qid": null
+    },
+    {
+      "name": "Grandes Jorasses",
+      "qid": null
+    },
+    {
+      "name": "Torre Winkler",
+      "qid": null
+    },
+    {
+      "name": "Punta Emma",
+      "qid": null
+    },
+    {
+      "name": "Campanile Toro",
+      "qid": null
+    },
+    {
+      "name": "Totenkirchl",
+      "qid": null
+    },
+    {
+      "name": "Schenon",
+      "qid": null
+    },
+    {
+      "name": "Thurwieserspitze",
+      "qid": null
+    },
+    {
+      "name": "Lyskamm Orientale",
+      "qid": null
+    }
+  ]
+}
