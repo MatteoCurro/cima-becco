@@ -86,7 +86,7 @@ function NationalCaiDirectory() {
     return ()=>{active=false;};
   },[]);
   return <section aria-label="Catalogo nazionale dei sentieri CAI">
-    {count!==null&&<p className="cbv1-rail__source"><strong>{count.toLocaleString('it-IT')} sentieri CAI nel catalogo nazionale</strong>. La mappa mostra i risultati della zona consultata.</p>}
+    {count!==null&&<p className="cbv1-cai-directory__count"><strong>{count.toLocaleString('it-IT')} sentieri CAI nel catalogo nazionale</strong>. La mappa mostra i risultati della zona consultata.</p>}
     <PublishedTrailBatch kind="cai"/>
   </section>;
 }
