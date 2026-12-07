@@ -32,9 +32,8 @@ export function EditorialRevisionHistory({ target, entry, revisions, dirty, pend
       {dirty ? <p>Salva o scarta le modifiche locali prima di ripristinare.</p> : <form onSubmit={event => {
         event.preventDefault();
         if (!confirmed || pending || !diff.length) return;
-        void onRestore(chosen, confirmed).then(saved => {
-          if (saved) { setChosen(null); setConfirmed(false); }
-        });
+        // A successful restore changes the entry ID; the parent remounts this view.
+        void onRestore(chosen, confirmed);
       }}>
         <label><span><input type="checkbox" required checked={confirmed} disabled={pending}
           onChange={event => setConfirmed(event.target.checked)} /> Confermo. Il ripristino crea una nuova revisione, senza cancellare la cronologia.</span></label>

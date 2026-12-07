@@ -192,7 +192,7 @@ Accettazione: apertura della console come anonimo e come admin autorizzato, Pano
 
 ## CMS editoriale — iterazione 2/4
 
-- Modello e gateway server: `src/lib/editorialCms.ts` (definizioni, adapter, RPC e controllo revisione attesa). I nuovi tipi/campi vengono esposti solo con un contratto backend e una proiezione pubblica verificati.
+- Modello e gateway server: `src/lib/editorialCms.ts` (definizioni, adapter, RPC e controllo revisione attesa). I nuovi tipi/campi vengono esposti solo con un contratto backend e una proiezione pubblica verificati. La configurazione dei pannelli (contenuto, cronologia, proposte, foto e incarichi) vive nello stesso registro adapter, senza menu o permessi paralleli.
 - Controller: `src/lib/useEditorialRevision.ts`, una sola bozza per scheda, cronologia, stato di caricamento, salvataggio/ripristino, scarto locale e lock condiviso con adozione/pubblicazione. Una risposta incerta non cancella la bozza. Nessun permesso è derivato dalla view.
 - View: `EditorialFields.tsx` rende campi da definizioni esistenti, riusati dall'editor e dalle proposte; `EditorialRevisionHistory.tsx` presenta diff e conferma; `OrganizationEditorialCms.tsx` compone i pannelli esistenti (media, proposte, incarichi, pubblicazione). Un editor per tipo, non un nuovo CMS per categoria.
 - Notizie: mantenere il motore Tiptap e il contratto JSON già approvati; disabilitare anche i comandi della toolbar durante operazioni pendenti. Le descrizioni Atlas restano testo semplice finché la relativa persistenza/renderizzazione strutturata non è verificata; non scrivere HTML in campi testuali.

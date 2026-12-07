@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { EditorialWorkspacePanels } from './EditorialWorkspacePanels';
 import { OrganizationGalleryPanel } from './OrganizationGalleryPanel';
 import { OrganizationDescriptionReview } from './OrganizationDescriptionReview';
 import { OrganizationClaimReview } from './OrganizationClaimReview';
 import { DescriptionPublicationControls } from './DescriptionPublicationControls';
-import { adapters, getEditorialTarget, pageTargets, targetKey, type EditorialKind, type Target } from '../lib/editorialCms';
+import { adapters, getEditorialTarget, pageTargets, targetKey, type EditorialKind, type EditorialPanelId, type Target } from '../lib/editorialCms';
 import { useEditorialRevision } from '../lib/useEditorialRevision';
 import { EditorialRevisionForm } from './EditorialFields';
 import { EditorialRevisionHistory } from './EditorialRevisionHistory';
@@ -100,7 +100,9 @@ function Editor({ target, close, titleInShell }: { target: Target; close: () => 
   const { entry, draft, revisions, dirty, pending, message } = controller;
   const [confirmLeave, setConfirmLeave] = useState(false);
   const publicHref = editorialDossierHref(target);
-  const organization = target.kind === 'gym' || target.kind === 'cai' ? { ...target, kind: target.kind } : null;
+  // Stable identity: child review components use this target as an effect dependency.
+  const organization = useMemo(() => target.kind === 'gym' || target.kind === 'cai'
+    ? { ...target, kind: target.kind } : null, [target]);
   const isAtlasShelter = isShelterEditorialKind(target.kind);
 
   const unavailable = entry === undefined ? (
@@ -114,8 +116,8 @@ function Editor({ target, close, titleInShell }: { target: Target; close: () => 
       ? 'La bozza è privata. Pubblica la descrizione e il sito ufficiale dopo aver verificato la fonte.'
       : 'Il salvataggio crea una versione privata. Da qui puoi poi pubblicare la descrizione.'}</p>
     <EditorialRevisionForm fields={adapters[target.kind].fields} draft={draft}
-      onChange={controller.changeField} onSave={() => void controller.save()}
-      onDiscard={controller.discard} dirty={dirty} pending={pending}
+      onChange={controller.changeField} onSave={() => { void controller.save().then(saved => { if (saved) setConfirmLeave(false); }); }}
+      onDiscard={() => { controller.discard(); setConfirmLeave(false); }} dirty={dirty} pending={pending}
       saveLabel={isAtlasShelter ? 'Salva bozza' : 'Salva nuova revisione'} />
     <DescriptionPublicationControls target={target} entry={entry} dirty={dirty}
       busy={pending} onBusyChange={controller.setExternalBusy} />
@@ -124,22 +126,22 @@ function Editor({ target, close, titleInShell }: { target: Target; close: () => 
     key={entry?.revision_id ?? 'empty'} target={target} entry={entry} revisions={revisions}
     dirty={dirty} pending={pending} onRestore={controller.restore} />;
 
-  const panels = [
-    { id: 'scheda', label: isAtlasShelter ? 'Contenuto' : 'Descrizione', content: details },
-    { id: 'cronologia', label: 'Cronologia', content: history },
-    ...(organization ? [{ id: 'proposte', label: 'Proposte', content: entry !== undefined
+  const contentByPanel: Record<EditorialPanelId, ReactNode> = {
+    scheda: details,
+    cronologia: history,
+    proposte: organization && (entry !== undefined
       ? <OrganizationDescriptionReview target={organization} entry={entry} busy={pending || dirty}
           onBusy={controller.setExternalBusy} onAdopt={controller.adopt} />
-      : unavailable }] : []),
-    ...(target.kind === 'gym' ? [{ id: 'foto', label: 'Foto', content: <>
+      : unavailable),
+    foto: target.kind === 'gym' && <>
       {EDITORIAL_MEDIA_ENABLED && (dirty || pending
         ? <p>Salva o scarta le modifiche prima di aprire la Libreria Media.</p>
         : <a className="btn btn-light" href={editorialMediaHref(target.atlas_id)}>Apri foto in Libreria Media</a>)}
       <OrganizationGalleryPanel atlasId={target.atlas_id} />
-    </> }] : []),
-    ...(organization ? [{ id: 'incarichi', label: 'Riscatti e incarichi',
-      content: <OrganizationClaimReview target={organization} /> }] : []),
-  ];
+    </>,
+    incarichi: organization && <OrganizationClaimReview target={organization} />,
+  };
+  const panels = adapters[target.kind].panels.map(panel => ({ ...panel, content: contentByPanel[panel.id] }));
   return <div className="cb-editorial-workspace__panel">
     {!titleInShell && <h3>{target.display_name}</h3>}
     <div className="cb-editorial-workspace__bar">

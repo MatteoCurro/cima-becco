@@ -26,3 +26,12 @@ it('restores by RPC with two distinct revision IDs and requires server receipt',
   await expect(restoreRevision(target,'revision-current','revision-old')).rejects.toThrow('non ha confermato');
   expect(f.rpc).toHaveBeenLastCalledWith('cima_cms_restore_revision',{p_kind:'gym',p_atlas_id:target.atlas_id,p_expected_revision_id:'revision-current',p_revision_id:'revision-old'});
 });
+
+it('declares existing panel capabilities in one adapter registry', () => {
+  expect(adapters.cai.panels.map(panel => panel.id)).toEqual(['scheda','cronologia','proposte','incarichi']);
+  expect(adapters.gym.panels.map(panel => panel.id)).toEqual(['scheda','cronologia','proposte','foto','incarichi']);
+  for (const kind of ['refuge','bivouac'] as const) {
+    expect(adapters[kind].panels.map(panel => panel.id)).toEqual(['scheda','cronologia']);
+    expect(adapters[kind].fields).toEqual(['description','website_url']);
+  }
+});

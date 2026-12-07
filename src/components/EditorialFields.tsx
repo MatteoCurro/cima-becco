@@ -1,4 +1,4 @@
-import type { FormEvent } from 'react';
+import type { ChangeEvent, FormEvent } from 'react';
 import { fieldDefinitions, type EditorialContent, type FieldKey } from '../lib/editorialCms';
 
 /** Render only fields explicitly supplied by a supported editorial adapter.
@@ -10,7 +10,7 @@ export function EditorialField({ field, value, onChange, disabled = false, requi
 }) {
   const definition = fieldDefinitions[field];
   const props = { value, maxLength: definition.max, disabled, required,
-    onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => onChange(event.target.value) };
+    onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => onChange(event.target.value) };
   return <label>{label ?? definition.label}
     {definition.control === 'textarea'
       ? <textarea {...props} rows={rows} />

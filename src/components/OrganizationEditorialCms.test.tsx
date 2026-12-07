@@ -92,3 +92,17 @@ it('retries failed initial loading without enabling editor controls before serve
   await screen.findByDisplayValue('Nuova descrizione');
   expect(f.save).not.toHaveBeenCalled();
 });
+
+it('keeps the authoritative entry loaded once while editing and switching panels', async () => {
+  // A local edit must not reload the authoritative entry/history or reset the draft.
+  f.targets.mockResolvedValue([target]); f.entry.mockResolvedValue(recent); f.history.mockResolvedValue([past]);
+  render(<OrganizationEditorialCms workspaceNav />);
+  fireEvent.click(await screen.findByRole('button', { name: 'CAI esempio' }));
+  const description = await screen.findByDisplayValue('Nuova descrizione') as HTMLTextAreaElement;
+  fireEvent.change(description, { target: { value: 'Bozza stabile' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Cronologia' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Descrizione' }));
+  expect(description.value).toBe('Bozza stabile');
+  expect(f.entry).toHaveBeenCalledTimes(1);
+  expect(f.history).toHaveBeenCalledTimes(1);
+});
