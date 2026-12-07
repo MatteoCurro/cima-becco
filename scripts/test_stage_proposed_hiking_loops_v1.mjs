@@ -52,3 +52,17 @@ test('duplicate route identities and impossible snapshot metadata fail closed',(
  assert.throws(()=>f([there,there]),/Duplicate route/);
  assert.throws(()=>generateProposedLoops({routes:[there,back]}),/snapshot/);
 });
+
+test('editorial title uses only documented places attached to the exact turn node',()=>{
+ const make=(waypoints,routes=[{...there,originalTitle:'Tratta CAI A'},{...back,originalTitle:'Tratta CAI B'}])=>
+  generateProposedLoops({version:1,snapshot:'synthetic-fixture',routes,trailheads:[start],waypoints}).entries;
+ const turn={nodeId:'3',xy:C.xy,kind:'documented-junction',label:'Borgo del test',source:'https://example.org/borgo'};
+ const [named]=make([turn]);
+ assert.equal(named.title,'Anello da Partenza di prova passando per Borgo del test');
+ assert.equal(named.via.source,turn.source);
+ const [fallback]=make([{...turn,xy:[7.032001,45]}]);
+ assert.equal(fallback.title,'Anello da Partenza di prova');
+ assert.equal(fallback.via,undefined);
+ assert.equal(make([turn,{...turn,label:'Luogo in conflitto'}])[0].via,undefined);
+ assert.deepEqual(make([turn],[{...there,originalTitle:named.title},back]),[]);
+});
