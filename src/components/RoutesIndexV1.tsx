@@ -170,7 +170,7 @@ export function RoutesIndexV1({
             summary={[area,route.loop?'Anello':'Andata',
               category.evidence==='unverified'&&!route.caiDifficulty?'Grado tecnico non attribuito':null].filter(Boolean).join(' · ')}
             facts={facts}
-            media={route.coordinates.length>1?<RouteThumb route={route} animate={false}/>:undefined}
+            media={route.coordinates.length>1?<RouteThumb route={route} animate={false} indexPreview/>:undefined}
             highlighted={route.slug===selectedSlug}
             onHighlight={active=>onHover(active?route.slug:null)}
           />
