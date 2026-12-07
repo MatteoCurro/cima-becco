@@ -31,6 +31,7 @@ import { ElevationProfile } from './ElevationProfile';
 import { TypeGlyph } from './TypeGlyph';
 import { useUnits } from './UnitsContext';
 import { downloadRoute } from './VenueCard';
+import { routeCaiCatalogStatus } from '../lib/routeCaiStatus';
 import { estimateTrackDuration, formatEstimate } from '../lib/routeTime';
 import { ArrowLeftIcon, ChevronRightIcon, CloseIcon, DownloadIcon, MapIcon, PencilIcon, ShareIcon } from './icons';
 import { ShareRouteDialog } from './ShareRouteDialog';
@@ -443,6 +444,10 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
   // Only a route anyone can open has a link worth sharing: not one held, rejected or kept on this device.
   const shareable = reviewable;
   const directionsHref = publicRouteDirectionsHref(route);
+  const caiId = /^osm-hiking-([1-9]\d*)$/.exec(route.slug)?.[1];
+  const caiCatalogStatus = caiId && route.source==='curated' &&
+    route.officialDescriptionUrl==='https://osm2cai.cai.it/api/v2/hiking-route-osm/'+caiId
+    ? routeCaiCatalogStatus(route.caiSda) : null;
   const rawHikingEndpoints=hasLegacyHikingEndpoints(route);
   const [sharing, setSharing] = useState(false);
   const elevation = useTerrainFill(route);
@@ -587,6 +592,7 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
         <span className="cima-mood-technical">{mood.label}</span>
         <span className="cima-trail-area">{region}{route.loop ? ' · Anello' : ''}</span>
       </div>
+      {caiCatalogStatus&&<p className="route-meta muted" aria-label="Stato del catasto CAI">{caiCatalogStatus}</p>}
       <p className="cima-route-description">{trailDescription(route)}</p>
       {route.source==='curated'&&<AtlasCompletionButton kind={
         routeKind.kind==='ferrata'&&routeKind.evidence==='catalogued'?'ferrata':'trail'

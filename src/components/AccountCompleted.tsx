@@ -1,4 +1,4 @@
-import {useEffect,useMemo,useState} from 'react';
+import {lazy,Suspense,useEffect,useMemo,useState} from 'react';
 import {loadMyAtlasCompletions,loadMyClimbingCompletions,
   setAtlasCountConsent,setClimbingCountConsent,
   type AtlasCompletionRow,type ClimbingCompletionRow} from '../lib/atlasCompletions';
@@ -6,7 +6,10 @@ import {loadCuratedClimbing,type CuratedClimbingRow} from '../lib/climbingCurate
 import {buildClimbingPermalinks} from '../lib/climbingPermalinks.mjs';
 import {routeDetailHref} from '../lib/navigation';
 import {ferrataHref} from '../lib/ferrataRelease';
+import {loadPublicFavoriteTitles} from '../lib/publicFavoriteTitles';
 import './atlasCompletion.css';
+import {useActivitySpotlight} from '../cimabecco-v1/ActivitySpotlight';
+const AtlasRoutePreview=lazy(()=>import('./AtlasRoutePreview'));
 
 const fmt=(n:number)=>n.toLocaleString('it-IT');
 function readable(id:string):string{return id.replace(/^cragguide:/,'').replace(/[-_]/g,' ');}
@@ -14,6 +17,7 @@ type MyTick={kind:'climbing_route'|'trail'|'ferrata';id:string;date:string;publi
 export function AccountCompleted({userId,summaryOnly=false}:{userId:string;summaryOnly?:boolean}){
   const [ticks,setTicks]=useState<MyTick[]>([]);
   const [catalog,setCatalog]=useState<CuratedClimbingRow[]>([]);
+  const [trailNames,setTrailNames]=useState<ReadonlyMap<string,string>>(new Map());
   const [loading,setLoading]=useState(true);
   const [error,setError]=useState<string|null>(null);
   const [expanded,setExpanded]=useState(false);
@@ -29,9 +33,12 @@ export function AccountCompleted({userId,summaryOnly=false}:{userId:string;summa
           ...climbs.map(r=>({kind:'climbing_route' as const,id:r.route_id,date:r.climbed_at,public:r.count_public})),
           ...atlas.map(r=>({kind:r.entity_kind,id:r.entity_id,date:r.completed_at,public:r.count_public})),
         ].sort((a,b)=>b.date.localeCompare(a.date)));
-        if(climbs.length&&!summaryOnly){
-          const data=await loadCuratedClimbing().catch(()=>null);
-          if(active&&data)setCatalog(data.records);
+        if(!summaryOnly){
+          const [data,titles]=await Promise.all([
+            climbs.length?loadCuratedClimbing().catch(()=>null):Promise.resolve(null),
+            loadPublicFavoriteTitles(atlas.filter(row=>row.entity_kind==='trail').map(row=>row.entity_id)),
+          ]);
+          if(active){if(data)setCatalog(data.records);setTrailNames(titles);}
         }
       }).catch(()=>{if(active)setError('Impossibile caricare il diario dei completamenti.');})
       .finally(()=>{if(active)setLoading(false);});
@@ -58,6 +65,8 @@ export function AccountCompleted({userId,summaryOnly=false}:{userId:string;summa
   };
   const kindLabel={climbing_route:'Via',trail:'Sentiero',ferrata:'Ferrata'} as const;
   const visibleTicks=expanded?ticks:ticks.slice(0,5);
+  const previewTicks=useMemo(()=>visibleTicks.filter(row=>row.kind==='trail'),[visibleTicks]);
+  const spotlight=useActivitySpotlight(previewTicks,row=>row.id);
   return <section className="cb-account-completed" aria-labelledby="cb-account-completed-title">
     <span className="cb-personal-kicker">Attività private</span>
     <h2 id="cb-account-completed-title">{summaryOnly?'Statistiche delle attività':'Il tuo diario'}</h2>
@@ -76,16 +85,28 @@ export function AccountCompleted({userId,summaryOnly=false}:{userId:string;summa
     {!summaryOnly&&ticks.length>0&&<>
       <h3>Attività registrate</h3>
       <p>La data indica quando hai spuntato l’attività. La lista rimane privata. Se scegli “Conta anonimamente”, contribuisci solo al conteggio sulla scheda.</p>
-      <ul id="account-diary-list">{visibleTicks.map(row=><li key={row.kind+':'+row.id}>
+      <ul id="account-diary-list" onPointerLeave={spotlight.onListPointerLeave} onBlur={spotlight.onListBlur}>
+        {visibleTicks.map(row=><li key={row.kind+':'+row.id}
+          onPointerEnter={event=>row.kind==='trail'&&spotlight.onRowPointerEnter(event,row.id)}>
         <div>
           <a href={url(row)}>{row.kind==='climbing_route'
-            ?names.get(row.id)||readable(row.id):readable(row.id)}</a>
+            ?names.get(row.id)||readable(row.id):row.kind==='trail'?trailNames.get(row.id)||readable(row.id):readable(row.id)}</a>
           <small>{kindLabel[row.kind]} · <time dateTime={row.date}>{new Date(row.date).toLocaleDateString('it-IT')}</time></small>
+          {row.kind==='trail'&&<button type="button" className="ac-link" aria-pressed={spotlight.activeId===row.id}
+            onClick={()=>spotlight.select(row.id)}>Anteprima mappa</button>}
         </div>
         <label><input type="checkbox" checked={row.public} disabled={busy===row.kind+':'+row.id}
           onChange={event=>{void privacy(row,event.target.checked);}}/>
           Conta anonimamente</label>
       </li>)}</ul>
+      {spotlight.activeItem&&<section className="cb-personal-diary-map" aria-label="Anteprima sentiero del diario">
+        <Suspense fallback={<div className="cbv1-profile__map-state" role="status">Caricamento della mappa…</div>}>
+          <AtlasRoutePreview key={spotlight.activeItem.id} slug={spotlight.activeItem.id}/>
+        </Suspense>
+        <div className="cbv1-profile__map-caption"><p>Geometria dell’Atlante, non traccia GPS registrata da te.</p>
+          <button type="button" className="ac-btn soft" onClick={spotlight.showCover}>Chiudi mappa</button>
+        </div>
+      </section>}
       {ticks.length>5&&<button type="button" className="ac-btn soft" aria-controls="account-diary-list"
         aria-expanded={expanded} onClick={()=>setExpanded(old=>!old)}>
         {expanded?'Mostra meno':'Mostra tutte le attività'}

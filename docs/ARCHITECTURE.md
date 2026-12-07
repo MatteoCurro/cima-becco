@@ -181,3 +181,34 @@ o regressioni: vanno sempre corretti prima di importare nuovi contenuti.
 Proprieta esclusiva: design.css non puo piu definire site-header,
 site-footer, wordmark o cb-explore-menu; la griglia 42/58 resta
 in cimaWorkspace.css. Le sezioni non modificano la larghezza dei main/aside.
+
+## Workspace editoriale V1 — iterazione 1/4
+
+`src/cimabecco-v1/theme/_editorial-workspace.scss`, caricato una sola volta da `theme.scss`, è il proprietario della presentazione della console, panoramica, catalogo, shell condivisa e navigazione I miei contenuti. Le palette account sono alias dei token esistenti in `_tokens.scss`, non una seconda palette. Rosa: accento per selezione/identità, non superficie o CTA ordinaria. Verde scuro per azioni primarie, superfici chiare, stati di errore semantici distinti.
+
+I componenti React restano view; route e funzioni di lettura/scrittura restano in `src/lib`, le autorizzazioni server-side sono invarianti. Nessuna nuova voce di navigazione senza funzionalità reale, nessun contatore inventato. I componenti specifici di media, bacheche e moduli account mantengono le proprie responsabilità di layout: il loro consolidamento funzionale appartiene alle iterazioni successive. Non reintrodurre i cinque CSS sostituiti.
+
+Accettazione: apertura della console come anonimo e come admin autorizzato, Panoramica → Riscatti/Incarichi/Contenuti/Media, gestione assegnata e Il mio Becco; controllare desktop/mobile, focus tastiera, contrasto di CTA e campi, nessuna perdita di stato o modifica di permessi. I test su account reale e il deploy sono distinti dal commit.
+
+## CMS editoriale — iterazione 2/4
+
+- Modello e gateway server: `src/lib/editorialCms.ts` (definizioni, adapter, RPC e controllo revisione attesa). I nuovi tipi/campi vengono esposti solo con un contratto backend e una proiezione pubblica verificati. La configurazione dei pannelli (contenuto, cronologia, proposte, foto e incarichi) vive nello stesso registro adapter, senza menu o permessi paralleli.
+- Controller: `src/lib/useEditorialRevision.ts`, una sola bozza per scheda, cronologia, stato di caricamento, salvataggio/ripristino, scarto locale e lock condiviso con adozione/pubblicazione. Una risposta incerta non cancella la bozza. Nessun permesso è derivato dalla view.
+- View: `EditorialFields.tsx` rende campi da definizioni esistenti, riusati dall'editor e dalle proposte; `EditorialRevisionHistory.tsx` presenta diff e conferma; `OrganizationEditorialCms.tsx` compone i pannelli esistenti (media, proposte, incarichi, pubblicazione). Un editor per tipo, non un nuovo CMS per categoria.
+- Notizie: mantenere il motore Tiptap e il contratto JSON già approvati; disabilitare anche i comandi della toolbar durante operazioni pendenti. Le descrizioni Atlas restano testo semplice finché la relativa persistenza/renderizzazione strutturata non è verificata; non scrivere HTML in campi testuali.
+- Recapiti: dipendenza aperta #416 (toggle OFF, da riallineare prima del merge). Non duplicare migrazioni, pubblicazione o flag; il form comune può ricevere la lista dei due campi e il controller deve continuare a usare la validazione dedicata al momento dell'integrazione.
+- Il ramo 1–2 è un unico candidato non pubblicato. Il supporto effettivo resta CAI, palestre, rifugi e bivacchi secondo i gate esistenti, non tutte le entità Atlas. Media, riscatti, bacheca, revisioni e autorizzazioni già disponibili restano i rispettivi moduli; nessun upload universale o nuovo privilegio introdotto.
+
+## Community e profili — iterazione 3/4
+
+`src/lib/accountNavigation.ts` è il registro condiviso di navigazione personale e scrivania contenuti, senza nuovi hash/router. Le pagine mantengono le autorizzazioni esistenti. `_dossiers-and-profile.scss` assorbe la presentazione del diario e delle impostazioni account (eliminato accountDiary.css); il tema e i token restano unici.
+
+Il profilo pubblico riusa `ProfileTemplate`, `DossierPageShell`, `ActivitySpotlight` e `AlpineAtlasMap`. L'anteprima lazy condivisa con il diario privato (sentieri) carica soltanto geometria Atlas pubblica dal tile del percorso selezionato, mai GPX privati o coordinate dell'utente. Il controller verifica slug, tipo, geometria e stato. Il click mantiene la mappa selezionata anche uscendo dalla lista; l'hover rimane transitorio. I preferiti non sono attività svolte. L'immagine identità è l'iniziale; non leggere avatar privati. Il default dei profili confermati resta quello della migrazione 20261130133545 (pubblico solo nickname/bio, decisioni pregresse immutate); le condivisioni ulteriori sono separate. Non sovrascrivere #401 (impostazioni e stato confermato) o #426 (titoli dei preferiti), da riallineare prima del collaudo.
+
+Foto: estensione trasversale documentata in COMMUNITY_PHOTO_CONTRIBUTIONS.md, stessa Libreria Media con coda separata e stesso diario contributi. Preparazione locale e test delle regole in questo ramo; upload, Storage, RLS, proiezione e coda non sono ancora implementati/attivi. Nessun pulsante fittizio o simulazione di successo.
+
+## Chiusura iterazione 4/4 — candidato di rilascio
+
+Main riallineato senza sovrascrivere cambiamenti concorrenti. Correzione del test SCSS: lettura dei sorgenti reali in ambiente Node, non import raw trasformato da Vitest. Riuso selettivo dei moduli #401 (visibilità confermata) e #426 (titoli pubblici), senza importare branch storici o pipeline. Prima di aggiornare la lista preferiti pubblica la proiezione viene disabilitata; si riabilita soltanto dopo esito confermato del refresh. Nessuna nuova tabella o privilegio. Il merge richiede la CI esistente verde sul candidato, nessun bypass.
+
+Foto community: preparazione e contratto presenti, servizio upload/moderazione non attivo; rinviare la pubblicazione delle foto a un pilota Storage/RLS separato, non aggiungere pulsanti privi di backend. GPX #432 e recapiti #416 non abilitati né assorbiti in questo candidato. Gamification avanzata rinviata, con piano in COMMUNITY_ENGAGEMENT_ROADMAP.md. Nessun punto inventato, nessuna classifica prestazionale.
