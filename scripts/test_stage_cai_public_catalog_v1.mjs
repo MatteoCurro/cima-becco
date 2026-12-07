@@ -25,8 +25,12 @@ test('new catalog overlay has independent, positively confirmed trail identities
   const {readFile}=await import('node:fs/promises');
   const data=(name)=>readFile(new URL('../data/osm2cai/'+name,import.meta.url),'utf8').then(JSON.parse);
   const scope=new Set(await data('confirmed-ids-v1.json'));
-  const added=await data('new-routes-v1.json');
-  assert.equal(added.length,19);
+  const {gunzipSync}=await import('node:zlib');
+  const first=await data('new-routes-v1.json');
+  const followup=JSON.parse(gunzipSync(await readFile(new URL('../data/osm2cai/new-routes-v2.json.gz',import.meta.url))));
+  assert.equal(first.length,19);
+  assert.equal(followup.length,111);
+  const added=[...first,...followup];
   assert.equal(new Set(added.map(r=>r.slug)).size,added.length);
   for(const route of added){
     assert.ok(publicTrail(route,scope));
