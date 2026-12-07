@@ -180,6 +180,8 @@ export interface Route extends AtlasEntityMetadata {
   recordedAt?: string;
   /** Where EG/EL came from: the device, or worldwide terrain tiles when the file had none. */
   elevationSource?: 'gps' | 'terrain' | 'dem';
+  /** OSM2CAI catalogue state, preserved only when explicit in the source. */
+  caiSda?: 0 | 1 | 2 | 3 | 4;
   /** Original file, for routes contributed through the site. */
   gpxUrl?: string;
   /** Community routes only: how often the GPX file was fetched. */
