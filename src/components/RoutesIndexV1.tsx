@@ -91,6 +91,7 @@ export function RoutesIndexV1({
   >
     {sidebarPanel}
     {headingActions}
+    {areaPanel&&!savedOnly&&!ranking&&<PublishedTrailBatch kind="loops"/>}
     {areaPanel??<>
     <IndexTemplate
       filters={<>{!savedOnly&&!ranking&&<><PublishedTrailBatch kind="loops"/><PublishedTrailBatch kind="memo"/><PublishedTrailBatch kind="cai"/></>}{filters}</>}
