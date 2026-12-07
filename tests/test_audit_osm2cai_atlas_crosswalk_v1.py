@@ -25,5 +25,12 @@ class ReconciliationTest(unittest.TestCase):
         self.assertEqual((None,None),audit.title({'name':'Sentiero 42','from':'Malga','to':'Malga'}))
         self.assertIsNone(audit.plain('<span>non automaticamente</span>'))
 
+    def test_junction_alone_is_not_a_title_but_qualified_place_is(self):
+        self.assertIsNone(audit.label("Bivio BIAN10-BIAR09-BIAR22"))
+        self.assertEqual("Bosco Giogo Malo",audit.label("Bosco Giogo Malo (bivio 842)"))
+        self.assertEqual(("Da Monte Lama a Piana del Lago · 536A","estremi CAI"),
+            audit.title({"name":"536A - Monte Lama - Piana del Lago","ref":"536A",
+                         "from":"Monte Lama","to":"Piana del Lago"}))
+
 if __name__=='__main__':
     unittest.main()
