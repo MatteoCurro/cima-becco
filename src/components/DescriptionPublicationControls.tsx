@@ -3,7 +3,9 @@ import type { Entry, Target } from '../lib/editorialCms';
 import {isShelterEditorialKind} from '../lib/shelterEditorial';
 import { changeDescriptionPublication, getDescriptionPublication, type PublicationAction, type PublicationState } from '../lib/descriptionPublication';
 
-export function DescriptionPublicationControls({target, entry, dirty}: {target: Target; entry: Entry | null; dirty: boolean}) {
+export function DescriptionPublicationControls({target, entry, dirty, busy = false, onBusyChange}: {
+  target: Target; entry: Entry | null; dirty: boolean; busy?: boolean; onBusyChange?: (busy: boolean) => void;
+}) {
   const [state, setState] = useState<PublicationState>();
   const [operation, setOperation] = useState<{action: PublicationAction; draft: string; version: number; revisionNo: number}>();
   const [pending, setPending] = useState(false);
@@ -23,9 +25,9 @@ export function DescriptionPublicationControls({target, entry, dirty}: {target: 
   const shelter=isShelterEditorialKind(target.kind);
   const noun=shelter?'Contenuto':'Descrizione';
   const hasText = Boolean(entry?.content.description?.trim()||(shelter&&entry?.content.website_url?.trim()));
-  const canPublish = Boolean(state && entry && hasText && !dirty && !blocked && !pending &&
+  const canPublish = Boolean(state && entry && hasText && !dirty && !busy && !blocked && !pending &&
     state.published_revision_id !== entry.revision_id);
-  const canWithdraw = Boolean(state?.published_revision_id && entry && !blocked && !pending);
+  const canWithdraw = Boolean(state?.published_revision_id && entry && !busy && !blocked && !pending);
 
   const confirmedTarget = Boolean(operation && operation.draft === entry?.revision_id &&
     operation.version === state?.publication_version &&
@@ -39,6 +41,7 @@ export function DescriptionPublicationControls({target, entry, dirty}: {target: 
     if (!operation || !confirmedTarget || inFlight.current) return;
     inFlight.current = true;
     setPending(true);
+    onBusyChange?.(true);
     setNotice('');
     try {
       const confirmed = await changeDescriptionPublication(target, operation.action, operation.draft, operation.version);
@@ -48,7 +51,7 @@ export function DescriptionPublicationControls({target, entry, dirty}: {target: 
     } catch (error) {
       setBlocked(true);
       setNotice(error instanceof Error ? error.message : 'Operazione non confermata. Riapri la scheda prima di riprovare.');
-    } finally { inFlight.current = false; setPending(false); setOperation(undefined); }
+    } finally { inFlight.current = false; setPending(false); setOperation(undefined); onBusyChange?.(false); }
   }
 
   return <section className="cb-editorial-publication" aria-label={'Pubblicazione '+noun.toLowerCase()}>

@@ -25,22 +25,22 @@ export default function NewsBodyEditor({body,onChange,disabled}:{body:EditorCont
  if(!editor)return <p role="status">Caricamento editor…</p>;
  return <div className="news-editor">
   <div role="group" aria-label="Formattazione">
-   <button type="button" aria-pressed={marks?.bold??false} onClick={()=>editor.chain().focus().toggleBold().run()}>Grassetto</button>
-   <button type="button" aria-pressed={marks?.italic??false} onClick={()=>editor.chain().focus().toggleItalic().run()}>Corsivo</button>
-   <button type="button" aria-pressed={marks?.section??false} onClick={()=>editor.chain().focus().toggleHeading({level:2}).run()}>Titolo</button>
-   <button type="button" aria-pressed={marks?.list??false} onClick={()=>editor.chain().focus().toggleBulletList().run()}>Elenco</button>
-   <button type="button" disabled={!marks?.undo} onClick={()=>editor.chain().focus().undo().run()}>Annulla modifica</button>
-   <button type="button" disabled={!marks?.redo} onClick={()=>editor.chain().focus().redo().run()}>Ripeti</button>
+   <button type="button" disabled={disabled} aria-pressed={marks?.bold??false} onClick={()=>editor.chain().focus().toggleBold().run()}>Grassetto</button>
+   <button type="button" disabled={disabled} aria-pressed={marks?.italic??false} onClick={()=>editor.chain().focus().toggleItalic().run()}>Corsivo</button>
+   <button type="button" disabled={disabled} aria-pressed={marks?.section??false} onClick={()=>editor.chain().focus().toggleHeading({level:2}).run()}>Titolo</button>
+   <button type="button" disabled={disabled} aria-pressed={marks?.list??false} onClick={()=>editor.chain().focus().toggleBulletList().run()}>Elenco</button>
+   <button type="button" disabled={disabled || !marks?.undo} onClick={()=>editor.chain().focus().undo().run()}>Annulla modifica</button>
+   <button type="button" disabled={disabled || !marks?.redo} onClick={()=>editor.chain().focus().redo().run()}>Ripeti</button>
   </div>
   <EditorContent editor={editor}/>
   <details className="news-editor__links">
    <summary>Inserisci o modifica un link</summary>
    <div role="group" aria-label="Collegamenti">
-   <label>Indirizzo del link<input value={address} onChange={e=>setAddress(e.target.value)} placeholder="https://… oppure /scheda/"/></label>
-   <button type="button" disabled={!isEditorContentLink(address)} onClick={()=>{
+   <label>Indirizzo del link<input value={address} disabled={disabled} onChange={e=>setAddress(e.target.value)} placeholder="https://… oppure /scheda/"/></label>
+   <button type="button" disabled={disabled || !isEditorContentLink(address)} onClick={()=>{
      if(editor.chain().focus().setLink({href:address}).run())setAddress('');
    }}>Applica link</button>
-   <button type="button" disabled={!marks?.link} onClick={()=>editor.chain().focus().extendMarkRange('link').unsetLink().run()}>Rimuovi link</button>
+   <button type="button" disabled={disabled || !marks?.link} onClick={()=>editor.chain().focus().extendMarkRange('link').unsetLink().run()}>Rimuovi link</button>
    </div>
   </details>
  </div>;

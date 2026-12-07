@@ -51,3 +51,44 @@ it('preserves an unsaved description when changing sections and keeps CAI away f
   expect((screen.getByRole('textbox',{name:'Descrizione'}) as HTMLTextAreaElement).value).toBe('Da salvare');
   expect(f.save).not.toHaveBeenCalled();
 });
+
+it('discards unsaved edits without any write and restores the server version', async () => {
+  f.targets.mockResolvedValue([target]); f.entry.mockResolvedValue(recent); f.history.mockResolvedValue([past]);
+  render(<OrganizationEditorialCms />);
+  fireEvent.click(await screen.findByRole('button', { name: 'CAI esempio' }));
+  const description = await screen.findByDisplayValue('Nuova descrizione') as HTMLTextAreaElement;
+  fireEvent.change(description, { target: { value: 'Modifica locale' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Scarta modifiche locali' }));
+  expect(description.value).toBe('Nuova descrizione');
+  expect(f.save).not.toHaveBeenCalled();
+  expect(f.restore).not.toHaveBeenCalled();
+});
+
+it('keeps unsaved text on a failed write and retries using the same expected revision', async () => {
+  f.targets.mockResolvedValue([target]); f.entry.mockResolvedValue(recent); f.history.mockResolvedValue([past]);
+  f.save.mockRejectedValueOnce(new Error('Esito non confermato'));
+  f.save.mockResolvedValueOnce({ ...recent, revision_id: 'v3', revision_no: 3, content: { description: 'Modifica locale' } });
+  render(<OrganizationEditorialCms />);
+  fireEvent.click(await screen.findByRole('button', { name: 'CAI esempio' }));
+  const description = await screen.findByDisplayValue('Nuova descrizione') as HTMLTextAreaElement;
+  fireEvent.change(description, { target: { value: 'Modifica locale' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Salva nuova revisione' }));
+  await screen.findByText('Esito non confermato');
+  expect(description.value).toBe('Modifica locale');
+  fireEvent.click(screen.getByRole('button', { name: 'Salva nuova revisione' }));
+  await screen.findByText('Revisione salvata nel CMS.');
+  expect(f.save).toHaveBeenNthCalledWith(1, target, 'v2', { description: 'Modifica locale' });
+  expect(f.save).toHaveBeenNthCalledWith(2, target, 'v2', { description: 'Modifica locale' });
+});
+
+it('retries failed initial loading without enabling editor controls before server access', async () => {
+  f.targets.mockResolvedValue([target]); f.entry.mockRejectedValueOnce(new Error('403')).mockResolvedValueOnce(recent);
+  f.history.mockResolvedValue([past]);
+  render(<OrganizationEditorialCms />);
+  fireEvent.click(await screen.findByRole('button', { name: 'CAI esempio' }));
+  await screen.findByText(/Impossibile aprire l’editor/);
+  expect(screen.queryByRole('textbox', { name: 'Descrizione' })).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'Riprova' }));
+  await screen.findByDisplayValue('Nuova descrizione');
+  expect(f.save).not.toHaveBeenCalled();
+});

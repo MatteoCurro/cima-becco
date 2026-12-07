@@ -5,6 +5,7 @@ import { getProposal, saveProposal, type Proposal } from '../lib/organizationDes
 import {DescriptionSubmissionAccessError,readOwnDescriptionSubmission,sendDescriptionSubmission,type Submission} from '../lib/organizationDescriptionReview';
 
 import { dossierManagementHref } from '../lib/editorialNavigation';
+import { EditorialField } from './EditorialFields';
 
 const LABELS:Record<Submission['status'],string>={
   submitted:'In revisione',adopted:'Adottata nel CMS, non pubblicata automaticamente',
@@ -112,10 +113,8 @@ export function OrganizationDescriptionProposal({kind,atlasId,accountId,view='in
     {submission && <p role="status">Ultimo invio, versione {submission.revision}: {LABELS[submission.status]}.</p>}
     {message && <p role="status">{message}</p>}
     {proposal && (!opened ? <button type="button" onClick={()=>setOpened(true)}>Apri la bozza</button> : <form onSubmit={submit}>
-      <label>Testo della proposta
-        <textarea required maxLength={2000} rows={5} value={draft} disabled={pending}
-          onChange={event=>{setDraft(event.target.value);setConfirmSend(false);}} />
-      </label>
+      <EditorialField field="description" label="Testo della proposta" rows={5} required
+        value={draft} disabled={pending} onChange={value => { setDraft(value); setConfirmSend(false); }} />
       {stale ? <button className="btn btn-light" type="button" disabled={pending} onClick={()=>void reload()}>Carica la versione salvata</button>
         : <button className="btn btn-accent" type="submit" disabled={pending || !draft.trim() || draft.trim()===proposal.description}>Salva la bozza</button>}
       {proposal.revision>0 && <details open={stale}>
