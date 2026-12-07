@@ -3,8 +3,8 @@ name: Deploy
 # Builds the static site and publishes it to GitHub Pages.
 #
 # The datasets under public/data are committed to the repo, so this workflow
-# never needs to run the Python scripts, hit OneMap, or hold any secret. A
-# contributor's PR is built with exactly the data that is in their branch.
+# needs no data ingestion, OneMap requests, or secrets. Optional local image
+# derivatives are built from the same committed photos behind a versioned gate.
 
 on:
   push:
