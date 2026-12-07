@@ -13,7 +13,7 @@ import { RouteBookmarkButton } from './RouteBookmarkButton';
 import { AtlasCompletionButton } from './AtlasCompletion';
 import type { Route, RoutePoint, Venue } from '../types';
 import { computeGain, cumulativeDistances, totalDistanceM } from '../lib/elevation';
-import { hasLegacyHikingEndpoints, linkVenues, publicRouteDirectionsHref, routeEndpoints, routeHasElevation } from '../lib/routes';
+import { hasLegacyHikingEndpoints, linkVenues, publicRouteDirectionsHref, routeEndpoints, routeElevationIsEstimated, routeHasElevation } from '../lib/routes';
 import { trailArea, trailDescription, trailMood, trailTitle } from '../lib/routeEditorial';
 import { routePresentationCategory } from '../lib/routeClassification';
 import { hasRealElevation, terrainElevations } from '../lib/terrain';
@@ -216,11 +216,9 @@ export function InfoTip({ children, label = 'About these numbers' }: { children:
 }
 
 export function ElevationSourceLine({ source }: { source: Route['elevationSource'] | 'dem' }) {
-  const text = source === 'terrain'
-    ? 'EG/EL measured from terrain data (the file had no elevation)'
-    : source === 'dem'
-      ? 'Dislivello stimato dal modello altimetrico'
-      : 'Dislivello dai dati altimetrici della traccia';
+  const text = routeElevationIsEstimated(source)
+    ? 'Dislivello stimato dal modello altimetrico'
+    : 'Dislivello dai dati altimetrici della traccia';
   return <p className="route-meta muted">{text}</p>;
 }
 
@@ -449,6 +447,7 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
   const [sharing, setSharing] = useState(false);
   const elevation = useTerrainFill(route);
   const hasElevation = routeHasElevation(route) || elevation.fromTerrain;
+  const estimatedElevation = hasElevation && (elevation.fromTerrain || routeElevationIsEstimated(route.elevationSource));
   // Terrain-filled elevation counts once it has arrived; the estimate is by distance alone until then.
   const estimate = useMemo(
     () => estimateTrackDuration(elevation.points, routeActivity(route), 1, hasElevation),
@@ -599,8 +598,8 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
       </div>}
       <DetailMetrics label="Dati principali del percorso" items={[
         { label: 'Distanza', value: units.distance(route.distanceM) },
-        { label: 'Dislivello positivo', icon: 'elevation-up', value: hasElevation ? units.height(elevation.gainM) : unavailable },
-        { label: 'Dislivello negativo', icon: 'elevation-down', value: hasElevation ? units.height(elevation.lossM) : unavailable },
+        { label: estimatedElevation ? 'Dislivello positivo stimato' : 'Dislivello positivo', icon: 'elevation-up', value: hasElevation ? units.height(elevation.gainM) : unavailable },
+        { label: estimatedElevation ? 'Dislivello negativo stimato' : 'Dislivello negativo', icon: 'elevation-down', value: hasElevation ? units.height(elevation.lossM) : unavailable },
         { label: 'Tempo stimato', value: formatEstimate(estimate.minutes * 60), title: estimate.caption },
         ...(route.downloads !== undefined ? [{ label: 'Download', value: String(route.downloads) }] : []),
       ]}/>
