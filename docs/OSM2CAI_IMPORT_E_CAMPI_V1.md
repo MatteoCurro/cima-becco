@@ -27,3 +27,9 @@ Rimandare foto, audio, loghi, descrizioni, segnalazioni libere e campi interni f
 ## Riproduzione
 
 `scripts/audit_osm2cai_atlas_crosswalk_v1.py` accetta shard e manifest del sito come input immutabile, indice interno e indice OSM CAI, elenco delle 20 regioni, cartella GeoJSON, e opzionalmente CSV ridotti ai campi necessari. Output: riscontri esatti, ID assenti, alternative, nomi candidati, copertura e digest. Un CSV senza GeoJSON può integrare metadati di una scheda esistente; **non** fonda una nuova geometria. I nuovi record richiedono separate verifiche di geometria/membri, continuità, identità, licenza e categoria prima di uscire dalla rete in preparazione. Nessuna riscrittura manuale dei 237 shard.
+
+## Prime prove di staging
+
+- `scripts/stage_osm2cai_name_overlay_v1.mjs`: raffronto digest e vecchio nome, cattura gli shard in una nuova cartella, tocca esclusivamente `name`. Su 41.930 record di 237 shard: **2.309 modifiche testate** in anteprima, 110 file interessati, 28 titoli troppo lunghi tenuti fuori. Diff profondo: nessun altro campo, URL o geometria modificati. Quattro test unitari. Non è artefatto pronto per produzione: la copertura CAI del dry-run da cui provengono i titoli è parziale.
+- `scripts/stage_osm2cai_trail_network_v1.py`: prova con **8 GeoJSON regionali**, 6.547 righe, **6.420 ID CAI distinti**, 99.491 parti originali. Doppioni tra regioni mantenuti nelle province di origine ma non contati più volte. Niente raccordi sintetici, accessi o routing; varianti e riferimenti CAI restano distinti. Campi strutturati conservati con tipo e fonte. Due test unitari, inclusa geometria multi-parte senza connessione finta.
+- Gli export regionali maggiori possono superare 100 s: conservare solo file completi e riprendere per ID; i CSV dei campi minimi servono per lavorare sui titoli mentre il GeoJSON non è ancora arrivato. Un download HTTP 200 troncato non è un export acquisito.
