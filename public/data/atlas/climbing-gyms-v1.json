@@ -9484,7 +9484,7 @@
             "amountCents": 500
           },
           {
-            "type": "free",
+            "type": "child",
             "label": "Giornaliero under 5",
             "amountCents": 0
           },
