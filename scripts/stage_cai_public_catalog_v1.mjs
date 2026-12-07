@@ -97,5 +97,11 @@ export function stageCaiPublicCatalog({source,dist,release,idsPath}) {
   put(join(root,'routes.json'),isBare?filtered:{...routeList,routes:filtered});
   put(join(root,'routes-manifest.json'),{...m,tiles,lookup,routeCount:Object.keys(lookup).length});
   const pilot=filterAreaPilot(dist,confirmed);
+  put(join(root,'cai-trail-scope-v1.json'),{source:conf.source,
+    publishers:['© Club Alpino Italiano / INFOMONT','© OpenStreetMap contributors'],
+    licence:'https://opendatacommons.org/licenses/odbl/1-0/',
+    sourceUrls:['https://infomont.cai.it/','https://www.openstreetmap.org/copyright'],
+    osmRelationIds:ids});
+
   return {archive:[...archive.values()],checked,visible:Object.keys(lookup).length,pilot,source:conf.source};
 }
