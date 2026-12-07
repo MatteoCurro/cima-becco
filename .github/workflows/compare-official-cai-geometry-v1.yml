@@ -1,0 +1,30 @@
+name: Compare official CAI geometry signatures (staging only)
+on:
+  push:
+    branches: ['draft/cai-national-topology-audit-v1']
+    paths: ['scripts/compare_cai_official_signatures_v1.mjs']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data/osm2cai/audit
+            scripts
+          persist-credentials: false
+      - run: |
+          gh run watch 47846906352 --repo "$GITHUB_REPOSITORY" --exit-status --interval 20
+          gh run download 47846906352 --repo "$GITHUB_REPOSITORY" -n cai-osm-national-node-evidence -D evidence
+          node scripts/compare_cai_official_signatures_v1.mjs data/osm2cai/audit evidence/snapshot.jsonl.gz | tee compare-report.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cai-official-geometry-comparison
+          path: compare-report.json
+          retention-days: 1
