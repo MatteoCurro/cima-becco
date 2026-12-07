@@ -1924,14 +1924,14 @@
   overflow-wrap: anywhere;
 }
 /* The name never moves: up to two lines, then "…". Cut off, it is a button that opens it in full. */
-.route-name {
+.route-title-text {
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   line-clamp: 2;
 }
-.route-name.open {
+.route-title-text.open {
   display: block;
   overflow: visible;
   -webkit-line-clamp: unset;

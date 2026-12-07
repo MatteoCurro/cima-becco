@@ -46,7 +46,7 @@ import { RouteSATSourceFacts } from './RouteSATSourceFacts';
  * ends in "…", and then it is a button that opens the whole name (and closes it again). Short
  * names are plain text. Everyone, screen readers included, always has the full name.
  */
-function RouteTitle({ name, headingLevel = 2 }: { name: string; headingLevel?: 1 | 2 }) {
+function CompactRouteTitle({ name }: { name: string }) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const [cut, setCut] = useState(false);
   const [open, setOpen] = useState(false);
@@ -55,7 +55,7 @@ function RouteTitle({ name, headingLevel = 2 }: { name: string; headingLevel?: 1
     if (!heading) return;
     // Measured on the heading, which stays put when the text swaps between plain and button.
     const measure = () => {
-      const text = heading.querySelector<HTMLElement>('.route-name');
+      const text = heading.querySelector<HTMLElement>('.route-title-text');
       if (text && !open) setCut(text.scrollHeight > text.clientHeight + 1);
     };
     measure();
@@ -63,10 +63,9 @@ function RouteTitle({ name, headingLevel = 2 }: { name: string; headingLevel?: 1
     observer.observe(heading);
     return () => observer.disconnect();
   }, [name, open]);
-  const text = <span className={`route-name${open ? ' open' : ''}`}>{name}</span>;
-  const Heading = headingLevel === 1 ? 'h1' : 'h2';
+  const text = <span className={`route-title-text${open ? ' open' : ''}`}>{name}</span>;
   return (
-    <Heading ref={headingRef} title={name} className={`route-title-heading${headingLevel===1?' cbv1-dossier__title':''}`}>
+    <h2 ref={headingRef} title={name} className="route-title-heading">
       {cut || open ? (
         <button type="button" className="route-name-toggle" aria-expanded={open} onClick={() => setOpen((current) => !current)}>
           {text}
@@ -74,7 +73,7 @@ function RouteTitle({ name, headingLevel = 2 }: { name: string; headingLevel?: 1
       ) : (
         text
       )}
-    </Heading>
+    </h2>
   );
 }
 
@@ -495,7 +494,9 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
       
       <header className="gpx-panel-head">
         <div className="route-panel-title">
-          <RouteTitle name={displayTitle} headingLevel={fullDetail ? 1 : 2} />
+          {fullDetail
+            ? <h1 className="route-title-heading cbv1-dossier__title">{displayTitle}</h1>
+            : <CompactRouteTitle name={displayTitle} />}
           <InfoTip>
             <RecordedLine recordedAt={route.recordedAt} />
             {hasElevation && <ElevationSourceLine source={elevation.fromTerrain ? 'terrain' : route.elevationSource ?? 'gps'} />}
