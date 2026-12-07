@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
 test.skip(process.env.CB_HOME_PREVIEW !== '1', 'uses exact built canonical HTML and the SPA asset bundle');
@@ -48,4 +49,28 @@ test('SPA-only route navigation keeps the public site brand instead of HillGPX',
   await page.getByRole('dialog',{name:'Share this route'}).getByRole('button',{name:'Share',exact:true}).click();
   const payload=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('test:share-payload')||'null') as ShareData | null);
   expect(payload?.text).toMatch(/Da Pian di Munciogn.*624.*su Cima Becco/i);
+});
+
+
+test('Monte Ferru is a separate loop with sourced legs and no guessed road access or GPX elevation', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#routes');
+  await page.locator('summary').filter({ hasText: /^Anelli proposti \(1\)$/ }).click();
+  const link = page.getByRole('link', { name: 'Anello da Baccu ’e Praidas per Monte Ferru e Coccorrocci', exact: true });
+  await expect(link).toHaveAttribute('href', '/route/anello-baccu-e-praidas-monte-ferru/');
+  await link.click();
+  const details = page.getByRole('region', { name: 'Composizione dell’anello' });
+  await expect(details.getByRole('link', {name:'Andata · C-103'})).toHaveAttribute('href','/route/osm-hiking-17626081/');
+  await expect(details.getByRole('link', {name:'Ritorno · C-101'})).toHaveAttribute('href','/route/osm-hiking-15887556/');
+  await expect(details.getByRole('link', {name:/Partenza documentata/})).toHaveAttribute('href',/sardegnasentieri\.it\/da-vedere\//);
+  await expect(page.getByRole('link', {name:'Get directions to the start (opens in maps)'})).toHaveCount(0);
+  await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);
+  const event = page.waitForEvent('download');
+  await page.getByRole('button', {name:'Download GPX',exact:true}).click();
+  const download = await event;
+  const output = await download.path();
+  expect(output).not.toBeNull();
+  const xml = readFileSync(output!, 'utf8');
+  expect(xml.match(/<trkpt\b/g)).toHaveLength(1390);
+  expect(xml).not.toMatch(/<ele\b/i);
 });
