@@ -39,13 +39,30 @@ def plain(value):
 def is_generic(name):
     return not name or bool(GENERIC.fullmatch(name))
 
+def label(value):
+    name=plain(value)
+    if not name or not LAND.search(name) or is_generic(name):
+        return None
+    # Keep a known place, but not a bare junction/ref (technical notes live below the title).
+    if re.match(r"^(?:bivio|innesto|raccordo|incrocio|quota|intersezione)\b",name,re.I):
+        return None
+    if len(re.findall(r"\b[A-Z]{2,6}\d{2,5}[A-Z]?\b",name))>1:
+        return None
+    reduced=re.sub(r"\s*\(?(?:bivio|innesto|incrocio)\s+(?:sent\.?\s*)?[A-Z]{0,3}\d{1,5}[A-Z]?\)?$", "", name, flags=re.I)
+    reduced=reduced.rstrip(" -,").strip()
+    return reduced if reduced and LAND.search(reduced) else None
+
 def title(properties):
-    name,start,end=[plain(properties.get(k)) for k in ("name","from","to")]
-    code = plain(properties.get("ref"))
-    code = code if code and re.fullmatch(REF,code,re.I) else None
+    name=plain(properties.get("name"))
+    start,end=label(properties.get("from")),label(properties.get("to"))
+    code=plain(properties.get("ref"))
+    code=code if code and re.fullmatch(REF,code,re.I) else None
     if name and not is_generic(name) and not re.match(r"SIM_",name,re.I):
-        return name,"nome CAI"
-    if all(v and LAND.search(v) and not is_generic(v) for v in (start,end)) and start.casefold()!=end.casefold():
+        if not re.match(r"^"+REF+r"\s*[-–·:]",name,re.I):
+            return name,"nome CAI"
+        if not start or not end:
+            return None,None
+    if start and end and start.casefold()!=end.casefold():
         return f"Da {start} a {end}"+(f" · {code}" if code else ""),"estremi CAI"
     return None,None
 
@@ -89,7 +106,7 @@ def main():
     grouped=defaultdict(list); by_region=[]; unique_internal=set(); raw=0; invalid_geometry=0; file_digests={}
     for region_id in sorted(reg,key=int):
         path=opt.regions/f"{region_id}.geojson"
-        if not path.exists():
+        if not path.exists() or path.stat().st_size==0:
             continue
         data=read(path)
         if data.get("type")!="FeatureCollection" or not isinstance(data.get("features"),list):
@@ -127,7 +144,7 @@ def main():
             if region_id in file_digests:
                 continue
             path=opt.compact/f"{region_id}.json"
-            if not path.exists():
+            if not path.exists() or path.stat().st_size==0:
                 continue
             rows=read(path); compact_counts[region_id]=len(rows)
             for row in rows:
