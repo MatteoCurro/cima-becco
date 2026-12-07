@@ -41,6 +41,7 @@ import { refugeSchemaProperties } from '../src/lib/refugeStructuredData.js';
 
 import { buildAtlasSitemaps } from './build_atlas_sitemaps.mjs';
 import {stageCaiPublicCatalog} from './stage_cai_public_catalog_v1.mjs';
+import {includeCaiOverlayInTrailPilot} from './trail_area_cai_overlay_v1.mjs';
 import { summarizeImportCatalog, importHistory } from './import_metrics_v1.mjs';
 import { findTrailLandmark, indexTrailLandmarks, numberedTrailTitle } from '../src/lib/trailNumberTitle.js';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -65,6 +66,10 @@ const caiPublic=stageCaiPublicCatalog({source:DATA,dist:DIST,
   release:join(ROOT,'data/osm2cai/public-release-v1.json'),idsPath:join(ROOT,'data/osm2cai/confirmed-ids-v1.json')});
 const routeDataPath=caiPublic?join(DIST,'data'):DATA;
 if(caiPublic)console.log('Catalogo CAI:',caiPublic.visible,'visibili;',caiPublic.archive.length,'archiviati;',caiPublic.pilot);
+if(caiPublic){
+  const area=includeCaiOverlayInTrailPilot(routeDataPath);
+  if(area.candidates) console.log('Campione territoriale CAI:', area);
+}
 
 const venues = readJson(join(DATA, 'venues.json')).venues;
 const descriptions = existsSync(join(DATA, 'descriptions.json')) ? readJson(join(DATA, 'descriptions.json')).descriptions ?? {} : {};
