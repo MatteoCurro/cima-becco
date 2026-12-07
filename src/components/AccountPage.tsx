@@ -5,7 +5,8 @@ import { acceptSuggestedUsername, useAuthUser } from '../lib/auth';
 import { useMyRoutes } from '../lib/myRoutes';
 import { openImportHere } from '../lib/contribute';
 import { UploadIcon } from './icons';
-import { AccountIdentity } from './AccountIdentity';
+import { AccountIdentity, AccountProfileTabs } from './AccountIdentity';
+import {AtlasIcon} from './AtlasIcon';
 import { AccountRoutes } from './AccountRoutes';
 import { AccountSaved } from './AccountSaved';
 import { AccountStats } from './AccountStats';
@@ -33,10 +34,17 @@ export function AccountPage() {
     <PrivateAccountFrame overlays={authOpen && <AuthModal onClose={() => setAuthOpen(false)} />}>
         {user ? (
           <>
-            <AccountIdentity user={user} view={view} />
+            <AccountIdentity user={user} view={view} showNavigation={!overview&&view!=='stats'} />
             <div className="cb-personal-grid" data-view={overview?'activities':content!=='overview'?content:view}>
               {(overview||view==='stats'||view==='saved')&&<div className="cb-personal-main">
-                {(overview || view === 'stats') && <AccountCompleted key={user.id} userId={user.id} summaryOnly={view === 'stats'} />}
+                {(overview || view === 'stats') && <AccountCompleted key={user.id} userId={user.id} summaryOnly={view === 'stats'}
+                  navigation={<AccountProfileTabs view={view} action={<details className="cb-personal-record">
+                    <summary className="ac-btn primary"><AtlasIcon name="plus" size={18}/> Registra attività</summary>
+                    <div className="cb-personal-record__menu">
+                      <a href="/#routes">Sentiero</a><a href="/#ferrate">Ferrata</a><a href="/#falesie">Arrampicata</a>
+                      <a href="#import" onClick={openImportHere}><UploadIcon size={16}/> Analizza GPX</a>
+                    </div>
+                  </details>}/>} />}
                 {view === 'saved' && route.page === 'account' && <AccountSaved tab={route.savedTab} />}
                 {overview && COMMUNITY_ARCHIVE_ENABLED &&
                   <AccountRoutes user={user} routes={routes} error={error} onRetry={reload} />}
@@ -54,8 +62,8 @@ export function AccountPage() {
                 <ClimbingContributionHistory key={user.id} userId={user.id}/>
                 <a className="ac-btn soft" href={accountContentHref.assignments}>Schede assegnate</a>
               </section>}
-              {overview&&<aside className="cb-personal-tools" aria-label="Azioni del diario">
-                {user.usernameSuggested && (
+              {overview&&user.usernameSuggested&&<aside className="cb-personal-tools" aria-label="Azioni del diario">
+                {(
                   <section className="ac-card" aria-label="Scegli il tuo nome da battaglia">
                     <h2 className="ac-h2">Il Becco ti ha battezzato. Purtroppo.</h2>
                     <p>Ti abbiamo assegnato <strong>@{user.username}</strong> come nome provvisorio. Puoi inventarne uno tuo, sfidare il generatore oppure tenere questo. Non cambierà da solo.</p>
@@ -74,11 +82,8 @@ export function AccountPage() {
                     {nameError && <p className="review-error" role="alert">{nameError}</p>}
                   </section>
                 )}
-                <a className="ac-btn primary cb-personal-import" href="#routes">Esplora sentieri</a>
-                <a className="ac-btn soft cb-personal-import" href="#import" onClick={openImportHere}>
-                  <UploadIcon size={18} /> Analizza GPX
-                </a>
               </aside>}
+              {overview&&<div className="cb-personal-bottom"><a href={accountContentHref.assignments}>Schede che gestisco</a></div>}
             </div>
           </>
         ) : (

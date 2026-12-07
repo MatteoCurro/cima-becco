@@ -13,3 +13,6 @@ Riferimento vincolante: preview CMS e profilo approvate il 7 dicembre 2026. Non 
 
 ## Stato
 Due commit iniziali: navigazione ridotta, categorie CMS, indice generato dai permalink effettivi. Corretto il problema di inizializzazione della build; in corso verifiche dei flussi. Il catalogo è consultabile, non equivale a scrittura universale. Il vecchio ingresso CMS rimane temporaneamente compatibile, da sostituire con panoramica. WYSIWYG universale, estensione backend, layout completo profilo e bonifica finale non ancora completati. Nessuna modifica DB produzione. Coordinamento: mantenere questa PR come unico ramo UX; leggere le PR concorrenti prima di toccare moduli condivisi. Non spostare o cancellare altri rami.
+
+## Lotto profilo
+Contatori reali sopra le tab nella vista diario/statistiche, una sola azione di registrazione che conduce alle schede esistenti, elenco selezionabile e anteprima a due colonne. Mappa percorso o riferimento verificato della ferrata/falesia; nessuna geometria inventata. Preferenza di condivisione nell'anteprima della singola attività. Dati di completamento, non registrazioni GPX: non simulare durata e dislivello. Regole del diario rimosse da atlasCompletion.css e sostituite nel proprietario SCSS. Collaudo da eseguire sul commit.

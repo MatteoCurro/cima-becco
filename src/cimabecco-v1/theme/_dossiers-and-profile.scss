@@ -54,40 +54,48 @@
 
 /* Private diary and profile settings: canonical account layout owner. */
 .cb-personal-shell{width:min(100% - 32px,1120px);margin:0 auto;padding:clamp(22px,5vw,62px) 0;color:var(--cbv1-text)}
-.cb-personal-identity{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding-bottom:22px;border-bottom:1px solid var(--cbv1-line)}
+.cb-personal-identity{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding-bottom:22px}
 .cb-personal-kicker{display:block;font:800 .72rem/1.3 var(--cbv1-font-body);letter-spacing:.08em;text-transform:uppercase}
 .cb-personal-identity h1{margin:.16em 0 0;font:900 clamp(1.7rem,5vw,3rem)/1.07 var(--cbv1-font-display);letter-spacing:-.05em;overflow-wrap:anywhere}
-.cb-personal-identity .ac-btn{justify-self:end}
-.cb-personal-tabs{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:24px;border-bottom:1px solid var(--cbv1-line)}
-.cb-personal-tabs a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 6px;border-bottom:3px solid transparent;text-decoration:none;color:inherit;font-weight:750}
-.cb-personal-tabs a[aria-current=page]{border-color:var(--cbv1-pink)}
-.cb-personal-grid{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:clamp(18px,3vw,34px)}
-.cb-personal-grid[data-view=activities]{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.cb-personal-navigation{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin:0 0 24px}
+.cb-personal-tabs{display:flex;flex-wrap:wrap;gap:4px 16px;border-bottom:1px solid var(--cbv1-line)}
+.cb-personal-tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;border-bottom:3px solid transparent;text-decoration:none;color:inherit;font-weight:750}
+.cb-personal-tabs a[aria-current=page]{border-color:var(--cbv1-pink);color:var(--cbv1-green)}
+.cb-personal-tabs a:hover{background:var(--soft)}
+.cb-personal-grid,.cb-personal-main,.cb-personal-tools{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;min-width:0;gap:20px}
+.cb-personal-tools .ac-card{margin:0}
+.cb-account-completed{min-width:0;color:var(--cbv1-text)}
+.cb-account-completed h2{margin:0 0 .45em;font:850 clamp(1.25rem,3vw,1.65rem)/1.2 var(--cbv1-font-display)}
+.cb-account-completed h3{margin:.25rem 0;font:850 1.15rem/1.2 var(--cbv1-font-display);overflow-wrap:anywhere}
+.cb-account-completed-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:24px}
+.cb-account-completed-summary span{display:grid;gap:4px;padding:clamp(.65rem,2vw,1rem);background:var(--cbv1-surface);border:1px solid var(--cbv1-line);border-radius:8px;overflow-wrap:anywhere}
+.cb-account-completed-summary strong{font:900 clamp(1.4rem,4vw,2.1rem)/1.1 var(--cbv1-font-display)}
+.cb-account-completed small{display:block;color:var(--cbv1-green-soft);font-size:.82rem}
+.cb-personal-activity-grid{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:24px}
 .cb-personal-activity-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .cb-personal-discipline{display:flex;gap:6px;flex-wrap:wrap;margin-block:12px}
+.cb-personal-discipline button{min-height:44px;border-radius:999px}
 .cb-personal-discipline button[aria-pressed=true]{background:var(--cbv1-green);color:var(--cbv1-surface)}
-.cb-personal-activity-options{font-size:.85rem;color:var(--cbv1-green-soft);max-width:16rem}
+.cb-personal-activity-list ul{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:8px}
+.cb-personal-activity-select{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;text-align:left;background:var(--cbv1-surface);color:var(--cbv1-text);border:1px solid var(--cbv1-line);border-radius:8px;padding:12px;min-height:86px;cursor:pointer}
+.cb-personal-activity-select[aria-pressed=true]{border-color:var(--cbv1-green);box-shadow:inset 3px 0 var(--cbv1-pink)}
+.cb-personal-activity-select strong{display:block;overflow-wrap:anywhere}
+.cb-personal-activity-icon{display:grid;place-items:center;width:54px;height:54px;background:var(--soft);border-radius:6px}
+.cb-personal-activity-preview{display:grid;gap:12px;min-width:0;background:var(--cbv1-surface);border:1px solid var(--cbv1-line);border-radius:8px;padding:clamp(12px,2vw,20px)}
+.cb-personal-activity-preview p{margin:0}
+.cb-personal-activity-options{font-size:.85rem;color:var(--cbv1-green-soft)}
 .cb-personal-activity-options summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
-.cb-personal-activity-options[open] label{white-space:normal}
-.cb-personal-main,.cb-personal-tools{display:grid;align-content:start;min-width:0;gap:20px}
-.cb-personal-tools .ac-card{margin:0}
-.cb-personal-shell .cb-account-completed{margin:0;min-width:0}
-.cb-personal-shell .cb-account-completed h2{margin:.16em 0 .45em}
-.cb-personal-shell .cb-account-completed h3{margin:1em 0 .35em;font:850 1.1rem/1.2 var(--cbv1-font-display)}
-.cb-personal-shell .cb-account-completed-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.cb-personal-shell .cb-account-completed-summary span{display:grid;justify-items:start;gap:4px;padding:.65rem;overflow-wrap:anywhere}
-.cb-personal-shell .cb-account-completed-summary strong{font:900 clamp(1.1rem,3vw,1.65rem)/1.1 var(--cbv1-font-display)}
-.cb-personal-shell .cb-account-completed li>div{min-width:0;overflow-wrap:anywhere}
-.cb-personal-shell .cb-account-completed li label{flex-shrink:0}
-.cb-personal-shell .cb-account-completed small{display:block}
-@media(max-width:720px){
- .cb-personal-grid[data-view=activities]{grid-template-columns:minmax(0,1fr)}
- .cb-personal-identity{grid-template-columns:auto minmax(0,1fr)}
- .cb-personal-identity .ac-btn{grid-column:1/-1;justify-self:start}
-}
-@media(max-width:450px){.cb-personal-shell .cb-account-completed li{align-items:flex-start;flex-direction:column;gap:4px}}
-.cb-personal-import{justify-self:start}
-.cb-personal-shell .cb-account-completed li label{min-height:44px}
+.cb-personal-activity-options label{display:flex;align-items:center;gap:8px;min-height:44px}
+.cb-personal-activity-options input{accent-color:var(--cbv1-green)}
+.cb-personal-record{position:relative}
+.cb-personal-record summary{cursor:pointer;list-style:none}
+.cb-personal-record summary::-webkit-details-marker{display:none}
+.cb-personal-record__menu{display:grid;position:absolute;inset:auto 0 auto auto;z-index:5;min-width:180px;padding:8px;background:var(--cbv1-surface);border:1px solid var(--cbv1-line);border-radius:8px}
+.cb-personal-record__menu a{display:flex;align-items:center;gap:8px;padding:10px;min-height:44px;color:inherit;text-decoration:none}
+.cb-personal-record__menu a:hover{background:var(--soft)}
+.cb-personal-bottom{display:flex;justify-content:flex-end;border-top:1px solid var(--cbv1-line);padding:16px 0}
+@media(min-width:721px){.cb-personal-activity-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+@media(max-width:720px){.cb-personal-identity{grid-template-columns:auto minmax(0,1fr)}}
 .cb-personal-settings{width:min(100%,760px);display:grid;gap:14px}
 .cb-personal-settings h2{margin:0 0 .25em;font:900 clamp(1.35rem,4vw,2rem)/1.15 var(--cbv1-font-display);letter-spacing:-.03em}
 .cb-personal-settings .ac-card{margin:0;min-width:0}
@@ -112,13 +120,6 @@
 .cb-personal-identity__actions .ac-btn {
   white-space: normal;
   text-align: center;
-}
-.cb-personal-shell .cb-personal-tabs a[aria-current=page] {
-  border-color: var(--cbv1-pink);
-  color: var(--cbv1-green);
-}
-.cb-personal-shell .cb-personal-tabs a:hover {
-  background: var(--soft);
 }
 .cbv1-profile__map-preview {
   display: grid;
@@ -150,11 +151,10 @@
 
 .cb-personal-diary-map {
   display: grid;
-  grid-template-rows: minmax(240px, 320px) auto;
+  grid-template-rows: minmax(240px, 320px);
   border: 1px solid var(--cbv1-line);
   min-width: 0;
   overflow: hidden;
-  margin-block: 1rem;
+  border-radius: 6px;
 }
 .cb-personal-diary-map > :first-child { min-height: 0; min-width: 0; }
-.cb-personal-shell .cb-account-completed .ac-link { min-height: 44px; padding-inline: 0; }
