@@ -1,4 +1,5 @@
 import { SUPABASE_CONFIGURED, supabase } from '../lib/api';
+import {GPX_WORKSPACE_ENABLED} from '../lib/gpxRelease';
 import {verifiedSession} from '../lib/organizationClaimRequest';
 import type { PhotoTrack } from './GpxPhotoPosition';
 
@@ -13,7 +14,7 @@ export type GpxProposal = {
 };
 
 export type GpxReceipt = { id:string; status:'approved'|'pending'; reasons:string[]; publicId:string|null };
-export const GPX_CONTRIBUTION_ENABLED = SUPABASE_CONFIGURED && import.meta.env.VITE_COMMUNITY_GPX_ENABLED==='true';
+export const GPX_CONTRIBUTION_ENABLED = SUPABASE_CONFIGURED && GPX_WORKSPACE_ENABLED;
 
 export type GpxSubmissionSummary = {
   id:string; title:string; category:GpxProposal['kind']; status:'pending'|'approved'|'rejected'|'withdrawn';

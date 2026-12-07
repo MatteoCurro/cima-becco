@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { useAuthUser } from '../lib/auth';
 import { COMMUNITY_ACCOUNTS_READY } from '../lib/communityAccess';
+import { GPX_WORKSPACE_ENABLED } from '../lib/gpxRelease';
 import { homeHref } from '../lib/navigation';
 import { isEditorialAdmin } from '../lib/editorialCms';
 import { AuthModal } from './AuthModal';
@@ -18,7 +19,7 @@ const editorEnabled = import.meta.env.VITE_EDITORIAL_ADMIN_ENABLED === 'true';
 
 const unifiedWorkspace = import.meta.env.VITE_EDITORIAL_ADMIN_WORKSPACE_ENABLED === 'true';
 
-const LazyGpxReview = import.meta.env.VITE_COMMUNITY_GPX_ENABLED === 'true'
+const LazyGpxReview = GPX_WORKSPACE_ENABLED
   ? lazy(()=>import('./EditorialGpxReview').then(module=>({default:module.EditorialGpxReview}))) : null;
 const gpxReviewHref=()=>editorialAdminHref()+'?vista=gpx';
 const LazyOverview=lazy(()=>import('./EditorialAdminOverview').then(module=>({default:module.EditorialAdminOverview})));
