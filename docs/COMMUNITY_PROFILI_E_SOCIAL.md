@@ -179,3 +179,6 @@ La pipeline attuale usa **GitHub Actions pubbliche + GitHub Pages**. **Non spost
 - [Garmin Courses API](https://developer.garmin.com/gc-developer-program/enterprise/courses-api/), [Garmin FIT JavaScript](https://github.com/garmin/fit-javascript-sdk), [Ferrostar](https://github.com/stadiamaps/ferrostar), [MapLibre RN](https://github.com/maplibre/maplibre-react-native), [Organic Maps](https://github.com/organicmaps/organicmaps) — candidati per integrare, non funzionalità attive.
 
 **Regola finale:** prima pubblicare conoscenza accurata; poi organizzazioni che la mantengono; infine tracce e diario che la valorizzano. Nessun incentivo economico, social o algoritmico deve falsare un fatto geografico o una decisione di sicurezza.
+
+## Foto community — estensione iterazione 3
+Un solo servizio di contribuzione fotografica per entità Atlas, collegato a ID stabili e distinto dalle foto editoriali. Vedi [COMMUNITY_PHOTO_CONTRIBUTIONS.md](COMMUNITY_PHOTO_CONTRIBUTIONS.md). Il codice storico della migrazione 20261130133545 prevede nickname e bio pubblici di default per nuovi account confermati; non estendere tale default a foto, GPX, diario, completamenti o preferiti. Non modificare la scelta di visibilità già salvata. La pubblicazione delle foto segue il consenso e la revisione propri.
