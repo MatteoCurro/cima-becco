@@ -18,3 +18,17 @@ A commit `2831687`, 708 originali locali letti, 674 derivati WebP a 560 px; 34 o
 ## Integrazione Pages (flag OFF)
 
 `config/gym-index-thumbs.json` controlla con un solo valore il bundle e la produzione degli asset: OFF non installa Pillow e non produce asset; ON genera i soli derivati e il manifest compatto, poi passa dal limite Pages già esistente. Galleria, schede dettaglio e fonti restano immutate. Non confondere la configurazione in bozza con la pubblicazione.
+
+## Prima apertura mobile senza scorrere · 8 dicembre 2026
+
+Confronto Chromium 390×844, DPR 2, cache fredda, due bundle Vite di produzione dello stesso candidato `159f09f`, serviti in locale. Backend sintetico con risposta editoriale vuota, dati del catalogo identici al dominio (blob Git `1e63b124`), altre origini bloccate. Non si sono viste foto entro la piega, ma il browser ne ha precaricate **cinque** appena sotto: stesse identità in ON e OFF, 4 ridotte e 1 originale già ottimale, zero richieste duplicate.
+
+| Corpo delle risposte conteggiate | OFF | ON |
+| --- | ---: | ---: |
+| Cinque foto richieste | 366.220 B | 155.158 B |
+| Manifest aggiuntivo, non compresso | 0 B | 103.530 B |
+| Totale foto + manifest | 366.220 B | 258.688 B |
+
+**−57,6% per le foto**, **−29,4% includendo il manifest non compresso**. Il manifest misura 19.476 B con gzip locale; il sito comprime il catalogo JSON già online, ma il manifest delle miniature è tuttora 404, quindi non attribuiamo la stessa compressione al rilascio futuro finché non viene provata. Nessuna conclusione per la velocità percepita, LCP, altre schermate, meteo o mappe.
+
+Per ripetere: preparare gli asset della modalità ON, costruire con `VITE_GYM_INDEX_THUMBS=false/true` in directory separate, servire via HTTP locale con fallback a `index.html` su `/palestre/`. Entrambi i bundle usano `VITE_EDITORIAL_ADMIN_ENABLED=true`, `VITE_SUPABASE_URL=http://fixture.localhost:5412` e una chiave sintetica. Passare le due origini in ordine OFF, ON con `CB_GYM_QA_ORIGINS` a `node tests/fixtures/gym-index-first-load.mjs`; `BOARD_QA_CHROMIUM` può indicare il Chromium locale.
