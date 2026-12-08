@@ -56,7 +56,7 @@ insert into cima_atlas_v2_private.section_registry(kind,section_key,field_path,l
 on conflict do nothing;
 -- A registry path is stable, not an arbitrary JSON pointer from the client.
 create or replace function cima_cms_private.atlas_v2_field_specs(p_kind text,p_atlas_id text)
-returns table(field_key text,path text[],label text,value_type text,min_value numeric,max_value numeric,max_length integer,source_value jsonb,position integer)
+returns table(field_key text,path text[],label text,value_type text,min_value numeric,max_value numeric,max_length integer,source_value jsonb,"position" integer)
 language sql stable set search_path='' as $$
  with source as (select d.payload from cima_atlas_v2_private.entity_data d join public.cima_atlas_entities e using(entity_id) where e.kind=p_kind and e.atlas_id=p_atlas_id),
  specs as (
