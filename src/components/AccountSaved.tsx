@@ -25,7 +25,7 @@ export function AccountSaved({ tab }: { tab: SavedTab }) {
     const route = details.routes.get(slug);
     return {
       slug,
-      name: route?.name ?? nameFromSlug(slug),
+      name: route?.name ?? details.routeTitles?.get(slug) ?? (/^osm[-_]hiking[-_]\d+$/.test(slug) ? (details.ready ? 'Sentiero (titolo non disponibile)' : 'Caricamento titolo…') : nameFromSlug(slug)), 
       meta: route ? `Percorso · ${units.distance(route.distanceM)} · +${units.height(route.gainM)}` : 'Percorso',
       open: () => openMapWith({ kind: 'route', slug }),
     };
