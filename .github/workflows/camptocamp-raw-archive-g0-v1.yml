@@ -16,7 +16,7 @@ concurrency:
 jobs:
   archive:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
         with:
@@ -53,7 +53,7 @@ jobs:
           v=d.get('previousRunId')
           assert v is None or type(v) is int and v>0
           budget=d['budget']
-          assert type(budget) is int and 0<=budget<=300
+          assert type(budget) is int and 0<=budget<=5000
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:
               f.write(f'prior={v or ""}\nbudget={budget}\n')
           PY
@@ -64,8 +64,367 @@ jobs:
           run-id: ${{ steps.batch.outputs.prior }}
           github-token: ${{ github.token }}
           path: build/c2c-archive
-      - name: Acquire missing source details only
-        run: python -u scripts/camptocamp_raw_archive_g0_v1.py --cache build/old-c2c --cache build/old-route-metadata --live --budget "${{ steps.batch.outputs.budget }}"
+      - name: Validate downloaded predecessor and prepare run ledger
+        run: |
+          python - <<'PY'
+          import json, pathlib, sqlite3, shutil, os
+          root=pathlib.Path('build/c2c-archive')
+          root.mkdir(parents=True,exist_ok=True)
+          if os.environ.get('PRIOR'):
+              assert (root/'archive.sqlite').is_file(), 'missing prior SQLite checkpoint'
+              p=json.loads((root/'report.json').read_text())
+              assert p.get('publicationAllowed') is False, 'unexpected predecessor'
+              with sqlite3.connect(root/'archive.sqlite') as con:
+                  assert con.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
+          shutil.rmtree(root/'batch-reports',ignore_errors=True)
+          (root/'batch-reports').mkdir()
+          (root/'run-summary.json').unlink(missing_ok=True)
+          PY
+        env:
+          PRIOR: ${{ steps.batch.outputs.prior }}
+      - name: Acquire chunk 1 of 10 (up to 500 details)
+        id: chunk1
+        env:
+          BUDGET: ${{ steps.batch.outputs.budget }}
+        run: |
+          python - <<'PY'
+          import json, pathlib, os, shutil, subprocess
+          root=pathlib.Path('build/c2c-archive')
+          reports=root/'batch-reports'
+          completed=[json.loads(p.read_text()) for p in sorted(reports.glob('chunk-*.json'))]
+          used=sum(p['requests'] for p in completed)
+          remaining=int(os.environ['BUDGET'])-used
+          if remaining<=0 or any(p.get('stopReason') or not p.get('pending') for p in completed):
+              print('No more requests for this run')
+              raise SystemExit(0)
+          # Respect provider stop/pause from prior workflow too; operator
+          # must inspect a non-null stop reason before resuming.
+          if not completed and (root/'report.json').exists():
+              prior=json.loads((root/'report.json').read_text())
+              if prior.get('stopReason'):
+                  raise SystemExit('Prior run stopped; review provider pause/error before resuming')
+          subprocess.run(['python','-u','scripts/camptocamp_raw_archive_g0_v1.py','--cache','build/old-c2c','--cache','build/old-route-metadata','--live','--budget',str(min(500,remaining))],check=True)
+          report=json.loads((root/'report.json').read_text())
+          shutil.copy2(root/'report.json',reports/'chunk-01.json')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('saved=true\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: steps.chunk1.outputs.saved == 'true'
+        with:
+          name: cimabecco-c2c-raw-checkpoint-01
+          path: build/c2c-archive/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Acquire chunk 2 of 10 (up to 500 details)
+        id: chunk2
+        env:
+          BUDGET: ${{ steps.batch.outputs.budget }}
+        run: |
+          python - <<'PY'
+          import json, pathlib, os, shutil, subprocess
+          root=pathlib.Path('build/c2c-archive')
+          reports=root/'batch-reports'
+          completed=[json.loads(p.read_text()) for p in sorted(reports.glob('chunk-*.json'))]
+          used=sum(p['requests'] for p in completed)
+          remaining=int(os.environ['BUDGET'])-used
+          if remaining<=0 or any(p.get('stopReason') or not p.get('pending') for p in completed):
+              print('No more requests for this run')
+              raise SystemExit(0)
+          # Respect provider stop/pause from prior workflow too; operator
+          # must inspect a non-null stop reason before resuming.
+          if not completed and (root/'report.json').exists():
+              prior=json.loads((root/'report.json').read_text())
+              if prior.get('stopReason'):
+                  raise SystemExit('Prior run stopped; review provider pause/error before resuming')
+          subprocess.run(['python','-u','scripts/camptocamp_raw_archive_g0_v1.py','--cache','build/old-c2c','--cache','build/old-route-metadata','--live','--budget',str(min(500,remaining))],check=True)
+          report=json.loads((root/'report.json').read_text())
+          shutil.copy2(root/'report.json',reports/'chunk-02.json')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('saved=true\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: steps.chunk2.outputs.saved == 'true'
+        with:
+          name: cimabecco-c2c-raw-checkpoint-02
+          path: build/c2c-archive/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Acquire chunk 3 of 10 (up to 500 details)
+        id: chunk3
+        env:
+          BUDGET: ${{ steps.batch.outputs.budget }}
+        run: |
+          python - <<'PY'
+          import json, pathlib, os, shutil, subprocess
+          root=pathlib.Path('build/c2c-archive')
+          reports=root/'batch-reports'
+          completed=[json.loads(p.read_text()) for p in sorted(reports.glob('chunk-*.json'))]
+          used=sum(p['requests'] for p in completed)
+          remaining=int(os.environ['BUDGET'])-used
+          if remaining<=0 or any(p.get('stopReason') or not p.get('pending') for p in completed):
+              print('No more requests for this run')
+              raise SystemExit(0)
+          # Respect provider stop/pause from prior workflow too; operator
+          # must inspect a non-null stop reason before resuming.
+          if not completed and (root/'report.json').exists():
+              prior=json.loads((root/'report.json').read_text())
+              if prior.get('stopReason'):
+                  raise SystemExit('Prior run stopped; review provider pause/error before resuming')
+          subprocess.run(['python','-u','scripts/camptocamp_raw_archive_g0_v1.py','--cache','build/old-c2c','--cache','build/old-route-metadata','--live','--budget',str(min(500,remaining))],check=True)
+          report=json.loads((root/'report.json').read_text())
+          shutil.copy2(root/'report.json',reports/'chunk-03.json')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('saved=true\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: steps.chunk3.outputs.saved == 'true'
+        with:
+          name: cimabecco-c2c-raw-checkpoint-03
+          path: build/c2c-archive/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Acquire chunk 4 of 10 (up to 500 details)
+        id: chunk4
+        env:
+          BUDGET: ${{ steps.batch.outputs.budget }}
+        run: |
+          python - <<'PY'
+          import json, pathlib, os, shutil, subprocess
+          root=pathlib.Path('build/c2c-archive')
+          reports=root/'batch-reports'
+          completed=[json.loads(p.read_text()) for p in sorted(reports.glob('chunk-*.json'))]
+          used=sum(p['requests'] for p in completed)
+          remaining=int(os.environ['BUDGET'])-used
+          if remaining<=0 or any(p.get('stopReason') or not p.get('pending') for p in completed):
+              print('No more requests for this run')
+              raise SystemExit(0)
+          # Respect provider stop/pause from prior workflow too; operator
+          # must inspect a non-null stop reason before resuming.
+          if not completed and (root/'report.json').exists():
+              prior=json.loads((root/'report.json').read_text())
+              if prior.get('stopReason'):
+                  raise SystemExit('Prior run stopped; review provider pause/error before resuming')
+          subprocess.run(['python','-u','scripts/camptocamp_raw_archive_g0_v1.py','--cache','build/old-c2c','--cache','build/old-route-metadata','--live','--budget',str(min(500,remaining))],check=True)
+          report=json.loads((root/'report.json').read_text())
+          shutil.copy2(root/'report.json',reports/'chunk-04.json')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('saved=true\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: steps.chunk4.outputs.saved == 'true'
+        with:
+          name: cimabecco-c2c-raw-checkpoint-04
+          path: build/c2c-archive/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Acquire chunk 5 of 10 (up to 500 details)
+        id: chunk5
+        env:
+          BUDGET: ${{ steps.batch.outputs.budget }}
+        run: |
+          python - <<'PY'
+          import json, pathlib, os, shutil, subprocess
+          root=pathlib.Path('build/c2c-archive')
+          reports=root/'batch-reports'
+          completed=[json.loads(p.read_text()) for p in sorted(reports.glob('chunk-*.json'))]
+          used=sum(p['requests'] for p in completed)
+          remaining=int(os.environ['BUDGET'])-used
+          if remaining<=0 or any(p.get('stopReason') or not p.get('pending') for p in completed):
+              print('No more requests for this run')
+              raise SystemExit(0)
+          # Respect provider stop/pause from prior workflow too; operator
+          # must inspect a non-null stop reason before resuming.
+          if not completed and (root/'report.json').exists():
+              prior=json.loads((root/'report.json').read_text())
+              if prior.get('stopReason'):
+                  raise SystemExit('Prior run stopped; review provider pause/error before resuming')
+          subprocess.run(['python','-u','scripts/camptocamp_raw_archive_g0_v1.py','--cache','build/old-c2c','--cache','build/old-route-metadata','--live','--budget',str(min(500,remaining))],check=True)
+          report=json.loads((root/'report.json').read_text())
+          shutil.copy2(root/'report.json',reports/'chunk-05.json')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('saved=true\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: steps.chunk5.outputs.saved == 'true'
+        with:
+          name: cimabecco-c2c-raw-checkpoint-05
+          path: build/c2c-archive/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Acquire chunk 6 of 10 (up to 500 details)
+        id: chunk6
+        env:
+          BUDGET: ${{ steps.batch.outputs.budget }}
+        run: |
+          python - <<'PY'
+          import json, pathlib, os, shutil, subprocess
+          root=pathlib.Path('build/c2c-archive')
+          reports=root/'batch-reports'
+          completed=[json.loads(p.read_text()) for p in sorted(reports.glob('chunk-*.json'))]
+          used=sum(p['requests'] for p in completed)
+          remaining=int(os.environ['BUDGET'])-used
+          if remaining<=0 or any(p.get('stopReason') or not p.get('pending') for p in completed):
+              print('No more requests for this run')
+              raise SystemExit(0)
+          # Respect provider stop/pause from prior workflow too; operator
+          # must inspect a non-null stop reason before resuming.
+          if not completed and (root/'report.json').exists():
+              prior=json.loads((root/'report.json').read_text())
+              if prior.get('stopReason'):
+                  raise SystemExit('Prior run stopped; review provider pause/error before resuming')
+          subprocess.run(['python','-u','scripts/camptocamp_raw_archive_g0_v1.py','--cache','build/old-c2c','--cache','build/old-route-metadata','--live','--budget',str(min(500,remaining))],check=True)
+          report=json.loads((root/'report.json').read_text())
+          shutil.copy2(root/'report.json',reports/'chunk-06.json')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('saved=true\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: steps.chunk6.outputs.saved == 'true'
+        with:
+          name: cimabecco-c2c-raw-checkpoint-06
+          path: build/c2c-archive/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Acquire chunk 7 of 10 (up to 500 details)
+        id: chunk7
+        env:
+          BUDGET: ${{ steps.batch.outputs.budget }}
+        run: |
+          python - <<'PY'
+          import json, pathlib, os, shutil, subprocess
+          root=pathlib.Path('build/c2c-archive')
+          reports=root/'batch-reports'
+          completed=[json.loads(p.read_text()) for p in sorted(reports.glob('chunk-*.json'))]
+          used=sum(p['requests'] for p in completed)
+          remaining=int(os.environ['BUDGET'])-used
+          if remaining<=0 or any(p.get('stopReason') or not p.get('pending') for p in completed):
+              print('No more requests for this run')
+              raise SystemExit(0)
+          # Respect provider stop/pause from prior workflow too; operator
+          # must inspect a non-null stop reason before resuming.
+          if not completed and (root/'report.json').exists():
+              prior=json.loads((root/'report.json').read_text())
+              if prior.get('stopReason'):
+                  raise SystemExit('Prior run stopped; review provider pause/error before resuming')
+          subprocess.run(['python','-u','scripts/camptocamp_raw_archive_g0_v1.py','--cache','build/old-c2c','--cache','build/old-route-metadata','--live','--budget',str(min(500,remaining))],check=True)
+          report=json.loads((root/'report.json').read_text())
+          shutil.copy2(root/'report.json',reports/'chunk-07.json')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('saved=true\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: steps.chunk7.outputs.saved == 'true'
+        with:
+          name: cimabecco-c2c-raw-checkpoint-07
+          path: build/c2c-archive/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Acquire chunk 8 of 10 (up to 500 details)
+        id: chunk8
+        env:
+          BUDGET: ${{ steps.batch.outputs.budget }}
+        run: |
+          python - <<'PY'
+          import json, pathlib, os, shutil, subprocess
+          root=pathlib.Path('build/c2c-archive')
+          reports=root/'batch-reports'
+          completed=[json.loads(p.read_text()) for p in sorted(reports.glob('chunk-*.json'))]
+          used=sum(p['requests'] for p in completed)
+          remaining=int(os.environ['BUDGET'])-used
+          if remaining<=0 or any(p.get('stopReason') or not p.get('pending') for p in completed):
+              print('No more requests for this run')
+              raise SystemExit(0)
+          # Respect provider stop/pause from prior workflow too; operator
+          # must inspect a non-null stop reason before resuming.
+          if not completed and (root/'report.json').exists():
+              prior=json.loads((root/'report.json').read_text())
+              if prior.get('stopReason'):
+                  raise SystemExit('Prior run stopped; review provider pause/error before resuming')
+          subprocess.run(['python','-u','scripts/camptocamp_raw_archive_g0_v1.py','--cache','build/old-c2c','--cache','build/old-route-metadata','--live','--budget',str(min(500,remaining))],check=True)
+          report=json.loads((root/'report.json').read_text())
+          shutil.copy2(root/'report.json',reports/'chunk-08.json')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('saved=true\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: steps.chunk8.outputs.saved == 'true'
+        with:
+          name: cimabecco-c2c-raw-checkpoint-08
+          path: build/c2c-archive/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Acquire chunk 9 of 10 (up to 500 details)
+        id: chunk9
+        env:
+          BUDGET: ${{ steps.batch.outputs.budget }}
+        run: |
+          python - <<'PY'
+          import json, pathlib, os, shutil, subprocess
+          root=pathlib.Path('build/c2c-archive')
+          reports=root/'batch-reports'
+          completed=[json.loads(p.read_text()) for p in sorted(reports.glob('chunk-*.json'))]
+          used=sum(p['requests'] for p in completed)
+          remaining=int(os.environ['BUDGET'])-used
+          if remaining<=0 or any(p.get('stopReason') or not p.get('pending') for p in completed):
+              print('No more requests for this run')
+              raise SystemExit(0)
+          # Respect provider stop/pause from prior workflow too; operator
+          # must inspect a non-null stop reason before resuming.
+          if not completed and (root/'report.json').exists():
+              prior=json.loads((root/'report.json').read_text())
+              if prior.get('stopReason'):
+                  raise SystemExit('Prior run stopped; review provider pause/error before resuming')
+          subprocess.run(['python','-u','scripts/camptocamp_raw_archive_g0_v1.py','--cache','build/old-c2c','--cache','build/old-route-metadata','--live','--budget',str(min(500,remaining))],check=True)
+          report=json.loads((root/'report.json').read_text())
+          shutil.copy2(root/'report.json',reports/'chunk-09.json')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('saved=true\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: steps.chunk9.outputs.saved == 'true'
+        with:
+          name: cimabecco-c2c-raw-checkpoint-09
+          path: build/c2c-archive/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Acquire chunk 10 of 10 (up to 500 details)
+        id: chunk10
+        env:
+          BUDGET: ${{ steps.batch.outputs.budget }}
+        run: |
+          python - <<'PY'
+          import json, pathlib, os, shutil, subprocess
+          root=pathlib.Path('build/c2c-archive')
+          reports=root/'batch-reports'
+          completed=[json.loads(p.read_text()) for p in sorted(reports.glob('chunk-*.json'))]
+          used=sum(p['requests'] for p in completed)
+          remaining=int(os.environ['BUDGET'])-used
+          if remaining<=0 or any(p.get('stopReason') or not p.get('pending') for p in completed):
+              print('No more requests for this run')
+              raise SystemExit(0)
+          # Respect provider stop/pause from prior workflow too; operator
+          # must inspect a non-null stop reason before resuming.
+          if not completed and (root/'report.json').exists():
+              prior=json.loads((root/'report.json').read_text())
+              if prior.get('stopReason'):
+                  raise SystemExit('Prior run stopped; review provider pause/error before resuming')
+          subprocess.run(['python','-u','scripts/camptocamp_raw_archive_g0_v1.py','--cache','build/old-c2c','--cache','build/old-route-metadata','--live','--budget',str(min(500,remaining))],check=True)
+          report=json.loads((root/'report.json').read_text())
+          shutil.copy2(root/'report.json',reports/'chunk-10.json')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('saved=true\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: steps.chunk10.outputs.saved == 'true'
+        with:
+          name: cimabecco-c2c-raw-checkpoint-10
+          path: build/c2c-archive/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Summarize all chunks in this execution
+        if: always()
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          root=pathlib.Path('build/c2c-archive')
+          if not (root/'report.json').exists():raise SystemExit(0)
+          reports=[json.loads(p.read_text()) for p in sorted((root/'batch-reports').glob('chunk-*.json'))]
+          latest=json.loads((root/'report.json').read_text())
+          result={'chunksCompleted':len(reports),'requests':sum(p['requests'] for p in reports),'newDetails':sum(p['newDetails'] for p in reports),'pending':latest.get('pending'),'detailsByOrigin':latest.get('detailsByOrigin'),'stopReason':latest.get('stopReason'),'publicationAllowed':False}
+          (root/'run-summary.json').write_text(json.dumps(result,indent=2)+'\n')
+          print(json.dumps(result,indent=2))
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:

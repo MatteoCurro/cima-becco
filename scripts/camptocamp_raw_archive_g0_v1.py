@@ -190,7 +190,19 @@ def run(args):
     out=args.out;out.mkdir(parents=True,exist_ok=True)
     country,meta=boundary(out);p=prep(country)
     con=open_db(out/"archive.sqlite")
-    stats=seed(con,args.inventory,args.cache,country,p)
+    # The two inventory files and the boundary are immutable inputs to a batch.
+    fingerprint=hashlib.sha256()
+    for kind in sorted(KINDS):
+        with (args.inventory/(kind+"_inventory.json")).open("rb") as src:
+            for block in iter(lambda: src.read(1048576), b""):
+                fingerprint.update(block)
+    stats_key="seed_stats_v2:"+meta["geometrySha256"]+":"+fingerprint.hexdigest()
+    saved=con.execute("SELECT value FROM state WHERE key=?",(stats_key,)).fetchone()
+    if saved:
+        stats=json.loads(saved[0])
+    else:
+        stats=seed(con,args.inventory,args.cache,country,p)
+        con.execute("INSERT OR REPLACE INTO state VALUES(?,?)",(stats_key,dumps(stats)));con.commit()
     calls=0;ok=0;stop=None;errors=[]
     state=con.execute("SELECT value FROM state WHERE key='pause_until'").fetchone()
     if state and dt.datetime.fromisoformat(state[0])>dt.datetime.now(dt.timezone.utc):stop="provider_pause"
@@ -204,6 +216,10 @@ def run(args):
                 ok+=1
                 con.execute("INSERT INTO request_log VALUES(?,?,?,?)",(kind,i,now(),"ok"));con.commit()
                 if ok%25==0:print("new details",ok,"requests",calls,flush=True)
+                if ok%100==0:
+                    # Each detail is committed already; additionally record a
+                    # local checkpoint every 100 successful acquisitions.
+                    save(out/"checkpoint.json",{"generatedAt":now(),"newDetailsInChunk":ok,"requestsInChunk":calls,"totalDetails":con.execute("SELECT count(*) FROM detail").fetchone()[0],"publicationAllowed":False})
             except HTTPError as e:
                 stop=f"HTTP {e.code}"
                 retry=e.headers.get("Retry-After")
@@ -228,6 +244,7 @@ def run(args):
         "detailsByScope":dict(con.execute("SELECT kind||':'||scope,count(*) FROM detail GROUP BY kind,scope")),
         "pending":sum(1 for _ in queue(con)),"newDetails":ok,"requests":calls,"stopReason":stop,"errors":errors,
         "note":"G0 source evidence; territorial review of foreign/ambiguous points and licensing required. No GPX synthesis, normalization or publishing."}
+    report["totalDetails"]=con.execute("SELECT count(*) FROM detail").fetchone()[0]
     con.close();save(out/"report.json",report);print(json.dumps(report,indent=2),flush=True)
 
 def self_test():
@@ -256,6 +273,6 @@ if __name__=="__main__":
     a.add_argument("--live",action="store_true")
     a.add_argument("--self-test",action="store_true")
     args=a.parse_args()
-    if not 0<=args.budget<=300:raise SystemExit("bounded batch only")
+    if not 0<=args.budget<=5000:raise SystemExit("bounded batch only")
     if args.self_test:self_test()
     else:run(args)
