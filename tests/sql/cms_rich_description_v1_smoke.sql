@@ -35,13 +35,31 @@ begin
   perform public.cima_cms_description_publication_set('gym','it-gym-900010','withdraw',v3,1);
   if exists(select from public.cima_cms_description_rich_public('gym','it-gym-900010')) then raise exception 'withdraw failed'; end if;
 end $test$;
+do $test$
+declare v1 uuid;
+begin
+  select revision_id into v1 from public.cima_cms_save_revision('refuge','osm:way:200336118',null,
+   '{"description":"Rifugio","description_v1":{"version":1,"body":{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"Rifugio","marks":[{"type":"italic"}]}]}]}}}');
+  perform public.cima_cms_description_publication_set('refuge','osm:way:200336118','publish',v1,0);
+end $test$;
 reset role;
 set local role anon;
-do $$ begin
+select set_config('request.jwt.claim.sub','',true);
+do $ begin
+ if (select description_v1#>>'{body,content,0,content,0,text}' from public.cima_cms_description_rich_public('refuge','osm:way:200336118')) is distinct from 'Rifugio' then
+   raise exception 'anonymous published document unavailable';
+ end if;
+ if exists(select from public.cima_cms_description_rich_public('bivouac','osm:way:200336118')) then raise exception 'cross-kind projection'; end if;
  if exists(select from public.cima_cms_description_rich_public('gym','it-gym-900010')) then raise exception 'withdrawn document leaked'; end if;
  begin
   perform public.cima_cms_get_entry('gym','it-gym-900010');
   raise exception 'anon got private data';
  exception when insufficient_privilege then null; end;
-end $$;
+end $;
+reset role;
+update cima_cms_private.targets set active=false where (kind,atlas_id)=('refuge','osm:way:200336118');
+set local role anon;
+do $ begin
+ if exists(select from public.cima_cms_description_rich_public('refuge','osm:way:200336118')) then raise exception 'inactive record exposed'; end if;
+end $;
 rollback;
