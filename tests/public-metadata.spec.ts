@@ -140,3 +140,13 @@ test('gym index puts labelled facts before the preview and leaves room to open t
   await expect(row.locator('.cbv1-row__arrow')).toBeVisible();
   expect(await row.locator('.cbv1-row__visual').evaluate(e=>e.getBoundingClientRect().height)).toBeGreaterThan(125);
 });
+
+test('a published terrain route visibly marks the gain and loss as estimates', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const reply = await page.goto('/route/osm-hiking-12208412/', { waitUntil: 'domcontentloaded' });
+  expect(reply?.ok()).toBe(true);
+  await expect(page.getByRole('heading', { level: 1, name: /Sentiero delle Formichelle/i })).toBeVisible();
+  const metrics = page.locator('.cb-detail-metrics[aria-label="Dati principali del percorso"]');
+  await expect(metrics.getByText('Dislivello positivo stimato', { exact: true })).toBeVisible();
+  await expect(metrics.getByText('Dislivello negativo stimato', { exact: true })).toBeVisible();
+});

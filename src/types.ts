@@ -184,6 +184,8 @@ export interface Route extends AtlasEntityMetadata {
   proposalKind?: 'closed-loop';
   proposalStart?: { label: string; source: string };
   proposalLegs?: { slug: string; code: string; orientation: 'source-forward' | 'source-reverse' }[];
+  /** OSM2CAI catalogue state, preserved only when explicit in the source. */
+  caiSda?: 0 | 1 | 2 | 3 | 4;
   /** Original file, for routes contributed through the site. */
   gpxUrl?: string;
   /** Community routes only: how often the GPX file was fetched. */
