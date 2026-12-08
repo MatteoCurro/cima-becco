@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import {atlasV2PreviewEnabled,readAtlasV2Candidate,candidateBase,mergeLegacy,type Candidate} from './atlasV2Cms';
 import {descriptionFromEditor} from './cmsRichDescription';
 import { differences, getEntry, listRevisions, restoreRevision, saveRevision,
   type EditorialContent, type Entry, type FieldKey, type Revision, type RevisionTarget } from './editorialCms';
@@ -7,6 +8,8 @@ import { differences, getEntry, listRevisions, restoreRevision, saveRevision,
  * own separate drafts. The expected revision is always enforced by the RPC. */
 export function useEditorialRevision(target: RevisionTarget) {
   const [entry, setEntry] = useState<Entry | null | undefined>(undefined);
+  const [candidate,setCandidate]=useState<Candidate|null>(null);
+  const [base,setBase]=useState<EditorialContent>({});
   const [draft, setDraft] = useState<EditorialContent>({});
   const [revisions, setRevisions] = useState<Revision[]>([]);
   const [pending, setPending] = useState(false);
@@ -20,10 +23,13 @@ export function useEditorialRevision(target: RevisionTarget) {
 
   useEffect(() => {
     let current = true;
-    Promise.all([getEntry(target), listRevisions(target)]).then(([row, history]) => {
+    Promise.all([getEntry(target), listRevisions(target),atlasV2PreviewEnabled()?readAtlasV2Candidate(target):Promise.resolve(null)]).then(([row, history, source]) => {
       if (!current) return;
       setEntry(row);
-      setDraft(row?.content ?? {});
+      setCandidate(source);
+      const initial=candidateBase(source,target);
+      setBase(initial);
+      setDraft(mergeLegacy(initial,row?.content));
       setRevisions(history);
       setLoadError(false);
     }).catch(() => {
@@ -32,7 +38,7 @@ export function useEditorialRevision(target: RevisionTarget) {
     return () => { current = false; historyRequest.current++; };
   }, [target, attempt]);
 
-  const dirty = Boolean(richProblem)||differences(target.kind, entry?.content ?? {}, draft).length > 0;
+  const dirty = Boolean(richProblem)||differences(target.kind, mergeLegacy(base,entry?.content), draft).length > 0;
   useEffect(() => {
     if (!dirty && !pending) return;
     const warn = (event: BeforeUnloadEvent) => { event.preventDefault(); event.returnValue = ''; };
@@ -66,7 +72,7 @@ export function useEditorialRevision(target: RevisionTarget) {
   }
   function discard() {
     if (lock.current || entry === undefined) return;
-    setDraft(entry?.content ?? {});
+    setDraft(mergeLegacy(base,entry?.content));
     setRichProblem('');setEditorEpoch(n=>n+1);
     setMessage('Modifiche locali scartate. La versione salvata non è cambiata.');
   }
@@ -87,7 +93,7 @@ export function useEditorialRevision(target: RevisionTarget) {
   }
   function acceptEntry(row: Entry, success: string) {
     setEntry(row);
-    setDraft(row.content);
+    setDraft(mergeLegacy(base,row.content));
     setRichProblem('');setEditorEpoch(n=>n+1);
     setMessage(success);
     return refreshHistory(success);
@@ -113,7 +119,7 @@ export function useEditorialRevision(target: RevisionTarget) {
     void acceptEntry(row, 'Proposta adottata come revisione privata.');
   }
 
-  return { entry, draft, revisions, dirty, pending, loadError, message, retryLoad,
+  return { candidate, entry, draft, revisions, dirty, pending, loadError, message, retryLoad,
     changeField, changeRichDescription, richProblem, editorEpoch, discard, save: () => commit(), restore: (revision: Revision, confirmed: boolean) => commit(revision, confirmed),
     adopt, setExternalBusy };
 }
