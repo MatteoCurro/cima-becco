@@ -1,25 +1,49 @@
-name: Alpinismo archive macro import
+name: Alpinismo historical evidence — atlas expansion
 on:
   push:
     branches:
       - archive/alpinismo-macro-20261207
 permissions:
   contents: read
+  actions: read
+concurrency:
+  group: alpinismo-archive-macro-v1
+  cancel-in-progress: false
 jobs:
-  enrich:
+  collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python3 -m py_compile archive/alpinismo/macro_import.py
-      - run: python3 archive/alpinismo/macro_import.py --self-test --out build/alpinismo-archive
-      - run: python3 -u archive/alpinismo/macro_import.py --out build/alpinismo-archive
+      - name: Restore successful macro archive
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: cimabecco-alpinismo-macro-staging
+          run-id: 47987872576
+          github-token: ${{ github.token }}
+          path: build/alpinismo-previous
+      - name: Test evidence collector
+        run: |
+          python3 -m py_compile archive/alpinismo/collect_first_ascents.py
+          python3 archive/alpinismo/collect_first_ascents.py --self-test --out build/alpinismo-evidence
+      - name: Collect new historical evidence
+        run: python3 -u archive/alpinismo/collect_first_ascents.py --out build/alpinismo-evidence --previous build/alpinismo-previous
+      - name: Summarize
+        if: always()
+        run: |
+          if [ -f build/alpinismo-evidence/report.json ]; then
+            echo '## Historical evidence only (not deduplicated or published)' >> "$GITHUB_STEP_SUMMARY"
+            echo '~~~json' >> "$GITHUB_STEP_SUMMARY"
+            cat build/alpinismo-evidence/report.json >> "$GITHUB_STEP_SUMMARY"
+            echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: cimabecco-alpinismo-macro-staging
-          path: build/alpinismo-archive/
+          name: cimabecco-alpinismo-first-ascent-evidence
+          path: build/alpinismo-evidence/
           if-no-files-found: warn
           retention-days: 30

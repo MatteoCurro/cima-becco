@@ -1,0 +1,163 @@
+[
+  {
+    "id": "wikidata",
+    "url": "https://www.wikidata.org/",
+    "rights": "CC0",
+    "scope": "P793 Q1194369, P585, P710; preserve qualifiers/references",
+    "status": "active"
+  },
+  {
+    "id": "wikipedia-prominence-3000",
+    "url": "https://en.wikipedia.org/wiki/List_of_prominent_mountains_of_the_Alps_above_3000_m",
+    "rights": "CC BY-SA 4.0",
+    "scope": "537 principal summits, years when known; italic years earlier attainment",
+    "status": "active"
+  },
+  {
+    "id": "wikipedia-prominence-2500",
+    "url": "https://en.wikipedia.org/wiki/List_of_prominent_mountains_of_the_Alps_(2500–2999_m)",
+    "rights": "CC BY-SA 4.0",
+    "scope": "514 principal summits, years when known",
+    "status": "active"
+  },
+  {
+    "id": "wikipedia-global-first",
+    "url": "https://en.wikipedia.org/wiki/List_of_first_ascents_of_mountain_summits",
+    "rights": "CC BY-SA 4.0",
+    "scope": "dates and participants; restrict Alps and Apennines",
+    "status": "active"
+  },
+  {
+    "id": "wikipedia-swiss-3000",
+    "url": "https://en.wikipedia.org/wiki/List_of_mountains_of_Switzerland_above_3000_m",
+    "rights": "CC BY-SA 4.0",
+    "scope": "summits and ascent dates",
+    "status": "active"
+  },
+  {
+    "id": "wikipedia-uiaa-4000",
+    "url": "https://en.wikipedia.org/wiki/List_of_mountains_of_the_Alps_over_4000_metres",
+    "rights": "CC BY-SA 4.0",
+    "scope": "82 UIAA summits; overlap with historical archive",
+    "status": "active"
+  },
+  {
+    "id": "alpinwiki",
+    "url": "https://www.alpinwiki.at/portal/",
+    "rights": "permission/export terms to verify",
+    "scope": "peak first ascents, route openings, winter ascents, climbers",
+    "status": "request_export"
+  },
+  {
+    "id": "erstersteiger",
+    "url": "https://www.erstersteiger.de/info.php",
+    "rights": "permission/export terms to verify",
+    "scope": "first ascents of alpine peaks",
+    "status": "request_export"
+  },
+  {
+    "id": "climbing-history",
+    "url": "https://climbing-history.org/faqs",
+    "rights": "attribution required; contact for large extracts",
+    "scope": "routes, climbers, summit history",
+    "status": "request_export"
+  },
+  {
+    "id": "camptocamp",
+    "url": "https://github.com/c2corg/v6_api",
+    "rights": "Creative Commons; verify route revision/licence/attribution",
+    "scope": "route history and topographic links",
+    "status": "pilot"
+  },
+  {
+    "id": "cai-teca",
+    "url": "https://tecadigitale.cai.it/",
+    "rights": "verify individual document rights",
+    "scope": "historical chronicle of new ascents",
+    "status": "bibliographic_review"
+  },
+  {
+    "id": "sat",
+    "url": "https://www.sat.tn.it/dolomiti-in-biblioteca-2-le-prime-ascensioni/",
+    "rights": "verify individual document rights",
+    "scope": "Dolomites historical sources",
+    "status": "bibliographic_review"
+  },
+  {
+    "id": "alpinejournal",
+    "url": "https://alpinejournal.org.uk/Background/About.html",
+    "rights": "copyright; permission needed for reproducing articles",
+    "scope": "6649 articles through 2020; factual source references",
+    "status": "bibliographic_review"
+  },
+  {
+    "id": "historisches-alpenarchiv",
+    "url": "https://www.alpenverein.at/portal/museum-archiv/historisches-archiv/recherche/",
+    "rights": "verify individual record rights",
+    "scope": "200000+ archival records; not count of ascents",
+    "status": "bibliographic_review"
+  },
+  {
+    "id": "planetmountain",
+    "url": "https://www.planetmountain.com/",
+    "rights": "permission/bulk access to verify",
+    "scope": "first ascensionists on route pages",
+    "status": "request_export"
+  },
+  {
+    "id": "sac",
+    "url": "https://www.sac-cas.ch/en/huts-and-tours/sac-route-portal/",
+    "rights": "permission/bulk access to verify",
+    "scope": "first ascents, winter ascents, route references",
+    "status": "request_export"
+  },
+  {
+    "id": "openbeta",
+    "url": "https://github.com/OpenBeta/climbing-data",
+    "rights": "check source dataset licences",
+    "scope": "rock climbing inventory, not guaranteed ascent dates",
+    "status": "crosswalk_only"
+  },
+  {
+    "id": "openclimbing",
+    "url": "https://openclimbing.org/export",
+    "rights": "OSM ODbL / Wikimedia per source",
+    "scope": "routes and topo geographic identity",
+    "status": "crosswalk_only"
+  },
+  {
+    "id": "open-peaks",
+    "url": "https://github.com/open-peaks/data",
+    "rights": "verify repository data licence",
+    "scope": "geometry, no historical fields in schema",
+    "status": "low_priority"
+  },
+  {
+    "id": "thecrag",
+    "url": "https://www.thecrag.com/article/API",
+    "rights": "verify access and reuse terms",
+    "scope": "first ascent fields and route history",
+    "status": "request_export"
+  },
+  {
+    "id": "coolidge1908",
+    "url": "https://archive.org/search?query=The+Alps+in+nature+and+history+Coolidge",
+    "rights": "public domain status per edition/territory",
+    "scope": "historical peak chronology",
+    "status": "bibliographic_review"
+  },
+  {
+    "id": "studer1896",
+    "url": "https://archive.org/search?query=Gottlieb+Studer+Ueber+Eis+und+Schnee",
+    "rights": "public domain status per edition/territory",
+    "scope": "Swiss first ascents",
+    "status": "bibliographic_review"
+  },
+  {
+    "id": "ostalp1894",
+    "url": "https://archive.org/search?query=Die+Erschliessung+der+Ostalpen",
+    "rights": "public domain status per edition/territory",
+    "scope": "Eastern Alps historical ascents",
+    "status": "bibliographic_review"
+  }
+]
