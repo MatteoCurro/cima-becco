@@ -526,6 +526,150 @@
       12675318
     ],
     "addedReserves": 0,
-    "important": "Non trattare Castelmonte 506 in Umbria come Castelmonte FVG; 601E non coincide esattamente con il candidato di fonte CAI; nessuna vista dello stato di apertura."
+    "important": "Non trattare Castelmonte 506 in Umbria come Castelmonte FVG; 601E non coincide esattamente con il candidato di fonte CAI; nessuna vista dello stato di apertura.",
+    "documentedUnstaged": [
+      14190748
+    ],
+    "equivalence": {
+      "osmId": 14190748,
+      "replacedEdges": 1,
+      "newEdges": 2,
+      "maxDeviationM": 0.003,
+      "lengthBeforeM": 41.7,
+      "lengthAfterM": 41.7,
+      "otherEdgesIdentical": 2082,
+      "sameEndpoints": true,
+      "existingSourceGeometryRetained": true,
+      "reason": "Il nodo OSM aggiunto cade sulla semiretta interna, non cambia l’allineamento del segmento né collega tratti distinti. Ente civico identifica codice e località; accesso riscontrato su viabilità esistente, non una conferma di apertura o del punto di parcheggio."
+    },
+    "holds": {
+      "11098360": "Identità del 344 confermata dall’ente, ma la geometria attuale diverge anche sugli estremi: confrontare KML del Parco.",
+      "12207851": "Non usare fonti relative a Castelmonte in FVG per questa relazione umbra.",
+      "12675318": "Servono corrispondenza con la scheda CAI locale e audit dei quattro archi variati; non si deduce l’identità dalla sola mappa della Sila.",
+      "12680078": "Cambio rilevante di allineamento; serve fonte attuale."
+    }
+  },
+  "accessCheck": {
+    "scope": "reserve metadata and topology; no approval/opening",
+    "rows": [
+      {
+        "osmId": 12675318,
+        "ref": "339",
+        "start": "Bivio SP 22",
+        "end": "Calaro",
+        "distanceM": 6379,
+        "evidence": {
+          "startNode": 892488657,
+          "endNode": 4790565499,
+          "url": "https://www.caicatanzaro.it/wordpress/wp-content/uploads/2023/01/mappadescrizionesila.pdf",
+          "finding": "Identità da verificare sulle singole righe della mappa CAI, non dedotta da nome dell'area."
+        },
+        "nearbyLive": 118,
+        "comparedDraft": 400,
+        "exactLiveId": false,
+        "nearDuplicates": [],
+        "sharedNodeWays": {
+          "start": [
+            {
+              "id": 105299622,
+              "highway": "tertiary",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 939798359,
+              "highway": "track",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            }
+          ],
+          "end": [
+            {
+              "id": 486440529,
+              "highway": "track",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 939798360,
+              "highway": "path",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            }
+          ]
+        }
+      },
+      {
+        "osmId": 14190748,
+        "ref": "350",
+        "start": "Collelungo (La Rota)",
+        "end": "Fonte Colombo",
+        "distanceM": 21117,
+        "evidence": {
+          "startNode": 1837979780,
+          "endNode": 9443210170,
+          "url": "https://www.uacollelungosabino.it/itinerari/itinerario-rurale/la-strada-romana-strada-di-transumanza",
+          "finding": "Ente locale conferma codice e piazza La Rota; posizione precisa vs nodo da misurare."
+        },
+        "nearbyLive": 334,
+        "comparedDraft": 400,
+        "exactLiveId": false,
+        "nearDuplicates": [],
+        "sharedNodeWays": {
+          "start": [
+            {
+              "id": 81539942,
+              "highway": "tertiary",
+              "name": "Strada provinciale 44 di Casaprota",
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 1213733230,
+              "highway": "unclassified",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            }
+          ],
+          "end": [
+            {
+              "id": 1024052507,
+              "highway": "tertiary",
+              "name": "Via Vena",
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 1064447050,
+              "highway": "tertiary",
+              "name": "Via Vena",
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            }
+          ]
+        }
+      }
+    ]
   }
 }
