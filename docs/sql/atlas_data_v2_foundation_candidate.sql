@@ -64,3 +64,22 @@ insert into cima_atlas_v2_private.section_registry(kind,section_key,field_path,l
 ('ferrata','planning',array['planning'],'Pianificazione',50)
 on conflict do nothing;
 commit;
+begin;
+alter table cima_atlas_v2_private.entity_data add column if not exists external_fields jsonb not null default '{}'::jsonb check (jsonb_typeof(external_fields)='object');
+insert into cima_atlas_v2_private.section_registry(kind,section_key,field_path,label,position) values
+('ferrata','summary',array['editorial','summary'],'Sommario',5),
+('ferrata','description',array['editorial','ferrata'],'Salita / relazione',10),
+('ferrata','approach',array['editorial','approach'],'Avvicinamento',20),
+('ferrata','return',array['editorial','return'],'Discesa e rientro',40),
+('ferrata','planning',array['editorial','planning'],'Pianificazione',50),
+('trail','description',array['description'],'Descrizione',10),
+('trail','approach',array['approachDescription'],'Avvicinamento',20),
+('trail','return',array['returnDescription'],'Rientro',40),
+('summit','description',array['description'],'Descrizione',10),
+('refuge','description',array['description'],'Descrizione',10),
+('bivouac','description',array['description'],'Descrizione',10),
+('municipality','description',array['description'],'Descrizione',10),
+('gym','description',array['description'],'Descrizione',10),
+('cai','description',array['description'],'Descrizione',10)
+on conflict do nothing;
+commit;
