@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'scripts/import_cai_board_v1.py'
+      - 'scripts/stage_cai_course_refresh_v1.py'
+      - 'tests/test_cai_course_refresh_v1.py'
       - 'scripts/stage_cai_g2_board_feeds_v1.py'
       - 'scripts/merge_cai_g2_board_feeds_v1.py'
       - 'tests/test_import_cai_board_v1.py'
@@ -26,6 +28,34 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  course-review:
+    # Additive evidence only: independent of the existing news release.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test date provenance, scope, stable identity and outage behavior
+        run: python -m unittest discover -s tests -p 'test_cai_course_refresh_v1.py' -v
+      - name: Read-only course review on official sites
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          args=()
+          if [ "$EVENT_NAME" = 'pull_request' ]; then
+            args+=(--organization-id org:cai:sezione:9220008)
+          fi
+          python scripts/stage_cai_course_refresh_v1.py \
+            --release public/data/atlas/cai-organizations-v1.json \
+            --output build/cai-course-review/report.json "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cai-course-refresh-review-only
+          path: build/cai-course-review/report.json
+          retention-days: 14
+
   plan:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
