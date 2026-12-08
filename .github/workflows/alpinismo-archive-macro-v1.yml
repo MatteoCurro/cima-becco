@@ -1,4 +1,4 @@
-name: Alpinismo — person and historical graph V2 (archive only)
+name: Alpinismo — V3 atlas links and preview data (archive only)
 on:
   push:
     branches:
@@ -7,54 +7,39 @@ permissions:
   contents: read
   actions: read
 jobs:
-  consolidate:
+  v3:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
-          name: cimabecco-alpinismo-consolidated-v1
-          run-id: 48058049414
+          name: cimabecco-alpinismo-person-events-v2
+          run-id: 48071490856
           github-token: ${{ github.token }}
           path: build/previous
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v4
         with:
-          name: cimabecco-alpinismo-macro-staging
-          run-id: 47987872576
-          github-token: ${{ github.token }}
-          path: build/macro
-      - uses: actions/download-artifact@v4
-        continue-on-error: true
-        with:
-          name: cimabecco-alpinismo-person-events-v2
-          run-id: 48070489112
-          github-token: ${{ github.token }}
-          path: build/recovery
-      - name: Restore successful request cache only
-        run: |
-          mkdir -p build/v2/cache
-          if [ -d build/recovery/cache ]; then cp -a build/recovery/cache/. build/v2/cache/; fi
-      - name: Validate historical extraction and grouping
-        run: |
-          python3 -m py_compile archive/alpinismo/consolidate_people_events_v2.py
-          python3 archive/alpinismo/consolidate_people_events_v2.py --self-test --previous build/previous --macro build/macro --out build/v2
-      - name: Consolidate and enrich people and historical graph
-        run: python3 -u archive/alpinismo/consolidate_people_events_v2.py --previous build/previous --macro build/macro --out build/v2 --search-limit 200
-      - name: Report
+          ref: 150de5c7efefb8f9857e9569051146b913119c92
+          path: build/current-atlas
+          persist-credentials: false
+          sparse-checkout: public/data/atlas
+      - name: Reconcile source identities and export staged preview
+        run: python3 -u archive/alpinismo/prepare_people_preview_v3.py --previous build/previous --atlas build/current-atlas/public/data/atlas --out build/v3 --lookup-limit 200
+      - name: Summary and artifact
         if: always()
         run: |
-          if [ -f build/v2/report.json ]; then
+          if [ -f build/v3/report.json ]; then
             echo '~~~json' >> "$GITHUB_STEP_SUMMARY"
-            cat build/v2/report.json >> "$GITHUB_STEP_SUMMARY"
+            cat build/v3/report.json >> "$GITHUB_STEP_SUMMARY"
             echo '~~~' >> "$GITHUB_STEP_SUMMARY"
           fi
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: success()
         with:
-          name: cimabecco-alpinismo-person-events-v2
-          path: build/v2/
-          if-no-files-found: warn
+          name: cimabecco-alpinismo-person-preview-v3
+          path: build/v3/
+          if-no-files-found: error
           retention-days: 30
