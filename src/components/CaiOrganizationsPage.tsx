@@ -407,7 +407,7 @@ export function CaiOrganizationsPage() {
             <input id="cai-search" type="search" value={query}
               onChange={e => { setQuery(e.target.value); setVisibleCount(60); }}
               placeholder="Nome della sezione o sottosezione…"/>
-            <span>{query.trim() ? `${filtered.length.toLocaleString('it-IT')} risultati · ` : ''}{profileSummary}</span>
+            <span>{query.trim() ? `${filtered.length.toLocaleString('it-IT')} ${filtered.length === 1 ? 'risultato' : 'risultati'} · ` : ''}{profileSummary}</span>
           </div>
     </div>
   );

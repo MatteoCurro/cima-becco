@@ -50,7 +50,7 @@ export function CaiIndexV1({
       getKey={item => item.id}
       emptyMessage={loaded ? 'Nessuna sezione corrisponde alla ricerca.' : 'Caricamento del repertorio CAI…'}
       resultLabel={() => loaded
-        ? `${items.length.toLocaleString('it-IT')} di ${totalFiltered.toLocaleString('it-IT')} sezioni`
+        ? `${items.length.toLocaleString('it-IT')} di ${totalFiltered.toLocaleString('it-IT')} ${totalFiltered === 1 ? 'sezione' : 'sezioni'}`
         : 'Caricamento repertorio…'}
       renderRow={item => <IndexResultRow
         href={item.href}
