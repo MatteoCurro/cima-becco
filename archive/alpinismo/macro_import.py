@@ -4,7 +4,7 @@ import argparse, csv, hashlib, json, math, re, sqlite3, time, unicodedata, copy
 from collections import defaultdict, Counter
 from pathlib import Path
 from datetime import datetime, timezone
-from urllib.parse import urlencode, urlsplit
+from urllib.parse import urlencode, urlsplit, quote
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 import sys
@@ -12,7 +12,8 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'scripts'))
 from enrich_municipality_people_v1 import enrich_profiles, wd_claim_targets, wd_time, ROLE_RE, MOUNTAIN_ROLE_IDS
 WD='https://www.wikidata.org/w/api.php'
-UA='CimaBeccoHistoricalArchive/1.0 (+https://www.cimabecco.it/)'
+from enrich_municipalities_v1 import UA
+SPARQL_ENDPOINTS=('https://qlever.dev/api/wikidata','https://query.wikidata.org/sparql')
 LANGS='it|en|de|fr'
 QID=re.compile(r'^Q[1-9][0-9]*$')
 COUNTRIES={'IT','FR','AT','CH','SI'}
@@ -48,36 +49,89 @@ def elevation(item):
 def mount_name(n):
     return bool(PEAK_TYPE.search(n))
 class Fetcher:
-    def __init__(self,out):self.out=out;self.failures=[];self.consecutive=0
+    def __init__(self,out):
+        self.out=out;self.failures=[];self.consecutive=defaultdict(int)
     def __call__(self,url,params):
-        if self.consecutive>=5:raise RuntimeError('circuit open: repeated network failures')
-        query=url+'?'+urlencode(params)
+        query=url+('?' + urlencode(params) if params else '')
         p=self.out/'cache'/ (hashlib.sha256(query.encode()).hexdigest()+'.json')
         if p.exists():return read(p)
+        key=urlsplit(url).netloc+'|'+('entitydata' if 'Special:EntityData/' in url else params.get('action','sparql'))
+        if self.consecutive[key]>=3:raise RuntimeError('endpoint circuit open: '+key)
+        last=''
         for i in range(3):
             try:
-                with urlopen(Request(query,headers={'User-Agent':UA,'Accept':'application/json'}),timeout=30) as f:
+                accept='application/sparql-results+json' if 'query' in params else 'application/json'
+                with urlopen(Request(query,headers={'User-Agent':UA,'Accept':accept}),timeout=35) as f:
                     d=json.load(f)
                 if 'error' in d:raise RuntimeError(str(d['error'])[:500])
-                save(p,d);self.consecutive=0;time.sleep(.18);return d
+                save(p,d);self.consecutive[key]=0;time.sleep(.25);return d
             except (OSError,ValueError,RuntimeError) as e:
+                last=type(e).__name__+': '+str(e)[:350]
+                if isinstance(e,HTTPError):
+                    try:last+=' '+e.read(500).decode('utf-8','replace')[:350]
+                    except Exception:pass
                 if isinstance(e,HTTPError) and e.code not in (429,500,502,503,504):break
                 if i<2:time.sleep(min(20,2**(i+1)))
-        self.consecutive+=1;self.failures.append({'endpoint':url,'action':params.get('action'),'error':'request failed after retries'})
-        raise RuntimeError('request failed: '+url+' '+str(params.get('action')))
+        self.consecutive[key]+=1
+        self.failures.append({'endpoint':url,'action':params.get('action'),'error':last})
+        print('FETCH FAIL',key,last,flush=True)
+        raise RuntimeError(key+' '+last)
+def sparql(fetch,query):
+    last=None
+    for endpoint in SPARQL_ENDPOINTS:
+        try:return fetch(endpoint,{'query':query,'format':'json'})['results']['bindings']
+        except Exception as e:last=e
+    raise RuntimeError('SPARQL alternatives failed: '+str(last))
+def literal(s):return json.dumps(s,ensure_ascii=False)
 def search(fetch,name):
     hits={}
     for lang in ('it','en','de','fr'):
-        d=fetch(WD,{'action':'wbsearchentities','search':name,'language':lang,'uselang':lang,'type':'item','limit':8,'format':'json','maxlag':5})
-        for row in d.get('search',[]):
-            if QID.fullmatch(row.get('id','')):hits[row['id']]=row
+        try:
+            d=fetch(WD,{'action':'wbsearchentities','search':name,'language':lang,'uselang':lang,'type':'item','limit':8,'format':'json','maxlag':5})
+            for row in d.get('search',[]):
+                if QID.fullmatch(row.get('id','')):hits[row['id']]=row
+        except Exception:break
         if any(norm(row.get('label',''))==norm(name) for row in hits.values()) and lang=='en':break
+    if hits:return list(hits.values())
+    # Wikipedia exact title is a useful independent discovery route. Never
+    # accepts a person or peak without the subsequent Wikidata validation.
+    for lang in ('it','en','de','fr'):
+        try:
+            d=fetch('https://'+lang+'.wikipedia.org/w/api.php',{'action':'query','format':'json','prop':'pageprops','ppprop':'wikibase_item','redirects':'1','titles':name})
+            for p in d.get('query',{}).get('pages',{}).values():
+                q=p.get('pageprops',{}).get('wikibase_item','')
+                if QID.fullmatch(q):hits[q]={'id':q,'label':p.get('title',name)}
+        except Exception:continue
     return list(hits.values())
+def batch_search(fetch,seeds):
+    # Independent SPARQL exact label/alias resolution in batches, not hundreds
+    # of identical API calls. Results are candidates only.
+    out=defaultdict(set)
+    for i in range(0,len(seeds),24):
+        group=seeds[i:i+24]
+        values=' '.join(literal(s['name'])+'@'+lang for s in group for lang in ('it','en','de','fr'))
+        query='PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> PREFIX skos: <http://www.w3.org/2004/02/skos/core#> SELECT DISTINCT ?name ?item WHERE { VALUES ?name { '+values+' } { ?item rdfs:label ?name } UNION { ?item skos:altLabel ?name } }'
+        try:
+            for r in sparql(fetch,query):
+                q=r['item']['value'].rsplit('/',1)[-1]
+                if QID.fullmatch(q):out[r['name']['value']].add(q)
+        except Exception as e:
+            print('SPARQL discovery batch failed',str(e)[:250],flush=True)
+    return out
 def details(fetch,ids):
     result={};ids=sorted(set(ids))
     for i in range(0,len(ids),35):
-        d=fetch(WD,{'action':'wbgetentities','ids':'|'.join(ids[i:i+35]),'props':'claims|labels|descriptions|aliases|sitelinks','languages':LANGS,'sitefilter':'itwiki|enwiki|dewiki|frwiki','format':'json','maxlag':5})
-        result.update(d.get('entities',{}))
+        batch=ids[i:i+35]
+        try:
+            d=fetch(WD,{'action':'wbgetentities','ids':'|'.join(batch),'props':'claims|labels|descriptions|aliases|sitelinks','languages':LANGS,'sitefilter':'itwiki|enwiki|dewiki|frwiki','format':'json','maxlag':5})
+            result.update(d.get('entities',{}))
+        except Exception:
+            # Standard Wikibase JSON, same claims and precision as Action API.
+            for q in batch:
+                try:
+                    d=fetch('https://www.wikidata.org/wiki/Special:EntityData/'+q+'.json',{})
+                    result.update(d.get('entities',{}))
+                except Exception:continue
     return result
 def role_ok(item,roles):
     rs=wd_claim_targets(item,'P106')
@@ -157,11 +211,13 @@ def main():
         existing_name[norm(p['name'])].add(q)
     search_rows=[];errors=[];all_ids=set();candidates={};entity_map={}
     for kind,ss in [('person',seed['people']),('peak',seed['peaks'])]:
+        discovery=batch_search(fetch,ss)
         for s in ss:
-            ident=aid(kind,s['name']);ids=set()
+            ident=aid(kind,s['name']);ids=set(discovery.get(s['name'],[]))
             if s.get('qid'):ids.add(s['qid'])
             if kind=='person':ids.update(existing_name[norm(s['name'])])
-            try:ids.update(r['id'] for r in search(fetch,s['name']))
+            try:
+                if not ids:ids.update(r['id'] for r in search(fetch,s['name']))
             except Exception as e:errors.append({'archive_id':ident,'phase':'search','error':str(e)})
             all_ids.update(ids);candidates[ident]=ids
             search_rows.append({'archive_id':ident,'kind':kind,'name':s['name'],'candidateQids':sorted(ids)})
@@ -261,5 +317,5 @@ def main():
     assert con.execute('PRAGMA integrity_check').fetchone()[0]=='ok';con.commit();con.close()
     report={'generatedAt':now,'peopleRequested':len(seed['people']),'peaksRequested':len(seed['peaks']),'catalogPeaks':len(geo),'catalogPeople':len(existing),'personIdentityCandidates':len(person_links),'uniqueProfiles':len(rows),'biographies':sum(bool(p.get('biography')) for p in rows),'birthDates':sum(bool(p.get('birthDate')) for p in rows),'deathDates':sum(bool(p.get('deathDate')) for p in rows),'birthplaces':len(births),'municipalityCandidates':sum(bool(b['municipalityId']) for b in births),'mediaReferences':len(media),'downloadedImages':download_count,'imageBytes':binary_bytes,'peakStatuses':dict(Counter(p['status'] for p in peak_links)),'reviewRows':len(reviews),'errors':len(errors)+len(fetch.failures),'publicationAllowed':0,'status':'partial' if errors or fetch.failures or reviews else 'complete_candidates_only'}
     save(out/'report.json',report);print(json.dumps(report,indent=2,ensure_ascii=False),flush=True)
-    if not entity_map:raise SystemExit('No live Wikidata entities retrieved; archive is incomplete')
+    if not entity_map:raise SystemExit('No live Wikidata entities retrieved; archive is incomplete. See FETCH FAIL messages and errors.json.')
 if __name__=='__main__':main()
