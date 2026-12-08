@@ -1,4 +1,4 @@
-name: Alpinismo — consolidated staging dataset v1
+name: Camptocamp — topoguide coverage and inventory (archive only)
 on:
   push:
     branches:
@@ -10,73 +10,29 @@ concurrency:
   group: alpinismo-archive-macro-v1
   cancel-in-progress: false
 jobs:
-  consolidate:
+  inventory:
     runs-on: ubuntu-latest
-    timeout-minutes: 110
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
-          name: cimabecco-alpinismo-macro-staging
-          run-id: 47987872576
+          name: cimabecco-alpinismo-consolidated-v1
+          run-id: 48058049414
           github-token: ${{ github.token }}
-          path: build/inputs/macro
-      - uses: actions/download-artifact@v4
-        with:
-          name: cimabecco-alpinismo-first-ascent-evidence
-          run-id: 47999433972
-          github-token: ${{ github.token }}
-          path: build/inputs/first
-      - uses: actions/download-artifact@v4
-        with:
-          name: cimabecco-alpinismo-source-wiki
-          run-id: 48001405485
-          github-token: ${{ github.token }}
-          path: build/inputs/wiki
-      - uses: actions/download-artifact@v4
-        with:
-          name: cimabecco-alpinismo-source-camptocamp
-          run-id: 48001405485
-          github-token: ${{ github.token }}
-          path: build/inputs/c2c
-      - uses: actions/download-artifact@v4
-        with:
-          name: cimabecco-alpinismo-source-github
-          run-id: 48001405485
-          github-token: ${{ github.token }}
-          path: build/inputs/github
-      - uses: actions/download-artifact@v4
-        with:
-          name: cimabecco-alpinismo-metadata-routes
-          run-id: 48041309430
-          github-token: ${{ github.token }}
-          path: build/inputs/metadata-routes
-      - uses: actions/download-artifact@v4
-        with:
-          name: cimabecco-alpinismo-metadata-atlas
-          run-id: 48041309430
-          github-token: ${{ github.token }}
-          path: build/inputs/metadata-atlas
-      - name: Validate schema and exact historical seed
+          path: build/previous
+      - name: Validate
         run: |
-          python3 -m py_compile archive/alpinismo/consolidate_archive_v1.py
-          python3 archive/alpinismo/consolidate_archive_v1.py --self-test --inputs build/inputs --out build/alpinismo-v1
-      - name: Consolidate previous sources and complete known route inventory
-        run: python3 -u archive/alpinismo/consolidate_archive_v1.py --inputs build/inputs --out build/alpinismo-v1
-      - name: Report
-        if: always()
-        run: |
-          if [ -f build/alpinismo-v1/manifest.json ]; then
-            echo '~~~json' >> "$GITHUB_STEP_SUMMARY"
-            cat build/alpinismo-v1/manifest.json >> "$GITHUB_STEP_SUMMARY"
-            echo '~~~' >> "$GITHUB_STEP_SUMMARY"
-          fi
+          python3 -m py_compile archive/alpinismo/c2c_inventory.py
+          python3 archive/alpinismo/c2c_inventory.py --self-test --out build/inventory --previous build/previous
+      - name: Audit and extend public inventory
+        run: python3 -u archive/alpinismo/c2c_inventory.py --out build/inventory --previous build/previous
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: cimabecco-alpinismo-consolidated-v1
-          path: build/alpinismo-v1/
+          name: cimabecco-c2c-inventory
+          path: build/inventory/
           if-no-files-found: warn
           retention-days: 30
