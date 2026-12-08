@@ -1,0 +1,35 @@
+name: Atlas data v2 foundation inventory (no deploy)
+on:
+  push:
+    branches: [feat/atlas-data-v2-foundation]
+    paths:
+      - '.github/workflows/atlas-data-v2-foundation.yml'
+      - 'scripts/atlas_data_v2_inventory.mjs'
+      - 'docs/sql/atlas_data_v2_foundation_candidate.sql'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: atlas-data-v2-foundation
+  cancel-in-progress: true
+jobs:
+  source-inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate lossless geometry handling
+        run: node scripts/atlas_data_v2_inventory.mjs --self-test
+      - name: Inventory immutable source and prepare SQL batches
+        run: node scripts/atlas_data_v2_inventory.mjs df837a2e1cdaed70b12a41ab2d608b5899569ddc
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-data-v2-candidate-inventory
+          path: build/atlas-data-v2/
+          retention-days: 7
+          if-no-files-found: error
