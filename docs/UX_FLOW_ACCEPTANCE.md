@@ -16,3 +16,6 @@ Due commit iniziali: navigazione ridotta, categorie CMS, indice generato dai per
 
 ## Lotto profilo
 Contatori reali sopra le tab nella vista diario/statistiche, una sola azione di registrazione che conduce alle schede esistenti, elenco selezionabile e anteprima a due colonne. Mappa percorso o riferimento verificato della ferrata/falesia; nessuna geometria inventata. Preferenza di condivisione nell'anteprima della singola attività. Dati di completamento, non registrazioni GPX: non simulare durata e dislivello. Regole del diario rimosse da atlasCompletion.css e sostituite nel proprietario SCSS. Collaudo da eseguire sul commit.
+
+## Lotto WYSIWYG (candidato, non attivo)
+Riutilizzo di Tiptap e della validazione documento V1 delle news. Descrizione formattata e proiezione testuale nello stesso JSON di revisione, CAS e pubblicazione invariati. Discard/restore/adoption ripristinano l'editor; proposta testuale sostituisce la formattazione solo nella nuova revisione. Rendering React, nessun HTML iniettato. Regole rich text trasferite da organizationRichNews.css nel proprietario SCSS. Flag VITE_CMS_RICH_DESCRIPTION_ENABLED non attivato. SQL candidato da collaudare in database isolato; non applicare la modifica in produzione prima di migrazione verificata. Estensione catalogo oltre i due rifugi/bivacchi pilota e altre entità ancora necessaria.

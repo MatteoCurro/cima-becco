@@ -1,5 +1,6 @@
 import {ContextualEditorialAdminLink} from './ContextualEditorialAdminLink';
 import {shelterEditorialScope,usePublishedShelterEditorial} from '../lib/shelterEditorial';
+import {PublishedRichDescription} from './PublishedRichDescription';
 import { DossierHero } from '../cimabecco-v1/DossierTemplate';
 import type { ReactNode } from 'react';
 import type { Route } from '../types';
@@ -203,7 +204,7 @@ export function RefugeProfile({place,routes,loadingRoutes,nearbyPlaces,allPlaces
             <p>{aliases.slice(3).map(item=>item.value).join(' · ')}</p>
           </details>}
         </div>}
-        <p className="cbv1-dossier__lead">{fullDescription||(isShelter?(place.shortSummary||shelterOverview(place)):refugeOverview(place))}</p>
+        <PublishedRichDescription kind={isShelter?'bivouac':'refuge'} atlasId={editorialScope?.atlasId} className="cbv1-dossier__lead" description={fullDescription||(isShelter?(place.shortSummary||shelterOverview(place)):refugeOverview(place))}/>
         {isShelter&&<p className="cb-hut-safety-notice">{isRuralSupportPoint?
           "Malga e punto di ristoro, non struttura per il pernottamento ordinario. L'eventuale ricovero d'emergenza e i servizi stagionali non sono garantiti: verifica apertura e condizioni prima della salita.":
           isRuralUnverified?"Struttura rurale censita da OSM, ma non ancora verificata come rifugio, bivacco o luogo di ristoro. Non sono attestati pernottamento, apertura o accessibilità.":

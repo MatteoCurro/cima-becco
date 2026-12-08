@@ -120,7 +120,8 @@ function Editor({ target, close, titleInShell }: { target: Target; close: () => 
       ? 'La bozza è privata. Pubblica la descrizione e il sito ufficiale dopo aver verificato la fonte.'
       : 'Il salvataggio crea una versione privata. Da qui puoi poi pubblicare la descrizione.'}</p>
     <EditorialRevisionForm fields={adapters[target.kind].fields} draft={draft}
-      onChange={controller.changeField} onSave={() => { void controller.save().then(saved => { if (saved) setConfirmLeave(false); }); }}
+      onChange={controller.changeField} onRichChange={controller.changeRichDescription}
+      richProblem={controller.richProblem} editorEpoch={controller.editorEpoch} onSave={() => { void controller.save().then(saved => { if (saved) setConfirmLeave(false); }); }}
       onDiscard={() => { controller.discard(); setConfirmLeave(false); }} dirty={dirty} pending={pending}
       saveLabel={isAtlasShelter ? 'Salva bozza' : 'Salva nuova revisione'} />
     <DescriptionPublicationControls target={target} entry={entry} dirty={dirty}
