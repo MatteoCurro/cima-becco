@@ -1,0 +1,224 @@
+{
+  "checkedOn": "2026-12-08",
+  "summary": "Exact identity claims plus ambiguous cases to keep out of a ready count; not a current trail navigation guide.",
+  "sourceLists": [
+    "https://www.parcomajella.it/Sentieri-Chiusi.htm",
+    "https://www.parcosirentevelino.it/rete-sentieristica.php"
+  ],
+  "limits": [
+    "Only the visible 20 of 25 entries of the Maiella index were used for code triage; authoritative detail checked for confirmed identities.",
+    "Main catalogue unchanged. Absence of closure evidence is not evidence the route is open."
+  ],
+  "excludedByIdentity": [
+    {
+      "osmId": 9856832,
+      "ref": "14",
+      "disposition": "closed",
+      "url": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4355"
+    },
+    {
+      "osmId": 9870034,
+      "ref": "11",
+      "disposition": "closedPendingReview",
+      "url": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4344"
+    },
+    {
+      "osmId": 17813366,
+      "ref": "18B",
+      "disposition": "closedPendingReview",
+      "url": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4370"
+    },
+    {
+      "osmId": 9864674,
+      "ref": "6",
+      "disposition": "closed",
+      "url": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4330"
+    },
+    {
+      "osmId": 9865082,
+      "ref": "R10",
+      "disposition": "closedPendingReview",
+      "url": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4389"
+    },
+    {
+      "osmId": 9857790,
+      "ref": "14B",
+      "disposition": "closedPendingReview",
+      "url": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4357"
+    },
+    {
+      "osmId": 13680280,
+      "ref": "A13",
+      "disposition": "closed",
+      "url": "https://www.parcomajella.it/a13-salle-vecchio-fiume-orta.htm"
+    },
+    {
+      "osmId": 9804369,
+      "ref": "F3",
+      "disposition": "closed",
+      "url": "https://www.parcomajella.it/f3-valle-delle-monache.htm"
+    },
+    {
+      "osmId": 9800357,
+      "ref": "A1",
+      "disposition": "closed",
+      "url": "https://www.parcomajella.it/A1-da-Caramanico-Terme-a-Salle.htm"
+    },
+    {
+      "osmId": 9804158,
+      "ref": "E1",
+      "disposition": "closed",
+      "url": "https://www.parcomajella.it/e1-da-colle-sant-andrea-a-piana-delle-mele.htm"
+    },
+    {
+      "osmId": 9804328,
+      "ref": "F1",
+      "disposition": "closed",
+      "url": "https://www.parcomajella.it/f1-da-bocca-di-valle-al-rifugio-pomilio.htm"
+    },
+    {
+      "osmId": 17279923,
+      "ref": "M1",
+      "disposition": "closed",
+      "url": "https://www.parcomajella.it/m1-stazione-di-gamberale-area-faunistica-del-cervo-sentiero-m2.htm"
+    },
+    {
+      "osmId": 13917117,
+      "ref": "A7",
+      "disposition": "closed",
+      "url": "https://www.parcomajella.it/a7-da-san-valentino-alla-grotta-dei-callarelli.htm"
+    }
+  ],
+  "review": [
+    {
+      "osmId": 9857793,
+      "ref": "15",
+      "why": "Only one endpoint corroborates identity",
+      "url": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4362"
+    },
+    {
+      "osmId": 10479824,
+      "ref": "7",
+      "why": "Only one endpoint corroborates identity",
+      "url": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4331"
+    },
+    {
+      "osmId": 10482821,
+      "ref": "10",
+      "why": "Only one endpoint corroborates identity",
+      "url": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4337"
+    },
+    {
+      "osmId": 9856980,
+      "ref": "23",
+      "why": "Only one endpoint corroborates identity",
+      "url": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4405"
+    },
+    {
+      "osmId": 9870060,
+      "ref": "11A",
+      "why": "Only one endpoint corroborates identity",
+      "url": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4345"
+    },
+    {
+      "osmId": 9856990,
+      "ref": "25",
+      "why": "Only one endpoint corroborates identity",
+      "url": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4380"
+    },
+    {
+      "osmId": 8066092,
+      "ref": "7A",
+      "why": "Only one endpoint corroborates identity",
+      "url": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4332"
+    },
+    {
+      "osmId": 9818830,
+      "ref": "Q9",
+      "why": "One end and named corridor match; official detailed endpoint is Q3 junction.",
+      "url": "https://www.parcomajella.it/Sentieri-Chiusi.htm"
+    },
+    {
+      "osmId": 9814452,
+      "ref": "I2",
+      "why": "Park list uses Palena to Hermitage; draft stops at junction; check overlap.",
+      "url": "https://www.parcomajella.it/Sentieri-Chiusi.htm"
+    },
+    {
+      "osmId": 9804436,
+      "ref": "F5",
+      "why": "One landmark matches; lists different second endpoint.",
+      "url": "https://www.parcomajella.it/Sentieri-Chiusi.htm"
+    },
+    {
+      "osmId": 9842818,
+      "ref": "D3",
+      "why": "List labels it closed, dossier labels it open; verify current ordinance.",
+      "url": "https://www.parcomajella.it/Sentieri-Chiusi.htm"
+    },
+    {
+      "osmId": 9678457,
+      "ref": "E1",
+      "why": "Code only, two different toponyms; do not infer restriction.",
+      "url": "https://www.parcomajella.it/Sentieri-Chiusi.htm"
+    },
+    {
+      "osmId": 9804202,
+      "ref": "E2",
+      "why": "Area and code only; confirm alignment.",
+      "url": "https://www.parcomajella.it/Sentieri-Chiusi.htm"
+    },
+    {
+      "osmId": 17271273,
+      "ref": "M4",
+      "why": "Park closure concerns named loop; candidate has SP226 and Gamberale endpoints; verify overlap.",
+      "url": "https://www.parcomajella.it/m4-anello-colle-vello-monte-antrino-da-gamberale-fino-all-incrocio-con-m1.htm"
+    },
+    {
+      "osmId": 9856995,
+      "ref": "2L",
+      "why": "One reference and Capo Teve exact; Capanna and Capo Sevice mismatch. No inclusion.",
+      "url": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4325"
+    }
+  ],
+  "gate": {
+    "batch": "004",
+    "original": 400,
+    "confirmedHolds": 13,
+    "maximumRemaining": 387,
+    "releaseGate": 400,
+    "nominalReady": false,
+    "excluded": [
+      9800357,
+      9804158,
+      9804328,
+      9804369,
+      9856832,
+      9857790,
+      9864674,
+      9865082,
+      9870034,
+      13680280,
+      13917117,
+      17279923,
+      17813366
+    ],
+    "underReview": [
+      8066092,
+      9678457,
+      9804202,
+      9804436,
+      9814452,
+      9818830,
+      9842818,
+      9856980,
+      9856990,
+      9856995,
+      9857793,
+      9870060,
+      10479824,
+      10482821,
+      17271273
+    ]
+  }
+}
