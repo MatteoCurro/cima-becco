@@ -24,3 +24,6 @@ SQL candidato in docs/sql/cms_rich_description_v1.sql; smoke in tests/sql/cms_ri
 
 ## Estensione rifugi e bivacchi (candidato)
 Registro generato dalle sorgenti canoniche già riconciliate, senza duplicare dataset. Conserva gli ID OSM pilota e usa CAI quando non esiste OSM. Duplicati/identità discordanti esclusi con report; collisioni successive rifiutate dal database, nessuna cancellazione automatica delle revisioni. L'abilitazione richiede SQL verificato, seed dell'artefatto CI, confronto con main e attivazione VITE_ATLAS_SHELTER_CATALOG_ENABLED. Nessun aggiornamento del database live. Le altre categorie restano in sola consultazione.
+
+## Collaudo ampliamento
+Run 47988381624: seed reale 650 rifugi, 567 bivacchi/ricoveri, un record escluso. SQL e regressioni testuali/formattate superati; produzione ancora invariata. Corretto disallineamento statico/browser nelle categorie rifugi/bivacchi mantenendo redirect. Ingresso CMS impostato su Panoramica con i conteggi canonici per categoria; filtro Schede/Archivio, ricerca e paginazione conservati in URL. Vecchio elenco accessibile solo su vista=elenco per compatibilità e test esistenti, non è più l'ingresso principale. Verifiche dell'ultimo HEAD e attivazione da completare.

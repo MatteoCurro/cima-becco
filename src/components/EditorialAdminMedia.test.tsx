@@ -71,7 +71,7 @@ test('Media is lazy and denied until admin, then saves just the manually chosen 
   cleanup();
 
   f.user={id:'fixture-admin'};f.allowed=true;
-  window.history.replaceState(null,'','/amministrazione/');
+  window.history.replaceState(null,'','/amministrazione/?vista=elenco');
   render(<EditorialAdminPage />);
   const link=await screen.findByRole('link',{name:'Libreria Media'});
   expect(screen.getByRole('link',{name:'Sezioni CAI'}).getAttribute('aria-current')).toBe('page');

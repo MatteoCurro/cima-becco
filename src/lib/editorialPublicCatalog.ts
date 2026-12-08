@@ -12,15 +12,18 @@ export function readCatalogCategory(search:string):EditorialCatalogCategory|null
   return keys.length===1&&Object.prototype.hasOwnProperty.call(EDITORIAL_CATALOG_CATEGORIES,keys[0])
     ?keys[0] as EditorialCatalogCategory:null;
 }
-export function publicCatalogHref(category:EditorialCatalogCategory,term='',page=0):string {
+export type PublicCatalogStatus='all'|'current'|'archive';
+export function publicCatalogHref(category:EditorialCatalogCategory,term='',page=0,status:PublicCatalogStatus='all'):string {
   const params=new URLSearchParams({categoria:category});
   if(term.trim())params.set('q',term.trim().slice(0,100));
   if(page>0&&Number.isSafeInteger(page))params.set('pagina',String(page+1));
+  if(status!=='all')params.set('stato',status);
   return import.meta.env.BASE_URL+'amministrazione/?'+params;
 }
 export function readPublicCatalogQuery(search:string) {
   const p=new URLSearchParams(search),page=Number(p.get('pagina')??1);
-  return {term:(p.get('q')??'').slice(0,100),page:Number.isSafeInteger(page)&&page>=1&&page<=100000?page-1:0};
+  const value=p.get('stato');const status:PublicCatalogStatus=value==='current'||value==='archive'?value:'all';
+  return {term:(p.get('q')??'').slice(0,100),page:Number.isSafeInteger(page)&&page>=1&&page<=100000?page-1:0,status};
 }
 export function parsePublicEditorialCatalog(raw:unknown):PublicEditorialRow[] {
   const doc=raw as {version?:unknown;rows?:unknown};

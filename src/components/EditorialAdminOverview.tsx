@@ -2,12 +2,35 @@ import {useEffect,useState} from 'react';
 import {ADMIN_PAGE_SIZE,adminOverviewHref,readAdminOverview,type AdminResult,type AdminView} from '../lib/editorialAdminOverview';
 import {editorialAdminHref} from '../lib/editorialNavigation';
 import {AtlasIcon} from './AtlasIcon';
+import {EDITORIAL_CATALOG_CATEGORIES,type EditorialCatalogCategory} from '../lib/editorialCatalogRegistry.mjs';
+import {readPublicEditorialCatalog,publicCatalogHref,type PublicEditorialRow} from '../lib/editorialPublicCatalog';
 
 const date=new Intl.DateTimeFormat('it-IT',{dateStyle:'medium',timeZone:'Europe/Rome'});
 const number=new Intl.NumberFormat('it-IT');
 const countLabel=(n:number,singular:string,plural:string)=>number.format(n)+' '+(n===1?singular:plural);
 
 type Load={status:'loading'|'error'}|{status:'ready';result:AdminResult};
+function AtlasCatalogOverview(){
+  const [rows,setRows]=useState<PublicEditorialRow[]|null>(null);
+  const [error,setError]=useState(false),[retry,setRetry]=useState(0);
+  useEffect(()=>{
+    const c=new AbortController();setError(false);
+    void readPublicEditorialCatalog(c.signal).then(result=>{if(!c.signal.aborted)setRows(result)}).catch(()=>{if(!c.signal.aborted)setError(true)});
+    return()=>c.abort();
+  },[retry]);
+  const counts=new Map<EditorialCatalogCategory,number>();
+  for(const row of rows??[])if(!row.archive)counts.set(row.category,(counts.get(row.category)??0)+1);
+  return <section className="cb-admin-dashboard__coverage" aria-label="Catalogo Atlante">
+    <h2>Atlante</h2>
+    <p>Schede canoniche consultabili per categoria. La modifica dipende dalle autorizzazioni della singola scheda.</p>
+    {error&&<p role="alert">Conteggi non disponibili. <button className="btn btn-light" onClick={()=>setRetry(n=>n+1)}>Riprova</button></p>}
+    <div className="cb-editorial-catalog__metrics">{(Object.keys(EDITORIAL_CATALOG_CATEGORIES) as EditorialCatalogCategory[]).map(kind=>{
+      const info=EDITORIAL_CATALOG_CATEGORIES[kind];return <a key={kind} href={publicCatalogHref(kind)}>
+        <small><AtlasIcon name={info.icon} size={18}/> {info.label}</small><strong>{rows===null?'—':number.format(counts.get(kind)??0)}</strong><small>Apri categoria</small>
+      </a>;
+    })}</div>
+  </section>;
+}
 export function EditorialAdminOverview({accountId,view}:{accountId:string;view:AdminView}){
   const [page,setPage]=useState(0),[attempt,setAttempt]=useState(0);
   const [load,setLoad]=useState<Load>({status:'loading'});
@@ -48,11 +71,12 @@ export function EditorialAdminOverview({accountId,view}:{accountId:string;view:A
           <a href={adminOverviewHref('assignments')}>Vedi incarichi attivi <AtlasIcon name="arrow-right" size={15}/></a>
         </div>
         <div><dt>Schede in anagrafica</dt><dd>{number.format(result.targets)}</dd>
-          <a href={editorialAdminHref()}>Apri catalogo <AtlasIcon name="arrow-right" size={15}/></a>
+          <a href={publicCatalogHref('cai')}>Apri catalogo <AtlasIcon name="arrow-right" size={15}/></a>
         </div>
       </dl>
       <p>Conteggi delle palestre e sezioni CAI gestibili, non statistiche di traffico.</p>
     </section>
+    <AtlasCatalogOverview/>
   </div>;
   const isClaims=result.view==='claims', count=countLabel(result.count,isClaims?'richiesta':'incarico',isClaims?'richieste':'incarichi');
   return <section className={'cb-admin-collection '+(isClaims?'cb-admin-collection--claims':'cb-admin-collection--assignments')}

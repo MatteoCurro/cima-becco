@@ -47,8 +47,8 @@ export function OrganizationEditorialCms({workspaceNav=false,catalogKind,onSelec
   function navigate(target?:Target) {
     const scope=target?{kind:target.kind,atlasId:target.atlas_id}:undefined;
     const previous=readPublicCatalogQuery(window.location.search);
-    if(!scope&&new URLSearchParams(window.location.search).has('pagina')){window.location.assign(publicCatalogHref(kind,previous.term,previous.page));return;}
-    const href=editorialAdminHref(scope);
+    if(!scope&&new URLSearchParams(window.location.search).has('pagina')){window.location.assign(publicCatalogHref(kind,previous.term,previous.page,previous.status));return;}
+    const href=scope?editorialAdminHref(scope):editorialAdminHref()+'?vista=elenco';
     const url=new URL(href,window.location.origin);
     if(url.pathname!==window.location.pathname||url.search!==window.location.search)
       window.history.pushState(null,'',href);

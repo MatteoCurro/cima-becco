@@ -75,7 +75,7 @@ function AdminSession({accountId}:{accountId:string}) {
   const categories=Object.keys(EDITORIAL_CATALOG_CATEGORIES) as EditorialCatalogCategory[];
   const mediaView=LazyMedia?readEditorialMediaView(search):null;
   const media=mediaView!==null;
-  const overview=media||moderation?null:readAdminOverviewView(search);
+  const overview=media||moderation?null:readAdminOverviewView(search)??(destination.mode==='catalog'&&!requestedCategory&&!search?'overview':null);
   const content = media && LazyMedia ? <Suspense fallback={<p role="status">Apertura libreria media…</p>}>
     <LazyMedia workspaceNav={unifiedWorkspace} gymId={mediaView?.gymId}/>
   </Suspense> : overview ? <Suspense fallback={<p role="status">Apertura della console…</p>}>

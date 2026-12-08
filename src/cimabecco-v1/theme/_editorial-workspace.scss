@@ -570,7 +570,9 @@
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:.75rem;
   margin-bottom:1.25rem;
-  >div { @include panel; padding:1rem; display:grid;gap:.3rem; }
+  >:is(div,a) { @include panel; padding:1rem; display:grid;gap:.3rem; color:inherit; text-decoration:none; }
+  >a:hover { background:var(--soft); }
+  >a:focus-visible { outline:2px solid var(--cbv1-green); outline-offset:2px; }
   strong { font:850 clamp(1.6rem,3vw,2.2rem)/1.1 var(--cbv1-font-display); }
   small { color:var(--cbv1-green-soft); }
 }

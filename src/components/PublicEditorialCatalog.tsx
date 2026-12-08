@@ -1,13 +1,13 @@
 import {useEffect,useMemo,useState} from 'react';
 import {EDITORIAL_CATALOG_CATEGORIES,type EditorialCatalogCategory} from '../lib/editorialCatalogRegistry.mjs';
-import {readPublicEditorialCatalog,readVisibleEditorialTargets,readPublicCatalogQuery,publicCatalogHref,type PublicEditorialRow} from '../lib/editorialPublicCatalog';
+import {readPublicEditorialCatalog,readVisibleEditorialTargets,readPublicCatalogQuery,publicCatalogHref,type PublicEditorialRow,type PublicCatalogStatus} from '../lib/editorialPublicCatalog';
 import {AtlasIcon} from './AtlasIcon';
 const PAGE_SIZE=30;
 const fmt=(n:number)=>n.toLocaleString('it-IT');
 
 export function PublicEditorialCatalog({category}:{category:EditorialCatalogCategory}){
   const initial=readPublicCatalogQuery(window.location.search);
-  const [term,setTerm]=useState(initial.term),[page,setPage]=useState(initial.page);
+  const [term,setTerm]=useState(initial.term),[page,setPage]=useState(initial.page),[status,setStatus]=useState(initial.status);
   const [rows,setRows]=useState<PublicEditorialRow[]|null>(null);
   const [error,setError]=useState(false),[retry,setRetry]=useState(0);
   const [editable,setEditable]=useState<{rows:PublicEditorialRow[];links:Map<string,string>}|null>(null);
@@ -19,7 +19,7 @@ export function PublicEditorialCatalog({category}:{category:EditorialCatalogCate
     }).catch(()=>{if(!c.signal.aborted)setError(true)});
     return()=>c.abort();
   },[category,retry]);
-  const filtered=useMemo(()=>rows?.filter(row=>row.name.toLocaleLowerCase('it-IT').includes(term.trim().toLocaleLowerCase('it-IT')))??[],[rows,term]);
+  const filtered=useMemo(()=>rows?.filter(row=>(status==='all'||(status==='archive')===row.archive)&&row.name.toLocaleLowerCase('it-IT').includes(term.trim().toLocaleLowerCase('it-IT')))??[],[rows,term,status]);
   const currentPage=Math.min(page,Math.max(0,Math.ceil(filtered.length/PAGE_SIZE)-1));
   const visible=useMemo(()=>filtered.slice(currentPage*PAGE_SIZE,(currentPage+1)*PAGE_SIZE),[filtered,currentPage]);
   useEffect(()=>{
@@ -30,9 +30,9 @@ export function PublicEditorialCatalog({category}:{category:EditorialCatalogCate
     }).catch(()=>{if(!c.signal.aborted)setPermissionError(true)});
     return()=>c.abort();
   },[category,visible,rows,retry]);
-  function navigate(query:string,nextPage:number){
-    setTerm(query);setPage(nextPage);
-    window.history.replaceState(null,'',publicCatalogHref(category,query,nextPage));
+  function navigate(query:string,nextPage:number,nextStatus:PublicCatalogStatus=status){
+    setTerm(query);setPage(nextPage);setStatus(nextStatus);
+    window.history.replaceState(null,'',publicCatalogHref(category,query,nextPage,nextStatus));
   }
   const links=editable?.rows===visible?editable.links:null;
   const categoryInfo=EDITORIAL_CATALOG_CATEGORIES[category];
@@ -43,7 +43,10 @@ export function PublicEditorialCatalog({category}:{category:EditorialCatalogCate
     </div>
     <div className="cb-editorial-catalog__filters">
       <label>Cerca per nome <input value={term} onChange={event=>navigate(event.target.value,0)} maxLength={100} placeholder="Cerca una scheda…"/></label>
-      {term&&<button className="btn btn-light" type="button" onClick={()=>navigate('',0)}>Azzera</button>}
+      <label>Stato <select value={status} onChange={event=>navigate(term,0,event.target.value as PublicCatalogStatus)}>
+        <option value="all">Tutte</option><option value="current">Schede</option><option value="archive">Archivio</option>
+      </select></label>
+      {(term||status!=='all')&&<button className="btn btn-light" type="button" onClick={()=>navigate('',0,'all')}>Azzera</button>}
     </div>
     {error?<p role="alert">Catalogo non disponibile. <button className="btn btn-light" onClick={()=>setRetry(n=>n+1)}>Riprova</button></p>:rows===null?<p role="status">Caricamento…</p>:<>
       {permissionError&&<p role="alert">Modifica temporaneamente non disponibile. <button className="btn btn-light" onClick={()=>setRetry(n=>n+1)}>Riprova</button></p>}
@@ -57,7 +60,7 @@ export function PublicEditorialCatalog({category}:{category:EditorialCatalogCate
               <div><strong>{row.name}</strong><small>{row.archive?'Archivio':edit?'Modificabile':links?'Consultazione':'Scheda consultabile'}</small></div>
             </div>
             <a href={href} target="_blank" rel="noopener noreferrer">Apri scheda</a>
-            {edit&&<a className="btn btn-light" href={edit+'&'+new URLSearchParams({q:term,pagina:String(currentPage+1)})}>Modifica</a>}
+            {edit&&<a className="btn btn-light" href={edit+'&'+new URLSearchParams({q:term,pagina:String(currentPage+1),stato:status})}>Modifica</a>}
           </li>;
         })}
       </ul>

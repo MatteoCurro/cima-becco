@@ -38,6 +38,7 @@ afterEach(()=>{
 
 it('mounts real photo controls only for the selected gym inside the authorized admin entry',async()=>{
   const { EditorialAdminPage } = await import('./EditorialAdminPage');
+  window.history.replaceState(null,'','/amministrazione/?vista=elenco');
   render(<EditorialAdminPage />);
   fireEvent.click(await screen.findByRole('button',{name:'CAI prova'}));
   await screen.findByLabelText('Descrizione');
