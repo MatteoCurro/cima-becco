@@ -7,6 +7,12 @@ on:
       - 'src/lib/atlasV2Cms.ts'
       - 'src/lib/useEditorialRevision.ts'
       - 'src/components/AtlasV2CandidatePanels.tsx'
+      - 'src/components/AtlasV2ClimbingEditor.tsx'
+      - 'src/components/AtlasV2RelationsEditor.tsx'
+      - 'src/components/AtlasV2MediaPanel.tsx'
+      - 'src/components/ClimbingTopoEditorV2.tsx'
+      - 'src/components/ClimbingContributionPanel.tsx'
+      - 'docs/sql/atlas_v2_candidate_*.sql'
       - 'src/components/OrganizationEditorialCms.tsx'
       - 'src/components/EditorialAdminOverview.tsx'
       - '.github/workflows/atlas-data-v2-foundation.yml'
@@ -49,7 +55,7 @@ jobs:
           if-no-files-found: error
   cms-candidate-check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -59,3 +65,34 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+      - name: Build authenticated candidate (no publication)
+        env:
+          VITE_BASE: /
+          VITE_SITE_URL: https://www.cimabecco.it
+          SITE_URL: https://www.cimabecco.it
+          VITE_SUPABASE_URL: ${{ vars.CIMABECCO_SUPABASE_URL || 'https://xdzqxliaodmpwnbyjntd.supabase.co' }}
+          VITE_SUPABASE_KEY: ${{ vars.CIMABECCO_SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_I-R_2Mgj_06SRNBKbTDrgg_nkP8HQfz' }}
+          VITE_COMMUNITY_ACCOUNTS_ENABLED: 'true'
+          VITE_EDITORIAL_ADMIN_ENABLED: 'true'
+          VITE_EDITORIAL_ADMIN_WORKSPACE_ENABLED: 'true'
+          VITE_ATLAS_V2_CMS_PREVIEW_ENABLED: 'true'
+          VITE_CMS_RICH_DESCRIPTION_ENABLED: 'true'
+          VITE_ATLAS_GENERIC_CMS_ENABLED: 'true'
+          VITE_ATLAS_SHELTER_CATALOG_ENABLED: 'true'
+          VITE_EDITORIAL_MEDIA_ENABLED: 'true'
+          VITE_COMMUNITY_PUBLIC_SIGNUP_ENABLED: 'false'
+          VITE_COMMUNITY_GOOGLE_ENABLED: 'false'
+        run: npm run build
+      - name: Package navigable candidate
+        run: |
+          mkdir -p build/cms-candidate
+          tar -czf build/cms-candidate/cima-becco-cms.tar.gz -C dist .
+          (cd build/cms-candidate && sha256sum cima-becco-cms.tar.gz > SHA256SUMS)
+          printf '%s\n' 'Anteprima privata del candidato, non pubblicata. Estrai il tar.gz in una cartella, apri Terminale nella cartella ed esegui python3 -m http.server 8080. Apri http://localhost:8080/amministrazione/ e accedi con un account amministratore esistente. Non usare dati fittizi persistenti. La build punta al database candidato dietro verifica admin server.' > build/cms-candidate/LEGGIMI.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-v2-cms-authenticated-preview
+          path: build/cms-candidate/
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
