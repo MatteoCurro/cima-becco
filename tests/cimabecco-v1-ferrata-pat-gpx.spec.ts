@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 const atlas = JSON.parse(readFileSync(new URL('../src/data/ferrataPatMappedGpxV1.json', import.meta.url), 'utf8')) as {
   entries: { slug: string; filename: string; number: string; sha256: string; pointCount: number; channel?: string }[];
 };
-const testedNew = new Set(['via-ferrata-rio-secco-cadino','via-ferrata-sosat-dolomiti-brenta']);
+const testedNew = new Set(['via-ferrata-rio-secco-cadino','via-ferrata-sosat-dolomiti-brenta','sentiero-attrezzato-nico-gusella']);
 
 async function routePixels(page: Page, canvas: Locator) {
   const shot = await canvas.screenshot({ scale: 'css' });

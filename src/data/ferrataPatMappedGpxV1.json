@@ -92,6 +92,16 @@
       "sha256": "63001c2b44356d39bef1f5d825ba31fd88266ad222dedb4d56d0f24b74a78869",
       "pointCount": 339,
       "channel": "reviewed-vieferrate"
+    },
+    {
+      "id": "cb-ferrata-vf-nico-gusella",
+      "slug": "sentiero-attrezzato-nico-gusella",
+      "number": "E714",
+      "objectId": 39753,
+      "filename": "nico-gusella-e714.gpx",
+      "sha256": "b59a71fb9215ddb36a516588a3f5ed664a8fdbf0727d2be8f7c143ca0c629bbb",
+      "pointCount": 230,
+      "channel": "reviewed-vieferrate"
     }
   ]
 }
