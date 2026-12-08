@@ -84,9 +84,13 @@ class Page(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.root = Node("root")
         self.stack = [self.root]
+        self.count = 0
         self.feed(raw.decode("utf-8", "replace") if isinstance(raw, bytes) else raw)
         self.close()
     def handle_starttag(self, tag, attrs):
+        self.count += 1
+        if len(self.stack) > 80 or self.count > 12000:
+            raise ValueError("Course HTML complexity exceeds cap")
         n = Node(tag, attrs)
         self.stack[-1].parts.append(n)
         if tag not in VOID:
@@ -248,6 +252,8 @@ def audit_org(org, fetcher=fetch_page):
                 raw,target = fetcher(u,home)
                 if not scoped(home,target):
                     raise ValueError("Unverified final URL")
+                # Validate bounded HTML complexity before downstream traversals.
+                Page(raw)
                 cache[key(u)] = (raw,target)
             except (OSError,URLError,ValueError,UnicodeError,RecursionError) as err:
                 errors.append({"url":u,"errorType":type(err).__name__})
@@ -272,10 +278,8 @@ def audit_org(org, fetcher=fetch_page):
                 remember(candidate,target)
             details += [u for u,c in links(Page(raw).root,home,target).items()
                         if course_link(u,c) and key(u)!=key(home)]
-            candidate=detail_candidate(raw,home,target)
-            if candidate:
-                remember(candidate,target)
-    for u in unique(details)[:MAX_DETAILS]:
+    board_keys = {key(u) for u in boards} | {key(home)}
+    for u in [u for u in unique(details) if key(u) not in board_keys][:MAX_DETAILS]:
         source=load(u)
         if source:
             raw,target=source
