@@ -3,7 +3,6 @@ import { SUPABASE_CONFIGURED, supabase } from '../lib/api';
 import type { PublishedBoardScope } from './OrganizationPublishedBoardSlot';
 import {EditorContentView} from '../lib/editorContentRender';
 import {readNewsBodyV1} from '../lib/newsBodyV1';
-import './organizationRichNews.css';
 import './organizationPublishedBoard.css';
 
 const BOARD_CHANGED = 'cb-organization-board-public-changed';

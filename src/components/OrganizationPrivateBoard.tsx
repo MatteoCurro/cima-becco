@@ -8,7 +8,6 @@ import { readBoardPublication, type BoardPublicationState } from '../lib/private
 import { OrganizationBoardPublicationControls } from './OrganizationBoardPublicationControls';
 import './organizationClaimRequest.css';
 import './organizationPrivateBoard.css';
-import './organizationRichNews.css';
 import {EditorContentView} from '../lib/editorContentRender';
 import {emptyNewsBodyV1,fromNewsEditor} from '../lib/newsBodyV1';
 const RichNewsEditor=import.meta.env.VITE_ORG_NEWS_RICH_EDITOR_ENABLED==='true'

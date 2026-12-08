@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import {descriptionFromEditor} from './cmsRichDescription';
 import { differences, getEntry, listRevisions, restoreRevision, saveRevision,
   type EditorialContent, type Entry, type FieldKey, type Revision, type Target } from './editorialCms';
 
@@ -12,6 +13,8 @@ export function useEditorialRevision(target: Target) {
   const [loadError, setLoadError] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [message, setMessage] = useState('');
+  const [richProblem,setRichProblem]=useState('');
+  const [editorEpoch,setEditorEpoch]=useState(0);
   const lock = useRef(false);
   const historyRequest = useRef(0);
 
@@ -29,7 +32,7 @@ export function useEditorialRevision(target: Target) {
     return () => { current = false; historyRequest.current++; };
   }, [target, attempt]);
 
-  const dirty = differences(target.kind, entry?.content ?? {}, draft).length > 0;
+  const dirty = Boolean(richProblem)||differences(target.kind, entry?.content ?? {}, draft).length > 0;
   useEffect(() => {
     if (!dirty && !pending) return;
     const warn = (event: BeforeUnloadEvent) => { event.preventDefault(); event.returnValue = ''; };
@@ -42,11 +45,29 @@ export function useEditorialRevision(target: Target) {
     setPending(busy);
   }
   function changeField(key: FieldKey, value: string) {
-    if (!lock.current) setDraft(current => ({ ...current, [key]: value }));
+    if (!lock.current) setDraft(current => {
+      const next={...current,[key]:value};
+      if(key==='description')delete next.description_v1;
+      return next;
+    });
+  }
+  function changeRichDescription(raw:unknown){
+    if(lock.current)return;
+    try{
+      const normalized=descriptionFromEditor(raw);
+      setDraft(current=>{
+        const next={...current,description:normalized.description};
+        if(normalized.document)next.description_v1=normalized.document;
+        else delete next.description_v1;
+        return next;
+      });
+      setRichProblem('');
+    }catch(error){setRichProblem(error instanceof Error?error.message:'Testo non valido.');}
   }
   function discard() {
     if (lock.current || entry === undefined) return;
     setDraft(entry?.content ?? {});
+    setRichProblem('');setEditorEpoch(n=>n+1);
     setMessage('Modifiche locali scartate. La versione salvata non è cambiata.');
   }
   function retryLoad() {
@@ -67,11 +88,12 @@ export function useEditorialRevision(target: Target) {
   function acceptEntry(row: Entry, success: string) {
     setEntry(row);
     setDraft(row.content);
+    setRichProblem('');setEditorEpoch(n=>n+1);
     setMessage(success);
     return refreshHistory(success);
   }
   async function commit(revision?: Revision, confirmed = false) {
-    if (lock.current || entry === undefined) return false;
+    if (lock.current || entry === undefined || richProblem) return false;
     if (revision ? (!entry || dirty || !confirmed || revision.id === entry.revision_id ||
       !differences(target.kind, entry.content, revision.content).length) : !dirty) return false;
     setExternalBusy(true);
@@ -92,6 +114,6 @@ export function useEditorialRevision(target: Target) {
   }
 
   return { entry, draft, revisions, dirty, pending, loadError, message, retryLoad,
-    changeField, discard, save: () => commit(), restore: (revision: Revision, confirmed: boolean) => commit(revision, confirmed),
+    changeField, changeRichDescription, richProblem, editorEpoch, discard, save: () => commit(), restore: (revision: Revision, confirmed: boolean) => commit(revision, confirmed),
     adopt, setExternalBusy };
 }

@@ -1,4 +1,6 @@
 import { supabase } from './api';
+import type {EditorContentV1} from './editorContent';
+import {normalizeDescriptionDocument} from './cmsRichDescription';
 import {isShelterEditorialKind,listShelterEditorialTargets,safeShelterWebsite,type ShelterEditorialKind} from './shelterEditorial';
 export type OrganizationKind = 'gym' | 'cai';
 export type EditorialKind=OrganizationKind|ShelterEditorialKind;
@@ -6,7 +8,7 @@ export interface Target { kind: EditorialKind; atlas_id: string; display_name: s
 export const targetKey = (kind: EditorialKind, id: string) => kind + ':' + id;
 
 export type FieldKey = 'description' | 'website_url' | 'contact_email' | 'contact_phone' | 'opening_hours_note';
-export type EditorialContent = Partial<Record<FieldKey, string | null>>;
+export type EditorialContent = Partial<Record<FieldKey, string | null>> & {description_v1?:EditorContentV1};
 export type Field = { key: FieldKey; label: string; control: 'textarea'|'url'|'email'|'tel'; max: number };
 export type Entry = {kind: EditorialKind; atlas_id: string; revision_id: string; revision_no: number; content: EditorialContent; updated_at: string };
 export type Revision = {id:string; revision_no:number; parent_revision_id:string|null; restored_from_id:string|null; content:EditorialContent; created_at:string };
@@ -39,21 +41,27 @@ export const adapters: Record<EditorialKind, EditorialAdapter> = {
   bivouac:{label:'Bivacchi',fields:['description','website_url'],panels:shelterPanels},
 };
 export function differences(kind:EditorialKind, current:EditorialContent, past:EditorialContent) {
-  return (kind === 'gym' ? [...revisionFields, 'opening_hours_note' as const] : revisionFields).flatMap(key=>{
+  const textDiff = (kind === 'gym' ? [...revisionFields, 'opening_hours_note' as const] : revisionFields).flatMap(key=>{
     const before=current[key]??'', after=past[key]??'';
     return before===after ? [] : [{key,label:fieldDefinitions[key].label,before,after}];
   });
+  const before=JSON.stringify(current.description_v1??null),after=JSON.stringify(past.description_v1??null);
+  return before===after?textDiff:[...textDiff,{key:'description_v1' as const,label:'Formattazione',before,after}];
 }
 export function normalizeContent(kind:EditorialKind, draft:EditorialContent):EditorialContent {
   const description = (draft.description ?? '').trim();
   if (description.length > fieldDefinitions.description.max) throw new Error('Descrizione: supera la lunghezza massima.');
+  const rich=draft.description_v1===undefined?undefined:normalizeDescriptionDocument(draft.description_v1);
+  if(rich&&rich.description!==description)throw Error('Descrizione e formattazione non coincidono.');
+  const document=rich?.document?{description_v1:rich.document}:{};
+  const plain={...draft};delete plain.description_v1;
   if(isShelterEditorialKind(kind)){
     const website=(draft.website_url??'').trim();
     const url=safeShelterWebsite(website);
     if(website&&!url)throw new Error('Sito ufficiale: inserisci un collegamento HTTPS valido.');
-    return {description:description||null,website_url:url};
+    return {description:description||null,website_url:url,...document};
   }
-  return { ...draft, description: description || null };
+  return { ...plain, description: description || null, ...document };
 }
 function take<T>(result:{data:unknown;error:{code?:string}|null}):T {
   if(result.error?.code==='PT409')throw new Error('La scheda è stata aggiornata da un’altra sessione. Riaprila prima di riprovare.');
