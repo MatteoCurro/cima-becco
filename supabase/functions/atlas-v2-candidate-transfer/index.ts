@@ -5,7 +5,7 @@ import {createClient} from 'npm:@supabase/supabase-js@2.49.4';
 const repo='MatteoCurro/cima-becco', repoId='1474210281';
 const branch='refs/heads/feat/atlas-data-v2-foundation';
 const workflow=repo+'/.github/workflows/atlas-data-v2-foundation.yml@'+branch;
-const permittedSha='e7aeac44a557ec4bd774cebc542ae0a716080b1f';
+const permittedShas=new Set(['e7aeac44a557ec4bd774cebc542ae0a716080b1f','b6a4c5a9b5bc640a422a8e1f7b7b61d4be36bd8a']);
 const baseline='df837a2e1cdaed70b12a41ab2d608b5899569ddc';
 const audience='cimabecco-atlas-v2-candidate-transfer';
 const issuer='https://token.actions.githubusercontent.com';
@@ -20,7 +20,9 @@ const hash=async (bytes:Uint8Array,algorithm='SHA-256')=>hex(await crypto.subtle
 const utf8=new TextEncoder();
 const json=(value:unknown,status=200)=>Response.json(value,{status,headers:{'Cache-Control':'no-store'}});
 const sourceBase='https://raw.githubusercontent.com/'+repo+'/'+baseline+'/';
+const caiPath=(p:string)=>/^data\/osm2cai\/new-routes-(v1\.json|v2\.json\.gz|bulk-\d{3}-part-\d{2}\.json\.gz)$/.test(p);
 const validPath=(p:string)=>!p.split('/').some(x=>x==='.'||x==='..'||!x)&&(
+  caiPath(p)||
   /^public\/data\/routes(?:-manifest)?\.json$/.test(p)||
   /^public\/data\/routes-tiles\/it_\d+_\d+_\d+\.json$/.test(p)||
   /^public\/(?:data|gpx)\/[\w./-]+\.(?:gpx|fit|kml|tcx)(?:\.gz)?$/i.test(p)
@@ -31,7 +33,7 @@ async function authorized(req:Request){
   if(!h.startsWith('Bearer ')||h.length>16000)return false;
   try{
     const {payload:p}=await jwtVerify(h.slice(7),jwks,{issuer,audience,algorithms:['RS256','ES256'],requiredClaims:['exp','iat','sub','repository_id','ref','sha','workflow_ref','event_name']});
-    return p.repository_id===repoId&&p.repository===repo&&p.ref===branch&&p.sha===permittedSha&&p.workflow_ref===workflow&&p.event_name==='push';
+    return p.repository_id===repoId&&p.repository===repo&&p.ref===branch&&permittedShas.has(String(p.sha))&&p.workflow_ref===workflow&&p.event_name==='push';
   }catch{return false;}
 }
 async function source(path:string){
@@ -68,28 +70,62 @@ async function archive(path:string,raw:Uint8Array,sha256:string,blob:string){
   const restored=new Uint8Array(await new Response(new Blob([stored]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
   if(restored.length!==raw.length||await hash(restored)!==sha256)throw Error('remote archive hash mismatch');
   const stored_sha256=await hash(stored);
-  return {key,stored_bytes:stored.length,metadata:{bucket,encoding:'gzip',bytes:raw.length,stored_bytes:stored.length,stored_sha256,source_blob_sha:blob,source_commit:baseline,source_path:path,verified:true}};
+  return {key,stored_bytes:stored.length,metadata:{bucket,encoding:'gzip',bytes:raw.length,stored_bytes:stored.length,stored_sha256,source_blob_sha:blob,source_commit:baseline,source_path:path,source_encoding:path.endsWith('.gz')?'gzip':'identity',verified:true}};
 }
 function nestedGeometry(v:any):boolean{
   return v!==null&&typeof v==='object'&&Object.entries(v).some(([k,w])=>keys.includes(k)||nestedGeometry(w));
 }
+let caiConfigPromise:Promise<any>|undefined;
+async function caiConfig(){
+  if(!caiConfigPromise)caiConfigPromise=(async()=>{
+    const root='data/osm2cai/';
+    const cfg=JSON.parse(new TextDecoder().decode(await source(root+'public-release-v1.json')));
+    const idsBytes=await source(root+'confirmed-ids-v1.json');
+    if(cfg.enabled!==true||await hash(idsBytes)!==cfg.idsSha256)throw Error('CAI source release hash mismatch');
+    const ids=JSON.parse(new TextDecoder().decode(idsBytes));
+    if(!Array.isArray(ids)||ids.length<15000||ids.some((v,i)=>!Number.isSafeInteger(v)||v<=0||i>0&&v<=ids[i-1]))throw Error('CAI source IDs invalid');
+    const bulk=JSON.parse(new TextDecoder().decode(await source(root+'bulk-release-v1.json')));
+    if(bulk.enabled!==true||!Array.isArray(bulk.batches)||bulk.batches.length>30)throw Error('CAI batch manifest invalid');
+    const parts=new Map<string,{sha256?:string,count?:number}>([['new-routes-v1.json',{}],['new-routes-v2.json.gz',{sha256:'16b8f616ce973f8eaf80927bcac564a23e56635f4213df56ac1d92d88574411a',count:111}]]);
+    for(const b of bulk.batches){
+      if(!/^\d{3}$/.test(b.id)||b.count<400||b.count>1200||!Array.isArray(b.parts)||b.parts.length>40||b.parts.reduce((n,p)=>n+p.count,0)!==b.count)throw Error('CAI batch invalid');
+      for(const p of b.parts){if(!/^new-routes-bulk-\d{3}-part-\d{2}\.json\.gz$/.test(p.file)||!p.file.startsWith('new-routes-bulk-'+b.id+'-part-')||parts.has(p.file)||p.count<1||p.count>100||!/^[a-f0-9]{64}$/.test(p.sha256))throw Error('CAI part invalid');parts.set(p.file,p);}
+    }
+    return {confirmed:new Set(ids),parts};
+  })().catch(e=>{caiConfigPromise=undefined;throw e;});
+  return caiConfigPromise;
+}
 async function buildRows(path:string,raw:Uint8Array,blob:string){
-  if(!/^public\/data\/(?:routes\.json|routes-tiles\/it_\d+_\d+_\d+\.json)$/.test(path))return {rows:[],skipped:0};
+  const overlay=caiPath(path);
+  if(!overlay&&!/^public\/data\/(?:routes\.json|routes-tiles\/it_\d+_\d+_\d+\.json)$/.test(path))return {rows:[],skipped:0};
   const m=await manifest();
   const tile=path.match(/routes-tiles\/(it_\d+_\d+)_\d+\.json$/)?.[1];
   if(tile&&!m.tiles.some((x:any)=>x.id===tile&&x.files.includes(path.slice('public/data/'.length))))throw Error('shard not in pinned manifest');
-  const parsed=JSON.parse(new TextDecoder().decode(raw));
+  let data=raw,cfg:any,part:any;
+  if(overlay){
+    cfg=await caiConfig();
+    part=cfg.parts.get(path.split('/').at(-1));
+    if(!part||part.sha256&&await hash(raw)!==part.sha256)throw Error('CAI overlay checksum mismatch');
+    if(path.endsWith('.gz'))data=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+    if(data.length>12_000_000)throw Error('CAI overlay size limit');
+  }
+  const parsed=JSON.parse(new TextDecoder().decode(data));
   const arr=Array.isArray(parsed)?parsed:parsed.routes;
-  if(!Array.isArray(arr))throw Error('invalid route source');
-  const rows=new Map();let skipped=0;
+  if(!Array.isArray(arr)||part?.count!==undefined&&arr.length!==part.count)throw Error('invalid route source');
+  const rows=new Map();let skipped=0;const seen=new Set();
   for(let i=0;i<arr.length;i++){
     const o=arr[i];
+    if(overlay){
+      const id=Number(/^osm-hiking-([1-9]\d*)$/.exec(o.slug)?.[1]);
+      if(!cfg.confirmed.has(id)||seen.has(id)||o.activity!=='hike'||o.sourceUrl!=='https://www.openstreetmap.org/relation/'+id||o.officialDescriptionUrl!=='https://osm2cai.cai.it/api/v2/hiking-route-osm/'+id||!['T','E','EE'].includes(o.caiDifficulty)||o.distanceM<1000||!Array.isArray(o.coordinates)||o.coordinates.length<10||!o.coordinates.every(p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite)&&p[0]>=6.5&&p[0]<=18.6&&p[1]>=35.4&&p[1]<=47.2))throw Error('CAI overlay identity or geometry invalid');
+      seen.add(id);
+    }
     if(!/^osm-hiking-[1-9]\d*$/.test(o.slug)||['cycle','run','ferrata'].includes(o.activity))continue;
     if(tile?m.lookup[o.slug]!==tile:!!m.lookup[o.slug])continue;
     const payload={...o},external_fields:Record<string,unknown>={};
     const pointer=(Array.isArray(parsed)?'':'/routes')+'/'+i;
     for(const k of keys)if(Object.hasOwn(payload,k)){
-      const v=payload[k];external_fields['/'+k]={source_path:path,source_blob_sha:blob,source_pointer:pointer+'/'+k,field_sha256:await hash(utf8.encode(JSON.stringify(v))),point_count:k==='coordinates'&&Array.isArray(v)?v.length:null};
+      const v=payload[k];external_fields['/'+k]={source_path:path,source_blob_sha:blob,source_pointer:pointer+'/'+k,field_sha256:await hash(utf8.encode(JSON.stringify(v))),point_count:k==='coordinates'&&Array.isArray(v)?v.length:null,...(overlay&&path.endsWith('.gz')?{source_encoding:'gzip'}:{})};
       delete payload[k];
     }
     if(nestedGeometry(payload)||!external_fields['/coordinates']){skipped++;continue;}
