@@ -112,6 +112,14 @@ jobs:
           VITE_MAPBOX_ACCESS_TOKEN: ${{ github.event_name == 'workflow_dispatch' && inputs.mapbox_qa && vars.CIMABECCO_MAPBOX_ACCESS_TOKEN || '' }}
         run: npm run build
 
+      - name: Generate canonical registry seed from the built catalog (no deployment)
+        run: node scripts/generate_canonical_registry_seed.mjs dist/data/atlas/editorial-catalog-v1.json /tmp/cb-canonical-registry
+      - uses: actions/upload-artifact@v4
+        with:
+          name: canonical-registry-candidate
+          path: /tmp/cb-canonical-registry/
+          retention-days: 7
+          if-no-files-found: error
       - name: Check territorial home snapshot
         run: |
           node --input-type=module -e "import fs from 'node:fs'; const x=JSON.parse(fs.readFileSync('dist/data/home-editorial-v1.json','utf8')); if(!x.territories?.length) throw Error('Home editoriale priva di territori'); console.log('Territori:',x.territories.length,'categorie:',Object.fromEntries(Object.entries(x.discovery).map(([k,v])=>[k,v.length])));"

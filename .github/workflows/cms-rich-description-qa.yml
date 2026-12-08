@@ -2,6 +2,8 @@ name: Verify CMS rich descriptions (isolated PostgreSQL)
 on:
   pull_request:
     paths:
+      - 'docs/sql/canonical_favorites_candidate.sql'
+      - 'tests/sql/canonical_favorites_smoke.sql'
       - 'docs/sql/cms_rich_description_v1.sql'
       - 'docs/sql/cms_shelter_catalog_v1.sql'
       - 'tests/sql/cms_shelter_catalog_v1_smoke.sql'
@@ -86,6 +88,14 @@ jobs:
           docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres -d postgres < /tmp/cms-shelter-registry/seed.sql
           docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres -d postgres < tests/sql/cms_shelter_catalog_v1_smoke.sql
           docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres -d postgres < tests/sql/cms_rich_description_v1_smoke.sql
+      - name: Test canonical registry and single-writer favorites on isolated DB
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres -d postgres < docs/sql/community_saved_items_v1.sql
+          docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres -d postgres < docs/sql/canonical_favorites_candidate.sql
+          docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres -d postgres < tests/sql/canonical_favorites_smoke.sql
       - uses: actions/upload-artifact@v4
         with:
           name: cms-shelter-registry-candidate

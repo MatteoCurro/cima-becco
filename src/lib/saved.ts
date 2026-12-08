@@ -37,6 +37,9 @@ export async function syncSavedForUser(userId: string | null): Promise<void> {
     set({ routes: loadRouteBookmarks(), places: loadFavorites(), userId: null });
     return;
   }
+  // Never show a previous account's saved snapshot while another session loads.
+  // Local anonymous bookmarks remain available if the new account is offline.
+  set({ routes: loadRouteBookmarks(), places: loadFavorites(), userId: null });
   try {
     const remote = await fetchSaved();
     if (mine !== ticket) return;
@@ -45,6 +48,7 @@ export async function syncSavedForUser(userId: string | null): Promise<void> {
     const missingRoutes = [...localRoutes].filter((slug) => !remote.routes.includes(slug));
     const missingPlaces = [...localPlaces].filter((slug) => !remote.places.includes(slug));
     await addSaved(userId, 'route', missingRoutes);
+    if (mine !== ticket) return;
     await addSaved(userId, 'place', missingPlaces);
     if (mine !== ticket) return;
     saveRouteBookmarks(new Set());
@@ -73,8 +77,11 @@ function toggle(kind: SavedKind, slug: string): boolean {
     else saveFavorites(next);
     return saving;
   }
+  const sessionTicket = ticket;
   const write = saving ? addSaved(userId, kind, [slug]) : removeSaved(userId, kind, slug);
   write.catch(() => {
+    // A failed request from a former session must never mutate another account.
+    if (state.userId !== userId || sessionTicket !== ticket || state[key].has(slug) !== saving) return;
     // Put the heart back if the account refused it.
     const back = new Set(state[key]);
     if (saving) back.delete(slug);
