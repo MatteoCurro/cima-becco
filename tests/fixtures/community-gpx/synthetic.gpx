@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Cima Becco synthetic QA" xmlns="http://www.topografix.com/GPX/1/1">
+ <trk><name>Collaudo sintetico privato</name>
+  <trkseg>
+   <trkpt lat="46.00000" lon="11.00000"/>
+   <trkpt lat="46.00100" lon="11.00100"/>
+   <trkpt lat="46.00200" lon="11.00080"/>
+  </trkseg>
+  <trkseg>
+   <trkpt lat="46.00210" lon="11.00120"/>
+   <trkpt lat="46.00300" lon="11.00250"/>
+   <trkpt lat="46.00400" lon="11.00180"/>
+   <trkpt lat="46.03200" lon="11.00180"/>
+  </trkseg>
+ </trk>
+</gpx>

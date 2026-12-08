@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import type { Route, Venue } from '../types';
-import { GpxParseError, parseGpx } from '../lib/gpx';
+import { GpxParseError, MAX_GPX_TEXT_LENGTH, parseGpx } from '../lib/gpx';
 import type { ElevationModel } from '../lib/elevation';
 import { buildLoadedRoute, type LoadedRoute } from '../lib/loadRoute';
 import { GoogleHealthImport } from './GoogleHealthImport';
@@ -19,8 +19,8 @@ export type { LoadedRoute };
 /** The pre-rename name; the panel and App still import it from here. */
 export type LoadedGpx = LoadedRoute;
 
-/** 200 km ultras and multi-day treks export at 50 MB+; the original is gzipped before upload. */
-const MAX_FILE_BYTES = 60_000_000;
+// Keep local preview and file-reader limits consistent.
+const MAX_FILE_BYTES = MAX_GPX_TEXT_LENGTH;
 
 type Stage = { kind: 'idle' } | { kind: 'working'; message: string } | { kind: 'error'; message: string } | { kind: 'duplicate'; route: Route };
 
@@ -34,13 +34,16 @@ export function GpxDropzone({ elevationModel, venues, existingRoutes, onLoaded, 
   const [stage, setStage] = useState<Stage>({ kind: 'idle' });
   const [dragging, setDragging] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const importPending = useRef(false);
 
   const handleFile = useCallback(
     async (file: File) => {
+      if (importPending.current) return;
       if (file.size > MAX_FILE_BYTES) {
         setStage({ kind: 'error', message: `That file is ${Math.round(file.size / 1e6)} MB; the limit is ${MAX_FILE_BYTES / 1e6} MB. Export it without heart-rate and power data and try again.` });
         return;
       }
+      importPending.current = true;
       setStage({ kind: 'working', message: file.size > 5e6 ? `Reading a ${Math.round(file.size / 1e6)} MB GPX — long routes take a few seconds…` : 'Reading your GPX…' });
       try {
         const originalGpx = await file.text();
@@ -61,6 +64,8 @@ export function GpxDropzone({ elevationModel, venues, existingRoutes, onLoaded, 
           kind: 'error',
           message: caught instanceof GpxParseError ? caught.message : `Could not read that file: ${(caught as Error).message}`,
         });
+      } finally {
+        importPending.current = false;
       }
     },
     [elevationModel, existingRoutes, onLoaded, venues],
@@ -86,8 +91,13 @@ export function GpxDropzone({ elevationModel, venues, existingRoutes, onLoaded, 
         onClick={stage.kind === 'working' ? undefined : pick}
         role="button"
         tabIndex={0}
-        onKeyDown={(event) => (event.key === 'Enter' || event.key === ' ') && pick()}
-        aria-label="Choose a GPX file"
+        onKeyDown={(event) => {
+          if (stage.kind !== 'working' && (event.key === 'Enter' || event.key === ' ')) {
+            event.preventDefault();
+            pick();
+          }
+        }}
+        aria-label="Scegli un file GPX"
       >
         <span className="gpx-drop-icon" aria-hidden="true">
           <UploadIcon size={26} />
@@ -96,8 +106,8 @@ export function GpxDropzone({ elevationModel, venues, existingRoutes, onLoaded, 
           <strong>{stage.message}</strong>
         ) : (
           <>
-            <strong>Drop a GPX file here</strong>
-            <span className="gpx-drop-sub">or <u>browse your files</u></span>
+            <strong>Trascina un file GPX</strong>
+            <span className="gpx-drop-sub">oppure <u>sceglilo dai tuoi file</u></span>
           </>
         )}
         <input
@@ -135,9 +145,9 @@ export function GpxDropzone({ elevationModel, venues, existingRoutes, onLoaded, 
       />
 
       <ul className="gpx-import-notes">
-        <li>Works with exports from Strava, Garmin, Coros, Suunto, Komoot and most watches.</li>
+        <li>Compatibile con le esportazioni GPX dei dispositivi e delle app più diffuse.</li>
         <li>Puoi analizzare e scaricare il GPX senza account: niente viene pubblicato automaticamente.</li>
-        <li>Published routes are free for everyone under CC BY 4.0, credited to you.</li>
+        <li>Per proporre una traccia alla redazione serve un account con email confermata.</li>
       </ul>
     </div>
   );

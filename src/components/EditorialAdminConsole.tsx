@@ -4,8 +4,8 @@ import {MenuIcon} from './icons';
 import {Wordmark} from './SiteChrome';
 import type {EditorialWorkspaceNav} from './EditorialWorkspaceShell';
 
-export type ConsoleLink=EditorialWorkspaceNav&{id:'overview'|'claims'|'assignments'|'content'|'media'};
-const icons={overview:'target',claims:'anchor',assignments:'quickdraw',content:'mountain',media:'camera'} as const;
+export type ConsoleLink=EditorialWorkspaceNav&{id:'overview'|'claims'|'assignments'|'content'|'media'|'gpx'};
+const icons={overview:'target',claims:'anchor',assignments:'quickdraw',content:'mountain',media:'camera',gpx:'target'} as const;
 
 export function EditorialAdminConsole({title,sectionTitle,description,home,returnLink,navigation,children}:{
   title:string;sectionTitle?:string;description?:string;home:string;returnLink?:EditorialWorkspaceNav;
