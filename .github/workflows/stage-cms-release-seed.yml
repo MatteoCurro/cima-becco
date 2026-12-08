@@ -1,0 +1,53 @@
+name: Stage exact verified CMS release seed (no deploy)
+on:
+  push:
+    branches: [staging/cms-release-seed-20261208]
+    paths: ['.github/workflows/stage-cms-release-seed.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  transfer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48111439789
+          name: canonical-registry-candidate
+          path: /tmp/canonical
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48111439761
+          name: cms-shelter-registry-candidate
+          path: /tmp/shelter
+      - name: Verify and stage public data in bounded text chunks
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, pathlib, hashlib
+          dest=pathlib.Path('tmp/cms-release-seed');dest.mkdir(parents=True,exist_ok=True)
+          canon=json.load(open('/tmp/canonical/registry.json'))
+          shelter=json.load(open('/tmp/shelter/registry.json'))
+          assert len(canon['rows'])==45758 and not canon['identityAudit']['collisions']
+          assert len(set((x['kind'],x['atlas_id']) for x in canon['rows']))==45758
+          assert len(set(x['path'] for x in canon['rows']))==45758
+          assert len(shelter['rows'])>1200
+          manifest={'source_sha':'231904a0fc5cb7da57005410ecb3adca9a4756e4','canonical':len(canon['rows']),'shelter':len(shelter['rows']),'files':[]}
+          for kind,rows in [('canonical',canon['rows']),('shelter',shelter['rows'])]:
+            for i in range(0,len(rows),1500):
+              p=dest/f'{kind}-{i//1500:03d}.json'
+              data=json.dumps(rows[i:i+1500],ensure_ascii=False,separators=(',',':')).encode()
+              p.write_bytes(data)
+              manifest['files'].append({'file':p.name,'rows':len(rows[i:i+1500]),'sha256':hashlib.sha256(data).hexdigest()})
+          (dest/'manifest.json').write_text(json.dumps(manifest,indent=2))
+          print('Verified and staged',manifest['canonical'],manifest['shelter'],'public records')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tmp/cms-release-seed
+          git commit -m "Stage verified public canonical and shelter seed"
+          git push origin HEAD:staging/cms-release-seed-20261208
