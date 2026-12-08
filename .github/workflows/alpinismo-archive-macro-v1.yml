@@ -1,4 +1,4 @@
-name: Alpinismo historical sources — independent extraction
+name: Alpinismo — incremental metadata enrichment (archive only)
 on:
   push:
     branches:
@@ -10,43 +10,61 @@ concurrency:
   group: alpinismo-archive-macro-v1
   cancel-in-progress: false
 jobs:
-  collect:
+  enrich:
     strategy:
       fail-fast: false
       matrix:
-        source: [wiki, camptocamp, github]
+        source: [routes, atlas]
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Restore prior first-ascent evidence
-        if: matrix.source == 'wiki'
-        uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: cimabecco-alpinismo-macro-staging
+          run-id: 47987872576
+          github-token: ${{ github.token }}
+          path: build/previous/macro
+      - uses: actions/download-artifact@v4
+        if: matrix.source == 'atlas'
         with:
           name: cimabecco-alpinismo-first-ascent-evidence
           run-id: 47999433972
           github-token: ${{ github.token }}
-          path: build/alpinismo-previous
-      - name: Test source collector
+          path: build/previous/first
+      - uses: actions/download-artifact@v4
+        with:
+          name: cimabecco-alpinismo-source-wiki
+          run-id: 48001405485
+          github-token: ${{ github.token }}
+          path: build/previous/wiki
+      - uses: actions/download-artifact@v4
+        if: matrix.source == 'routes'
+        with:
+          name: cimabecco-alpinismo-source-camptocamp
+          run-id: 48001405485
+          github-token: ${{ github.token }}
+          path: build/previous/c2c
+      - name: Validate metadata collector
         run: |
-          python3 -m py_compile archive/alpinismo/collect_specialist_sources.py
-          python3 archive/alpinismo/collect_specialist_sources.py --source ${{ matrix.source }} --self-test --out build/alpinismo-sources --previous build/alpinismo-previous
-      - name: Extract independent source
-        run: python3 -u archive/alpinismo/collect_specialist_sources.py --source ${{ matrix.source }} --out build/alpinismo-sources --previous build/alpinismo-previous --detail-per-region 80
+          python3 -m py_compile archive/alpinismo/enrich_archive_metadata.py
+          python3 archive/alpinismo/enrich_archive_metadata.py --self-test --source ${{ matrix.source }} --out build/enrichment --macro build/previous/macro --first build/previous/first --wiki build/previous/wiki --c2c build/previous/c2c
+      - name: Collect and structure metadata
+        run: python3 -u archive/alpinismo/enrich_archive_metadata.py --source ${{ matrix.source }} --out build/enrichment --macro build/previous/macro --first build/previous/first --wiki build/previous/wiki --c2c build/previous/c2c --new-limit 1200
       - name: Report
         if: always()
         run: |
-          if [ -f build/alpinismo-sources/report.json ]; then
+          if [ -f build/enrichment/report.json ]; then
             echo '~~~json' >> "$GITHUB_STEP_SUMMARY"
-            cat build/alpinismo-sources/report.json >> "$GITHUB_STEP_SUMMARY"
+            cat build/enrichment/report.json >> "$GITHUB_STEP_SUMMARY"
             echo '~~~' >> "$GITHUB_STEP_SUMMARY"
           fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: cimabecco-alpinismo-source-${{ matrix.source }}
-          path: build/alpinismo-sources/
+          name: cimabecco-alpinismo-metadata-${{ matrix.source }}
+          path: build/enrichment/
           if-no-files-found: warn
           retention-days: 30
