@@ -30,7 +30,7 @@ export function AtlasV2ClimbingEditor({candidate}:{candidate:Candidate}){
  return <section aria-label="Editor falesie e topo">
  <p>Stessi strumenti del dossier pubblico: proposte private, moderazione e disegno delle linee sulle fotografie verificate.</p>
  {sitePoint&&<AlpineAtlasMap places={[]} kind="borgo" selectedPoint={{...sitePoint,name:site.name,icon:'mountain'}} naturalPoints={point?[{slug:'cms-draft-coordinate',name:'Punto scelto',lat:point.lat,lng:point.lng,subtype:'draft'}]:[]} onCoordinatePick={picking?newPoint=>{setPoint(newPoint);setPicking(false);}:undefined} caption="Posizione della falesia" height="420px"/>}
- <ClimbingContributionPanel selected={selected} sitePoint={sitePoint} mapPicked={point} duplicateSubjects={catalog.records} onPickModeChange={sitePoint?setPicking:undefined} onSignIn={()=>setError('Sessione non disponibile: accedi nuovamente.')}/>
+ <ClimbingContributionPanel selected={selected} sitePoint={sitePoint} mapPicked={point} duplicateSubjects={catalog.records.map(r=>({...r,point:r.point?{lat:r.point.lat,lng:r.point.lon}:null}))} onPickModeChange={sitePoint?setPicking:undefined} onSignIn={()=>setError('Sessione non disponibile: accedi nuovamente.')}/>
  <ClimbingPhotoTopos catalog={topos} routeIds={routes.map(r=>r.id)} availableRoutes={routes} userId={user?.id??null} onSignIn={()=>setError('Sessione non disponibile: accedi nuovamente.')}/>
  <ClimbingModerationPanel enabled={true}/>
  </section>;
