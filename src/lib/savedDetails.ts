@@ -2,11 +2,13 @@ import { useEffect, useMemo, useState } from 'react';
 import { fetchCommunityRoutes } from './api';
 import { isWorldPeakSlug, worldPeakBySlug } from './worldPeaks';
 import { loadDataset } from './venues';
+import { loadPublicFavoriteTitles } from './publicFavoriteTitles';
 import type { Route, Venue } from '../types';
 
 export interface SavedDetails {
   routes: Map<string, Route>;
   places: Map<string, Venue>;
+  routeTitles: ReadonlyMap<string, string>;
 }
 
 /**
@@ -17,14 +19,19 @@ export interface SavedDetails {
  * `ready` flips once the lookups have settled (or failed).
  */
 export function useSavedDetails(routeSlugs: ReadonlySet<string>, placeSlugs: ReadonlySet<string>): SavedDetails & { ready: boolean } {
-  const [details, setDetails] = useState<SavedDetails>({ routes: new Map(), places: new Map() });
+  const [details, setDetails] = useState<SavedDetails>({ routes: new Map(), places: new Map(), routeTitles: new Map() });
   const [ready, setReady] = useState(false);
   const key = useMemo(() => `${[...routeSlugs].sort().join(',')}|${[...placeSlugs].sort().join(',')}`, [routeSlugs, placeSlugs]);
 
   useEffect(() => {
     let cancelled = false;
+    setReady(false);
     const run = async () => {
-      const [dataset, community] = await Promise.all([loadDataset().catch(() => null), fetchCommunityRoutes().catch(() => [] as Route[])]);
+      const [dataset, community, routeTitles] = await Promise.all([
+        loadDataset().catch(() => null),
+        fetchCommunityRoutes().catch(() => [] as Route[]),
+        loadPublicFavoriteTitles([...routeSlugs]).catch(() => new Map<string, string>()),
+      ]);
       const routes = new Map<string, Route>();
       for (const route of [...(dataset?.routes ?? []), ...community]) if (routeSlugs.has(route.slug)) routes.set(route.slug, route);
       const places = new Map<string, Venue>();
@@ -37,7 +44,7 @@ export function useSavedDetails(routeSlugs: ReadonlySet<string>, placeSlugs: Rea
       const peaks = await Promise.all(missing.map((slug) => worldPeakBySlug(slug).catch(() => null)));
       for (const peak of peaks) if (peak) places.set(peak.slug, peak);
       if (!cancelled) {
-        setDetails({ routes, places });
+        setDetails({ routes, places, routeTitles });
         setReady(true);
       }
     };
