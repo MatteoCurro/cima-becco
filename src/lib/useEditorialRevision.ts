@@ -54,18 +54,18 @@ export function useEditorialRevision(target: RevisionTarget) {
     setPending(busy);
   }
   function changeField(key: FieldKey, value: string) {
-    if (!lock.current) setDraft(current => {
+    if (!(atlasV2PreviewEnabled()&&atlasV2PreviewReadOnly())&&!lock.current) setDraft(current => {
       const next={...current,[key]:value};
       if(key==='description')delete next.description_v1;
       return next;
     });
   }
   function changeAtlasField(key:string,value:string|number|boolean|null|undefined){
-    if(lock.current)return;
+    if(lock.current||(atlasV2PreviewEnabled()&&atlasV2PreviewReadOnly()))return;
     setDraft(current=>{const fields={...current.atlas_fields};if(value===undefined)delete fields[key];else fields[key]=value;return {...current,atlas_fields:fields};});
   }
   function changeRichDescription(raw:unknown){
-    if(lock.current)return;
+    if(lock.current||(atlasV2PreviewEnabled()&&atlasV2PreviewReadOnly()))return;
     try{
       const normalized=descriptionFromEditor(raw);
       setDraft(current=>{
@@ -107,7 +107,7 @@ export function useEditorialRevision(target: RevisionTarget) {
     return refreshHistory(success);
   }
   async function commit(revision?: Revision, confirmed = false) {
-    if (candidate&&atlasV2PreviewReadOnly()) {setMessage('Anteprima di consultazione: nessun salvataggio effettuato.');return false;}
+    if (atlasV2PreviewEnabled()&&atlasV2PreviewReadOnly()) {setMessage('Anteprima di consultazione: nessun salvataggio effettuato.');return false;}
     if (lock.current || entry === undefined || richProblem) return false;
     if (revision ? (!entry || dirty || !confirmed || revision.id === entry.revision_id ||
       !differences(target.kind, entry.content, revision.content).length) : !dirty) return false;

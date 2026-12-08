@@ -1,4 +1,4 @@
-import {atlasV2PreviewReadOnly} from '../lib/atlasV2Cms';
+import {atlasV2PreviewEnabled,atlasV2PreviewReadOnly} from '../lib/atlasV2Cms';
 import {AtlasV2FieldsPanel} from './AtlasV2FieldsPanel';
 import {AtlasV2SourcePanels} from './AtlasV2CandidatePanels';
 import {AtlasV2MediaPanel} from './AtlasV2MediaPanel';
@@ -108,7 +108,7 @@ export function OrganizationEditorialCms({workspaceNav=false,catalogKind,onSelec
 export function Editor({ target, close, titleInShell }: { target: RevisionTarget; close: () => void; titleInShell: boolean }) {
   const controller = useEditorialRevision(target);
   const { entry, draft, revisions, dirty, pending, message } = controller;
-  const readOnly=Boolean(controller.candidate&&atlasV2PreviewReadOnly());
+  const readOnly=atlasV2PreviewEnabled()&&atlasV2PreviewReadOnly();
   const [confirmLeave, setConfirmLeave] = useState(false);
   const legacy=target.kind==='gym'||target.kind==='cai'||isShelterEditorialKind(target.kind);
   const adapter=legacy?adapters[target.kind as EditorialKind]:{fields:['description'] as const,panels:[{id:'scheda' as const,label:'Contenuto'},{id:'cronologia' as const,label:'Cronologia'}]};
@@ -131,9 +131,9 @@ export function Editor({ target, close, titleInShell }: { target: RevisionTarget
     <EditorialRevisionForm fields={adapter.fields} draft={draft}
       onChange={controller.changeField} onRichChange={controller.changeRichDescription}
       richProblem={controller.richProblem} editorEpoch={controller.editorEpoch} onSave={() => { void controller.save().then(saved => { if (saved) setConfirmLeave(false); }); }}
-      onDiscard={() => { controller.discard(); setConfirmLeave(false); }} dirty={dirty} pending={pending||readOnly}
+      onDiscard={() => { controller.discard(); setConfirmLeave(false); }} dirty={dirty} pending={pending} readOnly={readOnly}
       saveLabel={isAtlasShelter ? 'Salva bozza' : 'Salva nuova revisione'} />
-    {controller.candidate?<p>Anteprima candidata: pubblicazione disabilitata fino al collaudo.</p>:<DescriptionPublicationControls target={target} entry={entry} dirty={dirty}
+    {(readOnly||controller.candidate)?<p>Anteprima candidata: pubblicazione disabilitata fino al collaudo.</p>:<DescriptionPublicationControls target={target} entry={entry} dirty={dirty}
       busy={pending} onBusyChange={controller.setExternalBusy} />}
   </>;
   const history = entry === undefined ? unavailable : <EditorialRevisionHistory
@@ -157,7 +157,7 @@ export function Editor({ target, close, titleInShell }: { target: RevisionTarget
   };
   const panels: {id:string;label:string;content:ReactNode}[] = adapter.panels.filter(p=>!readOnly||p.id==='scheda'||p.id==='cronologia'||p.id==='foto').map(panel => ({ ...panel, content: contentByPanel[panel.id] }));
   if(controller.candidate){const candidate=controller.candidate;
-    panels.push({id:'atlas-fields',label:'Sezioni e metadati',content:<AtlasV2FieldsPanel specs={controller.fieldSpecs} fields={draft.atlas_fields??{}} onChange={controller.changeAtlasField} onSave={()=>void controller.save()} onDiscard={controller.discard} dirty={dirty} pending={pending||readOnly} richProblem={controller.richProblem}/>},
+    panels.push({id:'atlas-fields',label:'Sezioni e metadati',content:<AtlasV2FieldsPanel specs={controller.fieldSpecs} fields={draft.atlas_fields??{}} onChange={controller.changeAtlasField} onSave={()=>void controller.save()} onDiscard={controller.discard} dirty={dirty} pending={pending} readOnly={readOnly} richProblem={controller.richProblem}/>},
       {id:'atlas-data',label:'Dati fonte',content:<AtlasV2SourcePanels candidate={candidate} mode="data"/>},
       {id:'atlas-media',label:'Media fonte',content:target.kind.startsWith("climbing_")?<AtlasV2SourcePanels candidate={candidate} mode="media"/>:<AtlasV2MediaPanel key={candidate.entity_id} candidate={candidate}/>},
       {id:'atlas-map',label:'Geometrie',content:<AtlasV2SourcePanels candidate={candidate} mode="map"/>},
@@ -166,7 +166,7 @@ export function Editor({ target, close, titleInShell }: { target: RevisionTarget
   }
   return <div className="cb-editorial-workspace__panel">
     {!titleInShell && <h3>{target.display_name}</h3>}
-    {readOnly&&<p role="status">Anteprima CMS v2 · sola consultazione. Nessuna modifica ai dati pubblicati.</p>}
+    {readOnly&&<p role="status">Anteprima CMS v2 · sola consultazione. Nessuna modifica ai dati pubblicati.{entry!==undefined&&!controller.candidate?' Scheda non ancora riconciliata nel database candidato.':''}</p>}
     <div className="cb-editorial-workspace__bar">
       <button className="btn btn-light" type="button" disabled={pending}
         onClick={() => dirty ? setConfirmLeave(true) : close()}>Torna all’elenco</button>
