@@ -966,6 +966,23 @@
       "nearLiveDuplicates": [],
       "notes": "KML ufficiale usato solo per confronto; coincide con l’allineamento CAI, non con OSM attuale. Quote/direzione dello snapshot sono invertite rispetto alla partenza Collegiove; non conteggiato né repubblicato prima della normalizzazione e del controllo duplicati contro la bozza."
     },
-    "publication": "no"
+    "publication": "no",
+    "collegioveDirectionProof": {
+      "draftCompared": 400,
+      "nearDuplicates": [],
+      "distanceToParcoStartM": 2.31,
+      "distanceToCaiParkingM": 5.93,
+      "start": [
+        13.0354871,
+        42.1752861
+      ],
+      "end": [
+        13.0227333,
+        42.1772692
+      ],
+      "officialStartPage": "https://www.parchilazio.it/montinavegnacervia-schede-17991-344_collegiove_vena_maggiore_m_te_cervia_cai",
+      "CAIRomaParkingSource": "https://www.cairoma.it/?p=22147",
+      "scope": "L’orientamento è determinato dagli accessi dell’ente, non dal verso del file KML; usare la stessa sequenza di archi CAI in verso inverso. Quote e durate originali restano come fonte; non pubblicare etichette contraddittorie prima che l’adapter le allinei. Ottava riserva documentata, non integrata."
+    }
   }
 }
