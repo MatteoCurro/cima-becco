@@ -1,0 +1,2355 @@
+{
+  "publish": false,
+  "datasetScope": "regional exact topology and checks against published CAI routes, not formal route approval",
+  "regional": {
+    "sicilia": {
+      "scope": "preflight only: one mapped adjacent road does not prove a valid arrival, public pedestrian access or current opening",
+      "pbfMd5": "2d2943762a7e864bba5f3102f0cdf044",
+      "publicManifestSha256": "d046fa92b8f26adbb4ada90ea91d1277f0276ed8da10ce6229a91ed87f02cc84",
+      "publicTotal": 20270,
+      "regionSourceIds": [
+        24
+      ],
+      "selected": 123,
+      "relFound": 120,
+      "graphPass": 99,
+      "sourceEligibleByRegion": {
+        "24": 128
+      },
+      "results": {
+        "missing_or_branched_or_loop": 21,
+        "exact_source_edges": 36,
+        "high_overlap_hold": 6,
+        "gap": 42,
+        "length": 8,
+        "source_divergence": 4,
+        "gap_and_length": 3
+      },
+      "elapsedSeconds": 11.7,
+      "exactIds": [
+        7844247,
+        7847966,
+        7857018,
+        8748291,
+        9014815,
+        9014910,
+        9014959,
+        9015122,
+        9015403,
+        9758842,
+        9758859,
+        9758906,
+        9759134,
+        9759911,
+        9759918,
+        9759919,
+        9818320,
+        9818344,
+        10599634,
+        11295384,
+        11954140,
+        12480052,
+        13318102,
+        13571057,
+        13571058,
+        13573639,
+        13573641,
+        13573643,
+        13638891,
+        13658555,
+        13658556,
+        13666609,
+        13674210,
+        13680536,
+        15413144,
+        17725758
+      ]
+    },
+    "sardegna": {
+      "scope": "preflight only: one mapped adjacent road does not prove a valid arrival, public pedestrian access or current opening",
+      "pbfMd5": "884fce1dba74f43a8839338bd9f403a0",
+      "publicManifestSha256": "d046fa92b8f26adbb4ada90ea91d1277f0276ed8da10ce6229a91ed87f02cc84",
+      "publicTotal": 20270,
+      "regionSourceIds": [
+        7
+      ],
+      "selected": 105,
+      "relFound": 102,
+      "graphPass": 85,
+      "sourceEligibleByRegion": {
+        "7": 107
+      },
+      "results": {
+        "missing_or_branched_or_loop": 17,
+        "gap_and_length": 6,
+        "length": 35,
+        "gap": 27,
+        "exact_source_edges": 13,
+        "source_divergence": 3,
+        "high_overlap_hold": 1
+      },
+      "elapsedSeconds": 7.5,
+      "exactIds": [
+        7331937,
+        7333604,
+        12858060,
+        14191495,
+        14755218,
+        17027968,
+        17360765,
+        18349762,
+        19448732,
+        21147427,
+        21414390,
+        21993882,
+        21995594
+      ]
+    },
+    "calabria": {
+      "scope": "preflight only: one mapped adjacent road does not prove a valid arrival, public pedestrian access or current opening",
+      "pbfMd5": "643e39cd4b738b82c58eecc8c941a837",
+      "publicManifestSha256": "d046fa92b8f26adbb4ada90ea91d1277f0276ed8da10ce6229a91ed87f02cc84",
+      "publicTotal": 20270,
+      "regionSourceIds": [
+        13
+      ],
+      "selected": 47,
+      "relFound": 46,
+      "graphPass": 37,
+      "sourceEligibleByRegion": {
+        "13": 50
+      },
+      "results": {
+        "missing_or_branched_or_loop": 9,
+        "gap": 14,
+        "exact_source_edges": 17,
+        "source_divergence": 2,
+        "length": 3,
+        "high_overlap_hold": 1
+      },
+      "elapsedSeconds": 5.7,
+      "exactIds": [
+        12618892,
+        12722544,
+        12766703,
+        12766715,
+        12767017,
+        12767022,
+        16317746,
+        16317777,
+        16317838,
+        16317893,
+        16317928,
+        16317966,
+        16317991,
+        16318010,
+        16318049,
+        16318075,
+        16318549
+      ]
+    },
+    "basilicata": {
+      "scope": "preflight only: one mapped adjacent road does not prove a valid arrival, public pedestrian access or current opening",
+      "pbfMd5": "744c4d385b11c4d82692e6a75e9493da",
+      "publicManifestSha256": "d046fa92b8f26adbb4ada90ea91d1277f0276ed8da10ce6229a91ed87f02cc84",
+      "publicTotal": 20270,
+      "regionSourceIds": [
+        22
+      ],
+      "selected": 34,
+      "relFound": 31,
+      "graphPass": 14,
+      "sourceEligibleByRegion": {
+        "22": 35
+      },
+      "results": {
+        "missing_or_branched_or_loop": 17,
+        "high_overlap_hold": 1,
+        "exact_source_edges": 7,
+        "gap": 4,
+        "length": 2
+      },
+      "elapsedSeconds": 4.5,
+      "exactIds": [
+        13383651,
+        13383652,
+        13384071,
+        13437033,
+        13438187,
+        13438202,
+        13482531
+      ]
+    },
+    "toscana": {
+      "scope": "preflight only: one mapped adjacent road does not prove a valid arrival, public pedestrian access or current opening",
+      "pbfMd5": "8b669bd1f3aa66dca95033c8a5afd1a8",
+      "publicManifestSha256": "d046fa92b8f26adbb4ada90ea91d1277f0276ed8da10ce6229a91ed87f02cc84",
+      "publicTotal": 20270,
+      "regionSourceIds": [
+        9
+      ],
+      "selected": 142,
+      "relFound": 133,
+      "graphPass": 97,
+      "sourceEligibleByRegion": {
+        "9": 218
+      },
+      "results": {
+        "missing_or_branched_or_loop": 36,
+        "gap_and_length": 8,
+        "exact_source_edges": 28,
+        "high_overlap_hold": 9,
+        "length": 28,
+        "source_divergence": 12,
+        "gap": 12
+      },
+      "elapsedSeconds": 9.0,
+      "exactIds": [
+        2461280,
+        2463539,
+        2463540,
+        7847292,
+        7847364,
+        7854147,
+        7857758,
+        8213213,
+        8213280,
+        8213496,
+        10399544,
+        10410113,
+        10410499,
+        10410500,
+        10410518,
+        10410536,
+        10442843,
+        13909142,
+        13909151,
+        14965231,
+        15016151,
+        15027373,
+        15057414,
+        15057415,
+        15831444,
+        17064724,
+        18657261,
+        18666112
+      ]
+    },
+    "marche": {
+      "scope": "preflight only: one mapped adjacent road does not prove a valid arrival, public pedestrian access or current opening",
+      "pbfMd5": "041e6b122bcd82f3919d610554596009",
+      "publicManifestSha256": "d046fa92b8f26adbb4ada90ea91d1277f0276ed8da10ce6229a91ed87f02cc84",
+      "publicTotal": 20270,
+      "regionSourceIds": [
+        12
+      ],
+      "selected": 29,
+      "relFound": 27,
+      "graphPass": 17,
+      "sourceEligibleByRegion": {
+        "12": 30
+      },
+      "results": {
+        "missing_or_branched_or_loop": 10,
+        "length": 10,
+        "gap": 3,
+        "exact_source_edges": 2,
+        "high_overlap_hold": 1,
+        "gap_and_length": 1
+      },
+      "elapsedSeconds": 5.8,
+      "exactIds": [
+        11156610,
+        11826977
+      ]
+    }
+  },
+  "selectedUnique": 478,
+  "exactUnique": 103,
+  "roadsBoth": 18,
+  "roadsEither": 64,
+  "publicManifest": {
+    "sha256": "d046fa92b8f26adbb4ada90ea91d1277f0276ed8da10ce6229a91ed87f02cc84",
+    "total": 20270
+  },
+  "inputs": {
+    "skip": [
+      10478710,
+      10479583,
+      10479782,
+      10479817,
+      10482841,
+      10483030,
+      10624396,
+      10645738,
+      10646060,
+      10646063,
+      10646091,
+      10646634,
+      10647044,
+      10647149,
+      10647439,
+      10647757,
+      10704524,
+      10745191,
+      10799725,
+      10799729,
+      10800368,
+      11053105,
+      11098360,
+      11098448,
+      11109162,
+      11117672,
+      11121509,
+      11142733,
+      11142734,
+      11142735,
+      11156460,
+      11156607,
+      11156608,
+      11156609,
+      11178258,
+      11178428,
+      11209407,
+      11209408,
+      11209525,
+      11209580,
+      11211416,
+      11242133,
+      11296030,
+      11594825,
+      11731932,
+      11733214,
+      11734545,
+      11826978,
+      11924888,
+      12074796,
+      12101874,
+      12101877,
+      12116076,
+      12116316,
+      12116786,
+      12117780,
+      12128848,
+      12207735,
+      12211916,
+      12218626,
+      12296368,
+      12311531,
+      12326751,
+      12368412,
+      12374347,
+      12404393,
+      12461019,
+      12463330,
+      12463400,
+      12481840,
+      12512212,
+      12541037,
+      12567865,
+      12596304,
+      12618824,
+      12645985,
+      12660953,
+      12681679,
+      12685368,
+      12696220,
+      12721896,
+      12728298,
+      12732326,
+      12755117,
+      12757220,
+      12842657,
+      12872498,
+      12894332,
+      12894333,
+      12894356,
+      12894357,
+      12894625,
+      12943971,
+      13024262,
+      13125999,
+      13126072,
+      13314187,
+      13389836,
+      13390051,
+      13390054,
+      13439556,
+      13439583,
+      13442741,
+      13447309,
+      13454608,
+      13482682,
+      13571068,
+      13623431,
+      13662987,
+      13666608,
+      13666610,
+      13671013,
+      13674211,
+      13674216,
+      13674217,
+      13680548,
+      13680776,
+      13695053,
+      13695152,
+      13697321,
+      13697676,
+      13699077,
+      13699078,
+      13703169,
+      13781477,
+      13804658,
+      13847508,
+      13887303,
+      14159435,
+      14161276,
+      14187761,
+      14187770,
+      14191480,
+      14191492,
+      14211271,
+      14217047,
+      14308347,
+      14326317,
+      14326383,
+      14330286,
+      14390124,
+      14535819,
+      14568991,
+      14570927,
+      14748074,
+      14751643,
+      14753221,
+      14877223,
+      14894320,
+      14894351,
+      14942372,
+      14965091,
+      14974798,
+      14974799,
+      15009924,
+      15038083,
+      15081979,
+      15091926,
+      15322742,
+      15345354,
+      15414036,
+      15885822,
+      15887263,
+      15898419,
+      15901875,
+      15903302,
+      15949475,
+      15956028,
+      15958535,
+      15965824,
+      15968700,
+      16119066,
+      16136258,
+      16136312,
+      16302434,
+      16344875,
+      16509539,
+      16618632,
+      16641584,
+      16809646,
+      17133490,
+      17169516,
+      17265289,
+      17349923,
+      17360268,
+      17361408,
+      17367022,
+      17445928,
+      17445951,
+      17448406,
+      17448422,
+      17597716,
+      17633881,
+      17667206,
+      17671665,
+      17687583,
+      17693534,
+      17716421,
+      17764951,
+      17970075,
+      18165953,
+      18226206,
+      18339479,
+      18349591,
+      18352756,
+      18593549,
+      18844614,
+      18845272,
+      18850792,
+      18851111,
+      18857071,
+      18871152,
+      18879074,
+      18879200,
+      18880355,
+      18880405,
+      18887016,
+      19007119,
+      19118843,
+      19133262,
+      19264760,
+      19268072,
+      19289902,
+      19289989,
+      19291285,
+      19333101,
+      19337712,
+      19372100,
+      19400454,
+      19437560,
+      19437648,
+      19438034,
+      19449709,
+      19548746,
+      19548772,
+      19552002,
+      19553661,
+      19626473,
+      19879352,
+      19979182,
+      19979209,
+      20048810,
+      20051994,
+      20190185,
+      20190256,
+      20246083,
+      20401546,
+      20630961,
+      21147152,
+      21391439,
+      21811719,
+      21907796,
+      21910963,
+      2346057,
+      2767815,
+      4864783,
+      6116542,
+      6116544,
+      6433448,
+      7300266,
+      7311888,
+      7317304,
+      7333616,
+      7363757,
+      7497053,
+      7545357,
+      7587722,
+      7587737,
+      7591603,
+      7778933,
+      7779405,
+      7792975,
+      7794328,
+      7839956,
+      7844029,
+      7844069,
+      7844265,
+      7844315,
+      7844359,
+      7844572,
+      7847941,
+      7847979,
+      7849005,
+      7849113,
+      7849134,
+      7849210,
+      7849344,
+      7849365,
+      7849440,
+      7849458,
+      7849473,
+      7849525,
+      7877986,
+      8126182,
+      8133143,
+      8360141,
+      8374060,
+      8374061,
+      8376958,
+      8376963,
+      8382307,
+      8385362,
+      8551367,
+      8815990,
+      8900792,
+      9056259,
+      9795100,
+      9800361,
+      9800383,
+      9800390,
+      9800452,
+      9800474,
+      9800603,
+      9800642,
+      9801792,
+      9802093,
+      9804249,
+      9804465,
+      9804633,
+      9811379,
+      9812312,
+      9818803,
+      9820019,
+      9820026,
+      9823069,
+      9823200,
+      9832263,
+      9837461,
+      9856926,
+      9857015,
+      9857079,
+      9857736,
+      9864446,
+      9865091,
+      10484563,
+      10491261,
+      10778835,
+      11628667,
+      11730696,
+      11734554,
+      11734565,
+      11977749,
+      11987272,
+      11987353,
+      12549005,
+      12989736,
+      13465993,
+      13959205,
+      16154934,
+      16165429,
+      16178356,
+      16183966,
+      18213689,
+      18630428,
+      18642708,
+      18669353,
+      19258926,
+      19264841,
+      20374740,
+      22070356,
+      9198799,
+      9246647,
+      9249757,
+      9249780,
+      9249786,
+      9281524,
+      9281577,
+      9281674,
+      9281744,
+      9282073,
+      9573302,
+      9574422,
+      9574438,
+      9586941,
+      9678457,
+      9684463,
+      9797372,
+      9814400,
+      9814506,
+      9814507,
+      9814541,
+      9814555,
+      9814559,
+      9814565,
+      9814582,
+      9814596,
+      9814604,
+      9814613,
+      9814695,
+      9814735,
+      9814743,
+      9814750,
+      9814770,
+      9814777,
+      9814789,
+      9823082,
+      9823089,
+      9823094,
+      9823097,
+      9836842,
+      9857528,
+      14745265,
+      2461274,
+      7857367,
+      11783934,
+      12226505,
+      12883927,
+      14864625,
+      14864778,
+      15350910,
+      7794320,
+      7841573,
+      8374052,
+      9800357,
+      9804158,
+      9804202,
+      9804328,
+      9804369,
+      9804426,
+      9804436,
+      9804455,
+      9818830,
+      9822966,
+      9842818,
+      9856995,
+      9864643,
+      10478815,
+      10479654,
+      10482924,
+      10799738,
+      11162023,
+      11178264,
+      11826979,
+      11987192,
+      12226255,
+      12437841,
+      13314253,
+      13390056,
+      13674215,
+      13680280,
+      13699080,
+      13779693,
+      13917117,
+      14158272,
+      14482371,
+      14895138,
+      15739007,
+      16055819,
+      17921485,
+      18007049,
+      18737046,
+      19289712,
+      19289742,
+      19338246,
+      21002756,
+      8066092,
+      9856832,
+      9856980,
+      9856990,
+      9857790,
+      9857793,
+      9864674,
+      9865082,
+      9870034,
+      9870060,
+      10479824,
+      10482821,
+      17813366,
+      10057704,
+      12675318,
+      12680078,
+      12675345,
+      12591237,
+      12680150,
+      12697414,
+      12697347,
+      12697460,
+      12613540,
+      12697441,
+      14099643,
+      12117393,
+      12237921,
+      11783850,
+      15968882,
+      15968752,
+      19995944,
+      17913385,
+      11373828,
+      13123919,
+      15526844,
+      15527011,
+      14737023,
+      15053823,
+      9818791,
+      17858267,
+      8329851,
+      17853139,
+      15831191,
+      13166456,
+      15831184,
+      15831135,
+      17955175,
+      15831189,
+      17853099,
+      13487585,
+      3578768,
+      10411985,
+      15981646,
+      7857290,
+      15006527,
+      11142730,
+      12373157,
+      12721594,
+      13128804,
+      14161406,
+      18880090,
+      8368334
+    ],
+    "prior": []
+  },
+  "parkCrosscheck": {
+    "17": {
+      "osmId": 9856853,
+      "caiId": 23554,
+      "parkPage": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4367",
+      "parkGPX": "https://www.parcosirentevelino.it/gpx/SirVel-17.gpx",
+      "gpxSha256": "7a769ff8b0a407f9ac1c3b038f7f0094d5110db45bacdae0c53dfa27d8a26b09",
+      "parkReportedStatus": "Aperto (solo sulla geometria ufficiale del parco)",
+      "parkLengthM": 11763,
+      "caiMeasuredM": 11798,
+      "parkVertices": 990,
+      "caiVertices": 312,
+      "parkSegments": 1,
+      "caiParts": 7,
+      "parkToCai": {
+        "p95M": 18.44,
+        "maxM": 91.29,
+        "verticesWithin20M": 0.953
+      },
+      "caiToPark": {
+        "p95M": 45.09,
+        "maxM": 103.45,
+        "verticesWithin20M": 0.926
+      },
+      "endpointsParkOrderM": [
+        17.16,
+        12.74
+      ],
+      "sameExtentProvisional": false,
+      "publish": false
+    },
+    "20B": {
+      "osmId": 9864584,
+      "caiId": 19149,
+      "parkPage": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4397",
+      "parkGPX": "https://www.parcosirentevelino.it/gpx/SirVel-20B.gpx",
+      "gpxSha256": "88126aa88d023075d21c2ed7023cf8a5ae5cd1dc09a5a97febdc5d07acb44fc5",
+      "parkReportedStatus": "Aperto (solo sulla geometria ufficiale del parco)",
+      "parkLengthM": 5015,
+      "caiMeasuredM": 4557,
+      "parkVertices": 539,
+      "caiVertices": 276,
+      "parkSegments": 1,
+      "caiParts": 9,
+      "parkToCai": {
+        "p95M": 91.64,
+        "maxM": 459.01,
+        "verticesWithin20M": 0.876
+      },
+      "caiToPark": {
+        "p95M": 26.5,
+        "maxM": 47.1,
+        "verticesWithin20M": 0.931
+      },
+      "endpointsParkOrderM": [
+        459.01,
+        16.8
+      ],
+      "sameExtentProvisional": false,
+      "publish": false
+    },
+    "two502": {
+      "ids": [
+        18651732,
+        18651682
+      ],
+      "caiIDs": [
+        27897,
+        27894
+      ],
+      "sda": [
+        3,
+        3
+      ],
+      "names": [
+        "502 - Centro Storico di Archi - Bomba",
+        "502 - Centro Storico - Sentiero CAI"
+      ],
+      "startLabels": [
+        "Centro Storico di Archi",
+        "Centro Storico"
+      ],
+      "endLabels": [
+        "Bomba",
+        "Sentiero CAI"
+      ],
+      "firstToSecond": {
+        "p95M": 0.0,
+        "maxM": 733.48,
+        "verticesWithin20M": 0.954
+      },
+      "secondToFirst": {
+        "p95M": 0.0,
+        "maxM": 0.0,
+        "verticesWithin20M": 1.0
+      },
+      "provider": "https://www.associazionesangroaventino.it/index.php?Itemid=264&id=61&option=com_content&view=article",
+      "publish": false
+    }
+  },
+  "cms": {
+    "code": "e0e3ae06c8101f80c4c75befec8af742be70b53b",
+    "proof": "10/10 isolated source checks for preview same-tab persistence, exit and disabled mode, not a signed-in E2E"
+  },
+  "newStaged": {
+    "totalReserveRoutes": 4,
+    "previewNew": 334,
+    "conditionalMaxIfAllStagedAccepted": 338,
+    "additionalRoutesRequiredAtLeast": 62,
+    "packSha256": "64a42a2061b7698bc1e73f232a70ac76d7881e9fbda67bb86f115786e75eb1ea",
+    "502Audit": {
+      "scope": "preflight across intersecting public route shards (distance audit) and trekking sitemap text (not a geometric stage audit)",
+      "candidate": 18651732,
+      "parkAccessClaim": false,
+      "publicIDsAbsent": [
+        18651732,
+        18651682
+      ],
+      "geometrySha256": "a1d227d0e6331baf98b1c8e1c3b5fa7abb846ae6d04c3d1fa3399a0ebac09574",
+      "vertices": 460,
+      "publicTileSha256": {
+        "it_41_14_000.json": "db4a7613c5b7755510c0e980e0a911b5d1710913d04b182914f8c426a905b41b",
+        "it_41_14_001.json": "2aaa4afd3adc2e98f501ca24535ff5b59f26b975f0e23e2952ea9727b86c5314",
+        "it_41_14_900.json": "14b75fefaa3395565ae51f8efa6023ebe1680381db3e6e927a5e7525a075d1ff",
+        "it_42_14_900.json": "2c9de39e455821083398727ee346c473577194e9414faae7455f6b18fddda370"
+      },
+      "loadedPublicRoutes": 262,
+      "nearby": 0,
+      "physicalOverlap": [],
+      "trekkingUrls": 29,
+      "trekkingKeywords": [],
+      "publicDocument": "https://montazzoli-api.municipiumapp.it/s3/4250/allegati/carta-sostenibilita-sangro-autentico.pdf#page=9",
+      "publish": false
+    },
+    "502Assembled": {
+      "caiId": 27897,
+      "osmId": 18651732,
+      "relationVersion": 2,
+      "slug": "osm-hiking-18651732",
+      "name": "502 · Da Archi a Bomba per la Crocetta",
+      "ref": "502",
+      "caiReportedDifficulty": "T",
+      "osmMeasuredDistanceM": 6702,
+      "reportedDistanceM": 6700,
+      "sourceUrl": "https://www.openstreetmap.org/relation/18651732",
+      "licence": "ODbL 1.0 · © Club Alpino Italiano / INFOMONT · © OpenStreetMap contributors",
+      "elevationStatus": "not_included",
+      "currentOpeningStatus": "not_asserted"
+    },
+    "durationOrientation": "OSM chain reversed so Archi is first; no directional grade or elevation transfer from partial identity"
+  },
+  "excluded": [
+    {
+      "osmId": 8748291,
+      "label": "Sentiero Italia SI V20 already has its own live page",
+      "live": "https://www.cimabecco.it/trekking/sentiero-italia/tappa-si-v20/",
+      "parkSource": "https://www.parcodeinebrodi.it/itinerari-dettaglio.php?id_iti=5185"
+    },
+    {
+      "osmId": 18651682,
+      "label": "502 partial relation lies wholly on full 502 geometry. Keep as source history, never a second listing."
+    }
+  ],
+  "bothRoads": [
+    {
+      "osmId": 13384071,
+      "caiId": 1079,
+      "sda": 4,
+      "ref": "706",
+      "region": "basilicata",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 7569,
+      "endpoints": [
+        {
+          "node": 3138214695,
+          "present": true,
+          "roads": [
+            {
+              "id": 997520651,
+              "version": 2,
+              "highway": "secondary",
+              "surface": "asphalt"
+            },
+            {
+              "id": 997556152,
+              "version": 2,
+              "highway": "secondary",
+              "surface": "asphalt"
+            }
+          ]
+        },
+        {
+          "node": 3138586919,
+          "present": true,
+          "roads": [
+            {
+              "id": 997556152,
+              "version": 2,
+              "highway": "secondary",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "osmId": 13438187,
+      "caiId": 1108,
+      "sda": 4,
+      "ref": "717",
+      "region": "basilicata",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 2921,
+      "endpoints": [
+        {
+          "node": 9178741775,
+          "present": true,
+          "roads": [
+            {
+              "id": 993078880,
+              "version": 3,
+              "highway": "residential",
+              "name": "Piazza Umberto I"
+            },
+            {
+              "id": 993502625,
+              "version": 1,
+              "highway": "residential"
+            }
+          ]
+        },
+        {
+          "node": 413772875,
+          "present": true,
+          "roads": [
+            {
+              "id": 308785836,
+              "version": 12,
+              "highway": "residential",
+              "name": "Corso Garibaldi",
+              "surface": "cobblestone"
+            },
+            {
+              "id": 308787157,
+              "version": 9,
+              "highway": "residential",
+              "name": "Via Giuseppe Mazzini",
+              "surface": "cobblestone"
+            },
+            {
+              "id": 993078880,
+              "version": 3,
+              "highway": "residential",
+              "name": "Piazza Umberto I"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "osmId": 13438202,
+      "caiId": 1089,
+      "sda": 4,
+      "ref": "719",
+      "region": "basilicata",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 9974,
+      "endpoints": [
+        {
+          "node": 1080804059,
+          "present": true,
+          "roads": [
+            {
+              "id": 93240731,
+              "version": 24,
+              "highway": "tertiary",
+              "name": "SS277",
+              "ref": "SS277"
+            },
+            {
+              "id": 266724589,
+              "version": 4,
+              "highway": "unclassified"
+            }
+          ]
+        },
+        {
+          "node": 1695344350,
+          "present": true,
+          "roads": [
+            {
+              "id": 157328352,
+              "version": 5,
+              "highway": "unclassified"
+            },
+            {
+              "id": 1037203820,
+              "version": 1,
+              "highway": "unclassified",
+              "name": "Località San Pietro"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "osmId": 12618892,
+      "caiId": 14099,
+      "sda": 4,
+      "ref": "726",
+      "region": "calabria",
+      "startLabel": "SP 43 - Lacina",
+      "endLabel": "Ferdinandea (Stilo)",
+      "totalM": 14127,
+      "endpoints": [
+        {
+          "node": 1996207416,
+          "present": true,
+          "roads": [
+            {
+              "id": 1313299225,
+              "version": 4,
+              "highway": "secondary",
+              "ref": "SP43",
+              "surface": "asphalt"
+            }
+          ]
+        },
+        {
+          "node": 2312841496,
+          "present": true,
+          "roads": [
+            {
+              "id": 484283218,
+              "version": 2,
+              "highway": "secondary",
+              "ref": "SS110dir",
+              "surface": "asphalt"
+            },
+            {
+              "id": 665888517,
+              "version": 5,
+              "highway": "secondary",
+              "ref": "SS110dir",
+              "surface": "asphalt"
+            },
+            {
+              "id": 1201885778,
+              "version": 2,
+              "highway": "unclassified",
+              "foot": "yes",
+              "surface": "paved"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "osmId": 12722544,
+      "caiId": 21234,
+      "sda": 4,
+      "ref": "806A",
+      "region": "calabria",
+      "startLabel": "Guardia Piemontese (Cozzo Sentinella)",
+      "endLabel": "Fontanine (incrocio SI)",
+      "totalM": 5466,
+      "endpoints": [
+        {
+          "node": 2247613078,
+          "present": true,
+          "roads": [
+            {
+              "id": 111393346,
+              "version": 7,
+              "highway": "unclassified"
+            }
+          ]
+        },
+        {
+          "node": 1214791459,
+          "present": true,
+          "roads": [
+            {
+              "id": 666536924,
+              "version": 7,
+              "highway": "tertiary",
+              "name": "Strada Provinciale 270 exSS533 Cetraro-Fagnano",
+              "ref": "SP270",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "osmId": 15413144,
+      "caiId": 2895,
+      "sda": 4,
+      "ref": "697A",
+      "region": "sicilia",
+      "startLabel": "Carvunere",
+      "endLabel": "Grotta Genovese",
+      "totalM": 984,
+      "endpoints": [
+        {
+          "node": 1170468841,
+          "present": true,
+          "roads": [
+            {
+              "id": 101362443,
+              "version": 3,
+              "highway": "unclassified",
+              "surface": "unpaved"
+            },
+            {
+              "id": 101362446,
+              "version": 6,
+              "highway": "unclassified",
+              "surface": "unpaved"
+            },
+            {
+              "id": 1135443536,
+              "version": 1,
+              "highway": "unclassified",
+              "surface": "unpaved"
+            }
+          ]
+        },
+        {
+          "node": 1170469004,
+          "present": true,
+          "roads": [
+            {
+              "id": 101362455,
+              "version": 2,
+              "highway": "unclassified",
+              "surface": "paving_stones"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "osmId": 2461280,
+      "caiId": 3403,
+      "sda": 4,
+      "ref": "139",
+      "region": "toscana",
+      "startLabel": "Marina di Campo",
+      "endLabel": "Marina di Campo",
+      "totalM": 4408,
+      "endpoints": [
+        {
+          "node": 300665290,
+          "present": true,
+          "roads": [
+            {
+              "id": 125815197,
+              "version": 9,
+              "highway": "residential",
+              "name": "Piazza Sandro Pertini",
+              "surface": "asphalt"
+            },
+            {
+              "id": 125815198,
+              "version": 9,
+              "highway": "residential",
+              "name": "Via degli Albarelli",
+              "surface": "asphalt"
+            },
+            {
+              "id": 549788760,
+              "version": 2,
+              "highway": "residential",
+              "name": "Via degli Albarelli",
+              "surface": "asphalt"
+            }
+          ]
+        },
+        {
+          "node": 319279945,
+          "present": true,
+          "roads": [
+            {
+              "id": 29032644,
+              "version": 18,
+              "highway": "residential",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "osmId": 7857758,
+      "caiId": 3966,
+      "sda": 4,
+      "ref": "266",
+      "region": "toscana",
+      "startLabel": "Colle Reciso",
+      "endLabel": "Le Foci",
+      "totalM": 2166,
+      "endpoints": [
+        {
+          "node": 12526367934,
+          "present": true,
+          "roads": [
+            {
+              "id": 35472433,
+              "version": 11,
+              "highway": "tertiary",
+              "surface": "asphalt"
+            },
+            {
+              "id": 38054101,
+              "version": 7,
+              "highway": "residential",
+              "surface": "asphalt"
+            }
+          ]
+        },
+        {
+          "node": 245026490,
+          "present": true,
+          "roads": [
+            {
+              "id": 68718178,
+              "version": 6,
+              "highway": "secondary",
+              "name": "Via Valle di Lazzaro",
+              "ref": "SP24",
+              "surface": "asphalt"
+            },
+            {
+              "id": 390796116,
+              "version": 3,
+              "highway": "unclassified",
+              "name": "Via Le Foci",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "osmId": 8213280,
+      "caiId": 4016,
+      "sda": 4,
+      "ref": "217",
+      "region": "toscana",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 3089,
+      "endpoints": [
+        {
+          "node": 2719502406,
+          "present": true,
+          "roads": [
+            {
+              "id": 788291917,
+              "version": 4,
+              "highway": "secondary",
+              "name": "Via Provinciale Est",
+              "ref": "SP26b",
+              "surface": "asphalt"
+            }
+          ]
+        },
+        {
+          "node": 5516516744,
+          "present": true,
+          "roads": [
+            {
+              "id": 114538507,
+              "version": 14,
+              "highway": "residential",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "osmId": 16318010,
+      "caiId": 14537,
+      "sda": 3,
+      "ref": "805E",
+      "region": "calabria",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 2762,
+      "endpoints": [
+        {
+          "node": 3028624641,
+          "present": true,
+          "roads": [
+            {
+              "id": 144435562,
+              "version": 5,
+              "highway": "unclassified"
+            },
+            {
+              "id": 298893267,
+              "version": 1,
+              "highway": "residential"
+            },
+            {
+              "id": 1207123050,
+              "version": 1,
+              "highway": "unclassified"
+            }
+          ]
+        },
+        {
+          "node": 1029827470,
+          "present": true,
+          "roads": [
+            {
+              "id": 144435569,
+              "version": 4,
+              "highway": "unclassified"
+            },
+            {
+              "id": 487219203,
+              "version": 11,
+              "highway": "secondary",
+              "name": "Strada Provinciale 263 ex SS105 di Castrovillari",
+              "ref": "SP263",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "osmId": 16318549,
+      "caiId": 14535,
+      "sda": 3,
+      "ref": "654",
+      "region": "calabria",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 8726,
+      "endpoints": [
+        {
+          "node": 10128725619,
+          "present": true,
+          "roads": [
+            {
+              "id": 33815093,
+              "version": 11,
+              "highway": "unclassified",
+              "name": "Via Grotta del Romito"
+            }
+          ]
+        },
+        {
+          "node": 2640288698,
+          "present": true,
+          "roads": [
+            {
+              "id": 258703007,
+              "version": 9,
+              "highway": "unclassified",
+              "name": "Via Papa Giovanni XXIII"
+            },
+            {
+              "id": 667666828,
+              "version": 6,
+              "highway": "unclassified",
+              "name": "Via Abate Mastroti"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "osmId": 17027968,
+      "caiId": 1260,
+      "sda": 3,
+      "ref": "104",
+      "region": "sardegna",
+      "startLabel": "Sarcerei",
+      "endLabel": "Lanusei",
+      "totalM": 11012,
+      "endpoints": [
+        {
+          "node": 266952175,
+          "present": true,
+          "roads": [
+            {
+              "id": 1097995221,
+              "version": 3,
+              "highway": "primary",
+              "name": "Strada Statale 198 di Seui e Lanusei",
+              "ref": "SS198",
+              "access": "yes",
+              "foot": "yes",
+              "surface": "asphalt"
+            }
+          ]
+        },
+        {
+          "node": 1787910640,
+          "present": true,
+          "roads": [
+            {
+              "id": 62982012,
+              "version": 13,
+              "highway": "secondary",
+              "name": "Viale Unità d'Italia",
+              "ref": "SS390",
+              "access": "yes",
+              "foot": "yes",
+              "surface": "asphalt"
+            },
+            {
+              "id": 1239839438,
+              "version": 6,
+              "highway": "secondary",
+              "name": "Viale Unità d'Italia",
+              "ref": "SS390",
+              "access": "yes",
+              "foot": "yes",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "osmId": 8748291,
+      "caiId": 29714,
+      "sda": 3,
+      "ref": "SI",
+      "region": "sicilia",
+      "startLabel": "Portella dell'Obolo",
+      "endLabel": "Portella Femmina Morta",
+      "totalM": 20617,
+      "endpoints": [
+        {
+          "node": 553381086,
+          "present": true,
+          "roads": [
+            {
+              "id": 396033424,
+              "version": 22,
+              "highway": "tertiary",
+              "name": "Strada Provinciale 168",
+              "ref": "SP168",
+              "surface": "asphalt"
+            },
+            {
+              "id": 605819468,
+              "version": 6,
+              "highway": "unclassified",
+              "surface": "compacted"
+            },
+            {
+              "id": 932816045,
+              "version": 1,
+              "highway": "tertiary",
+              "name": "Strada provinciale dei Monti Nebrodi II tratto",
+              "ref": "SP168/II",
+              "surface": "asphalt"
+            }
+          ]
+        },
+        {
+          "node": 553437111,
+          "present": true,
+          "roads": [
+            {
+              "id": 442461741,
+              "version": 13,
+              "highway": "secondary",
+              "name": "Strada statale di Cesarò",
+              "ref": "SS289",
+              "surface": "asphalt"
+            },
+            {
+              "id": 478965370,
+              "version": 3,
+              "highway": "secondary",
+              "name": "Strada statale di Cesarò",
+              "ref": "SS289",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "osmId": 9758906,
+      "caiId": 21628,
+      "sda": 3,
+      "ref": "974",
+      "region": "sicilia",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 8454,
+      "endpoints": [
+        {
+          "node": 443790977,
+          "present": true,
+          "roads": [
+            {
+              "id": 239785256,
+              "version": 11,
+              "highway": "residential",
+              "name": "Via Casideddra",
+              "surface": "concrete"
+            }
+          ]
+        },
+        {
+          "node": 315058951,
+          "present": true,
+          "roads": [
+            {
+              "id": 212458172,
+              "version": 4,
+              "highway": "unclassified",
+              "name": "Via delle Cave",
+              "surface": "asphalt"
+            },
+            {
+              "id": 702092695,
+              "version": 3,
+              "highway": "unclassified",
+              "name": "Via Bugéber",
+              "surface": "paved"
+            },
+            {
+              "id": 702095773,
+              "version": 4,
+              "highway": "unclassified",
+              "name": "Via Bugeber",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "osmId": 9759918,
+      "caiId": 11381,
+      "sda": 3,
+      "ref": "978V",
+      "region": "sicilia",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 7731,
+      "endpoints": [
+        {
+          "node": 5424316894,
+          "present": true,
+          "roads": [
+            {
+              "id": 702095792,
+              "version": 12,
+              "highway": "secondary",
+              "name": "Strada Perimetrale Dietro Isola",
+              "surface": "asphalt"
+            }
+          ]
+        },
+        {
+          "node": 814625126,
+          "present": true,
+          "roads": [
+            {
+              "id": 702095776,
+              "version": 12,
+              "highway": "unclassified",
+              "name": "Via Cuddia Randazzo",
+              "surface": "compacted"
+            },
+            {
+              "id": 764391007,
+              "version": 10,
+              "highway": "unclassified",
+              "name": "Via Cuddia Randazzo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "osmId": 9759919,
+      "caiId": 21621,
+      "sda": 3,
+      "ref": "979",
+      "region": "sicilia",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 8313,
+      "endpoints": [
+        {
+          "node": 2213716599,
+          "present": true,
+          "roads": [
+            {
+              "id": 389240397,
+              "version": 9,
+              "highway": "residential",
+              "name": "Via Cuddia Rekhale",
+              "surface": "asphalt"
+            },
+            {
+              "id": 389514208,
+              "version": 8,
+              "highway": "tertiary",
+              "name": "Via Rizzo",
+              "surface": "asphalt"
+            }
+          ]
+        },
+        {
+          "node": 2213732915,
+          "present": true,
+          "roads": [
+            {
+              "id": 211364816,
+              "version": 11,
+              "highway": "residential",
+              "name": "Via Coste di Ghirlanda"
+            },
+            {
+              "id": 702107959,
+              "version": 7,
+              "highway": "tertiary",
+              "name": "Via Ghirlanda",
+              "ref": "SB36",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "osmId": 11295384,
+      "caiId": 5255,
+      "sda": 3,
+      "ref": "862",
+      "region": "sicilia",
+      "startLabel": "Nunziata",
+      "endLabel": "Presa",
+      "totalM": 6923,
+      "endpoints": [
+        {
+          "node": 3256954501,
+          "present": true,
+          "roads": [
+            {
+              "id": 491769517,
+              "version": 3,
+              "highway": "residential",
+              "name": "Via del Santuario",
+              "surface": "asphalt"
+            },
+            {
+              "id": 825471324,
+              "version": 2,
+              "highway": "tertiary",
+              "name": "Via Vena",
+              "ref": "SP68",
+              "surface": "asphalt"
+            },
+            {
+              "id": 825471325,
+              "version": 2,
+              "highway": "tertiary",
+              "name": "Via Vena",
+              "ref": "SP68",
+              "surface": "asphalt"
+            }
+          ]
+        },
+        {
+          "node": 4816563988,
+          "present": true,
+          "roads": [
+            {
+              "id": 489422996,
+              "version": 2,
+              "highway": "residential",
+              "name": "Via Circumetnea"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "osmId": 8213496,
+      "caiId": 3995,
+      "sda": 3,
+      "ref": "224",
+      "region": "toscana",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 1477,
+      "endpoints": [
+        {
+          "node": 3056191105,
+          "present": true,
+          "roads": [
+            {
+              "id": 114538507,
+              "version": 14,
+              "highway": "residential",
+              "surface": "asphalt"
+            },
+            {
+              "id": 580412017,
+              "version": 3,
+              "highway": "residential",
+              "name": "Località Monserrato",
+              "surface": "asphalt"
+            }
+          ]
+        },
+        {
+          "node": 266300126,
+          "present": true,
+          "roads": [
+            {
+              "id": 414379842,
+              "version": 2,
+              "highway": "residential",
+              "name": "Località Travaglio",
+              "foot": "yes",
+              "surface": "asphalt"
+            },
+            {
+              "id": 580458546,
+              "version": 2,
+              "highway": "residential",
+              "name": "Località Travaglio",
+              "foot": "yes",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "oneRoad": [
+    {
+      "osmId": 13383652,
+      "caiId": 1081,
+      "sda": 4,
+      "ref": "702",
+      "region": "basilicata",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 11458,
+      "junction": 3138214695
+    },
+    {
+      "osmId": 13437033,
+      "caiId": 994,
+      "sda": 4,
+      "ref": "714",
+      "region": "basilicata",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 3129,
+      "junction": 3138214695
+    },
+    {
+      "osmId": 12766715,
+      "caiId": 21419,
+      "sda": 4,
+      "ref": "664C",
+      "region": "calabria",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 4079,
+      "junction": 778127069
+    },
+    {
+      "osmId": 12767022,
+      "caiId": 21421,
+      "sda": 4,
+      "ref": "664G",
+      "region": "calabria",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 1495,
+      "junction": 778132620
+    },
+    {
+      "osmId": 7844247,
+      "caiId": 1972,
+      "sda": 4,
+      "ref": "707",
+      "region": "sicilia",
+      "startLabel": "Piano Fiera",
+      "endLabel": "Rifugio della Galvarina",
+      "totalM": 5212,
+      "junction": 3902788408
+    },
+    {
+      "osmId": 13638891,
+      "caiId": 18817,
+      "sda": 4,
+      "ref": "842",
+      "region": "sicilia",
+      "startLabel": "C.da S. Marco",
+      "endLabel": "Santuario di Gulfi",
+      "totalM": 5443,
+      "junction": 497672325
+    },
+    {
+      "osmId": 2463539,
+      "caiId": 4029,
+      "sda": 4,
+      "ref": "249",
+      "region": "toscana",
+      "startLabel": "Scaglieri",
+      "endLabel": "Viticcio",
+      "totalM": 1055,
+      "junction": 504710057
+    },
+    {
+      "osmId": 7847292,
+      "caiId": 4019,
+      "sda": 4,
+      "ref": "111",
+      "region": "toscana",
+      "startLabel": "SP monte Perone",
+      "endLabel": null,
+      "totalM": 1017,
+      "junction": 593785839
+    },
+    {
+      "osmId": 7847364,
+      "caiId": 2605,
+      "sda": 4,
+      "ref": "113",
+      "region": "toscana",
+      "startLabel": "Zanca",
+      "endLabel": "103",
+      "totalM": 3240,
+      "junction": 2283829130
+    },
+    {
+      "osmId": 7854147,
+      "caiId": 4039,
+      "sda": 4,
+      "ref": "203",
+      "region": "toscana",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 2023,
+      "junction": 4210477215
+    },
+    {
+      "osmId": 8213213,
+      "caiId": 22249,
+      "sda": 4,
+      "ref": "225",
+      "region": "toscana",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 1441,
+      "junction": 3056191105
+    },
+    {
+      "osmId": 10399544,
+      "caiId": 3253,
+      "sda": 4,
+      "ref": "254",
+      "region": "toscana",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 2425,
+      "junction": 9870023763
+    },
+    {
+      "osmId": 10410499,
+      "caiId": 3916,
+      "sda": 4,
+      "ref": "261",
+      "region": "toscana",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 3366,
+      "junction": 249465329
+    },
+    {
+      "osmId": 10410536,
+      "caiId": 3976,
+      "sda": 4,
+      "ref": "221",
+      "region": "toscana",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 1753,
+      "junction": 498838024
+    },
+    {
+      "osmId": 10442843,
+      "caiId": 3424,
+      "sda": 4,
+      "ref": "258",
+      "region": "toscana",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 3517,
+      "junction": 300543948
+    },
+    {
+      "osmId": 13909151,
+      "caiId": 11157,
+      "sda": 4,
+      "ref": "646",
+      "region": "toscana",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 965,
+      "junction": 9594985395
+    },
+    {
+      "osmId": 15057415,
+      "caiId": 11159,
+      "sda": 4,
+      "ref": "653",
+      "region": "toscana",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 2972,
+      "junction": 845240995
+    },
+    {
+      "osmId": 17064724,
+      "caiId": 11181,
+      "sda": 4,
+      "ref": "618",
+      "region": "toscana",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 6485,
+      "junction": 619246406
+    },
+    {
+      "osmId": 18666112,
+      "caiId": 27924,
+      "sda": 4,
+      "ref": "606C",
+      "region": "toscana",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 1053,
+      "junction": 676350048
+    },
+    {
+      "osmId": 13482531,
+      "caiId": 21041,
+      "sda": 3,
+      "ref": "950",
+      "region": "basilicata",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 4763,
+      "junction": 471650210
+    },
+    {
+      "osmId": 16317746,
+      "caiId": 14545,
+      "sda": 3,
+      "ref": "614E",
+      "region": "calabria",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 1778,
+      "junction": 1250734347
+    },
+    {
+      "osmId": 16317893,
+      "caiId": 14542,
+      "sda": 3,
+      "ref": "805A",
+      "region": "calabria",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 3941,
+      "junction": 1579779699
+    },
+    {
+      "osmId": 16317928,
+      "caiId": 14534,
+      "sda": 3,
+      "ref": "805B",
+      "region": "calabria",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 3424,
+      "junction": 1579779510
+    },
+    {
+      "osmId": 16317966,
+      "caiId": 14541,
+      "sda": 3,
+      "ref": "805C",
+      "region": "calabria",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 1495,
+      "junction": 3028626027
+    },
+    {
+      "osmId": 16318049,
+      "caiId": 14540,
+      "sda": 3,
+      "ref": "805F",
+      "region": "calabria",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 4038,
+      "junction": 3028626027
+    },
+    {
+      "osmId": 11156610,
+      "caiId": 3943,
+      "sda": 3,
+      "ref": null,
+      "region": "marche",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 2544,
+      "junction": 2522358159
+    },
+    {
+      "osmId": 7331937,
+      "caiId": 23511,
+      "sda": 3,
+      "ref": "102",
+      "region": "sardegna",
+      "startLabel": "Gairo Taquisara",
+      "endLabel": "Gairo Taquisara",
+      "totalM": 7039,
+      "junction": 3752622592
+    },
+    {
+      "osmId": 7333604,
+      "caiId": 20299,
+      "sda": 3,
+      "ref": "502",
+      "region": "sardegna",
+      "startLabel": "Ulassai",
+      "endLabel": null,
+      "totalM": 2445,
+      "junction": 609795362
+    },
+    {
+      "osmId": 21995594,
+      "caiId": 31342,
+      "sda": 3,
+      "ref": "435",
+      "region": "sardegna",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 9046,
+      "junction": 1529414830
+    },
+    {
+      "osmId": 7857018,
+      "caiId": 21901,
+      "sda": 3,
+      "ref": "721",
+      "region": "sicilia",
+      "startLabel": "Clan dei Ragazzi",
+      "endLabel": "Piano Provenzana",
+      "totalM": 2845,
+      "junction": 1547102429
+    },
+    {
+      "osmId": 9758842,
+      "caiId": 16146,
+      "sda": 3,
+      "ref": "973",
+      "region": "sicilia",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 6943,
+      "junction": 446296510
+    },
+    {
+      "osmId": 9758859,
+      "caiId": 21630,
+      "sda": 3,
+      "ref": "972V",
+      "region": "sicilia",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 1138,
+      "junction": 315058845
+    },
+    {
+      "osmId": 9759134,
+      "caiId": 9553,
+      "sda": 3,
+      "ref": "975",
+      "region": "sicilia",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 8948,
+      "junction": 443799774
+    },
+    {
+      "osmId": 9759911,
+      "caiId": 16484,
+      "sda": 3,
+      "ref": "978",
+      "region": "sicilia",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 6382,
+      "junction": 1187208505
+    },
+    {
+      "osmId": 9818344,
+      "caiId": 11391,
+      "sda": 3,
+      "ref": "976C",
+      "region": "sicilia",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 1333,
+      "junction": 2261992299
+    },
+    {
+      "osmId": 10599634,
+      "caiId": 16510,
+      "sda": 3,
+      "ref": "980",
+      "region": "sicilia",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 14303,
+      "junction": 2476615187
+    },
+    {
+      "osmId": 13571057,
+      "caiId": 20807,
+      "sda": 3,
+      "ref": "171",
+      "region": "sicilia",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 2999,
+      "junction": 1004222545
+    },
+    {
+      "osmId": 13573639,
+      "caiId": 20271,
+      "sda": 3,
+      "ref": "137",
+      "region": "sicilia",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 2307,
+      "junction": 3096774838
+    },
+    {
+      "osmId": 13573641,
+      "caiId": 15537,
+      "sda": 3,
+      "ref": "133",
+      "region": "sicilia",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 2506,
+      "junction": 4725138102
+    },
+    {
+      "osmId": 13573643,
+      "caiId": 20814,
+      "sda": 3,
+      "ref": "131",
+      "region": "sicilia",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 2193,
+      "junction": 559452361
+    },
+    {
+      "osmId": 13658555,
+      "caiId": 20850,
+      "sda": 3,
+      "ref": "163",
+      "region": "sicilia",
+      "startLabel": "via Falzone",
+      "endLabel": "Cozzo S. Rocco",
+      "totalM": 5942,
+      "junction": 647030478
+    },
+    {
+      "osmId": 13666609,
+      "caiId": 20833,
+      "sda": 3,
+      "ref": "114",
+      "region": "sicilia",
+      "startLabel": "Scala Masello - sentiero 113",
+      "endLabel": "Ingresso Demanio Villaciambra",
+      "totalM": 5577,
+      "junction": 4019291046
+    },
+    {
+      "osmId": 13674210,
+      "caiId": 20706,
+      "sda": 3,
+      "ref": "160",
+      "region": "sicilia",
+      "startLabel": "Portella Torretta",
+      "endLabel": "Pizzo Manolfo",
+      "totalM": 6531,
+      "junction": 9418961950
+    },
+    {
+      "osmId": 13680536,
+      "caiId": 15532,
+      "sda": 3,
+      "ref": "125",
+      "region": "sicilia",
+      "startLabel": "Cozzo di Castro",
+      "endLabel": "Punta Moarda",
+      "totalM": 4297,
+      "junction": 4725138508
+    },
+    {
+      "osmId": 17725758,
+      "caiId": 6247,
+      "sda": 3,
+      "ref": "000",
+      "region": "sicilia",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 1814,
+      "junction": 5159457886
+    },
+    {
+      "osmId": 15831444,
+      "caiId": 4360,
+      "sda": 3,
+      "ref": "619",
+      "region": "toscana",
+      "startLabel": null,
+      "endLabel": null,
+      "totalM": 6628,
+      "junction": 3390505305
+    }
+  ]
+}
