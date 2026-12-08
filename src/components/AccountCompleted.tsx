@@ -14,12 +14,20 @@ const AtlasRoutePreview=lazy(()=>import('./AtlasRoutePreview'));
 const fmt=(n:number)=>n.toLocaleString('it-IT');
 function readable(id:string):string{return id.replace(/^cragguide:/,'').replace(/[-_]/g,' ');}
 type MyTick={kind:'climbing_route'|'trail'|'ferrata';id:string;date:string;public:boolean};
+type DiaryFilter='all'|MyTick['kind'];
+const diaryFilters=[
+  {id:'all',label:'Tutte'},
+  {id:'trail',label:'Sentieri'},
+  {id:'ferrata',label:'Ferrate'},
+  {id:'climbing_route',label:'Vie'},
+] as const;
 export function AccountCompleted({userId,summaryOnly=false}:{userId:string;summaryOnly?:boolean}){
   const [ticks,setTicks]=useState<MyTick[]>([]);
   const [catalog,setCatalog]=useState<CuratedClimbingRow[]>([]);
   const [trailNames,setTrailNames]=useState<ReadonlyMap<string,string>>(new Map());
   const [loading,setLoading]=useState(true);
   const [error,setError]=useState<string|null>(null);
+  const [filter,setFilter]=useState<DiaryFilter>('all');
   const [expanded,setExpanded]=useState(false);
   const [request,setRequest]=useState(0);
   const [privacyError,setPrivacyError]=useState<string|null>(null);
@@ -27,18 +35,19 @@ export function AccountCompleted({userId,summaryOnly=false}:{userId:string;summa
   useEffect(()=>{
     let active=true;setLoading(true);setError(null);
     void Promise.all([loadMyClimbingCompletions(userId),loadMyAtlasCompletions(userId)])
-      .then(async([climbs,atlas]:[ClimbingCompletionRow[],AtlasCompletionRow[]])=>{
+      .then(([climbs,atlas]:[ClimbingCompletionRow[],AtlasCompletionRow[]])=>{
         if(!active)return;
         setTicks([
           ...climbs.map(r=>({kind:'climbing_route' as const,id:r.route_id,date:r.climbed_at,public:r.count_public})),
           ...atlas.map(r=>({kind:r.entity_kind,id:r.entity_id,date:r.completed_at,public:r.count_public})),
         ].sort((a,b)=>b.date.localeCompare(a.date)));
+        // Optional titles must not hold up the actual activity list or its counters.
         if(!summaryOnly){
-          const [data,titles]=await Promise.all([
-            climbs.length?loadCuratedClimbing().catch(()=>null):Promise.resolve(null),
-            loadPublicFavoriteTitles(atlas.filter(row=>row.entity_kind==='trail').map(row=>row.entity_id)),
-          ]);
-          if(active){if(data)setCatalog(data.records);setTrailNames(titles);}
+          if(climbs.length)void loadCuratedClimbing()
+            .then(data=>{if(active)setCatalog(data.records);}).catch(()=>{});
+          const trails=atlas.filter(row=>row.entity_kind==='trail').map(row=>row.entity_id);
+          if(trails.length)void loadPublicFavoriteTitles(trails)
+            .then(titles=>{if(active)setTrailNames(titles);}).catch(()=>{});
         }
       }).catch(()=>{if(active)setError('Impossibile caricare il diario dei completamenti.');})
       .finally(()=>{if(active)setLoading(false);});
@@ -64,7 +73,8 @@ export function AccountCompleted({userId,summaryOnly=false}:{userId:string;summa
     finally{setBusy(null);}
   };
   const kindLabel={climbing_route:'Via',trail:'Sentiero',ferrata:'Ferrata'} as const;
-  const visibleTicks=expanded?ticks:ticks.slice(0,5);
+  const filteredTicks=useMemo(()=>filter==='all'?ticks:ticks.filter(row=>row.kind===filter),[filter,ticks]);
+  const visibleTicks=useMemo(()=>expanded?filteredTicks:filteredTicks.slice(0,5),[expanded,filteredTicks]);
   const previewTicks=useMemo(()=>visibleTicks.filter(row=>row.kind==='trail'),[visibleTicks]);
   const spotlight=useActivitySpotlight(previewTicks,row=>row.id);
   return <section className="cb-account-completed" aria-labelledby="cb-account-completed-title">
@@ -74,7 +84,7 @@ export function AccountCompleted({userId,summaryOnly=false}:{userId:string;summa
     {loading&&<p role="status">Caricamento delle tue attività…</p>}
     {error&&<p role="alert">{error}</p>}
     {privacyError&&<p role="alert">{privacyError}</p>}
-    {error&&!ticks.length&&<button type="button" className="ac-btn soft" onClick={()=>setRequest(n=>n+1)}>Riprova</button>}
+    {error&&<button type="button" className="ac-btn soft" onClick={()=>setRequest(n=>n+1)}>Riprova</button>}
     {!loading&&!error&&<div className="cb-account-completed-summary" aria-label="Completamenti registrati">
       <span><strong>{fmt(summaries.trail)}</strong> Sentieri</span>
       <span><strong>{fmt(summaries.ferrata)}</strong> Ferrate</span>
@@ -82,9 +92,17 @@ export function AccountCompleted({userId,summaryOnly=false}:{userId:string;summa
     </div>}
     {!loading&&!ticks.length&&!error&&<p>Ancora niente da raccontare al Becco. Apri una scheda e usa “L’ho fatto” per iniziare.</p>}
     {summaryOnly&&<p>Chilometri, dislivello e riepiloghi per grado non sono ancora disponibili per le tue uscite.</p>}
-    {!summaryOnly&&ticks.length>0&&<>
+    {!summaryOnly&&!loading&&!error&&ticks.length>0&&<>
       <h3>Attività registrate</h3>
       <p>La data indica quando hai spuntato l’attività. La lista rimane privata. Se scegli “Conta anonimamente”, contribuisci solo al conteggio sulla scheda.</p>
+      <div className="cb-account-completed-summary" role="group" aria-label="Filtra le attività">
+        {diaryFilters.map(({id,label})=><button key={id} type="button"
+          className={`ac-btn ${filter===id?'ink':'soft'}`} aria-pressed={filter===id} aria-controls="account-diary-list"
+          onClick={()=>{if(filter!==id){setFilter(id);setExpanded(false);spotlight.showCover();}}}>
+          {label}
+        </button>)}
+      </div>
+      {filteredTicks.length===0&&<p role="status">Nessuna attività di questo tipo.</p>}
       <ul id="account-diary-list" onPointerLeave={spotlight.onListPointerLeave} onBlur={spotlight.onListBlur}>
         {visibleTicks.map(row=><li key={row.kind+':'+row.id}
           onPointerEnter={event=>row.kind==='trail'&&spotlight.onRowPointerEnter(event,row.id)}>
@@ -107,7 +125,7 @@ export function AccountCompleted({userId,summaryOnly=false}:{userId:string;summa
           <button type="button" className="ac-btn soft" onClick={spotlight.showCover}>Chiudi mappa</button>
         </div>
       </section>}
-      {ticks.length>5&&<button type="button" className="ac-btn soft" aria-controls="account-diary-list"
+      {filteredTicks.length>5&&<button type="button" className="ac-btn soft" aria-controls="account-diary-list"
         aria-expanded={expanded} onClick={()=>setExpanded(old=>!old)}>
         {expanded?'Mostra meno':'Mostra tutte le attività'}
       </button>}

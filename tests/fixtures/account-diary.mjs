@@ -57,6 +57,19 @@ try {
     if(process.env.CB_PROFILE_SHOTS)await page.screenshot({path:process.env.CB_PROFILE_SHOTS+'/diario-'+width+'.png'});
     await page.getByRole('button',{name:'Mostra tutte le attività'}).click();
     assert.equal(await page.locator('#account-diary-list li').count(),6);
+    const filter=page.getByRole('group',{name:'Filtra le attività'});
+    const initialReads=reads.length;
+    await filter.getByRole('button',{name:'Ferrate'}).click();
+    assert.equal(await filter.getByRole('button',{name:'Ferrate'}).getAttribute('aria-pressed'),'true');
+    assert.equal(await page.locator('#account-diary-list li').count(),2);
+    assert.equal(await page.locator('#account-diary-list li').filter({hasText:'Ferrata'}).count(),2);
+    await filter.getByRole('button',{name:'Vie'}).click();
+    await page.getByText('Nessuna attività di questo tipo.',{exact:true}).waitFor();
+    assert.equal(await page.locator('#account-diary-list li').count(),0);
+    await filter.getByRole('button',{name:'Tutte'}).click();
+    assert.equal(await page.locator('#account-diary-list li').count(),5);
+    assert.equal(reads.length,initialReads);
+
     await page.getByRole('navigation',{name:'Il mio Becco'}).getByRole('link',{name:'Statistiche'}).click();
     await page.getByText('Chilometri, dislivello e riepiloghi per grado non sono ancora disponibili per le tue uscite.').waitFor();
     assert.equal(await page.locator('#account-diary-list').count(),0);
