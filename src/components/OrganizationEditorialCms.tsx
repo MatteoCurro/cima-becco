@@ -1,3 +1,4 @@
+import {AtlasV2SourcePanels} from './AtlasV2CandidatePanels';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { EditorialWorkspacePanels } from './EditorialWorkspacePanels';
 import { OrganizationGalleryPanel } from './OrganizationGalleryPanel';
@@ -148,7 +149,13 @@ export function Editor({ target, close, titleInShell }: { target: RevisionTarget
     </>,
     incarichi: organization && <OrganizationClaimReview target={organization} />,
   };
-  const panels = adapter.panels.map(panel => ({ ...panel, content: contentByPanel[panel.id] }));
+  const panels: {id:string;label:string;content:ReactNode}[] = adapter.panels.map(panel => ({ ...panel, content: contentByPanel[panel.id] }));
+  if(controller.candidate){const candidate=controller.candidate;
+    panels.push({id:'atlas-data',label:'Dati',content:<AtlasV2SourcePanels candidate={candidate} mode="data"/>},
+      {id:'atlas-media',label:'Media fonte',content:<AtlasV2SourcePanels candidate={candidate} mode="media"/>},
+      {id:'atlas-map',label:'Geometrie',content:<AtlasV2SourcePanels candidate={candidate} mode="map"/>},
+      {id:'atlas-relations',label:'Relazioni',content:<AtlasV2SourcePanels candidate={candidate} mode="relations"/>});
+  }
   return <div className="cb-editorial-workspace__panel">
     {!titleInShell && <h3>{target.display_name}</h3>}
     <div className="cb-editorial-workspace__bar">
