@@ -304,6 +304,7 @@ export function CaiOrganizationsPage() {
   const [sourceProfiles, setSourceProfiles] = useState<CaiOrganization[]>([]);
   const [census, setCensus] = useState<CaiG0Census | null>(null);
   const [loaded, setLoaded] = useState(false);
+  const [sourceProfilesLoaded, setSourceProfilesLoaded] = useState(false);
   const [query, setQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState(60);
   const slug = sectionSlug();
@@ -344,7 +345,7 @@ export function CaiOrganizationsPage() {
             !e.quality.seoIndexable && /^org:cai:sezione:[0-9]{4,15}$/.test(e.organizationId) &&
             /^cai-sezione-[0-9]{4,15}$/.test(e.slug) && e.source?.provider === 'cai'));
         }
-      }).catch(() => {});
+      }).catch(() => {}).finally(() => { if (active) setSourceProfilesLoaded(true); });
     return () => {active = false;};
   }, []);
   const verifiedEntities = useMemo(() => release.entities.filter(e =>
@@ -361,7 +362,7 @@ export function CaiOrganizationsPage() {
     const listed = new Set<string>();
     const rows: CaiListRow[] = [];
     // G0 is a current official *source census*, not an individual dossier.
-    // Link only independently verified G1/G2 to a Cima Becco detail page.
+    // Use the detail page for editorial and source-only profiles; otherwise link to CAI.
     for (const source of census?.rows ?? []) {
       if (listed.has(source.organizationId)) continue;
       listed.add(source.organizationId);
@@ -391,6 +392,9 @@ export function CaiOrganizationsPage() {
   const filtered = catalogue.filter(e => e.displayName.toLocaleLowerCase('it')
     .includes(query.toLocaleLowerCase('it')));
   usePageTitle((current?.displayName || 'Sezioni del Club Alpino Italiano') + ' · Cima Becco');
+  const profileSummary = loaded && sourceProfilesLoaded
+    ? `${entities.length.toLocaleString('it-IT')} schede nel sito: ${verifiedEntities.length.toLocaleString('it-IT')} verificate, ${(entities.length - verifiedEntities.length).toLocaleString('it-IT')} anagrafiche.`
+    : 'Caricamento delle schede CAI…';
   // Gli indici classic e V1 condividono esattamente questo stesso controllo.
   const filterToolbar = (
     <div className="cbv1-cai__filters">
@@ -399,7 +403,7 @@ export function CaiOrganizationsPage() {
             <input id="cai-search" type="search" value={query}
               onChange={e => { setQuery(e.target.value); setVisibleCount(60); }}
               placeholder="Nome della sezione o sottosezione…"/>
-            <span>{filtered.length} sezioni nel repertorio · {entities.length} schede disponibili</span>
+            <span>{query.trim() ? `${filtered.length.toLocaleString('it-IT')} risultati · ` : ''}{profileSummary}</span>
           </div>
     </div>
   );
@@ -431,7 +435,7 @@ export function CaiOrganizationsPage() {
     return <CaiIndexV1
       items={rows}
       totalFiltered={filtered.length}
-      totalVerified={entities.length}
+      profileSummary={profileSummary}
       loaded={loaded}
       filters={filterToolbar}
       onLoadMore={visibleCount < filtered.length
@@ -440,7 +444,7 @@ export function CaiOrganizationsPage() {
     />;
   }
 
-  // Solo dossier G1/G2 effettivamente pubblicati; l'indice G0 resta source-only.
+  // I profili anagrafici G0 hanno pagine consultabili, ma non dossier editoriali.
   if (current && v1Enabled) {
     return <ProfileV1 key={current.organizationId} organization={current}/>;
   }
@@ -477,7 +481,7 @@ export function CaiOrganizationsPage() {
                     alt="" loading="lazy"/>}
                 <h2>{o.displayName}</h2>
                 {o.region && <strong>{o.region}</strong>}
-                <span className="cb-atlas-card-go">APRI LA SCHEDA <AtlasIcon name="arrow-up-right" size={14}/></span>
+                <span className="cb-atlas-card-go">{o.verified.quality.gate === 'G0' ? 'SCHEDA ANAGRAFICA' : 'SCHEDA VERIFICATA'} <AtlasIcon name="arrow-up-right" size={14}/></span>
               </a> :
               <div key={o.organizationId} className="cb-atlas-card">
                 <span className="cb-atlas-card-count">{String(i + 1).padStart(2, '0')}</span>

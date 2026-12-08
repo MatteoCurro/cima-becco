@@ -15,7 +15,7 @@ export type CaiIndexItemV1 = {
 export type CaiIndexV1Props = {
   items: readonly CaiIndexItemV1[];
   totalFiltered: number;
-  totalVerified: number;
+  profileSummary: string;
   loaded: boolean;
   filters: ReactNode;
   onLoadMore?: () => void;
@@ -24,7 +24,7 @@ export type CaiIndexV1Props = {
 
 /** La mappa non può attribuire coordinate mai verificate a una sezione. */
 export function CaiIndexV1({
-  items, totalFiltered, totalVerified, loaded, filters, onLoadMore, remaining,
+  items, totalFiltered, profileSummary, loaded, filters, onLoadMore, remaining,
 }: CaiIndexV1Props) {
   return <AtlasShell
     layout="index"
@@ -37,13 +37,13 @@ export function CaiIndexV1({
     stage={<div className="cbv1-cai__stage">
       <span className="cbv1-cai__stage-eyebrow">01 / CLUB ALPINO ITALIANO</span>
       <strong>LA MONTAGNA SI FA INSIEME.</strong>
-      <p>{totalFiltered.toLocaleString('it-IT')} identità in repertorio · {totalVerified.toLocaleString('it-IT')} schede disponibili.</p>
+      <p>{profileSummary}</p>
     </div>}
   >
     <IndexTemplate
       filters={filters}
       title="SEZIONI CAI."
-      description="Repertorio nazionale delle sezioni e sottosezioni del Club Alpino Italiano."
+      description="Repertorio nazionale del Club Alpino Italiano. Le schede anagrafiche riportano i dati della directory CAI; quelle verificate includono riscontri da altre fonti."
       headingSlot={<span className="cbv1-index__eyebrow">ATLANTE / COMUNITÀ / CAI</span>}
       items={items}
       getKey={item => item.id}
@@ -58,7 +58,7 @@ export function CaiIndexV1({
         eyebrow={item.isSubsection ? 'SOTTOSEZIONE CAI' : 'SEZIONE CAI'}
         summary={item.external
           ? 'Consulta la directory ufficiale CAI.'
-          : 'Apri la scheda istituzionale.'}
+          : item.gate === 'G0' ? 'Scheda anagrafica CAI' : 'Scheda verificata'}
         facts={item.region || undefined}
         media={item.emblem ? <img src={item.emblem.url} alt={'Stemma verificato: ' + item.name}
           loading="lazy" decoding="async" /> : undefined}
