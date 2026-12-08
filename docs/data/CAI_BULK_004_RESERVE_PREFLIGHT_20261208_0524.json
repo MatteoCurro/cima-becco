@@ -1,0 +1,567 @@
+{
+  "preflight.json": {
+    "scope": "proof-only, never output route data, deploy or approve",
+    "fixturePassed": 8,
+    "total": 10,
+    "rows": [
+      {
+        "osmId": 7363757,
+        "title": "Sentiero 670 · Carsulae–Fontana della Mandola",
+        "documentedSource": "https://www.lifeimagine.eu/wp-content/uploads/2023/05/A7_D-3-Libro-bianco-sul-turismo-nelle-aree-Natura-2000-in-Umbria.pdf#page=91",
+        "startNode": 906889961,
+        "disposition": "fixture_pass",
+        "caiId": 17544,
+        "sda": 4,
+        "grade": "E",
+        "rawRef": "670",
+        "points": 1010,
+        "distanceM": 17056,
+        "reportedKm": 17.1,
+        "maxGapM": 118.9,
+        "first": [
+          12.5628143,
+          42.6384725
+        ],
+        "last": [
+          12.6641551,
+          42.5901306
+        ],
+        "originalUndirectedEdgesSha256": "bf3f04cfeb2787cf7fa51ff75863d3967d1d6a4c1f6574a8ffecc09a19e632ea",
+        "elevationPublished": false
+      },
+      {
+        "osmId": 7545357,
+        "title": "Sentiero 375 · Trevi–Casetta Ciccaia",
+        "documentedSource": "https://caifoligno.it/wp-content/uploads/2020/09/Adotta_un_sentiero-Elenco_Sentieri.pdf#page=1",
+        "startNode": 2463149107,
+        "disposition": "fixture_pass",
+        "caiId": 18844,
+        "sda": 4,
+        "grade": "E",
+        "rawRef": "375",
+        "points": 287,
+        "distanceM": 5349,
+        "reportedKm": 5.4,
+        "maxGapM": 143,
+        "first": [
+          12.7488531,
+          42.8776443
+        ],
+        "last": [
+          12.7923506,
+          42.8662594
+        ],
+        "originalUndirectedEdgesSha256": "a8e5c73388157fd12dc08493bea75899a146db598ff13e338484fcc460d9b10f",
+        "elevationPublished": false
+      },
+      {
+        "osmId": 7587722,
+        "title": "Sentiero 111 · Airole–Fanghetto",
+        "documentedSource": "https://www.regione.liguria.it/components/com_publiccompetitions/includes/download.php?id=44772%3Aall-a-elenco-percorsi-dgr-1153-2014.pdf#page=1",
+        "startNode": 8423724316,
+        "disposition": "fixture_pass",
+        "caiId": 9569,
+        "sda": 4,
+        "grade": "T",
+        "rawRef": "111",
+        "points": 301,
+        "distanceM": 3821,
+        "reportedKm": 3.8,
+        "maxGapM": 74.3,
+        "first": [
+          7.5542628,
+          43.8717957
+        ],
+        "last": [
+          7.5375988,
+          43.8889052
+        ],
+        "originalUndirectedEdgesSha256": "a06ab11ebdd808272be3f9b7b497832166d99aa85dcfee2cd5bfca1717889b1d",
+        "elevationPublished": false
+      },
+      {
+        "osmId": 9812312,
+        "title": "Sentiero H1 · Fara San Martino–Monte Amaro",
+        "documentedSource": "https://www.parcomajella.it/h1-dalle-sorgenti-del-fiume-verde-a-monte-amaro.htm",
+        "startNode": 533597806,
+        "disposition": "fixture_pass",
+        "caiId": 2432,
+        "sda": 4,
+        "grade": "EE",
+        "rawRef": "H1",
+        "points": 935,
+        "distanceM": 12715,
+        "reportedKm": 12.7,
+        "maxGapM": 54.3,
+        "first": [
+          14.1989465,
+          42.0878566
+        ],
+        "last": [
+          14.0850053,
+          42.0873544
+        ],
+        "originalUndirectedEdgesSha256": "14e81cccf20ca4344643ead506fa3810562e44cdb6bafbd7073ea26e0791c5d0",
+        "elevationPublished": false
+      },
+      {
+        "osmId": 12296368,
+        "title": "Sentiero 354 · Casperia–Piano Forno",
+        "documentedSource": "https://cailazio.org/wp-content/uploads/2019/06/Riepilogo-generale-pubblicazione-AREE.pdf#page=26",
+        "startNode": 8394637003,
+        "disposition": "fixture_pass",
+        "caiId": 20724,
+        "sda": 4,
+        "grade": "E",
+        "rawRef": "354",
+        "points": 1387,
+        "distanceM": 13873,
+        "reportedKm": 13.9,
+        "maxGapM": 121.2,
+        "first": [
+          12.6696252,
+          42.3376795
+        ],
+        "last": [
+          12.7566264,
+          42.2968205
+        ],
+        "originalUndirectedEdgesSha256": "7edf2cc98f331f272d516e13271f10bf4692aeba9df81963e67aba0ca6256bf6",
+        "elevationPublished": false
+      },
+      {
+        "osmId": 13847508,
+        "title": "Sentiero 383 · Ponticelli–Montelibretti",
+        "documentedSource": "https://organizzazione.cai.it/sez-monterotondo/il-territorio/i-sentieri/via-francigena-di-s-francesco/",
+        "startNode": 1741802361,
+        "disposition": "fixture_pass",
+        "caiId": 20642,
+        "sda": 4,
+        "grade": "T",
+        "rawRef": "383",
+        "points": 610,
+        "distanceM": 12147,
+        "reportedKm": 12.2,
+        "maxGapM": 141.6,
+        "first": [
+          12.8131101,
+          42.173991
+        ],
+        "last": [
+          12.7306654,
+          42.1363988
+        ],
+        "originalUndirectedEdgesSha256": "cb500c1f6a6edbb919021f0b68ec9f77a8d8f10c433163cbe4137c886a98641c",
+        "elevationPublished": false
+      },
+      {
+        "osmId": 14190748,
+        "title": "Sentiero 350 · Collelungo–Fonte Colombo",
+        "documentedSource": "https://www.uacollelungosabino.it/itinerari/itinerario-rurale/la-strada-romana-strada-di-transumanza",
+        "startNode": 1837979780,
+        "disposition": "fail",
+        "caiId": 3393,
+        "sda": 4,
+        "grade": "E",
+        "rawRef": "350",
+        "points": 2084,
+        "distanceM": 21117,
+        "reportedKm": 17.1,
+        "maxGapM": 110.7,
+        "first": [
+          12.8126603,
+          42.2461853
+        ],
+        "last": [
+          12.8273186,
+          42.378763
+        ],
+        "originalUndirectedEdgesSha256": "7054fa92d79e63603b8f1b3a4e90f8c325baccbcec4b3373ed0b4a6db479ed14",
+        "reason": "geometry/distance gate"
+      },
+      {
+        "osmId": 19723459,
+        "title": "Sentiero 155 · Da Latera al Sentiero dei Briganti",
+        "documentedSource": "https://caiviterbo.it/index.php/sentiericai/track/155-dal-sentiero-dei-briganti-a-latera",
+        "startNode": 11746883450,
+        "notes": "CAI Viterbo: nome e codice 155 verificati; partenza dal paese, verso opposto alla scheda.",
+        "disposition": "fail",
+        "caiId": 29052,
+        "sda": 4,
+        "grade": "T",
+        "rawRef": null,
+        "points": 170,
+        "distanceM": 4789,
+        "reportedKm": 3.9,
+        "maxGapM": 143.2,
+        "first": [
+          11.831759,
+          42.6337679
+        ],
+        "last": [
+          11.7941336,
+          42.6191261
+        ],
+        "originalUndirectedEdgesSha256": "5b282ac45387a2ca544c9e9e7ae7ef95f2f5afd19d73c0b366cbcb24fbbd027c",
+        "reason": "geometry/distance gate"
+      },
+      {
+        "osmId": 11098360,
+        "title": "Sentiero 344 · Collegiove–Monte Cervia",
+        "coordinate": [
+          13.0354871,
+          42.1752861
+        ],
+        "documentedSource": "https://www.parchilazio.it/montinavegnacervia-schede-17991-344_collegiove_vena_maggiore_m_te_cervia_cai",
+        "notes": "Partenza esatta già ricondotta all’ente; non importare quote e tempi invertiti.",
+        "disposition": "fixture_pass",
+        "caiId": 4156,
+        "sda": 4,
+        "grade": "E",
+        "rawRef": "344",
+        "points": 419,
+        "distanceM": 4442,
+        "reportedKm": 4.4,
+        "maxGapM": 65.6,
+        "first": [
+          13.0354871,
+          42.1752861
+        ],
+        "last": [
+          13.0227333,
+          42.1772692
+        ],
+        "originalUndirectedEdgesSha256": "049059b9d0fb239bed7e752f5e312b561d10eadf5d5ded83d66865364c5aa48c",
+        "elevationPublished": false
+      },
+      {
+        "osmId": 12207735,
+        "title": "Sentiero 307 · Percile–Laghetti di Percile",
+        "startNode": 795824805,
+        "parkEndOffsetM": 9.7,
+        "documentedSource": "https://www.parchilazio.it/montilucretili-schede-17907-307_percile_laghetti_di_percile",
+        "disposition": "fixture_pass",
+        "caiId": 9608,
+        "sda": 4,
+        "grade": "T",
+        "rawRef": "307",
+        "points": 415,
+        "distanceM": 5407,
+        "reportedKm": 5.4,
+        "maxGapM": 45.1,
+        "first": [
+          12.9093429,
+          42.0946467
+        ],
+        "last": [
+          12.9419482,
+          42.078479
+        ],
+        "originalUndirectedEdgesSha256": "57ca787d9310aa10e9933ee0b47a55cf3e6f88e54de38243fb8f2a643a6e5b12",
+        "elevationPublished": false
+      }
+    ]
+  },
+  "api-compare.json": [
+    {
+      "osmId": 14190748,
+      "sameGeometryAsSnapshot": true,
+      "sha256": "565cab9d81fef73890173488bf18d6efaa473656c09fb37abe1f753e304ac009",
+      "apiDistance": 17.1,
+      "updatedAt": "2025-10-27 13:42:39"
+    },
+    {
+      "osmId": 19723459,
+      "sameGeometryAsSnapshot": true,
+      "sha256": "bf56cacd70b7ff8c1363ef2418004ef6d855b619ca662d512799e920e4f54e2a",
+      "apiDistance": 3.9,
+      "updatedAt": "2026-02-28 09:58:22"
+    }
+  ],
+  "full-audit.json": {
+    "scope": "isolated source comparison, not approval/opening",
+    "liveTotal": 19738,
+    "sourceConflicts": [
+      7240522,
+      11373828
+    ],
+    "missingSnapshots": [],
+    "rows": [
+      {
+        "osmId": 3157998,
+        "caiId": 9582,
+        "osmSha256": "d2565fcb625176fbe59835e4221c02ddf147f37587142b0211d7594297291db1",
+        "sda": 4,
+        "ref": "509",
+        "start": null,
+        "end": "Capranica Prenestina",
+        "grade": "E",
+        "availability": "percorribile",
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          4462448340,
+          10679463997
+        ],
+        "firstPartStartMatchesEnd": true,
+        "sharedEdges": 815,
+        "caiEdges": 823,
+        "osmEdges": 829,
+        "distanceM": 10383,
+        "maxGapM": 127.2,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 9351023,
+        "caiId": 1452,
+        "osmSha256": "855601320379eec9858416e90e184a056ab558a9afbb3a06da63b605f103b5fa",
+        "sda": 4,
+        "ref": "M001",
+        "start": "Masera",
+        "end": "Re",
+        "grade": "E",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          4407366783,
+          1243883811
+        ],
+        "firstPartStartMatchesEnd": false,
+        "sharedEdges": 2150,
+        "caiEdges": 2152,
+        "osmEdges": 2152,
+        "distanceM": 22967,
+        "maxGapM": 124.7,
+        "explicitFootOrAccessRestriction": [
+          1214855728
+        ],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 12404393,
+        "caiId": 15614,
+        "osmSha256": "008ce76d6bf89816cabf0b70c1dc07b7f87d448f220db7ca25ca325d91ae6031",
+        "sda": 4,
+        "ref": "733A",
+        "start": "Stazione FCE Linguaglossa",
+        "end": "Contrada Zacchino Pietre",
+        "grade": "T",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          1147214338,
+          3743892882
+        ],
+        "firstPartStartMatchesEnd": true,
+        "sharedEdges": 139,
+        "caiEdges": 142,
+        "osmEdges": 143,
+        "distanceM": 2953,
+        "maxGapM": 124.1,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 12481840,
+        "caiId": 2200,
+        "osmSha256": "e3a079d9e5e2bda7b6f1d9c18f68c34bae8b6011a2d35e84b8b4a895e551cc00",
+        "sda": 4,
+        "ref": "148",
+        "start": "Mandanici",
+        "end": null,
+        "grade": "T",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          1721801749,
+          2954476645
+        ],
+        "firstPartStartMatchesEnd": true,
+        "sharedEdges": 751,
+        "caiEdges": 751,
+        "osmEdges": 751,
+        "distanceM": 4113,
+        "maxGapM": 34.4,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 12681679,
+        "caiId": 16521,
+        "osmSha256": "d411e9e0887d780c95b42f9fdba1c1d07447beb2fe5e521a4a7304136a9647f9",
+        "sda": 4,
+        "ref": "497A",
+        "start": "Ara Pacilli",
+        "end": "Mareri",
+        "grade": "E",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          8420651056,
+          6035536884
+        ],
+        "firstPartStartMatchesEnd": false,
+        "sharedEdges": 99,
+        "caiEdges": 101,
+        "osmEdges": 101,
+        "distanceM": 2124,
+        "maxGapM": 73.5,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 13489549,
+        "caiId": 3983,
+        "osmSha256": "a54474fcd3d1212281684e3c94de73e8db2fc21da50deadb1d7eb63226ffe933",
+        "sda": 4,
+        "ref": "211",
+        "start": "Cala seregola",
+        "end": null,
+        "grade": "T",
+        "availability": "percorribile",
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          9554352591,
+          1362745424
+        ],
+        "firstPartStartMatchesEnd": false,
+        "sharedEdges": 201,
+        "caiEdges": 209,
+        "osmEdges": 208,
+        "distanceM": 4243,
+        "maxGapM": 116.3,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 15066284,
+        "caiId": 4614,
+        "osmSha256": "c098d317292f42d907e928d6dc66460c65fd04a69d7a83b47397ff0153b67691",
+        "sda": 4,
+        "ref": "111A",
+        "start": "Capriglio, frazione San Lorenzo, bivio ATN110-ATN111A",
+        "end": "Capriglio, frazione Serra, bivio ATN111-ATN111A",
+        "grade": "E",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          879522035,
+          1579945571
+        ],
+        "firstPartStartMatchesEnd": false,
+        "sharedEdges": 150,
+        "caiEdges": 150,
+        "osmEdges": 150,
+        "distanceM": 3292,
+        "maxGapM": 95.4,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 15968882,
+        "caiId": 9806,
+        "osmSha256": "88291c945e6a36f28ae27a7cdc6b238b2210fb76cd92be22b102c3b20532537b",
+        "sda": 4,
+        "ref": "225",
+        "start": "San Lorenzo",
+        "end": "Mare a Costarainera - Piani Paorelli",
+        "grade": "E",
+        "availability": "percorribile",
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": false,
+        "sameEnds": false,
+        "subdivision": null,
+        "osmEndNodes": [],
+        "firstPartStartMatchesEnd": false,
+        "sharedEdges": 418,
+        "caiEdges": 484,
+        "osmEdges": 506,
+        "distanceM": 5171,
+        "maxGapM": 117.8,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      }
+    ]
+  },
+  "batchGate": {
+    "staged": 400,
+    "knownExcluded": 13,
+    "ambiguousInStage": 15,
+    "reserveFixturePass": 8,
+    "optimisticCeiling": 395,
+    "provisionalCeilingIfAllUncertainHeld": 380,
+    "threshold": 400,
+    "releaseReady": false
+  },
+  "mainRawSha256": "ee19d86cfd7ceac74547ac999ae993c0c75004415e0fdb8f0796d38aa912a891",
+  "confirmedSha256": "e115411bbef2a6d895c80c7a93ab19a965b06e28fda76000973c17caac627193",
+  "checkpoint": "2026-12-08T04:24Z",
+  "findings": {
+    "newAudit": {
+      "total": 10,
+      "sourceConflicts": [
+        7240522,
+        11373828
+      ],
+      "notes": "Modalità report: due fonti incompatibili isolate, otto confrontate. Default resta fail-closed. 111A Capriglio e 148 Mandanici esatti con partenze su nodi di viabilità, non promossi senza verifica finale; 733A Linguaglossa parte su via pubblica ma l'allineamento non è identico."
+    },
+    "distanceDisputes": {
+      "latera": "CAI Viterbo pubblica 4,78 km, la scheda OSM2CAI 29052 dichiara 3,9 con identità geometrica uguale allo snapshot e metadati differenti. Download ufficiale GPX ha restituito HTTP 500, non disponibili riscontri geometrici ulteriori. CAI 155 non sostituisce la cifra grezza.",
+      "collelungo": "OSM2CAI ID 3393 ribadisce 17,1 km e restituisce la stessa geometria di 21,117 km. Un solo vertice OSM aggiunto sul medesimo arco non spiega il divario. Non abbassare il filtro; registrare misure concorrenti con provenienza."
+    },
+    "staging": "no"
+  }
+}
