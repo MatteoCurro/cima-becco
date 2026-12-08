@@ -57,10 +57,10 @@ export function catalogTerritory(...values){
 }
 export function sourceIdentityAliases(sourceIds={}){
   const aliases=[];
-  if(/^[1-9]\\d*$/.test(String(sourceIds.geonames??'')))aliases.push('geonames:'+sourceIds.geonames);
-  if(/^Q[1-9]\\d*$/.test(String(sourceIds.wikidata??''))&&sourceIds.wikidataVerifiedBy)aliases.push('wikidata:'+sourceIds.wikidata);
-  if(/^(node|way|relation)\\/[1-9]\\d*$/.test(String(sourceIds.osm??''))&&sourceIds.osmVerifiedBy)aliases.push('osm:'+sourceIds.osm);
-  if(/^\\d{6}$/.test(String(sourceIds.istat??'')))aliases.push('istat:'+sourceIds.istat);
+  if(/^[1-9]\d*$/.test(String(sourceIds.geonames??'')))aliases.push('geonames:'+sourceIds.geonames);
+  if(/^Q[1-9]\d*$/.test(String(sourceIds.wikidata??''))&&sourceIds.wikidataVerifiedBy)aliases.push('wikidata:'+sourceIds.wikidata);
+  if(/^(node|way|relation)\/[1-9]\d*$/.test(String(sourceIds.osm??''))&&sourceIds.osmVerifiedBy)aliases.push('osm:'+sourceIds.osm);
+  if(/^\d{6}$/.test(String(sourceIds.istat??'')))aliases.push('istat:'+sourceIds.istat);
   return aliases;
 }
 /** One release projection. Conflicting identities are withheld, but their public
@@ -87,6 +87,6 @@ export function finalizeEditorialCatalog(input){
   return {version:1,rows,identityAudit:{counts,collisions}};
 }
 export function catalogMatches(row,term){
-  const normalize=x=>String(x??'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('it-IT');
+  const normalize=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('it-IT');
   return normalize(row.name+' '+(row.territory??'')).includes(normalize(term.trim()));
 }

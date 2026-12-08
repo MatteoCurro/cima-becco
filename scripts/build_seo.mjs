@@ -473,7 +473,7 @@ function page({ path, title, description, image, jsonLd, body, noindex = false, 
   if(editorialAdminEnabled){
     const category=editorialCatalogCategory('/'+path),name=catalogName(title,seo,jsonLd);
     if(category&&name){
-      const archive=staticOnly===true||/^\\/(?:laghi\\/(?:censiti|identificati)\\/|ferrate\\/fonti\\/)/.test('/'+path);
+      const archive=staticOnly===true||/^\/(?:laghi\/(?:censiti|identificati)\/|ferrate\/fonti\/)/.test('/'+path);
       const identity=archive||!atlas?null:catalogIdentity(category,atlas.kind,atlas.id,atlas.aliases??[]);
       editorialCatalog.set('/'+path,{category,name:atlas?.name||name,path:'/'+path,archive,
         territory:catalogTerritory(atlas?.territory),identity});
@@ -1204,7 +1204,7 @@ for (const route of routes) {
     ['Difficoltà', level],
   ];
   page({
-    atlas:{kind:'trail',id:route.activity!=='ferrata'&&/^osm-hiking-[1-9]\\d*$/.test(route.slug)?route.slug:null,name:title},
+    atlas:{kind:'trail',id:route.activity!=='ferrata'&&/^osm-hiking-[1-9]\d*$/.test(route.slug)?route.slug:null,name:title},
     path: `route/${route.slug}/`,
     noindex: route.seoIndexable===false || !(route.coordinates?.length>=2 && Number.isFinite(route.distanceM) && route.distanceM>0),
     title: `${title} · GPX e informazioni | Cima Becco`,
