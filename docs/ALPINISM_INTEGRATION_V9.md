@@ -1,0 +1,6 @@
+# V9 — Integrazione con le schede reali
+Richiesta: stessa grafica/comportamento, gerarchia e icone; cime già censite e reciprocità.
+- Componenti standard DetailJumpNav, DetailMetrics, griglia nearby-grid/nearby-card (foto, titolo, metadati), timeline compatta con SVG condivisi, sezioni espandibili. Non creare CSS parallelo.
+- Riconciliazione per ID Atlas/GeoNames, slug canonico G2 o alias reale per la cima inventario. Link locali in preview; nessun duplicato di cima.
+- File piccoli per slug esistente, caricati solo su scheda cima. Storia, alpinisti, eventi e vie; stesse card e timeline nelle due direzioni. Eventi non attestati restano candidati; esclusione prossimità/nome soltanto. Foto esistenti prioritarie e foto candidate con crediti, nessuna sovrascrittura del catalogo reale. L'intero modulo è dietro flag anteprima.
+- Controllo browser: navigazione persona → evento → persona; cima reale → alpinista; screenshot desktop/mobile. Verifica visiva e copertura fotografica ancora richieste, non pubblicare. Nessun merge/deploy.

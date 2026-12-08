@@ -109,27 +109,24 @@ html.cb-cimabecco-v1 .modal-root{z-index:1300}
   .cb-venue-hero-media :is(.venue-detail-hero,.venue-detail-empty-photo) { height: clamp(205px,53vw,315px); }
 }
 
-/* Shared editorial dossier cards: reusable for historical, territorial and related entities. */
-.cbv1-dossier__editorial-grid {
-  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--cb-space-3);
-  margin:var(--cb-space-3) 0;
-}
-.cbv1-dossier__editorial-card {
-  min-width:0; margin:0; border:1px solid var(--line); overflow:hidden;
-  & > figure {margin:0}
-  & img {display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
-  & > div, & figcaption {padding:var(--cb-space-3)}
-  & h3 {margin:0 0 var(--cb-space-2);overflow-wrap:anywhere}
-  & p {margin:var(--cb-space-2) 0;overflow-wrap:anywhere}
-  & figcaption {font-size:11px;line-height:1.35;overflow-wrap:anywhere}
+
+/* Historic relations reuse the standard nearby-grid / nearby-card visual language. */
+.cb-history-related {min-width:0}
+.cb-history-related .nearby-card strong {white-space:normal;overflow-wrap:anywhere}
+.cb-history-card-placeholder {display:grid;place-items:center;width:100%;height:100%;color:var(--muted)}
+.cb-history-credit {display:block;color:var(--muted);font-size:10px;line-height:1.35;margin-top:4px;overflow-wrap:anywhere}
+.cb-history-photo {margin:0;min-width:0;img{width:100%;aspect-ratio:4/3;object-fit:contain}}
+.cb-history-timeline {
+  list-style:none;padding:0;margin:var(--cb-space-3) 0;
+  > li {display:grid;grid-template-columns:65px minmax(0,1fr);gap:var(--cb-space-3);border-bottom:1px solid var(--line);padding:var(--cb-space-3) 0}
+  .cb-history-year {font:800 15px/1.5 var(--head);white-space:nowrap;color:var(--ink)}
+  strong {font-weight:750}
+  small {display:block;color:var(--muted);line-height:1.35}
+  p {margin:4px 0;font-size:13px}
 }
 .cbv1-dossier__portrait {
   margin:0;max-width:180px;
   img {display:block;width:100%;aspect-ratio:3/4;object-fit:contain;object-position:top}
   figcaption {font-size:10px;line-height:1.3;overflow-wrap:anywhere}
 }
-.cbv1-dossier__actions .cb-browse-tabs {display:flex;flex-wrap:wrap;gap:var(--cb-space-2)}
-@media(max-width:420px) {
-  .cbv1-dossier__editorial-grid {grid-template-columns:minmax(0,1fr)}
-  .cbv1-dossier__portrait {max-width:100px}
-}
+@media(max-width:420px) {.cbv1-dossier__portrait {max-width:100px}}

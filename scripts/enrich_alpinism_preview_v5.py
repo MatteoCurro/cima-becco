@@ -62,6 +62,11 @@ def load_catalog(root):
             a=r.get('administrativeHierarchy') or {}
             photo=next((x for m in r.get('media',[]) if (x:=safe_photo(m,n,'territory'))),None)
             rec={'id':r['id'],'name':n,'kind':kind,'point':pt,'href':href,'qualityGate':q.get('gate'),'photo':photo,'region':a.get('region'),'province':a.get('province'),'country':a.get('countryCode') or a.get('country'),'sourceIds':ids}
+            if kind=='summit':
+                rec['canonicalSlug']=slug if href else None
+                rec['legacySlug']=next((x for x in r.get('slugAliases',[]) if isinstance(x,str) and re.fullmatch(r'gn\d+-m?\d+xm?\d+',x)),None)
+                el=(r.get('facts') or {}).get('elevationM',{}).get('value')
+                if isinstance(el,(float,int)):rec['elevation']=el
             cat[rec['id']]=rec
             for s in [n,r.get('name')]+strings(r.get('aliases'))+strings(r.get('localNames'))+strings((r.get('facts') or {}).get('aliases',{}).get('value')):
                 if norm(s):names[(kind,norm(s))].add(rec['id'])
@@ -79,8 +84,21 @@ def load_catalog(root):
             tok=lambda v:'m'+str(-v) if v<0 else str(v)
             slug='gn'+g+'-'+tok(south)+'x'+tok(west)
             # Existing map detail route, no invented static SEO page.
-            rec={'id':ident,'name':n,'kind':'summit','point':{'lat':lat,'lng':lng},'href':BASE+'#venue/'+slug,'qualityGate':'inventory','photo':None,'country':country,'sourceIds':{'geonames':g},'elevation':ele,'featureCode':ft}
+            rec={'id':ident,'name':n,'kind':'summit','point':{'lat':lat,'lng':lng},'href':BASE+'#venue/'+slug,'legacySlug':slug,'qualityGate':'inventory','photo':None,'country':country,'sourceIds':{'geonames':g},'elevation':ele,'featureCode':ft}
             cat[ident]=rec;gn[g]=ident;names[('summit',norm(n))].add(ident)
+    # The existing peak catalogue already has an attributed photo registry.
+    # Reuse only the exact GeoNames slug, and never replace a better G2 photo.
+    registry=root/'peaks/photos.json'
+    if registry.is_file():
+        byslug=load(registry).get('photos',{})
+        for a in cat.values():
+            if a['kind']!='summit' or a.get('photo') or not a.get('legacySlug'):continue
+            v=byslug.get(a['legacySlug'])
+            if not isinstance(v,list) or len(v)<4:continue
+            u,source,author,licence=v[:4]
+            if not all(isinstance(x,str) and x.strip() for x in (u,source,author,licence)):continue
+            if not url(u) or not url(source) or not re.match(r'^(CC BY|CC0|Public domain)',licence,re.I):continue
+            a['photo']={'url':u,'sourceUrl':source,'author':author,'licence':licence,'kind':'territory','subject':a['name'],'caption':'Foto già associata alla cima nel catalogo Cima Becco','subjectReviewRequired':True}
     return cat,byq,names,gn
 def main():
     a=argparse.ArgumentParser()
@@ -304,7 +322,7 @@ def main():
             for rel in territorial(ev.get('atlasRelations',[])):
                 a=cat.get(rel.get('atlasId'))
                 if not a or rel['type']=='near' or a['kind']!='summit':continue
-                row=activity.setdefault(a['id'],{'point':{**a['point'],'id':a['id'],'name':a['name'],'kind':a['kind']},'href':a['href'],'image':a.get('photo'),'count':0,'events':[]})
+                row=activity.setdefault(a['id'],{'point':{**a['point'],'id':a['id'],'name':a['name'],'kind':a['kind']},'href':a['href'],'image':a.get('photo'),'elevation':a.get('elevation'),'count':0,'events':[]})
                 if e['id'] not in {x['id'] for x in row['events']}:
                     row['count']+=1
                     row['events'].append({k:e.get(k) for k in ('id','name','type','date','status')})
@@ -338,7 +356,7 @@ def main():
         counts['people_with_associated_people']+=int(bool(peers));counts['people_with_birthplace_link']+=int(bool(birth))
         counts['people_with_two_illustrated_mountains']+=int(sum(bool(x['image']) for x in ranked)>=2)
     # Preserve all archive IDs; hide incomplete records by default, direct links still work.
-    result={**idx,'schemaVersion':'8-preview','people':persons,'events':list(events.values()),'routes':list(routes.values())}
+    result={**idx,'schemaVersion':'9-preview','people':persons,'events':list(events.values()),'routes':list(routes.values())}
     save(out/'index.json',result)
     assert all(len(result[k])==len(idx[k]) and {x['id'] for x in result[k]}=={x['id'] for x in idx[k]} for k in ('people','events','routes'))
     # Reverse crosswalk is a private review artefact, not published relationship
@@ -351,6 +369,43 @@ def main():
                 if rel.get('atlasId') in cat:
                     reverse[rel['atlasId']].append({'entityId':item['id'],'kind':category,'name':item['name'],'relation':rel})
     save(args.registry/'atlas-reverse-candidates-v6.json',{'publicationAllowed':False,'targets':dict(reverse)})
+    # A single reverse adapter per EXISTING summit slug, not a second catalogue.
+    # Only geographically reconciled summit identities; proximity/name-only
+    # records do not become historical ascents. Events and roles remain candidates.
+    summit_rows={}
+    pi={p['id']:p for p in persons}
+    for aid,edges in reverse.items():
+        a=cat[aid]
+        if a['kind']!='summit' or not a.get('legacySlug'):continue
+        ee={};rv={};pp={}
+        for edge in edges:
+            rel=edge['relation']
+            if rel['type']=='near' or rel.get('status')=='name_only_review':continue
+            ident=edge['entityId']
+            if edge['kind']=='event' and ident in events:
+                e=events[ident]
+                ee[ident]={k:e.get(k) for k in ('id','name','date','type','personReferences','image')}
+                ee[ident]['relationType']=rel['type'];ee[ident]['relationStatus']=rel['status'];ee[ident]['sourceUrl']=rel.get('sourceUrl')
+                for ref in e.get('personReferences',[]):
+                    pid=ref.get('personId')
+                    if pid not in pi:continue
+                    p=pi[pid]
+                    record=pp.setdefault(pid,{'id':pid,'name':p['name'],'image':p.get('image'),'eventIds':[]})
+                    if ident not in record['eventIds']:record['eventIds'].append(ident)
+            elif edge['kind']=='route' and ident in routes:
+                r=routes[ident];rv[ident]={k:r.get(k) for k in ('id','name','image','metrics','context','catalogReady')}
+                rv[ident]['relationType']=rel['type'];rv[ident]['relationStatus']=rel['status']
+        if not (ee or rv):continue
+        payload={'publicationAllowed':False,'atlasId':aid,'name':a['name'],'image':a.get('photo'),'events':sorted(ee.values(),key=lambda x:(x.get('date') or '9999',x['id'])),'routes':sorted(rv.values(),key=lambda x:(not x.get('catalogReady'),not x.get('image'),x['name'])),'people':sorted(pp.values(),key=lambda x:(not x.get('image'),-len(x['eventIds']),x['name']))}
+        slug=a['legacySlug']
+        if slug in summit_rows:raise ValueError('Duplicate existing summit slug '+slug)
+        summit_rows[slug]={'events':len(ee),'routes':len(rv),'people':len(pp),'image':bool(a.get('photo'))}
+        save(out/'summit-history'/(slug+'.json'),payload)
+    save(out/'summit-history/index.json',{'publicationAllowed':False,'summits':summit_rows})
+    counts['summits_with_reverse_history']=len(summit_rows)
+    counts['summits_with_reverse_people']=sum(x['people']>0 for x in summit_rows.values())
+    counts['summits_with_reverse_routes']=sum(x['routes']>0 for x in summit_rows.values())
+    counts['summits_with_reverse_image']=sum(x['image'] for x in summit_rows.values())
     report={'sourceArtifact':16172844902,'catalogEntities':len(cat),'peakWaypointMatches':sum(bool(x) for x in matches.values()),'coverage':dict(counts),'coordinateAudit':dict(coordinate_audit),'reverseAtlasTargets':len(reverse),'reverseAtlasCandidateEdges':sum(map(len,reverse.values())),'photoReview':dict(photo_counts),'allIdsPreserved':True,'publicationAllowed':0}
     assert coordinate_audit['route_c2c_facts']>0
     assert coordinate_audit['route_v6_in_bounds']>coordinate_audit['route_v5_in_bounds'], 'Known C2C archive coordinate convention did not improve geographic coverage'

@@ -25,6 +25,8 @@ import { DossierPageShell } from '../cimabecco-v1/DossierPageShell';
 import { DossierHero } from '../cimabecco-v1/DossierTemplate';
 import { AtlasDossierBlocks } from './AtlasDossierBlocks';
 import { SummitConnections } from './SummitConnections';
+import { useSummitHistory, SummitHistoryBlock } from './SummitHistoryBlock';
+import { historyImageUrl } from './AlpinismRelations';
 import { SummitGeography } from './SummitGeography';
 import { DetailJumpNav } from './DetailJumpNav';
 import { FaIcon } from './FaIcon';
@@ -779,6 +781,7 @@ function VenueDetailInner({
   const { reviews, setReviews, communityPhotos, reloadPhotos, commons, wiki, generated } = useVenueContent(venue);
   const narrow = useNarrow();
   const isSummit = venue.type === 'hill';
+  const summitHistory=useSummitHistory(venue.slug,isSummit);
   const height = venueHeight(venue);
   const typeLabel = isSummit ? 'Cima' : venueKindLabel(venue);
   const area = townName(venue.town) ?? regionOf(venue.lng, venue.lat);
@@ -803,10 +806,11 @@ function VenueDetailInner({
     };
     return [
       ...venuePhotos(venue).map(storedGalleryPhoto),
+      ...(summitHistory?.image?[{key:'history-'+summitHistory.image.url,src:historyImageUrl(summitHistory.image),credit:summitHistory.image.author,creditUrl:summitHistory.image.sourceUrl,licence:summitHistory.image.licence+' · soggetto in revisione',keys:[photoKey(historyImageUrl(summitHistory.image)),photoKey(summitHistory.image.sourceUrl)]}]:[]),
       ...communityPhotos.map((photo): GalleryPhoto => ({ key: photo.id, src: photo.url, credit: photo.credit, licence: photo.licence, keys: [photoKey(photo.url)], communityId: photo.id })),
       ...commons,
     ].filter(unique);
-  }, [venue, communityPhotos, commons]);
+  }, [venue, communityPhotos, commons, summitHistory]);
 
   const isVerifiedSummit = venue.type === 'hill' && venue.sourceIds?.wikidataVerifiedBy === 'P1566+P625';
   const documentedSummitText = isVerifiedSummit ? venue.textSources?.find(t => t.sourceId?.startsWith('wikipedia:it:'))?.text : undefined;
@@ -897,6 +901,7 @@ function VenueDetailInner({
               {id:'cb-venue-overview',label:'In breve',icon:'mountain'},
               {id:'cb-venue-about',label:'Descrizione',icon:'compass'},
               ...(isSummit?[{id:'cb-summit-geography',label:'Geografia',icon:'mountain' as const}]:[]),
+              ...(summitHistory?[{id:'cb-summit-history',label:'Storia alpinistica',icon:'calendar-days' as const}]:[]),
               ...(isSummit?[
                 {id:'cb-summit-access',label:'Accessi e ferrate',icon:'route' as const},
                 {id:'cb-summit-support',label:'Rifugi e bivacchi',icon:'house' as const},
@@ -962,6 +967,7 @@ function VenueDetailInner({
             </section>
 
             {isSummit?<SummitGeography venue={venue}/>:<AtlasDossierBlocks record={venue} placement="core"/>}
+            {summitHistory&&<SummitHistoryBlock history={summitHistory}/>}
             {isSummit&&<SummitConnections venue={venue} connectedRoutes={routes}/>}
             <section id="cb-venue-planning" className="venue-detail-section cb-detail-group cb-venue-planning" aria-label="Pianificazione e meteo">
               <PlanCard venue={venue}/>

@@ -23,6 +23,8 @@ try{
   await page.locator('#biografia').waitFor();
   if(!await page.locator('#territori,#vie').count())throw Error('Missing meaningful linked cards');
   if(person.image)await page.locator('.cbv1-dossier__identity-media img').waitFor();
+  await page.locator('.cb-detail-jump').waitFor();
+  await page.locator('.nearby-grid .nearby-card').first().waitFor();
   await page.screenshot({path:'build/smoke/person-desktop.png',fullPage:true});
   console.log('Showcase candidates (not release-approved): '+showcase.length);
   await page.locator('#cronologia a').first().click();
@@ -37,6 +39,15 @@ try{
   await page.locator('#storia').waitFor();
   await page.locator('#storia a[href*="#alpinisti/"]').first().click();
   await page.locator('#cronologia').waitFor();
+  // Actual existing GeoNames summit page, not another historic dossier.
+  const reverse=JSON.parse(readFileSync('dist/data/alpinism-preview/summit-history/index.json','utf8'));
+  const slug=Object.keys(reverse.summits).find(k=>reverse.summits[k].people>0&&reverse.summits[k].events>0);
+  if(!slug)throw Error('No reverse summit fixture');
+  await open('venue/'+slug);
+  await page.locator('#cb-summit-history').waitFor({timeout:30000});
+  await page.screenshot({path:'build/smoke/summit-history-desktop.png',fullPage:true});
+  await page.locator('#cb-summit-history .nearby-card[href*="#alpinisti/"]').first().click();
+  await page.locator('.cbv1-dossier__title').waitFor();
   await open('prime-ascensioni');
   await page.locator('.cbv1-index__result').first().waitFor();
   await page.screenshot({path:'build/smoke/events-desktop.png'});
