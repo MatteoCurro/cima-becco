@@ -389,6 +389,7 @@
   gap:7px;
   flex-shrink:0;
   text-decoration:none;
+  color:var(--cbv1-surface);
 }
 
 .cb-admin-console__brand .wordmark-text {
@@ -397,10 +398,13 @@
   letter-spacing:-.03em;
   line-height:1;
   white-space:nowrap;
+  b { color:var(--cbv1-surface); }
+  em { color:var(--cbv1-lime); }
 }
 
 .cb-admin-console__brand .brandShape {
   display:flex;
+  color:var(--cbv1-surface);
 }
 
 .cb-admin-console__brand>span {
