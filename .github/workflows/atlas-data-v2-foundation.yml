@@ -12,9 +12,10 @@ permissions:
   contents: read
 concurrency:
   group: atlas-data-v2-foundation
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   source-inventory:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -68,3 +69,22 @@ jobs:
           path: build/atlas-track-archive/
       - name: Persist original objects and matched trail metadata (private candidate only)
         run: node scripts/atlas_data_v2_candidate_transfer.mjs
+  reconcile-cai-overlay:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate the existing published CAI overlay release
+        run: node scripts/atlas_data_v2_cai_archive.mjs
+      - name: Transfer only verified CAI overlay originals and matched metadata
+        run: node scripts/atlas_data_v2_candidate_transfer.mjs build/atlas-cai-archive/archive-manifest.json
