@@ -3,7 +3,9 @@
 Run in a separate directory with region.pbf, verified distributor md5.txt,
 live.json (public routes manifest), and input.json (skip/prior/skipPrior).
 Set CAI_STAGE_DIR to the local cai-ingest folder and CAI_AUDIT_REGIONS to the
-comma-separated regional source IDs for this extract. Writes pilot-audit.json.
+comma-separated regional source IDs for this extract. Optional CAI_AUDIT_MAX
+(default 24 per region); CAI_AUDIT_SOURCE=full screens the full local regional
+source, retaining the same geometric and catalog checks. Writes pilot-audit.json.
 No catalogue, GPX, availability claim, or publication is produced.
 """
 from collections import Counter, defaultdict
@@ -19,9 +21,13 @@ with open('region.pbf','rb') as binary:
 job=json.loads(Path('input.json').read_text())
 live=json.loads(Path('live.json').read_text())['lookup']
 skip=set(job['skip']); prior={x['osm']:x['ends'] for x in job['prior'] if x['osm'] not in set(job.get('skipPrior',[]))}
-raw=json.loads((base/'review-remaining/cai-access-review-747.json').read_text())['rows']
+regions=os.environ.get('CAI_AUDIT_REGIONS','26').split(',')
+if os.environ.get('CAI_AUDIT_SOURCE')=='full':
+ raw=[{'osmId':json.loads(l)['osmId']} for area in regions for l in gzip.open(base/'network-staging'/f'{int(area)}.network.jsonl.gz','rt')]
+else:
+ raw=json.loads((base/'review-remaining/cai-access-review-747.json').read_text())['rows']
 eligible={x['osmId']:x for x in raw if x['osmId'] not in skip and all(f'osm-{kind}-{x["osmId"]}' not in live for kind in ('hiking','ferrata'))}
-scope={int(x) for x in os.environ.get('CAI_AUDIT_REGIONS','26').split(',')}
+scope={int(x) for x in regions}
 def metric(x,y):return 111195*math.hypot((x[0]-y[0])*math.cos(math.radians(x[1])),x[1]-y[1])
 def road_tag(t):return t.get('highway') in {'residential','tertiary','secondary','unclassified','living_street','primary','pedestrian'} and t.get('access') not in ('no','private') and t.get('foot') not in ('no','private')
 def is_numeric_or_fragment(s):
@@ -35,7 +41,7 @@ for area in scope:
   if re.search(r'\b(?:ferrata|attrezzat[oa]|klettersteig)\b',' '.join(r.get(k) or '' for k in ('name','startLabel','endLabel')),re.I):continue
   r['sourceRegion']=area; r['rank']=(is_numeric_or_fragment(r['startLabel'])+is_numeric_or_fragment(r['endLabel']),-r['sda'],abs(d-7),i)
   rows.setdefault(area,[]).append(r)
-sources={r['osmId']:r for a in rows for r in sorted(rows[a],key=lambda q:q['rank'])[:24]}
+sources={r['osmId']:r for a in rows for r in sorted(rows[a],key=lambda q:q['rank'])[:int(os.environ.get('CAI_AUDIT_MAX','24'))]}
 t=time.monotonic();print('selected',len(sources),'prior for endpoint rescan',len(prior),flush=True)
 rels={}; allways=set()
 def run(typ,ids):
