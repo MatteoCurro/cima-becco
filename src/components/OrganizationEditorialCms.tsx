@@ -1,4 +1,5 @@
 import {AtlasV2SourcePanels} from './AtlasV2CandidatePanels';
+import {AtlasV2MediaPanel} from './AtlasV2MediaPanel';
 import {AtlasV2RelationsEditor} from './AtlasV2RelationsEditor';
 import {AtlasV2ClimbingEditor} from './AtlasV2ClimbingEditor';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
@@ -154,7 +155,7 @@ export function Editor({ target, close, titleInShell }: { target: RevisionTarget
   const panels: {id:string;label:string;content:ReactNode}[] = adapter.panels.map(panel => ({ ...panel, content: contentByPanel[panel.id] }));
   if(controller.candidate){const candidate=controller.candidate;
     panels.push({id:'atlas-data',label:'Dati',content:<AtlasV2SourcePanels candidate={candidate} mode="data"/>},
-      {id:'atlas-media',label:'Media fonte',content:<AtlasV2SourcePanels candidate={candidate} mode="media"/>},
+      {id:'atlas-media',label:'Media fonte',content:target.kind.startsWith("climbing_")?<AtlasV2SourcePanels candidate={candidate} mode="media"/>:<AtlasV2MediaPanel key={candidate.entity_id} candidate={candidate}/>},
       {id:'atlas-map',label:'Geometrie',content:<AtlasV2SourcePanels candidate={candidate} mode="map"/>},
       {id:'atlas-relations',label:'Relazioni',content:<AtlasV2RelationsEditor key={candidate.entity_id} candidate={candidate}/>});
     if(target.kind.startsWith("climbing_"))panels.push({id:"atlas-climbing",label:"Falesia, vie e topo",content:<AtlasV2ClimbingEditor key={candidate.entity_id} candidate={candidate}/>});

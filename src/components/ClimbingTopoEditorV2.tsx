@@ -8,7 +8,7 @@ import {fromLegacyTopoPath,newTopoHistory,commitTopoHistory,
   snapTopoPoint,legacyTopoPathFromV2,FULL_TOPO_CROP,type PhotoTopoHistory,
   type PhotoTopoDraftV2,type TopoSnapAnchor} from '../lib/climbingTopoV2';
 import {listMyTopoPhotoDrafts,listMyTopoRevisions,
-  saveMyClimbingTopoV2,type MyTopoRevision} from '../lib/climbingUserActivity';
+  saveMyClimbingTopoV2,type MyTopoRevision,type MyTopoDraftVersion} from '../lib/climbingUserActivity';
 import type {CuratedClimbingRow} from '../lib/climbingCurated';
 
 type DraftSession={history:PhotoTopoHistory;revision:number;reviewStatus:string;
@@ -26,9 +26,10 @@ const modes:Array<{value:TopoCanvasMode;label:string}>= [
   {value:'draw',label:'Disegna'}, {value:'move',label:'Sposta punti'},
   {value:'pan',label:'Muovi foto'},
 ];
-export function ClimbingTopoEditorV2({photo,routes,userId,onDone}:{
+export type TopoPersistence={load:()=>Promise<Map<string,MyTopoDraftVersion>>;save:(doc:PhotoTopoDraftV2,expected:number)=>Promise<number>;history:(route:string)=>Promise<MyTopoRevision[]>};
+export function ClimbingTopoEditorV2({photo,routes,userId,onDone,imageUrl,persistence}:{
   photo:ApprovedTopoPhoto;routes:readonly CuratedClimbingRow[];
-  userId:string;onDone:()=>void;
+  userId:string;onDone:()=>void;imageUrl?:string;persistence?:TopoPersistence;
 }){
   const [routeId,setRouteId]=useState(routes[0]?.id??'');
   const [sessions,setSessions]=useState<Record<string,DraftSession>>({});
@@ -57,7 +58,7 @@ export function ClimbingTopoEditorV2({photo,routes,userId,onDone}:{
   useEffect(()=>{
     let live=true;
     setLoading(true);setLoadError(null);setSessions({});setRevisions(null);
-    void listMyTopoPhotoDrafts(userId,photo.commonsFile,assetVersion)
+    void (persistence?persistence.load():listMyTopoPhotoDrafts(userId,photo.commonsFile,assetVersion))
       .then(saved=>{
         if(!live)return;
         const next:Record<string,DraftSession>={};
@@ -76,7 +77,7 @@ export function ClimbingTopoEditorV2({photo,routes,userId,onDone}:{
       .catch(()=>{if(live)setLoadError('Impossibile recuperare le bozze private. Nessun dato viene sovrascritto.');})
       .finally(()=>{if(live)setLoading(false);});
     return()=>{live=false;};
-  },[userId,photo.commonsFile,assetVersion,routesKey,photoPathsKey]);
+  },[userId,photo.commonsFile,assetVersion,routesKey,photoPathsKey,persistence]);
   useEffect(()=>{
     if(!routes.some(r=>r.id===routeId))setRouteId(routes[0]?.id??'');
   },[routes,routeId]);
@@ -171,7 +172,7 @@ export function ClimbingTopoEditorV2({photo,routes,userId,onDone}:{
     setSaving(true);setError(null);setSuccess(null);
     try{
       const path=legacyTopoPathFromV2(document);
-      const revision=await saveMyClimbingTopoV2(document,active.revision);
+      const revision=await (persistence?persistence.save(document,active.revision):saveMyClimbingTopoV2(document,active.revision));
       setSessions(old=>{
         const value=old[routeId];if(!value)return old;
         return {...old,[routeId]:{...value,revision,saved:JSON.stringify(document)}};
@@ -185,7 +186,7 @@ export function ClimbingTopoEditorV2({photo,routes,userId,onDone}:{
   const loadRevisions=async()=>{
     if(!routeId)return;
     setRevisionsBusy(true);setError(null);
-    try{setRevisions(await listMyTopoRevisions(userId,routeId,photo.commonsFile));}
+    try{setRevisions(await (persistence?persistence.history(routeId):listMyTopoRevisions(userId,routeId,photo.commonsFile)));}
     catch{setError('Non è stato possibile recuperare lo storico.');}
     finally{setRevisionsBusy(false);}
   };
@@ -276,7 +277,7 @@ export function ClimbingTopoEditorV2({photo,routes,userId,onDone}:{
       <button type="button" disabled={!active.history.future.length||saving||locked}
         onClick={()=>historyMove('redo')}><AtlasIcon name="redo" size={16}/> Ripristina</button>
     </div>
-    <ClimbingTopoCanvas imageUrl={commonsPhotoSrc(photo.commonsFile,1440)}
+    <ClimbingTopoCanvas imageUrl={imageUrl??commonsPhotoSrc(photo.commonsFile,1440)}
       commonsFile={photo.commonsFile} points={points} overlays={overlays}
       crop={document.crop} mode={mode} selectedIndex={selectedIndex}
       disabled={saving||locked}
@@ -309,7 +310,7 @@ export function ClimbingTopoEditorV2({photo,routes,userId,onDone}:{
     <details className="cb-topo-v2-crop">
       <summary>Ritaglio della vista · coordinate sempre sulla foto originale</summary>
       <p>Il ritaglio modifica soltanto la visualizzazione del documento,
-        non la posizione dei punti né la fotografia originale su Commons.</p>
+        non la posizione dei punti né la fotografia originale.</p>
       <div>
         {(['x','y','width','height'] as const).map(field=><label key={field}>
           {({x:'Sinistra',y:'Alto',width:'Larghezza',height:'Altezza'} as const)[field]} (%)
@@ -344,7 +345,7 @@ export function ClimbingTopoEditorV2({photo,routes,userId,onDone}:{
       </button>
     </div>
     {revisions&&<div className="cb-topo-v2-revisions" aria-label="Revisioni private">
-      <strong>Versioni precedenti · solo il tuo account</strong>
+      <strong>Versioni precedenti · {persistence?'archivio editoriale candidato':'solo il tuo account'}</strong>
       {revisions.length?<ul>{revisions.map(item=><li key={item.revision}>
         <span>v{item.revision} · {new Date(item.createdAt).toLocaleString('it-IT')}</span>
         <button type="button" disabled={saving||locked}
@@ -354,9 +355,8 @@ export function ClimbingTopoEditorV2({photo,routes,userId,onDone}:{
     {success&&<p className="cb-climb-editor-success" role="status">{success}</p>}
     {error&&<p className="cb-climb-editor-error" role="alert">{error}</p>}
     </>}
-    <small>Provenienza della fotografia: Wikimedia Commons · {photo.media.license}
-      {' '}· <a href={photo.media.sourcePageUrl} target="_blank" rel="noopener noreferrer">
-        scheda originale</a>. Una sosta disegnata o condivisa non certifica la sicurezza
+    <small>Provenienza della fotografia: {persistence?'Archivio privato Cima Becco':'Wikimedia Commons'} · {photo.media.author} · {photo.media.license}
+      {!persistence&&<> · <a href={photo.media.sourcePageUrl} target="_blank" rel="noopener noreferrer">scheda originale</a></>}. Una sosta disegnata o condivisa non certifica la sicurezza
         dell'ancoraggio. La revisione editoriale è indipendente dal salvataggio.</small>
   </section>;
 }

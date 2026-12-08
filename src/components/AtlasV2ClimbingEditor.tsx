@@ -1,4 +1,5 @@
 import {useEffect,useMemo,useState} from 'react';
+import {AtlasV2MediaPanel} from './AtlasV2MediaPanel';
 import {ClimbingContributionPanel} from './ClimbingContributionPanel';
 import {ClimbingPhotoTopos} from './ClimbingPhotoTopos';
 import {ClimbingModerationPanel} from './ClimbingModerationPanel';
@@ -32,6 +33,7 @@ export function AtlasV2ClimbingEditor({candidate}:{candidate:Candidate}){
  {sitePoint&&<AlpineAtlasMap places={[]} kind="borgo" selectedPoint={{...sitePoint,name:site.name,icon:'mountain'}} naturalPoints={point?[{slug:'cms-draft-coordinate',name:'Punto scelto',lat:point.lat,lng:point.lng,subtype:'draft'}]:[]} onCoordinatePick={picking?newPoint=>{setPoint(newPoint);setPicking(false);}:undefined} caption="Posizione della falesia" height="420px"/>}
  <ClimbingContributionPanel selected={selected} sitePoint={sitePoint} mapPicked={point} duplicateSubjects={catalog.records.map(r=>({...r,point:r.point?{lat:r.point.lat,lng:r.point.lon}:null}))} onPickModeChange={sitePoint?setPicking:undefined} onSignIn={()=>setError('Sessione non disponibile: accedi nuovamente.')}/>
  <ClimbingPhotoTopos catalog={topos} routeIds={routes.map(r=>r.id)} availableRoutes={routes} userId={user?.id??null} onSignIn={()=>setError('Sessione non disponibile: accedi nuovamente.')}/>
+ <AtlasV2MediaPanel candidate={candidate} routes={selected.kind==='route'?[selected]:routes}/>
  <ClimbingModerationPanel enabled={true}/>
  </section>;
 }
