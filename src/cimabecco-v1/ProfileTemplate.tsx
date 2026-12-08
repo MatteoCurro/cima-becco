@@ -76,7 +76,7 @@ export function ProfileTemplate({
         ...(history?[{id:'cbv1-profile-contributions',eyebrow:'CONTRIBUTI VISIBILI',
           title:'CONTRIBUTI PUBBLICATI.',content:history}]:[]),
         ...(activities.length?[{id:'cbv1-profile-activities',eyebrow:'PREFERITI CONDIVISI',
-          title:'PERCORSI SALVATI.',content:<><p>{activities.length} preferiti condivisi mostrati. Non sono attività registrate.</p>{activityContent}</>}]:[]),
+          title:'PREFERITI SALVATI.',content:<><p>{activities.length} preferiti condivisi mostrati. Non sono attività registrate.</p>{activityContent}</>}]:[]),
       ]}/>
   </DossierPageShell>;
 }

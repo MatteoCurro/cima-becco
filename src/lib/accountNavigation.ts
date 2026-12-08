@@ -15,7 +15,7 @@ export function accountNavigation(hash: string, contentEnabled = true) {
   const links = [
     { id: 'routes', href: accountHref.routes, label: 'Diario', current: hash === accountHref.routes || hash === '#uploads' },
     { id: 'stats', href: accountHref.stats(), label: 'Statistiche', current: hash === accountHref.stats() || hash === accountHref.stats('by-route') },
-    { id: 'saved', href: accountHref.saved(), label: 'Salvati', current: hash === accountHref.saved() || hash === accountHref.saved('places') },
+    { id: 'saved', href: accountHref.saved(), label: 'Salvati', current: hash === accountHref.saved() || hash === accountHref.saved('places') || hash===accountHref.saved('entities') },
     ...(contentEnabled ? [
       { id: 'contributions', href: accountContentHref.contributions, label: 'Proposte e contributi', current: hash === accountContentHref.contributions },
       { id: 'assignments', href: accountContentHref.assignments, label: 'Schede assegnate', current: hash === accountContentHref.assignments },

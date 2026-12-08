@@ -41,6 +41,12 @@ create policy cima_atlas_saved_alias_read on public.cima_atlas_saved_aliases for
 alter table public.saved_items drop constraint saved_items_kind_check;
 alter table public.saved_items add constraint saved_items_kind_check check(kind in ('route','place','entity'));
 alter table public.saved_items add column canonical_id uuid references public.cima_atlas_entities(entity_id) on delete restrict;
+alter table public.saved_items add column is_shared boolean not null default false;
+alter table public.saved_items add constraint saved_items_share_entity_only check(kind='entity' or not is_shared);
+grant update(is_shared) on public.saved_items to authenticated;
+create policy saved_items_entity_share_own on public.saved_items for update to authenticated
+using ((select auth.uid())=user_id and kind='entity')
+with check ((select auth.uid())=user_id and kind='entity');
 alter table public.saved_items add constraint saved_items_entity_required check(kind<>'entity' or canonical_id is not null);
 create index saved_items_canonical_fk_idx on public.saved_items(canonical_id) where canonical_id is not null;
 create function public.cima_saved_canonicalize() returns trigger

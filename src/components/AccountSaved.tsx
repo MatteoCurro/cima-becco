@@ -6,6 +6,8 @@ import { venueHeight } from '../lib/venues';
 import { LinkTabs, Panel } from './AccountParts';
 import { useUnits } from './UnitsContext';
 import { HeartIcon } from './icons';
+import {CanonicalSavedList} from './CanonicalFavorite';
+import {canonicalFavoritesEnabled} from '../lib/canonicalFavorites';
 
 interface RowSpec {
   slug: string;
@@ -56,11 +58,12 @@ export function AccountSaved({ tab }: { tab: SavedTab }) {
         tabs={[
           { id: 'routes', label: `Percorsi (${routeRows.length})`, href: accountHref.saved('routes') },
           { id: 'places', label: `Luoghi (${placeRows.length})`, href: accountHref.saved('places') },
+          ...(canonicalFavoritesEnabled()?[{id:'entities' as const,label:'Altri preferiti',href:accountHref.saved('entities')}]:[]),
         ]}
       />
       <p className="ac-quiet">I tuoi preferiti, sincronizzati tra i dispositivi.</p>
 
-      {total === 0 ? (
+      {tab==='entities'&&canonicalFavoritesEnabled()?<CanonicalSavedList/>:total === 0 ? (
         <div className="ac-empty">
           <p className="ac-empty-line">Non hai ancora salvato nulla. Usa il cuore sulla scheda per ritrovarla qui.</p>
           <a className="ac-btn primary" href="#map">

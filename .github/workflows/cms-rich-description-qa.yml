@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'docs/sql/canonical_favorites_candidate.sql'
+      - 'docs/sql/canonical_favorites_public_candidate.sql'
+      - 'tests/sql/canonical_favorites_public_smoke.sql'
       - 'docs/sql/cms_generic_atlas_candidate.sql'
       - 'tests/sql/cms_generic_atlas_smoke.sql'
       - 'tests/sql/canonical_favorites_smoke.sql'
@@ -100,6 +102,14 @@ jobs:
           docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres -d postgres < tests/sql/canonical_favorites_smoke.sql
           docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres -d postgres < docs/sql/cms_generic_atlas_candidate.sql
           docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres -d postgres < tests/sql/cms_generic_atlas_smoke.sql
+          # Minimal public-profile projection fixture; never use live user records.
+          docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres -d postgres <<'SQL'
+          create table public.cima_public_profiles(user_id uuid primary key references auth.users(id) on delete cascade,is_public boolean not null default false);
+          alter table public.cima_public_profiles enable row level security;
+          revoke all on public.cima_public_profiles from public,anon,authenticated;
+          SQL
+          docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres -d postgres < docs/sql/canonical_favorites_public_candidate.sql
+          docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres -d postgres < tests/sql/canonical_favorites_public_smoke.sql
           docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres -d postgres < tests/sql/cms_rich_description_v1_smoke.sql
           docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres -d postgres < tests/sql/cms_shelter_catalog_v1_smoke.sql
       - uses: actions/upload-artifact@v4

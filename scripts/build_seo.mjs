@@ -464,18 +464,19 @@ const APP_ASSETS=[
 ].filter(tag=>/\b(?:src|href)=["']\/(?:[^"']*\/)?assets\//.test(tag)).join('\n');
 const MARK = '<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="25" fill="#143d2f"/><path d="M18 18 Q18 54 42 57 L51 31 L68 55 Q96 50 99 19" fill="none" stroke="#ff2677" stroke-width="13" stroke-linecap="square"/><path d="M30 66 L54 42 L78 62 L69 90 L39 90Z" fill="#e4ffbe"/><path d="M77 63 L108 73 L74 79Z" fill="#ff2677"/><circle cx="57" cy="65" r="3.7" fill="#143d2f"/></svg>';const pages = [];
 const editorialAdminEnabled=process.env.VITE_EDITORIAL_ADMIN_ENABLED==='true';
+const editorialCatalogEnabled=editorialAdminEnabled||process.env.CB_CANONICAL_REGISTRY_QA==='true';
 const editorialCatalog=new Map();
 
 const SEO_ARROW='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-.16em"><path d="M5 19 19 5M8 5h11v11"/></svg>';
 function page({ path, title, description, image, jsonLd, body, noindex = false, seo, staticOnly = false, atlas }) {
   path = path.replace(/^\/+|\/+$/g, '') + '/';
   const url = `${SITE}/${path}`;
-  if(editorialAdminEnabled){
+  if(editorialCatalogEnabled){
     const category=editorialCatalogCategory('/'+path),name=catalogName(title,seo,jsonLd);
     if(category&&name){
       const archive=staticOnly===true||/^\/(?:laghi\/(?:censiti|identificati)\/|ferrate\/fonti\/)/.test('/'+path);
       const identity=archive||!atlas?null:catalogIdentity(category,atlas.kind,atlas.id,atlas.aliases??[]);
-      editorialCatalog.set('/'+path,{category,name:atlas?.name||name,path:'/'+path,archive,
+      editorialCatalog.set('/'+path,{category,name:typeof atlas?.name==='string'&&atlas.name.trim()&&atlas.name.length<=280?atlas.name.trim():name,path:'/'+path,archive,
         territory:catalogTerritory(atlas?.territory),identity});
     }
   }
@@ -1976,12 +1977,14 @@ writeFileSync(
   `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pagina non trovata · Cima Becco</title><meta name="description" content="Questa pagina non è disponibile. Torna a Cima Becco per esplorare l’atlante della montagna."><meta name="robots" content="noindex">${SEO_STATIC_CSS_LINK}</head><body><header><a class="brand" href="${SITE}/">${MARK}Cima Becco</a></header><main><h1>Pagina non trovata</h1><p class="sub">L’indirizzo potrebbe essere cambiato o non essere corretto.</p><p><a class="cta" href="${SITE}/">Torna a Cima Becco</a></p></main></body></html>\n`,
 );
 
-if(editorialAdminEnabled){
+if(editorialCatalogEnabled){
   // Read-only inventory of actual generated public dossiers, not a second dataset.
   // Includes noindex dossiers, but not navigation pages, aliases or raw unrendered records.
   const catalog=finalizeEditorialCatalog([...editorialCatalog.values()].sort((a,b)=>a.name.localeCompare(b.name,'it')||a.path.localeCompare(b.path)));
   writeFileSync(join(DIST,'data','atlas','editorial-catalog-v1.json'),JSON.stringify(catalog));
   console.log('Canonical editorial identity coverage:',JSON.stringify(catalog.identityAudit.counts),'collisions:',catalog.identityAudit.collisions.length);
+}
+if(editorialAdminEnabled){
   if(!APP_ASSETS.includes('type="module"')) throw new Error('Missing built editorial app entry');
   mkdirSync(adminDir,{recursive:true});
   writeFileSync(join(adminDir,'index.html'),'<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Amministrazione editoriale · Cima Becco</title>'+APP_ASSETS+'</head><body><div id="root"></div></body></html>\n');

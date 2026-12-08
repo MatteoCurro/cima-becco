@@ -83,6 +83,16 @@ jobs:
     name: Build and verify shared static preview
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: local-ci-fixture-only
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -108,12 +118,36 @@ jobs:
           VITE_BASE: /
           VITE_SITE_URL: https://www.cimabecco.it
           SITE_URL: https://www.cimabecco.it
+          CB_CANONICAL_REGISTRY_QA: 'true'
           # Identico al deploy Pages; non memorizzare mai il token nel repository.
           VITE_MAPBOX_ACCESS_TOKEN: ${{ github.event_name == 'workflow_dispatch' && inputs.mapbox_qa && vars.CIMABECCO_MAPBOX_ACCESS_TOKEN || '' }}
         run: npm run build
 
       - name: Generate canonical registry seed from the built catalog (no deployment)
         run: node scripts/generate_canonical_registry_seed.mjs dist/data/atlas/editorial-catalog-v1.json /tmp/cb-canonical-registry
+      - name: Apply exact release registry twice to disposable PostgreSQL
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres <<'SQL'
+          create role anon nologin;
+          create role authenticated nologin;
+          create schema auth;
+          create table auth.users(id uuid primary key);
+          create function auth.uid() returns uuid language sql stable set search_path='' as $select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid;$;
+          grant usage on schema auth to anon,authenticated;
+          grant execute on function auth.uid() to anon,authenticated;
+          SQL
+          docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres < docs/sql/community_saved_items_v1.sql
+          docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres < docs/sql/canonical_favorites_candidate.sql
+          docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres < /tmp/cb-canonical-registry/seed.sql
+          checksum() { docker exec "$PG_CONTAINER" psql -At -U postgres -c "select md5(string_agg(kind||':'||atlas_id||'='||entity_id, ',' order by kind,atlas_id)) from public.cima_atlas_entities"; }
+          before="$(checksum)"
+          test -n "$before"
+          docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres < /tmp/cb-canonical-registry/seed.sql
+          test "$before" = "$(checksum)"
+          docker exec "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres -c "select kind,count(*) from public.cima_atlas_entities group by kind order by kind"
       - uses: actions/upload-artifact@v4
         with:
           name: canonical-registry-candidate

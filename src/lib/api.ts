@@ -602,11 +602,12 @@ export function recordRouteDownload(slug: string): void {
 
 /* ─── Saved items (account) ─────────────────────────────────────────────── */
 
-export type SavedKind = 'route' | 'place';
+export type SavedKind = 'route' | 'place' | 'entity';
 
 export interface SavedItems {
   routes: string[];
   places: string[];
+  entities?: string[];
 }
 
 /** Everything the signed-in account has saved. Throws when the table is unavailable. */
@@ -617,6 +618,7 @@ export async function fetchSaved(): Promise<SavedItems> {
   return {
     routes: rows.filter((row) => row.kind === 'route').map((row) => row.slug),
     places: rows.filter((row) => row.kind === 'place').map((row) => row.slug),
+    ...(import.meta.env.VITE_CANONICAL_FAVORITES_ENABLED==='true'?{entities:rows.filter(row=>row.kind==='entity').map(row=>row.slug)}:{}),
   };
 }
 

@@ -13,7 +13,7 @@ import { useSyncExternalStore } from 'react';
  */
 export type AccountView = 'routes' | 'stats' | 'saved';
 export type StatsTab = 'overview' | 'by-route';
-export type SavedTab = 'routes' | 'places';
+export type SavedTab = 'routes' | 'places' | 'entities';
 export type SettingsSection = 'profile' | 'account' | 'data';
 
 export const SETTINGS_SECTIONS: readonly SettingsSection[] = ['profile', 'account', 'data'];
@@ -25,7 +25,7 @@ export type AccountRoute =
 export const accountHref = {
   routes: '#account',
   stats: (tab: StatsTab = 'overview') => (tab === 'by-route' ? '#account/stats/routes' : '#account/stats'),
-  saved: (tab: SavedTab = 'routes') => (tab === 'places' ? '#account/saved/places' : '#account/saved'),
+  saved: (tab: SavedTab = 'routes') => (tab === 'places' ? '#account/saved/places' : tab==='entities'?'#account/saved/entities':'#account/saved'),
   settings: (section: SettingsSection = 'profile') => `#settings/${section}`,
 } as const;
 
@@ -44,7 +44,7 @@ export function parseAccountHash(hash: string): AccountRoute | null {
     page: 'account',
     view,
     statsTab: view === 'stats' && parts[2] === 'routes' ? 'by-route' : 'overview',
-    savedTab: view === 'saved' && parts[2] === 'places' ? 'places' : 'routes',
+    savedTab: view === 'saved' && parts[2] === 'places' ? 'places' : view==='saved'&&parts[2]==='entities'&&import.meta.env.VITE_CANONICAL_FAVORITES_ENABLED==='true'?'entities':'routes',
   };
 }
 

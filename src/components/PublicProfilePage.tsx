@@ -4,6 +4,7 @@ import { SUPABASE_CONFIGURED, supabase, fetchCommunityRoutes } from '../lib/api'
 import { loadRouteManifest } from '../lib/routeTiles';
 import { loadPublicFavoriteTitles } from '../lib/publicFavoriteTitles';
 import { ProfileCoverImage,PROFILE_COVER_ENABLED } from './ProfileCover';
+import {canonicalFavoritesEnabled,readPublicCanonicalFavorites,canonicalEntityHref,canonicalKindLabel} from '../lib/canonicalFavorites';
 import { routeLink } from '../lib/routes';
 import { useHash } from '../lib/accountRoute';
 import { SiteFooter, SiteHeader } from './SiteChrome';
@@ -108,6 +109,10 @@ function PublicProfileView({username}: {username: string | null}) {
             return {id:slug,name:'Percorso salvato '+(index+1),detail:'Scheda non disponibile'};
           });
         }
+      }
+      if(canonicalFavoritesEnabled()){
+        const entities=await readPublicCanonicalFavorites(data.user_id).catch(()=>[]);
+        saved.push(...entities.map(row=>({id:'entity:'+row.entity_id,name:row.display_name,href:canonicalEntityHref(row),detail:canonicalKindLabel(row.kind)})));
       }
       if (!active) return;
       setProfile({
