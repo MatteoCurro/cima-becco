@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { AtlasShell, IndexResultRow, IndexTemplate, OrganizationTemplate, V1Brand, V1Categories, V1FloatingNavigation } from '../cimabecco-v1';
 import { CloseIcon, ExternalLinkIcon, MapIcon } from './icons';
 import { useGymGalleryPresentation } from '../lib/gymGalleryPresentation';
+import { readGymIndexThumbs, selectGymIndexThumb } from '../lib/gymIndexThumbs';
 import { gymPhotoId, selectGymMedia, selectPresentedGymPhotos, type GymMedia, type GymPhotoPresentation } from '../lib/gymMedia.mjs';
 import './GymsPage.scss';
 import { AlpineAtlasMap, type NaturalMapPoint } from './AlpineAtlasMap';
@@ -56,6 +57,7 @@ const MONTH_LABELS = ['gennaio','febbraio','marzo','aprile','maggio','giugno','l
 
 const BASE = import.meta.env.BASE_URL;
 const INDEX = BASE + 'palestre/';
+const INDEX_THUMBS = import.meta.env.VITE_GYM_INDEX_THUMBS === 'true';
 const href = (gym: Gym) => INDEX + gym.slug + '/';
 const fold = (text: string) => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('it-IT').trim();
 const readSlug = () => {
@@ -66,8 +68,10 @@ const readSlug = () => {
 function mediaUrl(media: GymMedia) {
   return media.url.startsWith('/') ? BASE + media.url.slice(1) : media.url;
 }
-function mediaImage(media: GymMedia, alt: string) {
-  return <img src={mediaUrl(media)} alt={alt} loading="lazy" decoding="async" />;
+function GymIndexPhoto({ media, alt, derivative }: { media:GymMedia; alt:string; derivative:string|null }) {
+  const [failed,setFailed]=useState(false);
+  return <img src={derivative&&!failed ? BASE+derivative.slice(1) : mediaUrl(media)} alt={alt} loading="lazy" decoding="async"
+    onError={derivative&&!failed?()=>setFailed(true):undefined} />;
 }
 function mediaCredit(media: GymMedia) {
   return <>{media.caption && media.caption + ' · '}<a href={media.source} rel="noopener noreferrer">{media.author}</a> · <a href={media.licenseUrl} rel="noopener noreferrer">{media.license}</a>{media.changes && <small className="cbv1-gym-photo-change"> · {media.changes}</small>}</>;
@@ -175,6 +179,18 @@ export function GymsPage() {
   const [gyms, setGyms] = useState<Gym[] | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [slug, setSlug] = useState(readSlug);
+  const [indexThumbs,setIndexThumbs]=useState<ReadonlyMap<string,string>|undefined>();
+  useEffect(()=>{
+    if(!INDEX_THUMBS||slug)return;
+    const request=new AbortController();
+    const timer=window.setTimeout(()=>{request.abort();setIndexThumbs(new Map());},2500);
+    void fetch(BASE+'data/atlas/gym-index-thumbs-v1.json',{signal:request.signal})
+      .then(resp=>resp.ok?resp.json():null).then(data=>{
+        if(!request.signal.aborted)setIndexThumbs(readGymIndexThumbs(data));
+      }).catch(()=>{if(!request.signal.aborted)setIndexThumbs(new Map());})
+      .finally(()=>window.clearTimeout(timer));
+    return ()=>{window.clearTimeout(timer);request.abort();};
+  },[slug]);
   const [query, setQuery] = useState('');
   const [region, setRegion] = useState('');
   const [discipline, setDiscipline] = useState('');
@@ -240,6 +256,7 @@ export function GymsPage() {
       emptyMessage={loadError ? 'Impossibile caricare il catalogo. Riprova più tardi.' : gyms ? 'Nessuna palestra corrisponde ai filtri.' : 'Caricamento del catalogo…'}
       renderRow={gym => {
         const [photo] = (galleryPresentation.loading || galleryPresentation.unavailable) ? [] : selectPresentedGymPhotos(gym.media, gym.slug, galleryPresentation.rows.get(gym.id));
+        const photoPending=INDEX_THUMBS&&indexThumbs===undefined&&Boolean(photo);
         const metrics: {label:string;value:string}[]=[];
         if(gym.disciplines.length) metrics.push({ label:'Attività',value:gym.disciplines.map(x=>DISCIPLINES[x]).join(' · ') });
         if(gym.height) metrics.push({
@@ -249,9 +266,10 @@ export function GymsPage() {
         return <IndexResultRow href={href(gym)} title={gym.name}
         eyebrow={gym.city + ' · ' + gym.region} summary={gym.description} metrics={metrics}
         missingMediaLabel={gym.media.some(item=>item.kind==='photo')
-          ? galleryPresentation.loading ? 'Caricamento foto…' : galleryPresentation.unavailable ? 'Galleria non disponibile' : undefined
+          ? galleryPresentation.loading||photoPending ? 'Caricamento foto…' : galleryPresentation.unavailable ? 'Galleria non disponibile' : undefined
           : 'Nessuna foto pubblicata'}
-        media={photo && mediaImage(photo, gym.name)} mediaCaption={photo ? [photo.caption, photo.author,photo.license].filter(Boolean).join(' · ') : undefined}
+        media={photo&&!photoPending&&<GymIndexPhoto key={photo.url} media={photo} alt={gym.name}
+          derivative={selectGymIndexThumb(indexThumbs, photo.url, gym.slug)} />} mediaCaption={photo&&!photoPending ? [photo.caption, photo.author,photo.license].filter(Boolean).join(' · ') : undefined}
         highlighted={selectedGym?.slug === gym.slug} />; }}
     />
   </AtlasShell>;
