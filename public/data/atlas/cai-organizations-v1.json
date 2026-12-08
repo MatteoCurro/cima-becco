@@ -1,15 +1,15 @@
 {
   "schemaVersion": "cai-organizations-g1-g2-v1",
-  "generatedAt": "2026-12-07T20:50:44+00:00",
+  "generatedAt": "2026-12-08T11:21:00+00:00",
   "releaseChannel": "CAI_ORGANIZATIONS_G1_G2",
   "isPublished": true,
   "releaseAudit": {
     "scope": "verified_G1_noindex_plus_prior_G2",
     "publicationApproval": "national_533_G0_G1_independent_sources_v1",
     "sourceG0Count": 533,
-    "g1Noindex": 126,
+    "g1Noindex": 128,
     "g2Indexable": 38,
-    "g0HeldOutsidePublic": 369,
+    "g0HeldOutsidePublic": 367,
     "publishedOnlyVerifiedIdentity": true,
     "officeMapPointsApproved": 0,
     "existingG2ContentPreserved": true,
@@ -28775,6 +28775,260 @@
         "geo": null,
         "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9242002&tipo=sezione",
         "checkedAt": "2026-12-07T07:33:00+00:00",
+        "status": "corroborated_with_institutional_site"
+      },
+      "editorialStatus": "linked"
+    },
+    {
+      "id": "org:cai:sezione:9244005",
+      "organizationId": "org:cai:sezione:9244005",
+      "kind": "organization",
+      "subtype": "cai_section",
+      "name": "CASTROVILLARI",
+      "displayName": "CAI CASTROVILLARI",
+      "slug": "cai-sezione-9244005",
+      "sourceIds": {
+        "cai": {
+          "tipo": "sezione",
+          "codice": "9244005"
+        }
+      },
+      "source": {
+        "provider": "cai",
+        "sourceId": "cai:sezione:9244005",
+        "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9244005&tipo=sezione",
+        "evidenceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9244005",
+        "licence": null,
+        "retrievedAt": "2026-12-08T11:21:00+00:00",
+        "officialSiteUrl": "https://www.caicastrovillari.it/"
+      },
+      "headOffice": {
+        "officeType": "legal_office_reported",
+        "addressLines": [
+          "Via Cairoli 80",
+          "87012 Castrovillari (CS)"
+        ],
+        "geo": null,
+        "sourceId": "cai:sezione:9244005",
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9244005&tipo=sezione",
+        "checkedAt": "2026-12-08T11:21:00+00:00"
+      },
+      "contacts": [
+        {
+          "type": "email",
+          "value": "castrovillari@cai.it",
+          "sourceId": "cai:sezione:9244005",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9244005&tipo=sezione",
+          "checkedAt": "2026-12-08T11:21:00+00:00"
+        },
+        {
+          "type": "pec",
+          "value": "castrovillari@pec.cai.it",
+          "sourceId": "cai:sezione:9244005",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9244005&tipo=sezione",
+          "checkedAt": "2026-12-08T11:21:00+00:00"
+        }
+      ],
+      "websites": [
+        {
+          "url": "https://www.caicastrovillari.it/",
+          "sourceId": "cai:sezione:9244005",
+          "sourceUrl": "https://www.caicastrovillari.it/",
+          "checkedAt": "2026-12-08T11:21:00+00:00"
+        }
+      ],
+      "facts": {
+        "regionalNameReported": {
+          "value": "Calabria",
+          "unit": null,
+          "sourceId": "cai:sezione:9244005",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9244005&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-12-08T11:21:00+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        }
+      },
+      "quality": {
+        "gate": "G1",
+        "identityVerified": true,
+        "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
+        "headOfficeVerified": true,
+        "seoIndexable": false,
+        "publishable": true,
+        "reviewRequired": false
+      },
+      "description": null,
+      "media": [],
+      "relations": [],
+      "boardLinks": [],
+      "aliases": [],
+      "slugAliases": [],
+      "physicalOffices": [],
+      "affiliatedOrganizations": [],
+      "ownedFacilities": [],
+      "operatedFacilities": [],
+      "managedTrails": [],
+      "activities": [],
+      "courses": [],
+      "events": [],
+      "institutionalMedia": [],
+      "textSources": [],
+      "factsAlternatives": [],
+      "boardItems": [],
+      "courseListings": [],
+      "mediaReview": [],
+      "relationsReview": [],
+      "boardReview": [],
+      "parentOrganizationId": null,
+      "regionalGroupId": null,
+      "history": null,
+      "verifiedHomepage": {
+        "url": "https://www.caicastrovillari.it/",
+        "checkedAt": "2026-12-08T11:21:00+00:00"
+      },
+      "identityEvidence": {
+        "sourceCodeFrom": "current_CAI_public_directory",
+        "directorySourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9244005",
+        "verifiedAgainstCurrentKeyedApiAt": "2026-12-08T11:21:00+00:00",
+        "crosscheck": "same_CAI_code+same_subtype+exact_name",
+        "localOfficeSourceUrl": "https://organizzazione.cai.it/gr-calabria/sezioni-e-sottosezioni/",
+        "localOfficeCorroborationUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9244005&tipo=sezione",
+        "localOfficeCheckedAt": "2026-12-08T11:21:00+00:00"
+      },
+      "directoryOfficeObservation": {
+        "addressReported": "Via Cairoli 80",
+        "geo": null,
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9244005&tipo=sezione",
+        "checkedAt": "2026-12-08T11:21:00+00:00",
+        "status": "corroborated_with_institutional_site"
+      },
+      "editorialStatus": "linked"
+    },
+    {
+      "id": "org:cai:sezione:9244001",
+      "organizationId": "org:cai:sezione:9244001",
+      "kind": "organization",
+      "subtype": "cai_section",
+      "name": "REGGIO CALABRIA",
+      "displayName": "CAI REGGIO CALABRIA",
+      "slug": "cai-sezione-9244001",
+      "sourceIds": {
+        "cai": {
+          "tipo": "sezione",
+          "codice": "9244001"
+        }
+      },
+      "source": {
+        "provider": "cai",
+        "sourceId": "cai:sezione:9244001",
+        "url": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9244001&tipo=sezione",
+        "evidenceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9244001",
+        "licence": null,
+        "retrievedAt": "2026-12-08T11:21:00+00:00",
+        "officialSiteUrl": "https://organizzazione.cai.it/sez-reggio-calabria/"
+      },
+      "headOffice": {
+        "officeType": "legal_office_reported",
+        "addressLines": [
+          "Via Sbarre Superiori 61/C",
+          "89132 Reggio Calabria (RC)"
+        ],
+        "geo": null,
+        "sourceId": "cai:sezione:9244001",
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9244001&tipo=sezione",
+        "checkedAt": "2026-12-08T11:21:00+00:00"
+      },
+      "contacts": [
+        {
+          "type": "email",
+          "value": "info@caireggio.it",
+          "sourceId": "cai:sezione:9244001",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9244001&tipo=sezione",
+          "checkedAt": "2026-12-08T11:21:00+00:00"
+        },
+        {
+          "type": "pec",
+          "value": "reggiocalabria@pec.cai.it",
+          "sourceId": "cai:sezione:9244001",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9244001&tipo=sezione",
+          "checkedAt": "2026-12-08T11:21:00+00:00"
+        }
+      ],
+      "websites": [
+        {
+          "url": "https://organizzazione.cai.it/sez-reggio-calabria/",
+          "sourceId": "cai:sezione:9244001",
+          "sourceUrl": "https://organizzazione.cai.it/sez-reggio-calabria/",
+          "checkedAt": "2026-12-08T11:21:00+00:00"
+        }
+      ],
+      "facts": {
+        "regionalNameReported": {
+          "value": "Calabria",
+          "unit": null,
+          "sourceId": "cai:sezione:9244001",
+          "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9244001&tipo=sezione",
+          "licence": null,
+          "retrievedAt": "2026-12-08T11:21:00+00:00",
+          "sourceUpdatedAt": null,
+          "method": "reported",
+          "confidence": "official_record_unreconciled"
+        }
+      },
+      "quality": {
+        "gate": "G1",
+        "identityVerified": true,
+        "sourceIdentityVerifiedBy": "CAI_keyed_API+official_section_site",
+        "headOfficeVerified": true,
+        "seoIndexable": false,
+        "publishable": true,
+        "reviewRequired": false
+      },
+      "description": null,
+      "media": [],
+      "relations": [],
+      "boardLinks": [],
+      "aliases": [],
+      "slugAliases": [],
+      "physicalOffices": [],
+      "affiliatedOrganizations": [],
+      "ownedFacilities": [],
+      "operatedFacilities": [],
+      "managedTrails": [],
+      "activities": [],
+      "courses": [],
+      "events": [],
+      "institutionalMedia": [],
+      "textSources": [],
+      "factsAlternatives": [],
+      "boardItems": [],
+      "courseListings": [],
+      "mediaReview": [],
+      "relationsReview": [],
+      "boardReview": [],
+      "parentOrganizationId": null,
+      "regionalGroupId": null,
+      "history": null,
+      "verifiedHomepage": {
+        "url": "https://organizzazione.cai.it/sez-reggio-calabria/",
+        "checkedAt": "2026-12-08T11:21:00+00:00"
+      },
+      "identityEvidence": {
+        "sourceCodeFrom": "current_CAI_public_directory",
+        "directorySourceUrl": "https://www.cai.it/sezioni-territoriali/sezioni-e-sottosezioni/sezione?codice=9244001",
+        "verifiedAgainstCurrentKeyedApiAt": "2026-12-08T11:21:00+00:00",
+        "crosscheck": "same_CAI_code+same_subtype+exact_name",
+        "localOfficeSourceUrl": "https://organizzazione.cai.it/sez-reggio-calabria/",
+        "localOfficeCorroborationUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9244001&tipo=sezione",
+        "localOfficeCheckedAt": "2026-12-08T11:21:00+00:00"
+      },
+      "directoryOfficeObservation": {
+        "addressReported": "Via Sbarre Superiori 61/C",
+        "geo": null,
+        "sourceUrl": "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9244001&tipo=sezione",
+        "checkedAt": "2026-12-08T11:21:00+00:00",
         "status": "corroborated_with_institutional_site"
       },
       "editorialStatus": "linked"
