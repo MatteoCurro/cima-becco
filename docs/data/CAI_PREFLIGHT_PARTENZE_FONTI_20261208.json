@@ -133,7 +133,7 @@
       "maxGapM": 54.3,
       "explicitFootOrAccessRestriction": [],
       "manifestIdCollision": false,
-      "editorialDisposition": "additionalCandidateDedupPending",
+      "editorialDisposition": "holdDirectionOfSourceMetrics",
       "proposedTitle": "Fara San Martino – Monte Amaro · H1",
       "proposedStartNode": 533597806,
       "corroboratingSource": "https://www.parcomajella.it/h1-dalle-sorgenti-del-fiume-verde-a-monte-amaro.htm",
@@ -168,7 +168,7 @@
       "maxGapM": 166.9,
       "explicitFootOrAccessRestriction": [],
       "manifestIdCollision": false,
-      "editorialDisposition": "additionalCandidateDedupPending",
+      "editorialDisposition": "metadataReadyAfterFocusedDedup",
       "proposedTitle": "Piazzale Magnola – Rifugio Tavoloni · 9C",
       "proposedStartNode": 2137962241,
       "corroboratingSource": "https://www.parcosirentevelino.it/rete-sentieristica.php",
@@ -412,7 +412,7 @@
       "caiEdges": 330,
       "osmEdges": 330,
       "distanceM": 5977,
-      "maxGapM": 127.0,
+      "maxGapM": 127,
       "explicitFootOrAccessRestriction": [],
       "manifestIdCollision": false,
       "editorialDisposition": "holdUncorroboratedAccess",
@@ -459,5 +459,42 @@
     14753221
   ],
   "alreadyInNamedDraft": 397,
-  "nextNamedDraftCandidateCount": 399
+  "nextNamedDraftCandidateCount": 399,
+  "finalCandidateCount": 400,
+  "dedupSupplement": {
+    "liveFiles": [
+      "routes-tiles/it_41_14_900.json",
+      "routes-tiles/it_42_13_850.json",
+      "routes-tiles/it_42_13_900.json",
+      "routes-tiles/it_42_13_901.json",
+      "routes-tiles/it_42_13_902.json",
+      "routes-tiles/it_42_14_900.json"
+    ],
+    "liveRoutes": 272,
+    "previousCandidates": 451,
+    "rows": [
+      {
+        "id": 9857015,
+        "coordCount": 247,
+        "distance": 5089,
+        "maxGapM": 166.9,
+        "sourceDistance": 5.1,
+        "sourceStartAlt": 1386,
+        "sourceEndAlt": 1467,
+        "sourceParts": 3,
+        "endpointPairs": []
+      },
+      {
+        "id": 9812312,
+        "coordCount": 935,
+        "distance": 12715,
+        "maxGapM": 54.3,
+        "sourceDistance": 12.7,
+        "sourceStartAlt": 2741,
+        "sourceEndAlt": 473,
+        "sourceParts": 6,
+        "endpointPairs": []
+      }
+    ]
+  }
 }
