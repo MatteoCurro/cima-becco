@@ -157,6 +157,8 @@ def main():
             return [target(next(iter(matches)),'name_only_review')]
         return []
     matches={i:match(i) for i,e in entities.items() if e['kind'] in ('peak','waypoint')}
+    from alpinism_media_v8 import enrich
+    birth_labels,media_report=enrich(cat,matches,ids,entities,idx,out,args.registry,route_assoc,norm,point,distance,load,save)
     # Nearby towns are geographical context only, not municipality membership.
     towns=[r for r in cat.values() if r['kind']=='municipality' and r['href'] and r['qualityGate']=='G2']
     town_grid=defaultdict(list)
@@ -327,7 +329,7 @@ def main():
         ready=bool(r['status']=='priority_editorial_preview' and len(bio.strip())>=180 and p.get('biographySources') and hist and (ranked or via))
         illustrated=bool(ready and image and sum(bool(x['image']) for x in ranked)>=2 and peers and any(e.get('date') for e in hist) and rr)
         birth=next((x for x in rr if x.get('type')=='born_in' and x.get('target',{}).get('name')),None)
-        item={**r,'points':pp,'context':ctx,'image':image,'catalogReady':ready,'showcaseReady':illustrated,'score':(30 if illustrated else 0)+(12 if ready else 0)+(8 if image else 0)+min(len(hist),12)+min(len(ranked)*2,10)+(3 if birth else 0),'descriptionSummary':(p.get('description') or bio)[:280],'birthPlace':birth.get('target') if birth else None,'mountainCount':len(ranked),'routeCount':len(via),'relatedPersonCount':len(peers)}
+        item={**r,'points':pp,'context':ctx,'image':image,'catalogReady':ready,'showcaseReady':illustrated,'score':(30 if illustrated else 0)+(12 if ready else 0)+(8 if image else 0)+min(len(hist),12)+min(len(ranked)*2,10)+(3 if birth else 0),'descriptionSummary':(p.get('description') or bio)[:280],'birthPlace':birth.get('target') if birth else birth_labels.get(i),'mountainCount':len(ranked),'routeCount':len(via),'relatedPersonCount':len(peers)}
         persons.append(item)
         save(out/r['file'],{**p,**item,'events':hist,'atlasRelations':rr,'activityPlaces':ranked,'featuredRoutes':via,'associatedPeople':peers,'documentaryPhotos':photos[i]})
         counts['people_images']+=int(bool(image));counts['people_territorial']+=int(bool(pp))
@@ -336,7 +338,7 @@ def main():
         counts['people_with_associated_people']+=int(bool(peers));counts['people_with_birthplace_link']+=int(bool(birth))
         counts['people_with_two_illustrated_mountains']+=int(sum(bool(x['image']) for x in ranked)>=2)
     # Preserve all archive IDs; hide incomplete records by default, direct links still work.
-    result={**idx,'schemaVersion':'7-preview','people':persons,'events':list(events.values()),'routes':list(routes.values())}
+    result={**idx,'schemaVersion':'8-preview','people':persons,'events':list(events.values()),'routes':list(routes.values())}
     save(out/'index.json',result)
     assert all(len(result[k])==len(idx[k]) and {x['id'] for x in result[k]}=={x['id'] for x in idx[k]} for k in ('people','events','routes'))
     # Reverse crosswalk is a private review artefact, not published relationship
@@ -352,6 +354,7 @@ def main():
     report={'sourceArtifact':16172844902,'catalogEntities':len(cat),'peakWaypointMatches':sum(bool(x) for x in matches.values()),'coverage':dict(counts),'coordinateAudit':dict(coordinate_audit),'reverseAtlasTargets':len(reverse),'reverseAtlasCandidateEdges':sum(map(len,reverse.values())),'photoReview':dict(photo_counts),'allIdsPreserved':True,'publicationAllowed':0}
     assert coordinate_audit['route_c2c_facts']>0
     assert coordinate_audit['route_v6_in_bounds']>coordinate_audit['route_v5_in_bounds'], 'Known C2C archive coordinate convention did not improve geographic coverage'
+    report['mediaEnrichment']=media_report['coverage']
     report['editorialGate']={'state':'HOLD','showcaseProfiles':[{'id':p['id'],'name':p['name']} for p in persons if p['showcaseReady']],'reason':'Preview only; verify photo subjects, biography rights, historical attribution, actual mountain cards and visual review before publication.'}
     save(args.registry/'editorial-report.json',report);print(json.dumps(report,indent=2,ensure_ascii=False),flush=True)
 if __name__=='__main__':main()

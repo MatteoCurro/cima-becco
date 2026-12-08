@@ -13,7 +13,7 @@ type Photo={url:string;sourceUrl:string;author:string;licence:string;kind:string
 type Metric={label:string;value:string};
 type SourceDescription={text:string;language:string;summary?:string;gear?:string;remarks?:string;sourceUrl?:string;licence?:string;version?:number|string;localeVersion?:number|string};
 type Base={showcaseReady?:boolean;image?:Photo|null;context?:string;catalogReady?:boolean;score?:number;metrics?:Metric[];descriptionSummary?:string;descriptionLanguage?:string;id:string;name:string;file?:string;points:Point[];aliases?:string[];status?:string;eventCount?:number;hasBiography?:boolean};
-type AtlasTarget={id?:string;name?:string|null;kind?:string|null;href?:string|null;point?:{lat:number;lng:number}};
+type AtlasTarget={id?:string;name?:string|null;kind?:string|null;href?:string|null;point?:{lat:number;lng:number};external?:boolean;sourceUrl?:string};
 type FeaturedEvent=Pick<Historic,'id'|'name'|'type'|'date'|'status'>;
 type MountainCard={point:Point;count:number;href?:string|null;image?:Photo|null;events?:FeaturedEvent[]};
 type FeaturedRoute={id:string;name:string;context?:string;image?:Photo|null;metrics?:Metric[];descriptionSummary?:string;events?:FeaturedEvent[]};
@@ -72,7 +72,7 @@ function Detail({category,item,index}:{category:Category;item:Item;index:Index})
   let summary:ReactNode;let eyebrow='ARCHIVIO STORICO · ANTEPRIMA';let metrics:ReactNode;
   if(category==='alpinisti'){
     const p=item as Person;eyebrow=['ALPINISTI',life(p)].filter(Boolean).join(' · ');
-    summary=<>{p.birthPlace?.name&&<p>{p.birthPlace.href?<a href={p.birthPlace.href}>{p.birthPlace.name}</a>:p.birthPlace.name} · luogo di nascita da confermare</p>}{p.description&&<p>{p.description}</p>}</>;
+    summary=<>{p.birthPlace?.name&&<p>{p.birthPlace.href?<a href={p.birthPlace.href}>{p.birthPlace.name}</a>:p.birthPlace.name} · luogo di nascita {p.birthPlace.external?'secondo Wikidata':'da confermare'}{p.birthPlace.external?' · non ancora collegato all’Atlante':''}</p>}{p.description&&<p>{p.description}</p>}</>;
     metrics=<DetailMetrics items={[{label:'Eventi nelle fonti',value:p.events?.length||0},{label:'Montagne collegate',value:p.mountainCount||0},{label:'Vie collegate',value:p.routeCount||0},{label:'Persone correlate',value:p.relatedPersonCount||0}].filter(x=>x.value>0)}/>;
     if(p.biography)sections.push({id:'biografia',title:'Biografia',content:<>{p.biography.split(/\n+/).filter(Boolean).map((text,i)=><p key={i}>{text}</p>)}<details><summary>Fonti biografiche</summary><Sources refs={p.biographySources||[]}/></details></>});
     if(p.activityPlaces?.length)sections.push({id:'territori',title:'Le montagne delle sue imprese',content:<><p>Montagne associate agli eventi nelle fonti; corrispondenze territoriali in revisione.</p><MoreCards items={p.activityPlaces.map(x=><EditorialCard key={x.point.id} name={x.point.name} link={x.href} photo={x.image}><p>{x.count} attestazioni</p>{x.events?.slice(0,3).map(e=><p key={e.id}><a href={href('prime-ascensioni',e.id)}>{e.date||'Data da verificare'} · {labels[e.type]||'Evento storico'}</a></p>)}</EditorialCard>)}/></>});
