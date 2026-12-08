@@ -1,0 +1,1017 @@
+{
+  "checkedAt": "2026-12-08T19:22:30Z",
+  "candidateOnlyCount": 334,
+  "currentMin": 400,
+  "manifestSHA256": "d046fa92b8f26adbb4ada90ea91d1277f0276ed8da10ce6229a91ed87f02cc84",
+  "publishedCount": 20270,
+  "publish": false,
+  "accessProofs": [
+    {
+      "osmId": 9857528,
+      "relationVersion": 6,
+      "caiId": 21115,
+      "startNode": 256387748,
+      "startWay": 708873462,
+      "connectedRoad": 1423621782,
+      "connectedRoadRef": "SR5 bis Vestina Sarentina",
+      "endNode": 2676817268,
+      "endNodeIsMonteOcre": true,
+      "caiTrackEndpointDiffM": [
+        5.28,
+        0.4
+      ],
+      "parkTrackEndpointDiffM": [
+        9.39,
+        201.28
+      ],
+      "municipalReference": "https://comune.ocre.aq.it/luoghi/2895582/rete-sentieristica",
+      "municipalGpxMinDistanceM": 0.02,
+      "osmReadApi": "https://api.openstreetmap.org/api/0.6/relation/9857528/full",
+      "sha256": "1d5be115df6e85e1539e9e5b83d2ce66f079ba04555000d955dddbe7855b2cf6",
+      "disposition": "road connection confirmed; CAI alignment confirmed; proposed title R9B · Dalla SR 5 bis al Monte Ocre via Acquazzese; park status not transferred beyond their track; reserve, not packaged"
+    },
+    {
+      "osmId": 14745265,
+      "relationVersion": 11,
+      "caiId": 10998,
+      "startNode": 1711480391,
+      "startWay": 1111529977,
+      "connectedRoad": 932426462,
+      "connectedRoadRef": "Strada Provinciale 47",
+      "endNode": 10137726749,
+      "peakNode": 26863873,
+      "peakDistanceM": 16.23,
+      "caiSupplement": "https://www.caiascoli.it/wp-content/uploads/2023/10/2023.10.21_22PadulaRelazione.pdf#page=4",
+      "parkSupplement": "https://www.gransassolagapark.it/albOnline/2015/PNGSLdocumento30809-allegato4.pdf",
+      "osmReadApi": "https://api.openstreetmap.org/api/0.6/relation/14745265/full",
+      "sha256": "ef1f359a0a9f749b65f4622b0e050aeaefc3b02e5b9a908ba4a670cd572a38bc",
+      "disposition": "road connection confirmed; suggested title 341 · Da Padula verso il Monte Gorzano via La Fiumata; no invented summit connector or claim of current opening; reserve, not packaged"
+    }
+  ],
+  "additionalGeometryReview": {
+    "counts": {
+      "distance_gap": 2,
+      "source_edge_mismatch": 28,
+      "exact_topology": 10,
+      "unsigned_or_missing_official_ref": 2
+    },
+    "rows": [
+      {
+        "osm": 10057704,
+        "caiId": 13088,
+        "region": "10",
+        "sda": 4,
+        "caiRef": "811C",
+        "start": "Piano Dell'Arato",
+        "end": "Piano Dell'Arato",
+        "topology": "distance_gap",
+        "proof": {
+          "lengthM": 646,
+          "maxEdgeM": 57.2
+        },
+        "cache": null,
+        "reportedKm": 4.3
+      },
+      {
+        "osm": 12675318,
+        "caiId": 17303,
+        "region": "13",
+        "sda": 4,
+        "caiRef": "339",
+        "start": "Bivio SP 22",
+        "end": "Calaro",
+        "topology": "source_edge_mismatch",
+        "proof": {
+          "officialEdges": 179,
+          "osmEdges": 181,
+          "commonEdges": 175,
+          "maxOfficialVertexToOSMSegmentM": 0.87,
+          "maxOSMVertexToOfficialSegmentM": 0.92,
+          "startNode": 892488657,
+          "start": [
+            16.5673553,
+            39.1287826
+          ],
+          "endNode": 4790565499,
+          "end": [
+            16.571259,
+            39.0861531
+          ]
+        },
+        "cache": "sud-exact.jsonl.gz",
+        "reportedKm": 6.4
+      },
+      {
+        "osm": 12680078,
+        "caiId": 4146,
+        "region": "13",
+        "sda": 4,
+        "caiRef": "304",
+        "start": "Villaggio Buturo",
+        "end": "Caporosa",
+        "topology": "source_edge_mismatch",
+        "proof": {
+          "officialEdges": 1148,
+          "osmEdges": 1162,
+          "commonEdges": 1074
+        },
+        "cache": "sud-exact.jsonl.gz",
+        "reportedKm": 28.1
+      },
+      {
+        "osm": 12675345,
+        "caiId": 21527,
+        "region": "13",
+        "sda": 4,
+        "caiRef": "315",
+        "start": "Scutello",
+        "end": "Maru",
+        "topology": "source_edge_mismatch",
+        "proof": {
+          "officialEdges": 201,
+          "osmEdges": 199,
+          "commonEdges": 178
+        },
+        "cache": "sud-exact.jsonl.gz",
+        "reportedKm": 4.1
+      },
+      {
+        "osm": 12591237,
+        "caiId": 9548,
+        "region": "13",
+        "sda": 4,
+        "caiRef": "103",
+        "start": "Serro Schiavo",
+        "end": "San Luca",
+        "topology": "source_edge_mismatch",
+        "proof": {
+          "officialEdges": 2023,
+          "osmEdges": 2040,
+          "commonEdges": 1977,
+          "maxOfficialVertexToOSMSegmentM": 56.79,
+          "maxOSMVertexToOfficialSegmentM": 57.95,
+          "startNode": 1773351205,
+          "start": [
+            16.0006768,
+            38.2134112
+          ],
+          "endNode": 1771848891,
+          "end": [
+            15.9031652,
+            38.1557884
+          ]
+        },
+        "cache": "sud-exact.jsonl.gz",
+        "reportedKm": 39.1
+      },
+      {
+        "osm": 12680150,
+        "caiId": 4356,
+        "region": "13",
+        "sda": 4,
+        "caiRef": "313E",
+        "start": "Fosso del Baraccone",
+        "end": "Fosso del Baraccone",
+        "topology": "source_edge_mismatch",
+        "proof": {
+          "officialEdges": 74,
+          "osmEdges": 78,
+          "commonEdges": 39
+        },
+        "cache": "sud-exact.jsonl.gz",
+        "reportedKm": 1.7
+      },
+      {
+        "osm": 12697414,
+        "caiId": 21525,
+        "region": "13",
+        "sda": 4,
+        "caiRef": "401",
+        "start": "Caporosa",
+        "end": "Lorica",
+        "topology": "source_edge_mismatch",
+        "proof": {
+          "officialEdges": 603,
+          "osmEdges": 603,
+          "commonEdges": 587,
+          "maxOfficialVertexToOSMSegmentM": 13.39,
+          "maxOSMVertexToOfficialSegmentM": 7.75,
+          "startNode": 6238751156,
+          "start": [
+            16.5296715,
+            39.2471688
+          ],
+          "endNode": 1821735867,
+          "end": [
+            16.5592732,
+            39.1981679
+          ]
+        },
+        "cache": "sud-exact.jsonl.gz",
+        "reportedKm": 15.9
+      },
+      {
+        "osm": 12697347,
+        "caiId": 21553,
+        "region": "13",
+        "sda": 4,
+        "caiRef": "417",
+        "start": "Incrocio sentiero 416A",
+        "end": "Passaturo del Melillo",
+        "topology": "source_edge_mismatch",
+        "proof": {
+          "officialEdges": 230,
+          "osmEdges": 231,
+          "commonEdges": 229,
+          "maxOfficialVertexToOSMSegmentM": 0,
+          "maxOSMVertexToOfficialSegmentM": 0.58,
+          "startNode": 8719761095,
+          "start": [
+            16.4876188,
+            39.2081464
+          ],
+          "endNode": 1806140653,
+          "end": [
+            16.5471032,
+            39.2259366
+          ]
+        },
+        "cache": "sud-exact.jsonl.gz",
+        "reportedKm": 8.1
+      },
+      {
+        "osm": 12697460,
+        "caiId": 21551,
+        "region": "13",
+        "sda": 4,
+        "caiRef": "413",
+        "start": "Serra le Differenze",
+        "end": "Timpone Grillo",
+        "topology": "source_edge_mismatch",
+        "proof": {
+          "officialEdges": 309,
+          "osmEdges": 310,
+          "commonEdges": 306,
+          "maxOfficialVertexToOSMSegmentM": 4.08,
+          "maxOSMVertexToOfficialSegmentM": 4.39,
+          "startNode": 8719810766,
+          "start": [
+            16.6173738,
+            39.318728
+          ],
+          "endNode": 1805452840,
+          "end": [
+            16.5579919,
+            39.3230474
+          ]
+        },
+        "cache": "sud-exact.jsonl.gz",
+        "reportedKm": 6.8
+      },
+      {
+        "osm": 12613540,
+        "caiId": 21614,
+        "region": "13",
+        "sda": 4,
+        "caiRef": "734C",
+        "start": "Piano della Salute",
+        "end": "Fontana Speranza",
+        "topology": "source_edge_mismatch",
+        "proof": {
+          "officialEdges": 285,
+          "osmEdges": 285,
+          "commonEdges": 283,
+          "maxOfficialVertexToOSMSegmentM": 8.69,
+          "maxOSMVertexToOfficialSegmentM": 6.68,
+          "startNode": 2012819027,
+          "start": [
+            16.2268071,
+            38.5262491
+          ],
+          "endNode": 7740103772,
+          "end": [
+            16.2490507,
+            38.5175475
+          ]
+        },
+        "cache": "sud-exact.jsonl.gz",
+        "reportedKm": 3.9
+      },
+      {
+        "osm": 12697441,
+        "caiId": 21536,
+        "region": "13",
+        "sda": 4,
+        "caiRef": "411",
+        "start": "Serra Ripollata",
+        "end": "alle Picate (SP 207)",
+        "topology": "source_edge_mismatch",
+        "proof": {
+          "officialEdges": 497,
+          "osmEdges": 490,
+          "commonEdges": 476,
+          "maxOfficialVertexToOSMSegmentM": 15.2,
+          "maxOSMVertexToOfficialSegmentM": 13.45,
+          "startNode": 1806176106,
+          "start": [
+            16.6228806,
+            39.332525
+          ],
+          "endNode": 3215556853,
+          "end": [
+            16.5892092,
+            39.361877
+          ]
+        },
+        "cache": "sud-exact.jsonl.gz",
+        "reportedKm": 5.3
+      },
+      {
+        "osm": 14099643,
+        "caiId": 837,
+        "region": "14",
+        "sda": 4,
+        "caiRef": "103",
+        "start": "Lago di Vico sentiero 120D",
+        "end": "La Botte - Vetralla",
+        "topology": "source_edge_mismatch",
+        "proof": {
+          "officialEdges": 381,
+          "osmEdges": 343,
+          "commonEdges": 311
+        },
+        "cache": "centro-exact.jsonl.gz",
+        "reportedKm": 10.4
+      },
+      {
+        "osm": 12117393,
+        "caiId": 3578,
+        "region": "14",
+        "sda": 4,
+        "caiRef": "494C",
+        "start": "Colle Mazzolino",
+        "end": "Colle Mazzolino",
+        "topology": "source_edge_mismatch",
+        "proof": {
+          "officialEdges": 61,
+          "osmEdges": 68,
+          "commonEdges": 43
+        },
+        "cache": "centro-exact.jsonl.gz",
+        "reportedKm": 1.5
+      },
+      {
+        "osm": 12237921,
+        "caiId": 21777,
+        "region": "14",
+        "sda": 4,
+        "caiRef": "439A",
+        "start": "Bivio sentiero 439",
+        "end": "Bivio sentiero 438",
+        "topology": "exact_topology",
+        "proof": {
+          "nodes": 27,
+          "lengthM": 1094,
+          "maxEdgeM": 116.4,
+          "startNode": 1757229477,
+          "start": [
+            12.6635588,
+            42.0464493
+          ],
+          "endNode": 1757229488,
+          "end": [
+            12.6585946,
+            42.0487831
+          ],
+          "relationVersion": 3
+        },
+        "cache": "centro-exact.jsonl.gz",
+        "reportedKm": 1.1
+      },
+      {
+        "osm": 11783850,
+        "caiId": 5965,
+        "region": "14",
+        "sda": 4,
+        "caiRef": "198",
+        "start": "ORTE",
+        "end": "PERCORSO 103 ORTE SCALO",
+        "topology": "source_edge_mismatch",
+        "proof": {
+          "officialEdges": 274,
+          "osmEdges": 275,
+          "commonEdges": 270,
+          "maxOfficialVertexToOSMSegmentM": 31.32,
+          "maxOSMVertexToOfficialSegmentM": 2.59,
+          "startNode": 2094943737,
+          "start": [
+            12.4022449,
+            42.4394478
+          ],
+          "endNode": 2533389717,
+          "end": [
+            12.3800617,
+            42.4604187
+          ]
+        },
+        "cache": "centro-exact.jsonl.gz",
+        "reportedKm": 5.9
+      },
+      {
+        "osm": 15968882,
+        "caiId": 9806,
+        "region": "18",
+        "sda": 4,
+        "caiRef": "225",
+        "start": "San Lorenzo",
+        "end": "Mare a Costarainera - Piani Paorelli",
+        "topology": "distance_gap",
+        "proof": {
+          "lengthM": 5171,
+          "maxEdgeM": 117.8
+        },
+        "cache": null,
+        "reportedKm": 4.4
+      },
+      {
+        "osm": 15968752,
+        "caiId": 12224,
+        "region": "18",
+        "sda": 4,
+        "caiRef": "230V",
+        "start": "bivio sentiero 230",
+        "end": "Barbarasa",
+        "topology": "source_edge_mismatch",
+        "proof": {
+          "officialEdges": 185,
+          "osmEdges": 190,
+          "commonEdges": 179
+        },
+        "cache": null,
+        "reportedKm": 1.9
+      },
+      {
+        "osm": 19995944,
+        "caiId": 30578,
+        "region": "20",
+        "sda": 4,
+        "caiRef": "689P",
+        "start": "Rifugio Menaggio",
+        "end": "Monte Grona",
+        "topology": "source_edge_mismatch",
+        "proof": {
+          "officialEdges": 215,
+          "osmEdges": 214,
+          "commonEdges": 200
+        },
+        "cache": null,
+        "reportedKm": 1.5
+      },
+      {
+        "osm": 17913385,
+        "caiId": 4133,
+        "region": "22",
+        "sda": 4,
+        "caiRef": "664",
+        "start": "Fardella",
+        "end": "Chiaromonte",
+        "topology": "source_edge_mismatch",
+        "proof": {
+          "officialEdges": 211,
+          "osmEdges": 210,
+          "commonEdges": 204,
+          "maxOfficialVertexToOSMSegmentM": 4.78,
+          "maxOSMVertexToOfficialSegmentM": 4.37,
+          "startNode": 9452149775,
+          "start": [
+            16.1690356,
+            40.114016
+          ],
+          "endNode": 3902661027,
+          "end": [
+            16.2138725,
+            40.1229782
+          ]
+        },
+        "cache": "sud-exact.jsonl.gz",
+        "reportedKm": 4.3
+      },
+      {
+        "osm": 11373828,
+        "caiId": 17336,
+        "region": "22",
+        "sda": 4,
+        "caiRef": "SI",
+        "start": "Madonna del Pollino",
+        "end": "San Severino Lucano",
+        "topology": "source_edge_mismatch",
+        "proof": {
+          "officialEdges": 1098,
+          "osmEdges": 1098,
+          "commonEdges": 1096,
+          "maxOfficialVertexToOSMSegmentM": 0.63,
+          "maxOSMVertexToOfficialSegmentM": 2.72,
+          "startNode": 471513966,
+          "start": [
+            16.1781444,
+            39.9496217
+          ],
+          "endNode": 7286445827,
+          "end": [
+            16.1371336,
+            40.0215623
+          ]
+        },
+        "cache": "sud-exact.jsonl.gz",
+        "reportedKm": 20.2
+      },
+      {
+        "osm": 13123919,
+        "caiId": 9201,
+        "region": "24",
+        "sda": 4,
+        "caiRef": "176",
+        "start": "Taormina Stazione FF.SS.",
+        "end": "Gallodoro",
+        "topology": "source_edge_mismatch",
+        "proof": {
+          "officialEdges": 1257,
+          "osmEdges": 1281,
+          "commonEdges": 1212
+        },
+        "cache": "isole-exact-fast.jsonl.gz",
+        "reportedKm": 14.1
+      },
+      {
+        "osm": 15526844,
+        "caiId": 16047,
+        "region": "24",
+        "sda": null,
+        "caiRef": null,
+        "start": "Milianni",
+        "end": "Area Attrezzata San Felice",
+        "topology": "unsigned_or_missing_official_ref",
+        "cache": "isole-exact-fast.jsonl.gz",
+        "reportedKm": 2.7
+      },
+      {
+        "osm": 15527011,
+        "caiId": 16048,
+        "region": "24",
+        "sda": null,
+        "caiRef": null,
+        "start": "Milianni",
+        "end": "Area Attrezzata San Felice",
+        "topology": "unsigned_or_missing_official_ref",
+        "cache": "isole-exact-fast.jsonl.gz",
+        "reportedKm": 4
+      },
+      {
+        "osm": 14737023,
+        "caiId": 11388,
+        "region": "24",
+        "sda": 4,
+        "caiRef": "685D",
+        "start": "Contrada Cisternola",
+        "end": "Portella Anzini",
+        "topology": "source_edge_mismatch",
+        "proof": {
+          "officialEdges": 159,
+          "osmEdges": 155,
+          "commonEdges": 146
+        },
+        "cache": "isole-exact-fast.jsonl.gz",
+        "reportedKm": 1.8
+      },
+      {
+        "osm": 15053823,
+        "caiId": 14819,
+        "region": "25",
+        "sda": 4,
+        "caiRef": "514",
+        "start": "SR5 Roccacerro",
+        "end": "Innesto sent. 517 (Marsia)",
+        "topology": "source_edge_mismatch",
+        "proof": {
+          "officialEdges": 235,
+          "osmEdges": 239,
+          "commonEdges": 223
+        },
+        "cache": "sud-exact.jsonl.gz",
+        "reportedKm": 4.4
+      },
+      {
+        "osm": 9818791,
+        "caiId": 22274,
+        "region": "25",
+        "sda": 4,
+        "caiRef": "Q5",
+        "start": "Volta degli Asini",
+        "end": "Sentiero Q6",
+        "topology": "source_edge_mismatch",
+        "proof": {
+          "officialEdges": 328,
+          "osmEdges": 331,
+          "commonEdges": 323,
+          "maxOfficialVertexToOSMSegmentM": 7.07,
+          "maxOSMVertexToOfficialSegmentM": 0.86,
+          "startNode": 2149647086,
+          "start": [
+            13.9868466,
+            42.0763936
+          ],
+          "endNode": 3834536427,
+          "end": [
+            14.0003392,
+            42.0532092
+          ]
+        },
+        "cache": "sud-exact.jsonl.gz",
+        "reportedKm": 4.3
+      },
+      {
+        "osm": 17858267,
+        "caiId": 4727,
+        "region": "26",
+        "sda": 4,
+        "caiRef": "651B",
+        "start": "Intersezione percorso 651A",
+        "end": "Intersezione percorso 652D",
+        "topology": "exact_topology",
+        "proof": {
+          "nodes": 165,
+          "lengthM": 1159,
+          "maxEdgeM": 18.2,
+          "startNode": 1162362572,
+          "start": [
+            12.4955371,
+            42.4975667
+          ],
+          "endNode": 1162279694,
+          "end": [
+            12.4982717,
+            42.5033793
+          ],
+          "relationVersion": 4
+        },
+        "cache": "centro-exact.jsonl.gz",
+        "reportedKm": 1.2
+      },
+      {
+        "osm": 8329851,
+        "caiId": 5637,
+        "region": "26",
+        "sda": 4,
+        "caiRef": "657",
+        "start": "Intersezione percorso 649",
+        "end": "Intersezione percorso 658",
+        "topology": "source_edge_mismatch",
+        "proof": {
+          "officialEdges": 201,
+          "osmEdges": 201,
+          "commonEdges": 199,
+          "maxOfficialVertexToOSMSegmentM": 11.2,
+          "maxOSMVertexToOfficialSegmentM": 7.95,
+          "startNode": 623474502,
+          "start": [
+            12.4382876,
+            42.4491759
+          ],
+          "endNode": 1071594971,
+          "end": [
+            12.4543515,
+            42.4549869
+          ]
+        },
+        "cache": "centro-exact.jsonl.gz",
+        "reportedKm": 5.4
+      },
+      {
+        "osm": 17853139,
+        "caiId": 6071,
+        "region": "26",
+        "sda": 4,
+        "caiRef": "652A",
+        "start": "Intersezione percorso 652",
+        "end": "Intersezione percorso 740",
+        "topology": "exact_topology",
+        "proof": {
+          "nodes": 77,
+          "lengthM": 1645,
+          "maxEdgeM": 88,
+          "startNode": 1225150951,
+          "start": [
+            12.4657641,
+            42.513111
+          ],
+          "endNode": 7765594217,
+          "end": [
+            12.4592448,
+            42.5260237
+          ],
+          "relationVersion": 2
+        },
+        "cache": "centro-exact.jsonl.gz",
+        "reportedKm": 1.6
+      },
+      {
+        "osm": 15831191,
+        "caiId": 15798,
+        "region": "26",
+        "sda": 4,
+        "caiRef": "654D",
+        "start": "Intersezione percorso 654",
+        "end": "Intersezione percorso 640",
+        "topology": "exact_topology",
+        "proof": {
+          "nodes": 89,
+          "lengthM": 1387,
+          "maxEdgeM": 47.5,
+          "startNode": 867426534,
+          "start": [
+            12.5500514,
+            42.5007221
+          ],
+          "endNode": 927294321,
+          "end": [
+            12.5416855,
+            42.4938723
+          ],
+          "relationVersion": 2
+        },
+        "cache": "centro-exact.jsonl.gz",
+        "reportedKm": 1.4
+      },
+      {
+        "osm": 13166456,
+        "caiId": 19341,
+        "region": "26",
+        "sda": 4,
+        "caiRef": "729B",
+        "start": "Intersezione percorso 729",
+        "end": "Intersezione percorso 743",
+        "topology": "exact_topology",
+        "proof": {
+          "nodes": 262,
+          "lengthM": 2217,
+          "maxEdgeM": 34.2,
+          "startNode": 2709724689,
+          "start": [
+            12.3363192,
+            42.5931026
+          ],
+          "endNode": 2592176052,
+          "end": [
+            12.3311699,
+            42.6082342
+          ],
+          "relationVersion": 4
+        },
+        "cache": "centro-exact.jsonl.gz",
+        "reportedKm": 2.2
+      },
+      {
+        "osm": 15831184,
+        "caiId": 10459,
+        "region": "26",
+        "sda": 4,
+        "caiRef": "654B",
+        "start": "Intersezione percorso 654",
+        "end": "Intersezione percorso 640",
+        "topology": "exact_topology",
+        "proof": {
+          "nodes": 116,
+          "lengthM": 1736,
+          "maxEdgeM": 50.8,
+          "startNode": 1756526268,
+          "start": [
+            12.5339331,
+            42.5067809
+          ],
+          "endNode": 927294413,
+          "end": [
+            12.5404978,
+            42.4945542
+          ],
+          "relationVersion": 3
+        },
+        "cache": "centro-exact.jsonl.gz",
+        "reportedKm": 1.7
+      },
+      {
+        "osm": 15831135,
+        "caiId": 10457,
+        "region": "26",
+        "sda": 4,
+        "caiRef": "654A",
+        "start": "Intersezione percorso 654",
+        "end": "Intersezione percorso 640",
+        "topology": "exact_topology",
+        "proof": {
+          "nodes": 371,
+          "lengthM": 2180,
+          "maxEdgeM": 33.2,
+          "startNode": 705492812,
+          "start": [
+            12.5335599,
+            42.5085826
+          ],
+          "endNode": 705492681,
+          "end": [
+            12.522295,
+            42.5122673
+          ],
+          "relationVersion": 3
+        },
+        "cache": "centro-exact.jsonl.gz",
+        "reportedKm": 2.2
+      },
+      {
+        "osm": 17955175,
+        "caiId": 4640,
+        "region": "26",
+        "sda": 4,
+        "caiRef": "659C",
+        "start": "Intersezione percorso 659",
+        "end": "Intersezione percorso 652C",
+        "topology": "exact_topology",
+        "proof": {
+          "nodes": 90,
+          "lengthM": 1662,
+          "maxEdgeM": 78.1,
+          "startNode": 667313047,
+          "start": [
+            12.5154409,
+            42.5265152
+          ],
+          "endNode": 1036505829,
+          "end": [
+            12.5049547,
+            42.5282964
+          ],
+          "relationVersion": 3
+        },
+        "cache": "centro-exact.jsonl.gz",
+        "reportedKm": 1.7
+      },
+      {
+        "osm": 15831189,
+        "caiId": 15804,
+        "region": "26",
+        "sda": 4,
+        "caiRef": "654C",
+        "start": "Intersezione percorso 654",
+        "end": "Intersezione percorso 654B",
+        "topology": "exact_topology",
+        "proof": {
+          "nodes": 140,
+          "lengthM": 1701,
+          "maxEdgeM": 32.2,
+          "startNode": 927294407,
+          "start": [
+            12.5387718,
+            42.5070528
+          ],
+          "endNode": 927294161,
+          "end": [
+            12.5408563,
+            42.4969373
+          ],
+          "relationVersion": 2
+        },
+        "cache": "centro-exact.jsonl.gz",
+        "reportedKm": 1.7
+      },
+      {
+        "osm": 17853099,
+        "caiId": 6074,
+        "region": "26",
+        "sda": 4,
+        "caiRef": "650A",
+        "start": "Intersezione percorso 650",
+        "end": "Intersezione percorso 740",
+        "topology": "exact_topology",
+        "proof": {
+          "nodes": 89,
+          "lengthM": 2126,
+          "maxEdgeM": 86.5,
+          "startNode": 7770448497,
+          "start": [
+            12.4395543,
+            42.5163265
+          ],
+          "endNode": 2017382377,
+          "end": [
+            12.4535429,
+            42.5086677
+          ],
+          "relationVersion": 2
+        },
+        "cache": "centro-exact.jsonl.gz",
+        "reportedKm": 2.1
+      },
+      {
+        "osm": 13487585,
+        "caiId": 1315,
+        "region": "7",
+        "sda": 4,
+        "caiRef": "814",
+        "start": "Sa Coa de Is Mastinaxus",
+        "end": "Maidopis (Mai Topis)",
+        "topology": "source_edge_mismatch",
+        "proof": {
+          "officialEdges": 435,
+          "osmEdges": 444,
+          "commonEdges": 416
+        },
+        "cache": "isole-exact-fast.jsonl.gz",
+        "reportedKm": 5.7
+      },
+      {
+        "osm": 3578768,
+        "caiId": 406,
+        "region": "7",
+        "sda": 4,
+        "caiRef": "301",
+        "start": "Buggerru",
+        "end": "Buggerru",
+        "topology": "source_edge_mismatch",
+        "proof": {
+          "officialEdges": 646,
+          "osmEdges": 650,
+          "commonEdges": 616
+        },
+        "cache": "isole-exact-fast.jsonl.gz",
+        "reportedKm": 11.7
+      },
+      {
+        "osm": 10411985,
+        "caiId": 4011,
+        "region": "9",
+        "sda": 4,
+        "caiRef": "133",
+        "start": "195",
+        "end": "108",
+        "topology": "source_edge_mismatch",
+        "proof": {
+          "officialEdges": 179,
+          "osmEdges": 182,
+          "commonEdges": 170
+        },
+        "cache": "centro-exact.jsonl.gz",
+        "reportedKm": 2.8
+      },
+      {
+        "osm": 15981646,
+        "caiId": 4521,
+        "region": "9",
+        "sda": 4,
+        "caiRef": "805",
+        "start": "incrocio sentiero 804",
+        "end": "incrocio sentiero 802",
+        "topology": "source_edge_mismatch",
+        "proof": {
+          "officialEdges": 403,
+          "osmEdges": 403,
+          "commonEdges": 382
+        },
+        "cache": "centro-exact.jsonl.gz",
+        "reportedKm": 11.2
+      },
+      {
+        "osm": 7857290,
+        "caiId": 4015,
+        "region": "9",
+        "sda": 4,
+        "caiRef": "231",
+        "start": "230",
+        "end": "230",
+        "topology": "source_edge_mismatch",
+        "proof": {
+          "officialEdges": 459,
+          "osmEdges": 455,
+          "commonEdges": 435
+        },
+        "cache": "centro-exact.jsonl.gz",
+        "reportedKm": 5.3
+      },
+      {
+        "osm": 15006527,
+        "caiId": 2935,
+        "region": "9",
+        "sda": 4,
+        "caiRef": "106",
+        "start": "105",
+        "end": "SP Monte perone",
+        "topology": "source_edge_mismatch",
+        "proof": {
+          "officialEdges": 117,
+          "osmEdges": 117,
+          "commonEdges": 107
+        },
+        "cache": "centro-exact.jsonl.gz",
+        "reportedKm": 1.9
+      }
+    ]
+  }
+}
