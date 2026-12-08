@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Editorial adapter V5. Read source archive; keep every stable ID and original evidence."""
+"""Editorial adapter V6. Source-specific coordinate normalization; original archive untouched."""
 import argparse, json, sqlite3, re, math, unicodedata, shutil, hashlib
 from pathlib import Path
 from collections import defaultdict, Counter
@@ -18,6 +18,17 @@ def point(p):
         m=re.fullmatch(r'Point\(\s*(-?[\d.]+)\s+(-?[\d.]+)\s*\)',p,re.I)
         if m:return point([float(m[1]),float(m[2])])
     return None
+def c2c_archive_point(v):
+    # collect_specialist_sources.lonlat() explicitly returns [latitude, longitude]
+    # AFTER converting the upstream EPSG:3857 geometry. This is NOT GeoJSON.
+    if isinstance(v,list) and len(v)>=2:
+        return point({'lat':v[0],'lng':v[1]})
+    return point(v)
+def in_collection_bounds(p):
+    # Diagnostic bounding rectangle only, not a country/municipality assertion.
+    return bool(p and 41<=p['lat']<=49 and 5<=p['lng']<=17)
+assert c2c_archive_point([46.62,12.30])=={'lat':46.62,'lng':12.30}
+assert point({'type':'Point','coordinates':[12.30,46.62]})=={'lat':46.62,'lng':12.30}
 def distance(a,b):
     return 111.195*math.hypot(a['lat']-b['lat'],(a['lng']-b['lng'])*math.cos(math.radians((a['lat']+b['lat'])/2)))
 def unique(rr):return list({js(r):r for r in rr}.values())
@@ -82,15 +93,28 @@ def main():
     ids=defaultdict(dict);aliases=defaultdict(set);facts=defaultdict(lambda:defaultdict(list));snap=defaultdict(lambda:defaultdict(list))
     for r in rows(c,'SELECT * FROM identifiers'):ids[r['entity_id']][r['scheme']]=r['value']
     for r in rows(c,'SELECT entity_id,name FROM aliases'):aliases[r['entity_id']].add(r['name'])
-    for r in rows(c,"SELECT entity_id,field,value_json FROM facts WHERE field IN ('coordinates','waypointType','P625','P1566','birth_place','birth_date','death_date')"):
-        facts[r['entity_id']][r['field']].append(json.loads(r['value_json']))
+    coordinate_audit=Counter()
+    for r in rows(c,"SELECT f.entity_id,f.field,f.value_json,s.provider FROM facts f JOIN sources s ON s.id=f.source_id WHERE f.field IN ('coordinates','waypointType','P625','P1566','birth_place','birth_date','death_date')"):
+        v=json.loads(r['value_json'])
+        if r['field']=='coordinates' and r['provider']=='camptocamp':
+            # Convert only the documented archive representation; never swap
+            # Wikidata or ordinary GeoJSON coordinates by geographic guessing.
+            p=c2c_archive_point(v)
+            k=entities[r['entity_id']]['kind']
+            coordinate_audit[k+'_c2c_facts']+=1
+            coordinate_audit[k+'_v5_in_bounds']+=int(in_collection_bounds(point(v)))
+            coordinate_audit[k+'_v6_in_bounds']+=int(in_collection_bounds(p))
+            coordinate_audit[k+'_array_latlon']+=int(isinstance(v,list) and p is not None)
+            if p:facts[r['entity_id']]['coordinates'].append(p)
+        else:
+            facts[r['entity_id']][r['field']].append(v)
     for r in rows(c,"SELECT qid,property,value_json FROM snapshot_claims WHERE property IN ('P625','P1566','P19','P138')"):
         v=json.loads(r['value_json']);snap[r['qid']][r['property']].append(v.get('value') if isinstance(v,dict) else v)
     prior=defaultdict(list)
     for r in rows(c,"SELECT entity_id,target_id,status FROM crosswalk WHERE target_scheme='atlas'"):
         prior[r['entity_id']].append(r)
     route_assoc=defaultdict(list)
-    for r in rows(c,"SELECT from_id,to_id,type FROM relations WHERE type IN ('associated_waypoint','main_waypoint_source_candidate','associated_peak_candidate')"):
+    for r in rows(c,"SELECT r.from_id,r.to_id,r.type,r.status,r.evidence_id,s.url source_url FROM relations r JOIN sources s ON s.id=r.source_id WHERE r.type IN ('associated_waypoint','main_waypoint_source_candidate','associated_peak_candidate')"):
         route_assoc[r['from_id']].append(r)
     def geo(i):
         for v in facts[i]['coordinates']+facts[i]['P625']+snap[ids[i].get('wikidata')]['P625']:
@@ -196,7 +220,14 @@ def main():
         loc=next((l for l in loc if len(clean(l.get('description')))+len(clean(l.get('summary')))>=60),None)
         if not loc:return None
         text=clean(loc.get('description') or loc.get('summary'))
-        return {'title':loc.get('title'),'titlePrefix':loc.get('title_prefix'),'language':loc.get('lang'),'text':text[:12000],'summary':clean(loc.get('summary'))[:500] or text[:320],'gear':clean(loc.get('gear'))[:2500],'remarks':clean(loc.get('remarks'))[:2500],'sourceUrl':m.get('sourceUrl'),'licence':m.get('licence'),'version':m.get('version')}
+        return {'title':loc.get('title'),'titlePrefix':loc.get('title_prefix'),'language':loc.get('lang'),'text':text[:12000],'summary':clean(loc.get('summary'))[:500] or text[:320],'gear':clean(loc.get('gear'))[:2500],'remarks':clean(loc.get('remarks'))[:2500],'sourceUrl':m.get('sourceUrl'),'licence':m.get('licence'),'version':m.get('version'),'localeVersion':loc.get('version')}
+    def route_history(i):
+        m=source_meta.get(i,{})
+        locs=[l for l in m.get('locales',[]) if clean(l.get('route_history'))]
+        locs.sort(key=lambda l:({'it':0,'en':1,'fr':2,'de':3}.get(l.get('lang'),4),-len(clean(l.get('route_history')))))
+        if not locs:return None
+        l=locs[0]
+        return {'text':clean(l['route_history'])[:12000],'language':l.get('lang'),'sourceUrl':m.get('sourceUrl'),'licence':m.get('licence'),'version':m.get('version'),'localeVersion':l.get('version'),'status':'source_text_attribution_review_not_verified_opening'}
     routefiles={r['id']:r for r in idx['routes']};routes={};counts=Counter()
     metrics_fields=[('global_rating','Difficoltà'),('rock_free_rating','Libera'),('rock_required_rating','Obbligatorio'),('ice_rating','Ghiaccio'),('mixed_rating','Misto'),('route_length','Lunghezza'),('height_diff_difficulties','Dislivello difficoltà'),('elevation_max','Quota max')]
     def metrics(p):
@@ -207,24 +238,33 @@ def main():
             if len(v)==1:result.append({'label':l,'value':next(iter(v))})
         return result[:4]
     for i,r in routefiles.items():
-        p=load(out/r['file']);st=story(i);g=geo(i)
+        p=load(out/r['file']);st=story(i);history=route_history(i);g=geo(i)
         rr=[normalize_rel(x) for x in p.get('atlasRelations',[])]
         for a in route_assoc[i]:
             for rel in matches.get(a['to_id'],[]):
-                rr.append({**rel,'type':'associated_peak_candidate' if entities[a['to_id']]['kind']=='peak' else 'source_associated_waypoint','sourceEntityId':a['to_id']})
+                rr.append({**rel,'type':'associated_peak_candidate' if entities[a['to_id']]['kind']=='peak' else 'source_associated_waypoint','sourceEntityId':a['to_id'],'sourceUrl':url(a['source_url']),'evidenceId':a['evidence_id'],'sourceRelationStatus':a['status']})
         rr=joinrels(rr+nearby(g))
         pp=coords(rr)
         if g:pp.append({**g,'name':r['name'],'id':i,'kind':'route_reference'})
         mt=metrics(p);tech=sum(bool(p.get('facts',{}).get(k)) for k in ('global_rating','rock_free_rating','rock_required_rating','ice_rating','mixed_rating','height_diff_difficulties','route_length','elevation_max','difficulties_height'))
         hist=any(e.get('date') and e.get('personCount') for e in p.get('events',[]))
-        ready=bool((st and len(st['text'])>=80 and tech>=2 and (g or territorial(rr))) or (hist and territorial(rr) and any(x['type']!='near' for x in territorial(rr))) or (tech>=3 and g and territorial(rr)))
+        # Coordinates alone do not make a useful catalogue entry. Nearby context
+        # is deliberately distinct from an identity or source-associated waypoint.
+        linked=territorial(rr)
+        direct=any(x['type']!='near' for x in linked)
+        ready=bool(linked and ((st and len(st['text'])>=80 and tech>=2 and (in_collection_bounds(g) or direct)) or (hist and direct) or (history and tech>=2 and direct)))
+        counts['routes_in_collection_bounds']+=int(in_collection_bounds(g))
+        counts['routes_with_source_history']+=int(bool(history))
+        counts['routes_near_context_only']+=int(bool(linked) and not direct)
+        counts['routes_without_territorial_context']+=int(not linked)
+        counts['routes_ready_direct_context']+=int(ready and direct)
         image=territory_photo(rr);ctx=context(rr)
         # No raw codes or empty metrics in the list. Label original language.
         name=(st or {}).get('title') or r['name']
         if st and st.get('titlePrefix') and norm(st['titlePrefix']) not in norm(name):name=st['titlePrefix']+' · '+name
         item={**r,'name':name,'points':unique(pp),'context':ctx,'image':image,'metrics':mt,'catalogReady':ready,'descriptionSummary':(st or {}).get('summary'),'descriptionLanguage':(st or {}).get('language'),'score':(3 if st else 0)+min(tech,6)+(3 if hist else 0)+(3 if territorial(rr) else 0)+(2 if image else 0)}
         routes[i]=item
-        save(out/r['file'],{**p,**item,'atlasRelations':rr,'sourceDescription':st,'facts':p.get('facts',{})})
+        save(out/r['file'],{**p,**item,'atlasRelations':rr,'sourceDescription':st,'sourceHistory':history,'facts':p.get('facts',{})})
         counts['routes_ready']+=int(ready);counts['routes_coordinates']+=int(bool(g));counts['routes_territorial']+=int(bool(territorial(rr)));counts['routes_direct_source_place']+=int(any(x['type']!='near' for x in territorial(rr)));counts['routes_description']+=int(bool(st));counts['routes_image']+=int(bool(image))
     eventfiles={e['id']:e for e in idx['events']};events={}
     for i,r in eventfiles.items():
@@ -267,9 +307,21 @@ def main():
         save(out/r['file'],{**p,**item,'events':hist,'atlasRelations':rr,'activityPlaces':ranked[:18],'documentaryPhotos':photos[i]})
         counts['people_images']+=int(bool(image));counts['people_territorial']+=int(bool(pp))
     # Preserve all archive IDs; hide incomplete records by default, direct links still work.
-    result={**idx,'schemaVersion':'5-preview','people':persons,'events':list(events.values()),'routes':list(routes.values())}
+    result={**idx,'schemaVersion':'6-preview','people':persons,'events':list(events.values()),'routes':list(routes.values())}
     save(out/'index.json',result)
     assert all(len(result[k])==len(idx[k]) and {x['id'] for x in result[k]}=={x['id'] for x in idx[k]} for k in ('people','events','routes'))
-    report={'sourceArtifact':16172844902,'catalogEntities':len(cat),'peakWaypointMatches':sum(bool(x) for x in matches.values()),'coverage':dict(counts),'photoReview':dict(photo_counts),'allIdsPreserved':True,'publicationAllowed':0}
+    # Reverse crosswalk is a private review artefact, not published relationship
+    # data. Retain all evidence and candidate status, including proximity.
+    reverse=defaultdict(list)
+    for category,items in (('person',persons),('event',events.values()),('route',routes.values())):
+        for item in items:
+            dossier=load(out/item['file'])
+            for rel in dossier.get('atlasRelations',[]):
+                if rel.get('atlasId') in cat:
+                    reverse[rel['atlasId']].append({'entityId':item['id'],'kind':category,'name':item['name'],'relation':rel})
+    save(args.registry/'atlas-reverse-candidates-v6.json',{'publicationAllowed':False,'targets':dict(reverse)})
+    report={'sourceArtifact':16172844902,'catalogEntities':len(cat),'peakWaypointMatches':sum(bool(x) for x in matches.values()),'coverage':dict(counts),'coordinateAudit':dict(coordinate_audit),'reverseAtlasTargets':len(reverse),'reverseAtlasCandidateEdges':sum(map(len,reverse.values())),'photoReview':dict(photo_counts),'allIdsPreserved':True,'publicationAllowed':0}
+    assert coordinate_audit['route_c2c_facts']>0
+    assert coordinate_audit['route_v6_in_bounds']>coordinate_audit['route_v5_in_bounds'], 'Known C2C archive coordinate convention did not improve geographic coverage'
     save(args.registry/'editorial-report.json',report);print(json.dumps(report,indent=2,ensure_ascii=False),flush=True)
 if __name__=='__main__':main()

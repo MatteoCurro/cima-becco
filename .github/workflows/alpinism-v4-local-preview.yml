@@ -1,4 +1,4 @@
-name: Alpinismo V5 — editorial and territorial preview (no deploy)
+name: Alpinismo V6 — corrected coordinates and source history (no deploy)
 on:
   push:
     branches:
@@ -61,21 +61,21 @@ jobs:
           printf 'Anteprima locale, non pubblicare.\nEseguire: python3 -m http.server 8080 --directory site\nAprire: http://localhost:8080/#alpinisti\n' > build/review/LEGGIMI.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: cimabecco-alpinismo-v5-local-preview
+          name: cimabecco-alpinismo-v6-local-preview
           path: build/review/
           if-no-files-found: error
           retention-days: 90
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: cimabecco-alpinismo-v5-browser-review
+          name: cimabecco-alpinismo-v6-browser-review
           path: build/smoke/
           if-no-files-found: warn
           retention-days: 90
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: cimabecco-alpinismo-v5-reference-registry
+          name: cimabecco-alpinismo-v6-reference-registry
           path: build/registry/
           if-no-files-found: warn
           retention-days: 90
