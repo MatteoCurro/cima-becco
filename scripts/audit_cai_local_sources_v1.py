@@ -8,6 +8,7 @@ ap=argparse.ArgumentParser(description=__doc__)
 ap.add_argument('stage',type=Path)
 ap.add_argument('osm',type=Path)
 ap.add_argument('manifest',type=Path)
+ap.add_argument('--report-source-conflicts',action='store_true',help='Read-only triage: count conflicting or missing source IDs separately; do not score them.')
 a=ap.parse_args(); raws=a.osm
 def dist(a,b):
  x,y=map(radians,a[:2]); u,v=map(radians,b[:2])
@@ -75,17 +76,20 @@ def bounds(paths):
    if a!=b: c.update((a,b))
  return [k for k,v in c.items() if v==1]
 ids={int(p.stem) for p in raws.glob('[0-9]*.json')}
-prior={}
+prior={}; conflicts=set()
 for p in sorted(a.stage.glob('*.network.jsonl.gz')):
  with gzip.open(p,'rt') as f:
   for row in map(json.loads,f):
    if row['osmId'] in ids:
     existing=prior.setdefault(row['osmId'],row)
     if any(existing.get(k)!=row.get(k) for k in ('sda','caiId','ref','startLabel','endLabel','technicalCAI','parts')):
-     raise ValueError(f"Conflicting snapshots for {row['osmId']}")
+     if not a.report_source_conflicts:raise ValueError(f"Conflicting snapshots for {row['osmId']}")
+     conflicts.add(row['osmId'])
 live=json.loads(a.manifest.read_text())['lookup']
 result=[]
-for i in sorted(ids):
+missing=ids-prior.keys()
+if missing and not a.report_source_conflicts:raise ValueError(f'Missing snapshots: {sorted(missing)}')
+for i in sorted(ids-conflicts-missing):
  p=prior[i]
  raw=(raws/f'{i}.json').read_bytes()
  obj=json.loads(raw)['elements']
@@ -121,4 +125,4 @@ for i in sorted(ids):
       explicitFootOrAccessRestriction=[k for k in ids0 if any(w[k].get('tags',{}).get(t) in ('no','private','closed') for t in ('foot','access')) or any('conditional' in t and t.split(':')[0] in ('foot','access') for t in w[k].get('tags',{}))],
       manifestIdCollision=any(k+str(i) in live for k in ('osm-hiking-','osm-ferrata-')))
  result.append(out)
-print(json.dumps(dict(scope='isolated source comparison, not approval/opening',liveTotal=len(live),rows=result),ensure_ascii=False,indent=2))
+print(json.dumps(dict(scope='isolated source comparison, not approval/opening',liveTotal=len(live),sourceConflicts=sorted(conflicts),missingSnapshots=sorted(missing),rows=result),ensure_ascii=False,indent=2))
