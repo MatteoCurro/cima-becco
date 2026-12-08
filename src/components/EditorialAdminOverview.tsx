@@ -1,3 +1,5 @@
+import {atlasV2PreviewEnabled} from '../lib/atlasV2Cms';
+import {AtlasV2SummaryPanel} from './AtlasV2CandidatePanels';
 import {useEffect,useState} from 'react';
 import {ADMIN_PAGE_SIZE,adminOverviewHref,readAdminOverview,type AdminResult,type AdminView} from '../lib/editorialAdminOverview';
 import {editorialAdminHref} from '../lib/editorialNavigation';
@@ -77,6 +79,7 @@ export function EditorialAdminOverview({accountId,view}:{accountId:string;view:A
       <p>Conteggi delle palestre e sezioni CAI gestibili, non statistiche di traffico.</p>
     </section>
     <AtlasCatalogOverview/>
+    {atlasV2PreviewEnabled()&&<AtlasV2SummaryPanel/>}
   </div>;
   const isClaims=result.view==='claims', count=countLabel(result.count,isClaims?'richiesta':'incarico',isClaims?'richieste':'incarichi');
   return <section className={'cb-admin-collection '+(isClaims?'cb-admin-collection--claims':'cb-admin-collection--assignments')}

@@ -1,3 +1,4 @@
+import {atlasV2PreviewAvailable,atlasV2PreviewEnabled,atlasV2PreviewReadOnly} from '../lib/atlasV2Cms';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { useAuthUser } from '../lib/auth';
 import { COMMUNITY_ACCOUNTS_READY } from '../lib/communityAccess';
@@ -102,6 +103,7 @@ function AdminSession({accountId}:{accountId:string}) {
       {id:'moderation',href:moderationHref,label:'Moderazione',current:moderation},
       ...(LazyMedia?[{id:'media' as const,href:editorialMediaHref(),label:'Libreria Media',current:media}]:[]),
     ]}>
+    {atlasV2PreviewAvailable()&&atlasV2PreviewReadOnly()&&<p className="cb-editorial-workspace__bar">{atlasV2PreviewEnabled()?<><strong>Anteprima CMS v2 · sola consultazione</strong><a className="btn btn-light" href={adminOverviewHref('overview')+'&anteprima=off'}>Torna al CMS attuale</a></>:<a className="btn btn-accent" href={adminOverviewHref('overview')+'&anteprima=v2'}>Apri anteprima CMS v2</a>}</p>}
     {content}
   </EditorialAdminConsole>;
 }

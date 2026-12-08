@@ -11,7 +11,8 @@ export type RevisionTarget=Omit<Target,'kind'>&{kind:RevisionKind;path?:string};
 export const targetKey = (kind: EditorialKind, id: string) => kind + ':' + id;
 
 export type FieldKey = 'description' | 'website_url' | 'contact_email' | 'contact_phone' | 'opening_hours_note';
-export type EditorialContent = Partial<Record<FieldKey, string | null>> & {description_v1?:EditorContentV1};
+export type AtlasFields=Record<string,string|number|boolean|null>;
+export type EditorialContent = Partial<Record<FieldKey, string | null>> & {description_v1?:EditorContentV1;atlas_fields?:AtlasFields};
 export type Field = { key: FieldKey; label: string; control: 'textarea'|'url'|'email'|'tel'; max: number };
 export type Entry = {kind: RevisionKind; atlas_id: string; revision_id: string; revision_no: number; content: EditorialContent; updated_at: string };
 export type Revision = {id:string; revision_no:number; parent_revision_id:string|null; restored_from_id:string|null; content:EditorialContent; created_at:string };
@@ -49,7 +50,11 @@ export function differences(kind:RevisionKind, current:EditorialContent, past:Ed
     return before===after ? [] : [{key,label:fieldDefinitions[key].label,before,after}];
   });
   const before=JSON.stringify(current.description_v1??null),after=JSON.stringify(past.description_v1??null);
-  return before===after?textDiff:[...textDiff,{key:'description_v1' as const,label:'Formattazione',before,after}];
+  const structured=Array.from(new Set([...Object.keys(current.atlas_fields??{}),...Object.keys(past.atlas_fields??{})])).sort().flatMap(key=>{
+    const a=JSON.stringify(current.atlas_fields?.[key])??'Fonte originale',b=JSON.stringify(past.atlas_fields?.[key])??'Fonte originale';
+    return a===b?[]:[{key:'atlas:'+key,label:'Campo atlante · '+key.replace(/^(section|fact):/,''),before:a,after:b}];
+  });
+  return [...textDiff,...(before===after?[]:[{key:'description_v1' as const,label:'Formattazione',before,after}]),...structured];
 }
 export function normalizeContent(kind:RevisionKind, draft:EditorialContent):EditorialContent {
   const description = (draft.description ?? '').trim();
@@ -57,7 +62,7 @@ export function normalizeContent(kind:RevisionKind, draft:EditorialContent):Edit
   const rich=draft.description_v1===undefined?undefined:normalizeDescriptionDocument(draft.description_v1);
   if(rich&&rich.description!==description)throw Error('Descrizione e formattazione non coincidono.');
   const document=rich?.document?{description_v1:rich.document}:{};
-  const plain={...draft};delete plain.description_v1;
+  const plain={...draft};delete plain.description_v1;delete plain.atlas_fields;
   if(isShelterEditorialKind(kind)){
     const website=(draft.website_url??'').trim();
     const url=safeShelterWebsite(website);
