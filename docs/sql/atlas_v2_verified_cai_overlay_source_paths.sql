@@ -1,0 +1,1 @@
+alter table cima_atlas_v2_private.entity_data drop constraint entity_data_source_path_check, add constraint entity_data_source_path_check check (source_path like 'public/data/%' or source_path ~ '^data/osm2cai/new-routes-(v1[.]json|v2[.]json[.]gz|bulk-[0-9]{3}-part-[0-9]{2}[.]json[.]gz)$');
