@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import {atlasV2PreviewEnabled,readAtlasV2Candidate,candidateBase,mergeLegacy,type Candidate} from './atlasV2Cms';
+import {atlasV2PreviewEnabled,readAtlasV2Candidate,candidateBase,mergeLegacy,readAtlasFields,attachAtlasFields,saveAtlasFields,type AtlasFieldSpec,type Candidate} from './atlasV2Cms';
 import {descriptionFromEditor} from './cmsRichDescription';
-import { differences, getEntry, listRevisions, restoreRevision, saveRevision,
+import { differences, getEntry, listRevisions, restoreRevision, saveRevision,normalizeContent,
   type EditorialContent, type Entry, type FieldKey, type Revision, type RevisionTarget } from './editorialCms';
 
 /** One revision controller per selected, authorized target. UI panels do not
@@ -9,6 +9,7 @@ import { differences, getEntry, listRevisions, restoreRevision, saveRevision,
 export function useEditorialRevision(target: RevisionTarget) {
   const [entry, setEntry] = useState<Entry | null | undefined>(undefined);
   const [candidate,setCandidate]=useState<Candidate|null>(null);
+  const [fieldSpecs,setFieldSpecs]=useState<AtlasFieldSpec[]>([]);
   const [base,setBase]=useState<EditorialContent>({});
   const [draft, setDraft] = useState<EditorialContent>({});
   const [revisions, setRevisions] = useState<Revision[]>([]);
@@ -23,14 +24,16 @@ export function useEditorialRevision(target: RevisionTarget) {
 
   useEffect(() => {
     let current = true;
-    Promise.all([getEntry(target), listRevisions(target),atlasV2PreviewEnabled()?readAtlasV2Candidate(target):Promise.resolve(null)]).then(([row, history, source]) => {
+    Promise.all([getEntry(target), listRevisions(target),atlasV2PreviewEnabled()?readAtlasV2Candidate(target):Promise.resolve(null),atlasV2PreviewEnabled()?readAtlasFields(target):Promise.resolve(null)]).then(([row, history, source, fields]) => {
       if (!current) return;
-      setEntry(row);
+      const augmented=row&&fields?attachAtlasFields(row,fields):row;
+      setEntry(augmented);
       setCandidate(source);
+      setFieldSpecs(fields?.specs??[]);
       const initial=candidateBase(source,target);
       setBase(initial);
-      setDraft(mergeLegacy(initial,row?.content));
-      setRevisions(history);
+      setDraft(mergeLegacy(initial,augmented?.content));
+      setRevisions(fields?history.map(r=>attachAtlasFields(r,fields)):history);
       setLoadError(false);
     }).catch(() => {
       if (current) setLoadError(true);
@@ -56,6 +59,10 @@ export function useEditorialRevision(target: RevisionTarget) {
       if(key==='description')delete next.description_v1;
       return next;
     });
+  }
+  function changeAtlasField(key:string,value:string|number|boolean|null|undefined){
+    if(lock.current)return;
+    setDraft(current=>{const fields={...current.atlas_fields};if(value===undefined)delete fields[key];else fields[key]=value;return {...current,atlas_fields:fields};});
   }
   function changeRichDescription(raw:unknown){
     if(lock.current)return;
@@ -84,14 +91,15 @@ export function useEditorialRevision(target: RevisionTarget) {
   async function refreshHistory(success: string) {
     const request = ++historyRequest.current;
     try {
-      const history = await listRevisions(target);
-      if (request === historyRequest.current) setRevisions(history);
+      const [history,fields]=await Promise.all([listRevisions(target),candidate?readAtlasFields(target):Promise.resolve(null)]);
+      if (request === historyRequest.current) setRevisions(fields?history.map(r=>attachAtlasFields(r,fields)):history);
     } catch {
       if (request === historyRequest.current)
         setMessage(success + ' Riapri la scheda per aggiornare la cronologia.');
     }
   }
-  function acceptEntry(row: Entry, success: string) {
+  async function acceptEntry(row: Entry, success: string) {
+    if(candidate&&!row.content.atlas_fields){const fields=await readAtlasFields(target);row=attachAtlasFields(row,fields);}
     setEntry(row);
     setDraft(mergeLegacy(base,row.content));
     setRichProblem('');setEditorEpoch(n=>n+1);
@@ -107,6 +115,9 @@ export function useEditorialRevision(target: RevisionTarget) {
     try {
       const row = revision && entry
         ? await restoreRevision(target, entry.revision_id, revision.id)
+        : candidate?await saveAtlasFields(target,entry?.revision_id??null,
+          differences(target.kind,mergeLegacy(base,entry?.content),draft).some(d=>!d.key.startsWith('atlas:'))?normalizeContent(target.kind,draft):entry?.content??{},
+          draft.atlas_fields??{})
         : await saveRevision(target, entry?.revision_id ?? null, draft);
       await acceptEntry(row, revision ? 'Ripristinata come nuova revisione.' : 'Revisione salvata nel CMS.');
       return true;
@@ -116,10 +127,10 @@ export function useEditorialRevision(target: RevisionTarget) {
     } finally { setExternalBusy(false); }
   }
   function adopt(row: Entry) {
-    void acceptEntry(row, 'Proposta adottata come revisione privata.');
+    void acceptEntry(row, 'Proposta adottata come revisione privata.').catch(()=>setMessage('Revisione salvata: riapri la scheda per aggiornare i dati.'));
   }
 
-  return { candidate, entry, draft, revisions, dirty, pending, loadError, message, retryLoad,
+  return { candidate, fieldSpecs, changeAtlasField, entry, draft, revisions, dirty, pending, loadError, message, retryLoad,
     changeField, changeRichDescription, richProblem, editorEpoch, discard, save: () => commit(), restore: (revision: Revision, confirmed: boolean) => commit(revision, confirmed),
     adopt, setExternalBusy };
 }

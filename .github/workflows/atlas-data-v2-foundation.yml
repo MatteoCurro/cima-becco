@@ -7,6 +7,8 @@ on:
       - 'src/lib/atlasV2Cms.ts'
       - 'src/lib/useEditorialRevision.ts'
       - 'src/components/AtlasV2CandidatePanels.tsx'
+      - 'src/components/AtlasV2FieldsPanel.tsx'
+      - 'src/lib/editorialCms.ts'
       - 'src/components/AtlasV2ClimbingEditor.tsx'
       - 'src/components/AtlasV2RelationsEditor.tsx'
       - 'src/components/AtlasV2MediaPanel.tsx'

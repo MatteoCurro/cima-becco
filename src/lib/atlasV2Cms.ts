@@ -1,5 +1,5 @@
 import {supabase} from './api';
-import type {EditorialContent,RevisionTarget} from './editorialCms';
+import type {AtlasFields,EditorialContent,RevisionTarget,Entry,Revision} from './editorialCms';
 import {safeShelterWebsite} from './shelterEditorial';
 
 export const atlasV2PreviewEnabled=()=>import.meta.env.VITE_ATLAS_V2_CMS_PREVIEW_ENABLED==='true';
@@ -32,4 +32,22 @@ export function candidateBase(candidate:Candidate|null,target:RevisionTarget):Ed
     if(typeof web==='string'){const safe=safeShelterWebsite(web);if(safe)base.website_url=safe;}
   }
   return mergeLegacy(base,candidate.published_revision?.content);
+}
+
+export type AtlasFieldSpec={field_key:string;path:string[];label:string;value_type:'text'|'number'|'boolean';min_value:number|null;max_value:number|null;max_length:number;source_value:string|number|boolean|null;position:number};
+export type AtlasFieldBundle={specs:AtlasFieldSpec[];snapshots:Record<string,AtlasFields>};
+export async function readAtlasFields(target:RevisionTarget):Promise<AtlasFieldBundle|null>{
+ const {data,error}=await supabase.rpc('cima_atlas_v2_fields_read',{p_kind:target.kind,p_atlas_id:target.atlas_id});
+ if(error)throw Error('Campi strutturati non disponibili.');return data as AtlasFieldBundle|null;
+}
+export function attachAtlasFields<T extends Entry|Revision>(row:T,bundle:AtlasFieldBundle|null):T{
+ const id='revision_id' in row?row.revision_id:row.id;
+ return {...row,content:{...row.content,atlas_fields:bundle?.snapshots[id]??{}}};
+}
+export async function saveAtlasFields(target:RevisionTarget,expected:string|null,content:EditorialContent,fields:AtlasFields):Promise<Entry>{
+ const {atlas_fields:_,...legacy}=content;
+ const {data,error}=await supabase.rpc('cima_atlas_v2_fields_save',{p_kind:target.kind,p_atlas_id:target.atlas_id,p_expected:expected,p_content:legacy,p_fields:fields});
+ if(error)throw Error(error.code==='PT409'?'Revisione concorrente: ricarica la scheda.':'Salvataggio dei campi candidato non riuscito.');
+ if(!Array.isArray(data)||!data[0])throw Error('Salvataggio non confermato.');
+ return {...data[0],content:{...data[0].content,atlas_fields:fields}} as Entry;
 }

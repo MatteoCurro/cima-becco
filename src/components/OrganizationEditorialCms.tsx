@@ -1,3 +1,4 @@
+import {AtlasV2FieldsPanel} from './AtlasV2FieldsPanel';
 import {AtlasV2SourcePanels} from './AtlasV2CandidatePanels';
 import {AtlasV2MediaPanel} from './AtlasV2MediaPanel';
 import {AtlasV2RelationsEditor} from './AtlasV2RelationsEditor';
@@ -130,8 +131,8 @@ export function Editor({ target, close, titleInShell }: { target: RevisionTarget
       richProblem={controller.richProblem} editorEpoch={controller.editorEpoch} onSave={() => { void controller.save().then(saved => { if (saved) setConfirmLeave(false); }); }}
       onDiscard={() => { controller.discard(); setConfirmLeave(false); }} dirty={dirty} pending={pending}
       saveLabel={isAtlasShelter ? 'Salva bozza' : 'Salva nuova revisione'} />
-    <DescriptionPublicationControls target={target} entry={entry} dirty={dirty}
-      busy={pending} onBusyChange={controller.setExternalBusy} />
+    {controller.candidate?<p>Anteprima candidata: pubblicazione disabilitata fino al collaudo.</p>:<DescriptionPublicationControls target={target} entry={entry} dirty={dirty}
+      busy={pending} onBusyChange={controller.setExternalBusy} />}
   </>;
   const history = entry === undefined ? unavailable : <EditorialRevisionHistory
     key={entry?.revision_id ?? 'empty'} target={target} entry={entry} revisions={revisions}
@@ -154,7 +155,8 @@ export function Editor({ target, close, titleInShell }: { target: RevisionTarget
   };
   const panels: {id:string;label:string;content:ReactNode}[] = adapter.panels.map(panel => ({ ...panel, content: contentByPanel[panel.id] }));
   if(controller.candidate){const candidate=controller.candidate;
-    panels.push({id:'atlas-data',label:'Dati',content:<AtlasV2SourcePanels candidate={candidate} mode="data"/>},
+    panels.push({id:'atlas-fields',label:'Sezioni e metadati',content:<AtlasV2FieldsPanel specs={controller.fieldSpecs} fields={draft.atlas_fields??{}} onChange={controller.changeAtlasField} onSave={()=>void controller.save()} onDiscard={controller.discard} dirty={dirty} pending={pending} richProblem={controller.richProblem}/>},
+      {id:'atlas-data',label:'Dati fonte',content:<AtlasV2SourcePanels candidate={candidate} mode="data"/>},
       {id:'atlas-media',label:'Media fonte',content:target.kind.startsWith("climbing_")?<AtlasV2SourcePanels candidate={candidate} mode="media"/>:<AtlasV2MediaPanel key={candidate.entity_id} candidate={candidate}/>},
       {id:'atlas-map',label:'Geometrie',content:<AtlasV2SourcePanels candidate={candidate} mode="map"/>},
       {id:'atlas-relations',label:'Relazioni',content:<AtlasV2RelationsEditor key={candidate.entity_id} candidate={candidate}/>});
