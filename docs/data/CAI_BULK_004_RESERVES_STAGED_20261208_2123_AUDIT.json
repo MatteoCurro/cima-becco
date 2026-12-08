@@ -1,0 +1,319 @@
+{
+  "liveCount": 20270,
+  "liveSha256": "d046fa92b8f26adbb4ada90ea91d1277f0276ed8da10ce6229a91ed87f02cc84",
+  "stageSha256": "746c0d06709c9450cf67062b931e5b5658f2909caac0f0aa8089740ca2e2604a",
+  "byteCount": 17339,
+  "routes": [
+    {
+      "caiId": 21115,
+      "osmId": 9857528,
+      "relationVersion": 6,
+      "slug": "osm-hiking-9857528",
+      "name": "R9B · Dalla SR 5 bis al Monte Ocre via Acquazzese",
+      "ref": "R9B",
+      "caiReportedDifficulty": "E",
+      "osmMeasuredDistanceM": 6408,
+      "reportedDistanceM": 6420,
+      "sourceUrl": "https://www.openstreetmap.org/relation/9857528",
+      "licence": "ODbL 1.0 · © Club Alpino Italiano / INFOMONT · © OpenStreetMap contributors",
+      "elevationStatus": "not_included",
+      "currentOpeningStatus": "not_asserted",
+      "points": 1001,
+      "start": [
+        13.4829598,
+        42.2585669
+      ],
+      "end": [
+        13.4455627,
+        42.2562174
+      ],
+      "startNode": "256387748",
+      "endNode": "2676817268",
+      "maxLegM": 37.61,
+      "osmSourceBytesSHA256": "67bcee8c9f025e8f100ddfa7fd6d7b30754ef17ab9fdf494c0e61b88b2459fdb"
+    },
+    {
+      "caiId": 10998,
+      "osmId": 14745265,
+      "relationVersion": 11,
+      "slug": "osm-hiking-14745265",
+      "name": "341 · Da Padula verso il Monte Gorzano via La Fiumata",
+      "ref": "341",
+      "caiReportedDifficulty": "E",
+      "osmMeasuredDistanceM": 9004,
+      "reportedDistanceM": 9000,
+      "sourceUrl": "https://www.openstreetmap.org/relation/14745265",
+      "licence": "ODbL 1.0 · © Club Alpino Italiano / INFOMONT · © OpenStreetMap contributors",
+      "elevationStatus": "not_included",
+      "currentOpeningStatus": "not_asserted",
+      "points": 1191,
+      "start": [
+        13.4634289,
+        42.6315954
+      ],
+      "end": [
+        13.3957354,
+        42.6181172
+      ],
+      "startNode": "1711480391",
+      "endNode": "10137726749",
+      "maxLegM": 54.02,
+      "osmSourceBytesSHA256": "b28dc538b52e991cb33312cc26c24ce8fed1f5e5d8739637ad452500d8bc048b"
+    },
+    {
+      "caiId": 4133,
+      "osmId": 17913385,
+      "relationVersion": 8,
+      "slug": "osm-hiking-17913385",
+      "name": "664 · Da Fardella a Chiaromonte",
+      "ref": "664",
+      "caiReportedDifficulty": "E",
+      "osmMeasuredDistanceM": 4267,
+      "reportedDistanceM": 4300,
+      "sourceUrl": "https://www.openstreetmap.org/relation/17913385",
+      "licence": "ODbL 1.0 · © Club Alpino Italiano / INFOMONT · © OpenStreetMap contributors",
+      "elevationStatus": "not_included",
+      "currentOpeningStatus": "not_asserted",
+      "points": 211,
+      "start": [
+        16.1690356,
+        40.114016
+      ],
+      "end": [
+        16.2138725,
+        40.1229782
+      ],
+      "startNode": "9452149775",
+      "endNode": "3902661027",
+      "maxLegM": 164.2,
+      "osmSourceBytesSHA256": "1713a7531c9f686f1fb7a8445e0fbe1faafe1238668384db8149364eb7f0d874"
+    }
+  ],
+  "localGitBlob": "8644b34b24de3628933cb6df3c6754b9d2ba2181",
+  "publish": false,
+  "previewStillNew": 334,
+  "maxPotentialAfterIntegrationBeforeFullCrossCategoryCheck": 337,
+  "alignment": [
+    {
+      "osmId": 9857528,
+      "caiId": 21115,
+      "sourceSda": 3,
+      "sourceAvailability": null,
+      "sourceEdges": 1000,
+      "stagedEdges": 1000,
+      "sharedEdges": 1000,
+      "maxOfficialVertexToOSMSegmentM": 0,
+      "maxOSMVertexToOfficialSegmentM": 0
+    },
+    {
+      "osmId": 14745265,
+      "caiId": 10998,
+      "sourceSda": 3,
+      "sourceAvailability": null,
+      "sourceEdges": 1190,
+      "stagedEdges": 1190,
+      "sharedEdges": 1190,
+      "maxOfficialVertexToOSMSegmentM": 0,
+      "maxOSMVertexToOfficialSegmentM": 0
+    },
+    {
+      "osmId": 17913385,
+      "caiId": 4133,
+      "sourceSda": 4,
+      "sourceAvailability": null,
+      "sourceEdges": 211,
+      "stagedEdges": 210,
+      "sharedEdges": 204,
+      "maxOfficialVertexToOSMSegmentM": 4.78,
+      "maxOSMVertexToOfficialSegmentM": 4.37
+    }
+  ],
+  "roadTriage": {
+    "scope": "syntax/road topology triage only; no authorization, legal access, new itinerary or opening inferred",
+    "method": "OSM API node/ways",
+    "total": 10,
+    "both": 0,
+    "either": 5,
+    "unavailableEndpoints": 8,
+    "rows": [
+      {
+        "osmId": 12237921,
+        "start": {
+          "node": 1757229477,
+          "available": false,
+          "roads": []
+        },
+        "end": {
+          "node": 1757229488,
+          "available": false,
+          "roads": []
+        }
+      },
+      {
+        "osmId": 17858267,
+        "start": {
+          "node": 1162362572,
+          "available": true,
+          "roads": []
+        },
+        "end": {
+          "node": 1162279694,
+          "available": true,
+          "roads": []
+        }
+      },
+      {
+        "osmId": 17853139,
+        "start": {
+          "node": 1225150951,
+          "available": true,
+          "roads": [
+            {
+              "id": 1302312326,
+              "highway": "tertiary",
+              "name": "Strada di Montoro Vecchio",
+              "ref": "SP28"
+            }
+          ]
+        },
+        "end": {
+          "node": 7765594217,
+          "available": false,
+          "roads": []
+        }
+      },
+      {
+        "osmId": 15831191,
+        "start": {
+          "node": 867426534,
+          "available": true,
+          "roads": [
+            {
+              "id": 1262997336,
+              "highway": "secondary",
+              "name": "Strada Narni Sant'Urbano",
+              "ref": "SP20",
+              "surface": "asphalt"
+            }
+          ]
+        },
+        "end": {
+          "node": 927294321,
+          "available": true,
+          "roads": []
+        }
+      },
+      {
+        "osmId": 13166456,
+        "start": {
+          "node": 2709724689,
+          "available": true,
+          "roads": []
+        },
+        "end": {
+          "node": 2592176052,
+          "available": true,
+          "roads": []
+        }
+      },
+      {
+        "osmId": 15831184,
+        "start": {
+          "node": 1756526268,
+          "available": false,
+          "roads": []
+        },
+        "end": {
+          "node": 927294413,
+          "available": false,
+          "roads": []
+        }
+      },
+      {
+        "osmId": 15831135,
+        "start": {
+          "node": 705492812,
+          "available": true,
+          "roads": [
+            {
+              "id": 79429872,
+              "highway": "unclassified",
+              "surface": "asphalt"
+            }
+          ]
+        },
+        "end": {
+          "node": 705492681,
+          "available": true,
+          "roads": []
+        }
+      },
+      {
+        "osmId": 17955175,
+        "start": {
+          "node": 667313047,
+          "available": true,
+          "roads": [
+            {
+              "id": 245875769,
+              "highway": "residential",
+              "name": "Via della Doga"
+            }
+          ]
+        },
+        "end": {
+          "node": 1036505829,
+          "available": false,
+          "roads": []
+        }
+      },
+      {
+        "osmId": 15831189,
+        "start": {
+          "node": 927294407,
+          "available": false,
+          "roads": []
+        },
+        "end": {
+          "node": 927294161,
+          "available": true,
+          "roads": []
+        }
+      },
+      {
+        "osmId": 17853099,
+        "start": {
+          "node": 7770448497,
+          "available": false,
+          "roads": []
+        },
+        "end": {
+          "node": 2017382377,
+          "available": true,
+          "roads": [
+            {
+              "id": 100861562,
+              "highway": "unclassified",
+              "name": "Strada Castelluccio Amerino",
+              "surface": "gravel"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "excluded452": {
+    "osmId": 11142730,
+    "startNode": 3827154414,
+    "startWays": [
+      60105561,
+      379416413
+    ],
+    "endNode": 12920068138,
+    "endRoad": {
+      "way": 60175634,
+      "access": "private"
+    },
+    "note": "missing proof of public start and finish; end road tagged private, not a declaration that the entire route is closed"
+  }
+}
