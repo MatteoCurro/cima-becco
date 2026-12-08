@@ -11,3 +11,6 @@ Solo bozza per collaudo; non è un via libera alla pubblicazione.
 Prova locale registrata nel ramo del piano operativo: [risultato, fonti e impronte](https://github.com/MatteoCurro/cima-becco/blob/docs/piano-operativo-cimabecco-v1/docs/data/CAI_BULK_004_LOCAL_PROOF_20261208.json). Contenuto del candidato: `8dbf1167ddfa386975b1e448eb691a311aed02a2530fb81440e20d4449ce272b`.
 
 Prima di considerarlo distribuibile: riscontro dei casi di accesso ancora incerti, margine rispetto al minimo di 400 e prova mirata del flusso mobile. Non cambiare topologia, direzione o difficoltà per raggiungere il numero.
+
+## Sospeso dopo riscontro dell’ente gestore (8 dicembre)
+Il build tecnico e due download via Chromium a 390 px sono riusciti sul commit `a85a340e06f390c29e6fdd2038e1636e5680bbc7`. Il controllo del Parco Sirente Velino ha però trovato **6 riscontri esatti** per segnavia e per entrambi gli estremi: 2 «Chiuso», 4 «Verifica» (chiuso durante la verifica). Altri 7 condividono un solo estremo: nessuna deduzione automatica, richiedono riscontro puntuale. Non unire: il lotto non soddisfa più il minimo di 400. La manifestazione attiva è stata rimessa al contenuto di main; il manifest di prova è conservato qui separatamente. [Elenco ufficiale](https://www.parcosirentevelino.it/rete-sentieristica.php).
