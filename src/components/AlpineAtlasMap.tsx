@@ -289,6 +289,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
     if(!container.current||mapRef.current)return;
     const rasterFallback=()=>{setWebglFailed(true);webglUnavailableRef.current?.();};
     let hoverFrame=0;
+    let mapOwnsRouteHover=false;
     let compactCreditsObserver:MutationObserver|undefined;
     let lastNaturalHoverSlug:string|null=null;
     let map:MapLibreMap;
@@ -603,8 +604,10 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
       addRouteHoverLayer(map);
       map.on('mousemove',event=>{
         if(!onRouteHoverRef.current)return;
+        mapOwnsRouteHover=true;
         cancelAnimationFrame(hoverFrame);
         hoverFrame=requestAnimationFrame(()=>{
+          if(!mapOwnsRouteHover)return;
           const route=routesRef.current.length===1?routesRef.current[0]:null;
           if(!route?.coordinates.length){onRouteHoverRef.current?.(null);return;}
           const hit=map.queryRenderedFeatures(
@@ -616,7 +619,12 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
             : null);
         });
       });
-      map.on('mouseout',()=>onRouteHoverRef.current?.(null));
+      map.on('mouseout',()=>{
+        // Do not let a queued map mousemove overwrite the chart's next hover.
+        cancelAnimationFrame(hoverFrame);
+        if(mapOwnsRouteHover)onRouteHoverRef.current?.(null);
+        mapOwnsRouteHover=false;
+      });
       map.on('click','cb-atlas-water-points',(event)=>{
         const point=event.features?.[0];
         if(!point||point.geometry.type!=='Point')return;

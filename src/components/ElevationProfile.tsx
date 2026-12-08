@@ -1,5 +1,5 @@
 import { useId, useMemo } from 'react';
-import type { PointerEvent as ReactPointerEvent } from 'react';
+import type { MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent } from 'react';
 import type { RoutePoint } from '../types';
 import { cumulativeDistances } from '../lib/elevation';
 import { useUnits } from './UnitsContext';
@@ -85,7 +85,7 @@ export function ElevationProfile({
     };
   })();
 
-  const handleMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+  const handleMove = (event: ReactMouseEvent<HTMLDivElement> | ReactPointerEvent<HTMLDivElement>) => {
     if (!onHoverIndex) return;
     const rect = event.currentTarget.getBoundingClientRect();
     if(rect.width<=0)return;
@@ -101,10 +101,7 @@ export function ElevationProfile({
 
   return (
     <div className="profile">
-      <div className="profile-chart"
-        onPointerMove={handleMove} onPointerDown={handleMove}
-        onPointerCancel={() => onHoverIndex?.(null)}
-        onPointerLeave={() => onHoverIndex?.(null)}>
+      <div className="profile-chart">
         <svg
           viewBox={`0 0 ${W} ${H}`}
           preserveAspectRatio="none"
@@ -122,6 +119,16 @@ export function ElevationProfile({
           <path d={line} fill="none" stroke="var(--accent)" strokeWidth={2} vectorEffect="non-scaling-stroke" />
           {active && <line className="profile-guide" x1={active.x} x2={active.x} y1={0} y2={H} />}
         </svg>
+        {/* A dedicated HTML hit surface avoids SVG hit testing and prevents
+            tooltips or labels from stealing input. Mouse and touch share the
+            same distance-to-point conversion. */}
+        {onHoverIndex&&<div className="profile-chart__hit" aria-hidden="true"
+          onMouseEnter={handleMove} onMouseMove={handleMove}
+          onPointerDown={handleMove}
+          onPointerMove={event=>{if(event.pointerType!=='mouse')handleMove(event);}}
+          onPointerCancel={()=>onHoverIndex(null)}
+          onPointerLeave={()=>onHoverIndex(null)}
+          onMouseLeave={()=>onHoverIndex(null)}/>}
         {keepRange && (
           <>
             <span className="profile-trim-shade" style={{ left: 0, width: `${keepRange[0] * 100}%` }} />

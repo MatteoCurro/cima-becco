@@ -364,17 +364,21 @@ test('altimetro permalink: grafico muove il cursore sulla mappa e lo azzera usce
   await expect(cursor).toHaveAttribute('data-cursor-ready','true',{timeout:50_000});
   const chart=page.locator('.route-panel .profile-chart').first();
   await expect(chart.locator('svg')).toBeVisible({timeout:70_000});
-  await chart.scrollIntoViewIfNeeded();
-  const bounds=await chart.boundingBox();
-  expect(bounds).not.toBeNull();
-  // Move on the HTML hit surface, after hydration; assert a real marker value.
-  await expect.poll(async()=>{
-    await chart.hover({position:{x:Math.max(1,Math.floor(bounds!.width*.23)),y:Math.max(1,Math.floor(bounds!.height*.5))}});
-    const marker=await cursor.getAttribute('data-route-cursor');
-    return Boolean(marker&&marker!=='none');
-  },{timeout:15000}).toBe(true);
+  const hit=chart.locator('.profile-chart__hit');
+  await expect(hit).toBeVisible();
+  await hit.scrollIntoViewIfNeeded();
+  async function moveOnChart(fraction:number){
+    const bounds=await hit.boundingBox();
+    if(!bounds||bounds.width<=0||bounds.height<=0)throw Error('Missing chart hit surface');
+    await hit.hover({position:{x:Math.floor(bounds.width*fraction),y:Math.floor(bounds.height*.5)}});
+  }
+  // Real pointer movement, not dispatchEvent. The guide confirms chart input;
+  // the map marker confirms cross-component synchronization.
+  await moveOnChart(.23);
+  await expect(chart.locator('.profile-guide')).toBeAttached({timeout:15000});
+  await expect.poll(async()=>{const marker=await cursor.getAttribute('data-route-cursor');return Boolean(marker&&marker!=='none');}).toBe(true);
   const before=await cursor.getAttribute('data-route-cursor');
-  await page.mouse.move(bounds!.x+bounds!.width*.78,bounds!.y+bounds!.height*.5);
+  await moveOnChart(.78);
   await expect.poll(async()=>{const marker=await cursor.getAttribute('data-route-cursor');return Boolean(marker&&marker!=='none'&&marker!==before);}).toBe(true);
   await page.mouse.move(10,10);
   await expect(cursor).toHaveAttribute('data-route-cursor','none');
@@ -551,8 +555,12 @@ test('scheda rifugio: profilo completo CAI, mappa non ridimensionata e sezioni n
   expect(top).toBeLessThan(header+80);
   for(const width of [320,390,768,1280]){
     await page.setViewportSize({width,height:850});
-    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+2);
-    const map=await page.locator('.cbv1-stage__media').boundingBox();
-    expect(map?.width ?? 0).toBeGreaterThan(width>730?width*.48:width-3);
+    // Viewport resize is asynchronous; enforce the original bounds together
+    // after the layout has settled, rather than sampling a transient column.
+    await expect.poll(async()=>page.evaluate(({width})=>{
+      const map=document.querySelector('.cbv1-stage__media');
+      return Boolean(map&&document.documentElement.scrollWidth<=width+2&&
+        map.getBoundingClientRect().width>(width>730?width*.48:width-3));
+    },{width}),{timeout:10000,message:'Larghezza mappa rifugio a '+width+'px'}).toBe(true);
   }
 });

@@ -47,12 +47,16 @@ export function ProfileCoverSettings({ownerId}:{ownerId:string}){
   const input=useRef<HTMLInputElement>(null);
   useEffect(()=>{
     let active=true;
-    void supabase.from('cima_public_profiles').select('cover_path').eq('user_id',ownerId).maybeSingle().then(({data,error})=>{
-      if(!active)return;
-      if(error||!data){setMessage('Salva prima il tuo profilo pubblico e riapri le impostazioni.');return;}
-      if(isProfileCoverPath(ownerId,data.cover_path))setPath(data.cover_path);
-      setReady(true);
-    }).catch(()=>{if(active)setMessage('Copertina non disponibile.');});
+    async function readCover(){
+      try{
+        const {data,error}=await supabase.from('cima_public_profiles').select('cover_path').eq('user_id',ownerId).maybeSingle();
+        if(!active)return;
+        if(error||!data){setMessage('Salva prima il tuo profilo pubblico e riapri le impostazioni.');return;}
+        setPath(isProfileCoverPath(ownerId,data.cover_path)?data.cover_path:null);
+        setReady(true);
+      }catch{if(active)setMessage('Copertina non disponibile.');}
+    }
+    void readCover();
     return()=>{active=false;};
   },[ownerId]);
   async function change(file?:File){
