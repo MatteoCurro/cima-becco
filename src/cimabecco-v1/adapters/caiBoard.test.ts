@@ -19,6 +19,25 @@ describe('CAI source boards → CimaBecco V1 feed', () => {
     });
   });
 
+  it('unisce URL con la stessa codifica percentuale, senza alterare link o date', () => {
+    const rssUrl = 'https://organizzazione.cai.it/sez-reggio-calabria/2026/05/%f0%9d%98%beorso/';
+    const officialUrl = 'https://organizzazione.cai.it/sez-reggio-calabria/2026/05/%F0%9D%98%BEorso/';
+    const announcement = { id: 'news-rc', title: 'Annuncio corso', category: 'course_announcement' as const,
+      sourceUrl: rssUrl, publishedAt: '2026-05-11T10:00:00Z' };
+    const announcementsOnly = caiBoardToFeed({ boardItems: [announcement] });
+    expect(announcementsOnly[0].startsAt).toBeUndefined();
+    const feed = caiBoardToFeed({ boardItems: [announcement], courseListings: [
+      { id: 'calendar-rc', title: 'Corso', sourceUrl: officialUrl,
+        startsOn: '2026-06-05', datePrecision: 'day', registrationStatus: 'unverified' },
+      { id: 'different-rc', title: 'Altro corso', sourceUrl: officialUrl + '?edition=2',
+        startsOn: '2026-06-20', datePrecision: 'day', registrationStatus: 'unverified' },
+    ] });
+    expect(feed).toHaveLength(2);
+    expect(feed.find(item => item.id === 'news-rc')).toMatchObject({
+      sourceUrl: officialUrl, publishedAt: '2026-05-11', startsAt: '2026-06-05',
+    });
+  });
+
   it('non pubblica link impropri o notizie senza alcuna data verificata', () => {
     const feed = caiBoardToFeed({ boardItems: [
       {id:'x', title:'Senza fonte', category:'news', sourceUrl:'javascript:alert(1)', publishedOn:'2026-11-30'},
