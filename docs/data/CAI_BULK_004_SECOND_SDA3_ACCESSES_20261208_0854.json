@@ -1,0 +1,1541 @@
+{
+  "scope": "Technical reserves only, not a release manifest. No authority opening assertion.",
+  "observedLocal": "2026-12-08T08:54:00+01:00",
+  "rows": [
+    {
+      "osmId": 9856950,
+      "caiId": 702,
+      "prop": {
+        "ref": "21",
+        "from": "Fontecchio",
+        "to": "Bominaco",
+        "distance": 6.5,
+        "sda": 3,
+        "issues_status": "sconosciuto",
+        "cai_scale": "E"
+      },
+      "archiveExact": true,
+      "edges": 378,
+      "observedRestrictedWays": [],
+      "nodes": [
+        [
+          5212387991,
+          0,
+          [
+            13.6617473,
+            42.2425293,
+            0
+          ],
+          [
+            {
+              "highway": "path",
+              "id": 538518071
+            },
+            {
+              "highway": "path",
+              "id": 708774448
+            },
+            {
+              "highway": "path",
+              "id": 708774449
+            }
+          ]
+        ],
+        [
+          2405273034,
+          0,
+          [
+            13.6063588,
+            42.23359,
+            0
+          ],
+          [
+            {
+              "highway": "unclassified",
+              "name": "Via San Pio",
+              "id": 76691289
+            },
+            {
+              "highway": "unclassified",
+              "id": 232155089
+            },
+            {
+              "highway": "unclassified",
+              "name": "Via San Pio",
+              "id": 243063905
+            }
+          ]
+        ]
+      ],
+      "deviation": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "distanceM": 6491.82,
+      "maxLegM": 112.1,
+      "disposition": "hold",
+      "title": "21 · Fontecchio – Bominaco",
+      "source": "https://www.parcosirentevelino.it/rete-sentieristica.php",
+      "note": "Il 21 Parco S.Pio–Bominaco è in Verifica; percorso CAI ha denominazione differente e estremi che richiedono confronto. Non usare il 21 per colmare il lotto.",
+      "screen": {
+        "osmId": 9856950,
+        "caiId": 702,
+        "sda": 3,
+        "ref": "21",
+        "from": "Fontecchio",
+        "to": "Bominaco",
+        "lengthM": 6492,
+        "publicRowsCompared": 226,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      }
+    },
+    {
+      "osmId": 9864584,
+      "caiId": 19149,
+      "prop": {
+        "ref": "20B",
+        "from": "Campana",
+        "to": "Terranera",
+        "distance": 4.6,
+        "sda": 3,
+        "issues_status": "sconosciuto",
+        "cai_scale": "E"
+      },
+      "archiveExact": true,
+      "edges": 267,
+      "observedRestrictedWays": [],
+      "nodes": [
+        [
+          2468319015,
+          0,
+          [
+            13.5661691,
+            42.244527,
+            0
+          ],
+          [
+            {
+              "highway": "residential",
+              "name": "Via Capo la Terra",
+              "id": 239018750
+            },
+            {
+              "highway": "track",
+              "id": 631596221
+            }
+          ]
+        ],
+        [
+          5964133323,
+          0,
+          [
+            13.5436762,
+            42.2365798,
+            0
+          ],
+          [
+            {
+              "highway": "path",
+              "id": 631582330
+            },
+            {
+              "highway": "track",
+              "id": 631582349
+            }
+          ]
+        ]
+      ],
+      "deviation": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "distanceM": 4557.08,
+      "maxLegM": 104.62,
+      "operatorGeometryCompare": {
+        "vertices": 539,
+        "distanceM": 5015.06,
+        "caiToOperator": [
+          26.5,
+          47.1
+        ],
+        "operatorToCai": [
+          73.78,
+          458.96
+        ],
+        "strictEndpointPairM": [
+          [
+            2640.91,
+            16.8
+          ],
+          [
+            639.48,
+            2037.24
+          ]
+        ]
+      },
+      "disposition": "hold",
+      "title": "20B · Campana – Terranera",
+      "source": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4397",
+      "note": "Parco dichiara aperto il proprio 20B; non riproporre lo stato sulla linea CAI con variante non risolta. Confronto GPX: estremi disallineati 16,8 m e 639,48 m (verso inverso), max 458,96 m. GPX di confronto non importato.",
+      "screen": {
+        "osmId": 9864584,
+        "caiId": 19149,
+        "sda": 3,
+        "ref": "20B",
+        "from": "Campana",
+        "to": "Terranera",
+        "lengthM": 4557,
+        "publicRowsCompared": 226,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      }
+    },
+    {
+      "osmId": 11053105,
+      "caiId": 16907,
+      "prop": {
+        "ref": "M11",
+        "from": "Buttogno",
+        "to": "Monte Mater",
+        "distance": 4.4,
+        "sda": 3,
+        "issues_status": "sconosciuto",
+        "cai_scale": "EE"
+      },
+      "archiveExact": true,
+      "edges": 203,
+      "observedRestrictedWays": [],
+      "nodes": [
+        [
+          3224663036,
+          0,
+          [
+            8.4477584,
+            46.1403258,
+            0
+          ],
+          [
+            {
+              "highway": "service",
+              "name": "Via Undici Febbraio",
+              "service": "alley",
+              "id": 316358588
+            },
+            {
+              "highway": "service",
+              "name": "Via Venezia",
+              "service": "alley",
+              "id": 316499920
+            },
+            {
+              "highway": "service",
+              "name": "Via Undici Febbraio",
+              "service": "alley",
+              "id": 575345208
+            }
+          ]
+        ],
+        [
+          4541973296,
+          0,
+          [
+            8.4267928,
+            46.1613789,
+            0
+          ],
+          [
+            {
+              "highway": "path",
+              "id": 458347295
+            },
+            {
+              "highway": "path",
+              "id": 798732159
+            }
+          ]
+        ]
+      ],
+      "deviation": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "distanceM": 4349.08,
+      "maxLegM": 82.84,
+      "disposition": "reserve",
+      "title": "M11 · Buttogno – Monte Mater",
+      "source": "https://www.estmonterosa.it/catasto-percorsi-vco-valle-vigezzo-settore-m.html",
+      "note": "Partenza esatta a Via Undici Febbraio/Via Venezia; catasto di sezione 4,30 km, CAI corrente 4,4, geometria misurata 4,349, nessuna dichiarazione attuale di apertura.",
+      "screen": {
+        "osmId": 11053105,
+        "caiId": 16907,
+        "sda": 3,
+        "ref": "M11",
+        "from": "Buttogno",
+        "to": "Monte Mater",
+        "lengthM": 4349,
+        "publicRowsCompared": 634,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      }
+    },
+    {
+      "osmId": 13389836,
+      "caiId": 15777,
+      "prop": {
+        "ref": "922",
+        "from": "Ferla",
+        "to": "Sella Filipporto",
+        "distance": 12.4,
+        "sda": 3,
+        "issues_status": "sconosciuto",
+        "cai_scale": "E"
+      },
+      "archiveExact": true,
+      "edges": 502,
+      "observedRestrictedWays": [],
+      "nodes": [
+        [
+          5206203960,
+          0,
+          [
+            14.9398944,
+            37.12298,
+            0
+          ],
+          [
+            {
+              "highway": "tertiary",
+              "name": "Via del Mercato",
+              "id": 45442588
+            },
+            {
+              "highway": "unclassified",
+              "name": "Contrada Pizzillo",
+              "id": 213826319
+            },
+            {
+              "highway": "unclassified",
+              "id": 213826340
+            },
+            {
+              "highway": "tertiary",
+              "name": "Via Padre Edoardo Lanteri",
+              "id": 303630668
+            }
+          ]
+        ],
+        [
+          253953664,
+          0,
+          [
+            15.0172717,
+            37.1331048,
+            0
+          ],
+          [
+            {
+              "highway": "path",
+              "name": "Sentiero 4",
+              "foot": "yes",
+              "id": 45348696
+            },
+            {
+              "highway": "unclassified",
+              "name": "Strada regionale Ferla-Pantalica-Sortino",
+              "access": "permissive",
+              "ref": "SR11",
+              "id": 210806786
+            },
+            {
+              "highway": "unclassified",
+              "name": "Strada regionale Ferla-Pantalica-Sortino",
+              "access": "permissive",
+              "ref": "SR11",
+              "id": 1171295891
+            }
+          ]
+        ]
+      ],
+      "deviation": [
+        [
+          0,
+          0.46
+        ],
+        [
+          0,
+          1.32
+        ]
+      ],
+      "distanceM": 12397.57,
+      "maxLegM": 160.72,
+      "disposition": "reserve",
+      "title": "922 · Ferla – Sella di Filipporto",
+      "source": "https://www.visitsicily.eu/pantalica/",
+      "note": "Partenza in paese via del Mercato, arrivo strada regionale a Sella di Filipporto; regime accessi riserva distinto dal crollo di Ponte Diga, non promettere accesso auto o orari.",
+      "screen": {
+        "osmId": 13389836,
+        "caiId": 15777,
+        "sda": 3,
+        "ref": "922",
+        "from": "Ferla",
+        "to": "Sella Filipporto",
+        "lengthM": 12396,
+        "publicRowsCompared": 80,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      }
+    },
+    {
+      "osmId": 13439745,
+      "caiId": 18853,
+      "prop": {
+        "ref": "520",
+        "from": "Scala Greca",
+        "to": "Casino Grande",
+        "distance": 7.8,
+        "sda": 3,
+        "issues_status": "sconosciuto",
+        "cai_scale": "E"
+      },
+      "archiveExact": true,
+      "edges": 308,
+      "observedRestrictedWays": [],
+      "nodes": [
+        [
+          2696306386,
+          0,
+          [
+            15.1749939,
+            37.1169848,
+            0
+          ],
+          [
+            {
+              "highway": "path",
+              "name": "Scala dei Monti Climiti",
+              "id": 395092308
+            },
+            {
+              "highway": "path",
+              "id": 992573555
+            },
+            {
+              "highway": "path",
+              "id": 1002398761
+            }
+          ]
+        ],
+        [
+          3984470925,
+          0,
+          [
+            15.1398423,
+            37.1411457,
+            0
+          ],
+          [
+            {
+              "highway": "path",
+              "id": 395620203
+            },
+            {
+              "highway": "path",
+              "id": 685041653
+            }
+          ]
+        ]
+      ],
+      "deviation": [
+        [
+          0,
+          0.64
+        ],
+        [
+          0,
+          0.53
+        ]
+      ],
+      "distanceM": 7800.2,
+      "maxLegM": 158,
+      "disposition": "hold",
+      "title": "520 · Scala Greca – Casino Grande",
+      "source": "https://osm2cai.cai.it/hiking-route/id/18853",
+      "note": "Due incroci di sentiero; accesso iniziale non ancora dimostrato.",
+      "screen": {
+        "osmId": 13439745,
+        "caiId": 18853,
+        "sda": 3,
+        "ref": "520",
+        "from": "Scala Greca",
+        "to": "Casino Grande",
+        "lengthM": 7800,
+        "publicRowsCompared": 30,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      }
+    },
+    {
+      "osmId": 14630834,
+      "caiId": 19453,
+      "prop": {
+        "ref": "5B",
+        "from": "Veulla",
+        "to": "Ruderi Alto Forno",
+        "distance": 3,
+        "sda": 3,
+        "issues_status": "sconosciuto",
+        "cai_scale": "E"
+      },
+      "archiveExact": true,
+      "edges": 246,
+      "observedRestrictedWays": [],
+      "nodes": [
+        [
+          1277047404,
+          2195.499,
+          [
+            7.6108501,
+            45.683624,
+            0
+          ],
+          [
+            {
+              "highway": "path",
+              "id": 112325172
+            },
+            {
+              "highway": "path",
+              "id": 221177301
+            },
+            {
+              "highway": "path",
+              "id": 1098335282
+            }
+          ]
+        ],
+        [
+          2302314500,
+          0,
+          [
+            7.5863956,
+            45.6730653,
+            0
+          ],
+          [
+            {
+              "highway": "path",
+              "id": 209619148
+            },
+            {
+              "highway": "path",
+              "id": 221177301
+            }
+          ]
+        ]
+      ],
+      "deviation": [
+        [
+          2138.36,
+          2195.5
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "distanceM": 3007.63,
+      "maxLegM": 59.88,
+      "disposition": "hold",
+      "title": "5B · Veulla – Ruderi Altoforno",
+      "source": "https://montavic.it/home-page-2/giroparchi/",
+      "note": "OSM attuale non contiene l'intero itinerario d'archivio; oltre 2,19 km di scarto al punto iniziale. Non creare accesso.",
+      "screen": {
+        "osmId": 14630834,
+        "caiId": 19453,
+        "sda": 3,
+        "ref": "5B",
+        "from": "Veulla",
+        "to": "Ruderi Alto Forno",
+        "lengthM": 3008,
+        "publicRowsCompared": 2104,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      }
+    },
+    {
+      "osmId": 15885822,
+      "caiId": 1414,
+      "prop": {
+        "ref": "313",
+        "from": "Monteponi (Iglesias)",
+        "to": "Nebida",
+        "distance": 10.1,
+        "sda": 3,
+        "issues_status": "sconosciuto",
+        "cai_scale": "E"
+      },
+      "archiveExact": true,
+      "edges": 467,
+      "observedRestrictedWays": [],
+      "nodes": [
+        [
+          4450419797,
+          0,
+          [
+            8.4378115,
+            39.3116333,
+            0
+          ],
+          [
+            {
+              "highway": "residential",
+              "name": "Via Fontana Chessa",
+              "id": 447981388
+            },
+            {
+              "highway": "residential",
+              "name": "Via Corallo",
+              "id": 620556857
+            },
+            {
+              "highway": "residential",
+              "name": "Via Fontana Chessa",
+              "id": 860338415
+            }
+          ]
+        ],
+        [
+          1504139128,
+          0,
+          [
+            8.512236,
+            39.3013851,
+            0
+          ],
+          [
+            {
+              "highway": "unclassified",
+              "id": 137126578
+            },
+            {
+              "highway": "service",
+              "id": 1279955167
+            }
+          ]
+        ]
+      ],
+      "deviation": [
+        [
+          2.18,
+          6.91
+        ],
+        [
+          2.36,
+          8.45
+        ]
+      ],
+      "distanceM": 10091.13,
+      "maxLegM": 112.33,
+      "operatorGeometryCompare": {
+        "vertices": 557,
+        "distanceM": 9829.56,
+        "caiToOperator": [
+          7.48,
+          23.41
+        ],
+        "operatorToCai": [
+          5.41,
+          12.15
+        ],
+        "strictEndpointPairM": [
+          [
+            6502.99,
+            43.28
+          ],
+          [
+            6.24,
+            6543.37
+          ]
+        ]
+      },
+      "disposition": "reserve",
+      "title": "313 · Monteponi – Nebida per Monte Scorra",
+      "source": "https://www.sardegnasentieri.it/sentiero/da-monteponi-nebida-con-tappa-monte-scorra-d-313",
+      "note": "Fonte gestore confrontata per sola verifica, linee entro 23,41 m vertice-segmento; conservare geometria CAI, non riprodurre GPX FoReSTAS. Capolinea sulla rete viaria, distinguere aree minerarie non accessibili.",
+      "screen": {
+        "osmId": 15885822,
+        "caiId": 1414,
+        "sda": 3,
+        "ref": "313",
+        "from": "Monteponi (Iglesias)",
+        "to": "Nebida",
+        "lengthM": 10092,
+        "publicRowsCompared": 47,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      }
+    },
+    {
+      "osmId": 15900183,
+      "caiId": 901,
+      "prop": {
+        "ref": "512",
+        "from": "Villaggio Normann",
+        "to": "Gonnesa",
+        "distance": 12.9,
+        "sda": 3,
+        "issues_status": "sconosciuto",
+        "cai_scale": "T"
+      },
+      "archiveExact": true,
+      "edges": 651,
+      "observedRestrictedWays": [],
+      "nodes": [
+        [
+          957026971,
+          0,
+          [
+            8.4807219,
+            39.2880383,
+            0
+          ],
+          [
+            {
+              "highway": "unclassified",
+              "id": 1154696197
+            },
+            {
+              "highway": "unclassified",
+              "access": "permissive",
+              "motor_vehicle": "permissive",
+              "id": 1175562475
+            },
+            {
+              "highway": "unclassified",
+              "id": 1175724579
+            }
+          ]
+        ],
+        [
+          957009902,
+          0,
+          [
+            8.473262,
+            39.259853,
+            0
+          ],
+          [
+            {
+              "highway": "residential",
+              "name": "Località Si Pasca",
+              "id": 82198053
+            },
+            {
+              "highway": "residential",
+              "name": "Vico di Via Guido Rossa",
+              "id": 143944748
+            },
+            {
+              "highway": "residential",
+              "name": "Via Giuseppe Rossa",
+              "id": 1175576671
+            }
+          ]
+        ]
+      ],
+      "deviation": [
+        [
+          0,
+          4.25
+        ],
+        [
+          0,
+          0.02
+        ]
+      ],
+      "distanceM": 12841.07,
+      "maxLegM": 170.98,
+      "disposition": "hold",
+      "title": "512 · Normann – Gonnesa",
+      "source": "https://www.sardegnasentieri.it/node/1426",
+      "note": "Rete FoReSTAS riporta suddivisioni, verificare lunghezza totale e relazione col 511/513; non estrapolare 6,5 km del primo segmento all'intero percorso.",
+      "screen": {
+        "osmId": 15900183,
+        "caiId": 901,
+        "sda": 3,
+        "ref": "512",
+        "from": "Villaggio Normann",
+        "to": "Gonnesa",
+        "lengthM": 12843,
+        "publicRowsCompared": 47,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      }
+    },
+    {
+      "osmId": 17445928,
+      "caiId": 4845,
+      "prop": {
+        "ref": "514",
+        "from": "Santa Maria di Acquasanta",
+        "to": "Vallesaggia di Acquasanta",
+        "distance": 1.8,
+        "sda": 3,
+        "issues_status": "sconosciuto",
+        "cai_scale": "E"
+      },
+      "archiveExact": true,
+      "edges": 215,
+      "observedRestrictedWays": [],
+      "nodes": [
+        [
+          759936960,
+          0,
+          [
+            13.4141075,
+            42.7783564,
+            0
+          ],
+          [
+            {
+              "highway": "residential",
+              "id": 60698307
+            },
+            {
+              "highway": "residential",
+              "id": 439021274
+            }
+          ]
+        ],
+        [
+          2266869295,
+          0,
+          [
+            13.4130585,
+            42.7771497,
+            0
+          ],
+          [
+            {
+              "highway": "path",
+              "id": 217419601
+            },
+            {
+              "highway": "path",
+              "name": "Cocoscia",
+              "id": 1095846367
+            },
+            {
+              "id": 1263581984
+            }
+          ]
+        ]
+      ],
+      "deviation": [
+        [
+          2.63,
+          4.91
+        ],
+        [
+          3.37,
+          15.31
+        ]
+      ],
+      "distanceM": 1797.34,
+      "maxLegM": 37.28,
+      "disposition": "reserve",
+      "title": "514 · Santa Maria di Acquasanta – Vallesaggia",
+      "source": "https://www.caiascoli.it/itinerario-8/",
+      "note": "Parte su strada residenziale. Itinerario storico CAI Ascoli conferma accesso da Santa Maria e passaggio Valle Saggia, non è lo stesso itinerario completo (Pizzo dell'Arco, numerazione storica). Flessione massima verso CAI 15,31 m in OSM; usare catasto corrente.",
+      "screen": {
+        "osmId": 17445928,
+        "caiId": 4845,
+        "sda": 3,
+        "ref": "514",
+        "from": "Santa Maria di Acquasanta",
+        "to": "Vallesaggia di Acquasanta",
+        "lengthM": 1797,
+        "publicRowsCompared": 226,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      }
+    },
+    {
+      "osmId": 18593549,
+      "caiId": 27848,
+      "prop": {
+        "ref": "503",
+        "from": "Area Sportiva Tornareccio",
+        "to": "Mura Megalitiche",
+        "distance": 8.2,
+        "sda": 3,
+        "issues_status": "sconosciuto",
+        "cai_scale": "E"
+      },
+      "archiveExact": true,
+      "edges": 654,
+      "observedRestrictedWays": [],
+      "nodes": [
+        [
+          893509661,
+          0,
+          [
+            14.4169589,
+            42.0249916,
+            0
+          ],
+          [
+            {
+              "highway": "track",
+              "id": 996948661
+            },
+            {
+              "highway": "tertiary",
+              "id": 1074171914
+            }
+          ]
+        ],
+        [
+          7988330638,
+          0,
+          [
+            14.3958842,
+            42.0315576,
+            0
+          ],
+          [
+            {
+              "highway": "footway",
+              "id": 856811565
+            },
+            {
+              "highway": "path",
+              "id": 856943221
+            },
+            {
+              "highway": "footway",
+              "id": 996928416
+            },
+            {
+              "highway": "track",
+              "id": 1089499188
+            }
+          ]
+        ]
+      ],
+      "deviation": [
+        [
+          0,
+          0.39
+        ],
+        [
+          0,
+          0.5
+        ]
+      ],
+      "distanceM": 8087.85,
+      "maxLegM": 101.61,
+      "disposition": "reserve",
+      "title": "503 · Tornareccio – Mura megalitiche di Monte Pallano",
+      "source": "https://www.associazionesangroaventino.it/index.php?Itemid=266&id=67&option=com_content&view=article",
+      "note": "Il gestore territoriale descrive il 503 da tornante campo sportivo a mura; partenza esatta sulla strada e geografia riconciliata con la scheda comunale Monte Pallano.",
+      "screen": {
+        "osmId": 18593549,
+        "caiId": 27848,
+        "sda": 3,
+        "ref": "503",
+        "from": "Area Sportiva Tornareccio",
+        "to": "Mura Megalitiche",
+        "lengthM": 8088,
+        "publicRowsCompared": 46,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      }
+    },
+    {
+      "osmId": 18642708,
+      "caiId": 27890,
+      "prop": {
+        "ref": "815",
+        "from": "Villa Santa Croce",
+        "to": "Vallata",
+        "distance": 3.6,
+        "sda": 3,
+        "issues_status": "sconosciuto",
+        "cai_scale": "E"
+      },
+      "archiveExact": true,
+      "edges": 305,
+      "observedRestrictedWays": [],
+      "nodes": [
+        [
+          4685485997,
+          0,
+          [
+            14.292847,
+            41.186411,
+            0
+          ],
+          [
+            {
+              "highway": "unclassified",
+              "id": 395751854
+            },
+            {
+              "highway": "track",
+              "id": 395751858
+            },
+            {
+              "highway": "living_street",
+              "id": 474639303
+            }
+          ]
+        ],
+        [
+          3985792351,
+          0,
+          [
+            14.3219887,
+            41.1885489,
+            0
+          ],
+          [
+            {
+              "highway": "residential",
+              "name": "Piazzetta delle Chiacchiere",
+              "id": 161324015
+            },
+            {
+              "highway": "residential",
+              "name": "Via Villa Santa Croce",
+              "id": 395751855
+            }
+          ]
+        ]
+      ],
+      "deviation": [
+        [
+          14.61,
+          22.47
+        ],
+        [
+          0,
+          16.95
+        ]
+      ],
+      "distanceM": 3791.37,
+      "maxLegM": 46.42,
+      "disposition": "reserve",
+      "title": "815 · Villa Santa Croce – Vallata",
+      "source": "https://www.caicampania.it/wp-content/uploads/2024/01/Programma-Cai-2024.pdf#page=38",
+      "note": "Partenza al nodo di Via Villa Santa Croce/Piazzetta delle Chiacchiere. Invertire geometria CAI per la direzione registrata, non riportare dislivello asimmetrico invertito. Il programma CAI Caserta conferma i due abitati collegati; separate le metriche della gita 2024.",
+      "screen": {
+        "osmId": 18642708,
+        "caiId": 27890,
+        "sda": 3,
+        "ref": "815",
+        "from": "Villa Santa Croce",
+        "to": "Vallata",
+        "lengthM": 3791,
+        "publicRowsCompared": 34,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      }
+    },
+    {
+      "osmId": 19120296,
+      "caiId": 28325,
+      "prop": {
+        "ref": "503",
+        "from": "Pereto",
+        "to": "Cima di Vallevona",
+        "distance": 12,
+        "sda": 3,
+        "issues_status": "sconosciuto",
+        "cai_scale": "E"
+      },
+      "archiveExact": true,
+      "edges": 505,
+      "observedRestrictedWays": [],
+      "nodes": [
+        [
+          5304467066,
+          0,
+          [
+            13.1634148,
+            42.0181282,
+            0
+          ],
+          [
+            {
+              "highway": "path",
+              "foot": "yes",
+              "id": 321604010
+            },
+            {
+              "highway": "path",
+              "foot": "yes",
+              "id": 549114970
+            },
+            {
+              "highway": "path",
+              "id": 549114971
+            }
+          ]
+        ],
+        [
+          6069497205,
+          0,
+          [
+            13.1014418,
+            42.0490154,
+            0
+          ],
+          [
+            {
+              "highway": "track",
+              "id": 645772241
+            },
+            {
+              "highway": "path",
+              "id": 732086124
+            },
+            {
+              "highway": "track",
+              "id": 732086125
+            },
+            {
+              "highway": "path",
+              "id": 1385044355
+            }
+          ]
+        ]
+      ],
+      "deviation": [
+        [
+          0,
+          4.43
+        ],
+        [
+          0,
+          11.04
+        ]
+      ],
+      "distanceM": 10876.79,
+      "maxLegM": 159.53,
+      "disposition": "hold",
+      "title": "503 · Pereto – Cima di Vallevona",
+      "source": "https://www.parcomontisimbruini.it/pdf/Elenco-sentieri.pdf#page=2",
+      "note": "Due estremi privi di strada verificata; PDF Parco descrive itinerario più lungo del Sentiero Italia, non prova una partenza da Pereto per questa linea.",
+      "screen": {
+        "osmId": 19120296,
+        "caiId": 28325,
+        "sda": 3,
+        "ref": "503",
+        "from": "Pereto",
+        "to": "Cima di Vallevona",
+        "lengthM": 10875,
+        "publicRowsCompared": 226,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      }
+    },
+    {
+      "osmId": 12311531,
+      "caiId": 11115,
+      "prop": {
+        "ref": "301",
+        "from": "Piana degli Albanesi",
+        "to": "Ponte Arcera - SS118",
+        "distance": 16.5,
+        "sda": 3,
+        "issues_status": "sconosciuto",
+        "cai_scale": "E"
+      },
+      "archiveExact": true,
+      "edges": 599,
+      "observedRestrictedWays": [],
+      "nodes": [
+        [
+          305043644,
+          0,
+          [
+            13.2853821,
+            37.9959776,
+            0
+          ],
+          [
+            {
+              "highway": "tertiary",
+              "name": "Via Giorgio Kastrjota",
+              "ref": "SP5",
+              "id": 731991238
+            },
+            {
+              "highway": "tertiary",
+              "name": "Via Giorgio Kastrjota",
+              "ref": "SP5",
+              "id": 906832242
+            },
+            {
+              "highway": "residential",
+              "name": "Via Gaetano Petrotta",
+              "id": 1105452709
+            }
+          ]
+        ],
+        [
+          305044733,
+          0,
+          [
+            13.3845554,
+            37.9298361,
+            0
+          ],
+          [
+            {
+              "highway": "primary",
+              "name": "Ponte Arcera",
+              "id": 293563215
+            },
+            {
+              "highway": "primary",
+              "name": "Strada statale Corleonese Agrigentina",
+              "ref": "SS118",
+              "id": 477214850
+            }
+          ]
+        ]
+      ],
+      "deviation": [
+        [
+          0,
+          1.74
+        ],
+        [
+          0,
+          1.44
+        ]
+      ],
+      "distanceM": 16440.69,
+      "maxLegM": 179.17,
+      "disposition": "reserve",
+      "title": "301 · Piana degli Albanesi – Ponte Arcera",
+      "source": "https://www.artemisianet.it/sentieroitalia.htm",
+      "note": "Tratta documentata da cartografia storica commissione CAI Palermo, partenze stradali esatte SP5 e SS118. La moderna V09 Piana–Masseria Rossella è contenuta, ma non stesso itinerario (4,46 km in più e capolinea presso Ponte Arcera); rendere relazione di tratto comune e non rinominare V09. Non suggerire un proseguimento a piedi lungo la SS118.",
+      "screen": {
+        "osmId": 12311531,
+        "caiId": 11115,
+        "sda": 3,
+        "ref": "301",
+        "from": "Piana degli Albanesi",
+        "to": "Ponte Arcera - SS118",
+        "lengthM": 16446,
+        "publicRowsCompared": 13,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      }
+    },
+    {
+      "osmId": 9814770,
+      "caiId": 2043,
+      "prop": {
+        "ref": "O1",
+        "from": "Pescocostanzo",
+        "to": "Piano Cerreto",
+        "distance": 14.6,
+        "sda": 3,
+        "issues_status": "sconosciuto",
+        "cai_scale": "EE"
+      },
+      "archiveExact": true,
+      "edges": 1062,
+      "observedRestrictedWays": [],
+      "nodes": [
+        [
+          4653154818,
+          0,
+          [
+            14.0570011,
+            41.9003626,
+            0
+          ],
+          [
+            {
+              "highway": "secondary",
+              "name": "Strada Provinciale 55 di Pescocostanzo",
+              "ref": "SP55",
+              "id": 633916651
+            },
+            {
+              "highway": "path",
+              "id": 633930485
+            }
+          ]
+        ],
+        [
+          768597244,
+          0,
+          [
+            14.0474546,
+            41.9880448,
+            0
+          ],
+          [
+            {
+              "highway": "path",
+              "id": 178860229
+            },
+            {
+              "highway": "track",
+              "id": 471127125
+            }
+          ]
+        ]
+      ],
+      "deviation": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "distanceM": 14562.52,
+      "maxLegM": 80.79,
+      "disposition": "reserve",
+      "title": "O1 · Pescocostanzo – Piano Cerreto",
+      "source": "https://www.parcomajella.it/O1-da-Pescocostanzo-a-Piana-Cerreto-Cansano.htm",
+      "note": "Parco identifica stessa tratta 14,4 km e descrive la partenza; nodo SP55 esatto. Fonte autorevole corrente separata da stato catasto sconosciuto. Nessuna dichiarazione di verifica fisica.",
+      "screen": {
+        "osmId": 9814770,
+        "caiId": 2043,
+        "sda": 3,
+        "ref": "O1",
+        "from": "Pescocostanzo",
+        "to": "Piano Cerreto",
+        "lengthM": 14558,
+        "publicRowsCompared": 34,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      }
+    },
+    {
+      "osmId": 19449391,
+      "caiId": 28692,
+      "prop": {
+        "ref": "340",
+        "from": "Tempio di Antas",
+        "to": "Sa Corona Arrubia",
+        "distance": 3.8,
+        "sda": 3,
+        "issues_status": "sconosciuto",
+        "cai_scale": "EE"
+      },
+      "archiveExact": true,
+      "edges": 124,
+      "observedRestrictedWays": [],
+      "nodes": [
+        [
+          1714709528,
+          0,
+          [
+            8.499657,
+            39.3919501,
+            0
+          ],
+          [
+            {
+              "highway": "path",
+              "id": 70718959
+            },
+            {
+              "highway": "path",
+              "id": 159356897
+            }
+          ]
+        ],
+        [
+          955119176,
+          11.05,
+          [
+            8.5098525,
+            39.402915,
+            0
+          ],
+          [
+            {
+              "highway": "path",
+              "id": 81976299
+            },
+            {
+              "highway": "path",
+              "id": 81976302
+            },
+            {
+              "highway": "path",
+              "id": 1544804341
+            }
+          ]
+        ]
+      ],
+      "deviation": [
+        [
+          7.97,
+          22.01
+        ],
+        [
+          7.06,
+          19.58
+        ]
+      ],
+      "distanceM": 3763.83,
+      "maxLegM": 121.4,
+      "disposition": "hold",
+      "title": "340 · Antas – Sa Corona Arrubia",
+      "source": "https://www.sardegnasentieri.it/sentiero/parcheggio-antas-sa-corona-arrubia-d-340",
+      "note": "Il gestore dice parcheggio Antas; connessione del punto del catasto al parcheggio da verificare, soprattutto se l'accesso del sito è regolato.",
+      "screen": {
+        "osmId": 19449391,
+        "caiId": 28692,
+        "sda": 3,
+        "ref": "340",
+        "from": "Tempio di Antas",
+        "to": "Sa Corona Arrubia",
+        "lengthM": 3764,
+        "publicRowsCompared": 47,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      }
+    }
+  ],
+  "technicalReserves": [
+    11053105,
+    13389836,
+    15885822,
+    17445928,
+    18593549,
+    18642708,
+    12311531,
+    9814770
+  ],
+  "documentedReserveTotal": 30,
+  "publicDraftOriginal": 400,
+  "exclusions": 25,
+  "alreadyLive": 3,
+  "ambiguityOmitted": 2,
+  "arithmeticConservative": 400,
+  "arithmeticInclusive": 402,
+  "main": "44cd60f7754f26c6007546329f94e8d7a6b0ef7c",
+  "v09Comparison": {
+    "source": "https://sentieroitalia.cai.it/track/si-v09/",
+    "v09To301": {
+      "lengthM": 11981,
+      "within25": 1,
+      "within50": 1
+    },
+    "cai301ToV09": {
+      "lengthM": 16437.3,
+      "within25": 0.734,
+      "within50": 0.7368
+    },
+    "directEndSeparationM": 3675.5
+  },
+  "independentFilenamesOverlap": [
+    [
+      416,
+      432,
+      [
+        ".github/workflows/deploy.yml"
+      ]
+    ],
+    [
+      416,
+      441,
+      [
+        ".github/workflows/deploy.yml",
+        "src/components/GymsPage.tsx"
+      ]
+    ],
+    [
+      416,
+      423,
+      []
+    ],
+    [
+      432,
+      441,
+      [
+        ".github/workflows/deploy.yml"
+      ]
+    ],
+    [
+      432,
+      423,
+      []
+    ],
+    [
+      441,
+      423,
+      []
+    ]
+  ],
+  "publicChecks": {
+    "console": 200,
+    "bedinBivacchi": 404,
+    "bedinRifugi": 200,
+    "gymThumbManifest": 404,
+    "ferrataRioSeccoGpx": 404
+  }
+}
