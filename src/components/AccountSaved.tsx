@@ -1,7 +1,7 @@
 import { accountHref, type SavedTab } from '../lib/accountRoute';
 import { openMapWith } from '../lib/mapIntent';
 import { useSavedPlaces, useSavedRoutes } from '../lib/saved';
-import { nameFromSlug, useSavedDetails } from '../lib/savedDetails';
+import { useSavedDetails } from '../lib/savedDetails';
 import { venueHeight } from '../lib/venues';
 import { LinkTabs, Panel } from './AccountParts';
 import { useUnits } from './UnitsContext';
@@ -25,7 +25,7 @@ export function AccountSaved({ tab }: { tab: SavedTab }) {
     const route = details.routes.get(slug);
     return {
       slug,
-      name: route?.name ?? details.routeTitles?.get(slug) ?? (/^osm[-_]hiking[-_]\d+$/.test(slug) ? (details.ready ? 'Sentiero (titolo non disponibile)' : 'Caricamento titolo…') : nameFromSlug(slug)), 
+      name: route?.name ?? details.routeTitles?.get(slug) ?? (details.ready ? (/^osm[-_]hiking[-_]\d+$/.test(slug)?'Sentiero':'Percorso')+' (titolo non disponibile)' : 'Caricamento titolo…'), 
       meta: route ? `Percorso · ${units.distance(route.distanceM)} · +${units.height(route.gainM)}` : 'Percorso',
       open: () => openMapWith({ kind: 'route', slug }),
     };
@@ -35,7 +35,7 @@ export function AccountSaved({ tab }: { tab: SavedTab }) {
     const height = venue ? venueHeight(venue) : null;
     return {
       slug,
-      name: venue?.name ?? nameFromSlug(slug),
+      name: venue?.name ?? (details.ready?'Luogo (titolo non disponibile)':'Caricamento titolo…'),
       meta: height ? `Luogo · ${units.height(height.value)}` : 'Luogo',
       open: () => openMapWith({ kind: 'venue', slug }),
     };

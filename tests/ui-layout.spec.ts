@@ -309,9 +309,9 @@ test('mappe: canvas full-bleed nello stage per indici e dossier',async({page})=>
       if(!stage||!map)return false;
       const outer=stage.getBoundingClientRect(),inner=map.getBoundingClientRect();
       return outer.width>0&&outer.height>0&&inner.width>0&&inner.height>0&&
-        outer.right>=1437&&Math.abs(outer.width-inner.width)<=3&&Math.abs(outer.height-inner.height)<=3;
+        outer.right>=1437&&Math.abs(outer.width-inner.width)<=3&&Math.abs(outer.height-inner.height)<=3&&
+        getComputedStyle(map).borderRadius==='0px';
     }),{timeout:20000,message:'Full-bleed map bounds '+url}).toBe(true);
-    expect(await map.evaluate(el=>getComputedStyle(el).borderRadius)).toBe('0px');
   }
   await page.setViewportSize({width:390,height:844});
   await page.goto('/#rifugi');
@@ -362,16 +362,20 @@ test('altimetro permalink: grafico muove il cursore sulla mappa e lo azzera usce
   await page.goto('/route/osm-hiking-13956722/');
   const cursor=page.locator('#cb-route-map .cb-atlas-map-wrap');
   await expect(cursor).toHaveAttribute('data-cursor-ready','true',{timeout:50_000});
-  const svg=page.locator('.route-panel .profile-chart svg').first();
-  await expect(svg).toBeVisible({timeout:70_000});
-  await svg.scrollIntoViewIfNeeded();
-  const bounds=await svg.boundingBox();
+  const chart=page.locator('.route-panel .profile-chart').first();
+  await expect(chart.locator('svg')).toBeVisible({timeout:70_000});
+  await chart.scrollIntoViewIfNeeded();
+  const bounds=await chart.boundingBox();
   expect(bounds).not.toBeNull();
-  await page.mouse.move(bounds!.x+bounds!.width*.23,bounds!.y+bounds!.height*.5);
-  await expect.poll(()=>cursor.getAttribute('data-route-cursor')).not.toBe('none');
+  // Move on the HTML hit surface, after hydration; assert a real marker value.
+  await expect.poll(async()=>{
+    await chart.hover({position:{x:Math.max(1,Math.floor(bounds!.width*.23)),y:Math.max(1,Math.floor(bounds!.height*.5))}});
+    const marker=await cursor.getAttribute('data-route-cursor');
+    return Boolean(marker&&marker!=='none');
+  },{timeout:15000}).toBe(true);
   const before=await cursor.getAttribute('data-route-cursor');
   await page.mouse.move(bounds!.x+bounds!.width*.78,bounds!.y+bounds!.height*.5);
-  await expect.poll(async()=>await cursor.getAttribute('data-route-cursor')).not.toBe(before);
+  await expect.poll(async()=>{const marker=await cursor.getAttribute('data-route-cursor');return Boolean(marker&&marker!=='none'&&marker!==before);}).toBe(true);
   await page.mouse.move(10,10);
   await expect(cursor).toHaveAttribute('data-route-cursor','none');
 });
@@ -381,7 +385,13 @@ test('header documenti: ricerca fullscreen entro viewport e navigabile',async({p
   for(const url of ['/rifugi/osm-w-39173072/','/route/osm-hiking-13956722/']){
     for(const width of [390,1280,1664]){
       await page.setViewportSize({width,height:900});
-      await page.goto(url);
+      // The menu does not depend on map/third-party assets completing the load event.
+      // Retry only the known WebKit internal navigation failure, then require the real menu.
+      try { await page.goto(url,{waitUntil:'domcontentloaded'}); }
+      catch(error) {
+        if(!String(error).includes('WebKit encountered an internal error'))throw error;
+        await page.goto(url,{waitUntil:'domcontentloaded'});
+      }
       await page.locator('.cb-explore-trigger').click();
       const menu=page.getByRole('dialog',{name:'Esplora Cima Becco'});
       await expect(menu.getByRole('searchbox')).toBeVisible({timeout:45000});

@@ -16,7 +16,7 @@ const AccountActivityMap=lazy(()=>import('./AccountActivityMap'));
 const icons={trail:'route',ferrata:'quickdraw',climbing_route:'mountain'} as const;
 
 const fmt=(n:number)=>n.toLocaleString('it-IT');
-function readable(id:string):string{return id.replace(/^cragguide:/,'').replace(/[-_]/g,' ');}
+function unknownTitle(kind:MyTick['kind']){return (kind==='trail'?'Sentiero':kind==='ferrata'?'Ferrata':'Via')+' (titolo non disponibile)';}
 type MyTick={kind:'climbing_route'|'trail'|'ferrata';id:string;date:string;public:boolean};
 export function AccountCompleted({userId,summaryOnly=false,navigation}:{userId:string;summaryOnly?:boolean;navigation?:ReactNode}){
   const [ticks,setTicks]=useState<MyTick[]>([]);
@@ -58,8 +58,8 @@ export function AccountCompleted({userId,summaryOnly=false,navigation}:{userId:s
   const names=useMemo(()=>new Map(catalog.map(r=>[r.id,r.name])),[catalog]);
   const links=useMemo(()=>buildClimbingPermalinks(catalog),[catalog]);
   const locations=useMemo(()=>accountActivityLocation(catalog,links,official,reviewed),[catalog,links,official,reviewed]);
-  const name=(row:MyTick)=>row.kind==='climbing_route'?names.get(row.id)||readable(row.id):
-    row.kind==='trail'?trailNames.get(row.id)||readable(row.id):locations.ferratas.get(row.id)?.name||readable(row.id);
+  const name=(row:MyTick)=>row.kind==='climbing_route'?names.get(row.id)||unknownTitle(row.kind):
+    row.kind==='trail'?trailNames.get(row.id)||unknownTitle(row.kind):locations.ferratas.get(row.id)?.name||unknownTitle(row.kind);
   const summaries=useMemo(()=>({
     climbing_route:ticks.filter(r=>r.kind==='climbing_route').length,
     trail:ticks.filter(r=>r.kind==='trail').length,

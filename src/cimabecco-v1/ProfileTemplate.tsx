@@ -15,12 +15,13 @@ export type PublicProfileActivity = {
   atlasSlug?:string;
 };
 export function ProfileTemplate({
-  title, summary, activities, history, renderPreview,
+  title, summary, activities, history, renderPreview, cover,
 }:{
   title:string;
   summary:ReactNode;
   activities:readonly PublicProfileActivity[];
   history?:ReactNode;
+  cover?:ReactNode;
   renderPreview?:(activity:PublicProfileActivity)=>ReactNode;
 }){
   const spotlight=useActivitySpotlight(activities,item=>item.id);
@@ -35,6 +36,7 @@ export function ProfileTemplate({
       <div><button type="button" className="cbv1-profile__reset" onClick={spotlight.showCover}>Mostra copertina</button></div>
     </div>
   </div>:<div className="cbv1-profile__stage" aria-live="polite">
+    {!selected&&cover}
     <span className="cbv1-profile__stage-kicker">
       {selected?'PREFERITO CONDIVISO':'PROFILO PUBBLICO / CIMA BECCO'}
     </span>

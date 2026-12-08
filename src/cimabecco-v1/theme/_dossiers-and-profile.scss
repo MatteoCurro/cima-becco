@@ -158,3 +158,10 @@
   border-radius: 6px;
 }
 .cb-personal-diary-map > :first-child { min-height: 0; min-width: 0; }
+
+/* The cover is decorative; text remains readable and above the image. */
+.cbv1-profile__stage{position:relative;isolation:isolate}
+.cbv1-profile__cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.cbv1-profile__stage:has(.cbv1-profile__cover)::before{content:'';position:absolute;inset:0;background:linear-gradient(transparent 15%,rgba(0,0,0,.75));z-index:-1;pointer-events:none}
+.cb-personal-cover-preview{aspect-ratio:3/1;position:relative;overflow:hidden;background:var(--soft);border-radius:8px;margin-block:12px}
+.cb-personal-cover-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}

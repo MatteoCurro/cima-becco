@@ -85,7 +85,7 @@ export function ElevationProfile({
     };
   })();
 
-  const handleMove = (event: ReactPointerEvent<SVGSVGElement>) => {
+  const handleMove = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (!onHoverIndex) return;
     const rect = event.currentTarget.getBoundingClientRect();
     if(rect.width<=0)return;
@@ -101,15 +101,14 @@ export function ElevationProfile({
 
   return (
     <div className="profile">
-      <div className="profile-chart">
+      <div className="profile-chart"
+        onPointerMove={handleMove} onPointerDown={handleMove}
+        onPointerCancel={() => onHoverIndex?.(null)}
+        onPointerLeave={() => onHoverIndex?.(null)}>
         <svg
           viewBox={`0 0 ${W} ${H}`}
           preserveAspectRatio="none"
           style={{ height, width: '100%', display: 'block' }}
-          onPointerMove={handleMove}
-          onPointerDown={handleMove}
-          onPointerCancel={() => onHoverIndex?.(null)}
-          onPointerLeave={() => onHoverIndex?.(null)}
           role="img"
           aria-label={`Elevation profile, ${units.height(minEle)} to ${units.height(maxEle)}`}
         >
@@ -119,8 +118,6 @@ export function ElevationProfile({
               <stop offset="100%" stopColor="var(--accent)" stopOpacity="0.02" />
             </linearGradient>
           </defs>
-          {/* A painted hit surface keeps empty chart regions interactive in WebKit. */}
-          <rect x={0} y={0} width={W} height={H} fill="transparent" pointerEvents="all" aria-hidden="true"/>
           <path d={area} fill={`url(#${gradientId})`} />
           <path d={line} fill="none" stroke="var(--accent)" strokeWidth={2} vectorEffect="non-scaling-stroke" />
           {active && <line className="profile-guide" x1={active.x} x2={active.x} y1={0} y2={H} />}

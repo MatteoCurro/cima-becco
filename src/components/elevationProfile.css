@@ -9,10 +9,11 @@
 }
 /* Horizontal inspection of the altitude chart must keep pointer events on touch.
    Vertical page scrolling is still available on phones. */
-.profile-chart svg {
+.profile-chart {
   touch-action: pan-y;
   cursor: crosshair;
 }
+.profile-chart svg, .profile-y-labels { pointer-events: none; }
 .profile-guide {
   stroke: var(--ink);
   stroke-width: 1;
