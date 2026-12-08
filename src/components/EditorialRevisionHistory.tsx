@@ -3,8 +3,8 @@ import {EditorContentView} from '../lib/editorContentRender';
 import { differences, type Entry, type Revision, type RevisionTarget } from '../lib/editorialCms';
 
 /** Comparison and confirmation are UI-only; restoration stays in the revision controller. */
-export function EditorialRevisionHistory({ target, entry, revisions, dirty, pending, onRestore }: {
-  target: RevisionTarget; entry: Entry | null; revisions: readonly Revision[]; dirty: boolean; pending: boolean;
+export function EditorialRevisionHistory({ target, entry, revisions, dirty, pending, onRestore,readOnly=false }: {
+  target: RevisionTarget; entry: Entry | null; revisions: readonly Revision[]; dirty: boolean; pending: boolean;readOnly?:boolean;
   onRestore: (revision: Revision, confirmed: boolean) => Promise<boolean>;
 }) {
   const [chosen, setChosen] = useState<Revision | null>(null);
@@ -30,7 +30,7 @@ export function EditorialRevisionHistory({ target, entry, revisions, dirty, pend
           <div><strong>Revisione {chosen.revision_no}</strong>{item.key==='description_v1'?chosen.content.description_v1?<div className="cb-news-rich-body"><EditorContentView value={chosen.content.description_v1}/></div>:<p>Testo semplice</p>:<pre>{item.after || 'Non compilato'}</pre>}</div>
         </div>
       </div>)}
-      {dirty ? <p>Salva o scarta le modifiche locali prima di ripristinare.</p> : <form onSubmit={event => {
+      {readOnly?<p>Sola consultazione. Ripristino disabilitato.</p>:dirty ? <p>Salva o scarta le modifiche locali prima di ripristinare.</p> : <form onSubmit={event => {
         event.preventDefault();
         if (!confirmed || pending || !diff.length) return;
         // A successful restore changes the entry ID; the parent remounts this view.

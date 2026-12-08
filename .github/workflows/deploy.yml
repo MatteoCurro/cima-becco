@@ -160,6 +160,9 @@ jobs:
           # Verified CMS release, independently reversible. Other candidate features remain dark.
           VITE_CMS_RICH_DESCRIPTION_ENABLED: ${{ steps.editorial.outputs.atlas_cms_enabled }}
           VITE_ATLAS_GENERIC_CMS_ENABLED: ${{ steps.editorial.outputs.atlas_cms_enabled }}
+          # Admin-only opt-in visual preview; publisher/JSON source stays unchanged.
+          VITE_ATLAS_V2_CMS_PREVIEW_ENABLED: ${{ vars.CIMABECCO_ATLAS_V2_PREVIEW_ENABLED != 'false' && steps.editorial.outputs.atlas_cms_enabled == 'true' && 'true' || 'false' }}
+          VITE_ATLAS_V2_CMS_PREVIEW_READ_ONLY: 'true'
           VITE_ATLAS_SHELTER_CATALOG_ENABLED: ${{ steps.editorial.outputs.atlas_cms_enabled }}
           VITE_PROFILE_COVER_ENABLED: 'false'
           VITE_CANONICAL_FAVORITES_ENABLED: 'false'

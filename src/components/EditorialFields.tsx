@@ -37,26 +37,26 @@ function RichDescriptionField({draft,onChange,disabled,problem,onPlainChange}:{d
   </div>;
 }
 
-export function EditorialRevisionForm({ fields, draft, onChange, onSave, onDiscard, dirty, pending, saveLabel = 'Salva bozza', onRichChange, richProblem='', editorEpoch=0 }: {
+export function EditorialRevisionForm({ fields, draft, onChange, onSave, onDiscard, dirty, pending, saveLabel = 'Salva bozza', onRichChange, richProblem='', editorEpoch=0, readOnly=false }: {
   fields: readonly FieldKey[]; draft: EditorialContent;
   onChange: (field: FieldKey, value: string) => void;
   onSave: () => void; onDiscard: () => void; dirty: boolean; pending: boolean; saveLabel?: string;
-  onRichChange?:(body:unknown)=>void;richProblem?:string;editorEpoch?:number;
+  onRichChange?:(body:unknown)=>void;richProblem?:string;editorEpoch?:number;readOnly?:boolean;
 }) {
   function submit(event: FormEvent) {
     event.preventDefault();
-    if (dirty && !pending && !richProblem) onSave();
+    if (!readOnly && dirty && !pending && !richProblem) onSave();
   }
   return <form className="cb-editorial-catalog__form" onSubmit={submit} aria-busy={pending}>
     {fields.map(field => field==='description'&&onRichChange&&richDescriptionEnabled()?
-      <RichDescriptionField key={'rich-'+editorEpoch} draft={draft} onChange={onRichChange} disabled={pending} problem={richProblem} onPlainChange={value=>onChange(field,value)}/>:
+      <RichDescriptionField key={'rich-'+editorEpoch} draft={draft} onChange={onRichChange} disabled={pending||readOnly} problem={richProblem} onPlainChange={value=>onChange(field,value)}/>:
       <EditorialField key={field} field={field} value={draft[field] ?? ''}
-      onChange={value => onChange(field, value)} disabled={pending||(field==='description'&&Boolean(draft.description_v1))} />)}
+      onChange={value => onChange(field, value)} disabled={readOnly||pending||(field==='description'&&Boolean(draft.description_v1))} />)}
     {draft.description_v1&&!richDescriptionEnabled()&&<p role="status">La descrizione formattata è conservata. Attendi l’abilitazione dell’editor per modificarla.</p>}
     <div className="cb-editorial-workspace__bar">
-      <button className="btn btn-accent" type="submit" disabled={pending || !dirty || Boolean(richProblem)}>{saveLabel}</button>
+      <button className="btn btn-accent" type="submit" disabled={readOnly || pending || !dirty || Boolean(richProblem)}>{saveLabel}</button>
       {dirty && <button className="btn btn-light" type="button" disabled={pending} onClick={onDiscard}>Scarta modifiche locali</button>}
-      <span>{pending ? 'Operazione in corso…' : dirty ? 'Modifiche non salvate' : 'Nessuna modifica locale'}</span>
+      <span>{readOnly?'Sola consultazione':pending ? 'Operazione in corso…' : dirty ? 'Modifiche non salvate' : 'Nessuna modifica locale'}</span>
     </div>
   </form>;
 }

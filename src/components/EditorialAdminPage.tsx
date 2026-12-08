@@ -1,3 +1,4 @@
+import {atlasV2PreviewAvailable,atlasV2PreviewEnabled,atlasV2PreviewReadOnly} from '../lib/atlasV2Cms';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { useAuthUser } from '../lib/auth';
 import { COMMUNITY_ACCOUNTS_READY } from '../lib/communityAccess';
@@ -69,6 +70,7 @@ function AdminSession({accountId}:{accountId:string}) {
     : 'Impossibile verificare i permessi. Nessun dato amministrativo è stato caricato.'}</p></AdminFrame>;
 
   const search=window.location.search;
+  const preview=atlasV2PreviewReadOnly()&&atlasV2PreviewEnabled();
   const destination=readAtlasEditorialDestination(search);
   const requestedCategory=readCatalogCategory(search);
   const generic=readGenericEditorialScope(search);
@@ -79,7 +81,7 @@ function AdminSession({accountId}:{accountId:string}) {
   const mediaView=LazyMedia?readEditorialMediaView(search):null;
   const media=mediaView!==null;
   const overview=media||moderation?null:readAdminOverviewView(search)??(destination.mode==='catalog'&&!requestedCategory&&!search?'overview':null);
-  const content = media && LazyMedia ? <Suspense fallback={<p role="status">Apertura libreria media…</p>}>
+  const content = preview&&(media||moderation||overview==='claims'||overview==='assignments')?<p>Questa funzione operativa resta nel CMS attuale. Esci dall’anteprima per utilizzarla.</p>:media && LazyMedia ? <Suspense fallback={<p role="status">Apertura libreria media…</p>}>
     <LazyMedia workspaceNav={unifiedWorkspace} gymId={mediaView?.gymId}/>
   </Suspense> : overview ? <Suspense fallback={<p role="status">Apertura della console…</p>}>
     <LazyOverview key={overview} view={overview} accountId={accountId}/>
@@ -102,6 +104,7 @@ function AdminSession({accountId}:{accountId:string}) {
       {id:'moderation',href:moderationHref,label:'Moderazione',current:moderation},
       ...(LazyMedia?[{id:'media' as const,href:editorialMediaHref(),label:'Libreria Media',current:media}]:[]),
     ]}>
+    {atlasV2PreviewAvailable()&&atlasV2PreviewReadOnly()&&<p className="cb-editorial-workspace__bar">{atlasV2PreviewEnabled()?<><strong>Anteprima CMS v2 · sola consultazione</strong><a className="btn btn-light" href={adminOverviewHref('overview')+'&anteprima=off'}>Torna al CMS attuale</a></>:<a className="btn btn-accent" href={adminOverviewHref('overview')+'&anteprima=v2'}>Apri anteprima CMS v2</a>}</p>}
     {content}
   </EditorialAdminConsole>;
 }
