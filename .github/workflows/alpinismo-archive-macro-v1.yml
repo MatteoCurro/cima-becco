@@ -1,4 +1,4 @@
-name: Alpinismo — V3 atlas links and preview data (archive only)
+name: Alpinismo — complete Wikidata snapshot recovery V3.1 (archive only)
 on:
   push:
     branches:
@@ -7,17 +7,17 @@ permissions:
   contents: read
   actions: read
 jobs:
-  v3:
+  reconcile:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
-          name: cimabecco-alpinismo-person-events-v2
-          run-id: 48071490856
+          name: cimabecco-alpinismo-person-preview-v3
+          run-id: 48073974186
           github-token: ${{ github.token }}
           path: build/previous
       - uses: actions/checkout@v4
@@ -26,20 +26,20 @@ jobs:
           path: build/current-atlas
           persist-credentials: false
           sparse-checkout: public/data/atlas
-      - name: Reconcile source identities and export staged preview
-        run: python3 -u archive/alpinismo/prepare_people_preview_v3.py --previous build/previous --atlas build/current-atlas/public/data/atlas --out build/v3 --lookup-limit 200
-      - name: Summary and artifact
+      - name: Recover all identity and source QID candidates using snapshot
+        run: python3 -u archive/alpinismo/reconcile_snapshot_v31.py --previous build/previous --atlas build/current-atlas/public/data/atlas --out build/v31
+      - name: Summary
         if: always()
         run: |
-          if [ -f build/v3/report.json ]; then
+          if [ -f build/v31/report.json ]; then
             echo '~~~json' >> "$GITHUB_STEP_SUMMARY"
-            cat build/v3/report.json >> "$GITHUB_STEP_SUMMARY"
+            cat build/v31/report.json >> "$GITHUB_STEP_SUMMARY"
             echo '~~~' >> "$GITHUB_STEP_SUMMARY"
           fi
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: cimabecco-alpinismo-person-preview-v3
-          path: build/v3/
+          name: cimabecco-alpinismo-reconciled-v31
+          path: build/v31/
           if-no-files-found: error
           retention-days: 30
