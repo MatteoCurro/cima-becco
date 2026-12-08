@@ -10,6 +10,7 @@ export type CaiIndexItemV1 = {
   gate: 'G0' | 'G1' | 'G2';
   href: string;
   external: boolean;
+  completeBasic: boolean;
   emblem?: { url: string; caption: string };
 };
 export type CaiIndexV1Props = {
@@ -58,7 +59,8 @@ export function CaiIndexV1({
         eyebrow={item.isSubsection ? 'SOTTOSEZIONE CAI' : 'SEZIONE CAI'}
         summary={item.external
           ? 'Consulta la directory ufficiale CAI.'
-          : item.gate === 'G0' ? 'Scheda anagrafica CAI' : 'Scheda verificata'}
+          : item.completeBasic ? 'Recapiti di base completi'
+            : item.gate === 'G0' ? 'Scheda anagrafica CAI' : 'Scheda verificata'}
         facts={item.region || undefined}
         media={item.emblem ? <img src={item.emblem.url} alt={'Stemma verificato: ' + item.name}
           loading="lazy" decoding="async" /> : undefined}

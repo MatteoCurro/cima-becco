@@ -1,4 +1,5 @@
 import { OrganizationPublishedBoardSlot } from './OrganizationPublishedBoardSlot';
+import { caiHasCompleteBasicProfile } from '../data/caiBasicProfile';
 import { ContextualEditorialAdminLink } from './ContextualEditorialAdminLink';
 import { lazy, Suspense } from 'react';
 import { usePublishedDescription } from '../lib/descriptionPublication';
@@ -392,9 +393,12 @@ export function CaiOrganizationsPage() {
   const filtered = catalogue.filter(e => e.displayName.toLocaleLowerCase('it')
     .includes(query.toLocaleLowerCase('it')));
   usePageTitle((current?.displayName || 'Sezioni del Club Alpino Italiano') + ' · Cima Becco');
-  const profileSummary = loaded && sourceProfilesLoaded
-    ? `${entities.length.toLocaleString('it-IT')} schede nel sito: ${verifiedEntities.length.toLocaleString('it-IT')} verificate, ${(entities.length - verifiedEntities.length).toLocaleString('it-IT')} anagrafiche.`
-    : 'Caricamento delle schede CAI…';
+  const basicComplete = useMemo(() => entities.filter(caiHasCompleteBasicProfile).length, [entities]);
+  const profileSummary = !loaded || !sourceProfilesLoaded
+    ? 'Caricamento delle schede CAI…'
+    : !release.isPublished || !sourceProfiles.length
+      ? `Repertorio parziale: ${entities.length.toLocaleString('it-IT')} schede disponibili.`
+      : `${entities.length.toLocaleString('it-IT')} schede · ${basicComplete.toLocaleString('it-IT')} con recapiti di base completi · ${verifiedEntities.length.toLocaleString('it-IT')} verificate editorialmente.`;
   // Gli indici classic e V1 condividono esattamente questo stesso controllo.
   const filterToolbar = (
     <div className="cbv1-cai__filters">
@@ -428,6 +432,7 @@ export function CaiOrganizationsPage() {
         gate: verified ? verified.quality.gate as 'G0' | 'G1' | 'G2' : 'G0' as const,
         href: verified ? SECTION_BASE + verified.slug + '/' : validDirectory,
         external: !verified,
+        completeBasic: verified ? caiHasCompleteBasicProfile(verified) : false,
         emblem: emblem ? { url: emblem.url,
           caption: [emblem.author, emblem.licence].filter(Boolean).join(' · ') } : undefined,
       };
@@ -481,7 +486,7 @@ export function CaiOrganizationsPage() {
                     alt="" loading="lazy"/>}
                 <h2>{o.displayName}</h2>
                 {o.region && <strong>{o.region}</strong>}
-                <span className="cb-atlas-card-go">{o.verified.quality.gate === 'G0' ? 'SCHEDA ANAGRAFICA' : 'SCHEDA VERIFICATA'} <AtlasIcon name="arrow-up-right" size={14}/></span>
+                <span className="cb-atlas-card-go">{caiHasCompleteBasicProfile(o.verified) ? 'RECAPITI DI BASE COMPLETI' : o.verified.quality.gate === 'G0' ? 'SCHEDA ANAGRAFICA' : 'SCHEDA VERIFICATA'} <AtlasIcon name="arrow-up-right" size={14}/></span>
               </a> :
               <div key={o.organizationId} className="cb-atlas-card">
                 <span className="cb-atlas-card-count">{String(i + 1).padStart(2, '0')}</span>
