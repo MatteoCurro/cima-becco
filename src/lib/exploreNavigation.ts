@@ -1,7 +1,7 @@
 import { homeHref } from './navigation';
 
 /** Sorgente unica delle categorie: menu, tab, URL e future estensioni. */
-export type ExploreKind = 'routes'|'ferrate'|'peaks'|'passi'|'laghi'|'rifugi'|'bivacchi'|'paesi'|'trekking'|'falesie'|'palestre'|'sezioni-cai';
+export type ExploreKind = 'routes'|'ferrate'|'peaks'|'passi'|'laghi'|'rifugi'|'bivacchi'|'paesi'|'trekking'|'falesie'|'palestre'|'sezioni-cai'|'alpinisti';
 export const EXPLORE_CATEGORIES: ReadonlyArray<{
   id:ExploreKind;label:string;menuLabel:string;hash:string;enabled:boolean;group:'Percorsi'|'Luoghi'|'Arrampicata'|'Organizzazioni';
 }> = [
@@ -16,6 +16,7 @@ export const EXPLORE_CATEGORIES: ReadonlyArray<{
   {id:'paesi',label:'Paesi',menuLabel:'Paesi di montagna',hash:'paesi',enabled:true,group:'Luoghi'},
   {id:'falesie',label:'Falesie',menuLabel:'Falesie · mappa delle fonti',hash:'falesie',enabled:true,group:'Arrampicata'},
   {id:'palestre',label:'Palestre',menuLabel:'Palestre di arrampicata',hash:'palestre',enabled:true,group:'Arrampicata'},
+  ...(import.meta.env.VITE_ALPINISM_PREVIEW === 'true' ? [{id:'alpinisti' as const,label:'Alpinisti',menuLabel:'Alpinisti e storia',hash:'alpinisti',enabled:true,group:'Arrampicata' as const}] : []),
   {id:'sezioni-cai',label:'Sezioni CAI',menuLabel:'Sezioni CAI · corsi e notizie',hash:'sezioni-cai',enabled:true,group:'Organizzazioni'},
 ];
 export const exploreGroups = (['Percorsi','Luoghi','Arrampicata','Organizzazioni'] as const).map(title=>({

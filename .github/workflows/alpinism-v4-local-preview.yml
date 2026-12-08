@@ -1,0 +1,66 @@
+name: Alpinismo V4 — private local review bundle (no deploy)
+on:
+  push:
+    branches:
+      - preview/alpinismo-v4-20261208
+permissions:
+  contents: read
+  actions: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: cimabecco-alpinismo-reconciled-v31
+          run-id: 48076259136
+          github-token: ${{ github.token }}
+          path: build/archive
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Materialize staged adapters and reference registry
+        run: python3 scripts/build_alpinism_preview_v4.py --archive build/archive --out public/data/alpinism-preview --registry build/registry
+      - name: Build preview once
+        env:
+          VITE_ALPINISM_PREVIEW: 'true'
+          VITE_BASE: '/'
+        run: |
+          npm ci --no-audit --no-fund
+          npm run typecheck
+          npx vite build
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('dist/index.html')
+          s=p.read_text()
+          s=s.replace('</head>','<meta name="robots" content="noindex,nofollow"></head>')
+          p.write_text(s)
+          Path('dist/robots.txt').write_text('User-agent: *\nDisallow: /\n')
+          for n in ('CNAME','sitemap.xml','sitemap-index.xml'):
+              (Path('dist')/n).unlink(missing_ok=True)
+          PY
+      - name: Assemble offline review
+        run: |
+          mkdir -p build/review
+          mv dist build/review/site
+          cp -a build/registry build/review/registry
+          cp build/archive/report.json build/review/registry/archive-v31-report.json
+          printf 'Anteprima locale, non pubblicare.\nEseguire: python3 -m http.server 8080 --directory site\nAprire: http://localhost:8080/#alpinisti\n' > build/review/LEGGIMI.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cimabecco-alpinismo-v4-local-preview
+          path: build/review/
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cimabecco-alpinismo-v4-reference-registry
+          path: build/registry/
+          if-no-files-found: warn
+          retention-days: 90

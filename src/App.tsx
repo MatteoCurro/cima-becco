@@ -101,9 +101,11 @@ const EditorialAdminPage = import.meta.env.VITE_EDITORIAL_ADMIN_ENABLED === 'tru
 const DossierManagementPage = import.meta.env.VITE_ORG_DOSSIER_MANAGEMENT_ENABLED === 'true'
   ? lazy(() => import('./components/DossierManagementPage').then(m=>({default:m.DossierManagementPage}))) : null;
 const SiteInsightsPage = lazy(() => import('./components/SiteInsightsPage').then((m) => ({ default: m.SiteInsightsPage })));
+const ALPINISM_PREVIEW = import.meta.env.VITE_ALPINISM_PREVIEW === 'true';
+const AlpinismPreviewPage = lazy(() => import('./components/AlpinismPreviewPage').then(m=>({default:m.AlpinismPreviewPage})));
 const PublicProfilePage = lazy(() => import('./components/PublicProfilePage').then((m) => ({ default: m.PublicProfilePage })));
 
-type View = 'landing' | 'planner' | 'atlas' | 'explore' | 'passes' | 'lakes' | 'cai' | 'palestre' | 'falesie' | 'ferrate' | 'insights' | 'editorial_admin' | 'dossier_management' | 'public_profile' | 'map' | 'training' | 'account' | 'settings' | InfoPageId;
+type View = 'alpinism_preview' | 'landing' | 'planner' | 'atlas' | 'explore' | 'passes' | 'lakes' | 'cai' | 'palestre' | 'falesie' | 'ferrate' | 'insights' | 'editorial_admin' | 'dossier_management' | 'public_profile' | 'map' | 'training' | 'account' | 'settings' | InfoPageId;
 
 const INFO_PAGES: ReadonlySet<string> = new Set<InfoPageId>(['privacy', 'terms', 'community', 'data', 'contact']);
 
@@ -121,6 +123,7 @@ function cleanEntity():CleanEntity|null{
 }
 function viewFromHash(): View {
   const hash = window.location.hash;
+  if (ALPINISM_PREVIEW && /^#(?:alpinisti|prime-ascensioni|vie-alpinistiche)(?:\/|$)/.test(hash)) return 'alpinism_preview';
   const base = import.meta.env.BASE_URL;
   const pathWithoutBase = window.location.pathname.startsWith(base)
     ? '/' + window.location.pathname.slice(base.length).replace(/^\/+/, '').replace(/\/+$/, '')
@@ -229,6 +232,8 @@ export default function App() {
         <Suspense fallback={<div className="map-skeleton" aria-busy="true" />}><GymsPage /></Suspense>
       ) : view === 'cai' ? (
         <Suspense fallback={<div className="map-skeleton" aria-busy="true" />}><CaiOrganizationsPage /></Suspense>
+      ) : view === 'alpinism_preview' ? (
+        <Suspense fallback={<div className="map-skeleton" aria-busy="true" />}><AlpinismPreviewPage /></Suspense>
       ) : view === 'dossier_management' ? (
         DossierManagementPage && <Suspense fallback={<p role="status">Caricamento…</p>}><DossierManagementPage /></Suspense>
       ) : view === 'editorial_admin' ? (
