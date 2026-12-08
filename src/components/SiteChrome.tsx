@@ -14,9 +14,9 @@ import { exploreGroups } from '../lib/exploreNavigation';
 import { SiteSearch } from './SearchBar';
 
 /** Marchio condiviso: segno brutalista e tipografia già in uso nel sito. */
-export function Wordmark({ size = 36, href = '/#' }: { size?: number; href?: string }) {
+export function Wordmark({ size = 36, href = '/#', negative = false }: { size?: number; href?: string; negative?: boolean }) {
   return (
-    <a className="wordmark" href={href} aria-label="Cima Becco — home" title="Non è un cervo. Grazie.">
+    <a className={negative?'wordmark wordmark--negative':'wordmark'} href={href} aria-label="Cima Becco — home" title="Non è un cervo. Grazie.">
       <span className="brandShape" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none" width={size} height={size}>
             <path d="M8 37L21 8 34 37" stroke="currentColor" strokeWidth="4.2"/>
             <path d="M5 4v5c0 6 6 8 10 13l6 8 6-8C31 17 37 15 37 9V4" stroke="currentColor" strokeWidth="4.2"/>
@@ -62,7 +62,7 @@ export function SiteHeader({ center = <SiteSearch />, sticky = false, floating =
         <div className={`site-header-left${floating ? ' cbv1-mobile-brand' : ''}`}><Wordmark /></div>
         <div className="site-header-center">{center}</div>
         <div className="site-header-right">
-          {minimal&&COMMUNITY_ACCOUNTS_READY&&<AccountMenu labelled/>}
+          {minimal&&COMMUNITY_ACCOUNTS_READY&&<AccountMenu labelled={!compact}/>} 
           {minimal&&COMMUNITY_ACCOUNTS_READY&&<span className="cbv1-floating-divider" aria-hidden="true"/>}
           <button type="button" className="site-header-cta cb-explore-trigger" ref={triggerRef} aria-controls="cb-explore-menu" aria-expanded={exploreOpen} onClick={() => setExploreOpen(v => !v)}>Esplora <MenuIcon size={19}/></button>
           {!minimal&&<><a className="site-header-cta cb-plan-link" href="/#pianifica" aria-label="Pianifica un percorso"><FaIcon name="route" size={14}/> Pianifica</a>

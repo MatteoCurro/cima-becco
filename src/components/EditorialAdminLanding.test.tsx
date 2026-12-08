@@ -15,4 +15,5 @@ it('opens the actual administration overview by default, not the legacy selector
  await screen.findByText('Vista overview');
  expect(screen.getByRole('link',{name:'Panoramica'}).getAttribute('aria-current')).toBe('page');
  expect(screen.queryByLabelText('Tipo di scheda')).toBeNull();
+ expect(document.querySelector('.cb-admin-console__topbar .wordmark--negative')).toBeTruthy();
 });

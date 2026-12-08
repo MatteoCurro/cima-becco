@@ -398,8 +398,7 @@
   letter-spacing:-.03em;
   line-height:1;
   white-space:nowrap;
-  b { color:var(--cbv1-surface); }
-  em { color:var(--cbv1-lime); }
+  color:var(--cb-wordmark-ink,var(--cbv1-surface));
 }
 
 .cb-admin-console__brand .brandShape {

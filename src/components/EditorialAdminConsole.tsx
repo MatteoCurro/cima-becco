@@ -29,7 +29,7 @@ export function EditorialAdminConsole({title,sectionTitle,description,home,retur
   return <div className="cb-admin-console">
     <a className="cb-admin-console__skip" href="#cb-admin-main">Vai al contenuto</a>
     <header className="cb-admin-console__topbar">
-      <div className="cb-admin-console__brand"><Wordmark size={26} href={home}/><span>Console</span></div>
+      <div className="cb-admin-console__brand"><Wordmark size={26} href={home} negative/><span>Console</span></div>
       <a className="cb-admin-console__exit" href={home}>Vai al sito <AtlasIcon name="arrow-up-right" size={16}/></a>
       <details className="cb-admin-console__mobile" ref={menu} onToggle={event=>setMobileOpen(event.currentTarget.open)} onKeyDown={event=>{
         if(event.key==='Escape'&&menu.current?.open){menu.current.open=false;toggle.current?.focus();}

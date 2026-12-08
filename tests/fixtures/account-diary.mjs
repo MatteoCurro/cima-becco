@@ -47,6 +47,20 @@ try {
     const {c,page,reads}=await open(width,'confirmed');
     await page.goto(origin+'/#account');
     await page.getByRole('heading',{name:'@tester'}).waitFor();
+    const header=page.locator('.cbv1-header--compact');
+    assert.equal(await header.count(),1);
+    assert.equal(await header.getByRole('button',{name:'Account: tester'}).count(),1);
+    assert.equal(await header.locator('.cb-plan-link, a[aria-label="Carica GPX"]').count(),0);
+    const fits=await header.evaluate(el=>{
+      const brand=el.querySelector('.wordmark')?.getBoundingClientRect();
+      const actions=el.querySelector('.site-header-right')?.getBoundingClientRect();
+      return Boolean(brand&&actions&&brand.left>=0&&brand.right<=actions.left+1&&actions.right<=innerWidth+1);
+    });
+    assert(fits,'Compact navigation must not overflow or overlap the wordmark');
+    await header.getByRole('button',{name:/Esplora/}).click();
+    await page.getByRole('dialog',{name:'Esplora Cima Becco'}).getByRole('searchbox').waitFor();
+    await page.keyboard.press('Escape');
+    await page.getByRole('dialog',{name:'Esplora Cima Becco'}).waitFor({state:'detached'});
     await page.getByRole('heading',{name:'Il tuo diario'}).waitFor();
     const counts=page.locator('.cb-account-completed-summary');
     await counts.getByText('4',{exact:true}).waitFor();

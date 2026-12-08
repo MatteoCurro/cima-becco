@@ -132,10 +132,11 @@ html.cb-cimabecco-v1 .cbv1-home .focusPhotoCard {
 .cbv1-home .focusPhotoCard:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .cbv1-home .sideNav .navBtn{font-size:13px}
 /* Demo 03 — floating navigation, brand and category rail. */
-html.cb-cimabecco-v1 .wordmark{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);white-space:nowrap;min-width:0}
+html.cb-cimabecco-v1 .wordmark{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--cb-wordmark-ink,var(--ink));white-space:nowrap;min-width:0}
 html.cb-cimabecco-v1 .wordmark .brandShape{width:37px;height:37px;display:inline-flex;align-items:center;justify-content:center;transform:rotate(-5deg)}
-html.cb-cimabecco-v1 .wordmark-text{font:900 28px/.95 var(--head);letter-spacing:-.08em;gap:4px;color:var(--ink)}
-html.cb-cimabecco-v1 .wordmark-text em{font:inherit;color:var(--accent);font-style:italic;transform:rotate(-3deg)}
+html.cb-cimabecco-v1 .wordmark-text{font:900 28px/.95 var(--head);letter-spacing:-.08em;gap:4px;color:var(--cb-wordmark-ink,var(--ink))}
+html.cb-cimabecco-v1 .wordmark-text em{font:inherit;color:var(--cb-wordmark-accent,var(--accent));font-style:italic;transform:rotate(-3deg)}
+html.cb-cimabecco-v1 .wordmark--negative{--cb-wordmark-ink:var(--cbv1-surface);--cb-wordmark-accent:var(--cbv1-lime)}
 .cbv1-rail__categories .cb-browse-bar{background:transparent;border:0;height:100%}
 .cbv1-rail__categories .cb-browse-tabs{height:100%;display:flex;align-items:stretch;gap:clamp(14px,1.7vw,22px);padding:0;scrollbar-width:none;overflow-x:auto}
 .cbv1-rail__categories .cb-browse-tabs>a,.cbv1-rail__categories .cb-browse-tabs>.is-upcoming{background:transparent;color:#668072;font:800 12px var(--body);position:relative;white-space:nowrap;flex:none;padding:0;border:0;border-radius:0}
@@ -211,6 +212,6 @@ html.cb-cimabecco-v1 .cbv1-header--compact {
   .wordmark{gap:5px}
   .wordmark-text{font-size:clamp(16px,5vw,24px)}
   .wordmark .brandShape,.wordmark .brandShape svg{width:27px;height:27px}
-  .site-header-right .account{max-width:44px}
-  .site-header-right .account .account-label{display:none}
+  .site-header-right .account{flex:none}
+  .site-header-right .account-btn{width:44px;min-width:44px;min-height:44px;padding:0;display:grid;place-items:center}
 }}

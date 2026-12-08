@@ -29,12 +29,20 @@ export function parsePublicEditorialCatalog(raw:unknown):PublicEditorialRow[] {
   const doc=raw as {version?:unknown;rows?:unknown};
   if(doc?.version!==1||!Array.isArray(doc.rows))throw Error('Catalogo non disponibile');
   const seen=new Set<string>();
+  const identities=new Set<string>();
   return doc.rows.map((item:PublicEditorialRow)=>{
     if(!item||typeof item.name!=='string'||!item.name.trim()||item.name.length>280||
       typeof item.archive!=='boolean'||editorialCatalogCategory(item.path)!==item.category||!item.category||
       seen.has(item.path))throw Error('Catalogo non valido');
     if(item.territory!=null&&(typeof item.territory!=='string'||item.territory.length>280))throw Error('Territorio non valido');
-    if(item.identity!=null&&(item.archive||!catalogIdentity(item.category,item.identity.kind,item.identity.id,item.identity.aliases)))throw Error('Identità non valida');
+    if(item.identity!=null){
+      const identity=catalogIdentity(item.category,item.identity.kind,item.identity.id,item.identity.aliases);
+      if(item.archive||!identity)throw Error('Identità non valida');
+      // A stale or inconsistent projection must never produce ambiguous edit links.
+      const keys=['identity:'+identity.kind+':'+identity.id,...identity.aliases.map(alias=>'source:'+alias)];
+      if(keys.some(key=>identities.has(key)))throw Error('Identità ambigua nel catalogo');
+      for(const key of keys)identities.add(key);
+    }
     seen.add(item.path);return item;
   });
 }
@@ -49,6 +57,7 @@ export async function readVisibleEditorialTargets(category:EditorialCatalogCateg
   const map=new Map<string,string>();
   const eligible=rows.filter(row=>!row.archive&&row.identity!==null);
   const paths=new Map(eligible.map(row=>[row.path,row.identity]));
+  if(!eligible.length||signal.aborted)return map;
   let targets:Target[]=[];
   if(category==='refuge'||category==='bivouac')targets=await listShelterEditorialTargets(category,undefined,eligible.map(row=>row.path.split('/')[2]));
   else if(category==='cai'||category==='gym'){
