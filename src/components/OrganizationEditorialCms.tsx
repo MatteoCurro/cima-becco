@@ -1,4 +1,6 @@
 import {AtlasV2SourcePanels} from './AtlasV2CandidatePanels';
+import {AtlasV2RelationsEditor} from './AtlasV2RelationsEditor';
+import {AtlasV2ClimbingEditor} from './AtlasV2ClimbingEditor';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { EditorialWorkspacePanels } from './EditorialWorkspacePanels';
 import { OrganizationGalleryPanel } from './OrganizationGalleryPanel';
@@ -154,7 +156,8 @@ export function Editor({ target, close, titleInShell }: { target: RevisionTarget
     panels.push({id:'atlas-data',label:'Dati',content:<AtlasV2SourcePanels candidate={candidate} mode="data"/>},
       {id:'atlas-media',label:'Media fonte',content:<AtlasV2SourcePanels candidate={candidate} mode="media"/>},
       {id:'atlas-map',label:'Geometrie',content:<AtlasV2SourcePanels candidate={candidate} mode="map"/>},
-      {id:'atlas-relations',label:'Relazioni',content:<AtlasV2SourcePanels candidate={candidate} mode="relations"/>});
+      {id:'atlas-relations',label:'Relazioni',content:<AtlasV2RelationsEditor key={candidate.entity_id} candidate={candidate}/>});
+    if(target.kind.startsWith("climbing_"))panels.push({id:"atlas-climbing",label:"Falesia, vie e topo",content:<AtlasV2ClimbingEditor key={candidate.entity_id} candidate={candidate}/>});
   }
   return <div className="cb-editorial-workspace__panel">
     {!titleInShell && <h3>{target.display_name}</h3>}
