@@ -34,11 +34,11 @@ def named(label):
 def overlaps(candidate, existing, tolerance=110):
     a,b=candidate; x,y=existing
     return min(max(distance(a,x),distance(b,y)),max(distance(a,y),distance(b,x)))<=tolerance
-def pickable(r, leads, blocked, signed, lookup):
+def pickable(r, leads, blocked, signed, lookup, sdas=(4,)):
     i=r.get('osmId')
     return i in leads and i in signed and i not in blocked and not any(
         f'osm-{kind}-{i}' in lookup for kind in ('hiking','ferrata')
-    ) and r.get('sda')==4 and r.get('technicalCAI') in {'T','E','EE'} and (
+    ) and r.get('sda') in sdas and r.get('technicalCAI') in {'T','E','EE'} and (
         r.get('availabilitySourceStatus') or ''
     ).lower() in {'','sconosciuto','percorribile'} and bool(r.get('ref')) and all(
         named(r.get(k)) for k in ('startLabel','endLabel')
@@ -52,7 +52,8 @@ def main():
     a=argparse.ArgumentParser(description=__doc__)
     a.add_argument('stage',type=Path); a.add_argument('ids', type=Path)
     a.add_argument('work',type=Path)
-    p=a.parse_args(); w=p.work
+    a.add_argument('--sda',type=int,choices=(3,4),action='append',help='Filter SDA; defaults to 4. SDA is validation status, not opening/difficulty.')
+    p=a.parse_args(); w=p.work; sdas=tuple(p.sda or [4])
     live=read(w/'live.json'); raw=read(w/'raw.json')
     signed_bytes=(w/'confirmed.json').read_bytes()
     if hashlib.sha256(signed_bytes).hexdigest()!=read(w/'release.json')['idsSha256']:
@@ -74,7 +75,7 @@ def main():
     for f in sorted(p.stage.glob('*.network.jsonl.gz')):
         with gzip.open(f,'rt') as s:
             for r in map(json.loads,s):
-                if not pickable(r,leads,blocked,signed,lookup):continue
+                if not pickable(r,leads,blocked,signed,lookup,sdas):continue
                 q=r['parts']; ends=endpoints(q)
                 if ends is None:continue
                 legs=[distance(a,b) for z in q for a,b in zip(z,z[1:])]
@@ -103,12 +104,13 @@ def main():
                 if not c or len(c)<2 or not d or not .87*length<=d<=1.15*length or not overlaps(ends,(c[0],c[-1])):continue
                 matches.append({'scope':scope,'slug':slug,'sameEdges':edge_key([c])==digest})
         peers=sorted(set(stage_keys[digest])-{i})
-        result.append({'osmId':i,'caiId':r['caiId'],'ref':r['ref'],'from':r['startLabel'],'to':r['endLabel'],
+        result.append({'osmId':i,'caiId':r['caiId'],'sda':r['sda'],'ref':r['ref'],'from':r['startLabel'],'to':r['endLabel'],
           'lengthM':length,'publicRowsCompared':len(public),'draftRowsCompared':len(draft),
           'matches':matches,'exactPeerIds':peers,'needsManualIdentityReview':bool(matches or peers)})
     print(json.dumps({'scope':'lead screen only: no route payload, availability inference or publication',
-          'signedInputIds':len(leads&signed),'publicTotal':live['routeCount'],'shardsFetched':len(shards),
+          'sdaFilter':sdas,'signedInputIds':len(leads&signed),'publicTotal':live['routeCount'],'shardsFetched':len(shards),
           'counts':{'passingMetadataGeometry':len(rows),'possibleDuplicates':sum(x['needsManualIdentityReview'] for x in result),
           'publicExactDuplicates':sum(any(y['sameEdges'] and y['scope']=='live' for y in x['matches']) for x in result)},
           'rows':result},ensure_ascii=False,indent=2))
 if __name__=='__main__':main()
+
