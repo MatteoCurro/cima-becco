@@ -1,4 +1,4 @@
-name: Alpinismo V4 — private local review bundle (no deploy)
+name: Alpinismo V5 — editorial and territorial preview (no deploy)
 on:
   push:
     branches:
@@ -26,6 +26,8 @@ jobs:
           cache: npm
       - name: Materialize staged adapters and reference registry
         run: python3 scripts/build_alpinism_preview_v4.py --archive build/archive --out public/data/alpinism-preview --registry build/registry
+      - name: Editorial selection, territorial reconciliation and documentary images
+        run: python3 scripts/enrich_alpinism_preview_v5.py --archive build/archive --out public/data/alpinism-preview --registry build/registry --data public/data
       - name: Build preview once
         env:
           VITE_ALPINISM_PREVIEW: 'true'
@@ -59,21 +61,21 @@ jobs:
           printf 'Anteprima locale, non pubblicare.\nEseguire: python3 -m http.server 8080 --directory site\nAprire: http://localhost:8080/#alpinisti\n' > build/review/LEGGIMI.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: cimabecco-alpinismo-v4-local-preview
+          name: cimabecco-alpinismo-v5-local-preview
           path: build/review/
           if-no-files-found: error
           retention-days: 90
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: cimabecco-alpinismo-v4-browser-review
+          name: cimabecco-alpinismo-v5-browser-review
           path: build/smoke/
           if-no-files-found: warn
           retention-days: 90
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: cimabecco-alpinismo-v4-reference-registry
+          name: cimabecco-alpinismo-v5-reference-registry
           path: build/registry/
           if-no-files-found: warn
           retention-days: 90
