@@ -46,28 +46,28 @@
     "url": "https://www.alpinwiki.at/portal/",
     "rights": "permission/export terms to verify",
     "scope": "peak first ascents, route openings, winter ascents, climbers",
-    "status": "request_export"
+    "status": "deferred_no_contact"
   },
   {
     "id": "erstersteiger",
     "url": "https://www.erstersteiger.de/info.php",
     "rights": "permission/export terms to verify",
     "scope": "first ascents of alpine peaks",
-    "status": "request_export"
+    "status": "deferred_no_contact"
   },
   {
     "id": "climbing-history",
     "url": "https://climbing-history.org/faqs",
     "rights": "attribution required; contact for large extracts",
-    "scope": "routes, climbers, summit history",
-    "status": "request_export"
+    "scope": "Source terms govern; public pre-exported factual CSV, scope by atlas route and parent candidates, no contacting owner in this iteration",
+    "status": "public_export_candidate"
   },
   {
     "id": "camptocamp",
     "url": "https://github.com/c2corg/v6_api",
     "rights": "Creative Commons; verify route revision/licence/attribution",
-    "scope": "route history and topographic links",
-    "status": "pilot"
+    "scope": "10 geographic strata, route_history locales, collaborative topoguide CC BY-SA 3.0; preserve versions and attribution",
+    "status": "bounded_public_api_extraction"
   },
   {
     "id": "cai-teca",
@@ -102,14 +102,14 @@
     "url": "https://www.planetmountain.com/",
     "rights": "permission/bulk access to verify",
     "scope": "first ascensionists on route pages",
-    "status": "request_export"
+    "status": "deferred_no_contact"
   },
   {
     "id": "sac",
     "url": "https://www.sac-cas.ch/en/huts-and-tours/sac-route-portal/",
     "rights": "permission/bulk access to verify",
     "scope": "first ascents, winter ascents, route references",
-    "status": "request_export"
+    "status": "deferred_no_contact"
   },
   {
     "id": "openbeta",
@@ -137,7 +137,7 @@
     "url": "https://www.thecrag.com/article/API",
     "rights": "verify access and reuse terms",
     "scope": "first ascent fields and route history",
-    "status": "request_export"
+    "status": "deferred_no_contact"
   },
   {
     "id": "coolidge1908",
@@ -159,5 +159,33 @@
     "rights": "public domain status per edition/territory",
     "scope": "Eastern Alps historical ascents",
     "status": "bibliographic_review"
+  },
+  {
+    "id": "climbing-history-sport-export",
+    "url": "https://github.com/joeykang21-arch/sport-climbing-grade-analysis/tree/main/data/processed",
+    "rights": "repository MIT code only; original Climbing History data terms apply",
+    "scope": "sport_routes.csv (2027 stated rows), boulders.csv (3098 stated rows); source date and style preserved; atlas location candidates",
+    "status": "active_factual_candidate_extract"
+  },
+  {
+    "id": "openbeta-fa-cleanup",
+    "url": "https://github.com/OpenBeta/fa-cleanup",
+    "rights": "MIT code, CC0 data",
+    "scope": "FA/FFA name and date cleanup; Nevada test-data and zip not validated for Alps, reuse parser concepts only",
+    "status": "normalization_reference"
+  },
+  {
+    "id": "camptocamp-api-client",
+    "url": "https://github.com/FabriceSalvaire/c2c-api-client/blob/master/doc/data-structures.rst",
+    "rights": "API documentation, not route data licence",
+    "scope": "document_id, locale route_history, versions, main_waypoint_id, EPSG:3857 geometry",
+    "status": "active_schema_reference"
+  },
+  {
+    "id": "wikipedia-peak-infoboxes",
+    "url": "https://en.wikipedia.org/w/api.php",
+    "rights": "CC BY-SA 4.0; revision and contributor attribution",
+    "scope": "first_ascent fields on linked summit articles; linked human QIDs from infobox and participant cells",
+    "status": "active"
   }
 ]

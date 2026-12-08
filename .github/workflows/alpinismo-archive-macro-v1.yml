@@ -1,4 +1,4 @@
-name: Alpinismo historical evidence — atlas expansion
+name: Alpinismo historical sources — independent extraction
 on:
   push:
     branches:
@@ -11,39 +11,42 @@ concurrency:
   cancel-in-progress: false
 jobs:
   collect:
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [wiki, camptocamp, github]
     runs-on: ubuntu-latest
-    timeout-minutes: 100
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Restore successful macro archive
+      - name: Restore prior first-ascent evidence
+        if: matrix.source == 'wiki'
         uses: actions/download-artifact@v4
-        continue-on-error: true
         with:
-          name: cimabecco-alpinismo-macro-staging
-          run-id: 47987872576
+          name: cimabecco-alpinismo-first-ascent-evidence
+          run-id: 47999433972
           github-token: ${{ github.token }}
           path: build/alpinismo-previous
-      - name: Test evidence collector
+      - name: Test source collector
         run: |
-          python3 -m py_compile archive/alpinismo/collect_first_ascents.py
-          python3 archive/alpinismo/collect_first_ascents.py --self-test --out build/alpinismo-evidence
-      - name: Collect new historical evidence
-        run: python3 -u archive/alpinismo/collect_first_ascents.py --out build/alpinismo-evidence --previous build/alpinismo-previous
-      - name: Summarize
+          python3 -m py_compile archive/alpinismo/collect_specialist_sources.py
+          python3 archive/alpinismo/collect_specialist_sources.py --source ${{ matrix.source }} --self-test --out build/alpinismo-sources --previous build/alpinismo-previous
+      - name: Extract independent source
+        run: python3 -u archive/alpinismo/collect_specialist_sources.py --source ${{ matrix.source }} --out build/alpinismo-sources --previous build/alpinismo-previous --detail-per-region 80
+      - name: Report
         if: always()
         run: |
-          if [ -f build/alpinismo-evidence/report.json ]; then
-            echo '## Historical evidence only (not deduplicated or published)' >> "$GITHUB_STEP_SUMMARY"
+          if [ -f build/alpinismo-sources/report.json ]; then
             echo '~~~json' >> "$GITHUB_STEP_SUMMARY"
-            cat build/alpinismo-evidence/report.json >> "$GITHUB_STEP_SUMMARY"
+            cat build/alpinismo-sources/report.json >> "$GITHUB_STEP_SUMMARY"
             echo '~~~' >> "$GITHUB_STEP_SUMMARY"
           fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: cimabecco-alpinismo-first-ascent-evidence
-          path: build/alpinismo-evidence/
+          name: cimabecco-alpinismo-source-${{ matrix.source }}
+          path: build/alpinismo-sources/
           if-no-files-found: warn
           retention-days: 30
