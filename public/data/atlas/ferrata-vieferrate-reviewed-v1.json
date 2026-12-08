@@ -1015,6 +1015,95 @@
       "operationalStatusVerified": false
     },
     {
+      "sourceId": "vieferrate:article:ac1c3107bf698cc7de2e",
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/trentino-alto-adige/88-gruppo-pale-san-martino/122-nico-gusella.html",
+      "checkedAt": "2026-12-08",
+      "canonicalId": "cb-ferrata-vf-nico-gusella",
+      "kind": "ferrata",
+      "slug": "sentiero-attrezzato-nico-gusella",
+      "name": "Sentiero attrezzato Nico Gusella",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/trentino-alto-adige/88-gruppo-pale-san-martino/122-nico-gusella.html",
+          "note": "Identità della relazione storica, non stato operativo."
+        },
+        {
+          "url": "https://www.sat.tn.it/wp-content/uploads/2026/03/7.-Catasto-SAT-al-30.11.2025.pdf#page=6",
+          "note": "SAT: E714, EEA-D tra Passo di Ball e Forcella del Porton."
+        },
+        {
+          "url": "https://www.sat.tn.it/rifugio-velo-della-madonna/",
+          "note": "SAT: collocazione della Forcella Stephen nel collegamento tra Porton e Passo di Ball."
+        },
+        {
+          "url": "https://www.sat.tn.it/sentieri/mappa-sentieri/",
+          "note": "Rete SAT corrente: linea E714 coincidente con tutti i 230 vertici PAT."
+        },
+        {
+          "url": "https://geodati.gov.it/geoportale/visualizzazione-metadati/scheda-metadati?metadataid=p_TN%3Af3547bc8-bf1e-4731-85d2-2084d1f4ba07",
+          "note": "Fonte del vettoriale CC0, accuratezza dichiarata 50 m."
+        },
+        {
+          "url": "https://www.sanmartino.com/it/news/modifiche-viabilita-sentieri-e-strade-forestali",
+          "note": "Avvisi territoriali separati dalla classificazione del tracciato; nessun via libera."
+        },
+        {
+          "url": "https://alboprimiero.gisco-tn.it/index/atti/Ordinanze/",
+          "note": "Albo comunale consultato: nessuna apertura attestata."
+        }
+      ],
+      "geo": {
+        "lat": 46.2416385,
+        "lng": 11.8419814,
+        "role": "ferrata_reference",
+        "method": "crosschecked",
+        "sourceUrl": "https://geodati.gov.it/geoportale/visualizzazione-metadati/scheda-metadati?metadataid=p_TN%3Af3547bc8-bf1e-4731-85d2-2084d1f4ba07",
+        "precisionNote": "Vertice della linea PAT. Non indica un attacco, un accesso o un parcheggio."
+      },
+      "editorial": {
+        "summary": "Tra il Passo di Ball e la Forcella del Porton, il percorso E714 attraversa il settore della Cima di Ball nelle Pale di San Martino.",
+        "ferrata": "La Forcella Stephen è il punto intermedio dell’E714. La linea cartografica comprende sia passaggi protetti sia tratti senza cavo: non misura la lunghezza dell’attrezzatura.",
+        "approach": "Passo di Ball e Forcella del Porton sono gli estremi nel catasto SAT, non punti di partenza dalla valle. Gli itinerari per raggiungerli non sono inclusi nella traccia.",
+        "return": "Il Porton e il Velo sono itinerari attrezzati distinti. La linea dell’E714 non include nessuno dei due e non chiude un anello.",
+        "planning": "Stato di percorribilità non confermato. Controllare le limitazioni locali della ferrata e degli accessi prima di partire."
+      },
+      "facts": {
+        "originalGrade": "EEA-D",
+        "gradeScale": "CAI · catasto SAT",
+        "trailRef": "E714",
+        "provenance": {
+          "grade": {
+            "sourceUrl": "https://www.sat.tn.it/wp-content/uploads/2026/03/7.-Catasto-SAT-al-30.11.2025.pdf#page=6",
+            "method": "reported"
+          }
+        },
+        "reviewGeometry": {
+          "status": "pat_alignment_in_preview",
+          "pullRequest": "https://github.com/MatteoCurro/cima-becco/pull/421",
+          "asset": "nico-gusella-e714.gpx",
+          "sha256": "b59a71fb9215ddb36a516588a3f5ed664a8fdbf0727d2be8f7c143ca0c629bbb",
+          "scope": "provincial_named_ferrata_alignment"
+        },
+        "operationalStatus": {
+          "state": "not_confirmed",
+          "checkedAt": "2026-12-08",
+          "sourceUrl": "https://www.sanmartino.com/it/news/modifiche-viabilita-sentieri-e-strade-forestali"
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/trentino-alto-adige/88-gruppo-pale-san-martino/122-nico-gusella.html",
+        "licenceNote": "Sintesi originale di fatti SAT e PAT; la geometria è del dataset provinciale CC0. Nessun testo o tracciato SAT copiato.",
+        "author": "Cima Becco"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "safetyVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "operationalStatusVerified": false
+    },
+    {
       "sourceId": "vieferrate:article:3d2c0f9cc81e553949fb",
       "status": "published",
       "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/54-prealpi-bresciane/324-sasse.html",
@@ -6954,95 +7043,6 @@
       "operationalStatusVerified": false,
       "technicalRouteGeometryVerified": false,
       "safetyVerified": false
-    },
-    {
-      "sourceId": "vieferrate:article:ac1c3107bf698cc7de2e",
-      "status": "published",
-      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/trentino-alto-adige/88-gruppo-pale-san-martino/122-nico-gusella.html",
-      "checkedAt": "2026-12-08",
-      "canonicalId": "cb-ferrata-vf-nico-gusella",
-      "kind": "ferrata",
-      "slug": "sentiero-attrezzato-nico-gusella",
-      "name": "Sentiero attrezzato Nico Gusella",
-      "identityEvidence": [
-        {
-          "url": "https://www.vieferrate.it/pag-relazioni/trentino-alto-adige/88-gruppo-pale-san-martino/122-nico-gusella.html",
-          "note": "Identità della relazione storica, non stato operativo."
-        },
-        {
-          "url": "https://www.sat.tn.it/wp-content/uploads/2026/03/7.-Catasto-SAT-al-30.11.2025.pdf#page=6",
-          "note": "SAT: E714, EEA-D tra Passo di Ball e Forcella del Porton."
-        },
-        {
-          "url": "https://www.sat.tn.it/rifugio-velo-della-madonna/",
-          "note": "SAT: collocazione della Forcella Stephen nel collegamento tra Porton e Passo di Ball."
-        },
-        {
-          "url": "https://www.sat.tn.it/sentieri/mappa-sentieri/",
-          "note": "Rete SAT corrente: linea E714 coincidente con tutti i 230 vertici PAT."
-        },
-        {
-          "url": "https://geodati.gov.it/geoportale/visualizzazione-metadati/scheda-metadati?metadataid=p_TN%3Af3547bc8-bf1e-4731-85d2-2084d1f4ba07",
-          "note": "Fonte del vettoriale CC0, accuratezza dichiarata 50 m."
-        },
-        {
-          "url": "https://www.sanmartino.com/it/news/modifiche-viabilita-sentieri-e-strade-forestali",
-          "note": "Avvisi territoriali separati dalla classificazione del tracciato; nessun via libera."
-        },
-        {
-          "url": "https://alboprimiero.gisco-tn.it/index/atti/Ordinanze/",
-          "note": "Albo comunale consultato: nessuna apertura attestata."
-        }
-      ],
-      "geo": {
-        "lat": 46.2416385,
-        "lng": 11.8419814,
-        "role": "ferrata_reference",
-        "method": "crosschecked",
-        "sourceUrl": "https://geodati.gov.it/geoportale/visualizzazione-metadati/scheda-metadati?metadataid=p_TN%3Af3547bc8-bf1e-4731-85d2-2084d1f4ba07",
-        "precisionNote": "Vertice della linea PAT. Non indica un attacco, un accesso o un parcheggio."
-      },
-      "editorial": {
-        "summary": "Tra il Passo di Ball e la Forcella del Porton, il percorso E714 attraversa il settore della Cima di Ball nelle Pale di San Martino.",
-        "ferrata": "La Forcella Stephen è il punto intermedio dell’E714. La linea cartografica comprende sia passaggi protetti sia tratti senza cavo: non misura la lunghezza dell’attrezzatura.",
-        "approach": "Passo di Ball e Forcella del Porton sono gli estremi nel catasto SAT, non punti di partenza dalla valle. Gli itinerari per raggiungerli non sono inclusi nella traccia.",
-        "return": "Il Porton e il Velo sono itinerari attrezzati distinti. La linea dell’E714 non include nessuno dei due e non chiude un anello.",
-        "planning": "Stato di percorribilità non confermato. Controllare le limitazioni locali della ferrata e degli accessi prima di partire."
-      },
-      "facts": {
-        "originalGrade": "EEA-D",
-        "gradeScale": "CAI · catasto SAT",
-        "trailRef": "E714",
-        "provenance": {
-          "grade": {
-            "sourceUrl": "https://www.sat.tn.it/wp-content/uploads/2026/03/7.-Catasto-SAT-al-30.11.2025.pdf#page=6",
-            "method": "reported"
-          }
-        },
-        "reviewGeometry": {
-          "status": "pat_alignment_in_preview",
-          "pullRequest": "https://github.com/MatteoCurro/cima-becco/pull/421",
-          "asset": "nico-gusella-e714.gpx",
-          "sha256": "b59a71fb9215ddb36a516588a3f5ed664a8fdbf0727d2be8f7c143ca0c629bbb",
-          "scope": "provincial_named_ferrata_alignment"
-        },
-        "operationalStatus": {
-          "state": "not_confirmed",
-          "checkedAt": "2026-12-08",
-          "sourceUrl": "https://www.sanmartino.com/it/news/modifiche-viabilita-sentieri-e-strade-forestali"
-        }
-      },
-      "attribution": {
-        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/trentino-alto-adige/88-gruppo-pale-san-martino/122-nico-gusella.html",
-        "licenceNote": "Sintesi originale di fatti SAT e PAT; la geometria è del dataset provinciale CC0. Nessun testo o tracciato SAT copiato.",
-        "author": "Cima Becco"
-      },
-      "qualityGate": "G2",
-      "seoIndexable": true,
-      "routingAllowed": false,
-      "safetyVerified": false,
-      "technicalRouteGeometryVerified": false,
-      "operationalStatusVerified": false
     }
   ]
 }
