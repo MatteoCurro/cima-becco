@@ -3,6 +3,8 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { SUPABASE_CONFIGURED, supabase, fetchCommunityRoutes } from '../lib/api';
 import { loadRouteManifest } from '../lib/routeTiles';
 import { loadPublicFavoriteTitles } from '../lib/publicFavoriteTitles';
+import { ProfileCoverImage,PROFILE_COVER_ENABLED } from './ProfileCover';
+import {canonicalFavoritesEnabled,readPublicCanonicalFavorites,canonicalEntityHref,canonicalKindLabel} from '../lib/canonicalFavorites';
 import { routeLink } from '../lib/routes';
 import { useHash } from '../lib/accountRoute';
 import { SiteFooter, SiteHeader } from './SiteChrome';
@@ -21,12 +23,14 @@ interface PublishedProfile {
   bio: string;
   user_id: string;
   show_saved_routes: boolean;
+  cover_path?: string|null;
 }
 interface PublicProfile {
   username: string;
   bio: string;
   saved: PublicProfileActivity[];
   userId: string;
+  coverPath?:string|null;
 }
 
 function handleFromHash(hash: string): string | null {
@@ -67,7 +71,7 @@ function PublicProfileView({username}: {username: string | null}) {
       // Never query public.profiles: its private accounts must not be enumerable.
       const { data, error } = await supabase
         .from('cima_public_profiles')
-        .select('user_id,display_name,bio,show_saved_routes')
+        .select('user_id,display_name,bio,show_saved_routes'+(PROFILE_COVER_ENABLED?',cover_path':''))
         .eq('display_name', username)
         .eq('is_public', true)
         .maybeSingle<PublishedProfile>();
@@ -106,12 +110,17 @@ function PublicProfileView({username}: {username: string | null}) {
           });
         }
       }
+      if(canonicalFavoritesEnabled()){
+        const entities=await readPublicCanonicalFavorites(data.user_id).catch(()=>[]);
+        saved.push(...entities.map(row=>({id:'entity:'+row.entity_id,name:row.display_name,href:canonicalEntityHref(row),detail:canonicalKindLabel(row.kind)})));
+      }
       if (!active) return;
       setProfile({
         username: data.display_name,
         bio: data.bio || '',
         saved,
         userId:data.user_id,
+        coverPath:data.cover_path??null,
       });
     })()
       .catch(() => { if (active) setMissing(true); })
@@ -127,6 +136,7 @@ function PublicProfileView({username}: {username: string | null}) {
   if(v1Design&&profile){
     return <div className="cbv1-public-profile-page">
       <ProfileTemplate title={profile.username}
+        cover={PROFILE_COVER_ENABLED&&profile.coverPath?<ProfileCoverImage ownerId={profile.userId} path={profile.coverPath}/>:undefined}
         summary={profile.bio||'Il diario rimane privato, salvo scelta esplicita.'}
         history={<ClimbingContributionHistory userId={profile.userId} publicOnly/>}
         activities={profile.saved}
@@ -137,7 +147,7 @@ function PublicProfileView({username}: {username: string | null}) {
   }
   return (
     <div className="cb-atlas-page">
-      <SiteHeader sticky />
+      <SiteHeader center={null} compact sticky />
       <main className="cb-atlas-shell cb-public-profile-page">
         <div className="cb-atlas-overline">CIMA BECCO / PROFILI PUBBLICI</div>
         {loading ? <p>Carico il profilo pubblico…</p> : profile ? (

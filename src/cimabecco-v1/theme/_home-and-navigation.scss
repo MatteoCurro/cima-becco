@@ -132,10 +132,11 @@ html.cb-cimabecco-v1 .cbv1-home .focusPhotoCard {
 .cbv1-home .focusPhotoCard:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .cbv1-home .sideNav .navBtn{font-size:13px}
 /* Demo 03 — floating navigation, brand and category rail. */
-html.cb-cimabecco-v1 .wordmark{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);white-space:nowrap;min-width:0}
+html.cb-cimabecco-v1 .wordmark{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--cb-wordmark-ink,var(--ink));white-space:nowrap;min-width:0}
 html.cb-cimabecco-v1 .wordmark .brandShape{width:37px;height:37px;display:inline-flex;align-items:center;justify-content:center;transform:rotate(-5deg)}
-html.cb-cimabecco-v1 .wordmark-text{font:900 28px/.95 var(--head);letter-spacing:-.08em;gap:4px;color:var(--ink)}
-html.cb-cimabecco-v1 .wordmark-text em{font:inherit;color:var(--accent);font-style:italic;transform:rotate(-3deg)}
+html.cb-cimabecco-v1 .wordmark-text{font:900 28px/.95 var(--head);letter-spacing:-.08em;gap:4px;color:var(--cb-wordmark-ink,var(--ink))}
+html.cb-cimabecco-v1 .wordmark-text em{font:inherit;color:var(--cb-wordmark-accent,var(--accent));font-style:italic;transform:rotate(-3deg)}
+html.cb-cimabecco-v1 .wordmark--negative{--cb-wordmark-ink:var(--cbv1-surface);--cb-wordmark-accent:var(--cbv1-lime)}
 .cbv1-rail__categories .cb-browse-bar{background:transparent;border:0;height:100%}
 .cbv1-rail__categories .cb-browse-tabs{height:100%;display:flex;align-items:stretch;gap:clamp(14px,1.7vw,22px);padding:0;scrollbar-width:none;overflow-x:auto}
 .cbv1-rail__categories .cb-browse-tabs>a,.cbv1-rail__categories .cb-browse-tabs>.is-upcoming{background:transparent;color:#668072;font:800 12px var(--body);position:relative;white-space:nowrap;flex:none;padding:0;border:0;border-radius:0}
@@ -195,3 +196,22 @@ html.cb-cimabecco-v1 .cbv1-unavailable{display:block;color:#afcbbb;padding:9px 0
 }
 .cbv1-home .cbv1-home-map-options .cb-map-layer-options{bottom:auto;top:calc(100% + var(--cb-space-1))}
 @media(max-width:700px){.cbv1-home .cbv1-home-map-options{top:60px;left:10px}}
+
+/* Document/account chrome uses the same minimal actions as the atlas, in normal
+   document flow (no floating stage positioning). */
+html.cb-cimabecco-v1 .cbv1-header--compact {
+  background:var(--cbv1-surface);color:var(--cbv1-text);border-bottom:1px solid var(--cbv1-line);box-shadow:none;
+  .site-header-row{display:flex;justify-content:space-between;align-items:center;min-height:var(--cbv1-mobile-header);height:auto;padding:12px clamp(16px,4vw,36px);gap:12px}
+  .site-header-center{display:none}
+  .site-header-right{display:flex;align-items:center;gap:8px;min-width:0}
+  .cb-explore-trigger{min-height:44px;background:var(--cbv1-green);color:var(--cbv1-surface);border:0;box-shadow:none;padding:0 16px}
+  .cbv1-floating-divider{display:none}
+}
+@media(max-width:730px){html.cb-cimabecco-v1 .cbv1-header--compact{
+  .site-header-row{padding:8px 12px;gap:8px}
+  .wordmark{gap:5px}
+  .wordmark-text{font-size:clamp(16px,5vw,24px)}
+  .wordmark .brandShape,.wordmark .brandShape svg{width:27px;height:27px}
+  .site-header-right .account{flex:none}
+  .site-header-right .account-btn{width:44px;min-width:44px;min-height:44px;padding:0;display:grid;place-items:center}
+}}

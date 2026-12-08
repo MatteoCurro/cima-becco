@@ -34,6 +34,7 @@ vi.mock('../lib/savedDetails', () => ({
   nameFromSlug: (slug: string) => slug,
   useSavedDetails: () => ({
     ready: true,
+    routeTitles: new Map([['osm-hiking-7297059', 'Sentiero verificato di test']]),
     routes: new Map([['southern-ridges', { slug: 'southern-ridges', name: 'Southern Ridges', distanceM: 10000, gainM: 300 }]]),
     places: new Map([['bukit-timah', { slug: 'bukit-timah', name: 'Bukit Timah Hill', type: 'hill', summitM: 164, gainM: null }]]),
   }),
@@ -247,9 +248,20 @@ describe('saved items open on the map', () => {
         <AccountSaved tab="routes" />
       </UnitsProvider>,
     );
-    expect(screen.getByText('Route · 10.0 km · +300 m')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Open Southern Ridges on map' }));
+    expect(screen.getByText('Percorso · 10.0 km · +300 m')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Apri Southern Ridges sulla mappa' }));
     expect(mapIntent.openMapWith).toHaveBeenCalledWith({ kind: 'route', slug: 'southern-ridges' });
+  });
+
+  it('uses the canonical index title for a saved trail absent from the geometry dataset', () => {
+    toggleSavedRoute('osm-hiking-7297059');
+    toggleSavedRoute('osm-hiking-16229098');
+    render(<UnitsProvider><AccountSaved tab="routes" /></UnitsProvider>);
+    expect(screen.getByText('Sentiero verificato di test')).toBeTruthy();
+    expect(screen.getByText('Sentiero (titolo non disponibile)')).toBeTruthy();
+    expect(screen.queryByText('osm-hiking-16229098')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Apri Sentiero verificato di test sulla mappa' }));
+    expect(mapIntent.openMapWith).toHaveBeenCalledWith({ kind: 'route', slug: 'osm-hiking-7297059' });
   });
 
   it('opens a saved place with the venue intent', () => {
@@ -259,8 +271,8 @@ describe('saved items open on the map', () => {
         <AccountSaved tab="places" />
       </UnitsProvider>,
     );
-    expect(screen.getByText('Place · 164 m')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Open Bukit Timah Hill on map' }));
+    expect(screen.getByText('Luogo · 164 m')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Apri Bukit Timah Hill sulla mappa' }));
     expect(mapIntent.openMapWith).toHaveBeenCalledWith({ kind: 'venue', slug: 'bukit-timah' });
   });
 
@@ -270,7 +282,7 @@ describe('saved items open on the map', () => {
         <AccountSaved tab="routes" />
       </UnitsProvider>,
     );
-    expect(screen.getByText('Nothing saved yet. Tap the heart on a route or place on the map to keep it here.')).toBeTruthy();
-    expect(screen.getByRole('link', { name: 'Explore the map' })).toBeTruthy();
+    expect(screen.getByText('Non hai ancora salvato nulla. Usa il cuore sulla scheda per ritrovarla qui.')).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Esplora la mappa' })).toBeTruthy();
   });
 });

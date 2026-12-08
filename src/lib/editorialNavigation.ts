@@ -1,5 +1,5 @@
 import { canonicalClaimScope, type ClaimScope } from './organizationClaimRequest';
-import { type Target } from './editorialCms';
+import { type Target, type EditorialKind } from './editorialCms';
 
 import {canonicalShelterEditorialScope,isShelterEditorialKind,type ShelterEditorialScope} from './shelterEditorial';
 
@@ -28,6 +28,16 @@ export function readAtlasEditorialDestination(search:string):AtlasEditorialDesti
   if(kinds.length===1&&ids.length===1&&canonicalShelterEditorialScope(kinds[0],ids[0]))
     return {mode:'target',scope:{kind:kinds[0],atlasId:ids[0]}};
   return readEditorialDestination(search);
+}
+
+export function readEditorialCatalogKind(search:string):EditorialKind|null {
+  const params=new URLSearchParams(search);
+  const types=params.getAll('categoria');
+  const kind=types.length===1?types[0]:null;
+  return kind==='cai'||kind==='gym'||kind==='refuge'||kind==='bivouac'?kind:null;
+}
+export function editorialCatalogHref(kind:EditorialKind):string {
+  return BASE+'amministrazione/?'+new URLSearchParams({categoria:kind});
 }
 
 export function editorialAdminHref(scope?:EditorialScope):string {

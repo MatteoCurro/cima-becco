@@ -63,8 +63,8 @@ test('private account links reach real sections; only an authorized paged list o
   const user:AuthUser={id:'owner-test',username:'nick-attuale',email:'fixture@example.test',
     providers:[],avatarUrl:null,createdAt:''};
   f.user=user;view.rerender(<AccountPage />);
-  expect(screen.getByRole('link',{name:'Schede assegnate'}).getAttribute('aria-current')).toBe('page');
-  expect(screen.getByRole('heading',{name:'Schede assegnate',level:1})).toBeTruthy();
+  expect(screen.getByRole('link',{name:'Contributi'}).getAttribute('aria-current')).toBe('page');
+  expect(screen.getByRole('heading',{name:'Schede assegnate',level:2})).toBeTruthy();
   expect(screen.queryByText('COMMUNITY / IL MIO BECCO')).toBeNull();
   await screen.findByText('Schede assegnate non disponibili.');
   expect(f.reads).toEqual([]);
@@ -89,7 +89,7 @@ test('private account links reach real sections; only an authorized paged list o
   expect((screen.getByRole('button',{name:'Successiva'}) as HTMLButtonElement).disabled).toBe(true);
 
   const go=(hash:string)=>{window.history.pushState(null,'',hash);fireEvent(window,new Event('hashchange'));};
-  const contributions=screen.getByRole('link',{name:'Proposte e contributi'}).getAttribute('href')!;
+  const contributions=screen.getByRole('link',{name:'Contributi'}).getAttribute('href')!;
   go(contributions);
   expect(screen.getByText('Le mie modifiche alle falesie: owner-test')).toBeTruthy();
   expect(screen.queryByText('Imprese esistenti')).toBeNull();

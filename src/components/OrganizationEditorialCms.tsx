@@ -4,22 +4,23 @@ import { OrganizationGalleryPanel } from './OrganizationGalleryPanel';
 import { OrganizationDescriptionReview } from './OrganizationDescriptionReview';
 import { OrganizationClaimReview } from './OrganizationClaimReview';
 import { DescriptionPublicationControls } from './DescriptionPublicationControls';
-import { adapters, getEditorialTarget, pageTargets, targetKey, type EditorialKind, type EditorialPanelId, type Target } from '../lib/editorialCms';
+import { adapters, getEditorialTarget, pageTargets, targetKey, type EditorialKind, type EditorialPanelId, type Target, type RevisionTarget } from '../lib/editorialCms';
 import { useEditorialRevision } from '../lib/useEditorialRevision';
 import { EditorialRevisionForm } from './EditorialFields';
 import { EditorialRevisionHistory } from './EditorialRevisionHistory';
 import { editorialAdminHref, editorialDossierHref, readAtlasEditorialDestination, type AtlasEditorialDestination } from '../lib/editorialNavigation';
 
+import {publicCatalogHref,readPublicCatalogQuery} from '../lib/editorialPublicCatalog';
 import {isShelterEditorialKind,SHELTER_EDITORIAL} from '../lib/shelterEditorial';
 import {EDITORIAL_MEDIA_ENABLED,editorialMediaHref} from '../lib/editorialMediaNavigation';
 
 type RequestedView = { destination: AtlasEditorialDestination; selectedFromList?:Target };
 type TargetLookup = { request:RequestedView; target:Target|null };
 
-export function OrganizationEditorialCms({workspaceNav=false,onSelectedName}:{workspaceNav?:boolean;onSelectedName?:(value:string|null)=>void}={}) {
+export function OrganizationEditorialCms({workspaceNav=false,catalogKind,onSelectedName}:{workspaceNav?:boolean;catalogKind?:EditorialKind;onSelectedName?:(value:string|null)=>void}={}) {
   // This component only mounts after EditorialAdminPage has verified the server gate.
   const [requested,setRequested]=useState<RequestedView>(()=>({destination:readAtlasEditorialDestination(window.location.search)}));
-  const [kind,setKind]=useState<EditorialKind>(()=>requested.destination.mode==='target'?requested.destination.scope.kind:'cai');
+  const [kind,setKind]=useState<EditorialKind>(()=>requested.destination.mode==='target'?requested.destination.scope.kind:catalogKind??'cai');
   const [text,setText]=useState('');
   const [filter,setFilter]=useState('');
   const [page,setPage]=useState(0);
@@ -45,7 +46,9 @@ export function OrganizationEditorialCms({workspaceNav=false,onSelectedName}:{wo
   },[destination,requested]);
   function navigate(target?:Target) {
     const scope=target?{kind:target.kind,atlasId:target.atlas_id}:undefined;
-    const href=editorialAdminHref(scope);
+    const previous=readPublicCatalogQuery(window.location.search);
+    if(!scope&&new URLSearchParams(window.location.search).has('pagina')){window.location.assign(publicCatalogHref(kind,previous.term,previous.page,previous.status));return;}
+    const href=scope?editorialAdminHref(scope):editorialAdminHref()+'?vista=elenco';
     const url=new URL(href,window.location.origin);
     if(url.pathname!==window.location.pathname||url.search!==window.location.search)
       window.history.pushState(null,'',href);
@@ -63,7 +66,7 @@ export function OrganizationEditorialCms({workspaceNav=false,onSelectedName}:{wo
   function browse(next:number,query=filter){setTargets(null);setError(false);setPage(next);setFilter(query);}
   return <section aria-label={inCatalog?'Catalogo delle schede':'Editor della scheda'}>
     {!workspaceNav&&inCatalog&&EDITORIAL_MEDIA_ENABLED&&<p><a href={editorialMediaHref()}>Apri Libreria Media</a></p>}
-    {inCatalog&&<p>Scegli una scheda da gestire. Le modifiche alla descrizione diventano visibili solo quando le pubblichi.</p>}
+    {inCatalog&&!catalogKind&&<p>Scegli una scheda da gestire. Le modifiche alla descrizione diventano visibili solo quando le pubblichi.</p>}
     {selected
     ? <Editor key={targetKey(selected.kind,selected.atlas_id)} target={selected} titleInShell={Boolean(onSelectedName)} close={()=>navigate()} />
     : !inCatalog ? <div>
@@ -74,9 +77,9 @@ export function OrganizationEditorialCms({workspaceNav=false,onSelectedName}:{wo
     </div>
     : <>
       <form className="cb-editorial-catalog__filters" onSubmit={e=>{e.preventDefault();browse(0,text.trim());setRetry(n=>n+1);}}>
-        <label>Tipo di scheda <select value={kind} onChange={e=>{setKind(e.target.value as EditorialKind);setText('');browse(0,'');}}>
+        {!catalogKind&&<label>Tipo di scheda <select value={kind} onChange={e=>{setKind(e.target.value as EditorialKind);setText('');browse(0,'');}}>
           {Object.entries(adapters).filter(([id])=>SHELTER_EDITORIAL||!isShelterEditorialKind(id)).map(([id,a])=><option key={id} value={id}>{a.label}</option>)}
-        </select></label>
+        </select></label>}
         <label>Cerca per nome <input value={text} onChange={e=>setText(e.target.value)} maxLength={100} /></label>
         <button className="btn btn-accent">Cerca</button>
       </form>
@@ -84,6 +87,7 @@ export function OrganizationEditorialCms({workspaceNav=false,onSelectedName}:{wo
         {!targets.length && <p>Nessuna scheda trovata.</p>}
         <ul className="cb-editorial-catalog__list">{targets.map(target=><li key={targetKey(target.kind,target.atlas_id)}>
           <button className="btn btn-light" type="button" onClick={()=>navigate(target)}>{target.display_name}</button>
+          {editorialDossierHref(target)&&<a href={editorialDossierHref(target)!} target="_blank" rel="noopener noreferrer">Visualizza</a>}
         </li>)}</ul>
         <nav className="cb-editorial-workspace__bar" aria-label="Pagine del catalogo editoriale">
           {page>0 && <button className="btn btn-light" type="button" onClick={()=>browse(page-1)}>Pagina precedente</button>}
@@ -95,11 +99,13 @@ export function OrganizationEditorialCms({workspaceNav=false,onSelectedName}:{wo
   </section>;
 }
 
-function Editor({ target, close, titleInShell }: { target: Target; close: () => void; titleInShell: boolean }) {
+export function Editor({ target, close, titleInShell }: { target: RevisionTarget; close: () => void; titleInShell: boolean }) {
   const controller = useEditorialRevision(target);
   const { entry, draft, revisions, dirty, pending, message } = controller;
   const [confirmLeave, setConfirmLeave] = useState(false);
-  const publicHref = editorialDossierHref(target);
+  const legacy=target.kind==='gym'||target.kind==='cai'||isShelterEditorialKind(target.kind);
+  const adapter=legacy?adapters[target.kind as EditorialKind]:{fields:['description'] as const,panels:[{id:'scheda' as const,label:'Contenuto'},{id:'cronologia' as const,label:'Cronologia'}]};
+  const publicHref = legacy?editorialDossierHref(target as Target):target.path?import.meta.env.BASE_URL+target.path.slice(1):null;
   // Stable identity: child review components use this target as an effect dependency.
   const organization = useMemo(() => target.kind === 'gym' || target.kind === 'cai'
     ? { ...target, kind: target.kind } : null, [target]);
@@ -115,8 +121,9 @@ function Editor({ target, close, titleInShell }: { target: Target; close: () => 
     <p>{isAtlasShelter
       ? 'La bozza è privata. Pubblica la descrizione e il sito ufficiale dopo aver verificato la fonte.'
       : 'Il salvataggio crea una versione privata. Da qui puoi poi pubblicare la descrizione.'}</p>
-    <EditorialRevisionForm fields={adapters[target.kind].fields} draft={draft}
-      onChange={controller.changeField} onSave={() => { void controller.save().then(saved => { if (saved) setConfirmLeave(false); }); }}
+    <EditorialRevisionForm fields={adapter.fields} draft={draft}
+      onChange={controller.changeField} onRichChange={controller.changeRichDescription}
+      richProblem={controller.richProblem} editorEpoch={controller.editorEpoch} onSave={() => { void controller.save().then(saved => { if (saved) setConfirmLeave(false); }); }}
       onDiscard={() => { controller.discard(); setConfirmLeave(false); }} dirty={dirty} pending={pending}
       saveLabel={isAtlasShelter ? 'Salva bozza' : 'Salva nuova revisione'} />
     <DescriptionPublicationControls target={target} entry={entry} dirty={dirty}
@@ -141,7 +148,7 @@ function Editor({ target, close, titleInShell }: { target: Target; close: () => 
     </>,
     incarichi: organization && <OrganizationClaimReview target={organization} />,
   };
-  const panels = adapters[target.kind].panels.map(panel => ({ ...panel, content: contentByPanel[panel.id] }));
+  const panels = adapter.panels.map(panel => ({ ...panel, content: contentByPanel[panel.id] }));
   return <div className="cb-editorial-workspace__panel">
     {!titleInShell && <h3>{target.display_name}</h3>}
     <div className="cb-editorial-workspace__bar">

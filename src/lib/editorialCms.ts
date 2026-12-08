@@ -1,14 +1,19 @@
 import { supabase } from './api';
+import type {EditorContentV1} from './editorContent';
+import {normalizeDescriptionDocument} from './cmsRichDescription';
 import {isShelterEditorialKind,listShelterEditorialTargets,safeShelterWebsite,type ShelterEditorialKind} from './shelterEditorial';
 export type OrganizationKind = 'gym' | 'cai';
 export type EditorialKind=OrganizationKind|ShelterEditorialKind;
 export interface Target { kind: EditorialKind; atlas_id: string; display_name: string; slug: string; active: boolean }
+export type GenericEditorialKind='trail'|'summit'|'ferrata'|'settlement'|'municipality'|'climbing_crag'|'climbing_sector'|'climbing_route'|'lake'|'pass'|'trekking';
+export type RevisionKind=EditorialKind|GenericEditorialKind;
+export type RevisionTarget=Omit<Target,'kind'>&{kind:RevisionKind;path?:string};
 export const targetKey = (kind: EditorialKind, id: string) => kind + ':' + id;
 
 export type FieldKey = 'description' | 'website_url' | 'contact_email' | 'contact_phone' | 'opening_hours_note';
-export type EditorialContent = Partial<Record<FieldKey, string | null>>;
+export type EditorialContent = Partial<Record<FieldKey, string | null>> & {description_v1?:EditorContentV1};
 export type Field = { key: FieldKey; label: string; control: 'textarea'|'url'|'email'|'tel'; max: number };
-export type Entry = {kind: EditorialKind; atlas_id: string; revision_id: string; revision_no: number; content: EditorialContent; updated_at: string };
+export type Entry = {kind: RevisionKind; atlas_id: string; revision_id: string; revision_no: number; content: EditorialContent; updated_at: string };
 export type Revision = {id:string; revision_no:number; parent_revision_id:string|null; restored_from_id:string|null; content:EditorialContent; created_at:string };
 export const fieldDefinitions: Record<FieldKey, Field> = {
   description:{key:'description',label:'Descrizione',control:'textarea',max:2000},
@@ -38,22 +43,29 @@ export const adapters: Record<EditorialKind, EditorialAdapter> = {
   refuge:{label:'Rifugi',fields:['description','website_url'],panels:shelterPanels},
   bivouac:{label:'Bivacchi',fields:['description','website_url'],panels:shelterPanels},
 };
-export function differences(kind:EditorialKind, current:EditorialContent, past:EditorialContent) {
-  return (kind === 'gym' ? [...revisionFields, 'opening_hours_note' as const] : revisionFields).flatMap(key=>{
+export function differences(kind:RevisionKind, current:EditorialContent, past:EditorialContent) {
+  const textDiff = (kind === 'gym' ? [...revisionFields, 'opening_hours_note' as const] : revisionFields).flatMap(key=>{
     const before=current[key]??'', after=past[key]??'';
     return before===after ? [] : [{key,label:fieldDefinitions[key].label,before,after}];
   });
+  const before=JSON.stringify(current.description_v1??null),after=JSON.stringify(past.description_v1??null);
+  return before===after?textDiff:[...textDiff,{key:'description_v1' as const,label:'Formattazione',before,after}];
 }
-export function normalizeContent(kind:EditorialKind, draft:EditorialContent):EditorialContent {
+export function normalizeContent(kind:RevisionKind, draft:EditorialContent):EditorialContent {
   const description = (draft.description ?? '').trim();
   if (description.length > fieldDefinitions.description.max) throw new Error('Descrizione: supera la lunghezza massima.');
+  const rich=draft.description_v1===undefined?undefined:normalizeDescriptionDocument(draft.description_v1);
+  if(rich&&rich.description!==description)throw Error('Descrizione e formattazione non coincidono.');
+  const document=rich?.document?{description_v1:rich.document}:{};
+  const plain={...draft};delete plain.description_v1;
   if(isShelterEditorialKind(kind)){
     const website=(draft.website_url??'').trim();
     const url=safeShelterWebsite(website);
     if(website&&!url)throw new Error('Sito ufficiale: inserisci un collegamento HTTPS valido.');
-    return {description:description||null,website_url:url};
+    return {description:description||null,website_url:url,...document};
   }
-  return { ...draft, description: description || null };
+  if(kind!=='gym'&&kind!=='cai')return {description:description||null,...document};
+  return { ...plain, description: description || null, ...document };
 }
 function take<T>(result:{data:unknown;error:{code?:string}|null}):T {
   if(result.error?.code==='PT409')throw new Error('La scheda è stata aggiornata da un’altra sessione. Riaprila prima di riprovare.');
@@ -71,7 +83,7 @@ export async function pageTargets(kind:EditorialKind, term:string, page:number) 
 }
 export async function getEditorialTarget(kind:EditorialKind,atlasId:string,signal:AbortSignal) {
   if(isShelterEditorialKind(kind)){
-    const rows=await listShelterEditorialTargets(kind);
+    const rows=await listShelterEditorialTargets(kind,[atlasId]);
     return signal.aborted?null:rows.find(row=>row.atlas_id===atlasId)??null;
   }
   const result=await supabase.from('cima_org_targets').select('kind,atlas_id,display_name,slug,active')
@@ -79,18 +91,18 @@ export async function getEditorialTarget(kind:EditorialKind,atlasId:string,signa
   const target=take<Target|null>(result);
   return target?.active===true&&target.kind===kind&&target.atlas_id===atlasId ? target : null;
 }
-export async function getEntry(target:Target) {
+export async function getEntry(target:RevisionTarget) {
   return take<Entry[]>(await supabase.rpc('cima_cms_get_entry',{p_kind:target.kind,p_atlas_id:target.atlas_id}))[0]??null;
 }
-export async function listRevisions(target:Target) {
+export async function listRevisions(target:RevisionTarget) {
   return take<Revision[]>(await supabase.rpc('cima_cms_list_revisions',{p_kind:target.kind,p_atlas_id:target.atlas_id}));
 }
-export async function saveRevision(target:Target, expected:string|null, draft:EditorialContent) {
+export async function saveRevision(target:RevisionTarget, expected:string|null, draft:EditorialContent) {
   const result=take<Entry[]>(await supabase.rpc('cima_cms_save_revision',{p_kind:target.kind,p_atlas_id:target.atlas_id,p_expected_revision_id:expected,p_content:normalizeContent(target.kind,draft)}));
   if(!result[0])throw new Error('Il server non ha confermato il salvataggio.');
   return result[0];
 }
-export async function restoreRevision(target:Target, expected:string, desired:string) {
+export async function restoreRevision(target:RevisionTarget, expected:string, desired:string) {
   const result=take<Entry[]>(await supabase.rpc('cima_cms_restore_revision',{p_kind:target.kind,p_atlas_id:target.atlas_id,p_expected_revision_id:expected,p_revision_id:desired}));
   if(!result[0])throw new Error('Il server non ha confermato il ripristino.');
   return result[0];

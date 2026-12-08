@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { differences, type Entry, type Revision, type Target } from '../lib/editorialCms';
+import {EditorContentView} from '../lib/editorContentRender';
+import { differences, type Entry, type Revision, type RevisionTarget } from '../lib/editorialCms';
 
 /** Comparison and confirmation are UI-only; restoration stays in the revision controller. */
 export function EditorialRevisionHistory({ target, entry, revisions, dirty, pending, onRestore }: {
-  target: Target; entry: Entry | null; revisions: readonly Revision[]; dirty: boolean; pending: boolean;
+  target: RevisionTarget; entry: Entry | null; revisions: readonly Revision[]; dirty: boolean; pending: boolean;
   onRestore: (revision: Revision, confirmed: boolean) => Promise<boolean>;
 }) {
   const [chosen, setChosen] = useState<Revision | null>(null);
@@ -25,8 +26,8 @@ export function EditorialRevisionHistory({ target, entry, revisions, dirty, pend
       {!diff.length && <p>Nessuna differenza nei campi di questa scheda.</p>}
       {diff.map(item => <div key={item.key}><h5>{item.label}</h5>
         <div className="cb-org-admin__cols">
-          <div><strong>Corrente</strong><pre>{item.before || 'Non compilato'}</pre></div>
-          <div><strong>Revisione {chosen.revision_no}</strong><pre>{item.after || 'Non compilato'}</pre></div>
+          <div><strong>Corrente</strong>{item.key==='description_v1'?entry?.content.description_v1?<div className="cb-news-rich-body"><EditorContentView value={entry.content.description_v1}/></div>:<p>Testo semplice</p>:<pre>{item.before || 'Non compilato'}</pre>}</div>
+          <div><strong>Revisione {chosen.revision_no}</strong>{item.key==='description_v1'?chosen.content.description_v1?<div className="cb-news-rich-body"><EditorContentView value={chosen.content.description_v1}/></div>:<p>Testo semplice</p>:<pre>{item.after || 'Non compilato'}</pre>}</div>
         </div>
       </div>)}
       {dirty ? <p>Salva o scarta le modifiche locali prima di ripristinare.</p> : <form onSubmit={event => {

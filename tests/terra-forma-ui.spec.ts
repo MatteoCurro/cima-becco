@@ -4,8 +4,11 @@ import {mkdirSync} from 'node:fs';
 /** Legacy filename retained for the workflow only; the runtime has one theme. */
 for(const width of [320,390,768,1024,1440]) {
   test('Demo canonica: shell, navigazione e scroll a '+width+'px', async ({page})=>{
+    // The full home boots WebGL and background atlas data on shared CI runners.
+    // Keep every assertion; allow adequate time for the complete interaction.
+    test.setTimeout(60_000);
     await page.setViewportSize({width,height:900});
-    await page.goto('/');
+    await page.goto('/',{waitUntil:'domcontentloaded'});
     const shell=page.locator('.cbv1-home');
     await expect(shell).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('data-cb-design','cimabecco-v1');
@@ -26,6 +29,8 @@ for(const width of [320,390,768,1024,1440]) {
       await expect(expand).toHaveAttribute('aria-expanded','true');
       expect((await stage.boundingBox())!.height).toBeGreaterThan(800);
       await expand.click();
+      await expect(expand).toHaveAttribute('aria-expanded','false');
+      await expect.poll(async()=> (await stage.boundingBox())?.height??0).toBeLessThan(800);
       await page.evaluate(()=>window.scrollTo(0,300));
       await expect(brand).toBeInViewport();
       await page.evaluate(()=>window.scrollTo(0,0));

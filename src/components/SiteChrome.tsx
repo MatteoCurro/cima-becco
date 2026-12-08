@@ -14,9 +14,9 @@ import { exploreGroups } from '../lib/exploreNavigation';
 import { SiteSearch } from './SearchBar';
 
 /** Marchio condiviso: segno brutalista e tipografia già in uso nel sito. */
-export function Wordmark({ size = 36, href = '/#' }: { size?: number; href?: string }) {
+export function Wordmark({ size = 36, href = '/#', negative = false }: { size?: number; href?: string; negative?: boolean }) {
   return (
-    <a className="wordmark" href={href} aria-label="Cima Becco — home" title="Non è un cervo. Grazie.">
+    <a className={negative?'wordmark wordmark--negative':'wordmark'} href={href} aria-label="Cima Becco — home" title="Non è un cervo. Grazie.">
       <span className="brandShape" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none" width={size} height={size}>
             <path d="M8 37L21 8 34 37" stroke="currentColor" strokeWidth="4.2"/>
             <path d="M5 4v5c0 6 6 8 10 13l6 8 6-8C31 17 37 15 37 9V4" stroke="currentColor" strokeWidth="4.2"/>
@@ -32,7 +32,8 @@ export function Wordmark({ size = 36, href = '/#' }: { size?: number; href?: str
  * (search) in the centre, and the same actions on the right. It keeps one
  * fixed size, so a sticky header never resizes on scroll.
  */
-export function SiteHeader({ center = <SiteSearch />, sticky = false, floating = false, overlaySearch }: { center?: ReactNode; sticky?: boolean; floating?: boolean; overlaySearch?: ReactNode }) {
+export function SiteHeader({ center = <SiteSearch />, sticky = false, floating = false, compact = false, overlaySearch }: { center?: ReactNode; sticky?: boolean; floating?: boolean; compact?: boolean; overlaySearch?: ReactNode }) {
+  const minimal = floating || compact;
   const [exploreOpen, setExploreOpen] = useState(false);
   const headerRef=useRef<HTMLElement>(null);
   const triggerRef=useRef<HTMLButtonElement>(null);
@@ -56,15 +57,15 @@ export function SiteHeader({ center = <SiteSearch />, sticky = false, floating =
     };
   },[exploreOpen]);
   return (
-    <header ref={headerRef} className={`site-header${sticky ? ' sticky' : ''}${floating ? ' cbv1-header--floating' : ''}`}>
+    <header ref={headerRef} className={`site-header${sticky ? ' sticky' : ''}${floating ? ' cbv1-header--floating' : ''}${compact ? ' cbv1-header--compact' : ''}`}>
       <div className="site-header-row">
         <div className={`site-header-left${floating ? ' cbv1-mobile-brand' : ''}`}><Wordmark /></div>
         <div className="site-header-center">{center}</div>
         <div className="site-header-right">
-          {floating&&COMMUNITY_ACCOUNTS_READY&&<AccountMenu labelled/>}
-          {floating&&COMMUNITY_ACCOUNTS_READY&&<span className="cbv1-floating-divider" aria-hidden="true"/>}
+          {minimal&&COMMUNITY_ACCOUNTS_READY&&<AccountMenu labelled={!compact}/>} 
+          {minimal&&COMMUNITY_ACCOUNTS_READY&&<span className="cbv1-floating-divider" aria-hidden="true"/>}
           <button type="button" className="site-header-cta cb-explore-trigger" ref={triggerRef} aria-controls="cb-explore-menu" aria-expanded={exploreOpen} onClick={() => setExploreOpen(v => !v)}>Esplora <MenuIcon size={19}/></button>
-          {!floating&&<><a className="site-header-cta cb-plan-link" href="/#pianifica" aria-label="Pianifica un percorso"><FaIcon name="route" size={14}/> Pianifica</a>
+          {!minimal&&<><a className="site-header-cta cb-plan-link" href="/#pianifica" aria-label="Pianifica un percorso"><FaIcon name="route" size={14}/> Pianifica</a>
           <a className="site-header-cta" href="/#import" onClick={openImportHere} aria-label="Carica GPX" data-tip="Carica GPX">
             <FaIcon name="arrow-up-right-from-square" size={14}/>
             <span className="site-header-cta-label" aria-hidden="true">Carica GPX</span>
@@ -83,7 +84,7 @@ export function SiteHeader({ center = <SiteSearch />, sticky = false, floating =
             </div>
             <h2>Fuori.<br/><em>Dentro.</em><br/>Ovunque.</h2>
             <p className="exploreIntro">Scegli una direzione. La mappa ti porta lì.</p>
-            {floating && <div className="cbv1-global-search">{overlaySearch??<SiteSearch />}</div>}
+            {minimal && <div className="cbv1-global-search">{overlaySearch??<SiteSearch />}</div>}
             <div className="megaGroups">
               {exploreGroups.map((group,index)=><section key={group.title}>
                 <span className="megaHeading">{String(index+1).padStart(2,'0')} / {group.title.toLocaleUpperCase('it-IT')}</span>

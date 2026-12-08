@@ -3,6 +3,7 @@ import { accountHref, SETTINGS_SECTIONS, useAccountRoute, type SettingsSection }
 import { useAuthUser, type AuthUser } from '../lib/auth';
 import { PrivateAccountHeading } from './AccountIdentity';
 import { PrivateAccountFrame } from './PrivateAccountFrame';
+import { ProfileCoverSettings,PROFILE_COVER_ENABLED } from './ProfileCover';
 import { PublicProfileSettings } from './PublicProfileSettings';
 import { AuthModal } from './AuthModal';
 import { DeleteAccountDialog } from './DeleteAccountDialog';
@@ -96,6 +97,7 @@ export function SettingsPage() {
             {section === 'profile' && <>
               <SettingsProfile user={user} draft={draft} onDraft={setDraft} />
               <PublicProfileSettings />
+              {PROFILE_COVER_ENABLED&&<ProfileCoverSettings key={user.id} ownerId={user.id}/>}
             </>}
             {section === 'account' && <SettingsAccount user={user} onDelete={() => setDeleting(user)} />}
             {section === 'data' && <SettingsData />}

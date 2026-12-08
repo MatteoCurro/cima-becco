@@ -7,12 +7,17 @@
   position: relative;
   margin-left: 34px;
 }
-/* Horizontal inspection of the altitude chart must keep pointer events on touch.
-   Vertical page scrolling is still available on phones. */
-.profile-chart svg {
+/* Full chart hit area, independent of SVG painting and chart overlays.
+   Horizontal touch inspection retains vertical page scrolling. */
+.profile-chart__hit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: transparent;
   touch-action: pan-y;
   cursor: crosshair;
 }
+.profile-chart svg, .profile-y-labels { pointer-events: none; }
 .profile-guide {
   stroke: var(--ink);
   stroke-width: 1;

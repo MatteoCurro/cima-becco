@@ -28,7 +28,9 @@ export function mergeRefugesForSeo(original, release) {
     const lat = e.geo.point.lat, lng = e.geo.point.lng;
     const present = {
       ...(old || {}),
-      kind: 'rifugio', slug: old?.slug || e.slug,
+      // Match mergeRefugeRelease: an enrichment is not a classification change.
+      kind: old?.kind || 'rifugio', slug: old?.slug || e.slug,
+      ...(old?.kind==='bivacco'?{seoLegacyRefugeAlias:true}:{}),
       name: old?.name || e.name, lat: old?.lat ?? lat, lng: old?.lng ?? lng,
       osmUrl: old?.osmUrl || 'https://www.openstreetmap.org/#map=14/' + lat + '/' + lng,
       id: e.id, sourceIds: e.sourceIds || {},

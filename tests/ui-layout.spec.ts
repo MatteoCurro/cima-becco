@@ -309,9 +309,9 @@ test('mappe: canvas full-bleed nello stage per indici e dossier',async({page})=>
       if(!stage||!map)return false;
       const outer=stage.getBoundingClientRect(),inner=map.getBoundingClientRect();
       return outer.width>0&&outer.height>0&&inner.width>0&&inner.height>0&&
-        outer.right>=1437&&Math.abs(outer.width-inner.width)<=3&&Math.abs(outer.height-inner.height)<=3;
+        outer.right>=1437&&Math.abs(outer.width-inner.width)<=3&&Math.abs(outer.height-inner.height)<=3&&
+        getComputedStyle(map).borderRadius==='0px';
     }),{timeout:20000,message:'Full-bleed map bounds '+url}).toBe(true);
-    expect(await map.evaluate(el=>getComputedStyle(el).borderRadius)).toBe('0px');
   }
   await page.setViewportSize({width:390,height:844});
   await page.goto('/#rifugi');
@@ -362,16 +362,24 @@ test('altimetro permalink: grafico muove il cursore sulla mappa e lo azzera usce
   await page.goto('/route/osm-hiking-13956722/');
   const cursor=page.locator('#cb-route-map .cb-atlas-map-wrap');
   await expect(cursor).toHaveAttribute('data-cursor-ready','true',{timeout:50_000});
-  const svg=page.locator('.route-panel .profile-chart svg').first();
-  await expect(svg).toBeVisible({timeout:70_000});
-  await svg.scrollIntoViewIfNeeded();
-  const bounds=await svg.boundingBox();
-  expect(bounds).not.toBeNull();
-  await page.mouse.move(bounds!.x+bounds!.width*.23,bounds!.y+bounds!.height*.5);
-  await expect.poll(()=>cursor.getAttribute('data-route-cursor')).not.toBe('none');
+  const chart=page.locator('.route-panel .profile-chart').first();
+  await expect(chart.locator('svg')).toBeVisible({timeout:70_000});
+  const hit=chart.locator('.profile-chart__hit');
+  await expect(hit).toBeVisible();
+  await hit.scrollIntoViewIfNeeded();
+  async function moveOnChart(fraction:number){
+    const bounds=await hit.boundingBox();
+    if(!bounds||bounds.width<=0||bounds.height<=0)throw Error('Missing chart hit surface');
+    await hit.hover({position:{x:Math.floor(bounds.width*fraction),y:Math.floor(bounds.height*.5)}});
+  }
+  // Real pointer movement, not dispatchEvent. The guide confirms chart input;
+  // the map marker confirms cross-component synchronization.
+  await moveOnChart(.23);
+  await expect(chart.locator('.profile-guide')).toBeAttached({timeout:15000});
+  await expect.poll(async()=>{const marker=await cursor.getAttribute('data-route-cursor');return Boolean(marker&&marker!=='none');}).toBe(true);
   const before=await cursor.getAttribute('data-route-cursor');
-  await page.mouse.move(bounds!.x+bounds!.width*.78,bounds!.y+bounds!.height*.5);
-  await expect.poll(async()=>await cursor.getAttribute('data-route-cursor')).not.toBe(before);
+  await moveOnChart(.78);
+  await expect.poll(async()=>{const marker=await cursor.getAttribute('data-route-cursor');return Boolean(marker&&marker!=='none'&&marker!==before);}).toBe(true);
   await page.mouse.move(10,10);
   await expect(cursor).toHaveAttribute('data-route-cursor','none');
 });
@@ -381,7 +389,13 @@ test('header documenti: ricerca fullscreen entro viewport e navigabile',async({p
   for(const url of ['/rifugi/osm-w-39173072/','/route/osm-hiking-13956722/']){
     for(const width of [390,1280,1664]){
       await page.setViewportSize({width,height:900});
-      await page.goto(url);
+      // The menu does not depend on map/third-party assets completing the load event.
+      // Retry only the known WebKit internal navigation failure, then require the real menu.
+      try { await page.goto(url,{waitUntil:'domcontentloaded'}); }
+      catch(error) {
+        if(!String(error).includes('WebKit encountered an internal error'))throw error;
+        await page.goto(url,{waitUntil:'domcontentloaded'});
+      }
       await page.locator('.cb-explore-trigger').click();
       const menu=page.getByRole('dialog',{name:'Esplora Cima Becco'});
       await expect(menu.getByRole('searchbox')).toBeVisible({timeout:45000});
@@ -541,8 +555,12 @@ test('scheda rifugio: profilo completo CAI, mappa non ridimensionata e sezioni n
   expect(top).toBeLessThan(header+80);
   for(const width of [320,390,768,1280]){
     await page.setViewportSize({width,height:850});
-    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+2);
-    const map=await page.locator('.cbv1-stage__media').boundingBox();
-    expect(map?.width ?? 0).toBeGreaterThan(width>730?width*.48:width-3);
+    // Viewport resize is asynchronous; enforce the original bounds together
+    // after the layout has settled, rather than sampling a transient column.
+    await expect.poll(async()=>page.evaluate(({width})=>{
+      const map=document.querySelector('.cbv1-stage__media');
+      return Boolean(map&&document.documentElement.scrollWidth<=width+2&&
+        map.getBoundingClientRect().width>(width>730?width*.48:width-3));
+    },{width}),{timeout:10000,message:'Larghezza mappa rifugio a '+width+'px'}).toBe(true);
   }
 });

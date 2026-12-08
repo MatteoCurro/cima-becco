@@ -68,6 +68,7 @@ jobs:
         id: editorial
         env:
           CIMABECCO_EDITORIAL_REPOSITORY_FLAG: ${{ vars.CIMABECCO_EDITORIAL_ADMIN_ENABLED }}
+          CIMABECCO_ATLAS_CMS_REPOSITORY_FLAG: ${{ vars.CIMABECCO_ATLAS_CMS_ENABLED }}
           CIMABECCO_EDITORIAL_MEDIA_REPOSITORY_FLAG: ${{ vars.CIMABECCO_EDITORIAL_MEDIA_ENABLED }}
           CIMABECCO_EDITORIAL_MEDIA_WORKSPACE_REPOSITORY_FLAG: ${{ vars.CIMABECCO_EDITORIAL_MEDIA_WORKSPACE_ENABLED }}
           CIMABECCO_ORG_DOSSIER_MANAGEMENT_REPOSITORY_FLAG: ${{ vars.CIMABECCO_ORG_DOSSIER_MANAGEMENT_ENABLED }}
@@ -80,6 +81,10 @@ jobs:
           enabled="$(node scripts/resolve_org_panel_rollout.mjs)"
           printf 'enabled=%s\n' "$enabled" >> "$GITHUB_OUTPUT"
           printf 'Editorial panel build gate: %s\n' "$enabled"
+          atlas_cms_enabled="$(node --input-type=module -e 'import {readFileSync} from "node:fs"; import {resolveOrgPanelRollout} from "./scripts/resolve_org_panel_rollout.mjs"; console.log(resolveOrgPanelRollout(JSON.parse(readFileSync("config/cms-atlas-release.json","utf8")),process.env.CIMABECCO_ATLAS_CMS_REPOSITORY_FLAG)?"true":"false")')"
+          if [ "$enabled" != "true" ]; then atlas_cms_enabled=false; fi
+          printf 'atlas_cms_enabled=%s\n' "$atlas_cms_enabled" >> "$GITHUB_OUTPUT"
+          printf 'Atlas CMS rollout: %s\n' "$atlas_cms_enabled"
           media_enabled="$(node scripts/resolve_org_panel_rollout.mjs --media)"
           media_workspace_enabled="$(node scripts/resolve_org_panel_rollout.mjs --media-workspace)"
           dossier_management_enabled="$(node scripts/resolve_org_panel_rollout.mjs --dossier-management)"
@@ -152,6 +157,12 @@ jobs:
           VITE_COMMUNITY_ACCOUNTS_ENABLED: ${{ vars.CIMABECCO_ACCOUNTS_ENABLED == 'false' && 'false' || 'true' }}
           # Pannello editoriale, richieste e proiezioni CAI/palestre: attivazione separata e deliberata.
           VITE_EDITORIAL_ADMIN_ENABLED: ${{ steps.editorial.outputs.enabled }}
+          # Verified CMS release, independently reversible. Other candidate features remain dark.
+          VITE_CMS_RICH_DESCRIPTION_ENABLED: ${{ steps.editorial.outputs.atlas_cms_enabled }}
+          VITE_ATLAS_GENERIC_CMS_ENABLED: ${{ steps.editorial.outputs.atlas_cms_enabled }}
+          VITE_ATLAS_SHELTER_CATALOG_ENABLED: ${{ steps.editorial.outputs.atlas_cms_enabled }}
+          VITE_PROFILE_COVER_ENABLED: 'false'
+          VITE_CANONICAL_FAVORITES_ENABLED: 'false'
           VITE_EDITORIAL_MEDIA_ENABLED: ${{ steps.editorial.outputs.media_enabled }}
           VITE_EDITORIAL_ADMIN_WORKSPACE_ENABLED: ${{ steps.editorial.outputs.media_workspace_enabled }}
           VITE_ORG_DOSSIER_MANAGEMENT_ENABLED: ${{ steps.editorial.outputs.dossier_management_enabled }}
@@ -175,6 +186,22 @@ jobs:
         run: |
           node -e "require('node:fs').writeFileSync('dist/terra-forma-v1/config.js','window.CB_TERRA_MAPBOX_TOKEN='+JSON.stringify(process.env.TERRA_MAPBOX_TOKEN||'')+';\\n')"
 
+      - name: Verify CMS release artifact before Pages publication
+        if: steps.editorial.outputs.atlas_cms_enabled == 'true'
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,existsSync} from 'node:fs';
+          assert(existsSync('dist/amministrazione/index.html'),'Missing CMS entry');
+          assert.match(readFileSync('dist/amministrazione/index.html','utf8'),/noindex,nofollow/);
+          const c=JSON.parse(readFileSync('dist/data/atlas/editorial-catalog-v1.json','utf8'));
+          assert.equal(c.version,1);
+          assert(c.rows.filter(r=>r.identity&&!r.archive).length>=45758,'Registry regression');
+          assert(c.rows.some(r=>r.identity?.kind==='gym'&&r.path==='/palestre/king-rock-verona/'));
+          assert(c.rows.some(r=>r.identity?.kind==='refuge'&&r.identity.id==='osm:way:200336118'));
+          assert(c.rows.some(r=>r.identity?.kind==='bivouac'&&r.identity.id==='osm:way:199054410'));
+          console.log('CMS release inventory verified; permissions remain server-side.');
+          NODE
       - name: Check uncompressed Pages artifact budget
         run: node scripts/check_pages_artifact_budget.mjs dist
 

@@ -1,0 +1,119 @@
+name: Verify CMS rich descriptions (isolated PostgreSQL)
+on:
+  pull_request:
+    paths:
+      - 'docs/sql/canonical_favorites_candidate.sql'
+      - 'docs/sql/canonical_favorites_public_candidate.sql'
+      - 'tests/sql/canonical_favorites_public_smoke.sql'
+      - 'docs/sql/cms_generic_atlas_candidate.sql'
+      - 'tests/sql/cms_generic_atlas_smoke.sql'
+      - 'tests/sql/canonical_favorites_smoke.sql'
+      - 'docs/sql/cms_rich_description_v1.sql'
+      - 'docs/sql/cms_shelter_catalog_v1.sql'
+      - 'tests/sql/cms_shelter_catalog_v1_smoke.sql'
+      - 'scripts/generate_shelter_editorial_seed.mjs'
+      - 'src/lib/shelterEditorial*'
+      - 'tests/sql/cms_rich_description_v1_smoke.sql'
+      - 'src/lib/cmsRichDescription*'
+      - 'src/lib/editorialCms*'
+      - 'src/lib/useEditorialRevision*'
+      - 'src/components/EditorialFields.tsx'
+      - 'src/components/OrganizationNewsBodyEditor.tsx'
+      - 'src/components/PublishedRichDescription.tsx'
+      - 'supabase/migrations/**'
+      - '.github/workflows/cms-rich-description-qa.yml'
+permissions:
+  contents: read
+concurrency:
+  group: cms-rich-description-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  isolated-db:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: local-ci-fixture-only
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bootstrap only local synthetic auth
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres -d postgres <<'SQL'
+          create role anon nologin;
+          create role authenticated nologin;
+          create schema auth;
+          create table auth.users(id uuid primary key,email text not null,email_confirmed_at timestamptz,is_anonymous boolean not null default false);
+          create function auth.uid() returns uuid language sql stable set search_path='' as $$
+            select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid;
+          $$;
+          grant usage on schema auth to anon,authenticated;
+          grant execute on function auth.uid() to anon,authenticated;
+          SQL
+      - name: Apply exact existing organization CMS migrations to temporary DB
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          for migration in supabase/migrations/2026120[3456]*_cima_*.sql; do
+            echo "Testing $migration"
+            docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres -d postgres < "$migration"
+          done
+      - name: Verify existing plain-text CMS before change
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres -d postgres < tests/sql/cima_cms_description_publication_smoke.sql
+      - name: Test candidate and compatibility after change
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres -d postgres < docs/sql/cms_rich_description_v1.sql
+          docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres -d postgres < tests/sql/cms_rich_description_v1_smoke.sql
+          docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres -d postgres < tests/sql/cima_cms_description_publication_smoke.sql
+
+      - name: Generate the real canonical shelter registry
+        run: node scripts/generate_shelter_editorial_seed.mjs /tmp/cms-shelter-registry
+      - name: Verify the expanded shelter registry and permissions
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres -d postgres < docs/sql/cms_shelter_catalog_v1.sql
+          docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres -d postgres < /tmp/cms-shelter-registry/seed.sql
+          docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres -d postgres < tests/sql/cms_shelter_catalog_v1_smoke.sql
+          docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres -d postgres < tests/sql/cms_rich_description_v1_smoke.sql
+      - name: Test canonical registry and single-writer favorites on isolated DB
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres -d postgres < docs/sql/community_saved_items_v1.sql
+          docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres -d postgres < docs/sql/canonical_favorites_candidate.sql
+          docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres -d postgres < tests/sql/canonical_favorites_smoke.sql
+          docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres -d postgres < docs/sql/cms_generic_atlas_candidate.sql
+          docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres -d postgres < tests/sql/cms_generic_atlas_smoke.sql
+          # Minimal public-profile projection fixture; never use live user records.
+          docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres -d postgres <<'SQL'
+          create table public.cima_public_profiles(user_id uuid primary key references auth.users(id) on delete cascade,is_public boolean not null default false);
+          alter table public.cima_public_profiles enable row level security;
+          revoke all on public.cima_public_profiles from public,anon,authenticated;
+          SQL
+          docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres -d postgres < docs/sql/canonical_favorites_public_candidate.sql
+          docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres -d postgres < tests/sql/canonical_favorites_public_smoke.sql
+          docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres -d postgres < tests/sql/cms_rich_description_v1_smoke.sql
+          docker exec -i "$PG_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres -d postgres < tests/sql/cms_shelter_catalog_v1_smoke.sql
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cms-shelter-registry-candidate
+          path: /tmp/cms-shelter-registry/
+          retention-days: 7

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { SUPABASE_CONFIGURED, supabase } from './api';
-import type { OrganizationKind, Target } from './editorialCms';
+import type { OrganizationKind, RevisionTarget } from './editorialCms';
 
 export type PublicationAction = 'publish' | 'withdraw';
 export type PublicationState = {
@@ -9,7 +9,7 @@ export type PublicationState = {
   published_revision_no: number | null;
 };
 
-const argsFor = (target: Pick<Target, 'kind' | 'atlas_id'>) => ({
+const argsFor = (target: Pick<RevisionTarget, 'kind' | 'atlas_id'>) => ({
   p_kind: target.kind, p_atlas_id: target.atlas_id,
 });
 
@@ -25,12 +25,12 @@ function readState(result: {data: unknown; error: {code?: string} | null}): Publ
   return row as PublicationState;
 }
 
-export async function getDescriptionPublication(target: Target, signal: AbortSignal) {
+export async function getDescriptionPublication(target: RevisionTarget, signal: AbortSignal) {
   if (!SUPABASE_CONFIGURED) throw new Error('Gestione della pubblicazione non disponibile.');
   return readState(await supabase.rpc('cima_cms_description_publication_get', argsFor(target)).abortSignal(signal));
 }
 
-export async function changeDescriptionPublication(target: Target, action: PublicationAction,
+export async function changeDescriptionPublication(target: RevisionTarget, action: PublicationAction,
     expectedDraft: string, expectedPublication: number) {
   return readState(await supabase.rpc('cima_cms_description_publication_set', {
     ...argsFor(target), p_action: action, p_expected_revision_id: expectedDraft,

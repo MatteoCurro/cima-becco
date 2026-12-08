@@ -2,6 +2,7 @@ import { OrganizationPublishedBoardSlot } from './OrganizationPublishedBoardSlot
 import { ContextualEditorialAdminLink } from './ContextualEditorialAdminLink';
 import { lazy, Suspense } from 'react';
 import { usePublishedDescription } from '../lib/descriptionPublication';
+import {PublishedRichDescription} from './PublishedRichDescription';
 import { AtlasIcon } from './AtlasIcon';
 import { useEffect, useMemo, useState } from 'react';
 import { SiteFooter, SiteHeader } from './SiteChrome';
@@ -194,7 +195,7 @@ function ProfileV1({ organization }: { organization: CaiOrganization }) {
   return <OrganizationTemplate
     kind="cai" title={organization.displayName}
     indexHref={SECTION_BASE} indexLabel="Tutte le sezioni CAI"
-    summary={publishedDescription ?? (organization.description || 'Anagrafica istituzionale del Club Alpino Italiano. Le informazioni sono riportate con la relativa fonte.')}
+    summary={<PublishedRichDescription kind="cai" atlasId={organization.organizationId} description={publishedDescription ?? (organization.description || 'Anagrafica istituzionale del Club Alpino Italiano. Le informazioni sono riportate con la relativa fonte.')}/>}
     logo={logo && <img className="cbv1-org__logo" src={logo.url}
       alt={'Stemma documentato della ' + organization.displayName} />}
     metrics={<p className="cbv1-org__metrics">
@@ -254,8 +255,8 @@ function Profile({ organization }: { organization: CaiOrganization }) {
           {organization.subtype === 'cai_subsection' ? 'SOTTOSEZIONE CAI' : 'SEZIONE CAI'}
         </span>
         <h1>{organization.displayName}</h1>
-        <p className="cb-location-lead">{publishedDescription ?? (organization.description ||
-          'Anagrafica istituzionale verificata. Ulteriori approfondimenti sono in revisione.')}</p>
+        <PublishedRichDescription kind="cai" atlasId={organization.organizationId} className="cb-location-lead" description={publishedDescription ?? (organization.description ||
+          'Anagrafica istituzionale verificata. Ulteriori approfondimenti sono in revisione.')}/>
         <DetailMetrics label="Dati della sezione" items={[
           ...(year ? [{ label: 'Anno di fondazione', value: String(year) }] : []),
           ...(region ? [{ label: 'Regione', value: String(region) }] : []),

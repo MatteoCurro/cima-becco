@@ -71,10 +71,10 @@ test('Media is lazy and denied until admin, then saves just the manually chosen 
   cleanup();
 
   f.user={id:'fixture-admin'};f.allowed=true;
-  window.history.replaceState(null,'','/amministrazione/');
+  window.history.replaceState(null,'','/amministrazione/?vista=elenco');
   render(<EditorialAdminPage />);
   const link=await screen.findByRole('link',{name:'Libreria Media'});
-  expect(screen.getByRole('link',{name:'Contenuti'}).getAttribute('aria-current')).toBe('page');
+  expect(screen.getByRole('link',{name:'Sezioni CAI'}).getAttribute('aria-current')).toBe('page');
   expect(link.getAttribute('href')).toBe('/amministrazione/?vista=media');
   expect(f.fetches).toEqual([]);expect(f.rpc).toEqual([]);expect(f.imports).toBe(0);
   cleanup(); // Model native same-origin anchor navigation in JSDOM.
@@ -82,7 +82,7 @@ test('Media is lazy and denied until admin, then saves just the manually chosen 
   render(<EditorialAdminPage />);
   await screen.findByRole('heading',{name:'Media delle palestre'});
   expect(screen.getByRole('link',{name:'Libreria Media'}).getAttribute('aria-current')).toBe('page');
-  expect(screen.getAllByRole('link',{name:'Contenuti'})).toHaveLength(1);
+  expect(screen.getAllByRole('link',{name:'Sezioni CAI'})).toHaveLength(1);
   await waitFor(()=>expect(f.rpc.map(call=>call.name)).toEqual(['cima_gym_gallery_public']));
   expect(f.fetches).toEqual(['/data/atlas/climbing-gyms-v1.json']);expect(f.imports).toBe(1);
   expect(screen.getAllByRole('img')).toHaveLength(24);

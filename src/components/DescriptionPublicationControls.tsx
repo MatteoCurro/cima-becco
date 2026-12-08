@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Entry, Target } from '../lib/editorialCms';
+import type { Entry, RevisionTarget } from '../lib/editorialCms';
 import {isShelterEditorialKind} from '../lib/shelterEditorial';
 import { changeDescriptionPublication, getDescriptionPublication, type PublicationAction, type PublicationState } from '../lib/descriptionPublication';
 
 export function DescriptionPublicationControls({target, entry, dirty, busy = false, onBusyChange}: {
-  target: Target; entry: Entry | null; dirty: boolean; busy?: boolean; onBusyChange?: (busy: boolean) => void;
+  target: RevisionTarget; entry: Entry | null; dirty: boolean; busy?: boolean; onBusyChange?: (busy: boolean) => void;
 }) {
   const [state, setState] = useState<PublicationState>();
   const [operation, setOperation] = useState<{action: PublicationAction; draft: string; version: number; revisionNo: number}>();

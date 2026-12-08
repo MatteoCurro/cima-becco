@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { accountHref } from '../lib/accountRoute';
+import { accountContentHref } from '../lib/accountNavigation';
 import { COMMUNITY_ARCHIVE_ENABLED } from '../lib/api';
 import { logOut, useAuthUser } from '../lib/auth';
 import { useMyRoutes } from '../lib/myRoutes';
@@ -20,6 +21,7 @@ import { ChevronRightIcon, GearIcon, HeartIcon, HelpIcon, LogOutIcon, RouteLineI
  */
 export function AccountMenu({labelled=false}:{labelled?:boolean}={}) {
   const user = useAuthUser();
+  const username = user?.username?.trim() || 'Account';
   const [menuOpen, setMenuOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
@@ -96,10 +98,10 @@ export function AccountMenu({labelled=false}:{labelled?:boolean}={}) {
         ref={triggerRef}
         type="button"
         className={`account-btn${user ? ' in' : ''}${labelled?' cbv1-account-labelled':''}`}
-        aria-label={user ? `Account: ${user.username}` : 'Accedi a Cima Becco'}
+        aria-label={user ? `Account: ${username}` : 'Accedi a Cima Becco'}
         aria-haspopup={user ? 'menu' : undefined}
         aria-expanded={user ? menuOpen : undefined}
-        title={user ? user.username : 'Accedi a Cima Becco'}
+        title={user ? username : 'Accedi a Cima Becco'}
         onKeyDown={onTriggerKey}
         onClick={(event) => {
           if (!user) return setAuthOpen(true);
@@ -111,7 +113,7 @@ export function AccountMenu({labelled=false}:{labelled?:boolean}={}) {
           user.avatarUrl ? (
             <img className="account-avatar" src={user.avatarUrl} alt="" />
           ) : (
-            <span className="account-initial">{user.username.slice(0, 1).toUpperCase()}</span>
+            <span className="account-initial">{username.slice(0, 1).toUpperCase()}</span>
           )
         ) : (
           <UserIcon size={16} />
@@ -120,9 +122,9 @@ export function AccountMenu({labelled=false}:{labelled?:boolean}={}) {
       {menuOpen && user && (
         <div className="account-menu v2" role="menu" aria-label="Account" ref={menuRef} onKeyDown={onMenuKey}>
           <a className="am-head" role="menuitem" tabIndex={-1} href={'/'+accountHref.routes} onClick={() => close(false)}>
-            <Avatar url={user.avatarUrl} username={user.username} size={44} />
+            <Avatar url={user.avatarUrl} username={username} size={44} />
             <span className="am-head-text">
-              <strong>{user.username}</strong>
+              <strong>{username}</strong>
               <small>{user.isAdmin ? 'Amministratore · Il mio profilo' : 'Il mio profilo'}</small>
             </span>
             <ChevronRightIcon size={16} />
@@ -144,6 +146,12 @@ export function AccountMenu({labelled=false}:{labelled?:boolean}={}) {
             </a>
           </div>
           <div className="am-group muted">
+            <a className="am-item" role="menuitem" tabIndex={-1} href={'/'+accountContentHref.assignments} onClick={()=>close(false)}>
+              <RouteLineIcon/><span>Schede assegnate</span>
+            </a>
+            {user.isAdmin && <a className="am-item" role="menuitem" tabIndex={-1} href="/amministrazione/" onClick={()=>close(false)}>
+              <GearIcon/><span>Amministrazione</span>
+            </a>}
             {COMMUNITY_ARCHIVE_ENABLED && <button
               type="button"
               className="am-item"

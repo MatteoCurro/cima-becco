@@ -1,0 +1,134 @@
+name: CMS native acceptance (local Auth, REST and browser)
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/cms-native-acceptance.yml'
+      - 'tests/fixtures/cms-native-acceptance.mjs'
+      - 'docs/sql/cms_*'
+      - 'docs/sql/canonical_favorites_candidate.sql'
+      - 'src/lib/editorialCms*'
+      - 'src/lib/canonicalAtlasCms*'
+      - 'src/lib/shelterEditorial*'
+      - 'src/components/CanonicalAtlasEditor.tsx'
+      - 'src/components/CanonicalPublishedNote.tsx'
+      - 'src/components/Editorial*'
+      - 'src/components/OrganizationEditorialCms.tsx'
+      - 'src/components/DescriptionPublicationControls.tsx'
+      - 'src/components/OrganizationNewsBodyEditor.tsx'
+      - 'src/cimabecco-v1/DossierPageShell.tsx'
+      - 'scripts/build_seo.mjs'
+      - 'supabase/migrations/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cms-native-acceptance-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  native-cms:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Validate fixture syntax
+        run: node --check tests/fixtures/cms-native-acceptance.mjs
+      - name: Start disposable Supabase Auth and PostgREST (never linked)
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/cms-native"
+          mkdir -p "$stage"
+          npx --yes supabase@2.98.2 init --workdir "$stage"
+          python - "$stage/supabase/config.toml" <<'PY'
+          import sys
+          from pathlib import Path
+          file=Path(sys.argv[1])
+          before,mail=file.read_text().split('[auth.email]',1)
+          section,after=mail.split('\n[',1)
+          assert 'enable_confirmations = false' in section or 'enable_confirmations = true' in section
+          file.write_text(before+'[auth.email]'+section.replace('enable_confirmations = false','enable_confirmations = true')+'\n['+after)
+          PY
+          mkdir -p "$stage/supabase/migrations"
+          cp supabase/migrations/2026120[3456]*_cima_*.sql "$stage/supabase/migrations/"
+          npx --yes supabase@2.98.2 start --workdir "$stage" -x realtime,storage-api,imgproxy,studio,mailpit,postgres-meta,edge-runtime,logflare,vector,supavisor > "$RUNNER_TEMP/cms-native-start.log" 2>&1 || { tail -n 35 "$RUNNER_TEMP/cms-native-start.log"; exit 1; }
+          npx --yes supabase@2.98.2 status --workdir "$stage" -o env > "$RUNNER_TEMP/cms-native.env"
+          . "$RUNNER_TEMP/cms-native.env"
+          test "$API_URL" = 'http://127.0.0.1:54321'
+          test -n "$ANON_KEY"
+          test -n "$SERVICE_ROLE_KEY"
+          echo "::add-mask::$SERVICE_ROLE_KEY"
+          echo "CMS_LOCAL_ANON_KEY=$ANON_KEY" >> "$GITHUB_ENV"
+      - name: Build exact candidate with CMS flags on and loopback Auth
+        env:
+          SITE_URL: https://www.cimabecco.it
+          VITE_SITE_URL: https://www.cimabecco.it
+          VITE_BASE: /
+          VITE_SUPABASE_URL: http://127.0.0.1:54321
+          VITE_EDITORIAL_ADMIN_ENABLED: 'true'
+          VITE_EDITORIAL_ADMIN_WORKSPACE_ENABLED: 'true'
+          VITE_EDITORIAL_MEDIA_ENABLED: 'true'
+          VITE_COMMUNITY_ACCOUNTS_ENABLED: 'true'
+          VITE_COMMUNITY_PUBLIC_SIGNUP_ENABLED: 'false'
+          VITE_CMS_RICH_DESCRIPTION_ENABLED: 'true'
+          VITE_ATLAS_GENERIC_CMS_ENABLED: 'true'
+          VITE_ATLAS_SHELTER_CATALOG_ENABLED: 'true'
+          VITE_PROFILE_COVER_ENABLED: 'false'
+          VITE_CANONICAL_FAVORITES_ENABLED: 'false'
+        run: VITE_SUPABASE_KEY="$CMS_LOCAL_ANON_KEY" npm run build
+      - name: Apply exact candidate schema and actual catalog to local database
+        shell: bash
+        run: |
+          set -euo pipefail
+          . "$RUNNER_TEMP/cms-native.env"
+          test "$API_URL" = 'http://127.0.0.1:54321'
+          db_id="$(docker ps --filter name=supabase_db_ --format '{{.ID}}')"
+          test -n "$db_id"
+          test "$(printf '%s\n' "$db_id" | wc -l)" = 1
+          psql_local() { docker exec -i "$db_id" psql -U postgres -X -v ON_ERROR_STOP=1 "$@"; }
+          node scripts/prepare_org_registry_v1.mjs | psql_local
+          node scripts/prepare_gym_gallery_registry_v1.mjs | psql_local
+          psql_local < docs/sql/cms_rich_description_v1.sql
+          psql_local < docs/sql/cms_shelter_catalog_v1.sql
+          node scripts/generate_shelter_editorial_seed.mjs "$RUNNER_TEMP/cms-shelters"
+          psql_local < "$RUNNER_TEMP/cms-shelters/seed.sql"
+          psql_local < docs/sql/community_saved_items_v1.sql
+          psql_local < docs/sql/canonical_favorites_candidate.sql
+          node scripts/generate_canonical_registry_seed.mjs dist/data/atlas/editorial-catalog-v1.json "$RUNNER_TEMP/cms-canonical"
+          psql_local < "$RUNNER_TEMP/cms-canonical/seed.sql"
+          psql_local < docs/sql/cms_generic_atlas_candidate.sql
+          psql_local -c "select cima_cms_private.seed_generic_editorial_targets();"
+          psql_local -c "notify pgrst, 'reload schema';"
+          export CMS_FIXTURE_FILE="$RUNNER_TEMP/cms-native-users.json"
+          CMS_LOCAL_SERVICE_KEY="$SERVICE_ROLE_KEY" node tests/fixtures/cms-native-acceptance.mjs --seed
+      - name: Native browser acceptance on real local Auth and RPC
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/cms-native
+          docker run --rm --network host --ipc=host \
+            -v "$GITHUB_WORKSPACE:/repo:ro" -w /repo \
+            -v "$GITHUB_WORKSPACE/build/cms-native:/tmp/cms-screens" \
+            -v "$RUNNER_TEMP/cms-native-users.json:/tmp/cms-native-users.json:ro" \
+            -e CMS_FIXTURE_FILE=/tmp/cms-native-users.json \
+            -e CMS_SCREENSHOTS=/tmp/cms-screens \
+            -e CMS_LOCAL_ANON_KEY="$CMS_LOCAL_ANON_KEY" \
+            mcr.microsoft.com/playwright:v1.63.0-noble \
+            node tests/fixtures/cms-native-acceptance.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cms-native-screenshots
+          path: build/cms-native/
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: Remove disposable database and test credentials
+        if: always()
+        shell: bash
+        run: |
+          npx --yes supabase@2.98.2 stop --no-backup --workdir "$RUNNER_TEMP/cms-native" || true
+          rm -f "$RUNNER_TEMP/cms-native-users.json" "$RUNNER_TEMP/cms-native.env" "$RUNNER_TEMP/cms-native-start.log"

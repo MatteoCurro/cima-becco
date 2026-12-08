@@ -3,9 +3,13 @@ import {AtlasIcon} from './AtlasIcon';
 import {MenuIcon} from './icons';
 import {Wordmark} from './SiteChrome';
 import type {EditorialWorkspaceNav} from './EditorialWorkspaceShell';
+import {EDITORIAL_CATALOG_CATEGORIES,type EditorialCatalogCategory} from '../lib/editorialCatalogRegistry.mjs';
 
-export type ConsoleLink=EditorialWorkspaceNav&{id:'overview'|'claims'|'assignments'|'content'|'media'};
-const icons={overview:'target',claims:'anchor',assignments:'quickdraw',content:'mountain',media:'camera'} as const;
+export type ConsoleLink=EditorialWorkspaceNav&{id:'overview'|'claims'|'assignments'|'content'|'media'|'moderation'|EditorialCatalogCategory};
+const icons={overview:'target',claims:'anchor',assignments:'quickdraw',content:'mountain',media:'camera',moderation:'anchor'} as const;
+function isCategory(id:string):id is EditorialCatalogCategory {
+  return Object.prototype.hasOwnProperty.call(EDITORIAL_CATALOG_CATEGORIES,id);
+}
 
 export function EditorialAdminConsole({title,sectionTitle,description,home,returnLink,navigation,children}:{
   title:string;sectionTitle?:string;description?:string;home:string;returnLink?:EditorialWorkspaceNav;
@@ -15,16 +19,17 @@ export function EditorialAdminConsole({title,sectionTitle,description,home,retur
   const [mobileOpen,setMobileOpen]=useState(false);
   const links=(items:readonly ConsoleLink[])=>items.map(({id,href,label,current})=>
     <a key={id} href={href} aria-current={current?'page':undefined}>
-      <AtlasIcon name={icons[id]} size={18}/><span>{label}</span>
+      <AtlasIcon name={isCategory(id)?EDITORIAL_CATALOG_CATEGORIES[id].icon:icons[id]} size={18}/><span>{label}</span>
     </a>);
   const nav=<>
-    <div><p>GESTIONE</p>{links(navigation.filter(item=>item.id!=='content'&&item.id!=='media'))}</div>
-    <div><p>ATLANTE</p>{links(navigation.filter(item=>item.id==='content'||item.id==='media'))}</div>
+    <div>{links(navigation.filter(item=>item.id==='overview'))}</div>
+    <div><p>ATLANTE</p>{links(navigation.filter(item=>item.id==='content'||isCategory(item.id)))}</div>
+    <div><p>GESTIONE</p>{links(navigation.filter(item=>['claims','assignments','moderation','media'].includes(item.id)))}</div>
   </>;
   return <div className="cb-admin-console">
     <a className="cb-admin-console__skip" href="#cb-admin-main">Vai al contenuto</a>
     <header className="cb-admin-console__topbar">
-      <div className="cb-admin-console__brand"><Wordmark size={26} href={home}/><span>Console</span></div>
+      <div className="cb-admin-console__brand"><Wordmark size={26} href={home} negative/><span>Console</span></div>
       <a className="cb-admin-console__exit" href={home}>Vai al sito <AtlasIcon name="arrow-up-right" size={16}/></a>
       <details className="cb-admin-console__mobile" ref={menu} onToggle={event=>setMobileOpen(event.currentTarget.open)} onKeyDown={event=>{
         if(event.key==='Escape'&&menu.current?.open){menu.current.open=false;toggle.current?.focus();}

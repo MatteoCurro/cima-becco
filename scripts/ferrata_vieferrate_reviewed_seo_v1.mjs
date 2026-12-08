@@ -43,6 +43,7 @@ export function renderReviewedVieFerrateSeo({release,knownSlugs,page,escape,crum
     const role=geo.role==='ferrata_entry'?'attacco documentato':geo.role==='ferrata_exit'?'uscita documentata':
       geo.role==='technical_waypoint'?'punto tecnico documentato':'riferimento geografico (non attacco)';
     page({
+      atlas:{kind:'ferrata',id:x.canonicalId,name:x.name,aliases:[x.sourceId]},
       path:'ferrate/'+x.slug+'/',
       title:x.name+' · '+(x.kind==='equipped_trail'?'Sentiero attrezzato':'Via ferrata')+' | Cima Becco',
       description:x.editorial.summary.slice(0,230),

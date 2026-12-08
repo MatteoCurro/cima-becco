@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { renderHook, act } from '@testing-library/react';
 
 const api = vi.hoisted(() => ({
   fetchSaved: vi.fn(),
@@ -9,7 +10,7 @@ vi.mock('./api', () => api);
 vi.mock('./analytics', () => ({ track: vi.fn() }));
 
 import { loadFavorites, loadRouteBookmarks } from './venues';
-import { resetSavedForTests, syncSavedForUser, toggleSavedPlace, toggleSavedRoute } from './saved';
+import { resetSavedForTests, syncSavedForUser, toggleSavedPlace, toggleSavedRoute, useSavedRoutes } from './saved';
 
 describe('saved items', () => {
   beforeEach(() => {
@@ -59,4 +60,30 @@ describe('saved items', () => {
     expect(api.addSaved).not.toHaveBeenCalled();
     expect(loadRouteBookmarks()).toEqual(new Set(['a', 'b']));
   });
+});
+
+it('does not disclose the previous account favorites when the next account is offline',async()=>{
+  localStorage.clear();resetSavedForTests();
+  api.fetchSaved.mockResolvedValueOnce({routes:['private-a'],places:[]});
+  await syncSavedForUser('user-a');
+  const view=renderHook(()=>useSavedRoutes());
+  expect(view.result.current.has('private-a')).toBe(true);
+  api.fetchSaved.mockRejectedValueOnce(Error('offline'));
+  await act(async()=>{await syncSavedForUser('user-b');});
+  expect(view.result.current.has('private-a')).toBe(false);
+  view.unmount();
+});
+it('does not roll back an old session into a new account',async()=>{
+  localStorage.clear();resetSavedForTests();
+  api.fetchSaved.mockResolvedValueOnce({routes:[],places:[]});
+  await syncSavedForUser('user-a');
+  let reject!: (error:Error)=>void;
+  api.addSaved.mockImplementationOnce(()=>new Promise<void>((_,r)=>{reject=r;}));
+  toggleSavedRoute('shared-slug');
+  api.fetchSaved.mockResolvedValueOnce({routes:['shared-slug'],places:[]});
+  await syncSavedForUser('user-b');
+  const view=renderHook(()=>useSavedRoutes());
+  await act(async()=>{reject(Error('late failure'));await Promise.resolve();});
+  expect(view.result.current.has('shared-slug')).toBe(true);
+  view.unmount();
 });

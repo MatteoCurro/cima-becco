@@ -1,11 +1,13 @@
 import { accountHref, type SavedTab } from '../lib/accountRoute';
 import { openMapWith } from '../lib/mapIntent';
 import { useSavedPlaces, useSavedRoutes } from '../lib/saved';
-import { nameFromSlug, useSavedDetails } from '../lib/savedDetails';
+import { useSavedDetails } from '../lib/savedDetails';
 import { venueHeight } from '../lib/venues';
 import { LinkTabs, Panel } from './AccountParts';
 import { useUnits } from './UnitsContext';
-import { ArrowLeftIcon, HeartIcon } from './icons';
+import { HeartIcon } from './icons';
+import {CanonicalSavedList} from './CanonicalFavorite';
+import {canonicalFavoritesEnabled} from '../lib/canonicalFavorites';
 
 interface RowSpec {
   slug: string;
@@ -25,8 +27,8 @@ export function AccountSaved({ tab }: { tab: SavedTab }) {
     const route = details.routes.get(slug);
     return {
       slug,
-      name: route?.name ?? nameFromSlug(slug),
-      meta: route ? `Route · ${units.distance(route.distanceM)} · +${units.height(route.gainM)}` : 'Route',
+      name: route?.name ?? details.routeTitles?.get(slug) ?? (details.ready ? (/^osm[-_]hiking[-_]\d+$/.test(slug)?'Sentiero':'Percorso')+' (titolo non disponibile)' : 'Caricamento titolo…'), 
+      meta: route ? `Percorso · ${units.distance(route.distanceM)} · +${units.height(route.gainM)}` : 'Percorso',
       open: () => openMapWith({ kind: 'route', slug }),
     };
   });
@@ -35,8 +37,8 @@ export function AccountSaved({ tab }: { tab: SavedTab }) {
     const height = venue ? venueHeight(venue) : null;
     return {
       slug,
-      name: venue?.name ?? nameFromSlug(slug),
-      meta: height ? `Place · ${units.height(height.value)}` : 'Place',
+      name: venue?.name ?? (details.ready?'Luogo (titolo non disponibile)':'Caricamento titolo…'),
+      meta: height ? `Luogo · ${units.height(height.value)}` : 'Luogo',
       open: () => openMapWith({ kind: 'venue', slug }),
     };
   });
@@ -46,32 +48,30 @@ export function AccountSaved({ tab }: { tab: SavedTab }) {
   return (
     <Panel labelledBy="ac-saved-h">
       <div className="ac-panel-head">
-        <a className="ac-back" href={accountHref.routes} aria-label="Back to your routes">
-          <ArrowLeftIcon size={20} />
-        </a>
         <h2 className="ac-h2" id="ac-saved-h">
-          Saved
+          Salvati
         </h2>
       </div>
       <LinkTabs
-        label="Saved views"
+        label="Tipi di preferiti"
         current={tab}
         tabs={[
-          { id: 'routes', label: `Routes (${routeRows.length})`, href: accountHref.saved('routes') },
-          { id: 'places', label: `Places (${placeRows.length})`, href: accountHref.saved('places') },
+          { id: 'routes', label: `Percorsi (${routeRows.length})`, href: accountHref.saved('routes') },
+          { id: 'places', label: `Luoghi (${placeRows.length})`, href: accountHref.saved('places') },
+          ...(canonicalFavoritesEnabled()?[{id:'entities' as const,label:'Altri preferiti',href:accountHref.saved('entities')}]:[]),
         ]}
       />
-      <p className="ac-quiet">Saved to your account and synced to every device you sign in on.</p>
+      <p className="ac-quiet">I tuoi preferiti, sincronizzati tra i dispositivi.</p>
 
-      {total === 0 ? (
+      {tab==='entities'&&canonicalFavoritesEnabled()?<CanonicalSavedList/>:total === 0 ? (
         <div className="ac-empty">
-          <p className="ac-empty-line">Nothing saved yet. Tap the heart on a route or place on the map to keep it here.</p>
+          <p className="ac-empty-line">Non hai ancora salvato nulla. Usa il cuore sulla scheda per ritrovarla qui.</p>
           <a className="ac-btn primary" href="#map">
-            Explore the map
+            Esplora la mappa
           </a>
         </div>
       ) : rows.length === 0 ? (
-        <p className="ac-quiet">No saved {tab} yet.</p>
+        <p className="ac-quiet">Nessun elemento salvato in questa categoria.</p>
       ) : (
         <ul className="ac-rows" aria-busy={!details.ready}>
           {rows.map((row) => (
@@ -83,8 +83,8 @@ export function AccountSaved({ tab }: { tab: SavedTab }) {
                 <strong>{row.name}</strong>
                 <small>{row.meta}</small>
               </span>
-              <button type="button" className="ac-btn soft sm" onClick={row.open} aria-label={`Open ${row.name} on map`}>
-                Open on map
+              <button type="button" className="ac-btn soft sm" onClick={row.open} aria-label={`Apri ${row.name} sulla mappa`}>
+                Apri sulla mappa
               </button>
             </li>
           ))}

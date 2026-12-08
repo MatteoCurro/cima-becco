@@ -52,9 +52,9 @@ async function enterAssignments(page,workspace){
   await page.getByRole('button',{name:'Esplora',exact:true}).first().click();
   await page.getByRole('dialog',{name:'Esplora Cima Becco'}).getByRole('link',{name:'Il mio Becco',exact:true}).click();
   await page.waitForURL('**/#account');
-  if(workspace)await page.getByRole('heading',{name:'I miei contenuti',exact:true}).waitFor();
-  else assert.equal(await page.getByRole('heading',{name:'I miei contenuti',exact:true}).count(),0);
-  await page.getByRole('navigation',{name:'I miei contenuti'}).getByRole('link',{name:'Schede assegnate',exact:true}).click();
+  assert.deepEqual(await page.getByRole('navigation',{name:'Il mio Becco'}).getByRole('link').allTextContents(),['Attività','Salvati','Contributi']);
+  await page.getByRole('navigation',{name:'Il mio Becco'}).getByRole('link',{name:'Contributi',exact:true}).click();
+  await page.getByRole('link',{name:'Schede assegnate',exact:true}).click();
   await page.waitForURL('**/#account/assegnazioni');
 }
 try{
@@ -83,7 +83,7 @@ try{
   assert.deepEqual(locked.reads,[]);await locked.c.close();
   for(const width of [390,1440]){
     const {c,page,reads,writes}=await open(width,'confirmed');await enterAssignments(page,true);
-    const desk=page.locator('.cb-editorial-workspace');
+    const desk=page.locator('.cb-personal-shell');
     await desk.getByRole('heading',{name:'Schede assegnate'}).waitFor();
     await desk.getByRole('link',{name:'Palestra prova 20',exact:true}).waitFor();
     assert.equal(await desk.getByRole('link',{name:/^Gestisci scheda:/}).count(),20);
@@ -94,7 +94,7 @@ try{
     await desk.getByRole('link',{name:'Palestra prova 21',exact:true}).waitFor();
     assert.equal(await desk.getByRole('link',{name:/^Gestisci scheda:/}).count(),1);
     assert.deepEqual(reads,['0','20']);
-    await desk.getByRole('link',{name:'Proposte e contributi',exact:true}).click();
+    await desk.getByRole('navigation',{name:'Il mio Becco'}).getByRole('link',{name:'Contributi',exact:true}).click();
     await desk.getByRole('heading',{name:'Le mie modifiche alle falesie'}).waitFor();
     await desk.getByRole('link',{name:'Impostazioni del profilo'}).click();
     await page.waitForURL('**/#settings/profile');

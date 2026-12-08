@@ -2,7 +2,6 @@ import {EditorContent,useEditor,useEditorState} from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import {useEffect,useState} from 'react';
 import {isEditorContentLink,type EditorContentV1} from '../lib/editorContent';
-import './organizationRichNews.css';
 
 const extensions=[StarterKit.configure({
  blockquote:false, code:false,codeBlock:false,strike:false,underline:false,
@@ -12,10 +11,10 @@ const extensions=[StarterKit.configure({
  },isAllowedUri:url=>isEditorContentLink(url)},
 })];
 
-export default function NewsBodyEditor({body,onChange,disabled}:{body:EditorContentV1['body'];onChange:(body:unknown)=>void;disabled:boolean}){
+export function RichTextEditor({body,onChange,disabled,label}:{body:EditorContentV1['body'];onChange:(body:unknown)=>void;disabled:boolean;label:string}){
  const editor=useEditor({extensions,content:body,immediatelyRender:false,shouldRerenderOnTransaction:false,
    editable:!disabled,enableContentCheck:true,onUpdate:({editor})=>onChange(editor.getJSON()),
-   editorProps:{attributes:{class:'news-editor-body',role:'textbox','aria-label':'Testo della notizia','aria-multiline':'true'}}});
+   editorProps:{attributes:{class:'news-editor-body',role:'textbox','aria-label':label,'aria-multiline':'true'}}});
  const marks=useEditorState({editor,selector:({editor:e})=>e?{
   bold:e.isActive('bold'),italic:e.isActive('italic'),section:e.isActive('heading',{level:2}),
   list:e.isActive('bulletList'),link:e.isActive('link'),undo:e.can().undo(),redo:e.can().redo(),
@@ -44,4 +43,8 @@ export default function NewsBodyEditor({body,onChange,disabled}:{body:EditorCont
    </div>
   </details>
  </div>;
+}
+
+export default function NewsBodyEditor(props:{body:EditorContentV1['body'];onChange:(body:unknown)=>void;disabled:boolean}){
+ return <RichTextEditor {...props} label="Testo della notizia"/>;
 }

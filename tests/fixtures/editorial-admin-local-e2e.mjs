@@ -121,7 +121,7 @@ try{
    await c.addInitScript(([k,v])=>localStorage.setItem(k,v),[authKey,JSON.stringify(session)]);
   }
   const p=await c.newPage();
-  const result=await p.goto(url+'/amministrazione/',{waitUntil:'domcontentloaded'});
+  const result=await p.goto(url+'/amministrazione/?vista=elenco',{waitUntil:'domcontentloaded'});
   assert.equal(result.status(),200);
   assert.match(await result.text(),/name="robots" content="noindex,nofollow"/);
   return {c,p};
