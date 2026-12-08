@@ -87,7 +87,10 @@ async function login(role,width){
  const result=await waiting;
  if(role==='unverified'){assert(!result.ok());return {c,p};}
  assert.equal(result.status(),200,'Local sign in failed: '+role);
- const {access_token:token}=await result.json();return {c,p,token};
+ const {access_token:token}=await result.json();
+ // Wait for the session and permission gate to settle before navigating away.
+ if(role==='admin')await p.locator('.cb-admin-console').waitFor();
+ return {c,p,token};
 }
 function scope(row){return {p_kind:row.identity.kind,p_atlas_id:row.identity.id};}
 async function assertPrivate(row,token){
@@ -100,11 +103,31 @@ async function openFromCatalog(p,row){
  const search=new URLSearchParams({categoria:row.category,q:row.name});
  await p.goto(site+'/amministrazione/?'+search,{waitUntil:'domcontentloaded'});
  const region=p.getByRole('region',{name:/Catalogo /});
- const item=region.locator('li').filter({has:region.locator('a[href="'+row.path+'"]')});
- await item.getByRole('link',{name:'Modifica',exact:true}).click();
- await p.getByRole('heading',{name:row.name,level:1,exact:true}).waitFor();
- await p.getByRole('textbox',{name:'Descrizione',exact:true}).waitFor();
- assert(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'CMS horizontal overflow');
+ // filter.has is evaluated RELATIVE to each li. Do not include an ancestor
+ // region in the inner locator, which can never exist inside a row.
+ const item=region.locator('li').filter({has:p.locator('a[href="'+row.path+'"]')});
+ try{
+  await region.waitFor();
+  await item.waitFor();
+  const edit=item.getByRole('link',{name:'Modifica',exact:true});
+  await edit.waitFor();
+  const href=await edit.getAttribute('href');
+  assert(href,'Edit link missing');
+  const q=new URL(href,site).searchParams;
+  assert.equal(q.get('scheda')??q.get('id'),row.identity.id,'Wrong edit identity');
+  assert.equal(q.get('tipo')??q.get('entita'),row.identity.kind,'Wrong edit kind');
+  await edit.click();
+  const heading=p.locator('.cb-admin-console__heading h1');
+  await heading.waitFor();
+  await p.getByRole('textbox',{name:'Descrizione',exact:true}).waitFor();
+  // Some source labels differ in capitalization from the editorial registry.
+  assert.equal((await heading.innerText()).trim().toLocaleLowerCase('it-IT'),row.name.trim().toLocaleLowerCase('it-IT'),'Wrong dossier title');
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'CMS horizontal overflow');
+ }catch(error){
+  if(screenshots)await p.screenshot({path:screenshots+'/'+row.identity.kind+'-catalog-failure.png'}).catch(()=>{});
+  console.error('CMS catalog failure',JSON.stringify({kind:row.identity.kind,id:row.identity.id,path:row.path,region:await region.count(),rows:await item.count(),editLinks:await item.getByRole('link',{name:'Modifica',exact:true}).count(),alerts:await p.getByRole('alert').allTextContents(),rowText:await item.allTextContents()}));
+  throw error;
+ }
 }
 async function publicRow(row){
  const kind=row.identity.kind;
@@ -116,7 +139,11 @@ async function publicRow(row){
 async function save(p,text,bold=false){
  const editor=p.getByRole('textbox',{name:'Descrizione',exact:true});
  await editor.fill(text);
- if(bold){await editor.press('Control+a');await p.getByRole('button',{name:'Grassetto',exact:true}).click();}
+ if(bold){
+  await editor.press('Control+a');
+  await p.getByRole('button',{name:'Grassetto',exact:true}).click();
+  assert.equal(await editor.locator('strong').innerText(),text,'WYSIWYG did not apply bold');
+ }
  await p.getByRole('button',{name:/^Salva (bozza|nuova revisione)$/}).click();
  await p.getByText('Revisione salvata nel CMS.',{exact:true}).waitFor();
 }
@@ -133,7 +160,11 @@ async function visitorShows(row,text,visible,width){
  await p.goto(site+row.path,{waitUntil:'domcontentloaded'});
  const response=await waiting;assert.equal(response.status(),200);
  const match=p.getByText(text,{exact:true});
- if(visible)await match.first().waitFor();
+ if(visible){
+  await match.first().waitFor();
+  // Assert actual formatting, not only the fallback plain projection.
+  await p.locator('.cb-news-rich-body strong').filter({hasText:text}).first().waitFor();
+ }
  else{const data=await response.json();assert(!data.some(r=>r.description===text));assert.equal(await match.count(),0);}
  if(visible&&screenshots)await p.screenshot({path:screenshots+'/'+row.identity.kind+'-public-'+width+'.png'});
  await c.close();
@@ -154,7 +185,9 @@ try{
  for(const [index,row] of required.entries()){
   const width=index%2?390:1440;
   const {c,p,token}=await login('admin',width);
+  console.log('START catalog/editor '+row.identity.kind+' '+row.path);
   await openFromCatalog(p,row);
+  console.log('PASS catalog identity and editor '+row.identity.kind);
   const text='Nota QA privata '+row.identity.kind;
   assert.deepEqual(await publicRow(row),[]);
   await save(p,text,true);
@@ -166,6 +199,7 @@ try{
   const published=await publicRow(row);assert.equal(published[0]?.description,text);
   if(screenshots)await p.screenshot({path:screenshots+'/'+row.identity.kind+'-editor-'+width+'.png'});
   await visitorShows(row,text,true,width);
+  console.log('PASS private draft and rich public rendering '+row.identity.kind);
   if(row.identity.kind==='summit'){
    const oldRevision=draft.data[0].revision_id;
    await save(p,'Seconda bozza QA');
