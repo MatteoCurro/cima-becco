@@ -11,7 +11,7 @@ type Ref={sourceUrl?:string|null;url?:string|null;licence?:string|null;author?:s
 type Relation={atlasId:string;type:string;status:string;sourceUrl?:string|null;target?:{name?:string|null;kind?:string|null;slug?:string|null}};
 type Base={id:string;name:string;file?:string;points:Point[];aliases?:string[];status?:string;eventCount?:number;hasBiography?:boolean};
 type Person=Base&{qid?:string|null;birthDate?:string|null;deathDate?:string|null;description?:string|null;descriptionSourceUrl?:string|null;biography?:string|null;biographySources?:Ref[];events?:Historic[];atlasRelations?:Relation[];identityCandidates?:{personId?:string|null;status:string}[];sourceIds?:{scheme:string;value:string}[];photoReferenceCount?:number};
-type Historic=Base&{subjectId:string;subjectKind:string;type:string;date?:string|null;dateEnd?:string|null;precision?:string;personCount:number;participants?:{personId:string;name:string;role:string;status:string;evidence:Ref}[];mentions?:{id:string;name:string;personId?:string|null;status:string;evidence:Ref}[];sources?:Ref[];atlasRelations?:Relation[]};
+type Historic=Base&{subjectId:string;subjectKind:string;type:string;date?:string|null;dateEnd?:string|null;precision?:string;personCount:number;personReferences?:{personId?:string|null;name:string;role:string;mentionId?:string}[];participants?:{personId:string;name:string;role:string;status:string;evidence:Ref}[];mentions?:{id:string;name:string;personId?:string|null;status:string;evidence:Ref}[];sources?:Ref[];atlasRelations?:Relation[]};
 type Route=Base&{events?:Historic[];facts?:Record<string,{value:unknown;unit?:string|null;sourceUrl?:string|null;licence?:string|null}[]>;related?:{id:string;name:string;kind:string;type:string;sourceUrl?:string|null}[];atlasRelations?:Relation[];sourceIds?:{scheme:string;value:string}[]};
 type Index={publicationAllowed:false;people:Person[];events:Historic[];routes:Route[]};
 type Item=Person|Historic|Route;
@@ -45,7 +45,7 @@ function MapStage({items,highlight,category,detail=false}:{items:readonly Item[]
   return <div className="cbv1-explore__map"><AlpineAtlasMap places={[]} kind="borgo" naturalPoints={pts} fitNaturalPoints presentation={detail?'detail':'index'} initialBasemap="topo" pitch={detail?undefined:0} height="100%" highlightedNaturalSlug={active} onWebglUnavailable={()=>setUnavailable(true)} onNaturalSelect={p=>{const i=items.find(r=>p.slug.startsWith(r.id+'|'));if(i&&!detail)window.location.hash=href(category,i.id).split('#')[1];}} caption="Posizioni documentate o punti di riferimento dichiarati: non rappresentano percorsi, accessi o residenze." /></div>;
 }
 function Sources({refs}:{refs:Ref[]}){return <ul>{refs.map((r,i)=><li key={(r.evidenceId||r.sourceUrl||r.url||'source')+'-'+i}>{sourceLink(r)||'Fonte archiviata · riferimento '+(r.evidenceId||'da verificare')}</li>)}</ul>;}
-function EventsList({events}:{events:Historic[]}){return events.length?<ol>{events.map(e=><li key={e.id}><a href={href('prime-ascensioni',e.id)}><strong>{e.date||'Data non determinata'} · {e.name}</strong></a><p>{eventLabel(e)} · attribuzione da verificare</p></li>)}</ol>:<p>Nessun evento collegato al momento.</p>;}
+function EventsList({events}:{events:Historic[]}){return events.length?<ol>{events.map(e=><li key={e.id}><a href={href('prime-ascensioni',e.id)}><strong>{e.date||'Data non determinata'} · {e.name}</strong></a><p>{eventLabel(e)} · attribuzione da verificare</p>{!!e.personReferences?.length&&<p>{e.personReferences.map((r,i)=><span key={(r.personId||r.mentionId||r.name)+'-'+i}>{i?' · ':''}{r.personId?<a href={href('alpinisti',r.personId)}>{r.name}</a>:r.name}{r.role==='unresolved_mention'?' (identità da verificare)':''}</span>)}</p>}</li>)}</ol>:<p>Nessun evento collegato al momento.</p>;}
 function Detail({category,item,index}:{category:Category;item:Item;index:Index}){
   const sections:DossierSection[]=[];
   let summary:ReactNode;let eyebrow='ARCHIVIO STORICO · ANTEPRIMA';let metrics:ReactNode;
@@ -55,10 +55,10 @@ function Detail({category,item,index}:{category:Category;item:Item;index:Index})
     if(p.aliases?.length)sections.push({id:'nomi',title:'Nomi e alias',content:<p>{p.aliases.join(' · ')}</p>});
     sections.push({id:'cronologia',title:'Cronologia delle imprese',content:<EventsList events={p.events||[]}/>});
     if(p.identityCandidates?.some(r=>r.personId))sections.push({id:'identita',title:'Identità correlate da verificare',content:<ul>{p.identityCandidates.filter(r=>r.personId).map((r,i)=><li key={i}><a href={href('alpinisti',r.personId!)}>{index.people.find(x=>x.id===r.personId)?.name||r.personId}</a> · corrispondenza candidata</li>)}</ul>});
-    const co=new Map<string,{name:string;count:number}>();
+    
     // Same-event candidates are displayed in event detail; no rope-team inference.
     if(p.qid)sections.push({id:'fonti',title:'Riferimenti',content:<p><a href={'https://www.wikidata.org/wiki/'+encodeURIComponent(p.qid)} target="_blank" rel="noreferrer">Scheda Wikidata</a> · ID stabile {p.id}</p>});
-    void co;
+
   }else if(category==='prime-ascensioni'){
     const e=item as Historic;eyebrow=eventLabel(e).toLocaleUpperCase('it-IT');summary=<>{e.date||'Data da determinare'}{e.precision?.includes('candidate')?' · data candidata':''}</>;
     metrics=<DetailMetrics items={[{label:'Riferimenti a persone',value:e.personCount},{label:'Fonti',value:e.sources?.length||0}]}/>;
@@ -91,12 +91,12 @@ export function AlpinismPreviewPage(){
   const {category,id}=location;
   const items=useMemo(()=>!index?[]:category==='alpinisti'?index.people:category==='prime-ascensioni'?index.events:index.routes,[index,category]);
   const selected=items.find(i=>i.id===id);
-  useEffect(()=>{setDetail(null);setError(null);if(!selected?.file)return;const c=new AbortController();json<Item>(selected.file,c.signal).then(setDetail).catch(e=>{if(!c.signal.aborted)setError(String(e));});return()=>c.abort();},[selected]);
+  useEffect(()=>{setDetail(null);if(!selected?.file)return;setError(null);const c=new AbortController();json<Item>(selected.file,c.signal).then(setDetail).catch(e=>{if(!c.signal.aborted)setError(String(e));});return()=>c.abort();},[selected]);
   const filtered=useMemo(()=>items.filter(i=>{
     if(category==='alpinisti'&&priority&&i.status!=='priority_editorial_preview')return false;
     if(category==='vie-alpinistiche'&&withHistory&&!i.eventCount)return false;
     if(category==='prime-ascensioni'&&eventType&&(!isEvent(i)||i.type!==eventType))return false;
-    return !query||normalize([i.name,i.id,...(i.aliases||[]),isEvent(i)?i.date||'':''].join(' ')).includes(normalize(query));
+    return !query||normalize([i.name,i.id,...(i.aliases||[]),isEvent(i)?[i.date||'',...(i.personReferences||[]).map(r=>r.name)].join(' '):''].join(' ')).includes(normalize(query));
   }).sort((a,b)=>category==='prime-ascensioni'&&isEvent(a)&&isEvent(b)?(a.date||'9999').localeCompare(b.date||'9999'):a.name.localeCompare(b.name,'it')),[items,category,query,priority,withHistory,eventType]);
   const shown=useMemo(()=>filtered.slice(0,limit),[filtered,limit]);
   if(id&&detail&&index&&detail.id===id)return <Detail category={category} item={detail} index={index}/>;

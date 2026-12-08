@@ -86,7 +86,9 @@ def main():
     def points(i):return list({p['id']:p for l in links(i) if (p:=target_point(l))}.values())
     def evcompact(e):
         sub=entity[e['subject_id']]
-        return {'id':e['id'],'groupId':groups.get(e['id']),'subjectId':sub['id'],'name':sub['name'],'subjectKind':sub['kind'],'type':e['event_type'],'date':e['date_start'],'dateEnd':e['date_end'],'precision':e['date_precision'],'status':e['status'],'personCount':len({r['personId'] for r in byevent[e['id']].values()}),'points':points(sub['id'])}
+        person_refs=list({(r['personId'],r['role']):{'personId':r['personId'],'name':r['name'],'role':r['role']} for r in byevent[e['id']].values()}.values())
+        unresolved_refs=[{'name':r['name'],'mentionId':r['id'],'personId':None,'role':'unresolved_mention'} for r in mentions[e['id']] if not r['personId']]
+        return {'id':e['id'],'groupId':groups.get(e['id']),'subjectId':sub['id'],'name':sub['name'],'subjectKind':sub['kind'],'type':e['event_type'],'date':e['date_start'],'dateEnd':e['date_end'],'precision':e['date_precision'],'status':e['status'],'personCount':len({r['personId'] for r in byevent[e['id']].values()}),'personReferences':person_refs+unresolved_refs,'points':points(sub['id'])}
     compact={i:evcompact(e) for i,e in events.items()}
     for i,e in compact.items():
         save(out/'events'/slug(i),{**e,'participants':list(byevent[i].values()),'mentions':mentions[i],'sources':evrefs[i],'atlasRelations':links(e['subjectId'])})
@@ -139,6 +141,7 @@ def main():
     assert len(registry_people)==len(people)
     assert len(all_events)==2853
     assert all(r['personId'] in people for ee in byevent.values() for r in ee.values())
+    assert all(r['personId'] is None or r['personId'] in people for e in compact.values() for r in e['personReferences'])
     assert all((out/r['file']).exists() for r in person_index+event_index+route_index)
     result={'people':len(person_index),'priority':sum(r['status']=='priority_editorial_preview' for r in person_index),'events':len(event_index),'routes':len(route_index),'registryPeople':len(registry_people),'registryEvents':len(all_events),'registryMentions':len(registry['mentions']),'registryOriginalParticipants':len(registry['participants']),'registrySourceLinks':len(registry['linksV3'])+len(registry['snapshotLinks']),'registryEvidence':len(registry['evidenceReferences']),'publicationAllowed':0}
     save(reg/'report.json',result);print(json.dumps(result,indent=2),flush=True)

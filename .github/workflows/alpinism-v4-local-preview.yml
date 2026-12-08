@@ -44,11 +44,17 @@ jobs:
           for n in ('CNAME','sitemap.xml','sitemap-index.xml'):
               (Path('dist')/n).unlink(missing_ok=True)
           PY
+      - name: One browser smoke test
+        run: |
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8080 --bind 127.0.0.1 --directory dist > /tmp/alpinism-preview-http.log 2>&1 &
+          node scripts/smoke_alpinism_v4.mjs
       - name: Assemble offline review
         run: |
           mkdir -p build/review
           mv dist build/review/site
           cp -a build/registry build/review/registry
+          cp -a build/smoke build/review/screenshots
           cp build/archive/report.json build/review/registry/archive-v31-report.json
           printf 'Anteprima locale, non pubblicare.\nEseguire: python3 -m http.server 8080 --directory site\nAprire: http://localhost:8080/#alpinisti\n' > build/review/LEGGIMI.txt
       - uses: actions/upload-artifact@v4
@@ -56,6 +62,13 @@ jobs:
           name: cimabecco-alpinismo-v4-local-preview
           path: build/review/
           if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cimabecco-alpinismo-v4-browser-review
+          path: build/smoke/
+          if-no-files-found: warn
           retention-days: 90
       - uses: actions/upload-artifact@v4
         if: always()

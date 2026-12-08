@@ -1,0 +1,46 @@
+import { chromium } from 'playwright';
+import { readFileSync, mkdirSync } from 'node:fs';
+const index=JSON.parse(readFileSync('dist/data/alpinism-preview/index.json','utf8'));
+const person=index.people.find(p=>p.status==='priority_editorial_preview'&&p.eventCount>0);
+const route=index.routes.find(r=>r.eventCount>0&&JSON.parse(readFileSync('dist/data/alpinism-preview/'+r.file,'utf8')).events.some(e=>e.personReferences?.some(p=>p.personId)));
+if(!person||!route)throw Error('Missing useful fixture in generated data');
+const browser=await chromium.launch({headless:true,args:['--disable-dev-shm-usage']});
+const page=await browser.newPage({viewport:{width:1440,height:900}});
+const errors=[];
+page.on('pageerror',e=>errors.push(e.message));
+// Verify routing, real payloads and shared DOM with no external map/network dependency.
+await page.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());
+mkdirSync('build/smoke',{recursive:true});
+try{
+  const open=async(hash)=>{await page.goto('http://127.0.0.1:8080/#'+hash);};
+  await open('alpinisti');
+  await page.locator('.cbv1-index__result').first().waitFor();
+  await page.locator('input[type=search]').fill(person.name);
+  await page.locator('.cbv1-index__result a').filter({hasText:person.name}).first().click();
+  await page.locator('.cbv1-dossier__title').waitFor();
+  if((await page.locator('.cbv1-dossier__title').textContent())!==person.name)throw Error('Wrong person dossier');
+  await page.screenshot({path:'build/smoke/person-desktop.png'});
+  await page.locator('#cronologia a').first().click();
+  await page.locator('#partecipanti').waitFor();
+  const linked=page.locator('#partecipanti a[href*="#alpinisti/"]').first();
+  await linked.waitFor();
+  const href=await linked.getAttribute('href');
+  await linked.click();
+  await page.waitForFunction(h=>location.hash===h.split('#')[1].replace(/^/,'#'),href);
+  await page.locator('#cronologia').waitFor();
+  await open('vie-alpinistiche/'+encodeURIComponent(route.id));
+  await page.locator('#storia').waitFor();
+  await page.locator('#storia a[href*="#alpinisti/"]').first().click();
+  await page.locator('#cronologia').waitFor();
+  await open('prime-ascensioni');
+  await page.locator('.cbv1-index__result').first().waitFor();
+  await page.screenshot({path:'build/smoke/events-desktop.png'});
+  await page.setViewportSize({width:390,height:844});
+  await open('alpinisti');
+  await page.locator('.cbv1-index__result').first().waitFor();
+  await page.screenshot({path:'build/smoke/people-mobile.png'});
+  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+2);
+  if(overflow)throw Error('Mobile horizontal document overflow');
+  if(errors.length)throw Error(errors.join('\n'));
+  console.log('PASS: shared indices, name filter, person-event-person, route-person, mobile width; external cartography excluded');
+}finally{await browser.close();}
