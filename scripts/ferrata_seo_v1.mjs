@@ -91,6 +91,7 @@ export function renderFerrataSeo({release,page,escape,crumbs,breadcrumbLd,site})
     const url=site+'/ferrate/'+e.slug+'/';
     const official=sourceUrl(e);
     page({
+      atlas:{kind:'ferrata',id:e.id,name:e.name,territory:e.locationLabel},
       path:'ferrate/'+e.slug+'/',
       title:e.name+' · Grado, accesso e rientro | Cima Becco',
       description:safeStr(e.shortSummary).slice(0,230),

@@ -144,6 +144,7 @@ export function writeClimbingGymPages({file,site,page,escape,crumbs,dynamicGalle
       '</ul><p>Orario locale. Per festività, corsi e primo accesso, consulta il gestore.</p>':'';
 
     page({
+      atlas:{kind:'gym',id:e.id,name:e.name,territory:[e.city,e.region]},
       path:'palestre/'+e.slug+'/', title:e.name+' · '+e.city+' · Cima Becco',
       description:e.description, seo:{kind:'gym',name:e.name,city:e.city,disciplines:e.disciplines}, noindex:true, image:photo ? new URL(photo.url,site).href : null, // On promotion only, OG is neutral and gallery is runtime-controlled.
       jsonLd:{'@context':'https://schema.org','@type':'SportsActivityLocation',name:e.name,

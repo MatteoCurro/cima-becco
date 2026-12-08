@@ -20,9 +20,10 @@ import { writeClimbingGymPages } from './climbing_gyms_v1.mjs';
  */
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, existsSync } from 'node:fs';
-import {editorialCatalogCategory,catalogName} from '../src/lib/editorialCatalogRegistry.mjs';
+import {editorialCatalogCategory,catalogName,catalogIdentity,catalogTerritory,sourceIdentityAliases,finalizeEditorialCatalog} from '../src/lib/editorialCatalogRegistry.mjs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {shelterEditorialIdentity} from '../src/lib/shelterEditorialIdentity.mjs';
 import { mergeRefugesForSeo } from './merge_refuges_for_seo.mjs';
 import { mergeSheltersForSeo } from './merge_shelters_for_seo.mjs';
 import { mergeSettlementsForSeo } from './merge_settlements_for_seo.mjs';
@@ -466,12 +467,17 @@ const editorialAdminEnabled=process.env.VITE_EDITORIAL_ADMIN_ENABLED==='true';
 const editorialCatalog=new Map();
 
 const SEO_ARROW='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-.16em"><path d="M5 19 19 5M8 5h11v11"/></svg>';
-function page({ path, title, description, image, jsonLd, body, noindex = false, seo, staticOnly = false }) {
+function page({ path, title, description, image, jsonLd, body, noindex = false, seo, staticOnly = false, atlas }) {
   path = path.replace(/^\/+|\/+$/g, '') + '/';
   const url = `${SITE}/${path}`;
   if(editorialAdminEnabled){
     const category=editorialCatalogCategory('/'+path),name=catalogName(title,seo,jsonLd);
-    if(category&&name)editorialCatalog.set('/'+path,{category,name,path:'/'+path,archive:staticOnly===true});
+    if(category&&name){
+      const archive=staticOnly===true||/^\\/(?:laghi\\/(?:censiti|identificati)\\/|ferrate\\/fonti\\/)/.test('/'+path);
+      const identity=archive||!atlas?null:catalogIdentity(category,atlas.kind,atlas.id,atlas.aliases??[]);
+      editorialCatalog.set('/'+path,{category,name:atlas?.name||name,path:'/'+path,archive,
+        territory:catalogTerritory(atlas?.territory),identity});
+    }
   }
   ({title,description}=buildPageMetadata({path,title,description,jsonLd,seo}));
   const previewImage=image || `${SITE}/og-image.png`;
@@ -637,6 +643,7 @@ if(caiOrganizations.length>0){
         escape(x.title)+'</a> · pubblicazione '+escape((x.publishedAt||x.publishedOn).slice(0,10))+
         (x.startsAt?' · inizio attività '+escape(x.startsAt.slice(0,10)):'')+'</li>').join('')+'</ul>':'';
     page({
+      atlas:{kind:'cai',id:e.id,name,territory:e.headOffice?.addressLines?.slice(1)},
       path:'sezioni-cai/'+e.slug+'/',
       title:name+' · Sede, corsi e notizie · Cima Becco',
       description:(indexable?e.description:
@@ -773,6 +780,7 @@ for (const e of summits) {
     ['Coordinate',p.lat.toFixed(4)+', '+p.lng.toFixed(4)]
   ].map(([label,value])=>'<li><strong>'+escape(value)+'</strong>'+escape(label)+'</li>').join('')+'</ul>';
   page({
+    atlas:{kind:'summit',id:e.id,name:e.name,aliases:sourceIdentityAliases(e.sourceIds),territory:catalogTerritory(e.administrativeHierarchy?.province,e.administrativeHierarchy?.region)},
     path:'cime/'+e.slug+'/',
     title:e.name+(Number.isFinite(height)?' ('+metres(height)+')':'')+' · Storia e territorio | Cima Becco',
     description:summary.slice(0,295),
@@ -846,6 +854,7 @@ for (const e of naturalPasses) {
     'Quota riportata nella voce enciclopedica: '+escape(metres(x.fact.value))+
     '. Le fonti mantengono metodi distinti.</p>').join('');
   page({
+    atlas:{kind:'pass',id:e.id,name:e.name,aliases:sourceIdentityAliases(e.sourceIds),territory:catalogTerritory(e.administrativeHierarchy?.province,e.administrativeHierarchy?.region)},
     path:'passi/'+e.slug+'/',
     title:e.name+' ('+metres(altitude)+') · '+typeName+' | Cima Becco',
     description:summary.slice(0,295),
@@ -906,6 +915,7 @@ for(const e of naturalLakes){
   const title=e.name+' ('+metres(altitude)+') · '+kindName+' | Cima Becco';
   const intro=e.name+', quota '+metres(altitude)+'. '+narrative.slice(0,210);
   page({
+    atlas:{kind:'lake',id:e.id,name:e.name,aliases:sourceIdentityAliases(e.sourceIds),territory:catalogTerritory(e.administrativeHierarchy?.province,e.administrativeHierarchy?.region)},
     path:'laghi/'+e.slug+'/',title,description:intro.slice(0,295),image:photo.url,
     jsonLd:{'@context':'https://schema.org','@graph':[
       {'@type':e.subtype==='lake'?'LakeBodyOfWater':'BodyOfWater',
@@ -1194,6 +1204,7 @@ for (const route of routes) {
     ['Difficoltà', level],
   ];
   page({
+    atlas:{kind:'trail',id:route.activity!=='ferrata'&&/^osm-hiking-[1-9]\\d*$/.test(route.slug)?route.slug:null,name:title},
     path: `route/${route.slug}/`,
     noindex: route.seoIndexable===false || !(route.coordinates?.length>=2 && Number.isFinite(route.distanceM) && route.distanceM>0),
     title: `${title} · GPX e informazioni | Cima Becco`,
@@ -1334,6 +1345,9 @@ for (const place of alpinePlaces) {
   })).filter(entry=>entry.value!==null):[];
   const photo=place.photo?.url?.startsWith('https://') && place.photo?.license && place.photo?.sourceUrl ? place.photo : null;
   page({
+    atlas:{kind:isHut?shelterEditorialIdentity(place)?.kind:'settlement',id:isHut?shelterEditorialIdentity(place)?.atlasId:undefined,name:place.name,
+      aliases:isHut?(()=>{const i=shelterEditorialIdentity(place);return [...(i?.osm?['osm:'+i.osm]:[]),...(i?.cai?['cai-shelter:'+i.cai]:[])];})():[],
+      territory:catalogTerritory(place.administrativeHierarchy?.province,place.administrativeHierarchy?.region)},
     path:canonicalPath.replace(/^\//,''),
     noindex:Boolean(place.subtype==='rural_type_unverified' || (place.sourceIds?.official && place.quality?.gate!=='G2')) ||
       (place.kind==='borgo' && !related.length && !place.website && !place.description && !place.photo) ||
@@ -1552,6 +1566,7 @@ for(const e of municipalities) {
        escape(String(r.straightLineKm))+' km in linea d’aria · non un accesso verificato</small></a>').join('')+
     '</section>':'';
   page({
+    atlas:{kind:'municipality',id:e.id,name:e.name,aliases:sourceIdentityAliases(e.sourceIds),territory:catalogTerritory(province,region)},
     path:'comuni/'+slug+'/',
     title:e.name+' ('+province+') · Storia, foto e luoghi nei dintorni | Cima Becco',
     description:(lead+' '+wikiText).slice(0,275),
@@ -1687,6 +1702,7 @@ for (const trek of trekProjects) {
   const officialStageHtml=trekStageList(trek,main,'Le tappe del trekking');
   const officialVariantsHtml=trekStageList(trek,variants,'Varianti documentate');
   page({
+    atlas:{name:trek.title,territory:trek.region},
     path:'trekking/'+trek.slug+'/',
     title:trek.title+' · Tappe, rifugi e guida al trekking | Cima Becco',
     description:(trek.description+' '+(parentEditor.planning||'')).slice(0,275),
@@ -1745,6 +1761,7 @@ for (const trek of trekProjects) {
       kms;
     const sourceUrl=stage.sourceUrl||source.url||parentUrl;
     page({
+      atlas:{name:stage.title,territory:trek.region},
       path:currentPath,
       title:stage.title+' · '+trek.title+' | Cima Becco',
       description:(editorial.description||'').slice(0,275),
@@ -1876,6 +1893,7 @@ if(existsSync(climbingCuratedPath)){
     const parent=record.parentId?linkRegistry.byRecord.get(record.parentId):null;
     const back=parent?.path||'/falesie/';
     page({
+      atlas:{kind:record.kind==='site'?'climbing_crag':record.kind==='route'?'climbing_route':'climbing_sector',id:record.id,name:record.name,territory:site?.name},
       path:entry.path.replace(/^\//,''),
       title:record.name+' · '+lead+' | Cima Becco',
       description:summary,
@@ -1961,9 +1979,9 @@ writeFileSync(
 if(editorialAdminEnabled){
   // Read-only inventory of actual generated public dossiers, not a second dataset.
   // Includes noindex dossiers, but not navigation pages, aliases or raw unrendered records.
-  writeFileSync(join(DIST,'data','atlas','editorial-catalog-v1.json'),JSON.stringify({
-    version:1,rows:[...editorialCatalog.values()].sort((a,b)=>a.name.localeCompare(b.name,'it')||a.path.localeCompare(b.path))
-  }));
+  const catalog=finalizeEditorialCatalog([...editorialCatalog.values()].sort((a,b)=>a.name.localeCompare(b.name,'it')||a.path.localeCompare(b.path)));
+  writeFileSync(join(DIST,'data','atlas','editorial-catalog-v1.json'),JSON.stringify(catalog));
+  console.log('Canonical editorial identity coverage:',JSON.stringify(catalog.identityAudit.counts),'collisions:',catalog.identityAudit.collisions.length);
   if(!APP_ASSETS.includes('type="module"')) throw new Error('Missing built editorial app entry');
   mkdirSync(adminDir,{recursive:true});
   writeFileSync(join(adminDir,'index.html'),'<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Amministrazione editoriale · Cima Becco</title>'+APP_ASSETS+'</head><body><div id="root"></div></body></html>\n');

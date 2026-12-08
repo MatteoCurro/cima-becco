@@ -1,5 +1,5 @@
 import {useEffect,useMemo,useState} from 'react';
-import {EDITORIAL_CATALOG_CATEGORIES,type EditorialCatalogCategory} from '../lib/editorialCatalogRegistry.mjs';
+import {EDITORIAL_CATALOG_CATEGORIES,catalogMatches,type EditorialCatalogCategory} from '../lib/editorialCatalogRegistry.mjs';
 import {readPublicEditorialCatalog,readVisibleEditorialTargets,readPublicCatalogQuery,publicCatalogHref,type PublicEditorialRow,type PublicCatalogStatus} from '../lib/editorialPublicCatalog';
 import {AtlasIcon} from './AtlasIcon';
 const PAGE_SIZE=30;
@@ -19,7 +19,7 @@ export function PublicEditorialCatalog({category}:{category:EditorialCatalogCate
     }).catch(()=>{if(!c.signal.aborted)setError(true)});
     return()=>c.abort();
   },[category,retry]);
-  const filtered=useMemo(()=>rows?.filter(row=>(status==='all'||(status==='archive')===row.archive)&&row.name.toLocaleLowerCase('it-IT').includes(term.trim().toLocaleLowerCase('it-IT')))??[],[rows,term,status]);
+  const filtered=useMemo(()=>rows?.filter(row=>(status==='all'||(status==='archive')===row.archive)&&catalogMatches(row,term))??[],[rows,term,status]);
   const currentPage=Math.min(page,Math.max(0,Math.ceil(filtered.length/PAGE_SIZE)-1));
   const visible=useMemo(()=>filtered.slice(currentPage*PAGE_SIZE,(currentPage+1)*PAGE_SIZE),[filtered,currentPage]);
   useEffect(()=>{
@@ -42,7 +42,7 @@ export function PublicEditorialCatalog({category}:{category:EditorialCatalogCate
       <div><small>Archivio</small><strong>{rows===null?'—':fmt(rows.filter(row=>row.archive).length)}</strong></div>
     </div>
     <div className="cb-editorial-catalog__filters">
-      <label>Cerca per nome <input value={term} onChange={event=>navigate(event.target.value,0)} maxLength={100} placeholder="Cerca una scheda…"/></label>
+      <label>Cerca per nome o località <input value={term} onChange={event=>navigate(event.target.value,0)} maxLength={100} placeholder="Cerca una scheda o un territorio…"/></label>
       <label>Stato <select value={status} onChange={event=>navigate(term,0,event.target.value as PublicCatalogStatus)}>
         <option value="all">Tutte</option><option value="current">Schede</option><option value="archive">Archivio</option>
       </select></label>
@@ -57,7 +57,7 @@ export function PublicEditorialCatalog({category}:{category:EditorialCatalogCate
           return <li key={row.path}>
             <div className="cb-editorial-catalog__identity">
               <AtlasIcon name={categoryInfo.icon} size={19}/>
-              <div><strong>{row.name}</strong><small>{row.archive?'Archivio':edit?'Modificabile':links?'Consultazione':'Scheda consultabile'}</small></div>
+              <div><strong>{row.name}</strong>{row.territory&&<small>{row.territory}</small>}<small>{row.archive?'Archivio':edit?'Modificabile':links?'Consultazione':'Scheda consultabile'}</small></div>
             </div>
             <a href={href} target="_blank" rel="noopener noreferrer">Apri scheda</a>
             {edit&&<a className="btn btn-light" href={edit+'&'+new URLSearchParams({q:term,pagina:String(currentPage+1),stato:status})}>Modifica</a>}
