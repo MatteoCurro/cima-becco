@@ -172,7 +172,7 @@ def groups(con):
         i='group:'+jid(k)
         status='review_possible_duplicate' if len(rows)>1 else 'single_attestation_event'
         if len({r['date_start'] for r in rows if r['date_precision']=='day'})>1:status='review_conflicting_day'
-        con.execute('INSERT INTO event_groups_v2 VALUES (?,?,?,?,?,?,?,0)',(i,k[0],k[1],k[2],status,len(rows),js(sorted({r['event_type'] for r in rows})),js(sorted({r['date_start'] for r in rows if r['date_start']}))))
+        con.execute('INSERT INTO event_groups_v2 (id,subject_key,event_family,year_candidate,status,member_count,types_json,dates_json,publication_allowed) VALUES (?,?,?,?,?,?,?,?,0)',(i,k[0],k[1],k[2],status,len(rows),js(sorted({r['event_type'] for r in rows})),js(sorted({r['date_start'] for r in rows if r['date_start']}))))
         con.executemany('INSERT INTO event_group_members_v2 VALUES (?,?)',[(i,r['id']) for r in rows])
 def datefacts(profile,item):
     # Only unique non-deprecated values, with original precision retained.
@@ -212,7 +212,20 @@ def selftest():
     assert family('first_route')==family('route_opening')
     assert family('first_free')!=family('route_opening')
     assert canon('Gino Soldà')==canon('Gino Solda')
-    print('historical parser and event-family tests OK')
+    # Exercise the actual schema, SQL inserts and event grouping, not only family().
+    from consolidate_archive_v1 import SCHEMA as BASE_SCHEMA
+    con=sqlite3.connect(':memory:');con.row_factory=sqlite3.Row
+    con.executescript(BASE_SCHEMA);con.executescript(SCHEMA)
+    con.execute("INSERT INTO entities(id,kind,name) VALUES ('route:test','route','Test route')")
+    for i,typ,date,status in [('a','first_route','1933','candidate'),('b','route_opening','1933-08-01','candidate'),('c','first_free','1933','candidate'),('d','first_route','1933','blocked'),('e','first_route',None,'candidate')]:
+        con.execute("INSERT INTO events(id,subject_id,event_type,date_start,date_precision,status) VALUES (?,?,?,?,?,?)",(i,'route:test',typ,date,'day' if date and len(date)==10 else 'year' if date else 'unknown',status))
+    groups(con)
+    assert con.execute('SELECT count(*) FROM event_groups_v2').fetchone()[0]==4
+    assert con.execute('SELECT count(*) FROM event_group_members_v2').fetchone()[0]==5
+    assert con.execute('SELECT count(*) FROM event_groups_v2 WHERE member_count=2').fetchone()[0]==1
+    assert not con.execute('PRAGMA foreign_key_check').fetchall()
+    con.close()
+    print('historical parser, event-family and SQL grouping tests OK')
 def main():
     a=argparse.ArgumentParser()
     for x in ('previous','macro','out'):a.add_argument('--'+x,type=Path,required=True)

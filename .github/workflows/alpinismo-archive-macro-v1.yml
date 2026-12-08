@@ -26,6 +26,17 @@ jobs:
           run-id: 47987872576
           github-token: ${{ github.token }}
           path: build/macro
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: cimabecco-alpinismo-person-events-v2
+          run-id: 48070489112
+          github-token: ${{ github.token }}
+          path: build/recovery
+      - name: Restore successful request cache only
+        run: |
+          mkdir -p build/v2/cache
+          if [ -d build/recovery/cache ]; then cp -a build/recovery/cache/. build/v2/cache/; fi
       - name: Validate historical extraction and grouping
         run: |
           python3 -m py_compile archive/alpinismo/consolidate_people_events_v2.py
