@@ -1,0 +1,12 @@
+{
+  "gymCount": 265,
+  "photoCount": 708,
+  "eligibleCovers": 159,
+  "matchingSourceLists": 265,
+  "regionsWithCover": 19,
+  "results": {
+    "200": 159
+  },
+  "problems": [],
+  "note": "Underlying source URLs only: does not test overlay moderation, actual page rendering or thumbnail flag."
+}
