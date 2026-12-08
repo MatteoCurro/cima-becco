@@ -1,12 +1,5 @@
 name: Atlas data v2 foundation inventory (no deploy)
 on:
-  push:
-    branches: [feat/atlas-data-v2-foundation]
-    paths:
-      - '.github/workflows/atlas-data-v2-foundation.yml'
-      - 'scripts/atlas_data_v2_inventory.mjs'
-      - 'scripts/atlas_data_v2_track_archive.mjs'
-      - 'docs/sql/atlas_data_v2_foundation_candidate.sql'
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,7 +8,6 @@ concurrency:
   cancel-in-progress: false
 jobs:
   source-inventory:
-    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -45,46 +37,3 @@ jobs:
           path: build/atlas-track-archive/
           retention-days: 7
           if-no-files-found: error
-  persist-candidate:
-    # One-shot transfer. The receiver separately pins this workflow commit and repository identity.
-    if: github.event_name == 'push'
-    needs: source-inventory
-    runs-on: ubuntu-latest
-    timeout-minutes: 18
-    permissions:
-      contents: read
-      id-token: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          sparse-checkout: scripts/atlas_data_v2_candidate_transfer.mjs
-          sparse-checkout-cone-mode: false
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - uses: actions/download-artifact@v4
-        with:
-          name: atlas-track-archive-staging
-          path: build/atlas-track-archive/
-      - name: Persist original objects and matched trail metadata (private candidate only)
-        run: node scripts/atlas_data_v2_candidate_transfer.mjs
-  reconcile-cai-overlay:
-    if: github.event_name == 'push'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-      id-token: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Validate the existing published CAI overlay release
-        run: node scripts/atlas_data_v2_cai_archive.mjs
-      - name: Transfer only verified CAI overlay originals and matched metadata
-        run: node scripts/atlas_data_v2_candidate_transfer.mjs build/atlas-cai-archive/archive-manifest.json
