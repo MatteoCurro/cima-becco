@@ -54,6 +54,16 @@ try {
     assert.deepEqual([...new Set(reads)].sort(),['atlas_completed_ticks','climbing_route_ticks']);
     assert.equal(await page.locator('#account-diary-list li').count(),5);
     assert(!await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth));
+    const readCount=reads.length;
+    const filters=page.getByRole('group',{name:'Filtra attività'});
+    await filters.getByRole('button',{name:'Ferrate',exact:true}).click();
+    assert.equal(await filters.getByRole('button',{name:'Ferrate',exact:true}).getAttribute('aria-pressed'),'true');
+    assert.equal(await page.locator('#account-diary-list li').count(),2);
+    assert.equal(await counts.getByText('4',{exact:true}).count(),1);
+    assert.equal(await counts.getByText('2',{exact:true}).count(),1);
+    await filters.getByRole('button',{name:'Tutte',exact:true}).click();
+    assert.equal(await page.locator('#account-diary-list li').count(),5);
+    assert.equal(reads.length,readCount,'Filtering must not reload the private completions');
     if(process.env.CB_PROFILE_SHOTS)await page.screenshot({path:process.env.CB_PROFILE_SHOTS+'/diario-'+width+'.png'});
     await page.getByRole('button',{name:'Mostra tutte le attività'}).click();
     assert.equal(await page.locator('#account-diary-list li').count(),6);
