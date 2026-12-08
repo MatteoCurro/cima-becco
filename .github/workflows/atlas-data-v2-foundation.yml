@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/atlas-data-v2-foundation.yml'
       - 'scripts/atlas_data_v2_inventory.mjs'
+      - 'scripts/atlas_data_v2_track_archive.mjs'
       - 'docs/sql/atlas_data_v2_foundation_candidate.sql'
   workflow_dispatch:
 permissions:
@@ -31,5 +32,15 @@ jobs:
         with:
           name: atlas-data-v2-candidate-inventory
           path: build/atlas-data-v2/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Prepare and verify lossless external geometry archive
+        run: |
+          node scripts/atlas_data_v2_track_archive.mjs --self-test
+          node scripts/atlas_data_v2_track_archive.mjs df837a2e1cdaed70b12a41ab2d608b5899569ddc
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-track-archive-staging
+          path: build/atlas-track-archive/
           retention-days: 7
           if-no-files-found: error
