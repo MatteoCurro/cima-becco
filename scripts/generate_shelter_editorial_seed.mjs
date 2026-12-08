@@ -9,7 +9,8 @@ const read=path=>JSON.parse(readFileSync(join('public/data',path),'utf8'));
 const places=applyRuralStructureEvidence(mergeSheltersForSeo(mergeRefugesForSeo(
   read('alpine-places.json').places,read('atlas/refuges-v1.json')),
   read('atlas/shelters-v1.json')),read('atlas/alpine-structure-evidence-v1.json'));
-const report=shelterEditorialRows(places);
+// Match the canonical local dossier publication predicate in build_seo.mjs.
+const report=shelterEditorialRows(places.filter(place=>/^(?:osm-[nwr]-\d+|cai-\d+)$/.test(place.slug)||place.sourceIds?.official));
 const expected=[['refuge','osm:way:200336118'],['bivouac','osm:way:199054410']];
 if(!expected.every(([kind,id])=>report.rows.some(row=>row.kind===kind&&row.atlas_id===id)))throw Error('Pilot identity lost during reconciliation');
 if(report.rows.length<100)throw Error('Incomplete source inventory');

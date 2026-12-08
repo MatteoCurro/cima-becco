@@ -79,7 +79,7 @@ export async function pageTargets(kind:EditorialKind, term:string, page:number) 
 }
 export async function getEditorialTarget(kind:EditorialKind,atlasId:string,signal:AbortSignal) {
   if(isShelterEditorialKind(kind)){
-    const rows=await listShelterEditorialTargets(kind);
+    const rows=await listShelterEditorialTargets(kind,[atlasId]);
     return signal.aborted?null:rows.find(row=>row.atlas_id===atlasId)??null;
   }
   const result=await supabase.from('cima_org_targets').select('kind,atlas_id,display_name,slug,active')

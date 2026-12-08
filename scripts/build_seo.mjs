@@ -725,6 +725,7 @@ for (const venue of venues) {
 // description first, then the tallest.
 const countFiles = (dir) => readdirSync(dir, { withFileTypes: true }).reduce((n, entry) => n + (entry.isDirectory() ? countFiles(join(dir, entry.name)) : 1), 0);
 const refugeAliases = alpinePlaces.filter(p=>(p.kind==='rifugio'||p.kind==='bivacco') && canonicalAtlasSlug(p)!==p.slug).length;
+const formerRefugeAliases=alpinePlaces.filter(p=>p.kind==='bivacco'&&(p.seoLegacyRefugeAlias||p.classificationEvidence?.previousKind==='rifugio')).reduce((n,p)=>n+(canonicalAtlasSlug(p)===p.slug?1:2),0);
 // Unlisted admin entry for GitHub Pages; no private data is baked into the shell.
 const adminDir=join(DIST,'amministrazione');
 rmSync(adminDir,{recursive:true,force:true});
@@ -737,7 +738,7 @@ const privateAdminAssets=editorialAdminEnabled&&existsSync(join(DIST,'assets'))
 const privateManageAssets=dossierManagementEnabled&&existsSync(join(DIST,'assets'))
   ? readdirSync(join(DIST,'assets')).filter(f=>/^DossierManagementPage-[\w-]+\.(?:js|css)$/.test(f)).length : 0;
 const reserved = countFiles(DIST) - privateAdminAssets - privateManageAssets + Object.keys(index.byCountry).length + routes.length +
-  alpinePlaces.length + refugeAliases + trekProjects.length + summits.length * 2 + naturalPasses.length + naturalLakes.length + 17;
+  alpinePlaces.length + refugeAliases + formerRefugeAliases + trekProjects.length + summits.length * 2 + naturalPasses.length + naturalLakes.length + 17;
 const room = Math.max(0, MAX_FILES - reserved);
 const score = (spec) => (spec.routesHere.length ? 4 : 0) + (spec.photo ? 2 : 0) + (spec.text ? 1 : 0);
 placeSpecs.sort((a, b) => score(b) - score(a) || (b.heightM ?? 0) - (a.heightM ?? 0));
@@ -1423,7 +1424,7 @@ for (const place of alpinePlaces) {
   if(isHut)writePlaceAlias(place);
   // A documented casera was previously published as an alpine hut on OSM.
   // Preserve BOTH old /rifugi/ URLs as noindex, canonical redirect aliases.
-  if(place.kind==='bivacco' && place.classificationEvidence?.previousKind==='rifugio') {
+  if(place.kind==='bivacco' && (place.seoLegacyRefugeAlias||place.classificationEvidence?.previousKind==='rifugio')) {
     const target=SITE+canonicalPath;
     const former={...place,kind:'rifugio'};
     const oldPaths=new Set([atlasLegacyPath(former),atlasCanonicalPath(former)]);

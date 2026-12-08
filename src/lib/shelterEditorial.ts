@@ -28,10 +28,10 @@ export function shelterEditorialScope(place:Pick<AlpinePlace,'kind'|'osmUrl'|'so
   const atlasId='osm:'+match[1]+':'+match[2];
   return canonicalShelterEditorialScope(kind,atlasId)?{kind,atlasId}:null;
 }
-export async function listShelterEditorialTargets(kind:ShelterEditorialKind,requestedIds?:readonly string[]){
+export async function listShelterEditorialTargets(kind:ShelterEditorialKind,requestedIds?:readonly string[],requestedSlugs?:readonly string[]){
   if(SHELTER_CATALOG_ENABLED&&SHELTER_EDITORIAL){
     const {places}=await loadAlpinePlaces();
-    const rows=shelterEditorialRows(places).rows.filter(row=>row.kind===kind&&(!requestedIds||requestedIds.includes(row.atlas_id)));
+    const rows=shelterEditorialRows(places).rows.filter(row=>row.kind===kind&&(!requestedIds||requestedIds.includes(row.atlas_id))&&(!requestedSlugs||requestedSlugs.includes(row.slug)));
     const allowed=new Set<string>();
     for(let i=0;i<rows.length;i+=100){
       const ids=rows.slice(i,i+100).map(row=>row.atlas_id);

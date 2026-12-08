@@ -44,7 +44,7 @@ export async function readVisibleEditorialTargets(category:EditorialCatalogCateg
   const map=new Map<string,string>();
   const paths=new Set(rows.filter(row=>!row.archive).map(row=>row.path));
   let targets:Target[]=[];
-  if(category==='refuge'||category==='bivouac')targets=await listShelterEditorialTargets(category);
+  if(category==='refuge'||category==='bivouac')targets=await listShelterEditorialTargets(category,undefined,rows.filter(row=>!row.archive).map(row=>row.path.split('/')[2]));
   else if(category==='cai'||category==='gym'){
     const slugs=rows.filter(row=>!row.archive).map(row=>row.path.split('/')[2]);
     if(slugs.length){
