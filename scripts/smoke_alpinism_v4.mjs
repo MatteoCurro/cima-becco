@@ -1,7 +1,8 @@
 import { chromium } from 'playwright';
 import { readFileSync, mkdirSync } from 'node:fs';
 const index=JSON.parse(readFileSync('dist/data/alpinism-preview/index.json','utf8'));
-const person=index.people.find(p=>p.status==='priority_editorial_preview'&&p.eventCount>0);
+const person=index.people.filter(p=>p.catalogReady&&p.eventCount>0).sort((a,b)=>b.score-a.score)[0];
+const showcase=index.people.filter(p=>p.showcaseReady);
 const route=index.routes.find(r=>r.eventCount>0&&JSON.parse(readFileSync('dist/data/alpinism-preview/'+r.file,'utf8')).events.some(e=>e.personReferences?.some(p=>p.personId)));
 if(!person||!route)throw Error('Missing useful fixture in generated data');
 const browser=await chromium.launch({headless:true,args:['--disable-dev-shm-usage']});
@@ -19,7 +20,11 @@ try{
   await page.locator('.cbv1-index__result a').filter({hasText:person.name}).first().click();
   await page.locator('.cbv1-dossier__title').waitFor();
   if((await page.locator('.cbv1-dossier__title').textContent())!==person.name)throw Error('Wrong person dossier');
-  await page.screenshot({path:'build/smoke/person-desktop.png'});
+  await page.locator('#biografia').waitFor();
+  if(!await page.locator('#territori,#vie').count())throw Error('Missing meaningful linked cards');
+  if(person.image)await page.locator('.cbv1-dossier__identity-media img').waitFor();
+  await page.screenshot({path:'build/smoke/person-desktop.png',fullPage:true});
+  console.log('Showcase candidates (not release-approved): '+showcase.length);
   await page.locator('#cronologia a').first().click();
   await page.locator('#partecipanti').waitFor();
   const linked=page.locator('#partecipanti a[href*="#alpinisti/"]').first();
@@ -39,6 +44,9 @@ try{
   await open('alpinisti');
   await page.locator('.cbv1-index__result').first().waitFor();
   await page.screenshot({path:'build/smoke/people-mobile.png'});
+  await open('alpinisti/'+encodeURIComponent(person.id));
+  await page.locator('#biografia').waitFor();
+  await page.screenshot({path:'build/smoke/person-mobile.png',fullPage:true});
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+2);
   if(overflow)throw Error('Mobile horizontal document overflow');
   if(errors.length)throw Error(errors.join('\n'));

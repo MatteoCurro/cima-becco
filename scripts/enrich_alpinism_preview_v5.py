@@ -282,6 +282,9 @@ def main():
     def enrich_events(xs):return [{**e,**{k:events[e['id']].get(k) for k in ('name','context','image','points','catalogReady')}} if e['id'] in events else e for e in xs]
     for i,r in routes.items():
         p=load(out/r['file']);p['events']=enrich_events(p.get('events',[]));save(out/r['file'],p)
+    # Cards use only a direct source/identity candidate; nearby towns are
+    # context, never mountains climbed or a substitute for an ascent.
+    people_index={p['id']:p for p in idx['people']}
     persons=[]
     for r in idx['people']:
         p=load(out/r['file']);i=r['id'];hist=enrich_events(p.get('events',[]))
@@ -292,22 +295,48 @@ def main():
             tt=[a for a in byq.get(qid,set()) if cat[a]['kind']=='municipality' and cat[a]['sourceIds'].get('wikidataVerifiedBy')=='P635']
             if len(tt)==1:rr.append(target(tt[0],'exact_qid_P635_candidate','born_in'))
         rr=joinrels(rr)
-        activity=defaultdict(dict)
+        activity={}; associates=defaultdict(set); featured_routes={}
         for e in hist:
-            for pt in e.get('points',[]):
-                if pt.get('kind')=='route_reference':continue
-                if pt.get('id') in cat:activity[pt['id']]['point']=pt;activity[pt['id']]['count']=activity[pt['id']].get('count',0)+1
-        ranked=sorted(activity.values(),key=lambda x:-x['count'])
-        pp=unique(coords(rr)+[x['point'] for x in ranked[:60]])
+            if e['id'] not in events:continue
+            ev=load(out/eventfiles[e['id']]['file'])
+            for rel in territorial(ev.get('atlasRelations',[])):
+                a=cat.get(rel.get('atlasId'))
+                if not a or rel['type']=='near' or a['kind']!='summit':continue
+                row=activity.setdefault(a['id'],{'point':{**a['point'],'id':a['id'],'name':a['name'],'kind':a['kind']},'href':a['href'],'image':a.get('photo'),'count':0,'events':[]})
+                if e['id'] not in {x['id'] for x in row['events']}:
+                    row['count']+=1
+                    row['events'].append({k:e.get(k) for k in ('id','name','type','date','status')})
+            for ref in e.get('personReferences',[]):
+                other=ref.get('personId')
+                if other and other!=i and other in people_index:associates[other].add(e['id'])
+            if e.get('subjectKind')=='route' and e.get('subjectId') in routes:
+                route=routes[e['subjectId']]
+                row=featured_routes.setdefault(route['id'],{k:route.get(k) for k in ('id','name','context','image','metrics','descriptionSummary','descriptionLanguage')})
+                row.setdefault('events',[]).append({k:e.get(k) for k in ('id','name','type','date','status')})
+        ranked=sorted(activity.values(),key=lambda x:(not bool(x['image']),-x['count'],x['point']['name']))
+        peers=[{'id':k,'name':people_index[k]['name'],'image':next(iter(photos[k]),None),'eventCount':len(v),'eventIds':sorted(v)} for k,v in sorted(associates.items(),key=lambda kv:(-len(kv[1]),people_index[kv[0]]['name']))]
+        via=sorted(featured_routes.values(),key=lambda x:(not bool(x['image']),-len(x['events']),x['name']))
+        # Keep all documented map positions, including reference points of routes,
+        # but never label them as summits or personal residence.
+        pp=unique(coords(rr)+[pt for e in hist for pt in e.get('points',[]) if pt.get('kind')!='route_reference' or in_collection_bounds(pt)]+[x['point'] for x in ranked[:60]])
         ctx=context(rr) or ' · '.join(x['point']['name'] for x in ranked[:3])
         image=next(iter(photos[i]),None)
-        ready=r['status']=='priority_editorial_preview'
-        item={**r,'points':pp,'context':ctx,'image':image,'catalogReady':ready,'score':(8 if ready else 0)+(5 if image else 0)+min(len(hist),12)+(3 if ctx else 0),'descriptionSummary':(p.get('biography') or p.get('description') or '')[:220]}
+        bio=p.get('biography') or ''
+        # A flagship is an editorial presentation candidate, not publication
+        # approval. Missing media or attribution cannot be disguised with filler.
+        ready=bool(r['status']=='priority_editorial_preview' and len(bio.strip())>=180 and p.get('biographySources') and hist and (ranked or via))
+        illustrated=bool(ready and image and sum(bool(x['image']) for x in ranked)>=2 and peers and any(e.get('date') for e in hist) and rr)
+        birth=next((x for x in rr if x.get('type')=='born_in' and x.get('target',{}).get('name')),None)
+        item={**r,'points':pp,'context':ctx,'image':image,'catalogReady':ready,'showcaseReady':illustrated,'score':(30 if illustrated else 0)+(12 if ready else 0)+(8 if image else 0)+min(len(hist),12)+min(len(ranked)*2,10)+(3 if birth else 0),'descriptionSummary':(p.get('description') or bio)[:280],'birthPlace':birth.get('target') if birth else None,'mountainCount':len(ranked),'routeCount':len(via),'relatedPersonCount':len(peers)}
         persons.append(item)
-        save(out/r['file'],{**p,**item,'events':hist,'atlasRelations':rr,'activityPlaces':ranked[:18],'documentaryPhotos':photos[i]})
+        save(out/r['file'],{**p,**item,'events':hist,'atlasRelations':rr,'activityPlaces':ranked,'featuredRoutes':via,'associatedPeople':peers,'documentaryPhotos':photos[i]})
         counts['people_images']+=int(bool(image));counts['people_territorial']+=int(bool(pp))
+        counts['people_editorial_ready']+=int(ready);counts['people_showcase_ready']+=int(illustrated)
+        counts['people_with_mountain_cards']+=int(bool(ranked));counts['people_with_route_cards']+=int(bool(via))
+        counts['people_with_associated_people']+=int(bool(peers));counts['people_with_birthplace_link']+=int(bool(birth))
+        counts['people_with_two_illustrated_mountains']+=int(sum(bool(x['image']) for x in ranked)>=2)
     # Preserve all archive IDs; hide incomplete records by default, direct links still work.
-    result={**idx,'schemaVersion':'6-preview','people':persons,'events':list(events.values()),'routes':list(routes.values())}
+    result={**idx,'schemaVersion':'7-preview','people':persons,'events':list(events.values()),'routes':list(routes.values())}
     save(out/'index.json',result)
     assert all(len(result[k])==len(idx[k]) and {x['id'] for x in result[k]}=={x['id'] for x in idx[k]} for k in ('people','events','routes'))
     # Reverse crosswalk is a private review artefact, not published relationship
@@ -323,5 +352,6 @@ def main():
     report={'sourceArtifact':16172844902,'catalogEntities':len(cat),'peakWaypointMatches':sum(bool(x) for x in matches.values()),'coverage':dict(counts),'coordinateAudit':dict(coordinate_audit),'reverseAtlasTargets':len(reverse),'reverseAtlasCandidateEdges':sum(map(len,reverse.values())),'photoReview':dict(photo_counts),'allIdsPreserved':True,'publicationAllowed':0}
     assert coordinate_audit['route_c2c_facts']>0
     assert coordinate_audit['route_v6_in_bounds']>coordinate_audit['route_v5_in_bounds'], 'Known C2C archive coordinate convention did not improve geographic coverage'
+    report['editorialGate']={'state':'HOLD','showcaseProfiles':[{'id':p['id'],'name':p['name']} for p in persons if p['showcaseReady']],'reason':'Preview only; verify photo subjects, biography rights, historical attribution, actual mountain cards and visual review before publication.'}
     save(args.registry/'editorial-report.json',report);print(json.dumps(report,indent=2,ensure_ascii=False),flush=True)
 if __name__=='__main__':main()
