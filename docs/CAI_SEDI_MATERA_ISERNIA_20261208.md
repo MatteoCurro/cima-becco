@@ -1,0 +1,20 @@
+# Censimento CAI: Isernia e Matera, sede operativa ≠ sede legale
+
+Controllo 8 dicembre 2026. **Solo prova documentale; nessuna promozione G1, modifica ai dati rilasciati o attivazione degli import.** Sul dominio ci sono 162 dossier con ID distinti; nessuno dei due è tra i dossier. Entrambi sono già nello snapshot G0, quindi non sono nuove sezioni da contare.
+
+## Isernia · `org:cai:sezione:9236002`
+
+- L'[anagrafica CAI per codice](https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9236002&tipo=sezione), letta l'8 dicembre, identifica **Sez. Isernia** al **Palazzo della Provincia, Via Giovanni Berta snc**.
+- Il [programma CAI Molise 2026, p. 10](https://caicampobasso.it/wp-content/uploads/2026/01/Programma-CAI-Sezioni-Molisane-2026.pdf#page=10) indica la sede CAI al secondo piano del **Palazzo della Provincia, Via Libero Testa**; il [programma 2025, p. 10](https://www.caimontaquila.it/wp-content/uploads/2025/03/CAI2025-WEB.pdf#page=10) coincide. Il [registro immobili della Provincia, riga 22](https://www.provincia.isernia.it/cpvncsrn/zf/index.php/trasparenza/index/visualizza-documento-generico/categoria/123/documento/1213#page=1) conferma che il bene «Palazzo Provincia» è censito in Via Giovanni Berta snc. Le due diciture recenti si riferiscono allo stesso edificio. Non si presume quale ingresso usare; nessun punto per il locale CAI.
+- Via Pascoli 1 rimane una sede riportata nel [programma 2022, p. 8](https://caicampobasso.it/wp-content/uploads/2021/12/cai-molise-2022_web.pdf#page=8), non un secondo record. Montaquila è una sottosezione distinta, non una sede alternativa della sezione.
+- Il sito specifico indicato nel programma (`www.cai.isernia.it` o senza `www`) ha risposto 503 qui; il percorso tentato su `organizzazione.cai.it` 404, mentre la pagina anagrafica nazionale risponde 200. Da questi esiti non si conclude che il sito sia dismesso. **G0:** manca ancora la homepage ufficiale HTTPS verificata richiesta dal gate; non spacciare il PDF regionale per homepage.
+
+## Matera · `org:cai:sezione:9242004`
+
+- L'[anagrafica CAI per codice](https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9242004&tipo=sezione) identifica **Sez. Matera** e riporta **Via della Croce 1**. La medesima sede compare in una [convocazione 2024 della sezione](https://www.caimatera.it/gite/monti-picentini-sentieri-cascate-e-storia/).
+- Sede aperta al pubblico per iscrizioni: **Via Dante Alighieri 38/B, 75100 Matera**, dal [tesseramento ufficiale](https://www.caimatera.it/tesseramento/) con aggiornamento sulle iscrizioni online dal novembre 2026 e dal [portale turistico regionale](https://www.basilicataturistica.it/eventi-in-basilicata/a-irsina-una-giornata-fuori-le-mura/). Il [programma di ottobre 2026](https://www.caimatera.it/escursione/un-paese-da-scoprire-2026-forenza-pz/) identifica Via Dante 38 come sede, senza il suffisso di ingresso. Le fonti divergono sugli orari: non pubblicarli qui.
+- Vico Lombardi 3 risale al [registro 5×1000 2022](https://www.lavoro.gov.it/sites/default/files/temi-e-priorita/Terzo-settore-e-responsabilita-sociale-imprese/focus-on/Cinque-per-mille/Documents/5x1000-Permanenti-2022.pdf#page=781), non può confermare una sede odierna. Lo [statuto 2021, art. 2](https://www.caimatera.it/wp-content/uploads/2022/11/statuto-Cai-sez-Matera-2021-vidimato.pdf#page=1) indica il Comune, non un civico legale corrente. Sito ufficiale HTTPS verificato, ma **G0** finché non è verificata la sede legale o resa esplicita, nel modello/UI, la distinzione tra ufficio operativo e sede legale ignota.
+
+## Conseguenza per il catalogo
+
+Il dossier CAI attuale presenta `headOffice` come «Sede legale dichiarata»; `physicalOffices` è distinto. Per Matera, registrare Via Dante come sede operativa, non sostituire l'anagrafica legale senza prova. Non alterare il gate per due casi, non creare pin da coordinate del palazzo, e non reimportare tutte le sezioni: mantenere gli ID esatti e usare le fonti archiviate per la successiva revisione mirata.
