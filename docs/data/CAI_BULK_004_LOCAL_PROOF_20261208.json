@@ -174,6 +174,23 @@
     }
   ],
   "caveat": "Local trial only. Catalog output and export proof do not establish starting access for all routes, current opening or a production release.",
-  "browserStatus": "Not verified: system executable missing; Playwright browser download returned HTTP 403. Build, manifests, pages, sitemap and actual GPX exporter verified locally.",
-  "buildStatus": "Passed after npm cache was moved to a writable temporary directory."
+  "browserStatus": "Two mobile-width Chromium smoke cases passed. No external map tiles/auth and no iPhone device claim.",
+  "buildStatus": "Passed after npm cache was moved to a writable temporary directory.",
+  "candidateCommit": "a85a340e06f390c29e6fdd2038e1636e5680bbc7",
+  "candidatePr": 443,
+  "browserFixtures": [
+    {
+      "id": 9857015,
+      "source": "390px browser, local, no external map tiles",
+      "n": 247,
+      "filename": "piazzale-magnola-rifugio-tavoloni-9c.gpx"
+    },
+    {
+      "id": 14753221,
+      "source": "390px browser, local, no external map tiles",
+      "n": 99,
+      "filename": "ruderi-su-cunventu-bruncu-poni-fogu-802.gpx"
+    }
+  ],
+  "liveDeployment": false
 }
