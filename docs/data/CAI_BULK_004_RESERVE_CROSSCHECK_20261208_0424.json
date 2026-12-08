@@ -984,5 +984,428 @@
       "CAIRomaParkingSource": "https://www.cairoma.it/?p=22147",
       "scope": "L’orientamento è determinato dagli accessi dell’ente, non dal verso del file KML; usare la stessa sequenza di archi CAI in verso inverso. Quote e durate originali restano come fonte; non pubblicare etichette contraddittorie prima che l’adapter le allinei. Ottava riserva documentata, non integrata."
     }
+  },
+  "draftPreFilter": {
+    "total": 747,
+    "stagedOverlap": 400,
+    "remaining": 347,
+    "SDA4remaining": 111,
+    "exactGeometryPoolOutsideDraft": 52,
+    "exactGeometrySDA4OutsideDraft": 11,
+    "roadTermsOutsideDraft": 13
+  },
+  "secondRound": {
+    "scope": "isolated source comparison, not approval/opening",
+    "liveTotal": 19738,
+    "rows": [
+      {
+        "osmId": 2461274,
+        "caiId": 4002,
+        "osmSha256": "a54b1175fe0802268745928a52b382812d56558201326855aa4c9ba2f10acd59",
+        "sda": 4,
+        "ref": "124",
+        "start": "119",
+        "end": "107",
+        "grade": "E",
+        "availability": "percorribile",
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          772444054,
+          300662682
+        ],
+        "firstPartStartMatchesEnd": false,
+        "sharedEdges": 359,
+        "caiEdges": 359,
+        "osmEdges": 359,
+        "distanceM": 2961,
+        "maxGapM": 60.5,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 6286432,
+        "caiId": 16535,
+        "osmSha256": "5b49bc94a42394edf46f599991fb0bdf75e8b80ea7ebf9b7816756e82df6d354",
+        "sda": 4,
+        "ref": "512A",
+        "start": "CAI 512",
+        "end": "CAI 516",
+        "grade": "T",
+        "availability": "percorribile",
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          3120255187,
+          603198429
+        ],
+        "firstPartStartMatchesEnd": true,
+        "sharedEdges": 55,
+        "caiEdges": 55,
+        "osmEdges": 55,
+        "distanceM": 1153,
+        "maxGapM": 53.2,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 6286462,
+        "caiId": 16536,
+        "osmSha256": "8f783f90302a0c9139706d67b10ae4522ba2266cb26f1230d670136bd1af62ca",
+        "sda": 4,
+        "ref": "516A",
+        "start": "CAI 517",
+        "end": "CAI 516",
+        "grade": "E",
+        "availability": "percorribile",
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          4528163950,
+          409571314
+        ],
+        "firstPartStartMatchesEnd": true,
+        "sharedEdges": 110,
+        "caiEdges": 110,
+        "osmEdges": 110,
+        "distanceM": 1987,
+        "maxGapM": 52.5,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 7857367,
+        "caiId": 3980,
+        "osmSha256": "6d99fb3aecbb6ba11010f6793f73ea27392fa02415513a032a8882e6c3a19568",
+        "sda": 4,
+        "ref": "232",
+        "start": "231",
+        "end": "230",
+        "grade": "T",
+        "availability": "percorribile",
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          299305072,
+          300331839
+        ],
+        "firstPartStartMatchesEnd": true,
+        "sharedEdges": 70,
+        "caiEdges": 70,
+        "osmEdges": 70,
+        "distanceM": 1200,
+        "maxGapM": 144.3,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 9857528,
+        "caiId": 21115,
+        "osmSha256": "078fbcefedaf0d3d9449c864026408adba0692ac05cc826f472a5a0006ee4ee1",
+        "sda": 3,
+        "ref": "R9B",
+        "start": "SS 5",
+        "end": "Monte Ocre",
+        "grade": "E",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          256387748,
+          2676817268
+        ],
+        "firstPartStartMatchesEnd": true,
+        "sharedEdges": 1000,
+        "caiEdges": 1000,
+        "osmEdges": 1000,
+        "distanceM": 6408,
+        "maxGapM": 37.6,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 11783934,
+        "caiId": 21683,
+        "osmSha256": "cee8b94c078d46ce088337999caa092ef7edcc2db1848fb91a5a16bb2c1776e7",
+        "sda": 4,
+        "ref": "134A",
+        "start": "percorso 134",
+        "end": "percorso 195",
+        "grade": "E",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          5995342421,
+          2824540781
+        ],
+        "firstPartStartMatchesEnd": true,
+        "sharedEdges": 104,
+        "caiEdges": 104,
+        "osmEdges": 104,
+        "distanceM": 1970,
+        "maxGapM": 142.4,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 12226505,
+        "caiId": 15000,
+        "osmSha256": "46b57c0a16c9a0c7011314583394997e69ce4ba5e021f2f9f6d930e1a9f164d7",
+        "sda": 4,
+        "ref": "176B",
+        "start": "176",
+        "end": "176C",
+        "grade": "E",
+        "availability": "percorribile",
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          796377410,
+          389972174
+        ],
+        "firstPartStartMatchesEnd": true,
+        "sharedEdges": 145,
+        "caiEdges": 145,
+        "osmEdges": 145,
+        "distanceM": 5633,
+        "maxGapM": 179.4,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 12883927,
+        "caiId": 10612,
+        "osmSha256": "d520b71c2db99d48c65ee6101c331c4fef5d83a99af456df8edd79b0ec18cf60",
+        "sda": 4,
+        "ref": "210E",
+        "start": "Percorso 210C",
+        "end": "Percorso 210",
+        "grade": "E",
+        "availability": "percorribile",
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          8863030038,
+          9060632377
+        ],
+        "firstPartStartMatchesEnd": false,
+        "sharedEdges": 55,
+        "caiEdges": 55,
+        "osmEdges": 55,
+        "distanceM": 1170,
+        "maxGapM": 107.1,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 14745265,
+        "caiId": 10998,
+        "osmSha256": "b94228fcbb9918c3379db47a4c8938fc4675c9de89e8d40a1c0e2854183731eb",
+        "sda": 3,
+        "ref": "341",
+        "start": "SP47",
+        "end": "Monte Gorzano",
+        "grade": "E",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          1711480391,
+          10137726749
+        ],
+        "firstPartStartMatchesEnd": true,
+        "sharedEdges": 1190,
+        "caiEdges": 1190,
+        "osmEdges": 1190,
+        "distanceM": 9004,
+        "maxGapM": 54,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 14864625,
+        "caiId": 18700,
+        "osmSha256": "12fbec1396e7b470ebf40ae1bf4bda6b093b0e0cf94521925f89763bd8e4f41f",
+        "sda": 4,
+        "ref": "191C",
+        "start": "PERCORSO 191A",
+        "end": "PERCORSO 191B",
+        "grade": "E",
+        "availability": "percorribile",
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          5486791654,
+          2398762885
+        ],
+        "firstPartStartMatchesEnd": true,
+        "sharedEdges": 83,
+        "caiEdges": 83,
+        "osmEdges": 83,
+        "distanceM": 2012,
+        "maxGapM": 112.6,
+        "explicitFootOrAccessRestriction": [
+          1111727873
+        ],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 14864778,
+        "caiId": 18698,
+        "osmSha256": "d6913a51a9e2f6a002419251c09a4abaf20cd658977d794cee13b07606398a71",
+        "sda": 4,
+        "ref": "191D",
+        "start": "PERCORSO 191B",
+        "end": "PERCORSO 191",
+        "grade": "T",
+        "availability": "percorribile",
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          354007325,
+          842323453
+        ],
+        "firstPartStartMatchesEnd": false,
+        "sharedEdges": 79,
+        "caiEdges": 79,
+        "osmEdges": 79,
+        "distanceM": 2382,
+        "maxGapM": 114.8,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 15350910,
+        "caiId": 16712,
+        "osmSha256": "6ce5d73f0415223336c42a11ece4c885ee44db92b05503c951acf8ac63f184e8",
+        "sda": 4,
+        "ref": "132B",
+        "start": "132A",
+        "end": "SP12d",
+        "grade": "E",
+        "availability": "percorribile",
+        "distinctMembers": true,
+        "otherMembers": [
+          "node"
+        ],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          12912454355,
+          10576275005
+        ],
+        "firstPartStartMatchesEnd": true,
+        "sharedEdges": 51,
+        "caiEdges": 51,
+        "osmEdges": 51,
+        "distanceM": 1749,
+        "maxGapM": 88.3,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 19258981,
+        "caiId": 28430,
+        "osmSha256": "f02ba120d2f19bbc5e3329e5c8bf800fc259c6ce1465d94d8bdf442ac89cf265",
+        "sda": 4,
+        "ref": "504C",
+        "start": "504",
+        "end": "511",
+        "grade": "E",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          775286628,
+          1246596424
+        ],
+        "firstPartStartMatchesEnd": true,
+        "sharedEdges": 106,
+        "caiEdges": 106,
+        "osmEdges": 106,
+        "distanceM": 3998,
+        "maxGapM": 96.7,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      }
+    ],
+    "finding": "13 tracce già con geometria verificata, selezionate fra quelle non presenti nella bozza. Molti sono raccordi numerati senza partenza utile, uno con restrizione. Per R9B l’ente elenca lo stesso codice e arrivo, ma un estremo diversamente denominato (Rocca di Cambio vs SS5): non trasferire lo stato senza verifica territoriale. Restano da verificare gli accessi del 341 e il 132B eventualmente invertito."
   }
 }
