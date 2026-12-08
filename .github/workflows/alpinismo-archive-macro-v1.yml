@@ -1,4 +1,4 @@
-name: Alpinismo — incremental metadata enrichment (archive only)
+name: Alpinismo — consolidated staging dataset v1
 on:
   push:
     branches:
@@ -10,13 +10,9 @@ concurrency:
   group: alpinismo-archive-macro-v1
   cancel-in-progress: false
 jobs:
-  enrich:
-    strategy:
-      fail-fast: false
-      matrix:
-        source: [routes, atlas]
+  consolidate:
     runs-on: ubuntu-latest
-    timeout-minutes: 100
+    timeout-minutes: 110
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,45 +22,61 @@ jobs:
           name: cimabecco-alpinismo-macro-staging
           run-id: 47987872576
           github-token: ${{ github.token }}
-          path: build/previous/macro
+          path: build/inputs/macro
       - uses: actions/download-artifact@v4
-        if: matrix.source == 'atlas'
         with:
           name: cimabecco-alpinismo-first-ascent-evidence
           run-id: 47999433972
           github-token: ${{ github.token }}
-          path: build/previous/first
+          path: build/inputs/first
       - uses: actions/download-artifact@v4
         with:
           name: cimabecco-alpinismo-source-wiki
           run-id: 48001405485
           github-token: ${{ github.token }}
-          path: build/previous/wiki
+          path: build/inputs/wiki
       - uses: actions/download-artifact@v4
-        if: matrix.source == 'routes'
         with:
           name: cimabecco-alpinismo-source-camptocamp
           run-id: 48001405485
           github-token: ${{ github.token }}
-          path: build/previous/c2c
-      - name: Validate metadata collector
+          path: build/inputs/c2c
+      - uses: actions/download-artifact@v4
+        with:
+          name: cimabecco-alpinismo-source-github
+          run-id: 48001405485
+          github-token: ${{ github.token }}
+          path: build/inputs/github
+      - uses: actions/download-artifact@v4
+        with:
+          name: cimabecco-alpinismo-metadata-routes
+          run-id: 48041309430
+          github-token: ${{ github.token }}
+          path: build/inputs/metadata-routes
+      - uses: actions/download-artifact@v4
+        with:
+          name: cimabecco-alpinismo-metadata-atlas
+          run-id: 48041309430
+          github-token: ${{ github.token }}
+          path: build/inputs/metadata-atlas
+      - name: Validate schema and exact historical seed
         run: |
-          python3 -m py_compile archive/alpinismo/enrich_archive_metadata.py
-          python3 archive/alpinismo/enrich_archive_metadata.py --self-test --source ${{ matrix.source }} --out build/enrichment --macro build/previous/macro --first build/previous/first --wiki build/previous/wiki --c2c build/previous/c2c
-      - name: Collect and structure metadata
-        run: python3 -u archive/alpinismo/enrich_archive_metadata.py --source ${{ matrix.source }} --out build/enrichment --macro build/previous/macro --first build/previous/first --wiki build/previous/wiki --c2c build/previous/c2c --new-limit 1200
+          python3 -m py_compile archive/alpinismo/consolidate_archive_v1.py
+          python3 archive/alpinismo/consolidate_archive_v1.py --self-test --inputs build/inputs --out build/alpinismo-v1
+      - name: Consolidate previous sources and complete known route inventory
+        run: python3 -u archive/alpinismo/consolidate_archive_v1.py --inputs build/inputs --out build/alpinismo-v1
       - name: Report
         if: always()
         run: |
-          if [ -f build/enrichment/report.json ]; then
+          if [ -f build/alpinismo-v1/manifest.json ]; then
             echo '~~~json' >> "$GITHUB_STEP_SUMMARY"
-            cat build/enrichment/report.json >> "$GITHUB_STEP_SUMMARY"
+            cat build/alpinismo-v1/manifest.json >> "$GITHUB_STEP_SUMMARY"
             echo '~~~' >> "$GITHUB_STEP_SUMMARY"
           fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: cimabecco-alpinismo-metadata-${{ matrix.source }}
-          path: build/enrichment/
+          name: cimabecco-alpinismo-consolidated-v1
+          path: build/alpinismo-v1/
           if-no-files-found: warn
           retention-days: 30
