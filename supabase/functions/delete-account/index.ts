@@ -50,10 +50,15 @@ const verifiedHandler = withSupabase({ auth: 'user' }, async (req, ctx) => {
   }
 
   // Supabase Auth refuses hard deletion of a user owning Storage objects.
-  // The only storage created for this MVP is avatars/<user_id>/<file>.jpg.
-  // Cap iteration prevents an abusive account from monopolizing the worker.
-  const storage = ctx.supabaseAdmin.storage.from('avatars');
-  for (let round = 0; round < 20; round += 1) {
+  // Backward compatible before the optional profile-cover bucket exists.
+  // Enumerate buckets server-side; never trust a bucket name supplied by the user.
+  const {data:buckets,error:bucketError}=await ctx.supabaseAdmin.storage.listBuckets();
+  if(bucketError)return answer(req,{error:'Could not inspect account media'},503);
+  const ownedBuckets=['avatars','profile-covers'].filter(name=>buckets?.some(bucket=>bucket.id===name));
+  for(const name of ownedBuckets){
+    const storage=ctx.supabaseAdmin.storage.from(name);
+    // Cap iteration prevents an abusive account from monopolizing the worker.
+    for (let round = 0; round < 20; round += 1) {
     const { data: entries, error: listError } = await storage.list(userId, { limit: 100, offset: 0 });
     if (listError) return answer(req, { error: 'Could not remove account media' }, 503);
     const paths = (entries ?? []).filter((file) => file.name && !file.id?.startsWith('folder_'))
@@ -61,7 +66,8 @@ const verifiedHandler = withSupabase({ auth: 'user' }, async (req, ctx) => {
     if (!paths.length) break;
     const { error: removeError } = await storage.remove(paths);
     if (removeError) return answer(req, { error: 'Could not remove account media' }, 503);
-    if (round === 19) return answer(req, { error: 'Too many account media; contact support' }, 409);
+      if (round === 19) return answer(req, { error: 'Too many account media; contact support' }, 409);
+    }
   }
 
   const { error: deletionError } = await ctx.supabaseAdmin.auth.admin.deleteUser(userId);

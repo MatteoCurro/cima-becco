@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState} from 'react';
 import {supabase} from '../lib/api';
-import {moderateImage} from '../lib/moderate';
+import {blobToBase64} from '../lib/moderate';
 
 export const PROFILE_COVER_ENABLED=import.meta.env.VITE_PROFILE_COVER_ENABLED==='true';
 const BUCKET='profile-covers';
@@ -62,30 +62,22 @@ export function ProfileCoverSettings({ownerId}:{ownerId:string}){
   async function change(file?:File){
     if(!ready||lock.current)return;
     lock.current=true;setBusy(true);setMessage('');
-    const old=path;let next:string|null=null;
     try{
-      if(file){
-        const blob=await prepareCover(file);
-        // Fail closed on unavailable moderation. Server approval remains a release gate.
-        const moderation=await moderateImage(blob);
-        if(moderation.verdict!=='ok')throw Error('La verifica della foto non è disponibile o non è stata superata.');
-        next=ownerId+'/'+crypto.randomUUID()+'.jpg';
-        const upload=await supabase.storage.from(BUCKET).upload(next,blob,{contentType:'image/jpeg',cacheControl:'0',upsert:false});
-        if(upload.error)throw Error('Caricamento non riuscito.');
-      }
-      let update=supabase.from('cima_public_profiles').update({cover_path:next}).eq('user_id',ownerId);
-      update=old===null?update.is('cover_path',null):update.eq('cover_path',old);
-      const result=await update.select('cover_path').maybeSingle();
-      if(result.error||!result.data||result.data.cover_path!==next)throw Error('Aggiornamento non confermato. Riapri le impostazioni.');
-      setPath(next);setMessage(next?'Copertina aggiornata.':'Copertina rimossa.');
-      // Never delete an old object until the reference update is confirmed.
-      if(old)await supabase.storage.from(BUCKET).remove([old]).catch(()=>{});
+      const image=file?await blobToBase64(await prepareCover(file)):null;
+      // The server authenticates, re-encodes, moderates, uploads and performs
+      // the compare-and-swap. A browser cannot directly publish a cover.
+      const {data,error}=await supabase.functions.invoke<{cover_path:string|null}>('profile-cover',{
+        body:{expected_path:path,image}
+      });
+      if(error||!data||!(data.cover_path===null||isProfileCoverPath(ownerId,data.cover_path))||
+        Boolean(file)!==Boolean(data.cover_path))throw Error('Aggiornamento non confermato. Riapri le impostazioni.');
+      setPath(data.cover_path);setMessage(data.cover_path?'Copertina aggiornata.':'Copertina rimossa.');
     }catch(error){setMessage(error instanceof Error?error.message:'Operazione non riuscita.');}
     finally{lock.current=false;setBusy(false);}
   }
   return <section className="ac-card" aria-labelledby="account-cover">
     <h3 id="account-cover">Copertina del profilo</h3>
-    <p>La foto è visibile soltanto quando il profilo è pubblico. Formato panoramico, 3:1.</p>
+    <p>La foto è visibile soltanto quando il profilo è pubblico. Formato panoramico, 3:1. L’immagine viene controllata automaticamente prima della pubblicazione.</p>
     <div className="cb-personal-cover-preview">{path&&<ProfileCoverImage ownerId={ownerId} path={path}/>}</div>
     <div className="ac-actions"><button type="button" className="ac-btn soft" disabled={!ready||busy} onClick={()=>input.current?.click()}>{busy?'Attendi…':'Carica copertina'}</button>
     {path&&<button type="button" className="ac-btn soft" disabled={busy} onClick={()=>void change()}>Rimuovi copertina</button>}</div>
