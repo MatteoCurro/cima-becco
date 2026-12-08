@@ -14,7 +14,7 @@ create table if not exists cima_atlas_v2_private.entity_data (
   source_blob_sha text not null check (source_blob_sha ~ '^[0-9a-f]{40}$'),
   source_pointer text not null check (source_pointer like '/%'),
   payload jsonb not null check (jsonb_typeof(payload)='object'),
-  content_sha256 text generated always as (encode(sha256(convert_to(payload::text,'UTF8')),'hex')) stored,
+  content_md5 text generated always as (md5(payload::text)) stored,
   unique(run_id,source_path,source_pointer)
 );
 create index if not exists atlas_v2_data_run_idx on cima_atlas_v2_private.entity_data(run_id);
