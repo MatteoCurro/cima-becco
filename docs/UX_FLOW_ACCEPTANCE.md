@@ -19,3 +19,5 @@ Contatori reali sopra le tab nella vista diario/statistiche, una sola azione di 
 
 ## Lotto WYSIWYG (candidato, non attivo)
 Riutilizzo di Tiptap e della validazione documento V1 delle news. Descrizione formattata e proiezione testuale nello stesso JSON di revisione, CAS e pubblicazione invariati. Discard/restore/adoption ripristinano l'editor; proposta testuale sostituisce la formattazione solo nella nuova revisione. Rendering React, nessun HTML iniettato. Regole rich text trasferite da organizationRichNews.css nel proprietario SCSS. Flag VITE_CMS_RICH_DESCRIPTION_ENABLED non attivato. SQL candidato da collaudare in database isolato; non applicare la modifica in produzione prima di migrazione verificata. Estensione catalogo oltre i due rifugi/bivacchi pilota e altre entità ancora necessaria.
+
+SQL candidato in docs/sql/cms_rich_description_v1.sql; smoke in tests/sql/cms_rich_description_v1_smoke.sql. Il nuovo schema espone esclusivamente la funzione di lettura della pubblicazione, nessuna tabella. Non è stato applicato al progetto reale; promuovere a migrazione CLI dopo collaudo isolato, ACL/advisors e verifica PostgREST.
