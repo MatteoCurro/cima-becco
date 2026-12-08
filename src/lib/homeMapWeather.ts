@@ -67,3 +67,11 @@ export function parseHomeMapWeather(raw:unknown):HomeMapWeather|null{
   }
   return {temp,label,mode,light,localTime:now?.hhmm??null,...(lightMix?{lightMix}:{})};
 }
+
+export type HomeWeatherReading={key:string;data:HomeMapWeather|null;error?:boolean};
+
+/** Refresh in place without flashing or carrying a previous location's reading into the chip. */
+export function beginHomeWeatherRefresh(previous:HomeWeatherReading|null,key:string):HomeWeatherReading {
+  if(previous?.key===key&&previous.data&&!previous.error)return previous;
+  return {key,data:null};
+}
