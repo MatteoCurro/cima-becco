@@ -9,3 +9,9 @@
 - Provenienza: © Club Alpino Italiano / INFOMONT e © OpenStreetMap contributors, ODbL 1.0; i dataset di terzi sono stati consultati a confronto, non redistribuiti. La presenza nel catalogo non certifica apertura, non implica inserimento in «Partono qui» e non amplia da sola la ricerca territoriale.
 
 Prova: [dati di build e GPX](data/CAI_BULK_004_RECOMPOSED_PROOF_20261208.json). Per l'eventuale rilascio ricontrollare head/main, conservare flag e sequenza previsti, poi verificare il dominio dopo pubblicazione.
+
+### Controllo dopo il deploy, in sola lettura
+
+Dal ramo che contiene gli otto archivi, eseguire `python3 scripts/verify_cai_004_public_v1.py --expect absent` prima dell'attivazione, oppure `--expect present` dopo. Se si dispone del manifest pubblico precedente, passarlo con `--preserve-manifest` per assicurarsi che gli ID preesistenti non spariscano. Con `--dist PATH` si può provare su un pacchetto generato, senza collegarsi al sito.
+
+Con `present` verificare 400/400 identità nel manifest, indice titoli e sitemap, 400/400 coordinate identiche negli shard CAI e quattro pagine HTTP 200 con URL canonico indicizzabile. Con `absent` devono essere a zero e le quattro pagine a campione 404. Un totale nazionale diverso non sostituisce queste prove. Il controllo non simula un download GPX in browser, non attiva 004 e non attesta l'accesso sul campo.
