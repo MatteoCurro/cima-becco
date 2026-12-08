@@ -4,7 +4,7 @@ import { OrganizationGalleryPanel } from './OrganizationGalleryPanel';
 import { OrganizationDescriptionReview } from './OrganizationDescriptionReview';
 import { OrganizationClaimReview } from './OrganizationClaimReview';
 import { DescriptionPublicationControls } from './DescriptionPublicationControls';
-import { adapters, getEditorialTarget, pageTargets, targetKey, type EditorialKind, type EditorialPanelId, type Target } from '../lib/editorialCms';
+import { adapters, getEditorialTarget, pageTargets, targetKey, type EditorialKind, type EditorialPanelId, type Target, type RevisionTarget } from '../lib/editorialCms';
 import { useEditorialRevision } from '../lib/useEditorialRevision';
 import { EditorialRevisionForm } from './EditorialFields';
 import { EditorialRevisionHistory } from './EditorialRevisionHistory';
@@ -99,11 +99,13 @@ export function OrganizationEditorialCms({workspaceNav=false,catalogKind,onSelec
   </section>;
 }
 
-function Editor({ target, close, titleInShell }: { target: Target; close: () => void; titleInShell: boolean }) {
+export function Editor({ target, close, titleInShell }: { target: RevisionTarget; close: () => void; titleInShell: boolean }) {
   const controller = useEditorialRevision(target);
   const { entry, draft, revisions, dirty, pending, message } = controller;
   const [confirmLeave, setConfirmLeave] = useState(false);
-  const publicHref = editorialDossierHref(target);
+  const legacy=target.kind==='gym'||target.kind==='cai'||isShelterEditorialKind(target.kind);
+  const adapter=legacy?adapters[target.kind as EditorialKind]:{fields:['description'] as const,panels:[{id:'scheda' as const,label:'Contenuto'},{id:'cronologia' as const,label:'Cronologia'}]};
+  const publicHref = legacy?editorialDossierHref(target as Target):target.path?import.meta.env.BASE_URL+target.path.slice(1):null;
   // Stable identity: child review components use this target as an effect dependency.
   const organization = useMemo(() => target.kind === 'gym' || target.kind === 'cai'
     ? { ...target, kind: target.kind } : null, [target]);
@@ -119,7 +121,7 @@ function Editor({ target, close, titleInShell }: { target: Target; close: () => 
     <p>{isAtlasShelter
       ? 'La bozza è privata. Pubblica la descrizione e il sito ufficiale dopo aver verificato la fonte.'
       : 'Il salvataggio crea una versione privata. Da qui puoi poi pubblicare la descrizione.'}</p>
-    <EditorialRevisionForm fields={adapters[target.kind].fields} draft={draft}
+    <EditorialRevisionForm fields={adapter.fields} draft={draft}
       onChange={controller.changeField} onRichChange={controller.changeRichDescription}
       richProblem={controller.richProblem} editorEpoch={controller.editorEpoch} onSave={() => { void controller.save().then(saved => { if (saved) setConfirmLeave(false); }); }}
       onDiscard={() => { controller.discard(); setConfirmLeave(false); }} dirty={dirty} pending={pending}
@@ -146,7 +148,7 @@ function Editor({ target, close, titleInShell }: { target: Target; close: () => 
     </>,
     incarichi: organization && <OrganizationClaimReview target={organization} />,
   };
-  const panels = adapters[target.kind].panels.map(panel => ({ ...panel, content: contentByPanel[panel.id] }));
+  const panels = adapter.panels.map(panel => ({ ...panel, content: contentByPanel[panel.id] }));
   return <div className="cb-editorial-workspace__panel">
     {!titleInShell && <h3>{target.display_name}</h3>}
     <div className="cb-editorial-workspace__bar">

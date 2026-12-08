@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import {descriptionFromEditor} from './cmsRichDescription';
 import { differences, getEntry, listRevisions, restoreRevision, saveRevision,
-  type EditorialContent, type Entry, type FieldKey, type Revision, type Target } from './editorialCms';
+  type EditorialContent, type Entry, type FieldKey, type Revision, type RevisionTarget } from './editorialCms';
 
 /** One revision controller per selected, authorized target. UI panels do not
  * own separate drafts. The expected revision is always enforced by the RPC. */
-export function useEditorialRevision(target: Target) {
+export function useEditorialRevision(target: RevisionTarget) {
   const [entry, setEntry] = useState<Entry | null | undefined>(undefined);
   const [draft, setDraft] = useState<EditorialContent>({});
   const [revisions, setRevisions] = useState<Revision[]>([]);

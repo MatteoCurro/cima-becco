@@ -2,6 +2,7 @@ import { AtlasIcon } from '../components/AtlasIcon';
 import type { ReactNode } from 'react';
 import type { ExploreKind } from '../lib/exploreNavigation';
 import { AtlasShell } from './AtlasShell';
+import {CanonicalPublishedNote} from '../components/CanonicalAtlasEditor';
 import { V1Brand, V1Categories, V1FloatingNavigation } from './V1Navigation';
 
 /**
@@ -36,5 +37,5 @@ export function DossierPageShell({
     stage={stage}
     stageLabel={stageLabel ?? 'Foto, topo o posizione verificata'}
     railLabel={railLabel ?? 'Dossier e informazioni'}
-  >{children}</AtlasShell>;
+  >{children}<CanonicalPublishedNote/></AtlasShell>;
 }

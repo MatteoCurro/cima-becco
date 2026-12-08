@@ -5,6 +5,7 @@ import {listShelterEditorialTargets} from './shelterEditorial';
 import {supabase} from './api';
 import {canonicalClaimScope} from './organizationClaimRequest';
 import type {Target} from './editorialCms';
+import {genericAtlasCmsEnabled,readGenericTargets,genericEditorialHref,genericKindCategory} from './canonicalAtlasCms';
 
 export type PublicEditorialRow={category:EditorialCatalogCategory;name:string;path:string;archive:boolean;identity?:CatalogIdentity|null;territory?:string|null};
 export function readCatalogCategory(search:string):EditorialCatalogCategory|null {
@@ -69,7 +70,19 @@ export async function readVisibleEditorialTargets(category:EditorialCatalogCateg
       targets=(result.data as Target[]).filter(row=>row.kind===category&&row.active&&canonicalClaimScope({kind:category,atlasId:row.atlas_id}));
     }
   }
-  if(signal.aborted)return map;
+  if(genericAtlasCmsEnabled()&&!['refuge','bivouac','cai','gym'].includes(category)){
+    const requested=eligible.flatMap(row=>row.identity&&genericKindCategory(row.identity.kind)===category?[{kind:row.identity.kind,id:row.identity.id}]:[]);
+    if(requested.length){
+      const generic=await readGenericTargets(requested,signal);
+      for(const row of generic){
+        const path=row.path;
+        const identity=path?paths.get(path):undefined;
+        if(path&&identity&&identity.kind===row.kind&&identity.id===row.atlas_id)
+          map.set(path,genericEditorialHref({kind:row.kind,id:row.atlas_id}));
+      }
+    }
+  }
+  if(signal.aborted)return new Map<string,string>();
   for(const row of targets){
     if(row.kind!==category||row.active!==true)continue;
     const url=editorialDossierHref(row);

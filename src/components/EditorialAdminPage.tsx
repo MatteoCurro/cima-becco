@@ -6,6 +6,8 @@ import { isEditorialAdmin } from '../lib/editorialCms';
 import {EDITORIAL_CATALOG_CATEGORIES,type EditorialCatalogCategory} from '../lib/editorialCatalogRegistry.mjs';
 import {readCatalogCategory,publicCatalogHref} from '../lib/editorialPublicCatalog';
 import {PublicEditorialCatalog} from './PublicEditorialCatalog';
+import {readGenericEditorialScope} from '../lib/canonicalAtlasCms';
+import {CanonicalAtlasEditor} from './CanonicalAtlasEditor';
 import {ClimbingModerationPanel} from './ClimbingModerationPanel';
 import { AuthModal } from './AuthModal';
 import { OrganizationEditorialCms } from './OrganizationEditorialCms';
@@ -69,6 +71,7 @@ function AdminSession({accountId}:{accountId:string}) {
   const search=window.location.search;
   const destination=readAtlasEditorialDestination(search);
   const requestedCategory=readCatalogCategory(search);
+  const generic=readGenericEditorialScope(search);
   const catalogKind=destination.mode==='target'?destination.scope.kind:requestedCategory??'cai';
   const moderation=new URLSearchParams(search).get('vista')==='moderazione'&&destination.mode==='catalog';
   const moderationHref=editorialAdminHref()+'?vista=moderazione';
@@ -81,6 +84,7 @@ function AdminSession({accountId}:{accountId:string}) {
   </Suspense> : overview ? <Suspense fallback={<p role="status">Apertura della console…</p>}>
     <LazyOverview key={overview} view={overview} accountId={accountId}/>
   </Suspense> : moderation?<ClimbingModerationPanel enabled={true}/>:
+    generic?<CanonicalAtlasEditor key={generic.kind+':'+generic.id} scope={generic} onSelectedName={setSelectedName}/>:
     destination.mode==='catalog'&&requestedCategory?
       <PublicEditorialCatalog key={requestedCategory} category={requestedCategory}/>:
       <OrganizationEditorialCms workspaceNav onSelectedName={setSelectedName}/>;

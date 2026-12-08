@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import {EditorContentView} from '../lib/editorContentRender';
-import { differences, type Entry, type Revision, type Target } from '../lib/editorialCms';
+import { differences, type Entry, type Revision, type RevisionTarget } from '../lib/editorialCms';
 
 /** Comparison and confirmation are UI-only; restoration stays in the revision controller. */
 export function EditorialRevisionHistory({ target, entry, revisions, dirty, pending, onRestore }: {
-  target: Target; entry: Entry | null; revisions: readonly Revision[]; dirty: boolean; pending: boolean;
+  target: RevisionTarget; entry: Entry | null; revisions: readonly Revision[]; dirty: boolean; pending: boolean;
   onRestore: (revision: Revision, confirmed: boolean) => Promise<boolean>;
 }) {
   const [chosen, setChosen] = useState<Revision | null>(null);
