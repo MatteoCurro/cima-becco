@@ -123,6 +123,7 @@ for i in sorted(ids-conflicts-missing):
       sameEnds=same_ends,subdivision=subdivision,osmEndNodes=ends,firstPartStartMatchesEnd=hist[0][0] in [n[k] for k in ends],
       sharedEdges=sum((aa&bb).values()),caiEdges=sum(aa.values()),osmEdges=sum(bb.values()),distanceM=round(sum(leg)),maxGapM=round(max(leg),1),
       explicitFootOrAccessRestriction=[k for k in ids0 if any(w[k].get('tags',{}).get(t) in ('no','private','closed') for t in ('foot','access')) or any('conditional' in t and t.split(':')[0] in ('foot','access') for t in w[k].get('tags',{}))],
+      observedWayHazards=[{'id':k,'tags':{t:v for t,v in w[k].get('tags',{}).items() if t.startswith(('hazard','condition','trail_visibility','disused','abandoned','construction'))}} for k in ids0 if any(t.startswith(('hazard','condition','disused','abandoned','construction')) for t in w[k].get('tags',{}))],
       manifestIdCollision=any(k+str(i) in live for k in ('osm-hiking-','osm-ferrata-')))
  result.append(out)
 print(json.dumps(dict(scope='isolated source comparison, not approval/opening',liveTotal=len(live),sourceConflicts=sorted(conflicts),missingSnapshots=sorted(missing),rows=result),ensure_ascii=False,indent=2))
