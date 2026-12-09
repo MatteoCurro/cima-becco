@@ -83,7 +83,7 @@ jobs:
           if(count!==begin.count||end.count!==begin.count||end.digest!==begin.digest)throw Error('Concurrent snapshot changes: no publish');
           console.log(JSON.stringify({publishedRecords:count,snapshotDigest:end.digest}));
           JS
-      - name: Generate the actual frontend JSON files in shadow
+      - name: Generate complete frontend JSON with canonical and featured route representations
         run: |
           node scripts/atlas_v2_shadow_publish.mjs build/atlas-v2-shadow/baseline build/atlas-v2-shadow/published.ndjson build/atlas-v2-shadow/output
           test -f build/atlas-v2-shadow/output/report.json
