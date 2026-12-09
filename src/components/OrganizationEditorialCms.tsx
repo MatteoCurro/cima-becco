@@ -180,7 +180,7 @@ export function Editor({ target, close, titleInShell }: { target: RevisionTarget
       <button className="btn btn-light" type="button" disabled={pending} onClick={close}>Esci senza salvare</button>
     </div>}
     {message && <p role="status">{message}</p>}
-    <EditorialWorkspacePanels label="Strumenti della scheda"
+    <EditorialWorkspacePanels key={controller.candidate?.entity_id??"legacy"} label="Strumenti della scheda"
       initial={controller.candidate?(target.kind.startsWith("climbing_")?"atlas-climbing":"atlas-fields"):organization && window.location.hash === '#incarichi' ? 'incarichi' : 'scheda'} panels={panels} />
   </div>;
 }

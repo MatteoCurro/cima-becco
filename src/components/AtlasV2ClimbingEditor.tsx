@@ -31,7 +31,7 @@ export function AtlasV2ClimbingEditor({candidate}:{candidate:Candidate}){
  return {selected,site,routes,sectors,byId,children};
  },[catalog,candidate.atlas_id]);
  if(error)return <p role="alert">{error}</p>;if(!catalog)return <p role="status">Caricamento catalogo falesie…</p>;if(!scope)return <p>Identità non trovata nella gerarchia canonica del database.</p>;
- const {selected,site,routes,sectors,byId,children}=scope;const sitePoint=site.point?{lat:site.point.lat,lng:site.point.lon}:null;
+ const {selected,site,routes,byId,children}=scope;const sitePoint=site.point?{lat:site.point.lat,lng:site.point.lon}:null;
  const href=(row:CuratedClimbingRow)=>genericEditorialHref({kind:row.kind==='site'?'climbing_crag':row.kind==='route'?'climbing_route':'climbing_sector',id:row.id})+'&anteprima=v2#falesia';
  const parent=selected.kind==='route'?(byId.get(selected.parentId??'')??site):selected;
  const direct=children.get(parent.id)??[];
