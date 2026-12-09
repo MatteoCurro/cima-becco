@@ -1,0 +1,61 @@
+name: Atlas V2 final publisher readiness
+on:
+  push:
+    branches: [feat/atlas-v2-publisher-cutover-20261209]
+    paths: ['.github/workflows/atlas-v2-final-readiness.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  readiness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compare exact deployed catalog against published canonical identities
+        env:
+          PUBLIC_SUPABASE_URL: ${{ vars.CIMABECCO_SUPABASE_URL || 'https://xdzqxliaodmpwnbyjntd.supabase.co' }}
+          PUBLIC_SUPABASE_KEY: ${{ vars.CIMABECCO_SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_I-R_2Mgj_06SRNBKbTDrgg_nkP8HQfz' }}
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          export AUDIT_TMP="$tmp"
+          trap 'rm -rf "$tmp"' EXIT
+          curl --fail --location --silent --show-error --retry 2 --max-time 90 https://www.cimabecco.it/data/atlas/editorial-catalog-v1.json -o "$tmp/live.json"
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          const root=process.env.AUDIT_TMP, url=process.env.PUBLIC_SUPABASE_URL, key=process.env.PUBLIC_SUPABASE_KEY;
+          const rows=[]; let cursor=null;
+          for(let i=0;i<200;i++){
+            const p=new URLSearchParams({select:'kind,atlas_id,path,publication_state,entity_id',publication_state:'eq.published',order:'entity_id.asc',limit:'500'});
+            if(cursor)p.set('entity_id','gt.'+cursor);
+            const r=await fetch(url+'/rest/v1/cima_atlas_entities?'+p,{headers:{apikey:key}});
+            assert(r.ok,'Registry HTTP '+r.status);
+            const page=await r.json();assert(Array.isArray(page)&&page.length<=500);
+            if(!page.length)break;
+            for(const row of page){assert(row.publication_state==='published');if(cursor)assert(row.entity_id>cursor);cursor=row.entity_id;}
+            rows.push(...page);
+          }
+          assert(rows.length>=45000&&rows.length<100000,'Incomplete canonical registry');
+          const live=JSON.parse(fs.readFileSync(root+'/live.json','utf8'));
+          assert(live.version===1&&live.rows.length>=70000,'Incomplete deployed catalog');
+          fs.writeFileSync(root+'/registry.json',JSON.stringify(rows),{mode:0o600});
+          const byPath=new Map(rows.map(r=>[r.path,r]));
+          const liveByPath=new Map(live.rows.map(r=>[r.path,r]));
+          assert(byPath.size===rows.length&&liveByPath.size===live.rows.length,'Duplicate paths');
+          const missing=live.rows.filter(r=>!r.archive&&r.identity&&(!byPath.has(r.path)||byPath.get(r.path).kind!==r.identity.kind||byPath.get(r.path).atlas_id!==r.identity.id));
+          const unresolved=live.rows.filter(r=>!r.archive&&!r.identity);
+          const extra=rows.filter(r=>{const p=liveByPath.get(r.path);return p?.identity?.kind!==r.kind||p.identity.id!==r.atlas_id;});
+          const group=(a,kind)=>Object.fromEntries([...new Set(a.map(kind))].sort().map(k=>[k,a.filter(r=>kind(r)===k).length]));
+          const h=createHash('sha256').update(JSON.stringify(rows.map(r=>[r.kind,r.atlas_id,r.path]).sort())).digest('hex');
+          console.log(JSON.stringify({live:live.rows.length,published:rows.length,archives:live.rows.filter(r=>r.archive).length,missing:group(missing,r=>r.category),unresolved:group(unresolved,r=>r.category),extra:group(extra,r=>r.kind),registryDigest:h},null,2));
+          console.log('Missing public paths:',JSON.stringify(missing.slice(0,20).map(r=>[r.path,r.identity])));
+          console.log('Unresolved public paths:',JSON.stringify(unresolved.slice(0,20).map(r=>[r.path,r.category])));
+          console.log('Extra published registry paths:',JSON.stringify(extra.slice(0,20).map(r=>[r.path,r.kind,r.atlas_id])));
+          NODE
+          node scripts/audit_atlas_cutover_coverage.mjs "$tmp/live.json" "$tmp/live.json" "$tmp/registry.json" "$tmp/report.json"
