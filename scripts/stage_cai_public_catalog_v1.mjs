@@ -160,7 +160,7 @@ function filterAreaPilot(dist,confirmed,names) {
   return {hiddenRows,changedCells};
 }
 
-export function stageCaiPublicCatalog({source,dist,release,idsPath}) {
+export function stageCaiPublicCatalog({source,dist,release,idsPath,formerTrails={}}) {
   if(!existsSync(release)||read(release).enabled!==true)return null;
   if(resolve(source)===resolve(join(dist,'data')))throw Error('La sorgente e il sito stagionato devono essere distinti');
   const conf=read(release);
@@ -171,6 +171,11 @@ export function stageCaiPublicCatalog({source,dist,release,idsPath}) {
     throw Error('Archivio CAI mancante, incompleto o modificato; non pubblicare');
   }
   const confirmed=new Set(ids), names=readCaiTitles(release);
+  for(const former of Object.keys(formerTrails)){
+    const match=legacyHiking.exec(former);
+    if(!match)throw Error('Alias ferrata non valido: '+former);
+    confirmed.delete(Number(match[1]));
+  }
   const root=join(dist,'data');
   const m=read(join(source,'routes-manifest.json'));
   const archive=new Map(),outputFiles=[],seen=new Set(),tiles=[],lookup={};
