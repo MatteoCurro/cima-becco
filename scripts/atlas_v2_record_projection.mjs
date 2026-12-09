@@ -53,26 +53,8 @@ export function restoreCanonicalRecord(row,loadArchive){
  }
  return output;
 }
-const immutableRoot=new Set(['id','slug','canonicalId','kind','sourceIds','sourceUrl','licence','license','coordinates','segments','geometry','track','gpx','elevationProfile','quality','publicationAllowed','seoIndexable','routingAllowed','passability']);
-export function applyRevisionFields(record,specs,fields){
- if(!object(record)||!object(fields)||!Array.isArray(specs))throw Error('Invalid revision projection');
- const output=structuredClone(record),byKey=new Map(specs.map(s=>[s.field_key,s]));
- if(byKey.size!==specs.length)throw Error('Duplicate registry key');
- const written=new Set();
- for(const [key,value] of Object.entries(fields)){
-  const spec=byKey.get(key);
-  if(!spec)throw Error('Unmapped revision field: '+key);
-  const path=safePath(spec.path??spec.field_path);
-  if(immutableRoot.has(path[0])||path.some(k=>immutableRoot.has(k)))throw Error('Immutable publication field: '+key);
-  const p=JSON.stringify(path);if(written.has(p))throw Error('Ambiguous revision field: '+key);written.add(p);
-  const type=spec.value_type,expected=type==='text'?'string':type;
-  if(value!==null&&(typeof value!==expected||(type==='number'&&!Number.isFinite(value))))throw Error('Invalid revision type: '+key);
-  if(value!==null&&type==='number'&&((spec.min_value!=null&&value<spec.min_value)||(spec.max_value!=null&&value>spec.max_value)))throw Error('Invalid revision range: '+key);
-  if(typeof value==='string'&&spec.max_length!=null&&value.length>spec.max_length)throw Error('Invalid revision length: '+key);
-  setObjectPath(output,path,value);
- }
- return output;
-}
+export {applyRevisionFields} from '../src/lib/atlasV2Projection.mjs';
+import {applyRevisionFields} from '../src/lib/atlasV2Projection.mjs';
 export function projectDirectRecord(row,loadArchive,frontendBaseline,specs=[],approvedFields={}){
  const restored=restoreCanonicalRecord(row,loadArchive);
  // Direct projection ONLY if the original canonical record is semantically
