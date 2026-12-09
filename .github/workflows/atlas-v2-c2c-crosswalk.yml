@@ -1,0 +1,38 @@
+name: Camptocamp geometry gate and crosswalk (review only)
+on:
+  push:
+    branches: [feat/atlas-v2-dynamic-cms-users]
+    paths:
+      - 'scripts/geometry_gate_c2c.py'
+      - 'scripts/crosswalk_c2c_trails.py'
+      - '.github/workflows/atlas-v2-c2c-crosswalk.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'shapely==2.1.2' 'pyproj==3.7.2'
+      - run: python scripts/crosswalk_c2c_trails.py --self-test
+      - uses: actions/download-artifact@v4
+        with:
+          name: cimabecco-c2c-raw-checkpoint-06
+          run-id: 48242891291
+          github-token: ${{ github.token }}
+          path: build/c2c-crosswalk-source
+      - run: python scripts/crosswalk_c2c_trails.py --db build/c2c-crosswalk-source/archive.sqlite --out build/c2c-crosswalk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c2c-trace-gate-crosswalk-checkpoint-06
+          path: build/c2c-crosswalk/
+          retention-days: 7
+          if-no-files-found: error
