@@ -95,23 +95,43 @@ function overlay(row,restored){
  if(Object.keys(fields).length&&!Array.isArray(row.specs))throw Error('Approved revision lacks registry');
  return applyRevisionFields(restored,row.specs??[],fields);
 }
+const featuredSource=JSON.parse(fromGit('public/data/routes.json'));
+const featuredRows=Array.isArray(featuredSource)?featuredSource:featuredSource.routes;
+const featuredBySlug=new Map(featuredRows.map(r=>[r.slug,r]));
+if(featuredBySlug.size!==featuredRows.length)throw Error('Duplicate featured source identities');
+const featuredVariantKeys=new Set(['coordinates','elevationAvailable','elevationEstimatedAt','elevationSource','gainM','lossM','stops','waterSources','titleLandmark']);
+let featuredVariants=0;
 function projectRoute(row){
  const locs=routeIndex.get(row.atlas_id)??[];
  if(!locs.length)throw Error('Existing route path missing');
  const ref=row.external_fields?.['/coordinates'];
  if(!ref||Object.keys(row.external_fields).length!==1||!ref.field_sha256)throw Error('Unsupported route archive fields');
- // Reuse immutable release geometry only if its field hash and point count
- // match the canonical archive reference, never replace a different trace.
- const prepared=locs.map(loc=>{
+ const tiles=locs.filter(loc=>loc.path!=='routes.json');
+ if(tiles.length>1)throw Error('Duplicate canonical route tiles');
+ const primary=tiles[0]??locs[0],primaryOriginal=getAt(file(primary.path).original,primary.pointer);
+ if(!Array.isArray(primaryOriginal.coordinates)||primaryOriginal.coordinates.length!==ref.point_count||hash(primaryOriginal.coordinates)!==ref.field_sha256)throw Error('Original geometry field hash mismatch');
+ const reconstructed={...row.payload,coordinates:structuredClone(primaryOriginal.coordinates)};
+ const canonical=adaptTrail(reconstructed);
+ assertSame(canonical,primaryOriginal);
+ const prepared=[{loc:primary,value:adaptTrail(overlay(row,reconstructed))}];
+ let variants=0;
+ for(const loc of locs.filter(x=>x!==primary)){
+  if(loc.path!=='routes.json')throw Error('Unrecognized route representation');
   const original=getAt(file(loc.path).original,loc.pointer);
-  if(!Array.isArray(original.coordinates)||original.coordinates.length!==ref.point_count||hash(original.coordinates)!==ref.field_sha256)throw Error('Original geometry field hash mismatch');
-  const reconstructed={...row.payload,coordinates:structuredClone(original.coordinates)};
-  // The actual frontend tiles already apply the CAI display-name and landmark adapters.
-  const baselineProjected=adaptTrail(reconstructed);
-  assertSame(baselineProjected,original);
-  return {loc,value:adaptTrail(overlay(row,reconstructed))};
- });
+  if(equal(canonical,original)){prepared.push({loc,value:adaptTrail(overlay(row,reconstructed))});continue;}
+  // Existing routes.json is a separately authored featured representation.
+  // Its pinned source may contain an independent elevation/POI variant.
+  // Preserve it exactly; never substitute the canonical GPX for its trace.
+  const source=featuredBySlug.get(row.atlas_id);
+  if(!source||source.sourceUrl!==reconstructed.sourceUrl||source.slug!==reconstructed.slug)throw Error('Featured source identity mismatch');
+  const featured=adaptTrail(source);
+  assertSame(featured,original);
+  const changes=[...new Set([...Object.keys(canonical),...Object.keys(featured)])].filter(k=>!equal(canonical[k],featured[k]));
+  if(changes.some(k=>!featuredVariantKeys.has(k)))throw Error('Unmapped featured variant: '+changes.join(','));
+  prepared.push({loc,value:adaptTrail(overlay(row,source))});variants++;
+ }
  for(const {loc,value} of prepared)claim(row,loc,value);
+ featuredVariants+=variants;
 }
 function projectDirect(row){
  const loc=sourceLocation(row),original=getAt(file(loc.path).original,loc.pointer);
@@ -182,7 +202,7 @@ for(const [path,f] of files)if(f.dirty){
  writeFileSync(dest,JSON.stringify(f.output)+'\n');rewritten++;
  if(!equal(JSON.parse(readFileSync(dest,'utf8')),f.output))throw Error('JSON readback mismatch');
 }
-const report={schema:'cimabecco.atlas-shadow-publisher.v1',published:false,complete:failures.length===0,records:rows.length,projected:rows.length-failures.length,blocked:failures.length,rewrittenFiles:rewritten,semanticChanges,stats,failures};
+const report={schema:'cimabecco.atlas-shadow-publisher.v1',published:false,complete:failures.length===0,records:rows.length,projected:rows.length-failures.length,blocked:failures.length,rewrittenFiles:rewritten,semanticChanges,featuredVariants,stats,failures};
 writeFileSync(join(out,'report.json'),JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({...report,failures:undefined}));
 if(failures.length)console.log(JSON.stringify({blockerGroups:Object.entries(failures.reduce((m,r)=>(m[r.kind+': '+r.reason]=(m[r.kind+': '+r.reason]??0)+1,m),{})).sort((a,b)=>b[1]-a[1]).slice(0,20)}));
