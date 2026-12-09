@@ -7,6 +7,7 @@ import { isEditorialAdmin } from '../lib/editorialCms';
 import {EDITORIAL_CATALOG_CATEGORIES,type EditorialCatalogCategory} from '../lib/editorialCatalogRegistry.mjs';
 import {readCatalogCategory,publicCatalogHref} from '../lib/editorialPublicCatalog';
 import {PublicEditorialCatalog} from './PublicEditorialCatalog';
+import {AtlasV2DatabaseCatalog} from './AtlasV2DatabaseCatalog';
 import {readGenericEditorialScope} from '../lib/canonicalAtlasCms';
 import {CanonicalAtlasEditor} from './CanonicalAtlasEditor';
 import {ClimbingModerationPanel} from './ClimbingModerationPanel';
@@ -91,7 +92,7 @@ function AdminSession({accountId}:{accountId:string}) {
   </Suspense> : moderation?<ClimbingModerationPanel enabled={true}/>:
     generic?<CanonicalAtlasEditor key={generic.kind+':'+generic.id} scope={generic} onSelectedName={setSelectedName}/>:
     destination.mode==='catalog'&&requestedCategory?
-      <PublicEditorialCatalog key={requestedCategory} category={requestedCategory}/>:
+      atlasV2PreviewEnabled()?<AtlasV2DatabaseCatalog key={requestedCategory} category={requestedCategory}/>:<PublicEditorialCatalog key={requestedCategory} category={requestedCategory}/>:
       <OrganizationEditorialCms workspaceNav onSelectedName={setSelectedName}/>;
   // The console and private components stay behind the existing account check.
   const title=users?'Utenti':media?'Libreria Media':moderation?'Moderazione falesie':overview?pages[overview].title:selectedName??EDITORIAL_CATALOG_CATEGORIES[catalogKind].label;

@@ -155,14 +155,15 @@ export function Editor({ target, close, titleInShell }: { target: RevisionTarget
     </>),
     incarichi: organization && <OrganizationClaimReview target={organization} />,
   };
-  const panels: {id:string;label:string;content:ReactNode}[] = adapter.panels.filter(p=>!readOnly||p.id==='scheda'||p.id==='cronologia'||p.id==='foto').map(panel => ({ ...panel, content: contentByPanel[panel.id] }));
+  const panels: {id:string;label:string;content:ReactNode}[] = adapter.panels.filter(p=>controller.candidate?(p.id==='scheda'||p.id==='cronologia'):(!readOnly||p.id==='scheda'||p.id==='cronologia'||p.id==='foto')).map(panel => ({ ...panel, content: contentByPanel[panel.id] }));
   if(controller.candidate){const candidate=controller.candidate;
-    panels.push({id:'atlas-fields',label:'Sezioni e metadati',content:<AtlasV2FieldsPanel specs={controller.fieldSpecs} inventory={controller.fieldInventory} payload={candidate.payload} fields={draft.atlas_fields??{}} onChange={controller.changeAtlasField} onSave={()=>void controller.save()} onDiscard={controller.discard} dirty={dirty} pending={pending} readOnly={readOnly} richProblem={controller.richProblem}/>},
-      {id:'atlas-data',label:'Dati fonte',content:<AtlasV2SourcePanels candidate={candidate} mode="data"/>},
-      {id:'atlas-media',label:'Media fonte',content:target.kind.startsWith("climbing_")?<AtlasV2SourcePanels candidate={candidate} mode="media"/>:<AtlasV2MediaPanel key={candidate.entity_id} candidate={candidate}/>},
-      {id:'atlas-map',label:'Geometrie',content:<AtlasV2SourcePanels candidate={candidate} mode="map"/>},
+    panels.push({id:'atlas-fields',label:'Informazioni',content:<AtlasV2FieldsPanel specs={controller.fieldSpecs} inventory={controller.fieldInventory} payload={candidate.payload} fields={draft.atlas_fields??{}} onChange={controller.changeAtlasField} onSave={()=>void controller.save()} onDiscard={controller.discard} dirty={dirty} pending={pending} readOnly={readOnly} richProblem={controller.richProblem}/>},
+      {id:'atlas-data',label:'Fonti (avanzate)',content:<AtlasV2SourcePanels candidate={candidate} mode="data"/>},
+      {id:'atlas-media',label:'Media',content:<AtlasV2MediaPanel key={candidate.entity_id} candidate={candidate}/>},
+      {id:'atlas-map',label:'Mappa e traccia',content:<AtlasV2SourcePanels candidate={candidate} mode="map"/>},
       {id:'atlas-relations',label:'Relazioni',content:<AtlasV2RelationsEditor key={candidate.entity_id} candidate={candidate}/>});
-    if(target.kind.startsWith("climbing_"))panels.push({id:"atlas-climbing",label:"Falesia, vie e topo",content:<AtlasV2ClimbingEditor key={candidate.entity_id} candidate={candidate}/>});
+    if(target.kind.startsWith("climbing_"))panels.push({id:"atlas-climbing",label:"Falesia, settori e vie",content:<AtlasV2ClimbingEditor key={candidate.entity_id} candidate={candidate}/>});
+    const order=["atlas-climbing","atlas-fields","scheda","atlas-media","atlas-map","atlas-relations","cronologia","atlas-data"];panels.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
   }
   return <div className="cb-editorial-workspace__panel">
     {!titleInShell && <h3>{target.display_name}</h3>}
@@ -180,6 +181,6 @@ export function Editor({ target, close, titleInShell }: { target: RevisionTarget
     </div>}
     {message && <p role="status">{message}</p>}
     <EditorialWorkspacePanels label="Strumenti della scheda"
-      initial={organization && window.location.hash === '#incarichi' ? 'incarichi' : 'scheda'} panels={panels} />
+      initial={controller.candidate?(target.kind.startsWith("climbing_")?"atlas-climbing":"atlas-fields"):organization && window.location.hash === '#incarichi' ? 'incarichi' : 'scheda'} panels={panels} />
   </div>;
 }

@@ -6,6 +6,7 @@ import type {MyTopoDraftVersion,MyTopoRevision} from '../lib/climbingUserActivit
 import type {CuratedClimbingRow} from '../lib/climbingCurated';
 import {atlasV2PreviewReadOnly,type Candidate} from '../lib/atlasV2Cms';
 import {ClimbingTopoEditorV2,type TopoPersistence} from './ClimbingTopoEditorV2';
+import {AtlasV2SourceMedia} from './AtlasV2SourceMedia';
 const bucket='atlas-media-private';
 type Photo={asset_id:string;storage_key:string;sha256:string;role:string;metadata:{original_name:string;author:string;license:string;caption:string}};
 type Item=Photo&{url:string};
@@ -39,15 +40,16 @@ export function AtlasV2MediaPanel({candidate,routes=[]}:{candidate:Candidate;rou
  }catch(e){setError(e instanceof Error?e.message:'Caricamento non riuscito.');}finally{setBusy(false);}}
  if(!atlasV2PreviewReadOnly()&&editing&&adapter&&user)return <ClimbingTopoEditorV2 key={editing.asset_id} photo={{commonsFile:'atlas-'+editing.asset_id,media:{author:editing.metadata.author,license:editing.metadata.license,licenseUrl:'',sourcePageUrl:'',reviewedAt:editing.sha256},routes:[]}} routes={routes} userId={user.id} imageUrl={editing.url} persistence={adapter} onDone={()=>setEditing(null)}/>;
  return <section aria-label="Foto caricate nell’atlante">
+ <AtlasV2SourceMedia payload={candidate.payload}/>
  <h3>Foto e immagini proprie</h3><p>Originali nell’archivio privato; associazioni nel database. Nessuna pubblicazione prima della verifica di diritti, metadati e integrità.</p>
  {error&&<p role="alert">{error}</p>}{message&&<p role="status">{message}</p>}
  {items===null?<p role="status">Caricamento…</p>:<div className="cb-photo-topo-photo-picker">{items.map(p=><article key={p.asset_id+':'+p.role}>{p.url?<img src={p.url} alt={p.metadata.caption||p.metadata.original_name} loading="lazy"/>:<p>Anteprima non disponibile</p>}<strong>{p.metadata.original_name}</strong><small>{p.role} · {p.metadata.author} · {p.metadata.license}</small>{p.role==='topo'&&routes.length>0&&p.url&&<button type="button" className="btn btn-light" disabled={atlasV2PreviewReadOnly()} onClick={()=>setEditing(p)}>Disegna vie sulla foto</button>}</article>)}</div>}
- <form className="cb-editorial-catalog__filters" onSubmit={e=>{e.preventDefault();void upload();}}>
+ {!atlasV2PreviewReadOnly()&&<form className="cb-editorial-catalog__filters" onSubmit={e=>{e.preventDefault();void upload();}}> 
  <label>Immagine originale<input type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={e=>setFile(e.target.files?.[0]??null)}/></label>
  <label>Autore<input value={author} maxLength={200} required onChange={e=>setAuthor(e.target.value)}/></label>
  <label>Diritti<select required value={license} onChange={e=>setLicense(e.target.value)}><option value="">Seleziona</option><option value="own-authorized">Foto propria / autorizzazione documentata</option><option>CC0-1.0</option><option>CC-BY-4.0</option><option>CC-BY-SA-4.0</option></select></label>
  <label>Uso<select value={role} onChange={e=>setRole(e.target.value)}><option value="gallery">Galleria</option><option value="cover">Copertina candidata</option>{routes.length>0&&<option value="topo">Foto topo</option>}</select></label>
  <label>Didascalia<input value={caption} maxLength={600} onChange={e=>setCaption(e.target.value)}/></label>
  <button className="btn btn-accent" disabled={atlasV2PreviewReadOnly()||busy||!file||!author.trim()||!license}>{busy?'Caricamento…':'Carica e associa'}</button>
- </form></section>;
+ </form>}{atlasV2PreviewReadOnly()&&<p>Caricamento e disegno sono disabilitati in questa anteprima.</p>}</section>;
 }

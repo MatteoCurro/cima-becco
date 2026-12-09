@@ -1,4 +1,6 @@
 import {useState} from 'react';
+import {AtlasIcon,type AtlasIconName} from './AtlasIcon';
+const groupIcons:Record<string,AtlasIconName>={'Anagrafica':'info','Geografia':'map-pin','Gestione e contatti':'target','Ricettività':'hut','Servizi e accessibilità':'info','Accesso e itinerario':'route','Dati tecnici':'ruler','Caratteristiche':'mountain','Edificio e ambiente':'shelter','Amministrazione locale':'target','Sezioni testuali':'info','Provenienza e dati legacy':'info'};
 import type {AtlasFieldSpec,AtlasObservedField} from '../lib/atlasV2Cms';
 import type {AtlasFields} from '../lib/editorialCms';
 const groupOrder=['Anagrafica','Geografia','Gestione e contatti','Ricettività','Servizi e accessibilità','Accesso e itinerario','Dati tecnici','Caratteristiche','Edificio e ambiente','Amministrazione locale','Sezioni testuali','Provenienza e dati legacy'];
@@ -25,7 +27,7 @@ export function AtlasV2FieldsPanel({specs,inventory=[],payload={},fields,onChang
  <div className="cb-editorial-catalog__filters"><label>Cerca campo<input type="search" value={search} onChange={e=>{setSearch(e.target.value);setRawPage(0);}} placeholder="Es. gestore, quota, Wi-Fi"/></label><label><input type="checkbox" checked={onlyFilled} onChange={e=>setOnlyFilled(e.target.checked)}/> Solo valorizzati</label></div>
  {!groups.length&&<p>Nessun campo corrispondente.</p>}
  <form className="cb-editorial-catalog__form" onSubmit={e=>{e.preventDefault();if(!readOnly&&dirty&&!pending&&!richProblem)onSave();}}>
- {groups.map(([group,items],i)=><details key={group+(search?'search':'all')} open={i===0||Boolean(search.trim())||undefined}><summary><strong>{group}</strong> · {items.filter(s=>isPresent(value(s))).length}/{items.length}</summary>
+ {groups.map(([group,items],i)=><details key={group+(search?'search':'all')} open={i===0||Boolean(search.trim())||undefined}><summary><AtlasIcon name={groupIcons[group]??'info'} size={17}/> <strong>{group}</strong> · {items.filter(s=>isPresent(value(s))).length}/{items.length}</summary>
  <div className="cb-org-admin__cols">{items.map(s=>{
  const changed=Object.hasOwn(fields,s.field_key),v=value(s),label=s.label+(s.unit?' ('+s.unit+')':'');
  const change=(next:string|number|boolean|null)=>onChange(s.field_key,next===s.source_value?undefined:next);
@@ -36,7 +38,7 @@ export function AtlasV2FieldsPanel({specs,inventory=[],payload={},fields,onChang
  s.value_type==='boolean'?<select aria-label={label} value={v==null?'':String(v)} onChange={e=>change(e.target.value===''?null:e.target.value==='true')}><option value="">Non disponibile</option><option value="true">Sì</option><option value="false">No</option></select>:
  long?<textarea aria-label={label} rows={6} maxLength={s.max_length} value={v==null?'':String(v)} placeholder="Non disponibile" onChange={e=>change(e.target.value.trim()?e.target.value:null)}/>:
  <input aria-label={label} maxLength={s.max_length} value={v==null?'':String(v)} placeholder="Non disponibile" onChange={e=>change(e.target.value.trim()?e.target.value:null)}/>}
- <small>{changed?'Correzione editoriale':isPresent(v)?'Valore fonte':'Da completare'}{sourceLink(s)&&<> · {sourceLink(s)}</>}</small>
+ <small>{changed?'Correzione editoriale':isPresent(v)?'Valore fonte':'Da completare'}{sourceLink(s)&&<> · {sourceLink(s)}</>} · <code>{s.path.join('.')}</code></small>
  {changed&&<button type="button" className="btn btn-light" onClick={()=>onChange(s.field_key,undefined)}>Ripristina valore fonte</button>}
  </fieldset>;
  })}</div></details>)}
