@@ -1,4 +1,5 @@
 import {useEffect,useState} from 'react';
+import {useAtlasEditorialPublished} from '../lib/atlasEditorialPublished';
 import {SUPABASE_CONFIGURED,supabase} from '../lib/api';
 import type {EditorialKind} from '../lib/editorialCms';
 import type {EditorContentV1} from '../lib/editorContent';
@@ -9,6 +10,7 @@ import {EditorContentView} from '../lib/editorContentRender';
  * description. No draft or arbitrary HTML can enter this component. */
 export function PublishedRichDescription({kind,atlasId,description,className}:{kind:EditorialKind;atlasId?:string|null;description:string;className?:string}){
  const key=kind+':'+(atlasId??'');
+ const {data:published}=useAtlasEditorialPublished(kind);
  const [snapshot,setSnapshot]=useState<{key:string;description:string;document:EditorContentV1}>();
  useEffect(()=>{
   if(!atlasId||!SUPABASE_CONFIGURED||!richDescriptionEnabled())return;
@@ -24,6 +26,16 @@ export function PublishedRichDescription({kind,atlasId,description,className}:{k
   })();
   return()=>{clearTimeout(timeout);c.abort();};
  },[key,kind,atlasId]);
+ // The static V2 release is authoritative when available. Legacy RPC
+ // remains a fallback for existing pages not yet included in a release.
+ if(typeof published?.description==='string'&&published.description.trim()){
+  if(published.document&&richDescriptionEnabled())try{
+   const value=normalizeDescriptionDocument(published.document);
+   if(value.description===published.description.trim()&&value.document)
+    return <div className={['cb-news-rich-body',className].filter(Boolean).join(' ')}><EditorContentView value={value.document}/></div>;
+  }catch{/* Plain projection remains authoritative. */}
+  return <p className={className}>{published.description}</p>;
+ }
  return richDescriptionEnabled()&&snapshot?.key===key&&snapshot.description===description.trim()?
   <div className={['cb-news-rich-body',className].filter(Boolean).join(' ')}><EditorContentView value={snapshot.document}/></div>:
   <p className={className}>{description}</p>;
