@@ -168,7 +168,7 @@ begin
  if p_lat is not null then v_payload:=v_payload||jsonb_build_object('lat',p_lat,'lon',p_lon,'point',jsonb_build_object('lat',p_lat,'lon',p_lon));end if;
  if p_grade is not null then v_payload:=v_payload||jsonb_build_object('gradeReported',btrim(p_grade));end if;
  insert into public.cima_atlas_entities(entity_id,kind,atlas_id,display_name,path,publication_state) values(v_id,p_kind,v_atlas,v_name,v_path,'draft');
- insert into cima_atlas_v2_private.entity_data(entity_id,payload,content_md5,origin,authored_by,authored_at) values(v_id,v_payload,md5(v_payload::text),'manual',auth.uid(),now());
+ insert into cima_atlas_v2_private.entity_data(entity_id,payload,origin,authored_by,authored_at) values(v_id,v_payload,'manual',auth.uid(),now());
  insert into cima_cms_private.targets(kind,atlas_id) values(p_kind,v_atlas);
  if p_parent is not null then insert into cima_atlas_v2_private.entity_relations(from_entity_id,to_entity_id,relation_type,evidence) values(v_id,p_parent,'part_of',jsonb_build_object('method','manual_admin_candidate','actor_id',auth.uid(),'created_at',now(),'note',btrim(p_note),'publication_state','candidate'));end if;
  return jsonb_build_object('entity_id',v_id,'kind',p_kind,'atlas_id',v_atlas,'display_name',v_name,'path',v_path,'publication_state','draft');
