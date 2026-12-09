@@ -11,7 +11,6 @@
   "previousOverlapTitlesAndGeometryPreserved": 76,
   "matchingNamesAndGeometry": 341,
   "sitemapEntries": 341,
-  "newReserveCanonicalPages": 17,
   "reserveSlugs": [
     "osm-hiking-9857528",
     "osm-hiking-14745265",
@@ -33,8 +32,23 @@
   ],
   "releaseThreshold": 400,
   "missingToThreshold": 59,
+  "reserveCanonicalPagesChecked": 17,
+  "netNewReserveCanonicals": 14,
+  "reserveCanonicalsAlreadyPublic": 3,
+  "nowPublicSincePriorBaseline": [
+    "osm-hiking-16344875",
+    "osm-hiking-19264760",
+    "osm-hiking-19268072",
+    "osm-hiking-19289902",
+    "osm-hiking-19289989",
+    "osm-hiking-19291285",
+    "osm-hiking-19552002",
+    "osm-hiking-7857758",
+    "osm-hiking-8213280",
+    "osm-hiking-8213496"
+  ],
   "buildSeconds": 26.166,
   "sourceBaselineCountDelta": 100,
-  "oldLotOverlapCountDelta": 10,
-  "newAbruzzoAdditions": 2
+  "newAbruzzoAdditions": 2,
+  "notes": "Compare raw-source adds between e0e3ae06 and 16babfe0, then require each ID in the live domain manifest; do not treat all raw adds as published. 506 vs staged 502: 0% within 35 m in both directions. 506 still held only for Via Giardino access/work scope."
 }
