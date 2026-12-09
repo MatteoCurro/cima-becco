@@ -74,7 +74,6 @@ function AdminSession({accountId}:{accountId:string}) {
     : 'Impossibile verificare i permessi. Nessun dato amministrativo è stato caricato.'}</p></AdminFrame>;
 
   const search=window.location.search;
-  const preview=atlasV2PreviewReadOnly()&&atlasV2PreviewEnabled();
   const users=atlasV2PreviewAvailable()&&new URLSearchParams(search).get('vista')==='utenti';
   const usersHref=editorialAdminHref()+'?vista=utenti';
   const itineraries=atlasV2PreviewAvailable()&&new URLSearchParams(search).get('vista')==='itinerari';
@@ -91,7 +90,7 @@ function AdminSession({accountId}:{accountId:string}) {
   const mediaView=LazyMedia?readEditorialMediaView(search):null;
   const media=mediaView!==null;
   const overview=drafts||itineraries||users||media||moderation?null:readAdminOverviewView(search)??(destination.mode==='catalog'&&!requestedCategory&&!search?'overview':null);
-  const content = drafts?<Suspense fallback={<p role="status">Apertura bozze…</p>}><LazyDrafts/></Suspense>:itineraries?<Suspense fallback={<p role="status">Apertura itinerari…</p>}><LazyItineraries/></Suspense>:users?<Suspense fallback={<p role="status">Apertura utenti…</p>}><LazyUsers/></Suspense>:preview&&(media||moderation||overview==='claims'||overview==='assignments')?<p>Questa funzione operativa resta nel CMS attuale. Esci dall’anteprima per utilizzarla.</p>:media && LazyMedia ? <Suspense fallback={<p role="status">Apertura libreria media…</p>}>
+  const content = drafts?<Suspense fallback={<p role="status">Apertura bozze…</p>}><LazyDrafts/></Suspense>:itineraries?<Suspense fallback={<p role="status">Apertura itinerari…</p>}><LazyItineraries/></Suspense>:users?<Suspense fallback={<p role="status">Apertura utenti…</p>}><LazyUsers/></Suspense>:media && LazyMedia ? <Suspense fallback={<p role="status">Apertura libreria media…</p>}>
     <LazyMedia workspaceNav={unifiedWorkspace} gymId={mediaView?.gymId}/>
   </Suspense> : overview ? <Suspense fallback={<p role="status">Apertura della console…</p>}>
     <LazyOverview key={overview} view={overview} accountId={accountId}/>
@@ -117,7 +116,7 @@ function AdminSession({accountId}:{accountId:string}) {
       {id:'moderation',href:moderationHref,label:'Moderazione',current:moderation},
       ...(LazyMedia?[{id:'media' as const,href:editorialMediaHref(),label:'Libreria Media',current:media}]:[]),
     ]}>
-    {atlasV2PreviewAvailable()&&atlasV2PreviewReadOnly()&&<p className="cb-editorial-workspace__bar">{atlasV2PreviewEnabled()?<><strong>{itineraries?'Revisione privata itinerari · pubblicazione disabilitata':'CMS v2 · salvataggi privati, pubblicazione separata'}</strong><a className="btn btn-light" href={adminOverviewHref('overview')+'&anteprima=off'}>Torna al CMS attuale</a></>:<a className="btn btn-accent" href={adminOverviewHref('overview')+'&anteprima=v2'}>Apri anteprima CMS v2</a>}</p>}
+    {atlasV2PreviewAvailable()&&atlasV2PreviewReadOnly()&&!media&&!moderation&&overview!=='claims'&&overview!=='assignments'&&<p className="cb-editorial-workspace__bar">{atlasV2PreviewEnabled()?<strong>{itineraries?'Revisione privata itinerari · pubblicazione disabilitata':'CMS v2 · salvataggi privati, pubblicazione separata'}</strong>:<><strong>Archivio di compatibilità</strong><a className="btn btn-light" href={adminOverviewHref('overview')}>Torna al CMS</a></>}</p>}
     {content}
   </EditorialAdminConsole>;
 }
