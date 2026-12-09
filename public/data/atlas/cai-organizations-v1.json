@@ -13326,7 +13326,32 @@
         "url": "https://www.caithiene.it/",
         "checkedAt": "2026-11-29T11:12:23+00:00"
       },
-      "boardLinks": [],
+      "boardLinks": [
+        {
+          "kind": "news",
+          "name": "Avvisi della sezione",
+          "url": "https://www.caithiene.it/category/avvisi/",
+          "checkedAt": "2026-12-09T07:52:00+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "courses",
+          "name": "Avvisi su corsi e formazione",
+          "url": "https://www.caithiene.it/category/corsi/",
+          "checkedAt": "2026-12-09T07:52:00+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        },
+        {
+          "kind": "courses",
+          "name": "Corsi di scialpinismo e snowboard alpinismo · Scuola Marostica–Thiene",
+          "url": "https://www.skialpcai.it/",
+          "checkedAt": "2026-12-09T07:52:00+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
       "boardItems": [],
       "courseListings": [],
       "mediaReview": [],
@@ -14240,9 +14265,9 @@
         },
         {
           "kind": "courses",
-          "name": "Corsi e formazione",
-          "url": "https://caimarostica.it/2026/11/25/corsi-sci-alpinosmo-e-snowboard-alpinismo-2027/",
-          "checkedAt": "2026-11-29T10:57:09+00:00",
+          "name": "Corsi di scialpinismo e snowboard alpinismo · Scuola Marostica–Thiene",
+          "url": "https://www.skialpcai.it/",
+          "checkedAt": "2026-12-09T07:52:00+00:00",
           "type": "official_section_board",
           "itemsImported": false
         }
