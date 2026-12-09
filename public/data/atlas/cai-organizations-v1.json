@@ -4792,7 +4792,16 @@
         "url": "https://www.caicomo.it",
         "checkedAt": "2026-11-29T11:07:14+00:00"
       },
-      "boardLinks": [],
+      "boardLinks": [
+        {
+          "kind": "courses",
+          "name": "Corsi di scialpinismo · Scuola Gilardoni",
+          "url": "https://caicomoscialpinismo.wordpress.com/",
+          "checkedAt": "2026-12-09T03:23:00+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
       "boardItems": [],
       "courseListings": [],
       "mediaReview": [],
