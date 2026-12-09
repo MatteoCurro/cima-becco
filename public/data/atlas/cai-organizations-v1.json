@@ -28625,7 +28625,16 @@
       "description": null,
       "media": [],
       "relations": [],
-      "boardLinks": [],
+      "boardLinks": [
+        {
+          "kind": "activities",
+          "name": "Calendario delle sezioni molisane",
+          "url": "https://caicampobasso.it/calendario-delle-attivita/",
+          "checkedAt": "2026-12-09T00:20:19+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
       "aliases": [],
       "slugAliases": [],
       "physicalOffices": [],
@@ -28879,7 +28888,16 @@
       "description": null,
       "media": [],
       "relations": [],
-      "boardLinks": [],
+      "boardLinks": [
+        {
+          "kind": "activities",
+          "name": "Programma delle attività",
+          "url": "https://www.caicastrovillari.it/prog.php",
+          "checkedAt": "2026-12-09T00:20:19+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
       "aliases": [],
       "slugAliases": [],
       "physicalOffices": [],
