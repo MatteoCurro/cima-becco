@@ -68,18 +68,18 @@ Deno.serve(async req=>{
  const result=await sql.begin(async tx=>{
    await tx.unsafe("select pg_advisory_xact_lock(45320261209)");
    const [size]=await tx.unsafe("select pg_database_size(current_database())::bigint as bytes");if(Number(size.bytes)>=350000000)throw Error('DB budget');
-   await tx.unsafe("insert into cima_atlas_v2_private.assets(storage_key,asset_kind,sha256,metadata) values($1,'geometry',$2,$3::jsonb) on conflict(storage_key) do nothing",[a.key,e.sha256,JSON.stringify(a.metadata)]);
+   await tx.unsafe("insert into cima_atlas_v2_private.assets(storage_key,asset_kind,sha256,metadata) values($1,'geometry',$2,$3::text::jsonb) on conflict(storage_key) do nothing",[a.key,e.sha256,JSON.stringify(a.metadata)]);
    const [asset]=await tx.unsafe("select asset_id,sha256,metadata from cima_atlas_v2_private.assets where storage_key=$1",[a.key]);
    if(!asset||asset.sha256!==e.sha256||asset.metadata.verified!==true||asset.metadata.source_pointer!=='/geometry/geom_detail')throw Error('asset mismatch');
    const url='https://api.camptocamp.org/routes/'+id;
    const locator='supabase://'+bucket+'/'+a.key;
-   await tx.unsafe("insert into cima_atlas_v2_private.source_documents(provider,document_kind,external_id,source_version,content_sha256,source_url,archive_locator,retrieved_at,territorial_scope,rights_status,rights,reconciliation_status) values('camptocamp','route',$1,$2,$3,$4,$5,$6::timestamptz,$7,'review',$8::jsonb,'held') on conflict(provider,document_kind,external_id,content_sha256) do nothing",[String(id),String(d.version),e.sha256,url,locator,e.retrieved_at,e.scope,JSON.stringify(d.license)]);
+   await tx.unsafe("insert into cima_atlas_v2_private.source_documents(provider,document_kind,external_id,source_version,content_sha256,source_url,archive_locator,retrieved_at,territorial_scope,rights_status,rights,reconciliation_status) values('camptocamp','route',$1,$2,$3,$4,$5,$6::timestamptz,$7,'review',$8::text::jsonb,'held') on conflict(provider,document_kind,external_id,content_sha256) do nothing",[String(id),String(d.version),e.sha256,url,locator,e.retrieved_at,e.scope,JSON.stringify(d.license)]);
    const [s]=await tx.unsafe("select source_id,archive_locator from cima_atlas_v2_private.source_documents where provider='camptocamp' and document_kind='route' and external_id=$1 and content_sha256=$2",[String(id),e.sha256]);
    if(!s||s.archive_locator!==locator)throw Error('source conflict');
    const slugs=matched.map((x:any)=>x.trail_id);
-   const canonical=slugs.length?await tx.unsafe("select e.entity_id,e.atlas_id,d.source_blob_sha,d.external_fields#>>'{/coordinates,field_sha256}' as geometry_hash from public.cima_atlas_entities e join cima_atlas_v2_private.entity_data d using(entity_id) where e.kind='trail' and e.atlas_id in (select jsonb_array_elements_text($1::jsonb))",[JSON.stringify(slugs)]):[];
+   const canonical=slugs.length?await tx.unsafe("select e.entity_id,e.atlas_id,d.source_blob_sha,d.external_fields#>>'{/coordinates,field_sha256}' as geometry_hash from public.cima_atlas_entities e join cima_atlas_v2_private.entity_data d using(entity_id) where e.kind='trail' and e.atlas_id in (select jsonb_array_elements_text($1::text::jsonb))",[JSON.stringify(slugs)]):[];
    const evidence={status:e.crosswalk_status,repository_matches:matched,canonical_identity_matches:canonical,canonical_geometry_comparison:'not_yet_verified',snapshot:'checkpoint06',publicationAllowed:false};
-   await tx.unsafe("insert into cima_atlas_v2_private.itinerary_intake(source_id,track_asset_id,display_name,activities,facts,match_evidence) values($1::uuid,$2::uuid,$3,array['hiking'],$4::jsonb,$5::jsonb) on conflict(source_id) do nothing",[s.source_id,asset.asset_id,title,JSON.stringify(facts),JSON.stringify(evidence)]);
+   await tx.unsafe("insert into cima_atlas_v2_private.itinerary_intake(source_id,track_asset_id,display_name,activities,facts,match_evidence) values($1::uuid,$2::uuid,$3,array['hiking'],$4::text::jsonb,$5::text::jsonb) on conflict(source_id) do nothing",[s.source_id,asset.asset_id,title,JSON.stringify(facts),JSON.stringify(evidence)]);
    const [i]=await tx.unsafe("select track_asset_id,review_state from cima_atlas_v2_private.itinerary_intake where source_id=$1::uuid",[s.source_id]);if(!i||i.track_asset_id!==asset.asset_id)throw Error('intake mismatch');
    return {id,held:true,verified:true,point_count:geo.point_count,stored_bytes:a.metadata.stored_bytes,canonical_matches:canonical.length};
  });
