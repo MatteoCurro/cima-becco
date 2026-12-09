@@ -1,0 +1,1337 @@
+{
+  "2584189": {
+    "osmId": 2584189,
+    "caiId": 13384,
+    "ref": "701A",
+    "region": 28,
+    "sda": 4,
+    "caigrade": "E",
+    "labels": [
+      "Stazione superiore Funivia della Rosetta",
+      "Rifugio Rosetta (bivio 702 Parco Paneveggio Pale San Martino - 703 - 707 - 716)"
+    ],
+    "reported": {
+      "distanceKm": 0.6,
+      "forwardMinutes": 15.0,
+      "backwardMinutes": 15.0,
+      "gainM": 47.0,
+      "lossM": 11.0,
+      "startAltitudeM": 2575.0,
+      "finishAltitudeM": 2611.0
+    },
+    "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/13384",
+    "version": 5,
+    "osmSHA": "cc19e0c67c20eceafe8789d0d8a839306bf6b31163103c5b600c33f41ca4ba86",
+    "ends": [
+      470721354,
+      559197669
+    ],
+    "endCoords": [
+      [
+        11.8330705,
+        46.2647025
+      ],
+      [
+        11.8392822,
+        46.2673386
+      ]
+    ],
+    "endTags": [
+      {},
+      {}
+    ],
+    "vertexCount": 69,
+    "lengthM": 624,
+    "box": [
+      11.8330705,
+      46.2645478,
+      11.8392822,
+      46.2673863
+    ],
+    "edgesExact": true,
+    "blocked": [],
+    "barriers": [],
+    "memberWayNames": {},
+    "liveMatches": []
+  },
+  "4466990": {
+    "osmId": 4466990,
+    "caiId": 14949,
+    "ref": "402",
+    "region": 18,
+    "sda": 4,
+    "caigrade": "E",
+    "labels": [
+      "Ponte di Arcola",
+      "Porcaredda"
+    ],
+    "reported": {
+      "distanceKm": 0.5,
+      "forwardMinutes": 15.0,
+      "backwardMinutes": 15.0,
+      "gainM": 0.0,
+      "lossM": 74.0,
+      "startAltitudeM": 93.0,
+      "finishAltitudeM": 19.0
+    },
+    "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/14949",
+    "version": 21,
+    "osmSHA": "9ddd802a9f74d5044a1c7b6e84920ce5827c090a21c9421f7ae8d74c7359dd06",
+    "ends": [
+      2930848334,
+      2503605239
+    ],
+    "endCoords": [
+      [
+        9.9130947,
+        44.1121605
+      ],
+      [
+        9.9116193,
+        44.1161855
+      ]
+    ],
+    "endTags": [
+      {},
+      {}
+    ],
+    "vertexCount": 34,
+    "lengthM": 523,
+    "box": [
+      9.9116193,
+      44.1121605,
+      9.9133257,
+      44.1161855
+    ],
+    "edgesExact": true,
+    "blocked": [],
+    "barriers": [],
+    "memberWayNames": {
+      "479965842": "Via Lusitana"
+    },
+    "liveMatches": []
+  },
+  "7242498": {
+    "osmId": 7242498,
+    "notExactReviewable": "AssertionError"
+  },
+  "8170418": {
+    "osmId": 8170418,
+    "caiId": 14423,
+    "ref": "24A",
+    "region": 9,
+    "sda": 4,
+    "caigrade": "E",
+    "labels": [
+      "Casale",
+      "Cimitero San Nicolò"
+    ],
+    "reported": {
+      "distanceKm": 0.3,
+      "forwardMinutes": 15.0,
+      "backwardMinutes": 15.0,
+      "gainM": 11.0,
+      "lossM": 4.0,
+      "startAltitudeM": 596.0,
+      "finishAltitudeM": 603.0
+    },
+    "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/14423",
+    "version": 9,
+    "osmSHA": "2e055ec50005268798f3bc19b3ec596b015556f6cb94169d5592d91ca1af3f7f",
+    "ends": [
+      1294874720,
+      3071681579
+    ],
+    "endCoords": [
+      [
+        11.6367347,
+        43.9074521
+      ],
+      [
+        11.6384679,
+        43.9092469
+      ]
+    ],
+    "endTags": [
+      {},
+      {}
+    ],
+    "vertexCount": 14,
+    "lengthM": 315,
+    "box": [
+      11.6367347,
+      43.9074521,
+      11.6384679,
+      43.9093299
+    ],
+    "edgesExact": true,
+    "blocked": [],
+    "barriers": [],
+    "memberWayNames": {},
+    "liveMatches": []
+  },
+  "8370369": {
+    "osmId": 8370369,
+    "notExactReviewable": "AssertionError"
+  },
+  "10402662": {
+    "osmId": 10402662,
+    "notExactReviewable": "AssertionError"
+  },
+  "11358292": {
+    "osmId": 11358292,
+    "caiId": 17192,
+    "ref": "262A",
+    "region": 14,
+    "sda": 4,
+    "caigrade": "E",
+    "labels": [
+      "Ponte della merla",
+      "Archi di Boccalupo"
+    ],
+    "reported": {
+      "distanceKm": 0.9,
+      "forwardMinutes": 15.0,
+      "backwardMinutes": 15.0,
+      "gainM": 23.0,
+      "lossM": 2.0,
+      "startAltitudeM": 290.0,
+      "finishAltitudeM": 311.0
+    },
+    "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/17192",
+    "version": 11,
+    "osmSHA": "ca4f1484687e9e504be535b3fa84a5676b0a9bf435e8bf27501f3d4853a911c7",
+    "ends": [
+      4748743600,
+      5366413655
+    ],
+    "endCoords": [
+      [
+        12.1455549,
+        42.1274874
+      ],
+      [
+        12.1395127,
+        42.1212754
+      ]
+    ],
+    "endTags": [
+      {},
+      {}
+    ],
+    "vertexCount": 118,
+    "lengthM": 919,
+    "box": [
+      12.1395127,
+      42.1212754,
+      12.1455549,
+      42.1274874
+    ],
+    "edgesExact": true,
+    "blocked": [],
+    "barriers": [],
+    "memberWayNames": {},
+    "liveMatches": []
+  },
+  "11717951": {
+    "osmId": 11717951,
+    "notExactReviewable": "AssertionError"
+  },
+  "11835980": {
+    "osmId": 11835980,
+    "caiId": 17026,
+    "ref": "613A",
+    "region": 10,
+    "sda": 4,
+    "caigrade": "E",
+    "labels": [
+      "Cadignano",
+      "Ponte di Cadignano"
+    ],
+    "reported": {
+      "distanceKm": 0.7,
+      "forwardMinutes": 30.0,
+      "backwardMinutes": 15.0,
+      "gainM": 91.0,
+      "lossM": 0.0,
+      "startAltitudeM": 508.0,
+      "finishAltitudeM": 599.0
+    },
+    "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/17026",
+    "version": 8,
+    "osmSHA": "487050f1d9ad74ca5429632766328c26dc85fc97b4add145f10de7b94e2111e8",
+    "ends": [
+      806455300,
+      806811620
+    ],
+    "endCoords": [
+      [
+        10.5218215,
+        44.337401
+      ],
+      [
+        10.5273962,
+        44.336789
+      ]
+    ],
+    "endTags": [
+      {},
+      {}
+    ],
+    "vertexCount": 66,
+    "lengthM": 735,
+    "box": [
+      10.5218215,
+      44.3366944,
+      10.5273962,
+      44.3380475
+    ],
+    "edgesExact": true,
+    "blocked": [],
+    "barriers": [],
+    "memberWayNames": {
+      "66712057": "Ponte di Cadignano"
+    },
+    "liveMatches": []
+  },
+  "12459682": {
+    "osmId": 12459682,
+    "caiId": 809,
+    "ref": "266C",
+    "region": 14,
+    "sda": 4,
+    "caigrade": "E",
+    "labels": [
+      "Strada Provinciale Settevene - Palo",
+      "Ciclovia dei Boschi"
+    ],
+    "reported": {
+      "distanceKm": 3.9,
+      "forwardMinutes": 60.0,
+      "backwardMinutes": 90.0,
+      "gainM": 14.0,
+      "lossM": 252.0,
+      "startAltitudeM": 416.0,
+      "finishAltitudeM": 178.0
+    },
+    "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/809",
+    "version": 9,
+    "osmSHA": "d6df1bb09a4c16929ac2eba7a259385989f03b2f2ea5756a32caa4d2c8259f7f",
+    "ends": [
+      252555923,
+      1852724354
+    ],
+    "endCoords": [
+      [
+        12.2209363,
+        42.1634548
+      ],
+      [
+        12.2136167,
+        42.1905103
+      ]
+    ],
+    "endTags": [
+      {},
+      {}
+    ],
+    "vertexCount": 127,
+    "lengthM": 3875,
+    "box": [
+      12.2115442,
+      42.1634548,
+      12.2209363,
+      42.1905103
+    ],
+    "edgesExact": true,
+    "blocked": [],
+    "barriers": [],
+    "memberWayNames": {
+      "913957300": "Via Bassano di Sutri",
+      "174612331": "Via Bassano di Sutri",
+      "1089113029": "Via Bassano di Sutri",
+      "447279396": "Strada Valle Ritona"
+    },
+    "liveMatches": []
+  },
+  "12464438": {
+    "osmId": 12464438,
+    "caiId": 16532,
+    "ref": "504B",
+    "region": 14,
+    "sda": 4,
+    "caigrade": "E",
+    "labels": [
+      "Parcheggio Santuario Mentorella",
+      "Monte Cerella innesto sentiero 500"
+    ],
+    "reported": {
+      "distanceKm": 0.6,
+      "forwardMinutes": 30.0,
+      "backwardMinutes": 15.0,
+      "gainM": 83.0,
+      "lossM": 8.0,
+      "startAltitudeM": 1085.0,
+      "finishAltitudeM": 1161.0
+    },
+    "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/16532",
+    "version": 7,
+    "osmSHA": "04a8c84b4100376da1325d9e9a6ac4371de9c195f4515750ee365bf82f853cff",
+    "ends": [
+      2429220995,
+      3639339695
+    ],
+    "endCoords": [
+      [
+        12.9315953,
+        41.9217957
+      ],
+      [
+        12.9279287,
+        41.9204695
+      ]
+    ],
+    "endTags": [
+      {},
+      {}
+    ],
+    "vertexCount": 30,
+    "lengthM": 603,
+    "box": [
+      12.9279287,
+      41.9202998,
+      12.932755,
+      41.9217957
+    ],
+    "edgesExact": false,
+    "blocked": [],
+    "barriers": [],
+    "memberWayNames": {
+      "234788177": "Sentiero Naturalistico Didattico \"Danilo Restaneo\""
+    },
+    "liveMatches": []
+  },
+  "12482255": {
+    "osmId": 12482255,
+    "caiId": 2185,
+    "ref": "152",
+    "region": 24,
+    "sda": 4,
+    "caigrade": "T",
+    "labels": [
+      "Foce Fiumara d'Agrò",
+      "Pizzo Vernà"
+    ],
+    "reported": {
+      "distanceKm": 25.7,
+      "forwardMinutes": 525.0,
+      "backwardMinutes": 405.0,
+      "gainM": 1771.0,
+      "lossM": 773.0,
+      "startAltitudeM": 9.0,
+      "finishAltitudeM": 1007.0
+    },
+    "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/2185",
+    "version": 14,
+    "osmSHA": "5144b0489df9044608022ab9180319d17be57c857b12c72b3ace988585567745",
+    "ends": [
+      1153078760,
+      1026996011
+    ],
+    "endCoords": [
+      [
+        15.3562403,
+        37.9324605
+      ],
+      [
+        15.2516315,
+        38.0120577
+      ]
+    ],
+    "endTags": [
+      {},
+      {}
+    ],
+    "vertexCount": 2239,
+    "lengthM": 25675,
+    "box": [
+      15.2516315,
+      37.9324605,
+      15.3562403,
+      38.0120577
+    ],
+    "edgesExact": true,
+    "blocked": [
+      [
+        1176519368,
+        "no",
+        null
+      ]
+    ],
+    "barriers": [],
+    "memberWayNames": {
+      "921322421": "Via Salita Palazzo",
+      "1265755542": "Via Salita Palazzo",
+      "1266287974": "Via Salita Palazzo",
+      "476400447": "Via Trento",
+      "476400450": "Via Palermo",
+      "221066291": "Via Sant'Onofrio",
+      "476400463": "Via Giordano Bruno",
+      "963688672": "Via Vincenzo Gioberti",
+      "963688673": "Via Zorio",
+      "963688665": "Via San Filippo"
+    },
+    "liveMatches": []
+  },
+  "12721466": {
+    "osmId": 12721466,
+    "caiId": 21521,
+    "ref": "423C",
+    "region": 13,
+    "sda": 4,
+    "caigrade": "T",
+    "labels": [
+      "Ponte Mellaro",
+      "Vaccarizzo"
+    ],
+    "reported": {
+      "distanceKm": 0.8,
+      "forwardMinutes": 15.0,
+      "backwardMinutes": 15.0,
+      "gainM": 2.0,
+      "lossM": 20.0,
+      "startAltitudeM": 1327.0,
+      "finishAltitudeM": 1308.0
+    },
+    "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/21521",
+    "version": 1,
+    "osmSHA": "514fd3f6fb62e98a67ecdd95679e0bbe8e3c2f36ddee0bfb9be62c0b81ffb738",
+    "ends": [
+      1200664633,
+      1805954553
+    ],
+    "endCoords": [
+      [
+        16.4858034,
+        39.2454054
+      ],
+      [
+        16.4803716,
+        39.2513601
+      ]
+    ],
+    "endTags": [
+      {},
+      {}
+    ],
+    "vertexCount": 12,
+    "lengthM": 833,
+    "box": [
+      16.4803716,
+      39.2454054,
+      16.4858034,
+      39.2513601
+    ],
+    "edgesExact": true,
+    "blocked": [],
+    "barriers": [],
+    "memberWayNames": {},
+    "liveMatches": []
+  },
+  "12721594": {
+    "osmId": 12721594,
+    "caiId": 21513,
+    "ref": "441",
+    "region": 13,
+    "sda": 4,
+    "caigrade": "E",
+    "labels": [
+      "Stazione FFCC San Nicola",
+      "Rifugio \"Carrumanco\""
+    ],
+    "reported": {
+      "distanceKm": 6.7,
+      "forwardMinutes": 120.0,
+      "backwardMinutes": 90.0,
+      "gainM": 232.0,
+      "lossM": 79.0,
+      "startAltitudeM": 1404.0,
+      "finishAltitudeM": 1557.0
+    },
+    "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/21513",
+    "version": 2,
+    "osmSHA": "3d5487fbcd14493c5a0f9fd588d06fd1321679b01a0df984888c54cb24011cd9",
+    "ends": [
+      3228201798,
+      6400966848
+    ],
+    "endCoords": [
+      [
+        16.5462949,
+        39.2779472
+      ],
+      [
+        16.5535879,
+        39.3138313
+      ]
+    ],
+    "endTags": [
+      {},
+      {}
+    ],
+    "vertexCount": 156,
+    "lengthM": 6695,
+    "box": [
+      16.5462949,
+      39.2779472,
+      16.5724486,
+      39.3138313
+    ],
+    "edgesExact": false,
+    "blocked": [],
+    "barriers": [],
+    "memberWayNames": {},
+    "liveMatches": []
+  },
+  "12768433": {
+    "osmId": 12768433,
+    "caiId": 5307,
+    "ref": "601E",
+    "region": 13,
+    "sda": 4,
+    "caigrade": "E",
+    "labels": [
+      "Piano di Novacco",
+      "Morano Calabro (Piazza Croce)"
+    ],
+    "reported": {
+      "distanceKm": 13.5,
+      "forwardMinutes": 240.0,
+      "backwardMinutes": 315.0,
+      "gainM": 564.0,
+      "lossM": 1204.0,
+      "startAltitudeM": 1307.0,
+      "finishAltitudeM": 667.0
+    },
+    "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/5307",
+    "version": 3,
+    "osmSHA": "415ffba22277d8763df45e68db097f9843de8e54d76938b914a4d1bc029c6cb6",
+    "ends": [
+      863989295,
+      3899537889
+    ],
+    "endCoords": [
+      [
+        16.0434211,
+        39.8104124
+      ],
+      [
+        16.1332041,
+        39.8457386
+      ]
+    ],
+    "endTags": [
+      {},
+      {}
+    ],
+    "vertexCount": 578,
+    "lengthM": 13439,
+    "box": [
+      16.0405382,
+      39.8104124,
+      16.1336799,
+      39.8459457
+    ],
+    "edgesExact": false,
+    "blocked": [],
+    "barriers": [],
+    "memberWayNames": {
+      "456745032": "Masistro",
+      "386612474": "Via Santa Sofia"
+    },
+    "liveMatches": []
+  },
+  "13123919": {
+    "osmId": 13123919,
+    "caiId": 9201,
+    "ref": "176",
+    "region": 24,
+    "sda": 4,
+    "caigrade": "T",
+    "labels": [
+      "Taormina Stazione FF.SS.",
+      "Gallodoro"
+    ],
+    "reported": {
+      "distanceKm": 14.1,
+      "forwardMinutes": 300.0,
+      "backwardMinutes": 330.0,
+      "gainM": 973.0,
+      "lossM": 1336.0,
+      "startAltitudeM": 400.0,
+      "finishAltitudeM": 38.0
+    },
+    "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/9201",
+    "version": 16,
+    "osmSHA": "c307a88dc0f784dde8c3df06224d14de3dc1af769a4e71191536da77c29bf038",
+    "ends": [
+      7039268141,
+      1237367078
+    ],
+    "endCoords": [
+      [
+        15.2824532,
+        37.8456657
+      ],
+      [
+        15.292874,
+        37.9007304
+      ]
+    ],
+    "endTags": [
+      {},
+      {}
+    ],
+    "vertexCount": 1282,
+    "lengthM": 14147,
+    "box": [
+      15.2653414,
+      37.8456657,
+      15.292874,
+      37.9034921
+    ],
+    "edgesExact": false,
+    "blocked": [],
+    "barriers": [],
+    "memberWayNames": {
+      "917545950": "Via Nazionale",
+      "42219462": "Via Madonna delle Grazie",
+      "1567639626": "Sentiero Madonna delle Grazie",
+      "484364267": "Sentiero Madonna delle Grazie",
+      "583802859": "Sentiero Madonna delle Grazie",
+      "917545954": "Sentiero Madonna delle Grazie",
+      "484367959": "Sentiero Madonna delle Grazie",
+      "484367955": "Sentiero Madonna delle Grazie",
+      "484367956": "Via Madonna delle Grazie",
+      "965135241": "Via Madonna delle Grazie",
+      "44842301": "Via Madonna delle Grazie",
+      "917545962": "Via Roma",
+      "42403649": "Via Roma",
+      "160681864": "Via Pietro Rizzo",
+      "404951278": "Via Apollo Arcageta",
+      "42201500": "Via Diodoro Siculo",
+      "917525889": "Via Paternò di Biscari",
+      "406926850": "Via Paternò di Biscari",
+      "1243393028": "Scalinata Celestino Penna",
+      "43651798": "Scalinata Celestino Penna",
+      "1243393029": "Scalinata Celestino Penna",
+      "917525888": "Via Wilhelm von Glöden",
+      "917525886": "Piazza Johann Wolfgang Goethe",
+      "917525885": "Via dei Saraceni",
+      "917525882": "Via Circonvallazione Sud",
+      "917525881": "Via Alcide De Gasperi",
+      "917525880": "Via Tutti i Santi",
+      "485406817": "Via Fortuna",
+      "485406816": "Via Fortuna",
+      "917525878": "Via Tutti i Santi",
+      "418821246": "Via San Nicolò",
+      "485353679": "Piazza Chiesa Madre",
+      "39630360": "Via Pio Nono",
+      "485406807": "Via Pio Nono",
+      "485363582": "Via Pio Nono",
+      "485363729": "Via Alcide De Gasperi",
+      "917545959": "Piazza Sant'Antonio",
+      "1508238800": "Via Porta di Mola",
+      "485318605": "Via Porta di Mola",
+      "39629826": "Via Porta di Mola",
+      "965135239": "Via Porta di Mola",
+      "42945201": "Via Annunziata",
+      "42221751": "Melia-Castelmola",
+      "926270564": "Strada Provinciale 11 di Mongiuffi",
+      "967667692": "Strada Provinciale 11 di Mongiuffi"
+    },
+    "liveMatches": []
+  },
+  "13506412": {
+    "osmId": 13506412,
+    "caiId": 20957,
+    "ref": "294A",
+    "region": 14,
+    "sda": 4,
+    "caigrade": "T",
+    "labels": [
+      "Area picnic Tevere n° 7",
+      "Parcheggio La Cesa SP40b"
+    ],
+    "reported": {
+      "distanceKm": 0.8,
+      "forwardMinutes": 15.0,
+      "backwardMinutes": 30.0,
+      "gainM": 11.0,
+      "lossM": 119.0,
+      "startAltitudeM": 149.0,
+      "finishAltitudeM": 42.0
+    },
+    "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/20957",
+    "version": 2,
+    "osmSHA": "4bffe746f62610cb3bf41cb32b48e6909a7186d5c2c8ca7c94b8b69f0e8aeca7",
+    "ends": [
+      9308411254,
+      9308416225
+    ],
+    "endCoords": [
+      [
+        12.6171486,
+        42.2328237
+      ],
+      [
+        12.6119644,
+        42.2369296
+      ]
+    ],
+    "endTags": [
+      {},
+      {}
+    ],
+    "vertexCount": 74,
+    "lengthM": 846,
+    "box": [
+      12.6119644,
+      42.2328237,
+      12.6176218,
+      42.2369296
+    ],
+    "edgesExact": true,
+    "blocked": [],
+    "barriers": [],
+    "memberWayNames": {},
+    "liveMatches": []
+  },
+  "13652330": {
+    "osmId": 13652330,
+    "caiId": 23420,
+    "ref": "B34",
+    "region": 17,
+    "sda": 4,
+    "caigrade": "T",
+    "labels": [
+      "Scagnello, bivio SP34-SP143, bivio CNAB34, CNAB38",
+      "Scagnello, ponte Mongia, bivio CNAB33A, CNAB34"
+    ],
+    "reported": {
+      "distanceKm": 0.1,
+      "forwardMinutes": 15.0,
+      "backwardMinutes": 15.0,
+      "gainM": 0.0,
+      "lossM": 11.0,
+      "startAltitudeM": 523.0,
+      "finishAltitudeM": 511.0
+    },
+    "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/23420",
+    "version": 4,
+    "osmSHA": "cd1bdfada2981457d6d0ccf47e2e83694ba2e72943f86fa26acc0591be3f8e3e",
+    "ends": [
+      976460574,
+      10814756062
+    ],
+    "endCoords": [
+      [
+        7.9726827,
+        44.3304544
+      ],
+      [
+        7.9718219,
+        44.3297165
+      ]
+    ],
+    "endTags": [
+      {},
+      {}
+    ],
+    "vertexCount": 5,
+    "lengthM": 129,
+    "box": [
+      7.9716272,
+      44.3297165,
+      7.9726827,
+      44.3304544
+    ],
+    "edgesExact": false,
+    "blocked": [],
+    "barriers": [],
+    "memberWayNames": {
+      "80536592": "Via Torino"
+    },
+    "liveMatches": []
+  },
+  "13895636": {
+    "osmId": 13895636,
+    "caiId": 8774,
+    "ref": "479B",
+    "region": 14,
+    "sda": 4,
+    "caigrade": "T",
+    "labels": [
+      "Ponte Maleminto (incrocio 479)",
+      "loc. Canale"
+    ],
+    "reported": {
+      "distanceKm": 0.7,
+      "forwardMinutes": 15.0,
+      "backwardMinutes": 15.0,
+      "gainM": 9.0,
+      "lossM": 15.0,
+      "startAltitudeM": 585.0,
+      "finishAltitudeM": 579.0
+    },
+    "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/8774",
+    "version": 2,
+    "osmSHA": "92b97a76a0b9bea2faf3002ca03fcb30b5bfa9702ddc83080f63e161894687a0",
+    "ends": [
+      9557597954,
+      9557646317
+    ],
+    "endCoords": [
+      [
+        13.1566349,
+        42.2218626
+      ],
+      [
+        13.1509419,
+        42.2238826
+      ]
+    ],
+    "endTags": [
+      {},
+      {}
+    ],
+    "vertexCount": 34,
+    "lengthM": 741,
+    "box": [
+      13.1509016,
+      42.2208282,
+      13.1566349,
+      42.2238826
+    ],
+    "edgesExact": true,
+    "blocked": [],
+    "barriers": [],
+    "memberWayNames": {},
+    "liveMatches": []
+  },
+  "14104812": {
+    "osmId": 14104812,
+    "caiId": 5846,
+    "ref": "612A",
+    "region": 20,
+    "sda": 4,
+    "caigrade": "T",
+    "labels": [
+      "Ispra Municipio",
+      "ex Cava"
+    ],
+    "reported": {
+      "distanceKm": 0.5,
+      "forwardMinutes": 15.0,
+      "backwardMinutes": 15.0,
+      "gainM": 0.0,
+      "lossM": 53.0,
+      "startAltitudeM": 288.0,
+      "finishAltitudeM": 235.0
+    },
+    "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/5846",
+    "version": 10,
+    "osmSHA": "8c688701ce3713d76e26e1cb14a0f4426d2466398f619ec324c8f4fee450b2c4",
+    "ends": [
+      2295321974,
+      2440303138
+    ],
+    "endCoords": [
+      [
+        8.6102335,
+        45.8157774
+      ],
+      [
+        8.6124237,
+        45.8190015
+      ]
+    ],
+    "endTags": [
+      {},
+      {}
+    ],
+    "vertexCount": 43,
+    "lengthM": 511,
+    "box": [
+      8.6097671,
+      45.8157774,
+      8.6124237,
+      45.8190015
+    ],
+    "edgesExact": false,
+    "blocked": [],
+    "barriers": [
+      [
+        2440303007,
+        {
+          "barrier": "gate",
+          "foot": "yes",
+          "locked": "yes"
+        }
+      ],
+      [
+        13186010570,
+        {
+          "barrier": "gate",
+          "foot": "yes"
+        }
+      ]
+    ],
+    "memberWayNames": {
+      "968519554": "Via Salita San Gabriele"
+    },
+    "liveMatches": []
+  },
+  "14865356": {
+    "osmId": 14865356,
+    "caiId": 22493,
+    "ref": "555A",
+    "region": 17,
+    "sda": 4,
+    "caigrade": "T",
+    "labels": [
+      "Molare, ponte sul Torrente Orba, bivio ALA555-ALA555A",
+      "Molare, C. Marciazza, bivio ALA555-ALA555A"
+    ],
+    "reported": {
+      "distanceKm": null,
+      "forwardMinutes": null,
+      "backwardMinutes": null,
+      "gainM": null,
+      "lossM": null,
+      "startAltitudeM": null,
+      "finishAltitudeM": null
+    },
+    "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/22493",
+    "version": 3,
+    "osmSHA": "a9bbfaaf55d03a05920b3df9ff73b759339119c2b50fe400fb5cb60347817297",
+    "ends": [
+      1241708829,
+      1222877687
+    ],
+    "endCoords": [
+      [
+        8.6135343,
+        44.5827436
+      ],
+      [
+        8.6087124,
+        44.5836057
+      ]
+    ],
+    "endTags": [
+      {},
+      {}
+    ],
+    "vertexCount": 30,
+    "lengthM": 468,
+    "box": [
+      8.6087124,
+      44.5826762,
+      8.6135343,
+      44.5838343
+    ],
+    "edgesExact": true,
+    "blocked": [],
+    "barriers": [],
+    "memberWayNames": {},
+    "liveMatches": []
+  },
+  "15023978": {
+    "osmId": 15023978,
+    "caiId": 17293,
+    "ref": "351G",
+    "region": 14,
+    "sda": 4,
+    "caigrade": "E",
+    "labels": [
+      "Ponte di Mompeo",
+      "Ruderi Acquedotto"
+    ],
+    "reported": {
+      "distanceKm": 0.3,
+      "forwardMinutes": 15.0,
+      "backwardMinutes": 15.0,
+      "gainM": 6.0,
+      "lossM": 2.0,
+      "startAltitudeM": 196.0,
+      "finishAltitudeM": 201.0
+    },
+    "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/17293",
+    "version": 1,
+    "osmSHA": "08f8096abafab7fe3c877c2617790f3c04c88aa47ddbd85832c6e5c8386fa887",
+    "ends": [
+      10237635461,
+      10237584799
+    ],
+    "endCoords": [
+      [
+        12.7587959,
+        42.2443752
+      ],
+      [
+        12.7612746,
+        42.2434749
+      ]
+    ],
+    "endTags": [
+      {},
+      {}
+    ],
+    "vertexCount": 63,
+    "lengthM": 287,
+    "box": [
+      12.7587959,
+      42.2432942,
+      12.7612746,
+      42.2443752
+    ],
+    "edgesExact": true,
+    "blocked": [],
+    "barriers": [],
+    "memberWayNames": {},
+    "liveMatches": []
+  },
+  "15093024": {
+    "osmId": 15093024,
+    "caiId": 8574,
+    "ref": "503A",
+    "region": 17,
+    "sda": 4,
+    "caigrade": "E",
+    "labels": [
+      "Scurzoleno, Strada Comunale Grana, bivio ATN503-ATN503A",
+      "Scurzolenzo, Cascina Veriasca, bivio ATN503A-ATN507A-ATN508"
+    ],
+    "reported": {
+      "distanceKm": null,
+      "forwardMinutes": null,
+      "backwardMinutes": null,
+      "gainM": null,
+      "lossM": null,
+      "startAltitudeM": null,
+      "finishAltitudeM": null
+    },
+    "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/8574",
+    "version": 3,
+    "osmSHA": "b9f83f531dd62705100e6f5377f9a5224307f470f7f97796fa9f607a187dbb59",
+    "ends": [
+      893957799,
+      2368694743
+    ],
+    "endCoords": [
+      [
+        8.2907454,
+        44.9782209
+      ],
+      [
+        8.2981669,
+        44.978038
+      ]
+    ],
+    "endTags": [
+      {},
+      {}
+    ],
+    "vertexCount": 27,
+    "lengthM": 618,
+    "box": [
+      8.2907454,
+      44.9776234,
+      8.2981669,
+      44.9782209
+    ],
+    "edgesExact": false,
+    "blocked": [],
+    "barriers": [],
+    "memberWayNames": {},
+    "liveMatches": []
+  },
+  "15803568": {
+    "osmId": 15803568,
+    "caiId": 15933,
+    "ref": "182B",
+    "region": 24,
+    "sda": 4,
+    "caigrade": "T",
+    "labels": [
+      "Ponte Acquedotto Romano",
+      "Santuario madonna della Catena"
+    ],
+    "reported": {
+      "distanceKm": 0.9,
+      "forwardMinutes": 15.0,
+      "backwardMinutes": 30.0,
+      "gainM": 6.0,
+      "lossM": 54.0,
+      "startAltitudeM": 557.0,
+      "finishAltitudeM": 510.0
+    },
+    "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/15933",
+    "version": 3,
+    "osmSHA": "ac8ee4603c024d2e1820ee67837b4779bd069dc11c262ae6f6d314170c7ac105",
+    "ends": [
+      9231036049,
+      3253913498
+    ],
+    "endCoords": [
+      [
+        15.2550864,
+        37.9180423
+      ],
+      [
+        15.260491,
+        37.9166314
+      ]
+    ],
+    "endTags": [
+      {},
+      {}
+    ],
+    "vertexCount": 174,
+    "lengthM": 882,
+    "box": [
+      15.2540617,
+      37.9166314,
+      15.260491,
+      37.9191512
+    ],
+    "edgesExact": true,
+    "blocked": [],
+    "barriers": [],
+    "memberWayNames": {},
+    "liveMatches": []
+  },
+  "16118237": {
+    "osmId": 16118237,
+    "caiId": 12506,
+    "ref": "610Z",
+    "region": 10,
+    "sda": 4,
+    "caigrade": "T",
+    "labels": [
+      "SS 722 var, Km 2+000",
+      "Ponte dell'Ariolo"
+    ],
+    "reported": {
+      "distanceKm": 0.5,
+      "forwardMinutes": 15.0,
+      "backwardMinutes": 15.0,
+      "gainM": 0.0,
+      "lossM": 1.0,
+      "startAltitudeM": 52.0,
+      "finishAltitudeM": 51.0
+    },
+    "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/12506",
+    "version": 4,
+    "osmSHA": "47b83f6e39d1c0e6d252fa70e8799d013ff4d7cc81737701fe0384d0aa11a35c",
+    "ends": [
+      563796431,
+      3027692945
+    ],
+    "endCoords": [
+      [
+        10.6728265,
+        44.6811633
+      ],
+      [
+        10.6728687,
+        44.676887
+      ]
+    ],
+    "endTags": [
+      {},
+      {}
+    ],
+    "vertexCount": 15,
+    "lengthM": 524,
+    "box": [
+      10.6720377,
+      44.676887,
+      10.6728687,
+      44.6811633
+    ],
+    "edgesExact": true,
+    "blocked": [],
+    "barriers": [],
+    "memberWayNames": {
+      "71140724": "Via Gasparo Scaruffi"
+    },
+    "liveMatches": []
+  },
+  "16379522": {
+    "osmId": 16379522,
+    "notExactReviewable": "AssertionError"
+  },
+  "18676150": {
+    "osmId": 18676150,
+    "notExactReviewable": "AssertionError"
+  },
+  "19654046": {
+    "osmId": 19654046,
+    "caiId": 28882,
+    "ref": "357",
+    "region": 25,
+    "sda": 4,
+    "caigrade": "E",
+    "labels": [
+      "Cimitero di Sulmona",
+      "Fonte Ramarozzo"
+    ],
+    "reported": {
+      "distanceKm": 0.6,
+      "forwardMinutes": 15.0,
+      "backwardMinutes": 15.0,
+      "gainM": 2.0,
+      "lossM": 43.0,
+      "startAltitudeM": 1046.0,
+      "finishAltitudeM": 1005.0
+    },
+    "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/28882",
+    "version": 2,
+    "osmSHA": "4f445329efd928a8ab4807c40dc68e20c7cea579fbb4a6926bf744b8ae6a1883",
+    "ends": [
+      3017013364,
+      768597280
+    ],
+    "endCoords": [
+      [
+        13.9416725,
+        42.0369624
+      ],
+      [
+        14.0414486,
+        41.9933225
+      ]
+    ],
+    "endTags": [
+      {},
+      {}
+    ],
+    "vertexCount": 828,
+    "lengthM": 13742,
+    "box": [
+      13.9412883,
+      41.9933225,
+      14.0414486,
+      42.0369624
+    ],
+    "edgesExact": false,
+    "blocked": [],
+    "barriers": [],
+    "memberWayNames": {
+      "471127128": "Strada Provinciale 55 di Pescocostanzo"
+    },
+    "liveMatches": []
+  }
+}
