@@ -1,0 +1,111 @@
+name: Atlas V2 shadow publisher from live canonical database
+on:
+  push:
+    branches: [feat/atlas-v2-coverage-history]
+    paths: ['.github/workflows/atlas-v2-shadow-publish.yml']
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+jobs:
+  publish-shadow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recover immutable deployed data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p build/atlas-v2-shadow/baseline /tmp/baseline
+          gh api repos/MatteoCurro/cima-becco/actions/artifacts/16278855399/zip >/tmp/baseline.zip
+          unzip -q /tmp/baseline.zip -d /tmp/baseline
+          python3 - <<'PY'
+          import json,hashlib,zipfile,tarfile,shutil,pathlib
+          root=pathlib.Path('/tmp/baseline')
+          manifest=json.loads((root/'manifest.json').read_text())
+          p=root/'original-pages.zip'
+          if hashlib.sha256(p.read_bytes()).hexdigest()!=manifest['zip_sha256']:raise RuntimeError('Baseline checksum')
+          with zipfile.ZipFile(p) as z:
+              members=[m for m in z.infolist() if m.filename.endswith(('.tar','.tar.gz','.tgz'))]
+              if len(members)!=1:raise RuntimeError('Tar mismatch')
+              with z.open(members[0]) as src,open('/tmp/pages.tar','wb') as dst:shutil.copyfileobj(src,dst)
+          out=pathlib.Path('build/atlas-v2-shadow/baseline')
+          with tarfile.open('/tmp/pages.tar','r:*') as tar:
+              for m in tar:
+                  name=m.name.removeprefix('./')
+                  if not m.isfile() or not name.startswith('data/'):continue
+                  target=pathlib.PurePosixPath(name)
+                  if '..' in target.parts or target.is_absolute():raise RuntimeError('Unsafe archive path')
+                  dest=out.joinpath(*target.parts[1:]);dest.parent.mkdir(parents=True,exist_ok=True)
+                  with tar.extractfile(m) as src,dest.open('wb') as dst:shutil.copyfileobj(src,dst)
+          if not (out/'routes-tiles').is_dir() or not (out/'atlas'/'editorial-catalog-v1.json').exists():raise RuntimeError('Missing actual frontend data')
+          PY
+      - name: Read published canonical snapshot only
+        run: |
+          set -euo pipefail
+          TOKEN=$(curl --fail --silent --show-error -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=cimabecco-shadow-publisher-20261209" | jq -er .value)
+          echo "::add-mask::$TOKEN"
+          export TOKEN
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const url='https://xdzqxliaodmpwnbyjntd.supabase.co/functions/v1/atlas-v2-shadow-reader';
+          const headers={authorization:'Bearer '+process.env.TOKEN,'content-type':'application/json'};
+          async function call(body){
+           for(let i=0;i<20;i++){
+            const r=await fetch(url,{method:'POST',headers,body:JSON.stringify(body)});
+            if(r.ok)return r.json();
+            if(![401,404,429,503].includes(r.status))throw Error('Reader status '+r.status);
+            await new Promise(resolve=>setTimeout(resolve,3000));
+           }
+           throw Error('Reader unavailable');
+          }
+          const begin=await call({action:'fingerprint'});
+          if(!Number.isInteger(begin.count)||begin.count<40000||begin.count>60000||!/^[a-f0-9]{32}$/.test(begin.digest))throw Error('Unexpected published snapshot');
+          const file='build/atlas-v2-shadow/published.ndjson';fs.writeFileSync(file,'',{flag:'wx'});
+          let cursor='00000000-0000-0000-0000-000000000000',count=0;
+          for(let page=0;page<160;page++){
+           const result=await call({action:'page',cursor});
+           if(!Array.isArray(result.rows)||result.rows.length>500)throw Error('Invalid page');
+           if(!result.rows.length)break;
+           for(const r of result.rows)if(r.publication_state!=='published'||r.entity_id<=cursor)throw Error('Invalid published record');
+           cursor=result.rows.at(-1).entity_id;
+           fs.appendFileSync(file,result.rows.map(r=>JSON.stringify(r)).join('\n')+'\n');
+           count+=result.rows.length;
+          }
+          const end=await call({action:'fingerprint'});
+          if(count!==begin.count||end.count!==begin.count||end.digest!==begin.digest)throw Error('Concurrent snapshot changes: no publish');
+          console.log(JSON.stringify({publishedRecords:count,snapshotDigest:end.digest}));
+          JS
+      - name: Generate the actual frontend JSON files in shadow
+        run: |
+          node scripts/atlas_v2_shadow_publish.mjs build/atlas-v2-shadow/baseline build/atlas-v2-shadow/published.ndjson build/atlas-v2-shadow/output
+          test -f build/atlas-v2-shadow/output/report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: atlas-v2-shadow-publisher-report
+          path: build/atlas-v2-shadow/output/report.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain generated data only if all owned records are compatible
+        id: gate
+        run: |
+          if jq -e '.complete==true' build/atlas-v2-shadow/output/report.json >/dev/null; then
+            echo "complete=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "complete=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Shadow output generated, but incomplete canonical projection prevents promotion."
+          fi
+      - uses: actions/upload-artifact@v4
+        if: steps.gate.outputs.complete == 'true'
+        with:
+          name: atlas-v2-compatible-shadow-data
+          path: build/atlas-v2-shadow/output/data
+          retention-days: 7
+      - name: Enforce cutover gate
+        run: test "${{ steps.gate.outputs.complete }}" = true
