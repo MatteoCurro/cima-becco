@@ -1,0 +1,89 @@
+name: Atlas V2 missing trail source reconciliation
+on:
+  push:
+    branches: [audit/atlas-v2-cutover-baseline-20261209]
+    paths: ['.github/workflows/atlas-v2-missing-trail-source.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: df837a2e1cdaed70b12a41ab2d608b5899569ddc
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Recover actual deployed geometry and delta
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/baseline /tmp/delta
+          gh api repos/MatteoCurro/cima-becco/actions/artifacts/16278855399/zip >/tmp/baseline.zip
+          unzip -q /tmp/baseline.zip -d /tmp/baseline
+          gh api repos/MatteoCurro/cima-becco/actions/artifacts/16278986964/zip >/tmp/delta.zip
+          unzip -q /tmp/delta.zip -d /tmp/delta
+          python3 - <<'PY'
+          import zipfile, shutil, tarfile, pathlib, json, hashlib
+          root=pathlib.Path('/tmp/baseline')
+          manifest=json.loads((root/'manifest.json').read_text())
+          p=root/'original-pages.zip'
+          if hashlib.sha256(p.read_bytes()).hexdigest()!=manifest['zip_sha256']:raise RuntimeError('Original archive mismatch')
+          with zipfile.ZipFile(p) as z:
+              members=[m for m in z.infolist() if m.filename.endswith(('.tar','.tar.gz','.tgz'))]
+              if len(members)!=1:raise RuntimeError('Tar mismatch')
+              with z.open(members[0]) as src, open('/tmp/pages.tar','wb') as dst:shutil.copyfileobj(src,dst)
+          sources=json.loads(pathlib.Path('/tmp/delta/trail-sources.json').read_text())
+          paths={r['path'] for rows in sources.values() for r in rows}
+          out=pathlib.Path('/tmp/deployed');out.mkdir()
+          with tarfile.open('/tmp/pages.tar','r:*') as tar:
+              for m in tar:
+                  path=m.name.removeprefix('./')
+                  if path not in paths:continue
+                  data=tar.extractfile(m).read()
+                  records=[r for rows in sources.values() for r in rows if r['path']==path]
+                  if any(hashlib.sha256(data).hexdigest()!=r['file_sha256'] for r in records):raise RuntimeError('Source file mismatch')
+                  dest=out/path;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(data)
+          PY
+      - name: Match exact coordinate fields to already archived source revision
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import {execFileSync} from 'node:child_process';import {createHash} from 'node:crypto';import {gunzipSync} from 'node:zlib';
+          const sha=x=>createHash('sha256').update(x).digest('hex');
+          const missing=JSON.parse(fs.readFileSync('/tmp/delta/missing.json')).filter(r=>r.identity.kind==='trail');
+          if(missing.length!==100)throw Error('Missing input mismatch');
+          const source=JSON.parse(fs.readFileSync('/tmp/delta/trail-sources.json'));
+          const deployed=new Map();
+          for(const row of missing){const id=row.identity.id,ref=source[id];if(ref.length!==1)throw Error('Ambiguous deploy source');const r=ref[0],file=JSON.parse(fs.readFileSync('/tmp/deployed/'+r.path));const record=r.pointer.split('/').slice(1).reduce((a,k)=>a[k],file);if(record.slug!==id)throw Error('Wrong source identity');deployed.set(id,record);}
+          const keys=['coordinates','geometry','segments','track','gpx','elevationProfile'];
+          const candidates=new Map();
+          const files=execFileSync('git',['ls-files','-z','public/data/routes.json','public/data/routes-tiles','data/osm2cai'],{maxBuffer:10e6}).toString().split('\0').filter(p=>/^public\/data\/(routes\.json|routes-tiles\/it_\d+_\d+_\d+\.json)$/.test(p)||/^data\/osm2cai\/new-routes-(?:v[12]|bulk-\d{3}-part-\d{2})\.json(?:\.gz)?$/.test(p));
+          for(const path of files){
+            const bytes=fs.readFileSync(path),encoding=path.endsWith('.gz')?'gzip':null;
+            const raw=encoding?gunzipSync(bytes):bytes;
+            const parsed=JSON.parse(raw),rows=Array.isArray(parsed)?parsed:parsed.routes;
+            if(!Array.isArray(rows))continue;
+            const blob=execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim();
+            for(const [i,r] of rows.entries()){
+              const d=deployed.get(r.slug);if(!d)continue;
+              if(!Array.isArray(r.coordinates)||r.coordinates.length<2||keys.some(k=>JSON.stringify(r[k])!==JSON.stringify(d[k])))continue;
+              const pointer=(Array.isArray(parsed)?'':'/routes')+'/'+i, fields={};
+              for(const k of keys)if(Object.hasOwn(r,k))fields['/'+k]={source_path:path,source_blob_sha:blob,source_pointer:pointer+'/'+k,field_sha256:sha(JSON.stringify(r[k])),point_count:k==='coordinates'?r[k].length:null,...(encoding?{source_encoding:encoding}:{})};
+              const payload={...d};for(const k of keys)delete payload[k];
+              const record={id:r.slug,source_path:path,source_blob_sha:blob,source_pointer:pointer,asset_sha256:sha(raw),payload,external_fields:fields};
+              const list=candidates.get(r.slug)??[];list.push(record);candidates.set(r.slug,list);
+            }
+          }
+          const result=missing.map(m=>({id:m.identity.id,path:m.path,name:m.name,candidates:candidates.get(m.identity.id)??[]}));
+          fs.writeFileSync('/tmp/trail-recovery-evidence.json',JSON.stringify(result));
+          console.log('TRAIL_EVIDENCE_SUMMARY='+JSON.stringify({total:result.length,matched:result.filter(r=>r.candidates.length).length,unmatched:result.filter(r=>!r.candidates.length).map(r=>r.id),ambiguous:result.filter(r=>r.candidates.length>1).length}));
+          for(const r of result)console.log('TRAIL_EVIDENCE_ROW='+JSON.stringify(r));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-v2-trail-recovery-evidence
+          path: /tmp/trail-recovery-evidence.json
+          retention-days: 30
