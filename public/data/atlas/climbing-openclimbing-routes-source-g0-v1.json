@@ -76736,13 +76736,13 @@
   "routesLinkedToExplicitCrag": 2446,
   "schemaVersion": 1,
   "seoIndexable": false,
-  "sourceCountryRows": 6405,
+  "sourceCountryRows": 6410,
   "sourceOnlyCatalogue": true,
-  "sourceRoutesSeen": 3197,
+  "sourceRoutesSeen": 3198,
   "sourceRoutesWithGrade": 2627,
   "sourceTypeCounts": {
     "area": 67,
-    "crag": 3141,
-    "route": 3197
+    "crag": 3145,
+    "route": 3198
   }
 }
