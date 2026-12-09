@@ -1,4 +1,5 @@
 import {useEffect,useState} from 'react';
+import {useAtlasEditorialPublished} from '../lib/atlasEditorialPublished';
 import {currentGenericDossierPath} from '../lib/canonicalAtlasCms';
 import {SUPABASE_CONFIGURED,supabase} from '../lib/api';
 import {normalizeDescriptionDocument,richDescriptionEnabled} from '../lib/cmsRichDescription';
@@ -8,6 +9,7 @@ import type {EditorContentV1} from '../lib/editorContent';
  * Only the published projection is read, and only on a registered dossier. */
 export function CanonicalPublishedNote(){
  const path=currentGenericDossierPath();
+ const {data:published}=useAtlasEditorialPublished();
  const [snapshot,setSnapshot]=useState<{path:string;description:string;document?:EditorContentV1}>();
  useEffect(()=>{
    if(!path||!SUPABASE_CONFIGURED)return;
@@ -26,6 +28,6 @@ export function CanonicalPublishedNote(){
    })();
    return()=>{clearTimeout(timeout);c.abort();};
  },[path]);
- if(!path||snapshot?.path!==path)return null;
+ if(!path||snapshot?.path!==path||published?.description?.trim())return null;
  return <section className="cbv1-dossier__section" aria-label="Nota redazionale"><h2>Nota redazionale</h2>{snapshot.document?<div className="cb-news-rich-body"><EditorContentView value={snapshot.document}/></div>:<p>{snapshot.description}</p>}</section>;
 }

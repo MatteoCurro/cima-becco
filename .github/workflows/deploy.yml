@@ -39,7 +39,7 @@ jobs:
       - name: Check approved CMS release
         id: plan
         env:
-          ENABLED: ${{ vars.CIMABECCO_ATLAS_V2_PUBLISH_ENABLED || 'false' }}
+          ENABLED: ${{ vars.CIMABECCO_ATLAS_V2_PUBLISH_ENABLED || 'true' }}
         run: |
           if [ "$ENABLED" = true ]; then
             node scripts/atlas_v2_release_runner.mjs plan
@@ -205,10 +205,10 @@ jobs:
           # Verified CMS release, independently reversible. Other candidate features remain dark.
           VITE_CMS_RICH_DESCRIPTION_ENABLED: ${{ steps.editorial.outputs.atlas_cms_enabled }}
           VITE_ATLAS_GENERIC_CMS_ENABLED: ${{ steps.editorial.outputs.atlas_cms_enabled }}
-          # Admin-only opt-in visual preview; publisher/JSON source stays unchanged.
+          # Canonical CMS is the default; publisher enabled unless explicitly rolled back.
           VITE_ATLAS_V2_CMS_PREVIEW_ENABLED: ${{ vars.CIMABECCO_ATLAS_V2_PREVIEW_ENABLED != 'false' && steps.editorial.outputs.atlas_cms_enabled == 'true' && 'true' || 'false' }}
           VITE_ATLAS_V2_CMS_PREVIEW_READ_ONLY: 'true'
-          VITE_ATLAS_V2_PUBLISH_ENABLED: ${{ vars.CIMABECCO_ATLAS_V2_PUBLISH_ENABLED || 'false' }}
+          VITE_ATLAS_V2_PUBLISH_ENABLED: ${{ vars.CIMABECCO_ATLAS_V2_PUBLISH_ENABLED || 'true' }}
           VITE_ATLAS_SHELTER_CATALOG_ENABLED: ${{ steps.editorial.outputs.atlas_cms_enabled }}
           VITE_PROFILE_COVER_ENABLED: 'false'
           VITE_CANONICAL_FAVORITES_ENABLED: 'false'
@@ -257,6 +257,41 @@ jobs:
 
       - name: Check uncompressed Pages artifact budget
         run: node scripts/check_pages_artifact_budget.mjs dist
+
+      - name: Verify CMS candidate preserves deployed catalog before staging
+        if: needs.plan.outputs.mode == 'generate'
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          export LIVE_CATALOG="$tmp/live.json"
+          trap 'rm -rf "$tmp"' EXIT
+          curl --fail --location --silent --show-error --retry 2 --max-time 90 https://www.cimabecco.it/data/atlas/editorial-catalog-v1.json -o "$LIVE_CATALOG"
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const live=JSON.parse(readFileSync(process.env.LIVE_CATALOG,'utf8'));
+          const candidate=JSON.parse(readFileSync('dist/data/atlas/editorial-catalog-v1.json','utf8'));
+          const pack=JSON.parse(readFileSync('build/atlas-v2-shadow/approved-delta.json','utf8'));
+          assert(live.version===1&&candidate.version===1&&Array.isArray(live.rows)&&live.rows.length>=70000);
+          const byPath=new Map(candidate.rows.map(r=>[r.path,r]));
+          const liveByPath=new Map(live.rows.map(r=>[r.path,r]));
+          assert(byPath.size===candidate.rows.length&&liveByPath.size===live.rows.length,'Duplicate catalog paths');
+          for(const row of live.rows){
+            const next=byPath.get(row.path);
+            assert(next,'Existing catalog path missing: '+row.path);
+            assert.equal(next.archive,row.archive,'Archive status changed: '+row.path);
+            assert.deepEqual(next.identity,row.identity,'Existing identity changed: '+row.path);
+          }
+          const approvedNew=new Map(pack.plan.requests.filter(q=>q.new_identity&&!liveByPath.has(q.public_path)).map(q=>[q.public_path,q]));
+          for(const row of candidate.rows){
+            if(liveByPath.has(row.path))continue;
+            const q=approvedNew.get(row.path);
+            assert(q&&row.identity?.kind===q.kind&&row.identity?.id===q.atlas_id&&!row.archive,'Unapproved new path: '+row.path);
+            approvedNew.delete(row.path);
+          }
+          assert.equal(approvedNew.size,0,'Approved new identity missing from candidate');
+          console.log(JSON.stringify({existingPathsPreserved:live.rows.length,candidatePaths:candidate.rows.length,unexpectedChanges:0}));
+          NODE
 
       - name: Register validated CMS release stage
         id: release
