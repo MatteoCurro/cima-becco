@@ -1,5 +1,7 @@
 # Lotto CAI 004 · accessi verificati in Abruzzo e Umbria
 
+> Per la nuova riserva vedere [revisione D131](CAI_BULK_004_D131_REVISIONE_20261209.md).
+
 **Anteprima locale, 9 dicembre 2026 ore 07:53 CET: +2 netti, 359/400, ne mancano 41.** Nuovo [pacco riserva](data/CAI_BULK_004_RESERVES_STAGED_20261209_0753.json.gz). Il 266C resta escluso. Nessun caricamento regionale, raccordo, indicazione di apertura o rilascio.
 
 - **435 · Dalla Fornace Vecchia verso Faognano** (OSM 14973980 v3 / CAI 1361, SDA3 E): geometria OSM corrente e OSM2CAI identiche, 752 vertici, 11,973 km circa. Parte all’innesto sulla Strada comunale della Fornace Vecchia, SP50a (nodo 2407617755). L’altro estremo è il nodo 10240364522, che si innesta sulla viabilità locale OSM 222985775, a circa 51 m dal toponimo OSM Foagnano 12705295443. Il [Comune](https://www.comune.torricellasicura.te.it/vivere_il_comune/territorio/territorio_1.html) usa la grafia Faognano; questo giustifica “verso Faognano”, non un prolungamento fino alle case. [Avviso del 2 aprile](https://www.comune.torricellasicura.te.it/novita/avvisi/novita_726.html): il percorso dista circa 1,55 km dal toponimo Sciarra e non coincide con i primi 200 m da Villa Sciarra verso Colle Caruno. Presso Scorzoni la linea si avvicina al toponimo (27 m su sterrata/sentiero); il Comune restringe il **traffico veicolare** sulla strada di accesso dal km 12 della SP50. Non si raccomanda di arrivare in auto da quel ramo e non si estende il divieto pedonale di Sciarra al 435. Nessuna revoca o apertura attestata.
