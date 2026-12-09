@@ -6,7 +6,7 @@ import {gzipSync} from 'node:zlib';
 import {semanticSha256} from './atlas_v2_release_delta.mjs';
 const rootPathForFixture=()=> 'build/atlas-v2-shadow';
 const root='build/atlas-v2-shadow',baseline=join(root,'baseline'),input=join(root,'published.ndjson'),output=join(root,'output');
-const mode=process.env.GITHUB_EVENT_NAME==='push'?'acceptance':'main';
+const mode=process.env.GITHUB_REF==='refs/heads/feat/atlas-v2-coverage-history'?'acceptance':'main';
 const endpoint='https://xdzqxliaodmpwnbyjntd.supabase.co/functions/v1/atlas-v2-private-queue-worker';
 let token='';
 async function getToken(){
@@ -84,20 +84,10 @@ const files=[];for(const path of paths){
  if(a===b)continue;const data=JSON.parse(b);if(!equal(JSON.parse(a),data))files.push({path,data,base_sha256:semanticSha256(JSON.parse(a))});
 }
 if(files.length!==report.semanticChanges)throw Error('Delta mismatch');
-const media=mode==='acceptance'?JSON.parse(fs.readFileSync(join(root,'fixture-photo.json'),'utf8')):{};
-if(mode==='main'){
- let total=0;
- for(const q of plan.requests)for(const p of q.editorial_snapshot?.photos??[]){
-  if(Object.hasOwn(media,p.sha256))continue;
-  if(!token)await getToken();
-  let r=await fetch(endpoint+'?action=photo',{method:'POST',headers:{authorization:'Bearer '+token,'content-type':'application/json'},body:JSON.stringify({sha256:p.sha256})});
-  if(r.status===401){await getToken();r=await fetch(endpoint+'?action=photo',{method:'POST',headers:{authorization:'Bearer '+token,'content-type':'application/json'},body:JSON.stringify({sha256:p.sha256})});}
-  if(!r.ok)throw Error('Approved photo not available');
-  const b=Buffer.from(await r.arrayBuffer());total+=b.length;if(total>16*1024*1024)throw Error('Photo batch exceeds current private archive budget');
-  media[p.sha256]=b.toString('base64');
- }
-}
-const pack={media,schema:'cimabecco.atlas-private-shadow-delta.v1',baseline:'76b6fd8f1d468e1c94fd63352e5fc26799666edd',snapshot:before,plan,files};
+const media=mode==='acceptance'?JSON.parse(fs.readFileSync(join(root,'fixture-photo.json'),'utf8')):undefined;
+const relatedIds=new Set(plan.requests.flatMap(q=>[q.entity_id,...(q.editorial_snapshot?.relations??[]).flatMap(r=>[r.from,r.to]),...(q.editorial_snapshot?.photos??[]).flatMap(p=>p.topos.map(t=>t.route_entity_id))]));
+const identity_records=fs.readFileSync(input,'utf8').trim().split('\n').map(l=>JSON.parse(l)).filter(r=>relatedIds.has(r.entity_id)).map(({entity_id,kind,atlas_id})=>({entity_id,kind,atlas_id}));
+const pack={...(media?{media}:{}),identity_records,schema:'cimabecco.atlas-private-shadow-delta.v1',baseline:'76b6fd8f1d468e1c94fd63352e5fc26799666edd',snapshot:before,plan,files};
 if(mode==='acceptance'){
  if(plan.requests.length!==4||files.length!==2||!files.some(f=>f.path.startsWith('routes-tiles/'))||!files.some(f=>f.path==='atlas/climbing-curated-public-v1.json'))throw Error('Real route/new identity acceptance mismatch');
  for(const f of files){const old=JSON.parse(fs.readFileSync(join(baseline,f.path),'utf8'));
@@ -109,7 +99,5 @@ if(mode==='acceptance'){
  fs.writeFileSync(join(root,'approved-delta.json'),JSON.stringify(pack),{flag:'wx',mode:0o600});
  console.log(JSON.stringify({mode:'acceptance',records:count,changedFiles:files.length,unrelatedChanges:0,newClimbingRecords:3,privateWrites:0,published:false}));process.exit(0);
 }
-const data=gzipSync(JSON.stringify(pack));
-const result=await call('store',data,true);
-if(result.exported!==before.queued||result.published!==false)throw Error('Private export not confirmed');
-console.log(JSON.stringify({exported:result.exported,changedFiles:result.changedFiles,published:false}));
+fs.writeFileSync(join(root,'approved-delta.json'),JSON.stringify(pack),{flag:'wx',mode:0o600});
+console.log(JSON.stringify({prepared:before.queued,changedFiles:files.length,published:false}));
