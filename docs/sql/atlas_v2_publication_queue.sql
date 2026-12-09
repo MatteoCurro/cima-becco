@@ -62,7 +62,7 @@ end$$;
 create or replace function public.cima_atlas_v2_publication_status(p_entity uuid)
 returns jsonb language sql stable set search_path to '' as $$select cima_cms_private.atlas_v2_publication_status(p_entity)$$;
 create or replace function public.cima_atlas_v2_prepare_publication(p_entity uuid,p_expected uuid,p_source_md5 text,p_external_fields jsonb)
-returns jsonb language sql set search_path to '' as $$select cima_cms_private.atlas_v2_prepare_publication(p_entity,p_expected,p_source_md5,p_external_fields)$;
+returns jsonb language sql set search_path to '' as $$select cima_cms_private.atlas_v2_prepare_publication(p_entity,p_expected,p_source_md5,p_external_fields)$$;
 create or replace function public.cima_atlas_v2_cancel_publication(p_entity uuid,p_request uuid)
 returns jsonb language sql set search_path to '' as $$select cima_cms_private.atlas_v2_cancel_publication(p_entity,p_request)$$;
 revoke all on function cima_cms_private.atlas_v2_publication_status(uuid),cima_cms_private.atlas_v2_prepare_publication(uuid,uuid,text,jsonb),cima_cms_private.atlas_v2_cancel_publication(uuid,uuid),public.cima_atlas_v2_publication_status(uuid),public.cima_atlas_v2_prepare_publication(uuid,uuid,text,jsonb),public.cima_atlas_v2_cancel_publication(uuid,uuid) from public,anon,authenticated;
