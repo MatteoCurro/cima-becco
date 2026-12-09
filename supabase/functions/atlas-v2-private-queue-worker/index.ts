@@ -80,6 +80,15 @@ Deno.serve(async req=>{
   if(!r)return json({error:'acceptance record unavailable'},409);
   return json({request:{...r,schema:'cimabecco.atlas-publication-request.v1',request_id:'12345678-0000-4000-8000-000000000001',revision_id:'12345678-0000-4000-8000-000000000002',queued_content:{},queued_fields:{'fact:operator':'CMS shadow acceptance only'}}});
  }
+ if(action==='track'&&mode==='main'){
+  const {sha256}=await req.json();if(typeof sha256!=='string'||!/^[a-f0-9]{64}$/.test(sha256))return json({error:'hash'},400);
+  const [p]=await sql.unsafe("select editorial_snapshot#>>'{track,key}' as key,(editorial_snapshot#>>'{track,bytes}')::int as bytes from cima_atlas_v2_private.publication_queue_effective_v1 where snapshot_valid and editorial_snapshot#>>'{track,sha256}'=$1 limit 1",[sha256]);
+  if(!p||p.key!=='editorial-gpx/sha256/'+sha256+'.gpx'||p.bytes>8388608)return json({error:'track unavailable'},404);
+  const info=await storage.getBucket(bucket);if(info.error||info.data?.public!==false)return json({error:'archive unavailable'},500);
+  const f=await storage.from(bucket).download(p.key);if(f.error||!f.data)return json({error:'track unavailable'},404);
+  const bytes=new Uint8Array(await f.data.arrayBuffer());if(bytes.length!==p.bytes||await digest(bytes)!==sha256)return json({error:'track integrity'},409);
+  return new Response(bytes,{headers:{'Content-Type':'application/gpx+xml','Cache-Control':'no-store'}});
+ }
  if(action==='photo'&&mode==='main'){
   const {sha256,export_sha256}=await req.json();if(typeof sha256!=='string'||!/^[a-f0-9]{64}$/.test(sha256))return json({error:'hash'},400);
   const [p]=export_sha256?await sql.unsafe("select x->>'key' as key,x->>'mime' as mime,(x->>'bytes')::int as bytes from cima_atlas_v2_private.release_head h join cima_atlas_v2_private.release_members m on m.export_sha256=case when h.stage_id is null then h.active_sha else h.staged_sha end join cima_atlas_v2_private.publication_queue q on q.request_id=m.request_id cross join lateral jsonb_array_elements(q.editorial_snapshot->'photos') x where m.export_sha256=$2 and x->>'sha256'=$1 limit 1",[sha256,export_sha256]):await sql.unsafe("select x->>'key' as key,x->>'mime' as mime,(x->>'bytes')::int as bytes from cima_atlas_v2_private.publication_queue_effective_v1 q cross join lateral jsonb_array_elements(q.editorial_snapshot->'photos') x where q.snapshot_valid and x->>'sha256'=$1 limit 1",[sha256]);

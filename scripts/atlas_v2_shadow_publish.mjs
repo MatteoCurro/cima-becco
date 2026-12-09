@@ -17,6 +17,7 @@ import {mergeSheltersForSeo} from './merge_shelters_for_seo.mjs';
 import {mergeSettlementsForSeo} from './merge_settlements_for_seo.mjs';
 import {applyRuralStructureEvidence} from '../src/lib/ruralStructureEvidence.js';
 import {execFileSync} from 'node:child_process';
+import {projectTrack,extendTrackTile} from './atlas_v2_track_projection.mjs';
 import {applyRevisionFields} from '../src/lib/atlasV2Projection.mjs';
 import {pointerPath,valueAt} from './atlas_v2_record_projection.mjs';
 import {insertManualClimbing,projectClimbingRevision} from './atlas_v2_new_climbing.mjs';
@@ -106,6 +107,7 @@ if(featuredBySlug.size!==featuredRows.length)throw Error('Duplicate featured sou
 const featuredVariantKeys=new Set(['coordinates','elevationAvailable','elevationEstimatedAt','elevationSource','gainM','lossM','stops','waterSources','titleLandmark']);
 let featuredVariants=0;
 function projectRoute(row){
+ const edited=value=>row.track_projection?projectTrack(overlay(row,value),row.track_projection,row.track_snapshot):overlay(row,value);
  const locs=routeIndex.get(row.atlas_id)??[];
  if(!locs.length)throw Error('Existing route path missing');
  const ref=row.external_fields?.['/coordinates'];
@@ -117,12 +119,12 @@ function projectRoute(row){
  const reconstructed={...row.payload,coordinates:structuredClone(primaryOriginal.coordinates)};
  const canonical=adaptTrail(reconstructed);
  assertSame(canonical,primaryOriginal);
- const prepared=[{loc:primary,value:adaptTrail(overlay(row,reconstructed))}];
+ const prepared=[{loc:primary,value:adaptTrail(edited(reconstructed))}];
  let variants=0;
  for(const loc of locs.filter(x=>x!==primary)){
   if(loc.path!=='routes.json')throw Error('Unrecognized route representation');
   const original=getAt(file(loc.path).original,loc.pointer);
-  if(equal(canonical,original)){prepared.push({loc,value:adaptTrail(overlay(row,reconstructed))});continue;}
+  if(equal(canonical,original)){prepared.push({loc,value:adaptTrail(edited(reconstructed))});continue;}
   // Existing routes.json is a separately authored featured representation.
   // Its pinned source may contain an independent elevation/POI variant.
   // Preserve it exactly; never substitute the canonical GPX for its trace.
@@ -132,8 +134,9 @@ function projectRoute(row){
   assertSame(featured,original);
   const changes=[...new Set([...Object.keys(canonical),...Object.keys(featured)])].filter(k=>!equal(canonical[k],featured[k]));
   if(changes.some(k=>!featuredVariantKeys.has(k)))throw Error('Unmapped featured variant: '+changes.join(','));
-  prepared.push({loc,value:adaptTrail(overlay(row,source))});variants++;
+  prepared.push({loc,value:adaptTrail(edited(source))});variants++;
  }
+ if(row.track_projection){const mf=file('routes-manifest.json');extendTrackTile(mf.output,row.atlas_id,row.track_projection.coordinates);mf.dirty=true;}
  for(const {loc,value} of prepared)claim(row,loc,value);
  featuredVariants+=variants;
 }

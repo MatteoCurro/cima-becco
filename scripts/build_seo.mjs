@@ -254,7 +254,9 @@ const featured = Array.isArray(routesFile) ? routesFile : routesFile.routes;
 const routeIndex = new Map(featured.map((route) => [route.slug, route]));
 const manifestPath = join(routeDataPath, 'routes-manifest.json');
 if (existsSync(manifestPath)) {
-  const manifest = readJson(manifestPath);
+  const originalManifest = readJson(manifestPath);
+  const manifest=atlasReleaseDelta?.applyRoute('routes-manifest.json',originalManifest)??originalManifest;
+  if(manifest!==originalManifest)writeFileSync(manifestPath,JSON.stringify(manifest)+'\n');
   for (const tile of manifest.tiles ?? []) {
     for (const file of tile.files ?? []) {
       if (!/^routes-tiles\/it_\d+_\d+_\d+\.json$/.test(file)) continue;

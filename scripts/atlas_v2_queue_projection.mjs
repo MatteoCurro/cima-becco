@@ -20,7 +20,7 @@ export function attachQueuedRequests(rows,input){
   if(seen.has(q.entity_id)||requestIds.has(q.request_id))throw Error('Duplicate queued entity/request');
   seen.add(q.entity_id);requestIds.add(q.request_id);
   const fail=reason=>blocked.push({request_id:q.request_id,entity_id:q.entity_id,kind:q.kind,atlas_id:q.atlas_id,reason});
-  if(q.editorial_snapshot?.track?.sha256){fail('verified_gpx_projection_required');continue;}
+  if(q.editorial_snapshot?.track?.sha256&&(q.kind!=='trail'||q.publication_state!=='published'||!q.track_projection)){fail('verified_gpx_projection_required');continue;}
   if(q.publication_state!=='published'){
    if(!isManualClimbingRequest(q)||byEntity.has(q.entity_id)||byIdentity.has(identity(q))){fail('new_identity_adapter_required');continue;}
    drafts.push(q);
@@ -33,6 +33,7 @@ export function attachQueuedRequests(rows,input){
   const target=nextByEntity.get(q.entity_id);
   target.approved_fields=q.queued_fields;
   target.specs=q.specs;
+  if(q.editorial_snapshot?.track?.sha256){target.track_projection=q.track_projection;target.track_snapshot=q.editorial_snapshot.track;}
   accepted.push({request_id:q.request_id,entity_id:q.entity_id,kind:q.kind,atlas_id:q.atlas_id,revision_id:q.revision_id,base_content_md5:q.base_content_md5,queue_state:q.queue_state??'ready_for_shadow',legacy_content:q.queued_content,editorial_snapshot:q.editorial_snapshot??{relations:[],photos:[]},requested_at:q.requested_at??'',path:q.path??null});
  }
  return {rows:next,accepted,blocked,drafts};

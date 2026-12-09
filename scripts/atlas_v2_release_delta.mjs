@@ -14,7 +14,7 @@ const direct=new Set(['alpine-places.json','trekking-projects.json',
  'atlas/ferrata-vieferrate-reviewed-v1.json','atlas/climbing-gyms-v1.json',
  'atlas/natural-lakes-v1.json','atlas/municipalities-v1.json','atlas/natural-features-v1.json',
  'atlas/settlements-v1.json','atlas/summits-v1.json']);
-const route=path=>path==='routes.json'||/^routes-tiles\/it_\d+_\d+_\d+\.json$/.test(path);
+const route=path=>path==='routes.json'||path==='routes-manifest.json'||/^routes-tiles\/it_\d+_\d+_\d+\.json$/.test(path);
 function canonical(value){
  if(Array.isArray(value))return '['+value.map(canonical).join(',')+']';
  if(value!==null&&typeof value==='object')return '{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+canonical(value[k])).join(',')+'}';

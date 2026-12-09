@@ -70,6 +70,21 @@ else {
  }
  if(requests.length!==before.effective||requests.filter(q=>q.queue_state==='ready_for_shadow').length!==before.queued)throw Error('Incomplete cumulative snapshot');
 }
+if(mode==='main'){
+ for(const q of requests){
+  const t=q.editorial_snapshot?.track;
+  if(!t?.sha256)continue;
+  if(q.kind!=='trail'||q.publication_state!=='published')throw Error('GPX publication adapter unavailable for this entity type');
+  if(!token)await getToken();
+  let r=await fetch(endpoint+'?action=track',{method:'POST',headers:{authorization:'Bearer '+token,'content-type':'application/json'},body:JSON.stringify({sha256:t.sha256})});
+  if(r.status===401){await getToken();r=await fetch(endpoint+'?action=track',{method:'POST',headers:{authorization:'Bearer '+token,'content-type':'application/json'},body:JSON.stringify({sha256:t.sha256})});}
+  if(!r.ok)throw Error('GPX archive unavailable');
+  const bytes=Buffer.from(await r.arrayBuffer());
+  const {createHash}=await import('node:crypto');
+  if(bytes.length!==t.bytes||createHash('sha256').update(bytes).digest('hex')!==t.sha256)throw Error('GPX checksum mismatch');
+  q.track_projection=JSON.parse(execFileSync('python3',['scripts/atlas_v2_parse_gpx.py'],{input:bytes,maxBuffer:40*1024*1024,stdio:['pipe','pipe','pipe']}));
+ }
+}
 const after=await call('fingerprint');
 if(count!==before.count||!equal(after,before))throw Error('Concurrent snapshot changes');
 if(!requests.length){console.log('No prepared requests; no export.');process.exit(0);}
