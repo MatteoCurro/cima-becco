@@ -474,10 +474,11 @@ function page({ path, title, description, image, jsonLd, body, noindex = false, 
   if(editorialCatalogEnabled){
     const category=editorialCatalogCategory('/'+path),name=catalogName(title,seo,jsonLd);
     if(category&&name){
-      const archive=staticOnly===true||/^\/(?:laghi\/(?:censiti|identificati)\/|ferrate\/fonti\/)/.test('/'+path);
+      const legacyFerrataArchive=atlas?.archiveReason==='legacy_ferrata_geometry'&&/^osm-ferrata-[1-9]\d*$/.test(atlas?.legacySourceId??'')&&'/'+path==='/route/'+atlas.legacySourceId+'/';
+      const archive=staticOnly===true||legacyFerrataArchive||/^\/(?:laghi\/(?:censiti|identificati)\/|ferrate\/fonti\/)/.test('/'+path);
       const identity=archive||!atlas?null:catalogIdentity(category,atlas.kind,atlas.id,atlas.aliases??[]);
       editorialCatalog.set('/'+path,{category,name:typeof atlas?.name==='string'&&atlas.name.trim()&&atlas.name.length<=280?atlas.name.trim():name,path:'/'+path,archive,
-        territory:catalogTerritory(atlas?.territory),identity});
+        territory:catalogTerritory(atlas?.territory),identity,...(legacyFerrataArchive?{archiveReason:'legacy_ferrata_geometry',legacySourceId:atlas.legacySourceId}:{})});
     }
   }
   ({title,description}=buildPageMetadata({path,title,description,jsonLd,seo}));
@@ -1204,8 +1205,11 @@ for (const route of routes) {
     ['Andamento', route.loop ? 'Anello' : 'Percorso lineare'],
     ['Difficoltà', level],
   ];
+  // Existing published route pages only: recover the source ID, never promote a new route.
+  const legacyFerrata=route.activity==='ferrata'&&/^osm-ferrata-[1-9]\d*$/.test(route.slug)&&route.sourceUrl==='https://www.openstreetmap.org/relation/'+route.slug.slice(12);
+  const existingExternalHike=route.activity==='hike'&&((/^memo-anpi-[1-9]\d*$/.test(route.slug)&&route.sourceUrl?.startsWith('https://memo.anpi.it/percorsi/'+route.slug.slice(10)+'/')&&route.licence==='MEMO – ANPI · CC BY 4.0')||(/^rpe-piemonte-[a-z0-9]{2,13}$/.test(route.slug)&&route.sourceUrl==='https://www.geoportale.piemonte.it/geonetwork/geonetwork/api/records/r_piemon:5202db04-0c5f-4417-b9af-de3949066860'&&route.licence==='Regione Piemonte · CC BY 4.0')||(route.slug==='anello-baccu-e-praidas-monte-ferru'&&route.proposalKind==='closed-loop'&&route.seoIndexable===false));
   page({
-    atlas:{kind:'trail',id:route.activity!=='ferrata'&&/^osm-hiking-[1-9]\d*$/.test(route.slug)?route.slug:null,name:title},
+    atlas:{kind:'trail',id:route.activity!=='ferrata'&&(/^osm-hiking-[1-9]\d*$/.test(route.slug)||existingExternalHike)?route.slug:null,name:title,...(legacyFerrata?{archiveReason:'legacy_ferrata_geometry',legacySourceId:route.slug}:{})},
     path: `route/${route.slug}/`,
     noindex: route.seoIndexable===false || !(route.coordinates?.length>=2 && Number.isFinite(route.distanceM) && route.distanceM>0),
     title: `${title} · GPX e informazioni | Cima Becco`,
