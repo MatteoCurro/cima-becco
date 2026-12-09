@@ -1,0 +1,155 @@
+#!/usr/bin/env node
+/**
+ * Shadow publisher for the CURRENT frontend contracts. Uses the deployed data
+ * tree for envelopes, source-only records and immutable unowned resources.
+ * Rebuilds owned records from the DB, validates original field hashes, and
+ * assembles compound trekking documents using their canonical child records.
+ * Never writes public/, dist/ or a release. Unmapped records block cutover.
+ */
+import {createHash} from 'node:crypto';
+import {isDeepStrictEqual as equal} from 'node:util';
+import {readFileSync,writeFileSync,mkdirSync,cpSync,readdirSync,existsSync,statSync} from 'node:fs';
+import {join,resolve,relative} from 'node:path';
+import {applyRevisionFields} from '../src/lib/atlasV2Projection.mjs';
+import {pointerPath,valueAt} from './atlas_v2_record_projection.mjs';
+const [baselineArg,exportArg,outputArg]=process.argv.slice(2);
+if(!baselineArg||!exportArg||!outputArg)throw Error('Usage: baseline-data-directory published-records.ndjson build/atlas-v2-shadow/output');
+const baseline=resolve(baselineArg),out=resolve(outputArg);
+if(!relative(process.cwd(),out).startsWith('build/atlas-v2-shadow/')||existsSync(out))throw Error('Output must be a new private shadow directory');
+const hash=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
+const rows=readFileSync(exportArg,'utf8').trim().split('\n').filter(Boolean).map(s=>JSON.parse(s));
+if(rows.length===0||rows.some(r=>r.publication_state!=='published'||!r.payload||!r.atlas_id||!r.kind)||new Set(rows.map(r=>r.kind+':'+r.atlas_id)).size!==rows.length)throw Error('Invalid published snapshot');
+const files=new Map(),routeIndex=new Map(),stats={},failures=[],claims=new Set();
+function file(path){
+ if(typeof path!=='string'||path.includes('..')||path.startsWith('/')||!path.endsWith('.json'))throw Error('Unsafe source path');
+ if(!files.has(path)){const original=JSON.parse(readFileSync(join(baseline,path),'utf8'));files.set(path,{original,output:structuredClone(original),dirty:false});}
+ return files.get(path);
+}
+function getAt(doc,pointer){return valueAt(doc,pointerPath(pointer))}
+function putAt(doc,pointer,value){
+ const path=pointerPath(pointer),parent=path.length===1?doc:valueAt(doc,path.slice(0,-1));
+ if(!parent||typeof parent!=='object'||!Object.hasOwn(parent,path.at(-1)))throw Error('Existing record pointer required');
+ parent[path.at(-1)]=structuredClone(value);
+}
+function addRouteFile(path){
+ const f=file(path),a=Array.isArray(f.original)?f.original:f.original.routes;
+ if(!Array.isArray(a))return;
+ for(let i=0;i<a.length;i++){const r=a[i];if(typeof r?.slug!=='string')continue;
+  const list=routeIndex.get(r.slug)??[];list.push({path,pointer:(Array.isArray(f.original)?'/':'/routes/')+i});routeIndex.set(r.slug,list);
+ }
+}
+for(const name of readdirSync(join(baseline,'routes-tiles')).sort())if(name.endsWith('.json'))addRouteFile('routes-tiles/'+name);
+if(existsSync(join(baseline,'routes.json')))addRouteFile('routes.json');
+function sourceLocation(row){
+ const p=row.source_path;
+ if(typeof p!=='string'||!p.startsWith('public/data/'))throw Error('Unsupported source path');
+ return {path:p.slice('public/data/'.length),pointer:row.source_pointer};
+}
+function claim(row,loc,value){
+ const key=loc.path+'#'+loc.pointer;if(claims.has(key))throw Error('Duplicate projection target');
+ const f=file(loc.path);
+ putAt(f.output,loc.pointer,value);claims.add(key);f.dirty=true;
+}
+function assertSame(value,original){
+ if(!equal(value,original)){
+  const keys=[...new Set([...Object.keys(value??{}),...Object.keys(original??{})])].filter(k=>!equal(value?.[k],original?.[k])).sort();
+  throw Error('Source adapter mismatch: '+keys.slice(0,12).join(','));
+ }
+}
+function overlay(row,restored){
+ // Legacy description publications already have an independent, live frontend
+ // overlay. Keep that contract; only structured revisions explicitly approved
+ // for the dataset publisher can be baked into the JSON here.
+ const fields=row.approved_fields??{};
+ if(Object.keys(fields).length&&!Array.isArray(row.specs))throw Error('Approved revision lacks registry');
+ return applyRevisionFields(restored,row.specs??[],fields);
+}
+function projectRoute(row){
+ const locs=routeIndex.get(row.atlas_id)??[];
+ if(!locs.length)throw Error('Existing route path missing');
+ const ref=row.external_fields?.['/coordinates'];
+ if(!ref||Object.keys(row.external_fields).length!==1||!ref.field_sha256)throw Error('Unsupported route archive fields');
+ // Reuse immutable release geometry only if its field hash and point count
+ // match the canonical archive reference, never replace a different trace.
+ const prepared=locs.map(loc=>{
+  const original=getAt(file(loc.path).original,loc.pointer);
+  if(!Array.isArray(original.coordinates)||original.coordinates.length!==ref.point_count||hash(original.coordinates)!==ref.field_sha256)throw Error('Original geometry field hash mismatch');
+  const reconstructed={...row.payload,coordinates:structuredClone(original.coordinates)};
+  assertSame(reconstructed,original);
+  return {loc,value:overlay(row,reconstructed)};
+ });
+ for(const {loc,value} of prepared)claim(row,loc,value);
+}
+function projectDirect(row){
+ const loc=sourceLocation(row),original=getAt(file(loc.path).original,loc.pointer);
+ if(!original||typeof original!=='object')throw Error('Original record missing');
+ if(Object.keys(row.external_fields??{}).length)throw Error('Unsupported external record fields');
+ const restored=structuredClone(row.payload);
+ // Existing settlement/shelter seed adds only these documented CMS annotations
+ // for the official support point; source metadata remains privately retained.
+ if(row.atlas_id==='official:falcade:bosch-brusa'){
+  if(!Object.hasOwn(original,'editorialStatus')&&restored.editorialStatus==='linked')delete restored.editorialStatus;
+  if(!Object.hasOwn(original,'classificationEvidence')&&restored.classificationEvidence?.sourceUrl===restored.classificationSource)delete restored.classificationEvidence;
+ }
+ assertSame(restored,original);
+ claim(row,loc,overlay(row,restored));
+}
+function projectTrekChild(row){
+ const loc=sourceLocation(row),f=file(loc.path),original=getAt(f.original,loc.pointer);
+ const restored=structuredClone(row.payload);
+ const parentPath=loc.pointer.split('/').slice(0,-2).join('/');
+ const parent=getAt(f.original,parentPath);
+ const expectedType=loc.pointer.includes('/documentedVariants/')?'variant':'stage';
+ if(restored.recordType!==expectedType||restored.slug!==original.slug)throw Error('Trekking child identity mismatch');
+ if(!Object.hasOwn(original,'recordType'))delete restored.recordType;
+ if(!Object.hasOwn(original,'region')&&restored.region===parent.region)delete restored.region;
+ if(!Object.hasOwn(original,'description')&&restored.description===restored.editorial?.description)delete restored.description;
+ assertSame(restored,original);
+ const projected=overlay(row,restored);
+ // The source shape is editorial.description for these stage records.
+ if(!Object.hasOwn(original,'description')&&Object.hasOwn(projected,'description')){
+  if(!projected.editorial||typeof projected.editorial!=='object')throw Error('Missing stage text adapter');
+  projected.editorial.description=projected.description;delete projected.description;
+ }
+ claim(row,loc,projected);
+}
+function projectTrekRoot(row){
+ const loc=sourceLocation(row),f=file(loc.path),original=getAt(f.original,loc.pointer),assembled=getAt(f.output,loc.pointer);
+ const restored=structuredClone(row.payload);
+ if(restored.recordType!=='project'||restored.slug!==original.slug||restored.stageCount!==(original.documentedStages??[]).length||restored.variantCount!==(original.documentedVariants??[]).length)throw Error('Trekking project identity mismatch');
+ for(const k of ['recordType','stageCount','variantCount'])if(!Object.hasOwn(original,k))delete restored[k];
+ for(const k of ['documentedStages','documentedVariants']){
+  const ref=row.external_fields?.['/'+k];
+  if(!ref||ref.source_pointer!==loc.pointer+'/'+k||ref.source_blob_sha!==row.source_blob_sha)throw Error('Trekking composition reference mismatch');
+  if(!Object.hasOwn(original,k))continue;
+  if(!Array.isArray(original[k])||original[k].some((_,i)=>!claims.has(loc.path+'#'+loc.pointer+'/'+k+'/'+i)))throw Error('Trekking child not reconstructed');
+  restored[k]=structuredClone(original[k]);
+ }
+ assertSame(restored,original);
+ const projected=overlay(row,restored);
+ for(const k of ['documentedStages','documentedVariants'])if(Object.hasOwn(original,k))projected[k]=structuredClone(assembled[k]);
+ claim(row,loc,projected);
+}
+function run(row,fn){
+ const s=stats[row.kind]??={records:0,projected:0,blocked:0};s.records++;
+ try{fn(row);s.projected++}catch(e){s.blocked++;failures.push({kind:row.kind,atlas_id:row.atlas_id,reason:e instanceof Error?e.message:'Unknown projection error'});}
+}
+for(const row of rows.filter(r=>r.kind!=='trekking'))run(row,row.kind==='trail'?projectRoute:projectDirect);
+for(const row of rows.filter(r=>r.kind==='trekking'&&r.payload.recordType!=='project'))run(row,projectTrekChild);
+for(const row of rows.filter(r=>r.kind==='trekking'&&r.payload.recordType==='project'))run(row,projectTrekRoot);
+// Complete data tree: passthrough source-only records, assets, indices and
+// manifests are intentionally unchanged; only successful canonical records
+// have been replaced. A blocked record never disappears from the shadow.
+mkdirSync(out,{recursive:true});
+cpSync(baseline,join(out,'data'),{recursive:true,errorOnExist:true,force:false});
+let rewritten=0,semanticChanges=0;
+for(const [path,f] of files)if(f.dirty){
+ const dest=join(out,'data',path);
+ if(!equal(f.original,f.output))semanticChanges++;
+ writeFileSync(dest,JSON.stringify(f.output)+'\n');rewritten++;
+ if(!equal(JSON.parse(readFileSync(dest,'utf8')),f.output))throw Error('JSON readback mismatch');
+}
+const report={schema:'cimabecco.atlas-shadow-publisher.v1',published:false,complete:failures.length===0,records:rows.length,projected:rows.length-failures.length,blocked:failures.length,rewrittenFiles:rewritten,semanticChanges,stats,failures};
+writeFileSync(join(out,'report.json'),JSON.stringify(report,null,2)+'\n');
+console.log(JSON.stringify({...report,failures:undefined}));
+if(failures.length)console.log(JSON.stringify({blockerGroups:Object.entries(failures.reduce((m,r)=>(m[r.kind+': '+r.reason]=(m[r.kind+': '+r.reason]??0)+1,m),{})).sort((a,b)=>b[1]-a[1]).slice(0,20)}));
